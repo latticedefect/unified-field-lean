@@ -620,16 +620,16 @@ def main():
             ' · live' if any(x[1] == s['n'] for x in lives) else '')
         group('s' + s['n'].replace('.', '-'), s['n'], s['t'], ''.join(out), info, s['n'] == '10.1')
 
-    # the claims, cut at README's own words "Proved", "Claim", "Conjecture", "Observation"
+    # the claims, cut at README's own labels "*Proved:*", "*Not proved:*", "*Claim:*", "*Conjecture:*", "*Observation ...:*"
     claims = [b for b in blocks(section(readme, 'What we claim this implies'))]
     items = [b for b in claims if b[0] == 'ol']
     if [b[2] for b in items] != [str(i + 1) for i in range(len(items))] or not items:
         sys.exit('notebook: the numbered claims of README.md were not read in order')
-    MARK = re.compile(r'(?=\b(?:Proved(?: for \w+)?|Claim|Conjecture|Observation, not a theorem):)')
+    MARK = re.compile(r'(?=\*(?:Proved|Not proved|Claim|Conjecture|Observation, not a theorem):\*)')
     ch, pre, post = [], [b for b in claims[:claims.index(items[0])]], [b for b in claims[claims.index(items[-1]) + 1:]]
     for b in items:
         ps = [x.strip() for x in MARK.split(b[1]) if x.strip()]
-        rows = ''.join('<p class="%s">%s</p>' % ('pv' if x.startswith('Proved') else 'cl' if MARK.match(x) else 'hd', inline(x)) for x in ps)
+        rows = ''.join('<p class="%s">%s</p>' % ('pv' if x.startswith('*Proved:*') else 'np' if x.startswith('*Not proved:*') else 'cl' if MARK.match(x) else 'hd', inline(x)) for x in ps)
         ch.append(cell('text claim', '<span class="lab">%s</span><div class="c">%s</div>' % (b[2], rows)))
     group('claims', 'C', 'What we claim this implies', ''.join(cell('text', bhtml(b)) for b in pre) + ''.join(ch) +
           ''.join(cell('text', bhtml(b)) for b in post), '%d claims · README.md' % len(items), True)
@@ -745,7 +745,7 @@ pre{margin:2px 0 4px;font:12.5px/1.45 var(--mono);white-space:pre;overflow-x:aut
 .gfx h3{font-size:15px;margin:0 0 6px} .ctl{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;align-items:center} .ctl input{vertical-align:middle}
 .plot svg{max-width:680px;margin:6px 0} .plot text{font:11px var(--sans);fill:var(--muted)} .plot text.k{fill:var(--ink)}
 .val{white-space:pre-wrap;color:var(--ink)} .lean summary{font-size:12.5px;color:var(--muted);cursor:pointer}
-.claim .hd,.claim .hd+.hd{font-size:15px} .claim .pv{border-left:3px solid #2f7d4f;padding-left:10px} .claim .cl{border-left:3px solid var(--photon);padding-left:10px}
+.claim .hd,.claim .hd+.hd{font-size:15px} .claim .pv{border-left:3px solid #2f7d4f;padding-left:10px} .claim .cl{border-left:3px solid var(--photon);padding-left:10px} .claim .np{border-left:3px solid var(--line);padding-left:10px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px} .tools input{font:13px var(--sans);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);width:230px;max-width:100%}
 .hide{display:none!important}
 .lpair{margin:10px 0 12px} .lpair .in{background:var(--soft)}

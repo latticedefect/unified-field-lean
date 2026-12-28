@@ -1521,110 +1521,259 @@ Every row is an identity proved in Lean. Nothing here is an analogy.
 
 ## What we claim this implies
 
-These are claims and conjectures. Each says what is already a theorem and what is not.
+Twenty claims, each kept apart from what stands under it. *Proved* is what the Lean states, with the theorem named so
+that it can be opened. *Not proved* is a step that could be taken for granted and should not be. *Claim* and
+*Conjecture* are ours, and no theorem here proves them.
 
-1. **The shtuka over ℚ exists at every rank, and its Frobenius equation is the Langlands correspondence there.** Proved:
-   ranks 2, 4, 8; the leg at every rank and prime with its balance at infinity; the photon's Galois representation at
-   every rank; the mass law. The object is assembled from named nodes (`RH.GlobalShtuka.globalShtuka_of_nodes`); at rank
-   16 what remains is `CountCL` and `DeligneDelta`.
-2. **The Yang–Mills mass gap is one inequality on one box, and a statement about black holes.** Proved: the gap at every
-   volume follows from one inequality between two partition functions on a finite box (`SmallBox`), which splits into the
-   suppression of electric flux and a gap with no flux (`fluxFrac_le_boxDefect`); the same criterion is carried through
-   for two-dimensional rotors at every coupling; Wilson loops are bounded by the mined share of each time sheet's hole,
-   at every coupling. Conjecture: the box inequality holds at the coupling of the continuum theory; equivalently the
-   mined share falls exponentially with the area (`VortexArea`), with `NoFluxDecay`.
-3. **Ramanujan's conjecture for Maaß forms is a balance.** Proved: it holds exactly when the covers of a universe never
-   outgrow the universe's own decay `e^{−τ/2}` (`RH.PrimeLayer.rp_iff_balanced`). Conjecture: that balance holds; under
-   it the project already has the second Sato–Tate moment.
-4. **Every zero is a black hole.** Proved for zeta: the zero `½ + iγ` is the cold hole with spin `a² = ¼ + γ²`. Claim:
-   the operator whose spectrum is the zeros is the spin of that hole beyond extremality, and the same holds for every
-   `L`-function with a quadratic Euler factor.
-5. **A positive cosmological constant is the critical line.** Proved: for the M-theory volume potential, positive vacuum
-   energy, no real horizon and `Re s = ½` are the same condition, and a de Sitter minimum exists
-   (`RH.HartnollTurokVacuum.vacuum_selberg`, `exists_deSitter_minimum`). Claim: this is why the vacuum energy is positive.
-6. **One product formula.** OpenAI's price on tensors and Alpöge's charge the same width; the balanced shtuka is the case
-   of equality. Claim: the Riemann hypothesis, abc, Beal and the rank statement are one statement, conservation of the
-   shtuka's degree over all places.
-7. **The coupling of light to matter at rank 16.** Proved: between `E8 ⊕ E8` and `D16⁺` the exchange per step tends to
-   `115830/691² ≈ 0.2426`, and at `p = 2` it is `≈ 0.2293` (`RH.ExchangeCoupling.piEpiD_eq_691`, `coupling16_tendsto`).
-   Observation, not a theorem: the measured weak mixing angle runs inside that range.
-8. **The Euler product is a positive geometry.** Proved: `∏(1 − p^{−s})` is the alternating sum over the Grassmannians
-   `Gr(k, S)` of the trace of one torus element, and the prime weights are the Plücker coordinates of no point
-   (`eulerDet_eq_sum_trace_compound`, `primes_weights_not_plucker`). Claim: zeta is the canonical form of a positive
-   geometry over the primes.
-9. **The lattice of the gauge theory is the `E8` tower.** Proved: the parity rule of four SU(2) fluxes at a face is the
-   gluing rule that builds `E8` from four planes and rank 32 from four `E8`, to every rank `8·4ⁿ`. Claim: that tower is
-   the Barnes–Wall tower, and it is the flux lattice of four-dimensional Yang–Mills.
+1. **The shtuka over ℚ.**
 
-10. **The step of arithmetic is a string compactification.** Proved: every Kneser step is a boost of rapidity `log p` in
-    an added hyperbolic plane, at ranks 10, 18 and 26 on the lattices themselves. Claim: the tower of the shtuka over all
-    ranks is one lattice of signature `(8k + 1, 1)` seen from its cusps, and the Hecke operators are its boosts.
+   *Proved:* at rank 2 for every prime `p ≡ 1 mod 4`, at rank 4 for every odd prime and at rank 8 for every prime, the
+   object exists with one finite leg at `p` and its balance at infinity, and its Frobenius equation holds
+   (`RH.HurwitzShtuka.doubling_run`). At every rank `8k` the leg exists at every prime with its balance at infinity,
+   and the photon part of the equation holds (`RH.GlobalShtuka.unconditional`). The photon has a Galois representation
+   at every rank (`RH.ShtukaFamily.hasGaloisRep_photon`). The mass law holds for every gluing that is reciprocal at
+   `p` (`RH.ShtukaMassLaw.shtuka_mass_law`). At ranks 8 and 16 the tables are the genera of the actual lattices
+   (`RH.WittEight.isGenusOfLattices_rank8`, `RH.PlaneJoins.isGenusOfLattices_rank16`).
 
-11. **Lehmer's conjecture is one residue class, and Deligne's bound is a window.** Proved: `τ(p) ≠ 0` for every prime
-    `p ≢ −1 mod 691`, outside three residue classes modulo `151653648384000`, and for every prime below
-    `396156469247999`; Deligne's bound at `p` holds exactly when the gap between the two lattices of rank 16 lies in a
-    window, and Lehmer's statement is that the gap misses the window's centre. Claim: both follow from the count of
-    lattices alone.
-12. **The energy of arithmetic is a functional of the primes' densities.** Proved: Hohenberg–Kohn for the Hecke waves,
-    and the rank of an elliptic curve as a residue of the densities. Claim: there is a minimum principle, a Kohn–Sham
-    equation for `L`-functions, whose ground state is on the critical line.
+   *Not proved:* the object at every rank at once. It is assembled from named hypotheses
+   (`RH.GlobalShtuka.globalShtuka_of_nodes`), and at rank 16 two are left, `CountCL` and `DeligneDelta`. The table
+   used at rank `8k`, `photonGenus`, is not the genus of any lattices (`RH.ThetaEveryRank.photonGenus_not_genus`).
 
-13. **Ramanujan for the waves is the absence of a bulk time.** Proved: a hole has a wedge of bulk time exactly when it has
-    two horizons, and Ramanujan's conjecture for the Maaß waves holds exactly when no wave's hole has one
-    (`rp_iff_no_bulk_time`). Claim: the boundary at the horizon carries a chiral theory with the hole's left and right
-    temperatures, and the waves are its states.
+   *Claim:* the shtuka over ℚ exists at every rank, and its Frobenius equation is the Langlands correspondence there.
 
-14. **Space is cells glued by the step.** Proved: the rule that the rapidity between neighbouring slices is the curvature
-    times the cell's length, on the plane of the step; the frozen Friedmann equation as the Kasner cubic; the bound
-    `32/27` on the rates (`rates_abs_le`). Claim: the density of the universe over its maximum is the squared relative
+2. **The Yang–Mills mass gap on one box.**
+
+   *Proved:* for every SU(N) and every coupling, the gap at every volume follows from one inequality between partition
+   functions on one finite box, `SmallBox` (`RH.OneBox.uniformGap_of_smallBox`). For SU(2) the inequality comes down
+   to two facts, that electric flux is suppressed and that the states with no flux have a gap
+   (`RH.OneBox.boxDefect_le`). The gap itself is proved for SU(2) up to `β = 2/5`
+   (`RH.PatchGap.uniformGap_two_fifths`) and for every SU(N) up to `β = 1/14`
+   (`RH.SpectralWeight.uniformGap_fourteenth`). For two-dimensional rotors of three or more components the box
+   criterion holds at every coupling (`RH.RotorGap.smallBox`). Wilson loops are bounded at every coupling by the mined
+   share of each time sheet's hole (`RH.PenroseProcess.wilson_le_mined'`).
+
+   *Conjecture:* the mass gap is that one inequality on one box, and a statement about black holes. The box inequality
+   holds at the coupling of the continuum theory; equivalently the mined share falls exponentially with the area
+   (`VortexArea`), with `NoFluxDecay`.
+
+3. **Ramanujan's conjecture for Maaß forms, as a balance.**
+
+   *Proved:* an equivalence. Ramanujan's conjecture for the odd Hecke waves holds exactly when the covers of a
+   universe never outgrow the universe's own decay `e^{−τ/2}` (`RH.PrimeLayer.rp_iff_balanced`). For a wave that
+   satisfies the bound, the second Sato–Tate moment has its value (`RH.PrimeLayer.stMoment_two`).
+
+   *Not proved:* either side of the equivalence.
+
+   *Conjecture:* the balance holds.
+
+4. **The zeros of zeta and black holes.**
+
+   *Proved:* an identity of quadratics. For every real `γ`, `½ + iγ` and `½ − iγ` are the two roots of the horizon
+   equation of the hole with `M = ½` and spin `a² = ¼ + γ²`, which is past extremal exactly when `γ ≠ 0`
+   (`RH.HawkingRungs.zero_rest_hole`). It holds whether or not `½ + iγ` is a zero.
+
+   *Claim:* every zero is a black hole. The operator whose spectrum is the zeros is the spin of that hole beyond
+   extremality, and the same holds for every `L`-function with a quadratic Euler factor.
+
+5. **The sign of the vacuum energy.**
+
+   *Proved:* at a local minimum of the M-theory volume potential, three conditions are the same: the vacuum energy is
+   positive; the five-dimensional hole with the same coefficients has no horizon
+   (`RH.HartnollTurokVacuum.vacuum_myersPerry`); and the weight `s` with `s(1 − s) = AC/B²` lies on `Re s = ½` off the
+   real axis (`RH.HartnollTurokVacuum.vacuum_selberg`). The reference potential in eleven fields has a de Sitter
+   minimum (`RH.ReferenceWell.exists_deSitter_minimum`).
+
+   *Claim:* a positive cosmological constant is the critical line, and this is why the vacuum energy is positive.
+
+6. **The two prices and the product formula.**
+
+   *Proved:* every cold price of OpenAI's gives a price of Alpöge's, and on the tensor the two proofs share both
+   charge the same width (`RH.PictureJoins.toFlat_val_shared_eq_w844658`, `RH.PictureJoins.width_eq_w844658`).
+
+   *Not proved:* that the two prices are one structure, or that their two product formulas are one statement.
+
+   *Claim:* one product formula. The balanced shtuka is the case of equality, and the Riemann hypothesis, abc, Beal
+   and the rank statement are one statement, conservation of the shtuka's degree over all places.
+
+7. **The exchange between the two states at rank 16.**
+
+   *Proved:* between `E8 ⊕ E8` and `D16⁺` the exchange per step tends to `115830/691² ≈ 0.2426` along any `τ` within
+   Deligne's bound, and at `p = 2` it is `≈ 0.2293` (`RH.ExchangeCoupling.piEpiD_eq_691`, `coupling16_tendsto`,
+   `coupling16_two`).
+
+   *Observation, not a theorem:* the measured weak mixing angle runs inside that range. No derivation connects the
+   two.
+
+   *Claim:* this exchange is the coupling of light to matter at rank 16.
+
+8. **The Euler product and the Grassmannians.**
+
+   *Proved:* over any finite set of primes `S`, `∏(1 − p^{−s})` is the alternating sum over the Grassmannians
+   `Gr(k, S)` of the trace of one torus element (`RH.GrassmannLevels.eulerDet_eq_sum_trace_compound`). With four or
+   more primes the prime weights are the Plücker coordinates of no point
+   (`RH.GrassmannLevels.primes_weights_not_plucker`).
+
+   *Claim:* the Euler product is a positive geometry: zeta is the canonical form of a positive geometry over the
+   primes.
+
+9. **The `E8` tower and the flux lattice.**
+
+   *Proved:* when four SU(2) fluxes can meet at a face, they obey the gluing rule of four copies of `E8`
+   (`RH.InversionPath.four_cubes_glue`). That rule builds `E8` from four planes (`RH.InversionPath.levels`), an even
+   lattice of rank 32 with no roots from four `E8` (`RH.InversionPath.four_e8_lattice`), and so on to every rank
+   `8·4ⁿ`, with the shortest vectors bounded below at each (`RH.InversionPath.e8_tower_min`). A second construction,
+   by doubling, gives `ℤ² → D₄ → E₈ → BW₁₆ → BW₃₂` on the tree's lattices (`RH.DoublingLadder.doubling_ladder`).
+
+   *Not proved:* that the first tower is the Barnes–Wall tower, at rank 32 or above.
+
+   *Claim:* the lattice of the gauge theory is the `E8` tower. That tower is the Barnes–Wall tower, and it is the flux
+   lattice of four-dimensional Yang–Mills.
+
+10. **Kneser's step in an added plane.**
+
+    *Proved:* after adding one hyperbolic plane, every Kneser step at `p` is a shear, a boost of rapidity `log p` and
+    a shear (`RH.D16Rung.map_nbrIso`, `RH.D16Rung.boost_rapidity`). On the lattices themselves this stands at rank 10
+    for every step of `E8` (`RH.D16Rung.e8_plane`), at rank 18, where `E8 ⊕ E8` and `D16⁺` become one lattice
+    (`RH.D16Rung.e8e8_d16_rank18`), and at rank 26, where Leech and the Golay lattice do
+    (`RH.PlaneJoins.leech_one_lattice`).
+
+    *Claim:* the step of arithmetic is a string compactification. The tower of the shtuka over all ranks is one
+    lattice of signature `(8k + 1, 1)` seen from its cusps, and the Hecke operators are its boosts.
+
+11. **Lehmer's conjecture and Deligne's bound.**
+
+    *Proved:* `τ(p) ≠ 0` for every prime `p ≢ −1 mod 691` (`RH.LehmerClasses.tau_zero_mod691`), for every prime
+    outside three residue classes modulo `151653648384000`
+    (`RH.LehmerClasses.tau_ne_zero_of_not_inResidualClasses16384`), and for every prime below `396156469247999`
+    (`RH.LehmerClasses.lehmer_lt_396156469247999`). Write `gap₁₆(p) = (1 + p + p² + p³)(1 + p¹¹ − τ(p))`. Deligne's
+    bound at `p` holds exactly when `gap₁₆(p)` lies in a window, and `τ(p) ≠ 0` exactly when it misses the window's
+    centre (`RH.SpectralShtuka.deligne_at_iff_window`, `RH.SpectralShtuka.lehmer_at_iff_centre`).
+
+    *Not proved:* that `gap₁₆(p)` is the gap counted on the two lattices of rank 16. That is `CountCL`.
+
+    *Claim:* Lehmer's conjecture is one residue class and Deligne's bound is a window, and both follow from the count
+    of lattices alone.
+
+12. **The densities of the primes.**
+
+    *Proved:* Hohenberg and Kohn's theorem for the Hecke waves: two odd waves that satisfy Ramanujan's bound and have
+    the same density at every prime are proportional (`RH.DensityFunctional.hohenberg_kohn`). The rank of every
+    elliptic curve over ℚ is minus the residue of the excess of its densities, with no hypothesis
+    (`RH.DensityFunctional.rank_density_curve_unconditional`).
+
+    *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
+    Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.
+
+13. **Ramanujan's bound and bulk time.**
+
+    *Proved:* a hole has a wedge of bulk time exactly when it has two horizons
+    (`RH.GravityLaw.KerrChiral.bulk_time_iff_two_horizons`), and Ramanujan's conjecture for the Maaß waves holds
+    exactly when no wave's hole has one (`RH.GravityLaw.KerrChiral.rp_iff_no_bulk_time`).
+
+    *Not proved:* either side of the second equivalence.
+
+    *Claim:* the boundary at the horizon carries a chiral theory with the hole's left and right temperatures, and the
+    waves are its states.
+
+14. **Cells glued by the step.**
+
+    *Proved:* the frame across a cell of length `ℓ` at curvature `k` is the boost of the step at `p` exactly when
+    `kℓ = log p` (`RH.RapidityFreeze.glue_step_iff`). On the constraint, the expansion rate obeys the frozen Friedmann
+    equation (`RH.RapidityFreeze.frozen_friedmann`), and at the densities of a Kasner epoch that equation is the cubic
+    of the Kasner exponents (`RH.RapidityFreeze.frozen_friedmann_epoch`). Every rate is at most `32/27` in absolute
+    value (`RH.RapidityFreeze.rates_abs_le`).
+
+    *Claim:* space is cells glued by the step. The density of the universe over its maximum is the squared relative
     velocity of neighbouring cells, so there is no singularity, and the collapse ends at the Schwarzschild epoch.
 
-15. **Every `L`-function is a sum over the covers of a universe.** Proved: for the Hecke waves of the modular table and
-    for `ζ(w)ζ(w − 1)`, with the Euler factor at `p` as the covers at `p` and its poles as horizons. Claim: every
-    automorphic `L`-function is the partition function of the covers of a space-time whose wave is that form; its zeros
-    are the frequencies at which the covers cancel; and the Riemann hypothesis is that they cancel only on the sphere
-    `r = a`.
+15. **`L`-functions as sums over covers.**
 
-16. **The pole of zeta is a condensate, and the zeros are where the charge is neutral.** Proved: the photon condenses at
-    `s = 1` at every prime; Ramanujan's bound is an imaginary potential for the charge; Hawking's emission is the unique
-    minimiser of a free energy. Claim: the Riemann hypothesis is the statement that the gas of all the primes has no real
-    potential for its charge, that is, no phase with a net charge. For the zeros one at a time this is proved: the
-    potential of a zero `ρ` at the scale `x` is `(ρ − ½) log x`, its real part is the boost, and the boost is zero at
-    every zero and every scale exactly when the Riemann hypothesis holds, so it is zero
-    (`RH.PrimeLayer.rh_iff_boosts`, `RH.TieOutFill.PrimeLayer.boosts`). What stays a claim is the gas: one statistical
-    system of all the primes whose chemical potential this is.
+    *Proved:* for every odd Hecke wave of the modular table and `Re u > 1`, the sum over the covers of every degree is
+    the wave times its `L`-function, and it is the product over the primes of the sums over the covers at `p`
+    (`RH.GravityLaw.HoleLattice.wave_cover_sum`, `cover_product`). For the constant the sum is `ζ(w)ζ(w − 1)`
+    (`vacuum_cover_sum`). The poles of the factor at `p` are the horizons of the wave's hole
+    (`euler_pole_iff_horizon`).
 
-17. **The second leg of the shtuka is the place at infinity, and the theta lift crosses the step.** Proved: in the
-    unitary group of the proof of the generalised Riemann hypothesis the step is unipotent, Levi `(p, 1)`, unipotent;
-    it is a rational point, integral away from `p`, not unitary at infinity; every step is two splittings of one space
-    whose complements are isometric over the field. Not proved: that proof's exchange theorem applied across a step
-    (it asks for a frame adapted at every place, and the step's is adapted away from `p` and `∞` only), and its theta
-    integrals identified with the theta series of the lattices. Claim: the exchange across a step is the Hecke
-    eigenvalue equation, so the generalised Riemann hypothesis for Dirichlet characters and Ramanujan's bound for the
-    cusp forms of the lattices are one computation, read at the two legs.
+    *Claim:* every `L`-function is a sum over the covers of a universe. Every automorphic `L`-function is the
+    partition function of the covers of a space-time whose wave is that form; its zeros are the frequencies at which
+    the covers cancel; and the Riemann hypothesis is that they cancel only on the sphere `r = a`.
 
-18. **An isogeny is the square root of a Hecke step, and the regulator is the volume of a lattice that takes steps.**
-    Proved: every isogeny of odd prime degree `p` from a rational point scales the height pairing by `p`; the 2-isogeny
-    and its dual are an exact dual pair; an isogeny followed by its dual is the step `[p]`; a Brandt entry counts
-    ideals, isogeny kernels and steps at once. Claim: the lattice of rational points with its height is a point of the
-    same moduli as the lattices of the tower, isogenous curves are its neighbours at half rapidity, and the invariance
-    of the Birch–Swinnerton-Dyer quotient under isogeny is the balance of the two half steps.
+16. **The gas of one prime and the zeros.**
 
-19. **Leech is the vacuum.** Proved: of the 24 states at rank 24 exactly one has no roots; it is the densest packing
-    and the only optimal one up to scale; a step at 2 from it returns to it or reaches the Golay lattice, in counted
-    numbers; at rank 16 the walk between the two states has one vacuum and gap `691 t(p)` at every prime. Claim: the
-    roots of a state are its massless charged particles, the 23 lattices with roots are vacua with gauge groups, Leech
-    is the vacuum with none, and the densest packing is the state of least energy of the walk at every prime.
+    *Proved:* at every prime the photon's gas converges exactly for `s > 1`, so it condenses at `s = 1`
+    (`RH.ChemicalPotential.photon_condenses`). Ramanujan's bound says that the charge has an imaginary potential
+    (`RH.ChemicalPotential.ramanujan_iff_imaginary`). Hawking's emission is the unique minimiser of a free energy
+    (`RH.ChemicalPotential.hawking_unique_min`). For a zero `ρ` at the scale `x` take the potential `(ρ − ½) log x`;
+    its real part is the boost. The Riemann hypothesis holds exactly when every boost is zero
+    (`RH.PrimeLayer.rh_iff_boosts`), and since it is proved, every boost is zero (`RH.PrimeLayer.zeros_unboosted`).
 
-20. **The gauge theory of dimension `D` carries the Hecke operator of the number system of dimension `D`.** Proved:
-    the counts `4(1 + χ₄(p))`, `24(p + 1)`, `240(p³ + 1)` and the zeta functions `ζ(s)ζ(s − D/2 + 1)` at ranks 2, 4,
-    8; the same Riemann hypothesis at every rung; the step as Hecke's cosets over the integers and over the Hurwitz
-    order; for SU(2), whose 24 Hurwitz units sit inside it, a plaquette weight of Hurwitz steps whose two-dimensional
-    loops and torus carry the Hecke eigenvalues of level 2, and whose four-dimensional loops of width one do too.
-    Not proved: such an observable in Wilson's theory, where the eigenvalue is not put in by hand, and the Hecke
-    operators of hyperbolic three-space and nine-space in Lean. Claim: the unit
-    spheres `S⁰, S¹, S³, S⁷` of the four number systems are the gauge variables of dimensions 1, 2, 4 and 8 (the bit,
-    U(1), SU(2), the sphere of the octonions), with 2, 4, 24 and 240 lattice units; the steps of norm `p` on each
+    *Not proved:* that there is one statistical system of all the primes with this as its chemical potential.
+
+    *Claim:* the pole of zeta is a condensate, and the zeros are where the charge is neutral. The Riemann hypothesis
+    is the statement that the gas of all the primes has no real potential for its charge, that is, no phase with a net
+    charge.
+
+17. **The step in the unitary group of the generalised Riemann hypothesis.**
+
+    *Proved:* in the group of that proof the step is unipotent, Levi `(p, 1)`, unipotent
+    (`RH.PlaneJoins.spStep_moves`). It is a rational point (`RH.PlaneJoins.spStep_mem_Γ`), `p` times it is integral
+    (`RH.PlaneJoins.spStep_int`), and it is not unitary at infinity (`RH.PlaneJoins.spStep_not_adapted_inf`). A step
+    gives two splittings of one space whose complements are isometric over the field (`RH.PlaneJoins.spLandherr`); for
+    `E8 ⊕ E8` and `D16⁺` this is done in full (`RH.PlaneJoins.spRank18`).
+
+    *Not proved:* that proof's exchange theorem applied across a step (it asks for a frame adapted at every place, and
+    the step's is adapted away from `p` and `∞` only), and its theta integrals identified with the theta series of the
+    lattices.
+
+    *Claim:* the second leg of the shtuka is the place at infinity, and the theta lift crosses the step. The exchange
+    across a step is the Hecke eigenvalue equation, so the generalised Riemann hypothesis for Dirichlet characters and
+    Ramanujan's bound for the cusp forms of the lattices are one computation, read at the two legs.
+
+18. **Isogenies and the height pairing.**
+
+    *Proved:* the isogeny with kernel generated by a rational point of odd prime order `p` scales the height pairing
+    by `p` (`RH.PlaneJoins.canon_velu_odd`). The 2-isogeny and its dual are an exact dual pair, so one after the other
+    is multiplication by 2 (`RH.PlaneJoins.velu2_isDualPair`). A Brandt entry counts ideals, isogeny kernels and steps
+    at once (`RH.PlaneJoins.three_counts`).
+
+    *Claim:* an isogeny is the square root of a Hecke step, and the regulator is the volume of a lattice that takes
+    steps. The lattice of rational points with its height is a point of the same moduli as the lattices of the tower,
+    isogenous curves are its neighbours at half rapidity, and the invariance of the Birch–Swinnerton-Dyer quotient
+    under isogeny is the balance of the two half steps.
+
+19. **Leech among the 24 lattices.**
+
+    *Proved:* of the 24 even unimodular lattices at rank 24 exactly one, Leech, has no roots, and it alone gives a
+    packing of the optimal density (`RH.PackingJoins.niemeier_optimal_iff`); every optimal periodic packing is, up to
+    isometry, a scaled copy of it (`RH.PackingJoins.optimal_isometric_scaled_class23`, from Math Inc's theorem). A
+    step at 2 from Leech returns to it in 98280 ways and reaches the Golay lattice in 8292375
+    (`RH.PlaneJoins.leech_row_steps`). At rank 16 the walk between the two lattices has one vacuum and gap `691 t(p)`,
+    with `t(p)` a count of neighbours that is positive at every prime (`RH.D16Rung.massGap16_of_ward`,
+    `RH.PlaneJoins.nbr_cross_pos`).
+
+    *Claim:* Leech is the vacuum. The roots of a state are its massless charged particles, the 23 lattices with roots
+    are vacua with gauge groups, Leech is the vacuum with none, and the densest packing is the state of least energy
+    of the walk at every prime.
+
+20. **Gauge theories and the number systems.**
+
+    *Proved:* the counts of norm `p` at an odd prime are `4(1 + χ₄(p))`, `24(p + 1)` and `240(p³ + 1)` in dimensions
+    2, 4 and 8 (`RH.DLadder.Low.two_squares_count`, `RH.DLadder.Four.card_S_prime`, `RH.DLadder.rE8_eq`). The zeta
+    functions of the lattices are `4 ζ(s)L(s, χ₄)`, `8(1 − 4^{1−s}) ζ(s)ζ(s − 1)` and `240 · 2^{−s} ζ(s)ζ(s − 3)`
+    (`RH.DLadder.Low.ZZ2_eq_zeta`, `RH.DLadder.Four.ZZ4_eq_zeta`, `RH.DLadder.ZE8_eq_zeta`), and at each rank, if the
+    lattice's zeros lie on their lines, the zeros of `ζ` lie on `Re s = ½` (`RH.DLadder.Low.grh_strip_of_d2_lines`,
+    `RH.DLadder.Four.rh_strip_of_d4_lines`, `RH.DLadder.rh_strip_of_e8_lines`). The step is Hecke's cosets over the
+    integers (`RH.PlaneJoins.boost_ptU`, `RH.PlaneJoins.shear_ptU`) and over the Hurwitz order
+    (`RH.PlaneJoins.stepM_mem_Hk`). For SU(2), a plaquette weight made of Hurwitz steps gives a two-dimensional torus
+    that carries the Hecke eigenvalues of level 2 (`RH.HurwitzGauge.hurwitz_torus`), and so do its four-dimensional
+    loops of width one (`RH.HurwitzGauge.hurwitz_loop_fourD`).
+
+    *Not proved:* such an observable in Wilson's theory, where the eigenvalue is not put in by hand, and the Hecke
+    operators of hyperbolic three-space and nine-space in Lean.
+
+    *Claim:* the gauge theory of dimension `D` carries the Hecke operator of the number system of dimension `D`. The
+    unit spheres `S⁰, S¹, S³, S⁷` of the four number systems are the gauge variables of dimensions 1, 2, 4 and 8 (the
+    bit, U(1), SU(2), the sphere of the octonions), with 2, 4, 24 and 240 lattice units; the steps of norm `p` on each
     sphere are one Hecke operator, `1 + p^{D/2 − 1}`; and the ladder stops at 8 because at 16 the algebra is no longer
     alternative and the photon is no longer alone.
 
