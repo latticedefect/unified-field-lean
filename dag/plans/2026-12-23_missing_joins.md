@@ -6200,3 +6200,84 @@ with Hasse strict.
 **Not here.** The sheaf `Sym¹⁰ R¹π_*ℚ_ℓ` and the Kuga–Sato variety; Weil II on the `j`-line; the action of `Gal(ℚ̄/ℚ)` on
 `T_ℓ(E_{ℚ̄})` and the gluing of the legs; the curve's count over `𝔽_{pⁿ}` as a strict root at even `n` (it fails at the
 supersingular primes); `NetworkHodgeIndex` and `ShtukaPurity` as Lean.
+
+## 178. The flux average and Heilmann–Lieb, joined to the band, 2026-12-28
+
+Tom: "Prove both and join", "Lean for the flux average and Heilmann–Lieb, joined to DoubleWell's band".
+`Vendor/Whole/Dec28/Hysteresis/FluxAverage.lean`, `HeilmannLieb.lean`, `RH.FluxAverage`, 29 theorems and 7 definitions,
+`#print axioms` (`Axioms.lean`), standard axioms or fewer, built under memguard.
+
+**What was there.** Tom's receipts `intake/raw/thesis_rh/sage/315` (the Brandt networks are ferromagnets, Lee–Yang angles are not
+the Satake angles), `316` (Heilmann–Lieb puts every matching root of the level-`p` graph inside `[−2√2, 2√2]`), `317` (Godsil's
+cycle expansion `charpoly = Σ_C (−2)^{|C|} μ(G − V(C))`, and the uniform cycle-activity path, which goes complex at 197, 263 and on);
+`RH.Condensation.noFlux3Z_eq_avg` (the Yang–Mills box's zero-flux sector is the average over its centre flips);
+`RH.ChemicalPotential.ramanujan_iff_imaginary`; `RH.Hysteresis.band_eq`, `ramanujan_one_well`, `edge_lt_photon`;
+`RH.Thesis.Framework.Brandt.B167`. No matching polynomial, Heilmann–Lieb or Godsil–Gutman in Lean in the tree or in Mathlib.
+
+**The proof.**
+- `mu a L x := Σ_{σ involution fixing ∁L} sign σ Π_{i∈L} (x if σ i = i, −a(σ i, i) otherwise)`. **`mu_erase`**: split by `σ v`;
+  `σ v = v` gives `x μ(L − v)` (`filter_fixed`, `term_fixed`), `σ v = u` gives `−a(u, v)a(v, u) μ(L − v − u)` by `τ ↦ swap v u * τ`
+  (`swap_mul_mem`, `swap_mul_mem'`, `term_swap_mul`). `mu_neg` by induction; `map_mu` by `map_sum`, `map_prod`.
+- **`flux_average`**: `Matrix.det_apply'`, exchange the sums; for an involution the flux squares away (`prod_flip_involution`, by
+  `Finset.prod_ninvolution` with `σ` itself); for any other permutation some `i₀` has `σ(σ i₀) ≠ i₀`, the edge `{σ i₀, i₀}` is used
+  once, and reversing the flux on it negates the term (`sum_noninvolution`, by `Finset.sum_ninvolution`).
+- **`halfPlane`**: strong induction on `L`; by `mu_erase` the ratio `μ(L)/μ(L − v)` is `z − Σ_u a(u, v)²/(μ(L − v)/μ(L − v − u))`,
+  and `Im(1/w) < 0` when `Im w > 0`. **`real_roots`**: the other half-plane by `starRingEnd ℂ` and `map_mu`.
+- **`bound`**: strong induction; at a vertex with at most `k` neighbours the ratio is at least `x − k/√k ≥ √k`, at any vertex at least
+  `x − (k + 1)/√k > 0` (`k ≥ 1`). **`root_bound`** with `mu_neg`.
+- **`no_hole`**: `flux_average` over `ℂ`, `real_roots`, `map_mu` with `Complex.ofRealHom`, `root_bound` at `k = q`, and
+  `ramanujan_one_well`. `pos_above_edge`, `band_free` (with `band_eq`), `no_condensate` (with `edge_lt_photon`).
+- `brandt167_deg`: every class of `B₂(167)` has at most three neighbours (`decide`); **`brandt167_no_hole`**.
+
+**What it teaches.** Strong coupling, every flux averaged, is the monomer–dimer gas, and its Lee–Yang theorem, Heilmann and
+Lieb's, keeps every root at or below the edge where the hole's well is born: averaged over the fluxes a network holds neither a
+condensate nor a metastable hole, with no arithmetic input. Both can only come from the cycles, the zero-flux sector. In the
+chemical-potential reading (`ramanujan_iff_imaginary`) the flux is an imaginary potential through each cycle; the average over it is
+what the Yang–Mills box calls its zero-flux sector. Numerically (not in Lean): on the gauge-coupling path from this average to the
+network, a bias `w` on every link, the polynomials stayed real-rooted at 167, 197 and 263, where the uniform cycle activity of
+receipt 317 does not, and only the condensate left the band, crossing `2√2` at `w ≈ 0.78`, `0.80`, `0.775`. Of the flux sectors
+themselves, 136 of 256, 432 of 512 and 3024 of 4096 lie wholly inside the band.
+
+**Triviality.** `flux_average` is the expectation of a determinant over independent signs, `mu_erase` a bijection of involutions,
+`halfPlane` and `bound` Heilmann and Lieb's induction. What is not put in: that the strong-coupling average of a network over its
+fluxes is this polynomial, and that its root bound is the lower edge of the hysteresis band.
+
+**Not here.** Real-rootedness along the gauge-coupling path (Marcus, Spielman and Srivastava's interlacing families), which would give
+a flux sector wholly inside the band for every network; weighted multigraphs (the symmetrized Brandt operator, whose bound needs the
+weighted degree); the zero-flux network, whose second root at the edge is Eichler–Deligne.
+
+## 178. The primes' potential, one function, 2026-12-28
+
+Tom: "Prove the single V(w)". `Vendor/Whole/Dec28/SerreLaw/WeilJoin.lean` (§173's file), 11 theorems and 2 definitions more,
+7 more with `#print axioms`, standard axioms, built under memguard.
+
+**What was there.** §173's `weilForm_eq_potential` (`W_x(g) = archPart g + E(g/Φ) − Σ_n (Λ(n)/√n) ∫ g² (Φ(w + log n) + Φ(w − log n))/Φ(w)`);
+§169's `phi_le_bound`, `phi_tail` and the step `Λ(n)/√n ≤ log n ≤ n` of `summable_primeEdge`; Mathlib's
+`integral_tsum_of_summable_integral_norm` and `IsCompact.exists_isMinOn`.
+
+**The proof.**
+- **`phi_exp_bound`**: `Φ(t) ≤ D e^{−k|t|}` for every `t`, with `D = C + B e^{kT}`: the tail beyond `T`, the bound `B` inside.
+- **`primePot_le`**: on `|w| ≤ R`, `|w ± log n| ≥ log n − R`, so `Φ(w ± log n) ≤ D e^{3R} n^{−3}`; `Φ ≥ m > 0` on `[−R, R]` (its
+  minimum on a compact set); `Λ(n)/√n ≤ n`. So each term is at most `(2D e^{3R}/m) n^{−2}`, uniformly in `w`.
+- **`summable_primePot`**, **`primePotential_nonneg`**, **`primePotential_even`**: `V(w)` converges at every point, is `≥ 0`, and
+  `V(−w) = V(w)` by the evenness of `Φ`.
+- **`tsum_integral_primePot`**: for `g` continuous and supported in `[−R, R]`, `∫ ‖g² · term_n‖ ≤ K n^{−2} ∫ g²`, so the sum over
+  `n` passes under the integral: `Σ_n (Λ(n)/√n) ∫ g² (Φ(w + log n) + Φ(w − log n))/Φ(w) = ∫ g² V`.
+- **`weilForm_eq_primePotential`**: `W_x(g) = archPart g + E(g/Φ) − ∫ g(w)² V(w) dw` for every window. **`rh_iff_potential`**: RH iff
+  `∫ g² V − archPart g ≤ E(g/Φ)` on every window; **`potential_bound`** from `RH.riemann_hypothesis`.
+
+**What it teaches.** The Weil form of a window is `archPart + (jump energy) − ⟨g, V g⟩`: two positive kinetic terms, the
+archimedean form and the networks' Hecke jump energy, against one attractive potential `−V`. `V` is a lattice of sites at
+`± log n`, weighted `Λ(n)/√n`, each site the kernel moved there and divided by the kernel. RH on windows is stability of this
+one-particle Hamiltonian: no window has negative energy. The two prime terms are large and cancel: `E(g/Φ) − ∫ g² V =
+−2 primeComb x g` exactly (`primeEnergy_eq`), with no `Φ` left. Reading, not proved: the sites `log n ≈ |w|` dominate `V(w)`,
+which grows like `Φ(0)/Φ(w)`, so like `e^{π e^{2|w|}}`, and the jump energy of `g/Φ` carries the same growth; the networks deliver
+the one large positive term, and the comb is what is left between it and the potential.
+
+**Triviality.** `V` is a genuine function, the swap is a theorem (summable integral norms), and `weilForm_eq_primePotential` is
+an identity; read back through `primeEnergy_eq` it is the Weil form's own `archPart − 2 primeComb`, the comb written as a
+difference of two positive terms. `rh_iff_potential` restates `StabilityHypothesis` through it. `potential_bound` is RH read on
+the potential.
+
+**Not here.** Continuity of `V` (locally uniform convergence, from the same bound), the growth of `V` above, and a bound of
+`∫ g² V` by `archPart g + E(g/Φ)` that does not pass through RH.

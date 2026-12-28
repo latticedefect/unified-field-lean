@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec28.Hysteresis.Bose
+import Vendor.Whole.Dec28.Hysteresis.HeilmannLieb
 
-/-! The axioms of `RH.Hysteresis` (`DoubleWell.lean`, `Ladder.lean`, `Bose.lean`): each prints `propext`, `Classical.choice`, `Quot.sound`. -/
+/-! The axioms of `RH.Hysteresis` (`DoubleWell.lean`, `Ladder.lean`, `Bose.lean`) and of `RH.FluxAverage` (`FluxAverage.lean`, `HeilmannLieb.lean`): each prints `propext`, `Classical.choice`, `Quot.sound`. -/
 
 #print axioms RH.Hysteresis.edge_pos
 #print axioms RH.Hysteresis.edge_sq
@@ -76,3 +77,32 @@ import Vendor.Whole.Dec28.Hysteresis.Bose
 #print axioms RH.Hysteresis.vacuum_condenses
 #print axioms RH.Hysteresis.vacuum_purity
 #print axioms RH.Hysteresis.hagedorn_bose
+#print axioms RH.FluxAverage.invol_empty
+#print axioms RH.FluxAverage.mu_empty
+#print axioms RH.FluxAverage.mul_self_apply
+#print axioms RH.FluxAverage.filter_fixed
+#print axioms RH.FluxAverage.term_fixed
+#print axioms RH.FluxAverage.swap_mul_mem
+#print axioms RH.FluxAverage.swap_mul_mem'
+#print axioms RH.FluxAverage.term_swap_mul
+#print axioms RH.FluxAverage.mu_erase
+#print axioms RH.FluxAverage.mu_neg
+#print axioms RH.FluxAverage.map_mu
+#print axioms RH.FluxAverage.flip_mul_self
+#print axioms RH.FluxAverage.entry_eq
+#print axioms RH.FluxAverage.prod_flip_involution
+#print axioms RH.FluxAverage.sum_noninvolution
+#print axioms RH.FluxAverage.flux_average
+#print axioms RH.FluxAverage.halfPlane
+#print axioms RH.FluxAverage.real_roots
+#print axioms RH.FluxAverage.bound
+#print axioms RH.FluxAverage.root_bound
+#print axioms RH.FluxAverage.no_hole
+#print axioms RH.FluxAverage.pos_above_edge
+#print axioms RH.FluxAverage.band_free
+#print axioms RH.FluxAverage.no_condensate
+#print axioms RH.FluxAverage.brandt167_symm
+#print axioms RH.FluxAverage.brandt167_01
+#print axioms RH.FluxAverage.brandt167_diag
+#print axioms RH.FluxAverage.brandt167_deg
+#print axioms RH.FluxAverage.brandt167_no_hole

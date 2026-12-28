@@ -5779,3 +5779,31 @@ the leg's local data: étale trace `a_p` and determinant `p` (`local_legs`, `fre
 **What it says.** The root is purity, degree by degree: the vacuum is `H⁰ ⊕ H²`, a state is `H¹`, and every proved instance
 of the root has the one input `InCohomology`. The open instances are the steps with no variety behind them. Corrected the
 same pass: the trace half of 10.199 was already the Fermat tree's.
+
+### 10.207 The 28th: the flux average and Heilmann–Lieb, joined to the band
+
+Tom: "Prove both and join". `Hysteresis/{FluxAverage, HeilmannLieb}.lean` (29 theorems with `#print axioms`, standard axioms or fewer,
+built under memguard).
+
+**What is proved.** Averaged over a `ℤ₂` flux on every edge, the characteristic polynomial of a network is its matching polynomial
+(`RH.FluxAverage.flux_average`, Godsil–Gutman). Its roots are real (`real_roots`, Heilmann–Lieb's half-plane theorem) and, for degree
+at most `q + 1`, inside `[−2√q, 2√q]` (`root_bound`). Joined to `10.196`'s band: every root of the flux average has one well, and the
+average is positive in the hysteresis band and at the vacuum (`no_hole`, `band_free`, `no_condensate`); at level 167 for the graph
+under `B₂(167)` (`brandt167_no_hole`).
+
+**What it says.** At strong coupling the network has no condensate and nothing metastable, by a Lee–Yang theorem alone; the
+condensate and anything in the band come from the cycles.
+
+### 10.207 The 28th: the primes' potential is one function
+
+Tom: "Prove the single V(w)". `SerreLaw/WeilJoin.lean` (7 more theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** The primes' potentials add to one function, `V(w) = Σ_n (Λ(n)/√n)(Φ(w + log n) + Φ(w − log n))/Φ(w)`, finite,
+nonnegative and even; its terms are `O(n^{−2})` uniformly on compact sets, so the sum passes under the integral, and for every
+window `W_x(g) = archPart g + E(g/Φ) − ∫ g(w)² V(w) dw` (`RH.SerreLaw.weilForm_eq_primePotential`). RH is
+`∫ g² V − archPart g ≤ E(g/Φ)` on every window (`rh_iff_potential`).
+
+**What it says.** The Weil form is the energy of one particle: kinetic energy from the archimedean place and from the Hecke walks
+on the supersingular networks, against an attractive potential with a site at every `± log p^k`. RH on windows is the stability
+of that particle. The jump energy and the potential are both large and cancel to the comb, `E(g/Φ) − ∫ g² V = −2 primeComb x g`:
+the networks supply the positive half of that difference.

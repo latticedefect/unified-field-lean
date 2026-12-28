@@ -15461,6 +15461,8 @@ import Vendor.Whole.Dec28.SerreLaw.WeilJoin
 import Vendor.Whole.Dec28.Hysteresis.DoubleWell
 import Vendor.Whole.Dec28.Hysteresis.Ladder
 import Vendor.Whole.Dec28.Hysteresis.Bose
+import Vendor.Whole.Dec28.Hysteresis.FluxAverage
+import Vendor.Whole.Dec28.Hysteresis.HeilmannLieb
 import Vendor.Whole.Dec28.Hysteresis.Axioms
 import Vendor.Whole.Dec28.WeilRoots.Axioms.WeilRoots
 import Vendor.Whole.Dec28.WeilRoots.WeilRoots

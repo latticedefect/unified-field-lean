@@ -1859,6 +1859,14 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   Ramanujan's bound condenses onto the vacuum as it cools, in the sense of the Yang–Mills box's `RH.Condensation.Condensed`, with
   uncondensed fraction `(h − 1)(2√q/(q + 1))^(2n)`, the ratio of the band's ends (`vacuum_condenses`, `vacuum_purity`); and the
   winding mode of the gauge theory on `S³` condenses at the photon rung (`hagedorn_bose`).
+- **Averaged over every flux, a network has no condensate and no metastable hole.** A `ℤ₂` flux on every edge of a network (the
+  centre flips of the Yang–Mills box, on a graph) averages `det(x − A)` to the matching polynomial (`RH.FluxAverage.flux_average`,
+  Godsil–Gutman, over any commutative ring). Heilmann and Lieb's half-plane theorem, the Lee–Yang theorem of the monomer–dimer gas,
+  makes its roots real (`halfPlane`, `real_roots`), and their bound puts them in `[−2√k, 2√k]` for degree at most `k + 1`
+  (`bound`, `root_bound`), with no arithmetic input. Joined to the band: for a network of degree at most `q + 1` every root of the
+  flux average is real, inside Ramanujan's interval, with one well (`no_hole`), and the average is positive in the hysteresis band
+  and at the vacuum (`band_free`, `no_condensate`); at level 167 for the graph under `B₂(167)` (`brandt167_no_hole`). Tom's
+  receipts 316–317 found the first half on the Brandt networks in September.
 - **One inversion, from the universe to the codes to `a + b = c`.** `r ↦ a²/r` exchanges the two horizons of any hole. The
   same map is the swap of the two sheets of Boyle and Turok's universe, the Frobenius swap `α ↦ q/α`, and the shift of a
   bit: the rows of OpenAI's one-bit tensor are exactly the characters of that swap
@@ -2226,6 +2234,12 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   The Riemann hypothesis is the statement that the jump energy pays for the potential beyond the archimedean part,
   `diagEnergy(g/Φ) − archPart g ≤ E(g/Φ)` on every window (`rh_iff_network`, through `RH.Hub.hub`), and that holds
   (`network_bound`, from `RH.riemann_hypothesis`).
+  **One potential** (same file): the primes' potentials add to a single function,
+  `V(w) = Σ_n (Λ(n)/√n)(Φ(w + log n) + Φ(w − log n))/Φ(w)`, finite at every point, nonnegative and even (`primePotential`), its
+  terms `O(n^{−2})` uniformly on compact sets because `Φ` sits under one exponential `D e^{−3|t|}` on the whole line
+  (`phi_exp_bound`, `primePot_le`), so the sum passes under the integral (`tsum_integral_primePot`) and
+  **`W_x(g) = archPart g + E(g/Φ) − ∫ g(w)² V(w) dw`** for every window (`weilForm_eq_primePotential`). RH is
+  `∫ g² V − archPart g ≤ E(g/Φ)` on every window (`rh_iff_potential`, `potential_bound`).
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage
