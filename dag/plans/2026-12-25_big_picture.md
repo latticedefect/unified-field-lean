@@ -4869,3 +4869,12 @@ Tom: "Two runs", "Extend the run identity to cycles with two odd runs; no numeri
 **What is proved.** A loop that goes up in two separate runs of odd steps has two starting points, one for each run. Each run multiplies its start, plus one, by `3/2` per step, and the halvings that follow bring it down to the other start; written out, that is two equations between the two starts (`tworun_eq₁`, `tworun_eq₂`). Multiplying them gives the loop's heat `K log 2 − m log 3` below three over the smaller start (`tworun_logForm_lt`, `tworun_small_start`). The two-log floor keeps the heat from being tiny, so the smaller start is bounded; a run of `k` odd steps needs its start one below a multiple of `2^k`, so the runs are bounded too; and then the whole loop is at most `1.1·10¹⁴` steps long (`tworun_bound`). No computer check is used.
 
 **What is not proved.** That `1 → 2 → 1` (gone round twice) is the only such loop, and anything about loops with three or more runs.
+
+### 10.135 The 27th, LXIII: Tom's surface is the CM torus's square
+
+Tom: "we have done this", to a record that said no body in the tree builds divisors on a product of curves. `CMTorus/TomSurface` (5 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**One lattice.** Tom's surface `C × C` (`BsdRank`, the 20th) has the graphs of the powers of Frobenius with intersections `2, t, t² − 2, …` and Weil's positivity. On `E × E` at a CM corner the graphs of the powers of the complex multiplication have the same numbers (`graph_powers_numbers`), and Tom's positivity is the Hodge index there (`graphPositive_of_end`, `ramanujan_of_end`).
+The rank proof's own divisors on `E × E` and `Eⁿ`, and the Hodge index on Pic of a surface from the 1st (`Nov01/Hodge` §3), are the other two bodies with the surface.
+
+**What is not proved.** That lattice against the rank proof's `Pic(E × E)`, which has no intersection pairing to compare with, and the Hodge classes on `Eⁿ` in codimension two or more.

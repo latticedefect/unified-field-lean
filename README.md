@@ -1088,6 +1088,10 @@ same object:
   `eichler_weights_aut`). The Legendre curves of Turok's `x = 3` and `x = 0` universes are the curves of `ℤρ + ℤ` and
   `ℤi + ℤ` (`turok_three_iso`, `turok_zero_iso`); `j` is a complete invariant of lattices up to scaling
   (`jLattice_eq_iff`); and the Hodge locus is countable and dense in `ℍ` (`hodge_locus_countable`, `hodge_locus_dense`).
+- **Tom's surface is the CM torus's square.** The Frobenius graphs of Tom's `C × C` (`RH.BsdRank`, with intersections
+  `2, t, t² − 2, …` and Weil's positivity `GraphPositive t ↔ t² ≤ 4`) are, on `E × E` at a CM corner, the graphs of the
+  powers of the complex multiplication, with the same numbers (`RH.CMTorus.HodgeLocus.graph_powers_numbers`); Tom's
+  positivity is the Hodge index there (`graphPositive_of_end`, `ramanujan_of_end`).
 - **For the first object, every statement of the picture is a theorem.** The tree holds 86 theorems of the form "the
   Riemann hypothesis holds exactly when `X`", written in October and November with `X` a statement about holes, light
   cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of all 86 against the
