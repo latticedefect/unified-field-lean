@@ -152,12 +152,26 @@ tr:target td{background:var(--live-bg)}
 #tip .mono{font-size:12px}
 footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
 </style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+@media (max-width:700px){details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
 </head>
 <body>
 <header>
   <h1>Routes to RH</h1>
   <nav class="sec"><a href="#map-s">Map</a><a href="#routes-s">Routes</a><a href="#kinds-s">Open inputs</a><a href="#new-s">Latest</a><a href="#other-s">Off the routes</a></nav>
-  <details><summary>Pages ▾</summary><nav><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="notebook.html">Notebook</a><a href="gallery.html">Gallery: the pictures the proofs make</a><a href="dec25.html">New in Lean: 25 December</a><a href="roots.html">Root I and Root II, in 3D</a><a href="index.html#/live">Statement graph</a><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="shtuka.html">Shtuka</a><a href="shtuka3d.html">Shtuka in 3D</a><a href="brandt.html">Brandt joins</a><a href="tower.html">Tower</a><a href="levels.html">Levels</a><a href="step.html">Step</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="projection.html">Leech, projected</a><a href="integers.html">The integers</a><a href="frey3d.html">Frey curve over Spec ℤ</a><a href="results.html">New results</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="dec13.html">New in Lean: 13 December</a></nav></details>
+  <details class="vpages"><summary>Pages ▾</summary><nav><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="notebook.html">Notebook</a><a href="gallery.html">Gallery: the pictures the proofs make</a><a href="dec25.html">New in Lean: 25 December</a><a href="roots.html">Root I and Root II, in 3D</a><a href="index.html#/live">Statement graph</a><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="shtuka.html">Shtuka</a><a href="shtuka3d.html">Shtuka in 3D</a><a href="brandt.html">Brandt joins</a><a href="tower.html">Tower</a><a href="levels.html">Levels</a><a href="step.html">Step</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="projection.html">Leech, projected</a><a href="integers.html">The integers</a><a href="frey3d.html">Frey curve over Spec ℤ</a><a href="results.html">New results</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="dec13.html">New in Lean: 13 December</a></nav></details>
 </header>
 <main>
 
@@ -401,6 +415,17 @@ if (location.hash.startsWith('#r-') || location.hash.startsWith('#rc-')){ const 
 // the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
 { const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
   const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
 </script>
 </body>
 </html>
