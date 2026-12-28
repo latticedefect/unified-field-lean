@@ -4604,3 +4604,49 @@ Tom: "it should" (carry the network's root over), "if it just the brandt it onny
 **What it teaches.** The network gives the lattice its one-link number exactly, and through the four-link orbit a bound on every excitation in every volume; what the lattice still owes is the vacuum's share on one box, the open link. The network gives the waves nothing pointwise, only its closure: no Jacquet–Langlands map carries a definite quaternion algebra's forms to the level-1 waves, which are principal series at `∞` ([classical]).
 
 **Triviality.** `link_is_network` is `link_mass` divided out; `band_of_mem_closure` is the closedness of the band. The content is the direction: what is proved on the network bounds the lattice's excitations and every limit of network values. **Not here:** the box inequality at weak coupling (the crude form fails there, its factor `e^{96 L₀⁴ β}` grows); `NetworkDense` (Serre 1997, not in the tree: no statement after searching `kesten`, `equidistrib`, `plancherel`); the definite `U(N)` network's root.
+
+## 126. Every Hodge class of `Eⁿ` is a product of divisors at every shape: the `sl₂` reduction and the first fundamental theorem for `SL₂`, 2026-12-27
+
+Tom: "Write the non-CM case", "sl₂ reduction, then SL₂ first fundamental theorem on ⋀(ℂ²⊗ℂⁿ)". `Vendor/Whole/Dec27/CMTorus/{HodgeDer, HodgeSl2, HodgeFFT, HodgeStep, HodgeInv, HodgeAllShapes}.lean`, `RH.CMTorus.HodgeRing`, 152 theorems with `#print axioms`, standard axioms, built under `scripts/memguard.sh`.
+
+**Found.** §120's search: no SL₂ invariant theory, no Mumford–Tate group and no derivations on an exterior algebra in any Lean on disk. Used by name:
+- from Mathlib: `CliffordAlgebra.contractLeft` and `left_induction`, `Module.Basis.ExteriorAlgebra`, `Module.End.eigenvectors_linearIndependent'`, `GradedRing.proj`;
+- from the tree: `HodgeRing` (`Hdg`, `Hpq`, `RatCoord`, `descent`, `Dc`, `Sc`), `HodgeLocus.IsCM`, and §120's `riemannClass_hermPair_D`.
+
+**The `sl₂`** (`HodgeDer.lean`).
+- `der A = Σₖ ι(A bₖ)·(bₖ* ⌋ ·)` is the derivation of `⋀` extending an endomorphism `A` (`der_ι_mul`, `der_mul`), and `[der A, der B] = der [A, B]` (`der_comm`).
+- With `E: α ↦ β`, `F: β ↦ α`, `H: α ↦ α, β ↦ −β`: `[F, E] = H`, `[H, E] = −2E`, `[H, F] = 2F`.
+- `K = Re τ H + E − |τ|² F` is `Im τ` times the complex structure. It sends `dz ↦ i Im τ dz` and `dz̄ ↦ −i Im τ dz̄` (`K_e`, `K_eb`), so it kills `H^{p,p}` (`der_K_Hpq`).
+- `E`, `F`, `H` keep rational classes rational (`der_ratH`).
+
+**The reduction** (`HodgeSl2.lean`, `sl2_kills`). Let `x` be a Hodge class. Then `u = Hx`, `v = Ex`, `w = Fx` are rational and `Re τ u + v − |τ|² w = 0`. Off the corners `Re τ` and `|τ|²` are not both rational (`isCM_of_rat`), which leaves three cases:
+1. **`Re τ` rational.** Then `w = 0` and `v = −Re τ u` (`prim2`), and `[H, F]`, `[F, E]` give `u = 0`.
+2. **`|τ|² = q₀ + q₁ Re τ`.** Then `v = q₀w` and `u = q₁w`, and the three brackets give `(4q₀ + q₁²)w = 0`. The factor is not `0`, because `q₀ + q₁ Re τ − (Re τ)² = (Im τ)² > 0`.
+3. **`1, Re τ, |τ|²` independent over ℚ.** Then `u = v = w = 0` (`prim3`).
+
+So off the corners every Hodge class is killed by all of `sl₂`.
+
+**The first fundamental theorem** (`HodgeFFT.lean`, `HodgeStep.lean`, `HodgeInv.lean`, `fft`). Every `sl₂`-invariant of `⋀(ℂ² ⊗ ℂⁿ)` is a polynomial in the `Dᵢⱼ`. The proof goes through the highest-weight vectors: if `Fy = 0` and `Hy = ky`, then `y ∈ span(α_I)·ℂ[D]` with `|I| = k` (`fft_cov`), by induction on `n`.
+- Write `y = y₀ + αₙy₁ + βₙy₂ + αₙβₙy₃` with the `yᵢ` in `Λ(n−1)`. This decomposition exists by left induction (`dec_exists`) and is unique, by contracting with `αₙ*` and `βₙ*` (`dec_eq_zero`).
+- On this form, `F = (Fy₀, Fy₁ + y₂, Fy₂, Fy₃)` and `H = (Hy₀, Hy₁ + y₁, Hy₂ − y₂, Hy₃)` (`Fo_dec`, `Ho_dec`).
+- `y₁ + (k+1)⁻¹Ey₂` is a highest-weight vector of weight `k − 1`.
+- The middle term closes by `αₙE(α_J) − |J|βₙα_J = D_{j₀n}α_{J'} − α_{j₀}(αₙE(α_{J'}) − |J'|βₙα_{J'})` (`pol`).
+- A highest-weight vector of negative weight is `0` (`neg_weight_zero`): `FEʲ⁺¹y = (j+1)(k−j)Eʲy`, and eigenvectors of distinct eigenvalues are independent in the finite-dimensional `Λ n`.
+- The grading puts a degree-`2p` invariant in `(span D)^p` (`Dalg_homog`), and descent makes it rational.
+
+**The result.**
+- `hodge_noncm`: off the corners every Hodge class is a ℚ-combination of products of the `Dᵢⱼ`, and `Hdg¹ = span_ℚ(Dᵢⱼ)` (`Hdg_one_noncm`).
+- **`hodge_classes_generated_by_divisors_all`**: for every `τ ∉ ℝ`, `Hdg^p ⊆ (span_ℚ Hdg¹)^p`.
+- **`hodge_classes_generated_by_line_bundles_all`**: the same with grh-compact's line-bundle classes (§120), since each `Dₖₗ` is the class of a real Hermitian pair at every shape.
+
+**What it teaches.** The Hodge ring of `Eⁿ` is generated in degree 2 at every shape, and the corner and non-corner cases differ in one place. At a corner the Hodge classes are invariants of the complex-structure torus only, and the extra classes `Sᵢⱼ` join the `Dᵢⱼ`. Off the corners rationality forces invariance under the whole `sl₂`, and the `sl₂`-invariants are the `D`-polynomials. Which case holds is decided by the ℚ-linear relations among `1, Re τ, |τ|²`. The one obstruction that appears, `4q₀ + q₁²`, is the discriminant of the quadratic whose positivity at `Re τ` is `(Im τ)² > 0`, the same positivity as the Hodge index. On `E × E`, `Hdg¹` is spanned by `D₁₁, D₂₂, D₁₂` off the corners: rank 3, `HodgeLocus`'s count, now from the other side.
+
+**Triviality.**
+- `fft` is not by construction: `Dalg` is a proper subspace, and the proof uses `pol` and the finiteness of `Λ n`.
+- `sl2_kills` fails at a corner, as it must: `Sᵢⱼ` is a Hodge class there that `E` does not kill. The proof uses non-CM at every case split.
+- The hypotheses are not vacuous: the point class is a Hodge class at every shape.
+
+**Not here.**
+- That `Λ` with `Hpq` is the cohomology of the complex manifold `Eⁿ_τ` with its Hodge decomposition. This is cited, as before.
+- A semicharacter for each form (§120).
+- General abelian varieties. OpenAI's 032 covers the CM ones, with no Lean on disk.

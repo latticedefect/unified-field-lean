@@ -5090,3 +5090,15 @@ Tom: "it should", "if it just the brandt it onny su4", "Write them". `PastExtrem
 **What it teaches.** The quaternions reach `SU(2)` and no further on their own. The lattice owes one box; the waves owe the network's density.
 
 **Where it stops.** The box at weak coupling, the density (Serre's equidistribution, not in the tree), and the `U(N)` network.
+
+### 10.155 The 27th, LXXX: every Hodge class of `Eⁿ` is a product of divisors, at every shape
+
+Tom: "Write the non-CM case", "sl₂ reduction, then SL₂ first fundamental theorem on ⋀(ℂ²⊗ℂⁿ)". `CMTorus/HodgeDer`, `HodgeSl2`, `HodgeFFT`, `HodgeStep`, `HodgeInv`, `HodgeAllShapes` (152 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**Off the corners a Hodge class is `sl₂`-invariant.** The complex structure is `(Re τ H + E − |τ|² F)/Im τ`, and it kills every class of type `(p, p)`. For a rational class, the three images under `H`, `E`, `F` are rational and satisfy one real relation with coefficients `Re τ, 1, −|τ|²`. Off the corners these coefficients are not all rational. Irrationality and the three brackets then force all three images to vanish (`sl2_kills`). The only factor that could fail is `4q₀ + q₁²`, and it is nonzero because `(Im τ)² > 0`.
+
+**The `sl₂`-invariants are the `D`-polynomials.** This is the first fundamental theorem for `SL₂` on `⋀(ℂ² ⊗ ℂⁿ)` (`fft`). Its proof is by induction on `n` through the highest-weight vectors, with the polarization identity `αₙE(α_J) − |J|βₙα_J = Σ ± α_{J∖j}D_{jn}` (`pol`).
+
+**So at every shape `τ ∉ ℝ` every Hodge class of `Eⁿ` is a rational combination of products of divisor classes** (`hodge_classes_generated_by_divisors_all`). The divisor classes are grh-compact's line-bundle classes (`hodge_classes_generated_by_line_bundles_all`). At a corner the extra `Sᵢⱼ` join, off the corners the `Dᵢⱼ` suffice, and on `E × E` that is the rank jump 3 → 4.
+
+**What is not proved.** That the model is the cohomology of the complex manifold `Eⁿ_τ` with its Hodge decomposition (cited); semicharacters for the forms; general abelian varieties.

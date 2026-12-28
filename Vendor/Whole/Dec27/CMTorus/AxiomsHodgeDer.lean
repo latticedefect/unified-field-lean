@@ -1,0 +1,36 @@
+import Vendor.Whole.Dec27.CMTorus.HodgeDer
+
+#print axioms RH.CMTorus.HodgeRing.der_apply
+#print axioms RH.CMTorus.HodgeRing.der_ι_mul
+#print axioms RH.CMTorus.HodgeRing.der_one
+#print axioms RH.CMTorus.HodgeRing.der_algebraMap
+#print axioms RH.CMTorus.HodgeRing.der_ι
+#print axioms RH.CMTorus.HodgeRing.der_mul
+#print axioms RH.CMTorus.HodgeRing.der_add
+#print axioms RH.CMTorus.HodgeRing.der_smul
+#print axioms RH.CMTorus.HodgeRing.der_sub
+#print axioms RH.CMTorus.HodgeRing.der_ext
+#print axioms RH.CMTorus.HodgeRing.der_comm
+#print axioms RH.CMTorus.HodgeRing.der_ιMulti_eigen
+#print axioms RH.CMTorus.HodgeRing.der_ιMulti
+#print axioms RH.CMTorus.HodgeRing.hE_α
+#print axioms RH.CMTorus.HodgeRing.hE_β
+#print axioms RH.CMTorus.HodgeRing.hF_α
+#print axioms RH.CMTorus.HodgeRing.hF_β
+#print axioms RH.CMTorus.HodgeRing.hH_α
+#print axioms RH.CMTorus.HodgeRing.hH_β
+#print axioms RH.CMTorus.HodgeRing.endo_ext
+#print axioms RH.CMTorus.HodgeRing.Fo_Eo
+#print axioms RH.CMTorus.HodgeRing.Ho_Eo
+#print axioms RH.CMTorus.HodgeRing.Ho_Fo
+#print axioms RH.CMTorus.HodgeRing.K_e
+#print axioms RH.CMTorus.HodgeRing.K_eb
+#print axioms RH.CMTorus.HodgeRing.der_K
+#print axioms RH.CMTorus.HodgeRing.der_K_Hpq
+#print axioms RH.CMTorus.HodgeRing.der_ratH
+#print axioms RH.CMTorus.HodgeRing.hE_signed
+#print axioms RH.CMTorus.HodgeRing.hF_signed
+#print axioms RH.CMTorus.HodgeRing.hH_signed
+#print axioms RH.CMTorus.HodgeRing.Eo_ratH
+#print axioms RH.CMTorus.HodgeRing.Fo_ratH
+#print axioms RH.CMTorus.HodgeRing.Ho_ratH

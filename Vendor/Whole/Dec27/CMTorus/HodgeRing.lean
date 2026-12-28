@@ -40,8 +40,9 @@ of `Eⁿ` as this product.
 needs the CM relations to make `Sᵢⱼ` rational and the descent to make the coefficients rational. Off the CM shapes `Sᵢⱼ`
 is not rational and this proof does not apply. The Hodge classes are not zero: the point class is one (`pointClass_ne_zero`).
 
-**Not here.** The non-CM shapes (there the Hodge group is `SL₂` and divisor generation is the first fundamental theorem of
-invariant theory for `SL₂`, not proved here); that `Λ` is the cohomology of the complex manifold `Eⁿ` and that `Hpq` is its
+**Not here.** The non-CM shapes: there a Hodge class is `sl₂`-invariant and divisor generation is the first fundamental
+theorem for `SL₂`, both proved in `HodgeSl2.lean` and `HodgeInv.lean` (`hodge_classes_generated_by_divisors_all` covers
+every `τ ∉ ℝ`). Also not here: that `Λ` is the cohomology of the complex manifold `Eⁿ` and that `Hpq` is its
 Hodge decomposition (the standard description of the cohomology of a complex torus, cited); algebraicity of the divisor
 classes (Lefschetz `(1, 1)`, cited; for `n = 2` it is `RH.CMTorus.HodgeLocus`).
 -/
