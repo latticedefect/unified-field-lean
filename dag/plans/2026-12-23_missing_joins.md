@@ -6561,3 +6561,29 @@ runs the same product loses more, §110's bound grows like `9^r`, which is why t
 **Triviality.** `tworun_one` is a `TwoRun`, so `tworun_simons` is not vacuous; `two_run_failing_prime_all` applies to every
 contracting `(k₁, l₁, k₂, l₂)` other than `(1, 1, 1, 1)`, e.g. `(2, 2, 1, 1)`. The cube and real bounds are proofs; the convergents
 are Sage's, checked by `norm_num`; the small range is the kernel's evaluation of a Boolean. **Not here:** three or more runs.
+
+## 188. The ceiling on a twist's current was in the math; with colours the field carries its tails are Gaussian, 2026-12-28
+
+Tom: "you sure we have this just in the math just look for it". `Vendor/Whole/Dec28/CarriedColour/{Carry, Speed, Ceiling, Lattice}.lean`, `RH.CarriedColour`, 13 statements with `#print axioms`, standard, built under memguard.
+
+**Corrected.** The answer before this pass said that a ceiling of size `1/β` on the fluctuations a twist meets was in neither repository. It was in both, and it is Tom's. The search had gone by textbook names and not by the object, the current of a twist.
+
+**What was there.**
+- ym_gap's `CurrentMoment.current_moment` (2026-11-18): `β ∫ J² w ≤ ‖C‖² speedSq · Z` for the current `J` of an exact twist, for every gauge group, direction, volume and `β ≥ 0`, from the Ward identity `ward_current`. It is on OpenAI's lattice; its last nine
+  modules are not in this build.
+- `RH.SharedLink.variance_flatTwist` (§ of 2026-12-25): for a twist of one plane of plaquettes the variance is `β² curSq Σ w²`, an equality at every scale.
+- Seth's `R35.Ward.ward`, whose weights may read the whole field, and `RH.SharedLink.frame_sum`, where the other links carry the colour of one link.
+- In all of these the colour of the turn is fixed in advance or carried from one link. ym_gap's `PLAN.md` (row R8) asks for tests that are a function of the configuration.
+
+**In Lean.**
+- **`carried_preserving`**: turn each link `l` of a list by `W l U · R l t · (W l U)⁻¹`, the frame `W l U` read from the field. If each frame is blind to its own link and to the links after it, all the turns together keep Haar measure, with no Jacobian; `carried_apply`: each
+  link is turned by its frame at the starting field.
+- **`subgaussian_of_motion`**: a motion that keeps the measure and moves the energy by `t J` up to `b t²/2` has a current with `E e^{sJ} ≤ e^{(b/β)s²/2}`. The partition function does not change under the motion; put `t = −s/β`. No derivative under an integral.
+- **`carried_ceiling`**, **`carried_second_moment`**: for `SU(N)`, all plaquettes of `(ℤ/L)⁴`, every `L` and `β > 0`, the current has Gaussian tails of width `√(price/β)`, and `E J² ≤ price/β`, `price = Σ_p (the turns on ∂p)²`, whatever the frames.
+- **`carried_ceiling_of`** takes any bound on how far each plaquette bends, and **`together`** gives a plaquette whose opposite links turn together the price `0`, when the field carries the colour of the first link to the second along the side between them.
+
+**What it teaches.** A bound of size `1/β` needs only that the turn keeps Haar measure, so the colours may follow the field. The plaquettes along the paths that carry the colour then cost nothing, and a twist is paid for only where two paths to one place disagree, which is the field
+strength. What the bound cannot do is give the gap. The argument uses nothing about the group, so light has the same ceiling: the size of the current does not tell light from gluons. What is left to tell them apart is how the currents of distant places are correlated.
+
+**Triviality.** `pair_frames` and `pair_shared`: two neighbouring links, the second frame `(U x ν)⁻¹` read from the field, meet the hypotheses, and the plaquette between them costs nothing. The constant is right for one link of SU(2) turned at the rate `θ`: the price is `6θ²`, and
+the Ward identity gives `β E J² → 6θ²` as `β → ∞` (on paper). For `price ≥ β` times the largest value of `J²` it says nothing. **Not here:** frames carried round a closed path; the price of a tree of paths across a slab, counted; any correlation between two currents; the gap.

@@ -15503,6 +15503,10 @@ import Vendor.Whole.Dec28.OneTorusChain.HalfPlane
 import Vendor.Whole.Dec28.OneTorusChain.PairDensity
 import Vendor.Whole.Dec28.OneTorusChain.Family
 import Vendor.Whole.Dec28.OneTorusChain.ChainSU3
+import Vendor.Whole.Dec28.CarriedColour.Carry
+import Vendor.Whole.Dec28.CarriedColour.Speed
+import Vendor.Whole.Dec28.CarriedColour.Ceiling
+import Vendor.Whole.Dec28.CarriedColour.Lattice
 import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
 import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin
 import Vendor.Whole.Dec28.SqrtNegSeven.SqrtNegSeven

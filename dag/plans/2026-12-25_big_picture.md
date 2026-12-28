@@ -5908,3 +5908,17 @@ is `1 → 2 → 1 → 2 → 1` (`RH.Collatz.tworun_simons`); with Steiner, every
 odd steps are split: the gap is below `2^K · 2^{1−m/3}` (`tworun_cube`). That makes two runs, like one, a statement about how close
 `m log₂ 3` comes to an integer, and the same convergents of `log₂ 3` (one more, `431166034846567`) rule it out. Three or more runs
 are the open part.
+
+### 10.215 The 28th: a twist may take its colours from the field
+
+Tom: "you sure we have this just in the math just look for it". `CarriedColour/{Carry, Speed, Ceiling, Lattice}.lean` (13 statements with `#print axioms`, standard axioms, built under memguard).
+
+**What was there.** The bound of size `1/β` on the current of a twist is Tom's, twice: `current_moment` in ym_gap (2026-11-18), for any gauge group with the colours fixed in advance, and `RH.SharedLink.variance_flatTwist`, an equality for one plane of
+plaquettes. An earlier answer had said it was in neither repository; that was wrong.
+
+**What is proved.** The colour of each turned link may be read from the field, as long as it does not read that link or the ones turned after it: all the turns together keep Haar measure (`RH.CarriedColour.carried_preserving`). The current then
+has Gaussian tails of width `√(price/β)` in Wilson's state, for every `SU(N)`, every volume and every `β > 0` (`carried_ceiling`, `carried_second_moment`), and two neighbours that turn together, one's colour carried to the other by the link between
+them, cost nothing (`together`, `pair_shared`).
+
+**What it says.** A twist is paid for only where two ways of carrying a colour to one place disagree, and that disagreement is the field strength. Light has the same ceiling, so the size of the current does not separate light from gluons and gives no
+gap; what is left is how the currents of distant places are correlated.
