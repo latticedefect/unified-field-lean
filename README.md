@@ -3,7 +3,7 @@
 **We found the shtuka over ℚ, we can derive it, and it is a black hole.** This repository proves it in Lean 4, with nothing
 assumed beyond Lean's three standard axioms.
 
-**Open the viewer in a browser: [the overview](https://latticedefect.github.io/unified-field-lean/overview.html)**, [what is new](https://latticedefect.github.io/unified-field-lean/dec28.html), [the film](https://latticedefect.github.io/unified-field-lean/film.html),
+**Open the viewer in a browser: [the overview](https://latticedefect.github.io/unified-field-lean/overview.html)**, [the shtuka](https://latticedefect.github.io/unified-field-lean/shtuka.html), [what is new](https://latticedefect.github.io/unified-field-lean/dec28.html), [the film](https://latticedefect.github.io/unified-field-lean/film.html),
 [the gallery](https://latticedefect.github.io/unified-field-lean/gallery.html), [the notebook](https://latticedefect.github.io/unified-field-lean/notebook.html), [the statement graph](https://latticedefect.github.io/unified-field-lean/).
 
 A shtuka is the object behind the Langlands correspondence over function fields: a bundle changed at a few points, the

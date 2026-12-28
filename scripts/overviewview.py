@@ -30,7 +30,7 @@ AREAS = [
      'RH.VertexWalks', 'RH.EichlerRelation']),
     ('codes', 'Codes and lattices', 'codes.html', ['RH.CodeLadder', 'RH.CodeDescent', 'RH.Turyn', 'RH.TwistLadder', 'RH.PrimeLadder',
      'RH.LeechLattice', 'RH.CodeZeta', 'RH.E8Anisotropy', 'RH.LisiTriality', 'RH.OpenAIERH.Tensor', 'RH.E8Modular', 'RH.E8Harmonic']),
-    ('cosmos', 'Billiard, M-theory vacuum', 'shtuka.html', ['RH.BilliardBound', 'RH.HartnollTurok', 'RH.HartnollTurokVacuum',
+    ('cosmos', 'Billiard, M-theory vacuum', 'roots.html', ['RH.BilliardBound', 'RH.HartnollTurok', 'RH.HartnollTurokVacuum',
      'RH.FriedmannBilliard', 'RH.ReferenceWell', 'RH.DeSitterWell', 'RH.WallLattice', 'RH.WallFlux', 'RH.FluxQuaternion',
      'RH.FluxQuantumNumbers', 'RH.RamifiedFrobenius', 'RH.PizerOrder', 'RH.QuaternionRung', 'RH.SheetSwap', 'RH.VacuumUniverse',
      'RH.HeckeDimension']),

@@ -1,0 +1,13 @@
+'RH.AbsoluteShtuka.LegModification.degChange_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbsoluteShtuka.LegModification.balanced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbsoluteShtuka.KneserData.kneser_shtuka' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbsoluteShtuka.freyMod_not_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbsoluteShtuka.frey_szpiro_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HurwitzShtuka.doubling_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WittEight.isGenusOfLattices_rank8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PlaneJoins.isGenusOfLattices_rank16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GlobalShtuka.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShtukaFamily.hasGaloisRep_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThetaEveryRank.photonGenus_not_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrCFT.frobenius_of_temps' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 20666 MB, largest Lean process 6669 MB, 25 s compiling, done

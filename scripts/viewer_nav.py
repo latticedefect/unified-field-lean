@@ -15,19 +15,22 @@ import glob, html, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VIEW = os.path.join(ROOT, 'dag', 'viewer')
 
-PAGES = [('overview.html', 'Overview'), ('film.html', 'The film'), ('notebook.html', 'Notebook'), ('gallery.html', 'Gallery: the pictures the proofs make'), ('dec28.html', 'New in Lean: 27 and 28 December'), ('dec25.html', 'New in Lean: 25 December'), ('roots.html', 'Root I and Root II, in 3D'),
+PAGES = [('overview.html', 'Overview'), ('film.html', 'The film'), ('notebook.html', 'Notebook'), ('shtuka.html', 'The shtuka over ℚ'), ('gallery.html', 'Gallery: the pictures the proofs make'), ('dec28.html', 'New in Lean: 27 and 28 December'), ('dec25.html', 'New in Lean: 25 December'), ('roots.html', 'Root I and Root II, in 3D'),
          ('index.html#/live', 'Statement graph'), ('math.html', 'RH as mathematics'), ('routes.html', 'Routes'),
          ('zeros.html', 'Zeros'), ('cusp.html', 'Photon and cusp'), ('holes.html', 'Holes'), ('torus.html', 'Holes, tori and ζ'),
-         ('physics.html', 'The physics'), ('kerr.html', 'Kerr'), ('flow.html', 'Flow'), ('shtuka.html', 'Shtuka'),
-         ('shtuka3d.html', 'Shtuka in 3D'), ('brandt.html', 'Brandt joins'), ('tower.html', 'Tower'), ('levels.html', 'Levels'),
+         ('physics.html', 'The physics'), ('kerr.html', 'Kerr'), ('flow.html', 'Flow'), 
+         ('brandt.html', 'Brandt joins'), ('tower.html', 'Tower'), ('levels.html', 'Levels'),
          ('step.html', 'Step'), ('loops.html', 'Loops'), ('orbits.html', 'Orbits'), ('unfold.html', 'Unfold'),
-         ('codes.html', 'Codes'), ('geometry.html', 'Geometry'), ('projection.html', 'Leech, projected'),
-         ('integers.html', 'The integers'), ('frey3d.html', 'Frey curve over Spec ℤ'), ('results.html', 'New results'),
+         ('codes.html', 'Codes'), ('geometry.html', 'Geometry'), 
+         ('frey3d.html', 'Frey curve over Spec ℤ'), ('results.html', 'New results'),
          ('new.html', 'New in Lean: 20 and 21 November'), ('dec13.html', 'New in Lean: 13 December')]
 
 # the pages with no header of the common kind: the menu's place on the window, or None for the end of the page's own header
-PLACE = {'frey3d.html': 'top:12px;right:14px', 'integers.html': 'top:19px;left:229px', 'projection.html': 'top:19px;left:229px',
-         'shtuka3d.html': 'top:19px;left:197px', 'shtuka.html': None}
+PLACE = {'frey3d.html': 'top:12px;right:14px', 'sketch_integers.html': 'top:19px;left:229px', 'sketch_projection.html': 'top:19px;left:229px',
+         'sketch_shtuka3d.html': 'top:19px;left:197px', 'sketch_shtuka.html': None}
+# pages kept in the repository as they were, not in the menu and not published (.github/workflows/viewer.yml). Tom 2026-12-28, of the shtuka and
+# Leech pages: "seems misplaced and a bad page a crank share vs. a notesbook"
+SKETCH = 'sketch_'
 
 MENU = re.compile(r'(<details)(?: class="vpages")?(><summary>Pages ▾</summary>\s*<nav\b[^>]*>)(.*?)(</nav>\s*</details>)', re.S)
 OWN = re.compile(r'<(style|script) id="vnav-(?:css|js)">.*?</\1>\n', re.S)
@@ -76,7 +79,7 @@ def give_menu(page, s):
 def main():
     have = {os.path.basename(f) for f in glob.glob(os.path.join(VIEW, '*.html'))}
     missing = [h for h, _ in PAGES if h.split('#')[0] not in have]
-    unlisted = sorted(have - {h.split('#')[0] for h, _ in PAGES})
+    unlisted = sorted(h for h in have - {h.split('#')[0] for h, _ in PAGES} if not h.startswith(SKETCH))
     if missing or unlisted:
         sys.exit(f'viewer_nav: PAGES names missing pages {missing}; pages not in PAGES {unlisted}')
     changed = []

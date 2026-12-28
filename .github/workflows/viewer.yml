@@ -34,6 +34,10 @@ jobs:
           sparse-checkout: dag/viewer
           persist-credentials: false
 
+      # sketch_*.html are early drafts, kept in the repository and not published.
+      - name: Leave the sketches out
+        run: rm -f dag/viewer/sketch_*.html
+
       # The pages link to sources as ../../<path>, which works in a checkout but not on the site. Point those at GitHub.
       - name: Point source links at GitHub
         run: |
