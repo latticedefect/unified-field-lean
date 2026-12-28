@@ -15422,6 +15422,8 @@ import Vendor.Whole.Dec27.Collatz.FiveLevels
 import Vendor.Whole.Dec27.Collatz.Axioms.FiveLevels
 import Vendor.Whole.Dec27.Collatz.LoopPoint
 import Vendor.Whole.Dec27.Collatz.Axioms.LoopPoint
+import Vendor.Whole.Dec27.Collatz.LoopDen
+import Vendor.Whole.Dec27.Collatz.Axioms.LoopDen
 import Vendor.Whole.Dec28.CellDefect.Axioms
 import Vendor.Whole.Dec28.CellDefect.Cell
 import Vendor.Whole.Dec28.CellDefect.Glue

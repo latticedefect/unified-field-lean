@@ -5501,3 +5501,16 @@ Tom: "okay that should be big and iwre and discharge a bunch fo stuff", "ihara z
 **What it teaches.** The traces, the walks and the Ihara zeta say one thing: the supersingular networks look locally like the tree, and the count of their short cycles is bounded at every level.
 
 **Where it stops.** Two primes at once, `Tr T_{q^a} T_{r^b}`: the Hecke relation at coprime levels.
+
+### 10.187 The 28th: the loop point's denominator is where a cycle fails
+
+Tom: "pretty cool huh", "how to prove?". `Collatz/LoopDen.lean` (7 theorems with `#print axioms`, standard axioms, built under
+memguard).
+
+**What is proved.** Written in lowest terms, the loop point of a pattern has denominator `G/gcd(G, S)`, the same number as the index
+of the lattice its matrix's eigenvectors span (`RH.Collatz.patLoopPt_den`). So the primes where the cycle test fails are exactly the
+primes in the loop point's denominator (`loop_legs_eq_den`), and a pattern is a cycle exactly when its loop point is a whole number
+(`cycle_iff_den_one`).
+
+**What it says.** One rational number, read at every place: at the real place where it sits against the start decides a drop, at 2
+it agrees with the start to `k` binary digits, and at the primes of the gap its denominator is the obstruction to a cycle.

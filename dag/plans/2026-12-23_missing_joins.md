@@ -5481,3 +5481,25 @@ Tom: "okay that should be big and iwre and discharge a bunch fo stuff", "ihara z
 **What it teaches.** The walk counts, the Ihara zeta and the trace formula are one statement about the supersingular networks: they look locally like the tree. Short cycles are rare, of number bounded by the degree of `Φ_{ℓ^m}(X, X)`, and every normalized count tends to the tree's.
 
 **Not here.** The thesis's two-prime input `ss_fixedPair_limit` (`Tr T_{q^a} T_{r^b}`, `q ≠ r`) needs the Hecke relation at coprime levels, `Res(Φ_q, Φ_{r^b}) = Φ_{q r^b}` (no backtracking); `HeckeCoset.compose` and `resultant_eq` are its pattern. The thesis's RHClose project is not built in this tree, so its statements are compared here, not wired.
+
+## 158. The loop point's denominator is the eigenlattice index; its primes are the legs, 2026-12-28
+
+Tom: "pretty cool huh", "how to prove?". `Vendor/Whole/Dec27/Collatz/LoopDen.lean`, 7 theorems with `#print axioms`
+(`Axioms/LoopDen.lean`), standard axioms.
+
+**What was there.** The loop point and the drop criterion (§155); the eigenlattice index `|G|/gcd(G, S)`, the loop's modification
+and its legs (§147, §149); Mathlib's `Rat.den_divInt`, `Rat.divInt_eq_div`.
+
+**The proof.** With `g = gcd(G, S)`, `S = g s`, `G = g d`, `s` and `d` coprime (`eigenD_mul`, `eigenD_coprime`), so `S/G = s/d` in
+lowest terms, denominator `|d| = |G|/g` (`den_div_int`, `eigenIndex_eq`). **`patLoopPt_den`**: the loop point's denominator is the
+step up of the loop's modification, the eigenlattice index. **`loop_legs_eq_den`**: the legs, the primes of the gap where the cycle
+test fails, are the primes of the loop point's denominator. **`cycle_iff_den_one`**: a pattern with `3^m < 2^K` carries a
+whole-number cycle exactly when its loop point is a whole number. `loopPt_den`: the same for the word of a natural `n`.
+
+**What it teaches.** The loop point is one rational number read at every place. At the real place its position against `n` decides
+whether `n` drops (`drops_iff_loop`); at 2 it is congruent to `n` mod `2^k` (`two_pow_dvd_loop`); at the primes of the gap its
+denominator is the lattice modification of the holonomy, and the primes where it is not integral are the legs. A cycle is a loop
+point that is a whole number and equals its start.
+
+**Triviality.** `den_divInt` and a gcd match; `cycle_iff_den_one` is `pattern_cycle_iff` through it. What is new is the
+identification of the modification's index with the loop point's denominator. **Not here:** any bound on the denominator.
