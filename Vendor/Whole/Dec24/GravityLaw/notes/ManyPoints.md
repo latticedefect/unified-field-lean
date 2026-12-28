@@ -140,7 +140,7 @@ numbers times exponential vectors. The commutator is governed by `∫ h(x)(f'(x 
 
 ## Next step
 
-`ContinuumCore`: `UniformTime` asks for a bound on the energy of `word`, uniform in `n`; by `limit_clustering`, `Clustering` follows from a lower
+`ContinuumCore`: `UniformTime` asks for a bound on the energy of `word`, uniform in `n` (proved 2026-12-28 for insertions of slope at most `C/g_n`: `Vendor/Whole/Dec28/CircleTime/`); by `limit_clustering`, `Clustering` follows from a lower
 bound, uniform in `n`, of `scaleL · (λ_1 − λ_0)`, which `lamN_gap` gives as positive at each `n`; then `SpeedOne` and `Interacting` for the limits.
 `Vendor.lean` does not list this module; it is not one of this module's files.
 

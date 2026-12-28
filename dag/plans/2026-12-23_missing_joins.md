@@ -6065,7 +6065,7 @@ on its edge.
 - `RH.ClosedPolynomial.hasse_3375` (a `sorry`) follows from theorems of this tree, by the degree-2 endomorphism `ω` of `y² = x³ − 35x − 98`: with `t₀² + 7t₀ + 14 = 0` and `u² = 2 + t₀`, `x(ω) = (x + g/(x − t₀))/(2 + t₀)`, `g = −7(3t₀ + 11)`;
   `ω² − tω + 2 = 0`, `t² < 8`, `t` odd from the 2-torsion, so `2ω − t` squares to `−7`, which is `hasse_3375_of_sqrtNegSevenEnd`'s hypothesis. Written the same day, §180.
 - `L(η)` for the cubic character of `ℚ(ω, ∛2)` has no zero right of ½ by `RH.AlpogePortTargets.artinGRH`, given its Euler factors. **Not written.**
-- `ManyPoints.UniformTime` holds for bounded coupling and insertions of bounded slope, one lemma short. **Not written.**
+- `ManyPoints.UniformTime` holds for bounded coupling and insertions of bounded slope, one lemma short. Written the same day, §181, for slope `C/g_n` and any couplings.
 - Nothing in ym_gap for `RamanujanPetersson`, `WaveZerosOnLine`, `LimitsAreArea`, the heat floor or `LatticeCausal`.
 
 **The geometric line, on paper.** ym_gap has its two ends. `SpectralTriple.gap_iff_poincare` and `TripleJoin.sliceRatio_of_slicePoincare` (Tom's Connes work, 2026-11-17): the gap is a Poincaré inequality on a time slice in the vacuum's measure `Ω²`.
@@ -6318,3 +6318,39 @@ Deuring's criterion in both directions, and the count of supersingular roots of 
 
 **Not here.** That the coin formula is the trace of the Brandt matrix `B₂` at every prime level (`trace_eq_ssRoots_q` has it at the 58
 certified levels); the level-`N` `HeckeMatch` statements of §8's list.
+
+## 181. The two uniform bounds of `ContinuumCore`: one is a theorem, the other is about the vacuum, 2026-12-28
+
+From §174's third item. `Vendor/Whole/Dec28/CircleTime/{WordEnergy, VacuumDominates, FieldModulus, CouplingFloor}.lean`, `RH.GravityLaw.CircleTime`, 49 theorems, 33 with `#print axioms`,
+standard axioms, built under memguard. `ContinuumCore T` is **not** proved.
+
+**What was there.** `insertion_energy` (one exponential, any `n`, any coupling), `act_energy_static` (the same induction in real time), `exists_of_coeff`, `heat_hasSum`, `insertion_near_line`,
+`res_nonneg'` and `heatN_nonneg` (positivity, uncoupled tables), `exists_kernel`, `core_coupling_bounded`; the paper argument of `notes/ManyPoints.verify.md` §5a.
+
+**In Lean.**
+- **`heat_energy`**: `e^{−t(H − E₀)}` keeps the form domain and does not raise the energy above the lowest one. **`word_energy`**: with slopes at most `C_v S_n`, `(n + 1) · enN(word w) ≤ S_n² E_w` for
+  every `n` and every coupling. **`time_modulus`**: `|K_n(w, t w) − K_n(w, w)| ≤ t (g_n S_n)² E_w/2L`.
+- **`uniformTime_of_normalised`**: `UniformTime` for slopes at most `C/g_n`, at any positive couplings. **`uniformTime_of_slope`**: for bounded slope and `0 ≤ g_n ≤ G`.
+- **`word_le_vac`**: `|word w| ≤ |vac|` almost everywhere, for every word, every `n`, all couplings and insertions, from **`heat_nonneg`** (the coupled evolution is positive) and its kernel.
+  **`uniformField_iff_vacuum`**: so `UniformField` says only that `⟪vac, e^{iΦ(h)} vac⟫ → 1` as `h → 0`, uniformly in `n`.
+- **`not_uniformField_const`**: `UniformField` does **not** survive for slope alone: the insertions `A n v = n` have slope `0`. **`uniformField_of_gap`**: with the vacuum mean subtracted
+  (`centre`, which keeps the slope) and a uniform gap `γ` it does: `‖(e^{iΦ(h)} − 1) word w‖² ≤ (2L (g_n C)²/γ) sup|h|²` (`field_modulus`).
+- **`continuumCore_of_gap`**: `ContinuumCore T` from positive couplings, centred insertions of slope at most `C/g_n`, `CircleUniformGap`, and `SpeedOne` and `Interacting` in every limit.
+- **`still_of_tendsto_zero`**: where `g_n S_n → 0` every limit stands still, so it has neither `SpeedOne` nor `Interacting`. **`pinned_of_slope`**: insertions of bounded slope inside `ContinuumCore`
+  have `0 < c ≤ g_n ≤ G`; **`critical_of_slope`**: and a lattice gap at most `B/(n + 1)` with `g_n⁻⁴` in a compact set of positive numbers.
+
+**What it teaches.** One estimate decides both ways. The smearing pays `1/n`, the rate is `g_n² n`, and what is left is `(g_n S_n)²`: bounded, the limit is continuous in time; tending to zero, it does not
+move. So the slope `1/g_n`, the field in units of the coupling, is the one scale at which the time is neither lost nor torn, and it is the scale Root II's `Normalised` asks for the Gowdy lattice. The second
+bound was never about words: the evolution is positive and fixes the vacuum, an exponential is a phase, so every word lies under the vacuum and the vacuum's fluctuation is the only one there is. The
+gap that gives `Clustering` bounds that fluctuation, so one input, the gap, now gives two clauses. What is left of `ContinuumCore` is what the limit is, not whether there is one.
+
+**Triviality.** `heat_energy`, `heat_nonneg` and `centred_phase_le` hold for any such operator; the lattice enters through `insertion_energy` with `smear_cost`, `insertion_near_line` and the uniqueness of
+the vacuum. The hypotheses of the two bounds can be met with nothing assumed (`bounds_at_weak`, constant `g` with `g⁻⁴ ≤ epsStar T`), where every limit is trivial (`factorises_of_gap_top`). Whether
+anything meets the hypotheses of `continuumCore_of_gap` is not known.
+
+**On paper, not in Lean.** Bounded slope cannot serve the target: with `g_n ≥ c` the energy per point is bounded, it controls the height in the cusp, so `‖A(z_i) vac‖` is bounded in `n`, which is all §5b of the
+verification uses against `SpeedOne`. For slopes `C/g_n` the same holds along every subsequence with `g_n ≥ c`. So `g_n → 0`. If the gap is uniform too, `field_modulus` makes every field of
+fixed slope a number in the limit: only fluctuations of the size `g_n` are left.
+
+**Still open in `ContinuumCore`.** `SpeedOne`; `Interacting`; `Clustering`, which follows from a uniform gap, at couplings outside the window of `gap_small`. **Not here:** the paper paragraph above; Root II, whose
+coupling depends on the time.

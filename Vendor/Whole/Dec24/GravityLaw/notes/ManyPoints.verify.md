@@ -18,6 +18,8 @@ below; its paper argument is about definitions that are no longer in the module.
 
 ## 5a. `UniformTime` is a hypothesis, and the finite theories give it (paper argument, not in Lean)
 
+Since 2026-12-28 this argument is in Lean: `Vendor/Whole/Dec28/CircleTime/WordEnergy.lean`, `uniformTime_of_normalised`, for insertions of class `C¹` on the table with `g_n · slope ≤ C`.
+
 `Compactness.lean:41` defines `UniformTime`, `:380` puts it into the open Prop `ContinuumCore`. For `C²` insertions with `g_n ‖∇A_{n,v}‖ ≤ G_v` at every `n` (hyperbolic gradient; and
 second derivatives bounded at each `n`, so that the form domain is kept) it follows from the finite theories:
 

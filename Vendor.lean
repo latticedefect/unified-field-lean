@@ -15440,6 +15440,10 @@ import Vendor.Whole.Dec28.CellDefect.Glue
 import Vendor.Whole.Dec28.CellDefect.Running
 import Vendor.Whole.Dec28.CellDefect.Shared
 import Vendor.Whole.Dec28.CellGap.CellGap
+import Vendor.Whole.Dec28.CircleTime.CouplingFloor
+import Vendor.Whole.Dec28.CircleTime.FieldModulus
+import Vendor.Whole.Dec28.CircleTime.VacuumDominates
+import Vendor.Whole.Dec28.CircleTime.WordEnergy
 import Vendor.Whole.Dec28.CurvatureBite.Arc
 import Vendor.Whole.Dec28.CurvatureBite.Axioms
 import Vendor.Whole.Dec28.CurvatureBite.Bite
