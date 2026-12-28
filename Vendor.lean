@@ -13829,6 +13829,12 @@ import Vendor.Whole.Dec27.PastExtremal.CarryOver
 import Vendor.Whole.Dec27.PastExtremal.OneBox
 import Vendor.Whole.Dec27.PastExtremal.Serre
 import Vendor.Whole.Dec27.PastExtremal.TraceBound
+import Vendor.Whole.Dec27.PastExtremal.SerreTrace
+import Vendor.Whole.Dec27.PastExtremal.CyclicTrace
+import Vendor.Whole.Dec27.PastExtremal.SquareDiag
+import Vendor.Whole.Dec27.PastExtremal.HeckeCoset
+import Vendor.Whole.Dec27.PastExtremal.HeckeRelation
+import Vendor.Whole.Dec27.PastExtremal.SupersingularSerre
 import Vendor.Whole.Dec27.DefectClimb.Climb
 import Vendor.Whole.Dec27.DefectClimb.QuarkPair
 import Vendor.Whole.Dec27.DefectClimb.FirstAngle

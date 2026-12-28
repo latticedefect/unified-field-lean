@@ -1910,6 +1910,22 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   degree mod every `p` (`diagPoly_map_ne_zero`, its leading coefficient a unit); and at level one a supersingular place is
   determined by its `j`-value (`ss_evalAt_injOn`, from the moduli-point counts at level one). The network has about `p/12` classes,
   so the normalized trace tends to 0: the first of Serre's moments, the law's mean. Open: the higher moments, `Tr T_{ℓ^m}`.
+- **The Hecke relation for the modular polynomials, and Serre's law for the supersingular networks down to its diagonal.**
+  For every prime `ℓ` and `m ≥ 1`, `Res_Z(Φ_ℓ(X, Z), Φ_{ℓ^m}(Z, Y)) = Φ_{ℓ^{m+1}}(X, Y) · Φ_{ℓ^{m−1}}(X, Y)^c` in `ℤ[X][Y]`,
+  `c = ℓ + 1` at `m = 1` and `ℓ` after (`RH.PastExtremal.HeckeRelation.resultant_eq`): `T_ℓ T_{ℓ^m} = T_{ℓ^{m+1}} + ℓ T_{ℓ^{m−1}}`
+  as an identity of modular polynomials. From the FLT body: `Φ_{ℓ^{m+1}}` divides the resultant
+  (`ModularPolynomialData.dvd_resultant_of_mul`); at `j(q)`, sent by `q ↦ q^{ℓ^{m+1}}` into the cyclotomic Laurent series, every
+  fibre splits over the cosets (`minpoly_jqN_map_eq_prod_slots`), and a level-`ℓ` coset followed by a level-`ℓ^m` coset is a
+  level-`ℓ^{m+1}` coset or backtracks to a level-`ℓ^{m−1}` one (`HeckeCoset.compose`, three cases, Mathlib only); every `Φ_N` is
+  irreducible (`phiIrreducible_all`), so the quotient is a power of `Φ_{ℓ^{m−1}}` and the degrees fix the exponent. The square
+  levels: `Φ_N(X, X)` is a nonzero integer polynomial at every `N ≥ 2` (`SquareDiag.diagPoly_ne_zero`, `j(q^N) = j(ζ^{ab}q^{a²})`
+  only at `N = 1`), so it keeps its degree mod every prime above its leading coefficient. On the spectral side, `SerreMoments q`
+  follows from the traces of the Hecke polynomials alone (`serreMoments_of_trace`: `Tr p_k(count)/h → [k even]`, by the spectral
+  theorem, the Hecke polynomials as a basis, and the vacuum's multiplicity `o(h)`), and those from bounded loops of the cyclic
+  matrices `c_m` (`trace_limit_of_loops`, `p_{k+2} = c_{k+2} + p_k`); on the supersingular networks of every level, with
+  `h ≥ (p − 1)/12` classes (`card_ssPlaces_ge`), `SerreMoments ℓ` holds once a loop of `c_m` sits at a root of `Φ_{ℓ^m}(X, X)`
+  (`SupersingularSerre.serreMoments_of_cycDiag`). Open: that diagonal, `CycDiag`; it needs the network entry as a root
+  multiplicity of `Φ_ℓ(j(x), Y)` and the relation carried mod `p`.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

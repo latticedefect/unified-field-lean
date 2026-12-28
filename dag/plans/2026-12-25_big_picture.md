@@ -5308,3 +5308,17 @@ cycle exactly when its matrix becomes a multiple of the identity once reduced mo
 What can see the corner is the whole-number lattice the matrix acts on. The matrix also preserves, up to the factor `3^m 2^k`,
 the quadratic form whose two roots are its fixed points, `G xy − S y²`, of Gram determinant `−G²`; a cycle is exactly a loop whose
 form becomes `G` times the plane form `2xy` after a shift by the cycle's start (`holo_similitude`, `cycle_iff_gram`).
+
+### 10.171 The 28th: the Hecke relation for the modular polynomials, and Serre's law down to its diagonal
+
+Tom: "okay chase and prove this", "Build them". `PastExtremal/{SerreTrace, CyclicTrace, SquareDiag, HeckeCoset, HeckeRelation, SupersingularSerre}.lean` (26 theorems, standard axioms, built under memguard).
+
+**The Hecke relation.** For every prime `ℓ` and `m ≥ 1`, the resultant of `Φ_ℓ(X, Z)` and `Φ_{ℓ^m}(Z, Y)` in `Z` is `Φ_{ℓ^{m+1}}(X, Y) · Φ_{ℓ^{m−1}}(X, Y)^c` over the integers, `c = ℓ + 1` at `m = 1` and `ℓ` after (`resultant_eq`). The FLT body gave the first factor as a divisor and the roots of every `Φ_N(j(q), Y)` as cosets. The new piece is that a composite of cosets is a coset of level `ℓ^{m+1}` or backtracks to one of level `ℓ^{m−1}` (`HeckeCoset.compose`). Irreducibility then fixes the quotient.
+
+**The square levels.** `Φ_N(X, X)` is a nonzero integer polynomial for every `N ≥ 2` (`diagPoly_ne_zero`); at a square its leading coefficient is not a unit but stays nonzero mod every large prime.
+
+**Serre's law.** `SerreMoments` follows from the traces of the Hecke polynomials alone (`serreMoments_of_trace`), and those from bounded loops of the cyclic matrices (`trace_limit_of_loops`). On the supersingular networks of every level the class count grows like `p/12` (`card_ssPlaces_ge`). So `SerreMoments ℓ` holds as soon as a loop of `c_m` sits at a root of `Φ_{ℓ^m}(X, X)` (`serreMoments_of_cycDiag`).
+
+**What it teaches.** The equidistribution of the supersingular spectra is a count of cyclic self-isogenies, and the Hecke relation that organizes them is an identity of integer polynomials.
+
+**Where it stops.** `CycDiag`: the network's entry as a root multiplicity of `Φ_ℓ(j(x), Y)`, then `resultant_eq` read mod `p`.
