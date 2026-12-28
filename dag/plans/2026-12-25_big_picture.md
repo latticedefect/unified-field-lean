@@ -5794,7 +5794,7 @@ under `B₂(167)` (`brandt167_no_hole`).
 **What it says.** At strong coupling the network has no condensate and nothing metastable, by a Lee–Yang theorem alone; the
 condensate and anything in the band come from the cycles.
 
-### 10.207 The 28th: the primes' potential is one function
+### 10.208 The 28th: the primes' potential is one function
 
 Tom: "Prove the single V(w)". `SerreLaw/WeilJoin.lean` (7 more theorems with `#print axioms`, standard axioms, built under memguard).
 

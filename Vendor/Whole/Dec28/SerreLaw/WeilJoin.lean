@@ -24,6 +24,9 @@ Pólya prime energy `Σ_n (Λ(n)/√n) ∫ Φ(w) Φ(w + log n)(f(w) − f(w + lo
   archimedean terms, less a diagonal term in which no two primes meet.
 * **`diagJump_eq_potential`**, **`weilForm_eq_potential`**: the diagonal is a potential, one prime at a time,
   `W_x(g) = archPart g + E(g/Φ) − Σ_n (Λ(n)/√n) ∫ g(w)² (Φ(w + log n) + Φ(w − log n))/Φ(w) dw`.
+* **`primePotential`**, **`tsum_integral_primePot`**, **`weilForm_eq_primePotential`**: one potential,
+  `V(w) = Σ_n (Λ(n)/√n)(Φ(w + log n) + Φ(w − log n))/Φ(w)`, finite, nonnegative and even, `O(n^{−2})` in `n` on every compact set,
+  and `W_x(g) = archPart g + E(g/Φ) − ∫ g(w)² V(w) dw`; **`rh_iff_potential`**: RH is `∫ g² V − archPart g ≤ E(g/Φ)`.
 * **`rh_iff_network`**: the Riemann hypothesis holds exactly when, for every window `g`, the networks' limit is at least
   `diagEnergy (g/Φ) − archPart g`; **`network_bound`**: that inequality, from `RH.riemann_hypothesis`.
 -/
@@ -260,6 +263,171 @@ theorem weilForm_eq_potential {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : RH.
   have hw : Phi w ≠ 0 := (phi_pos w).ne'
   field_simp <;> ring
 
+/-! ## One potential -/
+
+/-- `Φ` under one exponential on the whole line: `Φ(t) ≤ D e^{−k|t|}` for every `t`. -/
+theorem phi_exp_bound (k : ℝ) (hk : 0 ≤ k) : ∃ D : ℝ, 0 ≤ D ∧ ∀ t, Phi t ≤ D * Real.exp (-k * |t|) := by
+  obtain ⟨B, hB0, hB⟩ := phi_le_bound
+  obtain ⟨C, T, hC0, hT0, hT⟩ := phi_tail k hk
+  refine ⟨C + B * Real.exp (k * T), by positivity, fun t => ?_⟩
+  have he : 0 < Real.exp (-k * |t|) := Real.exp_pos _
+  rcases le_or_gt T |t| with h | h
+  · calc Phi t ≤ C * Real.exp (-k * |t|) := hT t h
+      _ ≤ (C + B * Real.exp (k * T)) * Real.exp (-k * |t|) :=
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (by positivity)) he.le
+  · have h1 : 1 ≤ Real.exp (k * T) * Real.exp (-k * |t|) := by
+      rw [← Real.exp_add]
+      exact Real.one_le_exp (by nlinarith [mul_nonneg hk (sub_nonneg.2 h.le)])
+    calc Phi t ≤ B := hB t
+      _ ≤ B * (Real.exp (k * T) * Real.exp (-k * |t|)) := le_mul_of_one_le_right hB0 h1
+      _ = B * Real.exp (k * T) * Real.exp (-k * |t|) := by ring
+      _ ≤ (C + B * Real.exp (k * T)) * Real.exp (-k * |t|) :=
+          mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hC0) he.le
+
+/-- One prime's potential, `(Λ(n)/√n)(Φ(w + log n) + Φ(w − log n))/Φ(w)`. -/
+def primePot (n : ℕ) (w : ℝ) : ℝ :=
+  Λ n / Real.sqrt (n : ℝ) * ((Phi (w + Real.log (n : ℝ)) + Phi (w - Real.log (n : ℝ))) / Phi w)
+
+/-- **The potential of the primes**, `V(w) = Σ_n (Λ(n)/√n)(Φ(w + log n) + Φ(w − log n))/Φ(w)`. -/
+def primePotential (w : ℝ) : ℝ := ∑' n : ℕ, primePot n w
+
+theorem primePot_nonneg (n : ℕ) (w : ℝ) : 0 ≤ primePot n w := by
+  have h1 := phi_pos w
+  have h2 := phi_pos (w + Real.log (n : ℝ))
+  have h3 := phi_pos (w - Real.log (n : ℝ))
+  have hΛ : 0 ≤ Λ n := ArithmeticFunction.vonMangoldt_nonneg
+  unfold primePot
+  positivity
+
+theorem primePot_continuous (n : ℕ) : Continuous (primePot n) := by
+  have hΦ : Continuous Phi := phi_continuous
+  have hnum : Continuous fun w => Phi (w + Real.log (n : ℝ)) + Phi (w - Real.log (n : ℝ)) := by fun_prop
+  unfold primePot
+  exact continuous_const.mul (hnum.div hΦ fun w => (phi_pos w).ne')
+
+/-- **The potential is `O(n^{−2})` in `n`, uniformly on `|w| ≤ R`**: `Φ(w ± log n) ≤ D e^{3R} n^{−3}`, `Φ ≥ m > 0` on
+`[−R, R]`, and `Λ(n)/√n ≤ n`. -/
+theorem primePot_le {R : ℝ} (hR : 0 ≤ R) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ (n : ℕ) (w : ℝ), |w| ≤ R → primePot n w ≤ K * (1 / (n : ℝ) ^ 2) := by
+  obtain ⟨D, hD0, hD⟩ := phi_exp_bound 3 (by norm_num)
+  obtain ⟨w0, hw0, hmin⟩ := (isCompact_Icc (a := -R) (b := R)).exists_isMinOn
+    (Set.nonempty_Icc.2 (by linarith)) phi_continuous.continuousOn
+  set m := Phi w0
+  have hm : 0 < m := phi_pos w0
+  have hmle : ∀ w, |w| ≤ R → m ≤ Phi w := fun w hw =>
+    isMinOn_iff.1 hmin w (Set.mem_Icc.2 ⟨by linarith [neg_abs_le w], by linarith [le_abs_self w]⟩)
+  refine ⟨2 * D * Real.exp (3 * R) / m, by positivity, fun n w hw => ?_⟩
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp [primePot]
+  have hn1' : (1 : ℝ) ≤ n := Nat.one_le_cast.mpr hn
+  have hnpos : (0 : ℝ) < n := by linarith
+  have hn0 : (n : ℝ) ≠ 0 := hnpos.ne'
+  have hm0 : m ≠ 0 := hm.ne'
+  set L := Real.log (n : ℝ) with hL
+  have hexpL : Real.exp (-3 * L) = 1 / (n : ℝ) ^ 3 := by
+    rw [hL, show (-3 : ℝ) * Real.log n = -((3 : ℕ) * Real.log n) by push_cast; ring, Real.exp_neg, Real.exp_nat_mul,
+      Real.exp_log hnpos, one_div]
+  have hsplit : Real.exp (3 * R + -3 * L) = Real.exp (3 * R) * (1 / (n : ℝ) ^ 3) := by
+    rw [Real.exp_add, hexpL]
+  have hp1 : Phi (w + L) ≤ D * Real.exp (3 * R) * (1 / (n : ℝ) ^ 3) := by
+    calc Phi (w + L) ≤ D * Real.exp (-3 * |w + L|) := hD _
+      _ ≤ D * Real.exp (3 * R + -3 * L) :=
+          mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (by linarith [le_abs_self (w + L), neg_abs_le w])) hD0
+      _ = D * Real.exp (3 * R) * (1 / (n : ℝ) ^ 3) := by rw [hsplit]; ring
+  have hp2 : Phi (w - L) ≤ D * Real.exp (3 * R) * (1 / (n : ℝ) ^ 3) := by
+    calc Phi (w - L) ≤ D * Real.exp (-3 * |w - L|) := hD _
+      _ ≤ D * Real.exp (3 * R + -3 * L) :=
+          mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (by linarith [neg_le_abs (w - L), le_abs_self w])) hD0
+      _ = D * Real.exp (3 * R) * (1 / (n : ℝ) ^ 3) := by rw [hsplit]; ring
+  have hq : (Phi (w + L) + Phi (w - L)) / Phi w ≤ 2 * (D * Real.exp (3 * R) * (1 / (n : ℝ) ^ 3)) / m :=
+    div_le_div₀ (by positivity) (by linarith) hm (hmle w hw)
+  have hq0 : 0 ≤ (Phi (w + L) + Phi (w - L)) / Phi w := by
+    have := phi_pos w
+    have := phi_pos (w + L)
+    have := phi_pos (w - L)
+    positivity
+  have hΛ0 : 0 ≤ Λ n := ArithmeticFunction.vonMangoldt_nonneg
+  have hΛ : Λ n ≤ Real.log n := ArithmeticFunction.vonMangoldt_le_log
+  have hlogn : Real.log n ≤ n := (Real.log_le_sub_one_of_pos hnpos).trans (by linarith)
+  have hsqrt : 1 ≤ Real.sqrt n := Real.one_le_sqrt.2 hn1'
+  have hfac : Λ n / Real.sqrt n ≤ n := (div_le_self hΛ0 hsqrt).trans (hΛ.trans hlogn)
+  calc primePot n w = Λ n / Real.sqrt n * ((Phi (w + L) + Phi (w - L)) / Phi w) := rfl
+    _ ≤ n * (2 * (D * Real.exp (3 * R) * (1 / (n : ℝ) ^ 3)) / m) := mul_le_mul hfac hq hq0 hnpos.le
+    _ = 2 * D * Real.exp (3 * R) / m * (1 / (n : ℝ) ^ 2) := by field_simp <;> ring
+
+/-- **The potential converges at every point.** -/
+theorem summable_primePot (w : ℝ) : Summable fun n : ℕ => primePot n w := by
+  obtain ⟨K, hK0, hK⟩ := primePot_le (abs_nonneg w)
+  exact Summable.of_nonneg_of_le (fun n => primePot_nonneg n w) (fun n => hK n w le_rfl)
+    ((Real.summable_one_div_nat_pow.2 (by norm_num)).mul_left K)
+
+theorem primePotential_nonneg (w : ℝ) : 0 ≤ primePotential w := tsum_nonneg fun n => primePot_nonneg n w
+
+/-- **The potential is even**, as `Φ` is. -/
+theorem primePotential_even (w : ℝ) : primePotential (-w) = primePotential w := by
+  unfold primePotential
+  refine tsum_congr fun n => ?_
+  unfold primePot
+  have h1 : Phi (-w + Real.log (n : ℝ)) = Phi (w - Real.log (n : ℝ)) := by
+    rw [show -w + Real.log (n : ℝ) = -(w - Real.log (n : ℝ)) by ring, phi_even]
+  have h2 : Phi (-w - Real.log (n : ℝ)) = Phi (w + Real.log (n : ℝ)) := by
+    rw [show -w - Real.log (n : ℝ) = -(w + Real.log (n : ℝ)) by ring, phi_even]
+  rw [h1, h2, phi_even w]
+  ring
+
+/-- **The primes' potentials add under the integral**: for `g` continuous and supported in `[−R, R]`,
+`Σ_n (Λ(n)/√n) ∫ g(w)² (Φ(w + log n) + Φ(w − log n))/Φ(w) dw = ∫ g(w)² V(w) dw`. -/
+theorem tsum_integral_primePot {g : ℝ → ℝ} (hgc : Continuous g) {R : ℝ} (hR : 0 ≤ R)
+    (hsupp : ∀ w, R < |w| → g w = 0) :
+    ∑' n : ℕ, Λ n / Real.sqrt (n : ℝ) *
+        ∫ w : ℝ, g w ^ 2 * ((Phi (w + Real.log n) + Phi (w - Real.log n)) / Phi w) =
+      ∫ w : ℝ, g w ^ 2 * primePotential w := by
+  have hgs : HasCompactSupport g :=
+    HasCompactSupport.intro (isCompact_closedBall (0 : ℝ) R) fun w hw => by
+      rw [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs, not_le] at hw
+      exact hsupp w hw
+  have hsq : HasCompactSupport (fun w => g w ^ 2) := hgs.comp_left (g := fun t : ℝ => t ^ 2) (by norm_num)
+  have hsqi : Integrable (fun w => g w ^ 2) := (hgc.pow 2).integrable_of_hasCompactSupport hsq
+  have hint : ∀ n, Integrable (fun w => g w ^ 2 * primePot n w) := fun n =>
+    ((hgc.pow 2).mul (primePot_continuous n)).integrable_of_hasCompactSupport
+      (hsq.mul_right (f' := primePot n))
+  obtain ⟨K, hK0, hK⟩ := primePot_le hR
+  have hpt : ∀ n w, ‖g w ^ 2 * primePot n w‖ ≤ K * (1 / (n : ℝ) ^ 2) * g w ^ 2 := by
+    intro n w
+    rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (sq_nonneg _) (primePot_nonneg n w))]
+    by_cases hw : |w| ≤ R
+    · calc g w ^ 2 * primePot n w ≤ g w ^ 2 * (K * (1 / (n : ℝ) ^ 2)) := mul_le_mul_of_nonneg_left (hK n w hw) (sq_nonneg _)
+        _ = K * (1 / (n : ℝ) ^ 2) * g w ^ 2 := by ring
+    · have h0 : g w = 0 := hsupp w (not_le.1 hw)
+      simp [h0]
+  have hsum : Summable fun n => ∫ w, ‖g w ^ 2 * primePot n w‖ := by
+    refine Summable.of_nonneg_of_le (fun n => integral_nonneg fun w => norm_nonneg _) (fun n => ?_)
+      ((Real.summable_one_div_nat_pow (p := 2)).2 (by norm_num) |>.mul_left (K * ∫ w, g w ^ 2))
+    calc ∫ w, ‖g w ^ 2 * primePot n w‖ ≤ ∫ w, K * (1 / (n : ℝ) ^ 2) * g w ^ 2 :=
+          integral_mono (hint n).norm (hsqi.const_mul _) (hpt n)
+      _ = K * (∫ w, g w ^ 2) * (1 / (n : ℝ) ^ 2) := by rw [integral_const_mul]; ring
+  have hterm : ∀ n : ℕ, Λ n / Real.sqrt (n : ℝ) *
+      ∫ w : ℝ, g w ^ 2 * ((Phi (w + Real.log n) + Phi (w - Real.log n)) / Phi w) = ∫ w, g w ^ 2 * primePot n w := by
+    intro n
+    rw [← integral_const_mul]
+    congr 1
+    funext w
+    simp only [primePot]
+    ring
+  rw [tsum_congr hterm, integral_tsum_of_summable_integral_norm hint hsum]
+  congr 1
+  funext w
+  simp only [primePotential]
+  exact tsum_mul_left
+
+/-- **The Weil form of a window as a Schrödinger form**: the archimedean part plus the networks' jump energy, less the
+potential of the primes, `W_x(g) = archPart g + E(g/Φ) − ∫ g(w)² V(w) dw`. -/
+theorem weilForm_eq_primePotential {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : RH.Thesis.IsWindow x g) :
+    RH.Thesis.weilForm x g =
+      archPart g + fullWeightedPrimeEnergy (fun w => g w / Phi w) - ∫ w : ℝ, g w ^ 2 * primePotential w := by
+  have hR : 0 ≤ Real.log x / 2 := by have := Real.log_pos hx; linarith
+  rw [weilForm_eq_potential hx hg, tsum_integral_primePot (window_continuous hg) hR hg.support]
+
 /-- **The Riemann hypothesis on the networks**: RH holds exactly when, for every window `g` of the Weil form, the networks'
 limit `E(g/Φ)` is at least `diagEnergy (g/Φ) − archPart g` (`RH.Hub.hub`: RH is `StabilityHypothesis`). -/
 theorem rh_iff_network :
@@ -282,6 +450,27 @@ theorem network_bound {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : RH.Thesis.I
     diagEnergy (fun w => g w / Phi w) - archPart g ≤ fullWeightedPrimeEnergy (fun w => g w / Phi w) :=
   rh_iff_network.1 RH.riemann_hypothesis x hx g hg
 
+/-- **RH as a bound on the primes' potential**: RH holds exactly when, for every window `g`, the potential energy
+`∫ g² V` exceeds the archimedean part by at most the networks' jump energy `E(g/Φ)`. -/
+theorem rh_iff_potential :
+    _root_.RiemannHypothesis ↔ ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, RH.Thesis.IsWindow x g →
+      (∫ w : ℝ, g w ^ 2 * primePotential w) - archPart g ≤ fullWeightedPrimeEnergy (fun w => g w / Phi w) := by
+  have e : _root_.RiemannHypothesis ↔ RH.Thesis.StabilityHypothesis := RH.Hub.hub.out 1 3
+  rw [e]
+  constructor
+  · intro hS x hx g hg
+    have h := hS x hx g hg
+    rw [weilForm_eq_primePotential hx hg] at h
+    linarith
+  · intro h x hx g hg
+    rw [weilForm_eq_primePotential hx hg]
+    linarith [h x hx g hg]
+
+/-- The potential bound, from `RH.riemann_hypothesis`. -/
+theorem potential_bound {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : RH.Thesis.IsWindow x g) :
+    (∫ w : ℝ, g w ^ 2 * primePotential w) - archPart g ≤ fullWeightedPrimeEnergy (fun w => g w / Phi w) :=
+  rh_iff_potential.1 RH.riemann_hypothesis x hx g hg
+
 end RH.SerreLaw
 
 #print axioms RH.SerreLaw.weightedJump_eq
@@ -293,3 +482,10 @@ end RH.SerreLaw
 #print axioms RH.SerreLaw.network_bound
 #print axioms RH.SerreLaw.diagJump_eq_potential
 #print axioms RH.SerreLaw.weilForm_eq_potential
+#print axioms RH.SerreLaw.primePot_le
+#print axioms RH.SerreLaw.summable_primePot
+#print axioms RH.SerreLaw.primePotential_even
+#print axioms RH.SerreLaw.tsum_integral_primePot
+#print axioms RH.SerreLaw.weilForm_eq_primePotential
+#print axioms RH.SerreLaw.rh_iff_potential
+#print axioms RH.SerreLaw.potential_bound

@@ -6246,7 +6246,7 @@ fluxes is this polynomial, and that its root bound is the lower edge of the hyst
 a flux sector wholly inside the band for every network; weighted multigraphs (the symmetrized Brandt operator, whose bound needs the
 weighted degree); the zero-flux network, whose second root at the edge is Eichler–Deligne.
 
-## 178. The primes' potential, one function, 2026-12-28
+## 179. The primes' potential, one function, 2026-12-28
 
 Tom: "Prove the single V(w)". `Vendor/Whole/Dec28/SerreLaw/WeilJoin.lean` (§173's file), 11 theorems and 2 definitions more,
 7 more with `#print axioms`, standard axioms, built under memguard.
