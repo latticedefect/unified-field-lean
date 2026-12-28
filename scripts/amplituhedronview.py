@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""scripts/amplituhedronview.py — write dag/viewer/amplituhedron.html: Arkani-Hamed's positive geometry as the tree has it.
+
+Tom 2026-12-28: "All four, BSD first". The amplituhedron's definition and what positivity gives; the polygon, whose form does not depend on how it is cut;
+the wavefunction whose residue is the amplitude; the cosmohedron, built here from the inequalities in the Lean; the associahedron's faces counted against
+an integral; and what is missing. The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
+/usr/bin/python3; `--axioms` asks Lean again."""
+import notepage as N
+from dec25view import need
+
+W = N.W
+PG = W + 'Dec25/PositiveGeometry/'
+AMP, WAV, COS, MAT, ASS = PG + 'Amplituhedron.lean', PG + 'Wavefunction.lean', PG + 'CosmohedronPoints.lean', PG + 'Matryoshka.lean', PG + 'AssociahedronHecke.lean'
+CITED = [('Dec25/PositiveGeometry/Amplituhedron', ['posData_moment', 'finrank_of_mem', 'bracket_four_nonneg', 'bracket_four_pos', 'form_flip', 'form_eq']),
+         ('Dec25/PositiveGeometry/PenroseLightCone', ['bracket_eq_interval', 'bracket_eq_zero_iff', 'amp_eq_interval']),
+         ('Dec25/PositiveGeometry/Wavefunction', ['residue_tendsto', 'two_site']), ('Dec25/PositiveGeometry/Cosmohedron', ['cosmohedron_eq_convexHull', 'cosmohedron_faces']),
+         ('Dec25/PositiveGeometry/AssociahedronHecke', ['faces_weight_eq_moment', 'tori_eq_moment', 'faces_weight_bounds']),
+         ('Dec25/AmplituhedronABL/PluckerRelation', ['grassmannPlucker']), ('Dec25/AmplituhedronABL/WhatItStates', ['exists_foundations_iff'])]
+
+BODY = r'''
+<style>:root{--s3:#00b894} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888}} :root[data-theme="dark"]{--s3:#00a888} #poly,#cosmo{touch-action:none;cursor:grab;user-select:none}</style>
+<section>
+  <h2>Shapes in place of diagrams</h2>
+  <p class="lede">To predict what comes out when particles collide, physicists add up diagrams, sometimes thousands of them, and the sum is often far simpler than its parts. Nima Arkani-Hamed and others proposed that the answer is there first, as the volume or the form of a single shape, and that the diagrams are only ways of cutting it up. The shape for one theory is
+  called the amplituhedron.</p>
+  <p class="lede">The tree has several of these shapes, defined in Lean, with theorems about them. What they say is geometry and algebra: a set has the right dimension, certain quantities are never negative, a sum does not depend on the cutting, a list of inequalities bounds a polytope with known faces.</p>
+  <p class="not"><b>That these shapes give the amplitudes of a physical theory is not proved here.</b> For the wavefunction below the link is proved for every tree diagram. For the amplituhedron and N = 4 Yang–Mills it is not.</p>
+</section>
+
+<section id="def-s">
+  <h2>The amplituhedron</h2>
+  <p class="lede">Start from n vectors Z in k + m dimensions, placed so that every determinant of k + m of them, taken in order, is positive. Combine them with a k × n table C whose own k × k determinants, in order, are never negative. Each such C gives k vectors, and they span a plane. The amplituhedron is the set of all those planes. The physical case is m = 4.</p>
+  <div class="two"><div class="card"><pre class="lean">__TNN__</pre><pre class="lean">__POS__</pre><pre class="lean">__AMP__</pre></div>
+    <div class="card"><dl class="f"><dt>TNN C</dt><dd>every ordered maximal determinant of C is at least 0</dd><dt>PosData Z</dt><dd>the ordered maximal determinants of Z are positive. Points on a moment curve are an example ({{posData_moment}})</dd><dt>amplituhedron k m Z</dt><dd>the planes C · Z</dd></dl>
+      <p class="note" style="margin:12px 0 0">It is not obvious that C · Z always has k independent rows. It does, for every k and m ({{finrank_of_mem}}).</p></div></div>
+  <p class="lede"><b>Where the poles are.</b> The amplitude blows up where a determinant ⟨Y Z<sub>i</sub> Z<sub>i+1</sub> Z<sub>j</sub> Z<sub>j+1</sub>⟩ vanishes. On the amplituhedron none of these is ever negative ({{bracket_four_nonneg}}), and inside it they are positive ({{bracket_four_pos}}). So the poles sit exactly on its boundary. In physics that is called locality, and here it
+  follows from positivity. Try it at k = 2, n = 8:</p>
+  <div class="controls"><button class="btn on" id="cp" type="button">C positive</button><button class="btn" id="ca" type="button">C arbitrary</button><button class="btn" id="cr" type="button">draw again</button></div>
+  <div class="card" id="brk" style="overflow-x:auto"></div>
+  <p class="lede">With no Y at all the same determinant is the interval between two points of space-time, up to a factor ({{bracket_eq_interval}}), and it vanishes exactly when one ray of light joins them ({{bracket_eq_zero_iff}}). The poles are Penrose's light cone.</p>
+</section>
+
+<section id="poly-s">
+  <h2>A polygon, cut any way you like</h2>
+  <p class="lede">For k = 1 and m = 2 the amplituhedron is a polygon. Its form at a point Y is a sum over triangles: cut the polygon into triangles, and give each one its determinant squared over the product of the three determinants of Y with its sides. Each term blows up on the diagonals that were used. The sum does not, and it is the same for every way of cutting
+  ({{form_eq}}). It comes down to one identity for a quadrilateral ({{form_flip}}).</p>
+  <div class="controls"><button class="btn" id="pt" type="button">another triangulation</button> <span class="mono" id="ptn"></span></div>
+  <div class="two"><div class="chart"><div id="poly"></div><div class="cap">Drag the point</div></div><div class="card" id="polyf"></div></div>
+</section>
+
+<section id="wave-s">
+  <h2>The wavefunction and the amplitude</h2>
+  <p class="lede">In cosmology the thing to compute is a wavefunction: what the universe looks like at one time. For a diagram with energies at its sites and along its edges there is a simple recipe. Take one over the total energy. Cut each edge in turn, give the energy of the edge to both sides, and multiply the wavefunctions of the two pieces. Add up. Arkani-Hamed, Benincasa and
+  Postnikov noticed that the amplitude is hidden inside: as the total energy goes to zero the wavefunction blows up, and what multiplies the blow-up is the amplitude. In Lean this is a theorem for every tree diagram ({{residue_tendsto}}).</p>
+  <div class="two"><div class="card"><pre class="lean">__CUTS__</pre><pre class="lean">__PSI__</pre><pre class="lean">__AMPL__</pre></div>
+    <div class="card"><dl class="f"><dt>cuts</dt><dd>the two pieces left when an edge is cut, once for each edge</dd><dt>psi</dt><dd>the wavefunction, by the recipe</dd><dt>amp</dt><dd>the amplitude: one factor 1/(y² − E²) for each edge, with y the energy of the edge and E the energy that flows through it</dd></dl></div></div>
+  <p class="lede">Here are three sites in a row, with edges of energy 2 and 1.5. The curve is the total energy times the wavefunction. At total energy 0 it passes through the amplitude.</p>
+  <div class="controls"><label for="w2">middle site</label> <input id="w2" type="range" min="-1" max="1" step="0.05" value="0.4"> <span id="w2v" class="mono"></span> <label for="w3">last site</label> <input id="w3" type="range" min="-1" max="1" step="0.05" value="0.6"> <span id="w3v" class="mono"></span></div>
+  <div class="two"><div class="chart"><div id="wave"></div></div><div class="card" id="wavef"></div></div>
+  <p class="lede">The propagator that appears is again one over the interval between two points of space-time ({{amp_eq_interval}}).</p>
+</section>
+
+<section id="cos-s">
+  <h2>The cosmohedron</h2>
+  <p class="lede">Every way of cutting a polygon into smaller polygons is a face of a classical shape, the associahedron. The wavefunction needs more: polygons nested inside polygons, like Russian dolls. In 2024 Arkani-Hamed, Figueiredo and Vazão proposed a shape whose faces are those nestings, the cosmohedron, and in 2026 they and Ardila-Mantilla gave inequalities for it. The Lean has
+  these inequalities, with one choice of the constants:</p>
+  <div class="card"><pre class="lean">__COS__</pre></div>
+  <p class="lede">For every polygon and every small enough ε the tree proves that this is a polytope ({{cosmohedron_eq_convexHull}}), and that its faces, ordered by inclusion, are exactly the nestings ({{cosmohedron_faces}}). The proof is a different one from the paper's. Below is the shape for the hexagon, computed on this page from the inequalities. At ε = 0 it is the associahedron.</p>
+  <div class="controls"><label for="eps">ε</label> <input id="eps" type="range" min="0" max="0.15" step="0.005" value="0.12"> <span id="epsv" class="mono"></span></div>
+  <div class="two"><div class="chart"><div id="cosmo"></div><div class="key"><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s1)"/></svg>one diagonal</span><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s2)"/></svg>two</span><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s3)"/></svg>three</span></div><div class="cap">Drag to turn it. Hover a face to see its cut</div></div>
+    <div class="card" id="cosmof"></div></div>
+  <p class="note">The theorem covers ε below 1/(n + 2)⁵, which for the hexagon is 0.0001. The picture uses larger values so that the small faces can be seen. The page checks that the faces meet in the same way as at 0.0001.</p>
+</section>
+
+<section id="ass-s">
+  <h2>Counting the faces</h2>
+  <p class="lede">Give each face of the associahedron the weight q − 1 to the power of its dimension and add them up. The total is an integral over the angle θ of the n-th power of q + 1 − 2√q cos θ, with Sato and Tate's weight ({{faces_weight_eq_moment}}). For q the size of a finite field, it counts points: one torus for each face ({{tori_eq_moment}}). The integrand is the gap
+  between the two kinds of eigenvalue of a Hecke operator, which is how the project came to it. The two ingredients were known. We have not seen them joined before.</p>
+  <div class="controls"><label for="aq">q</label> <input id="aq" type="range" min="0" max="13" step="0.5" value="5"> <span id="aqv" class="mono"></span></div>
+  <div class="card" style="overflow-x:auto"><table class="n" id="asst"></table></div>
+</section>
+
+<section id="open-s">
+  <h2>What is missing</h2>
+  <ul class="open">
+    <li><b>The form of the amplituhedron.</b> Only the polygon is done. For planes (k ≥ 2), or in the physical case m = 4, the form is not even defined in the tree, nor are the ways of cutting it into cells.</li>
+    <li><b>Loops.</b> Everything here is for tree diagrams.</li>
+    <li><b>The link to the theory.</b> That the form is the amplitude of N = 4 Yang–Mills is a statement of physics with a large literature. No part of it is in Lean here.</li>
+    <li><b>From the cosmohedron to the wavefunction.</b> The two halves are proved separately: the shape with its faces, and the wavefunction with its residue. Reading the wavefunction off the shape is not done.</li>
+    <li><b>A claimed proof elsewhere.</b> A proof that the m = 4 amplituhedron is a positive geometry was posted on 24 December 2026 with a Lean library (<a href="https://doi.org/10.5281/zenodo.25606793">Henry</a>). We compiled the library. Its main theorem takes the paper's chief steps as hypotheses, and as stated it can be instantiated for any true proposition
+      ({{exists_foundations_iff}}). So the library does not settle the question, and we do not use it. This says nothing about the paper's own argument.</li>
+  </ul>
+  <p class="lede">Underneath all of this are the relations among the determinants of a table, the Grassmann–Plücker relations. The tree has them over any commutative ring ({{grassmannPlucker}}).</p>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card"><table class="thm">__ROWS__</table></div>
+</section>
+'''
+
+SCRIPT = r'''
+// the amplituhedron page (scripts/amplituhedronview.py)
+const num = x => x.toLocaleString('en-US'), choose = (n, k) => { let r = 1; for (let i = 0; i < k; i++) r = r * (n - i) / (i + 1); return Math.round(r); };
+function det(M){ const A = M.map(r => r.slice()), n = A.length; let d = 1; for (let i = 0; i < n; i++){ let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r; if (A[p][i] === 0) return 0; if (p !== i){ [A[p], A[i]] = [A[i], A[p]]; d = -d; } d *= A[i][i]; for (let r = i + 1; r < n; r++){ const f = A[r][i] / A[i][i]; for (let c = i; c < n; c++) A[r][c] -= f * A[i][c]; } } return d; }
+
+// ---- brackets ⟨Y Zᵢ Zᵢ₊₁ Zⱼ Zⱼ₊₁⟩ at k = 2, m = 4, n = 8: Z on the moment curve (momentCurve), Y = C·Z, the four vectors below Y (bracketFour)
+let POSC = true; const Z8 = Array.from({length: 8}, (_, a) => Array.from({length: 6}, (_, i) => (a / 4) ** i));
+function sampleC(pos){ if (!pos) return [0, 1].map(() => Array.from({length: 8}, () => 2 * Math.random() - 1)); const t = Array.from({length: 8}, Math.random).sort((a, b) => a - b), w = t.map(() => .2 + Math.random()); return [w, w.map((x, i) => x * t[i])]; }
+function brackets(C){ const Y = C.map(r => Z8[0].map((_, j) => r.reduce((s, c, a) => s + c * Z8[a][j], 0))), out = []; for (let i = 0; i < 6; i++) for (let j = i + 2; j < 7; j++) out.push([i + 1, j + 1, det([...Y, Z8[i], Z8[i + 1], Z8[j], Z8[j + 1]])]); return out; }
+function drawBrk(){ $('cp').classList.toggle('on', POSC); $('ca').classList.toggle('on', !POSC); const b = brackets(sampleC(POSC)); let ok = 0; const T = 2000; for (let t = 0; t < T; t++) if (brackets(sampleC(POSC)).every(x => x[2] > 0)) ok++; const cell = (i, j) => { const x = b.find(q => q[0] === i && q[1] === j); return x ? `<td style="color:${x[2] > 0 ? 'var(--s1)' : 'var(--s2)'}">${x[2] > 0 ? '+' : '−'}${Math.abs(x[2]).toPrecision(2)}</td>` : '<td class="no">·</td>'; };
+  $('brk').innerHTML = `<table class="n"><tr><th>i \\ j</th>${[3, 4, 5, 6, 7].map(j => `<th>${j}</th>`).join('')}</tr>${[1, 2, 3, 4, 5].map(i => `<tr><td>${i}</td>${[3, 4, 5, 6, 7].map(j => cell(i, j)).join('')}</tr>`).join('')}</table><p class="note" style="margin:10px 0 0">One random C. Of ${num(T)} more, ${ok === T ? 'all' : num(ok)} had every bracket positive.</p>`; $('brk').dataset.ok = ok; }
+$('cp').addEventListener('click', () => { POSC = true; drawBrk(); }); $('ca').addEventListener('click', () => { POSC = false; drawBrk(); }); $('cr').addEventListener('click', drawBrk);
+
+// ---- the hexagon: triForm = ⟨abc⟩²/(⟨Yab⟩⟨Ybc⟩⟨Yca⟩), summed over a triangulation (Tri.form)
+const HX = [-2.7, -1.75, -.7, .3, 1.35, 2.4].map(t => [1, Math.cos(t), Math.sin(t)]), br = (a, b, c) => det([a, b, c]), triF = (Y, a, b, c) => br(a, b, c) ** 2 / (br(Y, a, b) * br(Y, b, c) * br(Y, c, a));
+function tris(i, j){ if (j - i < 2) return [[]]; const r = []; for (let k = i + 1; k < j; k++) for (const a of tris(i, k)) for (const b of tris(k, j)) r.push([[i, k, j], ...a, ...b]); return r; } const TR = tris(0, 5); let TI = 0, YP = [1, -.29, .02];
+function drawPoly(){ const S = 380, k = 165, X = p => S / 2 + k * p[1], Yy = p => S / 2 - k * p[2], T = TR[TI], F = T.map(t => triF(YP, ...t.map(i => HX[i]))), tot = F.reduce((a, b) => a + b, 0), all = TR.map(q => q.reduce((s, t) => s + triF(YP, ...t.map(i => HX[i])), 0)), spread = Math.max(...all) - Math.min(...all), col = ['--s1', '--s2', '--s3', '--muted'];
+  $('poly').innerHTML = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="a hexagon cut into triangles">${T.map((t, i) => `<path d="M${t.map(v => X(HX[v]).toFixed(1) + ',' + Yy(HX[v]).toFixed(1)).join('L')}Z" fill="var(${col[i]})" fill-opacity=".16" stroke="var(${col[i]})" stroke-width="1.6"/>`).join('')}${HX.map((p, i) => `<circle cx="${X(p)}" cy="${Yy(p)}" r="4" fill="var(--ink)"/><text x="${S / 2 + k * 1.1 * p[1]}" y="${S / 2 - k * 1.1 * p[2] + 4}" text-anchor="middle" font-size="13" fill="var(--muted)">${i + 1}</text>`).join('')}<circle cx="${X(YP)}" cy="${Yy(YP)}" r="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.4"/><text x="${X(YP) + 13}" y="${Yy(YP) + 4}" font-size="13" fill="var(--ink)">Y</text></svg>`;
+  $('ptn').textContent = `${TI + 1} of ${TR.length}`; $('polyf').dataset.spread = spread / Math.abs(tot); $('polyf').innerHTML = `<table class="n"><tr><th>triangle</th><th>its term at Y</th></tr>${T.map((t, i) => `<tr><td><span style="color:var(${col[i]})">■</span> ${t.map(v => v + 1).join(' ')}</td><td>${F[i].toFixed(4)}</td></tr>`).join('')}<tr><td><b>sum</b></td><td><b>${tot.toFixed(4)}</b></td></tr></table><p class="note" style="margin:10px 0 0">All 14 triangulations give this sum here${spread / Math.abs(tot) < 1e-7 ? '' : ', up to rounding'}. Bring Y close to a diagonal: two terms grow without bound with opposite signs, and the sum stays put. Bring it close to a side and the sum grows too.</p>`; }
+$('pt').addEventListener('click', () => { TI = (TI + 1) % TR.length; drawPoly(); });
+{ const el = $('poly'), mv = e => { const r = el.querySelector('svg').getBoundingClientRect(), x = ((e.clientX - r.left) / r.width * 380 - 190) / 165, y = -((e.clientY - r.top) / r.height * 380 - 190) / 165, P = [1, x, y]; if (HX.every((p, i) => br(P, p, HX[(i + 1) % 6]) > .02)){ YP = P; drawPoly(); } }; let dn = false; el.addEventListener('pointerdown', e => { dn = true; mv(e); }); addEventListener('pointermove', e => { if (dn) mv(e); }); addEventListener('pointerup', () => { dn = false; }); }
+
+// ---- the wavefunction: a site is a number, a graft is [y, S, T] (Diagram)
+const en = G => typeof G === 'number' ? G : en(G[1]) + en(G[2]), sh = (z, G) => typeof G === 'number' ? G + z : [G[0], sh(z, G[1]), G[2]], cuts = G => typeof G === 'number' ? [] : [[sh(G[0], G[1]), sh(G[0], G[2])], ...cuts(G[1]).map(([a, b]) => [[G[0], a, G[2]], b]), ...cuts(G[2]).map(([a, b]) => [[G[0], G[1], a], b])], psi = G => typeof G === 'number' ? 1 / G : cuts(G).reduce((s, [a, b]) => s + psi(a) * psi(b), 0) / en(G), amp = G => typeof G === 'number' ? 1 : amp(G[1]) * amp(G[2]) / (G[0] ** 2 - en(G[2]) ** 2);
+function drawWave(){ const x2 = +$('w2').value, x3 = +$('w3').value, G = [2, -x2 - x3, [1.5, x2, x3]], A = amp(G), pts = []; $('w2v').textContent = x2.toFixed(2); $('w3v').textContent = x3.toFixed(2); for (let i = 0; i <= 200; i++){ const s = -.9 + 3.9 * i / 200; if (Math.abs(s) > 1e-9){ const v = s * psi(sh(s, G)); if (Math.abs(v) < 3) pts.push([s, v]); } }
+  plot($('wave'), {aria: 'total energy times the wavefunction', x: {min: -1, max: 3, label: 'total energy E'}, y: {min: 0, max: Math.max(.3, Math.ceil(A * 2.2 * 10) / 10), label: 'E · Ψ'}, series: [{pts, line: true, r: 0, color: 'var(--s1)'}, {pts: [[0, A, `amplitude ${A.toFixed(5)}`]], r: 6, color: 'var(--s2)'}]});
+  const near = [.1, .01, .001].map(s => [s, s * psi(sh(s, G))]); $('wavef').dataset.err = Math.abs(1e-6 * psi(sh(1e-6, G)) - A); $('wavef').innerHTML = `<table class="n"><tr><th>total energy E</th><th>E · Ψ</th></tr>${near.map(([s, v]) => `<tr><td>${s}</td><td>${v.toFixed(6)}</td></tr>`).join('')}<tr><td><b>the amplitude</b></td><td><b>${A.toFixed(6)}</b></td></tr></table><p class="note" style="margin:10px 0 0">The amplitude is 1/(2² − (${(x2 + x3).toFixed(2)})²) · 1/(1.5² − (${x3.toFixed(2)})²). The wavefunction of this diagram is a sum over 2 nestings, one for each order of cutting.</p>`; }
+['w2', 'w3'].forEach(i => $(i).addEventListener('input', drawWave));
+
+// ---- the cosmohedron of the hexagon (n = 4), from its inequalities: Σ_{c∈A} X_c ≥ −ε Σ_P b(P) on Σ x = 10
+const NN = 4, DG = []; for (let r = 0; r < NN + 2; r++) for (let s = r + 2; s < NN + 2; s++) if (!(r === 0 && s === NN + 1)) DG.push([r, s]); const crosses = (c, d) => c[0] < d[0] && d[0] < c[1] && c[1] < d[1], SUBS = []; for (let m = 1; m < 1 << DG.length; m++){ const A = DG.filter((_, i) => m >> i & 1); if (A.length < NN && A.every((c, i) => A.every((d, j) => i === j || !crosses(c, d)))) SUBS.push(A); }
+// the polygons of a subdivision: the one under each chord and the one under the base (cell, cells); b(P) = t(n − t) with t = |P| − 2 (bfun)
+const cellsOf = A => [[0, NN + 1], ...A].map(c => { const v = []; for (let i = c[0]; i <= c[1]; i++) if (!A.some(d => !(d[0] === c[0] && d[1] === c[1]) && d[0] >= c[0] && d[1] <= c[1] && d[0] < i && i < d[1])) v.push(i); return v; }), bf = P => (P.length - 2) * (NN - P.length + 2);
+const INEQ = SUBS.map(A => ({A, a: [1, 2, 3, 4].map(v => A.filter(c => c[0] < v && v < c[1]).length), b: A.reduce((s, c) => s + choose(c[1] - c[0], 2), 0), t: cellsOf(A).reduce((s, P) => s + bf(P), 0)})), BAS = [[1, 1, -1, -1], [1, -1, 1, -1], [1, -1, -1, 1]].map(v => v.map(x => x / 2)), dt = (u, v) => u.reduce((s, x, i) => s + x * v[i], 0);
+const PL = INEQ.map(q => { const c = q.a.reduce((s, x) => s + x, 0) / 4; return {n: BAS.map(e => dt(e, q.a)), c}; });
+function hull(eps){ const h = INEQ.map((q, i) => q.b - eps * q.t - PL[i].c * 10), V = [], key = new Map(); for (let i = 0; i < PL.length; i++) for (let j = 0; j < i; j++) for (let k = 0; k < j; k++){ const M = [PL[i].n, PL[j].n, PL[k].n], D = det(M); if (Math.abs(D) < 1e-9) continue; const R = [h[i], h[j], h[k]], x = [0, 1, 2].map(c => det(M.map((r, l) => r.map((v, m) => m === c ? R[l] : v))) / D); let ok = true; const T = []; for (let l = 0; l < PL.length && ok; l++){ const s = dt(PL[l].n, x) - h[l]; if (s < -1e-9) ok = false; else if (s < 1e-8) T.push(l); } if (ok && !key.has(T.join())){ key.set(T.join(), V.length); V.push({x, T}); } }
+  const F = PL.map((p, i) => { const vs = V.filter(v => v.T.includes(i)); if (vs.length < 3) return null; const c = [0, 1, 2].map(k => vs.reduce((s, v) => s + v.x[k], 0) / vs.length), l = Math.hypot(...p.n), nn = p.n.map(x => -x / l), u0 = vs[0].x.map((x, k) => x - c[k]), ul = Math.hypot(...u0), u = u0.map(x => x / ul), w = [nn[1] * u[2] - nn[2] * u[1], nn[2] * u[0] - nn[0] * u[2], nn[0] * u[1] - nn[1] * u[0]]; vs.sort((a, b) => { const g = q => Math.atan2(dt(q.x.map((x, k) => x - c[k]), w), dt(q.x.map((x, k) => x - c[k]), u)); return g(a) - g(b); }); return {i, vs, n: nn}; }).filter(Boolean);
+  return {V, F, E: F.reduce((s, f) => s + f.vs.length, 0) / 2, type: [...key.keys()].sort().join('|')}; }
+const REF = hull(1e-4).type; let ROT = [[.8, .1, .6], [-.35, .88, .32], [-.49, -.46, .74]], H = null, HOV = -1; { const g = (a, b) => { const l = dt(a, b); return a.map((x, i) => x - l * b[i]); }, u = a => { const l = Math.hypot(...a); return a.map(x => x / l); }; ROT[0] = u(ROT[0]); ROT[1] = u(g(ROT[1], ROT[0])); ROT[2] = [ROT[0][1] * ROT[1][2] - ROT[0][2] * ROT[1][1], ROT[0][2] * ROT[1][0] - ROT[0][0] * ROT[1][2], ROT[0][0] * ROT[1][1] - ROT[0][1] * ROT[1][0]]; }
+function hexa(A){ const p = i => { const a = Math.PI / 2 + Math.PI / 6 - i * Math.PI / 3; return [80 + 60 * Math.cos(a), 76 - 60 * Math.sin(a)]; }; return `<svg viewBox="0 0 160 152" style="max-width:190px;display:block;margin:0 auto" role="img" aria-label="a hexagon and its cut"><path d="M${[0, 1, 2, 3, 4, 5].map(i => p(i).map(x => x.toFixed(1)).join(',')).join('L')}Z" fill="none" stroke="var(--ink)" stroke-width="2"/>${A.map(c => `<path d="M${p(c[0]).map(x => x.toFixed(1)).join(',')}L${p(c[1]).map(x => x.toFixed(1)).join(',')}" stroke="var(--${['s1', 's2', 's3'][A.length - 1]})" stroke-width="2.6"/>`).join('')}</svg>`; }
+const MID = [0, 1, 2].map(k => { const V = hull(0).V; return V.reduce((s, v) => s + v.x[k], 0) / V.length; }), RAD = Math.max(...hull(.15).V.map(v => Math.hypot(...v.x.map((x, k) => x - MID[k]))));
+function paint(){ const S = 440, k = 235 / RAD, P = x => ROT.map(r => dt(r, x.map((v, i) => v - MID[i]))); let s = ''; H.F.map(f => ({f, z: dt(ROT[2], f.n)})).filter(o => o.z > 1e-6).forEach(({f, z}) => { const A = INEQ[f.i].A; s += `<path data-f="${f.i}" d="M${f.vs.map(v => { const q = P(v.x); return (S / 2 + k * q[0]).toFixed(1) + ',' + (S / 2 - k * q[1]).toFixed(1); }).join('L')}Z" fill="var(--${['s1', 's2', 's3'][A.length - 1]})" fill-opacity="${HOV === f.i ? 1 : (.3 + .55 * z).toFixed(2)}" stroke="var(--panel)" stroke-width="1.6"/>`; }); $('cosmo').innerHTML = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="the cosmohedron of the hexagon">${s}</svg>`; }
+function drawCos(){ const e = +$('eps').value; $('epsv').textContent = e.toFixed(3); H = hull(e); HOV = -1; paint(); info(); }
+function info(){ const e = +$('eps').value, h = HOV >= 0 ? INEQ[HOV].A : null; $('cosmof').dataset.v = [H.V.length, H.E, H.F.length, H.type === REF].join(); $('cosmof').innerHTML = `<div class="kv"><span>corners</span><b>${H.V.length}</b><span>edges</span><b>${H.E}</b><span>faces</span><b>${H.F.length}</b><span>corners − edges + faces</span><b>${H.V.length - H.E + H.F.length}</b></div><p class="note" style="margin:10px 0">${e === 0 ? 'The associahedron: 14 corners, one for each way to cut the hexagon into triangles, and 9 faces, one for each diagonal.' : `One face for each of the 44 ways to cut the hexagon.${H.type === REF ? ' The faces meet as they do at ε = 0.0001.' : ''} Each corner is a complete nesting. Of the 14 triangulations, 12 have 5 nestings and 2 have 6: 12 · 5 + 2 · 6 = 72.`}</p>${h ? hexa(h) + `<p class="note" style="text-align:center;margin:4px 0 0">cut along ${h.map(c => `${c[0] + 1}–${c[1] + 1}`).join(', ')}</p>` : ''}`; }
+$('eps').addEventListener('input', drawCos);
+{ const el = $('cosmo'); let d = null; el.addEventListener('pointerdown', e => { d = [e.clientX, e.clientY]; e.preventDefault(); }); addEventListener('pointerup', () => { d = null; }); addEventListener('pointermove', e => { if (d){ const a = (e.clientX - d[0]) * .01, b = (e.clientY - d[1]) * .01; d = [e.clientX, e.clientY]; const [x, y, z] = ROT, x1 = x.map((v, i) => v * Math.cos(a) + z[i] * Math.sin(a)), z1 = z.map((v, i) => v * Math.cos(a) - x[i] * Math.sin(a)); ROT = [x1, y.map((v, i) => v * Math.cos(b) - z1[i] * Math.sin(b)), z1.map((v, i) => v * Math.cos(b) + y[i] * Math.sin(b))]; paint(); return; } const f = e.target.closest && e.target.closest('[data-f]'), n = f ? +f.dataset.f : -1; if (n !== HOV && el.contains(e.target)){ HOV = n; paint(); info(); } }); }
+
+// ---- faces of the associahedron of the (n + 3)-gon by dimension, by listing the cuts; and the integral, exact for a trigonometric polynomial on 64 nodes
+function fvec(N){ const D = []; for (let r = 0; r < N; r++) for (let s = r + 2; s < N; s++) if (!(r === 0 && s === N - 1)) D.push([r, s]); const f = new Array(N - 2).fill(0); const go = (i, A) => { f[N - 3 - A.length]++; for (let j = i; j < D.length; j++) if (A.every(c => !crosses(c, D[j]) && !crosses(D[j], c))) go(j + 1, [...A, D[j]]); }; go(0, []); return f; }
+const FV = [1, 2, 3, 4, 5].map(n => fvec(n + 3)), mom = (q, n) => { let s = 0; for (let i = 0; i < 64; i++){ const t = 2 * Math.PI * i / 64; s += (q + 1 - 2 * Math.sqrt(q) * Math.cos(t)) ** n * 2 * Math.sin(t) ** 2; } return s / 64; };
+function drawAss(){ const q = +$('aq').value; $('aqv').textContent = q; let bad = 0; $('asst').innerHTML = '<tr><th>polygon</th><th>faces of dimension 0, 1, 2, …</th><th>sum of (q − 1)<sup>dim</sup></th><th>the integral</th></tr>' + FV.map((f, i) => { const n = i + 1, a = f.reduce((s, c, d) => s + c * (q - 1) ** d, 0), b = mom(q, n); if (Math.abs(a - b) > 1e-6 * (1 + Math.abs(a))) bad++; return `<tr><td>${n + 3} sides</td><td>${f.join(', ')}</td><td>${num(+a.toFixed(3))}</td><td>${num(+b.toFixed(3))}</td></tr>`; }).join(''); $('asst').dataset.bad = bad; }
+$('aq').addEventListener('input', drawAss);
+drawBrk(); drawPoly(); drawWave(); drawCos(); drawAss();
+'''
+
+
+def main():
+    need(COS, '-ε * ∑ P ∈ cells n A, bfun n P ≤ ∑ c ∈ A, XX x c', 'def XX {n : ℕ} (x : Fin n → ℝ) (c : Chord) : ℝ := under c x - ((c.2 - c.1).choose 2 : ℝ)', '((P.card : ℝ) - 2) * (n - ((P.card : ℝ) - 2))')
+    need(AMP, 'br a b c ^ 2 / (br Y a b * br Y b c * br Y c a)', 'Matrix.of fun a I => ((a : ℕ) : ℝ) ^ (I : ℕ)')
+    need(ASS, '∑ F ∈ faces (n + 1), (q - 1) ^ F.dim = ∫ θ in (0 : ℝ)..π, rotEnergy q θ ^ n * haar θ')
+    code = {'__TNN__': N.block(AMP, 'def TNN'), '__POS__': N.block(AMP, 'def PosData'), '__AMP__': N.block(AMP, 'def amplituhedron'), '__CUTS__': N.block(WAV, 'def cuts'), '__PSI__': N.block(WAV, 'def psi').split('\n  termination_by')[0],
+            '__AMPL__': N.block(WAV, 'def amp '), '__COS__': N.block(COS, 'def cosmohedron')}
+    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('open-s', 'What is missing'),
+            ('thm-s', 'The theorems')], code)
+
+
+if __name__ == '__main__':
+    main()

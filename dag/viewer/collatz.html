@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Collatz map</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Collatz map</h1>
+  <nav class="sec"><a href="#stat-s">The statement</a><a href="#loop-s">Loops</a><a href="#cyc-s">A second loop</a><a href="#fall-s">Falling</a><a href="#lang-s">Other terms</a><a href="#open-s">What is missing</a><a href="#thm-s">The theorems</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="dec13.html">New in Lean: 13 December</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
+</header>
+<main>
+
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+
+<style>#word{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0} #word button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px var(--sans);cursor:pointer} #word button.o{background:var(--s2);border-color:var(--s2);color:#fff} #word button.e{background:var(--s1);border-color:var(--s1);color:#fff}</style>
+<section>
+  <h2>A small rule</h2>
+  <p class="lede">Take a whole number. If it is even, halve it. If it is odd, multiply by 3, add 1, and halve the result. Repeat. Every number anyone has tried ends up at 1. That it always happens is the Collatz conjecture, and nobody knows how to prove it.</p>
+  <p class="not"><b>It is not proved here.</b> The conjecture has two halves, and both are open. The tree has theorems about each, and this page says how far they go.</p>
+</section>
+
+<section id="stat-s">
+  <h2>The statement and its two halves</h2>
+  <div class="two"><div class="card"><pre class="lean">def T (n : ℕ) : ℕ := if n % 2 = 0 then n / 2 else (3 * n + 1) / 2</pre><pre class="lean">def CollatzConjecture : Prop := ∀ n : ℕ, 0 &lt; n → ∃ k, orbit n k = 1</pre><pre class="lean">def NoNontrivialCycle : Prop := ∀ n K : ℕ, 0 &lt; n → 0 &lt; K → orbit n K = n → n = 1 ∨ n = 2</pre><pre class="lean">def NoDivergence : Prop := ∀ n : ℕ, 0 &lt; n → ∃ B : ℕ, ∀ k, orbit n k ≤ B</pre></div>
+    <div class="card"><dl class="f"><dt>T</dt><dd>one step. The odd step includes the halving that always follows</dd><dt>CollatzConjecture</dt><dd>every positive number reaches 1</dd><dt>NoNontrivialCycle</dt><dd>the only loop is 1 → 2 → 1</dd><dt>NoDivergence</dt><dd>no number runs off to infinity</dd></dl>
+      <p class="note" style="margin:12px 0 0">The conjecture is exactly the two halves together (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Conjecture.lean">collatz_iff</a>). A path that stays bounded has to repeat a value, and then it is on a loop.</p></div></div>
+  <div class="controls"><label for="n0">start</label> <input id="n0" type="number" min="1" max="1000000000" value="27"> <button class="btn" type="button" data-n="7">7</button><button class="btn" type="button" data-n="27">27</button><button class="btn" type="button" data-n="97">97</button><button class="btn" type="button" data-n="703">703</button><button class="btn" type="button" data-n="837799">837,799</button></div>
+  <div class="two"><div class="chart"><h4>The path, on a logarithmic scale</h4><div class="cap">Dashed: the same steps without the +1s, which only ever multiply by 3/2 or 1/2</div><div id="path"></div></div><div class="card" id="pathf"></div></div>
+</section>
+
+<section id="loop-s">
+  <h2>Every pattern of steps has a loop</h2>
+  <p class="lede">Forget the number and write down any pattern of odd and even steps. Apply the two rules in that order to a fraction, whether or not it is odd or even. With K steps, m of them odd, there is one fraction that comes back to where it started (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleDivide.lean">pat_loop</a>): S divided by 2<sup>K</sup> − 3<sup>m</sup>, where S is what the +1s add up to along the way.</p>
+  <p class="lede">So a loop of whole numbers is a question of division. A pattern carries one exactly when 2<sup>K</sup> − 3<sup>m</sup> divides S (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleLens.lean">pattern_cycle_iff</a>, <a class="mono" href="../../Vendor/Whole/Dec27/Collatz/LoopDen.lean">cycle_iff_den_one</a>), and then the parities come out right by themselves (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleLens.lean">whole_loop_is_cycle</a>). Build a pattern:</p>
+  <div class="controls"><button class="btn" id="add" type="button">longer</button><button class="btn" id="cut" type="button">shorter</button> <button class="btn" type="button" data-w="10">1 → 2 → 1</button><button class="btn" type="button" data-w="100">a loop at 1/5</button><button class="btn" type="button" data-w="110">a negative one</button><button class="btn" type="button" data-w="11110111000">another</button></div>
+  <div id="word" aria-label="the pattern; click a step to change it"></div>
+  <div class="card" id="wordf"></div>
+  <p class="lede" id="search" style="margin-top:12px"></p>
+</section>
+
+<section id="cyc-s">
+  <h2>What is known about a second loop</h2>
+  <p class="lede">On a loop the multiplications by 3 and the divisions by 2 have to cancel almost exactly, because the +1s add only a little. So 3<sup>m</sup> is just below 2<sup>K</sup> (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleGap.lean">three_pow_lt_two_pow</a>), and the closer they are, the larger the numbers on the loop can be. The smallest one, n, satisfies (3n + 1)(2<sup>K</sup> − 3<sup>m</sup>) ≤ m 2<sup>K</sup>
+  (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleGap.lean">cycle_gap</a>). The table lists the closest approaches of 2<sup>K</sup> to 3<sup>m</sup> from above and the largest n that each one allows.</p>
+  <div class="card" style="overflow-x:auto"><table class="n" id="app"></table></div>
+  <p class="lede" id="appt" style="margin-top:12px"></p>
+  <p class="lede">The other direction is harder: how close can a power of 2 and a power of 3 come? The tree proves a bound of Baker's type for this pair from scratch, and from it bounds on loops. Count a loop by its runs, blocks of odd steps followed by even ones.</p>
+  <ul class="open">
+    <li>With one run, there are at most 1.7 · 10¹³ odd steps (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleCircuit.lean">circuit_run_le</a>). With two runs there are at most 1.1 · 10¹⁴ steps (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleTwoRuns.lean">tworun_bound</a>).</li>
+    <li>With r runs there are fewer than (8 · 10¹³ · 3<sup>r</sup> (r + 1))² steps (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleRuns.lean">cycle_runs</a>). So for each r there are finitely many loops. The bound grows with r, and it has to: 1 → 2 → 1 walked t times is a loop with t runs (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleProduct.lean">trivial_repeat_runs</a>).</li>
+    <li>Whatever the number of runs, the smallest element is bounded in terms of K (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleTwoLogs.lean">cycle_least_twoLogs</a>), and, for every δ &gt; 0, in terms of 2<sup>δK</sup> by OpenAI's abc (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleAbc.lean">cycle_least_le_abc</a>).</li>
+    <li>2<sup>K</sup> − 3<sup>m</sup> = 1 only for 4 − 3 and 2 − 1, by Levi ben Gershon in 1343 (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleGapPrimes.lean">gersonides</a>). So every loop other than 1 → 2 → 1 has a prime p ≥ 5 dividing its gap, and at that prime a certain sum over the odd steps must vanish (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleGapPrimes.lean">nontrivial_cycle_prime</a>).</li>
+  </ul>
+  <p class="lede">None of this rules out a second loop. Steiner showed in 1977 that one run gives only 1 → 2 → 1. That last step is a finite check, and it is not in the tree.</p>
+</section>
+
+<section id="fall-s">
+  <h2>Almost every number falls</h2>
+  <p class="lede">The conjecture says that every number from 2 on drops below itself at some point (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Words.lean">collatz_iff_drops</a>). The first k steps, odd or even, depend only on the remainder of n modulo 2<sup>k</sup>, and every pattern of k steps belongs to exactly one remainder (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Words.lean">terras</a>). So a random number takes odd and even steps like coin tosses. The factor 3<sup>m</sup>/2<sup>k</sup>
+  shrinks on average, since √3/2 is less than 1. The share of numbers that never drop is zero (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Words.lean">density_not_drops</a>).</p>
+  <div class="two"><div class="chart"><h4>Share of remainders modulo 2ᵏ that have not yet had to drop</h4><div class="cap">Counted here, pattern by pattern</div><div id="surv"></div></div><div class="card" id="survf"></div></div>
+  <p class="lede">Zero share does not mean none. The smallest element of a second loop, or of a path that escapes, is a number that never drops (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Words.lean">least_not_drops</a>). In terms of the last section: n drops at step k exactly when the first k steps shrink and n is above the loop point of those k steps (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/LoopPoint.lean">drops_iff_loop</a>). The conjecture is that this happens to every n from 2 on
+  (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/LoopPoint.lean">collatz_iff_loop</a>).</p>
+</section>
+
+<section id="lang-s">
+  <h2>The same loop in the project's own terms</h2>
+  <p class="lede">The step matrices for odd and even multiply up to one matrix with 3<sup>m</sup> and 2<sup>K</sup> on the diagonal and S in the corner. Traces, and everything built from them, see only the diagonal, so they cannot tell two patterns with the same counts apart (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Holonomy.lean">holo_trace_eq_of_count</a>). The whole difficulty is in the corner. In the language of the
+  <a href="shtuka.html">shtuka page</a>, the pattern gives a change of ℤ² at the primes where the division fails, and it carries a loop exactly when that change is balanced (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/EigenLattice.lean">cycle_iff_balanced</a>).</p>
+  <p class="lede">The files also read K log 2 − m log 3 as a phase on supersingular graphs (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleBrandt.lean">brandt_cycle_class_unconditional</a>) and as the heat of a black hole's quadratic. These statements see a loop only through K and m. They restate the gap between 2<sup>K</sup> and 3<sup>m</sup>, and they do not bound it.</p>
+</section>
+
+<section id="open-s">
+  <h2>What is missing</h2>
+  <ul class="open">
+    <li><b>A bound on loops that does not depend on the number of runs.</b> With one, together with a large finite search, the first half would follow.</li>
+    <li><b>Anything about escape.</b> On the second half the tree has only what holds for almost every number. Nothing excludes a single path that runs off to infinity. Terence Tao's theorem of 2019, that almost all paths come down almost as far as one likes, is much stronger than what is here, and it is not in the tree.</li>
+    <li><b>The finite checks.</b> Computers have verified the conjecture for every number up to more than 10²⁰. No such range is in the Lean.</li>
+  </ul>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Conjecture.lean">collatz_iff</a></td><td>The Collatz conjecture is no nontrivial cycle and no divergent orbit.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleDivide.lean">pat_loop</a></td><td>Every pattern has its loop: the point S_K/(2^K − 3^m) comes back after K steps.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleLens.lean">pattern_cycle_iff</a></td><td>A pattern is the pattern of a whole-number cycle exactly when 2^K − 3^m divides S.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleLens.lean">whole_loop_is_cycle</a></td><td>A whole loop point is a Collatz cycle with the pattern.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/LoopDen.lean">cycle_iff_den_one</a></td><td>A pattern carries a whole-number cycle exactly when its loop point is a whole number.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleGap.lean">three_pow_lt_two_pow</a></td><td>A cycle has an odd step, and 3^m &lt; 2^K.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleGap.lean">cycle_gap</a></td><td>The gap of a cycle. If n₀ is at most every element of a closed orbit of a positive n with m odd steps among K, then (3n₀ + 1)(2^K − 3^m) ≤ m 2^K.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleRuns.lean">cycle_runs</a></td><td>Every Collatz cycle is a list of runs, and a cycle with r runs has K &lt; (8·10¹³ · 3^r (r + 1))² steps. For a closed orbit of a positive n with K ≥ 1 steps: read from its least element orbit n t, the cycle is a list of r ≥ 1 runs of total length K, and K &lt; (8·10¹³ · 3^r (r + 1))².</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleCircuit.lean">circuit_run_le</a></td><td>Every circuit has a run of at most 1.7·10¹³ odd steps.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleTwoRuns.lean">tworun_bound</a></td><td>Every cycle with two runs of odd steps has at most 1.1·10¹⁴ steps.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleTwoLogs.lean">cycle_least_twoLogs</a></td><td>The least element of a Collatz cycle under the two-log bound. For a closed orbit of a positive n with K ≥ 1 steps, m of them odd, every lower bound n₀ of the orbit has 3n₀ + 1 ≤ 2m · exp(3·10⁶ L⁴), L = max(41, ⌈log max(K, m)⌉) = max(41, ⌈log K⌉).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleAbc.lean">cycle_least_le_abc</a></td><td>Modularity on a Collatz cycle. If n₀ is at most every element of a closed orbit of a positive n with K ≥ 1 steps, m of them odd, then for every δ &gt; 0: (3n₀ + 1)^{1+δ} ≤ cutoff δ · (6m)^{1+δ} · (2^K)^δ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleGapPrimes.lean">gersonides</a></td><td>Levi ben Gershon (1343): 2^K = 3^m + 1 only for (K, m) = (1, 0) and (2, 1).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleGapPrimes.lean">nontrivial_cycle_prime</a></td><td>Every cycle other than 1 → 2 → 1 has a prime p ≥ 5 of its gap at which the reciprocal heights add up to zero.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleProduct.lean">trivial_repeat_runs</a></td><td>1 → 2 → 1 gone round t times is a cycle of 2t steps read as t runs: a bound on K that does not grow with r can hold only for the least period.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Words.lean">terras</a></td><td>Terras&#x27;s bijection: residues mod 2^k and words of length k are in bijection, a residue going to the parities of its first k steps.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Words.lean">sum_pow_odd</a></td><td>The adding rule: Σ_{r &lt; 2^k} x^{m_k(r)} = (1 + x)^k. The multiplier does not see the order of the letters, so the sum over the words factors.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Words.lean">collatz_iff_drops</a></td><td>The conjecture is that every n ≥ 2 drops.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Words.lean">least_not_drops</a></td><td>The least value of an orbit that never reaches 1 is at least 2 and never drops. This is the least element of a second cycle and of an escaping orbit alike.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Words.lean">density_not_drops</a></td><td>Almost every number drops (Terras, Everett): the numbers that never drop have density zero.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/LoopPoint.lean">drops_iff_loop</a></td><td>An orbit drops at step k exactly when the prefix contracts and n lies above its loop point.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/LoopPoint.lean">collatz_iff_loop</a></td><td>The conjecture on the loop points: every n ≥ 2 lies above the loop point of some contracting prefix of its orbit.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Holonomy.lean">holo_trace_eq_of_count</a></td><td>Two words with the same counts have the same traces of every power and the same one-loop factor, however their letters are ordered.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/EigenLattice.lean">cycle_iff_balanced</a></td><td>A pattern carries a whole-number cycle exactly when its modification is balanced.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/Collatz/CycleBrandt.lean">brandt_cycle_class_unconditional</a></td><td>The same with no hypothesis: the integrality of the degeneracy maps is RH.FltInputs.modularCurve_heckeAlphaCIntegral_unconditional and modularCurve_heckeBetaCIntegral_unconditional. At every prime level p ≠ 2, 3 there are the two families, and the class of every cycle is e^Λ at the constants and a turn at every eigenvector of both off the constants.</td></tr></table></div>
+</section>
+
+<footer>Generated by <span class="mono">scripts/collatzview.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/collatz.axioms.out</span>. The counts and the pictures are made in this page.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+// the Collatz page (scripts/collatzview.py)
+const num = x => x.toLocaleString('en-US'), gc = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; }, frac = (n, d) => { if (d < 0n){ n = -n; d = -d; } const g = gc(n, d) || 1n; n /= g; d /= g; return d === 1n ? String(n).replace('-', '−') : String(n).replace('-', '−') + '/' + d; }, lg = b => { const s = b.toString(2); return s.length - 1 + Math.log2(parseInt(s.slice(0, 50), 2) / 2 ** Math.min(49, s.length - 1)); };
+function drawPath(){ const n = BigInt(Math.max(1, Math.min(1e9, Math.round(+$('n0').value) || 1))); let x = n, m = 0, k = 0, S = 0n, top = n, drop = null; const P = [[0, lg(n), `start: ${n}`]], Q = [[0, lg(n)]]; while (x !== 1n && k < 5000){ const odd = x & 1n; S = odd ? 3n * S + (1n << BigInt(k)) : S; x = odd ? (3n * x + 1n) / 2n : x / 2n; if (odd) m++; k++; if (x > top) top = x; P.push([k, lg(x), `step ${k}: ${x}`]); Q.push([k, lg(n) + m * Math.log2(3) - k]); if (!drop && x < n) drop = {k, m, S, x}; }
+  const lo = Math.min(...Q.map(q => q[1]), 0), hi = Math.max(...P.map(p => p[1])) + .6; plot($('path'), {aria: 'the Collatz path', x: {min: 0, max: Math.max(4, k), label: 'step'}, y: {min: Math.max(-6, Math.floor(lo)), max: hi, label: 'value', fmt: v => v < 0 ? '' : v > 20 ? '2^' + v : num(2 ** v), ticks: Array.from({length: Math.ceil(hi / 4) + 1}, (_, i) => 4 * i).filter(v => v <= hi)}, series: [{pts: Q, line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: P, line: true, r: k < 140 ? 2.4 : 0, color: 'var(--s1)'}]});
+  $('pathf').dataset.r = [k, m, top].join(); $('pathf').innerHTML = `<div class="kv"><span>steps to 1</span><b>${k}, of which ${m} odd</b><span>highest value</span><b>${num(top)}</b>${drop ? `<span>first below ${n}</span><b>at step ${drop.k}, value ${drop.x}</b><span>up to there</span><b>${drop.m} odd steps: 3^${drop.m} is less than 2^${drop.k}</b><span>loop point of those steps</span><b>${frac(drop.S, 2n ** BigInt(drop.k) - 3n ** BigInt(drop.m)).length > 40 ? '≈ ' + (Number(drop.S * 1000000n / (2n ** BigInt(drop.k) - 3n ** BigInt(drop.m))) / 1e6) : frac(drop.S, 2n ** BigInt(drop.k) - 3n ** BigInt(drop.m))}, below ${n}</b>` : ''}</div>`; }
+$('n0').addEventListener('input', drawPath); document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { $('n0').value = b.dataset.n; drawPath(); }));
+
+// a pattern: S by patGap, the loop point S/(2^K − 3^m), and the loop by patStep
+let WD = '100'; function loop(w){ let S = 0n, m = 0; for (let k = 0; k < w.length; k++) if (w[k] === '1'){ S = 3n * S + (1n << BigInt(k)); m++; } const G = 2n ** BigInt(w.length) - 3n ** BigInt(m), L = []; let n = S, d = G; for (let k = 0; k < w.length; k++){ L.push([n, d]); if (w[k] === '1'){ n = 3n * n + d; } d *= 2n; const g = gc(n, d) || 1n; n /= g; d /= g; } return {S, m, G, L, back: n * G === S * d}; }
+function drawWord(){ $('word').innerHTML = [...WD].map((c, i) => `<button type="button" data-i="${i}" class="${c === '1' ? 'o' : 'e'}" title="step ${i + 1}: ${c === '1' ? 'odd' : 'even'}">${c === '1' ? 'odd' : 'ev'}</button>`).join(''); $('word').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; WD = WD.slice(0, i) + (WD[i] === '1' ? '0' : '1') + WD.slice(i + 1); drawWord(); }));
+  const {S, m, G, L, back} = loop(WD), K = WD.length, whole = S % G === 0n, g = gc(S, G), den = (G < 0n ? -G : G) / g, pr = []; { let d = den; for (let p = 2n; p * p <= d; p++) if (d % p === 0n){ pr.push(p); while (d % p === 0n) d /= p; } if (d > 1n) pr.push(d); } $('wordf').dataset.b = back + ',' + whole;
+  $('wordf').innerHTML = `<div class="kv"><span>steps</span><b>K = ${K}, of which m = ${m} odd</b><span>gap</span><b>2^${K} − 3^${m} = ${String(G).replace('-', '−')}</b><span>what the +1s add up to</span><b>S = ${S}</b><span>loop point</span><b>${frac(S, G)}</b><span>the loop</span><b>${L.map(([n, d]) => frac(n, d)).join(' → ')} → ${frac(S, G)}</b><span>whole numbers?</span><b>${whole ? (G < 0n ? 'yes, below zero, where the conjecture says nothing' : m === 0 ? 'yes, the number 0' : 'yes') : `no: the division fails at ${pr.join(', ')}`}</b></div>`; }
+$('add').addEventListener('click', () => { if (WD.length < 16){ WD += '0'; drawWord(); } }); $('cut').addEventListener('click', () => { if (WD.length > 1){ WD = WD.slice(0, -1); drawWord(); } }); document.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => { WD = b.dataset.w; drawWord(); }));
+{ let tot = 0, hit = 0; const seen = new Map(), step = x => x % 2 === 0 ? x / 2 : (3 * x + 1) / 2; for (let K = 1; K <= 14; K++) for (let w = 0; w < 1 << K; w++){ let S = 0, m = 0; for (let k = 0; k < K; k++) if (w >> k & 1){ S = 3 * S + 2 ** k; m++; } const G = 2 ** K - 3 ** m; tot++; if (S % G === 0){ hit++; let x = S / G || 0; const o = [x]; for (let y = step(x); y !== x; y = step(y)) o.push(y); const r = Math.min(...o.map(Math.abs)); if (!seen.has(r + (x < 0 ? '-' : '+'))) seen.set(r + (x < 0 ? '-' : '+'), o); } }
+  const show = [...seen.values()].sort((a, b) => Math.abs(a[0]) - Math.abs(b[0])).map(o => { const i = o.findIndex(v => Math.abs(v) === Math.min(...o.map(Math.abs))), q = o.slice(i).concat(o.slice(0, i)); return q.length > 4 ? `the one through −17, with ${q.length} steps` : q.map(v => String(v).replace('-', '−')).join(' → '); }); $('search').dataset.s = [tot, hit, seen.size].join(); $('search').innerHTML = `The page has tried all ${num(tot)} patterns of up to 14 steps. ${num(hit)} have a whole loop point, and they all walk round one of ${seen.size} loops: ${show.join('; ')}. Only one of these is positive. The negative ones show that a proof has to use more than the shape of the rule.`; }
+
+// closest approaches of K/m to log₂3 from above: the largest n allowed by cycle_gap is a function of K/m alone, so the one-sided best fractions give it.
+// logarithms as integers over 10^70: log 2 = 2 artanh(1/3), log 3 = 2 artanh(1/2)
+{ const D = 10n ** 70n, at = q => { let t = D / q, s = 0n; for (let k = 1n; t > 0n; k += 2n){ s += t / k; t /= q * q; } return 2n * s; }, L2 = at(3n), L3 = at(2n), big = (K, m) => K * L2 - m * L3; let lo = [1n, 1n], hi = [2n, 1n]; const R = [hi]; while (R.length < 400 && R[R.length - 1][0] < 10n ** 13n){ const c = [lo[0] + hi[0], lo[1] + hi[1]]; if (big(...c) > 0n){ hi = c; R.push(c); } else lo = c; }
+  // largest n: (3n + 1)(1 − e^{−δ}) ≤ m
+  const lim = ([K, m]) => { const d = Number(big(K, m) * 10n ** 40n / D) / 1e40, f = -Math.expm1(-d); return (Number(m) / f - 1) / 3; }, rows = R.map(r => [r, lim(r)]), last = [2n, 8n, 65n, 485n, 24727n, 125743n], pick = rows.filter(([r], i) => i === rows.length - 1 || last.includes(r[0]) || rows[i + 1][0][0] - r[0] > r[0] / 1n && r[0] > 100000n), big20 = rows.find(r => r[1] > 1e20); if (!pick.includes(big20)) pick.push(big20); pick.sort((a, b) => a[0][0] < b[0][0] ? -1 : 1); const f = x => x < 1e7 ? num(Math.floor(x + 1e-9)) : x.toExponential(2).replace(/e\+(\d+)/, (_, e) => ' · 10' + [...e].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''));
+  $('app').innerHTML = '<tr><th>steps K</th><th>odd steps m</th><th>2<sup>K</sup>/3<sup>m</sup> − 1</th><th>largest possible smallest element</th></tr>' + pick.filter(r => r[0][0] <= big20[0][0]).map(([[K, m], n]) => `<tr><td>${num(K)}</td><td>${num(m)}</td><td>${Math.expm1(Number(big(K, m) * 10n ** 40n / D) / 1e40).toPrecision(3)}</td><td>${f(n)}</td></tr>`).join(''); $('app').dataset.k = String(big20[0][0]) + ',' + rows[0][1];
+  $('appt').innerHTML = `Computers have checked every starting number up to more than 10²⁰, so a second loop would lie entirely above that. By the inequality it would need at least ${num(big20[0][0])} steps. (The inequality is a theorem. The check up to 10²⁰ is not in Lean.)`; }
+
+// residues mod 2^k none of whose prefixes contracts: words with 3^{m_j} > 2^j for every j ≤ k, counted by the number of odd steps
+{ const L = Math.log2(3), KM = 300; let c = new Map([[0, 1]]); const pts = [[0, 1]], sh = [1]; for (let k = 1; k <= KM; k++){ const d = new Map(); c.forEach((v, m) => { [m, m + 1].forEach(q => { if (q * L > k) d.set(q, (d.get(q) || 0) + v / 2); }); }); c = d; let s = 0; c.forEach(v => { s += v; }); sh.push(s); pts.push([k, s, `k = ${k}: ${s.toPrecision(3)}`]); } const rho = (1 + Math.sqrt(3)) / (2 * Math.SQRT2), bnd = Array.from({length: 61}, (_, i) => [5 * i, rho ** (5 * i)]);
+  plot($('surv'), {aria: 'share of residues that have not dropped', x: {min: 0, max: KM, label: 'k'}, y: {min: 1e-8, max: 1, log: true, label: 'share', fmt: v => v === 1 ? '1' : '10⁻' + '⁰¹²³⁴⁵⁶⁷⁸⁹'[Math.round(-Math.log10(v))]}, series: [{pts: bnd, line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts, line: true, r: 0, color: 'var(--s1)'}]});
+  let ok = true; for (let k = 1; k <= 12; k++){ const s = new Set(); for (let r = 0; r < 1 << k; r++){ let x = r, w = 0; for (let j = 0; j < k; j++){ if (x % 2){ w |= 1 << j; x = (3 * x + 1) / 2; } else x /= 2; } s.add(w); } if (s.size !== 1 << k) ok = false; }
+  $('survf').dataset.ok = ok; $('survf').innerHTML = `<table class="n"><tr><th>k</th><th>remainders modulo 2ᵏ</th><th>share not yet dropped</th></tr>${[4, 8, 16, 32, 64, 128, 256].map(k => `<tr><td>${k}</td><td>${k <= 32 ? num(2 ** k) : '2^' + k}</td><td>${sh[k] > 1e-4 ? (100 * sh[k]).toFixed(sh[k] > .01 ? 2 : 4) + '%' : sh[k].toExponential(1).replace(/e-(\d+)/, (_, e) => ' · 10⁻' + [...e].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''))}</td></tr>`).join('')}</table><p class="note" style="margin:10px 0 0">Dashed: the bound ((1 + √3)/(2√2))ᵏ = 0.966ᵏ, from the sum over all patterns, which factors (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Words.lean">sum_pow_odd</a>). The page has also checked for k up to 12 that the patterns and the remainders match one to one.</p>`; }
+drawPath(); drawWord();
+
+</script>
+</body>
+</html>

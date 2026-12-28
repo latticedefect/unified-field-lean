@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The amplituhedron and its relatives</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>The amplituhedron and its relatives</h1>
+  <nav class="sec"><a href="#def-s">The amplituhedron</a><a href="#poly-s">A polygon</a><a href="#wave-s">The wavefunction</a><a href="#cos-s">The cosmohedron</a><a href="#ass-s">Counting faces</a><a href="#open-s">What is missing</a><a href="#thm-s">The theorems</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="dec13.html">New in Lean: 13 December</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
+</header>
+<main>
+
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+
+<style>:root{--s3:#00b894} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888}} :root[data-theme="dark"]{--s3:#00a888} #poly,#cosmo{touch-action:none;cursor:grab;user-select:none}</style>
+<section>
+  <h2>Shapes in place of diagrams</h2>
+  <p class="lede">To predict what comes out when particles collide, physicists add up diagrams, sometimes thousands of them, and the sum is often far simpler than its parts. Nima Arkani-Hamed and others proposed that the answer is there first, as the volume or the form of a single shape, and that the diagrams are only ways of cutting it up. The shape for one theory is
+  called the amplituhedron.</p>
+  <p class="lede">The tree has several of these shapes, defined in Lean, with theorems about them. What they say is geometry and algebra: a set has the right dimension, certain quantities are never negative, a sum does not depend on the cutting, a list of inequalities bounds a polytope with known faces.</p>
+  <p class="not"><b>That these shapes give the amplitudes of a physical theory is not proved here.</b> For the wavefunction below the link is proved for every tree diagram. For the amplituhedron and N = 4 Yang–Mills it is not.</p>
+</section>
+
+<section id="def-s">
+  <h2>The amplituhedron</h2>
+  <p class="lede">Start from n vectors Z in k + m dimensions, placed so that every determinant of k + m of them, taken in order, is positive. Combine them with a k × n table C whose own k × k determinants, in order, are never negative. Each such C gives k vectors, and they span a plane. The amplituhedron is the set of all those planes. The physical case is m = 4.</p>
+  <div class="two"><div class="card"><pre class="lean">def TNN (C : Matrix (Fin k) (Fin n) ℝ) : Prop := ∀ g : Fin k → Fin n, StrictMono g → 0 ≤ minor C g</pre><pre class="lean">def PosData {d : ℕ} (Z : Matrix (Fin n) (Fin d) ℝ) : Prop :=
+  ∀ g : Fin d → Fin n, StrictMono g → 0 &lt; (Z.submatrix g id).det</pre><pre class="lean">def amplituhedron (k m : ℕ) (Z : Matrix (Fin n) (Fin (k + m)) ℝ) : Set (Submodule ℝ (Fin (k + m) → ℝ)) :=
+  {Y | ∃ C : Matrix (Fin k) (Fin n) ℝ, TNN C ∧ FullRank C ∧ Y = Submodule.span ℝ (Set.range fun i =&gt; (C * Z) i)}</pre></div>
+    <div class="card"><dl class="f"><dt>TNN C</dt><dd>every ordered maximal determinant of C is at least 0</dd><dt>PosData Z</dt><dd>the ordered maximal determinants of Z are positive. Points on a moment curve are an example (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean">posData_moment</a>)</dd><dt>amplituhedron k m Z</dt><dd>the planes C · Z</dd></dl>
+      <p class="note" style="margin:12px 0 0">It is not obvious that C · Z always has k independent rows. It does, for every k and m (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean">finrank_of_mem</a>).</p></div></div>
+  <p class="lede"><b>Where the poles are.</b> The amplitude blows up where a determinant ⟨Y Z<sub>i</sub> Z<sub>i+1</sub> Z<sub>j</sub> Z<sub>j+1</sub>⟩ vanishes. On the amplituhedron none of these is ever negative (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean">bracket_four_nonneg</a>), and inside it they are positive (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean">bracket_four_pos</a>). So the poles sit exactly on its boundary. In physics that is called locality, and here it
+  follows from positivity. Try it at k = 2, n = 8:</p>
+  <div class="controls"><button class="btn on" id="cp" type="button">C positive</button><button class="btn" id="ca" type="button">C arbitrary</button><button class="btn" id="cr" type="button">draw again</button></div>
+  <div class="card" id="brk" style="overflow-x:auto"></div>
+  <p class="lede">With no Y at all the same determinant is the interval between two points of space-time, up to a factor (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/PenroseLightCone.lean">bracket_eq_interval</a>), and it vanishes exactly when one ray of light joins them (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/PenroseLightCone.lean">bracket_eq_zero_iff</a>). The poles are Penrose's light cone.</p>
+</section>
+
+<section id="poly-s">
+  <h2>A polygon, cut any way you like</h2>
+  <p class="lede">For k = 1 and m = 2 the amplituhedron is a polygon. Its form at a point Y is a sum over triangles: cut the polygon into triangles, and give each one its determinant squared over the product of the three determinants of Y with its sides. Each term blows up on the diagonals that were used. The sum does not, and it is the same for every way of cutting
+  (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean">form_eq</a>). It comes down to one identity for a quadrilateral (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean">form_flip</a>).</p>
+  <div class="controls"><button class="btn" id="pt" type="button">another triangulation</button> <span class="mono" id="ptn"></span></div>
+  <div class="two"><div class="chart"><div id="poly"></div><div class="cap">Drag the point</div></div><div class="card" id="polyf"></div></div>
+</section>
+
+<section id="wave-s">
+  <h2>The wavefunction and the amplitude</h2>
+  <p class="lede">In cosmology the thing to compute is a wavefunction: what the universe looks like at one time. For a diagram with energies at its sites and along its edges there is a simple recipe. Take one over the total energy. Cut each edge in turn, give the energy of the edge to both sides, and multiply the wavefunctions of the two pieces. Add up. Arkani-Hamed, Benincasa and
+  Postnikov noticed that the amplitude is hidden inside: as the total energy goes to zero the wavefunction blows up, and what multiplies the blow-up is the amplitude. In Lean this is a theorem for every tree diagram (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Wavefunction.lean">residue_tendsto</a>).</p>
+  <div class="two"><div class="card"><pre class="lean">def cuts : Diagram K → Multiset (Diagram K × Diagram K)
+  | site _ =&gt; 0
+  | graft y S T =&gt; {(S.shift y, T.shift y)} + (S.cuts.map fun c =&gt; (graft y c.1 T, c.2)) +
+      (T.cuts.map fun c =&gt; (graft y S c.1, c.2))</pre><pre class="lean">def psi : Diagram K → K
+  | site x =&gt; x⁻¹
+  | graft y S T =&gt; (graft y S T).energy⁻¹ * ((graft y S T).cuts.attach.map fun c =&gt; psi c.1.1 * psi c.1.2).sum</pre><pre class="lean">def amp : Diagram K → K
+  | site _ =&gt; 1
+  | graft y S T =&gt; S.amp * T.amp * (y ^ 2 - T.energy ^ 2)⁻¹</pre></div>
+    <div class="card"><dl class="f"><dt>cuts</dt><dd>the two pieces left when an edge is cut, once for each edge</dd><dt>psi</dt><dd>the wavefunction, by the recipe</dd><dt>amp</dt><dd>the amplitude: one factor 1/(y² − E²) for each edge, with y the energy of the edge and E the energy that flows through it</dd></dl></div></div>
+  <p class="lede">Here are three sites in a row, with edges of energy 2 and 1.5. The curve is the total energy times the wavefunction. At total energy 0 it passes through the amplitude.</p>
+  <div class="controls"><label for="w2">middle site</label> <input id="w2" type="range" min="-1" max="1" step="0.05" value="0.4"> <span id="w2v" class="mono"></span> <label for="w3">last site</label> <input id="w3" type="range" min="-1" max="1" step="0.05" value="0.6"> <span id="w3v" class="mono"></span></div>
+  <div class="two"><div class="chart"><div id="wave"></div></div><div class="card" id="wavef"></div></div>
+  <p class="lede">The propagator that appears is again one over the interval between two points of space-time (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/PenroseLightCone.lean">amp_eq_interval</a>).</p>
+</section>
+
+<section id="cos-s">
+  <h2>The cosmohedron</h2>
+  <p class="lede">Every way of cutting a polygon into smaller polygons is a face of a classical shape, the associahedron. The wavefunction needs more: polygons nested inside polygons, like Russian dolls. In 2024 Arkani-Hamed, Figueiredo and Vazão proposed a shape whose faces are those nestings, the cosmohedron, and in 2026 they and Ardila-Mantilla gave inequalities for it. The Lean has
+  these inequalities, with one choice of the constants:</p>
+  <div class="card"><pre class="lean">def cosmohedron (n : ℕ) (ε : ℝ) : Set (Fin n → ℝ) :=
+  {x | ∑ i, x i = ((n + 1).choose 2 : ℝ) ∧
+    ∀ A ⊆ diagonals n, NonCrossing A → -ε * ∑ P ∈ cells n A, bfun n P ≤ ∑ c ∈ A, XX x c}</pre></div>
+  <p class="lede">For every polygon and every small enough ε the tree proves that this is a polytope (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Cosmohedron.lean">cosmohedron_eq_convexHull</a>), and that its faces, ordered by inclusion, are exactly the nestings (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Cosmohedron.lean">cosmohedron_faces</a>). The proof is a different one from the paper's. Below is the shape for the hexagon, computed on this page from the inequalities. At ε = 0 it is the associahedron.</p>
+  <div class="controls"><label for="eps">ε</label> <input id="eps" type="range" min="0" max="0.15" step="0.005" value="0.12"> <span id="epsv" class="mono"></span></div>
+  <div class="two"><div class="chart"><div id="cosmo"></div><div class="key"><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s1)"/></svg>one diagonal</span><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s2)"/></svg>two</span><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s3)"/></svg>three</span></div><div class="cap">Drag to turn it. Hover a face to see its cut</div></div>
+    <div class="card" id="cosmof"></div></div>
+  <p class="note">The theorem covers ε below 1/(n + 2)⁵, which for the hexagon is 0.0001. The picture uses larger values so that the small faces can be seen. The page checks that the faces meet in the same way as at 0.0001.</p>
+</section>
+
+<section id="ass-s">
+  <h2>Counting the faces</h2>
+  <p class="lede">Give each face of the associahedron the weight q − 1 to the power of its dimension and add them up. The total is an integral over the angle θ of the n-th power of q + 1 − 2√q cos θ, with Sato and Tate's weight (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/AssociahedronHecke.lean">faces_weight_eq_moment</a>). For q the size of a finite field, it counts points: one torus for each face (<a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/AssociahedronHecke.lean">tori_eq_moment</a>). The integrand is the gap
+  between the two kinds of eigenvalue of a Hecke operator, which is how the project came to it. The two ingredients were known. We have not seen them joined before.</p>
+  <div class="controls"><label for="aq">q</label> <input id="aq" type="range" min="0" max="13" step="0.5" value="5"> <span id="aqv" class="mono"></span></div>
+  <div class="card" style="overflow-x:auto"><table class="n" id="asst"></table></div>
+</section>
+
+<section id="open-s">
+  <h2>What is missing</h2>
+  <ul class="open">
+    <li><b>The form of the amplituhedron.</b> Only the polygon is done. For planes (k ≥ 2), or in the physical case m = 4, the form is not even defined in the tree, nor are the ways of cutting it into cells.</li>
+    <li><b>Loops.</b> Everything here is for tree diagrams.</li>
+    <li><b>The link to the theory.</b> That the form is the amplitude of N = 4 Yang–Mills is a statement of physics with a large literature. No part of it is in Lean here.</li>
+    <li><b>From the cosmohedron to the wavefunction.</b> The two halves are proved separately: the shape with its faces, and the wavefunction with its residue. Reading the wavefunction off the shape is not done.</li>
+    <li><b>A claimed proof elsewhere.</b> A proof that the m = 4 amplituhedron is a positive geometry was posted on 24 December 2026 with a Lean library (<a href="https://doi.org/10.5281/zenodo.25606793">Henry</a>). We compiled the library. Its main theorem takes the paper's chief steps as hypotheses, and as stated it can be instantiated for any true proposition
+      (<a class="mono" href="../../Vendor/Whole/Dec25/AmplituhedronABL/WhatItStates.lean">exists_foundations_iff</a>). So the library does not settle the question, and we do not use it. This says nothing about the paper's own argument.</li>
+  </ul>
+  <p class="lede">Underneath all of this are the relations among the determinants of a table, the Grassmann–Plücker relations. The tree has them over any commutative ring (<a class="mono" href="../../Vendor/Whole/Dec25/AmplituhedronABL/PluckerRelation.lean">grassmannPlucker</a>).</p>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean">posData_moment</a></td><td>Points on the moment curve are positive external data (the cyclic polytope).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean">finrank_of_mem</a></td><td>The amplituhedron is a set of k-planes: every Y in it has dimension exactly k.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean">bracket_four_nonneg</a></td><td>Locality from positivity (m = 4): ⟨Y Z_i Z_{i+1} Z_j Z_{j+1}⟩ ≥ 0 on the amplituhedron.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean">bracket_four_pos</a></td><td>Positive in the interior: if every ordered maximal minor of C is positive, the four columns are distinct and n ≥ k + 4, then ⟨Y Z_i Z_{i+1} Z_j Z_{j+1}⟩ &gt; 0.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean">form_flip</a></td><td>The four-term identity: the two triangulations of a quadrilateral have the same form; the pole on the diagonal cancels.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean">form_eq</a></td><td>The canonical form of a polygon does not depend on the triangulation. Two triangulations of the polygon Z 0, …, Z N have the same form at every Y on none of the lines Z a Z b.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/PenroseLightCone.lean">bracket_eq_interval</a></td><td>The bracket of two lines of twistors is the interval between their points.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/PenroseLightCone.lean">bracket_eq_zero_iff</a></td><td>The bracket vanishes exactly when the two points are joined by a light ray, for two different rays taken through each.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/PenroseLightCone.lean">amp_eq_interval</a></td><td>The amplitude&#x27;s poles are light-like: the factor of an edge that carries the momentum k and the energy below it is one over twice the interval.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Wavefunction.lean">residue_tendsto</a></td><td>The residue of the wavefunction at zero total energy is the scattering amplitude. For a diagram of total energy zero, none of whose proper nested pieces has energy zero, s · Ψ(shift s G) → amp G as s → 0, where s is the total energy of shift s G.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Wavefunction.lean">two_site</a></td><td>Two sites of energies 1 and −1 joined by an edge of energy 2: total energy zero, the pieces have energies 3 and 1, and the amplitude is 1/(2² − 1²) = 1/3.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Cosmohedron.lean">cosmohedron_eq_convexHull</a></td><td>The cosmohedron is a polytope: the convex hull of finitely many points.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/Cosmohedron.lean">cosmohedron_faces</a></td><td>The faces of the cosmohedron are the Matryoshkas. For n ≥ 1 and 0 &lt; ε &lt; 1/(n + 2)⁵ the nonempty exposed faces of the cosmohedron, ordered by inclusion, are the Matryoshkas of the (n + 2)-gon, ordered by containment, reversed. The face of M is the set of the points at which the inequality of every subdivision made of polygons of M is an equality.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/AssociahedronHecke.lean">faces_weight_eq_moment</a></td><td>The faces of the associahedron count the Hecke gap. Over the dissections of the (n + 3)-gon, Σ_F (q − 1)^{dim F} = ∫₀^π (q + 1 − 2√q cos θ)^n (2/π) sin²θ dθ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/AssociahedronHecke.lean">tori_eq_moment</a></td><td>Over a finite field: the points of the tori (Kˣ)^{dim F}, one torus for each face, number the n-th moment of the Hecke gap at q = #K.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/PositiveGeometry/AssociahedronHecke.lean">faces_weight_bounds</a></td><td>The weighted count lies between the powers of the two edges (√q − 1)² and (√q + 1)².</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/AmplituhedronABL/PluckerRelation.lean">grassmannPlucker</a></td><td>The Grassmann–Plücker relation. For a matrix with k + 1 rows, k + 2 columns y and k columns x: the alternating sum over i of the minor on y without y i times the minor on (y i, x) is zero.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/AmplituhedronABL/WhatItStates.lean">exists_foundations_iff</a></td><td>The headline theorem&#x27;s conclusion is any true proposition. A record E : ExternalFoundations whose field IsStrictPositiveGeometry is equivalent to P exists exactly when P holds: from left to right by the library&#x27;s theorem_1_1_unrestricted_m4_ABL, from right to left by a record with one face, the empty tree and every predicate True.</td></tr></table></div>
+</section>
+
+<footer>Generated by <span class="mono">scripts/amplituhedronview.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/amplituhedron.axioms.out</span>. The counts and the pictures are made in this page.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+// the amplituhedron page (scripts/amplituhedronview.py)
+const num = x => x.toLocaleString('en-US'), choose = (n, k) => { let r = 1; for (let i = 0; i < k; i++) r = r * (n - i) / (i + 1); return Math.round(r); };
+function det(M){ const A = M.map(r => r.slice()), n = A.length; let d = 1; for (let i = 0; i < n; i++){ let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r; if (A[p][i] === 0) return 0; if (p !== i){ [A[p], A[i]] = [A[i], A[p]]; d = -d; } d *= A[i][i]; for (let r = i + 1; r < n; r++){ const f = A[r][i] / A[i][i]; for (let c = i; c < n; c++) A[r][c] -= f * A[i][c]; } } return d; }
+
+// ---- brackets ⟨Y Zᵢ Zᵢ₊₁ Zⱼ Zⱼ₊₁⟩ at k = 2, m = 4, n = 8: Z on the moment curve (momentCurve), Y = C·Z, the four vectors below Y (bracketFour)
+let POSC = true; const Z8 = Array.from({length: 8}, (_, a) => Array.from({length: 6}, (_, i) => (a / 4) ** i));
+function sampleC(pos){ if (!pos) return [0, 1].map(() => Array.from({length: 8}, () => 2 * Math.random() - 1)); const t = Array.from({length: 8}, Math.random).sort((a, b) => a - b), w = t.map(() => .2 + Math.random()); return [w, w.map((x, i) => x * t[i])]; }
+function brackets(C){ const Y = C.map(r => Z8[0].map((_, j) => r.reduce((s, c, a) => s + c * Z8[a][j], 0))), out = []; for (let i = 0; i < 6; i++) for (let j = i + 2; j < 7; j++) out.push([i + 1, j + 1, det([...Y, Z8[i], Z8[i + 1], Z8[j], Z8[j + 1]])]); return out; }
+function drawBrk(){ $('cp').classList.toggle('on', POSC); $('ca').classList.toggle('on', !POSC); const b = brackets(sampleC(POSC)); let ok = 0; const T = 2000; for (let t = 0; t < T; t++) if (brackets(sampleC(POSC)).every(x => x[2] > 0)) ok++; const cell = (i, j) => { const x = b.find(q => q[0] === i && q[1] === j); return x ? `<td style="color:${x[2] > 0 ? 'var(--s1)' : 'var(--s2)'}">${x[2] > 0 ? '+' : '−'}${Math.abs(x[2]).toPrecision(2)}</td>` : '<td class="no">·</td>'; };
+  $('brk').innerHTML = `<table class="n"><tr><th>i \\ j</th>${[3, 4, 5, 6, 7].map(j => `<th>${j}</th>`).join('')}</tr>${[1, 2, 3, 4, 5].map(i => `<tr><td>${i}</td>${[3, 4, 5, 6, 7].map(j => cell(i, j)).join('')}</tr>`).join('')}</table><p class="note" style="margin:10px 0 0">One random C. Of ${num(T)} more, ${ok === T ? 'all' : num(ok)} had every bracket positive.</p>`; $('brk').dataset.ok = ok; }
+$('cp').addEventListener('click', () => { POSC = true; drawBrk(); }); $('ca').addEventListener('click', () => { POSC = false; drawBrk(); }); $('cr').addEventListener('click', drawBrk);
+
+// ---- the hexagon: triForm = ⟨abc⟩²/(⟨Yab⟩⟨Ybc⟩⟨Yca⟩), summed over a triangulation (Tri.form)
+const HX = [-2.7, -1.75, -.7, .3, 1.35, 2.4].map(t => [1, Math.cos(t), Math.sin(t)]), br = (a, b, c) => det([a, b, c]), triF = (Y, a, b, c) => br(a, b, c) ** 2 / (br(Y, a, b) * br(Y, b, c) * br(Y, c, a));
+function tris(i, j){ if (j - i < 2) return [[]]; const r = []; for (let k = i + 1; k < j; k++) for (const a of tris(i, k)) for (const b of tris(k, j)) r.push([[i, k, j], ...a, ...b]); return r; } const TR = tris(0, 5); let TI = 0, YP = [1, -.29, .02];
+function drawPoly(){ const S = 380, k = 165, X = p => S / 2 + k * p[1], Yy = p => S / 2 - k * p[2], T = TR[TI], F = T.map(t => triF(YP, ...t.map(i => HX[i]))), tot = F.reduce((a, b) => a + b, 0), all = TR.map(q => q.reduce((s, t) => s + triF(YP, ...t.map(i => HX[i])), 0)), spread = Math.max(...all) - Math.min(...all), col = ['--s1', '--s2', '--s3', '--muted'];
+  $('poly').innerHTML = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="a hexagon cut into triangles">${T.map((t, i) => `<path d="M${t.map(v => X(HX[v]).toFixed(1) + ',' + Yy(HX[v]).toFixed(1)).join('L')}Z" fill="var(${col[i]})" fill-opacity=".16" stroke="var(${col[i]})" stroke-width="1.6"/>`).join('')}${HX.map((p, i) => `<circle cx="${X(p)}" cy="${Yy(p)}" r="4" fill="var(--ink)"/><text x="${S / 2 + k * 1.1 * p[1]}" y="${S / 2 - k * 1.1 * p[2] + 4}" text-anchor="middle" font-size="13" fill="var(--muted)">${i + 1}</text>`).join('')}<circle cx="${X(YP)}" cy="${Yy(YP)}" r="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.4"/><text x="${X(YP) + 13}" y="${Yy(YP) + 4}" font-size="13" fill="var(--ink)">Y</text></svg>`;
+  $('ptn').textContent = `${TI + 1} of ${TR.length}`; $('polyf').dataset.spread = spread / Math.abs(tot); $('polyf').innerHTML = `<table class="n"><tr><th>triangle</th><th>its term at Y</th></tr>${T.map((t, i) => `<tr><td><span style="color:var(${col[i]})">■</span> ${t.map(v => v + 1).join(' ')}</td><td>${F[i].toFixed(4)}</td></tr>`).join('')}<tr><td><b>sum</b></td><td><b>${tot.toFixed(4)}</b></td></tr></table><p class="note" style="margin:10px 0 0">All 14 triangulations give this sum here${spread / Math.abs(tot) < 1e-7 ? '' : ', up to rounding'}. Bring Y close to a diagonal: two terms grow without bound with opposite signs, and the sum stays put. Bring it close to a side and the sum grows too.</p>`; }
+$('pt').addEventListener('click', () => { TI = (TI + 1) % TR.length; drawPoly(); });
+{ const el = $('poly'), mv = e => { const r = el.querySelector('svg').getBoundingClientRect(), x = ((e.clientX - r.left) / r.width * 380 - 190) / 165, y = -((e.clientY - r.top) / r.height * 380 - 190) / 165, P = [1, x, y]; if (HX.every((p, i) => br(P, p, HX[(i + 1) % 6]) > .02)){ YP = P; drawPoly(); } }; let dn = false; el.addEventListener('pointerdown', e => { dn = true; mv(e); }); addEventListener('pointermove', e => { if (dn) mv(e); }); addEventListener('pointerup', () => { dn = false; }); }
+
+// ---- the wavefunction: a site is a number, a graft is [y, S, T] (Diagram)
+const en = G => typeof G === 'number' ? G : en(G[1]) + en(G[2]), sh = (z, G) => typeof G === 'number' ? G + z : [G[0], sh(z, G[1]), G[2]], cuts = G => typeof G === 'number' ? [] : [[sh(G[0], G[1]), sh(G[0], G[2])], ...cuts(G[1]).map(([a, b]) => [[G[0], a, G[2]], b]), ...cuts(G[2]).map(([a, b]) => [[G[0], G[1], a], b])], psi = G => typeof G === 'number' ? 1 / G : cuts(G).reduce((s, [a, b]) => s + psi(a) * psi(b), 0) / en(G), amp = G => typeof G === 'number' ? 1 : amp(G[1]) * amp(G[2]) / (G[0] ** 2 - en(G[2]) ** 2);
+function drawWave(){ const x2 = +$('w2').value, x3 = +$('w3').value, G = [2, -x2 - x3, [1.5, x2, x3]], A = amp(G), pts = []; $('w2v').textContent = x2.toFixed(2); $('w3v').textContent = x3.toFixed(2); for (let i = 0; i <= 200; i++){ const s = -.9 + 3.9 * i / 200; if (Math.abs(s) > 1e-9){ const v = s * psi(sh(s, G)); if (Math.abs(v) < 3) pts.push([s, v]); } }
+  plot($('wave'), {aria: 'total energy times the wavefunction', x: {min: -1, max: 3, label: 'total energy E'}, y: {min: 0, max: Math.max(.3, Math.ceil(A * 2.2 * 10) / 10), label: 'E · Ψ'}, series: [{pts, line: true, r: 0, color: 'var(--s1)'}, {pts: [[0, A, `amplitude ${A.toFixed(5)}`]], r: 6, color: 'var(--s2)'}]});
+  const near = [.1, .01, .001].map(s => [s, s * psi(sh(s, G))]); $('wavef').dataset.err = Math.abs(1e-6 * psi(sh(1e-6, G)) - A); $('wavef').innerHTML = `<table class="n"><tr><th>total energy E</th><th>E · Ψ</th></tr>${near.map(([s, v]) => `<tr><td>${s}</td><td>${v.toFixed(6)}</td></tr>`).join('')}<tr><td><b>the amplitude</b></td><td><b>${A.toFixed(6)}</b></td></tr></table><p class="note" style="margin:10px 0 0">The amplitude is 1/(2² − (${(x2 + x3).toFixed(2)})²) · 1/(1.5² − (${x3.toFixed(2)})²). The wavefunction of this diagram is a sum over 2 nestings, one for each order of cutting.</p>`; }
+['w2', 'w3'].forEach(i => $(i).addEventListener('input', drawWave));
+
+// ---- the cosmohedron of the hexagon (n = 4), from its inequalities: Σ_{c∈A} X_c ≥ −ε Σ_P b(P) on Σ x = 10
+const NN = 4, DG = []; for (let r = 0; r < NN + 2; r++) for (let s = r + 2; s < NN + 2; s++) if (!(r === 0 && s === NN + 1)) DG.push([r, s]); const crosses = (c, d) => c[0] < d[0] && d[0] < c[1] && c[1] < d[1], SUBS = []; for (let m = 1; m < 1 << DG.length; m++){ const A = DG.filter((_, i) => m >> i & 1); if (A.length < NN && A.every((c, i) => A.every((d, j) => i === j || !crosses(c, d)))) SUBS.push(A); }
+// the polygons of a subdivision: the one under each chord and the one under the base (cell, cells); b(P) = t(n − t) with t = |P| − 2 (bfun)
+const cellsOf = A => [[0, NN + 1], ...A].map(c => { const v = []; for (let i = c[0]; i <= c[1]; i++) if (!A.some(d => !(d[0] === c[0] && d[1] === c[1]) && d[0] >= c[0] && d[1] <= c[1] && d[0] < i && i < d[1])) v.push(i); return v; }), bf = P => (P.length - 2) * (NN - P.length + 2);
+const INEQ = SUBS.map(A => ({A, a: [1, 2, 3, 4].map(v => A.filter(c => c[0] < v && v < c[1]).length), b: A.reduce((s, c) => s + choose(c[1] - c[0], 2), 0), t: cellsOf(A).reduce((s, P) => s + bf(P), 0)})), BAS = [[1, 1, -1, -1], [1, -1, 1, -1], [1, -1, -1, 1]].map(v => v.map(x => x / 2)), dt = (u, v) => u.reduce((s, x, i) => s + x * v[i], 0);
+const PL = INEQ.map(q => { const c = q.a.reduce((s, x) => s + x, 0) / 4; return {n: BAS.map(e => dt(e, q.a)), c}; });
+function hull(eps){ const h = INEQ.map((q, i) => q.b - eps * q.t - PL[i].c * 10), V = [], key = new Map(); for (let i = 0; i < PL.length; i++) for (let j = 0; j < i; j++) for (let k = 0; k < j; k++){ const M = [PL[i].n, PL[j].n, PL[k].n], D = det(M); if (Math.abs(D) < 1e-9) continue; const R = [h[i], h[j], h[k]], x = [0, 1, 2].map(c => det(M.map((r, l) => r.map((v, m) => m === c ? R[l] : v))) / D); let ok = true; const T = []; for (let l = 0; l < PL.length && ok; l++){ const s = dt(PL[l].n, x) - h[l]; if (s < -1e-9) ok = false; else if (s < 1e-8) T.push(l); } if (ok && !key.has(T.join())){ key.set(T.join(), V.length); V.push({x, T}); } }
+  const F = PL.map((p, i) => { const vs = V.filter(v => v.T.includes(i)); if (vs.length < 3) return null; const c = [0, 1, 2].map(k => vs.reduce((s, v) => s + v.x[k], 0) / vs.length), l = Math.hypot(...p.n), nn = p.n.map(x => -x / l), u0 = vs[0].x.map((x, k) => x - c[k]), ul = Math.hypot(...u0), u = u0.map(x => x / ul), w = [nn[1] * u[2] - nn[2] * u[1], nn[2] * u[0] - nn[0] * u[2], nn[0] * u[1] - nn[1] * u[0]]; vs.sort((a, b) => { const g = q => Math.atan2(dt(q.x.map((x, k) => x - c[k]), w), dt(q.x.map((x, k) => x - c[k]), u)); return g(a) - g(b); }); return {i, vs, n: nn}; }).filter(Boolean);
+  return {V, F, E: F.reduce((s, f) => s + f.vs.length, 0) / 2, type: [...key.keys()].sort().join('|')}; }
+const REF = hull(1e-4).type; let ROT = [[.8, .1, .6], [-.35, .88, .32], [-.49, -.46, .74]], H = null, HOV = -1; { const g = (a, b) => { const l = dt(a, b); return a.map((x, i) => x - l * b[i]); }, u = a => { const l = Math.hypot(...a); return a.map(x => x / l); }; ROT[0] = u(ROT[0]); ROT[1] = u(g(ROT[1], ROT[0])); ROT[2] = [ROT[0][1] * ROT[1][2] - ROT[0][2] * ROT[1][1], ROT[0][2] * ROT[1][0] - ROT[0][0] * ROT[1][2], ROT[0][0] * ROT[1][1] - ROT[0][1] * ROT[1][0]]; }
+function hexa(A){ const p = i => { const a = Math.PI / 2 + Math.PI / 6 - i * Math.PI / 3; return [80 + 60 * Math.cos(a), 76 - 60 * Math.sin(a)]; }; return `<svg viewBox="0 0 160 152" style="max-width:190px;display:block;margin:0 auto" role="img" aria-label="a hexagon and its cut"><path d="M${[0, 1, 2, 3, 4, 5].map(i => p(i).map(x => x.toFixed(1)).join(',')).join('L')}Z" fill="none" stroke="var(--ink)" stroke-width="2"/>${A.map(c => `<path d="M${p(c[0]).map(x => x.toFixed(1)).join(',')}L${p(c[1]).map(x => x.toFixed(1)).join(',')}" stroke="var(--${['s1', 's2', 's3'][A.length - 1]})" stroke-width="2.6"/>`).join('')}</svg>`; }
+const MID = [0, 1, 2].map(k => { const V = hull(0).V; return V.reduce((s, v) => s + v.x[k], 0) / V.length; }), RAD = Math.max(...hull(.15).V.map(v => Math.hypot(...v.x.map((x, k) => x - MID[k]))));
+function paint(){ const S = 440, k = 235 / RAD, P = x => ROT.map(r => dt(r, x.map((v, i) => v - MID[i]))); let s = ''; H.F.map(f => ({f, z: dt(ROT[2], f.n)})).filter(o => o.z > 1e-6).forEach(({f, z}) => { const A = INEQ[f.i].A; s += `<path data-f="${f.i}" d="M${f.vs.map(v => { const q = P(v.x); return (S / 2 + k * q[0]).toFixed(1) + ',' + (S / 2 - k * q[1]).toFixed(1); }).join('L')}Z" fill="var(--${['s1', 's2', 's3'][A.length - 1]})" fill-opacity="${HOV === f.i ? 1 : (.3 + .55 * z).toFixed(2)}" stroke="var(--panel)" stroke-width="1.6"/>`; }); $('cosmo').innerHTML = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="the cosmohedron of the hexagon">${s}</svg>`; }
+function drawCos(){ const e = +$('eps').value; $('epsv').textContent = e.toFixed(3); H = hull(e); HOV = -1; paint(); info(); }
+function info(){ const e = +$('eps').value, h = HOV >= 0 ? INEQ[HOV].A : null; $('cosmof').dataset.v = [H.V.length, H.E, H.F.length, H.type === REF].join(); $('cosmof').innerHTML = `<div class="kv"><span>corners</span><b>${H.V.length}</b><span>edges</span><b>${H.E}</b><span>faces</span><b>${H.F.length}</b><span>corners − edges + faces</span><b>${H.V.length - H.E + H.F.length}</b></div><p class="note" style="margin:10px 0">${e === 0 ? 'The associahedron: 14 corners, one for each way to cut the hexagon into triangles, and 9 faces, one for each diagonal.' : `One face for each of the 44 ways to cut the hexagon.${H.type === REF ? ' The faces meet as they do at ε = 0.0001.' : ''} Each corner is a complete nesting. Of the 14 triangulations, 12 have 5 nestings and 2 have 6: 12 · 5 + 2 · 6 = 72.`}</p>${h ? hexa(h) + `<p class="note" style="text-align:center;margin:4px 0 0">cut along ${h.map(c => `${c[0] + 1}–${c[1] + 1}`).join(', ')}</p>` : ''}`; }
+$('eps').addEventListener('input', drawCos);
+{ const el = $('cosmo'); let d = null; el.addEventListener('pointerdown', e => { d = [e.clientX, e.clientY]; e.preventDefault(); }); addEventListener('pointerup', () => { d = null; }); addEventListener('pointermove', e => { if (d){ const a = (e.clientX - d[0]) * .01, b = (e.clientY - d[1]) * .01; d = [e.clientX, e.clientY]; const [x, y, z] = ROT, x1 = x.map((v, i) => v * Math.cos(a) + z[i] * Math.sin(a)), z1 = z.map((v, i) => v * Math.cos(a) - x[i] * Math.sin(a)); ROT = [x1, y.map((v, i) => v * Math.cos(b) - z1[i] * Math.sin(b)), z1.map((v, i) => v * Math.cos(b) + y[i] * Math.sin(b))]; paint(); return; } const f = e.target.closest && e.target.closest('[data-f]'), n = f ? +f.dataset.f : -1; if (n !== HOV && el.contains(e.target)){ HOV = n; paint(); info(); } }); }
+
+// ---- faces of the associahedron of the (n + 3)-gon by dimension, by listing the cuts; and the integral, exact for a trigonometric polynomial on 64 nodes
+function fvec(N){ const D = []; for (let r = 0; r < N; r++) for (let s = r + 2; s < N; s++) if (!(r === 0 && s === N - 1)) D.push([r, s]); const f = new Array(N - 2).fill(0); const go = (i, A) => { f[N - 3 - A.length]++; for (let j = i; j < D.length; j++) if (A.every(c => !crosses(c, D[j]) && !crosses(D[j], c))) go(j + 1, [...A, D[j]]); }; go(0, []); return f; }
+const FV = [1, 2, 3, 4, 5].map(n => fvec(n + 3)), mom = (q, n) => { let s = 0; for (let i = 0; i < 64; i++){ const t = 2 * Math.PI * i / 64; s += (q + 1 - 2 * Math.sqrt(q) * Math.cos(t)) ** n * 2 * Math.sin(t) ** 2; } return s / 64; };
+function drawAss(){ const q = +$('aq').value; $('aqv').textContent = q; let bad = 0; $('asst').innerHTML = '<tr><th>polygon</th><th>faces of dimension 0, 1, 2, …</th><th>sum of (q − 1)<sup>dim</sup></th><th>the integral</th></tr>' + FV.map((f, i) => { const n = i + 1, a = f.reduce((s, c, d) => s + c * (q - 1) ** d, 0), b = mom(q, n); if (Math.abs(a - b) > 1e-6 * (1 + Math.abs(a))) bad++; return `<tr><td>${n + 3} sides</td><td>${f.join(', ')}</td><td>${num(+a.toFixed(3))}</td><td>${num(+b.toFixed(3))}</td></tr>`; }).join(''); $('asst').dataset.bad = bad; }
+$('aq').addEventListener('input', drawAss);
+drawBrk(); drawPoly(); drawWave(); drawCos(); drawAss();
+
+</script>
+</body>
+</html>

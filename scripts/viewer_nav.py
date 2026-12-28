@@ -15,7 +15,7 @@ import glob, html, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VIEW = os.path.join(ROOT, 'dag', 'viewer')
 
-PAGES = [('overview.html', 'Overview'), ('film.html', 'The film'), ('notebook.html', 'Notebook'), ('shtuka.html', 'The shtuka over ℚ'), ('yangmills.html', 'The Yang–Mills gap'), ('hodge.html', 'Hodge classes'), ('bsd.html', 'Birch and Swinnerton-Dyer'), ('strings.html', 'Strings and M-theory'), ('amplituhedron.html', 'The amplituhedron'), ('collatz.html', 'The Collatz map'), ('gallery.html', 'Gallery: the pictures the proofs make'), ('dec28.html', 'New in Lean: 27 and 28 December'), ('dec25.html', 'New in Lean: 25 December'), ('roots.html', 'Root I and Root II, in 3D'),
+PAGES = [('overview.html', 'Overview'), ('film.html', 'The film'), ('notebook.html', 'Notebook'), ('shtuka.html', 'The shtuka over ℚ'), ('yangmills.html', 'The Yang–Mills gap'), ('hodge.html', 'Hodge classes'), ('bsd.html', 'Birch and Swinnerton-Dyer'), ('strings.html', 'Strings and M-theory'), ('amplituhedron.html', 'The amplituhedron'), ('collatz.html', 'The Collatz map'), ('density.html', 'Density functionals'), ('gallery.html', 'Gallery: the pictures the proofs make'), ('dec28.html', 'New in Lean: 27 and 28 December'), ('dec25.html', 'New in Lean: 25 December'), ('roots.html', 'Root I and Root II, in 3D'),
          ('index.html#/live', 'Statement graph'), ('math.html', 'RH as mathematics'), ('routes.html', 'Routes'),
          ('zeros.html', 'Zeros'), ('cusp.html', 'Photon and cusp'), ('holes.html', 'Holes'), ('torus.html', 'Holes, tori and ζ'),
          ('physics.html', 'The physics'), ('kerr.html', 'Kerr'), ('flow.html', 'Flow'), 
@@ -65,7 +65,7 @@ document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySele
 
 
 def nav_for(page):
-    return ''.join(f'<a href="{h}">{html.escape(t)}</a>' for h, t in PAGES if h.split('#')[0] != page)
+    return ''.join(f'<a href="{h}">{html.escape(t)}</a>' for h, t in PAGES if h.split('#')[0] != page and os.path.exists(os.path.join(VIEW, h.split('#')[0])))   # a page not built yet is not listed
 
 
 def give_menu(page, s):
