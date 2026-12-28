@@ -203,11 +203,8 @@ Ordinary means a nonzero point of order `p` over an algebraically closed `κ` of
 - `RH.OggShtuka.DeuringFrobenius` as stated quantifies over every algebraically closed `κ` of characteristic `p`; the
   theorem here takes `κ` algebraic over `𝔽_p` (where `DeuringEnd` and the matching live). The Ogg doors use it at
   `AlgebraicClosure (ZMod p)`.
-- The split direction for `D = −7` (`j = −3375`, `16581375`), the missing half of `RH.ClosedPolynomial.hasse_3375` (and
-  so of `ssRootsTwo_eq_coins`). It needs a rational endomorphism with a quadratic relation over the split primes: the
-  2-isogeny `ω` with `ω² − ω + 2 = 0` (its kernel is a 2-torsion point that is rational exactly at the split primes),
-  or `α₇ = (u-twist) ∘ φ₇` from `CMReductionSeven` with `α₇ ∘ α₇ = [−7]`. Both are group-law certificates like
-  `cm8_alpha_sq`.
+- Closed 2026-12-28 (`Vendor/Whole/Dec28/SqrtNegSeven/`): the split direction for `D = −7` (`j = −3375`, `16581375`), and with
+  it `RH.ClosedPolynomial.hasse_3375`: `√−7 = 2ω − 1`, `ω` the 2-isogeny of `y² = x³ − 35x − 98` to itself.
 - Eichler–Shimura and Jacquet–Langlands at level `N` (Hartnoll–Yang at level `N`, Gross's CM states) are not touched.
 
 No route of its own: `deuringEnd_of_flt` feeds `RH.OggShtuka.oggRings_of_deuring`.

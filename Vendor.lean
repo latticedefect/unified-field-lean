@@ -15488,3 +15488,5 @@ import Vendor.Whole.Dec28.OneTorusChain.Family
 import Vendor.Whole.Dec28.OneTorusChain.ChainSU3
 import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
 import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin
+import Vendor.Whole.Dec28.SqrtNegSeven.SqrtNegSeven
+import Vendor.Whole.Dec28.SqrtNegSeven.Cm7Split

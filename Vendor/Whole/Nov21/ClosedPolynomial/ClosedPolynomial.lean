@@ -1,5 +1,6 @@
 import Vendor.Whole.Nov20.LevelJoin.HeckeTwoTrace
 import Vendor.Whole.Dec23.DeuringBridge.CMSplit
+import Vendor.Whole.Dec28.SqrtNegSeven.Cm7Split
 
 /-!
 # ClosedPolynomial: the Brandt traces of the levels from one integer polynomial per rung
@@ -319,11 +320,16 @@ theorem hasse_8000 (q : ℕ) [Fact q.Prime] (hq : 5 ≤ q) : hasse q (f8000 q) =
     simp only [iff_true]
     omega
 
-/-- **N3.** `j = −3375` is supersingular mod `q` exactly when `q` is inert in `ℚ(√−7)`. A proof for all `q` needs
-Deuring's criterion for this curve: the trace of Frobenius of `y² = x³ − 35x − 98` is `0` at the inert primes and is
-`u` with `4q = u² + 7v²`, `0 < |u| < 2√q`, at the split primes. -/
+/-- **N3.** `j = −3375` is supersingular mod `q` exactly when `q` is inert in `ℚ(√−7)`: Deuring's criterion for
+`y² = x³ − 35x − 98`, both halves, from `RH.OggShtuka.hasse_f3375_iff` (the endomorphism `√−7` anticommutes with Frobenius
+at the inert primes, and `a + √−7` with `a² ≡ −7`, `√−7 = 2ω − 1` from the 2-isogeny of the curve, gives a point of order
+`q` at the split primes) and `χ₋₇(q) = −1 ↔ −7` is not a square mod `q`. -/
 theorem hasse_3375 (q : ℕ) [Fact q.Prime] (hq : 5 ≤ q) (h7 : q ≠ 7) :
-    hasse q (f3375 q) = 0 ↔ chi7mZ q = -1 := sorry
+    hasse q (f3375 q) = 0 ↔ chi7mZ q = -1 := by
+  have hq2 : q ≠ 2 := by omega
+  rw [RH.SorryFill.ClosedPolynomial.chi7mZ_eq_neg_one_iff q hq2 h7]
+  unfold hasse f3375
+  exact RH.OggShtuka.hasse_f3375_iff hq2 h7
 
 /-! ## 3. The first rung: the count of supersingular roots is the trace -/
 

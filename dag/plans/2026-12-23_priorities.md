@@ -63,8 +63,8 @@ Tom, 2026-12-23: "do you see common missing links", "can we prioritize the work 
    split direction for `j = 1728, 0, 8000, 287496, 54000` (`RH.OggShtuka.cm8_ordinary`: `a + α` with `α ∘ α = [−2]`, `a² ≡ −2`,
    and the Fermat tree's ordinarity criterion), so Deuring's criterion is an iff for those epochs
    (`RH.OggShtuka.deuring_criterion_8000`, `deuring_criterion_287496`, `deuring_criterion_54000`) and
-   `RH.ClosedPolynomial.hasse_8000` is proved (`RH.OggShtuka.hasse_f8000_iff`). Open: the split direction for `D = −7`
-   (`j = −3375`, `16581375`), the other half of `hasse_3375`.
+   `RH.ClosedPolynomial.hasse_8000` is proved (`RH.OggShtuka.hasse_f8000_iff`). Built 2026-12-28
+   (`Vendor/Whole/Dec28/SqrtNegSeven/`): the split direction for `D = −7` (`j = −3375`, `16581375`) and `hasse_3375`.
 8. **The one-class data in `RH.GaussianShtuka` and `RH.HurwitzShtuka`.** Check whether `GaussianInt` (Euclidean in Mathlib) and
    `RH.DLadder.Four.exists_divide`/`bezout` discharge it, and wire them if they do. One ideal class and one lattice class are
    different statements; that difference is the check.
@@ -92,7 +92,7 @@ The counts are Lean folders / notes that name the idea.
      (`RH.OggShtuka.isDefiniteRamifiedExactlyAt_pizer`), so the criterion holds at every prime
      (`RH.OggShtuka.deuringFrobenius_every_prime`). Deuring's reduction criterion at the inert primes of three CM epochs
      (`RH.OggShtuka.cmEpoch_supersingular`, item 7), and at the split primes (`RH.OggShtuka.deuring_criterion_8000`,
-     item 7). Still open here: the split direction for `D = −7` (item 7),
+     item 7). The split direction for `D = −7` too (2026-12-28, item 7). Still open here:
      Eichler–Shimura and Jacquet–Langlands at level `N`.
 10. **Siegel–Weil and Eichler's commutation relation**, giving `CountCL`, then `CLSpectrum`, then the rank-16 holonomy (13/19). This
     is the `eichler_relation` folder.

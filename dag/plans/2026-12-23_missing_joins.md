@@ -225,10 +225,9 @@ of all 113,344 Lean files on disk outside `.lake/packages` (`intake`, `Ports`, `
 | `RH.HeckeMatchLevelOne.DualPairCount` | a statement, its proof already in `Vendor/FLT` | `RH.SorryFill.geomFibreCount_one`, `sum_ssHeckeMatrixC_one_col` |
 | 16 statements left as `sorry` in October and November | | `RH.SorryFill`. Nine follow from RH. Two (`Knife.*`) assume a zero off the line, so they are vacuous. `Door4.rh_of_hankel_moment_posSemidef` is filled because its conclusion is the root; the moment argument itself is not formalised |
 
-**Left, of the 24 live `sorry`s the scan found (17 closed):**
-- `RH.ClosedPolynomial.hasse_3375`: the inert half is a theorem (`hasse_3375_inert`); the whole follows from
-  `RH.SorryFill.ClosedPolynomial.SqrtNegSevenEnd`, a rational endomorphism `γ` of `y² = x³ − 35x − 98` with `γ ∘ γ = [−7]`. The
-  map is built inside the proof of `RH.OggShtuka.cm7_supersingular`.
+**Left, of the 24 live `sorry`s the scan found (17 closed, 18 since 2026-12-28):**
+- `RH.ClosedPolynomial.hasse_3375`: closed on 2026-12-28 (§180). `RH.SorryFill.ClosedPolynomial.SqrtNegSevenEnd`, the rational
+  endomorphism `γ` of `y² = x³ − 35x − 98` with `γ ∘ γ = [−7]`, is a theorem, from the curve's 2-isogeny.
 - `HeckeMatch.geomFibreCount` and `HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet` at level `N`: the
   second follows from the first. Missing at level `N`: the swap of the two degeneracy maps on `charLDegeneracyRoof κ N ℓ`,
   the orbit map's places as `resVS κ N E C`, and a form of `ssPlace_eq_of_evalAt_jGeomGen_eq` there.
@@ -6064,7 +6063,7 @@ on its edge.
 
 **Read against the other gaps** (two readers, their Lean not compiled; the arithmetic of the first item checked by hand here):
 - `RH.ClosedPolynomial.hasse_3375` (a `sorry`) follows from theorems of this tree, by the degree-2 endomorphism `ω` of `y² = x³ − 35x − 98`: with `t₀² + 7t₀ + 14 = 0` and `u² = 2 + t₀`, `x(ω) = (x + g/(x − t₀))/(2 + t₀)`, `g = −7(3t₀ + 11)`;
-  `ω² − tω + 2 = 0`, `t² < 8`, `t` odd from the 2-torsion, so `2ω − t` squares to `−7`, which is `hasse_3375_of_sqrtNegSevenEnd`'s hypothesis. **Not written.**
+  `ω² − tω + 2 = 0`, `t² < 8`, `t` odd from the 2-torsion, so `2ω − t` squares to `−7`, which is `hasse_3375_of_sqrtNegSevenEnd`'s hypothesis. Written the same day, §180.
 - `L(η)` for the cubic character of `ℚ(ω, ∛2)` has no zero right of ½ by `RH.AlpogePortTargets.artinGRH`, given its Euler factors. **Not written.**
 - `ManyPoints.UniformTime` holds for bounded coupling and insertions of bounded slope, one lemma short. **Not written.**
 - Nothing in ym_gap for `RamanujanPetersson`, `WaveZerosOnLine`, `LimitsAreArea`, the heat floor or `LatticeCausal`.
@@ -6281,3 +6280,41 @@ the potential.
 
 **Not here.** Continuity of `V` (locally uniform convergence, from the same bound), the growth of `V` above, and a bound of
 `∫ g² V` by `archPart g + E(g/Φ)` that does not pass through RH.
+
+## 180. `(1 + √−7)/2` from a 2-isogeny: the `sorry` of `hasse_3375` is gone, 2026-12-28
+
+From §174's first item, whose argument was found by reading the tree. `Vendor/Whole/Dec28/SqrtNegSeven/{SqrtNegSeven, Cm7Split}.lean`,
+17 new theorems, 12 with `#print axioms`, standard axioms, built under memguard; `RH.ClosedPolynomial.hasse_3375` and
+`ssRootsTwo_eq_coins` print `propext`, `Classical.choice`, `Quot.sound`.
+
+**What was there.** `hasse_3375_of_sqrtNegSevenEnd` (2026-12-24) with one hypothesis, a rational `γ` on `y² = x³ − 35x − 98` with
+`γ ∘ γ = [−7]`; `cm7_supersingular`'s 7-isogeny, whose square was never computed; `cm8_alpha`'s pattern (Vélu at a 2-torsion point,
+then a scaling); the Fermat tree's degree form `d` with `q_charPoly` and `d_eq_zero`; `WeilPos.eq_intCast_or_trace_sq_lt`.
+
+**The proof.**
+- **`cm7_omega`**: `x³ − 35x − 98 = (x − 7)(x² + 7x + 14)`. At `(t, 0)`, `t² + 7t + 14 = 0`, Vélu's quotient is
+  `y² = x³ − 35u⁴x − 98u⁶` with `u² = 2 + t`, the curve scaled by `u`. So `ω` is a rational endomorphism with
+  `(2 + t)(x − t) x(ωP) = x(x − t) − 7(3t + 11)`.
+- **`cm7_omega_deg`**: that fraction is in lowest terms (`7(3t + 11) ≠ 0`, the norm of `3t + 11` is 16), so `deg ω = 2`.
+- **`cm7_omega_charPoly`**: `ω² − sω + 2 = 0` for an integer `s`; `ω` is no integer, since `2 ≠ r²`, so `s² < 8`; `ω` carries `(7, 0)`
+  to `(−7 − t, 0)` and fixes that point, so at `(7, 0)` the relation reads `(1 − s)(−7 − t, 0) = 0` and `s` is odd. So `s = ±1`.
+- **`exists_cm7_omega`** (`±ω` has `ω² + 2 = ω`), **`exists_cm7_sqrt_neg_seven`** (`γ = 2ω − 1`), **`sqrtNegSevenEnd`**.
+- **`cm7_ordinary`**, `cm28_ordinary` (along the 2-isogeny at `(14, 0)`), **`deuring_criterion_neg3375`**,
+  **`deuring_criterion_16581375`**, `hasse_cm7_iff`, **`hasse_f3375_iff`**, then `hasse_3375` in place.
+
+The part of `Dec24/SorryFill/Hasse3375.lean` that does not mention `ClosedPolynomial` moved, names unchanged, to `Cm7Split.lean`, which
+`ClosedPolynomial.lean` imports.
+
+**What it teaches.** The square root of `−7` is not where to start: the curve's own endomorphism is the 2-isogeny, of degree
+`N((1 + √−7)/2) = 2`, and no composition of maps has to be computed. A degree, a positivity and one point of order 2 fix the
+quadratic relation. All five discriminants of class number one on rungs 1 and 2 (`−4, −8, −7, −16, −12`) and rung 3's `−28` now have
+Deuring's criterion in both directions, and the count of supersingular roots of `Φ₂(X, X)` is the coin formula at every prime
+`q ≥ 5`, `q ≠ 7`, with no certificate. Reading, not proved: `t² + 7t + 14` has two roots, so the curve has two such
+2-isogenies to itself, `ω` and its conjugate, which is the double root `(x + 3375)²` of `phi2_diag`; the third 2-torsion point
+`(7, 0)` is the kernel of the step to `j = 16581375`.
+
+**Triviality.** `ω` is an explicit nonconstant map, its relation is proved at every point, and both sides of `hasse_f3375_iff` occur
+(`q = 11`: `−7 ≡ 2²`, ordinary; `q = 5`: `−7 ≡ 3`, no square, supersingular).
+
+**Not here.** That the coin formula is the trace of the Brandt matrix `B₂` at every prime level (`trace_eq_ssRoots_q` has it at the 58
+certified levels); the level-`N` `HeckeMatch` statements of §8's list.

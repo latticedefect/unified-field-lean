@@ -561,8 +561,8 @@ Listed so that the picture is not read as more than it is. Each is a named Prop 
   `LimitsAreArea`, `NoEscape`, `ContinuumCore`, `RootII`. (`edge` is a theorem since 12-25; the structure still lists it.)
 - **Yang–Mills.** `SmallBox N β` at OpenAI's coupling, and B2 above to carry it to their theory.
 - **Transcendence.** Four Props; 21 theorems take `OAISchanuel` as a hypothesis.
-- **Fermat's route.** `SemistableModularity` (D4 would supply it) and `MazurRibet`; `hasse_3375` has a `sorry` in its
-  split half (`VW/Nov21/ClosedPolynomial/ClosedPolynomial.lean:326`).
+- **Fermat's route.** `SemistableModularity` (D4 would supply it) and `MazurRibet`. (`hasse_3375`, listed here with a
+  `sorry` in its split half, is a theorem since 12-28: `VW/Dec28/SqrtNegSeven/`.)
 - **Not stated anywhere read.** Sha finite; Sato–Tate with the density `(2/π) sin²θ` for a curve; a Hecke object carried
   into a 4D theory (LIVE_PROOF C7); the holes placed on the sites of a lattice.
 

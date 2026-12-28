@@ -642,9 +642,11 @@ All in Lean, standard axioms.
 - No Gram of level vectors reproduces the Weil form, quadratic or linear (§5, 2026-11-14).
 
 **The open arithmetic:**
-- The split direction of Deuring for `D = −7`: the other half of `RH.ClosedPolynomial.hasse_3375` (`sorry`), and so of
-  `ssRootsTwo_eq_coins`. It needs `ω² − ω + 2 = 0` or `α₇ ∘ α₇ = [−7]`, a certificate like `cm8_alpha_sq`
-  (`Vendor/Whole/Dec23/DeuringBridge/CMSplit.lean`).
+- Closed 2026-12-28: the split direction of Deuring for `D = −7`. `y² = x³ − 35x − 98` has a rational `ω` with `ω² − ω + 2 = 0`
+  (`RH.OggShtuka.exists_cm7_omega`, from its 2-isogeny with kernel `(t, 0)`, `t² + 7t + 14 = 0`), so `2ω − 1` squares to `−7`
+  (`exists_cm7_sqrt_neg_seven`) and Deuring's criterion is an iff for `j = −3375` and `16581375` (`deuring_criterion_neg3375`,
+  `deuring_criterion_16581375`). `RH.ClosedPolynomial.hasse_3375` and `ssRootsTwo_eq_coins` are theorems on the standard axioms at
+  every prime `q ≥ 5`, `q ≠ 7` (`Vendor/Whole/Dec28/SqrtNegSeven/`).
 - Rank 16: `DeligneDelta`, `DeligneBound`, `LehmerTau`, `CountCL` are hypotheses where used. `WardBalanced16 genusNbr` is proved
   (`RH.WittSixteen.wardBalanced16`). `LehmerTau` holds at every prime below `5970239999` and is open on three residue classes mod
   `2925417600` (`RH.LehmerClasses.lehmer_lt_5970239999`, `lehmerTau_iff_residual`). `ShellInertia` is proved; an extension
