@@ -1171,6 +1171,13 @@ same object:
   theorem holds exactly when the Satake angle is an irrational multiple of `π` (`hgen_iff_angle`), and every state of
   the supersingular network is a Frobenius root (`network_frobenius`). Written up in
   [note 7 §9](docs/notes/07_every_state_a_curve.md).
+- **The trace of Frobenius is the point count, with no hypothesis.** The degree trace of the Galois Frobenius equals
+  `a_p = p + 1 − #W(𝔽_p)` (`RH.FrobeniusCount.frobeniusTrace_eq_traceOfFrobenius`), so `#Fix(π) = d(1 − π)`
+  (`card_fixed_eq_deg`) and the Galois trace on every `E[n]` is `a_p`. No separability is used: kernels are bounded by
+  degrees, and the counts over `𝔽_p` and `𝔽_{p²}` squeeze the trace. The unit root of Frobenius at an ordinary prime
+  is a Banach fixed point (`unit_root`), with Newton slopes `0, 1` equal to the Hodge numbers exactly at the ordinary
+  curves (`ordinary_iff_unit_root`). At the primes of `ABC` the Frey curve is a Tate curve, its parameter the FLT tree's
+  Banach fixed point (`frey_tateParameter`). Written up in [note 7 §9](docs/notes/07_every_state_a_curve.md).
 - **For the first object, every statement of the picture is a theorem.** The tree holds 86 theorems of the form "the
   Riemann hypothesis holds exactly when `X`", written in October and November with `X` a statement about holes, light
   cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of all 86 against the

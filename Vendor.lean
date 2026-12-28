@@ -13906,6 +13906,12 @@ import Vendor.Whole.Dec27.CMTorus.HodgeTateCurves
 import Vendor.Whole.Dec27.CMTorus.AxiomsHodgeTateCurves
 import Vendor.Whole.Dec27.CMTorus.HodgeTateJoins
 import Vendor.Whole.Dec27.CMTorus.AxiomsHodgeTateJoins
+import Vendor.Whole.Dec28.FrobeniusCount.FixedPoints
+import Vendor.Whole.Dec28.FrobeniusCount.Axioms
+import Vendor.Whole.Dec28.FrobeniusCount.Joins
+import Vendor.Whole.Dec28.FrobeniusCount.AxiomsJoins
+import Vendor.Whole.Dec28.FrobeniusCount.UnitRoot
+import Vendor.Whole.Dec28.FrobeniusCount.AxiomsUnitRoot
 import Vendor.Whole.Dec27.ClosedLine.Axioms
 import Vendor.Whole.Dec27.ClosedLine.Breathing
 import Vendor.Whole.Dec27.ClosedLine.FullStep

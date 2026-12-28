@@ -5420,3 +5420,13 @@ origin (`fiveLevels_inter`).
 
 **What it says.** At the real place the staircase is an order that never repeats; at 5 it is periodic at every depth and at no
 limit. A cycle needs a pattern near the line, at whatever depth its gap's power of 5 puts it.
+
+### 10.181 The 28th: the trace of Frobenius is the point count, and Banach at both kinds of prime
+
+Tom: "Prove #Fix(π) = d(1 − π) so t = a_p holds with no hypothesis", "fixed point you should use the banach", "what about he filblriation and hodge those are related no?". `FrobeniusCount/{FixedPoints, Joins, UnitRoot}` (25 theorems with `#print axioms`, standard axioms, built under memguard); note 7 §9.
+
+**`t = a_p`, no hypothesis** (`frobeniusTrace_eq_traceOfFrobenius`, `card_fixed_eq_deg`). Kernels are at most degrees (`card_ker_le_of_xRep`, the counting half of P2M's separable-kernel theorem). With the counts over `𝔽_p` and `𝔽_{p²}`, `1 − π` gives `t ≤ a` and `1 + π` gives `a ≤ t`. So the Galois Frobenius on `E[n]` and `T_ℓ` has the point-count trace (`galoisTrace_eq_traceOfFrobenius`, `frobenius_quadratic_tate_ap`, `galois_companion_ap`).
+
+**Banach.**
+- At an ordinary prime the unit root of Frobenius is the Banach fixed point of `x ↦ a − p/x` on the unit sphere of `ℚ_p` (`unit_root`). Newton slopes `0, 1`, the Hodge numbers, exactly at the ordinary curves (`ordinary_iff_unit_root`); slope `1/2` at `a = 0` (`supersingular_slope`).
+- At a prime of `ABC` the Frey curve has `|j|_p > 1`, so its Tate parameter is the Banach fixed point of FLT's `jInversionStep` (`frey_tateParameter`).

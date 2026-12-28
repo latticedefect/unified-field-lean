@@ -5333,3 +5333,43 @@ Checked at stdout: the share of a period block on the level is `1/4`, `1/20`, `1
 **Triviality.** `lev` is a kernel; nesting is reduction; the index is a kernel of a map onto `ℤ/4·5ⁿ` through `two_order`; the
 intersection and the slope line are unique factorisation of `2^a 3^b`. **Not here:** how the near-line points distribute over the
 levels, or the other primes of the gap.
+
+## 152. The trace of Frobenius is the point count, and Banach's fixed points at both kinds of prime, 2026-12-28
+
+Tom: "Prove #Fix(π) = d(1 − π) so t = a_p holds with no hypothesis", "fixed point you should use the banach", "what about he filblriation and hodge those are related no?". `Vendor/Whole/Dec28/FrobeniusCount/{FixedPoints, Joins, UnitRoot}.lean`, `RH.FrobeniusCount`, 25 theorems with `#print axioms`, standard axioms, built under `scripts/memguard.sh`. Note 7 §9; `docs/notes/check/EveryStateACurve.lean` prints 76 headline theorems, all standard.
+
+**Found and used.**
+- P2M's `card_ker_eq_max_natDegree` (FLT fetch, vendored): an endomorphism with `x`-coordinate `g/h`, `g'h − gh' ≠ 0`, has `#ker = max(deg g, deg h)`. Its separability is used only to make the roots of `g − a h` distinct; the counting half is reused for an upper bound.
+- FLT's `DualExist.XRep` (coprime `u, v`, `deg v < deg u`, `x(φP) v(x) = u(x)` off finitely many `x`), `deg_eq`, `exists_xRep`, `d_para`.
+- `WeilPos.frobenius_charPoly`, `frobeniusTrace_sq_le`; `RH.FreyStitch.natCard_fixed_frobeniusPoint`, `spin_circle` (P2M's Hasse, at `m = 2`), `hasse_bound`, `frobeniusTrace_eq_traceOfFrobenius`, `freyAB_galoisTrace_eq_apOfModel`.
+- FLT's `TateCurve.exists_tateParameter_of_isElliptic`: the Tate parameter as the Banach fixed point of `jInversionStep`.
+
+Searched: Banach in the tree (`ContractingWith` in FLT's Tate parameter and grh-compact), the Hodge filtration (AxiomMath's `DeRham/HodgeFiltration`, grh-compact's `PadicHodge/WachKisin/HodgeFrame`, AlpogeRow0b's crystalline periods), and Newton and Hodge polygons (none formalized).
+
+**`t = a_p`** (`FixedPoints.lean`). The proof never shows that `1 − π` is separable.
+- `card_ker_le_of_xRep`: an `XRep` endomorphism has a finite kernel with at most `deg u = d` points.
+- `card_ker_mul_le`: `#ker(f g) ≤ #ker f · #ker g`.
+- `natCard_fixed_frobeniusPoint_sq`: `#Fix(π²) = #W(𝔽_{p²})`. A field of `p²` elements embeds in `k`, and its image is the set of roots of `X^{p²} − X`.
+- Then `p + 1 − a = #ker(1 − π) ≤ d(1 − π) = p + 1 − t` and `(p + 1)² − a² = #ker(1 − π²) ≤ #ker(1 + π) #ker(1 − π) ≤ (p + 1 + t)(p + 1 − a)`, so **`frobeniusTrace_eq_traceOfFrobenius`**: `t = a`. **`card_fixed_eq_deg`**: `#Fix(π) = d(1 − π)`, the input of `LAdicTrace`, proved.
+- Consequences: `galoisTrace_eq_traceOfFrobenius` (the Galois trace on `E[n]` is `a_p`), `freyAB_galoisTrace_eq_apOfModel'` (for the Frey curve, no input), `hasse_fixed`; `frobenius_charPoly_ap` (`π² − a_p π + p = 0` on `W(k)`), `frobenius_quadratic_tate_ap` (the same on `T_ℓ`), `galois_companion_ap` (the companion basis on `E[ℓ]` with `a_p`).
+
+**Banach** (`UnitRoot.lean`).
+- **`unit_root`**: for `p ∤ a`, `x ↦ a − p/x` contracts the unit sphere of `ℚ_p` by `1/p`. Its fixed point is the unique root of `X² − aX + p` of norm `1`, and the other root has norm `1/p`.
+- **`ordinary_iff_unit_root`**: a unit root exists exactly when `p ∤ a`. `supersingular_slope`: at `a = 0` both roots have `‖x‖² = 1/p`.
+- `curve_unit_root`, `galois_unit_root`: for an ordinary curve over `𝔽_p`, with `a_p` and with the Galois trace.
+- `frey_norm_j`: at an odd prime of `ABC` (coprime `A, B`), `|j(E_{A,B})|_p > 1`, since `c₄ = 16(A² + AB + B²)` is a unit and `p ∣ Δ`. **`frey_tateParameter`**: so the Frey curve has a Tate parameter, the Banach fixed point of FLT's `jInversionStep`.
+
+**What it teaches.**
+- The two traces of Frobenius are one number. The degree trace is the trace of the Galois Frobenius on every `E[n]`, the point-count trace is Hasse's `a_p`. The count needs no separability. An upper bound on kernels at `1 − π` and at `1 + π`, together with the counts over `𝔽_p` and `𝔽_{p²}`, squeezes `t` to `a`.
+- The Hodge filtration enters through the slopes. Frobenius's Newton slopes are `0, 1`, the Hodge numbers of `H¹`, exactly at the ordinary curves, and the slope-`0` root is a Banach fixed point.
+- The Frey curve carries a Banach fixed point at both kinds of prime: the unit root at the ordinary corners, the Tate parameter at the primes of `rad(ABC)`.
+
+**Triviality.**
+- `frobeniusTrace_eq_traceOfFrobenius` equates two independently defined integers: FLT's `x`-degree of `1 + π`, and the point count of `W(𝔽_p)`.
+- `unit_root` and `frey_tateParameter` have satisfiable hypotheses: `a = 1`; `A = 1, B = 2, p = 3`.
+- `hasse_fixed` is not independent of P2M: the proof of `t = a` uses P2M's count over `𝔽_{p²}`.
+
+**Not here.**
+- A Newton polygon, crystalline cohomology or Mazur's theorem in Lean. The identification of slopes with Hodge numbers is the reading.
+- AxiomMath's de Rham Hodge filtration (`Ports/AxiomWeil`) joined to the model's `Hpq`.
+- Which complex root `π` the unit root corresponds to: that needs an embedding of `ℚ(π)` in `ℚ̄_p`.

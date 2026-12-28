@@ -241,6 +241,21 @@ tree.
     `α ↦ β`, `β ↦ −pα + tβ` (`galois_companion`).
   - On the Tate module, `σ² − tσ + p = 0` (`frobenius_quadratic_tate`), the relation of `frob_quadratic`.
   - Where `p ∤ t`, Tate's theorem holds in the model for the Galois Frobenius's own trace (`galois_tate`).
+  - **The degree trace is the point-count trace**, `t = a_p`, with no hypothesis
+    (`RH.FrobeniusCount.frobeniusTrace_eq_traceOfFrobenius`). So `#Fix(π) = d(1 − π)` (`card_fixed_eq_deg`), and
+    Frobenius satisfies `π² − a_p π + p = 0` on `W(k)` and on `T_ℓ` with the companion basis on `E[ℓ]`
+    (`frobenius_charPoly_ap`, `frobenius_quadratic_tate_ap`, `galois_companion_ap`). The proof needs no separability:
+    kernels are at most degrees (`card_ker_le_of_xRep`), and `ker(1 − π)`, `ker(1 − π²)` are the points over `𝔽_p` and
+    `𝔽_{p²}`.
+- **The Hodge filtration and Banach's fixed points** (`Dec28/FrobeniusCount/UnitRoot.lean`).
+  - At an ordinary prime the unit root of Frobenius is a Banach fixed point: `x ↦ a − p/x` contracts the unit sphere
+    of `ℚ_p` by `1/p`, and its fixed point is the unique root of `X² − aX + p` of norm `1`. The other root has norm
+    `1/p` (`unit_root`).
+  - So the Newton slopes are `0` and `1`, the Hodge numbers `h^{1,0} = h^{0,1} = 1`: Mazur's Newton polygon meets the
+    Hodge polygon exactly at the ordinary curves (`ordinary_iff_unit_root`). The supersingular slope is `1/2`
+    (`supersingular_slope`).
+  - At a prime of `ABC` the Frey curve has `|j|_p > 1` (`frey_norm_j`). So its Tate parameter, the Banach fixed point of
+    FLT's `jInversionStep`, exists (`frey_tateParameter`). The node of §8 is its reduction.
 - **The Satake angle.** No power of `π/π̄` is one exactly when no Lucas number `U_d(a, q)` vanishes
   (`hgen_iff_lucasU`). At `a = 2√q cos θ` this says no `sin dθ` vanishes, i.e. `θ/π` is irrational (`hgen_iff_angle`,
   through `RH.LucasDiophantine.lucasU_rotation`). So the Frobenius angle of every ordinary elliptic curve over a finite
@@ -331,6 +346,9 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
 | Tate for the Galois trace | `galois_tate` | `HodgeTateJoins.lean` |
 | Satake angle: Tate ⟺ `θ/π` irrational; ordinary angles | `hgen_iff_lucasU`, `hgen_iff_angle`, `ordinary_angle` | `HodgeTateJoins.lean` |
 | the root's states are Frobenius roots | `state_frobenius`, `network_frobenius` | `HodgeTateJoins.lean` |
+| `t = a_p` and `#Fix(π) = d(1 − π)`, no hypothesis | `frobeniusTrace_eq_traceOfFrobenius`, `card_fixed_eq_deg` | `Dec28/FrobeniusCount/FixedPoints.lean` |
+| Frobenius with `a_p` on `W(k)`, `T_ℓ`, `E[ℓ]` | `frobenius_charPoly_ap`, `frobenius_quadratic_tate_ap`, `galois_companion_ap` | `Dec28/FrobeniusCount/Joins.lean` |
+| unit root by Banach; Newton slopes = Hodge numbers iff ordinary; Frey Tate parameter | `unit_root`, `ordinary_iff_unit_root`, `frey_tateParameter` | `Dec28/FrobeniusCount/UnitRoot.lean` |
 
 ## What is not proved
 
@@ -343,9 +361,8 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
 - **The two open roots.** Neither open root is made easier. For the waves the root is Ramanujan–Petersson. For the gauge
   field the curves are a reading of the band, with no arithmetic, because `q` is not arithmetic there.
 - **`ℓ`-adic cohomology.** The tree has the Tate module (`RH.FreyStitch.tateModule`) and the Galois Frobenius on `E[n]`.
-  That Frobenius satisfies `π² − tπ + p = 0` (`RH.FreyStitch.frobenius_quadratic_torsion`), with `t = a_p` from one
-  stated input (`RH.FreyStitch.frobeniusTrace_eq_traceOfFrobenius`), and `frob` is the companion matrix of that
-  relation. Not proved:
+  That Frobenius satisfies `π² − tπ + p = 0` (`RH.FreyStitch.frobenius_quadratic_torsion`), with `t = a_p`
+  (`RH.FrobeniusCount.frobeniusTrace_eq_traceOfFrobenius`), and `frob` is the companion matrix of that relation. Not proved:
   - that `Λ n` is `⋀ T_ℓ ⊗ ℂ` with this Frobenius;
   - any join to AxiomMath's étale cohomology (`Ports/AxiomWeil`).
 
@@ -353,9 +370,6 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
 - **Supersingular curves.** `hgen` excludes them. There a power of Frobenius is a scalar, and `NS(E × E)` has rank 6,
   more than `h^{1,1} = 4`, so no complex torus models it.
 - **Serre's open image theorem** is cited. No Lean on disk states it.
-- **`t = a_p`.** The Galois Frobenius's degree trace `t` is the point-count trace `a_p` given one input,
-  `#Fix(π) = d(1 − π)` (`RH.FreyStitch.frobeniusTrace_eq_traceOfFrobenius`), which is not proved. Hasse for `a_p` itself
-  is proved by P2M's route (`RH.FreyStitch.hasse_bound`).
 - **A basis of `T_ℓ`.** The companion basis is built on `E[ℓ]`. The relation `σ² − tσ + p = 0` holds on all of `T_ℓ`,
   but no `ℤ_ℓ`-basis of `T_ℓ` is constructed.
 - **Eichler–Shimura.** That the network's states are Frobenius traces of curves, and not only of the model's
