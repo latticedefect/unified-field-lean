@@ -5461,3 +5461,18 @@ Tom: "Prove EntryMult". `PastExtremal/EntryMult.lean` (3 theorems, standard axio
 4. This entry.
 
 **What it teaches.** The networks' spectra fill Serre's law because cyclic self-isogenies are rare, and the count is bounded by the degree of `Φ_{ℓ^m}(X, X)` at every level.
+
+### 10.184 The 28th: an orbit drops exactly when it starts above the loop point of a shrinking prefix
+
+Tom: "Put it in Lean. Prove orbit drops iff the prefix contracts and n exceeds its loop point". `Collatz/LoopPoint.lean` (9 theorems
+with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** The first `k` steps of an orbit follow a pattern, and that pattern has its own loop of fractions, a point `x`.
+Over those `k` steps the orbit moves towards `x` by the factor `3^m/2^k` (`RH.Collatz.orbit_sub_loopPt`). So it falls below where it
+started exactly when the pattern shrinks and the start lies above `x` (`drops_iff_loop`); it comes back to its start exactly when the
+start is `x` (`cycle_iff_loopPt`). The conjecture is that every number from 2 on lies above the loop point of some shrinking prefix of
+its own orbit (`collatz_iff_loop`).
+
+**What it says.** A counterexample, a second loop or an escaping orbit, would leave a least number that sits at or below the loop
+point of every shrinking prefix of its orbit (`least_below_loops`). Whether a prefix shrinks depends only on its counts; where its
+loop point sits depends on the order of its steps.

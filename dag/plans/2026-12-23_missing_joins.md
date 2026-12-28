@@ -5417,3 +5417,30 @@ Tom: "Prove EntryMult". `Vendor/Whole/Dec27/PastExtremal/EntryMult.lean`, `RH.Pa
 **What it gives with §128.** `NetworkDense ℓ` (`networkDense_of_serre`), so `rp_iff_of_serre` holds with no hypothesis; as §128 says, that equivalence restates `RamanujanPetersson` (with dense network values the closure is the band). The content is `serreMoments_supersingular` itself.
 
 **Triviality.** `entry_eq_rootMult` equates two numbers defined differently (a sum over places of the roof weighted by ramification, and a root multiplicity of an integer polynomial in characteristic `p`). `serreMoments_supersingular` is about the spectra of the actual networks, normalized by their size.
+
+## 155. An orbit drops exactly when a prefix contracts and the start lies above its loop point, 2026-12-28
+
+Tom: "Put it in Lean. Prove orbit drops iff the prefix contracts and n exceeds its loop point". `Vendor/Whole/Dec27/Collatz/
+LoopPoint.lean`, 9 theorems with `#print axioms` (`Axioms/LoopPoint.lean`), standard axioms.
+
+**What was there.** `orbit_affine` (`2^k T^k(n) = 3^m n + S`), the loops of fractions of the patterns (`pat_loop`), `Drops`,
+`collatz_iff_drops`, `least_not_drops`, `density_not_drops` (§138), `two_pow_ne_three_pow'`.
+
+**The loop point.** `loopPt n k = S/(2^k − 3^m)`, the loop of fractions of the word of the first `k` steps of `n`.
+**`loop_identity`**: `S − (2^k − 3^m) n = 2^k (T^k(n) − n)`. At the real place (**`orbit_sub_loopPt`**):
+`T^k(n) − x = (3^m/2^k)(n − x)`, the `k` steps contract towards `x` when the prefix contracts and push away when it expands. At 2
+(`two_pow_dvd_loop`): `2^k ∣ S − (2^k − 3^m) n`, so `x ≡ n` mod `2^k` in `ℤ_(2)`, the 2-adic reading of the same identity.
+
+**The criterion.** **`drops_iff_loop`**: `T^k(n) < n` exactly when `3^m < 2^k` and `x < n`. **`cycle_iff_loopPt`**: for `k ≥ 1`,
+`T^k(n) = n` exactly when `x = n`. **`collatz_iff_loop`**: the conjecture is that every `n ≥ 2` lies above the loop point of some
+contracting prefix of its own orbit. **`not_drops_iff`**, **`least_below_loops`**: the least element of an orbit that never reaches
+1, a second cycle's or an escaping orbit's, is at most the loop point of every contracting prefix of its orbit.
+
+**What it teaches.** Both halves of the conjecture are one inequality between a number and the loop point of its own word. Whether
+a prefix contracts is the counts (`3^m < 2^k`, the abelian part, where the density result lives); where its loop point sits is the
+order (`S`, the corner of the holonomy, where the cycle test lives). A cycle is a number on its loop point; every other failure is a
+number that stays at or below the loop point of each contracting prefix of its orbit. Checked at stdout on 20000 random `(n, k)`
+with `n ≤ 10⁶`, `k ≤ 40`: the criterion and the orbit agree in every case.
+
+**Triviality.** `loop_identity` is `orbit_affine` rearranged; the criterion is the sign of `2^k (T^k(n) − n)` and division by
+`2^k − 3^m`. What is new is the reduction stated on the loop point. **Not here:** a bound placing every `n ≥ 2` above some loop point.
