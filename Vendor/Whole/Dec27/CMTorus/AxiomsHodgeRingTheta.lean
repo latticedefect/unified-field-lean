@@ -1,0 +1,32 @@
+import Vendor.Whole.Dec27.CMTorus.HodgeRingTheta
+
+#print axioms RH.CMTorus.HodgeRing.riemannForm_anti
+#print axioms RH.CMTorus.HodgeRing.riemannForm_I_smul
+#print axioms RH.CMTorus.HodgeRing.riemannForm_I_left
+#print axioms RH.CMTorus.HodgeRing.smul_eq_re_im
+#print axioms RH.CMTorus.HodgeRing.E_xx
+#print axioms RH.CMTorus.HodgeRing.E_xy
+#print axioms RH.CMTorus.HodgeRing.E_yx
+#print axioms RH.CMTorus.HodgeRing.riemannClass_eq
+#print axioms RH.CMTorus.HodgeRing.riemannClass_mem_Hpq
+#print axioms RH.CMTorus.HodgeRing.riemannClass_mem_ratH
+#print axioms RH.CMTorus.HodgeRing.riemannForm_int_of_isAppellHumbert
+#print axioms RH.CMTorus.HodgeRing.riemannClass_mem_Hdg_of_isAppellHumbert
+#print axioms RH.CMTorus.HodgeRing.Dc_symm
+#print axioms RH.CMTorus.HodgeRing.Sc_anti
+#print axioms RH.CMTorus.HodgeRing.hermPair_apply
+#print axioms RH.CMTorus.HodgeRing.hermPair_re_symm
+#print axioms RH.CMTorus.HodgeRing.single_eq_dl
+#print axioms RH.CMTorus.HodgeRing.Pm_hermPair
+#print axioms RH.CMTorus.HodgeRing.Qm_hermPair
+#print axioms RH.CMTorus.HodgeRing.sum_dl
+#print axioms RH.CMTorus.HodgeRing.riemannClass_hermPair
+#print axioms RH.CMTorus.HodgeRing.riemannClass_hermPair_D
+#print axioms RH.CMTorus.HodgeRing.riemannClass_hermPair_S
+#print axioms RH.CMTorus.HodgeRing.riemannClass_add
+#print axioms RH.CMTorus.HodgeRing.riemannClass_smul
+#print axioms RH.CMTorus.HodgeRing.riemannClass_zero
+#print axioms RH.CMTorus.HodgeRing.formClasses_subset_Hdg
+#print axioms RH.CMTorus.HodgeRing.Hdg_one_subset_formClasses
+#print axioms RH.CMTorus.HodgeRing.Hdg_one_eq_formClasses
+#print axioms RH.CMTorus.HodgeRing.hodge_classes_generated_by_line_bundles

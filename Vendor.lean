@@ -13858,6 +13858,8 @@ import Vendor.Whole.Dec27.CMTorus.HodgeRing
 import Vendor.Whole.Dec27.CMTorus.AxiomsHodgeRing
 import Vendor.Whole.Dec27.CMTorus.HodgeRingGrh
 import Vendor.Whole.Dec27.CMTorus.AxiomsHodgeRingGrh
+import Vendor.Whole.Dec27.CMTorus.HodgeRingTheta
+import Vendor.Whole.Dec27.CMTorus.AxiomsHodgeRingTheta
 import Vendor.Whole.Dec27.ClosedLine.Axioms
 import Vendor.Whole.Dec27.ClosedLine.Breathing
 import Vendor.Whole.Dec27.ClosedLine.FullStep

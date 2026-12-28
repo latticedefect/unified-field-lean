@@ -4487,3 +4487,49 @@ Tom: "Pretty sure somthing was not working every power of degress 25", "maybe th
 **The 25 of Henriksson's paper.** Tom's "degree 25" is hexagon:2612.03876v1 (Henriksson, a degree-25 function in the full Selberg class with zeros off the line), in the tree since 19 December as `Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean` (`SelbergZeros.not_selbergGRH`, `SelbergZeros.Paper.degree25_counterexample`) with `Vendor/Whole/Dec24/InversionPath/Degree25.lean`: there 25 is the least odd degree with an integer weight in the window at the short-interval exponent `4/5` (`degree25_least`, `degree25_unique`), and the generic local factor `1 − X²⁵` carries the golden quadratics exactly at degrees divisible by 5 (`golden_divides_iff`). That 25 comes from the exponent `4/5`; the stall comes from `2⁷ − 3 = 5³`. Both are the prime 5; no theorem here joins them.
 
 **Triviality.** Lifting the exponent is classical, the tower is arithmetic. **Not here:** `5^e ∣ S` past 25; a join to the degree-25 paper.
+
+## 120. The divisor classes of `Eⁿ` are grh-compact's Riemann forms: Lefschetz `(1,1)` at a corner in Appell–Humbert form, 2026-12-27
+
+Tom: "why don't you look for where that might be", after §114 listed two pieces as work left without a search for either: non-CM shapes, and grh-compact's Hodge cohomology against the torus's ring. `Vendor/Whole/Dec27/CMTorus/HodgeRingTheta.lean`, `RH.CMTorus.HodgeRing`, 30 theorems with `#print axioms`, standard axioms, built under `scripts/memguard.sh`.
+
+**Searched.** All of disk, for first fundamental theorem, invariant theory, Mumford–Tate, Hodge group, Tate and Weil classes, Lefschetz, hard Lefschetz, sl₂, Howe, de Rham, Betti, comparison theorems, abelian varieties, and Riemann forms.
+
+**Not found, the non-CM piece.**
+- No invariant theory of SL₂ is in any Lean on disk. Mathlib's `Algebra/Lie/Sl2.lean` has sl₂-triples and primitive vectors only.
+- OpenAI's `Transcendence/MumfordTate` survives in `Ports/OpenaiErh` as four Laurent, Puiseux and jet files of the BSD import cone. `Modularity/Base.lean` cites a `MumfordTate.Companions` that is not on disk.
+- OpenAI's 032, and their "Weil classes and Hodge classes on abelian powers", are in the catalogue `intake/raw/openai_bridge/CONTENTS.md` with no Lean on disk. That folder's `lean/` holds their Bridge and Thesis code only.
+
+**Not found, the comparison.** Nothing on disk computes `H^*(Eⁿ)` as a ring in any theory.
+- grh-compact's `HodgeH` is Ext over all test pairs, with no computation for abelian varieties.
+- The Weil intake (`intake/raw/axiommath_weil/Weil/AlgebraicGeometry/ComplexPoints`) proves Artin's comparison for every projective scheme over ℂ, Betti numbers as integral ranks, and an alternating pairing on `H¹` of a curve. It has no products and no abelian varieties.
+- The rank proof's `RADCOM/EC/H` has Čech cohomology of line bundles, Künneth with an acyclic factor, and concentration in degree 1 for negative degree on a curve (`EC/C11`). It has no ring.
+- Alpöge's `Ports/AlpogeRow0b/Development/AbelianVarietyTheory` is p-adic Hodge theory of Galois representations.
+
+**Found and wired: grh-compact's complex abelian varieties.** In `Lib/Shimura/Uniformisation`:
+- `LatticeForm`, `RealComplexForm.riemannForm` with `E(u, v) = Im(B(u, v) − B(v, u))/2π`, `IsAppellHumbert` (Re B symmetric, a semicharacter `χ`), `IsPosRiemann` and `thetaSpace`, all in `LieExponential.lean`;
+- `Uniformisation.appell_humbert`, which reads a projective embedding as such a datum.
+
+That is the line-bundle side of Lefschetz `(1,1)`, which §114 cited.
+
+**The join.** On `Eⁿ_τ = ℂⁿ/(ℤτ + ℤ)ⁿ` with lattice basis `τeᵢ, eᵢ` (`latBasis`), the class of a form is its Riemann form in the coordinates `dx, dy` (`riemannClass`).
+1. `Re B` symmetric makes `E` invariant under `i` (`riemannForm_I_smul`). The class is then `Σᵢⱼ ¼E(eᵢ, eⱼ)Sᵢⱼ + ½ Im τ E(ieᵢ, eⱼ)Dᵢⱼ` (`riemannClass_eq`), so it has type `(1,1)` at every shape (`riemannClass_mem_Hpq`).
+2. A semicharacter forces `E` to be integral on the lattice: `χ(l + m) = χ(m + l)` gives `exp(2πi E) = 1` (`riemannForm_int_of_isAppellHumbert`). So every Appell–Humbert datum on `Eⁿ_τ` has a Hodge class (`riemannClass_mem_Hdg_of_isAppellHumbert`).
+3. Conversely, the Hermitian pair `w ūₖvₗ + w̄ ūₗvₖ` has class `(Im w/2π)Sₖₗ − (Im τ Re w/π)Dₖₗ` (`riemannClass_hermPair`). So `Dₖₗ` (take `w = −π/Im τ`) and `Sₖₗ` (take `w = 2πi`) are classes of forms, and the class map is additive.
+4. At a CM shape the Hodge classes of degree 2 are exactly the rational classes of forms with `Re B` symmetric (`Hdg_one_eq_formClasses`).
+5. With `hodge_classes_generated_by_divisors`, every Hodge class of `Eⁿ` at a CM shape is a ℚ-combination of products of classes of grh-compact's line bundles (`hodge_classes_generated_by_line_bundles`).
+
+**What it teaches.** The generators of §114 were "rational `(1,1)` classes", and calling them divisors was a citation. They are now Riemann forms in grh-compact's sense, and the two conditions of Appell–Humbert are the two conditions of a Hodge class:
+- `Re B` symmetric is type `(1,1)`;
+- the semicharacter is rationality, here integrality.
+
+The `Sᵢⱼ` are the imaginary Hermitian pairs, and the `Dᵢⱼ` are the real ones scaled by `Im τ`. That is why only the `Sᵢⱼ` need the CM corner: their lattice values are `|τ|²` and `Re τ` times integers.
+
+**Triviality.**
+- `formClasses` is defined by forms. Its equality with `Hdg n τ 1` is the theorem, and it uses CM through descent.
+- The forward direction holds at every shape.
+- `riemannClass_mem_Hdg_of_isAppellHumbert` holds for every datum, and data exist (`B = 0`, `χ = 1`).
+
+**Not here.**
+- **That each form is a line bundle with sections.** This needs a semicharacter for each `B`, and positivity to be a difference of ample classes. grh-compact has `thetaSpace` and `IsPosRiemann`, but χ was not constructed here.
+- **Non-CM shapes.** The route: a rational `(p,p)` class at non-CM `τ` is killed by `sl₂(ℚ)`, because the ℚ-Lie algebra of its stabilizer contains `J_τ` over ℝ, and a proper ℚ-subalgebra is a line (forcing CM) or a Borel (no elliptic element). Then the first fundamental theorem for SL₂ on `⋀(ℂ² ⊗ ℂⁿ)` gives the `Dᵢⱼ`. Neither step is on disk.
+- **The ring `H^*(Eⁿ)` in Betti or Hodge cohomology.**
