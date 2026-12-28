@@ -15507,6 +15507,9 @@ import Vendor.Whole.Dec28.CarriedColour.Carry
 import Vendor.Whole.Dec28.CarriedColour.Speed
 import Vendor.Whole.Dec28.CarriedColour.Ceiling
 import Vendor.Whole.Dec28.CarriedColour.Lattice
+import Vendor.Whole.Dec28.CarriedColour.Round
+import Vendor.Whole.Dec28.CarriedColour.TwoCycles
+import Vendor.Whole.Dec28.CarriedColour.Deficit
 import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
 import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin
 import Vendor.Whole.Dec28.SqrtNegSeven.SqrtNegSeven

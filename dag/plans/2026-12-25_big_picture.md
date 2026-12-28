@@ -5922,3 +5922,14 @@ them, cost nothing (`together`, `pair_shared`).
 
 **What it says.** A twist is paid for only where two ways of carrying a colour to one place disagree, and that disagreement is the field strength. Light has the same ceiling, so the size of the current does not separate light from gluons and gives no
 gap; what is left is how the currents of distant places are correlated.
+
+### 10.216 The 28th: a deficit of colour is curvature, and light has none
+
+Tom: "its a relative color swap on that lattice so it has to"; "colour is perfectly balanced in light"; "the deficit in colour gives curavture and mass". `CarriedColour/{Round, TwoCycles, Deficit}.lean` (13 statements with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Turn two neighbouring links alike. The plaquette between them feels only their relative colour, and only the part of it that does not commute with the turn (`RH.CarriedColour.swap_price`, `swap_free_iff`). Round a closed path the relative colours can all be made one
+exactly when the holonomy is one (`balanced_round`). For SU(2), two cycles through a point with holonomies `A` and `B` leave a deficit of at least the size of their commutator, whatever colour is carried round them (`deficit_floor`), and one colour goes round both free exactly when `A B = B A`
+(`balanced_pair_iff`). With a unit of 't Hooft flux the floor on the energy is one, at any length (`flux_floor`).
+
+**What it says.** Light is perfectly balanced: its colours commute, and there is no deficit anywhere (`light_balanced`). For gluons one cycle can still be balanced, about its own axis; two that do not commute cannot. The deficit is the curvature. That it is also a mass is not proved: the floor is for one field, and
+spread over a long cycle its energy thins out. The mass needs a deficit that does not thin out.

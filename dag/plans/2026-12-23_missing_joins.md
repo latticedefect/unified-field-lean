@@ -6587,3 +6587,24 @@ strength. What the bound cannot do is give the gap. The argument uses nothing ab
 
 **Triviality.** `pair_frames` and `pair_shared`: two neighbouring links, the second frame `(U x ν)⁻¹` read from the field, meet the hypotheses, and the plaquette between them costs nothing. The constant is right for one link of SU(2) turned at the rate `θ`: the price is `6θ²`, and
 the Ward identity gives `β E J² → 6θ²` as `β → ∞` (on paper). For `price ≥ β` times the largest value of `J²` it says nothing. **Not here:** frames carried round a closed path; the price of a tree of paths across a slab, counted; any correlation between two currents; the gap.
+
+## 189. The price of a twist is the deficit of a relative colour: none in light, a floor for two cycles that do not commute, 2026-12-28
+
+Tom: "its a relative color swap on that lattice so it has to"; "its the cycle in 4d we have this"; "colour is perfectly balanced in light"; "the deficit in colour gives curavture and mass". And H14 (2026-10-21): "Its the photon.. it perfectly colour balanced".
+`Vendor/Whole/Dec28/CarriedColour/{Round, TwoCycles, Deficit}.lean`, `RH.CarriedColour`, 13 statements with `#print axioms`, standard, built under memguard. It continues §188, which had listed frames carried round a closed path as not there.
+
+**What was there.** `RH.SharedLink.slip_commute`: nothing slips where the colours commute. `RH.FreeTurns.free_iff`: one element for a sheet is free exactly when it is central. ym_gap's `SO3Lift.cube_bianchi`: the six faces of a cube multiply to one. `RH.AxisField.common_axis`, and the proof of `axis_field_nat`:
+the two holonomies of a torus have for commutator the product of all its plaquettes, and if that is small they nearly share an axis. The other direction, a floor, was not there.
+
+**In Lean.**
+- **`swap_price`**: two neighbours turn by `r` in frames `W₁`, `W₂`, with `g` the link between them. The plaquette between them is multiplied by `h r⁻¹ h⁻¹ r`, `h = W₁⁻¹ g W₂` their relative colour, and by nothing else. **`swap_free_iff`**: free whatever the plaquette carries exactly when `r` commutes with `h`.
+  `light_balanced`: where all colours commute there is never a deficit. `swap_energy`, `swap_energy_pos`: with no flux on the plaquette the deficit is an energy, positive unless they commute.
+- **`balanced_round`**: round a closed path, frames with no relative colour exist exactly when the holonomy is one. **`free_round_iff`**: a turn can go round free exactly when it commutes with a conjugate of the holonomy.
+- **`deficit_floor`** (SU(2)): for two cycles through one point with holonomies `A`, `B`, and any axis `q` carried round both, `sz [A,B] ≤ sz [q,A] + sz [q,B]`. **`balanced_pair_iff`**: one axis goes round both free exactly when `A B = B A`. `cost_floor` for the energies; `flux_floor`: with a unit of 't Hooft flux
+  through the two cycles the floor is one, whatever their length.
+- `cube_closes`: `cube_bianchi` on this tree's `plaquetteHolonomy`.
+
+**What it teaches.** The relative colour is all that a twist can feel, and round a closed path it cannot be carried away: it is the curvature. One cycle can always be balanced, by turning about its own axis. It takes two cycles that do not commute to make a deficit that no choice of colour removes, and in light there are none.
+So the deficit and the curvature are one thing, in Lean. The mass is not. The floor holds for two holonomies in one field; spread over the `n` links of a cycle, the energy, a square, may fall to about `1/n` of it (on paper). What is asked for the mass is a deficit that spreading does not dilute, in the state and at every scale: link 5 of `LIVE_PROOF.md`.
+
+**Triviality.** `swap_price`, `balanced_round` and `free_round_iff` are identities in a group, short once the relative colour is named. `deficit_floor` is an inequality between three vectors, and it is sharp: at `A = i`, `B = j`, `q = i` both sides are `2`. For `A B = B A` it says nothing.
