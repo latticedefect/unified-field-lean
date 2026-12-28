@@ -288,6 +288,48 @@ So there is one Frobenius:
 - its angle is the Satake angle;
 - its Tate classes are the Néron–Severi lattice.
 
+## 10. The hole is cohomology
+
+`Vendor/Whole/Dec28/OneFrobenius/` (`RH.OneFrobenius`). Tom: "you're not specultaing enough look at where we are", "go ham
+claude its candy land here".
+
+The root reads a state as a hole whose horizons are half the roots of `z² − λz + q`
+(`RH.HeckeHoles.kerrDelta_hole_eq_zero_iff`, December 18). Those roots are Frobenius eigenvalues, one degree of cohomology
+each (`HoleCohomology.lean`):
+- **The vacuum is `H⁰ ⊕ H²`.** Its horizon function is `(r − ½)(r − q/2)` (`vacuum_kerrDelta`, `step_vacuum_kerrDelta`):
+  half of `1` and `q`, the eigenvalues of Frobenius on `H⁰` and on `H^{1,1}` of the model curve (`vacuum_frobenius`).
+- **A state is `H¹`.** Inside the band the horizon function is `(r − π/2)(r − π̄/2)` over `ℂ` (`hole_kerrDelta_complex`),
+  with `π` and `π̄` the eigenvalues on `dz` and `dz̄` (`RH.OneFrobenius.state_frobenius`).
+- **The count is the mass the state lacks.** `#W(𝔽_{pⁿ}) = 4(M_vac − M_state)` at `q = pⁿ` (`count_eq_mass_deficit`,
+  December 25's `RH.CurveZeta.count_eq` read in holes). On the Tate module `#W(𝔽_{pⁿ}) = 1 − tr(σⁿ | T_ℓ) + det(σⁿ | T_ℓ)`
+  (`lefschetz_tate_pow`): the vacuum's two horizons, doubled, are the `H⁰` and `H²` terms.
+- **Every curve over `𝔽_p` is a strict root** (`trace_sq_lt`, `curve_strictRoot`). Over `𝔽_{pⁿ}` it is a root at `q = pⁿ`
+  (`curve_root_pow`). A supersingular curve reaches the edge at `q = p²` (`supersingular_edge`): the supersingular curves
+  are the extremal holes.
+
+**The `Sym^k` stalks** (`SymStalk.lean`). TauSheaf's summand `h₁₀(a_E, q)` is the trace of Frobenius on the stalk of
+`Sym¹⁰ R¹π_*ℚ_ℓ` at `E`. It is computed on the curve three ways:
+- on `T_ℓ`: `h_{k+2}(a_p, p) = tr(σ^{k+2} | T_ℓ) + p·h_k(a_p, p)` (`symStalk_tate`), the virtual decomposition
+  `Sym^{k+2} = ψ^{k+2} + det ⊗ Sym^k` (`symTrace_add_two`);
+- from point counts: `h₁₀(a_p, p) = Σ_{j<5} pʲ(p^{10−2j} + 1 − #W(𝔽_{p^{10−2j}})) + p⁵` (`sym10_counts`);
+- on the Kuga–Sato classes `dz₁ ∧ … ∧ dz_s ∧ dz̄_{s+1} ∧ … ∧ dz̄_{s+t}` of `E^{s+t}`: each is nonzero
+  (`ksClass_ne_zero`), Frobenius acts on it by `π^s π̄^t` (`Fr_ksClass`) of size `q^{(s+t)/2}` (`kugaSato_pure`), and the
+  eigenvalues over `s + t = k` sum to `h_k` (`kugaSato_trace`). For a curve over `𝔽_p` at `k = 10` this is TauSheaf's
+  summand, each of the eleven eigenvalues of size `p⁵` (`sym10_model`).
+
+**The legs** (`Legs.lean`). At every good prime of a curve over `ℤ` the tree has the local data of a leg: the étale trace
+`a_p` and determinant `p` for every `ℓ ≠ p` (`local_legs`; for the Frey curve `frey_local_legs`), and at an ordinary
+prime the crystalline slopes `0` and `1` and the degree `log p` (`leg_degree`). The degree `log p` is also the logarithm
+of the `ℓ`-adic determinant and the weight `Λ(p^m)` of the explicit formula (`one_degree`). That the legs glue to a
+representation of `Gal(ℚ̄/ℚ)` is named, not proved: `LegsGlue`, and `FreyHasGaloisRep A B` is `LegsGlue (freyAB A B)`
+(`freyHasGaloisRep_iff`).
+
+**Correction to §9.** The trace half of `trace_frobenius_tateModule` was already in the Fermat tree
+(`WeierstrassCurve.trace_frobenius_tateModule_eq_card_add_one_sub`), and `RH.CurveZeta` (December 25) has it for every
+power of Frobenius, with the point count over every `𝔽_{pⁿ}`. §9's proof is a second route. `no_freyPackage` takes no
+Galois input: it is unconditional through OpenAI's Beal (`RH.BealBridge.no_freyPackage`); `FreyHasGaloisRep` is the
+hypothesis of `freyGaloisRep_supersingular` only.
+
 ## What it teaches
 
 - **The root is a statement about curves.** Both open targets say every state above the vacuum is an elliptic curve,
@@ -309,6 +351,12 @@ So there is one Frobenius:
 - **One Frobenius.** The model's Frobenius, the Galois Frobenius on `E[ℓ]` and `T_ℓ`, complex multiplication on the
   corner torus, the Satake angle and the root's states are one object. The positivity behind Hasse reads the same three
   ways: FLT's degree, the norm of the corner torus, and the Hodge index of `E × E`.
+- **The hole is cohomology.** The vacuum of the root is `H⁰ ⊕ H²` and a state is `H¹`: the vacuum's horizons are half of
+  `1` and `q`, a state's half of `π` and `π̄`, and the number of points of the curve is the vacuum's trace minus the
+  state's, four times the mass the state's hole lacks. The supersingular curves are the extremal holes over `𝔽_{p²}`.
+  Every proved instance of the root has one input, that the step's roots occur in cohomology (`InCohomology`,
+  `RH.GLnPolarized.WeilRoots`); the two open instances, the Maass waves and the 4D lattice at weak coupling, are the steps with no
+  variety behind them.
 
 ## The chase
 
@@ -367,6 +415,10 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
 | unit root by Banach; Newton slopes = Hodge numbers iff ordinary; Frey Tate parameter | `unit_root`, `ordinary_iff_unit_root`, `frey_tateParameter` | `Dec28/FrobeniusCount/UnitRoot.lean` |
 | Frobenius is `p`·unit on `F¹`, a unit on `F⁰/F¹`, `p^s`·unit on `H^{s,t}` | `frobenius_F1_divisible`, `frobenius_gr0_unit`, `frobenius_Hpq_slope`, `slope_one_unique`, `complex_F1` | `Dec28/FrobeniusCount/HodgeSlope.lean` |
 | the `ℓ`-adic Frobenius on `T_ℓ`: `σ² − a_p σ + p = 0`, trace `a_p`, det `p` | `tate_frobenius_quadratic`, `trace_frobenius_tateModule` | `Dec28/FrobeniusCount/TateTrace.lean` |
+| vacuum `= H⁰ ⊕ H²`, state `= H¹`; count `=` mass deficit; Lefschetz on `T_ℓ` | `vacuum_kerrDelta`, `vacuum_frobenius`, `hole_kerrDelta_complex`, `count_eq_mass_deficit`, `lefschetz_tate_pow` | `Dec28/OneFrobenius/HoleCohomology.lean` |
+| strict root over `𝔽_p`, root over `𝔽_{pⁿ}`, supersingular edge | `trace_sq_lt`, `curve_strictRoot`, `curve_root_pow`, `supersingular_edge` | `Dec28/OneFrobenius/HoleCohomology.lean` |
+| `Sym^k` stalks on `T_ℓ`, from counts, on the Kuga–Sato classes | `symStalk_tate`, `sym10_counts`, `Fr_ksClass`, `ksClass_ne_zero`, `kugaSato_trace`, `sym10_model` | `Dec28/OneFrobenius/SymStalk.lean` |
+| the legs at the good primes; one degree | `local_legs`, `frey_local_legs`, `leg_degree`, `one_degree`, `freyHasGaloisRep_iff` | `Dec28/OneFrobenius/Legs.lean` |
 
 ## What is not proved
 
@@ -379,7 +431,8 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
 - **The two open roots.** Neither open root is made easier. For the waves the root is Ramanujan–Petersson. For the gauge
   field the curves are a reading of the band, with no arithmetic, because `q` is not arithmetic there.
 - **`ℓ`-adic cohomology.** On the Tate module the Galois Frobenius has trace `a_p` and determinant `p` for every `ℓ ≠ p`
-  (`RH.FrobeniusCount.trace_frobenius_tateModule`), the characteristic polynomial of the model's `frob`. Not proved:
+  (`RH.FrobeniusCount.trace_frobenius_tateModule`; the trace half is also the Fermat tree's
+  `trace_frobenius_tateModule_eq_card_add_one_sub`), the characteristic polynomial of the model's `frob`. Not proved:
   - the isomorphism of `Λ n` with `⋀ (T_ℓ ⊗ ℚ̄_ℓ)ⁿ` as Frobenius modules (the two have the same characteristic
     polynomial with distinct roots, so it exists; it is not written);
   - any join to AxiomMath's étale cohomology (`Ports/AxiomWeil`).
@@ -392,9 +445,18 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
   each canonical, and the theorems say what each does to the same universal line. That they correspond under an
   isomorphism `ℂ ≅ ℚ̄_p`, so that `F¹ = H^{1,0}` of the canonical lift is the slope-1 line, is the content of Mazur's
   comparison. Its proof, through crystalline cohomology, is not in the tree.
-- **A basis of `T_ℓ`.** The companion basis is built on `E[ℓ]`. The relation `σ² − tσ + p = 0` holds on all of `T_ℓ`,
-  but no `ℤ_ℓ`-basis of `T_ℓ` is constructed.
+- **A companion basis of `T_ℓ`.** The companion basis is built on `E[ℓ]`. On `T_ℓ` the Fermat tree's
+  `TateModule.basisOfCard` is a `ℤ_ℓ`-basis (`trace_frobenius_tateModule` uses it), but no companion basis of `T_ℓ` is
+  constructed.
 - **Eichler–Shimura.** That the network's states are Frobenius traces of curves, and not only of the model's
   Frobenius, is the hypothesis of the `WireWeil` doors.
 - **Other abelian varieties.** General abelian varieties are not treated. OpenAI's result 032 covers the CM ones; its
   Lean is not on disk.
+- **The legs glue.** `LegsGlue` (a continuous representation of `Gal(ℚ̄/ℚ)` with the local traces) is a named Prop. The
+  action of `Gal(ℚ̄/ℚ)` on `T_ℓ(E_{ℚ̄})` and the Frobenius-equivariance of reduction are not written.
+- **The Kuga–Sato variety and the sheaf `Sym¹⁰ R¹π_*ℚ_ℓ`.** Only the fibre classes in the model and the stalk traces are
+  proved. The variety, the sheaf, and Weil II on the `j`-line (TauSheaf's `Sym10Sheaf`) are not.
+- **The guesses not written as Lean.** That the supersingular networks' twisted Gram is a Hodge index whose limit is the
+  Weil form's positivity (the decomposition `W_x = archPart + E − diagEnergy` is `RH.SerreLaw.weilForm_eq_potential`, and
+  `network_bound` gives the inequality from RH). That purity at the archimedean leg of a Maass wave carries to its finite
+  legs: for the waves this is `RamanujanPetersson` restated, since the archimedean purity is a clause of `RootI`.

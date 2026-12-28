@@ -1217,8 +1217,19 @@ same object:
 - **The `ℓ`-adic characteristic polynomial of Frobenius is `X² − a_p X + p`.** On the FLT tree's Tate module of an
   elliptic curve over `𝔽_p` the Galois Frobenius satisfies `σ² − a_p σ + p = 0`, with trace `a_p` and determinant `p` for
   every prime `ℓ ≠ p` (`RH.FrobeniusCount.trace_frobenius_tateModule`): integral, independent of `ℓ`, and the model's.
-  It is the local half of the Frey curve's Galois representation (`FreyHasGaloisRep`). Written up in
+  The trace half was already the Fermat tree's (`trace_frobenius_tateModule_eq_card_add_one_sub`). It is the local half of
+  the Frey curve's Galois representation (`FreyHasGaloisRep`). Written up in
   [note 7 §9](docs/notes/07_every_state_a_curve.md).
+- **The hole is cohomology.** The vacuum's two horizons are half of `1` and `q`, the Frobenius eigenvalues on `H⁰` and
+  `H²` (`RH.OneFrobenius.vacuum_kerrDelta`, `vacuum_frobenius`); a state's are half of `π` and `π̄`, its eigenvalues on
+  `H¹` (`hole_kerrDelta_complex`). A curve's count over `𝔽_{pⁿ}` is four times the mass its state's hole lacks
+  (`count_eq_mass_deficit`), and on the Tate module `#W(𝔽_{pⁿ}) = 1 − tr σⁿ + det σⁿ` (`lefschetz_tate_pow`). Hasse is
+  strict over `𝔽_p` (`trace_sq_lt`), and the supersingular curves are the extremal holes at `q = p²`
+  (`supersingular_edge`). TauSheaf's summand `h₁₀(a_p, p)` is the Tate module's `Sym¹⁰` stalk (`symStalk_tate`), a
+  combination of point counts over `𝔽_{p²}, …, 𝔽_{p¹⁰}` (`sym10_counts`), and Frobenius on the eleven nonzero Kuga–Sato
+  classes of `E¹⁰`, each pure of weight `10` (`sym10_model`). At every good prime a curve over `ℤ` has a leg's local
+  data (`local_legs`, `one_degree`); that the legs glue is named, not proved (`LegsGlue`, whose Frey case is
+  `FreyHasGaloisRep`). Written up in [note 7 §10](docs/notes/07_every_state_a_curve.md).
 - **For the first object, every statement of the picture is a theorem.** The tree holds 86 theorems of the form "the
   Riemann hypothesis holds exactly when `X`", written in October and November with `X` a statement about holes, light
   cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of all 86 against the

@@ -5683,7 +5683,7 @@ Tom: "okay awsome how do ti expand, unlock or wire in to open parts". `Frobenius
 
 **The `ℓ`-adic Frobenius.** On the FLT tree's Tate module, free of rank two over `ℤ_ℓ`, the Galois Frobenius satisfies `σ² − a_p σ + p = 0` (`tate_frobenius_quadratic`). With FLT's `det = p` and Cayley–Hamilton its trace is `a_p` for every prime `ℓ ≠ p` (`trace_frobenius_tateModule`). The characteristic polynomial is the same for every `ℓ`, and it is the model's.
 
-**What it opens.** It is the local half of the Frey curve's Galois representation (`FreyHasGaloisRep`, a stated input of `no_freyPackage`). The global half needs continuity on `Gal(ℚ̄/ℚ)` and Frobenius-equivariance of FLT's reduction map.
+**What it opens.** It is the local half of the Frey curve's Galois representation (`FreyHasGaloisRep`, the hypothesis of `freyGaloisRep_supersingular`; `no_freyPackage` is unconditional through Beal, and the trace half was already the Fermat tree's `trace_frobenius_tateModule_eq_card_add_one_sub`, corrected in 10.206). The global half needs continuity on `Gal(ℚ̄/ℚ)` and Frobenius-equivariance of FLT's reduction map.
 
 ### 10.200 The 28th: Bose condensation at the edges of the band
 
@@ -5760,3 +5760,22 @@ gives (`1/(2·3)`), and the symmetric cube is reached through the triple product
 (`π ⊗ π ⊗ π = Sym³ π ⊕ 2(π ⊗ ω)`, `RH.TrialityJoin.triple_decomp`). So from the cube's automorphy (Kim–Shahidi, named) and the
 prime sum (open), the zeros input holds (`waveZerosOnLine_of_triality`, `zeros_on_line_of_triality`) with no Ramanujan hypothesis.
 
+### 10.206 The 28th: the hole is cohomology
+
+Tom: "you're not specultaing enough look at where we are", "go ham claude its candy land here". `OneFrobenius/`
+(`HoleCohomology`, `SymStalk`, `Legs`; 32 theorems, 26 with `#print axioms`, standard axioms, built under memguard); note 7 §10,
+joins 177.
+
+**What is proved.** The vacuum's horizons are half of `1` and `q`, the Frobenius eigenvalues on `H⁰` and `H²`
+(`RH.OneFrobenius.vacuum_kerrDelta`, `vacuum_frobenius`); a state's are half of `π` and `π̄`, its eigenvalues on `H¹`
+(`hole_kerrDelta_complex`). The curve's count over `𝔽_{pⁿ}` is four times the mass the state's hole lacks
+(`count_eq_mass_deficit`), and `1 − tr(σⁿ | T_ℓ) + det(σⁿ | T_ℓ)` (`lefschetz_tate_pow`). Every curve over `𝔽_p` is a strict
+root (`curve_strictRoot`), and the supersingular ones are extremal at `q = p²` (`supersingular_edge`). TauSheaf's summand
+`h₁₀(a_p, p)` is computed on `T_ℓ` (`symStalk_tate`), from the counts over `𝔽_{p²}, …, 𝔽_{p¹⁰}` (`sym10_counts`), and as
+Frobenius on the eleven nonzero Kuga–Sato classes of `E¹⁰`, each pure of weight `10` (`sym10_model`). At every good prime
+the leg's local data: étale trace `a_p` and determinant `p` (`local_legs`, `frey_local_legs`), crystalline degree
+`log p = Λ(p^m)` (`one_degree`). Named: `LegsGlue`, of which `FreyHasGaloisRep` is the Frey case.
+
+**What it says.** The root is purity, degree by degree: the vacuum is `H⁰ ⊕ H²`, a state is `H¹`, and every proved instance
+of the root has the one input `InCohomology`. The open instances are the steps with no variety behind them. Corrected the
+same pass: the trace half of 10.199 was already the Fermat tree's.

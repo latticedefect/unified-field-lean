@@ -5937,7 +5937,7 @@ Tom: "okay awsome how do ti expand, unlock or wire in to open parts". `Vendor/Wh
 **What it teaches.** The `ℓ`-adic cohomology of an elliptic curve over `𝔽_p` has Frobenius with characteristic polynomial `X² − a_p X + p` for every `ℓ ≠ p`: integral and independent of `ℓ`. This is the polynomial of the model's `frob`, of the Galois Frobenius on each `E[n]`, and of `ℤ[ω]`. The model's `H¹` and `T_ℓ ⊗ ℚ̄_ℓ` are the same Frobenius module up to isomorphism, since the roots are distinct, though the isomorphism is not written.
 
 **Where it wires into the open parts.**
-- `FreyHasGaloisRep` (`FreyModularity`), one of the three stated inputs of `no_freyPackage`. This file is its local half: the trace at Frobenius on the Tate module over `𝔽̄_p` is `a_p`. Its global half needs three things: the representation of `Gal(ℚ̄/ℚ)` on `T_ℓ(E_{ℚ̄})` (FLT's `TateModule.rep` and `basisOfCard` apply, as `ℚ̄` is algebraically closed of characteristic `0`), its continuity, and Frobenius-equivariance of FLT's reduction map. That map is injective on prime-to-`p` torsion and inertia-equivariant (`exists_inertia_equivariant_reduceHom_of_variableChange_eq_map`); it is not stated for Frobenius.
+- `FreyHasGaloisRep` (`FreyModularity`), the hypothesis of `freyGaloisRep_supersingular` (corrected in §177: `no_freyPackage` is unconditional through OpenAI's Beal, `RH.BealBridge.no_freyPackage`). This file is its local half: the trace at Frobenius on the Tate module over `𝔽̄_p` is `a_p`. Its global half needs three things: the representation of `Gal(ℚ̄/ℚ)` on `T_ℓ(E_{ℚ̄})` (FLT's `TateModule.rep` and `basisOfCard` apply, as `ℚ̄` is algebraically closed of characteristic `0`), its continuity, and Frobenius-equivariance of FLT's reduction map. That map is injective on prime-to-`p` torsion and inertia-equivariant (`exists_inertia_equivariant_reduceHom_of_variableChange_eq_map`); it is not stated for Frobenius.
 - The `WireWeil` doors ask for the Weil property of a realization of `End(Pic⁰(X₀(N)))`. At the genus-one levels `Pic⁰` is an elliptic curve, where the property follows from this file and Hasse. The identification of `Pic⁰` of the modular function field with a Weierstrass curve is not in the tree.
 - Root I's `RamanujanPetersson` is for Maass waves, which curves do not reach. The Yang–Mills gap has no arithmetic `q`.
 
@@ -6137,3 +6137,66 @@ cube gives: the third rung of the symmetric-power ladder, and triality is the gr
 the cube with triality, and the removal of the Ramanujan input from the zeros door. **Not here:** `Sym³` automorphy and the GL₄
 Rankin–Selberg theory (Kim–Shahidi, Jacquet–Shalika), `WaveFirstLayerSum`; `Sym⁴` and Kim–Sarnak's `7/64` (not needed).
 
+## 177. One Frobenius on every degree: the hole is cohomology, the `Sym¹⁰` stalks, the legs at the good primes, 2026-12-28
+
+Tom: "you're not specultaing enough look at where we are", "go ham claude its candy land here".
+`Vendor/Whole/Dec28/OneFrobenius/` (`HoleCohomology`, `SymStalk`, `Legs`), `RH.OneFrobenius`, 32 theorems and 5 definitions,
+26 with `#print axioms` (`OneFrobenius/Axioms.lean`), standard axioms, built under memguard, no warnings.
+
+**What was there.** `RH.HeckeHoles.kerrDelta_hole`, `kerrDelta_hole_eq_zero_iff` (a horizon is half a root of
+`z² − λz + q`); `RH.PastExtremal.Step`, `hole_vac`, `Root`, `StrictRoot`; `RH.CMTorus.HodgeRing.holeShape`, `frob`, `Fr`,
+`frob_e`, `frob_eb`, `Fr_Hpq`, `root_mul_conj`, `ιMulti_bas_ne_zero`; `RH.FreyStitch.hasse_bound`, `freyAB`,
+`reductionMod_freyAB`, `FreyHasGaloisRep`; `RH.CurveZeta.powerSum`, `powerSum_eq`, `count_eq`, `trace_rep_pow`, `frob₁`
+(December 25); `RH.LefschetzTau.symTrace`, `RH.RankinPower.symTrace_eq_symSum`; `RH.TauSheaf` (`Sym10Sheaf`, its summand
+`symTrace 10 a_E q`); `RH.FrobeniusCount.trace_frobenius_tateModule`, `uroot`, `wroot`; `RH.GluedGenus.HasGaloisRep`;
+`RH.GLnPolarized.WeilRoots.InCohomology`; `RH.SerreLaw.weilForm_eq_potential`, `network_bound` (§173).
+
+**Correction to §170.** The trace half of `trace_frobenius_tateModule` was already in the Fermat tree,
+`WeierstrassCurve.trace_frobenius_tateModule_eq_card_add_one_sub` (`tr(σ | T_ℓ) = #F + 1 − #W(F)` over every finite field),
+and `RH.CurveZeta.trace_rep_pow` carries it to every `σⁿ`. §170's proof is a second route; its docstring now says so. And
+`no_freyPackage` takes no Galois input (it is unconditional through Beal); `FreyHasGaloisRep` is the hypothesis of
+`freyGaloisRep_supersingular` only.
+
+**The proof.**
+- **`vacuum_kerrDelta`**, **`vacuum_frobenius`**: `kerrDelta((q+1)/4, √q/2, r) = (r − ½)(r − q/2)`; in `Λ 1`, `Fr 1 = 1` and
+  `Fr = q` on `H^{1,1}` (`Fr_Hpq`, `root_mul_conj`).
+- **`hole_kerrDelta_complex`**: `Δ(r) = (r − π/2)(r − π̄/2)` over `ℂ`, from `π + π̄ = λ`, `ππ̄ = q`.
+- **`trace_sq_lt`**: `a_p² = 4p` gives `p ∣ a_p`, `a_p = pm`, `pm² = 4`, so `m² ≤ 2`, `m ∈ {−1, 0, 1}`, `p = 4`: not prime.
+- **`curve_root_pow`**: `s_n = 2 Re πⁿ` and `(Re πⁿ)² ≤ |π|^{2n} = pⁿ`. **`supersingular_edge`**: `s₂(0, p) = −2p`.
+- **`count_eq_mass_deficit`**, **`lefschetz_tate_pow`**: `count_eq`; `trace_rep_pow` with `det σ = p`, `det(σⁿ) = pⁿ`.
+- **`symTrace_add_two`**: `h_{k+2} = s_{k+2} + q h_k` by two-step induction. **`symStalk_tate`**: `trace_rep_pow` and
+  `count_eq` give `tr(σⁿ | T_ℓ) = s_n`. **`sym10_counts`**: five steps of the recursion and five `count_eq`.
+- **`Fr_ksClass`**: `ExteriorAlgebra.map_apply_ιMulti`, `frob_e`/`frob_eb` on the two blocks, `AlternatingMap.map_smul_univ`,
+  `Fin.prod_univ_add`. **`ksClass_ne_zero`**: the projection killing every `dxᵢ` sends the class to `dy₁ ∧ … ∧ dy_{s+t}`,
+  nonzero by `ιMulti_bas_ne_zero`. **`kugaSato_trace`**: `symTrace_eq_symSum` at `π, π̄`.
+- **`local_legs`**, **`frey_local_legs`**: `trace_frobenius_tateModule` at the reduction, `apOfModel` unfolded.
+  **`leg_degree`**, **`one_degree`**: `uroot_norm`, `wroot_norm`, `Real.log_inv`, `vonMangoldt_apply_pow`,
+  `vonMangoldt_apply_prime`.
+
+**What it teaches.** The root is a statement about cohomology degree by degree. The vacuum is `H⁰ ⊕ H²` (its horizons are
+half of `1` and `q`), a state is `H¹` (half of `π` and `π̄`), and the point count of the curve is the vacuum's trace less
+the state's, four times the mass the state's hole lacks; the supersingular curves are the extremal holes at `q = p²`.
+TauSheaf's sheaf has its stalks in the tree: at a curve the `Sym¹⁰` trace is a combination of the Tate module's traces of
+powers of Frobenius, of the point counts over `𝔽_{p²}, …, 𝔽_{p¹⁰}`, and of Frobenius on the eleven Kuga–Sato classes of
+`E¹⁰`, each nonzero and pure of weight `10`. What is left of TauSheaf's sheaf input is global: the sheaf on the `j`-line and
+Weil II for it. Every good prime carries a leg's local data (étale trace and determinant, crystalline slopes, degree
+`log p = Λ(p^m)`), so the explicit formula's prime side is a sum over legs, the way it is over the closed points of a curve
+over `𝔽_q`.
+
+**Speculative, named.** `LegsGlue W` (`HasGaloisRep 2` for `apOfModel W`): the local legs proved here are its fibres, and
+`FreyHasGaloisRep` is the Frey curve's case (`freyHasGaloisRep_iff`). Not written as Lean: `NetworkHodgeIndex`, that the
+networks' twisted Gram is the intersection form of Hecke correspondences on the supersingular locus with the vacuum
+(Eisenstein) vector as the fibre class removed by the `12/(p − 1)` normalisation, so that the Weil form's positivity is the
+limit of finite Hodge indices (§173 gives the decomposition and the inequality from RH); `ShtukaPurity`, that purity at
+the archimedean leg of a Maass wave carries to its finite legs (for the waves it is `RamanujanPetersson` restated, since
+the archimedean purity is a clause of `RootI`, so it stays a direction, not a statement).
+
+**Triviality.** `vacuum_kerrDelta`, `count_eq_mass_deficit`, `symTrace_add_two`, `sym10_counts`, `local_legs`,
+`freyHasGaloisRep_iff` and `one_degree` are algebra or bookkeeping on the tree's theorems: they are the join. Content:
+`trace_sq_lt` (the divisibility argument), `curve_root_pow` (the norm bound on powers), `lefschetz_tate_pow` (the
+determinant beside December 25's trace), `ksClass_ne_zero` (without it `Fr_ksClass` would be vacuous), `kugaSato_pure`
+with Hasse strict.
+
+**Not here.** The sheaf `Sym¹⁰ R¹π_*ℚ_ℓ` and the Kuga–Sato variety; Weil II on the `j`-line; the action of `Gal(ℚ̄/ℚ)` on
+`T_ℓ(E_{ℚ̄})` and the gluing of the legs; the curve's count over `𝔽_{pⁿ}` as a strict root at even `n` (it fails at the
+supersingular primes); `NetworkHodgeIndex` and `ShtukaPurity` as Lean.

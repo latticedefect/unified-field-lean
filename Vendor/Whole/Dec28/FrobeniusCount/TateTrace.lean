@@ -17,6 +17,11 @@ algebraic closure (`TateModule ℓ`, free of rank two over `ℤ_ℓ`, `TateModul
 
 So for every prime `ℓ ≠ p` the characteristic polynomial of Frobenius on `T_ℓ` is `X² − a_p X + p`. It has integer
 coefficients, does not depend on `ℓ`, and is the characteristic polynomial of the model's `frob` (`frob_quadratic`).
+
+**What was there** (found after this file was written; joins §174). The trace half is already in the Fermat tree:
+`WeierstrassCurve.trace_frobenius_tateModule_eq_card_add_one_sub` gives `tr(σ | T_ℓ) = #F + 1 − #W(F)` over every finite
+field `F`, and `RH.CurveZeta.trace_rep_pow` (December 25) carries it to every power `σⁿ` and every `𝔽_{pⁿ}`. The proof
+here is a second route, from the relation on points and the determinant.
 -/
 
 set_option autoImplicit false

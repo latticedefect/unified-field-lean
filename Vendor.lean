@@ -13917,6 +13917,10 @@ import Vendor.Whole.Dec28.FrobeniusCount.HodgeSlope
 import Vendor.Whole.Dec28.FrobeniusCount.AxiomsHodgeSlope
 import Vendor.Whole.Dec28.FrobeniusCount.TateTrace
 import Vendor.Whole.Dec28.FrobeniusCount.AxiomsTateTrace
+import Vendor.Whole.Dec28.OneFrobenius.HoleCohomology
+import Vendor.Whole.Dec28.OneFrobenius.SymStalk
+import Vendor.Whole.Dec28.OneFrobenius.Legs
+import Vendor.Whole.Dec28.OneFrobenius.Axioms
 import Vendor.Whole.Dec27.ClosedLine.Axioms
 import Vendor.Whole.Dec27.ClosedLine.Breathing
 import Vendor.Whole.Dec27.ClosedLine.FullStep
