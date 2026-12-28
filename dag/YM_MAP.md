@@ -296,6 +296,8 @@ The bridge from this lattice law to OpenAI's is done (2026-12-24, `RH.OpenaiLawB
 `ym_gap`'s are one lattice and their partition functions agree.
 **One input** (ym_gap, 2026-11-18 to 22): `ConnectedStart.jointExistenceWithGapAt_of_startAt` and `PeriodRateConnected.jointExistenceWithGapAt_of_periodRateAt` reach the
 target at one connected group from one open statement, with nothing asked of OpenAI's levels. `RH.YmChainJoins.gap_of_physicalBox` gives the second one's input from one box.
+Since 2026-12-28 the second one's input is stated on this tree's boxes as a property of one torus at its own coupling, for SU(3): `RH.OneTorusChain.FarSlices`,
+`far_iff_periodRate`, `target_su3` (`Vendor/Whole/Dec28/OneTorusChain/`).
 Left, in order: a larger range of small `β` (`ym_gap` has `β < 0.0556` on OpenAI's lattice); `SmallBox 2 β` at large `β`, the open input, now its two halves;
 and the statement that carries a ratio across: `ym_gap`'s `SliceRatio G β n r` (`.lake/ym_gap/YMGap/TimeDefectRoute.lean:116`) from
 `HasRatio (transfer (n+1) L β) r`, so that `UniformGap` gives `RatioBaseAt` (`dag/plans/2026-12-25_big_picture.md` §5, B2). No

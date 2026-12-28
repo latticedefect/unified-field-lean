@@ -25,6 +25,9 @@ families with `C.Makes`, and `YmGapDoor` is the per-group content of `LeeYangBas
 ym_gap in its own build, a hypothesis here. For `Fam` empty `ChainOpen` is void and all the content is in `YmGapDoor`: the
 statement means what it says only when `Fam` is ym_gap's.
 
+**At SU(3) one input is enough** (2026-12-28): `RH.OneTorusChain.ChainOpen₃` (`Vendor/Whole/Dec28/OneTorusChain/ChainSU3.lean`), one torus at its own coupling,
+through ym_gap's one-input door. `ChainOpen` stays as the form with the levels.
+
 Restated verbatim up to `Levels`, with source: `RatioCompression`, `RatioBase` (`.lake/ym_gap/YMGap/FoldTrajectory.lean:53, 64`),
 `HalfCompression`, `halfDefect` (`HalfPeriodDoor.lean:284, 279`), `corr` (`CompressionDoor.lean:287`), `doublingDefect`
 (`StiffnessDoor.lean:77`), `DoublingBound` (`LeeYangBase.lean:66`), `belowGap`, `HasMassGap`, `JointExistenceWithGap`

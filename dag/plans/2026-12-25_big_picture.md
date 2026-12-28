@@ -5725,3 +5725,13 @@ on every window (`rh_iff_network`); with `RH.riemann_hypothesis` that inequality
 carry, as a positive jump energy. What is left is one prime at a time: a potential, the Pólya kernel shifted by `± log n` over
 itself. The Weil form reads as a Schrödinger form, kinetic energy from the Hecke walks and the archimedean place against a
 potential from the primes.
+
+### 10.203 The 28th: the gap at SU(3) asks one torus to forget itself halfway round
+
+Tom: "restate ChainOpen for SU(3) on the single input", "my stuff from the Ymgap or anything". `Dec28/OneTorusChain/` (standard axioms), with eight modules of ym_gap in the build.
+
+**What is proved.** Take Wilson tori, each at its own coupling, whose physical side grows. If the time slices half a period apart are independent up to `K e^{−Δ · period}` (`RH.OneTorusChain.FarSlices`), every large torus has a gap in physical
+units (`RH.OneTorusChain.gap_of_far`). That condition is the same as the rate ym_gap's door asks (`RH.OneTorusChain.far_iff_periodRate`), so at SU(3) the chain has one open statement in place of three (`RH.OneTorusChain.target_su3`, with the door as a
+hypothesis). It holds at fixed strong coupling (`RH.OneTorusChain.exists_far`) and fails when the coupling outruns the side (`RH.OneTorusChain.exists_not_far`). For the target a mass gap is an energy gap (`RH.OneTorusChain.massGap_iff_energy`).
+
+**What it says.** Nothing has to be compared between two volumes or carried between two scales. One world, at its own temperature, has to lose the memory of itself by the time one is halfway round. That it does so at weak coupling is open.

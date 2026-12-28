@@ -6049,3 +6049,32 @@ proof of it.
 
 **Not here.** The sum over `n` taken inside the integral (one potential `V(w) = Σ_n (Λ(n)/√n)(Φ(w + log n) + Φ(w − log n))/Φ(w)`),
 and a bound of the potential by the two forms that does not pass through RH.
+
+## 174. The Yang–Mills chain at SU(3) asks one torus; what ym_gap has for the other gaps, 2026-12-28
+
+Tom: "see if there is stuff there that really closes what we have"; "Port the 13 files, then restate ChainOpen for SU(3) on the single input"; "not the openAI"; "my stuff from the Ymgap or anything"; "is there an obvvious
+geometric solutoin we are missing with all this linked math"; "did we do a bunch fo connes work on ymgap". `Vendor/Whole/Dec28/OneTorusChain/`, `RH.OneTorusChain`, standard axioms.
+
+**In Lean.** `ChainOpen` (§ of 2026-12-25) carried three open inputs and a door with four. ym_gap's door of 2026-11-22 has one input, the defect of each torus at its own period; `OwnTorus` (§75) reads that defect as a dependence inside the one
+torus. **`far_iff_periodRate`** makes the two one statement: §75 had `Mixed → defect`; the way back needs the law of the two slices as a density for every measurable test function (`pairLaw_density`). `gap_of_far`, `chain_su3`,
+`target_su3`. SU(3) is simple by ym_gap's `isSimple₃`, which no record here had named. `exists_far` and `exists_not_far`: the input can be met and can fail.
+
+**ym_gap's files without OpenAI's.** `EnergyGap` stood on OpenAI's support lemma (`YM.Paley.supports`). `measure_lt_eq_zero` proves the step from Mathlib for a nonnegative energy: the difference of the two extensions is bounded in a half-plane and zero
+on its edge.
+
+**Read against the other gaps** (two readers, their Lean not compiled; the arithmetic of the first item checked by hand here):
+- `RH.ClosedPolynomial.hasse_3375` (a `sorry`) follows from theorems of this tree, by the degree-2 endomorphism `ω` of `y² = x³ − 35x − 98`: with `t₀² + 7t₀ + 14 = 0` and `u² = 2 + t₀`, `x(ω) = (x + g/(x − t₀))/(2 + t₀)`, `g = −7(3t₀ + 11)`;
+  `ω² − tω + 2 = 0`, `t² < 8`, `t` odd from the 2-torsion, so `2ω − t` squares to `−7`, which is `hasse_3375_of_sqrtNegSevenEnd`'s hypothesis. **Not written.**
+- `L(η)` for the cubic character of `ℚ(ω, ∛2)` has no zero right of ½ by `RH.AlpogePortTargets.artinGRH`, given its Euler factors. **Not written.**
+- `ManyPoints.UniformTime` holds for bounded coupling and insertions of bounded slope, one lemma short. **Not written.**
+- Nothing in ym_gap for `RamanujanPetersson`, `WaveZerosOnLine`, `LimitsAreArea`, the heat floor or `LatticeCausal`.
+
+**The geometric line, on paper.** ym_gap has its two ends. `SpectralTriple.gap_iff_poincare` and `TripleJoin.sliceRatio_of_slicePoincare` (Tom's Connes work, 2026-11-17): the gap is a Poincaré inequality on a time slice in the vacuum's measure `Ω²`.
+`GapCertificate.Bochner` (Lichnerowicz's argument) gives such an inequality from a lower bound on curvature, and `RicciFlow.ricciForm_eq` has the curvature of the group per link, the same in every volume. `RicciFlow` names what is missing: a lower
+bound on the Hessian of `−log Ω²`. What no file in either repository has is the curvature gained by dividing out the frames (O'Neill's term, a square of commutators, zero for light). One plaquette, weight `e^{β cos θ}` on the unit three-sphere, computed:
+frames kept, curvature plus Hessian is at least `2 − β`, positive for `β < 2`; frames divided out, it is `2/sin²θ + β cos θ`, positive for `β < 3√3 = 5.196`. The gain is largest at the centre element `−1`, where the action curves down most. For light it is
+`β cos θ`, never positive throughout. This widens a range of strong coupling; it does not reach weak coupling, where the action still wins between.
+
+**What it teaches.** The input is about one state and one volume, and it is as strong as the door asks and no stronger. The open part is a rate of forgetting, and curvature is the one thing in the record that gives a rate that does not see the volume.
+
+**Triviality.** `target_su3` is a composition and rests on the door. `far_iff_periodRate` is not a definition unfolded: one way is Seth's mid-slice identity, the other the `L²` argument of `dep_le_purity`. The mass gap is **not proved**.

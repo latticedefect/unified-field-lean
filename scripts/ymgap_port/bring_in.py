@@ -28,6 +28,7 @@ OPENAI_DST = 'Ports/OpenaiYm/OpenaiYm'
 HERE = 'Vendor.Whole.Nov17.YmGapNewer.'
 IMPORTS = {
     'Mathlib': ['Mathlib'],
+    'YMGap.SpecialUnitary': ['YmGapWick.SpecialUnitary'],
     'YM.Slice.Mirror': ['OpenaiYm.YM.Slice.Mirror'],
     'YM.Slice.Hamilton': ['OpenaiYm.YM.Slice.Hamilton'],
     'YM.Mink.Boost': ['OpenaiYm.YM.Mink.Boost'],
@@ -44,7 +45,8 @@ for x in ['WickAngle', 'LadderGap', 'HalfBlock', 'E8Block', 'Level167Curves', 'R
           'TimeReflection', 'HalfEnergy', 'ReflectionSplit', 'ReflectionPositivity', 'Translation', 'CenterSymmetry',
           'TwistedTrace', 'PinnedStiffness', 'TwistRatio', 'StiffnessPair',
           'SliceGaussLaw', 'FluxSectors', 'TomboulisYaffe', 'ReflectionSchwarz', 'WilsonDoubling', 'VortexMerge',
-          'VortexChain', 'KanazawaTheorem2', 'KanazawaEndgame']:
+          'VortexChain', 'KanazawaTheorem2', 'KanazawaEndgame',
+          'MassGap', 'PhaseUniqueness', 'EnergyGap', 'Boost', 'Reduction', 'LorentzGap', 'EuclideanGap']:
     IMPORTS['YMGap.' + x] = [HERE + x]
 # ym_gap modules that the tree already has as unit 64's definitions and theorems: used from there, not copied a second time.
 import glob
@@ -234,6 +236,64 @@ FILES = {
     ]),
     # The count of connected sets (lattice animals), for `Vendor/Whole/Dec25/ToricCode/OddSheets`. It imports Mathlib only.
     'Z2Animals': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    # The mass gap on OpenAI's public statement, and its reduction: an energy gap is a mass gap (`lorentzInput_holds`), and
+    # decay of the Euclidean correlations of a theory with Euclidean vectors gives it (Tom 2026-12-28: "Port the 13 files").
+    'MassGap': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    'PhaseUniqueness': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    # `GapSupport` and `EnergyGap`'s use of it stood on OpenAI's support lemma (`YM.Paley.supports`). Tom 2026-12-28: "not the
+    # openAI", "my stuff from the Ymgap or anything". The step is proved from Mathlib in `Vendor/Whole/Dec28/OneTorusChain/HalfPlane`.
+    'EnergyGap': dict(
+        date='2026-12-28',
+        drop=['YMGap.GapSupport'],
+        extra=['Vendor.Whole.Dec28.OneTorusChain.HalfPlane'],
+        cuts=[],
+        repairs=[
+            ("  ∃ (F : ℂ → ℂ) (C : ℝ), ContinuousOn F YM.Paley.high ∧ DifferentiableOn ℂ F YM.Paley.loft ∧\n"
+             "    (∀ z ∈ YM.Paley.high, ‖F z‖ ≤ C * Real.exp (-Δ * z.im)) ∧\n",
+             "  -- PORT: the two half-planes written out; the source took them from OpenAI's `YM.Paley`.\n"
+             "  ∃ (F : ℂ → ℂ) (C : ℝ), ContinuousOn F {z : ℂ | 0 ≤ z.im} ∧ DifferentiableOn ℂ F {z : ℂ | 0 < z.im} ∧\n"
+             "    (∀ z ∈ {z : ℂ | 0 ≤ z.im}, ‖F z‖ ≤ C * Real.exp (-Δ * z.im)) ∧\n"),
+            ("  have hsupp := YM.Paley.supports_above (theory.energyMomentum.diagonal ψ) time Δ continuous_time hc hd hb hH\n"
+             "  have hae : ∀ᵐ y ∂theory.energyMomentum.diagonal ψ, Δ ≤ time y :=\n"
+             "    Filter.Eventually.mono Measure.support_mem_ae fun _ hy => hsupp hy\n"
+             "  have hset : {p : Spacetime | time p < Δ} = {y : Spacetime | ¬ Δ ≤ time y} := by\n"
+             "    ext y\n"
+             "    simp\n"
+             "  rw [hset]\n"
+             "  exact ae_iff.mp hae\n",
+             "  -- PORT: the source used OpenAI's support lemma here; this is `RH.OneTorusChain.measure_lt_eq_zero`, from Mathlib, with\n"
+             "  -- the energy nonnegative by `W0.positiveEnergy`.\n"
+             "  have h0 : ∀ᵐ y ∂theory.energyMomentum.diagonal ψ, 0 ≤ time y := by\n"
+             "    have hcone := theory.energyMomentum.diagonal_eq_zero measurableSet_forwardCone_compl w0.positiveEnergy ψ\n"
+             "    have hmem : ∀ᵐ y ∂theory.energyMomentum.diagonal ψ, y ∈ forwardCone := ae_iff.2 hcone\n"
+             "    exact hmem.mono fun y hy => (norm_nonneg _).trans (show ‖spatial y‖ ≤ time y from hy)\n"
+             "  exact RH.OneTorusChain.measure_lt_eq_zero continuous_time.measurable h0 hc hd (fun z hz => hb z hz) hH\n"),
+        ],
+    ),
+    'Boost': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    'Reduction': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    'LorentzGap': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[
+        ("    · rw [h2, h4, h6, h7, h8]\n      simp [add_comm]\n",
+         "    · rw [h2, h4, h6, h7, h8]\n"
+         "      exact add_comm _ _ -- PORT: the source's `simp [add_comm]` runs out of heartbeats at this pin.\n"),
+    ]),
+    'EuclideanGap': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    # `SU(3)` as a simple gauge group of OpenAI's statement: parts 1 to 3 of the source.
+    'SU3Group': dict(
+        date='2026-12-28',
+        drop=['YMGap.MixCount'],
+        extra=[HERE + 'WilsonBridge'],
+        cuts=[
+            (413, 606, "the source's parts 4 to 6 (the Casimir `casimir₃` and the slope `slope₃`, the Migdal–Kadanoff exponent "
+                      "`cStar₃` and its two sides, `jointExistenceWithGapAt₃_of_terminal`) are cut here: they need OpenAI's "
+                      "`YM.Gauge.Casimir` and ym_gap's `MixCount`, which imports OpenAI's whole construction."),
+        ],
+        repairs=[
+            ("open YangMills.StiffnessDoor YangMills.MixingExponent YangMills.SpecialUnitary",
+             "open YangMills.SpecialUnitary -- PORT: the source also opened `YangMills.StiffnessDoor` and "
+             "`YangMills.MixingExponent`, used only in the range cut below."),
+        ],
+    ),
 }
 
 
@@ -298,7 +358,7 @@ def bring(name):
             line = line.replace('rw [', 'erw [', 1)
         if i in cut_at:
             b, note = cut_at[i]
-            out += wrap('-- PORT (unified-field-lean, 2026-12-24): ', f'{note} Source lines {i} to {b}.')
+            out += wrap(f"-- PORT (unified-field-lean, {spec.get('date', '2026-12-24')}): ", f'{note} Source lines {i} to {b}.')
             srcmap += [None] * (len(out) - len(srcmap))
             i = b + 1
             continue
@@ -315,7 +375,7 @@ def bring(name):
         n -= 1
     rel = os.path.relpath(src, '.lake/ym_gap')
     head = wrap('-- PORT: ', f"ym_gap `{rel}` (latticedefect/ym_gap; on disk as `{src}`), brought "
-                f"into the build beside `LadderGap` on 2026-12-24 by `scripts/ymgap_port/bring_in.py`. The import lines are "
+                f"into the build beside `LadderGap` on {spec.get('date', '2026-12-24')} by `scripts/ymgap_port/bring_in.py`. The import lines are "
                 f"rewritten to this repository's modules" + (f"; the imports {', '.join('`' + d + '`' for d in dropped)} are "
                 f"dropped" if dropped else '') + (f"; {len(spec['cuts'])} ranges ({ncut} of {n} lines) that need ym_gap's or "
                 f"OpenAI's Yang-Mills library beyond the modules of `Ports/OpenaiYm` are cut, each marked `-- PORT` where it "
