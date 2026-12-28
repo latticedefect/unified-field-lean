@@ -238,79 +238,128 @@ $('wring').addEventListener('change', e => { WRING = e.target.value; drawE8(); }
 $('wk').addEventListener('input', e => { WK = +e.target.value; W8F = false; $('wfollow').classList.remove('on'); drawE8(); });
 $('wfollow').addEventListener('click', () => { W8F = !W8F; $('wfollow').classList.toggle('on', W8F); drawE8(); });
 
-// ================================================================ 0. one picture: the D-ladder is the jitterbug's turn
-// Its panel (canvas lj) was taken off the page on 2026-11-19 for the clock-D panel; the block runs only where that panel is present.
-if ($('lj')){
-// Rung D is the Kerr hole M = D/4, a² = (D − 1)/4 with horizons ½ and (D − 1)/2 (foldKerr_horizons). Its two points (2M, r) = (D/2, ½) and (D/2, (D − 1)/2)
-// have Eisenstein norm x² − xy + y² = (D² − D + 1)/4. Scaled by 2/√(D² − D + 1) they lie on the jitterbug's curve: the ½-horizon at t(D) = atan2(√3/2, D − ½),
-// the other at the swap partner 60° − t(D). So D runs the jitterbug: D = 0 at 120°, D = 1/φ at the icosahedron, D = 1 at 60°, D = 2 at 30°, D → ∞ towards 0°.
-const NE = D => Math.sqrt(D * D - D + 1), tOf = D => Math.atan2(R3 / 2, D - 0.5) / DEG, DOf = t => 0.5 + (R3 / 2) * Math.cos(t * DEG) / Math.sin(t * DEG);
-const T_MIN = tOf(32), GOLD_D = (5 + Math.sqrt(5)) / 2;
-const LSTOPS = [[0, 'D = 0: octahedron'], [1 / PHI, 'D = 1/φ: icosahedron'], [1, 'D = 1: cuboctahedron'], [2, 'D = 2: the horizons meet'], [GOLD_D, 'D = (5 + √5)/2: κ₋/κ₊ = φ²'],
-  [4, 'D = 4: photon rung'], [8, 'D = 8: E₈'], [16, 'D = 16'], [24, 'D = 24'], [32, 'D = 32']];
-let LT = 120, LRUN = 0, LSW = true;
-const LJ = view3('lj', 460, 380, 105, 0.55, 0.42);
-const ringPts = (() => { const inner = new Set(ROOTS.map((r, i) => i).filter(i => [0, 2, 3, 4].includes(E8.ringU[i]))); return ROOTS.map((r, i) => { const p = E8.pr2(E8.P1, r); return [p[0] / E8.radU[7], p[1] / E8.radU[7], inner.has(i)]; }); })();
-function drawLadder(full){
-  const t = LT, D = DOf(t), N = NE(D), lam = 2 / N, [x, y] = curvePt(t * DEG), tp = 60 - t, [xp, yp] = curvePt(tp * DEG), tris = jtris(x, y);
-  { const V = LJ, g = V.g, ink = cssv('--ink'), accent = cssv('--accent'), live = cssv('--live'); V.clear();
-    if (LSW) jtris(xp, yp).forEach(tr => { g.setLineDash([5, 3]); g.strokeStyle = live; g.lineWidth = 1.1; V.path(tr.T.map(V.pr), true); g.stroke(); g.setLineDash([]); });
-    tris.map(tr => ({...tr, Q: tr.T.map(V.pr)})).sort((a, b) => a.Q.reduce((s, q) => s + q[2], 0) - b.Q.reduce((s, q) => s + q[2], 0)).forEach(tr => {
-      const odd = tr.e[0] * tr.e[1] * tr.e[2] < 0; g.globalAlpha = 0.16; g.fillStyle = odd ? accent : ink; V.path(tr.Q, true); g.fill(); g.globalAlpha = 1;
-      g.strokeStyle = ink; g.lineWidth = 1.3; V.path(tr.Q, true); g.stroke(); tr.Q.forEach((q, c) => V.dot(q, 4, GAUGE[c])); }); }
-  $('ltv').textContent = `D = ${D.toFixed(D < 10 ? 4 : 3)}, t = ${t.toFixed(3)}°`;
-  if (!full) return;
-  const arc = (a, b) => Array.from({length: 121}, (_, i) => curvePt((a + (b - a) * i / 120) * DEG));
-  plot($('lclock'), {w: 420, h: 400, x: {min: -1.4, max: 1.4, label: 'x = D/√(D² − D + 1)'}, y: {min: -1.4, max: 1.4, label: 'y'},
-    series: [{pts: arc(120, 180), line: true, r: 0, color: 'var(--line)'}, {pts: arc(180, 360), line: true, r: 0, color: 'var(--line)'}, {pts: arc(0, 60), line: true, r: 0, color: 'var(--accent)'},
-      {pts: arc(60, 120), line: true, r: 0, color: '#2f9e44'},
-      {pts: LSTOPS.map(([d, n]) => [...curvePt(tOf(d) * DEG), `${n}, t = ${tOf(d).toFixed(3)}°`]), color: 'var(--ink)', r: 3.5},
-      {pts: [[0, 0], [x, y]], line: true, r: 0, color: '#e0453a'}, ...(LSW ? [{pts: [[0, 0], [xp, yp]], line: true, r: 0, color: 'var(--live)', dash: true}, {pts: [[xp, yp, `the other horizon, t = ${tp.toFixed(3)}°`]], color: 'var(--live)', r: 5, open: true}] : []),
-      {pts: [[x, y, `the ½-horizon of rung D = ${D.toFixed(4)}, t = ${t.toFixed(3)}°`]], color: '#e0453a', r: 6}]});
-  const rp = (D - 1) / 2, M = D / 4, hi = Math.max(2, rp + 0.6, M + 0.6), lo = Math.min(-0.4, rp - 0.4);
-  plot($('lkerr'), {w: 420, h: 150, x: {min: lo, max: hi, label: 'r'}, y: {min: -1, max: 1, label: '', ticks: []},
-    series: [{pts: [[lo, 0], [hi, 0]], line: true, r: 0, color: 'var(--line)'}, {pts: [[M, 0, `M = D/4 = ${M.toFixed(4)}, fixed by r ↦ 2M − r`]], color: 'var(--muted)', r: 5, open: true},
-      {pts: [[0.5, 0, 'r = ½']], color: '#e0453a', r: 6}, {pts: [[rp, 0, `r = (D − 1)/2 = ${rp.toFixed(4)}`]], color: 'var(--live)', r: 6}]});
-  const near8 = Math.abs(D - 8) < 0.02;
-  if (near8) plot($('le8'), {w: 420, h: 300, x: {min: -1.1, max: 1.1, label: ''}, y: {min: -1.1, max: 1.1, label: ''},
-    series: [{pts: ringPts.filter(p => p[2]).map(p => [p[0], p[1], 'inner 600-cell']), color: '#3b6fe0', r: 2.6}, {pts: ringPts.filter(p => !p[2]).map(p => [p[0], p[1], 'outer 600-cell']), color: '#f58231', r: 2.6}]});
-  else $('le8').innerHTML = `<p class="note" style="margin:8px 0">E₈ is the object of rung 8 only. Move to D = 8 to see it: its 240 roots in the Coxeter plane, the two 600-cells of the golden sheet.</p>`;
-  let cross = 0; for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) if (triCross(tris[i].T, tris[j].T)) cross++;
-  const errJ = Math.hypot(lam * D / 2 - x, lam * 0.5 - y), errP = Math.hypot(lam * D / 2 - xp, lam * rp - yp), normErr = Math.max(Math.abs((D / 2) ** 2 - D / 4 + 0.25 - N * N / 4), Math.abs((D / 2) ** 2 - D / 2 * rp + rp * rp - N * N / 4));
-  const a2 = (D - 1) / 4, km = (D - 2) / D, kp = (D - 2) / (D * (D - 1)), Dsw = D / (D - 1);
-  const near = LSTOPS.reduce((b, [d, n]) => { const e = Math.abs(tOf(d) - t); return e < b.e ? {e, n} : b; }, {e: 1e9}), obj = Math.abs(D - 8) < 0.02 ? 'E₈: its theta series is E₄, the Eisenstein series of weight 4, and its L-function is this rung, ζ(w)ζ(w − 3)'
-    : Math.abs(D - 16) < 0.02 ? 'E₈ ⊕ E₈ and D₁₆⁺: their theta series is E₄² = E₈, and its L-function is this rung, ζ(w)ζ(w − 7)'
-    : Math.abs(D - 24) < 0.02 ? 'the 24 Niemeier lattices, Leech among them; their theta series are E₁₂ plus multiples of Δ'
-    : Math.abs(D - 32) < 0.02 ? 'BW₃₂ in the record\'s cascade; the horizon gap (D − 2)/2 = 15 is the dimension of the level-167 model' : '';
-  $('lfacts').innerHTML = `<div class="kv"><span>rung D</span><b>D = ${D.toFixed(6)}; M_D(w) = ζ(w) ζ(w − D/2 + 1), the L-function of the Eisenstein series of weight D/2 (rungM_eq_eisL); axes ½, D/4 = ${(D / 4).toFixed(4)}, (D − 1)/2 = ${rp.toFixed(4)}</b>
-    <span>the reflection</span><b>w ↦ D/2 − w, two quarter turns w ↦ D/4 + i(w − D/4) about the centre; it exchanges the axes ½ and (D − 1)/2 (rungRefl_axes)</b>
-    <span>Kerr</span><b>M = ${M.toFixed(4)}, a² = (D − 1)/4 = ${a2.toFixed(4)}: ${Math.abs(a2) < 1e-9 ? 'no spin (Schwarzschild)' : a2 > 0 ? 'real spin' : 'imaginary spin, the Wick-rotated spin (the green arc, 0 < D < 1)'}; horizons r = ½ and r = (D − 1)/2${D < 2 && D > 1 ? ' (below D = 2 the ½-horizon is the outer one)' : ''}${Math.abs(D - 2) < 1e-6 ? ': they meet, the hole is extremal' : ''}</b>
-    <span>the clock</span><b>${D > 2 + 1e-9 ? `κ₋ = (D − 2)/D = ${km.toFixed(5)}, κ₊ = (D − 2)/(D(D − 1)) = ${kp.toFixed(5)}, κ₋/κ₊ = D − 1 = ${(D - 1).toFixed(4)} (foldKerr_kappa, foldKerr_ratio). In complex time t = iτ the boost is the rotation e^(iκτ), period 2π/κ (rotation_periodic): ${(2 * Math.PI / km).toFixed(3)} at the ½-side... ${(2 * Math.PI / kp).toFixed(3)} at the other` : Math.abs(D - 2) < 1e-6 ? 'κ = 0 at D = 2: the period 2π/κ is infinite, the clock stops at the swap point' : 'the record states κ for D > 2 (foldKerr_kappa); here the hole is below the extremal point'}</b>
-    <span>the jitterbug</span><b>(D/2, ½) and (D/2, (D − 1)/2) have Eisenstein norm (D² − D + 1)/4 (to ${normErr.toExponential(1)}). Scaled by 2/√(D² − D + 1) = ${lam.toFixed(5)} they are the jitterbug at t = ${t.toFixed(4)}° (to ${errJ.toExponential(1)}) and its swap partner at 60° − t = ${tp.toFixed(4)}° (to ${errP.toExponential(1)}): vertex (0, D, 1)/√(D² − D + 1) and (0, D, D − 1)/√(D² − D + 1)</b>
-    <span>the swap on the ladder</span><b>the jitterbug's swap y ↦ x − y is the rung's reflection; it takes rung D to rung D/(D − 1) = ${isFinite(Dsw) ? Dsw.toFixed(4) : '∞'} (fixed at D = 2 and 0; 1/φ ↔ −φ, the icosahedron to the great icosahedron)</b>
-    <span>doubling</span><b>2D = ${(2 * D).toFixed(4)} at t = ${tOf(2 * D).toFixed(4)}°. The doubling w ↦ 2w carries the centre D/4 to (2D)/4 and the reflection of rung D to that of rung 2D (Doubling.lean: double_corner_point, rungRefl_double)</b>
-    <span>triangles</span><b>8, sides √2; ${cross ? `${cross} pairs pass through each other` : 'none pass through each other'}</b>
-    <span>nearest named rung</span><b>${esc(near.n)}${near.e < 0.01 ? ' (here)' : ''}</b>
-    ${obj ? `<span>object of this rung</span><b>${obj}</b>` : ''}</div>`; }
-LJ.draw = () => drawLadder(false);
-const lSet = t => { LT = Math.max(T_MIN, Math.min(120, t)); $('lt').value = 120 - LT; drawLadder(true); };
-const lStop = () => { if (LRUN){ cancelAnimationFrame(LRUN); LRUN = 0; } $('lplay').textContent = 'Play: D from 0 to 32'; };
-$('lt').min = 0; $('lt').max = (120 - T_MIN).toFixed(4); $('lt').step = 0.001;
-$('lt').addEventListener('input', e => { lStop(); lSet(120 - +e.target.value); });
-$('lplay').addEventListener('click', () => { if (LRUN){ lStop(); return; } if (LT <= T_MIN + 1e-9) LT = 120; $('lplay').textContent = 'Pause'; let last = performance.now(), lastF = 0;
-  const step = now => { LT = Math.max(T_MIN, LT - (now - last) / 1000 * 7); last = now; $('lt').value = 120 - LT; const full = now - lastF > 120; if (full) lastF = now; drawLadder(full);
-    if (LT <= T_MIN){ lStop(); drawLadder(true); return; } LRUN = requestAnimationFrame(step); }; LRUN = requestAnimationFrame(step); });
-const lGo = target => { lStop(); const from = LT, t0 = performance.now(), dur = 1600;
-  const step = now => { const f = Math.min(1, (now - t0) / dur), e = f < 0.5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f); LT = from + (target - from) * e; $('lt').value = 120 - LT; drawLadder(f >= 1 || ((now / 120) | 0) % 2 === 0);
-    if (f < 1) LRUN = requestAnimationFrame(step); else { LRUN = 0; drawLadder(true); } }; LRUN = requestAnimationFrame(step); };
-$('lx2').addEventListener('click', () => { const D = DOf(LT); lGo(Math.max(T_MIN, tOf(D <= 0.0001 ? 1 / 32 : 2 * D))); });
-$('lh2').addEventListener('click', () => lGo(Math.min(120, tOf(DOf(LT) / 2))));
-$('lswp').addEventListener('click', () => { const tp = 60 - LT; lGo(Math.max(T_MIN, Math.min(120, tp < 0 ? tp + 180 : tp))); });
-$('lsw').addEventListener('click', () => { LSW = !LSW; $('lsw').classList.toggle('on', LSW); drawLadder(true); });
-$('lstops').innerHTML = LSTOPS.map(([d, n]) => `<button class="btn" type="button" data-d="${d}">${esc(n)}</button>`).join('');
-document.querySelectorAll('#lstops button').forEach(b => b.addEventListener('click', () => lGo(tOf(+b.dataset.d))));
-lSet(120);
-}
+// ================================================================ 0. the doubling: 0, 1, 2, 4, 8, 16, 32
+// L₂ = ℤ² and L₂ₙ = {(u, w) : u, w ∈ Lₙ, u − w ∈ J Lₙ}, J (a, b) = (a + b, a − b) on the first bit, J² = 2. With Sₙ the shortest vectors of Lₙ, those of L₂ₙ are
+// (Jx, 0) and (0, Jx) for x ∈ Sₙ, and (u, w) for u, w ∈ Sₙ in one class modulo J Lₙ; a class is a frame, 2n vectors ±, at right angles. So |S₂ₙ| = (2n + 2) |Sₙ|.
+const DIMS = [0, 1, 2, 4, 8, 16, 32], KIND = ['#3b6fe0', '#f58231', '#2f9e44'];   // stayed, swung, fanned out
+const DBL = (() => {
+  const Jv = v => { const r = new Array(v.length); for (let i = 0; i < v.length; i += 2){ r[i] = v[i] + v[i + 1]; r[i + 1] = v[i] - v[i + 1]; } return r; };
+  // membership by the definition above: v ∈ J L exactly when Jv/2 ∈ L
+  const inL = v => { const h = v.length / 2; if (h <= 1) return true; const a = v.slice(0, h), b = v.slice(h); return inL(a) && inJL(a.map((x, i) => x - b[i])); };
+  const inJL = v => { const y = Jv(v); return y.every(x => !(x & 1)) && inL(y.map(x => x / 2)); };
+  const S = {1: [[1], [-1]], 2: [[1, 0], [-1, 0], [0, 1], [0, -1]]}, kind = {1: [2, 2], 2: [0, 0, 1, 1]}, frames = {};
+  const frame = n => { if (frames[n]) return frames[n]; const V = S[n], mu = dotN(V[0], V[0]), done = new Uint8Array(V.length), out = [];
+    for (let i = 0; i < V.length; i++){ if (done[i]) continue; const c = [];
+      for (let j = i; j < V.length && c.length < 2 * n; j++){ if (done[j]) continue; const d = dotN(V[i], V[j]); if (d !== 0 && Math.abs(d) !== mu) continue;
+        if (inJL(V[i].map((x, k) => x - V[j][k]))){ done[j] = 1; c.push(j); } } out.push(c); } return frames[n] = out; };
+  [2, 4, 8].forEach(n => { const z = new Array(n).fill(0), out = [], kd = []; S[n].forEach(x => { const f = Jv(x); out.push(f.concat(z)); kd.push(0); out.push(z.concat(f)); kd.push(1); });
+    frame(n).forEach(c => c.forEach(i => c.forEach(j => { out.push(S[n][i].concat(S[n][j])); kd.push(2); }))); S[2 * n] = out; kind[2 * n] = kd; });
+  // the view: x + iy = Σ cᵢ vᵢ with c₂ₙ = (cₙ, λcₙ), so the old picture stays where it is when a dimension doubles; the depth z sees only the newer halves
+  const cm = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], pol = (r, d) => [r * Math.cos(d * DEG), r * Math.sin(d * DEG)], RHO = (R3 - 1) / Math.SQRT2;
+  const lam = {1: [0, 1], 2: pol(RHO, 45), 4: [0, Math.SQRT2 - 1], 8: [0, 1 / PHI], 16: pol(RHO, 45)}, kap = {1: [0, 0], 2: pol(0.9, 20), 4: pol(0.5, 70), 8: pol(0.4, 10), 16: pol(0.3, 50)};
+  const c = {1: [[1, 0]]}, dz = {1: [0]}; [1, 2, 4, 8, 16].forEach(n => { c[2 * n] = c[n].concat(c[n].map(z => cm(z, lam[n]))); dz[2 * n] = dz[n].concat(c[n].map(z => cm(z, kap[n])[0])); });
+  const see = (n, v, off) => { let x = 0, y = 0, z = 0; for (let i = 0; i < v.length; i++){ const w = c[n][i + off]; x += w[0] * v[i]; y += w[1] * v[i]; z += dz[n][i + off] * v[i]; } return [x, y, z]; };
+  // for the step n → 2n: A = u seen in the first half, B = u seen in the second half, and the same for its flip Ju/√2
+  const step = {}, stepOf = n => step[n] || (step[n] = (() => { const N2 = 2 * n, flip = n === 1 ? S[1] : S[n].map(v => Jv(v).map(x => x / Math.SQRT2));
+    const A = S[n].map(v => see(N2, v, 0)), Af = flip.map(v => see(N2, v, 0));
+    return {A, Af, B: S[n].map(v => see(N2, v, n)), Bf: flip.map(v => see(N2, v, n)), frame: n === 1 ? null : frame(n), mid: Math.SQRT2 * Math.max(...A.concat(Af).map(q => Math.hypot(q[0], q[1])))}; })());
+  const P = {1: S[1].map(v => see(1, v, 0))}; [2, 4, 8, 16].forEach(n => { P[n] = S[n].map(v => see(n, v, 0)); });
+  const big = {1: 1}; [2, 4, 8, 16].forEach(n => { big[n] = Math.max(...P[n].map(p => Math.hypot(p[0], p[1]))); });
+  // the tree's own definitions: a word is affine when it is a row sum of RM(1, m)
+  const affine = m => { const out = new Set(); for (let a = 0; a < 2 << m; a++){ let w = 0; for (let x = 0; x < 1 << m; x++){ let s = a >> m & 1; for (let k = 0; k < m; k++) s ^= (a >> k & 1) & (x >> k & 1); if (s) w |= 1 << x; } out.add(w >>> 0); } return out; };
+  const odd = v => v.reduce((s, x, i) => (x & 1 ? s | 1 << i : s), 0) >>> 0, half = v => v.reduce((s, x, i) => (((x - (x & 1)) / 2) & 1 ? s | 1 << i : s), 0) >>> 0;
+  const parity = w => { w ^= w >>> 16; w ^= w >>> 8; w ^= w >>> 4; w ^= w >>> 2; w ^= w >>> 1; return w & 1; };
+  const checks = {}; [2, 4, 8, 16].forEach(n => { const m = Math.log2(n), aff = affine(m), mu = dotN(S[n][0], S[n][0]);
+    checks[n] = {count: S[n].length, distinct: new Set(S[n].map(v => v.join())).size, norm: mu, oneNorm: S[n].every(v => dotN(v, v) === mu),
+      inside: S[n].every(v => aff.has(odd(v)) && (n < 16 || v.reduce((s, x) => s + x, 0) % 4 === 0)), J2: S[n].every(v => Jv(Jv(v)).every((x, i) => x === 2 * v[i]))}; });
+  checks[1] = {count: 2, distinct: 2, norm: 1, oneNorm: true, inside: true};
+  // rank 32: kept as pairs (i, j) of S₁₆; every one is tested against bwD = RM(1, 5) + 2 RM(3, 5) + 4ℤ³²
+  const top = () => { if (checks[32]) return checks[32]; const T = stepOf(16), aff = affine(5), o = S[16].map(odd), h = S[16].map(half), axes = [0xffffffff, 0xaaaaaaaa, 0xcccccccc, 0xf0f0f0f0, 0xff00ff00, 0xffff0000];
+    const ok = (oi, oj, hi, hj) => { const w = (oi | oj << 16) >>> 0, e = (hi | hj << 16) >>> 0; return aff.has(w) && axes.every(a => !parity(e & a)); };
+    let count = 0, inside = true, r2 = 0; S[16].forEach((v, i) => { const f = Jv(v), a = odd(f), b = half(f); count += 2; inside = inside && ok(a, 0, b, 0) && ok(0, a, 0, b); [T.Af[i], T.Bf[i]].forEach(p => { r2 = Math.max(r2, 2 * (p[0] ** 2 + p[1] ** 2)); }); });
+    T.frame.forEach(c2 => c2.forEach(i => c2.forEach(j => { count++; if (!ok(o[i], o[j], h[i], h[j])) inside = false; r2 = Math.max(r2, (T.A[i][0] + T.B[j][0]) ** 2 + (T.A[i][1] + T.B[j][1]) ** 2); })));
+    big[32] = Math.sqrt(r2); const sizes = new Set(T.frame.map(c2 => c2.length));
+    return checks[32] = {count, distinct: count, norm: 16, oneNorm: true, inside, frames: T.frame.length, frameSize: [...sizes].join()}; };
+  return {S, P, kind, stepOf, big, checks, top, frame}; })();
+
+let OP = 4, ORUN = 0, OSTILL = true;   // OP: place on the ladder, 0 to 6; whole numbers are the dimensions of DIMS
+const O8 = view3('o8', 760, 620, 1, 0, 0), OPIX = document.createElement('canvas');
+const ease = f => { f = Math.max(0, Math.min(1, f)); return f * f * (3 - 2 * f); };
+const mixc = (a, b, f) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * f)).join(',')})`; };
+const FLIP_END = 0.42;
+// a linear map from the three picture coordinates to the screen, for a view V drawn at scale k
+const oScreen = (V, k) => { const cy = Math.cos(V.yaw), sy = Math.sin(V.yaw), cp = Math.cos(V.pitch), sp = Math.sin(V.pitch), s = k * V.zoom;
+  return (a, fa, b, fb) => { const x = a[0] * fa + (b ? b[0] * fb : 0), y = a[1] * fa + (b ? b[1] * fb : 0), z = a[2] * fa + (b ? b[2] * fb : 0); return [V.W / 2 + s * (cy * x + sy * z), V.H / 2 - s * (cp * y - sp * (cy * z - sy * x))]; }; };
+const dotR = n => n <= 2 ? 8 : n <= 24 ? 6.5 : n <= 240 ? 3.6 : n <= 4320 ? 1.5 : 1;
+// many points at once: a small square each, stronger where they pile up
+function oCloud(V, parts){ const g = V.g, sc = g.getTransform().a, w = Math.round(V.W * sc), h = Math.round(V.H * sc); if (OPIX.width !== w || OPIX.height !== h){ OPIX.width = w; OPIX.height = h; }
+  const pg = OPIX.getContext('2d'), im = pg.createImageData(w, h), px = im.data;
+  parts.forEach(({col, each, a, d}) => { const q = Math.max(1, Math.round(d * sc)), q0 = q >> 1; const [r0, g0, b0] = [1, 3, 5].map(i => parseInt(col.slice(i, i + 2), 16));
+    each((x, y) => { const X = Math.round(x * sc) - q0, Y = Math.round(y * sc) - q0; if (X < 0 || Y < 0 || X + q > w || Y + q > h) return;
+      for (let v = Y; v < Y + q; v++) for (let u = X; u < X + q; u++){ const k = 4 * (v * w + u); px[k] = r0; px[k + 1] = g0; px[k + 2] = b0; px[k + 3] = Math.min(255, px[k + 3] + a); } }); });
+  pg.putImageData(im, 0, 0); g.drawImage(OPIX, 0, 0, V.W, V.H); }
+function oRest(V, i, R){ const n = DIMS[i], g = V.g;   // the shape of dimension n, standing still
+  if (!n){ V.dot([V.W / 2, V.H / 2], Math.max(2.5, R / 45), cssv('--ink')); return; }
+  if (n === 32){ DBL.top(); oStep(V, 5, 1, R); return; }
+  const to = oScreen(V, R / DBL.big[n]), r = dotR(DBL.S[n].length) * Math.max(0.28, Math.min(1, R / 270));
+  if (n === 1){ g.strokeStyle = cssv('--muted'); g.lineWidth = 1; V.path(DBL.P[1].map(p => to(p, 1))); g.stroke(); }
+  [2, 1, 0].forEach(k => DBL.P[n].forEach((p, j) => { if (DBL.kind[n][j] === k) V.dot(to(p, 1), r, KIND[k]); })); }
+function oStep(V, i, f, R){   // the step from DIMS[i] to DIMS[i + 1], f of the way
+  const n = DIMS[i], g = V.g;
+  if (!n){ const to = oScreen(V, R); g.strokeStyle = cssv('--muted'); V.path([to([1, 0, 0], ease(f)), to([1, 0, 0], -ease(f))]); g.stroke(); [1, -1].forEach(s => V.dot(to([1, 0, 0], s * ease(f)), 6, KIND[2])); return; }
+  if (n === 16) DBL.top();
+  const T = DBL.stepOf(n), N = T.A.length, R2 = Math.SQRT2, e = n === 1 ? 0 : ease(f / FLIP_END), th = (n === 1 ? ease(f) : ease((f - FLIP_END) / (1 - FLIP_END))) * Math.PI / 2, q = 2 * th / Math.PI;
+  const to = oScreen(V, R / (n === 1 ? 1 : f < FLIP_END ? DBL.big[n] ** (1 - e) * T.mid ** e : T.mid ** (1 - q) * DBL.big[2 * n] ** q));   // the size on screen: always just inside the frame
+  if (n === 1){ const r = 7; T.A.forEach((a, j) => { V.dot(to(a, Math.cos(th), T.B[j], Math.sin(th)), r, KIND[1]); V.dot(to(a, 1), r, KIND[0]); }); return; }
+  const grow = R2 ** e, phi = Math.PI * e, r = Math.max(dotR((2 * n + 2) * N), 1.2) * Math.max(0.28, Math.min(1, R / 270));
+  if (f < FLIP_END){   // the flip: v = a + b with Ja = √2a, Jb = −√2b; b turns half way round through the new directions, (a + b cos φ, b sin φ)
+    const r1 = dotR(N) * (1 - e) + r * e, c0 = Math.min(1, f / 0.12), kd = DBL.kind[n];
+    T.A.forEach((a, j) => V.dot(to(a, grow), r1, mixc(KIND[kd[j]], KIND[2], c0)));
+    g.globalAlpha = c0; T.A.forEach((a, j) => { const af = T.Af[j], b = T.B[j], bf = T.Bf[j], p = [0, 1, 2].map(q => (a[q] + af[q]) / 2 + Math.cos(phi) * (a[q] - af[q]) / 2 + Math.sin(phi) * (b[q] - bf[q]) / 2); V.dot(to(p, grow), r1, KIND[0]); }); g.globalAlpha = 1; return; }
+  // the quarter turn: Jx stays, a copy swings through th into the new half, and each (u, w) of a frame goes half as far, to 45°
+  const a2 = T.A.map(a => to(a, R2 * Math.cos(th / 2))), b2 = T.B.map(b => to(b, R2 * Math.sin(th / 2))), ox = V.W / 2, oy = V.H / 2;
+  const fan = put => T.frame.forEach(c => { for (const i1 of c) for (const j1 of c) put(a2[i1][0] + b2[j1][0] - ox, a2[i1][1] + b2[j1][1] - oy); });
+  const stay = put => T.Af.forEach(a => put(...to(a, R2))), swing = put => T.Af.forEach((a, j) => put(...to(a, R2 * Math.cos(th), T.Bf[j], R2 * Math.sin(th))));
+  if (n === 16) { const big1 = R > 150; oCloud(V, [{col: KIND[2], each: fan, a: big1 ? 105 : 40, d: big1 ? 1 : 0.5}, {col: KIND[1], each: swing, a: big1 ? 220 : 120, d: big1 ? 2 - q : 0.5}, {col: KIND[0], each: stay, a: big1 ? 220 : 120, d: big1 ? 2 - q : 0.5}]); }
+  else { const dots = (each, col) => { if (n === 8){ g.fillStyle = col; each((x, y) => g.fillRect(x - r, y - r, 2 * r, 2 * r)); } else each((x, y) => V.dot([x, y], r, col)); }; dots(fan, KIND[2]); dots(swing, KIND[1]); dots(stay, KIND[0]); } }
+
+const LEANF = 'Vendor/Whole/', src = (f, n) => `<a href="../../${LEANF}${f}.lean">${n}</a>`;
+const SHAPE = {0: ['a point', ''], 1: ['two unit steps, ±1', src('Dec14/CodeDescent/CodeDescent', 'units_tower')], 2: ['the square ±1, ±i', src('Dec14/CodeDescent/CodeDescent', 'units_tower')],
+  4: ['the 24-cell, D₄', src('Dec14/CodeDescent/CodeDescent', 'units_tower')], 8: ['the 240 roots of E₈', src('Dec14/CodeDescent/CodeDescent', 'units_tower')],
+  16: ['the Barnes–Wall lattice BW₁₆', src('Dec24/PlaneJoins/CascadeCounts', 'bw16_min_ncard')], 32: ['the Barnes–Wall lattice BW₃₂', `${src('Dec18/TurokCmHartnollMp/RootlessCount', 'rm_shell_ncard')}, for the tree's L32rm, which is J of this one (${src('Dec27/BW32Clifford/ConstructionD', 'J_bwD')})`]};
+const LATN = {1: 'Λ₀ = ℤ', 2: 'Λ₁ = ℤ²', 4: 'Λ₂', 8: 'Λ₃', 16: 'bw16', 32: 'bwD'};
+function oFacts(){ const i = Math.floor(OP + 1e-9), f = OP - i, n = DIMS[i], still = f < 1e-9, num = x => x.toLocaleString('en-US');
+  $('oDv').textContent = still ? `${n}` : `${n} → ${DIMS[i + 1]}`;
+  document.querySelectorAll('#ostrip button').forEach((b, k) => b.classList.toggle('on', still ? k === i : k === i || k === i + 1));
+  const k0 = n ? n === 32 ? 146880 : DBL.S[n].length : 0;
+  if (!still){ const m = DIMS[i + 1]; $('ofacts').innerHTML = `<div class="kv"><span>the step</span><b>${!n ? 'the start: a point opens into two unit steps, one each way' : n === 1 ? 'a quarter turn. In one direction there is no flip, since √2 is not a whole number' : f < FLIP_END ? `the flip. The shape grows by √2 (green), and a copy turns over in the mirror of J (blue)` : `the quarter turn. The flipped shape stays in the ${n} old directions (blue) and a copy swings into the ${n} new ones (orange). Each of the ${num(k0)} unflipped arrows opens into ${2 * n} (green)`}</b>
+    ${n > 1 ? `<span>count</span><b>${num(k0)} stay, ${num(k0)} swing, ${num(k0)} · ${2 * n} open out: ${num(k0)} · ${2 * n + 2} = ${num(k0 * (2 * n + 2))} in dimension ${m}</b>` : ''}</div>`; return; }
+  const c = n ? n === 32 ? DBL.top() : DBL.checks[n] : null, p = n / 2, kp = n > 2 ? n === 32 ? 4320 : DBL.S[p].length : 0;
+  $('ofacts').innerHTML = `<div class="kv"><span>dimension ${n}</span><b>${SHAPE[n][0]}</b>
+    ${!n ? '<span>shortest arrows</span><b>none: there is nowhere to go</b>' : `<span>shortest arrows</span><b>${num(c.count)}${n > 2 ? ` = ${num(kp)} + ${num(kp)} + ${num(kp)} · ${n}` : n === 2 ? ' = 2 + 2' : ''}</b>
+    <span>checked here</span><b>${num(c.distinct)} different vectors, each of squared length ${c.norm}: ${c.oneNorm ? 'yes' : 'NO'}; every one in the tree's ${LATN[n]}: ${c.inside ? 'yes' : 'NO'}${n === 32 ? `; ${c.frames} frames of ${c.frameSize} in dimension 16` : ''}</b>
+    <span>in Lean</span><b>the count: ${SHAPE[n][1]}</b>`}
+    ${n > 2 ? `<span>the rung</span><b>D = ${n} is also a spinning hole with horizons ½ and (D − 1)/2 = ${(n - 1) / 2}, traded by w ↦ D/2 − w. Doubling w carries that flip to the next rung (${src('Nov08/Doubling', 'rungRefl_double')})</b>` : n === 2 ? `<span>the rung</span><b>D = 2 is also a hole whose two horizons meet, at ½</b>` : ''}</div>`; }
+function drawOne(full){ const i = Math.floor(OP + 1e-9), f = OP - i; O8.clear(); if (f < 1e-9) oRest(O8, i, 280); else oStep(O8, i, f, 280); if (full !== false) oFacts(); }
+O8.draw = () => drawOne(false);
+const oSet = p => { OP = Math.max(0, Math.min(6, Math.abs(p - Math.round(p)) < 2e-3 ? Math.round(p) : p)); $('oD').value = OP; drawOne(); };
+const oStop = () => { if (ORUN) cancelAnimationFrame(ORUN); ORUN = 0; $('oplay').textContent = 'Play 0 → 32'; };
+const oGo = (to, label) => { oStop(); const from = OP, dir = Math.sign(to - from); if (!dir) return; if (Math.max(from, to) > 5) DBL.top(); if (label) $('oplay').textContent = 'Pause'; let last = performance.now(), rest = 0;
+  const tick = now => { let dt = Math.min(0.05, (now - last) / 1000); last = now; if (rest > 0){ rest -= dt; ORUN = requestAnimationFrame(tick); return; }
+    let p = OP + dir * dt / 3.2; const next = dir > 0 ? Math.floor(OP + 1e-9) + 1 : Math.ceil(OP - 1e-9) - 1; if (dir > 0 ? p >= next : p <= next){ p = next; rest = 0.9; }
+    if (dir > 0 ? p >= to : p <= to){ oStop(); oSet(to); return; } oSet(p); ORUN = requestAnimationFrame(tick); }; ORUN = requestAnimationFrame(tick); };
+$('oD').addEventListener('input', e => { oStop(); OSTILL = false; oSet(+e.target.value); });
+$('oplay').addEventListener('click', () => { if (ORUN){ oStop(); return; } if (OP >= 6 || OSTILL) oSet(0); OSTILL = false; oGo(6, true); });
+$('oprev').addEventListener('click', () => { OSTILL = false; oGo(Math.max(0, Math.ceil(OP - 1e-9) - 1)); });
+$('onext').addEventListener('click', () => { OSTILL = false; oGo(Math.min(6, Math.floor(OP + 1e-9) + 1)); });
+$('ostrip').innerHTML = DIMS.map((n, i) => `<button class="btn" type="button" data-i="${i}" aria-label="dimension ${n}"><canvas></canvas><b>${n}</b><span>${['a point', '2', '4', '24', '240', '4,320', '146,880'][i]}</span></button>`).join('');
+const oThumb = i => { const cv = document.querySelectorAll('#ostrip canvas')[i], s = 2, w = 92; cv.width = cv.height = w * s; const g = cv.getContext('2d'); g.setTransform(s, 0, 0, s, 0, 0);
+  const V = {g, W: w, H: w, yaw: 0, pitch: 0, zoom: 1, path: null, dot: null}; V.path = pts => { g.beginPath(); pts.forEach((q, j) => j ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); };
+  V.dot = (q, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(q[0], q[1], r, 0, 2 * Math.PI); g.fill(); }; oRest(V, i, 42); };
+[0, 1, 2, 3, 4, 5].forEach(oThumb);
+document.querySelectorAll('#ostrip button').forEach(b => b.addEventListener('click', () => { oStop(); OSTILL = false; oSet(+b.dataset.i); }));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawOne(); DIMS.forEach((_, i) => oThumb(i)); drawJit(); drawE8(); drawSph(); });   // the canvases take the page's colours
+setTimeout(() => { DBL.top(); oThumb(6); }, 400);   // rank 32 has 146,880 arrows; made once the page is up
 
 // ================================================================ 4. the spheres
 const EIS = [0, 1, 2, 3, 4, 5].map(k => [Math.cos(k * Math.PI / 3), Math.sin(k * Math.PI / 3), 0]);
@@ -404,4 +453,4 @@ const flev = $('flev'); flev.innerHTML = D.levels.map(l => `<option value="${l.q
 flev.addEventListener('change', () => drawFlow(+flev.value));
 
 // ================================================================ start
-drawJit(); drawE8(); drawSph(); drawCD(3); drawFlow(167);
+oSet(4); drawJit(); drawE8(); drawSph(); drawCD(3); drawFlow(167);

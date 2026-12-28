@@ -6,11 +6,11 @@ diagrams and sheet swaps", "and where is my torus").
 
 Each panel is one construction computed in the browser from its definition. Where a picture needs a choice (a projection, an embedding),
 the panel says which.
-  0. One picture (Tom: "it should be one picture geometrically going from 0 dimensions to 36 and its doing a swap at every step trandstion as
-     the math says", "the steps are a 1/4 a turn", "Build it"): one clock D from 0 to 36. In E₈ it is Σ^D, Σ a Weyl element carrying the plane
-     of exponent m to that of 7m (order 8: it swaps the golden sheets, Σ² is a quarter turn that keeps them, Σ⁴ = −I); the jitterbug is at its
-     icosahedron at even D and its great icosahedron at odd D; e^{iπD/4} and e^{iπD/6} are the quarter and sixth turns per weight; at even D
-     the level-one forms of weight D/2; at D = 8, 16, 24, 32 the even self-dual lattices.
+  0. The doubling (Tom 2026-11-19: "do you not see the other e8 pages its doubling", "doing the wick swap and doubling everytime", "HOW THE FUCK
+     IS D - 0 dimenison zero not a pixel"; 2026-12-27, chosen over the version that turned E₈ at every D): a point at 0, then 1, 2, 4, 8, 16, 32, each
+     shape only in its own dimension. L₂ₙ = {(u, w) : u, w ∈ Lₙ, u − w ∈ J Lₙ} with J² = 2: the flipped shape stays, a copy swings a quarter turn
+     into the new directions, the unflipped one opens out to 45°. 2, 4, 24, 240, 4320, 146880 shortest vectors, each tested on the page against the
+     tree's own lattices (RH.CodeDescent.lam, RH.PlaneJoins.bw16, RH.BW32Clifford.bwD). The film's words (explainer II.2, V.5) are used for the step.
   1. The jitterbug's full turn: x = cos t + sin t/√3, y = 2 sin t/√3 runs once round x² − xy + y² = 1 (the Eisenstein norm). The motion is
      rigid at every t, passes the 6 units (cuboctahedron, octahedron), and crosses between the two roots y± of y² − xy + (x² − 1) = 0 where
      they meet (t = 30°, 210°). The swap (x, y) ↦ (x, x − y) is t ↦ 60° − t.
@@ -58,40 +58,43 @@ table.cd{{border-collapse:collapse;font:12px var(--mono);margin:6px 0}}
 table.cd td,table.cd th{{border:1px solid var(--line);padding:2px 6px;text-align:center}}
 table.cd th{{color:var(--muted);font-weight:600}}
 .grid3q{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}
-.onegrid{{display:grid;grid-template-columns:2fr 1fr;gap:12px}}
+.onegrid{{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:start}}
+.ostrip{{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:10px 0}}
+.ostrip button{{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;min-width:0}}
+.ostrip canvas{{width:100%;max-width:92px;height:auto}}
+.ostrip span{{font-size:12px;opacity:.75}}
+@media (max-width:620px){{.ostrip{{grid-template-columns:repeat(4,1fr)}}}}
 @media (max-width:820px){{.onegrid{{grid-template-columns:1fr}}}}
 </style>
 <section id="intro-s">
   <h2>Only what is derived</h2>
-  <p class="lede">The first section puts the pieces on one clock, D from 0 to 36. The panels after it are the pieces, each computed here from
-  its definition. Where a picture needs a choice (a projection to the screen, or how a torus sits in space) the panel says which. Links are made
-  only where they are equalities. The jitterbug's two roots at the icosahedron are E₈'s golden pair. Its swap from icosahedron to great
-  icosahedron is E₈'s sheet swap on a vertex figure. Both are σ: √5 ↦ −√5. The earlier staged
-  animation, and the readings it carried, are listed in <span class="mono">{D_MOTION}/NOTES.md</span>.</p>
+  <p class="lede">The first section builds the shapes by doubling, from a point to dimension 32. The panels after it are the pieces, each computed
+  here from its definition. Where a picture needs a choice (a projection to the screen, or how a torus sits in space) the panel says which.
+  Links are made only where they are equalities. The jitterbug's two roots at the icosahedron are E₈'s golden pair. Its swap from icosahedron
+  to great icosahedron is E₈'s sheet swap on a vertex figure. Both are σ: √5 ↦ −√5. The earlier staged animation, and the readings it
+  carried, are listed in
+  <span class="mono">{D_MOTION}/NOTES.md</span>.</p>
 </section>
 <section id="one-s">
-  <h2>One picture: the clock D, the sheet swap in E₈, the jitterbug, the forms</h2>
-  <p class="lede">One number D runs from 0 to 36 and everything here moves with it. In E₈ it is Σᴰ. Σ is a Weyl element (it maps the 240
-  roots to roots) that carries the plane of each exponent m of W to the plane of 7m: the record's swap by sevens (seven_swaps_exps), made a
-  rotation of ℝ⁸. So Σ swaps the golden sheets. At every odd D the roots that formed the inner 600-cell lie on the outer shell, and the red
-  root's vertex figure is a great icosahedron. Σ² is a quarter turn (eigenvalues ±i) that keeps the sheets, Σ⁴ = −I and Σ⁸ = 1. No Weyl
-  element of order 4 swaps the sheets (every lift of the four sheet-swapping maps is checked below), so a quarter turn is two steps with
-  the swap at the step between. Between integers the roots move by e^(DX), X the logarithm of Σ, which is unique because Σ has no real
-  eigenvalue. The jitterbug is at its icosahedron at even D and at its great icosahedron at odd D, which is the same swap σ: √5 ↦ −√5.
-  Between, it runs its own curve through the cuboctahedron, the point where its two roots meet (at half-integer D) and the octahedron, at
-  constant angular speed; the speed is the picture's choice. Below the pictures: e^(iπD/4) is an eigenvalue of Σᴰ and the quarter turn per
-  weight at τ = i, which for a lattice of rank D is its theta multiplier. It is 1 exactly at D = 0, 8, 16, 24, 32, where even self-dual
-  lattices exist. e^(iπD/6) is the sixth turn per weight at ω, the jitterbug's Eisenstein point. At even D the card lists the level-one forms
-  of weight D/2 and where they must vanish. The three pictures turn together when dragged.</p>
-  <div class="controls"><div class="ctl"><label for="oD">D = <b id="oDv"></b></label><input id="oD" type="range" min="0" max="36" step="0.01" value="0"></div>
-    <button class="btn" id="oprev" type="button">◀ step</button><button class="btn" id="oplay" type="button">Play 0 → 36</button><button class="btn" id="onext" type="button">step ▶</button></div>
-  <div class="onegrid"><div class="chart"><h4>E₈: the 240 roots under Σᴰ, seen in the golden sheet (blue: the inner 600-cell at D = 0; orange: the outer one)</h4><canvas class="cv3" id="o8"></canvas></div>
-    <div><div class="chart"><h4>The jitterbug</h4><canvas class="cv3" id="oj"></canvas></div><div class="chart" style="margin-top:10px"><h4>E₈'s vertex figure: the red root's 12 neighbours</h4><canvas class="cv3" id="ov"></canvas></div></div></div>
-  <div class="chart" id="ostrip" style="margin:10px 0"></div>
-  <div class="card" id="ofacts"></div>
-  <p class="lede" style="font-size:13px">Choices in the pictures: the E₈ view is the Coxeter plane (horizontal) with the first axis of the plane of exponent 11 (vertical); the
-  vertex figure is drawn in the frame that Gram–Schmidt makes from the sheet's axes, scaled to radius 1; Σ is the first of the ten order-8 lifts of ×7 found
-  (they differ by powers of W).</p>
+  <h2>The doubling: from a point to dimension 32</h2>
+  <p class="lede">Start with a point. Each step adds one bit and doubles the dimension: 1, 2, 4, 8, 16, 32. Every shape is drawn only in its own
+  dimension, as the shortest arrows of its lattice. One move makes each shape from the one before, a flip and then a quarter turn.</p>
+  <p class="lede"><b>The flip.</b> J takes a pair of coordinates (a, b) to (a + b, a − b): copy across, and change one sign. Done twice it only
+  doubles, J² = 2, so it is a reflection grown by √2, and the shape goes back and forth between two positions.
+  <b>The quarter turn.</b> The <span style="color:#3b6fe0">flipped shape stays</span> in the old directions, and a
+  <span style="color:#f58231">copy of it swings</span> a quarter turn into the new ones. Halfway between, at 45°, the
+  <span style="color:#2f9e44">unflipped shape opens out</span>: each old arrow u meets the 2n arrows w that differ from it by the flipped lattice.
+  Nothing else is as short. So k arrows in dimension n become k + k + 2n·k in dimension 2n.</p>
+  <div class="controls"><div class="ctl"><label for="oD">dimension <b id="oDv"></b></label><input id="oD" type="range" min="0" max="6" step="0.002" value="4"></div>
+    <button class="btn" id="oprev" type="button">◀ step</button><button class="btn" id="oplay" type="button">Play 0 → 32</button><button class="btn" id="onext" type="button">step ▶</button></div>
+  <div class="ostrip" id="ostrip"></div>
+  <div class="onegrid"><div class="chart"><canvas class="cv3" id="o8"></canvas></div><div class="card" id="ofacts"></div></div>
+  <p class="lede" style="font-size:13px">The film tells the same step in <a href="film.html#2-2">A code is a stencil</a> and comes back down it, 240, 24, 4, 2, in
+  <a href="film.html#5-5">Codes inside E eight</a>. In symbols L₂ₙ = {{(u, w) : u, w ∈ Lₙ, u − w ∈ J Lₙ}}, the Barnes–Wall construction. Lean has the
+  counts, and at 32 the flip itself (J_J: J² = 2). That each step gives the next lattice is checked on this page, arrow by arrow, and is not a
+  theorem of the tree; nor is any link between J and the flip of the hole's horizons. 24 is not a doubling, so the Leech lattice is not on this
+  ladder. Choices in the picture: the plane it is seen in (24-fold from dimension 8 on; drag for a third direction), the size on screen, and the path between
+  two dimensions, which is a true rotation of the larger space but only its two ends are lattices.</p>
 </section>
 <section id="jit-s">
   <h2>1. The jitterbug's full turn, and its two roots</h2>
@@ -172,7 +175,7 @@ table.cd th{{color:var(--muted);font-weight:600}}
     footer = ('Generated by <span class="mono">scripts/unfoldview.py</span> with <span class="mono">scripts/unfoldview.js</span>. Brandt levels: '
               '<span class="mono">Definitions/Def_RH_Tower_FillM8.lean</span> through <span class="mono">scripts/cuspview.py</span>. Everything else is computed '
               'in the browser from its definition. Statuses: <span class="mono">dag/routes.jsonl</span> and <span class="mono">dag/intake_graph.jsonl</span>.')
-    out = RL.page('unfold.html', 'Derived: the jitterbug, the swaps, E₈', [('one-s', 'One picture'), ('jit-s', 'Jitterbug'), ('quad-s', 'Swaps'), ('e8-s', 'E₈ and torus'),
+    out = RL.page('unfold.html', 'Derived: the jitterbug, the swaps, E₈', [('one-s', 'The doubling'), ('jit-s', 'Jitterbug'), ('quad-s', 'Swaps'), ('e8-s', 'E₈ and torus'),
                                                                              ('sph-s', 'Spheres'), ('cd-s', 'C H O'), ('flow-s', 'Flow'), ('lean-s', 'Record')],
                   body, footer, blob, open(P('scripts', 'unfoldview.js'), encoding='utf-8').read())
     with open(P('dag', 'viewer', 'unfold.html'), 'w', encoding='utf-8') as f:
