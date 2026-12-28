@@ -5659,3 +5659,36 @@ which fails without the CM hypothesis (the unit `2 + √3` of `ℚ(√3)` has no
 **Not here:** algebraic Hecke characters of type A0 as Galois characters (the passage from the idèles to `Gal(K̄/K)` is class
 field theory, not in Mathlib); RH for Artin `L` alone, which the tree already has.
 
+
+## 163. The loop's bench on the proof path, and the same-count cycle test, 2026-12-28
+
+Tom: "okay see if it wires elsewhere in the proof", then "Both in Lean. Lean the loop's bench boost and the same-count cycle test,
+build, push". `Vendor/Whole/Dec27/Collatz/LoopBench.lean`, 16 theorems with `#print axioms` (`Axioms/LoopBench.lean`), standard
+axioms.
+
+**Where the loop work meets `LIVE_PROOF.md`, read whole.** Not Root I's open inputs (`RamanujanPetersson`, `WaveZerosOnLine`,
+`LimitsAreArea`, `ContinuumCore`, `RootII`: the Hecke waves of the modular table); not lattice modifications (the page never uses
+them; the loop's modification stays beside `freyMod` and the Kneser steps, §147, §149). It meets two things. In §3, Root II's
+lattice modes as Penrose's benches, `bench_chain` (`HeatBench.lean`): flips between the boost of the trace and the vacuum's boost,
+`boost l q = l²/(4q) − 1` (`TouchHeat.lean`). In §2, the tests an attack on the Yang–Mills gap has to pass: `U(1)`, "any proof must
+be nonabelian", and the glued hole that "keeps the traces only" (`hole_is_blind`).
+
+**The bench.** `holo_trace`, `holo_det`: `tr H = 3^m + 2^K`, `det H = 3^m 2^K`. **`loop_boost`**: `boost (tr H) (det H) =
+sinh²(Λ/2)`. **`loop_boost_vacuum`**: it is `boost (e^Λ + 1) e^Λ`, the vacuum's boost, the upper end of `bench_chain` at the time
+`Λ` (`H/3^m` has the eigenvalues `1` and `e^Λ`). **`loop_outside_band`**: for `K ≥ 1`, `(tr H)² > 4 det H`, boost positive.
+**`loop_trace_heckePair`**, `loop_boost_rho`: the trace is the real Hecke pair `q^ρ + q^{1−ρ}` at `q = 2^K 3^m`,
+`ρ = K log 2/log q`, with boost `sinh²((ρ − ½) log q)` as in `boost_heckePair_real`; **`loop_rho_ne_half`**: `ρ ≠ ½` (`slope_line`).
+Checked at stdout: `boost = sinh²(Λ/2)` at `(2, 1)`, `(5, 3)`, `(8, 5)`, `(19, 12)`.
+
+**The test.** `pat1010` (odd, even, odd, even) and `pat0110` (even, odd, odd, even): `m = 2`, `K = 4`, `S = 7` and `10`, `G = 7`.
+**`same_count_test`**: same counts, the same trace of every power of the holonomy, the same `det(1 − XH)`; `pat1010` carries a
+whole-number cycle (`1 → 2 → 1` twice), `pat0110` does not. **`no_count_criterion`**: no predicate of `(K, m)` decides which
+contracting patterns carry cycles. **`no_trace_criterion`**: no function of the traces of the powers and the one-loop factor does.
+
+**What it teaches.** On the proof path's terms a loop is a bench at the time `Λ` with the vacuum's boost there, the hyperbolic end
+of `bench_chain`, outside the band at every length, its Hecke parameter off the critical line by `Λ/(2 log q)`. And the record's
+test for the gap has its Collatz form as a theorem: whatever decides a cycle has to see the order of the steps, as whatever gives
+the gap has to see what does not commute.
+
+**Triviality.** `loop_boost` is `(a + d)²/(4ad) − 1 = (d − a)²/(4ad)`; `loop_outside_band` is `2^K ≠ 3^m`; the test is two
+four-step computations through `pattern_cycle_iff`. **Not here:** an invariant that sees the corner.

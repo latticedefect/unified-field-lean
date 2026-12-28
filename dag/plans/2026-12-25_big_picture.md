@@ -5574,3 +5574,18 @@ the line (`artin_twist_zeros_on_line`), and an Artin representation with a simpl
 sees. Elsewhere (Δ, generic `GL_n`) the harmonic sums that express the roots need square-root cancellation, the Weil
 conjectures.
 
+
+### 10.192 The 28th: a loop is a bench at the time of its heat, and a cycle test must see the order
+
+Tom: "okay see if it wires elsewhere in the proof", "Both in Lean". `Collatz/LoopBench.lean` (16 theorems with `#print axioms`,
+standard axioms, built under memguard).
+
+**What is proved.** The matrix of a pattern, read the way the proof path reads a lattice mode (as one of Penrose's benches), has
+the boost `sinh²(Λ/2)` (`RH.Collatz.loop_boost`): exactly the vacuum's boost at the time `Λ`, the largest the path's `bench_chain`
+allows (`loop_boost_vacuum`). It is never inside the band that Ramanujan's bound describes (`loop_outside_band`), and its Hecke
+parameter is never on the critical line (`loop_rho_ne_half`). And the patterns odd-even-odd-even and even-odd-odd-even have the
+same numbers of steps, the same traces, the same everything that does not see order; the first is a cycle and the second is not
+(`same_count_test`). So nothing that sees only the counts can decide a cycle (`no_count_criterion`, `no_trace_criterion`).
+
+**What it says.** This is the Collatz form of the test the record sets an attack on the mass gap: that it must see what does not
+commute.
