@@ -5924,7 +5924,7 @@ functional equation.
 `compactHorizonPairCovariance_tendsto_of_natCofinal`) that the thesis adds to this prime limit to get `cutoffResidual` and its
 Weil form; they do not involve the networks.
 
-## 169. The `ℓ`-adic characteristic polynomial of Frobenius is `X² − a_p X + p`, 2026-12-28
+## 170. The `ℓ`-adic characteristic polynomial of Frobenius is `X² − a_p X + p`, 2026-12-28
 
 Tom: "okay awsome how do ti expand, unlock or wire in to open parts". `Vendor/Whole/Dec28/FrobeniusCount/TateTrace.lean`, `RH.FrobeniusCount`, 2 theorems with `#print axioms`, standard axioms, built under `scripts/memguard.sh`. Note 7 §9; `docs/notes/check/EveryStateACurve.lean` prints 85 headline theorems.
 
