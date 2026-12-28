@@ -4533,3 +4533,17 @@ The `Sᵢⱼ` are the imaginary Hermitian pairs, and the `Dᵢⱼ` are the real 
 - **That each form is a line bundle with sections.** This needs a semicharacter for each `B`, and positivity to be a difference of ample classes. grh-compact has `thetaSpace` and `IsPosRiemann`, but χ was not constructed here.
 - **Non-CM shapes.** The route: a rational `(p,p)` class at non-CM `τ` is killed by `sl₂(ℚ)`, because the ℚ-Lie algebra of its stabilizer contains `J_τ` over ℝ, and a proper ℚ-subalgebra is a line (forcing CM) or a Borel (no elliptic element). Then the first fundamental theorem for SL₂ on `⋀(ℂ² ⊗ ℂⁿ)` gives the `Dᵢⱼ`. Neither step is on disk.
 - **The ring `H^*(Eⁿ)` in Betti or Hodge cohomology.**
+
+## 121. The test at 125: a sum of powers of 2 over the odd steps, 2026-12-27
+
+Tom: "Do 5³ ∣ S", "Alternating-sum test at 125, using 3⁻¹ mod 125; no other primes". `Vendor/Whole/Dec27/Collatz/CycleFiveCube.lean`, 7 theorems with `#print axioms`, standard axioms.
+
+**The test.** Mod 125, `3⁻¹ = 42` and `2 · 42 = 84`; `patGap_heights_inv` with `u = 42` gives **`onetwentyfive_dvd_patGap_iff`**: `125 ∣ S ⟺ Σ_{odd j} 84^{c(j)} 2^{j − c(j)} ≡ 0 mod 125`. The weight is the lower ones lifted: `84 ≡ −1 mod 5` (the alternating signs of §117) and `84 ≡ 9 mod 25` (`eightyfour_lifts`).
+
+**In powers of 2.** From the tower (§119), `3 ≡ 2⁷ mod 125`, so `84 = 2 · 3⁻¹ ≡ 2^{−6} ≡ 2^{94}` (`eightyfour_eq_two_pow`, `2^{100} ≡ 1`), and **`onetwentyfive_dvd_patGap_iff_two_pow`**: `125 ∣ S ⟺ Σ_{odd j} 2^{(j + 93 c(j)) mod 100} ≡ 0 mod 125`. Each odd step contributes one power of 2; its exponent `j + 93 c(j)` advances by 1 at a halving and by 94 at an odd step, read mod 100.
+
+**On a cycle.** If `K ≡ 7m mod 100`, so that 125 divides the gap (`onetwentyfive_dvd_gap_iff`), the sum vanishes mod 125 (**`cycle_onetwentyfive`**). The stall's own pattern, `K = 7`, `m = 1`, gap exactly 125, fails: one odd step leaves `S` a power of 2 (`stall_pattern_fails`).
+
+**What it teaches.** At every power of 5 the test is the same shape: the ratio `2/3` of the staircase is a power of 2, `2^{1 − aₑ}`, so the cycle condition is a sum of powers of 2, one per odd step, with exponent `j − aₑ c(j)`. At 5 that exponent's parity gives the alternating sign; at 125 it is `j + 93 c(j) mod 100`.
+
+**Triviality.** `patGap_heights_inv` reduced mod 125 and the tower's `3 ≡ 2⁷`. **Not here:** `5⁴` and higher; other primes.
