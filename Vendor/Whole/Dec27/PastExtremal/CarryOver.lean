@@ -39,9 +39,10 @@ bound; the supersingular networks at every prime level are among them (`every_le
 band at `p`, `RamanujanPetersson` is exactly that every wave's `λ_p` is a limit of network values.
 
 **Triviality check.** `band_of_mem_closure` is the closedness of the band; the content is the direction it points: what is
-proved on the network passes to every limit of it. `NetworkDense` is not proved here: it is Serre's equidistribution of the
-eigenvalues of `T_p` on the supersingular networks as the level grows (Serre 1997, [classical], not in the tree; no statement
-found after searching `kesten`, `equidistrib`, `plancherel`). There is no Jacquet–Langlands map from the definite network to the
+proved on the network passes to every limit of it. `NetworkDense` is not proved here: `Serre.lean` derives it from Serre's moments
+(`SerreMoments`, the equidistribution of the eigenvalues of `T_p` on the networks as the level grows). The tree has Serre's law
+with its mass and moments (`RH.HeckeAngleLaw.plancherel`, `plancherel_mass`, `plancherel_moment`) and cites his theorem without
+proving it. There is no Jacquet–Langlands map from the definite network to the
 level-1 waves: the forms of a definite quaternion algebra go to discrete series at `∞`, the waves are principal series there
 ([classical]; `JacquetLanglands` appears in the tree only as a name in `Vendor/Nov01/RicciBrandt/IharaRicciOperator.lean`).
 

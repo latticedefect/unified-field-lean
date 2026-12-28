@@ -1845,8 +1845,20 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   `U(N)`, whose root is the open Hecke-root condition of `RH.GLnPolarized.Compact.zeros_on_line_of_unitary`. To the waves the root
   passes through closure: the band is closed, so a wave whose `λ_p` is a limit of network values at `p` is a root there, and if every
   wave is, `RamanujanPetersson` holds (`wave_root_of_network_limit`, `rp_of_network_limits`); if the network's values fill the band
-  (`NetworkDense`, Serre's equidistribution, not in the tree) it is an equivalence (`rp_iff_network_limits`). Open: the one-box
-  inequality at weak coupling, `NetworkDense`, and the `U(N)` network.
+  (`NetworkDense`) it is an equivalence (`rp_iff_network_limits`). Open: the one-box inequality at weak coupling, `NetworkDense`,
+  and the `U(N)` network.
+- **The one box at the network's ratio, and the network filling the band from Serre's moments.** For every `SU(N)` and `β ≥ 0`,
+  one box of side `L₀` with defect `u`, `80u < netRatio(q)^{L₀}`, makes every side `L ≥ 2L₀` a strict root at `q`
+  (`RH.PastExtremal.root_of_box_defect`); from a condensate of fraction `1 − ε` with `160ε < netRatio(q)^{L₀}`, the same and the
+  volume-uniform gap (`root_of_condensed_box`, `uniformGap_of_condensed_at`; at the matched coupling of `SU(2)` with the
+  excitations bounded by the network, `matched_root_of_condensed_box`). As the coupling weakens the demand tends to `160ε < 1`,
+  the tree's own `uniformGap_of_condensed_box`. On the waves' side, `NetworkDense` follows from Serre's moments
+  (`networkDense_of_serre`): the step `√mᵢ countᵢⱼ/√mⱼ` is symmetric by Eichler's balance (`symStep_isHermitian`), its eigenvalues
+  other than the vacuum's are network values (`netEig_mem`), and if their normalized moments tend to those of Serre's law
+  (`RH.HeckeAngleLaw.plancherel`), Weierstrass and the law's positivity put a network value within any distance of every point of
+  the band (`dense_of_moments`). So with `SerreMoments p` at every prime, `RamanujanPetersson` holds exactly when every wave's
+  `λ_p` is a limit of network values (`rp_iff_of_serre`). Open: `SerreMoments`, the trace asymptotic of Eichler's formula at every
+  level, which the tree has at 167 and at `m = 2, 4` on the certified levels; and the condensed box at weak coupling.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

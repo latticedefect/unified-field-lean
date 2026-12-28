@@ -5089,7 +5089,7 @@ Tom: "it should", "if it just the brandt it onny su4", "Write them". `PastExtrem
 
 **What it teaches.** The quaternions reach `SU(2)` and no further on their own. The lattice owes one box; the waves owe the network's density.
 
-**Where it stops.** The box at weak coupling, the density (Serre's equidistribution, not in the tree), and the `U(N)` network.
+**Where it stops.** The box at weak coupling, the density (Serre's equidistribution, whose law the tree has, 10.157), and the `U(N)` network.
 
 ### 10.155 The 27th, LXXX: every Hodge class of `Eⁿ` is a product of divisors, at every shape
 
@@ -5110,3 +5110,15 @@ Tom: "okay so prove it". `Collatz/CycleFiveEvery.lean` (7 theorems with `#print 
 **What is proved.** At every power of 5, the test a loop has to pass is the same: one power of 2 for each odd step, its exponent counting one for every halving before it and a fixed amount for every odd step before it, and the total must be a multiple of that power of 5 (`five_pow_dvd_patGap_iff`). The fixed amount comes from writing 3 as a power of 2 modulo the power of 5, which can always be done (`three_is_two_pow`), so every loop, at every power of 5 dividing its gap, faces this test (`cycle_every_five_power`).
 
 **What is not proved.** The other primes of the gap.
+
+### 10.157 The 27th, LXXXI: the one box at the network's ratio, and the network filling the band from Serre's moments
+
+Tom: "write it both", "we should have it all please check well". `PastExtremal/OneBox.lean` (5 theorems) and `PastExtremal/Serre.lean` (6 theorems), standard axioms, built under memguard.
+
+**The box.** One box of side `L₀` whose defect `u` has `80u < netRatio(q)^{L₀}` makes every larger side a strict root at `q`, for every `SU(N)` (`root_of_box_defect`); a condensate `1 − ε` with `160ε < netRatio(q)^{L₀}` does the same and gives the gap (`root_of_condensed_box`, `uniformGap_of_condensed_at`). At strong coupling the ratio is small and the box must be very pure; at weak coupling it tends to 1 and the demand is the tree's own `ε < 1/160`.
+
+**The density.** The network's step, made symmetric by Eichler's balance, has its eigenvalues other than the vacuum among the network values (`netEig_mem`). If their moments tend to Serre's law's, which the tree has (`RH.HeckeAngleLaw.plancherel`), they come near every point of the band (`dense_of_moments`, `networkDense_of_serre`).
+
+**What it teaches.** Each open link is now one statement on one object: the box's purity at weak coupling, and Eichler's trace asymptotic at every level.
+
+**Where it stops.** `SerreMoments` (the tree has the trace formula at 167 and at `m = 2, 4` on the certified levels), and a box condensed at weak coupling.
