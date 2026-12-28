@@ -5544,4 +5544,16 @@ bounded at every level by `ψ(q^a r^b)` times the degree of `Φ_{q^a r^b}(X, X)`
 unless `a = b = 0` (`pairTrace`): the thesis's fixed-pair input, a `sorry` there, at `q ≠ r`.
 
 **What it says.** Walks that alternate steps at two primes close up as rarely as on the product of the two trees. Read on the
-spectrum, the eigenvalues at `q` and at `r` become independent, each with its own Plancherel law.
+spectrum, the eigenvalues at `q` and at `r` become independent, each with its own Plancherel law. (Proved in 10.190.)
+
+### 10.190 The 28th: the joint law at two primes
+
+Tom: "Prove the joint law". `SerreLaw/JointLaw.lean` (6 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** On the supersingular classes at level `p`, the Hecke steps at two different primes `q` and `r` are symmetrized
+by the same weights and commute, so they share an orthonormal basis of eigenvectors. Their eigenvalue pairs, divided by `2√q` and
+`2√r`, equidistribute in the product of Serre's two laws as `p` grows (`RH.SerreLaw.jointLaw`): for every continuous `f`, the
+average of `f` over the pairs tends to `∫∫ f(cos θ, cos φ) μ_q(θ) μ_r(φ)`.
+
+**What it says.** Seen from two primes at once, the network is locally the product of two trees. In the limit, the eigenvalue at
+`q` says nothing about the eigenvalue at `r`.

@@ -2151,8 +2151,12 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   (`cycMat_mul_eq`), whose trace is at most `ψ(q^a r^b) · deg Φ_{q^a r^b}(X, X)` at every level (`trace_nmat_le`). So for primes
   `q ≠ r`, `(1/h) Tr c_a(T_q) c_b(T_r) → [a = b = 0]` (`pairTrace`): walks alternating steps at two primes close up as on the
   product of the two trees. That is the content of the thesis's `ss_fixedPair_limit` at `q ≠ r` (its `V_{q^a}` is `c_a(T_q)`), a
-  `sorry` there. Read on the joint spectrum (not stated in Lean): the eigenvalues at `q` and at `r` become independent, each with
-  its Plancherel law.
+  `sorry` there. **The joint law** (`Dec28/SerreLaw/JointLaw.lean`, `jointLaw`): the two steps are symmetrized by one diagonal
+  (the FLT body's masses `1/w(x)` are the same at every prime) and commute, so they have an orthonormal basis of joint
+  eigenvectors (`exists_joint_basis`, from Mathlib's joint eigenspaces). On it the traces are the joint moments, the cyclic
+  polynomials span, and Stone–Weierstrass in two variables (`exists_ev_near`, `tendsto_of_jointLim`) gives, for every continuous
+  `f`, `(1/h) Σᵢ f(λᵢ/2√q, μᵢ/2√r) → ∫∫ f(cos θ, cos φ) μ_q(θ) μ_r(φ)`. The eigenvalues at `q` and at `r` become independent,
+  each with its own Plancherel law: Serre's 1997 joint equidistribution, for the supersingular networks.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

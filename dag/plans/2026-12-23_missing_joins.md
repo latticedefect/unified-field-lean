@@ -5578,4 +5578,46 @@ up as rarely as on the product of the two trees, where it closes only when both 
 over `ℤ`, the supersingular roots at prime powers, and the product of the two networks' matrices.
 
 **Not here.** The thesis's `vClassError` lives on its `InvolutedHeckeTower` (not built), normalized by `12/(p − 1)` for our `1/h`:
-compared, not wired. The same prime twice is Serre's law at one prime. The joint spectral measure, as a measure, is not stated.
+compared, not wired. The same prime twice is Serre's law at one prime. The joint spectral measure, as a measure, is not stated
+here; it is proved the same day (§161).
+
+## 161. The joint law at two primes on the supersingular networks, 2026-12-28
+
+Tom: "Prove the joint law". `Vendor/Whole/Dec28/SerreLaw/JointLaw.lean`, `RH.SerreLaw`, 32 theorems and 5 definitions, 6 with
+`#print axioms`, standard axioms, built under memguard.
+
+**What was there.** `Coprime.pairTrace`, `cycMat_mul_eq` (§160); `Serre.symStep`, `symStep_isHermitian`, `netEig_mem`, `planch`,
+`plancherel_continuous`, `plancherel_nonneg`; `SerreTrace.hPoly`, `hPoly_degree`, `symStep_eq_conj`, and `momentLim_of_hPoly` (the
+pattern of `poly_span`); `HeckeAngleLaw.average_heckePow`, `plancherel_mass`; `CarryOver.networkVals_band`;
+`RH.FltInputs.ramanujan_every_level`, whose masses `1/w(x)` do not depend on the prime. Mathlib:
+`LinearMap.IsSymmetric.directSum_isInternal_of_commute`, `DirectSum.IsInternal.subordinateOrthonormalBasis`,
+`iSupIndep.fintypeNeBotOfFiniteDimensional`, `LinearMap.trace_eq_sum_inner`,
+`ContinuousMap.exists_mem_subalgebra_near_continuous_of_separatesPoints`,
+`intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'`.
+
+**The proof.**
+- One diagonal `√(1/w)` symmetrizes both steps, and the steps commute: `cycMat_mul_eq` at `a = b = 1` gives
+  `T_q T_r = N_{qr}ᵀ = T_r T_q`.
+- **`exists_joint_basis`**: two commuting symmetric matrices have an orthonormal basis of joint eigenvectors (Mathlib's
+  decomposition into joint eigenspaces, restricted to the finitely many that are nonzero).
+- **`trace_eq_sum_of_eigen`**, **`cycMat_mulVec`**, **`cycMat_conj`**: on that basis `Tr c_a(T_q) c_b(T_r) = Σᵢ c_a(λᵢ) c_b(μᵢ)`,
+  so `pairTrace` is the joint moment of `c_a ⊗ c_b`.
+- **`planch_cPoly`**: `∫ c_a(2√q t) dμ_q = [a = 0]` (`c_{a+2} = p_{a+2} − p_a` and `average_heckePow`), so the limit `[a = b = 0]`
+  is `∫ c_a dμ_q · ∫ c_b dμ_r`. The `c_a` span (`poly_span`), so every pair of polynomials has the product moment (`JointLim`).
+- **`abs_eig_le`**: every eigenvalue of a Ramanujan network is at most `q + 1` in size (the vacuum, or in the band), so the
+  points lie in a fixed box.
+- **`exists_ev_near`**, **`tendsto_of_jointLim`**: Stone–Weierstrass on the box (the polynomials in two variables separate points)
+  and the product law's mass `1` (`abs_jointPlanch_le`) carry the moments to every continuous `f`.
+- **`jointLaw`**: on the networks at the levels for `qr`, `(1/h) Σᵢ f(λᵢ/2√q, μᵢ/2√r) → ∫∫ f(cos θ, cos φ) μ_q(θ) μ_r(φ)`.
+
+**What it teaches.** Seen from two primes at once, the supersingular classes at level `p` look like the product of the two trees:
+the Hecke eigenvalues at `q` and at `r` are asymptotically independent, each with its own Plancherel law. This is Serre's 1997
+joint equidistribution (several primes, level growing) for the supersingular networks, from the FLT body's Hecke matrices and the
+coprime Hecke relation over `ℤ`.
+
+**Triviality.** The pairs are fixed by the eigen equations on an orthonormal basis, so their multiset is the joint spectrum. The
+limit is for every continuous `f`; with `f = 1` it forces the networks to be nonempty. The analytic half (`tendsto_of_jointLim`)
+is general. The arithmetic input is `pairTrace`.
+
+**Not here.** More than two primes: the same argument with `directSum_isInternal_of_pairwise_commute`. The same prime twice is
+Serre's law at one prime.
