@@ -2321,6 +2321,15 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   `IsPure` (`isPure_of_inCohomology`; `isPure_of_eqCohomology` over `ℚ` when they are the whole of it). The input left is the
   occurrence (`InCohomology`: for `GL_n`, `π` in the cohomology of a unitary Shimura variety, Harris–Taylor, Shin, Caraiani);
   the Weil conjectures in every dimension are AxiomMath's theorem, whose port (`Ports/AxiomWeil`) is compiling.
+  **Where the roots are phases, purity needs no Weil conjectures.** A multiset of `n`-th roots of unity is pure of weight 0 over
+  `ℚ(ζ_n)`, every conjugate again a root of unity (`RH.PhaseJoin.pureAt_of_pow_eq_one`): so the Euler factor of a finite-order
+  Hecke character at every unramified place is `1 − z N(v)^{−s}` with `z` pure (`hecke_factor_pure`), and every Artin
+  representation is pure of weight 0 (OpenAI's `Rho.Artin.isPure_adjoin`), which with the pole theorem puts the zeros of an Artin
+  twist of any pure realization on its line (`artin_twist_zeros_on_line`) and makes an Artin representation irreducible when
+  its completed `V^∨ ⊗ V` has a simple pole (`artin_irred_of_order`). In a CM field complex conjugation commutes with every
+  embedding, so `y · ȳ = q^w` fixes the size of every conjugate, `q^{w/2}` (`norm_cm`, `pureAt_cm`): purity of weight `w`
+  from one absolute value. For `ℚ(i)`: `a² + b² = p` makes `{(a + bi)^j, (a − bi)^j}`, the Frobenius roots of the weight
+  `j + 1` CM form (the harmonic `(a + bi)^j` of its theta series), pure of weight `j` (`gaussian_pureAt`).
 
 - **The Weil conjectures for curves in AxiomMath's form, and Ramanujan from them with no hypothesis.** The tree's
   `WeilConjecturesStatement` (AxiomMath's LeanEval `weil_conjectures`) was a hypothesis of five Ramanujan theorems, each using it

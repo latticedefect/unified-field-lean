@@ -15446,3 +15446,5 @@ import Vendor.Whole.Dec28.SerreLaw.Coprime
 import Vendor.Whole.Dec28.SerreLaw.JointLaw
 import Vendor.Whole.Dec28.WeilRoots.Axioms.WeilRoots
 import Vendor.Whole.Dec28.WeilRoots.WeilRoots
+import Vendor.Whole.Dec28.PhaseJoin.Axioms.PhaseJoin
+import Vendor.Whole.Dec28.PhaseJoin.PhaseJoin

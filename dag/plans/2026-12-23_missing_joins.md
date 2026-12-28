@@ -5621,3 +5621,41 @@ is general. The arithmetic input is `pairTrace`.
 
 **Not here.** More than two primes: the same argument with `directSum_isInternal_of_pairwise_commute`. The same prime twice is
 Serre's law at one prime.
+
+## 162. Phases are pure: weight-0 purity from roots of unity for Hecke characters and Artin representations, and the CM case, 2026-12-28
+
+Tom: "I think you're being a little dismissive of the pi stuff", "Write the phase join", "Weight-0 purity from roots of unity for
+Artin reps and Hecke characters; CM case after". `Vendor/Whole/Dec28/PhaseJoin/PhaseJoin.lean`, 14 theorems with `#print axioms`
+(`Axioms/PhaseJoin.lean`), standard axioms.
+
+**What was there.** The tree's phases: `RH.GeneralSeat.hecke_unit` (a finite-order Hecke character has norm one at every idèle),
+`hecke_factor` (its Euler factor is `1 − e^{iθ_v} N(v)^{−s}`), `hecke_place_phase`, `RH.Glue.satake`, `glued_phase`,
+`BerryPhase.satake_is_berry`; RH for every Artin and finite-order Hecke `L`-function with no hypothesis (`RH.GeneralSeat.artin`,
+`hecke`, through OpenAI's ERH and grh-compact). OpenAI's `Rho.Artin.isPure_adjoin` (weight-0 purity of an Artin representation,
+`TracePlusMixed.lean`), used nowhere in the tree. The pole theorem's consequences (§66, `Join.lean`); Alpöge's root conditions
+(§85); `WeilRoots` (§159). Mathlib's `NumberField.IsCMField` and `complexEmbedding_complexConj`.
+
+**The proofs.** An `n`-th root of unity `x`: `(σ x)^n = σ(x^n) = 1` for every ring endomorphism `σ` of `ℂ`, so `‖σ x‖ = 1`; `x`
+is a root of the monic `X^n − 1`; its powers lie in `ℚ(ζ_n)` (**`pureAt_of_pow_eq_one`**). For a Hecke character of order `n` the
+Euler root `χ(ϖ_v)` is such an `x` (**`hecke_factor_pure`**). An Artin representation is pure of weight 0 (OpenAI); with
+`IsPure.tprod_sup` an Artin twist `V ⊗ V'` of a pure realization of weight `w'` is pure of weight `w'` (`artin_tprod_isPure`), so
+`zeros_on_line_of_pure` puts its zeros on `Re s = (w' + 1)/2` (**`artin_twist_zeros_on_line`**), and `irred_of_order` at weight 0
+makes an Artin `V` with a simple pole of `V^∨ ⊗ V` irreducible (`artin_irred_of_order`). *CM:* if `x x̄ = q^w` and `τ` commutes with
+conjugation at `x`, `τ x · conj(τ x) = τ(x x̄) = q^w` (**`norm_of_conj_comm`**); in a CM field every embedding `ψ = τ ∘ φ` satisfies
+`ψ(ȳ) = conj(ψ y)`, so `y ȳ = q^w` gives `‖τ(φ y)‖ = q^{w/2}` for every `τ` (**`norm_cm`**), and a multiset of such integral `y` is
+`PureAt` of weight `w` over `φ(K)` (`pureAt_cm`). For `ℚ(i)` directly: `τ(i) = ±i` (`map_I_eq`), so for `a² + b² = p` both
+`(a ± bi)^j` have every conjugate of size `p^{j/2}` (**`gaussian_pureAt`**).
+
+**What it teaches.** Purity is automatic where the Frobenius roots are phases, or phases times one real size that every
+embedding sees: roots of unity (Artin representations, finite-order Hecke characters, weight 0), and CM numbers, where one
+absolute value is every absolute value because complex conjugation commutes with every embedding of a CM field. The harmonic
+`(a + bi)^j` of the theta series of `a² + b²` is the CM form's Frobenius root at `p`, and its size is read off the phase. For a
+non-CM form (`Δ`, the Hurwitz forms of §10, generic `GL_n`) the roots are not phases a priori: there the harmonic sums
+(`LisiTriality.harm_shell`, `EichlerHurwitz.eichler_link`) need square-root cancellation, which is the Weil conjectures (§159).
+
+**Triviality.** `pureAt_of_pow_eq_one` is three lines of field theory and is what OpenAI's `Rho.pureAt` does for finite-order
+matrices; the new content is its use on the tree's Hecke characters and the twist and irreducibility joins, and the CM step,
+which fails without the CM hypothesis (the unit `2 + √3` of `ℚ(√3)` has norm 1 and conjugates of sizes `2 ± √3`).
+**Not here:** algebraic Hecke characters of type A0 as Galois characters (the passage from the idèles to `Gal(K̄/K)` is class
+field theory, not in Mathlib); RH for Artin `L` alone, which the tree already has.
+

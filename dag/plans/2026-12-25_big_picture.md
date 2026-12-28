@@ -5557,3 +5557,20 @@ average of `f` over the pairs tends to `∫∫ f(cos θ, cos φ) μ_q(θ) μ_r(�
 
 **What it says.** Seen from two primes at once, the network is locally the product of two trees. In the limit, the eigenvalue at
 `q` says nothing about the eigenvalue at `r`.
+
+### 10.191 The 28th: phases are pure
+
+Tom: "I think you're being a little dismissive of the pi stuff", "Write the phase join". `PhaseJoin/PhaseJoin.lean` (14 theorems
+with `#print axioms`, standard axioms, checked in the LSP).
+
+**What is proved.** Roots of unity are pure of weight 0: every conjugate of one is again one, of size 1
+(`RH.PhaseJoin.pureAt_of_pow_eq_one`). So the tree's finite-order Hecke characters have pure Euler factors at every unramified
+place (`hecke_factor_pure`), every Artin representation is pure, an Artin twist of a pure Galois representation has its zeros on
+the line (`artin_twist_zeros_on_line`), and an Artin representation with a simple pole of `V^∨ ⊗ V` is irreducible
+(`artin_irred_of_order`). In a CM field one absolute value is every absolute value: `y ȳ = q^w` gives every conjugate the size
+`q^{w/2}` (`norm_cm`), so for `a² + b² = p` the roots `(a ± bi)^j` of the weight `j + 1` CM form are pure (`gaussian_pureAt`).
+
+**What it says.** Ramanujan is free exactly where the Frobenius roots are phases, or phases times one size every embedding
+sees. Elsewhere (Δ, generic `GL_n`) the harmonic sums that express the roots need square-root cancellation, the Weil
+conjectures.
+
