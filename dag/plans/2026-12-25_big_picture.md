@@ -5044,3 +5044,13 @@ Tom: "Do 5³ ∣ S", "Alternating-sum test at 125, using 3⁻¹ mod 125; no othe
 **What is proved.** When 125 divides a loop's gap, the loop has to pass the 125 version of the test: over its odd steps, add `84` to the power of the odd steps before, times two to the halvings before, and the total must be a multiple of 125 (`onetwentyfive_dvd_patGap_iff`, `cycle_onetwentyfive`). The 84 is `2 · 3⁻¹` mod 125; it is the `−1` of the test at 5 and the `9` of the test at 25, lifted (`eightyfour_lifts`). Because `3 ≡ 2⁷` mod 125, every term is a power of 2: the test is that `Σ 2^{j + 93 c(j)}` over the odd steps is a multiple of 125 (`onetwentyfive_dvd_patGap_iff_two_pow`).
 
 **What is not proved.** Anything at 625 and beyond, or at the other primes.
+
+### 10.151 The 27th, LXXVI: the planes of a hole hold together while it is hot
+
+Tom: "Write the join. One small Lean file: equal spins hold while ½tr(U²) > 0". `HoleDirections/Plaquette.lean` (8 theorems, standard axioms, built under memguard).
+
+**The join.** 10.147 found that equal spins stay together as long as the spin is less than the radius. Read each plane as its plaquette `U`: then the deciding sign is the trace of `U²`, the plaquette gone round twice (`half_trace_twice`, `equal_spins_hold`).
+
+**The heat.** For any spins these traces add up to `2κr − (n − 1)` (`traces_are_heat`). So with `n` equal planes they hold together exactly while `κ r > (n − 1)/2` (`hold_while_hot`). A hot hole keeps its symmetry, a cold one gives it up.
+
+**Where it stops.** The planes are read as plaquettes. That the lattice's own plaquettes do this is not claimed.

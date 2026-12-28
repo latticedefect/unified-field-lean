@@ -13801,6 +13801,7 @@ import Vendor.Whole.Dec27.HoleDirections.Area
 import Vendor.Whole.Dec27.HoleDirections.Axioms
 import Vendor.Whole.Dec27.HoleDirections.Count
 import Vendor.Whole.Dec27.HoleDirections.Planes
+import Vendor.Whole.Dec27.HoleDirections.Plaquette
 import Vendor.Whole.Dec27.HoleDirections.Second
 import Vendor.Whole.Dec27.HoleDirections.TurnedPlanes
 import Vendor.Whole.Dec27.ColourTime.ColourTime

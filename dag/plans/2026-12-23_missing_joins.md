@@ -4547,3 +4547,16 @@ Tom: "Do 5³ ∣ S", "Alternating-sum test at 125, using 3⁻¹ mod 125; no othe
 **What it teaches.** At every power of 5 the test is the same shape: the ratio `2/3` of the staircase is a power of 2, `2^{1 − aₑ}`, so the cycle condition is a sum of powers of 2, one per odd step, with exponent `j − aₑ c(j)`. At 5 that exponent's parity gives the alternating sign; at 125 it is `j + 93 c(j) mod 100`.
 
 **Triviality.** `patGap_heights_inv` reduced mod 125 and the tower's `3 ≡ 2⁷`. **Not here:** `5⁴` and higher; other primes.
+
+## 122. Equal spins hold while the plaquette, gone round twice, has positive trace, 2026-12-27
+
+Tom: "Write the join. One small Lean file: equal spins hold while ½tr(U²) > 0". `Vendor/Whole/Dec27/HoleDirections/Plaquette.lean`, `RH.HoleDirections`, 8 theorems with `#print axioms`, standard axioms. It joins the count of §118 to the plaquettes of `WeakCoupling/GluedHole.lean`: a plane with the spin `b` at the horizon `r` is `U = (r + i b)/√(r² + b²)`.
+
+- **`half_trace_twice`**: `½tr(U²) = (r² − b²)/(r² + b²)`, the sign that decides in §118.
+- **`apart_is_plaquette`**: planes with the same `U`, pulled apart at fixed mass and fixed sum, have the value `½tr(U²)/(μ(r² + b²)) ∑ xᵢ²`, whatever the other planes are.
+- **`equal_spins_hold`**: for `n ≥ 2` equal spins, every way to pull them apart is stable exactly when `½tr(U²) > 0`. `count_is_plaquette`: the size is the only unstable direction exactly when `½tr(U²) ≥ 0`.
+- **`traces_are_heat`**, any spins: `∑ ½tr(Uᵢ²) = 2κr − (n − 1)`. **`hold_while_hot`**: so equal spins hold exactly while `κ r > (n − 1)/2`.
+
+**What it teaches.** The `(n − 1)/2` of §118 is a threshold in heat: above it the planes stay together, below it they come apart. The plaquette shows it only when one goes round it twice. Once round, its trace is still positive there.
+
+**Triviality.** `½tr(U²) = 2(½tr U)² − 1`. The content is `apart_value` and `temperature_is_plaquettes`, read in one variable. **Not here:** that a plaquette of the lattice is such a plane; no dynamics joins the two.
