@@ -15348,3 +15348,5 @@ import Vendor.Whole.Dec27.Collatz.CycleFiveTower
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleFiveTower
 import Vendor.Whole.Dec27.Collatz.CycleFiveCube
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleFiveCube
+import Vendor.Whole.Dec27.Collatz.CycleFiveEvery
+import Vendor.Whole.Dec27.Collatz.Axioms.CycleFiveEvery

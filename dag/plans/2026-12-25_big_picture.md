@@ -5102,3 +5102,11 @@ Tom: "Write the non-CM case", "sl₂ reduction, then SL₂ first fundamental the
 **So at every shape `τ ∉ ℝ` every Hodge class of `Eⁿ` is a rational combination of products of divisor classes** (`hodge_classes_generated_by_divisors_all`). The divisor classes are grh-compact's line-bundle classes (`hodge_classes_generated_by_line_bundles_all`). At a corner the extra `Sᵢⱼ` join, off the corners the `Dᵢⱼ` suffice, and on `E × E` that is the rank jump 3 → 4.
 
 **What is not proved.** That the model is the cohomology of the complex manifold `Eⁿ_τ` with its Hodge decomposition (cited); semicharacters for the forms; general abelian varieties.
+
+### 10.156 The 27th, LXXVI: the test at every power of 5
+
+Tom: "okay so prove it". `Collatz/CycleFiveEvery.lean` (7 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** At every power of 5, the test a loop has to pass is the same: one power of 2 for each odd step, its exponent counting one for every halving before it and a fixed amount for every odd step before it, and the total must be a multiple of that power of 5 (`five_pow_dvd_patGap_iff`). The fixed amount comes from writing 3 as a power of 2 modulo the power of 5, which can always be done (`three_is_two_pow`), so every loop, at every power of 5 dividing its gap, faces this test (`cycle_every_five_power`).
+
+**What is not proved.** The other primes of the gap.

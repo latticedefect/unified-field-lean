@@ -4650,3 +4650,15 @@ So off the corners every Hodge class is killed by all of `sl₂`.
 - That `Λ` with `Hpq` is the cohomology of the complex manifold `Eⁿ_τ` with its Hodge decomposition. This is cited, as before.
 - A semicharacter for each form (§120).
 - General abelian varieties. OpenAI's 032 covers the CM ones, with no Lean on disk.
+
+## 127. The test at every power of 5: one power of 2 per odd step, 2026-12-27
+
+Tom: "okay so prove it". `Vendor/Whole/Dec27/Collatz/CycleFiveEvery.lean`, 7 theorems with `#print axioms`, standard axioms.
+
+**The claim of §121, proved for every `e`.** With `φ = 4 · 5^{e−1}`: `2^φ = 1` in `ZMod (5^e)` (`two_pow_phi_zmod`, from §119's `five_pow_dvd_two_pow_sub_one_iff`). If `3 ≡ 2^a mod 5^e` (which some `a` does, `three_is_two_pow`), then `3⁻¹ = 2^{a(φ − 1)}` (`three_mul_inv_zmod`), and `patGap_heights_inv` at that inverse gives **`five_pow_dvd_patGap_iff`**: `5^e ∣ S ⟺ Σ_{odd j} 2^{(j + a(φ − 1) c(j)) mod φ} ≡ 0 mod 5^e`. At `e = 1` (`a = 3`) the exponent is `j + c(j) mod 4`, the classes of `five_count`; at `e = 3` (`a = 7`) it is `j + 93 c(j) mod 100`.
+
+**Every cycle.** **`cycle_every_five_power`**: for every `e ≥ 1` there is an `a` with `3 ≡ 2^a mod 5^e` such that every cycle whose gap `5^e` divides has `K ≡ am mod φ` and the sum of powers of 2 vanishing mod `5^e`.
+
+**What it teaches.** The whole 5-part of the cycle condition is one statement: one power of 2 per odd step, its exponent moved on by 1 at each halving and by `1 + a(φ − 1) ≡ 1 − a` at each odd step, and the powers cancel mod the power of 5 in the gap. That is the staircase ratio `2/3 = 2^{1−a}` at every level of the tower.
+
+**Triviality.** `patGap_heights_inv` at `u = 2^{a(φ−1)}`. **Not here:** the other primes of the gap.
