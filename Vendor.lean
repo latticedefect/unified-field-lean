@@ -15392,6 +15392,10 @@ import Vendor.Whole.Dec27.Collatz.WordsCode
 import Vendor.Whole.Dec27.Collatz.Axioms.WordsCode
 import Vendor.Whole.Dec27.Collatz.WordsFrey
 import Vendor.Whole.Dec27.Collatz.Axioms.WordsFrey
+import Vendor.Whole.Dec27.Collatz.Holonomy
+import Vendor.Whole.Dec27.Collatz.Axioms.Holonomy
+import Vendor.Whole.Dec27.Collatz.HolonomyGram
+import Vendor.Whole.Dec27.Collatz.Axioms.HolonomyGram
 import Vendor.Whole.Dec28.FreeTurns.Axioms
 import Vendor.Whole.Dec28.FreeTurns.LightAndGluons
 import Vendor.Whole.Dec28.FreeTurns.Sheet

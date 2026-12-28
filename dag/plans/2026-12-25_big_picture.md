@@ -5292,3 +5292,19 @@ Tom: "if energy is light it just zooms so there has to be something symetry of l
 **What the others cost.** For every angle between there is a field of energy zero on which the turned sheet costs `2 sin² θ` for each of its links (`su2_angle_cost`).
 
 **What it says.** Light has a symmetry with a continuous angle; the gluons have one with two values. In the physics of light the massless photon goes with the continuous one. Nothing of that kind protects a massless gluon. That is why a gap is allowed. It is not why there is one: with enough quarks nothing protects the gluons either, and no gap is expected.
+
+### 10.171 The 28th: the holonomy of a word, and why no trace sees a cycle
+
+Tom: "okay lets commit, and chase where to wire". `Collatz/Holonomy.lean` (9 theorems with `#print axioms`, standard axioms,
+built under memguard).
+
+**What is proved.** Write each Collatz step as a 2 × 2 matrix; the steps of a pattern multiply, in order, to one matrix with
+`3^m` and `2^k` on the diagonal and the sum `S` of the `+1`s in the corner (`RH.Collatz.holo_eq`). Every trace of every power of
+it, and the factor the tree's loop zetas take from it, depend only on the diagonal: two patterns with the same numbers of odd and
+even steps are indistinguishable to all of them, in whatever order the steps come (`holo_trace_eq_of_count`). A pattern carries a
+cycle exactly when its matrix becomes a multiple of the identity once reduced mod its gap `2^k − 3^m` (`cycle_iff_holo_scalar`).
+
+**What it says.** Everything the tree measures about a loop by traces sits on the diagonal, and a cycle sits in the corner.
+What can see the corner is the whole-number lattice the matrix acts on. The matrix also preserves, up to the factor `3^m 2^k`,
+the quadratic form whose two roots are its fixed points, `G xy − S y²`, of Gram determinant `−G²`; a cycle is exactly a loop whose
+form becomes `G` times the plane form `2xy` after a shift by the cycle's start (`holo_similitude`, `cycle_iff_gram`).

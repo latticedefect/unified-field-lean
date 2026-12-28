@@ -5060,3 +5060,51 @@ Tom: "isn't that the state before to the state after penrose aeon and unvierse, 
 **On paper, known, not in Lean.** At weak coupling the photon is the massless wave that goes with light's continuous symmetry; a symmetry with two values asks for none. Both theories start with no length of their own, and the gluons' coupling makes one.
 
 **Triviality.** One half is `wilsonEnergy_centerTwist`, the other a test on flat fields. The cost is for a chosen field, not for the state. **Not here:** the gap. That no symmetry keeps gluons massless does not make them massive; with many quark flavours none is expected.
+
+## 142. The holonomy of a Collatz word: every trace sees the counts, the order is the corner, 2026-12-28
+
+Tom: "okay lets commit, and chase where to wire". `Vendor/Whole/Dec27/Collatz/Holonomy.lean`, 9 theorems with `#print
+axioms` (`Axioms/Holonomy.lean`), standard axioms.
+
+**Where the order could wire (searched by object).** The tree's machinery for loops reads them through traces of ordered
+products: Mayer's traces over words (`RH.GravityLaw.ClassicalLimit.hasSum_Tr_pow`), Matsuura and Ohta's zeta with matrix weights
+on the edges and its Wilson loops (`RH.IharaKM.cycle_expansion`, `loopSum`, `charpolyRev`, 67 files in `Theorems/`), Hecke's
+commuting covers (`RH.GravityLaw.HoleLattice.coverAll_comm`, `coverOp_coverAll`; the Collatz composite as one cover,
+`RH.Collatz.composite_cover`). Also the subspace theorem on S-unit sums (`RH.AbcSubspace`, a hypothesis) and the cusp terms of the
+trace formula (`ClassicalLimit/CuspTerm.lean`). By name there was nothing on Lyndon words or necklaces outside OpenAI's YM and
+BSD files.
+
+**The holonomy.** The steps are the Möbius matrices `(3 1; 0 2)` and `(1 0; 0 2)`; their ordered product along a word is the
+composite, `(3^m S; 0 2^k)` (**`holo_eq`**). The order of the letters enters only through the corner.
+
+**What every trace sees.** `tr H^j = 3^{mj} + 2^{kj}` (**`trace_holo_pow`**) and `det(1 − X H) = (1 − 3^m X)(1 − 2^k X)`
+(**`charpolyRev_holo`**, the one-loop factor of `RH.IharaKM`'s zeta): two words with the same counts have the same traces of
+every power and the same factor, however their letters are ordered (**`holo_trace_eq_of_count`**). Over `ℚ` the two are
+conjugate (`pattern_conj_rat`). So the Wilson loops, Mayer's traces, the Hecke eigenvalues of the covers, and everything abelian
+of `Words`, `WordsCode`, `WordsFrey` are functions of the diagonal.
+
+**What the order decides.** The holonomy is scalar mod `N` exactly when `N` divides the gap and the corner
+(**`holo_scalar_mod_iff`**); the Frobenius word is trivial at `N` exactly when the diagonal entries agree mod `N`, a repeated
+eigenvalue (`frobWord_eq_one_iff_holo`); a pattern carries a whole-number cycle exactly when its holonomy is scalar mod its gap
+(**`cycle_iff_holo_scalar`**), exactly when it is conjugate to its diagonal over `ℤ` (`cycle_iff_holo_lens`). At a prime of the
+gap the holonomy has one eigenvalue twice and is a scalar or a Jordan block; that is the cycle test there.
+
+**What it teaches.** The holonomy is an element of the Borel group: two characters on the diagonal and an extension class
+between them in the corner, `S mod (2^k − 3^m)`. The tree's traces, zetas, Frobenius elements, weights and discriminants all
+factor through the diagonal, which is why they control the counts (almost every number drops, abc's many primes) and say nothing
+about a cycle. The corner is seen only by integral conjugacy: by the lattice `ℤ²` the holonomy acts on. The next join is the
+lattice modification of `ℤ²` by the holonomy's two eigenlattices, of index `G/gcd(G, S)`, a `LegModification` in the tree's
+shtuka language whose legs are the primes of the gap where the cycle test fails; a cycle is the trivial modification.
+
+**The Gram** (Tom: "did you check out the gram as well"; `HolonomyGram.lean`, 4 theorems). The holonomy fixes `∞` and the loop
+point `S/G`; the binary form with those roots, `G xy − S y²`, has the Gram `(0 G; G −2S)` (`loopGram`), of determinant `−G²`, the
+gap part of the Frey discriminant (`loopGram_det`). The holonomy is a similitude of it with multiplier `3^m 2^k`
+(**`holo_similitude`**), and a pattern carries a cycle exactly when a unipotent shift makes the Gram `G` times the hyperbolic
+plane (**`cycle_iff_gram`**), the shift being the cycle's own start `S/G`. The Gram's determinant and multiplier are the counts;
+the corner `−2S` is the order. The tree's other Grams were read (`RH.GrossLattice.grossGram`, `RH.BrandtTower.gramForm`,
+`RH.EichlerHurwitz.gram`, `RH.ConnectWeil.gram`, `Thermo47.redForms_neg3/neg4`): they are definite or of fixed discriminant, and
+none is a form of square discriminant `G²`, where the class is this split test.
+
+**Triviality.** `holo_eq` is the composite of Möbius matrices; the trace statements are the diagonal of powers of a triangular
+matrix; the cycle statements are `pattern_cycle_iff` and `pattern_cycle_iff_lens` through `holo_eq`. What is new is the
+negative half made exact: no trace of the holonomy separates two orders of the same letters.
