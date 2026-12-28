@@ -5933,3 +5933,12 @@ exactly when the holonomy is one (`balanced_round`). For SU(2), two cycles throu
 
 **What it says.** Light is perfectly balanced: its colours commute, and there is no deficit anywhere (`light_balanced`). For gluons one cycle can still be balanced, about its own axis; two that do not commute cannot. The deficit is the curvature. That it is also a mass is not proved: the floor is for one field, and
 spread over a long cycle its energy thins out. The mass needs a deficit that does not thin out.
+
+### 10.217 The 28th: light has the same ceiling as gluons
+
+Tom: "make it part of the tree". ym_gap's nine modules on the Ward identities of a twist, from `CornerTwist` to `CurrentMoment`, are in this build, unchanged; `CarriedColour/CurrentTails.lean` joins them to 10.215 (5 statements with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** ym_gap bounded the second moment of the current of an exact twist (`YangMills.CurrentMoment.current_moment`). The current has Gaussian tails of the same width, for every gauge group, direction and volume and every `β > 0` (`RH.CarriedColour.current_tails`), and U(1) is one of the groups
+(`light_tails`).
+
+**What it says.** No moment of a twist's current tells light from gluons: they have one ceiling. What tells them apart is the deficit of colour (10.216), which light does not have.

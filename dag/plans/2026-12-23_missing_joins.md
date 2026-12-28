@@ -6570,7 +6570,7 @@ Tom: "you sure we have this just in the math just look for it". `Vendor/Whole/De
 
 **What was there.**
 - ym_gap's `CurrentMoment.current_moment` (2026-11-18): `β ∫ J² w ≤ ‖C‖² speedSq · Z` for the current `J` of an exact twist, for every gauge group, direction, volume and `β ≥ 0`, from the Ward identity `ward_current`. It is on OpenAI's lattice; its last nine
-  modules are not in this build.
+  modules came into this build the same day (§190).
 - `RH.SharedLink.variance_flatTwist` (§ of 2026-12-25): for a twist of one plane of plaquettes the variance is `β² curSq Σ w²`, an equality at every scale.
 - Seth's `R35.Ward.ward`, whose weights may read the whole field, and `RH.SharedLink.frame_sum`, where the other links carry the colour of one link.
 - In all of these the colour of the turn is fixed in advance or carried from one link. ym_gap's `PLAN.md` (row R8) asks for tests that are a function of the configuration.
@@ -6608,3 +6608,19 @@ the two holonomies of a torus have for commutator the product of all its plaquet
 So the deficit and the curvature are one thing, in Lean. The mass is not. The floor holds for two holonomies in one field; spread over the `n` links of a cycle, the energy, a square, may fall to about `1/n` of it (on paper). What is asked for the mass is a deficit that spreading does not dilute, in the state and at every scale: link 5 of `LIVE_PROOF.md`.
 
 **Triviality.** `swap_price`, `balanced_round` and `free_round_iff` are identities in a group, short once the relative colour is named. `deficit_floor` is an inequality between three vectors, and it is sharp: at `A = i`, `B = j`, `q = i` both sides are `2`. For `A B = B A` it says nothing.
+
+## 190. ym_gap's Ward identities are in the build, and its current has Gaussian tails for every gauge group, light included, 2026-12-28
+
+Tom: "make it part of the tree". Nine modules by `scripts/ymgap_port/bring_in.py`, whole, no cuts and no repairs, 6,216 lines: `Vendor/Whole/Nov17/YmGapNewer/{CornerTwist, TwistCalculus, TwoAxis, CommutatorForm, FourthWard, CommutatorBound, TwoSidedWard, MixedWard, CurrentMoment}.lean`. Then the join, `Vendor/Whole/Dec28/CarriedColour/CurrentTails.lean`,
+`RH.CarriedColour`, 5 statements with `#print axioms`, standard; `current_moment` and `ward_current` print standard axioms here too. Built under memguard.
+
+**What was there.** `CurrentMoment.current_moment` (2026-11-18): the second moment of the current of an exact twist, for every gauge group, direction, volume and pinning. The file stood on `PinnedStiffness`, which was in the build, through eight modules that were not.
+
+**In Lean.** An exact twist is a motion that keeps the law of the free links (`exactTwist_preserving`), and the twists along one direction compose (`exactTwist_add`), so ym_gap's bound on the second derivative at the start (`abs_axE_two_le`) holds at every `t` (`exactTwist_bend`). With `subgaussian_of_motion`: **`current_tails`**,
+`E e^{sJ} ≤ e^{‖C‖² speedSq s²/2β}` for every gauge group, direction, volume, pinning and `β > 0`. **`light_tails`**: the same for U(1), with the direction `i` (`light_axis`).
+
+**What it teaches.** §188 said on paper that light has the same ceiling; it is a theorem now. So nothing about the size of a twist's current, not even all its exponential moments, can tell light from gluons. What tells them apart is the deficit of §189, which light does not have.
+
+**Not brought in.** `SO3Lift`, whose `cube_bianchi` stands on OpenAI's whole construction; its identity is `cube_closes` here (§189).
+
+**Triviality.** The second moment follows from `current_tails` and was ym_gap's; the exponential moments are new. The bound is that of the corners, where what cancels between neighbours is already taken off.

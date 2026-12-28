@@ -46,7 +46,8 @@ for x in ['WickAngle', 'LadderGap', 'HalfBlock', 'E8Block', 'Level167Curves', 'R
           'TwistedTrace', 'PinnedStiffness', 'TwistRatio', 'StiffnessPair',
           'SliceGaussLaw', 'FluxSectors', 'TomboulisYaffe', 'ReflectionSchwarz', 'WilsonDoubling', 'VortexMerge',
           'VortexChain', 'KanazawaTheorem2', 'KanazawaEndgame',
-          'MassGap', 'PhaseUniqueness', 'EnergyGap', 'Boost', 'Reduction', 'LorentzGap', 'EuclideanGap']:
+          'MassGap', 'PhaseUniqueness', 'EnergyGap', 'Boost', 'Reduction', 'LorentzGap', 'EuclideanGap',
+          'CornerTwist', 'TwistCalculus', 'TwoAxis', 'CommutatorForm', 'FourthWard', 'CommutatorBound', 'TwoSidedWard', 'MixedWard', 'CurrentMoment']:
     IMPORTS['YMGap.' + x] = [HERE + x]
 # ym_gap modules that the tree already has as unit 64's definitions and theorems: used from there, not copied a second time.
 import glob
@@ -278,6 +279,16 @@ FILES = {
          "      exact add_comm _ _ -- PORT: the source's `simp [add_comm]` runs out of heartbeats at this pin.\n"),
     ]),
     'EuclideanGap': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    # The Ward identities of a twist, up to `current_moment`, the ceiling on its current. Tom 2026-12-28: "make it part of the tree".
+    'CornerTwist': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    'TwistCalculus': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    'TwoAxis': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    'CommutatorForm': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    'FourthWard': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    'CommutatorBound': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    'TwoSidedWard': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    'MixedWard': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
+    'CurrentMoment': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
     # `SU(3)` as a simple gauge group of OpenAI's statement: parts 1 to 3 of the source.
     'SU3Group': dict(
         date='2026-12-28',
