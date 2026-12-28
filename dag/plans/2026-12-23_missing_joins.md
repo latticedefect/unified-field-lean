@@ -5230,3 +5230,23 @@ and the balanced contracting patterns are exactly the loops at 0, 1 and 2.
 **Triviality.** Eigenvectors of a triangular `2 × 2` matrix and an index as a kernel; balanced is `G ∣ S`, which is
 `pattern_cycle_iff`. What is new is the object: the cycle condition as the degree condition of a lattice modification of the
 tree's kind, with the failing primes as its legs. **Not here:** a bound forcing the change of degree to be nonzero.
+
+## 148. The curvature takes a fixed bite out of the coupling at every unfolding, and light has none, 2026-12-28
+
+Tom: "how many inflation unfolds its done"; "opens up the curvature gap"; "prove the mass gap". `Vendor/Whole/Dec28/CurvatureBite/{Arc, Sideways, Spread, Bite, Flat}.lean`, `RH.CurvatureBite`, 43 theorems with `#print axioms`, standard axioms. **The mass gap at weak coupling is not proved.**
+
+**What was there.** The Migdal–Kadanoff step on SU(2) plaquette weights and that it reaches the region of the gap from every coupling (`BlockFlow`, `BlockGap`), with a count exponential in `β` (`blockSteps_le_exp`): the gain of a gluing was `e^{−2π²K}`. The laboratory's count `4β − 1`. ym_gap's `HeatDescent`: a count of about `4.5β` for the flow projected to heat kernels, from a gain that is a hypothesis there. The drop `C(1 − b⁻²)/24` by hand (`BlockedLength`), named as curvature, "not proved in Lean".
+
+**The statements**, for the flow with no projection and no hypothesis. `Peak K ω`: `log ω` curves down at most like `−K θ²`.
+- **`four_point`**: the two diagonals of a parallelogram on the three-sphere, `ρ₊² + ρ₋² ≤ 2ρ² + 2s² − (2/3)|v × v'|²`; `arc_convex`: `arccos² x − x²/3` is convex.
+- **`sideways`**: a weight with `Peak K` pays `(K/3)|v_g × v_h|²` less for a move that does not commute with where it is. `cross_commute`: nothing less if it commutes.
+- **`spread`**: the link shared by two glued plaquettes is off every axis by at least the size `1/K` on the average.
+- **`peak_bite`**: so a gluing sends `K` to at most `K/2 − min K 1/240`, and **`peak_step`** a full step sends `K` to at most `K − min K 1/160`.
+- **`steps_linear`**: from Wilson's weight at `β` at most `⌈160β⌉ + 800` steps reach the region; `gap_after`: there the unfolded theory has a gap, the same for every volume.
+- **`light_stays`**: on the line, light's angle not wound up, the same step gives back the coupling exactly. `bite_or_not`: the two side by side.
+
+**What it teaches.** The size of a sideways fluctuation is `1/K` and what it saves is `K` times that, so the coupling cancels and the bite is a number. That is the running in the unfolded theory, proved at every scale from any coupling down, and it is curvature: with commuting turns it is zero. It passes the test of light, and it is no longer a count that grows like an exponential.
+
+**What is still open.** The step is exact in two dimensions and an approximation on `ℤ⁴`. On the true lattice the same argument (shift the fine links with the coarse one, Cauchy–Schwarz) gives the bite and also a cost: carried round a plaquette the turn does not close, by an amount of the size of the field, and at each step that costs a number too. The two numbers are the defect and the screening. That the bite is the larger one at every scale is not proved; it is `OneStepAbove` in another form, with states without flux still to be bounded. The bite here is `1/160` where the true one is about `1/4`, which is too small to win that comparison as it stands.
+
+**Triviality.** `peak_glue` is the tree's `peak_conv` with another lower bound for the gain. New are the bound (`sideways`, `spread`), that it does not depend on the coupling, and light's case.

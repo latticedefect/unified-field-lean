@@ -5371,3 +5371,15 @@ modification is balanced (`cycle_iff_balanced`), its change of degree zero (`cyc
 **What it says.** The Frey curve of the same triple is a modification that is never balanced. The loop's modification is
 balanced exactly on cycles. Ruling out a second cycle means showing that, away from the loops at 0, 1 and 2, the change of degree
 is never zero.
+
+### 10.177 The 28th: the curvature takes a fixed bite out of the coupling at every unfolding
+
+Tom: "how many inflation unfolds its done"; "opens up the curvature gap"; "prove the mass gap". `Dec28/CurvatureBite/{Arc, Sideways, Spread, Bite, Flat}.lean` (43 theorems, standard axioms, built under memguard). The mass gap at weak coupling is not proved.
+
+**The result.** Unfold SU(2) by Migdal and Kadanoff's rule. The coupling falls by at least `1/160` at every step until it is `1`, however large it was (`peak_step`, `coupling_falls`). So at most `160β + 801` unfoldings reach the region where the gap is proved (`steps_linear`, `gap_after`). The bound before was exponential in `β`.
+
+**Light.** The same step on a flat line gives back the coupling exactly (`light_stays`).
+
+**Why.** The turns of SU(2) make a sphere. A move to the side costs less there than on a plane, by the curvature (`four_point`, `sideways`). The link between two glued plaquettes always wanders to the side a little, by the size `1/K` (`spread`). It saves `K` times that. The coupling cancels, and a number is left.
+
+**Where it stops.** The rule moves plaquettes together before it glues them, and the true lattice does not. There every step has the same bite and also a cost, because a turn carried round a plaquette does not close. The defect against the screening, as two numbers at one step: that is what is left to compare, and the bite proved here, `1/160` against a true `1/4`, is not yet large enough to do it.
