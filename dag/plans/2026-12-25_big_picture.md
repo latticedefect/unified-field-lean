@@ -5954,3 +5954,11 @@ the billiard started at `log₂ 3` (`convergent_era`). The table's circle wall r
 
 **What it says.** Steiner's theorem and the approach to a singularity use one list of numbers, the era lengths of `log₂ 3`: one as the fractions a loop would have to hit, the other as the bounces of the universe's shape between its long climbs. Small gaps can be struck off one equation at a time, `1` by Gersonides and `5` by Herschfeld;
 what no single equation gives is a bound for all of them, and there the conjecture's cycle half stays open.
+
+### 10.219 The 28th: a Collatz loop is a Frobenius pair just outside the Sato–Tate interval, and its gap is a level
+
+Tom: "is the collatz rellay just frobius playing out over the primes when I look at the sato-tate"; "Lean first". `CollatzTable/{FrobeniusAngle, LevelCurve}.lean` (23 theorems, standard axioms).
+
+**What is proved.** The composite of a Collatz pattern has for diagonal the two roots on the circle of radius `√(2^K 3^m)` at the imaginary angle `iΛ/2` (`RH.CollatzTable.holo_roots`), so its trace is `2√q cosh(Λ/2)` (`loop_angle_cosh`) and it has no real angle (`loop_no_real_angle`), whereas Hasse puts every Frobenius angle of an elliptic curve on the real interval (`real_angle_iff_band`). Modulo its gap `D` the composite is `3^m` times a translation about the cusp (`holo_mod_gap_translation`), of order the loop point's denominator (`addOrderOf_gap_translation`), and a pattern is a cycle exactly when the composite is scalar mod `D` (`cycle_iff_scalar_mod_gap`). `|SL₂(𝔽_p)| = p(p² − 1)` (`card_SL_two`), and Riemann–Hurwitz gives genus `0, 3, 26, 50` at the levels `5, 7, 11, 13` (`genusX_values`).
+
+**What it says.** The counts of a loop are Frobenius: a pair just outside the Sato–Tate interval, and the closer to its edge, the larger the cycle can be. The order of the steps is not Frobenius: it is a turn about the cusp of the modular curve whose level is the gap, and a loop is that turn being trivial. Every gap below 7 belongs to a sphere, and only `1 → 2 → 1` lives there.

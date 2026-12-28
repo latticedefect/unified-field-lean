@@ -1,5 +1,7 @@
 import Vendor.Whole.Dec28.CollatzTable.CollatzTable
 import Vendor.Whole.Dec28.CollatzTable.TwoThreeFive
+import Vendor.Whole.Dec28.CollatzTable.FrobeniusAngle
+import Vendor.Whole.Dec28.CollatzTable.LevelCurve
 
 #print axioms RH.CollatzTable.logRatio_pos
 #print axioms RH.CollatzTable.logRatio_irrational
@@ -36,3 +38,26 @@ import Vendor.Whole.Dec28.CollatzTable.TwoThreeFive
 #print axioms RH.CollatzTable.five
 #print axioms RH.CollatzTable.two_three_five_cell_and_klein
 #print axioms RH.CollatzTable.two_three_five_galois_bridge
+#print axioms RH.CollatzTable.sqrt_mul_exp_neg_half
+#print axioms RH.CollatzTable.sqrt_mul_exp_half
+#print axioms RH.CollatzTable.holo_roots
+#print axioms RH.CollatzTable.loop_angle
+#print axioms RH.CollatzTable.loop_angle_cosh
+#print axioms RH.CollatzTable.real_angle_iff_band
+#print axioms RH.CollatzTable.loop_no_real_angle
+#print axioms RH.CollatzTable.cycle_edge
+#print axioms RH.CollatzTable.two_pow_eq_mod_gap
+#print axioms RH.CollatzTable.holo_mod_gap
+#print axioms RH.CollatzTable.det_holo_mod_gap
+#print axioms RH.CollatzTable.cycle_iff_scalar_mod_gap
+#print axioms RH.CollatzTable.isUnit_three_pow_mod_gap
+#print axioms RH.CollatzTable.holo_mod_gap_translation
+#print axioms RH.CollatzTable.addOrderOf_gap_translation
+#print axioms RH.CollatzTable.cycle_iff_translation_order_one
+#print axioms RH.CollatzTable.nontrivial_cycle_scalar
+#print axioms RH.CollatzTable.gap_five_translation_order
+#print axioms RH.CollatzTable.gap_five_translation_order'
+#print axioms RH.CollatzTable.card_SL_two
+#print axioms RH.CollatzTable.riemann_hurwitz_level
+#print axioms RH.CollatzTable.genusX_values
+#print axioms RH.CollatzTable.genusX_ge_three

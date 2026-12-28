@@ -6654,3 +6654,23 @@ table's area `π/6` (`RH.GravityLaw.TwoDim.lintegral_table_density`) and the aut
 
 **Triviality.** `convergent_era` is Mathlib's recursion once `era_eq` and `epochs_eq` are put in. `nontrivial_cycle_gap_hyperbolic` is `D ≥ 7` said on the triangle `(2, 3, D)`; the triangle group does not act on the cycle. §3 of `TwoThreeFive` is a conjunction of theorems that were there. Not put in: `gap_five_no_cycle`,
 `spherical_primes_unique`, and that a cycle's `K/m` must be a convergent. **Not here:** three or more runs; a gap of `7` or more; a lower bound on the eras of `log₂ 3`; which climb into the cusp a long era is.
+
+## 192. A Collatz composite is a Frobenius pair at the imaginary angle `iΛ/2`, and modulo its gap it is a turn about the cusp, trivial exactly for a cycle, 2026-12-28
+
+Tom: "is the collatz rellay just frobius playing out over the primes when I look at the sato-tate", then "Lean first. Prove the angle reading (cos θ = cosh(Λ/2)) and the X(D) one before any page". `Vendor/Whole/Dec28/CollatzTable/{FrobeniusAngle, LevelCurve}.lean`, `RH.CollatzTable`, 23 theorems and 1 definition with `#print axioms` (`Axioms.lean`), standard, built under memguard.
+
+**What was there.** `holo_eq`, `holo_trace`, `holo_det` (the composite `(3^m S; 0 2^K)`); `circleRoot`, `circleRoot_add` (the roots `√q e^{±iθ}`); `Band` and `loop_outside_band` (no composite is in the band `l² ≤ 4q`); `loop_boost` (`sinh²(Λ/2)`); `pattern_cycle_iff` (a cycle iff `D ∣ S`); `gap_not_three`; `patLoopPt_den`, `den_div_int` (the loop point's denominator `D/gcd(D, S)`); `nontrivial_cycle_gap_ge_seven` (§191); `cycle_gap`; Mathlib's `card_GL_field`.
+
+**In Lean.**
+- **`holo_roots`**: the composite's two entries are the roots on the circle of radius `√q`, `q = 2^K 3^m`, at the imaginary angle `±iΛ/2`, `Λ = K log 2 − m log 3`. **`loop_angle`**, **`loop_angle_cosh`**: the trace is `2√q cos θ` at `θ = iΛ/2`, so `cos θ = cosh(Λ/2)`.
+- **`real_angle_iff_band`**: a pair with real trace `l` and product `q ≥ 0` has a real angle exactly when `l² ≤ 4q`. **`loop_no_real_angle`**: for `K ≥ 1` a Collatz composite has no real angle; Hasse's bound puts every Frobenius angle of an elliptic curve on the real interval. **`cycle_edge`**: `(3n₀ + 1)(1 − e^{−Λ}) ≤ m` for a cycle with least element `n₀`.
+- **`holo_mod_gap`**: modulo `D = 2^K − 3^m` the composite is `(3^m S; 0 3^m)`; **`holo_mod_gap_translation`**: `3^m` times the translation `(1 S·3^{−m}; 0 1)` fixing the cusp; **`det_holo_mod_gap`**: its determinant is `3^{2m}`, the same for every pattern with these counts.
+- **`cycle_iff_scalar_mod_gap`**: a pattern carries a cycle exactly when its composite is scalar mod `D`. **`addOrderOf_gap_translation`**: the translation has order `D/gcd(D, S)`, the loop point's denominator; **`cycle_iff_translation_order_one`**: a cycle exactly when that order is `1`. **`nontrivial_cycle_scalar`**: every nontrivial cycle has `D ≥ 7` and a composite scalar mod `D`.
+- **`gap_five_translation_order`**, `'`: each of the `3 + 10` patterns of gap `5` turns by a fifth.
+- **`card_SL_two`**: `|SL₂(𝔽_p)| = p(p² − 1)`. **`riemann_hurwitz_level`**: `(|SL₂(𝔽_p)|/2) · groupArea 2 3 p = 4π(g(p) − 1)`, `g(p) = 1 + (p² − 1)(p − 6)/24`; **`genusX_values`**: `0, 3, 26, 50` at `5, 7, 11, 13`; **`genusX_ge_three`**.
+
+**Cited, not in Lean.** `GL₂(ℤ/D)` acting on the modular curve `X(D)`, and `PSL₂(ℤ/D)` as the deck group of `X(D)` over the table with branching `2, 3, D` (Shimura §1.6), so that `g(p)` is the genus of `X(p)`; Hasse's bound for elliptic curves and Sato–Tate for non-CM curves.
+
+**What it teaches.** A Collatz pattern has two parts, and each tool sees one. The diagonal `(3^m, 2^K)` is a Frobenius pair, the Sato–Tate parametrisation applies to it verbatim, and its angle is imaginary, at distance `Λ/2` from the interval where every curve's Frobenius lies; how near it comes bounds the cycle's size. The corner `S` is seen only modulo the gap, where the composite becomes a turn about the cusp of the level-`D` curve, of the order of the loop point's denominator. Frobenius, the determinant and the Sato–Tate angles see only the diagonal; a cycle is the corner vanishing.
+
+**Triviality.** `holo_roots` is `√(2^K 3^m) √(3^m/2^K) = 3^m`; `cycle_iff_scalar_mod_gap` is `pattern_cycle_iff` mod `D`. Not put in: that the composite is a pair at one complex angle, that a cycle is central mod `D`, that the turn's order is the loop point's denominator, and the order of `SL₂(𝔽_p)`. **Not here:** the action on `X(D)` itself; composite gaps in the genus formula; any bound on `S`.
