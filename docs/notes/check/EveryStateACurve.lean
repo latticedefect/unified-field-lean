@@ -1,6 +1,8 @@
 import Vendor.Whole.Dec27.CMTorus.HodgeJoins
 import Vendor.Whole.Dec27.CMTorus.HodgeNS
 import Vendor.Whole.Dec27.CMTorus.HodgeRingGrh
+import Vendor.Whole.Dec27.CMTorus.HodgeTate
+import Vendor.Whole.Dec27.CMTorus.HodgeTateCurves
 
 /-! Prints the axioms of the headline theorems of `docs/notes/07_every_state_a_curve.md`. Not a member of the build: run it
 from the repository root with `sh scripts/lean_queue.sh docs/notes/check/EveryStateACurve.lean`. Each line should print
@@ -43,3 +45,22 @@ from the repository root with `sh scripts/lean_queue.sh docs/notes/check/EverySt
 #print axioms RH.CMTorus.HodgeRing.gowdy_hodge
 #print axioms RH.CMTorus.HodgeRing.turok_three_hodge
 #print axioms RH.CMTorus.HodgeRing.su3_corner_hodge
+#print axioms RH.CMTorus.HodgeRing.sl2_invariant_rational
+#print axioms RH.CMTorus.HodgeRing.frob_e
+#print axioms RH.CMTorus.HodgeRing.Fr_Hpq
+#print axioms RH.CMTorus.HodgeRing.ext_le_PSum
+#print axioms RH.CMTorus.HodgeRing.tate_mem_Hpq
+#print axioms RH.CMTorus.HodgeRing.tateCl_eq_Hdg
+#print axioms RH.CMTorus.HodgeRing.tate_classes_generated_by_divisors
+#print axioms RH.CMTorus.HodgeRing.card_tower_shape
+#print axioms RH.CMTorus.HodgeRing.strict_of_coprime
+#print axioms RH.CMTorus.HodgeRing.hgen_of_coprime
+#print axioms RH.CMTorus.HodgeRing.tate_ordinary
+#print axioms RH.CMTorus.HodgeRing.tate_ordinary_eq_Hdg
+#print axioms RH.CMTorus.HodgeRing.frey_corner
+#print axioms RH.CMTorus.HodgeRing.frey_card_shape
+#print axioms RH.CMTorus.HodgeRing.frey_tate
+#print axioms RH.CMTorus.HodgeRing.frey_tate_of_ne_zero
+#print axioms RH.CMTorus.HodgeRing.frey_isElliptic_iff
+#print axioms RH.CMTorus.HodgeRing.frey_tate_deuring
+#print axioms RH.CMTorus.HodgeRing.abc_frey_corners

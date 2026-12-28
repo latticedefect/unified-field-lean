@@ -4889,6 +4889,56 @@ Tom: "Start the wall twist. Prove its drop at the fourth doubling; the full 4β 
 
 **Not here.** Weak coupling asks for of the size `β` doublings (`4β` by the Migdal–Kadanoff count, not in Lean) and this reaches the size `log β`. With thin lines it cannot go past about `log₂ β` (expected: a line of length `n` has lost its direction at `n ≈ β`); past that the coarse links must be averages of many lines. That the drops make the box pure. No gap follows.
 
+## 137. Frobenius is a corner: Tate's theorem for the powers of every ordinary elliptic curve over a finite field, the Frey curve and abc, 2026-12-27
+
+Tom: "what else does it unlock", "it arhtium with teh galois, frobiene and all the communicaite addivitiy", "and you got frey", "and abc". `Vendor/Whole/Dec27/CMTorus/{HodgeTate, HodgeTateCurves}.lean`, `RH.CMTorus.HodgeRing`, 44 theorems with `#print axioms`, standard axioms, built under `scripts/memguard.sh`. Written into `docs/notes/07_every_state_a_curve.md` §8; `docs/notes/check/EveryStateACurve.lean` now prints 56 headline theorems, all standard.
+
+**Found and used.**
+- `RH.FreyStitch.hasse_bound` and `spin_circle` (§ Frey stitch: P2M's `WeilConjectures.hasse_elliptic_curve` on the FLT tree's `WeierstrassCurve.traceOfFrobenius`).
+- `RH.LucasDiophantine.lucasU_mul_sub_of_roots`, `lucasV_eq_of_roots`, `isCoprime_lucasU_Q`.
+- `HodgeRoot.band_iff_holeShape_root`, `holeShape_normSq`, and the corner theorem `hodge_classes_generated_by_divisors` (§126).
+- The Frey stitch: `RH.FreyStitch.freyAB_Δ`, `freyAB_matter` (`a_p² < 4p` strictly), `freyAB_spin_circle`, `apOfModel_freyAB_dvd_iff` (Deuring's polynomial decides `p ∣ a_p`), `freyDiscSzpiro` (abc, from `RH.AbcRow.conjecture`), `four_ne_zero_zmod`; `RH.FreyCollapse.frey_node_mod_p`, `freyAB_split_units`, `apOfModel_frey_bad` (the node at the primes of `ABC`).
+- The ℓ-adic side: `RH.FreyStitch.tateModule`, `frobenius_quadratic_torsion` (the Galois Frobenius on `E[n]` satisfies `π² − tπ + p = 0`), `frobeniusTrace_eq_traceOfFrobenius` (`t = a_p` from one stated input).
+
+Searched, not found: a Tate theorem on cycles or endomorphisms in any Lean on disk (the `tate` doors of `WireWeil` are Tate-module realizations of `Pic⁰`), and Serre's open image theorem.
+
+**Frobenius on the model** (`HodgeTate.lean`).
+- `frob`: `αᵢ ↦ βᵢ`, `βᵢ ↦ −q αᵢ + a βᵢ`. `Fr` is its algebra map on `⋀`, so it is multiplicative.
+- With `π = holeShape q a`, the Frobenius root and the hole's shape, and `τ = π − a`: `dz`, `dz̄` are eigenvectors with eigenvalues `π`, `π̄` (`frob_e`, `frob_eb`), and `Fr` is `π^p π̄^q` on `H^{p,q}_τ` (`Fr_Hpq`).
+- Every class of degree `m` is a sum over the types `(s, m − s)` (`ext_le_PSum`).
+- If no power of `π/π̄` is one, a Tate class (rational, `Fr x = q^k x`) has type `(k, k)` (`tate_mem_Hpq`), by `Module.End.eigenspaces_iSupIndep`.
+- So the Tate classes are the Hodge classes at `π − a` (`tateCl_eq_Hdg`), and `π − a` is CM (`frob_shape_isCM`).
+- **`tate_classes_generated_by_divisors`**: every Tate class of `Eⁿ` is a ℚ-combination of products of Tate classes of degree 2.
+
+**On the tree's curves** (`HodgeTateCurves.lean`).
+- **`card_tower_shape`**: `#W(𝔽_{qᵐ}) = qᵐ + 1 − (πᵐ + π̄ᵐ)` for every elliptic curve over a finite field. The count of every layer is the alternating sum of the Frobenius eigenvalues of the model.
+- `strict_of_coprime`: a trace prime to `q` is strictly inside the band.
+- **`hgen_of_coprime`**: then no power of `π/π̄` is one. `π^d = π̄^d` gives `(π − π̄) U_d(a, q) = 0`, and `U_d` is prime to `q`.
+- **`tate_ordinary`**: every ordinary elliptic curve over a finite field (trace prime to the size of the field) satisfies Tate's theorem for every power in the model. `tate_ordinary_eq_Hdg`: its Tate classes are the Hodge classes of a CM torus.
+- `hgen_zero_fails`: at `a = 0`, `π² = π̄²`, the supersingular boundary.
+
+**The Frey curve and abc** (`HodgeTateCurves.lean`). `E_{A,B} : y² = x(x − A)(x + B)`, `Δ = 16 (AB(A + B))²`.
+- **`frey_isElliptic_iff`**: modulo an odd prime it is elliptic exactly when `p ∤ AB(A + B)`.
+- **`frey_corner`**: there its Frobenius is a CM corner of the model, unconditionally, because `freyAB_matter` keeps it strictly inside the band. `frey_card_shape`: the count of every layer of its tower from the model.
+- **`frey_tate_deuring`**: at every odd prime off `AB(A + B)` and off `deuring ((p − 1)/2) A B`, Tate's theorem for all powers of `E_{A,B}`. `frey_tate`: the same with `p ∤ a_p`; `frey_tate_of_ne_zero`: at `p ≥ 5`, `a_p ≠ 0` suffices.
+- At the primes of `ABC` the curve collapses to the node (`frey_node_mod_p`); split, its smooth points are `𝔽_p^×` (`freyAB_split_units`).
+- **`abc_frey_corners`**: for coprime `A + B = C`, `|Δ(E_{A,B})| ≤ K rad(ABC)^{6+ε}` (abc, proved), and at every odd prime the curve is elliptic exactly off `ABC`. So abc bounds the discriminant, the primes off the corners counted with multiplicity, by a power of `rad(ABC)`, the same primes counted once.
+
+**Galois** (`sl2_invariant_rational`). A rational class of degree `2k` killed by `F` and `H` is a ℚ-combination of products of `k` of the `Dᵢⱼ`. For a curve without CM over a number field, Serre's open image theorem (cited) puts `sl₂` inside the Lie algebra of the `ℓ`-adic image, and this is the Tate theorem's shape there.
+
+**What it teaches.** Frobenius is a corner. The Frobenius root of a curve over `𝔽_q` is the hole's shape of §6, and the torus it defines is always CM. Arithmetic Frobenius plays the part of the complex structure, with `π` in place of `i`. Tate's theorem for `Eⁿ` is the corner Hodge theorem at that shape, and Hasse is the band. Two halves do the work: Frobenius is multiplicative on the ring, and the ring is additively the sum of its types. The reading breaks exactly at the supersingular curves, where a power of Frobenius is a scalar. For the Frey curve the corners are the odd primes off `rad(ABC)`, minus the zeros of Deuring's polynomial; abc is a statement about the primes where it leaves the corners.
+
+**Triviality.**
+- The hypotheses of `tate_ordinary` are satisfiable. Any trace prime to `q` works, e.g. `a = 1`, `q = 2`, where `hgen_of_coprime` applies.
+- The hypotheses are not always true: `hgen_zero_fails` shows the supersingular boundary.
+- `abc_frey_corners` composes two statements. Its new content is `frey_isElliptic_iff`, which identifies the corners with the primes off `ABC`. The bound is `freyDiscSzpiro` as it stood.
+- The content of `tate_mem_Hpq` is the eigenvalue count `π^s π̄^{2k−s} = q^k ⟺ s = k`. The content of `hgen_of_coprime` is Lucas's `U_d ≡ a^{d−1} mod q`.
+
+**Not here.**
+- `Λ n` as `⋀ T_ℓ ⊗ ℂ` with the Galois Frobenius; any join to AxiomMath's étale cohomology.
+- Supersingular curves, where `NS(E × E)` has rank 6 > `h^{1,1}`.
+- Serre's open image theorem (cited).
+
 ## 138. Words are residues: the Gauss map's word machinery on the Collatz map, Frobenius words, the full code, and the Frey curve, 2026-12-27
 
 Tom: "I bet you we have teh solution in the repo", "galois frobius", "the prime orbits and all the rules about commute and
@@ -4966,3 +5016,25 @@ This replaces the "expected" of §136: thin lines end at the length `β`, and av
 **The open statement for the running, as it stands now.** Take one twist whose variance is at most `C β`, and a chain of blockings by averages. At each scale the slip of the blocked field takes at least a fixed amount from the twist if the twist still has at least a fixed part of the blocked field's own stiffness. With that, `ScaleSplit.scales_le` says that the blocked loop opens after at most `C' β` doublings. That the twist keeps that part while the loop is closed is open; it is false with enough matter, so it must use the pure gauge theory. After it: from the opened loop to a pure box, where the states without flux need their own bound.
 
 **Tests a proof has to pass:** light (U(1)), the running (`blocked_length_unbounded`), matter, two phases.
+
+## 140. The doubling ladder `ℤ² → D₄ → E₈ → BW₁₆ → BW₃₂` is one theorem, 2026-12-27
+
+Tom: "Prove the whole ladder", "One theorem for every step from ℤ² to BW₃₂, wired to the tree's lattices". `Vendor/Whole/Dec27/DoublingLadder/{Step, Shells, Ladder}.lean`, `RH.DoublingLadder`, 87 theorems, standard axioms, no `sorry`, no certificates, built under `scripts/memguard.sh`; `#print axioms` in `Axioms/Ladder.lean`.
+
+**What was there.** Five lattices in five files by five constructions: `lam 1`, `lam 2`, `lam 3` (Construction A), `bw16` (Construction B), `bwD` (Construction D), and their five counts. Plotkin's `(u | u + v)` for the codes at every degree and length (`CodeDescent.plotkin`), the derivative of a word (`BW32Clifford.deriv_mem`), and the flip at 32 (`J_J`, `J_bwD`). No step from one lattice to the next.
+
+**The statement** (`doubling_ladder`). With `dbl k L = {v : lo v ∈ L, hi v ∈ L, lo v − hi v ∈ J_k L}` and `J_k (a, b) = (a + b, a − b)` on the digit `k`:
+- `dbl k (lam 1) = lam 2`, `dbl k (lam 2) = lam 3`, `dbl k (lam 3) = bw16`, `dbl k bw16 = bwD`, for every digit `k`, and `J_k` carries `bwD` to `L32rm`;
+- `J_k² = 2`, and `J_k` doubles the form;
+- the shortest lengths `1, 2, 4, 8, 16` and the counts `4, 24, 240, 4320, 146880`;
+- every shortest vector has exactly `2n` partners `w` with `u − w` flipped: `4, 8, 16, 32`.
+
+**How it goes.** One proof for the four steps (`step`, every `m ≤ 4`). Read a vector to two binary digits. The rung `m` is "first digit in `RM(1, m)`, second in `RM(3, m)`"; the flipped rung is "`RM(0, m)`, `RM(2, m)`", because the flip is a derivative with one carry (`flipJ_fwd`, `flipJ_bwd`). Plotkin on both digits gives the rung `m + 1`; the borrow in `lo v − hi v` is a product of two affine words, of degree 2.
+
+**At every length** (`Shells.lean`): doubling doubles the shortest length (`dbl_min`); the shortest vectors of the double are `(Jx, 0)`, `(0, Jx)` and the pairs `(u, w)`, and nothing else (`dbl_shell`); two partners of one `u` are equal, opposite or at right angles, because their difference and their sum are both flipped (`mates_orth`). The full frames then follow from the tree's counts, `(2n + 2)|S|` at each step (`mates_eq`). The tower goes on past 32 with shortest length at least `2^m` in dimension `2^{m+1}` (`tower_min`).
+
+**What it teaches.** `E₈` is not a special construction on this ladder: it is the third time one move is made. The move is a flip whose square is doubling, and what it lowers is the degree of a polynomial on the cube, by one. A lattice remembers two digits up to 32; at 64 a third digit is needed (`step_stops`).
+
+**Triviality.** `dbl` is defined without the codes, and the five lattices were defined before it, so the four equations are not true by construction. `step_stops` shows the hypothesis `m ≤ 4` is used: `4e₀` has both digits zero and is too short for the double of `BW₃₂`.
+
+**Not here.** That the full frames hold past 32 (the counts are used). Any link between `J_k` and the flip of the hole's horizons `r ↦ D/2 − r` (`Doubling.rungRefl_double`): both double, and no theorem joins them. The Leech lattice, which is a step at two and not a doubling.
