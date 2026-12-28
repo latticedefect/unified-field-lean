@@ -15492,6 +15492,7 @@ import Vendor.Whole.Dec28.TauSheaf.TauSheaf
 import Vendor.Whole.Dec28.PotentialJoin.Axioms.PotentialJoin
 import Vendor.Whole.Dec28.PotentialJoin.PotentialJoin
 import Vendor.Whole.Dec28.DensityFabric.DensityFabric
+import Vendor.Whole.Dec28.DensityFabric.CriticalLine
 import Vendor.Whole.Dec28.DensityFabric.Axioms
 import Vendor.Whole.Nov17.YmGapNewer.MassGap
 import Vendor.Whole.Nov17.YmGapNewer.PhaseUniqueness

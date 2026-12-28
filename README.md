@@ -524,6 +524,9 @@ same object:
   of `p^{σ+½} + p^{½−σ}` (`density_fabric`). The gas's mean charge at a real potential is the same ratio of temperatures
   (`meanCharge_temps`). Under Ramanujan's bound the gap never closes (`gap_pos_of_ramanujan`). At a real potential, Mermin's
   minimum principle holds, and its minimum is the log of the force of the hole's off-shell free energy (`mermin_fabric`).
+  A tempered gas condenses only on the critical line: its Euler factor vanishes on the real axis only at `s = ½`
+  (`tempered_real_zero_iff`), against `|s − ½| log q = |m|` for a real potential (`real_potential_zero_iff`). There the
+  density is a delta at `θ_p` (`density_tendsto_delta`), and the energy's hole is extremal (`extremal_at_line`).
 - **Birch and Swinnerton-Dyer on the shtuka.** The savings of OpenAI's rank proof at all the primes are one change of
   the lattice `ℤ²`, balanced with infinity as a place exactly at the scale `1/N` (`quotInf_balancedInf_iff`). Its moduli
   is the points of the curve modulo `p`, glued by the graph of Frobenius, so the proof's local model is a shtuka with one

@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec28.DensityFabric.DensityFabric
+import Vendor.Whole.Dec28.DensityFabric.CriticalLine
 
-/-! The axioms of `DensityFabric.lean` (27 theorems), on our pin. -/
+/-! The axioms of `DensityFabric.lean` (27 theorems) and `CriticalLine.lean` (10 theorems), on our pin. -/
 
 #print axioms RH.DensityFabric.chargeProb_mul
 #print axioms RH.DensityFabric.density_charge
@@ -29,3 +30,13 @@ import Vendor.Whole.Dec28.DensityFabric.DensityFabric
 #print axioms RH.DensityFabric.grand_hecke
 #print axioms RH.DensityFabric.grand_offShell
 #print axioms RH.DensityFabric.mermin_fabric
+#print axioms RH.DensityFabric.cosh_sub_cos_eq_zero_iff
+#print axioms RH.DensityFabric.tempered_factor_eq_zero_iff
+#print axioms RH.DensityFabric.tempered_gap_eq_zero_iff
+#print axioms RH.DensityFabric.tempered_real_zero_iff
+#print axioms RH.DensityFabric.real_potential_zero_iff
+#print axioms RH.DensityFabric.extremal_at_line
+#print axioms RH.DensityFabric.poissonK_exp_tendsto_zero
+#print axioms RH.DensityFabric.integral_poissonK_sym
+#print axioms RH.DensityFabric.poisson_delta
+#print axioms RH.DensityFabric.density_tendsto_delta
