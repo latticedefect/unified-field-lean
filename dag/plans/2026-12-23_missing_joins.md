@@ -4723,3 +4723,39 @@ Tom: "we should have this as well with icosians and isoawa cylcotomic functions"
 **What it teaches.** The 5-part of a cycle's gap is a statement about the cyclotomic `ℤ₅`-tower: Frobenius at 2 to the `K` and Frobenius at 3 to the `m` agree up to some layer and part there, and that layer is `v₅(2^K − 3^m)`. Both Frobenii generate every layer's Galois group. The stall of §119 (`2⁷ − 3 = 5³`) says the single steps `σ₂⁷` and `σ₃` agree on the first three layers, `ℚ(ζ_5)`, `ℚ(ζ_25)`, `ℚ(ζ_125)`, and part at `ℚ(ζ_625)`.
 
 **Triviality.** `two_order` and `orderOf_dvd_iff_pow_eq_one`; a congruence carried through `autEquivPow`. **Not here:** the icosian classes over a layer and their Hecke operators; `IwasawaZero` (`μ = λ = 0`, open in the tree).
+
+## 131. The Weil conjectures for curves in the LeanEval form, and the Ramanujan theorems that assumed them, with no hypothesis, 2026-12-27
+
+Tom: "did you even try and wire and solve", "okay so can we try". `Vendor/Whole/Dec27/WeilCurves/WeilCurves.lean`, 13
+declarations with `#print axioms` (`Axioms/WeilCurves.lean`), standard axioms.
+
+**What was there.** Four verbatim copies of AxiomMath's LeanEval statement `WeilConjecturesStatement` (`Vendor/Whole/Nov07`),
+each a hypothesis `hW` of a Ramanujan theorem: `RHIntake.WeilDeligne.test_ramanujan_of_weil`,
+`RHIntake.PointCount.test_ramanujan_of_pointCount`, `RHIntake.WeilKummer.test_ramanujan_of_weil_kummer`, and through them the
+`WireWeil` doors `eichlerCorrespondence_of_weil_pointCount`, `eichlerCorrespondence_of_tate_lefschetz`. Each proof uses `hW`
+once, as `hW F X 1`: dimension one. The tree has the curve case proved, `RH.P2M.WeilConjectures.weil_conjectures_curves`
+(Prove2me, vendored at our pin), stated through the zeta function `exp(∑ N_m T^m/m)`, `N_m` the `k`-morphisms
+`Spec 𝔽_{q^m} ⟶ X`, and the count `N_m = 1 + q^m − ∑ a^m` from the zeta numerator
+(`RHIntake.ZetaCount.count_eq_of_map_zetaOfCounts_mul`, 12 November; used by `WireStacks.pointCount_eq_frobenius`).
+
+**The join.** `natCard_over_eq_pointCount`: the LeanEval count, `Over`-morphisms from `Spec E` for any finite extension `E` of
+degree `m`, is the tree's `N_m`: `Over` points are `k`-points (`natCard_over_eq_pointsOver`), and `E` is `k`-isomorphic to
+Mathlib's `FiniteField.Extension k p m`, both splitting `X^{q^m} − X` (`algEquivExtension`, `pointsOver_congr`).
+`map_ringEquiv_of_prod`, `isIntegral_of_prod`: the reciprocal roots `α₁` of the numerator `P₁ ∈ ℤ[X]` are permuted by every
+automorphism of `ℂ` (the roots of `∏ (1 − aT)` are `α₁⁻¹`) and are algebraic integers (roots of `P₁`'s reverse, monic as
+`P₁(0) = 1`). **`weilConjectures_curve`**: the body of `WeilConjecturesStatement` at `d = 1` for a smooth projective
+geometrically irreducible curve, `A = ({1}, α₁, {q})`: duality, Galois stability, integrality, `‖α‖ = √(q^i)`, and the
+count over every extension. On it the five consumers with `hW` gone and `IsProper` replaced by `IsProjectiveOver`:
+`ramanujan_of_weil_curve`, `ramanujan_of_pointCount_curve`, `ramanujan_of_weil_kummer_curve`,
+`eichlerCorrespondence_of_pointCount_curve`, `eichlerCorrespondence_of_tate_lefschetz_curve` (each proof its original's with
+`hW F X 1` replaced).
+
+**What it teaches.** AxiomMath's statement in dimension one is the tree's zeta-function theorem read through point counts over
+arbitrary extensions: the zeta function sees only the chosen extension of each degree, and finite fields of one degree are one
+field over `k`. Every theorem of the tree that assumed the Weil conjectures assumed them only for curves, and the tree proved
+that case in November. AxiomMath's general proof (`Ports/AxiomWeil`, 20,501 files at a newer Mathlib) is needed only for
+`d ≥ 2`, which no theorem of the tree uses, and to drop projectivity.
+
+**Not trivial.** The hypotheses are satisfiable (any smooth projective curve, e.g. `ℙ¹`), and the conclusion is the point-count
+identity over every finite extension, from the zeta factorization. **Open:** proper ⟹ projective for curves over a field (so
+the consumers' original `IsProper`); the input of the doors, Eichler–Shimura's count of `X₀(q)` mod `ℓ` as a scheme.

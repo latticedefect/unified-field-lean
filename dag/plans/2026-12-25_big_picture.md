@@ -5138,3 +5138,16 @@ Tom: "we should have this as well with icosians and isoawa cylcotomic functions"
 **What is proved.** The tree's icosian tower (21 November) is the tower of fields `ℚ(ζ_5) ⊂ ℚ(ζ_25) ⊂ ℚ(ζ_125) ⊂ ⋯`, with 2 a primitive root at every level (`RH.IcosianTower.two_order`). The tower of 5 from the Collatz work is that same fact (`tower_order_is_icosian`), and 3 is a primitive root at every level too (`three_order`), so both 2 and 3 stay inert all the way up (`three_inert`). Each field in the tower has a Frobenius at 2 and at 3 (`frobAt`). A loop's gap is divisible by `5^{n+1}` exactly when Frobenius at 2 to the power `K` equals Frobenius at 3 to the power `m` on the `n`-th field (`frob_pow_eq_iff`), so the power of 5 in the gap is how far up the tower the two agree (`gap_depth`), and at each of those fields the loop must pass the test of powers of 2 (`cycle_icosian`). The loop `1 → 2 → 1` is on no field of the tower (`trivial_cycle_off_tower`).
 
 **What is not proved.** Anything about the icosian classes over these fields, or the tree's open Iwasawa statement `IwasawaZero`.
+
+### 10.160 The 27th: the Weil conjectures for curves in AxiomMath's form, from the tree's own proof
+
+Tom: "did you even try and wire and solve", "okay so can we try". `WeilCurves/WeilCurves.lean` (13 declarations, standard axioms).
+
+**What is proved.** AxiomMath's LeanEval statement of the Weil conjectures, at dimension one, for every smooth projective
+geometrically irreducible curve over a finite field (`RH.WeilCurves.weilConjectures_curve`), from the tree's Prove2me theorem on
+the zeta function. The bridge is that the number of points over any extension of degree `m` is the zeta function's `N_m`
+(`natCard_over_eq_pointCount`). With it the tree's five Ramanujan theorems that assumed the Weil conjectures hold for projective
+curves with no such hypothesis.
+
+**What it teaches.** The tree only ever needed the curve case, and had it. AxiomMath's 20,000-file proof matters only for higher
+dimension.

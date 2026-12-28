@@ -15302,6 +15302,8 @@ import Vendor.Whole.Dec27.GLnPolarized.CompactRoute
 import Vendor.Whole.Dec27.GLnPolarized.Axioms.CompactRoute
 import Vendor.Whole.Dec27.GLnPolarized.CompactZeros
 import Vendor.Whole.Dec27.GLnPolarized.Axioms.CompactZeros
+import Vendor.Whole.Dec27.WeilCurves.WeilCurves
+import Vendor.Whole.Dec27.WeilCurves.Axioms.WeilCurves
 import Vendor.Whole.Dec27.Collatz.LogFormAbc
 import Vendor.Whole.Dec27.Collatz.Axioms.LogFormAbc
 import Vendor.Whole.Dec27.Collatz.CycleStaircase

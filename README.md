@@ -2015,6 +2015,14 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   on Ramanujan for the Hecke roots, and with it the zeros of their completed functions are on the line given the functional
   equation (`RH.GLnPolarized.Compact.zeros_on_line_of_unitary`). The tree's Maass waves have no realization and are not reached.
 
+- **The Weil conjectures for curves in AxiomMath's form, and Ramanujan from them with no hypothesis.** The tree's
+  `WeilConjecturesStatement` (AxiomMath's LeanEval `weil_conjectures`) was a hypothesis of five Ramanujan theorems, each using it
+  only for a curve. For a smooth projective geometrically irreducible curve over a finite field its `d = 1` case follows from
+  the tree's own `RH.P2M.WeilConjectures.weil_conjectures_curves` (`RH.WeilCurves.weilConjectures_curve`: `A = ({1}, α₁, {q})`,
+  the point count over every finite extension, `α₁` Galois-stable and integral), so `ramanujan_of_weil_curve`,
+  `ramanujan_of_pointCount_curve`, `ramanujan_of_weil_kummer_curve` and the Eichler doors
+  `eichlerCorrespondence_of_pointCount_curve`, `eichlerCorrespondence_of_tate_lefschetz_curve` hold with no Weil hypothesis.
+
 ## The mathematics
 
 **One quadratic at each prime.** At a prime `q` take `X² − λX + q`. Its two roots are read in several ways, and each reading
