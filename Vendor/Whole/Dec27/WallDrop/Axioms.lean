@@ -4,6 +4,7 @@ import Vendor.Whole.Dec27.WallDrop.Corner
 import Vendor.Whole.Dec27.WallDrop.WallFlux
 import Vendor.Whole.Dec27.WallDrop.OneTwist
 import Vendor.Whole.Dec27.WallDrop.Fourth
+import Vendor.Whole.Dec27.WallDrop.ThinReach
 
 /-! Axioms of every theorem of `WallDrop`. -/
 
@@ -111,3 +112,28 @@ import Vendor.Whole.Dec27.WallDrop.Fourth
 #print axioms RH.WallDrop.wall_every
 #print axioms RH.WallDrop.slip_first_six
 #print axioms RH.WallDrop.wall_first_seven
+#print axioms RH.WallDrop.half_c0
+#print axioms RH.WallDrop.chi_one
+#print axioms RH.WallDrop.mean_free
+#print axioms RH.WallDrop.cHat_one_sq_le
+#print axioms RH.WallDrop.rate_pos
+#print axioms RH.WallDrop.rate_lt_one
+#print axioms RH.WallDrop.one_link
+#print axioms RH.WallDrop.continuous_pass
+#print axioms RH.WallDrop.held_eq
+#print axioms RH.WallDrop.Loose.tail
+#print axioms RH.WallDrop.continuous_held
+#print axioms RH.WallDrop.held_blind
+#print axioms RH.WallDrop.mean_held
+#print axioms RH.WallDrop.loose_loop
+#print axioms RH.WallDrop.straight_length
+#print axioms RH.WallDrop.path_straight
+#print axioms RH.WallDrop.straight_mem
+#print axioms RH.WallDrop.line_far
+#print axioms RH.WallDrop.straight_loose
+#print axioms RH.WallDrop.straight_loop
+#print axioms RH.WallDrop.mixed_loops
+#print axioms RH.WallDrop.bigMean_sq_le
+#print axioms RH.WallDrop.rate_pow_le
+#print axioms RH.WallDrop.thin_total
+#print axioms RH.WallDrop.thin_floors

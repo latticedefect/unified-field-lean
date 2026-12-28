@@ -5242,3 +5242,15 @@ and abc makes the product of those primes nearly as large as `2^k` (`frobWord_eq
 
 **What is not proved.** Either half of the conjecture. A set of density zero need not be empty, and what decides it is the
 one part of a pattern that does depend on the order of its steps: the sum that the `+1`s leave behind.
+
+### 10.168 The 27th, LXXXVIII: where fine lines end, and what the defect still lacks to make mass
+
+Tom: "yeah unless a defect no mass .. launch 2 agents and see .. I don't think it's trivial but you're missing something"; "I mean solve it". `WallDrop/ThinReach.lean` (25 theorems, standard axioms, built under memguard). The gap at weak coupling is not proved.
+
+**The result.** Colour carried along the fine links of the lattice is lost after a length of about `β`, whether it goes along one line or is averaged over many (`straight_loop`, `mixed_loops`): the mean of `½tr` of the loop, squared, is at most `((6β + 1)/(6β + 4))ⁿ` after `n` links. So the floors proved in 10.165 add up, over every doubling there is, to at most about `(2/9) log₂ β` (`thin_floors`), where weak coupling asks for the size `β`. That bound cannot be carried further on fine lines; before, this was only expected.
+
+**Why.** Each link jitters by itself when the others are held. Links on different plaquettes jitter independently, and the lengths of quaternions multiply.
+
+**What it teaches.** The loop opens because of the jitter, and light's would too. So the opening of a loop is not the defect. The defect is what does not commute, and even that is not enough by itself: with enough quarks the colours still do not commute and there is no mass, because the screening wins. Without the defect there is no mass; with it, the mass depends on the defect being larger than the screening.
+
+**What is open.** OpenAI's blocking averages the links and makes them rotations again, and follows the coupling down to 650000. Below that the open statement is a comparison: what is left of a twist's stiffness against the stiffness of the blocked field. Then the states without flux.

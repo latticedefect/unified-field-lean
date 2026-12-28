@@ -696,6 +696,12 @@ same object:
   Wilson's own action along the wall loses at least `5` for each block there (`wall_fourth`), but light shares that. The
   range is about `½ log₂ β` doublings, from a mean plaquette of at least `1 − (12 + log β)/β` (`mean_sharp`); a gap at
   weak coupling asks for of the size `β` of them, and that is open.
+- **Colour carried on the fine links is lost after a length of about `β`, along one line or averaged over many.** In
+  Wilson's SU(2) state on the four-dimensional lattice, at every coupling and every size, a loop with a straight stretch
+  of `n` links has `⟨½tr⟩² ≤ ((6β + 1)/(6β + 4))ⁿ`, and so has every average of such loops (`straight_loop`,
+  `mixed_loops`). So the floors proved for the twist above add up, over all doublings, to at most about
+  `(2/9) log₂ β` (`thin_floors`). Past that the links have to be averaged and made rotations again at each scale. The gap at weak
+  coupling stays open.
 - **At every electric coupling there is a gap, if the magnetic one is small.** Give the plaquettes between time slices
   and those inside a slice two couplings, `β` and `s`. For every SU(N) and every `β ≥ 0` the four-dimensional step has
   the ratio `1 − e^{−4β}/2` at every side whenever `512 s ≤ e^{−4β}` (`wilsonSplit_hasRatio`). Wilson's theory is

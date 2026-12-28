@@ -4943,3 +4943,26 @@ numbers whose words never let them drop.
 `N ∣ G ⟺ N² ∣ 16 (3^m G 2^k)²` for `N` prime to 6; `abc_frey_legs` is OpenAI's abc, the radical being the product of the
 legs by definition. **Not here:** `NoNontrivialCycle`, `NoDivergence`; density zero is not emptiness, and no bound on `S`
 contradicts abc's primes.
+
+## 139. Where fine lines end, and what the defect still lacks to make mass, 2026-12-27
+
+Tom: "yeah unless a defect no mass .. launch 2 agents and see .. I don't think it's trivial but you're missing something"; "I mean solve it"; "they should be looking and trying to find". `Vendor/Whole/Dec27/WallDrop/ThinReach.lean`, `RH.WallDrop`, 25 theorems with `#print axioms`, standard axioms. **The gap at weak coupling is not proved.**
+
+**In Lean**, Wilson's SU(2) state on `(ℤ/L)⁴`, every `β > 0`, every `L`:
+- `one_link`: the other links held, the mean of a link is a rotation times `m`, `m² ≤ (6β + 1)/(6β + 4)`.
+- **`loose_loop`**: a loop through `n` links, no two on one plaquette, has `⟨½tr⟩² ≤ ((6β + 1)/(6β + 4))ⁿ`. `straight_loop`: a straight stretch of `n` links is enough. `mixed_loops`: the same for every average of such loops.
+- **`bigMean_sq_le`**: the big plaquette of side `n` made of fine lines has `M² ≤ ((6β + 1)/(6β + 4))ⁿ`.
+- **`thin_total`**, `thin_floors`: over all the doublings together `∑ M² ≤ K + 1` with `2ᴷ ≥ 2β + 2`, so the floors of `one_twist` add up to at most `(2/9)(K + 1)`. These are the bounds from below; the drops themselves are not bounded from above here.
+
+This replaces the "expected" of §136: thin lines end at the length `β`, and averaging over many fine paths does not help. The tree and ym_gap had no decay of a Wilson loop at every coupling. It is a perimeter bound (Simon and Yaffe's), from above; no area law.
+
+**What was missed** (the two readings of the tree by agents, checked here in the Lean; the arguments below are on paper, not in Lean):
+- **A loop that opens is not the defect.** The bound above uses the plaquettes at a link and nothing of the colours, and the same argument would open the loops of light. `TwoDefects` said the opening alone cannot be enough.
+- **The averaged blocking is done above `bar`.** OpenAI's step averages many transported lines and makes them rotations again (`YM/RG/Block.lean`, `prediction`), and the fall of the coupling is proved at every level down to `bar > 650000` (`History.Transfer`, `Running`, `reaches`). A drop for averaged links at weak coupling would prove that again. What is open is below `bar`.
+- **The slip alone is not enough: the test of matter.** `slip_drop` uses that the colours do not commute and that the force on a link is bounded. Both stay true with many flavours of quarks, where the coupling is expected not to run and there is no mass. To one loop the slip is the 4 of `11/3 = 4 − 1/3`; the screening is what is left out. So "no defect, no mass" holds one way only, and a proof has to compare the slip with the screening.
+- **The rotor proof does not go across, for a reason of symmetry.** For the rotors a turn by any angle is a symmetry, so its response can be small. For the links only the half turn `−1` is. A plane of links turned by an angle between costs something for each unit of its area, so the response at the angles between grows like `L²`. The route "small response at every angle, so the flips are not seen" (`ratio_of_curvature` on `SlicePath.turned`) has a hypothesis that fails on large boxes.
+- **One more test: two phases.** The SU(2) adjoint action has colours that do not commute and a first order line where two phases stand together and no box is pure (ym_gap `ModelRate.lean`; the line itself is numerics). So the states without flux are not a technicality: they are where such a line would show.
+
+**The open statement for the running, as it stands now.** Take one twist whose variance is at most `C β`, and a chain of blockings by averages. At each scale the slip of the blocked field takes at least a fixed amount from the twist if the twist still has at least a fixed part of the blocked field's own stiffness. With that, `ScaleSplit.scales_le` says that the blocked loop opens after at most `C' β` doublings. That the twist keeps that part while the loop is closed is open; it is false with enough matter, so it must use the pure gauge theory. After it: from the opened loop to a pure box, where the states without flux need their own bound.
+
+**Tests a proof has to pass:** light (U(1)), the running (`blocked_length_unbounded`), matter, two phases.
