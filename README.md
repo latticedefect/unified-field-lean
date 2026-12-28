@@ -1186,6 +1186,12 @@ same object:
   is a Banach fixed point (`unit_root`), with Newton slopes `0, 1` equal to the Hodge numbers exactly at the ordinary
   curves (`ordinary_iff_unit_root`). At the primes of `ABC` the Frey curve is a Tate curve, its parameter the FLT tree's
   Banach fixed point (`frey_tateParameter`). Written up in [note 7 §9](docs/notes/07_every_state_a_curve.md).
+- **Frobenius is divisible by `p` on `F¹`.** Over `ℤ[ω]`, `ω² = aω − p`, the eigenline of `ω` is the universal `F¹`
+  line (`RH.FrobeniusCount.universal_F1`). The complex embedding with `Im > 0` sends it to `dz`, the Hodge `(1,0)` line
+  (`complex_F1`). The slope-1 embedding into `ℚ_p`, from the Banach unit root, sends it to a line where Frobenius is `p`
+  times a unit (`frobenius_F1_divisible`). On `H^{s,t}` Frobenius is divisible by exactly `p^s`
+  (`frobenius_Hpq_slope`). So at an ordinary prime the Hodge filtration is the slope filtration. Written up in
+  [note 7 §9](docs/notes/07_every_state_a_curve.md).
 - **For the first object, every statement of the picture is a theorem.** The tree holds 86 theorems of the form "the
   Riemann hypothesis holds exactly when `X`", written in October and November with `X` a statement about holes, light
   cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of all 86 against the

@@ -256,6 +256,17 @@ tree.
     (`supersingular_slope`).
   - At a prime of `ABC` the Frey curve has `|j|_p > 1` (`frey_norm_j`). So its Tate parameter, the Banach fixed point of
     FLT's `jInversionStep`, exists (`frey_tateParameter`). The node of §8 is its reduction.
+- **`F¹` and the slopes** (`Dec28/FrobeniusCount/HodgeSlope.lean`). Frobenius generates `ℤ[ω]`, `ω² = aω − p`. Over it
+  the companion Frobenius has the universal `F¹` line, the eigenline of `ω` (`universal_F1`), and its conjugate, the
+  eigenline of `ω̄ = a − ω` (`universal_gr0`).
+  - The complex embedding `ω ↦ π` (the root with `Im π > 0`, `hodge_unique`) sends them to `dz` and `dz̄`:
+    `F¹ = H^{1,0}` (`complex_F1`).
+  - The slope-1 embedding `ω ↦ w = p/u` (the one with `‖ψ ω‖ < 1`, `slope_one_unique`) sends `F¹` to a line on which
+    Frobenius is `p · u⁻¹` with `‖u⁻¹‖ = 1`: **Frobenius is divisible by `p` on `F¹`** (`frobenius_F1_divisible`). On the
+    conjugate line it is the unit `u` (`frobenius_gr0_unit`).
+  - On `H^{s,t}` Frobenius acts by the image of `ω^s ω̄^t`, whose slope-1 image has norm `p^{−s}`
+    (`frobenius_Hpq_slope`). So on `F^i` it is divisible by `p^i`: Mazur's theorem in the model, with the Newton and
+    Hodge polygons equal.
 - **The Satake angle.** No power of `π/π̄` is one exactly when no Lucas number `U_d(a, q)` vanishes
   (`hgen_iff_lucasU`). At `a = 2√q cos θ` this says no `sin dθ` vanishes, i.e. `θ/π` is irrational (`hgen_iff_angle`,
   through `RH.LucasDiophantine.lucasU_rotation`). So the Frobenius angle of every ordinary elliptic curve over a finite
@@ -349,6 +360,7 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
 | `t = a_p` and `#Fix(π) = d(1 − π)`, no hypothesis | `frobeniusTrace_eq_traceOfFrobenius`, `card_fixed_eq_deg` | `Dec28/FrobeniusCount/FixedPoints.lean` |
 | Frobenius with `a_p` on `W(k)`, `T_ℓ`, `E[ℓ]` | `frobenius_charPoly_ap`, `frobenius_quadratic_tate_ap`, `galois_companion_ap` | `Dec28/FrobeniusCount/Joins.lean` |
 | unit root by Banach; Newton slopes = Hodge numbers iff ordinary; Frey Tate parameter | `unit_root`, `ordinary_iff_unit_root`, `frey_tateParameter` | `Dec28/FrobeniusCount/UnitRoot.lean` |
+| Frobenius is `p`·unit on `F¹`, a unit on `F⁰/F¹`, `p^s`·unit on `H^{s,t}` | `frobenius_F1_divisible`, `frobenius_gr0_unit`, `frobenius_Hpq_slope`, `slope_one_unique`, `complex_F1` | `Dec28/FrobeniusCount/HodgeSlope.lean` |
 
 ## What is not proved
 
@@ -370,6 +382,10 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
 - **Supersingular curves.** `hgen` excludes them. There a power of Frobenius is a scalar, and `NS(E × E)` has rank 6,
   more than `h^{1,1} = 4`, so no complex torus models it.
 - **Serre's open image theorem** is cited. No Lean on disk states it.
+- **Which embeddings pair.** In the model the complex embedding (`Im > 0`) and the slope-1 embedding (`‖·‖_p < 1`) are
+  each canonical, and the theorems say what each does to the same universal line. That they correspond under an
+  isomorphism `ℂ ≅ ℚ̄_p`, so that `F¹ = H^{1,0}` of the canonical lift is the slope-1 line, is the content of Mazur's
+  comparison. Its proof, through crystalline cohomology, is not in the tree.
 - **A basis of `T_ℓ`.** The companion basis is built on `E[ℓ]`. The relation `σ² − tσ + p = 0` holds on all of `T_ℓ`,
   but no `ℤ_ℓ`-basis of `T_ℓ` is constructed.
 - **Eichler–Shimura.** That the network's states are Frobenius traces of curves, and not only of the model's

@@ -5476,3 +5476,14 @@ its own orbit (`collatz_iff_loop`).
 **What it says.** A counterexample, a second loop or an escaping orbit, would leave a least number that sits at or below the loop
 point of every shrinking prefix of its orbit (`least_below_loops`). Whether a prefix shrinks depends only on its counts; where its
 loop point sits depends on the order of its steps.
+
+### 10.185 The 28th: Frobenius is divisible by `p` on `F¹`
+
+Tom: "Join F¹ to the slopes", "Prove Frobenius is divisible by p on F¹ = span(dz) via the slope-1 embedding". `FrobeniusCount/HodgeSlope` (28 theorems with `#print axioms`, standard axioms, built under memguard); note 7 §9.
+
+**One ring element, two readings.** Over `ℤ[ω]`, `ω² = aω − p`, the companion Frobenius has the universal `F¹` line, the `ω`-eigenline (`universal_F1`).
+- The complex embedding (`Im > 0`, `hodge_unique`) sends it to `dz`, the Hodge `(1,0)` line (`complex_F1`).
+- The slope-1 embedding (`‖·‖_p < 1`, `slope_one_unique`, from the Banach unit root) sends it to a line where Frobenius is `p` times a unit (`frobenius_F1_divisible`).
+- On the conjugate line Frobenius is a unit (`frobenius_gr0_unit`). On `H^{s,t}` it is divisible by exactly `p^s` (`frobenius_Hpq_slope`).
+
+So at an ordinary prime the Hodge filtration is the slope filtration: Mazur's theorem in the model. The comparison `ℂ ≅ ℚ̄_p` that pairs the two embeddings geometrically is not in the tree.

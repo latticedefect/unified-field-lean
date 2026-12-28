@@ -5444,3 +5444,26 @@ with `n ≤ 10⁶`, `k ≤ 40`: the criterion and the orbit agree in every case.
 
 **Triviality.** `loop_identity` is `orbit_affine` rearranged; the criterion is the sign of `2^k (T^k(n) − n)` and division by
 `2^k − 3^m`. What is new is the reduction stated on the loop point. **Not here:** a bound placing every `n ≥ 2` above some loop point.
+
+## 156. Frobenius is divisible by `p` on `F¹`: the Hodge filtration joined to the slopes, 2026-12-28
+
+Tom: "Join F¹ to the slopes", "Prove Frobenius is divisible by p on F¹ = span(dz) via the slope-1 embedding". `Vendor/Whole/Dec28/FrobeniusCount/HodgeSlope.lean`, `RH.FrobeniusCount`, 28 theorems with `#print axioms`, standard axioms, built under `scripts/memguard.sh`. Note 7 §9; `docs/notes/check/EveryStateACurve.lean` prints 83 headline theorems, all standard.
+
+**Found and used.** Mathlib's `QuadraticAlgebra.lift` and `algHom_ext`; `RH.LucasDiophantine.omega_root`; `HodgeRing.frob`, `e`, `eb`, `Fr_Hpq`; `HodgeRoot.band_iff_holeShape_root`, `holeShape_add_conj`, `holeShape_mul_conj`; the Banach unit root `unit_root` (§152).
+
+**The universal `F¹`.** The companion Frobenius works over any ring (`frobR`, equal to the model's `frob` over `ℂ`, `frob_eq_frobR`), and `(λ − a)α + β` is an eigenvector with eigenvalue `λ` for every root `λ` (`frobR_eR`). Over `ℤ[ω] = QuadraticAlgebra ℤ (−p) a` this gives the `ω`-eigenline and the `ω̄`-eigenline (`universal_F1`, `universal_gr0`). Base change carries them along any ring map (`map_eR`).
+
+**The two embeddings.**
+- `ψC : ω ↦ π`, the only embedding with `Im ψ ω > 0` (`hodge_unique`). It sends the `ω`-line to `dz` and the `ω̄`-line to `dz̄`: `F¹ = H^{1,0}` (`complex_F1`).
+- `ψp : ω ↦ w = p/u`, the only embedding into `ℚ_p` with `‖ψ ω‖ < 1` (`slope_one_unique`).
+
+**The theorems.**
+- **`frobenius_F1_divisible`**: `ψp` sends `F¹` to the `w`-eigenline, and there Frobenius is `p · u⁻¹` with `‖u⁻¹‖ = 1`.
+- `frobenius_gr0_unit`: on the conjugate line it is the unit `u`.
+- **`frobenius_Hpq_slope`**: on `H^{s,t}` of the corner Frobenius acts by `ψC(ω^s ω̄^t)`, and `‖ψp(ω^s ω̄^t)‖ = p^{−s}`. So on `F^i` it is divisible by `p^i`.
+
+**What it teaches.** One ring element `ω` carries both structures. Read in `ℂ` through `Im > 0`, its eigenline is the Hodge `(1,0)` line. Read in `ℚ_p` through `‖·‖ < 1`, it is the line where Frobenius is `p` times a unit. At an ordinary prime the Hodge filtration is the slope filtration: Mazur's theorem in the model, with the Newton polygon equal to the Hodge polygon.
+
+**Triviality.** Given the two embeddings, the eigenline statements are short. The content is that both embeddings exist and are unique: the complex one by the band, the slope-1 one by Banach's fixed point. Then each eigenvalue has its exact `p`-adic size: `p · unit` on `F¹`, a unit on `F⁰/F¹`, and `p^s` on `H^{s,t}`.
+
+**Not here.** That `ψC` and `ψp` correspond under an isomorphism `ℂ ≅ ℚ̄_p` for the canonical lift, so that the geometric `H^{1,0}` is the slope-1 line. This is Mazur's comparison, proved through crystalline cohomology, which is not in the tree. In the model the pairing is the statement that both embeddings act on the same universal line.

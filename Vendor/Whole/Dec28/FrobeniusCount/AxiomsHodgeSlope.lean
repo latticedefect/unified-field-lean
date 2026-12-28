@@ -1,0 +1,30 @@
+import Vendor.Whole.Dec28.FrobeniusCount.HodgeSlope
+
+#print axioms RH.FrobeniusCount.frobR_α
+#print axioms RH.FrobeniusCount.frobR_β
+#print axioms RH.FrobeniusCount.frobR_eR
+#print axioms RH.FrobeniusCount.map_eR
+#print axioms RH.FrobeniusCount.frob_eq_frobR
+#print axioms RH.FrobeniusCount.e_eq_eR
+#print axioms RH.FrobeniusCount.omega_root'
+#print axioms RH.FrobeniusCount.star_omega
+#print axioms RH.FrobeniusCount.star_omega_root
+#print axioms RH.FrobeniusCount.universal_F1
+#print axioms RH.FrobeniusCount.universal_gr0
+#print axioms RH.FrobeniusCount.map_omega_root
+#print axioms RH.FrobeniusCount.shape_mul_self
+#print axioms RH.FrobeniusCount.ψC_omega
+#print axioms RH.FrobeniusCount.ψC_star_omega
+#print axioms RH.FrobeniusCount.complex_F1
+#print axioms RH.FrobeniusCount.hodge_unique
+#print axioms RH.FrobeniusCount.uroot_norm
+#print axioms RH.FrobeniusCount.wroot_norm
+#print axioms RH.FrobeniusCount.uroot_add_wroot
+#print axioms RH.FrobeniusCount.uroot_mul_wroot
+#print axioms RH.FrobeniusCount.wroot_mul_self
+#print axioms RH.FrobeniusCount.ψp_omega
+#print axioms RH.FrobeniusCount.ψp_star_omega
+#print axioms RH.FrobeniusCount.slope_one_unique
+#print axioms RH.FrobeniusCount.frobenius_F1_divisible
+#print axioms RH.FrobeniusCount.frobenius_gr0_unit
+#print axioms RH.FrobeniusCount.frobenius_Hpq_slope
