@@ -91,7 +91,7 @@ HPAPERS = [
                ('(2.15)–(2.17)', 'Misner\'s triangle', ['table_subset_hzTable'], 'obj', 'the tree proves only that the table lies inside it'),
                ('Fig. 3', 'the three walls', ['hz_walls', 'hecke_wave_hz'], 'sub', ''),
                ('(5.33)', 'the epochs before and after a bounce', ['hz_bounce'], 'same', ''),
-               ('Table 1', 'q_in/q_out for M1–M7', ['bkl_era'], 'computed', 'from M2 alone the BKL map gives M3–M7 to the digits printed (the reader\'s arithmetic); M1, which the paper calls least accurate, does not fit'),
+               ('Table 1', 'q_in/q_out for M1–M7', ['table_one', 'bkl_even'], 'sub', 'from M2 alone the BKL map gives M3–M7 to five or six digits, what M2\'s printed digits allow; M1, which the paper calls least accurate, does not fit'),
                ('§2.4', 'interiors oscillating between p_t = −⅓ and 1', ['kasner_zero', 'schwarzschild_j'], 'obj', 'mass inflation runs between j = 1728 and the cusp j = ∞'),
                ('(5.3)', 'Δ = 3/2 − iμ', ['hz_principal_series', 'selberg_iff'], 'same', ''),
                ('§6 (speculative)', 'automorphic forms of the billiard, zeros on a line', ['waves_and_cycles', 'bounce_strip'], 'sub', 'on the 4D table; their billiard is the six-fold cover')],
@@ -233,6 +233,8 @@ BODY = r'''
     <li><b>Their gases are the table's corners.</b> De Clerck, Hartnoll and Yang's two simplest complex primon gases are the ℍ² Eisenstein series at the corners i and ρ of Hartnoll and Yang's own table
     ({{mass_primon}}), and their zeros are proved on the line ({{dchy_gaussian}}, {{dchy_eisenstein}}).</li>
     <li><b>Their table, in the kernel.</b> The first column of the adelic sigma model's Table 1 at p = 3 is a list of kernel values ({{eichler_link_six}}).</li>
+    <li><b>Their numerical table, predicted.</b> In the veiled paper's Table 1, M2's ratio and the BKL map give the rows M3–M7 to five or six digits ({{table_one}}): an era of one
+    epoch, one of two, then an era of eleven with a magnetic bounce every other epoch ({{bkl_even}}). Their M-theory interior bounces by BKL's map.</li>
     <li><b>Schwarzschild, then flat.</b> The Schwarzschild interior is the epoch u = 1, the curve j = 1728 ({{kasner_one}}, {{schwarzschild_j}}), and the epoch after it is the flat one, their resonant
     α = 0 ({{bkl_one}}).</li>
   </ul>
@@ -240,8 +242,6 @@ BODY = r'''
   <ul class="open">
     <li><b>Abramov's formula.</b> Lévy's constant per era ({{levy_orbit}}) against the papers' time per epoch, T(m) ∼ m/log m, and the banners' mixing time: Abramov's identity ties era to flow time
     (about 2.37 units of τ per era) and is not in the Lean.</li>
-    <li><b>The veiled Table 1.</b> From the single bounce M2 the BKL map gives the paper's M3–M7 to the digits printed: one eleven-epoch era with a magnetic bounce every other epoch. That is the reader's
-    arithmetic; written in Lean it would predict a numerical table of the paper from one of its rows.</li>
     <li><b>Hearing the eras.</b> On Hartnoll and Zhiboedov's picture each band of overtones hears one epoch; the tree's {{convergent_era}} then says the bands spell out the continued fraction of u. Stated
     for quasinormal modes this needs a wave equation on the black hole, which the tree does not have.</li>
     <li><b>The ℍ³ rung.</b> A Bianchi cusp form with its Euler product and reflection; on ℍ³ the reflection does not commute with the Hecke operators, so the gas belongs to the eigenform, not the billiard

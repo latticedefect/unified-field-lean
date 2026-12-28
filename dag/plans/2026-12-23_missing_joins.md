@@ -6691,3 +6691,19 @@ Tom: "Lean: every billiard epoch violates Turok's free boundary, from kasner_not
 **What it teaches.** The free boundary, on power laws, is `∑ pᵢ > 1`, and the vacuum Kasner circle `∑ pᵢ = 1` is exactly its edge, where `K^i_i μ_t` is the constant `pᵢ`. So Turok's bang and Hartnoll and Yang's billiard exclude each other, from Einstein's equations, at every epoch of every history. The exclusion is not exactly the billiard: the stiff isotropic universe sits on the same edge.
 
 **Triviality.** `epoch_freeQuantity` is `kasner_not_free` once `K` and `μ` are computed; the computation from the metric and the `iff` at `∑ p = 1` are what is new. `K` is the slice's for unit lapse and zero shift, on the time axis. **Not here:** inhomogeneous metrics, the paper's `pᵢ(x)`, the solution between epochs.
+
+## 194. The BKL map predicts Hartnoll and Zhiboedov's Table 1 from its second row, 2026-12-28
+
+Tom: "Lean: the BKL map from M2 gives the veiled paper's rows M3–M7". `Vendor/Whole/Dec28/VeiledTable/VeiledTable.lean`, `RH.VeiledTable`, 7 theorems and 1 definition with `#print axioms` (`Axioms.lean`), standard, built under memguard.
+
+**What was there.** Table 1 of arXiv:2611.41791 (p. 19): `q_in/q_out` of the magnetic bounces M1–M7 of a numerical solution, `26.81432` for M2 and `1.480897, 1.630756, 1.913094, 2.628063, 6.966583` for M3–M7; footnote 2 (p. 18): `q_in/q_out = ((u + 1)/(u − 1))²`. The paper never applies the bounce map to the table. In the tree: `RH.BilliardBound.bkl`, `bkl_of_two_le`, `bkl_of_lt_two`, `RH.GravityLaw.GaussErgodic.bkl_iterate_sub`. The reader (`literature/papers/hartnoll2026veiledbkl.md`) found M2 predicts M3–M7.
+
+**In Lean.**
+- `qRatio u = ((u + 1)/(u − 1))²`; **`qRatio_anti`**: decreasing on `u > 1`.
+- **`bkl_three`**: for `4/3 < u < 3/2`, `bkl³ u = (u − 1)/(3 − 2u)`; **`bkl_even`**: the epochs `4, 6, …, 12` bounces later are that minus `1, 3, 5, 7, 9`.
+- **`m2_epoch`**: a `u` whose ratio is M2's printed value to its last digit lies in `[1.4786687, 1.4786689]`; **`m2_epoch_exists`**.
+- **`table_one`**: for every such `u`, the ratios of the epochs `4, 6, 8, 10, 12` bounces later are M3–M7 within `5·10⁻⁶, 8·10⁻⁶, 1.5·10⁻⁵, 5·10⁻⁵, 5·10⁻⁴`.
+
+**What it teaches.** From `u = 1.47867` the BKL map makes an era of one epoch, one of two, then one of eleven, `u = 11.21994, 10.21994, …`, and the table's M3–M7 are its epochs `10.21994, 8.21994, …, 2.21994`, every other one. The paper's numerical bounces follow BKL's map, and inside the long era every other bounce is magnetic. Precision: the step `u ↦ (u − 1)/(3 − 2u)` multiplies M2's rounding by about 550, so the agreement is to five or six digits, what M2's printed digits allow; the reader's "to the digits shown" was slightly too strong at M3.
+
+**Triviality.** `bkl_three`, `bkl_even` are the map applied twelve times; `table_one` is interval arithmetic. Not put in: the paper's numbers, and that one parameter fits all six rows. **Not here:** which bounces are magnetic (read from the table); the veil positions.

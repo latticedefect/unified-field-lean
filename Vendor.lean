@@ -15491,6 +15491,8 @@ import Vendor.Whole.Dec28.TauSheaf.Axioms.TauSheaf
 import Vendor.Whole.Dec28.TauSheaf.TauSheaf
 import Vendor.Whole.Dec28.PotentialJoin.Axioms.PotentialJoin
 import Vendor.Whole.Dec28.PotentialJoin.PotentialJoin
+import Vendor.Whole.Dec28.DensityFabric.DensityFabric
+import Vendor.Whole.Dec28.DensityFabric.Axioms
 import Vendor.Whole.Nov17.YmGapNewer.MassGap
 import Vendor.Whole.Nov17.YmGapNewer.PhaseUniqueness
 import Vendor.Whole.Nov17.YmGapNewer.EnergyGap
@@ -15525,6 +15527,7 @@ import Vendor.Whole.Dec28.CollatzTable.TwoThreeFive
 import Vendor.Whole.Dec28.CollatzTable.FrobeniusAngle
 import Vendor.Whole.Dec28.CollatzTable.LevelCurve
 import Vendor.Whole.Dec28.FreeBoundary.EpochsNotFree
+import Vendor.Whole.Dec28.VeiledTable.VeiledTable
 import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
 import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin
 import Vendor.Whole.Dec28.SqrtNegSeven.SqrtNegSeven

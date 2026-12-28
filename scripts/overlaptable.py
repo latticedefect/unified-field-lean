@@ -79,6 +79,7 @@ NAMEFILE = {
     'krein_kappa_self': 'Nov17/GhostHost', 'weakGhost_nonneg': 'Nov17/GhostHost', 'krein_null_of_eigen': 'Nov17/GhostHost',
     'dirac_iff': 'Dec26/DiracTwistor/GammaMatrices', 'parabolic_pairing': 'Dec21/FrontierDeSitter/WallLattice',
     'split_gram': 'Dec21/FrontierDeSitter/WallLattice', 'inflate_eigen': 'Dec25/PenroseTiles/PenroseTiles',
+    'table_one': 'Dec28/VeiledTable/VeiledTable', 'bkl_even': 'Dec28/VeiledTable/VeiledTable',
     'epoch_not_free': 'Dec28/FreeBoundary/EpochsNotFree', 'history_not_free': 'Dec28/FreeBoundary/EpochsNotFree',
     'kasner_free_iff': 'Dec28/FreeBoundary/EpochsNotFree', 'kasner_freeQuantity': 'Dec28/FreeBoundary/EpochsNotFree',
     'stiff_not_free': 'Dec28/FreeBoundary/EpochsNotFree', 'radiation_free_metric': 'Dec28/FreeBoundary/EpochsNotFree',

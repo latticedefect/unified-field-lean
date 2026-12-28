@@ -13,7 +13,6 @@
 -- module Vendor/Whole/Dec21/BilliardBound/WaveDoor.lean 87024bd42583a2e6
 -- module Vendor/Whole/Dec22/HartnollAdelic/AE3Walls.lean 32e55c4b1e007046
 -- module Vendor/Whole/Dec22/HartnollAdelic/BianchiHecke.lean a7cb558b5900b48b
--- module Vendor/Whole/Dec22/HartnollAdelic/CMEpochs.lean a1240acd7a592b8b
 -- module Vendor/Whole/Dec22/HartnollAdelic/GaussMeasure.lean d6631ea0b654ac5f
 -- module Vendor/Whole/Dec22/HartnollAdelic/HYLevel.lean 01b30693032519e7
 -- module Vendor/Whole/Dec22/HartnollAdelic/HeckeDirichlet.lean 9a89b19298a03c2c
@@ -57,6 +56,7 @@
 -- module Vendor/Whole/Dec28/CollatzTable/CollatzTable.lean 91935f7c51d1c677
 -- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 16727d50c2742894
 -- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
+-- module Vendor/Whole/Dec28/VeiledTable/VeiledTable.lean 2d8d972599a03896
 -- module Vendor/Whole/Nov07/KerrComplexTime.lean 456f52221b0cb2b8
 -- module Vendor/Whole/Nov16/LightCone.lean 74fbe499712694cc
 -- module Vendor/Whole/Nov17/YmGapNewer/LadderBridge.lean 6403bb9664d802a0
@@ -162,7 +162,8 @@
 'RH.GravityLaw.GaussErgodic.levy_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.levy_denominators' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KerrComplexTime.tortoise_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.BilliardBound.bkl_era' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.VeiledTable.table_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.VeiledTable.bkl_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.waves_and_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.que_of_lindenstrauss_soundararajan' depends on axioms: [propext,
  Classical.choice,
@@ -172,4 +173,4 @@
 'RH.BilliardBound.whittaker_ode_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.gauss_kuzmin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.LadderBridge.hyG_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 24503 MB, largest Lean process 5944 MB, 3 s compiling, done
+memguard: lowest available 29538 MB, largest Lean process 5932 MB, 4 s compiling, done

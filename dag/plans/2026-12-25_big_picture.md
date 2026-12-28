@@ -5970,3 +5970,11 @@ Tom: "Lean: every billiard epoch violates Turok's free boundary, from kasner_not
 **What is proved.** Read off the metric `diag(−1, t^{2pᵢ})`, Turok's free boundary quantity is `K^i_i μ_t = pᵢ t^{∑p − 1}` (`RH.FreeBoundary.kasner_freeQuantity`), so the free boundary condition holds for a power law exactly when `p = 0` or `∑ pᵢ > 1` (`kasner_free_iff`). Every epoch of the billiard has `∑ pᵢ = 1` and violates it, while solving Einstein's vacuum equations (`epoch_not_free`), and so does every epoch of every BKL history (`history_not_free`). Radiation satisfies it (`radiation_free_metric`); the stiff isotropic universe does not (`stiff_not_free`).
 
 **What it says.** The vacuum Kasner circle is the exact edge of Turok's condition. A universe that starts as Hartnoll and Yang's billiard cannot have Turok's reflecting bang, and one with Turok's bang cannot bounce: the two pictures of the beginning on these two pages are incompatible at the bang itself, as theorems.
+
+### 10.221 The 28th: one row of a numerical table and the BKL map give the next five
+
+Tom: "Lean: the BKL map from M2 gives the veiled paper's rows M3–M7". `VeiledTable/VeiledTable.lean` (7 theorems, standard axioms).
+
+**What is proved.** Hartnoll and Zhiboedov list, for seven bounces of a numerically solved black hole interior, the ratio `q_in/q_out = ((u + 1)/(u − 1))²`. For every epoch `u` whose ratio is their second row, `26.81432`, to its printed digits, the BKL map's epochs four, six, eight, ten and twelve bounces later have the ratios of their rows three to seven to five or six digits (`RH.VeiledTable.table_one`).
+
+**What it says.** Their M-theory interior bounces by the same map as Bianchi IX: one era of one epoch, one of two, then a long era of eleven, with a magnetic bounce every other epoch. The billiard the tree derives from Einstein's equations is the one inside their numerical solution.
