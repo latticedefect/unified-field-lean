@@ -4473,3 +4473,17 @@ Tom asked for the Ricci flow of the Myers–Perry holes by dimension and symmetr
 **Triviality.** Not by definition: the area is a root of the tree's polynomial and its second derivative is Mathlib's. The value on pulled-apart spins is short once the first law is there. The threshold for one spin is known (Emparan and Myers, cited from memory), and it comes out of the same formula.
 
 **Not here.** That an unstable direction grows under the Ricci flow. That is in the literature (Headrick and Wiseman; Monteiro, Perry and Santos; Dias, Figueras, Monteiro, Reall and Santos), cited from memory. Ripples of the horizon that lead to no other Myers–Perry hole; odd dimensions; that the `8` has to do with gluons beyond the symmetry.
+
+## 119. The tower of 5: 3 as a power of 2 mod every power of 5, and the stall at 125 is a gap, 2026-12-27
+
+Tom: "Pretty sure somthing was not working every power of degress 25", "maybe that is the reset", "put in lean". `Vendor/Whole/Dec27/Collatz/CycleFiveTower.lean`, 12 theorems with `#print axioms`, standard axioms.
+
+**Every power of 5.** Lifting the exponent at 5 (`padicValNat.pow_sub_pow`, `16 − 1 = 15 = 5 · 3`): `5^e ∣ 16^n − 1 ⟺ 5^{e−1} ∣ n` (`five_pow_dvd_sixteen_pow_sub_one`), so **`five_pow_dvd_two_pow_sub_one_iff`**: `5^e ∣ 2^K − 1 ⟺ 4 · 5^{e−1} ∣ K` for every `e ≥ 1`. The order of 2 mod `5^e` is `4 · 5^{e−1} = φ(5^e)`: 2 is a primitive root at every level, the one check being `2⁴ = 16 ≢ 1 mod 25`. Then `5^e ∣ 2^x − 2^y ⟺ 4 · 5^{e−1} ∣ x − y` (`five_pow_dvd_two_pow_sub_two_pow`), and the powers `2^a`, `a < φ(5^e)`, fill the units mod `5^e`, so 3 is one of them (**`three_is_two_pow`**).
+
+**The 5-part of every gap.** If `3 ≡ 2^a mod 5^e`, then `5^e ∣ 2^K − 3^m ⟺ K ≡ am mod 4 · 5^{e−1}` (**`five_pow_dvd_gap_iff`**), and an exponent that works mod `5^{e+1}` is congruent mod `4 · 5^{e−1}` to one that works mod `5^e` (`tower_lift`). `125 ∣ 2^K − 3^m ⟺ K ≡ 7m mod 100`, `625 ∣ 2^K − 3^m ⟺ K ≡ 107m mod 500`.
+
+**The stall.** The exponents are `3, 7, 7, 107, 607` mod `5, 25, 125, 625, 3125` (`tower_levels`), each the one below plus `4 · 5^{e−1}` times a digit: `1, 0, 1, 1`. The `0` is the stall at 125: `2⁷ − 3 = 125 = 5³` exactly, not divisible by 625 (**`tower_stall`**). And `2⁷ − 3¹` is the gap of the cycle equation at `K = 7`, `m = 1` (`stall_is_gap`): the reset is a gap of the Collatz equation that is a pure power of 5.
+
+**The 25 of Henriksson's paper.** Tom's "degree 25" is hexagon:2612.03876v1 (Henriksson, a degree-25 function in the full Selberg class with zeros off the line), in the tree since 19 December as `Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean` (`SelbergZeros.not_selbergGRH`, `SelbergZeros.Paper.degree25_counterexample`) with `Vendor/Whole/Dec24/InversionPath/Degree25.lean`: there 25 is the least odd degree with an integer weight in the window at the short-interval exponent `4/5` (`degree25_least`, `degree25_unique`), and the generic local factor `1 − X²⁵` carries the golden quadratics exactly at degrees divisible by 5 (`golden_divides_iff`). That 25 comes from the exponent `4/5`; the stall comes from `2⁷ − 3 = 5³`. Both are the prime 5; no theorem here joins them.
+
+**Triviality.** Lifting the exponent is classical, the tower is arithmetic. **Not here:** `5^e ∣ S` past 25; a join to the degree-25 paper.

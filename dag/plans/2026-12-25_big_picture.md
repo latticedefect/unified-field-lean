@@ -5013,3 +5013,11 @@ Tom asked for the Ricci flow of the Myers–Perry holes by dimension and symmetr
 **What it says.** Kerr's hole, with one plane, reaches `b = r` only at its full spin. From six dimensions on a hole can spin past it, and there equal spins do not want to stay equal. At that spin `κ r = (n − 1)/2`, and every plane stands at 45 degrees (`kap_open`, `open_is_half`). In eight dimensions the directions that open are eight, the `8` of `SU(3)` (`eight_opens`): the same symmetry as the gluons, which is not yet the same thing.
 
 **Where it stops.** That such a direction grows under the flow is cited, not proved. The count is of changes to other holes of the family, not of ripples of the horizon.
+
+### 10.148 The 27th, LXXIII: the tower of 5, and the stall at 125
+
+Tom: "Pretty sure somthing was not working every power of degress 25", "maybe that is the reset", "put in lean". `Collatz/CycleFiveTower.lean` (12 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Modulo every power of 5, the powers of 2 run through every number not divisible by 5 before repeating (`five_pow_dvd_two_pow_sub_one_iff`, by lifting the exponent), so 3 is always a power of 2 there (`three_is_two_pow`). Which power: `2³` mod 5, `2⁷` mod 25 and mod 125, `2¹⁰⁷` mod 625, `2⁶⁰⁷` mod 3125 (`tower_levels`). The exponent stands still once, from 25 to 125, because `2⁷ − 3 = 125` exactly (`tower_stall`), and `2⁷ − 3¹` is itself the gap of a Collatz loop with seven steps and one odd one (`stall_is_gap`). For any loop, the power of 5 in its gap is read off from these exponents: `5^e` divides `2^K − 3^m` exactly when `K ≡ aₑ m` (`five_pow_dvd_gap_iff`).
+
+**What is not proved.** What `5³` and higher ask of the sum `S`.
