@@ -5309,7 +5309,7 @@ What can see the corner is the whole-number lattice the matrix acts on. The matr
 the quadratic form whose two roots are its fixed points, `G xy − S y²`, of Gram determinant `−G²`; a cycle is exactly a loop whose
 form becomes `G` times the plane form `2xy` after a shift by the cycle's start (`holo_similitude`, `cycle_iff_gram`).
 
-### 10.171 The 28th: the Hecke relation for the modular polynomials, and Serre's law down to its diagonal
+### 10.172 The 28th: the Hecke relation for the modular polynomials, and Serre's law down to its diagonal
 
 Tom: "okay chase and prove this", "Build them". `PastExtremal/{SerreTrace, CyclicTrace, SquareDiag, HeckeCoset, HeckeRelation, SupersingularSerre}.lean` (26 theorems, standard axioms, built under memguard).
 

@@ -5109,7 +5109,7 @@ none is a form of square discriminant `G²`, where the class is this split test.
 matrix; the cycle statements are `pattern_cycle_iff` and `pattern_cycle_iff_lens` through `holo_eq`. What is new is the
 negative half made exact: no trace of the holonomy separates two orders of the same letters.
 
-## 142. The Hecke relation for the modular polynomials, and Serre's law for the supersingular networks down to its diagonal, 2026-12-28
+## 143. The Hecke relation for the modular polynomials, and Serre's law for the supersingular networks down to its diagonal, 2026-12-28
 
 Tom: "okay chase and prove this", "Build them" (the cyclic traces, the Hecke relation, the square levels). `Vendor/Whole/Dec27/PastExtremal/{SerreTrace, CyclicTrace, SquareDiag, HeckeCoset, HeckeRelation, SupersingularSerre}.lean`, `RH.PastExtremal`, 26 theorems with `#print axioms`, standard axioms, each built under memguard.
 
