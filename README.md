@@ -2205,6 +2205,16 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   `Σ_n (Λ(n)/√n) ∫ Φ(w)Φ(w + log n)(f(w) − f(w + log n))² dw`, the prime side of Weil's explicit formula
   (`twistedTraceGram_tendsto_polya`), for every continuous compactly supported `f`, in particular every window of the tree's Weil
   form (`twistedTraceGram_tendsto_window`). Left to the thesis's Weil form: its archimedean and horizon limits.
+  **The networks joined to the Weil form** (`Dec28/SerreLaw/WeilJoin.lean`): one line of algebra per prime, `(a − b)² = a² + b² − 2ab`,
+  turns the Pólya prime energy into the tree's own prime comb: `E(f) = diagEnergy f − 2 primeComb x (Φf)` on a window
+  (`primeEnergy_eq`; the window forces the comb's cutoff `n ≤ x`), so **the Weil form of every window is the networks' limit plus
+  the pole and archimedean terms, less a diagonal**, `W_x(g) = archPart g + E(g/Φ) − diagEnergy(g/Φ)` (`weilForm_eq_primeEnergy`),
+  and the networks' Gram on the edges of `g/Φ` with `archPart g − diagEnergy(g/Φ)` added tends to `RH.Thesis.weilForm x g`
+  (`weilForm_network`). The diagonal is a potential: each prime contributes `(Λ(n)/√n) ∫ g(w)² (Φ(w + log n) + Φ(w − log n))/Φ(w) dw`
+  (`weilForm_eq_potential`), so the Weil form reads as archimedean form plus the networks' jump energy less a one-body potential.
+  The Riemann hypothesis is the statement that the jump energy pays for the potential beyond the archimedean part,
+  `diagEnergy(g/Φ) − archPart g ≤ E(g/Φ)` on every window (`rh_iff_network`, through `RH.Hub.hub`), and that holds
+  (`network_bound`, from `RH.riemann_hypothesis`).
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

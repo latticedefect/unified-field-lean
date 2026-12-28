@@ -6008,3 +6008,44 @@ turns of that potential, the centre steps of `colour_twist`.
 **Triviality.** Polar form and the tree's two gas theorems; the content is in the four joins it reads. **Not here:** a source of
 imaginary potentials other than the joins' inputs (the Lee–Yang attempt, next).
 
+## 173. The networks joined to the tree's Weil form, 2026-12-28
+
+Tom: "Join the Weil form". `Vendor/Whole/Dec28/SerreLaw/WeilJoin.lean`, `RH.SerreLaw`, 16 theorems and 3 definitions, 9 with
+`#print axioms`, standard axioms, built under memguard.
+
+**What was there.** The tree's Weil form `RH.Thesis.weilForm x g = 2 M₀(g)² + (1/π)∫₀^∞ ĝ(τ)² k(τ) dτ − 2 primeComb x g`,
+`primeComb x g = Σ_{n ≤ x} Λ(n) n^{−1/2} A_g(log n)`, `A_g(t) = ∫ g(w) g(w + t) dw`, and `RH.Thesis.IsWindow`
+(`Definitions/Def_RH_Thesis_WeilForm.lean`); `RH.Hub.hub` (Mathlib's `RiemannHypothesis` is `StabilityHypothesis`, `W_x(g) ≥ 0` on
+every window); `RH.riemann_hypothesis`. §169's `twistedTraceGram_tendsto_polya` (the networks' limit is the Pólya prime energy
+`E(f) = Σ_n (Λ(n)/√n) ∫ Φ(w) Φ(w + log n)(f(w) − f(w + log n))² dw`). The thesis's `WeightedJumpIdentity` and
+`PolyaWeightedIdentity.weilForm_eq_polyaWeightedEnergy_sub_correction` (`W_x(Φf) = Lévy(f) + E(f) − (1/8) corr(f)`), read in
+`rhclose_port`; its Lévy half (`PolyaLevyEnergyLimit`) is the part not ported.
+
+**The proof.**
+- **`weightedJump_eq`**: `(a − b)² = a² + b² − 2ab` under the integral: `∫ ΦΦ(f(w) − f(w + u))² = diagJump f u − 2 A_{Φf}(u)`.
+- **`tsum_autocorr_eq_primeComb`**: `g` vanishes for `|w| > log x / 2`, so `A_g(t) = 0` for `|t| > log x`, and the full sum over `n`
+  is `primeComb x g`. **`primeEnergy_eq`**: `E(f) = diagEnergy f − 2 primeComb x (Φf)`, the comb a finite sum and `E` summable (§169).
+- **`weilForm_eq_primeEnergy`**: `Φ > 0`, so every window is `Φ · (g/Φ)` with `g/Φ` continuous and supported in the window:
+  `W_x(g) = archPart g + E(g/Φ) − diagEnergy(g/Φ)`. **`weilForm_network`**: with §169, the networks' twisted `V`-trace Gram on the
+  edges of `g/Φ`, plus `archPart g − diagEnergy(g/Φ)`, tends to `W_x(g)`.
+- **`diagJump_eq_potential`**: translating the second square by `−u`, `diagJump f u = ∫ f(w)² Φ(w)(Φ(w + u) + Φ(w − u)) dw`.
+  **`weilForm_eq_potential`**: `W_x(g) = archPart g + E(g/Φ) − Σ_n (Λ(n)/√n) ∫ g(w)² (Φ(w + log n) + Φ(w − log n))/Φ(w) dw`.
+- **`rh_iff_network`**: `RiemannHypothesis ↔ ∀ window g, diagEnergy(g/Φ) − archPart g ≤ E(g/Φ)`, by the hub and the identity.
+  **`network_bound`**: the inequality, from `RH.riemann_hypothesis`.
+
+**What it teaches.** The Weil form of a window is a Schrödinger form: an archimedean form, plus a jump energy that the
+supersingular networks deliver as the limit of their Hecke trace Gram, less a one-body potential in which no two primes meet.
+Each prime's potential is the multiplication by `(Φ(w + log n) + Φ(w − log n))/Φ(w)`, the kernel shifted by `± log n` over the
+kernel. The cross terms of the explicit formula, the prime comb `A_g(log n)`, are exactly what the networks carry; what the
+networks do not carry is diagonal. RH on windows is then a comparison of two quadratic forms against one multiplication operator.
+The thesis splits the same remainder `archPart(Φf) − diagEnergy f` further, into its Lévy jump energy less a pole variance; this
+join leaves it whole and needs no archimedean limit.
+
+**Triviality.** `weilForm_eq_primeEnergy` and `weilForm_eq_potential` are identities; their content is the per-prime square, the
+window forcing the comb's cutoff, and §169's limit. `rh_iff_network` restates `StabilityHypothesis` through them; it is not vacuous
+(`E ≥ 0` and `diagEnergy ≥ 0`, but the archimedean kernel `Re ψ(1/4 + iτ/2) − log π` is negative near `τ = 0`,
+`ψ(1/4) = −γ − π/2 − 3 log 2`). `network_bound` is RH read on the networks, not a new
+proof of it.
+
+**Not here.** The sum over `n` taken inside the integral (one potential `V(w) = Σ_n (Λ(n)/√n)(Φ(w + log n) + Φ(w − log n))/Φ(w)`),
+and a bound of the potential by the two forms that does not pass through RH.

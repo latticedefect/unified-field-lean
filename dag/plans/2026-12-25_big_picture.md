@@ -5710,3 +5710,18 @@ of the Weil conjectures is `q^{i/2}` times a phase (`RH.PotentialJoin.weil_poten
 (`phase_potential`), the level-2 forms' and `τ`'s potentials are imaginary given their inputs (`forms_roots_potential`,
 `tau_potential_imaginary`), and `τ`'s local poles are on the line (`tau_local_on_line`).
 
+### 10.202 The 28th: the Weil form is the networks' energy plus the archimedean part, less a potential
+
+Tom: "Join the Weil form". `SerreLaw/WeilJoin.lean` (9 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** For every window `g` of the tree's Weil form, `W_x(g) = archPart g + E(g/Φ) − diagEnergy(g/Φ)`, where `E` is the
+Pólya prime energy that the supersingular networks' Hecke trace Gram tends to (10.198), `archPart` is the pole and archimedean
+part, and the diagonal is a potential, `Σ_n (Λ(n)/√n) ∫ g(w)² (Φ(w + log n) + Φ(w − log n))/Φ(w) dw`
+(`RH.SerreLaw.weilForm_eq_potential`). So the networks' Gram, plus the archimedean part, less the potential, tends to the Weil form
+(`weilForm_network`), and the Riemann hypothesis is the statement that the networks' limit is at least `diagEnergy(g/Φ) − archPart g`
+on every window (`rh_iff_network`); with `RH.riemann_hypothesis` that inequality holds (`network_bound`).
+
+**What it says.** The interference between primes in the explicit formula, the comb `A_g(log n)`, is exactly what the networks
+carry, as a positive jump energy. What is left is one prime at a time: a potential, the Pólya kernel shifted by `± log n` over
+itself. The Weil form reads as a Schrödinger form, kinetic energy from the Hecke walks and the archimedean place against a
+potential from the primes.
