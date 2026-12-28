@@ -22,6 +22,7 @@
 -- module Vendor/Whole/Dec26/HalfTurns/HalfTurns.lean d0972544c5bdf9f1
 -- module Vendor/Whole/Dec27/CMTorus/JInvariant.lean 3d59d97517d0ac3f
 -- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
+-- module Vendor/Whole/Dec28/LandenJoin/LandenJoin.lean e4e3a6632c5db1f6
 -- module Vendor/Whole/Nov17/GhostHost.lean 873c9fb422246982
 'RH.FriedmannBilliard.beta_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FriedmannBilliard.walls_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -81,6 +82,7 @@
 'RH.FreeBoundary.kasner_free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeBoundary.epoch_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeBoundary.history_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMCorners.jLegendre_eq_jTurok' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Friedmann.pullback_reversal_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Friedmann.einstein_sheetSwap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Friedmann.einstein_inversion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -89,7 +91,8 @@
 'RH.AeonCurve.exists_epoch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CMTorus.HodgeLocus.turok_zero_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AeonCurve.dust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CMCorners.jLegendre_eq_jTurok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LandenJoin.universe_landen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LandenJoin.landen_isogenous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HeckeHoles.hole_two_horizons_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HeckeHoles.hole_no_horizon_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HoleComplexTime.kerr_complex_period' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -103,4 +106,4 @@
 'RH.WallLattice.parabolic_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseTiles.inflate_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 32851 MB, largest Lean process 7981 MB, 23 s compiling, done
+memguard: lowest available 22185 MB, largest Lean process 5579 MB, 11 s compiling, done

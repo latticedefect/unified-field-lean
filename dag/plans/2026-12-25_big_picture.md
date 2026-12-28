@@ -5994,3 +5994,11 @@ Tom: "Prove it". `DensityFabric/CriticalLine.lean` (10 theorems, standard axioms
 **What is proved.** For a tempered eigenvalue the Euler factor `1 − λq^{−s} + q·q^{−2s}` has a real zero only at `s = ½`, and only at the edge `λ = 2√q` (`RH.DensityFabric.tempered_real_zero_iff`). For a real potential `m` the zero is at `|s − ½| log q = |m|` (`real_potential_zero_iff`). As `σ → 0⁺`, which is `s → ½`, the density of a prime tends to `2π` times the point mass at its angle θ_p (`density_tendsto_delta`, from the approximate identity `poisson_delta`). The energy's hole there is extremal, with `S_R = 0` and `S_L = 2πJ` (`extremal_at_line`).
 
 **What it says.** The gas condenses at a distance `|Re w|/log q` from the line, where `w` is the potential. Ramanujan's bound sets `Re w = 0`, so condensation sits on the critical line. There the density stops being spread over the circle and becomes a point at the Satake angle.
+
+### 10.224 The 28th: Turok's two moduli are the two ends of one isogeny
+
+Tom: "Landen join in Lean while the port builds". `LandenJoin/LandenJoin.lean` (4 theorems, standard axioms).
+
+**What is proved.** For a Boyle–Turok universe with turning points `α²` and `β²`, the cross-ratio of the four roots `±α, ±β` of `λa⁴ − 3κa² + r`, their 2022 modulus, is Landen's transform `4t/(1 + t)²` of their 2021 modulus `t² = (α/β)²` (`RH.LandenJoin.universe_landen`); Legendre's curve at the first has the `j` of the `sn` torus, at the second the `j` of its quotient by `a ↦ −a`, and the two are 2-isogenous (`landen_isogenous`).
+
+**What it says.** The two papers describe the same universe by the two ends of one 2-isogeny: the time torus and its quotient by the sheet exchange.

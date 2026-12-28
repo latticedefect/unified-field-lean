@@ -6739,3 +6739,19 @@ Tom: "Prove it", of the reading of §195 that a tempered gap closes only at `ε 
 **What it teaches.** The condensation point of the one-prime gas at a real fugacity `q^{−s}` is `|Re w|/log q` off the line for the potential `w`. Ramanujan's bound is `Re w = 0`, which puts it on the line, and then only at the edge `λ = 2√q` for a real `s`. Inside the strip the tempered gap is open at every radius. At the line it closes at the single angle `θ_p`: the density concentrates its mass `2π` there, and on the fabric the energy's hole is extremal (`S_R = 0`, `S_L = 2πJ`, so `S_R/(S_L − 2πJ cos φ)` is `0/0` at `φ = 0` and `0` elsewhere). The critical line is where the density of a tempered prime becomes a point mass at its Satake angle.
 
 **Triviality.** `tempered_factor_eq_zero_iff` is a sum of two nonnegative terms; `real_potential_zero_iff` is `pole_re` on the real axis by `cosh ε − cosh m`; `poisson_delta` is the approximate-identity property of Poisson's kernel, proved from positivity, mass `2π` on `[−π, π]` and the bound `sinh ε/(1 − cos δ)` off `(−δ, δ)`. **Not here:** the sum over the primes (the product of the densities at the line); complex `s` is `pole_line`.
+
+## 197. Turok's 2021 and 2022 moduli are one Landen step apart, and their Legendre curves are 2-isogenous, 2026-12-28
+
+Tom: "Landen join in Lean while the port builds". `Vendor/Whole/Dec28/LandenJoin/LandenJoin.lean`, `RH.LandenJoin`, 4 theorems and 2 definitions with `#print axioms` (`Axioms.lean`), standard, built under memguard.
+
+**What was there.** `RH.SheetSwap.turok_eq6` (the 2021 modulus `m′ = A₁/A₂` has `(1 + m′)²/m′ = (3κ)²/(λr)`), `RH.CMCorners.jLegendre_eq_jTurok`, `jSn`, `snCurve_j`, `jSn_turokX` (the torus of `sn` with modulus `m′` has `j = jSn x`), `RH.SheetSwap.sheet_quotient_isogenous` (`Φ₂(jSn x, jTurok x) = 0`). The 2022 paper (arXiv:2210.01142, eq. 11a) uses the cross-ratio of the four roots of `V`; the reader (`literature/papers/boyle2022thermodynamic.md`) found the two moduli one Landen step apart.
+
+**In Lean.**
+- `crossRatio`, `landen t = 4t/(1 + t)²`; **`crossRatio_pm`**: the roots `α, β, −β, −α` have cross-ratio `landen (α/β)`.
+- **`jLegendre_landen`**: `jLegendre (landen t) = jSn (turokX (t²))`, the `j` of the `sn` torus with modulus `t²`.
+- **`landen_isogenous`**: `Φ₂(jLegendre (landen t), jLegendre (t²)) = 0`.
+- **`universe_landen`**: for a universe with turning points `α², β²`: `±α, ±β` are the roots of `λa⁴ − 3κa² + r`, the 2022 modulus is Landen's transform of the 2021 modulus `(α/β)²`, their Legendre curves have `j = jSn x` and `jTurok x`, `x = (3κ)²/(λr)`, and they are 2-isogenous.
+
+**What it teaches.** The 2022 modulus is the Legendre modulus of the time torus itself, the torus of `sn`; the 2021 modulus is that of its quotient by `a ↦ −a`. Landen's transformation is the 2-isogeny, and the two papers' elliptic functions are its two ends.
+
+**Triviality.** Identities of rational functions, with two theorems of the tree. Checked at `t = 2`: both `j` are `1556068/81`, and `Φ₂` with an unrelated modulus is not zero. The labelling of the roots is the one giving the reader's `4√m′/(1 + √m′)²`. **Not here:** dust, the periods.

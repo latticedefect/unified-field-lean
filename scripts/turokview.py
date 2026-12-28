@@ -22,7 +22,8 @@ BASE = [('Dec18/TurokCmHartnollMp/FriedmannBilliard', ['beta_pt', 'walls_pt', 'b
         ('Dec25/WeakCoupling/OnePrinciple', ['frame_blind', 'action_is_square', 'self_force']),
         ('Dec24/GravityLaw/Friedmann', ['einstein_iff_turning', 'close_to_flat_universe_iff', 'far_from_flat_universe_iff', 'static_universe_iff']),
         ('Dec18/TurokCmHartnollMp/SheetSwap', ['close_to_flat_iff', 'sheet_quotient_isogenous']), ('Dec26/HalfTurns/HalfTurns', ['move_sheetM']),
-        ('Dec24/GravityLaw/Friedmann/Solutions', ['exists_two_sheeted']), ('Dec28/FreeBoundary/EpochsNotFree', ['radiation_free_metric', 'stiff_not_free'])]
+        ('Dec24/GravityLaw/Friedmann/Solutions', ['exists_two_sheeted']), ('Dec28/FreeBoundary/EpochsNotFree', ['radiation_free_metric', 'stiff_not_free']),
+        ('Dec14/CMCorners/CMCorners', ['jLegendre_eq_jTurok'])]
 FE, FB, SS, HT = (W + x for x in ('Dec14/FabricEntropy/FabricEntropy.lean', 'Dec18/TurokCmHartnollMp/FriedmannBilliard.lean', 'Dec18/TurokCmHartnollMp/SheetSwap.lean',
                                   'Dec18/TurokCmHartnollMp/HartnollTurok.lean'))
 
@@ -67,7 +68,7 @@ PAPERS = [
          going='The tree has the torus in the paper\'s own normalisation, the trichotomy and the parametrisation by m. The rotation to complex time is κ ↦ −κ; on the flat wall it maps the universe to itself, the automorphism [i] of the square torus, which is why the lemniscatic K(½) and Γ(¼)² appear. The tree stops at the curve: no period integrals, so no gravitational entropy.'),
     dict(key='boyle2022thermodynamic', title='Thermodynamic solution of the homogeneity, isotropy and flatness puzzles', who='Boyle, Turok', arxiv='2210.01142', read='Read whole from its text.',
          rows=[('dust, −µa', 'adding dust', ['dust_iff'], 'obj', 'dust breaks the crossover, and a ↦ −a too'),
-               ('(11a)', 'the modulus as a cross-ratio of four roots', ['sheet_quotient_isogenous', 'jLegendre_eq_jTurok'], 'obj', 'their cross-ratio modulus is the torus, the 2021 modulus its quotient: the two are 2-isogenous')],
+               ('(11a)', 'the modulus as a cross-ratio of four roots', ['universe_landen', 'landen_isogenous'], 'sub', 'at µ = 0 it is Landen\'s transform of the 2021 modulus; its Legendre curve is the time torus, the 2021 one its quotient, and the two are 2-isogenous')],
          going='The tree sits at this paper\'s µ = 0 edge. Their cross-ratio modulus belongs to the time torus, the 2021 modulus to the quotient by a ↦ −a, and the tree\'s modular relation between jSn and jTurok is the 2-isogeny between them, which neither paper states. The thermodynamics is periods, which the tree lacks.'),
     dict(key='turok2023minimalperturbations', title='A minimal explanation of the primordial cosmological perturbations', who='Turok, Boyle', arxiv='2302.00344', read='Read whole from its text.',
          rows=[('premise', 'Kasner and BKL are excluded', ['kasner_not_free'], 'obj', 'the later free-boundary form'),
@@ -146,7 +147,8 @@ BODY_TAIL = r'''
   <ul class="open">
     <li><b>Turok's modulus is Vieta.</b> His eq. (6) follows from the Friedmann quadratic, which the tree derives from the Einstein tensor ({{einstein_iff_turning}}, {{turok_eq6}}).</li>
     <li><b>The two moduli are 2-isogenous.</b> The 2021 modulus belongs to the quotient of the time torus by a ↦ −a, the 2022 cross-ratio modulus to the torus itself; the quotient is 2-isogenous to
-    the torus ({{sheet_quotient_isogenous}}), and the tree's modular relation between the two j-invariants is that isogeny ({{jLegendre_eq_jTurok}}). Neither paper states it.</li>
+    the torus ({{sheet_quotient_isogenous}}), and the tree's modular relation between the two j-invariants is that isogeny ({{jLegendre_eq_jTurok}}). The 2022 modulus is Landen's transform 4t/(1 + t)² of the 2021 modulus t² ({{universe_landen}}), and
+    the two Legendre curves are 2-isogenous ({{landen_isogenous}}). Neither paper states it.</li>
     <li><b>The flat universe is the square torus.</b> The rotation to complex time is κ ↦ −κ, and on the flat wall it maps the universe to itself: the automorphism [i] of the square torus
     ({{turok_zero_iso}}). That is why the lemniscatic K(½) and Γ(¼)² appear in the entropy paper.</li>
     <li><b>No mirror at a close-to-flat universe.</b> A close-to-flat universe sits at a hole with no horizon ({{close_to_flat_iff}}), where no black mirror can form.</li>
@@ -157,7 +159,6 @@ BODY_TAIL = r'''
   </ul>
   <p class="lede"><b>Open, and what would close it.</b></p>
   <ul class="open">
-    <li><b>Landen.</b> The 2022 modulus is 4√m′/(1 + √m′)² in the 2021 modulus m′: the Landen transformation, checked by the reader at three ratios, not written.</li>
     <li><b>The aeon curve's j.</b> j(aeon curve with K) = jSn(K²), by hand with the twist K/(1 + m); not written.</li>
     <li><b>The flat period.</b> The flat aeon's conformal length is twice L(E, 1) for the congruent-number curve of 2, computed and not proved; proved, it would tie the entropy paper's flat-limit
     constants to a central L-value.</li>
