@@ -5514,3 +5514,21 @@ primes in the loop point's denominator (`loop_legs_eq_den`), and a pattern is a 
 
 **What it says.** One rational number, read at every place: at the real place where it sits against the start decides a drop, at 2
 it agrees with the start to `k` binary digits, and at the primes of the gap its denominator is the obstruction to a cycle.
+
+### 10.188 The 28th: purity is the Weil conjectures plus one occurrence
+
+Tom: "do you een rememeber why we are doing this", "don't we have this hlbert polya", "Write the join". `WeilRoots/WeilRoots.lean`
+(9 theorems with `#print axioms`, standard axioms, checked in the LSP).
+
+**What is proved.** The Weil conjectures give, for a smooth proper variety over a field with `q` elements, multisets of algebraic
+integers of size `√(q^i)` that every automorphism of `ℂ` maps to themselves. Those multisets meet all three of the root conditions
+that turn a Galois representation into one of OpenAI's pure realizations: every conjugate of every root has size `q^{i/2}`, the
+roots are integral, and their power sums are rational (`RH.GLnPolarized.WeilRoots.weil_roots`). So Frobenius roots that occur in a
+variety's cohomology at almost every place give purity (`isPure_of_inCohomology`), and purity gives the Riemann hypothesis for
+the standard and Rankin–Selberg `L`-functions (`RH.GLnPolarized.zeros_on_line_of_pure`, `rankinSelberg_zeros_on_line`).
+
+**What it says.** Ramanujan for `π` is a statement of where `π` lives: in the cohomology of a variety, where the Weil conjectures
+put every Frobenius root on its circle. For `GL_n` the variety is a unitary Shimura variety; that occurrence is what the tree does
+not have. The Hilbert–Pólya operators in the tree are built from the zeros of `ζ` and of Artin `L`-functions and do not reach
+Satake parameters. AxiomMath's proof of the Weil conjectures in every dimension is compiling here (`Ports/AxiomWeil`).
+

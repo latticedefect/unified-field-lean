@@ -2151,6 +2151,14 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   compatibility (the Hecke polynomial kills Frobenius) gives the purity directly (`RH.GLnPolarized.Compact.isPure_of_unitary`),
   on Ramanujan for the Hecke roots, and with it the zeros of their completed functions are on the line given the functional
   equation (`RH.GLnPolarized.Compact.zeros_on_line_of_unitary`). The tree's Maass waves have no realization and are not reached.
+  **Purity is the Weil conjectures plus one occurrence.** The Weil conjectures' multisets `A i` (stable under every
+  automorphism of `ℂ`, algebraic integers of size `√(q^i)`) meet all three root conditions: every conjugate of every root has
+  size `q^{i/2}`, the roots are integral, the power sums rational (`RH.GLnPolarized.WeilRoots.weil_roots`, through OpenAI's
+  `aut_on_algebraic` and `moments_iff`), and any sub-multiset is pure and integral. So with `WeilConjecturesStatement`, Frobenius
+  roots that occur in the weight-`w` cohomology of a smooth proper variety over the residue field at almost every place give
+  `IsPure` (`isPure_of_inCohomology`; `isPure_of_eqCohomology` over `ℚ` when they are the whole of it). The input left is the
+  occurrence (`InCohomology`: for `GL_n`, `π` in the cohomology of a unitary Shimura variety, Harris–Taylor, Shin, Caraiani);
+  the Weil conjectures in every dimension are AxiomMath's theorem, whose port (`Ports/AxiomWeil`) is compiling.
 
 - **The Weil conjectures for curves in AxiomMath's form, and Ramanujan from them with no hypothesis.** The tree's
   `WeilConjecturesStatement` (AxiomMath's LeanEval `weil_conjectures`) was a hypothesis of five Ramanujan theorems, each using it

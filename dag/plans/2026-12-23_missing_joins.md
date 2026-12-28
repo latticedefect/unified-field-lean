@@ -5503,3 +5503,40 @@ point that is a whole number and equals its start.
 
 **Triviality.** `den_divInt` and a gcd match; `cycle_iff_den_one` is `pattern_cycle_iff` through it. What is new is the
 identification of the modification's index with the loop point's denominator. **Not here:** any bound on the denominator.
+
+## 159. The Weil conjectures give Alpöge's three root conditions; purity is the Weil conjectures plus one occurrence, 2026-12-28
+
+Tom: "Write the join", "Derive RootsPure, RootsIntegral and RootsIn from WeilConjecturesStatement's A_i; port keeps building";
+before it, "do you een rememeber why we are doing this", "don't we have this hlbert polya". `Vendor/Whole/Dec28/WeilRoots/WeilRoots.lean`,
+9 theorems with `#print axioms` (`Axioms/WeilRoots.lean`), standard axioms.
+
+**What was there.** The GL_n Riemann hypothesis from purity (§66, `Join.lean`); `isPure_of_frobEig` and the three root
+conditions `RootsPure`, `RootsIntegral`, `RootsIn` (§85, `AlpogeBridge.lean`); every GL_n route (§85, §93, §101, §108, §109)
+ending on "the Hecke roots pure". The tree's `WeilConjecturesStatement` (four copies, `Vendor/Whole/Nov07`). OpenAI's
+`aut_on_algebraic` (a ring endomorphism of `ℂ` agrees on algebraic numbers with an automorphism) and `moments_iff` (power sums
+in `E` iff stable under the automorphisms fixing `E`), `BSDSpec/Trace/MixedAt.lean`. Searched first, all of disk, for a
+Hilbert–Pólya result giving purity: `SyntheticRR/HilbertPolya`, `GenericHP`, `ArtinHP`, `Dec25/ZetaDirac` build the self-adjoint
+operator of the zeros of `ζ` and of Artin `L`-functions from the zeros themselves (self-adjoint for any set of zeros; the line is
+the separate step, through OpenAI's `zeros_spec`, which takes RH for Artin `L` as input); none touches Satake parameters.
+
+**The proof.** For `x` in a multiset `Λ` stable under every automorphism of `ℂ`, of algebraic integers of size `√(q^w)`, and
+`τ : ℂ →+* ℂ`: `x` is algebraic, so `τ x = σ x` for an automorphism `σ`, and `σ x ∈ Λ.map σ = Λ` has size `√(q^w) = q^{w/2}`
+(**`rootsPure_of_stable`**, for every sub-multiset). Integrality is read off (`rootsIntegral_of_le`); stability under every
+automorphism is `moments_iff` with `E = ⊥`, rational power sums (`rootsIn_bot_of_stable`). **`weil_roots`**: every `A i` of every
+smooth proper geometrically irreducible `X` meets all three. `InCohomology q w B`: `B` sits in the weight-`w` multiset of such a
+variety over a field with `q` elements, for every `A` the statement admits; `EqCohomology`: equals it.
+**`isPure_of_inCohomology`**: the Weil conjectures, Frobenius roots `InCohomology` at almost every place with power sums in one
+number field, `r` continuous with traces in a finite extension of `ℚ_ℓ`, give OpenAI's `IsPure`, so (§66) the Riemann
+hypothesis for the completed functions. `isPure_of_eqCohomology`: with the roots the whole of `A w`, `E' = ℚ`.
+
+**What it teaches.** The three root conditions are one property of the Weil conjectures' multisets: Galois-stable sets of
+algebraic integers on one circle. Ramanujan for `π` is then a statement of where `π` lives, not of a bound: its Frobenius roots
+occur in the cohomology of a variety. For `GL_n` that is `π` in the cohomology of a unitary Shimura variety (Harris–Taylor, Shin,
+Caraiani), which is how the literature proves it. The port of AxiomMath/Weil (`Ports/AxiomWeil`, compiling) removes the Weil
+hypothesis in every dimension (`RH.WeilDischarge.weilConjectures`, written); the occurrence is the input left.
+
+**Triviality.** `InCohomology` is not free: `B` is fixed by `FrobEig` (the roots of `r`'s Frobenius polynomial), and with the Weil
+conjectures some `A` exists, so the clause `∀ A, WeilBody → B ≤ A w` is not vacuous. `RootsIn` for a proper sub-multiset is not
+derived: a part of a Galois-stable set need not be stable, so `π`'s coefficient field stays a hypothesis there. **Not here:** the
+occurrence; that the Weil multisets are unique (they are, the sizes separating the weights, but it is not needed).
+
