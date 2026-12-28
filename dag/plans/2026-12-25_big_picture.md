@@ -4948,3 +4948,11 @@ Tom: "Use the product", "Rework the chain so the start ratios multiply to one; a
 **What is proved.** Going round a Collatz loop, each run takes its start to the next, and the ratios of consecutive starts multiply to one (`runs_ratios_one`). Cut the loop after any number of runs: the start there is the loop's smallest number carried up the plain staircase of `×3/2` and `÷2` steps, to within a factor `(1 + 1/n₀)^j` (`runs_staircase`, `cycle_staircase`). The product of the ratios only fixes the top of the staircase, where it comes back down; the steps on the way up are free, and the number of runs is how high the staircase climbs. A loop gone round `t` times shows that the runs cannot be dropped from the bound for every loop: `1 → 2 → 1` round `t` times is `t` runs (`trivial_repeat_runs`).
 
 **What is not proved.** A bound on the shortest period of a loop that does not grow with its number of runs.
+
+### 10.142 The 27th, LXVII: every run ends one below a multiple of `3^k`, and so does every loop of fractions
+
+Tom: "Use the 3-adic residue", "Add end ≡ −1 mod 3^k to the chain and try to cap the staircase height". `Collatz/CycleResidue.lean` (10 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** A run of `k` odd steps starts one below a multiple of `2^k` and ends one below a multiple of `3^k`, and the two multiples share one odd number `a` (`odd_run_end`, `run_residues`, `cycle_residues`). The end's bound `3^k ≤` end `+ 1` is the start's bound `2^k ≤` start `+ 1` read at the other end, so it lets a run climb exactly as far as before (`run_end_size_of_start`). And every loop of fractions has the same property at the prime 3: its runs end one below a multiple of `3^k`, up to a denominator that 3 does not divide (`pattern_end_residue`); `1/5 → 4/5` ends at `9/5`. So the residues at 2 and at 3 are shared by whole-number loops and fraction loops alike, and neither can cap how high a loop climbs.
+
+**What is not proved.** A cap on the climb. What tells a whole-number loop from a fraction loop is divisibility by the primes of `2^K − 3^m`.

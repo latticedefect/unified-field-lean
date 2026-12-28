@@ -4345,3 +4345,15 @@ Tom: "Use the product", "Rework the chain so the start ratios multiply to one; a
 **What it teaches.** The product of the start ratios is the class of the cycle, and the class is one number; the staircase between the start and the closure is the rest of the cycle, and none of the class identities see it. To bound the least period without `r` one has to bound the staircase's height, and the sizes do not: the height is held down only by the divisibility of §103, `2^K − 3^m ∣ S`, which is a condition at the primes of `2^K − 3^m`, run by run.
 
 **Triviality.** `runs_class` multiplies `run_step`; `runs_staircase` is `runs_lower`, `runs_upper`, `runs_min` on a prefix; `trivial_repeat_runs` is arithmetic. **Not here:** an `r`-free bound for the least period.
+
+## 113. Every run ends at `−1 mod 3^k`, and so does every loop of fractions: the 3-adic residue caps nothing the 2-adic one did not, 2026-12-27
+
+Tom: "Use the 3-adic residue", "Add end ≡ −1 mod 3^k to the chain and try to cap the staircase height". `Vendor/Whole/Dec27/Collatz/CycleResidue.lean`, 10 theorems with `#print axioms`, standard axioms.
+
+**The residue in the chain.** The run identity `odd_run`, `2^k (y + 1) = 3^k (b + 1)`, with the 2-adic residue `2^k ∣ b + 1` (`odd_run_dvd`), gives one odd part `a` for both ends of the run: `b + 1 = 2^k a`, `y + 1 = 3^k a` (**`odd_run_end`**, `odd_run_end_dvd`). On a run of a list, with `b'` the next start, `b + 1 = 2^k a`, `2^l b' + 1 = 3^k a`, `a` odd (`run_residues`); on every run of a cycle read from its least element (**`cycle_residues`**). With both residues the cycle is the chain of odd parts `3^{kⱼ} aⱼ = 2^{lⱼ}(2^{kⱼ₊₁} aⱼ₊₁ − 1) + 1`.
+
+**What it caps.** As a size, `3^k ≤ y + 1` (`run_end_ge`) is `2^k ≤ b + 1` read at the other end of the run (**`run_end_size_of_start`**): it bounds the run by its start exactly as the 2-adic residue did, and the staircase of §112 climbs as before. As a congruence it is local at 3, and there every loop point is integral: for every pattern, on a run of `k` odd steps of its loop of fractions, `(y + 1) · 2^{i+k}(2^K − 3^m) = 3^k z` with `z` whole (**`pattern_end_residue`**, from `pat_run` and `pat_denominator`), and `2^K − 3^m` is prime to 3 (`gap_not_three`). `1/5 → 4/5` ends at `4/5 + 1 = 9/5 = 3²/5` (`fifth_end_residue`).
+
+**What it teaches.** Both residues, `−1 mod 2^k` at the start of a run and `−1 mod 3^k` at its end, are conditions at the primes 2 and 3, and the loops of fractions satisfy them too, since `2^K − 3^m` is prime to 6 (§103). Their sizes are one size. So adding the 3-adic residue does not cap the staircase: anything proved from the sizes and the residues at 2 and 3 also holds for the loops of fractions. What separates a cycle of whole numbers is integrality at the primes of `2^K − 3^m`, which is `2^K − 3^m ∣ S` (`pattern_cycle_iff`), and the height has to be capped there if at all.
+
+**Triviality.** `odd_run_end` divides `odd_run` by `2^k`; `pattern_end_residue` clears denominators. **Not here:** a cap on the staircase height.
