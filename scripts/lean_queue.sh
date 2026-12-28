@@ -16,7 +16,9 @@
 #   sh scripts/lean_queue.sh Module.Name         -> lake build of the module
 #   BATCH=1 sh scripts/lean_queue.sh M1 M2      -> one lake build of all the modules named (lake starts once; as many Lean
 #                                                  processes as modules, so name at most 2), inside scripts/memguard.sh
-#                                                  (MEMFLOOR MB free, MEMCAP MB per Lean process; exit 124 when it stops)
+#                                                  (MEMFLOOR MB free, MEMCAP MB per Lean process; exit 124 when it stops;
+#                                                  BATCHLIMIT seconds of compiling, default 3600; the Weil port's rounds
+#                                                  pass 21600, Tom 2026-12-28: "Raise the cap")
 # Exit status and output are Lean's.
 # The braces make sh read the whole script before it runs, so editing this file does not break the jobs already waiting in it.
 {
@@ -58,7 +60,7 @@ trap 'rm -rf "$slot"' EXIT INT TERM
 # scripts/memguard.sh around the call stops a compile only when the machine is about to run out.
 status=0
 if [ -n "$BATCH" ]; then
-  sh scripts/memguard.sh "${MEMFLOOR:-1500}" 0 3600 lake build "$@"
+  sh scripts/memguard.sh "${MEMFLOOR:-1500}" 0 "${BATCHLIMIT:-3600}" lake build "$@"
   exit $?
 fi
 for target in "$@"; do
