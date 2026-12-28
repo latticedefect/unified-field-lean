@@ -109,12 +109,13 @@ lean_lib «OpenaiYmPort» where
 0df444a, this pin; no licence file, copyright stays with the author, `Ports/AlpogeRow0b/NOTICE.md`): the import cone of the
 statement of `UpperTheory.GalStar.Row0b` (`TypeConditions/WeightsConjBis`), of `UpperTheory.Zero.LLC.IsRecT`
 (`LocalLanglands/IsRecTOfIsRec`) and of `UpperTheory.V.Af.FrobEig` (`BlochKatoSelmerVanishes`), with the Satake lemmas
-`hasSatake_of_isSatVecGL`, `exists_hasSatGL_of_isIrreducible`, `isSatVecGL_of_mem_iSup` (Tom: "do it"), 3,650 modules under
-their own names, not the proof of `Row0b` (Tom 2026-12-27: "Port Row0b's statement only"). Options are the tree's lakefile's. Notes:
+`hasSatake_of_isSatVecGL`, `exists_hasSatGL_of_isIrreducible`, `isSatVecGL_of_mem_iSup` (Tom: "do it") and his proof
+`GlobalTheory.automorphicFormsFiniteGL` (Tom: "Port the 1,336 files"), 4,986 modules under their own names, not the proof of `Row0b` (Tom 2026-12-27: "Port Row0b's statement only"). Options are the tree's lakefile's. Notes:
 intake/raw/plans_2026-12-27/row0b_port/NOTES.md. -/
 lean_lib «AlpogeRow0b» where
   srcDir := "Ports/AlpogeRow0b"
-  globs := #[.submodules `Development, .submodules `Formalism, .submodules `Lemmata, .submodules `ReciprocityTheory]
+  globs := #[.submodules `Development, .submodules `Formalism, .submodules `GroundTheory, .submodules `Lemmata,
+    .submodules `ReciprocityTheory]
   leanOptions := #[⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩, ⟨`maxSynthPendingDepth, (3 : Nat)⟩,
     ⟨`pp.unicode.fun, true⟩, ⟨`maxHeartbeats, (4000000 : Nat)⟩]
   moreLeanArgs := #["--tstack=400000"]

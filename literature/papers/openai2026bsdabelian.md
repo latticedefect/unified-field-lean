@@ -87,7 +87,8 @@ Hecke eigenvalues are not algebraic integers and which have no `λ`-adic realiza
   crystalline over `l`), restated on 3,437 of his files. His places and OpenAI's are one (`RH.GLnPolarized.Dict`), and
   `row0b_isPure` turns his `r` into OpenAI's `IsPure` given purity, integrality and one number field for the roots (BLGGT
   Lemma 5.3.1(3)), his `FrobEig` at almost all places (proved in `AlpogeLLC.lean` from the published local Langlands
-  correspondence, `frobEig_of_published`) and the trace field. `PropsB` has no purity: his congruence construction
+  correspondence, `frobEig_of_published`; local components from his `GlobalTheory.automorphicFormsFiniteGL`, compiled here) and
+  the trace field. `PropsB` has no purity: his congruence construction
   cannot see `|α|`, so the input left on the Galois side is Ramanujan.
 - **The tree.** `RH.GeneralGLn` (`Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralGLn.lean`) records as open "temperedness and zeros
   on the line for infinite image": the theorem gives the zeros for regular algebraic polarizable `π` (temperedness enters it as

@@ -29,3 +29,8 @@ info: Vendor/Whole/Dec27/GLnPolarized/Axioms/AlpogeLLC.lean:15:0: 'RH.GLnPolariz
 info: Vendor/Whole/Dec27/GLnPolarized/Axioms/AlpogeLLC.lean:16:0: 'RH.GLnPolarized.AlpogeLLC.eventually_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Vendor/Whole/Dec27/GLnPolarized/Axioms/AlpogeLLC.lean:17:0: 'RH.GLnPolarized.AlpogeLLC.isPure_of_published' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Vendor/Whole/Dec27/GLnPolarized/Axioms/AlpogeLLC.lean:18:0: 'RH.GLnPolarized.AlpogeLLC.row0b_isPure_published' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/AlpogeFinite.lean:5:0: 'GlobalTheory.automorphicFormsFiniteGL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/AlpogeFinite.lean:6:0: 'RH.GLnPolarized.AlpogeLLC.locCompC_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/AlpogeFinite.lean:7:0: 'RH.GLnPolarized.AlpogeLLC.frobEig_of_localLanglands' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/AlpogeFinite.lean:8:0: 'RH.GLnPolarized.AlpogeLLC.isPure_of_localLanglands' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/AlpogeFinite.lean:9:0: 'RH.GLnPolarized.AlpogeLLC.row0b_isPure_localLanglands' depends on axioms: [propext, Classical.choice, Quot.sound]

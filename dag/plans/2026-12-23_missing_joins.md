@@ -4107,3 +4107,21 @@ Tom: "yeah should write up and wire those connections", after the Hodge locus. `
 **Triviality.** `endo_quadratic` is one identity (the characteristic polynomial); the hole statements are the discriminant; `weil_tau` is `Re² ≤ |·|²` read through the Hodge route. The content is the identification of three objects defined in different files, the two `j` values, and the SU(3) spectrum as the zeta function of an endomorphism ring.
 
 **Not here.** `j` as a complete invariant (`PeriodPair.lattice_eq_of_g2_eq_of_g3_eq` is the converse, not used); the stabilizer orders 4 and 6 of `RH.CMCorners.corner_weights` as the unit groups of `End(E_i)`, `End(E_ρ)`; the Néron–Severi lattice of the algebraic surface (cited); codimension `≥ 2`.
+
+## 101. `AutomorphicFormsFiniteGL` discharged: Alpöge's Harish-Chandra finiteness for `GL_n`, compiled, 2026-12-27
+
+Tom: "Port the 1,336 files", "Download his proof's cone at ＠54f24d40, build it, discharge that input".
+`Vendor/Whole/Dec27/GLnPolarized/AlpogeFinite.lean`; 1,336 more of Alpöge's files in `Ports/AlpogeRow0b` (4,986), unchanged.
+
+**What was there.** §93 took three published statements from his files: `LocalLanglandsGL`, `DepthZeroTypeInertia` and
+`AutomorphicFormsFiniteGL` (a cuspidal `π` has local components: the forms fixed by an open compact subgroup and of given type
+at infinity are finite in number, Harish-Chandra). His tree proves the third outright, `GlobalTheory.automorphicFormsFiniteGL`
+(`Proofs/DivisorProofs/AutomorphicFormsFiniteGL.lean`).
+
+**The join.** Its cone compiles on our pin unchanged (12,273 jobs), `#print axioms` standard. So `locCompC_holds`: his
+`LocCompC` with no hypothesis; and `frobEig_of_localLanglands`, `isPure_of_localLanglands`, `row0b_isPure_localLanglands`:
+§93's theorems on the local Langlands correspondence alone.
+
+**What it teaches.** Of the three inputs, the global one was a theorem of his tree all along; the two left are local and are
+the published local Langlands correspondence and its depth-zero types, which no tree here or in ASTERISM's sources proves.
+On the Galois side the inputs are now those two, Ramanujan for `π`, integrality and one number field.

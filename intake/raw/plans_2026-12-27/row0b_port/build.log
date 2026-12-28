@@ -1596,3 +1596,12 @@ Build completed successfully (10856 jobs).
 memguard: lowest available 17187 MB, largest Lean process 6342 MB, 129 s compiling, done
 memguard: lowest available 17097 MB, largest Lean process 6376 MB, 125 s compiling, done
 exit 0
+=== 2026-12-27: his proof of AutomorphicFormsFiniteGL (Tom: "Port the 1,336 files"), one lake build
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+Build completed successfully (12273 jobs).
+memguard: lowest available 14276 MB, largest Lean process 6798 MB, 716 s compiling, done
+memguard: lowest available 14280 MB, largest Lean process 6853 MB, 674 s compiling, done
+exit 0

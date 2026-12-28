@@ -1933,7 +1933,8 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   Purity is Ramanujan, which his congruence method cannot see. His Frobenius step at almost every place is proved from the
   published local Langlands correspondence (`LocalLanglandsGL`, Harris–Taylor and Henniart), whose one law `sat` sends Satake
   parameters to a diagonal Frobenius (`RH.GLnPolarized.AlpogeLLC.frobEig_of_published`, `isPure_of_published`), in place of
-  his 28,000-module construction of a correspondence. Purity, that correspondence and the functional equation (JPSS,
+  his 28,000-module construction of a correspondence. Local components exist by his proof of Harish-Chandra's finiteness,
+  compiled here (`GlobalTheory.automorphicFormsFiniteGL`). Purity, that correspondence and the functional equation (JPSS,
   Cogdell) stay hypotheses; the tree's Maass waves have no realization and are not reached.
 
 ## The mathematics

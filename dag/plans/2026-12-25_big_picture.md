@@ -4820,3 +4820,13 @@ Tom: "yeah should write up and wire those connections". `CMTorus/CornerJoins` (2
 So the corners the tree has used since the 14th are one kind of point. Eichler's terms are on the locus (`eichler_terms_on_locus`). Turok's two universes have `j = 1728` and `j = 0`, now theorems from the lattice's symmetry, `i⁶ = −1` and `ρ⁴ = −ρ` (`jLattice_I`, `jLattice_rho`, `turok_corners`). The SU(3) torus's spectrum is the zeta function of the endomorphisms of `E_ρ`, `6 ζ_{ℚ(ζ₃)}` (`su3_end_zeta`, `su3_torus_end_zeta`).
 
 **What is not proved.** `j` as a complete invariant, the stabilizers as unit groups, the surface's cycles themselves, and codimension two or more.
+
+### 10.130 The 27th, LVIII: local components with no hypothesis
+
+Tom: "Port the 1,336 files", "build it, discharge that input". `GLnPolarized/AlpogeFinite` (4 theorems and his
+`automorphicFormsFiniteGL`, standard axioms); 1,336 more of his files, unchanged.
+
+- *What is proved.* Harish-Chandra's finiteness for `GL_n` over totally complex fields, his proof, compiles here; so every
+  cuspidal `π` has local components (`locCompC_holds`), and the Frobenius step (§10.123) needs only the local Langlands
+  correspondence and its depth-zero types (`isPure_of_localLanglands`).
+- *Open:* `LocalLanglandsGL` and `DepthZeroTypeInertia` (published, proved in no tree here), Ramanujan for `π`, the trace field.

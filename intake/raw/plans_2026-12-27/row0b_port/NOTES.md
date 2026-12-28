@@ -144,3 +144,23 @@ scratch cache, none is in the tree). `LocalLanglandsGL` and `DepthZeroTypeInerti
 theorems take them as hypotheses too. **Not trivial, and what is not checked:** `FrobEig` and `IsPure` are substantive, and
 the hypotheses are his formal statements of published theorems; that they are faithful (so the theorems are not vacuous) is
 his formalization, not checked here.
+
+## `AutomorphicFormsFiniteGL` discharged (`AlpogeFinite.lean`)
+
+Tom, 2026-12-27: "Port the 1,336 files", "Download his proof's cone at ＠54f24d40, build it, discharge that input", "wait I
+didn't say build the whole root", "okay thanks let it finish".
+
+**Ported: 1,336 files**, the cone of his `GlobalTheory.automorphicFormsFiniteGL`
+(`Development/AbelianVarietyTheory/Proofs/DivisorProofs/AutomorphicFormsFiniteGL.lean`: Harish-Chandra's finiteness for `GL_n`
+over totally complex fields, `harishChandra_finiteness_automorphic_GL_of_eigen` applied to
+`harishChandraFinitenessTotallyComplexGL_proof`), unchanged: 995 `Development`, 183 `Formalism`, 133 `GroundTheory` (a new
+top folder: added to the `AlpogeRow0b` globs), 21 `ReciprocityTheory`, 4 `Lemmata`. Scan clean (no `sorry`, `admit`,
+`native_decide`, `axiom`); none was in the port before. The files are the ones fetched from raw.githubusercontent at the commit
+while measuring the cone. One `lake build` of that one module (its import cone only, not the library): 12,273 jobs, 12 min,
+lowest available 14.3 GB, largest Lean process 6.9 GB. The port is 4,986 files.
+
+**The Lean.** `GlobalTheory.automorphicFormsFiniteGL`: `[propext, Classical.choice, Quot.sound]`. `locCompC_holds` (his
+`LocCompC` with no hypothesis), `frobEig_of_localLanglands`, `isPure_of_localLanglands`, `row0b_isPure_localLanglands`:
+`AlpogeLLC`'s theorems with it supplied, all standard (`axioms.out`). The inputs left on the Galois side: `LocalLanglandsGL`
+and `DepthZeroTypeInertia` (hypotheses in his tree too), and purity, integrality, one number field for the Satake roots, the
+trace field.
