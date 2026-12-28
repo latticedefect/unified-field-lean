@@ -294,11 +294,18 @@ code{font-family:var(--mono);font-size:12px} .ok{color:#2f7d4f} .bad{color:var(-
 <body>
 <header>
   <h1>Overview</h1>
-  <nav class="sec"><a href="#map">The map</a><a href="#links-sec">Every link</a><a href="#counts">Edges between areas</a></nav>
+  <nav class="sec"><a href="#new">Newest</a><a href="#map">The map</a><a href="#links-sec">Every link</a><a href="#counts">Edges between areas</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="notebook.html">Notebook</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a><a href="codes.html">Codes</a><a href="kerr.html">Kerr</a><a href="loops.html">Loops</a><a href="zeros.html">Zeros</a><a href="routes.html">Routes</a><a href="index.html#/live">Statement graph</a></nav></details>
 </header>
 <div id="tip"></div>
 <main>
+<section id="new"><h2>Newest: 27 and 28 December</h2>
+<div class="card">
+  <p style="margin-top:0"><b>The supersingular networks fill their band by Serre's law</b>, with no hypothesis left. <b>There is one Frobenius</b>: at every good prime the Frey curve's is a corner of the
+  half-plane, and its trace is the point count. <b>Every rational class on the powers of a torus comes from divisors</b>, at every shape. <b>Light may be turned by any angle and gluons only by a half turn</b>, and
+  each unfolding takes about a quarter out of the gluons' coupling and nothing out of light's. <b>ℤ², D₄, E₈, BW₁₆ and BW₃₂ are one lattice doubled four times.</b></p>
+  <p style="margin-bottom:0"><a href="dec28.html">See them drawn, with their theorems</a></p>
+</div></section>
 <section id="map"><h2>How it fits together</h2>
 <div class="card">
   <p style="margin-top:0">Every area of the record meets the others at four places. <b>The Hecke quadratic</b> <span class="mono">X² − λX + q</span>:

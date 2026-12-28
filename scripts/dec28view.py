@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""scripts/dec28view.py — write dag/viewer/dec28.html: the Lean of 27 and 28 December as pictures.
+
+Tom 2026-12-28: "update", "yeah new stuff proved". Six stories, each a picture computed from the definitions its theorems use:
+  1. Serre's law for the supersingular networks (PastExtremal): the spectra of the step at 2 on the 58 prime levels of
+     Definitions/Def_RH_Tower_FillM8.lean (through scripts/cuspview.py), diagonalised here by Jacobi, against the Plancherel density.
+  2. One Frobenius (CMTorus/HodgeTate*, FrobeniusCount): the Frey curve of A + B, its points counted in the browser at every prime, each
+     Frobenius a corner of the half-plane.
+  3. The hidden classes of Eⁿ (CMTorus/HodgeInv): how many there are, on and off the corners.
+  4. Light and gluons (FreeTurns, CurvatureBite, CellDefect, ColourClimb): what a turn costs, what an unfolding takes, and the defect of a cell.
+  5. The doubling ladder (DoublingLadder): drawn on unfold.html.
+  6. Collatz (Collatz/*): a word, its loop point, its gap, and the primes where it fails to close.
+
+Read on every run: the theorems and their docstrings from the Lean files in CITED, and the formulas the page draws (`need`), so the generator
+stops when Lean no longer states one. Statuses from dag/viewer/dec28.axioms.out, which `--axioms` rewrites with `#print axioms` on
+every theorem named (one Lean process, under scripts/memguard.sh). No library, no network. Run from the repo root with /usr/bin/python3."""
+import html, json, math, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+sys.path.insert(0, P('scripts'))
+import dec25view, receiptlib as RL, viewer_nav   # the theorem parser and the axiom runner; the page's frame; the list of pages
+
+OUT = P('dag', 'viewer', 'dec28.html')
+AXF = P('dag', 'viewer', 'dec28.axioms.out')
+STD = {'propext', 'Classical.choice', 'Quot.sound'}
+W = 'Vendor/Whole/'
+CITED = {
+    'net': [('Dec27/PastExtremal/EntryMult', ['serreMoments_supersingular', 'entry_eq_rootMult']), ('Dec27/PastExtremal/HeckeRelation', ['resultant_eq']),
+            ('Dec27/PastExtremal/TraceBound', ['every_level_trace_le']), ('Dec27/PastExtremal/Root', ['every_level_root'])],
+    'frob': [('Dec28/FrobeniusCount/FixedPoints', ['frobeniusTrace_eq_traceOfFrobenius']), ('Dec27/CMTorus/HodgeTateCurves', ['frey_corner', 'frey_tate_deuring', 'abc_frey_corners']),
+             ('Dec28/FrobeniusCount/UnitRoot', ['curve_unit_root', 'frey_tateParameter'])],
+    'hodge': [('Dec27/CMTorus/HodgeInv', ['hodge_classes_generated_by_divisors_all', 'Hdg_one_noncm'])],
+    'gauge': [('Dec28/FreeTurns/LightAndGluons', ['light_free', 'su2_angle_iff', 'su2_angle_cost']), ('Dec28/CurvatureBite/SharpStep', ['peak_step_sharp', 'steps_sharp', 'gap_after_sharp']),
+              ('Dec28/CurvatureBite/Flat', ['light_stays']), ('Dec28/CellDefect/Cell', ['density_glue', 'defect_wins', 'cell_running', 'flat_iff']),
+              ('Dec27/ColourClimb/StringAllN', ['tension_all_N']), ('Dec27/WallDrop/OneTwist', ['one_twist'])],
+    'ladder': [('Dec27/DoublingLadder/Ladder', ['doubling_ladder', 'step_stops'])],
+    'collatz': [('Dec27/Collatz/CycleRuns', ['cycle_runs']), ('Dec27/Collatz/Words', ['density_not_drops']), ('Dec27/Collatz/EigenLattice', ['cycle_iff_balanced', 'mem_loop_legs_iff']),
+                ('Dec27/Collatz/Conjecture', ['collatz_iff'])],
+    'weil': [('Dec27/WeilCurves/WeilCurves', ['weilConjectures_curve'])],
+}
+FILES = [W + f + '.lean' for g in CITED.values() for f, _ in g]
+
+
+def named():
+    """The theorems named on the page, by group, each read from its own file."""
+    out = []
+    for g, fs in CITED.items():
+        for f, names in fs:
+            t = {x['s']: x for x in dec25view.theorems([W + f + '.lean'])}
+            for n in names:
+                if n not in t:
+                    sys.exit(f'dec28: {f}.lean has no theorem {n}')
+                out.append(dict(t[n], g=g))
+    return out
+
+
+def main():
+    T = named()
+    if '--axioms' in sys.argv:
+        dec25view.run_axioms(T, FILES, AXF)
+    ax = dec25view.read_axioms(AXF)
+    for t in T:
+        if t['n'] not in ax or not set(ax[t['n']]) <= STD:
+            sys.exit(f"dec28: {t['n']} has no standard axiom line in {os.path.relpath(AXF, ROOT)}; run with --axioms")
+    need = dec25view.need
+    need(W + 'Dec14/HeckeAngleLaw/HeckeAngleLaw.lean', 'haar θ * (1 + r) / letter r θ', 'def plancherel (q θ : ℝ) : ℝ := law q⁻¹ θ')
+    need(W + 'Dec14/FreyStitch/FreyStitch.lean', '⟨0, B - A, 0, -(A * B), 0⟩')
+    need(W + 'Dec28/CurvatureBite/SharpStep.lean', 'def fall (K : ℝ) : ℝ := K - K / (4 * (K + 2))', '≤ 4 * β + 8 * log β + 36')
+    need(W + 'Dec28/CurvatureBite/Bite.lean', 'exact (peak_wilson hβ).mono')
+    need(W + 'Dec28/FreeTurns/LightAndGluons.lean', '= 2 * (l : ℝ) ^ 3 * Real.sin θ ^ 2')
+    need(W + 'Dec28/CellDefect/Cell.lean', '4 - 2 * (x * (1 - x)) - f * (x ^ 2 + (1 - x) ^ 2) - s * (x * (1 - x))')
+    need(W + 'Dec27/Collatz/CycleDivide.lean', 'if ε k then 3 * patGap ε k + 2 ^ k else patGap ε k')
+    need(W + 'Dec27/Collatz/CycleGap.lean', 'if n % 2 = 0 then n / 2 else (3 * n + 1) / 2')
+    cwd = os.getcwd()
+    os.chdir(ROOT)
+    import cuspview
+    L, bad, _ = cuspview.levels()
+    os.chdir(cwd)
+    if bad:
+        sys.exit(f'dec28: {len(bad)} levels fail their integer checks')
+    count = 0
+    for d in ('Dec27', 'Dec28'):
+        import subprocess
+        for f in subprocess.run(['git', '-C', ROOT, 'ls-files', f'{W}{d}/*.lean'], capture_output=True, text=True).stdout.split():
+            count += len(re.findall(r'^(?:theorem|lemma) ', open(P(f), encoding='utf-8').read(), re.M))
+    blob = {'levels': [{'q': l['q'], 'B': l['B'], 'm': l['m']} for l in L]}
+    link = lambda t: f'<a class="mono" href="../../{t["f"]}">{html.escape(t["s"])}</a>'
+    by = {t['s']: link(t) for t in T}
+    rows = ''.join(f'<tr><td>{link(t)}</td><td>{html.escape(t["d"].replace("**", "").replace("`", ""))}</td></tr>' for t in T)
+    body = BODY
+    for k, v in by.items():
+        body = body.replace('{{' + k + '}}', v)
+    left = re.findall(r'\{\{(\w+)\}\}', body)
+    if left:
+        sys.exit(f'dec28: the page names theorems that are not in CITED: {left}')
+    body = body.replace('__COUNT__', f'{count:,}').replace('__N__', str(len(T))).replace('__ROWS__', rows)
+    footer = ('Generated by <span class="mono">scripts/dec28view.py</span>. Theorems and formulas are read from the Lean files on every run; axioms from '
+              '<span class="mono">dag/viewer/dec28.axioms.out</span>. The numbers in the pictures are computed in this page: pictures, not receipts.')
+    out = RL.page('dec28.html', 'New in Lean: 27 and 28 December', [('net', 'Serre’s law'), ('frob', 'One Frobenius'), ('hodge', 'Hidden classes'), ('gauge', 'Light and gluons'),
+                                                                     ('ladder', 'The ladder'), ('collatz', 'Collatz'), ('all', 'The theorems')], body, footer, blob, SCRIPT)
+    with open(OUT, 'w', encoding='utf-8') as f:
+        f.write(out)
+    print(f'dec28: {len(T)} theorems named, all on the standard axioms; {len(L)} levels; {count} theorems in the two days; wrote dag/viewer/dec28.html ({len(out) // 1024} KB)')
+    viewer_nav.main()
+
+
+BODY = r'''
+<style>
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13.5px}
+.kv span{color:var(--muted)} .kv b{font-weight:600}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.key i.ln{height:3px;border-radius:2px;vertical-align:3px;width:16px}
+.not{border-left:3px solid var(--line);padding:2px 0 2px 12px;color:var(--muted);font-size:14px;max-width:820px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.tiles div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tiles b{display:block;font-size:24px;font-weight:650;line-height:1.2} .tiles span{font-size:13px;color:var(--muted)}
+.word{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.word button{font:600 14px var(--mono);width:34px;height:34px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.word button.odd{background:var(--ink);color:var(--bg)}
+.gridn{display:grid;gap:3px;max-width:330px}
+.gridn i{aspect-ratio:1;border-radius:5px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font:11px var(--mono);color:var(--muted);font-style:normal}
+.gridn i.d{background:var(--s1);border-color:var(--s1);color:#fff} .gridn i.s{background:var(--s2);border-color:var(--s2);color:#fff}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+@media (max-width:820px){.two,.half{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}table.thm td:first-child{white-space:normal}}
+</style>
+<section>
+  <h2>What two days proved</h2>
+  <p class="lede">__COUNT__ theorems went into the tree on 27 and 28 December. This page draws the __N__ that carry the story. Each one rests on Lean's three
+  standard axioms and nothing else. The two big ones: the supersingular networks fill their band by Serre's law, with no hypothesis left,
+  and every Frobenius of an elliptic curve is a point of the same half-plane as a spinning hole.</p>
+</section>
+
+<section id="net">
+  <h2>The networks settle into one law</h2>
+  <p class="lede">At each prime level there is a network: the supersingular curves, joined by steps of a fixed prime. Its step has a list of frequencies, and Ramanujan's bound keeps them in a
+  band. Now the shape inside the band is proved too. For every prime step, there are levels along which the frequencies spread out as Serre's law says, and nothing is assumed
+  ({{serreMoments_supersingular}}).</p>
+  <div class="two"><div class="chart"><h4>Frequencies of the step at 2, as angles, against Serre's law</h4><div id="hist"></div>
+      <div class="key"><span><i style="background:var(--s1)"></i>the networks, pooled</span><span><i class="ln" style="background:var(--s2)"></i>the law</span></div>
+      <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="nq">levels up to <b id="nqv"></b></label><input id="nq" type="range" min="0" value="0"></div></div></div>
+    <div class="card" id="netf"></div></div>
+  <p class="lede"><b>How.</b> The number of steps from one curve to another is how often its j-value is a root of the modular polynomial ({{entry_eq_rootMult}}). Those polynomials multiply by
+  Hecke's rule, as whole-number polynomials ({{resultant_eq}}). So going round a loop is rare: at most a fixed number of loops at every level ({{every_level_trace_le}}).</p>
+  <p class="not">The picture pools the 58 levels whose networks the tree holds in full. They are small, so the bars are rough. The theorem is about the limit.</p>
+</section>
+
+<section id="frob">
+  <h2>There is one Frobenius</h2>
+  <p class="lede">Take the Frey curve y² = x(x − A)(x + B) and count its points at a prime. The count gives a number, the trace. It is the same number that
+  Frobenius has as a degree ({{frobeniusTrace_eq_traceOfFrobenius}}), so its root is a point with a size and an angle. That point is always a corner: a shape with extra symmetry, like the square or the
+  hexagon ({{frey_corner}}).</p>
+  <div class="controls"><label>A <input id="fa" type="number" value="5"></label> <label>B <input id="fb" type="number" value="27"></label> <span class="note" id="fmsg"></span></div>
+  <div class="two"><div class="chart"><h4>Its Frobenius at every prime below 500: the angle, with small primes near the centre</h4><div id="frey"></div>
+      <div class="key"><span><i style="background:var(--s1);border-radius:50%"></i>ordinary: Tate's theorem holds for every power</span><span><i style="background:var(--s2);border-radius:50%"></i>supersingular: a quarter turn</span></div></div>
+    <div class="card" id="freyf"></div></div>
+  <p class="lede"><b>What it gives.</b> At every ordinary prime, each class that Frobenius fixes on any power of the curve is built from divisors: Tate's theorem ({{frey_tate_deuring}}). The primes with no corner are the odd primes
+  that divide ABC, and abc bounds the discriminant by their product ({{abc_frey_corners}}). There the curve has a different fixed point, and both kinds are Banach's ({{curve_unit_root}}, {{frey_tateParameter}}).</p>
+</section>
+
+<section id="hodge">
+  <h2>No hidden classes on the powers of a torus</h2>
+  <p class="lede">Take n copies of one torus. Some of its classes must come from geometry, and the Hodge question asks whether all the rational ones do. For these spaces the answer is yes, at every shape: each is a combination of products of divisors
+  ({{hodge_classes_generated_by_divisors_all}}). What changes with the shape is how many divisors there are.</p>
+  <div class="controls"><div class="ctl"><label for="hn">copies n = <b id="hnv"></b></label><input id="hn" type="range" min="1" max="7" value="4"></div>
+    <button class="btn on" id="hoff" type="button">an ordinary shape</button><button class="btn" id="hon" type="button">a corner</button></div>
+  <div class="two"><div class="chart"><div class="gridn" id="hgrid"></div></div><div class="card" id="hf"></div></div>
+  <p class="lede">Off the corners the divisors are the D's and nothing else ({{Hdg_one_noncm}}).</p>
+  <p class="not">Here and in the section above, the classes live in the exterior algebra that models the cohomology of the torus, with Frobenius acting on it. That the model is the cohomology is classical, cited and not proved in the tree.</p>
+</section>
+
+<section id="gauge">
+  <h2>What light has free, gluons pay for</h2>
+  <p class="lede">Turn every link of one sheet of the lattice by the same angle. For light it costs nothing, at any angle ({{light_free}}). For the gluons of SU(2) it is free only at no turn and at a half turn
+  ({{su2_angle_iff}}), and in between some field pays for every link of the sheet ({{su2_angle_cost}}).</p>
+  <div class="half"><div class="chart"><h4>What a turn costs, for each link of the sheet</h4><div id="turn"></div></div>
+    <div class="chart"><h4>The coupling as the lattice is unfolded</h4><div id="bite"></div>
+      <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="bb">start at β = <b id="bbv"></b></label><input id="bb" type="range" min="2" max="40" step="1" value="12"></div></div></div></div>
+  <p class="lede"><b>The same difference, step after step.</b> Unfold the lattice by Migdal and Kadanoff's step, which doubles its spacing. Each unfolding takes a bite of about a quarter out of the gluons' coupling once it is large ({{peak_step_sharp}}). Light's does not move ({{light_stays}}). So after at most
+  4β + 8 log β + 36 steps the unfolded theory is where a gap is proved ({{steps_sharp}}, {{gap_after_sharp}}).</p>
+  <div class="two"><div class="chart"><h4>The defect of one cell, by the matter in the theory</h4><div id="cell"></div></div><div class="card" id="cellf"></div></div>
+  <p class="lede">On a cell of the amplituhedron the gluons' copies fail to agree. The defect beats the screening at least eight to one at every point ({{density_glue}}, {{defect_wins}}), and it adds up to 11/3
+  ({{cell_running}}). It vanishes everywhere only for four fermions and six scalars, the amplituhedron's own theory ({{flat_iff}}).</p>
+  <p class="lede"><b>And the string.</b> At strong coupling the string between two quarks weighs one quark link for each unit of length, with one threshold for every number of colours from three up and every slice ({{tension_all_N}}).</p>
+  <p class="not">That the cell's sum is the running of the coupling is physics, not a Lean theorem. The unfolding step is exact in two dimensions and an approximation in four, so the gap here belongs to the unfolded theory. The gap of the full four-dimensional lattice at weak coupling is still open. What is new there is one twist that loses something at every doubling, by an amount set by the mean plaquette ({{one_twist}}).</p>
+</section>
+
+<section id="ladder">
+  <h2>Five lattices, one move</h2>
+  <p class="lede">The lattices in 2, 4, 8, 16 and 32 dimensions are one lattice doubled four times: flip it, turn a copy into the new directions, and fill in between ({{doubling_ladder}}). Shortest arrows at each floor:</p>
+  <div class="tiles"><div><b>4</b><span>dimension 2, ℤ²</span></div><div><b>24</b><span>dimension 4, D₄</span></div><div><b>240</b><span>dimension 8, E₈</span></div><div><b>4,320</b><span>dimension 16, BW₁₆</span></div><div><b>146,880</b><span>dimension 32, BW₃₂</span></div></div>
+  <p class="lede"><a href="unfold.html">Watch it move</a>. At 64 the description needs a third digit ({{step_stops}}).</p>
+</section>
+
+<section id="collatz">
+  <h2>What a Collatz loop would have to be</h2>
+  <p class="lede">Halve an even number; for an odd one take (3n + 1)/2. Write down only odd or even, and the word fixes the loop: exactly one number returns to itself along it, and it is almost always a fraction. Click the letters.</p>
+  <div class="word" id="word" role="group" aria-label="the word"></div>
+  <div class="controls"><button class="btn" id="wm" type="button">− letter</button><button class="btn" id="wp" type="button">+ letter</button><button class="btn" id="w1" type="button">1 → 2 → 1</button><button class="btn" id="w2" type="button">11 letters</button><button class="btn" id="w3" type="button">a fraction</button></div>
+  <div class="two"><div class="chart"><h4>The loop along this word, in height (log scale)</h4><div id="loop"></div></div><div class="card" id="loopf"></div></div>
+  <p class="lede"><b>What is proved.</b> The loop is a change of the plane's grid, and it is a whole-number loop exactly when the change is balanced ({{cycle_iff_balanced}}). The primes that block it are those of the gap where one
+  sum fails to vanish ({{mem_loop_legs_iff}}). A loop with r runs of odd steps has a bounded length for each r ({{cycle_runs}}), and almost every number drops below where it started ({{density_not_drops}}).</p>
+  <p class="not">The conjecture itself is open. It is exactly two statements, no second loop and no escape ({{collatz_iff}}), and neither is proved here.</p>
+</section>
+
+<section id="all">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Also new: the Weil conjectures for curves over finite fields in the form AxiomMath states them ({{weilConjectures_curve}}), and at every prime level the network's step is past extremal ({{every_level_root}}). The running record of all of it is the
+  <a href="notebook.html">notebook</a>. Every line below prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. None has had a second reader.</p>
+  <div class="card"><table class="thm">__ROWS__</table></div>
+</section>
+'''
+
+SCRIPT = r'''
+// the pictures of 27 and 28 December (scripts/dec28view.py). D.levels: the networks of the step at 2, B and the masses
+const cap = (x, a, b) => Math.max(a, Math.min(b, x)), num = x => x.toLocaleString('en-US'), hov = 'transparent';
+
+// ---- 1. Serre's law. Eigenvalues of B by Jacobi on D^(1/2) B D^(-1/2), D the masses; the constant (eigenvalue 3) left out; λ = 2√2 cos θ
+function eig(L){ const n = L.m.length, A = L.B.map((r, i) => r.map((b, j) => b * Math.sqrt(L.m[i] / L.m[j])));
+  for (let s = 0; s < 60; s++){ let off = 0; for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += A[p][q] ** 2; if (off < 1e-20) break;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++){ if (Math.abs(A[p][q]) < 1e-14) continue; const t0 = (A[q][q] - A[p][p]) / (2 * A[p][q]), t = Math.sign(t0 || 1) / (Math.abs(t0) + Math.hypot(1, t0)), c = 1 / Math.hypot(1, t), z = t * c;
+      for (let k = 0; k < n; k++){ const a = A[k][p], b = A[k][q]; A[k][p] = c * a - z * b; A[k][q] = z * a + c * b; } for (let k = 0; k < n; k++){ const a = A[p][k], b = A[q][k]; A[p][k] = c * a - z * b; A[q][k] = z * a + c * b; } } }
+  const v = A.map((r, i) => r[i]).sort((a, b) => b - a); return {top: v[0], rest: v.slice(1)}; }
+const EIG = D.levels.map(L => ({q: L.q, ...eig(L)})), E8 = 2 * Math.SQRT2;
+const law = (q, t) => { const r = 1 / q; return 2 / Math.PI * Math.sin(t) ** 2 * (1 + r) / (1 - 2 * r * Math.cos(2 * t) + r * r); };   // plancherel q θ
+const U = (k, t) => Math.abs(Math.sin(t)) < 1e-9 ? (k + 1) * (Math.cos(t) < 0 && k % 2 ? -1 : 1) : Math.sin((k + 1) * t) / Math.sin(t);
+const lawMoment = k => { let s = 0; const N = 4000; for (let i = 0; i < N; i++){ const t = Math.PI * (i + .5) / N; s += U(k, t) * law(2, t) * Math.PI / N; } return s; };
+$('nq').max = EIG.length - 1; $('nq').value = EIG.length - 1;
+function drawNet(){ const n = +$('nq').value, use = EIG.slice(0, n + 1), all = use.flatMap(e => e.rest), th = all.map(l => Math.acos(cap(l / E8, -1, 1))), B = 18, w = Math.PI / B, c = new Array(B).fill(0); th.forEach(t => c[Math.min(B - 1, Math.floor(t / w))]++);
+  const d = c.map(k => all.length ? k / (all.length * w) : 0), W = 620, H = 330, m = {l: 44, r: 12, t: 12, b: 40}, top = Math.max(0.9, ...d) * 1.06, x = t => m.l + t / Math.PI * (W - m.l - m.r), y = v => H - m.b - v / top * (H - m.t - m.b);
+  let s = '<g class="ax">'; [0, .2, .4, .6, .8].filter(v => v < top).forEach(v => { s += `<line x1="${m.l}" y1="${y(v)}" x2="${W - m.r}" y2="${y(v)}"/><text x="${m.l - 7}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
+  [0, 45, 90, 135, 180].forEach(a => { s += `<text x="${x(a * Math.PI / 180)}" y="${H - m.b + 16}" text-anchor="middle">${a}°</text>`; }); s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">angle of the frequency: λ = 2√2 cos θ</text></g>`;
+  d.forEach((v, i) => { const x0 = x(i * w) + 1, x1 = x((i + 1) * w) - 1, tip = `${Math.round(i * 10)}° to ${Math.round(i * 10 + 10)}°: ${c[i]} of ${all.length} frequencies, density ${v.toFixed(3)}; the law's middle value ${law(2, (i + .5) * w).toFixed(3)}`;
+    s += `<rect x="${x0}" y="${y(v)}" width="${x1 - x0}" height="${Math.max(0, y(0) - y(v))}" rx="3" fill="var(--s1)" opacity=".85"/><rect x="${x0 - 1}" y="${m.t}" width="${x1 - x0 + 2}" height="${y(0) - m.t}" fill="transparent" data-tip="${esc(tip)}"/>`; });
+  s += `<path d="${Array.from({length: 181}, (_, i) => { const t = Math.PI * i / 180; return (i ? 'L' : 'M') + x(t).toFixed(1) + ',' + y(law(2, t)).toFixed(1); }).join('')}" fill="none" stroke="var(--s2)" stroke-width="2.4" pointer-events="none"/>`;
+  $('hist').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="histogram of the frequencies of ${use.length} networks against Serre's law">${s}</svg>`;
+  $('nqv').textContent = EIG[n].q; const big = Math.max(0, ...all.map(Math.abs)), mo = k => all.length ? th.reduce((a, t) => a + U(k, t), 0) / th.length : 0;
+  $('netf').innerHTML = `<div class="kv"><span>networks</span><b>${use.length}, at the prime levels 11 to ${EIG[n].q}</b><span>frequencies</span><b>${all.length}, the constant left out</b><span>the edge</span><b>2√2 = ${E8.toFixed(4)}; the largest here is ${big.toFixed(4)}: ${big <= E8 + 1e-9 ? 'inside' : 'OUTSIDE'}</b></div>
+    <h4 style="margin:12px 0 4px">Averages, against the law's</h4><div class="kv">${[1, 2, 3, 4].map(k => `<span>wave ${k}</span><b>${mo(k).toFixed(3)} against ${Math.abs(lawMoment(k)) < 5e-4 ? '0' : lawMoment(k).toFixed(3)}</b>`).join('')}</div>`; }
+$('nq').addEventListener('input', drawNet);
+
+// ---- 2. the Frey curve y² = x(x − A)(x + B): a_p = − Σ_x (f(x)/p), over the odd primes p < 500 not dividing AB(A + B)
+const PR = []; for (let n = 3; n < 500; n += 2){ let ok = true; for (let d = 3; d * d <= n; d += 2) if (n % d === 0){ ok = false; break; } if (ok) PR.push(n); }
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; }, md = (a, p) => ((a % p) + p) % p;
+function apOf(A, B, p){ const sq = new Uint8Array(p); for (let x = 1; x < p; x++) sq[x * x % p] = 1; let s = 0; for (let x = 0; x < p; x++){ const f = md(md(x * md(x - A, p), p) * md(x + B, p), p); if (f) s += sq[f] ? 1 : -1; } return -s; }
+function drawFrey(){ const A = Math.round(+$('fa').value), B = Math.round(+$('fb').value), C = A + B; const bad0 = !A || !B || !C || gcd(A, B) !== 1 || Math.max(Math.abs(A), Math.abs(B)) > 1e7;
+  $('fmsg').textContent = bad0 ? 'A and B must be coprime, not zero, with A + B not zero' : `${A} + ${B} = ${C}`; if (bad0) return;
+  const good = [], bad = []; PR.forEach(p => { if (md(A, p) && md(B, p) && md(C, p)){ const a = apOf(A, B, p); good.push({p, a, t: Math.acos(a / (2 * Math.sqrt(p))), ss: a % p === 0}); } else bad.push(p); });
+  const W = 620, H = 350, cx = W / 2, cy = H - 34, R = 292, rad = p => R * Math.sqrt(p / 500); let s = '';
+  [50, 200, 500].forEach(p => { const r = rad(p); s += `<path d="M${cx - r},${cy}A${r},${r} 0 0 1 ${cx + r},${cy}" fill="none" stroke="var(--grid)"/><text x="${cx + r - 4}" y="${cy + 15}" text-anchor="end" font-size="11" fill="var(--muted)">p = ${p}</text>`; });
+  s += `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="var(--line)"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - R}" stroke="var(--grid)" stroke-dasharray="3 4"/><text x="${cx + 6}" y="${cy - R + 4}" font-size="11" fill="var(--muted)">90°: trace 0</text>`;
+  good.forEach(g => { const r = rad(g.p), x = cx + r * Math.cos(g.t), y = cy - r * Math.sin(g.t); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="var(${g.ss ? '--s2' : '--s1'})" stroke="var(--panel)" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="transparent" data-tip="p = ${g.p}: ${g.p + 1 - g.a} points, trace ${g.a}, angle ${(g.t * 180 / Math.PI).toFixed(1)}°; X² ${g.a < 0 ? '+' : '−'} ${Math.abs(g.a)}X + ${g.p}, discriminant ${g.a * g.a - 4 * g.p}"/>`; });
+  $('frey').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="the Frobenius of the Frey curve at ${good.length} primes, by angle">${s}</svg>`;
+  const ss = good.filter(g => g.ss), wide = Math.max(...good.map(g => Math.abs(g.a) / (2 * Math.sqrt(g.p))));
+  $('freyf').innerHTML = `<div class="kv"><span>corners</span><b>${good.length} odd primes below 500</b><span>supersingular</span><b>${ss.length ? ss.slice(0, 9).map(g => g.p).join(', ') + (ss.length > 9 ? ', …' : '') : 'none here'}</b><span>no corner</span><b>${bad.length ? bad.join(', ') : 'none below 500'}, the odd primes of ABC</b>
+    <span>the band</span><b>the trace over 2√p is at most ${wide.toFixed(3)}, below 1</b><span>ABC</span><b>${num(A * B * C)}</b></div>
+    <p class="note" style="margin:10px 0 0">The points stand in columns because the trace is a whole number. Hover a point for its count. Try 1 and 2, or 2 and 6436341.</p>`; }
+['fa', 'fb'].forEach(i => $(i).addEventListener('input', drawFrey));
+
+// ---- 3. the divisor classes of Eⁿ: D_ij (i ≤ j) at every shape, S_ij (i < j) only at a corner
+let HC = false;
+function drawHodge(){ const n = +$('hn').value; $('hnv').textContent = n; $('hgrid').style.gridTemplateColumns = `repeat(${n},1fr)`;
+  $('hgrid').innerHTML = Array.from({length: n * n}, (_, k) => { const i = Math.floor(k / n), j = k % n; return i <= j ? `<i class="d">D${i + 1}${j + 1}</i>` : HC ? `<i class="s">S${j + 1}${i + 1}</i>` : `<i>·</i>`; }).join('');
+  const d = n * (n + 1) / 2, s = n * (n - 1) / 2; $('hoff').classList.toggle('on', !HC); $('hon').classList.toggle('on', HC);
+  $('hf').innerHTML = `<div class="kv"><span>divisor classes</span><b>${HC ? `${d} + ${s} = ${n * n}` : d}</b><span>${HC ? 'at a corner' : 'at an ordinary shape'}</span><b>${HC ? `the square has filled: all ${n * n} classes of type (1, 1) are rational` : 'the D’s and nothing else'}</b>
+    <span>a corner is</span><b>a shape τ with a whole-number quadratic: i, the hexagon’s ω, or any Frobenius above</b></div>
+    <p class="note" style="margin:10px 0 0">${HC ? 'The extra classes S are the graphs of the extra symmetry.' : 'Press “a corner” to see what the extra symmetry adds.'} Either way, products of these squares give every rational class of every degree.</p>`; }
+$('hn').addEventListener('input', drawHodge); $('hoff').addEventListener('click', () => { HC = false; drawHodge(); }); $('hon').addEventListener('click', () => { HC = true; drawHodge(); });
+
+// ---- 4. light and gluons
+const lines = (el, o, S) => plot($(el), {...o, series: S.flatMap(q => [{pts: q.f, line: true, r: 0, color: q.c}, {pts: q.f.filter((_, i) => i % (q.every || 6) === 0).map(p => [p[0], p[1], q.tip(p)]), color: hov, r: 7}])});
+const lab = (el, x, y, t, o) => { const svg = $(el).querySelector('svg'), W = o.w, H = o.h, m = {l: 58, r: 16, t: 14, b: 42}, X = m.l + (x - o.x.min) / (o.x.max - o.x.min) * (W - m.l - m.r), Y = H - m.b - (y - o.y.min) / (o.y.max - o.y.min) * (H - m.t - m.b);
+  svg.insertAdjacentHTML('beforeend', `<text x="${X}" y="${Y}" font-size="12.5" font-weight="600" fill="var(--ink)" stroke="var(--panel)" stroke-width="3.5" paint-order="stroke">${t}</text>`); };
+{ const o = {w: 480, h: 290, x: {min: 0, max: 360, label: 'angle of the turn', ticks: [0, 90, 180, 270, 360], fmt: v => v + '°'}, y: {min: -0.15, max: 2.3, label: 'energy per link', ticks: [0, 1, 2]}, aria: 'cost of a turn for SU(2) and for light'}, a = Array.from({length: 181}, (_, i) => 2 * i);
+  lines('turn', o, [{f: a.map(d => [d, 2 * Math.sin(d * Math.PI / 180) ** 2]), c: 'var(--s2)', tip: p => `gluons at ${p[0]}°: ${p[1].toFixed(2)} for each link`}, {f: a.map(d => [d, 0]), c: 'var(--s1)', tip: p => `light at ${p[0]}°: free`}]);
+  lab('turn', 104, 2.06, 'gluons', o); lab('turn', 205, 0.09, 'light', o); }
+function drawBite(){ const b = +$('bb').value; $('bbv').textContent = b; const fall = K => K - K / (4 * (K + 2)), S = []; let K = b, n = 0; while (K > 0.5 && n < 400){ S.push([n, K]); K = fall(K); n++; } S.push([n, K]); const max = Math.max(20, n), cnt = Math.ceil(4 * b + 8 * Math.log(b) + 36);
+  const o = {w: 480, h: 290, x: {min: 0, max, label: 'unfoldings'}, y: {min: 0, max: b * 1.15, label: 'coupling, at most'}, aria: 'the coupling after each unfolding'}, ev = Math.max(1, Math.round(n / 40));
+  lines('bite', o, [{f: S, c: 'var(--s2)', every: ev, tip: p => `after ${p[0]} unfoldings: at most ${p[1].toFixed(2)}`}, {f: [[0, b], [max / 2, b], [max, b]], c: 'var(--s1)', every: 1, tip: () => `light: ${b} at every step`}]);
+  lab('bite', max * 0.62, b * 1.045, 'light', o); lab('bite', max * 0.42, S[Math.floor(n * 0.4)][1] + b * 0.09, 'gluons', o); $('bbv').textContent = `${b} (at most ${cnt} steps)`; }
+$('bb').addEventListener('input', drawBite);
+{ const o = {w: 620, h: 300, x: {min: 0, max: 1, label: 'place on the cell'}, y: {min: -0.3, max: 4.4, label: 'defect less screening', ticks: [0, 1, 2, 3, 4]}, aria: 'defect density on the cell by matter content'}, xs = Array.from({length: 101}, (_, i) => i / 100), dn = (f, s) => xs.map(x => [x, 4 - 2 * x * (1 - x) - f * (x * x + (1 - x) ** 2) - s * x * (1 - x)]);
+  const TH = [['gluons alone', 0, 0, 'var(--s2)'], ['one supersymmetry', 1, 0, 'var(--muted)'], ['two', 2, 2, 'var(--muted)'], ['four: the amplituhedron', 4, 6, 'var(--s1)']];
+  lines('cell', o, TH.map(([n, f, s, c]) => ({f: dn(f, s), c, every: 5, tip: p => `${n}, at ${p[0].toFixed(2)}: ${p[1].toFixed(3)}`})));
+  lab('cell', .4, 3.7, 'gluons alone', o); lab('cell', .4, 3.12, 'one supersymmetry', o); lab('cell', .4, 2.12, 'two supersymmetries', o); lab('cell', .4, .12, 'four: the amplituhedron’s theory', o);
+  $('cellf').innerHTML = `<div class="kv"><span>gluons alone</span><b>4 − 2x(1 − x), between 3.5 and 4</b><span>over the cell</span><b>4 − 1/3 = 11/3</b><span>each fermion</span><b>takes 2/3</b><span>each scalar</span><b>takes 1/6</b><span>four and six</span><b>11/3 − 8/3 − 1 = 0, and zero at every point</b></div>`; }
+
+// ---- 6. a Collatz word: K letters, m odd ones; S by patGap; the loop point S/G, G = 2^K − 3^m; whole exactly when G divides S
+let WD = [1, 1, 0, 0, 0];
+const bg = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+function primes(n){ const f = []; let x = n < 0n ? -n : n; for (let p = 2n; p * p <= x && p < 200000n; p += p === 2n ? 1n : 2n){ let e = 0; while (x % p === 0n){ x /= p; e++; } if (e) f.push([p, e]); } if (x > 1n) f.push([x, 1]); return f; }
+function drawWord(){ $('word').innerHTML = WD.map((b, i) => `<button type="button" class="${b ? 'odd' : ''}" data-i="${i}" aria-label="letter ${i + 1}: ${b ? 'odd' : 'even'}" title="${b ? 'odd: (3n + 1)/2' : 'even: n/2'}">${b ? 'O' : 'E'}</button>`).join('');
+  document.querySelectorAll('#word button').forEach(b => b.addEventListener('click', () => { WD[+b.dataset.i] ^= 1; drawWord(); }));
+  const K = WD.length, m = WD.reduce((a, b) => a + b, 0); let S = 0n; WD.forEach((b, k) => { if (b) S = 3n * S + 2n ** BigInt(k); }); const G = 2n ** BigInt(K) - 3n ** BigInt(m), g = bg(G, S), ix = (G < 0n ? -G : G) / (g || 1n), whole = ix === 1n;
+  const val = Number(S) / Number(G); let x = val; const P = [[0, x]]; WD.forEach((b, i) => { x = b ? (3 * x + 1) / 2 : x / 2; P.push([i + 1, x]); });
+  const fr = whole ? String(S / G) : `${S / g * (G < 0n ? -1n : 1n)}/${ix}`, fail = primes(G).filter(([p, e]) => S % p ** BigInt(e) !== 0n).map(([p]) => String(p));
+  const abs = P.map(p => [p[0], Math.abs(p[1])]);
+  if (m && G !== 0n){ const lo = Math.min(...abs.map(p => p[1])), hi = Math.max(...abs.map(p => p[1])); plot($('loop'), {w: 620, h: 300, x: {min: 0, max: K, label: 'step', ticks: Array.from({length: K + 1}, (_, i) => i).filter(i => K <= 14 || i % 2 === 0)}, y: {min: lo / 1.35, max: hi * 1.35, log: true, label: 'height', ticks: [lo, Math.sqrt(lo * hi), hi].filter((v, i, a) => !i || v / a[i - 1] > 1.15), fmt: v => String(+v.toPrecision(3))}, aria: 'the loop along the word',
+      series: [{pts: abs, line: true, r: 0, color: whole ? 'var(--s3)' : 'var(--s1)'}, {pts: abs.map((p, i) => [p[0], p[1], `after ${p[0]} step${p[0] === 1 ? '' : 's'}: ${G < 0n ? '−' : ''}${+p[1].toPrecision(6)}`]), color: whole ? 'var(--s3)' : 'var(--s1)', r: 4.5}]}); }
+  else $('loop').innerHTML = '<p class="note" style="padding:20px">With no odd letter the only loop is 0.</p>';
+  $('loopf').innerHTML = `<div class="kv"><span>the word</span><b>${K} steps, ${m} odd</b><span>the gap</span><b>2^${K} − 3^${m} = ${G}</b><span>the sum</span><b>${S}</b><span>the loop starts at</span><b>${m ? fr : '0'}</b><span>the change</span><b>${m ? `index ${ix}: ${whole ? 'balanced, a whole-number loop' : 'not balanced, a loop of fractions'}` : '—'}</b>
+    ${m && !whole ? `<span>blocked at</span><b>${fail.join(', ')}</b>` : ''}</div>${G < 0n ? '<p class="note" style="margin:10px 0 0">Here 3^m is larger than 2^K, so the loop is among the negative numbers. The theorems on this page are about 3^m below 2^K.</p>' : ''}`; }
+$('wm').addEventListener('click', () => { if (WD.length > 1){ WD.pop(); drawWord(); } }); $('wp').addEventListener('click', () => { if (WD.length < 24){ WD.push(0); drawWord(); } });
+$('w1').addEventListener('click', () => { WD = [1, 0]; drawWord(); }); $('w2').addEventListener('click', () => { WD = [1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0]; drawWord(); }); $('w3').addEventListener('click', () => { WD = [1, 1, 0, 0, 0]; drawWord(); });
+
+drawNet(); drawFrey(); drawHodge(); drawBite(); drawWord();
+'''
+
+if __name__ == '__main__':
+    main()
