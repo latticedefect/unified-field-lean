@@ -2157,6 +2157,14 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   polynomials span, and Stone–Weierstrass in two variables (`exists_ev_near`, `tendsto_of_jointLim`) gives, for every continuous
   `f`, `(1/h) Σᵢ f(λᵢ/2√q, μᵢ/2√r) → ∫∫ f(cos θ, cos φ) μ_q(θ) μ_r(φ)`. The eigenvalues at `q` and at `r` become independent,
   each with its own Plancherel law: Serre's 1997 joint equidistribution, for the supersingular networks.
+  **The thesis's fixed-pair input, on the actual networks** (`Dec28/SerreLaw/FixedPair.lean`, `fixedPair_error`): at the
+  thesis's own levels (the least prime `≥ j + 5`), for every two prime-power teeth `(q, a)`, `(r, b)`,
+  `12/(p − 1) · Tr c_a(T_q) c_b(T_r) → q^{a−1} + q^a` if `(q, a) = (r, b)` and `→ 0` otherwise. That is its
+  `ss_fixedPair_limit` (a `sorry` there), with its own `massInnerVAll` as the limit. One prime twice comes from the recursion
+  `T c_b = c_{b+1} + w_b c_{b−1}` (`same_trace`: the diagonal value is the number of non-backtracking walks of length `a` on
+  the tree), the normalization from the class-number formula (`ratio_tendsto`, `12h/(p − 1) → 1`). The thesis's consumer
+  `finiteResidual_tendsto_cutoff_of_ssFixedPairs` has no arithmetic hypothesis left; its tower is a `sorry` definition, so the
+  chain is compared, not wired, and the positivity of its residual is still open there.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

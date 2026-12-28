@@ -5722,3 +5722,45 @@ The port of AxiomMath/Weil (`Ports/AxiomWeil`) is the first hypothesis; the occu
 which is the geometric half of Deligne's theorem, and the identification of `FormsRamanujan` as exactly what the Weil
 conjectures give once it holds. **Not here:** the Kuga–Sato variety and the occurrence.
 
+
+## 165. The thesis's fixed-pair limit, on the actual supersingular networks, 2026-12-28
+
+Tom: "The full fixed-pair limit", "so primes sort of act as band gaps". `Vendor/Whole/Dec28/SerreLaw/FixedPair.lean`,
+`RH.SerreLaw`, 23 theorems and 3 definitions, 7 with `#print axioms`, standard axioms, built under memguard.
+
+**What was there.** `Coprime.cycMat_mul_eq`, `trace_nmat_le`, `trace_nmat_nonneg`, `step_eq`, `card_vert_tendsto` (§160);
+`HeckeMatrix.nmat_eq_cycMat`, `cycMat_transpose`, `cycMat_comm`; `SupersingularSerre.card_ssPlaces_ge`, `level`; the FLT body's
+`card_eq_ssCountFormula_of_ssPlaces` and `ssCountFormula`. The thesis's `ss_fixedPair_limit`
+(`RHClose/SupersingularTowerInput.lean`, `sorry`, "EXTERNAL INPUT"), its `vClassError`, `vHeckeMatrix` (`V_{q^a}` is `c_a(T_q)`),
+`massInnerVAll` and its lemmas `massInnerVAll_self`, `massInnerVAll_same_prime_zero`, `massInnerVAll_distinct_primes_zero`
+(`BrandtAllPrimePowerV.lean`), and its consumer chain `TwistedVFixedPairLimit`, `TwistedHorizonFixedPairLimit`,
+`SSCarrierFixedPairLimit` (read; RHClose is not built here).
+
+**The proof.**
+- All on one sequence of networks, the thesis's: `level 0 j` is the least prime `≥ j + 5`, its `lvl j`. Every statement about
+  `q` and `r` holds once the level passes them, so the limits are taken eventually in `j`.
+- **`single_trace`**, **`distinct_trace`**: `(1/h) Tr c_m(T_q) → [m = 0]`; for `q ≠ r`, `(1/h) Tr c_a(T_q) c_b(T_r) → [a = b = 0]`.
+  Eventually the trace is `Tr N_n`, `n = q^m` or `q^a r^b`, at most `ψ(n) · deg Φ_n(X, X)` (`tendsto_trace_zero`).
+- **`cyc_shift`**, **`trace_cyc_rec`**: `T c_b = c_{b+1} + w_b c_{b−1}`, `w₀ = 0`, `w₁ = q + 1`, `w_b = q`; since `T` commutes with
+  the `c_a`, the traces `J(a, b) = Tr c_a c_b` satisfy `J(a+1, b) + w_a J(a−1, b) = J(a, b+1) + w_b J(a, b−1)` at every level.
+- **`tendsto_of_cyc_rec`**, **`same_trace`**: from `J(0, b)/h → [b = 0]` the recursion gives `J(a, b)/h → [a = b] N_a`,
+  `N₀ = 1`, `N_a = (q + 1) q^{a−1}`, by induction on `a` (`cnorm_rec` is the tree's identity `N_{a+1} = w_{a+1} N_a`).
+- **`card_ssPlaces_le`**, **`ratio_tendsto`**: `(p − 1)/12 ≤ h ≤ (p − 1)/12 + 7/6` from the class-number formula, so
+  `12h/(p − 1) → 1`.
+- **`fixedPair_limit`**, **`pairMass_teeth`**, **`fixedPair_error`**: `12/(p − 1) · Tr c_a(T_q) c_b(T_r) → q^{a−1} + q^a` if
+  `(q, a) = (r, b)`, `→ 0` otherwise, for all prime-power teeth (`a, b ≥ 1`). That is the thesis's `vClassError → 0`, its
+  `massInnerVAll` read off its own three lemmas.
+
+**What it teaches.** The mass term of the thesis's trace formula is the tree's own count: `q^{a−1} + q^a` is the number of
+non-backtracking walks of length `a` from a vertex of the `(q + 1)`-regular tree, and `Tr V_{q^a} V_{r^b}` per class tends to the
+number of pairs of such walks that close up, which on the product of two trees is zero. Each prime is a band
+`[−2√q, 2√q]` with the vacuum `q + 1` across a gap `(√q − 1)²`; the fixed-pair limit says the bands at different primes are
+independent and each is Plancherel.
+
+**Triviality.** On the diagonal the limit `q^{a−1} + q^a` is not `0` or `1`: it is a walk count, the `L²` norm of `c_a` under the
+law. The thesis's `vClassError` is a signed combination; here the limit is proved for the `V` products directly, all pairs.
+
+**Not here.** The thesis's tower `towerSeq` is a `sorry` definition (`def tower … := sorry`), so its chain
+(`finiteResidual_tendsto_cutoff_of_ssFixedPairs`, the finite Weil residual tending to the cutoff residual) is compared with the
+networks, not wired to them; its Ward bound (`hbound`, `|vClassError| ≤ D m⁵ n⁵`) and the positivity of the residual, which its own
+weld note says RH would still need, are not addressed.

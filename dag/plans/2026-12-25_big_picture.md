@@ -5604,3 +5604,17 @@ in a variety's cohomology (`RH.HurwitzWeil.formsRamanujan_of_weil`), and with it
 cancellation is purity of the Kuga–Sato cohomology in dimension `n + 1`, which is what AxiomMath's Weil conjectures, compiling
 here, are for.
 
+
+### 10.194 The 28th: the thesis's fixed-pair limit, on the actual networks
+
+Tom: "The full fixed-pair limit", "so primes sort of act as band gaps". `SerreLaw/FixedPair.lean` (7 theorems with
+`#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** At the thesis's levels (the least prime `≥ j + 5`), for every two prime powers `q^a` and `r^b`, the
+normalized trace `12/(p − 1) · Tr V_{q^a} V_{r^b}` of the supersingular networks tends to `q^{a−1} + q^a` when the two are the same
+and to `0` otherwise (`RH.SerreLaw.fixedPair_error`). That is the arithmetic input the thesis's Weil-residual chain left as a
+`sorry`, with the thesis's own mass values as the limits.
+
+**What it says.** The mass is a walk count: `q^{a−1} + q^a` non-backtracking walks of length `a` leave a vertex of the tree, and
+on the networks the closed ones become rare. Each prime is a band with the vacuum across a gap `(√q − 1)²`, and the bands at
+different primes are independent.
