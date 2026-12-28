@@ -6392,3 +6392,41 @@ one condition.
 `(k, l)` with `3^k < 2^{k+l}` other than `(1, 1)`, e.g. `(2, 2)`. The convergent data are inputs checked by `norm_num`, the
 36-digit bounds are proved from the series, and `best_approx` and the large-`k` bound are proofs, not data. **Not here:** cycles
 with two or more runs of odd steps.
+
+## 183. Alpöge and Sussman's cube bound bounds the finite-size correction: `SmallExcess` up to its constant, 2026-12-28
+
+From the reading of their `FiniteSizeComparison` and `ScaleLimits` against `SmallExcess` (Tom: "Finite-size first", "Read their
+FiniteSizeComparison and ScaleLimits against SmallExcess; no new Lean yet", then "I think we can massage that into our framework").
+`Vendor/Whole/Dec28/BoundedExcess/BoundedExcess.lean`, `RH.CubeExcess`, 9 theorems with `#print axioms`, standard, built under memguard.
+
+**The source.** `github.com/ethanwsussman/QFT` at `d4fb85792c77f6ee6948da85433e9ea25e289ece`, `YM4_general_v1`: Alpöge and Sussman's Lean
+construction of four-dimensional lattice Yang–Mills in the continuum, for every compact connected simple gauge group (Lean v4.37.0,
+Mathlib `b19a33db`; by their own account written by language models under their supervision). Read: every statement of
+`Ultraviolet/ScaleLimits` (8 files) and `Ultraviolet/FiniteSizeComparison` (15), and of `RectangularTori/{UVBulk, UVCompactBulk,
+UVCube, UVCompactWeights, UVRectangle}`; no proof read, nothing built.
+- `ScaleLimits` has no statement on the free energy: cumulants of the smeared action density against their free values, the
+  calibrated running coupling (`CalibrationFlow`, `passage_slope`), and uniqueness of the short-distance limit.
+- `FiniteSizeComparison` compares those cumulants on nearby rectangular tori. Its one free-energy input is `HasBulkBounds`
+  (`log Z(s) − p·vol(s) ∈ [log z_min, 0]` on all nearby rectangles), supplied by `CubeBound` ⟶ `matchedBulk_of_passage` ⟶
+  `MatchedBulk` ⟶ `cut_bulk`.
+
+**The join.** Their `CubeBound` on our `boxZ` is `CubeBoundAt N β K q n₀ n₁ ℓ`; their action is ours (`1 − Re tr U/d` against `plaq`).
+The free energies cancel in it, so letting the larger torus grow gives `torusExcess N β (nℓ) ≤ K n⁴` (`torusExcess_le_of_cubeBoundAt`).
+At their passage of a level `P` the constant is `C(1 + log P)` and the side is `e^{oneLoop·β}` up to factors that do not grow
+exponentially (their `passage_slope`; read, not Lean), which `PassageCubeBound` takes as its hypothesis: then `BoundedExcess N c D` at
+every large `β` (`boundedExcess_of_passage`). Placed against the tree: `D < 1/1280` gives the gap (`uniformGap_of_boundedExcess`);
+otherwise at each large `β` the gap holds or the correction lies in `[1/1280, D]` (`window_of_boundedExcess`, `window_of_passage`).
+
+**What it teaches.** Their renormalisation group gives `SmallExcess` in every respect but the size of the constant: the right quantity,
+the right torus (side `e^{cβ}` for `c` above the one-loop constant), uniform in `β`. The tree's own bound on that quantity was `12βL⁴`
+(`torusExcess_le_trivial`); theirs is a constant per renormalisation block. What is left is to take the bounded correction at the
+passage scale below `1/1280`, which by `torusExcess_dichotomy` is the gap: it needs tori many correlation lengths across, beyond the
+floor where their flow stops, and their bound grows like `n⁴` with the coarse side. The short-distance half is theirs; the
+long-distance half is all of what is open.
+
+**Triviality.** `CubeBoundAt` alone holds with `K = 12βℓ⁴` (`cubeBoundAt_trivial`), so the hypothesis is the uniformity of `K`;
+`BoundedExcess` is not trivially true, since the lattice alone gives only `12βL⁴`.
+
+**Not written.** That their `cubeZ` at `SU(N)` is our `boxZ` (the measure identification, as `RH.OpenaiLawBridge` did for OpenAI's
+law), and so `PassageCubeBound` from their theorem; their proof of `CubeBound` and its hypotheses (`HasExpansion`,
+`MirrorComparison`); the chessboard `RatioBound` that `pressure_at_mirrors` also returns.

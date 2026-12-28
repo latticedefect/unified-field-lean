@@ -5822,3 +5822,21 @@ neighbouring fractions of determinant `±1` nothing approximates `log₂ 3` bett
 **What it says.** For one run, "is it a cycle" at every prime of the gap is "how close does the line of slope `log₂ 3` come to a
 lattice point": the binary digits of `3^k` ask for `2^{−k}`, the lattice gives no better than about `1/k`. The same lattice was the
 one where the slope line meets `ℤ²` only at `0`; here it is measured. Cycles with two or more runs are the open part.
+
+### 10.210 The 28th: the finite-size correction is bounded at weak coupling, up to the constant
+
+Tom: "Finite-size first", "I think we can massage that into our framework". `BoundedExcess/BoundedExcess.lean` (9 theorems with
+`#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Alpöge and Sussman's Lean construction of lattice Yang–Mills in the continuum bounds the free energy of a torus
+against that of a larger one, `log Z(nℓ)·m⁴/n⁴ − log Z(mℓ) ≤ K m⁴` (their `CubeBound`). Stated on this lattice as a hypothesis, it
+bounds the finite-size correction itself, `torusExcess N β (nℓ) ≤ K n⁴` (`RH.CubeExcess.torusExcess_le_of_cubeBoundAt`): the free
+energies cancel and the larger torus goes to infinite volume. With one `K` at every large `β` on a torus of side at most `e^{cβ}`, the
+correction is bounded uniformly in `β` (`boundedExcess_of_passage`). Below `1/1280` that is the gap (`uniformGap_of_boundedExcess`);
+above it the correction sits in `[1/1280, D]` (`window_of_passage`).
+
+**What it says.** The one inequality the gap needs, `SmallExcess`, has the right shape in their construction: the right quantity, on
+tori of the right size, uniform in `β`. Their renormalisation group controls the theory down to the scale where the running coupling
+reaches a fixed level, and there the correction is a bounded number of blocks' worth. Making it smaller than `1/1280` asks for tori
+many correlation lengths across, past the scale where their flow stops. That is the confinement scale, and it is all of what is open
+on the Yang–Mills side.

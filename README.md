@@ -2656,7 +2656,9 @@ large `η`.
   Beyond that it is one of three equivalent-looking statements, none proved: one box whose side grows with `β`
   (`RH.OneBox.SmallBox`; the side is at least `(β/(80(2 log β + 58)))^{1/4}`), one doubling of scale along the block
   flow (`OneStepAbove`), or the finite-size correction to the free energy on a torus of side at most `exp(cβ)`
-  (`SmallExcess`). After it, the transport of the gap along the family of OpenAI's construction. Of the target's fields
+  (`SmallExcess`). That correction is bounded by a constant, uniformly in `β`, on such a torus, from Alpöge and
+  Sussman's cube bound carried to this lattice as a named hypothesis (`RH.CubeExcess.boundedExcess_of_passage`); what is
+  open is the constant below `1/1280` (`window_of_passage`). After it, the transport of the gap along the family of OpenAI's construction. Of the target's fields
   the gap asks for one, the decay of the semigroup: the Hamiltonian's gap and the positivity of the mass follow from it
   (`hamiltonian_mass_gap_of`, `Δ_pos_of`), and the lattice fields hold for the action density
   (`actionObs_lattice_fields`). One route is closed: the Polyakov-gap statement of the compactified three-dimensional
