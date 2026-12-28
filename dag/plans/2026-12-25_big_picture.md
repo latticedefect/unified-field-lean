@@ -5931,8 +5931,9 @@ Tom: "its a relative color swap on that lattice so it has to"; "colour is perfec
 exactly when the holonomy is one (`balanced_round`). For SU(2), two cycles through a point with holonomies `A` and `B` leave a deficit of at least the size of their commutator, whatever colour is carried round them (`deficit_floor`), and one colour goes round both free exactly when `A B = B A`
 (`balanced_pair_iff`). With a unit of 't Hooft flux the floor on the energy is one, at any length (`flux_floor`).
 
-**What it says.** Light is perfectly balanced: its colours commute, and there is no deficit anywhere (`light_balanced`). For gluons one cycle can still be balanced, about its own axis; two that do not commute cannot. The deficit is the curvature. That it is also a mass is not proved: the floor is for one field, and
-spread over a long cycle its energy thins out. The mass needs a deficit that does not thin out.
+**What it says.** Light is perfectly balanced: its colours commute, and there is no deficit anywhere (`light_balanced`). For gluons one cycle can still be balanced, about its own axis; two that do not commute cannot. The deficit is the curvature. That it is also a mass is not proved: the floor is for one field.
+How it changes with the grid (Tom: "doesn't the floor change with the grid?"): added up over the whole four-dimensional grid the cost of a spread deficit is the same at every size, in four dimensions only (on paper; in Lean for a flat twist, `RH.SharedLink.flat_drop_unit_flux`). What the grid changes is the coupling in front of it, which stays put for light and falls
+for gluons in the simplified unfolding (`light_stays`, `steps_sharp`). The mass is that fall in the full theory.
 
 ### 10.217 The 28th: light has the same ceiling as gluons
 

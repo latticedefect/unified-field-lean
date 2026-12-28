@@ -6605,7 +6605,12 @@ the two holonomies of a torus have for commutator the product of all its plaquet
 - `cube_closes`: `cube_bianchi` on this tree's `plaquetteHolonomy`.
 
 **What it teaches.** The relative colour is all that a twist can feel, and round a closed path it cannot be carried away: it is the curvature. One cycle can always be balanced, by turning about its own axis. It takes two cycles that do not commute to make a deficit that no choice of colour removes, and in light there are none.
-So the deficit and the curvature are one thing, in Lean. The mass is not. The floor holds for two holonomies in one field; spread over the `n` links of a cycle, the energy, a square, may fall to about `1/n` of it (on paper). What is asked for the mass is a deficit that spreading does not dilute, in the state and at every scale: link 5 of `LIVE_PROOF.md`.
+So the deficit and the curvature are one thing, in Lean. The mass is not: the floor holds for two holonomies in one field.
+
+**How it changes with the grid** (corrected the same day; Tom: "doesn't the floor change with the grid?"). This section first said that spreading a deficit over a cycle of `n` links thins its energy to about `1/n`, and that a mass needs a deficit that does not thin out. That counted one cycle. On `(ℤ/n)⁴` a turn spread
+over `n` steps and a deficit spread over `n` links leave a commutator of size `1/n²` on each plaquette, so `1/n⁴` of energy on each of `n⁴` plaquettes: the total does not change with `n`, and that is so in four dimensions only (`n^{d−4}` in `d`). On paper for the deficit; in Lean for a flat twist of fixed total `A`,
+at most `(βA)²` whatever the side (`RH.SharedLink.variance_flatTwist`, `flat_drop_unit_flux`). What changes with the grid is the coupling in front. For light it does not move (`light_stays`); for SU(2) it falls at every step of the simplified unfolding and is of order one after at most `4β + 8 log β + 36` steps (`peak_step_sharp`,
+`steps_sharp`). The mass is that running, for Wilson's own theory: link 5 of `LIVE_PROOF.md`, where only one twist's loss at each doubling is proved (`one_twist`), for about `½ log₂ (β/log β)` doublings.
 
 **Triviality.** `swap_price`, `balanced_round` and `free_round_iff` are identities in a group, short once the relative colour is named. `deficit_floor` is an inequality between three vectors, and it is sharp: at `A = i`, `B = j`, `q = i` both sides are `2`. For `A B = B A` it says nothing.
 
