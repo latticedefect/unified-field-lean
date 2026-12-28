@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""scripts/yangmillsview.py — write dag/viewer/yangmills.html: what the tree proves about the Yang–Mills gap, and what it does not.
+
+Tom 2026-12-28: "what about all my YM is there not a page for it". The definitions first, in Lean; the couplings at which the gap is proved; the
+two-dimensional theory, solved, with its numbers made here; the one-box criterion; and what is missing. The frame, the reading of the Lean and the
+check of the axioms are scripts/notepage.py. Run from the repo root with /usr/bin/python3; `--axioms` asks Lean again."""
+import notepage as N
+from dec25view import need
+
+W = N.W
+KG, LG = W + 'Dec23/TransferOperator/KernelGap.lean', W + 'Dec23/TransferOperator/LatticeGap.lean'
+SK, BT, OB = W + 'Dec23/TransferOperator/SliceKernel.lean', W + 'Dec23/OneBox/BoxTorus.lean', W + 'Dec23/OneBox/OneBox.lean'
+CITED = [('Dec23/TransferOperator/LatticeGap', ['transfer_spectrum_nonneg', 'transfer_hasRatio']),
+         ('Dec24/OpenaiLawBridge/Lattice', ['wilsonAction_eq']), ('Dec24/OpenaiLawBridge/Slice', ['periodZ_eq_boxZ']),
+         ('Dec25/PatchGap/SlabSU2', ['uniformGap_two_fifths']), ('Dec25/PatchGap/LastDoubling', ['plaquette_decay_two_fifths']),
+         ('Dec25/SpectralWeight/SlabRatio', ['uniformGap_fourteenth']), ('Dec25/ToricCode/CentreArea', ['wilson_area_strong_su']),
+         ('Dec24/TwoDTransfer/WilsonSlice', ['sliceKer_ratio_attained', 'uniformGap2D']), ('Dec18/SethWilsonNotes/MigdalJoin', ['migdal_torus']),
+         ('Dec25/FixedBox/TwoDDoubling', ['doubling2D_iff']), ('Dec22/YangMillsTheta/LatticeZeta', ['lattice_yangMills_zeta']),
+         ('Dec23/OneBox/OneBox', ['uniformGap_of_smallBox']), ('Dec23/OneBox/BoxFlux', ['boxDefect_two']),
+         ('Dec25/SpectralWeight/SmallBoxTwo', ['smallBox_two_eighth']), ('Dec25/SpectralWeight/DoublingDefect', ['smallBox_fourteenth']),
+         ('Dec25/YmChainJoins/FixedBox', ['fixed_box_fails']), ('Dec25/YmChainJoins/PhysicalBox', ['gap_of_physicalBox']),
+         ('Dec25/YmChainJoins/ChainOpen', ['jointExistenceWithGap_of_chainOpen']),
+         ('Dec25/WeakCoupling/BlockGap', ['mk_uniformGapW']), ('Dec25/WeakCoupling/BlockedArea', ['blocked_flux_area']), ('Dec25/WeakCoupling/OneStep', ['uniformGap_weak_of_oneStep']),
+         ('Dec25/HurwitzGauge/HurwitzFourD', ['hurwitz_fourD_gap']), ('Dec25/HurwitzGauge/ObsHurwitz', ['hurwitz_loop_fourD']),
+         ('Dec28/FreeTurns/LightAndGluons', ['light_and_gluons'])]
+
+BODY = r'''
+<section>
+  <h2>The gap</h2>
+  <p class="lede">Yang–Mills theory describes the strong force. By its equations its waves should be massless, like light. Nothing massless is seen: the lightest particle of the theory has a definite mass. The Clay problem asks for a proof, in two halves.
+  The theory has to exist in continuous space-time, and it has to have that gap.</p>
+  <p class="lede">OpenAI's submission of 28 October 2026 is a Lean proof of existence. The gap is not part of it. The tree takes up the gap on the same lattice: its action and its partition function are proved equal to theirs
+  ({{wilsonAction_eq}}, {{periodZ_eq_boxZ}}).</p>
+  <p class="not"><b>The gap in the continuum is not proved here.</b> It is proved on the lattice when the coupling constant β is small. The continuum is the other end, β → ∞.</p>
+</section>
+
+<section id="def-s">
+  <h2>What a gap is, on a lattice</h2>
+  <p class="lede">Space-time becomes a periodic grid with four directions. Each link carries a matrix U from the gauge group SU(N). Going round one small square multiplies four of them, and the action charges the square for how far that product is from 1.</p>
+  <div class="two"><div class="card"><pre class="lean">__PLAQ4__</pre><pre class="lean">__PLAQ__</pre><pre class="lean">__ACT4__</pre></div>
+    <div class="card"><dl class="f"><dt>plaq4</dt><dd>the product round the square at x in the directions μ, ν</dd><dt>plaq</dt><dd>the charge for one square: 0 when the product is 1, at most 2</dd><dt>act4</dt><dd>the action: the sum over all squares. A field has weight
+      exp(−β · action), so a small β lets the field do almost anything and a large β holds every square close to flat</dd></dl></div></div>
+  <p class="lede">One step of time is then an operator T on functions of a slice of space. Its largest eigenvalue belongs to the vacuum. The next ones are the particles, and the ratio of the second to the first is e to the minus the lightest mass. All the eigenvalues are at
+  least 0, and the sum of their L-th powers is the partition function ({{transfer_spectrum_nonneg}}).</p>
+  <div class="two"><div class="card"><pre class="lean">__RATIO__</pre><pre class="lean">__GAP__</pre></div>
+    <div class="card"><dl class="f"><dt>HasRatio T r</dt><dd>there is a vacuum Ω with a positive eigenvalue λ, and T shrinks everything orthogonal to it by at least r</dd><dt>UniformGap N β</dt><dd>one ratio, below 1, that serves every large enough side L</dd></dl>
+      <p class="note" style="margin:12px 0 0">On one finite box there is always a gap ({{transfer_hasRatio}}). The whole question is whether it closes as the box grows, so the δ comes before the L.</p></div></div>
+</section>
+
+<section id="where-s">
+  <h2>Where it is proved</h2>
+  <p class="lede">For SU(2) the gap is uniform in the volume for every β from 0 to 2/5 ({{uniformGap_two_fifths}}), and there the correlation of two squares dies off exponentially in time ({{plaquette_decay_two_fifths}}). For every SU(N) it holds from 0 to 1/14
+  ({{uniformGap_fourteenth}}). Wilson loops obey an area law, which is how quarks are held together, but only for much smaller β ({{wilson_area_strong_su}}).</p>
+  <div class="chart"><div id="map"></div>
+    <div class="key"><span><svg viewBox="0 0 12 12"><rect y="3" width="12" height="6" rx="3" fill="var(--s1)"/></svg>Wilson's theory in four dimensions</span><span><svg viewBox="0 0 12 12"><rect y="3" width="12" height="6" rx="3" fill="var(--s2)"/></svg>a different theory</span></div></div>
+  <p class="lede" style="margin-top:12px">Everything to the right of the blue bars is open. The dashed line is not Lean: near β = 2.2 is where computer simulations of SU(2) begin to behave like the continuum. The orange bars reach every β, but they are not the theory in question. One lives in two
+  dimensions. The other is what remains of Wilson's theory after enough doublings of the lattice spacing by an approximate rule (Migdal's and Kadanoff's); it has a gap from every starting β ({{mk_uniformGapW}}) and an area law for the flux ({{blocked_flux_area}}).</p>
+</section>
+
+<section id="two-s">
+  <h2>Two dimensions, solved</h2>
+  <p class="lede">In two dimensions a link borders two squares, and the squares can be integrated out one after another. The whole theory then comes down to one number, the average of ½ tr U over a single square, I₂(β)/I₁(β) for SU(2), with I₁ and I₂ Bessel functions.
+  A Wilson loop round A squares is that number to the power A. The gap on a circle of L links is L times its minus logarithm ({{sliceKer_ratio_attained}}), so there is a gap at every coupling ({{uniformGap2D}}).</p>
+  <div class="controls"><label for="b2">β</label> <input id="b2" type="range" min="-1" max="2" step="0.01" value="0.6"> <span id="b2v" class="mono"></span></div>
+  <div class="two"><div class="chart"><h4>The tension, −log(I₂/I₁)</h4><div class="cap">It falls as the coupling weakens and never reaches zero</div><div id="tens"></div></div>
+    <div class="chart"><h4>A Wilson loop round A squares</h4><div class="cap">A straight line on this scale is an area law</div><div id="loop"></div></div></div>
+  <p class="lede">The partition function of a periodic sheet with A squares is a sum of A-th powers ({{migdal_torus}}). In the continuum limit it is a theta series, and its transform is Γ(s)ζ(2s) ({{lattice_yangMills_zeta}}); the page <a href="torus.html">Holes, tori and ζ</a> draws that.
+  In four dimensions none of this works: a link borders six squares, and integrating it out ties them all together.</p>
+  <div class="chart" style="max-width:560px"><div id="six"></div></div>
+</section>
+
+<section id="box-s">
+  <h2>One box is enough</h2>
+  <p class="lede">A gap is a statement about every volume. It follows from one inequality on one box ({{uniformGap_of_smallBox}}). Take a box of side 2L₀ and compare its partition function with that of the same box at half the time:</p>
+  <div class="two"><div class="card"><pre class="lean">__DEFECT__</pre><pre class="lean">__SMALL__</pre></div>
+    <div class="card"><dl class="f"><dt>boxDefect</dt><dd>the share of the box that is not the vacuum. It is 0 when only the vacuum is left</dd><dt>SmallBox</dt><dd>some box has a defect below 1/80</dd></dl>
+      <p class="note" style="margin:12px 0 0">For SU(2) the defect is small when two things hold: electric flux through the box is rare, and the states with no flux have a gap ({{boxDefect_two}}). The first is confinement.</p></div></div>
+  <p class="lede">The inequality is proved for β up to 1/8 for SU(2) and up to 1/14 for every SU(N) ({{smallBox_two_eighth}}, {{smallBox_fourteenth}}). Past that the box has to grow: whatever side is fixed, the test fails once β is large enough ({{fixed_box_fails}}). In two dimensions the same quantity can be
+  computed exactly, and it shows what growing means.</p>
+  <div class="controls"><label for="b3">β</label> <input id="b3" type="range" min="0" max="3" step="0.01" value="1"> <span id="b3v" class="mono"></span></div>
+  <div class="two"><div class="chart"><h4>The defect of a box of side 2L₀, in two dimensions</h4><div class="cap">It passes below the line at 1/80</div><div id="def"></div></div><div class="card" id="deff"></div></div>
+  <p class="lede">In two dimensions the side has to grow like √β. In four it is expected to grow exponentially in β, because the coupling runs with the scale. No theorem here gives a box in four dimensions beyond the range above.</p>
+</section>
+
+<section id="open-s">
+  <h2>What is missing</h2>
+  <ul class="open">
+    <li><b>The gap at weak coupling.</b> For Wilson's theory in four dimensions it is not proved at any β above 2/5. The tree has it in several forms, each a theorem with the open statement as its hypothesis. One is the box: if along a family of couplings going to the continuum one box of bounded physical size passes the
+      test, the family has a gap in physical units ({{gap_of_physicalBox}}). Another is a single doubling of the lattice spacing, compared with the theory it came from ({{uniformGap_weak_of_oneStep}}).</li>
+    <li><b>The whole chain has one open link for SU(N).</b> With it, and with the other simple groups treated, existence and gap follow together ({{jointExistenceWithGap_of_chainOpen}}). That is a reduction. It makes the problem no smaller.</li>
+    <li><b>The simplified theories are no substitute.</b> Two dimensions has no running coupling: one doubling there is exact ({{doubling2D_iff}}). The blocked theory bounds Wilson's partition function from above, and bounds from above on two numbers say nothing about their ratio.</li>
+    <li><b>Light has to be told apart from gluons.</b> The same lattice with U(1) in place of SU(2) is the theory of light, and at weak coupling it has no gap (Guth; Fröhlich and Spencer; not in the tree). So a proof has to use something that U(1) does not have. The tree has one such difference: a sheet of links can be turned by any
+      element of U(1) at no cost, and in SU(2) only by 1 and −1 ({{light_and_gluons}}, drawn on the <a href="dec28.html#gauge">page for 28 December</a>). That is a statement about energy, one field at a time. It is not a gap.</li>
+  </ul>
+  <p class="lede"><b>With primes put in.</b> Wilson's weight can be replaced by a walk on the Hurwitz quaternions of norm p, many steps to each square. The four-dimensional theory then has a gap in every volume ({{hurwitz_fourD_gap}}), and its thinnest Wilson loops are powers of Hecke eigenvalues
+  ({{hurwitz_loop_fourD}}). With that many steps it is again the strong-coupling end, and the eigenvalues are there because the weight was built from them.</p>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card"><table class="thm">__ROWS__</table></div>
+</section>
+'''
+
+SCRIPT = r'''
+// the Yang–Mills page (scripts/yangmillsview.py)
+// I_n(x) e^{−x}: Simpson on (1/π) ∫ e^{x(cos t − 1)} cos nt dt over [0, π]; the integrand is smooth and even at both ends
+const BM = {};
+function bess(n, x){ const key = n + ',' + x; if (key in BM) return BM[key]; const M = 1200, h = Math.PI / M; let s = 0; for (let i = 0; i <= M; i++) s += (i === 0 || i === M ? .5 : 1) * Math.exp(x * (Math.cos(i * h) - 1)) * Math.cos(n * i * h); return BM[key] = s * h / Math.PI; }
+const w = (k, b) => bess(k + 1, b) / bess(1, b), tension = b => -Math.log(w(1, b)), g3 = v => v >= 100 ? v.toFixed(0) : String(+v.toPrecision(3));
+
+// where the gap is proved: the end of each range is the theorem's own number
+{ const rows = [['a gap, SU(2)', .4, 's1', 'proved for 0 ≤ β ≤ 2/5', '2/5'], ['a gap, every SU(N)', 1 / 14, 's1', 'proved for 0 ≤ β ≤ 1/14', '1/14'], ['one box is enough, SU(2)', 1 / 8, 's1', 'proved for 0 ≤ β ≤ 1/8', '1/8'],
+    ['area law, every SU(N)', -Math.log(1 - 1 / 1152) / 2, 's1', 'proved while 576 (1 − e^(−2β)) ≤ ½', '0.00043'], ['two dimensions, SU(2)', Infinity, 's2', 'a gap at every β > 0', 'every β'], ['blocked theory, SU(2)', Infinity, 's2', 'a gap from every β ≥ 0, after enough doublings', 'every β']];
+  const draw = () => { const nar = innerWidth < 640, W = nar ? 420 : 860, l = nar ? 10 : 190, r = 16, t = 34, rh = nar ? 44 : 32, H = t + rows.length * rh + 36, lo = -4, hi = 2, X = b => l + (Math.log10(b) - lo) / (hi - lo) * (W - l - r); let s = '<g class="ax">';
+    for (let k = lo; k <= hi; k++) s += `<line x1="${X(10 ** k)}" y1="${t}" x2="${X(10 ** k)}" y2="${H - 36}"/><text x="${X(10 ** k)}" y="${H - 20}" text-anchor="middle">${10 ** k}</text>`; s += `<text class="lab" x="${(l + W - r) / 2}" y="${H - 4}" text-anchor="middle">β (strong coupling on the left, the continuum far to the right)</text></g>`;
+    s += `<line x1="${X(2.2)}" y1="${t - 6}" x2="${X(2.2)}" y2="${H - 36}" stroke="var(--muted)" stroke-dasharray="4 4"/><text x="${X(2.2) - 6}" y="${t - 12}" text-anchor="end" font-size="12.5" fill="var(--muted)">simulations: continuum behaviour from here</text>`;
+    rows.forEach(([n, b, c, tip, lab], i) => { const y = t + i * rh + rh / 2 + (nar ? 8 : 0), x1 = b === Infinity ? W - r : X(b); s += nar ? `<text x="${l}" y="${y - 11}" font-size="13" fill="var(--ink)">${n}</text>` : `<text x="${l - 12}" y="${y + 4}" text-anchor="end" font-size="13" fill="var(--ink)">${n}</text>`;
+      s += `<path d="M${l},${y - 6}H${x1 - 4}q4,0 4,4v4q0,4 -4,4H${l}Z" fill="var(--${c})" data-tip="${n}: ${tip}"/>` + (b === Infinity ? '' : `<text x="${x1 + 8}" y="${y + 4}" font-size="12.5" fill="var(--muted)">${lab}</text>`); });
+    $('map').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="the couplings at which each statement is proved">${s}</svg>`; }; draw(); addEventListener('resize', draw); }
+
+function drawTwo(){ const b = 10 ** +$('b2').value; $('b2v').textContent = g3(b); const pts = []; for (let i = 0; i <= 60; i++){ const x = Math.min(100, 10 ** (i / 20 - 1)); pts.push([x, tension(x)]); }
+  plot($('tens'), {aria: 'string tension against β', x: {min: .1, max: 100, log: true, label: 'β'}, y: {min: .01, max: 10, log: true, label: 'tension per square'}, series: [{pts, line: true, r: 0, color: 'var(--s1)'}, {pts: [[b, tension(b), `β = ${g3(b)}: ${g3(tension(b))}`]], r: 5, color: 'var(--s2)'}]});
+  const A = [], ww = w(1, b); for (let a = 0; a <= 40; a += 2) A.push([a, Math.max(ww ** a, 1e-30), `A = ${a}: ${(ww ** a).toExponential(2)}`]);
+  plot($('loop'), {aria: 'Wilson loop against its area', x: {min: 0, max: 40, label: 'squares enclosed, A'}, y: {min: 1e-12, max: 1, log: true, label: '⟨½ tr U⟩'}, series: [{pts: A, line: true, r: 3, color: 'var(--s1)'}]}); }
+$('b2').addEventListener('input', drawTwo);
+
+// a link and the squares on it, seen from the front: 2 in the plane, 6 in four dimensions (three planes hold the link, two squares in each)
+{ const link = (cx, dirs) => { const y0 = 40, y1 = 170; let s = ''; dirs.forEach(([dx, dy]) => { s += `<path d="M${cx},${y0}L${cx + dx},${y0 + dy}L${cx + dx},${y1 + dy}L${cx},${y1}Z" fill="var(--s1)" fill-opacity=".14" stroke="var(--s1)" stroke-width="1.4"/>`; }); return s + `<path d="M${cx},${y0}V${y1}" stroke="var(--s2)" stroke-width="5" stroke-linecap="round"/>`; };
+  $('six').innerHTML = `<svg viewBox="0 0 520 222" role="img" aria-label="a link borders two squares in two dimensions and six in four">${link(120, [[74, 0], [-74, 0]])}${link(380, [[-52, -26], [16, -30], [78, -4], [-78, 6], [-16, 30], [52, 26]])}<text x="120" y="214" text-anchor="middle" font-size="13" fill="var(--muted)">two dimensions: 2 squares on a link</text><text x="380" y="214" text-anchor="middle" font-size="13" fill="var(--muted)">four dimensions: 6</text></svg>`; }
+
+// the box in two dimensions: Z of A squares is Σ_k w_k^A (migdal_torus), so 1 − Z(2L, 2L)/Z(L, 2L)² = 1 − Σ w_k^{4L²}/(Σ w_k^{2L²})²
+function zsum(b, A){ let s = 0; for (let k = 0; k < 400; k++){ const t = Math.exp(A * Math.log(Math.max(w(k, b), 1e-300))); s += t; if (t < 1e-16) break; } return s; }
+const defect = (b, L) => { const e = zsum(b, 2 * L * L) - 1, f = zsum(b, 4 * L * L) - 1; return (2 * e + e * e - f) / ((1 + e) * (1 + e)); };
+function side(b){ let L = 2; while (defect(b, L) >= 1 / 80) L++; return L; }
+function drawBox(){ const b = 10 ** +$('b3').value; $('b3v').textContent = g3(b); const L0 = side(b), top = Math.max(8, Math.ceil(L0 * 1.6)), st = Math.max(1, Math.floor(top / 24)), pts = []; for (let L = 2; L <= top; L += st) pts.push([L, defect(b, L), `L₀ = ${L}: ${defect(b, L).toPrecision(3)}`]);
+  plot($('def'), {aria: 'box defect against the side', x: {min: 0, max: top, label: 'L₀'}, y: {min: 1e-6, max: 1, log: true, label: 'defect'}, hlines: [{y: 1 / 80, label: '1/80', color: 'var(--muted)'}], series: [{pts: pts.filter(p => p[1] > 1e-6), line: true, r: 3.4, color: 'var(--s1)'}]});
+  $('deff').innerHTML = `<table class="n"><tr><th>β</th><th>smallest L₀ that passes</th><th>L₀/√β</th></tr>` + [1, 10, 100, 1000].map(x => { const L = side(x); return `<tr><td>${x}</td><td>${L}</td><td>${(L / Math.sqrt(x)).toFixed(2)}</td></tr>`; }).join('') + `<tr><td><b>${g3(b)}</b></td><td><b>${L0}</b></td><td><b>${(L0 / Math.sqrt(b)).toFixed(2)}</b></td></tr></table><p class="note" style="margin:10px 0 0">L₀ starts at 2, as in the theorem.</p>`; }
+$('b3').addEventListener('input', drawBox);
+drawTwo(); drawBox();
+'''
+
+
+def main():
+    need(OB, '1 - boxZ N β (2 * L₀) (2 * L₀) (2 * L₀) (2 * L₀) / boxZ N β L₀ (2 * L₀) (2 * L₀) (2 * L₀) ^ 2')
+    need(W + 'Dec25/ToricCode/OddSheets.lean', 'def sheetBase : ℕ := 576')
+    need(W + 'Dec25/ToricCode/CentreArea.lean', '(sheetBase : ℝ) * (1 - Real.exp (-(2 * β))) ≤ 1 / 2')
+    need(W + 'Dec25/PatchGap/SlabSU2.lean', '(hβ2 : β ≤ 2 / 5) : UniformGap 2 β')
+    need(W + 'Dec25/SpectralWeight/SlabRatio.lean', '(h : β ≤ 1 / 14) : UniformGap N β')
+    need(W + 'Dec25/SpectralWeight/SmallBoxTwo.lean', '(h : β ≤ 1 / 8) : RH.OneBox.SmallBox 2 β')
+    code = {'__PLAQ4__': N.block(BT, 'def plaq4'), '__PLAQ__': N.block(SK, 'noncomputable def plaq '), '__ACT4__': N.block(BT, 'noncomputable def act4'), '__RATIO__': N.block(KG, 'def HasRatio'),
+            '__GAP__': N.block(LG, 'def UniformGap'), '__DEFECT__': N.block(OB, 'noncomputable def boxDefect'), '__SMALL__': N.block(OB, 'def SmallBox')}
+    N.build('yangmills', 'The Yang–Mills gap', CITED, BODY, SCRIPT, [('def-s', 'What a gap is'), ('where-s', 'Where it is proved'), ('two-s', 'Two dimensions'), ('box-s', 'One box'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+
+
+if __name__ == '__main__':
+    main()

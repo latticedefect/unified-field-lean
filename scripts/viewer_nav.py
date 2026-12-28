@@ -15,7 +15,7 @@ import glob, html, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VIEW = os.path.join(ROOT, 'dag', 'viewer')
 
-PAGES = [('overview.html', 'Overview'), ('film.html', 'The film'), ('notebook.html', 'Notebook'), ('shtuka.html', 'The shtuka over ℚ'), ('gallery.html', 'Gallery: the pictures the proofs make'), ('dec28.html', 'New in Lean: 27 and 28 December'), ('dec25.html', 'New in Lean: 25 December'), ('roots.html', 'Root I and Root II, in 3D'),
+PAGES = [('overview.html', 'Overview'), ('film.html', 'The film'), ('notebook.html', 'Notebook'), ('shtuka.html', 'The shtuka over ℚ'), ('yangmills.html', 'The Yang–Mills gap'), ('hodge.html', 'Hodge classes'), ('gallery.html', 'Gallery: the pictures the proofs make'), ('dec28.html', 'New in Lean: 27 and 28 December'), ('dec25.html', 'New in Lean: 25 December'), ('roots.html', 'Root I and Root II, in 3D'),
          ('index.html#/live', 'Statement graph'), ('math.html', 'RH as mathematics'), ('routes.html', 'Routes'),
          ('zeros.html', 'Zeros'), ('cusp.html', 'Photon and cusp'), ('holes.html', 'Holes'), ('torus.html', 'Holes, tori and ζ'),
          ('physics.html', 'The physics'), ('kerr.html', 'Kerr'), ('flow.html', 'Flow'), 

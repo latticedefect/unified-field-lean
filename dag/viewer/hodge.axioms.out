@@ -1,0 +1,29 @@
+'RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.CMTorus.HodgeRing.hodge_noncm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.Hdg_one_noncm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.fft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.D_mem_Hdg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.S_mem_Hdg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.pointClass_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.sl2_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.hodge_classes_generated_by_line_bundles_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.CMTorus.HodgeRing.riemannClass_mem_Hdg_of_isAppellHumbert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.CMTorus.HodgeLocus.hodge_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeLocus.exists_nonint_end_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeLocus.nsRank_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeLocus.mem_endSet_iff_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeLocus.hodge_locus_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeLocus.hodge_locus_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.Phi_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.ring_hodge_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeLocus.weil_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.card_tower_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.tate_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 19827 MB, largest Lean process 10399 MB, 40 s compiling, done

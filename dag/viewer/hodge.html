@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hodge classes</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+@media (max-width:700px){details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hodge classes</h1>
+  <nav class="sec"><a href="#def-s">The definition</a><a href="#count-s">Counted twice</a><a href="#locus-s">The extra classes</a><a href="#how-s">The proof</a><a href="#fin-s">Finite fields</a><a href="#open-s">What is missing</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="notebook.html">Notebook</a><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="gallery.html">Gallery: the pictures the proofs make</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="roots.html">Root I and Root II, in 3D</a><a href="index.html#/live">Statement graph</a><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="brandt.html">Brandt joins</a><a href="tower.html">Tower</a><a href="levels.html">Levels</a><a href="step.html">Step</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="frey3d.html">Frey curve over Spec ℤ</a><a href="results.html">New results</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="dec13.html">New in Lean: 13 December</a></nav></details>
+</header>
+<main>
+
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+
+<section>
+  <h2>Which classes come from geometry</h2>
+  <p class="lede">The cohomology of a space records its holes, as classes that can be added and multiplied. For a space cut out by polynomial equations, some classes come from smaller pieces cut out by further equations. Such a class is rational, and it is balanced: its type is (p, p), as many
+  holomorphic directions as anti-holomorphic ones. A rational class of balanced type is called a Hodge class. The Hodge conjecture says that every one of them comes from such pieces, up to rational multiples.</p>
+  <p class="lede">The tree proves this for one family, in the standard model of its cohomology: the powers Eⁿ of an elliptic curve, for every n and every shape of the curve (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeInv.lean">hodge_classes_generated_by_divisors_all</a>). Each Hodge class is a combination of products of divisor classes, the
+  ones that come from pieces of codimension 1. On paper this has been known since Tate and Murasaki (<a href="https://arxiv.org/pdf/2105.04695">a survey of the known cases</a>).</p>
+  <p class="not"><b>The Hodge conjecture is not proved here.</b> It is about all smooth projective varieties, and it is open.</p>
+</section>
+
+<section id="def-s">
+  <h2>The definition</h2>
+  <p class="lede">An elliptic curve is the plane folded up by a lattice, E = ℂ/(ℤτ + ℤ), and τ is its shape. It has two loops, so the first cohomology of Eⁿ has 2n basis vectors, αᵢ and βᵢ, and the rest are their products, with a sign when two change places.</p>
+  <div class="two"><div class="card"><pre class="lean">def e (τ : ℂ) (i : Fin n) : M n := τ • α n i + β n i</pre><pre class="lean">def eb (τ : ℂ) (i : Fin n) : M n := (starRingEnd ℂ τ) • α n i + β n i</pre><pre class="lean">def RatH (k : ℕ) : Submodule ℚ (Λ n) :=
+  Submodule.span ℚ (Set.range fun f : Fin k → Fin (n + n) =&gt; ιMulti ℂ k (bas n ∘ f))</pre><pre class="lean">def Hpq (τ : ℂ) (p q : ℕ) : Submodule ℂ (Λ n) :=
+  Submodule.span ℂ (Set.range fun IJ : (Fin p → Fin n) × (Fin q → Fin n) =&gt;
+    ιMulti ℂ p (e n τ ∘ IJ.1) * ιMulti ℂ q (eb n τ ∘ IJ.2))</pre><pre class="lean">def Hdg (τ : ℂ) (p : ℕ) : Set (Λ n) := {x | x ∈ RatH n (2 * p) ∧ x ∈ Hpq n τ p p}</pre></div>
+    <div class="card"><dl class="f"><dt>e, eb</dt><dd>the forms dz and dz̄ on the i-th curve. This is the only place where the shape τ enters</dd><dt>RatH k</dt><dd>the rational classes of degree k: rational combinations of products of k basis vectors</dd><dt>Hpq p q</dt><dd>the classes of type (p, q): combinations of products of p
+      forms dz and q forms dz̄</dd><dt>Hdg p</dt><dd>the Hodge classes: rational, and of type (p, p)</dd></dl></div></div>
+  <div class="card"><pre class="lean">theorem hodge_classes_generated_by_divisors_all {τ : ℂ} (hτ : τ.im ≠ 0) (p : ℕ) :
+    Hdg n τ p ⊆ (Submodule.span ℚ (Hdg n τ 1) ^ p : Submodule ℚ (Λ n))</pre></div>
+  <p class="note">In words: at every τ off the real line, the Hodge classes of degree 2p lie in the rational span of products of p Hodge classes of degree 2. All six are copied from the Lean files each time this page is made.</p>
+</section>
+
+<section id="count-s">
+  <h2>Counted twice</h2>
+  <p class="lede">Two families of divisor classes do all the work. The Dᵢⱼ exist at every shape (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeRing.lean">D_mem_Hdg</a>). The Sᵢⱼ are rational only when the curve has an extra symmetry, called complex multiplication (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeRing.lean">S_mem_Hdg</a>). This table finds the Hodge classes from the definition, by solving for the
+  rational classes of balanced type, and beside that it multiplies divisors together and counts what they span. The theorem says that the two columns agree.</p>
+  <div class="controls"><label for="cn">n</label> <input id="cn" type="range" min="1" max="5" step="1" value="4"> <span id="cnv" class="mono"></span></div>
+  <div class="card" style="overflow-x:auto"><table class="n" id="counts"></table></div>
+  <p class="note">The generic shape is one where 1, Re τ and |τ|² have no rational relation. The curve with extra symmetry is the square one, τ = i. The ranks are computed modulo a prime. Since products of divisors are always Hodge classes, equality there forces equality over ℚ.</p>
+</section>
+
+<section id="locus-s">
+  <h2>Where the extra classes are</h2>
+  <p class="lede">On E × E there are always three independent divisor classes: the two factors and the diagonal. A fourth appears exactly when τ solves a quadratic equation with integer coefficients (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeLocus.lean">hodge_locus</a>). Then some number α that is not an integer multiplies the lattice into itself
+  (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeLocus.lean">exists_nonint_end_iff</a>), that multiplication is an algebraic map of the curve (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/AlgebraicEnd.lean">mem_endSet_iff_algebraic</a>), and the new class is its graph.</p>
+  <div class="controls"><button class="btn" id="pi" type="button">τ = i</button><button class="btn" id="pr" type="button">τ = ρ</button><button class="btn" id="po" type="button">a generic shape</button></div>
+  <div class="two"><div class="chart"><h4>The shapes τ = x + iy</h4><div class="cap">Each dot solves aτ² + bτ + c = 0 with a at most 6. Click one</div><div id="plane"></div></div>
+    <div class="chart"><h4>The lattice, and α times it</h4><div class="cap" id="latc"></div><div id="lat"></div></div></div>
+  <div class="card" id="locf"></div>
+  <p class="lede" style="margin-top:12px">The picture stops at a = 6. With every a allowed there are countably many such shapes, and they are dense: there is one as near as you like to any τ (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/LocusDense.lean">hodge_locus_countable</a>, <a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/LocusDense.lean">hodge_locus_dense</a>).</p>
+</section>
+
+<section id="how-s">
+  <h2>How the proof goes</h2>
+  <p class="lede"><b>With the extra symmetry.</b> Then τ + τ̄ and |τ|² are rational, so the Sᵢⱼ are rational. With the Dᵢⱼ they fill all of type (1, 1), and every (p, p) form is a product of (1, 1) forms. What remains is to make the coefficients rational, by projecting ℂ onto ℚ
+  (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeRing.lean">hodge_classes_generated_by_divisors</a>).</p>
+  <p class="lede"><b>Without it.</b> A class is of type (p, p) when a certain rotation of each curve's plane leaves it alone. If the class is also rational, and the entries of that rotation have no rational relation, then much more has to leave it alone: the whole of sl₂, every way of deforming
+  the plane that keeps its area (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeSl2.lean">sl2_kills</a>). The classes with that much symmetry are exactly the polynomials in the Dᵢⱼ. That is the first fundamental theorem of invariant theory for SL₂ (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeInv.lean">fft</a>), proved here by induction on n. So the Hodge classes are products of the Dᵢⱼ (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeInv.lean">hodge_noncm</a>), and
+  in degree 2 the Dᵢⱼ are all there is (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeInv.lean">Hdg_one_noncm</a>).</p>
+</section>
+
+<section id="fin-s">
+  <h2>The same over a finite field</h2>
+  <p class="lede">Over a field with q elements there is no complex shape. There is Frobenius, which raises coordinates to the q-th power. On an elliptic curve it satisfies X² − aX + q = 0, where a = q + 1 minus the number of points, and the root π gives the number of points over every larger field
+  (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeTateCurves.lean">card_tower_shape</a>). Tate's conjecture takes the place of Hodge's: the rational classes that Frobenius multiplies by qᵏ should come from geometry. In the same model, with π for the shape, the tree proves for every power of every ordinary curve (p does not divide a) that they are combinations of products of divisor classes
+  (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeTateCurves.lean">tate_ordinary</a>).</p>
+  <div class="controls"><span class="mono">y² = x³ + Ax + B</span> <label>over 𝔽<sub>p</sub>, p = <select id="fp" class="btn"><option>5</option><option>7</option><option>11</option><option selected>13</option><option>17</option><option>19</option><option>23</option><option>29</option></select></label> <label>A <input id="fa" type="number" value="2"></label> <label>B <input id="fb" type="number" value="3"></label></div>
+  <div class="card" id="finf" style="overflow-x:auto"></div>
+</section>
+
+<section id="open-s">
+  <h2>What is missing</h2>
+  <ul class="open">
+    <li><b>The cohomology is a model.</b> The Lean is about the exterior algebra on 2n basis vectors, with its rational classes and its types. That this is the cohomology of the complex manifold Eⁿ is a standard theorem. It is cited, and not proved in the tree.</li>
+    <li><b>Line bundles are in Lean, the pieces they cut out are not.</b> Every line bundle on Eⁿ, given by its Appell–Humbert data, has a Hodge class (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeRingTheta.lean">riemannClass_mem_Hdg_of_isAppellHumbert</a>), and classes of the same kind of form generate all the Hodge classes (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeAllShapes.lean">hodge_classes_generated_by_line_bundles_all</a>).
+      That a line bundle on Eⁿ comes from an algebraic divisor is again cited.</li>
+    <li><b>One curve at a time.</b> Products of different elliptic curves are not treated, and neither is any other abelian variety. For the ones with complex multiplication OpenAI released a proof in October 2026. Its Lean is not in this tree, and nothing on this page uses it.</li>
+    <li><b>Over a finite field, only ordinary curves.</b> At the others (a divisible by p) some power of Frobenius can become a plain number, more classes appear, and the theorem says nothing.</li>
+    <li><b>No second reader.</b> Lean has checked the proofs. Nobody outside the project has checked that the definitions say what they should.</li>
+  </ul>
+  <p class="lede"><b>The other Hodge.</b> Many files in the tree say “Hodge index”. That is a different statement, about signs: on E × E, a divisor class orthogonal to an ample one has square at most 0 (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeNS.lean">ring_hodge_index</a>), where the square is the product of classes in the ring above (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeNS.lean">Phi_mul</a>).
+  Weil's bound for a curve is a consequence of it (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/CornerJoins.lean">weil_tau</a>). It does not produce any geometric piece.</p>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files; a <i>corner</i> there is a shape with complex multiplication. The full account is
+  <a href="../../docs/notes/07_every_state_a_curve.md">note 7</a>.</p>
+  <div class="card"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeInv.lean">hodge_classes_generated_by_divisors_all</a></td><td>The Hodge classes of Eⁿ are generated by divisors at every shape off the real line.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeInv.lean">hodge_noncm</a></td><td>Off the corners every Hodge class of Eⁿ is a rational combination of products of the Dᵢⱼ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeInv.lean">Hdg_one_noncm</a></td><td>Off the corners the divisor classes of Eⁿ are the rational combinations of the Dᵢⱼ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeInv.lean">fft</a></td><td>The first fundamental theorem for SL₂ on ⋀(ℂ² ⊗ ℂⁿ): every sl₂-invariant is a polynomial in the Dᵢⱼ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeRing.lean">hodge_classes_generated_by_divisors</a></td><td>The Hodge classes on Eⁿ are generated by divisors: at a CM shape τ, every rational class of type (p, p) in H^{2p}(Eⁿ) is a ℚ-linear combination of products of p divisor classes.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeRing.lean">D_mem_Hdg</a></td><td>Dᵢⱼ is a divisor class.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeRing.lean">S_mem_Hdg</a></td><td>At a CM shape Sᵢⱼ is a divisor class.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeRing.lean">pointClass_ne_zero</a></td><td>The point class is not zero.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeSl2.lean">sl2_kills</a></td><td>Off the corners every Hodge class of Eⁿ is killed by sl₂.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeAllShapes.lean">hodge_classes_generated_by_line_bundles_all</a></td><td>At every shape τ ∉ ℝ, every Hodge class of Eⁿ_τ is a rational combination of products of classes of grh-compact&#x27;s line bundles.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeRingTheta.lean">riemannClass_mem_Hdg_of_isAppellHumbert</a></td><td>The class of every Appell–Humbert datum on Eⁿ_τ is a Hodge class, in grh-compact&#x27;s sense of a line bundle on V/L: Re B symmetric and a semicharacter χ of E on L = (ℤτ + ℤ)ⁿ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeLocus.lean">hodge_locus</a></td><td>The Hodge locus on the upper half plane: for τ ∈ ℍ, NS(E_τ × E_τ) has rank 3, and 4 exactly when τ is imaginary quadratic.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeLocus.lean">exists_nonint_end_iff</a></td><td>E_z has an endomorphism that is not an integer exactly when z has complex multiplication.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeLocus.lean">nsRank_sqrt</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/AlgebraicEnd.lean">mem_endSet_iff_algebraic</a></td><td>The endomorphisms of the lattice are the algebraic endomorphisms of the curve: α ∈ endSet τ iff an algebraic endomorphism is multiplication by α through the uniformization.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/LocusDense.lean">hodge_locus_countable</a></td><td>The Hodge locus is countable.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/LocusDense.lean">hodge_locus_dense</a></td><td>The Hodge locus is dense in ℍ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeNS.lean">Phi_mul</a></td><td>The cup product of the ring is the intersection form of the lattice.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeNS.lean">ring_hodge_index</a></td><td>The Hodge index in the ring: a (1,1) class from the lattice orthogonal to the ample class f₁ + f₂ has non-positive square.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/CornerJoins.lean">weil_tau</a></td><td>The Weil bound at every τ: for the period α = mτ + n, (2 Re α)² ≤ 4|α|², through the tree&#x27;s Hodge route.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeTateCurves.lean">card_tower_shape</a></td><td>The count of every layer of the tower, from the model&#x27;s Frobenius. #W(𝔽_{qᵐ}) = qᵐ + 1 − (πᵐ + π̄ᵐ), where π is the hole shape of the curve&#x27;s trace. The trace of the model&#x27;s Frobenius on H⁰, H¹, H² is 1, π + π̄, ππ̄.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeTateCurves.lean">tate_ordinary</a></td><td>Tate&#x27;s theorem for the powers of every ordinary elliptic curve over a finite field. If the trace of Frobenius is prime to the size of the field, every Tate class of the model of Wⁿ is a rational combination of products of Tate classes of degree 2, the divisor classes.</td></tr></table></div>
+</section>
+
+<footer>Generated by <span class="mono">scripts/hodgeview.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/hodge.axioms.out</span>. The counts and the pictures are made in this page.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+// the Hodge page (scripts/hodgeview.py)
+const MOD = 67108859, num = x => x.toLocaleString('en-US'), md = (a, p) => ((a % p) + p) % p;
+const pw = (b, e) => { let r = 1; b = md(b, MOD); while (e){ if (e & 1) r = r * b % MOD; b = b * b % MOD; e = Math.floor(e / 2); } return r; };
+// a class: Map from a set of basis vectors (a bitmask: αᵢ is bit i, βᵢ is bit n + i) to its coefficient modulo MOD
+const pop = x => { let c = 0; while (x){ x &= x - 1; c++; } return c; };
+function mul(x, y){ const r = new Map(); for (const [s, a] of x) for (const [t, b] of y){ if (s & t) continue; let k = 0; for (let u = t; u; u &= u - 1) k += pop(s & ~(((u & -u) << 1) - 1)); const v = (r.get(s | t) || 0) + (k & 1 ? MOD - a * b % MOD : a * b % MOD); r.set(s | t, v % MOD); } return r; }
+// reduce a class against an echelon basis; keep what is new
+function keep(B, x){ const v = new Map(x); for (const [s, row] of B){ const c = v.get(s); if (!c) continue; for (const [t, b] of row) v.set(t, md((v.get(t) || 0) - c * b % MOD, MOD)); } for (const [s, c] of v) if (c){ const i = pw(c, MOD - 2), row = new Map(); for (const [t, b] of v) if (b) row.set(t, b * i % MOD); B.push([s, row]); return true; } return false; }
+const span = X => { const B = []; X.forEach(x => keep(B, x)); return B.map(b => b[1]); };
+const masks = (m, k) => { const r = []; for (let s = 0; s < 1 << m; s++) if (pop(s) === k) r.push(s); return r; };
+// the derivation of the exterior algebra that sends αᵢ to a βᵢ and βᵢ to b αᵢ, on one product of basis vectors
+function der(n, a, b, s){ const r = new Map(); let k = 0; for (let j = 0; j < 2 * n; j++){ if (!(s >> j & 1)) continue; const t = j < n ? j + n : j - n, c = j < n ? a : b, rest = s & ~(1 << j); if (c && !(rest >> t & 1)){ const sg = k + pop(rest & ((1 << t) - 1)); r.set(rest | 1 << t, md((r.get(rest | 1 << t) || 0) + (sg & 1 ? -c : c), MOD)); } k++; } return r; }
+// rational classes of degree k killed by all the derivations given: dimension of the space minus the rank of the map
+function killed(n, k, L){ const D = 1 << 2 * n, imgs = masks(2 * n, k).map(s => { const v = new Map(); L.forEach(([a, b], i) => { for (const [t, c] of der(n, a, b, s)) if (c) v.set(t + i * D, c); }); return v; }); return imgs.length - span(imgs).length; }
+const cache = {};
+function table(n){ if (cache[n]) return cache[n]; const one = [new Map([[0, 1]])], A = i => 1 << i, Bt = i => 1 << (n + i), add = (...X) => { const r = new Map(); X.forEach(([s, t, c]) => { for (const [k, v] of mul(new Map([[s, 1]]), new Map([[t, 1]]))) r.set(k, md((r.get(k) || 0) + c * v, MOD)); }); return r; };
+  const Ds = [], S = []; for (let i = 0; i < n; i++) for (let j = i; j < n; j++){ Ds.push(add([A(i), Bt(j), 1], [Bt(i), A(j), -1])); if (i < j) S.push(add([A(i), A(j), 2], [Bt(i), Bt(j), 2])); }
+  let po = one, pc = one; const rows = []; for (let p = 0; p <= n; p++){ if (p){ po = span(po.flatMap(x => Ds.map(d => mul(x, d)))); pc = span(pc.flatMap(x => Ds.concat(S).map(d => mul(x, d)))); }
+    // type (p, p): killed by (Re τ·H + E − |τ|²F). At the generic shape that is E and F both (then H = [F, E] too); at τ = i it is E − F
+    rows.push([p, masks(2 * n, 2 * p).length, killed(n, 2 * p, [[1, 0], [0, 1]]), po.length, killed(n, 2 * p, [[1, -1]]), pc.length]); } return cache[n] = rows; }
+function drawCount(){ const n = +$('cn').value; $('cnv').textContent = n; let bad = 0; const c = (a, b) => { if (a !== b) bad++; return `<td>${num(a)}</td><td class="${a === b ? 'no' : ''}">${num(b)}${a === b ? '' : ' ✗'}</td>`; };
+  $('counts').innerHTML = `<tr><th>degree 2p</th><th>all rational classes</th><th>generic shape:<br>Hodge classes</th><th>spanned by products of divisors</th><th>τ = i:<br>Hodge classes</th><th>spanned by products of divisors</th></tr>` + table(n).map(r => `<tr><td>${2 * r[0]}</td><td class="no">${num(r[1])}</td>${c(r[2], r[3])}${c(r[4], r[5])}</tr>`).join(''); $('counts').dataset.bad = bad; }
+$('cn').addEventListener('input', drawCount);
+
+// the shapes: roots of ax² + bx + c in the upper half plane, a ≤ 6, |x| ≤ 1, y ≤ 1.9
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a), SHAPES = []; for (let a = 1; a <= 6; a++) for (let b = -2 * a; b <= 2 * a; b++) for (let c = 1; c <= 40; c++){ const d = 4 * a * c - b * b; if (d <= 0 || gcd(gcd(a, b), c) !== 1) continue; const y = Math.sqrt(d) / (2 * a); if (y > 1.9 || y < .12) continue; SHAPES.push({a, b, c, x: -b / (2 * a), y, d}); }
+let CUR = SHAPES.find(s => s.a === 1 && s.b === 0 && s.c === 1); const ORD = {x: 0, y: Math.pow(2, .25), ord: 1};
+const tm = (k, v) => k === 0 ? '' : `${k < 0 ? ' − ' : ' + '}${Math.abs(k) === 1 && v ? '' : Math.abs(k)}${v}`, quad = s => (s.a === 1 ? '' : s.a) + 'τ²' + tm(s.b, 'τ') + tm(s.c, '') + ' = 0';
+function drawLocus(){ const W = 460, H = 430, k = 210, X = x => W / 2 + k * x, Y = y => H - 18 - k * y, same = s => s === CUR; let g = `<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="var(--line)" stroke-width="1.4"/>` + [-1, -.5, 0, .5, 1].map(x => `<text x="${X(x)}" y="${H - 2}" text-anchor="middle" font-size="12" fill="var(--muted)">${x}</text>`).join('') + `<path d="M${X(-1)},${Y(0)}A${k},${k} 0 0 1 ${X(1)},${Y(0)}" fill="none" stroke="var(--line)"/><path d="M${X(-.5)},0V${Y(0)}M${X(.5)},0V${Y(0)}" stroke="var(--line)" fill="none"/>`;
+  SHAPES.forEach((s, i) => { g += `<circle cx="${X(s.x).toFixed(1)}" cy="${Y(s.y).toFixed(1)}" r="${(6 / Math.sqrt(s.a) + .6).toFixed(1)}" fill="${same(s) ? 'var(--s2)' : 'var(--s1)'}" ${same(s) ? '' : 'fill-opacity=".75"'} stroke="var(--panel)" stroke-width="1" style="cursor:pointer" data-i="${i}" data-tip="${quad(s)}"/>`; });
+  if (CUR.ord) g += `<circle cx="${X(CUR.x)}" cy="${Y(CUR.y)}" r="7" fill="var(--panel)" stroke="var(--s2)" stroke-width="2.6" data-tip="τ = i·2^¼"/>`;
+  $('plane').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="shapes with complex multiplication">${g}</svg>`; $('plane').querySelectorAll('[data-i]').forEach(e => e.addEventListener('click', () => { CUR = SHAPES[+e.dataset.i]; drawLocus(); }));
+  // the lattice ℤτ + ℤ, and α = aτ (or τ itself at the generic shape) times it
+  const {x, y} = CUR, a = CUR.ord ? 1 : CUR.a, R = 2.75, q = W / (2 * R), LX = u => W / 2 + q * u, LY = v => W / 2 - q * v, rot = (u, v) => [a * (u * x - v * y), a * (u * y + v * x)]; let s = '', hit = 0, all = 0; const M = Math.ceil(R / y) + 1, NN = Math.ceil(R + M * Math.abs(x)) + 1;
+  s += `<path d="M${LX(0)},${LY(0)}L${LX(1)},${LY(0)}L${LX(1 + x)},${LY(y)}L${LX(x)},${LY(y)}Z" fill="var(--s1)" fill-opacity=".12"/>`;
+  for (let m = -M; m <= M; m++) for (let n = -NN; n <= NN; n++){ const u = m * x + n, v = m * y; if (Math.abs(u) < R && Math.abs(v) < R) s += `<circle cx="${LX(u).toFixed(1)}" cy="${LY(v).toFixed(1)}" r="3.6" fill="var(--ink)"/>`; }
+  for (let m = -9; m <= 9; m++) for (let n = -14; n <= 14; n++){ const [u, v] = rot(m * x + n, m * y); if (Math.abs(u) > R || Math.abs(v) > R) continue; all++; const mm = v / y, on = Math.abs(mm - Math.round(mm)) < 1e-7 && Math.abs(u - Math.round(mm) * x - Math.round(u - Math.round(mm) * x)) < 1e-7; if (on) hit++; s += `<circle cx="${LX(u).toFixed(1)}" cy="${LY(v).toFixed(1)}" r="7.4" fill="none" stroke="var(--s2)" stroke-width="2"/>`; }
+  $('lat').innerHTML = `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="the lattice and its multiple">${s}</svg>`; $('lat').dataset.miss = all - hit;
+  $('latc').textContent = CUR.ord ? 'Dots: the lattice. Rings: τ times it. Some rings miss' : `Dots: the lattice. Rings: α = ${a === 1 ? '' : a}τ times it. Every ring lands on a dot`;
+  $('locf').innerHTML = CUR.ord ? `<div class="kv"><span>shape</span><b>τ = i · 2^¼</b><span>equation</span><b>none with integer coefficients of degree 2</b><span>maps of E to itself</span><b>the integers only</b><span>divisor classes of E × E</span><b>3: the two factors and the diagonal (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeLocus.lean">nsRank_sqrt</a>)</b></div>`
+    : `<div class="kv"><span>shape</span><b>τ = ${CUR.b === 0 ? '' : (CUR.b > 0 ? '−' : '') + fmt(Math.abs(CUR.x)) + ' + '}${fmt(CUR.y)} i</b><span>equation</span><b>${quad(CUR)}</b><span>the extra map</span><b>α = ${a === 1 ? '' : a}τ, with α · 1 = ${a === 1 ? '' : a}τ and α · τ = ${(CUR.b === 0 ? '' : (CUR.b > 0 ? '−' : '') + (Math.abs(CUR.b) === 1 ? '' : Math.abs(CUR.b)) + 'τ ') + '− ' + CUR.c}</b><span>divisor classes of E × E</span><b>4: the two factors, the diagonal, and the graph of α</b></div>`; }
+$('pi').addEventListener('click', () => { CUR = SHAPES.find(s => s.a === 1 && s.b === 0 && s.c === 1); drawLocus(); }); $('pr').addEventListener('click', () => { CUR = SHAPES.find(s => s.a === 1 && s.b === 1 && s.c === 1); drawLocus(); }); $('po').addEventListener('click', () => { CUR = ORD; drawLocus(); });
+
+// points of y² = x³ + Ax + B over 𝔽_p and over 𝔽_{p²} = 𝔽_p[t]/(t² − d), counted one x at a time; the third row is the root's own count
+function drawFin(){ const p = +$('fp').value, A = md(Math.round(+$('fa').value) || 0, p), B = md(Math.round(+$('fb').value) || 0, p); if (md(4 * A * A * A + 27 * B * B, p) === 0){ $('finf').innerHTML = '<p class="note" style="margin:0">This curve has a singular point modulo ' + p + '. Change A or B.</p>'; return; }
+  const sq = new Set(); for (let x = 1; x < p; x++) sq.add(x * x % p); let d = 2; while (sq.has(d)) d++; const m2 = (u, v) => [(u[0] * v[0] + d * u[1] * v[1]) % p, (u[0] * v[1] + u[1] * v[0]) % p];
+  let n1 = 1; for (let x = 0; x < p; x++){ const r = (x * x * x + A * x + B) % p; n1 += r === 0 ? 1 : sq.has(r) ? 2 : 0; }
+  const S2 = new Set(); for (let u = 0; u < p; u++) for (let v = 0; v < p; v++){ if (u || v){ const w = m2([u, v], [u, v]); S2.add(w[0] * p + w[1]); } }
+  let n2 = 1; for (let u = 0; u < p; u++) for (let v = 0; v < p; v++){ const x = [u, v], c = m2(m2(x, x), x), r = [(c[0] + A * u + B) % p, (c[1] + A * v) % p]; n2 += r[0] === 0 && r[1] === 0 ? 1 : S2.has(r[0] * p + r[1]) ? 2 : 0; }
+  const a = p + 1 - n1, V = [2, a]; for (let k = 2; k <= 4; k++) V.push(a * V[k - 1] - p * V[k - 2]); const pred = k => p ** k + 1 - V[k], ord = a % p !== 0; $('finf').dataset.bad = (pred(1) !== n1) + (pred(2) !== n2);
+  $('finf').innerHTML = `<div class="kv"><span>trace</span><b>a = ${p} + 1 − ${n1} = ${a}</b><span>Frobenius</span><b>X² ${a < 0 ? '+' : '−'} ${Math.abs(a)}X + ${p} = 0, π = ${fmt(a / 2)} + ${fmt(Math.sqrt(4 * p - a * a) / 2)} i</b><span>kind</span><b>${ord ? `ordinary: ${p} does not divide ${a}, so the theorem applies to every power` : 'supersingular: the theorem does not apply'}</b></div>
+    <table class="n" style="margin-top:12px"><tr><th>field with</th><th>points, counted here</th><th>from π: pᵏ + 1 − πᵏ − π̄ᵏ</th></tr>${[1, 2, 3, 4].map(k => `<tr><td>${num(p ** k)} elements</td><td>${k === 1 ? num(n1) : k === 2 ? num(n2) : '<span class="no">not counted</span>'}</td><td>${num(pred(k))}</td></tr>`).join('')}</table>`; }
+['fp', 'fa', 'fb'].forEach(i => $(i).addEventListener('input', drawFin));
+drawCount(); drawLocus(); drawFin();
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>
