@@ -135,6 +135,18 @@ def algebraBaseChangeChain :
         (algebraMap R' (TensorProduct R A R'))).mapCochainComplexSingleFunctor 0).hom.app
       (ModuleCat.of (TensorProduct R A R') (ULift.{max v uR uA uRp} (TensorProduct R A R')))
 
+/-- **A diagram lemma.** Three squares `u ≫ i₁ = i₀ ≫ F.map x`, `v ≫ i₂ = i₁ ≫ F.map y`, `i₂ ≫ s = w`
+compose to `i₀ ≫ F.map (x ≫ y) ≫ s = u ≫ v ≫ w`; stated in arbitrary categories so that the unification
+is done by `exact`. -/ -- PORT: composes the squares of `derivedBaseChangeAlgebraIso_hom_eq_chain`
+private theorem comp_map_comp_eq_of_squares {C D : Type*} [Category C] [Category D] (F : C ⥤ D) -- PORT: (same)
+    {A₀ A₁ A₂ : C} {B₀ B₁ B₂ E : D} (x : A₀ ⟶ A₁) (y : A₁ ⟶ A₂) (i₀ : B₀ ⟶ F.obj A₀) -- PORT: (same)
+    (i₁ : B₁ ⟶ F.obj A₁) (i₂ : B₂ ⟶ F.obj A₂) (u : B₀ ⟶ B₁) (v : B₁ ⟶ B₂) -- PORT: (same)
+    (s : F.obj A₂ ⟶ E) (w : B₂ ⟶ E) -- PORT: (same)
+    (h₁ : u ≫ i₁ = i₀ ≫ F.map x) (h₂ : v ≫ i₂ = i₁ ≫ F.map y) (h₃ : i₂ ≫ s = w) : -- PORT: (same)
+    i₀ ≫ F.map (x ≫ y) ≫ s = u ≫ v ≫ w := by -- PORT: (same)
+  rw [F.map_comp, ← Category.assoc, ← Category.assoc, ← h₁, Category.assoc, Category.assoc, -- PORT: (same)
+    ← Category.assoc i₁, ← h₂, Category.assoc, h₃] -- PORT: (same)
+
 include hA hR in
 /-- **The base change of the algebra, as a comparison followed by a chain map.** -/
 theorem derivedBaseChangeAlgebraIso_hom_eq_chain :
@@ -166,10 +178,10 @@ theorem derivedBaseChangeAlgebraIso_hom_eq_chain :
       (ModuleCat.restrictScalars.{max v uR uA uRp} (algebraMap R' (TensorProduct R A R')))
       (ModuleCat.of (TensorProduct R A R') (ULift.{max v uR uA uRp} (TensorProduct R A R')))
   dsimp only [Functor.comp_map] at h1 h2
-  rw [← reassoc_of% h1]
-  congr 1
-  rw [← h3, reassoc_of% h2]
-  rfl
+  -- PORT: `DerivedCategory.singleFunctor` is `Q ∘ single` only at default transparency on our pin, so the
+  -- PORT: goal is not type-correct at the transparency `rw` uses; the three squares are composed by `exact`
+  exact comp_map_comp_eq_of_squares (ModuleCat.restrictScalars.{max v uR uA uRp} -- PORT: (same)
+    (algebraMap R' (TensorProduct R A R'))).mapDerivedCategory _ _ _ _ _ _ _ _ _ h1 h2 h3 -- PORT: (same)
 
 section Resolution
 
@@ -197,9 +209,8 @@ theorem comparisonR_app_comp_Q_map_baseChangeResolution [QuasiIso p] :
         baseChangeA comparisonA hA).hom := by
   rw [derivedBaseChangeAlgebraIso_hom_eq_chain.{uR, uA, uRp, v} hTor baseChangeR comparisonR
     baseChangeA comparisonA, baseChangeResolution, DerivedCategory.Q.map_comp,
-    ← Category.assoc, ← Category.assoc]
-  congr 1
-  exact (comparisonR.naturality p).symm
+    ← Category.assoc] -- PORT: the right side is type-correct only at default transparency
+  exact (congrArg (· ≫ _) (comparisonR.naturality p).symm).trans (Category.assoc _ _ _) -- PORT: (same)
 
 include hTor hA hR in
 /-- **The base change of a K-flat resolution of the algebra is a resolution.** -/
@@ -214,7 +225,9 @@ theorem quasiIso_baseChangeResolution [QuasiIso p]
     comparisonR baseChangeA comparisonA P p
   have : IsIso (comparisonR.app P ≫ DerivedCategory.Q.map (baseChangeResolution.{uR, uA, uRp, v}
       baseChangeR comparisonR baseChangeA comparisonA P p)) := by
-    rw [h]; infer_instance
+    rw [h] -- PORT: the composite's middle object matches the iso's source only at default transparency,
+    exact IsIso.comp_isIso' (Functor.map_isIso baseChangeR (DerivedCategory.Q.map p)) -- PORT: so the
+      (Iso.isIso_hom _) -- PORT: instances are given by name
   exact IsIso.of_isIso_comp_left (comparisonR.app P) _
 
 end Resolution

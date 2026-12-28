@@ -101,7 +101,9 @@ def pushforwardHullSeqCounit (K : Sheaf (smallEtaleTopology A') Ab.{u + 1}) :
   τ₃ := ((smallEtaleAdjunctionAb v).homEquiv _ _).symm (pushforwardHullDesc v K)
   comm₁₂ := ((smallEtaleAdjunctionAb v).counit.naturality _).symm
   comm₂₃ := by
-    dsimp
+    change (smallEtaleAdjunctionAb v).counit.app _ ≫ cokernel.π (Injective.ι K) = -- PORT: `ShortComplex.map` is
+      (smallEtalePullbackAb v).map (cokernel.π ((smallEtalePushforwardAb v).map (Injective.ι K))) ≫ -- PORT: not
+        ((smallEtaleAdjunctionAb v).homEquiv _ _).symm (pushforwardHullDesc v K) -- PORT: reduced by `dsimp`
     rw [← Adjunction.homEquiv_naturality_left_symm, cokernel.π_desc,
       Adjunction.homEquiv_counit]
     exact ((smallEtaleAdjunctionAb v).counit.naturality _).symm

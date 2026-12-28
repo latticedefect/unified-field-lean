@@ -91,7 +91,7 @@ private theorem isIso_homologyMap_first_of_zero_first_maps
         dsimp [S, S']
         rw [← Functor.map_comp, ← Functor.map_comp, φ.comm₂]
       comm₂₃ := (DerivedCategory.homologyFunctor C 0).homologySequenceδ_naturality
-        φ i j hij }
+        _ _ φ i j hij }  -- PORT: `T T'` explicit at our pin
   have he := DerivedCategory.HomologySequence.exact₁ T hT i j hij
   have he' := DerivedCategory.HomologySequence.exact₁ T' hT' i j hij
   have : Epi S.g := he.epi_f hz
@@ -168,14 +168,14 @@ private theorem isIso_homologyMap_second_of_isIso_first
   let ψ : R T ⟶ R T' := ComposableArrows.homMk₄
     ((H (i - 1)).map φ.hom₃) ((H i).map φ.hom₁) ((H i).map φ.hom₂)
     ((H i).map φ.hom₃) ((H (i + 1)).map φ.hom₁)
-    ((H 0).homologySequenceδ_naturality φ (i - 1) i (by omega)).symm
+    ((H 0).homologySequenceδ_naturality _ _ φ (i - 1) i (by omega)).symm  -- PORT: `T T'` explicit at our pin
     (by
       show (H i).map T.mor₁ ≫ _ = _ ≫ (H i).map T'.mor₁
       rw [← Functor.map_comp, ← Functor.map_comp, φ.comm₁])
     (by
       show (H i).map T.mor₂ ≫ _ = _ ≫ (H i).map T'.mor₂
       rw [← Functor.map_comp, ← Functor.map_comp, φ.comm₂])
-    ((H 0).homologySequenceδ_naturality φ i (i + 1) rfl).symm
+    ((H 0).homologySequenceδ_naturality _ _ φ i (i + 1) rfl).symm  -- PORT: `T T'` explicit at our pin
   exact Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono (he T hT) (he T' hT') ψ
     (by change Epi ((H (i - 1)).map φ.hom₃); infer_instance)
     (by change IsIso ((H i).map φ.hom₁); infer_instance)

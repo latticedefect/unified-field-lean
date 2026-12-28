@@ -155,6 +155,14 @@ def tildeIsoSpecCancelIso {U : X.Opens} (hU : IsAffineOpen U) :
           Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory ⋙
         (Scheme.Modules.restrictFunctor hU.isoSpec.inv).mapDerivedCategory ≅
       (tilde.functor Γ(X, U)).mapDerivedCategory :=
+  -- PORT: on our pin `tilde.functor` lands in `(Spec (.of ↑R)).Modules`; its instances are restated
+  -- PORT: for `(Spec Γ(X, U)).Modules`, as in `Stacks.AffineTilde.tildeRestrictDerivedIso`
+  letI : Functor.Additive (D := (Spec Γ(X, U)).Modules) (tilde.functor Γ(X, U)) := -- PORT: (same)
+    (inferInstance : (tilde.functor Γ(X, U)).Additive) -- PORT: (same)
+  letI : PreservesFiniteLimits (D := (Spec Γ(X, U)).Modules) (tilde.functor Γ(X, U)) := -- PORT: (same)
+    AlgebraicGeometry.tilde.preservesFiniteLimits Γ(X, U) -- PORT: (same)
+  letI : PreservesFiniteColimits (D := (Spec Γ(X, U)).Modules) (tilde.functor Γ(X, U)) := -- PORT: (same)
+    Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor Γ(X, U) -- PORT: (same)
   Functor.mapDerivedCategoryCompIso (Iso.refl _) ≪≫
     Functor.mapDerivedCategoryCongr (Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft _ hU.restrictIsoSpecCompIso ≪≫ Functor.rightUnitor _)
@@ -333,6 +341,14 @@ theorem exists_nonempty_iso_tilde_of_isQuasicoherent {K : DerivedCategory X.Modu
       𝟭 (DerivedCategory U.toScheme.Modules) :=
     Functor.mapDerivedCategoryCompIso hU.restrictIsoSpecInvCompIso ≪≫
       Functor.mapDerivedCategoryId _
+  -- PORT: on our pin `tilde.functor` lands in `(Spec (.of ↑R)).Modules`; its instances are restated
+  -- PORT: for `(Spec Γ(X, U)).Modules`, as in `Stacks.AffineTilde.tildeRestrictDerivedIso`
+  letI : Functor.Additive (D := (Spec Γ(X, U)).Modules) (tilde.functor Γ(X, U)) := -- PORT: (same)
+    (inferInstance : (tilde.functor Γ(X, U)).Additive) -- PORT: (same)
+  letI : PreservesFiniteLimits (D := (Spec Γ(X, U)).Modules) (tilde.functor Γ(X, U)) := -- PORT: (same)
+    AlgebraicGeometry.tilde.preservesFiniteLimits Γ(X, U) -- PORT: (same)
+  letI : PreservesFiniteColimits (D := (Spec Γ(X, U)).Modules) (tilde.functor Γ(X, U)) := -- PORT: (same)
+    Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor Γ(X, U) -- PORT: (same)
   exact ⟨ω, ⟨(ecancel.app _).symm ≪≫
     (Scheme.Modules.restrictFunctor hU.isoSpec.hom).mapDerivedCategory.mapIso e.symm ≪≫
     (Functor.mapDerivedCategoryCompIso (Iso.refl _)).app ω⟩⟩

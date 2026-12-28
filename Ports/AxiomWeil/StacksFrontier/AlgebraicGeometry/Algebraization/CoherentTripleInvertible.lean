@@ -556,7 +556,9 @@ noncomputable def closedFibreSectionsEquivQuotSMulTop (A : Type u) [CommRing A]
   (((ModuleCat.restrictScalars q.hom).mapIso
     ((moduleSpecΓFunctor (R := .of (A ⧸ Ideal.span {f}))).mapIso
         ((Scheme.Modules.pullback (closedImmersion A f)).mapIso
-            (asIso F.fromTildeΓ).symm ≪≫
+            (@asIso _ _ _ _ ((Scheme.Modules.fromTildeΓNatTrans (R := .of A)).app F : -- PORT: `F.fromTildeΓ`,
+              (tilde.functor (CommRingCat.of A)).obj M ⟶ F) -- PORT: typed in the spelling of the target,
+              ((isQuasicoherent_iff_isIso_fromTildeΓ F).mp inferInstance)).symm ≪≫ -- PORT: `IsIso` by name
           (AlgebraicGeometry.pullbackTildeIso (.of A) (.of (A ⧸ Ideal.span {f})) q).app M) ≪≫
       (tilde.isoTop ((ModuleCat.extendScalars q.hom).obj M)).symm)).toLinearEquiv).trans
     (QuotSMulTop.equivQuotTensor f M).symm

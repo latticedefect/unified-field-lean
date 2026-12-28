@@ -191,6 +191,10 @@ theorem mapHomologicalComplex_comparison_cocycle (hp : p = p₁₂) (μ : p₁ �
   subst hp hν hτ
   refine HomologicalComplex.hom_ext _ _ (fun n => ?_)
   simp
+  -- PORT: `simp` stops where `((t.mapHomologicalComplex c).obj K).X n` and `t.obj (K.X n)` agree only at default transparency
+  erw [Category.id_comp, Iso.hom_inv_id_app_assoc, CategoryTheory.Functor.map_id, Category.id_comp, -- PORT: (same)
+    CategoryTheory.Functor.map_id, Category.id_comp, Category.id_comp, Category.id_comp, Category.comp_id] -- PORT: (same)
+  rfl -- PORT: (same)
 
 end Generic
 
@@ -442,11 +446,13 @@ theorem cmp_comp_of_kFlat (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFl
   rw [cmp_fac (g ≫ h) P, reassoc_of% fcomp_naturality, reassoc_of% fcomp_fac,
     ← Functor.map_comp, tpc_comp, Functor.map_comp, Functor.map_comp,
     ← Functor.map_comp_assoc, extComp_fac, Functor.map_comp, Functor.map_comp, Category.assoc,
-    Category.assoc, tildeFactor_naturality, reassoc_of% cmp_naturality,
-    reassoc_of% cmp_fac h, ← Functor.map_comp_assoc, ← Functor.map_comp_assoc]
+    Category.assoc, tildeFactor_naturality] -- PORT: `rw` split around `erw` below
+  rw [← Category.assoc (cmp h _), cmp_naturality, Category.assoc] -- PORT: `reassoc_of% cmp_naturality` stays unassociated on our pin (its `Category.assoc` step does not fire through the `tilde.functor` typing)
+  rw [reassoc_of% cmp_fac h, ← Functor.map_comp_assoc, ← Functor.map_comp_assoc] -- PORT: (same)
   simp only [Category.assoc]
   rw [cmp_fac g P, Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc,
     reassoc_of% pcoc_naturality]
+  rfl -- PORT: the sides differ only in `tilde.functor T` against `tilde.functor (CommRingCat.of ↑T)` (equal by definition)
 
 /-- Naturality of the composition isomorphism `extComp g h` in the derived-category object. -/
 theorem extComp_naturality {X Y : DerivedCategory (ModuleCat.{u} R)} (γ : X ⟶ Y) :
@@ -481,8 +487,9 @@ theorem cmp_comp (M : DerivedCategory (ModuleCat.{u} R)) :
         (tilde.functor T).mapDerivedCategory.map
           ((totalDerivedExtensionScalars.{u, u, u} (g ≫ h).hom).functor.map e.hom) := by
     simp only [Category.assoc]
-    rw [← Functor.map_comp, extComp_naturality, Functor.map_comp, reassoc_of% cmp_naturality,
-      ← Functor.map_comp_assoc, ← Functor.map_comp_assoc, cmp_naturality]
+    rw [← Functor.map_comp, extComp_naturality, Functor.map_comp] -- PORT: `rw` split around `erw` below
+    rw [← Category.assoc (cmp h _), cmp_naturality, Category.assoc] -- PORT: `reassoc_of% cmp_naturality` stays unassociated on our pin (its `Category.assoc` step does not fire through the `tilde.functor` typing)
+    rw [← Functor.map_comp_assoc, ← Functor.map_comp_assoc, cmp_naturality] -- PORT: (same)
   have hR : (dpb (Spec.map h)).map ((dpb (Spec.map g)).map
         ((tilde.functor R).mapDerivedCategory.map e.hom)) ≫
       fcomp g h ((tilde.functor R).mapDerivedCategory.obj M) ≫ cmp (g ≫ h) M =

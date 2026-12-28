@@ -96,6 +96,7 @@ theorem isPullback_specMap {R A R' A' : CommRingCat.{u}} {a : R ⟶ A} {b : R �
     IsPullback (Spec.map c) (Spec.map d) (Spec.map a) (Spec.map b) :=
   isPullback_SpecMap_of_isPushout a b c d h
 
+set_option maxHeartbeats 800000 in  -- PORT: heartbeats
 /-- **The derived base change map over a pushout square of rings, at a K-flat complex.**  For a
 K-flat complex `M` of `A`-modules, the derived base change map of the square of spectra at `M̃` is
 invertible as soon as the comparison of derived with degreewise extension of scalars along

@@ -1,0 +1,1918 @@
+=== round 25f: agent B's repairs (InductiveSteps, DegreeZero, Additivity, AffineSpecBaseChange), one at a time; Mon Dec 28 17:55:41 EST 2026
+⚠ [1465/1816] Replayed WeilPortMathlib.Backport.CategoryTheory.Triangulated.SpectralObject
+warning: Ports/AxiomWeil/WeilPortMathlib/Backport/CategoryTheory/Triangulated/SpectralObject.lean:68:59: This simp argument is unused:
+  hαβ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4005/4053] Replayed WeilPortMathlib.CategoryTheory.Filtration.Basic
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:125:10: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:126:10: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:8: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:10: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:12: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [4062/4373] Replayed StacksFrontier.Algebra.Homology.HomotopyCategory.DegreewiseSplit
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/HomotopyCategory/DegreewiseSplit.lean:692:36: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [retractionCochain_v, ht₁, shiftFunctorObjXIso, descHom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4080/4373] Replayed StacksFrontier.Algebra.Homology.DerivedCategory.UnboundedComplexes.TruncLEResolutions
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/UnboundedComplexes/TruncLEResolutions.lean:267:56: This simp argument is unused:
+  ShortComplex.map_X₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.cocycleOfDegreewiseSplit, glueSC, glueSplitting, HomComplex.Cocycle.mk_coe,
+    HomComplex.Cochain.mk_v, HomologicalComplex.eval_obj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/UnboundedComplexes/TruncLEResolutions.lean:268:4: This simp argument is unused:
+  HomologicalComplex.eval_obj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.cocycleOfDegreewiseSplit, glueSC, glueSplitting, HomComplex.Cocycle.mk_coe,
+    HomComplex.Cochain.mk_v, ShortComplex.map_X₂]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4195/4373] Replayed StacksFrontier.Homology.TensorComplex.Monoidal
+warning: Ports/AxiomWeil/StacksFrontier/Homology/TensorComplex/Monoidal.lean:103:0: Definition `_private.StacksFrontier.Homology.TensorComplex.Monoidal.0.TotalTensorComplex.symmetric` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [8862/8895] Replayed StacksFrontier.Homology.Tor.DerivedTensorFunctorLargeUniverse
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/DerivedTensorFunctorLargeUniverse.lean:169:55: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/DerivedTensorFunctorLargeUniverse.lean:169:70: Variable name `hK'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8917/9172] Replayed StacksFrontier.Homology.HomComplex.RHom.BaseChange.ModelCriterion
+warning: Ports/AxiomWeil/StacksFrontier/Homology/HomComplex/RHom/BaseChange/ModelCriterion.lean:468:8: automatically included section variable(s) unused in theorem `_private.StacksFrontier.Homology.HomComplex.RHom.BaseChange.ModelCriterion.0.Stacks.DerivedHom.BaseChangeIso.isIso_derivedHomBaseChange_iff_model`:
+  [(ModuleCat.extendScalars f).IsLeftAdjoint]
+  [(ModuleCat.restrictScalars f).IsRightAdjoint]
+  [(ModuleCat.restrictScalars f).IsLeftAdjoint]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(ModuleCat.extendScalars
+    f).IsLeftAdjoint] [(ModuleCat.restrictScalars
+    f).IsRightAdjoint] [(ModuleCat.restrictScalars f).IsLeftAdjoint] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8918/9172] Replayed StacksFrontier.Homology.HomComplex.RHom.BaseChange.Invertibility
+warning: Ports/AxiomWeil/StacksFrontier/Homology/HomComplex/RHom/BaseChange/Invertibility.lean:409:0: `ringLiftSingleIso`: universes `uA`, `uM` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/HomComplex/RHom/BaseChange/Invertibility.lean:619:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8954/9172] Replayed StacksFrontier.Algebra.Homology.DerivedCategory.AcyclicObjects
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/AcyclicObjects.lean:127:10: 'CategoryTheory.Functor.rightAcyclic' already carries this reference; skipping duplicate.
+⚠ [8958/9172] Replayed StacksFrontier.CategoryTheory.Functor.Derived.Shift.Situation
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/Derived/Shift/Situation.lean:121:0: `Situation`: universes `u`, `u'`, `v`, `v'` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [8978/9172] Replayed StacksFrontier.CategoryTheory.Triangulated.HomotopyColimit
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean:290:15: This simp argument is unused:
+  Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_obj₂, Triangle.mk_mor₁, s, Sigma.ι_desc_assoc, Sigma.ι_desc, Preadditive.sub_comp,
+    Category.assoc, Preadditive.comp_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean:290:33: This simp argument is unused:
+  Triangle.mk_obj₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_obj₁, Triangle.mk_mor₁, s, Sigma.ι_desc_assoc, Sigma.ι_desc, Preadditive.sub_comp,
+    Category.assoc, Preadditive.comp_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean:295:15: This simp argument is unused:
+  Triangle.mk_obj₃
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_obj₁, Triangle.mk_mor₃, Iso.refl_hom, Category.id_comp, Category.assoc,
+    ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.comp_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean:295:33: This simp argument is unused:
+  Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_obj₃, Triangle.mk_mor₃, Iso.refl_hom, Category.id_comp, Category.assoc,
+    ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.comp_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9045/9172] Replayed StacksFrontier.CategoryTheory.Sites.Modules.RingedSite
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/RingedSite.lean:57:0: `RingedSite`: universes `u`, `v`, `w` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [9072/9172] Replayed StacksFrontier.RingTheory.KrullDimension.IntegralExtension
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/KrullDimension/IntegralExtension.lean:214:22: 'Algebra.IsIntegral.ringKrullDim_eq' already carries this reference; skipping duplicate.
+⚠ [9088/9172] Replayed StacksFrontier.Topology.Dimension.Catenary
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Dimension/Catenary.lean:320:70: `ENat.coe_le_coe` has been deprecated: Use `ENat.natCast_le_natCast` instead
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Dimension/Catenary.lean:323:70: `ENat.coe_inj` has been deprecated: Use `ENat.natCast_inj` instead
+⚠ [9096/9172] Replayed StacksFrontier.RingTheory.Equidimensional.FlatLocal
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Equidimensional/FlatLocal.lean:657:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9140/9172] Replayed StacksFrontier.RingTheory.Depth.FlatLocalHom
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Depth/FlatLocalHom.lean:821:16: 'Module.depth_tensorProduct_of_flat' already carries this reference; skipping duplicate.
+⚠ [9220/9490] Replayed StacksFrontier.RingTheory.CohenMacaulay.FreeComplex
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/CohenMacaulay/FreeComplex.lean:305:17: This simp argument is unused:
+  Nat.cast_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add, CharP.cast_eq_zero] at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9284/9490] Replayed StacksCore.Algebra.Homology.HomologicalBicomplex
+warning: Ports/AxiomWeil/StacksCore/Algebra/Homology/HomologicalBicomplex.lean:56:31: 'HomologicalComplex₂.DoubleComplex' already carries this reference; skipping duplicate.
+⚠ [9671/9730] Replayed StacksFrontier.RingTheory.Flat.FaithfullyFlat.Descent
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Descent.lean:182:2: 'Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat' already carries this reference; skipping duplicate.
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Descent.lean:183:2: 'Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat' already carries this reference; skipping duplicate.
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Descent.lean:183:43: 'Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat' already carries this reference; skipping duplicate.
+⚠ [9682/9730] Replayed StacksFrontier.RingTheory.LocalRing.EmbeddingDimension
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalRing/EmbeddingDimension.lean:378:10: `_root_.not_imp` has been deprecated: Use `Classical.not_imp` instead
+⚠ [9704/9730] Replayed StacksFrontier.RingTheory.Depth.FlatFibreAssociatedPrime
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Depth/FlatFibreAssociatedPrime.lean:209:47: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [9756/9844] Replayed StacksFrontier.Topology.Sheaves.Modules.Colimits
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Modules/Colimits.lean:307:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9766/9844] Replayed StacksFrontier.AlgebraicGeometry.ResolutionsAndBounds.FiniteTypeSubobjectAffine
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/ResolutionsAndBounds/FiniteTypeSubobjectAffine.lean:334:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9845/9961] Replayed StacksFrontier.Algebra.Module.InjectiveHull.Injective
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Module/InjectiveHull/Injective.lean:122:13: `LinearEquiv.ofLinear` has been deprecated: Use `LinearEquiv.ofLinearMap` instead
+⚠ [9900/9961] Replayed StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedLimit.OlssonLaszloSituation
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedLimit/OlssonLaszloSituation.lean:106:0: `OlssonLaszloSituation`: universes `u`, `v`, `wModule`, `wRing` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedLimit/OlssonLaszloSituation.lean:200:0: `OlssonLaszloPrimeSituation`: universes `u`, `wModule`, `wRing` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [9901/9961] Replayed StacksFrontier.Algebra.Homology.DerivedCategory.BoundedCohomologicalDimension.Resolution.ElementaryReplacementComplex
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:80:10: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:80:10: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.mk`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:82:2: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.embed`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:86:2: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.shortExact_le`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:84:2: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.biprod_le`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [9909/9961] Replayed StacksFrontier.Homology.DerivedCategory.InverseSystem.Rlim
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:109:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:324:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:327:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:566:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:664:10: This simp argument is unused:
+  ConcreteCategory.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:669:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:670:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:705:88: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:705:88: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1138:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1139:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1435:15: This simp argument is unused:
+  ← Functor.map_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Functor.map_comp_assoc]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1834:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1861:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1898:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1932:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:2058:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:2100:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9952/10051] Replayed StacksFrontier.RingTheory.LocalCohomology.SectionsIso.Kernel
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalCohomology/SectionsIso/Kernel.lean:268:40: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9970/10051] Replayed StacksFrontier.RingTheory.LocalCohomology.SectionsIso.Restriction
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalCohomology/SectionsIso/Restriction.lean:164:4: This simp argument is unused:
+  Functor.whiskerRight_app
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [DerivedCategory.singleFunctorCompHomologyFunctorIso,
+    DerivedCategory.singleFunctorsPostcompQIso_hom_hom, SingleFunctors.evaluation, Iso.trans_hom, NatTrans.comp_app,
+    Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app, Functor.associator_hom_app,
+    Functor.mapIso_hom, Iso.refl_hom, SingleFunctors.id_hom, NatTrans.id_app,
+    HomologicalComplex.homologyFunctorSingleIso_hom_app, ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalCohomology/SectionsIso/Restriction.lean:165:24: This simp argument is unused:
+  Iso.refl_hom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [DerivedCategory.singleFunctorCompHomologyFunctorIso,
+    DerivedCategory.singleFunctorsPostcompQIso_hom_hom, SingleFunctors.evaluation, Iso.trans_hom, NatTrans.comp_app,
+    Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom, Functor.whiskerRight_app, Functor.whiskerLeft_app,
+    Functor.associator_hom_app, Functor.mapIso_hom, SingleFunctors.id_hom, NatTrans.id_app,
+    HomologicalComplex.homologyFunctorSingleIso_hom_app, ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalCohomology/SectionsIso/Restriction.lean:165:38: This simp argument is unused:
+  SingleFunctors.id_hom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [DerivedCategory.singleFunctorCompHomologyFunctorIso,
+    DerivedCategory.singleFunctorsPostcompQIso_hom_hom, SingleFunctors.evaluation, Iso.trans_hom, NatTrans.comp_app,
+    Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom, Functor.whiskerRight_app, Functor.whiskerLeft_app,
+    Functor.associator_hom_app, Functor.mapIso_hom, Iso.refl_hom, NatTrans.id_app,
+    HomologicalComplex.homologyFunctorSingleIso_hom_app, ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalCohomology/SectionsIso/Restriction.lean:165:61: This simp argument is unused:
+  NatTrans.id_app
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [DerivedCategory.singleFunctorCompHomologyFunctorIso,
+    DerivedCategory.singleFunctorsPostcompQIso_hom_hom, SingleFunctors.evaluation, Iso.trans_hom, NatTrans.comp_app,
+    Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom, Functor.whiskerRight_app, Functor.whiskerLeft_app,
+    Functor.associator_hom_app, Functor.mapIso_hom, Iso.refl_hom, SingleFunctors.id_hom,
+    HomologicalComplex.homologyFunctorSingleIso_hom_app, ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10034/10051] Replayed StacksFrontier.RingTheory.Dualizing.TrivialDualityRing.Ext
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Dualizing/TrivialDualityRing/Ext.lean:757:39: This simp argument is unused:
+  Functor.mapHomologicalComplex_obj_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Functor.comp_obj, HomologicalComplex.singleMapHomologicalComplex, NatIso.ofComponents_hom_app,
+    Functor.mapHomologicalComplex_map_f, hn, ↓reduceDIte, NatIso.ofComponents_inv_app, Limits.comp_zero, T, F₀, G₀, mG,
+    M, η, mF, ηT]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10035/10051] Replayed StacksFrontier.RingTheory.Dualizing.CoextendRestrictComparison.HomologyExt
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Dualizing/CoextendRestrictComparison/HomologyExt.lean:177:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Dualizing/CoextendRestrictComparison/HomologyExt.lean:186:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [10053/10147] Replayed StacksFrontier.CategoryTheory.Triangulated.Generators
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/Generators.lean:437:53: This simp argument is unused:
+  Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_mor₃, Triangle.mk_mor₁] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10070/10147] Replayed StacksFrontier.Homology.Perfect.Saturation
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Saturation.lean:162:6: This simp argument is unused:
+  Pretriangulated.Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pretriangulated.Triangle.mk_mor₃, Pretriangulated.Triangle.mk_mor₁] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10078/10147] Replayed StacksFrontier.Homology.Perfect.Lifting
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:631:51: This simp argument is unused:
+  ShortComplex.map_X₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', HomologicalComplex.eval_obj, ShortComplex.map_X₁,
+    ShortComplex.map_X₃, Functor.mapHomologicalComplex_obj_X, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom,
+    Iso.symm_hom, ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:632:6: This simp argument is unused:
+  HomologicalComplex.eval_obj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', ShortComplex.map_X₂, ShortComplex.map_X₁, ShortComplex.map_X₃,
+    Functor.mapHomologicalComplex_obj_X, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom, Iso.symm_hom,
+    ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:632:35: This simp argument is unused:
+  ShortComplex.map_X₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', ShortComplex.map_X₂, HomologicalComplex.eval_obj,
+    ShortComplex.map_X₃, Functor.mapHomologicalComplex_obj_X, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom,
+    Iso.symm_hom, ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:632:56: This simp argument is unused:
+  ShortComplex.map_X₃
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', ShortComplex.map_X₂, HomologicalComplex.eval_obj,
+    ShortComplex.map_X₁, Functor.mapHomologicalComplex_obj_X, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom,
+    Iso.symm_hom, ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:633:6: This simp argument is unused:
+  Functor.mapHomologicalComplex_obj_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', ShortComplex.map_X₂, HomologicalComplex.eval_obj,
+    ShortComplex.map_X₁, ShortComplex.map_X₃, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom, Iso.symm_hom,
+    ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10122/10147] Replayed StacksFrontier.RingTheory.Flat.FaithfullyFlat.Basic
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Basic.lean:214:0: 'Module.FaithfullyFlat.iff_zero_iff_rTensor_zero' already carries this reference; skipping duplicate.
+⚠ [10131/10147] Replayed StacksFrontier.RingTheory.Ideal.AssociatedPrime.Basic
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Ideal/AssociatedPrime/Basic.lean:164:64: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+⚠ [10158/10269] Replayed StacksFrontier.Homology.DerivedComplete.DerivedHomCompletionVanishing.MappingCocone
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedComplete/DerivedHomCompletionVanishing/MappingCocone.lean:505:60: This simp argument is unused:
+  shiftFunctor_obj_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.reduceNeg, shiftFunctor_obj_X', HomologicalComplex.homotopyCofiber_X,
+    HomologicalComplex.homotopyCofiber_d, ComplexShape.up_Rel, neg_add_cancel_right,
+    HomologicalComplex.homotopyCofiber.d_sndX, neg_add_rev, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom,
+    Category.id_comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedComplete/DerivedHomCompletionVanishing/MappingCocone.lean:506:51: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.reduceNeg, shiftFunctor_obj_X', HomologicalComplex.homotopyCofiber_X,
+    HomologicalComplex.homotopyCofiber_d, ComplexShape.up_Rel, neg_add_cancel_right,
+    HomologicalComplex.homotopyCofiber.d_sndX, neg_add_rev, shiftFunctor_obj_X, HomologicalComplex.XIsoOfEq_rfl,
+    Iso.refl_hom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10159/10269] Replayed StacksFrontier.Homology.DerivedComplete.DerivedHomCompletionVanishing.DerivedLimitModel
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedComplete/DerivedHomCompletionVanishing/DerivedLimitModel.lean:396:37: This simp argument is unused:
+  Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_mor₁, Iso.refl_hom, Category.id_comp, newProjection]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedComplete/DerivedHomCompletionVanishing/DerivedLimitModel.lean:401:37: This simp argument is unused:
+  Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_mor₃, Iso.refl_hom, newConnecting]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10172/10269] Replayed StacksFrontier.LinearAlgebra.SymmetricPower.Presentation
+warning: Ports/AxiomWeil/StacksFrontier/LinearAlgebra/SymmetricPower/Presentation.lean:188:2: `LinearEquiv.ofLinear` has been deprecated: Use `LinearEquiv.ofLinearMap` instead
+⚠ [10222/10269] Replayed StacksFrontier.Homology.DerivedCategory.InverseSystem.ModuleRepresentatives
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/ModuleRepresentatives.lean:95:0: Definition `_private.StacksFrontier.Homology.DerivedCategory.InverseSystem.ModuleRepresentatives.0.ModuleSystemRepresentative.prodModule` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [10253/10269] Replayed StacksFrontier.Homology.Tor.CrossProduct.System
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/System.lean:73:0: `moduleTensorMap`: universes `uR`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/System.lean:82:0: `chainTensor`: universes `uR`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/System.lean:91:0: `liftedCochain`: universes `uR`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/System.lean:103:0: `liftScalars`: universes `uR`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/System.lean:171:0: `LiftedTensorComparison`: universes `uR`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/System.lean:204:0: `ChainHomologyProduct`: universes `uR`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [10261/10365] Replayed StacksFrontier.Homology.Tor.CrossProduct.Canonical
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/Canonical.lean:569:0: `liftLeft`: universes `uA`, `x` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/Canonical.lean:575:0: `liftRight`: universes `uA`, `w` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [10273/10365] Replayed StacksFrontier.RingTheory.RegularRing.GlobalDimension
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/RegularRing/GlobalDimension.lean:625:29: 'IsLocalRing.isRegularRing_tfae' already carries this reference; skipping duplicate.
+⚠ [10356/10365] Replayed StacksFrontier.RingTheory.Dualizing.TorsionComplete.AdicQuotientComparison
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Dualizing/TorsionComplete/AdicQuotientComparison.lean:621:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (10365 jobs).
+memguard: lowest available 999999 MB, largest Lean process 0 MB, 0 s compiling, done
+built  StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionUnitLocalCohomology.InductiveSteps
+⚠ [1465/1603] Replayed WeilPortMathlib.Backport.CategoryTheory.Triangulated.SpectralObject
+warning: Ports/AxiomWeil/WeilPortMathlib/Backport/CategoryTheory/Triangulated/SpectralObject.lean:68:59: This simp argument is unused:
+  hαβ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4005/4217] Replayed WeilPortMathlib.CategoryTheory.Filtration.Basic
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:125:10: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:126:10: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:8: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:10: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:12: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [4062/4217] Replayed StacksFrontier.Algebra.Homology.HomotopyCategory.DegreewiseSplit
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/HomotopyCategory/DegreewiseSplit.lean:692:36: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [retractionCochain_v, ht₁, shiftFunctorObjXIso, descHom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4080/4217] Replayed StacksFrontier.Algebra.Homology.DerivedCategory.UnboundedComplexes.TruncLEResolutions
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/UnboundedComplexes/TruncLEResolutions.lean:267:56: This simp argument is unused:
+  ShortComplex.map_X₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.cocycleOfDegreewiseSplit, glueSC, glueSplitting, HomComplex.Cocycle.mk_coe,
+    HomComplex.Cochain.mk_v, HomologicalComplex.eval_obj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/UnboundedComplexes/TruncLEResolutions.lean:268:4: This simp argument is unused:
+  HomologicalComplex.eval_obj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.cocycleOfDegreewiseSplit, glueSC, glueSplitting, HomComplex.Cocycle.mk_coe,
+    HomComplex.Cochain.mk_v, ShortComplex.map_X₂]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4191/4217] Replayed StacksFrontier.Homology.TensorComplex.Monoidal
+warning: Ports/AxiomWeil/StacksFrontier/Homology/TensorComplex/Monoidal.lean:103:0: Definition `_private.StacksFrontier.Homology.TensorComplex.Monoidal.0.TotalTensorComplex.symmetric` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [8862/8938] Replayed StacksFrontier.Homology.Tor.DerivedTensorFunctorLargeUniverse
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/DerivedTensorFunctorLargeUniverse.lean:169:55: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/DerivedTensorFunctorLargeUniverse.lean:169:70: Variable name `hK'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8927/9157] Replayed StacksFrontier.Homology.HomComplex.RHom.BaseChange.ModelCriterion
+warning: Ports/AxiomWeil/StacksFrontier/Homology/HomComplex/RHom/BaseChange/ModelCriterion.lean:468:8: automatically included section variable(s) unused in theorem `_private.StacksFrontier.Homology.HomComplex.RHom.BaseChange.ModelCriterion.0.Stacks.DerivedHom.BaseChangeIso.isIso_derivedHomBaseChange_iff_model`:
+  [(ModuleCat.extendScalars f).IsLeftAdjoint]
+  [(ModuleCat.restrictScalars f).IsRightAdjoint]
+  [(ModuleCat.restrictScalars f).IsLeftAdjoint]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(ModuleCat.extendScalars
+    f).IsLeftAdjoint] [(ModuleCat.restrictScalars
+    f).IsRightAdjoint] [(ModuleCat.restrictScalars f).IsLeftAdjoint] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8928/9157] Replayed StacksFrontier.Homology.HomComplex.RHom.BaseChange.Invertibility
+warning: Ports/AxiomWeil/StacksFrontier/Homology/HomComplex/RHom/BaseChange/Invertibility.lean:409:0: `ringLiftSingleIso`: universes `uA`, `uM` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/HomComplex/RHom/BaseChange/Invertibility.lean:619:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8954/9157] Replayed StacksFrontier.Algebra.Homology.DerivedCategory.AcyclicObjects
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/AcyclicObjects.lean:127:10: 'CategoryTheory.Functor.rightAcyclic' already carries this reference; skipping duplicate.
+⚠ [8958/9157] Replayed StacksFrontier.CategoryTheory.Functor.Derived.Shift.Situation
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/Derived/Shift/Situation.lean:121:0: `Situation`: universes `u`, `u'`, `v`, `v'` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [8978/9157] Replayed StacksFrontier.CategoryTheory.Triangulated.HomotopyColimit
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean:290:15: This simp argument is unused:
+  Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_obj₂, Triangle.mk_mor₁, s, Sigma.ι_desc_assoc, Sigma.ι_desc, Preadditive.sub_comp,
+    Category.assoc, Preadditive.comp_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean:290:33: This simp argument is unused:
+  Triangle.mk_obj₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_obj₁, Triangle.mk_mor₁, s, Sigma.ι_desc_assoc, Sigma.ι_desc, Preadditive.sub_comp,
+    Category.assoc, Preadditive.comp_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean:295:15: This simp argument is unused:
+  Triangle.mk_obj₃
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_obj₁, Triangle.mk_mor₃, Iso.refl_hom, Category.id_comp, Category.assoc,
+    ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.comp_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean:295:33: This simp argument is unused:
+  Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_obj₃, Triangle.mk_mor₃, Iso.refl_hom, Category.id_comp, Category.assoc,
+    ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.comp_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9045/9157] Replayed StacksFrontier.CategoryTheory.Sites.Modules.RingedSite
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/RingedSite.lean:57:0: `RingedSite`: universes `u`, `v`, `w` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [9072/9157] Replayed StacksFrontier.RingTheory.KrullDimension.IntegralExtension
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/KrullDimension/IntegralExtension.lean:214:22: 'Algebra.IsIntegral.ringKrullDim_eq' already carries this reference; skipping duplicate.
+⚠ [9088/9157] Replayed StacksFrontier.Topology.Dimension.Catenary
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Dimension/Catenary.lean:320:70: `ENat.coe_le_coe` has been deprecated: Use `ENat.natCast_le_natCast` instead
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Dimension/Catenary.lean:323:70: `ENat.coe_inj` has been deprecated: Use `ENat.natCast_inj` instead
+⚠ [9096/9157] Replayed StacksFrontier.RingTheory.Equidimensional.FlatLocal
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Equidimensional/FlatLocal.lean:657:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9140/9157] Replayed StacksFrontier.RingTheory.Depth.FlatLocalHom
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Depth/FlatLocalHom.lean:821:16: 'Module.depth_tensorProduct_of_flat' already carries this reference; skipping duplicate.
+⚠ [9220/9485] Replayed StacksFrontier.RingTheory.CohenMacaulay.FreeComplex
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/CohenMacaulay/FreeComplex.lean:305:17: This simp argument is unused:
+  Nat.cast_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add, CharP.cast_eq_zero] at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9284/9485] Replayed StacksCore.Algebra.Homology.HomologicalBicomplex
+warning: Ports/AxiomWeil/StacksCore/Algebra/Homology/HomologicalBicomplex.lean:56:31: 'HomologicalComplex₂.DoubleComplex' already carries this reference; skipping duplicate.
+⚠ [9668/9804] Replayed StacksFrontier.RingTheory.Flat.FaithfullyFlat.Descent
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Descent.lean:182:2: 'Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat' already carries this reference; skipping duplicate.
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Descent.lean:183:2: 'Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat' already carries this reference; skipping duplicate.
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Descent.lean:183:43: 'Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat' already carries this reference; skipping duplicate.
+⚠ [9679/9804] Replayed StacksFrontier.RingTheory.LocalRing.EmbeddingDimension
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalRing/EmbeddingDimension.lean:378:10: `_root_.not_imp` has been deprecated: Use `Classical.not_imp` instead
+⚠ [9701/9804] Replayed StacksFrontier.RingTheory.Depth.FlatFibreAssociatedPrime
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Depth/FlatFibreAssociatedPrime.lean:209:47: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [9753/9804] Replayed StacksFrontier.Topology.Sheaves.Modules.Colimits
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Modules/Colimits.lean:307:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9763/9804] Replayed StacksFrontier.AlgebraicGeometry.ResolutionsAndBounds.FiniteTypeSubobjectAffine
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/ResolutionsAndBounds/FiniteTypeSubobjectAffine.lean:334:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9842/10105] Replayed StacksFrontier.Algebra.Module.InjectiveHull.Injective
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Module/InjectiveHull/Injective.lean:122:13: `LinearEquiv.ofLinear` has been deprecated: Use `LinearEquiv.ofLinearMap` instead
+⚠ [9897/10105] Replayed StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedLimit.OlssonLaszloSituation
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedLimit/OlssonLaszloSituation.lean:106:0: `OlssonLaszloSituation`: universes `u`, `v`, `wModule`, `wRing` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedLimit/OlssonLaszloSituation.lean:200:0: `OlssonLaszloPrimeSituation`: universes `u`, `wModule`, `wRing` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [9898/10105] Replayed StacksFrontier.Algebra.Homology.DerivedCategory.BoundedCohomologicalDimension.Resolution.ElementaryReplacementComplex
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:80:10: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:80:10: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.mk`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:82:2: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.embed`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:86:2: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.shortExact_le`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:84:2: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.biprod_le`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [9906/10105] Replayed StacksFrontier.Homology.DerivedCategory.InverseSystem.Rlim
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:109:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:324:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:327:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:566:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:664:10: This simp argument is unused:
+  ConcreteCategory.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:669:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:670:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:705:88: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:705:88: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1138:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1139:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1435:15: This simp argument is unused:
+  ← Functor.map_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Functor.map_comp_assoc]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1834:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1861:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1898:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1932:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:2058:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:2100:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9942/10105] Replayed StacksFrontier.RingTheory.LocalCohomology.SectionsIso.Kernel
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalCohomology/SectionsIso/Kernel.lean:268:40: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9958/10105] Replayed StacksFrontier.RingTheory.LocalCohomology.SectionsIso.Restriction
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalCohomology/SectionsIso/Restriction.lean:164:4: This simp argument is unused:
+  Functor.whiskerRight_app
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [DerivedCategory.singleFunctorCompHomologyFunctorIso,
+    DerivedCategory.singleFunctorsPostcompQIso_hom_hom, SingleFunctors.evaluation, Iso.trans_hom, NatTrans.comp_app,
+    Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app, Functor.associator_hom_app,
+    Functor.mapIso_hom, Iso.refl_hom, SingleFunctors.id_hom, NatTrans.id_app,
+    HomologicalComplex.homologyFunctorSingleIso_hom_app, ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalCohomology/SectionsIso/Restriction.lean:165:24: This simp argument is unused:
+  Iso.refl_hom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [DerivedCategory.singleFunctorCompHomologyFunctorIso,
+    DerivedCategory.singleFunctorsPostcompQIso_hom_hom, SingleFunctors.evaluation, Iso.trans_hom, NatTrans.comp_app,
+    Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom, Functor.whiskerRight_app, Functor.whiskerLeft_app,
+    Functor.associator_hom_app, Functor.mapIso_hom, SingleFunctors.id_hom, NatTrans.id_app,
+    HomologicalComplex.homologyFunctorSingleIso_hom_app, ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalCohomology/SectionsIso/Restriction.lean:165:38: This simp argument is unused:
+  SingleFunctors.id_hom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [DerivedCategory.singleFunctorCompHomologyFunctorIso,
+    DerivedCategory.singleFunctorsPostcompQIso_hom_hom, SingleFunctors.evaluation, Iso.trans_hom, NatTrans.comp_app,
+    Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom, Functor.whiskerRight_app, Functor.whiskerLeft_app,
+    Functor.associator_hom_app, Functor.mapIso_hom, Iso.refl_hom, NatTrans.id_app,
+    HomologicalComplex.homologyFunctorSingleIso_hom_app, ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalCohomology/SectionsIso/Restriction.lean:165:61: This simp argument is unused:
+  NatTrans.id_app
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [DerivedCategory.singleFunctorCompHomologyFunctorIso,
+    DerivedCategory.singleFunctorsPostcompQIso_hom_hom, SingleFunctors.evaluation, Iso.trans_hom, NatTrans.comp_app,
+    Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom, Functor.whiskerRight_app, Functor.whiskerLeft_app,
+    Functor.associator_hom_app, Functor.mapIso_hom, Iso.refl_hom, SingleFunctors.id_hom,
+    HomologicalComplex.homologyFunctorSingleIso_hom_app, ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10009/10105] Replayed StacksFrontier.RingTheory.Dualizing.TrivialDualityRing.Ext
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Dualizing/TrivialDualityRing/Ext.lean:757:39: This simp argument is unused:
+  Functor.mapHomologicalComplex_obj_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Functor.comp_obj, HomologicalComplex.singleMapHomologicalComplex, NatIso.ofComponents_hom_app,
+    Functor.mapHomologicalComplex_map_f, hn, ↓reduceDIte, NatIso.ofComponents_inv_app, Limits.comp_zero, T, F₀, G₀, mG,
+    M, η, mF, ηT]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10010/10105] Replayed StacksFrontier.RingTheory.Dualizing.CoextendRestrictComparison.HomologyExt
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Dualizing/CoextendRestrictComparison/HomologyExt.lean:177:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Dualizing/CoextendRestrictComparison/HomologyExt.lean:186:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [10022/10105] Replayed StacksFrontier.CategoryTheory.Triangulated.Generators
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/Generators.lean:437:53: This simp argument is unused:
+  Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_mor₃, Triangle.mk_mor₁] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10083/10366] Replayed StacksFrontier.Homology.Perfect.Saturation
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Saturation.lean:162:6: This simp argument is unused:
+  Pretriangulated.Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pretriangulated.Triangle.mk_mor₃, Pretriangulated.Triangle.mk_mor₁] at hz
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10086/10366] Replayed StacksFrontier.Homology.Perfect.Lifting
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:631:51: This simp argument is unused:
+  ShortComplex.map_X₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', HomologicalComplex.eval_obj, ShortComplex.map_X₁,
+    ShortComplex.map_X₃, Functor.mapHomologicalComplex_obj_X, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom,
+    Iso.symm_hom, ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:632:6: This simp argument is unused:
+  HomologicalComplex.eval_obj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', ShortComplex.map_X₂, ShortComplex.map_X₁, ShortComplex.map_X₃,
+    Functor.mapHomologicalComplex_obj_X, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom, Iso.symm_hom,
+    ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:632:35: This simp argument is unused:
+  ShortComplex.map_X₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', ShortComplex.map_X₂, HomologicalComplex.eval_obj,
+    ShortComplex.map_X₃, Functor.mapHomologicalComplex_obj_X, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom,
+    Iso.symm_hom, ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:632:56: This simp argument is unused:
+  ShortComplex.map_X₃
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', ShortComplex.map_X₂, HomologicalComplex.eval_obj,
+    ShortComplex.map_X₁, Functor.mapHomologicalComplex_obj_X, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom,
+    Iso.symm_hom, ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:633:6: This simp argument is unused:
+  Functor.mapHomologicalComplex_obj_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', ShortComplex.map_X₂, HomologicalComplex.eval_obj,
+    ShortComplex.map_X₁, ShortComplex.map_X₃, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom, Iso.symm_hom,
+    ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10123/10366] Replayed StacksFrontier.RingTheory.Flat.FaithfullyFlat.Basic
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Basic.lean:214:0: 'Module.FaithfullyFlat.iff_zero_iff_rTensor_zero' already carries this reference; skipping duplicate.
+⚠ [10138/10366] Replayed StacksFrontier.RingTheory.Ideal.AssociatedPrime.Basic
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Ideal/AssociatedPrime/Basic.lean:164:64: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+⚠ [10159/10366] Replayed StacksFrontier.Homology.DerivedComplete.DerivedHomCompletionVanishing.MappingCocone
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedComplete/DerivedHomCompletionVanishing/MappingCocone.lean:505:60: This simp argument is unused:
+  shiftFunctor_obj_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.reduceNeg, shiftFunctor_obj_X', HomologicalComplex.homotopyCofiber_X,
+    HomologicalComplex.homotopyCofiber_d, ComplexShape.up_Rel, neg_add_cancel_right,
+    HomologicalComplex.homotopyCofiber.d_sndX, neg_add_rev, HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom,
+    Category.id_comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedComplete/DerivedHomCompletionVanishing/MappingCocone.lean:506:51: This simp argument is unused:
+  Category.id_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.reduceNeg, shiftFunctor_obj_X', HomologicalComplex.homotopyCofiber_X,
+    HomologicalComplex.homotopyCofiber_d, ComplexShape.up_Rel, neg_add_cancel_right,
+    HomologicalComplex.homotopyCofiber.d_sndX, neg_add_rev, shiftFunctor_obj_X, HomologicalComplex.XIsoOfEq_rfl,
+    Iso.refl_hom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10160/10366] Replayed StacksFrontier.Homology.DerivedComplete.DerivedHomCompletionVanishing.DerivedLimitModel
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedComplete/DerivedHomCompletionVanishing/DerivedLimitModel.lean:396:37: This simp argument is unused:
+  Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_mor₁, Iso.refl_hom, Category.id_comp, newProjection]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedComplete/DerivedHomCompletionVanishing/DerivedLimitModel.lean:401:37: This simp argument is unused:
+  Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_mor₃, Iso.refl_hom, newConnecting]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10173/10366] Replayed StacksFrontier.LinearAlgebra.SymmetricPower.Presentation
+warning: Ports/AxiomWeil/StacksFrontier/LinearAlgebra/SymmetricPower/Presentation.lean:188:2: `LinearEquiv.ofLinear` has been deprecated: Use `LinearEquiv.ofLinearMap` instead
+⚠ [10223/10366] Replayed StacksFrontier.Homology.DerivedCategory.InverseSystem.ModuleRepresentatives
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/ModuleRepresentatives.lean:95:0: Definition `_private.StacksFrontier.Homology.DerivedCategory.InverseSystem.ModuleRepresentatives.0.ModuleSystemRepresentative.prodModule` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [10258/10366] Replayed StacksFrontier.Homology.Tor.CrossProduct.System
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/System.lean:73:0: `moduleTensorMap`: universes `uR`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/System.lean:82:0: `chainTensor`: universes `uR`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/System.lean:91:0: `liftedCochain`: universes `uR`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/System.lean:103:0: `liftScalars`: universes `uR`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/System.lean:171:0: `LiftedTensorComparison`: universes `uR`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/System.lean:204:0: `ChainHomologyProduct`: universes `uR`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [10261/10366] Replayed StacksFrontier.Homology.Tor.CrossProduct.Canonical
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/Canonical.lean:569:0: `liftLeft`: universes `uA`, `x` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/CrossProduct/Canonical.lean:575:0: `liftRight`: universes `uA`, `w` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [10273/10366] Replayed StacksFrontier.RingTheory.RegularRing.GlobalDimension
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/RegularRing/GlobalDimension.lean:625:29: 'IsLocalRing.isRegularRing_tfae' already carries this reference; skipping duplicate.
+⚠ [10356/10366] Replayed StacksFrontier.RingTheory.Dualizing.TorsionComplete.AdicQuotientComparison
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Dualizing/TorsionComplete/AdicQuotientComparison.lean:621:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [10366/10366] Built StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionUnitLocalCohomology.DegreeZero (4.6s)
+Build completed successfully (10366 jobs).
+memguard: lowest available 22508 MB, largest Lean process 3063 MB, 4 s compiling, done
+built  StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionUnitLocalCohomology.DegreeZero
+⚠ [2843/3061] Replayed StacksFrontier.CategoryTheory.Sites.Modules.RingedSite
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/RingedSite.lean:57:0: `RingedSite`: universes `u`, `v`, `w` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [4270/4548] Replayed StacksFrontier.RingTheory.KrullDimension.IntegralExtension
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/KrullDimension/IntegralExtension.lean:214:22: 'Algebra.IsIntegral.ringKrullDim_eq' already carries this reference; skipping duplicate.
+⚠ [4430/4548] Replayed StacksFrontier.Topology.Dimension.Catenary
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Dimension/Catenary.lean:320:70: `ENat.coe_le_coe` has been deprecated: Use `ENat.natCast_le_natCast` instead
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Dimension/Catenary.lean:323:70: `ENat.coe_inj` has been deprecated: Use `ENat.natCast_inj` instead
+⚠ [4440/4548] Replayed StacksFrontier.RingTheory.Equidimensional.FlatLocal
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Equidimensional/FlatLocal.lean:657:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [4495/4548] Replayed StacksFrontier.RingTheory.Depth.FlatLocalHom
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Depth/FlatLocalHom.lean:821:16: 'Module.depth_tensorProduct_of_flat' already carries this reference; skipping duplicate.
+⚠ [4532/4548] Replayed WeilPortMathlib.Backport.CategoryTheory.Triangulated.SpectralObject
+warning: Ports/AxiomWeil/WeilPortMathlib/Backport/CategoryTheory/Triangulated/SpectralObject.lean:68:59: This simp argument is unused:
+  hαβ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4653/5009] Replayed StacksFrontier.RingTheory.CohenMacaulay.FreeComplex
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/CohenMacaulay/FreeComplex.lean:305:17: This simp argument is unused:
+  Nat.cast_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_add, CharP.cast_eq_zero] at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4779/5009] Replayed StacksCore.Algebra.Homology.HomologicalBicomplex
+warning: Ports/AxiomWeil/StacksCore/Algebra/Homology/HomologicalBicomplex.lean:56:31: 'HomologicalComplex₂.DoubleComplex' already carries this reference; skipping duplicate.
+⚠ [4899/5009] Replayed WeilPortMathlib.CategoryTheory.Filtration.Basic
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:125:10: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:126:10: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:8: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:10: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:12: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [5306/5459] Replayed StacksFrontier.RingTheory.Flat.FaithfullyFlat.Descent
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Descent.lean:182:2: 'Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat' already carries this reference; skipping duplicate.
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Descent.lean:183:2: 'Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat' already carries this reference; skipping duplicate.
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Descent.lean:183:43: 'Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat' already carries this reference; skipping duplicate.
+⚠ [5322/5459] Replayed StacksFrontier.RingTheory.LocalRing.EmbeddingDimension
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/LocalRing/EmbeddingDimension.lean:378:10: `_root_.not_imp` has been deprecated: Use `Classical.not_imp` instead
+⚠ [5348/5459] Replayed StacksFrontier.RingTheory.Depth.FlatFibreAssociatedPrime
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Depth/FlatFibreAssociatedPrime.lean:209:47: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [5369/5459] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorInvertible
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorInvertible.lean:363:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5373/5459] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.InvertibleRankOne
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/InvertibleRankOne.lean:223:10: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/InvertibleRankOne.lean:225:10: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5515/5819] Replayed StacksFrontier.Algebra.Homology.DerivedCategory.AcyclicObjects
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/AcyclicObjects.lean:127:10: 'CategoryTheory.Functor.rightAcyclic' already carries this reference; skipping duplicate.
+⚠ [5518/5819] Replayed StacksFrontier.Algebra.Homology.HomotopyCategory.DegreewiseSplit
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/HomotopyCategory/DegreewiseSplit.lean:692:36: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [retractionCochain_v, ht₁, shiftFunctorObjXIso, descHom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5541/5819] Replayed StacksFrontier.CategoryTheory.Functor.Derived.Shift.Situation
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/Derived/Shift/Situation.lean:121:0: `Situation`: universes `u`, `u'`, `v`, `v'` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [5586/5819] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.StalkFreeCover
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/StalkFreeCover.lean:328:0: automatically included section variable(s) unused in theorem `Stacks.SheafOfModules.exists_kernel_section`:
+  [HasSheafify J AddCommGrpCat]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasSheafify J AddCommGrpCat] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5649/5819] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorStalkRingedSpace
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorStalkRingedSpace.lean:375:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorStalkRingedSpace.lean:1015:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorStalkRingedSpace.lean:1016:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorStalkRingedSpace.lean:1027:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5661/5819] Replayed StacksFrontier.CategoryTheory.Sites.Modules.IdealSubsheaf
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/IdealSubsheaf.lean:193:0: automatically included section variable(s) unused in theorem `Stacks.Sites.mem_sectionIdeal`:
+  [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/IdealSubsheaf.lean:199:0: automatically included section variable(s) unused in theorem `Stacks.Sites.map_mem_sectionIdeal`:
+  [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/IdealSubsheaf.lean:299:0: automatically included section variable(s) unused in theorem `Stacks.Sites.smul_mem_presheafIdealSmul`:
+  [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/IdealSubsheaf.lean:306:0: automatically included section variable(s) unused in theorem `Stacks.Sites.presheafIdealSmul_le`:
+  [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [5692/5819] Replayed StacksFrontier.RingTheory.AdicCompletion.Flat.LimitExactness
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/AdicCompletion/Flat/LimitExactness.lean:63:23: 'AdicCompletion.faithfullyFlat_of_le_ringJacobson' already carries this reference; skipping duplicate.
+⚠ [5711/5819] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorPresentations
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorPresentations.lean:214:0: automatically included section variable(s) unused in theorem `Stacks.SheafOfModules.TensorPresentations.tensorSheafMapOnSite_epi`:
+  [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
+  [HasSheafify J AddCommGrpCat]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] [HasSheafify J AddCommGrpCat] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [5919/5919] Built StacksFrontier.AlgebraicGeometry.Algebraization.CoherentTripleEulerCharacteristic.Additivity (49s)
+Build completed successfully (5919 jobs).
+memguard: lowest available 20079 MB, largest Lean process 4092 MB, 46 s compiling, done
+built  StacksFrontier.AlgebraicGeometry.Algebraization.CoherentTripleEulerCharacteristic.Additivity
+⚠ [4274/4572] Replayed StacksFrontier.CategoryTheory.Sites.Modules.RingedSite
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/RingedSite.lean:57:0: `RingedSite`: universes `u`, `v`, `w` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [4291/4572] Replayed WeilPortMathlib.CategoryTheory.Filtration.Basic
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:125:10: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:126:10: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:8: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:10: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:12: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [4364/4572] Replayed StacksFrontier.Homology.TensorComplex.Monoidal
+warning: Ports/AxiomWeil/StacksFrontier/Homology/TensorComplex/Monoidal.lean:103:0: Definition `_private.StacksFrontier.Homology.TensorComplex.Monoidal.0.TotalTensorComplex.symmetric` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [4403/4572] Replayed StacksFrontier.CategoryTheory.Sites.Modules.Tensor
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/Tensor.lean:304:0: 'PresheafOfModules.sheafificationTensorIso' already has the stacks tag 0GMW; skipping duplicate.
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/Tensor.lean:305:0: 'PresheafOfModules.sheafificationTensorIso_hom_unit_tmul' already has the stacks tag 0GMW; skipping duplicate.
+⚠ [4427/4572] Replayed WeilPortMathlib.Backport.CategoryTheory.Triangulated.SpectralObject
+warning: Ports/AxiomWeil/WeilPortMathlib/Backport/CategoryTheory/Triangulated/SpectralObject.lean:68:59: This simp argument is unused:
+  hαβ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4428/4572] Replayed StacksFrontier.Algebra.Homology.HomotopyCategory.DegreewiseSplit
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/HomotopyCategory/DegreewiseSplit.lean:692:36: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [retractionCochain_v, ht₁, shiftFunctorObjXIso, descHom]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4441/4572] Replayed StacksFrontier.Algebra.Homology.DerivedCategory.UnboundedComplexes.TruncLEResolutions
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/UnboundedComplexes/TruncLEResolutions.lean:267:56: This simp argument is unused:
+  ShortComplex.map_X₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.cocycleOfDegreewiseSplit, glueSC, glueSplitting, HomComplex.Cocycle.mk_coe,
+    HomComplex.Cochain.mk_v, HomologicalComplex.eval_obj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/UnboundedComplexes/TruncLEResolutions.lean:268:4: This simp argument is unused:
+  HomologicalComplex.eval_obj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.cocycleOfDegreewiseSplit, glueSC, glueSplitting, HomComplex.Cocycle.mk_coe,
+    HomComplex.Cochain.mk_v, ShortComplex.map_X₂]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [4460/4572] Replayed StacksFrontier.Topology.Sheaves.Modules.Colimits
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Modules/Colimits.lean:307:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [4526/4572] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorStalkRingedSpace
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorStalkRingedSpace.lean:375:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorStalkRingedSpace.lean:1015:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorStalkRingedSpace.lean:1016:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorStalkRingedSpace.lean:1027:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [4542/4572] Replayed StacksFrontier.CategoryTheory.Sites.Cohomology.KFlat.KFlatComplexesDefinition
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/KFlat/KFlatComplexesDefinition.lean:97:7: The namespace `KFlat` is duplicated in the declaration `Stacks.SheafOfModules.KFlat.KFlat`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [4708/4900] Replayed StacksFrontier.AlgebraicGeometry.Perfect.RelativeDescentStandardModel
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/Perfect/RelativeDescentStandardModel.lean:322:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [4749/4900] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorInvertible
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorInvertible.lean:363:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [4762/4900] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.InvertibleRankOne
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/InvertibleRankOne.lean:223:10: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/InvertibleRankOne.lean:225:10: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [4772/4900] Replayed StacksFrontier.AlgebraicGeometry.AffineBaseChangeLocality.Pasting
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/AffineBaseChangeLocality/Pasting.lean:111:8: The namespace `Stacks` is duplicated in the declaration `Stacks.AlgebraicGeometry.AffineBaseChangeLocality.Stacks.ModuleSkyscraper.conjugateEquiv_pullbackComp_hom`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [4789/4900] Replayed StacksFrontier.Homology.Tor.DerivedTensorFunctorLargeUniverse
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/DerivedTensorFunctorLargeUniverse.lean:169:55: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/DerivedTensorFunctorLargeUniverse.lean:169:70: Variable name `hK'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [4930/5220] Replayed StacksFrontier.Topology.Sheaves.Cohomology.StrictlyPerfectRestriction.IteratedRestriction
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Cohomology/StrictlyPerfectRestriction/IteratedRestriction.lean:305:25: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [4963/5220] Replayed StacksFrontier.AlgebraicGeometry.BaseChange.TorIndependence.ClosedImmersionBaseChangeOnImage
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/BaseChange/TorIndependence/ClosedImmersionBaseChangeOnImage.lean:216:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [9206/9233] Replayed StacksFrontier.LinearAlgebra.SymmetricPower.Presentation
+warning: Ports/AxiomWeil/StacksFrontier/LinearAlgebra/SymmetricPower/Presentation.lean:188:2: `LinearEquiv.ofLinear` has been deprecated: Use `LinearEquiv.ofLinearMap` instead
+⚠ [9276/9441] Replayed StacksFrontier.Homology.Tor.BaseChangeIndependence.ComparisonEquations
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Tor/BaseChangeIndependence/ComparisonEquations.lean:222:0: automatically included section variable(s) unused in theorem `RingTheory.TorIndependence.derivedBaseChangeComparison_snd_app_comp_counit`:
+  [(ModuleCat.extendScalars g).IsLeftAdjoint]
+  [(ModuleCat.extendScalars h).IsLeftAdjoint]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(ModuleCat.extendScalars g).IsLeftAdjoint] [(ModuleCat.extendScalars h).IsLeftAdjoint] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9314/9441] Replayed StacksFrontier.Algebra.Homology.DerivedCategory.AcyclicObjects
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/AcyclicObjects.lean:127:10: 'CategoryTheory.Functor.rightAcyclic' already carries this reference; skipping duplicate.
+⚠ [9318/9441] Replayed StacksFrontier.CategoryTheory.Functor.Derived.Shift.Situation
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/Derived/Shift/Situation.lean:121:0: `Situation`: universes `u`, `u'`, `v`, `v'` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [9424/9669] Replayed StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedLimit.OlssonLaszloSituation
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedLimit/OlssonLaszloSituation.lean:106:0: `OlssonLaszloSituation`: universes `u`, `v`, `wModule`, `wRing` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedLimit/OlssonLaszloSituation.lean:200:0: `OlssonLaszloPrimeSituation`: universes `u`, `wModule`, `wRing` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [9425/9669] Replayed StacksFrontier.Algebra.Homology.DerivedCategory.BoundedCohomologicalDimension.Resolution.ElementaryReplacementComplex
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:80:10: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:80:10: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.mk`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:82:2: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.embed`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:86:2: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.shortExact_le`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:84:2: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.biprod_le`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [9433/9669] Replayed StacksFrontier.Homology.DerivedCategory.InverseSystem.Rlim
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:109:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:324:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:327:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:566:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:664:10: This simp argument is unused:
+  ConcreteCategory.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at h ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:669:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:670:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:705:88: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:705:88: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1138:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1139:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1435:15: This simp argument is unused:
+  ← Functor.map_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← Functor.map_comp_assoc]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1834:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1861:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1898:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:1932:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:2058:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/DerivedCategory/InverseSystem/Rlim.lean:2100:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9469/9669] Replayed StacksFrontier.CategoryTheory.Sites.Cohomology.InternalHom.HomComplex
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/InternalHom/HomComplex.lean:468:13: This simp argument is unused:
+  Functor.mapHomologicalComplex_obj_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Functor.comp_obj, ObjectProperty.ι_obj, evaluation_obj_obj, CommRingCat.forgetToRingCat_obj,
+    AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe, EquivLike.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/InternalHom/HomComplex.lean:468:68: This simp argument is unused:
+  ObjectProperty.ι_obj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Functor.mapHomologicalComplex_obj_X, Functor.comp_obj, evaluation_obj_obj,
+    CommRingCat.forgetToRingCat_obj, AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe, EquivLike.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/InternalHom/HomComplex.lean:469:4: This simp argument is unused:
+  evaluation_obj_obj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Functor.mapHomologicalComplex_obj_X, Functor.comp_obj, ObjectProperty.ι_obj,
+    CommRingCat.forgetToRingCat_obj, AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe, EquivLike.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9483/9669] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FlatColimits
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/FlatColimits.lean:201:0: automatically included section variable(s) unused in theorem `Stacks.SheafOfModules.FlatColimits.isFlat_colimit`:
+  [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9507/9669] Replayed StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.BifunctorCommShiftTwo
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:220:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:226:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:228:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:242:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:249:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:268:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:322:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:420:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:426:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:428:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:441:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:445:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:460:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedTensor/BifunctorCommShiftTwo.lean:532:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9635/9669] Replayed StacksFrontier.Homology.Perfect.Lifting
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:631:51: This simp argument is unused:
+  ShortComplex.map_X₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', HomologicalComplex.eval_obj, ShortComplex.map_X₁,
+    ShortComplex.map_X₃, Functor.mapHomologicalComplex_obj_X, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom,
+    Iso.symm_hom, ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:632:6: This simp argument is unused:
+  HomologicalComplex.eval_obj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', ShortComplex.map_X₂, ShortComplex.map_X₁, ShortComplex.map_X₃,
+    Functor.mapHomologicalComplex_obj_X, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom, Iso.symm_hom,
+    ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:632:35: This simp argument is unused:
+  ShortComplex.map_X₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', ShortComplex.map_X₂, HomologicalComplex.eval_obj,
+    ShortComplex.map_X₃, Functor.mapHomologicalComplex_obj_X, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom,
+    Iso.symm_hom, ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:632:56: This simp argument is unused:
+  ShortComplex.map_X₃
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', ShortComplex.map_X₂, HomologicalComplex.eval_obj,
+    ShortComplex.map_X₁, Functor.mapHomologicalComplex_obj_X, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom,
+    Iso.symm_hom, ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/Homology/Perfect/Lifting.lean:633:6: This simp argument is unused:
+  Functor.mapHomologicalComplex_obj_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [CochainComplex.shiftFunctor_obj_X', ShortComplex.map_X₂, HomologicalComplex.eval_obj,
+    ShortComplex.map_X₁, ShortComplex.map_X₃, Iso.trans_hom, biprod.mapIso_hom, Iso.refl_hom, Iso.symm_hom,
+    ShortComplex.Splitting.isoBinaryBiproduct_inv, ShortComplex.map_f,
+    CochainComplex.mappingCone.triangleRotateShortComplex_f, Pretriangulated.Triangle.rotate_mor₁,
+    CochainComplex.mappingCone.triangle_mor₂, HomologicalComplex.eval_map,
+    CochainComplex.mappingCone.triangleRotateShortComplexSplitting_s, Int.reduceNeg, HomologicalComplex.Hom.isoApp_inv,
+    biprod.inl_map_assoc, biprod.inl_desc_assoc, HomologicalComplex.comp_f, ei, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9669/9669] Built StacksFrontier.AlgebraicGeometry.BaseChange.TorIndependence.AffineSpecBaseChange (26s)
+Build completed successfully (9669 jobs).
+memguard: lowest available 20552 MB, largest Lean process 4650 MB, 24 s compiling, done
+built  StacksFrontier.AlgebraicGeometry.BaseChange.TorIndependence.AffineSpecBaseChange

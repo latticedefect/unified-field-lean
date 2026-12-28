@@ -181,8 +181,11 @@ private lemma mono_of_mono_restrict
   have hzΓ : IsZero ((moduleSpecΓFunctor (R := .of A)).obj (kernel g)) :=
     ModuleCat.isZero_iff_subsingleton.mpr inferInstance
   have : (tilde.functor (.of A)).IsLeftAdjoint := (tilde.adjunction (R := .of A)).isLeftAdjoint
+  let ε : (tilde.functor (.of A)).obj ((moduleSpecΓFunctor (R := .of A)).obj (kernel g)) ⟶ -- PORT: the counit
+      kernel g := (Scheme.Modules.fromTildeΓNatTrans (R := .of A)).app (kernel g) -- PORT: typed on one side
+  have : IsIso ε := (isQuasicoherent_iff_isIso_fromTildeΓ (kernel g)).mp inferInstance -- PORT: by name
   have hzker : IsZero (kernel g) :=
-    ((tilde.functor (.of A)).map_isZero hzΓ).of_iso (asIso (kernel g).fromTildeΓ).symm
+    ((tilde.functor (.of A)).map_isZero hzΓ).of_iso (asIso ε).symm -- PORT: `ε` is `(kernel g).fromTildeΓ`
   exact Abelian.mono_of_kernel_ι_eq_zero g (hzker.eq_of_src _ _)
 
 /-- The map from a prepared extension to the direct image of a module on the punctured spectrum

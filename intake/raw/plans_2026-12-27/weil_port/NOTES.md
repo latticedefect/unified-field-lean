@@ -115,6 +115,11 @@ Weil.LeanEval.WeilConjectures`), one log per round.
 | 24′ | `front_r24.log` | round 24's repaired files compiled on their own, two per `lake build`: 28 of 28 built |
 | 25a | `build_r25a.log` | the 1,008 modules above them that wait on none of the five files still under repair: 338 built, no failure; stopped by the reboot |
 | 25c | `build_r25c.log` | the same 1,008, bottom-up, at most two compiles at a time (`scripts/weil_port_pairs.py`; Tom: "careful of OOM its 48gb machine") |
+| 25d | `build_r25d.log` | `EtaDerivedAffineComparison`, `LerayEdgeInjective` (agent B) compile; 25c had built 118 and found 2 failures, stopped to release them |
+| 25e | `build_r25e.log` | 149 built, 1 failure (`AffineSpecBaseChange`); stopped to release agent B's next four |
+| 25f | `build_r25f.log` | `InductiveSteps`, `DegreeZero`, `Additivity`, `AffineSpecBaseChange` (agent B) compile |
+| 25g | `build_r25g.log` | two held (`AffinePullbackComparisonCocycle`, `AbelianBaseChangeQuasiIso`): 201 built, 5 failures, all repaired by agent B; the held three repaired by agent A |
+| 25h | `build_r25h.log` | nothing held: 1,232 to build toward `Weil.LeanEval.WeilConjectures`, two at a time |
 
 **State at the wrap-up, 2026-12-28.** 17,781 of the 20,649 port modules compile on our pin; `Weil.LeanEval.WeilConjectures`
 does not yet. The 39 failing files of round 22 and their repair lists are `repair_r19_*`–`repair_r22_*`; the homology agent
@@ -146,6 +151,7 @@ the elaborated types unchanged. New: `WeilPortMathlib/Instances/AlgebraicGeometr
 `WithZero.exp` iff lemmas of `Ports/AlpogeP05/AlpogeP05/Backport/WithZeroExp.lean`), `Subtype.subsingleton_iff` backported.
 
 **What the agents' repairs were** (proofs only, each `-- PORT:`, no statement changed), by kind:
+- (rounds 25) the `tilde.functor`/`fromTildeΓ` spelling clash, solved by typing the counit on one side (`let ε : … := fromTildeΓNatTrans.app _`) or, in `EtaDerivedAffineComparison`, by stating the complex iso over arbitrary functors (`mapComplexIsoOfCounit`); on our pin `reassoc_of%` can leave a lemma unassociated, so its pattern never matches: spell out `Category.assoc` with an explicit first argument; a kernel timeout on the abstract `isIso_Q_map_comp_of_isIso_derivedBaseChange` is avoided by using the étale `Qh` form proved in `AbelianBaseChangeResolution` by name;
 - the `@[simps]` lemmas of the definitions pass 4 makes reducible are skipped by `dsimp` here: `dsimp [ShortComplex.map]`,
   `erw`, `exact Category.comp_id _`, `rfl`;
 - signatures that changed with the name kept: `Functor.homologySequenceδ_naturality` (`T T'` explicit here),

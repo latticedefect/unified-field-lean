@@ -346,6 +346,41 @@ theorem isQuasicoherent_tildeGammaComplex
   inferInstanceAs
     (((AlgebraicGeometry.tilde.functor R).obj ((gammaRestrict R).obj (C.X n))).IsQuasicoherent)
 
+/-- For functors `S : 𝒜 ⥤ ℬ`, `P : ℬ ⥤ ℬ'`, `T : ℬ' ⥤ 𝒜` and `α : (S ⋙ P) ⋙ T ⟶ 𝟭 𝒜` invertible on the terms of
+a complex `G`, the complex `T (P (S G))` is `G`, degreewise by `α`.  Stated in arbitrary categories so that no
+spelling of the sheaves of modules is unfolded. -/ -- PORT: the body of `gammaTildeComplexIso`, over any categories
+def mapComplexIsoOfCounit {𝒜 ℬ ℬ' : Type*} [Category 𝒜] [Category ℬ] [Category ℬ'] -- PORT: (same)
+    [HasZeroMorphisms 𝒜] [HasZeroMorphisms ℬ] {S : 𝒜 ⥤ ℬ} {P : ℬ ⥤ ℬ'} {T : ℬ' ⥤ 𝒜} -- PORT: (same)
+    (hS : S.PreservesZeroMorphisms) (hT : (P ⋙ T).PreservesZeroMorphisms) -- PORT: (same)
+    {ι : Type*} (c : ComplexShape ι) (α : (S ⋙ P) ⋙ T ⟶ 𝟭 𝒜) (G : HomologicalComplex 𝒜 c) -- PORT: (same)
+    (hα : ∀ n, IsIso (α.app (G.X n))) : -- PORT: (same)
+    ((P ⋙ T).mapHomologicalComplex c).obj ((S.mapHomologicalComplex c).obj G) ≅ G := -- PORT: (same)
+  HomologicalComplex.Hom.isoOfComponents (fun n => @asIso _ _ _ _ (α.app (G.X n)) (hα n)) -- PORT: (same)
+    (fun i j _ => (α.naturality (G.d i j)).symm) -- PORT: (same)
+
+/-- The isomorphism `mapComplexIsoOfCounit` is natural in the complex. -/ -- PORT: over any categories
+theorem mapComplexIsoOfCounit_naturality {𝒜 ℬ ℬ' : Type*} [Category 𝒜] [Category ℬ] [Category ℬ'] -- PORT: (same)
+    [HasZeroMorphisms 𝒜] [HasZeroMorphisms ℬ] {S : 𝒜 ⥤ ℬ} {P : ℬ ⥤ ℬ'} {T : ℬ' ⥤ 𝒜} -- PORT: (same)
+    (hS : S.PreservesZeroMorphisms) (hT : (P ⋙ T).PreservesZeroMorphisms) -- PORT: (same)
+    {ι : Type*} (c : ComplexShape ι) (α : (S ⋙ P) ⋙ T ⟶ 𝟭 𝒜) {G G' : HomologicalComplex 𝒜 c} -- PORT: (same)
+    (hα : ∀ n, IsIso (α.app (G.X n))) (hα' : ∀ n, IsIso (α.app (G'.X n))) (x : G ⟶ G') : -- PORT: (same)
+    ((P ⋙ T).mapHomologicalComplex c).map ((S.mapHomologicalComplex c).map x) ≫ -- PORT: (same)
+        (mapComplexIsoOfCounit hS hT c α G' hα').hom = -- PORT: (same)
+      (mapComplexIsoOfCounit hS hT c α G hα).hom ≫ x := -- PORT: (same)
+  HomologicalComplex.hom_ext _ _ fun n => α.naturality (x.f n) -- PORT: (same)
+
+/-- The counit of the `~`–`Γ` adjunction, with global sections read as evaluation at `⊤` followed by restriction
+of scalars (`moduleSpecGammaFunctor_eq`). -/ -- PORT: the one comparison of the two spellings, at the level of functors
+def tildeGammaCounit : -- PORT: (same)
+    (sectionsFunctor (Spec R).toRingedSpace ⊤ ⋙ gammaRestrict R) ⋙ -- PORT: (same)
+      AlgebraicGeometry.tilde.functor R ⟶ 𝟭 (Spec R).Modules := -- PORT: (same)
+  AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans (R := R) -- PORT: (same)
+
+/-- The counit is invertible at a quasi-coherent module. -/ -- PORT: (same)
+theorem isIso_tildeGammaCounit_app (M : (Spec R).Modules) (hM : M.IsQuasicoherent) : -- PORT: (same)
+    IsIso ((tildeGammaCounit R).app M) := -- PORT: (same)
+  (AlgebraicGeometry.isQuasicoherent_iff_isIso_fromTildeΓ M).mp hM -- PORT: (same)
+
 set_option maxHeartbeats 4000000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- **A complex of quasi-coherent `𝒪_{Spec R}`-modules is the complex of sheaves attached to its
 complex of global sections**, with the complex of global sections read as a complex of
@@ -355,7 +390,11 @@ at `⊤` followed by restriction of scalars. -/
 def tildeGammaCounitComplex (G : CochainComplex (Spec R).Modules ℤ)
     (hqc : ∀ n : ℤ, (G.X n).IsQuasicoherent) :
     (tildeComplexFunctor R).obj ((gammaComplexFunctor R).obj G) ≅ G :=
-  gammaTildeComplexIso R G hqc
+  -- PORT: `gammaTildeComplexIso R G hqc` with the counit read by `tildeGammaCounit`: both unfold to
+  -- PORT: `isoOfComponents` of `asIso (fromTildeΓ (G.X n))`
+  mapComplexIsoOfCounit (S := sectionsFunctor (Spec R).toRingedSpace ⊤) (P := gammaRestrict R) -- PORT: (same)
+    (T := AlgebraicGeometry.tilde.functor R) _ _ (ComplexShape.up ℤ) (tildeGammaCounit R) G -- PORT: (same)
+    (fun n => isIso_tildeGammaCounit_app R (G.X n) (hqc n)) -- PORT: (same)
 
 set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- **The counit of the `~`–`Γ` adjunction is natural on complexes.** -/
@@ -366,8 +405,9 @@ theorem tildeGammaCounitComplex_naturality
     (tildeComplexFunctor R).map ((gammaComplexFunctor R).map x) ≫
         (tildeGammaCounitComplex R G' hqc').hom =
       (tildeGammaCounitComplex R G hqc).hom ≫ x := by
-  refine HomologicalComplex.hom_ext _ _ fun n => ?_
-  exact (AlgebraicGeometry.Scheme.Modules.fromTildeΓNatTrans (R := R)).naturality (x.f n)
+  exact mapComplexIsoOfCounit_naturality _ _ (ComplexShape.up ℤ) (tildeGammaCounit R) -- PORT: over any categories
+    (fun n => isIso_tildeGammaCounit_app R (G.X n) (hqc n)) -- PORT: (same)
+    (fun n => isIso_tildeGammaCounit_app R (G'.X n) (hqc' n)) x -- PORT: (same)
 
 /-- **A complex of `Γ(Spec R, ⊤)`-modules is the complex of global sections of its complex of
 sheaves.**  This is the unit of the `~`–`Γ` adjunction over `Γ(Spec R, ⊤)`, read degreewise; the

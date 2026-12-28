@@ -317,7 +317,8 @@ theorem annihilation07Q9_iff_of_distTriang (q : ℕ)
       ((DerivedCategory.Plus.homologyFunctor
         (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) j).mapIso
           (Triangle.π₃.mapIso (isoTriangleOfIso₁₂ (Triangle.mk α v wE) (Triangle.mk α v₀ w₀)
-            hT hT₀ (Iso.refl A) (Iso.refl B) (by simp)))) (h j)⟩
+            hT hT₀ (Iso.refl A) (Iso.refl B) -- PORT: `Triangle.mk`'s projections are not reduced by `simp`
+            ((Category.comp_id _).trans (Category.id_comp _).symm)))) (h j)⟩ -- PORT: (same)
 
 /-- **`Annihilation07Q9` is implied by the existence of one cone with `q`-annihilated cohomology
 sheaves.**  The form in which a proof of [Stacks, Tag 07Q9] would supply it. -/

@@ -114,12 +114,18 @@ theorem preservesColimitsOfShape_discrete_of_distTriang
     have h₁ : TSigma.mor₁ ≫ β = α ≫ T'.mor₁ := by
       refine Sigma.hom_ext _ _ fun i ↦ ?_
       simp [TSigma, T', T, α, β]
+      erw [Sigma.ι_desc, Sigma.ι_desc_assoc] -- PORT: `Triangle.mk`'s projections are not reduced by `simp` on our pin
+      exact (a.naturality _).symm -- PORT: (same)
     have h₂ : TSigma.mor₂ ≫ γ = β ≫ T'.mor₂ := by
       refine Sigma.hom_ext _ _ fun i ↦ ?_
       simp [TSigma, T', T, β, γ]
+      erw [Sigma.ι_desc, Sigma.ι_desc_assoc] -- PORT: `Triangle.mk`'s projections are not reduced by `simp` on our pin
+      exact (b.naturality _).symm -- PORT: (same)
     have h₃ : TSigma.mor₃ ≫ α⟦(1 : ℤ)⟧' = γ ≫ T'.mor₃ := by
       refine Sigma.hom_ext _ _ fun i ↦ ?_
       simp [TSigma, T', T, α, γ, Category.assoc, ← Functor.map_comp]
+      erw [Sigma.ι_desc, Sigma.ι_desc_assoc] -- PORT: `Triangle.mk`'s projections are not reduced by `simp` on our pin
+      exact (c.naturality _).symm -- PORT: (same)
     have hα : IsIso α :=
       isIso₁_of_isIso₂₃ (Triangle.homMk TSigma T' α β γ h₁ h₂ h₃) hTSigma hT' hβ hγ
     have hc : IsColimit (Cofan.mk (A.obj (∐ K)) fun i ↦ A.map (Sigma.ι K i)) := by
