@@ -15286,3 +15286,5 @@ import Vendor.Whole.Dec27.Collatz.CycleCircuit
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleCircuit
 import Vendor.Whole.Dec27.Collatz.CycleLens
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleLens
+import Vendor.Whole.Dec27.Collatz.CycleTwoRuns
+import Vendor.Whole.Dec27.Collatz.Axioms.CycleTwoRuns

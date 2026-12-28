@@ -4861,3 +4861,11 @@ Tom: "prove as much as you can". `CMTorus/{Stabilizers, JInvariant, LocusDense}`
 Turok's universes are the CM curves themselves: the Legendre curve with `x = 3` is the curve of `ℤρ + ℤ`, with `x = 0` the curve of `ℤi + ℤ` (`turok_three_iso`, `turok_zero_iso`, through Mathlib's classification by `j`). And `j` is a complete invariant of lattices up to scaling (`jLattice_eq_iff`). The locus is countable and dense (`hodge_locus_countable`, `hodge_locus_dense`).
 
 **What is not proved.** The surface's cycles themselves, and codimension two or more.
+
+### 10.134 The 27th, LXII: the Collatz loops with two odd runs are finitely many
+
+Tom: "Two runs", "Extend the run identity to cycles with two odd runs; no numerical certificate". `Collatz/CycleTwoRuns.lean` (12 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** A loop that goes up in two separate runs of odd steps has two starting points, one for each run. Each run multiplies its start, plus one, by `3/2` per step, and the halvings that follow bring it down to the other start; written out, that is two equations between the two starts (`tworun_eq₁`, `tworun_eq₂`). Multiplying them gives the loop's heat `K log 2 − m log 3` below three over the smaller start (`tworun_logForm_lt`, `tworun_small_start`). The two-log floor keeps the heat from being tiny, so the smaller start is bounded; a run of `k` odd steps needs its start one below a multiple of `2^k`, so the runs are bounded too; and then the whole loop is at most `1.1·10¹⁴` steps long (`tworun_bound`). No computer check is used.
+
+**What is not proved.** That `1 → 2 → 1` (gone round twice) is the only such loop, and anything about loops with three or more runs.

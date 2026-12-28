@@ -4184,3 +4184,19 @@ Tom: "prove as much as you can", after §100. `Vendor/Whole/Dec27/CMTorus/{Stabi
 **Triviality.** `smul_eq_self_iff` is the Möbius formula cleared of its denominator; the scaling laws are a reindexing of the Eisenstein sums; density uses only the Gaussian rationals. The content is the bijection with the stabilizer, the two curve isomorphisms, and the classification of lattices by `j`.
 
 **Not here.** The Néron–Severi lattice of the algebraic surface `E × E` (cited), codimension `≥ 2`.
+
+## 105. The cycles with two runs of odd steps are finitely many, with no certificate, 2026-12-27
+
+Tom: "Two runs", "Extend the run identity to cycles with two odd runs; no numerical certificate". `Vendor/Whole/Dec27/Collatz/CycleTwoRuns.lean`, 12 theorems with `#print axioms`, standard axioms.
+
+**What was there.** §103: the run identity `2^k (x_k + 1) = 3^k (n + 1)` (`odd_run`), the residue `n ≡ −1 mod 2^k` (`odd_run_dvd`), the even run (`even_run`), the one-run bound `circuit_run_le`, and `RH.TwoLogs.twoLog_lower`.
+
+**The run identity twice.** A two-run cycle (`TwoRun n k₁ l₁ k₂ l₂`: from `n`, `k₁ ≥ 1` odd steps, `l₁` even, `k₂ ≥ 1` odd, `l₂` even, back to `n`) has its two starts `n` and `b` tied by `2^{k₁}(2^{l₁} b + 1) = 3^{k₁}(n + 1)` and `2^{k₂}(2^{l₂} n + 1) = 3^{k₂}(b + 1)` (**`tworun_eq₁`**, **`tworun_eq₂`**). The product of the two is the class of the cycle, **`tworun_class`**: `2^K n b = (3^{k₁}(n + 1) − 2^{k₁})(3^{k₂}(b + 1) − 2^{k₂})`. Each factor lies between `3^k` times its start and `3^k` times its start plus one, so `3^m < 2^K` (`tworun_three_lt`), `2^K n b < 3^m (n + 1)(b + 1)` (`tworun_lt`), `K ≤ 2m + 1` (`tworun_K_le`), and **`tworun_logForm_lt`**: `0 < Λ < (n + b + 1)/(n b)`.
+
+**The smaller start.** Let `s` be the smaller of `n`, `b` (**`tworun_small_start`**). Then `Λ < 3/s`. And `2^m ≤ 2(s + 1)³`: the run from `s` has `2^{k} ≤ s + 1` (the residue), carries `s` to the other start by less than `3^k ≤ (s + 1)²`, and the other run has `2^{k'} ≤` that start `+ 1`.
+
+**The floor.** `exp(−3·10⁶ L⁴) ≤ Λ < 3/s` gives `s < 3 exp(3·10⁶ L⁴)`, then `2^K ≤ 2^{2m+1} ≤ 8(s + 1)⁶ < 32768 exp(18·10⁶ L⁴)`, so `K < 3.6·10⁷ L⁴ + 22` (`tworun_K_lt`), `L = max(41, ⌈log K⌉)`. **`tworun_bound`**: every cycle with two runs of odd steps has `K ≤ 1.1·10¹⁴`. Each `K` has finitely many patterns and each pattern at most one cycle (`pattern_cycle_iff`), so there are finitely many. `tworun_one`: `1 → 2 → 1 → 2 → 1` is one, so the bound is not empty.
+
+**What it teaches.** The run identity turns each run into a factor of the class, and one factor is always tight: the smaller start. The divisibility of §103 enters only as the residue `−1 mod 2^k` of a run's start. That is enough with the clock determinants: the heat is below three over the smaller start, the floor bounds that start, and the start bounds every run. The same chain for `r` runs bounds `K` by a constant that grows with `r`, since each run can carry its start up by a power.
+
+**Triviality.** `tworun_eq₁`, `tworun_eq₂` are §103's run identity; `tworun_class` their product. The content is `tworun_bound`, and no number is checked by a computer. **Not here:** that `1 → 2 → 1` is the only two-run cycle (Simons, 2005, by a computation below a bound); three or more runs.
