@@ -1947,7 +1947,8 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   compiled here (`GlobalTheory.automorphicFormsFiniteGL`). Purity, that correspondence and the functional equation (JPSS,
   Cogdell) stay hypotheses. For `π` from definite unitary groups no correspondence is needed: grh-compact's spherical
   compatibility (the Hecke polynomial kills Frobenius) gives the purity directly (`RH.GLnPolarized.Compact.isPure_of_unitary`),
-  on Ramanujan for the Hecke roots. The tree's Maass waves have no realization and are not reached.
+  on Ramanujan for the Hecke roots, and with it the zeros of their completed functions are on the line given the functional
+  equation (`RH.GLnPolarized.Compact.zeros_on_line_of_unitary`). The tree's Maass waves have no realization and are not reached.
 
 ## The mathematics
 

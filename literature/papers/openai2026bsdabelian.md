@@ -91,7 +91,9 @@ Hecke eigenvalues are not algebraic integers and which have no `λ`-adic realiza
   the trace field. `PropsB` has no purity: his congruence construction
   cannot see `|α|`, so the input left on the Galois side is Ramanujan.
   For `π` from definite unitary groups, grh-compact's `sphericalCompat_std` gives OpenAI's `IsPure` with no local
-  Langlands correspondence (`Vendor/Whole/Dec27/GLnPolarized/CompactRoute.lean`, `isPure_of_unitary`).
+  Langlands correspondence (`Vendor/Whole/Dec27/GLnPolarized/CompactRoute.lean`, `isPure_of_unitary`), and the paper's (2)–(3)
+  and (1) follow for them (`CompactZeros.lean`: `zeros_on_line_of_unitary`, `rankinSelberg_zeros_on_line_of_unitary`,
+  `irred_of_unitary`).
 - **The tree.** `RH.GeneralGLn` (`Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralGLn.lean`) records as open "temperedness and zeros
   on the line for infinite image": the theorem gives the zeros for regular algebraic polarizable `π` (temperedness enters it as
   an input). Its part 1 is the hypothesis `hirr` of `glue_unique` and `euler_factor_determined` (image spanning all matrices,

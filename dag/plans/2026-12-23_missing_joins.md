@@ -4269,3 +4269,25 @@ and uses none.
 `Gal(Ω/K)`; the content is the change of closure and the root containment. The inputs are satisfiable in shape (grh-compact's
 classes hold for CM fields containing its roots of unity, eigenforms exist by its theorem); the Hecke-root purity is Ramanujan,
 assumed.
+
+## 109. The Riemann hypothesis for the Galois representations of definite unitary eigenforms, 2026-12-27
+
+Tom: "Feed it in". `Vendor/Whole/Dec27/GLnPolarized/CompactZeros.lean`, 4 declarations with `#print axioms`, standard axioms.
+
+**The join.** §108's `isPure_of_unitary` (grh-compact's spherical compatibility gives OpenAI's purity) into §66's theorems on
+OpenAI's pole theorem: `zeros_on_line_of_unitary`, `rankinSelberg_zeros_on_line_of_unitary`, `irred_of_unitary`, and
+`nontrivial_unitaryRealization` for the rank-`N ≥ 1` space.
+
+**What it says.** For an eigenform `f` on the definite `U(N)` over a CM field (grh-compact's setting), with Hecke roots pure of
+weight `w`, integral and in one number field: every zero of the completed `L`-function of its Galois representation, given the
+functional equation, lies on `Re s = (w + 1)/2`, and so for the Rankin–Selberg product of two; a simple pole of the completed
+self-product makes the representation absolutely irreducible.
+
+**What it teaches.** The `GL_n` Riemann hypothesis of §66 now has a case with every Galois-side input but one discharged in Lean:
+the representation exists and is compatible at almost every place (grh-compact, proved), its places and Frobenius are OpenAI's
+(the change of closure, proved), and purity follows from the Hecke roots. What remains is analytic and automorphic: Ramanujan for
+`f`, and the functional equation of the completed function.
+
+**Not trivial.** The corollaries compose `isPure_of_unitary` with `Join.lean`; the content is that the purity hypothesis of §66 is
+now supplied from grh-compact's proved theorem. The conclusion `Re s = (w + 1)/2` is about the given `Lf`, under its stated
+Euler product and functional equation.

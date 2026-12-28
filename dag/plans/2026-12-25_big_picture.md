@@ -4908,3 +4908,13 @@ Tom: "Write grh-compact route". `GLnPolarized/CompactRoute` (18 theorems, standa
 - *What it teaches.* Purity reads the set of Frobenius eigenvalues, not their multiplicities, so the local Langlands
   correspondence of §10.123 is not needed for these `π`.
 - *Open:* Ramanujan for the Hecke roots; the trace field.
+
+### 10.138 The 27th, LX: the Riemann hypothesis for definite unitary eigenforms' Galois representations
+
+Tom: "Feed it in". `GLnPolarized/CompactZeros` (4 declarations, standard axioms).
+
+- *What is proved.* For an eigenform on a definite `U(N)` over a CM field with pure, integral Hecke roots in one number field, the
+  completed `L`-function of its Galois representation has its zeros off the pole on the line, given the functional equation;
+  the same for Rankin–Selberg products; and a simple pole of the completed self-product gives absolute irreducibility.
+- *What it teaches.* On this route the Galois side is closed in Lean except for Ramanujan; the open inputs are Ramanujan for the
+  form and the functional equation of the completed function.
