@@ -4918,3 +4918,11 @@ Tom: "Feed it in". `GLnPolarized/CompactZeros` (4 declarations, standard axioms)
   the same for Rankin–Selberg products; and a simple pole of the completed self-product gives absolute irreducibility.
 - *What it teaches.* On this route the Galois side is closed in Lean except for Ramanujan; the open inputs are Ramanujan for the
   form and the functional equation of the completed function.
+
+### 10.139 The 27th, LXI: every Collatz loop is a list of runs, and a loop with `r` runs is bounded
+
+Tom: "Build r runs", "Run decomposition for any cycle and a bound on K for each r; no certificate". `Collatz/CycleRuns.lean` (16 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Start any Collatz loop at its smallest number. That number is odd, and the step before it is a halving, so from there the loop reads as runs: some odd steps in a row, then some halvings, again and again (`cycle_decompose`). Each run obeys the same identity as before: a run of `k` odd steps multiplies its start, plus one, by `(3/2)^k` (`run_step`). Multiplied around the loop, the runs keep the loop's heat `K log 2 − m log 3` below the number of runs over the smallest number (`runs_cycle_heat`). Each run's start sits one below a multiple of `2^k`, so the runs can only grow each start to a power of the one before (`runs_chain`). The two-log floor bounds the smallest number, and then the whole loop: with `r` runs it has fewer than `(8·10¹³ · 3^r (r + 1))²` steps (`cycle_runs`). For each number of runs there are only finitely many loops. No computer check is used.
+
+**What is not proved.** A bound that does not grow with the number of runs, which would leave only finitely many loops in all.

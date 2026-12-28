@@ -4291,3 +4291,21 @@ the representation exists and is compatible at almost every place (grh-compact, 
 **Not trivial.** The corollaries compose `isPure_of_unitary` with `Join.lean`; the content is that the purity hypothesis of §66 is
 now supplied from grh-compact's proved theorem. The conclusion `Re s = (w + 1)/2` is about the given `Lf`, under its stated
 Euler product and functional equation.
+
+## 110. Every Collatz cycle is a list of runs, and a cycle with `r` runs has `K < (8·10¹³ · 3^r (r + 1))²` steps, 2026-12-27
+
+Tom: "Build r runs", "Run decomposition for any cycle and a bound on K for each r; no certificate", and on the way "look you're need to use the marchinery in the prof to figure this out". `Vendor/Whole/Dec27/Collatz/CycleRuns.lean`, 16 theorems with `#print axioms`, standard axioms.
+
+**The machinery used.** §103's run identity `odd_run` (`2^k (x_k + 1) = 3^k (x + 1)`), its residue `odd_run_dvd` (a run of `k` odd steps starts at `−1 mod 2^k`), `even_run`, `orbit_add_steps`; §105's product of run factors (`tworun_class`), here for any number of runs; the clock-determinant floor `RH.TwoLogs.twoLog_lower`. The one new piece is cutting a general cycle into runs.
+
+**The decomposition.** `RunsFrom n u R`: from position `u` of the orbit of `n`, the list `R` of pairs `(k, l)` reads the steps as `k ≥ 1` odd then `l ≥ 1` even, run after run. **`runs_exist`**: a stretch of the orbit that begins with an odd step and ends with an even one is such a list (by the first even step, then the first odd step after it, and induction on the rest). **`cycle_decompose`**: on a cycle the least element `n₀` is odd (an even one halves) and the step before it is even (an odd one raises), so the cycle read from `n₀` is a list of runs of total length `K`.
+
+**One run.** `run_step`: from a start `x` to the next start `x'`, `2^k (2^l x' + 1) = 3^k (x + 1)`, so `3^k x < 2^{k+l} x' < 3^k (x + 1)`, `2^k ≤ x + 1`, `x' + 1 ≤ (x + 1)³` (`run_facts`).
+
+**Over the list.** With `P` the product of the starts and `Q` that of the starts plus one: `3^m x ≤ 2^K y` and `2^K y P ≤ 3^m x Q` (`runs_lower`, `runs_upper`), strict for a non-empty list; `Q n₀^r ≤ (n₀ + 1)^r P` when every element is at least `n₀` (`runs_min`); `Q ≤ 2^r P` (`runs_double`); and the chain from the residues, `2^m ≤ (x + 1)^{(3^r − 1)/2}` (`runs_chain`). On the cycle `x = y = n₀`, so **`runs_cycle_heat`**: `3^m < 2^K`, `0 < Λ < r/n₀`, `K < 2m + r`.
+
+**The bound.** `exp(−3·10⁶ L⁴) ≤ Λ < r/n₀` gives `n₀ < r exp(3·10⁶ L⁴)`; the chain gives `2^K ≤ 2^r (n₀ + 1)^{2·3^r}`; so `K < 2r + 4·3^r r + 1.2·10⁷ · 3^r L⁴`, and with `L ≤ 50 K^{1/8}` (`Real.log_le_rpow_div`), **`runs_cycle_bound`**: `K < (8·10¹³ · 3^r (r + 1))²`. **`cycle_runs`**: every Collatz cycle is a list of `r ≥ 1` runs read from its least element, with that bound on `K`. For each `r` there are finitely many cycles with `r` runs.
+
+**What it teaches.** The product of the run factors makes the heat at most the number of runs over the least element, and the residues make each start at most a power of the one before. Both are the run identity. With the clock determinants they bound a cycle by its number of runs. The bound grows like `9^r` because a run can lift the next start to a power of its own, and that growth is the whole remaining question: a bound on `K` that does not grow with `r` would leave finitely many cycles in all.
+
+**Triviality.** The list lemmas are products of `run_step`; `runs_exist` is bookkeeping. The content is `cycle_runs`. **Not here:** a bound independent of `r`; that `1 → 2 → 1` is the only cycle with `r` runs for any `r`.
