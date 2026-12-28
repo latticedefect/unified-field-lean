@@ -3573,7 +3573,7 @@ four links always leave an end (`exists_leaf`).
 - **`kinetic_eq`**: this is the kernel of the time plaquettes in the tree's own transfer operator, on gauge invariant functions, up to the factor `Λ = (e^{−β} Z_β)^{3L³}`.
 
 **Where it stops.** The full step is `T = D K D`, `D` the weight of the spatial plaquettes. Every state above the vacuum still has `λ₁ ≤ Λ e^{−4E₂}` (`excited_le`). So (`mass_ge`)
-`log(λ₀/λ₁) ≥ 4E₂ − log(Λ/λ₀)`, and `log(Λ/λ₀) ≥ 0` (`vacuum_le`) is what the spatial plaquettes take from the vacuum itself. To first order in `β` it is `3βL³`: one unit for each plaquette of the slice. The orbits are right one at a time; the vacuum is full of them, and its share grows with the volume.
+`log(λ₀/λ₁) ≥ 4E₂ − log(Λ/λ₀)`, and `log(Λ/λ₀) ≥ 0` (`vacuum_le`) is what the spatial plaquettes take from the vacuum itself. To first order in `β` it is `3βL³`: one unit for each plaquette of the slice. The orbits are right one at a time; the vacuum is full of them, and its share grows with the volume. (At strong coupling §99 gets past this: the share has to be paid on one box only.)
 
 **The primes.** An orbit that turns straight back cancels, so from each link there are `2·3 − 1 = 5` ways on, a prime. Prime orbits are the primitive closed ones, and their product `∏ (1 − z^ℓ)^{−1}` piles up at `z = 1/5`. Read with `z = u(β)^t` for `t` time steps, against the measured deconfinement couplings of `SU(2)` (literature values):
 
@@ -4020,7 +4020,7 @@ Tom: "what if glueballs is overspeeding of the extrmeal". `Vendor/Whole/Dec27/Cl
 
 **What it teaches.** The vacuum is the only state with a horizon. The gap between it and the glue is the extremal state, and it is empty because a line of flux cannot end. The tree already had that a hole with a horizon holds no electron (`RH.DiracTwistor.hole_holds_none`).
 
-**Triviality.** That one link is extremal is the definition of the bridge coupling. `over_iff`, `overspin`, `gap_iff_over` change the variable. The content is `glue_overspins`, and that is `first_orbit`. **Not here:** the plaquettes of space.
+**Triviality.** That one link is extremal is the definition of the bridge coupling. `over_iff`, `overspin`, `gap_iff_over` change the variable. The content is `glue_overspins`, and that is `first_orbit`. **Not here:** the plaquettes of space; with them, §99.
 
 ## 96. A Collatz cycle moves round the Ramanujan circle; its staircase is the walk at imaginary angle, 2026-12-27
 
@@ -4065,3 +4065,29 @@ Tom: "Prove it for every n", "Find the dual triangulation in closed form and pro
 **Triviality.** `bcfw_eq` is an identity between two different sums (simplices of the BCFW triangulation, facets of the boundary); its hypotheses are nonvanishing of denominators, which `stokesGood_bcfw` derives at positive points from the nonvanishing of the BCFW face brackets. `facetSum_pos` has no hypothesis beyond increasing nodes, positive weights and `N ≥ 4`. The bracket hypothesis of `canonical4_pos` excludes finitely many hyperplanes in the weights (each bracket is a nonzero linear form in them), and is exactly where `canonical4`'s terms are defined. At `N = 4` the BCFW sum is one simplex and `canonical4_five` gives its value.
 
 **Where the choice sits.** `cfN` picks, by `Classical.choose`, a facet completion of each triangle: the sign theorem `B4_sign` holds for every reference that is one-sided at the nodes, so the closed form is one formula for each such choice and all of them are positive.
+
+## 99. The spatial plaquettes in: the vacuum's share is paid on one box, and the glueball weighs four links, 2026-12-27
+
+Tom: "now put the spatial plaquettes in and go". `Vendor/Whole/Dec27/ClosedLine/FullStep.lean`, `RH.ClosedLine.FullStep`, 19 theorems with `#print axioms`, standard axioms. `T` is the tree's transfer operator of the 4D Wilson lattice, every plaquette in it.
+
+**What was there.** §82 stopped at `mass_ge`: every state above the vacuum has `λ ≤ Λ ĉ₁⁴` in every volume (`excited_le`), but the vacuum itself is pushed down from `Λ` by an amount that grows with the volume. Three theorems of the tree get past that and had not been put next to it. `RH.OneBox.transfer_hasRatio_of_box` (Dec23, after Seth Schultz's statement): the defect of one box gives the ratio at every larger side, with its rate. `RH.TransferOperator.hasSum_eigenvalues`: the box's partition function is the sum of powers of the eigenvalues. `RH.FixedBox.wilson_ratio_ge` (Dec25): no ratio is below `c⁹⁶ min(cf₀⁴, cf₁⁴)`, at any side.
+
+**The join.** The vacuum's share has to be compared with the orbits on one box only.
+- **`boxDefect_le`**, at every coupling: the defect of the box `L₀` is at most `2 (Λ ĉ₁⁴)^(L₀−2) Z(2)/Z(L₀)`, all on the slice of side `2L₀`. One eigenvalue at most is above `Λ ĉ₁⁴` (`eigen_low`); the rest are counted by `Σ λ²`.
+- **`ratio_of_one_box`**, `ratio_of_orbits`: if that is small enough on one box, the ratio holds at every side from `2L₀` on.
+- **`four_links`**: for every `ε > 0`, at small enough `β`, in every large volume, the mass is at least `(1 − ε)·4E₂`. As `L₀` grows the exponent goes to four links.
+- `ratio_floor`: at every coupling and side it is at most `4E₂ + 200β`.
+- **`mass_four_links`**: so with every plaquette in, the lightest glueball weighs four links, to leading order at strong coupling, in every large volume at once.
+
+**In holes** (§95). `PastBy q k T`: every state of `T` above its vacuum is past extremal at `q`, `|M| ≤ k a`.
+- **`glue_past`**: for `0 < β ≤ 1/2500` and every side `L ≥ 6`, at the coupling's own `q`, with `k = 4/5`.
+- **`glue_past_four`** and `past_no_further`: at small `β` it is past by `e^{(3/4) orbitMass}` up to `ε`, what the orbits alone have.
+- **`uniformGap_iff_past`**, every SU(N) and `β ≥ 0`: a gap that does not depend on the volume is one `q > 1` at which every large volume is past extremal. `past_two_fifths`: so it is for SU(2) up to `β = 2/5`.
+
+**Where the coupling's own hole stops serving (numbers, not Lean).** Past extremal at the coupling's own `q` is heavier than one link. ym_gap measured the two at `β = 2.5`: the glueball `a·m = 0.707`, one link `0.679`; and at `β = 2.74` the glueball is 1.8 times lighter than the link (`PLAN.md`, 2026-11-23). So the glueball crosses the extremal line of the bare coupling's hole just above `β = 2.5`. From there on the `q` has to run (§92), and `uniformGap_iff_past` with a running `q` is the gap.
+
+**What it teaches.** The spatial plaquettes push down the vacuum and the glueball together. At strong coupling what they leave between the two is small against four links, and this can be read off one box because a box that is nearly in its vacuum stays so when it is doubled.
+
+**Triviality.** `uniformGap_iff_past` is a change of words, `past_two_fifths` the known gap in them, `ratio_floor` the tree's `wilson_ratio_ge` with its constants worked out. What is new is `boxDefect_le` and the rate from it. That the strong-coupling mass is `4 log(1/β)` to leading order is Kogut, Sinclair and Susskind's expansion; the tree had no proof of it uniform in the volume: its unconditional ratios at small `β` were `40(1 − e^{−4β})`, `(2 − 14τ)⁻¹ ≥ 1/2` and `√(576/576.001)`, none below one link.
+
+**Not here.** Weak coupling. There `ĉ₁⁴ → 1` and no box is known on which the orbits pay for the vacuum; a box of fixed side fails (`RH.YmChainJoins.fixed_box_fails`). The rate for SU(N), `N ≥ 3`: `excited_le` is for SU(2).

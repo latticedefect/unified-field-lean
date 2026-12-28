@@ -4799,3 +4799,15 @@ Tom: "Prove it for every n", "Find the dual triangulation in closed form and pro
 **How.** Lagrange interpolation at a simplex's nodes writes its form as a signed sum over its faces (`stokes4`); the BCFW sum loses its interior faces by cancellation (`bcfw_eq`); and each flag's sign is Gale's evenness on a triangle of the boundary, carried up four levels of interpolation into the facet's Vandermonde (`B4_sign`).
 
 **On the blocks.** For every number of zeros of a block of OpenAI's Artin operator and every window with `ĝ > 0` at them, the `m = 4` canonical form at the window's moment point is positive (`block_canonical4_pos`). The positivity uses only that the zeros are real and the weights positive: the critical line, on the moment curve.
+
+### 10.128 The 27th, LVI: the spatial plaquettes in, and the glueball weighs four links
+
+Tom: "now put the spatial plaquettes in and go". `ClosedLine/FullStep.lean` (19 theorems with `#print axioms`, standard axioms, built under memguard). This is the full step of the 4D lattice theory, SU(2), every plaquette in it.
+
+**Where it had stopped.** Counted by orbits, every excited state pays for four links, in any volume. The vacuum also pays, and its share grows with the volume, so the difference could not be read (`mass_ge`).
+
+**The way past.** The tree already had that one box decides for all larger ones (`RH.OneBox.transfer_hasRatio_of_box`). So the vacuum's share has to be paid once, on that box (`boxDefect_le`, `ratio_of_one_box`).
+
+**What follows.** At strong coupling, with every plaquette in and in every large volume at once, the lightest glueball weighs four links, from below (`four_links`) and from above (`ratio_floor`): **`mass_four_links`**. It is past extremal at its own coupling (`glue_past`), by as much as the orbits alone say (`glue_past_four`, `past_no_further`). And for every SU(N) at every coupling the lattice's mass gap is one `q > 1` at which every large volume is past extremal (`uniformGap_iff_past`).
+
+**Where it stops now.** At weak coupling. By ym_gap's measured numbers the glueball becomes lighter than one link of the bare coupling just above `β = 2.5`; there the hole of the bare coupling has to be replaced by one that runs. No box is known there on which the orbits outweigh the vacuum's share, and that is the open gap.

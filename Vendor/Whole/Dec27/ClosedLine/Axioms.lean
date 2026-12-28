@@ -4,6 +4,7 @@ import Vendor.Whole.Dec27.ClosedLine.Running
 import Vendor.Whole.Dec27.ClosedLine.Surgery
 import Vendor.Whole.Dec27.ClosedLine.SpinPrimes
 import Vendor.Whole.Dec27.ClosedLine.Overspin
+import Vendor.Whole.Dec27.ClosedLine.FullStep
 
 /-! Axioms of every theorem of `ClosedLine`. -/
 
@@ -98,3 +99,22 @@ import Vendor.Whole.Dec27.ClosedLine.Overspin
 #print axioms RH.ClosedLine.Overspin.orbit_horizon
 #print axioms RH.ClosedLine.Overspin.gap_iff_over
 #print axioms RH.ClosedLine.Overspin.mass_is_overspeed
+#print axioms RH.ClosedLine.FullStep.cHat_le
+#print axioms RH.ClosedLine.FullStep.top_le_one
+#print axioms RH.ClosedLine.FullStep.low_pos
+#print axioms RH.ClosedLine.FullStep.low_le
+#print axioms RH.ClosedLine.FullStep.eigen_low
+#print axioms RH.ClosedLine.FullStep.boxDefect_le
+#print axioms RH.ClosedLine.FullStep.ratio_of_one_box
+#print axioms RH.ClosedLine.FullStep.ratio_of_orbits
+#print axioms RH.ClosedLine.FullStep.four_links
+#print axioms RH.ClosedLine.FullStep.ratio_below_link
+#print axioms RH.ClosedLine.FullStep.ratio_floor
+#print axioms RH.ClosedLine.FullStep.mass_four_links
+#print axioms RH.ClosedLine.FullStep.pastBy_of_ratio
+#print axioms RH.ClosedLine.FullStep.glue_past
+#print axioms RH.ClosedLine.FullStep.glue_past_four
+#print axioms RH.ClosedLine.FullStep.ratio_of_past
+#print axioms RH.ClosedLine.FullStep.past_no_further
+#print axioms RH.ClosedLine.FullStep.uniformGap_iff_past
+#print axioms RH.ClosedLine.FullStep.past_two_fifths

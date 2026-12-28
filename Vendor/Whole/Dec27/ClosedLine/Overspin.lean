@@ -23,7 +23,7 @@ The tree had the hole of a Hecke eigenvalue `λ` at `q`, `M = λ/4`, `a = √q/2
 
 **How it gets there.** Not by spinning up a hole. `RH.GravityLaw.Greybody.extremal_step_nonneg` and `RH.ColeyProblems.no_overspin`: a wave thrown at an extremal hole never takes it past. The orbit has no horizon from the start.
 
-**What is not here.** The spatial plaquettes. For the whole step the statement is `gap_iff_over` with one `q` for all volumes, and that is the mass gap.
+**What is not here.** The spatial plaquettes: they are in `FullStep.lean`. For the whole step the statement is `gap_iff_over` with one `q` for all volumes, and that is the mass gap (`uniformGap_iff_past` there).
 -/
 
 set_option autoImplicit false
