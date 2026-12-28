@@ -6430,3 +6430,35 @@ long-distance half is all of what is open.
 **Not written.** That their `cubeZ` at `SU(N)` is our `boxZ` (the measure identification, as `RH.OpenaiLawBridge` did for OpenAI's
 law), and so `PassageCubeBound` from their theorem; their proof of `CubeBound` and its hypotheses (`HasExpansion`,
 `MirrorComparison`); the chessboard `RatioBound` that `pressure_at_mirrors` also returns.
+
+## 184. Their `cubeZ` at `SU(N)` is our `boxZ`: the cube bound needs no translation, 2026-12-28
+
+From §183's "Not written" (Tom: "Identify cubeZ with boxZ", "Write the measure identification on our side first; leave their proofs
+unported"). `Vendor/Whole/Dec28/BoundedExcess/TheirLattice.lean`, `RH.CubeExcess.Theirs`, 9 theorems with `#print axioms`, standard,
+built under memguard.
+
+**Restated, not ported.** From `github.com/ethanwsussman/QFT` at `d4fb857`, `YM4_general_v1`: `Wilson.GaugeModel`, its Borel
+σ-algebra, `Site`, `Field`, `Face`, `energy` and `law` from `Challenge.lean`, and `specialGroup` from
+`Solution/GaugeGroups/SkewHermitianExponential.lean`, word for word (a diff of the normalised text against their files, this pass);
+`haar`, `action`, `haarField`, `bare`, `cubeZ` as their `Solution` files define them, read on the model (`S.model`, which their
+`traceModel_eq_model` makes `S.traceModel`). `suModel N d c` is `traceModel` for their `specialUnitaryDatum N`: carrier
+`specialGroup N`, trace `Re tr U / N`; the two numbers `lieDim` and `adjointCasimir` enter neither `law` nor `cubeZ`. The cone of
+their `CubeBound` (measured the same day: 794 of their 822 modules, behind `continuum_and_mirrors`; Lean v4.37.0 against our
+v4.33.1, Mathlib 3,323 commits apart) is not ported.
+
+**The identification.** Our `SUN N` and their `specialGroup N` are the same matrices (`toSpecial`), and the two Haar probability
+measures are the one Haar probability measure of the group (`map_sunHaar`); on links `latticeHaar` goes to `haarField`
+(`measurePreserving_fieldEquiv`); their plaquette is `plaquetteHolonomy` and their face sum is our double sum (`sum_face`,
+`bare_fieldEquiv`). So `cubeZ (suModel N d c) β L = wilsonPartitionFunction N L β = boxZ N β L L L L`
+(`cubeZ_eq_wilsonPartitionFunction`, `cubeZ_su_eq_boxZ`, with `RH.OneBox.boxZ_wilson`). Their `CubeBound` at one coupling and block
+scale is then `CubeBoundAt` (`cubeBoundAt_iff_theirs`, for a positive floor and scale, which theirs are), and their bound at the
+passage gives `BoundedExcess` (`boundedExcess_of_theirs`).
+
+**What it teaches.** The two constructions are one lattice: the same sites, the same plaquette orientation, the same action
+`1 − Re tr/N` with no factor of `N`, the same Haar measure. Everything their renormalisation group proves about `cubeZ` at `SU(N)` is a
+statement about `boxZ`. Between their `CubeBound` and our bounded finite-size correction there is now only their proof of it and the
+reading of their passage scale.
+
+**Triviality.** Not definitional: the two integrals are over different types with different Haar measures, summed in different orders,
+and they meet through the uniqueness of Haar measure on a compact group. `law_eq` is definitional and only records that `cubeZ`
+normalises `law`.

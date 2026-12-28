@@ -2657,7 +2657,8 @@ large `η`.
   (`RH.OneBox.SmallBox`; the side is at least `(β/(80(2 log β + 58)))^{1/4}`), one doubling of scale along the block
   flow (`OneStepAbove`), or the finite-size correction to the free energy on a torus of side at most `exp(cβ)`
   (`SmallExcess`). That correction is bounded by a constant, uniformly in `β`, on such a torus, from Alpöge and
-  Sussman's cube bound carried to this lattice as a named hypothesis (`RH.CubeExcess.boundedExcess_of_passage`); what is
+  Sussman's cube bound on their partition function, which is ours at `SU(N)` (`RH.CubeExcess.Theirs.cubeZ_su_eq_boxZ`),
+  taken as a named hypothesis (`boundedExcess_of_theirs`); what is
   open is the constant below `1/1280` (`window_of_passage`). After it, the transport of the gap along the family of OpenAI's construction. Of the target's fields
   the gap asks for one, the decay of the semigroup: the Hamiltonian's gap and the positivity of the mass follow from it
   (`hamiltonian_mass_gap_of`, `Δ_pos_of`), and the lattice fields hold for the action density

@@ -15437,6 +15437,7 @@ import Vendor.Whole.Dec27.Collatz.Axioms.OneRunPrime
 import Vendor.Whole.Dec27.Collatz.OneRunSteiner
 import Vendor.Whole.Dec27.Collatz.Axioms.OneRunSteiner
 import Vendor.Whole.Dec28.BoundedExcess.BoundedExcess
+import Vendor.Whole.Dec28.BoundedExcess.TheirLattice
 import Vendor.Whole.Dec28.CellDefect.Axioms
 import Vendor.Whole.Dec28.CellDefect.Cell
 import Vendor.Whole.Dec28.CellDefect.Glue

@@ -5840,3 +5840,19 @@ tori of the right size, uniform in `β`. Their renormalisation group controls th
 reaches a fixed level, and there the correction is a bounded number of blocks' worth. Making it smaller than `1/1280` asks for tori
 many correlation lengths across, past the scale where their flow stops. That is the confinement scale, and it is all of what is open
 on the Yang–Mills side.
+
+### 10.211 The 28th: their lattice is our lattice
+
+Tom: "Identify cubeZ with boxZ". `BoundedExcess/TheirLattice.lean` (9 theorems with `#print axioms`, standard axioms, built under
+memguard).
+
+**What is proved.** Alpöge and Sussman's Wilson partition function at `SU(N)`, restated from their files word for word, is ours on
+every torus and at every coupling (`RH.CubeExcess.Theirs.cubeZ_su_eq_boxZ`). Their `SU(N)` and ours are the same matrices with the
+same Haar measure, their plaquette is ours, and their sum over faces is our sum over planes. So their cube bound at `SU(N)` is exactly
+our `CubeBoundAt` (`cubeBoundAt_iff_theirs`), and at the passage scale it bounds our finite-size correction uniformly in `β`
+(`boundedExcess_of_theirs`).
+
+**What it says.** The bridge from their construction to our gap criterion has no translation step left: their lattice is ours, as
+OpenAI's is (`RH.OpenaiLawBridge`). Three Yang–Mills constructions now sit on one lattice: ours, with the gap at strong coupling;
+OpenAI's, with existence; Alpöge and Sussman's, with the continuum limit, the coupling running at one loop, and the finite-size bound.
+What separates their theorem from our bounded correction is their proof of `CubeBound`, 794 modules on a newer Lean.
