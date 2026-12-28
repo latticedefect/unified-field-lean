@@ -5430,3 +5430,19 @@ Tom: "Prove #Fix(π) = d(1 − π) so t = a_p holds with no hypothesis", "fixed 
 **Banach.**
 - At an ordinary prime the unit root of Frobenius is the Banach fixed point of `x ↦ a − p/x` on the unit sphere of `ℚ_p` (`unit_root`). Newton slopes `0, 1`, the Hodge numbers, exactly at the ordinary curves (`ordinary_iff_unit_root`); slope `1/2` at `a = 0` (`supersingular_slope`).
 - At a prime of `ABC` the Frey curve has `|j|_p > 1`, so its Tate parameter is the Banach fixed point of FLT's `jInversionStep` (`frey_tateParameter`).
+
+### 10.182 The 28th: the defect of the gluons on the amplituhedron's cell, glued, and the defect of the box
+
+Tom: "I don't think you're going to figure this our until you start mapping defects in the amplitudhedron grassmanian"; "strong coupling should happened when two maases are close to tetoher and are exncahnge colour charge"; "you can glue it in 4d and also defects as well maybe you are lost here buddy". `Dec28/CellDefect/{Cell, Running, Glue, Shared}.lean` (68 theorems, standard axioms, built under memguard). The mass gap at weak coupling is not proved.
+
+**The result.** Put two charges and the pair they exchange on the four columns of `Gr(2, 4)`. The Plücker relation says that the two ways to exchange add to a whole, `x + (1 − x) = 1`, and positivity keeps `x` between 0 and 1. In the amplituhedron's theory the sum over what goes round is the fourth power of that, exactly 1 at every place. Gluons alone give `x⁴ + (1 − x)⁴`, and fall short by `4 − 2x(1 − x)` against the cell's own form (`density_glue`).
+
+**Defect and screening.** The `4` is the defect and the rest is the screening. At every place the first is at least eight times the second (`defect_wins`). Over the cell they are `4` and `1/3`, which make the `11/3` of the running (`glue_parts`), and OpenAI's slope on the lattice is that integral times `C/8π²` (`slope_from_cell`).
+
+**Where there is none.** On the boundary of the cell (`defect_zero_iff`), for light, and for the amplituhedron's own theory, which is the only one flat at every point (`flat_iff`).
+
+**Glued.** The amplituhedron's theory is four independent copies of the exchange, and the gluons are the part where the four agree (`four_words`). So the defect is the chance that four copies do not agree. Gluing cells whose ways are free of each other multiplies the chance to agree, and the defects add in the exponent, in four dimensions as in any other (`cells_lose`, `in_four_dims`). On the lattice the cells share what they exchange, which has to close up at every link. The defects add there too, one for each cube that can be turned over by itself (`shared_in_four_dims`).
+
+**The box.** The number the gap criterion is about, `boxDefect`, is the same thing for the states of a box of the lattice: the chance that two copies do not agree (`box_copies`). If four copies of one box fail to agree with a chance below `159/6400`, there is a gap, the same for every volume (`uniformGap_of_four`).
+
+**What it says about the gap.** The two ends are one function. On a small cell the gluons' copies disagree and the coupling grows; on a large enough box they agree and there is a gap. What is missing is the way between: that the weights of the box at weak coupling come to agree as it grows.

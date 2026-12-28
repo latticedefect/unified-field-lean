@@ -696,6 +696,14 @@ same object:
   Wilson's own action along the wall loses at least `5` for each block there (`wall_fourth`), but light shares that. The
   range is about `½ log₂ β` doublings, from a mean plaquette of at least `1 − (12 + log β)/β` (`mean_sharp`); a gap at
   weak coupling asks for of the size `β` of them, and that is open.
+- **The gluons' defect has a place on the amplituhedron's cell.** Two charges and the pair they exchange are a point of
+  `Gr(2, 4)`, at `x` between 0 and 1. In the amplituhedron's theory the sum over what goes round is `(x + (1 − x))⁴ = 1`;
+  gluons alone fall short by `4 − 2x(1 − x)`, the defect less the screening, at least eight to one at every point
+  (`defect_wins`) and zero on the boundary (`defect_zero_iff`). Its integral is `11/3`, and the lattice's slope is that
+  times `C/8π²` (`slope_from_cell`). That this sum is the one-loop running is physics, not Lean. The defect is
+  the chance that four copies of the exchange do not agree, glued cells add theirs in the exponent, also when
+  the lattice's rule binds them at every link (`shared_in_four_dims`), and
+  the defect in the gap criterion is the same chance for two copies of a box (`box_copies`).
 - **The curvature of SU(2) takes a fixed bite out of the coupling each time the lattice is unfolded, and light has
   none.** Under Migdal and Kadanoff's step the coupling `K` goes to at most `K − K/(4(K + 2))`, a quarter of a unit at
   weak coupling (`peak_step_sharp`), so from `β ≥ 1` at most `4β + 8 log β + 36` steps reach the region where the gap is

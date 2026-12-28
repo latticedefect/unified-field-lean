@@ -5373,3 +5373,33 @@ Searched: Banach in the tree (`ContractingWith` in FLT's Tate parameter and grh-
 - A Newton polygon, crystalline cohomology or Mazur's theorem in Lean. The identification of slopes with Hodge numbers is the reading.
 - AxiomMath's de Rham Hodge filtration (`Ports/AxiomWeil`) joined to the model's `Hpq`.
 - Which complex root `π` the unit root corresponds to: that needs an embedding of `ℚ(π)` in `ℚ̄_p`.
+
+## 153. The gluons' defect on the cell of `Gr(2, 4)`, glued, and the box's defect: copies that do not agree, 2026-12-28
+
+Tom: "I don't think you're going to figure this our until you start mapping defects in the amplitudhedron grassmanian"; "strong coupling should happened when two maases are close to tetoher and are exncahnge colour charge"; "you can glue it in 4d and also defects as well maybe you are lost here buddy". `Vendor/Whole/Dec28/CellDefect/{Cell, Running, Glue, Shared}.lean`, `RH.CellDefect`, 68 theorems with `#print axioms`, standard axioms. **The mass gap at weak coupling is not proved.**
+
+**What was there.** The Plücker relation for maximal minors (`plucker_three_term`) and the positive part (`PositiveGeometry.TNN`); OpenAI's running with the slope `11C/(24π²)`; the gap from one box with `boxDefect < 1/80`; ym_gap's `OneLoopShells`, which names the `4 − 1/3` of `11/3` as physics and does not compute it. No file joined them.
+
+**The statements.** Two charges and the pair they exchange are the four columns of a point of `Gr(2, 4)`.
+- **`all_eq`**, `place_mem`, `place_onto`: `Δ₀₂Δ₁₃ = Δ₀₁Δ₂₃ + Δ₀₃Δ₁₂`, so on the positive part `x = Δ₀₁Δ₂₃/Δ₀₂Δ₁₃` runs over all of `(0, 1)`.
+- `content_full`: with four fermions and six scalars beside the two gluons the sum over the states going round is `(x + (1 − x))⁴ = 1`, the fourth power of that relation. This is the amplituhedron's theory.
+- **`defect_on_cell`**, **`defect_pos`**, **`defect_zero_iff`**: the gluons alone fall short by a polynomial in the minors that is positive on the positive part and zero exactly on its boundary.
+- **`density_glue`**, **`defect_wins`**: against `dx/(x(1 − x))` it is `4 − 2x(1 − x)`. The `4` is the defect, `2x(1 − x)` the screening; at every point the first is at least eight times the second.
+- **`cell_running`**: the integral is `11/3 − 2f/3 − s/6` for `f` fermions and `s` scalars in the adjoint. `glue_parts`: `4` and `1/3`.
+- **`flat_iff`**: zero at every point only for four and six. `balanced_not_flat`: five and two have the integral zero and not the density. **`susy_flat`**: with 1, 2, 4 supersymmetries it is `3`, `2`, `0`, constant.
+- `spin_rule`: spin `(N − 1)/2` gives `±((N − 1)² − 1/3)`.
+- **`slope_from_cell`**: `11C/(24π²) = (C/8π²)` times the integral. **`bite_between`**: the unfolding's bite `1/4` lies below one doubling of SU(2)'s running and above ten times the screening's part.
+
+**Glued.** `a i` is the weight of a way of exchanging, on one cell or on any number of them.
+- **`four_words`**: `(∑ a)⁴ − ∑ a⁴` is the sum over the words of four letters that are not one letter four times. The amplituhedron's theory is four independent copies, the gluons are the copies that agree, and the defect is the rest. `fourteen`: eight fermions and six scalars on one cell. `disagree_pos`: positive as soon as two ways are open, for any gluing.
+- **`agree_glue`**, **`cells_agree`**, **`cells_lose`**: cells whose ways are free of each other multiply, `∏ (x⁴ + (1 − x)⁴) ≤ exp(−(7/2) ∑ x(1 − x))`. `in_four_dims`: on the `6L⁴` faces of the lattice in four dimensions, `exp(−21 m(1 − m) L⁴)`.
+- **`code_lose`**, **`shared_in_four_dims`**: cells that share what they exchange. On the faces of the 4D lattice it has to close up at every link, which is the tree's code `faceCode`. Four copies still agree with a chance of at most `exp(−(7/4)(m(1 − m))⁶ L⁴)`: one defect for each cube that can be turned over by itself, and `L⁴/2` of them have no face in common (`even_apart`, `card_even`).
+- **`box_copies`**: `boxDefect`, the number the tree's gap criterion is about, is the chance that two copies of the box do not agree, and `boxFour` that four do not. **`box_two_four`**: `d(2 − d) ≤ boxFour ≤ 2d − d²/2`. **`uniformGap_of_four`**: `boxFour < 159/6400` at one box gives the gap.
+
+**What it teaches.** The gluons' defect on the amplituhedron's cell and the defect of the box in the gap criterion are one function of the weights, the chance that copies do not agree. The amplituhedron is the theory where the copies are independent, so nothing is lost. On the cell the gluons' copies disagree at every place, at least eight to one over the screening, and gluing adds the defects up. The gap is the other end: a box so large that the copies agree. Positivity of the Grassmannian is what gives the defect one sign.
+
+**Physics, not Lean.** That the sum over the states going round a cut is `(∑ a)⁴` for the amplituhedron's theory and `∑ a⁴` for gluons (Bern, Carrasco, Ita, Johansson, Roiban, 2009, from memory, not reread), and that the integral over the cell is the coefficient of the running.
+
+**What is still open.** The weights of the cell and of the box are not derived from each other: that is the way from one end to the other, `SmallBox` at weak coupling. The weights on the faces are free numbers here, one for each face, and the signs are `±1`; SU(2)'s are not of that form.
+
+**Triviality.** The identities are the binomial theorem. `screening_share` is a change of variable. `slope_from_cell` is an equality of numbers: the slope in OpenAI's files is a definition, and its derivation there does not go through this cell. `box_two_four` is the tree's `hasSum_sq_le` and `hasSum_four_le` read for the ratio.

@@ -15417,6 +15417,11 @@ import Vendor.Whole.Dec27.Collatz.KneserLoop
 import Vendor.Whole.Dec27.Collatz.Axioms.KneserLoop
 import Vendor.Whole.Dec27.Collatz.FiveLevels
 import Vendor.Whole.Dec27.Collatz.Axioms.FiveLevels
+import Vendor.Whole.Dec28.CellDefect.Axioms
+import Vendor.Whole.Dec28.CellDefect.Cell
+import Vendor.Whole.Dec28.CellDefect.Glue
+import Vendor.Whole.Dec28.CellDefect.Running
+import Vendor.Whole.Dec28.CellDefect.Shared
 import Vendor.Whole.Dec28.CellGap.CellGap
 import Vendor.Whole.Dec28.CurvatureBite.Arc
 import Vendor.Whole.Dec28.CurvatureBite.Axioms
