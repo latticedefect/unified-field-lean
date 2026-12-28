@@ -5383,3 +5383,16 @@ Tom: "how many inflation unfolds its done"; "opens up the curvature gap"; "prove
 **Why.** The turns of SU(2) make a sphere. A move to the side costs less there than on a plane, by the curvature (`four_point`, `sideways`). The link between two glued plaquettes always wanders to the side a little, by the size `1/K` (`spread`). It saves `K` times that. The coupling cancels, and a number is left.
 
 **Where it stops.** The rule moves plaquettes together before it glues them, and the true lattice does not. There every step has the same bite and also a cost, because a turn carried round a plaquette does not close. The defect against the screening, as two numbers at one step: that is what is left to compare, and the bite proved here, `1/160` against a true `1/4`, is not yet large enough to do it.
+
+### 10.178 The 28th: a Kneser step balances by changing the lattice, a loop only by leaving it alone
+
+Tom: "Put it in Lean. Kneser steps balanced at index p, loop modification balanced only when trivial". `Collatz/KneserLoop.lean`
+(9 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Kneser's step from a lattice to its neighbour at `p` gives up an index `p` and gains an index `p`: it is
+balanced, and it changes the lattice (`RH.Collatz.kneser_balanced_nontrivial`). A Collatz loop's modification never gives anything
+up, so it is balanced only when it gains nothing either, when it is the identity (`loopMod_balanced_iff_trivial`); that happens
+exactly for a cycle (`cycle_iff_trivial`).
+
+**What it says.** The steps the tree's exchange coupling runs on and the loops of the Collatz map are both lattice modifications.
+The first kind balances by moving; the second only by standing still.

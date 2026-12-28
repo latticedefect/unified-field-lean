@@ -5250,3 +5250,33 @@ Tom: "how many inflation unfolds its done"; "opens up the curvature gap"; "prove
 **What is still open.** The step is exact in two dimensions and an approximation on `ℤ⁴`. On the true lattice the same argument (shift the fine links with the coarse one, Cauchy–Schwarz) gives the bite and also a cost: carried round a plaquette the turn does not close, by an amount of the size of the field, and at each step that costs a number too. The two numbers are the defect and the screening. That the bite is the larger one at every scale is not proved; it is `OneStepAbove` in another form, with states without flux still to be bounded. The bite here is `1/160` where the true one is about `1/4`, which is too small to win that comparison as it stands.
 
 **Triviality.** `peak_glue` is the tree's `peak_conv` with another lower bound for the gain. New are the bound (`sideways`, `spread`), that it does not depend on the coupling, and light's case.
+
+## 149. Kneser steps are balanced at index `p`; a loop's modification is balanced only when it is trivial, 2026-12-28
+
+Tom: "strong force and weak force", then "don't. ilink the forces to primes", then "Put it in Lean. Kneser steps balanced at
+index p, loop modification balanced only when trivial". `Vendor/Whole/Dec27/Collatz/KneserLoop.lean`, 9 theorems with `#print
+axioms` (`Axioms/KneserLoop.lean`), standard axioms.
+
+**The reading that led here.** On their own objects: the strong force in the tree is lattice Yang–Mills, read through Wilson
+loops, traces of holonomies (`RH.PrimeOrbits.steps_loop`, `RH.ClosedLine.Tension`, `ColourClimb/StringAllN`); the trace of a
+Collatz holonomy sees only the counts (`holo_trace_eq_of_count`, §142). The exchange coupling the record compares with the weak
+mixing angle (`RH.ExchangeCoupling`) runs on Kneser steps between the classes of the rank-16 genus, and Kneser steps are lattice
+modifications (`RH.AbsoluteShtuka.KneserData.kneser_shtuka`), the kind the loop's eigenlattice modification is (§147). No force
+is paired with a prime.
+
+**The theorem.** `ModTrivial E`: `L = L'`. A trivial modification is balanced (`balanced_of_trivial`). **`kneser_balanced_nontrivial`**:
+Kneser's step at `p` has `down = up = p`, is balanced, and is not trivial (from `kneser_shtuka`, with `p ≠ 1`); the tree has such
+steps for `D₄` at every odd prime (`RH.HurwitzShtuka.d4Kneser`) and on the rungs `8(k + 1)` (`RH.GlobalShtuka.rungStep`).
+**`loopMod_balanced_iff_trivial`**: a loop's modification is balanced exactly when it is trivial, its eigenlattice all of `ℤ²`;
+its step down is always 1 (`loopMod_down`), so it never has a Kneser step's indices (`loopMod_down_ne_kneser`).
+**`cycle_iff_trivial`**: a pattern with `3^m < 2^K` carries a whole-number cycle exactly when its modification is trivial.
+**`kneser_vs_loop`**: both, side by side.
+
+**What it teaches.** Both are modifications, and both can meet the degree condition, in opposite ways. A Kneser step balances by
+going down by `p` and up by `p`: it changes the lattice and keeps the degree. A loop's modification cannot go down, its eigenlattice
+being inside `ℤ²`, so it can balance only by not going up: by changing nothing. A cycle is a loop whose modification is the identity;
+every other loop changes the lattice at its failing primes and pays `log(G/gcd(G, S))` in degree.
+
+**Triviality.** The Kneser half is `kneser_shtuka` by name plus `p ≠ 1`; the loop half is `index = 1 ↔ subgroup = ⊤` on
+`index_eigenLattice`. What is new is the comparison as one theorem. **Not here:** a loop modification as a composite of Kneser
+steps, or a bound on its change of degree.

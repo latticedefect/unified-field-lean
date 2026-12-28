@@ -15407,6 +15407,8 @@ import Vendor.Whole.Dec27.Collatz.HolonomyGram
 import Vendor.Whole.Dec27.Collatz.Axioms.HolonomyGram
 import Vendor.Whole.Dec27.Collatz.EigenLattice
 import Vendor.Whole.Dec27.Collatz.Axioms.EigenLattice
+import Vendor.Whole.Dec27.Collatz.KneserLoop
+import Vendor.Whole.Dec27.Collatz.Axioms.KneserLoop
 import Vendor.Whole.Dec28.CellGap.CellGap
 import Vendor.Whole.Dec28.CurvatureBite.Arc
 import Vendor.Whole.Dec28.CurvatureBite.Axioms
