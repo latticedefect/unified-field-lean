@@ -48,7 +48,8 @@ CITED = {
     'hodge': [('Dec27/CMTorus/HodgeInv', ['hodge_classes_generated_by_divisors_all', 'Hdg_one_noncm'])],
     'band': [('Dec28/Hysteresis/DoubleWell', ['bistable_iff', 'band_eq', 'window_is_strip', 'latent']), ('Dec28/Hysteresis/Ladder', ['rh_iff_band_rungs', 'ladder_loop']),
              ('Dec28/Hysteresis/Bose', ['gas_condenses_at_barrier', 'vacuum_condenses']), ('Dec28/Hysteresis/FluxAverage', ['flux_average']),
-             ('Dec28/Hysteresis/HeilmannLieb', ['real_roots', 'no_hole']), ('Dec28/DensityFabric/DensityFabric', ['density_fabric', 'mermin_fabric'])],
+             ('Dec28/Hysteresis/HeilmannLieb', ['real_roots', 'no_hole']), ('Dec28/DensityFabric/DensityFabric', ['density_fabric', 'mermin_fabric']),
+             ('Dec28/DensityFabric/CriticalLine', ['tempered_real_zero_iff', 'density_tendsto_delta'])],
     'gauge': [('Dec28/FreeTurns/LightAndGluons', ['light_free', 'su2_angle_iff', 'su2_angle_cost']), ('Dec28/CurvatureBite/SharpStep', ['peak_step_sharp', 'steps_sharp', 'gap_after_sharp']),
               ('Dec28/CurvatureBite/Flat', ['light_stays']), ('Dec28/CellDefect/Cell', ['density_glue', 'defect_wins', 'cell_running', 'flat_iff']),
               ('Dec27/ColourClimb/StringAllN', ['tension_all_N']), ('Dec27/WallDrop/OneTwist', ['one_twist']),
@@ -260,7 +261,8 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   degree at most q + 1 none of them holds a metastable hole ({{no_hole}}).</p>
   <p class="lede"><b>The density on the same gas.</b> The density of a prime on the <a href="density.html#one-s">density functional page</a> is this gas at an imaginary chemical potential. It is a ratio of
   the fabric's entropies, S<sub>R</sub>/(S<sub>L</sub> − 2πJ cos(θ − θ<sub>p</sub>)), for the hole of p<sup>σ+½</sup> + p<sup>½−σ</sup> ({{density_fabric}}). At a real potential the gas has Mermin's minimum principle, and its minimum
-  is the logarithm of the slope of the free energy drawn here ({{mermin_fabric}}).</p>
+  is the logarithm of the slope of the free energy drawn here ({{mermin_fabric}}). A tempered prime's gas condenses only on the critical line: on the real axis its factor vanishes
+  only at s = ½ ({{tempered_real_zero_iff}}), and there its density is a point mass at the Satake angle ({{density_tendsto_delta}}).</p>
   <p class="not">The band is where Ramanujan's bound and the Riemann hypothesis say no wave sits; what is proved here is the shape of the landscape and the joins, not either bound. More on its own page:
   <a href="hysteresis.html">hysteresis and condensation</a>.</p>
 </section>
