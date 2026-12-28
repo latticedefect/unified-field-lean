@@ -6527,3 +6527,37 @@ exact-blocking statement of `DefectClimb` is `TwoCubes`, joined here.
 
 **Triviality.** `cubeDefect_le_of_cubeBoundAt` is the hypothesis at `m = 2n`; `gap_of_cubeBoundAt` is `blocked_gap` after it. The content
 is that the two numbers are one, and the uniform mass per block at the passage.
+
+## 187. Simons's theorem in the kernel: a cycle with two runs of odd steps is `1 → 2 → 1` twice round, 2026-12-28
+
+Tom: "yeah go for it" (after Steiner, §182). `Vendor/Whole/Dec27/Collatz/TwoRunSimons.lean`, 42 theorems and 4 definitions, 18 with
+`#print axioms` (`Axioms/TwoRunSimons.lean`), standard axioms (317 s for the module).
+
+**What was there.** §105 (`CycleTwoRuns`): `TwoRun`, the two run equations `2^{k₁}(2^{l₁} b + 1) = 3^{k₁}(n + 1)` and its mirror,
+`3^m < 2^K`, `K ≤ 2m + 1`, and from the two-log floor `K ≤ 1.1·10¹⁴` (`tworun_bound`), with the uniqueness left open. §103
+(`CycleCircuit`): `odd_run_dvd`, each run starts at `−1 mod 2^k`. §182 (`OneRunSteiner`): `logRatio_bounds`, `best_approx`,
+the convergents. §158, §147: `cycle_iff_den_one`, `loop_legs_eq_den`.
+
+**The proof.** Write `G = 2^K − 3^m`. (1) The run equations are linear in the starts; solved, `G (n + 1) = 2^{k₁+l₁+k₂}(2^{l₂} − 1)
++ 3^{k₂}2^{k₁}(2^{l₁} − 1)` and the mirror for `b + 1` (`tworun_gap_mul`). With `n + 1 ≥ 2^{k₁}`, `b + 1 ≥ 2^{k₂}`:
+`G 2^{k₁} < 2^K + 3^{k₂}2^{k₁+l₁}` and `G 2^{k₂} < 2^K + 3^{k₁}2^{k₂+l₂}`. Since `3^m < 2^K`, one circuit contracts, say
+`3^{k₂} < 2^{k₂+l₂}`; then the first gives `G 2^{k₁} < 2·2^K` and the second, with `3^{k₁} ≤ 4^{k₁}`, gives
+`G 2^{k₂} < 2^{k₁+1}2^K`; squaring the first and multiplying, **`tworun_cube`**: `G³ 2^m < 8 (2^K)³`. (2) From the cube,
+`2^K < 2·3^m` once `m ≥ 6` (`tworun_two_lt`), and for `m ≥ 22`, `G ≤ 2^K/40`; with `Λ = log(2^K/3^m) ≤ G/3^m`:
+`0 < K − mα ≤ (3/2) G/2^K`, so `(K − mα)³ 2^m < 27` (**`tworun_real`**). (3) `best_approx` at the convergents `q₄ = 12`, …,
+`q₂₉ = 431166034846567`: below `q_{j+1}`, `|K − mα| ≥ |p_j − q_j α| ≥ E_j` with `E_j³ 2^{c_j} ≥ 27` (`c₄ = 22`, `c₅ = 41`,
+`c₆ = 53`, then `200`), so no `m` in `[22, 1.1·10¹⁴]` (`tworun_no_window`). (4) For `m ≤ 21` the kernel evaluates every split:
+the divisibility `G ∣ A` and the two start bounds hold only at `(1, 1, 1, 1)` (`tworunCheck_eq`, `tworun_small_check`).
+**`tworun_simons`**: every two-run cycle is `n = 1`, `k₁ = l₁ = k₂ = l₂ = 1`. **`two_run_failing_prime_all`**: every other
+contracting two-run pattern has a leg (through `legs_nonempty_of_no_cycle`, which holds for every pattern).
+**`le_two_runs_trivial`**: with Steiner, a cycle with one or two runs is `1 → 2 → 1`.
+
+**What it teaches.** The one-run bound `G ≤ 2^l` came from one start; with two runs each start bounds the gap only against the
+other circuit, and an expanding circuit can hide a short run. The product of the two bounds removes the split: whichever circuit
+contracts, `G/2^K < 2^{1−m/3}`. So two runs are again a single inequality on `log₂ 3`, exponentially small in the number of odd
+steps, against convergents whose errors fall only like `1/q`. The exponent drops from `m` (one run) to `m/3` (two runs). For `r`
+runs the same product loses more, §110's bound grows like `9^r`, which is why the argument goes run count by run count.
+
+**Triviality.** `tworun_one` is a `TwoRun`, so `tworun_simons` is not vacuous; `two_run_failing_prime_all` applies to every
+contracting `(k₁, l₁, k₂, l₂)` other than `(1, 1, 1, 1)`, e.g. `(2, 2, 1, 1)`. The cube and real bounds are proofs; the convergents
+are Sage's, checked by `norm_num`; the small range is the kernel's evaluation of a Boolean. **Not here:** three or more runs.

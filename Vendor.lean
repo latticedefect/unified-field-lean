@@ -15436,6 +15436,8 @@ import Vendor.Whole.Dec27.Collatz.OneRunPrime
 import Vendor.Whole.Dec27.Collatz.Axioms.OneRunPrime
 import Vendor.Whole.Dec27.Collatz.OneRunSteiner
 import Vendor.Whole.Dec27.Collatz.Axioms.OneRunSteiner
+import Vendor.Whole.Dec27.Collatz.TwoRunSimons
+import Vendor.Whole.Dec27.Collatz.Axioms.TwoRunSimons
 import Vendor.Whole.Dec28.BoundedExcess.BoundedExcess
 import Vendor.Whole.Dec28.BoundedExcess.TheirLattice
 import Vendor.Whole.Dec28.BoundedExcess.CubeGap

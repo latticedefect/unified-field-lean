@@ -5894,3 +5894,17 @@ passage block (`gap_of_passage`, through `blocked_gap`).
 `16 log Z(L⁴) − log Z((2L)⁴)` on the passage cubes. Their side bounds it by a constant; ours needs it below `1/80`. Since the passage
 block is a fixed physical length, a gap there is a gap of fixed physical size, which is what the continuum mass gap asks for. Whether
 the constant is that small is the confinement question, and nothing in either body of work settles it.
+
+### 10.214 The 28th: a Collatz cycle with two runs of odd steps is 1 → 2 → 1 twice round
+
+Tom: "yeah go for it". `Collatz/TwoRunSimons.lean` (42 theorems, 18 with `#print axioms`, standard axioms).
+
+**What is proved.** Simons's theorem, every constant checked in the kernel: a Collatz cycle that makes its odd steps in two runs
+is `1 → 2 → 1 → 2 → 1` (`RH.Collatz.tworun_simons`); with Steiner, every cycle with one or two runs is the trivial one
+(`le_two_runs_trivial`), and every other two-run pattern fails the cycle test at a prime of its gap
+(`two_run_failing_prime_all`).
+
+**What it says.** Each run's start bounds the gap only against the other run, but the two bounds multiply to one that ignores how the
+odd steps are split: the gap is below `2^K · 2^{1−m/3}` (`tworun_cube`). That makes two runs, like one, a statement about how close
+`m log₂ 3` comes to an integer, and the same convergents of `log₂ 3` (one more, `431166034846567`) rule it out. Three or more runs
+are the open part.
