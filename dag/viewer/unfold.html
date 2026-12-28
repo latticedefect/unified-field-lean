@@ -547,6 +547,8 @@ $('wk').addEventListener('input', e => { WK = +e.target.value; W8F = false; $('w
 $('wfollow').addEventListener('click', () => { W8F = !W8F; $('wfollow').classList.toggle('on', W8F); drawE8(); });
 
 // ================================================================ 0. one picture: the D-ladder is the jitterbug's turn
+// Its panel (canvas lj) was taken off the page on 2026-11-19 for the clock-D panel; the block runs only where that panel is present.
+if ($('lj')){
 // Rung D is the Kerr hole M = D/4, a² = (D − 1)/4 with horizons ½ and (D − 1)/2 (foldKerr_horizons). Its two points (2M, r) = (D/2, ½) and (D/2, (D − 1)/2)
 // have Eisenstein norm x² − xy + y² = (D² − D + 1)/4. Scaled by 2/√(D² − D + 1) they lie on the jitterbug's curve: the ½-horizon at t(D) = atan2(√3/2, D − ½),
 // the other at the swap partner 60° − t(D). So D runs the jitterbug: D = 0 at 120°, D = 1/φ at the icosahedron, D = 1 at 60°, D = 2 at 30°, D → ∞ towards 0°.
@@ -615,6 +617,8 @@ $('lswp').addEventListener('click', () => { const tp = 60 - LT; lGo(Math.max(T_M
 $('lsw').addEventListener('click', () => { LSW = !LSW; $('lsw').classList.toggle('on', LSW); drawLadder(true); });
 $('lstops').innerHTML = LSTOPS.map(([d, n]) => `<button class="btn" type="button" data-d="${d}">${esc(n)}</button>`).join('');
 document.querySelectorAll('#lstops button').forEach(b => b.addEventListener('click', () => lGo(tOf(+b.dataset.d))));
+lSet(120);
+}
 
 // ================================================================ 4. the spheres
 const EIS = [0, 1, 2, 3, 4, 5].map(k => [Math.cos(k * Math.PI / 3), Math.sin(k * Math.PI / 3), 0]);
@@ -708,7 +712,7 @@ const flev = $('flev'); flev.innerHTML = D.levels.map(l => `<option value="${l.q
 flev.addEventListener('change', () => drawFlow(+flev.value));
 
 // ================================================================ start
-lSet(120); drawJit(); drawE8(); drawSph(); drawCD(3); drawFlow(167);
+drawJit(); drawE8(); drawSph(); drawCD(3); drawFlow(167);
 
 </script>
 </body>
