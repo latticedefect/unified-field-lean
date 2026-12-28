@@ -15428,6 +15428,8 @@ import Vendor.Whole.Dec27.Collatz.LoopDen
 import Vendor.Whole.Dec27.Collatz.Axioms.LoopDen
 import Vendor.Whole.Dec27.Collatz.LoopBench
 import Vendor.Whole.Dec27.Collatz.Axioms.LoopBench
+import Vendor.Whole.Dec27.Collatz.OneRunPrime
+import Vendor.Whole.Dec27.Collatz.Axioms.OneRunPrime
 import Vendor.Whole.Dec28.CellDefect.Axioms
 import Vendor.Whole.Dec28.CellDefect.Cell
 import Vendor.Whole.Dec28.CellDefect.Glue

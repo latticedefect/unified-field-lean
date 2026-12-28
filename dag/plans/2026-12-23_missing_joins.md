@@ -6078,3 +6078,30 @@ frames kept, curvature plus Hessian is at least `2 − β`, positive for `β < 2
 **What it teaches.** The input is about one state and one volume, and it is as strong as the door asks and no stronger. The open part is a rate of forgetting, and curvature is the one thing in the record that gives a rate that does not see the volume.
 
 **Triviality.** `target_su3` is a composition and rests on the door. `far_iff_periodRate` is not a definition unfolded: one way is Seth's mid-slice identity, the other the `L²` argument of `dep_le_purity`. The mass gap is **not proved**.
+
+## 175. A failing gap prime for every one-run pattern whose `3^k` does not begin with `k` ones, 2026-12-28
+
+Tom: "Cycle half. Seek a failing gap prime for every nontrivial pattern; drop half left aside". `Vendor/Whole/Dec27/Collatz/
+OneRunPrime.lean`, 7 theorems with `#print axioms` (`Axioms/OneRunPrime.lean`), standard axioms.
+
+**What was there.** `pattern_cycle_iff`; the legs as the failing primes and the denominator of the loop point (§147, §158);
+Steiner's circuits with `2^{k+l} − 3^k ∣ 2^l − 1` and `k ≤ 1.7·10¹³` from the two-log bound (`circuit_steiner`, `circuit_run_le`);
+`cycle_runs` (finitely many cycles for each number of runs). Searched for the rest of the one-run and `m`-cycle results (Steiner,
+Simons–de Weger, Hercher, the continued fraction of `log 3/log 2`, high-precision `log 2`, `log 3`): only `RH.FifthsCircle`
+(the irrationality of `log 3/log 2`, `fifths_return`, the Pythagorean comma); no convergents and no precision past Mathlib's.
+
+**The one-run patterns.** `oneRun k`: `k` odd steps, then even; `m = k`, `S = 3^k − 2^k` (`patOdd_oneRun`, `patGap_oneRun`).
+**`one_run_cycle_iff`**: for `3^k < 2^{k+l}` the pattern carries a whole-number cycle exactly when `G = 2^{k+l} − 3^k ∣ 2^l − 1`
+(`3^k − 2^k = −G + 2^k (2^l − 1)`, `G` odd, `one_run_gap_coprime`). **`one_run_cycle_bits`**: then `G ≤ 2^l − 1`, so
+`2^{k+l} − 2^l < 3^k`: the binary expansion of `3^k` begins with `k` ones. **`one_run_failing_prime`**: otherwise the loop
+modification has a leg, a prime of the gap at which the cycle test fails.
+
+**What it teaches.** For one run of odd steps, the cycle test at all the primes of the gap at once comes down to the leading binary
+digits of one number. The pattern fails unless `3^k` lies in the last `2^l` below `2^{k+l}`, that is unless `k log₂ 3` is within
+about `2^{1−k}/log 2` of an integer from below: one Diophantine condition on `log₂ 3`. Beyond `k ≈ 1.7·10¹³` the two-log bound
+excludes it; below `k = 5000`, computed at stdout, it holds only at `k = 1`, the loop `1 → 2 → 1`. The range between is where a
+certified continued fraction of `log 3/log 2` would close the one-run case (by Legendre, a solution must be a convergent, and about
+thirty convergents reach `1.7·10¹³`); that is a computation, not yet done, and it is the next step for one run.
+
+**Triviality.** `one_run_cycle_iff` is `pattern_cycle_iff` with the one-run `S` and a coprimality; the bits are `G ≤ 2^l − 1`.
+**Not here:** `2 ≤ k ≤ 1.7·10¹³`; any pattern with two or more runs.

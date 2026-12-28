@@ -5735,3 +5735,16 @@ units (`RH.OneTorusChain.gap_of_far`). That condition is the same as the rate ym
 hypothesis). It holds at fixed strong coupling (`RH.OneTorusChain.exists_far`) and fails when the coupling outruns the side (`RH.OneTorusChain.exists_not_far`). For the target a mass gap is an energy gap (`RH.OneTorusChain.massGap_iff_energy`).
 
 **What it says.** Nothing has to be compared between two volumes or carried between two scales. One world, at its own temperature, has to lose the memory of itself by the time one is halfway round. That it does so at weak coupling is open.
+
+### 10.204 The 28th: one run of odd steps fails unless 3^k begins with k ones
+
+Tom: "Cycle half. Seek a failing gap prime for every nontrivial pattern". `Collatz/OneRunPrime.lean` (7 theorems with `#print
+axioms`, standard axioms, built under memguard).
+
+**What is proved.** Take a pattern with one run: `k` odd steps, then `l` even ones. It is a cycle exactly when its gap `2^{k+l} − 3^k`
+divides `2^l − 1` (`RH.Collatz.one_run_cycle_iff`). So a one-run cycle needs `3^k`, written in binary, to begin with `k` ones
+(`one_run_cycle_bits`); when it does not, some prime of the gap fails the cycle test (`one_run_failing_prime`).
+
+**What it says.** All the primes of the gap together come down to the first `k` binary digits of `3^k`. Below `k = 5000` only
+`3¹ = 11₂` passes, the loop `1 → 2 → 1`; past about `1.7·10¹³` the tree's two-log bound rules it out. The stretch in between is a
+statement about how closely `k log₂ 3` can approach an integer, and is the next thing to prove.
