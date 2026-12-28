@@ -1830,6 +1830,18 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   `root_fourteenth`). The two open instances restate the tree's `rp_iff_band` and `uniformGap_iff_past`; what is new is that they are
   one statement with a proved case, uniform over the primes on one side and over the volumes on the other. Not covered:
   `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` and Root II.
+- **The network's root carried over: to the lattice through one box, to the waves through closure.** At the coupling matched to
+  `q`, one `SU(2)` link has exactly the network's ratio `2√q/(q + 1)` (`RH.PastExtremal.link_is_network`): the matched coupling is
+  built from `SU(2)`'s one-link law, so the bridge is structural for the unit quaternions the network is made of. Every state above
+  the vacuum of the `SU(2)` lattice, in every volume, then has at most the network's ratio to the fourth power (`excited_at_network`),
+  and if one box of side `L₀` pays the vacuum's share for a ratio below the network's, the lattice is a strict root at `q` at every
+  side from `2L₀` (`su2_root_of_box`, `su2_root_of_orbits`). For `SU(N)`, `N ≥ 3`, the same holds with the quark's link as the ratio
+  (`colour_root_of_orbits`, `exists_matched`); there the match is a number only, and the network behind it would be the definite
+  `U(N)`, whose root is the open Hecke-root condition of `RH.GLnPolarized.Compact.zeros_on_line_of_unitary`. To the waves the root
+  passes through closure: the band is closed, so a wave whose `λ_p` is a limit of network values at `p` is a root there, and if every
+  wave is, `RamanujanPetersson` holds (`wave_root_of_network_limit`, `rp_of_network_limits`); if the network's values fill the band
+  (`NetworkDense`, Serre's equidistribution, not in the tree) it is an equivalence (`rp_iff_network_limits`). Open: the one-box
+  inequality at weak coupling, `NetworkDense`, and the `U(N)` network.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

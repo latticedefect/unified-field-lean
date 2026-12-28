@@ -5078,3 +5078,15 @@ Tom: "Prove the marker. Prove the average of ½tr(U²) changes sign exactly once
 **Why it is crossed once.** By an inequality the tree had for another purpose: the one-link ratio stays below the Hecke edge at spin 1.
 
 **Where it stops.** It is one plaquette and not the lattice. It says nothing on the mass gap: a U(1) plaquette passes the same test.
+
+### 10.154 The 27th, LXXIX: the network's root carried over, to the lattice through one box, to the waves through closure
+
+Tom: "it should", "if it just the brandt it onny su4", "Write them". `PastExtremal/CarryOver.lean` (12 theorems, standard axioms, built under memguard).
+
+**To the lattice.** At the coupling matched to `q`, one `SU(2)` link has exactly the network's ratio `2√q/(q + 1)` (`link_is_network`). So every state above the lattice's vacuum, in every volume, has at most that ratio to the fourth power, four links (`excited_at_network`), and one box that pays the vacuum's share below the ratio makes every larger side a strict root (`su2_root_of_box`). For `SU(N)` the quark's link takes the ratio's place (`colour_root_of_orbits`); the network behind it would be the definite `U(N)`, and its root is open.
+
+**To the waves.** Only through closure: a wave whose `λ_p` is a limit of network values is a root at `p` (`wave_root_of_network_limit`), and if the network fills the band, Ramanujan–Petersson is exactly that (`rp_iff_network_limits`).
+
+**What it teaches.** The quaternions reach `SU(2)` and no further on their own. The lattice owes one box; the waves owe the network's density.
+
+**Where it stops.** The box at weak coupling, the density (Serre's equidistribution, not in the tree), and the `U(N)` network.
