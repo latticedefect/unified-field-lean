@@ -1082,6 +1082,12 @@ same object:
   lattice `j` (`jLattice_I`, `jLattice_rho`, `turok_corners`); and the SU(3) Yang–Mills torus is the Dedekind zeta of the
   endomorphisms of `E_ρ`, `6 ζ_{ℚ(ζ₃)}`, less its edge (`su3_end_zeta`, `su3_torus_end_zeta`). Write-up:
   `docs/notes/06_the_corners.md`.
+- **The corners' symmetries, and `j`.** At every shape `τ` the stabilizer of `τ` in `SL₂(ℤ)` is the automorphism group of
+  `E_τ` (`RH.CMTorus.HodgeLocus.stabEquivAut`), so the corners' stabilizers of orders 4 and 6 are `Aut(E_i)`, `Aut(E_ρ)`,
+  the Brandt weights are `|Aut(E)|/2` and Eichler's elliptic terms are `2/|Aut(E)|` (`corner_weights_aut`,
+  `eichler_weights_aut`). The Legendre curves of Turok's `x = 3` and `x = 0` universes are the curves of `ℤρ + ℤ` and
+  `ℤi + ℤ` (`turok_three_iso`, `turok_zero_iso`); `j` is a complete invariant of lattices up to scaling
+  (`jLattice_eq_iff`); and the Hodge locus is countable and dense in `ℍ` (`hodge_locus_countable`, `hodge_locus_dense`).
 - **For the first object, every statement of the picture is a theorem.** The tree holds 86 theorems of the form "the
   Riemann hypothesis holds exactly when `X`", written in October and November with `X` a statement about holes, light
   cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of all 86 against the

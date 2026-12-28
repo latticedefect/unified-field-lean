@@ -4852,3 +4852,12 @@ Tom: "formalize it in lean and chase.. its the solution", "ricci flow and the le
 **What is proved.** Pick any pattern of odd and even steps. Run the Collatz steps on fractions, and the pattern has exactly one loop, through `S/(2^K − 3^m)`; for `odd, even, even` it is `1/5 → 4/5 → 2/5 → 1/5` (`pat_loop`, `fifth_loop`). A loop of whole numbers is a pattern whose loop point is whole, and every whole loop point really is a Collatz loop with that pattern (`whole_loop_is_cycle`, `pattern_cycle_iff`). In the explainer's lens: the loop is the zoom by `3^m` against `2^K`, seen from a frame shifted along by whole gaps; a loop of fractions needs a fractional gap (`pattern_cycle_iff_lens`). That fraction's denominator is never divisible by 2 or 3 (`gap_not_two`, `gap_not_three`), so the circle, the staircase, the light cone and the trees at 2 and 3 all see the fraction loops too. Then the chase. A run of `k` odd steps in a row starts one below a multiple of `2^k` (`odd_run_dvd`). A loop with a single run of odd steps satisfies Steiner's equation (`circuit_eq`), which squeezes `K log 2 − k log 3` below `2^{−k}`; the two-log floor forbids that once `k` passes `1.7·10¹³` (`circuit_run_le`). So there are only finitely many such loops.
 
 **What is not proved.** That `1 → 2 → 1` is the only loop with one odd run (Steiner's check below the bound), and anything about loops with two or more runs.
+
+### 10.133 The 27th, LXI: the stabilizers are the automorphism groups, and `j` classifies
+
+Tom: "prove as much as you can". `CMTorus/{Stabilizers, JInvariant, LocusDense}` (33 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What was cited is now read off the torus.** An element of `SL₂(ℤ)` fixes a shape exactly when it is the matrix of a symmetry of the torus of that shape (`smul_eq_self_iff`, `stabEquivAut`), so the corners' stabilizers of orders 4 and 6 are `Aut(E_i)` and `Aut(E_ρ)`, the Brandt weights are `|Aut|/2`, and Eichler's elliptic terms are `2/|Aut|` (`corner_weights_aut`, `eichler_weights_aut`).
+Turok's universes are the CM curves themselves: the Legendre curve with `x = 3` is the curve of `ℤρ + ℤ`, with `x = 0` the curve of `ℤi + ℤ` (`turok_three_iso`, `turok_zero_iso`, through Mathlib's classification by `j`). And `j` is a complete invariant of lattices up to scaling (`jLattice_eq_iff`). The locus is countable and dense (`hodge_locus_countable`, `hodge_locus_dense`).
+
+**What is not proved.** The surface's cycles themselves, and codimension two or more.

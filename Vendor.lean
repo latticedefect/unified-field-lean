@@ -13838,6 +13838,12 @@ import Vendor.Whole.Dec27.CMTorus.AlgebraicEnd
 import Vendor.Whole.Dec27.CMTorus.AxiomsAlgebraicEnd
 import Vendor.Whole.Dec27.CMTorus.CornerJoins
 import Vendor.Whole.Dec27.CMTorus.AxiomsCornerJoins
+import Vendor.Whole.Dec27.CMTorus.Stabilizers
+import Vendor.Whole.Dec27.CMTorus.AxiomsStabilizers
+import Vendor.Whole.Dec27.CMTorus.JInvariant
+import Vendor.Whole.Dec27.CMTorus.AxiomsJInvariant
+import Vendor.Whole.Dec27.CMTorus.LocusDense
+import Vendor.Whole.Dec27.CMTorus.AxiomsLocusDense
 import Vendor.Whole.Dec27.ClosedLine.Axioms
 import Vendor.Whole.Dec27.ClosedLine.Breathing
 import Vendor.Whole.Dec27.ClosedLine.FullStep
