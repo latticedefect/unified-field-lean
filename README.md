@@ -696,6 +696,11 @@ same object:
   Wilson's own action along the wall loses at least `5` for each block there (`wall_fourth`), but light shares that. The
   range is about `½ log₂ β` doublings, from a mean plaquette of at least `1 − (12 + log β)/β` (`mean_sharp`); a gap at
   weak coupling asks for of the size `β` of them, and that is open.
+- **Light may be turned by any angle, the gluons of SU(2) only by a half turn.** Turn a sheet of links across OpenAI's
+  lattice by one element of the gauge group. For U(1) the energy of every field stays the same at any angle
+  (`light_free`); for SU(2) only for `1` and `−1` (`su2_free_iff`), and at an angle `θ` between there is a field of energy
+  zero on which it costs `2 sin² θ` for each link of the sheet (`su2_angle_cost`). For any closed group a turn is free
+  exactly when it commutes with the group (`free_iff`). This is a difference between light and gluons, not a gap.
 - **Colour carried on the fine links is lost after a length of about `β`, along one line or averaged over many.** In
   Wilson's SU(2) state on the four-dimensional lattice, at every coupling and every size, a loop with a straight stretch
   of `n` links has `⟨½tr⟩² ≤ ((6β + 1)/(6β + 4))ⁿ`, and so has every average of such loops (`straight_loop`,

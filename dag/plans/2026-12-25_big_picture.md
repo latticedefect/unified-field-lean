@@ -5282,3 +5282,13 @@ Tom: "Prove the whole ladder". `DoublingLadder/{Step, Shells, Ladder}.lean` (87 
 **Where it stops.** At 64 two digits are not enough (`step_stops`). The tower goes on, with the shortest length doubling at every floor (`tower_min`), but its lattices past 32 are not named in the tree. No theorem joins this flip to the flip of a hole's horizons.
 
 **In the viewer.** `unfold.html`, the first section, draws this theorem: every arrow on the page is one it counts.
+
+### 10.170 The 28th: light may be turned by any angle, the gluons of SU(2) only by a half turn
+
+Tom: "if energy is light it just zooms so there has to be something symetry of light vs symteyr of gluones"; "Prove the turning. Any angle for U(1), only ±1 for SU(2)". `Dec28/FreeTurns/{Sheet, LightAndGluons}.lean` (44 theorems, standard axioms, built under memguard).
+
+**The result.** Take a sheet of links across the lattice and turn all of them by the same element of the group. For U(1) the energy of every field stays the same at any angle (`light_free`). For SU(2) it does so only for `1` and `−1` (`su2_free_iff`): a turn by the angle `θ` is free exactly when `sin θ = 0` (`su2_angle_iff`). For SU(3) there are three free turns. In general a turn is free exactly when it is the same all over the sheet and commutes with the whole group (`free_iff`), for every closed gauge group on OpenAI's lattice.
+
+**What the others cost.** For every angle between there is a field of energy zero on which the turned sheet costs `2 sin² θ` for each of its links (`su2_angle_cost`).
+
+**What it says.** Light has a symmetry with a continuous angle; the gluons have one with two values. In the physics of light the massless photon goes with the continuous one. Nothing of that kind protects a massless gluon. That is why a gap is allowed. It is not why there is one: with enough quarks nothing protects the gluons either, and no gap is expected.

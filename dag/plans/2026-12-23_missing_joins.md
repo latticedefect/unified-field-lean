@@ -5038,3 +5038,25 @@ Tom: "Prove the whole ladder", "One theorem for every step from ℤ² to BW₃�
 **Triviality.** `dbl` is defined without the codes, and the five lattices were defined before it, so the four equations are not true by construction. `step_stops` shows the hypothesis `m ≤ 4` is used: `4e₀` has both digits zero and is too short for the double of `BW₃₂`.
 
 **Not here.** That the full frames hold past 32 (the counts are used). Any link between `J_k` and the flip of the hole's horizons `r ↦ D/2 − r` (`Doubling.rungRefl_double`): both double, and no theorem joins them. The Leech lattice, which is a step at two and not a doubling.
+
+## 141. Light may be turned by any angle, the gluons of SU(2) only by a half turn, 2026-12-28
+
+Tom: "isn't that the state before to the state after penrose aeon and unvierse, so makes esnes that the gap is kerr being more extremal and defect to driive it.. if energy is light it just zooms so there has to be something symetry of light vs symteyr of gluones"; "Prove the turning. Any angle for U(1), only ±1 for SU(2), in Lean; doesn't give the gap". `Vendor/Whole/Dec28/FreeTurns/{Sheet, LightAndGluons}.lean`, `RH.FreeTurns`, 44 theorems with `#print axioms`, standard axioms.
+
+**What was there.** ym_gap's `CenterSymmetry` (2026-11-15): on OpenAI's public lattice, for any closed gauge group, a sheet of links (direction `a`, starting at `x_a = t₀`) multiplied by an element that commutes with the group leaves the energy as it was. No converse, and U(1) was not named as a group of that lattice.
+
+**The statements**, every size `l`:
+- **`free_iff`**, any gauge group: a sheet with a turn `c x` at each link costs nothing on every field exactly when `c` is the same all over the sheet and commutes with the group. `free_const_iff` for one element.
+- **`light_free`**: for U(1) every angle is free; `light_sheet_iff`: the same angle all over the sheet. `light_law`: every mean is unchanged, at every coupling. `light_line`: the loop once round the torus gets `e^{iθ}`.
+- **`su2_free_iff`**: for SU(2) only `1` and `−1`; `su2_sheet_iff` with a turn of its own at each link; **`su2_angle_iff`**: a turn by `θ` is free exactly when `sin θ = 0`. `suN_free_iff`: for SU(n + 1) the scalars with `ω^{n+1} = 1`.
+- **`su2_cost`**, `su2_angle_cost`: for a turn by `θ` there is a field of energy zero on which it costs `2 l³ sin² θ`.
+
+**How it goes.** All links of one direction `V`, the others one: a flat field. If the turn is free there, every turned plaquette is one, so the turns at neighbours agree and commute with every `V`.
+
+**What it teaches.** The difference between light and gluons that Tom asked for, on one lattice: a continuous angle against two values. It is also the reason given in §139 for the rotor proof not going across, now for the energy in Lean: between the two free turns every turn costs an amount for each link of the sheet, on some field.
+
+**The other parts of his sentence, as they stand in the tree.** The aeon: `RH.AeonCurve.dust_iff`, a mass term breaks `a ↦ −1/a`. The hole: exactly extremal is no defect and no gap (`DefectClimb.defect_zero_iff`); the lattice has a gap exactly when every state above the vacuum is past extremal (`uniformGap_iff_past`, a change of words).
+
+**On paper, known, not in Lean.** At weak coupling the photon is the massless wave that goes with light's continuous symmetry; a symmetry with two values asks for none. Both theories start with no length of their own, and the gluons' coupling makes one.
+
+**Triviality.** One half is `wilsonEnergy_centerTwist`, the other a test on flat fields. The cost is for a chosen field, not for the state. **Not here:** the gap. That no symmetry keeps gluons massless does not make them massive; with many quark flavours none is expected.
