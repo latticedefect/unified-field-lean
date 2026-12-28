@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birch and Swinnerton-Dyer</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+@media (max-width:700px){details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Birch and Swinnerton-Dyer</h1>
+  <nav class="sec"><a href="#def-s">The statement</a><a href="#four-s">Four curves</a><a href="#height-s">Heights</a><a href="#cong-s">Triangles</a><a href="#more-s">What follows</a><a href="#open-s">What is missing</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="notebook.html">Notebook</a><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="hodge.html">Hodge classes</a><a href="strings.html">Strings and M-theory</a><a href="gallery.html">Gallery: the pictures the proofs make</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="roots.html">Root I and Root II, in 3D</a><a href="index.html#/live">Statement graph</a><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="brandt.html">Brandt joins</a><a href="tower.html">Tower</a><a href="levels.html">Levels</a><a href="step.html">Step</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="frey3d.html">Frey curve over Spec ℤ</a><a href="results.html">New results</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="dec13.html">New in Lean: 13 December</a></nav></details>
+</header>
+<main>
+
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+
+<style>:root{--s3:#00b894;--s4:#f2a600} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888;--s4:#d28e05}} :root[data-theme="dark"]{--s3:#00a888;--s4:#d28e05}
+#mult td:nth-child(2){font-family:var(--mono);font-size:12px;word-break:break-all;text-align:left} #mult th:nth-child(2){text-align:left}</style>
+<section>
+  <h2>How many rational points a curve has</h2>
+  <p class="lede">Take a cubic such as y² + y = x³ − x and look for solutions in fractions. Two solutions give a third: draw the line through them and see where else it meets the curve. Starting from a few points, one gets all the others this way. The number of points of infinite order that are needed is the rank of the curve.</p>
+  <p class="lede">In the 1960s Birch and Swinnerton-Dyer counted solutions modulo primes instead, and saw that the counts seem to know the rank. In modern form: the counts make a function L(E, s), and the rank is the order to which it vanishes at s = 1. OpenAI proved this in Lean for every elliptic curve over ℚ. The tree has the whole
+  proof, 14,697 modules, compiled here (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean">weakBSD_rat</a>), and builds on it.</p>
+  <p class="not"><b>This is the rank half.</b> The full conjecture also gives the first nonzero coefficient of L(E, s) at s = 1, in terms of the heights of the points, the Tate–Shafarevich group and other invariants of the curve. That half is not proved here.</p>
+</section>
+
+<section id="def-s">
+  <h2>The statement</h2>
+  <div class="two"><div class="card"><pre class="lean">def HasMeromorphicContinuation (E : WeierstrassCurve K) (L : ℂ → ℂ) : Prop :=
+  Meromorphic L ∧ ∀ s : ℂ, 3 / 2 &lt; s.re → L s = E.LSeries s</pre><pre class="lean">def WeakBSD [DecidableEq K] (E : Affine K) : Prop :=
+  ∃ L : ℂ → ℂ, HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = Module.finrank ℤ E.Point</pre><pre class="lean">theorem weakBSD_rat (E : WeierstrassCurve ℚ) [E.IsElliptic] : RH.BsdRank.WeakBSD E.toAffine</pre></div>
+    <div class="card"><dl class="f"><dt>E.LSeries</dt><dd>Mathlib's L-series of the curve, which converges for Re s &gt; 3/2</dd><dt>HasMeromorphicContinuation</dt><dd>a function on the whole plane that agrees with it there</dd><dt>meromorphicOrderAt L 1</dt><dd>how many times it vanishes at 1</dd><dt>Module.finrank ℤ E.Point</dt><dd>the rank: the size of a basis
+      of the points, up to those of finite order</dd></dl>
+      <p class="note" style="margin:12px 0 0">The definitions are OpenAI's, word for word. Any two continuations have the same order at 1 (<a class="mono" href="../../Vendor/Whole/Dec20/BsdRank/RankEquality.lean">order_unique</a>). That finitely many points generate all of them is Mordell's theorem, here from Michael Stoll's Lean (<a class="mono" href="../../Vendor/Whole/Dec19/MordellWeil/RankDoor.lean">fg_shortWeierstrass</a>).</p></div></div>
+</section>
+
+<section id="four-s">
+  <h2>Four curves</h2>
+  <p class="lede">These four have ranks 0, 1, 2 and 3. For each prime p the page counts the points modulo p, N<sub>p</sub>, and multiplies up the ratios N<sub>p</sub>/p. A curve with more rational points has more points modulo p on average, and the product grows. Birch and Swinnerton-Dyer guessed that it grows like the rank-th power of log X. That
+  first form of the guess is stronger than what is proved, and the picture is not a theorem.</p>
+  <div class="chart"><h4>The product of N<sub>p</sub>/p over the primes p up to X</h4><div class="cap">Both scales are logarithmic, across in log X, so a power of log X is a straight line and the rank is its slope</div><div id="prod"></div><div class="key" id="prodk"></div></div>
+  <p class="lede" style="margin-top:14px">The theorem is about L(E, s) itself. It is a sum over all n that converges fast at s = 1, so its Taylor coefficients there can be computed on this page. A computation can only say that a coefficient is very small. That it is exactly zero, the right number of times, is what the theorem says (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean">order_curveL_eq_finrank</a>).</p>
+  <div class="card" style="overflow-x:auto"><table class="n" id="tay"></table></div>
+  <p class="note">Coefficients marked “sign” vanish because the functional equation of L(E, s) has sign −1. The sign is always (−1) to the rank (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean">sign_eq_neg_one_pow_rank</a>).</p>
+</section>
+
+<section id="height-s">
+  <h2>The size of a point</h2>
+  <p class="lede">Points of infinite order get complicated quickly. Take P = (0, 0) on y² + y = x³ − x and add it to itself. The number of digits grows like the square of the number of steps. The canonical height is the exact rate: the limit of the logarithmic size of 2ᵐP over 4ᵐ (<a class="mono" href="../../Vendor/Whole/Dec19/MordellWeil/HeightDoor.lean">canon_tendsto</a>). It satisfies h(nP) = n² h(P)
+  (<a class="mono" href="../../Vendor/Whole/Dec19/MordellWeil/HeightDoor.lean">canon_zsmul</a>), and it is zero exactly for the points of finite order (<a class="mono" href="../../Vendor/Whole/Dec19/MordellWeil/HeightDoor.lean">canon_eq_zero_iff</a>).</p>
+  <div class="two"><div class="card" style="overflow-x:auto"><table class="n" id="mult"></table></div>
+    <div class="chart"><h4>Size of nP, against n²</h4><div class="cap" id="hcap"></div><div id="hplot"></div></div></div>
+</section>
+
+<section id="cong-s">
+  <h2>Which areas can a right triangle have?</h2>
+  <p class="lede">A whole number n is called congruent when it is the area of a right triangle whose three sides are fractions. The question is about a thousand years old. Such a triangle is the same thing as a point on y² = x³ − n²x with y ≠ 0 (<a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Triangle.lean">isCongruent_of_eq</a>), so the rank decides it: n is congruent exactly when L(E, 1) = 0 for that curve
+  (<a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Tunnell.lean">isCongruent_iff_curveL_eq_zero</a>).</p>
+  <p class="lede"><b>Every squarefree n that leaves remainder 5, 6 or 7 when divided by 8 is congruent</b> (<a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/SixModEight.lean">isCongruent_of_mod_eight</a>). There is no hypothesis left. For these n the functional equation has sign −1, so the rank is odd, so there is a point of infinite order (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean">exists_infinite_order_of_sign</a>). For a prime, or twice a prime, this was known (Heegner, Monsky); in
+  general it had rested on the conjecture.</p>
+  <div class="controls"><label for="cn">area n</label> <input id="cn" type="number" min="1" max="100000" value="7"> <button class="btn" type="button" data-n="1">1</button><button class="btn" type="button" data-n="5">5</button><button class="btn" type="button" data-n="6">6</button><button class="btn" type="button" data-n="34">34</button><button class="btn" type="button" data-n="43">43</button><button class="btn" type="button" data-n="101">101</button><button class="btn" type="button" data-n="157">157</button></div>
+  <div class="two"><div class="card" id="congf"></div><div class="chart"><div id="tri"></div></div></div>
+  <p class="lede">For the other remainders there are both kinds. The tree proves that 1 is not congruent, which is Fermat's theorem (<a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Triangle.lean">not_isCongruent_one</a>), and three infinite families: primes p, numbers 2p and products pq in certain classes (<a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Genocchi.lean">not_isCongruent_prime</a>, <a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Genocchi.lean">not_isCongruent_two_mul_prime</a>, <a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Genocchi.lean">not_isCongruent_mul_primes</a>). Tunnell found a test by counting that
+  should settle every n. In the tree it rests on one named hypothesis (<a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Tunnell.lean">isCongruent_iff_tunnellCondition_of_vanishing</a>).</p>
+</section>
+
+<section id="more-s">
+  <h2>What else follows</h2>
+  <ul class="open">
+    <li>E has finitely many rational points exactly when L(E, 1) ≠ 0 (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean">curveL_one_ne_zero_iff_finite</a>).</li>
+    <li>If you find m independent points, L(E, s) vanishes at least m times at 1 (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean">card_le_order_unconditional</a>).</li>
+    <li>Every zero of L(E, s) with positive real part is on the line Re s = 1. This is the Riemann hypothesis for the curve, also OpenAI's theorem (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean">curveL_zero_re_eq_one</a>).</li>
+    <li>There is one constant C such that a curve y² = x³ + Ax + B in smallest form has at most C<sup>1 + r</sup> points with whole-number coordinates, where r is the order of vanishing (<a class="mono" href="../../Vendor/Whole/Dec25/InputJoins/MordellWeilInputOrder.lean">integralPoints_le_order_bsd</a>). This also uses OpenAI's abc and Levent Alpöge's proof.</li>
+  </ul>
+  <p class="lede"><b>On the tree's own objects.</b> OpenAI's proof is modelled on a surface, a curve times itself, with the graphs of the powers of Frobenius drawn on it. In the tree the intersection numbers of those graphs form a positive table exactly when the trace is within Hasse's and Ramanujan's bound, t² ≤ 4 (<a class="mono" href="../../Vendor/Whole/Dec20/BsdRank/FrobeniusGraphs.lean">graphPositive_iff</a>). The savings the proof makes at all primes are
+  one change of a lattice of index N, balanced when the scale at infinity is 1/N (<a class="mono" href="../../Vendor/Whole/Dec20/BsdRank/QuotientShtuka.lean">quotInf_balancedInf_iff</a>), the same kind of step as on the <a href="shtuka.html">shtuka page</a>.</p>
+</section>
+
+<section id="open-s">
+  <h2>What is missing</h2>
+  <ul class="open">
+    <li><b>The second half of the conjecture.</b> The leading coefficient, and with it the finiteness of the Tate–Shafarevich group, are not in the tree.</li>
+    <li><b>Other number fields.</b> The theorem is for curves over ℚ.</li>
+    <li><b>A way to compute the rank.</b> The theorem says that two numbers agree. It gives no method for finding the points, and no bound on how large they are.</li>
+    <li><b>Tunnell's test in full.</b> The missing hypothesis can be put as a formula for the central values of the curves y² = x³ − n²x (<a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/TunnellGenus.lean">isCongruent_iff_tunnellCondition_of_genusRatio</a>). It is known on paper, from Waldspurger's and Tunnell's work. It is not in Lean.</li>
+    <li><b>The proof of the main theorem is not ours.</b> Lean accepts OpenAI's proof from the standard axioms, and this tree compiled all of it. The project's part is what is built on top.</li>
+  </ul>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean">weakBSD_rat</a></td><td>The rank statement of Birch and Swinnerton-Dyer for every elliptic curve over ℚ: Mathlib&#x27;s L-series has a meromorphic continuation whose order at 1 is the Mordell–Weil rank. It is OpenAI&#x27;s WeierstrassCurve.Affine.Rat.weakBSD; the two statements are the same definitions word for word.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean">order_curveL_eq_finrank</a></td><td>The order of the entire L-function at 1 is the rank of E(ℚ).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec20/BsdRank/RankEquality.lean">order_unique</a></td><td>Two meromorphic continuations of the L-series of E have the same order at 1. This makes the analytic rank a number attached to E, so WeakBSD fixes the order of every continuation and not of one.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec19/MordellWeil/RankDoor.lean">fg_shortWeierstrass</a></td><td>Mordell–Weil on y² = x³ + Ax + B over ℚ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean">curveL_one_ne_zero_iff_finite</a></td><td>L(E, 1) ≠ 0 exactly when E(ℚ) is finite, for every elliptic curve over ℚ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean">sign_eq_neg_one_pow_rank</a></td><td>The parity of the rank. If Λ completes L(E, s) with Λ(2 − s) = w Λ(s), then w = (−1)^rank E(ℚ).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean">exists_infinite_order_of_sign</a></td><td>Sign −1 gives a rational point of infinite order.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean">curveL_zero_re_eq_one</a></td><td>The Riemann hypothesis for L(E, s): every zero of curveL E with re s &gt; 0 is on the line re s = 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean">card_le_order_unconditional</a></td><td>Vanishing from points, with no hypothesis: m independent rational points of y² = x³ + Ax + B force a zero of order at least m at 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec19/MordellWeil/HeightDoor.lean">canon_tendsto</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec19/MordellWeil/HeightDoor.lean">canon_zsmul</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec19/MordellWeil/HeightDoor.lean">canon_eq_zero_iff</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/InputJoins/MordellWeilInputOrder.lean">integralPoints_le_order_bsd</a></td><td>Integral points against the order of vanishing, with WeakBSD supplied: RH.FourRows.integralPoints_le_order with OpenAI&#x27;s weakBSD (RH.DensityFunctional.weakBSD_rat) in place of its WeakBSD hypothesis, and Alpöge&#x27;s Hall–Lang bound LogMaxCondition_2 proved by his project 05 (RH.AlpogeP05Bridge.logMaxCondition_2): with no hypothesis, one C bounds the integral points of every scaling-minimal y² = x³ + Ax + B by C^(1 + r), r the order at 1 of any meromorphic continuation of its L-series.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/SixModEight.lean">isCongruent_of_mod_eight</a></td><td>Every squarefree n ≡ 5, 6 or 7 mod 8 is a congruent number.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Tunnell.lean">isCongruent_iff_curveL_eq_zero</a></td><td>A positive integer n is congruent exactly when L(y² = x³ − n²x, 1) = 0.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Tunnell.lean">isCongruent_iff_tunnellCondition_of_vanishing</a></td><td>Tunnell&#x27;s criterion from the vanishing half of Tunnell&#x27;s formula.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Triangle.lean">isCongruent_of_eq</a></td><td>A rational point of y² = x³ − n²x with y ≠ 0 gives a right triangle of area n.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Triangle.lean">not_isCongruent_one</a></td><td>1 is not a congruent number (Fermat).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Genocchi.lean">not_isCongruent_prime</a></td><td>No prime p ≡ 3 mod 8 is a congruent number (Genocchi).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Genocchi.lean">not_isCongruent_two_mul_prime</a></td><td>No 2p with p ≡ 5 mod 8 prime is a congruent number (Genocchi).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/Genocchi.lean">not_isCongruent_mul_primes</a></td><td>No pq with p ≠ q primes ≡ 3 mod 8 is a congruent number (class 1 mod 8).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/CongruentNumbers/TunnellGenus.lean">isCongruent_iff_tunnellCondition_of_genusRatio</a></td><td>Tunnell&#x27;s criterion from the genus formula, for every squarefree n.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec20/BsdRank/FrobeniusGraphs.lean">graphPositive_iff</a></td><td>Weil&#x27;s positivity is the bound t² ≤ 4. Two graphs already force it; conversely at t = 2 cos θ the form is 2 ((Σ cᵢ cos iθ)² + (Σ cᵢ sin iθ)²).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec20/BsdRank/QuotientShtuka.lean">quotInf_balancedInf_iff</a></td><td>Balanced with ∞ as a leg exactly at c = 1/N.</td></tr></table></div>
+</section>
+
+<footer>Generated by <span class="mono">scripts/bsdview.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/bsd.axioms.out</span>. The counts and the pictures are made in this page.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+// the BSD page (scripts/bsdview.py)
+const num = x => x.toLocaleString('en-US'), md = (a, p) => ((a % p) + p) % p, LIM = 5000, PR = (() => { const s = new Uint8Array(LIM + 1), r = []; for (let i = 2; i <= LIM; i++){ if (s[i]) continue; r.push(i); for (let j = i * i; j <= LIM; j += i) s[j] = 1; } return r; })();
+// y² + a₃y = x³ + a₂x² + a₄x + a₆; conductor, sign, rank (Cremona's tables)
+const CV = [{n: 'y² + y = x³ − x²', c: [-1, 1, 0, 0], N: 11, w: 1, r: 0, k: 's1'}, {n: 'y² + y = x³ − x', c: [0, 1, -1, 0], N: 37, w: -1, r: 1, k: 's2'}, {n: 'y² + y = x³ + x² − 2x', c: [1, 1, -2, 0], N: 389, w: 1, r: 2, k: 's3'}, {n: 'y² + y = x³ − 7x + 6', c: [0, 1, -7, 6], N: 5077, w: -1, r: 3, k: 's4'}];
+function trace([a2, a3, a4, a6], p){ if (p === 2){ let c = 1; for (let x = 0; x < 2; x++) for (let y = 0; y < 2; y++) if (md(y * y + a3 * y - (x ** 3 + a2 * x * x + a4 * x + a6), 2) === 0) c++; return 3 - c; } const q = new Uint8Array(p); for (let x = 1; x <= p >> 1; x++) q[x * x % p] = 2; q[0] = 1; let s = 0; for (let x = 0; x < p; x++) s += q[md(((4 * x + 4 * a2) * x + 4 * a4) % p * x + 4 * a6 + a3 * a3, p)]; return p - s; }
+CV.forEach(e => { e.a = {}; PR.forEach(p => { e.a[p] = trace(e.c, p); }); });
+{ const S = CV.map(e => { let v = 0; const pts = []; PR.forEach((p, i) => { v += Math.log((p + 1 - e.a[p]) / p); if (p >= 11 && (i % 6 === 0 || p < 200)) pts.push([Math.log(p), Math.exp(v), `${e.n}, up to ${p}: ${Math.exp(v).toFixed(2)}`]); }); e.prod = Math.exp(v); return {pts, line: true, r: 0, color: `var(--${e.k})`}; });
+  plot($('prod'), {w: 760, h: 330, aria: 'the product of point counts', x: {min: Math.log(11), max: Math.log(5000), log: true, label: 'X', ticks: [11, 30, 100, 300, 1000, 5000].map(Math.log), fmt: v => num(Math.round(Math.exp(v)))}, y: {min: 1, max: 3000, log: true, label: 'product', ticks: [1, 10, 100, 1000]}, series: S});
+  $('prodk').innerHTML = CV.map(e => `<span><svg viewBox="0 0 12 12"><rect y="4" width="12" height="4" rx="2" fill="var(--${e.k})"/></svg>rank ${e.r}: ${e.n}</span>`).join(''); }
+
+// L^{(r)}(1)/r! = 2 Σ aₙ/n · G_r(2πn/√N) with G_0(x) = e^{−x}, G_r(x) = 1/(r−1)! ∫₀^∞ e^{−x e^u} u^{r−1} du, once the lower coefficients vanish
+function coeffs(e, M){ const A = new Float64Array(M + 1); A[1] = 1; const spf = new Int32Array(M + 1); for (const p of PR){ if (p > M) break; for (let j = p; j <= M; j += p) if (!spf[j]) spf[j] = p; } for (let n = 2; n <= M; n++){ const p = spf[n]; let m = n / p, q = p; while (m % p === 0){ m /= p; q *= p; } A[n] = m > 1 ? A[m] * A[q] : q === p ? e.a[p] : e.a[p] * A[q / p] - (e.N % p === 0 ? 0 : p) * A[q / p / p]; } return A; }
+function G(r, x){ if (r === 0) return Math.exp(-x); const n = 1200, h = 7 / n; let s = 0; for (let i = 0; i <= n; i++){ const u = i * h, f = Math.exp(-x * Math.exp(u)) * u ** (r - 1); s += f * (i === 0 || i === n ? 1 : i & 1 ? 4 : 2); } return s * h / 3 / [1, 1, 2][r - 1]; }
+{ const lead = []; $('tay').innerHTML = '<tr><th>curve</th><th>rank</th><th>L(1)</th><th>L′(1)</th><th>L″(1)/2</th><th>L‴(1)/6</th></tr>' + CV.map(e => { const M = Math.ceil(38 * Math.sqrt(e.N) / (2 * Math.PI)) + 5, A = coeffs(e, M), cell = r => { if (r > e.r) return '<td class="no"></td>'; if ((r - (e.w === 1 ? 0 : 1)) % 2 !== 0) return '<td class="no">0, sign</td>'; let s = 0; for (let n = 1; n <= M; n++) s += A[n] / n * G(r, 2 * Math.PI * n / Math.sqrt(e.N)); s *= 2; if (r === e.r) lead.push(s); return r === e.r ? `<td><b>${s.toFixed(8)}</b></td>` : `<td class="no">${Math.abs(s) < 1e-12 ? 'below 10⁻¹²' : s.toExponential(1)}</td>`; }; return `<tr><td>${e.n}</td><td>${e.r}</td>${[0, 1, 2, 3].map(cell).join('')}</tr>`; }).join(''); $('tay').dataset.lead = lead.map(x => x.toFixed(8)).join(','); }
+
+// multiples of (0, 0) on y² + y = x³ − x, exactly, on Y² = X³ − 16X + 16 with X = 4x (the Lean's height is for curves of this form)
+const bg = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; }, fr = (n, d) => { if (d < 0n){ n = -n; d = -d; } const g = bg(n, d) || 1n; return [n / g, d / g]; };
+const fs = (a, b) => fr(a[0] * b[1] - b[0] * a[1], a[1] * b[1]), fm = (a, b) => fr(a[0] * b[0], a[1] * b[1]), fd = (a, b) => fr(a[0] * b[1], a[1] * b[0]);
+function addP(P, Q){ const [x1, y1] = P, [x2, y2] = Q, same = x1[0] === x2[0] && x1[1] === x2[1]; const l = same ? fd(fs(fm([3n, 1n], fm(x1, x1)), [16n, 1n]), fm([2n, 1n], y1)) : fd(fs(y2, y1), fs(x2, x1)); const x = fs(fs(fm(l, l), x1), x2); return [x, fs(fm(l, fs(x1, x)), y1)]; }
+const blog = n => { const s = (n < 0n ? -n : n).toString(); return n === 0n ? -Infinity : Math.log(+('0.' + s.slice(0, 17))) + s.length * Math.LN10; }, hgt = x => Math.max(blog(x[0]), blog(x[1]), 0);
+{ const P = [[0n, 1n], [4n, 1n]], M = [null, P]; for (let n = 2; n <= 40; n++) M.push(addP(M[n - 1], P)); let D = P; for (let i = 0; i < 7; i++) D = addP(D, D); const px = Q => fd(Q[0], [4n, 1n]), hc = hgt(px(D)) / 128 ** 2, xs = q => { const [n, d] = fd(q, [4n, 1n]); return d === 1n ? String(n) : n + '/' + d; };
+  $('mult').innerHTML = '<tr><th>n</th><th>x-coordinate of nP</th><th>digits</th></tr>' + [1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 30].map(n => { const t = xs(M[n][0]); return `<tr><td>${n}</td><td>${t}</td><td>${t.replace(/[^0-9]/g, '').length}</td></tr>`; }).join('');
+  plot($('hplot'), {aria: 'height of nP against n squared', x: {min: 0, max: 1600, label: 'n²'}, y: {min: 0, max: Math.ceil(hc * 1600 / 10) * 10 + 5, label: 'logarithmic size of x(nP)'}, series: [{pts: [[0, 0], [1600, hc * 1600]], line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: M.slice(1).map((Q, i) => [(i + 1) ** 2, hgt(px(Q)), `n = ${i + 1}: ${hgt(px(Q)).toFixed(2)}`]), r: 3.2, color: 'var(--s1)'}]});
+  $('hcap').textContent = `The slope of the dashed line is the canonical height, about ${hc.toFixed(4)}, read off 128P`; $('hplot').dataset.h = hc; }
+
+// ---- congruent numbers
+const isP = n => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; }, sqf = n => { for (let i = 2; i * i <= n; i++) while (n % (i * i) === 0) n /= i * i; return n; };
+function count(m, t, c){ let r = 0; for (let z = 0; c * z * z <= m; z++) for (let y = 0; t * y * y + c * z * z <= m; y++){ const s = m - t * y * y - c * z * z, x = Math.round(Math.sqrt(s)); if (x * x === s) r += (x ? 2 : 1) * (y ? 2 : 1) * (z ? 2 : 1); } return r; }
+function family(n){ const m = n % 8; if (m === 5 || m === 6 || m === 7) return [1, `${n} leaves remainder ${m} when divided by 8`]; if (n === 1) return [-1, 'Fermat']; if (n === 2) return [-1, 'by Fermat’s descent']; if (isP(n) && m === 3) return [-1, `${n} is a prime with remainder 3`]; if (n % 2 === 0 && isP(n / 2) && n / 2 % 8 === 5) return [-1, `${n} is twice a prime with remainder 5`];
+  for (let p = 3; p * p <= n; p++) if (n % p === 0){ const q = n / p; if (q !== p && isP(p) && isP(q) && p % 8 === 3 && q % 8 === 3) return [-1, `${n} = ${p} · ${q}, two primes with remainder 3`]; break; } return [0, '']; }
+function triangle(n){ for (let m = 2; m <= 1400; m++) for (let k = 1 + (m & 1 ? 1 : 0); k < m; k += 2){ let a = m * k; const b = (m - k) * (m + k), g = a * b; if (g % n) continue; const s = Math.round(Math.sqrt(g / n)); if (s * s * n === g && gc(m, k) === 1) return [m * m - k * k, 2 * m * k, m * m + k * k, s, m, k]; } return null; }
+const gc = (a, b) => b ? gc(b, a % b) : a, fq = (a, b) => { const g = gc(a, b); return b / g === 1 ? String(a / g) : a / g + '/' + b / g; };
+function drawCong(){ const n0 = Math.min(100000, Math.max(1, Math.round(+$('cn').value) || 1)), n = sqf(n0), [f, why] = family(n), odd = n % 2, m = odd ? n : n / 2, t = odd ? 2 : 4, a = count(m, t, 8), b = count(m, t, 32), T = triangle(n), tun = a === 2 * b; let k = Math.round(Math.sqrt(n0 / n));
+  $('congf').dataset.s = JSON.stringify({n, f, tun, T});
+  const verdict = f === 1 ? '<b style="color:var(--sealed)">congruent, proved</b>' : f === -1 ? '<b style="color:var(--open)">not congruent, proved</b>' : T ? '<b style="color:var(--sealed)">congruent: here is a triangle</b>' : `<b>${tun ? 'congruent' : 'not congruent'}, by Tunnell’s test, which rests on a hypothesis in the tree</b>`;
+  $('congf').innerHTML = `<div class="kv"><span>area</span><b>${num(n0)}${n0 !== n ? `, which is ${n} · ${k}²: the same question as ${n}` : ''}</b><span>answer</span>${verdict}<span>reason</span><b>${f ? why : T ? 'the triangle' : 'two counts of points'}</b><span>curve</span><b>y² = x³ − ${num(n * n)}x</b><span>Tunnell’s test</span><b>#{x² + ${t}y² + 8z² = ${m}} = ${a}, #{x² + ${t}y² + 32z² = ${m}} = ${b}: ${tun ? 'first is twice second, so congruent' : 'first is not twice second, so not congruent'}</b><span>triangle</span><b>${T ? `${fq(T[0] * k, T[3])}, ${fq(T[1] * k, T[3])}, ${fq(T[2] * k, T[3])}` : f === -1 || (!f && !tun) ? 'none' : 'none in the range searched here. The proof says that one exists, not how large it is'}</b></div>${n === 157 ? '<p class="note" style="margin:10px 0 0">For 157 Don Zagier found the simplest triangle. Its hypotenuse is a fraction with more than 40 digits above and below the line.</p>' : ''}`;
+  if (!T){ $('tri').innerHTML = `<svg viewBox="0 0 420 240" role="img" aria-label="no triangle"><text x="210" y="124" text-anchor="middle" font-size="14" fill="var(--muted)">no triangle to draw</text></svg>`; return; }
+  const [p, q, h, s] = T, A = p * k / s, B = q * k / s, sc = Math.min(300 / Math.max(A, B), 170 / Math.min(A, B)), wA = Math.max(A, B) * sc, hB = Math.min(A, B) * sc, L = A >= B ? [p, q] : [q, p], x0 = 60, y0 = 205; $('tri').innerHTML = `<svg viewBox="0 0 420 240" role="img" aria-label="a right triangle of area ${n0}"><path d="M${x0},${y0}h${wA}l${-wA},${-hB}Z" fill="var(--s1)" fill-opacity=".14" stroke="var(--s1)" stroke-width="2"/><path d="M${x0},${y0 - 12}h12v12" fill="none" stroke="var(--s1)"/><text x="${x0 + wA / 2}" y="${y0 + 22}" text-anchor="middle" font-size="14" fill="var(--ink)">${fq(L[0] * k, s)}</text><text x="${x0 - 8}" y="${y0 - hB / 2}" text-anchor="end" font-size="14" fill="var(--ink)">${fq(L[1] * k, s)}</text><text x="${x0 + wA / 2 + 12}" y="${y0 - hB / 2 - 8}" font-size="14" fill="var(--ink)">${fq(h * k, s)}</text><text x="${x0 + wA * .27}" y="${y0 - hB * .22}" text-anchor="middle" font-size="13" fill="var(--muted)">area ${n0}</text></svg>`; }
+$('cn').addEventListener('input', drawCong); document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { $('cn').value = b.dataset.n; drawCong(); }));
+drawCong();
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>
