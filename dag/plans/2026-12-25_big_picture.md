@@ -5322,3 +5322,17 @@ Tom: "okay chase and prove this", "Build them". `PastExtremal/{SerreTrace, Cycli
 **What it teaches.** The equidistribution of the supersingular spectra is a count of cyclic self-isogenies, and the Hecke relation that organizes them is an identity of integer polynomials.
 
 **Where it stops.** `CycDiag`: the network's entry as a root multiplicity of `Φ_ℓ(j(x), Y)`, then `resultant_eq` read mod `p`.
+
+### 10.173 The 28th: one Frobenius
+
+Tom: "join it all up". `CMTorus/HodgeTateJoins` (21 theorems with `#print axioms`, standard axioms, built under memguard); note 7 §9.
+
+**One Frobenius.** The model's Frobenius of trace `a` and degree `q`, whose root `π` is the hole's shape, is the Frobenius of every other part of the tree:
+- complex multiplication by `π` on the corner torus of the shape `π − a` (`root_mem_endSet`, `frob_pullback`);
+- in a cyclic basis, the Galois Frobenius on `E[ℓ]` (`galois_companion`), with the same relation `σ² − tσ + p = 0` on the Tate module (`frobenius_quadratic_tate`);
+- with FLT's isogeny degree as its degree form, `d(m + nπ) = |m + nπ|²` (`deg_eq_normSq`);
+- with the Néron–Severi lattice as its Tate classes on `E × E`, cup product `ns(q, −a, 1)` (`tate_two_eq_NS`);
+- at the Satake angle: Tate's theorem holds exactly when `θ/π` is irrational (`hgen_iff_angle`), so the angles of ordinary curves are irrational (`ordinary_angle`);
+- at every state of the supersingular network, the Frobenius root of the state's value (`network_frobenius`).
+
+**What it teaches.** The positivity behind Hasse is one statement read three ways: FLT's degree, the norm of the corner torus, and the Hodge index of `E × E`.

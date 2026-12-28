@@ -13903,6 +13903,8 @@ import Vendor.Whole.Dec27.CMTorus.HodgeTate
 import Vendor.Whole.Dec27.CMTorus.AxiomsHodgeTate
 import Vendor.Whole.Dec27.CMTorus.HodgeTateCurves
 import Vendor.Whole.Dec27.CMTorus.AxiomsHodgeTateCurves
+import Vendor.Whole.Dec27.CMTorus.HodgeTateJoins
+import Vendor.Whole.Dec27.CMTorus.AxiomsHodgeTateJoins
 import Vendor.Whole.Dec27.ClosedLine.Axioms
 import Vendor.Whole.Dec27.ClosedLine.Breathing
 import Vendor.Whole.Dec27.ClosedLine.FullStep

@@ -1159,6 +1159,13 @@ same object:
   odd primes off `ABC` (`frey_isElliptic_iff`, `frey_corner`). Off Deuring's polynomial Tate's theorem holds for its
   powers (`frey_tate_deuring`), and abc bounds its discriminant by the primes where it leaves the corners
   (`abc_frey_corners`). Written up in [note 7 §8](docs/notes/07_every_state_a_curve.md).
+- **One Frobenius.** The model's Frobenius is complex multiplication on its corner torus
+  (`RH.CMTorus.HodgeRing.root_mem_endSet`), its degree form is FLT's isogeny degree (`deg_eq_normSq`), in a cyclic basis
+  it is the Galois Frobenius on `E[ℓ]` (`galois_companion`), and it satisfies the same relation on the Tate module
+  (`frobenius_quadratic_tate`). The Tate classes of `E × E` are the Néron–Severi lattice (`tate_two_eq_NS`). Tate's
+  theorem holds exactly when the Satake angle is an irrational multiple of `π` (`hgen_iff_angle`), and every state of
+  the supersingular network is a Frobenius root (`network_frobenius`). Written up in
+  [note 7 §9](docs/notes/07_every_state_a_curve.md).
 - **For the first object, every statement of the picture is a theorem.** The tree holds 86 theorems of the form "the
   Riemann hypothesis holds exactly when `X`", written in October and November with `X` a statement about holes, light
   cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of all 86 against the

@@ -5127,3 +5127,41 @@ From the FLT body: `ModularPolynomialData.dvd_resultant_of_mul` (`Φ_{ℓM}` div
 **Named, not proved.** `CycDiag p ℓ`: a loop of the cyclic matrix `c_m` of the network's step at `ℓ` sits at a class `x` with `Φ_{ℓ^m}(j(x), j(x)) = 0`. It follows from `resultant_eq` once the network entry `(y, x)` is the root multiplicity of `j(y)` in `Φ_ℓ(j(x), Y)` (the FLT body's ord-of-norm formulas, or `HeckeMatchLevelOne.geomFibreCount_one_of_dualPairCount` with the factorization over subgroups) and the relation is read mod `p` on the supersingular roots (`mem_ssJSet_of_mem_roots_fibrePoly`).
 
 **Triviality.** `resultant_eq` is an identity of integer polynomials whose two sides are built differently (a resultant against a product of modular polynomials); `diagPoly_ne_zero` is not true by construction (the leading coefficient at square `N` is not a unit). `serreMoments_of_cycDiag` is conditional on `CycDiag`, stated about the FLT body's matrix, not about the eigenvalues.
+
+## 144. One Frobenius: the corner joined to complex multiplication, Néron–Severi, FLT's degree, the Galois Frobenius, the Satake angle and the root, 2026-12-28
+
+Tom: "join it all up". `Vendor/Whole/Dec27/CMTorus/HodgeTateJoins.lean`, `RH.CMTorus.HodgeRing`, 21 theorems with `#print axioms`, standard axioms, built under `scripts/memguard.sh`. Written into note 7 §9; `docs/notes/check/EveryStateACurve.lean` now prints 67 headline theorems, all standard.
+
+**Found and used.**
+- `RH.CMTorus.HodgeLocus.endSet` (the endomorphisms of `E_τ`), `HodgeNS.Phi_mul`, `Phi_mem_Hdg`, `Hdg_one_eq_Phi` (§135).
+- `WeilPos` (`Nov07/WeilPositivity/HasseElliptic`): `frobeniusPoint`, `frobeniusTrace` (`t = d(1 + π) − 1 − q`), `frobenius_charPoly`, `frobeniusTrace_sq_le` (Hasse for `t` from FLT's positivity), `d_intCast`, `d_frobeniusPoint`, and FLT's degree `DualExist.d`, `d_para`, `q_line`.
+- `RH.FreyStitch.LAdicTrace`: `frobenius_quadratic_torsion`, `exists_linearIndependent_pair`, `torsionBasis`, `frobenius_smul_eq`; `TateModule`: `tateModule`, `tate_smul_apply`; `SpinCircle.spin_angle`.
+- `RH.LucasDiophantine.lucasU_rotation`, `lucasU_mul_sub_of_roots`, `map_lucasU`; `RH.PastExtremal.every_level_root`.
+
+**The joins.**
+- **Complex multiplication** (`root_mem_endSet`). The Frobenius root `π` is an endomorphism of the corner torus `ℂ/(ℤτ + ℤ)`, `τ = π − a`: `π·1 = τ + a`, `π·τ = −q`. This is the Deuring lift, in the model. On periods `π(xτ + y) = yτ + (ay − qx)` (`root_mul_period`). The model's Frobenius is the pullback of this multiplication (`frob_pullback`), and `frob² − a·frob + q = 0` (`frob_quadratic`).
+- **Néron–Severi** (`tate_two_eq_NS`). The Tate classes of degree 2 on `E²` are the rational points of `CMTorus`'s `NS = End ⊕ U` under `Φ`, with cup product `ns(q, −a, 1)`. On `End = ℤ + ℤτ` this is the norm `x² − axy + qy²` of `ℤ[π]`: Tate's theorem for `E × E` in its own form, in the model.
+- **FLT's degree** (`deg_frob_line`, `deg_eq_normSq`). For an elliptic curve over a finite field, `d(m + nπ) = m² + mnt + n²q = |m + n·holeShape q t|²`.
+- **The Galois Frobenius.**
+  - `galois_strict`: over `𝔽_p`, `t² < 4p`, from FLT's positivity and `4p` not a square.
+  - `galois_corner`: the corner is CM, with `π` as an endomorphism.
+  - `galois_companion`: on `E[ℓ]`, where Frobenius is not a scalar, a basis with `Frob b₀ = b₁`, `Frob b₁ = −p b₀ + t b₁`, the model's formulas.
+  - `frobenius_quadratic_tate`: `σ² − tσ + p = 0` on the Tate module.
+  - `galois_tate`: Tate's theorem in the model for the Galois trace, where `p ∤ t`.
+- **The Satake angle.**
+  - `hgen_iff_lucasU`: no power of `π/π̄` is one ⟺ no `U_d(a, q)` vanishes.
+  - `hgen_iff_angle`: at `a = 2√q cos θ` ⟺ no `sin dθ` vanishes, i.e. `θ/π` is irrational.
+  - `ordinary_angle`: the spin-circle angle of every ordinary curve over a finite field is an irrational multiple of `π`.
+- **The root.** `state_frobenius`: a state strictly inside the band has its shape as the eigenvalue of the model's Frobenius of trace its value. `network_frobenius`: the same at every state of the supersingular network at every prime level.
+
+**What it teaches.** There is one Frobenius. Its root is the hole's shape, it is complex multiplication on the corner torus, its matrix is the Galois Frobenius on `E[ℓ]`, its degree form is FLT's isogeny degree, its angle is the Satake angle, and its Tate classes on `E × E` are the Néron–Severi lattice. The positivity behind Hasse is one statement read three ways: FLT's degree is positive (Weil), the norm of the corner torus is positive, and the cup product of `E × E` has the Hodge index. `deg_eq_normSq` and `Phi_mul` identify them. Tate's theorem fails exactly when the Satake angle is a rational multiple of `π`.
+
+**Triviality.**
+- `state_frobenius`, `network_frobenius`, `galois_tate` and `tate_two_eq_NS` compose proved statements; the new content is the reading.
+- `frob_pullback`'s content is `root_mul_period`, that `π` is a root of `X² − aX + q`; the coefficient identity is `ring`.
+- `deg_frob_line`, `deg_eq_normSq`, `galois_strict`, `galois_companion`, `frobenius_quadratic_tate` and `hgen_iff_angle` carry content: FLT's parallelogram law, the cyclic vector on `E[ℓ]`, the Galois action on `T_ℓ`, Lucas's rotation formula.
+
+**Not here.**
+- `t = a_p`: the degree trace is the point-count trace given `#Fix(π) = d(1 − π)` (`frobeniusTrace_eq_traceOfFrobenius`), not proved.
+- A `ℤ_ℓ`-basis of `T_ℓ`: the companion basis is on `E[ℓ]`.
+- Eichler–Shimura: that the network's states are Frobenius traces of curves, not only of the model's Frobenius (the `WireWeil` doors' hypothesis).

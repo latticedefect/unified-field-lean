@@ -3,6 +3,7 @@ import Vendor.Whole.Dec27.CMTorus.HodgeNS
 import Vendor.Whole.Dec27.CMTorus.HodgeRingGrh
 import Vendor.Whole.Dec27.CMTorus.HodgeTate
 import Vendor.Whole.Dec27.CMTorus.HodgeTateCurves
+import Vendor.Whole.Dec27.CMTorus.HodgeTateJoins
 
 /-! Prints the axioms of the headline theorems of `docs/notes/07_every_state_a_curve.md`. Not a member of the build: run it
 from the repository root with `sh scripts/lean_queue.sh docs/notes/check/EveryStateACurve.lean`. Each line should print
@@ -64,3 +65,14 @@ from the repository root with `sh scripts/lean_queue.sh docs/notes/check/EverySt
 #print axioms RH.CMTorus.HodgeRing.frey_isElliptic_iff
 #print axioms RH.CMTorus.HodgeRing.frey_tate_deuring
 #print axioms RH.CMTorus.HodgeRing.abc_frey_corners
+#print axioms RH.CMTorus.HodgeRing.root_mem_endSet
+#print axioms RH.CMTorus.HodgeRing.frob_pullback
+#print axioms RH.CMTorus.HodgeRing.tate_two_eq_NS
+#print axioms RH.CMTorus.HodgeRing.deg_eq_normSq
+#print axioms RH.CMTorus.HodgeRing.galois_corner
+#print axioms RH.CMTorus.HodgeRing.galois_companion
+#print axioms RH.CMTorus.HodgeRing.frobenius_quadratic_tate
+#print axioms RH.CMTorus.HodgeRing.galois_tate
+#print axioms RH.CMTorus.HodgeRing.hgen_iff_angle
+#print axioms RH.CMTorus.HodgeRing.ordinary_angle
+#print axioms RH.CMTorus.HodgeRing.network_frobenius

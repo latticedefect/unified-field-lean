@@ -2,7 +2,7 @@
 
 Written 2026-12-27. Tom: "Prove it on Eⁿ", "Write the non-CM case", "how does it write to everything else? we have a
 lot", "make all the connections please, prove chase, and then write it up", "what else does it unlock", "it arhtium with
-teh galois, frobiene and all the communicaite addivitiy".
+teh galois, frobiene and all the communicaite addivitiy", "join it all up".
 
 **Where it sits.** This is the quadratic `X² − λX + q` of the [README](README.md) read once more, now as an elliptic
 curve. Its root in the upper half-plane is the shape `τ` of a torus `E_τ = ℂ/(ℤτ + ℤ)`. Note 6 ([the
@@ -219,6 +219,44 @@ over a number field:
 
 It is §3 with Galois in place of the complex structure.
 
+## 9. One Frobenius
+
+`HodgeTateJoins.lean`. Tom: "join it all up". The model's Frobenius of §8 is the Frobenius of every other part of the
+tree.
+
+- **The corner torus has complex multiplication by Frobenius** (`root_mem_endSet`). `π · 1 = τ + a` and `π · τ = −q` are
+  periods of `ℤτ + ℤ`, `τ = π − a`: the Deuring lift, in the model. The model's Frobenius is the pullback of
+  multiplication by `π` (`frob_pullback`), and it satisfies `X² − aX + q` (`frob_quadratic`).
+- **Tate's theorem for `E × E` is the Néron–Severi lattice** (`tate_two_eq_NS`). The Tate classes of degree 2 are the
+  rational points of `CMTorus`'s `NS = End ⊕ U` under `Φ` (§5). The cup product is `ns(q, −a, 1)`, which on
+  `End = ℤ + ℤτ` is the norm `x² − axy + qy²` of `ℤ[π]`.
+- **FLT's isogeny degree is the norm of the corner** (`deg_frob_line`, `deg_eq_normSq`). For an elliptic curve over a
+  finite field, FLT's degree on `ℤ[π]` is `d(m + nπ) = m² + mnt + n²q = |m + n·holeShape q t|²`, with `t` the degree
+  trace of `WeilPos`. FLT's positivity of `d` gives Hasse for `t` by the Weil route (`WeilPos.frobeniusTrace_sq_le`).
+  It is the positivity of the norm on the corner, the Hodge index of §5.
+- **The Galois Frobenius** (`RH.FreyStitch.LAdicTrace`, `RH.FreyStitch.TateModule`).
+  - Over `𝔽_p` the degree trace is strictly inside the band, since `4p` is not a square (`galois_strict`). Its corner is
+    CM, with `π` as an endomorphism (`galois_corner`).
+  - On `E[ℓ]`, where Frobenius is not a scalar, there is a basis in which the Galois Frobenius has the model's formulas
+    `α ↦ β`, `β ↦ −pα + tβ` (`galois_companion`).
+  - On the Tate module, `σ² − tσ + p = 0` (`frobenius_quadratic_tate`), the relation of `frob_quadratic`.
+  - Where `p ∤ t`, Tate's theorem holds in the model for the Galois Frobenius's own trace (`galois_tate`).
+- **The Satake angle.** No power of `π/π̄` is one exactly when no Lucas number `U_d(a, q)` vanishes
+  (`hgen_iff_lucasU`). At `a = 2√q cos θ` this says no `sin dθ` vanishes, i.e. `θ/π` is irrational (`hgen_iff_angle`,
+  through `RH.LucasDiophantine.lucasU_rotation`). So the Frobenius angle of every ordinary elliptic curve over a finite
+  field is an irrational multiple of `π` (`ordinary_angle`, on `RH.FreyStitch.spin_angle`).
+- **The root's states are Frobenius roots** (`state_frobenius`). A state of value `h` at `q`, strictly inside the band,
+  has its shape as the eigenvalue of the model's Frobenius of trace `h`. This holds at every state of the supersingular
+  network at every prime level (`network_frobenius`).
+
+So there is one Frobenius:
+- its root `π` is the shape of a hole;
+- it is complex multiplication on the corner torus;
+- in a cyclic basis its matrix is the Galois Frobenius on `E[ℓ]`;
+- its degree form is the norm of the corner;
+- its angle is the Satake angle;
+- its Tate classes are the Néron–Severi lattice.
+
 ## What it teaches
 
 - **The root is a statement about curves.** Both open targets say every state above the vacuum is an elliptic curve,
@@ -237,6 +275,9 @@ It is §3 with Galois in place of the complex structure.
   `Eⁿ` is the Hodge theorem at that corner, and Hasse is the band. Two halves do the work: Frobenius is multiplicative
   on the ring, and the ring is the sum of its types. The reading breaks only at the supersingular curves, where a power
   of Frobenius is a scalar.
+- **One Frobenius.** The model's Frobenius, the Galois Frobenius on `E[ℓ]` and `T_ℓ`, complex multiplication on the
+  corner torus, the Satake angle and the root's states are one object. The positivity behind Hasse reads the same three
+  ways: FLT's degree, the norm of the corner torus, and the Hodge index of `E × E`.
 
 ## The chase
 
@@ -283,6 +324,13 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
 | Frey Frobenius is a corner; its count | `frey_corner`, `frey_card_shape` | `HodgeTateCurves.lean` |
 | Frey Tate off `ABC` and Deuring | `frey_tate_deuring`, `frey_tate_of_ne_zero` | `HodgeTateCurves.lean` |
 | abc on the corners | `abc_frey_corners` | `HodgeTateCurves.lean` |
+| Frobenius root is CM on the corner torus; `frob` is its pullback | `root_mem_endSet`, `frob_pullback` | `HodgeTateJoins.lean` |
+| Tate classes on `E × E` = `NS` with `ns(q, −a, 1)` | `tate_two_eq_NS` | `HodgeTateJoins.lean` |
+| FLT's degree on `ℤ[π]` = norm of the corner | `deg_frob_line`, `deg_eq_normSq` | `HodgeTateJoins.lean` |
+| Galois Frobenius: strict band, CM corner, companion basis on `E[ℓ]`, relation on `T_ℓ` | `galois_strict`, `galois_corner`, `galois_companion`, `frobenius_quadratic_tate` | `HodgeTateJoins.lean` |
+| Tate for the Galois trace | `galois_tate` | `HodgeTateJoins.lean` |
+| Satake angle: Tate ⟺ `θ/π` irrational; ordinary angles | `hgen_iff_lucasU`, `hgen_iff_angle`, `ordinary_angle` | `HodgeTateJoins.lean` |
+| the root's states are Frobenius roots | `state_frobenius`, `network_frobenius` | `HodgeTateJoins.lean` |
 
 ## What is not proved
 
@@ -305,5 +353,12 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
 - **Supersingular curves.** `hgen` excludes them. There a power of Frobenius is a scalar, and `NS(E × E)` has rank 6,
   more than `h^{1,1} = 4`, so no complex torus models it.
 - **Serre's open image theorem** is cited. No Lean on disk states it.
+- **`t = a_p`.** The Galois Frobenius's degree trace `t` is the point-count trace `a_p` given one input,
+  `#Fix(π) = d(1 − π)` (`RH.FreyStitch.frobeniusTrace_eq_traceOfFrobenius`), which is not proved. Hasse for `a_p` itself
+  is proved by P2M's route (`RH.FreyStitch.hasse_bound`).
+- **A basis of `T_ℓ`.** The companion basis is built on `E[ℓ]`. The relation `σ² − tσ + p = 0` holds on all of `T_ℓ`,
+  but no `ℤ_ℓ`-basis of `T_ℓ` is constructed.
+- **Eichler–Shimura.** That the network's states are Frobenius traces of curves, and not only of the model's
+  Frobenius, is the hypothesis of the `WireWeil` doors.
 - **Other abelian varieties.** General abelian varieties are not treated. OpenAI's result 032 covers the CM ones; its
   Lean is not on disk.
