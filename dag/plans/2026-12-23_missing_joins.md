@@ -5840,3 +5840,48 @@ rungs, which separates the transition (`m = B/4`) from the Hagedorn point; the d
 circle (`RH.HeckeLeeYang.leeYang_circle`), which says where in the field a jump can sit, and the strict convexity of the charged
 gas (`RH.DensityFunctional.free_strictConvexOn`), which says that one prime's gas has no coexistence; `RH.RunningElectron.meeting_selects`
 is the coexistence plateau at a corner, for two convex laws on all of `ℝ`.
+
+## 168. The thesis's fixed-pair consumer, wired on the supersingular networks, 2026-12-28
+
+Tom: "fix it or find another route the wires and connects it". `Vendor/Whole/Dec28/SerreLaw/TwistedGram.lean`, `RH.SerreLaw`,
+19 theorems and 8 definitions, 5 with `#print axioms`, standard axioms, built under memguard.
+
+**Why not the tower.** The thesis's carrier `InvolutedHeckeTower` is a `sorry` definition (`SupersingularTowerInput.tower`); its
+FLTBase build of the carrier (`FLTBase/SSCarrier.lean`) and its consumer port (`rhclose_port`) never finished elaborating, and
+even `BrandtVEdgeTrace` pulls 719 modules, 160k lines (SpherePacking, PrimeNumberTheoremAnd), through broad hub imports. The
+tree's earlier ports of RHClose made the same call and went tower-free (`Nov01/RicciBrandt/IharaRicciOperator.lean`). The fixed-pair
+hypothesis is consumed in one step, `TwistedVFixedPairLimit.twistedClassError_tendsto_zero_of_fixedPairs`, which uses Tannery,
+a Ward bound and a summable majorant on the edges; the archimedean and horizon limits after it do not involve the tower.
+
+**What was there.** `FixedPair.fixedPair_error`, `cyc_eq_nmat`, `card_ssPlaces_le`, `level_tendsto` (§165); `Coprime.sum_roots_of`,
+`ss_roots_pow`; `HeckeMatrix.Nmat`; the FLT body's `dedekindPsi_prime_pow`. The thesis's `MovingDoubleSumConvergence`,
+`TwistedVFixedPairLimit`, `TwistedVEdgeTrace` (`twistKernel`, `twistedTraceGram`, `twistedClassError`), `PrimePowerLabelSupport`
+(`primePowerLabels`), `BrandtAllPrimePowerV` (`normalizedVEdge`, `massVHilbertGram_normalized_eq_sum`), `PolyaPeterssonEdge`
+(`primeEdgeLp`, `norm_sq_primeEdgeLp`), read in `intake/raw/thesis_rh/lean_flt_base/rhclose_port/RHClose/`.
+
+**The proof.**
+- **`tendsto_moving_double_sum_zero`**: the thesis's Tannery lemma, verbatim (Mathlib only).
+- **`netError_tendsto`**: `fixedPair_error` in the thesis's coordinates (teeth `(q, a)`, `V_{q^a}` the cyclic matrix).
+- **`nmat_colsum`**, **`trace_tt_le`**, **`abs_netError_le`**: once `q^a < p`, `V_{q^a} = N_{q^a}ᵀ` is nonnegative and its columns sum
+  to `ψ(q^a) ≤ 2q^a` (every root of `Φ_{q^a}(j(x), Y)` is a supersingular class), so `|Tr V_m V_n| ≤ h ψ(m) ψ(n)`, and with
+  `12h/(p − 1) ≤ 9/2` (class-number formula) the Ward bound `|vClassError(m, n)| ≤ 20mn`.
+- **`twistedNetError_tendsto`**: Tannery with the majorant `W(q, a) = q^a ‖e(q^a)‖`, summable when `Σ n‖e(n)‖ < ∞`, and any phases:
+  the twisted class error tends to `0`.
+- **`mass_gram`**, **`sum_labels`**, **`twistedTraceGram_tendsto`**: the mass Gram of the normalized edges is diagonal,
+  `Σ ‖e(q^a)‖²`, and the labels below `p` are the prime powers below `p`; so the twisted `V`-trace Gram of the networks tends to
+  `Σ_{n prime power} ‖e(n)‖²`.
+
+**What it teaches.** The networks carry the prime side of the explicit formula. Tested on any rapidly decaying family of edge
+vectors, their normalized trace Gram converges to the diagonal prime packing, with every cross term between different prime powers
+dying: the fixed-pair limit at work. For the Pólya edges the packing is `fullWeightedPrimeEnergy f = Σ_n (Λ(n)/√n) · ∫ Φ(w)Φ(w + log n)
+(f(w) − f(w + log n))² dw`.
+
+**Triviality.** The statement is for every edge family with `Σ n‖e(n)‖ < ∞` and every phase sequence; with `e = 0` it is empty, and the
+content is the uniformity, carried by the Ward bound. The thesis's own statement needs `Σ n⁵‖e(n)‖ < ∞`; the networks' bound is
+linear in each prime power, so `Σ n‖e(n)‖` suffices.
+
+**Not here.** The Pólya edges themselves in the tree (`primeEdgeLp` and its `summable_pow5_primeEdge_norm`, `PolyaWeightedJumpRapidTail`,
+556 lines; the tree's `RH.Thesis.Polya.Phi` is the same kernel, formula for formula), and the archimedean and horizon limits
+(`compactLowerHorizonPackingEnergy_tendsto_of_natCofinal`, `compactHorizonPairCovariance_tendsto_of_natCofinal`) that complete the
+thesis's `finiteResidual → cutoffResidual → Weil form`; the positivity of the residual, which its weld note says RH needs, is not
+addressed (RH is proved in the tree by the other roots).

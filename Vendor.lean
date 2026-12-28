@@ -15447,6 +15447,7 @@ import Vendor.Whole.Dec28.SerreLaw.Joins
 import Vendor.Whole.Dec28.SerreLaw.Coprime
 import Vendor.Whole.Dec28.SerreLaw.JointLaw
 import Vendor.Whole.Dec28.SerreLaw.FixedPair
+import Vendor.Whole.Dec28.SerreLaw.TwistedGram
 import Vendor.Whole.Dec28.Hysteresis.DoubleWell
 import Vendor.Whole.Dec28.Hysteresis.Ladder
 import Vendor.Whole.Dec28.Hysteresis.Axioms

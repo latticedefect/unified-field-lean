@@ -2176,6 +2176,15 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   the tree), the normalization from the class-number formula (`ratio_tendsto`, `12h/(p − 1) → 1`). The thesis's consumer
   `finiteResidual_tendsto_cutoff_of_ssFixedPairs` has no arithmetic hypothesis left; its tower is a `sorry` definition, so the
   chain is compared, not wired, and the positivity of its residual is still open there.
+  **The consumer, wired on the networks** (`Dec28/SerreLaw/TwistedGram.lean`). The one step of that chain which uses the tower,
+  `TwistedVFixedPairLimit.twistedClassError_tendsto_zero_of_fixedPairs`, is ported tower-free (its Tannery lemma verbatim) and
+  run on the supersingular networks. The networks satisfy a Ward bound, `|vClassError(m, n)| ≤ 20mn` for prime powers below
+  `p` (`abs_netError_le`: `V_{q^a} = N_{q^a}ᵀ` is nonnegative with column sums `ψ(q^a)`). So for every family of edge vectors
+  with `Σ n‖e(n)‖ < ∞` and every sequence of phases, the networks' twisted `V`-trace Gram tends to the diagonal prime packing
+  `Σ_{n prime power} ‖e(n)‖²` (`twistedTraceGram_tendsto`). For the thesis's Pólya edges (`primeEdgeLp`, summable by its
+  `summable_pow5_primeEdge_norm`) that limit is its `fullWeightedPrimeEnergy f`, the prime side of Weil's explicit formula in
+  Pólya's form. Left between this and its Weil form: the Pólya edges in the tree (the tree's `RH.Thesis.Polya.Phi` is the same
+  kernel) and the archimedean and horizon limits, which do not involve the tower.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

@@ -5648,3 +5648,17 @@ the confined well at `D = 4` (`ladder_loop`). Ramanujan's bound leaves one well 
 **What it says.** A gap is a place where a metastable phase can live and no wave does: the critical line is where the hole's well
 is born, the pole is where the wells are level, and Ramanujan and the Riemann hypothesis each say that nothing spectral sits in
 between.
+
+### 10.197 The 28th: the networks carry the prime side of the explicit formula
+
+Tom: "fix it or find another route the wires and connects it". `SerreLaw/TwistedGram.lean` (5 theorems with `#print axioms`,
+standard axioms, built under memguard).
+
+**What is proved.** The thesis's tower is a placeholder, so the one step of its chain that uses the tower was ported without it and
+run on the supersingular networks. The networks satisfy a Ward bound: the normalized trace of two prime-power Hecke operators
+`V_m V_n`, less its mass, is at most `20mn` (`RH.SerreLaw.abs_netError_le`). With the fixed-pair limit, Tannery's theorem then
+gives: for any family of edge vectors decaying fast enough and any phases, the networks' twisted trace Gram tends to the sum of the
+squared edge lengths over the prime powers (`twistedTraceGram_tendsto`).
+
+**What it says.** With the thesis's Pólya edges that sum is the prime side of Weil's explicit formula. The cross terms between
+different prime powers all die on the networks; what is left is the diagonal, one term per prime power.
