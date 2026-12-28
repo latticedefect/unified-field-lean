@@ -5540,3 +5540,42 @@ conjectures some `A` exists, so the clause `∀ A, WeilBody → B ≤ A w` is no
 derived: a part of a Galois-stable set need not be stable, so `π`'s coefficient field stays a hypothesis there. **Not here:** the
 occurrence; that the Weil multisets are unique (they are, the sizes separating the weights, but it is not needed).
 
+
+## 160. The Hecke relation at coprime levels, and Serre's law for two primes at once, 2026-12-28
+
+Tom: "Prove it" (the Hecke relation at coprime levels, for the thesis's `T_{q^a} T_{r^b}`). `Vendor/Whole/Dec28/SerreLaw/Coprime.lean`,
+`RH.SerreLaw`, 6 theorems with `#print axioms` and 6 lemmas, standard axioms, built under memguard.
+
+**What was there.** `HeckeRelation.resultant_eq`, `fib_resultant`, `roots_fib` (§154 and before); the FLT body's
+`ModularPolynomialData.dvd_resultant_of_mul`, `dedekindPsi_mul_of_coprime`, `evalAtJGen_injective`, and
+`mem_ssJSet_of_mem_roots_fibrePoly` (prime level only); `HeckeMatrix.nmat_rel`, `sum_roots`, `nmat_eq_cycMat`, `exists_ssPlace`;
+`EntryMult.entry_eq_rootMult`; `SquareDiag.diagPoly_map_of_lt`; `TraceBound.ss_evalAt_injOn`; `SupersingularSerre.card_ssPlaces_ge`,
+`level`, `vert`. The thesis's `ss_fixedPair_limit` (`RHClose/SupersingularTowerInput.lean`, `sorry`, "EXTERNAL INPUT") and
+`BrandtVEdgeTrace.vHeckeMatrix` (`V_q = T_q`, `V_{q^a} = T_{q^a} − T_{q^{a−2}}`).
+
+**The proof.**
+- **`resultant_coprime`**: at `X = j(q)`, sent to `K((q))` by `q ↦ q^M`, `Φ_M(j, Z)` splits over its cosets and the resultant's fibre
+  is `∏_z Φ_N(z, Y)`, monic of degree `ψ(M)ψ(N)`. `Φ_{MN}` divides it (the FLT body) and has degree `ψ(MN) = ψ(M)ψ(N)`, so the
+  quotient is `1`.
+- **`ss_roots_pow`**: by induction on `a` through `resultant_eq`, a root of `Φ_{q^{m+2}}(j, Y)` is a root of `Φ_{q^{m+1}}(z, Y)` for a
+  root `z` of `Φ_q(j, Z)`, which is supersingular by the FLT body's prime case.
+- **`nmat_mul`**: `resultant_coprime` read at `j(x)` and counted by root multiplicity at `j(y)`. The middle sum, over the roots of
+  `Φ_M(j(x), Z)`, is a sum over the classes (`sum_roots_of`, from `ss_roots_pow`).
+- **`trace_nmat_le`**: a diagonal entry `N_n(x, x)` is at most `ψ(n)`, and it is nonzero only where `j(x)` is a root of `Φ_n(X, X)`,
+  which is nonzero mod `p` and keeps its degree.
+- **`cycMat_mul_eq`**: the network's step is `N_ℓᵀ` (`entry_eq_rootMult`) and `c_a(N_qᵀ) = N_{q^a}ᵀ` (`nmat_eq_cycMat`), so
+  `N_{q^a}ᵀ N_{r^b}ᵀ = (N_{r^b} N_{q^a})ᵀ = N_{q^a r^b}ᵀ`.
+- **`pairTrace`**: on the networks at the levels for `qr` (the least prime `≥ j + qr + 5`), the trace is `Tr N_{q^a r^b}`. It is
+  bounded independently of the level when `(a, b) ≠ (0, 0)`, while `h → ∞`.
+
+**What it teaches.** Two primes do not interact on the supersingular networks: `c_a(T_q) c_b(T_r)` is one more cyclic operator,
+`N_{q^a r^b}`, whose loops are the roots of one fixed polynomial. A walk alternating non-backtracking steps at `q` and at `r` closes
+up as rarely as on the product of the two trees, where it closes only when both lengths are `0`. Since `c_a` integrates to
+`[a = 0]` against Plancherel, the joint moments tend to those of `μ_q ⊗ μ_r`. The reading, not stated in Lean: the eigenvalues at
+`q` and at `r` become independent, each with its own Plancherel law.
+
+**Triviality.** `a = b = 0` is the identity, and `b = 0` is the one-prime cyclic trace. New for `a, b ≥ 1`: the coprime relation
+over `ℤ`, the supersingular roots at prime powers, and the product of the two networks' matrices.
+
+**Not here.** The thesis's `vClassError` lives on its `InvolutedHeckeTower` (not built), normalized by `12/(p − 1)` for our `1/h`:
+compared, not wired. The same prime twice is Serre's law at one prime. The joint spectral measure, as a measure, is not stated.

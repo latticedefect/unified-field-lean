@@ -5532,3 +5532,16 @@ put every Frobenius root on its circle. For `GL_n` the variety is a unitary Shim
 not have. The Hilbert–Pólya operators in the tree are built from the zeros of `ζ` and of Artin `L`-functions and do not reach
 Satake parameters. AxiomMath's proof of the Weil conjectures in every dimension is compiling here (`Ports/AxiomWeil`).
 
+
+### 10.189 The 28th: two primes at once on the supersingular networks
+
+Tom: "Prove it". `SerreLaw/Coprime.lean` (6 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** At coprime levels the modular polynomials compose with no backtracking: `Res_Z(Φ_M(X, Z), Φ_N(Z, Y)) =
+Φ_{MN}(X, Y)` (`RH.SerreLaw.resultant_coprime`). Read mod `p` on the supersingular classes, the Hecke matrices at two different
+primes multiply into one: `c_a(T_q) c_b(T_r)` is the root-multiplicity matrix of `Φ_{q^a r^b}` (`cycMat_mul_eq`), and its trace is
+bounded at every level by `ψ(q^a r^b)` times the degree of `Φ_{q^a r^b}(X, X)` (`trace_nmat_le`). So per class it tends to zero
+unless `a = b = 0` (`pairTrace`): the thesis's fixed-pair input, a `sorry` there, at `q ≠ r`.
+
+**What it says.** Walks that alternate steps at two primes close up as rarely as on the product of the two trees. Read on the
+spectrum, the eigenvalues at `q` and at `r` become independent, each with its own Plancherel law.

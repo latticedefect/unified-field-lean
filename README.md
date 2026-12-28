@@ -1995,6 +1995,15 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   and `closure (networkVals ℓ) = band` at every prime; and the thesis's continuum limit, stated there as `True` by `rfl`,
   as a theorem: `SerreMoments q` with the closure equal to `RamanujanBand q` (`continuumLimit_genuine`, at `q = 3`
   `continuumLimit_three`).
+  Two primes at once (`Dec28/SerreLaw/Coprime.lean`): at coprime levels the Hecke relation has no backtracking term,
+  `Res_Z(Φ_M(X, Z), Φ_N(Z, Y)) = Φ_{MN}(X, Y)` over `ℤ` (`resultant_coprime`, from the FLT body's `dvd_resultant_of_mul` and
+  `ψ(MN) = ψ(M)ψ(N)`). Mod `p` the roots of `Φ_{q^a}(j, Y)` at a supersingular `j` stay supersingular (`ss_roots_pow`), so
+  `N_{r^b} N_{q^a} = N_{q^a r^b}` on the classes (`nmat_mul`) and `c_a(T_q) c_b(T_r) = N_{q^a r^b}ᵀ` on the networks
+  (`cycMat_mul_eq`), whose trace is at most `ψ(q^a r^b) · deg Φ_{q^a r^b}(X, X)` at every level (`trace_nmat_le`). So for primes
+  `q ≠ r`, `(1/h) Tr c_a(T_q) c_b(T_r) → [a = b = 0]` (`pairTrace`): walks alternating steps at two primes close up as on the
+  product of the two trees. That is the content of the thesis's `ss_fixedPair_limit` at `q ≠ r` (its `V_{q^a}` is `c_a(T_q)`), a
+  `sorry` there. Read on the joint spectrum (not stated in Lean): the eigenvalues at `q` and at `r` become independent, each with
+  its Plancherel law.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage
