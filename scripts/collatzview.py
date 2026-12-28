@@ -16,6 +16,7 @@ CITED = [('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/CycleDiv
          ('Dec27/Collatz/LoopPoint', ['drops_iff_loop', 'collatz_iff_loop']), ('Dec27/Collatz/Holonomy', ['holo_trace_eq_of_count']), ('Dec27/Collatz/EigenLattice', ['cycle_iff_balanced']),
          ('Dec27/Collatz/CycleBrandt', ['brandt_cycle_class_unconditional']), ('Dec27/Collatz/OneRunSteiner', ['no_leading_ones', 'steiner', 'one_run_no_cycle']),
          ('Dec27/Collatz/TwoRunSimons', ['tworun_simons', 'two_run_no_cycle', 'le_two_runs_trivial']),
+         ('Dec28/CollatzTable/CollatzTable', ['convergent_era', 'one_run_convergent', 'cycle_convergent']), ('Dec28/CollatzTable/TwoThreeFive', ['herschfeld_five', 'gap_five_no_cycle', 'nontrivial_cycle_gap_ge_seven']),
          ('Dec27/Collatz/LoopBench', ['same_count_test'])]
 
 BODY = r'''
@@ -57,6 +58,8 @@ BODY = r'''
     <li>With r runs there are fewer than (8 · 10¹³ · 3<sup>r</sup> (r + 1))² steps ({{cycle_runs}}). So for each r there are finitely many loops. The bound grows with r, and it has to: 1 → 2 → 1 walked t times is a loop with t runs ({{trivial_repeat_runs}}).</li>
     <li>Whatever the number of runs, the smallest element is bounded in terms of K ({{cycle_least_twoLogs}}), and, for every δ &gt; 0, in terms of 2<sup>δK</sup> by OpenAI's abc ({{cycle_least_le_abc}}).</li>
     <li>2<sup>K</sup> − 3<sup>m</sup> = 1 only for 4 − 3 and 2 − 1, by Levi ben Gershon in 1343 ({{gersonides}}). So every loop other than 1 → 2 → 1 has a prime p ≥ 5 dividing its gap, and at that prime a certain sum over the odd steps must vanish ({{nontrivial_cycle_prime}}).</li>
+    <li>2<sup>K</sup> − 3<sup>m</sup> = 5 only for 8 − 3 and 32 − 27, by Herschfeld in 1936 ({{herschfeld_five}}), and no pattern with those counts closes ({{gap_five_no_cycle}}). So every loop other than 1 → 2 → 1 has a gap of at least 7, and 1 → 2 → 1 walked twice has exactly 7 ({{nontrivial_cycle_gap_ge_seven}}).</li>
+    <li>If the smallest element is at least 2m², or if there is one run of five or more odd steps, K/m is a convergent of log₂ 3 ({{cycle_convergent}}, {{one_run_convergent}}). Those convergents are the eras of the <a href="hartnoll.html#two-s">billiard at the singularity</a>, started at log₂ 3 ({{convergent_era}}).</li>
   </ul>
   <p class="lede"><b>One run and two runs are settled.</b> A loop of one run of k odd steps needs the binary expansion of 3<sup>k</sup> to begin with k ones. The bound above leaves k ≤ 1.7 · 10¹³, and Steiner's
   argument of 1977 closes that range: from log 2 and log(3/2) to 36 digits and the 29 convergents of log 3/log 2, each checked in the kernel, 3<sup>k</sup> never begins with k ones for

@@ -14,12 +14,17 @@
 -- module Vendor/Whole/Dec23/ChemicalPotential/ChargedGas.lean 8d82829bbfbe19a2
 -- module Vendor/Whole/Dec24/GravityLaw/BianchiNine.lean a40870a9919f012a
 -- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic.lean 65e9700eb6385cda
+-- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Eras.lean 5f6a4e42a01f95fa
 -- module Vendor/Whole/Dec24/GravityLaw/Root/Complete.lean e53b2b695a16e160
 -- module Vendor/Whole/Dec24/GravityLaw/Root/Path.lean 1871d3d17fcf32a1
 -- module Vendor/Whole/Dec24/GravityLaw/WeylLaw/OnTable.lean beb1197c2d1944a3
+-- module Vendor/Whole/Dec24/PrimeLayer/DecayCone.lean e31de009fb74c2e5
 -- module Vendor/Whole/Dec25/NoEscape/Join.lean 453bb3cae8fd413e
+-- module Vendor/Whole/Dec25/RootIILimit/CausalWave.lean 916e068ae5d3e7ab
 -- module Vendor/Whole/Dec25/WaveEdge/Edge.lean ae9e06fd4385dde9
 -- module Vendor/Whole/Dec25/WeakCoupling/OnePrinciple.lean e098747290627e11
+-- module Vendor/Whole/Dec28/CollatzTable/CollatzTable.lean 91935f7c51d1c677
+-- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 16727d50c2742894
 'RH.GravityLaw.Root.RootI' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.BianchiNine.table_of_bianchiNine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.billiard_ergodic' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -30,6 +35,12 @@
 'RH.BilliardBound.heckeOp_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.WeylLaw.table_weyl_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.evolution_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimeLayer.cone_iff_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimeLayer.cone_iff_local_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimeLayer.cone_iff_no_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimeLayer.wave_cover_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimeLayer.rp_iff_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.linear_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.NoEscapeProof.noEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.waveEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FriedmannBilliard.beta_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -48,6 +59,8 @@
 'RH.HartnollTurok.btv_fixed_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HartnollTurokVacuum.vacuum_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HartnollTurokVacuum.window_below_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurokVacuum.universe_of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.GaussErgodic.era_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PrimonAverage.primonAverage_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PrimonAverage.primonAverage_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PrimonAverage.kink_third' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -55,6 +68,22 @@
 'RH.FabricEntropy.gas_summable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ChemicalPotential.ramanujan_iff_imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ChemicalPotential.photon_condenses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.convergent_era' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.cycle_convergent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.one_run_convergent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.table_area_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.weyl_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.circle_wall_is_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.cycle_reversed_by_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.table_is_half_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.two_three_hyperbolic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.spherical_primes_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.icosahedral_orbifold_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.herschfeld_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.gap_five_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.nontrivial_cycle_gap_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.two_three_five_cell_and_klein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.two_three_five_galois_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TurokRecent.cubic_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TurokRecent.ghost_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TurokRecent.ghost_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -65,4 +94,4 @@
 'RH.SharedLink.self_force' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.ae3_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YangMillsTheta.ymRenorm_zero_iff_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 31039 MB, largest Lean process 8539 MB, 27 s compiling, done
+memguard: lowest available 8059 MB, largest Lean process 3783 MB, 328 s compiling, done

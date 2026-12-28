@@ -61,6 +61,7 @@ CITED = {
     'ladder': [('Dec27/DoublingLadder/Ladder', ['doubling_ladder', 'step_stops'])],
     'collatz': [('Dec27/Collatz/CycleRuns', ['cycle_runs']), ('Dec27/Collatz/Words', ['density_not_drops']), ('Dec27/Collatz/EigenLattice', ['cycle_iff_balanced', 'mem_loop_legs_iff']),
                 ('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/OneRunSteiner', ['steiner', 'one_run_no_cycle']), ('Dec27/Collatz/TwoRunSimons', ['tworun_simons', 'two_run_no_cycle']),
+                ('Dec28/CollatzTable/CollatzTable', ['one_run_convergent', 'cycle_reversed_by_wall']), ('Dec28/CollatzTable/TwoThreeFive', ['gap_five_no_cycle', 'nontrivial_cycle_gap_ge_seven']),
                 ('Dec27/Collatz/LoopDen', ['cycle_iff_den_one']), ('Dec27/Collatz/LoopBench', ['same_count_test'])],
     'weil': [('Dec27/WeilCurves/WeilCurves', ['weilConjectures_curve'])],
 }
@@ -311,9 +312,12 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   {{two_run_no_cycle}}). Behind it, the loop point is one
   rational number, and a pattern carries a whole-number loop exactly when it is a whole number ({{cycle_iff_den_one}}); no count of the steps decides that, as two patterns with the same counts show
   ({{same_count_test}}).</p>
+  <p class="lede"><b>Two, three, five.</b> The gap 2<sup>K</sup> − 3<sup>m</sup> of a loop is never 5 ({{gap_five_no_cycle}}), so every loop but 1 → 2 → 1 has a gap of at least 7 ({{nontrivial_cycle_gap_ge_seven}}). The convergents of log 3/log 2
+  that Steiner's argument checks are the eras of the billiard at the singularity started at that number ({{one_run_convergent}}), and that billiard's circle wall runs a loop backwards ({{cycle_reversed_by_wall}}).
+  The <a href="hartnoll.html#two-s">Hartnoll–Yang page</a> draws both.</p>
   <div class="controls"><div class="ctl"><label for="rk">k = <b id="rkv"></b></label><input id="rk" type="range" min="1" max="60" value="5"></div></div>
   <div class="card" id="runf"></div>
-  <p class="not">The conjecture itself is open. It is exactly two statements, no second loop and no escape ({{collatz_iff}}), and neither is proved here. Loops with two or more runs are not ruled out.</p>
+  <p class="not">The conjecture itself is open. It is exactly two statements, no second loop and no escape ({{collatz_iff}}), and neither is proved here. Loops with three or more runs are not ruled out.</p>
 </section>
 
 <section id="all">
