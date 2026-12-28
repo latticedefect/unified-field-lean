@@ -15520,6 +15520,8 @@ import Vendor.Whole.Dec28.CarriedColour.Round
 import Vendor.Whole.Dec28.CarriedColour.TwoCycles
 import Vendor.Whole.Dec28.CarriedColour.Deficit
 import Vendor.Whole.Dec28.CarriedColour.CurrentTails
+import Vendor.Whole.Dec28.CollatzTable.CollatzTable
+import Vendor.Whole.Dec28.CollatzTable.TwoThreeFive
 import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
 import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin
 import Vendor.Whole.Dec28.SqrtNegSeven.SqrtNegSeven

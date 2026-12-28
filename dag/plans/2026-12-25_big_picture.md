@@ -5943,3 +5943,14 @@ Tom: "make it part of the tree". ym_gap's nine modules on the Ward identities of
 (`light_tails`).
 
 **What it says.** No moment of a twist's current tells light from gluons: they have one ceiling. What tells them apart is the deficit of colour (10.216), which light does not have.
+
+### 10.218 The 28th: Collatz walks the billiard's table, and five is not a gap
+
+Tom: "isn't there a big interactions with pi and 3:2 2:3 and collataz"; "can you join them prove them"; "and 2+3=5". `CollatzTable/{CollatzTable, TwoThreeFive}.lean` (35 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Hartnoll and Yang's table has area `π(1 − ½ − ⅓)`, the 2 and the 3 being the turns that fix its corners (`RH.CollatzTable.table_area_corners`), and it is half the triangle `(2, 3, ∞)` (`table_is_half_modular`). In that family the triangle lies on a sphere up to a third corner of 5, is flat at 6
+and hyperbolic from 7 on (`two_three_hyperbolic_iff`); `(2, 3, 5)` is the only spherical one with three different primes (`spherical_primes_unique`). A Collatz cycle with one run of at least five odd steps, or with least element at least `2m²`, has `K/m` at a convergent of `log₂ 3` (`one_run_convergent`, `cycle_convergent`), and the convergents are the eras of
+the billiard started at `log₂ 3` (`convergent_era`). The table's circle wall reverses a cycle (`cycle_reversed_by_wall`). And no Collatz cycle has gap `2^K − 3^m = 5` (`gap_five_no_cycle`), so every cycle other than `1 → 2 → 1` has gap at least 7 (`nontrivial_cycle_gap_ge_seven`).
+
+**What it says.** Steiner's theorem and the approach to a singularity use one list of numbers, the era lengths of `log₂ 3`: one as the fractions a loop would have to hit, the other as the bounces of the universe's shape between its long climbs. Small gaps can be struck off one equation at a time, `1` by Gersonides and `5` by Herschfeld;
+what no single equation gives is a bound for all of them, and there the conjecture's cycle half stays open.

@@ -6629,3 +6629,28 @@ Tom: "make it part of the tree". Nine modules by `scripts/ymgap_port/bring_in.py
 **Not brought in.** `SO3Lift`, whose `cube_bianchi` stands on OpenAI's whole construction; its identity is `cube_closes` here (§189).
 
 **Triviality.** The second moment follows from `current_tails` and was ym_gap's; the exponential moments are new. The bound is that of the corners, where what cancels between neighbours is already taken off.
+
+## 191. Collatz on Hartnoll and Yang's table, the 2, 3 and π of its corners, and no cycle has gap 5, 2026-12-28
+
+Tom: "isn't there a big interactions with pi and 3:2 2:3 and collataz", "and the involution of the torus", "can you join them prove them", "and 2+3=5", "the 2,35 proof more". `Vendor/Whole/Dec28/CollatzTable/{CollatzTable, TwoThreeFive}.lean`, `RH.CollatzTable`, 35 theorems
+with `#print axioms` (`Axioms.lean` beside them), standard, built under memguard.
+
+**What was there.** Steiner's and Simons's theorems on the convergents of `log₂ 3` (§182, §187); the irrationality of `log 3/log 2` (`RH.FifthsCircle.log_three_div_log_two_irrational`, 2026-11-21); the eras of the BKL map (`RH.GravityLaw.GaussErgodic.era_eq`, `epochs_eq`); the
+table's area `π/6` (`RH.GravityLaw.TwoDim.lintegral_table_density`) and the automorphism groups at its corners (`RH.CMTorus.HodgeLocus.card_aut_I`, `card_aut_ρ`); the triangle family with its areas at `5`, `7`, `8` (`RH.TriangleFamily`); the hole's triple `(2, 3, 5)` and the icosians
+(`RH.QueensKerr.cell_tfae`, `cell_icosahedral`); Gersonides and the gap primes (`RH.Collatz.nontrivial_cycle_prime`); the icosian tower (`RH.Collatz.frob_pow_eq_iff`); the crossover that reverses a boost (`RH.Collatz.crossover_reverses`).
+
+**In Lean.**
+- **`convergent_era`**: for irrational `u > 1` the convergents of `u` are read off its BKL history, one era at a time, the era lengths being the digits. **`one_run_convergent`**: a cycle of one run of `k ≥ 5` odd steps puts `K/m` at a convergent of `log₂ 3`; **`cycle_convergent`**: so does every cycle
+  whose least element is at least `2m²`. Steiner's search is a walk along one history of the billiard, the one started at `log₂ 3`.
+- **`table_area_corners`**: the table's area is `π(1 − 2/|Aut E_i| − 2/|Aut E_ρ|) = π(1 − ½ − ⅓)`; `area_eichler`: `π(1 − H(4) − H(3))`; `weyl_constant`: over `4π` it is `1/24`; **`table_is_half_modular`**: it is half the `(2, 3, ∞)` orbifold.
+- **`cycle_reversed_by_wall`**: the table's wall `|z| = 1`, the crossover `S` after the wall `x = 0` (`circle_wall_is_crossover`), turns a cycle's composite about its start, the boost by `−Λ`, into the boost by `Λ`.
+- **`two_three_spherical_iff`**, `two_three_flat_iff`, **`two_three_hyperbolic_iff`**: `(2, 3, n)` is spherical up to `5`, flat at `6`, hyperbolic from `7`. **`spherical_classification`**, **`spherical_primes_unique`**: `(2, 3, 5)` is the only spherical triple of three different primes.
+- **`herschfeld_five`**: `2^K = 3^m + 5` only at `(3, 1)` and `(5, 3)` (mod 64 and mod 17). **`gap_five_no_cycle`**: no cycle of any length has gap `5`; none of the `3 + 10` patterns closes. **`nontrivial_cycle_gap_ge_seven`**: every cycle other than `1 → 2 → 1` once round has gap at least `7`, and twice
+  round has exactly `7`.
+- `two_three_five_cell_and_klein` and `two_three_five_galois_bridge` put the tree's own theorems on `2, 3, 5` side by side: the hole in eight dimensions, the 120 icosians, `E₈`'s 30, Klein's identity; the golden periods of `ζ₅`, the orders of `2` and `3` in the tower, and the 5-part of a gap as `σ₂^K = σ₃^m`.
+
+**What it teaches.** Gap `1` is Gersonides, gap `5` is Herschfeld, `2`, `3`, `4`, `6` fail by parity and by 3; so the first gap a second cycle could have is `7`, and `1 → 2 → 1` already sits there when it is walked twice. Each excluded gap costs one exponential equation and a finite list of patterns. The equations
+`2^K − 3^m = D` have finitely many solutions for every fixed `D`, so what stays open is not any one gap but all of them at once, which is the size of the gap against `m`: the same statement on `log₂ 3` as in §182 and §187, and the billiard's history of `log₂ 3` is where that statement is read.
+
+**Triviality.** `convergent_era` is Mathlib's recursion once `era_eq` and `epochs_eq` are put in. `nontrivial_cycle_gap_hyperbolic` is `D ≥ 7` said on the triangle `(2, 3, D)`; the triangle group does not act on the cycle. §3 of `TwoThreeFive` is a conjunction of theorems that were there. Not put in: `gap_five_no_cycle`,
+`spherical_primes_unique`, and that a cycle's `K/m` must be a convergent. **Not here:** three or more runs; a gap of `7` or more; a lower bound on the eras of `log₂ 3`; which climb into the cusp a long era is.
