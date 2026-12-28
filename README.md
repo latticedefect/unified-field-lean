@@ -518,7 +518,12 @@ same object:
   fixes the whole system. Here each prime has a density, and the densities of the primes fix a Hecke wave
   (`RH.DensityFunctional.hohenberg_kohn`); the wave's `L`-function is `ζ(2σ)` times one functional of them
   (`wave_functional`); and the rank of an elliptic curve over ℚ is minus the residue, at the centre, of the excess of
-  its densities, with no hypothesis (`rank_density_curve_unconditional`).
+  its densities, with no hypothesis (`rank_density_curve_unconditional`). **The density, the chemical potential and the
+  fabric's hole are one formula** (`RH.DensityFabric`): the density of a prime is the tree's charged gas at the imaginary
+  potential `i(θ − θ_p)` (`density_pairZ`, `density_charge`), and it is `S_R/(S_L − 2πJ cos(θ − θ_p))` for the fabric's hole
+  of `p^{σ+½} + p^{½−σ}` (`density_fabric`). The gas's mean charge at a real potential is the same ratio of temperatures
+  (`meanCharge_temps`). Under Ramanujan's bound the gap never closes (`gap_pos_of_ramanujan`). At a real potential, Mermin's
+  minimum principle holds, and its minimum is the log of the force of the hole's off-shell free energy (`mermin_fabric`).
 - **Birch and Swinnerton-Dyer on the shtuka.** The savings of OpenAI's rank proof at all the primes are one change of
   the lattice `ℤ²`, balanced with infinity as a place exactly at the scale `1/N` (`quotInf_balancedInf_iff`). Its moduli
   is the points of the curve modulo `p`, glued by the graph of Frobenius, so the proof's local model is a shtuka with one
