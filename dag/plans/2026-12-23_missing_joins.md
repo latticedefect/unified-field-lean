@@ -4214,3 +4214,25 @@ Tom: "we have done this", to §104's "Not here", which said that `ℤ² ⊕ End`
 **Triviality.** `graph_powers_numbers` is `αⁱᾱⁱ = qⁱ`, and the positivity is `|Σ cᵢuⁱ|² ≥ 0` for `u` on the unit circle. The content is the identification of the two lattices.
 
 **Not here.** `ℤ² ⊕ End` against the rank proof's `Pic(E × E)` modulo numerical equivalence (its divisors have no intersection pairing in `RADCOM` to compare with, by the search); the Hodge classes on `Eⁿ` in codimension `≥ 2` as products of divisors (classical, not stated in the tree); OpenAI's result 032 (Lean at openai/math `0364b3e0`).
+
+## 107. The twist of SU(3) climbs and grows: a quark link for each plaquette, 2026-12-27
+
+Tom: "it climbs it twists and grows and make the SU3 know and keep going". `Vendor/Whole/Dec27/ColourClimb/{TurnSwap, ChargedSector, ColourClimb, TwistGrows}.lean`, `RH.ColourClimb`, 70 theorems with `#print axioms`, standard axioms.
+
+**What was there.** The climb of the twist (`DefectClimb/CodeWords.lean`, on `RH.ToricCode.FluxBox`, Dec25) is for a central `z` with `z² = 1`. For an odd number of colours there is none (`RH.CentreFlux.fluxZ_odd`), so for SU(3) it said nothing. The states that the full centre leaves alone were there for every SU(N) (`RH.CentreFlux.TwistN`, `neutralZ`, `boxZ_double_le_neutral`, Dec24), and so was the axis exchange for `z² = 1` (`RH.ToricCode.tw_swap`). An area law at strong coupling for every SU(N) was there too, with the constant `1152 (1 − e^{−2β})` (`centre_deficit_area`, `wilson_area_strong_su`).
+
+**It twists: read backwards, a twist is its inverse.** A face with its two directions exchanged has the inverse holonomy, so a factor on it is inverted (`FaceTurn`). **`twZ_swap`**: the trace over `t` steps on `a × b × c` twisted by `z` is the trace over `a` steps on `t × b × c` twisted by `z⁻¹`. For SU(2) the two are one. For SU(3) the two trialities change places, and the sum over the centre stays (`neutralZ_swap`).
+
+**It climbs.** `chargedZ = boxZ − neutralZ`, the weight of the states that the centre turns. **`spectral_charged`**: it is a sum of powers of eigenvalues `≥ 0`. So doubling one side squares its share of the box and doubling both raises it to the fourth power (`charged_double`, `charged_plane`). **`charged_climbs`**: from one box with defect at most `1/16`, at most `(1/15)^{4^k}` after `k` doublings; **`climbs_everywhere`**: for every SU(N), where `SmallBox` holds, and with no hypothesis for `β ≤ 1/14`.
+
+**It grows.** Strong coupling, every plaquette in, `N ≥ 3`, the constants the same for every `N`. `E` is the cost of a quark on one link.
+- **`charged_low`**: a charged state of the full step pays a quark link in every layer of the cube (§102's `twist_colour`; the weight of the spatial plaquettes does not see the centre).
+- **`twist_area`**: on `T × A × 2L₀ × 2L₀` the charged share is at most `e^{−(1−ε) E T A}`, for every doubling.
+- **`twist_grows`**: on the slice `A × 2L₀ × 2L₀` a charged state's mass is at least `(1 − ε) E A`, less `log(16/15)`: one quark link for each unit of length.
+- `charged_pos`, `charged_pos_box`: the charged sector is not empty. **`twist_angle`**: as a hole with the horizons `boxZ − chargedZ` and `chargedZ` the twist has an angle of at least `½((1 − ε) E T A − log 2)`.
+
+**What it teaches.** The glueball and the twist are made of the same link. The glueball closes on itself, so it weighs four and stops there. The twist cannot close, so it weighs the side and grows with it. That is the difference between a mass and a string.
+
+**Triviality.** The climb is that a sum of powers is at most squared when the period doubles. The rate comes from the first box, where the vacuum's share is paid once (§99). New are the exchange of sides for a twist of any order, that the charged sector is a sum of powers, and the rate of one quark link; the tree's rate for SU(2) on a slab was `log(15/8)/(2L₀²)`.
+
+**Not here.** A slice whose thickness grows with the rest: `L₀` is fixed with `ε`, and on thicker slices the tree has only the area law with the constant that is not sharp. A bound of the tension from above. Weak coupling.

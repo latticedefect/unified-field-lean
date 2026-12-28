@@ -4878,3 +4878,19 @@ Tom: "we have done this", to a record that said no body in the tree builds divis
 The rank proof's own divisors on `E × E` and `Eⁿ`, and the Hodge index on Pic of a surface from the 1st (`Nov01/Hodge` §3), are the other two bodies with the surface.
 
 **What is not proved.** That lattice against the rank proof's `Pic(E × E)`, which has no intersection pairing to compare with, and the Hodge classes on `Eⁿ` in codimension two or more.
+
+### 10.136 The 27th, LXIV: the twist of SU(3) climbs and grows
+
+Tom: "it climbs it twists and grows and make the SU3 know and keep going". `ColourClimb/` (70 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**The hole in the earlier climb.** The climb of the twist was proved for a twist that squares to one. SU(3) has none, so there it was a statement about nothing (`fluxZ_odd`).
+
+**The twist.** The centre of SU(3) turns by a third. A face read the other way round carries the inverse turn, so exchanging the two sides of the twist's plane exchanges the two trialities (`twZ_swap`), and what the centre leaves alone does not change (`neutralZ_swap`).
+
+**The climb.** The rest is a sum of powers (`spectral_charged`), so each doubling of both sides takes its share to the fourth power, for every number of colours (`charged_climbs`, `climbs_everywhere`).
+
+**The growth.** At strong coupling, with every plaquette in, the twist costs one quark link for each plaquette of its area (`twist_area`), and a twisted state weighs one quark link for each unit of the side (`twist_grows`). As a hole its angle goes with the area (`twist_angle`).
+
+**What it says.** The glueball closes, so it weighs four links and no more. The twist cannot close, so it grows. Both are counted in the same quark link.
+
+**Where it stops.** The slice has a fixed thickness, and the coupling is strong.
