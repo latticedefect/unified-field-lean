@@ -485,9 +485,17 @@ same object:
   (`second_shell`). The swap of the two sheets under one code turns the Golay lattice into the Leech lattice, and the
   Riemann hypothesis is a statement about its shells, and that statement holds (`riemannHypothesis_iff_golayLock`,
   `RH.GolayTheta.golayLock`).
-- **Supersingular curves from one polynomial.** The trace of the Brandt matrix `B_{2^k}` at a prime level is the number
-  of roots of the diagonal of the modular polynomial `Φ_{2^k}(X, X)` that are supersingular there, by Hasse invariants
-  of fixed curves with complex multiplication (`ssRootsTwo_eq_coins`).
+- **Supersingular curves from one polynomial.** The diagonal of the modular polynomial of level 2 is
+  `Φ₂(X, X) = −(X − 8000)(X − 1728)(X + 3375)²` (`phi2_diag`): its roots are three fixed curves with complex multiplication. At every
+  prime `q ≥ 5`, `q ≠ 7`, twice the number of roots, with multiplicity, that are supersingular mod `q` is the coin formula
+  `(1 − χ₋₈) + 2(1 − χ₋₇) + (1 − χ₋₄)` (`ssRootsTwo_eq_coins`, by Hasse invariants), and at each of the 58 certified levels that number
+  is the trace of the Brandt matrix `B₂` (`trace_eq_ssRoots_167` and its fellows).
+- **The curve of discriminant −7 carries `(1 + √−7)/2`.** `y² = x³ − 35x − 98` has a 2-isogeny to itself: its kernel is `(t, 0)` with
+  `t² + 7t + 14 = 0`, and scaling by `u² = 2 + t` brings the quotient back. The map `ω` has degree 2, and one point of order 2 makes its
+  trace odd, so `ω² − ω + 2 = 0` and `2ω − 1` squares to `−7` (`RH.OggShtuka.exists_cm7_omega`, `exists_cm7_sqrt_neg_seven`), over every
+  algebraically closed field where 2 is not zero and the curve is elliptic. So Deuring's criterion holds in both directions for
+  `j = −3375` and `16581375`: such a curve has no point of order `p` exactly when `−7` is not a square mod `p`
+  (`deuring_criterion_neg3375`, `deuring_criterion_16581375`), as it did for `j = 8000, 287496, 54000`.
 - **Every prime needs its own dimension.** In OpenAI's geometry of bands, the radii between the two horizons of a
   prime's hole are a fundamental band for that prime, and holes stack (`holeBand_fundamental`, `stackBand_fundamental`).
   Two distinct primes can share neither one line nor one torus (`short_band_two_primes`, `no_common_torus`). Glued with
@@ -2640,6 +2648,7 @@ Further results, by subject:
 | On the proof path's own terms a Collatz loop is one of Penrose's benches at the time `Λ = K log 2 − m log 3`: its holonomy's boost is `sinh²(Λ/2)`, the vacuum's boost at `e^Λ` (the upper end of `bench_chain`), outside the band at every length, its trace the real Hecke pair `q^ρ + q^{1−ρ}` with `ρ` never on the critical line. The Collatz form of the record's test that an attack must see what does not commute: two four-step patterns with equal counts and equal traces, one a cycle and one not, so no predicate of the counts and no function of the traces decides cycles | `RH.Collatz.loop_boost`, `RH.Collatz.loop_boost_vacuum`, `RH.Collatz.loop_outside_band`, `RH.Collatz.loop_rho_ne_half`, `RH.Collatz.same_count_test`, `RH.Collatz.no_trace_criterion` | this project, on `RH.GravityLaw.RootIILimit.Heat.boost` and `RH.WaveDoors.Band` |
 | A failing gap prime for every one-run Collatz pattern (`k` odd steps, then `l` even) whose `3^k` does not begin with `k` ones in binary: the one-run pattern carries a cycle exactly when `2^{k+l} − 3^k ∣ 2^l − 1`, which forces `2^{k+l} − 2^l < 3^k`; otherwise its loop modification has a leg. The condition is one Diophantine statement on `log₂ 3`; the two-log bound excludes it past `k ≈ 1.7·10¹³`, and below `k = 5000` it holds only at `k = 1` | `RH.Collatz.one_run_cycle_iff`, `RH.Collatz.one_run_cycle_bits`, `RH.Collatz.one_run_failing_prime` | this project |
 | Steiner's theorem in the kernel: a Collatz cycle with one run of odd steps is `1 → 2 → 1`, so every other one-run pattern has a failing gap prime. `log 2` and `log (3/2)` to 36 digits from the series of `log (1 + 1/a)`; a best-approximation lemma for adjacent fractions of determinant `±1`; the 29 convergents of `log₂ 3` up to `q₂₈ = 52449289519716`, past the two-log bound `1.7·10¹³`; so for `2 ≤ k ≤ 1.7·10¹³`, `3^k` never begins with `k` ones in binary | `RH.Collatz.steiner`, `RH.Collatz.no_leading_ones`, `RH.Collatz.best_approx`, `RH.Collatz.one_run_failing_prime_all` | this project; R. Steiner (1977) |
+| Deuring's criterion for discriminant `−7`, both directions: over an algebraically closed field of characteristic `p ≠ 2, 7` a curve with `j = −3375` or `16581375` has no point of order `p` exactly when `−7` is not a square mod `p`; the square root of `−7` is `2ω − 1`, `ω` the 2-isogeny of `y² = x³ − 35x − 98` to itself, with `ω² − ω + 2 = 0` | `RH.OggShtuka.exists_cm7_omega`, `RH.OggShtuka.exists_cm7_sqrt_neg_seven`, `RH.OggShtuka.deuring_criterion_neg3375`, `RH.OggShtuka.deuring_criterion_16581375`, `RH.ClosedPolynomial.hasse_3375` | the criterion is Deuring's; the proof is this project's, on the Fermat tree's 2-isogenies, degree form and ordinarity criterion |
 
 ## What is open
 

@@ -5856,3 +5856,27 @@ our `CubeBoundAt` (`cubeBoundAt_iff_theirs`), and at the passage scale it bounds
 OpenAI's is (`RH.OpenaiLawBridge`). Three Yang–Mills constructions now sit on one lattice: ours, with the gap at strong coupling;
 OpenAI's, with existence; Alpöge and Sussman's, with the continuum limit, the coupling running at one loop, and the finite-size bound.
 What separates their theorem from our bounded correction is their proof of `CubeBound`, 794 modules on a newer Lean.
+
+### 10.212 The 28th: the curve of discriminant −7 carries (1 + √−7)/2
+
+From the reading of the tree behind `10.203`. `SqrtNegSeven/{SqrtNegSeven, Cm7Split}.lean` (12 theorems with `#print axioms`, standard
+axioms, built under memguard).
+
+**What is proved.** `x³ − 35x − 98 = (x − 7)(x² + 7x + 14)`. Divide `y² = x³ − 35x − 98` by the point `(t, 0)` of order 2, with
+`t² + 7t + 14 = 0`, and scale by `u² = 2 + t`: the curve comes back, so the quotient is an endomorphism `ω` (`RH.OggShtuka.cm7_omega`).
+Its degree is 2 (`cm7_omega_deg`), and 2 is not a square, so `ω` is not an integer and its trace `s` has `s² < 8`. It carries `(7, 0)` to
+the third point of order 2 and fixes that one, so `s` is odd. Hence `ω² − sω + 2 = 0` with `s = ±1` (`cm7_omega_charPoly`), and up to sign
+`ω = (1 + √−7)/2` (`exists_cm7_omega`), `2ω − 1 = √−7` (`exists_cm7_sqrt_neg_seven`). Where `−7` is a square mod `p` that gives a point of
+order `p` (`cm7_ordinary`, `cm28_ordinary`); with the inert half already in the tree, Deuring's criterion is an equivalence for
+`j = −3375` and `j = 16581375` (`deuring_criterion_neg3375`, `deuring_criterion_16581375`). The `sorry` that had stood since November in
+`RH.ClosedPolynomial.hasse_3375` is a proof, and the coin formula for the roots of `Φ₂(X, X)` holds at every prime `q ≥ 5`, `q ≠ 7`
+(`ssRootsTwo_eq_coins`).
+
+**What it says.** The inert half used the 7-isogeny, `√−7` itself, and the split half looked like the square of that map, a long
+certificate. The curve has a shorter motion: its ring contains all of `ℤ[(1 + √−7)/2]`, whose generator has norm 2, so the endomorphism to take is
+a step of the network at 2 from the curve to itself. A degree, the positivity of the degree form and one fixed point of order 2 determine
+it, with no composition of maps computed. That positivity is Hasse's, the same `t² < 4n` that puts Frobenius on its circle: here `n = 2`.
+
+**A reading, not proved.** `t² + 7t + 14` has two roots, so there are two such steps, `ω` and its conjugate, and they are the double root
+`(X + 3375)²` of `Φ₂(X, X)`; the third point of order 2, `(7, 0)`, starts the step to `j = 16581375`. Corrected the same pass: the README said
+the Brandt trace is this count at every prime level; in Lean that is at the 58 certified levels.
