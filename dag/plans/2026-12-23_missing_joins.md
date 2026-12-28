@@ -4331,3 +4331,17 @@ Tom: "Bound it from above. Prove the string's tension is at most one quark link;
 **Triviality.** `string_above` is a variational bound with one trial state. The content is that the trial state is moved exactly, in every volume, with a vacuum that nobody knows. `string_tension` is `string_above` beside `twist_grows`, once `10β ≤ ε E`.
 
 **Not here.** The bound from below on slices whose thickness grows. Weak coupling: the bound from above is proved up to `β = 1/2`, the one from below up to the `β₀` of `ε`.
+
+## 112. The start ratios multiply to one: every start rides the naive staircase, and the `r` is its height, 2026-12-27
+
+Tom: "Use the product", "Rework the chain so the start ratios multiply to one; aim for an r-free bound". `Vendor/Whole/Dec27/Collatz/CycleProduct.lean`, 10 theorems with `#print axioms`, standard axioms.
+
+**The product.** The run identity `run_step` of §110, multiplied along a list of runs, is `2^K · y · ∏ bⱼ = x · ∏ (3^{kⱼ}(bⱼ + 1) − 2^{kⱼ})` (**`runs_class`**), the general form of `tworun_class` (§105). On a cycle `y = x`, so the start ratios `bⱼ₊₁/bⱼ` multiply to one: `2^K ∏ bⱼ = ∏ (3^{kⱼ}(bⱼ + 1) − 2^{kⱼ})` (**`runs_ratios_one`**). This is the identity whose sizes gave `Λ < r/n₀` in `runs_cycle_heat`; the product was already in the chain at the closure.
+
+**The staircase.** Cut the runs after `j` of them (`runsFrom_append`). Then **`runs_staircase`**: `3^{mⱼ} n₀ ≤ 2^{Kⱼ} bⱼ` and `2^{Kⱼ} bⱼ n₀^j ≤ 3^{mⱼ} n₀ (n₀ + 1)^j`, that is `n₀ e^{−Λⱼ} ≤ bⱼ ≤ n₀ (1 + 1/n₀)^j e^{−Λⱼ}` with `Λⱼ = Kⱼ log 2 − mⱼ log 3` the heat of the first `j` runs. Each start is the least element carried up the naive staircase `3^{mⱼ}/2^{Kⱼ}`. **`cycle_staircase`** collects it for every cycle read from its least element.
+
+**Where the `r` is.** The product of the ratios is the last step of the staircase, `Λ_r = Λ`; it says nothing about the steps before. A run of `kⱼ` odd steps needs `2^{kⱼ} ≤ bⱼ + 1`, and `bⱼ` is `n₀ e^{−Λⱼ}`: the odd steps are paid for by the height `−Λⱼ` of the staircase, and the height can grow with every run (a run raises the next start by up to `(3/2)^{kⱼ}`). That height is the `r` of `cycle_runs`. And a bound with no `r` at all is false as stated for every cycle: `1 → 2 → 1` gone round `t` times is a cycle of `2t` steps read as `t` runs (**`trivial_repeat_runs`**). An `r`-free bound can only be for the least period.
+
+**What it teaches.** The product of the start ratios is the class of the cycle, and the class is one number; the staircase between the start and the closure is the rest of the cycle, and none of the class identities see it. To bound the least period without `r` one has to bound the staircase's height, and the sizes do not: the height is held down only by the divisibility of §103, `2^K − 3^m ∣ S`, which is a condition at the primes of `2^K − 3^m`, run by run.
+
+**Triviality.** `runs_class` multiplies `run_step`; `runs_staircase` is `runs_lower`, `runs_upper`, `runs_min` on a prefix; `trivial_repeat_runs` is arithmetic. **Not here:** an `r`-free bound for the least period.

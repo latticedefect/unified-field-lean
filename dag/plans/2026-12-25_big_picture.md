@@ -4940,3 +4940,11 @@ Tom: "Bound it from above. Prove the string's tension is at most one quark link;
 **What it says.** The glueball weighs four links from both sides, and now the string weighs one link for each unit of length from both sides. Both masses of the strongly coupled lattice are counted in the same quark link.
 
 **Where it stops.** The bound from above holds for every thickness, the one from below for a fixed one. The coupling is strong.
+
+### 10.141 The 27th, LXVI: the start ratios multiply to one, and the runs are the height of a staircase
+
+Tom: "Use the product", "Rework the chain so the start ratios multiply to one; aim for an r-free bound". `Collatz/CycleProduct.lean` (10 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Going round a Collatz loop, each run takes its start to the next, and the ratios of consecutive starts multiply to one (`runs_ratios_one`). Cut the loop after any number of runs: the start there is the loop's smallest number carried up the plain staircase of `×3/2` and `÷2` steps, to within a factor `(1 + 1/n₀)^j` (`runs_staircase`, `cycle_staircase`). The product of the ratios only fixes the top of the staircase, where it comes back down; the steps on the way up are free, and the number of runs is how high the staircase climbs. A loop gone round `t` times shows that the runs cannot be dropped from the bound for every loop: `1 → 2 → 1` round `t` times is `t` runs (`trivial_repeat_runs`).
+
+**What is not proved.** A bound on the shortest period of a loop that does not grow with its number of runs.
