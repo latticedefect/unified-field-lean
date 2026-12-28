@@ -4800,6 +4800,8 @@ Tom: "Prove it for every n", "Find the dual triangulation in closed form and pro
 
 **On the blocks.** For every number of zeros of a block of OpenAI's Artin operator and every window with `ĝ > 0` at them, the `m = 4` canonical form at the window's moment point is positive (`block_canonical4_pos`). The positivity uses only that the zeros are real and the weights positive: the critical line, on the moment curve.
 
+**Where it wires in.** The window's moment point is the `k = 1` row of the block's Hankel point, a point of the tree's amplituhedron `A_{N+1,1,4}` (`CanonicalPoint.block_point_canonical`), and the `M(1)` that divides every flag term is at most χ's Weil form (`chi_Mo_one_le_weilFormL`): the explicit formula sets the scale of the canonical form.
+
 ### 10.128 The 27th, LVI: the spatial plaquettes in, and the glueball weighs four links
 
 Tom: "now put the spatial plaquettes in and go". `ClosedLine/FullStep.lean` (19 theorems with `#print axioms`, standard axioms, built under memguard). This is the full step of the 4D lattice theory, SU(2), every plaquette in it.

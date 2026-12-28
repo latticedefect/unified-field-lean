@@ -13794,6 +13794,8 @@ import Vendor.Whole.Dec27.SyntheticRR.BCFWFour
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.BCFWFour
 import Vendor.Whole.Dec27.SyntheticRR.PositiveFour
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.PositiveFour
+import Vendor.Whole.Dec27.SyntheticRR.CanonicalPoint
+import Vendor.Whole.Dec27.SyntheticRR.Axioms.CanonicalPoint
 import Vendor.Whole.Dec27.HalfBalance.HalfBalance
 import Vendor.Whole.Dec27.ColourTime.ColourTime
 import Vendor.Whole.Dec27.SeedShell.FifthTurns
