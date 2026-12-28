@@ -1735,7 +1735,7 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   `≥ 0` at the zeros, so the canonical form of every block is positive (`block_canonical_pos`). At
   `m = 4` the piece spans the cyclic polytope on the degree-4 moment curve; each facet is the moment of the quartic vanishing at two
   pairs of consecutive zeros, which keeps one sign at the other zeros (Gale's evenness), so the window's moment point lies strictly
-  inside it (`RH.SyntheticRR.BlockCanonicalFour.block_facet_pos`); the `m = 4` canonical form of five zeros is `1/(∏ w · V₅) > 0`. Axes
+  inside it (`RH.SyntheticRR.BlockCanonicalFour.block_facet_pos`); the `m = 4` canonical form of five zeros is `1/(∏ w · V₅) > 0`, and of any number of zeros it is a closed-form sum over the boundary facets, each flag term of which carries its facet's sign: Lagrange interpolation writes every BCFW simplex as a signed sum over its faces, the interior faces cancel, and Gale's evenness on the boundary triangles gives the signs (`RH.SyntheticRR.PositiveFour.block_canonical4_pos`, `facetSum_pos`). Axes
   glued along a Dynkin tree by unit seams have `χ`
   equal to the lattice's determinant: `1` on the `E₈` tree, the `Gr(3, 8)` seed form, and `4` on the `D₄` star, each
   `Gr(3, 6)` half (`chi_E8_tree`, `det_A38`, `chi_D4_star`).

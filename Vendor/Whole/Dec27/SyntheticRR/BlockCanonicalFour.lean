@@ -18,14 +18,12 @@ vector. The tree had no `m = 4` canonical form (`RH.PositiveGeometry`, "Not here
   through the closing pair `{N, 0}` the same holds with the orientation of the cyclic order (`wrap_facet_pos`). With five or more
   zeros and positive weights every facet bracket is `> 0`: **the window's moment point lies strictly inside the cyclic polytope of
   its zeros** (`block_facet_pos`, `block_wrap_facet_pos`). These are the `m = 4` analogues of `BlockCanonical.edge_pos` and
-  `close_pos`; the facets are the physical poles of the `m = 4` canonical form (that its spurious poles cancel is not proved here).
+  `close_pos`; the facets are the physical poles of the `m = 4` canonical form (its spurious poles cancel: `BCFWFour.bcfw_eq`).
 * **Five zeros.** The canonical form is `1/(w₀ w₁ w₂ w₃ w₄ V₅(t₀, …, t₄))` at the moment point (`canonical4_five`), positive
   (`block_canonical4_five_pos`).
 
-**Not proved here: positivity for six or more zeros.** The BCFW terms take both signs at moment points, so positivity needs a
-triangulation of the dual polytope, as `BlockCanonical.fan_eq_dual` was for `m = 2`. Computed (Sage, not Lean): the sum over the
-pulling triangulation of the dual from the facet `{0, 1, 2, 3}` equals the BCFW sum at `n = 6, 7` (`6`, `17`, `34` simplices at
-`n = 6, 7, 8`), every term positive at an interior point.
+**Every number of zeros: `PositiveFour.canonical4_pos`, `PositiveFour.block_canonical4_pos`.** The BCFW terms take both signs at
+moment points; the canonical form is the closed-form sum over the boundary facets of `PositiveFour`, every term of which is signed.
 -/
 
 open RH.Thesis RH.FieldWeilLevels.Formula RH.FieldWeilLevels.ExplicitFormulaWindows

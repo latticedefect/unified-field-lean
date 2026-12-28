@@ -4789,3 +4789,13 @@ Searched for `z`, the FLT body had the curve itself: through its uniformization 
 **Where it is.** The corners `ρ` and `i`, and every integral attractor, the CM point of an over-extremal hole (`isImagQuad_attractor`); not `i·2^{1/4}` (`nsRank_sqrt`). On the Gowdy family the locus is where the shape `Q + ie^{−P}` is imaginary quadratic (`gowdy_hodge_locus`).
 
 **What is not proved.** The cycles on the surface themselves (the divisor count `ℤ² ⊕ End` is cited), and anything in codimension two or more.
+
+### 10.127 The 27th, LV: the `m = 4` canonical form is positive for every number of zeros
+
+Tom: "Prove it for every n", "Find the dual triangulation in closed form and prove positivity for all n in Lean". `SyntheticRR/{StokesFour, BCFWFour, PositiveFour}` (59 theorems, 36 with `#print axioms`, standard axioms, built under memguard).
+
+**The closed form.** At the moment point of positive weights on `N + 1 ≥ 5` increasing nodes, the BCFW sum of simplex forms is a sum over the boundary of the cyclic polytope, `Σ_inner B₄(i, i+1, j, j+1) − Σ B₄(0, i, i+1, N)`, and every term has the sign that makes the total positive (`canonical4_pos`, `facetSum_pos`). `B₄` of a facet is a sum over its 24 flags of ratios of facet brackets, moments of squares and the facet's quartic at the remaining zeros: the volume of the dual polytope as flag simplices over the boundary.
+
+**How.** Lagrange interpolation at a simplex's nodes writes its form as a signed sum over its faces (`stokes4`); the BCFW sum loses its interior faces by cancellation (`bcfw_eq`); and each flag's sign is Gale's evenness on a triangle of the boundary, carried up four levels of interpolation into the facet's Vandermonde (`B4_sign`).
+
+**On the blocks.** For every number of zeros of a block of OpenAI's Artin operator and every window with `ĝ > 0` at them, the `m = 4` canonical form at the window's moment point is positive (`block_canonical4_pos`). The positivity uses only that the zeros are real and the weights positive: the critical line, on the moment curve.
