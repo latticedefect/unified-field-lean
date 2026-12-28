@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """scripts/densityview.py — write dag/viewer/density.html: density functional theory's shape, on the primes.
 
-Tom 2026-12-28: "All four, BSD first"; 2026-12-24: "I sort of applied densitry function theomr what we use in chemsitry to this and it sort of worked".
+Tom 2026-12-28: "All four, BSD first", "line it up with our chemical potentials and also our fabric energy"; 2026-12-24: "I sort of applied densitry
+function theomr what we use in chemsitry to this and it sort of worked".
 The density of a prime; Hohenberg and Kohn's theorem for the Hecke waves; the rank as a residue of the densities, drawn for four curves; the Legendre
-transform between a charge and its potential; and what is missing. The frame, the reading of the Lean and the check of the axioms are
+transform between a charge and its potential; the density, the chemical potential's gas and the fabric's hole as one formula (DensityFabric.lean),
+drawn on one denominator; and what is missing. The frame, the reading of the Lean and the check of the axioms are
 scripts/notepage.py. Run from the repo root with /usr/bin/python3; `--axioms` asks Lean again."""
 import notepage as N
 from dec25view import need
@@ -14,16 +16,22 @@ HK, RK, LG, CG = DF + 'HohenbergKohn.lean', DF + 'Rank.lean', DF + 'Legendre.lea
 CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenvalue_of_density', 'hohenberg_kohn', 'hohenberg_kohn_rp', 'wave_functional']),
          ('Dec24/DensityFunctional/Rank', ['hasDerivAt_logL', 'rank_residue']), ('Dec24/DensityFunctional/RankJoins', ['wave_rank_residue', 'waveRank_spec']),
          ('Dec24/DensityFunctional/WeakBSDProof', ['rank_density_curve_unconditional']),
-         ('Dec24/DensityFunctional/Legendre', ['exists_potential', 'meanCharge_strictMonoOn', 'free_isGreatest', 'grand_isGreatest', 'hasDerivAt_free', 'free_strictConvexOn', 'free_min', 'hyFactor_legendre'])]
+         ('Dec24/DensityFunctional/Legendre', ['exists_potential', 'meanCharge_strictMonoOn', 'free_isGreatest', 'grand_isGreatest', 'hasDerivAt_free', 'hasDerivAt_potentialOf', 'free_strictConvexOn', 'free_min', 'hyFactor_legendre']),
+         ('Dec23/ChemicalPotential/ChargedGas', ['ramanujan_iff_imaginary', 'potential_temps', 'charge_law', 'photon_condenses']),
+         ('Dec28/DensityFabric/DensityFabric', ['density_charge', 'pairZ_real', 'density_pairZ', 'one_gas', 'poissonK_exp', 'density_temps', 'density_entropies', 'density_fabric', 'attractor_angle',
+                                               'exp_grand_cosh', 'meanCharge_cosh', 'meanCharge_temps', 'factor_temps', 'gap_pos_of_ramanujan', 'summable_iff_colder', 'mermin', 'mermin_eq_iff', 'grand_hecke', 'grand_offShell', 'mermin_fabric'])]
+DFB = W + 'Dec28/DensityFabric/DensityFabric.lean'
 
 BODY = r'''
-<style>:root{--s3:#00b894;--s4:#f2a600} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888;--s4:#d28e05}} :root[data-theme="dark"]{--s3:#00a888;--s4:#d28e05}</style>
+<style>:root{--s3:#00b894;--s4:#f2a600} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888;--s4:#d28e05}} :root[data-theme="dark"]{--s3:#00a888;--s4:#d28e05} table.n.dict th,table.n.dict td{text-align:left;vertical-align:top}</style>
 <section>
   <h2>An idea from chemistry</h2>
   <p class="lede">A molecule with a hundred electrons has a wavefunction in three hundred variables. In 1964 Hohenberg and Kohn showed that one does not need it. The density of the electrons, a function of three variables, already determines the forces acting on them, and with that everything else about the ground state. Most of computational chemistry rests on this.</p>
   <p class="lede">This page has the same shape of argument with primes in place of points in space. The system is a wave on the modular surface or an elliptic curve. The potential is its list of eigenvalues, one for each prime. The density is a curve on a circle, one for each prime. The tree proves that the densities determine the wave, that a rank can be read off them, and that charge and
   potential are exchanged by a Legendre transform.</p>
-  <p class="not"><b>These theorems are not about electrons, and the likeness is a likeness.</b> The heart of the method in chemistry, an energy that the true density minimises, has no counterpart here yet.</p>
+  <p class="lede"><b>New on 28 December: the density, the chemical potential and the fabric's black holes are one formula.</b> The density of a prime is the tree's charged gas evaluated at an imaginary chemical potential ({{density_pairZ}}). It is also a right temperature over a gap of left temperatures between two of the fabric's holes ({{density_temps}}, {{density_fabric}}). The mean charge of the chemical potential's gas is the same formula, with the right temperature taken from the other hole
+  ({{meanCharge_temps}}). At a real potential, Mermin's minimum principle holds, and its minimum is the logarithm of the force of the fabric's off-shell free energy ({{mermin_fabric}}). <a href="#one-s">The section below</a> lines the three up.</p>
+  <p class="not"><b>These theorems are not about electrons, and the likeness is a likeness.</b> The heart of the method in chemistry is an energy that the true density minimises. Here that exists only for one prime at a real potential (Mermin's principle, <a href="#one-s">below</a>). The densities sit at imaginary potentials, and for them there is no such energy yet.</p>
 </section>
 
 <section id="dens-s">
@@ -60,17 +68,38 @@ BODY = r'''
   <p class="lede">Elliott Lieb put the theory in its cleanest form: energy as a function of the potential, and energy as a function of the density, are Legendre transforms of each other. The tree has this for one prime. Its gas has two kinds of quanta, with charges +1 and −1 and the same energy ε. The more the potential μ favours one kind, the larger the mean charge q.</p>
   <p class="lede">Every charge belongs to exactly one potential below ε ({{exists_potential}}, {{meanCharge_strictMonoOn}}). The free energy F(q) is the greatest value of μq − Ω(μ), where Ω is the logarithm of the partition function ({{free_isGreatest}}), and the other way round ({{grand_isGreatest}}). The slope of F at q is the potential ({{hasDerivAt_free}}). F is convex and lowest at zero charge
   ({{free_strictConvexOn}}, {{free_min}}).</p>
+  <p class="lede">In the language of conceptual density functional theory, the slope μ = ∂F/∂q is Parr's chemical potential, minus the electronegativity. Its own slope, ∂μ/∂q, is the hardness: one over the charge's response to the potential ({{hasDerivAt_potentialOf}}). The charge's response is the sum of two Bose densities, so the hardness is positive at every charge.</p>
   <div class="controls"><label for="lq">charge q</label> <input id="lq" type="range" min="-4" max="4" step="0.05" value="1.5"> <span id="lqv" class="mono"></span> <label for="le">energy ε</label> <input id="le" type="range" min="0.2" max="2" step="0.05" value="0.8"> <span id="lev" class="mono"></span></div>
   <div class="two"><div class="chart"><h4>Free energy F against charge</h4><div class="cap">The slope of the tangent is μ</div><div id="ff"></div></div><div class="chart"><h4>Ω against potential</h4><div class="cap">The slope of the tangent is q</div><div id="gg"></div></div></div>
   <div class="card" id="legf"></div>
-  <p class="lede">At a prime this is a statement about a factor of an L-function: when the eigenvalue is beyond Ramanujan's bound, the logarithm of the factor is such a greatest value ({{hyFactor_legendre}}). Within the bound the potential is imaginary, and there is no transform.</p>
+  <p class="lede">At a prime this is a statement about a factor of an L-function: when the eigenvalue is beyond Ramanujan's bound, the logarithm of the factor is such a greatest value ({{hyFactor_legendre}}). Ramanujan's bound says exactly that the potential is imaginary ({{ramanujan_iff_imaginary}}), and there the transform does not apply. That side holds the density itself, as the next section shows.</p>
+</section>
+
+<section id="one-s">
+  <h2>One formula: the density, the chemical potential and the fabric's hole</h2>
+  <p class="lede">Three bodies of work in the tree compute the same thing. The first is the density of a prime, on this page. The second is the charged gas of the chemical potential (23 December): two kinds of quanta with charges ±1, each of energy ε, at a potential w. The third is the fabric (14 December): at every prime, an eigenvalue λ is a Kerr black hole of mass λ/4 and spin √q/2. The match is this. Take the energy to be ε = σ log p. Then every
+  object below is a function of the gap cosh ε − cosh w. On the fabric, cosh x and sinh x are the left and right temperatures 2πT<sub>L</sub> and 2πT<sub>R</sub> of the hole whose chemical potential is x ({{potential_temps}}). So two holes enter: the hole of the energy, Λ = 2√p cosh ε, and the hole of the potential, λ = 2√p cosh w.</p>
+  <div class="card" style="overflow-x:auto"><table class="n dict">
+    <tr><th></th><th>below Ramanujan's bound: the density</th><th>above it: the chemical potential's gas</th></tr>
+    <tr><td>the potential w</td><td>imaginary, w = i(θ − θ<sub>p</sub>). The centre θ<sub>p</sub> is the angle of the attractor of the over-extremal hole of λ<sub>p</sub>, √p e<sup>iθₚ</sup> ({{attractor_angle}})</td><td>real, m, below the energy</td></tr>
+    <tr><td>one partition function, 1/(1 − 2r cosh w + r²), r = p<sup>−σ</sup></td><td>the density over 1 − r² ({{density_pairZ}}). Its Fourier coefficients are the weights r<sup>|Q|</sup> of the charge sectors of the gas ({{density_charge}}, {{charge_law}})</td><td>exp Ω, the gas of the Legendre transform ({{pairZ_real}}, {{one_gas}})</td></tr>
+    <tr><td>in closed form</td><td>sinh ε / (cosh ε − cos φ) ({{poissonK_exp}})</td><td>e<sup>ε</sup> / 2(cosh ε − cosh m) ({{exp_grand_cosh}}); the mean charge is sinh m / (cosh ε − cosh m) ({{meanCharge_cosh}})</td></tr>
+    <tr><td>on the fabric</td><td>2πT<sub>R</sub>(Λ) / (2πT<sub>L</sub>(Λ) − 2πT<sub>L</sub>(λ)) ({{density_temps}}) = S<sub>R</sub> / (S<sub>L</sub> − 2πJ cos φ), the Cardy entropies and spin of the hole of Λ = p<sup>σ+½</sup> + p<sup>½−σ</sup> ({{density_entropies}}, {{density_fabric}})</td><td>the mean charge is 2πT<sub>R</sub>(λ) / (2πT<sub>L</sub>(Λ) − 2πT<sub>L</sub>(λ)): the same formula, with the right temperature of the potential's hole ({{meanCharge_temps}})</td></tr>
+    <tr><td>where it condenses</td><td>never: the potential's hole has 2πT<sub>L</sub> = cos φ ≤ 1, below the energy's hole ({{gap_pos_of_ramanujan}}, {{factor_temps}})</td><td>exactly where the two holes are equally hot on the left ({{summable_iff_colder}}). The photon's potential is ½ log p, so its gas condenses at σ = ½, which is s = 1 ({{photon_condenses}})</td></tr>
+    <tr><td>a minimum principle</td><td>none yet</td><td>Mermin's: F(Q) − mQ is least exactly at the mean charge, with least value −Ω ({{mermin}}, {{mermin_eq_iff}}). That value is log F′(ρ) − (d − 3) log ρ, the force of the fabric's off-shell free energy ({{grand_hecke}}, {{grand_offShell}}, {{mermin_fabric}})</td></tr>
+  </table></div>
+  <p class="lede" style="margin-top:14px">The picture below plots all three against one variable: the left temperature of the potential's hole. Below 1 the potential is imaginary and the curve is the density. Above 1 it is real and the curve is the mean charge. The dashed curve is the partition function, which is the same function on both sides. All three have the same denominator, which vanishes at the left temperature of the energy's hole, and there the gas condenses.</p>
+  <div class="controls"><label>prime <select id="op" class="btn"></select></label> <label for="os">σ</label> <input id="os" type="range" min="0.05" max="1.5" step="0.01" value="0.7"> <span id="osv" class="mono"></span></div>
+  <div class="two"><div class="chart"><h4>One denominator: cosh ε − 2πT<sub>L</sub>(λ)</h4><div class="cap">Horizontal: the left temperature of the potential's hole. Vertical lines: the edge of Ramanujan's bound (1) and the energy's hole (cosh ε)</div><div id="one"></div><div class="key" id="onek"></div></div><div class="card" id="onef"></div></div>
+  <p class="lede"><b>What it teaches.</b> The difference between the two sides is where the potential's hole sits. Under Ramanujan's bound the hole is over-extremal. Its left temperature is at most 1, every horizon is hotter, and the density is finite at every σ. Above the bound the hole has real horizons and can be as hot as the energy's hole, and at that point the gas condenses. On that side, and only there, the density functional has a minimum, which is the force of the fabric's off-shell free energy. The two pictures are one gas, read on the two sides of the bound.</p>
 </section>
 
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>A minimum principle.</b> In chemistry the true density makes the energy least, and that is how it is found. Nothing here says that the densities of a real wave minimise anything. The project conjectures it, with a ground state on the critical line. That is number 12 in the <a href="notebook.html#claims">list of claims</a>.</li>
-    <li><b>Equations to solve.</b> Without a minimum there is no counterpart to the equations of Kohn and Sham, which are what one computes with.</li>
+    <li><b>A minimum principle for the densities.</b> In chemistry the true density makes the energy least, and that is how it is found. Here the principle holds for one prime at a real potential: Mermin's, with the force of the fabric's off-shell free energy as its minimum ({{mermin_fabric}}). The densities of a tempered wave sit at imaginary potentials, where nothing yet says they minimise anything. The
+    project conjectures it, with a ground state on the critical line. That is number 12 in the <a href="notebook.html#claims">list of claims</a>.</li>
+    <li><b>Equations to solve.</b> Without a minimum for the densities there is no counterpart to the equations of Kohn and Sham, which are what one computes with.</li>
     <li><b>Which densities occur.</b> The theorem says that at most one wave has given densities. It does not say which families of densities come from a wave.</li>
     <li><b>Ramanujan's bound.</b> For the waves it is assumed. For elliptic curves it is Hasse's theorem.</li>
     <li><b>All primes together.</b> The Legendre transform is for one prime at a time.</li>
@@ -115,7 +144,27 @@ function drawLeg(){ const e = +$('le').value, q = +$('lq').value, m = potOf(e, q
   const B = [], gm = Math.max(1, Om(e, potOf(e, 4.5))); for (let i = 1; i < 200; i++){ const x = -e + 2 * e * i / 200, y = Om(e, x); if (y <= gm) B.push([x, y]); } const gmin = Math.min(0, Om(e, 0)) - .5; plot($('gg'), {aria: 'grand potential', x: {min: -e, max: e, label: 'potential μ'}, y: {min: gmin, max: gm, label: 'Ω'}, series: [{pts: clip([[-e, O + q * (-e - m)], [e, O + q * (e - m)]], gmin, gm), line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: B, line: true, r: 0, color: 'var(--s1)'}, {pts: [[m, O, `Ω = ${O.toFixed(4)}`]], r: 5, color: 'var(--s2)'}]});
   const slope = (Fr(e, q + 1e-4) - Fr(e, q - 1e-4)) / 2e-4; $('legf').dataset.err = Math.max(Math.abs(slope - m), Math.abs(m * q - O - F)); $('legf').innerHTML = `<div class="kv"><span>potential of this charge</span><b>μ = ${m.toFixed(5)}</b><span>slope of F at q</span><b>${slope.toFixed(5)}</b><span>F(q)</span><b>${F.toFixed(5)}</b><span>μq − Ω(μ)</span><b>${(m * q - O).toFixed(5)}</b></div>`; }
 ['lq', 'le'].forEach(i => $(i).addEventListener('input', drawLeg));
-drawDen(); drawLeg();
+
+// one formula (DensityFabric.lean): against x = 2πT_L of the potential's hole, the density sinh ε/(cosh ε − x) for x ≤ 1 (x = cos φ) and the mean charge
+// √(x² − 1)/(cosh ε − x) for 1 ≤ x < cosh ε (x = cosh m); the hole of Λ = 2√p cosh ε, mass Λ/4 and spin √p/2, read with Kerr's radii for the check
+PR.filter(p => p < 100).forEach(p => $('op').add(new Option(p, p))); $('op').value = 5;
+function drawOne(){ const p = +$('op').value, s = +$('os').value, e = s * Math.log(p), ce = Math.cosh(e), se = Math.sinh(e), ph = (p + 1) / (2 * Math.sqrt(p)); $('osv').textContent = s.toFixed(2);
+  const xmax = Math.max(ce, ph) + .35 * Math.max(1, ce - 1), ymax = Math.min(30, Math.max(5, 1.6 * se / (ce - 1))), D = [], Q = [];
+  for (let i = 0; i <= 240; i++){ const x = -1 + 2 * i / 240; D.push([x, se / (ce - x)]); }
+  for (let i = 0; i <= 600; i++){ const x = 1 + (ce - 1) * i / 600; if (x >= ce) break; Q.push([x, Math.sqrt(x * x - 1) / (ce - x)]); }
+  const Z = []; for (let i = 0; i <= 800; i++){ const x = -1 + (ce + 1) * i / 800; if (x >= ce) break; Z.push([x, Math.exp(e) / (2 * (ce - x))]); }
+  const ser = [{pts: [[1, 0], [1, ymax]], line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: [[ce, 0], [ce, ymax]], line: true, r: 0, dash: true, color: 'var(--open)'},
+    {pts: Z, line: true, r: 0, dash: true, color: 'var(--s4)'}, {pts: D, line: true, r: 0, color: 'var(--s1)'}, {pts: Q, line: true, r: 0, color: 'var(--s2)'},
+    {pts: [[1, 0, 'the edge of Ramanujan\'s bound: the extremal hole, 2πT_L = 1'], [ce, 0, `the energy's hole: 2πT_L = cosh ε = ${ce.toFixed(4)}`]], r: 4, color: 'var(--muted)'}];
+  const phIn = ph < ce; ser.push({pts: [[ph, phIn ? Math.sqrt(ph * ph - 1) / (ce - ph) : 0, phIn ? `the photon, potential ½ log ${p}: its gas converges (s = σ + ½ > 1)` : `the photon, potential ½ log ${p}: past the energy's hole, its gas has condensed (s ≤ 1)`]], r: 5, open: !phIn, color: 'var(--s3)'});
+  plot($('one'), {aria: 'the density and the mean charge on one denominator', x: {min: -1, max: xmax, label: '2πT_L of the potential\'s hole'}, y: {min: 0, max: ymax, label: 'value'}, series: ser});
+  $('onek').innerHTML = [['s4', 'the partition function e^ε/2(cosh ε − x), both sides'], ['s1', 'the density, potential imaginary'], ['s2', 'the mean charge, potential real'], ['s3', 'the photon']].map(([k, t]) => `<span><svg viewBox="0 0 12 12"><rect y="4" width="12" height="4" rx="2" fill="var(--${k})"/></svg>${t}</span>`).join('');
+  const M = (p ** (s + .5) + p ** (.5 - s)) / 4, a = Math.sqrt(p) / 2, Dk = Math.sqrt(M * M - a * a), rp = M + Dk, rm = M - Dk, tL = (rp + rm) / (4 * Math.PI * a), tR = (rp - rm) / (4 * Math.PI * a), J = M * a, SL = 2 * Math.PI * J * 2 * Math.PI * tL, SR = 2 * Math.PI * J * 2 * Math.PI * tR;
+  const phi = 1, r = Math.exp(-e), poi = (1 - r * r) / (1 - 2 * r * Math.cos(phi) + r * r), cardy = SR / (SL - 2 * Math.PI * J * Math.cos(phi));
+  $('onef').dataset.err = Math.max(Math.abs(poi - cardy), Math.abs(2 * Math.PI * tL - ce), Math.abs(2 * Math.PI * tR - se));
+  $('onef').innerHTML = `<div class="kv"><span>energy ε = σ log ${p}</span><b>${e.toFixed(5)}</b><span>the energy's hole</span><b>Λ = ${p}^(σ+½) + ${p}^(½−σ) = ${(4 * M).toFixed(5)}</b><span>its 2πT_L, from Kerr's radii</span><b>${(2 * Math.PI * tL).toFixed(5)} = cosh ε</b><span>its 2πT_R</span><b>${(2 * Math.PI * tR).toFixed(5)} = sinh ε</b><span>density at φ = 1</span><b>${poi.toFixed(6)}</b><span>S_R/(S_L − 2πJ cos 1)</span><b>${cardy.toFixed(6)}</b><span>the photon's 2πT_L</span><b>${ph.toFixed(5)}, ${phIn ? 'below' : 'above'} cosh ε</b></div>`; }
+['op', 'os'].forEach(i => $(i).addEventListener('input', drawOne));
+drawDen(); drawLeg(); drawOne();
 '''
 
 
@@ -124,7 +173,8 @@ def main():
     need(RK, 'Real.log ((p : ℕ) : ℝ) * (poissonK (((p : ℕ) : ℝ) ^ (-σ)) (arccos (c p / 2)) - 1)')
     need(LG, 'exp (grand t ε μ) = (1 - 2 * exp (-(ε / t)) * cosh (μ / t) + exp (-(ε / t)) ^ 2)⁻¹', 'potentialOf t ε q * q - grand t ε (potentialOf t ε q)')
     code = {'__POI__': N.block(W + 'Nov05/Hammer/EulerPoisson.lean', 'noncomputable def poissonK'), '__ANG__': N.block(HK, 'def angle'), '__DEN__': N.block(HK, 'def density'), '__HK__': N.statement(HK, 'theorem hohenberg_kohn ')}
-    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    need(DFB, 'def pairZ (r : ℝ) (w : ℂ) : ℂ := 1 / (1 - 2 * (r : ℂ) * Complex.cosh w + (r : ℂ) ^ 2)', 'poissonK (Real.exp (-ε)) φ = Real.sinh ε / (Real.cosh ε - Real.cos φ)')
+    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':

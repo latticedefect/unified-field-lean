@@ -1,3 +1,10 @@
+-- module Vendor/Whole/Dec23/ChemicalPotential/ChargedGas.lean 8d82829bbfbe19a2
+-- module Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean 6f550cf875ceec23
+-- module Vendor/Whole/Dec24/DensityFunctional/Legendre.lean a2dcd5fc0485e079
+-- module Vendor/Whole/Dec24/DensityFunctional/Rank.lean a0d408c7763f48e3
+-- module Vendor/Whole/Dec24/DensityFunctional/RankJoins.lean 0e21b9d98ab4d340
+-- module Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean 83d30dffacb75c0d
+-- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean b750e9517b3d437c
 'RH.DensityFunctional.density_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.eigenvalue_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.hohenberg_kohn' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -13,7 +20,32 @@
 'RH.DensityFunctional.free_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.grand_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.hasDerivAt_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFunctional.hasDerivAt_potentialOf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.free_strictConvexOn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.free_min' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.hyFactor_legendre' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 5498 MB, largest Lean process 4158 MB, 876 s compiling, done
+'RH.ChemicalPotential.ramanujan_iff_imaginary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ChemicalPotential.potential_temps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ChemicalPotential.charge_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ChemicalPotential.photon_condenses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.pairZ_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_pairZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.one_gas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.poissonK_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_temps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_entropies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_fabric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.attractor_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.exp_grand_cosh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.meanCharge_cosh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.meanCharge_temps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.factor_temps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.gap_pos_of_ramanujan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.summable_iff_colder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.mermin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.mermin_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.grand_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.grand_offShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.mermin_fabric' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 29931 MB, largest Lean process 10308 MB, 33 s compiling, done
