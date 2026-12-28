@@ -5336,3 +5336,13 @@ Tom: "join it all up". `CMTorus/HodgeTateJoins` (21 theorems with `#print axioms
 - at every state of the supersingular network, the Frobenius root of the state's value (`network_frobenius`).
 
 **What it teaches.** The positivity behind Hasse is one statement read three ways: FLT's degree, the norm of the corner torus, and the Hodge index of `E × E`.
+
+### 10.174 The 28th: the gap of a step is how far the turning cell stands past wide open
+
+Tom: "the difference between the magic and wickrotaiton boost dacay opens up the curvature gap"; "why don't we update it based on the lean". `Dec28/CellGap/CellGap.lean` (13 theorems, standard axioms, built under memguard) and `scripts/explainer/SCRIPT_V2.md`.
+
+**The result.** Read the root of a step as the opening of the jitterbug's cell. Then the gap between light and everything that turns is `(tan θ − 1)²` (`gap_on_cell`). It is closed at one stage only, `45°`, the cell wide open (`closed_iff`), and that is the stage the mirror of the prime two leaves alone (`open_is_fixed`).
+
+**The two angles.** The magic angle and the golden one differ by `1/φ` in the square of the tangent, exactly. Both are past `45°`, so the gap is open at both, `3 − 2√2` and `1/φ²` (`magic_and_golden`). The boost of the step, matched with an angle, is twice the turn past open (`turn_past_open`).
+
+**In the film's script.** The cell's chapter now has the gap; the chapter on forgetting has light's free turns against the half turn, and the test with quarks. This is the gap of a step at a prime, not the mass gap.

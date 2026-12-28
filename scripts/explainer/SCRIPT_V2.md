@@ -902,7 +902,11 @@ On a coarse grid, the project proves that there is one. You refresh the sides of
 
 On a finer grid the squares pull harder, and the bill runs over. So for the world we live in, the gap is still open.
 
-There's a quick test for any idea about the finer grid. The simplest field of this kind turns each side by a point on a circle. It has the same flips and the same sheets, and on a fine grid it has no mass at all: its light is really free. So any argument that would also work for the circle can't be the one. The project's step-back line passes the test. On one side of the four-dimensional grid, as the twists tighten, each step drains a fixed share of the twist's cost for the strong force, and none for the circle. Whether it drains that share at every scale is what's open.
+There's a quick test for any idea about the finer grid. The simplest field of this kind turns each side by a point on a circle. It has the same flips and the same sheets, and on a fine grid it has no mass at all: its light is really free. So any argument that would also work for the circle can't be the one. The project's step-back line passes the test. On one side of the four-dimensional grid, as the twists tighten, each step drains a fixed share of the twist's cost for the strong force, and none for the circle. At tight twists the project can follow that drain through the first six doublings of the grid. It can't be followed much further along the finest sides, because each of them jitters a little, and over a long enough line the jitter wipes out the direction. Whether the drain goes on at every scale is what's open.
+
+So what does light have that the strong force doesn't? Put a wall across the grid, and turn every side that crosses it by the same angle. For light that changes nothing, whatever the angle is. For the strong force in its simplest version, it changes nothing only if you don't turn at all, or turn exactly halfway round, and anything between can cost you on every side of the wall. In physics, when the vacuum breaks a symmetry with a continuous angle, a wave with no mass comes with it, and for this symmetry the wave is light itself. The strong force has a few free turns and no continuous angle, so nothing makes its waves massless. That's why there can be a gap. It isn't yet a reason why there is one.
+
+And there's a second test, which is harder. Add enough kinds of quarks to the strong force, with no mass of their own. The turns still don't commute, so the twist should still drain, but physicists expect no mass at all, because the quarks screen the twist faster than it can grow. So it isn't enough to show that the twist drains. A proof has to show that the drain wins.
 
 > **On screen**
 > - 26 curves, six lines from each. Light: 6 = 5 + 1, and 6/√5 = √5 + 1/√5 = 2.683.
@@ -914,10 +918,15 @@ There's a quick test for any idea about the finer grid. The simplest field of th
 > - Off light the walk contracts by 2√q/(q + 1) = 1/cosh(½ log q). A block of length ℓ contracting by that gives the mass log cosh(½ log q)/ℓ.
 > - The bill for one side: two squares in time at 0.1395, four in space at 0.18. Together 0.999. Charged at their worst: 1.95. Proved up to strength 2/5, for the simplest version of the force.
 > - The circle's field, U(1): no gap on a fine grid. The drop of the twist's cost on one link, as β → ∞: 2/(d − 1) for SU(2), 2/3 in four dimensions; 0 for U(1).
+> - Doublings, β ≥ 650000: at least 1/19 at each of the first six, 0 for light. Fine lines: a straight stretch of n sides has ⟨½tr⟩² ≤ ((6β + 1)/(6β + 4))ⁿ, so the direction is gone after about β sides.
+> - The wall: turn each side that crosses it by θ. U(1): no cost at any θ. SU(2): no cost on any field exactly when sin θ = 0, and otherwise there's a flat field on which it costs 2 sin²θ for every side of the wall. SU(3): three free turns.
+> - Screening, to one loop, for SU(2): the twist gives 8 and the gluons' own screening takes 2/3, so 22/3 is left. Each kind of quark takes 2/3 more. Eleven kinds leave nothing.
 
 > **From the Lean**
 > - `rotEnergy`, `gap_le_rotEnergy`, `rotEnergy_tendsto`, `wickEnergy_photon`, `gap_eq_rot_sub_wick`, `contraction_eq_sech` (YmGapNewer/LadderGap.lean:263, :274, :281, :303, :314, :322); `plancherel` (HeckeAngleLaw.lean:69). The contraction on the Wilson lattice (`ContractsAt`, ym_gap BlockContraction.lean) is the open input. Reading the tree's turning waves as noise is Tom's.
 > - `tendsto_starDrop_dim` (WeakCoupling/StarLimit.lean:227); `tendsto_starDrop` for U(1), any number of squares on the link (WeakCoupling/StarGluingU1.lean:227); `cost_split` (WeakCoupling/ScaleSplit.lean). Open: a drop of a fixed size at every scale (ym_gap `ShellDropAt`). The flux bounds of `DefectClimb/WeakExcess` fail the circle test and are marked as no route.
+> - `one_twist` (WallDrop/OneTwist.lean:157), `slip_first_six` (WallDrop/Fourth.lean:109), `straight_loop`, `mixed_loops` (WallDrop/ThinReach.lean:333, :342).
+> - `free_iff` (Dec28/FreeTurns/Sheet.lean:165), `light_free`, `su2_free_iff`, `su2_angle_iff`, `su2_angle_cost` (Dec28/FreeTurns/LightAndGluons.lean:88, :143, :179, :248). That the massless photon is the wave of light's symmetry, and the test with quarks, are known physics and not in the Lean.
 
 ## 32. One picture
 
@@ -974,6 +983,8 @@ So what changes when a zoom becomes a turn? Think about how each of them grows. 
 
 That sounds like a trick on paper, so let's do it to something real. A rocket that never stops pushing follows this curve through space and time. It's called a hyperbola, and as its clock ticks, the rocket moves along it and never returns. Multiply its time by the square root of minus one, and the minus sign that makes time different from space turns into a plus. The curve closes up into a circle. This is called the Wick rotation, and the new time is called imaginary time.
 
+You can also match the two, speed by speed. A moving clock runs slow, and for every speed there's an angle whose cosine is the rate of that clock. The faster the rocket, the wider the angle, up to a quarter turn, which is light's. The angle never quite keeps up with the boost, and the faster you go, the further it falls behind. We'll use that match when we come to a cell that turns.
+
 So a zoom is a turn made in time. A step that zooms and a step that turns are the same move, and what separates them is whether time is involved. Light's step uses time. No other step in our network does.
 
 Zoom and turn have a famous picture, and we should look at it.
@@ -982,7 +993,11 @@ Zoom and turn have a famous picture, and we should look at it.
 > - On the floor a star w goes to x·w. Speed up: x = e^u. Turn: x = e^(iθ). Both: x = e^(u + iθ).
 > - e^u + e^(−u) = 2 cosh u, and with u = iθ it becomes 2 cos θ.
 > - The rocket: X² − T² = 1, with X = cosh u, T = sinh u. Put T = iτ: X² + τ² = 1, with X = cos θ, τ = sin θ.
+> - The match: cos ψ = 1/cosh u, so tan ψ = sinh u. ψ < u, and ψ → 90° as u → ∞.
 > - For the step at five: light has u = ½ log 5 = 0.805. A pattern with the number 2.04 has θ = 62.9°.
+
+> **From the Lean**
+> - `cos_gd`, `gd_mem` (YmGapNewer/WickAngle.lean:100, :109), `turn_lt_boost` (Dec28/CellGap/CellGap.lean:109). The match leaves the number alone and is not the Wick rotation itself.
 
 ## 34. The tip of the Mandelbrot set
 
@@ -1486,6 +1501,12 @@ One angle at every place is something we know. It's light. Put a cell at every p
 
 And the primes are in the cell too. A doughnut has four covers of size three, and this cell has four long diagonals. A step at three is a half turn about one of them. Flip about one, then another, and keep going without undoing the last flip, and the cell never comes back to where it was. So the prime three never closes up. It's a tree. And light doesn't feel it, because a flip only changes how the cell lies in space. The prime two does the opposite. It leaves the cell in its place, takes it through its own mirror, and runs the angle backwards.
 
+There's one stage that this mirror doesn't move, and it's the cell standing wide open. That stage is also where the gap closes. Remember the space from Part Three that keeps light apart from everything that only turns. Read the root of the step as how far the cell has opened, and the gap measures how far the cell has gone past wide open. When it stands wide open, the turning waves have caught up with light and there's no gap at all. Turn it any further, and the gap opens.
+
+At the step of two, the cell stands at the magic angle, the one between the edge of a cube and its long diagonal. A few degrees on it's the golden icosahedron. No prime stops there, but the gap would be one over the square of the golden ratio. The boost of each step fits too. Match it with an angle, as we did for the rocket's clock, and it's exactly twice the turn past wide open. So the magic angle and the golden one are two stages on the way out from the place where the gap closes.
+
+This is the gap of a step at a prime. That the strong force opens one in the same way is still the open question.
+
 > **On screen**
 > - The six axes as a table: (0, 0, t, −t, 1, 1), (1, 1, 0, 0, t, −t), (t, −t, 1, 1, 0, 0).
 > - With t = tan θ the table is A cos θ + B sin θ = A·e^(θJ), where J² = −1. The rows of A and of B are all perpendicular.
@@ -1493,6 +1514,9 @@ And the primes are in the cell too. A doughnut has four covers of size three, an
 > - Under the fraction for six particles, in the order of the cell's two triangles: (1 − t⁶)³. It is 0 at t = 1 only.
 > - The overlap of two cells: 3/2 + (3/2) cos(2θ − 2η). Glued with strength K, the weight is e^(b cos(difference)), b = 3K/2, which is Wilson's weight for light.
 > - The prime three: the four quaternions ±i ± j ± k up to sign, of length squared 3. For two different ones, aba = 2a + 3b. The prime two: θ → 90° − θ.
+> - The gap of the step q with √q = tan θ: (√q − 1)² = (tan θ − 1)². Closed at θ = 45° only. At two: θ = 54.7°, gap 3 − 2√2 = 0.172. At q = φ²: θ = 58.3°, gap 1/φ² = 0.382.
+> - The boost ½ log q, matched with an angle: 2(θ − 45°), so 19.5° and 26.6°. A wave keeps at most sin 2θ of light at each step.
+> - The two angles: tan² = 2 and tan² = φ², and φ² − 2 = 1/φ.
 
 > **From the Lean**
 > - `turn_phase`, `all_shear`, `one_frequency` (JitterbugPhase.lean:121, :127, :163): the jitterbug is multiplication by a phase, it never stretches the cell inside its own three dimensions, and it has one frequency.
@@ -1500,6 +1524,7 @@ And the primes are in the cell too. A doughnut has four covers of size three, an
 > - `overlap`, `glue_is_wilson`, `ring_is_light` (LightRung.lean:40, :51, :87): the glue is light's, and a ring of cells is light on a torus. The strength of the glue is put in.
 > - `hurwitz_covers` (CoverQuaternion.lean:264): at every odd prime, these steps are the covers of the doughnut, one for one, once a labelling is chosen.
 > - `way_is_flip`, `flips_free` (FourFlips.lean:52, :180), `two_turns_phase_back` (PrimeTwo.lean:139), `resonance` (Resonance.lean:94).
+> - `gap_on_cell`, `closed_iff`, `turn_past_open`, `magic_and_golden`, `open_is_fixed` (Dec28/CellGap/CellGap.lean:32, :42, :51, :68, :117). The golden stage is the stretch φ² and belongs to no prime.
 
 ## 51. A third of a turn
 

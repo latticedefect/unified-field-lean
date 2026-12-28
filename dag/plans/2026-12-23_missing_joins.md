@@ -5165,3 +5165,17 @@ Tom: "join it all up". `Vendor/Whole/Dec27/CMTorus/HodgeTateJoins.lean`, `RH.CMT
 - `t = a_p`: the degree trace is the point-count trace given `#Fix(π) = d(1 − π)` (`frobeniusTrace_eq_traceOfFrobenius`), not proved.
 - A `ℤ_ℓ`-basis of `T_ℓ`: the companion basis is on `E[ℓ]`.
 - Eichler–Shimura: that the network's states are Frobenius traces of curves, not only of the model's Frobenius (the `WireWeil` doors' hypothesis).
+
+## 145. The gap of a step is how far the turning cell stands past wide open, and the script brought up to the Lean, 2026-12-28
+
+Tom: "isns't there a bit of error in the video we have like the difference between the magic and wickrotaiton boost dacay opens up the curvature gap"; "why don't we update it based on the lean maybe as well". `Vendor/Whole/Dec28/CellGap/CellGap.lean`, `RH.CellGap`, 13 theorems with `#print axioms`, standard axioms; `scripts/explainer/SCRIPT_V2.md`, chapters 31, 33 and 50.
+
+**What was there.** The gap `(√q − 1)²` between light and the cheapest turning wave of the step `q` (`LadderGap`); the Wick angle, twice the cell's vertex angle less a right angle, with the magic angle at `q = 2` and `arctan φ` at `q = φ²` (`WickAngle`); their difference `φ² − 2 = 1/φ` (`wick_magic_gap`, thesis ch. 4); the jitterbug as one uniform turn, wide open at `45°` (`JitterbugPhase`). The gap was not read on the cell.
+
+**The statements.** With `√q = tan θ` the gap is `(tan θ − 1)²` (`gap_on_cell`), closed exactly at `45°` (`closed_iff`), the stage where the mirror of the prime two stands still (`open_is_fixed`). The step's boost, matched with an angle, is twice the angle past open (`turn_past_open`). The magic angle and the golden one are two stages past open, with the gaps `3 − 2√2` and `1/φ²` (`magic_and_golden`, `golden_less_magic`). The matched angle always falls short of the boost, by more at larger boosts (`turn_lt_boost`, `shortfall_grows`).
+
+**What it teaches.** The difference of the two angles is exact and is no error, and the gap does not open between them: it opens from `45°` and is open at both. **Not here:** the mass gap. It is the gap of a Hecke step. The 3 per cent between the unfolding's count and the running (`blocked_length_unbounded`) is not this difference either: it depends on the block's side (by hand the two agree at a side of about `1.93`), so it belongs to the unfolding rule.
+
+**The script.** Chapter 31 has the free turns, the six doublings, where fine lines end, and the test with quarks; chapter 33 the match of boost and angle; chapter 50 the gap on the cell. The voice has no symbols, the theorems are in the source notes. The pictures are not drawn.
+
+**Triviality.** Trigonometry of `t = √q`. New is the place where the gap closes.
