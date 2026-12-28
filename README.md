@@ -2190,6 +2190,14 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   `summable_pow5_primeEdge_norm`) that limit is its `fullWeightedPrimeEnergy f`, the prime side of Weil's explicit formula in
   Pólya's form. Left between this and its Weil form: the Pólya edges in the tree (the tree's `RH.Thesis.Polya.Phi` is the same
   kernel) and the archimedean and horizon limits, which do not involve the tower.
+  **The Pólya edges, ported** (`Dec28/SerreLaw/PolyaEdge.lean`): on the tree's own kernel `RH.Thesis.Polya.Phi`, with its facts
+  (`Phi_pos`, the evenness `polya_even_vendored`, `Phi_bound`, continuity through `PhiC_eq_Phi`), `Φ` beats every exponential on
+  both sides (`phi_tail`), the weighted jump `∫ Φ(w)Φ(w + u)(f(w) − f(w + u))² dw` decays like `e^{−20u}` (`weightedJump_le`), and
+  the edges `e(n) = √(Λ(n)/√n) · √(Φ(w)Φ(w + log n))(f(w) − f(w + log n))` satisfy `Σ n‖e(n)‖ < ∞` (`summable_primeEdge`). So
+  **the networks' twisted V-trace Gram on the Pólya edges tends to the Pólya prime energy**
+  `Σ_n (Λ(n)/√n) ∫ Φ(w)Φ(w + log n)(f(w) − f(w + log n))² dw`, the prime side of Weil's explicit formula
+  (`twistedTraceGram_tendsto_polya`), for every continuous compactly supported `f`, in particular every window of the tree's Weil
+  form (`twistedTraceGram_tendsto_window`). Left to the thesis's Weil form: its archimedean and horizon limits.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

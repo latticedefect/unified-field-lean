@@ -5663,6 +5663,20 @@ squared edge lengths over the prime powers (`twistedTraceGram_tendsto`).
 **What it says.** With the thesis's Pólya edges that sum is the prime side of Weil's explicit formula. The cross terms between
 different prime powers all die on the networks; what is left is the diagonal, one term per prime power.
 
+### 10.198 The 28th: the networks reproduce the prime side of the explicit formula
+
+Tom: "Port the edges". `SerreLaw/PolyaEdge.lean` (7 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** The thesis's Pólya edge vectors are ported onto the tree's own Pólya kernel `Φ`, whose decay on both sides
+comes from the theta functional equation already proved in the tree. They decay fast enough for the networks' trace Gram, and
+on them the supersingular networks' normalized Hecke trace Gram tends to `Σ_n (Λ(n)/√n) ∫ Φ(w) Φ(w + log n)(f(w) − f(w + log n))² dw`,
+the prime side of Weil's explicit formula in Pólya's form (`RH.SerreLaw.twistedTraceGram_tendsto_window`), for every window of the
+tree's Weil form.
+
+**What it says.** Hecke traces on curves over finite fields, counted and normalized, give back the von Mangoldt weights of the
+primes. The weights come from the tree's walk counts, cancelled by the edges' normalization; everything else cancels by the
+fixed-pair limit.
+
 ### 10.198 The 28th: the `ℓ`-adic characteristic polynomial of Frobenius is `X² − a_p X + p`
 
 Tom: "okay awsome how do ti expand, unlock or wire in to open parts". `FrobeniusCount/TateTrace` (2 theorems with `#print axioms`, standard axioms, built under memguard); note 7 §9.

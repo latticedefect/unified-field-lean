@@ -5880,11 +5880,49 @@ dying: the fixed-pair limit at work. For the Pólya edges the packing is `fullWe
 content is the uniformity, carried by the Ward bound. The thesis's own statement needs `Σ n⁵‖e(n)‖ < ∞`; the networks' bound is
 linear in each prime power, so `Σ n‖e(n)‖` suffices.
 
-**Not here.** The Pólya edges themselves in the tree (`primeEdgeLp` and its `summable_pow5_primeEdge_norm`, `PolyaWeightedJumpRapidTail`,
+**Not here.** The Pólya edges themselves in the tree (ported the same day, §169: `primeEdgeLp` and its `summable_pow5_primeEdge_norm`, `PolyaWeightedJumpRapidTail`,
 556 lines; the tree's `RH.Thesis.Polya.Phi` is the same kernel, formula for formula), and the archimedean and horizon limits
 (`compactLowerHorizonPackingEnergy_tendsto_of_natCofinal`, `compactHorizonPairCovariance_tendsto_of_natCofinal`) that complete the
 thesis's `finiteResidual → cutoffResidual → Weil form`; the positivity of the residual, which its weld note says RH needs, is not
 addressed (RH is proved in the tree by the other roots).
+
+## 169. The Pólya prime edges, ported: the networks' limit is the prime side of the explicit formula, 2026-12-28
+
+Tom: "Port the edges". `Vendor/Whole/Dec28/SerreLaw/PolyaEdge.lean`, `RH.SerreLaw`, 19 theorems and 6 definitions, 7 with
+`#print axioms`, standard axioms, built under memguard.
+
+**What was there.** The thesis's `RHClose.PolyaPeterssonEdge` (`polyaEdge`, `polyaEdgeLp`, `primeEdgeLp`, `norm_sq_primeEdgeLp`),
+`WeightedJumpIdentity.weightedJump`, `PolyaPrimeEnergyLimit` (`fullWeightedPrimeTerm`, `fullWeightedPrimeEnergy`) and
+`PolyaWeightedJumpRapidTail` (`phi_exp_tail`, `summable_pow5_primeEdge_norm`, from its `PolyaKernelSchwartz.polya_decay_two_sided`),
+read in `rhclose_port`. In the tree: Pólya's kernel `RH.Thesis.Polya.Phi` (`Definitions/Def_RH_Thesis_Polya.lean`, the same formula
+as the thesis's `PolyaKernel.Phi`), `Phi_bound` (`|Φ(u)| ≤ C e^{9u/2 − π e^{2u}}`, `u ≥ 0`, `Nov01/Polya.lean`), `HZero.polya_even_vendored`
+(`Φ(−u) = Φ(u)`, the theta functional equation twice differentiated), `JensenClosed.Phi_pos` (`Φ > 0`), `Hardy.PhiC_eq_Phi` and
+`continuous_PhiC_line_vendored`, and `RH.Thesis.IsWindow` (`Def_RH_Thesis_WeilForm.lean`). `TwistedGram.twistedTraceGram_tendsto` (§168).
+
+**The proof.**
+- **`phi_continuous`**: `Φ = Re PhiC` on the real line, and `PhiC` is continuous along lines. **`phi_le_bound`**, **`phi_tail`**: for
+  `t ≥ 0`, `9t/2 − π e^{2t} ≤ −kt` once `πt ≥ 9/2 + k` (because `t² ≤ e^{2t}`), so `Φ(t) ≤ C e^{−kt}`; evenness gives `t ≤ 0`.
+- **`polyaEdge`** … **`norm_sq_primeEdgeLp`**: the thesis's dictionary, on the tree's kernel; `‖e(n)‖² = (Λ(n)/√n) · weightedJump f (log n)`.
+- **`weightedJump_le`**: with `f` bounded by `M` and supported in `[−R, R]`, the integrand vanishes off `[−R − u, R]`, and on it one
+  of `Φ(w)`, `Φ(w + u)` sits at distance `≥ u − R` from the origin, so the integral is at most `4M²B · C e^{21R} e^{−21u} · (2R + u)`,
+  `≤ K e^{−20u}`.
+- **`summable_primeEdge`**: `Λ(n)/√n ≤ log n ≤ n`, so `‖e(n)‖² ≤ K n^{−19}` and `n ‖e(n)‖ ≤ √K / n²`.
+- **`twistedTraceGram_tendsto_polya`**: `twistedTraceGram_tendsto` with these edges; on prime powers `‖e(n)‖²` is the prime term, and
+  off them `Λ(n) = 0`, so the limit is `fullWeightedPrimeEnergy f`. **`twistedTraceGram_tendsto_window`**: windows are smooth and
+  supported in `|w| ≤ log x / 2`.
+
+**What it teaches.** The supersingular networks reproduce the prime side of Weil's explicit formula, in Pólya's form, from Hecke
+traces alone: `Σ_{m,n} 12/(p − 1) Tr V_m V_n · ⟨v_m, v_n⟩ → Σ_n (Λ(n)/√n) ∫ Φ(w) Φ(w + log n)(f(w) − f(w + log n))² dw`. The von
+Mangoldt weights come from the masses `q^{a−1} + q^a` (the tree's walk counts) cancelled by the normalization of the edges; the
+cross terms vanish by the fixed-pair limit. The kernel `Φ` enters only through its decay, and that decay is the theta
+functional equation.
+
+**Triviality.** The limit is a positive-weighted sum of integrals of squares; it is `0` only for `f` constant on every shift by
+`log n`. The statement holds for every continuous compactly supported `f`, and every window of the tree's Weil form.
+
+**Not here.** The archimedean and horizon limits (`compactLowerHorizonPackingEnergy_tendsto_of_natCofinal`,
+`compactHorizonPairCovariance_tendsto_of_natCofinal`) that the thesis adds to this prime limit to get `cutoffResidual` and its
+Weil form; they do not involve the networks.
 
 ## 169. The `ℓ`-adic characteristic polynomial of Frobenius is `X² − a_p X + p`, 2026-12-28
 
