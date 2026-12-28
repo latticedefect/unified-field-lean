@@ -13848,6 +13848,10 @@ import Vendor.Whole.Dec27.CMTorus.LocusDense
 import Vendor.Whole.Dec27.CMTorus.AxiomsLocusDense
 import Vendor.Whole.Dec27.CMTorus.TomSurface
 import Vendor.Whole.Dec27.CMTorus.AxiomsTomSurface
+import Vendor.Whole.Dec27.CMTorus.HodgeRing
+import Vendor.Whole.Dec27.CMTorus.AxiomsHodgeRing
+import Vendor.Whole.Dec27.CMTorus.HodgeRingGrh
+import Vendor.Whole.Dec27.CMTorus.AxiomsHodgeRingGrh
 import Vendor.Whole.Dec27.ClosedLine.Axioms
 import Vendor.Whole.Dec27.ClosedLine.Breathing
 import Vendor.Whole.Dec27.ClosedLine.FullStep

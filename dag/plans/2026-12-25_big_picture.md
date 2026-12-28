@@ -4956,3 +4956,18 @@ Tom: "Use the 3-adic residue", "Add end ≡ −1 mod 3^k to the chain and try to
 **What is proved.** A run of `k` odd steps starts one below a multiple of `2^k` and ends one below a multiple of `3^k`, and the two multiples share one odd number `a` (`odd_run_end`, `run_residues`, `cycle_residues`). The end's bound `3^k ≤` end `+ 1` is the start's bound `2^k ≤` start `+ 1` read at the other end, so it lets a run climb exactly as far as before (`run_end_size_of_start`). And every loop of fractions has the same property at the prime 3: its runs end one below a multiple of `3^k`, up to a denominator that 3 does not divide (`pattern_end_residue`); `1/5 → 4/5` ends at `9/5`. So the residues at 2 and at 3 are shared by whole-number loops and fraction loops alike, and neither can cap how high a loop climbs.
 
 **What is not proved.** A cap on the climb. What tells a whole-number loop from a fraction loop is divisibility by the primes of `2^K − 3^m`.
+
+### 10.143 The 27th, LXVIII: on `Eⁿ` at a corner every Hodge class is a product of divisors
+
+Tom: "Prove it on Eⁿ", "Divisor generation of Hodge classes on Eⁿ, joined to grh-compact's point classes". `CMTorus/HodgeRing`, `CMTorus/HodgeRingGrh` (46 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**Generated in degree two.** In the de Rham model of `Eⁿ_τ`, at a CM shape every rational `(p, p)` class is a ℚ-combination of products of `p` rational `(1,1)` classes (`hodge_classes_generated_by_divisors`). Three facts give it:
+- Products of `(1,1)` classes fill `H^{p,p}` (`Hpq_eq_pow`).
+- At a CM corner the trace and norm of `τ` are rational, so the symmetric classes `Sᵢⱼ` join the `Dᵢⱼ` that exist at every shape, and the rational classes span `H^{1,1}` (`pair_mem_span_Hdg`).
+- A rational class in the complex span of rational classes is in their rational span (`descent`).
+
+On `E × E` this is the 27th's jump 3 → 4 of the Hodge locus, now carried to every degree.
+
+**The point class is grh-compact's top wedge.** `∏ dxᵢdyᵢ` is a product of `n` divisor classes and a Hodge class at every shape (`pointClass_eq_prod`, `pointClass_mem_Hdg`). At the test `(ℂ, ℂ²ⁿ)`, grh-compact's Hodge coefficient is this ring (`exteriorAlg_test`) and its `formBasis` is the wedge basis (`formBasis_test`). The point class is ± the top `formBasis` element (`pointClass_eq_formBasis`). It is multiplied out by the product rule `formBasis_mul_disjoint`, which grh-compact's Künneth uses for `cl(z) × cl(w) = cl(z, w)`.
+
+**What is not proved.** Non-CM shapes; that rational `(1,1)` classes are divisors (Lefschetz, cited); grh-compact's Hodge cohomology and the torus's de Rham ring identified as cohomologies.

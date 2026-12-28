@@ -1092,6 +1092,11 @@ same object:
   `2, t, t² − 2, …` and Weil's positivity `GraphPositive t ↔ t² ≤ 4`) are, on `E × E` at a CM corner, the graphs of the
   powers of the complex multiplication, with the same numbers (`RH.CMTorus.HodgeLocus.graph_powers_numbers`); Tom's
   positivity is the Hodge index there (`graphPositive_of_end`, `ramanujan_of_end`).
+- **On `Eⁿ` at a corner every Hodge class is a product of divisors.** In the de Rham model of `Eⁿ_τ` (`⋀ℂ^{2n}` with
+  its rational structure and Hodge decomposition), at every CM shape `τ` each rational `(p, p)` class is a ℚ-combination
+  of products of `p` rational `(1,1)` classes (`RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors`). The point
+  class `∏ dxᵢdyᵢ` is a product of `n` divisor classes, and it is ± the top `formBasis` element of grh-compact's Hodge
+  coefficient at the test `(ℂ, ℂ²ⁿ)` (`pointClass_eq_formBasis`). That coefficient is the same ring (`exteriorAlg_test`).
 - **For the first object, every statement of the picture is a theorem.** The tree holds 86 theorems of the form "the
   Riemann hypothesis holds exactly when `X`", written in October and November with `X` a statement about holes, light
   cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of all 86 against the
