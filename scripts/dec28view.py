@@ -55,10 +55,11 @@ CITED = {
               ('Dec28/CircleTime/WordEnergy', ['uniformTime_of_normalised']), ('Dec28/CircleTime/FieldModulus', ['continuumCore_of_gap']),
               ('Dec28/CircleTime/CouplingFloor', ['critical_of_slope']), ('Dec28/CircleTime/SlopeRefused', ['not_coreAt_of_slope', 'coreAt_tendsto_zero']),
               ('Dec28/BoundedExcess/BoundedExcess', ['uniformGap_of_boundedExcess', 'window_of_boundedExcess']),
-              ('Dec28/BoundedExcess/TheirLattice', ['cubeZ_su_eq_boxZ', 'cubeBoundAt_iff_theirs']), ('Dec28/BoundedExcess/CubeGap', ['cubeDefect_le_of_cubeBoundAt', 'gap_of_passage'])],
+              ('Dec28/BoundedExcess/TheirLattice', ['cubeZ_su_eq_boxZ', 'cubeBoundAt_iff_theirs']), ('Dec28/BoundedExcess/CubeGap', ['cubeDefect_le_of_cubeBoundAt', 'gap_of_passage']),
+              ('Dec28/CarriedColour/Carry', ['carried_preserving']), ('Dec28/CarriedColour/Lattice', ['carried_ceiling', 'carried_second_moment'])],
     'ladder': [('Dec27/DoublingLadder/Ladder', ['doubling_ladder', 'step_stops'])],
     'collatz': [('Dec27/Collatz/CycleRuns', ['cycle_runs']), ('Dec27/Collatz/Words', ['density_not_drops']), ('Dec27/Collatz/EigenLattice', ['cycle_iff_balanced', 'mem_loop_legs_iff']),
-                ('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/OneRunSteiner', ['steiner', 'one_run_no_cycle']),
+                ('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/OneRunSteiner', ['steiner', 'one_run_no_cycle']), ('Dec27/Collatz/TwoRunSimons', ['tworun_simons', 'two_run_no_cycle']),
                 ('Dec27/Collatz/LoopDen', ['cycle_iff_den_one']), ('Dec27/Collatz/LoopBench', ['same_count_test'])],
     'weil': [('Dec27/WeilCurves/WeilCurves', ['weilConjectures_curve'])],
 }
@@ -283,7 +284,9 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   exactly the two-cube defect of the tree's one-box criterion, with no infinite volume ({{cubeDefect_le_of_cubeBoundAt}}). So with one constant K at every large β and K n⁴ below 1/1280, the transfer
   operator has a mass m per passage block, the same m at every large β ({{gap_of_passage}}). Read with their passage scale, the block is a fixed physical length and the mass a continuum gap; whether
   the constant is that small is the open question.</p>
-  <p class="not">That the cell's sum is the running of the coupling is physics, not a Lean theorem. The unfolding step is exact in two dimensions and an approximation in four, so the gap here belongs to the unfolded theory. The gap of the full four-dimensional lattice at weak coupling is still open. What is new there is one twist that loses something at every doubling, by an amount set by the mean plaquette ({{one_twist}}). Tested the same day and set aside, in NumPy and not in Lean: a curvature bound on the space of fields with the frames divided out stays positive only up to a coupling of order ½ on periodic lattices, which the tree's two-fifths gap already reaches. A bound that holds at every field cannot reach weak coupling at all, since there the gap in lattice units has to go to 0.</p>
+  <p class="not">That the cell's sum is the running of the coupling is physics, not a Lean theorem. The unfolding step is exact in two dimensions and an approximation in four, so the gap here belongs to the unfolded theory. The gap of the full four-dimensional lattice at weak coupling is still open. What is new there is one twist that loses something at every doubling, by an amount set by the mean plaquette ({{one_twist}}). A twist whose colours the field itself carries keeps Haar measure ({{carried_preserving}}), and its current has Gaussian tails with
+  E J² ≤ price/β at every β and on every torus ({{carried_ceiling}}, {{carried_second_moment}}): ym_gap's ceiling, with the colours now read from the field. It bounds fluctuations from above, and light satisfies
+  the same bound, so it is not a gap. Tested the same day and set aside, in NumPy and not in Lean: a curvature bound on the space of fields with the frames divided out stays positive only up to a coupling of order ½ on periodic lattices, which the tree's two-fifths gap already reaches. A bound that holds at every field cannot reach weak coupling at all, since there the gap in lattice units has to go to 0.</p>
 </section>
 
 <section id="ladder">
@@ -302,7 +305,9 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   <p class="lede"><b>What is proved.</b> The loop is a change of the plane's grid, and it is a whole-number loop exactly when the change is balanced ({{cycle_iff_balanced}}). The primes that block it are those of the gap where one
   sum fails to vanish ({{mem_loop_legs_iff}}). A loop with r runs of odd steps has a bounded length for each r ({{cycle_runs}}), and almost every number drops below where it started ({{density_not_drops}}).</p>
   <p class="lede"><b>One run of odd steps.</b> A loop of one run of k odd steps followed by even ones needs the binary expansion of 3^k to begin with k ones. That happens at k = 1, the loop 1 → 2 → 1,
-  and, by Steiner's argument with 29 convergents of log 3/log 2 checked in the kernel, at no other k: no other loop has one run ({{steiner}}, {{one_run_no_cycle}}). Behind it, the loop point is one
+  and, by Steiner's argument with 29 convergents of log 3/log 2 checked in the kernel, at no other k: no other loop has one run ({{steiner}}, {{one_run_no_cycle}}). Simons's argument does the same for two runs, with the cube of the gap against 2^m and the
+  convergents up to q₂₉ = 431166034846567, past the tree's two-run bound, and the kernel's check of every split below m = 22: a loop with two runs is 1 → 2 → 1 walked twice ({{tworun_simons}},
+  {{two_run_no_cycle}}). Behind it, the loop point is one
   rational number, and a pattern carries a whole-number loop exactly when it is a whole number ({{cycle_iff_den_one}}); no count of the steps decides that, as two patterns with the same counts show
   ({{same_count_test}}).</p>
   <div class="controls"><div class="ctl"><label for="rk">k = <b id="rkv"></b></label><input id="rk" type="range" min="1" max="60" value="5"></div></div>

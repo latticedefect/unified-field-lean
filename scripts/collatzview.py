@@ -15,6 +15,7 @@ CITED = [('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/CycleDiv
          ('Dec27/Collatz/CycleProduct', ['trivial_repeat_runs']), ('Dec27/Collatz/Words', ['terras', 'sum_pow_odd', 'collatz_iff_drops', 'least_not_drops', 'density_not_drops']),
          ('Dec27/Collatz/LoopPoint', ['drops_iff_loop', 'collatz_iff_loop']), ('Dec27/Collatz/Holonomy', ['holo_trace_eq_of_count']), ('Dec27/Collatz/EigenLattice', ['cycle_iff_balanced']),
          ('Dec27/Collatz/CycleBrandt', ['brandt_cycle_class_unconditional']), ('Dec27/Collatz/OneRunSteiner', ['no_leading_ones', 'steiner', 'one_run_no_cycle']),
+         ('Dec27/Collatz/TwoRunSimons', ['tworun_simons', 'two_run_no_cycle', 'le_two_runs_trivial']),
          ('Dec27/Collatz/LoopBench', ['same_count_test'])]
 
 BODY = r'''
@@ -57,9 +58,12 @@ BODY = r'''
     <li>Whatever the number of runs, the smallest element is bounded in terms of K ({{cycle_least_twoLogs}}), and, for every δ &gt; 0, in terms of 2<sup>δK</sup> by OpenAI's abc ({{cycle_least_le_abc}}).</li>
     <li>2<sup>K</sup> − 3<sup>m</sup> = 1 only for 4 − 3 and 2 − 1, by Levi ben Gershon in 1343 ({{gersonides}}). So every loop other than 1 → 2 → 1 has a prime p ≥ 5 dividing its gap, and at that prime a certain sum over the odd steps must vanish ({{nontrivial_cycle_prime}}).</li>
   </ul>
-  <p class="lede"><b>One run is settled.</b> A loop of one run of k odd steps needs the binary expansion of 3<sup>k</sup> to begin with k ones. The bound above leaves k ≤ 1.7 · 10¹³, and Steiner's
+  <p class="lede"><b>One run and two runs are settled.</b> A loop of one run of k odd steps needs the binary expansion of 3<sup>k</sup> to begin with k ones. The bound above leaves k ≤ 1.7 · 10¹³, and Steiner's
   argument of 1977 closes that range: from log 2 and log(3/2) to 36 digits and the 29 convergents of log 3/log 2, each checked in the kernel, 3<sup>k</sup> never begins with k ones for
-  2 ≤ k ≤ 1.7 · 10¹³ ({{no_leading_ones}}). So the only loop with one run is 1 → 2 → 1 ({{steiner}}, {{one_run_no_cycle}}). Two or more runs are open, and no count of the steps decides them: two patterns
+  2 ≤ k ≤ 1.7 · 10¹³ ({{no_leading_ones}}). So the only loop with one run is 1 → 2 → 1 ({{steiner}}, {{one_run_no_cycle}}). Simons's argument settles two runs the same way: the two run equations give the
+  cube bound (2<sup>K</sup> − 3<sup>m</sup>)³ 2<sup>m</sup> &lt; 8 · 2<sup>3K</sup>, the convergents up to q₂₉ = 431166034846567 pass the two-run bound 1.1 · 10¹⁴, and the kernel checks every split below m = 22. A loop
+  with two runs is 1 → 2 → 1 walked twice ({{tworun_simons}}, {{two_run_no_cycle}}), so a loop with at most two runs is the trivial one ({{le_two_runs_trivial}}). Three or more runs are open, and no
+  count of the steps decides them: two patterns
   with the same counts, the same traces of every power of the holonomy and the same characteristic polynomial differ, one carrying a whole-number loop and the other not ({{same_count_test}}).</p>
 </section>
 

@@ -293,15 +293,57 @@ def theorems(files=None):
     return out
 
 
+AXLINE = re.compile(r"'(\S+)' (?:depends on axioms: \[[^\]]*\]|does not depend on any axioms)", re.S)
+AXKEY = re.compile(r'^-- module (\S+) (\S+)$', re.M)
+
+
+def dep_hash(f):
+    """Lake's depHash for the module of the file f, from its .trace: it changes when the file changes or anything it imports does, and
+    with the options and the Lean version. None when the module is not built."""
+    try:
+        with open(P('.lake', 'build', 'lib', 'lean', f[:-len('.lean')] + '.trace'), encoding='utf-8') as h:
+            return json.load(h)['depHash']
+    except (OSError, ValueError, KeyError):
+        return None
+
+
 def run_axioms(thms, files=None, out=None):
+    """`#print axioms` on the theorems whose line in `out` is missing or was made from another build of their module; the other lines are
+    kept. Each module's depHash is written at the top of `out` (`-- module <file> <hash>`), and a line is reused only while that hash is
+    the module's current one. A file with no such header (written before 2026-12-28) counts a line as current while the module's olean is
+    older than the file. `files` is no longer needed: only the modules of the theorems that are run are imported."""
     out = out or AXF
-    imports = '\n'.join('import ' + f[:-len('.lean')].replace('/', '.') for f in files or FILES)
-    body = '\n'.join('#print axioms ' + t['n'] for t in thms)
-    cmd = ['sh', P('scripts', 'memguard.sh'), '1500', '0', '1800', 'lake', 'env', 'lean', '--stdin']
-    r = subprocess.run(cmd, input=imports + '\n' + body + '\n', capture_output=True, text=True, cwd=ROOT)
+    old = open(out, encoding='utf-8').read() if os.path.exists(out) else ''
+    seen, lines = dict(AXKEY.findall(old)), {m.group(1): m.group(0) for m in AXLINE.finditer(old)}
+    hashes = {t['f']: dep_hash(t['f']) for t in thms}
+    unbuilt = sorted(f for f, h in hashes.items() if h is None)
+    if unbuilt:
+        sys.exit('run_axioms: not built: ' + ', '.join(unbuilt) + '; lake build ' + ' '.join(f[:-len('.lean')].replace('/', '.') for f in unbuilt))
+    stale = sorted(f for f in hashes if os.path.getmtime(P('.lake', 'build', 'lib', 'lean', f[:-len('.lean')] + '.olean')) < os.path.getmtime(P(f)))
+    if stale:
+        print('run_axioms: these oleans are older than their source, so the lines describe the last build: ' + ', '.join(stale))
+    then = os.path.getmtime(out) if old else 0
+
+    def current(t):
+        if t['n'] not in lines:
+            return False
+        if seen:
+            return seen.get(t['f']) == hashes[t['f']]
+        return os.path.getmtime(P('.lake', 'build', 'lib', 'lean', t['f'][:-len('.lean')] + '.olean')) < then
+    todo = [t for t in thms if not current(t)]
+    raw, code = '', 0
+    if todo:
+        imports = '\n'.join('import ' + m for m in sorted({t['f'][:-len('.lean')].replace('/', '.') for t in todo}))
+        body = '\n'.join('#print axioms ' + t['n'] for t in todo)
+        cmd = ['sh', P('scripts', 'memguard.sh'), '1500', '0', '1800', 'lake', 'env', 'lean', '--stdin']
+        r = subprocess.run(cmd, input=imports + '\n' + body + '\n', capture_output=True, text=True, cwd=ROOT)
+        raw, code = r.stdout + r.stderr, r.returncode
+        lines.update({m.group(1): m.group(0) for m in AXLINE.finditer(raw)})
+    done = {f for f in hashes if all(t['n'] in lines for t in thms if t['f'] == f)}
+    head = ''.join(f'-- module {f} {hashes[f]}\n' for f in sorted(done))
     with open(out, 'w', encoding='utf-8') as h:
-        h.write(r.stdout + r.stderr)
-    print(f'#print axioms on {len(thms)} theorems, exit {r.returncode}; wrote {os.path.relpath(out, ROOT)}')
+        h.write(head + ''.join(lines[t['n']] + '\n' for t in thms if t['n'] in lines) + re.sub(r'\n{2,}', '\n', AXLINE.sub('', raw)).lstrip('\n'))
+    print(f'#print axioms: {len(thms) - len(todo)} kept (their modules unchanged), {len(todo)} run, exit {code}; wrote {os.path.relpath(out, ROOT)}')
 
 
 def read_axioms(path=None):
