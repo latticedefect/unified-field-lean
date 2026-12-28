@@ -13836,6 +13836,7 @@ import Vendor.Whole.Dec27.PastExtremal.HeckeCoset
 import Vendor.Whole.Dec27.PastExtremal.HeckeRelation
 import Vendor.Whole.Dec27.PastExtremal.SupersingularSerre
 import Vendor.Whole.Dec27.PastExtremal.HeckeMatrix
+import Vendor.Whole.Dec27.PastExtremal.EntryMult
 import Vendor.Whole.Dec27.DefectClimb.Climb
 import Vendor.Whole.Dec27.DefectClimb.QuarkPair
 import Vendor.Whole.Dec27.DefectClimb.FirstAngle

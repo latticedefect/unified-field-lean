@@ -1955,7 +1955,11 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   roots: the root-multiplicity matrices `N_k(y, x) = mult_{j(y)} Φ_k(j(x), Y)` satisfy `N_{ℓ^m} N_ℓ = N_{ℓ^{m+1}} + c N_{ℓ^{m−1}}`
   (`HeckeMatrix.nmat_rel`), so `N_{ℓ^m}` is the cyclic matrix `c_m` of `N_ℓ` (`nmat_eq_cycMat`), and `SerreMoments ℓ` holds once
   the network's entry is the root multiplicity of `j(y)` in `Φ_ℓ(j(x), Y)` at every large level (`serreMoments_of_entryMult`,
-  `cycDiag_of_entryMult`). Open: that entry, `EntryMult`.
+  `cycDiag_of_entryMult`). That entry is proved (`EntryMult.entry_eq_rootMult`): along `κ(j) ⊂ κ(j, j_ℓ)`, `ord_W(j_ℓ − j(x))` is
+  `e_β(W)` over `x` and `0` elsewhere, the norm formula sums it to `ord_y N(j_ℓ − j(x))`, the roof is `κ(j)(j_ℓ)` of degree
+  `ℓ + 1` with minimal polynomial `Φ_ℓ(j, T)`, and `ord_y` of a polynomial in `j` is its root multiplicity at `j(y)`. So
+  **Serre's law holds for the supersingular networks** (`EntryMult.serreMoments_supersingular`): for every prime `ℓ`,
+  `SerreMoments ℓ`, with no hypothesis.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage
