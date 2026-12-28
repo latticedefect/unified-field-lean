@@ -5942,3 +5942,44 @@ Tom: "okay awsome how do ti expand, unlock or wire in to open parts". `Vendor/Wh
 - Root I's `RamanujanPetersson` is for Maass waves, which curves do not reach. The Yang–Mills gap has no arithmetic `q`.
 
 **Triviality.** The trace equality is not by construction: the trace is of FLT's `ℤ_ℓ`-linear map on inverse limits, `a_p` is a point count, and they meet through the Weil pairing (`det`) and the kernel bound (`t = a_p`).
+
+## 171. Bose condensation at the edges of the band, 2026-12-28
+
+Tom: "and the bose condesnation", after §167. `Vendor/Whole/Dec28/Hysteresis/Bose.lean`, `RH.Hysteresis`, 13 theorems,
+`#print axioms` (`Axioms.lean`), standard axioms, built under memguard.
+
+**What was there.** `RH.FabricEntropy`: `gas`, `frobA`, `frobB`, `gas_summable_iff`, `gas_hole` (the gas of `λ` converges exactly
+below `1/α`), `gas_photon`, `gas_edge`, `edge_poles_merge`, `small_hole_at_hawkingPage`; `RH.ChemicalPotential`: `grand`,
+`meanCharge`, `pair_summable_iff`, `prime_summable_iff`, `photon_condenses` (at every prime the photon's gas converges exactly for
+`s > 1`), OpenAI's Bose functions `potential`, `tail`, `axis`; `RH.Condensation` (Dec 27, Tom: "we have a bose einstein condensate so
+we should get a collapse when temperature drops"): `Condensed`, `defect_le_of_condensed`, `condensed_of_defect`,
+`uniformGap_of_condensed`; `YangMills.HolonomyTrace.Letters.confined` (`∏ (1 − z(kn))⁻¹`), `confined_le_exp`, `z_le_pow`;
+`RH.HawkingPage.polyakovMass_rung`, `confined_iff`, `hagedorn_iff_photon_rung`; §167's `RH.Hysteresis`.
+
+**The proof.**
+- `small_eq`, `large_eq`: `ρ₋ = 1/α`, `ρ₊ = 1/β` (`(λ − r)(λ + r) = 4q`). **`gas_condenses_at_barrier`**: `gas_hole` read with
+  `1/α = ρ₋`. **`force_mul_gas`**: below `ρ₋` the gas sums to `1/(1 − λρ + qρ²)` and `hasDerivAt_offShell` gives
+  `F′(ρ) = ρ^(d−3)(1 − λρ + qρ²)`.
+- `small_strip` (`ρ₋ = q^(−σ)` by `small_hecke` and `hecke_spectral` at `1 − σ`), **`gas_strip`** (`q^(−s) < q^(−σ) ↔ σ < s`),
+  **`onset_in_band_iff`** (with `window_is_strip`, `metastable_iff`, `band_eq`; at `σ = ½` the temperature is `2√q`).
+- **`vacuum_condenses`**: `Σ(λᵢ²)ⁿ = (q + 1)^(2n) + R`, `R ≤ (h − 1)(4q)ⁿ = ε(q + 1)^(2n)`, so `(1 − ε)(P + R) ≤ P`;
+  `vacuum_purity` by `defect_le_of_condensed`; `rate_eq_band_ratio` by `hecke_min`, `hecke_one`.
+- **`hagedorn_bose`**: `1 − z(y_D) = √(D − 1)(4 − D)/2 → 0⁺` as `D → 4⁻`, then `tendsto_inv_nhdsGT_zero`.
+
+**What it teaches.** Condensation and hysteresis are one picture. The gas of a wave diverges where the hole's free energy stops
+rising, at the barrier, and its onset is the wave's own `σ`: at the critical line for matter, at the pole for the vacuum, and
+inside the strip only for a wave whose hole would be metastable, which Ramanujan's bound and RH exclude. A network whose waves are
+all at the edge condenses onto the vacuum as it cools, at the rate `T_min/T_HP` per half period, the same number as the class–gauge
+coupling's one-link ratio (`RH.HorizonHecke.r1_couplingStar_eq_temp_ratio`). The gauge theory's winding mode condenses at the top
+edge, `D = 4`. Tom's collapse on cooling is `vacuum_condenses`, with its rate.
+
+**Triviality.** `gas_condenses_at_barrier` is `gas_hole` renamed; `gas_strip` is an Euler factor converging right of its pole;
+`vacuum_condenses` is the triangle inequality on a spectrum; `hagedorn_bose` is `polyakovMass_rung` inverted. What is not put in:
+that the condensation fugacity is the barrier's radius and the gas the reciprocal of the force; that the onset is in the strip
+exactly for a metastable hole; that the cooling rate is the ratio of the band's ends.
+
+**Not here.** That the one box of the 4D lattice has a spectrum of this shape (`uniformGap_of_condensed` asks for an uncondensed
+fraction below `1/320` of a box of `SU(N)` links; a Brandt network meets it from the period `n` with
+`(h − 1)(2√q/(q + 1))^(2n) < 1/320`, `n ≥ 72` for `h = 15`, `q = 2`, but it is not that box); the multi-trace product of the theory
+on `S³` over all windings; an imaginary potential, where the gas of a tempered wave lives and `RH.ChemicalPotential.twist_second_zero`
+shows the grand potential is not convex.

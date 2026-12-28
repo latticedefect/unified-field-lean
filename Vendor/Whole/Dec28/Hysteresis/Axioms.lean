@@ -1,6 +1,6 @@
-import Vendor.Whole.Dec28.Hysteresis.Ladder
+import Vendor.Whole.Dec28.Hysteresis.Bose
 
-/-! The axioms of `RH.Hysteresis` (`DoubleWell.lean`, `Ladder.lean`): each prints `propext`, `Classical.choice`, `Quot.sound`. -/
+/-! The axioms of `RH.Hysteresis` (`DoubleWell.lean`, `Ladder.lean`, `Bose.lean`): each prints `propext`, `Classical.choice`, `Quot.sound`. -/
 
 #print axioms RH.Hysteresis.edge_pos
 #print axioms RH.Hysteresis.edge_sq
@@ -63,3 +63,16 @@ import Vendor.Whole.Dec28.Hysteresis.Ladder
 #print axioms RH.Hysteresis.tAdS_eq_hecke
 #print axioms RH.Hysteresis.kerr_ladder
 #print axioms RH.Hysteresis.cusp_one_well_167
+#print axioms RH.Hysteresis.sqrt_disc_lt
+#print axioms RH.Hysteresis.small_eq
+#print axioms RH.Hysteresis.large_eq
+#print axioms RH.Hysteresis.gas_condenses_at_barrier
+#print axioms RH.Hysteresis.force_mul_gas
+#print axioms RH.Hysteresis.one_lt_degree_mul_rpow_sq
+#print axioms RH.Hysteresis.small_strip
+#print axioms RH.Hysteresis.gas_strip
+#print axioms RH.Hysteresis.onset_in_band_iff
+#print axioms RH.Hysteresis.rate_eq_band_ratio
+#print axioms RH.Hysteresis.vacuum_condenses
+#print axioms RH.Hysteresis.vacuum_purity
+#print axioms RH.Hysteresis.hagedorn_bose

@@ -5684,3 +5684,17 @@ Tom: "okay awsome how do ti expand, unlock or wire in to open parts". `Frobenius
 **The `ℓ`-adic Frobenius.** On the FLT tree's Tate module, free of rank two over `ℤ_ℓ`, the Galois Frobenius satisfies `σ² − a_p σ + p = 0` (`tate_frobenius_quadratic`). With FLT's `det = p` and Cayley–Hamilton its trace is `a_p` for every prime `ℓ ≠ p` (`trace_frobenius_tateModule`). The characteristic polynomial is the same for every `ℓ`, and it is the model's.
 
 **What it opens.** It is the local half of the Frey curve's Galois representation (`FreyHasGaloisRep`, a stated input of `no_freyPackage`). The global half needs continuity on `Gal(ℚ̄/ℚ)` and Frobenius-equivariance of FLT's reduction map.
+
+### 10.200 The 28th: Bose condensation at the edges of the band
+
+Tom: "and the bose condesnation". `Hysteresis/Bose.lean` (13 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** The charged primon gas of an eigenvalue `λ` converges exactly while its fugacity is below the small hole, the
+barrier between the two wells of `10.196`, and there it is the reciprocal of the hole's force (`RH.Hysteresis.gas_condenses_at_barrier`,
+`force_mul_gas`). The gas of the wave at `σ` condenses at `s = σ`, inside the strip exactly when its hole is metastable (`gas_strip`,
+`onset_in_band_iff`). A spectrum with the vacuum `q + 1` and the rest within Ramanujan's bound condenses onto the vacuum as it cools,
+uncondensed fraction `(h − 1)(2√q/(q + 1))^(2n)` (`vacuum_condenses`, in the Yang–Mills box's sense of `RH.Condensation.Condensed`),
+and the gauge theory's winding mode condenses at the photon rung (`hagedorn_bose`).
+
+**What it says.** Condensation happens where a well is born or where two wells are level, never in between: matter's gas at the
+critical line, the vacuum's at the pole, and the cooling network collapses onto the vacuum at the rate `T_min/T_HP`.

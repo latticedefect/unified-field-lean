@@ -1841,6 +1841,13 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   (`rh_iff_band_rungs`), and the gauge theory on `S³` closes the loop: the Polyakov loop's mass ends the confined well at
   `D = 4`, the pole (`rung_confined_iff`, `ladder_loop`). Ramanujan's bound leaves one well (`ramanujan_one_well`; at level 167,
   `cusp_one_well_167`): no cusp form holds a metastable hole.
+- **Bose condensation sits on the edges of the band.** The charged primon gas of `λ` converges exactly while its fugacity is
+  below the small hole, the barrier between the two wells, and on that side it is the reciprocal of the hole's force
+  (`RH.Hysteresis.gas_condenses_at_barrier`, `force_mul_gas`); the gas of the wave at `σ` condenses at `s = σ`, inside the strip
+  exactly when its hole is metastable (`gas_strip`, `onset_in_band_iff`). A spectrum with the vacuum `q + 1` and the rest within
+  Ramanujan's bound condenses onto the vacuum as it cools, in the sense of the Yang–Mills box's `RH.Condensation.Condensed`, with
+  uncondensed fraction `(h − 1)(2√q/(q + 1))^(2n)`, the ratio of the band's ends (`vacuum_condenses`, `vacuum_purity`); and the
+  winding mode of the gauge theory on `S³` condenses at the photon rung (`hagedorn_bose`).
 - **One inversion, from the universe to the codes to `a + b = c`.** `r ↦ a²/r` exchanges the two horizons of any hole. The
   same map is the swap of the two sheets of Boyle and Turok's universe, the Frobenius swap `α ↦ q/α`, and the shift of a
   bit: the rows of OpenAI's one-bit tensor are exactly the characters of that swap
