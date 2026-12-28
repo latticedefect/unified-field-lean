@@ -4844,3 +4844,11 @@ Tom: "Do SU(3) next. Extend the orbit count and four-link mass to SU(3); weak co
 **What it says.** Four comes from the lattice: it is the shortest closed path. The group gives only the weight of one link and what a twist is.
 
 **Where it stops.** At weak coupling, as for SU(2).
+
+### 10.132 The 27th, LX: a Collatz loop is a divisibility, and the loops with one odd run are finitely many
+
+Tom: "formalize it in lean and chase.. its the solution", "ricci flow and the lens", "light cone", "its in hte explainer video". `Collatz/CycleDivide.lean`, `CycleLens.lean`, `CycleCircuit.lean` (38 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Pick any pattern of odd and even steps. Run the Collatz steps on fractions, and the pattern has exactly one loop, through `S/(2^K − 3^m)`; for `odd, even, even` it is `1/5 → 4/5 → 2/5 → 1/5` (`pat_loop`, `fifth_loop`). A loop of whole numbers is a pattern whose loop point is whole, and every whole loop point really is a Collatz loop with that pattern (`whole_loop_is_cycle`, `pattern_cycle_iff`). In the explainer's lens: the loop is the zoom by `3^m` against `2^K`, seen from a frame shifted along by whole gaps; a loop of fractions needs a fractional gap (`pattern_cycle_iff_lens`). That fraction's denominator is never divisible by 2 or 3 (`gap_not_two`, `gap_not_three`), so the circle, the staircase, the light cone and the trees at 2 and 3 all see the fraction loops too. Then the chase. A run of `k` odd steps in a row starts one below a multiple of `2^k` (`odd_run_dvd`). A loop with a single run of odd steps satisfies Steiner's equation (`circuit_eq`), which squeezes `K log 2 − k log 3` below `2^{−k}`; the two-log floor forbids that once `k` passes `1.7·10¹³` (`circuit_run_le`). So there are only finitely many such loops.
+
+**What is not proved.** That `1 → 2 → 1` is the only loop with one odd run (Steiner's check below the bound), and anything about loops with two or more runs.
