@@ -1,0 +1,13 @@
+3957	StacksFrontier.Homology.TorAmplitude.Comparison
+2804	StacksFrontier.Homology.Tor.IndependenceBaseChange
+2502	StacksFrontier.Algebra.Homology.CartanEilenbergResolutions.Basic
+1595	StacksFrontier.Homology.DerivedCategory.InverseSystem.Rlim
+1157	StacksFrontier.Homology.DerivedCategory.InverseSystem.ModuleRightDerivedLimit
+961	StacksFrontier.Algebra.Homology.DerivedCategory.DerivedSquareTransComposition
+886	StacksFrontier.Homology.DerivedIndexing.SingleDegreeUnit
+808	StacksFrontier.Algebra.Homology.DerivedCategory.LerayCoherenceSquare
+776	StacksFrontier.Homology.Tor.IteratedDerivedChangeOfRings
+673	StacksFrontier.Algebra.Homology.DerivedCategory.KInjectiveTruncationTower
+409	StacksFrontier.Algebra.Homology.DerivedCategory.BoundedBelowComparisonDevissage
+401	StacksFrontier.Algebra.Homology.DerivedCategory.ExactPlusSingleCompatible
+372	StacksFrontier.Algebra.Homology.DerivedCategory.ExactFunctorConnectingMorphism

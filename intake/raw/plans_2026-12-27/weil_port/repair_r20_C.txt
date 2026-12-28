@@ -1,0 +1,3 @@
+843	StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.ShortExactDerivedTrace
+166	StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.CompactSupportFrobeniusShift
+21	StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperProjectionFormula.RingedBaseChangeComplex

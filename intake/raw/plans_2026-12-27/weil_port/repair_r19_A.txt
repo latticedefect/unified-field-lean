@@ -1,0 +1,7 @@
+1291	StacksFrontier.Homology.HomComplex.RHom.BaseChange.HomComplexChangeOfRings
+1056	StacksFrontier.Homology.DerivedComplete.NoetherianCompleteIdealPowers
+923	StacksFrontier.Homology.DerivedComplete.CompletionSequences.ModuleCohomology
+923	StacksFrontier.Homology.DerivedComplete.CompletionSequences.KoszulTowerComparison
+794	StacksFrontier.Homology.RelativelyPerfect.Colimit.HomComplexBaseChange
+496	StacksFrontier.Algebra.Homology.DerivedCategory.DerivedBaseChangePlusPastingHorizontal
+289	StacksFrontier.Algebra.Homology.DerivedCategory.LerayPullbackComparison

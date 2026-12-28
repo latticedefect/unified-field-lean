@@ -1,0 +1,13 @@
+5130	StacksFrontier.AlgebraicGeometry.Modules.TildeFiniteness
+3544	StacksFrontier.AlgebraicGeometry.Divisors.EffectiveCartierAffineLocal
+2906	StacksFrontier.RingTheory.AnalyticallyUnramified.Counterexample
+2665	StacksFrontier.AlgebraicGeometry.FiniteLocallyFree.RankSections
+2595	StacksFrontier.AlgebraicGeometry.Properties.Unibranch
+2427	StacksFrontier.AlgebraicGeometry.AffineNonvanishing.Basic
+2169	StacksFrontier.AlgebraicGeometry.EtaleCohomology.Support.AffineLifting
+941	StacksFrontier.RingTheory.Regular.SingularLocus
+880	StacksFrontier.AlgebraicGeometry.Flatness.EtaleLocalization.Henselization
+133	StacksFrontier.RingTheory.DiscreteValuationRing.Inertia.GaloisTower
+133	StacksFrontier.RingTheory.DiscreteValuationRing.Inertia.DecompositionTower
+89	StacksFrontier.AlgebraicGeometry.LocalCohomology.Support.DepthAdicCompletion
+39	StacksFrontier.RingTheory.DiscreteValuationRing.ArtinSchreier.RamificationCases

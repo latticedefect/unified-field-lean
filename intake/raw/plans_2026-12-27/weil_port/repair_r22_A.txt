@@ -1,0 +1,7 @@
+973	StacksFrontier.AlgebraicGeometry.Constructions.ProjChartGradedThetaChartHom
+863	StacksFrontier.RingTheory.Dualizing.BaseChangeComparison.BridgeA.Tensor
+859	StacksFrontier.AlgebraicGeometry.BaseChange.TorIndependence.ClosedImmersionBaseChangeStalkDiagram
+813	StacksFrontier.RingTheory.LocalCohomology.HigherDegree.CechSheafCohomology
+807	StacksFrontier.RingTheory.Dualizing.BaseChangeComparison.AlgebraIsoComputation
+781	StacksFrontier.RingTheory.Dualizing.UbiquityDualizingComplexes.FlatBaseChange
+102	StacksFrontier.AlgebraicGeometry.Chow.GenuineChern.SymGenSections

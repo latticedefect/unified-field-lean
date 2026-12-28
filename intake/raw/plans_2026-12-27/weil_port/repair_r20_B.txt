@@ -1,0 +1,3 @@
+945	StacksFrontier.AlgebraicGeometry.QuasiCoherent.Coherator.AffinePushforwardLeray
+790	StacksFrontier.AlgebraicGeometry.DerivedQCoh.DegreeZeroCohomology
+53	StacksFrontier.AlgebraicGeometry.Duality.KoszulOrthogonality.AffineComparison

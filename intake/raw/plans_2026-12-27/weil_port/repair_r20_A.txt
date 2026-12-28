@@ -1,0 +1,10 @@
+1719	StacksFrontier.Topology.Sheaves.Cohomology.CechDerivedComparison.ConnectingMorphism.DerivedDeltaEq
+986	StacksFrontier.RingTheory.Dualizing.CoextendRestrictComparison.HomologyExt
+921	StacksFrontier.RingTheory.LocalCohomology.FreeUniverse.Restriction
+881	StacksFrontier.RingTheory.Dualizing.BaseChangeComparison
+860	StacksFrontier.Homology.Tor.DerivedExtensionScalarsRestrictComp
+782	StacksFrontier.RingTheory.Dualizing.DualizingComplexes.FaithfullyFlatDescent
+780	StacksFrontier.RingTheory.Dualizing.UpperShriek.FibreDimensionBound
+116	StacksFrontier.AlgebraicGeometry.Cohomology.TruncationTowerBridge
+111	StacksFrontier.RingTheory.Dualizing.LocalCohomology.NormalizedDualizingComplex.InjectiveHull
+17	StacksFrontier.CategoryTheory.FilteredDerived.Perfectness.FilteredCharSeries

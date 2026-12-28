@@ -1,0 +1,5 @@
+2045	StacksFrontier.AlgebraicGeometry.DerivedTilde.Quasicoherent
+875	StacksFrontier.AlgebraicGeometry.Spaces.SmallEtaleInverseImageIsoComp
+859	StacksFrontier.AlgebraicGeometry.Perfect.RelativeDescentStandardModel
+511	StacksFrontier.AlgebraicGeometry.Duality.OpenImmersion.DerivedRestrictUnit
+28	StacksFrontier.AlgebraicGeometry.EtaleCohomology.BaseChangeHigher.DescentResolutionQuasiIso

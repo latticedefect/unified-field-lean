@@ -1,0 +1,3 @@
+808	StacksFrontier.AlgebraicGeometry.LocalCohomology.PushforwardCoherence.FirstLocalCohomologyFiniteness
+801	StacksFrontier.AlgebraicGeometry.Duality.RelativeDualizing.DualizingComplexAffineCover
+783	StacksFrontier.AlgebraicGeometry.Perfect.AffinePullbackComparisonCocycle

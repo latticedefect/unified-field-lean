@@ -1,0 +1,1934 @@
+=== round 4 22:03
+⚠ [4060/4078] Replayed WeilPortMathlib.CategoryTheory.Filtration.Basic
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:125:10: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:126:10: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:8: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:10: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/WeilPortMathlib/CategoryTheory/Filtration/Basic.lean:127:12: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [4288/4410] Replayed StacksFrontier.Homology.TensorComplex.Monoidal
+warning: Ports/AxiomWeil/StacksFrontier/Homology/TensorComplex/Monoidal.lean:103:0: Definition `_private.StacksFrontier.Homology.TensorComplex.Monoidal.0.TotalTensorComplex.symmetric` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [4741/4869] Replayed StacksFrontier.RingTheory.KrullDimension.IntegralExtension
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/KrullDimension/IntegralExtension.lean:214:22: 'Algebra.IsIntegral.ringKrullDim_eq' already carries this reference; skipping duplicate.
+⚠ [4803/4948] Replayed StacksFrontier.Topology.Dimension.Catenary
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Dimension/Catenary.lean:320:70: `ENat.coe_le_coe` has been deprecated: Use `ENat.natCast_le_natCast` instead
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Dimension/Catenary.lean:323:70: `ENat.coe_inj` has been deprecated: Use `ENat.natCast_inj` instead
+✖ [4844/5017] Building WeilPortMathlib.Logic.Equiv.Sigma (3.4s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/WeilPortMathlib/Logic/Equiv/Sigma.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/WeilPortMathlib/Logic/Equiv/Sigma.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/WeilPortMathlib/Logic/Equiv/Sigma.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/WeilPortMathlib/Logic/Equiv/Sigma.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/WeilPortMathlib/Logic/Equiv/Sigma.setup.json --json
+error: Ports/AxiomWeil/WeilPortMathlib/Logic/Equiv/Sigma.lean:24:2: Unknown identifier `subtypeSigmaEquivSigma`
+error: Lean exited with code 1
+✔ [4882/5043] Built WeilPortMathlib.Backport.Order.WellFounded (3.1s)
+✔ [4884/5109] Built WeilPortMathlib.Backport.Algebra.Homology.Homotopy (4.5s)
+✔ [4915/5187] Built WeilPortMathlib.Reducible.RingTheory.Valuation.Basic (4.7s)
+✔ [4917/5187] Built WeilPortMathlib.Backport.Algebra.Module.Submodule.Range (3.3s)
+✔ [4987/5285] Built WeilPortMathlib.Backport.Algebra.Homology.HomotopyCategory.DegreewiseSplit (4.7s)
+✖ [4988/5285] Building StacksFrontier.Algebra.Homology.HomotopyCategory.Adjunction (4.4s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksFrontier/Algebra/Homology/HomotopyCategory/Adjunction.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/Algebra/Homology/HomotopyCategory/Adjunction.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/Algebra/Homology/HomotopyCategory/Adjunction.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/Algebra/Homology/HomotopyCategory/Adjunction.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/Algebra/Homology/HomotopyCategory/Adjunction.setup.json --json
+error: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/HomotopyCategory/Adjunction.lean:78:30: unsolved goals
+ι : Type u_1
+V : Type u
+inst✝⁵ : Category.{v, u} V
+inst✝⁴ : Preadditive V
+W : Type u'
+inst✝³ : Category.{v', u'} W
+inst✝² : Preadditive W
+F : V ⥤ W
+G : W ⥤ V
+inst✝¹ : F.Additive
+inst✝ : G.Additive
+adj : F ⊣ G
+c : ComplexShape ι
+K : HomologicalComplex V c
+n : ι
+⊢ F.map (adj.unit.app (K.X n)) ≫ adj.counit.app (((F.mapHomologicalComplex c).obj K).X n) =
+    𝟙 (((F.mapHomologicalComplex c).obj (((𝟭 V).mapHomologicalComplex c).obj K)).X n)
+error: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/HomotopyCategory/Adjunction.lean:88:31: unsolved goals
+ι : Type u_1
+V : Type u
+inst✝⁵ : Category.{v, u} V
+inst✝⁴ : Preadditive V
+W : Type u'
+inst✝³ : Category.{v', u'} W
+inst✝² : Preadditive W
+F : V ⥤ W
+G : W ⥤ V
+inst✝¹ : F.Additive
+inst✝ : G.Additive
+adj : F ⊣ G
+c : ComplexShape ι
+K : HomologicalComplex W c
+n : ι
+⊢ adj.unit.app (((G.mapHomologicalComplex c).obj K).X n) ≫ G.map (adj.counit.app (K.X n)) =
+    𝟙 ((((𝟭 V).mapHomologicalComplex c).obj ((G.mapHomologicalComplex c).obj K)).X n)
+error: Lean exited with code 1
+⚠ [5022/5285] Replayed StacksCore.Algebra.Homology.HomologicalBicomplex
+warning: Ports/AxiomWeil/StacksCore/Algebra/Homology/HomologicalBicomplex.lean:56:31: 'HomologicalComplex₂.DoubleComplex' already carries this reference; skipping duplicate.
+✔ [5082/5325] Built WeilPortMathlib.Backport.CategoryTheory.GuitartExact.KanExtension (4.9s)
+✖ [5134/5405] Building StacksCore.Algebra.Homology.SpectralSequence.EdgeStep (4.8s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksCore/Algebra/Homology/SpectralSequence/EdgeStep.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksCore/Algebra/Homology/SpectralSequence/EdgeStep.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksCore/Algebra/Homology/SpectralSequence/EdgeStep.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksCore/Algebra/Homology/SpectralSequence/EdgeStep.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksCore/Algebra/Homology/SpectralSequence/EdgeStep.setup.json --json
+error: Ports/AxiomWeil/StacksCore/Algebra/Homology/SpectralSequence/EdgeStep.lean:353:4: failed to synthesize instance of type class
+  IsIso (HomologicalComplex.homologyMap (f.hom r ⋯) pq ≫ (E'.iso r (r + 1) pq ⋯ ⋯).hom)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Lean exited with code 1
+✔ [5148/5405] Built WeilPortMathlib.CategoryTheory.Functor.Derived.RightDerivedCommShift (4.7s)
+✔ [5149/5405] Built WeilPortMathlib.Reducible.CategoryTheory.Presentable.Basic (3.7s)
+✔ [5280/5518] Built WeilPortMathlib.Reducible.RingTheory.Valuation.ValuationSubring (5.3s)
+⚠ [5293/5518] Replayed StacksFrontier.Algebra.Category.Ring.FinitePresentation
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/Ring/FinitePresentation.lean:320:33: 'CommRingCat.isFinitelyPresentable_under_tfae' already carries this reference; skipping duplicate.
+⚠ [5306/5518] Replayed StacksFrontier.RingTheory.Equidimensional.FlatLocal
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Equidimensional/FlatLocal.lean:657:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [5338/5518] Replayed StacksFrontier.RingTheory.Kaehler.BaseChange
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Kaehler/BaseChange.lean:222:2: 'KaehlerDifferential.exists_retraction_mapBaseChange' already carries this reference; skipping duplicate.
+✔ [5386/5608] Built WeilPortMathlib.Reducible.AlgebraicGeometry.StructureSheaf (4.6s)
+✔ [5582/5809] Built WeilPortMathlib.Backport.OAIPortShim (4.3s)
+⚠ [5617/5809] Replayed StacksFrontier.RingTheory.Flat.FaithfullyFlat.Descent
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Descent.lean:182:2: 'Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat' already carries this reference; skipping duplicate.
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Descent.lean:183:2: 'Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat' already carries this reference; skipping duplicate.
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Descent.lean:183:43: 'Module.FinitePresentation.of_isBaseChange_of_faithfullyFlat' already carries this reference; skipping duplicate.
+⚠ [5652/5809] Replayed StacksFrontier.RingTheory.Smooth.Conormal
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Smooth/Conormal.lean:1185:2: 'KaehlerDifferential.split_exact_kerCotangentToTensor_mapBaseChange' already carries this reference; skipping duplicate.
+⚠ [5655/5809] Replayed StacksFrontier.RingTheory.Ideal.AssociatedPrime.Basic
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Ideal/AssociatedPrime/Basic.lean:164:64: `Set.Infinite.diff` has been deprecated: Use `Set.Infinite.sdiff` instead
+⚠ [5657/5809] Replayed StacksFrontier.RingTheory.Serre.Defs
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Serre/Defs.lean:355:10: This simp argument is unused:
+  min_le_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [not_lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [5752/5985] Built WeilPortMathlib.Backport.LinearAlgebra.ExteriorPower.Basic (3.6s)
+⚠ [5816/5985] Replayed StacksFrontier.CategoryTheory.Functor.Derived.Shift.Situation
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/Derived/Shift/Situation.lean:121:0: `Situation`: universes `u`, `u'`, `v`, `v'` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [5853/6046] Replayed StacksFrontier.AlgebraicGeometry.EtaleCohomology.ClosedImmersionsPushforward.LiftingMorphisms
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/ClosedImmersionsPushforward/LiftingMorphisms.lean:151:25: This simp argument is unused:
+  Scheme.Hom.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/ClosedImmersionsPushforward/LiftingMorphisms.lean:158:33: This simp argument is unused:
+  tD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [reassoc_of% hfac, dIso, Category.assoc, pullbackRightPullbackFstIso_inv_fst, heWfst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/ClosedImmersionsPushforward/LiftingMorphisms.lean:158:43: This simp argument is unused:
+  Category.assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [reassoc_of% hfac, tD, dIso, pullbackRightPullbackFstIso_inv_fst, heWfst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/ClosedImmersionsPushforward/LiftingMorphisms.lean:162:49: This simp argument is unused:
+  tD
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Category.assoc, reassoc_of% hfac, dIso, pullbackRightPullbackFstIso_inv_snd_snd, heWsnd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5951/6135] Replayed StacksFrontier.Algebra.Homology.DerivedCategory.BoundedCohomologicalDimension.Resolution.ElementaryReplacementComplex
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:80:10: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:80:10: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.mk`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:82:2: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.embed`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:86:2: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.shortExact_le`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/DerivedCategory/BoundedCohomologicalDimension/Resolution/ElementaryReplacementComplex.lean:84:2: The namespace `BoundedCohomologicalDimension` is duplicated in the declaration `Stacks.BoundedCohomologicalDimension.BoundedCohomologicalDimension.biprod_le`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+⚠ [5959/6163] Replayed StacksFrontier.CategoryTheory.Triangulated.HomotopyColimit
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean:290:15: This simp argument is unused:
+  Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_obj₂, Triangle.mk_mor₁, s, Sigma.ι_desc_assoc, Sigma.ι_desc, Preadditive.sub_comp,
+    Category.assoc, Preadditive.comp_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean:290:33: This simp argument is unused:
+  Triangle.mk_obj₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_obj₁, Triangle.mk_mor₁, s, Sigma.ι_desc_assoc, Sigma.ι_desc, Preadditive.sub_comp,
+    Category.assoc, Preadditive.comp_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean:295:15: This simp argument is unused:
+  Triangle.mk_obj₃
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_obj₁, Triangle.mk_mor₃, Iso.refl_hom, Category.id_comp, Category.assoc,
+    ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.comp_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Triangulated/HomotopyColimit.lean:295:33: This simp argument is unused:
+  Triangle.mk_obj₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Triangle.mk_obj₃, Triangle.mk_mor₃, Iso.refl_hom, Category.id_comp, Category.assoc,
+    ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.comp_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5977/6163] Replayed StacksFrontier.CategoryTheory.Sites.Modules.RingedSite
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/RingedSite.lean:57:0: `RingedSite`: universes `u`, `v`, `w` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [6053/6288] Built WeilPortMathlib.Backport.CategoryTheory.Triangulated.SpectralObject (6.0s)
+warning: Ports/AxiomWeil/WeilPortMathlib/Backport/CategoryTheory/Triangulated/SpectralObject.lean:68:59: This simp argument is unused:
+  hαβ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [6473/6718] Built StacksFrontier.Homology.Injectives.Size.SubobjectCardinality (4.7s)
+✔ [6636/6896] Built WeilPortMathlib.Backport.Order.Monotone.Defs (2.6s)
+✖ [7258/7546] Building StacksFrontier.CategoryTheory.Localization.LeftDerivedByResolutions (3.0s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksFrontier/CategoryTheory/Localization/LeftDerivedByResolutions.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/CategoryTheory/Localization/LeftDerivedByResolutions.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/CategoryTheory/Localization/LeftDerivedByResolutions.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/CategoryTheory/Localization/LeftDerivedByResolutions.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/CategoryTheory/Localization/LeftDerivedByResolutions.setup.json --json
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Localization/LeftDerivedByResolutions.lean:170:2: Type mismatch: After simplification, term
+  this
+ has type
+  IsIso
+    (𝟙 ((CostructuredArrow.left (RightExtension.mk LF α)).obj ((Φ.localizedFunctor W₁.Q L).obj (W₁.Q.obj X))) ≫
+      (CostructuredArrow.left (RightExtension.mk LF α)).map
+          ((TwoSquare.natTrans (CatCommSq.iso Φ.functor W₁.Q L (Φ.localizedFunctor W₁.Q L)).inv).app X) ≫
+        α.app (Φ.functor.obj X))
+but is expected to have type
+  IsIso (α.app (Φ.functor.obj X))
+error: Lean exited with code 1
+✔ [7418/7714] Built WeilPortMathlib.Backport.Algebra.QuadraticAlgebra.Basic (4.2s)
+✔ [7419/7714] Built WeilPortMathlib.Backport.Algebra.QuadraticAlgebra.Defs (4.1s)
+✖ [7422/7714] Building StacksCore.CategoryTheory.Abelian.SerreClass.Localization (3.0s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksCore/CategoryTheory/Abelian/SerreClass/Localization.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksCore/CategoryTheory/Abelian/SerreClass/Localization.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksCore/CategoryTheory/Abelian/SerreClass/Localization.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksCore/CategoryTheory/Abelian/SerreClass/Localization.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksCore/CategoryTheory/Abelian/SerreClass/Localization.setup.json --json
+error: Ports/AxiomWeil/StacksCore/CategoryTheory/Abelian/SerreClass/Localization.lean:168:75: unsolved goals
+C : Type u_1
+D : Type u_2
+inst✝⁶ : Category.{v_1, u_1} C
+inst✝⁵ : Category.{v_2, u_2} D
+inst✝⁴ : Abelian C
+L : C ⥤ D
+P : ObjectProperty C
+inst✝³ : P.IsSerreClass
+inst✝² : L.IsLocalization P.isoModSerre
+inst✝¹ : Preadditive D
+inst✝ : L.Additive
+S : ShortComplex D
+hS : S.ShortExact
+this : Abelian D := abelian L P
+X Y : C
+g : X ⟶ Y
+w✝ : Epi g
+e : Arrow.mk (L.map g) ≅ Arrow.mk S.g
+hT : { X₁ := kernel g, X₂ := X, X₃ := Y, f := kernel.ι g, g := g, zero := ⋯ }.ShortExact
+⊢ 𝟙 (L.obj X) = 𝟙 ({ X₁ := kernel g, X₂ := X, X₃ := Y, f := kernel.ι g, g := g, zero := ⋯ }.map L).X₂
+error: Ports/AxiomWeil/StacksCore/CategoryTheory/Abelian/SerreClass/Localization.lean:169:31: unsolved goals
+C : Type u_1
+D : Type u_2
+inst✝⁶ : Category.{v_1, u_1} C
+inst✝⁵ : Category.{v_2, u_2} D
+inst✝⁴ : Abelian C
+L : C ⥤ D
+P : ObjectProperty C
+inst✝³ : P.IsSerreClass
+inst✝² : L.IsLocalization P.isoModSerre
+inst✝¹ : Preadditive D
+inst✝ : L.Additive
+S : ShortComplex D
+hS : S.ShortExact
+this : Abelian D := abelian L P
+X Y : C
+g : X ⟶ Y
+w✝ : Epi g
+e : Arrow.mk (L.map g) ≅ Arrow.mk S.g
+hT : { X₁ := kernel g, X₂ := X, X₃ := Y, f := kernel.ι g, g := g, zero := ⋯ }.ShortExact
+⊢ 𝟙 (L.obj Y) = 𝟙 ({ X₁ := kernel g, X₂ := X, X₃ := Y, f := kernel.ι g, g := g, zero := ⋯ }.map L).X₃
+error: Lean exited with code 1
+✔ [7975/8274] Built WeilPortMathlib.Backport.RingTheory.Polynomial.ScaleRoots (4.1s)
+✔ [8571/8912] Built WeilPortMathlib.Backport.CategoryTheory.Sites.Sieves.Presieve (3.1s)
+✔ [8791/9145] Built WeilPortMathlib.Backport.Algebra.Homology.DerivedCategory.Basic (3.8s)
+✖ [8809/9145] Building StacksFrontier.AlgebraicGeometry.Topologies.BigSites.LeftKanExtensionExactness (3.1s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/Topologies/BigSites/LeftKanExtensionExactness.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/AlgebraicGeometry/Topologies/BigSites/LeftKanExtensionExactness.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/AlgebraicGeometry/Topologies/BigSites/LeftKanExtensionExactness.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/AlgebraicGeometry/Topologies/BigSites/LeftKanExtensionExactness.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/AlgebraicGeometry/Topologies/BigSites/LeftKanExtensionExactness.setup.json --json
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/Topologies/BigSites/LeftKanExtensionExactness.lean:57:22: unsolved goals
+A : Type x₁
+inst✝³ : Category.{s₁, x₁} A
+D : Type x₂
+inst✝² : Category.{s₂, x₂} D
+E : Type x₃
+inst✝¹ : Category.{s₃, x₃} E
+F : A ⥤ D
+X : D
+inst✝ : ∀ (X : D), HasColimitsOfShape (CostructuredArrow F X) E
+G₁ G₂ : A ⥤ E
+φ : G₁ ⟶ G₂
+T : CostructuredArrow F X
+⊢ φ.app T.left ≫ colimit.ι (CostructuredArrow.proj F X ⋙ G₂) T =
+    (F.leftKanExtensionUnit G₁).app T.left ≫
+      (StructuredArrow.right (Functor.LeftExtension.mk (F.leftKanExtension G₁) (F.leftKanExtensionUnit G₁))).map T.hom ≫
+        (F.leftKanExtensionObjIsoColimit G₁ X).hom ≫ colimMap ((CostructuredArrow.proj F X).whiskerLeft φ)
+error: Lean exited with code 1
+✖ [9260/9623] Building StacksCore.CategoryTheory.GradedObject.Abelian (4.9s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksCore/CategoryTheory/GradedObject/Abelian.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksCore/CategoryTheory/GradedObject/Abelian.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksCore/CategoryTheory/GradedObject/Abelian.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksCore/CategoryTheory/GradedObject/Abelian.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksCore/CategoryTheory/GradedObject/Abelian.setup.json --json
+error: Ports/AxiomWeil/StacksCore/CategoryTheory/GradedObject/Abelian.lean:206:2: Type mismatch: After simplification, term
+  kernelComparison_comp_ι f (eval b)
+ has type
+  True
+but is expected to have type
+  kernelComparison f (eval b) ≫ kernel.ι (f b) = kernel.ι f b
+error: Ports/AxiomWeil/StacksCore/CategoryTheory/GradedObject/Abelian.lean:225:2: Type mismatch: After simplification, term
+  π_comp_cokernelComparison f (eval b)
+ has type
+  True
+but is expected to have type
+  cokernel.π (f b) ≫ cokernelComparison f (eval b) = cokernel.π f b
+error: Lean exited with code 1
+⚠ [9961/10191] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorStalkRingedSpace
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorStalkRingedSpace.lean:375:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorStalkRingedSpace.lean:1015:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorStalkRingedSpace.lean:1016:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorStalkRingedSpace.lean:1027:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9963/10191] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorInvertible
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorInvertible.lean:363:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9964/10191] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.InvertibleRankOne
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/InvertibleRankOne.lean:223:10: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/InvertibleRankOne.lean:225:10: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [10024/10191] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorPresentations
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/TensorPresentations.lean:214:0: automatically included section variable(s) unused in theorem `Stacks.SheafOfModules.TensorPresentations.tensorSheafMapOnSite_epi`:
+  [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
+  [HasSheafify J AddCommGrpCat]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] [HasSheafify J AddCommGrpCat] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [10120/10315] Replayed StacksFrontier.RingTheory.FormallySmooth.Field
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/FormallySmooth/Field.lean:220:2: 'Algebra.FormallySmooth.of_algebraicIndependent_and_of_isSeparable_and_of_isSeparableExtension' already carries this reference; skipping duplicate.
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/FormallySmooth/Field.lean:293:29: 'Algebra.FormallySmooth.iff_isSeparableExtension' already carries this reference; skipping duplicate.
+⚠ [10183/10406] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.StalkFreeCover
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/StalkFreeCover.lean:328:0: automatically included section variable(s) unused in theorem `Stacks.SheafOfModules.exists_kernel_section`:
+  [HasSheafify J AddCommGrpCat]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasSheafify J AddCommGrpCat] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [10377/10626] Replayed StacksFrontier.RingTheory.Henselian.Henselization.Existence
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Henselian/Henselization/Existence.lean:736:57: 'IsLocalRing.exists_henselization' already carries this reference; skipping duplicate.
+⚠ [10394/10653] Replayed StacksFrontier.RingTheory.Kaehler.Defs
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Kaehler/Defs.lean:78:0: 'KaehlerDifferential.linearMapEquivDerivation' already carries this reference; skipping duplicate.
+⚠ [10402/10653] Replayed StacksFrontier.CategoryTheory.Sites.Modules.Tensor
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/Tensor.lean:304:0: 'PresheafOfModules.sheafificationTensorIso' already has the stacks tag 0GMW; skipping duplicate.
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/Tensor.lean:305:0: 'PresheafOfModules.sheafificationTensorIso_hom_unit_tmul' already has the stacks tag 0GMW; skipping duplicate.
+⚠ [10413/10741] Replayed StacksFrontier.CategoryTheory.Sites.Modules.RingedTopos
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/RingedTopos.lean:43:0: `RingedTopos`: universes `u₁`, `v₁`, `w₁` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [10423/10741] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ToposCommRingImageAdjunction
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/ToposCommRingImageAdjunction.lean:116:0: automatically included section variable(s) unused in theorem `Stacks.Sheaves.ToposPullback.commRingSheaf_mul_comm`:
+  [K.HasSheafCompose (forget₂ CommRingCat RingCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [K.HasSheafCompose (forget₂ CommRingCat RingCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [10431/10741] Replayed StacksFrontier.CategoryTheory.Sites.Cohomology.FibredCategory.RingedToposOfAFibredCategory
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/FibredCategory/RingedToposOfAFibredCategory.lean:318:0: `FibredCategorySituation`: universes `uC`, `uD`, `vC`, `vD`, `w` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [10434/10741] Replayed StacksFrontier.CategoryTheory.Sites.Cohomology.ChaoticSite.RingedPoint
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/ChaoticSite/RingedPoint.lean:92:0: `RingedPointSituation`: universes `u`, `v`, `w` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+✖ [10465/10862] Building StacksCore.Algebra.Homology.ShortComplex.Products (6.3s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksCore/Algebra/Homology/ShortComplex/Products.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksCore/Algebra/Homology/ShortComplex/Products.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksCore/Algebra/Homology/ShortComplex/Products.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksCore/Algebra/Homology/ShortComplex/Products.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksCore/Algebra/Homology/ShortComplex/Products.setup.json --json
+error: Ports/AxiomWeil/StacksCore/Algebra/Homology/ShortComplex/Products.lean:136:52: No applicable extensionality theorem found for type
+  (∏ᶜ fun i ↦ (S i).X₁) ⟶ ((discreteFunctor S).map lim).X₂
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+error: Ports/AxiomWeil/StacksCore/Algebra/Homology/ShortComplex/Products.lean:136:76: No applicable extensionality theorem found for type
+  (∏ᶜ fun i ↦ (S i).X₂) ⟶ ((discreteFunctor S).map lim).X₃
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+error: Ports/AxiomWeil/StacksCore/Algebra/Homology/ShortComplex/Products.lean:133:2: unknown metavariable '?_uniq.79928'
+error: Ports/AxiomWeil/StacksCore/Algebra/Homology/ShortComplex/Products.lean:134:18: (kernel) declaration has metavariables 'CategoryTheory.ShortComplex.piIsoMapLim'
+error: Ports/AxiomWeil/StacksCore/Algebra/Homology/ShortComplex/Products.lean:133:2: (kernel) declaration type mismatch, 'CategoryTheory.ShortComplex.piIsoMapLim_hom_τ₁' has type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+but it is expected to have type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+error: Ports/AxiomWeil/StacksCore/Algebra/Homology/ShortComplex/Products.lean:133:2: (kernel) declaration type mismatch, 'CategoryTheory.ShortComplex.piIsoMapLim_hom_τ₂' has type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+but it is expected to have type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+error: Ports/AxiomWeil/StacksCore/Algebra/Homology/ShortComplex/Products.lean:133:2: (kernel) declaration type mismatch, 'CategoryTheory.ShortComplex.piIsoMapLim_hom_τ₃' has type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+but it is expected to have type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+error: Lean exited with code 1
+✖ [10491/10862] Building StacksFrontier.CategoryTheory.Abelian.Projective.ResolutionLift (5.4s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/Projective/ResolutionLift.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/CategoryTheory/Abelian/Projective/ResolutionLift.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/CategoryTheory/Abelian/Projective/ResolutionLift.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/CategoryTheory/Abelian/Projective/ResolutionLift.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/CategoryTheory/Abelian/Projective/ResolutionLift.setup.json --json
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/Projective/ResolutionLift.lean:174:49: unsolved goals
+C : Type u
+inst✝⁴ : Category.{v, u} C
+inst✝³ : Abelian C
+D : Type u₂
+inst✝² : Category.{v₂, u₂} D
+inst✝¹ : Abelian D
+Z : C
+Q : ChainComplex C ℕ
+F : C ⥤ D
+inst✝ : F.Additive
+ε : Q ⟶ (ChainComplex.single₀ C).obj Z
+⊢ F.map (ε.f 0) ≫ 𝟙 (F.obj Z) = F.map (ε.f 0)
+error: Lean exited with code 1
+⚠ [10604/10862] Replayed StacksFrontier.CategoryTheory.Sites.Cohomology.FibredCategory.RingedToposOfAMorphism
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/FibredCategory/RingedToposOfAMorphism.lean:133:0: `MorphismSituation`: universes `a₀`, `a₁`, `a₂`, `b₀`, `b₁`, `b₂`, `c` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [10698/10943] Replayed StacksFrontier.CategoryTheory.Sites.Localization.LowerShriekCoproducts
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Localization/LowerShriekCoproducts.lean:124:58: This simp argument is unused:
+  TypeCat.ofHom_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [TypeCat.Fun.toFun_apply, types_comp_apply, Functor.comp_map]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [10710/10947] Built WeilPortMathlib.Backport.Order.WithBot (2.3s)
+✔ [10712/10972] Built WeilPortMathlib.Backport.CategoryTheory.Comma.CardinalArrow (2.0s)
+✔ [10766/10990] Built WeilPortMathlib.Backport.Basic.Finite.Sigma (3.0s)
+✔ [10816/11035] Built WeilPortMathlib.Reducible.CategoryTheory.Limits.FormalCoproducts.Cech (3.3s)
+✔ [10818/11035] Built WeilPortMathlib.Reducible.AlgebraicTopology.SimplicialObject.Basic (3.3s)
+✔ [10863/11092] Built WeilPortMathlib.Reducible.CategoryTheory.IsoCat (2.9s)
+✔ [10913/11121] Built WeilPortMathlib.Backport.Algebra.Homology.ShortComplex.Exact (3.2s)
+⚠ [10949/11151] Replayed StacksFrontier.Topology.Sheaves.Modules.Colimits
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Modules/Colimits.lean:307:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [10962/11151] Replayed StacksFrontier.Algebra.Category.Ring.Epi.GenericFlatness.FinitePresentation
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/Ring/Epi/GenericFlatness/FinitePresentation.lean:245:2: 'Module.FinitePresentation.exists_ne_zero_free_localizedModule_away' already carries this reference; skipping duplicate.
+⚠ [10963/11151] Replayed StacksFrontier.Algebra.Category.Ring.Epi.GenericFlatness.GenericFinitePresentation
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/Ring/Epi/GenericFlatness/GenericFinitePresentation.lean:395:2: 'Algebra.exists_ne_zero_isFinitePresentationFreeAway' already carries this reference; skipping duplicate.
+⚠ [11029/11229] Replayed StacksFrontier.AlgebraicGeometry.AffineBaseChangeLocality.Pasting
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/AffineBaseChangeLocality/Pasting.lean:111:8: The namespace `Stacks` is duplicated in the declaration `Stacks.AlgebraicGeometry.AffineBaseChangeLocality.Stacks.ModuleSkyscraper.conjugateEquiv_pullbackComp_hom`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+✔ [11051/11306] Built WeilPortMathlib.Backport.RingTheory.KrullDimension.Basic (3.8s)
+✖ [11061/11306] Building StacksFrontier.CategoryTheory.Abelian.DeltaFunctor.FilteredColimit (5.8s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.setup.json --json
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.lean:201:4: Type mismatch
+  h
+has type
+  (D.functor n).map (S.mapNatTrans (colim.ι i)).τ₃ ≫ D.δ hScol n =
+    D.δ ⋯ n ≫ (D.functor (n + 1)).map (S.mapNatTrans (colim.ι i)).τ₁
+but is expected to have type
+  (D.functor n).map (colimit.ι S.X₃ i) ≫ D.δ hScol n =
+    colimit.ι (S.X₃ ⋙ D.functor n) i ≫
+      ({ X₁ := S.X₂ ⋙ D.functor n, X₂ := S.X₃ ⋙ D.functor n, X₃ := S.X₁ ⋙ D.functor (n + 1),
+                f := Functor.whiskerRight S.g (D.functor n), g := D.deltaNat S hS n, zero := ⋯ }.map
+            colim).g ≫
+        colimit.post S.X₁ (D.functor (n + 1))
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  getColimitCocone ↦ 21
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.lean:190:4: (kernel) declaration has metavariables 'CategoryTheory.DeltaFunctor.ladder₁'
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.lean:200:37: This simp argument is unused:
+  colimit.ι_map_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [colimit.ι_post_assoc, colimit.ι_post]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.lean:200:58: This simp argument is unused:
+  colimit.ι_post
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [colimit.ι_post_assoc, colimit.ι_map_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.lean:216:4: Type mismatch
+  h
+has type
+  (D.functor n).map (S.mapNatTrans (colim.ι i)).τ₃ ≫ D.δ hScol n =
+    D.δ ⋯ n ≫ (D.functor (n + 1)).map (S.mapNatTrans (colim.ι i)).τ₁
+but is expected to have type
+  (D.functor n).map (colimit.ι S.X₃ i) ≫ D.δ hScol n =
+    colimit.ι (S.X₃ ⋙ D.functor n) i ≫
+      ({ X₁ := S.X₃ ⋙ D.functor n, X₂ := S.X₁ ⋙ D.functor (n + 1), X₃ := S.X₂ ⋙ D.functor (n + 1),
+                f := D.deltaNat S hS n, g := Functor.whiskerRight S.f (D.functor (n + 1)), zero := ⋯ }.map
+            colim).f ≫
+        colimit.post S.X₁ (D.functor (n + 1))
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  getColimitCocone ↦ 21
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.lean:206:4: (kernel) declaration has metavariables 'CategoryTheory.DeltaFunctor.ladder₂'
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.lean:215:37: This simp argument is unused:
+  colimit.ι_map_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [colimit.ι_post_assoc, colimit.ι_post]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.lean:215:58: This simp argument is unused:
+  colimit.ι_post
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [colimit.ι_post_assoc, colimit.ι_map_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/DeltaFunctor/FilteredColimit.lean:239:8: (kernel) application type mismatch
+  ShortComplex.mono_of_epi_of_epi_of_mono
+    (@ladder₁ A inst✝⁹ inst✝⁸ B inst✝⁷ inst✝⁶ I inst✝⁵ D S hS inst✝⁴ inst✝³ hScol n) (scδ₁_exact D hScol n) hEpiTop
+    hEpi₁
+argument has type
+  Epi (colimit.post S.X₂ (D.functor n))
+but function has type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+error: Lean exited with code 1
+⚠ [11079/11306] Replayed StacksFrontier.RingTheory.Flat.FaithfullyFlat.Basic
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Flat/FaithfullyFlat/Basic.lean:214:0: 'Module.FaithfullyFlat.iff_zero_iff_rTensor_zero' already carries this reference; skipping duplicate.
+✖ [11123/11313] Building StacksFrontier.CategoryTheory.Sites.Point.StalkLeftAdjoint (5.6s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.setup.json --json
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.lean:129:12: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ConcreteCategory.hom (α.app (op (unop Y).fst))) ((ConcreteCategory.hom (F.map (↑f.unop).op)) x) (unop Y).snd
+in the target expression
+  (ConcreteCategory.hom (α.app (op (unop Y).fst)))
+      ((ConcreteCategory.hom (F.map ((CategoryOfElements.π u).map f.unop).op)) x) (unop Y).snd =
+    (ConcreteCategory.hom (α.app (op (unop X).fst))) x (unop X).snd
+
+C : Type u
+inst✝ : Category.{v, u} C
+u : C ⥤ Type w
+F : Cᵒᵖ ⥤ Type w
+E : Type w
+α : F ⟶ (presheafPushforward u).obj E
+X Y : u.Elementsᵒᵖ
+f : X ⟶ Y
+x : ((CategoryOfElements.π u).op ⋙ F).obj X
+hnat :
+  (ConcreteCategory.hom (α.app (op (unop Y).fst))) ((ConcreteCategory.hom (F.map (↑f.unop).op)) x) =
+    (ConcreteCategory.hom (((presheafPushforward u).obj E).map (↑f.unop).op))
+      ((ConcreteCategory.hom (α.app (op (unop X).fst))) x)
+hY :
+  (ConcreteCategory.hom (α.app (op (unop Y).fst))) ((ConcreteCategory.hom (F.map (↑f.unop).op)) x) (unop Y).snd =
+    (ConcreteCategory.hom (α.app (op (unop X).fst))) x ((ConcreteCategory.hom (u.map ↑f.unop)) (unop Y).snd)
+helem : (ConcreteCategory.hom (u.map ↑f.unop)) (unop Y).snd = (unop X).snd
+⊢ (ConcreteCategory.hom (α.app (op (unop Y).fst)))
+      ((ConcreteCategory.hom (F.map ((CategoryOfElements.π u).map f.unop).op)) x) (unop Y).snd =
+    (ConcreteCategory.hom (α.app (op (unop X).fst))) x (unop X).snd
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    unop Y
+  has type
+    u.Elements
+  but is expected to have type
+    (c : C) × u.obj c
+  in the application
+    (unop Y).fst
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.lean:104:18: (kernel) declaration has metavariables 'PresheafPushforwardStalkAdjunction.toFunCocone'
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.lean:134:18: (kernel) declaration type mismatch, 'PresheafPushforwardStalkAdjunction.toFun' has type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+but it is expected to have type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.lean:146:6: (kernel) declaration type mismatch, 'PresheafPushforwardStalkAdjunction.toFun_ι_apply' has type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+but it is expected to have type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.lean:343:36: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ConcreteCategory.hom (CategoryTheory.Functor.map ?m.108 ↑?f)) (Sigma.snd ?m.109)
+in the target expression
+  (ConcreteCategory.hom (u.map f))
+      ((ConcreteCategory.hom (u.map ((CategoryOfElements.π u).map g.unop))) (unop j').snd) =
+    (ConcreteCategory.hom (u.map f)) (unop j).snd
+
+C : Type u
+inst✝ : Category.{v, u} C
+u : C ⥤ Type v
+U : C
+j j' : u.Elementsᵒᵖ
+g : j ⟶ j'
+f : ((CategoryOfElements.π u).op ⋙ yoneda.obj U).obj j
+⊢ (ConcreteCategory.hom (u.map f))
+      ((ConcreteCategory.hom (u.map ((CategoryOfElements.π u).map g.unop))) (unop j').snd) =
+    (ConcreteCategory.hom (u.map f)) (unop j).snd
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    unop j'
+  has type
+    u.Elements
+  but is expected to have type
+    (c : C) × u.obj c
+  in the application
+    (unop j').fst
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.lean:331:18: (kernel) declaration has metavariables 'PresheafPushforwardStalkAdjunction.thetaInvCocone'
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.lean:346:6: (kernel) application type mismatch
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+argument has type
+  (fun x ↦ (fun X ↦ X) (u.obj U)) (unop j).snd
+but function has type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.lean:352:18: (kernel) declaration type mismatch, 'PresheafPushforwardStalkAdjunction.thetaInv' has type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+but it is expected to have type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.lean:359:8: (kernel) application type mismatch
+  ConcreteCategory.hom (colimit.desc ((CategoryOfElements.π u).op.comp (yoneda.obj U)) (@thetaInvCocone C inst✝¹ u U))
+argument has type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+but function has type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.lean:372:38: unsolved goals
+C : Type u
+inst✝¹ : Category.{v, u} C
+u : C ⥤ Type v
+inst✝ : HasColimitsOfShape u.Elementsᵒᵖ (Type v)
+U : C
+j : u.Elements
+f : ((CategoryOfElements.π u).op ⋙ yoneda.obj U).obj (op j)
+⊢ (ConcreteCategory.hom (colimit.ι ((CategoryOfElements.π u).op ⋙ yoneda.obj U) (op j))) (f ≫ 𝟙 U) =
+    (ConcreteCategory.hom (colimit.ι ((CategoryOfElements.π u).op ⋙ yoneda.obj U) (op j))) f
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Point/StalkLeftAdjoint.lean:369:8: (kernel) application type mismatch
+  ConcreteCategory.hom (colimit.desc ((CategoryOfElements.π u).op.comp (yoneda.obj U)) (@thetaInvCocone C inst✝¹ u U))
+argument has type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+but function has type
+  failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation)
+error: Lean exited with code 1
+✔ [11136/11373] Built WeilPortMathlib.Backport.AlgebraicTopology.AlternatingFaceMapComplex (3.8s)
+✔ [11177/11373] Built WeilPortMathlib.Reducible.AlgebraicTopology.SimplicialSet.HomotopyCat (3.6s)
+✔ [11211/11376] Built StacksFrontier.Algebra.Polynomial.Numerical (7.5s)
+✔ [11218/11438] Built StacksFrontier.CategoryTheory.Sites.Localization.Relocalize (7.4s)
+✔ [11292/11509] Built StacksFrontier.AlgebraicGeometry.Spaces.KernelPairRelation (7.8s)
+⚠ [11301/11509] Replayed StacksFrontier.AlgebraicGeometry.Variety.FindingAffineOpens.OpenImmersionCriterion
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/Variety/FindingAffineOpens/OpenImmersionCriterion.lean:117:10: This simp argument is unused:
+  Scheme.Hom.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hq', pullback_fst_diagonal_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [11328/11525] Built StacksFrontier.AlgebraicGeometry.Spaces.SchematicLocus (8.6s)
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/Spaces/SchematicLocus.lean:309:50: `CategoryTheory.FunctorToTypes.comp` has been deprecated: Use `CategoryTheory.NatTrans.comp_app_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {C : Type u₁} [inst : Category.{v₁, u₁} C] {D : Type u₂} [inst_1 : Category.{v₂, u₂} D] {F G H : C ⥤ D} (α : F ⟶ G)
+    (β : G ⟶ H) (X : C) {F_1 : D → D → Type uF} {carrier : D → Type w}
+    {instFunLike : (X Y : D) → FunLike (F_1 X Y) (carrier X) (carrier Y)} [inst_2 : ConcreteCategory D F_1]
+    (x : carrier (F.obj X)),
+    (ConcreteCategory.hom ((α ≫ β).app X)) x = (ConcreteCategory.hom (β.app X)) ((ConcreteCategory.hom (α.app X)) x)
+instead of
+  ∀ {C : Type u} [inst : Category.{v, u} C] (F G H : C ⥤ Type w) {X : C} (σ : F ⟶ G) (τ : G ⟶ H) (x : F.obj X),
+    (ConcreteCategory.hom ((σ ≫ τ).app X)) x = (ConcreteCategory.hom (τ.app X)) ((ConcreteCategory.hom (σ.app X)) x)
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.comp` to `NatTrans.comp_app_apply x`).
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/Spaces/SchematicLocus.lean:311:10: `CategoryTheory.FunctorToTypes.comp` has been deprecated: Use `CategoryTheory.NatTrans.comp_app_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {C : Type u₁} [inst : Category.{v₁, u₁} C] {D : Type u₂} [inst_1 : Category.{v₂, u₂} D] {F G H : C ⥤ D} (α : F ⟶ G)
+    (β : G ⟶ H) (X : C) {F_1 : D → D → Type uF} {carrier : D → Type w}
+    {instFunLike : (X Y : D) → FunLike (F_1 X Y) (carrier X) (carrier Y)} [inst_2 : ConcreteCategory D F_1]
+    (x : carrier (F.obj X)),
+    (ConcreteCategory.hom ((α ≫ β).app X)) x = (ConcreteCategory.hom (β.app X)) ((ConcreteCategory.hom (α.app X)) x)
+instead of
+  ∀ {C : Type u} [inst : Category.{v, u} C] (F G H : C ⥤ Type w) {X : C} (σ : F ⟶ G) (τ : G ⟶ H) (x : F.obj X),
+    (ConcreteCategory.hom ((σ ≫ τ).app X)) x = (ConcreteCategory.hom (τ.app X)) ((ConcreteCategory.hom (σ.app X)) x)
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.comp` to `NatTrans.comp_app_apply x`).
+✔ [11333/11525] Built StacksFrontier.RingTheory.Henselian.AbsolutelyIntegrallyClosed (6.2s)
+⚠ [11360/11598] Replayed StacksFrontier.RingTheory.GeometricallyConnected.Criteria
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/GeometricallyConnected/Criteria.lean:135:19: 'Algebra.isGeometricallyConnected_iff_forall_finite_separable' already carries this reference; skipping duplicate.
+✔ [11410/11713] Built StacksFrontier.AlgebraicGeometry.GroupScheme.Relations.PreRelations (6.9s)
+✔ [11522/11814] Built WeilPortMathlib.Backport.RingTheory.AdjoinRoot (3.3s)
+⚠ [11601/11886] Replayed StacksFrontier.CategoryTheory.Limits.ConeInOverOfCone
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Limits/ConeInOverOfCone.lean:86:24: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Limits/ConeInOverOfCone.lean:86:26: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [11612/11886] Replayed StacksFrontier.RingTheory.DiscreteValuationRing.Existence
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/DiscreteValuationRing/Existence.lean:457:2: 'exists_isDiscreteValuationRing_isFractionRing_of_not_isField' already carries this reference; skipping duplicate.
+✔ [11623/11917] Built WeilPortMathlib.Backport.RingTheory.PowerSeries.Expand (3.5s)
+⚠ [11651/12024] Replayed StacksFrontier.CategoryTheory.Sites.InverseSystem.FiniteCoveringsInverseSystem
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/InverseSystem/FiniteCoveringsInverseSystem.lean:58:0: `InverseSystemOfSites`: universes `u`, `u'`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/InverseSystem/FiniteCoveringsInverseSystem.lean:169:0: `InverseSystemOfFiniteSites`: universes `u`, `u'`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [11665/12024] Replayed StacksFrontier.AlgebraicGeometry.Limits.StageLiftsCompactness
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/Limits/StageLiftsCompactness.lean:76:46: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/Limits/StageLiftsCompactness.lean:108:20: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [11680/12024] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RingedPoint
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/RingedPoint.lean:129:0: `RingedPointSituation`: universes `uₚ`, `vₚ` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [11715/12024] Replayed StacksFrontier.Topology.Sheaves.Cohomology.CechTotalComplex.CoveringResolution
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Cohomology/CechTotalComplex/CoveringResolution.lean:270:2: The namespace `CoveringResolution` is duplicated in the declaration `Stacks.CechTotalComplex.CoveringResolution.CoveringResolution.augmentation_f_zero`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Cohomology/CechTotalComplex/CoveringResolution.lean:243:2: The namespace `CoveringResolution` is duplicated in the declaration `Stacks.CechTotalComplex.CoveringResolution.CoveringResolution.complex`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Cohomology/CechTotalComplex/CoveringResolution.lean:281:2: The namespace `CoveringResolution` is duplicated in the declaration `Stacks.CechTotalComplex.CoveringResolution.CoveringResolution.quasiIso`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Cohomology/CechTotalComplex/CoveringResolution.lean:263:2: The namespace `CoveringResolution` is duplicated in the declaration `Stacks.CechTotalComplex.CoveringResolution.CoveringResolution.differential`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Cohomology/CechTotalComplex/CoveringResolution.lean:279:2: The namespace `CoveringResolution` is duplicated in the declaration `Stacks.CechTotalComplex.CoveringResolution.CoveringResolution.hasHomology`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Cohomology/CechTotalComplex/CoveringResolution.lean:257:2: The namespace `CoveringResolution` is duplicated in the declaration `Stacks.CechTotalComplex.CoveringResolution.CoveringResolution.termIso_naturality`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Cohomology/CechTotalComplex/CoveringResolution.lean:248:2: The namespace `CoveringResolution` is duplicated in the declaration `Stacks.CechTotalComplex.CoveringResolution.CoveringResolution.termIso`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Cohomology/CechTotalComplex/CoveringResolution.lean:245:2: The namespace `CoveringResolution` is duplicated in the declaration `Stacks.CechTotalComplex.CoveringResolution.CoveringResolution.augmentation`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Cohomology/CechTotalComplex/CoveringResolution.lean:241:10: The namespace `CoveringResolution` is duplicated in the declaration `Stacks.CechTotalComplex.CoveringResolution.CoveringResolution`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Cohomology/CechTotalComplex/CoveringResolution.lean:251:2: The namespace `CoveringResolution` is duplicated in the declaration `Stacks.CechTotalComplex.CoveringResolution.CoveringResolution.termIso_restriction`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/Cohomology/CechTotalComplex/CoveringResolution.lean:241:10: The namespace `CoveringResolution` is duplicated in the declaration `Stacks.CechTotalComplex.CoveringResolution.CoveringResolution.mk`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+✔ [11735/12025] Built StacksFrontier.RingTheory.Henselian.Pair.Criteria.IntegralClosureSplitting (8.8s)
+✔ [11736/12115] Built WeilPortMathlib.Backport.Topology.LocallyClosed (2.3s)
+⚠ [11794/12115] Replayed StacksFrontier.Topology.Sheaves.AlgebraicStructure.Defs
+warning: Ports/AxiomWeil/StacksFrontier/Topology/Sheaves/AlgebraicStructure/Defs.lean:50:0: `AlgebraicStructureType`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+✔ [11829/12313] Built WeilPortMathlib.Backport.Topology.Bases (2.5s)
+⚠ [12077/12498] Replayed StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SheafFlatCover
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/SheafFlatCover.lean:437:21: Overlapping instance parameters in `moduleSheafification`:
+
+⚠️ There are 2 `[J.HasSheafCompose (forget₂ CommRingCat RingCat)]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/SheafFlatCover.lean:450:21: Overlapping instance parameters in `ringSheafCompare`:
+
+⚠️ There are 2 `[J.HasSheafCompose (forget₂ CommRingCat RingCat)]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/SheafFlatCover.lean:474:21: Overlapping instance parameters in `tensorRightOf`:
+
+⚠️ There are 2 `[J.HasSheafCompose (forget₂ CommRingCat RingCat)]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/SheafFlatCover.lean:564:21: Overlapping instance parameters in `sheafFreeCover`:
+
+⚠️ There are 2 `[J.HasSheafCompose (forget₂ CommRingCat RingCat)]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/SheafFlatCover.lean:664:18: Overlapping instance parameters in `tensorRightComplex`:
+
+⚠️ There are 2 `[J.HasSheafCompose (forget₂ CommRingCat RingCat)]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+✔ [12346/12760] Built StacksFrontier.RingTheory.AdicCompletion.NoetherianRing.GradedNoetherian (10s)
+✔ [12349/12850] Built StacksFrontier.RingTheory.Henselian.StrictHenselization.BaseChange (14s)
+✖ [12367/12850] Building StacksFrontier.CategoryTheory.Functor.KanExtension.RanBaseChange (2.3s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/KanExtension/RanBaseChange.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/CategoryTheory/Functor/KanExtension/RanBaseChange.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/CategoryTheory/Functor/KanExtension/RanBaseChange.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/CategoryTheory/Functor/KanExtension/RanBaseChange.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/CategoryTheory/Functor/KanExtension/RanBaseChange.setup.json --json
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/KanExtension/RanBaseChange.lean:60:14: Ambiguous namespace `Functor`: it is interpreted as `_root_.CategoryTheory.Functor` because this `open` occurs inside `namespace CategoryTheory`, while `_root_.Functor` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.CategoryTheory.Functor`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/KanExtension/RanBaseChange.lean:95:82: unsolved goals
+C₁ : Type u₁
+C₂ : Type u₂
+C₃ : Type u₃
+C₄ : Type u₄
+D : Type u₅
+inst✝⁶ : Category.{v₁, u₁} C₁
+inst✝⁵ : Category.{v₂, u₂} C₂
+inst✝⁴ : Category.{v₃, u₃} C₃
+inst✝³ : Category.{v₄, u₄} C₄
+inst✝² : Category.{v₅, u₅} D
+T : C₁ ⥤ C₂
+L : C₁ ⥤ C₃
+R : C₂ ⥤ C₄
+B : C₃ ⥤ C₄
+w : TwoSquare T L R B
+inst✝¹ : ∀ (F : C₁ ⥤ D), T.HasRightKanExtension F
+inst✝ : ∀ (F : C₃ ⥤ D), B.HasRightKanExtension F
+F : C₃ ⥤ D
+Y : C₁
+h :
+  ((whiskeringLeft C₁ C₂ D).obj T).map (w.ranBaseChange.app F) ≫
+      T.ranCounit.app (((whiskeringLeft C₁ C₃ D).obj L).obj F) =
+    CostructuredArrow.hom ((RightExtension.mk (B.ran.obj F) (B.ranCounit.app F)).compTwoSquare w)
+⊢ 𝟙 ((CostructuredArrow.left (RightExtension.mk (B.ran.obj F) (B.ranCounit.app F))).obj (R.obj (T.obj Y))) ≫
+      (CostructuredArrow.left (RightExtension.mk (B.ran.obj F) (B.ranCounit.app F))).map (w.natTrans.app Y) ≫
+        (B.ranCounit.app F).app (L.obj Y) =
+    (B.ran.obj F).map (w.natTrans.app Y) ≫ (B.ranCounit.app F).app (L.obj Y)
+error: Lean exited with code 1
+⚠ [12568/13073] Replayed StacksFrontier.CategoryTheory.Abelian.ExtDirectedSystem
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/ExtDirectedSystem.lean:145:0: automatically included section variable(s) unused in theorem `Stacks.ExtDirectedSystem.good_of_iso`:
+  [IsDirected J fun x1 x2 ↦ x1 ≤ x2]
+  hlτ
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDirected J fun x1 x2 ↦ x1 ≤ x2] hlτ in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Abelian/ExtDirectedSystem.lean:216:0: automatically included section variable(s) unused in theorem `Stacks.ExtDirectedSystem.good_of_bijective`:
+  [IsDirected J fun x1 x2 ↦ x1 ≤ x2]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsDirected J fun x1 x2 ↦ x1 ≤ x2] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [12630/13149] Building StacksFrontier.CategoryTheory.Functor.KanExtension.CommaSquare (2.8s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/KanExtension/CommaSquare.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/CategoryTheory/Functor/KanExtension/CommaSquare.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/CategoryTheory/Functor/KanExtension/CommaSquare.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/CategoryTheory/Functor/KanExtension/CommaSquare.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/CategoryTheory/Functor/KanExtension/CommaSquare.setup.json --json
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/KanExtension/CommaSquare.lean:106:63: unsolved goals
+C₂ : Type u₂
+C₃ : Type u₃
+C₄ : Type u₄
+inst✝² : Category.{v₂, u₂} C₂
+inst✝¹ : Category.{v₃, u₃} C₃
+inst✝ : Category.{v₄, u₄} C₄
+R : C₂ ⥤ C₄
+B : C₃ ⥤ C₄
+X₂ : C₂
+X₃ : C₃
+g : R.obj X₂ ⟶ B.obj X₃
+⊢ g ≫ B.map (𝟙 X₃) = g
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/KanExtension/CommaSquare.lean:135:2: unsolved goals
+case refine_2
+C₂ : Type u₂
+C₃ : Type u₃
+C₄ : Type u₄
+inst✝² : Category.{v₂, u₂} C₂
+inst✝¹ : Category.{v₃, u₃} C₃
+inst✝ : Category.{v₄, u₄} C₄
+R : C₂ ⥤ C₄
+B : C₃ ⥤ C₄
+X₂ : C₂
+X₃ : C₃
+g : R.obj X₂ ⟶ B.obj X₃
+X₁ : Comma R B
+a : X₂ ⟶ X₁.left
+b : X₁.right ⟶ X₃
+comm : R.map a ≫ (commaSquare R B).natTrans.app X₁ ≫ B.map b = g
+⊢ 𝟙 X₁.right ≫
+      StructuredArrow.Hom.right
+        {
+          left :=
+            𝟙
+              ((Comma.preRight (fromPUnit (R.obj X₂)) (Comma.snd R B) B).obj
+                  { left := { as := PUnit.unit }, right := X₁, hom := R.map a ≫ X₁.hom }).left,
+          right := b, w := ⋯ } =
+    StructuredArrow.Hom.right
+      {
+        left :=
+          𝟙
+            ((Comma.preRight (fromPUnit (R.obj X₂)) (Comma.snd R B) B).obj
+                { left := { as := PUnit.unit }, right := { left := X₂, right := X₁.right, hom := R.map a ≫ X₁.hom },
+                  hom := R.map (𝟙 X₂) ≫ R.map a ≫ X₁.hom }).left,
+        right := b, w := ⋯ }
+error: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/KanExtension/CommaSquare.lean:145:2: unsolved goals
+case refine_2
+C₂ : Type u₂
+C₃ : Type u₃
+C₄ : Type u₄
+inst✝² : Category.{v₂, u₂} C₂
+inst✝¹ : Category.{v₃, u₃} C₃
+inst✝ : Category.{v₄, u₄} C₄
+R : C₂ ⥤ C₄
+B : C₃ ⥤ C₄
+X₂ : C₂
+X₃ : C₃
+g : R.obj X₂ ⟶ B.obj X₃
+X₁ : Comma R B
+a : X₂ ⟶ X₁.left
+b : X₁.right ⟶ X₃
+comm : R.map a ≫ (commaSquare R B).natTrans.app X₁ ≫ B.map b = g
+⊢ b ≫ 𝟙 X₃ = b
+error: Lean exited with code 1
+⚠ [12832/13413] Replayed StacksFrontier.AlgebraicGeometry.Descent.Module.Pushforward
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/Descent/Module/Pushforward.lean:51:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/Descent/Module/Pushforward.lean:54:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [12849/13413] Replayed StacksFrontier.CategoryTheory.Sites.Stack.Setoid
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Stack/Setoid.lean:130:0: `StackInSetoids`: universes `u₂`, `v₂` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+✔ [12881/13470] Built StacksFrontier.RingTheory.AdicCompletion.AnalyticallyUnramified (8.9s)
+✔ [13056/13728] Built StacksFrontier.RingTheory.GeometricallyIrreducible.Tower (6.7s)
+⚠ [13184/13830] Replayed StacksFrontier.Algebra.Module.Adequate.Defs
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Module/Adequate/Defs.lean:50:0: `ModuleValuedFunctor`: universes `v`, `w` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+✔ [13202/13840] Built WeilPortMathlib.Backport.CategoryTheory.Functor.Derived.LeftDerived (2.9s)
+✔ [13203/13918] Built StacksFrontier.AlgebraicGeometry.Descent.Scheme.DescentData (8.3s)
+✔ [13530/14156] Built WeilPortMathlib.Backport.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison (3.3s)
+✔ [13549/14179] Built StacksFrontier.RingTheory.AdicCompletion.FiniteAlgebra (13s)
+✔ [13627/14329] Built StacksFrontier.AlgebraicTopology.SimplicialObject.Power (4.2s)
+✔ [13689/14389] Built StacksFrontier.RingTheory.DividedPowers.Criteria (10s)
+✔ [13691/14392] Built StacksFrontier.RingTheory.HilbertFunction.GradedPieces (15s)
+✔ [13756/14449] Built StacksFrontier.AlgebraicTopology.ConstantCofaceMapComplex (4.2s)
+⚠ [13778/14449] Replayed StacksFrontier.AlgebraicGeometry.RelativeProjTwists.RingedSite
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/RelativeProjTwists/RingedSite.lean:46:0: `RingedSite`: universes `u`, `v`, `w` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+✔ [13814/14539] Built StacksFrontier.RingTheory.QuasiFinite.Basic (13s)
+⚠ [14068/14787] Replayed StacksFrontier.AlgebraicGeometry.TopDegreeBaseChange.EilenbergWatts
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/TopDegreeBaseChange/EilenbergWatts.lean:229:13: This simp argument is unused:
+  ShortComplex.map_X₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ShortComplex.map_f, ShortComplex.map_g, ShortComplex.moduleCatMkOfKerLERange_f,
+    ShortComplex.moduleCatMkOfKerLERange_g] at hHex hGex
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [14252/15032] Built StacksFrontier.RingTheory.AdicCompletion.NoetherianRing.CompleteNoetherian (8.2s)
+✔ [14253/15032] Built StacksFrontier.RingTheory.GeometricallyIrreducible.TFAE.RationalFunctionField (14s)
+✔ [14254/15078] Built StacksFrontier.AlgebraicGeometry.Variety.Geometrically.ConnectedPoint (6.9s)
+✔ [14262/15078] Built WeilPortMathlib.Backport.RingTheory.Support (3.5s)
+✔ [14313/15092] Built StacksFrontier.CategoryTheory.Sites.Cohomology.Cech.DegreeZeroAndSheafCondition (8.5s)
+✔ [14346/15109] Built StacksFrontier.AlgebraicGeometry.SegreEmbedding.SegrePresentation (3.8s)
+✔ [14373/15120] Built StacksFrontier.Topology.Sheaves.Cohomology.CechOfPresheavesOfModules.ComplexFunctorExactness (5.7s)
+✔ [14375/15122] Built StacksFrontier.RingTheory.Flat.FiniteFreeResidueExtension (18s)
+✔ [14400/15131] Built WeilPortMathlib.Backport.RingTheory.Ideal.Maps (2.7s)
+✔ [14401/15137] Built WeilPortMathlib.Backport.Topology.Algebra.Group.Pointwise (2.9s)
+✔ [14414/15137] Built StacksFrontier.RingTheory.Henselian.Pair.Criteria.ProductDecomposition (15s)
+✔ [14415/15137] Built StacksFrontier.RingTheory.AdicCompletion.NoetherianRing (4.7s)
+✔ [14427/15144] Built StacksFrontier.RingTheory.MvPolynomial.AwayMonomialBasis (6.2s)
+✔ [14440/15148] Built StacksFrontier.AlgebraicGeometry.Crystalline.ExplicitDividedPower.Formula (7.1s)
+✔ [14444/15148] Built StacksFrontier.CategoryTheory.Sites.UliftYonedaCoproduct (3.8s)
+✔ [14450/15149] Built StacksFrontier.RingTheory.HilbertFunction.ModuleInduction (8.1s)
+✔ [14465/15155] Built StacksFrontier.RingTheory.RingHom.QuotientBaseChange (3.0s)
+✔ [14487/15169] Built StacksFrontier.AlgebraicGeometry.FormalSpace.CountablyIndexed (5.4s)
+✔ [14488/15169] Built StacksFrontier.AlgebraicGeometry.FormalSpace.Affine.Defs (5.3s)
+⚠ [14493/15170] Built StacksFrontier.AlgebraicGeometry.Chow.CalculationMultiplicities.Multiplication (7.0s)
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/Chow/CalculationMultiplicities/Multiplication.lean:354:8: `LinearEquiv.ofLinear` has been deprecated: Use `LinearEquiv.ofLinearMap` instead
+✔ [14494/15174] Built StacksFrontier.AlgebraicGeometry.FormalSpace.AffineSupplement (4.9s)
+✔ [14496/15175] Built StacksFrontier.RingTheory.Henselian.Pair.Nilpotent (8.7s)
+✔ [14497/15175] Built StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.Basic (3.9s)
+✔ [14499/15175] Built StacksFrontier.CategoryTheory.Sites.Stack.MorSeparated (2.4s)
+✔ [14500/15183] Built StacksFrontier.AlgebraicGeometry.Spaces.Smooth (4.3s)
+✔ [14504/15185] Built StacksFrontier.CategoryTheory.Sites.Descent.SmallStack (2.5s)
+✔ [14505/15186] Built StacksFrontier.AlgebraicGeometry.Spaces.FinitePresentation (4.5s)
+✔ [14507/15190] Built StacksFrontier.RingTheory.AdicCompletion.QuotientCompletionMap (5.8s)
+✔ [14511/15198] Built StacksFrontier.CategoryTheory.Sites.InheritedTopology.MorGluing (2.3s)
+✔ [14513/15198] Built StacksFrontier.AlgebraicGeometry.ProEtale.Site.Big (4.3s)
+✔ [14517/15198] Built StacksFrontier.AlgebraicGeometry.Chow.CalculationMultiplicities.RestrictedDivisors (4.3s)
+✔ [14518/15198] Built StacksFrontier.AlgebraicGeometry.Spaces.OpenSiteObject (3.0s)
+✔ [14519/15198] Built StacksFrontier.RingTheory.GeometricallyIrreducible.TFAE.Equivalence (12s)
+✔ [14520/15202] Built StacksFrontier.RingTheory.Flat.Pi (3.2s)
+✔ [14521/15205] Built StacksFrontier.RingTheory.Henselian.Pair.Criteria.Characterizations (9.0s)
+✔ [14522/15205] Built StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.Characterization (4.1s)
+✔ [14527/15209] Built StacksFrontier.AlgebraicGeometry.LiftInvertible.NilpotentUnits (4.3s)
+✔ [14528/15209] Built StacksFrontier.RingTheory.HilbertFunction.Polynomiality (7.3s)
+✔ [14532/15209] Built StacksFrontier.CategoryTheory.FiberedCategory.OfPresheaf (2.5s)
+✔ [14534/15211] Built StacksFrontier.RingTheory.Descent.FiniteTensorDescent (4.6s)
+✔ [14535/15213] Built StacksFrontier.Algebra.Category.ModuleCat.Presheaf.CartesianRestriction (4.9s)
+✔ [14537/15213] Built StacksFrontier.CategoryTheory.FiberedInSetoids.Defs (2.7s)
+✔ [14538/15214] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.Slice (3.2s)
+✔ [14539/15215] Built StacksFrontier.RingTheory.Descent.PushoutBaseChange (4.7s)
+✔ [14540/15215] Built StacksFrontier.RingTheory.GeometricallyIrreducible.TFAE (2.0s)
+✔ [14541/15215] Built StacksFrontier.RingTheory.AdicCompletion.QuasiFinite (19s)
+✔ [14542/15215] Built StacksFrontier.AlgebraicGeometry.ProEtale.Site.Slices (4.1s)
+✔ [14543/15216] Built StacksFrontier.CategoryTheory.EquivalenceOver (2.9s)
+✔ [14544/15216] Built StacksFrontier.CategoryTheory.Sites.Stack.IsomPresheaf (3.5s)
+✔ [14545/15216] Built StacksFrontier.CategoryTheory.FiberedCategory.Amelioration (4.0s)
+✔ [14546/15216] Built StacksFrontier.RingTheory.Henselian.Pair.Criteria (4.3s)
+✔ [14547/15216] Built StacksFrontier.CategoryTheory.FiberedCategory.StronglyCartesianComp (3.2s)
+✔ [14548/15217] Built StacksFrontier.CategoryTheory.TwoYoneda.Basic (4.0s)
+✔ [14549/15217] Built StacksFrontier.CategoryTheory.FiberedCategory.Slice (3.4s)
+✔ [14550/15219] Built StacksFrontier.CategoryTheory.Sites.Stack.OverIsStack (3.1s)
+⚠ [14551/15219] Built StacksFrontier.CategoryTheory.FiberedCategory.TwoCategory (3.8s)
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/FiberedCategory/TwoCategory.lean:78:0: `CatFibered`: universes `u₂`, `v₂` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [14552/15219] Built StacksFrontier.CategoryTheory.Sites.Stack.TwoCategory (4.0s)
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Stack/TwoCategory.lean:76:0: `BasedStack`: universes `u₂`, `v₂` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+✔ [14553/15219] Built StacksFrontier.RingTheory.HilbertFunction.PolynomialQuotient (5.0s)
+✔ [14554/15219] Built StacksFrontier.CategoryTheory.Sites.Modules.CartesianSheafCondition (5.7s)
+✔ [14555/15219] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.Comp (3.3s)
+✔ [14556/15219] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.Representability.Criterion (5.7s)
+✔ [14558/15221] Built StacksFrontier.CategoryTheory.FiberedCategory.TwoFibreProduct (3.6s)
+✔ [14560/15221] Built StacksFrontier.RingTheory.AdicCompletion.Comparison (4.7s)
+✔ [14561/15221] Built StacksFrontier.AlgebraicGeometry.Variety.GeometricIrreducibleComponents.FunctionField (6.1s)
+✔ [14562/15223] Built StacksFrontier.AlgebraicGeometry.ProEtale.Site.Limits (5.8s)
+✔ [14565/15229] Built StacksFrontier.CategoryTheory.FiberedCategory.CompFibered (2.5s)
+✔ [14566/15239] Built StacksFrontier.RingTheory.Henselian.Pair.LocalRing (4.2s)
+✔ [14573/15243] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.Fibrewise (3.2s)
+✔ [14574/15243] Built StacksFrontier.RingTheory.Henselian.Pair.Operations (6.4s)
+✔ [14594/15256] Built StacksFrontier.CategoryTheory.Sites.Modules.CartesianLocalOnCover (9.3s)
+✔ [14595/15256] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.TwoFibreProduct (3.0s)
+✔ [14599/15262] Built StacksFrontier.AlgebraicGeometry.MoreMorphisms.ProperPartOverHenselianPair (5.4s)
+✔ [14601/15264] Built StacksFrontier.CategoryTheory.FiberedCategory.IsoOver (2.4s)
+✔ [14602/15275] Built StacksFrontier.AlgebraicGeometry.Topologies.CartesianModulesOnAffineSite (5.3s)
+✔ [14605/15282] Built StacksFrontier.RingTheory.Henselian.Pair.Lifting.Projective (9.7s)
+✔ [14620/15285] Built StacksFrontier.RingTheory.HilbertFunction.AdmissibleModule (7.3s)
+✔ [14621/15285] Built StacksFrontier.AlgebraicGeometry.Stacks.Quasicoherent.BigSiteColimits.AffineSubsite (3.5s)
+✔ [14622/15291] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.Diagonal (3.6s)
+✔ [14625/15293] Built StacksFrontier.RingTheory.AdicCompletion.MapOfPowLe (5.9s)
+✔ [14626/15295] Built StacksFrontier.CategoryTheory.Sites.Stack.FibredOneMorphismPullback (4.6s)
+✔ [14627/15295] Built StacksFrontier.CategoryTheory.Sites.Topos.JointlyLocallyInhabited (2.6s)
+✔ [14629/15309] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.FibreProducts (4.8s)
+✔ [14639/15329] Built StacksFrontier.AlgebraicGeometry.Size.Coverings (6.3s)
+✔ [14640/15329] Built StacksFrontier.AlgebraicGeometry.Spaces.SheafOfModulesRestrictScalarsCongr (3.1s)
+✔ [14641/15331] Built StacksFrontier.AlgebraicGeometry.Stacks.Quasicoherent.BigSiteColimits.SheafifiedCokernel (6.2s)
+✔ [14642/15335] Built StacksFrontier.CategoryTheory.Sites.RingedLocalization.RingedToposHomModules (4.0s)
+✔ [14643/15335] Built StacksFrontier.RingTheory.FormalFibres.RingMapProperty.FibreLocalization (15s)
+✔ [14645/15335] Built StacksFrontier.RingTheory.Descent.FaithfullyFlatModules (9.3s)
+✔ [14646/15335] Built StacksFrontier.CategoryTheory.Sites.InheritedTopology.StackOverStack.Preliminaries (3.6s)
+✔ [14647/15338] Built StacksFrontier.CategoryTheory.Sites.Point.Basic (3.3s)
+✔ [14648/15338] Built StacksFrontier.CategoryTheory.Sites.EmptySheaf (2.0s)
+✔ [14649/15340] Built StacksFrontier.RingTheory.AdicCompletion.LiftToComplete (5.1s)
+✔ [14650/15340] Built StacksFrontier.AlgebraicGeometry.Morphisms.Affine.Artinian (4.2s)
+✔ [14651/15340] Built StacksFrontier.RingTheory.Henselian.Pair.FiniteEtale (15s)
+✔ [14652/15343] Built StacksFrontier.CategoryTheory.Sites.Modules.LocalizationRingedSites.MorphismLocalization (6.9s)
+✔ [14653/15362] Built StacksFrontier.CategoryTheory.Sites.Modules.LocallyRingedSites.LocalUnitConditions (4.4s)
+✔ [14669/15364] Built StacksFrontier.RingTheory.HilbertFunction.DegreeBound (8.4s)
+✔ [14670/15364] Built StacksFrontier.AlgebraicGeometry.Topologies.Fppf.SieveToFamily (5.5s)
+✔ [14671/15367] Built StacksFrontier.CategoryTheory.Sites.Point.StalkPreservesFiniteLimits (5.2s)
+✔ [14672/15368] Built StacksFrontier.RingTheory.Descent.AmitsurComplex (5.0s)
+✔ [14673/15370] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ToposModuleRestriction (10s)
+✔ [14674/15373] Built WeilPortMathlib.Backport.CategoryTheory.Discrete.Basic (3.3s)
+✔ [14677/15374] Built StacksFrontier.CategoryTheory.Sites.Modules.UnitsSheaf (6.5s)
+✔ [14678/15379] Built StacksFrontier.CategoryTheory.Sites.Modules.RingedToposSmallModel (5.0s)
+✔ [14679/15379] Built StacksFrontier.CategoryTheory.Sites.Point.Topos (6.8s)
+✔ [14680/15385] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RingedToposModulesComp (8.6s)
+✔ [14684/15385] Built StacksFrontier.CategoryTheory.FiberedCategory.Split (3.2s)
+✔ [14686/15386] Built StacksFrontier.CategoryTheory.Sites.Stack.TwoFibreProductMorPresheafMap (4.8s)
+✔ [14687/15393] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.DiscretePresheaf (2.9s)
+✔ [14690/15401] Built StacksFrontier.CategoryTheory.Sites.InheritedTopology.StackOverStack.MorSheaf (8.9s)
+✔ [14691/15402] Built StacksFrontier.RingTheory.HilbertFunction (6.2s)
+✔ [14692/15405] Built StacksFrontier.CategoryTheory.Sites.InheritedTopology.StackOverStack.TransferredDatum (9.4s)
+✔ [14693/15408] Built StacksFrontier.AlgebraicGeometry.FundamentalGroup.TopologicalInvarianceFundamental.Basic (7.4s)
+✔ [14699/15427] Built StacksFrontier.CategoryTheory.Sites.Modules.LocallyRingedSites.Defs (7.1s)
+✔ [14702/15437] Built StacksFrontier.CategoryTheory.TwoFibreProductOverReindex (4.4s)
+✔ [14712/15437] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.Representability.EquivalenceOverComp (5.7s)
+✔ [14714/15442] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverBase (4.9s)
+✔ [14715/15442] Built StacksFrontier.CategoryTheory.TwoYoneda.Fibered (4.6s)
+✔ [14718/15442] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.Split (4.8s)
+✔ [14721/15444] Built StacksFrontier.CategoryTheory.Sites.Stack.StackBridge.Dictionary (4.4s)
+✔ [14723/15444] Built StacksFrontier.CategoryTheory.FiberedCategory.FiberedInSetoids (5.7s)
+✔ [14726/15444] Built StacksFrontier.CategoryTheory.TwoFibreProduct.Defs (4.5s)
+✔ [14728/15444] Built StacksFrontier.CategoryTheory.Sites.InheritedTopology.StackOverStack.IsStack (5.3s)
+⚠ [14729/15444] Built StacksFrontier.RingTheory.FormalFibres.RingMapProperty.QuasiFiniteFormalFibres (32s)
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/FormalFibres/RingMapProperty/QuasiFiniteFormalFibres.lean:98:0: `RingMapProperty`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+✔ [14733/15444] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.SecondDiagonal (6.9s)
+✔ [14736/15444] Built StacksFrontier.AlgebraicGeometry.Spaces.Glueing.SheafCoproduct (3.4s)
+✔ [14737/15447] Built StacksFrontier.CategoryTheory.Sites.Modules.LocallyRingedSites.Morphisms (9.3s)
+✔ [14741/15447] Built StacksFrontier.CategoryTheory.FiberedCategory.InertiaBasedCategory (4.8s)
+✔ [14750/15458] Built StacksFrontier.CategoryTheory.Limits.VanKampenCoproducts (4.8s)
+✔ [14754/15461] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverIso (4.3s)
+✔ [14755/15461] Built StacksFrontier.AlgebraicGeometry.Descent.SmoothFpqcLocalAtTarget (5.6s)
+✔ [14756/15461] Built StacksFrontier.CategoryTheory.Sites.Stack.StackBridge.IsomSheaf (3.5s)
+✔ [14757/15469] Built StacksFrontier.CategoryTheory.Sites.Stack.StackBridge.RestrictionBase (3.1s)
+✔ [14761/15469] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.Representability.EquivalenceOverCompare (6.1s)
+✔ [14763/15469] Built StacksFrontier.RingTheory.HilbertFunction.Numerical (8.9s)
+✔ [14764/15496] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.OfPresheaf (5.6s)
+✔ [14777/15499] Built StacksFrontier.CategoryTheory.Sites.InheritedTopology.StackOverStack (4.1s)
+✔ [14806/15521] Built StacksFrontier.CategoryTheory.FiberedCategory.IsoClassPresheafRepresentable (5.3s)
+✔ [14809/15524] Built StacksFrontier.CategoryTheory.Sites.Stack.StackBridge.DescentDatum (3.8s)
+✔ [14810/15526] Built StacksFrontier.CategoryTheory.FiberedCategory.Strictification (8.2s)
+✔ [14819/15540] Built StacksFrontier.CategoryTheory.TwoFibreProduct.CatFiberedInGroupoids (5.2s)
+✔ [14820/15540] Built StacksFrontier.CategoryTheory.FiberedCategory.EquivalenceInvariance (3.9s)
+✔ [14821/15543] Built StacksFrontier.AlgebraicGeometry.Spaces.PointsMono (6.4s)
+✔ [14823/15547] Built StacksFrontier.CategoryTheory.FiberedInSets.TwoCategoryIsCategory (4.4s)
+✔ [14827/15547] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverFunctoriality (6.4s)
+✔ [14830/15547] Built StacksFrontier.AlgebraicGeometry.Descent.Germ.OfSchemeHom (8.2s)
+✔ [14833/15549] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverComparison (8.2s)
+✔ [14845/15549] Built StacksFrontier.RingTheory.HilbertSamuel.ShortExact (7.6s)
+✔ [14846/15549] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverProdDiagonal (7.0s)
+✔ [14850/15550] Built StacksFrontier.CategoryTheory.Sites.Stack.StackBridge.ToSieve (4.3s)
+✔ [14852/15550] Built StacksFrontier.CategoryTheory.Sites.Modules.LocallyRingedSites.MorphismsGeneral (10s)
+✔ [14858/15550] Built StacksFrontier.CategoryTheory.TwoFibreProduct.IsTwoFibreProductOfEquivalence (4.2s)
+✔ [14859/15550] Built StacksFrontier.CategoryTheory.Sites.Stack.Transport.FiberMap (3.8s)
+✔ [14861/15555] Built StacksFrontier.CategoryTheory.Sites.Stack.TwoFibreProductMorSheafIndependentBase (6.5s)
+✔ [14862/15555] Built StacksFrontier.AlgebraicGeometry.Morphisms.WeaklyEtale.IndQuasiAffineSeparated (5.1s)
+✔ [14863/15556] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.Representability.EquivalenceOverBased (5.4s)
+✔ [14866/15556] Built StacksFrontier.CategoryTheory.FiberedInSets.TwoCategory (4.8s)
+✔ [14870/15556] Built StacksFrontier.CategoryTheory.Sites.Stack.StackBridge (3.1s)
+✔ [14871/15556] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverFirstFactor (5.0s)
+✔ [14873/15559] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverSliceProduct (4.8s)
+✔ [14874/15561] Built StacksFrontier.CategoryTheory.TwoFibreProduct.InducedBicategory (4.2s)
+✔ [14875/15561] Built StacksFrontier.CategoryTheory.Sites.Stack.Transport.PullbackComparison (4.3s)
+✔ [14877/15561] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverProdDiagonalEquiv (5.5s)
+✔ [14879/15564] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverCompositeSnd (6.7s)
+✔ [14882/15569] Built StacksFrontier.AlgebraicGeometry.MoreMorphisms.IndQuasiAffine.QuasiFinite (4.2s)
+✔ [14886/15572] Built StacksFrontier.CategoryTheory.Sites.Stack.FiberedInSets (4.3s)
+✔ [14887/15572] Built StacksFrontier.CategoryTheory.Sites.Stack.TwoFibreProductDescentIndependentBase (6.4s)
+✔ [14888/15574] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverDiagonalBaseChange (9.2s)
+✔ [14889/15589] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverMiddleFactor (8.3s)
+✔ [14898/15589] Built StacksFrontier.RingTheory.MvPowerSeries.HomExt (3.5s)
+⚠ [14901/15707] Built StacksFrontier.CategoryTheory.Sites.Stack.Groupoid (4.7s)
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Stack/Groupoid.lean:144:0: `StackInGroupoids`: universes `u₂`, `v₂` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+⚠ [14948/15708] Built StacksFrontier.RingTheory.HilbertSamuel.DimensionTheorem (8.2s)
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/HilbertSamuel/DimensionTheorem.lean:999:16: 'IsLocalRing.ringKrullDim_eq_tfae' already carries this reference; skipping duplicate.
+✔ [14989/15733] Built StacksFrontier.CategoryTheory.Sites.Stack.Transport.MorPresheaf (3.8s)
+✔ [14997/15806] Built StacksFrontier.CategoryTheory.Sites.Stack.Transport.FiberComparison (3.9s)
+✔ [14998/15806] Built StacksFrontier.RingTheory.MvPowerSeries.RegularLocal (4.7s)
+✔ [15046/15827] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverCancelSnd (5.6s)
+✔ [15063/15829] Built StacksFrontier.Algebra.Homology.Resolution.FreeResolutionLargeUniverse (4.2s)
+✔ [15065/15837] Built StacksFrontier.RingTheory.GlobalDimension.Defs (3.6s)
+✔ [15071/15846] Built StacksFrontier.Homology.TensorComplex.SingleTensor (3.9s)
+✔ [15077/15855] Built StacksFrontier.CategoryTheory.Limits.PullbackChartPasting (2.4s)
+✔ [15091/15859] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.Basic (4.0s)
+✔ [15094/15859] Built StacksFrontier.RingTheory.DividedPowers.Rodicio.LocalReduction (4.5s)
+✔ [15095/15859] Built StacksFrontier.Homology.PseudoCoherent.RelativelyPerfect (4.1s)
+✔ [15096/15859] Built StacksFrontier.AlgebraicGeometry.Morphisms.FiniteTypeAtLocally (4.4s)
+✔ [15097/15860] Built StacksFrontier.CategoryTheory.Sites.Stack.Transport.DescentDatumMap (3.7s)
+✔ [15098/15860] Built StacksFrontier.Homology.Perfect.Module (5.8s)
+✔ [15109/15864] Built StacksFrontier.Homology.TorAmplitude.ChangeOfRings (4.4s)
+✔ [15123/15871] Built StacksFrontier.RingTheory.DividedPowers.AugmentationIdeal (5.7s)
+✔ [15127/15874] Built StacksFrontier.AlgebraicGeometry.Descent.SchemeProperty.UniversallyInjective (4.3s)
+✔ [15129/15879] Built StacksFrontier.AlgebraicGeometry.Morphisms.Differentials.FormallyUnramified (4.7s)
+✔ [15138/15900] Built StacksFrontier.AlgebraicGeometry.ProEtale.WLocal.Localization (4.6s)
+✔ [15144/15910] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.ScalarRestriction (3.7s)
+✔ [15145/15910] Built StacksFrontier.AlgebraicGeometry.Etale.Morphisms.EtaleLocalHom (4.0s)
+✔ [15151/15910] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.SetVariableExtension.FiniteStage.DirectedColimit (3.7s)
+✔ [15152/15913] Built StacksFrontier.RingTheory.FormalFibres.RingMapProperty.QuotientCompletion (26s)
+✔ [15153/15913] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.DegreeZeroCore (4.0s)
+✔ [15154/15918] Built StacksFrontier.CategoryTheory.Sites.Stack.Transport.EffectiveDescent (3.5s)
+✔ [15167/15923] Built StacksFrontier.CategoryTheory.MorphismProperty.BaseChangeCommSquare (2.4s)
+✔ [15168/15928] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.EvenVariable (5.1s)
+✔ [15176/15939] Built StacksFrontier.AlgebraicGeometry.Spaces.QuotientSheafEquality (4.8s)
+✔ [15182/15942] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.Homology.GradedAlgebra (5.2s)
+✔ [15184/15950] Built StacksFrontier.AlgebraicGeometry.Spaces.Representable.FpqcLocal (4.8s)
+✔ [15191/15965] Built StacksFrontier.AlgebraicGeometry.Etale.FpqcDescentApplication.OpenImmersion (4.3s)
+✔ [15203/15984] Built StacksFrontier.AlgebraicGeometry.Groupoids.FiniteFlatAffine.PolynomialBaseChange (3.5s)
+✔ [15206/15990] Built StacksFrontier.AlgebraicGeometry.RelativeDifferentialStalk.PullbackMono (2.3s)
+✔ [15210/16009] Built StacksFrontier.AlgebraicGeometry.Groupoids.Slicing.GroupoidInverse (3.5s)
+✔ [15217/16013] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.SetVariableExtension.FiniteStage.DividedPowerStructure (5.6s)
+✔ [15219/16014] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.OddVariable.Extension (8.9s)
+✔ [15221/16016] Built StacksFrontier.CategoryTheory.Sites.Stackification.UniversalProperty (3.9s)
+✔ [15222/16016] Built StacksFrontier.AlgebraicGeometry.Groupoids.Stabilizer.AffineBasis (6.5s)
+✔ [15223/16027] Built StacksFrontier.AlgebraicGeometry.GroupScheme.OverField.GroupoidBaseChange (6.6s)
+✔ [15226/16037] Built StacksFrontier.RingTheory.FormalFibres.RingMapProperty (6.0s)
+✔ [15245/16037] Built StacksFrontier.AlgebraicGeometry.Groupoids.IntegralInvariantHelpers (7.1s)
+✔ [15251/16038] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.Homology.Representative (4.7s)
+✔ [15252/16040] Built StacksFrontier.AlgebraicGeometry.Etale.Morphisms.Unramified (5.7s)
+✔ [15253/16049] Built StacksFrontier.AlgebraicGeometry.Smooth.ConormalLocalization (9.5s)
+✔ [15269/16049] Built StacksFrontier.RingTheory.Module.LocallyFree.SheafBridge (107s)
+✔ [15276/16049] Built StacksFrontier.AlgebraicGeometry.Groupoids.QuotientSheaf.Functoriality (4.6s)
+✔ [15279/16049] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.SetVariableExtension.FiniteStage (3.6s)
+✔ [15284/16049] Built StacksFrontier.AlgebraicGeometry.Spaces.FiniteFlatQuotientRepresents (4.5s)
+✔ [15285/16049] Built StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.UniversallyInjective (4.5s)
+✔ [15286/16049] Built StacksFrontier.AlgebraicGeometry.Descent.Germ.TranscendenceDegree (6.9s)
+✔ [15287/16049] Built StacksFrontier.CategoryTheory.Limits.PullbackDiagonalBaseChange (3.9s)
+✔ [15303/16049] Built StacksFrontier.AlgebraicGeometry.Groupoids.Stabilizer.Compose (3.6s)
+✔ [15320/16052] Built StacksFrontier.AlgebraicGeometry.Spaces.QuotientSheafRepresentable (5.4s)
+✔ [15329/16061] Built StacksFrontier.AlgebraicGeometry.Descent.OpenSubsetSingleMorphism (4.3s)
+✔ [15330/16061] Built StacksFrontier.AlgebraicGeometry.Groupoids.QuotientSheaf.Representability (5.3s)
+✔ [15334/16061] Built StacksFrontier.AlgebraicGeometry.Groupoids.Stabilizer.Cartesian (3.0s)
+✔ [15335/16061] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.OddVariable.Uniqueness (6.4s)
+✔ [15341/16067] Built StacksFrontier.AlgebraicGeometry.Groupoids.Stabilizer.InvariantOpen (3.0s)
+✔ [15342/16067] Built StacksFrontier.RingTheory.Module.LocallyFree.Field (3.9s)
+✔ [15343/16081] Built StacksFrontier.AlgebraicGeometry.FiniteLocallyFree.Module (3.8s)
+✔ [15345/16085] Built StacksFrontier.AlgebraicGeometry.Morphisms.Closure.ImageValuativeDiagram (4.9s)
+✔ [15348/16095] Built StacksFrontier.AlgebraicGeometry.CompactOpenSuperset (2.8s)
+✔ [15349/16101] Built StacksFrontier.AlgebraicGeometry.FiniteLocallyFree.Restriction (4.4s)
+✔ [15350/16101] Built StacksFrontier.AlgebraicGeometry.Groupoids.PairGroupoid (3.7s)
+✔ [15358/16111] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.Homology.DividedPowerStructure (7.0s)
+✔ [15361/16119] Built StacksFrontier.AlgebraicGeometry.Descent.OpenSubsetFaithfullyFlatBaseChange (3.8s)
+✔ [15366/16121] Built StacksFrontier.AlgebraicGeometry.MoreMorphisms.IndQuasiAffine.Characterization (4.3s)
+✔ [15368/16140] Built StacksFrontier.AlgebraicGeometry.Scheme.OpensTopIsoNaturality (2.9s)
+✔ [15377/16150] Built StacksFrontier.AlgebraicGeometry.MoreMorphisms.IndQuasiAffine.QuasiAffineAndImmersion (3.8s)
+✔ [15385/16167] Built StacksFrontier.AlgebraicGeometry.Properties.QuasiAffine (4.1s)
+✔ [15387/16167] Built StacksFrontier.AlgebraicGeometry.Limits.SeparatedCoproduct (3.2s)
+✔ [15393/16167] Built StacksFrontier.CategoryTheory.Sites.Presheaf.FibreProduct (2.2s)
+✔ [15397/16169] Built StacksFrontier.CategoryTheory.FiberedInGroupoids.Lifts (2.1s)
+✔ [15407/16185] Built StacksFrontier.AlgebraicGeometry.Descent.GlueDataOverBase (3.3s)
+✔ [15415/16185] Built StacksFrontier.AlgebraicGeometry.Morphisms.WeaklyEtale.RelativeMorphismFunctor (4.0s)
+✔ [15417/16187] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.OddVariable.Existence (5.9s)
+✔ [15418/16187] Built StacksFrontier.AlgebraicGeometry.Descent.OpenSubsetFpqc (4.3s)
+✔ [15419/16187] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.Homology (3.5s)
+✔ [15421/16187] Built StacksFrontier.AlgebraicGeometry.Modules.RestrictFree (10s)
+✔ [15422/16187] Built StacksFrontier.AlgebraicGeometry.MoreMorphisms.IndQuasiAffine.Comp (4.3s)
+✔ [15424/16189] Built StacksFrontier.CategoryTheory.TwoFibreProduct.PostcomposeSnd (3.5s)
+✔ [15428/16189] Built StacksFrontier.CategoryTheory.TwoFibreProduct.Swap (3.4s)
+✔ [15440/16197] Built StacksFrontier.CategoryTheory.FiberedCategory.UliftBasedCategory (4.6s)
+✔ [15447/16197] Built StacksFrontier.CategoryTheory.TwoFibreProductOverReindexSnd (4.9s)
+✔ [15448/16198] Built StacksFrontier.AlgebraicGeometry.FiniteLocallyFree.Sheaf (11s)
+✔ [15459/16225] Built StacksFrontier.AlgebraicGeometry.Descent.Germ.TranscendenceDegreeFinite (4.5s)
+✔ [15464/16225] Built StacksFrontier.AlgebraicGeometry.Descent.FpqcQuasiAffine (4.4s)
+✔ [15470/16248] Built StacksFrontier.AlgebraicGeometry.Descent.Germs.MorphismDescent (4.3s)
+✔ [15479/16248] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.OddVariable (3.5s)
+✔ [15482/16249] Built StacksFrontier.AlgebraicGeometry.Limits.AffineTransition (4.2s)
+✔ [15483/16249] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.IteratedDerivation (3.0s)
+✔ [15496/16259] Built StacksFrontier.CategoryTheory.Sites.LocallySurjectiveCoproduct (2.6s)
+✔ [15503/16264] Built StacksFrontier.CategoryTheory.Sites.Representable.CoproductYonedaDesc (2.5s)
+✔ [15504/16264] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.GradedDerivation (3.7s)
+✔ [15510/16272] Built StacksFrontier.CategoryTheory.PullbackCancelMono (2.4s)
+✔ [15511/16272] Built StacksFrontier.AlgebraicGeometry.MoreMorphisms.IndQuasiAffine.BaseChange (4.5s)
+✔ [15512/16283] Built StacksFrontier.CategoryTheory.TwoFibreProduct.OverChangeOfBase (8.7s)
+✔ [15515/16286] Built StacksFrontier.CategoryTheory.TwoFibreProduct.Pasting (5.3s)
+✔ [15519/16287] Built StacksFrontier.RingTheory.LocalRing.IdempotentElem (2.6s)
+✔ [15521/16298] Built StacksFrontier.RingTheory.Artinian.FibreDimensionBound (3.0s)
+✔ [15523/16299] Built StacksFrontier.CategoryTheory.Sites.Representable.CoproductYonedaRefinement (2.6s)
+✔ [15525/16301] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.SquareZeroDerivation (6.7s)
+✔ [15529/16303] Built StacksFrontier.AlgebraicGeometry.Thickenings.BaseChange (4.6s)
+✔ [15531/16304] Built StacksFrontier.AlgebraicGeometry.Thickenings.KernelGlobalSections (4.7s)
+✔ [15532/16313] Built StacksFrontier.AlgebraicGeometry.Properties.ClosedSubsetIdeal (3.0s)
+✔ [15535/16328] Built StacksFrontier.AlgebraicGeometry.Limits.DescendingAffineOpens (4.3s)
+✔ [15538/16331] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.UniversalProperty (4.9s)
+✔ [15564/16339] Built StacksFrontier.AlgebraicGeometry.MoreMorphisms.SquareZeroQuotientImmersion (3.5s)
+✔ [15567/16339] Built StacksFrontier.AlgebraicGeometry.FlatBaseChange.Sections (6.1s)
+✔ [15569/16340] Built StacksFrontier.AlgebraicGeometry.Scheme.QuasiCoherent.LocallyFreeSite (18s)
+✔ [15578/16343] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GaloisDescentSheaf.FiberHom (3.2s)
+✔ [15600/16343] Built StacksFrontier.AlgebraicGeometry.Morphisms.WeaklyEtale.IndQuasiAffineBaseChange (3.0s)
+✔ [15888/16346] Built StacksFrontier.AlgebraicGeometry.Chow.ProjectiveLineDivisorDegree.Inversion (3.4s)
+✔ [15902/16352] Built StacksFrontier.RingTheory.Localization.InjectiveOfLocalization (2.6s)
+✔ [15904/16364] Built StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.RelativeGenericPoints (4.1s)
+✔ [15906/16368] Built StacksFrontier.AlgebraicGeometry.Morphisms.FiniteType.LocallyNoetherian (4.1s)
+✔ [15907/16368] Built StacksFrontier.RingTheory.Length.RingEquiv (2.0s)
+✔ [15910/16374] Built WeilPortMathlib.Backport.Algebra.Module.Submodule.Pointwise (2.3s)
+✔ [15911/16379] Built StacksFrontier.RingTheory.DividedPowers.TateResolution.LiftedRelation (4.8s)
+⚠ [15945/16379] Built StacksFrontier.RingTheory.Noetherian.Spec (4.7s)
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/Noetherian/Spec.lean:103:0: 'minimalPrimes.finite_of_isNoetherianRing' already carries this reference; skipping duplicate.
+✔ [15961/16382] Built StacksFrontier.AlgebraicGeometry.Scheme.ClosureOfOpenSubscheme (4.5s)
+✔ [15964/16388] Built StacksFrontier.AlgebraicGeometry.Scheme.Glueing.ProjectiveLineUniversallyClosed (6.6s)
+✔ [15968/16428] Built StacksFrontier.AlgebraicGeometry.Morphisms.UniversalHomeomorphism.PurelyInseparableField (4.3s)
+✔ [15969/16428] Built StacksFrontier.Algebra.Module.Warfield (3.7s)
+✔ [15977/16433] Built StacksFrontier.RingTheory.Nagata.IntegralClosure (5.7s)
+✔ [15980/16437] Built StacksFrontier.AlgebraicGeometry.Scheme.AffineZariskiRestriction (3.1s)
+✔ [15981/16437] Built StacksFrontier.AlgebraicGeometry.ResidueFieldClosedImmersion (2.0s)
+✔ [15984/16437] Built StacksFrontier.AlgebraicGeometry.Morphisms.WeaklyEtale.CompletelyDecomposed (4.2s)
+✔ [15986/16437] Built StacksFrontier.AlgebraicGeometry.Chow.FibreCycles (4.0s)
+✔ [15987/16437] Built StacksFrontier.AlgebraicGeometry.Divisors.IntegralLocallyPrincipal (3.9s)
+✖ [15989/16442] Running StacksFrontier.Topology.Stratification.RefineConstructible
+error: no such file or directory (error code: 4294967294)
+  file: /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksFrontier/Topology/Stratification/RefineConstructible.lean
+✖ [15990/16442] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ImmersionCover
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ImmersionCover.lean: bad import 'StacksFrontier.Topology.Stratification.RefineConstructible'
+✖ [15991/16442] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.EtaleShriekConstructible
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/EtaleShriekConstructible.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ImmersionCover'
+✔ [15992/16443] Built StacksFrontier.AlgebraicGeometry.Morphisms.WeakNormalization.Ring (4.2s)
+✔ [15996/16443] Built StacksFrontier.AlgebraicGeometry.Morphisms.WeakNormalization.Initial (7.4s)
+✔ [15999/16450] Built StacksFrontier.AlgebraicGeometry.Morphisms.WeakNormalization.RingColimit (7.9s)
+✔ [16001/16454] Built StacksFrontier.AlgebraicGeometry.Scheme.QuasiCoherent.AffineLocalFree (11s)
+✔ [16012/16454] Built StacksFrontier.AlgebraicGeometry.Scheme.Reduction (8.4s)
+✔ [16013/16470] Built StacksFrontier.AlgebraicGeometry.Morphisms.UniversalHomeomorphism.Affine.Denominators (8.6s)
+✖ [16029/16470] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ColimitOfConstructibles
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ColimitOfConstructibles.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.EtaleShriekConstructible'
+✔ [16030/16473] Built StacksFrontier.AlgebraicGeometry.Chow.ChowGroupsEnvelopes.Basic (8.5s)
+✔ [16032/16473] Built StacksFrontier.AlgebraicGeometry.Seminormalization.Defs (6.9s)
+✖ [16033/16473] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.EtaleObjectStratification
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/EtaleObjectStratification.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ColimitOfConstructibles'
+✖ [16034/16473] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.RepresentableConstructibleUniverseLift
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/RepresentableConstructibleUniverseLift.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.EtaleObjectStratification'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/RepresentableConstructibleUniverseLift.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.EtaleShriekConstructible'
+✔ [16035/16481] Built StacksFrontier.AlgebraicGeometry.Chow.FibreCycles.ClosedSections (8.8s)
+✔ [16036/16481] Built StacksFrontier.Topology.Stratification.Partition (8.2s)
+✖ [16039/16481] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ShriekConstantCopower
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ShriekConstantCopower.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.RepresentableConstructibleUniverseLift'
+✖ [16040/16481] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ShriekGeneratorConstructible
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ShriekGeneratorConstructible.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.EtaleObjectStratification'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ShriekGeneratorConstructible.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ShriekConstantCopower'
+✖ [16041/16481] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.AbelianShriekConstructible
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/AbelianShriekConstructible.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ShriekGeneratorConstructible'
+✔ [16042/16481] Built StacksFrontier.RingTheory.Noetherian.TensorProduct (11s)
+✔ [16044/16490] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ModuleLiftOverPullback (9.7s)
+✔ [16050/16490] Built StacksFrontier.AlgebraicGeometry.FibreDimension.AffineFibre (10s)
+✔ [16052/16500] Built StacksFrontier.AlgebraicGeometry.BirationalCurveFinite.Basic (10s)
+✔ [16056/16503] Built StacksFrontier.CategoryTheory.Sites.SlicePost.MorphismOfSites (4.2s)
+✔ [16058/16505] Built StacksFrontier.AlgebraicGeometry.Seminormalization.CandidateCategory (5.6s)
+✖ [16074/16505] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.FiniteTypeStalks
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/FiniteTypeStalks.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ColimitOfConstructibles'
+✔ [16075/16508] Built StacksFrontier.AlgebraicGeometry.Variety.Tangent.Functorial (13s)
+✔ [16076/16508] Built StacksFrontier.CategoryTheory.Sites.Glueing.MapsOfSheavesGlue (5.7s)
+✔ [16078/16513] Built StacksFrontier.CategoryTheory.Sites.UliftFunctorSheafification (3.8s)
+✔ [16079/16513] Built StacksFrontier.AlgebraicGeometry.Schemes.ZariskiAndSeparation.SchemePropertiesPermanence (5.7s)
+✔ [16082/16513] Built StacksFrontier.Algebra.Category.ModuleCat.Copower (4.5s)
+✔ [16083/16524] Built StacksFrontier.CategoryTheory.Sites.Localization.FreeModuleSheafCompatibility (4.6s)
+✔ [16086/16528] Built StacksFrontier.AlgebraicGeometry.Descent.AssociatedModule.PresheafPullback (4.7s)
+✖ [16093/16528] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.SetSheafPresentationColimits
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/SetSheafPresentationColimits.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ColimitOfConstructibles'
+✖ [16094/16528] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ModuleSheafGenerationByQCQS
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ModuleSheafGenerationByQCQS.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.SetSheafPresentationColimits'
+✔ [16095/16532] Built StacksFrontier.CategoryTheory.Sites.PullbackSectionsMate (4.4s)
+✔ [16097/16532] Built StacksFrontier.AlgebraicGeometry.Seminormalization.LocalProperty (6.4s)
+✔ [16098/16533] Built StacksFrontier.AlgebraicGeometry.Chow.FibreCycles.SectionRange (6.3s)
+✖ [16100/16533] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.StalkLocus
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/StalkLocus.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ImmersionCover'
+✔ [16102/16533] Built StacksFrontier.CategoryTheory.Sites.SlicePost.InverseImageSquare (5.1s)
+✔ [16105/16536] Built StacksFrontier.CategoryTheory.Sites.LocallyConstant.FiniteLimits (8.5s)
+✔ [16110/16537] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.LocallyFree (5.1s)
+✖ [16113/16537] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ModuleShriekFiniteGeneration
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ModuleShriekFiniteGeneration.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.FiniteTypeStalks'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ModuleShriekFiniteGeneration.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ModuleSheafGenerationByQCQS'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ModuleShriekFiniteGeneration.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ShriekGeneratorConstructible'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ModuleShriekFiniteGeneration.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.StalkLocus'
+✔ [16115/16540] Built StacksFrontier.CategoryTheory.Sites.SheafOfSetsUniverseLift (3.6s)
+✔ [16116/16544] Built StacksFrontier.AlgebraicGeometry.FibreDimension.AffineComponents (7.0s)
+✖ [16118/16544] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.IntegerShriekPresentation
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/IntegerShriekPresentation.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ModuleShriekFiniteGeneration'
+✖ [16119/16544] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ModuleSheafPresentationColimits
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ModuleSheafPresentationColimits.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ModuleSheafGenerationByQCQS'
+✔ [16120/16549] Built StacksFrontier.CategoryTheory.Sites.Localization.CopowerModuleSheafCompatibility (3.7s)
+✔ [16121/16549] Built StacksFrontier.CategoryTheory.Sites.QuasiCompact.Over (4.7s)
+✔ [16126/16550] Built StacksFrontier.CategoryTheory.Sites.Cohomology.Slice.RestrictionOfComplexes (5.5s)
+✔ [16128/16562] Built StacksFrontier.CategoryTheory.Sites.Point.ConstantSheafFiber (3.8s)
+✖ [16129/16562] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.LocalTorsionColimitOfConstructibles
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/LocalTorsionColimitOfConstructibles.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.AbelianShriekConstructible'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/LocalTorsionColimitOfConstructibles.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ColimitOfConstructibles'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/LocalTorsionColimitOfConstructibles.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.IntegerShriekPresentation'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/LocalTorsionColimitOfConstructibles.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ModuleSheafPresentationColimits'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/LocalTorsionColimitOfConstructibles.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ShriekGeneratorConstructible'
+✔ [16130/16569] Built StacksFrontier.CategoryTheory.Sites.PullbackSectionsReflection (3.5s)
+✔ [16138/16570] Built StacksFrontier.AlgebraicGeometry.Scheme.FunctorialityQuasiCoherent.Basic.PresentationDescent (24s)
+✔ [16371/16577] Built WeilPortMathlib.Backport.Topology.Spectral.ConstructibleTopology (3.0s)
+✔ [16395/16579] Built StacksFrontier.CategoryTheory.Sites.PresheafOfElements (4.5s)
+✔ [16409/16583] Built StacksFrontier.CategoryTheory.Sites.Point.LocalizedPoint (6.5s)
+✔ [16414/16583] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.Restriction.CoefficientEquivalence (5.8s)
+✔ [16420/16583] Built StacksFrontier.CategoryTheory.Sites.LocallyConstant.InverseImage (6.7s)
+✔ [16500/16594] Built StacksFrontier.CategoryTheory.Sites.Cohomology.Recovery21.FiniteCoveringsWithIntersections (4.4s)
+✖ [16531/16617] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.TorsionColimitOfConstructibles
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/TorsionColimitOfConstructibles.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ColimitOfConstructibles'
+✖ [16532/16617] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.TorsionOfConstructible
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/TorsionOfConstructible.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.TorsionColimitOfConstructibles'
+✔ [16545/16620] Built StacksFrontier.CategoryTheory.Sites.LocallyConstant.Morphisms (8.7s)
+✔ [16548/16642] Built StacksFrontier.AlgebraicGeometry.Chow.FibreCycles.DisjointSections (7.6s)
+✖ [16574/16642] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ClosedPartFiniteSections
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ClosedPartFiniteSections.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.StalkLocus'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ClosedPartFiniteSections.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.TorsionOfConstructible'
+✔ [16579/16649] Built StacksFrontier.CategoryTheory.Sites.Cohomology.FilteredColimits.ExtTowerVanishing (6.3s)
+✔ [16582/16651] Built StacksFrontier.CategoryTheory.Sites.Cohomology.FilteredColimits.SmallSiteAbelianInstances (7.1s)
+✔ [16594/16653] Built StacksFrontier.CategoryTheory.Sites.Modules.OverFunctorExact (7.5s)
+✔ [16604/16656] Built StacksFrontier.Topology.Profinite.Defs (4.9s)
+✖ [16605/16656] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.DenseOpenReduction
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/DenseOpenReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ClosedPartFiniteSections'
+✔ [16606/16656] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FiniteTypeLocallyConstant (8.7s)
+✔ [16607/16669] Built StacksFrontier.CategoryTheory.Sites.LocallyConstant.PointFiber (4.0s)
+✖ [16616/16669] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsFiniteDirectImage
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/CurveStatementsFiniteDirectImage.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.DenseOpenReduction'
+✖ [16620/16669] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ConstructibleCoequalizerPresentation
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ConstructibleCoequalizerPresentation.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ColimitOfConstructibles'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ConstructibleCoequalizerPresentation.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.EtaleShriekConstructible'
+✖ [16622/16669] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ConstructibleQuasiCompact
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ConstructibleQuasiCompact.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ConstructibleCoequalizerPresentation'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/ConstructibleQuasiCompact.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.EtaleObjectStratification'
+✖ [16623/16669] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.StrongSerreSets
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/StrongSerreSets.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ConstructibleQuasiCompact'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/StrongSerreSets.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ShriekGeneratorConstructible'
+✔ [16624/16669] Built StacksFrontier.Algebra.Category.Ring.FilteredColimitComparison (4.5s)
+✔ [16629/16675] Built StacksFrontier.Topology.Noetherian.GenericPointsDenseOpen (3.7s)
+✖ [16630/16675] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.StrongSerreAbelian
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/StrongSerreAbelian.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.ShriekGeneratorConstructible'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/Constructible/StrongSerreAbelian.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.StrongSerreSets'
+✔ [16631/16681] Built StacksFrontier.CategoryTheory.Adjunction.LeftAdjointUniqTranspose (3.3s)
+✖ [16633/16681] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsShortExactConstructible
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/CurveStatementsShortExactConstructible.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.StrongSerreAbelian'
+✖ [16634/16681] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsClopen
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/CurveStatementsClopen.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsFiniteDirectImage'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/CurveStatementsClopen.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsShortExactConstructible'
+✖ [16635/16681] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ConstructibleBigSiteIndependence
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ConstructibleBigSiteIndependence.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsClopen'
+✔ [16637/16685] Built StacksFrontier.Topology.Spectral.ProfiniteCharacterization (6.8s)
+✔ [16638/16685] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.Sheafification.SmallEtaleColimits (5.5s)
+✔ [16643/16691] Built StacksFrontier.AlgebraicGeometry.Descent.SectionsPullbackComparison.PullbackSection (15s)
+✔ [16646/16691] Built StacksFrontier.Homology.DerivedCategory.IsZero (3.7s)
+✔ [16647/16694] Built StacksFrontier.CategoryTheory.Sites.Modules.FlatMorphisms.RingedTopoi (7.4s)
+✔ [16649/16698] Built StacksFrontier.Topology.Sober.Soberification (7.9s)
+✔ [16652/16701] Built StacksFrontier.CategoryTheory.Sites.Continuous.PullbackOfSheafifiedYoneda (3.6s)
+✔ [16653/16708] Built StacksFrontier.CategoryTheory.Functor.KanExtension.Postcomposition (3.1s)
+✔ [16657/16716] Built StacksFrontier.AlgebraicGeometry.Morphisms.SpreadingOutFinitePresentation (8.2s)
+✔ [16660/16716] Built StacksFrontier.CategoryTheory.Sites.SectionGluingByZero (3.2s)
+✔ [16665/16725] Built StacksFrontier.CategoryTheory.Sites.SurjectivityFromGraphCover (3.4s)
+✔ [16667/16725] Built StacksFrontier.CategoryTheory.Sites.LocallyConstant.AbelianUnderlyingSets (5.4s)
+✔ [16669/16725] Built StacksFrontier.CategoryTheory.Sites.Sheafification.PreservesFiniteColimits (4.8s)
+✔ [16672/16732] Built StacksFrontier.Topology.Sheaves.Cohomology.Vanishing.ProfiniteSpaces (6.3s)
+✔ [16683/16740] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.AffineVanishingAboveDegreeOne (14s)
+✔ [16684/16740] Built StacksFrontier.CategoryTheory.Sites.SubcanonicalSheafifiedYoneda (3.6s)
+✔ [16685/16747] Built StacksFrontier.CategoryTheory.Action.UniverseChange (3.6s)
+✔ [16689/16753] Built StacksFrontier.CategoryTheory.Sites.VanishingOnCovering (4.2s)
+✔ [16692/16753] Built StacksFrontier.AlgebraicGeometry.Variety.GeometricFieldChange.TangentFibre (22s)
+✔ [16695/16754] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.Localization.SimultaneousTrivialization (3.7s)
+✔ [16696/16757] Built StacksFrontier.CategoryTheory.Sites.LocallyConstant.ModuleScalarAction (5.1s)
+✔ [16698/16760] Built StacksFrontier.CategoryTheory.Sites.Cohomology.LowerShriek.AbelianLowerShriek (2.0s)
+✔ [16700/16764] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.WeakSerreSets.OverPullbackLimits (4.6s)
+✔ [16703/16767] Built StacksFrontier.RingTheory.Ideal.JacobsonIntegral (3.7s)
+✔ [16709/16771] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.MethodeDeLa.PGroupFiltration (6.0s)
+✔ [16711/16777] Built StacksFrontier.CategoryTheory.Sites.SlicePost.Pushforward (3.4s)
+✔ [16716/16781] Built StacksFrontier.AlgebraicGeometry.Descent.SectionsPullbackComparison.GeneratingFamily (8.9s)
+✔ [16724/16781] Built StacksFrontier.AlgebraicGeometry.FormalSpace.Affine.SubcanonicalYoneda (4.5s)
+✔ [16727/16786] Built StacksFrontier.CategoryTheory.Sites.LocallyConstant.DenseSubsiteCoverTransport (4.4s)
+✔ [16730/16790] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.EndActionLiftAdjunction (7.2s)
+✔ [16731/16790] Built StacksFrontier.CategoryTheory.Monoidal.CommGrpCommutingSquare (2.9s)
+✔ [16732/16795] Built StacksFrontier.AlgebraicGeometry.FiniteEtaleColimits.SplitCoverRefinement (5.6s)
+✖ [16737/16795] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.SmoothReduction
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/SmoothReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsClopen'
+✔ [16741/16798] Built StacksFrontier.CategoryTheory.Equivalence.ConjugateSquare (2.4s)
+✔ [16743/16798] Built StacksFrontier.CategoryTheory.Functor.AmbientCommutingSquare (2.4s)
+✔ [16745/16805] Built StacksFrontier.CategoryTheory.Sites.SheafOfSetsUniverseDescent (2.0s)
+✔ [16746/16805] Built StacksFrontier.AlgebraicGeometry.FundamentalGroup.GaloisCategories.ProfiniteCompletion (9.7s)
+✔ [16749/16808] Built StacksFrontier.CategoryTheory.Sites.LocallyConstant.FiniteRingModuleUnderlyingAbelian (7.4s)
+✔ [16762/16813] Built WeilPortMathlib.Backport.Topology.Basic (2.6s)
+✔ [16765/16823] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.UliftFunctorSheafification (5.7s)
+✔ [16767/16823] Built StacksFrontier.CategoryTheory.Sites.GrothendieckAbelianSheaves (2.9s)
+✔ [16776/16828] Built StacksFrontier.RingTheory.ContinuousDual.SmallModel (3.9s)
+✔ [16781/16830] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.MethodeDeLa.RankOneFiltration (4.0s)
+✔ [16782/16833] Built WeilPortMathlib.Backport.Topology.GDelta.Basic (2.8s)
+⚠ [16784/16841] Built StacksFrontier.AlgebraicGeometry.Morphisms.Birational.GenericBaseChange (5.4s)
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/Morphisms/Birational/GenericBaseChange.lean:87:21: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [16789/16863] Built StacksFrontier.AlgebraicGeometry.UniversalHomeomorphismLocal.Basic (5.3s)
+✔ [16790/16863] Built StacksFrontier.AlgebraicGeometry.Variety.OneDimensional.MaximalSpectrum (3.1s)
+✖ [16794/16863] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.NormalizationReduction
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/NormalizationReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.SmoothReduction'
+✖ [16795/16863] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ModuleFiltrationTransport
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ModuleFiltrationTransport.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.NormalizationReduction'
+✖ [16796/16863] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ModuleLiftLocallyConstant
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ModuleLiftLocallyConstant.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ModuleFiltrationTransport'
+✖ [16797/16863] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.MethodeDeLa.ZModGeometricFibre
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/MethodeDeLa/ZModGeometricFibre.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ModuleLiftLocallyConstant'
+✖ [16799/16863] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.MethodeDeLa.PrimeToEllFiltration
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/MethodeDeLa/PrimeToEllFiltration.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.MethodeDeLa.ZModGeometricFibre'
+✖ [16800/16863] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsRetract
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/CurveStatementsRetract.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.SmoothReduction'
+✖ [16803/16863] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.FiniteEtaleCompactification
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/FiniteEtaleCompactification.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsClopen'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/FiniteEtaleCompactification.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.NormalizationReduction'
+✖ [16804/16863] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.LocallyConstantReduction
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/LocallyConstantReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.MethodeDeLa.PrimeToEllFiltration'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/LocallyConstantReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsRetract'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/LocallyConstantReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.FiniteEtaleCompactification'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/LocallyConstantReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ModuleFiltrationTransport'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/LocallyConstantReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ModuleLiftLocallyConstant'
+✖ [16805/16863] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ConstructibleReduction
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ConstructibleReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.LocalTorsionColimitOfConstructibles'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ConstructibleReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ConstructibleBigSiteIndependence'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ConstructibleReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsFiniteDirectImage'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ConstructibleReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.DenseOpenReduction'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ConstructibleReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.LocallyConstantReduction'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ConstructibleReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.SmoothReduction'
+✔ [16806/16869] Built StacksFrontier.RingTheory.Spectrum.Image (4.5s)
+✖ [16807/16869] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsExtUniverse
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/CurveStatementsExtUniverse.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsFiniteDirectImage'
+✖ [16808/16869] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsFilteredColimit
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/CurveStatementsFilteredColimit.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsFiniteDirectImage'
+✖ [16809/16869] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.TorsionConstructibleSubsheaves
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/TorsionConstructibleSubsheaves.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.Constructible.LocalTorsionColimitOfConstructibles'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/TorsionConstructibleSubsheaves.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ConstructibleBigSiteIndependence'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/TorsionConstructibleSubsheaves.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsShortExactConstructible'
+✖ [16810/16869] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.TorsionSheavesReduction
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/TorsionSheavesReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ConstructibleReduction'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/TorsionSheavesReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsExtUniverse'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/TorsionSheavesReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsFilteredColimit'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/TorsionSheavesReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.TorsionConstructibleSubsheaves'
+✔ [16811/16872] Built StacksFrontier.AlgebraicGeometry.Limits.SigmaIntegralHom (4.6s)
+✖ [16814/16872] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CoefficientUniverseReduction
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/CoefficientUniverseReduction.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.TorsionSheavesReduction'
+✔ [16815/16889] Built StacksFrontier.RingTheory.QuasiFinite.GenericFiniteness (6.6s)
+✔ [16817/16889] Built StacksFrontier.RingTheory.Polynomial.MonicSplitting (6.5s)
+✔ [16827/16889] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.EndActionLiftFunctorial (7.0s)
+✔ [16828/16889] Built StacksFrontier.AlgebraicGeometry.Properties.AmpleAndExtension.SuitableAffineOpens (5.7s)
+✔ [16834/16896] Built StacksFrontier.RingTheory.RegularLocalRing.SystemOfParameters (4.8s)
+✔ [16837/16896] Built StacksFrontier.RingTheory.MvPowerSeries.AdicTranslation (4.4s)
+✔ [16839/16896] Built StacksFrontier.CategoryTheory.Sites.LocallyConstant.ModuleUniverseDescent (6.6s)
+✔ [16841/16896] Built StacksFrontier.RingTheory.Noetherian.Endomorphism (4.7s)
+✔ [16842/16924] Built StacksFrontier.RingTheory.NoetherNormalization.Basic (7.0s)
+✔ [16843/16924] Built StacksFrontier.Topology.Irreducible.LocallyClosedCoverParts (4.3s)
+✔ [16861/16937] Built StacksFrontier.RingTheory.Smoothing.BaseChangeOfPresentation (7.8s)
+✔ [16862/16937] Built StacksFrontier.CategoryTheory.Abelian.MonodromyFiltration (5.3s)
+✔ [16863/16937] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.ArtinSchreierSequence.LocalConstancy (4.0s)
+✔ [16874/16942] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.Support.FrobeniusNilpotent (3.8s)
+✔ [16875/16944] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ModuleLiftComparisons (4.5s)
+✔ [16877/16947] Built StacksFrontier.Topology.Sober.SpecializationStableNeighborhood (2.8s)
+✔ [16878/16947] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.Support.FrobeniusFibres (5.7s)
+✖ [16879/16947] Building StacksFrontier.Algebra.Homology.RightDerivedEdgeIso (6.4s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksFrontier/Algebra/Homology/RightDerivedEdgeIso.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/Algebra/Homology/RightDerivedEdgeIso.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/Algebra/Homology/RightDerivedEdgeIso.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/Algebra/Homology/RightDerivedEdgeIso.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/Algebra/Homology/RightDerivedEdgeIso.setup.json --json
+error: Ports/AxiomWeil/StacksFrontier/Algebra/Homology/RightDerivedEdgeIso.lean:497:72: unsolved goals
+A : Type u₁
+inst✝⁷ : Category.{v₁, u₁} A
+inst✝⁶ : Abelian A
+B : Type u₂
+inst✝⁵ : Category.{v₂, u₂} B
+inst✝⁴ : Abelian B
+D : Type u₃
+inst✝³ : Category.{v₃, u₃} D
+inst✝² : Abelian D
+P : A ⥤ B
+inst✝¹ : P.Additive
+X : A
+I : InjectiveResolution X
+J : InjectiveResolution (P.obj X)
+φ : J.cocomplex ⟶ mapCplx P I
+Q : B ⥤ D
+inst✝ : Q.Additive
+i : ℕ
+s : JStep P I J φ i
+T : D
+x₂ : T ⟶ ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).obj J.cocomplex).X (i + 1)
+hx₂ : x₂ ≫ ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).obj J.cocomplex).d (i + 1) (i + 2) = 0
+y₁ : T ⟶ ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).obj (mapCplx P I)).X i
+hy₁ :
+  x₂ ≫ ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).map φ).f (i + 1) =
+    y₁ ≫ ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).obj (mapCplx P I)).d i (i + 1)
+hx : x₂ ≫ Q.map (J.cocomplex.d (i + 1) (i + 2)) = 0
+hy : x₂ ≫ Q.map (φ.f (i + 1)) = y₁ ≫ Q.map ((mapCplx P I).d i (i + 1))
+hd : ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).obj J.cocomplex).d i (i + 1) = Q.map (J.cocomplex.d i (i + 1))
+⊢ x₂ = x₂ ≫ 𝟙 (Q.obj (J.cocomplex.X (i + 1)))
+error: Lean exited with code 1
+✔ [16882/16949] Built StacksFrontier.CategoryTheory.Sites.SigmaPresheafComparison (2.9s)
+✔ [16885/16953] Built StacksFrontier.Topology.Sober.SurjectionComponents (4.1s)
+✔ [16889/16955] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.BaseRingLinear (4.8s)
+✔ [16893/16976] Built StacksFrontier.RingTheory.AdicCompletion.EndomorphismCongruentToIdentity (4.6s)
+✔ [16907/16994] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.ArtinSchreierSequence.FrobeniusFixedPoints (5.3s)
+✔ [16918/17008] Built StacksFrontier.RingTheory.Smoothing.AlgebraPresentation (3.8s)
+✔ [16932/17014] Built StacksFrontier.AlgebraicGeometry.FiberCotangentAssembly.Transport (3.9s)
+✔ [16935/17023] Built StacksFrontier.AlgebraicGeometry.FiberCotangentIdentification.Kaehler (3.6s)
+✔ [16940/17026] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.FiniteLocallyConstant.SmallEtaleModuleUniverseDescent (5.9s)
+✔ [16943/17027] Built StacksFrontier.AlgebraicGeometry.Pullback.AffineOpens (3.4s)
+✔ [16944/17036] Built StacksFrontier.RingTheory.Unramified.LocusBaseChangeAtPrime (4.3s)
+✔ [16950/17037] Built StacksFrontier.AlgebraicGeometry.Closure.FibreRing (3.7s)
+✔ [16951/17052] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.ArtinSchreierSequence.FrobeniusSurjectivity (4.1s)
+✔ [16952/17052] Built StacksFrontier.RingTheory.Etale.StandardEtale (5.5s)
+✔ [16957/17054] Built StacksFrontier.CategoryTheory.Sites.Point.OpensPointFiberStalk (3.2s)
+✔ [16962/17059] Built StacksFrontier.AlgebraicGeometry.SmoothAtFiber.OpenImmersionFiber (4.7s)
+✔ [16964/17059] Built StacksFrontier.CategoryTheory.Sites.SigmaEpiOfLocalImage (3.3s)
+✔ [16965/17070] Built StacksFrontier.AlgebraicGeometry.SmoothAtFiber.Numerical (5.4s)
+✔ [16974/17077] Built StacksFrontier.RingTheory.Ideal.WeaklyAssociatedPrime.RingEquiv (4.0s)
+✔ [16976/17077] Built StacksFrontier.AlgebraicGeometry.Morphisms.FormallyEtaleCriterion (5.0s)
+✔ [16980/17077] Built StacksFrontier.KTheory.Grothendieck.Defs (6.2s)
+✔ [16983/17077] Built StacksFrontier.AlgebraicGeometry.RelativeTwistRigidity.Cover (3.8s)
+✔ [16997/17089] Built StacksFrontier.AlgebraicGeometry.ProjBundleProjectiveSpace.BaseChange (3.0s)
+✔ [17000/17102] Built StacksFrontier.LinearAlgebra.Matrix.HomogeneousDeterminant (2.3s)
+✔ [17011/17104] Built StacksFrontier.AlgebraicGeometry.RelativeProj.LocalAtBase (3.7s)
+✔ [17013/17104] Built StacksFrontier.AlgebraicGeometry.RelativeProjBridge.GeneratedInDegreeOne (3.7s)
+✔ [17014/17104] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GaloisCohomology.CFields (3.2s)
+✔ [17015/17104] Built StacksFrontier.AlgebraicGeometry.TwistBaseChange.Fibre (5.1s)
+✔ [17016/17104] Built StacksFrontier.AlgebraicGeometry.RelativeProjMapDomain.Hom (4.7s)
+✔ [17017/17106] Built StacksFrontier.AlgebraicGeometry.RelativeProjChain.PolynomialSurjection (5.1s)
+✔ [17018/17118] Built StacksFrontier.AlgebraicGeometry.SheafifyCommRing.Basic (1.9s)
+✔ [17027/17119] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GaloisCohomology.HomogeneousZeros (3.2s)
+⚠ [17028/17146] Built StacksFrontier.KTheory.Grothendieck.PerfectComplex (5.3s)
+warning: Ports/AxiomWeil/StacksFrontier/KTheory/Grothendieck/PerfectComplex.lean:588:7: Variable name `hGE` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hGE
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/StacksFrontier/KTheory/Grothendieck/PerfectComplex.lean:588:32: Variable name `hLE` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hLE
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [17044/17172] Built StacksFrontier.AlgebraicGeometry.RelativeProj.Flat (3.6s)
+✔ [17048/17172] Built StacksFrontier.CategoryTheory.Sites.Modules.TorsionSheavesAsZModModules (4.3s)
+✔ [17063/17172] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GaloisCohomology.CFieldFiniteExtension (4.4s)
+⚠ [17064/17177] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GroupCohomology.DiscreteCochains (4.3s)
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/GroupCohomology/DiscreteCochains.lean:232:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/GroupCohomology/DiscreteCochains.lean:233:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [17069/17177] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GaloisCohomology.OpenSubgroupFixedField (4.7s)
+✔ [17070/17180] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GaloisCohomology.Hilbert90 (6.7s)
+✔ [17071/17180] Built StacksFrontier.AlgebraicGeometry.FieldToResidue (2.0s)
+✔ [17072/17180] Built StacksFrontier.AlgebraicGeometry.TwistBaseChange.Sections (6.5s)
+⚠ [17073/17180] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.BrauerGroups.CrossedProduct (7.7s)
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/BrauerGroups/CrossedProduct.lean:117:20: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [17074/17181] Built StacksFrontier.Homology.Injectives.Sheaf.DiagramChasing (4.3s)
+✔ [17075/17186] Built StacksFrontier.CategoryTheory.Sites.Cohomology.Acyclicity.ShortExactVanishing (14s)
+✔ [17076/17201] Built StacksFrontier.AlgebraicGeometry.PushforwardRegularity.OpenBaseChange (4.7s)
+⚠ [17084/17203] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GroupCohomology.TorsionModuleAlgebra (4.5s)
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/GroupCohomology/TorsionModuleAlgebra.lean:268:8: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/GroupCohomology/TorsionModuleAlgebra.lean:268:26: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [17085/17208] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GroupCohomology.PrimeToIndexTransfer (3.0s)
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/GroupCohomology/PrimeToIndexTransfer.lean:61:8: automatically included section variable(s) unused in theorem `_private.StacksFrontier.AlgebraicGeometry.EtaleCohomology.GroupCohomology.PrimeToIndexTransfer.0.Stacks.GroupCohomology.smul_zsmul`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/GroupCohomology/PrimeToIndexTransfer.lean:65:0: automatically included section variable(s) unused in theorem `Stacks.GroupCohomology.isCocycle₂_apply_one`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [17087/17208] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GroupCohomology.RegularModuleAcyclic (3.5s)
+✔ [17105/17232] Built StacksFrontier.Algebra.Module.TwoTermComplex.Basic (3.9s)
+✔ [17107/17237] Built StacksFrontier.AlgebraicGeometry.PushforwardRegularity.Quotient (6.5s)
+✔ [17110/17239] Built StacksFrontier.AlgebraicGeometry.LiftInvertible.AffineChartDimension (2.0s)
+✔ [17111/17242] Built StacksFrontier.AlgebraicGeometry.ComponentIntersectionDimensionOne.Basic (3.9s)
+✔ [17113/17252] Built StacksFrontier.AlgebraicGeometry.Morphisms.CohenMacaulay.FieldExtensionStalk (5.2s)
+✔ [17124/17252] Built StacksFrontier.AlgebraicGeometry.NilpotentThickeningLift.Algebra (2.4s)
+✔ [17126/17252] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GaloisCohomology.BrauerGroupCField (12s)
+✔ [17129/17269] Built StacksFrontier.AlgebraicGeometry.Variety.DimensionOne.Conductor (4.6s)
+✔ [17143/17275] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GroupCohomology.CochainDevissage (3.0s)
+✔ [17146/17275] Built StacksFrontier.AlgebraicGeometry.LiftInvertible.PuncturedBasicOpen (3.4s)
+✔ [17148/17280] Built StacksFrontier.CategoryTheory.Monoidal.IntPower (1.0s)
+⚠ [17153/17286] Built StacksFrontier.Algebra.Module.TwoTermComplex.Noetherian (3.3s)
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Module/TwoTermComplex/Noetherian.lean:205:23: Variable name `hker` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hker
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [17155/17291] Built StacksFrontier.CategoryTheory.Equivalence.PowIntertwiner (1.0s)
+✔ [17158/17292] Built StacksFrontier.CategoryTheory.Equivalence.PowObjIsoSelf (1.0s)
+✔ [17159/17294] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.GradedAlgebraEpiDegree (4.0s)
+✔ [17164/17296] Built StacksFrontier.CategoryTheory.Sites.Glueing.AbsoluteGlueingAnySite (23s)
+✔ [17177/17301] Built StacksFrontier.AlgebraicGeometry.PushforwardRegularity.OpenStalkExactness (5.6s)
+⚠ [17181/17302] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GroupCohomology.PrimeTorsionCochains (3.8s)
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/GroupCohomology/PrimeTorsionCochains.lean:188:0: automatically included section variable(s) unused in theorem `Stacks.GroupCohomology.mem_actionKer_iff`:
+  [TopologicalSpace G]
+  [IsTopologicalGroup G]
+  [CompactSpace G]
+  [TotallyDisconnectedSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/GroupCohomology/PrimeTorsionCochains.lean:199:67: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [17184/17302] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GaloisCohomology.TwoCocycleInflation (17s)
+✔ [17185/17306] Built StacksFrontier.AlgebraicGeometry.LiftInvertible.PuncturedChart (4.1s)
+✔ [17186/17306] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GaloisCohomology.Tsen (5.4s)
+✔ [17188/17306] Built StacksFrontier.Topology.Sheaves.Modules.ClosedImmersion (4.3s)
+✔ [17190/17306] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedAlgebraHom (4.4s)
+✔ [17192/17306] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedHomotopy (3.8s)
+✔ [17198/17307] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.LeftDifferentialGradedModule (5.1s)
+✔ [17199/17307] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.GradedBimodule (5.3s)
+⚠ [17200/17307] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GroupCohomology.TorsionCochainVanishing (4.3s)
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/GroupCohomology/TorsionCochainVanishing.lean:76:25: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/GroupCohomology/TorsionCochainVanishing.lean:79:25: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [17204/17316] Built StacksFrontier.Algebra.Category.ModuleCat.Presheaf.PullbackColimit (9.2s)
+✔ [17205/17316] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedBimodule (7.0s)
+✔ [17206/17316] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GaloisCohomology.TranscendenceDegreeOneBrauer (4.6s)
+✔ [17208/17321] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedInternalHom (6.3s)
+✔ [17210/17322] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GaloisCohomology.AdditiveGaloisCochains (5.1s)
+✔ [17213/17328] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.GradedForgetRightAdjoint (6.9s)
+✔ [17214/17330] Built StacksFrontier.Topology.Sheaves.RingedSpace.ModulePullbackUnit (4.2s)
+✔ [17216/17330] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedHomotopyCategory (4.5s)
+✔ [17217/17330] Built StacksFrontier.CategoryTheory.Sites.GlobalSections.CohomologyAtTheTerminalObject (65s)
+✔ [17228/17330] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.LeftGradedModule (4.7s)
+✔ [17235/17350] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.BrauerGroups.CrossedProductSplit (8.1s)
+✔ [17253/17354] Built StacksFrontier.AlgebraicGeometry.ClosedImmersion.IdealSheafInclusion (3.7s)
+⚠ [17256/17359] Built StacksFrontier.Algebra.DGA.DGCategory (4.6s)
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/DGA/DGCategory.lean:40:0: `DGCategory`: universes `u`, `v` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+✔ [17258/17359] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedForgetLimits (3.0s)
+✔ [17259/17359] Built StacksFrontier.Topology.Sheaves.Functors.Module.PullbackUnitSection (3.1s)
+✔ [17262/17367] Built StacksFrontier.AlgebraicGeometry.MoreMorphisms.ThickeningAffine (4.8s)
+✔ [17263/17367] Built StacksFrontier.AlgebraicGeometry.MoreMorphisms.FirstOrderThickeningRestrict (4.3s)
+✔ [17274/17376] Built StacksFrontier.AlgebraicGeometry.EtaleCohomology.GaloisCohomology.CFieldTranscendenceDegreeOne (5.8s)
+⚠ [17282/17403] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedPullback (12s)
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/DifferentialGradedPullback.lean:644:0: `PullbackData`: universes `m`, `m'` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+✔ [17303/17405] Built StacksFrontier.AlgebraicGeometry.Variety.Defs.AvoidingPrimes (4.8s)
+✔ [17305/17414] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedProducts (11s)
+✔ [17306/17414] Built StacksFrontier.RingTheory.Valuation.Criteria (6.6s)
+✔ [17308/17427] Built StacksFrontier.CategoryTheory.DifferentialGraded.Biproduct (6.3s)
+✔ [17313/17445] Built StacksFrontier.CategoryTheory.DifferentialGraded.CochainComplexDGCategory (6.9s)
+✔ [17316/17447] Built StacksFrontier.AlgebraicGeometry.MoreMorphisms.ThickeningAffineFiniteOrder (6.7s)
+✔ [17318/17450] Built StacksFrontier.AlgebraicGeometry.Constructions.ProjectiveSpaceProper (6.9s)
+✔ [17319/17455] Built StacksFrontier.AlgebraicGeometry.Cohomology.Coherent.AffineDiagonal (6.7s)
+✔ [17325/17460] Built StacksFrontier.CategoryTheory.Functor.NatIsoMonoEpi (2.7s)
+✔ [17327/17461] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.PullbackTensorIso (14s)
+✔ [17329/17464] Built StacksFrontier.AlgebraicGeometry.Variety.FindingAffineOpens.LocalIsomorphism (8.9s)
+✔ [17350/17490] Built StacksFrontier.CategoryTheory.Sites.Modules.OverFunctorFree (6.2s)
+✔ [17351/17490] Built StacksFrontier.Topology.Sheaves.RingedSpace.RestrictMorphism (3.4s)
+✔ [17356/17490] Built StacksFrontier.AlgebraicGeometry.PseudoCoherent.TriangleLemmas (8.7s)
+✔ [17357/17490] Built StacksFrontier.AlgebraicGeometry.RingedSpace.RestrictTransitive (7.3s)
+⚠ [17358/17490] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedTensor (15s)
+warning: Ports/AxiomWeil/StacksFrontier/Algebra/Category/ModuleCat/Sheaf/DifferentialGradedTensor.lean:715:0: `TensorFunctorData`: universes `s`, `w` only occur together. This usually means there is a `max` expression in the type where none of these universes appear on their own.
+
+Note: This linter can be disabled with `set_option linter.checkUnivs false`
+✔ [17361/17498] Built StacksFrontier.Algebra.Homology.StupidTruncation (4.1s)
+✔ [17368/17507] Built StacksFrontier.AlgebraicGeometry.Scheme.QuasiCoherent.General (5.7s)
+✔ [17371/17510] Built StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedTensor.ShortComplexDiagramHomology (4.1s)
+✔ [17374/17514] Built StacksFrontier.AlgebraicGeometry.MoreMorphisms.ThickeningAffineFiniteType (6.2s)
+✔ [17377/17514] Built StacksFrontier.Homology.KFlat.Iso (4.3s)
+✔ [17378/17517] Built StacksFrontier.Homology.TensorComplex.SingleBifunctorTensor (4.3s)
+✔ [17382/17522] Built StacksFrontier.Homology.KFlat.Bifunctor (7.7s)
+✔ [17390/17522] Built WeilPortMathlib.Algebra.Homology.HomologicalComplexKernels (3.1s)
+✔ [17394/17528] Built StacksFrontier.Homology.KFlat.Pullback (6.9s)
+✔ [17399/17528] Built StacksFrontier.Algebra.Homology.DerivedCategory.MapDerivedCategoryEquivalence (3.7s)
+✔ [17405/17535] Built StacksFrontier.RingTheory.Module.AdicSystem.Homology.ProIso (3.0s)
+✔ [17406/17535] Built StacksFrontier.Homology.TensorComplex.BifunctorSingleRight (2.9s)
+✔ [17408/17546] Built StacksFrontier.Topology.Sheaves.Cohomology.StrictlyPerfect.LocalLiftingOverASlice (7.6s)
+✔ [17416/17546] Built StacksFrontier.CategoryTheory.EssentiallyConstant.ProMorphisms (3.9s)
+✔ [17417/17551] Built StacksFrontier.AlgebraicGeometry.PseudoCoherent.StrictlyPerfectLift (7.1s)
+✔ [17420/17560] Built StacksFrontier.Topology.Sheaves.Cohomology.PerfectComplexes.BasicProperties (7.9s)
+✔ [17426/17563] Built StacksFrontier.Homology.DerivedCategory.InverseSystem.RlimBasic (3.8s)
+✔ [17430/17574] Built StacksFrontier.Homology.DerivedCategory.InverseSystem.SurjectiveTowerDifference (2.5s)
+✔ [17434/17579] Built StacksFrontier.CategoryTheory.EssentiallyConstant.Operations (4.8s)
+✔ [17435/17588] Built StacksFrontier.Homology.DerivedCategory.InverseSystem.Ab (5.0s)
+✔ [17437/17588] Built StacksFrontier.AlgebraicGeometry.PseudoCoherent.PushforwardOXMod (10s)
+✔ [17439/17588] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.GradedRelativeTensor (23s)
+✔ [17441/17591] Built StacksFrontier.CategoryTheory.EssentiallyConstant.Biproducts (6.5s)
+⚠ [17445/17597] Built StacksFrontier.CategoryTheory.Sites.Cohomology.KFlat.KFlatComplexesDefinition (9.3s)
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/KFlat/KFlatComplexesDefinition.lean:97:7: The namespace `KFlat` is duplicated in the declaration `Stacks.SheafOfModules.KFlat.KFlat`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+✔ [17454/17597] Built StacksFrontier.RingTheory.Localization.ColonIdeal (4.5s)
+✔ [17456/17598] Built StacksFrontier.AlgebraicGeometry.PseudoCoherent.StrictlyPerfectHomotopy (7.6s)
+✔ [17468/17608] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedPullbackIdentity (6.5s)
+✔ [17477/17624] Built StacksFrontier.AlgebraicGeometry.Divisors.TwistDivisible.RankOne (4.9s)
+✔ [17478/17624] Built WeilPortMathlib.Backport.Order.ConditionallyCompleteLattice.Finset (3.4s)
+✔ [17488/17624] Built StacksFrontier.AlgebraicGeometry.Thickenings.Universal (6.8s)
+✖ [17489/17626] Building StacksFrontier.RingTheory.AdicCompletion.FiniteFreeTensor (9.9s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AxiomWeil/StacksFrontier/RingTheory/AdicCompletion/FiniteFreeTensor.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/RingTheory/AdicCompletion/FiniteFreeTensor.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/StacksFrontier/RingTheory/AdicCompletion/FiniteFreeTensor.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/RingTheory/AdicCompletion/FiniteFreeTensor.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/StacksFrontier/RingTheory/AdicCompletion/FiniteFreeTensor.setup.json --json
+error: Ports/AxiomWeil/StacksFrontier/RingTheory/AdicCompletion/FiniteFreeTensor.lean:38:6: Application type mismatch: The argument
+  AdicCompletion.map I ∘ ⇑(TensorProduct.mk A M N).flip
+has type
+  N → AdicCompletion I M →ₗ[AdicCompletion I A] AdicCompletion I (TensorProduct A M N)
+but is expected to have type
+  N →ₛₗ[?m.81] AdicCompletion I M →ₗ[AdicCompletion I A] AdicCompletion I (TensorProduct A M N)
+in the application
+  LinearMap.restrictScalarsₗ A (AdicCompletion I A) (AdicCompletion I M) (AdicCompletion I (TensorProduct A M N)) A ∘ₛₗ
+    AdicCompletion.map I ∘ ⇑(TensorProduct.mk A M N).flip
+error: Ports/AxiomWeil/StacksFrontier/RingTheory/AdicCompletion/FiniteFreeTensor.lean:49:66: unsolved goals
+A : Type u
+inst✝⁴ : CommRing A
+I : Ideal A
+M : Type v
+inst✝³ : AddCommGroup M
+inst✝² : Module A M
+N : Type w
+inst✝¹ : AddCommGroup N
+inst✝ : Module A N
+x : AdicCompletion I M
+n : N
+⊢ (sorry I M N) (x ⊗ₜ[A] n) = (AdicCompletion.map I ((TensorProduct.mk A M N).flip n)) x
+warning: Ports/AxiomWeil/StacksFrontier/RingTheory/AdicCompletion/FiniteFreeTensor.lean:50:8: declaration uses `sorry`
+error: Ports/AxiomWeil/StacksFrontier/RingTheory/AdicCompletion/FiniteFreeTensor.lean:100:34: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (?c • ?x)
+in the target expression
+  (AdicCompletion.map I (n j • LinearMap.id)) x = e' (x ⊗ₜ[A] n) j
+
+A : Type u
+inst✝³ : CommRing A
+I : Ideal A
+M : Type v
+inst✝² : AddCommGroup M
+inst✝¹ : Module A M
+ι : Type w
+inst✝ : Finite ι
+this : Fintype ι
+e : TensorProduct A M (ι → A) ≃ₗ[A] ι → M := TensorProduct.piScalarRight A A M ι
+e' : TensorProduct A (AdicCompletion I M) (ι → A) ≃ₗ[A] ι → AdicCompletion I M :=
+  TensorProduct.piScalarRight A A (AdicCompletion I M) ι
+c : AdicCompletion I (TensorProduct A M (ι → A)) ≃ₗ[A] AdicCompletion I (ι → M) :=
+  LinearEquiv.restrictScalars A (AdicCompletion.congr I e)
+p : AdicCompletion I (ι → M) ≃ₗ[A] ι → AdicCompletion I M :=
+  LinearEquiv.restrictScalars A (AdicCompletion.piEquivOfFintype I fun x ↦ M)
+x : AdicCompletion I M
+n : ι → A
+j : ι
+hm : LinearMap.proj j ∘ₗ ↑e ∘ₗ (TensorProduct.mk A M (ι → A)).flip n = n j • LinearMap.id
+⊢ (AdicCompletion.map I (n j • LinearMap.id)) x = e' (x ⊗ₜ[A] n) j
+error: Lean exited with code 1
+✔ [17490/17627] Built StacksFrontier.AlgebraicGeometry.Divisors.IdealSheafColon (5.4s)
+✔ [17492/17634] Built StacksFrontier.RingTheory.KrullDimension.Module (6.1s)
+✔ [17504/17665] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SectionwiseShortExact (5.9s)
+✔ [17512/17668] Built StacksFrontier.AlgebraicGeometry.Morphisms.ImmersionBaseChange (6.0s)
+✔ [17513/17673] Built StacksFrontier.RingTheory.HomogeneousLocalization.AwayDirectLimit (6.1s)
+✔ [17516/17673] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DifferentialGradedRelativeTensor (12s)
+✔ [17522/17676] Built StacksFrontier.AlgebraicGeometry.RelativeProjSituation.SituationData (9.2s)
+✔ [17535/17680] Built StacksFrontier.AlgebraicGeometry.Thickenings.ConormalSheaf (8.6s)
+✔ [17547/17681] Built StacksFrontier.AlgebraicGeometry.ProjInclusionDegreeSection.Unit (4.5s)
+✔ [17548/17685] Built StacksFrontier.Topology.Sheaves.Glueing.OModule (7.1s)
+✔ [17549/17685] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.GoodDifferentialGradedModule (5.5s)
+✔ [17550/17694] Built StacksFrontier.RingTheory.Module.AdicSystem.Homology.IdealPowerComparison (26s)
+✔ [17552/17699] Built StacksFrontier.AlgebraicGeometry.Constructions.MorphismToProjAwayLift (5.6s)
+✔ [17554/17709] Built StacksFrontier.AlgebraicGeometry.RelativeProjSituation.MorphismSections (10s)
+✔ [17558/17719] Built StacksFrontier.AlgebraicGeometry.Constructions.ProjDegreeOpen (5.2s)
+✔ [17559/17722] Built StacksFrontier.AlgebraicGeometry.SchemeModuleGlue.Basic (5.3s)
+✔ [17560/17722] Built StacksFrontier.AlgebraicGeometry.PseudoCoherent.RestrictPushforward (22s)
+✔ [17561/17722] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FreeGradedModule (27s)
+✔ [17562/17722] Built StacksFrontier.RingTheory.GradedAlgebra.Veronese (6.8s)
+✔ [17563/17722] Built StacksFrontier.RingTheory.HomogeneousLocalization.AwayFlat (6.0s)
+✔ [17564/17722] Built StacksFrontier.Topology.Sheaves.Glueing.OModuleBilinearGluing (7.5s)
+✔ [17565/17722] Built StacksFrontier.AlgebraicGeometry.ProjMapComposition.Basic (6.5s)
+✔ [17566/17725] Built StacksFrontier.AlgebraicGeometry.QuasicoherentBasicOpen.LocalSections (14s)
+✔ [17567/17737] Built StacksFrontier.AlgebraicGeometry.Constructions.ProjModuleDegreeZeroFlat (8.1s)
+✔ [17568/17740] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FreeGradedModuleCoefficients (4.7s)
+✔ [17569/17740] Built StacksFrontier.CategoryTheory.Sites.Cohomology.CoefficientUniverseLift (95s)
+✔ [17580/17747] Built StacksFrontier.AlgebraicGeometry.SchemeModuleGlue.Chart (9.5s)
+✔ [17581/17747] Built StacksFrontier.RingTheory.HomogeneousLocalization.AwayFlatOverBase (5.8s)
+✔ [17584/17747] Built StacksFrontier.AlgebraicGeometry.PseudoCoherent.BoundedApproximation (28s)
+✔ [17586/17747] Built StacksFrontier.RingTheory.Module.AdicSystem.Homology.QuotientComparison (38s)
+✔ [17592/17747] Built StacksFrontier.AlgebraicGeometry.ModuleHomGlue.Restrict (6.9s)
+✔ [17606/17754] Built StacksFrontier.AlgebraicGeometry.ModuleBilinearGlue.Basic (9.1s)
+✔ [17608/17754] Built StacksFrontier.Topology.Sheaves.Basis.ModuleRestriction (13s)
+✔ [17610/17759] Built StacksFrontier.AlgebraicGeometry.RelativeProjSituation.DegreeOneGeneration (9.6s)
+⚠ [17615/17763] Built StacksFrontier.CategoryTheory.Sites.Cohomology.CoefficientUniverseLiftEssImage (8.1s)
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/CoefficientUniverseLiftEssImage.lean:90:0: automatically included section variable(s) unused in theorem `Stacks.Cohomology.CoefficientLift.small_sheafCompose_obj`:
+  [HasSheafify J AddCommGrpCat]
+  [HasSheafify J AddCommGrpCat]
+  [J.PreservesSheafification AddCommGrpCat.uliftFunctor]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasSheafify J
+  AddCommGrpCat] [HasSheafify J AddCommGrpCat] [J.PreservesSheafification AddCommGrpCat.uliftFunctor] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Cohomology/CoefficientUniverseLiftEssImage.lean:95:0: automatically included section variable(s) unused in theorem `Stacks.Cohomology.CoefficientLift.small_of_mono`:
+  [HasSheafify J AddCommGrpCat]
+  [J.PreservesSheafification AddCommGrpCat.uliftFunctor]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasSheafify J AddCommGrpCat] [J.PreservesSheafification AddCommGrpCat.uliftFunctor] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [17616/17763] Built StacksFrontier.AlgebraicGeometry.Conormal.RestrictPullback (15s)
+✔ [17618/17830] Built StacksFrontier.CategoryTheory.Equivalence.PowIntertwinerNaturality (4.9s)
+✔ [17654/17834] Built StacksFrontier.AlgebraicGeometry.RelativeProj.FlatOverBase (10s)
+✔ [17655/17834] Built StacksFrontier.RingTheory.Module.AdicSystem.Homology (8.8s)
+✔ [17659/17837] Built StacksFrontier.Topology.Sheaves.Basis.ModuleHomOnBasis (8.5s)
+✔ [17661/17837] Built StacksFrontier.AlgebraicGeometry.ChartTransNonNested.Glue (12s)
+✔ [17662/17838] Built StacksFrontier.AlgebraicGeometry.SelfBraidingInvertible.Algebra (6.0s)
+✔ [17664/17840] Built StacksFrontier.AlgebraicGeometry.TensorPowerAssoc.Integer (7.9s)
+✔ [17669/17863] Built StacksFrontier.Topology.Sheaves.Cohomology.PerfectComplexes.NestedRestriction (12s)
+✔ [17671/17863] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FreeGradedModuleTensor (15s)
+✔ [17672/17863] Built StacksFrontier.AlgebraicGeometry.Perfect.PseudoCoherentComplex.RestrictHomology (11s)
+✔ [17676/17866] Built StacksFrontier.AlgebraicGeometry.RelativeProjSituation.ChartsCartesian (33s)
+✔ [17677/17866] Built StacksFrontier.Algebra.DirectSum.RangeGrading (3.7s)
+✔ [17679/17870] Built StacksFrontier.AlgebraicGeometry.ProjF1DegreeOneChart.Basic (6.3s)
+✔ [17681/17877] Built StacksFrontier.AlgebraicGeometry.SectionRingProjImmersion.ProjBasis (6.5s)
+✔ [17682/17878] Built StacksFrontier.AlgebraicGeometry.OrderedOpenCover (6.4s)
+✔ [17683/17878] Built StacksFrontier.AlgebraicGeometry.ChartTransNonNested.Basic (7.4s)
+✔ [17685/17923] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.DegreeZeroLocalizationArbitraryDegree (11s)
+✔ [17717/17938] Built StacksFrontier.AlgebraicGeometry.ProjAwayChartFactor.Basic (4.7s)
+✔ [17726/17987] Built StacksFrontier.AlgebraicGeometry.RelativeProj.Twist.Multiplication (8.3s)
+✔ [17732/17991] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FreeGradedModuleFlat.CoefficientsExact (8.1s)
+✔ [17733/17991] Built StacksFrontier.AlgebraicGeometry.ProjTwistSectionRing.Multiplication (9.3s)
+✔ [17736/18001] Built StacksFrontier.Topology.Sheaves.Cohomology.InverseSystems.ProIsomorphismOfKernelSystems (11s)
+✔ [17754/18004] Built StacksFrontier.AlgebraicGeometry.RelativeProjBridge.SectionComponent (4.7s)
+✖ [17756/18004] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ConstantCharacteristicCurveStatements
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ConstantCharacteristicCurveStatements.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsFiniteDirectImage'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ConstantCharacteristicCurveStatements.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.SmoothReduction'
+✖ [17757/18004] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ConstructibleCoefficientUniverse
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ConstructibleCoefficientUniverse.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CoefficientUniverseReduction'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/ConstructibleCoefficientUniverse.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ConstructibleBigSiteIndependence'
+✖ [17758/18004] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveStatementsAllUniverses
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/TorsionSheavesCurves/CurveStatementsAllUniverses.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ConstructibleCoefficientUniverse'
+✔ [17759/18008] Built StacksFrontier.AlgebraicGeometry.Constructions.ProjFunctorQuasiCompact (6.3s)
+✔ [17760/18009] Built StacksFrontier.AlgebraicGeometry.ChartTransNonNested.Model (7.8s)
+✔ [17762/18014] Built StacksFrontier.RingTheory.GradedAlgebra.VeroneseGrading (33s)
+✔ [17764/18014] Built StacksFrontier.AlgebraicGeometry.UniformVanishingDirectImage.AffineBaseChange (7.1s)
+✔ [17765/18015] Built StacksFrontier.AlgebraicGeometry.RelativeProjSituation.SituationBaseChange (13s)
+✔ [17795/18020] Built StacksFrontier.CategoryTheory.Sites.LocallyConstant.FiniteLocallyConstantUlift (7.1s)
+✔ [17813/18027] Built StacksFrontier.AlgebraicGeometry.ProjBundleProjectiveSpace.AffineBase (8.0s)
+✔ [17815/18028] Built StacksFrontier.AlgebraicGeometry.RelativeProjGradedIdeal.PushforwardAlgebra (11s)
+✔ [17817/18028] Built StacksFrontier.AlgebraicGeometry.ProjTwistSectionRing.GradedRing (10s)
+✔ [17818/18036] Built StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FreeGradedModuleFlat.SignDegreeRaising (10s)
+✔ [17820/18036] Built StacksFrontier.RingTheory.GradedAlgebra.Truncation (13s)
+✔ [17827/18040] Built StacksFrontier.AlgebraicGeometry.Chow.FamilyFibreDivisors (8.2s)
+✔ [17828/18040] Built StacksFrontier.AlgebraicGeometry.Chow.FibreCycles.ProjectiveLineBaseChange (6.0s)
+✔ [17829/18049] Built StacksFrontier.AlgebraicGeometry.Chow.ProjectiveLineDivisorDegree.ResidueDegree (5.4s)
+✔ [17834/18064] Built StacksFrontier.AlgebraicGeometry.Chow.DvrTameSymbol.UnitPart (4.3s)
+✔ [17852/18069] Built StacksFrontier.AlgebraicGeometry.Descent.TrivialOnOpen0BF3 (7.2s)
+Terminated: 15

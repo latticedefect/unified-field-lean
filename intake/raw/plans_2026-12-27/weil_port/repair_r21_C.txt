@@ -1,0 +1,4 @@
+807	StacksFrontier.AlgebraicGeometry.Crystalline.SmallSite.CrisZariskiFlatteningSections
+365	StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.AbelianBaseChangeQuasiIso
+98	StacksFrontier.RingTheory.Dualizing.TorsionComplete.AdicQuotientComparison
+28	StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.AbelianBaseChangeQuasiIsoConverse

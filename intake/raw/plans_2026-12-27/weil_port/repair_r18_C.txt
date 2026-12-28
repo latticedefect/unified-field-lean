@@ -1,0 +1,4 @@
+1720	StacksFrontier.Topology.Sheaves.Cohomology.CechDerivedComparison.ConnectingMorphism.MappingConePlusDelta
+939	StacksFrontier.RingTheory.LocalCohomology.SectionsIso.Restriction
+875	StacksFrontier.CategoryTheory.FilteredDerived.Perfectness.FilteredTrace
+116	StacksFrontier.RingTheory.Dualizing.TorsionComplete.Equivalence

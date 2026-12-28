@@ -1,0 +1,16 @@
+5917	StacksFrontier.CategoryTheory.Functor.Derived.Triangle.LeftDerived
+4454	StacksFrontier.Homology.Tor.DerivedTensor
+4404	StacksFrontier.Homology.Tor.DerivedExtensionScalars
+4284	StacksFrontier.Algebra.Homology.DerivedCategory.Ext.Basic.SplittingAndResolutions
+2873	StacksFrontier.CategoryTheory.Triangulated.CompactObjects.CompactGenerators
+2852	StacksFrontier.Homology.Tor.Independence
+2139	StacksFrontier.Homology.KFlat.FilteredColimitShifts
+1319	StacksFrontier.Homology.Injectives.DerivedCategory.DerivedLimit
+1024	StacksFrontier.RingTheory.Module.AdicSystem.IdealPowerTensor
+895	StacksFrontier.Algebra.Homology.DerivedCategory.Filtered.InjectiveSplitting
+810	StacksFrontier.AlgebraicGeometry.Perfect.TorDimensionCanonicalCertificate
+776	StacksFrontier.Homology.Perfect.SystemDuality
+745	StacksFrontier.Homology.Eta.Derived
+165	StacksFrontier.Homology.Perfect.BalancedDerivedTensor
+70	StacksFrontier.Homology.KFlat.BifunctorTransportComposition
+54	StacksFrontier.CategoryTheory.Triangulated.AdmissibleSubcategories

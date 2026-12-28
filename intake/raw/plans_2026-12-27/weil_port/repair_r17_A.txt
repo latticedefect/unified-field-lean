@@ -1,0 +1,7 @@
+2997	StacksFrontier.Homology.TorAmplitude.DerivedComparison
+2500	StacksFrontier.Algebra.Homology.CartanEilenbergResolutions.SpectralSequence
+1332	StacksFrontier.Homology.TorAmplitude.KFlatRepresentative
+1094	StacksFrontier.Homology.DerivedCategory.InverseSystem.RlimTriangle
+497	StacksFrontier.Algebra.Homology.DerivedCategory.DerivedBaseChangePlusPasting
+234	StacksFrontier.Algebra.Homology.DerivedCategory.PlusTriangleTransport
+143	StacksFrontier.Homology.DerivedComplete.TorsionAmplitude

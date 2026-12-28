@@ -120,6 +120,18 @@ lean_lib «AlpogeRow0b» where
     ⟨`pp.unicode.fun, true⟩, ⟨`maxHeartbeats, (4000000 : Nat)⟩]
   moreLeanArgs := #["--tstack=400000"]
 
+/-- AxiomMath's proof of the Weil conjectures (https://github.com/AxiomMath/Weil @ 27cdb20, Apache-2.0, Lean v4.34.0-rc2,
+Mathlib 16edf57) with the cone of AxiomMath/Stacks @ 012108f it uses (Apache-2.0): the import cone of
+`LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures`, 69 Weil and 20,434 Stacks modules under their own names, and 17
+Mathlib modules newer than our pin as `WeilPortMathlib.*` shims (Tom 2026-12-27: "AxiomMath/Weil first", "Port the 980-file
+Weil copy to discharge the tree's WeilConjecturesStatement"). Options are Stacks' and Weil's lakefiles'. Notes:
+intake/raw/plans_2026-12-27/weil_port/NOTES.md. -/
+lean_lib «AxiomWeil» where
+  srcDir := "Ports/AxiomWeil"
+  globs := #[.submodules `Weil, .submodules `StacksFrontier, .andSubmodules `StacksCore, .submodules `WeilPortMathlib]
+  leanOptions := #[⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩, ⟨`maxSynthPendingDepth, (3 : Nat)⟩,
+    ⟨`pp.unicode.fun, true⟩]
+
 lean_lib «Theorems» where
   globs := #[.andSubmodules `Theorems]
 

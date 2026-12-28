@@ -1,0 +1,4 @@
+1248	StacksFrontier.Homology.DerivedCategory.InverseSystem.Limits.PseudoCoherent.FiniteFreeLift
+925	StacksFrontier.Homology.DerivedComplete.CompletionSequences.SequenceData
+168	StacksFrontier.Homology.DerivedIndexing.SingleDegreeShift
+50	StacksFrontier.Algebra.Homology.DerivedCategory.DerivedSquareMate

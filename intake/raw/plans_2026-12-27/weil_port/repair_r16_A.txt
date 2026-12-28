@@ -1,0 +1,8 @@
+1437	StacksFrontier.Homology.DerivedComplete.AdicKoszulCompletion.MilnorComparison
+879	StacksFrontier.Homology.FilteredDerivedCategory.InjectiveResolutions
+297	StacksFrontier.Algebra.Homology.DerivedCategory.RightDerivedCompCoherence
+146	StacksFrontier.Homology.Perfect.Colimit.HomColimit
+143	StacksFrontier.Homology.DerivedCategory.StrongGenerator
+118	StacksFrontier.Homology.DerivedComplete.DerivedHomCompletionVanishing.DerivedLimitModel
+70	StacksFrontier.Algebra.Homology.DerivedCategory.TwoTermTruncationConnecting
+31	StacksFrontier.Homology.DerivedCategory.ModelComparisonTransport
