@@ -7,6 +7,12 @@ import Vendor.Whole.Dec27.ColourClimb.OrbitAbove
 import Vendor.Whole.Dec27.ColourClimb.StringAbove
 import Vendor.Whole.Dec27.ColourClimb.CentreSheets
 import Vendor.Whole.Dec27.ColourClimb.StringThick
+import Vendor.Whole.Dec27.ColourClimb.Rooted
+import Vendor.Whole.Dec27.ColourClimb.LinkChain
+import Vendor.Whole.Dec27.ColourClimb.FaceGas
+import Vendor.Whole.Dec27.ColourClimb.GasChain
+import Vendor.Whole.Dec27.ColourClimb.SeamShare
+import Vendor.Whole.Dec27.ColourClimb.StringAllN
 
 /-! Axioms of every theorem of `ColourClimb`. -/
 
@@ -167,3 +173,82 @@ import Vendor.Whole.Dec27.ColourClimb.StringThick
 #print axioms RH.ColourClimb.tension_every_thickness
 #print axioms RH.ColourClimb.tension_su3
 #print axioms RH.ColourClimb.tension_every_side
+#print axioms RH.ColourClimb.mem_reach
+#print axioms RH.ColourClimb.mem_out
+#print axioms RH.ColourClimb.reach_sub
+#print axioms RH.ColourClimb.hop_mono
+#print axioms RH.ColourClimb.reach_reach
+#print axioms RH.ColourClimb.sdiff_out
+#print axioms RH.ColourClimb.reach_union
+#print axioms RH.ColourClimb.mem_rooted
+#print axioms RH.ColourClimb.disjoint_out
+#print axioms RH.ColourClimb.sum_rooted
+#print axioms RH.ColourClimb.card_rim
+#print axioms RH.ColourClimb.rooted_weight
+#print axioms RH.ColourClimb.con_left
+#print axioms RH.ColourClimb.continuous_pathK
+#print axioms RH.ColourClimb.integral_pathK
+#print axioms RH.ColourClimb.pathK_eq_prod
+#print axioms RH.ColourClimb.prod_cycle
+#print axioms RH.ColourClimb.cycle_eq
+#print axioms RH.ColourClimb.iterK_sq
+#print axioms RH.ColourClimb.cycle_le
+#print axioms RH.ColourClimb.nrm_onLink
+#print axioms RH.ColourClimb.nrm_onLinks
+#print axioms RH.ColourClimb.onLinks_list
+#print axioms RH.ColourClimb.con_tens
+#print axioms RH.ColourClimb.con_unit
+#print axioms RH.ColourClimb.con_turn
+#print axioms RH.ColourClimb.hol4_congr
+#print axioms RH.ColourClimb.continuous_hol4
+#print axioms RH.ColourClimb.onFace_card
+#print axioms RH.ColourClimb.touch_card
+#print axioms RH.ColourClimb.deg_le
+#print axioms RH.ColourClimb.cf_int
+#print axioms RH.ColourClimb.split_links
+#print axioms RH.ColourClimb.cont_face
+#print axioms RH.ColourClimb.cont_faceT
+#print axioms RH.ColourClimb.cont_faceW
+#print axioms RH.ColourClimb.gas_expand
+#print axioms RH.ColourClimb.gasW_nonneg
+#print axioms RH.ColourClimb.gasW_le
+#print axioms RH.ColourClimb.hol4_turn
+#print axioms RH.ColourClimb.gasT_move
+#print axioms RH.ColourClimb.gasT_congr
+#print axioms RH.ColourClimb.prod_pair
+#print axioms RH.ColourClimb.prod_slices
+#print axioms RH.ColourClimb.con_linkProd
+#print axioms RH.ColourClimb.gasT_cut
+#print axioms RH.ColourClimb.gasT_le
+#print axioms RH.ColourClimb.pair_cases
+#print axioms RH.ColourClimb.bsh_inj
+#print axioms RH.ColourClimb.seamF_time
+#print axioms RH.ColourClimb.seamF_layer
+#print axioms RH.ColourClimb.gasT_seam
+#print axioms RH.ColourClimb.gasT_free
+#print axioms RH.ColourClimb.inner_times
+#print axioms RH.ColourClimb.inner_card
+#print axioms RH.ColourClimb.κ₀_pos
+#print axioms RH.ColourClimb.fac_pow
+#print axioms RH.ColourClimb.seamQ_card
+#print axioms RH.ColourClimb.seam_share
+#print axioms RH.ColourClimb.ew_low
+#print axioms RH.ColourClimb.ew_high
+#print axioms RH.ColourClimb.Zq_low
+#print axioms RH.ColourClimb.Zq_high
+#print axioms RH.ColourClimb.wt_low
+#print axioms RH.ColourClimb.wt_high
+#print axioms RH.ColourClimb.wt_near
+#print axioms RH.ColourClimb.sigZ_gas
+#print axioms RH.ColourClimb.boxZ_gas
+#print axioms RH.ColourClimb.twZ_gas
+#print axioms RH.ColourClimb.exp_small
+#print axioms RH.ColourClimb.delta_small
+#print axioms RH.ColourClimb.κ₀_ge
+#print axioms RH.ColourClimb.charged_all
+#print axioms RH.ColourClimb.le_of_pow_bound
+#print axioms RH.ColourClimb.string_every_slice
+#print axioms RH.ColourClimb.string_any_N
+#print axioms RH.ColourClimb.string_two_sides
+#print axioms RH.ColourClimb.const_le_cost_all
+#print axioms RH.ColourClimb.tension_all_N

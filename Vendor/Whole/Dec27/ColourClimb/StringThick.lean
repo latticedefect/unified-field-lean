@@ -16,7 +16,7 @@ Tom, 2026-12-27: "go for it make sure you use what we have".
 
 **Triviality check.** From below the content is that of `charged_sheets`, deletion and a count of sheets, read as a mass. The count is not sharp; at strong coupling its constant is small against `E`, and that is the only reason why the two sides meet.
 
-**What is not here.** One `β₀` for every `N`: the constant of the count does not know the `1/N²` of a quark link, so `β₀` goes down with `N`. (On a fixed thickness `string_tension` has one for all `N`.) Weak coupling.
+**What is not here.** One `β₀` for every `N`: the constant of the count does not know the `1/N²` of a quark link, so `β₀` goes down with `N`. `StringAllN.lean` has one for all `N` and every slice (`tension_all_N`), from the same letter `u` on both sides. Weak coupling.
 -/
 
 set_option autoImplicit false

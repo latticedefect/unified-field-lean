@@ -4434,7 +4434,7 @@ Tom: "go for it make sure you use what we have", on the bound from below when th
 
 **Triviality.** The content from below is deletion and the count, read as a mass. The count is not sharp: `E − log(9216 N²)` against `E`. The two sides meet for small `ε` only because `E` grows like `log(1/β)`. At `β = 1/2500` the bound from below is `log(2500/1152)`, about 0.77 for each unit of length, where for `SU(3)` `E` is about 10.7 to leading order.
 
-**Not here.** One `β₀` for every `N` when the thickness grows: the count does not see the `1/N²` of a quark link, so `β₀` goes down with `N`; at fixed thickness §111 has one for all. Weak coupling.
+**Not here.** One `β₀` for every `N` when the thickness grows: the count does not see the `1/N²` of a quark link, so `β₀` goes down with `N`; at fixed thickness §111 has one for all. Weak coupling. One for every `N` and every slice: §132.
 
 ## 117. The prime 5 of the gap: `K ≡ 3m mod 4`, and an alternating sum over the odd steps, 2026-12-27
 
@@ -4759,3 +4759,24 @@ that case in November. AxiomMath's general proof (`Ports/AxiomWeil`, 20,501 file
 **Not trivial.** The hypotheses are satisfiable (any smooth projective curve, e.g. `ℙ¹`), and the conclusion is the point-count
 identity over every finite extension, from the zeta factorization. **Open:** proper ⟹ projective for curves over a field (so
 the consumers' original `IsProper`); the input of the doors, Eichler–Shimura's count of `X₀(q)` mod `ℓ` as a scheme.
+
+## 132. One `β₀` for every `N` on every slice: the string is one quark link, 2026-12-27
+
+Tom: "Go for one β₀ for all N on every thickness; weak coupling stays open". `Vendor/Whole/Dec27/ColourClimb/{Rooted, LinkChain, FaceGas, GasChain, SeamShare, StringAllN}.lean`, `RH.ColourClimb`, 79 theorems with `#print axioms`, standard axioms.
+
+**The statement.** `T` the full step on the slice `a × b × c`, `E = quarkCost N β`. For `0 < β ≤ 1/250`, every `N ≥ 3` and every `a, b, c ≥ 1` the lightest charged state weighs between `(E − log 120) a` and `(E + 10β) a` (**`string_two_sides`**). So for each `ε` there is one `β₀` for all `N` and all slices at once (**`tension_all_N`**).
+
+**What was there.** From above `E + 10β` on every slice (§111). From below, on every thickness, `1152 β` for each unit of length, from the sheets of the full lattice (§116). A face counted in sup norm weighs `β`, a quark on a link weighs `β/N²`, so the two sides met only for `β₀` going down with `N`. Also there: the letter `u` of one link (`one_quark`), the twisted trace as a seam that may stand anywhere (`twZ_eq_seam`), the charged weight as a sum of powers (`pow_le_charged`).
+
+**How it goes.**
+- `gas_expand`: each face is `1 + (w − 1)`. A set of faces splits once into the part `Y` that hangs on the seam and the rest. The rest keeps its full weight, so the volume cancels against the box itself. No logarithm and no cluster of the vacuum.
+- `gasT_free`: central factors move the seam inside its plane, so a `Y` that leaves one place of the plane free does not feel it. A `Y` that does has a time face in every layer at every time.
+- **`gasT_le`**: at fixed time links `Y` is a closed chain of slices. In `L²` each time face is the step of one link without its constant, and pays `u` (`con_turn`, `con_tens`, `cycle_le`). Signs are kept to the end; this is where `1/N²` comes in.
+- `rooted_weight`: the sets on the seam are summed by percolation: the cluster of the seam is some set, with probability one.
+- **`seam_share`**, `charged_all`: the thickness is paid once, `(33 e^(2β)/32)^(bc)`, and the area in every step. Many steps wash the thickness out (`string_every_slice`).
+
+**What it teaches.** The string sees the group only through the weight of one quark on one link. The thickness is a cost of the seam's ends and not of its length, so it cannot lower the tension.
+
+**Triviality.** The charged sector is not empty (the first half of `string_two_sides` gives the state). `u` is a hypothesis in `string_every_slice` and proved for `N ≥ 3`; with the sup norm `1 − e^(−2β)` for it the same theorem holds for every `N ≥ 1`, at most `(240 β)^a` (`string_any_N`), so also for SU(2).
+
+**Not here.** `β` is the coefficient of `1 − Re tr/N`, and 't Hooft's coupling is `2N²/β`: `β ≤ 1/250` for all `N` is deep strong coupling at large `N`, and nothing is said at fixed 't Hooft coupling. `120` counts shapes and is not sharp. SU(2) from above in the same form. Weak coupling.
