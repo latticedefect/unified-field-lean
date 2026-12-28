@@ -112,12 +112,26 @@ td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowra
   border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
 footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
 </style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+@media (max-width:700px){details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
 </head>
 <body>
 <header>
   <h1>The Collatz map</h1>
   <nav class="sec"><a href="#stat-s">The statement</a><a href="#loop-s">Loops</a><a href="#cyc-s">A second loop</a><a href="#fall-s">Falling</a><a href="#lang-s">Other terms</a><a href="#open-s">What is missing</a><a href="#thm-s">The theorems</a></nav>
-  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="dec13.html">New in Lean: 13 December</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
+  <details class="vpages"><summary>Pages ▾</summary><nav><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="notebook.html">Notebook</a><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="strings.html">Strings and M-theory</a><a href="amplituhedron.html">The amplituhedron</a><a href="density.html">Density functionals</a><a href="gallery.html">Gallery: the pictures the proofs make</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="roots.html">Root I and Root II, in 3D</a><a href="index.html#/live">Statement graph</a><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="brandt.html">Brandt joins</a><a href="tower.html">Tower</a><a href="levels.html">Levels</a><a href="step.html">Step</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="frey3d.html">Frey curve over Spec ℤ</a><a href="results.html">New results</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="dec13.html">New in Lean: 13 December</a></nav></details>
 </header>
 <main>
 
@@ -311,6 +325,17 @@ $('add').addEventListener('click', () => { if (WD.length < 16){ WD += '0'; drawW
   $('survf').dataset.ok = ok; $('survf').innerHTML = `<table class="n"><tr><th>k</th><th>remainders modulo 2ᵏ</th><th>share not yet dropped</th></tr>${[4, 8, 16, 32, 64, 128, 256].map(k => `<tr><td>${k}</td><td>${k <= 32 ? num(2 ** k) : '2^' + k}</td><td>${sh[k] > 1e-4 ? (100 * sh[k]).toFixed(sh[k] > .01 ? 2 : 4) + '%' : sh[k].toExponential(1).replace(/e-(\d+)/, (_, e) => ' · 10⁻' + [...e].map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''))}</td></tr>`).join('')}</table><p class="note" style="margin:10px 0 0">Dashed: the bound ((1 + √3)/(2√2))ᵏ = 0.966ᵏ, from the sum over all patterns, which factors (<a class="mono" href="../../Vendor/Whole/Dec27/Collatz/Words.lean">sum_pow_odd</a>). The page has also checked for k up to 12 that the patterns and the remainders match one to one.</p>`; }
 drawPath(); drawWord();
 
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
 </script>
 </body>
 </html>

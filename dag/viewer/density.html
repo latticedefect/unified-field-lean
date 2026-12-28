@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Density functionals</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+@media (max-width:700px){details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Density functionals</h1>
+  <nav class="sec"><a href="#dens-s">The density</a><a href="#hk-s">Hohenberg and Kohn</a><a href="#rank-s">The rank</a><a href="#leg-s">Charge and potential</a><a href="#open-s">What is missing</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="notebook.html">Notebook</a><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="strings.html">Strings and M-theory</a><a href="amplituhedron.html">The amplituhedron</a><a href="collatz.html">The Collatz map</a><a href="gallery.html">Gallery: the pictures the proofs make</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="roots.html">Root I and Root II, in 3D</a><a href="index.html#/live">Statement graph</a><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="brandt.html">Brandt joins</a><a href="tower.html">Tower</a><a href="levels.html">Levels</a><a href="step.html">Step</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="frey3d.html">Frey curve over Spec ℤ</a><a href="results.html">New results</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="dec13.html">New in Lean: 13 December</a></nav></details>
+</header>
+<main>
+
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+
+<style>:root{--s3:#00b894;--s4:#f2a600} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888;--s4:#d28e05}} :root[data-theme="dark"]{--s3:#00a888;--s4:#d28e05}</style>
+<section>
+  <h2>An idea from chemistry</h2>
+  <p class="lede">A molecule with a hundred electrons has a wavefunction in three hundred variables. In 1964 Hohenberg and Kohn showed that one does not need it. The density of the electrons, a function of three variables, already determines the forces acting on them, and with that everything else about the ground state. Most of computational chemistry rests on this.</p>
+  <p class="lede">This page has the same shape of argument with primes in place of points in space. The system is a wave on the modular surface or an elliptic curve. The potential is its list of eigenvalues, one for each prime. The density is a curve on a circle, one for each prime. The tree proves that the densities determine the wave, that a rank can be read off them, and that charge and
+  potential are exchanged by a Legendre transform.</p>
+  <p class="not"><b>These theorems are not about electrons, and the likeness is a likeness.</b> The heart of the method in chemistry, an energy that the true density minimises, has no counterpart here yet.</p>
+</section>
+
+<section id="dens-s">
+  <h2>The density of a prime</h2>
+  <p class="lede">An eigenvalue λ at the prime p, if it satisfies Ramanujan's bound |λ| ≤ 2√p, is an angle: λ = 2√p cos θ<sub>p</sub>. The density is Poisson's kernel on the circle, turned to that angle. At a large σ it is almost flat. As σ goes down to 0 it sharpens to a spike at θ<sub>p</sub>.</p>
+  <div class="two"><div class="card"><pre class="lean">noncomputable def poissonK (r θ : ℝ) : ℝ := (1 - r ^ 2) / (1 - 2 * r * Real.cos θ + r ^ 2)</pre><pre class="lean">def angle (lam : ℕ → ℂ) (p : ℕ) : ℝ := arccos ((lam p).re / √(p : ℝ) / 2)</pre><pre class="lean">def density (lam : ℕ → ℂ) (σ : ℝ) (p : ℕ) (θ : ℝ) : ℝ := poissonK ((p : ℝ) ^ (-σ)) (θ - angle lam p)</pre></div>
+    <div class="card"><dl class="f"><dt>poissonK r θ</dt><dd>positive, with average 1 round the circle</dd><dt>angle</dt><dd>the angle of the eigenvalue at p</dd><dt>density</dt><dd>the kernel of radius p<sup>−σ</sup>, turned by that angle. Its total is 2π, and the average of e<sup>iθ</sup> under it is p<sup>−σ</sup> e<sup>iθₚ</sup> (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean">density_moments</a>)</dd></dl></div></div>
+  <p class="lede">So the eigenvalue is the first moment of its density (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean">eigenvalue_of_density</a>). For an elliptic curve the eigenvalue is p + 1 minus the number of points modulo p, which the page can count:</p>
+  <div class="controls"><label>curve <select id="dc" class="btn"></select></label> <label>prime <select id="dp" class="btn"></select></label> <label for="ds">σ</label> <input id="ds" type="range" min="0.05" max="1.5" step="0.01" value="0.35"> <span id="dsv" class="mono"></span></div>
+  <div class="two"><div class="chart"><div id="den"></div></div><div class="card" id="denf"></div></div>
+</section>
+
+<section id="hk-s">
+  <h2>The densities determine the wave</h2>
+  <p class="lede">Take two waves of the kind studied by Hartnoll and Yang: odd Maass forms on the modular surface that are eigenfunctions of every Hecke operator. Suppose both satisfy Ramanujan's bound at every prime, and that at every prime they have the same density. Then they have the same eigenvalues and the same energy, and one is a multiple of the other
+  (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean">hohenberg_kohn</a>).</p>
+  <div class="card"><pre class="lean">theorem hohenberg_kohn {ψ₁ ψ₂ : ℂ → ℂ} {s₁ s₂ : ℂ} {lam₁ lam₂ : ℕ → ℂ} (h₁ : HeckeWave ψ₁ s₁ lam₁) (h₂ : HeckeWave ψ₂ s₂ lam₂)
+    (c₁ : ∀ p : ℕ, p.Prime → (lam₁ p).re ^ 2 ≤ 4 * p) (c₂ : ∀ p : ℕ, p.Prime → (lam₂ p).re ^ 2 ≤ 4 * p)
+    (hd : ∀ p : ℕ, p.Prime → ∃ σ : ℝ, 0 &lt; σ ∧ density lam₁ σ p = density lam₂ σ p) :
+    (∀ p : ℕ, p.Prime → lam₁ p = lam₂ p) ∧ (s₂ = s₁ ∨ s₂ = 1 - s₁) ∧
+      ∃ c : ℂ, c ≠ 0 ∧ ∀ z : ℂ, 0 &lt; z.im → ψ₂ z = c * ψ₁ z</pre></div>
+  <p class="lede">Ramanujan's bound for these waves is a famous open conjecture. It enters as the two hypotheses c₁ and c₂. If the conjecture is true they can be dropped (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean">hohenberg_kohn_rp</a>).</p>
+  <p class="lede"><b>One functional.</b> In chemistry the second half of the theorem says that there is one functional of the density, the same for every molecule. Here the L-function of a wave is ζ(2σ) times the product over the primes of the densities at θ = 0, for σ &gt; 1 (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean">wave_functional</a>). The product takes a family of densities and nothing else. It is the same for every wave.</p>
+</section>
+
+<section id="rank-s">
+  <h2>The rank is a residue of the densities</h2>
+  <p class="lede">In chemistry the integral of the density is the number of electrons. Here too a whole number comes out. Add up over the primes log p times the density at θ = 0, less its average 1. This sum, the excess, is minus the logarithmic derivative of the product (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Rank.lean">hasDerivAt_logL</a>). It converges only for σ &gt; 1, but it has a continuation, and at the centre the continuation has a
+  pole. Its residue there is minus the order to which the L-function vanishes (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Rank.lean">rank_residue</a>).</p>
+  <p class="lede">For an elliptic curve over ℚ that order is the rank, by OpenAI's theorem on the <a href="bsd.html">BSD page</a>. So the number of independent rational points is minus the residue of the excess of the densities, with no hypothesis (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean">rank_density_curve_unconditional</a>). For a wave the same number is always at least 1 (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/RankJoins.lean">wave_rank_residue</a>, <a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/RankJoins.lean">waveRank_spec</a>).</p>
+  <div class="chart"><h4>(s − 1) times the logarithmic derivative of L(E, s)</h4><div class="cap">At s = 1 each curve arrives at its rank. This is minus (s − 1) times the excess, up to terms that vanish at s = 1</div><div id="res"></div><div class="key" id="resk"></div></div>
+  <p class="lede" style="margin-top:14px">To the right of s = 3/2 the sum over the primes converges, and the two sides can be compared. At s = 5/2, with the primes up to 5,000:</p>
+  <div class="card" style="overflow-x:auto"><table class="n" id="cmp"></table></div>
+</section>
+
+<section id="leg-s">
+  <h2>Charge and potential</h2>
+  <p class="lede">Elliott Lieb put the theory in its cleanest form: energy as a function of the potential, and energy as a function of the density, are Legendre transforms of each other. The tree has this for one prime. Its gas has two kinds of quanta, with charges +1 and −1 and the same energy ε. The more the potential μ favours one kind, the larger the mean charge q.</p>
+  <p class="lede">Every charge belongs to exactly one potential below ε (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">exists_potential</a>, <a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">meanCharge_strictMonoOn</a>). The free energy F(q) is the greatest value of μq − Ω(μ), where Ω is the logarithm of the partition function (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">free_isGreatest</a>), and the other way round (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">grand_isGreatest</a>). The slope of F at q is the potential (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">hasDerivAt_free</a>). F is convex and lowest at zero charge
+  (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">free_strictConvexOn</a>, <a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">free_min</a>).</p>
+  <div class="controls"><label for="lq">charge q</label> <input id="lq" type="range" min="-4" max="4" step="0.05" value="1.5"> <span id="lqv" class="mono"></span> <label for="le">energy ε</label> <input id="le" type="range" min="0.2" max="2" step="0.05" value="0.8"> <span id="lev" class="mono"></span></div>
+  <div class="two"><div class="chart"><h4>Free energy F against charge</h4><div class="cap">The slope of the tangent is μ</div><div id="ff"></div></div><div class="chart"><h4>Ω against potential</h4><div class="cap">The slope of the tangent is q</div><div id="gg"></div></div></div>
+  <div class="card" id="legf"></div>
+  <p class="lede">At a prime this is a statement about a factor of an L-function: when the eigenvalue is beyond Ramanujan's bound, the logarithm of the factor is such a greatest value (<a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">hyFactor_legendre</a>). Within the bound the potential is imaginary, and there is no transform.</p>
+</section>
+
+<section id="open-s">
+  <h2>What is missing</h2>
+  <ul class="open">
+    <li><b>A minimum principle.</b> In chemistry the true density makes the energy least, and that is how it is found. Nothing here says that the densities of a real wave minimise anything. The project conjectures it, with a ground state on the critical line. That is number 12 in the <a href="notebook.html#claims">list of claims</a>.</li>
+    <li><b>Equations to solve.</b> Without a minimum there is no counterpart to the equations of Kohn and Sham, which are what one computes with.</li>
+    <li><b>Which densities occur.</b> The theorem says that at most one wave has given densities. It does not say which families of densities come from a wave.</li>
+    <li><b>Ramanujan's bound.</b> For the waves it is assumed. For elliptic curves it is Hasse's theorem.</li>
+    <li><b>All primes together.</b> The Legendre transform is for one prime at a time.</li>
+  </ul>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files; the <i>light cone</i> there is Ramanujan's bound, and the <i>photon's angle</i> is θ = 0.</p>
+  <div class="card"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean">density_moments</a></td><td>The moments of the density: its mass is 2π, and its order parameter, the mean of e^{iθ}, is p^{−σ} e^{iθ_p}.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean">eigenvalue_of_density</a></td><td>The eigenvalue is read off the density. Inside the light cone at p, λ_p = √p p^σ/π · ∫₀^{2π} cos θ ρ_p(θ) dθ: the potential is the first moment of the density.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean">hohenberg_kohn</a></td><td>Hohenberg–Kohn for the Big Bang waves. Two odd Hecke waves inside the light cone at every prime, with the same density at every prime (each prime at one time σ_p &gt; 0), have the same eigenvalue at every prime, spectral parameters equal up to s ↦ 1 − s, and are proportional on the upper half plane: the densities of the primes fix the wave.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean">hohenberg_kohn_rp</a></td><td>Hohenberg–Kohn under Ramanujan–Petersson: with RH.GravityLaw.WaveRamanujan.RamanujanPetersson the densities of the primes fix every odd Hecke wave, with no hypothesis on the two waves.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean">wave_functional</a></td><td>The wave&#x27;s L-function is ζ(2σ) times the functional of its densities, for σ &gt; 1, inside the light cone at every prime.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Rank.lean">hasDerivAt_logL</a></td><td>The sum of the lags falls at the rate of the excess: for σ &gt; 1, d/dσ logL c = −excess c σ, term by term.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Rank.lean">rank_residue</a></td><td>The order at the centre is minus the residue of the excess of the densities. Let Λ and G be meromorphic on the plane with Λ = G · ∏_p (1 − c_p p^{−σ} + p^{−2σ})⁻¹ at the real points σ + δ, σ &gt; a ≥ 1, |c_p| ≤ 2, both differentiable there and G nonzero. If G is analytic and nonzero at u₀ and Λ has order n at u₀, then logDeriv G − logDeriv Λ continues the excess, and every continuation E of the excess has (u − u₀) E(u) → −n at u₀.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/RankJoins.lean">wave_rank_residue</a></td><td>The rank of a wave is minus the residue of the excess of its densities. For an odd Hecke wave inside the light cone at every prime, the excess ∑_p log p · (ρ_p(0) − 1) has a continuation to the plane, and every continuation E has (w − 1) E(w) → −waveRank ψ at the centre.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/RankJoins.lean">waveRank_spec</a></td><td>The rank of a wave is at least one, and it is the meromorphic order of Λ at 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean">rank_density_curve_unconditional</a></td><td>The rank of an elliptic curve over ℚ is minus the residue of the excess of its densities, with no hypothesis: there are tempered coefficients c whose excess has a continuation, and every continuation E&#x27; has (s − 1) E&#x27;(s) → −rank E(ℚ).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">exists_potential</a></td><td>Every charge is the mean charge at some potential below the energy.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">meanCharge_strictMonoOn</a></td><td>The mean charge increases strictly with the potential.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">free_isGreatest</a></td><td>The free energy is the Legendre transform of grand: the greatest of μ q − grand t ε μ over the potentials below the energy.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">grand_isGreatest</a></td><td>grand is the Legendre transform of the free energy: the greatest of μ q − free t ε q over the charges, attained at the mean charge.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">hasDerivAt_free</a></td><td>The derivative of the free energy in the charge is the potential.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">free_strictConvexOn</a></td><td>The free energy is strictly convex in the charge.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">free_min</a></td><td>The free energy is least at the neutral gas.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/DensityFunctional/Legendre.lean">hyFactor_legendre</a></td><td>The local factor of a prime is a Legendre transform. For Hartnoll and Yang&#x27;s factor at the eigenvalue λ = 2√q cosh m, the logarithm of the factor is the greatest of m Q − free 1 ((s − ½) log q) Q over the charges Q.</td></tr></table></div>
+</section>
+
+<footer>Generated by <span class="mono">scripts/densityview.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/density.axioms.out</span>. The counts and the pictures are made in this page.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+// the density functional page (scripts/densityview.py)
+const num = x => x.toLocaleString('en-US'), md = (a, p) => ((a % p) + p) % p, LIM = 5000, PR = (() => { const s = new Uint8Array(LIM + 1), r = []; for (let i = 2; i <= LIM; i++){ if (s[i]) continue; r.push(i); for (let j = i * i; j <= LIM; j += i) s[j] = 1; } return r; })();
+const CV = [{n: 'y² + y = x³ − x²', c: [-1, 1, 0, 0], N: 11, w: 1, r: 0, k: 's1'}, {n: 'y² + y = x³ − x', c: [0, 1, -1, 0], N: 37, w: -1, r: 1, k: 's2'}, {n: 'y² + y = x³ + x² − 2x', c: [1, 1, -2, 0], N: 389, w: 1, r: 2, k: 's3'}, {n: 'y² + y = x³ − 7x + 6', c: [0, 1, -7, 6], N: 5077, w: -1, r: 3, k: 's4'}];
+function trace([a2, a3, a4, a6], p){ if (p === 2){ let c = 1; for (let x = 0; x < 2; x++) for (let y = 0; y < 2; y++) if (md(y * y + a3 * y - (x ** 3 + a2 * x * x + a4 * x + a6), 2) === 0) c++; return 3 - c; } const q = new Uint8Array(p); for (let x = 1; x <= p >> 1; x++) q[x * x % p] = 2; q[0] = 1; let s = 0; for (let x = 0; x < p; x++) s += q[md(((4 * x + 4 * a2) * x + 4 * a4) % p * x + 4 * a6 + a3 * a3, p)]; return p - s; }
+CV.forEach(e => { e.a = {}; PR.forEach(p => { e.a[p] = trace(e.c, p); }); });
+const pois = (r, t) => (1 - r * r) / (1 - 2 * r * Math.cos(t) + r * r);
+
+CV.forEach((e, i) => $('dc').add(new Option(`rank ${e.r}: ${e.n}`, i))); PR.filter(p => p > 2 && p < 100).forEach(p => $('dp').add(new Option(p, p))); $('dp').value = 13; $('dc').value = 1;
+function drawDen(){ const e = CV[+$('dc').value], p = +$('dp').value, s = +$('ds').value, a = e.a[p], r = p ** -s, t0 = Math.acos(a / Math.sqrt(p) / 2), pts = []; $('dsv').textContent = s.toFixed(2); for (let i = 0; i <= 240; i++){ const t = 2 * Math.PI * i / 240; pts.push([t, pois(r, t - t0)]); } const top = Math.max(2, Math.ceil((1 + r) / (1 - r) * 1.1));
+  plot($('den'), {aria: 'the density of a prime', x: {min: 0, max: 2 * Math.PI, label: 'θ', ticks: [0, 1, 2, 3, 4].map(k => k * Math.PI / 2), fmt: v => ['0', 'π/2', 'π', '3π/2', '2π'][Math.round(v / Math.PI * 2)]}, y: {min: 0, max: top, label: 'density'}, hlines: [{y: 1, label: 'average 1', color: 'var(--muted)'}], series: [{pts, line: true, r: 0, color: 'var(--s1)'}, {pts: [[0, pois(r, t0), `at θ = 0: ${pois(r, t0).toFixed(3)}`]], r: 5, color: 'var(--s2)'}]});
+  const M = 4096; let m = 0; for (let i = 0; i < M; i++){ const t = 2 * Math.PI * i / M; m += Math.cos(t) * pois(r, t - t0); } m *= 2 * Math.PI / M; const back = Math.sqrt(p) * p ** s / Math.PI * m; $('denf').dataset.err = Math.abs(back - a);
+  $('denf').innerHTML = `<div class="kv"><span>points modulo ${p}</span><b>${p + 1 - a}</b><span>eigenvalue</span><b>${p} + 1 − ${p + 1 - a} = ${a}</b><span>its angle</span><b>θ = ${t0.toFixed(4)}</b><span>∫ cos θ · density</span><b>${m.toFixed(5)}</b><span>times √p · p^σ/π</span><b>${back.toFixed(6)}, the eigenvalue again</b><span>density at θ = 0</span><b>${pois(r, t0).toFixed(4)}</b></div>`; }
+['dc', 'dp', 'ds'].forEach(i => $(i).addEventListener('input', drawDen));
+
+// Λ(s) = ∫₁^∞ F(y)(y^{s−1} + w y^{1−s}) dy with F(y) = Σ aₙ e^{−2πny/√N}; L(s) = Λ(s)(2π)^s N^{−s/2}/Γ(s)
+function coeffs(e, M){ const A = new Float64Array(M + 1); A[1] = 1; const spf = new Int32Array(M + 1); for (const p of PR){ if (p > M) break; for (let j = p; j <= M; j += p) if (!spf[j]) spf[j] = p; } for (let n = 2; n <= M; n++){ const p = spf[n]; let m = n / p, q = p; while (m % p === 0){ m /= p; q *= p; } A[n] = m > 1 ? A[m] * A[q] : q === p ? e.a[p] : e.a[p] * A[q / p] - (e.N % p === 0 ? 0 : p) * A[q / p / p]; } return A; }
+const digam = x => { let r = 0; while (x < 8){ r -= 1 / x; x++; } const f = 1 / (x * x); return r + Math.log(x) - .5 / x - f * (1 / 12 - f * (1 / 120 - f * (1 / 252 - f / 240))); };
+CV.forEach(e => { const M = Math.ceil(40 * Math.sqrt(e.N) / (2 * Math.PI)) + 5, A = coeffs(e, M), U = Math.log(40 * Math.sqrt(e.N) / (2 * Math.PI)), n = 600, h = U / n; e.g = []; for (let i = 0; i <= n; i++){ const u = i * h, y = Math.exp(u); let F = 0; for (let k = 1; k <= M; k++){ const x = 2 * Math.PI * k * y / Math.sqrt(e.N); if (x > 45) break; F += A[k] * Math.exp(-x); } e.g.push([u, F * (i === 0 || i === n ? 1 : i & 1 ? 4 : 2) * h / 3]); }
+  // the logarithmic derivative of L at s; near s = 1 both integrals vanish to high order, so s stays off 1
+  e.ld = s => { let a = 0, b = 0; e.g.forEach(([u, f]) => { const p = Math.exp(u * s), q = e.w * Math.exp(u * (2 - s)); a += f * (p + q); b += f * u * (p - q); }); return b / a + Math.log(2 * Math.PI) - .5 * Math.log(e.N) - digam(s); }; });
+{ plot($('res'), {w: 760, h: 320, aria: 'the residue at the centre', x: {min: 1, max: 3, label: 's'}, y: {min: -.5, max: 3.5, label: '(s − 1) L′/L', ticks: [0, 1, 2, 3]}, series: CV.flatMap(e => { const pts = []; for (let i = 0; i <= 120; i++){ const s = 1.02 + 1.98 * i / 120; pts.push([s, (s - 1) * e.ld(s)]); } e.at = .02 * e.ld(1.02); return [{pts: [[1, e.r], ...pts], line: true, r: 0, color: `var(--${e.k})`}, {pts: [[1, e.r, `rank ${e.r}`]], r: 5, color: `var(--${e.k})`}]; })}); $('resk').innerHTML = CV.map(e => `<span><svg viewBox="0 0 12 12"><rect y="4" width="12" height="4" rx="2" fill="var(--${e.k})"/></svg>rank ${e.r}: ${e.n}</span>`).join(''); $('res').dataset.at = CV.map(e => e.at.toFixed(4)).join();
+  let bad = 0; $('cmp').innerHTML = '<tr><th>curve</th><th>the excess, summed over primes</th><th>from L(E, s)</th></tr>' + CV.map(e => { let x = 0; PR.forEach(p => { const c = p === e.N ? 0 : e.a[p] / Math.sqrt(p), r = p ** -2; x += Math.log(p) * (pois(r, Math.acos(c / 2)) - 1); }); const s = 2.5, l = Math.log(e.N), aN = e.N <= LIM ? e.a[e.N] : trace(e.c, e.N), v = aN * e.N ** -s, u = e.N ** (1 - 2 * s), G = -v * l / (1 - v) - 2 * l * u / (1 + u), y = G - e.ld(s); if (Math.abs(x - y) > 2e-4) bad++; return `<tr><td>${e.n}</td><td>${x.toFixed(5)}</td><td>${y.toFixed(5)}</td></tr>`; }).join(''); $('cmp').dataset.bad = bad; }
+
+// the gas of one prime at temperature 1: Ω = −log(1 − 2r cosh μ + r²), r = e^{−ε} (exp_grand); q = Ω′; F(q) = μq − Ω
+const Om = (e, m) => -Math.log((1 - Math.exp(m - e)) * (1 - Math.exp(-m - e))), Qm = (e, m) => 1 / (Math.exp(e - m) - 1) - 1 / (Math.exp(e + m) - 1), potOf = (e, q) => { let a = -e, b = e; for (let i = 0; i < 80; i++){ const m = (a + b) / 2; if (Qm(e, m) < q) a = m; else b = m; } return (a + b) / 2; }, Fr = (e, q) => { const m = potOf(e, q); return m * q - Om(e, m); };
+function drawLeg(){ const e = +$('le').value, q = +$('lq').value, m = potOf(e, q), F = Fr(e, q), O = Om(e, m); $('lqv').textContent = q.toFixed(2); $('lev').textContent = e.toFixed(2); const A = [], T = []; for (let i = 0; i <= 160; i++){ const x = -4 + i / 20; A.push([x, Fr(e, x)]); } const f0 = Fr(e, 0), ymin = Math.floor(f0) - .5, ymax = Math.max(1, Math.ceil(Fr(e, 4))) + .5; [-4, 4].forEach(x => T.push([x, F + m * (x - q)])); const clip = (P, lo, hi) => { const [a, b] = P, sl = (b[1] - a[1]) / (b[0] - a[0]), at = y => (y - a[1]) / sl + a[0], f = p => p[1] < lo ? [at(lo), lo] : p[1] > hi ? [at(hi), hi] : p; return sl === 0 ? P : [f(a), f(b)]; };
+  plot($('ff'), {aria: 'free energy', x: {min: -4, max: 4, label: 'charge q'}, y: {min: ymin, max: ymax, label: 'F'}, series: [{pts: clip(T, ymin, ymax), line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: A, line: true, r: 0, color: 'var(--s1)'}, {pts: [[q, F, `F = ${F.toFixed(4)}`]], r: 5, color: 'var(--s2)'}]});
+  const B = [], gm = Math.max(1, Om(e, potOf(e, 4.5))); for (let i = 1; i < 200; i++){ const x = -e + 2 * e * i / 200, y = Om(e, x); if (y <= gm) B.push([x, y]); } const gmin = Math.min(0, Om(e, 0)) - .5; plot($('gg'), {aria: 'grand potential', x: {min: -e, max: e, label: 'potential μ'}, y: {min: gmin, max: gm, label: 'Ω'}, series: [{pts: clip([[-e, O + q * (-e - m)], [e, O + q * (e - m)]], gmin, gm), line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: B, line: true, r: 0, color: 'var(--s1)'}, {pts: [[m, O, `Ω = ${O.toFixed(4)}`]], r: 5, color: 'var(--s2)'}]});
+  const slope = (Fr(e, q + 1e-4) - Fr(e, q - 1e-4)) / 2e-4; $('legf').dataset.err = Math.max(Math.abs(slope - m), Math.abs(m * q - O - F)); $('legf').innerHTML = `<div class="kv"><span>potential of this charge</span><b>μ = ${m.toFixed(5)}</b><span>slope of F at q</span><b>${slope.toFixed(5)}</b><span>F(q)</span><b>${F.toFixed(5)}</b><span>μq − Ω(μ)</span><b>${(m * q - O).toFixed(5)}</b></div>`; }
+['lq', 'le'].forEach(i => $(i).addEventListener('input', drawLeg));
+drawDen(); drawLeg();
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>
