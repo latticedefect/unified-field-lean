@@ -4237,7 +4237,7 @@ Tom: "it climbs it twists and grows and make the SU3 know and keep going". `Vend
 
 **Triviality.** The climb is that a sum of powers is at most squared when the period doubles. The rate comes from the first box, where the vacuum's share is paid once (§99). New are the exchange of sides for a twist of any order, that the charged sector is a sum of powers, and the rate of one quark link; the tree's rate for SU(2) on a slab was `log(15/8)/(2L₀²)`.
 
-**Not here.** A slice whose thickness grows with the rest: `L₀` is fixed with `ε`, and on thicker slices the tree has only the area law with the constant that is not sharp. A bound of the tension from above. Weak coupling.
+**Not here.** A slice whose thickness grows with the rest: `L₀` is fixed with `ε`, and on thicker slices the tree has only the area law with the constant that is not sharp. The bound of the tension from above is §111. Weak coupling.
 
 ## 108. The grh-compact route: the Hecke polynomial kills Frobenius, hence OpenAI's purity, with no local Langlands correspondence, 2026-12-27
 
@@ -4309,3 +4309,25 @@ Tom: "Build r runs", "Run decomposition for any cycle and a bound on K for each 
 **What it teaches.** The product of the run factors makes the heat at most the number of runs over the least element, and the residues make each start at most a power of the one before. Both are the run identity. With the clock determinants they bound a cycle by its number of runs. The bound grows like `9^r` because a run can lift the next start to a power of its own, and that growth is the whole remaining question: a bound on `K` that does not grow with `r` would leave finitely many cycles in all.
 
 **Triviality.** The list lemmas are products of `run_step`; `runs_exist` is bookkeeping. The content is `cycle_runs`. **Not here:** a bound independent of `r`; that `1 → 2 → 1` is the only cycle with `r` runs for any `r`.
+
+## 111. The string's tension is one quark link, from both sides, 2026-12-27
+
+Tom: "Bound it from above. Prove the string's tension is at most one quark link; thickness stays fixed". `Vendor/Whole/Dec27/ColourClimb/{WordCut, OrbitAbove, StringAbove}.lean`, `RH.ColourClimb`, 50 new theorems (120 in the folder with `#print axioms`), standard axioms.
+
+**What was there.** From below, §107's `twist_grows`: on the slice `A × 2L₀ × 2L₀` a state that the centre turns weighs at least `(1 − ε) E A`, less `log(16/15)`. From above, the trial state on one plaquette (`RH.FixedBox.act_trial`, Dec25, SU(2); `RH.ColourOrbits.Cut`, §102, every SU(N)), which gave the glueball its four links. For another weight, `k` Hurwitz class steps on every face, the tree has the tension of loops of width one as `k → ∞` (`RH.HurwitzGauge.step_tension`). For the Wilson weight there was no bound of a string from above.
+
+**The cut.** Take away the weight of every plaquette that touches the line (`cutL`). The vacuum `χ` of the lattice cut this way does not depend on the links of the line (`cutL_free`), and the centre leaves it alone. Put a quark round the line and divide by the weights left out: `ψ = ℓ χ / σ`.
+- **`glue_word`**: along any closed word that uses no link twice, the weights put the targets in their places, one factor `k` a link. By induction on the word.
+- **`act_word`**: the full step takes `ψ` to `k^n λ_c σ ℓ χ`, an equality at every coupling. `χ` and `λ_c` are used and never computed, so the volume does not enter.
+- **`orbit_above`**: if the turns of the word by the centre add to zero, there is a charged eigenvector at `k^n e^(−βD)` times the norm of the step or more, `D` a bound of the action that was cut.
+
+**The line.** A straight line of length `a` touches plaquettes of action at most `8a` in its slice (`line_cost`).
+- **`string_above`**: `N ≥ 3`, `0 < β ≤ 1/2`, **every** slice `a × b × c`: there is a charged state that weighs at most `(E + 10β) a`, `E = quarkCost N β` the cost of a quark on one link.
+- **`string_tension`**, `string_su3`: with `twist_grows`, for every `ε` there are one `β₀` and one `L₀` for all `N ≥ 3` such that on `A × 2L₀ × 2L₀` the lightest charged state weighs between `(1 − ε) E A − log(16/15)` and `(1 + ε) E A`, for every doubling of `A`.
+- **`twist_pinned`**: the angle of the twist as a hole lies between `½((1 − ε) E T A − log 2)` and `½((1 + ε) E T A + log(16/15))`.
+
+**What it teaches.** The string is a line of quark links and nothing more: at strong coupling the lattice around it raises its weight by at most `10β` a link. The two halves do not have the same reach. The bound from above holds for every thickness with one constant, because the vacuum around the line drops out exactly. The bound from below reads its rate off one box, so it holds at that box's thickness only.
+
+**Triviality.** `string_above` is a variational bound with one trial state. The content is that the trial state is moved exactly, in every volume, with a vacuum that nobody knows. `string_tension` is `string_above` beside `twist_grows`, once `10β ≤ ε E`.
+
+**Not here.** The bound from below on slices whose thickness grows. Weak coupling: the bound from above is proved up to `β = 1/2`, the one from below up to the `β₀` of `ε`.

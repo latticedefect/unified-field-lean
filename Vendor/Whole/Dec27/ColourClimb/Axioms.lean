@@ -2,6 +2,9 @@ import Vendor.Whole.Dec27.ColourClimb.TurnSwap
 import Vendor.Whole.Dec27.ColourClimb.ChargedSector
 import Vendor.Whole.Dec27.ColourClimb.ColourClimb
 import Vendor.Whole.Dec27.ColourClimb.TwistGrows
+import Vendor.Whole.Dec27.ColourClimb.WordCut
+import Vendor.Whole.Dec27.ColourClimb.OrbitAbove
+import Vendor.Whole.Dec27.ColourClimb.StringAbove
 
 /-! Axioms of every theorem of `ColourClimb`. -/
 
@@ -75,3 +78,53 @@ import Vendor.Whole.Dec27.ColourClimb.TwistGrows
 #print axioms RH.ColourClimb.charged_pos
 #print axioms RH.ColourClimb.charged_pos_box
 #print axioms RH.ColourClimb.twist_angle
+#print axioms RH.ColourClimb.mode_comm
+#print axioms RH.ColourClimb.glue_link
+#print axioms RH.ColourClimb.continuous_wp
+#print axioms RH.ColourClimb.glue_word
+#print axioms RH.ColourClimb.continuous_sCut
+#print axioms RH.ColourClimb.continuous_tCut
+#print axioms RH.ColourClimb.sCut_le
+#print axioms RH.ColourClimb.tCut_le
+#print axioms RH.ColourClimb.sCut_free
+#print axioms RH.ColourClimb.tCut_free
+#print axioms RH.ColourClimb.sCut_twist
+#print axioms RH.ColourClimb.tCut_twist
+#print axioms RH.ColourClimb.tCut_symm
+#print axioms RH.ColourClimb.continuous_eCut
+#print axioms RH.ColourClimb.continuous_stepCut
+#print axioms RH.ColourClimb.cutL_apply
+#print axioms RH.ColourClimb.icW
+#print axioms RH.ColourClimb.eCut_W
+#print axioms RH.ColourClimb.cutL_symm
+#print axioms RH.ColourClimb.cutL_pos
+#print axioms RH.ColourClimb.cutL_free
+#print axioms RH.ColourClimb.cutL_twist
+#print axioms RH.ColourClimb.kernel_le_cutL
+#print axioms RH.ColourClimb.continuous_cur
+#print axioms RH.ColourClimb.integral_cur
+#print axioms RH.ColourClimb.continuous_sig
+#print axioms RH.ColourClimb.sig_pos
+#print axioms RH.ColourClimb.time_split
+#print axioms RH.ColourClimb.act_word
+#print axioms RH.ColourClimb.proj_of_turns
+#print axioms RH.ColourClimb.charged_eigen_of_trial
+#print axioms RH.ColourClimb.orbit_above
+#print axioms RH.ColourClimb.atB_shift
+#print axioms RH.ColourClimb.atB_close
+#print axioms RH.ColourClimb.lineB_length
+#print axioms RH.ColourClimb.mem_lineB
+#print axioms RH.ColourClimb.atB_ne
+#print axioms RH.ColourClimb.lineB_nodup
+#print axioms RH.ColourClimb.hol_turnB
+#print axioms RH.ColourClimb.ell_turn
+#print axioms RH.ColourClimb.hol_flipB
+#print axioms RH.ColourClimb.box_iterate
+#print axioms RH.ColourClimb.ell_turns
+#print axioms RH.ColourClimb.line_cost
+#print axioms RH.ColourClimb.string_above
+#print axioms RH.ColourClimb.share_below
+#print axioms RH.ColourClimb.one_le_cost
+#print axioms RH.ColourClimb.string_tension
+#print axioms RH.ColourClimb.string_su3
+#print axioms RH.ColourClimb.twist_pinned

@@ -4926,3 +4926,17 @@ Tom: "Build r runs", "Run decomposition for any cycle and a bound on K for each 
 **What is proved.** Start any Collatz loop at its smallest number. That number is odd, and the step before it is a halving, so from there the loop reads as runs: some odd steps in a row, then some halvings, again and again (`cycle_decompose`). Each run obeys the same identity as before: a run of `k` odd steps multiplies its start, plus one, by `(3/2)^k` (`run_step`). Multiplied around the loop, the runs keep the loop's heat `K log 2 − m log 3` below the number of runs over the smallest number (`runs_cycle_heat`). Each run's start sits one below a multiple of `2^k`, so the runs can only grow each start to a power of the one before (`runs_chain`). The two-log floor bounds the smallest number, and then the whole loop: with `r` runs it has fewer than `(8·10¹³ · 3^r (r + 1))²` steps (`cycle_runs`). For each number of runs there are only finitely many loops. No computer check is used.
 
 **What is not proved.** A bound that does not grow with the number of runs, which would leave only finitely many loops in all.
+
+### 10.140 The 27th, LXV: the string weighs one quark link for each unit of length, from both sides
+
+Tom: "Bound it from above. Prove the string's tension is at most one quark link; thickness stays fixed". `ColourClimb/{WordCut, OrbitAbove, StringAbove}` (50 new theorems, 120 in the folder, standard axioms, built under memguard).
+
+**What was missing.** 10.136 has the twist of SU(3) growing by at least a quark link for each unit of the side. Nothing kept it from growing faster.
+
+**The idea.** Cut the lattice along the line of the string. The vacuum of the cut lattice does not see the line, so a quark carried round it moves by itself, and each step costs exactly one factor for each link (`act_word`). Putting back what was cut costs at most `10β` a link.
+
+**The result.** On every slice, for every `N ≥ 3` and `β ≤ 1/2`, there is a string that weighs at most `E + 10β` for each unit of its length (`string_above`). With the bound from below, at strong coupling and fixed thickness, the tension is one quark link `E` up to `ε` (`string_tension`, `string_su3`), and the angle of the twist as a hole is half a quark link for each plaquette of its area (`twist_pinned`).
+
+**What it says.** The glueball weighs four links from both sides, and now the string weighs one link for each unit of length from both sides. Both masses of the strongly coupled lattice are counted in the same quark link.
+
+**Where it stops.** The bound from above holds for every thickness, the one from below for a fixed one. The coupling is strong.
