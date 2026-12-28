@@ -5885,3 +5885,22 @@ linear in each prime power, so `Σ n‖e(n)‖` suffices.
 (`compactLowerHorizonPackingEnergy_tendsto_of_natCofinal`, `compactHorizonPairCovariance_tendsto_of_natCofinal`) that complete the
 thesis's `finiteResidual → cutoffResidual → Weil form`; the positivity of the residual, which its weld note says RH needs, is not
 addressed (RH is proved in the tree by the other roots).
+
+## 169. The `ℓ`-adic characteristic polynomial of Frobenius is `X² − a_p X + p`, 2026-12-28
+
+Tom: "okay awsome how do ti expand, unlock or wire in to open parts". `Vendor/Whole/Dec28/FrobeniusCount/TateTrace.lean`, `RH.FrobeniusCount`, 2 theorems with `#print axioms`, standard axioms, built under `scripts/memguard.sh`. Note 7 §9; `docs/notes/check/EveryStateACurve.lean` prints 85 headline theorems.
+
+**Found and used.** FLT's Tate module (`Def_EllipticCurve_TateModule`: `TateModule ℓ M`, a `ℤ_ℓ`-module; `TateModule.rep`; `basisOfCard`, a basis of rank two from `#E[ℓⁿ] = ℓ²ⁿ`), P2M's `det_frobenius_tateModule_eq_card` (`det(σ | T_ℓ) = q`, through the Weil pairing), `card_torsion_of_isAlgClosed`; `RH.FreyStitch.sq_sub_trace_add_det` (Cayley–Hamilton in rank two), `frobenius_smul_eq`; `frobenius_charPoly_ap` (§152).
+
+**The theorems.**
+- `tate_frobenius_quadratic`: `σ² − a_p σ + p = 0` on `T_ℓ`. The relation holds on every point, hence on every compatible sequence.
+- **`trace_frobenius_tateModule`**: `tr(σ | T_ℓ) = a_p` and `det = p` for every prime `ℓ ≠ p`. Cayley–Hamilton and the relation give `(tr − a_p) σ = 0`. Taking determinants gives `(tr − a_p)² p = 0` in `ℤ_ℓ`, so `tr = a_p`, with no cyclic vector needed.
+
+**What it teaches.** The `ℓ`-adic cohomology of an elliptic curve over `𝔽_p` has Frobenius with characteristic polynomial `X² − a_p X + p` for every `ℓ ≠ p`: integral and independent of `ℓ`. This is the polynomial of the model's `frob`, of the Galois Frobenius on each `E[n]`, and of `ℤ[ω]`. The model's `H¹` and `T_ℓ ⊗ ℚ̄_ℓ` are the same Frobenius module up to isomorphism, since the roots are distinct, though the isomorphism is not written.
+
+**Where it wires into the open parts.**
+- `FreyHasGaloisRep` (`FreyModularity`), one of the three stated inputs of `no_freyPackage`. This file is its local half: the trace at Frobenius on the Tate module over `𝔽̄_p` is `a_p`. Its global half needs three things: the representation of `Gal(ℚ̄/ℚ)` on `T_ℓ(E_{ℚ̄})` (FLT's `TateModule.rep` and `basisOfCard` apply, as `ℚ̄` is algebraically closed of characteristic `0`), its continuity, and Frobenius-equivariance of FLT's reduction map. That map is injective on prime-to-`p` torsion and inertia-equivariant (`exists_inertia_equivariant_reduceHom_of_variableChange_eq_map`); it is not stated for Frobenius.
+- The `WireWeil` doors ask for the Weil property of a realization of `End(Pic⁰(X₀(N)))`. At the genus-one levels `Pic⁰` is an elliptic curve, where the property follows from this file and Hasse. The identification of `Pic⁰` of the modular function field with a Weierstrass curve is not in the tree.
+- Root I's `RamanujanPetersson` is for Maass waves, which curves do not reach. The Yang–Mills gap has no arithmetic `q`.
+
+**Triviality.** The trace equality is not by construction: the trace is of FLT's `ℤ_ℓ`-linear map on inverse limits, `a_p` is a point count, and they meet through the Weil pairing (`det`) and the kernel bound (`t = a_p`).

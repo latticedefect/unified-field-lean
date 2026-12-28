@@ -5662,3 +5662,11 @@ squared edge lengths over the prime powers (`twistedTraceGram_tendsto`).
 
 **What it says.** With the thesis's Pólya edges that sum is the prime side of Weil's explicit formula. The cross terms between
 different prime powers all die on the networks; what is left is the diagonal, one term per prime power.
+
+### 10.198 The 28th: the `ℓ`-adic characteristic polynomial of Frobenius is `X² − a_p X + p`
+
+Tom: "okay awsome how do ti expand, unlock or wire in to open parts". `FrobeniusCount/TateTrace` (2 theorems with `#print axioms`, standard axioms, built under memguard); note 7 §9.
+
+**The `ℓ`-adic Frobenius.** On the FLT tree's Tate module, free of rank two over `ℤ_ℓ`, the Galois Frobenius satisfies `σ² − a_p σ + p = 0` (`tate_frobenius_quadratic`). With FLT's `det = p` and Cayley–Hamilton its trace is `a_p` for every prime `ℓ ≠ p` (`trace_frobenius_tateModule`). The characteristic polynomial is the same for every `ℓ`, and it is the model's.
+
+**What it opens.** It is the local half of the Frey curve's Galois representation (`FreyHasGaloisRep`, a stated input of `no_freyPackage`). The global half needs continuity on `Gal(ℚ̄/ℚ)` and Frobenius-equivariance of FLT's reduction map.

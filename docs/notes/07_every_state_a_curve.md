@@ -267,6 +267,11 @@ tree.
   - On `H^{s,t}` Frobenius acts by the image of `ω^s ω̄^t`, whose slope-1 image has norm `p^{−s}`
     (`frobenius_Hpq_slope`). So on `F^i` it is divisible by `p^i`: Mazur's theorem in the model, with the Newton and
     Hodge polygons equal.
+- **The `ℓ`-adic Frobenius** (`Dec28/FrobeniusCount/TateTrace.lean`). On the FLT tree's Tate module `T_ℓ`, free of
+  rank two over `ℤ_ℓ`, the Galois Frobenius satisfies `σ² − a_p σ + p = 0` (`tate_frobenius_quadratic`). With FLT's
+  `det = p` and Cayley–Hamilton, `tr(σ | T_ℓ) = a_p` for every prime `ℓ ≠ p` (`trace_frobenius_tateModule`). So the
+  characteristic polynomial of Frobenius on `T_ℓ` is `X² − a_p X + p`: integral, independent of `ℓ`, and that of the
+  model's `frob`.
 - **The Satake angle.** No power of `π/π̄` is one exactly when no Lucas number `U_d(a, q)` vanishes
   (`hgen_iff_lucasU`). At `a = 2√q cos θ` this says no `sin dθ` vanishes, i.e. `θ/π` is irrational (`hgen_iff_angle`,
   through `RH.LucasDiophantine.lucasU_rotation`). So the Frobenius angle of every ordinary elliptic curve over a finite
@@ -361,6 +366,7 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
 | Frobenius with `a_p` on `W(k)`, `T_ℓ`, `E[ℓ]` | `frobenius_charPoly_ap`, `frobenius_quadratic_tate_ap`, `galois_companion_ap` | `Dec28/FrobeniusCount/Joins.lean` |
 | unit root by Banach; Newton slopes = Hodge numbers iff ordinary; Frey Tate parameter | `unit_root`, `ordinary_iff_unit_root`, `frey_tateParameter` | `Dec28/FrobeniusCount/UnitRoot.lean` |
 | Frobenius is `p`·unit on `F¹`, a unit on `F⁰/F¹`, `p^s`·unit on `H^{s,t}` | `frobenius_F1_divisible`, `frobenius_gr0_unit`, `frobenius_Hpq_slope`, `slope_one_unique`, `complex_F1` | `Dec28/FrobeniusCount/HodgeSlope.lean` |
+| the `ℓ`-adic Frobenius on `T_ℓ`: `σ² − a_p σ + p = 0`, trace `a_p`, det `p` | `tate_frobenius_quadratic`, `trace_frobenius_tateModule` | `Dec28/FrobeniusCount/TateTrace.lean` |
 
 ## What is not proved
 
@@ -372,10 +378,10 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
   `ℚ` is Deuring's theorem, cited.
 - **The two open roots.** Neither open root is made easier. For the waves the root is Ramanujan–Petersson. For the gauge
   field the curves are a reading of the band, with no arithmetic, because `q` is not arithmetic there.
-- **`ℓ`-adic cohomology.** The tree has the Tate module (`RH.FreyStitch.tateModule`) and the Galois Frobenius on `E[n]`.
-  That Frobenius satisfies `π² − tπ + p = 0` (`RH.FreyStitch.frobenius_quadratic_torsion`), with `t = a_p`
-  (`RH.FrobeniusCount.frobeniusTrace_eq_traceOfFrobenius`), and `frob` is the companion matrix of that relation. Not proved:
-  - that `Λ n` is `⋀ T_ℓ ⊗ ℂ` with this Frobenius;
+- **`ℓ`-adic cohomology.** On the Tate module the Galois Frobenius has trace `a_p` and determinant `p` for every `ℓ ≠ p`
+  (`RH.FrobeniusCount.trace_frobenius_tateModule`), the characteristic polynomial of the model's `frob`. Not proved:
+  - the isomorphism of `Λ n` with `⋀ (T_ℓ ⊗ ℚ̄_ℓ)ⁿ` as Frobenius modules (the two have the same characteristic
+    polynomial with distinct roots, so it exists; it is not written);
   - any join to AxiomMath's étale cohomology (`Ports/AxiomWeil`).
 
   The model has rational and complex coefficients, not `ℚ_ℓ`.

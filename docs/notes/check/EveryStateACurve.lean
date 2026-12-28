@@ -7,6 +7,7 @@ import Vendor.Whole.Dec27.CMTorus.HodgeTateJoins
 import Vendor.Whole.Dec28.FrobeniusCount.Joins
 import Vendor.Whole.Dec28.FrobeniusCount.UnitRoot
 import Vendor.Whole.Dec28.FrobeniusCount.HodgeSlope
+import Vendor.Whole.Dec28.FrobeniusCount.TateTrace
 
 /-! Prints the axioms of the headline theorems of `docs/notes/07_every_state_a_curve.md`. Not a member of the build: run it
 from the repository root with `sh scripts/lean_queue.sh docs/notes/check/EveryStateACurve.lean`. Each line should print
@@ -95,3 +96,5 @@ from the repository root with `sh scripts/lean_queue.sh docs/notes/check/EverySt
 #print axioms RH.FrobeniusCount.frobenius_F1_divisible
 #print axioms RH.FrobeniusCount.frobenius_gr0_unit
 #print axioms RH.FrobeniusCount.frobenius_Hpq_slope
+#print axioms RH.FrobeniusCount.tate_frobenius_quadratic
+#print axioms RH.FrobeniusCount.trace_frobenius_tateModule

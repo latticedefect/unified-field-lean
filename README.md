@@ -1214,6 +1214,11 @@ same object:
   times a unit (`frobenius_F1_divisible`). On `H^{s,t}` Frobenius is divisible by exactly `p^s`
   (`frobenius_Hpq_slope`). So at an ordinary prime the Hodge filtration is the slope filtration. Written up in
   [note 7 §9](docs/notes/07_every_state_a_curve.md).
+- **The `ℓ`-adic characteristic polynomial of Frobenius is `X² − a_p X + p`.** On the FLT tree's Tate module of an
+  elliptic curve over `𝔽_p` the Galois Frobenius satisfies `σ² − a_p σ + p = 0`, with trace `a_p` and determinant `p` for
+  every prime `ℓ ≠ p` (`RH.FrobeniusCount.trace_frobenius_tateModule`): integral, independent of `ℓ`, and the model's.
+  It is the local half of the Frey curve's Galois representation (`FreyHasGaloisRep`). Written up in
+  [note 7 §9](docs/notes/07_every_state_a_curve.md).
 - **For the first object, every statement of the picture is a theorem.** The tree holds 86 theorems of the form "the
   Riemann hypothesis holds exactly when `X`", written in October and November with `X` a statement about holes, light
   cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of all 86 against the
