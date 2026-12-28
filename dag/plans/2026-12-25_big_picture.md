@@ -4993,3 +4993,11 @@ Tom: "go for it make sure you use what we have". `ColourClimb/{CentreSheets, Str
 **What it says.** The string does not spread out and vanish in a big box. Its weight is its own.
 
 **Where it stops.** The coupling is strong, and how strong depends on the number of colours here.
+
+### 10.146 The 27th, LXXI: the prime 5 of the gap
+
+Tom: "Only p = 5", "Do the prime 5 fully first (K ≡ 3m mod 4); leave the rest". `Collatz/CycleFive.lean` (10 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Five divides a loop's gap `2^K − 3^m` exactly when `K` and `3m` leave the same remainder on division by 4 (`five_dvd_gap_iff`), and 25 divides it exactly when `K` and `7m` agree mod 20 (`twentyfive_dvd_gap_iff`). When 5 divides the gap, a loop has to pass a test: go through its odd steps in order, give them alternating signs `+, −, +, …`, weight each by two to the number of halvings before it, and the total must be a multiple of 5 (`five_dvd_patGap_iff`, `cycle_five`). Equivalently, a count of the odd steps in four classes must satisfy one relation mod 5 (`five_count`). Mod 25 the signs become powers of 9 (`twentyfive_dvd_patGap_iff`). A loop with one odd step always fails (`five_one_odd`), and the fraction loop `1/5 → 4/5 → 2/5` fails at 5 (`fifth_at_five`).
+
+**What is not proved.** Anything at the other primes of the gap, or at `5³` and beyond.

@@ -15318,3 +15318,5 @@ import Vendor.Whole.Dec27.Collatz.CycleResidue
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleResidue
 import Vendor.Whole.Dec27.Collatz.CycleGapPrimes
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleGapPrimes
+import Vendor.Whole.Dec27.Collatz.CycleFive
+import Vendor.Whole.Dec27.Collatz.Axioms.CycleFive

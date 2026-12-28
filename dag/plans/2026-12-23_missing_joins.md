@@ -4435,3 +4435,17 @@ Tom: "go for it make sure you use what we have", on the bound from below when th
 **Triviality.** The content from below is deletion and the count, read as a mass. The count is not sharp: `E − log(9216 N²)` against `E`. The two sides meet for small `ε` only because `E` grows like `log(1/β)`. At `β = 1/2500` the bound from below is `log(2500/1152)`, about 0.77 for each unit of length, where for `SU(3)` `E` is about 10.7 to leading order.
 
 **Not here.** One `β₀` for every `N` when the thickness grows: the count does not see the `1/N²` of a quark link, so `β₀` goes down with `N`; at fixed thickness §111 has one for all. Weak coupling.
+
+## 117. The prime 5 of the gap: `K ≡ 3m mod 4`, and an alternating sum over the odd steps, 2026-12-27
+
+Tom: "Only p = 5", "Do the prime 5 fully first (K ≡ 3m mod 4); leave the rest". `Vendor/Whole/Dec27/Collatz/CycleFive.lean`, 10 theorems with `#print axioms`, standard axioms.
+
+**When 5 and 25 divide the gap.** Mod 5 the number 2 has order 4 and `3 = 2³`, so `5 ∣ 2^K − 3^m` exactly when `K ≡ 3m mod 4` (**`five_dvd_gap_iff`**). Mod 25, 2 has order 20 and `3 = 2⁷`, so `25 ∣ 2^K − 3^m` exactly when `K ≡ 7m mod 20` (**`twentyfive_dvd_gap_iff`**). The injectivity of `2^a` on exponents below the order is checked over `ℕ`.
+
+**What the cycle condition says at 5.** §115's identity in any ring where 3 has an inverse `u` (`patGap_heights_inv`): `3S = 3^m Σ_{odd j} 2^j u^{c(j)}`. Mod 5, `u = 2` and `2 · 2 = −1`, so with `d(j) = j − c(j)` the halvings before the odd step `j`, **`five_dvd_patGap_iff`**: `5 ∣ S ⟺ Σ_{odd j} (−1)^{c(j)} 2^{d(j)} ≡ 0 mod 5`. The odd steps, taken in order, alternate in sign, and each is weighted by two to the number of halvings before it. Counted: `5 ∣ S ⟺ N₀ + 2N₁ + 4N₂ + 3N₃ ≡ 0 mod 5`, with `N_r` the odd steps `j` with `j + c(j) ≡ r mod 4` (**`five_count`**). Mod 25, `u = 17` and `2 · 17 = 9`: `25 ∣ S ⟺ Σ_{odd j} 9^{c(j)} 2^{d(j)} ≡ 0 mod 25` (**`twentyfive_dvd_patGap_iff`**).
+
+**On a cycle.** If `K ≡ 3m mod 4` the alternating sum vanishes mod 5 (**`cycle_five`**); if `K ≡ 7m mod 20` the 9-sum vanishes mod 25 (**`cycle_twentyfive`**). A pattern with a single odd step never passes at 5, its sum being one power of 2 (`five_one_odd`); `odd, even, even` (`K = 3`, `m = 1`, gap 5, the loop `1/5 → 4/5 → 2/5`) is ruled out there (`fifth_at_five`).
+
+**What it teaches.** At 5 the ratio `2/3` of the staircase is `−1`, so a step up the staircase is a change of sign: the cycle condition at 5 is that the odd steps, signed alternately and weighted by the halvings before them, cancel. A quarter of all `(K, m)` have 5 in the gap, and for those the condition is one linear relation mod 5 among four counts.
+
+**Triviality.** §1 is the discrete logarithm of 3 to base 2 mod 5 and mod 25; §2 reduces `patGap_heights_inv`. **Not here:** `5³` and higher; the other primes, as Tom asked.
