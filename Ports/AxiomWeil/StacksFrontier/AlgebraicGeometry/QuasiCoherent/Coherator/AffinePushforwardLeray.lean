@@ -363,18 +363,18 @@ private lemma isIso_homologyMap_map_ιStupidTrunc {A B : Type*} [Category* A] [A
       rw [CochainComplex.prev]
       dsimp only [g, Functor.mapHomologicalComplex_map_f]
       have := isIso_ιStupidTrunc_f K a (q - 1) (by omega)
-      infer_instance
+      exact Functor.map_isIso F _ -- PORT: `mapHomologicalComplex_map_f` is skipped by `dsimp` here
     exact IsIso.epi_of_iso _
   · show IsIso (g.f q)
     dsimp only [g, Functor.mapHomologicalComplex_map_f]
     have := isIso_ιStupidTrunc_f K a q (by omega)
-    infer_instance
+    exact Functor.map_isIso F _ -- PORT: `mapHomologicalComplex_map_f` is skipped by `dsimp` here
   · show Mono (g.f ((ComplexShape.up ℤ).next q))
     have : IsIso (g.f ((ComplexShape.up ℤ).next q)) := by
       rw [CochainComplex.next]
       dsimp only [g, Functor.mapHomologicalComplex_map_f]
       have := isIso_ιStupidTrunc_f K a (q + 1) (by omega)
-      infer_instance
+      exact Functor.map_isIso F _ -- PORT: `mapHomologicalComplex_map_f` is skipped by `dsimp` here
     exact IsIso.mono_of_iso _
 
 /-- The functor induced on homotopy categories by an additive functor, evaluated at the image of

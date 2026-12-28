@@ -440,7 +440,7 @@ theorem nonempty_homology_derivedTilde_iso {A : Type u} [CommRing A]
       (tilde.functor (CommRingCat.of A)).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) m).obj N)) := by
   have : (tilde.functor (CommRingCat.of A)).Additive :=
-    AlgebraicGeometry.instAdditiveModuleCatCarrierModulesSpecFunctor
+    AlgebraicGeometry.instAdditiveModuleCatCarrierModulesSpecOfFunctor -- PORT: the instance's generated name on our pin
   have : PreservesFiniteLimits (tilde.functor (CommRingCat.of A)) :=
     AlgebraicGeometry.tilde.preservesFiniteLimits _
   have : (tilde.functor (CommRingCat.of A)).IsLeftAdjoint := tilde.adjunction.isLeftAdjoint
@@ -474,7 +474,7 @@ theorem isZero_homology_of_forall_hom_koszulObject_eq_zero {A : Type u} [CommRin
     (q : ℤ) (h : ∀ g : (koszulObject f)⟦-q⟧ ⟶ M, g = 0) :
     IsZero ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules q).obj M) := by
   have : (tilde.functor (CommRingCat.of A)).Additive :=
-    AlgebraicGeometry.instAdditiveModuleCatCarrierModulesSpecFunctor
+    AlgebraicGeometry.instAdditiveModuleCatCarrierModulesSpecOfFunctor -- PORT: the instance's generated name on our pin
   let Z : (DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of A)).Modules)
     (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf)).FullSubcategory :=
     ⟨M, hM⟩

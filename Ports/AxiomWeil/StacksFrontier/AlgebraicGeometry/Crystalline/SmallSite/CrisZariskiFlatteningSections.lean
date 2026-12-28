@@ -117,7 +117,10 @@ theorem crisZariskiLeftRanIso_hom_app_app_comp_ranCounitCoeff
     Functor.whiskeringLeft_obj_obj, Functor.whiskeringLeft_obj_map, Functor.whiskerLeft_app,
     Functor.id_map, Comma.fst_obj, Comma.snd_obj, TwoSquare.commaSquare_app,
     TwoSquare.ranCommaIso, asIso_hom, Category.assoc] at hA hB hC hD hE hF ⊢
-  rw [hA, reassoc_of% hB, hD, reassoc_of% hC, reassoc_of% hE.symm, hF]
+  rw [hA]
+  -- PORT: `Comma.fst_obj` (simps of an `implicit_reducible` def) does not fire here, so the goal keeps
+  -- `(Comma.fst _ _).obj d` where `hB`, `hC` have `d.left`; `erw` matches them up to unfolding
+  erw [reassoc_of% hB, hD, reassoc_of% hC, reassoc_of% hE.symm, hF]
 
 /-- **The flattening, read against the counits.** At the open of `X'` a dominating pair `(A, C, k)`
 lies over, the comparison `crisZariskiLeftRanIso` followed by the counit of the single right Kan

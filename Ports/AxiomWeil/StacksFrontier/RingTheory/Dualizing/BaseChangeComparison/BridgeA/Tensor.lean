@@ -181,7 +181,8 @@ theorem derivedExtendRestrictScalarsTensorIsoEqualUniverse_hom_app_of_iso {S T :
         ((Functor.curry.obj (DerivedInternalHom.Model.tensor S)).obj
           ((DerivedCategory.singleFunctor (ModuleCat.{uS} S) 0).obj
             ((ModuleCat.restrictScalars g).obj (ModuleCat.of T T)))).map ψ.inv := by
-  rw [← derivedExtendRestrictScalarsTensorIsoEqualUniverse_hom_app g G β K hK, ← Category.assoc,
+  rw [← derivedExtendRestrictScalarsTensorIsoEqualUniverse_hom_app g G β K hK] -- PORT: `rw` split, the rest by `erw`
+  erw [← Category.assoc, -- PORT: the middle object agrees only at default transparency (`DerivedCategory.singleFunctor`)
     (derivedExtendRestrictScalarsTensorIsoEqualUniverse g G β).hom.naturality ψ.hom,
     Category.assoc, ← Functor.map_comp, ψ.hom_inv_id, CategoryTheory.Functor.map_id,
     Category.comp_id]

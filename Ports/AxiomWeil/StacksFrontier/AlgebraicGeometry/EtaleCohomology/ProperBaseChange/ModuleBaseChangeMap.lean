@@ -637,7 +637,7 @@ theorem homotopyComparison_app_quotient
         ((NatTrans.mapHomologicalComplex α (ComplexShape.up ℤ)).app K) := by
   have e₁ : (Functor.mapHomologicalComplexCompIso
       (Iso.refl (etaleAbelianDirectImage.{u, r} f ⋙ etaleAbelianInverseImage.{u, r} g))
-      (ComplexShape.up ℤ)).hom.app K = 𝟙 _ := by ext; simp
+      (ComplexShape.up ℤ)).hom.app K = 𝟙 _ := by ext; simp; rfl -- PORT: `simp` leaves `(𝟙 _).hom x = x` at an object written two ways
   have e₂ : (Functor.mapHomologicalComplexCompIso
       (Iso.refl (etaleAbelianInverseImage.{u, r} g' ⋙ etaleAbelianDirectImage.{u, r} f'))
       (ComplexShape.up ℤ)).inv.app K = 𝟙 _ := by ext; simp
@@ -989,7 +989,9 @@ theorem isIso_etaleModuleDerivedBaseChange_app_of_isIso
       (((_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, r} Λ X).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj I)) ≅
       (etaleModuleForgetDerived.{u, r} Λ X).obj K :=
-    (DerivedCategory.quotientCompQhIso _).app _ ≪≫
+    (DerivedCategory.quotientCompQhIso _).app -- PORT: the object given, our pin cannot infer it through `quotient ⋙ Qh`
+      (((_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, r} Λ X).mapHomologicalComplex -- PORT: as above
+        (ComplexShape.up ℤ)).obj I) ≪≫ -- PORT: as above
       ((_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, r} Λ X).mapDerivedCategoryFactors.app
         I).symm ≪≫
       (etaleModuleForgetDerived.{u, r} Λ X).mapIso e

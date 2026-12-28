@@ -583,8 +583,10 @@ private noncomputable def extendScalarsULiftComplexIso
       (ComplexShape.up ℤ)).obj
         (((ModuleCat.extendScalars.{u, w, v} (algebraMap A B)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj P) := by
-  apply HomologicalComplex.Hom.isoOfComponents
-    (fun i => (extendScalarsULiftLinearEquiv (B := B) (P.X i)).toModuleIso)
+  -- PORT: the `cat_disch` default for `hf` fails on our pin; the commutation is checked on `1 ⊗ₜ m`, by definition
+  refine HomologicalComplex.Hom.isoOfComponents
+    (fun i => (extendScalarsULiftLinearEquiv (B := B) (P.X i)).toModuleIso) fun i j _ => ?_
+  exact ModuleCat.ExtendScalars.hom_ext fun m => rfl -- PORT: as above
 
 private noncomputable def extendScalarsULiftDerivedIso
     {A : Type u} {B : Type w} [CommRing A] [CommRing B] [Algebra A B]

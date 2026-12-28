@@ -174,8 +174,10 @@ public theorem isogenyCoefficientMatrix_add (o o' : O) :
   have h : isogenyCoefficientEnd B X x F ρ hρ φ ψ (o + o') =
       isogenyCoefficientEnd B X x F ρ hρ φ ψ o + isogenyCoefficientEnd B X x F ρ hρ φ ψ o' := by
     change ψ ≫ F.act (o + o') ≫ φ = (ψ ≫ F.act o ≫ φ) + (ψ ≫ F.act o' ≫ φ)
-    rw [map_add, Preadditive.add_comp, Preadditive.comp_add]
-  rw [isogenyCoefficientMatrix, isogenyCoefficientMatrix, isogenyCoefficientMatrix, h, map_add]
+    -- PORT: `map_add`'s `AddHomClass` search times out on our pin; the ring-hom lemma by name
+    rw [RingHom.map_add, Preadditive.add_comp, Preadditive.comp_add]
+  rw [isogenyCoefficientMatrix, isogenyCoefficientMatrix, isogenyCoefficientMatrix, h,
+    RingHom.map_add] -- PORT: as above
 
 /-- The matrix of `ψ ∘ 0 ∘ φ` is zero. -/
 public theorem isogenyCoefficientMatrix_zero :

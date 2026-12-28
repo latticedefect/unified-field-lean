@@ -249,7 +249,8 @@ def mapUnitCochainMap {Φ : A ⥤ A} [Φ.Additive] (η : 𝟭 A ⟶ Φ) (K : Coc
       ((Φ ⋙ G).mapHomologicalComplex (ComplexShape.up ℤ)).obj K where
   f n := G.map (η.app (K.X n))
   comm' i j _ := by
-    dsimp
+    change G.map (η.app (K.X i)) ≫ G.map (Φ.map (K.d i j)) = -- PORT: `dsimp` skips `mapHomologicalComplex_obj_d` here
+      G.map (K.d i j) ≫ G.map (η.app (K.X j)) -- PORT: as above
     rw [← G.map_comp, ← G.map_comp]
     exact congrArg G.map (η.naturality (K.d i j)).symm
 
@@ -420,8 +421,8 @@ def mapHomologicalComplexIsoApp {F F' : A ⥤ C} [F.Additive] [F'.Additive] (θ 
       (F'.mapHomologicalComplex (ComplexShape.up ℤ)).obj K where
   hom := (NatTrans.mapHomologicalComplex θ.hom (ComplexShape.up ℤ)).app K
   inv := (NatTrans.mapHomologicalComplex θ.inv (ComplexShape.up ℤ)).app K
-  hom_inv_id := by ext n; simp
-  inv_hom_id := by ext n; simp
+  hom_inv_id := by ext n; simp; rfl -- PORT: `simp` leaves `𝟙 (F.obj _) = 𝟙 ((F.mapHomologicalComplex _).obj K).X n`
+  inv_hom_id := by ext n; simp; rfl -- PORT: as above
 
 variable {ΦU ΦV ΦP : A ⥤ A} [ΦU.Additive] [ΦV.Additive] [ΦP.Additive]
   (ηU : 𝟭 A ⟶ ΦU) (ηV : 𝟭 A ⟶ ΦV) (dU : ΦU ⟶ ΦP) (dV : ΦV ⟶ ΦP)

@@ -144,7 +144,8 @@ theorem pullbackOnHomotopyCompIso_id_comp (g : Y ⟶ Z)
     (modulePullbackId Y)
     (((modulePullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj K.as)).symm
   refine quotient_map_congr fun i => ?_
-  simpa using NatTrans.congr_app (congrArg Iso.hom (modulePullbackComp_id_comp g)) (K.as.X i)
+  exact (NatTrans.congr_app (congrArg Iso.hom (modulePullbackComp_id_comp g)) (K.as.X i)).trans -- PORT: `simp` cannot cancel `≫ 𝟙 _` at the `mapHomologicalComplex` spelling of the objects
+    (Category.comp_id _).symm -- PORT: as above
 
 /-- **The right unit law on the unbounded homotopy categories.** -/
 theorem pullbackOnHomotopyCompIso_comp_id (f : X ⟶ Y)
@@ -165,7 +166,9 @@ theorem pullbackOnHomotopyCompIso_comp_id (f : X ⟶ Y)
   rw [hR]
   refine Eq.trans (mapHomotopyCategoryCompIso_hom_app _ (ComplexShape.up ℤ) K) ?_
   refine quotient_map_congr fun i => ?_
-  simpa using NatTrans.congr_app (congrArg Iso.hom (modulePullbackComp_comp_id f)) (K.as.X i)
+  simp -- PORT: `simp` leaves `≫ (modulePullback f).map (𝟙 _)` at the `mapHomologicalComplex` spelling of the objects
+  exact (NatTrans.congr_app (congrArg Iso.hom (modulePullbackComp_comp_id f)) (K.as.X i)).trans -- PORT: as above
+    ((Category.comp_id _).symm.trans (congrArg _ (CategoryTheory.Functor.map_id _ _).symm)) -- PORT: as above
 
 end Degreewise
 
@@ -276,7 +279,8 @@ theorem derivedPullbackCompIsoCanonical_comp_id_anyModel (f : X ⟶ Y) :
             ((mapHomotopyCategoryToId (modulePullback (𝟙 Y)) (modulePullbackId Y)).app K)) ≫
         (derivedPullbackComparison f).app K := by
     rw [pullbackOnHomotopyCompIso_comp_id f K]
-    exact ((derivedPullbackComparison f).naturality _).symm
+    exact ((derivedPullbackComparison f).naturality -- PORT: the morphism given; our pin cannot infer it through `pullbackOnHomotopy f`
+      ((mapHomotopyCategoryToId (modulePullback (𝟙 Y)) (modulePullbackId Y)).app K)).symm -- PORT: as above
   have hmap : (derivedPullback f).map ((derivedPullbackComparison (𝟙 Y)).app K) ≫
         (derivedPullback f).map
           (DerivedCategory.Qh.map

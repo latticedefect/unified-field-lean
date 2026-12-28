@@ -107,7 +107,7 @@ theorem geometricCompleteDevissageAtGivesAlgebraic :
   let finΓ : Module.Finite ↥Γ(X, ⊤) ↥Γ(F, (⊤ : X.Opens)) :=
     Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F (isAffineOpen_top X)
   let instB : Module B ↥Γ(F, (⊤ : X.Opens)) :=
-    inferInstanceAs (Module ↥(CommRingCat.of B) ↥(moduleSpecΓFunctor.obj F))
+    inferInstanceAs (Module ↥(CommRingCat.of B) ↥((moduleSpecΓFunctor (R := CommRingCat.of B)).obj F)) -- PORT: `moduleSpecΓFunctor` is on `Spec (.of ↑R)` here
   have halg : ∀ x : ↥Γ(S, ⊤), algebraMap A B (eR x) = eS (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤) x) :=
     fun x => (congrArg (fun k : Γ(S, ⊤) ⟶ CommRingCat.of B => k.hom x)
       (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap A B)))).symm

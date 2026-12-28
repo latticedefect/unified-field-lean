@@ -1,0 +1,6 @@
+813	StacksFrontier.RingTheory.LocalCohomology.HigherDegree.CechSheafCohomology
+807	StacksFrontier.AlgebraicGeometry.Crystalline.SmallSite.CrisZariskiFlatteningSections
+713	StacksFrontier.AlgebraicGeometry.EtaleCohomology.Curves.ClassGroupPicard
+166	StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.CompactSupportFrobeniusShift
+96	StacksFrontier.RingTheory.Dualizing.UbiquityDualizingComplexes.FlatBaseChange
+39	StacksFrontier.CategoryTheory.Sites.Cohomology.DerivedLimit.PushforwardBoundedCohomologicalDimension

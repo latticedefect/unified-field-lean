@@ -248,8 +248,11 @@ private lemma ambient_refinement_mono
     ModuleCat.isZero_iff_subsingleton.mpr inferInstance
   have : (kernel g).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have := additive_tildeFunctor (.of A)
+  have hKi : IsIso (Scheme.Modules.fromTildeΓ (R := .of A) (kernel g)) := -- PORT: named ring and instance
+    Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent _ -- PORT: (same)
   have hzker : IsZero (kernel g) :=
-    ((tilde.functor (.of A)).map_isZero hzΓ).of_iso (asIso (kernel g).fromTildeΓ).symm
+    ((tilde.functor (.of A)).map_isZero hzΓ).of_iso
+      (asIso (Scheme.Modules.fromTildeΓ (R := .of A) (kernel g))).symm -- PORT: named ring
   exact Abelian.mono_of_kernel_ι_eq_zero g (hzker.eq_of_src _ _)
 
 private lemma ambient_refinement_cokernel_finiteLength
@@ -268,6 +271,10 @@ private lemma ambient_refinement_cokernel_finiteLength
   have : (cokernel g).IsCoherent := SheafOfModules.cokernel_isCoherent g
   have hzero : IsZero (R.obj (cokernel g)) :=
     (isZero_cokernel_of_epi (R.map g)).of_iso (PreservesCokernel.iso R g)
+  have hGi : IsIso (Scheme.Modules.fromTildeΓ (R := .of A) G) := -- PORT: instance not found here
+    Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent G -- PORT: (same)
+  have hHi : IsIso (Scheme.Modules.fromTildeΓ (R := .of A) H) := -- PORT: (same)
+    Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent H -- PORT: (same)
   exact ModuleCat.isFiniteLength_of_iso
     (specSectionsCokernelIso g ≪≫ ModuleCat.cokernelIsoRangeQuotient _)
     (finiteLength_globalSections_of_isZero_restrict A (cokernel g)

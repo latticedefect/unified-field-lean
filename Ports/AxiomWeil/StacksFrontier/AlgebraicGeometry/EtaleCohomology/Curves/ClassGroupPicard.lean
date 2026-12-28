@@ -22,6 +22,10 @@ public import StacksFrontier.AlgebraicGeometry.CoherentPushforwardCriteria.Closu
 public import StacksFrontier.AlgebraicGeometry.Variety.SeparatingPointsTangentVectors.Basic
 public import StacksFrontier.AlgebraicGeometry.Limits.NoetherianValuativeCriterion.Separatedness
 
+-- PORT: our pin's overlapping-instances linter (a linter, not a proof check) throws a typeclass timeout on
+-- `IsLocallyNoetherian X` for the declarations below, which Lean reports as an error
+set_option linter.overlappingInstances false
+
 /-!
 # The divisor class group of a smooth curve is its Picard group
 

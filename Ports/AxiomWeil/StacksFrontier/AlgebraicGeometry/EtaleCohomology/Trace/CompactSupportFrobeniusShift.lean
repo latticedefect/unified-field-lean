@@ -133,6 +133,7 @@ instance commShift_mapCochainComplexPlusNatTransComp {E : Type*} [Category* E] [
       K.obj = 𝟙 _ := by
     ext n
     simp
+    rfl -- PORT: `simp` leaves `𝟙 (H.obj (G.obj _)) = 𝟙 (((G ⋙ H).mapHomologicalComplex _).obj _).X n`, equal by definition
   have h₂ : eF.hom.app K = 𝟙 _ := rfl
   have h₃ : eGH.inv.app K =
       (Functor.mapHomologicalComplexCompIso (Iso.refl (G ⋙ H)) (ComplexShape.up ℤ)).inv.app

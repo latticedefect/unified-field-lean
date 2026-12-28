@@ -148,9 +148,10 @@ public theorem isCtf_plusι_single_of_isFiniteProjectiveLocallyConstant
     IsCtf B X Λ (DerivedCategory.Plus.ι.obj (DerivedCategory.Plus.Q.obj
       ((Stacks.DerivedIndexing.singlePlusFunctor (EtaleModules.{u, r} Λ X.obj) 0).obj F))) :=
   (isCtf_single_of_isFiniteProjectiveLocallyConstant B X Λ F hF).of_iso B X Λ
-    ((ObjectProperty.liftCompιIso _ _ _ :
-      DerivedCategory.Plus.Q ⋙ DerivedCategory.Plus.ι ≅
-        CochainComplex.Plus.ι _ ⋙ DerivedCategory.Q).app _).symm
+    -- PORT: on our pin `DerivedCategory.Plus.Q` is `HomotopyCategory.Plus.quotient _ ⋙ Qh` (16edf57: an
+    -- `ObjectProperty.lift`), so the iso is not `liftCompιIso`; at an object both sides are
+    -- `Qh.obj (quotient.obj K)` by definition (the components of the iso are identities)
+    (Iso.refl _)
 
 section Descent
 

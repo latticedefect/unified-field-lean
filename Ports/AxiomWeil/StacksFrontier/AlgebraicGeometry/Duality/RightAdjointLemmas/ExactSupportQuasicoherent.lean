@@ -377,6 +377,12 @@ def affineDerivedPushforwardTildeIso [IsClosedImmersion (Spec.map φ)] :
           (Spec.map φ)).i).mapDerivedCategory ≅
       (ModuleCat.restrictScalars φ.hom).mapDerivedCategory ⋙
         (tilde.functor A).mapDerivedCategory :=
+  -- PORT: on our pin `tilde.functor A` lands in `(Spec (.of ↑A)).Modules`; its left exactness is not
+  -- PORT: found for `(Spec A).Modules` at instance transparency, so it is restated there (exactness both sides)
+  letI : PreservesFiniteLimits (D := (Spec A).Modules) (tilde.functor A) := -- PORT: (same)
+    AlgebraicGeometry.tilde.preservesFiniteLimits A -- PORT: (same)
+  letI : PreservesFiniteColimits (D := (Spec A).Modules) (tilde.functor A) := -- PORT: (same)
+    (inferInstance : PreservesFiniteColimits (tilde.functor A)) -- PORT: (same)
   let e : (tilde.functor B).mapDerivedCategory ⋙
       (Scheme.Modules.pushforward (Spec.map φ)).mapDerivedCategory ≅
         (ModuleCat.restrictScalars φ.hom).mapDerivedCategory ⋙

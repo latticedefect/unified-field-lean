@@ -163,7 +163,7 @@ lemma mapHomotopyCategoryPlusIsoOfCompIso_hom_app_quotient (F : C ⥤ D) (G : D 
   congr 1
   ext n
   simp [mapHomologicalComplexCompIso]
-  rfl
+  exact Category.id_comp _ -- PORT: `simp` leaves `𝟙 _ ≫ _` here (implicit-reducible `homMk`/`mapHomologicalComplex`)
 
 /-- Pasting three commutative squares. -/
 lemma comp_eq_of_three_squares {A : Type*} [Category* A]
@@ -613,9 +613,10 @@ def imageEndo : Rs.image F₁ F₂ ⟶ Rs.image F₁ F₂ where
     have h := congrArg (fun z => z.f n) Rs.g.comm₁₂
     simp only [HomologicalComplex.comp_f] at h
     change Rs.g.τ₁.f n ≫ P.map (Rs.T.f.f n) = Rs.T.f.f n ≫ Rs.g.τ₂.f n at h
-    dsimp
+    show F₂.map (F₁.map (Rs.g.τ₁.f n) ≫ θ.hom.app (Rs.T.X₁.X n)) ≫ F₂.map (F₁.map (Rs.T.f.f n)) = -- PORT: `dsimp` skips the `@[simps]` lemmas of `mapHomologicalComplex`/`ShortComplex.map` here
+      F₂.map (F₁.map (Rs.T.f.f n)) ≫ F₂.map (F₁.map (Rs.g.τ₂.f n) ≫ θ.hom.app (Rs.T.X₂.X n)) -- PORT: as above
     rw [← F₂.map_comp, ← F₂.map_comp]
-    simp only [NatTrans.mapHomologicalComplex_app_f, Category.assoc]
+    simp only [Category.assoc] -- PORT: the `show` above already unfolds `NatTrans.mapHomologicalComplex_app_f`
     rw [← θ.hom.naturality (Rs.T.f.f n), Functor.comp_map, ← F₁.map_comp_assoc, h,
       F₁.map_comp, Category.assoc]
   comm₂₃ := by
@@ -623,9 +624,10 @@ def imageEndo : Rs.image F₁ F₂ ⟶ Rs.image F₁ F₂ where
     have h := congrArg (fun z => z.f n) Rs.g.comm₂₃
     simp only [HomologicalComplex.comp_f] at h
     change Rs.g.τ₂.f n ≫ P.map (Rs.T.g.f n) = Rs.T.g.f n ≫ Rs.g.τ₃.f n at h
-    dsimp
+    show F₂.map (F₁.map (Rs.g.τ₂.f n) ≫ θ.hom.app (Rs.T.X₂.X n)) ≫ F₂.map (F₁.map (Rs.T.g.f n)) = -- PORT: `dsimp` skips the `@[simps]` lemmas of `mapHomologicalComplex`/`ShortComplex.map` here
+      F₂.map (F₁.map (Rs.T.g.f n)) ≫ F₂.map (F₁.map (Rs.g.τ₃.f n) ≫ θ.hom.app (Rs.T.X₃.X n)) -- PORT: as above
     rw [← F₂.map_comp, ← F₂.map_comp]
-    simp only [NatTrans.mapHomologicalComplex_app_f, Category.assoc]
+    simp only [Category.assoc] -- PORT: the `show` above already unfolds `NatTrans.mapHomologicalComplex_app_f`
     rw [← θ.hom.naturality (Rs.T.g.f n), Functor.comp_map, ← F₁.map_comp_assoc, h,
       F₁.map_comp, Category.assoc]
 

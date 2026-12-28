@@ -101,6 +101,14 @@ def tildeRestrictDerivedIso :
   letI : PreservesFiniteLimits (Scheme.Modules.restrictFunctor (Spec.map φ)) :=
     Stacks.DerivedQCoh.preservesFiniteLimits_restrictFunctor _
   letI : PreservesFiniteColimits (Scheme.Modules.restrictFunctor (Spec.map φ)) := inferInstance
+  -- PORT: on our pin `tilde.functor S` lands in `(Spec (.of ↑S)).Modules`; its instances are not found
+  -- PORT: for `(Spec S).Modules` at instance transparency, so they are restated there
+  letI : Functor.Additive (D := (Spec S).Modules) (tilde.functor S) := -- PORT: (same)
+    (inferInstance : (tilde.functor S).Additive) -- PORT: (same)
+  letI : PreservesFiniteLimits (D := (Spec S).Modules) (tilde.functor S) := -- PORT: (same)
+    AlgebraicGeometry.tilde.preservesFiniteLimits S -- PORT: (same)
+  letI : PreservesFiniteColimits (D := (Spec S).Modules) (tilde.functor S) := -- PORT: (same)
+    Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor S -- PORT: (same)
   Functor.mapDerivedCategoryCompIso (Iso.refl _) ≪≫
     Functor.mapDerivedCategoryCongr (tildeRestrictIso φ) ≪≫
     (Functor.mapDerivedCategoryCompIso (Iso.refl _)).symm

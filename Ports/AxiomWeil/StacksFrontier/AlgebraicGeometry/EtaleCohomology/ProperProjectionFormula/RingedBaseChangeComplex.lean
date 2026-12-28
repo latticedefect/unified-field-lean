@@ -197,6 +197,10 @@ private theorem quasiIso_of_quasiIso_transport.{wR, vR, wV, vV}
         have h1 := cmpg.inv.naturality (qf.map (I.d i j))
         have h2 := cf.hom.naturality (I.d i j)
         dsimp at h1 h2 ⊢
+        change (cmpg.inv.app (qf.obj (I.X i)) ≫ Pg.map (cf.hom.app (I.X i))) ≫ -- PORT: `dsimp` skips `mapHomologicalComplex_obj_d` here
+            Pg.map (Rf.map (ΨX.map (I.d i j))) = -- PORT: as above
+          ΨY'.map (pg.map (qf.map (I.d i j))) ≫ -- PORT: as above
+            cmpg.inv.app (qf.obj (I.X j)) ≫ Pg.map (cf.hom.app (I.X j)) -- PORT: as above
         rw [Category.assoc, ← Pg.map_comp, ← h2, Pg.map_comp, reassoc_of% h1] }
   let Rc : (ΨY'.mapHomologicalComplex (ComplexShape.up ℤ)).obj
       ((qf'.mapHomologicalComplex (ComplexShape.up ℤ)).obj T') ⟶
@@ -216,7 +220,7 @@ private theorem quasiIso_of_quasiIso_transport.{wR, vR, wV, vV}
     dsimp at hn
     simp only [HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
       Functor.mapHomologicalComplex_obj_X, hx, hy, ht, Lc, Rc, Functor.map_comp, Category.assoc]
-    rw [reassoc_of% (H (I.X n)), Iso.inv_hom_id_app_assoc, ← hn]
+    erw [reassoc_of% (H (I.X n)), Iso.inv_hom_id_app_assoc, ← hn] -- PORT: `bcv.app ((ΨX.mapHomologicalComplex _).obj I).X n` is `bcv.app (ΨX.obj (I.X n))` only at default transparency
   rw [← quasiIso_iff_comp_right _ Rc, ← key, quasiIso_iff_comp_left]
   exact hV
 

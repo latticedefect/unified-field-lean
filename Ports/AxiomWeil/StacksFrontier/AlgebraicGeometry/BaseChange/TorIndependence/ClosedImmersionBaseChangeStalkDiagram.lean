@@ -407,6 +407,7 @@ theorem mapHomologicalComplex_modulesStalkFunctorCongr_hom_app_self {a : Y} (h :
   simp [StacksDraft.DerivedRingIso.restrictScalarsIdComplexApp,
     StacksDraft.DerivedRingIso.restrictScalarsIdComplexIso,
     modulesStalkFunctorCongr_hom_app_self]
+  rfl -- PORT: `mapHomologicalComplex_obj_X` is skipped by `simp` here; the rest is `𝟙` applied, by definition
 
 end Congr
 

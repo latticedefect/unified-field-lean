@@ -1,0 +1,10 @@
+843	StacksFrontier.AlgebraicGeometry.EtaleCohomology.Trace.ShortExactDerivedTrace
+863	StacksFrontier.RingTheory.Dualizing.BaseChangeComparison.BridgeA.Tensor
+824	StacksFrontier.AlgebraicGeometry.Spaces.Perfect.MayerVietorisRelative
+807	StacksFrontier.RingTheory.Dualizing.BaseChangeComparison.AlgebraIsoComputation
+790	StacksFrontier.AlgebraicGeometry.DerivedQCoh.DegreeZeroCohomology
+399	StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleBaseChangeMap
+115	StacksFrontier.RingTheory.Koszul.PowerLift.KoszulPowerLift
+108	StacksFrontier.RingTheory.Dualizing.LocalCohomology.LocalDualityExt
+98	StacksFrontier.RingTheory.Dualizing.TorsionComplete.AdicQuotientComparison
+25	StacksFrontier.AlgebraicGeometry.Duality.TwistedInverseImage.DerivedPullbackUnitLawsOfRingedSpace

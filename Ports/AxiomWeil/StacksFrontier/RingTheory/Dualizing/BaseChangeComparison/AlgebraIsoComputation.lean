@@ -253,10 +253,13 @@ theorem derivedBaseChangeAlgebraIso_hom_eq :
       ((HomologicalComplex.single (ModuleCat.{max v uR uA uRp} A) (ComplexShape.up ℤ) 0).obj
         (ModuleCat.of A (ULift.{max v uR uA uRp} A))), Functor.map_comp]
   simp only [Category.assoc, IsIso.inv_comp, IsIso.inv_hom_id_assoc]
-  rw [← Functor.map_comp_assoc,
-    Functor.mapDerivedCategorySingleFunctor_inv_app_mapDerivedCategoryFactors_hom_app,
-    IsIso.inv_eq_of_hom_inv_id (Iso.hom_inv_id_app (ModuleCat.restrictScalars.{max v uR uA uRp}
+  erw [Category.assoc, Category.assoc, Category.assoc, Category.assoc, -- PORT: `simp` stops at an object written two ways (`Functor.comp`), agreeing at default transparency
+    IsIso.inv_hom_id_assoc, -- PORT: as above
+    ← Functor.map_comp_assoc baseChangeR, -- PORT: the objects agree only at default transparency (`DerivedCategory.singleFunctor`)
+    Functor.mapDerivedCategorySingleFunctor_inv_app_mapDerivedCategoryFactors_hom_app] -- PORT: as above
+  rw [IsIso.inv_eq_of_hom_inv_id (Iso.hom_inv_id_app (ModuleCat.restrictScalars.{max v uR uA uRp} -- PORT: `rw` split around the `erw` above
       (algebraMap R' (TensorProduct R A R'))).mapDerivedCategoryFactors _)]
+  rfl -- PORT: the two sides differ only in how the objects are written (default transparency)
 
 /-- `Dualizing.derivedBaseChangeAlgebraIso_hom_eq` with the counit `comparisonR` moved, by its own
 naturality, to the degree-zero complex on `A` viewed as an `R`-module.  Over `R` the only derived

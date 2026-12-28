@@ -487,10 +487,11 @@ private theorem idealPowerQuotientMap_comp_map (I : Ideal R) (n : ℕ) :
           ((ChainComplex.single₀ (ModuleCat.{u} R) ⋙
             ComplexShape.embeddingDownNat.extendFunctor _).map
               (NoetherianAdicCompletion.quotientFactor hle)) = _
-  rw [← DerivedCategory.Q.map_comp, ← hnat, DerivedCategory.Q.map_comp]
+  erw [← DerivedCategory.Q.map_comp] -- PORT: `singleFunctor 0` is `single 0 ⋙ Q` only at default transparency
+  rw [← hnat, DerivedCategory.Q.map_comp] -- PORT: `rw` split around the `erw` above
   show _ ≫ (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).map
       (NoetherianAdicCompletion.quotientFactor hle) ≫ _ = _
-  rw [← Category.assoc, ← Functor.map_comp, hmkQ]
+  erw [← Category.assoc, ← Functor.map_comp, hmkQ] -- PORT: as above
   rfl
 
 /-- The tower `n ↦ M[0] ⊗ᴸ A/Iⁿ⁺¹`. -/

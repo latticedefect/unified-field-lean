@@ -374,6 +374,7 @@ theorem exists_presented_derivedLimit_map
     · simp [T', p', T, Functor.mapTriangle]
     · exact hm
     · simp [T', δ', T, Functor.mapTriangle]
+      rfl -- PORT: `Triangle.mk_obj₁` (simps of an `implicit_reducible` def) is skipped; `(Triangle.mk ..).obj₁` is `L` by definition
   have hT' : T' ∈ distTriang D :=
     isomorphic_distinguished _ (R.map_distinguished T htriangle) _ hIso.symm
   have hcompat (n : ℕ) : R.map c ≫ p' ≫

@@ -63,7 +63,7 @@ theorem symmetricAlgebraGen_app_eq (U : X.Opens) (t : Γ(E, U)) :
   rw [h1, sheafificationIso_inv_app]
   exact Stacks.GradedAlgebra.sheafifyGen_unit _ _ _ (op U) t
 
-set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
+set_option maxHeartbeats 1600000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- **The identification of sections carries the degree-one element of `t` to `ι t`.** -/
 theorem symSectionRingEquiv_of_symmetricAlgebraGen (hqc : IsQuasicoherentPieces E)
     (t : Γ(E, V)) :

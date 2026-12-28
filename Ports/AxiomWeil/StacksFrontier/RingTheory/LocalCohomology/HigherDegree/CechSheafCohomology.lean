@@ -196,7 +196,8 @@ theorem complementZeroLocus_eq_iSup_cechStandardOpen {r : ℕ} (f : Fin r → A)
 quasi-coherent: it is Mathlib's `tilde`. -/
 instance isQuasicoherent_associatedSheaf (M : ModuleCat.{u} A) :
     (associatedSheaf A M).IsQuasicoherent :=
-  inferInstanceAs ((tilde.functor (CommRingCat.of A)).obj M).IsQuasicoherent
+  -- PORT: our pin's `tilde.functor (.of A)` lands on `Spec (.of ↑(.of A))`; Mathlib's instance on `tilde M` over `Spec (.of A)`
+  inferInstanceAs (tilde (R := CommRingCat.of A) M).IsQuasicoherent
 
 /-- **The standard covering is acyclic for `M̃`**, which is the hypothesis of Stacks 01ET: the
 intersections are affine opens and `M̃` is quasi-coherent, so Serre vanishing applies. -/

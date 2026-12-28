@@ -556,7 +556,7 @@ public theorem extHomologyZeroLinearEquiv_naturality
       homZeroEquiv_naturality_left (StacksDraft.DerivedHom.derivedHomAdjunction (R := A)) g,
       ← derivedHomZeroLinearEquiv_apply, LinearEquiv.apply_symm_apply]
   dsimp only [extHomologyZeroLinearEquiv, LinearEquiv.trans_apply]
-  rw [hv]
+  refine (congrArg (homologyZeroFromSingleLinearEquiv A _) hv).trans ?_ -- PORT: `dsimp` leaves `LinearEquiv.trans` (the source `singleFunctor 0` of `A` is `Q.obj (𝟙_ _)` only at default transparency)
   exact homologyZeroFromSingleLinearEquiv_naturality A _ _
 
 end SourceLinearity

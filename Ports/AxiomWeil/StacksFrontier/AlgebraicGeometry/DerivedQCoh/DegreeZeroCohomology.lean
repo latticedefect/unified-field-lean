@@ -205,7 +205,7 @@ lemma tildeGlobalSectionsComplexUnitApp_f (N : CochainComplex (ModuleCat.{u} R) 
     NatIso.ofComponents_inv_app, HomologicalComplex.Hom.isoOfComponents_inv_f, Iso.refl_inv,
     Functor.comp_obj, Iso.refl_hom, NatIso.mapHomologicalComplex_inv_app_f, NatTrans.id_app,
     Category.comp_id, Category.id_comp]
-  exact Category.comp_id _
+  exact (Category.id_comp _).trans ((Category.comp_id _).trans (Category.comp_id _)) -- PORT: `simp` leaves `𝟙 _ ≫ (_ ≫ whiskerLeft (𝟙 _)) ≫ 𝟙 _` (`moduleSpecΓFunctor` on `Spec (.of ↑R)`)
 
 /-- The degreewise sheafification–sections unit of a complex of `R`-modules is an isomorphism
 of complexes. -/
@@ -311,7 +311,9 @@ def tildeHomologyGlobalSectionsIso (n : ℤ) :
               (tildeCompGlobalSectionsOverIso R).hom.app (N₁.homology n)) ≫
             HomologicalComplex.homologyMap φ n
       rw [← Category.assoc, ← CategoryTheory.Functor.map_comp, h1,
-        CategoryTheory.Functor.map_comp, Category.assoc, h2, ← Category.assoc])
+        CategoryTheory.Functor.map_comp, Category.assoc] -- PORT: `rw` split around `erw [h2]`
+      erw [h2] -- PORT: `h2`'s objects agree with the goal's only at default transparency
+      rw [← Category.assoc]) -- PORT: as above
 
 omit [HasDerivedCategory.{w₁} (Spec R).Modules] [HasDerivedCategory.{w₂} (ModuleCat.{u} R)] in
 /-- The inverse of `AlgebraicGeometry.tildeHomologyGlobalSectionsIso` at `N` is the unit at

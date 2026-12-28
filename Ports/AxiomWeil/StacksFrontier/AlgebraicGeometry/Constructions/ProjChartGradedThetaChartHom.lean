@@ -140,15 +140,15 @@ set_option maxHeartbeats 4000000 in  -- PORT: heartbeats (slower elaboration at 
 `awayToSection`-action on the sections over `D₊(f)`. -/
 theorem imageSectionsIso_moduleSpecΓ_smul (M : (AlgebraicGeometry.Proj 𝒜).Modules)
     (hf : f ∈ 𝒜 d) (hd : 0 < d) (ρ : Away 𝒜 f)
-    (x : moduleSpecΓFunctor.obj (M.restrict (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd))) :
+    (x : (moduleSpecΓFunctor (R := CommRingCat.of (Away 𝒜 f))).obj -- PORT: named ring (`Spec (.of ↑R)` here)
+      (M.restrict (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd))) :
     (imageSectionsIso (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd) M ⊤
           (AlgebraicGeometry.Proj.basicOpen 𝒜 f) (awayι_image_top 𝒜 hf hd)).hom (ρ • x)
       = (AlgebraicGeometry.Proj.awayToSection 𝒜 f).hom ρ •
           (imageSectionsIso (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd) M ⊤
             (AlgebraicGeometry.Proj.basicOpen 𝒜 f) (awayι_image_top 𝒜 hf hd)).hom x := by
-  have := Stacks.AlgebraicGeometry.SectionsColimit.moduleSpecΓ_smul
-    (M.restrict (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)) ρ x
-  sorry
+  rw [← Stacks.AlgebraicGeometry.SectionsColimit.moduleSpecΓ_smul -- PORT: the `A_{(f)}`-action as the `Γ(Spec A_{(f)}, ⊤)`-action
+    (M.restrict (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)) ρ x] -- PORT: (same)
   have hscalar := ConcreteCategory.congr_hom (awayι_appIso_top_inv 𝒜 hf hd) ρ
   simp only [ConcreteCategory.comp_apply] at hscalar
   rw [imageSectionsIso_smul (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd) M ⊤
@@ -192,7 +192,7 @@ private theorem inv_smul_of_hom_smul {X Y α β : Type*} [SMul α X] [SMul β Y]
     (hg : ∀ y, h (g y) = y) (y : Y) : g (b • y) = a • g y :=
   hinj (by rw [hs, hg, hg])
 
-set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
+set_option maxHeartbeats 4000000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- Inverse form of `imageSectionsIso_moduleSpecΓ_smul`. -/
 theorem imageSectionsIso_moduleSpecΓ_smul_inv (M : (AlgebraicGeometry.Proj 𝒜).Modules)
     (hf : f ∈ 𝒜 d) (hd : 0 < d) (ρ : Away 𝒜 f)
@@ -200,7 +200,7 @@ theorem imageSectionsIso_moduleSpecΓ_smul_inv (M : (AlgebraicGeometry.Proj 𝒜
     (imageSectionsIso (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd) M ⊤
           (AlgebraicGeometry.Proj.basicOpen 𝒜 f) (awayι_image_top 𝒜 hf hd)).inv
         ((AlgebraicGeometry.Proj.awayToSection 𝒜 f).hom ρ • y)
-      = ρ • (show moduleSpecΓFunctor.obj
+      = ρ • (show (moduleSpecΓFunctor (R := CommRingCat.of (Away 𝒜 f))).obj -- PORT: named ring
             (M.restrict (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)) from
           (imageSectionsIso (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd) M ⊤
             (AlgebraicGeometry.Proj.basicOpen 𝒜 f) (awayι_image_top 𝒜 hf hd)).inv y) := by

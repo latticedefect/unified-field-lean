@@ -111,6 +111,10 @@ Weil.LeanEval.WeilConjectures`), one log per round.
 | 21 | `build_r21.log` | 51 built (17,292); 41 failing, 2,635 behind them |
 | 22 | `build_r22.log` | 469 built (17,781 of 20,649); 39 failing, 2,145 behind them |
 | 23 | `build_r23.log` | stopped at the wrap-up (Tom: "lets wrap up please and commit") |
+| 24 | `build_r24.log` | two files of the closure had never been fetched: `StacksFrontier/Topology/Stratification/RefineConstructible.lean` (Stacks 09Y4, at Stacks @ 012108f, 1,068 modules above it) and `Weil/RingTheory/PowerSeries/Inverse.lean` (copied from `intake/raw/axiommath_weil`); passes 1–5 run on both. 1,020 built; 30 failing, every one with a repair agent (`repair_r23_A/B/C.txt` and four new); stopped when the repair session hit its usage limit and then by the Mac's reboot (a system update, 16:55) |
+| 24′ | `front_r24.log` | round 24's repaired files compiled on their own, two per `lake build`: 28 of 28 built |
+| 25a | `build_r25a.log` | the 1,008 modules above them that wait on none of the five files still under repair: 338 built, no failure; stopped by the reboot |
+| 25c | `build_r25c.log` | the same 1,008, bottom-up, at most two compiles at a time (`scripts/weil_port_pairs.py`; Tom: "careful of OOM its 48gb machine") |
 
 **State at the wrap-up, 2026-12-28.** 17,781 of the 20,649 port modules compile on our pin; `Weil.LeanEval.WeilConjectures`
 does not yet. The 39 failing files of round 22 and their repair lists are `repair_r19_*`–`repair_r22_*`; the homology agent

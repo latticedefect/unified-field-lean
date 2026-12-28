@@ -317,12 +317,13 @@ public theorem exists_smul_koszulPowerUnit {r : ℕ} (f : Fin r → A) (n : ℕ)
       ((ComplexShape.embeddingDownNat.extendFunctor (ModuleCat.{u} A)).obj
         (Koszul.seqComplex (fun i ↦ f i ^ (n + 1))))) 0 A with hL
   have hepi : Epi (L U) := by
-    rw [hL, DerivedCategory.homologyFromSingleLinearEquiv_apply]
+    rw [hL] -- PORT: `rw` split, the rest by `erw`
+    erw [DerivedCategory.homologyFromSingleLinearEquiv_apply] -- PORT: `U`'s source is `singleFunctor 0` of `A` only at default transparency
     exact epi_comp' _ _ (epi_natIso_inv_app _ _) (epi_derivedHomologyMap_koszulPowerUnit f n)
   obtain ⟨c, hc⟩ := (ModuleCat.epi_iff_surjective (L U)).1 hepi
     ((ConcreteCategory.hom (L w)) (1 : A))
   refine ⟨c, L.injective ?_⟩
-  rw [map_smul]
+  erw [map_smul] -- PORT: as above
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
