@@ -22,7 +22,9 @@ CITED = [('Dec23/TransferOperator/LatticeGap', ['transfer_spectrum_nonneg', 'tra
          ('Dec25/YmChainJoins/ChainOpen', ['jointExistenceWithGap_of_chainOpen']),
          ('Dec25/WeakCoupling/BlockGap', ['mk_uniformGapW']), ('Dec25/WeakCoupling/BlockedArea', ['blocked_flux_area']), ('Dec25/WeakCoupling/OneStep', ['uniformGap_weak_of_oneStep']),
          ('Dec25/HurwitzGauge/HurwitzFourD', ['hurwitz_fourD_gap']), ('Dec25/HurwitzGauge/ObsHurwitz', ['hurwitz_loop_fourD']),
-         ('Dec28/FreeTurns/LightAndGluons', ['light_and_gluons'])]
+         ('Dec28/FreeTurns/LightAndGluons', ['light_and_gluons']),
+         ('Dec28/BoundedExcess/BoundedExcess', ['boundedExcess_of_passage', 'uniformGap_of_boundedExcess', 'window_of_boundedExcess']),
+         ('Dec28/BoundedExcess/TheirLattice', ['cubeZ_su_eq_boxZ', 'cubeBoundAt_iff_theirs']), ('Dec28/BoundedExcess/CubeGap', ['cubeDefect_le_of_cubeBoundAt', 'gap_of_passage']), ('Dec28/OneTorusChain/ChainSU3', ['chain_su3']), ('Dec28/OneTorusChain/Family', ['far_iff_periodRate'])]
 
 BODY = r'''
 <section>
@@ -82,10 +84,30 @@ BODY = r'''
   <p class="lede">In two dimensions the side has to grow like √β. In four it is expected to grow exponentially in β, because the coupling runs with the scale. No theorem here gives a box in four dimensions beyond the range above.</p>
 </section>
 
+<section id="weak-s">
+  <h2>Weak coupling, up to one constant</h2>
+  <p class="lede">The gap at every large β would follow from one number. The finite-size correction log Z(L⁴) − L⁴ f(β) has to be below 1/1280 on one torus of side at most e<sup>cβ</sup>, an open
+  statement of the chain. On 28 December the tree took up Alpöge and Sussman's cube bound, proved in their repository through a renormalisation-group flow and not built here. Their partition
+  function at SU(N), restated from their files word for word, is our boxZ on every torus (ℤ/L)⁴ and at every β ({{cubeZ_su_eq_boxZ}}). The identity is not definitional: the two sides integrate over
+  different types and meet through the uniqueness of Haar measure. So their bound at SU(N) is a statement about our lattice ({{cubeBoundAt_iff_theirs}}).</p>
+  <p class="lede">With one constant K at every large β, their bound limits the correction to K n⁴ on a torus of side at most e<sup>cβ</sup> ({{boundedExcess_of_passage}}). The proof lets a larger torus grow and
+  uses the infinite-volume limit, where the free energies cancel exactly. If the constant is below 1/1280 the gap holds at every large β ({{uniformGap_of_boundedExcess}}). Otherwise, at each large β, either
+  the gap holds or the correction lies in [1/1280, D] ({{window_of_boundedExcess}}).</p>
+  <p class="lede">The same bound feeds the one-box test directly. Their inequality at twice the side is exactly the two-cube defect 16 log Z(L⁴) − log Z((2L)⁴) of the tree's criterion on cubes, with no
+  infinite volume ({{cubeDefect_le_of_cubeBoundAt}}). So with one constant K at every large β and K n⁴ below 1/1280, the transfer operator has a mass m per block of ℓ(β) sites, with the same m at every large β
+  ({{gap_of_passage}}). Their block ℓ(β) is where their running coupling reaches a fixed level, a fixed physical length, so read with their passage scale that mass is a gap of fixed physical size. That
+  reading is not Lean.</p>
+  <p class="not">So the constant is the whole question, and their bound does not make it small. Their flow needs the running coupling above its floor, while the correction can only become small on tori
+  many correlation lengths across, past where the flow reaches. Their bound also grows like n⁴ with the coarse side. Reading their flow as one constant at the passage scale is the hypothesis, not a Lean theorem.</p>
+  <p class="lede">The same day put the open link of the chain for SU(3) in one place. On each large torus at its own coupling, time slices half a period apart are nearly independent, and that gives a gap in
+  physical units ({{chain_su3}}). It is the period rate that the chain's door asks for ({{far_iff_periodRate}}). One more route was tested and set aside, in NumPy and not in Lean: a curvature bound on
+  the space of fields with the frames divided out stays positive only up to a coupling of order ½ on periodic lattices, which the gap at 2/5 already reaches.</p>
+</section>
+
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>The gap at weak coupling.</b> For Wilson's theory in four dimensions it is not proved at any β above 2/5. The tree has it in several forms, each a theorem with the open statement as its hypothesis. One is the box: if along a family of couplings going to the continuum one box of bounded physical size passes the
+    <li><b>The gap at weak coupling.</b> For Wilson's theory in four dimensions it is not proved at any β above 2/5; the section above has it up to one constant. The tree has it in several forms, each a theorem with the open statement as its hypothesis. One is the box: if along a family of couplings going to the continuum one box of bounded physical size passes the
       test, the family has a gap in physical units ({{gap_of_physicalBox}}). Another is a single doubling of the lattice spacing, compared with the theory it came from ({{uniformGap_weak_of_oneStep}}).</li>
     <li><b>The whole chain has one open link for SU(N).</b> With it, and with the other simple groups treated, existence and gap follow together ({{jointExistenceWithGap_of_chainOpen}}). That is a reduction. It makes the problem no smaller.</li>
     <li><b>The simplified theories are no substitute.</b> Two dimensions has no running coupling: one doubling there is exact ({{doubling2D_iff}}). The blocked theory bounds Wilson's partition function from above, and bounds from above on two numbers say nothing about their ratio.</li>
@@ -151,7 +173,7 @@ def main():
     need(W + 'Dec25/SpectralWeight/SmallBoxTwo.lean', '(h : β ≤ 1 / 8) : RH.OneBox.SmallBox 2 β')
     code = {'__PLAQ4__': N.block(BT, 'def plaq4'), '__PLAQ__': N.block(SK, 'noncomputable def plaq '), '__ACT4__': N.block(BT, 'noncomputable def act4'), '__RATIO__': N.block(KG, 'def HasRatio'),
             '__GAP__': N.block(LG, 'def UniformGap'), '__DEFECT__': N.block(OB, 'noncomputable def boxDefect'), '__SMALL__': N.block(OB, 'def SmallBox')}
-    N.build('yangmills', 'The Yang–Mills gap', CITED, BODY, SCRIPT, [('def-s', 'What a gap is'), ('where-s', 'Where it is proved'), ('two-s', 'Two dimensions'), ('box-s', 'One box'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('yangmills', 'The Yang–Mills gap', CITED, BODY, SCRIPT, [('def-s', 'What a gap is'), ('where-s', 'Where it is proved'), ('two-s', 'Two dimensions'), ('box-s', 'One box'), ('weak-s', 'Weak coupling'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':

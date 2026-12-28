@@ -10,6 +10,11 @@ Tom 2026-12-28: "update", "yeah new stuff proved". Six stories, each a picture c
   4. Light and gluons (FreeTurns, CurvatureBite, CellDefect, ColourClimb): what a turn costs, what an unfolding takes, and the defect of a cell.
   5. The doubling ladder (DoublingLadder): drawn on unfold.html.
   6. Collatz (Collatz/*): a word, its loop point, its gap, and the primes where it fails to close.
+Tom 2026-12-28, "update the viewer based on the recent commits": the afternoon's Lean added to the same page.
+  7. The Weil form (SerreLaw/JointLaw, FixedPair, WeilJoin): the networks' limit, and the primes' potential V(w) drawn from Pólya's Φ and Λ.
+  8. Hysteresis (Hysteresis/*): the double well of the AdS₅ hole at a temperature on a slider; the band, Bose condensation, the flux average.
+  9. Purity (OneFrobenius, TateTrace, WeilRoots, PhaseJoin, HurwitzWeil, TauSheaf, PotentialJoin, TrialityJoin, SqrtNegSeven), in words;
+     Yang–Mills (OneTorusChain, CircleTime, BoundedExcess), in words; Steiner's one-run theorem (Collatz/OneRun*), with 3^k in binary.
 
 Read on every run: the theorems and their docstrings from the Lean files in CITED, and the formulas the page draws (`need`), so the generator
 stops when Lean no longer states one. Statuses from dag/viewer/dec28.axioms.out, which `--axioms` rewrites with `#print axioms` on
@@ -28,15 +33,33 @@ W = 'Vendor/Whole/'
 CITED = {
     'net': [('Dec27/PastExtremal/EntryMult', ['serreMoments_supersingular', 'entry_eq_rootMult']), ('Dec27/PastExtremal/HeckeRelation', ['resultant_eq']),
             ('Dec27/PastExtremal/TraceBound', ['every_level_trace_le']), ('Dec27/PastExtremal/Root', ['every_level_root'])],
+    'wform': [('Dec28/SerreLaw/Coprime', ['resultant_coprime', 'pairTrace']), ('Dec28/SerreLaw/JointLaw', ['jointLaw']), ('Dec28/SerreLaw/FixedPair', ['fixedPair_error']),
+             ('Dec28/SerreLaw/TwistedGram', ['abs_netError_le', 'twistedTraceGram_tendsto']), ('Dec28/SerreLaw/PolyaEdge', ['twistedTraceGram_tendsto_window']),
+             ('Dec28/SerreLaw/WeilJoin', ['weilForm_eq_primePotential', 'rh_iff_network'])],
     'frob': [('Dec28/FrobeniusCount/FixedPoints', ['frobeniusTrace_eq_traceOfFrobenius']), ('Dec27/CMTorus/HodgeTateCurves', ['frey_corner', 'frey_tate_deuring', 'abc_frey_corners']),
-             ('Dec28/FrobeniusCount/UnitRoot', ['curve_unit_root', 'frey_tateParameter'])],
+             ('Dec28/FrobeniusCount/UnitRoot', ['curve_unit_root', 'frey_tateParameter']), ('Dec28/FrobeniusCount/TateTrace', ['trace_frobenius_tateModule']),
+             ('Dec28/OneFrobenius/HoleCohomology', ['lefschetz_tate_pow', 'vacuum_kerrDelta', 'count_eq_mass_deficit']),
+             ('Dec28/WeilRoots/WeilRoots', ['isPure_of_inCohomology']), ('Dec28/PhaseJoin/PhaseJoin', ['artin_isPure']),
+             ('Dec28/HurwitzWeil/HurwitzWeil', ['hurwitz_satoTate_of_weil']), ('Dec28/TauSheaf/TauSheaf', ['ramanujan_of_sheaf']),
+             ('Dec28/PotentialJoin/PotentialJoin', ['tau_local_on_line']), ('Dec28/TrialityJoin/TrialityJoin', ['ramanujanExponent_sixth']),
+             ('Dec28/SqrtNegSeven/SqrtNegSeven', ['exists_cm7_omega', 'exists_cm7_sqrt_neg_seven']),
+             ('Dec28/SqrtNegSeven/Cm7Split', ['hasse_f3375_iff', 'deuring_criterion_neg3375', 'deuring_criterion_16581375']), ('Nov21/ClosedPolynomial/ClosedPolynomial', ['ssRootsTwo_eq_coins'])],
     'hodge': [('Dec27/CMTorus/HodgeInv', ['hodge_classes_generated_by_divisors_all', 'Hdg_one_noncm'])],
+    'band': [('Dec28/Hysteresis/DoubleWell', ['bistable_iff', 'band_eq', 'window_is_strip', 'latent']), ('Dec28/Hysteresis/Ladder', ['rh_iff_band_rungs', 'ladder_loop']),
+             ('Dec28/Hysteresis/Bose', ['gas_condenses_at_barrier', 'vacuum_condenses']), ('Dec28/Hysteresis/FluxAverage', ['flux_average']),
+             ('Dec28/Hysteresis/HeilmannLieb', ['real_roots', 'no_hole'])],
     'gauge': [('Dec28/FreeTurns/LightAndGluons', ['light_free', 'su2_angle_iff', 'su2_angle_cost']), ('Dec28/CurvatureBite/SharpStep', ['peak_step_sharp', 'steps_sharp', 'gap_after_sharp']),
               ('Dec28/CurvatureBite/Flat', ['light_stays']), ('Dec28/CellDefect/Cell', ['density_glue', 'defect_wins', 'cell_running', 'flat_iff']),
-              ('Dec27/ColourClimb/StringAllN', ['tension_all_N']), ('Dec27/WallDrop/OneTwist', ['one_twist'])],
+              ('Dec27/ColourClimb/StringAllN', ['tension_all_N']), ('Dec27/WallDrop/OneTwist', ['one_twist']),
+              ('Dec28/OneTorusChain/ChainSU3', ['chain_su3']), ('Dec28/OneTorusChain/Family', ['far_iff_periodRate']),
+              ('Dec28/CircleTime/WordEnergy', ['uniformTime_of_normalised']), ('Dec28/CircleTime/FieldModulus', ['continuumCore_of_gap']),
+              ('Dec28/CircleTime/CouplingFloor', ['critical_of_slope']), ('Dec28/CircleTime/SlopeRefused', ['not_coreAt_of_slope', 'coreAt_tendsto_zero']),
+              ('Dec28/BoundedExcess/BoundedExcess', ['uniformGap_of_boundedExcess', 'window_of_boundedExcess']),
+              ('Dec28/BoundedExcess/TheirLattice', ['cubeZ_su_eq_boxZ', 'cubeBoundAt_iff_theirs']), ('Dec28/BoundedExcess/CubeGap', ['cubeDefect_le_of_cubeBoundAt', 'gap_of_passage'])],
     'ladder': [('Dec27/DoublingLadder/Ladder', ['doubling_ladder', 'step_stops'])],
     'collatz': [('Dec27/Collatz/CycleRuns', ['cycle_runs']), ('Dec27/Collatz/Words', ['density_not_drops']), ('Dec27/Collatz/EigenLattice', ['cycle_iff_balanced', 'mem_loop_legs_iff']),
-                ('Dec27/Collatz/Conjecture', ['collatz_iff'])],
+                ('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/OneRunSteiner', ['steiner', 'one_run_no_cycle']),
+                ('Dec27/Collatz/LoopDen', ['cycle_iff_den_one']), ('Dec27/Collatz/LoopBench', ['same_count_test'])],
     'weil': [('Dec27/WeilCurves/WeilCurves', ['weilConjectures_curve'])],
 }
 FILES = [W + f + '.lean' for g in CITED.values() for f, _ in g]
@@ -72,6 +95,11 @@ def main():
     need(W + 'Dec28/CellDefect/Cell.lean', '4 - 2 * (x * (1 - x)) - f * (x ^ 2 + (1 - x) ^ 2) - s * (x * (1 - x))')
     need(W + 'Dec27/Collatz/CycleDivide.lean', 'if ε k then 3 * patGap ε k + 2 ^ k else patGap ε k')
     need(W + 'Dec27/Collatz/CycleGap.lean', 'if n % 2 = 0 then n / 2 else (3 * n + 1) / 2')
+    need('Definitions/Def_RH_Thesis_Polya.lean', '(2 * Real.pi ^ 2 * (n : ℝ) ^ 4 * Real.exp (9 * u / 2)',
+         '- 3 * Real.pi * (n : ℝ) ^ 2 * Real.exp (5 * u / 2)) * Real.exp (-(Real.pi * (n : ℝ) ^ 2 * Real.exp (2 * u)))')
+    need(W + 'Dec28/SerreLaw/WeilJoin.lean', 'Λ n / Real.sqrt (n : ℝ) * ((Phi (w + Real.log (n : ℝ)) + Phi (w - Real.log (n : ℝ))) / Phi w)')
+    need(W + 'Dec14/HorizonFreeEnergy/HorizonFreeEnergy.lean', '3 / 2 * offShell 4 lam ρ = 3 / 4 * ρ ^ 2 - lam / 2 * ρ ^ 3 + 3 / 4 * ρ ^ 4')
+    need(W + 'Dec27/Collatz/OneRunPrime.lean', 'def oneRun (k : ℕ) (i : ℕ) : Bool := decide (i < k)')
     cwd = os.getcwd()
     os.chdir(ROOT)
     import cuspview
@@ -97,8 +125,9 @@ def main():
     body = body.replace('__COUNT__', f'{count:,}').replace('__N__', str(len(T))).replace('__ROWS__', rows)
     footer = ('Generated by <span class="mono">scripts/dec28view.py</span>. Theorems and formulas are read from the Lean files on every run; axioms from '
               '<span class="mono">dag/viewer/dec28.axioms.out</span>. The numbers in the pictures are computed in this page: pictures, not receipts.')
-    out = RL.page('dec28.html', 'New in Lean: 27 and 28 December', [('net', 'Serre’s law'), ('frob', 'One Frobenius'), ('hodge', 'Hidden classes'), ('gauge', 'Light and gluons'),
-                                                                     ('ladder', 'The ladder'), ('collatz', 'Collatz'), ('all', 'The theorems')], body, footer, blob, SCRIPT)
+    out = RL.page('dec28.html', 'New in Lean: 27 and 28 December', [('net', 'Serre’s law'), ('weil', 'The Weil form'), ('frob', 'One Frobenius'), ('hodge', 'Hidden classes'),
+                                                                     ('band', 'Hysteresis'), ('gauge', 'Light and gluons'), ('ladder', 'The ladder'), ('collatz', 'Collatz'),
+                                                                     ('all', 'The theorems')], body, footer, blob, SCRIPT)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(out)
     print(f'dec28: {len(T)} theorems named, all on the standard axioms; {len(L)} levels; {count} theorems in the two days; wrote dag/viewer/dec28.html ({len(out) // 1024} KB)')
@@ -136,7 +165,9 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   <h2>What two days proved</h2>
   <p class="lede">__COUNT__ theorems went into the tree on 27 and 28 December. This page draws the __N__ that carry the story. Each one rests on Lean's three
   standard axioms and nothing else. The two big ones: the supersingular networks fill their band by Serre's law, with no hypothesis left,
-  and every Frobenius of an elliptic curve is a point of the same half-plane as a spinning hole.</p>
+  and every Frobenius of an elliptic curve is a point of the same half-plane as a spinning hole. The afternoon of the 28th added more: the networks
+  carry the Weil form, the band between Ramanujan's bound and the vacuum is a hysteresis loop, Collatz has no loop with one run of odd steps but 1 → 2 → 1, Alpöge and Sussman's
+  lattice is ours, and the curve of discriminant −7 carries (1 + √−7)/2.</p>
 </section>
 
 <section id="net">
@@ -153,6 +184,25 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   <p class="not">The picture pools the 58 levels whose networks the tree holds in full. They are small, so the bars are rough. The theorem is about the limit.</p>
 </section>
 
+<section id="weil">
+  <h2>The networks carry the Weil form</h2>
+  <p class="lede">Serre's law now holds for two primes at once. The modular polynomials multiply at coprime levels, Res(Φ<sub>M</sub>, Φ<sub>N</sub>) = Φ<sub>MN</sub> over ℤ ({{resultant_coprime}}),
+  so on the networks the normalised trace of c<sub>a</sub>(T<sub>q</sub>) c<sub>b</sub>(T<sub>r</sub>) tends to 0 unless a = b = 0 ({{pairTrace}}), and the frequencies of the steps at 2 and at 3 on the same network
+  become independent, each with its own law ({{jointLaw}}). The one arithmetic
+  input that the thesis left as an external input, the fixed-pair limit, is a theorem on the actual networks: the normalised trace of two cyclic steps tends to the number of non-backtracking walks of
+  that length on the tree when the two are the same, and to 0 when they differ ({{fixedPair_error}}).</p>
+  <p class="lede"><b>The thesis's consumer, without its tower.</b> The step that uses the fixed-pair limit needs a Ward bound and a summable majorant, and nothing of the tower the thesis built it on. On the
+  networks the class error is at most 20mn for prime powers m, n below the level ({{abs_netError_le}}), so for every summable family of edge vectors the networks' twisted V-trace Gram tends to the
+  diagonal prime packing ({{twistedTraceGram_tendsto}}). On the thesis's Pólya edges, built on the tree's own kernel Φ, that limit is the prime side of Weil's explicit formula, for every window
+  ({{twistedTraceGram_tendsto_window}}).</p>
+  <p class="lede"><b>From there to the Riemann hypothesis.</b> One square opened per prime turns the tree's
+  Weil form into the networks' energy, the pole and archimedean terms, and a single potential of the primes ({{weilForm_eq_primePotential}}):
+  W(g) = archPart(g) + E(g/Φ) − ∫ g(w)² V(w) dw, with V(w) = Σ Λ(n)/√n · (Φ(w + log n) + Φ(w − log n))/Φ(w). The Riemann hypothesis holds exactly when, for every window g, the networks'
+  limit is at least the diagonal energy less the archimedean part ({{rh_iff_network}}).</p>
+  <div class="two"><div class="chart"><h4>The primes' potential V(w), computed here from Φ and Λ</h4><div id="pot"></div></div><div class="card" id="potf"></div></div>
+  <p class="not">The inequality holds because the Riemann hypothesis is a theorem of the tree. That the networks' energy alone bounds the potential, without it, is not proved.</p>
+</section>
+
 <section id="frob">
   <h2>There is one Frobenius</h2>
   <p class="lede">Take the Frey curve y² = x(x − A)(x + B) and count its points at a prime. The count gives a number, the trace. It is the same number that
@@ -164,6 +214,20 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
     <div class="card" id="freyf"></div></div>
   <p class="lede"><b>What it gives.</b> At every ordinary prime, each class that Frobenius fixes on any power of the curve is built from divisors: Tate's theorem ({{frey_tate_deuring}}). The primes with no corner are the odd primes
   that divide ABC, and abc bounds the discriminant by their product ({{abc_frey_corners}}). There the curve has a different fixed point, and both kinds are Banach's ({{curve_unit_root}}, {{frey_tateParameter}}).</p>
+  <p class="lede"><b>One Frobenius in every degree.</b> On the ℓ-adic Tate module Frobenius has the characteristic polynomial X² − a_p X + p, the same for every ℓ ≠ p ({{trace_frobenius_tateModule}}), and the number of
+  points over every 𝔽_{pⁿ} is 1 − trace + determinant, one term for each degree ({{lefschetz_tate_pow}}). In the tree's holes the vacuum is H⁰ ⊕ H² ({{vacuum_kerrDelta}}), a state is H¹, and the number
+  of points is the mass the state lacks ({{count_eq_mass_deficit}}).</p>
+  <p class="lede"><b>Purity.</b> The Weil conjectures, in the form AxiomMath proves them, give the three root conditions of Alpöge's route to purity once the Frobenius roots occur in a variety's
+  cohomology ({{isPure_of_inCohomology}}). Where the roots are roots of unity nothing is needed: Artin representations are pure ({{artin_isPure}}). The same pattern gives Sato–Tate for the angles of
+  the Hurwitz quaternions from the Weil conjectures and one occurrence ({{hurwitz_satoTate_of_weil}}), and Ramanujan's bound for τ from Weil II for the tenth symmetric power of the elliptic curves
+  with the tower identity ({{ramanujan_of_sheaf}}). In the charged gas each of these says that a chemical potential is imaginary; for τ, that its local factor's zeros are on the line
+  ({{tau_local_on_line}}). Triality's symmetric cube gives every Satake parameter of every wave the exponent 1/6 that Root I's door asks ({{ramanujanExponent_sixth}}), and the sorry in the record's
+  Hasse invariant at j = −3375 is gone. Divide y² = x³ − 35x − 98 by a point of order 2 and the curve comes back, so the quotient is an endomorphism of degree 2; a degree, the positivity of the
+  degree form and one fixed point of order 2 make it a root of ω² − ω + 2, that is (1 + √−7)/2 ({{exists_cm7_omega}}), and 2ω − 1 squares to −7 ({{exists_cm7_sqrt_neg_seven}}). Deuring's criterion then
+  holds both ways ({{hasse_f3375_iff}}), for j = −3375 and for j = 16581375 ({{deuring_criterion_neg3375}}, {{deuring_criterion_16581375}}), and the supersingular roots of Φ₂(X, X) are counted by the coin
+  formula at every prime q ≥ 5, q ≠ 7 ({{ssRootsTwo_eq_coins}}). The positivity used is Hasse's, the same t² &lt; 4n that puts Frobenius on its circle, here with n = 2.</p>
+  <p class="not">Each purity statement has an input that is named and not proved: the Weil conjectures themselves (AxiomMath's theorem, through a port not yet in the tree), the roots' occurrence in
+  cohomology, the Sym¹⁰ sheaf with its tower identity, the cube lift. They are hypotheses of the theorems, stated in Lean.</p>
 </section>
 
 <section id="hodge">
@@ -175,6 +239,23 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   <div class="two"><div class="chart"><div class="gridn" id="hgrid"></div></div><div class="card" id="hf"></div></div>
   <p class="lede">Off the corners the divisors are the D's and nothing else ({{Hdg_one_noncm}}).</p>
   <p class="not">Here and in the section above, the classes live in the exterior algebra that models the cohomology of the torus, with Frobenius acting on it. That the model is the cohomology is classical, cited and not proved in the tree.</p>
+</section>
+
+<section id="band">
+  <h2>Hysteresis on the band</h2>
+  <p class="lede">Hold a black hole of anti-de Sitter space at a temperature λ and let its size vary. Its free energy has one well, empty space, up to Ramanujan's bound 2√q, and two wells above it
+  ({{bistable_iff}}). The hole's well is the higher one up to the trivial eigenvalue q + 1, so the band where the system can stay in either phase is exactly the spectral gap,
+  2√q &lt; λ &lt; q + 1 ({{band_eq}}). In the spectral parameter it is the right half of the critical strip, ½ &lt; s &lt; 1 ({{window_is_strip}}), and at q + 1 the free energy has a corner: the
+  transition is of first order ({{latent}}).</p>
+  <div class="controls"><div class="ctl"><label for="wl">temperature λ = <b id="wlv"></b></label><input id="wl" type="range" min="2.6" max="3.4" step="0.005" value="2.93"></div></div>
+  <div class="two"><div class="chart"><h4>The free energy of a hole of radius ρ in AdS₅ (q = 2), held at the temperature λ</h4><div id="well"></div></div><div class="card" id="wellf"></div></div>
+  <p class="lede"><b>Where it wires.</b> On the fold ladder the band is the corner where the Riemann hypothesis is decided ({{rh_iff_band_rungs}}), and the gauge theory on S³ closes the loop at the rung
+  D = 4, where its Polyakov loop goes massless ({{ladder_loop}}). Bose condensation sits on the edges: the primon gas of λ condenses when its fugacity reaches the small hole, the barrier between the
+  wells ({{gas_condenses_at_barrier}}), and a network whose other eigenvalues are within Ramanujan's bound condenses onto its vacuum as it cools, at the rate 2√q/(q + 1) ({{vacuum_condenses}}).
+  Averaged over a ℤ₂ flux on every edge, a network's characteristic polynomial is its matching polynomial ({{flux_average}}); its roots are real, by Heilmann and Lieb ({{real_roots}}), and for
+  degree at most q + 1 none of them holds a metastable hole ({{no_hole}}).</p>
+  <p class="not">The band is where Ramanujan's bound and the Riemann hypothesis say no wave sits; what is proved here is the shape of the landscape and the joins, not either bound. More on its own page:
+  <a href="hysteresis.html">hysteresis and condensation</a>.</p>
 </section>
 
 <section id="gauge">
@@ -190,7 +271,19 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   <p class="lede">On a cell of the amplituhedron the gluons' copies fail to agree. The defect beats the screening at least eight to one at every point ({{density_glue}}, {{defect_wins}}), and it adds up to 11/3
   ({{cell_running}}). It vanishes everywhere only for four fermions and six scalars, the amplituhedron's own theory ({{flat_iff}}).</p>
   <p class="lede"><b>And the string.</b> At strong coupling the string between two quarks weighs one quark link for each unit of length, with one threshold for every number of colours from three up and every slice ({{tension_all_N}}).</p>
-  <p class="not">That the cell's sum is the running of the coupling is physics, not a Lean theorem. The unfolding step is exact in two dimensions and an approximation in four, so the gap here belongs to the unfolded theory. The gap of the full four-dimensional lattice at weak coupling is still open. What is new there is one twist that loses something at every doubling, by an amount set by the mean plaquette ({{one_twist}}).</p>
+  <p class="lede"><b>Since the morning.</b> The open part of the chain for SU(3) is one input: on each large torus at its own coupling, time slices half a period apart are nearly independent, and that
+  gives a gap in physical units ({{chain_su3}}). It is the same statement as the period rate that the door in ym_gap asks ({{far_iff_periodRate}}). On the circle, continuity in time uniform in the
+  number of points is a theorem for insertions of slope C/g, with no bound on the couplings ({{uniformTime_of_normalised}}); the continuum core follows from a uniform gap with the two clauses of the
+  limit ({{continuumCore_of_gap}}), and bounded slopes would need a critical point of the lattice at a finite coupling ({{critical_of_slope}}). No limit with bounded
+  slopes meets the clauses of the continuum core ({{not_coreAt_of_slope}}), and with slopes C/g they force the couplings to 0 ({{coreAt_tendsto_zero}}): what is left is the class where uniform time is
+  the theorem above. The continuum core itself is neither proved nor refuted. With Alpöge and Sussman's cube bound as a hypothesis
+  (proved in their repository, not built here), the finite-size correction is at most one constant at every large β: below 1/1280 the gap holds ({{uniformGap_of_boundedExcess}}), and otherwise the
+  correction lies in one interval ({{window_of_boundedExcess}}). The hypothesis is about our lattice with no translation left: their partition function at SU(N), restated from their files
+  word for word, is our boxZ on every torus (ℤ/L)⁴ and at every β ({{cubeZ_su_eq_boxZ}}), so their cube bound at SU(N) is our CubeBoundAt ({{cubeBoundAt_iff_theirs}}). At twice the side it is
+  exactly the two-cube defect of the tree's one-box criterion, with no infinite volume ({{cubeDefect_le_of_cubeBoundAt}}). So with one constant K at every large β and K n⁴ below 1/1280, the transfer
+  operator has a mass m per passage block, the same m at every large β ({{gap_of_passage}}). Read with their passage scale, the block is a fixed physical length and the mass a continuum gap; whether
+  the constant is that small is the open question.</p>
+  <p class="not">That the cell's sum is the running of the coupling is physics, not a Lean theorem. The unfolding step is exact in two dimensions and an approximation in four, so the gap here belongs to the unfolded theory. The gap of the full four-dimensional lattice at weak coupling is still open. What is new there is one twist that loses something at every doubling, by an amount set by the mean plaquette ({{one_twist}}). Tested the same day and set aside, in NumPy and not in Lean: a curvature bound on the space of fields with the frames divided out stays positive only up to a coupling of order ½ on periodic lattices, which the tree's two-fifths gap already reaches. A bound that holds at every field cannot reach weak coupling at all, since there the gap in lattice units has to go to 0.</p>
 </section>
 
 <section id="ladder">
@@ -208,7 +301,13 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   <div class="two"><div class="chart"><h4>The loop along this word, in height (log scale)</h4><div id="loop"></div></div><div class="card" id="loopf"></div></div>
   <p class="lede"><b>What is proved.</b> The loop is a change of the plane's grid, and it is a whole-number loop exactly when the change is balanced ({{cycle_iff_balanced}}). The primes that block it are those of the gap where one
   sum fails to vanish ({{mem_loop_legs_iff}}). A loop with r runs of odd steps has a bounded length for each r ({{cycle_runs}}), and almost every number drops below where it started ({{density_not_drops}}).</p>
-  <p class="not">The conjecture itself is open. It is exactly two statements, no second loop and no escape ({{collatz_iff}}), and neither is proved here.</p>
+  <p class="lede"><b>One run of odd steps.</b> A loop of one run of k odd steps followed by even ones needs the binary expansion of 3^k to begin with k ones. That happens at k = 1, the loop 1 → 2 → 1,
+  and, by Steiner's argument with 29 convergents of log 3/log 2 checked in the kernel, at no other k: no other loop has one run ({{steiner}}, {{one_run_no_cycle}}). Behind it, the loop point is one
+  rational number, and a pattern carries a whole-number loop exactly when it is a whole number ({{cycle_iff_den_one}}); no count of the steps decides that, as two patterns with the same counts show
+  ({{same_count_test}}).</p>
+  <div class="controls"><div class="ctl"><label for="rk">k = <b id="rkv"></b></label><input id="rk" type="range" min="1" max="60" value="5"></div></div>
+  <div class="card" id="runf"></div>
+  <p class="not">The conjecture itself is open. It is exactly two statements, no second loop and no escape ({{collatz_iff}}), and neither is proved here. Loops with two or more runs are not ruled out.</p>
 </section>
 
 <section id="all">
@@ -311,7 +410,35 @@ function drawWord(){ $('word').innerHTML = WD.map((b, i) => `<button type="butto
 $('wm').addEventListener('click', () => { if (WD.length > 1){ WD.pop(); drawWord(); } }); $('wp').addEventListener('click', () => { if (WD.length < 24){ WD.push(0); drawWord(); } });
 $('w1').addEventListener('click', () => { WD = [1, 0]; drawWord(); }); $('w2').addEventListener('click', () => { WD = [1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0]; drawWord(); }); $('w3').addEventListener('click', () => { WD = [1, 1, 0, 0, 0]; drawWord(); });
 
-drawNet(); drawFrey(); drawHodge(); drawBite(); drawWord();
+// ---- 7. the primes' potential: Φ (RH.Thesis.Polya.Phi, even by HZero.polya_even_vendored, so summed at |u|), V(w) = Σ Λ(n)/√n (Φ(w + log n) + Φ(w − log n))/Φ(w)
+{ const Phi = u => { u = Math.abs(u); let s = 0; for (let n = 1; n < 40; n++){ const n2 = n * n; s += (2 * Math.PI ** 2 * n2 * n2 * Math.exp(4.5 * u) - 3 * Math.PI * n2 * Math.exp(2.5 * u)) * Math.exp(-Math.PI * n2 * Math.exp(2 * u)); } return s; };
+  const vm = n => { for (let p = 2; p <= n; p++) if (n % p === 0){ let m = n; while (m % p === 0) m /= p; return m === 1 ? Math.log(p) : 0; } return 0; }, LAM = Array.from({length: 400}, (_, n) => n < 2 ? 0 : vm(n));
+  const V = w => { let s = 0; for (let n = 2; n < 400; n++) if (LAM[n]) s += LAM[n] / Math.sqrt(n) * (Phi(w + Math.log(n)) + Phi(w - Math.log(n))); return s / Phi(w); };
+  const pts = Array.from({length: 91}, (_, i) => { const w = (i - 45) / 50; return [w, V(w)]; });
+  plot($('pot'), {w: 620, h: 300, x: {min: -0.9, max: 0.9, label: 'w', ticks: [-0.8, -0.4, 0, 0.4, 0.8]}, y: {min: 1e-3, max: 1e5, log: true, label: 'V(w)', ticks: [1e-2, 1, 1e2, 1e4], fmt: v => v >= 1 ? num(v) : String(v)}, aria: 'the potential of the primes',
+    series: [{pts, line: true, r: 0, color: 'var(--s1)'}, {pts: pts.filter((_, i) => i % 5 === 0).map(p => [p[0], p[1], `w = ${p[0].toFixed(2)}: V = ${+p[1].toPrecision(4)}`]), color: hov, r: 7}]});
+  $('potf').innerHTML = `<div class="kv"><span>at w = 0</span><b>${V(0).toFixed(4)}</b><span>at w = ±0.5</span><b>${V(0.5).toFixed(2)}</b><span>at w = ±0.8</span><b>${num(Math.round(V(0.8)))}</b><span>symmetric</span><b>V(−w) = V(w), as Φ is even</b><span>prime powers used</span><b>below 400; more change nothing visible</b></div>
+    <p class="note" style="margin:10px 0 0">V is nonnegative and even, as the theorem says. It is small near w = 0 and grows faster than any exponential away from it: there Φ(w) is tiny while a shifted copy Φ(w − log n) falls near 0.</p>`; }
+
+// ---- 8. the double well: offShell 4 λ ρ = ρ²/2 − λρ³/3 + ρ⁴/2 (offShell_ads5, times 2/3), q = 2: the edge 2√2, the vacuum 3, the holes (λ ± √(λ² − 8))/4
+function drawWell(){ const l = +$('wl').value, e = 2 * Math.SQRT2; $('wlv').textContent = l.toFixed(3);
+  const F = r => r * r / 2 - l * r ** 3 / 3 + r ** 4 / 2, D = l * l - 8, sm = (l - Math.sqrt(Math.max(D, 0))) / 4, lg = (l + Math.sqrt(Math.max(D, 0))) / 4;
+  const top = Math.max(0.05, 2.4 * F(D > 0 ? sm : 1 / Math.SQRT2)), all = Array.from({length: 151}, (_, i) => [i / 100, F(i / 100)]), bot = Math.min(-0.02, 1.3 * Math.min(...all.map(p => p[1]))), pts = all.filter(p => p[1] <= top);
+  const S = [{pts, line: true, r: 0, color: 'var(--s1)'}, {pts: [[0, 0, 'empty space: free energy 0']], r: 5.5, color: 'var(--s3)'}];
+  if (D > 0) S.push({pts: [[sm, F(sm), `the barrier, the small hole ρ₋ = ${sm.toFixed(3)}: ${F(sm).toFixed(4)}`]], r: 5, color: 'var(--muted)'}, {pts: [[lg, F(lg), `the large hole ρ₊ = ${lg.toFixed(3)}: ${F(lg).toFixed(4)}`]], r: 6.5, color: 'var(--s2)'});
+  plot($('well'), {w: 620, h: 300, x: {min: 0, max: 1.5, label: 'radius ρ of the hole'}, y: {min: bot, max: top, label: 'free energy'}, aria: 'the free energy of the hole at this temperature', series: S});
+  const at3 = Math.abs(l - 3) < 1e-6, phase = l <= e ? 'one well: only empty space' : at3 ? 'two wells, level: coexistence' : l < 3 ? 'two wells; the hole is metastable, above empty space' : 'two wells; the hole is the stable phase';
+  $('wellf').innerHTML = `<div class="kv"><span>Ramanujan's bound</span><b>2√2 = ${e.toFixed(4)}</b><span>the vacuum</span><b>q + 1 = 3</b><span>at λ = ${l.toFixed(3)}</span><b>${phase}</b>${D > 0 ? `<span>the holes</span><b>ρ₋ = ${sm.toFixed(3)}, ρ₊ = ${lg.toFixed(3)}</b><span>in the strip</span><b>s = ${(1 + Math.log2(lg)).toFixed(3)}, from ρ₊ = 2^(s − 1)</b>` : ''}</div>
+    <p class="note" style="margin:10px 0 0">Slide across 2.83 and 3: the second well appears at Ramanujan's bound and drops below empty space at the vacuum. In between, the system keeps the phase it came from.</p>`; }
+$('wl').addEventListener('input', drawWell);
+
+// ---- 9. one run of odd steps: a loop needs 3^k to begin with k ones in binary (one_run_cycle_bits); Steiner: only k = 1
+function drawRun(){ const k = +$('rk').value; $('rkv').textContent = k; const b = (3n ** BigInt(k)).toString(2), c = b.match(/^1*/)[0].length, show = b.slice(0, Math.min(b.length, k + 24));
+  $('runf').innerHTML = `<div class="mono" style="font-size:14px;overflow-wrap:anywhere;margin-bottom:8px"><span style="color:var(--s1);font-weight:700">${show.slice(0, k)}</span>${show.slice(k)}${b.length > show.length ? '…' : ''}</div>
+    <div class="kv"><span>3^${k} in binary</span><b>${b.length} digits, beginning with ${c} one${c === 1 ? '' : 's'}</b><span>a loop of one run of ${k} odd step${k === 1 ? '' : 's'}</span><b>${c >= k ? (k === 1 ? 'there is one: 1 → 2 → 1' : 'the digits allow it') : `ruled out: it would need ${k} leading ones`}</b></div>`; }
+$('rk').addEventListener('input', drawRun);
+
+drawNet(); drawFrey(); drawHodge(); drawBite(); drawWord(); drawWell(); drawRun();
 '''
 
 if __name__ == '__main__':

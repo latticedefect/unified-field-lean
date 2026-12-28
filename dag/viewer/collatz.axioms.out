@@ -23,4 +23,8 @@
 'RH.Collatz.holo_trace_eq_of_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.cycle_iff_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.brandt_cycle_class_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 9113 MB, largest Lean process 7636 MB, 120 s compiling, done
+'RH.Collatz.no_leading_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Collatz.steiner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Collatz.one_run_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Collatz.same_count_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 18399 MB, largest Lean process 10129 MB, 54 s compiling, done

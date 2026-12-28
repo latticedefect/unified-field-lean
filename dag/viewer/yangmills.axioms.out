@@ -24,4 +24,13 @@
 'RH.HurwitzGauge.hurwitz_fourD_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HurwitzGauge.hurwitz_loop_fourD' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeTurns.light_and_gluons' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 20527 MB, largest Lean process 7087 MB, 20 s compiling, done
+'RH.CubeExcess.boundedExcess_of_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CubeExcess.uniformGap_of_boundedExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CubeExcess.window_of_boundedExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CubeExcess.Theirs.cubeZ_su_eq_boxZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CubeExcess.Theirs.cubeBoundAt_iff_theirs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CubeExcess.cubeDefect_le_of_cubeBoundAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CubeExcess.gap_of_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneTorusChain.chain_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneTorusChain.far_iff_periodRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 25370 MB, largest Lean process 7101 MB, 14 s compiling, done

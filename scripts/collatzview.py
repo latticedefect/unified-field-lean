@@ -14,7 +14,8 @@ CITED = [('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/CycleDiv
          ('Dec27/Collatz/CycleTwoLogs', ['cycle_least_twoLogs']), ('Dec27/Collatz/CycleAbc', ['cycle_least_le_abc']), ('Dec27/Collatz/CycleGapPrimes', ['gersonides', 'nontrivial_cycle_prime']),
          ('Dec27/Collatz/CycleProduct', ['trivial_repeat_runs']), ('Dec27/Collatz/Words', ['terras', 'sum_pow_odd', 'collatz_iff_drops', 'least_not_drops', 'density_not_drops']),
          ('Dec27/Collatz/LoopPoint', ['drops_iff_loop', 'collatz_iff_loop']), ('Dec27/Collatz/Holonomy', ['holo_trace_eq_of_count']), ('Dec27/Collatz/EigenLattice', ['cycle_iff_balanced']),
-         ('Dec27/Collatz/CycleBrandt', ['brandt_cycle_class_unconditional'])]
+         ('Dec27/Collatz/CycleBrandt', ['brandt_cycle_class_unconditional']), ('Dec27/Collatz/OneRunSteiner', ['no_leading_ones', 'steiner', 'one_run_no_cycle']),
+         ('Dec27/Collatz/LoopBench', ['same_count_test'])]
 
 BODY = r'''
 <style>#word{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0} #word button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px var(--sans);cursor:pointer} #word button.o{background:var(--s2);border-color:var(--s2);color:#fff} #word button.e{background:var(--s1);border-color:var(--s1);color:#fff}</style>
@@ -56,7 +57,10 @@ BODY = r'''
     <li>Whatever the number of runs, the smallest element is bounded in terms of K ({{cycle_least_twoLogs}}), and, for every δ &gt; 0, in terms of 2<sup>δK</sup> by OpenAI's abc ({{cycle_least_le_abc}}).</li>
     <li>2<sup>K</sup> − 3<sup>m</sup> = 1 only for 4 − 3 and 2 − 1, by Levi ben Gershon in 1343 ({{gersonides}}). So every loop other than 1 → 2 → 1 has a prime p ≥ 5 dividing its gap, and at that prime a certain sum over the odd steps must vanish ({{nontrivial_cycle_prime}}).</li>
   </ul>
-  <p class="lede">None of this rules out a second loop. Steiner showed in 1977 that one run gives only 1 → 2 → 1. That last step is a finite check, and it is not in the tree.</p>
+  <p class="lede"><b>One run is settled.</b> A loop of one run of k odd steps needs the binary expansion of 3<sup>k</sup> to begin with k ones. The bound above leaves k ≤ 1.7 · 10¹³, and Steiner's
+  argument of 1977 closes that range: from log 2 and log(3/2) to 36 digits and the 29 convergents of log 3/log 2, each checked in the kernel, 3<sup>k</sup> never begins with k ones for
+  2 ≤ k ≤ 1.7 · 10¹³ ({{no_leading_ones}}). So the only loop with one run is 1 → 2 → 1 ({{steiner}}, {{one_run_no_cycle}}). Two or more runs are open, and no count of the steps decides them: two patterns
+  with the same counts, the same traces of every power of the holonomy and the same characteristic polynomial differ, one carrying a whole-number loop and the other not ({{same_count_test}}).</p>
 </section>
 
 <section id="fall-s">
