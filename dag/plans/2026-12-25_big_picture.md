@@ -4979,3 +4979,17 @@ Tom: "Primes of the gap", "Write S ≡ 0 mod p for each prime p of 2^K − 3^m i
 **What is proved.** Along a Collatz loop, the plain staircase of `×3/2` and `÷2` has a height at each step. Add up one over the height at every odd step: over the rationals that sum is the loop's start times `3(2^K/3^m − 1)` (`cycle_heights`), and modulo each prime of the gap `2^K − 3^m` it is zero (`cycle_heights_mod`). The gap is `1` only when `2^K = 3^m + 1`, which happens only for `K = 2`, `m = 1` (Levi ben Gershon, 1343; `gersonides`), and that is the loop `1 → 2 → 1` (`cycle_gap_one`). Every other loop needs a prime of at least 5 dividing its gap at which the reciprocal heights cancel (`nontrivial_cycle_prime`).
 
 **What is not proved.** A prime at which they cannot cancel. That would rule a loop out.
+
+### 10.145 The 27th, LXVI: the string's tension on every thickness
+
+Tom: "go for it make sure you use what we have". `ColourClimb/{CentreSheets, StringThick}` (37 new theorems, 157 in the folder, standard axioms, built under memguard).
+
+**What was missing.** 10.140 has the tension from both sides, but the bound from below only at one thickness. A tension that dies when the slice gets thicker is not a tension.
+
+**What we had.** The area law of the full lattice, from the 25th. There every side grows, and the volume drops out because the same box is compared with and without the twist. It was for a centre of prime order. A character of `ℤ/N` in place of a linear form gives it for the whole centre of `SU(N)`, for every `N` (`charged_sheets`).
+
+**The result.** For every `N ≥ 3` and `β ≤ 1/2500`, on the cube of every side `L ≥ 6`, a string weighs at least `log(1/(1152β))` for each unit of length, less `log 2` (`string_cube`). On slices as thick as one likes it may also be as long as one likes (`string_thick`). With the bound from above, at strong coupling the tension is one quark link up to `ε` on all of them, with one coupling for all thicknesses (`tension_every_thickness`, `tension_su3`).
+
+**What it says.** The string does not spread out and vanish in a big box. Its weight is its own.
+
+**Where it stops.** The coupling is strong, and how strong depends on the number of colours here.

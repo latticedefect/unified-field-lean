@@ -13,7 +13,7 @@ Tom, 2026-12-27: "Bound it from above. Prove the string's tension is at most one
 
 **Triviality check.** `string_above` is a variational bound with one trial state; what makes it work in every volume is that the vacuum of the cut lattice is used and never known. The bound of the tension from above does not need strong coupling beyond `β ≤ 1/2`, but there `E + 10β` is close to `E` only for small `β`.
 
-**What is not here.** The lower bound on slices whose thickness grows. Weak coupling.
+**What is not here.** The lower bound on slices whose thickness grows is in `StringThick.lean`, with a `β₀` for each `N`. Weak coupling.
 -/
 
 set_option autoImplicit false

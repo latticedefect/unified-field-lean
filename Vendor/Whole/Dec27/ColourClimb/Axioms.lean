@@ -5,6 +5,8 @@ import Vendor.Whole.Dec27.ColourClimb.TwistGrows
 import Vendor.Whole.Dec27.ColourClimb.WordCut
 import Vendor.Whole.Dec27.ColourClimb.OrbitAbove
 import Vendor.Whole.Dec27.ColourClimb.StringAbove
+import Vendor.Whole.Dec27.ColourClimb.CentreSheets
+import Vendor.Whole.Dec27.ColourClimb.StringThick
 
 /-! Axioms of every theorem of `ColourClimb`. -/
 
@@ -128,3 +130,40 @@ import Vendor.Whole.Dec27.ColourClimb.StringAbove
 #print axioms RH.ColourClimb.string_tension
 #print axioms RH.ColourClimb.string_su3
 #print axioms RH.ColourClimb.twist_pinned
+#print axioms RH.ColourClimb.char_zmod
+#print axioms RH.ColourClimb.exists_codeword
+#print axioms RH.ColourClimb.exists_sheet
+#print axioms RH.ColourClimb.mp_turnAll
+#print axioms RH.ColourClimb.sum_turn
+#print axioms RH.ColourClimb.hol_turnAll
+#print axioms RH.ColourClimb.centre_zpow_congr
+#print axioms RH.ColourClimb.turned_deficit
+#print axioms RH.ColourClimb.seamPow_cast
+#print axioms RH.ColourClimb.cubeAll_shift
+#print axioms RH.ColourClimb.faceTurn_latticeSeam
+#print axioms RH.ColourClimb.sigZ_seam
+#print axioms RH.ColourClimb.twZ_eq_turned
+#print axioms RH.ColourClimb.boxZ_eq_turned
+#print axioms RH.ColourClimb.charged_sheets
+#print axioms RH.ColourClimb.boxZ_add_le_norm
+#print axioms RH.ColourClimb.boxZ_le_of_pure
+#print axioms RH.ColourClimb.boxDefect_three
+#print axioms RH.ColourClimb.pure_three
+#print axioms RH.ColourClimb.pure_scale
+#print axioms RH.ColourClimb.purity_at
+#print axioms RH.ColourClimb.cube_le_norm
+#print axioms RH.ColourClimb.low_of_share
+#print axioms RH.ColourClimb.face_le
+#print axioms RH.ColourClimb.share_cube
+#print axioms RH.ColourClimb.sq_le_two_pow
+#print axioms RH.ColourClimb.le_pow_nine
+#print axioms RH.ColourClimb.string_cube
+#print axioms RH.ColourClimb.string_thick
+#print axioms RH.ColourClimb.beta_le_cost
+#print axioms RH.ColourClimb.pow_le_cost
+#print axioms RH.ColourClimb.string_cube_cost
+#print axioms RH.ColourClimb.log_le_cost
+#print axioms RH.ColourClimb.const_le_cost
+#print axioms RH.ColourClimb.tension_every_thickness
+#print axioms RH.ColourClimb.tension_su3
+#print axioms RH.ColourClimb.tension_every_side

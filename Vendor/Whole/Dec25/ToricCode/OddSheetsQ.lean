@@ -10,6 +10,7 @@ A sheet is now the support of a codeword: a connected set `A` of faces that carr
 `RH.CubeGlue.faceCode (ZMod q) L`, not zero exactly on `A`, whose pairing with the seam is not zero.
 
 * **`exists_oddSheetQ_subset`**: if no link field undoes `w` on a set `S` of faces, `S` contains an odd sheet of `w`.
+  `exists_oddSheetQ_of_codeword`: the half of it that needs no prime.
   `exists_undoesQ_iff`: a link field that undoes `w` on `S` exists exactly when `S` contains no odd sheet of `w`.
 * **`sq_le_card_of_mem_oddSheetsQ`**: an odd sheet of the seam of any pair of directions at any place, with any value `u`,
   has at least `L²` faces. `plane_mem_oddSheetsQ`: for `u ≠ 0` every plane in the directions of the seam is one, with
@@ -139,52 +140,12 @@ theorem oddSheetsQ_two (w : Face L → ZMod 2) : oddSheetsQ w = oddSheetsOf w :=
     rw [sum_mul_ind, hw]
     exact one_ne_zero
 
-section Prime
-
-variable [Fact q.Prime]
-
-/-- If no link field undoes `w` on `S`, a codeword supported in `S` has a nonzero pairing with `w`: the words the link
-fields reach on `S` are a subspace, and a linear form separates `w` from it. -/
-theorem exists_codeword_of_not_undoesQ (w : Face L → ZMod q) (S : Finset (Face L))
-    (h : ¬∃ z : Link L → ZMod q, UndoesQ w z S) :
-    ∃ c ∈ faceCode (ZMod q) L, (∀ p, c p ≠ 0 → p ∈ S) ∧ ∑ p, w p * c p ≠ 0 := by
+/-- **A codeword in `S` with nonzero pairing puts an odd sheet in `S`**, for any `q`. Take one with the fewest faces. The part of
+it joined to one of its faces and the rest are both codewords, and one of the two has nonzero pairing. -/
+theorem exists_oddSheetQ_of_codeword (w : Face L → ZMod q) (S : Finset (Face L))
+    (h : ∃ c ∈ faceCode (ZMod q) L, (∀ p, c p ≠ 0 → p ∈ S) ∧ ∑ p, w p * c p ≠ 0) : ∃ A ∈ oddSheetsQ w, A ⊆ S := by
   classical
-  let C : Submodule (ZMod q) (Face L → ZMod q) :=
-    { carrier := {x | ∃ z : Link L → ZMod q, ∀ p ∈ S, x p = ∑ l, ((RH.ColourGlue.turn p l : ℤ) : ZMod q) * z l}
-      zero_mem' := ⟨0, fun p _ => by simp⟩
-      add_mem' := by
-        rintro x y ⟨z, hz⟩ ⟨t, ht⟩
-        exact ⟨z + t, fun p hp => by simp [hz p hp, ht p hp, mul_add, Finset.sum_add_distrib]⟩
-      smul_mem' := by
-        rintro a x ⟨z, hz⟩
-        exact ⟨a • z, fun p hp => by simp [hz p hp, Finset.mul_sum, mul_left_comm]⟩ }
-  have hC : w ∉ C := by
-    rintro ⟨z, hz⟩
-    exact h ⟨z, fun p hp => (hz p hp).symm⟩
-  obtain ⟨f, hf, hker⟩ := Submodule.exists_le_ker_of_notMem hC
-  set c : Face L → ZMod q := fun p => f (fun j => if p = j then 1 else 0) with hcdef
-  have hfc : ∀ x, f x = ∑ p, x p * c p := fun x => by
-    rw [LinearMap.pi_apply_eq_sum_univ f x]
-    simp only [smul_eq_mul, hcdef]
-  have h0 : ∀ x ∈ C, ∑ p, x p * c p = 0 := fun x hx => by
-    rw [← hfc]
-    exact LinearMap.mem_ker.1 (hker hx)
-  refine ⟨c, ?_, fun p hp => ?_, by rwa [← hfc]⟩
-  · rw [mem_faceCode]
-    intro l
-    exact h0 (fun p => ((RH.ColourGlue.turn p l : ℤ) : ZMod q)) ⟨Pi.single l 1, fun p _ => by simp [Pi.single_apply]⟩
-  · by_contra hn
-    refine hp (LinearMap.mem_ker.1 (hker ⟨0, fun p' hp' => ?_⟩))
-    have : p ≠ p' := fun e => hn (e ▸ hp')
-    simp [this]
-
-/-- **If no link field undoes the word `w` on `S`, then `S` contains an odd sheet of `w`.** Take a codeword in `S` with
-nonzero pairing and the fewest faces. The part of it joined to one of its faces and the rest are both codewords, and one of
-the two has nonzero pairing. -/
-theorem exists_oddSheetQ_subset (w : Face L → ZMod q) (S : Finset (Face L))
-    (h : ¬∃ z : Link L → ZMod q, UndoesQ w z S) : ∃ A ∈ oddSheetsQ w, A ⊆ S := by
-  classical
-  obtain ⟨c₀, hc₀, hS₀, hw₀⟩ := exists_codeword_of_not_undoesQ w S h
+  obtain ⟨c₀, hc₀, hS₀, hw₀⟩ := h
   -- `G A`: the set `A` is the support of a codeword with nonzero pairing
   obtain ⟨G, hG⟩ : ∃ G : Finset (Face L) → Prop, ∀ A, G A ↔
       ∃ c ∈ faceCode (ZMod q) L, (∀ p, c p ≠ 0 ↔ p ∈ A) ∧ ∑ p, w p * c p ≠ 0 := ⟨_, fun _ => Iff.rfl⟩
@@ -234,6 +195,50 @@ theorem exists_oddSheetQ_subset (w : Face L → ZMod q) (S : Finset (Face L))
     have hKe : K = A := Finset.eq_of_subset_of_card_le hKA (hmin' K hKA _ hKc hs h1)
     rw [← hKe] at hp'
     exact ((hKdef p').1 hp').2
+
+section Prime
+
+variable [Fact q.Prime]
+
+/-- If no link field undoes `w` on `S`, a codeword supported in `S` has a nonzero pairing with `w`: the words the link
+fields reach on `S` are a subspace, and a linear form separates `w` from it. -/
+theorem exists_codeword_of_not_undoesQ (w : Face L → ZMod q) (S : Finset (Face L))
+    (h : ¬∃ z : Link L → ZMod q, UndoesQ w z S) :
+    ∃ c ∈ faceCode (ZMod q) L, (∀ p, c p ≠ 0 → p ∈ S) ∧ ∑ p, w p * c p ≠ 0 := by
+  classical
+  let C : Submodule (ZMod q) (Face L → ZMod q) :=
+    { carrier := {x | ∃ z : Link L → ZMod q, ∀ p ∈ S, x p = ∑ l, ((RH.ColourGlue.turn p l : ℤ) : ZMod q) * z l}
+      zero_mem' := ⟨0, fun p _ => by simp⟩
+      add_mem' := by
+        rintro x y ⟨z, hz⟩ ⟨t, ht⟩
+        exact ⟨z + t, fun p hp => by simp [hz p hp, ht p hp, mul_add, Finset.sum_add_distrib]⟩
+      smul_mem' := by
+        rintro a x ⟨z, hz⟩
+        exact ⟨a • z, fun p hp => by simp [hz p hp, Finset.mul_sum, mul_left_comm]⟩ }
+  have hC : w ∉ C := by
+    rintro ⟨z, hz⟩
+    exact h ⟨z, fun p hp => (hz p hp).symm⟩
+  obtain ⟨f, hf, hker⟩ := Submodule.exists_le_ker_of_notMem hC
+  set c : Face L → ZMod q := fun p => f (fun j => if p = j then 1 else 0) with hcdef
+  have hfc : ∀ x, f x = ∑ p, x p * c p := fun x => by
+    rw [LinearMap.pi_apply_eq_sum_univ f x]
+    simp only [smul_eq_mul, hcdef]
+  have h0 : ∀ x ∈ C, ∑ p, x p * c p = 0 := fun x hx => by
+    rw [← hfc]
+    exact LinearMap.mem_ker.1 (hker hx)
+  refine ⟨c, ?_, fun p hp => ?_, by rwa [← hfc]⟩
+  · rw [mem_faceCode]
+    intro l
+    exact h0 (fun p => ((RH.ColourGlue.turn p l : ℤ) : ZMod q)) ⟨Pi.single l 1, fun p _ => by simp [Pi.single_apply]⟩
+  · by_contra hn
+    refine hp (LinearMap.mem_ker.1 (hker ⟨0, fun p' hp' => ?_⟩))
+    have : p ≠ p' := fun e => hn (e ▸ hp')
+    simp [this]
+
+/-- **If no link field undoes the word `w` on `S`, then `S` contains an odd sheet of `w`.** -/
+theorem exists_oddSheetQ_subset (w : Face L → ZMod q) (S : Finset (Face L))
+    (h : ¬∃ z : Link L → ZMod q, UndoesQ w z S) : ∃ A ∈ oddSheetsQ w, A ⊆ S :=
+  exists_oddSheetQ_of_codeword w S (exists_codeword_of_not_undoesQ w S h)
 
 /-- **A link field that undoes `w` on `S` exists exactly when `S` contains no odd sheet of `w`.** -/
 theorem exists_undoesQ_iff (w : Face L → ZMod q) (S : Finset (Face L)) :

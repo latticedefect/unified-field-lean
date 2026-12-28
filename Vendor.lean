@@ -13866,10 +13866,12 @@ import Vendor.Whole.Dec27.ColourOrbits.ColourKernel
 import Vendor.Whole.Dec27.ColourOrbits.ColourMass
 import Vendor.Whole.Dec27.ColourOrbits.QuarkLink
 import Vendor.Whole.Dec27.ColourClimb.Axioms
+import Vendor.Whole.Dec27.ColourClimb.CentreSheets
 import Vendor.Whole.Dec27.ColourClimb.ChargedSector
 import Vendor.Whole.Dec27.ColourClimb.ColourClimb
 import Vendor.Whole.Dec27.ColourClimb.OrbitAbove
 import Vendor.Whole.Dec27.ColourClimb.StringAbove
+import Vendor.Whole.Dec27.ColourClimb.StringThick
 import Vendor.Whole.Dec27.ColourClimb.TurnSwap
 import Vendor.Whole.Dec27.ColourClimb.TwistGrows
 import Vendor.Whole.Dec27.ColourClimb.WordCut

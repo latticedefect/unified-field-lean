@@ -17,7 +17,7 @@ Every plaquette in, `SU(N)` with `N ≥ 3`, strong coupling.
 
 **Triviality check.** `charged_low` is `twist_colour` with one kernel in front. The area comes from `charged_slab`, which only squares sums of powers, and the rate from the first box, where the vacuum's share is paid once.
 
-**What is not here.** A slice whose thickness grows too: `L₀` is fixed once `ε` is, and nothing here keeps the tension from falling with the thickness. With a constant that is not sharp, the tree has the area law on the full lattice for every `SU(N)` at strong coupling (`RH.ToricCode.centre_deficit_area`, `wilson_area_strong_su`). The bound of the tension from above is in `StringAbove.lean` (`string_above`, `string_tension`). Weak coupling.
+**What is not here.** A slice whose thickness grows too: `L₀` is fixed once `ε` is, and nothing here keeps the tension from falling with the thickness. `StringThick.lean` does that (`tension_every_thickness`), from the area law of the full lattice (`RH.ToricCode.centre_deficit_area`, Dec25), with a `β₀` for each `N`. The bound of the tension from above is in `StringAbove.lean` (`string_above`, `string_tension`). Weak coupling.
 -/
 
 set_option autoImplicit false

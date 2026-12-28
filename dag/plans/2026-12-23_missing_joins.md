@@ -4330,7 +4330,7 @@ Tom: "Bound it from above. Prove the string's tension is at most one quark link;
 
 **Triviality.** `string_above` is a variational bound with one trial state. The content is that the trial state is moved exactly, in every volume, with a vacuum that nobody knows. `string_tension` is `string_above` beside `twist_grows`, once `10β ≤ ε E`.
 
-**Not here.** The bound from below on slices whose thickness grows. Weak coupling: the bound from above is proved up to `β = 1/2`, the one from below up to the `β₀` of `ε`.
+**Not here.** The bound from below on slices whose thickness grows is §116. Weak coupling: the bound from above is proved up to `β = 1/2`, the one from below up to the `β₀` of `ε`.
 
 ## 112. The start ratios multiply to one: every start rides the naive staircase, and the `r` is its height, 2026-12-27
 
@@ -4415,3 +4415,23 @@ Tom: "Primes of the gap", "Write S ≡ 0 mod p for each prime p of 2^K − 3^m i
 **What it teaches.** One sum, `Σ_{odd j} 2^j/3^{c(j)}`, the reciprocal heights of the staircase, carries the cycle in both places: over `ℚ` it is `3n(e^Λ − 1)`, the heat times the start, and at each prime of the gap it is zero. The trivial cycle is the one whose gap has no primes, so it asks nothing; every other cycle asks the sum to vanish at a prime of `2^K − 3^m` that is at least 5. The heights that the staircase leaves free over `ℚ` (§112) are the same heights that have to cancel modulo the primes of the gap.
 
 **Triviality.** `patGap_heights` solves a recursion, `cycle_heights_mod` reduces `cycle_dvd` mod `p`, `gersonides` is classical. **Not here:** a prime at which the sum cannot vanish, which would exclude a cycle.
+
+## 116. The string's tension on every thickness, 2026-12-27
+
+Tom: "go for it make sure you use what we have", on the bound from below when the thickness grows. `Vendor/Whole/Dec27/ColourClimb/{CentreSheets, StringThick}.lean`, `RH.ColourClimb`, 37 new theorems (157 in the folder with `#print axioms`), standard axioms.
+
+**What was there, and is used by name.** On `(ℤ/L)⁴`, where every side grows, a twist by a centre element of prime order takes at most the share `L² (576 (1 − e^(−2β)))^(L²)` from `Z` (`RH.ToricCode.centre_deficit_area`, Dec25). It goes by deletion (`deletion_deficit_le`) and the count of the odd sheets modulo `q` (`sum_oddSheetsQ_plane_le`, `sq_le_card_of_mem_oddSheetsQ`). The purity of a box at every side from one box (`RH.OneBox.Box.whole`, `between`, `scale`, Dec23). A quark link is at least `β/(8N²)` (`quarkLink_ge`, §102). The charged sector, its doublings, and the bound from above (§107, §111).
+
+**The missing piece.** The charged states of `SU(N)` are those that the whole centre turns, of order `N`, and the sheets were for a prime. The prime was needed at one step only: a linear form that separates a word from the words that link fields make. **`exists_codeword`** does it with a character of `ℤ/N`, for every `N`. (`exists_oddSheetQ_subset` is split at that step, its statement unchanged.) **`charged_sheets`**: for every `N` and `L`, the charged share of the box `L⁴` is at most `L² (576 (1 − e^(−2β)))^(L²)`.
+
+**From the share to the string.** `N ≥ 3`, `0 < β ≤ 1/2500`, every plaquette in, `E = quarkCost N β`.
+- `purity_at`, `cube_le_norm`: `Z(L⁴) ≤ (80/79) ‖T‖^L` for every `L ≥ 6`.
+- **`string_cube`**: on `L × L × L`, every `L ≥ 6`, a charged state has at most `2 (1152 β)^L` of the vacuum's eigenvalue. `string_cube_cost`: it weighs at least `(E − log(9216 N²)) L − log 2`.
+- **`string_thick`**: on `A × B × B` with `B = 6·2^j` and `A = 2^(k+1) B`, at most `(80/79) (1280 β)^A`: any thickness, any longer length.
+- **`tension_every_thickness`**, `tension_su3`, **`tension_every_side`**: for every `N ≥ 3` and `ε` there is one `β₀` for all these slices at once, and the lightest charged state weighs `E A` up to `ε`, from both sides, but for a constant.
+
+**What it teaches.** The tension belongs to the string and not to the box. Deletion compares the same box with and without the twist, so whatever the volume adds is in both and drops out, and only the sheets that carry the flux are left. With the vacuum of the cut lattice (§111) the volume drops out from above too. So both bounds now hold however thick the slice is.
+
+**Triviality.** The content from below is deletion and the count, read as a mass. The count is not sharp: `E − log(9216 N²)` against `E`. The two sides meet for small `ε` only because `E` grows like `log(1/β)`. At `β = 1/2500` the bound from below is `log(2500/1152)`, about 0.77 for each unit of length, where for `SU(3)` `E` is about 10.7 to leading order.
+
+**Not here.** One `β₀` for every `N` when the thickness grows: the count does not see the `1/N²` of a quark link, so `β₀` goes down with `N`; at fixed thickness §111 has one for all. Weak coupling.
