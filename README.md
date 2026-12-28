@@ -1168,7 +1168,7 @@ same object:
   and its horizon is a time crystal with one rate and a time quasicrystal with two incommensurate ones, the same at
   every scale at the golden ratio and never closing at the logarithms of the primes (`stands_still`, `clock_stops`,
   `time_crystal`, `time_quasicrystal`, `golden_every_scale`, `prime_hole`). Its temperature comes from the metric for
-  any spins, the same at every latitude (`temperature_from_metric`). In complex time heat and spin are one period:
+  any spins, the same at every latitude (`temperature_from_metric`). A push away from such a hole is another matter: at its own temperature and rates it is never at the bottom of its free energy, one direction, its size, always leads down (`RH.HoleDirections.size_direction`), and equal spins in `n` planes stay together only as long as the spin is less than the radius; at `b = r`, in every even dimension, the number of directions that lead down goes from `1` to `n`, and to `n²` if the planes may turn (`count`, `countH_fast`). In complex time heat and spin are one period:
   outgoing light returns after `4πr₊(a/M + i√(M² − a²)/M)`, imaginary with no spin and real at full spin; the periods
   of spin and heat span a lattice `(2π/Ω)(ℤ + ℤτ)`, `τ = iΩ/κ`, which `τ ↦ −1/τ` exchanges, and for a prime's hole
   `Ω/κ = 1/sinh(½ log q)` (`kerr_complex_period`, `spin_heat_dual`, `prime_ratio`). A closed universe that comes low

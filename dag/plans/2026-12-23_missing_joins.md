@@ -4449,3 +4449,27 @@ Tom: "Only p = 5", "Do the prime 5 fully first (K ≡ 3m mod 4); leave the rest"
 **What it teaches.** At 5 the ratio `2/3` of the staircase is `−1`, so a step up the staircase is a change of sign: the cycle condition at 5 is that the odd steps, signed alternately and weighted by the halvings before them, cancel. A quarter of all `(K, m)` have 5 in the gap, and for those the condition is one linear relation mod 5 among four counts.
 
 **Triviality.** §1 is the discrete logarithm of 3 to base 2 mod 5 and mod 25; §2 reduces `patGap_heights_inv`. **Not here:** `5³` and higher; the other primes, as Tom asked.
+
+## 118. In how many directions a Myers–Perry hole is unstable, by dimension and symmetry, 2026-12-27
+
+Tom asked for the Ricci flow of the Myers–Perry holes by dimension and symmetry, then "Prove the count. All of it in Lean for even D, on horizonFn and kap; the flow link stays cited". `Vendor/Whole/Dec27/HoleDirections/{Area, Second, Planes, Count, TurnedPlanes}.lean`, `RH.HoleDirections`, 77 theorems with `#print axioms`, standard axioms.
+
+**What was there.** The hole stands still under the Ricci flow, in every even dimension, for any spins and at every size (`RH.HoleQuasicrystal.stands_still`, `every_size`). Its horizon function, its rates and its surface gravity come from the metric (`horizonFn`, `mpOm`, `kap`, `temperature_from_metric`), and `κ r + ½ = ∑ r²/(r² + aᵢ²)` (`temperature_is_plaquettes`). A first law for equal spins (`RH.PenroseProcess.mp_first_law`). There was no second derivative, no heat capacity and no count of directions.
+
+**The function.** `D = 2n + 2`, mass parameter `μ`, momenta `Jᵢ = μ aᵢ`. `areaOf` is `μ` times the largest root of `horizonFn`. **`horizon_pos`**: a root with `κ > 0` is the outer one. **`area_smooth`**: there the area is a smooth function of mass and momenta, by the implicit function theorem. **`first_law`**, for any spins: `κ dA = n dμ − ∑ Ωᵢ dJᵢ`, with the tree's `kap` and `mpOm`. So the hole is a stationary point of `M − TS − ∑ ΩᵢJᵢ` at its own temperature and rates (`stationary`), and `unstable` is the number of negative directions of its true second derivative there (Mathlib's `sigNeg`, `unstable_isGreatest`).
+
+**The count.**
+- **`size_direction`**, `count_split`: a change of size is one unstable direction, for any spins in any dimension, orthogonal to every change of the spins at fixed mass.
+- **`apart_value`**: planes with the same spin `b`, pulled apart at fixed sum, have the value `(r² − b²)/(μ(r² + b²)²) ∑ xᵢ²`, whatever the other planes do. `block_opens`: so `p` equal spins past the radius give at least `p` unstable directions.
+- `together_stable`: equal spins changed together at fixed mass are stable up to the full spin.
+- **`count`**: for every `n ≥ 1` and every equal spin `b` below the full one, `b² < (2n − 1) r²`, the hole is there, it is stationary, and it has `1` unstable direction for `b² ≤ r²` and `n` for `b² > r²`.
+- `one_slow`, `one_fast`: with one spin the second direction opens at `(D − 5) b² = (D − 3) r²`.
+- **`countH_fast`**, `finrank_apartH`, `turned_same`: with the planes free to turn, the spins a Hermitian matrix, the number goes from `1` to `n²`. The `n² − 1` that open are the matrices of trace zero, one representation of `U(n)`. **`eight_opens`**: in eight dimensions eight, the `8` of `SU(3)`.
+
+**At the opening.** `kap_open`: `κ r = (n − 1)/2`, `n` the number of planes. `open_is_half`: each plane's plaquette has `(½tr U)² = ½`. `kerr_opens_cold`: with one plane it is the full spin itself.
+
+**What it teaches.** Size and symmetry are two different things that can give way. The size gives way always, and keeps all the symmetry. The symmetry gives way at one spin, `b = r`, the same in every dimension, and all of it at once. In four dimensions that spin is the full spin, so Kerr never gets there. From six dimensions on there is room past it.
+
+**Triviality.** Not by definition: the area is a root of the tree's polynomial and its second derivative is Mathlib's. The value on pulled-apart spins is short once the first law is there. The threshold for one spin is known (Emparan and Myers, cited from memory), and it comes out of the same formula.
+
+**Not here.** That an unstable direction grows under the Ricci flow. That is in the literature (Headrick and Wiseman; Monteiro, Perry and Santos; Dias, Figueras, Monteiro, Reall and Santos), cited from memory. Ripples of the horizon that lead to no other Myers–Perry hole; odd dimensions; that the `8` has to do with gluons beyond the symmetry.

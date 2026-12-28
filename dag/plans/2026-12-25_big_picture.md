@@ -5001,3 +5001,15 @@ Tom: "Only p = 5", "Do the prime 5 fully first (K ≡ 3m mod 4); leave the rest"
 **What is proved.** Five divides a loop's gap `2^K − 3^m` exactly when `K` and `3m` leave the same remainder on division by 4 (`five_dvd_gap_iff`), and 25 divides it exactly when `K` and `7m` agree mod 20 (`twentyfive_dvd_gap_iff`). When 5 divides the gap, a loop has to pass a test: go through its odd steps in order, give them alternating signs `+, −, +, …`, weight each by two to the number of halvings before it, and the total must be a multiple of 5 (`five_dvd_patGap_iff`, `cycle_five`). Equivalently, a count of the odd steps in four classes must satisfy one relation mod 5 (`five_count`). Mod 25 the signs become powers of 9 (`twentyfive_dvd_patGap_iff`). A loop with one odd step always fails (`five_one_odd`), and the fraction loop `1/5 → 4/5 → 2/5` fails at 5 (`fifth_at_five`).
 
 **What is not proved.** Anything at the other primes of the gap, or at `5³` and beyond.
+
+### 10.147 The 27th, LXXII: where a spinning hole gives way, by dimension and symmetry
+
+Tom asked for the Ricci flow of the Myers–Perry holes by dimension and symmetry, then "Prove the count". `HoleDirections/{Area, Second, Planes, Count, TurnedPlanes}` (77 theorems, standard axioms, built under memguard).
+
+**The question.** The hole itself stands still under the Ricci flow. What can move is a push away from it. So the question is in how many directions the hole is not at the bottom of its free energy, at its own temperature and rates of turning.
+
+**The answer, proved for every even dimension.** One direction is always there: the size (`size_direction`). With all `n` spins equal, changing them together costs energy (`together_stable`), and pulling them apart costs energy only as long as the spin is less than the horizon's radius (`apart_value`). At `b = r` all these directions turn over at once, in every dimension, and the number goes from `1` to `n` (`count`). If the planes may turn as well it goes from `1` to `n²` (`countH_fast`), and the `n² − 1` new ones are one representation of `SU(n)`.
+
+**What it says.** Kerr's hole, with one plane, reaches `b = r` only at its full spin. From six dimensions on a hole can spin past it, and there equal spins do not want to stay equal. At that spin `κ r = (n − 1)/2`, and every plane stands at 45 degrees (`kap_open`, `open_is_half`). In eight dimensions the directions that open are eight, the `8` of `SU(3)` (`eight_opens`): the same symmetry as the gluons, which is not yet the same thing.
+
+**Where it stops.** That such a direction grows under the flow is cited, not proved. The count is of changes to other holes of the family, not of ripples of the horizon.
