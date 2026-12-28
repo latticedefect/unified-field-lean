@@ -21,6 +21,7 @@
 -- module Vendor/Whole/Dec26/DiracTwistor/GammaMatrices.lean c82ca0ee4beda5f4
 -- module Vendor/Whole/Dec26/HalfTurns/HalfTurns.lean dcb02e3d90c4c9d7
 -- module Vendor/Whole/Dec27/CMTorus/JInvariant.lean 3d59d97517d0ac3f
+-- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
 -- module Vendor/Whole/Nov17/GhostHost.lean 873c9fb422246982
 'RH.FriedmannBilliard.beta_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FriedmannBilliard.walls_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -74,6 +75,12 @@
 'RH.HalfTurns.move_sheetM' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalfTurns.frob_is_boosted_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Friedmann.exists_two_sheeted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreeBoundary.radiation_free_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreeBoundary.stiff_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreeBoundary.kasner_freeQuantity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreeBoundary.kasner_free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreeBoundary.epoch_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreeBoundary.history_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Friedmann.pullback_reversal_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Friedmann.einstein_sheetSwap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Friedmann.einstein_inversion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -96,4 +103,4 @@
 'RH.WallLattice.parabolic_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseTiles.inflate_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 12177 MB, largest Lean process 15595 MB, 47 s compiling, done
+memguard: lowest available 23529 MB, largest Lean process 5945 MB, 4 s compiling, done

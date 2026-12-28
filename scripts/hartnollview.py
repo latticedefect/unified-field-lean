@@ -30,7 +30,8 @@ CITED = [('Dec24/GravityLaw/Root/Path', ['RootI']), ('Dec24/GravityLaw/BianchiNi
          ('Dec28/CollatzTable/CollatzTable', ['convergent_era', 'cycle_convergent', 'one_run_convergent', 'table_area_corners', 'weyl_constant', 'circle_wall_is_crossover', 'cycle_reversed_by_wall']),
          ('Dec28/CollatzTable/TwoThreeFive', ['table_is_half_modular', 'two_three_hyperbolic_iff', 'spherical_primes_unique', 'icosahedral_orbifold_order', 'herschfeld_five', 'gap_five_no_cycle', 'nontrivial_cycle_gap_ge_seven',
                                               'two_three_five_cell_and_klein', 'two_three_five_galois_bridge']),
-                           ('Dec22/HartnollAdelic/AE3Walls', ['ae3_walls']), ('Dec22/HartnollAdelic/ScatteringJoin', ['ymRenorm_zero_iff_resonance'])]
+                           ('Dec22/HartnollAdelic/AE3Walls', ['ae3_walls']), ('Dec22/HartnollAdelic/ScatteringJoin', ['ymRenorm_zero_iff_resonance']),
+         ('Dec28/FreeBoundary/EpochsNotFree', ['epoch_not_free'])]
 
 HPAPERS = [
     dict(key='hartnoll2025primongas', title='The conformal primon gas at the end of time', who='Hartnoll, Yang', arxiv='2502.02661',
@@ -259,7 +260,8 @@ BODY = r'''
     Gowdy metric in the limit, uniformly in the number of points ({{linear_causal}}); that signals reach the edge of that cone is not proved. The continuum of points and the whole metric, Root II, are open.</li>
     <li><b>From the waves to the primon gas.</b> Hartnoll and Yang's gas is built from the waves; the tree's gas is a theta function on the same axis and an average over one prime. No map from the waves
     to that gas is in Lean.</li>
-    <li><b>Nature.</b> That the universe is mirror-symmetric in time, or that its beginning is this billiard, is not claimed. Turok's free boundary and the billiard disagree on the approach to the bang, and
+    <li><b>Nature.</b> That the universe is mirror-symmetric in time, or that its beginning is this billiard, is not claimed. Turok's free boundary and the billiard disagree on the approach to the bang, and that they do is a theorem: every epoch of the billiard violates the free boundary condition
+    ({{epoch_not_free}}); but
     which one nature follows is not a theorem.</li>
   </ul>
 </section>

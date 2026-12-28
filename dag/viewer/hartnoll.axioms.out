@@ -56,6 +56,7 @@
 -- module Vendor/Whole/Dec25/WaveEdge/Edge.lean ae9e06fd4385dde9
 -- module Vendor/Whole/Dec28/CollatzTable/CollatzTable.lean 91935f7c51d1c677
 -- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 16727d50c2742894
+-- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
 -- module Vendor/Whole/Nov07/KerrComplexTime.lean 456f52221b0cb2b8
 -- module Vendor/Whole/Nov16/LightCone.lean 74fbe499712694cc
 -- module Vendor/Whole/Nov17/YmGapNewer/LadderBridge.lean 6403bb9664d802a0
@@ -106,6 +107,7 @@
 'RH.CollatzTable.two_three_five_galois_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.ae3_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YangMillsTheta.ymRenorm_zero_iff_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreeBoundary.epoch_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BilliardBound.HeckeWave.coeff_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HartnollTurok.odd_automorphic_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BilliardBound.HeckeWave.fe' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -170,4 +172,4 @@
 'RH.BilliardBound.whittaker_ode_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.gauss_kuzmin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.LadderBridge.hyG_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 14833 MB, largest Lean process 8703 MB, 9 s compiling, done
+memguard: lowest available 24503 MB, largest Lean process 5944 MB, 3 s compiling, done

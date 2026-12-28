@@ -22,7 +22,7 @@ BASE = [('Dec18/TurokCmHartnollMp/FriedmannBilliard', ['beta_pt', 'walls_pt', 'b
         ('Dec25/WeakCoupling/OnePrinciple', ['frame_blind', 'action_is_square', 'self_force']),
         ('Dec24/GravityLaw/Friedmann', ['einstein_iff_turning', 'close_to_flat_universe_iff', 'far_from_flat_universe_iff', 'static_universe_iff']),
         ('Dec18/TurokCmHartnollMp/SheetSwap', ['close_to_flat_iff', 'sheet_quotient_isogenous']), ('Dec26/HalfTurns/HalfTurns', ['move_sheetM']),
-        ('Dec24/GravityLaw/Friedmann/Solutions', ['exists_two_sheeted'])]
+        ('Dec24/GravityLaw/Friedmann/Solutions', ['exists_two_sheeted']), ('Dec28/FreeBoundary/EpochsNotFree', ['radiation_free_metric', 'stiff_not_free'])]
 FE, FB, SS, HT = (W + x for x in ('Dec14/FabricEntropy/FabricEntropy.lean', 'Dec18/TurokCmHartnollMp/FriedmannBilliard.lean', 'Dec18/TurokCmHartnollMp/SheetSwap.lean',
                                   'Dec18/TurokCmHartnollMp/HartnollTurok.lean'))
 
@@ -90,7 +90,9 @@ PAPERS = [
          rows=[('(6), (17)', 'the free boundary condition', ['power_law_free'], 'obj', 'for power laws; K and µ entered by hand'),
                ('(8)', 'radiation satisfies it', ['radiation_free'], 'same', 'leading term'),
                ('(9)', 'Kasner does not', ['kasner_not_free'], 'same', "the paper's own claim; the Lean is the component identity (pᵢ/t)·t^{Σp} = pᵢ"),
-               ('(9), vacuum', 'vacuum Kasner', ['kasner_isVacuum_iff', 'kasner_epoch_isVacuum'], 'sub', 'every billiard epoch violates (6): one application, not yet written'),
+               ('(9), vacuum', 'vacuum Kasner', ['kasner_isVacuum_iff', 'kasner_epoch_isVacuum'], 'sub', 'the tree derives which power laws are vacuum'),
+               ('(6) on power laws', 'which power laws are free', ['kasner_freeQuantity', 'kasner_free_iff'], 'sub', 'read off the metric: K^i_i μ_t = pᵢ t^{∑p−1}, free exactly when ∑p > 1'),
+               ('BKL', 'Kasner and BKL are excluded', ['epoch_not_free', 'history_not_free'], 'same', 'every epoch of every history, from Einstein\'s equations'),
                ('(10)', 'the Neumann condition on perturbations', ['odd_automorphic_walls'], 'disagree', "Turok's sector is even; Hartnoll and Yang's walls are odd (Dirichlet)")],
          going='The paper derives the reflecting bang from a variational principle, and the same condition removes Kasner and BKL, the regime Root I is built on. The tree holds both sides of this fork: the billiard derived from Einstein\'s equations, and Turok\'s condition on the billiard\'s exponents. On perturbations the two sectors are opposite.'),
     dict(key='anderson2026fourderivative', title='On divergences in a four-derivative scalar field theory', who='Anderson, Bateman, Herzog, Turok', arxiv='2608.12210', read='Read whole from its text.',
@@ -148,12 +150,13 @@ BODY_TAIL = r'''
     <li><b>The flat universe is the square torus.</b> The rotation to complex time is κ ↦ −κ, and on the flat wall it maps the universe to itself: the automorphism [i] of the square torus
     ({{turok_zero_iso}}). That is why the lemniscatic K(½) and Γ(¼)² appear in the entropy paper.</li>
     <li><b>No mirror at a close-to-flat universe.</b> A close-to-flat universe sits at a hole with no horizon ({{close_to_flat_iff}}), where no black mirror can form.</li>
+    <li><b>Turok's bang and Hartnoll's billiard exclude each other.</b> Read off the metric, Turok's free boundary quantity for a power law is K<sup>i</sup><sub>i</sub>μ<sub>t</sub> =
+    pᵢ t<sup>∑p − 1</sup> ({{kasner_freeQuantity}}), so the condition holds exactly when ∑ pᵢ &gt; 1 ({{kasner_free_iff}}). The billiard's epochs sit on the edge ∑ pᵢ = 1: every one solves
+    Einstein's vacuum equations and violates the condition ({{epoch_not_free}}), at every epoch of every history ({{history_not_free}}); radiation satisfies it ({{radiation_free_metric}}).</li>
     <li><b>Close to flat is the critical line.</b> Every close-to-flat universe has a wave with weight on Re s = ½ ({{turok_eq6_wdw}}).</li>
   </ul>
   <p class="lede"><b>Open, and what would close it.</b></p>
   <ul class="open">
-    <li><b>Every billiard epoch violates the free boundary.</b> {{kasner_not_free}} applied to the billiard's own exponents, which sum to one ({{kasner_epoch_isVacuum}}): one line from Einstein's
-    equations to the statement that Turok's bang and Hartnoll's billiard exclude each other.</li>
     <li><b>Landen.</b> The 2022 modulus is 4√m′/(1 + √m′)² in the 2021 modulus m′: the Landen transformation, checked by the reader at three ratios, not written.</li>
     <li><b>The aeon curve's j.</b> j(aeon curve with K) = jSn(K²), by hand with the twist K/(1 + m); not written.</li>
     <li><b>The flat period.</b> The flat aeon's conformal length is twice L(E, 1) for the congruent-number curve of 2, computed and not proved; proved, it would tie the entropy paper's flat-limit
@@ -174,8 +177,8 @@ BODY_TAIL = r'''
     ({{odd_automorphic_walls}}). The two boundary conditions are not one.</li>
     <li><b>"Isotropic".</b> The docstring of {{wdw_isotropic}} calls the universe with x = 3 isotropic. By {{isotropic_pt}} isotropy is 3κ = λ = r, which is x = 1 ({{corner_universes}}). The theorem is
     true; the label is wrong.</li>
-    <li><b>Kasner excluded.</b> That the free boundary condition excludes Kasner is the paper's own claim. The Lean {{kasner_not_free}} is the component identity; "exactly the Kasner epochs" is too
-    strong, since the stiff isotropic universe is excluded too.</li>
+    <li><b>Kasner excluded.</b> That the free boundary condition excludes Kasner is the paper's own claim. The Lean {{kasner_not_free}} is the component identity, and the join to the billiard is
+    now proved ({{epoch_not_free}}). "Exactly the Kasner epochs" is too strong: the stiff isotropic universe sits on the same edge and is excluded too ({{stiff_not_free}}).</li>
   </ul>
 </section>
 

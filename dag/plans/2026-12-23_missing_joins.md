@@ -6674,3 +6674,20 @@ Tom: "is the collatz rellay just frobius playing out over the primes when I look
 **What it teaches.** A Collatz pattern has two parts, and each tool sees one. The diagonal `(3^m, 2^K)` is a Frobenius pair, the Sato–Tate parametrisation applies to it verbatim, and its angle is imaginary, at distance `Λ/2` from the interval where every curve's Frobenius lies; how near it comes bounds the cycle's size. The corner `S` is seen only modulo the gap, where the composite becomes a turn about the cusp of the level-`D` curve, of the order of the loop point's denominator. Frobenius, the determinant and the Sato–Tate angles see only the diagonal; a cycle is the corner vanishing.
 
 **Triviality.** `holo_roots` is `√(2^K 3^m) √(3^m/2^K) = 3^m`; `cycle_iff_scalar_mod_gap` is `pattern_cycle_iff` mod `D`. Not put in: that the composite is a pair at one complex angle, that a cycle is central mod `D`, that the turn's order is the loop point's denominator, and the order of `SL₂(𝔽_p)`. **Not here:** the action on `X(D)` itself; composite gaps in the genus formula; any bound on `S`.
+
+## 193. Every epoch of the billiard violates Turok's free boundary condition; for power laws the condition is `∑ pᵢ > 1`, 2026-12-28
+
+Tom: "Lean: every billiard epoch violates Turok's free boundary, from kasner_not_free". `Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean`, `RH.FreeBoundary`, 12 theorems and 5 definitions with `#print axioms` (`Axioms.lean`), standard, built under memguard.
+
+**What was there.** `RH.TurokRecent.kasner_not_free` (`(pᵢ/t) t^{∑p} = pᵢ` when `∑p = 1`, some `pᵢ ≠ 0`), `power_law_free`, `free_iff_w`, with `K` and `μ` entered by hand; `RH.BilliardBound.kasner`, `kasner_sum`; `RH.GravityLaw.Kasner.kasnerMetric`, `kasner_isVacuum_iff`, `kasner_epoch_isVacuum`. The reader of arXiv:2606.18128 (`literature/papers/tzanavaris2026freeboundary.md`) found the join one application away and the tree's "exactly" too strong.
+
+**In Lean.**
+- `mixedK`, `volDensity`, `freeQuantity`, `SatisfiesFreeBoundary`: `K^i_i = ½ g^{ii} ∂_t g_{ii}`, `μ_t = √(g₁₁ g₂₂ g₃₃)`, `K^i_i μ_t → 0` as `t ↓ 0`, read off a metric `−dt² + g_{ii}(t) dxᵢ²`.
+- **`kasner_mixedK`**, **`kasner_volDensity`**, **`kasner_freeQuantity`**: for `diag(−1, t^{2pᵢ})`, `K^i_i = pᵢ/t`, `μ_t = t^{∑p}`, `K^i_i μ_t = pᵢ t^{∑p−1}`, from the metric.
+- **`kasner_free_iff`**: a power-law metric satisfies the condition exactly when `p = 0` or `∑ pᵢ > 1`.
+- **`epoch_freeQuantity`**: on every epoch `K^i_i μ_t = pᵢ` for every `t > 0`, by `kasner_not_free`. **`epoch_not_free`**: every epoch `kasner u` is a vacuum solution and violates the condition; **`history_not_free`**: every epoch `kasner (bkl^[n] u)` of every BKL history.
+- **`radiation_free_metric`**: `diag(−1, t, t, t)` satisfies it; **`stiff_not_free`**: `pᵢ = ⅓`, not vacuum, violates it too; **`isotropic_freeQuantity`**: `α t^{3α − 1}`, the expression of `power_law_free`.
+
+**What it teaches.** The free boundary, on power laws, is `∑ pᵢ > 1`, and the vacuum Kasner circle `∑ pᵢ = 1` is exactly its edge, where `K^i_i μ_t` is the constant `pᵢ`. So Turok's bang and Hartnoll and Yang's billiard exclude each other, from Einstein's equations, at every epoch of every history. The exclusion is not exactly the billiard: the stiff isotropic universe sits on the same edge.
+
+**Triviality.** `epoch_freeQuantity` is `kasner_not_free` once `K` and `μ` are computed; the computation from the metric and the `iff` at `∑ p = 1` are what is new. `K` is the slice's for unit lapse and zero shift, on the time axis. **Not here:** inhomogeneous metrics, the paper's `pᵢ(x)`, the solution between epochs.

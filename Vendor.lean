@@ -15524,6 +15524,7 @@ import Vendor.Whole.Dec28.CollatzTable.CollatzTable
 import Vendor.Whole.Dec28.CollatzTable.TwoThreeFive
 import Vendor.Whole.Dec28.CollatzTable.FrobeniusAngle
 import Vendor.Whole.Dec28.CollatzTable.LevelCurve
+import Vendor.Whole.Dec28.FreeBoundary.EpochsNotFree
 import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
 import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin
 import Vendor.Whole.Dec28.SqrtNegSeven.SqrtNegSeven

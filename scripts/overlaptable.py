@@ -79,6 +79,9 @@ NAMEFILE = {
     'krein_kappa_self': 'Nov17/GhostHost', 'weakGhost_nonneg': 'Nov17/GhostHost', 'krein_null_of_eigen': 'Nov17/GhostHost',
     'dirac_iff': 'Dec26/DiracTwistor/GammaMatrices', 'parabolic_pairing': 'Dec21/FrontierDeSitter/WallLattice',
     'split_gram': 'Dec21/FrontierDeSitter/WallLattice', 'inflate_eigen': 'Dec25/PenroseTiles/PenroseTiles',
+    'epoch_not_free': 'Dec28/FreeBoundary/EpochsNotFree', 'history_not_free': 'Dec28/FreeBoundary/EpochsNotFree',
+    'kasner_free_iff': 'Dec28/FreeBoundary/EpochsNotFree', 'kasner_freeQuantity': 'Dec28/FreeBoundary/EpochsNotFree',
+    'stiff_not_free': 'Dec28/FreeBoundary/EpochsNotFree', 'radiation_free_metric': 'Dec28/FreeBoundary/EpochsNotFree',
 }
 
 REL = {'same': ('same statement', 'r1'), 'sub': ("theirs is a case of ours", 'r1'), 'sup': ('ours is a case of theirs', 'r2'),
