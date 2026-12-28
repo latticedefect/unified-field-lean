@@ -5406,3 +5406,17 @@ Tom: "prove the mass gap"; "opens up the curvature gap". `Dec28/CurvatureBite/{S
 **Why.** A link shared by two plaquettes cannot stand still. Whatever its weight, if the weight is peaked with the strength `K` then the link is off any axis by at least `1/(K + 4)` on the average (`least_spread`). Both plaquettes save on it (`other_side`). The two together are the quarter.
 
 **What it says about the gap.** The defect's part needs only that the coupling is not too large. The screening's part, which the true lattice has and this unfolding has not, needs the fluctuations bounded from above. By one loop the two are `0.2809` and `0.0234` a doubling. So the inequality to prove on the true lattice has a factor of ten to spare at this level, and what is missing is a bound of the screening at every scale, then the states without flux.
+
+### 10.180 The 28th: the staircase of 2 and 3 never closes; at 5 it is periodic level by level
+
+Tom: "so the 2 and 3 can go on forever the 5 makes it qausicrystal perodic", "Put it in Lean". `Collatz/FiveLevels.lean` (12
+theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Mark each pattern by its number of steps `K` and odd steps `m`. The line where `2^K` would equal `3^m` passes
+through no grid point but the origin (`RH.Collatz.slope_line`), so the patterns near it never close up and never repeat. Through
+the prime 5 the same grid becomes a stack of lattices, one for each power `5^e`, the points where `5^e` divides `2^K − 3^m`: each
+has period `4·5^{e−1}` (`index_fiveLevel`), each sits inside the one before (`fiveLevel_succ_le`), and together they shrink to the
+origin (`fiveLevels_inter`).
+
+**What it says.** At the real place the staircase is an order that never repeats; at 5 it is periodic at every depth and at no
+limit. A cycle needs a pattern near the line, at whatever depth its gap's power of 5 puts it.

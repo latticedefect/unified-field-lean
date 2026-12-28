@@ -5301,3 +5301,35 @@ By hand, not in Lean: the heat kernel on the three-sphere has the bite `1/6` at 
 **What is still open.** On the true lattice the cost beside the bite, the screening, is the opposite kind of statement: it asks for the fluctuations to be bounded from above. By one loop, on paper, the true lattice loses `0.2575` a doubling, `0.2809` from the defect and `0.0234 = 1/43` given back by the screening. The bite of §148 was smaller than the screening; this one is ten times larger. No theorem here bounds the screening on the true lattice, and the states without flux are still to be bounded.
 
 **Triviality.** `peak_step_sharp` at `K = 0` says nothing. The count is an upper bound; that the flow needs as many steps is not proved.
+
+## 151. The staircase of 2 and 3 goes on forever; at 5 it is periodic level by level, 2026-12-28
+
+Tom: "so the 2 and 3 can go on forever the 5 makes it qausicrystal perodic", then "Put it in Lean. 5-levels as nested ℤ² lattices
+of index 4·5^(e−1), slope line meets ℤ² only at 0". `Vendor/Whole/Dec27/Collatz/FiveLevels.lean`, 12 theorems with `#print axioms`
+(`Axioms/FiveLevels.lean`), standard axioms.
+
+**What was there.** `RH.IcosianTower.two_order` (2 has order `4·5ⁿ` mod `5^{n+1}`), `three_is_two_pow`, `five_pow_dvd_gap_iff`,
+`tower_levels` (`a_e = 3, 7, 7, 107, 607`), `RH.TwoLogs.two_pow_ne_three_pow'`, `logForm` (`CycleLog`); the explainer's
+quasicrystal recipe (§48, "Folding it into gold", on `E8Fold`): a line of irrational slope across a grid, the grid points near it.
+
+**The levels.** `lev N` (`N` prime to 6) is the subgroup of `ℤ²` of the `(K, m)` with `2^K = 3^m` among the units mod `N`, negative
+exponents allowed; for `K, m ≥ 0` it is `N ∣ 2^K − 3^m` (`mem_lev_nat_iff`). `M ∣ N` gives `lev N ≤ lev M` (**`lev_mono`**, by
+reduction mod `M`). The 5-levels `fiveLevel e` are nested (**`fiveLevel_succ_le`**), the level `n + 1` is the kernel of
+`(K, m) ↦ K − a m mod 4·5ⁿ` and has index `4·5ⁿ` (**`index_fiveLevel`**), and they meet only at `0` (**`fiveLevels_inter`**: a
+point on every level has `2^{K⁺} 3^{m⁻} ≡ 2^{K⁻} 3^{m⁺}` mod every power of 5, hence equal, hence `K = m = 0` by
+`two_three_inj`).
+
+**The slope line.** **`slope_line`**: `K log 2 = m log 3` on `ℤ²` only at `0`; `logForm_eq_zero_iff`: the heat of the staircase
+vanishes only at the origin.
+
+**What it teaches.** The real place and the place 5 read the same grid of patterns `(K, m)` in opposite ways. At the real place
+the staircase is the grid points near a line through the origin that meets the grid nowhere else: it never closes and never
+repeats (the near-cycles are the convergents of `[1; 1, 1, 2, 2, 3, 1, 5, 2, 23, …]`: `(8, 5)`, `(19, 12)`, `(65, 41)`, `(84, 53)`,
+`(485, 306)`, `(1054, 665)`). At 5 the grid is a nested stack of lattices of index `4, 20, 100, 500, …`, each periodic, shrinking to
+the origin: periodic at every level and at no limit. The two are independent: none of those near-cycles has 5 in its gap. The
+slope is `log 3/log 2`, not golden; the 5 enters as the first prime a gap can have, through the tower the tree's icosian tower is.
+Checked at stdout: the share of a period block on the level is `1/4`, `1/20`, `1/100` at `e = 1, 2, 3`.
+
+**Triviality.** `lev` is a kernel; nesting is reduction; the index is a kernel of a map onto `ℤ/4·5ⁿ` through `two_order`; the
+intersection and the slope line are unique factorisation of `2^a 3^b`. **Not here:** how the near-line points distribute over the
+levels, or the other primes of the gap.
