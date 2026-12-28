@@ -5152,21 +5152,7 @@ curves with no such hypothesis.
 **What it teaches.** The tree only ever needed the curve case, and had it. AxiomMath's 20,000-file proof matters only for higher
 dimension.
 
-### 10.161 The 27th, LXXXIII: the string is one quark link, for every number of colours at once
-
-Tom: "Go for one β₀ for all N on every thickness; weak coupling stays open". `ColourClimb/{Rooted, LinkChain, FaceGas, GasChain, SeamShare, StringAllN}.lean` (79 theorems, standard axioms, built under memguard).
-
-**The result.** At strong coupling a string weighs between `E − log 120` and `E + 10β` for each unit of its length, `E` the cost of a quark on one link, with the same two constants for every `N ≥ 3`, every length and every thickness (`string_two_sides`, `β ≤ 1/250`). So for each `ε` one `β₀` serves all of them (`tension_all_N`).
-
-**Why 10.145 stopped at one `N` at a time.** It counted the faces of a sheet by their size, `β`. A quark on a link is lighter by `1/N²`, and a count of sizes does not see that.
-
-**What brings it in.** The seam can be pushed anywhere in its plane, so only a set of faces that crosses the whole plane feels it. Read such a set as a chain of slices in time: every face of the seam's plane is then one link stepping forward, and pays exactly what a quark pays. What the set does not touch is left whole and cancels.
-
-**What it says.** The thickness of the slice is paid once, at the ends of time, and the length in every step. So a thick slice cannot make the string lighter, and the group enters only through one number, the weight of one link.
-
-**Where it stops.** Strong coupling. At large `N` it is stronger than 't Hooft's scaling asks: his coupling is `2N²/β`, and here `β` stays below `1/250`. The gap at weak coupling is untouched.
-
-### 10.162 The 27th: the Collatz conjecture is no second loop and no escaping orbit
+### 10.161 The 27th: the Collatz conjecture is no second loop and no escaping orbit
 
 Tom: "prove collatz", "yeah do it". `Collatz/Conjecture.lean` (5 theorems with `#print axioms`, standard axioms, built under
 memguard).
@@ -5179,3 +5165,17 @@ repeat a value within `B + 2` steps, and from there it goes round a loop, which 
 **What is not proved.** Either half. Everything the Collatz work of the 27th proved is about loops: a second loop is a whole
 point on a loop of fractions, its gap must divide its sum, only finitely many have a given number of runs (`cycle_runs`), and
 every prime of the gap, every power of 5 and every layer of the icosian tower adds a test. Nothing in the tree bounds an orbit.
+
+### 10.162 The 27th, LXXXIII: the string is one quark link, for every number of colours at once
+
+Tom: "Go for one β₀ for all N on every thickness; weak coupling stays open". `ColourClimb/{Rooted, LinkChain, FaceGas, GasChain, SeamShare, StringAllN}.lean` (79 theorems, standard axioms, built under memguard).
+
+**The result.** At strong coupling a string weighs between `E − log 120` and `E + 10β` for each unit of its length, `E` the cost of a quark on one link, with the same two constants for every `N ≥ 3`, every length and every thickness (`string_two_sides`, `β ≤ 1/250`). So for each `ε` one `β₀` serves all of them (`tension_all_N`).
+
+**Why 10.145 stopped at one `N` at a time.** It counted the faces of a sheet by their size, `β`. A quark on a link is lighter by `1/N²`, and a count of sizes does not see that.
+
+**What brings it in.** The seam can be pushed anywhere in its plane, so only a set of faces that crosses the whole plane feels it. Read such a set as a chain of slices in time: every face of the seam's plane is then one link stepping forward, and pays exactly what a quark pays. What the set does not touch is left whole and cancels.
+
+**What it says.** The thickness of the slice is paid once, at the ends of time, and the length in every step. So a thick slice cannot make the string lighter, and the group enters only through one number, the weight of one link.
+
+**Where it stops.** Strong coupling. At large `N` it is stronger than 't Hooft's scaling asks: his coupling is `2N²/β`, and here `β` stays below `1/250`. The gap at weak coupling is untouched.

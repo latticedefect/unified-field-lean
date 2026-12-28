@@ -4434,7 +4434,7 @@ Tom: "go for it make sure you use what we have", on the bound from below when th
 
 **Triviality.** The content from below is deletion and the count, read as a mass. The count is not sharp: `E − log(9216 N²)` against `E`. The two sides meet for small `ε` only because `E` grows like `log(1/β)`. At `β = 1/2500` the bound from below is `log(2500/1152)`, about 0.77 for each unit of length, where for `SU(3)` `E` is about 10.7 to leading order.
 
-**Not here.** One `β₀` for every `N` when the thickness grows: the count does not see the `1/N²` of a quark link, so `β₀` goes down with `N`; at fixed thickness §111 has one for all. Weak coupling. One for every `N` and every slice: §132.
+**Not here.** One `β₀` for every `N` when the thickness grows: the count does not see the `1/N²` of a quark link, so `β₀` goes down with `N`; at fixed thickness §111 has one for all. Weak coupling. One for every `N` and every slice: §133.
 
 ## 117. The prime 5 of the gap: `K ≡ 3m mod 4`, and an alternating sum over the odd steps, 2026-12-27
 
@@ -4792,7 +4792,7 @@ bound does not, since it reads a cycle from its least element.
 for any map with a second cycle, `NoDivergence` for `n ↦ n + 1`). **Not here:** `NoNontrivialCycle`, `NoDivergence`,
 `CollatzConjecture`; none is proved.
 
-## 132. One `β₀` for every `N` on every slice: the string is one quark link, 2026-12-27
+## 133. One `β₀` for every `N` on every slice: the string is one quark link, 2026-12-27
 
 Tom: "Go for one β₀ for all N on every thickness; weak coupling stays open". `Vendor/Whole/Dec27/ColourClimb/{Rooted, LinkChain, FaceGas, GasChain, SeamShare, StringAllN}.lean`, `RH.ColourClimb`, 79 theorems with `#print axioms`, standard axioms.
 
