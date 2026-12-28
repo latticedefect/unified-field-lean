@@ -5880,3 +5880,17 @@ it, with no composition of maps computed. That positivity is Hasse's, the same `
 **A reading, not proved.** `t² + 7t + 14` has two roots, so there are two such steps, `ω` and its conjugate, and they are the double root
 `(X + 3375)²` of `Φ₂(X, X)`; the third point of order 2, `(7, 0)`, starts the step to `j = 16581375`. Corrected the same pass: the README said
 the Brandt trace is this count at every prime level; in Lean that is at the 58 certified levels.
+
+### 10.213 The 28th: one number between the renormalisation group and the gap
+
+Tom: "wire it up cheif". `BoundedExcess/CubeGap.lean` (5 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Alpöge and Sussman's cube bound, at twice the side, bounds exactly the number the tree's two-cube criterion for the
+gap reads: sixteen small cubes against one big one (`RH.CubeExcess.cubeDefect_le_of_cubeBoundAt`, against `RH.DefectClimb.cubeDefect`).
+If their constant is below `1/1280` at the passage scale, the transfer operator has a gap at every large `β` with the same mass per
+passage block (`gap_of_passage`, through `blocked_gap`).
+
+**What it says.** One number now sits between a renormalisation group that controls short distances and a criterion that gives the gap:
+`16 log Z(L⁴) − log Z((2L)⁴)` on the passage cubes. Their side bounds it by a constant; ours needs it below `1/80`. Since the passage
+block is a fixed physical length, a gap there is a gap of fixed physical size, which is what the continuum mass gap asks for. Whether
+the constant is that small is the confinement question, and nothing in either body of work settles it.

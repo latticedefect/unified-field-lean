@@ -2668,7 +2668,8 @@ large `η`.
   (`SmallExcess`). That correction is bounded by a constant, uniformly in `β`, on such a torus, from Alpöge and
   Sussman's cube bound on their partition function, which is ours at `SU(N)` (`RH.CubeExcess.Theirs.cubeZ_su_eq_boxZ`),
   taken as a named hypothesis (`boundedExcess_of_theirs`); what is
-  open is the constant below `1/1280` (`window_of_passage`). After it, the transport of the gap along the family of OpenAI's construction. Of the target's fields
+  open is the constant below `1/1280` (`window_of_passage`); below it, the gap comes with one mass per block of
+  their passage scale (`RH.CubeExcess.gap_of_passage`). After it, the transport of the gap along the family of OpenAI's construction. Of the target's fields
   the gap asks for one, the decay of the semigroup: the Hamiltonian's gap and the positivity of the mass follow from it
   (`hamiltonian_mass_gap_of`, `Δ_pos_of`), and the lattice fields hold for the action density
   (`actionObs_lattice_fields`). One route is closed: the Polyakov-gap statement of the compactified three-dimensional

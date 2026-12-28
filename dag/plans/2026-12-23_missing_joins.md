@@ -6502,3 +6502,28 @@ points) and the translation. The hypotheses of `refused_along` other than `Speed
 
 **Still open in `ContinuumCore`.** `SpeedOne`, `Interacting` and `Clustering` at couplings `g_n → 0` with slopes that grow; there `UniformTime` holds for slopes `C/g_n`, and `UniformField` from a uniform gap. **Not here:** a
 gap uniform in the number of points in physical units as `g_n → 0`.
+
+## 186. Their cube bound is the two-cube defect: a small constant gives a gap of fixed size per passage block, 2026-12-28
+
+From §184 and what it wires to (Tom: "whats the big take away here and wiring to the open parts", "wire it up cheif").
+`Vendor/Whole/Dec28/BoundedExcess/CubeGap.lean`, `RH.CubeExcess`, 5 theorems with `#print axioms`, standard, built under memguard.
+
+**The join.** `RH.DefectClimb.TwoCubes` (2026-12-27) put the one-box criterion on cubes, `cubeDefect N β L = 16 log Z(L⁴) − log Z((2L)⁴)`,
+with `blocked_gap` (a cube defect below `u < 1/80` on the sides `bP`, `2bP` gives the ratio `e^{−m/b}`, `m = −log(80u)/P`, on every
+side `≥ 2bP`), and recorded that at weak coupling "nothing bounds `16 log A − log B`". Their cube bound at `m = 2n` is that number:
+`cubeDefect N β (ℓn) ≤ 16 K n⁴` (`cubeDefect_le_of_cubeBoundAt`), with no infinite-volume limit. So `K n⁴ < 1/1280` gives the gap with a
+mass `−log(1280 K n⁴)/n` per block of `ℓ` sites (`gap_of_cubeBoundAt`), and with one `K` at every large `β` the mass per passage block
+does not depend on `β` (`gap_of_passage`, `uniformGap_of_passage_small`, `gap_of_theirs`).
+
+**What it teaches.** The threshold is the one found before, `K n*⁴ < 1/1280`, but what comes out is stronger. The passage block is the
+length at which their running coupling reaches a fixed level, a fixed physical length (their `passage_slope`; read, not Lean), so the
+mass is fixed in physical units as the spacing goes to zero: a small enough constant in their cube bound would give the continuum gap
+itself, not a lattice gap at each `β`. The two halves of the problem meet in one number: their renormalisation group bounds it, the gap
+needs it below `1/1280`.
+
+**Corrected.** §183 and the answer before this pass guessed that `DefectClimb`'s `totalExcess` is `torusExcess` summed. It is the flux
+free energy along Migdal–Kadanoff bond moving (`excess_is_flux_energy`), an inexact blocking their bound does not reach. The
+exact-blocking statement of `DefectClimb` is `TwoCubes`, joined here.
+
+**Triviality.** `cubeDefect_le_of_cubeBoundAt` is the hypothesis at `m = 2n`; `gap_of_cubeBoundAt` is `blocked_gap` after it. The content
+is that the two numbers are one, and the uniform mass per block at the passage.
