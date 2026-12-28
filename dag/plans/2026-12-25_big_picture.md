@@ -5589,3 +5589,18 @@ same numbers of steps, the same traces, the same everything that does not see or
 
 **What it says.** This is the Collatz form of the test the record sets an attack on the mass gap: that it must see what does not
 commute.
+
+### 10.193 The 28th: the Hurwitz angles and the Weil conjectures
+
+Tom: "and with huritwtiz". `HurwitzWeil/HurwitzWeil.lean` (3 theorems with `#print axioms`, standard axioms, checked in the LSP).
+
+**What is proved.** The tree's Hurwitz quaternions are pure phases, and the Hecke traces of the level-2 forms are the spin
+characters of their angles (`RH.SpinCharacters`, December 25); the angles were known to follow the Sato–Tate law if Deligne's
+bound held for those forms. Now Deligne's bound for them follows from the Weil conjectures once the forms' Satake roots occur
+in a variety's cohomology (`RH.HurwitzWeil.formsRamanujan_of_weil`), and with it the Sato–Tate law for the quaternion angles
+(`hurwitz_satoTate_of_weil`).
+
+**What it says.** Each quaternion's phase bounds its own term; the law of the angles is the cancellation among them, and that
+cancellation is purity of the Kuga–Sato cohomology in dimension `n + 1`, which is what AxiomMath's Weil conjectures, compiling
+here, are for.
+

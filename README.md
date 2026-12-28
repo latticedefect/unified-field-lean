@@ -2330,6 +2330,13 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   embedding, so `y · ȳ = q^w` fixes the size of every conjugate, `q^{w/2}` (`norm_cm`, `pureAt_cm`): purity of weight `w`
   from one absolute value. For `ℚ(i)`: `a² + b² = p` makes `{(a + bi)^j, (a − bi)^j}`, the Frobenius roots of the weight
   `j + 1` CM form (the harmonic `(a + bi)^j` of its theta series), pure of weight `j` (`gaussian_pureAt`).
+  **On the Hurwitz quaternions** (`RH.SpinCharacters`): every quaternion of norm `m` is a pure phase, `(tr x)² ≤ 4m`, with
+  angle `θ_x ∈ [0, π]`; the Hecke trace is the spin-`n/2` harmonic of those angles, `24 Σ_i a_{g_i}(m)` over the weight `n + 2`
+  eigenforms on `Γ₀(2)`; the angles tend to the Sato–Tate law given Deligne's bound for those forms. That bound now follows
+  from the Weil conjectures and the forms' Satake roots occurring in the cohomology of a variety over `𝔽_p` (the Kuga–Sato
+  variety of dimension `n + 1`) (`RH.HurwitzWeil.formsRamanujan_of_weil`), and with it the Sato–Tate law for the quaternion
+  angles (`hurwitz_satoTate_of_weil`). The phases bound each quaternion's term; Ramanujan is the square-root cancellation among
+  the `p + 1` of them, which the Weil conjectures in dimension `n + 1 ≥ 2` supply.
 
 - **The Weil conjectures for curves in AxiomMath's form, and Ramanujan from them with no hypothesis.** The tree's
   `WeilConjecturesStatement` (AxiomMath's LeanEval `weil_conjectures`) was a hypothesis of five Ramanujan theorems, each using it

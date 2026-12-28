@@ -5692,3 +5692,33 @@ the gap has to see what does not commute.
 
 **Triviality.** `loop_boost` is `(a + d)²/(4ad) − 1 = (d − a)²/(4ad)`; `loop_outside_band` is `2^K ≠ 3^m`; the test is two
 four-step computations through `pattern_cycle_iff`. **Not here:** an invariant that sees the corner.
+
+## 164. Hurwitz: Deligne's bound for the level-2 forms and Sato–Tate for the quaternion angles from the Weil conjectures, 2026-12-28
+
+Tom: "and with huritwtiz", after the phase join (§162). `Vendor/Whole/Dec28/HurwitzWeil/HurwitzWeil.lean`, 3 theorems with
+`#print axioms` (`Axioms/HurwitzWeil.lean`), standard axioms.
+
+**What was there** (read before writing; `dag/STATE.md`'s SpinCharacters row). `RH.SpinCharacters` (Dec 25): `htr_sq_le` (every
+Hurwitz quaternion of norm `m` has `(tr x)² ≤ 4m`, a pure phase), `hurwitzAngle` (`θ_x ∈ [0, π]`), `heckeTr_eq_angles`
+(`heckeTr n m = √mⁿ Σ_{N x = m} χ_n(θ_x)`), `double_character` (`= 24 Σ_i a_{g_i}(m)` through Eichler's link, §10), the moments of
+the `24(p + 1)` angles bounded by `n + 1` unconditionally, and `hurwitz_satoTate_of_forms` (Sato–Tate for the angles) under
+`FormsRamanujan`, Deligne's bound for the level-2 eigenforms, named and not proved for weight `≥ 3`. `RH.RankinPower`
+(Dec 18): pointwise purity `abs_symTrace_le`, the Rankin square, the tensor-power trick `ramanujan_iff_uniformError`.
+`RH.GLnPolarized.WeilRoots` (§159): `InCohomology`, `roots_of_inCohomology`.
+
+**The join.** `FormsInCohomology`: the Satake roots of every normalized eigenform of weight `n + 2` on `Γ₀(2)` at every odd
+prime occur in the weight-`n + 1` cohomology of a smooth proper variety over `𝔽_p`. With the Weil conjectures each root has
+size `p^{(n+1)/2}` (`roots_of_inCohomology` at `τ = id`), so `|a(p)| ≤ 2 p^{(n+1)/2}` (**`formsRamanujan_of_weil`**), the
+Hurwitz traces have square-root cancellation (`hurwitzRamanujan_of_weil`), and the quaternion angles tend to the Sato–Tate law
+(**`hurwitz_satoTate_of_weil`**).
+
+**What it teaches.** On the Hurwitz side each of the `24(p + 1)` quaternions is a pure phase of size `√p`, and the spin-`n/2`
+harmonic of its angle is bounded by `n + 1`: that is the trivial window, half a power of `p` above Ramanujan. Ramanujan for the
+forms is the square-root cancellation among the `p + 1` classes, equivalently the Sato–Tate law for the angles, and its source
+is the purity of the Kuga–Sato cohomology in dimension `n + 1`: the Weil conjectures in a dimension the curves do not reach.
+The port of AxiomMath/Weil (`Ports/AxiomWeil`) is the first hypothesis; the occurrence (Deligne's construction) is the second.
+
+**Triviality.** The proof is the triangle inequality on the two roots; the content is the hypothesis `FormsInCohomology`,
+which is the geometric half of Deligne's theorem, and the identification of `FormsRamanujan` as exactly what the Weil
+conjectures give once it holds. **Not here:** the Kuga–Sato variety and the occurrence.
+
