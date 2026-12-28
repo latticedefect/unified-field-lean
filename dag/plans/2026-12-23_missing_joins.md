@@ -6074,6 +6074,12 @@ bound on the Hessian of `−log Ω²`. What no file in either repository has is 
 frames kept, curvature plus Hessian is at least `2 − β`, positive for `β < 2`; frames divided out, it is `2/sin²θ + β cos θ`, positive for `β < 3√3 = 5.196`. The gain is largest at the centre element `−1`, where the action curves down most. For light it is
 `β cos θ`, never positive throughout. This widens a range of strong coupling; it does not reach weak coupling, where the action still wins between.
 
+**The same test on more than one plaquette, the same day: negative.** The exact curvature of the space of fields with the frames divided out, plus the Hessian of the action (NumPy at stdout, no receipt; SU(2), links as unit three-spheres, action
+`β ∑ (1 − ½tr P)`; the code returns `2` and `3√3` for one plaquette). Plaquettes in one frame, positive up to: one `5.22`, two `4.22`, three `3.75`, four `3.34`, against `2` with the frames kept. On periodic lattices with every plaquette near `−1`: `6²`,
+`0.33 → 1.00`; `4³`, `0.22 → 0.44` (field spread `0.3`). These are ceilings, since only that family of fields was tried. The gain per direction is about `1.8` on `4³` for a field with no order, does not grow with `β`, and is large only when a small box is
+almost flat, because one global frame is then nearly unbroken; it falls with the size. So a curvature bound that holds at every field stops at a coupling of order one half, which `RH.PatchGap.uniformGap_two_fifths` already reaches in four dimensions by
+other means. A bound at every field cannot reach weak coupling in any case: it would be a gap of fixed size in lattice units, and there the gap in those units has to go to zero. **Not put in Lean.**
+
 **What it teaches.** The input is about one state and one volume, and it is as strong as the door asks and no stronger. The open part is a rate of forgetting, and curvature is the one thing in the record that gives a rate that does not see the volume.
 
 **Triviality.** `target_su3` is a composition and rests on the door. `far_iff_periodRate` is not a definition unfolded: one way is Seth's mid-slice identity, the other the `L²` argument of `dep_le_purity`. The mass gap is **not proved**.

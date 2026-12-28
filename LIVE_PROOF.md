@@ -1258,3 +1258,8 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
 - PROVED: `RH.WaveExplicit.waveZerosOnLine_iff_primeSum`: the zeros of the waves on their line and square-root cancellation in the waves' sums over
   primes are one statement, with no Ramanujan hypothesis. The input is restated, not lowered.
 - DECISION: Root I's open inputs are the four fields of `RootIInputs` (`openInputs_iff`).
+
+### 2026-12-28
+
+- **TEST** (negative) the curvature of the space of gauge fields with the frames divided out, as a route to the gap (Ricci of the links, plus the gain from the frames, plus the Hessian of the action, positive at every field). One plaquette: positive up to
+  `β = 3√3` in place of `2`. On periodic lattices with every plaquette near `−1` it fails by `β ≈ 1.0` on `6²` and `0.44` on `4³`; the gain does not grow with `β`. It does not beat `RH.PatchGap.uniformGap_two_fifths` and cannot reach weak coupling. Joins §174.
