@@ -15414,6 +15414,8 @@ import Vendor.Whole.Dec28.CurvatureBite.Arc
 import Vendor.Whole.Dec28.CurvatureBite.Axioms
 import Vendor.Whole.Dec28.CurvatureBite.Bite
 import Vendor.Whole.Dec28.CurvatureBite.Flat
+import Vendor.Whole.Dec28.CurvatureBite.SharpSpread
+import Vendor.Whole.Dec28.CurvatureBite.SharpStep
 import Vendor.Whole.Dec28.CurvatureBite.Sideways
 import Vendor.Whole.Dec28.CurvatureBite.Spread
 import Vendor.Whole.Dec28.FreeTurns.Axioms

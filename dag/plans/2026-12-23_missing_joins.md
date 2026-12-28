@@ -5280,3 +5280,24 @@ every other loop changes the lattice at its failing primes and pays `log(G/gcd(G
 **Triviality.** The Kneser half is `kneser_shtuka` by name plus `p ≠ 1`; the loop half is `index = 1 ↔ subgroup = ⊤` on
 `index_eigenLattice`. What is new is the comparison as one theorem. **Not here:** a loop modification as a composite of Kneser
 steps, or a bound on its change of degree.
+
+## 150. The bite is a quarter: the unfolding's count is `4β`, 2026-12-28
+
+Tom: "prove the mass gap"; "opens up the curvature gap". `Vendor/Whole/Dec28/CurvatureBite/{SharpSpread, SharpStep}.lean`, `RH.CurvatureBite`, 41 theorems with `#print axioms`, standard axioms; 84 in the folder. **The mass gap at weak coupling is not proved.**
+
+**What was there.** §148: a Migdal–Kadanoff step sends `K` to at most `K − min K 1/160`, and `160β + 801` steps reach the region of the gap. The laboratory's count is `4β − 1`. ym_gap's `HeatDescent` has the same quarter as an input (its `κ = 1/8` in `c = 2/β`), read off in the laboratory, for the flow projected on heat kernels.
+
+**The statements**, no projection, no hypothesis, every weight with `Peak K`:
+- **`least_spread`**: `∫ glued ≤ (K + 4) ∫ aside · glued`. With `z = c₀ + ic₁`, `w = c₂ + ic₃` a small turn changes `w z̄` by the real number `1 − 2 aside` whatever the turn is (`lean2_turn`, `lean3_turn`), and what moves cannot have a small spread (`trade`, `sq_le_of_trade`). This is the bound of Cramér and Rao on the three-sphere; it was not in the tree.
+- **`least_cross`**: the same against any fixed turn. `other_side`: both glued plaquettes see the shared link alike, so both save.
+- **`peak_of_small`**: a bound on the curving of `log ω` for small turns holds for all turns.
+- **`peak_glue_sharp`**: a gluing sends `K` to `K/2 − K/(6(K + 4))`. **`peak_step_sharp`**: a step sends `K` to `K − K/(4(K + 2))`.
+- **`fall_drop`**: `4K + 8 log K` falls by at least `1` at every step. **`steps_sharp`**: from Wilson's weight at `β ≥ 1` at most `4β + 8 log β + 36` steps reach the region; `gap_after_sharp`.
+
+By hand, not in Lean: the heat kernel on the three-sphere has the bite `1/6` at a gluing and `1/4` at a step at weak coupling, so the leading constants cannot be improved.
+
+**What it teaches.** The least a link can wander is fixed by how sharply its weight is peaked, and by nothing else. So the running of the unfolded theory follows from an upper bound on the coupling alone; no control of the fluctuations from above is used. That is why it holds at every coupling and not only at weak coupling.
+
+**What is still open.** On the true lattice the cost beside the bite, the screening, is the opposite kind of statement: it asks for the fluctuations to be bounded from above. By one loop, on paper, the true lattice loses `0.2575` a doubling, `0.2809` from the defect and `0.0234 = 1/43` given back by the screening. The bite of §148 was smaller than the screening; this one is ten times larger. No theorem here bounds the screening on the true lattice, and the states without flux are still to be bounded.
+
+**Triviality.** `peak_step_sharp` at `K = 0` says nothing. The count is an upper bound; that the flow needs as many steps is not proved.

@@ -5396,3 +5396,13 @@ exactly for a cycle (`cycle_iff_trivial`).
 
 **What it says.** The steps the tree's exchange coupling runs on and the loops of the Collatz map are both lattice modifications.
 The first kind balances by moving; the second only by standing still.
+
+### 10.179 The 28th: the bite is a quarter, and the unfolding's count is `4β`
+
+Tom: "prove the mass gap"; "opens up the curvature gap". `Dec28/CurvatureBite/{SharpSpread, SharpStep}.lean` (41 theorems, standard axioms, built under memguard). The mass gap at weak coupling is not proved.
+
+**The result.** One unfolding of SU(2) sends the coupling `K` to at most `K − K/(4(K + 2))` (`peak_step_sharp`), so at weak coupling it takes a quarter of a unit each time. From `β ≥ 1` at most `4β + 8 log β + 36` unfoldings reach the region where the gap is proved (`steps_sharp`). The bound of 10.177 was `160β + 801`; the laboratory counts `4β − 1`.
+
+**Why.** A link shared by two plaquettes cannot stand still. Whatever its weight, if the weight is peaked with the strength `K` then the link is off any axis by at least `1/(K + 4)` on the average (`least_spread`). Both plaquettes save on it (`other_side`). The two together are the quarter.
+
+**What it says about the gap.** The defect's part needs only that the coupling is not too large. The screening's part, which the true lattice has and this unfolding has not, needs the fluctuations bounded from above. By one loop the two are `0.2809` and `0.0234` a doubling. So the inequality to prove on the true lattice has a factor of ten to spare at this level, and what is missing is a bound of the screening at every scale, then the states without flux.

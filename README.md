@@ -697,9 +697,9 @@ same object:
   range is about `½ log₂ β` doublings, from a mean plaquette of at least `1 − (12 + log β)/β` (`mean_sharp`); a gap at
   weak coupling asks for of the size `β` of them, and that is open.
 - **The curvature of SU(2) takes a fixed bite out of the coupling each time the lattice is unfolded, and light has
-  none.** Under Migdal and Kadanoff's step the coupling falls by at least `1/160` however large it is (`peak_step`), so
-  from `β` at most `160β + 801` steps reach the region where the gap is proved (`steps_linear`); the bound had been
-  exponential in `β`. On a flat line the same step gives the coupling back exactly (`light_stays`). The step is exact in
+  none.** Under Migdal and Kadanoff's step the coupling `K` goes to at most `K − K/(4(K + 2))`, a quarter of a unit at
+  weak coupling (`peak_step_sharp`), so from `β ≥ 1` at most `4β + 8 log β + 36` steps reach the region where the gap is
+  proved (`steps_sharp`); the bound had been exponential in `β`, and the laboratory's count is `4β − 1`. On a flat line the same step gives the coupling back exactly (`light_stays`). The step is exact in
   two dimensions and an approximation in four, and its comparison with the true lattice at weak coupling is open.
 - **Light may be turned by any angle, the gluons of SU(2) only by a half turn.** Turn a sheet of links across OpenAI's
   lattice by one element of the gauge group. For U(1) the energy of every field stays the same at any angle
