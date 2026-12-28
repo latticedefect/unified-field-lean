@@ -327,6 +327,7 @@ const LEANF = 'Vendor/Whole/', src = (f, n) => `<a href="../../${LEANF}${f}.lean
 const SHAPE = {0: ['a point', ''], 1: ['two unit steps, ±1', src('Dec14/CodeDescent/CodeDescent', 'units_tower')], 2: ['the square ±1, ±i', src('Dec14/CodeDescent/CodeDescent', 'units_tower')],
   4: ['the 24-cell, D₄', src('Dec14/CodeDescent/CodeDescent', 'units_tower')], 8: ['the 240 roots of E₈', src('Dec14/CodeDescent/CodeDescent', 'units_tower')],
   16: ['the Barnes–Wall lattice BW₁₆', src('Dec24/PlaneJoins/CascadeCounts', 'bw16_min_ncard')], 32: ['the Barnes–Wall lattice BW₃₂', `${src('Dec18/TurokCmHartnollMp/RootlessCount', 'rm_shell_ncard')}, for the tree's L32rm, which is J of this one (${src('Dec27/BW32Clifford/ConstructionD', 'J_bwD')})`]};
+const LSTEP = {4: 'dbl_lam_one', 8: 'dbl_lam_two', 16: 'dbl_lam_three', 32: 'dbl_bw16'};
 const LATN = {1: 'Λ₀ = ℤ', 2: 'Λ₁ = ℤ²', 4: 'Λ₂', 8: 'Λ₃', 16: 'bw16', 32: 'bwD'};
 function oFacts(){ const i = Math.floor(OP + 1e-9), f = OP - i, n = DIMS[i], still = f < 1e-9, num = x => x.toLocaleString('en-US');
   $('oDv').textContent = still ? `${n}` : `${n} → ${DIMS[i + 1]}`;
@@ -338,7 +339,7 @@ function oFacts(){ const i = Math.floor(OP + 1e-9), f = OP - i, n = DIMS[i], sti
   $('ofacts').innerHTML = `<div class="kv"><span>dimension ${n}</span><b>${SHAPE[n][0]}</b>
     ${!n ? '<span>shortest arrows</span><b>none: there is nowhere to go</b>' : `<span>shortest arrows</span><b>${num(c.count)}${n > 2 ? ` = ${num(kp)} + ${num(kp)} + ${num(kp)} · ${n}` : n === 2 ? ' = 2 + 2' : ''}</b>
     <span>checked here</span><b>${num(c.distinct)} different vectors, each of squared length ${c.norm}: ${c.oneNorm ? 'yes' : 'NO'}; every one in the tree's ${LATN[n]}: ${c.inside ? 'yes' : 'NO'}${n === 32 ? `; ${c.frames} frames of ${c.frameSize} in dimension 16` : ''}</b>
-    <span>in Lean</span><b>the count: ${SHAPE[n][1]}</b>`}
+    <span>in Lean</span><b>the count: ${SHAPE[n][1]}${n > 2 ? `. The step from ${p}: ${src('Dec27/DoublingLadder/Ladder', LSTEP[n])}` : ''}</b>`}
     ${n > 2 ? `<span>the rung</span><b>D = ${n} is also a spinning hole with horizons ½ and (D − 1)/2 = ${(n - 1) / 2}, traded by w ↦ D/2 − w. Doubling w carries that flip to the next rung (${src('Nov08/Doubling', 'rungRefl_double')})</b>` : n === 2 ? `<span>the rung</span><b>D = 2 is also a hole whose two horizons meet, at ½</b>` : ''}</div>`; }
 function drawOne(full){ const i = Math.floor(OP + 1e-9), f = OP - i; O8.clear(); if (f < 1e-9) oRest(O8, i, 280); else oStep(O8, i, f, 280); if (full !== false) oFacts(); }
 O8.draw = () => drawOne(false);

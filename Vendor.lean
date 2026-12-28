@@ -13938,6 +13938,8 @@ import Vendor.Whole.Dec27.BW32Clifford.ConstructionD
 import Vendor.Whole.Dec27.BW32Clifford.Hadamard
 import Vendor.Whole.Dec27.BW32Clifford.Seam
 import Vendor.Whole.Dec27.DoublingLadder.Step
+import Vendor.Whole.Dec27.DoublingLadder.Shells
+import Vendor.Whole.Dec27.DoublingLadder.Ladder
 import Vendor.Whole.Dec27.Rank32Node.ThetaNode
 import Vendor.Whole.Dec27.EichlerProof.QuadricCount
 import Vendor.Whole.Dec27.EichlerProof.NeighbourSum

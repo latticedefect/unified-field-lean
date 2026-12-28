@@ -10,7 +10,7 @@ the panel says which.
      IS D - 0 dimenison zero not a pixel"; 2026-12-27, chosen over the version that turned E₈ at every D): a point at 0, then 1, 2, 4, 8, 16, 32, each
      shape only in its own dimension. L₂ₙ = {(u, w) : u, w ∈ Lₙ, u − w ∈ J Lₙ} with J² = 2: the flipped shape stays, a copy swings a quarter turn
      into the new directions, the unflipped one opens out to 45°. 2, 4, 24, 240, 4320, 146880 shortest vectors, each tested on the page against the
-     tree's own lattices (RH.CodeDescent.lam, RH.PlaneJoins.bw16, RH.BW32Clifford.bwD). The film's words (explainer II.2, V.5) are used for the step.
+     tree's own lattices (RH.CodeDescent.lam, RH.PlaneJoins.bw16, RH.BW32Clifford.bwD); the step is RH.DoublingLadder.doubling_ladder. The film's words (explainer II.2, V.5) are used for the step.
   1. The jitterbug's full turn: x = cos t + sin t/√3, y = 2 sin t/√3 runs once round x² − xy + y² = 1 (the Eisenstein norm). The motion is
      rigid at every t, passes the 6 units (cuboctahedron, octahedron), and crosses between the two roots y± of y² − xy + (x² − 1) = 0 where
      they meet (t = 30°, 210°). The swap (x, y) ↦ (x, x − y) is t ↦ 60° − t.
@@ -90,9 +90,11 @@ table.cd th{{color:var(--muted);font-weight:600}}
   <div class="ostrip" id="ostrip"></div>
   <div class="onegrid"><div class="chart"><canvas class="cv3" id="o8"></canvas></div><div class="card" id="ofacts"></div></div>
   <p class="lede" style="font-size:13px">The film tells the same step in <a href="film.html#2-2">A code is a stencil</a> and comes back down it, 240, 24, 4, 2, in
-  <a href="film.html#5-5">Codes inside E eight</a>. In symbols L₂ₙ = {{(u, w) : u, w ∈ Lₙ, u − w ∈ J Lₙ}}, the Barnes–Wall construction. Lean has the
-  counts, and at 32 the flip itself (J_J: J² = 2). That each step gives the next lattice is checked on this page, arrow by arrow, and is not a
-  theorem of the tree; nor is any link between J and the flip of the hole's horizons. 24 is not a doubling, so the Leech lattice is not on this
+  <a href="film.html#5-5">Codes inside E eight</a>. In symbols L₂ₙ = {{(u, w) : u, w ∈ Lₙ, u − w ∈ J Lₙ}}, the Barnes–Wall construction. That
+  each step gives the tree's next lattice, from ℤ² to dimension 32, is one theorem in Lean (<a href="../../Vendor/Whole/Dec27/DoublingLadder/Ladder.lean">doubling_ladder</a>), with
+  the flip, the counts, the list of the shortest arrows (<a href="../../Vendor/Whole/Dec27/DoublingLadder/Shells.lean">dbl_shell</a>) and each arrow's 2n partners, a full frame at right
+  angles. This page makes the same arrows and tests every one against the tree's definitions. No theorem links J to the flip of the hole's
+  horizons. 24 is not a doubling, so the Leech lattice is not on this
   ladder. Choices in the picture: the plane it is seen in (24-fold from dimension 8 on; drag for a third direction), the size on screen, and the path between
   two dimensions, which is a true rotation of the larger space but only its two ends are lattices.</p>
 </section>
@@ -185,3 +187,5 @@ table.cd th{{color:var(--muted);font-weight:600}}
 
 if __name__ == '__main__':
     main()
+    import viewer_nav  # the one Pages menu, on this page as on the others
+    viewer_nav.main()

@@ -872,3 +872,5 @@ go();
 
 if __name__ == '__main__':
     main()
+    import viewer_nav  # the one Pages menu, on this page as on the others
+    viewer_nav.main()
