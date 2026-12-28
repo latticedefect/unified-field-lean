@@ -1931,8 +1931,11 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   theorem, the Hecke polynomials as a basis, and the vacuum's multiplicity `o(h)`), and those from bounded loops of the cyclic
   matrices `c_m` (`trace_limit_of_loops`, `p_{k+2} = c_{k+2} + p_k`); on the supersingular networks of every level, with
   `h ≥ (p − 1)/12` classes (`card_ssPlaces_ge`), `SerreMoments ℓ` holds once a loop of `c_m` sits at a root of `Φ_{ℓ^m}(X, X)`
-  (`SupersingularSerre.serreMoments_of_cycDiag`). Open: that diagonal, `CycDiag`; it needs the network entry as a root
-  multiplicity of `Φ_ℓ(j(x), Y)` and the relation carried mod `p`.
+  (`SupersingularSerre.serreMoments_of_cycDiag`). That diagonal follows from the relation read mod `p` on the supersingular
+  roots: the root-multiplicity matrices `N_k(y, x) = mult_{j(y)} Φ_k(j(x), Y)` satisfy `N_{ℓ^m} N_ℓ = N_{ℓ^{m+1}} + c N_{ℓ^{m−1}}`
+  (`HeckeMatrix.nmat_rel`), so `N_{ℓ^m}` is the cyclic matrix `c_m` of `N_ℓ` (`nmat_eq_cycMat`), and `SerreMoments ℓ` holds once
+  the network's entry is the root multiplicity of `j(y)` in `Φ_ℓ(j(x), Y)` at every large level (`serreMoments_of_entryMult`,
+  `cycDiag_of_entryMult`). Open: that entry, `EntryMult`.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

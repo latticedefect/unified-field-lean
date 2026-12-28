@@ -5346,3 +5346,13 @@ Tom: "the difference between the magic and wickrotaiton boost dacay opens up the
 **The two angles.** The magic angle and the golden one differ by `1/φ` in the square of the tangent, exactly. Both are past `45°`, so the gap is open at both, `3 − 2√2` and `1/φ²` (`magic_and_golden`). The boost of the step, matched with an angle, is twice the turn past open (`turn_past_open`).
 
 **In the film's script.** The cell's chapter now has the gap; the chapter on forgetting has light's free turns against the half turn, and the test with quarks. This is the gap of a step at a prime, not the mass gap.
+
+### 10.175 The 28th: the Hecke relation mod `p`, and Serre's law from one entry
+
+Tom: "Build them". `PastExtremal/HeckeMatrix.lean` (4 theorems, standard axioms, built under memguard).
+
+**The step.** Read at a supersingular `j(x)` mod `p`, the Hecke relation of 10.172 becomes an identity of matrices on the supersingular classes. The entries are root multiplicities: `N_k(y, x)` is how often `j(y)` is a root of `Φ_k(j(x), Y)` (`nmat_rel`). So the multiplicity matrix of `Φ_{ℓ^m}` is the cyclic Hecke matrix `c_m` of the one at `ℓ` (`nmat_eq_cycMat`).
+
+**What it gives.** Serre's law for the supersingular networks holds as soon as the network's own entry is the root multiplicity of `j(y)` in `Φ_ℓ(j(x), Y)` (`serreMoments_of_entryMult`).
+
+**Where it stops.** That entry, `EntryMult`, a statement about the FLT body's places at one prime `ℓ`.

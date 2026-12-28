@@ -5179,3 +5179,18 @@ Tom: "isns't there a bit of error in the video we have like the difference betwe
 **The script.** Chapter 31 has the free turns, the six doublings, where fine lines end, and the test with quarks; chapter 33 the match of boost and angle; chapter 50 the gap on the cell. The voice has no symbols, the theorems are in the source notes. The pictures are not drawn.
 
 **Triviality.** Trigonometry of `t = √q`. New is the place where the gap closes.
+
+## 146. The Hecke relation mod `p` on the supersingular networks: Serre's law from one entry, 2026-12-28
+
+Tom: "Build them". `Vendor/Whole/Dec27/PastExtremal/HeckeMatrix.lean`, `RH.PastExtremal.HeckeMatrix`, 4 theorems with `#print axioms`, standard axioms. It reads `HeckeRelation.resultant_eq` (§143) at a supersingular `j(x)` in characteristic `p ≥ 5`, `ℓ ≠ p`, with `fib_resultant` over the algebraically closed residue field, the FLT body's `mem_ssJSet_of_mem_roots_fibrePoly` (the roots of `Φ_ℓ(j(x), Y)` are supersingular), `PhiGen.evalAtJ_injective`, and the private lemmas of `card_eq_ssCountFormula_of_ssPlaces` copied as in `TraceBound.lean`.
+
+- **`exists_ssPlace`**: every supersingular `j`-value is the `j` of a level-one supersingular place; with `TraceBound.ss_evalAt_injOn`, exactly one.
+- **`fibrePoly_one`**: `Φ_1(X, Y) = Y − X`. **`rootMult_prod`**, **`rootMult_pow`**, **`sum_roots`**: a sum over the roots of `Φ_ℓ(j(x), Y)` is a sum over the places, weighted by multiplicity.
+- **`nmat_rel`**: `N_k(y, x) = mult_{j(y)} Φ_k(j(x), Y)` satisfy `Σ_{x'} N_{ℓ^m}(y, x') N_ℓ(x', x) = N_{ℓ^{m+1}}(y, x) + c N_{ℓ^{m−1}}(y, x)`. **`nmat_eq_cycMat`**: `N_{ℓ^m}` is the cyclic Hecke matrix `c_m` of `N_ℓ` (`cycMat_comm`, `cycMat_transpose`, `nmat_one`).
+- **`cycDiag_of_entryMult`**: with `EntryMult p ℓ` (the FLT body's `ssHeckeMatrixC (y, x)` equals `mult_{j(y)} Φ_ℓ(j(x), Y)`), `CycDiag p ℓ`. **`serreMoments_of_entryMult`**: with `EntryMult` at every large prime, `SerreMoments ℓ`.
+
+**What it teaches.** On the supersingular networks the cyclic matrices are the root-multiplicity matrices of the higher modular polynomials, with no curves: Eichler's trace formula for `T_{ℓ^m}` at every level reduces to the count of the network's own step.
+
+**Named, not proved.** `EntryMult p ℓ`. The tree has two roads to it: the FLT body's ord-of-norm formulas (`Place.ord_norm_eq_sum_fiberOver_of_isSeparable`, `ord_norm_sub_eq_ord_eval`, with `entry_eq_finsum` and `ramificationIndexAlong_heckeAlphaC_eq_ord` of the dual-pair proof), or `HeckeMatchLevelOne.geomFibreCount_one_of_dualPairCount` with the factorization `fibrePoly_j_eq_prod_fullKernelQuotient_j_of_transcendental` (its char-0 input `..._of_charZero` is proved).
+
+**Triviality.** `nmat_rel` is the relation of §143 read through root multiplicities, a different object from the network; `EntryMult` is the one link between them and is stated, not assumed proved.
