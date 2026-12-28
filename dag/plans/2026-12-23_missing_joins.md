@@ -5194,3 +5194,39 @@ Tom: "Build them". `Vendor/Whole/Dec27/PastExtremal/HeckeMatrix.lean`, `RH.PastE
 **Named, not proved.** `EntryMult p ℓ`. The tree has two roads to it: the FLT body's ord-of-norm formulas (`Place.ord_norm_eq_sum_fiberOver_of_isSeparable`, `ord_norm_sub_eq_ord_eval`, with `entry_eq_finsum` and `ramificationIndexAlong_heckeAlphaC_eq_ord` of the dual-pair proof), or `HeckeMatchLevelOne.geomFibreCount_one_of_dualPairCount` with the factorization `fibrePoly_j_eq_prod_fullKernelQuotient_j_of_transcendental` (its char-0 input `..._of_charZero` is proved).
 
 **Triviality.** `nmat_rel` is the relation of §143 read through root multiplicities, a different object from the network; `EntryMult` is the one link between them and is stated, not assumed proved.
+
+## 147. A Collatz loop is a modification of `ℤ²`; a cycle is a balanced one, 2026-12-28
+
+Tom: "Build it. Eigenlines of H span index G/gcd(G,S) in ℤ²; legs are the failing gap primes". `Vendor/Whole/Dec27/Collatz/
+EigenLattice.lean`, 20 theorems with `#print axioms` (`Axioms/EigenLattice.lean`), standard axioms.
+
+**What was there.** `RH.AbsoluteShtuka.LegModification` (Dec 14): two subgroups `L`, `L'` of a lattice, `down = [L : L ⊓ L']`,
+`up = [L' : L ⊓ L']`, legs containing their primes, `degChange = log up − log down` a sum of local terms over the legs
+(`degChange_eq_sum`), and the degree condition `Balanced` (`balanced_iff`, `balanced_iff_degChange`). The Frey curve of
+`A + B = C` is a modification that is never balanced (`freyMod`, `freyMod_not_balanced`). §142: the holonomy
+`H = (3^m S; 0 2^k)`, a cycle exactly when `H` is conjugate to its diagonal over `ℤ` (`cycle_iff_holo_lens`).
+
+**The eigenlattice.** For `(a S; 0 b)`, `a ≠ b`, the eigen-sublattices of `ℤ²` (`eigenSub`, `mem_eigenSub_iff`) are `ℤ × 0` for
+`a` and the multiples of `(S, b − a)/gcd(b − a, S)` for `b`; their sum is `{v : d ∣ v₁}`, `d = (b − a)/gcd(b − a, S)`
+(**`mem_eigenLattice_iff`**), of index `|d|` in `ℤ²` (**`index_eigenLattice`**, as the kernel of `v ↦ v₁ mod |d|`).
+
+**The modification.** `eigenMod`: `L` the eigenlattice, `L' = ℤ²`, legs the primes of `|d|`; `down = 1`, `up = |d|`.
+**`eigenMod_balanced_iff`**: balanced exactly when `b − a ∣ S`. **`mem_legs_iff`**: `p` is a leg exactly when
+`p^{v_p(b − a)} ∤ S`.
+
+**The loop.** `loopMod ε K` for the holonomy of a pattern, `a = 3^m`, `b = 2^K`; its lattice is the sums of eigenvectors of the
+holonomy (`mem_loopMod_L`). **`cycle_iff_balanced`**, **`cycle_iff_degChange`**: a pattern with `3^m < 2^K` carries a
+whole-number cycle exactly when its modification is balanced, its change of degree `log(G/gcd(G, S))` zero.
+**`mem_loop_legs_iff`**: the legs are the primes of the gap at which the cycle test fails, `p^{v_p(G)} ∤ S`
+(`loop_legs_subset`: primes of the gap).
+
+**What it teaches.** The tree's two modifications of the same triple `3^m + G = 2^K` sit side by side. The Frey modification of
+the triple, rank one, index `16 (3^m G 2^K)²`, is never balanced: its degree is controlled by abc from above. The loop's
+modification, rank two, index `G/gcd(G, S)`, is balanced exactly on cycles; its legs are where the order of the steps fails the
+cycle test, and its change of degree is a sum of local terms over them. A second cycle would be a balanced loop modification at a
+gap whose primes abc makes many. Checked at stdout over 20000 random patterns: the legs are the failing primes in every case,
+and the balanced contracting patterns are exactly the loops at 0, 1 and 2.
+
+**Triviality.** Eigenvectors of a triangular `2 × 2` matrix and an index as a kernel; balanced is `G ∣ S`, which is
+`pattern_cycle_iff`. What is new is the object: the cycle condition as the degree condition of a lattice modification of the
+tree's kind, with the failing primes as its legs. **Not here:** a bound forcing the change of degree to be nonzero.

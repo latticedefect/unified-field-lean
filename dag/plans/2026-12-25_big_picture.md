@@ -5356,3 +5356,18 @@ Tom: "Build them". `PastExtremal/HeckeMatrix.lean` (4 theorems, standard axioms,
 **What it gives.** Serre's law for the supersingular networks holds as soon as the network's own entry is the root multiplicity of `j(y)` in `Φ_ℓ(j(x), Y)` (`serreMoments_of_entryMult`).
 
 **Where it stops.** That entry, `EntryMult`, a statement about the FLT body's places at one prime `ℓ`.
+
+### 10.176 The 28th: a loop is a modification of the plane lattice, and a cycle is a balanced one
+
+Tom: "Build it. Eigenlines of H span index G/gcd(G,S) in ℤ²; legs are the failing gap primes". `Collatz/EigenLattice.lean` (20
+theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** The matrix of a pattern has two directions it only stretches. The whole-number points along those two
+directions span a sublattice of the plane lattice, of index `G/gcd(G, S)` (`RH.Collatz.index_eigenLattice`). In the tree's
+language for changing a lattice at finitely many primes (`RH.AbsoluteShtuka.LegModification`) this is a modification whose primes
+are exactly the primes of the gap where the cycle test fails (`mem_loop_legs_iff`), and the pattern is a cycle exactly when the
+modification is balanced (`cycle_iff_balanced`), its change of degree zero (`cycle_iff_degChange`).
+
+**What it says.** The Frey curve of the same triple is a modification that is never balanced. The loop's modification is
+balanced exactly on cycles. Ruling out a second cycle means showing that, away from the loops at 0, 1 and 2, the change of degree
+is never zero.
