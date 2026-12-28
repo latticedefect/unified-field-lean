@@ -1865,6 +1865,14 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   the band (`dense_of_moments`). So with `SerreMoments p` at every prime, `RamanujanPetersson` holds exactly when every wave's
   `λ_p` is a limit of network values (`rp_iff_of_serre`). Open: `SerreMoments`, the trace asymptotic of Eichler's formula at every
   level, which the tree has at 167 and at `m = 2, 4` on the certified levels; and the condensed box at weak coupling.
+- **The trace of the supersingular step is bounded independently of the level.** At every prime level `p ≥ 5` and every prime
+  `ℓ ≠ p`, the Ramanujan network that `RH.FltInputs.ramanujan_every_level` builds has `Σᵢ countᵢᵢ ≤ (ℓ + 1) · deg Φ_ℓ(X, X)`
+  (`RH.PastExtremal.TraceBound.every_level_trace_le`, `trace_le`). A diagonal entry counts places `W` of the degeneracy roof
+  `k(j(q), j(q^ℓ))` over `(x, x)`; each puts `j(x)` on the diagonal of the modular curve, `Φ_ℓ(j(x), j(x)) = 0` in characteristic
+  `p` (`diag_root`, from the FLT body's `ModularPolynomialData.eval_jqNModC_mul_eq_zero` evaluated at `W`); the diagonal keeps its
+  degree mod every `p` (`diagPoly_map_ne_zero`, its leading coefficient a unit); and at level one a supersingular place is
+  determined by its `j`-value (`ss_evalAt_injOn`, from the moduli-point counts at level one). The network has about `p/12` classes,
+  so the normalized trace tends to 0: the first of Serre's moments, the law's mean. Open: the higher moments, `Tr T_{ℓ^m}`.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

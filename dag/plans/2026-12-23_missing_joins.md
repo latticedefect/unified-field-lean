@@ -4812,3 +4812,16 @@ Tom: "Go for one β₀ for all N on every thickness; weak coupling stays open". 
 **Triviality.** The charged sector is not empty (the first half of `string_two_sides` gives the state). `u` is a hypothesis in `string_every_slice` and proved for `N ≥ 3`; with the sup norm `1 − e^(−2β)` for it the same theorem holds for every `N ≥ 1`, at most `(240 β)^a` (`string_any_N`), so also for SU(2).
 
 **Not here.** `β` is the coefficient of `1 − Re tr/N`, and 't Hooft's coupling is `2N²/β`: `β ≤ 1/250` for all `N` is deep strong coupling at large `N`, and nothing is said at fixed 't Hooft coupling. `120` counts shapes and is not sharp. SU(2) from above in the same form. Weak coupling.
+
+## 134. The trace of the supersingular step is bounded independently of the level, 2026-12-27
+
+Tom: "don't we have this or stuff that can wire into this", "The trace bound". `Vendor/Whole/Dec27/PastExtremal/TraceBound.lean`, `RH.PastExtremal.TraceBound`, 6 theorems with `#print axioms`, standard axioms. Everything it uses is in the FLT body: `ssHeckeMatrixC` (a diagonal entry sums over places `W` of the degeneracy roof `charLDegeneracyRoof k 1 ℓ = k(j(q), j(q^ℓ))` restricting to `(x, x)` along `heckeBetaC`, `heckeAlphaC`), `ModularPolynomialData.eval_jqNModC_mul_eq_zero` (`Φ_ℓ(j(q^d), j(q^{dℓ})) = 0` over any commutative ring), `isUnit_leadingCoeff_diag`, `Place.evalAt_algebraMap_eq_evalAt_restrict`, `place_deg_eq_one_charLDegeneracyRoof`, `card_places_modularFunctionFieldFullC_over_eq_natCard_moduliPoint_j_eq` with the counts `natCard_moduliPoint_j_eq_eq_dedekindPsi_of_ne_zero` and their `nuTwo`, `nuThree` forms, and the private lemmas of `card_eq_ssCountFormula_of_ssPlaces`, copied.
+
+- **`diag_root`**: a place of the roof over the supersingular `x` by both degeneracy maps gives `Φ_ℓ(j(x), j(x)) = 0` in characteristic `p`.
+- **`diagPoly_map_ne_zero`**: `Φ_ℓ(X, X)` keeps its degree mod every `p`.
+- **`natCard_moduliPoint_one`**, **`ss_evalAt_injOn`**: at level one, `p ≥ 5`, one moduli point over each `j₀`, so a supersingular place is determined by its `j`-value.
+- **`trace_le`**: a half-step family with the supersingular Hecke matrix as counts has `Σᵢ countᵢᵢ ≤ (ℓ + 1) · deg Φ_ℓ(X, X)`. **`every_level_trace_le`**: for the family of `ramanujan_every_level`, at every prime level `p ≥ 5` and prime `ℓ ≠ p`, no hypothesis left.
+
+**What it teaches.** The class-number part of Eichler's trace formula at `m = 1`, which the tree had at 167 and on the certified levels, holds at every level as a bound: a supersingular curve with a self-isogeny of degree `ℓ` sits at a root of the modular polynomial's diagonal, and there are at most its degree of them in any characteristic. With about `p/12` classes, the normalized trace tends to 0: the first of Serre's moments (`SerreMoments`, §128).
+
+**Triviality.** The bound is not by construction: it bounds a sum over the classes of the network, whose number grows with `p`, by a number that does not. The content is `diag_root` (the modular polynomial at a place of the roof in characteristic `p`) and the injectivity of `j`. **Not here:** `Tr T_{ℓ^m}` for `m ≥ 2`, which asks the same of cyclic self-isogenies of degree `ℓ^m` (closed non-backtracking walks, `RH.IharaKM.ihara_bass_vendored`) and of `Φ_{ℓ^m}(X, X)` at the square levels.

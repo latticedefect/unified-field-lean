@@ -5179,3 +5179,13 @@ Tom: "Go for one β₀ for all N on every thickness; weak coupling stays open". 
 **What it says.** The thickness of the slice is paid once, at the ends of time, and the length in every step. So a thick slice cannot make the string lighter, and the group enters only through one number, the weight of one link.
 
 **Where it stops.** Strong coupling. At large `N` it is stronger than 't Hooft's scaling asks: his coupling is `2N²/β`, and here `β` stays below `1/250`. The gap at weak coupling is untouched.
+
+### 10.163 The 27th, LXXXIV: the trace of the supersingular step is bounded independently of the level
+
+Tom: "don't we have this or stuff that can wire into this", "The trace bound". `PastExtremal/TraceBound.lean` (6 theorems, standard axioms, built under memguard), from the FLT body alone.
+
+**The bound.** At every prime level `p ≥ 5` and prime `ℓ ≠ p`, the supersingular network's trace at `ℓ` is at most `(ℓ + 1) · deg Φ_ℓ(X, X)` (`every_level_trace_le`). A curve that is `ℓ`-isogenous to itself sits at a root of the modular polynomial's diagonal, in characteristic `p` too (`diag_root`); the diagonal keeps its degree mod `p` (`diagPoly_map_ne_zero`); and a supersingular curve is determined by its `j` (`ss_evalAt_injOn`).
+
+**What it teaches.** The class-number part of Eichler's formula does not grow with the level, while the network has about `p/12` classes: the first of Serre's moments is the law's mean, 0.
+
+**Where it stops.** `Tr T_{ℓ^m}` for `m ≥ 2`: cyclic self-isogenies of degree `ℓ^m`, and `Φ_{ℓ^m}(X, X)` at the square levels.
