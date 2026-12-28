@@ -4811,3 +4811,12 @@ Tom: "now put the spatial plaquettes in and go". `ClosedLine/FullStep.lean` (19 
 **What follows.** At strong coupling, with every plaquette in and in every large volume at once, the lightest glueball weighs four links, from below (`four_links`) and from above (`ratio_floor`): **`mass_four_links`**. It is past extremal at its own coupling (`glue_past`), by as much as the orbits alone say (`glue_past_four`, `past_no_further`). And for every SU(N) at every coupling the lattice's mass gap is one `q > 1` at which every large volume is past extremal (`uniformGap_iff_past`).
 
 **Where it stops now.** At weak coupling. By ym_gap's measured numbers the glueball becomes lighter than one link of the bare coupling just above `β = 2.5`; there the hole of the bare coupling has to be replaced by one that runs. No box is known there on which the orbits outweigh the vacuum's share, and that is the open gap.
+
+### 10.129 The 27th, LVII: the corners are the Hodge locus
+
+Tom: "yeah should write up and wire those connections". `CMTorus/CornerJoins` (25 theorems with `#print axioms`, standard axioms, built under memguard); the write-up is `docs/notes/06_the_corners.md`.
+
+**One thing, three ways.** The Frobenius root of an integral over-extremal hole is a symmetry of the torus whose shape it is: multiplication by it carries the periods into the periods, and its matrix has the hole's horizon function as characteristic polynomial (`attractor_mem_endSet`, `charpoly_holeMat`). Conversely every non-real symmetry of a torus is such a root (`endo_hole`). And a symmetry is the fourth algebraic class on `E × E` (`overExtremal_iff_hodge_locus`).
+So the corners the tree has used since the 14th are one kind of point. Eichler's terms are on the locus (`eichler_terms_on_locus`). Turok's two universes have `j = 1728` and `j = 0`, now theorems from the lattice's symmetry, `i⁶ = −1` and `ρ⁴ = −ρ` (`jLattice_I`, `jLattice_rho`, `turok_corners`). The SU(3) torus's spectrum is the zeta function of the endomorphisms of `E_ρ`, `6 ζ_{ℚ(ζ₃)}` (`su3_end_zeta`, `su3_torus_end_zeta`).
+
+**What is not proved.** `j` as a complete invariant, the stabilizers as unit groups, the surface's cycles themselves, and codimension two or more.

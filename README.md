@@ -1073,6 +1073,15 @@ same object:
   the Weierstrass curve of `τ` (`mem_endSet_iff_algebraic`, `nsRank_eq_four_iff_algEnd`). On the Gowdy family the locus
   is where the torus's shape is imaginary quadratic (`gowdy_hodge_locus`); it holds the corners `ρ`, `i` and every
   integral attractor of an over-extremal hole (`isImagQuad_attractor`), and misses `i·2^{1/4}` (`nsRank_sqrt`).
+- **The corners are the Hodge locus.** The Frobenius root of an integral over-extremal hole is a symmetry of the torus
+  whose shape it is, with the hole's horizon function as the characteristic polynomial of its matrix, and every non-real
+  symmetry of a torus is such a root (`RH.CMTorus.HodgeLocus.attractor_mem_endSet`, `charpoly_holeMat`, `endo_hole`); the
+  hole is over-extremal exactly when that symmetry gives `E × E` its fourth algebraic class
+  (`overExtremal_iff_hodge_locus`). So Eichler's terms are on the locus (`eichler_terms_on_locus`); Turok's two universes
+  have `j = 1728` and `j = 0`, the `j` of `E_i` and `E_ρ`, now theorems from the lattice symmetry through the FLT body's
+  lattice `j` (`jLattice_I`, `jLattice_rho`, `turok_corners`); and the SU(3) Yang–Mills torus is the Dedekind zeta of the
+  endomorphisms of `E_ρ`, `6 ζ_{ℚ(ζ₃)}`, less its edge (`su3_end_zeta`, `su3_torus_end_zeta`). Write-up:
+  `docs/notes/06_the_corners.md`.
 - **For the first object, every statement of the picture is a theorem.** The tree holds 86 theorems of the form "the
   Riemann hypothesis holds exactly when `X`", written in October and November with `X` a statement about holes, light
   cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of all 86 against the

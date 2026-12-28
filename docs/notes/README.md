@@ -27,6 +27,7 @@ The object is a lattice with one plane added, changed at one prime at a time.
 | [3. The gauge side](03_the_gauge_side.md) | the step's gap, read as a transfer operator | `uniformGap_fourteenth`, `wilson_area_strong_su` |
 | [4. The table, the line, rung four](04_the_table_the_line_rung_four.md) | hubs 3 and 4, and the quaternion rung | `noEscape`, `hardy_zeta`, `jacobi_four_squares`, `eichler_link`, `dimGammaZeroTwo` |
 | [5. The first object](05_the_first_object.md) | the inversion, run forwards until it produces something | `isCongruent_of_mod_eight` |
+| [6. The corners](06_the_corners.md) | the quadratic as a symmetry of the torus: holes, Eichler's terms, Turok's universes, the SU(3) torus (added 2026-12-27) | `overExtremal_iff_hodge_locus`, `hodge_locus`, `turok_corners`, `su3_torus_end_zeta` |
 
 ## How the axioms were printed
 

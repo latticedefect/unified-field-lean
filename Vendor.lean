@@ -13836,6 +13836,8 @@ import Vendor.Whole.Dec27.CMTorus.HodgeLocus
 import Vendor.Whole.Dec27.CMTorus.AxiomsHodgeLocus
 import Vendor.Whole.Dec27.CMTorus.AlgebraicEnd
 import Vendor.Whole.Dec27.CMTorus.AxiomsAlgebraicEnd
+import Vendor.Whole.Dec27.CMTorus.CornerJoins
+import Vendor.Whole.Dec27.CMTorus.AxiomsCornerJoins
 import Vendor.Whole.Dec27.ClosedLine.Axioms
 import Vendor.Whole.Dec27.ClosedLine.Breathing
 import Vendor.Whole.Dec27.ClosedLine.FullStep
