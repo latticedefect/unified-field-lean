@@ -16,6 +16,7 @@
 -- module Vendor/Whole/Dec25/SpectralWeight/SmallBoxTwo.lean a3beafaf1751e15b
 -- module Vendor/Whole/Dec25/ToricCode/CentreArea.lean 0fb638b6ca8a1a6c
 -- module Vendor/Whole/Dec25/WeakCoupling/BlockGap.lean d318bd839fb80d8f
+-- module Vendor/Whole/Dec25/WeakCoupling/BlockTwist.lean f1b387423b48858e
 -- module Vendor/Whole/Dec25/WeakCoupling/BlockedArea.lean 0fe34e5abca0ba55
 -- module Vendor/Whole/Dec25/WeakCoupling/OneStep.lean 6961409bd04b0682
 -- module Vendor/Whole/Dec25/YmChainJoins/ChainOpen.lean 87d03a415271727c
@@ -25,9 +26,11 @@
 -- module Vendor/Whole/Dec28/BoundedExcess/CubeGap.lean aedbf463acf34c09
 -- module Vendor/Whole/Dec28/BoundedExcess/TheirLattice.lean 362a31870ecc0c2b
 -- module Vendor/Whole/Dec28/CarriedColour/CurrentTails.lean d9d61c2eb2409810
--- module Vendor/Whole/Dec28/CarriedColour/Deficit.lean d52bc5eae358e07a
+-- module Vendor/Whole/Dec28/CarriedColour/Deficit.lean 7215f5b2085086d5
 -- module Vendor/Whole/Dec28/CarriedColour/Round.lean 7195aaad05bb127c
 -- module Vendor/Whole/Dec28/CarriedColour/TwoCycles.lean 5949bc3d77e38651
+-- module Vendor/Whole/Dec28/CurvatureBite/Flat.lean 89498020be84da31
+-- module Vendor/Whole/Dec28/CurvatureBite/SharpStep.lean 7d51c52bb7ab8687
 -- module Vendor/Whole/Dec28/FreeTurns/LightAndGluons.lean aefcd569aaf02bda
 -- module Vendor/Whole/Dec28/OneTorusChain/ChainSU3.lean 6232a46f89549d7c
 -- module Vendor/Whole/Dec28/OneTorusChain/Family.lean cc6b97cf2ecbdd85
@@ -75,4 +78,7 @@
 'RH.CarriedColour.swap_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CarriedColour.deficit_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CarriedColour.balanced_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 33792 MB, largest Lean process 6073 MB, 17 s compiling, done
+'RH.SharedLink.flat_drop_unit_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureBite.light_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureBite.steps_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 32097 MB, largest Lean process 5816 MB, 4 s compiling, done

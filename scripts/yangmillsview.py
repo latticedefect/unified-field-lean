@@ -26,7 +26,8 @@ CITED = [('Dec23/TransferOperator/LatticeGap', ['transfer_spectrum_nonneg', 'tra
          ('Dec28/BoundedExcess/BoundedExcess', ['boundedExcess_of_passage', 'uniformGap_of_boundedExcess', 'window_of_boundedExcess']),
          ('Dec28/BoundedExcess/TheirLattice', ['cubeZ_su_eq_boxZ', 'cubeBoundAt_iff_theirs']), ('Dec28/BoundedExcess/CubeGap', ['cubeDefect_le_of_cubeBoundAt', 'gap_of_passage']), ('Dec28/OneTorusChain/ChainSU3', ['chain_su3']), ('Dec28/OneTorusChain/Family', ['far_iff_periodRate']),
          ('Nov17/YmGapNewer/CurrentMoment', ['current_moment']), ('Dec28/CarriedColour/CurrentTails', ['current_tails', 'light_tails']), ('Dec28/CarriedColour/Round', ['light_balanced', 'balanced_round']),
-         ('Dec28/CarriedColour/Deficit', ['swap_price']), ('Dec28/CarriedColour/TwoCycles', ['deficit_floor', 'balanced_pair_iff'])]
+         ('Dec28/CarriedColour/Deficit', ['swap_price']), ('Dec28/CarriedColour/TwoCycles', ['deficit_floor', 'balanced_pair_iff']),
+         ('Dec25/WeakCoupling/BlockTwist', ['flat_drop_unit_flux']), ('Dec28/CurvatureBite/Flat', ['light_stays']), ('Dec28/CurvatureBite/SharpStep', ['steps_sharp'])]
 
 BODY = r'''
 <section>
@@ -118,7 +119,8 @@ BODY = r'''
     <li><b>What does not tell them apart, and what does.</b> The size of a twist's current does not: ym_gap bounded its second moment for every gauge group ({{current_moment}}), all its exponential moments have the same bound ({{current_tails}}), and U(1) is one of the groups ({{light_tails}}).
       The deficit of colour does. When two neighbouring links turn alike, the plaquette between them changes by the commutator of the turn with their relative colour and by nothing else ({{swap_price}}); in light that is always 1 ({{light_balanced}}). Round a closed path the relative colours can all be made 1 exactly when the
       holonomy is 1 ({{balanced_round}}), so the deficit is the curvature. In SU(2), two cycles through a point with holonomies A and B leave a deficit at least as large as their commutator, whatever colour is carried round them ({{deficit_floor}}), and one colour goes round both free exactly when AB = BA ({{balanced_pair_iff}}).
-      That the deficit is a mass is not proved: the floor is for one field, and spread over a long cycle its energy can thin out.</li>
+      That the deficit is a mass is not proved. The floor is for one field. Added up over the whole four-dimensional grid, the cost of a spread deficit does not change with the size of the grid (on paper; in Lean for a flat twist, {{flat_drop_unit_flux}}).
+      What changes is the coupling in front of it. In the simplified unfolding it stays put for light ({{light_stays}}) and falls for SU(2) ({{steps_sharp}}); for Wilson's own theory that fall is the open part.</li>
   </ul>
   <p class="lede"><b>With primes put in.</b> Wilson's weight can be replaced by a walk on the Hurwitz quaternions of norm p, many steps to each square. The four-dimensional theory then has a gap in every volume ({{hurwitz_fourD_gap}}), and its thinnest Wilson loops are powers of Hecke eigenvalues
   ({{hurwitz_loop_fourD}}). With that many steps it is again the strong-coupling end, and the eigenvalues are there because the weight was built from them.</p>
