@@ -13,10 +13,9 @@ import Vendor.Whole.Dec28.CircleTime.WordEnergy
 * **`critical_of_slope`**: and `(n + 1) · gapN ≤ B`: the gap of the lattice Hamiltonian closes like `1/n` while its coupling `g_n⁻⁴` stays in a compact set of positive numbers. So a proof of
   `ContinuumCore` with insertions of bounded slope would need a critical point of the lattice at a finite, nonzero coupling.
 
-These are necessary conditions. **On paper, not in Lean**, bounded slope is refused altogether: with `g_n ≥ c` the energy per point is bounded in `n` (`lamN_bounds`), the energy at a point
-controls the height there (the step behind `coupling_bound`, `ManyPoints/Coupling.lean`), and a centred insertion of slope `C` is at most `C'(1 + log y)`; so `‖A(z_i) vac‖` is bounded in `n`,
-and that is all the argument of `notes/ManyPoints.verify.md` §5b uses against `SpeedOne`. The same applies along every subsequence on which `g_n` stays above a positive number to insertions of
-slope `C/g_n`. So what is left for `ContinuumCore` is slopes that grow with `n`, `C/g_n` with `g_n → 0`: the class of `uniformTime_of_normalised`, where `UniformTime` is a theorem.
+These are necessary conditions, and `SlopeRefused.lean` shows that nothing meets them: `not_coreAt_of_slope`: insertions of bounded slope never satisfy the clauses of `ContinuumCore`; with slopes
+at most `C/g_n` the couplings tend to `0` (`coreAt_tendsto_zero`). What is left for `ContinuumCore` is slopes that grow with `n`, `C/g_n` with `g_n → 0`: the class of
+`uniformTime_of_normalised`, where `UniformTime` is a theorem.
 
 Used by name: `exists_subseq_converges`, `contraction_sub_sq` (`Compactness.lean`), `KernelAxioms.of_tendsto`, `latK_axioms`, `RealTime.unique`, `Interacting.moves` (`Clauses.lean`), `CoreAt`,
 `CoreAt.gap_bounded`, `scaleL_eq` (`CircleBox/Physical.lean`). New: the statements above.

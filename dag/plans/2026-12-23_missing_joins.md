@@ -6348,12 +6348,12 @@ gap that gives `Clustering` bounds that fluctuation, so one input, the gap, now 
 the vacuum. The hypotheses of the two bounds can be met with nothing assumed (`bounds_at_weak`, constant `g` with `g⁻⁴ ≤ epsStar T`), where every limit is trivial (`factorises_of_gap_top`). Whether
 anything meets the hypotheses of `continuumCore_of_gap` is not known.
 
-**On paper, not in Lean.** Bounded slope cannot serve the target: with `g_n ≥ c` the energy per point is bounded, it controls the height in the cusp, so `‖A(z_i) vac‖` is bounded in `n`, which is all §5b of the
-verification uses against `SpeedOne`. For slopes `C/g_n` the same holds along every subsequence with `g_n ≥ c`. So `g_n → 0`. If the gap is uniform too, `field_modulus` makes every field of
-fixed slope a number in the limit: only fluctuations of the size `g_n` are left.
+**Bounded slope cannot serve the target.** A paper argument when this section was written; in Lean since the same day, §185: no couplings and insertions of bounded slope satisfy the clauses, so the
+theorems of `CouplingFloor.lean` about them have no instance; with slopes `C/g_n` the couplings tend to `0`. If the gap is uniform too, `field_modulus` makes every field of fixed slope a number in the
+limit: only fluctuations of the size `g_n` are left.
 
-**Still open in `ContinuumCore`.** `SpeedOne`; `Interacting`; `Clustering`, which follows from a uniform gap, at couplings outside the window of `gap_small`. **Not here:** the paper paragraph above; Root II, whose
-coupling depends on the time.
+**Still open in `ContinuumCore`.** `SpeedOne`; `Interacting`; `Clustering`, which follows from a uniform gap, at couplings outside the window of `gap_small`. **Not here:** Root II, whose coupling depends on
+the time.
 
 ## 182. Steiner's theorem in the kernel: a cycle with one run of odd steps is `1 → 2 → 1`, 2026-12-28
 
@@ -6462,3 +6462,37 @@ reading of their passage scale.
 **Triviality.** Not definitional: the two integrals are over different types with different Haar measures, summed in different orders,
 and they meet through the uniqueness of Haar measure on a compact group. `law_eq` is definitional and only records that `cubeZ`
 normalises `law`.
+
+## 185. Insertions of bounded slope are refused by `SpeedOne`; with slopes `C/g` the coupling runs to zero, 2026-12-28
+
+From §181's paper paragraph; Tom: "Prove it in Lean". `Vendor/Whole/Dec28/CircleTime/{OnePoint, Spectrum, LinearField, Arcs, Rest, SlopeRefused}.lean`, `RH.GravityLaw.CircleTime`, 111 theorems, 29 with
+`#print axioms`, standard axioms, built under memguard. `ContinuumCore T` is neither proved nor refuted.
+
+**What was there.** The argument on paper, in the limit space with its spectral measure (`notes/ManyPoints.verify.md`, second pass items 1 to 6, third pass §5b); `height_QN` (the walls pay for the height at each
+point), `dist_I_sq_le_im`, `phase_form`, `bump`, `circDist`, `RealTime.unique`, `insertion_near_line`.
+
+**In Lean.**
+- **`not_coreAt_of_slope`**: insertions whose slope is bounded in `n` never satisfy the clauses of `ContinuumCore`, at any couplings. **`coreAt_tendsto_zero`**: with slopes at most `C/g_n` the clauses force
+  `g_n → 0`. Both from **`refused_along`**: no limit along lattices with `0 < c ≤ g ≤ G` and slopes at most `C/g` has `SpeedOne` and `Clustering`.
+- **`height_moment`**, **`fourth_moment`**: the mean of `y²` at one point in the vacuum is at most `(1 + g⁻⁴/π²) e₀/4π²` for every `n`, so `f(z_i) vac` has a norm bounded in `n` when `g ≥ c`.
+- **`lattice_realTime`**: the lattices' correlations converge at every **real** time, for all words: one modulus of continuity on the closed half plane, from the energy of the words.
+- **`im_tendsto`**: `Im ⟪Φ(h) vac, e^{iτH} Φ(k) vac⟫ → 0` inside the light cone: `SpeedOne` read to second order in the exponentials (`comm_abstract`: the first order cancels exactly).
+- **`rest_limit`**: so `Φ(h) vac` is at rest in the limit. **`fld_tendsto`**: and by `Clustering` it tends to `0`.
+
+**The argument.** Cut the circle into arcs of width `w`. In the time `w` only neighbouring arcs can fail to commute. A piece of the field has norm at most `3 B w ‖f(z_i) vac‖`, and it moves by that times `ρ`,
+`ρ` the part of the one-point state with energy near `1/w`. There are `L/w` arcs with at most seven neighbours each, so the commutator of the whole field with itself is at most `w ρ`. The scales
+`w, w/q, w/q², …` share one state of norm at most `√(1 + M)`, so `ρ` is small at one of them (`sum_scales_le`), and a commutator that is small against the time leaves the state at rest
+(`still_of_integral`). No limit space, no spectral measure and no momentum is used.
+
+**What it teaches.** A sharp light cone is paid for at one point. If the field at a point has a finite norm, its commutator across a time `w` lives on an arc of width `w` and is smaller than `w`; an equation
+of motion needs it to be of the size `w`. So a signal at speed one needs a field whose size at one point grows with the number of points, as a free massless field does like `log n`. The table lets no observable
+of bounded slope grow, because its walls bind the height to the energy. Only the coupling can: `f/g_n` with `g_n → 0` has size `1/g_n`. So in this class the target forces the neighbour coupling `g_n⁻⁴ → ∞`: `ContinuumCore`,
+if it holds with slopes `C/g_n`, holds at the end of the coupling line that is farthest from the window `ε ≤ epsStar T` where the gap is known. Reading, not proved: it is what `Z_zero_normalised` says of the
+Gowdy lattices of Root II, whose normalised slopes `C/√(ħZ)` force `Z → 0`.
+
+**Triviality.** `Spectrum.lean` and `Arcs.lean` are about a list of energies and about a circle. The table enters in `fourth_moment` (its walls), the lattice in `phase_form` (the energy of the field is a sum over the
+points) and the translation. The hypotheses of `refused_along` other than `SpeedOne` and `Clustering` can be met (`bounds_at_weak`). It does not speak about insertions with no bound `C/g_n` on the slope, which
+`ContinuumCore` allows.
+
+**Still open in `ContinuumCore`.** `SpeedOne`, `Interacting` and `Clustering` at couplings `g_n → 0` with slopes that grow; there `UniformTime` holds for slopes `C/g_n`, and `UniformField` from a uniform gap. **Not here:** a
+gap uniform in the number of points in physical units as `g_n → 0`.

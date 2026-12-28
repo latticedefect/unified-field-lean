@@ -40,7 +40,8 @@ second derivatives bounded at each `n`, so that the form domain is kept) it foll
   interaction. (`pass3.out` D: its commutator vanishes inside the distance.)
 - `uniformField_of_bounded` cannot serve `ContinuumCore` for all the fields: with `TimeContinuous`, `TranslationInvariant` and the first half of `SpeedOne`, a field with uniformly bounded insertions has
   `H Φ(h)Ω = 0` (argument of the second pass, applied to `Φ(h)Ω = ∑ ĥ(k) e_k`, `∑ ‖e_k‖² < ∞`); `Clustering` makes `Φ(h)Ω` a multiple of `Ω`; then it commutes with everything in the vacuum. The second half of
-  `SpeedOne` needs two insertions with unbounded norms. Paper argument.
+  `SpeedOne` needs two insertions with unbounded norms. Paper argument. Since 2026-12-28 in Lean for insertions of slope at most `C/g_n` with `g_n ≥ c > 0`, bounded or not:
+  `Vendor/Whole/Dec28/CircleTime/SlopeRefused.lean`, `refused_along`, `not_coreAt_of_slope`.
 
 ## Docstrings that say more than the Lean
 - `FreeSpeed.lean:13-14`: "the clause `Interacting` separates the wave map from the free one": nothing about the wave map is proved.
