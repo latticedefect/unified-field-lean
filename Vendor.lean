@@ -15379,3 +15379,9 @@ import Vendor.Whole.Dec27.Collatz.CycleIcosian
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleIcosian
 import Vendor.Whole.Dec27.Collatz.Conjecture
 import Vendor.Whole.Dec27.Collatz.Axioms.Conjecture
+import Vendor.Whole.Dec27.Collatz.Words
+import Vendor.Whole.Dec27.Collatz.Axioms.Words
+import Vendor.Whole.Dec27.Collatz.WordsCode
+import Vendor.Whole.Dec27.Collatz.Axioms.WordsCode
+import Vendor.Whole.Dec27.Collatz.WordsFrey
+import Vendor.Whole.Dec27.Collatz.Axioms.WordsFrey

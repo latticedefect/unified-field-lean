@@ -16,7 +16,9 @@ and the cycle is `1 → 2 → 1`.
 
 **What the tree has on each half.** On cycles: a cycle is a pattern with `2^K − 3^m ∣ S` (`RH.Collatz.pattern_cycle_iff`); every
 cycle is a list of `r` runs with `K < (8·10¹³ · 3^r (r + 1))²` (`RH.Collatz.cycle_runs`); the condition at every prime of the gap
-(`cycle_heights_mod`) and every power of 5 (`cycle_every_five_power`, `cycle_icosian`). On divergence: nothing.
+(`cycle_heights_mod`) and every power of 5 (`cycle_every_five_power`, `cycle_icosian`). On both halves at once: `Words`
+(`least_not_drops`, `density_not_drops`), where the least element of a second cycle or of an escaping orbit is a number that
+never drops below itself, and the numbers that never drop have density zero.
 
 **Triviality check.** The reduction is pigeonhole and the orbit of 1. **Not here:** `NoNontrivialCycle`, `NoDivergence`,
 `CollatzConjecture`; none is proved.

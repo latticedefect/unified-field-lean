@@ -5222,3 +5222,23 @@ Tom: "Start the wall twist. Prove its drop at the fourth doubling; the full 4β 
 **What helped.** The nearly flat fields of 10.98 give the mean plaquette with the right power of the coupling, `1 − (12 + log β)/β`. That doubles the number of doublings one can follow.
 
 **Where it stops.** It follows about `½ log₂ β` doublings, and weak coupling asks for of the size `β`. Thin lines cannot do more than about twice that; the coarse links have to become averages of many lines. No gap follows.
+
+### 10.167 The 27th: words are residues, and almost every number drops
+
+Tom: "I bet you we have teh solution in the repo", "galois frobius", "the prime orbits and all the rules about commute and
+adding", "great you found it words", "frey curve and abc?". `Collatz/Words.lean`, `WordsCode.lean`, `WordsFrey.lean` (46
+theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** The tree reads the closed orbits of the Gauss map through words; the same reading works for the Collatz
+map. The pattern of odd and even steps a number makes in its first `k` steps depends only on its remainder mod `2^k`, and
+every pattern occurs for exactly one remainder (`RH.Collatz.terras`). The growth of a pattern, `3^m/2^k`, does not care in
+which order the steps come, so counting remainders by their growth is a binomial sum, the weight enumerator of the code of
+all binary words (`sum_pow_odd`, `sum_words_wEnum`). On average the growth is exactly one; but almost every pattern shrinks,
+so almost every number eventually falls below itself (`density_not_drops`). The conjecture is that every number from 2 on
+falls below itself (`collatz_iff_drops`), and both ways it could fail, a second loop or an orbit that escapes, would leave a
+number that never falls (`least_not_drops`). The same pattern, read in the Galois group of the roots of unity, is Frobenius
+at 3 to the `m` over Frobenius at 2 to the `k`; it is trivial at the primes of the Frey curve of `3^m + (2^k − 3^m) = 2^k`,
+and abc makes the product of those primes nearly as large as `2^k` (`frobWord_eq_one_iff_disc`, `abc_frey_legs`).
+
+**What is not proved.** Either half of the conjecture. A set of density zero need not be empty, and what decides it is the
+one part of a pattern that does depend on the order of its steps: the sum that the `+1`s leave behind.

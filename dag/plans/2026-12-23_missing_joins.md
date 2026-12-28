@@ -4888,3 +4888,58 @@ Tom: "Start the wall twist. Prove its drop at the fourth doubling; the full 4β 
 **Triviality.** `slip_fourth` uses one link of the middle line, all others held, so it is not sharp. `lineSlip` is a sum of the slips at the distances 2, 4, 8, … along one line of the wall; it is not the derivative of Wilson's action along a uniform turn, which is `wall_drop`'s current.
 
 **Not here.** Weak coupling asks for of the size `β` doublings (`4β` by the Migdal–Kadanoff count, not in Lean) and this reaches the size `log β`. With thin lines it cannot go past about `log₂ β` (expected: a line of length `n` has lost its direction at `n ≈ β`); past that the coarse links must be averages of many lines. That the drops make the box pure. No gap follows.
+
+## 138. Words are residues: the Gauss map's word machinery on the Collatz map, Frobenius words, the full code, and the Frey curve, 2026-12-27
+
+Tom: "I bet you we have teh solution in the repo", "galois frobius", "the prime orbits and all the rules about commute and
+adding", "and we have the codes … for all this which would help.. great you found it words", "frey curve and abc?".
+`Vendor/Whole/Dec27/Collatz/Words.lean` (29 theorems), `WordsCode.lean` (7), `WordsFrey.lean` (10), each with `#print
+axioms` in `Axioms/`, standard axioms.
+
+**What was there.** By name the tree had nothing on Collatz divergence (§132's search). By its objects: the closed orbits of
+the Gauss map read through words (`Vendor/Whole/Dec24/GravityLaw/ClassicalLimit/`): `wordEquiv` (words of length `n` are the
+points of period `n`), `mult_add` (the multiplier is a cocycle), `hasSum_density` (the words carry the invariant density),
+`TraceWords`, `OrbitClasses`; today's `RH.PrimeOrbits.steps_loop` (an orbit weighs its length); `frobAt` on the 5-tower
+(§130); the weight enumerator `RH.CodeLadder.wEnum`; the Frey modification `RH.AbsoluteShtuka.freyMod` and OpenAI's
+effective abc (`RH.AbcEffective.explicit_abc`), already applied to the cycle's triple in `CycleAbc`. Also read and not the
+join: `NoEscape` (Soundararajan's escape of mass, not an orbit bound), `DoublingJulia` (bounded orbits of `z² − 2`),
+`PenroseFocusing`.
+
+**Words are residues.** The shift rule `orbit (n + 2^k t) k = orbit n k + 3^{m_k} t`, with the first `k` parities kept
+(`orbit_shift`), makes the word of length `k` a function of `n mod 2^k`, and two residues with one word have one composite
+`x ↦ (3^m x + S)/2^k`, so `2^k ∣ r − r'` (`word_dvd`): **`terras`**, the Collatz map's `wordEquiv`.
+
+**The adding rule.** The multiplier of a word is a product over letters that commute: **`sum_pow_odd`**,
+`Σ_{r<2^k} x^{m_k(r)} = (1 + x)^k`. It is the weight enumerator of the full code `F₂^k` (`sum_words_wEnum`, `wEnum_full`),
+the residues filling the code (`codeword_bijective`). At `x = 3` the multipliers average to one (`multiplier_mean`,
+`multiplier_sum`): `T` keeps the density, as the Gauss map keeps Gauss's. At `x = √3`, Markov: at most `2^k ρ^k` residues
+have a word that does not contract, `ρ = (1 + √3)/(2√2) ≈ 0.966` (`card_bad_le`).
+
+**Both halves at one witness.** **`collatz_iff_drops`**: the conjecture is that every `n ≥ 2` drops below itself.
+**`least_not_drops`**: an orbit that never reaches 1 has a least value, at least 2, that never drops: the least element of a
+second cycle and of an escaping orbit alike. In a contracting class every number past the first `orbit r k + 1` drops within
+`k` steps (`drops_of_class`), so `#{n < N : ¬ Drops n} ≤ ρ^k N + C_k` (`card_not_drops_le`) and **`density_not_drops`**:
+the numbers that never drop have density zero (Terras 1976, Everett 1977).
+
+**Frobenius words.** For every `N` prime to 6, the word of the steps, odd letter `σ₃σ₂⁻¹`, even letter `σ₂⁻¹`, formed in
+`(ℤ/N)ˣ` and carried to `Gal(ℚ(ζ_N)/ℚ)` by `autEquivPow`, is `σ₃^m σ₂^{−k}` whatever the order (`word_prod`,
+`frobWord_eq`), trivial exactly when `N ∣ 2^k − 3^m` (**`frobWord_eq_one_iff`**), a function of `n mod 2^k`
+(`frobWord_mod`); on a cycle its triviality makes `N ∣ S` (`cycle_frobWord`).
+
+**The Frey curve.** For a contracting word the triple `3^m + (2^k − 3^m) = 2^k` has a Frey modification `freyWord`. The
+Frobenius word fixes `ℚ(ζ_N)` exactly when `N²` divides its discriminant `16 (ABC)²` (**`frobWord_eq_one_iff_disc`**); its
+legs `p ≥ 5` are the primes where the Frobenius word is trivial (**`mem_legs_iff_frobWord`**); abc gives
+`2^k ≤ cutoff δ (∏ legs)^{1+δ}` (**`abc_frey_legs`**); on a cycle, each leg `p ≥ 5` divides `S` (`cycle_frey`).
+
+**What it teaches.** The order of the letters is the whole problem. Everything that sees only the letter counts — the
+multiplier, the Frobenius element, the weight, the Frey discriminant — is abelian, factors over the letters, and is
+controlled: the multipliers average to one, the typical word contracts like `(√3/2)^k`, so almost every number drops, and
+the gap's primes are many by abc. What sees the order is `S`, the sum the `+1`s leave, and every bad orbit sits on it: a
+second cycle needs the gap's many primes to divide `S`; an escaping orbit needs its least element in the density-zero set of
+numbers whose words never let them drop.
+
+**Triviality.** The shift rule and Terras's bijection are an induction and a divisibility; the adding rule is
+`Fintype.prod_sum`; the density theorem is classical, here from the tree's word machinery; `frobWord_eq_one_iff_disc` is
+`N ∣ G ⟺ N² ∣ 16 (3^m G 2^k)²` for `N` prime to 6; `abc_frey_legs` is OpenAI's abc, the radical being the product of the
+legs by definition. **Not here:** `NoNontrivialCycle`, `NoDivergence`; density zero is not emptiness, and no bound on `S`
+contradicts abc's primes.
