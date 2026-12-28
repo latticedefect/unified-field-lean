@@ -29,7 +29,9 @@ statements here are the ones about that quadratic: its discriminant, its two roo
   - `radiation_free` (eq. 8), `power_law_free` (eq. 6, 17), `free_iff_w`: `K μ̄ = α t^{3α − 1}` tends to zero when
     `3α > 1`, which is `w < 1`.
   - `kasner_not_free` (eq. 9): for Kasner exponents with sum one, `K μ̄ = pᵢ` for every `t`, and some `pᵢ` is not
-    zero. The Kasner epochs of Hartnoll–Yang's billiard are what Turok's condition excludes.
+    zero, with `K` and `μ̄` entered by hand. Turok's condition excludes the epochs of Hartnoll–Yang's billiard, which is the
+    paper's own claim and is proved from the metric in `RH.FreeBoundary.epoch_not_free`; it excludes more than the billiard,
+    since the stiff isotropic universe sits on the same edge `∑ p = 1` (`RH.FreeBoundary.stiff_not_free`).
 -/
 
 set_option autoImplicit false
@@ -112,7 +114,9 @@ theorem free_iff_w {w : ℝ} (hw : -1 < w) : 1 < 3 * (2 / (3 * (1 + w))) ↔ w <
   constructor <;> intro h' <;> linarith
 
 /-- **Kasner does not** (eq. 9): for exponents with `p₁ + p₂ + p₃ = 1`, `K μ̄ = (pᵢ/t) t^{p₁ + p₂ + p₃} = pᵢ` for
-every `t > 0`, and some `pᵢ` is not zero. -/
+every `t > 0`, and some `pᵢ` is not zero. This is the component identity: `K` and `μ̄` are entered by hand and the failed limit
+is not stated. From the metric, with the limit, it is `RH.FreeBoundary.epoch_not_free`; a power law is free exactly when
+`∑ p > 1` (`RH.FreeBoundary.kasner_free_iff`). -/
 theorem kasner_not_free {p₁ p₂ p₃ : ℝ} (hp : p₁ + p₂ + p₃ = 1) :
     (∀ t : ℝ, 0 < t → ∀ p : ℝ, p / t * t ^ (p₁ + p₂ + p₃) = p) ∧ (p₁ ≠ 0 ∨ p₂ ≠ 0 ∨ p₃ ≠ 0) := by
   constructor

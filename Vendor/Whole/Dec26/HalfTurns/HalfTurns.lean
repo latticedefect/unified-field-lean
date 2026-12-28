@@ -14,7 +14,7 @@ inversion", "and penrose a 1/a its everwhere can you chase", "the jitterbug invo
 involution something is here".
 
 The tree swaps a number with its reciprocal in many places: Penrose's crossover between aeons `a ↦ −1/a`
-(`RH.AeonCurve.epochPoint_crossover`), Boyle and Turok's sheet swap `a ↦ −a` (`epochPoint_sheet`), their duality `m ↦ 1/m`
+(`RH.AeonCurve.epochPoint_crossover`), the exchange of Boyle and Turok's two sheets `a ↦ −a` (`epochPoint_sheet`), their duality `m ↦ 1/m`
 (`RH.SheetSwap.turokX_inv`), the two horizons of a hole `r ↦ a²/r` (`RH.InversionPath.kerr_inversion`), Frobenius `α ↦ q/α`
 (`RH.InversionPath.matter_inversion`), Fricke `τ ↦ −1/(Nτ)`, the functional equation `s ↦ 1 − s`, the jitterbug's mirror
 `t ↦ 1/t` (`RH.Jitterbug`), and the Galois swap of `φ` and `ψ = −1/φ` (`RH.GluedGenus.golden_swap`). This file shows that each of
@@ -24,9 +24,11 @@ them is one of **three half-turns of the sky** of `RH.PenroseSky`, seen at most 
   `dualM = (0 i; i 0)` have determinant one and act on the sky by `w ↦ −1/w`, `−w`, `1/w` (`sky_crossM`, `sky_sheetM`,
   `sky_dualM`). On events they keep the time and turn space by `π` about three perpendicular axes, `y`, `z` and `x`
   (`move_crossM`, `move_sheetM`, `move_dualM`): they are rotations, and none is a boost. They square to `−1` and
-  `crossM · sheetM = dualM = −sheetM · crossM` (`quaternion_relations`): they are the quaternion units. The sheet swap is the
+  `crossM · sheetM = dualM = −sheetM · crossM` (`quaternion_relations`): they are the quaternion units. `sheetM` is the
   boost of complex rapidity `iπ` (`sheetM_eq_boost`): a spinning hole's sky after half of its complex period
-  (`sheet_is_half_period`, with `RH.PenroseSky.hole_sky_returns`).
+  (`sheet_is_half_period`, with `RH.PenroseSky.hole_sky_returns`). On the scale factor `sheetM` is `a ↦ −a`, the exchange of Boyle and
+  Turok's two sheets; on events it keeps the time (`move_sheetM`), so it is not their reflection through the bang, `η ↦ −η` with
+  an antilinear exchange of left and right (read 2026-12-28, `literature/papers/boyle2022mirrorstrongcp.md`).
 * **The same three on the universe's curve** (§2). `Crossover.lean` has the crossover as the translation by the big bang and the
   sheet swap as the translation by `scri`. Their sum is the third point of order two, `(−(2 + K), 0)` (`bang_add_scri`), and the
   translation by it is the duality `(a, a') ↦ (1/a, −a'/a²)` (**`epochPoint_dual`**). So the swaps of the universe are the four
@@ -80,7 +82,8 @@ open scoped ComplexConjugate Real
 /-- Penrose's crossover `a ↦ −1/a`: the element `S` of the modular group. -/
 def crossM : Matrix (Fin 2) (Fin 2) ℂ := !![0, -1; 1, 0]
 
-/-- Boyle and Turok's sheet swap `a ↦ −a`. -/
+/-- The half-turn `w ↦ −w` (`sky_sheetM`). On the scale factor it is `a ↦ −a`, the exchange of Boyle and Turok's two sheets; on
+events it turns space by `π` and keeps the time (`move_sheetM`), so it is not their time reversal through the bang. -/
 def sheetM : Matrix (Fin 2) (Fin 2) ℂ := !![Complex.I, 0; 0, -Complex.I]
 
 /-- The duality `a ↦ 1/a`. -/
@@ -100,7 +103,7 @@ theorem sky_crossM (w : ℂ) : sky crossM w = -1 / w := by
   show (0 * w + -1) / (1 * w + 0) = -1 / w
   rw [zero_mul, zero_add, one_mul, add_zero]
 
-/-- **The sheet swap on the sky is `w ↦ −w`.** -/
+/-- **`sheetM` on the sky is `w ↦ −w`.** -/
 theorem sky_sheetM (w : ℂ) : sky sheetM w = -w := by
   show (Complex.I * w + 0) / (0 * w + -Complex.I) = -w
   rw [add_zero, zero_mul, zero_add, div_neg, mul_comm, mul_div_assoc, div_self Complex.I_ne_zero, mul_one]
@@ -119,7 +122,7 @@ theorem move_crossM (t x y z : ℝ) : move crossM (event t x y z) = event t (-x)
   fin_cases i <;> fin_cases j <;>
     simp [move, event, crossM, Matrix.mul_apply, Fin.sum_univ_two, conjTranspose_apply] <;> push_cast <;> ring
 
-/-- **The sheet swap is the boost of complex rapidity `iπ`.** -/
+/-- **`sheetM` is the boost of complex rapidity `iπ`.** -/
 theorem sheetM_eq_boost : sheetM = boost (Complex.I * π) := by
   have h1 : Complex.exp (Complex.I * π / 2) = Complex.I := by
     rw [show Complex.I * π / 2 = (π / 2 : ℂ) * Complex.I by ring, Complex.exp_mul_I, Complex.cos_pi_div_two,
@@ -129,14 +132,15 @@ theorem sheetM_eq_boost : sheetM = boost (Complex.I * π) := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [sheetM, boost, h1, h2]
 
-/-- **The sheet swap turns space by `π` about the `z` axis and keeps the time.** -/
+/-- **`sheetM` turns space by `π` about the `z` axis and keeps the time**: on events it is a rotation, not Boyle and Turok's time
+reversal. -/
 theorem move_sheetM (t x y z : ℝ) : move sheetM (event t x y z) = event t (-x) (-y) z := by
   have h := boost_event 0 π t x y z
   rw [Complex.ofReal_zero, zero_add, ← sheetM_eq_boost] at h
   rw [h]
   simp
 
-/-- **The sheet swap is the sky of a spinning hole after half of its complex period.** -/
+/-- **`sheetM` is the sky of a spinning hole after half of its complex period.** -/
 theorem sheet_is_half_period {k Ω : ℝ} (h : (k : ℂ) + Complex.I * Ω ≠ 0) (w : ℂ) :
     sky (boost ((k + Complex.I * Ω) * (π * Complex.I / (k + Complex.I * Ω)))) w = sky sheetM w := by
   rw [boost_sky, sky_sheetM, mul_div_cancel₀ _ h, Complex.exp_pi_mul_I, neg_one_mul]

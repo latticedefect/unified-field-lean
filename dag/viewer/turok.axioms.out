@@ -1,10 +1,10 @@
 -- module Vendor/Whole/Dec14/CMCorners/CMCorners.lean 16a0b3aea9bb3b00
--- module Vendor/Whole/Dec18/TurokCmHartnollMp/FriedmannBilliard.lean b886d28f94214e6e
--- module Vendor/Whole/Dec18/TurokCmHartnollMp/HartnollTurok.lean 97adadcc886403e8
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/FriedmannBilliard.lean bfd255485fbdf47d
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/HartnollTurok.lean dd3e817988e7faa1
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/HeckeHoles.lean 3f8d6a2d6bec46d6
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/SheetSwap.lean 53ed169f37523cbb
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/SpinHalf.lean 29004206918783d1
--- module Vendor/Whole/Dec18/TurokCmHartnollMp/TurokRecent.lean 238b9a915dde1174
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/TurokRecent.lean 046fc7e3e52bee63
 -- module Vendor/Whole/Dec21/FrontierDeSitter/HartnollTurokVacuum.lean 9060f915cf5335f6
 -- module Vendor/Whole/Dec21/FrontierDeSitter/WallLattice.lean 57ed669a0e940f6b
 -- module Vendor/Whole/Dec24/GravityLaw/Friedmann.lean 177a50ff7050d010
@@ -14,12 +14,12 @@
 -- module Vendor/Whole/Dec24/GravityLaw/KerrWhole.lean e5a115094709d150
 -- module Vendor/Whole/Dec25/AeonCurve/Crossover.lean b2cc941ee02328fe
 -- module Vendor/Whole/Dec25/AeonCurve/Epochs.lean 4068c44a8e537eb6
--- module Vendor/Whole/Dec25/HoleComplexTime/ComplexTime.lean 0fce112cecbfda85
--- module Vendor/Whole/Dec25/PenroseSky/Sky.lean 966f85018d888162
+-- module Vendor/Whole/Dec25/HoleComplexTime/ComplexTime.lean f9e7d783966e4df4
+-- module Vendor/Whole/Dec25/PenroseSky/Sky.lean b8c72038f41ab88d
 -- module Vendor/Whole/Dec25/PenroseTiles/PenroseTiles.lean d66126b50086dca1
 -- module Vendor/Whole/Dec25/WeakCoupling/OnePrinciple.lean e098747290627e11
 -- module Vendor/Whole/Dec26/DiracTwistor/GammaMatrices.lean c82ca0ee4beda5f4
--- module Vendor/Whole/Dec26/HalfTurns/HalfTurns.lean dcb02e3d90c4c9d7
+-- module Vendor/Whole/Dec26/HalfTurns/HalfTurns.lean d0972544c5bdf9f1
 -- module Vendor/Whole/Dec27/CMTorus/JInvariant.lean 3d59d97517d0ac3f
 -- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
 -- module Vendor/Whole/Nov17/GhostHost.lean 873c9fb422246982
@@ -103,4 +103,4 @@
 'RH.WallLattice.parabolic_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseTiles.inflate_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 23529 MB, largest Lean process 5945 MB, 4 s compiling, done
+memguard: lowest available 32851 MB, largest Lean process 7981 MB, 23 s compiling, done

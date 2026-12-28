@@ -172,11 +172,12 @@ BODY_TAIL = r'''
     only the angle of pt is physical. The walls 3κ = λ and λ = r of {{walls_pt}}, the corners and the table itself depend on the unit; only the flat wall κ = 0 does not. (The reader's derivation,
     not a Lean statement.)</li>
     <li><b>The half-turn and spacetime.</b> On the scale factor, Turok's sheet swap a ↦ −a is the half-turn w ↦ −w. On events the tree's sheetM turns space by π about an axis and keeps the time
-    ({{move_sheetM}}), so it is not their time reversal, which also carries an antilinear exchange of left and right.</li>
+    ({{move_sheetM}}), so it is not their time reversal, which also carries an antilinear exchange of left and right. The docstrings of HalfTurns now say so (corrected 28 December).</li>
     <li><b>Even and odd.</b> The free boundary paper's admissible perturbations satisfy a Neumann condition, the even sector of the reflection; Hartnoll and Yang's walls are Dirichlet, the odd sector
     ({{odd_automorphic_walls}}). The two boundary conditions are not one.</li>
-    <li><b>"Isotropic".</b> The docstring of {{wdw_isotropic}} calls the universe with x = 3 isotropic. By {{isotropic_pt}} isotropy is 3κ = λ = r, which is x = 1 ({{corner_universes}}). The theorem is
-    true; the label is wrong.</li>
+    <li><b>"Isotropic".</b> The name of {{wdw_isotropic}} calls the universe with modulus e<sup>iπ/3</sup>, x = 3, isotropic. By {{isotropic_pt}} isotropy is 3κ = λ = r, which is x = 1
+    ({{corner_universes}}), with modulus e<sup>2iπ/3</sup>; e<sup>iπ/3</sup> is the isotropic universe's point on the table, the same number in another role. The theorem is true; its docstring now
+    says so (corrected 28 December), and the name is kept because other files use it.</li>
     <li><b>Kasner excluded.</b> That the free boundary condition excludes Kasner is the paper's own claim. The Lean {{kasner_not_free}} is the component identity, and the join to the billiard is
     now proved ({{epoch_not_free}}). "Exactly the Kasner epochs" is too strong: the stiff isotropic universe sits on the same edge and is excluded too ({{stiff_not_free}}).</li>
   </ul>

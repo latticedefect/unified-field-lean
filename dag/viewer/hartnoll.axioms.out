@@ -4,27 +4,27 @@
 -- module Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean 285aa089efcb4bea
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralSeat.lean cead2931c322723b
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/Glue.lean 650be6d96d8aab5d
--- module Vendor/Whole/Dec18/TurokCmHartnollMp/HartnollTurok.lean 97adadcc886403e8
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/HartnollTurok.lean dd3e817988e7faa1
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/SelbergHalf.lean 4081d08513d36712
 -- module Vendor/Whole/Dec21/BilliardBound/EnergyBound.lean 814c012316f54f39
--- module Vendor/Whole/Dec21/BilliardBound/Existence.lean 9d218228b7af814f
--- module Vendor/Whole/Dec21/BilliardBound/HeckeSymm.lean a9ad66f44896a217
--- module Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean 10a74bc3da501218
--- module Vendor/Whole/Dec21/BilliardBound/WaveDoor.lean 87024bd42583a2e6
--- module Vendor/Whole/Dec22/HartnollAdelic/AE3Walls.lean 32e55c4b1e007046
+-- module Vendor/Whole/Dec21/BilliardBound/Existence.lean eda4b1a5aa89ec32
+-- module Vendor/Whole/Dec21/BilliardBound/HeckeSymm.lean 0a77caf14e420af2
+-- module Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean a5995cb53f5a29e2
+-- module Vendor/Whole/Dec21/BilliardBound/WaveDoor.lean a60f61da334247fa
+-- module Vendor/Whole/Dec22/HartnollAdelic/AE3Walls.lean 4efdefed8471dc4e
 -- module Vendor/Whole/Dec22/HartnollAdelic/BianchiHecke.lean a7cb558b5900b48b
--- module Vendor/Whole/Dec22/HartnollAdelic/GaussMeasure.lean d6631ea0b654ac5f
+-- module Vendor/Whole/Dec22/HartnollAdelic/GaussMeasure.lean dbbd554d5fa06464
 -- module Vendor/Whole/Dec22/HartnollAdelic/HYLevel.lean 01b30693032519e7
--- module Vendor/Whole/Dec22/HartnollAdelic/HeckeDirichlet.lean 9a89b19298a03c2c
+-- module Vendor/Whole/Dec22/HartnollAdelic/HeckeDirichlet.lean 40541b0148bdc697
 -- module Vendor/Whole/Dec22/HartnollAdelic/HurwitzCount.lean 24d013dc2eda2e7a
 -- module Vendor/Whole/Dec22/HartnollAdelic/OneCharacter.lean e178ef3a267c87bf
 -- module Vendor/Whole/Dec22/HartnollAdelic/ScatteringJoin.lean 86fbb6ebeea16e3d
--- module Vendor/Whole/Dec22/HartnollAdelic/TouchStrip.lean a38a72cc5c63f1ca
--- module Vendor/Whole/Dec22/HartnollAdelic/VeiledBilliard.lean 1a3ee24591337cf5
--- module Vendor/Whole/Dec22/HartnollAdelic/WaveCoeff.lean f98129065cda4cfa
--- module Vendor/Whole/Dec22/HartnollAdelic/WaveLambda.lean 8b476f578311ce26
--- module Vendor/Whole/Dec22/HartnollAdelic/WaveNoGlue.lean 801582788bfd7cad
--- module Vendor/Whole/Dec22/HartnollAdelic/Whittaker.lean b0812da51ebb353c
+-- module Vendor/Whole/Dec22/HartnollAdelic/TouchStrip.lean abbbd4582662b038
+-- module Vendor/Whole/Dec22/HartnollAdelic/VeiledBilliard.lean 15775f431738931b
+-- module Vendor/Whole/Dec22/HartnollAdelic/WaveCoeff.lean 3450199ca219826d
+-- module Vendor/Whole/Dec22/HartnollAdelic/WaveLambda.lean fc763336603afc09
+-- module Vendor/Whole/Dec22/HartnollAdelic/WaveNoGlue.lean 5e8ab87409ed3dfd
+-- module Vendor/Whole/Dec22/HartnollAdelic/Whittaker.lean 007cd82e17e843b1
 -- module Vendor/Whole/Dec23/ChemicalPotential/ChargedGas.lean 8d82829bbfbe19a2
 -- module Vendor/Whole/Dec24/GravityLaw/BianchiNine.lean a40870a9919f012a
 -- module Vendor/Whole/Dec24/GravityLaw/ClassicalLimit.lean afd069aa2bc8b488
@@ -39,7 +39,7 @@
 -- module Vendor/Whole/Dec24/GravityLaw/Root/LatticeFlow.lean 19eec7409790ebf1
 -- module Vendor/Whole/Dec24/GravityLaw/Root/Path.lean 1871d3d17fcf32a1
 -- module Vendor/Whole/Dec24/GravityLaw/TwoDim/Area.lean 3b17ddd89122014f
--- module Vendor/Whole/Dec24/GravityLaw/WaveRamanujan/ZeroFree.lean 57ffc979ed277302
+-- module Vendor/Whole/Dec24/GravityLaw/WaveRamanujan/ZeroFree.lean 3eed36817b1e48b2
 -- module Vendor/Whole/Dec24/GravityLaw/WeylLaw/OnTable.lean beb1197c2d1944a3
 -- module Vendor/Whole/Dec24/PrimeLayer/DecayCone.lean e31de009fb74c2e5
 -- module Vendor/Whole/Dec25/AbcStacking/CornerWave.lean 46895741440d97f3
@@ -173,4 +173,4 @@
 'RH.BilliardBound.whittaker_ode_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.gauss_kuzmin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.LadderBridge.hyG_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 29538 MB, largest Lean process 5932 MB, 4 s compiling, done
+memguard: lowest available 32679 MB, largest Lean process 6694 MB, 15 s compiling, done

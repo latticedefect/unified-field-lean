@@ -22,8 +22,10 @@ the Kerr hole (`lap_horizons`, `turning_kerr`). Here they are joined to each oth
   `cay s` satisfies Turok's eq. 6; the universe is close to flat iff `s = ½ + iε` with `ε ≠ 0` (Selberg's bound), and
   far from flat iff `s` is real off the line (an exceptional eigenvalue). The Einstein static universe is the bottom
   `¼` of the spectrum (`einstein_static_bottom`).
-* **The corners** (`cay_corners`, `wdw_isotropic`). `cay` sends `(1 + i)/2` to `i` and the isotropic corner `e^{iπ/3}`
-  to `ρ`. Turok's `j = 0` universe `m = e^{iπ/3}` is the wave `s = ½ + i/(2√3)`, of eigenvalue `⅓`.
+* **The corners** (`cay_corners`, `wdw_isotropic`). `cay` sends `(1 + i)/2` to `i` and the corner `e^{iπ/3}` to `ρ`. Turok's
+  `j = 0` universe, the one with modulus `m = e^{iπ/3}`, is the wave `s = ½ + i/(2√3)`, of eigenvalue `⅓`; it has `x = 3` and is
+  not isotropic. The isotropic universe `3κ = λ = r` has `x = 1` and modulus `e^{2iπ/3}`; its point `pt` on the table is
+  `e^{iπ/3}`, the same number in another role (`RH.FriedmannBilliard.isotropic_pt`).
 * **Odd is Dirichlet.** A function odd under an involution vanishes at its fixed points
   (`RH.OddDirichlet.odd_fixed`).
   - On the billiard: an odd automorphic function vanishes on the three walls (`odd_automorphic_walls`; Hartnoll–Yang
@@ -201,8 +203,7 @@ theorem einstein_static_bottom {lam κ r : ℝ} (hκ : κ ≠ 0) :
 
 /-! ## 4. The corners -/
 
-/-- **The corners under `cay`**: `(1 + i)/2 ↦ i`, and the isotropic corner `e^{iπ/3} ↦ ρ` (the attractors of `(1, 1)`
-and `(−1, 1)`). -/
+/-- **The corners under `cay`**: `(1 + i)/2 ↦ i`, and the corner `e^{iπ/3} ↦ ρ` (the attractors of `(1, 1)` and `(−1, 1)`). -/
 theorem cay_corners :
     cay ((1 + I) / 2) = I ∧ cay (attractor 1 1) = attractor (-1) 1 := by
   constructor
@@ -230,8 +231,11 @@ theorem cay_corners :
     · simp only [mul_im, sub_re, one_re, sub_im, one_im]
       nlinarith
 
-/-- **Turok's isotropic universe as a wave**: the weight `s = ½ + i/(2√3)` has eigenvalue `⅓`, and its modulus is
-`e^{iπ/3}`, with `x = 3` and `j = 0`. -/
+/-- **Turok's `j = 0` universe as a wave**: the weight `s = ½ + i/(2√3)` has eigenvalue `⅓`, and its modulus is `e^{iπ/3}`,
+with `x = 3` and `j = 0`. This universe is not isotropic, whatever the name says: isotropy is `3κ = λ = r`, which is `x = 1`
+(`RH.FriedmannBilliard.isotropic_pt`, `corner_universes`), with modulus `e^{2iπ/3}`. The number `e^{iπ/3}` is also the isotropic
+universe's point on the table; as a modulus it belongs to the universe with `x = 3` (corrected 2026-12-28,
+`literature/papers/boyle2021twosheeted.md`). -/
 theorem wdw_isotropic :
     lap 2 ⟨1 / 2, √3 / 6⟩ = 1 / 3 ∧ cay ⟨1 / 2, √3 / 6⟩ = attractor 1 1 ∧ turokX (attractor 1 1) = 3 ∧
       jTurok (3 : ℂ) = 0 := by
