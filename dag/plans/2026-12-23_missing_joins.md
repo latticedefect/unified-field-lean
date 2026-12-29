@@ -7774,5 +7774,9 @@ port. `towerPointSide_iff_jLine` is `towerSum_eq_jLine` substituted. **Named, no
 relative dimension 1; on the affine chart `(18Ax − 27B)g + (−6Ax² + 9Bx − 4A²)g′ = −(4A³ + 27B²)`, `g = x³ + Ax + B`, puts `Δ` in
 the Jacobian ideal), `UnivFibreCount`, `UnivFibreGeomIrred` (`E`'s own fibres; `TowerModel` does without them through 245's
 models), and `LAdicPassage` (compatible mod-`ℓⁿ` representations with open kernels are the reductions of one continuous
-`ρ : G → GL_r(ℚ_ℓ)`). With `UnivSmooth`, the port's Tag 0GKD makes `R¹π_*` locally constant and Tag 0DV5 a `π₁`-module at
+`ρ : G → GL_r(ℚ_ℓ)`). **Correction, same day:** `LAdicPassage` as named (any group with any topology) is false,
+`not_lAdicPassage_sierpinski` (`ℤ/2` with open sets `∅, {1}, univ` and the sign system); with left translations continuous
+it is proved, `lAdicPassage`, `lAdicPassage_of_isTopologicalGroup` (the form the étale `π₁` uses), `lAdicPassage_unique`
+(`LAdicPassageProof.lean`, 23 declarations, standard). And `UnivSmooth` as named (any field) is false in characteristic 2,
+where the fibres are singular; it is being proved with `2, 3` invertible. With `UnivSmooth`, the port's Tag 0GKD makes `R¹π_*` locally constant and Tag 0DV5 a `π₁`-module at
 each level; `LAdicPassage` then gives `ρ`.

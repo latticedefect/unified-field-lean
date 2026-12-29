@@ -15689,6 +15689,8 @@ import Vendor.Whole.Dec29.WeilFamily.JLineSums
 import Vendor.Whole.Dec29.WeilFamily.LAdicPassage
 import Vendor.Whole.Dec29.WeilFamily.Axioms.JLineSums
 import Vendor.Whole.Dec29.WeilFamily.Axioms.LAdicPassage
+import Vendor.Whole.Dec29.WeilFamily.LAdicPassageProof
+import Vendor.Whole.Dec29.WeilFamily.Axioms.LAdicPassageProof
 import Vendor.Whole.Dec29.WeilModel.Setup
 import Vendor.Whole.Dec29.WeilModel.ChartPoints
 import Vendor.Whole.Dec29.WeilModel.Affine
