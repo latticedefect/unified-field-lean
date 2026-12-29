@@ -10,8 +10,45 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
 [the notebook](https://latticedefect.github.io/unified-field-lean/notebook.html) ·
 [what is new](https://latticedefect.github.io/unified-field-lean/dec28.html)
 
-**On this page:** [Where it stands](#where-it-stands) · [The idea](#the-idea) · [What is new here](#what-is-new-here) · [What is open](#what-is-open) ·
-[Check it yourself](#check-it-yourself) · [Where things are](#where-things-are) · [Built on](#built-on)
+**On this page:** [Milestones](#milestones) · [Where it stands](#where-it-stands) · [The idea](#the-idea) · [What is new here](#what-is-new-here) ·
+[What is open](#what-is-open) · [Check it yourself](#check-it-yourself) · [Where things are](#where-things-are) · [Built on](#built-on)
+
+## Milestones
+
+1. **Every squarefree `n ≡ 5, 6 or 7 mod 8` is a congruent number**, the area of a right triangle with rational sides
+   (`RH.CongruentNumber.isCongruent_of_mod_eight`). The congruent number problem is one of the oldest in number theory. Stephens (1975) showed that this
+   family follows from Birch and Swinnerton-Dyer; with OpenAI's proof of its rank statement compiled in the same build, it holds outright.
+2. **A mass gap on the four-dimensional lattice, the same in every large volume, with explicit ranges and no hypothesis**: SU(2) for `β ≤ 11/25`, every
+   SU(N) for `β ≤ 1/14` (`RH.PatchWide.uniformGap_wide`, `RH.SpectralWeight.uniformGap_fourteenth`). Gaps at strong coupling have been known in
+   principle since Osterwalder and Seiler (1978); here one is checked by machine, uniform in the volume, with its constants. Weak coupling and the
+   continuum, which the Millennium problem asks for, are open.
+3. **Classical theorems in the kernel.**
+   - Ghys's theorem for the cosmological billiard: a closed orbit, as a knot in the three-sphere, links the trefoil by the alternating sum of its eras'
+     lengths, the Rademacher function of its matrix (`RH.GhysLink.ghys`, `RH.DedekindSum.ghys_dedekind`).
+   - Deuring's count of elliptic curves over `𝔽_p` by trace, `(p − 1)/2 · H(4p − t²)` models of trace `t`, and the Kronecker–Hurwitz relation
+     `Σ H(4p − t²) = 2p`, at every prime `p ≥ 5`; from counting curves alone, the Eichler–Selberg relations in weights 4 and 6
+     (`RH.DeuringCount.deuringCount_proved`, `khPrime`, `classRelation_two_proved`, `classRelation_four_proved`).
+   - The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`,
+     `RH.NiemeierClasses.niemeier`).
+   - Hawking's radiation from the Kerr metric, with neither of its two relations assumed (`RH.GravityLaw.Bogoliubov.hawking_metric`).
+4. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
+   and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
+   its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
+   the critical line for `ζ`. Proved on it:
+   - Weil's form is the networks' energy, and the Riemann hypothesis is a bound on one potential of the primes (`RH.SerreLaw.rh_iff_network`);
+   - Connes's Weil distribution is the stationary Weil form of the Levinson door (`RH.FormalConjectures.phi_autocorr_eq_weilS`), and Formal
+     Conjectures' Li and Weil criteria are doors with neither direction using the proof of the Riemann hypothesis (`li_criterion_door`,
+     `weil_positivity_criterion_door`);
+   - `ℤ²`, `D₄`, `E₈` and the Barnes–Wall lattices in 16 and 32 dimensions are one lattice doubled four times (`RH.DoublingLadder.doubling_ladder`);
+   - Einstein's equations near a singularity give the billiard on `PGL₂(ℤ)\ℍ`, whose quantum states are the Hecke waves: 45 clauses, no hypothesis
+     (`RH.GravityLaw.Root.RootI`).
+5. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
+   (`RH.PrimesInAP.psiAP_bound_uniform`); Mills' theorem, with Mills' constant (`RH.FormalConjectures.mills_exists`, `mills_exists_least`); and
+   Formal Conjectures' Fermat–Catalan, Darmon–Granville, Beal, Erdős 393 and Erdős 977 for factorials, word for word as they state them
+   (`Vendor/Whole/Dec29/FormalConjectures/`).
+
+The large inputs are others' proofs, credited in [Where it stands](#where-it-stands) and [Built on](#built-on); the argument, the statements and the joins
+are this project's. Its own theorems have been checked by Lean and by nobody else.
 
 ## Where it stands
 
