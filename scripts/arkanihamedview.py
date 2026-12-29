@@ -21,7 +21,10 @@ CITED = [(JOIN, ['height_eq', 'helicity_is_index', 'oneLoop_line', 'oneLoop_pole
                                           'hypotheses_met']),
          ('Dec28/ArkaniHamed/BlockFlips', ['block_flips_two', 'block_flips_four', 'linePoly_orth', 'block_roots', 'block_word', 'block_same_point', 'word_met']), ('Dec28/ArkaniHamed/BlockIndex', ['block_index']),
          ('Dec28/ArkaniHamed/BlockFlipsFour', ['radau4_roots', 'block_roots4', 'block_word4', 'word_met4']),
-         ('Dec28/ArkaniHamed/RadauNodes', ['no_nonneg_factor', 'orth_between', 'quadrature']), ('Dec27/SyntheticRR/BlockAmplituhedron', ['block_mem_amplituhedron']),
+         ('Dec28/ArkaniHamed/RadauNodes', ['no_nonneg_factor', 'orth_between', 'quadrature']),
+         ('Dec29/ThroatNodes/ThroatNodes', ['iteratedDeriv_throat', 'cut_tower_gauss', 'throat_point', 'throat_flips']),
+         ('Dec29/ThroatNodes/GaussianMoments', ['gaussian_moments', 'gaussian_point']), ('Dec29/ThroatNodes/PlancherelN', ['throatN_spectral_exp']),
+         ('Dec29/ThroatNodes/AllRankMoments', ['allrank_moments']), ('Dec27/SyntheticRR/BlockAmplituhedron', ['block_mem_amplituhedron']),
          ('Dec28/ArkaniHamed/HelicityIndex', ['amplituhedron_index', 'mem_amplituhedron_index']), ('Dec28/ArkaniHamed/LoopLight', ['loop_eq_interval', 'loops_meet_iff']), (PG + 'LensSturm', ['chain_index_heights']), (PG + 'LensIndex', ['tri_index_one']), (PG + 'LensLaps', ['lap_index']),
          (PG + 'Amplituhedron', ['finrank_of_mem', 'bracket_four_nonneg', 'form_eq']), (PG + 'PenroseLightCone', ['bracket_eq_interval', 'positive_never_light', 'amp_eq_interval']),
          (PG + 'Wavefunction', ['residue_tendsto']), (PG + 'Cosmohedron', ['cosmohedron_eq_convexHull', 'cosmohedron_faces']),
@@ -46,6 +49,7 @@ PAPERS = [
         ('(5.20)', 'positive data allow no more than k flips', ['flips_le'], 'same', ''),
         ('(5.6)', 'the flips are k', ['height_eq', 'amplituhedron_index'], 'obj', 'the tree also counts them as negative squares of a chain of lenses, for m = 2'),
         ('§5', '“The Amplituhedron As Binary Code”: seen through one of its points, the shape is a row of signs', ['block_flips_two', 'block_word', 'block_word4'], 'obj', 'at zeros of L-functions, where each flip marks a root, for m = 2 and m = 4'),
+        ('§5', 'the same code at a point made from a measure', ['throat_point', 'throat_flips'], 'obj', 'the point of the throat’s Gamma measure |Γ(n/4 + it/2)|², from the Gauss nodes of its tower'),
         ('p. 26', 'one loop is an m = 2 tree shape', ['oneLoop_line'], 'same', 'at k = 0')],
      'This is where the two bodies of work touch most directly. That every point of the shape has the right flips is now a theorem on both sides. The paper leaves the converse open, and it is not in the tree either.'),
     ('Cosmological Polytopes and the Wavefunction of the Universe', 'with Benincasa and Postnikov, 2017', '1709.02813', [
@@ -139,6 +143,29 @@ BODY = r'''
   <div class="card" id="wordt" style="overflow-x:auto"></div>
   <p class="note">The heights are the first zeros of ζ. The weights are drawn at random here; in the theorems they are the window's. The grey bands mark the zeros the shape is seen through. The free roots are the eigenvalues of a k × k matrix built from the zeros and weights, and the word is read from determinants, so the two are found separately.</p>
   <p class="not"><b>This says nothing new about where the zeros are.</b> That they are on the line goes in at the start. The roots are Radau's points of 1880, and that such roots lie between the nodes is Chebyshev's, Markov's and Stieltjes's. What is joined is that they are the letters of his word.</p>
+</section>
+
+<section id="throat-s">
+  <h2>The throat is a point of the shape</h2>
+  <p class="lede">The points above are made from zeros. Here is one made from a measure, the throat of the Kerr factor. The tree has a Jacobi tower, the
+  three-term recurrence b<sub>m</sub> = √(m(m − 1 + n/2)) of rank n, whose evolution converges to the throat (1/√cosh u)<sup>n</sup>. Its moments ⟨e₀, Jʲ e₀⟩ are the
+  throat's derivatives at zero, read off the tower's coherent state with no integral ({{iteratedDeriv_throat}}). Cut at level N, the tower has N + 1
+  distinct eigenvalues with positive weights, and they reproduce every moment up to 2N + 1: they are the throat's Gauss nodes ({{cut_tower_gauss}}).</p>
+  <p class="lede">Use those nodes and weights as above, in place of the zeros and the window's weights. The point Y = C · Z then has the throat's moments as its
+  entries, a Hankel matrix that is the same for every cut deep enough ({{throat_point}}). Its row of signs along the moment curve through the nodes has exactly
+  k flips, wherever none of its terms is zero ({{throat_flips}}). And the moments are those of the Kerr factor's Gamma measure on the critical line: at rank 2,
+  of |Γ(½ + it/2)|² ({{gaussian_moments}}, {{gaussian_point}}); at every rank, of |Γ(n/4 + it/2)|², by the rank-n Plancherel identity ({{throatN_spectral_exp}},
+  {{allrank_moments}}). <b>So the Gamma measure of the Kerr factor is a positive point of the amplituhedron, and its binary code reads k.</b></p>
+  <div class="controls"><label for="tn">rank n</label> <select id="tn"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>8</option><option>16</option><option>24</option></select>
+    <label for="tk">k</label> <input id="tk" type="range" min="0" max="4" value="2"> <span id="tkv" class="mono"></span>
+    <label for="tK">K + 2 nodes, K =</label> <input id="tK" type="range" min="2" max="9" value="6"> <span id="tKv" class="mono"></span></div>
+  <div class="card" id="throatp" style="overflow-x:auto"></div>
+  <div class="card" id="throatt" style="overflow-x:auto"></div>
+  <p class="note">Computed in the page: the nodes and weights by diagonalizing the tower cut at N = K + 1, the point Y = C · Z from them, the moments by the tower's
+  own recursion, the row of signs from (k + 2) × (k + 2) determinants (with the nodes scaled to [−1, 1], which leaves every sign alone). The check turns red if
+  an entry of Y differs from the tower's moment or the flips differ from k.</p>
+  <p class="not"><b>This is not an amplitude.</b> It says that one measure, the throat's, gives a point of the shape whose code is the sector k. Which point of the
+  shape a physical process picks is not in the tree.</p>
 </section>
 
 <section id="loop-s">
@@ -248,6 +275,39 @@ function wmax(){ const n = +$('wn').value, m = Math.max(0, Math.min(5, n - WM));
 $('wn').addEventListener('input', () => { wmax(); drawWord(); }); $('wk').addEventListener('input', drawWord); $('wr').addEventListener('click', () => { WW = ZZ.map(() => .05 + Math.random() ** 2); drawWord(); });
 $('wm2').addEventListener('click', () => { WM = 2; wmax(); drawWord(); }); $('wm4').addEventListener('click', () => { WM = 4; wmax(); drawWord(); });
 
+// ---- 1c. the throat as a point of the shape (ThroatNodes): the Gauss nodes of the tower of rank n, the point Y = C · Z, its row of signs
+function towerGauss(n, N){ const m = N + 1, b = j => Math.sqrt(j * (j - 1 + n / 2)), A = Array.from({length: m}, () => new Array(m).fill(0)), V = Array.from({length: m}, (_, i) => Array.from({length: m}, (_, j) => +(i === j)));
+  for (let i = 0; i < N; i++){ A[i][i + 1] = b(i + 1); A[i + 1][i] = b(i + 1); }
+  for (let s = 0; s < 200; s++){ let off = 0; for (let p = 0; p < m; p++) for (let q = p + 1; q < m; q++) off += A[p][q] ** 2; if (off < 1e-26) break;
+    for (let p = 0; p < m; p++) for (let q = p + 1; q < m; q++){ if (Math.abs(A[p][q]) < 1e-300) continue; const th = .5 * Math.atan2(2 * A[p][q], A[q][q] - A[p][p]), c = Math.cos(th), sn = Math.sin(th);
+      for (let r = 0; r < m; r++){ const a1 = A[r][p], a2 = A[r][q]; A[r][p] = c * a1 - sn * a2; A[r][q] = sn * a1 + c * a2; }
+      for (let r = 0; r < m; r++){ const a1 = A[p][r], a2 = A[q][r]; A[p][r] = c * a1 - sn * a2; A[q][r] = sn * a1 + c * a2; }
+      for (let r = 0; r < m; r++){ const v1 = V[r][p], v2 = V[r][q]; V[r][p] = c * v1 - sn * v2; V[r][q] = sn * v1 + c * v2; } } }
+  return A.map((r, i) => ({x: r[i], w: V[0][i] ** 2})).sort((a, b) => a.x - b.x); }
+function towerMom(n, j){ const b = i => Math.sqrt(i * (i - 1 + n / 2)); let v = [1];
+  for (let s = 0; s < j; s++){ const u = new Array(v.length + 1).fill(0); for (let m = 0; m < u.length; m++){ let a = 0; if (m >= 1 && m - 1 < v.length) a += b(m) * v[m - 1]; if (m + 1 < v.length) a += b(m + 1) * v[m + 1]; u[m] = a; } v = u; }
+  return v[0]; }
+function drawThroat(){ const n = +$('tn').value, K = +$('tK').value; $('tk').max = Math.min(4, K); if (+$('tk').value > K) $('tk').value = K; const k = +$('tk').value;
+  const nodes = towerGauss(n, K + 1), x = nodes.map(p => p.x), w = nodes.map(p => p.w), sc = Math.max(...x.map(Math.abs)), xs = x.map(v => v / sc);
+  const Y = Array.from({length: k}, (_, a) => Array.from({length: k + 2}, (_, I) => x.reduce((s, xj, j) => s + w[j] * xj ** (a + I), 0)));
+  const H = Array.from({length: k}, (_, a) => Array.from({length: k + 2}, (_, I) => towerMom(n, a + I)));
+  const Ys = Array.from({length: k}, (_, a) => Array.from({length: k + 2}, (_, I) => xs.reduce((s, xj, j) => s + w[j] * xj ** (a + I), 0)));
+  const pt = v => Array.from({length: k + 2}, (_, I) => v ** I), row = xs.slice(1).map(v => detN([...Ys, pt(xs[0]), pt(v)]));
+  const flips = row.slice(1).reduce((t, v, i) => t + (v * row[i] < 0 ? 1 : 0), 0), zero = row.some(v => Math.abs(v) < 1e-300);
+  const herr = Math.max(0, ...Y.flatMap((r, a) => r.map((v, I) => Math.abs(v - H[a][I]) / Math.max(1, Math.abs(H[a][I])))));
+  $('tkv').textContent = k; $('tKv').textContent = K; $('throatt').dataset.bad = +(flips !== k || herr > 1e-7 || zero || w.some(v => !(v > 0)));
+  const S = 760, X = v => 40 + (v + 1) / 2 * (S - 80), wm = Math.max(...w);
+  $('throatp').innerHTML = `<svg viewBox="0 0 ${S} 180" style="min-width:560px" role="img" aria-label="the Gauss nodes of the throat tower, their weights, and the row of signs">
+    <path d="M20,110H${S - 20}" stroke="var(--line)" stroke-width="1.5"/>
+    ${xs.map((v, j) => `<rect x="${(X(v) - 5).toFixed(1)}" y="${(110 - 80 * w[j] / wm).toFixed(1)}" width="10" height="${(80 * w[j] / wm).toFixed(1)}" fill="var(--s1)" opacity=".75"/><circle cx="${X(v).toFixed(1)}" cy="110" r="4" fill="var(--ink)"/>`).join('')}
+    ${row.map((v, j) => `<text x="${X(xs[j + 1]).toFixed(1)}" y="140" text-anchor="middle" font-size="18" fill="var(${v > 0 ? '--s1' : '--s2'})">${sg(v)}</text>`).join('')}
+    ${row.slice(1).map((v, j) => v * row[j] < 0 ? `<text x="${((X(xs[j + 1]) + X(xs[j + 2])) / 2).toFixed(1)}" y="168" text-anchor="middle" font-size="13" fill="var(--ink)">1</text>` : `<text x="${((X(xs[j + 1]) + X(xs[j + 2])) / 2).toFixed(1)}" y="168" text-anchor="middle" font-size="13" fill="var(--muted)">0</text>`).join('')}
+    <text x="20" y="22" font-size="13" fill="var(--muted)">rank ${n}: the ${K + 2} eigenvalues of the tower cut at N = ${K + 1}, bars their weights; below, the sign of ⟨Y Z₀ Zⱼ⟩ and the word</text></svg>`;
+  const fm = v => Math.abs(v) < 1e-9 ? '0' : Math.abs(v) >= 1e6 ? v.toExponential(4) : String(Number(v.toPrecision(8)));
+  $('throatt').innerHTML = `<div class="kv"><span>flips of ⟨Y Z₀ Zⱼ⟩</span><b class="mono">${flips}</b><span>k</span><b class="mono">${k}</b><span>largest gap between Y and the tower's moments</span><b class="mono">${herr.toExponential(1)}</b></div>`
+    + (k ? `<table class="n"><tr><th>Y = C · Z, row a</th>${H[0].map((_, I) => `<th>I = ${I}</th>`).join('')}</tr>${Y.map((r, a) => `<tr><td>a = ${a}</td>${r.map((v, I) => `<td>${fm(v)}<br><span style="color:var(--muted)">⟨e₀, J<sup>${a + I}</sup>e₀⟩ = ${fm(H[a][I])}</span></td>`).join('')}</tr>`).join('')}</table>` : '<p class="note">k = 0: Y is empty and the row has no flips.</p>'); }
+$('tn').addEventListener('change', drawThroat); $('tk').addEventListener('input', drawThroat); $('tK').addEventListener('input', drawThroat);
+
 // ---- 2. three loops of the four-particle amplitude: (x, y) and (z, w); the bracket of a pair as a 4 × 4 determinant and as an interval
 const LP = [[.8, 1.1, 3, 2.7], [2, 2.1, 1.9, 1.6], [3.2, 2.9, .8, .9]], LC = ['--s1', '--s2', '--ink'];
 const rows4 = q => [[1, q[0], 0, -q[3]], [0, q[1], 1, q[2]]], pt4 = q => [q[0], -q[3], q[1], -q[2]], itv = (p, q) => (q[0] - p[0]) * (q[3] - p[3]) + (q[1] - p[1]) * (q[2] - p[2]);
@@ -273,7 +333,7 @@ function drawU(){ const n = +$('un').value, all = tri(0, n - 1); UI %= all.lengt
   $('unv').textContent = n; $('ur').classList.toggle('on', REG); $('utab').dataset.bad = bad;
   $('utab').innerHTML = `<table class="n"><tr><th>diagonal</th><th>minor</th><th>u</th><th>u + product of the crossing u’s</th></tr>${dg.map((d, i) => { const q = uf(d), g = REG ? 1 : gcd(q[0], q[1]); return `<tr><td>${d[0] + 1}–${d[1] + 1}</td><td>${REG ? D(...d).toFixed(3) : D(...d)}</td><td>${REG ? u[i].toFixed(4) : q[0] / g + '/' + q[1] / g}</td><td>${+sum[i].toFixed(9)}</td></tr>`; }).join('')}</table><p class="note" style="margin:10px 0 0">${REG ? (n === 5 ? '1/φ = 0.6180.' : 'The regular polygon, for comparison: its minors are not whole.') : `Triangulation ${UI + 1} of ${all.length}. The diagonals that were cut have minor 1.`}</p>`; }
 $('un').addEventListener('input', () => { UI = 0; drawU(); }); $('ut').addEventListener('click', () => { if (REG) REG = false; else UI++; drawU(); }); $('ur').addEventListener('click', () => { REG = !REG; drawU(); });
-kmax(); drawArrows(); wmax(); drawWord(); drawLoops(); drawTime(); drawU();
+kmax(); drawArrows(); wmax(); drawWord(); drawThroat(); drawLoops(); drawTime(); drawU();
 '''
 
 
@@ -286,7 +346,7 @@ def main():
     need(J, '1 / 2 + poissonK (Real.exp (-ε)) 0 / 2', 'def lens (z : ℕ → ℝ × ℝ) (j : ℕ) : ℝ := brk (z j) (z (j + 2))')
     need('literature/papers/arkanihamed_reading_notes.md', '## Unwinding the Amplituhedron in Binary', '## Cosmohedra', '## To come back to')
     body = O.CSS + BODY.replace('__PAPERS__', papers()).replace('__LATER__', LATER)
-    N.build('arkanihamed', 'Arkani-Hamed', CITED, body, SCRIPT, [('flip-s', 'k as a Morse index'), ('word-s', 'The binary word of the zeros'), ('loop-s', 'Loops'), ('time-s', 'Half of time'), ('u-s', 'The string’s space'), ('kerr-s', 'Where the match stops'),
+    N.build('arkanihamed', 'Arkani-Hamed', CITED, body, SCRIPT, [('flip-s', 'k as a Morse index'), ('word-s', 'The binary word of the zeros'), ('throat-s', 'The throat as a point'), ('loop-s', 'Loops'), ('time-s', 'Half of time'), ('u-s', 'The string’s space'), ('kerr-s', 'Where the match stops'),
                                                                 ('papers-s', 'Paper by paper'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], {})
 
 

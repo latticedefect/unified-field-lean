@@ -6611,3 +6611,13 @@ The amplituhedron page now has the three together: click the signs of 8 or 24 br
 
 **What it says.** The tiling, the gluing and the defect are one arithmetic of `𝔽₂` on the amplituhedron: the codes that tile its signs are the rules under which glued cells keep their defects, one free move at a time.
 
+### 10.287 The 29th: the throat's point on the Arkani-Hamed page
+
+Tom: "add the throat point to the arkanihamed page". `arkanihamed.html`, section "The throat is a point of the shape" (`scripts/arkanihamedview.py`),
+after the binary word of the zeros. It states join 239 and its closure at every rank: the throat tower's moments are the throat's derivatives
+(`iteratedDeriv_throat`), its cut is the throat's Gauss rule (`cut_tower_gauss`), with those nodes the point `Y = C · Z` is the Hankel matrix of the
+moments (`throat_point`) and its row of signs has exactly `k` flips (`throat_flips`), and the moments are those of `|Γ(n/4 + it/2)|²`
+(`gaussian_moments`, `gaussian_point`, `throatN_spectral_exp`, `allrank_moments`). The figure computes it for a chosen rank, `k` and `K`: the nodes and
+weights, the entries of `Y` against the tower's moments, the row of signs and its word, with a self-check (passed at ranks 1, 2, 3, 8, 16, 24,
+`k = 0 … 4`). A row added to "Unwinding the Amplituhedron in Binary" in the paper table; the page's status line in `viewer_nav.py`. The page cites
+73 theorems, all on the standard axioms (`arkanihamed.axioms.out`, 8 new).
