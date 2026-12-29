@@ -6338,3 +6338,10 @@ fibres have exactly the points of `y² = x³ + ax + b` (`RH.WeilFamily.smoothOfR
 step from mod-`ℓⁿ` representations to one `ℓ`-adic `ρ` is proved for topological groups (`lAdicPassage_of_isTopologicalGroup`;
 false for a bare topology, also in Lean). The port's Tag 0GKD and 0DV5 are compiled, so `R¹π_*` as a representation is a
 join, not a port. Joins 247.
+
+### 10.258 The 29th: τ's universal curve, irreducible, and its monodromy
+
+The universal curve `E → U` is geometrically irreducible over every field, so `τ`'s tower sum is the sum of `Sym¹⁰` traces on
+the port's `H¹` of the fibres of `E → U` itself, with no hypothesis (`RH.WeilFamily.towerSum_eq_sum_sym10_H1_univ_irred`). Its
+`R¹π_*(ℤ/ℓⁿ⁺¹)` is locally constant at every level and, given `H¹` of an elliptic curve free of rank 2, the levels are one
+continuous `ρ : π₁(U) → GL₂(ℚ_ℓ)` (`exists_monodromy_rep`). Joins 248; rank two is being built.

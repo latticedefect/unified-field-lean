@@ -7809,3 +7809,31 @@ curve is smooth exactly where `Δ` is a unit, which is why `U` is the base.
 **Open.** `UnivFibreGeomIrred`; the application of Tag 0GKD and 0DV5 to `E → U` (or to its restriction to the slice
 `{(c, c)}`, the curve carrying `jGeneric`), compatibility of the levels, and the Frobenius at a closed point acting on the
 stalk as on the fibre's `H¹`.
+
+## 248. The universal curve is geometrically irreducible; its monodromy is one `ℓ`-adic representation, given `H¹` free of rank 2, 2026-12-29
+
+`Vendor/Whole/Dec29/WeilFamily/{UniversalIrred, Monodromy}.lean` (import the port), 29 + 23 declarations, standard
+(`univirred_axioms.log`, `monodromy_axioms.log`; no port module recompiled).
+
+**In Lean.**
+- **`geometricallyIrreducible_toU`**: `E → U` is geometrically irreducible over every field, characteristic 2 included. The
+  affine chart of each fibre is `K[x, y]/(y² − x³ − ax − b)`, a domain because it sits in Mathlib's coordinate ring; `z` is a
+  non-zero-divisor on the chart at infinity, so the point at infinity is in the closure of the affine chart.
+  `univFibreGeomIrred`; **`towerSum_eq_sum_sym10_H1_univ_irred`**: for `p ≥ 5`, `n ≥ 1`, `towerSum p n` is the sum over the
+  `𝔽_{pⁿ}`-points of `U` of the `Sym¹⁰` traces on the port's `H¹` of the fibres of `E → U` itself. No hypothesis.
+- The port's Tag 0GKV(a) at every `ℓᵐ` (`isFiniteTypeLocallyConstant_rightDerivedConstantUnit_zmodPow`: the torsion lemma was
+  the one place it needed `ℓ` prime); **`isFiniteTypeLocallyConstant_R_toU`**: `R^q π_*(ℤ/ℓⁿ⁺¹)` locally constant of finite type
+  on `U`; `connectedSpace_UBase` (every field: `4A³ + 27B²` takes the values 4 and 27); **`monodromyModule`** (Tag 0DV5(3)),
+  `stalkIsoFibreCohomology` (the stalk is `H^q` of the geometric fibre, Tag 0DDF), `isOpen_ker_levelRep`;
+  **`exists_monodromy_rep`**: given `R1FreeRankTwo`, one continuous `ρ : π₁(U, x̄) → GL₂(ℚ_ℓ)` reducing to the action on
+  `R¹π_*(ℤ/ℓⁿ⁺¹)` at every `n`; `monodromy_rep_unique`.
+
+**What it teaches.** Irreducibility of the fibres does not come from smoothness: it holds where smoothness fails, because
+the Weierstrass ring is a domain over every field. The monodromy is assembled from the port's compiled theorems at finite
+level and 246's `lAdicPassage` above them; the port's own `lisseRepresentation` would have returned the trivial
+representation here, since its `higherDirectImageShriek` is zero off a side condition.
+
+**Named.** `R1FreeRankTwo` (`H¹` of an elliptic curve over an algebraically closed field is `(ℤ/ℓⁿ⁺¹)²` compatibly; it forces
+`ℓ^{2(n+1)}` elements, so it is not a formality); `MonodromyFrobeniusTrace` (`Tr ρ(Frob_y) = a_{E_y}` at closed points).
+After them: `det ρ(Frob_y) = #κ(y)`, `Sym¹⁰ ρ` into `TowerPointSide`, and for `TowerLefschetz` the identification of
+`H¹_c` of the `j`-line with `Sym¹⁰` coefficients with `τ`'s pair (Eichler–Shimura–Deligne).
