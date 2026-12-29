@@ -10,6 +10,7 @@
 -- module Vendor/Whole/Dec28/DensityFabric/CondensateFraction.lean 4e490e7a34f837b6
 -- module Vendor/Whole/Dec28/DensityFabric/ConnesJoin.lean 4d66c0c1e5b2e1f6
 -- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 83e85bc4b56ae653
+-- module Vendor/Whole/Dec28/DensityFabric/DeepCentre.lean 71a4b8f0224c49da
 -- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean 4e97fa6fb0f620bc
 -- module Vendor/Whole/Dec28/DensityFabric/DoublingDefect.lean abbd90d18c68cbcb
 -- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean a30f20c3f20b15ca
@@ -179,4 +180,11 @@
 'RH.DensityFabric.curveL_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.rank_plus_one_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.rank_plus_one_local' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 17790 MB, largest Lean process 14703 MB, 12 s compiling, done
+'RH.DensityFabric.density_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_centre_condFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.mertensProduct_eq_condFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.densityCentreProduct_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_centre_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_centre_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.curve_density_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 17074 MB, largest Lean process 14706 MB, 14 s compiling, done

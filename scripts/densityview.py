@@ -44,7 +44,9 @@ CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenval
          ('Dec28/DensityFabric/PhotonCondensate', ['gas_neutral', 'neutral_hasSum', 'neutral_eq_photon', 'neutral_is_bose', 'photon_vacuum', 'photon_vacuum_tendsto',
                                                   'photon_iff_neutral', 'neutral_hasProd', 'neutral_eq_zeta', 'neutral_condensate_tendsto', 'neutral_at_photon_point']),
          ('Dec28/DensityFabric/PhotonRank', ['zeta_order_one', 'photonL_order', 'photonL_order_eq_zetaShift', 'photonL_div_zetaShift_tendsto', 'plusFactor_order', 'plusChannel_order',
-                                            'photonLevel_order', 'photon_carries_zeta_order', 'neutral_condensate_order', 'curveL_order', 'rank_plus_one_photon', 'rank_plus_one_local'])]
+                                            'photonLevel_order', 'photon_carries_zeta_order', 'neutral_condensate_order', 'curveL_order', 'rank_plus_one_photon', 'rank_plus_one_local']),
+         ('Dec28/DensityFabric/DeepCentre', ['density_centre', 'density_centre_condFrac', 'mertensProduct_eq_condFrac', 'densityCentreProduct_eq', 'density_centre_asymptotic',
+                                            'density_centre_exponent', 'curve_density_centre'])]
 DFB = W + 'Dec28/DensityFabric/DensityFabric.lean'
 CJ = W + 'Dec28/DensityFabric/ConnesJoin.lean'
 
@@ -214,6 +216,16 @@ BODY = r'''
   <p class="not">The pole orders follow the argument of zetaShift_order, from the residue of ζ at 1. The prime's channel uses Mathlib's order-one criterion, with derivative log q. The rank statement is curve_density_product with these orders put in. The ratio −1 and the cancellation at level q are exact. The photon's own product over all the primes has a second pole at s = 2, from ζ(s − 1). That pole lies away from the centre.</p>
 </section>
 
+<section id="deep-s">
+  <h2>The deep Riemann hypothesis at the centre</h2>
+  <p class="lede">The Riemann hypothesis for L(E, s) is a theorem in the tree: every zero with Re s &gt; 0 lies on Re s = 1 (RH.DensityFunctional.curveL_zero_re_eq_one, from OpenAI's EllipticRank). With it, Birch and Swinnerton-Dyer's original observation, ∏<sub>p ≤ x</sub> N<sub>p</sub>/p ~ C (log x)<sup>r</sup>, is equivalent to the deep form at the centre (Kuo and Murty; Conrad). That form asks for the error term to be o(√x log x), one log beyond what the Riemann hypothesis gives. The tree states the deep form for ζ and for the Dirichlet characters (RH.DRHDoors.DeepRHZeta, DeepRHChar, with Conrad's step proved). Here it is stated for a curve at the centre, DeepRHCentre, beside Mertens' product, ∏<sub>p ≤ x</sub>(1 − 1/p) ~ e<sup>−γ</sup>/log x. Mertens' product is classical but not yet in the tree.</p>
+  <p class="lede"><b>The density at the centre splits.</b> At σ = ½ the density of a prime at θ = 0 is (1 − 1/p)/(1 − c<sub>p</sub>/√p + 1/p) ({{density_centre}}). That is the condensate fraction 1 − 1/p over N<sub>p</sub>/p ({{density_centre_condFrac}}). So for every x the truncated product of the densities is Mertens' product over the truncated Euler product ({{densityCentreProduct_eq}}), and Mertens' product is the product of the condensate fractions ({{mertensProduct_eq_condFrac}}).</p>
+  <p class="lede"><b>What the two hypotheses give.</b> Under the deep form with exponent r and Mertens' product, ∏<sub>p ≤ x</sub> ρ<sub>p</sub>(0) · (log x)<sup>r+1</sup> → e<sup>−γ</sup>/C, and log ∏ ρ<sub>p</sub>(0)/log log x → −(r + 1) ({{density_centre_asymptotic}}, {{density_centre_exponent}}). For every elliptic curve over ℚ, with its own coefficients and the rank as exponent, the truncated product at the centre then sees the same rank + 1 as the order of the continuation ({{curve_density_centre}}). The (log x)<sup>−1</sup> is Mertens, the photon's condensate. The (log x)<sup>−r</sup> is the deep form. For rank 2 that makes (log x)<sup>−3</sup>.</p>
+  <div class="controls"><label>curve <select id="dq" class="btn"></select></label></div>
+  <div class="two"><div class="chart"><h4>∏<sub>p ≤ x</sub> ρ<sub>p</sub>(0) · (log x)<sup>r+1</sup> at the centre, for the four curves</h4><div class="cap">Each curve multiplied by its own (log x)<sup>rank+1</sup>. Under the two hypotheses each line levels off at e<sup>−γ</sup>/C. This shows the numbers up to x = 5000. It is not a proof, and the deep form is open</div><div id="dqc"></div><div class="key" id="dqk"></div></div><div class="card" id="dqf"></div></div>
+  <p class="not">The split and the product identity are proved. The two asymptotics are limit algebra on the two named hypotheses, which are not proved here. DeepRHCentre is the deep form, beyond the Riemann hypothesis, and open. MertensProduct is classical and still has to be brought into the tree. The exponent is taken to be the rank. That it must equal the analytic order is Goldfeld's theorem, which is not in the tree. The analytic order equals the rank by weakBSD.</p>
+</section>
+
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
@@ -369,7 +381,21 @@ function drawPr(){ const q = +$('rp').value, lq = Math.log(q), F = [], N = [], P
   $('rpf').dataset.err = Math.max(Math.abs(ratio + 1), Math.abs(lev + lq / 2), Math.abs(pc - 1 / lq));
   $('rpf').innerHTML = `<div class="kv"><span>ζ(s)ζ(s − 1)/ζ(2s − 1) at s = 1 + 10⁻⁴</span><b>${ratio.toFixed(5)}</b><span>(s − 1)/(1 − ${q}^(1−s))</span><b>${pc.toFixed(5)}</b><span>1/log ${q}</span><b>${(1 / lq).toFixed(5)}</b><span>the photon at level ${q}, at s = 1 + 10⁻⁴</span><b>${lev.toFixed(5)}: finite</b><span>−(log ${q})/2</span><b>${(-lq / 2).toFixed(5)}</b><span>order of ∏ρ_p(0) at the centre</span><b>rank + 1 = rank − (−1)</b></div>`; }
 $('rp').addEventListener('input', drawPr);
-drawDen(); drawLeg(); drawOne(); drawCvs(); drawDef(); drawBox(); drawCond(); drawPh(); drawPr();
+
+// the deep form at the centre (DeepCentre.lean): ρ_p(0) = (1 − 1/p)/(N_p/p) at good primes, (1 − 1/p)/(1 − a_p/p) at bad ones; the truncated product
+// times (log x)^{r+1}; Mertens' ∏(1 − 1/p) log x → e^{−γ}
+CV.forEach((e, i) => $('dq').add(new Option(`rank ${e.r}: ${e.n}`, i))); $('dq').value = 2;
+const EG = Math.exp(-0.5772156649015329);
+CV.forEach(e => { e.cen = []; let lp = 0, mp = 0; PR.forEach(p => { const bad = e.N % p === 0, f = bad ? 1 - e.a[p] / p : (p + 1 - e.a[p]) / p; lp += Math.log(1 - 1 / p) - Math.log(f); mp += Math.log(1 - 1 / p); if (p > 30) e.cen.push([p, Math.exp(lp) * Math.log(p) ** (e.r + 1), lp / Math.log(Math.log(p)), Math.exp(mp) * Math.log(p)]); }); });
+function drawDq(){ const e = CV[+$('dq').value];
+  const ymax = Math.max(...CV.map(f => Math.max(...f.cen.map(v => v[1])))) * 1.1;
+  plot($('dqc'), {aria: 'the truncated density product at the centre times log x to the rank plus one', x: {min: 30, max: 5000, label: 'x'}, y: {min: 0, max: ymax, label: '∏ρ_p(0)·(log x)^(r+1)'}, series: CV.map(f => ({pts: f.cen.map(v => [v[0], v[1]]), line: true, r: 0, color: `var(--${f.k})`}))});
+  $('dqk').innerHTML = CV.map(f => `<span><svg viewBox="0 0 12 12"><rect y="4" width="12" height="4" rx="2" fill="var(--${f.k})"/></svg>rank ${f.r}: (log x)^${f.r + 1}</span>`).join('');
+  const at = x => e.cen.filter(v => v[0] <= x).slice(-1)[0];
+  $('dqf').dataset.err = Math.abs(at(5000)[3] - EG);
+  $('dqf').innerHTML = `<div class="kv"><span>curve</span><b>${e.n}, rank ${e.r}</b>` + [500, 1000, 5000].map(x => { const v = at(x); return `<span>x = ${x}: ∏ρ·(log x)^${e.r + 1}</span><b>${v[1].toFixed(4)}</b>`; }).join('') + `<span>log ∏ρ / log log x at 5000</span><b>${at(5000)[2].toFixed(3)}, against −${e.r + 1} in the limit (slowly)</b><span>Mertens: ∏(1 − 1/p)·log x at 5000</span><b>${at(5000)[3].toFixed(5)}</b><span>e^−γ</span><b>${EG.toFixed(5)}</b></div>`; }
+$('dq').addEventListener('input', drawDq);
+drawDen(); drawLeg(); drawOne(); drawCvs(); drawDef(); drawBox(); drawCond(); drawPh(); drawPr(); drawDq();
 '''
 
 
@@ -382,7 +408,7 @@ def main():
     code['__CLS__'] = N.block(CJ, 'def classDensity')
     code['__QCL__'] = N.statement(CJ, 'theorem qDensity_class ')
     need(DFB, 'def pairZ (r : ℝ) (w : ℂ) : ℂ := 1 / (1 - 2 * (r : ℂ) * Complex.cosh w + (r : ℂ) ^ 2)', 'poissonK (Real.exp (-ε)) φ = Real.sinh ε / (Real.cosh ε - Real.cos φ)')
-    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('cond-s', 'The condensate'), ('ph-s', 'The photon at s = 1'), ('pr-s', 'The photon and rank + 1'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('cond-s', 'The condensate'), ('ph-s', 'The photon at s = 1'), ('pr-s', 'The photon and rank + 1'), ('deep-s', 'The deep form at the centre'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':
