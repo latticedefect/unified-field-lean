@@ -1,0 +1,4 @@
+Vendor/Whole/Dec29/TowerShape/Axioms/CurveSide.lean:3:0: 'RH.TowerShape.towerSumK_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/CurveSide.lean:4:0: 'RH.TowerShape.symTrace_ten_split' depends on axioms: [propext, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/CurveSide.lean:5:0: 'RH.TowerShape.curve_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/CurveSide.lean:6:0: 'RH.TowerShape.tower_of' depends on axioms: [propext, Classical.choice, Quot.sound]
