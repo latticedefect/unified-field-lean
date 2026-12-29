@@ -23,6 +23,7 @@
 -- module Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean 86f8553763f893a1
 -- module Vendor/Whole/Dec29/CollatzKnot/Length.lean cc6ca64c3f2451ee
 -- module Vendor/Whole/Dec29/CollatzKnot/Minkowski.lean 4b1a774e75d10ef7
+-- module Vendor/Whole/Dec29/CollatzWindow/ApexSwap.lean 436b82cde3b13e60
 -- module Vendor/Whole/Dec29/CollatzWindow/Boosts.lean c7463613689c2136
 -- module Vendor/Whole/Dec29/CollatzWindow/Escape.lean c060d58f5707126b
 -- module Vendor/Whole/Dec29/CollatzWindow/Interference.lean aac9bff6bf62c562
@@ -112,4 +113,7 @@
 'RH.CollatzWindow.arrow_of_time' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.cycle_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.escape_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 12559 MB, largest Lean process 8528 MB, 8 s compiling, done
+'RH.CollatzWindow.apex_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.parity_zero_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.parity_sends_minus_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 8051 MB, largest Lean process 8468 MB, 11 s compiling, done

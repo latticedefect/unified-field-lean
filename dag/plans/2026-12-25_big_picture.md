@@ -6990,3 +6990,11 @@ makes `m` pairs, each spanning at least `d`, has two-qubit length at least `m ·
 **What it says.** Pairs add, so the wire a circuit needs counts the pairs it makes: a capacity, not only a light cone. The relay is
 entanglement swapping, and the square's crossing law, the obstruction the RH proof's tensor part runs on, says crossing pairs cannot be
 re-routed as planar ones.
+
+### 10.324 The 29th: the amplituhedron's parity swaps the two apexes
+
+Tom: "its the amplitudehdron", "Prove the apex swap". `Vendor/Whole/Dec29/CollatzWindow/ApexSwap.lean` (14 theorems, standard axioms; join 332).
+
+The parity `Z_a ↦ (−1)^a Z_a` flips every other letter of a Collatz word; it is an involution (`parityPat_involutive`) and exchanges flips with agreements, `k ↦ N − k` (`parity_flips_collatz`). It sends the word of the loop at `−1` (no flips) to the word of `1 → 2 → 1` (every slot a flip) and back (`apex_swap`), and `0` to `2` (`parity_zero_two`). It sends `−5` to `89/37` and `−17` to `19097717/4017157`, followed by no whole number (`parity_sends_minus_five`, `parity_sends_minus_seventeen`).
+
+**What it says.** The two apexes of the bipyramid are one word in two parities; the loops whose integrality is earned have no partner under this swap.

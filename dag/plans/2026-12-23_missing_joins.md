@@ -10195,3 +10195,18 @@ part runs on.
 preimages of a state, the pull reads the product off the state. The content of `pairs_across` is the factor `m`, from additivity; a
 light-cone argument gives one distance. Not proved here: the matching circuit for `m` pairs (`m` copies of the Hadamard and a controlled NOT;
 `m = 1` is `bell_attains`), and swapping as a statement about circuits.
+
+## 332. The amplituhedron's parity swaps the two apexes: the loop at −1 and the cycle 1 → 2 → 1 are one word in two parities, and −5 goes to 89/37, 2026-12-29
+
+Tom: "its future and past the direction in time or backwards, and the amplitudehodron", "so the sheet swap brings it back eventually", "its the amplitudehdron", "Prove the apex swap". `Vendor/Whole/Dec29/CollatzWindow/ApexSwap.lean`, `RH.CollatzWindow`, 14 theorems and 7 definitions, all with `#print axioms` (`Axioms.lean`), within the standard three, built under memguard.
+
+**What was there.** The amplituhedron as binary code (`RH.AmplituhedronCodes`): `flip`, `nflips_eq_wt`, `alt` and **`parity_flips`** (§11 of arXiv:1704.05069, `Z_a ↦ (−1)^a Z_a`, `k ↦ N − k`). The pattern machinery (`patStep`, `patOrbit`, `patOdd`, `patGap`, `pat_loop`, `pattern_cycle_iff`); the sheets and the past-sheet loops of `Boosts.lean` (328).
+
+**In Lean.**
+- `parityPat ε` flips the letter at every odd place; **`parityPat_involutive`**. `collatzSigns`; **`collatzSigns_parity`**: the parity of a word is its sign word re-signed by `alt`. **`parity_flips_collatz`**: it exchanges the run boundaries of a word with its run interiors, `k ↦ N − k`.
+- `pastApex` (every step odd), `futureApex` (alternating). **`natPat_one`**, **`orbit_one_even`**: the future apex is the word of 1. **`pastApex_loop`**: the past apex closes on `−1` at every length; **`futureApex_loop`**: the future apex on 1. **`parity_past`**, **`parity_future`**: the parity sends each apex to the other. **`apex_flips`**: no flips; every slot a flip. **`apex_swap`**: all together. **`parity_zero_two`**: the word with no odd step goes to the word of 2.
+- `loopRat`, `minusFive` (`110110`), `minusSeventeen`. **`parity_sends_minus_five`**: loop point `−5`; the image `100011` has loop point `89/37`, its loop of fractions closes there, and no whole number follows it. **`parity_sends_minus_seventeen`**: `−17` goes to `19097717/4017157`, followed by no whole number.
+
+**What it teaches.** The bipyramid's two apexes, the loop at `−1` on the past sheet (`K/m = 1`) and the ground state `1 → 2 → 1` on the future sheet (`K/m = 2`), are one word in the amplituhedron's two parities: every slot an agreement, or every slot a flip. The parity is an involution, so the swap brings the apex back; it also pairs `0` with `2`. The loops whose integrality is earned are not carried across: the parity keeps the letters, not whether `2^K − 3^m` divides the corner. At stdout, over every word of even length up to 16, 38 close on a whole number and the parity keeps exactly the 32 that repeat the trivial loops. A swap of the sheets that keeps the divisibility is what would carry loops between them.
+
+**Triviality, and what it does not say.** `parityPat` is pointwise `xor`; the apex statements are evaluations and two inductions; `parity_flips_collatz` is `parity_flips`; the `−5` and `−17` statements are evaluations with `pattern_cycle_iff`. No range moves. **Not here:** a divisibility-keeping swap of the sheets; the charged twist above 2965 odd steps.

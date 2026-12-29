@@ -6,6 +6,7 @@ import Vendor.Whole.Dec29.CollatzWindow.Escape
 import Vendor.Whole.Dec29.CollatzWindow.Million
 import Vendor.Whole.Dec29.CollatzWindow.TwoThree
 import Vendor.Whole.Dec29.CollatzWindow.Boosts
+import Vendor.Whole.Dec29.CollatzWindow.ApexSwap
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -151,3 +152,17 @@ import Vendor.Whole.Dec29.CollatzWindow.Boosts
 #print axioms RH.CollatzWindow.cycle_rapidity
 #print axioms RH.CollatzWindow.cycle_levels
 #print axioms RH.CollatzWindow.escape_deficit
+#print axioms RH.CollatzWindow.parityPat_involutive
+#print axioms RH.CollatzWindow.collatzSigns_parity
+#print axioms RH.CollatzWindow.parity_flips_collatz
+#print axioms RH.CollatzWindow.orbit_one_even
+#print axioms RH.CollatzWindow.natPat_one
+#print axioms RH.CollatzWindow.pastApex_loop
+#print axioms RH.CollatzWindow.futureApex_loop
+#print axioms RH.CollatzWindow.parity_past
+#print axioms RH.CollatzWindow.parity_future
+#print axioms RH.CollatzWindow.apex_flips
+#print axioms RH.CollatzWindow.apex_swap
+#print axioms RH.CollatzWindow.parity_zero_two
+#print axioms RH.CollatzWindow.parity_sends_minus_five
+#print axioms RH.CollatzWindow.parity_sends_minus_seventeen
