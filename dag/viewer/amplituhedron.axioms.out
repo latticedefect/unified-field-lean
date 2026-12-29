@@ -17,6 +17,11 @@
 -- module Vendor/Whole/Dec29/AmplituhedronCodes/Glue.lean 9ec88e204923d77b
 -- module Vendor/Whole/Dec29/AmplituhedronCodes/NullGrassmannian.lean e598582ff871762c
 -- module Vendor/Whole/Dec29/AmplituhedronCodes/SmallCodes.lean 0e7687bc95a2fbc6
+-- module Vendor/Whole/Dec29/AmplituhedronParity/Consecutive.lean 6b23c27aae2b7291
+-- module Vendor/Whole/Dec29/AmplituhedronParity/DualTwistor.lean c72e113f9445a4bd
+-- module Vendor/Whole/Dec29/AmplituhedronParity/ParityW.lean f032062ed15ce060
+-- module Vendor/Whole/Dec29/AmplituhedronParity/Resign.lean b3ff9c600c69d2da
+-- module Vendor/Whole/Dec29/AmplituhedronParity/TwoRows.lean 878e7a533db32fb9
 'RH.PositiveGeometry.posData_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.finrank_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.bracket_four_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -87,4 +92,18 @@
 'RH.AmplituhedronCodes.ham15_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AmplituhedronCodes.sixteen_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AmplituhedronCodes.ones_ham15' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8811 MB, largest Lean process 5719 MB, 3 s compiling, done
+'RH.AmplituhedronParity.resign_flips_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.parity_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.twistW_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.amplituhedron_W_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.amplituhedron_W_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.row_coefficient_changes_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.plucker_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.plucker_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.rowR_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.consecutive_of_twistors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.dense_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.consecutiveFlips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.amplituhedron_W_flips_k'' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 6330 MB, largest Lean process 5384 MB, 51 s compiling, done

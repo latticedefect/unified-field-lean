@@ -5,7 +5,8 @@ Tom 2026-12-28: "All four, BSD first". The amplituhedron's definition and what p
 the wavefunction whose residue is the amplitude; the cosmohedron, built here from the inequalities in the Lean; the associahedron's faces counted against
 an integral; and what is missing. Tom 2026-12-29: "add the tiling and the gluing to the amplituhedron viewer page", "you should be also able to link it
 to the defects on the amplitudedron", "binary codes can you show": the binary code tiled by the repetition, Hamming and Golay codes at 4, 8, 16, 24 brackets, gluing two legs of a self-dual code, and the cell defect with
-those codes as the rule (Dec29/AmplituhedronCodes). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
+those codes as the rule (Dec29/AmplituhedronCodes). Tom 2026-12-29: "add the proof to the amplituhedron viewer page": the two parities of §11 and the proof of
+(11.2), that ⟨Y 0 j+1 j+2 j+3⟩ flips k times, with the rows ⟨0 a b b+1⟩ telescoping (Dec29/AmplituhedronParity/Consecutive). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
 /usr/bin/python3; `--axioms` asks Lean again."""
 import notepage as N
 from dec25view import need
@@ -28,7 +29,12 @@ CITED = [('Dec25/PositiveGeometry/Amplituhedron', ['posData_moment', 'finrank_of
          ('Dec26/GrassmannCluster/Seam', ['halves_D4', 'glue_root_counts']),
          ('Dec28/CellDefect/Glue', ['four_words', 'fourteen', 'disagree_cell', 'agree_glue']), ('Dec28/CellDefect/Shared', ['code_lose']),
          ('Dec29/AmplituhedronCodes/Defects', ['e8_cells_lose', 'golay_cells_lose', 'glued_cells_lose']),
-         ('Dec29/AmplituhedronCodes/SmallCodes', ['rep3_perfect', 'four_signs', 'four_split', 'ham15_perfect', 'sixteen_signs', 'ones_ham15'])]
+         ('Dec29/AmplituhedronCodes/SmallCodes', ['rep3_perfect', 'four_signs', 'four_split', 'ham15_perfect', 'sixteen_signs', 'ones_ham15']),
+         ('Dec29/AmplituhedronParity/Resign', ['resign_flips_four']), ('Dec29/AmplituhedronParity/DualTwistor', ['parity_bracket', 'twistW_seq']),
+         ('Dec29/AmplituhedronParity/ParityW', ['amplituhedron_W_pos', 'amplituhedron_W_flips']),
+         ('Dec29/AmplituhedronParity/TwoRows', ['two_rows', 'row_coefficient_changes_sign']),
+         ('Dec29/AmplituhedronParity/Consecutive', ['plucker_left', 'plucker_right', 'rowR_step', 'consecutive_of_twistors', 'dense_generic', 'consecutiveFlips',
+                                                    "amplituhedron_W_flips_k'"])]
 
 BODY = r'''
 <style>:root{--s3:#00b894} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888}} :root[data-theme="dark"]{--s3:#00a888} #poly,#cosmo{touch-action:none;cursor:grab;user-select:none}</style>
@@ -122,6 +128,17 @@ BODY = r'''
   <div class="controls"><label for="dx">place x</label> <input id="dx" type="range" min="0.02" max="0.98" step="0.01" value="0.3"> <span id="dxv" class="mono"></span></div>
   <div class="card" style="overflow-x:auto"><table class="n" id="deft"></table></div>
   <p class="note">The exact chance is the sum over the codewords of the fourth power of each word's weight, over the fourth power of the sum, computed here from the generators. The rule raises the chance to agree far above that of free cells, because it allows far fewer words; the free moves still keep it below the bound. The proved bounds use only the disjoint moves, so they are far from sharp, most of all for the octads away from the middle of the cell. That physical cells are bound by these codes is the rule supposed, not derived.</p>
+</section>
+
+<section id="par-s">
+  <h2>Two parities, and the dual twistors</h2>
+  <p class="lede">The paper has two parities (arXiv:1704.05069, §11). The first re-signs the vectors, Z<sub>a</sub> ↦ (−1)<sup>a</sup> Z<sub>a</sub>: with Y held fixed, a point with k flips becomes one with n − 4 − k ({{resign_flips_four}}). The second replaces each Z<sub>a</sub> by W<sub>a</sub>, the plane through Z<sub>a−1</sub>, Z<sub>a</sub>, Z<sub>a+1</sub> seen through Y. A bracket of four W's is a product of three brackets of Z's ({{parity_bracket}}), so the W's are positive data again ({{amplituhedron_W_pos}}). Their first row is the row ⟨Y Z₀ Z<sub>j+1</sub> Z<sub>j+2</sub> Z<sub>j+3</sub>⟩ times two constants ({{twistW_seq}}, {{amplituhedron_W_flips}}).</p>
+  <p class="lede">The paper says that this row changes sign exactly k times; it is their (11.2). It is a theorem at every point of the amplituhedron where no term of the row is zero ({{consecutiveFlips}}). So the dual twistors flip k times too ({{amplituhedron_W_flips_k'}}): the osculating planes of the curve, seen through Y, wind as often as the curve.</p>
+  <p class="lede">The paper argues by drawing the rows ⟨0 a b b+1⟩ and ⟨0 a b+1 b+2⟩ one above the other. The coefficient of their 2 × 2 blocks contains ⟨0 b+1 a a+1⟩, which is not a boundary and can change sign ({{row_coefficient_changes_sign}}). The proof here goes between the same two rows through the row ⟨b b+1 b+2 a⟩, which shares two neighbours with each. Both coefficients are then a term of the sequence times a boundary ({{plucker_left}}, {{plucker_right}}), so the two-row lemma applies ({{two_rows}}). Let R<sub>b</sub> be the number of flips of the row ⟨0 a b b+1⟩. Then R<sub>b</sub> − R<sub>b+1</sub> is 1 exactly where the sequence flips ({{rowR_step}}). Adding over b, the sequence has as many flips as the first row ⟨0 1 2 a⟩, which has k ({{flips_four}}, {{consecutive_of_twistors}}). The comparisons need every bracket to be nonzero, and such points are dense ({{dense_generic}}).</p>
+  <div class="controls"><button class="btn on" id="pk1" type="button">k = 1</button><button class="btn" id="pk2" type="button">k = 2</button><button class="btn" id="pk3" type="button">k = 3</button><button class="btn" id="pnew" type="button">another point</button><button class="btn" id="pex" type="button">the paper's step fails here</button></div>
+  <div class="card" style="overflow-x:auto"><table class="n" id="part"></table></div>
+  <div class="card" id="parf"></div>
+  <p class="note">Ten vectors on the moment curve and a random C with every maximal minor positive. Row b gives the signs of ⟨Y Z₀ Z<sub>a</sub> Z<sub>b</sub> Z<sub>b+1</sub>⟩ for a = b + 2, …, 9; the last row gives the sequence ⟨Y Z₀ Z<sub>j+1</sub> Z<sub>j+2</sub> Z<sub>j+3</sub>⟩ under a = j + 3. The last button loads the point of {{row_coefficient_changes_sign}}: eight vectors, k = 1, Y = Z₁ + Z₆. There some brackets vanish (shown 0), so the step-by-step count is not defined, and the proof works at generic points nearby. The numbers are computed in this page; the theorem is the Lean.</p>
 </section>
 
 <section id="open-s">
@@ -249,7 +266,34 @@ function drawDef(){ const x = +$('dx').value, m = Math.min(x, 1 - x), t = m * (1
   const ag = (n, D) => { let a = 0, b = 0; for (const k in D){ const w = x ** (n - k) * (1 - x) ** k; a += D[k] * w ** 4; b += D[k] * w; } return a / b ** 4; };
   let bad = 0; $('deft').innerHTML = '<tr><th>rule</th><th>cells</th><th>codewords</th><th>chance that four copies agree</th><th>proved bound</th><th>free cells, same places</th></tr>' + DEFC.map(([nm, n, D, bd]) => { const a = ag(n, D), b = bd(t), fr = (x ** 4 + (1 - x) ** 4) ** n; if (a > b + 1e-12) bad++; return `<tr><td>${nm}</td><td>${n}</td><td>${num(Object.values(D).reduce((s, c) => s + c, 0))}</td><td>${a.toExponential(3)}</td><td>${b > .99 ? '1 − ' + (1 - b).toExponential(2) : b.toFixed(4)}</td><td>${fr.toExponential(3)}</td></tr>`; }).join(''); $('deft').dataset.bad = bad; }
 $('dx').addEventListener('input', drawDef);
-drawCode(); drawGlue(); drawDef();
+// ---- two parities and (11.2): the rows ⟨0 a b b+1⟩ with their flips R_b, and the sequence ⟨0 j+1 j+2 j+3⟩ (Consecutive.lean: rowR_step, consecutive_of_twistors)
+let PK = 1;
+function drawPar(){ [1, 2, 3].forEach(q => $('pk' + q).classList.toggle('on', PK === q)); $('pex').classList.toggle('on', PK === 'ex');
+  const ex = PK === 'ex', n = ex ? 8 : 10, k = ex ? 1 : PK, K = n - 4, d = k + 4, tt = Array.from({length: n}, (_, a) => ex ? a : (a - 4.5) / 2);
+  const Z = tt.map(t => Array.from({length: d}, (_, i) => t ** i));
+  const lam = Array.from({length: k}, () => 0.4 + 2.4 * Math.random()).sort((a, b) => a - b);
+  const C = ex ? [tt.map((_, a) => a === 1 || a === 6 ? 1 : 0)] : lam.map(l => tt.map(t => Math.exp(l * t)));
+  const Y = C.map(r => Z[0].map((_, j) => r.reduce((s, c, a) => s + c * Z[a][j], 0)));
+  const br = (p, q, r, t) => { const v = det([...Y, Z[p], Z[q], Z[r], Z[t]]); return ex && Math.abs(v) < 1e-6 ? 0 : v; };
+  const fl = v => v.reduce((c, x, i) => c + (i && x * v[i - 1] < 0 ? 1 : 0), 0);
+  const cell = x => x === 0 ? '<td>0</td>' : `<td style="color:${x > 0 ? 'var(--s1)' : 'var(--s2)'}">${x > 0 ? '+' : '−'}</td>`;
+  const s = Array.from({length: K + 1}, (_, j) => br(0, j + 1, j + 2, j + 3)), R = [], rowv = [], zero = [];
+  for (let b = 1; b <= K + 1; b++){ const v = []; for (let a = b + 2; a < n; a++) v.push(br(0, a, b, b + 1)); rowv[b] = v; R[b] = fl(v); zero[b] = v.some(x => x === 0); }
+  let okAll = true, generic = true, paperBad = 0, bdMin = Infinity;
+  let h = `<tr><th>b \\ a</th>${Array.from({length: n - 3}, (_, i) => `<th>${i + 3}</th>`).join('')}<th>R<sub>b</sub></th><th>flip at b</th><th>R<sub>b</sub> − R<sub>b+1</sub></th></tr>`;
+  for (let b = 1; b <= K + 1; b++){
+    const f = b <= K ? (s[b - 1] * s[b] < 0 ? 1 : 0) : null, nz = !zero[b] && (b > K || !zero[b + 1]), dR = b <= K ? R[b] - R[b + 1] : null, ok = b > K || f === dR;
+    if (!nz) generic = false; else okAll = okAll && ok;
+    h += `<tr><td>${b}</td>${Array.from({length: n - 3}, (_, i) => { const a = i + 3; return a >= b + 2 ? cell(rowv[b][a - b - 2]) : '<td class="no">·</td>'; }).join('')}<td>${zero[b] ? '·' : R[b]}</td><td>${f === null ? '' : f}</td><td>${dR === null ? '' : nz ? dR + (ok ? ' ✓' : ' ✗') : 'a bracket is 0'}</td></tr>`;
+  }
+  h += `<tr><td>⟨0 j+1 j+2 j+3⟩</td>${Array.from({length: n - 3}, (_, i) => i <= K ? cell(s[i]) : '<td class="no">·</td>').join('')}<td>${fl(s)}</td><td colspan="2">flips of the sequence</td></tr>`;
+  for (let b = 1; b <= K - 1; b++){ const w = []; for (let a = b + 3; a < n - 1; a++){ w.push(br(0, b + 1, a, a + 1)); bdMin = Math.min(bdMin, br(b, b + 1, a, a + 1), br(b + 1, b + 2, a, a + 1)); } if (w.some(x => x > 0) && w.some(x => x < 0)) paperBad++; }
+  const exv = ex ? `<span>⟨Y Z₀ Z₂ Z₄ Z₅⟩, ⟨Y Z₀ Z₂ Z₅ Z₆⟩</span><b class="mono">${Math.round(br(0, 2, 4, 5))}, ${Math.round(br(0, 2, 5, 6))}</b>` : '';
+  $('part').innerHTML = h; $('parf').dataset.ok = okAll; $('parf').dataset.flips = fl(s); $('parf').dataset.k = k;
+  $('parf').innerHTML = `<div class="kv"><span>k</span><b>${k}</b><span>flips of ⟨0 j+1 j+2 j+3⟩</span><b>${fl(s)}</b><span>R<sub>b</sub> − R<sub>b+1</sub> is the flip at b</span><b>${generic ? (okAll ? 'at every b' : 'no') : 'at every b where no bracket is 0'}</b><span>steps b where the paper's ⟨0 b+1 a a+1⟩ changes sign</span><b>${paperBad} of ${K - 1}</b><span>the coefficients used here, ⟨b b+1 a a+1⟩ and ⟨b+1 b+2 a a+1⟩</span><b>${bdMin > 0 ? 'all positive' : bdMin === 0 ? 'never negative, some 0' : 'a negative one'}</b>${exv}</div>`;
+}
+[1, 2, 3].forEach(q => $('pk' + q).addEventListener('click', () => { PK = q; drawPar(); })); $('pnew').addEventListener('click', () => { if (PK === 'ex') PK = 1; drawPar(); }); $('pex').addEventListener('click', () => { PK = 'ex'; drawPar(); });
+drawCode(); drawGlue(); drawDef(); drawPar();
 '''
 
 
@@ -259,7 +303,7 @@ def main():
     need(ASS, '∑ F ∈ faces (n + 1), (q - 1) ^ F.dim = ∫ θ in (0 : ℝ)..π, rotEnergy q θ ^ n * haar θ')
     code = {'__TNN__': N.block(AMP, 'def TNN'), '__POS__': N.block(AMP, 'def PosData'), '__AMP__': N.block(AMP, 'def amplituhedron'), '__CUTS__': N.block(WAV, 'def cuts'), '__PSI__': N.block(WAV, 'def psi').split('\n  termination_by')[0],
             '__AMPL__': N.block(WAV, 'def amp '), '__COS__': N.block(COS, 'def cosmohedron')}
-    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('open-s', 'What is missing'),
+    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('par-s', 'Two parities'), ('open-s', 'What is missing'),
             ('thm-s', 'The theorems')], code)
 
 

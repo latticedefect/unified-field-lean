@@ -6765,6 +6765,10 @@ sequence's `k` (`rowR_step`, `consecutive_of_twistors`). Genericity is dense by 
 **What it says.** Projective duality preserves the amplituhedron's winding: the osculating planes of the projected curve flip as many times
 as the curve. The second parity of §11 keeps `k`, and the first takes it to `n − 4 − k`.
 
+On the amplituhedron page, section "Two parities" (Tom: "add the proof to the amplituhedron viewer page"). For `k = 1, 2, 3`, at a random point with ten vectors, the page computes
+the rows `⟨0 a b b+1⟩` and their flips `R_b`, the sequence, and the check `R_b − R_{b+1}` = flip at `b`. A button loads the point of `row_coefficient_changes_sign`
+(`8640`, `−14400`), where some brackets vanish. The page names 84 theorems, all on the standard axioms.
+
 ### 10.302 The 29th: one weighted tiling carries class numbers, Hecke traces and the amplituhedron
 
 With Deuring's count, every weighted sum over the elliptic curves over `𝔽_p` is a weighted class-number sum
