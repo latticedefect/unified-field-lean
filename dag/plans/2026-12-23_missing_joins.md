@@ -7916,3 +7916,27 @@ Frobenius on the fibre's `H¹` has trace `a_E` and determinant `q`. What separat
 regrouping for `p ≥ 5`, `N ≥ 1`, its one arithmetic input new here, `traceOfFrobenius_map_of_card` (after a degree-`m` base
 change the trace is `s_m(a, q)`); `towerSum_eq_pointSum_sym10_orbits` drops it from the hypotheses. Kernel check at `p = 5`:
 the `N = 2` sum `1,783,856,376 = 256,725,916 + 1,527,130,460`, degree-1 points with `s₂` and 290 degree-2 orbits with weight 2.
+
+## 252. The trace route for `τ`, down to one compatibility: proper base change with Frobenius, degree one, 2026-12-29
+
+`Vendor/Whole/Dec29/WeilFamily/{TowerOrbits, StalkBaseChange}.lean` (import the port), 10 + 29 declarations, standard
+(`towerorbits_axioms.log`, `stalkbasechange_axioms.log`).
+
+**In Lean.**
+- **`picardTorsionTrace_geometricFrobeniusBaseChange`**: for every smooth proper geometrically irreducible curve over `𝔽_q`,
+  `Tr(π̄^* | Pic(X_k̄)[ℓⁿ]) = 1 + q − #X(𝔽_q)` in `ℤ/ℓⁿ`, and `1 + q² − #X(𝔽_{q²})` for its square (the port's `weilTraceInput`, with
+  `natCard_fixedSections_geometricFrobeniusBaseChange`: fixed points of `π̄` are the rational points).
+- `zmodTrace_eq_of_ext`, `zmodTrace_sq_eq_of_ext`: on `H¹(E_{y,κ̄}, ℤ/ℓⁿ⁺¹)` the Frobenius has trace `a_{E_y}` and its square
+  `a² − 2q` at every level.
+- **`exists_monodromy_rep_frobenius_of_stalkLevelExt`**: given `StalkLevelExt`, `τ`'s `ρ` has `Tr ρ(Frob_y) = a_{E_y}` and
+  `det ρ(Frob_y) = #κ(y)` at every closed point (`2 det = Tr² − Tr(F²)`, solved in `ℚ_ℓ`, so `ℓ = 2` is included).
+- `towerPointOrbits` (251 addendum) and `towerSum_eq_pointSum_sym10_orbits`: with those traces, `τ`'s tower sum is the point
+  side of the port's trace formula for `Sym¹⁰ ρ`.
+
+**What it teaches.** Every arithmetic input of the trace route is now a theorem: the point counts, Weil's formula at
+finite level, `H⁰` and `H²`, the regrouping by closed points, the determinant. What is left is one compatibility of the étale
+formalism: the stalk of `R¹π_*` at `ȳ` is `H¹` of the fibre as a Frobenius module. The port proves the Galois-equivariance
+of its stalk comparison in degree 0 only and records that degree `j > 0` needs a composition law it does not have.
+
+**Named.** `StalkLevelExt` (one point, one level, degree one: Tag 0DDF natural in the geometric point). After it, for
+`TowerLefschetz`: the alternating trace on `H^*_c(U, Sym¹⁰ ρ)` identified with `τ`'s pair (Eichler–Shimura–Deligne).

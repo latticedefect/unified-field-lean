@@ -6369,3 +6369,11 @@ The Frobenius at a closed point acts on `τ`'s monodromy as the geometric Froben
 `#κ(y)` (`fibreFrobenius_trace_det`). Between them is one fact, proper base change compatible with Frobenius
 (`StalkFibreH1`). With it, `τ`'s tower sum is the point side of the trace formula for `Sym¹⁰ ρ` (`towerSum_eq_pointSum_sym10`,
 given a point regrouping). Joins 251.
+
+### 10.262 The 29th: one compatibility from τ's trace formula
+
+Every arithmetic input of the trace route for `τ` is now proved: Weil's formula at every finite level on every fibre
+(`picardTorsionTrace_geometricFrobeniusBaseChange`), the regrouping of the tower sum by closed points of `U`
+(`towerPointOrbits`), and the determinant from the traces of `F` and `F²`. Given one compatibility of the étale formalism,
+proper base change commuting with Frobenius in degree one (`StalkLevelExt`), `τ`'s monodromy has `Tr = a_E`, `det = q` at every
+closed point and `τ`'s tower sum is the point side of the trace formula for `Sym¹⁰ ρ`. Joins 252.
