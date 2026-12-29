@@ -9213,3 +9213,47 @@ half and on the glue (`glueClass_had`), and Lean shows they cannot agree on both
 `code_root_counts` and `codeClass_triA` are the tree's seam theorems carried along `had`, and the new content is the bijection
 `inE8Dbl_iff_had` with `had_moves_iff`. Not proved: that the second move's `D₄` is the orthogonal complement of the image of the left half;
 that `had` agrees with the tree's `cAEquiv`, which is built by `Classical.choose`; that `triA` and `codeTri` agree up to `W(D₄) × W(D₄)`.
+
+## 299. The amplituhedron's parities on brackets: `k ↦ n − m − k` by re-signing, the dual twistors' bracket (11.1) over any ring, and the `m = 4` coset leaders at 7, 11, 19, 27, 2026-12-29
+
+Tom: "binary codes can you show", "what else from nima and physics can we extract", "all of them agents now".
+Lean: `Vendor/Whole/Dec29/AmplituhedronParity/{Leaders, Resign, DualTwistor, ParityW, TwoRows}.lean`, `RH.AmplituhedronParity`, 36 theorems with
+`#print axioms` (`Axioms.lean`), standard, no `sorry`. An agent wrote it; its statements and axioms were checked here.
+
+**Read before building.** arXiv:1704.05069 §5 (the shifted rows, (5.7)–(5.10)) and §11 (the parities: `Z_a ↦ (−1)^a Z_a`, and `Z ↦ W` with
+(11.1)–(11.3)). In the tree: `amplituhedron_word_four`, `amplituhedron_word_two`, `nflips_eq_wt`, `parity_flips`, and the perfect codes
+`ham7_perfect`, `golay23_perfect`, `rep3_perfect`, `ham15_perfect` (`AmplituhedronCodes`); `flips_four`, `flips_two`, `bracketTwo_plucker`
+(`Dec28/ArkaniHamed/FlipCount`); `bracketFour`, `PosData`, `TNN`, `FullRank`, `exists_extension` (`Dec25/PositiveGeometry/Amplituhedron`); `br4`
+(`PenroseLightCone`); `plucker_three_term` (`Dec25/AmplituhedronABL`). The tree had no dual twistors.
+
+- **Coset leaders at `m = 4`.** `leader_of_perfect`. At every point with nonzero brackets, the codeword nearest the flip word is `0`:
+  `n = 7` (repetition, `k ≤ 1`), `n = 11` (Hamming `[7, 4]`), `n = 19` (Hamming `[15, 11]`), `n = 27` (Golay, `k ≤ 3`), and at `m = 2` for
+  `n = 5, 17` (`amplituhedron_leader_four_*`, `amplituhedron_leader_two_*`).
+- **The first parity, bracket by bracket.** `bracketFour_resign`: re-signing `Z_a` by `(−1)^a` multiplies `⟨Y Z0 Z1 Z2 Z_{j+3}⟩` by `(−1)^j`.
+  **`resign_flips_four`**: with `Y` fixed, the re-signed sequence has exactly `n − 4 − k` flips, and at `m = 2` it has `n − 2 − k`
+  (`resign_flips_two`).
+- **Dual twistors, over any commutative ring.** `dual a b c` is the cofactor vector, with `(abc)·x = ⟨abcx⟩`. **`parity_bracket`** is (11.1) with
+  the paper's sign: `⟨(abc)(bcd)(efg)(fgh)⟩ = ⟨abcd⟩⟨efgh⟩⟨bcfg⟩`. `twistW` is the paper's `W_a`. **`twistW_seq`** is the "short computation": the
+  `W` sequence `⟨W_{n−1}W_0W_1W_j⟩` equals two boundary constants times `⟨z_0 z_{j−1} z_j z_{j+1}⟩`, the sequence (11.2).
+- **On the tree's amplituhedron.** `bracketFour_eq_br4`: with a frame `B` whose first rows are `Y`, `⟨Y a b c d⟩ = det B · ⟨πa πb πc πd⟩`, and
+  such a frame with `det B > 0` exists (`exists_frame`). **`amplituhedron_W_pos`**: the projected `W` are positive data again,
+  `⟨W_i W_{i+1} W_j W_{j+1}⟩ > 0`. **`amplituhedron_W_flips`**: the `W` sequence has as many flips as `⟨Y Z0 Z_{i+1} Z_{i+2} Z_{i+3}⟩`.
+- **The shifted rows.** **`two_rows`**, (5.7)–(5.10) for any real rows with no zero term and nonnegative `2 × 2` coefficients. It holds on the
+  tree's `m = 2` amplituhedron (`shifted_rows_two`).
+
+**Open: (11.2) for `k ≥ 1`.** `ConsecutiveFlips` states that `⟨Y Z0 Z_{j+1} Z_{j+2} Z_{j+3}⟩` has exactly `k` flips. It is used only in
+`amplituhedron_W_flips_k`, which gives the paper's claim that the `W` have `k` flips. Its `k = 0` case is proved (`consecutiveFlips_zero`). Carried
+to (11.3), the shifted-row argument needs the block coefficient `⟨1 r+1 r+2 r+3⟩⟨1 r+2 j j+1⟩` to keep one sign along each row, and the second
+factor is not a boundary bracket. **`row_coefficient_changes_sign`** shows it changes sign at an explicit point of the tree's amplituhedron
+(`k = 1`, eight moment-curve particles, `Y = Z1 + Z6`): `⟨Y Z0 Z2 Z4 Z5⟩ = 8640` and `⟨Y Z0 Z2 Z5 Z6⟩ = −14400`. So that route, as formalised
+here, does not close (11.2). Whether the paper's argument uses more than this is not settled here. The agent's exact-rational checks found `k`
+flips at every generic point tested, but those checks are not proof.
+
+**What it teaches.** The amplituhedron's first parity is translation by the all-ones word on flip words: weight `k` goes to weight
+`n − m − k` (`parity_flips`, `resign_flips_four`). The all-ones word is a codeword of all four perfect codes (`ones_ham7`, `ones_golay23`,
+`ones_ham15`, and `111`), so this parity maps each tiling to itself, coset leader to coset leader. The second parity, `Z ↦ W`, is exact algebra
+in (11.1) and in the reduction of the `W` sequence to (11.2). All of its sign content sits in (11.2), the one statement left open.
+
+**Triviality.** `pair_bracket`, `parity_bracket`, `triple_bracket`, `row_plucker` and `bracketFour_eq_br4` are polynomial identities in
+arbitrary vectors; the degree-8 one needs a raised heartbeat for `ring`. The leaders apply the uniqueness half of perfection at weight `k`.
+`resign_flips_four` is `flips_four` with `parity_flips`. `two_rows` is not vacuous: its hypotheses hold on the tree.

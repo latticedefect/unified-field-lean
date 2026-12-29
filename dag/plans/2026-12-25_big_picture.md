@@ -6703,3 +6703,17 @@ halves the moves at once (`halves_not_moves`).
 
 **What it says.** The defect and the seam describe one `E₈ ⊃ D₄ ⊕ D₄`. The defect splits it into orthogonal halves, while the seam vertex is
 the inner product that couples them.
+
+### 10.296 The 29th: the amplituhedron's two parities on brackets
+
+Join 299. `Vendor/Whole/Dec29/AmplituhedronParity/` (36 theorems, standard axioms; an agent's, checked here).
+- **First parity.** Re-signing `Z_a` by `(−1)^a` gives exactly `n − 4 − k` flips (`resign_flips_four`), and `n − 2 − k` at `m = 2`. On flip words this
+  is translation by the all-ones word, a codeword of every perfect code in the tree, so each tiling goes to itself.
+- **Second parity.** (11.1) holds over any ring with the paper's sign (`parity_bracket`). The `W` sequence reduces to (11.2) (`twistW_seq`). On the
+  tree's amplituhedron the projected `W` are positive data (`amplituhedron_W_pos`) with the flips of (11.2) (`amplituhedron_W_flips`).
+- **Coset leaders at `m = 4`** for `n = 7, 11, 19, 27`.
+- **Open.** (11.2) for `k ≥ 1` is the named `ConsecutiveFlips`. The row comparison's coefficient changes sign at an explicit amplituhedron point
+  (`row_coefficient_changes_sign`), so the shifted-row route does not close it as formalised.
+
+**What it says.** One parity is a code translation that keeps every tiling. The other is exact algebra, with all its sign content in one
+statement that remains open.
