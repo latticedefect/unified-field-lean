@@ -24,7 +24,7 @@
 >   statements now carries `RootIIRen`, which repairs all three defects and is implied by `RootII'` and by the window
 >   statement (`rootII_ladder`, `RootStatus`, 2026-12-26).
 > - **The Yang–Mills gap is open at the same link**, `SmallBox N β` at weak coupling (§2, link 5). Around it, proved and now on this
->   page: the gap itself for SU(2) at `β ≤ 2/5` and for every SU(N) at `β ≤ 1/14`, the box small for SU(2) at `β ≤ 1/8`, the Wilson loop is bounded by the stiffness of the sheet, and the 2D gap in the transfer
+>   page: the gap itself for SU(2) at `β ≤ 2/5` and for every SU(N) at `β ≤ 1/14`, the box small for SU(2) at `β ≤ 2/5`, the Wilson loop is bounded by the stiffness of the sheet, and the 2D gap in the transfer
 >   operator's terms.
 > - **Inputs proved since the rebuild of 2026-12-24** (§4): BSD's rank statement; all 24 FLT inputs, so Ramanujan at every prime
 >   level with no hypothesis; Ogg's theorem; the even unimodular lattices classified at ranks 8, 16 and 24; the sphere-packing
@@ -227,7 +227,7 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   light's share taken out: after it two turns take the same 0.04 to 0.05 from a twist at every side from 3 to 8, at `β = 8`, `32` and `128`; before it, 0.004 at the side 8 and `β = 8`. Open: a bound on that bite at every
   scale, and the same for the wall twist, which carries the whole running, 0.26 for a doubling, where this one carries 0.035.
   Turok's derivation set against this one (`WeakCoupling/OnePrinciple.lean`): the action as one square with one coupling, blind to the frame, acting on itself only through what does not commute, is
-  proved; the running is proved above the coupling 650000 and the gap at `β ≤ 2/5` (one small box at `β ≤ 1/8`); the stretch between is the open part, in his theory as in this one.
+  proved; the running is proved above the coupling 650000 and the gap at `β ≤ 2/5` (one small box there too); the stretch between is the open part, in his theory as in this one.
   The glued plaquettes are a Myers–Perry hole (`WeakCoupling/GluedHole.lean`): with each plane read as the plaquette `U = (r + ia)/√(r² + a²)`, `κ r + ½ = ∑ (½tr Uᵢ)²`, the area is
   `∏ (½tr Uᵢ)⁻²`, and one more plaquette is one more plane, two more dimensions (`temperature_is_plaquettes`, `glue_plane`). The hole keeps the traces only (`hole_is_blind`) and stands still
   under the Ricci flow; the drop is made of what it forgets, the plaquettes that do not commute. No step of the proof rests on this.
@@ -247,7 +247,7 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   `e^{−(log 2)/L₀(l)}` that does not depend on `β` (`RH.TwistedTorus.twisted_torus_gap`, `twisted_torus_uniform`). Not on `ℝ⁴`: `l` is fixed in sites. Joins §244.
   Open: `RH.TwistedTorus.DoublingStep`, the step from `l` to `2l` at one length `a(β)`, one unit of flux on each side. The steps are proved up to `l ≤ c β^{1/66}`, with one `c` (`steps_growing`, `pass_up_to`; joins §262); open are the later ones (`LateStep`), up to `l` of the size of `a(β)`. With `a` fixed it is false at large `β` (`step_breaks`), as for free coloured waves
   (`coloured_light`). With it, and a price of the last unit of flux at most `1/400`: `UniformGap 2 β` (`gap_of_doubling`) and a gap in the units of the continuum (`gap_of_doublingStep`). Joins §257.
-  In one step with the coupling running (`RH.TwistedTorus.RunStep b β₁`, open): a good box at `β − b` gives a good box twice as large at `β`. At any `b > 0` from `β = 1/8` on it gives `UniformGap 2 β` at every `β` (`run_gap`), and with the true rate from some `β₁` on
+  In one step with the coupling running (`RH.TwistedTorus.RunStep b β₁`, open): a good box at `β − b` gives a good box twice as large at `β`. It is proved for `β ≤ 2/5` at one small `b > 0` (`step_two_fifths`), and at every `β` with `b = 0` (`good_double`) or a fall of `1/(8·10⁶ a⁴)` (`step_explicit`); joins §272. Open: a fixed `b > 0` above `2/5`. At any `b > 0` from `β = 2/5` on it gives `UniformGap 2 β` at every `β` (`run_gap`), and with the true rate from some `β₁` on
   a gap in the units of the continuum (`run_two`). The price of the flux is no longer an input (`good_iff_small`). For the electric flux of compact light the step is false at every rate (`light_no_run`). Joins §265.
 - The target's gap clause: in `WightmanMassGapQFT` the fields `hamiltonian_mass_gap` and `Δ_pos` follow from the others
   (`hamiltonian_mass_gap_of`, `Δ_pos_of`, `Vendor/Whole/Dec24/OSFields/MassGapFields.lean`), so the gap content is `semigroup_mass_gap`

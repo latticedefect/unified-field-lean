@@ -8311,7 +8311,7 @@ Lean: `Vendor/Whole/Dec29/TwistedTorus/{FluxFree, RunChain, Running}.lean`, `RH.
 
 **Triviality.** `chain` is an induction and `no_run` its contrapositive. The step is at least as strong as what it gives; it ties the lengths at two couplings, and that is where `2^{β/b}` comes from. Its premise holds on the whole start (`start_uniform`, `start_eighth`).
 
-**What is open.** `RunStep b β₁` for any `b > 0`. No case of it is proved in which its premise holds.
+**What is open.** `RunStep b β₁` for any `b > 0`. No case of it is proved in which its premise holds. (Since then: proved for `β ≤ 2/5`, §272; the open part starts there.)
 
 **What it teaches.** Neither half of the statement sees a mass alone. The doubling is true of light at weak coupling and the start is true of light at strong coupling. Together they are false of light, because its flux does not know the length. So a proof of the step has to break exactly where compact light changes phase: it must use, at every coupling between `1/8` and the weak end, something that the group's turns do and an angle does not.
 
@@ -8446,3 +8446,22 @@ Lean: `Vendor/Whole/Dec29/YMLight/EndLossWilson.lean`, `RH.YMLight`, 11 theorems
 **What it teaches.** The slab losses do not care which end is held. Freezing the last slice removes links from cells and never adds a neighbour, so the losses computed for one held end hold for two. With the local forgetting (join 267), PatchGap's slab-loss criterion gives the box as well as the gap. For Wilson's weight that is the one-box criterion at `β = 2/5`, where the fundamental coefficient `I₂(β)/I₁(β) ≈ 0.098` lies past the crossover `a = 1/16`. The weights of the Migdal–Kadanoff flow are not Wilson's, and their losses are not computed. Their `EndLoss` near the crossover is what is left of the box between influence `1/14` and `1/4`.
 
 **Triviality, and what is open.** The `J` versions are PatchGap's proofs with `later` replaced by `J`; the case split of `endLoss_wilson` is new and short; `smallBox_two_fifths` is the composition with joins 264 and 267. Open: the slab losses of the flow's weights near the crossover, the steps above it, and the compression.
+
+## 272. The first case of the step at a falling coupling: proved for SU(2) up to `β = 2/5`, and at every coupling for a small fall, 2026-12-29
+
+Tom: "First real case. Try to prove the step just above β = 1/8, where its premise is known to hold".
+Lean: `Vendor/Whole/Dec29/TwistedTorus/{FluxFree, FirstStep, Running}.lean` (`RH.TwistedTorus`), `Vendor/Whole/Dec29/PatchBox/BoxTwoFifths.lean` (`RH.PatchBox`), `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of `Running`. Not checked by a second reader.
+
+**Used by name.** `RH.YMLight.endLoss_wilson`, `endForget_of_endLoss`, `defB_le_of_forget`, `smallBox_two_fifths` (the slab losses with both ends held, the other session's work of the same day); `RH.SameTable.defB_wilson`; §265's `Good`, `RunStep`, `good_of_box`; `RH.OneBox.Box.scale`.
+
+**With no fall the step is a theorem.** **`good_double`**: `Good β a → Good β (2a)`, at every `β ≥ 0` and `a ≥ 2`. Doubling squares the defect. For this the numbers in `Good` are now `1/800` and `1/800` (they were `1/160` and `1/400`), and the box that gives it is `boxDefect ≤ 1/900`. `defect_of_good`: a good box leaves room, `boxDefect 2 β (2a) ≤ 3/5000`.
+
+**A small fall, at every coupling.** **`step_explicit`**: `Good β' a → Good β (2a)` when `0 ≤ β − β' ≤ 1/(8·10⁶ a⁴)`. The action of the box is at most 12 per site (`act4_le`), so the change of the coupling moves `log Z` by at most the number of sites times that (`siteZ_low`, `siteZ_anti`).
+
+**Up to `2/5`.** **`uniform_two_fifths`**: for each `η > 0` one length from which every box has the defect `≤ η`, for all `β ≤ 2/5` at once. **`step_long`**: from one length `A` on the step holds at every rate, its premise is true, and its conclusion too. **`step_two_fifths`**: one `b > 0` with `Good (fall b β) a → Good β (2a)` for every `0 < β ≤ 2/5` and every `a ≥ 2`. `Running.lean` now starts at `2/5`: `run_gap` needs `RunStep b (2/5)`.
+
+**Triviality.** For `β ≤ 2/5` and long boxes the conclusion holds without the premise, because this is the region where the box is known to be small. For `a < A` the premise is used, through `step_explicit`. So this case does not test how the box pays for a fall that does not shrink with its size. The `b` it gives is about `10⁻⁴⁰` (by hand: `r = √(576/576.001)` makes `A` about `10⁸`).
+
+**What is open.** `RunStep b (2/5)` for any `b > 0`. Along a chain of doublings the falls of `step_explicit` add up to at most `16/15` of the first, so it does not leave a bounded range of `β`.
+
+**What it teaches.** The doubling costs nothing and the whole content of the step is the fall. `step_explicit` pays for it with the whole action of the box, which grows like `a⁴`. The price is really a difference: `d/dβ log(Z(2a)/Z(a)²) = 2⟨S⟩ₐ − ⟨S⟩₂ₐ`, the mean action of the box twice as long against two of the short ones, where the volume cancels. If that difference is at most one `K` for good boxes, whatever their size, the step holds at a fixed `b` of about `5·10⁻⁴/K`. That is one inequality on one box (by hand, not in Lean). Scaling expects it: there the ratio depends on `a/ξ(β)` alone.

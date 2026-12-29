@@ -1,7 +1,5 @@
-import Vendor.Whole.Dec29.TwistedTorus.RunChain
-import Vendor.Whole.Dec29.TwistedTorus.FluxFree
+import Vendor.Whole.Dec29.TwistedTorus.FirstStep
 import Vendor.Whole.Dec29.TwistedTorus.Growing
-import Vendor.Whole.Dec25.SpectralWeight.SmallBoxTwo
 import Vendor.Whole.Dec25.WeakCoupling.WeakCoupling
 import Vendor.Whole.Dec25.YmChainJoins.RateGrowing
 
@@ -22,22 +20,23 @@ empty. The step is asked of the boxes that pass and not as "no less pure at ever
 (computed from the product of the modes, not Lean).
 
 **What is proved without the step.**
-* `start_uniform`: one length serves every `β ≤ β₁` when each of these has a small box; for `β₁ = 1/8` they do (the tree's `smallBox_two_eighth`, in `start_eighth`).
+* `start_uniform`: one length serves every `β ≤ β₁` when each of these has a small box; for `β₁ = 2/5` they do (`RH.YMLight.smallBox_two_fifths`, in `start_two_fifths`).
+* **`step_two_fifths`** (`FirstStep.lean`): the step for `β ≤ 2/5`, at some rate `b > 0` and every length. So the open part of the step begins at `2/5`.
 * **`never_good`**: `Good β a` needs `β < K a³³`. So the step holds, being empty, where `fall b β ≥ K a³³` (`run_empty`), and a good length grows at least like `β^{1/33}`.
 
 **What the step gives**, for one `b > 0`:
 * **`run_reach`**: at every `β > 0` a good length `a ≤ C 2^{β/b}`.
-* **`run_gap`**: from `β₁ = 1/8` on, at any rate however small: `UniformGap 2 β` at every `β ≥ 0`, the gap of the lattice theory at every coupling and in every volume.
+* **`run_gap`**: from `β₁ = 2/5` on, at any rate however small: `UniformGap 2 β` at every `β ≥ 0`, the gap of the lattice theory at every coupling and in every volume.
 * `run_growing`: `GrowingBox 2 c` for every `c > (log 2)/b`.
 * **`run_continuum`**: with a spacing `ε(β) ≤ C 2^{−β/b}`, one gap in the units of the continuum.
-* **`run_two`**: the two together. A step at any small rate from `1/8` on, which crosses the crossover, and the step at the rate `b` only from some `β₁` on.
+* **`run_two`**: the two together. A step at any small rate from `2/5` on, which crosses the crossover, and the step at the rate `b` only from some `β₁` on.
 
 **The price of the flux is gone.** `DoublingStep` asked for the steps and, apart, for a price of the last unit of flux. Here there is one input: a good box is a small box with no flux, and back (`good_iff_small`).
 
 **Triviality check.** The step is not weaker than what it gives and is not the same: `run_gap` needs a good length at each `β`, the step ties the lengths at two couplings, and that is where the size `2^{β/b}` comes from. It is not empty: its premise
 holds on the whole start (`start_uniform`), and it is empty only where the waves are free (`run_empty`).
 
-**What it is not.** `RunStep b β₁` is a hypothesis; it is not proved for any `b`. It is ym_gap's `CompressionDoor.CompressionAt` asked less: only of boxes that pass, and of `SU(2)`. With the true running, which is `b` only up to corrections of the
+**What it is not.** `RunStep b β₁` is a hypothesis; above `2/5` it is proved only for a fall that shrinks with the length (`step_explicit`). It is ym_gap's `CompressionDoor.CompressionAt` asked less: only of boxes that pass, and of `SU(2)`. With the true running, which is `b` only up to corrections of the
 order `1/β`, the count of the doublings changes by a power of `β`.
 -/
 
@@ -123,7 +122,7 @@ theorem never_good : ∃ K : ℝ, 1 ≤ K ∧ ∀ a : ℕ, 1 ≤ a → ∀ β, K
 /-- **The step is empty where the waves are free**: for `fall b β ≥ K a³³`. -/
 theorem run_empty : ∃ K : ℝ, 1 ≤ K ∧ ∀ (b β : ℝ) (a : ℕ), 1 ≤ a → K * (a : ℝ) ^ 33 ≤ fall b β → Good (fall b β) a → Good β (2 * a) := by
   obtain ⟨K, hK, h⟩ := never_good
-  exact ⟨K, hK, fun b β a ha hβ hg => absurd hg.1 (h a ha _ hβ)⟩
+  exact ⟨K, hK, fun b β a ha hβ hg => absurd hg.pass (h a ha _ hβ)⟩
 
 /-! ## Strong coupling: the start -/
 
@@ -142,13 +141,13 @@ theorem start_uniform {β₁ : ℝ} (hs : ∀ β, 0 ≤ β → β ≤ β₁ → 
         exact ⟨a, h1, h2.trans (le_max_right _ _), h3⟩
     · intro β₀ hβ₀
       obtain ⟨a, ha, h1⟩ := good_of_small hβ₀.1 (hs β₀ hβ₀.1 hβ₀.2)
-      have ho : IsOpen {β : ℝ | boxDefect 2 β a < 1 / 800} := isOpen_lt (RH.WeakCoupling.continuous_boxDefect 2 a) continuous_const
+      have ho : IsOpen {β : ℝ | boxDefect 2 β a < 1 / 900} := isOpen_lt (RH.WeakCoupling.continuous_boxDefect 2 a) continuous_const
       exact ⟨_, mem_nhdsWithin_of_mem_nhds (ho.mem_nhds h1), a, fun β hβ h0 => ⟨a, ha, le_rfl, good_of_box h0 ha (le_of_lt hβ)⟩⟩
   obtain ⟨A₀, h⟩ := key
   exact ⟨A₀, fun β h0 h1 => h β ⟨h0, h1⟩ h0⟩
 
-/-- Up to `1/8` every coupling has a small box. -/
-theorem start_eighth : ∀ β : ℝ, 0 ≤ β → β ≤ 1 / 8 → SmallBox 2 β := fun _ h0 h1 => RH.SpectralWeight.smallBox_two_eighth h0 h1
+/-- Up to `2/5` every coupling has a small box. -/
+theorem start_two_fifths : ∀ β : ℝ, 0 ≤ β → β ≤ 2 / 5 → SmallBox 2 β := fun _ h0 h1 => RH.YMLight.smallBox_two_fifths h0 h1
 
 /-! ## What the step gives -/
 
@@ -169,15 +168,15 @@ theorem run_reach {b β₁ : ℝ} (hb : 0 < b) (h1 : 1 / 8 ≤ β₁) (hs : ∀ 
     _ = _ := by ring
 
 /-- Every coupling has a small box, from the step at any rate. -/
-theorem run_small {b : ℝ} (hb : 0 < b) (h : RunStep b (1 / 8)) {β : ℝ} (hβ : 0 ≤ β) : SmallBox 2 β := by
+theorem run_small {b : ℝ} (hb : 0 < b) (h : RunStep b (2 / 5)) {β : ℝ} (hβ : 0 ≤ β) : SmallBox 2 β := by
   rcases hβ.eq_or_lt with rfl | h0
-  · exact start_eighth 0 le_rfl (by norm_num)
-  · obtain ⟨C, -, hC⟩ := run_reach hb le_rfl start_eighth h
+  · exact start_two_fifths 0 le_rfl (by norm_num)
+  · obtain ⟨C, -, hC⟩ := run_reach hb (by norm_num) start_two_fifths h
     obtain ⟨a, ha, -, hg⟩ := hC β h0
     exact (good_iff_small hβ).1 ⟨a, ha, hg⟩
 
 /-- **The gap at every coupling, in every volume**, from the step at any rate `b > 0`, however small. -/
-theorem run_gap {b : ℝ} (hb : 0 < b) (h : RunStep b (1 / 8)) {β : ℝ} (hβ : 0 ≤ β) : UniformGap 2 β := uniformGap_of_smallBox hβ (run_small hb h hβ)
+theorem run_gap {b : ℝ} (hb : 0 < b) (h : RunStep b (2 / 5)) {β : ℝ} (hβ : 0 ≤ β) : UniformGap 2 β := uniformGap_of_smallBox hβ (run_small hb h hβ)
 
 /-- **The box grows at most like a power of `2^β`**: the tree's `GrowingBox`, for every `c > (log 2)/b`. -/
 theorem run_growing {b c β₁ : ℝ} (hb : 0 < b) (h1 : 1 / 8 ≤ β₁) (hs : ∀ β, 0 ≤ β → β ≤ β₁ → SmallBox 2 β) (h : RunStep b β₁) (hc : log 2 / b < c) : RH.YmChainJoins.GrowingBox 2 c := by
@@ -196,7 +195,7 @@ theorem run_growing {b c β₁ : ℝ} (hb : 0 < b) (h1 : 1 / 8 ≤ β₁) (hs : 
 /-- **One box of bounded physical size**, for a spacing that falls by half at each amount `b`. -/
 theorem run_physical {b β₁ : ℝ} (hb : 0 < b) (h1 : 1 / 8 ≤ β₁) (hs : ∀ β, 0 ≤ β → β ≤ β₁ → SmallBox 2 β) (h : RunStep b β₁) {ε : ℝ → ℝ} {C₁ : ℝ} (hC₁ : 0 < C₁) (hε : ∀ᶠ β in atTop, ε β ≤ C₁ * 2 ^ (-(β / b))) : RH.YmChainJoins.PhysicalBox 2 atTop id ε := by
   obtain ⟨C, hC, hr⟩ := run_reach hb h1 hs h
-  refine ⟨C₁ * C, 23 / 2000, by positivity, by norm_num, by norm_num, ?_⟩
+  refine ⟨C₁ * C, 3 / 800, by positivity, by norm_num, by norm_num, ?_⟩
   filter_upwards [hε, eventually_gt_atTop 0] with β h5 h2
   obtain ⟨a, ha, h3, hg⟩ := hr β h2
   refine ⟨a, ha, ?_, box_of_good h2.le ha hg⟩
@@ -214,7 +213,7 @@ theorem run_continuum {b β₁ : ℝ} (hb : 0 < b) (h1 : 1 / 8 ≤ β₁) (hs : 
   exact ⟨Δ, hΔ, h2⟩
 
 /-- **The step at any small rate through the crossover, and at the rate `b` from some `β₁` on**: one gap in the units of the continuum, for a spacing that falls by half at each amount `b`. -/
-theorem run_two {b b' β₁ : ℝ} (hb : 0 < b) (hb' : 0 < b') (h1 : 1 / 8 ≤ β₁) (h' : RunStep b' (1 / 8)) (h : RunStep b β₁) {ε : ℝ → ℝ} {C₁ : ℝ} (hC₁ : 0 < C₁) (hε0 : ∀ᶠ β in atTop, 0 < ε β)
+theorem run_two {b b' β₁ : ℝ} (hb : 0 < b) (hb' : 0 < b') (h1 : 1 / 8 ≤ β₁) (h' : RunStep b' (2 / 5)) (h : RunStep b β₁) {ε : ℝ → ℝ} {C₁ : ℝ} (hC₁ : 0 < C₁) (hε0 : ∀ᶠ β in atTop, 0 < ε β)
     (hε : ∀ᶠ β in atTop, ε β ≤ C₁ * 2 ^ (-(β / b))) {side : ℝ → YM.Lattice.Side} (hside : Tendsto (fun β => ε β * ((side β : ℕ) : ℝ)) atTop atTop) :
     ∃ Δ : ℝ, 0 < Δ ∧ ∀ᶠ β in atTop, RH.YmChainJoins.SliceRatio (YangMills.SpecialUnitary.suGauge 1) β (side β) (exp (-(Δ * ε β))) :=
   run_continuum hb h1 (fun β h0 _ => run_small hb' h' h0) h hC₁ hε0 hε hside

@@ -3,11 +3,12 @@ import Vendor.Whole.Dec29.TwistedTorus.Doubling
 /-!
 # Once the box is small the flux costs nothing
 
-`Good β a`: the last box of the doubling, `l = 2a`, passes with its unit of flux, and the unit costs at most `1/400` (`price`). In `Doubling.lean` these were two inputs. Here they are one, and it is the box with no flux:
+`Good β a`: the last box of the doubling, `l = 2a`, has a defect of at most `1/800` with its unit of flux, and the unit costs at most `1/800` (`price`). In `Doubling.lean` these were two inputs, with the numbers `1/160` and `1/400`. Here they are one, and
+it is the box with no flux:
 
-* **`good_of_box`**: if `boxDefect 2 β a ≤ 1/800` then `Good β a`. A small box forces every twisted box of its size to be nearly the untwisted one, by squaring alone: a sum of powers that is nearly one power has no room for a second
+* **`good_of_box`**: if `boxDefect 2 β a ≤ 1/900` then `Good β a`. A small box forces every twisted box of its size to be nearly the untwisted one, by squaring alone: a sum of powers that is nearly one power has no room for a second
   sector (`Twist.double_le`), first for the flux through the small torus, then for the flux along the long side.
-* `good_later`: `Good β a` gives `Good β (2ᵏ a)` for `k ≥ 5`.
+* **`good_double`**: `Good β a → Good β (2a)`, at one coupling: doubling squares the defect. The numbers `1/800` are chosen for this. `good_later`: so `Good β (2ᵏ a)` for every `k`.
 * **`good_iff_small`**: some `a` is good exactly when `SmallBox 2 β`.
 
 Why it is here: the step from `l` to `2l` with the coupling running (`Running.lean`) is one statement on `Good`, and it does not matter there whether the flux is in or out. The flux is needed at weak coupling, where the box with none has
@@ -28,8 +29,11 @@ attribute [local instance 10000] instDecidableEqFin
 
 variable {t a l : ℕ}
 
-/-- **The last box is good**: it passes with its unit of flux, and the unit costs at most `1/400`. -/
-def Good (β : ℝ) (a : ℕ) : Prop := Pass β (2 * a) a ∧ price β a ≤ 1 / 400
+/-- **The last box is good**: with its unit of flux its defect is at most `1/800`, and the unit costs at most `1/800`. -/
+def Good (β : ℝ) (a : ℕ) : Prop := (0 < Zs (2 * a) β 1 a (2 * a) ∧ 1 - 1 / 800 ≤ Zs (2 * a) β 1 (2 * a) (2 * a) / Zs (2 * a) β 1 a (2 * a) ^ 2) ∧ price β a ≤ 1 / 800
+
+/-- A good box passes the test of `Doubling.lean`. -/
+theorem Good.pass {β : ℝ} (h : Good β a) : Pass β (2 * a) a := ⟨h.1.1, le_trans (by norm_num) h.1.2⟩
 
 /-! ## The flux through the small torus -/
 
@@ -75,20 +79,20 @@ theorem Zs_low {β : ℝ} (hβ : 0 ≤ β) (ht : 2 ≤ t) (a l : ℕ) : Z0 l β 
 /-! ## The last box -/
 
 /-- The numbers, first half: the box with flux is nearly one power. -/
-theorem last_first {U V W z₁ z₂ : ℝ} (hV0 : 0 < V) (h1 : (1 - 1 / 800) * U ^ 2 ≤ V) (h2 : (1 - 1 / 900000) * V ^ 2 ≤ W) (hz1 : 0 ≤ z₁) (u1 : z₁ ≤ U) (v0 : 2 * (W / V) - V ≤ z₂) :
-    (1 - 1 / 400000) * V ≤ z₂ ∧ (1 - 1 / 700) * z₁ ^ 2 ≤ z₂ := by
+theorem last_first {U V W z₁ z₂ : ℝ} (hV0 : 0 < V) (h1 : (1 - 1 / 900) * U ^ 2 ≤ V) (h2 : (1 - 1 / 900000) * V ^ 2 ≤ W) (hz1 : 0 ≤ z₁) (u1 : z₁ ≤ U) (v0 : 2 * (W / V) - V ≤ z₂) :
+    (1 - 1 / 400000) * V ≤ z₂ ∧ (1 - 1 / 890) * z₁ ^ 2 ≤ z₂ := by
   have a1 : (1 - 1 / 900000) * V ≤ W / V := by rw [le_div_iff₀ hV0]; linarith [show (1 - 1 / 900000) * V * V = (1 - 1 / 900000) * V ^ 2 by ring]
   have a2 : z₁ ^ 2 ≤ U ^ 2 := pow_le_pow_left₀ hz1 u1 2
   have a3 : (1 - 1 / 400000) * V ≤ z₂ := by linarith
   exact ⟨a3, by linarith [sq_nonneg z₁, sq_nonneg U]⟩
 
 /-- The numbers, second half: the sector with no flux along the long side. -/
-theorem last_second {U V z₁ z₂ z₄ s₁ s₂ : ℝ} (hU0 : 0 < U) (hV0 : 0 < V) (h1 : (1 - 1 / 800) * U ^ 2 ≤ V) (u1 : z₁ ≤ U) (a3 : (1 - 1 / 400000) * V ≤ z₂) (p2 : (1 - 1 / 700000) * z₂ ^ 2 ≤ z₄)
-    (hs1 : z₂ ≤ s₁ * z₁) (hs2 : z₄ ≤ s₂ * z₂) (n1 : 0 ≤ s₁) (q3 : s₁ ≤ U) : (1 - 1 / 400) * U ≤ s₁ ∧ (1 - 1 / 160) * s₁ ^ 2 ≤ s₂ := by
+theorem last_second {U V z₁ z₂ z₄ s₁ s₂ : ℝ} (hU0 : 0 < U) (hV0 : 0 < V) (h1 : (1 - 1 / 900) * U ^ 2 ≤ V) (u1 : z₁ ≤ U) (a3 : (1 - 1 / 400000) * V ≤ z₂) (p2 : (1 - 1 / 700000) * z₂ ^ 2 ≤ z₄)
+    (hs1 : z₂ ≤ s₁ * z₁) (hs2 : z₄ ≤ s₂ * z₂) (n1 : 0 ≤ s₁) (q3 : s₁ ≤ U) : (1 - 1 / 800) * U ≤ s₁ ∧ (1 - 1 / 800) * s₁ ^ 2 ≤ s₂ := by
   have hz2 : 0 < z₂ := by linarith
-  have q1 : (1 - 1 / 400) * U ≤ s₁ := by
+  have q1 : (1 - 1 / 800) * U ≤ s₁ := by
     have b1 : s₁ * z₁ ≤ s₁ * U := mul_le_mul_of_nonneg_left u1 n1
-    have b2 : (1 - 1 / 400) * U * U ≤ s₁ * U := by linarith [show (1 - 1 / 400) * U * U = (1 - 1 / 400) * U ^ 2 by ring, sq_nonneg U]
+    have b2 : (1 - 1 / 800) * U * U ≤ s₁ * U := by linarith [show (1 - 1 / 800) * U * U = (1 - 1 / 800) * U ^ 2 by ring, sq_nonneg U]
     exact le_of_mul_le_mul_right b2 hU0
   have q2 : (1 - 1 / 700000) * z₂ ≤ s₂ := by
     have b2 : (1 - 1 / 700000) * z₂ * z₂ ≤ s₂ * z₂ := by linarith [show (1 - 1 / 700000) * z₂ * z₂ = (1 - 1 / 700000) * z₂ ^ 2 by ring]
@@ -97,13 +101,13 @@ theorem last_second {U V z₁ z₂ z₄ s₁ s₂ : ℝ} (hU0 : 0 < U) (hV0 : 0 
   exact ⟨q1, by linarith [sq_nonneg s₁, sq_nonneg U]⟩
 
 /-- **A small box with no flux makes the last box good.** -/
-theorem good_of_box {β : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (h : boxDefect 2 β a ≤ 1 / 800) : Good β a := by
+theorem good_of_box {β : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (h : boxDefect 2 β a ≤ 1 / 900) : Good β a := by
   have hB := box_boxZ 2 hβ
   have ha2 : 2 ≤ 2 * a := by omega
   have hU0 : 0 < boxZ 2 β a (2 * a) (2 * a) (2 * a) := siteZ_pos _ β
   have hV0 : 0 < boxZ 2 β (2 * a) (2 * a) (2 * a) (2 * a) := siteZ_pos _ β
-  have h1 : 1 - 1 / 800 ≤ boxZ 2 β (2 * a) (2 * a) (2 * a) (2 * a) / boxZ 2 β a (2 * a) (2 * a) (2 * a) ^ 2 := by unfold boxDefect at h; linarith
-  have h2 := (hB.spec (2 * a) (2 * a) (2 * a)).double ha hU0 hV0 (v := 1 / 800) (by norm_num) h1
+  have h1 : 1 - 1 / 900 ≤ boxZ 2 β (2 * a) (2 * a) (2 * a) (2 * a) / boxZ 2 β a (2 * a) (2 * a) (2 * a) ^ 2 := by unfold boxDefect at h; linarith
+  have h2 := (hB.spec (2 * a) (2 * a) (2 * a)).double ha hU0 hV0 (v := 1 / 900) (by norm_num) h1
   have h2' : (1 - 1 / 900000) * boxZ 2 β (2 * a) (2 * a) (2 * a) (2 * a) ^ 2 ≤ boxZ 2 β (2 * (2 * a)) (2 * a) (2 * a) (2 * a) :=
     (le_div_iff₀ (pow_pos hV0 2)).1 (le_trans (by norm_num) h2)
   have h1' := (le_div_iff₀ (pow_pos hU0 2)).1 h1
@@ -126,7 +130,7 @@ theorem good_of_box {β : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (h : boxDefect 2 
     rw [← h0, mul_zero] at hs1
     exact absurd hz2 (not_lt.2 hs1)
   have p2 : (1 - 1 / 700000) * Z0 (2 * a) β (2 * a) (2 * a) ^ 2 ≤ Z0 (2 * a) β (2 * (2 * a)) (2 * a) := by
-    have h5 := (Z0_spec hβ (2 * a) (2 * a)).double ha (by rw [hsum1]; exact hz1') (by rw [hsum2]; exact hz2) (v := 1 / 700) (by norm_num) (by rw [hsum1, hsum2]; exact (le_div_iff₀ (pow_pos hz1' 2)).2 p1)
+    have h5 := (Z0_spec hβ (2 * a) (2 * a)).double ha (by rw [hsum1]; exact hz1') (by rw [hsum2]; exact hz2) (v := 1 / 890) (by norm_num) (by rw [hsum1, hsum2]; exact (le_div_iff₀ (pow_pos hz1' 2)).2 p1)
     rw [hsum2, hsum4] at h5
     exact (le_div_iff₀ (pow_pos hz2 2)).1 (le_trans (by norm_num) h5)
   obtain ⟨q1, q2⟩ := last_second hU0 hV0 h1' u1 a3 p2 hs1 hs2 n1 (Zs_le_box hβ ha ha2 (2 * a))
@@ -137,7 +141,43 @@ theorem good_of_box {β : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (h : boxDefect 2 
   linarith
 
 /-- A good last box is small with no flux. -/
-theorem box_of_good {β : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (h : Good β a) : boxDefect 2 β a ≤ 23 / 2000 := box_of_pass hβ ha h.1 h.2
+theorem box_of_good {β : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (h : Good β a) : boxDefect 2 β a ≤ 3 / 800 := by
+  have hz : 0 < boxZ 2 β a (2 * a) (2 * a) (2 * a) := siteZ_pos _ β
+  have h1 := Zs_le_box (l := 2 * a) hβ (show 2 ≤ 2 * a by omega) (by omega) (2 * a)
+  obtain ⟨⟨h2, h3⟩, hv⟩ := h
+  unfold price at hv
+  unfold boxDefect
+  set Z := boxZ 2 β a (2 * a) (2 * a) (2 * a)
+  set z := Zs (2 * a) β 1 a (2 * a)
+  have h4 : 799 / 800 ≤ z / Z := by linarith
+  have h5 : (799 / 800 : ℝ) ^ 2 ≤ (z / Z) ^ 2 := pow_le_pow_left₀ (by norm_num) h4 2
+  have h6 : (1 - 1 / 800) * (799 / 800 : ℝ) ^ 2 ≤ Zs (2 * a) β 1 (2 * a) (2 * a) / z ^ 2 * (z / Z) ^ 2 := mul_le_mul h3 h5 (by positivity) (le_trans (by norm_num) h3)
+  have h7 : Zs (2 * a) β 1 (2 * a) (2 * a) / z ^ 2 * (z / Z) ^ 2 = Zs (2 * a) β 1 (2 * a) (2 * a) / Z ^ 2 := by field_simp
+  have h8 : Zs (2 * a) β 1 (2 * a) (2 * a) / Z ^ 2 ≤ boxZ 2 β (2 * a) (2 * a) (2 * a) (2 * a) / Z ^ 2 := div_le_div_of_nonneg_right h1 (by positivity)
+  rw [h7] at h6
+  norm_num at h6 ⊢
+  linarith
+
+/-- **Doubling squares the defect**, at one coupling. -/
+theorem defect_double {β v : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (hv0 : 0 ≤ v) (hv : v ≤ 1 / 80) (h : boxDefect 2 β a ≤ v) : boxDefect 2 β (2 * a) ≤ 128 / 3 * v ^ 2 := by
+  have h1 := ((box_boxZ 2 hβ).scale ha hv0 hv (by unfold boxDefect at h; linarith)).2.2.2
+  unfold boxDefect
+  linarith
+
+/-- A good box is far inside the bound at twice its length. -/
+theorem defect_of_good {β : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (h : Good β a) : boxDefect 2 β (2 * a) ≤ 3 / 5000 :=
+  (defect_double hβ ha (by norm_num) (by norm_num) (box_of_good hβ ha h)).trans (by norm_num)
+
+/-- **The step with no running is a theorem**, at every coupling: a good box is good at twice its length. -/
+theorem good_double {β : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (h : Good β a) : Good β (2 * a) := good_of_box hβ (by omega) ((defect_of_good hβ ha h).trans (by norm_num))
+
+/-- **Once good, good at every later scale.** -/
+theorem good_later {β : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (h : Good β a) (k : ℕ) : Good β (2 ^ k * a) := by
+  induction k with
+  | zero => simpa using h
+  | succ k ih =>
+    have := good_double hβ (ha.trans (Nat.le_mul_of_pos_left _ (by positivity))) ih
+    rwa [show 2 ^ (k + 1) * a = 2 * (2 ^ k * a) by ring]
 
 /-- The defect at the scales `2ᵏ a`. -/
 theorem defect_scales {β u : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (hu0 : 0 ≤ u) (hu : u ≤ 1 / 80) (h : boxDefect 2 β a ≤ u) (k : ℕ) : boxDefect 2 β (2 ^ k * a) ≤ 1 / 80 * (80 * u) ^ 2 ^ k := by
@@ -145,22 +185,14 @@ theorem defect_scales {β u : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (hu0 : 0 ≤ 
   unfold boxDefect
   linarith
 
-/-- **Once good, good at every later scale.** -/
-theorem good_later {β : ℝ} (hβ : 0 ≤ β) (ha : 2 ≤ a) (h : Good β a) {k : ℕ} (hk : 5 ≤ k) : Good β (2 ^ k * a) := by
-  refine good_of_box hβ (ha.trans (Nat.le_mul_of_pos_left _ (by positivity))) ((defect_scales hβ ha (by norm_num) (by norm_num) (box_of_good hβ ha h) k).trans ?_)
-  have h1 : (80 * (23 / 2000) : ℝ) ^ 2 ^ k ≤ (80 * (23 / 2000)) ^ 32 := pow_le_pow_of_le_one (by norm_num) (by norm_num) (by calc 32 = 2 ^ 5 := rfl
-                                                                                                                             _ ≤ 2 ^ k := Nat.pow_le_pow_right (by norm_num) hk)
-  have h2 : (80 * (23 / 2000) : ℝ) ^ 32 ≤ 1 / 10 := by norm_num
-  linarith
-
 /-- A small box has a good scale. -/
-theorem good_of_small {β : ℝ} (hβ : 0 ≤ β) (h : SmallBox 2 β) : ∃ a, 2 ≤ a ∧ boxDefect 2 β a < 1 / 800 := by
+theorem good_of_small {β : ℝ} (hβ : 0 ≤ β) (h : SmallBox 2 β) : ∃ a, 2 ≤ a ∧ boxDefect 2 β a < 1 / 900 := by
   obtain ⟨a, ha, h1⟩ := h
   obtain ⟨u, hu1, hu2⟩ := exists_between (max_lt h1 (by norm_num : (0 : ℝ) < 1 / 80))
   have hu0 : 0 < u := (le_max_right _ _).trans_lt hu1
   have h2 : Tendsto (fun k : ℕ => (80 * u) ^ 2 ^ k) atTop (𝓝 0) :=
     (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) (by linarith)).comp (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : 1 < 2))
-  obtain ⟨k, hk⟩ := (h2.eventually (gt_mem_nhds (show (0 : ℝ) < 1 / 10 by norm_num))).exists
+  obtain ⟨k, hk⟩ := (h2.eventually (gt_mem_nhds (show (0 : ℝ) < 1 / 12 by norm_num))).exists
   refine ⟨2 ^ k * a, ha.trans (Nat.le_mul_of_pos_left _ (by positivity)), ?_⟩
   have h3 := defect_scales hβ ha hu0.le hu2.le ((le_max_left _ _).trans hu1.le) k
   linarith

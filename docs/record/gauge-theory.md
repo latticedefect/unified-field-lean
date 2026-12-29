@@ -85,7 +85,8 @@ gap, the area law for the flux and the area law between two static charges (`RH.
 For SU(2) at `0 ≤ β ≤ 2/5`, and for every SU(N) at `0 ≤ β ≤ 1/14`, Wilson's lattice theory in four dimensions has a
 mass gap uniform in the volume, and the correlation of two plaquettes decays at one rate at every side
 (`uniformGap_two_fifths`, `uniformGap_fourteenth`, `plaquette_decay_two_fifths`, `plaquette_decay`). The one-box
-inequality holds up to `1/14`, and up to `1/8` for SU(2) (`smallBox_fourteenth`, `smallBox_two_eighth`). What took
+inequality holds up to `1/14`, and up to `2/5` for SU(2) (`smallBox_fourteenth`, `RH.YMLight.smallBox_two_fifths`; by influences
+alone it was `1/8`, `smallBox_two_eighth`). What took the gap of
 SU(2) from `1/8` to `2/5` is charging a plaquette as one unit. Its four links pull on each other with no fixed sign.
 Charged link by link, at the worst case of each, the method stopped at `1/8`. Averaged over the other links first, a
 plaquette of space loses `0.18` and one of time `0.1395`, and the gap needs only `2 · 0.1395 + 4 · 0.18 < 1`
@@ -137,7 +138,9 @@ length that serves must grow with `β` (`length_grows`). For light a unit of flu
 size (`light_price`).
 
 **With the coupling running.** The same as one step (`RunStep`, open): a box that passes at the coupling `β − b` gives a box twice
-as large that passes at `β`. Up to `β = 1/8` the boxes pass, by an earlier theorem, so at any rate `b > 0` this one step would give
+as large that passes at `β`. With no fall it is a theorem at every coupling, because doubling a box squares its defect
+(`good_double`), and it stays true for a fall of at most `1/(8·10⁶ a⁴)` (`step_explicit`). Up to `β = 2/5` it is proved at one small
+`b > 0` for every length (`step_two_fifths`); there all long boxes pass. What is open is a fixed `b > 0` above `2/5`. This one step would give
 the lattice theory its gap at every coupling and in every volume (`run_gap`), and at the rate of the true running a gap in the units
 of the continuum (`run_two`). The unit of flux is no longer paid apart: some box passes with its flux exactly when the box with no
 flux is small (`good_iff_small`). Light was tested first. Free waves never pass, so the step says nothing on them (`never_good`). The
