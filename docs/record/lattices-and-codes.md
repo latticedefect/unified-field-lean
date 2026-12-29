@@ -322,6 +322,8 @@ typical rapidity `log φ` (`e8_half`). In the golden fold every root moves at ex
 at `±1` and 216 at `±⅓` (`triality_velocity`, `triality_counts`). The six signed colours against the two signed times move at `½`, as three dimensions
 against one (`colour_time`).
 
+Drawn, with the view turning, on [the page of E₈](https://latticedefect.github.io/unified-field-lean/unfold.html#dv-s).
+
 The velocity is between dimensions and not of a motion in space-time. The dimensions 2, 4, 8 come out of "`8/n` is a whole number"; no reason through the
 lattices is proved.
 

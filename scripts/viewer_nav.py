@@ -62,7 +62,7 @@ SECTIONS = [
         ('flow.html', 'Flip, flow, triangles', 'picture', 'The swap of the two horizons acting on ζ and on the primes, the Ricci flow on a network, and the (2, 3, n) triangles.'),
         ('torus.html', 'Holes, tori and ζ', 'picture', 'From lattice gauge theory on a torus to ζ, and from a prime’s hole to a point of the modular table.'),
         ('geometry.html', 'Groups and geometry', 'picture', 'ℤ², ℤ⁴ and E₈ as spectra, and walks, throats and Wilson loops drawn from the Lean definitions.'),
-        ('unfold.html', 'The doubling, the jitterbug, E₈', 'picture', 'Shapes built by one doubling move from a point to dimension 32, and the two golden roots. The 144 pair patterns of the cuboctahedron: 36 pinned at the walls, 7 of them standing waves.'),
+        ('unfold.html', 'The doubling, the jitterbug, E₈', 'picture', 'Shapes built by one doubling move from a point to dimension 32, and the two golden roots. E₈ seen from any four of its dimensions, at the typical rapidity log φ. The 144 pair patterns of the cuboctahedron: 36 pinned at the walls, 7 of them standing waves.'),
         ('codes.html', 'Codes: Hamming, Fano, Golay', 'picture', 'The codes under E₈ and the Leech lattice, word by word.'),
         ('levels.html', 'One motion: D from 2 to 36', 'picture', 'One dimension on one slider, and what every object does as it moves.'),
         ('cusp.html', 'Light and matter on the networks', 'picture', 'The eigenvalues of the supersingular networks at 58 prime levels. The bound is now a theorem at every prime level.'),
@@ -182,9 +182,9 @@ def frame(page, s):
         s = re.sub(r'(<header>\s*<h1>).*?(</h1>)', lambda m: m.group(1) + title + m.group(2), s, count=1, flags=re.S)
     if page == 'graph.html':                             # the graph draws its own pages inside <main>
         return s
-    if page == 'frey3d.html':                            # written by hand, with bands in place of <main>
-        s = re.sub(r'(<header class="band">\s*<div class="wrap">)', lambda m: m.group(1) + '\n' + top_for(page), s, count=1)
-        return re.sub(r'(<footer\b[^>]*>\s*<div class="wrap">)', lambda m: m.group(1) + '\n' + foot_for(page), s, count=1)
+    if page == 'frey3d.html':                            # written by hand, with bands in place of <main>; the \n* keeps a run from adding a blank line
+        s = re.sub(r'(<header class="band">\s*<div class="wrap">)\n*', lambda m: m.group(1) + '\n' + top_for(page), s, count=1)
+        return re.sub(r'(<footer\b[^>]*>\s*<div class="wrap">)\n*', lambda m: m.group(1) + '\n' + foot_for(page), s, count=1)
     m = re.search(r'<main\b[^>]*>\n?', s)
     s = s[:m.end()] + top_for(page) + s[m.end():]
     e = s.rindex('</main>')

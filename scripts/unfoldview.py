@@ -18,6 +18,9 @@ the panel says which.
      (D − 1)/2, RH.FoldOrbits.rungRefl_axes, rungM_eq_eisL), and E₈'s golden one (λ² + λ − 1, roots 1/φ, −φ, swapped by sigma).
   3. E₈: the Coxeter element W, its exponents in the two golden sheets (parExp, perpExp; ×7 swaps them, RH.SheetSwap.seven_swaps_exps),
      the ring pictures in the planes of exponents 1 and 7, W stepping the roots (12° and 84°), and each W-orbit as a (1, 7) curve on a torus.
+     Then E₈ seen from some of its dimensions (Tom 2026-12-29: "see if relativistic dimensios make sense.. the projection is he relative difference in
+     the dimensions", "Yes, prove them", "Yes, draw it"): each root as a length kept and a length hidden, its velocity, the mean and the spread
+     (RH.DimensionVelocity, Vendor/Whole/Dec29/DimensionVelocity/), computed in scripts/dimvel.js from the definitions.
   4. The spheres S¹, S², S³, S⁷ with their kissing points and Hopf fibres.
   5. The Cayley–Dickson units of C, H, O.
   6. The record's Ricci flow on a Brandt level (Definitions/Def_RH_Tower_FillM8.lean through scripts/cuspview.py).
@@ -68,6 +71,12 @@ table.cd th{{color:var(--muted);font-weight:600}}
 .ostrip span{{font-size:12px;opacity:.75}}
 @media (max-width:620px){{.ostrip{{grid-template-columns:repeat(4,1fr)}}}}
 @media (max-width:820px){{.onegrid{{grid-template-columns:1fr}}}}
+#dv-s{{--dvk:#2a5bd7;--dvh:#c2410c}}
+@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]) #dv-s{{--dvk:#5f8df5;--dvh:#e8743f}}}}
+:root[data-theme="dark"] #dv-s{{--dvk:#5f8df5;--dvh:#e8743f}}
+#dv-s .btns{{display:flex;flex-wrap:wrap;gap:6px}}
+#dv-s .legend i{{border-radius:50%}}
+#dv-s .kv b{{overflow-wrap:anywhere}}
 </style>
 <section id="intro-s">
   <h2>Only what is derived</h2>
@@ -143,6 +152,33 @@ table.cd th{{color:var(--muted);font-weight:600}}
     <div class="ctl"><label for="wring">orbit on the torus</label><select id="wring" class="btn"><option value="all">all 8 rings</option></select></div></div>
   <div class="grid2"><div class="chart"><h4>Plane of exponent 1 (sheet 1/φ)</h4><div id="e8u"></div></div><div class="chart"><h4>Plane of exponent 7 (sheet −φ)</h4><div id="e8w"></div></div></div>
   <div class="grid2"><div class="chart"><h4>The torus: angle in plane 1 around, angle in plane 7 through</h4><canvas class="cv3" id="tor"></canvas></div><div class="card" id="e8facts"></div></div>
+</section>
+<section id="dv-s">
+  <h2>E₈ seen from some of its dimensions</h2>
+  <p class="lede">Look at the 240 roots along some of their eight dimensions and lose the others. Every root keeps part of its length and hides the rest.
+  Call (kept − hidden) / whole, in length², its <b>velocity</b>: +1 when nothing is hidden, −1 when nothing is kept.</p>
+  <p class="lede">The mean velocity is the relative difference of the dimensions, (A − B)/(A + B) for A kept and B hidden
+  (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Spread.lean">mean_velocity</a>), and the variance is (1 − v²)·2/(n + 2) (spread). Turn the view: the roots move, and the mean and the
+  spread stay where they are. With four dimensions kept, the typical speed is 1/√5 from every side, and its rapidity is log φ
+  (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Shells.lean">e8_half</a>). In the golden fold every root has exactly that speed (golden_velocity). In the triality projection none has:
+  24 are at ±1 and 216 at ±⅓ (triality_velocity, triality_counts). Six signed colours against two signed times give ½, the same as three
+  dimensions against one (colour_time).</p>
+  <div class="controls"><div class="ctl"><label for="dvset">vectors</label><select id="dvset" class="btn"><option value="e8" selected>240 roots of E₈, n = 8</option><option value="hur">24 Hurwitz units, n = 4</option><option value="hex">hexagon, n = 2</option><option value="cub">±eᵢ of ℤ⁴, where it fails</option></select></div>
+    <div class="ctl"><label for="dvk">dimensions kept: <b id="dvkv"></b></label><input id="dvk" type="range" min="1" max="7" step="1" value="4"></div></div>
+  <div class="controls btns"><button class="btn" data-dv="golden" type="button">Golden fold</button><button class="btn" data-dv="tri" type="button">Triality</button><button class="btn" data-dv="col" type="button">Six colours</button><button class="btn" data-dv="axes" type="button">Coordinate axes</button><button class="btn" data-dv="rnd" type="button">A view at random</button><button class="btn" id="dvplay" type="button">Keep turning</button></div>
+  <div class="grid2"><div class="chart"><h4>What each one keeps, and what it hides</h4><div id="dvarc"></div>
+      <div class="legend"><span><i style="background:var(--dvk)"></i>mostly kept</span><span><i style="background:var(--dvh)"></i>mostly hidden</span><span><i style="background:var(--muted)"></i>half and half</span></div></div>
+    <div class="chart"><h4>How many at each velocity</h4><div id="dvhist"></div></div></div>
+  <div class="card" id="dvfacts"></div>
+  <details class="wr"><summary>The velocities as a table</summary><div class="tbl"><table id="dvtab"></table></div></details>
+  <h3 style="font-size:16px;margin:22px 0 4px">Half kept: a unit only in dimensions 2, 4 and 8</h3>
+  <p class="lede">With half of n dimensions kept the typical speed is √(2/(n + 2)). Its Doppler factor (1 + v)/(1 − v) and the inverse of that factor add up to
+  2 + 8/n (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Rungs.lean">doppler_add_inv</a>). For even n that is a whole number only at 2, 4 and 8, and there the factor is a unit: (1 + √2)²,
+  2 + √3 and φ² (typical_unit). On the doubling ladder above, the units stop at E₈ (ladder_unit).</p>
+  <div class="chart" style="max-width:640px"><div id="dvunit"></div></div>
+  <p class="note">This velocity is between dimensions. It is not a motion in space-time, and a boost does not change how many dimensions there are. The spread needs vectors that
+  are spread like a sphere up to fourth powers, as the roots, the 24 units and the hexagon are; choose ±eᵢ to see it fail (cubic_velocity). Why the three
+  numbers are also those of ℤ², D₄ and E₈ is not proved: the theorem says only that 8/n is whole. 28 theorems, standard axioms.</p>
 </section>
 <section id="sph-s">
   <h2>4. The spheres and their kissing points</h2>
@@ -232,12 +268,12 @@ table.cd th{{color:var(--muted);font-weight:600}}
   {card}
 </section>
 '''
-    footer = ('Generated by <span class="mono">scripts/unfoldview.py</span> with <span class="mono">scripts/unfoldview.js</span> and <span class="mono">scripts/drumwalls.js</span>. Brandt levels: '
+    footer = ('Generated by <span class="mono">scripts/unfoldview.py</span> with <span class="mono">scripts/unfoldview.js</span>, <span class="mono">scripts/dimvel.js</span> and <span class="mono">scripts/drumwalls.js</span>. Brandt levels: '
               '<span class="mono">Definitions/Def_RH_Tower_FillM8.lean</span> through <span class="mono">scripts/cuspview.py</span>. Everything else is computed '
               'in the browser from its definition. Statuses: <span class="mono">dag/routes.jsonl</span> and <span class="mono">dag/intake_graph.jsonl</span>.')
-    out = RL.page('unfold.html', 'Derived: the jitterbug, the swaps, E₈', [('one-s', 'The doubling'), ('jit-s', 'Jitterbug'), ('quad-s', 'Swaps'), ('e8-s', 'E₈ and torus'),
+    out = RL.page('unfold.html', 'Derived: the jitterbug, the swaps, E₈', [('one-s', 'The doubling'), ('jit-s', 'Jitterbug'), ('quad-s', 'Swaps'), ('e8-s', 'E₈ and torus'), ('dv-s', 'E₈ from some dimensions'),
                                                                              ('sph-s', 'Spheres'), ('cd-s', 'C H O'), ('flow-s', 'Flow'), ('dw-s', 'Drums (exploratory)'), ('lean-s', 'Record')],
-                  body, footer, blob, open(P('scripts', 'unfoldview.js'), encoding='utf-8').read() + '\n' + open(P('scripts', 'drumwalls.js'), encoding='utf-8').read())
+                  body, footer, blob, '\n'.join(open(P('scripts', j), encoding='utf-8').read() for j in ('unfoldview.js', 'dimvel.js', 'drumwalls.js')))
     with open(P('dag', 'viewer', 'unfold.html'), 'w', encoding='utf-8') as f:
         f.write(out)
     print(f'unfold.html: {len(blob["levels"])} Brandt levels (rejected {len(bad)}), {len(NAMES)} statements; {len(out) // 1024} KB')
