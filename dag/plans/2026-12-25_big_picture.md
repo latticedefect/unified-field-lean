@@ -6544,3 +6544,14 @@ coupling (`good_at_passage`), and with the passage compression a gap in physical
 one small box at `P` (`physicalBox_of_passage_box`), so below the passage there is one statement, the one-box criterion at the single coupling `P`.
 The Migdal–Kadanoff steps, the step on the window, and the ActionBound inequality (`smallBox_passage_of_bound`) are routes to it from the proved
 box at `2/5`. Unlike Migdal–Kadanoff, the Wilson chain has nothing that fails at the bottom.
+
+
+### 10.280 The 29th: the compression is a chain that must run
+
+Tom: "The compression". `Vendor/Whole/Dec29/YMLight/WilsonCompression.lean` (12 theorems, standard axioms; join 278).
+
+A Wilson chain of doublings from the passage coupling up to the bare coupling is the passage compression, block `2^k`, slack `3/800`
+(`compression_of_chain`, `compression_of_matchedAt`), and with the window below it the whole descent is one Wilson chain (`physical_gap_of_matched`).
+What the compression adds is pacing. Under two-loop spacing, `a ∝ β^{51/121} e^{−(3π²/11)β}` for SU(2) (`oneLoop_rate_su2`, `twoLoop_exponent_su2`),
+no chain at a fixed rate up to `11 log 2/(3π²)` keeps the block bounded (`fixed_rate_unbounded`, `not_matched_oneLoop`); a faster fixed rate compares
+boxes that shrink in correlation lengths. The fall must run with the two-loop coupling, which is what the passage supplies.

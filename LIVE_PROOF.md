@@ -1344,6 +1344,10 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   coupling is needed only on the window `(2/5, P]` for a good box at the passage coupling (`good_at_passage`); with the passage compression, a gap in physical units (`physical_gap_of_run`).
   The compression needs only one small box at `P` (`physicalBox_of_passage_box`), so below the passage the open input is `SmallBox 2 P` at the single coupling `P`; the Migdal–Kadanoff steps,
   the window step and the ActionBound inequality (`smallBox_passage_of_bound`) are routes to it from the box at `2/5`. Open: the compression and `SmallBox 2 P`.
+- **YM, the passage compression as a matched Wilson chain** (Tom: "The compression"; `Vendor/Whole/Dec29/YMLight/WilsonCompression.lean`, 12 theorems, standard axioms).
+  A chain of doublings from `P` up to the bare coupling is the compression with block `2^k` and slack `3/800` (`compression_of_chain`, `compression_of_matchedAt`); with the window, one Wilson
+  chain gives the gap (`physical_gap_of_matched`). NEGATIVE for fixed rates: under two-loop spacing `a ∝ β^{51/121} e^{−(3π²/11)β}` (`twoLoop_exponent_su2`), no chain at a fixed rate up to
+  `11 log 2/(3π²)` stays matched (`not_matched_oneLoop`); faster rates compare boxes shrinking in correlation lengths (physics). The fall must run with the two-loop coupling. Open: `MatchedChain`.
 
 - FIX (Tom: "i'm concerned we havne't been updateding the dag and state here properly"). The statement graph had stood still since 23 December: 3,993 modules with
   about 56,800 theorems were not on it, and it had no edge into the ports, so `RH.generalized_riemann_hypothesis` was drawn as resting on nothing. The full

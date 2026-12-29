@@ -601,6 +601,11 @@ The descent can run Wilson to Wilson instead. The TwistedTorus session's step at
 box there (`physicalBox_of_passage_box`). So below the passage the open input is the one-box criterion at a single coupling, and unlike the
 Migdal–Kadanoff descent nothing fails at the strong-coupling end, which is proved.
 
+Above the passage the compression is the same chain run upward: a chain of doublings from `P` to the bare coupling is the compression
+with block `2^k` (`compression_of_chain`), and one chain from `2/5` gives the gap (`physical_gap_of_matched`). What it adds is pacing. Under
+two-loop spacing, `a ∝ β^{51/121} e^{−(3π²/11)β}` for SU(2), no chain at a fixed rate up to `11 log 2/(3π²)` keeps the block bounded
+(`not_matched_oneLoop`), and a faster fixed rate compares boxes shrinking in correlation lengths. The fall must run with the coupling.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.
