@@ -558,6 +558,14 @@ flat end, as first stated, the steps are false. Stopped at the crossover with an
 `physical_gap_of_stop`), what is left is `Purer` above the line and the box of one weight of influence below `1/4`; the tree has
 that box below `1/14` (`defW_le_of_infl`).
 
+Two of the pieces are now proved, and the third is located. SameTable's box defect is PurityStep's for every plaquette weight
+(`defB_eq_defW`, the time-slicing redone for weights). With the renormalisation invariance (`defB_renorm`), the end of the descent is
+proved at the tree's own entry: the gap at `P` follows from the steps alone, at most `4P + 8 log P + 36` of them, with the box
+enlarged (`uniformGap_of_steps_to_entry`). Convolution squares a weight's deviation from constant, so one step sends `ε` to `2¹⁷ε⁴`
+and the flow collapses doubly exponentially (`near_conv`, `near_mkIter`). Against a theory with a finite mass every long chain of
+steps into the collapse is false (`eventually_not_purer_chain`, `not_wilsonDescent_of_mass`). Between the entry and the crossover
+the box needs PatchGap's slab-loss forgetting in a form that does not see the volume.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

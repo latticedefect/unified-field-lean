@@ -1322,6 +1322,12 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   expansion, with Lean for the rates form. Above the line Migdal–Kadanoff is the slower flow (`1/4` against `0.2575` per doubling) and the step has the right sign. REPAIR: stop at the crossover
   with any end box (`chain_to`, `WilsonStop`, `box_of_stop`, `uniformGap_of_stop`, `physical_gap_of_stop`). Open: `Purer` above the line, the stopped weight's box at influence up to `1/4` (the tree
   has `τ < 1/14`, `defW_le_of_infl`), the compression.
+- **YM, the bridge, the entry and the collapse** (Tom: "try all 3"; `Vendor/Whole/Dec29/YMLight/{Bridge, Entry, Collapse}.lean`, 13 + 7 + 9 theorems, standard axioms).
+  PROVED: `defB_eq_defW` (SameTable's box defect is PurityStep's for every weight; the time-slicing redone for weights); `defB_renorm`; `uniformGap_of_steps_to_entry` (the gap at `P` from the
+  `Purer` steps to the tree's entry alone, at most `4P + 8 log P + 36`, box enlarged: the end of the descent is proved); `near_conv`, `near_mkStep`, `near_mkIter` (convolution squares the deviation
+  from constant; a step sends `ε` to `2¹⁷ε⁴`); `not_purer_chain_of_mass`, `eventually_not_purer_chain`, `not_wilsonDescent_of_mass` (every long chain into the collapse is false for a theory with a
+  finite mass, named). NOT REACHED: the box at influence up to `1/4`. The tree's box bound is Dobrushin's, `τ(12 + s + 1/s) < 1`; PatchGap's slab loss has a forgetting constant of the whole slice. The
+  missing statement is a local slab-loss forgetting. Open: `Purer` above the crossover, that estimate, the compression.
 
 - FIX (Tom: "i'm concerned we havne't been updateding the dag and state here properly"). The statement graph had stood still since 23 December: 3,993 modules with
   about 56,800 theorems were not on it, and it had no edge into the ports, so `RH.generalized_riemann_hypothesis` was drawn as resting on nothing. The full

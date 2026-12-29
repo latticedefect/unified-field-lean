@@ -8202,31 +8202,26 @@ Tom: "Up the shells. Follow the shears out through the close packing's shells, 1
 
 **Triviality, and what it does not say.** The counts are traces by kernel `decide`; that they count patterns is proved. `nodes_are_pairs` is a finite comparison of fixed points: two permutation representations of the rotation group differing by three trivial ones. The document's split `10 = 7 + 3` (blocked and colour modes) is not this one (`1 + 1 + 3 + 5` by shell). **Not here:** why three steps; the measured 137.036; the ladder `8 → 16 → 24`.
 
-## 260. At ranks 4 and 8 the tower's moments are the moments of `|Γ(1 + it/2)|²` and `|Γ(2 + it/2)|²`, 2026-12-29
 
-Tom: "Now do ranks 4 and 8".
-Lean: `Vendor/Whole/Dec29/ThroatNodes/HigherMoments.lean`, `RH.ThroatNodes`, standard axioms (each printed with `#print axioms`).
+## 263. The three pieces of the repaired descent: SameTable's box defect is PurityStep's, the end at the tree's own entry is proved, and the collapse refutes every long chain against a finite mass, 2026-12-29
 
-**Searched before building.** No Fourier transform at ranks 4 or 8 is in the tree (`rg` for `sinh` weights, `sech²` transforms, `Γ(1 + ·)`,
-`Γ(2 + ·)`, rank-`n` Plancherel); the tree's Plancherel is rank 1 and `sech_fourier` is rank 2. So ranks 4 and 8 are built from rank 2 (join 242)
-with Mathlib's `iteratedDeriv_mul`, `integral_convolution`, `Integrable.integrable_convolution`, `Integrable.ae_convolution_exists`,
-`intervalIntegral_tendsto_integral`, `Complex.Gamma_add_one`, `Complex.Gamma_mul_Gamma_one_sub`.
+Tom: "try all 3", the three left by join 260: the end box at influence `1/4`, the tubes in Lean, the bridge from `defB` to `defW`.
+Lean: `Vendor/Whole/Dec29/YMLight/{Bridge, Entry, Collapse}.lean`, `RH.YMLight`, 13, 7 and 9 theorems with `#print axioms`, all standard (`AxiomsBridge`, `AxiomsEntry`, `AxiomsCollapse`); 107 s, 12 s, 15 s.
 
-- **Rank 4.** **`norm_Gamma_one_sq`**: `|Γ(1 + it/2)|² = (πt/2)/sinh(πt/2)`. **`integral_sech_conv`**: `∫ sech a · sech(B − a) da = 2B/sinh B`, from
-  `sinh B · sech a · sech(B − a) = tanh a + tanh(B − a)` (`sinh_mul_sech_sech`) and `∫_{−R}^{R} = log cosh(B + R) − log cosh(B − R) → 2B`
-  (`integral_tanh_add`). **`conv_g2`**: `g₂ ⋆ g₂ = 4π g₄`. **`moment_conv`**: the moments of the convolution are the binomial sums of the moments.
-  **`moment_mul`**: Leibniz on the throats, `⟨e₀, Jʲ e₀⟩_{a+b} = ∑ₖ C(j, k) ⟨e₀, Jᵏ e₀⟩_a ⟨e₀, J^{j−k} e₀⟩_b`. **`hurwitz_moments`**:
-  `⟨e₀, Jʲ e₀⟩ = (1/π) ∫ tʲ |Γ(1 + it/2)|² dt`.
-- **Rank 8.** **`norm_Gamma_two_sq`**: `|Γ(2 + it/2)|² = (1 + t²/4)|Γ(1 + it/2)|²`. `deriv_deriv_thr4`: `(sech²)'' = 4 sech² − 6 sech⁴`, so
-  **`octavian_tower`**: `⟨e₀, Jʲ e₀⟩₈ = (2/3)(⟨e₀, Jʲ e₀⟩₄ + ¼ ⟨e₀, J^{j+2} e₀⟩₄)`. **`octavian_moments`**: `⟨e₀, Jʲ e₀⟩ = (2/3π) ∫ tʲ |Γ(2 + it/2)|² dt`.
-- **Gauss.** **`hurwitz_cut_gauss`**, **`octavian_cut_gauss`**: the cut towers are the Gauss rules of `(1/π)|Γ(1 + it/2)|² dt` and `(2/3π)|Γ(2 + it/2)|² dt`.
+**Used by name.** `RH.OneBox.siteZ_time`, `act4_cut`, `boxZ_cube`, `cut`, `measurePreserving_cutLinks`, `sPlaq`, `tPlaq`, `rungHaar`, `linkHaar`, `cubeSites_shift`; `RH.WeakCoupling.partW`, `prodW`, `partW_relabel`, `Plane`, `renorm`, `exists_max`, `Entered`, `entered_blockSteps`, `blockSteps`, `convW`, `convW_w`, `powW`, `near_pow`, `Near`, `int_c`; `RH.HurwitzGauge.kernelW`, `sliceW`, `linkW`; `RH.BoxPurity.defW`, `defW_le_of_infl`; `RH.SpectralWeight.Infl`, `infl_floor`; `RH.SameTable.chain`, `defB_le_of_near`, `card_plane`, `card_box`, `boxW_pos`; `RH.CurvatureBite.steps_sharp`; `RH.YMLight.WilsonStop`, `WilsonDescent`, `uniformGap_of_stop` (join 260).
 
-**What it teaches.** The ladder of number systems is a ladder of convolutions and multiplications. The Hurwitz rung's measure is the
-Gaussian rung's measure convolved with itself, because its throat is the square of the Gaussian throat; the octavian rung's measure is
-the Hurwitz measure times `1 + t²/4`, which on the throat is the operator `1 − ¼ d²/du²`. Every one of these is a Gamma factor on a vertical
-line, and every one is the spectral measure of its tower. Checked from both sides: `1, 2, 16, 272, 7936` (rank 4) and `1, 4, 56, 1504, 64256`
-(rank 8).
+**The bridge, proved.** `prodW_cut` and `partW_time` redo the tree's time-slicing (`act4_cut`, `siteZ_time`) for any plaquette weight, with products of `ω` in place of sums of `plaq`; the spatial weights are split as `√w · √w` between the two steps next to a slice. On the cubic slice the weighted kernel is `kernelW` (`siteKernelW_cube`), so **`boxW_cube`**: `boxW ω n L L L = cyclic (kernelW ω L) n`, and **`defB_eq_defW`**: **`defB ω (n + 1) = defW ω n` for every plaquette weight**. Through it, PurityStep's influence bound holds for SameTable's defect (`defB_le_of_infl`). A weight of influence below `1/14` has a pure box at every large side (`eventually_defB_small`), and the end input of `WilsonStop` is then discharged (`wilsonStop_of_infl`, `uniformGap_of_steps_infl`).
 
-**What is left.** Rank 1, the integers: the Plancherel identity `throat_spectral_gamma` is in the tree, and the step to the moments needs
-integrability of `tʲ |Γ(¼ + it/2)|²` (a decay bound for `Γ` on vertical lines; the tree has `‖Γ(¼ + iy)‖(1/16 + y²) ≤ Γ(9/4)`, which gives `O(1/t²)` and so only
-moments `j < 1`). The rank-1 measure is not the convolution of anything already done.
+**The end box: the tree's entry proved, `1/4` not reached.** The box defect does not see the renormalisation (`prodW_renorm`, `partW_renorm`, **`defB_renorm`**; `2·8L₀⁴·6 = 16L₀⁴·6`, a free energy per site cancels). The tree's own `Entered` is `14τ < 1` for the renormalised weight, so **`uniformGap_of_steps_to_entry`**: the gap at `P` follows from `Purer` at the `blockSteps P ≤ 4P + 8 log P + 36` steps to the entry (`blockSteps_le_count`), at boxes enlarged by any `L` past some `L₁`. The flat end and its 82 extra steps are gone: the end is proved and only the steps are left. Why `1/14` and not `1/4`: the tree's box bound is a Dobrushin criterion. A spatial link has 12 neighbours in its slice (4 spatial plaquettes, 3 links each), and the two time plaquettes weigh `s` and `1/s`, so the condition is `τ(12 + s + 1/s) < 1`. PatchGap's slab loss counts fewer, `2δt + 4δs < 1`, and reaches `β = 2/5` for Wilson's weight. But its forgetting constant `(chgC ω L)⁻²` belongs to the whole slice (`slab_forget_patch`), so it gives a gap and no box. The missing statement is the patch forgetting in local form: a constant for a function of a few links that does not see `L`. With it, `cross_ratio`'s link-by-link argument would carry the slab loss to a box. By join 260 the entry is consistent for about 38% of couplings, those whose last step before the entry starts above `a = 1/16`.
+
+**The tubes: replaced by the collapse, refutation proved modulo a finite mass.** Sharp four-plaquette tube rates on both tables are not proved; the tree's box bound has one plaquette per unit of time. In their place:
+- **`near_conv`**: convolution squares the deviation from constant, `Near ε → Near 8ε²` for `ε ≤ 1/2`. Write `w = μ + f`, `∫f = 0`; a class function averages the same against `g⁻¹x` as against `g` (`integral_inv_mul`), so `w∗w = μ² + f∗f` and `|f∗f| ≤ ε²M²`.
+- **`near_mkStep`**: one step sends `ε ≤ 1/16` to `2¹⁷ε⁴`. This is ym_gap's laboratory `a ↦ 256a⁴`, proved with its constant.
+- **`near_mkIter`**, **`defB_collapse`**: from `ε₀ ≤ 2⁻⁶` the weight after `K` steps is within `(2⁶ε₀)^{4^K}/2⁶` of constant, and its box `2` has defect at most `24(2⁶ε₀)^{4^K}`.
+- **`FiniteMass ω A M`** (physics, named): box defect at least `A e^{−ML}`.
+- **`not_purer_chain_of_mass`**, **`eventually_not_purer_chain`**: `Purer` at `K` steps from `ω` would give `defB ω (2^K·2) ≤ 24(2⁶ε₀)^{4^K}` through SameTable's chain, against at least `A e^{−M·2^{K+1}}`. Since `4^K` beats `2^{K+1}`, every long enough chain is false.
+- **`not_wilsonDescent_of_mass`**: `WilsonDescent P` is false once a step of the flow from `P` is within `2⁻⁶` of constant with a finite mass and the explicit inequality holds for the steps left. For the flow from the passage, the collapse starts near `a = 256^{−1/3}` and the descent runs about 80 steps past it, so with `M` of order 20 the inequality holds after a handful.
+
+**What it teaches.** The descent's steps live in a window, and both edges are now in Lean. Above the crossover the steps are open, with the right sign. Below it, any long chain is refuted: a Migdal–Kadanoff weight loses its distance from constant like `θ^{4^K}`, while a theory with a mass loses its box defect only like `e^{−M 2^K}`. The end of the window is proved at the tree's entry, through the bridge. Between the entry `a < 1/56` and the crossover `a = 1/16` lies one missing estimate, a local slab-loss forgetting. The two box defects were the same numbers all along; the bridge makes SameTable's exact chain and PurityStep's strong-coupling bound one tool.
+
+**Triviality, and what is open.** The bridge is the tree's Wilson time-slicing redone for weights, with nothing new in the method; `defB_eq_defW` is the join. `defB_renorm` is algebra on the plaquette count. `near_conv` is the new estimate; its iterates and the refutations are short. `FiniteMass` is named, not proved. Open: `Purer` above the line, the local patch forgetting (the box between influence `1/14` and `1/4`), and the compression.
