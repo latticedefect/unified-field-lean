@@ -161,6 +161,17 @@ Mertens' product (`MertensProduct`, classical, not yet in the tree), `∏_{p ≤
 is `−(r + 1)` (`density_centre_asymptotic`, `density_centre_exponent`); for every curve over ℚ, with its own coefficients and the
 rank as exponent, the truncated product sees the same `rank + 1` as the continuation (`curve_density_centre`).
 
+**Mertens' theorems.** The PrimeNumberTheorem+ port gave Mertens' first theorem in von Mangoldt form (`Mertens.E1Lambda.ge`, `le`).
+From it: the prime form `|Σ_{p ≤ t} log p/p − log t| ≤ C` (`RH.MertensProd.S_sub_log_le`, the prime powers bounded through
+`vonMangoldt_regroup_vendored`), Abel's summation `Σ_{p ≤ x} 1/p = S(x)/log x + ∫ S(t)/(t log² t) dt` (`recipSum_eq`), the second
+theorem `Σ_{p ≤ x} 1/p − log log x → M₂` (`mertens_second`) and `Σ_{p ≤ x} −log(1 − 1/p) − log log x → K` (`mertens_log`). The
+constant is `γ` (`K_eq_gamma`): Euler's product and the pole of `ζ` give `log ζ(1 + ε) + log ε → 0` (`zetaLog_add_log_tendsto`),
+the comparison with `Σ_p p^{−ε}(−log(1 − 1/p))` goes to `0` by dominated convergence (`zetaLog_sub_weighted_tendsto`), that sum is
+`ε ∫₀^∞ e^{−εu} B(e^u) du` by Tonelli (`weighted_eq_laplace`), and `ε ∫₀^∞ e^{−εu} log u du = −γ − log ε` from `Γ'(1) = −γ`
+(`integral_log_exp`, `laplace_log`). So `∏_{p ≤ x}(1 − 1/p) · log x → e^{−γ}` (`mertens_third`, `mertens_product`). This discharges
+`MertensProduct` (`RH.DensityFabric.mertensProduct_holds`): at the centre the photon's `(log x)^{−1}` needs no hypothesis, and every
+curve's truncated product falls like `(log x)^{−(rank + 1)}` under the deep form alone (`curve_density_centre_deep`).
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

@@ -111,9 +111,9 @@ large `η`.
   for the full correspondence (`MultOne`, `EichlerBasisAt2`).
 - **The deep form at the centre of `L(E, s)`** (`RH.DensityFabric.DeepRHCentre`): Birch and Swinnerton-Dyer's original
   `∏_{p ≤ x} N_p/p ~ C (log x)^r`. The Riemann hypothesis for `L(E, s)` is proved (`curveL_zero_re_eq_one`); with it this
-  is the error term `ψ_E(x) = o(√x log x)`, one log beyond. Beside it Mertens' product `∏(1 − 1/p) ~ e^{−γ}/log x`
-  (`MertensProduct`) is classical and not yet in the tree. With both, the truncated product of a curve's densities at
-  the centre falls like `(log x)^{−(rank + 1)}` (`curve_density_centre`).
+  is the error term `ψ_E(x) = o(√x log x)`, one log beyond. Mertens' product `∏(1 − 1/p) ~ e^{−γ}/log x` is proved
+  (`RH.MertensProd.mertens_product`, `RH.DensityFabric.mertensProduct_holds`), so with the deep form alone the truncated
+  product of a curve's densities at the centre falls like `(log x)^{−(rank + 1)}` (`curve_density_centre_deep`).
 
 **3. Where the two targets meet.**
 

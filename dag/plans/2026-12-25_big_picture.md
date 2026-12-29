@@ -6099,3 +6099,11 @@ Tom: "The RH is proved", "Wire it". `DensityFabric/DeepCentre.lean` (8 theorems,
 
 **What it says.** RH for `L(E, s)` is a theorem; what is left for the truncated product at the centre is the deep form, one log beyond, and Mertens' classical product. The `+1` is Mertens (the condensates, the photon), the `r` is the deep form (the curve). For rank 2, `(log x)^{−3}`.
 
+### 10.237 The 28th: Mertens' theorems
+
+Tom: "Prove Mertens". `DensityFabric/MertensSecond.lean`, `MertensThird.lean`, `MertensCentre.lean` (21 + 40 + 4 theorems, standard axioms).
+
+**What is proved.** From the tree's Mertens first theorem (PrimeNumberTheorem+ port): the prime form (`RH.MertensProd.S_sub_log_le`), the second theorem `Σ_{p ≤ x} 1/p − log log x → M₂` (`mertens_second`, Abel's summation), and the third, `∏_{p ≤ x}(1 − 1/p) · log x → e^{−γ}` (`mertens_product`), the constant identified through `ζ(1 + ε)` and `Γ'(1) = −γ` (`K_eq_gamma`). It discharges `MertensProduct` (`RH.DensityFabric.mertensProduct_holds`), so the truncated density product at the centre needs the deep form alone (`curve_density_centre_deep`).
+
+**What it says.** The photon's `+1` at the centre is now a theorem in its truncated form: Mertens' product of the condensate fractions `1 − 1/p`. The curve's `r` waits on the deep form, the one log beyond the Riemann hypothesis for `L(E, s)`.
+

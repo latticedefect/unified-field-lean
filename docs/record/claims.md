@@ -175,8 +175,8 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     product of a curve's densities is that condensation: `ord₁ ∏ρ_p(0) + ord₁ L(photon) = rank`, the photon's pole at `s = 1`
     having the order of one prime's charge `+1` channel (`RH.DensityFabric.rank_plus_one_photon`, `rank_plus_one_local`).
     At the centre each density is the condensate fraction `1 − 1/p` over `N_p/p`, and under the deep form at the centre
-    (`DeepRHCentre`, open; RH for `L(E, s)` is proved) and Mertens' product the truncated product falls like
-    `(log x)^{−(rank + 1)}` (`RH.DensityFabric.density_centre`, `curve_density_centre`).
+    (`DeepRHCentre`, open; RH for `L(E, s)` is proved) the truncated product falls like `(log x)^{−(rank + 1)}`; Mertens'
+    product, the `+1`, is proved (`RH.MertensProd.mertens_product`, `RH.DensityFabric.curve_density_centre_deep`).
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.
