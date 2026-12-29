@@ -408,7 +408,7 @@ The links, each a theorem; every one is in `docs/notes/check/EveryStateACurve.le
 | FLT's degree on `ℤ[π]` = norm of the corner | `deg_frob_line`, `deg_eq_normSq` | `HodgeTateJoins.lean` |
 | Galois Frobenius: strict band, CM corner, companion basis on `E[ℓ]`, relation on `T_ℓ` | `galois_strict`, `galois_corner`, `galois_companion`, `frobenius_quadratic_tate` | `HodgeTateJoins.lean` |
 | Tate for the Galois trace | `galois_tate` | `HodgeTateJoins.lean` |
-| Satake angle: Tate ⟺ `θ/π` irrational; ordinary angles | `hgen_iff_lucasU`, `hgen_iff_angle`, `ordinary_angle` | `HodgeTateJoins.lean` |
+| Satake angle: the hypothesis of the Tate statement ⟺ `θ/π` irrational; ordinary angles | `hgen_iff_lucasU`, `hgen_iff_angle`, `ordinary_angle` | `HodgeTateJoins.lean` |
 | the root's states are Frobenius roots | `state_frobenius`, `network_frobenius` | `HodgeTateJoins.lean` |
 | `t = a_p` and `#Fix(π) = d(1 − π)`, no hypothesis | `frobeniusTrace_eq_traceOfFrobenius`, `card_fixed_eq_deg` | `Dec28/FrobeniusCount/FixedPoints.lean` |
 | Frobenius with `a_p` on `W(k)`, `T_ℓ`, `E[ℓ]` | `frobenius_charPoly_ap`, `frobenius_quadratic_tate_ap`, `galois_companion_ap` | `Dec28/FrobeniusCount/Joins.lean` |

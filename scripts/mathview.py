@@ -306,7 +306,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <nav class="sec">
     <a href="#ladder-s">Ladder</a><a href="#chain-s">Chain</a><a href="#explore-s">One window</a><a href="#frontier-s">Frontier</a>
   </nav>
-  <details><summary>Pages ▾</summary><nav><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
+  <details><summary>Pages ▾</summary><nav><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 
@@ -402,7 +402,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
 const NODE = n => D.nodes[n] || null;
-const vlink = n => { const x = NODE(n); return 'index.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
+const vlink = n => { const x = NODE(n); return 'graph.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
 
 // ---------- status, from dag/routes.jsonl only ----------
 function badges(n){
@@ -563,8 +563,7 @@ function fmtLevel(v){ const fr = [[7,5],[8,5],[17,10],[3,2]]; for (const [p, q] 
 function renderTop(){
   const c = D.counts, rootN = NODE(D.root), ro = rootN ? rootN.ro : [];
   $('lede').innerHTML = `Mathlib's <span class="mono">RiemannHypothesis</span> is reached from <span class="mono">${esc(D.root)}</span>, which
-    ${rootN && rootN.o ? 'is itself open.' : ro.length ? `rests on ${ro.length} open statement${ro.length > 1 ? 's' : ''}: ${ro.map(n => lname(n)).join(', ')}. Every <span class="mono">sorryAx</span> in <span class="mono">FinalCheck</span> comes from ${ro.length > 1 ? 'them' : 'it'}.` : 'rests on no open statement.'}
-    The picture: a sealed base of levels, then one rung per integer, all covered by ${ro.length === 1 ? 'that one statement' : 'those statements'}.`;
+    ${rootN && rootN.o ? 'is itself open.' : ro.length ? `rests on ${ro.length} open statement${ro.length > 1 ? 's' : ''}: ${ro.map(n => lname(n)).join(', ')}. Every <span class="mono">sorryAx</span> in <span class="mono">FinalCheck</span> comes from ${ro.length > 1 ? 'them' : 'it'}.` : 'rests on no open statement.'} The picture is the project\'s own reduction: a sealed base of levels, then one rung per integer. ${ro.length ? 'All the rungs are covered by ' + (ro.length === 1 ? 'that one statement.' : 'those statements.') : 'All the rungs together are equivalent to the Riemann hypothesis, and they were closed at once, on 13 December 2026, from OpenAI\'s proof of it.'}`;
   const top = frontierTop();
   $('stats').innerHTML = [
     [c.statements, 'frozen statements'], [c.doors, 'doors (routes to RH)'], [c.equiv, 'equivalences with RH'],
@@ -765,8 +764,7 @@ $('presets').addEventListener('click', e => { const b = e.target.closest('[data-
 // ---------- the frontier ----------
 function renderFrontier(){
   const c = D.counts, rootN = NODE(D.root), ro = new Set(rootN ? rootN.ro : []);
-  $('frontier-lede').innerHTML = `Every open statement in the DAG (${D.opens.length}). The ${ro.size === 1 ? 'one' : ro.size} the root reaches ${ro.size === 1 ? 'is' : 'are'} outlined;
-    the others are routes or inputs not on the live path.`;
+  $('frontier-lede').innerHTML = `Every open statement in the DAG (${D.opens.length}). ${ro.size ? `The ${ro.size === 1 ? 'one' : ro.size} the root reaches ${ro.size === 1 ? 'is' : 'are'} outlined; the others are routes or inputs not on the live path.` : 'None of them is under the Riemann hypothesis: they are side statements that nothing here uses.'}`;
   const order = D.opens.slice().sort((a, b) => (ro.has(b.n) - ro.has(a.n)) || a.n.localeCompare(b.n));
   $('opens').innerHTML = order.map(o => { const x = NODE(o.n);
     return `<div class="card ocard${ro.has(o.n) ? ' live' : ''}"><div>${badges(o.n)}${ro.has(o.n) ? '<span class="badge b-rests">the root rests on it</span>' : ''}</div>

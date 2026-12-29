@@ -154,7 +154,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <header>
   <h1>Zeros and the Weil form</h1>
   <nav class="sec"><a href="#bal-s">Two ways</a><a href="#off-s">Off the line</a><a href="#far-s">At a distance</a><a href="#cnt-s">Counting</a></nav>
-  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 
@@ -240,7 +240,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
 const NODE = n => D.nodes[n] || null;
-const vlink = n => { const x = NODE(n); return 'index.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
+const vlink = n => { const x = NODE(n); return 'graph.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
 function badges(n){ const x = NODE(n); if (!x) return '<span class="badge b-missing">not in Lean data</span>';
   let s = x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>';
   if (!x.o && x.ro.length) s += `<span class="badge b-rests">rests on ${x.ro.length} open</span>`;
@@ -502,8 +502,7 @@ function renderFacts(){
       to win); the proof builds G with the annihilator, which multiplies ĝ by (τ² + r)(τ² + r̄) and so kills ĝ wherever τ² = −r.</div>
     <div>${ref('RH.Thesis.PhotonFree.poleMoment_annihilatorOp_eq_zero')}: with r = ¼ in the list the annihilator kills τ = ±i/2, i.e. s = 0, 1,
       so the result is photon-free (M₀ = 0).</div>
-    <div>${ref('RH.Thesis.PhotonFree.photonFree_iff_rh')}: so W ≥ 0 on every photon-free window at every level is exactly RH, and the open step
-      ${ref('RH.Stitch.TransferStep.widen_core')} asks for that one rung at a time.</div>`;
+    <div>${ref('RH.Thesis.PhotonFree.photonFree_iff_rh')}: so W ≥ 0 on every photon-free window at every level is exactly RH, which is proved. The step ${ref('RH.Stitch.TransferStep.widen_core')} says it one rung at a time.</div>`;
 }
 
 // ---------- section 3: counting ----------

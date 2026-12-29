@@ -10,7 +10,7 @@ from dec25view import need
 
 W = N.W
 R18, FD = W + 'Dec24/D16Rung/Rank18.lean', W + 'Dec21/FrontierDeSitter/'
-CITED = [('Dec24/WittSixteen/Witt', ['wittRank16']), ('Dec24/D16Rung/D16Neighbour', ['d16_not_e8e8']), ('Dec24/PlaneJoins/ThetaPair', ['theta_pair']),
+CITED = [('Dec24/WittSixteen/Witt', ['wittRank16']), ('Dec24/NiemeierClasses/NiemeierTheorem', ['niemeier']), ('Dec24/D16Rung/D16Neighbour', ['d16_not_e8e8']), ('Dec24/PlaneJoins/ThetaPair', ['theta_pair']),
          ('Dec27/EichlerProof/D4E8E8', ['rFrames_e8e8_D4']), ('Dec27/EichlerProof/D4D16', ['rFrames_d16_D4']), ('Dec27/EichlerProof/D4Theta', ['thetaFourDiffers']),
          ('Dec24/D16Rung/Rank18', ['map_nbrIso', 'boostU_lorentz', 'e8e8_d16_rank18', 'e8e8_d16_one_lattice']), ('Dec24/PlaneJoins/LeechPlane', ['leech_one_lattice']),
          ('Dec24/PlaneJoins/CascadeCounts', ['three_rungs_plus_plane']),
@@ -47,7 +47,7 @@ BODY = r'''
   (Narain; Ginsparg). The reading is not in Lean. The energies below are, in units where the self-dual radius is 1, (a/R)² + (bR)².</p>
   <div class="controls"><label for="rad">radius R</label> <input id="rad" type="range" min="-1.1" max="1.1" step="0.01" value="0"> <span id="radv" class="mono"></span></div>
   <div class="two"><div class="chart"><h4>The plane U at radius R</h4><div class="cap">Across: a/R. Up: bR. Each point slides along its curve ab = constant</div><div id="plane"></div></div><div class="card" id="levels" style="overflow-x:auto"></div></div>
-  <p class="lede">The same thing happens at ranks 10 and 26 ({{three_rungs_plus_plane}}). At 26 the Leech lattice, which has no vectors of squared length 2, becomes one with a lattice that has 48 of them ({{leech_one_lattice}}). A string vibrates in 8 or in 24 directions, and with two more that makes 10 and 26, the dimensions of the superstring and the bosonic string.</p>
+  <p class="lede">At rank 26 the same thing happens, and at rank 10 there is only E₈ to start from ({{three_rungs_plus_plane}}): E₈ with the plane is the lattice of the walls below. At 26 the Leech lattice, which has no vectors of squared length 2, becomes one with a lattice that has 48 of them ({{leech_one_lattice}}). A string vibrates in 8 or in 24 directions, and with two more that makes 10 and 26, the dimensions of the superstring and the bosonic string.</p>
   <p class="lede"><b>Our claim.</b> Every step from a lattice to its neighbour at a number p is a boost by p in an added plane ({{map_nbrIso}}). That much is proved. The project reads it as saying that a step of arithmetic is a string compactification. That is a claim, number 10 in the
   <a href="notebook.html#claims">list of claims</a>.</p>
 </section>
@@ -84,7 +84,7 @@ BODY = r'''
     <li><b>The model is the paper's.</b> The Lean is about their function of eleven fields. That M-theory really gives this function rests on their approximations, and other fields are not in it. The minimum is a local one: past the barrier the energy falls to zero and the seven dimensions open up.</li>
     <li><b>It is not our universe.</b> The vacuum energy we observe is about 10⁻¹²⁰ in the same units, not 10⁻³⁵.</li>
     <li><b>Of E₁₀, only the lattice.</b> That the infinite-dimensional algebra E₁₀ is a symmetry of M-theory is a conjecture of Damour, Henneaux and Nicolai. The tree has nothing on the algebra.</li>
-    <li><b>Not every lattice at 26.</b> There are 24 even unimodular lattices of rank 24, and with the plane added they should all be one. Two of them are done here. Uniqueness at ranks 10, 18 and 26 is a classical theorem, and it is not in the tree.</li>
+    <li><b>Not every lattice at 26.</b> There are exactly 24 even unimodular lattices of rank 24 ({{niemeier}}), and with the plane added they should all be one. Fifteen such joins are proved, and they do not yet connect all 24. Uniqueness at ranks 10, 18 and 26 is a classical theorem, and it is not in the tree.</li>
   </ul>
 </section>
 

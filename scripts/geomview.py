@@ -106,12 +106,18 @@ LOCATE = {
 }
 
 
+def moved_to_vendor(files):
+    """Where a file of intake/ is now: most were moved to Vendor/Whole/<MonDD>/ in December, under the same name."""
+    import glob
+    return [os.path.relpath(g, ROOT) for f in files for g in sorted(glob.glob(P('Vendor', 'Whole', 'Nov*', '**', os.path.basename(f)), recursive=True))]
+
+
 def locate_all(R):
     loc = {}
     for n, files in LOCATE.items():
         short = n.rsplit('.', 1)[1]
         pat = re.compile(r'^\s*(?:private\s+|protected\s+|noncomputable\s+)*(?:theorem|lemma|def|abbrev)\s+' + re.escape(short) + r'\b', re.M)
-        for fp in files:
+        for fp in files + moved_to_vendor(files):
             if not os.path.exists(P(fp)):
                 continue
             with open(P(fp), encoding='utf-8') as f:
@@ -676,7 +682,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <header>
   <h1>Groups and geometry</h1>
   <nav class="sec"><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#wl-s">Wilson loops</a><a href="#pr-s">Prolate</a><a href="#touch-s">Touch angle</a><a href="#hp-s">Phases</a><a href="#tw-s">Twist</a><a href="#hs-s">Half-steps</a><a href="#yt-s">Torus doubling</a><a href="#yb-s">Hecke doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
-  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 
@@ -887,7 +893,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   rung 4, the photon rung, for the prime 3. Split the other way, the same kernel is the continuous kernel minus the flip minus twice the Wilson
   loops of 2 and 3, a loop of p wound k times weighing log p · p<sup>−k/2</sup> cos(kτ log p). A certificate for level 4 adds loops of 2 and 3
   beyond the level (8, 16, … and 9, 27, …) with any weights, and a multiple of the photon kernel, so that one explicit function of τ is
-  nonnegative; the same certificate gives the widening step at n = 3, the first open instance of <span class="mono">widen_core_ge_three</span>.
+  nonnegative; the same certificate would give the widening step at n = 3 by itself, without the proof of the Riemann hypothesis that has since closed <span class="mono">widen_core_ge_three</span>.
   Whether such weights exist is open, and no run has been made.</p>
   <div class="card facts" id="wl-facts" style="margin-bottom:14px"></div>
   <div class="chart"><h4>The level-3 kernel, piece by piece</h4><div class="cap" id="wl-cap"></div><div id="c-wl"></div>
@@ -975,9 +981,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   hexagon:2611.00175v1). Its single-letter partition function is z(y) = 2y²(3 − y)/(1 − y)³ in the Boltzmann variable y; the theory is confined
   while z &lt; 1, and its Hagedorn point z = 1 is y<sub>H</sub> = 2 − √3. Rung D gets the variable y<sub>D</sub> = (√(D − 1) − 1)/(√(D − 1) + 1) =
   tanh(τ<sub>D</sub>/2), τ<sub>D</sub> the touch angle of the section above. Then the photon rung D = 4 is the Hagedorn point and no other rung is, and
-  the mass of the Polyakov loop is m₁² = 1 − z(y<sub>D</sub>) = √(D − 1)(4 − D)/2: positive (confined) below rung 4, negative above. RH is the
-  statement that every confined rung is definite. The open input is the rungs 2 &lt; D &lt; 4, the corner the sealed <span class="mono">rh_iff_corner</span>
-  already names, here as one phase of a gauge theory; the hotter rungs D &gt; 4 are not in it.</p>
+  the mass of the Polyakov loop is m₁² = 1 − z(y<sub>D</sub>) = √(D − 1)(4 − D)/2: positive (confined) below rung 4, negative above. RH is the statement that every confined rung is definite, so since 13 December every one is. The rungs 2 &lt; D &lt; 4 are the corner the sealed <span class="mono">rh_iff_corner</span> already names, here as one phase of a gauge theory; the hotter rungs D &gt; 4 are not in it.</p>
   <div class="card facts" id="hp-facts" style="margin-bottom:14px"></div>
   <div class="card stick"><div class="controls">
     <div class="ctl"><label for="hpd">rung D = <b id="hpdv"></b></label><input id="hpd" type="range" min="2.02" max="12" step="0.01" value="3"></div>
@@ -1018,8 +1022,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   letter on the representation of spin n/2 is the mean over the half-steps of the normalised character, sin((n + 1)φ)/((n + 1) sin φ) with 2cos φ = tr α/√p.
   Up to spin 5/2 the mean is zero, as it is for the Haar measure, and so is the summed operator, not only its trace. From spin 3 on, the half-steps of norm p
   act as a whole number times the projection on the vectors the 24 units fix: −8 and 12 at spin 3, 16 and −156 at spin 4, the coefficients a₂, a₃ that
-  LMFDB lists for the newforms of level 2 and weight n + 2. The Lean proves those numbers as eigenvalues; that they are coefficients of modular forms is
-  Eichler and Jacquet–Langlands, classical and not proved there. The half-step weight is not Wilson's weight, it is invariant under the 24 units only,
+  LMFDB lists for the newforms of level 2 and weight n + 2. The Lean proves those numbers as eigenvalues; that they are sums of the coefficients of modular forms is a theorem too, <span class="mono">RH.EichlerLink.eichler_link</span> (25 December). The half-step weight is not Wilson's weight, it is invariant under the 24 units only,
   and no door applies these statements.</p>
   <div class="card facts" id="hs-facts" style="margin-bottom:14px"></div>
   <div class="card stick"><div class="controls">
@@ -1162,7 +1165,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   RH is the statement that nothing else is ever negative, said in two ways that Lean has sealed as equivalent to it: with the pole square the form is non-negative on every window, and
   without it Q is non-negative on the hyperplane M₀ = 0 of windows the pole cannot see. Below, the real form is computed here on a small span
   of windows of one level. The cone is where Q = 0, and Q is negative inside it. The disc is the photon-free plane. Positivity at this level
-  is the disc staying outside the cone, and the open step has to keep that gap open as the level rises.</p>
+  is the disc staying outside the cone. That it stays outside at every level is the Riemann hypothesis, proved.</p>
   <div class="card facts" id="home-facts" style="margin-bottom:14px"></div>
   <div class="card" style="margin-bottom:14px"><div class="controls">
     <div class="ctl"><label for="hx">level x = <b id="hxv"></b> (windows on |w| ≤ <b id="hav"></b>)</label><input id="hx" type="range" min="1.2" max="6" step="0.01" value="2.5"></div>
@@ -1248,7 +1251,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
 const NODE = n => D.nodes[n] || null;
-const vlink = n => { const x = NODE(n); return 'index.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
+const vlink = n => { const x = NODE(n); return 'graph.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
 function badges(n){ const x = NODE(n); if (!x) return '<span class="badge b-missing">not in Lean data</span>';
   let s = x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>';
   if (!x.o && x.ro.length) s += `<span class="badge b-rests">rests on ${x.ro.length} open</span>`;
@@ -1909,7 +1912,7 @@ function renderK3Facts(){
   const im = n => `<span class="mono" style="font-size:11.5px">${n}</span> <span class="badge b-missing">intake</span>`;
   $('k3-facts').innerHTML = `<div>${ref('RH.FoldOrbits.rungM_copy_zero')}: if ζ(ρ) = 0, rung D vanishes at ρ and at ρ + ((D − 1)/2 − ½): every zero rides the moving axis.
       ${ref('RH.FoldOrbits.re_rungRefl')}: the mirror w ↦ D/2 − w; ${ref('RH.FoldOrbits.rungRefl_fixed_iff')}: it fixes exactly the line Re w = D/4; ${ref('RH.FoldOrbits.threeAxes_merge_iff')}: the lines meet only at D = 2.</div>
-    <div>In <span class="mono">intake/raw/plans_2026-11-07/kerr_complex_time</span> (compiled, standard axioms, not yet in the DAG): ${im('foldKerr_horizons')} with M = D/4, a = √(D − 1)/2 the horizons are r₊ = (D − 1)/2 and r₋ = ½;
+    <div>In <span class="mono">intake/raw/plans_2026-11-07/kerr_complex_time</span> (compiled, standard axioms; now <span class="mono">Vendor/Whole/Nov07</span>): ${im('foldKerr_horizons')} with M = D/4, a = √(D − 1)/2 the horizons are r₊ = (D − 1)/2 and r₋ = ½;
       ${im('foldKerr_reflect')} the flip swaps them; ${im('foldKerr_corner')} both ergosurfaces reach r = M at the touching angle, the line the mirror fixes; ${im('foldKerr_kappa')} and ${im('foldKerr_ratio')} the surface gravities;
       ${im('foldKerr_lattice_rungs')} the gaps 3, 7, 11, 15; ${im('rh_iff_corner')} RH holds exactly when no rung with 2 &lt; D ≤ 4 has a zero on its corner line (the sealed ${ref('RH.FoldOrbits.rh_iff_no_badRung')} in Kerr words).</div>`;
   $('k3u-facts').innerHTML = `<div>${ref('RH.E8Hodge.lattice_hodge_index')} gives B(x, x)·B(H, H) ≤ B(x, H)² for B = U ⊕ E8(−1) and H = e + f. For x = (r₊, r₋) in U this is 2a²·2 ≤ (2M)²: Kerr's bound a ≤ M,
@@ -2002,8 +2005,7 @@ function renderHodge(){
   b4.innerHTML = u + '</svg>';
   $('hod-note').innerHTML = `The ten eigenvalues: −1 and +1 from −U, and the eight eigenvalues of the E8 Cartan matrix, 2 − 2cos(mπ/30) for the exponents
     m = ${D.exps.join(', ')}, the numbers below 30 prime to it. The 30 is the Coxeter number, the same 30-fold turn as the root picture above. Only the photon is
-    negative: everything orthogonal to it, the photon-free line in U and all of E8, is non-negative. On the Weil side the live step ${ref('RH.Stitch.TransferStep.widen_core')}
-    asks for that same shape for the real Weil form; this lattice has it.`; }
+    negative: everything orthogonal to it, the photon-free line in U and all of E8, is non-negative. On the Weil side the step ${ref('RH.Stitch.TransferStep.widen_core')}, closed on 13 December, is that same shape for the real Weil form.`; }
 
 // ---------- section 3: Wick ----------
 const contK = t => digammaRe(0.5, t) - Math.log(TAU), flipK = t => (Math.PI / 2) / Math.cosh(Math.PI * t);
@@ -2490,7 +2492,7 @@ $('egdplay').addEventListener('click', () => { if (EGDRUN){ cancelAnimationFrame
   wrap.addEventListener('pointermove', e => { if (!drag) return; EGT.yaw = drag.yaw + (e.clientX - drag.x) * 0.01; EGT.pitch = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01)); renderErgo(); });
   wrap.addEventListener('pointerup', () => { drag = null; wrap.style.cursor = 'grab'; }); }
 function renderErgoFacts(){ const im = n => `<span class="mono" style="font-size:11.5px">${n}</span> <span class="badge b-missing">intake</span>`;
-  $('ergo-facts').innerHTML = `<div>In <span class="mono">intake/raw/plans_2026-11-07/kerr_complex_time</span> (not in the DAG): ${im('ergo_mirror')} the two ergosurfaces r = M ± √(M² − a²cos²θ) add to 2M, so the flip swaps them as it swaps the horizons, and at the poles they are the horizons.</div>
+  $('ergo-facts').innerHTML = `<div>In <span class="mono">Vendor/Whole/Nov07</span>: ${im('ergo_mirror')} the two ergosurfaces r = M ± √(M² − a²cos²θ) add to 2M, so the flip swaps them as it swaps the horizons, and at the poles they are the horizons.</div>
     <div>${im('ergo_touch')} at the imaginary angle θ = iy with y = ½ log(r₊/r₋), a cosh y = M and both surfaces sit at r = M, the fixed point of the flip.</div>
     <div>${im('foldKerr_touch')} for the fold rung D that angle is ½ log(D − 1), the half-width of a level-(D − 1) window.</div>`; }
 $('egd').addEventListener('input', e => { EGD = +e.target.value; renderErgo(); });
@@ -2564,9 +2566,9 @@ function renderYT(){ const K = YTK, kmax = 5, LO = -40, Ls = [], D = []; for (le
   $('yt-note').innerHTML = `The stand-in is exact: Kaufman's formula for the Ising torus, arranged so that its small terms are summed directly and nothing is lost to rounding. It was checked in this browser when the page loaded,
     against the direct sum over all spin configurations on the seven tori from 2 × 2 to 4 × 4, at three couplings: the largest difference in log Z was ${chk.toExponential(1)}. These numbers are computed here and are not receipts. Dots under 10⁻⁴⁰ sit hollow on the bottom edge.
     The Ising model is not Yang–Mills. It is here because its transfer matrix is finite with positive eigenvalues in both directions, the setting of <span class="mono">TraceConcentration.lean</span>, so every quantity of the recursion can be seen.
-    For the Wilson lattice measure, the identification of the partition functions with such traces and the one number Δ ≤ 2⁻¹⁰ at a box of fixed physical size are open. The gap is not proved.`; }
+    For the Wilson lattice measure the partition functions are proved to be such traces (<span class="mono">transfer_spectrum_nonneg</span>), and the gap is proved at strong coupling. The one number at weak coupling is open: see <a href="yangmills.html">the Yang–Mills page</a>.`; }
 function renderYTFacts(){ const im = n => `<span class="mono" style="font-size:11.5px">${n}</span>`;
-  $('yt-facts').innerHTML = `<div>Two files copied from <span class="mono">new-physics/ym_gap</span> into <span class="mono">intake/raw/plans_2026-11-15/ym_krein_pencil/</span>: <span class="mono">TraceDoubling.lean</span> and <span class="mono">TraceConcentration.lean</span> <span class="badge b-missing">intake, not in the DAG</span>. The folder's notes record that both compile at this repository's pin on the standard axioms.</div>
+  $('yt-facts').innerHTML = `<div>Two files copied from <span class="mono">new-physics/ym_gap</span> into <span class="mono">intake/raw/plans_2026-11-15/ym_krein_pencil/</span>: <span class="mono">TraceDoubling.lean</span> and <span class="mono">TraceConcentration.lean</span> <span class="badge b-sealed">compiled</span>. The folder's notes record that both compile at this repository's pin on the standard axioms.</div>
     <div>${im('Spectrum.Z_sq_sub_Z_two_mul')}, ${im('Spectrum.exp_p_sub_one')}: Z(n)² is the trace on two copies and Z(2n) the trace with the swap of the copies inserted, since two sheets of period n joined crosswise are one sheet of period 2n; e<sup>p</sup> − 1 is the swap-odd trace over the swap-twisted trace.</div>
     <div>${im('Spectrum.p_nonneg')}, ${im('Spectrum.p_double_le')}, ${im('Spectrum.ratio_pow_le')}: for finitely many eigenvalues λᵢ ≥ 0 with a largest positive one, p ≥ 0; p(2n) ≤ 4 p(n)² once p(n) ≤ 1/4; and then every other eigenvalue has (λⱼ / λ₁)ⁿ ≤ 2 p(n).</div>
     <div>${im('delta_add_area')}: adding c · n · w to log Z does not change Δ. ${im('Positivity')}: the hypothesis that p and q are nonnegative and that each, once at most 1/4, at most squares (times 4) when its own direction is doubled.</div>
@@ -2694,7 +2696,7 @@ function renderYB(){ const n = 2 ** YBK, cur = YB.pw[YBK - 1], nxt = YB.pw[YBK],
     Home against swap, <span class="mono">home_count167</span> and <span class="mono">swap_count167</span>: (Tr Bⁿ)² is the sum over pairs of homes of Bⁿ(A, A) · Bⁿ(B, B), and Tr B²ⁿ the sum of Bⁿ(A, B) · Bⁿ(B, A).
     And <span class="mono">home_ge_swap167</span>: at an even number of steps a swap is at most as likely as both coming home, for every pair of homes, because Bⁿ is then nonnegative in the weights: positivity, read off two walkers.
     What carries over: the trace picture of the Yang–Mills folder, on an object of the Riemann work that has a transfer operator, with its vacuum (the photon) and its gap (Ramanujan at 2) sealed.
-    What does not: there is one direction here, the Hecke step at 2, so there is p and no q or Δ; the record has no Brandt matrices at odd primes with which to double a second direction (<span class="mono">dag/STATE.md</span>, row Yang–Mills positivity).
+    What does not: there is one direction here, the Hecke step at 2, so there is p and no q or Δ; this page doubles no second direction. The matrices at every prime are in the tree since December (<span class="mono">ramanujan_every_level</span>).
     And this is one level. ζ's own form, the Weil form on windows, has no transfer operator and is not an instance of the Yang–Mills folder's one-scale inequality, so the open statement on either side does not map to the other (the intake notes of <span class="mono">ym_krein_pencil</span>).
     The open input on our side stays the one that row names: realisations whose Gram kernels converge to the Weil kernel above level 7/2.`; }
 function renderYBFacts(){ const pl = n => `<span class="mono" style="font-size:11.5px">${n}</span>`;
@@ -2708,8 +2710,8 @@ function renderYBFacts(){ const pl = n => `<span class="mono" style="font-size:1
     <div>${ref('RH.WilsonPencil.pencil_eq_heckePoly')} at u = 2⁻ˢ the pencil 1 − λu + 2u² is that site polynomial; ${ref('RH.WilsonPencil.pencil_massless_photonPoly')} at λ = 3 it is the photon's.</div>
     <div>${ref('RH.IharaKM.trace_W_pow')} Tr Wⁿ⁺¹ is the sum, over the closed reduced paths of length n + 1, of the traces of their Wilson loops (the ordered product of a matrix on every edge, its inverse when the edge is run backward). Those paths never turn straight back; Tr Bⁿ on this page counts all closed walks.</div>
     <div>${iref('RH.YMDictionary.finite_massGap')} on a Brandt level, at a Hecke prime ℓ away from the level, H = (ℓ + 1) − T<sub>ℓ</sub> is self-adjoint and nonnegative, its kernel is the photon line, and every other eigenvalue is real in [(√ℓ − 1)², (√ℓ + 1)²].</div>
-    <div>${pl('RH.YMDictionary.Walk.cloud_forgets167')} <span class="badge b-missing">intake, not in the DAG</span> starting on curve s, after t steps the chances Bᵗ(s, j)/3ᵗ are within (8/9)ᵗ · (83/m(s) − 1) of the even state m(j)/83, in the squared distance Σ (q − π)²/π. ${pl('home_ge_swap167')} B²ᵏ(a, b) · B²ᵏ(b, a) ≤ B²ᵏ(a, a) · B²ᵏ(b, b) for every pair of curves. ${pl('home_count167')}, ${pl('swap_count167')} (Tr Bᵏ)² and Tr B²ᵏ as the sums over pairs of those two products.</div>
-    <div>${pl('YangMills.WilsonPencil.metric_nonneg_iff_contract')} <span class="badge b-missing">intake, not in the DAG</span> for the step normalised to fix the vacuum, an eigenvalue μ has det M ≥ 0 exactly when |μ| ≤ 2√q/(q + 1); at q = 2 that is 2√2/3. ${pl('Spectrum.p_double_le')} and ${pl('Spectrum.ratio_pow_le')}, in the section above, ask for eigenvalues ≥ 0, so they are read here on B², the even periods.</div>`; }
+    <div>${pl('RH.YMDictionary.Walk.cloud_forgets167')} <span class="badge b-sealed">compiled</span> starting on curve s, after t steps the chances Bᵗ(s, j)/3ᵗ are within (8/9)ᵗ · (83/m(s) − 1) of the even state m(j)/83, in the squared distance Σ (q − π)²/π. ${pl('home_ge_swap167')} B²ᵏ(a, b) · B²ᵏ(b, a) ≤ B²ᵏ(a, a) · B²ᵏ(b, b) for every pair of curves. ${pl('home_count167')}, ${pl('swap_count167')} (Tr Bᵏ)² and Tr B²ᵏ as the sums over pairs of those two products.</div>
+    <div>${pl('YangMills.WilsonPencil.metric_nonneg_iff_contract')} <span class="badge b-sealed">compiled</span> for the step normalised to fix the vacuum, an eigenvalue μ has det M ≥ 0 exactly when |μ| ≤ 2√q/(q + 1); at q = 2 that is 2√2/3. ${pl('Spectrum.p_double_le')} and ${pl('Spectrum.ratio_pow_le')}, in the section above, ask for eigenvalues ≥ 0, so they are read here on B², the even periods.</div>`; }
 function ybDouble(){ if (YBK >= YBMAX) return; const id = ++YBRUN, n = 2 ** YBK; let t0 = null; YBK++; renderYB(); YBX = n; drawYBW(); ybhGo();   // the walkers answer at once; the bars run from period n to 2n
   const tick = t => { if (id !== YBRUN) return; if (t0 === null) t0 = t; const u = Math.min(1, (t - t0) / 1300), e = u * u * (3 - 2 * u); YBX = n * (1 + e); drawYBW(); if (u < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick); setTimeout(() => { if (id === YBRUN && t0 === null){ YBX = 2 * n; drawYBW(); } }, 500); }
@@ -2918,7 +2920,7 @@ function renderHS(){ const p = HS.p, n = HS.n, St = hsSteps(p), N = St.length, s
     $('hsl-cap').innerHTML = `The letter at every spin n/2 up to 8, at norm 2 (<span style="color:var(--c2)">left bar</span>) and norm 3 (<span style="color:var(--c1)">right bar</span>), computed here exactly; the ticks are ± d(n)·2√p/((p + 1)(n + 1)), where d(n) = heckeTr n 1/24 is the rank of the projection the units fix. Inside the ticks is what Deligne's bound |a<sub>p</sub>| ≤ 2p<sup>(n+1)/2</sup> on each of the d(n) eigenvalues allows; the Lean checks it at three values only (ramanujan_checked). Odd n and n = 2, 4, 10 are zero.`;
     const rows = []; for (let k = 0; k <= NS; k += 2){ const d = hsHecke(k, 1) / 24, a2 = hsHecke(k, 2) / 24, a3 = hsHecke(k, 3) / 24; rows.push(`<tr${k === n ? ' style="font-weight:700"' : ''}><td>${k}</td><td>${k / 2}</td><td>${k + 2}</td><td>${d}</td><td>${a2}</td><td>${a3}</td><td>${hsFrac(hsLetter(k, 2))}</td><td>${hsFrac(hsLetter(k, 3))}</td></tr>`); }
     $('hs-tab').innerHTML = `<table class="tab" style="font-size:12px;border-collapse:collapse;width:100%"><thead><tr><th>n</th><th>spin</th><th>weight n + 2</th><th>d(n)</th><th>heckeTr n 2 / 24</th><th>heckeTr n 3 / 24</th><th>letter at 2</th><th>letter at 3</th></tr></thead><tbody>${rows.join('')}</tbody></table>`; }
-  $('hs-note').innerHTML = `Everything drawn is computed in the browser from the half-steps, enumerated from the definition of Hur.halfSteps (all-even or all-odd doubled quaternions of norm p), and agrees with the Lean where the Lean states a value: the counts 24, 24, 96, zero up to spin 5/2 and at spin 5, 24·(1, −8, 12) at spin 3, 24·(1, 16, −156) at spin 4, 24·(2, 0, −600) at spin 6, 24·(1, −128, 6252) at spin 7, the letters 1/63, −1/7, −13/243, 1/9. Spin 8 (n = 16) is beyond what the Lean states. The three files are intake in intake/raw/plans_2026-11-17/ym_gap_newer and are not committed yet; HalfStepOperators has no recorded lake env lean output beside it (its .out is empty).`; }
+  $('hs-note').innerHTML = `Everything drawn is computed in the browser from the half-steps, enumerated from the definition of Hur.halfSteps (all-even or all-odd doubled quaternions of norm p), and agrees with the Lean where the Lean states a value: the counts 24, 24, 96, zero up to spin 5/2 and at spin 5, 24·(1, −8, 12) at spin 3, 24·(1, 16, −156) at spin 4, 24·(2, 0, −600) at spin 6, 24·(1, −128, 6252) at spin 7, the letters 1/63, −1/7, −13/243, 1/9. Spin 8 (n = 16) is beyond what the Lean states. The files are in Vendor/Whole/Nov17/YmGapNewer.`; }
 function renderHSFacts(){ const L = n => lref('YangMills.' + n, 1);
   $('hs-facts').innerHTML = `<div>${L('HurwitzOrder.Hur.halfSteps')} the Hurwitz quaternions of norm p; ${L('HurwitzOrder.Hur.length_two')}, ${L('HurwitzOrder.Hur.length_three')} 24 and 96 of them; ${L('HurwitzOrder.Hur.halfSteps_three_oneClass')} the 96 of norm 3 are 24 times the q + 1 of the one class.</div>
     <div>${L('HalfStepLetters.symTr_scale')} the trace on the n-th symmetric power is homogeneous of degree n, so p^(−n/2)·symTr is the character at α/√p; ${L('HalfStepLetters.counts')} 24, 24, 96; ${L('HalfStepLetters.low_spins')} and ${L('HalfStepLetters.odd_spins')} the sums vanish up to spin 5/2 and at the half-integer spins to 13/2; ${L('HalfStepLetters.spin_three')}, ${L('HalfStepLetters.spin_four')}, ${L('HalfStepLetters.spin_five')}, ${L('HalfStepLetters.spin_six')}, ${L('HalfStepLetters.spin_seven')} the sums at spins 3 to 7; ${L('HalfStepLetters.sum_zero')} the half-steps of each norm add to zero; ${L('HalfStepLetters.letter_values')} 1/63, −1/7, −13/243, 1/9; ${L('HalfStepLetters.ramanujan_checked')} three values satisfy a<sub>p</sub>² ≤ 4p<sup>n+1</sup>.</div>
@@ -2975,7 +2977,7 @@ function renderTouchFacts(){
   $('touch-facts').innerHTML = `<div>${lref('RH.TouchStep.touch_eq', 1)} touch D = ½ log(D − 1); ${lref('RH.TouchStep.ergospheres_touch', 1)} √(D − 1)/2 · cosh(touch D) = D/4: the two ergosurfaces meet there, at the radius M the flip fixes.</div>
     <div>${lref('RH.TouchStep.isWindow_succ_iff_touch', 1)} a window of level n + 1 is a smooth even function vanishing beyond touch(n + 2); ${lref('RH.TouchStep.frequency_eq_touch', 1)} log n = 2 · touch(n + 1); ${lref('RH.TouchStep.prime_enters_at_touch', 1)} on a window of level n + 1 the autocorrelation is 0 at 2 · touch(n + 2), the point where n + 2 enters.</div>
     <div>${lref('RH.TouchStep.touch_ratio', 1)} touch(n + 2)/touch(n + 1) = log(n + 1)/log n; ${lref('RH.TouchStep.top_point_at_edge', 1)} log(n + 1)/λ = 2 · touch(n + 1); ${lref('RH.TouchStep.weilForm_eq_stretch_residual', 1)} on a pole-free window of level n + 1, weilForm n g = λ · stepResidual λ n g.</div>
-    <div>Doors that say RH again: ${lref('RH.TouchStep.rh_iff_touch_step', 1)} (the step from each rung to the next) and ${lref('RH.TouchStep.rh_iff_stretch_residual', 1)} (the residual is non-negative at every stretch). Open input: that step, which is <span class="mono">widen_core_ge_three</span>.</div>
+    <div>Doors that say RH again: ${lref('RH.TouchStep.rh_iff_touch_step', 1)} (the step from each rung to the next) and ${lref('RH.TouchStep.rh_iff_stretch_residual', 1)} (the residual is non-negative at every stretch). That step, <span class="mono">widen_core_ge_three</span>, was closed on 13 December from the ported proof of the Riemann hypothesis.</div>
     <div>${lref('RH.TouchStep.touch_equation', 1)} (√p/2) cosh(touch(p + 1)) = (p + 1)/4; ${lref('RH.TouchStep.e8_hecke_frequency', 1)} σ₃(p) = e<sup>3τ</sup> · 2cosh 3τ; ${lref('RH.TouchStep.e8_hecke_cubic', 1)} = e<sup>3τ</sup>(x³ − 3x), x = 2cosh τ; ${lref('RH.TouchStep.e8_shell_touch', 1)} r<sub>E8</sub>(p) = 240 · e<sup>3τ</sup> · 2cosh 3τ, p prime; ${lref('RH.TouchStep.rung8_gap', 1)} the horizons of rung 8 are 7/2 and ½, three apart.</div>
     <div>${lref('RH.TouchStep.root_interactions', 1)} a root meets 126 roots at 90° and 56 at 60°; ${lref('RH.TouchStep.roots_to_shells', 1)} r(1) = 240, r(2) · 14 = 240 · 126, r(3) · 2 = 240 · 56; ${lref('RH.TouchStep.chain_two_three', 1)} 126/14 and 56/2 are the cubic at p = 2 and 3. No Lean statement derives the divisors 14 and 2 from the roots; the shells tree below counts them in the browser, as the number of ways a vector of shell 2 or 3 splits into two roots at 90° or 60°.</div>`;
   $('touch-note').innerHTML = `Pictures of the definitions evaluated in the browser. The root counts are computed by the page's generator from Mathlib's E8 Cartan matrix (each of the 240 roots sees the same counts); the shells r(n) = 240σ₃(n) are the sealed <span class="mono">rE8_eq</span>. TouchStep is intake with no recorded <span class="mono">lake env lean</span> output beside it; its commits record exit 0 and the standard axioms.`; }
@@ -3083,7 +3085,7 @@ $('hpplay').addEventListener('click', () => { if ($('hpplay').textContent === 'S
 let TWP = 3, TWT = 1;
 function renderTWFacts(){
   $('tw-facts').innerHTML = `<div>${lref('RH.Bootstrap.Midpoint.poissonK_twist')} P<sub>−r</sub>(θ) = P<sub>r</sub>(θ + π); ${lref('RH.Bootstrap.Midpoint.prograde_retrograde')} P<sub>r</sub>(θ) + P<sub>−r</sub>(θ) = 2P<sub>r²</sub>(2θ) for 0 ≤ r &lt; 1; ${lref('RH.Bootstrap.Midpoint.euler_pair')} (1 − P<sub>r</sub>) + (1 − P<sub>−r</sub>) = 2(1 − P<sub>r²</sub>(2θ)).</div>
-    <div>${lref('RH.Bootstrap.Midpoint.term_lower')} 1 − P<sub>q</sub>(φ) ≥ −2q/(1 − q) for 0 ≤ q &lt; 1. No door applies these; the golden field's door needs GoldenRH, which is RH and the same statement for L(·, χ₅) together.</div>`;
+    <div>${lref('RH.Bootstrap.Midpoint.term_lower')} 1 − P<sub>q</sub>(φ) ≥ −2q/(1 − q) for 0 ≤ q &lt; 1. No door applies these; the golden field's door needs GoldenRH, which is RH and the same statement for L(·, χ₅) together, proved since (<span class="mono">goldenRH_openai</span>).</div>`;
   $('tw-note').innerHTML = `Pictures of poissonK evaluated in the browser. Not tested, and said so in the intake notes: the Ward factor under the twist.`; }
 function renderTW(){ const p = TWP, tw = TWT, r = 1 / Math.sqrt(p), P = (rr, th) => (1 - rr * rr) / (1 - 2 * rr * Math.cos(th) + rr * rr);
   $('twp').value = p; $('twpv').textContent = p.toFixed(2); $('twt').value = tw; $('twtv').textContent = tw.toFixed(2);

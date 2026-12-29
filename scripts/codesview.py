@@ -12,10 +12,10 @@ octads by the sixteen chunks of GolayCode.chunk0 … chunk15, and the relabellin
 The data are read, when the script runs, from the copies in intake/raw/plans_2026-11-19/ym_gap_codes/ (never from ym_gap); each
 copy's sha256 is checked against the table of that folder's NOTES.md, and the script stops if one differs. ym_gap's Lean names
 are in neither dag/routes.jsonl nor dag/intake_graph.jsonl: each is shown with its statement as written in the copied source, a
-badge saying it is a ym_gap statement not in rh-lean's DAG, and its line of the copied `#print axioms` output as written (or a
-note that the copied files have none). rh-lean's own statements on the same codes carry their status from dag/routes.jsonl or
+badge saying it is a ym_gap statement not in the statement graph, and its line of the copied `#print axioms` output as written (or a
+note that the copied files have none). this project's own statements on the same codes carry their status from dag/routes.jsonl or
 dag/intake_graph.jsonl through scripts/receiptlib.py. What the browser counts or draws is a picture of the definitions, not a
-receipt and not a status. levels.html draws the codes along rh-lean's ladder (RM(1, m), the extended QR codes and their two
+receipt and not a status. levels.html draws the codes along the project's ladder (RM(1, m), the extended QR codes and their two
 lattice sheets, the jitterbug's [I | J − A]); this page links there and does not repeat them.
 No library: HTML, CSS and JS inline (scripts/receiptlib.py). Run from the repo root with /usr/bin/python3 (standard library only)."""
 import hashlib, html, json, os, re, sys
@@ -29,7 +29,7 @@ DATA = P(*DATA_REL.split('/'))
 AXFILES = ['scratch_e8_appendix/axioms.out', 'scratch_golay/axioms.out', 'scratch_golay/axioms_qr.out', 'scratch_golay/axioms_octads.out']
 NS_FILES = {'E8Names': ['YMGap/E8Names.lean'], 'ProjectedAreas': ['YMGap/ProjectedAreas.lean'],
             'GolayCode': ['YMGap/GolayCode.lean', 'YMGap/GolayOctads.lean'], 'GolayQR': ['YMGap/GolayQR.lean']}
-YBADGE = '<span class="badge b-ym">ym_gap statement · not in rh-lean\'s DAG</span>'
+YBADGE = '<span class="badge b-ym">ym_gap statement · not in the statement graph</span>'
 esc = html.escape
 USED_Y, USED_R = [], []
 
@@ -233,7 +233,7 @@ def rstmt(n):
 
 
 def rcard(names, title, say=None):
-    """rh-lean's own statements, each with its status from dag/routes.jsonl or dag/intake_graph.jsonl and its conclusion as Lean prints it."""
+    """this project's own statements, each with its status from dag/routes.jsonl or dag/intake_graph.jsonl and its conclusion as Lean prints it."""
     Ld, out = RL.lean(), []
     for n in names:
         r = Ld['R'].get(n) or Ld['I'].get(n)
@@ -556,7 +556,7 @@ def main():
     body = STYLE + f'''
 <section id="top-s">
 <h2>Codes: the Hamming code, thirty Fano planes, the Golay code</h2>
-<p class="lede">The code drawings of the sister project ym_gap (its code page, sections 3, 4 and 10), carried into rh-lean. The extended
+<p class="lede">The code drawings of ym_gap, the project's Yang–Mills library (its code page, sections 3, 4 and 10), drawn here. The extended
 Hamming code <span class="mono">[8, 4, 4]</span> is the sixteen rows named <code>Hamming</code> in appendix B of J. G. Moxness,
 <i>The 3D Visualization of E8 using an H4 Folding Matrix</i> (2014): one row for each of the <span class="mono">2⁸ = 256</span> words of
 eight binary digits, with the vector of <span class="mono">E₈</span> it labels, which ym_gap's <code>YMGap/E8Names.lean</code> carries as
@@ -565,11 +565,11 @@ Fano planes of the paper's eq. (16) carry the 480 octonions of the table. The ex
 is built from the squares mod 11 and, relabelled, from the squares mod 23.</p>
 <p class="src-note">The data are ym_gap's files copied unchanged to <code>{DATA_REL}/</code> from ym_gap commit
 <code>{commit[:12]}</code> (its <code>NOTES.md</code> lists each file, its ym_gap path and its sha256, which this page's script checks), read
-when the page is written. ym_gap's Lean names are in neither <code>dag/routes.jsonl</code> nor <code>dag/intake_graph.jsonl</code>: each is
+when the page is written. Most of ym_gap's Lean names are not in the statement graph: each is
 shown as {YBADGE} with its statement as written in the copied source and its line of ym_gap's <code>#print axioms</code> output, copied, as
-written (or a note that there is none). rh-lean's own statements on the same codes carry their status from <code>dag/routes.jsonl</code>.
+written (or a note that there is none). this project's own statements on the same codes carry their status from <code>dag/routes.jsonl</code>.
 Everything the browser counts or draws is a picture computed from the definitions named beside it: a picture, not a receipt and not a status.
-The codes along rh-lean's ladder (RM(1, m), the extended QR codes mod 7, 23 and 31 with their two lattice sheets, the jitterbug's
+The codes along the project's ladder (RM(1, m), the extended QR codes mod 7, 23 and 31 with their two lattice sheets, the jitterbug's
 <span class="mono">[I | J − A]</span>) are on {lvl}; this page does not repeat them.</p>
 <p class="note">One row of appendix B is selected at a time: click a row of a table or a cell of a picture in sections 1 and 2.</p>
 <div class="card" id="selcard"></div>
@@ -624,10 +624,10 @@ row named Hamming (as <code>support_relabel</code> states; the table is the brow
         N + 'thesisFano_eq', N + 'thesisCode_weights', N + 'thesisKernel', N + 'hamming_puncture', N + 'hamming_extend',
         N + 'mem_codeLabellings', N + 'codeLabellings_nodup', N + 'codeLabellings_length'],
        "ym_gap's Lean: the two codes and the thesis's (E8Names)")}
-<p class="note">rh-lean has its own Lean on the same code and on the number 168, written separately from ym_gap's; this page draws ym_gap's and
+<p class="note">This project has its own Lean on the same code and on the number 168, written separately from ym_gap's; this page draws ym_gap's and
 does not compare the two in Lean. The QR code mod 7 and its lattice sheets are drawn on {lvl}.</p>
 {rcard(['RH.TwoSheets.qr7_enumerator', 'RH.TwoSheets.qr7_doublyEven', 'RH.TwoSheets.qr7_eq_cube', 'RH.Connect.Octavians.fano_aut_card',
-        'RH.RHCurves.card_PSL2_7'], "rh-lean's Lean on the [8, 4, 4] and on 168",
+        'RH.RHCurves.card_PSL2_7'], "This project's Lean on the [8, 4, 4] and on 168",
        {'RH.TwoSheets.qr7_enumerator': 'The sixteen words `qr7Words`: weight 0 once, weight 4 fourteen times, weight 8 once.',
         'RH.TwoSheets.qr7_eq_cube': 'Relabelled by `perm7`, they are exactly the words `cubeWord a` and their complements `255 ^^^ cubeWord a`.',
         'RH.Connect.Octavians.fano_aut_card': '168 permutations of the seven points keep the lines `lineSets`.',
@@ -659,7 +659,7 @@ increasing order (sorted in the browser). Colour: the flip bit. The two of the s
         N + 'fanoTable_seven', N + 'slots_length', N + 'slots_nodup', N + 'slots_per_plane', N + 'no_octonion_iff', N + 'nine_bits'],
        "ym_gap's Lean: the Fano planes and the octonion columns (E8Names)")}
 {rcard(['RH.Connect.Octavians.fano_pairs', 'RH.Connect.Octavians.product_on_lines', 'RH.Connect.Octavians.Omega_length'],
-       "rh-lean's Lean on a Fano plane and the octavians",
+       "This project's Lean on a Fano plane and the octavians",
        {'RH.Connect.Octavians.fano_pairs': 'Any two distinct points lie on exactly one line of `fanoLines`.',
         'RH.Connect.Octavians.product_on_lines': 'For distinct points `i`, `j` with `thirdPoint i j = some k`: `eI i · eI j = ± eI k`.',
         'RH.Connect.Octavians.Omega_length': 'The list `Omega` has 240 entries.'})}
@@ -672,7 +672,7 @@ increasing order (sorted in the browser). Colour: the flip bit. The two of the s
 <span class="mono">4</span>: it corrects three errors where the <span class="mono">[8, 4, 4]</span> corrects one. In the ladder
 <span class="mono">[7, 4, 3]</span>, <span class="mono">[8, 4, 4]</span> (<span class="mono">E₈</span>), <span class="mono">[24, 12, 8]</span>
 (Leech) it is the next rung. Three ym_gap modules carry it. <code>GolayCode.lean</code> is the sphere-packing project's construction (from
-rh-lean's <code>intake/raw/thesis_rh/lean_rh_final/SpherePacking/</code>, its docstring says): the systematic encoder
+the project's <code>intake/raw/thesis_rh/lean_rh_final/SpherePacking/</code>, its docstring says): the systematic encoder
 <span class="mono">m ↦ (m | m X)</span>, with <span class="mono">X</span> the <span class="mono">12 × 12</span> matrix of the Paley biplane
 <span class="mono">2-(11, 5, 2)</span> on <span class="mono">ℤ/11</span>, whose blocks are the translates of the nonzero squares mod 11.
 <code>GolayQR.lean</code> states that the code built from the squares mod 23, extended by a parity digit and relabelled by
@@ -682,10 +682,10 @@ say what they do not join (at the end of the page).</p>
 <p class="lede">Each rung's length, number of words, minimum distance and weights are counted in the browser from the words: the
 <span class="mono">[7, 4, 3]</span> from the row span of <code>thesisFano</code> (section 1), the <span class="mono">[8, 4, 4]</span> from the
 rows named <code>Hamming</code>, the <span class="mono">[24, 12, 8]</span> from the matrix <span class="mono">X</span> below. ym_gap's Lean
-states each code; rh-lean's own Lean states the weights of its QR codes mod 7 and 23 (last column). The rate
+states each code; this project's own Lean states the weights of its QR codes mod 7 and 23 (last column). The rate
 <span class="mono">k/n</span> and the number of errors corrected, <span class="mono">⌊(d − 1)/2⌋</span>, are arithmetic on those numbers.</p>
 <div class="tbl"><table><thead><tr><th>rung</th><th>length n</th><th>words 2^k</th><th>minimum distance d</th><th>rate k/n</th>
-<th>errors corrected</th><th>weights (browser)</th><th>ym_gap's Lean</th><th>rh-lean's Lean</th></tr></thead><tbody>
+<th>errors corrected</th><th>weights (browser)</th><th>ym_gap's Lean</th><th>This project's Lean</th></tr></thead><tbody>
 <tr><td>the thesis's Hamming code (Ch 8 §8.5.3b)</td><td class="n" id="gl0n"></td><td class="n" id="gl0k"></td><td class="n" id="gl0d"></td><td class="n" id="gl0r"></td><td class="n" id="gl0e"></td><td class="n" id="gl0w"></td><td>{ystmt(N + 'thesisCode_weights')}</td><td>—</td></tr>
 <tr><td>the code of <span class="mono">E₈</span> (the rows named Hamming)</td><td class="n" id="gl1n"></td><td class="n" id="gl1k"></td><td class="n" id="gl1d"></td><td class="n" id="gl1r"></td><td class="n" id="gl1e"></td><td class="n" id="gl1w"></td><td>{ystmt(N + 'hamming_code')}<br>{ystmt(N + 'hamming_extend')}</td><td>{rstmt('RH.TwoSheets.qr7_enumerator')}</td></tr>
 <tr><td>the extended binary Golay code (Leech)</td><td class="n" id="gl2n"></td><td class="n" id="gl2k"></td><td class="n" id="gl2d"></td><td class="n" id="gl2r"></td><td class="n" id="gl2e"></td><td class="n" id="gl2w"></td><td>{ystmt('GolayCode.isExtendedBinaryGolayCode_extendedBinaryGolayConcrete')}</td><td>{rstmt('RH.TwoSheets.golay_enumerator')}</td></tr>
@@ -718,7 +718,7 @@ states (with <code>minDist_eq_minWeight</code>); here it is only recounted.</p>
 <h3>The weights and the 759 octads</h3>
 <div class="grid2">
 <div class="chart"><h4>The weight distribution</h4><div class="cap">ym_gap's script output <code>scratch_golay/weights.out</code> (copied; not
-an rh-lean receipt) and the browser's count of the 4096 encoded messages. ym_gap's Lean states the 759 of weight 8
+one of the project's receipts) and the browser's count of the 4096 encoded messages. ym_gap's Lean states the 759 of weight 8
 (<code>weight8Words_card</code>, <code>octads_card</code>) and the minimum 8; the weights 12, 16 and 24 are the script's and the browser's
 only.</div><div id="c10c"></div>
 <div class="legend"><span style="color:var(--c1)"><i></i>scratch_golay/weights.out</span><span style="color:var(--c3)"><i></i>the browser</span></div></div>
@@ -736,7 +736,7 @@ of length 23. <code>extendL</code> adds the parity digit at index 23, and <code>
 (its docstring says), relabels them: <code>phiFun w k = extendFun w (sigma k)</code>. <code>shift_mem</code> states that each relabelled shift
 is <code>encode</code> of its own first twelve letters, so it is a Golay word; <code>basis_eq</code>, that each Golay generator is the
 relabelled sum of the shifts in <code>basisK i</code>. The browser repeats both on the definitions read from the source. So the prime 23
-gives the code of length <span class="mono">23 + 1</span> directly. rh-lean builds its own extended QR code mod 23 and its two lattice sheets
+gives the code of length <span class="mono">23 + 1</span> directly. This project builds its own extended QR code mod 23 and its two lattice sheets
 on {lvl}.</p>
 <div class="controls"><div class="ctl"><label>the shift <span class="mono">k</span> = <b id="gqv"></b></label><input type="range" id="gq" min="0" max="22" step="1" value="0"></div></div>
 <div class="chart"><h4>sigma, read from the Lean source</h4><div class="cap">Top: the 24 letters of the extended shift (index 23 the parity
@@ -752,7 +752,7 @@ the left are the message. Computed in the browser.</div><div id="c10e"></div></d
         'GolayCode.IsExtendedBinaryGolayCode'],
        "ym_gap's Lean: the Golay code (GolayCode, GolayQR, GolayOctads)")}
 {rcard(['RH.TwoSheets.golay_enumerator', 'RH.TwoSheets.golay_doublyEven', 'RH.TwoSheets.golay_swap_invariant', 'RH.TwoSheets.golay_theta_eq_leech'],
-       "rh-lean's Lean on its Golay code (TwoSheets)",
+       "This project's Lean on its Golay code (TwoSheets)",
        {'RH.TwoSheets.golay_enumerator': 'The words `golayWords`: 4096, of weights 0, 8, 12, 16, 24 in numbers 1, 759, 2576, 759, 1.',
         'RH.TwoSheets.golay_swap_invariant': '`permMask swap23` carries each generator in `golayGens` into `golayWords`.',
         'RH.TwoSheets.golay_theta_eq_leech': 'A modular form of weight 12 whose q-coefficients are `golayShell n` is `ThetaLeech`; its `ModularForm.L` is `ZLeech`; and `golayShell n = 65520/691 · (σ₁₁(n) − τ(n))` for `n ≠ 0`.'})}
@@ -761,7 +761,7 @@ the left are the message. Computed in the browser.</div><div id="c10e"></div></d
 <section id="not-s">
 <h2>What the ym_gap modules say they do not settle</h2>
 <p class="lede">The parts of the module docstrings of the copied files on what they settle and what they do not, as written there. They
-speak of ym_gap's own routes and modules.</p>
+speak of ym_gap's own routes and modules, and are of November. Since then the Steiner system S(5, 8, 24) and the uniqueness of the Golay code are in the tree (<code>GolayUniqueness/Uniqueness.lean</code>).</p>
 {doc_part('YMGap/E8Names.lean', 'What this settles', True)}
 {doc_part('YMGap/GolayCode.lean', 'What is not here', True)}
 {doc_part('YMGap/GolayQR.lean', 'What is not here', True)}
@@ -778,8 +778,8 @@ speak of ym_gap's own routes and modules.</p>
     footer = (f'Generated by <span class="mono">scripts/codesview.py</span>, a port of sections 3, 4 and 10 of ym_gap\'s '
               f'<span class="mono">scripts/codeview.py</span>. Data: ym_gap\'s files copied to <span class="mono">{DATA_REL}/</span> '
               f'(ym_gap commit <span class="mono">{commit[:12]}</span>; {len(copied)} files, each checked against the sha256 in its '
-              f'<span class="mono">NOTES.md</span>). ym_gap\'s {len(ny)} Lean names here are not in rh-lean\'s DAG; {len(withax)} have a line in the '
-              f'copied <span class="mono">#print axioms</span> outputs, shown as written. rh-lean\'s {len(nr)} names carry their status from '
+              f'<span class="mono">NOTES.md</span>). ym_gap\'s {len(ny)} Lean names here are not in the statement graph; {len(withax)} have a line in the '
+              f'copied <span class="mono">#print axioms</span> outputs, shown as written. This project\'s {len(nr)} names carry their status from '
               f'<span class="mono">dag/routes.jsonl</span> (sealed) or <span class="mono">dag/intake_graph.jsonl</span> (intake). The decoder, the '
               f'cosets, the 168, the Fano drawings, the matrix X, the encoder, the enumerators, the chunk recount and the relabelling are computed '
               f'in the browser from the definitions: pictures, not receipts, not statuses.')

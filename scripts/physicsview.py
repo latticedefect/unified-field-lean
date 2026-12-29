@@ -12,7 +12,7 @@ PAGES_NAV = ('<a href="math.html">RH as mathematics</a><a href="routes.html">Rou
              '<a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a>'
              '<a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a>'
              '<a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a>'
-             '<a href="unfold.html">Unfold</a><a href="tower.html">Tower</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a>')
+             '<a href="unfold.html">Unfold</a><a href="tower.html">Tower</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a>')
 
 HTML = r"""<!doctype html>
 <html lang="en">
@@ -30,7 +30,7 @@ __CSS__
 </header>
 <main>
 <section><div class="card">
-  <p style="margin-top:0">The physical picture behind the approach, as Lean has checked it. Each prime <i>p</i> is a Kerr hole with mass
+  <p style="margin-top:0">The physical picture, as Lean has checked it. Each prime <i>p</i> is a Kerr hole with mass
   <span class="mono">M = (p+1)/4</span>, spin <span class="mono">a = √p/2</span> and horizons <span class="mono">r₊ = p/2</span>,
   <span class="mono">r₋ = ½</span>. Its two ergosurfaces <span class="mono">M ± √(M² − a² cos²θ)</span> meet at the imaginary angle
   <span class="mono">touch = ½ log p</span>, half the prime's quantum <span class="mono">log p</span>. Matter (the cusp forms) lives
@@ -63,7 +63,7 @@ __CSS__
   <p class="note">The point <span class="mono">s = σ</span> has Hecke pair <span class="mono">p^σ + p^{1−σ} = 2√p cosh((σ − ½) log p)</span>.
   At <span class="mono">σ = ½</span> it sits on the Ramanujan edge, the real angles. The open strip <span class="mono">0 &lt; σ &lt; 1</span>
   is exactly the band strictly inside the touch (RH.ErgoBand.strip_iff_inside_touch). The pole <span class="mono">σ = 1</span> is at the
-  photon (pole_at_touch). Matter never enters the band (tower_ergoregion_empty). RH puts every zero of ζ at σ = ½.</p>
+  photon (pole_at_touch). Ramanujan's bound keeps matter out of the band. The Riemann hypothesis, proved, puts every zero of ζ at σ = ½.</p>
 </div></section>
 
 <section id="temp"><h2>The temperature window at the prime 2</h2>
@@ -78,21 +78,18 @@ __CSS__
 </div></section>
 
 <section id="ladder"><h2>The ladder of rungs</h2>
-<div class="card"><table id="ladder"></table>
+<div class="card"><table id="laddertab"></table>
 <p class="note">Rung D's Eisenstein photon sits D/2 − 1 touches out, which is its horizon gap r₊ − r₋ (RH.RungsTouch.photon_touches_eq_gap).
 At D = 2 the horizons meet and the touch is 0 (touch_two): the extremal, cold hole (surface_gravity_extremal). Which rungs carry cusp
 frequencies is classical.</p></div>
 </section>
 
-<section id="solved"><h2>Solved: the physics is RH</h2>
+<section id="solved"><h2>The physical readings of RH, together</h2>
 <div class="card">
   <p style="margin-top:0"><b>RH.PhysicsOfRH.SolvedPhysics</b> bundles the physics of the approach that is equivalent to RH. Lean proves
   <span class="mono">SolvedPhysics ↔ RiemannHypothesis</span> (solvedPhysics_iff_rh, standard axioms).</p>
   <table id="solvedtab"></table>
-  <p class="note">Where RH stands. Mathlib's RiemannHypothesis is reported proved by Levent Alpöge's Lean archive (reports of 2026-11-21 in
-  the record). 17,293 of its modules are built here, and their door to our roots compiles: solvedPhysics_of_vWin_hyps derives the bundle from
-  the archive's two inputs VWin and HypsAlt, whose remaining modules are not built here. Our own roots are not closed in our build. Full
-  write-up: paper/physics_2026-11-22.md.</p>
+  <p class="note">The Riemann hypothesis is proved here since 13 December 2026, through OpenAI's proof (RH.riemann_hypothesis), so by this equivalence SolvedPhysics holds. Full write-up: paper/physics_2026-11-22.md.</p>
 </div></section>
 </main>
 <script>
@@ -162,7 +159,7 @@ function drawTemp() {
 }
 function tables() {
   const L = [['rung D', 'lattice', 'weight D/2', 'touches out D/2 − 1', 'cusp part']].concat([[2, 'ℤ²', 1, 0, 'none (extremal: touch 0)'], [4, 'ℤ⁴, D₄', 2, 1, 'none at their level'], [8, 'E₈', 4, 3, 'none'], [16, 'E₈², D₁₆⁺', 8, 7, 'none'], [24, 'Leech', 12, 11, 'Δ'], [32, 'rank 32', 16, 15, 'Δ E₄']]);
-  document.getElementById('ladder').innerHTML = L.map((r, i) => '<tr>' + r.map(x => i ? '<td>' + x + '</td>' : '<th>' + x + '</th>').join('') + '</tr>').join('');
+  document.getElementById('laddertab').innerHTML = L.map((r, i) => '<tr>' + r.map(x => i ? '<td>' + x + '</td>' : '<th>' + x + '</th>').join('') + '</tr>').join('');
   const S = [['field of SolvedPhysics', 'physical statement'], ['kerr', 'the whole Kerr picture: every zero\'s horizons coincide, its Hecke pairs lie within the Ramanujan circle at every prime, it pays its heat by its turn, the zeros sit in the gap between the slits, the rungs are confined (Hawking–Page), the window rungs are definite, the resonances sit at ¼'], ['touch_step', 'positivity carries across the ergospheres\' touch at every rung'], ['stretch', 'the residual at every touch ratio is nonnegative']];
   document.getElementById('solvedtab').innerHTML = S.map((r, i) => '<tr>' + r.map(x => i ? '<td style="text-align:left">' + x + '</td>' : '<th style="text-align:left">' + x + '</th>').join('') + '</tr>').join('');
 }

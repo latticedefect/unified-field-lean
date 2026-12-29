@@ -18,7 +18,7 @@ CITED = [('Dec23/TransferOperator/LatticeGap', ['transfer_spectrum_nonneg', 'tra
          ('Dec25/FixedBox/TwoDDoubling', ['doubling2D_iff']), ('Dec22/YangMillsTheta/LatticeZeta', ['lattice_yangMills_zeta']),
          ('Dec23/OneBox/OneBox', ['uniformGap_of_smallBox']), ('Dec23/OneBox/BoxFlux', ['boxDefect_two']),
          ('Dec25/SpectralWeight/SmallBoxTwo', ['smallBox_two_eighth']), ('Dec25/SpectralWeight/DoublingDefect', ['smallBox_fourteenth']),
-         ('Dec25/YmChainJoins/FixedBox', ['fixed_box_fails']), ('Dec25/YmChainJoins/PhysicalBox', ['gap_of_physicalBox']),
+         ('Dec25/YmChainJoins/FixedBox', ['fixed_box_fails']), ('Dec25/YmChainJoins/RateBox', ['fixed_box_fails_N']), ('Dec25/YmChainJoins/PhysicalBox', ['gap_of_physicalBox']),
          ('Dec25/YmChainJoins/ChainOpen', ['jointExistenceWithGap_of_chainOpen']),
          ('Dec25/WeakCoupling/BlockGap', ['mk_uniformGapW']), ('Dec25/WeakCoupling/BlockedArea', ['blocked_flux_area']), ('Dec25/WeakCoupling/OneStep', ['uniformGap_weak_of_oneStep']),
          ('Dec25/HurwitzGauge/HurwitzFourD', ['hurwitz_fourD_gap']), ('Dec25/HurwitzGauge/ObsHurwitz', ['hurwitz_loop_fourD']),
@@ -55,7 +55,7 @@ BODY = r'''
 <section id="where-s">
   <h2>Where it is proved</h2>
   <p class="lede">For SU(2) the gap is uniform in the volume for every β from 0 to 2/5 ({{uniformGap_two_fifths}}), and there the correlation of two squares dies off exponentially in time ({{plaquette_decay_two_fifths}}). For every SU(N) it holds from 0 to 1/14
-  ({{uniformGap_fourteenth}}). Wilson loops obey an area law, which is how quarks are held together, but only for much smaller β ({{wilson_area_strong_su}}).</p>
+  ({{uniformGap_fourteenth}}). Wilson loops obey an area law, which is how quarks are held together, but only for β below about 0.0004, and for loops whose sides are the side of the box over a power of two ({{wilson_area_strong_su}}).</p>
   <div class="chart"><div id="map"></div>
     <div class="key"><span><svg viewBox="0 0 12 12"><rect y="3" width="12" height="6" rx="3" fill="var(--s1)"/></svg>Wilson's theory in four dimensions</span><span><svg viewBox="0 0 12 12"><rect y="3" width="12" height="6" rx="3" fill="var(--s2)"/></svg>a different theory</span></div></div>
   <p class="lede" style="margin-top:12px">Everything to the right of the blue bars is open. The dashed line is not Lean: near β = 2.2 is where computer simulations of SU(2) begin to behave like the continuum. The orange bars reach every β, but they are not the theory in question. One lives in two
@@ -80,7 +80,7 @@ BODY = r'''
   <div class="two"><div class="card"><pre class="lean">__DEFECT__</pre><pre class="lean">__SMALL__</pre></div>
     <div class="card"><dl class="f"><dt>boxDefect</dt><dd>the share of the box that is not the vacuum. It is 0 when only the vacuum is left</dd><dt>SmallBox</dt><dd>some box has a defect below 1/80</dd></dl>
       <p class="note" style="margin:12px 0 0">For SU(2) the defect is small when two things hold: electric flux through the box is rare, and the states with no flux have a gap ({{boxDefect_two}}). The first is confinement.</p></div></div>
-  <p class="lede">The inequality is proved for β up to 1/8 for SU(2) and up to 1/14 for every SU(N) ({{smallBox_two_eighth}}, {{smallBox_fourteenth}}). Past that the box has to grow: whatever side is fixed, the test fails once β is large enough ({{fixed_box_fails}}). In two dimensions the same quantity can be
+  <p class="lede">The inequality is proved for β up to 1/8 for SU(2) and up to 1/14 for every SU(N) ({{smallBox_two_eighth}}, {{smallBox_fourteenth}}). Past that the box has to grow: whatever side is fixed, the test fails for SU(2) once β is large enough ({{fixed_box_fails}}), and for SU(N) up to N = 12 ({{fixed_box_fails_N}}). In two dimensions the same quantity can be
   computed exactly, and it shows what growing means.</p>
   <div class="controls"><label for="b3">β</label> <input id="b3" type="range" min="0" max="3" step="0.01" value="1"> <span id="b3v" class="mono"></span></div>
   <div class="two"><div class="chart"><h4>The defect of a box of side 2L₀, in two dimensions</h4><div class="cap">It passes below the line at 1/80</div><div id="def"></div></div><div class="card" id="deff"></div></div>
@@ -102,8 +102,7 @@ BODY = r'''
   reading is not Lean.</p>
   <p class="not">So the constant is the whole question, and their bound does not make it small. Their flow needs the running coupling above its floor, while the correction can only become small on tori
   many correlation lengths across, past where the flow reaches. Their bound also grows like n⁴ with the coarse side. Reading their flow as one constant at the passage scale is the hypothesis, not a Lean theorem.</p>
-  <p class="lede">The same day put the open link of the chain for SU(3) in one place. On each large torus at its own coupling, time slices half a period apart are nearly independent, and that gives a gap in
-  physical units ({{chain_su3}}). It is the period rate that the chain's door asks for ({{far_iff_periodRate}}). One more route was tested and set aside, in NumPy and not in Lean: a curvature bound on
+  <p class="lede">The same day put the open link of the chain for SU(3) in one place. If on each large torus, at its own coupling, time slices half a period apart are nearly independent, there is a gap in physical units ({{chain_su3}}). That hypothesis is equivalent to the one ym_gap's theorem takes: the defect at one period falls exponentially in the period ({{far_iff_periodRate}}). One more route was tested and set aside, in NumPy and not in Lean: a curvature bound on
   the space of fields with the frames divided out stays positive only up to a coupling of order ½ on periodic lattices, which the gap at 2/5 already reaches.</p>
 </section>
 
@@ -112,17 +111,17 @@ BODY = r'''
   <ul class="open">
     <li><b>The gap at weak coupling.</b> For Wilson's theory in four dimensions it is not proved at any β above 2/5; the section above has it up to one constant. The tree has it in several forms, each a theorem with the open statement as its hypothesis. One is the box: if along a family of couplings going to the continuum one box of bounded physical size passes the
       test, the family has a gap in physical units ({{gap_of_physicalBox}}). Another is a single doubling of the lattice spacing, compared with the theory it came from ({{uniformGap_weak_of_oneStep}}).</li>
-    <li><b>The whole chain has one open link for SU(N).</b> With it, and with the other simple groups treated, existence and gap follow together ({{jointExistenceWithGap_of_chainOpen}}). That is a reduction. It makes the problem no smaller.</li>
+    <li><b>The open part of the chain for SU(N) is one statement with three clauses,</b> and for SU(3) one input. With it, with a theorem of ym_gap that is proved in ym_gap's own build and is a hypothesis in this one, and with the other simple groups treated, existence and gap follow together ({{jointExistenceWithGap_of_chainOpen}}). That is a reduction. It makes the problem no smaller.</li>
     <li><b>The simplified theories are no substitute.</b> Two dimensions has no running coupling: one doubling there is exact ({{doubling2D_iff}}). The blocked theory bounds Wilson's partition function from above, and bounds from above on two numbers say nothing about their ratio.</li>
     <li><b>Light has to be told apart from gluons.</b> The same lattice with U(1) in place of SU(2) is the theory of light, and at weak coupling it has no gap (Guth; Fröhlich and Spencer; not in the tree). So a proof has to use something that U(1) does not have. The tree has one such difference: a sheet of links can be turned by any
       element of U(1) at no cost, and in SU(2) only by 1 and −1 ({{light_and_gluons}}, drawn on the <a href="dec28.html#gauge">page for 28 December</a>). That is a statement about energy, one field at a time. It is not a gap.</li>
     <li><b>What does not tell them apart, and what does.</b> The size of a twist's current does not: ym_gap bounded its second moment for every gauge group ({{current_moment}}), all its exponential moments have the same bound ({{current_tails}}), and U(1) is one of the groups ({{light_tails}}).
       The deficit of colour does. When two neighbouring links turn alike, the plaquette between them changes by the commutator of the turn with their relative colour and by nothing else ({{swap_price}}); in light that is always 1 ({{light_balanced}}). Round a closed path the relative colours can all be made 1 exactly when the
       holonomy is 1 ({{balanced_round}}), so the deficit is the curvature. In SU(2), two cycles through a point with holonomies A and B leave a deficit at least as large as their commutator, whatever colour is carried round them ({{deficit_floor}}), and one colour goes round both free exactly when AB = BA ({{balanced_pair_iff}}).
-      That the deficit is a mass is not proved. The floor is for one field. Added up over the whole four-dimensional grid, the cost of a spread deficit does not change with the size of the grid (on paper; in Lean for a flat twist, {{flat_drop_unit_flux}}).
+      That the deficit is a mass is not proved. The floor is for one field. Added up over the whole four-dimensional grid, the cost of a spread deficit does not change with the size of the grid (on paper; in Lean, for a flat twist, each doubling's loss has a bound that does not depend on the size, {{flat_drop_unit_flux}}).
       What changes is the coupling in front of it. In the simplified unfolding it stays put for light ({{light_stays}}) and falls for SU(2) ({{steps_sharp}}); for Wilson's own theory that fall is the open part.</li>
   </ul>
-  <p class="lede"><b>With primes put in.</b> Wilson's weight can be replaced by a walk on the Hurwitz quaternions of norm p, many steps to each square. The four-dimensional theory then has a gap in every volume ({{hurwitz_fourD_gap}}), and its thinnest Wilson loops are powers of Hecke eigenvalues
+  <p class="lede"><b>With primes put in.</b> Wilson's weight can be replaced by a walk on the Hurwitz quaternions of norm p, many steps to each square. The four-dimensional theory then has a gap in every volume ({{hurwitz_fourD_gap}}), and its thinnest Wilson loops are, up to an explicit error, powers of normalised sums of Hecke eigenvalues
   ({{hurwitz_loop_fourD}}). With that many steps it is again the strong-coupling end, and the eigenvalues are there because the weight was built from them.</p>
 </section>
 

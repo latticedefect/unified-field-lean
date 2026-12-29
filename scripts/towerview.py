@@ -20,7 +20,7 @@ PAGES_NAV = ('<a href="math.html">RH as mathematics</a><a href="routes.html">Rou
              '<a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a>'
              '<a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a>'
              '<a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a>'
-             '<a href="unfold.html">Unfold</a><a href="physics.html">Physics</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a>')
+             '<a href="unfold.html">Unfold</a><a href="physics.html">Physics</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a>')
 
 HTML = r"""<!doctype html>
 <html lang="en">
@@ -61,7 +61,7 @@ header details{position:relative} header summary{list-style:none;cursor:pointer;
   border:1px solid var(--line);border-radius:6px;white-space:nowrap}
 header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);
   border:1px solid var(--line);border-radius:8px;padding:6px;min-width:200px}
-main{max-width:1060px;margin:0 auto;padding:16px}
+main{max-width:1180px;margin:0 auto;padding:16px}
 section{margin:22px 0} h2{font-size:18px;margin:0 0 8px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
 .muted{color:var(--muted)} .mono{font-family:var(--mono);font-size:13px}
@@ -98,7 +98,7 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
     part of the field whose mass-weighted sum is zero.</p>
     <div class="kv"><b>touch</b><span>touch(q + 1) = ½ log q = log 2 = 0.6931</span>
     <b>photon value</b><span>q + 1 = 2√q · cosh(touch) = 4 · 1.25 = 5 <span class="muted">(RH.HeckeTouch.photon_at_touch)</span></span>
-    <b>matter values</b><span>|λ| ≤ 2√q = 4, at real angles <span class="muted">(RH.TowerTouch.tower_cusp_below_touch)</span></span>
+    <b>matter values</b><span>|λ| ≤ 2√q = 4, at real angles <span class="muted">(Ramanujan's bound: computed on these pages; the Lean statement tower_cusp_below_touch takes it as an assumption)</span></span>
     <b>decay per step</b><span>‖matter‖ shrinks by at least 2√q/(q + 1) = 1/cosh(touch) = 0.8 <span class="muted">(RH.TowerTouch.tower_contraction)</span></span></div>
   </div>
 </section>
@@ -208,7 +208,7 @@ svg{display:block;width:100%;height:auto;touch-action:manipulation}
     <svg id="spec" viewBox="0 0 640 250" role="img" aria-label="Hecke values on each page"></svg>
     <div class="legend"><span><i class="sw" style="background:var(--matter)"></i>matter values, inside [−4, 4]: real angles</span>
     <span><i class="sw" style="background:var(--photon)"></i>the photon, at 5: the touch</span>
-    <span><i class="sw" style="background:var(--band)"></i>the band between them is empty on every page (RH.ErgoBand.tower_ergoregion_empty)</span></div>
+    <span><i class="sw" style="background:var(--band)"></i>the band between them, empty on every page drawn (computed)</span></div>
   </div>
 </section>
 

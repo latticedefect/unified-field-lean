@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New results</title>
+<title>New results: 8 to 17 November</title>
 <style>
 :root{
   --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
@@ -127,18 +127,31 @@ details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-in
   overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
   background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
 details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
 details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
-@media (max-width:700px){details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
   main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
 </style>
 </head>
 <body>
 <header>
-  <h1>New results</h1>
+  <h1>New results: 8 to 17 November</h1>
   <nav class="sec"><a href="#now-s">Where it stands</a><a href="#levels-s">Levels</a><a href="#flow-s">Ground states</a><a href="#satake-s">Satake</a><a href="#tracks-s">3D</a><a href="#lattice-s">Lattices</a><a href="#mod12-s">Mod 12</a><a href="#routes-s">On the proof</a><a href="#nov08">Nov 8 ↓</a></nav>
-  <details class="vpages"><summary>Pages ▾</summary><nav><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="notebook.html">Notebook</a><a href="state.html">The state map (dag/STATE.md)</a><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="strings.html">Strings and M-theory</a><a href="amplituhedron.html">The amplituhedron</a><a href="collatz.html">The Collatz map</a><a href="density.html">Density functionals</a><a href="penrose.html">Penrose</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="gallery.html">Gallery: the pictures the proofs make</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="roots.html">Root I and Root II, in 3D</a><a href="index.html#/live">Statement graph</a><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="brandt.html">Brandt joins</a><a href="tower.html">Tower</a><a href="levels.html">Levels</a><a href="step.html">Step</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="frey3d.html">Frey curve over Spec ℤ</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="dec13.html">New in Lean: 13 December</a></nav></details>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The Kerr factor</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">Groups and geometry</a><a href="unfold.html">The doubling, the jitterbug, E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="levels.html">One motion: D from 2 to 36</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="loops.html">Loops: the determinant and its traces</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">The proof as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
 </header>
 <main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › By date</p><p><span class="vk vk-record">Record</span>Record of 8 to 17 November 2026. The Riemann hypothesis was still open in this tree when it was written; it was closed on 13 December 2026.</p></div>
 <p class="lede">Where the proof stands on 2026-11-17 first: the routes that reduce RH to levels of a positivity criterion, how far
 each has got, the step said in the ways Lean now has it, and what was filed since 2026-11-13. Then the intake of 2026-11-11 and 11-12:
 what it says about the mathematics (the levels, the flow of the ground states onto the zeros, the Satake angles, the lattices of the
@@ -150,7 +163,7 @@ the DAG; each is named with its axiom line where its recorded output has one.</p
   <p class="lede" id="now-lede"></p>
   <div class="tw"><table class="dict" id="nowtab"></table></div>
   <h3>The step from level n to n + 1, said six ways</h3>
-  <p class="lede">The live path's open statement at n is PFLevel (n + 1): the Weil form of level n is non-negative on the pole-free windows
+  <p class="lede">On 17 November the open statement of the live path at n was PFLevel (n + 1): the Weil form of level n is non-negative on the pole-free windows
   of level n + 1. Each line on the right is a theorem that says the same thing another way, or says what a failure of it must look like.
   The critical level is where positivity stops: given level n, the step fails exactly when some level y* in [n, n + 1) is the last one at
   which the level-n form is still non-negative; at such a level nothing that the far-completion doors use is available.</p>
@@ -333,12 +346,12 @@ the DAG; each is named with its axiom line where its recorded output has one.</p
 
 <div class="divider" id="nov08"><h2>The intake of 2026-11-08</h2>
 <p class="lede">The intake of 2026-11-08 against the pictures of the other pages: what each result says in the Kerr, RH and E8
-languages, and where it sits on the proof, with statuses as of today.</p></div>
+languages, and where it sits on the proof, with the statuses of November.</p></div>
 
 <section id="ladder-s">
   <h2>Level 3 on the ladder</h2>
   <p class="lede">RH needs the Weil form to be non-negative on photon-free windows at every level. Levels up to 2 are sealed; the
-  one open statement, <span class="mono">widen_core_ge_three</span>, takes each level n ≥ 3 to the next. Level 3 was proved with no
+  one open statement until 13 December, <span class="mono">widen_core_ge_three</span>, takes each level n ≥ 3 to the next. Level 3 was proved with no
   hypothesis through the steps on the right, and is now sealed. It is one rung: each level needs its own certificate.</p>
   <div class="grid-sp"><div id="ladder"></div><div id="chain"></div></div>
   <div class="stats" id="margin" style="margin-top:12px"></div>
@@ -378,6 +391,7 @@ languages, and where it sits on the proof, with statuses as of today.</p></div>
   <div class="tw"><table class="dict" id="dict"></table></div>
 </section>
 
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="new.html">New in Lean: 20 and 21 November</a></span><span><small>Next</small><a href="orbits.html">Orbits and log 2, log 3, log 5</a></span></nav>
 <footer>Generated by <span class="mono">scripts/resultsview.py</span>; DAG statuses from <span class="mono">dag/routes.jsonl</span>;
 the 2026-11-11 and 11-12 intake statements, their doors and axioms from <span class="mono">dag/intake_graph.jsonl</span> (read off Lean
 by <span class="mono">scripts/intake_graph.py</span>), the 2026-11-08 ones with the axiom line of their recorded <span class="mono">.out</span>;
@@ -392,7 +406,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
 const NODE = n => D.nodes[n] || null;
-const vlink = n => { const x = NODE(n); return 'index.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
+const vlink = n => { const x = NODE(n); return 'graph.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
 function badges(x){ let s = x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>';
   if (!x.o && x.ro.length) s += `<span class="badge b-rests">rests on ${x.ro.length} open</span>`;
   if (x.l) s += '<span class="badge b-live">live</span>';
@@ -420,7 +434,7 @@ const GE3 = 'RH.Stitch.TransferStep.widen_core_ge_three', W2 = 'RH.Stitch.Transf
 function renderLadder(){
   const rows = [
     ['RH.Stitch.riemannHypothesis_of_widen_core', 'RiemannHypothesis', 'Mathlib’s statement, through the stitched door', ['RH.Stitch.riemannHypothesis_of_widen_core']],
-    [GE3, 'Level n + 1 from level n, every n ≥ 3', 'the one open statement on the live path; at n it is PFLevel (n + 1)', [GE3, 'RH.Stitch.TransferStep.widen_core_iff']],
+    [GE3, 'Level n + 1 from level n, every n ≥ 3', 'the one open statement on the live path until 13 December; at n it is PFLevel (n + 1)', [GE3, 'RH.Stitch.TransferStep.widen_core_iff']],
     [D.L3, 'Level 3: the step at n = 2', 'PFLevel 3: windows of support log 3; below 3 by monotonicity; the whole Weil form is sealed up to 7/2', [D.L3, W2, 'RH.Thesis.Transfer.pfLevel_mono', L72]],
     ['RH.Stitch.B2.photonFree_le_two', 'Levels up to 2', 'no prime term reaches these windows', ['RH.Stitch.B2.photonFree_le_two']],
   ];
@@ -597,7 +611,7 @@ function renderLevels(){
       XS.map(x => `<td class="mono">${at(rows, x)}</td>`).join('') + '</tr>').join('');
   $('lfacts').innerHTML = facts([
     ['ζ: the whole Weil form is non-negative at every level 1 < x ≤ 7/2; level 3 is the step at n = 2', [L72, D.L3, W2]],
-    ['ζ beyond: the one open statement on the live path, PFLevel (n + 1) for every n ≥ 3', [GE3]],
+    ['ζ beyond: the one open statement on the live path until 13 December, PFLevel (n + 1) for every n ≥ 3', [GE3]],
     ['ℚ(i): photon-free positivity at levels 3, 4 and 5, so at every level 1 < x ≤ 5; levels 4 and 5 by dual certificates the kernel checks piece by piece', ['RH.QiChain.pfLevelK_three', 'RH.QiCheck.pfLevelK_four', 'RH.QiCheck5.pfLevelK_five', 'RH.QiChain.pfLevelK_mono']],
     [`ℚ(√−3): its criterion is sealed (${ref('RH.EisCriterion.weilCriterionE')}); no level above 2 in Lean, measured only. The curves: ζ and ℚ(i) from <span class="mono">${esc(N.flow.i.rec)}</span>, verdict ${esc(N.flow.i.v)}; ℚ(√−3) from <span class="mono">${esc(N.flow.w.rec)}</span>, verdict ${esc(N.flow.w.v)}`, []],
     [`ℚ(i) at level 6: dual certificates found numerically once the far-cosine budget is raised (<span class="mono">2026-11-16_qi_six_budget</span>, verdict ${esc(D.now.rec['2026-11-16_qi_six_budget'])}); not in Lean`, []],
@@ -1185,7 +1199,7 @@ function renderLattices(){
 }
 
 function renderRoutes(){
-  $('rlede').innerHTML = `No theorem of the ${N.mods.length} intake modules filed on 2026-11-11 and 11-12 concludes PFLevel or widen_core (${N.live.length} found in <span class="mono">dag/intake_graph.jsonl</span>): none of this work reaches the live path, whose one open statement is still ${ref(GE3)}. Each piece adds to another route, a door “hypothesis ⇒ RH” whose hypothesis is that route’s open input. Nothing here is frozen.`;
+  $('rlede').innerHTML = `No theorem of the ${N.mods.length} intake modules filed on 2026-11-11 and 11-12 concludes PFLevel or widen_core (${N.live.length} found in <span class="mono">dag/intake_graph.jsonl</span>): none of this work reached the live path, whose one open statement was then ${ref(GE3)}. Each piece adds to another route, a door “hypothesis ⇒ RH” whose hypothesis is that route’s open input. Nothing here is frozen.`;
   const many = (list, what) => list.length > 4 ? `<details><summary>${list.length} ${what}</summary>${list.map(ref).join('<br>')}</details>` : (list.length ? list.map(ref).join('<br>') : '—');
   $('rcards').innerHTML = N.cards.map(c => { const top = N.ix[c.doors[0]];
     return `<div class="card"><b class="t">${esc(c.t)}</b>` +
@@ -1225,7 +1239,7 @@ const CD = 'RH.Bootstrap.CriticalDuality.', GC = 'RH.Bootstrap.GoldenChain.';
 const recv = r => `<span class="mono">${esc(r)}</span> (verdict ${esc(D.now.rec[r] || '?')})`;
 function renderNow(){
   const root = NODE('RH.riemann_hypothesis'), ro = root ? root.ro : [];
-  $('now-lede').innerHTML = `The root ${ref('RH.riemann_hypothesis')} rests on ${ro.length === 1 ? 'one open statement' : ro.length + ' open statements'} in <span class="mono">dag/routes.jsonl</span>, ${ro.map(ref).join(', ')}: the step from level n to n + 1 for every n ≥ 3. Each row below is a door “hypothesis ⇒ RH” whose hypothesis is that route's open input, and each open input is RH or more: the field routes ask for RH together with the same statement for one Dirichlet L-function. None is a proof. The proof closes when any one row's open input is proved. Badges come from <span class="mono">dag/routes.jsonl</span>${(() => { const w = Object.values(D.now.loc).filter(v => v.kind === 'whole').length; return w ? ` (${w} whole-file statements named here were sealed after it was generated and carry no status from it)` : ''; })()}; intake names from their source files and their recorded output.`;
+  $('now-lede').innerHTML = `The root ${ref('RH.riemann_hypothesis')} rested on 17 November on one open statement, ${ref(GE3)}: the step from level n to n + 1 for every n ≥ 3. It was closed on 13 December. The badges on this page are of November. Each row below is a door “hypothesis ⇒ RH” whose hypothesis is that route's open input, and each open input is RH or more: the field routes ask for RH together with the same statement for one Dirichlet L-function. None is a proof. The proof closes when any one row's open input is proved. Badges come from <span class="mono">dag/routes.jsonl</span>${(() => { const w = Object.values(D.now.loc).filter(v => v.kind === 'whole').length; return w ? ` (${w} whole-file statements named here were sealed after it was generated and carry no status from it)` : ''; })()}; intake names from their source files and their recorded output.`;
   const g = N.gd, ga = x => at(g, x), c = D.now.cert;
   const rows = [
     ['ζ, the live path', ['RH.Stitch.riemannHypothesis_of_widen_core'], `every level ≤ 7/2<br>${ref(L72)}`, `λ₁(3) = ${at(N.zt, 3)}, λ₁(4) = ${at(N.zt, 4)} (<span class="mono">${esc(N.flow.i.rec)}</span>; its ζ ladder stops at 4)`, `${ref(GE3)}: PFLevel (n + 1) for every n ≥ 3; its first instance, n = 3, from Wilson-loop weights: ${ref('RH.Bootstrap.StepThree.widen_three_of_wilson_loops')}`, 'RH'],

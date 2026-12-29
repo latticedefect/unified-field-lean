@@ -439,6 +439,10 @@ def main():
     pic = open(P(PICTURE), encoding='utf-8').read()
     lives = live_files()
     readme = open(P('README.md'), encoding='utf-8').read()
+    CLAIMS, OPEN = 'docs/record/claims.md', 'docs/record/open.md'   # README's until 2026-12-28
+    # their links are written from docs/record/; the notebook wants them from the root, as README's are
+    claims_md, open_md = (re.sub(r'\]\((?!https?:|#|\.\.)', '](docs/record/', open(P(*f.split('/')), encoding='utf-8').read().replace('](../../', '](/').replace('](../', '](docs/')).replace('](docs/record//', '](')
+                          .replace('](docs/record/docs/', '](docs/') for f in (CLAIMS, OPEN))
     heads = [(m.group(1), m.group(2)) for m in re.finditer(r'^### (10\.\d+) (.*)$', pic, re.M)]
     if len(heads) < 33 or len(set(n for n, _ in heads)) != len(heads):
         sys.exit('notebook: expected at least 33 distinct sections 10.x, found %d' % len(heads))
@@ -620,11 +624,11 @@ def main():
             ' · live' if any(x[1] == s['n'] for x in lives) else '')
         group('s' + s['n'].replace('.', '-'), s['n'], s['t'], ''.join(out), info, s['n'] == '10.1')
 
-    # the claims, cut at README's own labels "*Proved:*", "*Not proved:*", "*Claim:*", "*Conjecture:*", "*Observation ...:*"
-    claims = [b for b in blocks(section(readme, 'What we claim this implies'))]
+    # the claims, cut at that page's own labels "*Proved:*", "*Not proved:*", "*Claim:*", "*Conjecture:*", "*Observation ...:*"
+    claims = [b for b in blocks(section(claims_md, 'What we claim this implies'))]
     items = [b for b in claims if b[0] == 'ol']
     if [b[2] for b in items] != [str(i + 1) for i in range(len(items))] or not items:
-        sys.exit('notebook: the numbered claims of README.md were not read in order')
+        sys.exit('notebook: the numbered claims of %s were not read in order' % CLAIMS)
     MARK = re.compile(r'(?=\*(?:Proved|Not proved|Claim|Conjecture|Observation, not a theorem):\*)')
     ch, pre, post = [], [b for b in claims[:claims.index(items[0])]], [b for b in claims[claims.index(items[-1]) + 1:]]
     for b in items:
@@ -632,12 +636,12 @@ def main():
         rows = ''.join('<p class="%s">%s</p>' % ('pv' if x.startswith('*Proved:*') else 'np' if x.startswith('*Not proved:*') else 'cl' if MARK.match(x) else 'hd', inline(x)) for x in ps)
         ch.append(cell('text claim', '<span class="lab">%s</span><div class="c">%s</div>' % (b[2], rows)))
     group('claims', 'C', 'What we claim this implies', ''.join(cell('text', bhtml(b)) for b in pre) + ''.join(ch) +
-          ''.join(cell('text', bhtml(b)) for b in post), '%d claims · README.md' % len(items), True)
-    opn = blocks(section(readme, 'What is open'))
+          ''.join(cell('text', bhtml(b)) for b in post), '%d claims · %s' % (len(items), CLAIMS), True)
+    opn = blocks(section(open_md, 'The list'))
     nopen = sum(b[0] == 'li' for b in opn)
     if not nopen:
-        sys.exit('notebook: README.md has no list under "What is open"')
-    group('open', 'O', 'What is open', ''.join(cell('text', bhtml(b)) for b in opn), '%d items · README.md' % nopen, True)
+        sys.exit('notebook: %s has no list under "The list"' % OPEN)
+    group('open', 'O', 'What is open', ''.join(cell('text', bhtml(b)) for b in opn), '%d items · %s' % (nopen, OPEN), True)
 
     lead = blocks(readme[re.search(r'^# .*$', readme, re.M).end():])[:2]
     css = open(P('scripts', 'towerview.py'), encoding='utf-8').read()
@@ -767,7 +771,7 @@ pre{margin:2px 0 4px;font:12.5px/1.45 var(--mono);white-space:pre;overflow-x:aut
 <header>
   <h1>Notebook</h1>
   <nav class="sec"><a href="#s1">The picture</a><a href="#s10-1">The proofs</a><a href="#claims">The claims</a><a href="#open">What is open</a></nav>
-  <details><summary>Pages ▾</summary><nav><a href="overview.html">Overview</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a><a href="codes.html">Codes</a><a href="kerr.html">Kerr</a><a href="loops.html">Loops</a><a href="zeros.html">Zeros</a><a href="routes.html">Routes</a><a href="index.html#/live">Statement graph</a></nav></details>
+  <details><summary>Pages ▾</summary><nav><a href="overview.html">Overview</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a><a href="codes.html">Codes</a><a href="kerr.html">Kerr</a><a href="loops.html">Loops</a><a href="zeros.html">Zeros</a><a href="routes.html">Routes</a><a href="graph.html#/live">Statement graph</a></nav></details>
 </header>
 <div id="nb">
 <nav id="toc" aria-label="Contents">__TOC__</nav>
@@ -780,7 +784,7 @@ written: a theorem up to its proof, a definition with its body. Hypotheses that 
 (<code>__PIC__</code>) that names the theorem. The badge says only where the statement is (files under
 <code>.lake</code>, such as <code>.lake/ym_gap</code>, are ignored by git, so theirs says not yet committed): this page did not run Lean, so it is not a
 check of the proofs. The graphics are computed in your browser from formulas in the Lean statements listed under each one: pictures of
-the definitions, not receipts and not statuses. The claims and the open list are README.md's own words.</p>
+the definitions, not receipts and not statuses. The claims and the open list are copied from <code>docs/record/claims.md</code> and <code>docs/record/open.md</code>.</p>
 <p class="note">__STAT__</p>
 <p class="note">Graphics: __FIGS__</p>
 <div class="tools"><button id="all">Open all sections</button><button id="none">Close all</button>

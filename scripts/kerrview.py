@@ -175,7 +175,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <header>
   <h1>The Kerr factor</h1>
   <nav class="sec"><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#t3-s">Throat 3D</a><a href="#fcc-s">Kerr in fcc</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
-  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 
@@ -359,7 +359,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
 const NODE = n => D.nodes[n] || null;
-const vlink = n => { const x = NODE(n); return 'index.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
+const vlink = n => { const x = NODE(n); return 'graph.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
 function badges(n){ const x = NODE(n); if (!x) return '<span class="badge b-missing">not in Lean data</span>';
   let s = x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>';
   if (!x.o && x.ro.length) s += `<span class="badge b-rests">rests on ${x.ro.length} open</span>`;
@@ -752,7 +752,7 @@ function renderAllText(){
     <li><b>All or nothing.</b> At each level positivity holds for the complete set of primes below x and for no smaller initial set. One prime short still costs a definite
       amount: at x = ${last.x.toFixed(2)}, S = primes ≤ ${pen.P} (only ${last.below.filter(p => p > pen.P).join(', ')} missing) gives ${fmtL(pen.l)}.</li>
     <li><b>Not monotone.</b> Adding a prime can lower λ<sub>free</sub>: ${worse.join('; ')}.</li>
-    <li>So positivity at a level is not built prime by prime. The live open step ${ref('RH.Stitch.TransferStep.widen_core')} climbs by levels instead, from PFLevel n,
+    <li>So positivity at a level is not built prime by prime. The step ${ref('RH.Stitch.TransferStep.widen_core')}, closed on 13 December, climbs by levels instead, from PFLevel n,
       whose comb has every prime up to n.</li></ul>
     <div><b>What it did not test.</b> The receipt's scope note (added after Tom: "one kerr holds all the primes together") says this run tests the prime-by-prime
       reading, which the thesis itself excludes. It does not test the Kerr packing wave: one coherent wave over every tooth n &lt; P, summed before squaring, in two

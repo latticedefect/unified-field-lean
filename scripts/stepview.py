@@ -139,13 +139,13 @@ def main():
   <p class="note" style="margin:0 0 14px">The window drawn is one probe, not a Lean object: g = h/4 − h″ with h(w) = cos⁴(πw / log x) · cos(τ₀w) on |w| ≤ log x / 2,
   which is even, has no pole moment and is finitely smooth (<span class="mono">IsWindow</span> asks for smooth). Its numbers are computed in this page in
   float64; the zeros are found here from the Riemann–Siegel formula with one correction term and are good to about 0.01.</p>
-  <div class="chart" style="margin-bottom:14px"><h4>The ladder of levels: what is sealed, where the open step starts, how thin the margin gets</h4><div class="cap">the photon-free minimum of the Weil form by level, as measured by <span class="mono">photon_inheritance</span> (fine grid) and <span class="mono">photon_lock</span> (integer levels; hollow where not resolved), on a log scale. Left of the green line every level is sealed in Lean. The open statement is the step from each integer level n to n + 1 from the orange line on. The plain line is the level of the slider.</div><div id="s-ladder"></div></div>
+  <div class="chart" style="margin-bottom:14px"><h4>The ladder of levels: what was sealed one by one, where the step starts, how thin the margin gets</h4><div class="cap">the photon-free minimum of the Weil form by level, as measured by <span class="mono">photon_inheritance</span> (fine grid) and <span class="mono">photon_lock</span> (integer levels; hollow where not resolved), on a log scale. Left of the green line every level was sealed by itself. From the orange line on it is the step from each integer level n to n + 1, open when these runs were made. The plain line is the level of the slider.</div><div id="s-ladder"></div></div>
   <div class="written"><h4>Where it stands, in the record's words</h4>{state3}</div>
 </section>
 
 <section id="q-s">
   <h2>The step, and the runs that measure it</h2>
-  <p class="lede">The root theorem rests on one open statement, the step from level n to level n + 1 for n ≥ 3:</p>
+  <p class="lede">When these runs were made the root theorem rested on one open statement, the step from level n to level n + 1 for n ≥ 3. It was closed on 13 December from the ported proof of the Riemann hypothesis:</p>
   <div class="ctx" style="margin:0 0 12px">{L.stmt(OPEN)}</div>
   <p class="lede">These runs measure pieces of that step and of two routes beside it. Each row is a run of
   <span class="mono">compute/INDEX.md</span> with its recorded verdict and the Lean statements its row names; a statement's

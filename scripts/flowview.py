@@ -202,7 +202,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <header>
   <h1>Flip, flow, triangles</h1>
   <nav class="sec"><a href="#flip-s">The flip on ζ and the primes</a><a href="#orb-s">Prime orbits</a><a href="#ricci-s">Ricci flow</a><a href="#tri-s">(2,3,n) triangles</a></nav>
-  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 
@@ -305,7 +305,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
 const NODE = n => D.nodes[n] || null;
-const vlink = n => { const x = NODE(n); return 'index.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
+const vlink = n => { const x = NODE(n); return 'graph.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
 function badges(n){ const x = NODE(n); if (!x) return '<span class="badge b-missing">not in Lean data</span>';
   let s = x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>';
   if (!x.o && x.ro.length) s += `<span class="badge b-rests">rests on ${x.ro.length} open</span>`;
@@ -384,7 +384,7 @@ function renderFlipFacts(){
       ${ref('RH.FoldOrbits.rungM_rungRefl')}: it turns ζ(w)ζ(w − D/2 + 1) into ζ(D/2 − w)ζ(1 − w); ${ref('RH.FoldOrbits.rungM_copy_zero')}: each zero of ζ appears on the inner line and again on the outer one.</div>
     <div>${ref('RH.FoldOrbits.rungM_eq_spin')} and ${ref('RH.FoldOrbits.eis_dirichlet')}: Σσ<sub>m</sub>(n)n<sup>−w</sup> = ζ(w)ζ(w − m), the photon part of the theta function, so its prime p contributes the two factors
       (1 − p<sup>−w</sup>)<sup>−1</sup>(1 − p<sup>m−w</sup>)<sup>−1</sup>, m = D/2 − 1; normalised by p<sup>m/2</sup> the pair is p<sup>±m/2</sup>. ${ref('RH.FoldOrbits.levelOne_funcEq')}: a level-one form's Λ(k − s) = i<sup>k</sup>Λ(s);
-      ${ref('RH.FoldOrbits.discriminant_funcEq')}: Δ's mirror is s ↦ 12 − s. The Kerr reading (intake <span class="mono">kerr_complex_time</span>, not in the DAG): this mirror is the swap of the inner horizon ½ and the outer horizon (D − 1)/2.</div>`; }
+      ${ref('RH.FoldOrbits.discriminant_funcEq')}: Δ's mirror is s ↦ 12 − s. The Kerr reading (<span class="mono">Vendor/Whole/Nov07/KerrComplexTime.lean</span>): this mirror is the swap of the inner horizon ½ and the outer horizon (D − 1)/2.</div>`; }
 function cuspStatus(Dd){ // level-one cusp forms of weight k = D/2 exist exactly for k = 12 and even k ≥ 16 (dim S_k = 0 for k < 12 and k = 14)
   const k = Dd / 2; if (Math.abs(k - Math.round(k)) > 1e-9 || Math.round(k) % 2) return 'no level-one theta function at this D (D/2 is not an even integer)';
   const kk = Math.round(k); if (kk < 12 || kk === 14) return `pure photon: there is no cusp form of weight ${kk} for SL₂(ℤ), so nothing sits on the circle (the first is Δ, weight 12: Leech)`;

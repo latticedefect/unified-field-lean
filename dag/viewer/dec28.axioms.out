@@ -164,11 +164,11 @@
 'RH.Collatz.one_run_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.tworun_simons' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.two_run_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CollatzTable.one_run_convergent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzTable.convergent_era' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.cycle_reversed_by_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.gap_five_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.nontrivial_cycle_gap_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.cycle_iff_den_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.same_count_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WeilCurves.weilConjectures_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 27791 MB, largest Lean process 10093 MB, 7 s compiling, done
+memguard: lowest available 29112 MB, largest Lean process 8356 MB, 15 s compiling, done

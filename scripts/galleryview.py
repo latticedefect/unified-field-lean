@@ -448,7 +448,7 @@ alternating.</p>
 <p>Left, the critical line up to γ = 100 with its 29 zeros, each a bead coloured by the sign of its Krein norm and sized by the logarithm of its weight. Middle, the weights themselves,
 |Ξ′(γ)|, computed from Pólya's kernel alone on the shifted line, against the archimedean factor <i>A</i>(γ) = (γ² + ¼)/2 · |Γℝ(½ + <i>i</i>γ)|: they fall by thirty powers of ten, at the rate
 π/4. Right, what is left when <i>A</i>(γ) is divided out, which the page computes a second way, from the Dirichlet series by Euler–Maclaurin: |ζ′(ρ)|, the arithmetic factor, of size one to a
-few. In the tree: the form is diagonal on the eigenfunctions with signs +, −, +, … (<code>kreinPair_eq_zero</code>, <code>krein_signs_alternate</code>, <code>krein_first_pos</code>), positive after the flip, with
+few. In the tree: the form is diagonal on the eigenfunctions, and where the zeros are simple its signs are +, −, +, … (<code>kreinPair_eq_zero</code>, <code>krein_signs_alternate</code>, <code>krein_first_pos</code>), positive after the flip, with
 Laugesen's operator symmetric for it on every finite span of simple zeros (<code>hpForm_span_pos</code>, <code>hpForm_dirac_symm</code>), and the weight exactly <i>A</i>(γ)|ζ′(ρ)|
 (<code>krein_weight_eq</code>, <code>hpForm_span_arith</code>). A Hermitian form that makes the operator symmetric with no neutral eigenfunction forces every zero real and simple (<code>real_and_simple</code>), and a zero is
 simple exactly when there is no Jordan chain (<code>simple_iff_no_chain</code>).</p>

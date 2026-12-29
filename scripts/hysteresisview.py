@@ -16,7 +16,7 @@ H = W + 'Dec28/Hysteresis/'
 DW, LA, BO, FA, HL = (H + x + '.lean' for x in ('DoubleWell', 'Ladder', 'Bose', 'FluxAverage', 'HeilmannLieb'))
 HFE, BR, HP, HW = (W + 'Dec14/HorizonFreeEnergy/HorizonFreeEnergy.lean', 'Definitions/Def_RH_Thesis_Framework_Brandt.lean', W + 'Nov16/HawkingPage.lean',
                    W + 'Nov16/HorizonWindow.lean')
-CITED = [('Dec28/Hysteresis/DoubleWell', ['single_well', 'double_well', 'bistable_iff', 'isLocalMin_iff', 'metastable_iff', 'stable_iff', 'coexistence', 'band_eq', 'band_width',
+CITED = [('Dec27/PastExtremal/Root', ['every_level_root']), ('Dec28/Hysteresis/DoubleWell', ['single_well', 'double_well', 'bistable_iff', 'isLocalMin_iff', 'metastable_iff', 'stable_iff', 'coexistence', 'band_eq', 'band_width',
                                           'window_is_strip', 'hasDerivAt_branch', 'latent', 'not_differentiableAt', 'ramanujan_one_well']),
          ('Dec28/Hysteresis/Ladder', ['rungTemp_eq_hecke', 'rung_band', 'rh_iff_band_rungs', 'confined_well_iff', 'rung_confined_iff', 'ladder_loop', 'photon_rung', 'kerr_ladder',
                                       'cusp_one_well_167']),
@@ -36,7 +36,7 @@ BODY = r'''
   <p class="lede">The same band then turns up in four more places. On the fold ladder it is the corner where the Riemann hypothesis is decided. In the gauge theory on S³ the confined well dies at its
   top. Three condensations sit on its edges. And averaged over every Z₂ flux, which is strong coupling, a network has all its roots below the band, by Heilmann and Lieb's theorem.</p>
   <p class="not"><b>What is not claimed.</b> The page proves the shape of the landscape and the joins. That no wave sits inside the band is Ramanujan's bound, or the Riemann hypothesis, and
-  neither is proved here. The pictures are computed in this page from the definitions below.</p>
+  both are theorems of the tree, proved elsewhere and not used here. The pictures are computed in this page from the definitions below.</p>
   <div class="two"><div class="card"><pre class="lean">__OFF__</pre><pre class="lean">__BR__</pre><pre class="lean">__LO__</pre></div>
   <div class="card"><dl class="f"><dt>offShell d λ ρ</dt><dd>the free energy of the hole of radius ρ at the temperature λ, measured from thermal AdS, which is 0 (HorizonFreeEnergy, 14 December)</dd>
   <dt>q = degree d = d/(d − 2)</dt><dd>3 for AdS₄, 2 for AdS₅, 3/2 for AdS₇</dd><dt>small d λ, large d λ</dt><dd>the two roots (λ ∓ √(λ² − 4q))/(2q) of 1 − λρ + qρ², the barrier and the hole</dd>
@@ -123,12 +123,12 @@ BODY = r'''
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>The bounds themselves.</b> That no eigenvalue sits in the band is Ramanujan's bound for the network (Eichler and Deligne; at level 167 the tree has it kernel-checked) and the Riemann
+    <li><b>The bounds themselves.</b> That no eigenvalue sits in the band is Ramanujan's bound for the network, a theorem of the tree at every prime level ({{every_level_root}}), and the Riemann
     hypothesis on the ladder. This page proves where the band is and what it does, not that it is empty.</li>
     <li><b>Motion.</b> The dynamics of the jump and the motion through the loop are not here, and neither are holes that are not spherical.</li>
     <li><b>The coupling on the rungs.</b> The quartic coupling B of the theory on S³ separates the transition (m = B/4) from the birth of the large holes (m = B/2), in HawkingPage's
     transition_windows. It is not put on the rungs.</li>
-    <li><b>The network as the box.</b> The Yang–Mills gap asks for a condensed fraction below 1/320 of a box of SU(N) links, not of a Brandt network. The multi-trace product of the theory on S³ over
+    <li><b>The network as the box.</b> The Yang–Mills gap asks for an uncondensed fraction below 1/320 of a box of SU(N) links, not of a Brandt network. The multi-trace product of the theory on S³ over
     all windings is not here.</li>
     <li><b>Between the average and the network.</b> On the gauge-coupling path from the flux average to the network, with a bias w on every link, the roots stayed real at levels 167, 197 and 263 and
     only the vacuum left the band. That was observed numerically. Marcus, Spielman and Srivastava's interlacing families are not in Lean. Weighted multigraphs, where Heilmann and Lieb's bound needs

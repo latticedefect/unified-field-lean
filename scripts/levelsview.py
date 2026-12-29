@@ -460,8 +460,7 @@ def main():
 
 <section id="proof-s">
   <h2>The proof at this level</h2>
-  <p class="lede">The live path: <span class="mono">RH.riemann_hypothesis</span> follows from <span class="mono">RH.Stitch.riemannHypothesis_of_widen_core</span>,
-  whose input is the open <span class="mono">RH.Stitch.TransferStep.widen_core_ge_three</span>. That input is the photon-free positivity of the Weil form one window
+  <p class="lede"><span class="mono">RH.riemann_hypothesis</span> follows from <span class="mono">RH.Stitch.riemannHypothesis_of_widen_core</span>, whose input is <span class="mono">RH.Stitch.TransferStep.widen_core_ge_three</span>, closed on 13 December from the ported proof of the Riemann hypothesis. That input is the photon-free positivity of the Weil form one window
   level up, at every level n ≥ 3. The rung D and the window level are tied by the Kerr fold, r₊/r₋ = D − 1: the touch angle ½ log(D − 1)
   is the half-width of a window of level x = D − 1. Sealed in Lean on photon-free windows: {top_txt}. The curve is the record's measured
   bottom λ(n) of the photon-free form (receipt <span class="mono">2026-11-01_widen_budget</span>, J = 80, dps 150,
@@ -578,7 +577,7 @@ def main():
   two ends already differ at a₃. As the level grows, the trace of the tower, tr T_n / g, goes to 1 at squares and to 0 elsewhere. The tower
   traces out ζ(2s), the ζ(2s) of the sealed RH.Paths.Scattering.rh_iff_zeta_two_mul. The reflection, the Fricke involution that sets each
   curve's root number, splits each non-square trace into two equal and opposite halves. The checks are quick tests, not receipts
-  (<span class="mono">{B['dir']}/</span>). The doors from the towers to RH are at the end of the Lean card. Each has an open input of RH strength.</p>
+  (<span class="mono">{B['dir']}/</span>). The doors from the towers to RH are at the end of the Lean card. Each takes a hypothesis of RH strength.</p>
   <div class="controls"><div class="ctl"><label for="bq">level q</label><select id="bq" class="btn"></select></div>
     <button class="btn" type="button" data-bq="23">23, Golay</button><button class="btn" type="button" data-bq="31">31</button>
     <button class="btn" type="button" data-bq="41">41</button><button class="btn" type="button" data-bq="167">167</button>

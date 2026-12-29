@@ -1,0 +1,331 @@
+# Lattices, codes and the shtuka’s ranks
+
+Even unimodular lattices, their Hecke steps, the codes under them, and what is known at ranks 16, 24 and 32.
+
+[The record](README.md) · [The front page](../../README.md)
+
+Drawn on the site: [The shtuka over ℚ](https://latticedefect.github.io/unified-field-lean/shtuka.html), [Codes: Hamming, Fano, Golay](https://latticedefect.github.io/unified-field-lean/codes.html), [Strings and M-theory](https://latticedefect.github.io/unified-field-lean/strings.html), [The doubling, the jitterbug, E₈](https://latticedefect.github.io/unified-field-lean/unfold.html).
+
+**On this page**
+
+- [A shtuka over ℚ](#a-shtuka-over-ℚ)
+- [The lattices in 2, 4, 8, 16 and 32 dimensions are one lattice doubled four times](#the-lattices-in-2-4-8-16-and-32-dimensions-are-one-lattice-doubled-four-times)
+- [The lattices](#the-lattices)
+- [The lattices from one bit](#the-lattices-from-one-bit)
+- [One inversion, from the universe to the codes to a + b = c](#one-inversion-from-the-universe-to-the-codes-to-a--b--c)
+- [The states of the tower are classified: one, two and twenty-four](#the-states-of-the-tower-are-classified-one-two-and-twenty-four)
+- [At rank 16 the gap is 691 times a count, and so is the mass](#at-rank-16-the-gap-is-691-times-a-count-and-so-is-the-mass)
+- [The mass formula divides the gaps](#the-mass-formula-divides-the-gaps)
+- [At rank 24 Leech is the one state with no roots, and it is the densest](#at-rank-24-leech-is-the-one-state-with-no-roots-and-it-is-the-densest)
+- [Hecke's theorem at every rank](#heckes-theorem-at-every-rank)
+- [The spectrum of a space is blind to the step; the spectrum of the step is not](#the-spectrum-of-a-space-is-blind-to-the-step-the-spectrum-of-the-step-is-not)
+- [At rank 32 the doubling and Frobenius split](#at-rank-32-the-doubling-and-frobenius-split)
+- [BW₃₂ is the tree's rootless lattice, with its 5-qubit Clifford symmetry](#bw-is-the-trees-rootless-lattice-with-its-5-qubit-clifford-symmetry)
+- [The Frobenius equation at rank 32, on every eigen-system theta sees](#the-frobenius-equation-at-rank-32-on-every-eigen-system-theta-sees)
+- [Eichler's commutation relation in degree one, proved from the lattices](#eichlers-commutation-relation-in-degree-one-proved-from-the-lattices)
+- [Eichler's relation in degree g, and CountCL as the Schottky form](#eichlers-relation-in-degree-g-and-countcl-as-the-schottky-form)
+- [The D₄-frames of E8 ⊕ E8 and D16⁺, and CountCL from the Ikeda input alone](#the-d-frames-of-e8--e8-and-d16-and-countcl-from-the-ikeda-input-alone)
+- [Theta functions, and what the plane forgets](#theta-functions-and-what-the-plane-forgets)
+- [The numbers of the cascade are counts](#the-numbers-of-the-cascade-are-counts)
+- [The fold of E8, and McKay's correspondence](#the-fold-of-e8-and-mckays-correspondence)
+- [E8 and Ramanujan's τ](#e8-and-ramanujans-τ)
+- [One change at the prime 2, on the Gaussian integers, the Hurwitz quaternions and the octavians](#one-change-at-the-prime-2-on-the-gaussian-integers-the-hurwitz-quaternions-and-the-octavians)
+- [The eight of E₈: three colours and time, each with a sign, and the projection into time](#the-eight-of-e-three-colours-and-time-each-with-a-sign-and-the-projection-into-time)
+- [The seed: ten glued triangles, shell 55 and spin 11/2](#the-seed-ten-glued-triangles-shell-55-and-spin-112)
+- [Objects the tree had written twice](#objects-the-tree-had-written-twice)
+- [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
+
+## A shtuka over ℚ
+
+A candidate definition: a lattice changed at one prime, balanced in degree with infinity as a
+place, with a Frobenius equation. It holds with no hypothesis at ranks 2, 4 and 8 (`RH.HurwitzShtuka.doubling_run`,
+`RH.AbsoluteShtuka.e8Shtuka`). The Frey curve's discriminant is the unbalanced case, and Szpiro's inequality is the
+bound on its imbalance (`frey_szpiro_legs`).
+
+## The lattices in 2, 4, 8, 16 and 32 dimensions are one lattice doubled four times
+
+`ℤ²`, `D₄`, `E₈`, and the Barnes–Wall lattices
+`BW₁₆` and `BW₃₂` stood in the tree as five constructions. Each is the double of the one before (`RH.DoublingLadder.doubling_ladder`): two vectors whose
+difference lies in the flipped lattice, where the flip `(a, b) ↦ (a + b, a − b)` done twice is multiplication by 2. One proof covers the four steps: in
+binary, a rung is a polynomial of degree 1 in the first digit and 3 in the second, and the flip lowers both by one. The shortest vectors of a double are the
+flipped shape twice and the pairs that differ by a flipped vector, and nothing else (`dbl_shell`); each has a full frame of `2n` partners, so
+4, 24, 240, 4320, 146880. Two digits stop being enough at 64 (`step_stops`). It is drawn in the
+[viewer](https://latticedefect.github.io/unified-field-lean/unfold.html). Nothing here joins this flip to the flip of a hole's horizons.
+
+## The lattices
+
+`ℤ`, `ℤ²`, `D₄`, `E8`, the Leech lattice and a tower to rank `8·4ⁿ` are built from the swap of the
+hole's two horizons, by tensoring and gluing (`RH.InversionPath.inversion_path`), and the gluing rule is the parity rule
+of gauge flux at a face (`four_cubes_glue`). The first way `E8` fails to be round is Ramanujan's `τ(n)`
+(`RH.LisiTriality.e8_defect_eq_tau_all`).
+
+## The lattices from one bit
+
+Tensoring the bit `0, 1, 2, 3` times gives `ℤ`, `ℤ²`, `D₄`, `E8`, with
+`2, 4, 24, 240` shortest vectors, and with the form `½ x·y` the determinant is one exactly at three
+(`RH.CodeDescent.units_tower`, `latDet_eq_one_iff`). Three copies of `E8` glued by a twist form an even unimodular
+lattice of rank 24 with no roots, and the fivefold turn of `E8` is such a twist while its threefold and sixfold
+turns are not (`RH.Turyn.leech_from_three_E8`, `RH.InversionPath.fiveTurn_isTurynTwist`). Four copies on the corners
+of a square give an even lattice of rank 32, determinant ±1, no roots; the twist drops out; the same step builds
+`E8` from four planes; it repeats to rank `8·4ⁿ` with the shortest vector doubling each time; and its corner rule is
+the parity rule of four SU(2) fluxes meeting at a face of the four-dimensional lattice (`twist_drops_out`,
+`cA_plane`, `e8_tower_min`, `four_cubes_glue`). For every prime `p ≡ 7 mod 8` the quadratic residues give an even
+unimodular lattice of rank `p + 1` (`RH.PrimeLadder.qr_evenUnimodular`).
+
+## One inversion, from the universe to the codes to `a + b = c`
+
+`r ↦ a²/r` exchanges the two horizons of any hole. The
+same map is the swap of the two sheets of Boyle and Turok's universe, the Frobenius swap `α ↦ q/α`, and the shift of a
+bit: the rows of OpenAI's one-bit tensor are exactly the characters of that swap
+(`RH.InversionPath.hole_is_inversion_character`). In the field with eight elements it is the twist that turns three
+Hamming codes into the Golay code, its transform is a Kloosterman sum, and each value counts the points of a curve within
+Hasse's bound (`golay_twist_counts_points`, `golay_twist_hasse`). On the modulus `−B/A` its quotient is the Frey curve of
+`A + B = C`, and in every odd characteristic the supersingular curves are exactly Frey curves at the roots of Deuring's
+polynomial (`frey_is_sheet_quotient`, `ss_cells_are_frey`). `RH.InversionPath.inversion_path` states the chain as one
+theorem of 44 parts.
+
+## The states of the tower are classified: one, two and twenty-four
+
+Every even unimodular lattice of rank 8 is
+`E8`; of rank 16 it is `E8 ⊕ E8` or `D16⁺`; of rank 24 it is exactly one of 24 lattices, over `ℚ` and over `ℝ`
+(`mordellRank8`, `wittRank16`, `RH.NiemeierClasses.niemeier`, `niemeierR`). The proofs have a theta half and a root
+half. The theta series with a harmonic weight is a cusp form of a weight in which there is none, so the roots are a
+spherical design and every root sees the same number of roots (`design_of_goodLat`, `roots_eq_of_root`). Then the
+roots are classified by their diagrams, and for that the tree proves that the connected positive definite
+simply-laced diagrams are `A_k`, `D_k`, `E₆`, `E₇`, `E₈`, for every number of nodes
+(`RH.WittRoots.Diagram.good_of_connected_posDef`). These are the states the step acts on, a 1 × 1, a 2 × 2 and a 24
+× 24 matrix at each prime, and at ranks 8 and 16 the tables are the genera of the actual lattices with every clause
+a theorem (`isGenusOfLattices_rank8`, `RH.PlaneJoins.isGenusOfLattices_rank16`).
+
+## At rank 16 the gap is 691 times a count, and so is the mass
+
+From Kneser's count and reciprocity alone, at every
+prime the walk between `E8 ⊕ E8` and `D16⁺` has the constants as its only vacuum and the spectrum `{0, 691 t(p)}`,
+`t(p)` a count of neighbours (`massGap16_of_ward`). Reciprocity is proved by double counting, with no group order
+computed (`recip_lattices`, `aut_ratio`). Siegel's mass formula holds for the actual lattices with no analysis:
+`1/|Aut(E8 ⊕ E8)| + 1/|Aut(D16⁺)| = 691/277667181515243520000` (`mass_formula_rank16_value`). The one input left at
+rank 16, `CountCL`, is exactly the statement that this gap is `(1 + p + p² + p³)(1 + p¹¹ − τ(p))`, and under it
+Ramanujan's `τ(p)` is read off one count of lattices (`countCL_iff_gap`, `tau_of_count`). At `p = 3` the count is
+made from the lattices themselves: `E8 ⊕ E8` has 4147200 neighbours in the class of `D16⁺`, which is what Chenevier
+and Lannes's formula `405 (1 + 3 + 9 + 27)(1 + 3¹¹ − τ(3))/691` gives (`genusNbr_three`).
+
+## The mass formula divides the gaps
+
+For any reciprocal gluing of a genus of lattices, the numerator of Siegel's
+mass divides the product of the gaps (`RH.ShtukaMassLaw.mass_dvd_cuspDet`). At rank 16 that numerator is 691: with
+Kneser's row sums and Chenevier and Lannes's eigenvalue as hypotheses, reciprocity gives `691 ∣ 1 + p¹¹ − τ(p)` for
+`p ≢ −1 mod 691` (`rank16_ramanujan`). At every prime, with no hypothesis, Ramanujan's congruence is
+`RH.RamanujanBlock.ramanujan_691_prime`, from modular forms.
+
+## At rank 24 Leech is the one state with no roots, and it is the densest
+
+From Leech a step at 2 leaves to the Golay
+lattice in 8292375 ways, and the Golay lattice returns in `2²⁴/2¹² = 4096` ways, one for each pattern of signs modulo
+the Golay code; Kneser's reciprocity `8292375 |Aut N(A₁²⁴)| = 4096 |Co₀|` has both counts from the lattices
+(`leech_row_golay`, `nbrS_eq_iff`, `isoNbrs_ncard`, `reciprocity_lattices`). Of the 24 lattices, the lattice packing
+reaches the optimal density exactly for the rootless one; a lattice with roots is at most `2⁻¹²` of it
+(`niemeier_optimal_iff`, `density_lt_of_rooted`). OpenAI's linear-programming bound is exact in dimensions 8 and 24,
+attained by the magic functions of Math Inc's proofs (`linearProgram_eight`, `linearProgram_twentyFour`). The kissing
+number in dimension 8 is at most 240 by Delsarte's polynomial run on the tree's own counting step
+(`kissingNumber_eight_le`), and the 240 roots of `E8` are a spherical design of strength exactly 7
+(`e8_isDesign_iff`).
+
+## Hecke's theorem at every rank
+
+For every even unimodular lattice of every rank, the rank is `8k` and the theta
+series is a modular form of weight `4k` whose coefficients count the vectors (`hecke_every_rank`). It is a polynomial
+in `E₄` and `Δ`, with no `E₆` (`theta_polynomial`). The counts in the first `n/24` shells decide every count, so two
+lattices of one rank with those shells empty have one theta series (`theta_extremal`). At rank 32 every lattice with
+no roots has the theta series of the Barnes–Wall lattice and exactly 146880 vectors of norm 4
+(`RH.ThetaEveryRank.rootless32`). The plane forgets all of this: a rootless lattice of rank 32 and its code lattice
+have theta series that differ by `64 E₄Δ`, and are one lattice once the plane is added (`plane_forgets_theta32`).
+
+## The spectrum of a space is blind to the step; the spectrum of the step is not
+
+`E8 ⊕ E8` and `D16⁺` have one
+theta function, so their two tori have one spectrum, yet the step at 2 has the eigenvalue 1800 on a function that
+tells them apart (`milnor_step`, `step_eigen`). At rank 24 each of the 23 theta functions of the lattices with roots
+is Leech's plus the contact number of the lattice's packing times `Δ`, the kissing number 196560 is `r(2) + 24 r(1)`
+in every class, and the theta function is Leech's exactly when the packing is the densest (`thetaForm_eq_contact`,
+`thetaForm_coeff_kissing`, `thetaForm_eq_leech_iff_optimal`).
+
+## At rank 32 the doubling and Frobenius split
+
+Construction A of the Reed–Muller code `RM(2, 5)` and of the
+quadratic-residue code on the 32 points of the projective line over `𝔽₃₁` are even unimodular lattices of rank 32
+with one theta function, and they are not isometric; the codes differ under every permutation of coordinates
+(`rank32_lattices_not_isometric`, `rank32_codes_differ`).
+
+## BW₃₂ is the tree's rootless lattice, with its 5-qubit Clifford symmetry
+
+Construction D on the Reed–Muller codes,
+`RM(1, 5) + 2RM(3, 5) + 4ℤ³²`, turned by `X + Z` on any one qubit (`√2` times the Hadamard gate), is exactly Koch and Venkov's
+`L32rm`, glued from `RM(2, 5)` (`RH.BW32Clifford.J_bwD`): the rank-32 lattice whose 146880 vectors the tree counted and whose 3617
+lock it put on the line is the Barnes–Wall lattice. Every permutation of the coordinates that keeps the code, and every sign change
+along a codeword, is a symmetry of every Koch–Venkov lattice (`glueL_perm`, `glueL_sign`); at `RM(2, 5)` these are the parabolic part
+of Nebe–Rains–Sloane's Clifford group: the 5-qubit Pauli group, faithful, with the commutation rule of `2₊^{1+10}`, the diagonal
+Clifford gates `(−1)^{q(x)}` for every `q ∈ RM(2, 5)`, and `AGL(5, 2)`. The two-qubit Hadamard `h ⊗ h = J₀J₁/2` is a symmetry because
+the identity holds at two qubits, `h ⊗ h (J₁d) = J₀d` (`hh_mem`); it exchanges `X` and `Z`. `J₀(L32rm)` is a copy of `√2·BW₃₂` strictly
+between `2L32rm` and `L32rm`, the same for every qubit and fixed by the Pauli group and by `h ⊗ h` (`flag_eq`, `flag_pX`, `flag_hh`,
+`ones_not_flag`). All of it from degree on the cube, with no computed certificate. The tree's `L32qr` has the same theta series and
+is not BW₃₂ (the catalogue's `Λ(QR)`, `|Aut| = 2²¹·3·5·31` against `2³¹·3⁵·5²·7·17·31`; the orders are the catalogue's, not proved here).
+
+## The Frobenius equation at rank 32, on every eigen-system theta sees
+
+A Kneser eigen-system of a genus of rank 32 whose theta
+series is not zero has one of two eigenvalue systems, by Eichler's commutation relation in degree one read at the coefficients
+1 and 2 (`RH.Rank32Node.visible_eig`): the photon's, the number of neighbours `[31]_p + p¹⁵`, or that of the Arthur parameter
+`Sym² Δ₁₅ ⊕ [29]`, `a₁₆(p)² − p¹⁵ + p + ⋯ + p²⁹`, with `a₁₆` the coefficients of `E₄Δ` (proved rational, `a16_cast`). Both have
+Galois representations of dimension 32, the second as `ρ ⊗ ρ` plus cyclotomic powers from Deligne's `ρ` for `E₄Δ`
+(`sym_rep`), so every visible eigen-system satisfies the Frobenius equation (`rank32_visible_holonomy`) and `GlobalHolonomy` at
+rank 32 is reduced to the eigen-systems theta does not see, the Siegel side (`globalHolonomy_rank32`). The gap between the two is
+`(1 + p¹⁵ − a₁₆(p))(1 + p¹⁵ + a₁₆(p))`, and the first factor is `3617/16320` times the number of vectors of norm `2p` of BW₃₂
+(`bw32_counts_gap`). Input named: Deligne's representation. Eichler's relation is proved for every genus realised by lattices
+(next item). At rank 24 the same reading gives Nebe–Venkov's second eigenvalue at 2, 4192830.
+
+## Eichler's commutation relation in degree one, proved from the lattices
+
+Take `ℤⁿ` with an even unimodular positive Gram
+matrix, `n` even, an odd prime `p` and `p ∤ m`. Summed over the nonzero isotropic vectors mod `p`, the Kneser neighbours have
+`(p − 1)(([n − 2]_p − 1) r(m) + r(mp²))` vectors of norm `2m` in all (`RH.EichlerProof.neighbour_sum`). The neighbour along `u`
+is the tree's `KneserData` for a lift with `(Gv)ᵢ = 1` and `vᵀGv ∈ 2p²ℤ` (`exists_lift`). Its vectors of norm `2m` are the old
+`x ⊥ u` and `1/p` times the new `z ∉ pℤⁿ` of norm `2mp²` on the line of `u` (`ncard_nbrShell`, from
+`RH.EichlerRelation.mem_L'_even_iff`). The two are counted the other way round. An old `x` is orthogonal to `p^{n−2} − 1`
+isotropic vectors: the odd quadric `x^⊥`, `card_isotropic_perp`, new to the tree. A new `z` lies on one line, with `p − 1` of
+them. So `EichlerOne` is a theorem for every genus whose classes and neighbour counts come from lattices
+(`eichlerOne_of_realization`), and the rank-32 node holds without it (`rank32_visible_holonomy_of_lattices`,
+`globalHolonomy_rank32_of_lattices`). The hypotheses are met at `E₈` (`gram_e8`, `neighbour_sum_e8`). The rank-32 genus itself
+is not built.
+
+## Eichler's relation in degree `g`, and `CountCL` as the Schottky form
+
+- *The count.* Take a lattice of integer vectors reduced mod an odd prime (`RH.EichlerProof.LatModP`) and sum over the
+  nonzero isotropic vectors mod `p`. The Kneser neighbours' `g`-frames with Gram `T` number `Σ_{x ∈ R(L,T)} λ(x̄) +
+  (p − 1)·#{z ∈ R(L, p²T) of rank one mod p}` (`LatModP.frame_sum`, from the tree's `tuple_mem_L'_iff_lift`). Here
+  `λ(x̄)` is the number of nonzero isotropic vectors orthogonal to the frame. For a nondegenerate frame it depends only on
+  the square class of `det T` mod `p` (`card_isotropic_perp_span`).
+- *On the rank-16 genus.* There is a Kneser step along every line, and Witt's classification is
+  `RH.WittSixteen.wittRank16`. The difference between `E8 ⊕ E8` and `D16⁺` of these sums is `(p − 1)(N(p) − 691 t(p))`
+  times the difference of their degree-`g` theta coefficients (`frames_eigen`).
+- *`CountCL`.* So `CountCL` for the lattices' own counts is equivalent to that difference being `(p − 1) μ₁₆(p)`, at any
+  `T` where the two theta series differ (`countCL_iff_frames`).
+- *At `D₄`.* The two theta series first differ at `D₄`. There the identity is the Hecke relation of the Schottky form, the
+  Ikeda lift of `Δ`. Explicitly, the rank-one frames of Gram `p²D₄` differ by `((τ(p) − 1)(1 + p + p² + p³) + p⁷ − p⁵)`
+  times the `D₄` difference (`schottkyEigen_iff_rankOne`).
+- *At `p = 3` it is a theorem.* It follows from the tree's lattice count `4147200` (`schottky_three`), and the factor is
+  `11984` (`rankOne_three`).
+- *Inputs named:* (S) the `D₄` difference (`ThetaFourDiffers`, proved: next item) and (I) the Ikeda eigenvalue
+  (`SchottkyEigen`).
+
+## The `D₄`-frames of `E8 ⊕ E8` and `D16⁺`, and `CountCL` from the Ikeda input alone
+
+- *The two counts.* `E8 ⊕ E8` has `7257600 = 480 · 56 · 270` `D₄`-frames (`RH.EichlerProof.rFrames_e8e8_D4`) and
+  `D16⁺` has `2096640 = 480 · 56 · 78` (`rFrames_d16_D4`).
+- *How they are counted.* If isometries carry one adjacent pair of roots to every other, the frames number
+  |roots| · |neighbours| · |completions of one pair| (`cnt4_eq`). For `E8 ⊕ E8` the isometries are the tree's certified
+  reflections (`RH.WittRoots.AutE8`: `level_zero`, `level_lo 1`). For `D16⁺` they are signed permutations of the
+  standard coordinates `±eᵢ ± eⱼ`, entered through the tree's frame `f_{2a} = e_{2a} ± e_{2a+1}` (`AutD16`). The tree's
+  480-root count identifies those coordinates with the lattice. The 56 and the 270 or 78 are kernel counts at one pair.
+- *What separates the lattices.* Both have 480 roots and 56 neighbours per root. They differ only in how an adjacent
+  pair completes to a `D₄`: 270 against 78. That gap, 192, is `|W(D₄)|`, and the difference of the counts is `480 · 56 · 192 = 5160960`.
+- *(S) is a theorem* (`thetaFourDiffers`). So `CountCL` for the lattices' own counts is equivalent to the Ikeda input
+  alone (`countCL_iff_schottkyEigen`). Explicitly, the rank-one frames of Gram `p²D₄` of `E8 ⊕ E8` exceed those of
+  `D16⁺` by `((τ(p) − 1)(1 + p + p² + p³) + p⁷ − p⁵) · 5160960` at every odd prime (`countCL_iff_rankOne`). At `p = 3`
+  the excess is `61848944640`, a theorem (`rankOne_three_value`).
+
+## Theta functions, and what the plane forgets
+
+For every binary code the theta function of its lattice is the weight
+enumerator at two Jacobi theta functions (`thetaA_eq_wEnum`, Broué and Enguehard's theorem), and for every doubly-even
+self-dual code it is a modular form (`thetaMF`). `E8 ⊕ E8` and `D16⁺` are not isometric, have the same theta function
+`E₄²`, and are one lattice at rank 18 (`theta_d16_eq_e8e8`, `theta_pair`). The theta function of the Leech lattice is
+`E₄³ − 720Δ`, as a function, with `(65520/691)(σ₁₁(m) − τ(m))` vectors in every shell (`theta_leechQ`, `leechQ_shell`),
+and every even unimodular lattice of rank 24 has `r(2) + 24·r(1) = 196560` (`lattice_shell_two`). Leech and `N(A₁²⁴)`
+are one lattice at rank 26 and their theta functions differ by `48Δ` (`leech_theta_contrast`): adding the plane forgets
+the theta function.
+
+## The numbers of the cascade are counts
+
+`196560, 4320, 240, 24, 12, 6, 2` are the shortest vectors of Leech,
+Barnes–Wall, `E8`, `D₄`, the face-centred cubic lattice, the hexagonal lattice and `ℤ` (`laminated_ladder_counts`).
+The Barnes–Wall lattice of rank 16 lies inside both `E8 ⊕ E8` and `D16⁺` (`rank16_rung`). `2160 = 16 · 135`, with 135
+the number of 2-neighbours of `E8` (`e8_second_shell`), and `196560 = 3 · 65520` with `3 = (1 + 2¹¹ − τ(2))/691`
+(`leech_65520`). The same number reads off any code: a doubly-even self-dual code of length 24 with `A₄` words of
+weight 4 and `A₈` of weight 8 has `2256 + 1024 A₄ + 256 A₈ = 196560`, so `A₈ + 4 A₄ = 759`, and Golay's 759 octads
+are the case with no word of weight 4 (`kissingNumber_eq_code`, `octads_add_four_tetrads`, `golay_octads`). `8 + 2`,
+`16 + 2`, `24 + 2` are the lattice of the M-theory walls, the rank-18 lattice and the rank-26 lattice
+(`three_rungs_plus_plane`).
+
+## The fold of `E8`, and McKay's correspondence
+
+Moxness's folding matrix sends the 240 roots of `E8` one to one
+onto two copies of the 600-cell, scaled by 2 and by `2/φ` (`fold_image`); the nine eigenvalues of the affine `E8`
+graph are the nine values of `2 Re q` on the 600-cell (`mckay_eigen`); the second shell splits as
+`120 · (1, 5, 6, 5, 1)` (`second_shell`). The swap of the two sheets under one code turns the Golay lattice into the
+Leech lattice, and the Riemann hypothesis is a statement about its shells, and that statement holds
+(`riemannHypothesis_iff_golayLock`, `RH.GolayTheta.golayLock`).
+
+## `E8` and Ramanujan's `τ`
+
+On every shell of `E8` the sum of `x₁⁸`, less its value for a round sphere, is
+`−(3/2)τ(n)` (`RH.LisiTriality.e8_defect_eq_tau_all`): the first way `E8` fails to be round is the cusp form `Δ`.
+`Δ` is `E8`'s theta series with a harmonic weight, and the Hecke operator `T(p²)` on it is the jitterbug motion
+between shells (`harmCoeff_eq`, `jitter_eq` in [TurokCmHartnollMp](../../Vendor/Whole/Dec18/TurokCmHartnollMp/)).
+
+## One change at the prime 2, on the Gaussian integers, the Hurwitz quaternions and the octavians
+
+Multiplying the
+lattice by `1 + i` gives a sublattice of index `2, 2², 2⁴` at ranks 2, 4 and 8, scaling the form by `½` restores the
+covolume, and each is the restriction of the next (`cd_ladder_two`, `octInfMod_balancedInf`). The Weil form of
+`ℚ(i)` is the explicit formula of the Gaussian shtuka (`weilFormK_eq`).
+
+## The eight of `E₈`: three colours and time, each with a sign, and the projection into time
+
+In each `D₄` of
+`D₄ ⊕ D₄ ⊂ E₈` the three legs of the `Gr(3, 6)` star are colours and the centre, moved by its legs, is time. The result is eight
+mutually orthogonal roots, `colour ± c` and `time ±`; Lisi's triality turns the colour planes `C₀ → C₁ → C₂ → C₀` and fixes the
+time plane (`RH.ColourTime.eight`). The centre itself is `(time − white)/2`, its shadow on the colours along `(1, 1, 1)`, and
+it measures the `(111)` layer of `RH.ColourStack`'s crystal (`lift_dot_node_height`). The triality average is the orthogonal
+projection of `ℚ⁸` onto the four directions `time ±` and `(111) ±`; it sends each colour to a third of the `(111)` axis, and
+on its kernel, the colour charge, triality turns by `120°` (`four_of_time`). `E₈` is positive definite, so this time is
+Euclidean; that the image is observed spacetime is a reading. Wired: the colour cycle is the `Gr(3, 6)` column shift
+(`colour_cycle_is_column_shift`), the glue roots carry both signs (`glue_signs`), and every shell of `E₈` is colour-blind
+(`colour_blind`, on `sum_e8ShellDbl_tri`).
+
+## The seed: ten glued triangles, shell 55 and spin `11/2`
+
+Triangles glued in zigzag have the Fibonacci numbers
+for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by `55 + 88φ = 11φ⁶`
+(`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and
+exactly `120 · 12 · 12` points of the shell lie in that window: an ordered pair of vertices of the icosahedron and a
+unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve
+vertices are the twelve contacts of the close packing at the jitterbug's golden stage (`vertex_contact`). Twelve
+states are a spin `6 − ½ = 11/2`, and pairs of them are the harmonics up to the eleventh (`pair_character`). Every
+sign character of the 120 unit icosians is trivial (`seed_no_sign`). At the cuboctahedron seven of the 144 patterns
+on pairs of vertices change sign under the cube's moves, and `144 − 7 = 137` (`central_seed`). The fold `s ↦ 1 − s`
+is a Wick turn done twice, and at 11 Frobenius is that fold on the Wick line while it keeps the two golden sides
+apart (`wick_twice`, `frobenius_folds_wick`, `eleven`). Why a mode with a sign should hold no share of light's
+coupling is put in, not derived, and 137 is not the measured number.
+
+## Objects the tree had written twice
+
+A scan found pairs of definitions in bodies of work that never cited each
+other, and proved them equal: the 't Hooft form of two twists and the cup square of a twist class (`kappa_eq_q`),
+with the theorem that a flat twisted field exists on `L⁴` exactly when the form is even and that an odd twist costs
+a fixed action (`flat_iff`, `hard_floor`); the light cone's eigenvalue and the Hecke eigenvalue of a zero
+(`lam_eq_heckePair`); the twelve plaquette letters of a time slice and the twelve contacts of the close packing
+(`letters_eq_cuboct`); the six contacts of the hexagonal packing and the three quark and three antiquark states
+(`A2shell_one_eq_states`). One inequality the Yang–Mills programme asked for is false for SU(2) at weak coupling on
+every lattice (`exchange_fails`).
+
+## Classical theorems first proved in Lean here
+
+Mathlib at the version used here had none of these.
+
+- The classification of the even unimodular lattices of rank 8, 16 and 24, by Mordell, Witt and Niemeier
+  (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`, `RH.NiemeierClasses.niemeier`).
+- The Leech lattice has 196560 shortest vectors, classified into its three shapes (`leechMin_ncard` in
+  [LeechLattice](../../Vendor/Whole/Dec14/LeechLattice/LeechLattice.lean)), on Math Inc's port.
+- Reed–Muller duality and minimum weight for every `r` and `m` (`RH.CodeDescent.rm_dual`, `rm_minWeight`); Turyn's
+  construction of the Golay code (`RH.Turyn.golay_from_tensor`); the Riemann hypothesis for the zeta functions of the
+  Hamming and Golay codes.

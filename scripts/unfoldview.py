@@ -84,7 +84,7 @@ table.cd th{{color:var(--muted);font-weight:600}}
   <b>The quarter turn.</b> The <span style="color:#3b6fe0">flipped shape stays</span> in the old directions, and a
   <span style="color:#f58231">copy of it swings</span> a quarter turn into the new ones. Halfway between, at 45°, the
   <span style="color:#2f9e44">unflipped shape opens out</span>: each old arrow u meets the 2n arrows w that differ from it by the flipped lattice.
-  Nothing else is as short. So k arrows in dimension n become k + k + 2n·k in dimension 2n.</p>
+  Nothing else is as short. From dimension 2 on, k arrows in dimension n become k + k + 2n·k in dimension 2n.</p>
   <div class="controls"><div class="ctl"><label for="oD">dimension <b id="oDv"></b></label><input id="oD" type="range" min="0" max="6" step="0.002" value="4"></div>
     <button class="btn" id="oprev" type="button">◀ step</button><button class="btn" id="oplay" type="button">Play 0 → 32</button><button class="btn" id="onext" type="button">step ▶</button></div>
   <div class="ostrip" id="ostrip"></div>

@@ -45,7 +45,7 @@ BODY = r'''
   <div class="chart"><h4>The product of N<sub>p</sub>/p over the primes p up to X</h4><div class="cap">Both scales are logarithmic, across in log X, so a power of log X is a straight line and the rank is its slope</div><div id="prod"></div><div class="key" id="prodk"></div></div>
   <p class="lede" style="margin-top:14px">The theorem is about L(E, s) itself. It is a sum over all n that converges fast at s = 1, so its Taylor coefficients there can be computed on this page. A computation can only say that a coefficient is very small. That it is exactly zero, the right number of times, is what the theorem says ({{order_curveL_eq_finrank}}).</p>
   <div class="card" style="overflow-x:auto"><table class="n" id="tay"></table></div>
-  <p class="note">Coefficients marked “sign” vanish because the functional equation of L(E, s) has sign −1. The sign is always (−1) to the rank ({{sign_eq_neg_one_pow_rank}}).</p>
+  <p class="note">Coefficients marked “sign” vanish because of the sign of the functional equation of L(E, s): sign −1 kills the even coefficients, sign +1 the odd ones up to the rank. The sign is always (−1) to the rank ({{sign_eq_neg_one_pow_rank}}).</p>
 </section>
 
 <section id="height-s">

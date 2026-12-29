@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""scripts/viewer.py — write dag/viewer/index.html, a self-contained clickable view of the proof DAG.
+"""scripts/viewer.py — write dag/viewer/graph.html, a self-contained clickable view of the proof DAG.
 
 Reads dag/routes.jsonl (`lake env lean scripts/routes.lean`), dag/graph.jsonl (`lake env lean scripts/graph.lean`) and
 dag/nodes.yaml (registry prose only). Status (open / sealed / live / door / used by) comes only from the two Lean files;
@@ -488,14 +488,14 @@ def main():
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     html = TEMPLATE.replace('/*__DATA__*/', blob)
     os.makedirs(P('dag', 'viewer'), exist_ok=True)
-    out = P('dag', 'viewer', 'index.html')
+    out = P('dag', 'viewer', 'graph.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(html)
     print(f'viewer: {len(by)} statements + {len(IG)} intake theorems ({data["counts"]["intake_doors"]} intake doors), '
           f'{data["counts"]["edges"]} direct edges, {data["counts"]["doors"]} doors, '
           f'{data["counts"]["open"]} open; {len(Y)} registry entries; '
           f'{missing_graph} statements missing from graph.jsonl (rerun scripts/graph.lean if > 0); '
-          f'wrote dag/viewer/index.html ({os.path.getsize(out) // 1024} KB)')
+          f'wrote dag/viewer/graph.html ({os.path.getsize(out) // 1024} KB)')
 
 
 TEMPLATE = r'''<!doctype html>

@@ -1,0 +1,587 @@
+# Gravity and the waves
+
+From Einstein’s equations to quantum waves near a singularity, black holes, and the two statements of quantum gravity.
+
+[The record](README.md) · [The front page](../../README.md)
+
+Drawn on the site: [Quantum gravity: Root I and Root II, in 3D](https://latticedefect.github.io/unified-field-lean/roots.html), [Hartnoll and Yang](https://latticedefect.github.io/unified-field-lean/hartnoll.html), [Boyle and Turok](https://latticedefect.github.io/unified-field-lean/turok.html), [Penrose](https://latticedefect.github.io/unified-field-lean/penrose.html), [Hysteresis and condensation](https://latticedefect.github.io/unified-field-lean/hysteresis.html).
+
+**On this page**
+
+- [Gravity](#gravity)
+- [Hecke operators from Einstein's equations](#hecke-operators-from-einsteins-equations)
+- [Waves on the modular table, and an answer to a question of Hartnoll and Yang](#waves-on-the-modular-table-and-an-answer-to-a-question-of-hartnoll-and-yang)
+- [No mass escapes to the cusp](#no-mass-escapes-to-the-cusp)
+- [Both open targets stop at one wall: the coupling has to run with the scale](#both-open-targets-stop-at-one-wall-the-coupling-has-to-run-with-the-scale)
+- [What the running has to be, on both sides](#what-the-running-has-to-be-on-both-sides)
+- [Root II with the circle's average treated apart](#root-ii-with-the-circles-average-treated-apart)
+- [The limit of the lattices of the whole metric exists](#the-limit-of-the-lattices-of-the-whole-metric-exists)
+- [The flip is the energy](#the-flip-is-the-energy)
+- [Heat, entropy, the gap and the area law are one inequality](#heat-entropy-the-gap-and-the-area-law-are-one-inequality)
+- [The torus of a universe carries the Eisenstein lattice, and a prime's hole is a closed orbit of the table](#the-torus-of-a-universe-carries-the-eisenstein-lattice-and-a-primes-hole-is-a-closed-orbit-of-the-table)
+- [The black hole of a prime, with its thermodynamics](#the-black-hole-of-a-prime-with-its-thermodynamics)
+- [The horizon equation is a Hecke factor in every dimension](#the-horizon-equation-is-a-hecke-factor-in-every-dimension)
+- [Hysteresis: the spectral gap is the width of the loop](#hysteresis-the-spectral-gap-is-the-width-of-the-loop)
+- [Bose condensation sits on the edges of the band](#bose-condensation-sits-on-the-edges-of-the-band)
+- [The light cone of a prime](#the-light-cone-of-a-prime)
+- [Mass is the turning of the charged part round the Higgs value](#mass-is-the-turning-of-the-charged-part-round-the-higgs-value)
+- [Entropy](#entropy)
+- [The Ricci flow of a closed universe is Einstein's equations in imaginary time, and its universes are modular](#the-ricci-flow-of-a-closed-universe-is-einsteins-equations-in-imaginary-time-and-its-universes-are-modular)
+- [What a closed universe that pauses forever would be](#what-a-closed-universe-that-pauses-forever-would-be)
+- [A horizon is one sign](#a-horizon-is-one-sign)
+- [Penrose, three times](#penrose-three-times)
+- [Coley's open problems, stated against the tree](#coleys-open-problems-stated-against-the-tree)
+- [A de Sitter vacuum, certified](#a-de-sitter-vacuum-certified)
+- [One crystal's colours, read at one time and over all times](#one-crystals-colours-read-at-one-time-and-over-all-times)
+- [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
+
+## Gravity
+
+Hecke operators are derived from Einstein's equations: the degree-`p` covers of the symmetry torus of a
+solution are again solutions, and summing over them is `T_p` (`coverOp_eq_heckeOp`). From the vacuum equations to the
+Hecke waves on the modular table is one theorem (`RH.GravityLaw.Root.RootI`), and every step of it is here:
+- near its singularity every homogeneous vacuum universe of Bianchi type IX, rescaled, has along a subsequence a
+  billiard on the modular table as its limit (`approach`, `table_of_bianchiNine`), and the walls come out of the
+  quantised constraint (`quantum_walls`);
+- the Wheeler–DeWitt solutions evolve unitarily in the time `log s`, with Born's probability and an energy bounded below
+  (`born_probability`, `energy_spectrum`); the square of the evolution's generator is the table's Laplacian less a quarter, as
+  operators with their domains, the walls of the quantised constraint give its resolvent, and every state of finite energy,
+  not only a finite sum of waves, solves the Wheeler–DeWitt equation `(∂_τ² + Δ − ¼)Φ = 0` (`generator_sq_all`,
+  `walls_resolvent`, `wheelerDeWitt_all`, `RootI_quantised`; left, row B3: that the whole equation with the walls' potential
+  follows this evolution at late times); for `N` points of space the Hamiltonian is self-adjoint with a simple lowest
+  state, and the points decouple at the singularity (`many_points`, `many_points_vacuum`);
+- a cover of degree `N` multiplies Planck's constant and the circle by `N`, and the Hecke operators act on the
+  observables with Hecke's own multiplication law (`flow_degree`, `heckeObs_mul`);
+- the `L`-function of a wave is its transform in area time over the covers, and the critical line is the sphere `r = a`
+  inside the hole, strictly between the horizons (`wave_laplace`, `critical_radius`); light is boosted between the
+  horizons and mass is rotated (`horizonBoost_multiplier`, `matter_rotation`);
+- Hawking's radiation comes out of the Kerr metric with the Planck law at `T = κ₊/2π` (`hawking_metric`); the
+  Myers–Perry holes solve the vacuum equations in every even dimension (`myersPerry_solution`); the weak field has spin 2
+  and Newton's law;
+- on the classical side, Mayer's transfer operator has determinants whose product is Selberg's zeta function, every
+  wave is a zero of one of them, and the odd trace formula holds (`waves_and_cycles`, `odd_trace_formula`).
+
+## Hecke operators from Einstein's equations
+
+A space-time with two commuting symmetries carries a torus. Its covers of
+degree `p` are again solutions of Einstein's equations, `log p` earlier in time, and the sum of a wave over them is the Hecke
+operator at `p`. The sum over all covers is the wave times its `L`-function (`coverOp_eq_heckeOp`, `wave_cover_sum` in
+[GravityLaw](../../Vendor/Whole/Dec24/GravityLaw/)). The whole chain from the vacuum equations to the Hecke waves is one theorem
+of 45 clauses (`RH.GravityLaw.Root.RootI`).
+
+## Waves on the modular table, and an answer to a question of Hartnoll and Yang
+
+Odd Maaß waves that are Hecke
+eigenfunctions at every prime exist, proved from Mathlib's definitions with no trace formula
+(`RH.BilliardBound.exists_hecke_wave`). The project has their Fourier coefficients, Hecke's recursion, the
+functional equation, the Euler product and the Rankin–Selberg pole, and proves that no such wave's `L`-function is a
+product of two shifted zeta functions, and that its local characters never glue to one global character
+(`RH.BilliardBound.HeckeWave.no_eisenstein`, `no_global_character`), the question of their equation (117). Under
+Ramanujan's bound for the wave, the mean of `cos 2θ_p` over the primes is `−½`, the Sato–Tate value
+(`RH.PrimeLayer.mean_cos_two_theta`).
+
+## No mass escapes to the cusp
+
+Soundararajan's theorem is proved for the odd Hecke waves of the table: the mass of a
+wave above height `Y` is at most `2³² Y^{−1/4}` of its mass, from a bound on the partial sums of `|b(n)|²` for any
+sequence with Hecke's recursion (`mass_ratio`, `cusp_le`, `noEscape`); three independent checks confirmed it. No bound
+on the size of the coefficients is used, so it does not wait for Ramanujan's conjecture. The rate is weaker than the
+published `(1 + log Y)/√Y` and says nothing below `Y = 2¹²⁸`; the limit is what is needed. With it the classical limit of the waves
+follows from Lindenstrauss's theorem as published, and from nothing else (`limitsAreArea_of_vague`,
+`que_of_limitsAreArea`); that statement is equivalent, with nothing assumed, to quantum unique ergodicity and to the
+bare existence of the limits (`limitsAreArea_equivalents`). The arithmetic half of no escape also holds, with one
+constant, for every eigenform of Eichler's link at every spin (`link_mass_ratio`).
+
+## Both open targets stop at one wall: the coupling has to run with the scale
+
+For Yang–Mills a box that meets the
+one-box criterion has a side above `(β/(80(2 log β + 58)))^{1/4}` for SU(2), so no fixed box serves weak coupling
+(`side_ge_two`, `fixed_box_fails`). For the quantised metric a limit field forces the gap of the lattice to close
+like `1/n` (`gap_closes`), and with the fluctuations suppressed the limit stands still (`still_weak`). For
+insertions of bounded slope this is a window: the renormalisation has to tend to zero, so the unrenormalised lattice
+is excluded, and it cannot fall faster than `1/n²` (`core_Z_zero`, `no_core_one`, `core_window`). A field with light
+cones needs heat that is not bounded in the number of points (`core_window`). Where `Z` stays above a positive
+number the reason is that a bound would make every state made by insertions the same state, a universe with nothing
+in it (`heat_unbounded_of_field`, `collapse_of_uniformEnergy`). A gap uniform in lattice units and a continuum limit
+with something in it exclude each other at a fixed coupling, for the circle of tables and for the Yang–Mills lattice
+alike (`ym_uniformTime_trivial`). In the picture's words: the rapidity of the step has to depend on the scale.
+
+## What the running has to be, on both sides
+
+For the quantised metric it runs to zero, at every time. If the
+lattices have limit fields, and the insertions are as steep as the window allows, then the gap of the evolution is
+bounded in the number of points, and the coupling factor `Z → 0` follows from the rest of the statement instead of
+being asked for (`gap_le_scale`, `rate_gap_bounded`, `Z_zero_normalised`, `renWindow_iff_of_limits`). That
+normalisation has a price: put on an observable that stays above a positive constant, with nothing subtracted, it
+leaves no limit field (`not_hasFields_scaled`), so the part of the field that is constant round the circle has to be
+treated apart from the waves. These are necessary conditions, and no limit field with the light cones is known. For
+Yang–Mills the blocking and the running nearly cancel, and the difference matters. Along a family that runs as
+OpenAI's does, `a · 2^{32β/C}` tends to infinity, `C` the Casimir of the adjoint (`blocked_length_unbounded`). By a
+hand expansion of the block step `32β/C` is the number of doublings down to strong coupling, `1.03` times what
+asymptotic freedom allows; for SU(2) Lean has it as an upper bound (`steps_sharp`). So a comparison that loses a
+bounded amount over all its doublings gives a gap at each coupling and still not the gap of the continuum.
+
+## Root II with the circle's average treated apart
+
+`RootIISplit` is that statement, written out: fields of bounded
+slope against any test function carry the average and the classical limit, and steeper fields, up to `C/√(ħZ)`, are
+tested only against functions of mean zero round the circle, so a constant test function never meets them
+(`not_adm_constTest`). It is not known to be satisfiable. It still forces `Z → 0` and a gap of the evolution bounded
+in the number of points (`split_Z_zero`, `split_root_gap_bound`), and it moves the difficulty to one quantity: the
+fields of bounded slope can follow a solution that moves only if the heat of the made states grows at least like
+`1/(ħZ)`; with less heat there are no data, whatever the steeper fields do (`split_no_small_heat`). So what binds
+Root II is the size of the heat on the lattice. Two choices of the statement are settled. Tying the steep fields to
+the plain ones by exactly `1/√Z` leaves no data at all, with no hypothesis: once the waves are normalised to have a
+limit, the plain field has no waves left to follow a classical wave round the circle (`not_rootIISplitTied`); so the
+steep fields have to be a family of their own. The heat floor holds in the forms the argument allows, at one of
+finitely many small `ħ` for all large `n` (`split_heat_floor`), and from above the heat is at most of the size
+`(n + 1)²` (`split_heat_square`). From the thermal side, with `Z` bounded below, so not in Root II's window: at late
+times and below a fixed temperature the thermal states fall onto the lowest state exponentially in the number of
+points, and at a fixed inverse temperature and weak coupling the points' entropy wins and the lowest state is lost
+(`thermal_collapse`, `thermal_weight_tendsto_one`). Where the heat sits is now partly known. On the free linear
+lattice it is of the size `log n` and lies in waves shorter than any fixed wave; at `ħZ` of the size `1/log n` the
+heat floor holds, and still a field smeared with bounded weights neither moves nor fluctuates (`heat_short`,
+`log_point`, `long_dead`). Over the time `t` the expansion pumps no wave by more than the Wick distance `t/2` of the
+Hecke step at `Q = e^t`: `1 + 2·occ ≤ cosh t`, the least bound with no frequency in it, and the survival amplitude
+is at least `2√Q/(Q + 1)` (`pump_le_cosh`, `occ_isLUB`, `survival_ge_wick`; identities of hyperbolic functions on
+top of two facts about the mode, no Hecke operator acts on a mode). On the interacting lattice an insertion adds no
+classical energy to states whose classical energy is bounded (`split_insertion_free`), both signs of a kick cost the
+lowest state the same (`enN_kick_sign`), the evolution alone gives at most the drop of the lowest energy
+(`heat_ceiling`), and an insertion stands still when the gradient of the made states along it vanishes, with no
+energy in the hypothesis (`comm_exact`, `still_of_dirQuiet`, `core_dir_moves`). Together they leave the evolution
+between the insertions as the place a moving field's energy would have to come from: a reading, not a theorem, and
+no input of Root II is discharged. At a prime `p` one touch, the time `log p`, flips no wave more than
+`(p − 1)²/(4p)`, the boost of the vacuum's Hecke value `p + 1`, which bounds the boost of every wave; Ramanujan's
+bound is that every wave's boost is at most zero (`touch_heat`; that clause is the definition rewritten). The mode
+over the time `t` is one of Penrose's benches in `SL(2, ℝ)`: its flips are its distance from a rotation and lie
+between the boost of its trace and the vacuum's boost (`occ_eq_zero_iff_rotation`, `bench_chain`). On the lowest
+state the energy of a kick and the speed it gives an insertion are exact, and an insertion on the table moves at
+every number of points (`enN_kick_eq`, `kick_speed_heat`, `kick_moves`); nothing there is uniform in `n`, and the
+open input it exposes is a lower bound, uniform in `n` and as `Z → 0`, of the mean square gradient of an observable
+in the lowest state. The amplitude work's wavefunction bounds the made states: for a state with weights `P_k` on the
+levels, `Σ P_k/(h_k + X)` lies between the one-site wavefunctions `1/(X + heat)` and `1/X`, and the edge of a
+two-site wavefunction is a mode in imaginary time whose energy is its frequency (`psi_le_madeAmp`, `madeAmp_le`,
+`integral_two_site`).
+
+## The limit of the lattices of the whole metric exists
+
+For the quantised Gowdy metric, the evolution of the
+lattice with a time-dependent coupling is unique and commutes with the translations of the circle (`flow_unique`,
+`flow_translation`). Under one uniform bound, along every sequence of lattices a subsequence of all the correlations
+converges to a field on one Hilbert space with a continuous group of all rotations of the circle (`exists_isLimit`).
+With the coupling `Z = 1/(1 + ħ(n + 1)²)` that bound holds and the limit field exists with nothing assumed
+(`gowdy_limit_weak`); its light cones are what is missing. For two or more points the lowest state is not followed
+by the evolution (`lowest_not_followed`), and the time after which the points decouple cannot be uniform in their
+number for states (`no_uniform_time`).
+
+## The flip is the energy
+
+On the lattice of the quantised metric the energy above the lowest state, the heat, is
+the sum over the levels of their height times the probability of having flipped into them, and it changes at the
+rate `−2(⟨V⟩ − ⟨V⟩_lowest)` times the coupling: a first law, with the lowest state's share as work
+(`gowdy_first_law`). A state in the lowest level has flipped within every later interval (`flips_at_once`). The
+circle of tables has a transfer operator in the space direction at every coupling, so its partition function on `N`
+tables is the trace of an `N`-th power (`spaceSpectral`). The energy is the metric: the lattice's mean `λ` obeys the
+law of the classical `λ` in expectation, and in the direction in which the torus of symmetry grows the circle grows
+at the rate `(energy density − 1)/2` (`lattice_lambda_law`, `circle_expands`). Energy on the quantised lattice
+moves no faster than light in the metric, by one identity of the table, `|∇ d²| = 2d`: the weighted energy of the
+uncut lattice grows by at most the factor of the classical wave map (`eikonal`, `gowdy_energy_le`).
+
+## Heat, entropy, the gap and the area law are one inequality
+
+On the lattice, for every number of points and every
+state, the entropy of the flips is at most the heat over the temperature plus the logarithm of the partition
+function, and that partition function is the one the gap is read from (`flipEntropy_le`, `thermZ_eq`). Equality
+holds exactly in the thermal states (`flipEntropy_eq_iff`), where `dQ = T dS` plus the work of the running coupling
+(`gowdy_thermal_first_law'`); the hole's `βM − I = A/4G` has the form of that equality for the anti-de Sitter hole
+(`hole_pair`). What the two share is the Legendre relation, and the bodies are proved not to be the same one
+(`hole_not_thermal`). The temperature is the Euclidean time of the box. Refining the lattice does not make more
+flips, it makes each one cost more: on the free lattice the number of flips, their entropy and the probability that
+nothing has flipped are bounded for every number of points, and the heat grows like `log n` (`flips_not_heat`).
+There the flip of a mode is Bogoliubov's number, its heat is its frequency times that number, and
+`dQ = Σ T dS + Σ B dW` holds at every time (`modes_first_law`). At a temperature the lattice's heat and entropy are
+bounded for every number of points, with the densities `(π/6)T²` and `(π/3)T` over the speed on a long circle
+(`thermal_uniform`, `thermal_density`). So three energies of one lattice behave differently as it is refined: the
+zero-point energy grows at least like `n` (`zero_point_ge`), the heat of the evolved lowest state like `log n`, the
+thermal heat not at all. The rate of the flips is the surface gravity by a theorem: the height of the hole's shape,
+a point of the table, goes like `e^{κ₊ r*}` in the tortoise coordinate, and `κ₊` is the only rate for which that
+holds (`flip_rate_outer`, `tortoise_rate_is_gravity`).
+
+## The torus of a universe carries the Eisenstein lattice, and a prime's hole is a closed orbit of the table
+
+In a
+Gowdy space-time the length of the period `(m, n)` of the symmetry torus is `e^{−τ}` times the form `|mz + n|²/Im z`
+at the shape `z` of the universe, so the Epstein zeta function of the torus is `2e^{sτ} E*(z, s)`, and the same
+holds inside the rotating hole (`quad_torus`, `torusEpstein_gowdy`, `hole_torus`); at the corner `ρ` the torus is the
+hexagonal lattice (`corner_rho`). The closed path of the hole of a prime is a closed orbit of the modular table, with
+its own term in the trace formula of the odd waves, and distinct primes have distinct periods; the cycle of the hole
+of 3 is not primitive (`hole_orbit`, `hole_trace_term`, `period_injective`, `not_primitive_three`). At every prime
+the orbit turns once, twice or four times, decided by a Pell equation over `ℚ(√p)` (`hole_turns`).
+
+## The black hole of a prime, with its thermodynamics
+
+A Hecke value `λ` at `q` is the Kerr hole of mass `λ/4` and
+spin `√q/2`. With real horizons its Cardy entropy is a quarter of its horizon area
+(`RH.FabricEntropy.cardy_eq_area`, with the area taken from the metric in `RH.GravityLaw.Horizon`), and the product
+of the two horizons' entropies is `(2πJ)²`, because `αβ = q` (`entropy_product`). At the trivial eigenvalue
+`λ = q + 1` its left and right temperatures, times `2π`, are the `cosh` and `sinh` of the rapidity `½ log q`
+(`RH.KerrCFT.photon_temps`). Hawking's first law holds along the family of holes indexed by dimension
+(`RH.HawkingRungs.first_law_high`); that family is the family of black holes in five-dimensional anti-de Sitter
+space, with the Hawking–Page point at dimension 4 (`kap_eq_ads`, `hawkingPage_photon_rung`); the hole is cold
+exactly where `Re s = ½` (`cold_rung_wired`); and a zero `½ + iγ` is the cold hole spun past extremal by `γ`
+(`zero_rest_hole`). Between its horizons the hole's torus traces a path on the modular table whose inner end is the
+degree-`p` cover of the outer (`RH.GravityLaw.KerrTorus.kerr_interior_torus`, `inner_horizon_cover_rung`).
+
+## The horizon equation is a Hecke factor in every dimension
+
+For the Schwarzschild hole of anti-de Sitter space in any
+dimension the horizon equation is `1 − λρ + qρ² = 0` (`RH.HorizonHecke.horizon_is_hecke_factor`). The small and the large
+hole at one temperature are exchanged by `s ↦ 1 − s`, the minimum temperature is Ramanujan's bound, and the Hawking–Page
+point is the trivial eigenvalue `q + 1`. The slope of the hole's free energy is that factor
+(`RH.HorizonFreeEnergy.hasDerivAt_offShell`), and the free energy is the Einstein action of the solution
+(`tendsto_action_sub`, `entropy_of_action` in [AdsHole](../../Vendor/Whole/Dec24/GravityLaw/AdsHole/)).
+
+## Hysteresis: the spectral gap is the width of the loop
+
+The free energy of the anti-de Sitter hole held at the
+temperature `λ` has one well (thermal AdS) for `λ ≤ 2√q` and two for `λ > 2√q` (`RH.Hysteresis.single_well`,
+`double_well`, `bistable_iff`); the hole's well lies above thermal AdS exactly below `q + 1` and is level with it
+there (`metastable_iff`, `coexistence`). So the band in which the system remembers its phase is exactly
+`2√q < λ < q + 1` (`band_eq`), the gap between Ramanujan's bound and the trivial eigenvalue, `(√q − 1)²` wide; in
+the spectral parameter it is `½ < s < 1` (`window_is_strip`), and the free energy of the lower well has a corner at
+`q + 1`, slope `0` below and `−1/(d − 1)` above (`latent`, `not_differentiableAt`). On the fold ladder the band with
+its upper edge is the corner `2 < D ≤ 4` where `rh_iff_corner` puts RH (`rh_iff_band_rungs`), and the gauge theory
+on `S³` closes the loop: the Polyakov loop's mass ends the confined well at `D = 4`, the pole (`rung_confined_iff`,
+`ladder_loop`). Ramanujan's bound leaves one well (`ramanujan_one_well`; at level 167, `cusp_one_well_167`): no cusp
+form that satisfies Ramanujan's bound holds a metastable hole.
+
+## Bose condensation sits on the edges of the band
+
+The charged primon gas of `λ` converges exactly while its fugacity is
+below the small hole, the barrier between the two wells, and on that side it is the reciprocal of the hole's force
+(`RH.Hysteresis.gas_condenses_at_barrier`, `force_mul_gas`); the gas of the wave at `σ` condenses at `s = σ`, inside the strip
+exactly when its hole is metastable (`gas_strip`, `onset_in_band_iff`). A spectrum with the vacuum `q + 1` and the rest within
+Ramanujan's bound condenses onto the vacuum as it cools, in the sense of the Yang–Mills box's `RH.Condensation.Condensed`, with
+uncondensed fraction `(h − 1)(2√q/(q + 1))^(2n)`, the ratio of the band's ends (`vacuum_condenses`, `vacuum_purity`); and the
+winding mode of the gauge theory on `S³` condenses at the photon rung (`hagedorn_bose`).
+
+## The light cone of a prime
+
+`Re s = ½` holds exactly when `p^s + p^(1−s)` is real with square at most `4p`: the
+mode is inside the light cone, with no boost (`RH.LightCone.re_half_iff_confined`). Inside the cone the sum of a
+wave over the covers of a universe grows no faster than the wave decays (`RH.PrimeLayer.cone_iff_balanced`). The
+zeta function is its first layer times deeper layers that are analytic down to the critical line (`zeta_layers`,
+`deepSum_differentiable`).
+
+## Mass is the turning of the charged part round the Higgs value
+
+For SU(2) with a Higgs value at the angle `a` of
+the torus, the part of the field along the Higgs direction, the light, is unchanged, and the part across it, the
+`W`, turns by `2a` and has squared mass `4 sin² a` (`ad_cartan`, `massSq_eq`). The `W` is massless exactly at the
+centre `±1`, and the Higgs value has a vortex partner exactly where the mass is greatest (`massless_iff_central`,
+`vortex_iff_heaviest`).
+
+## Entropy
+
+On every reversible walk the rate of the relative entropy is an explicit sum of squares, so the second law
+is an identity, and a gap is a lower bound on entropy production (`YangMills.Walk.hasDerivAt_R`,
+`loss_log_le_dissipation`).
+
+## The Ricci flow of a closed universe is Einstein's equations in imaginary time, and its universes are modular
+
+For a closed universe with three sides the force that accelerates the sides in Einstein's vacuum equations is their
+velocity in the Ricci flow; along the flow the universe never becomes less round, and positive curvature lasts less
+than `3/2R(0)` (`isRicciFlow_still_iff`, `aniso_antitone`, `universe_life`). On its faces the flow is the
+Darboux–Halphen system, and the faces give `e₂, e₄, e₆, δ` with Ramanujan's identities, `e₄ = 0` exactly when the
+universe is round and `δ = 0` exactly when two sides are equal (`halphen_of_force`, `ramanujan_of_halphen`). Every
+universe with three different sides is, for its whole life, the universe of the theta functions read through one
+Möbius map of the time, and the order of its sides never changes (`every_universe_modular`, `ricci_flow_whole_life`,
+`order_kept`). Its faces are a triple `A + B = C` whose Frey curve has discriminant `δ/64`, and for the theta
+universe `δ` is Ramanujan's `Δ` (`delta_eq_frey`, `theta_delta`); with the flow time as a fourth direction the space
+is Ricci-flat (`flow_ricci_flat`, `modular_ricci_flat`); and the squared sides solve Einstein's equations with the
+force reversed (`flow_mixmasterAt`). As three layers of a stack the faces have the structure factor
+`F = p + ωq + ω²r`, with `E₄ = 64|F|²`, `F³ = −E₆/512 − i(3√3/2)h` and the handedness `h = (p − q)(q − r)(r − p)`;
+the flow keeps the sign of `h` for the whole life, and each generator of the modular group exchanges two layers
+(`e4_eq_factor`, `factor_cube`, `handedness_kept`, `hand_flips_S`). A Myers–Perry hole stands still under the flow,
+the clock on its horizon stops, and its horizon is a time crystal with one rate and a time quasicrystal with two
+incommensurate ones, the same at every scale at the golden ratio and never closing at the logarithms of the primes
+(`stands_still`, `clock_stops`, `time_crystal`, `time_quasicrystal`, `golden_every_scale`, `prime_hole`). Its
+temperature comes from the metric for any spins, the same at every latitude (`temperature_from_metric`). A push away
+from such a hole is another matter: at its own temperature and rates it is never at the bottom of its free energy,
+one direction, its size, always leads down (`RH.HoleDirections.size_direction`), and equal spins in `n` planes stay
+together only as long as the spin is less than the radius; at `b = r`, in every even dimension, the number of
+directions that lead down goes from `1` to `n`, and to `n²` if the planes may turn (`count`, `countH_fast`). Read
+each plane as its plaquette `U`: equal spins hold exactly while `½tr(U²) > 0`, which is while `κr > (n − 1)/2`, so a
+hot hole keeps its symmetry and a cold one gives it up (`equal_spins_hold`, `hold_while_hot`). Over one SU(2)
+plaquette with Wilson's weight the mean of `½tr(U²)` climbs strictly from `−½` and is zero at exactly one coupling,
+between `3.79` and `4.25` (`marker`, `marker_unique`); this is a marker between the two sides and says nothing on
+the mass gap. In complex time heat and spin are one period: outgoing light returns after
+`4πr₊(a/M + i√(M² − a²)/M)`, imaginary with no spin and real at full spin; the periods of spin and heat span a
+lattice `(2π/Ω)(ℤ + ℤτ)`, `τ = iΩ/κ`, which `τ ↦ −1/τ` exchanges, and for a prime's hole `Ω/κ = 1/sinh(½ log q)`
+(`kerr_complex_period`, `spin_heat_dual`, `prime_ratio`). A closed universe that comes low enough passes a hole's
+outer horizon, the corner `i` and its inner horizon, in this order, its shape at the inner one the outer one
+mirrored (`universe_meets_hole`); every point of the axis is some hole's `τ` (`every_point`), and the file calls the
+match an analogy until a map that respects the dynamics exists. A second match keeps the motion: Jacobi's
+`θ₂⁴ + θ₄⁴ = θ₃⁴` has the form `a² + D² = M²`, so every spinning hole below extremality has one complex time `iy`
+with `M : a : D = θ₃² : θ₂² : θ₄²`; doubling the time turns mass and spin into the two horizons, the flip turns the
+spin into `D`, and the step repeated takes the mass to the arithmetic–geometric mean, the hole's size (`hole_time`,
+`doubling`, `time_doubles`, `time_flip`, `steps_end`, `gauss_agm`; Jacobi, Landen and Gauss are classical). The
+faces of a closed universe make a hole whose `a/M` rises along the Ricci flow, and for the modular universes its
+time is the universe's height (`universe_hole_flow`, `universe_hole_time`). The Ricci flow's four-dimensional vacuum
+is one of Penrose's nonlinear gravitons: one half of its connection is the constant `−1` along the flow, so it has
+curvature of one hand only, and that curvature vanishes exactly when the universe is round
+(`RH.HalphenFlow.self_dual`, `flat_iff_round`, `modular_graviton`; known, Atiyah–Hitchin). In a close-packed crystal
+the layers along `(1, 1, 1)`, taken as time, are the three trialities of SU(3): six of the twelve nearest steps are
+colourless, three up are one colour triplet, three down the other, three different steps up make a pure step in
+time, and a fault line costs a bounded amount exactly when its colours add to zero
+(`RH.ColourStack.colour_eq_height`, `twelve_neighbours`, `baryon_steps`, `confinement`). Glued by a code over `ℤ/3`,
+the code's distance is the gap of the coloured states: 3 for the tetracode, 6 for the ternary Golay code, and the
+tetracode repairs every single fault (`gap_is_distance`, `golay_gap`, `tetracode_perfect`; Conway and Sloane's
+construction, read with colours). At a hole's complex time `y` the flip `y ↦ 1/y` acts on the three colour shares of
+a layer by the Fourier transform of `ℤ/3`: cold freezes colour out, heat makes the colours alike, and the corner `i`
+is the balance, a colour carrying `(√3 − 1)/2` of the share of no colour (`flip_zero`, `cold_confines`, `hot_frees`,
+`balanced_share`); four crystals glued by the tetracode are `E₈` state for state, and for every hole
+`M⁴ − M²a² + a⁴` is `E₈`'s theta function at its time times the fourth power of its size (`crystals_are_E8`,
+`hole_is_four_crystals`), the height of the stacking peak of the universe of that time
+(`universe_is_four_crystals`). Gauss's integral is `π` over the arithmetic–geometric mean
+(`RH.GaussMean.gauss_mean`, `gauss_circle`), and it is the reason in physics that the complex time lacked: the
+integral over the latitudes of the ergosurface is `π/agm(√(M² − a²), M)`, the time is a ratio of two such integrals,
+`y = agm(D, M)/agm(a, M)`, Penrose's process runs it up, and the Weyl curvature over each horizon and the
+irreducible mass are such means (`ergo_mean`, `time_formula`, `penrose_process_time`, `weyl_mean`,
+`irreducible_is_mean`). An aeon of conformal cyclic cosmology with curvature `K` lasts the conformal time
+`π/agm(2, √(2 − K))`, the ergosurface integral of the hole of mass 2 and spin `√(2 + K)`, the flat aeon being the
+hole at the time 1 (`aeon_life`, `aeon_is_hole`, `flat_aeon`): equal numbers, not a map between the space-times.
+Halphen's system and its theta solution are in the literature; the joins to the tree's metric, its Frey curve and
+its `Δ` are new.
+
+## What a closed universe that pauses forever would be
+
+In the 3+1 theory in which rapidities take the place of
+velocities, for a closed vacuum universe: on every solution whose three lengths settle, the curvature of space tends
+to `2/Δ`, one axis is strictly the longest and its velocity tends to `−1`, and the other two tend to `+1`
+(`pause_forever`). An axis that is not the longest is always pushed outward, and three lengths that meet these end
+conditions exist for every `Δ` (`push_pos`, `frozen_end_exists`); that a solution settles there is not proved. On
+the clock of a neighbouring cell the boost is a rotation, `tanh(κt) = sin(κτ)`, so a pause that lasts forever on one
+clock is a quarter turn on the other (`boost_is_rotation`, `ownTime_tendsto`, `even_end_time`). On the shortest axis
+the loss `1 − β²` contracts by one factor, 9/10, at arbitrarily late steps, for every such solution, the shape of
+the contraction the Yang–Mills programme asks of its words; on the middle axis there is no such floor
+(`Motion.word_contraction`, `no_middle_floor`).
+
+## A horizon is one sign
+
+In ingoing Kerr coordinates the surface of one radius has the determinant `−ΔΣ sin²θ`: it holds a
+time exactly where `Δ > 0`, at a horizon it has a direction at right angles to all of it and the metric sees only the shadow
+`(dθ, dφ − Ω dv)` on a two-dimensional sky, and the outgoing light opens, stands still and closes with the same sign
+(`shell_det`, `time_in_shell_iff`, `collapse_iff`, `horizon_projects`, `one_number`). What loses its dimensions is the surface
+that stays at the horizon; the metric is regular there.
+
+## Penrose, three times
+
+*Conformal cyclic cosmology.* With radiation and a cosmological constant in units where
+the two agree, Friedmann's equation `a′² = a⁴ − K a² + 1` is the Frey curve of `(2 − K) + (2 + K) = 4`, and
+Penrose's crossover to the next aeon, `a ↦ −1/a`, is the translation by the big bang, a point of order two; Boyle
+and Turok's `a ↦ −a` is the translation by the other infinity (`epochPoint_crossover`, `bang_add_bang`,
+`epochPoint_sheet`). The next aeon solves the same equations, and a dust term breaks the symmetry unless it
+vanishes, which is Penrose's requirement that rest mass fades out (`crossover_universe`, `dust_iff`). A universe of
+rational curvature has infinitely many rational epochs exactly when the `L`-function of its curve vanishes at 1,
+through the rank statement; the flat universe's only one is the big bang, by Fermat
+(`curveL_one_eq_zero_iff_infinite`, `flat_epochs`). *Twistors.* The easy half of the Kerr theorem: a holomorphic
+function of the twistor gives a field of light directions that is geodesic and free of shear; Kerr's quadric has
+discriminant `(r − i a cos θ)²`, so the hole is a point mass seen from a complex distance, and the tree's Kerr
+metric has `g_tt = Re(2M/(r − i a cos θ)) − 1` (`kerr_theorem`, `complex_distance`, `kerr_dt_eq_re`). On a prime's
+hole the light directions at the equator are the Frobenius roots, and Ramanujan's bound says that point is outside
+the ring (`ramanujan_iff_outside_ring`). Dirac's equation on twistor space: every twistor function integrated over
+the light directions is a massless field of every spin, and Dirac's equation for four components is one hand and its
+mirror (`weyl_field`, `every_spin`, `dirac_iff`); for Kerr's quadric the residue of `1/Φ` is the spinor
+`(1, Y₁)/(r − i a cos θ)` along the hole's light, whose first component is the hole's potential (`kerr_spinor`,
+`kerr_potential_is_spinor`); twistors are the spinors with no twistor part in their derivative (`twistorEq_iff`). A
+rotor is the direction of a spinor, a hole's two light directions are two rotors, opposite exactly when it does not
+spin (`kerr_two_rotors`, `kerr_opposite_iff`), and spinors glued by `|⟨ψ, ψ′⟩|²` have the rotors' gap at every
+coupling (`spinor_sheet_gap`). The powers of `1/Φ` are the hole's field at every whole spin: Coulomb's law from the
+complex place `ia`, and the Weyl curvature of the curved hole (`hole_photon`, `hole_graviton_is_weyl`). In the
+curved metric, for every mass and spin, the two-index twistor made of the same `Φ` solves Walker and Penrose's
+equation, and Carter's constant is its size on the velocity of any body, conserved by that equation alone; the mass
+is not in the twistor (`twistor2_eq`, `carter_eq_size`, `carter_const_of_twistor`, `walker_penrose`,
+`twistor2_flat`). Dirac's equation in the curved metric, with rest mass, separates by the same twistor: its
+eigenvectors are the frame and its eigenvalue `r − i a cos θ` the scale, and the equation holds exactly when one
+constant splits it into two equations in `r` and two in `θ` (`twistor_eigen`, `spinOmega_kerr`, `dirac_separation`).
+That constant is the eigenvalue of an operator made of the twistor's imaginary part, which commutes with Dirac's on
+every spinor field; the square of its symbol is Carter's constant, and on short waves the electron's constant tends
+to Carter's (`holeOp_eigen`, `holeOp_commutes`, `holeSymb_sq`, `constant_tends_to_carter`). It is real and lies
+within `max(|aω|, |aμ|)` of a whole number `±(n + |k| + ½)`; without spin it is one of them, and every one is taken
+(`constant_near`, `constant_exact`, `constant_taken`). With spin each whole number still has a value near it, for
+every spin (`value_near_each`), and exactly one with one solution while `|aω|` and `|aμ|` are below `½`
+(`exactly_one`, `only_one`). In that range the value is a differentiable function of the spin: at zero spin its
+slopes are `−4kν/(4ν² − 1)` in `aω` and `−2k/(4ν² − 1)` in `aμ`; it is a square root on the lines `aω = ±aμ`; and
+along the curves of the equation it satisfies it is `−z w′/(2w)` with `w` a solution of Painlevé's third equation
+(`spinValue_deriv`, `spinValue_slopes`, `spinValue_line`, `spinValue_law`, `spinValue_painleve`). At every spin,
+however large, the whole numbers go on naming the values one to one and in order: neighbours never touch, though on
+the line `aω = aμ` the lowest two come as close as one likes, and there the electron's constant passes through zero
+(`allValue_iff`, `allValue_strictMono`, `gap_closes`, `allValue_vanishes`); the law and Painlevé's equation hold at
+every spin (`allValue_law`, `allValue_painleve`). A bound electron, with less energy than its rest mass, obeys the
+same equation with one sign changed (`bound_painleve`). Its constant can be zero too, but only if it turns with the
+hole and `|aμ| ≥ |k| + ½` (`bound_vanishes`, `vanishing_window`). No electron stays around a hole with a horizon, at
+any energy (`horizon_none`). Around a charge with no horizon it does, and there the fine-structure constant is
+`α = ℓ √(1 − ω²/μ²)`, `ℓ` the electron's constant (`electron_bound`, `alpha_of_bound`): the equations say how `α`
+enters, and allow every value of it. The electron's partition function in a magnetic field is the torus of light's
+own group, U(1), over every area, term by term: each unit of magnetic flux through it is one level of the electron
+(`RH.RunningElectron.flux_is_level`), and the electron's magnet `g` is the torus's angle, `θ = π(1 − g/2)`, so
+Dirac's `g = 2` is no angle at all (`electron_is_light`, for `|g| ≤ 2`; the measured `g = 2.0023` is just outside).
+That U(1) is on the first rung of the Grassmannian ladder: it is the phase the jitterbug turns by on `Gr(3, 6)`. Two
+cells overlap by a cosine, which is Wilson's weight for light (`glue_is_wilson`), a ring of cells is light's torus
+(`ring_is_light`), and the cell's turn by a third is triality (`turn_is_triality`). With no averaging `Gr(3, 6)` has
+a crease at the cell at rest, which is selected (`rest_selected`), where three copies of light count six
+(`hard_six`). Two things in this tree fix a strength. The closed formula for the exchange between neighbouring
+classes does: its limit is `115830/691²` (`RH.ExchangeCoupling`). A prime does too: for each `q` there is exactly
+one coupling at which the charge-one loop between two cells is `2√q/(q + 1)`, Ramanujan's bound over the trivial
+eigenvalue, the same prime that fixes SU(2)'s coupling (`prime_fixes_glue`, `prime_fixes_alpha`). The holes allow
+only `q = 2` and `q = 3` (`RH.HorizonHecke.degree_int`), and there `1/α` is between `113` and `114`, and between
+`51` and `52` (`prime_alphas`), not `137`. **The neighbour exchange is the charge**: the exchange of classes of
+lattices and the exchange of light's phase from cell to cell are one formula (`exch_classes`, `exch_light`), and for
+light it goes to `πα = e²/4` as the charge gets small (`exch_is_charge`). **Space is gauge on `Gr(3, 6)`**: however
+the cell is turned in space, its point of `Gr(3, 6)` is the same (`frame_proj`). So the four flips of the prime
+three do nothing to light's phase, and at three light keeps all of itself, at every strength (`flips_miss_light`,
+`light_keeps_all`). Matter is what the turn of the cell carries, and light's glue does not see it
+(`glue_misses_matter`). That is why light is not matter, and not the size of `α`. The comparisons of light's loop
+with Ramanujan's bound (`light_is_not_matter`, `dimension_brackets`, `ladder_brackets`) are right as numbers and put
+no limit on `α`: they set two different steps side by side. **Up the ladder of dimensions** Ramanujan's bound rises
+as `√(1 − 1/(d − 1)²)` and closes on the vacuum (`edge_dim`, `edge_closes`). There is a hole at rest at every place
+between (`law_allows_every`). **Up the Grassmannian ladder** the most a wave on the seed's vertices can keep is
+`cos(π/h)` of the vacuum: `cos 30°`, `cos 15°`, `cos 6°` on `Gr(3, 6)`, `Gr(3, 7)`, `Gr(3, 8)`, that is `D₄`, `E₆`,
+`E₈` (`rung_edges`). One vertex more closes each to the vacuum (`closed_is_vacuum`), and `Gr(3, 9)` is there by
+itself (`nine_is_vacuum`). The edge of `Gr(3, 6)` is Ramanujan's bound at the prime three (`six_is_three`). **Why
+three**: in Hurwitz's quaternions the star of `Gr(3, 6)` is `ω = (1 + i + j + k)/2` with the legs `−i, −j, −k`, and
+McKay's vertex is `−1` (`open_star`, `closed_star`). The 96 quaternions of norm three divide in four ways, one for
+each leg and one for McKay's vertex (`four_ways`), the four diagonals of the cube. Triality is the turn by `ω`: it
+takes the three legs round and the three ways with them, and keeps the fourth, the axis `(1, 1, 1)` that the cell
+turns about (`turn_star`, `turn_ways`, `turn_is_cell`). Only the prime three has four ways (`four_only_three`).
+**Matter on light's rung**: each way is a flip of the cell, the half turn about one diagonal of the cube
+(`way_is_flip`), and on the waves with the cell's symmetry the Hecke operator at three is the four flips together
+(`hecke_is_four_ways`). No word of flips without a repeat brings the cell back (`flips_free`): the flips are the
+tree of the prime three. The shape `xyz` keeps `1/9` of itself at a step, the cubic one of spin 4 `−13/27`, the ones
+of spin 6 `−17/27` and `103/243`, the one of spin 7 `521/729`. Ramanujan's bound at three says exactly that no such
+wave keeps more than the edge of `Gr(3, 6)`, `cos 30°` (`ramanujan_is_edge`), proved at the spins 3, 4 and 7
+(`matter_under_edge`). **The prime two on the same rung** has a door for each leg, `1 − i`, `1 − j`, `1 − k`
+(`door_sees_leg`), and the three open on one place (`doors_meet`): it makes no tree and sets no bound. A door is a
+quarter turn of the cell (`door_is_quarter`), the jitterbug's mirror `t ↔ 1/t` (`two_is_mirror`), and on `Gr(3, 6)`
+it turns light's phase back (`two_turns_phase_back`). Every wave with the cell's symmetry keeps all of itself at two
+(`two_keeps_all`), up to a sign, which is the sign of its functional equation (`two_signs`, with `RH.EichlerW2`).
+The value of `α` is not derived. On the amplituhedron's `Gr(3, 6)` Fuller's jitterbug is a phase, one uniform turn
+(`turn_phase`), and the cuboctahedron is the pole of the six-gluon amplitude, whose denominator there is `(1 − t⁶)³`
+(`poles_eq`, `resonance`). Every body around the hole has electron waves that solve Dirac's equation exactly near it
+at every wavelength: the body's radial and polar equations are what makes them exist (`short_waves`); where the body
+moves in both `r` and `θ`, with its action as their phase, they stay slow in a whole region, by one bound for every
+wavelength (`slow_waves`). With mass equal to twist, in imaginary time, the spinning hole is a self-dual vacuum and
+is the hole at rest with its centre moved by the spin along the axis; that space is a Ricci flow of a closed
+universe (`spin_is_a_move`, `self_dual_hole_vacuum`, `self_dual_hole_curvature`, `nutFlow_flow`). For any mass `M`,
+twist `N` and spin the hole is a vacuum whose curvature is two hands, of mass `M + N` and `M − N`, each with its own
+centre on the axis, and the invariant is the sum of their squares (`kerrNUT_vacuum`, `hand_values`,
+`kretschmann_kerrNUT`). *Tilings.* The tiles inflate by `φ² = 4 cos²(π/5)`, the fifth rung of the ladder
+(`inflation_is_ladder`); his spin networks at the loop value `φ` keep four spins (`loop_golden`); and a number of
+`ℚ(√5)` with square `p φ²` forces `p = 5` (`golden_prime`). *Focusing.* With Raychaudhuri's equation as a
+hypothesis, light that starts to converge cannot be followed for `2/|θ(0)|` (`penrose_focusing`); a rotation stops
+the focus exactly when it leaves no direction unrotated, which never happens in an odd number of space dimensions
+(`focus_iff_axis`, `odd_always_focuses`); the tree's Kerr metric traps light exactly where `Δ < 0`, and Ramanujan's
+bound is that a prime's hole traps none (`trapped_iff`, `band_iff_no_trapped`). *Gravity as a lens.* A bundle of
+light is a point of the half-plane and a lens a projective map of it; unit lenses with unit gaps generate
+`SL(2, ℤ)`, so a function on the half-plane is modular exactly when one unit gap and one unit lens leave it alone
+(`unit_bench`, `invariant_iff_bench`); a wave of finite width has no focus (`beam_bounded`); and two crossed pulses
+of gravitational waves focus as matter does, Penrose's argument that gravity's waves carry positive energy
+(`waves_focus_as_matter`). An aeon lasts a finite conformal time, twice the time from the bang to the size 1
+(`aeon_length`). *Ricci flow is focusing.* Along the Ricci flow of an Einstein metric twice the curvature solves
+`ρ′ = ρ²`, the equation of a bundle of light, with flow time as length along the ray (`einstein_flow_is_ray`); one
+proof bounds the life of a homogeneous flow by `n/2R` and of a bundle of light by `n/tr B`, and the three-sphere
+attains it (`ricci_life`, `bundle_life`, `sphere_life`); the flow keeps every light cone, so in Penrose's geometry
+of light cones it cannot be seen (`ricci_on_null`); and with a steady source `y′ = y² − λy + q` lasts for ever
+exactly when `4q ≤ λ²`, Ramanujan's discriminant (`forever_iff`). Each file says how thin its join is: the crossover
+and its rational point, and the focusing bound, are content; the twistor dictionary, the lens group and `φ²` are
+identities. And a fourth: a moving ball still looks round, because a change of observer moves the sky by a Möbius
+map (`RH.PenroseSky.ball_stays_round`), and one complex speed zooms the sky by its rapidity and turns it by its
+angle; the vacuum's value `q + 1` is a boost of rapidity `log q`, and Ramanujan–Petersson is that the waves only
+turn the sky, never zoom it (`rp_iff_sky_turns`, the band in other words).
+
+## Coley's open problems, stated against the tree
+
+A. A. Coley's survey (arXiv:1710.02105) where the tree has the
+objects. P13, the Bianchi IX attractor: the past attractor lies in the Mixmaster attractor for every generic vacuum
+Bianchi IX universe, with no hypothesis of expansion, because the tree also has Lin and Wald's recollapse
+(`RH.ColeyProblems.ringstrom`); Coley's P13 is exactly the other inclusion (`p13_iff`). The Penrose inequality on
+the Kerr family, `8πM² ≤ A ≤ 16πM²` (`penrose_kerr`); no overspinning at first order, real-axis mode stability, the
+Newtonian limit to first order (`no_overspin`, `kerr_mode_stability`, `newtonian_limit`). Coley's M2 is the tree's
+`JointExistenceWithGap`, and OpenAI's existence theorem gives Simon's BS14(B) (`bs14B_of_jointExistence`, OpenAI's
+proof entering as a hypothesis because it is not compiled in this build). Navier–Stokes (A), the N-body problems, P
+versus NP and Y117 are stated without proof; cosmic censorship needs Cauchy developments the tree does not have.
+Searched again problem by problem with the DAG as map: Kerr's one metric now gives its Kretschmann invariant, its
+Weyl scalar (`K = 48 Re Ψ₂²`), its Komar mass and its integrated horizon area, and the Penrose inequality holds
+between the last two (`kretschmann_invariant`, `kerr_kretschmann_weyl`, `penrose_kerr_komar`); censorship on the
+Kerr family holds exactly up to `J = M²` (`kerr_censorship`); the Penrose inequality on equal-spin Myers–Perry
+(`mp_penrose`); locality on Gowdy universes (`bkl_locality_gowdy`); the Mixmaster billiard ergodic, and the Gauss
+map of its eras exponentially mixing (`bs3_mixmaster`); Hilbert's sixth (i) with the central limit theorem and
+Birkhoff (`h6i_full`); the lattice gap and the area law on one range for every SU(N) (`gap_and_area_law`); Simon's
+BS5, 2D rotors of three or more components decaying at every coupling (`bs5_rotors`). One part of each of two of
+Coley's 42 is settled, H6(i), and BS14(B) given OpenAI's theorem, and about a dozen more on a named class (joins
+record §31). The existence half of P15 is proved: spikes exist. From Kasner, two exchanges of the torus cycles and
+two Gowdy-to-Ernst steps give a vacuum solution whose velocity is `v` everywhere but one point, where it is `2 − v`,
+the value before Taub's bounce; the jump survives every isometry (`spike_velocity`, `spike_true`), and a periodic T³
+version satisfies the tree's locality theorem with a discontinuous velocity (`periodic_spike`). Ramanujan for the
+waves against the unitarity of the Bianchi IX universe: unitarity with the walls gives the strict first rung of
+Langlands' tower, `‖λ_p‖ < p + 1`, the walls excluding the vacuum (`lam_lt`); unitarity cannot climb, since for
+`q ≥ 3` `λ = q + ½` passes every rung's cover bound (`vacuum_every_rung_not_ramanujan`); Born positivity at every
+rung is Ramanujan itself, restated (`rp_of_symPowBorn`, `rp_iff_symPowBorn`), and asks for no symmetric-power lift.
+The waves are a ferromagnet: the Hecke step couples each lattice to its `p + 1` sublattices with weight `+1`, which
+gives the vacuum on top and the first rung (`waves_ferromagnet`); a ferromagnet with Lee–Yang zeros on the circle
+need not be Ramanujan (`ferromagnet_without_ramanujan`); Ramanujan is the absence of bound magnons along the tree of
+`p`-adic lattices (`tempered_iff`, `rp_iff_no_bound_magnon`).
+
+## A de Sitter vacuum, certified
+
+An eleven-field potential of M-theory has a minimum with positive energy, located
+by interval certificates (`exists_deSitter_minimum`). Its volume potential is the Hecke quadratic, and the vacuum
+energy is positive exactly when the hole with the same coefficients has no real horizon, exactly when the weight is
+`½ + iε` with `ε ≠ 0` (`vacuum_regime`, `RH.HartnollTurokVacuum.vacuum_selberg`). Its eight fluxes are the Hurwitz
+units `½(1 ± i ± j ± k)`, vectors of `E8` (`RH.FluxQuaternion.flux_units`, `flux_octavians`), and its fractional
+Chern–Simons period `−1/3` is, modulo 1, the norm `2/3` of the `A₂` part of a root of `E8` (`wall_period_eq_glue`).
+
+## One crystal's colours, read at one time and over all times
+
+At a time `y` a layer has the share `a` of no colour
+and `b` of each colour. At one time they carry a universe's hand: `(b(a³ − b³))³ = 27Δ` and `0 < b < a` always, so a
+universe is handed because its crystal is never frozen out nor balanced (`colours_make_disc`, `never_balanced`,
+`hand_from_colours`); every even self-dual lattice of dimension 24 weighs that hand by its roots,
+`Re(F³)² + (7/12 + N/1728) Im(F³)²`, Leech least, twelve crystals glued by the ternary Golay code `5/8`, the
+lattices with 720 roots not at all (`lattice_sees_hand`, `twelve_see_hand`, `twelve_roots`). They carry its time:
+`b/a` falls from 1 to 0 as `y` grows, at a rate set by the universe's handedness, and a Kerr hole's spin sets it
+(`clock_rate`, `rate_is_hand`, `spin_is_colour`). Over all times the share of no colour is
+`6Γ(s)(2π/√3)^{−s}ζ_{ℚ(ω)}(s)` for `Re s > 1`, the gas of the primes of `ℤ[ω]`, silent between the walls only on
+`Re s = ½` (`gas`, `silent`); it is the wave from the cusp of the billiard table at the corner `ρ`, and the same
+wave at `i` is the mass of the holes, `4π^{−s}Γ(s)ζ(s)L(χ₄, s)`, the gas of `ℤ[i]`, while Hartnoll and Yang's odd
+waves vanish at both corners (`crystal_wave`, `hole_mass`, `mass_primon`, `waves_silent`). A hole's spin is the
+charge of 2 in its mass, `θ₂² = θ₃(iy/2)² − θ₃(iy)²`, a crystal's colour the charge of 3, each with its gas times
+`(p^s − 1)/(p − 1)`, and 2 and 3 are the only primes with one kind of charge (`spin_is_charge`, `colour_is_charge`,
+`charge_gas`, `one_kind_iff`). Round a node of five sectors a colour comes back as its anticolour and the time
+crystal as its twin, `ABC` as `ACB`; `n` triangles round a vertex can be coloured with three colours, and `n`
+tetrahedra round an edge with four, exactly when `n` is even; five regular tetrahedra round an edge leave a gap; and
+a triangulated sphere with all degrees 5 or 6 has exactly twelve vertices of degree 5, the soccer ball's pentagons
+(`five_swaps`, `five_is_twin`, `node_colours_iff`, `edge_colours_iff`, `gap`, `two_skies`, `twelve_pentagons`). Each
+identity is classical; new is that a universe's hand and a hole's mass, spin and time are these functions of the two
+lattices with complex multiplication. The layer is a shadow: in every dimension two points of `ℤⁿ⁺¹` cast the same
+shadow along the diagonal exactly when one is the other moved along it, the times over a shadow are one class modulo
+`n + 1`, the crystal's colour at three coordinates and de Bruijn's index of Penrose's pentagrid at five, and the
+mirror takes a class to its negative, the twin (`same_shadow_iff`, `times_over_shadow`, `mirror_shadow`). The sign
+flips are two signs, not one: the turn of the layer is `ST`, which fixes `ρ`, and since `(ST)³ = S²` no sign of the
+modular group sees it, while the handedness is such a sign, `−1` at `S` and `T`, and the colour flips exactly at
+`ST` (`rot_is_ST`, `no_sign_on_ST`, `two_signs`); both are signs of permutations of three, of two actions of one
+turn, a three-cycle of the universe's faces and a transposition of the crystal's colours (`hand_perm`, `face_moves`,
+`same_turn_two_perms`). At the square corner the quarter turn is `S` and keeps the charge of 2 at every number of
+turns, so no node of the square lattice twists the spin, while every odd node of the layer twists the colour,
+because `−1 = 1` modulo 2 and not modulo 3 (`sturn_is_S`, `spin_sturn`, `two_corners`).
+
+## Classical theorems first proved in Lean here
+
+Mathlib at the version used here had none of these.
+
+- The first law and Smarr's formula from the Kerr metric (`RH.GravityLaw.Horizon.first_law_of_metric`);
+  Christodoulou's irreducible mass and the numbers of the Penrose process (`RH.PenroseProcess.christodoulou`); mode
+  stability of the Kerr black hole below extremality for scalar waves at every real frequency other than `0` and `mΩ₊`
+  (`RH.GravityLaw.Greybody.hole_noMode_all`); Weyl's law on the modular table
+  (`RH.GravityLaw.WeylLaw.table_weyl_law`).

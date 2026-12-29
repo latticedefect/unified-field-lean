@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photon and cusp</title>
+<title>Light and matter on the networks</title>
 <style>
 :root{
   --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
@@ -115,18 +115,31 @@ details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-in
   overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
   background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
 details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
 details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
-@media (max-width:700px){details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
   main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Photon and cusp</h1>
+  <h1>Light and matter on the networks</h1>
   <nav class="sec"><a href="#all-s">Every level</a><a href="#one-s">One level</a><a href="#tr-s">Trace</a><a href="#law-s">The law</a><a href="#win-s">Window side</a><a href="#dict-s">Dictionary</a></nav>
-  <details class="vpages"><summary>Pages ▾</summary><nav><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="notebook.html">Notebook</a><a href="state.html">The state map (dag/STATE.md)</a><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="strings.html">Strings and M-theory</a><a href="amplituhedron.html">The amplituhedron</a><a href="collatz.html">The Collatz map</a><a href="density.html">Density functionals</a><a href="penrose.html">Penrose</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="gallery.html">Gallery: the pictures the proofs make</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="roots.html">Root I and Root II, in 3D</a><a href="index.html#/live">Statement graph</a><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="holes.html">Holes</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="brandt.html">Brandt joins</a><a href="tower.html">Tower</a><a href="levels.html">Levels</a><a href="step.html">Step</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="frey3d.html">Frey curve over Spec ℤ</a><a href="results.html">New results</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="dec13.html">New in Lean: 13 December</a></nav></details>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The Kerr factor</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">Groups and geometry</a><a href="unfold.html">The doubling, the jitterbug, E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="levels.html">One motion: D from 2 to 36</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="loops.html">Loops: the determinant and its traces</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">The proof as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
 </header>
 <main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Objects, drawn</p><p><span class="vk vk-picture">Pictures</span>The eigenvalues of the supersingular networks at 58 prime levels. The bound is now a theorem at every prime level.</p></div>
 
 <section id="all-s">
   <h2>One photon outside, every cusp eigenvalue inside</h2>
@@ -207,6 +220,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
   <div class="card" style="overflow-x:auto"><table class="dict" id="dict"></table></div>
 </section>
 
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="levels.html">One motion: D from 2 to 36</a></span><span><small>Next</small><a href="brandt.html">Which levels map into which</a></span></nav>
 <footer id="foot"></footer>
 </main>
 <div id="tip"></div>
@@ -216,7 +230,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
 const NODE = n => D.nodes[n] || null;
-const vlink = n => { const x = NODE(n); return 'index.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
+const vlink = n => { const x = NODE(n); return 'graph.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
 function badges(n){
   const x = NODE(n);
   if (!x) return '<span class="badge b-missing">not in Lean data</span>';
@@ -569,7 +583,7 @@ function renderText(){
   $('lede').innerHTML = `T₂ acting on functions on the supersingular elliptic curves mod q, for the ${SPEC.length} prime levels q = ${qs[0]} … ${qs[qs.length - 1]}
     in <span class="mono">${esc(D.src)}</span> (${nCurves} curves in all). At every level one eigenvalue is p + 1 = 3, the photon, outside the band.
     Every other eigenvalue, the cusp, lies in |λ| ≤ 2√2: here the largest is ${maxCusp.toFixed(4)} against 2√2 = ${R8.toFixed(4)}.
-    Being inside the band is the graph's Riemann hypothesis; the same inside/outside split is what the proof's window side has to show.
+    Being inside the band is the graph's Riemann hypothesis; it is a theorem at every prime level (<span class="mono">RH.PastExtremal.every_level_root</span>).
     Lean: ${ref('RH.FillM8.tower_levels')} gives every level its integer checks and an exact Ramanujan certificate.`;
   const rows = [
     ['T<sub>p</sub> eigenvalue', 'p + 1 = σ₁(p)', '|λ| ≤ 2√p', [['RH.BrandtTower.T_photon', 'photon eigenvalue ℓ + 1'], ['Thermo47.sigma_prime', 'σ₁(ℓ) = ℓ + 1']], [['RH.FillM8.BrandtCert.ramanujan_abs', '|λ| ≤ 2√2 at p = 2'], ['RH.BrandtTower.cusp_bound_all', '‖T_n‖ ≤ d(n)√n off the photon']]],
@@ -582,7 +596,7 @@ function renderText(){
   $('dict').innerHTML = `<thead><tr><th></th><th>photon (Eisenstein)</th><th>cusp</th></tr></thead><tbody>${rows.map(([k, a, b, ra, rb]) => `<tr><th style="color:var(--ink)">${k}</th>${cell(a, ra)}${cell(b, rb)}</tr>`).join('')}</tbody>`;
   $('foot').innerHTML = `Generated by <span class="mono">scripts/cuspview.py</span> from <span class="mono">${esc(D.src)}</span> (integer data, re-checked by the generator) and
     <span class="mono">dag/routes.jsonl</span> (every status). Eigenvalues, eigenvectors, graph layout and roots are float64 in this browser: pictures of the data, not receipts and not statuses.
-    The Lean checks certify the integers (row sums, masses, symmetry, the LDLᵀ Ramanujan certificate); that they are Sage's Brandt modules is Sage's word, not a Lean proof.`;
+    The Lean checks certify the integers (row sums, masses, symmetry, the LDLᵀ Ramanujan certificate); that they are Sage's Brandt modules is Sage's word, except at 167, where Lean proves that the matrix is the 2-isogeny correspondence on the fifteen curves (<span class="mono">fibrePoly_phiTwo_ssJ167</span>).`;
 }
 
 renderText();

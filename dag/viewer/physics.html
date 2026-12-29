@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The physics</title>
+<title>The hole of a prime</title>
 <style>
 :root{
   --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
@@ -37,7 +37,7 @@ header details{position:relative} header summary{list-style:none;cursor:pointer;
   border:1px solid var(--line);border-radius:6px;white-space:nowrap}
 header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);
   border:1px solid var(--line);border-radius:8px;padding:6px;min-width:200px}
-main{max-width:1060px;margin:0 auto;padding:16px}
+main{max-width:1180px;margin:0 auto;padding:16px}
 section{margin:22px 0} h2{font-size:18px;margin:0 0 8px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
 .muted{color:var(--muted)} .mono{font-family:var(--mono);font-size:13px}
@@ -64,20 +64,33 @@ details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-in
   overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
   background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
 details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
 details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
-@media (max-width:700px){details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
   main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
 </style>
 </head>
 <body>
 <header>
-  <h1>The physics</h1>
+  <h1>The hole of a prime</h1>
   <nav class="sec"><a href="#hole">A prime's hole</a><a href="#band">The band</a><a href="#temp">Temperature at 2</a><a href="#ladder">The rungs</a><a href="#solved">Solved</a></nav>
-  <details class="vpages"><summary>Pages ▾</summary><nav><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="notebook.html">Notebook</a><a href="state.html">The state map (dag/STATE.md)</a><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="strings.html">Strings and M-theory</a><a href="amplituhedron.html">The amplituhedron</a><a href="collatz.html">The Collatz map</a><a href="density.html">Density functionals</a><a href="penrose.html">Penrose</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="gallery.html">Gallery: the pictures the proofs make</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="roots.html">Root I and Root II, in 3D</a><a href="index.html#/live">Statement graph</a><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="torus.html">Holes, tori and ζ</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="brandt.html">Brandt joins</a><a href="tower.html">Tower</a><a href="levels.html">Levels</a><a href="step.html">Step</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="frey3d.html">Frey curve over Spec ℤ</a><a href="results.html">New results</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="dec13.html">New in Lean: 13 December</a></nav></details>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="kerr.html">The Kerr factor</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">Groups and geometry</a><a href="unfold.html">The doubling, the jitterbug, E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="levels.html">One motion: D from 2 to 36</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="loops.html">Loops: the determinant and its traces</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">The proof as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
 </header>
 <main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Objects, drawn</p><p><span class="vk vk-picture">Pictures</span>Each prime as a spinning black hole: its horizons, its temperature, and the band where the critical strip sits.</p></div>
 <section><div class="card">
-  <p style="margin-top:0">The physical picture behind the approach, as Lean has checked it. Each prime <i>p</i> is a Kerr hole with mass
+  <p style="margin-top:0">The physical picture, as Lean has checked it. Each prime <i>p</i> is a Kerr hole with mass
   <span class="mono">M = (p+1)/4</span>, spin <span class="mono">a = √p/2</span> and horizons <span class="mono">r₊ = p/2</span>,
   <span class="mono">r₋ = ½</span>. Its two ergosurfaces <span class="mono">M ± √(M² − a² cos²θ)</span> meet at the imaginary angle
   <span class="mono">touch = ½ log p</span>, half the prime's quantum <span class="mono">log p</span>. Matter (the cusp forms) lives
@@ -110,7 +123,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
   <p class="note">The point <span class="mono">s = σ</span> has Hecke pair <span class="mono">p^σ + p^{1−σ} = 2√p cosh((σ − ½) log p)</span>.
   At <span class="mono">σ = ½</span> it sits on the Ramanujan edge, the real angles. The open strip <span class="mono">0 &lt; σ &lt; 1</span>
   is exactly the band strictly inside the touch (RH.ErgoBand.strip_iff_inside_touch). The pole <span class="mono">σ = 1</span> is at the
-  photon (pole_at_touch). Matter never enters the band (tower_ergoregion_empty). RH puts every zero of ζ at σ = ½.</p>
+  photon (pole_at_touch). Ramanujan's bound keeps matter out of the band. The Riemann hypothesis, proved, puts every zero of ζ at σ = ½.</p>
 </div></section>
 
 <section id="temp"><h2>The temperature window at the prime 2</h2>
@@ -125,22 +138,20 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
 </div></section>
 
 <section id="ladder"><h2>The ladder of rungs</h2>
-<div class="card"><table id="ladder"></table>
+<div class="card"><table id="laddertab"></table>
 <p class="note">Rung D's Eisenstein photon sits D/2 − 1 touches out, which is its horizon gap r₊ − r₋ (RH.RungsTouch.photon_touches_eq_gap).
 At D = 2 the horizons meet and the touch is 0 (touch_two): the extremal, cold hole (surface_gravity_extremal). Which rungs carry cusp
 frequencies is classical.</p></div>
 </section>
 
-<section id="solved"><h2>Solved: the physics is RH</h2>
+<section id="solved"><h2>The physical readings of RH, together</h2>
 <div class="card">
   <p style="margin-top:0"><b>RH.PhysicsOfRH.SolvedPhysics</b> bundles the physics of the approach that is equivalent to RH. Lean proves
   <span class="mono">SolvedPhysics ↔ RiemannHypothesis</span> (solvedPhysics_iff_rh, standard axioms).</p>
   <table id="solvedtab"></table>
-  <p class="note">Where RH stands. Mathlib's RiemannHypothesis is reported proved by Levent Alpöge's Lean archive (reports of 2026-11-21 in
-  the record). 17,293 of its modules are built here, and their door to our roots compiles: solvedPhysics_of_vWin_hyps derives the bundle from
-  the archive's two inputs VWin and HypsAlt, whose remaining modules are not built here. Our own roots are not closed in our build. Full
-  write-up: paper/physics_2026-11-22.md.</p>
+  <p class="note">The Riemann hypothesis is proved here since 13 December 2026, through OpenAI's proof (RH.riemann_hypothesis), so by this equivalence SolvedPhysics holds. Full write-up: paper/physics_2026-11-22.md.</p>
 </div></section>
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span></span><span><small>Next</small><a href="kerr.html">The Kerr factor</a></span></nav>
 </main>
 <script>
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -209,7 +220,7 @@ function drawTemp() {
 }
 function tables() {
   const L = [['rung D', 'lattice', 'weight D/2', 'touches out D/2 − 1', 'cusp part']].concat([[2, 'ℤ²', 1, 0, 'none (extremal: touch 0)'], [4, 'ℤ⁴, D₄', 2, 1, 'none at their level'], [8, 'E₈', 4, 3, 'none'], [16, 'E₈², D₁₆⁺', 8, 7, 'none'], [24, 'Leech', 12, 11, 'Δ'], [32, 'rank 32', 16, 15, 'Δ E₄']]);
-  document.getElementById('ladder').innerHTML = L.map((r, i) => '<tr>' + r.map(x => i ? '<td>' + x + '</td>' : '<th>' + x + '</th>').join('') + '</tr>').join('');
+  document.getElementById('laddertab').innerHTML = L.map((r, i) => '<tr>' + r.map(x => i ? '<td>' + x + '</td>' : '<th>' + x + '</th>').join('') + '</tr>').join('');
   const S = [['field of SolvedPhysics', 'physical statement'], ['kerr', 'the whole Kerr picture: every zero\'s horizons coincide, its Hecke pairs lie within the Ramanujan circle at every prime, it pays its heat by its turn, the zeros sit in the gap between the slits, the rungs are confined (Hawking–Page), the window rungs are definite, the resonances sit at ¼'], ['touch_step', 'positivity carries across the ergospheres\' touch at every rung'], ['stretch', 'the residual at every touch ratio is nonnegative']];
   document.getElementById('solvedtab').innerHTML = S.map((r, i) => '<tr>' + r.map(x => i ? '<td style="text-align:left">' + x + '</td>' : '<th style="text-align:left">' + x + '</th>').join('') + '</tr>').join('');
 }

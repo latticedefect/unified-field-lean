@@ -1,4 +1,22 @@
+-- module Vendor/Whole/Dec21/FrontierDeSitter/HeckeWell.lean e9ad4ff45dd296ad
+-- module Vendor/Whole/Dec21/FrontierDeSitter/ReferenceMinimum.lean 48a58e4987afc5f0
+-- module Vendor/Whole/Dec21/FrontierDeSitter/ReferencePotential.lean 5aa42f443a2b5642
+-- module Vendor/Whole/Dec21/FrontierDeSitter/WallFlux.lean 334835bfe31c368c
+-- module Vendor/Whole/Dec21/FrontierDeSitter/WallLattice.lean 57ed669a0e940f6b
+-- module Vendor/Whole/Dec24/D16Rung/D16Neighbour.lean 48fb254309227f27
+-- module Vendor/Whole/Dec24/D16Rung/Rank18.lean 69dc8e5e82a232c0
+-- module Vendor/Whole/Dec24/NiemeierClasses/NiemeierTheorem.lean 290b28ac057bdfa4
+-- module Vendor/Whole/Dec24/PlaneJoins/CascadeCounts.lean 7c83fc4fab58925c
+-- module Vendor/Whole/Dec24/PlaneJoins/LeechPlane.lean 15104045f2ed1265
+-- module Vendor/Whole/Dec24/PlaneJoins/ThetaPair.lean 5e0b4a0be99b8893
+-- module Vendor/Whole/Dec24/PlaneJoins/TriangleStar.lean 8b4d13a3d005c718
+-- module Vendor/Whole/Dec24/PlaneJoins/WallPlane.lean 2f79ee4982e373db
+-- module Vendor/Whole/Dec24/WittSixteen/Witt.lean 740cee3b66897501
+-- module Vendor/Whole/Dec27/EichlerProof/D4D16.lean 91b47a0d37d4c53a
+-- module Vendor/Whole/Dec27/EichlerProof/D4E8E8.lean b04aeef1382cacd6
+-- module Vendor/Whole/Dec27/EichlerProof/D4Theta.lean 91acce1f26b70dc0
 'RH.WittSixteen.wittRank16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.NiemeierClasses.niemeier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.D16Rung.d16_not_e8e8' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PlaneJoins.theta_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EichlerProof.rFrames_e8e8_D4' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -26,4 +44,4 @@
 'RH.ReferenceWell.casimir_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallFlux.wall_period_eq_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallFlux.flux_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 19791 MB, largest Lean process 10501 MB, 72 s compiling, done
+memguard: lowest available 32057 MB, largest Lean process 6603 MB, 17 s compiling, done

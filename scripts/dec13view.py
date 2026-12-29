@@ -525,10 +525,10 @@ NODES = [
          files=['Vendor/Whole/Nov20/KerrOfRH/KerrOfRH.lean'], inputs=[],
          what='KerrPicture: twenty readings of the zeros of ζ as horizon, light-cone, heat and scattering data, each the right side of a record '
          'equivalence with RH. kerrPicture is kerrPicture_of_rh applied to the root, so it now holds outright.'),
-    dict(lane='rh', col=2, row=1, id='grh', title='GRH root', sub='one node left: heckeOfDirichlet', ax=[('dag/STATE.md', r'^RH\.generalized_riemann_hypothesis$', '')],
+    dict(lane='rh', col=2, row=1, id='grh', title='GRH root', sub='closed the next day, 14 December', ax=[('dag/STATE.md', r'^RH\.generalized_riemann_hypothesis$', '')],
          files=['intake/raw/plans_2026-12-12/openai_erh/HeckeOfDirichletNode.lean', 'Theorems/Thm_RH_generalized_riemann_hypothesis.lean'], inputs=[('HeckeOfDirichlet', 'open')],
-         what='From the port\'s Hecke critical strip, GRH for Dirichlet L-functions needs one more node, HeckeOfDirichlet (a Dirichlet L-function as a '
-         'Hecke L-function); it is stated by sorry in intake, so the GRH root still rests on sorryAx.'),
+         what='On 13 December this root waited for one node, HeckeOfDirichlet (a Dirichlet L-function as a Hecke L-function). It was closed on '
+         '14 December by grh-compact\'s theorem instead, and prints the three standard axioms.'),
     dict(lane='rh', col=0, row=0, id='alpoge', title='Alpöge\'s 41 statements', sub='ERH ⇔ CriticalLine ∧ no zero right of 1',
          ax=[('intake/raw/plans_2026-12-13/alpoge_statements/Axioms.out', '', '')], files=['Vendor/Whole/Dec13/AlpogeStatements/*.lean'],
          inputs=[('Alpoge.ExtendedRiemannHypothesis.Statement', 'outside')],
@@ -777,7 +777,7 @@ function show(id){
   if (R){ el.innerHTML = `<h3>${hx(R.name)}</h3><p><span class="badge">${hx('receipt · VERDICT ' + R.v)}</span></p><p class="lede">${hx(R.q)}</p>
       <p class="note">Folder: <a class="mono" href="../../compute/receipts/${hx(R.id)}/RESULTS.md">compute/receipts/${hx(R.id)}/</a> (RESULTS.md, RUN.md, log.txt)</p>`; return; }
   const ax = n.ax.map(([k, c]) => `<li><b>${c}</b> on <span class="mono">${hx(k)}</span></li>`).join('');
-  const th = n.thms.map(([t, a]) => `<tr><td class="mono"><a href="index.html#/search/${hx(t.split('.').pop())}">${hx(t)}</a></td><td class="mono">${hx(a)}</td></tr>`).join('');
+  const th = n.thms.map(([t, a]) => `<tr><td class="mono"><a href="graph.html#/search/${hx(t.split('.').pop())}">${hx(t)}</a></td><td class="mono">${hx(a)}</td></tr>`).join('');
   const fl = n.files.map(f => `<li><a class="mono" href="../../${hx(f)}">${hx(f)}</a></li>`).join('') + n.ports.map(p => `<li class="mono">${hx(p)}</li>`).join('');
   const rc = n.receipts.map(r => `<li><a class="mono" href="../../compute/receipts/${hx(r)}/RESULTS.md">${hx(r)}</a></li>`).join('');
   el.innerHTML = `<h3>${hx(n.title)}</h3>
@@ -836,8 +836,7 @@ def main():
   <div class="legend">{legend}</div>
   <div class="chart">{msvg}</div>
   <div class="card" id="mpanel"></div>
-  <p class="note">{nthm} theorems across the boxes, {nsorry} on sorryAx. The main map (<a href="index.html#/live">statement graph</a>) still shows the root
-  open: its statements come from <span class="mono">dag/graph.jsonl</span>, which the full rebuild regenerates.</p>
+  <p class="note">{nthm} theorems across the boxes, {nsorry} on sorryAx. The <a href="graph.html#/live">statement graph</a> shows the root closed.</p>
 </section>
 {secs}
 '''

@@ -48,6 +48,11 @@ Files in `Ports/` are changed only in module names and to build at this reposito
 - `Ports/AlpogeZeros/` — the Alpöge–Anonymous–Claude proofs of Artin holomorphy, Dedekind's conjecture and the extended Riemann
   hypothesis, from the edition published with Andrew Sutherland's verification report
   (<https://math.mit.edu/~drew/alpoge-anon-claude/>, `source/Arithmetic_part12of14.tar.gz`). The archive has no licence file.
+- `Ports/AlpogeP05/` — his project 05, abc over every number field (2,254 modules), from the same edition; the source files, their
+  hashes and the edits are in `intake/raw/plans_2026-12-25/alpoge_p05_port/`, whose notes record it as Apache-2.0.
+- `Ports/AlpogeRow0b/` — 4,986 files of his release of 2026-11-20, copied unchanged from an exact copy of it,
+  [tamnd/riemann-lean](https://github.com/tamnd/riemann-lean) (commit `54f24d40`): the statement of `Row0b` and his proof of Harish-Chandra's
+  finiteness. `Ports/AlpogeRow0b/NOTICE.md` says what is copied and that the release has no licence.
 - `Vendor/Whole/Dec13/AlpogeStatements/` — statements from `alpo.ge/statements_only.tar.gz`.
 
 ## More from anthropics/fermats-last-theorem (Apache-2.0, `LICENSE.flt-tools`)
@@ -65,7 +70,8 @@ Files in `Ports/` are changed only in module names and to build at this reposito
   [Sphere Packing in Lean](https://github.com/thefundamentaltheor3m/Sphere-Packing-Lean) by Christopher Birkbeck, Sidharth
   Hariharan, Seewoo Lee, Gareth Ma, Bhavik Mehta and Maryna Viazovska.
 - `intake/raw/axiommath_weil/` and `intake/raw/axiommath_stacks/` — [AxiomMath/Weil](https://github.com/AxiomMath/Weil) (commit
-  `27cdb2049be6`) and [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks) (commit `012108f61d7f`).
+  `27cdb2049be6`) and [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks) (commit `012108f61d7f`), and their port to this repository's
+  Lean and Mathlib, `Ports/AxiomWeil/` (licence: `Ports/AxiomWeil/LICENSE`).
 - `intake/raw/grothendieck_riemann_roch/` —
   [grothendiecklabs/grothendieck-riemann-roch](https://github.com/grothendiecklabs/grothendieck-riemann-roch) (commit
   `2287b558a9c5`).

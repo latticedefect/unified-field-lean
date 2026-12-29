@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Frey curve over Spec ℤ</title>
+<title>The Frey curve over Spec ℤ</title>
 <meta name="claude:search" content="Two interactive 3D figures of the Frey curve y² = x(x − A)(x + B) of a coprime triple A + B = C, drawn fibre by fibre over the primes and the archimedean place, with each statement tied to the Lean declaration that proves it, and its Frobenius eigenvalues at every prime below 1000 plotted against LMFDB and the Sato–Tate law. Pick a triple, orbit the models, hover for data. Set like a figure plate in a mathematics paper: white ground, carmine and blue inks. Also called an arithmetic surface picture or a Spec Z drawing, with Szpiro's inequality and abc quality.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,14 +110,52 @@ details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-in
   overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
   background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
 details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
 details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
-@media (max-width:700px){details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
   main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
 </style>
 </head>
 <body>
-<div class="vnav" style="top:12px;right:14px"><details class="vpages"><summary>Pages ▾</summary><nav aria-label="Pages"><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="notebook.html">Notebook</a><a href="state.html">The state map (dag/STATE.md)</a><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="strings.html">Strings and M-theory</a><a href="amplituhedron.html">The amplituhedron</a><a href="collatz.html">The Collatz map</a><a href="density.html">Density functionals</a><a href="penrose.html">Penrose</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="gallery.html">Gallery: the pictures the proofs make</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="roots.html">Root I and Root II, in 3D</a><a href="index.html#/live">Statement graph</a><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="brandt.html">Brandt joins</a><a href="tower.html">Tower</a><a href="levels.html">Levels</a><a href="step.html">Step</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="results.html">New results</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="dec13.html">New in Lean: 13 December</a></nav></details></div>
+<div class="vnav" style="top:12px;right:14px"><details class="vpages"><summary>Pages ▾</summary><nav aria-label="Pages"><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The Kerr factor</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">Groups and geometry</a><a href="unfold.html">The doubling, the jitterbug, E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="levels.html">One motion: D from 2 to 36</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="loops.html">Loops: the determinant and its traces</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">The proof as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details></div>
 <header class="band"><div class="wrap">
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Objects, drawn</p><p><span class="vk vk-picture">Pictures</span>The curve of a + b = c, one fibre for each prime, with its Frobenius checked against a published table.</p></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <h1>The Frey curve over Spec ℤ, fibre by fibre</h1>
 <p class="lede">For coprime positive integers with <i>A</i> + <i>B</i> = <i>C</i>, the curve <i>E</i>: <i>y</i>² = <i>x</i>(<i>x</i> − <i>A</i>)(<i>x</i> + <i>B</i>) is drawn over every place of ℚ. At a prime <i>p</i> ∤ <i>ABC</i> the fibre is an elliptic curve and the roots of <i>X</i>² − <i>a<sub>p</sub>X</i> + <i>p</i> lie on |α| = √<i>p</i>. At an odd prime <i>p</i> ∣ <i>ABC</i> it is a nodal cubic with <i>a<sub>p</sub></i> = ε = ±1. The discriminant Δ = 16(<i>ABC</i>)² gives a lattice modification Δℤ ⊆ ℤ whose legs are the primes of <i>ABC</i>. It is never balanced, and Szpiro's inequality, proved in the tree from OpenAI's abc, bounds its change of degree by (6 + ε) Σ<sub>legs</sub> log <i>p</i> + log <i>K</i>.</p>
 <p class="meta">Every statement on this page names the Lean declaration that proves it, or says that it is computed here and is not in the tree. Source: <a href="https://github.com/latticedefect/unified-field-lean">latticedefect/unified-field-lean</a>, main at 4eb3d91 (15 December 2026), Lean 4 v4.33.1, Mathlib 0df444a. Each cited declaration depends only on the axioms propext, Classical.choice and Quot.sound.</p>
@@ -190,7 +228,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
 
 <section class="band tinted" id="stat"><div class="wrap">
 <h2>What each part of the figure rests on</h2>
-<p class="meta"><span class="chip k-tree">proved in the tree</span> a Lean theorem in rh-lean on the three standard axioms. <span class="chip k-page">computed here</span> standard mathematics evaluated by this page's script, not a Lean theorem. <span class="chip k-cite">cited, with LMFDB data</span> a published theorem, with values taken from LMFDB.</p>
+<p class="meta"><span class="chip k-tree">proved in the tree</span> a Lean theorem of this project on the three standard axioms. <span class="chip k-page">computed here</span> standard mathematics evaluated by this page's script, not a Lean theorem. <span class="chip k-cite">cited, with LMFDB data</span> a published theorem, with values taken from LMFDB.</p>
 <div style="overflow-x:auto"><table class="stack"><thead><tr><th>Statement</th><th>Lean declaration</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>
 
@@ -199,15 +237,41 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
 <ul>
 <li><code>AbsShtuka</code> is a candidate definition. No definition of a shtuka over ℚ has been published, so there is nothing to check it against: the tree proves that its instances satisfy it, not that it is the right definition.</li>
 <li>The Frey modification is a <code>LegModification</code> that is never balanced, so it is not an <code>AbsShtuka</code>. No moduli or Frobenius equation is built for it.</li>
-<li>Nothing here uses modularity of <i>E</i> or Ribet's level lowering. In the tree they enter only as hypotheses.</li>
+<li>Nothing here uses modularity of <i>E</i> or Ribet's level lowering. In the tree the modularity of every elliptic curve over ℚ is a theorem since 25 December 2026 (<code>isModular</code>, from OpenAI's proof). Level lowering is a hypothesis.</li>
 <li>The constant <i>K</i> in Szpiro's inequality is not effective; OpenAI's proof gives no value.</li>
-<li>The archimedean data of <i>E</i> (periods, τ, <i>j</i>) are computed here in floating point and are not in the tree. The tree's archimedean leg concerns quaternion lattices; it is not yet tied to this curve, nor to the glued genus, which stores neighbour counts and not lattices.</li>
+<li>The archimedean data of <i>E</i> (periods, τ, <i>j</i>) are computed here in floating point and are not in the tree. The tree's archimedean leg is built for ℤ², D₄, E₈ and quaternion lattices; it is not tied to this curve.</li>
 <li>The reduction mod 2 shown is that of this Weierstrass model, which is not minimal at 2 in general.</li>
 <li>Figure 2 compares with LMFDB only for the eight preset triples, from an extract taken on 15 December 2026. For any other triple the points are this page's own counts.</li>
 </ul>
 </div></section>
 
 <footer class="band"><div class="wrap">
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="loops.html">Loops: the determinant and its traces</a></span><span><small>Overview</small><a href="overview.html">Every page</a></span></nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <p>Point counts, Legendre symbols, AGM periods and <i>q</i>-series are computed in your browser when you choose a triple. Axioms per declaration are recorded in <code>intake/raw/plans_2026-12-14/*/axioms.out</code> of the repository.</p>
 </div></footer>
 
@@ -279,7 +343,7 @@ const ROWS=[
  ['At ∞: Λ rectangular, τ = <i>i</i> AGM(√<i>C</i>, √<i>A</i>)/AGM(√<i>C</i>, √<i>B</i>), and <i>j</i>(τ) by <i>q</i>-series against <i>c</i>₄³/Δ.','not in the tree','page'],
  ['E8’s Kneser step is a balanced one-leg modification, and with the rank-8 genus an <code>AbsShtuka</code> with no hypotheses.','RH.AbsoluteShtuka.kneser_shtuka, e8Shtuka, absolute_shtuka','tree'],
  ['The archimedean leg is the drop in log covolume; the Čerednik–Drinfeld shift is balanced exactly at <i>c</i> = 1/<i>q</i>.','RH.CdBalance.degChangeInf_eq_log_covolume, cd_covolume_balanced_iff','tree'],
- ['Figure 2: at every good prime <i>p</i> &lt; 1000 the traces of Frobenius counted here equal the Hecke eigenvalues of the matching LMFDB newform (the presets whose form LMFDB has). Equality at all <i>p</i> is the modularity theorem; the tree takes modularity only as a hypothesis.','LMFDB tables ec_curvedata, ec_classdata, mf_newforms (extract of 15 December 2026)','cite'],
+ ['Figure 2: at every good prime <i>p</i> &lt; 1000 the traces of Frobenius counted here equal the Hecke eigenvalues of the matching LMFDB newform (the presets whose form LMFDB has). Equality at all <i>p</i> is the modularity theorem, a theorem of the tree since 25 December 2026 (<code>isModular</code>).','LMFDB tables ec_curvedata, ec_classdata, mf_newforms (extract of 15 December 2026)','cite'],
  ['Figure 2: the angles θ<sub><i>p</i></sub> are equidistributed for (2/π) sin²θ dθ (Sato–Tate for curves over ℚ without CM).','not in the tree','cite']];
 $('#tb').innerHTML=ROWS.map(r=>`<tr><td>${r[0]}</td><td><code>${r[1]}</code></td><td>${chip(r[2])}</td></tr>`).join('');
 
@@ -555,7 +619,7 @@ function lmText(fd){
   }else{
     s+=` Its modular form has level ${L.N}, beyond LMFDB's tables of modular forms, so there is no Hecke column for this triple. LMFDB's <i>a<sub>p</sub></i> for <i>p</i> &lt; 100 agree with the counts here at all ${fd.cmp.length} good primes below 100: ${fd.diff.length} differences ${ok(!fd.diff.length)}.</p>`;
   }
-  return s+(L.mf?`<div class="st">${chip('cite')} That these agree at every prime is the modularity theorem (Wiles; Taylor and Wiles; Breuil, Conrad, Diamond and Taylor). In the tree, modularity is only a hypothesis.</div>`:`<div class="st">${chip('cite')} By the modularity theorem this curve has a newform of level ${L.N} whose Hecke eigenvalues are these traces; LMFDB does not tabulate it. In the tree, modularity is only a hypothesis.</div>`);
+  return s+(L.mf?`<div class="st">${chip('cite')} That these agree at every prime is the modularity theorem (Wiles; Taylor and Wiles; Breuil, Conrad, Diamond and Taylor). In the tree it is a theorem (<code>isModular</code>).</div>`:`<div class="st">${chip('cite')} By the modularity theorem this curve has a newform of level ${L.N} whose Hecke eigenvalues are these traces; LMFDB does not tabulate it. In the tree it is a theorem (<code>isModular</code>).</div>`);
 }
 function table2(fd){
   $('#tb2').innerHTML=fd.rows.map(r=>`<tr><td>${r.p}</td><td>${r.bad?(r.eps==null?'·':'ε = '+sgnE(r.eps)):mi(r.a)}</td><td>${r.lm===undefined?'':mi(r.lm)}</td><td>${r.bad?'':(r.th*180/Math.PI).toFixed(1)+'°'}</td></tr>`).join('');

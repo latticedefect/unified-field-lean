@@ -148,7 +148,7 @@ input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(
     <li><b>It is a candidate.</b> Nobody outside the project has proposed or checked this definition, and nothing here compares it with other approaches to shtukas over ℚ.</li>
     <li><b>The hard part is only done where it is easy.</b> At ranks 2, 4 and 8 there is one class, so there is one system of eigenvalues, and it is a short sum: powers of p, and a sign at rank 2. At rank 16 a second system appears, tied to Ramanujan's τ, and the Frobenius equation there still rests on two named
       hypotheses. Above that only the first system is done, at every rank 8k ({{hasGaloisRep_photon}}).</li>
-    <li><b>Above rank 24 the classes are not built.</b> The tree has a table with the right counts, and a proof that it is not the table of any lattices ({{photonGenus_not_genus}}).</li>
+    <li><b>Above rank 24 the classes are not built.</b> The tree has a placeholder with the right number of steps and its theta row left at zero, so it is not the table of any lattices ({{photonGenus_not_genus}}).</li>
     <li><b>The primes are not yet one object.</b> The lattice, its step at each prime and the gluing from rank to rank are proved to fit together ({{unconditional}}), but the steps at different primes are separate steps of one lattice, not one step with every prime as a leg.</li>
   </ul>
   <p class="lede"><b>On black holes.</b> At a prime q a step with eigenvalue λ has the quadratic X² − λX + q. Up to scale that is also the quadratic for the two horizons of a spinning black hole, and when λ² ≥ 4q its roots are given by the hole's two temperatures

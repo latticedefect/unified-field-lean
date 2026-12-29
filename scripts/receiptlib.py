@@ -14,7 +14,7 @@ P = lambda *a: os.path.join(ROOT, *a)
 PAGES = [('math.html', 'RH as mathematics'), ('routes.html', 'Routes'), ('zeros.html', 'Zeros'), ('cusp.html', 'Photon and cusp'),
          ('holes.html', 'Holes'), ('brandt.html', 'Brandt joins'), ('geometry.html', 'Geometry'), ('kerr.html', 'Kerr'),
          ('flow.html', 'Flow'), ('new.html', 'New in Lean'), ('dec13.html', 'New in Lean: 13 December'), ('results.html', 'New results'), ('loops.html', 'Loops'), ('orbits.html', 'Orbits'), ('step.html', 'Step'),
-         ('levels.html', 'Levels'), ('unfold.html', 'Unfold'), ('codes.html', 'Codes'), ('index.html#/live', 'Statement graph →')]
+         ('levels.html', 'Levels'), ('unfold.html', 'Unfold'), ('codes.html', 'Codes'), ('graph.html#/live', 'Statement graph →')]
 
 _ROW = re.compile(r'^\| (\d{4}-\d\d-\d\d) \| ([^|]+?) \| (.*) \| \*\*([^*]+)\*\* \| (.*) \| \[([^\]]+)\]\(receipts/[^)]+\) \|$')
 
@@ -213,12 +213,12 @@ def stmt(n):
         if r['live']:
             b += '<span class="badge b-live">live</span>'
         b += '<span class="badge b-equiv">⟺ RH</span>' if r['equiv'] else '<span class="badge b-door">door</span>' if r['door'] else ''
-        href = 'index.html#/' + ('door' if r['door'] or r['equiv'] else 'node') + '/' + n
+        href = 'graph.html#/' + ('door' if r['door'] or r['equiv'] else 'node') + '/' + n
     else:
         r = L['I'][n]
         b = '<span class="badge b-intake">intake</span>' + ('<span class="badge b-door">door</span>' if r['door'] else '')
         b += '<span class="badge b-open">sorryAx</span>' if 'sorryAx' in r['axioms'] else ''
-        href = 'index.html#/' + ('door/' + n if r['door'] or r['equiv'] else 'search/' + n.split('.')[-1])
+        href = 'graph.html#/' + ('door/' + n if r['door'] or r['equiv'] else 'search/' + n.split('.')[-1])
     return f'<a class="mono" href="{html.escape(href)}">{html.escape(n)}</a> {b}'
 
 

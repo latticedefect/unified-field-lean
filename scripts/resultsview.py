@@ -17,7 +17,7 @@ Intake results are named with the axiom line of their recorded `lake env lean` o
 theorem is read from routes.jsonl when it is there and from its intake file otherwise. Numbers come from the receipts named.
 ζ's zeros, the Hecke values and the orbit weights are computed in the browser (float64): pictures of the definitions, not
 receipts and not statuses. No library: HTML, CSS and JS inline. Run from the repo root with /usr/bin/python3."""
-import cmath, json, math, os, re
+import cmath, json, math, os, re, sys
 from fractions import Fraction
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -167,6 +167,12 @@ QI6, NOW_REC = f'{RC}/2026-11-16_qi_six_budget', ['2026-11-16_golden_low_levels'
                                                    '2026-11-17_golden_four_magicW', '2026-11-16_qi_six_budget', '2026-11-12_rung_minus3']
 
 
+def moved_to_vendor(files):
+    """Where a file of intake/ is now: most were moved to Vendor/Whole/<MonDD>/ in December, under the same name."""
+    import glob
+    return [os.path.relpath(g, ROOT) for f in files for g in sorted(glob.glob(P('Vendor', 'Whole', 'Nov*', '**', os.path.basename(f)), recursive=True))]
+
+
 def locate_now(R):
     loc = {}
     for n in NOW_NAMES:
@@ -175,7 +181,7 @@ def locate_now(R):
         ns, short = n.rsplit('.', 1)
         files = next(v for k, v in sorted(NOW_FILES.items(), key=lambda kv: -len(kv[0])) if ns == k or ns.startswith(k + '.'))
         pat = re.compile(r'^\s*(?:private\s+|protected\s+|noncomputable\s+)*(?:theorem|lemma|def|abbrev)\s+' + re.escape(short) + r'\b', re.M)
-        for fp in files:
+        for fp in files + moved_to_vendor(files):
             if not os.path.exists(P(fp)):
                 continue
             with open(P(fp), encoding='utf-8') as f:
@@ -273,6 +279,8 @@ def nov12(R):
             c = l.rstrip('\n').split('\t')
             if not l.startswith('#') and len(c) >= 2 and (I11 in c[1] or I12 in c[1]):
                 mods.append(c[0])
+    if not mods:   # moved to Vendor/Whole/Nov11 and Nov12 in December: the page is a record, last written from its data on 24 November
+        sys.exit('results: scripts/intake_modules.tsv no longer lists the modules of 11 and 12 November; dag/viewer/results.html is kept as the record it is')
     thm = {m: [r for r in G.values() if r['module'] == m] for m in mods}
     live = [r['name'] for m in mods for r in thm[m] if 'Transfer.PFLevel' in r['concl'] or 'widen_core' in r['concl']]
     ix, sealed, cards = {}, set(), []
@@ -550,7 +558,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <header>
   <h1>New results</h1>
   <nav class="sec"><a href="#now-s">Where it stands</a><a href="#levels-s">Levels</a><a href="#flow-s">Ground states</a><a href="#satake-s">Satake</a><a href="#tracks-s">3D</a><a href="#lattice-s">Lattices</a><a href="#mod12-s">Mod 12</a><a href="#routes-s">On the proof</a><a href="#nov08">Nov 8 ↓</a></nav>
-  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 <p class="lede">Where the proof stands on 2026-11-17 first: the routes that reduce RH to levels of a positivity criterion, how far
@@ -564,7 +572,7 @@ the DAG; each is named with its axiom line where its recorded output has one.</p
   <p class="lede" id="now-lede"></p>
   <div class="tw"><table class="dict" id="nowtab"></table></div>
   <h3>The step from level n to n + 1, said six ways</h3>
-  <p class="lede">The live path's open statement at n is PFLevel (n + 1): the Weil form of level n is non-negative on the pole-free windows
+  <p class="lede">On 17 November the open statement of the live path at n was PFLevel (n + 1): the Weil form of level n is non-negative on the pole-free windows
   of level n + 1. Each line on the right is a theorem that says the same thing another way, or says what a failure of it must look like.
   The critical level is where positivity stops: given level n, the step fails exactly when some level y* in [n, n + 1) is the last one at
   which the level-n form is still non-negative; at such a level nothing that the far-completion doors use is available.</p>
@@ -747,12 +755,12 @@ the DAG; each is named with its axiom line where its recorded output has one.</p
 
 <div class="divider" id="nov08"><h2>The intake of 2026-11-08</h2>
 <p class="lede">The intake of 2026-11-08 against the pictures of the other pages: what each result says in the Kerr, RH and E8
-languages, and where it sits on the proof, with statuses as of today.</p></div>
+languages, and where it sits on the proof, with the statuses in Lean's data when this page was last made.</p></div>
 
 <section id="ladder-s">
   <h2>Level 3 on the ladder</h2>
   <p class="lede">RH needs the Weil form to be non-negative on photon-free windows at every level. Levels up to 2 are sealed; the
-  one open statement, <span class="mono">widen_core_ge_three</span>, takes each level n ≥ 3 to the next. Level 3 was proved with no
+  one open statement until 13 December, <span class="mono">widen_core_ge_three</span>, takes each level n ≥ 3 to the next. Level 3 was proved with no
   hypothesis through the steps on the right, and is now sealed. It is one rung: each level needs its own certificate.</p>
   <div class="grid-sp"><div id="ladder"></div><div id="chain"></div></div>
   <div class="stats" id="margin" style="margin-top:12px"></div>
@@ -806,7 +814,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
 const NODE = n => D.nodes[n] || null;
-const vlink = n => { const x = NODE(n); return 'index.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
+const vlink = n => { const x = NODE(n); return 'graph.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
 function badges(x){ let s = x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>';
   if (!x.o && x.ro.length) s += `<span class="badge b-rests">rests on ${x.ro.length} open</span>`;
   if (x.l) s += '<span class="badge b-live">live</span>';
@@ -834,7 +842,7 @@ const GE3 = 'RH.Stitch.TransferStep.widen_core_ge_three', W2 = 'RH.Stitch.Transf
 function renderLadder(){
   const rows = [
     ['RH.Stitch.riemannHypothesis_of_widen_core', 'RiemannHypothesis', 'Mathlib’s statement, through the stitched door', ['RH.Stitch.riemannHypothesis_of_widen_core']],
-    [GE3, 'Level n + 1 from level n, every n ≥ 3', 'the one open statement on the live path; at n it is PFLevel (n + 1)', [GE3, 'RH.Stitch.TransferStep.widen_core_iff']],
+    [GE3, 'Level n + 1 from level n, every n ≥ 3', 'the one open statement on the live path until 13 December; at n it is PFLevel (n + 1)', [GE3, 'RH.Stitch.TransferStep.widen_core_iff']],
     [D.L3, 'Level 3: the step at n = 2', 'PFLevel 3: windows of support log 3; below 3 by monotonicity; the whole Weil form is sealed up to 7/2', [D.L3, W2, 'RH.Thesis.Transfer.pfLevel_mono', L72]],
     ['RH.Stitch.B2.photonFree_le_two', 'Levels up to 2', 'no prime term reaches these windows', ['RH.Stitch.B2.photonFree_le_two']],
   ];
@@ -1011,7 +1019,7 @@ function renderLevels(){
       XS.map(x => `<td class="mono">${at(rows, x)}</td>`).join('') + '</tr>').join('');
   $('lfacts').innerHTML = facts([
     ['ζ: the whole Weil form is non-negative at every level 1 < x ≤ 7/2; level 3 is the step at n = 2', [L72, D.L3, W2]],
-    ['ζ beyond: the one open statement on the live path, PFLevel (n + 1) for every n ≥ 3', [GE3]],
+    ['ζ beyond: the one open statement on the live path until 13 December, PFLevel (n + 1) for every n ≥ 3', [GE3]],
     ['ℚ(i): photon-free positivity at levels 3, 4 and 5, so at every level 1 < x ≤ 5; levels 4 and 5 by dual certificates the kernel checks piece by piece', ['RH.QiChain.pfLevelK_three', 'RH.QiCheck.pfLevelK_four', 'RH.QiCheck5.pfLevelK_five', 'RH.QiChain.pfLevelK_mono']],
     [`ℚ(√−3): its criterion is sealed (${ref('RH.EisCriterion.weilCriterionE')}); no level above 2 in Lean, measured only. The curves: ζ and ℚ(i) from <span class="mono">${esc(N.flow.i.rec)}</span>, verdict ${esc(N.flow.i.v)}; ℚ(√−3) from <span class="mono">${esc(N.flow.w.rec)}</span>, verdict ${esc(N.flow.w.v)}`, []],
     [`ℚ(i) at level 6: dual certificates found numerically once the far-cosine budget is raised (<span class="mono">2026-11-16_qi_six_budget</span>, verdict ${esc(D.now.rec['2026-11-16_qi_six_budget'])}); not in Lean`, []],
@@ -1599,7 +1607,7 @@ function renderLattices(){
 }
 
 function renderRoutes(){
-  $('rlede').innerHTML = `No theorem of the ${N.mods.length} intake modules filed on 2026-11-11 and 11-12 concludes PFLevel or widen_core (${N.live.length} found in <span class="mono">dag/intake_graph.jsonl</span>): none of this work reaches the live path, whose one open statement is still ${ref(GE3)}. Each piece adds to another route, a door “hypothesis ⇒ RH” whose hypothesis is that route’s open input. Nothing here is frozen.`;
+  $('rlede').innerHTML = `No theorem of the ${N.mods.length} intake modules filed on 2026-11-11 and 11-12 concludes PFLevel or widen_core (${N.live.length} found in <span class="mono">dag/intake_graph.jsonl</span>): none of this work reached the live path, whose one open statement was then ${ref(GE3)}. Each piece adds to another route, a door “hypothesis ⇒ RH” whose hypothesis is that route’s open input. Nothing here is frozen.`;
   const many = (list, what) => list.length > 4 ? `<details><summary>${list.length} ${what}</summary>${list.map(ref).join('<br>')}</details>` : (list.length ? list.map(ref).join('<br>') : '—');
   $('rcards').innerHTML = N.cards.map(c => { const top = N.ix[c.doors[0]];
     return `<div class="card"><b class="t">${esc(c.t)}</b>` +
@@ -1639,7 +1647,7 @@ const CD = 'RH.Bootstrap.CriticalDuality.', GC = 'RH.Bootstrap.GoldenChain.';
 const recv = r => `<span class="mono">${esc(r)}</span> (verdict ${esc(D.now.rec[r] || '?')})`;
 function renderNow(){
   const root = NODE('RH.riemann_hypothesis'), ro = root ? root.ro : [];
-  $('now-lede').innerHTML = `The root ${ref('RH.riemann_hypothesis')} rests on ${ro.length === 1 ? 'one open statement' : ro.length + ' open statements'} in <span class="mono">dag/routes.jsonl</span>, ${ro.map(ref).join(', ')}: the step from level n to n + 1 for every n ≥ 3. Each row below is a door “hypothesis ⇒ RH” whose hypothesis is that route's open input, and each open input is RH or more: the field routes ask for RH together with the same statement for one Dirichlet L-function. None is a proof. The proof closes when any one row's open input is proved. Badges come from <span class="mono">dag/routes.jsonl</span>${(() => { const w = Object.values(D.now.loc).filter(v => v.kind === 'whole').length; return w ? ` (${w} whole-file statements named here were sealed after it was generated and carry no status from it)` : ''; })()}; intake names from their source files and their recorded output.`;
+  $('now-lede').innerHTML = `The root ${ref('RH.riemann_hypothesis')} rested on 17 November on one open statement, ${ref(GE3)}: the step from level n to n + 1 for every n ≥ 3. It was closed on 13 December. Each row below is a door “hypothesis ⇒ RH” whose hypothesis is that route's open input, and each open input is RH or more: the field routes ask for RH together with the same statement for one Dirichlet L-function. None is a proof. The proof closes when any one row's open input is proved. Badges come from <span class="mono">dag/routes.jsonl</span>${(() => { const w = Object.values(D.now.loc).filter(v => v.kind === 'whole').length; return w ? ` (${w} whole-file statements named here were sealed after it was generated and carry no status from it)` : ''; })()}; intake names from their source files and their recorded output.`;
   const g = N.gd, ga = x => at(g, x), c = D.now.cert;
   const rows = [
     ['ζ, the live path', ['RH.Stitch.riemannHypothesis_of_widen_core'], `every level ≤ 7/2<br>${ref(L72)}`, `λ₁(3) = ${at(N.zt, 3)}, λ₁(4) = ${at(N.zt, 4)} (<span class="mono">${esc(N.flow.i.rec)}</span>; its ζ ladder stops at 4)`, `${ref(GE3)}: PFLevel (n + 1) for every n ≥ 3; its first instance, n = 3, from Wilson-loop weights: ${ref('RH.Bootstrap.StepThree.widen_three_of_wilson_loops')}`, 'RH'],

@@ -1,0 +1,297 @@
+# Primes and the zeta function
+
+What the proved Riemann hypotheses give, and the forms the statement takes here.
+
+[The record](README.md) · [The front page](../../README.md)
+
+Drawn on the site: [Zeros and the Weil form](https://latticedefect.github.io/unified-field-lean/zeros.html), [The proof as mathematics](https://latticedefect.github.io/unified-field-lean/math.html).
+
+**On this page**
+
+- [For the first object, every statement of the picture is a theorem](#for-the-first-object-every-statement-of-the-picture-is-a-theorem)
+- [The Riemann hypothesis, zero by zero, is Ramanujan's bound at every prime](#the-riemann-hypothesis-zero-by-zero-is-ramanujans-bound-at-every-prime)
+- [The Riemann hypothesis as a count, over every global field](#the-riemann-hypothesis-as-a-count-over-every-global-field)
+- [Primes in arithmetic progressions with square-root error, from the tree's GRH, with one constant for every modulus](#primes-in-arithmetic-progressions-with-square-root-error-from-the-trees-grh-with-one-constant-for-every-modulus)
+- [The least prime in an arithmetic progression, at the classical GRH size](#the-least-prime-in-an-arithmetic-progression-at-the-classical-grh-size)
+- [The Dedekind zeta function on the line Re s = 1](#the-dedekind-zeta-function-on-the-line-re-s--1)
+- [The values of zeta at the negative integers](#the-values-of-zeta-at-the-negative-integers)
+- [The two families of proofs meet on the same factors](#the-two-families-of-proofs-meet-on-the-same-factors)
+- [The two sets of proofs count one thing](#the-two-sets-of-proofs-count-one-thing)
+- [One engine under two families of proofs](#one-engine-under-two-families-of-proofs)
+- [Over the rationals every prime is its own clock, and the angles are independent of the circle](#over-the-rationals-every-prime-is-its-own-clock-and-the-angles-are-independent-of-the-circle)
+- [The zeros of ζ as eigenvalues, and Hilbert–Pólya as the question of simple zeros](#the-zeros-of-ζ-as-eigenvalues-and-hilbertpólya-as-the-question-of-simple-zeros)
+- [The operator side: Berry and Keating's H = ½(xp + px)](#the-operator-side-berry-and-keatings-h--xp--px)
+- [One half: the leg balanced at ∞, the critical line, and the sphere between the horizons](#one-half-the-leg-balanced-at--the-critical-line-and-the-sphere-between-the-horizons)
+- [Every prime needs its own dimension](#every-prime-needs-its-own-dimension)
+- [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
+
+## For the first object, every statement of the picture is a theorem
+
+On 25 December the tree held 86 theorems of
+the form "the Riemann hypothesis holds exactly when `X`", written from October to December, with `X` a statement
+about holes, light cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of
+all 86 against the tree found six not yet stated, and they are now (`RH.RootFill`, `RH.TieOutFill`,
+`Vendor.Whole.Dec25.PictureJoins.TieOutRest`). Read by the four hubs, at every nontrivial zero `ρ` of `ζ`: its Hecke
+eigenvalue `p^ρ + p^{1−ρ}` is real and within Ramanujan's bound at every scale `p > 1`
+(`RH.RootFill.KerrOfRH.zeros_confined`); its boost `(Re ρ − ½) log x` is zero and its flow `t ↦ e^{(ρ−½)t}` is
+periodic, a clock (`RH.TieOutFill.PrimeLayer.boosts`, `RH.TieOutFill.ModeClock.zeros_clocks`); on the table its
+Casimir `ρ(1 − ρ)` is real and at least `¼`, the eigenvalue `¼ + γ²` of the Laplacian, and the resonances of the
+table lie on `Re s = ¼`, that is `Re 2s = ½`, the inner horizon of the hole of rung 4
+(`RH.TieOutFill.Paths.Casimir.rh_iff_casimir_floor`, `RH.TieOutFill.SelbergHalf.zeros_time_reversal`,
+`RH.TieOutFill.Paths.Scattering.rh_iff_resonances_quarter`,
+`RH.TieOutFill.KerrComplexTime.rh_iff_resonances_inner_horizon`); and the inversion `ρ ↦ 1 − ρ` is complex
+conjugation on it, so every zero is counted on the line (`RH.TieOutFill.Counting.D.rh_iff_count`). On the gauge side
+Weil's kernel is a positive kernel in the sense of OpenAI's Yang–Mills proof, with a Hilbert space above level `7/2`
+(`RH.TieOutFill.YMPositivity.weilKernel_nnKernel`, `gram_gt_seven_halves`), and the area transform of the Yang–Mills
+torus vanishes in its strip only on `Re s = ¼` (`RH.TieOutFill.YangMillsTheta.ymTorus`). The classical forms hold
+with it: Mertens's sums are `O(x^{½+ε})`, `Ξ` is a locally uniform limit of entire functions with only real zeros,
+and every Jensen polynomial of `Ξ` is hyperbolic, which with its converse is Pólya's criterion in both directions
+(`RH.PrimeErrors.mertensSqrt`, `RH.TieOutFill.ConnectLeeYang.rh_iff_realRooted_approximants`,
+`RH.JensenHyperbolic.jensen_hyperbolic`, `riemannHypothesis_iff_jensen_hyperbolic`). These are the statements that
+are open one object up. Ramanujan's bound and the zeros on the line for a wave are the same sentences with the
+wave's Satake exponents in place of the zeros; for the icosian operator at 3 they hold at the levels 31, 41 and 61,
+at every layer of its tower (`RH.IcosianStitch.icosian_layer_pairWithin`, `ramanujan_level31`).
+
+## The Riemann hypothesis, zero by zero, is Ramanujan's bound at every prime
+
+The Hecke step at `q` multiplies a
+window's transform at a zero `ρ` by `q^ρ + q^{1−ρ}`; the Riemann hypothesis holds exactly when every zero is within
+Ramanujan's bound at every prime (`rh_iff_pairsWithin`), the bound at one prime on windows already gives it
+(`riemannHypothesis_of_ramanujanAt`), while the bound at one prime does not by itself put a point on the line
+(`exists_offLine_pairWithin`). So every zero is within the bound, and on Weil's form the Hecke step at `p`
+multiplies by at most `4p` and the dilation by any `t` by at most 4 (`RH.RootFill.KerrOfRH.pairs_within`,
+`RH.RootFill.HeatRamanujan.ramanujanBound`, `RH.RootFill.OneSided.dilationRamanujan`).
+
+## The Riemann hypothesis as a count, over every global field
+
+For every curve over every finite field the Frobenius
+eigenvalues are on the light cone `|α| = √q` (`RH.FFAllCurves.lightCone`), and over a function field von Koch's bound
+on the least common multiple of the divisors of degree at most `n` holds exactly when they are
+(`lcmBound_iff_lightCone`). Over a number field the same bound on the least common multiple of the ideals of norm at
+most `x` keeps the Dedekind zeta function free of zeros right of `½` (`ne_zero_of_lcmBoundK`), and over ℚ it is the
+Riemann hypothesis (`lcmBound_iff_psiBound`, `riemannHypothesis_of_psi_sub_le`). Von Koch's converse is proved from
+OpenAI's explicit formula, so the bounds hold: over ℚ (`RH.RankCircuitsRH.psiBound`, `lcmBound`, `pnt_effective`) and
+over every number field, Galois or not: `|ψ_K(x) − x| ≤ C √x log² x` and the same for `log N(lcm of the ideals of
+norm ≤ x)` (`RH.NFExplicit.psiBoundK_all`, `lcmBoundK_all`; the Galois case first, from OpenAI's Chebotarev
+machinery, as `psiBoundK_galois`). For every `K` the proof is the explicit formula of the *Riesz mean*
+`ψ₁(y) = Σ_{n ≤ y} Λ_K(n)(y − n)`, whose Perron integral converges absolutely (`riesz_perron`), so no truncated Perron
+formula is needed: on the rectangle `[¼, 2] × [−T, T]` at a good height `T ≈ y³`, `ψ₁(x + h) − ψ₁(x)` is
+`((x + h)² − x²)/2` minus one term `m_ρ ∫_x^{x+h} u^ρ du / ρ` per zero, and ERH (`IsContinuation.zero_re`) with the
+zero density (`zero_density`: `#{ρ : |γ − t| ≤ 1} ≤ C log(|t| + 2)`, Jensen's count at `2 + it` from Alpöge's
+polynomial growth) bounds them by `h √y log² y` (`riesz_error`). Since `ψ_K` increases,
+`h ψ_K(x) ≤ ψ₁(x + h) − ψ₁(x) ≤ h ψ_K(x + h)`, and `h = √x` squeezes `ψ_K(x)` to `x + O(√x log² x)`
+(`Vendor/Whole/Dec26/NFExplicit`). Tested on three fields (`VonKochTests`): at `ℚ` it is von Koch's bound and gives
+Mathlib's `RiemannHypothesis` back through von Koch's converse (`riemannHypothesis_of_numberFields`); `ℚ(i)` minus `ℚ`
+is the prime race mod 4, `|Σ_{n ≤ x} Λ(n) χ₄(n)| ≤ C √x log² x` (`prime_race_four`); and `ℚ(∛2)`, proved not Galois
+(`not_isGalois_cbrt2`), is covered (`psiBoundK_cbrt2`).
+
+## Primes in arithmetic progressions with square-root error, from the tree's GRH, with one constant for every modulus
+
+There is one `C` such that for every modulus `Q`, every unit `a` mod `Q` and every `x ≥ 16`,
+`|ψ(x; Q, a) − x/φ(Q)| ≤ C (1 + log(Q + 1))² √x log² x`, `ψ(x; Q, a) = Σ_{n ≤ x, n ≡ a} Λ(n)`
+(`RH.PrimesInAP.psiAP_bound_uniform`, `Vendor/Whole/Dec26/PrimesInAP`). The modulus enters in three places only: in the
+size of `L(s, χ)` on Jensen's growth disc (`‖L‖ ≤ ‖s‖Q/Re s`), so the zeros near height `t` number at most
+`C log((Q + 1)(|t| + 2))`; in the primes dividing `Q`, at most `2 log(Q + 1)` of them since `2^{ω(Q)} ≤ Q`; and in the
+`φ(Q)` characters, which cancel the `1/φ(Q)` of orthogonality. The lower bound `|L(3/2 + it, χ)| ≥ m` holds with one `m`
+for every `χ` of every modulus. The same Riesz route, one character at a time: for `χ ≠ 1` the Riesz difference of
+`Σ χ(n)Λ(n)(y − n)` is bounded on the rectangle (`riesz_error_chi`); the zeros are on the line by the tree's GRH in the
+strip (`dirichletCriticalLine`), and Jensen's disc sits at `3/2 + it` so that it never leaves `Re s > 0`, where partial
+summation bounds `L(s, χ)`. The trivial character is von Koch over ℚ less the prime powers dividing a power of `Q`;
+orthogonality (`residueClass_apply`) assembles the progression, and since `ψ(x; Q, a)` increases the squeeze closes it.
+A single `ψ(x, χ)` does not increase, so the squeeze works only on the whole progression. Dedekind zeta functions alone
+could not have done this: they see a prime's Frobenius only up to `a ↦ a^k`, so they isolate `a mod Q` only when
+`a² ≡ 1`.
+
+## The least prime in an arithmetic progression, at the classical GRH size
+
+There is one `K` such that every
+progression `a mod Q`, `a` a unit, holds a prime `p ≤ K (φ(Q)(1 + log(Q + 1)))²`
+(`RH.PrimesInAP.least_prime_AP_sharp`, `Vendor/Whole/Dec26/PrimesInAP/LeastPrimeSharp.lean`): the classical bound
+`(φ(Q) log Q)²` under GRH. The Riesz mean `ψ₁(y; Q, a) = Σ_{n ≤ y, n ≡ a} Λ(n)(y − n)` is used as it stands. Its
+zeros carry `1/(ρ(ρ + 1))`, and `Σ 1/|ρ|²` converges, at most `C (1 + log(Q + 1))` at every height
+(`recip_sq_bound`), so `|ψ₁(y, χ)| ≤ C ((1 + log(Q + 1)) y^{3/2} + (1 + log(Q + 1))²)` for `χ ≠ 1`
+(`riesz_mean_chi`). The trivial character gives `ψ₁(y) ≥ (3/8) y² − C₀ y^{3/2} log² y`, with no `φ(Q)` in front of
+its error; with no prime `p ≤ y` in the class, the progression's Riesz mean is only its prime squares, cubes, …, at
+most `2 y^{3/2} log y` (Mathlib's `Chebyshev.psi_sub_theta_le`). Orthogonality sets these against each other, and at
+`y = (k φ(Q)(1 + log(Q + 1)))²` they cannot all hold. The first version, `least_prime_AP`
+(`p ≤ K Q² (1 + log(Q + 1))⁸`, `LeastPrime.lean`), went through the squeeze, which differences the Riesz mean and so
+sums `1/|ρ|`, about `log² T`; that cost six logarithms. Mathlib's Dirichlet theorem gives a prime in each
+progression with no bound; unconditionally the best known is Linnik's `p ≪ Q⁵`.
+
+## The Dedekind zeta function on the line `Re s = 1`
+
+Every entire continuation of `(s − 1)ζ_K` is nonzero on
+`Re s ≥ 1` (`ne_zero_of_one_le_re`), which with OpenAI's theorem in the strip gives Alpöge's statement of the extended
+Riemann hypothesis (`alpoge_erh`).
+
+## The values of zeta at the negative integers
+
+For every even `k ≥ 2`, `ζ(1 − k)` is the reciprocal of an integer
+exactly when there is no cusp form of weight `k`, which is `k = 2, 4, 6, 8, 10, 14`
+(`riemannZeta_inv_int_iff_no_cuspForm`); from weight 12 on the numerators, 691, 3617, 43867, …, are the primes that
+divide the gaps of the lattices.
+
+## The two families of proofs meet on the same factors
+
+OpenAI's Artin `L`-functions over `ℚ(ζ_N)` are Dirichlet's,
+and every Artin Euler factor of OpenAI's is one of Alpöge's, so a nontrivial irreducible Artin `L`-function is entire
+with its zeros on the line in both languages at once (`artinEulerFactor_galRep`, `artinL_entire_zeros_on_line`). Weil's
+positivity holds at every level for `ℚ(i)`, `ℚ(√−3)` and `ℚ(√5)` (`pfLevelK`, `pfLevelE`, `pfLevelG`). The Hecke
+layers of the two are one: OpenAI's Hecke characters trivial at infinity are grh-compact's algebraic Hecke characters
+of infinity type 0, with the same Euler factors; OpenAI's Hecke statement over ℚ is the generalised Riemann hypothesis
+for Dirichlet characters; OpenAI's `ξ` of a Galois field is the completed Dedekind zeta function; and the strip zeros
+of `L(s, χ₋₄)` are on the line from each proof separately (`algHeckeCharEquiv`, `hasHeckeEulerFactors_iff`,
+`heckeCriticalStripRat_iff_dirichletCriticalLine`, `RH.RankCircuitsRH.xi_eq_dedekindZeta`, `grhChi4`,
+`grhChi4_openai`).
+
+## The two sets of proofs count one thing
+
+On `ℚ(ζ_N)`, OpenAI's weight of the primes whose Frobenius is a given
+element is Alpöge's sum over the Dirichlet characters (`primeWeight_eq_charSums`, `gm_cyc_eq`). A divisibility
+`p^m ∣ Z` of Alpöge's proof is a drop of at least `m log p` in OpenAI's price of `Z` at one site; at many sites the
+smallest exponent survives, less a term for their number (`price_drop`, `manySite_drop`), and the code chain from
+one bit to the Hamming code is a pure tensor in that price geometry (`code_eq_tpow`). A bound `C·R^s` on the power
+sums, with any `C`, puts every eigenvalue that occurs in the disc of radius `R` (`pole_argument`); the same argument
+serves function fields and number fields (`pole_argument_exponent`, `windowed_pole`).
+
+## One engine under two families of proofs
+
+OpenAI's proofs and Alpöge's run on the same object, a price on tensors
+placed at points of the plane, and the two prices charge the same width (`RH.PictureJoins.width_eq_w844658`). More on this
+below.
+
+## Over the rationals every prime is its own clock, and the angles are independent of the circle
+
+Over a finite
+field every norm is a power of one `q`; over `ℚ` no finite set of lengths carries the logarithms of the primes
+(`no_finite_frobenius`), and `iπ` with the logarithms of the primes is linearly independent over `ℚ`
+(`pi_I_log_primes_linearIndependent`). The rapidity of the rung of a prime is `½ log p` (`touch_prime`), and at the
+golden rung it is the regulator of `ℚ(√5)` (`golden_touch_eq_regulator`). The Hecke angles at distinct primes are
+linearly independent over `ℚ` together with `π`, whenever Ramanujan's bound holds and `p^m ∤ t²` at each
+(`heckeAngles_linearIndependent`, and for `Δ`, `deltaAngles_linearIndependent_of`): the boosts of different primes
+and the rotations inside them share no period.
+
+## The zeros of `ζ` as eigenvalues, and Hilbert–Pólya as the question of simple zeros
+
+Laugesen's scalar operator
+(arXiv:2612.37040) is momentum dressed by Pólya's kernel, `T = Φ ∘ (−i d/dt) ∘ Φ⁻¹`; on the hyperplane `∫ w = 0` it
+has an eigenfunction at `z` exactly when `Ξ(z) = 0`, by Riemann's Fourier formula, and with the tree's Riemann
+hypothesis every eigenvalue is real (`RH.ZetaDirac.exists_eigenfunction_iff`, `spectrum_real`). A Jordan chain
+exists at a zero exactly when `Ξ′` vanishes there, and `Ξ′ = ρ(ρ − 1)/2 · Γℝ(ρ) · ζ′(ρ) · i`, so a Jordan block is
+`ζ′(ρ) = 0` (`exists_chain_iff`, `deriv_xiLine_zOf`, `simple_iff_no_chain`). Any Hermitian form, positive or
+indefinite, that makes `T` symmetric with no neutral eigenvector forces every zero real and simple
+(`real_and_simple`, `hilbertPolya`), so for this operator the Hilbert–Pólya question is the arithmetic one of
+`ζ′(ρ) ≠ 0`; with the count of distinct zeros on the line, for every `ε > 0` at least a proportion `1/3 − ε` of the
+zeros with height in `(T, 2T]`, for large `T`, are eigenvalues with no Jordan chain (`third_chainFree`). Laugesen's
+Dirac operator is self-adjoint for the indefinite form `[Y, Z]_J = ⟪J Y, Z⟫`, `J Y(x) = (v(−x), u(−x))`, and his
+eigenfunction `u = √F e^{iλx}`, `v = (i/u) ∫_{−∞}^x u²` has `[Y_λ, Y_λ]_J = −Ξ′(λ)` at every real zero (`krein_eq`;
+one integration by parts, `integral_WD`). On the tree's Riemann hypothesis that is
+`−ρ(ρ − 1)/2 · Γℝ(ρ) · ζ′(ρ) · i`, zero exactly at a multiple zero (`krein_at_zero`, `krein_eq_zero_iff`): the Krein
+norm of the eigenfunction, the integral that decides a Jordan chain, and the order of the zero are one number, so
+his own form is of the kind `real_and_simple` needs exactly when the zeros are simple. His selection of eigenvalues
+by square integrability is a theorem: the log-concavity of Pólya's kernel (`phi_logConcave`) gives
+`∫_x^∞ F ≤ F(x)/(2κ)`, so `|W| ≲ F` and `v ∈ L²` at every real zero (`tailF_le`, `memLp_vD`, `eigenfunction_memL2`),
+and for real `λ`, `v_λ ∈ L²` exactly when `Ξ(λ) = 0` (`memLp_vD_iff`). On the eigenfunctions the form is diagonal:
+at distinct real zeros the pairing is `(Ξ(c) − conj Ξ(c))/(λ − μ)` with `c = (λ + μ)/2`, zero because `Ξ` is real on
+the line (`kreinPair_eq_zero`, `kreinForm_span`). The diagonal `−Ξ′(γ)` is positive at the first zero and changes
+sign at each next simple zero (`krein_first_pos`, `krein_signs_alternate`), so the sign that makes it positive is
+the parity of the zero count, Bender's `C` for this operator, and `[C Y, Z]_J` is a positive metric
+`∑ |a_γ|² |Ξ′(γ)|` on every finite span of simple zeros (`hpForm_span_pos`): the Hilbert–Pólya metric for Laugesen's
+operator is his own form times the parity of `N`. His eigenfunction solves his equation, `−i(u′ + qu) = λu` and
+`u + i(v′ − qv) = λv` with `q = −F′/(2F)`, `F′` from Hardy's continuation of Pólya's kernel (`dirac_first`,
+`dirac_second`), and `D` is symmetric for that metric on every finite span (`dirac_span`, `hpForm_dirac_symm`): on
+any finite piece of the spectrum where the zeros are simple, Laugesen's operator is a Hilbert–Pólya operator. The
+passage to all zeros at once cannot stay in `L²`: every eigenfunction has `∫ |u_γ|² = Ξ(0)` while its weight
+`|Ξ′(γ)| → 0` along Hardy's zeros (Riemann–Lebesgue for `sΦ(s)`), so no `c > 0` has `c ‖Y_γ‖² ≤ B(Y_γ, Y_γ)`
+(`integral_norm_hD_sq`, `tendsto_deriv_xiLine_atTop`, `hpMetric_not_bounded_below`): the Hilbert–Pólya space is a
+weighted `ℓ²` over the zeros with decaying weights, Laugesen's non-normality in his own metric. The weights vanish
+exponentially, at every rate below `π/4`: Hardy's contour shift of Pólya's kernel to the line `Im w = ±y` gives
+`|Ξ(z)| ≤ C e^{−y|Re z|}` on the strip `|Im z| ≤ ½`, and Cauchy's estimate gives `|Ξ′(t)| ≤ C e^{−y|t|}`
+(`integral_shift`, `norm_xiLine_le`, `norm_deriv_xiLine_le`, `krein_weight_le`): the half-width `π/4` of the strip
+where the kernel is analytic is the rate. Exactly, the weight is
+`|Ξ′(γ)| = (γ² + ¼)/2 · |Γℝ(½ + iγ)| · |ζ′(½ + iγ)|` (`krein_weight_eq`), with
+`|Γℝ(½ + iγ)| |Γℝ(3/2 + iγ)| = √2/√cosh(πγ)` exactly (`norm_Gammaℝ_mul`) and, from Zeta23's Stirling for the digamma
+function on vertical lines, `|Γℝ(½ + iγ)|² = √(2π)/√(cosh(πγ)|γ|/2) · e^{θ}`, `|θ| ≤ 12/γ²` (`logratio`,
+`log_norm_Gammaℝ_sq`): so the archimedean factor is `≈ |γ|^{7/4} e^{−π|γ|/4}`, the rate `π/4` is attained, and
+normalised by it the metric is `∑ |b_γ|² |ζ′(ρ_γ)|` (`hpForm_span_arith`, `hpForm_span_zeta`): only the arithmetic
+factor is left. The tree has no bound or moment of `|ζ′(ρ)|` as such (Zeta23's Theorems B and C are stated, not
+ported; `mertensSqrt` and `InvZeta` come through a zero-free region with no `1/ζ′(ρ)`), so two joins are built from
+its pieces: on RH at least `(1/3 − 2ε) N(T, 2T)` zeros of each window have `ζ′ ≠ 0` and the normalised metric is
+positive definite on their span (`third_positive_onRH`, from `Zeta23.thmA0`), and `|ζ′(½ + iγ)| ≤ K_δ e^{δ|γ|}` for
+every `δ > 0` (`norm_zeta_deriv_subexp`): the archimedean factor carries the whole exponential rate, and nothing
+exponential is left in the arithmetic weights. Those weights are the residues of Mertens' integrand `x^s/(sζ(s))`:
+`x^ρ/(ρ ζ′(ρ))` at a simple zero and `1/ζ(0) = −2` at `0` (`residue_rho`, `residue_zero`), and on every rectangle
+`−2 < a < 0 < b` OpenAI's residue theorem gives `(1/2πi) ∮ x^s/(sζ(s)) ds = ∑_ρ x^ρ/(ρ ζ′(ρ)) − 2` (`rect_explicit`;
+the full formula for `M(x)` needs Perron's formula for `1/ζ` and small horizontal edges, the hypotheses of
+`explicit_formula_of_limits`, supplied below). Read backwards through the tree's `1/ζ(s) = s ∫₁^∞ M(t) t^{−s−1} dt`,
+the size of `M` bounds them: `|M(x)| ≤ A√x` makes every zero on the line simple with `1/|ρ ζ′(ρ)| ≤ A`
+(`inv_norm_rho_deriv_le`) and bounds the normalised metric below by `∑ |b_γ|²/(A|ρ_γ|)`
+(`hpForm_lower_of_weakMertens`). So no zero's wave `√x · x^{iγ}/(ρ ζ′(ρ))` is cancelled by the others:
+`|M(x)| > A√x` for arbitrarily large `x` for every `A < 1/|ρ ζ′(ρ)|` (`mertens_omega_of_zero`), and with Hardy's
+zeros that holds with no hypothesis, `M(x)` is not `o(√x)` (`mertens_not_littleO`, `MertensResidue.lean`). The
+Möbius function is the operator's spectral signal: its size at `√x` is the size of the Krein weights. With the Riesz
+mean the formula itself follows. The tree's Perron formula for `M(N)` already converges absolutely
+(`RH.PrimeErrors.mertens_perron`, the first Riesz mean at `N + 1` minus at `N`), so no truncated Perron is needed.
+On RH every window `[j, j + 1]` holds a height `T` with `|1/ζ(σ + iT)| ≤ C_ε T^ε` for `½ ≤ σ ≤ 2`
+(`inv_zeta_good_heights`, Titchmarsh 14.16): InvZeta's `T^ε` at `½ + δ`, carried down the height `T` by Zeta23's
+partial fraction for `ζ′/ζ` (`zeta_horizontal_exp`), where each zero costs `½ log(1 + δ²/(T − γ)²)`, whose integral
+over `T` is at most `2(2 + π)δ`, so a height of average cost exists. The functional equation carries the bound left
+of the line (`inv_zeta_reflect`, from `|Γ(u + iτ)| ≥ Γ(u)|Γ(½ + iτ)|/√π` by Euler's product). On the rectangles
+`[−½, 2] × [−T, T]` OpenAI's residue theorem gives the residues, and at those heights the edges converge. If every
+zero is simple, for every `N ≥ 1` `M(N) = lim_j ∑_{|γ| < T_j} (∫_N^{N+1} x^ρ dx)/(ρ ζ′(ρ)) − 2 + L(N)`, with `L(N)`
+the integral on `Re s = −½` (`mertens_explicit`, in `GoodHeights.lean` and `MertensExplicit.lean`; simplicity,
+`AllZerosSimple`, is the one hypothesis). The sharp cutoff follows too. The truncated Perron formula holds with no
+hypothesis: `|(1/2π) ∫_{−T}^{T} x^s/(s ζ(s)) dt − M(x)| ≤ K/T` on `Re s = b > 1` for non-integer `x > 1`
+(`norm_perronInvZeta_sub_le`). Each term is `|(1/2πi) ∫ y^s/s ds − [y > 1]| ≤ y^b/(πT|log y|)` by two rectangles
+(`perron_one_term`), and `|log(x/n)|` stays away from `0` because `x` is not an integer. The left edge of
+`x^s/(s ζ(s))` at `Re s = −½` converges because `Γ(3/2 + iτ) = (½ + iτ)Γ(½ + iτ)` gains a factor `|t|`
+(`inv_zeta_left_line_decay`), and the good heights kill the horizontal edges. So `explicit_formula_of_limits`
+closes: if every zero is simple, `M(x) = lim_j ∑_{|γ| < T_j} x^ρ/(ρ ζ′(ρ)) − 2 + L(x)` for every non-integer `x > 1`
+(`mertens_explicit_sharp`, `PerronSharp.lean`).
+
+## The operator side: Berry and Keating's `H = ½(xp + px)`
+
+`H` generates the dilation flow, the Mellin transform
+diagonalises it with the multiplier `e^{x(½ − s)}`, and that multiplier is unitary for every `x` exactly on the line
+`Re s = ½` (`hasDerivAt_dilate`, `mellin_dilate`, `eigen_unitary_iff`). If a self-adjoint operator, bounded or not,
+has every zero as an eigenvalue in that normalisation, the Riemann hypothesis follows
+(`riemannHypothesis_of_berryKeating`). The quadratic form of Heisenberg's `ln|x| + ln|p|` on the Gaussian ground
+state is the archimedean kernel of Weil's form averaged over the state's spectrum, and the overlap of the state with
+its dilate by `x`, which is `1/√cosh x`, is the cosine transform of `|𝓜ξ(½ + it)|²` (`heis_xi`, `throat_spectral`).
+Under the flip `u ↦ 1/u` the periodised state returns to itself up to the photon, `1/(2u) − ½` (`packet_flip`).
+Hardy's theorem, that infinitely many zeros lie on the line, is proved through Pólya's kernel
+(`RH.Hardy.hardy_zeta`).
+
+## One half: the leg balanced at `∞`, the critical line, and the sphere between the horizons
+
+Give the form at `∞` of a leg
+of index `N` the scale `|N^{−s}|²` of the Dirichlet weight. BSD's common quotient, the Čerednik–Drinfeld shift and Beal's
+flags are each balanced with `∞` as a leg exactly when `Re s = ½` (`RH.HalfBalance.quot_balanced_iff`, `cd_balanced_iff`,
+`flags_balanced_iff`); with the covers' weight `N^{−u}/√N`, exactly when `Re u = 0` (`cover_balanced_iff`). At the radius
+`r = 1/(2|N^{−s}|)` of the Euler variable the mirror `s ↦ 1 − s` is the inversion `r ↦ a²/r` of the vacuum hole
+`M = (N + 1)/4`, `a = √N/2`, which swaps its horizons `½` and `N/2`; `r = a` exactly on the line (`one_half`). The balanced
+length `N^{−1/2}` is the inverse of the edge of the star with `N` legs, the `Gr(3, 6)` seed at `N = 3` (`gr36_edge_balance`).
+Each statement substitutes the scale into a balance proved where the leg is built; the scale is put in, not derived.
+
+## Every prime needs its own dimension
+
+In OpenAI's geometry of bands, the interval of radii between the two
+horizons of the hole of `p`, from `½` to `p/2`, is a fundamental domain for multiplication by `p`, and the interval
+of `m` followed by that of `n` scaled by `m` is one for `mn` (`holeBand_fundamental`, `stackBand_fundamental`). Two
+distinct primes can share neither one line nor one torus (`short_band_two_primes`, `no_common_torus`). Glued with
+its rotation, a hole is a torus whose shape is `τ = θ/2π + i·log q/4π`, the Satake angle as the twist, and two holes
+are at a hyperbolic distance given by their angles and their primes (`one_hole_torus`, `matter_shape`,
+`cosh_dist_holes`).
+
+## Classical theorems first proved in Lean here
+
+Mathlib at the version used here had none of these.
+
+- Hardy's theorem: infinitely many zeros of `ζ` on the critical line (`RH.Hardy.hardy_zeta`); Jacobi's count of the
+  sums of four squares, through the Hurwitz order (`RH.DLadder.Four.jacobi_four_squares`); the classification of the
+  connected positive definite simply-laced diagrams for every number of nodes
+  (`RH.WittRoots.Diagram.good_of_connected_posDef`); Soundararajan's bound on the mass of a Hecke wave in the cusp
+  (`noEscape`); Gauss's sign of the quadratic Gauss sum at every odd prime (`gaussSign`); the completed
+  symmetric-square `L`-function of a Maass wave of level one is entire, by Shimura's integral (`symSqEntire`, for the
+  odd waves). Mathlib at this pin has none of them (for four squares, existence only; for the Gauss sum, its square
+  only).

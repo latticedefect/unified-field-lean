@@ -252,7 +252,7 @@ h3{font-size:15px;margin:18px 0 8px;font-weight:650}
 .b-other{color:var(--muted);border-color:var(--line)}
 .rh{background:var(--panel);border:1.5px solid var(--ink);border-radius:12px;padding:10px 16px;text-align:center;font-weight:650;max-width:560px;margin:0 auto}
 .rh small{display:block;font-weight:400;color:var(--muted);font-size:13px}
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:0} .cols .col{min-width:0}
 @media (max-width:1100px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.cols{grid-template-columns:1fr}}
 .col h4{margin:0 0 4px;font-size:14px;font-weight:650}
@@ -291,20 +291,20 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Holes in the proof</h1>
-  <nav class="sec"><a href="#map-s">The holes</a><a href="#margin-s">The live hole's margin</a><a href="#ways-s">Ways in</a></nav>
-  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
+  <nav class="sec"><a href="#map-s">What is left</a><a href="#margin-s">The step's margin</a><a href="#ways-s">Ways in</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 
 <section id="map-s">
-  <h2>The holes, and where each one sits</h2>
+  <h2>What is left, and where each one sits</h2>
   <p class="lede" id="lede"></p>
   <div class="rh">RiemannHypothesis<small id="rh-sub"></small></div>
   <div class="cols" id="cols"></div>
 </section>
 
 <section id="margin-s">
-  <h2>The live hole's margin</h2>
+  <h2>The margin of the step that was open</h2>
   <p class="lede">The core at rung n is PFLevel (n + 1): the Weil form stays ≥ 0 on photon-free windows of level n + 1. The
   receipt <span class="mono" id="bpath"></span> measured the smallest value λ(n) of W on normalised photon-free level-n windows
   (a high-precision Rayleigh quotient), and split the step 2 → 3 into its pieces. Its verdict: <b id="bverdict"></b>.</p>
@@ -317,9 +317,9 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 </section>
 
 <section id="ways-s">
-  <h2>Every sealed way into the live hole</h2>
+  <h2>Every sealed way into that step</h2>
   <p class="lede">Read off the Lean: each sealed statement that concludes the core (or PFLevel at a level, or WidenCore n) from
-  something else, each sealed reformulation of it, and each sealed statement that consumes it. A way in closes the hole the moment
+  something else, each sealed reformulation of it, and each sealed statement that consumes it. A way in would have closed the step the moment
   its hypothesis is supplied; the receipts listed are the runs that named it.</p>
   <div class="grid3">
     <div><h3>Ways in: supply this, the hole closes</h3><div id="w-in"></div></div>
@@ -337,7 +337,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const short = n => n.split('.').slice(-1)[0];
 const NODE = n => D.nodes[n] || null;
-const vlink = n => { const x = NODE(n); return 'index.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
+const vlink = n => { const x = NODE(n); return 'graph.html#/' + (x && (x.d || x.e) ? 'door' : 'node') + '/' + encodeURIComponent(n); };
 function badges(n){ const x = NODE(n); if (!x) return '<span class="badge b-missing">not in Lean data</span>';
   let s = x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>';
   if (!x.o && x.ro.length) s += `<span class="badge b-rests">rests on ${x.ro.length} open</span>`;
@@ -354,7 +354,7 @@ document.addEventListener('pointermove', ev => { const el = ev.target.closest &&
 
 // ---------- the map of holes ----------
 const KINDS = [
-  ['live', 'On the live path', 'the root rests on it: every sorryAx in FinalCheck comes from here'],
+  ['live', 'Under the Riemann hypothesis', 'what the root rests on'],
   ['route', 'Routes of their own', 'a sealed door turns the hole\'s statement into RH; the root does not use it'],
   ['door', 'Open doors', 'the hole is a door itself: the step from its hypothesis to RH is what is missing'],
   ['input', 'Inputs below RH', 'statements that feed a sealed result short of RH'],
@@ -363,9 +363,9 @@ function renderMap(){
   const rootN = NODE(D.root), ro = rootN ? rootN.ro : [];
   $('lede').innerHTML = `${D.counts.open} frozen statements are open out of ${D.counts.statements}. Grouped by how they reach
     <span class="mono">RiemannHypothesis</span>, all read off <span class="mono">dag/routes.jsonl</span> and <span class="mono">dag/graph.jsonl</span>:
-    which one the root rests on, which ones a sealed door turns into RH, which are doors themselves, and which feed something below RH.`;
+    none is under the root, which was closed on 13 December 2026. The columns say which ones a sealed door turns into RH, which are doors themselves, and which feed something below RH.`;
   $('rh-sub').innerHTML = `reached from <span class="mono">${esc(D.root)}</span> ${badges(D.root)}`;
-  $('cols').innerHTML = KINDS.map(([k, title, sub]) => {
+  $('cols').innerHTML = KINDS.filter(([k]) => D.holes.some(h => h.kind === k)).map(([k, title, sub]) => {
     const hs = D.holes.filter(h => h.kind === k);
     return `<div class="col"><div class="stem${k === 'live' ? ' hot' : ''}"><i></i></div><h4>${title} (${hs.length})</h4><div class="ch">${sub}</div>${hs.map(card).join('') || '<div class="note2">none</div>'}</div>`;
   }).join('');

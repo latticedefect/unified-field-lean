@@ -456,7 +456,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <header>
   <h1>Routes to RH</h1>
   <nav class="sec"><a href="#map-s">Map</a><a href="#routes-s">Routes</a><a href="#kinds-s">Open inputs</a><a href="#new-s">Latest</a><a href="#other-s">Off the routes</a></nav>
-  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="index.html#/live">Statement graph →</a></nav></details>
+  <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
 
@@ -465,8 +465,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <p class="lede">A route is a theorem "hypothesis ⇒ RH" (a door) with whatever is proved towards its hypothesis. On the left are
   the routes of <span class="mono">dag/STATE.md</span> §4. In the middle are the sealed doors and equivalences they reach RH
   through, read off Lean: a sealed door the route names, or one that an intake door of the route uses. The root theorem
-  <span class="mono" id="rootname"></span> is itself a door; what it rests on is shown beside it. No line here is a proof: each
-  door still has its hypothesis.</p>
+  <span class="mono" id="rootname"></span> is itself a door; what it rests on is shown beside it. No line here is a proof by itself: each door has its hypothesis. The Riemann hypothesis was closed through the widening step, whose hypothesis is supplied by OpenAI's proof.</p>
   <div class="stats" id="stats"></div>
   <div class="chart">
     <h4>Routes → sealed doors → RH</h4><div class="cap">hover a route or a door to trace it; click a route to open it below</div>
@@ -532,9 +531,9 @@ const NODE = n => D.nodes[n] || null;
 const RC = {}; D.rc.forEach(r => RC[r.id] = r);
 const FD = {}; D.fd.forEach(f => FD[f.k] = f);
 const plain = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
-const vlink = n => { const x = NODE(n); if (!x) return 'index.html#/search/' + encodeURIComponent(short(n));
-  if (x.d || x.e) return 'index.html#/door/' + encodeURIComponent(n);
-  return x.k === 's' ? 'index.html#/node/' + encodeURIComponent(n) : 'index.html#/search/' + encodeURIComponent(short(n)); };
+const vlink = n => { const x = NODE(n); if (!x) return 'graph.html#/search/' + encodeURIComponent(short(n));
+  if (x.d || x.e) return 'graph.html#/door/' + encodeURIComponent(n);
+  return x.k === 's' ? 'graph.html#/node/' + encodeURIComponent(n) : 'graph.html#/search/' + encodeURIComponent(short(n)); };
 const vclass = v => { const u = v.toUpperCase(); return u.startsWith('POS') ? 'v-pos' : u.startsWith('NEG') ? 'v-neg' : (u === 'MIXED' || u === 'PARTIAL') ? 'v-mixed' : u === 'INCONCLUSIVE' ? 'v-inc' : 'v-other'; };
 function badges(n){ const x = NODE(n); if (!x) return '';
   let s = x.k === 's' ? (x.o ? '<span class="badge b-open">open</span>' : '<span class="badge b-sealed">sealed</span>') : '<span class="badge b-intake">intake</span>';
@@ -571,8 +570,7 @@ const isNew = r => r.latest && r.latest >= NEWDATE;
     [c.s_open, 'open sealed statements'], [c.i_doors, 'intake doors'], [c.i_equiv, 'intake equivalences'], [c.i_sorry_doors, 'intake doors carrying sorryAx']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
   const st = n => `<a class="st" data-n="${esc(n)}">${esc(n)}</a>`;
-  $('map-note').innerHTML = `The root ${st(D.root)} applies ${D.rootdeps.map(st).join(' to ')} and rests on ${root.ro.length} open statement${root.ro.length === 1 ? '' : 's'}: `
-    + root.ro.map(st).join(', ') + `. A route is drawn on the live path when it names a sealed door under the root's proof other than that last step. `
+  $('map-note').innerHTML = `The root ${st(D.root)} applies ${D.rootdeps.map(st).join(' to ')} and rests on ${root.ro.length ? root.ro.length + ' open statement' + (root.ro.length === 1 ? '' : 's') + ': ' + root.ro.map(st).join(', ') : 'no open statement'}. A route is drawn on the live path when it names a sealed door under the root's proof other than that last step. `
     + `${c.sealed} sealed statements, ${c.s_live} of them under the root; ${c.intake} intake theorems.`;
   $('newdate').textContent = NEWDATE; $('ftitle').textContent = D.title; $('lede4').innerHTML = D.lede4;
 })();

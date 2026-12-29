@@ -29,6 +29,8 @@ def path_link(code):
     if '{' in c:                                   # Vendor/Whole/Dec28/Hysteresis/{DoubleWell, Ladder}.lean: the folder
         c = c.split('{', 1)[0].rstrip('/')
     if c in TRACKED or c.rstrip('/') in DIRS:
+        if not c.strip('/ '):   # set braces, as in `{0, 1}`, are not a path
+            return f'<code>{html.escape(code)}</code>'
         return f'<a class="mono" href="../../{html.escape(c.rstrip("/"))}">{html.escape(code)}</a>'
     return None
 
@@ -208,7 +210,7 @@ def main():
   Rows that name 28 December carry a blue bar, 27 December a grey one.</p>
   <div class="tiles"><div><b>{rows:,}</b><span>rows that name a file of the tree</span></div><div><b>{n28}</b><span>lines that name 28 December</span></div>
     <div><b>{n27}</b><span>lines that name 27 December</span></div><div><b>{len(anchors)}</b><span>sections</span></div></div>
-  <p class="note">Last changed in commit {html.escape(when)}. The statement graph of November is <a href="index.html#/live">another page</a>; the running record is the <a href="notebook.html">notebook</a>.</p>
+  <p class="note">Last changed in commit {html.escape(when)}. The statement graph of November is <a href="graph.html#/live">another page</a>; the running record is the <a href="notebook.html">notebook</a>.</p>
   <div class="bar"><input id="q" type="search" placeholder="Filter: a theorem, a folder, a word" aria-label="filter the rows">
     <button class="btn on" id="ball" type="button">everything</button><button class="btn" id="b28" type="button">28 December</button><button class="btn" id="b27" type="button">27 and 28 December</button>
     <span class="note" id="cnt"></span></div>

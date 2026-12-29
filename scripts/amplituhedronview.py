@@ -15,7 +15,7 @@ CITED = [('Dec25/PositiveGeometry/Amplituhedron', ['posData_moment', 'finrank_of
          ('Dec25/PositiveGeometry/PenroseLightCone', ['bracket_eq_interval', 'bracket_eq_zero_iff', 'amp_eq_interval']),
          ('Dec25/PositiveGeometry/Wavefunction', ['residue_tendsto', 'two_site']), ('Dec25/PositiveGeometry/Cosmohedron', ['cosmohedron_eq_convexHull', 'cosmohedron_faces']),
          ('Dec25/PositiveGeometry/AssociahedronHecke', ['faces_weight_eq_moment', 'tori_eq_moment', 'faces_weight_bounds']),
-         ('Dec25/AmplituhedronABL/PluckerRelation', ['grassmannPlucker']), ('Dec25/AmplituhedronABL/WhatItStates', ['exists_foundations_iff'])]
+         ('Dec27/SyntheticRR/BCFWFour', ['bcfw_eq']), ('Dec27/SyntheticRR/PositiveFour', ['canonical4_pos']), ('Dec25/AmplituhedronABL/PluckerRelation', ['grassmannPlucker']), ('Dec25/AmplituhedronABL/WhatItStates', ['exists_foundations_iff'])]
 
 BODY = r'''
 <style>:root{--s3:#00b894} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888}} :root[data-theme="dark"]{--s3:#00a888} #poly,#cosmo{touch-action:none;cursor:grab;user-select:none}</style>
@@ -51,7 +51,7 @@ BODY = r'''
 <section id="wave-s">
   <h2>The wavefunction and the amplitude</h2>
   <p class="lede">In cosmology the thing to compute is a wavefunction: what the universe looks like at one time. For a diagram with energies at its sites and along its edges there is a simple recipe. Take one over the total energy. Cut each edge in turn, give the energy of the edge to both sides, and multiply the wavefunctions of the two pieces. Add up. Arkani-Hamed, Benincasa and
-  Postnikov noticed that the amplitude is hidden inside: as the total energy goes to zero the wavefunction blows up, and what multiplies the blow-up is the amplitude. In Lean this is a theorem for every tree diagram ({{residue_tendsto}}).</p>
+  Postnikov noticed that the amplitude is hidden inside: as the total energy goes to zero the wavefunction blows up, and what multiplies the blow-up is the amplitude. In Lean this is a theorem for every tree diagram none of whose proper nested pieces has energy zero ({{residue_tendsto}}).</p>
   <div class="two"><div class="card"><pre class="lean">__CUTS__</pre><pre class="lean">__PSI__</pre><pre class="lean">__AMPL__</pre></div>
     <div class="card"><dl class="f"><dt>cuts</dt><dd>the two pieces left when an edge is cut, once for each edge</dd><dt>psi</dt><dd>the wavefunction, by the recipe</dd><dt>amp</dt><dd>the amplitude: one factor 1/(y² − E²) for each edge, with y the energy of the edge and E the energy that flows through it</dd></dl></div></div>
   <p class="lede">Here are three sites in a row, with edges of energy 2 and 1.5. The curve is the total energy times the wavefunction. At total energy 0 it passes through the amplitude.</p>
@@ -83,7 +83,7 @@ BODY = r'''
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>The form of the amplituhedron.</b> Only the polygon is done. For planes (k ≥ 2), or in the physical case m = 4, the form is not even defined in the tree, nor are the ways of cutting it into cells.</li>
+    <li><b>The form of the amplituhedron.</b> The polygon is done, and so is the physical case m = 4 for a line (k = 1): the form is a sum over the ways of cutting, equal to a sum over the outer facets ({{bcfw_eq}}), and it is positive at every point built from positive weights on the moment curve, off the places where a cut's own pole sits ({{canonical4_pos}}). For planes (k ≥ 2) the form is not defined in the tree.</li>
     <li><b>Loops.</b> Everything here is for tree diagrams.</li>
     <li><b>The link to the theory.</b> That the form is the amplitude of N = 4 Yang–Mills is a statement of physics with a large literature. No part of it is in Lean here.</li>
     <li><b>From the cosmohedron to the wavefunction.</b> The two halves are proved separately: the shape with its faces, and the wavefunction with its residue. Reading the wavefunction off the shape is not done.</li>

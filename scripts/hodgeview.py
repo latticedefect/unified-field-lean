@@ -49,7 +49,7 @@ BODY = r'''
 
 <section id="locus-s">
   <h2>Where the extra classes are</h2>
-  <p class="lede">On E × E there are always three independent divisor classes: the two factors and the diagonal. A fourth appears exactly when τ solves a quadratic equation with integer coefficients ({{hodge_locus}}). Then some number α that is not an integer multiplies the lattice into itself
+  <p class="lede">On E × E there are always three independent divisor classes: the two factors and the diagonal. A fourth appears exactly when τ solves a quadratic equation with integer coefficients ({{hodge_locus}}; the Lean counts the endomorphisms, and that the number of classes is two more is the cited formula). Then some number α that is not an integer multiplies the lattice into itself
   ({{exists_nonint_end_iff}}), that multiplication is an algebraic map of the curve ({{mem_endSet_iff_algebraic}}), and the new class is its graph.</p>
   <div class="controls"><button class="btn" id="pi" type="button">τ = i</button><button class="btn" id="pr" type="button">τ = ρ</button><button class="btn" id="po" type="button">a generic shape</button></div>
   <div class="two"><div class="chart"><h4>The shapes τ = x + iy</h4><div class="cap">Each dot solves aτ² + bτ + c = 0 with a at most 6. Click one</div><div id="plane"></div></div>
@@ -87,7 +87,7 @@ BODY = r'''
     <li><b>No second reader.</b> Lean has checked the proofs. Nobody outside the project has checked that the definitions say what they should.</li>
   </ul>
   <p class="lede"><b>The other Hodge.</b> Many files in the tree say “Hodge index”. That is a different statement, about signs: on E × E, a divisor class orthogonal to an ample one has square at most 0 ({{ring_hodge_index}}), where the square is the product of classes in the ring above ({{Phi_mul}}).
-  Weil's bound for a curve is a consequence of it ({{weil_tau}}). It does not produce any geometric piece.</p>
+  Read on E × E it is the bound |2 Re α| ≤ 2|α| for an endomorphism α ({{weil_tau}}), the shape of Weil's bound for a curve. It does not produce any geometric piece.</p>
 </section>
 
 <section id="thm-s">

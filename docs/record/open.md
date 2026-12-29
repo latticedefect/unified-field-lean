@@ -1,0 +1,177 @@
+# What is open
+
+Each item is a named Lean statement that is not a theorem, or what is left around one that has just been proved.
+
+[The record](README.md) · [The front page](../../README.md)
+
+## What we are proving
+
+- **That the theorems are one.** Each join is a Lean theorem saying that an object of one proof is an object of another.
+  Among those written: the walk on supersingular curves has a gap in the Yang–Mills transfer operator's own definition, at
+  every prime level (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`); the inner horizon of a prime's hole turns at the
+  Wilson factor of that prime's coupling (`inner_omega_eq_wilson`); the curve of the Schwarzschild epoch, the congruent-number
+  curve and the auxiliary curve of OpenAI's rank proof are one curve (`schwarzschild_epoch_eq_cn_one`, `aux_weier_eq_cn_one`);
+  the rank of an elliptic curve, and the central order of a Hecke wave that satisfies Ramanujan's bound, are the same residue
+  of the densities at the primes (`RH.DensityFunctional.rank_residue`, `wave_rank_residue`).
+- **Quantum gravity at one point of space.** The chain from Einstein's equations to the Hecke waves is a theorem of 45
+  clauses (`RH.GravityLaw.Root.RootI`). Since 26 December the square of the energy is the table's Laplacian less a quarter on every state
+  (`generator_sq`), and the walls are a clause (`RootI_quantised`). Left, four inputs (`RootIInputs`): Ramanujan's bound and the zeros for the waves
+  (the zeros exactly as strong as square-root cancellation in the wave's sum over primes, `waveZerosOnLine_iff_primeSum`), Lindenstrauss's theorem for
+  the classical limit, and the continuum of points on a circle (`ContinuumCore`). The escape of mass is a theorem (`noEscape`), and so is the
+  symmetric square (`symSqEntire`).
+- **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap uniform in the volume for SU(2) up to
+  `β = 2/5` and for every SU(N) up to `β = 1/14` (`RH.PatchGap.uniformGap_two_fifths`,
+  `RH.SpectralWeight.uniformGap_fourteenth`), a gap and an area law for the blocked theory from every coupling
+  (`mk_uniformGapW`, `blocked_flux_area`), and a gap at every coupling in two dimensions. Open: the gap at weak coupling,
+  where OpenAI's theory lives.
+- **Quantum gravity for the whole metric.** A Lean statement (`RH.GravityLaw.Root.RootII`), not yet proved. Proved:
+  what it forces. The renormalisation runs in a window, the gap closes like `1/n`, the heat is unbounded
+  (`core_window`); with insertions as steep as the window allows it still runs to zero at every time
+  (`Z_zero_normalised`); the lattice has a first law, and its temperature, entropy and heat satisfy Gibbs's inequality
+  with the partition function of the gap (`gowdy_first_law`, `flipEntropy_le`).
+
+[LIVE_PROOF.md](../../LIVE_PROOF.md) lists every link of the gravity and Yang–Mills chains, with its Lean name if it is proved and
+what it needs if it is open.
+
+## The list
+
+This is the frontier of the picture, in its own terms. Each item is a named Lean statement that is not yet a theorem, or what
+is left around one that has just been proved.
+The fuller account, with what each independent check found, is in [LIVE_PROOF.md](../../LIVE_PROOF.md) and in the record of
+the joins, [dag/plans/2026-12-23_missing_joins.md](../../dag/plans/2026-12-23_missing_joins.md).
+
+**1. The coupling has to run with the scale.** The two targets are open at the same place. In the picture's own
+variable the scale is the rapidity `η = ½ log q` of the step: the continuum is `η → 0`, and the gap is proved for
+large `η`.
+
+- **Yang–Mills at weak coupling.** The gap is proved for SU(2) up to `β = 2/5` and for every SU(N) up to `β = 1/14`.
+  Beyond that it is one of three equivalent-looking statements, none proved: one box whose side grows with `β`
+  (`RH.OneBox.SmallBox`; the side is at least `(β/(80(2 log β + 58)))^{1/4}`), one doubling of scale along the block
+  flow (`OneStepAbove`), or the finite-size correction to the free energy on a torus of side at most `exp(cβ)`
+  (`SmallExcess`). That correction is bounded by a constant, uniformly in `β`, on such a torus, from Alpöge and
+  Sussman's cube bound on their partition function, which is ours at `SU(N)`
+  (`RH.CubeExcess.Theirs.cubeZ_su_eq_boxZ`), taken as a named hypothesis (`boundedExcess_of_theirs`); what is open is
+  the constant below `1/1280` (`window_of_passage`); below it, the gap comes with one mass per block of their passage
+  scale (`RH.CubeExcess.gap_of_passage`). After it, the transport of the gap along the family of OpenAI's
+  construction. Of the target's fields the gap asks for one, the decay of the semigroup: the Hamiltonian's gap and the
+  positivity of the mass follow from it (`hamiltonian_mass_gap_of`, `Δ_pos_of`), and the lattice fields hold for the
+  action density (`actionObs_lattice_fields`). One route is closed: the Polyakov-gap statement of the compactified
+  three-dimensional model is false as stated (`not_latticePolyakovGap1`). Towards it, proved: a wall twist passes
+  through a block as flux, and what leaks is a commutator whose loss along its colour is half the square of its turn
+  (`wall_after_blocking`, `shrink_eq_half_turn_sq`); a box that passes the gap's test has `β < 256 L₀⁸`, a power where
+  an exponential is expected (`box_side_ge`); two turns of different colour leave the third, a floor for one pair of
+  links (`two_turns_third`, `two_turn_floor`); the noise of the frames, which stopped ym_gap's rotor route in
+  November, is free to undo (`decode_free`) and costs the whole cell when it is not (`undecoded_cost`). Computed, not
+  proved: after decoding, what each step takes out of the coupling, less light's own share, is 0.04 to 0.05 at every
+  side from 3 to 8 (`CleanAgain.lean`).
+- **The area law at weak coupling**: that the cost of a centre vortex falls with the area of its cross-section
+  (`VortexArea`), with the no-flux half (`NoFluxDecay`). At strong coupling it is a theorem for every SU(N), and for the
+  blocked SU(2) theory it is a theorem from every coupling (`blocked_flux_area`). What is missing is the comparison back
+  to the fine lattice: a bound on the ratio of the two partition functions, where there are bounds from above on each.
+- **The quantised whole metric** (`RH.GravityLaw.Root.RootII`). The limit of the lattices exists along subsequences
+  under one uniform bound (`UniformTimes`). A limit field forces the lattice's gap to close like `1/n`, so the
+  renormalisation has to run with the number of points: to zero, and no faster than `1/n²` (`core_window`). The average
+  over the circle has to be treated apart, because the normalisation of the window leaves no limit field for an
+  observable bounded below by a positive constant (`not_hasFields_scaled`); treated apart (`RootIISplit`), it leaves
+  one quantity open, a heat of the made states growing at least like `1/(ħZ)` (`split_no_small_heat`). The form with
+  the steep fields tied to the plain ones by `1/√Z` is refuted (`not_rootIISplitTied`); which fields carry the
+  classical limit is open. No field is proved or refuted inside that window, and the statement that allows it
+  (`RootIIRen`) is not known to be satisfiable. Open inside it: `UniformSpeed`, the causal clauses (`LatticeCausal`;
+  the energy half is proved, `gowdy_energy_le`, and the commutators do not follow from it), the decoupling for the
+  fields (`UniformDecoupling`). At one time: `ManyPoints.ContinuumCore`.
+
+**2. The waves.**
+
+- **Ramanujan's bound and the zeros on the line** (`RamanujanPetersson`, `WaveZerosOnLine`). The checks of the joins
+  found that nearly every form of these two in the tree is the statement itself reworded. One route to the zeros is
+  not: the symmetric cube with a bound on the first layer of the prime sum (`waveZerosOnLine_of_triality`), both named
+  inputs. A proof needs an object not yet tied to a wave: a functorial lift, a Dedekind factor, or a group that
+  contains the wave's angles.
+- **The symmetric square** (`SymSqEntire`), the first step of the first of those routes. It is exactly the vanishing
+  of the Rankin–Selberg integral at the zeros of `ξ` (`symSqEntire_iff_rankinDivisible`). It is **proved**
+  (2026-12-25, `RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`, `Vendor/Whole/Dec25/SymSqEntire/Shimura/`): the
+  completed symmetric-square `L`-function of every odd Hecke wave of the table is entire, by Shimura's integral in the
+  Maass case, with Gauss's sign of the quadratic Gauss sum at every odd prime proved on the way (`gaussSign`). Three
+  independent checks of the whole chain confirmed it. It gives no bound, and no theorem uses it beyond the list of
+  open inputs.
+- **The classical limit**: Lindenstrauss's theorem, as the one statement `VagueLimitsAreArea`. Soundararajan's half is
+  proved (`noEscape`). On Lindenstrauss's route the estimate behind Hecke recurrence is proved for the waves
+  themselves: two consecutive Hecke spheres around any point hold a fixed share of `|ψ(z)|²`, for every
+  `|λ_p| < p + 1` (`RH.QUE.wave_pair_spread`, `wave_ball_spread`, from the conserved energy of the sphere sums,
+  `sphere_energy`); and the engine of the entropy bound: the pretrace formula twisted by Hecke operators and the
+  amplified inequality `|h(s_j)|² (Σ_{p∈P} p/4)² |ψ_j(z)|² ≤ ‖A‖²` with the Bourgain–Lindenstrauss amplifier
+  (`twisted_pretrace`, `amplified_BL`), its right side a sum over Hecke returns. The kernel tuned to a wave has the
+  local Weyl size: the tree's kernel at the origin is `(1/4π) ∫ h(r) r tanh(πr) dr`, and every wave has
+  `|ψ_j(a)|² ≤ C |Im s_j|` at the points at distance `ε` from the walls (`RH.QUE.kinv_zero_spec`, `local_weyl_table`),
+  the bound the amplifier has to beat; the count of Hecke returns is left. The microlocal lift, the entropy and the
+  classification are stated in Lean (`MicrolocalLift`, `BourgainLindenstrauss`, `MeasureRigidity`) and not proved.
+- **The Sato–Tate law** for one wave over all primes: under Ramanujan's bound for the wave the first two moments hold,
+  and the moments `k ≥ 3` are open (`SatoTateMoments`).
+- **At level 2**, for the walk on SU(2): Deligne's bound in weight 3 and above (`FormsRamanujan`), and two statements
+  for the full correspondence (`MultOne`, `EichlerBasisAt2`).
+
+**3. Where the two targets meet.**
+
+- **A Hecke object in Wilson's theory.** The walks of the shtuka have a gap from Ramanujan's bound; the step from the
+  walks to the four-dimensional lattice is open, and the nine class inputs once offered for it carry no number theory
+  (they are `DescentDecay`). In the theory with Hurwitz plaquettes a loop of width one carries a Hecke eigenvalue;
+  nothing wider does.
+- **Yang–Mills on a dynamical metric**: the statement in which the two targets are one. Untouched.
+- **The heat of the lattice and the thermodynamics of the holes.** Joined since 2026-12-25 by Gibbs's inequality on
+  the lattice itself (`flipEntropy_le`). Open: that the evolved state is thermal, and any statement uniform in the
+  number of points. The free lattice says which one to ask for: the flips and their entropy are uniform and the heat
+  is not (`flips_not_heat`), and on the table a bound on the entropy does not bound the heat (`entropy_not_heat`).
+
+**4. The object above rank 8.**
+
+- The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate
+  definition; two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture, and `CountCL` is equivalent
+  to the Hecke relation of one Siegel form, `SchottkyEigen`). Its rank-`8k` table `photonGenus` is proved not to be
+  the genus of any lattices (`photonGenus_not_genus`), so above rank 24 the table of the actual lattices is still to
+  be built.
+- That the rank-`8·4ⁿ` tower is the Barnes–Wall tower.
+- The amplituhedron's canonical form for planes, `k ≥ 2` (for `k = 1`, `m = 4` it is defined and positive at the
+  moment points, `canonical4_pos`); the wavefunction read off the cosmohedron as its canonical form.
+
+**5. Between the two sets of proofs.**
+
+- OpenAI's price and Alpöge's price as one structure (one direction is a theorem, `toFlat`), and their two product
+  formulas as one statement.
+- OpenAI's route to abc over number fields, now that Alpöge's proof is in the tree: its one step `NFProbes` at fields
+  with several infinite places, where one improved block no longer gives a gain at every place. At one infinite place
+  it is proved with the power 201 (`probesOnePlace_201`); the power 1 by that route would need probes other than
+  OpenAI's forms.
+- Three of Alpöge's proofs whose Lean is not built at this pin, so that what rests on them carries a named hypothesis:
+  Zilber–Pink (`ChebotarevOfBundle`, `ZilberPinkOfInput`; the bundle itself is proved), Serre's uniformity
+  (`freyAB_full` takes `SerreUniformityRatAbove`), and Szpiro over the rationals (`szpiro_freyAB` takes
+  `OverRationals`).
+- `TunnellNeighbours p S` at every odd prime `p > 17`, which with `tunnell_difference` gives `GenusHeckeEigen` there;
+  one certificate per prime is found by search, so the open part is a uniform argument.
+- The special-value formula behind Tunnell's criterion (`GenusRatioFormula`): the central values of the twists of
+  `y² = x³ − x` as squares of the difference between two ternary lattices. With it, congruent numbers are decided by a
+  finite count.
+- A curve over ℚ of rank 33. A computation, not Lean (`scripts/rank33/`): the family behind the rank-32 record has a
+  generic Mordell–Weil lattice of rank 17 and determinant 1152, recovered with 17 integral sections, and the record's
+  32 points are those 17 and 15 more of its own fibre. Elkies' sieve over the fibres was calibrated, putting the two
+  known rank-32 fibres at z = 8.2 and 9.1 over the primes to 10⁶ against at most 3.8 for 2000 random fibres, and then
+  stopped in favour of a derivation: base change along a double cover branched at the roots of a quadratic `f` gives
+  rank `17 + r_f` over `ℚ(s)`, `r_f` the rank of the quadratic twist over `ℚ(T)` (at most 20), so `r_f ≥ 16` gives
+  rank 33 over `ℚ(s)`, and Silverman's specialization theorem then gives infinitely many curves of rank 33 over `ℚ`.
+  Computed: the hole code of `L/2L` and the sections of the twists, grouped by `f` (`twist_*` in the same folder);
+  every one of the 41,583 hole quadratics adds exactly one, and Rosen–Silverman over 223,028 small twists adds none
+  (mean 0.00, sd 0.06), so this base change gives 18, not 34. Active holes do not predict rank, the full 2-descents on
+  the record were stopped with no output, and all runs stopped on 26 December
+  (`intake/raw/plans_2026-12-25/rank33_search/NOTES.md`).
+- Mazur and Ribet's statement (`MazurRibet`); the end of the Fermat route does not need it, since OpenAI's Beal proof
+  gives it in the tree.
+- The zeta function of a curve beyond `H¹`. At the bad primes the factor is still the motive's, not the point counts
+  (the nonsingular points of a singular cubic, `pⁿ − a_pⁿ` over `𝔽_{pⁿ}`, would add `∏_{p | N} (1 − p^{−s})`, zeros on
+  `Re s = 0` only). The symmetric powers of `L(E, s)`, whose Riemann hypothesis OpenAI claimed on 19 December without
+  Lean, are not stated; the tree has Langlands' argument that Ramanujan's bound is the trivial bound on every symmetric
+  power (`RH.BilliardBound.ramanujan_iff_symTrivial`).
+- Four statements of transcendence (Schanuel's conjecture and three consequences) are here as statements only.
+- The coupling of light. The equation `β = 137 + Tr[B (β − B)⁻¹] + 1/240` at level 167 says the inverse coupling is a
+  bare value plus the mean number of steps of walkers who pay the coupling at every step; it has one solution,
+  `137.036032 < β < 137.036033`, which is not the measured `137.035999177(21)`, and every `β > 3` is the dressed value
+  of exactly one bare value, so the walks select none (`steps_is_mean`, `light_at_167`, `not_measured`,
+  `every_coupling`).

@@ -22,6 +22,7 @@
 -- module Vendor/Whole/Dec25/YmChainJoins/ChainOpen.lean 87d03a415271727c
 -- module Vendor/Whole/Dec25/YmChainJoins/FixedBox.lean af0bf7e6e8a42886
 -- module Vendor/Whole/Dec25/YmChainJoins/PhysicalBox.lean c70987ab1322a534
+-- module Vendor/Whole/Dec25/YmChainJoins/RateBox.lean d50745b8011b2cd8
 -- module Vendor/Whole/Dec28/BoundedExcess/BoundedExcess.lean 8f1fe6d298155363
 -- module Vendor/Whole/Dec28/BoundedExcess/CubeGap.lean aedbf463acf34c09
 -- module Vendor/Whole/Dec28/BoundedExcess/TheirLattice.lean 362a31870ecc0c2b
@@ -53,6 +54,7 @@
 'RH.SpectralWeight.smallBox_two_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpectralWeight.smallBox_fourteenth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YmChainJoins.fixed_box_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YmChainJoins.fixed_box_fails_N' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YmChainJoins.gap_of_physicalBox' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YmChainJoins.jointExistenceWithGap_of_chainOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WeakCoupling.mk_uniformGapW' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -81,4 +83,4 @@
 'RH.SharedLink.flat_drop_unit_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CurvatureBite.light_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CurvatureBite.steps_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 32097 MB, largest Lean process 5816 MB, 4 s compiling, done
+memguard: lowest available 31447 MB, largest Lean process 5317 MB, 5 s compiling, done

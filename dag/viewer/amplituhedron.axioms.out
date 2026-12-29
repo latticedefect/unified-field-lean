@@ -1,3 +1,12 @@
+-- module Vendor/Whole/Dec25/AmplituhedronABL/PluckerRelation.lean 168f6b51ad273faa
+-- module Vendor/Whole/Dec25/AmplituhedronABL/WhatItStates.lean ab3782b24f2ece46
+-- module Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean 447de1f9e90b42d9
+-- module Vendor/Whole/Dec25/PositiveGeometry/AssociahedronHecke.lean 59ca456d4c420b62
+-- module Vendor/Whole/Dec25/PositiveGeometry/Cosmohedron.lean 10a9553221b9473b
+-- module Vendor/Whole/Dec25/PositiveGeometry/PenroseLightCone.lean 692d77aa3f2224bb
+-- module Vendor/Whole/Dec25/PositiveGeometry/Wavefunction.lean f4ff14273eca135b
+-- module Vendor/Whole/Dec27/SyntheticRR/BCFWFour.lean 0a66ec4c79e3704f
+-- module Vendor/Whole/Dec27/SyntheticRR/PositiveFour.lean fc1c3ed3e748fec7
 'RH.PositiveGeometry.posData_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.finrank_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.bracket_four_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -14,6 +23,8 @@
 'RH.PositiveGeometry.faces_weight_eq_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.tori_eq_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.faces_weight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SyntheticRR.BCFWFour.bcfw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SyntheticRR.PositiveFour.canonical4_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannJoin.grassmannPlucker' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AmplituhedronCheck.exists_foundations_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 10162 MB, largest Lean process 5652 MB, 20 s compiling, done
+memguard: lowest available 29067 MB, largest Lean process 10045 MB, 28 s compiling, done

@@ -40,7 +40,7 @@ BODY = r'''
 
 <section id="mine-s">
   <h2>Mining a black hole</h2>
-  <p class="lede">Outside the horizon of a spinning hole there is a region where nothing can stand still ({{kerr_dt_ergoregion}}). Penrose noticed in 1969 that a body which falls into it can break in two so that one piece has negative energy ({{split_neg_iff}}). That piece falls in, and the other comes out with more energy than went in, up to 21 per cent more ({{escape_le}}). The hole pays
+  <p class="lede">Outside the horizon of a spinning hole there is a region where nothing can stand still ({{kerr_dt_ergoregion}}). Penrose noticed in 1969 that a body which falls into it can break in two so that one piece has negative energy ({{split_neg_iff}}). That piece falls in, and the other comes out with more energy than went in, in the split the Lean treats, a body from rest far away that breaks into two rays of light at its turning point, up to 21 per cent more ({{escape_le}}). The hole pays
   with its spin.</p>
   <p class="lede">There is a limit. The area of the horizon can never shrink, and that ties the mass the hole loses to the spin it loses ({{area_grows_iff}}, {{penrose_step}}). The mass splits into a part that cannot be touched and a part that is rotation ({{christodoulou}}). At most 1 − 1/√2 of it, 29 per cent, can be taken out ({{extractable_le}}), and a hole at full spin gives that much
   ({{extractable_extremal}}).</p>
