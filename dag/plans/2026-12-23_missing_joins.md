@@ -10241,3 +10241,19 @@ of the RH proof's prices.
 price bound then follows from proved statements, and `wire_triangle_openai` checks that the circuit is OpenAI's contraction. The swap is
 the projected one: `swapGate` keeps one of the four outcomes of a Bell measurement and is not unitary, and this model has no measurement or
 classical message. The other outcomes, corrected by a Pauli gate at `c`, would need a gate between the site of `b` and that of `c`.
+
+## 334. A swap of the sheets that keeps 2^K − 3^m | S is a second cycle: the future sheet has no room for the past loops, 2026-12-29
+
+Tom: "Divisibility-keeping swap", "Look for a sheet swap that keeps 2^K − 3^m | S, so loops cross the cone". `Vendor/Whole/Dec29/CollatzWindow/Crossing.lean`, `RH.CollatzWindow`, 7 theorems and 3 definitions, all with `#print axioms` (`Axioms.lean`), within the standard three, built under memguard.
+
+**What was there.** `pattern_cycle_iff`, `pattern_point`; `cycles_million` (314); `natPat_one`, `parity_zero_two`, `apex_swap`, `parity_sends_minus_five` (332).
+
+**The search, at stdout.** For every `K ≤ 14` the words with `D ∣ S`: past sheet `1^K`, plus the three rotations of `110` when `3 ∣ K` and the eleven of the `−17` word when `11 ∣ K`; future sheet `0^K`, plus `(10)^{K/2}` and `(01)^{K/2}` for even `K`. No length-preserving candidate keeps the divisibility on all of them (complement, reversal, every periodic re-signing of period at most 4, and these after reversal). The substitutions `1 ↦ u`, `0 ↦ v` with `|u|, |v| ≤ 3` that keep it are the identity and those sending every word to powers of one loop word.
+
+**In Lean.**
+- **`future_integral_words`**: a word with `3^m < 2^K`, `m ≤ 2965` and `D ∣ S` agrees on its first `K` letters with `0^K`, the word of 1 or the word of 2. **`crossing_needs_length`**: any other has at least 2966 odd steps.
+- `bitPat` (a word of length `K` as a number below `2^K`), `pastLoop`, `futureLoop`. **`count_three`**: at length 3, four and one (kernel). **`count_eleven`**: at length 11, twelve and one (kernel). **`no_swap_of_card`**, **`no_swap_three`**, **`no_swap_eleven`**: no map of words of one length that keeps the divisibility carries the past loops injectively onto the future sheet.
+
+**What it teaches.** A divisibility-keeping swap of the sheets that does not collapse the past loops would land them on loops of positive numbers other than `1 → 2 → 1`, and every such loop has at least 2966 odd steps: the swap and a second cycle are the same object. The amplituhedron's parity (332) is the best a length-preserving swap can do: it carries the apex `−1` to the ground state, the one place on the future sheet where a past loop can land, and sends `−5` and `−17` off the integers.
+
+**Triviality, and what it does not say.** `future_integral_words` is `pattern_cycle_iff` with `cycles_million`; `crossing_needs_length` its contrapositive; the counts are evaluations; `no_swap_*` is pigeonhole. No range moves beyond 314. **Not here:** a divisibility-keeping crossing.

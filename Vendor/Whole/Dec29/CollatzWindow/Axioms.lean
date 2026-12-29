@@ -7,6 +7,7 @@ import Vendor.Whole.Dec29.CollatzWindow.Million
 import Vendor.Whole.Dec29.CollatzWindow.TwoThree
 import Vendor.Whole.Dec29.CollatzWindow.Boosts
 import Vendor.Whole.Dec29.CollatzWindow.ApexSwap
+import Vendor.Whole.Dec29.CollatzWindow.Crossing
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -166,3 +167,10 @@ import Vendor.Whole.Dec29.CollatzWindow.ApexSwap
 #print axioms RH.CollatzWindow.parity_zero_two
 #print axioms RH.CollatzWindow.parity_sends_minus_five
 #print axioms RH.CollatzWindow.parity_sends_minus_seventeen
+#print axioms RH.CollatzWindow.future_integral_words
+#print axioms RH.CollatzWindow.crossing_needs_length
+#print axioms RH.CollatzWindow.count_three
+#print axioms RH.CollatzWindow.count_eleven
+#print axioms RH.CollatzWindow.no_swap_of_card
+#print axioms RH.CollatzWindow.no_swap_three
+#print axioms RH.CollatzWindow.no_swap_eleven

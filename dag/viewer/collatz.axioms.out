@@ -25,6 +25,7 @@
 -- module Vendor/Whole/Dec29/CollatzKnot/Minkowski.lean 4b1a774e75d10ef7
 -- module Vendor/Whole/Dec29/CollatzWindow/ApexSwap.lean 436b82cde3b13e60
 -- module Vendor/Whole/Dec29/CollatzWindow/Boosts.lean c7463613689c2136
+-- module Vendor/Whole/Dec29/CollatzWindow/Crossing.lean 9b43a93e5651ec56
 -- module Vendor/Whole/Dec29/CollatzWindow/Escape.lean c060d58f5707126b
 -- module Vendor/Whole/Dec29/CollatzWindow/Interference.lean aac9bff6bf62c562
 -- module Vendor/Whole/Dec29/CollatzWindow/Million.lean 19052993f10b45f8
@@ -116,4 +117,7 @@
 'RH.CollatzWindow.apex_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.parity_zero_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.parity_sends_minus_five' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8051 MB, largest Lean process 8468 MB, 11 s compiling, done
+'RH.CollatzWindow.future_integral_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.crossing_needs_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.no_swap_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 7997 MB, largest Lean process 8446 MB, 27 s compiling, done

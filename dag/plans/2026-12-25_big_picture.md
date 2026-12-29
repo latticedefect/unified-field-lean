@@ -7026,3 +7026,11 @@ to `10⁻¹⁵` at five pairs `(a, b)` on both sides of `y = 1`.
 
 **What it shows.** The rank-24 lattice throats lie on one straight line in the root count, and Leech is its foot; in the wide regime the roots are
 the whole difference, first order against second.
+
+### 10.326 The 29th: a divisibility-keeping swap is a second cycle
+
+Tom: "Divisibility-keeping swap". `Vendor/Whole/Dec29/CollatzWindow/Crossing.lean` (7 theorems, standard axioms; join 334).
+
+On the future sheet, up to 2965 odd steps, the only words with `2^K − 3^m ∣ S` are `0^K` and the words of 1 and 2 (`future_integral_words`); any other divisibility-keeping image has at least 2966 odd steps (`crossing_needs_length`). At length 3 the past sheet has four such words and the future sheet one; at length 11, twelve and one (`count_three`, `count_eleven`, kernel), so no swap of one length carries the past loops injectively across (`no_swap_three`, `no_swap_eleven`). At stdout no complement, reversal or periodic re-signing up to period 4 keeps the divisibility.
+
+**What it says.** The swap that would carry `−5` or `−17` across the light cone and a second cycle are the same object.
