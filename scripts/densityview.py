@@ -28,7 +28,9 @@ CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenval
          ('Dec28/DensityFabric/GibbsDensity', ['extPot_eq_pairZ', 'grandFunctional_poisson', 'grandFunctional_ge', 'grandFunctional_eq_iff', 'density_minimizes', 'density_zero_split',
                                               'minima_hasProd']),
          ('Dec28/DensityFabric/KohnSham', ['famDensity_marginal_left', 'ks_equation', 'ks_minimizer', 'ksPot_le_mean', 'connected_correlation', 'covariance_eq_response',
-                                          'network_interaction_vanishes'])]
+                                          'network_interaction_vanishes']),
+         ('Dec28/DensityFabric/GroundState', ['groundEnergy_eq_min', 'summable_groundEnergy_iff', 'totalGround_strictMonoOn', 'totalGround_tendsto_atBot', 'exp_totalGround',
+                                             'ground_state_at_critical_line'])]
 DFB = W + 'Dec28/DensityFabric/DensityFabric.lean'
 
 BODY = r'''
@@ -121,10 +123,17 @@ BODY = r'''
   <p class="not">The Kohn–Sham equation holds by the definition of the effective potential, as it does in chemistry. The content is that the marginals of the interacting density are exactly these densities, that the exchange–correlation potential is never positive, that the interaction is the covariance, and that it vanishes on the networks. The interaction beyond the first harmonics is not here.</p>
 </section>
 
+<section id="gs-s">
+  <h2>The ground state of all the primes</h2>
+  <p class="lede">Each prime's density minimises its functional, with minimum 2π log(1 − p<sup>−2σ</sup>) ({{groundEnergy_eq_min}}). Adding these minima over all the primes gives the ground-state energy of the whole system. Here σ is the variable of the wave's L-function in its analytic normalisation, whose critical line is σ = ½.</p>
+  <p class="lede">For σ &gt; 0 the sum is finite exactly when σ &gt; ½ ({{summable_groundEnergy_iff}}): left of the critical line there is no finite ground state, because the sum of 1/p over the primes diverges. Right of the line the total rises strictly with σ ({{totalGround_strictMonoOn}}). As σ comes down to ½ it falls below every level ({{totalGround_tendsto_atBot}}). It equals −2π log ζ(2σ) ({{exp_totalGround}}). So the lowest energy the system reaches is at the critical line and nowhere else ({{ground_state_at_critical_line}}). The cause is the pole of ζ(2σ) at σ = ½, which also adds one to the rank in the product of the densities.</p>
+  <p class="not">The minima are the same for every wave, so this places the ground state of the density functional on the line; it says nothing about where a wave's own L-function vanishes. That sharper sense is in the tree in another form: Connes and van Suijlekom's ground state of the truncated Weil form has a Fourier transform with all its zeros on the line, given a spectral gap and an approximation that are hypotheses there (RH.ConnesVS.theorem_6_1).</p>
+</section>
+
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>A ground state on the critical line.</b> Each prime's density minimises its own functional ({{density_minimizes}}), and for a family of states the Kohn–Sham construction holds, with an interaction that vanishes on the networks ({{network_interaction_vanishes}}). The project conjectures more: a ground state of the whole functional on the critical line. That is number 12 in the <a href="notebook.html#claims">list of claims</a>. The interaction beyond the first harmonics is not yet computed.</li>
+    <li><b>A ground state that sees the wave.</b> The ground state of all the primes is at the critical line ({{ground_state_at_critical_line}}), but its energy is the same for every wave. Claim 12 in the <a href="notebook.html#claims">list of claims</a> asks for more: a ground state whose position locates the zeros of the wave's own L-function. The interaction between primes beyond the first harmonics is not yet computed.</li>
     <li><b>Which densities occur.</b> The theorem says that at most one wave has given densities. It does not say which families of densities come from a wave.</li>
     <li><b>Ramanujan's bound.</b> For the waves it is assumed. For elliptic curves it is Hasse's theorem.</li>
     <li><b>All primes together.</b> The Legendre transform is for one prime at a time. The product of the densities over all the primes is done at the centre ({{curve_density_product}}). At σ → 0 it is done on the full torus, by weak convergence to the Satake point ({{jointLaw_tendsto_dirac}}), but with no rate.</li>
@@ -201,7 +210,7 @@ def main():
     need(LG, 'exp (grand t ε μ) = (1 - 2 * exp (-(ε / t)) * cosh (μ / t) + exp (-(ε / t)) ^ 2)⁻¹', 'potentialOf t ε q * q - grand t ε (potentialOf t ε q)')
     code = {'__POI__': N.block(W + 'Nov05/Hammer/EulerPoisson.lean', 'noncomputable def poissonK'), '__ANG__': N.block(HK, 'def angle'), '__DEN__': N.block(HK, 'def density'), '__HK__': N.statement(HK, 'theorem hohenberg_kohn ')}
     need(DFB, 'def pairZ (r : ℝ) (w : ℂ) : ℂ := 1 / (1 - 2 * (r : ℂ) * Complex.cosh w + (r : ℂ) ^ 2)', 'poissonK (Real.exp (-ε)) φ = Real.sinh ε / (Real.cosh ε - Real.cos φ)')
-    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':

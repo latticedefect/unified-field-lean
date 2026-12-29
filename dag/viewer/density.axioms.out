@@ -9,6 +9,7 @@
 -- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 83e85bc4b56ae653
 -- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean 4e97fa6fb0f620bc
 -- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean a30f20c3f20b15ca
+-- module Vendor/Whole/Dec28/DensityFabric/GroundState.lean adbbf0ead044ec7e
 -- module Vendor/Whole/Dec28/DensityFabric/KohnSham.lean 1af90d8f4c1d418e
 -- module Vendor/Whole/Dec28/DensityFabric/TorusLaw.lean 6b37468888ebe4f9
 'RH.DensityFunctional.density_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -90,4 +91,10 @@
 'RH.DensityFabric.connected_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.covariance_eq_response' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.network_interaction_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 26040 MB, largest Lean process 14806 MB, 61 s compiling, done
+'RH.DensityFabric.groundEnergy_eq_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.summable_groundEnergy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.totalGround_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.totalGround_tendsto_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.exp_totalGround' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.ground_state_at_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 26916 MB, largest Lean process 10310 MB, 28 s compiling, done
