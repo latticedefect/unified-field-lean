@@ -6891,7 +6891,7 @@ data of the Keiper–Li door (`RH.FormalConjectures.xiZeroSet`); `ζ` has no rea
 **What it says.** Formal Conjectures' Weil criterion is the photon-free criterion that the thesis's knife proves, and their Li criterion, without
 multiplicity, is still a door, because the Keiper–Li door sees only where the zeros are, not how often they are counted.
 
-### 10.313 The 29th: the throat over every even unimodular lattice of `ℝ²⁴`
+### 10.314 The 29th: the throat over every even unimodular lattice of `ℝ²⁴`
 
 Tom: "All of ℝ²⁴". Join 318. `RH.ThroatNodes.lat_minus_leech`: for every even unimodular `L ⊂ ℝ²⁴`, the throat over `L` is the Leech throat plus
 `cosh(a − b)^{−12} r_L(1) Δ(i/s)`, by the port's `S` law and `lattice_theta`. With `Δ(i/s) > 0`, `lat_throat_minimal_iff_rootless`: `L` gives the minimum
