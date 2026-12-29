@@ -15619,6 +15619,12 @@ import Vendor.Whole.Dec28.ArkaniHamed.BlockFlipsFour
 import Vendor.Whole.Dec29.EraKnot.LogDelta
 import Vendor.Whole.Dec29.EraKnot.Words
 import Vendor.Whole.Dec29.EraKnot.EraKnot
+import Vendor.Whole.Dec29.GhysLink.Sphere
+import Vendor.Whole.Dec29.GhysLink.View
+import Vendor.Whole.Dec29.GhysLink.Lattice
+import Vendor.Whole.Dec29.GhysLink.Paths
+import Vendor.Whole.Dec29.GhysLink.ShearLoop
+import Vendor.Whole.Dec29.GhysLink.Ghys
 import Vendor.Whole.Dec29.JacobiThroat.JacobiThroat
 import Vendor.Whole.Dec29.JacobiThroat.Spectral
 import Vendor.Whole.Dec29.JacobiThroat.ThroatN

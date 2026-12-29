@@ -18,7 +18,7 @@ lattice that is never zero, so along the cycle it runs round zero a whole number
 * **`era_knot`**: for a cycle of `2m` eras it is `a₀ − a₁ + a₂ − … − a_{2m−1}`, `aᵢ` the number of Kasner epochs in the `i`-th era. **`odd_cycle`**: a cycle of an odd number of eras, run twice, has `0`.
 * **`two_eras`**: the cycle with eras of `a` epochs and `1` epoch has `a − 1`, so every whole number `≥ 0` occurs.
 * **`trefoil`**: `1728 Δ = g₄³ − g₆²`. So the path `(g₄, g₆)` of a cycle never meets the curve `cube = square`, whose link is the trefoil knot, and runs round it that many times. That this winding is the linking number with the trefoil is
-  Ghys's reading (2007) and Milnor's fibration, and is not proved here.
+  Ghys's theorem (2007); for these cycles it is proved in `RH.GhysLink` (`ghys`, `turns_eq_linking`).
 -/
 
 set_option autoImplicit false

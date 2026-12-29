@@ -87,8 +87,13 @@ A path of the billiard that repeats is a periodic point of the Gauss map of the 
 a cycle is a closed path of lattices (`Axis.cycle_closed`), and the discriminant `Δ` of a lattice is never zero. **Once round a cycle of `2m` eras `Δ` turns round zero exactly `a₀ − a₁ + a₂ − … − a_{2m−1}` times**
 (`RH.EraKnot.era_knot`); the cycle with eras of `a` epochs and of one gives `a − 1` (`two_eras`), and a cycle of an odd number of eras, run twice, gives `0` (`odd_cycle`). The reason is Dedekind's `log η`: of the two shears of the lattice
 that make up the eras, `z ↦ z + 1` adds one turn to `log Δ` (`logD_T`) and `z ↦ z/(z + 1)` takes one away (`logD_R`, from `logD_S`), and on matrices without negative entries the turns add up (`Turns.mul`, `turns_Pm`). The number is
-Rademacher's function. Since `1728 Δ = g₄³ − g₆²` (`Axis.trefoil`), the path `(g₄, g₆)` never meets the curve where the cube is the square (`Axis.off_trefoil`), whose link is the trefoil. That the number of turns is the linking number of the cycle with
-the trefoil is Ghys's theorem (2007) and is not proved here; Gauss's integral (`gaussLink`), added up for twelve cycles, gives it. Lean: [EraKnot](../../Vendor/Whole/Dec29/EraKnot/).
+Rademacher's function. Since `1728 Δ = g₄³ − g₆²` (`Axis.trefoil`), the path `(g₄, g₆)` never meets the curve where the cube is the square (`Axis.off_trefoil`), whose link is the trefoil. Lean: [EraKnot](../../Vendor/Whole/Dec29/EraKnot/).
+
+**The turns of `Δ` are Gauss's linking number with the trefoil** (`RH.GhysLink.ghys`, `turns_eq_linking`): Ghys's theorem (2007), for the cycles of the billiard. Laid out in space from any point of the three-sphere that is on neither curve, the cycle, that is
+`(g₄, g₆)` of its lattices with the size taken out, and the trefoil `(e^{2iu}, e^{3iu})` have the linking number `a₀ − a₁ + a₂ − …`. The proof is by Gauss's integral itself. On the sphere it is bounded where a curve runs through the point at infinity, depends continuously
+on the curves (`I_contAt`), is a whole number (`I_int`), and is the same from every viewpoint (`I_view`). Along paths of lattices it adds up (`F_add`), depends only on the first and the last basis (`F_path`, because round a square of lattices it is zero, `square`), and does not see a change of basis
+(`F_deck`). So each of the two shears has a number, the second is minus the first (`links_R₁`, the crossover), and they add up along the eras (`links_Pm`), just as the turns of `log Δ` do. One loop is left: high in the cusp a shear is a small ring round the knot in the disc of `q = e^{2πiτ}`, where
+`E₄ = 1 + 240 q + …` and `E₆ = 1 − 504 q − …`, and by the jump of the linking number at a crossing (`Crossing.jump`) it is linked with the knot once (`ring_link`, `F_shear`). Lean: [GhysLink](../../Vendor/Whole/Dec29/GhysLink/).
 
 ## No mass escapes to the cusp
 

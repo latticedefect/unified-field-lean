@@ -165,6 +165,12 @@ NAMEFILE = {
     'odd_cycle': 'Dec29/EraKnot/EraKnot',
     'trefoil': 'Dec29/EraKnot/EraKnot',
     'off_trefoil': 'Dec29/EraKnot/EraKnot',
+    'I_view': 'Dec29/GhysLink/View',
+    'ring_link': 'Dec29/GhysLink/ShearLoop',
+    'F_shear': 'Dec29/GhysLink/ShearLoop',
+    'links_Pm': 'Dec29/GhysLink/Ghys',
+    'ghys': 'Dec29/GhysLink/Ghys',
+    'turns_eq_linking': 'Dec29/GhysLink/Ghys',
     # Turok's recent papers
     'kasner_not_free': 'Dec18/TurokCmHartnollMp/TurokRecent', 'mirror_coordinate': 'Dec18/TurokCmHartnollMp/TurokRecent',
     'mirror_period': 'Dec18/TurokCmHartnollMp/TurokRecent', 'mirror_radial': 'Dec18/TurokCmHartnollMp/TurokRecent',
