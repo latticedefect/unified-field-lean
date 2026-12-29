@@ -7888,3 +7888,26 @@ Jacobian, Tag 0BYD) and the tree's joins (245–249). `Sym¹⁰ ρ` is the sheaf
 **Open.** `MonodromyFrobeniusTrace` (`Tr ρ(Frob_y) = a_{E_y}`, and `det ρ(Frob_y) = #κ(y)`), the global Lefschetz step
 `towerSum = Σ (−1)^i Tr(Frob | H^i_c(U, Sym¹⁰ ρ))` through the port's `pointSum_eq_alternating`, and `TowerLefschetz` itself: the
 identification of `H¹_c` of the `j`-line with `Sym¹⁰` coefficients with `τ`'s pair (Eichler–Shimura–Deligne).
+
+## 251. Frobenius on `τ`'s monodromy is Frobenius on the stalk; the fibre's `H¹` has trace `a_E`, determinant `#κ`, 2026-12-29
+
+`Vendor/Whole/Dec29/WeilFamily/{FrobeniusTrace, FibreFrobeniusTrace, Sym10PointSide}.lean` (import the port), 36
+declarations, standard (`frobtrace_axioms.log`; no heartbeat budget).
+
+**In Lean.**
+- `trace_eq_of_levels`, `det_eq_of_levels`: a trace or determinant that is `a` mod every `ℓⁿ⁺¹` is `a` in `ℚ_ℓ`.
+- **`frobStalkIso_frobenius`**: `ρ(Frob_y)` on the level-`n` monodromy module is the port's stalk map of the Frobenius at `y`
+  on `R¹π_*(ℤ/ℓⁿ⁺¹)` (the port's `geometricPointStalkMap_finiteLocallyConstantAbelianStalkIso`); `monodromyFrobeniusTrace_of_stalk`.
+- **`fibreFrobenius_trace_det`**: the port's Frobenius on `H¹(E_y, ℚ_ℓ)` of the fibre at every closed point `y` has trace
+  `a_{E_y}` and determinant `#κ(y)` (through `weilMultisets_rationalFrobenius`, the construction inside `weil_conjectures`,
+  and 245's `weil_H1_eq_curveRoots`).
+- `trace_pow_fin_two` (`Tr Mᵐ = s_m(Tr M, det M)`), `sym10Char`, `pointSum_eq_sym10PointSum`, `towerSum_eq_pointSum_sym10`:
+  with the traces, `τ`'s tower sum is TauTrace's `pointSum` for any `ρ` with character `h₁₀(Tr σ, det σ)`.
+
+**What it teaches.** On both sides the arithmetic is proved: Frobenius on the monodromy is Frobenius on the stalk, and
+Frobenius on the fibre's `H¹` has trace `a_E` and determinant `q`. What separates them is one fact, proper base change at
+`y` commuting with Frobenius: the stalk of `R¹π_*` at `ȳ` is `H¹` of the fibre as a Frobenius module.
+
+**Named.** `StalkFibreH1` and `StalkFibreH1Det` (that one fact, with the comparison of level traces and the `ℓ`-adic trace);
+`TowerPointOrbits` (regrouping `(A, B) ∈ 𝔽_{p^N}²` by closed points of `U`, a point count; the port's
+`finsum_fieldValuedPoints_eq_sum`); a `Sym¹⁰` representation as a monoid hom (none in the tree).

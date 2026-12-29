@@ -6361,3 +6361,11 @@ rank-2 local system and `τ`'s monodromy `ρ : π₁(U) → GL₂(ℚ_ℓ)` exis
 the curve went from a hypothesis to a scheme: base, points, smoothness, properness, irreducibility, genus, monodromy (joins
 245–250). What is left for `τ` is the Frobenius trace of `ρ`, the global Lefschetz step on `U`, and the Eichler–Shimura
 identification of the cohomology with `τ`'s pair.
+
+### 10.261 The 29th: τ's monodromy meets the fibres' Frobenius
+
+The Frobenius at a closed point acts on `τ`'s monodromy as the geometric Frobenius acts on the stalk of `R¹π_*`
+(`RH.WeilFamily.frobStalkIso_frobenius`), and the port's Frobenius on `H¹` of the fibre there has trace `a_E` and determinant
+`#κ(y)` (`fibreFrobenius_trace_det`). Between them is one fact, proper base change compatible with Frobenius
+(`StalkFibreH1`). With it, `τ`'s tower sum is the point side of the trace formula for `Sym¹⁰ ρ` (`towerSum_eq_pointSum_sym10`,
+given a point regrouping). Joins 251.
