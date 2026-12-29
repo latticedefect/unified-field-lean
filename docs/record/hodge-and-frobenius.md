@@ -29,6 +29,7 @@ Drawn on the site: [Hodge classes](https://latticedefect.github.io/unified-field
 - [Ramanujan, Hilbert–Pólya and the Grassmannian gluing on that H¹](#ramanujan-hilbertpólya-and-the-grassmannian-gluing-on-that-h)
 - [The Riemann hypothesis for GL_n, in Lean on OpenAI's pole theorem](#the-riemann-hypothesis-for-gl_n-in-lean-on-openais-pole-theorem)
 - [The Weil conjectures for curves in AxiomMath's form, and Ramanujan from them with no hypothesis](#the-weil-conjectures-for-curves-in-axiommaths-form-and-ramanujan-from-them-with-no-hypothesis)
+- [The Weil conjectures in every dimension, and three Frobenii of one elliptic curve](#the-weil-conjectures-in-every-dimension-and-three-frobenii-of-one-elliptic-curve)
 
 ## Every Hodge class of `Eⁿ` is a rational combination of products of divisors, at every shape
 
@@ -317,7 +318,8 @@ through OpenAI's `aut_on_algebraic` and `moments_iff`), and any sub-multiset is 
 the residue field at almost every place give `IsPure` (`isPure_of_inCohomology`; `isPure_of_eqCohomology` over `ℚ`
 when they are the whole of it). The input left is the occurrence (`InCohomology`: for `GL_n`, `π` in the cohomology of
 a unitary Shimura variety, Harris–Taylor, Shin, Caraiani); the Weil conjectures in every dimension are AxiomMath's
-theorem, whose port (`Ports/AxiomWeil`) is compiling.
+theorem, compiled here (`Ports/AxiomWeil`), and with it `InCohomology` is the only input
+(`RH.WeilDischarge.isPure_of_inCohomology`).
 
 **Where the roots are phases, purity needs no Weil conjectures.** A multiset of `n`-th roots of unity is pure of
 weight 0 over `ℚ(ζ_n)`, every conjugate again a root of unity (`RH.PhaseJoin.pureAt_of_pow_eq_one`): so the Euler
@@ -343,7 +345,7 @@ Ramanujan is the square-root cancellation among the `p + 1` of them, which the W
 Lefschetz sums `Σ_{y²=x³+Ax+B} h₁₀(a_E, pⁿ)` along the tower, given the tower identity
 (`RH.TowerCancellation.ramanujan_iff_cancellation`). Those sums are the Frobenius traces of the lisse sheaf
 `Sym¹⁰ R¹π_*ℚ_ℓ` of the family `y² = x³ + Ax + B` over the `(A, B)` surface, and Weil II with coefficients
-(AxiomMath/Stacks' `LAdicSheaf.weightBound`, compiling in `Ports/AxiomWeil`) puts its `H¹_c` at weight at most 11.
+(AxiomMath/Stacks' `LAdicSheaf.weightBound`, compiled in `Ports/AxiomWeil`) puts its `H¹_c` at weight at most 11.
 With that sheaf input (`RH.TauSheaf.Sym10Sheaf`, stated without `τ`) the cancellation follows
 (`cancellation_of_sheaf`), and with the tower identity Ramanujan at `p` (`ramanujan_of_sheaf`) and `DeligneBound`
 (`deligneBound_of_sheaf`). Neither the sheaf nor the tower identity in general is in the tree.
@@ -372,3 +374,28 @@ its `d = 1` case follows from the tree's own `RH.P2M.WeilConjectures.weil_conjec
 Galois-stable and integral), so `ramanujan_of_weil_curve`, `ramanujan_of_pointCount_curve`,
 `ramanujan_of_weil_kummer_curve` and the Eichler doors `eichlerCorrespondence_of_pointCount_curve`,
 `eichlerCorrespondence_of_tate_lefschetz_curve` hold with no Weil hypothesis.
+
+## The Weil conjectures in every dimension, and three Frobenii of one elliptic curve
+
+AxiomMath's `weil_conjectures` and its whole cone (19,587 modules of `Ports/AxiomWeil`, Grothendieck's trace formula,
+Poincaré duality and Deligne's weight bound through Laumon's Fourier transform) compile on our pin, and every theorem of
+the tree that took `WeilConjecturesStatement` as a hypothesis now has it discharged (`RH.WeilDischarge`): Ramanujan from a
+proper curve, the Eichler doors, the root conditions and purity of Galois representations, Deligne's bound for the level-2
+forms and Sato–Tate for the Hurwitz angles, each from the occurrence of its roots in cohomology. Every zero of every local
+factor of a variety over `𝔽_q` lies on `Re s = i/2` (`RH.WeilRH.riemannHypothesis`), and the point count is `q^{dn}` up to
+the middle weights (`langWeil`).
+
+**One elliptic curve, three Frobenii, one multiset.** For an elliptic curve `W` over `𝔽_q`, the Frobenius roots on the
+port's étale `H¹` of any curve with `W`'s point counts are the roots of `x² − a x + q` (`RH.WeilHodge.weil_H1_eq_curveRoots`),
+and those are exactly the eigenvalues of the Hodge model's `frob` on `H¹(Wⁿ)` (`hasEigenvalue_frob_iff`), `π` and `π̄`
+(`curveRoots_eq_holeShape`). Power sums are point counts and fix a multiset of nonzero numbers
+(`multiset_eq_of_powerSum_eq`), so the real `H¹`, the model and the count agree, and Tate's theorem in the model
+(`tate_ordinary`) is about the real Frobenius. The scheme for `W` with its point count is the one input not yet built.
+
+**`τ` from the Weil side.** Deligne's bound `|τ(p)| ≤ 2p^{11/2}` reduces (`RH.TauSheaf`) to a size bound on a multiset with
+the tower trace formula and the tower identity. The size bound now comes from the Weil conjectures given Deligne's
+Kuga–Sato occurrence (`RH.WeilDischarge.deligneBound_of_occurs`), from Weil II with the purity of `H¹_c` proved
+(`RH.TauWeilII.h1cRoots_weight`), and the trace formula's half of the trace identity is proved (`pointSum_eq_neg_trace_h1c`).
+All three routes now miss the same object as the curve above, in a family: the universal elliptic curve over
+`{4A³ + 27B² ≠ 0}` as a scheme. The shtuka, the rank-16 gap and `Δ`'s phases take these inputs one prime at a time
+(`RH.WeilShtuka`).

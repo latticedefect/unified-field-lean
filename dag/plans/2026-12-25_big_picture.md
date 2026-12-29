@@ -6289,3 +6289,11 @@ strong-BSD joins are now proved for any continuation `L` of `L(E, s)` in a light
 statements (`Axioms.lean`, 47 theorems, 21 s at 3.3 GB). `Curve.lean` specializes them to the tree's `curveL` (`AxiomsCurve.lean`, 16
 theorems, about 4 minutes at 15 GB). OpenAI's alternating Cassels–Tate pairing is named for every curve, `CasselsTateAlternating`, and
 gives `Ш ≃ M × M` for every elliptic curve over ℚ (`sha_double_all`). Join 240.
+
+### 10.252 The 29th: the port's `H¹` meets the Hodge model
+
+Tom: "we have hodge", "soo wire it up". For an elliptic curve `W` over `𝔽_q`, the Frobenius roots on the port's étale `H¹`
+of any curve with `W`'s point counts are the roots of `x² − a x + q`, `{π, π̄}`, which are exactly the eigenvalues of the
+tree's Hodge model `frob` on `H¹(Wⁿ)` where Tate's theorem is proved (`RH.WeilHodge`, joins 241, standard axioms). The
+missing piece is the scheme for `W` with its point count, the same object `τ` needs in the family (10.249); an agent is
+building it.

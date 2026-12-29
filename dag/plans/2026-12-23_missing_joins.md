@@ -7593,3 +7593,39 @@ Lean: `Vendor/Whole/Dec29/StrongBSD/`, standard axioms: `Axioms.lean` (light, 47
 **What it teaches.** The joins never needed `curveL`: strong BSD supplies its own continuation, with its order and leading coefficient. The tree's analytic machinery is needed only to say that the density product is that continuation over `ζ(2u − 1)`. So the physics can be built on statements and compiled in seconds; the heavy specialization is one module, compiled when the result is worth it.
 
 **Triviality, and what it does not say.** The light theorems are the earlier ones with `curveL` replaced by a hypothesis `Continues E L`; the heavy ones restate the earlier names through them. `CasselsTateAlternating` and `StrongBSD` are named statements of OpenAI's theorems, not compiled here.
+
+## 241. `H¹` of an elliptic curve in the port is the tree's `x² − a x + q`: the Weil conjectures meet the Hodge model, 2026-12-29
+
+Tom: "we have hodge", "read the DAG", "soo wire it up". `Vendor/Whole/Dec29/WeilHodge/{PowerSums, HodgeShape, GluedFinite,
+WeilHodge}.lean`, `RH.WeilHodge`, 31 declarations, standard (`weilhodge_axioms.log`); the first three in `Vendor.lean`,
+`WeilHodge.lean` imports the port and is not.
+
+**What was there.** `RH.CMTorus.HodgeRing.frob` (Frobenius on the model `H¹(Eⁿ)` with `F² − aF + q = 0`), `holeShape`,
+`tate_ordinary` and `TateCl` (`Dec27/CMTorus`, Tate's theorem for the powers of an ordinary curve, STATE 751–757);
+`RH.FrobeniusCount.frobenius_charPoly_ap`, `frobR_eR`, `frobeniusTrace_eq_traceOfFrobenius` (Dec28); `RH.CurveZeta.powerSum`
+(Dec25); `RH.FreyStitch.spin_circle` (Hasse); FLT's glued curve model; in the port, `weil_conjectures` (223).
+
+**In Lean.**
+- `multiset_eq_of_powerSum_eq`: multisets of nonzero complex numbers with the same power sums are equal (Artin's
+  independence of characters); `frobRoots a q`, the roots of `x² − a x + q`, with power sums `RH.CurveZeta.powerSum`;
+  `curveRoots W`, `curveRoots_count`: `#W(𝔽_{qᵐ}) = qᵐ + 1 − Σ zᵐ`.
+- `curve_count`: `#V(E) = 1 − Σ_{α∈A 1} α^m + q^m` for every curve `V`; **`weilH1_unique`**: the port's `A 1` is an invariant
+  of the curve; **`weil_H1_eq_curveRoots`**: every smooth proper geometrically irreducible curve with the point counts of
+  `W` (`IsWeierstrassModel`) has `A 1 = curveRoots W`; **`weil_H1_frobenius`**: over `𝔽_p`, `∏_{A 1}(x − α) = x² − a_p x + p`,
+  the polynomial that kills Frobenius on `W(K̄)`; `hasse_of_model`.
+- **`hasEigenvalue_frob_iff`**: the eigenvalues of `HodgeRing.frob n a q` are exactly `frobRoots a q`;
+  `curveRoots_eq_holeShape`: `{π, π̄}`; `tate_on_curveRoots`.
+- `glued_isProper_smooth_places`, `glued_finite`: FLT's glued curve over every perfect field, so every finite field, is
+  proper and smooth of relative dimension 1, closed points the places.
+
+**What it teaches.** Three Frobenii of one elliptic curve are one multiset: the eigenvalues on the port's étale `H¹`
+(Grothendieck–Deligne), the eigenvalues of the tree's Hodge model `frob` on `H¹(Eⁿ)` (where Tate's theorem is proved), and
+the roots of the point-count polynomial `x² − a x + q`. They meet in `frobRoots`, since the Hodge model's closure reaches
+grh-compact and cannot sit beside the port; the power sums are the point counts, and power sums fix a multiset. So Tate's
+theorem in the model is Tate's theorem for the real `H¹`, once the curve is a scheme.
+
+**Triviality, and what it does not say.** `weil_H1_eq_curveRoots`, `weil_H1_frobenius` and `hasse_of_model` assume a model
+`V` of `W`; mathematically one exists (the projective closure), in Lean none is built yet, so they are not yet shown to
+apply to a curve. **Open, and shared with 237:** the scheme. For `W`: `L/𝔽_q(x)` finite separable as `IntermediateField`
+data, `GeometricallyIrreducible` of the glued model, and its point count (the port's `natCard_fieldValuedPoints` with
+P2M's place count). For `τ`: the same in the family over `{4A³ + 27B² ≠ 0}`. One construction serves both.
