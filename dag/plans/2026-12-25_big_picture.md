@@ -6917,3 +6917,14 @@ theorem (`RH.NiemeierClasses.niemeier_class23`, `niemeierR_existsUnique`); a sea
 theorems, standard axioms.
 
 **What it says.** The throat and the sphere packing choose the same lattice, because both depend on it only through its roots.
+
+### 10.317 The 29th: Sato–Tate for the Hurwitz angles on one input
+
+Tom: "so update it go easy on the compiling should see the reults". Join 323. `RH.WeilWired.hurwitz_satoTate_of_occurrence`: the angles of the
+`24(p + 1)` Hurwitz quaternions of norm `p` tend to the Sato–Tate law; `RH.WeilWired.formsRamanujan_of_occurrence`: Deligne's bound for the forms of
+level 2; `RH.WeilWired.hurwitzRamanujan_of_occurrence`; each from the occurrence of the forms in cohomology alone, the Weil conjectures, the other
+hypothesis of `RH.HurwitzWeil`, being AxiomMath's theorem compiled here (`RH.WeilDischarge.weilConjectures`). Standard axioms
+(`Vendor/Whole/Dec29/WeilWired/HurwitzOccurrence.lean`). OpenAI's Ш finiteness and strong BSD measured: 8,000 and 11,978 modules to build, every
+source on disk.
+
+**What it says.** One input stands between the Hurwitz quaternions and Sato–Tate: that the forms of level 2 occur in a variety's cohomology.

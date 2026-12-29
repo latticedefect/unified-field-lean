@@ -129,7 +129,7 @@ the two tables of [Where it stands](#where-it-stands).
 | Deligne's bound for `τ`, from the Weil side | the occurrence of `Sym¹⁰` in the cohomology of a variety, and the tower identity | `RH.WeilDischarge.Sym10Occurs`, `RH.TowerCancellation.TowerLefschetz` |
 | Tunnell's criterion for every squarefree `n` | the vanishing half of Tunnell's formula, which needs Waldspurger's formula (published, not in Lean) | `RH.CongruentNumber.TunnellVanishing` |
 | The Riemann hypothesis for `GL_n`, on OpenAI's pole theorem | the occurrence in cohomology: Harris–Taylor, Shin, Caraiani (published, not in Lean) | `RH.GLnPolarized.WeilRoots.InCohomology` |
-| Sato–Tate for the quaternion angles, and Deligne's bound for the forms of level 2 | the forms in cohomology; their other input, the Weil conjectures, is in the next table | `RH.HurwitzWeil.FormsInCohomology` |
+| Sato–Tate for the Hurwitz quaternion angles, and Deligne's bound for the forms of level 2 | the occurrence of the forms in cohomology, and nothing else: the Weil conjectures are discharged by AxiomMath's theorem (`RH.WeilWired.hurwitz_satoTate_of_occurrence`, `formsRamanujan_of_occurrence`) | `RH.HurwitzWeil.FormsInCohomology` |
 | Artin's primitive root conjecture | Hooley's argument of 1967; its hypothesis is proved here | `RH.FormalConjectures.hooleyHypothesis` |
 | One shtuka over ℚ at every rank | two inputs at rank 16 | `RH.GluedGenus.CountCL`, `RH.Rank16Holonomy.DeligneDelta` |
 | The value of Mills' constant, `1.3063778838…` | an explicit constant in the square-root error of `θ` | `RH.PrimeErrors.theta_sharp` |
@@ -140,11 +140,11 @@ the two tables of [Where it stands](#where-it-stands).
 
 | Result | Where it stands | Lean |
 |---|---|---|
-| Birch and Swinnerton-Dyer's leading coefficient (OpenAI, 25 December) | their statement word for word as a named hypothesis, the modules of their proof not built; with it the `L`-function fixes the order of Ш | `RH.StrongBSD.StrongBSD`, `RH.StrongBSD.sha_eq_of_continues` |
+| Birch and Swinnerton-Dyer's leading coefficient (OpenAI, 25 December) | their statement word for word as a named hypothesis; 11,978 of the proof's 15,526 modules still to build, every source on disk, the Ш cone inside it; with it the `L`-function fixes the order of Ш | `RH.StrongBSD.StrongBSD`, `RH.StrongBSD.sha_eq_of_continues` |
 | The Cassels–Tate pairing for every elliptic curve over ℚ (OpenAI) | named, not compiled | `RH.StrongBSD.CasselsTatePairing` |
-| The Tate–Shafarevich group is finite, for every abelian variety over ℚ and over every number field (OpenAI) | in the port's source; its module is not compiled here (3,674 of the release's Birch and Swinnerton-Dyer modules are) | `OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Relative.sha_finite`, `sha_finite_numberField` |
-| The Weil conjectures in every dimension (AxiomMath) | compiled, 19,587 modules, but not imported by `Vendor.lean` because two names clash; imported, they discharge the Weil-conjectures hypothesis wherever it appears | `RH.WeilDischarge.weilConjectures` |
-| Erdős problems 145, 672 and 978, part (i) of 208, 367 and 935, and Büchi's and Goormaghtigh's problems (Alpöge, project 05) | about 904 modules past the 2,254 compiled here; Erdős–Ulam needs projects 03 and 08 | — |
+| The Tate–Shafarevich group is finite, for every abelian variety over ℚ and over every number field (OpenAI) | in the port's source: 8,000 of its 11,431 modules still to build, every source on disk | `OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Relative.sha_finite`, `sha_finite_numberField` |
+| The Weil conjectures in every dimension (AxiomMath) | compiled, 19,587 modules; kept out of `Vendor.lean` by a clash of two names, and imported directly where they are used: the Riemann hypothesis and Lang–Weil for every variety (`RH.WeilRH`), and the Hurwitz row above (`RH.WeilWired`) | `RH.WeilDischarge.weilConjectures` |
+| Erdős problems 145, 672 and 978, part (i) of 208, 367 and 935, and Büchi's and Goormaghtigh's problems (Alpöge, project 05) | 904 modules beyond the 2,259 compiled here, whose source is not in the tree; Erdős–Ulam needs projects 03 and 08 | — |
 | The existence of Yang–Mills theory on `ℝ⁴` (OpenAI) | its lattice and statement compiled here; the proof in its own package, on Lean 4.32 | `RH.OpenaiLawBridge` |
 | Lindenstrauss's theorem on the classical limit of the waves | published; here as a statement | `RH.GravityLaw.ClassicalLimit.LimitsAreArea` |
 

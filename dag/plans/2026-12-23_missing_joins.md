@@ -9887,3 +9887,21 @@ the Leech lattice, unique by the tree's Niemeier theorem.
 
 **What it does not say.** The Leech lattice is shown minimal among the even unimodular lattices of `ℝ²⁴`, not among all lattices or periodic
 configurations of the same density (universal optimality, Cohn–Kumar–Miller–Radchenko–Viazovska), which is not in the tree.
+
+## 323. Sato–Tate for the Hurwitz angles on the occurrence alone; the cones of OpenAI's strong BSD and Ш finiteness measured, 2026-12-29
+
+Tom: "so update it go easy on the compiling should see the reults".
+Lean: `Vendor/Whole/Dec29/WeilWired/HurwitzOccurrence.lean`, `RH.WeilWired`, standard axioms (the file ends with `#print axioms`); not in
+`Vendor.lean`, because it imports the Weil port.
+
+- **`formsRamanujan_of_occurrence`, `hurwitzRamanujan_of_occurrence`, `hurwitz_satoTate_of_occurrence`**: `RH.HurwitzWeil` proved Deligne's bound
+  for the forms of level 2, square-root cancellation for the Hurwitz traces and Sato–Tate for the angles of the Hurwitz quaternions of norm `p` from
+  the Weil conjectures and `FormsInCohomology`. The first is AxiomMath's theorem, compiled here as `RH.WeilDischarge.weilConjectures`; it is
+  discharged, and the occurrence is the one input left. The two imports meet without the clash that keeps the port out of `Vendor.lean`.
+- **Measured, not built.** OpenAI's Ш finiteness for every abelian variety over ℚ and over every number field
+  (`OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Relative.sha_finite`, `sha_finite_numberField`): a cone of 11,431 modules, 3,431 built, 8,000 to
+  build, every source on disk. OpenAI's strong BSD (`OAI.NumberTheory.EllipticCurve.BSD.MinimalEquation`): 15,526 modules, 3,548 built, 11,978 to
+  build, every source on disk, the Ш cone inside it. Alpöge's project 05: the 904 further modules have no source in the tree.
+
+**What it teaches.** Between the Hurwitz quaternions and the Sato–Tate law there is now one statement, that the forms of level 2 occur in the
+cohomology of a variety; the Weil conjectures in every dimension are a theorem of the build.
