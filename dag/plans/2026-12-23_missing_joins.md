@@ -8039,7 +8039,7 @@ Lean: `Vendor/Whole/Dec29/TwistedTorus/{Waves, Doubling}.lean`, `RH.TwistedTorus
 
 **What the step gives.** `start` (proved): from one `β₀` on, the torus of one link passes at every `a = 2ʲ`, `j ≥ 4`. **`gap_of_doubling`**: with the steps from `l = 1` to `l = 2a`, every slice `b × 2ⁱ × 2ⁱ`, `b ≥ 2a`, has the ratio `e^{−(log 2)/a}`, one mass for every `l`; and if the unit of flux costs at most `1/400` on the last box (`price`), then `boxDefect 2 β a ≤ 23/2000` and `UniformGap 2 β`. **`gap_of_doublingStep`**: with `ε(β) a(β)` bounded, a gap in the units of the continuum, through `PhysicalBox`.
 
-**What is open.** `DoublingStep ε`: at every large `β` a length `a = 2ʲ`, bounded in physical units, at which the `j + 1` steps hold and the last unit costs at most `1/400`. No step is proved at a length that grows with `β`.
+**What is open.** `DoublingStep ε`: at every large `β` a length `a = 2ʲ`, bounded in physical units, at which the `j + 1` steps hold and the last unit costs at most `1/400`. **`first_steps`** (proved): any fixed number of steps, from `l = 1` to `l = 2ⁿ`, holds from one `β₀(n)` on, at every long enough length, also at one that grows. So the open steps are those near the end, where `l` is of the size of `a(β)` and grows with `β`.
 
 **Triviality.** `Step` is not vacuous (`start`) and is false at a fixed length (`step_breaks`). If the length may change with `l` there is nothing to prove (`box_passes`). `DoublingStep` is not weaker than `PhysicalBox`: the way out uses only the last box; the steps are a way to it from a box that is proved. `coloured_light` is a bound on a product of `tanh²`; `light_flux` is a sum by parts.
 

@@ -31,7 +31,10 @@ size (`light_price`).
 
 **The sector.** The step is asked only of the states with no flux along `a`. With a unit of flux along `a` the lowest state is a line of length `a`, not the vacuum, and what lies above it is its motion, not a mass.
 
-**What it is not.** Nothing here proves the step at a length that grows with `β`. `β₀` is not computed.
+**What is proved of it.** `first_steps`: any fixed number of steps, from `l = 1` to `l = 2ⁿ`, from one `β₀(n)` on, at every long enough length. What is open is the steps near the end, where `l` is of the size of `a(β)` and so grows with `β`:
+there `β₀(n)` is of no use, because the number of steps grows too.
+
+**What it is not.** Nothing here proves the step for an `l` that grows with `β`. `β₀(n)` is not computed.
 -/
 
 set_option autoImplicit false
@@ -154,6 +157,43 @@ theorem start : ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β, β₀ ≤ β → ∀ j, 4
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hj
   have := pass_later (hβ₀.le.trans hβ) (by norm_num) (h β hβ) k
   rwa [show 2 ^ (4 + k) = 2 ^ k * 16 by ring]
+
+/-- **Each torus passes at every long enough length `2ʲ`**, from one `β₀(l)` on. -/
+theorem fixed_passes (hl : 1 ≤ l) : ∃ (j₀ : ℕ) (β₀ : ℝ), 0 < β₀ ∧ ∀ β, β₀ ≤ β → ∀ j, j₀ ≤ j → Pass β l (2 ^ j) := by
+  have i1 : NeZero l := ⟨by omega⟩
+  have hl' : (0 : ℝ) < l := by exact_mod_cast hl
+  set y := 1 + √(4 / (l : ℝ) ^ 2) with hy
+  have hy1 : 1 < y := by have := sqrt_pos.2 (show (0 : ℝ) < 4 / (l : ℝ) ^ 2 by positivity); linarith
+  obtain ⟨j₀, hq, h1⟩ : ∃ j₀ : ℕ, 24 * (l : ℝ) ^ 2 * (((2 ^ j₀ : ℕ) : ℝ) * (y⁻¹) ^ (2 ^ j₀)) < 1 / 160 ∧ 1 ≤ j₀ := by
+    have h1 : Tendsto (fun n : ℕ => (n : ℝ) * (y⁻¹) ^ n) atTop (𝓝 0) := tendsto_self_mul_const_pow_of_lt_one (by positivity) (inv_lt_one_of_one_lt₀ hy1)
+    have h2 := (h1.comp (tendsto_pow_atTop_atTop_of_one_lt (show 1 < 2 by norm_num))).const_mul (24 * (l : ℝ) ^ 2)
+    rw [mul_zero] at h2
+    exact ((h2.eventually (gt_mem_nhds (show (0 : ℝ) < 1 / 160 by norm_num))).and (eventually_ge_atTop 1)).exists
+  have i2 : NeZero (2 ^ j₀) := ⟨by positivity⟩
+  have i3 : NeZero (2 * 2 ^ j₀) := ⟨by positivity⟩
+  have h2 := det_purity (t := 2 ^ j₀) (a := 2 * 2 ^ j₀) (l := l)
+  have e : 12 * (Fintype.card (Fin (2 * 2 ^ j₀) × Fin l × Fin l) : ℝ) * (y ^ (2 ^ j₀))⁻¹ = 24 * (l : ℝ) ^ 2 * (((2 ^ j₀ : ℕ) : ℝ) * (y⁻¹) ^ (2 ^ j₀)) := by
+    simp only [Fintype.card_prod, Fintype.card_fin]; push_cast; rw [inv_pow]; ring
+  rw [← hy, e] at h2
+  obtain ⟨β₀, hβ₀, h⟩ := (at_infinity (L := 2 ^ j₀) (l := l)).1 (lt_of_lt_of_le (by linarith) h2)
+  refine ⟨j₀, β₀, hβ₀, fun β hβ j hj => ?_⟩
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hj
+  have h2j : 2 ≤ 2 ^ j₀ := by calc 2 = 2 ^ 1 := rfl
+    _ ≤ 2 ^ j₀ := Nat.pow_le_pow_right (by norm_num) h1
+  have := pass_later (hβ₀.le.trans hβ) h2j (h β hβ) k
+  rwa [show 2 ^ (j₀ + k) = 2 ^ k * 2 ^ j₀ by ring]
+
+/-- **Any fixed number of steps is a theorem**: for each `n` the steps from `l = 1` to `l = 2ⁿ` hold from one `β₀(n)` on, at every length `2ʲ`, `j ≥ j₀(n)`, also at one that grows with `β`. -/
+theorem first_steps (n : ℕ) : ∃ (j₀ : ℕ) (β₀ : ℝ), 0 < β₀ ∧ ∀ β, β₀ ≤ β → ∀ j, j₀ ≤ j → ∀ i, i < n → Step β (2 ^ j) (2 ^ i) := by
+  induction n with
+  | zero => exact ⟨0, 1, one_pos, fun _ _ _ _ i hi => absurd hi (Nat.not_lt_zero i)⟩
+  | succ n ih =>
+    obtain ⟨j₁, β₁, h1, h2⟩ := ih
+    obtain ⟨j₂, β₂, -, h4⟩ := fixed_passes (l := 2 * 2 ^ n) (Nat.one_le_iff_ne_zero.2 (by positivity))
+    refine ⟨max j₁ j₂, max β₁ β₂, lt_max_of_lt_left h1, fun β hβ j hj i hi => ?_⟩
+    rcases Nat.lt_succ_iff_lt_or_eq.1 hi with h | rfl
+    · exact h2 β ((le_max_left _ _).trans hβ) j ((le_max_left _ _).trans hj) i h
+    · exact fun _ => h4 β ((le_max_right _ _).trans hβ) j ((le_max_right _ _).trans hj)
 
 /-- **With the length fixed the step is false at weak coupling**: for each `a = 2ʲ` some step between `l = 1` and `l = 2a` fails from some `β` on. -/
 theorem step_breaks {j : ℕ} (hj : 4 ≤ j) : ∃ β₁ : ℝ, 0 < β₁ ∧ ∀ β, β₁ ≤ β → ∃ i, i ≤ j ∧ ¬ Step β (2 ^ j) (2 ^ i) := by
@@ -354,6 +394,7 @@ end RH.TwistedTorus
 end
 
 #print axioms RH.TwistedTorus.light_fails
+#print axioms RH.TwistedTorus.first_steps
 #print axioms RH.TwistedTorus.step_breaks
 #print axioms RH.TwistedTorus.length_grows
 #print axioms RH.TwistedTorus.gap_of_doubling
