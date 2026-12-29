@@ -9567,3 +9567,32 @@ throat and as the weight `4l` of `Θ_L`, and the `S` law makes them one number: 
 
 **What it does not say.** Poisson is used only for Type II codes. Join 295 writes Golay as `golayGen`; here it is `golayLeech`, the same code with
 its columns permuted, and the two are not identified here. The Leech lattice is not Construction A of a binary code and is not here.
+
+## 312. The throat over the Leech lattice: `cosh(a − b)^{−12} (E₄³ − 720Δ)(i/s)`, shells `1, 0, 196560`, and every rank-24 code lattice is Leech plus `r(1) Δ`, 2026-12-29
+
+Tom: "Leech lattice. Put the throat over Leech via its theta E4^3 − 720Δ, with 0 roots and 196560".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/LeechThroat.lean`, `RH.ThroatNodes`, 12 theorems, standard axioms.
+
+**Read before building.** `Vendor/Whole/Dec24/PlaneJoins/LeechTheta.lean`: `theta_leechQ` (`Θ_{leechQ} = ThetaLeech = E₄³ − 720Δ`, as functions),
+`lattice_theta` (`Θ_L = Θ_Leech + r_L(1) Δ` for every even unimodular `L ⊂ ℝ²⁴`), `hasSum_theta_real` (the `q`-expansion over the shells `rR`),
+`rR_zero`, `rR_leech_one`, `rL_leechQ_eq`, `discrete_of_even`; `ThetaPair.lean`: `leechQ_shell_two` (196560), `theta_twentyfour`, `roots_twentyfour`.
+The Sphere-Packing port: `RH.LeechLattice.Λ` (`SPPort.SpherePacking.Dim24.LeechLattice`), `leech_evenNormSq`, `leech_unimodular`,
+`summable_thetaTerm`, and `thetaSeries_transform_S_of_even_unimodular`, the `S` law of the theta series of every even unimodular lattice of `ℝ²⁴`,
+proved there by Poisson summation for lattices. `LatticeLevels.lean` (join 311): `latK`, `latS`, `latK_sq_div`, `qParam_dual`, `lattice_throat_poisson`,
+`abs_binomial_summable`; `ThroatResidues.lean`: `throat_levels_real`.
+
+- **`leech_throat_theta`**: the throat's integrand `(U_a ξ₂₄)(U_b ξ₂₄)` summed over `Λ` is `K²⁴ Θ_Λ(i s)`, with `s = e^{2a} + e^{2b}`.
+- **`leech_S`**, **`leech_theta_dual`**, **`leech_throat_poisson`**: it is `cosh(a − b)^{−12} Θ_Leech(i/s)`, and `Θ_Leech(i/s) = (E₄³ − 720Δ)(i/s)`.
+- **`leech_shells`**: `r_Λ = 1, 0, 196560`. **`leech_throat_shells`**: shell by shell, `Σ_m r_Λ(m) cosh(a − b)^{−12} e^{−2πm/s}`: the integral throat,
+  nothing at `m = 1`, then `196560 cosh(a − b)^{−12} e^{−4π/s}`.
+- **`leech_throat_levels`**: for `a ≠ b`, `Σ_{k, m} 2¹² C(−12, k) e^{−(12 + 2k)|a − b|} · r_Λ(m) e^{−2πm/s}`.
+- **`code_minus_leech`**: for every Type II code of length 24, the throat over its lattice minus the Leech throat is
+  `cosh(a − b)^{−12} r(1) Δ(i/s)`. **`golay_minus_leech`**: for Golay, `48 cosh(a − b)^{−12} Δ(i/s)`.
+
+**What it teaches.** At rank 24 the lattice throats form a line: each is the Leech throat plus the root count times one universal correction,
+`cosh(a − b)^{−12} Δ(i/s)`, the throat times the discriminant at the dual point. The Leech lattice is the point with no roots. Its throat leaves the
+integral throat only at the second shell, and 196560 measures how far. The three twelves are one number: the throat's exponent `n/2`, the weight of
+`E₄³ − 720Δ`, and the weight of `Δ`.
+
+**What it does not say.** `Δ(i/s) > 0` is not proved here. With it, the Leech throat would be the smallest of the rank-24 throats over lattices of
+codes. The Golay comparison uses `golayLeech`.

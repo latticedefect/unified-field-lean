@@ -6804,3 +6804,12 @@ standard axioms. On `kerr.html`, "Every rank": the fact.
 
 **What it says.** The comparison join 295 left open is Poisson, and the tree already had it as the theta function's `S` law: the integral throat is
 the lattice throat's zero shell, and the modular weight `4l` is the throat's exponent.
+
+### 10.306 The 29th: the throat over the Leech lattice
+
+Tom: "Leech lattice". Join 312. `RH.ThroatNodes.leech_throat_poisson`: the throat's integrand summed over the Leech lattice `Λ ⊂ ℝ²⁴` is
+`cosh(a − b)^{−12} (E₄³ − 720Δ)(i/(e^{2a} + e^{2b}))`, by the port's `S` law (Poisson for lattices of `ℝ²⁴`) and the tree's `theta_leechQ`. Shells `1, 0,
+196560` (`leech_shells`); level by level, the ladder times the shells (`leech_throat_levels`). Every Type II code of length 24 gives the Leech throat plus
+`cosh(a − b)^{−12} r(1) Δ(i/s)` (`code_minus_leech`), `48 Δ` for Golay (`golay_minus_leech`). Twelve theorems, standard axioms. On `kerr.html`, the fact.
+
+**What it says.** The rank-24 lattice throats differ only by their roots times the discriminant; Leech has none, and 196560 is its first correction.
