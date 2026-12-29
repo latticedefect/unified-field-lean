@@ -156,6 +156,15 @@ though for `N ≥ 5` simulations show a transition of Wilson's action, where it 
 the one-box input in other words (`bound_iff`). A coupling with no small box makes the difference exceed every `K` below it
 (`no_box_breaks`), so it is also how a phase transition shows on boxes of finite size.
 
+**From the action of one state.** Written over the states of the box, the difference is `2a ∑ (p_i − q_i)(s_0 − s_i)`, where `s_i` is the
+mean action of one time step in the state `i` and `p_i`, `q_i` are its weights on the box and on the doubled box (`actDiff_states`). What
+is left of the volume is by how much an excited state has less action than the vacuum. That deficit is the rate at which its mass falls
+as `β` grows, read off at one coupling (`hasDerivAt_transfer`). So only the lowest excited state matters: if its deficit is at most `R`
+times its mass, for SU(2) from `β = 2/5` on and at every large side, the lattice theory has its gap at every coupling (`gap_of_lowest`),
+and if `R` is the rate at which the spacing falls, the gap is one in the units of the continuum (`mass_in_units`, `continuum_of_lowest`).
+No box and no doubling is used. The bound itself is open (`RH.StateAction.LowestBound`). Where a gap ends, this deficit passes every
+multiple of the mass (`no_gap_breaks`).
+
 ## What the one-box inequality is
 
 For every SU(N) and every coupling the free energy for each site exists (`tendsto_freeEnergy`), and the one-box
