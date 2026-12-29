@@ -86,4 +86,24 @@
     gx += `<rect x="${x + 1}" y="${y + 1}" width="${sq - 2}" height="${sq - 2}" rx="3" fill="${fill}"><title>${KINDS[k][1]}: ${pinned[k] ? 'pinned' : 'reaches the wall'}${st ? ', standing' : ''}</title></rect>`;
   }
   document.getElementById('dwgrid').innerHTML = gx + '</svg>';
+  // up the shells: the sites of the close packing within n steps (RH.PlaneJoins.inCuboct), what the 24 turns leave in place (Burnside: the mean number of fixed points)
+  const shTab = document.getElementById('dwshells');
+  if (shTab) {
+    const inC = (n, v) => (v[0] + v[1] + v[2]) % 2 === 0 && v.every(x => Math.abs(x) <= n) && Math.abs(v[0]) + Math.abs(v[1]) + Math.abs(v[2]) <= 2 * n;
+    const pts = n => { const L = []; for (let x = -n; x <= n; x++) for (let y = -n; y <= n; y++) for (let z = -n; z <= n; z++) if (inC(n, [x, y, z])) L.push([x, y, z]); return L; };
+    const det = g => prodS(g) * psign(g), ROT = G.filter(g => det(g) === 1);
+    const same = (u, v) => u[0] === v[0] && u[1] === v[1] && u[2] === v[2];
+    const fixOf = (L, g) => L.filter(v => same(move(g, v), v)).length;
+    const meanFix = (L, sq) => ROT.reduce((t, g) => t + (sq ? fixOf(L, g) ** 2 : fixOf(L, g)), 0) / 24;
+    let rows = '<table class="cd"><tr><th></th><th>points</th><th>patterns the shears leave</th><th>pair patterns</th><th>pair patterns the shears leave</th></tr>';
+    for (let n = 1; n <= 3; n++) {
+      const sh = pts(n).filter(v => !inC(n - 1, v));
+      rows += `<tr><td>shell ${n}</td><td>${sh.length}</td><td>${meanFix(sh, false)}</td><td>${sh.length ** 2}</td><td>${meanFix(sh, true)}</td></tr>`;
+    }
+    for (let n = 1; n <= 3; n++) { const b = pts(n); const f = meanFix(b, false); rows += `<tr><td>within ${n} step${n > 1 ? 's' : ''}</td><td>${b.length}</td><td>${f} (moved ${b.length - f})</td><td></td><td></td></tr>`; }
+    const B3 = pts(3), C1 = pts(1).filter(v => !inC(0, v));
+    const ok = ROT.every(g => fixOf(B3, g) === fixOf(C1, g) ** 2 + 3), cen = G.find(g => g.p[0] === 0 && g.p[1] === 1 && g.s.every(x => x === -1));
+    shTab.innerHTML = rows + '</table>' + `<div class="kv" style="margin-top:8px"><span>every turn</span><b>sites kept among the 147 = pairs of contacts kept + 3: ${ok ? 'yes, all 24' : 'no'}</b>` +
+      `<span>the move through the centre</span><b>keeps ${fixOf(B3, cen)} site, ${fixOf(C1, cen) ** 2} pairs: the mirrors break it</b></div>`;
+  }
 })();

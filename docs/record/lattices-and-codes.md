@@ -329,6 +329,15 @@ stage when its linking number with the trefoil is even and goes to `1/t` when it
 Only `t = 1` is kept: at the cuboctahedron the patterns both shears fix are the turning seven (`shears_fix_seven`), and
 every cycle fixes them (`cycle_fixes`).
 
+**Up the shells, and the 147 nodes.** The shears keep every cuboctahedron of the close packing (`RH.PlaneJoins.inCuboct`),
+so every shell of 12, 42, 92 sites (`RH.DrumWalls.shell_move`, `shells_count`). On the shells they leave 1, 3, 5 patterns in
+place and on their pairs 7, 76, 355 (`shells_fixed`); on the 13, 55, 147 sites within one, two, three steps, 2, 5, 10
+(`balls_fixed`). For every turn the sites it keeps among the 147 are the pairs of contacts it keeps plus three
+(`nodes_are_pairs`), so the five kinds of the turns have 10, 5, 24, 51, 57 dimensions on the sites and 7, 5, 24, 51, 57 on
+the pairs (`same_kinds`): the shears move `147 − 10 = 137` and `144 − 7 = 137`, the same motion (`moved_137`). This is the
+origin document's "147 nodes, 10 forbidden, 137 windows" with `147 = 144 + 3`, `10 = 7 + 3`; the 10 split `1 + 1 + 3 + 5`
+by shell, and the mirrors break it (the move through the centre keeps one site and no pair).
+
 ## Objects the tree had written twice
 
 A scan found pairs of definitions in bodies of work that never cited each other, and proved them equal: the 't Hooft

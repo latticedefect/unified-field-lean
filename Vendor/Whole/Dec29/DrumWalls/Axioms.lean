@@ -1,6 +1,6 @@
-import Vendor.Whole.Dec29.DrumWalls.ShearTurns
+import Vendor.Whole.Dec29.DrumWalls.ShellShears
 
-/-! The axioms of the drums and walls on the pairs of contacts, why nodes block, and the shears that turn the cell (`RH.DrumWalls`). -/
+/-! The axioms of the drums and walls on the pairs of contacts, why nodes block, the shears that turn the cell, and the shears out through the shells (`RH.DrumWalls`). -/
 
 #print axioms RH.DrumWalls.move_mem
 #print axioms RH.DrumWalls.neg_mem
@@ -97,3 +97,40 @@ import Vendor.Whole.Dec29.DrumWalls.ShearTurns
 #print axioms RH.DrumWalls.shears_fix_seven
 #print axioms RH.DrumWalls.shears_fix_dim
 #print axioms RH.DrumWalls.cycle_fixes
+#print axioms RH.DrumWalls.Ra_apply
+#print axioms RH.DrumWalls.Pa_apply
+#print axioms RH.DrumWalls.Pa_sq
+#print axioms RH.DrumWalls.trace_Ra
+#print axioms RH.DrumWalls.trace_Pa
+#print axioms RH.DrumWalls.finrank_kindA
+#print axioms RH.DrumWalls.Ra_comp
+#print axioms RH.DrumWalls.Ra_one
+#print axioms RH.DrumWalls.fixA_pow
+#print axioms RH.DrumWalls.fix_iff
+#print axioms RH.DrumWalls.fix_iff_kind
+#print axioms RH.DrumWalls.partsA_sum
+#print axioms RH.DrumWalls.inv_mul
+#print axioms RH.DrumWalls.move_one
+#print axioms RH.DrumWalls.ptA_isAct
+#print axioms RH.DrumWalls.prA_isAct
+#print axioms RH.DrumWalls.card_fix_pt
+#print axioms RH.DrumWalls.card_fix_pr
+#print axioms RH.DrumWalls.mem_ballF
+#print axioms RH.DrumWalls.mem_shellF
+#print axioms RH.DrumWalls.shells_count
+#print axioms RH.DrumWalls.ball_move'
+#print axioms RH.DrumWalls.shell_move'
+#print axioms RH.DrumWalls.ball_move
+#print axioms RH.DrumWalls.shell_move
+#print axioms RH.DrumWalls.det_conv
+#print axioms RH.DrumWalls.fixed_traces
+#print axioms RH.DrumWalls.fixed_points
+#print axioms RH.DrumWalls.fixed_pairs'
+#print axioms RH.DrumWalls.shells_fixed
+#print axioms RH.DrumWalls.balls_fixed
+#print axioms RH.DrumWalls.nodes_are_pairs
+#print axioms RH.DrumWalls.rconv
+#print axioms RH.DrumWalls.rcolumns
+#print axioms RH.DrumWalls.rtraces
+#print axioms RH.DrumWalls.same_kinds
+#print axioms RH.DrumWalls.moved_137

@@ -183,7 +183,7 @@ table.cd th{{color:var(--muted);font-weight:600}}
   themselves or to minus themselves (standing_iff), and the three signed ones are 3 + 2 + 2 = 7 of the 36 (seven_standing), the seven of
   <span class="mono">ringing_seven</span>. The other 29 pinned dimensions are carried into each other by the moves, so they do not keep their nodes in place: none of them is a standing wave of any sign (not_standing); the
   five standing waves without a sign reach the wall.
-  Proved in Lean, 95 theorems with the next two paragraphs', standard axioms. Below, everything is computed in your browser from the same definitions: the moves, the characters, the dimensions by
+  Proved in Lean, 132 theorems with the next three paragraphs', standard axioms. Below, everything is computed in your browser from the same definitions: the moves, the characters, the dimensions by
   the trace, the walls by the sums of the characters of the moves from one contact to another.</p>
   <p class="lede"><b>Why nodes block, and what they do not explain.</b> The coupling is the exchange with the neighbours (Tom's rule of 13 December,
   <span class="mono">RH.ExchangeCoupling</span>), and a cell exchanges through its twelve contacts, its windows. Take any rule that reads off a pattern what each window
@@ -200,6 +200,15 @@ table.cd th{{color:var(--muted);font-weight:600}}
   at φ to the icosahedron at 1/φ. A cycle of the billiard comes back to its own stage when its linking number with the trefoil is even, and goes to 1/t when it is odd
   (cycle_parity, cycle_stage). Only the cuboctahedron, t = 1, is its own reciprocal: there the shears are the cube's 24 turns, the patterns both leave in place are
   the seven of the paragraph above (shears_fix_seven, shears_fix_dim), and every cycle leaves them in place (cycle_fixes).</p>
+  <p class="lede"><b>Up the shells.</b> The shears turn the whole close packing and keep every cuboctahedron, so every shell (<a href="../../Vendor/Whole/Dec29/DrumWalls/ShellShears.lean">shell_move</a>):
+  the shells of 12, 42 and 92 sites, and the 13, 55 and 147 sites within one, two and three steps (shells_count, the tree's origin_shells). On the shells they leave 1, 3 and
+  5 patterns in place, and on their pairs 7, 76 and 355 (shells_fixed); on the sites within one, two and three steps 2, 5 and 10 (balls_fixed). So they move
+  147 − 10 = 137 patterns on the 147 sites, and 144 − 7 = 137 on the 144 pairs of contacts, and these are the same motion: for every turn of the cube the sites it keeps
+  among the 147 are the pairs of contacts it keeps, plus three (nodes_are_pairs), so the five kinds of the turns have 10, 5, 24, 51, 57 dimensions on the sites and
+  7, 5, 24, 51, 57 on the pairs (same_kinds, moved_137). That is the origin document's 147 nodes, 10 forbidden and 137 windows, with 147 = 144 + 3 and 10 = 7 + 3, out of
+  the shears; the three extra are three still patterns, and the split of the 10 is 1 + 1 + 3 + 5 by shell, not the document's 7 blocked and 3 colour modes. It needs the
+  turns alone: the move through the centre keeps one site and no pair. Further out nothing is 137.</p>
+  <div class="chart" style="max-width:640px"><h4>Up the shells: computed here from the cuboctahedra and the 24 turns</h4><div id="dwshells"></div></div>
   <div class="controls"><div class="ctl"><label for="dwk">kind</label><select id="dwk" class="btn"></select></div>
     <div class="ctl"><label for="dwb">ripple out at</label><select id="dwb" class="btn"></select></div></div>
   <div class="grid2"><div class="chart"><h4>The pattern of that kind made from one ripple, read from the contact it came in at</h4><div id="dwpic"></div></div>

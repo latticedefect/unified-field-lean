@@ -8185,3 +8185,19 @@ Lean: `Vendor/Whole/Dec29/TwistedTorus/{Rate, OneSite, Tree, NearFlat, Expand, E
 **What it is not.** `K` is not evaluated. `66` is what the proof gives. The length at which the last box can pass is expected to grow like `e^{cβ}`, so a power of `β` is far below it: about `(log₂ β)/66` of some `cβ/log 2` steps are proved.
 
 **What it teaches.** Weak coupling at a fixed box is a power of `β` deep and no more: every estimate here is polynomial in `m`, and the expected length is exponential in `β`. To go further the coupling must be allowed to run from one `l` to the next; no sharper constant in this argument reaches it.
+
+## 263. The shears out through the shells: 1, 3, 5 on 12, 42, 92 sites, and the 147 nodes as the 144 pairs and three, 2026-12-29
+
+Tom: "Up the shells. Follow the shears out through the close packing's shells, 12, 42, 92, and count what each fixes". `Vendor/Whole/Dec29/DrumWalls/ShellShears.lean`, `RH.DrumWalls`, 37 theorems (132 in the folder's `Axioms.lean`), standard, built under memguard. On unfold.html, panel 7, with a table computed in the browser.
+
+**What was there.** `RH.PlaneJoins.inCuboct`, `origin_shells` (1, 13, 55, 147 sites; `147 = 144 + 3`, from the origin document); 259 to 261 (`words`, `shears_turn`, `shears_fix_seven`); `docs/DERIVATION_CHAIN_CLEAN.md` ("147 nodes … 10 forbidden … 137 transmission windows", `147 − (7 + 3) = 144 + 3 − 7 − 3`).
+
+**In Lean.**
+- Generic over any finite set the moves act on: `IsAct`, `Ra`, `Pa`, `kindA`, `Pa_sq`, `trace_Pa`, **`finrank_kindA`**, **`fix_iff`** (both shears ⟺ all 24 turns), **`fix_iff_kind`**, `partsA_sum`; points and pairs of a kept set, `ptA`, `prA`, `card_fix_pt`, `card_fix_pr`.
+- `ballF`, `shellF` on `inCuboct`; **`shells_count`** (1, 12, 42, 92; 13, 55, 147; the first shell is the contacts); **`shell_move`**.
+- **`shells_fixed`** (1, 3, 5; pairs 7, 76, 355), **`balls_fixed`** (2, 5, 10).
+- **`nodes_are_pairs`** (for every turn, fixed sites among 147 = fixed contact pairs + 3; the centre keeps 1 site and 0 pairs), `rchi`, `rconv`, `rcolumns`, `rtraces`, **`same_kinds`** (10, 5, 24, 51, 57 against 7, 5, 24, 51, 57), **`moved_137`**.
+
+**What it teaches.** The origin document's 137 windows come out of the shears: 147 is the sites within three steps, 10 the patterns on them that no turn moves, and as motions of the turns the 147 sites are the 144 pairs of contacts plus three still patterns, kind for kind. The `144 − 7` of the pairs and the `147 − 10` of the sites are one 137. It needs the turns alone (with the mirrors the sites keep 9 and the pairs 5), and it does not continue: the shells' pairs keep 7, 76, 355 and the balls 2, 5, 10, so 137 belongs to the first shell's pairs and the three-step ball's sites only.
+
+**Triviality, and what it does not say.** The counts are traces by kernel `decide`; that they count patterns is proved. `nodes_are_pairs` is a finite comparison of fixed points: two permutation representations of the rotation group differing by three trivial ones. The document's split `10 = 7 + 3` (blocked and colour modes) is not this one (`1 + 1 + 3 + 5` by shell). **Not here:** why three steps; the measured 137.036; the ladder `8 → 16 → 24`.
