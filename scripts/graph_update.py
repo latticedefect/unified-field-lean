@@ -29,6 +29,7 @@ LIB = '.lake/build/lib/lean/'
 HOLE = 'Theorems.Thm_RH_Stitch_riemannHypothesis_of_widen_core'
 RULES = '2026-12-29'      # change it when scripts/graph_part.lean reads something else, so that kept batches are read again
 THM = re.compile(r'\b(?:theorem|lemma)\b')
+MORE = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)*(?:\w+\s+)*(?:instance|structure|class)\b', re.M)   # Lean makes statements of these too (a field that is a proof)
 
 
 def blob(path):
@@ -44,11 +45,14 @@ def rows_of(path):
 
 
 def modules():
-    """Every module of Theorems/ and Vendor/Whole/ whose source has a theorem: name -> (blob id, theorems written, compiled)."""
+    """Every module of Theorems/ and Vendor/Whole/ whose source makes a statement: name -> (blob id, theorems written, compiled).
+    The files that only print axioms (Axioms.lean, Axioms/) make none."""
     out = {}
     for f in sorted(glob.glob('Theorems/*.lean') + glob.glob('Vendor/Whole/**/*.lean', recursive=True)):
+        if re.search(r'/Axioms(/|\w*\.lean$)', f):
+            continue
         s = open(f, encoding='utf-8', errors='replace').read()
-        n = len(THM.findall(s))
+        n = len(THM.findall(s)) or len(MORE.findall(s))
         if n:
             m = f[:-5].replace('/', '.')
             out[m] = (blob(f), n, os.path.exists(LIB + f[:-5] + '.olean'))
@@ -224,13 +228,19 @@ def main():
     used = {d for r in G.values() if r['module'].startswith(('Vendor', 'Theorems')) for d in r['deps']}
     pm = {n: m for n, m in pm.items() if n in used}
     if set(pm) != set(old):
-        lib = collections.defaultdict(list)
-        for n, m in pm.items():
-            lib[{'New': 'Lib', 'Statements': 'Lib', 'Formalism': 'Development', 'GroundTheory': 'Development',
+        lib, was = collections.defaultdict(list), collections.defaultdict(set)
+        lib_of = lambda m: {'New': 'Lib', 'Statements': 'Lib', 'Formalism': 'Development', 'GroundTheory': 'Development',
                  'Lemmata': 'Development', 'ReciprocityTheory': 'Development', 'StacksFrontier': 'Weil', 'StacksCore': 'Weil',
-                 'YmGapWick': 'OpenaiYm'}.get(m.split('.')[0], m.split('.')[0])].append(n)
-        for n in old:
-            G.pop(n)
+                 'YmGapWick': 'OpenaiYm'}.get(m.split('.')[0], m.split('.')[0])
+        for n, m in pm.items():
+            lib[lib_of(m)].append(n)
+        for n, r in old.items():
+            was[lib_of(r['module'])].add(n)
+        for k in [k for k in lib if set(lib[k]) == was[k]]:      # the same list as before: its rows stand
+            del lib[k]
+        for n, r in old.items():
+            if lib_of(r['module']) in lib or n not in pm:
+                G.pop(n)
 
         def pj(item):
             k, ns = item

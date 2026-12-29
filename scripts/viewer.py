@@ -514,6 +514,14 @@ def main():
                        'intake_doors': sum(1 for x in IG if x['door'])}}
     for x in nodes:   # the page carries the area as an index into data.areas
         x['ar'] = data['areas'].index(x['ar'])
+    # what can be worked out from the name or is empty is not written: the page puts it back when it loads (DEF below)
+    for x in nodes:
+        if x['f'] == x['m'].replace('.', '/') + '.lean':
+            del x['f']
+        if x['ns'] == (x['n'].rsplit('.', 1)[0] if '.' in x['n'] else ''):
+            del x['ns']
+        for k in [k for k, v in x.items() if k not in ('n', 'm', 'ar') and (v == '' or v == [] or v is False)]:
+            del x[k]
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     html = TEMPLATE.replace('/*__DATA__*/', blob)
     os.makedirs(P('dag', 'viewer'), exist_ok=True)
@@ -703,6 +711,12 @@ svg .nd .arbar{stroke:none}
 <script>
 'use strict';
 const D = JSON.parse(document.getElementById('data').textContent);
+const DEF = {s:'', o:false, d:false, e:false, l:false, h:null, c:'', ro:null, ub:null, dp:null, tw:null, df:null, en:'', rt:'', ti:'', bp:'', src:'', sc:''};
+for (const x of D.nodes){                          // fields left out of the file: empty ones, the namespace and the path
+  for (const k in DEF) if (x[k] === undefined) x[k] = DEF[k] === null ? [] : DEF[k];
+  if (x.ns === undefined) x.ns = x.n.includes('.') ? x.n.slice(0, x.n.lastIndexOf('.')) : '';
+  if (x.f === undefined) x.f = x.m.replaceAll('.', '/') + '.lean';
+}
 const N = D.nodes, BY = new Map(N.map((x, i) => [x.n, i]));
 const RD = N.map(() => []);                       // direct dependents
 N.forEach((x, i) => x.dp.forEach(j => RD[j].push(i)));

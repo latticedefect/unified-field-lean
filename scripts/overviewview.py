@@ -248,7 +248,7 @@ def standing():
     names = {n for n in re.findall(r"`([A-Za-z_][\w.']*)`", m.group(1)) if '.' in n or re.search('[a-z][A-Z]', n)}
     last = {n: n.split('.')[-1] for n in names if n not in ('RH.OpenaiLawBridge', 'RiemannHypothesis')}
     hits = subprocess.run(['git', 'grep', '-hoE', r'(theorem|lemma|def|abbrev|structure) [^ ({:]*(' + '|'.join(sorted(set(last.values()))) + r')([ ({:]|$)', '--', 'Vendor/Whole', 'Theorems', 'Definitions',
-                           'Ports/OpenaiErh/OAI/NumberTheory/Beal'], capture_output=True, text=True, cwd=ROOT).stdout
+                           'Ports/OpenaiErh/OAI/NumberTheory/Beal', 'Ports/AxiomWeil/Weil/LeanEval'], capture_output=True, text=True, cwd=ROOT).stdout
     seen = {h.split()[1].split('.')[-1].strip('({:') for h in hits.splitlines() if len(h.split()) > 1}
     lost = sorted(n for n, k in last.items() if k not in seen)
     if lost:
@@ -325,8 +325,9 @@ def main():
     css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'overview.html')
+    page = HTML.replace('__CSS__', css).replace('__STANDS__', standing()).replace('__PAGES__', pages()).replace('__DATA__', blob)   # before the file is opened: standing() may stop
     with open(out, 'w', encoding='utf-8') as f:
-        f.write(HTML.replace('__CSS__', css).replace('__STANDS__', standing()).replace('__PAGES__', pages()).replace('__DATA__', blob))
+        f.write(page)
     print(f'overview: {len(AREAS)} areas, {len(links)} links, {sum(len(l["L"]) for l in links)} statements '
           f'({sum(1 for l in links for x in l["L"] if x["open"])} open); {sum(count.values())} statements in the areas, '
           f'{sum(edges.values())} dependency edges between them; wrote dag/viewer/overview.html ({os.path.getsize(out) // 1024} KB)')

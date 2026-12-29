@@ -33,6 +33,8 @@
 >   - The Yang–Mills link has two narrower forms. At SU(3) it is one statement about one torus at its own coupling, that time slices half
 >     a period apart are independent (`RH.OneTorusChain.ChainOpen₃`, `chain_su3`; link 6). In volume it is one constant: on Alpöge and Sussman's cube bound, a
 >     named hypothesis, the finite-size correction is bounded uniformly in `β`, and a small enough bound gives the gap (`RH.CubeExcess.boundedExcess_of_passage`, `gap_of_passage`; link 5).
+>     With ym_gap's door, also named, that inequality gives existence with a mass gap at SU(3) (`RH.YMLight.ym_mass_gap_su3`).
+>   - At weak coupling the SU(2) gap is proved on a twisted torus of fixed size, for every long side (`RH.TwistedTorus.twisted_torus_gap`). It says nothing on `ℝ⁴`; open is the step from side `l` to `2l`.
 >   - Of the two uniform bounds in `ContinuumCore` the one in time is proved for insertions of slope `C/g_n`, and bounded slopes are excluded
 >     (`RH.GravityLaw.CircleTime.uniformTime_of_normalised`, `not_coreAt_of_slope`; §1).
 >   - The zeros of the waves follow from the symmetric cube and a bound on one prime sum, both named (`RH.TrialityJoin.waveZerosOnLine_of_triality`).
@@ -1299,4 +1301,4 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
 - FIX (Tom: "i'm concerned we havne't been updateding the dag and state here properly"). The statement graph had stood still since 23 December: 3,993 modules with
   about 56,800 theorems were not on it, and it had no edge into the ports, so `RH.generalized_riemann_hypothesis` was drawn as resting on nothing. The full
   generator walked Mathlib once for every door, so nobody ran it. `scripts/graph_update.py` reads only what is new and takes reachability from the edges (the same answer as the full
-  run on all 23,800 rows of that day). The summaries of this page and of `dag/STATE.md` were three days behind their own tables; thirteen rows were missing from STATE §5.
+  run on all 23,800 rows of that day). The summaries of this page and of `dag/STATE.md` were three days behind their own tables; fifteen folders had no row in STATE §5.
