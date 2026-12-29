@@ -6631,6 +6631,7 @@ The amplituhedron's cells with at most one flip tile its sign space not only at 
 
 **What it says.** The smallest tiling of the amplituhedron's signs is the defect of its smallest cell.
 
+
 ### 10.289 The 29th: the throat reads the codes
 
 Tom: "Throat reads the codes". Join 289. `RH.ThroatNodes.throat_leader_nine`, `throat_leader_twentyfive`: at every rank, the throat's point with 9 Gauss nodes
@@ -6679,3 +6680,14 @@ code's weight enumerator at the even and odd sums of `p`. Applied to the throat'
 **What it says.** The rank is the number of coordinates of the Gaussian, and so is the length of the code. Join 289 left the ranks 8 and 24 unjoined to
 `E₈` and Golay; they are joined here. The code's weight distribution takes the place of the binomial expansion, and the degree `n` is the throat's `½`
 per dimension (join 290).
+
+### 10.294 The 29th: the symplectic side of the codes
+
+Join 297. `Vendor/Whole/Dec29/SymplecticCodes/` (52 theorems, standard axioms; an agent's, checked here). The paper's six-dimensional Grassmannian
+(arXiv:1212.5605 §17) over `F₂`: `(1 | S)` is null iff `S` is symmetric (`gauge_symp_null_iff`), against ABJM's `R Rᵀ = 1` (`orthogonal_vs_symplectic`).
+A self-dual code `C` is exactly a doubled Lagrangian `C × C` (`css_lagrangian_iff_selfDual`: Golay, every ABJM point, every glued code).
+The tree's Hamming code gives Steane, distance exactly 3 (`steane_distance_attained`). The tree's toric code is the CSS stabilizer code with
+two logical qubits (`toric_two_logical`). And `Σ_a p_a = 0` in six dimensions is isotropy of `Λ`'s rows (`momentum_conservation_iff_isotropic`).
+
+**What it says.** Orthogonal is classical, symplectic is quantum, and the doubling joins them exactly. Momentum conservation in six dimensions is
+the commuting condition of a stabilizer group.

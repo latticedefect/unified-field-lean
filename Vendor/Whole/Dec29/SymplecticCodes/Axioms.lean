@@ -1,0 +1,56 @@
+import Vendor.Whole.Dec29.SymplecticCodes.Steane
+import Vendor.Whole.Dec29.SymplecticCodes.Toric
+import Vendor.Whole.Dec29.SymplecticCodes.BigCell
+
+#print axioms RH.SymplecticCodes.sympForm_nondegenerate
+#print axioms RH.SymplecticCodes.sympForm_zmod2
+#print axioms RH.SymplecticCodes.isotropic_finrank_le
+#print axioms RH.SymplecticCodes.lagrangian_iff_orthogonal_eq
+#print axioms RH.SymplecticCodes.lagrangian_maximal
+#print axioms RH.SymplecticCodes.rowSpace_isotropic_iff
+#print axioms RH.SymplecticCodes.graph_isotropic_iff
+#print axioms RH.SymplecticCodes.graph_lagrangian_iff
+#print axioms RH.SymplecticCodes.fromCols_J
+#print axioms RH.SymplecticCodes.rowSpace_isotropic_iff_J
+#print axioms RH.SymplecticCodes.null_mul_symplectic
+#print axioms RH.SymplecticCodes.gauge_eq_fromCols
+#print axioms RH.SymplecticCodes.gauge_Jfin
+#print axioms RH.SymplecticCodes.gauge_symp_null_iff
+#print axioms RH.SymplecticCodes.orthogonal_vs_symplectic
+#print axioms RH.SymplecticCodes.mul_J6_mul
+#print axioms RH.SymplecticCodes.mul_J6_mul_eq
+#print axioms RH.SymplecticCodes.momentum_conservation_iff_isotropic
+#print axioms RH.SymplecticCodes.mom_transpose
+#print axioms RH.SymplecticCodes.mom_det
+#print axioms RH.SymplecticCodes.css_isotropic_iff
+#print axioms RH.SymplecticCodes.orthogonal_css
+#print axioms RH.SymplecticCodes.css_swt_ge
+#print axioms RH.SymplecticCodes.finrank_css
+#print axioms RH.SymplecticCodes.orth_rowCode
+#print axioms RH.SymplecticCodes.css_isotropic_iff_selfOrth
+#print axioms RH.SymplecticCodes.css_lagrangian_iff_selfDual
+#print axioms RH.SymplecticCodes.selfDual_css_orthogonal
+#print axioms RH.SymplecticCodes.golay_css_lagrangian
+#print axioms RH.SymplecticCodes.finrank_golay_css
+#print axioms RH.SymplecticCodes.glue_css_lagrangian
+#print axioms RH.SymplecticCodes.abjm_css_lagrangian
+#print axioms RH.SymplecticCodes.orth_ham7
+#print axioms RH.SymplecticCodes.orth_sim7
+#print axioms RH.SymplecticCodes.steane_isotropic
+#print axioms RH.SymplecticCodes.finrank_steane
+#print axioms RH.SymplecticCodes.orthogonal_steane
+#print axioms RH.SymplecticCodes.steane_one_qubit
+#print axioms RH.SymplecticCodes.steane_distance
+#print axioms RH.SymplecticCodes.steane_distance_attained
+#print axioms RH.SymplecticCodes.orth_stars
+#print axioms RH.SymplecticCodes.orth_faces
+#print axioms RH.SymplecticCodes.toricStab_isotropic
+#print axioms RH.SymplecticCodes.orthogonal_toricStab
+#print axioms RH.SymplecticCodes.toric_distance
+#print axioms RH.SymplecticCodes.toric_distance_attained
+#print axioms RH.SymplecticCodes.toric_stabilizer_code
+#print axioms RH.SymplecticCodes.toric_two_logical
+#print axioms RH.SymplecticCodes.rowSpace_one_injective
+#print axioms RH.SymplecticCodes.eq_rowSpace_of_transverse
+#print axioms RH.SymplecticCodes.bigCellEquiv
+#print axioms RH.SymplecticCodes.card_bigCell

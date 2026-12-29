@@ -9132,3 +9132,45 @@ Conjectures' form is its negative. For Li, Formal Conjectures' `λ_n` and the tr
 beyond one, and the two agree when every zero is simple: Formal Conjectures' criterion is the tree's on the simple-zero part.
 
 **What is left.** `λ_n = liCoeff n` needs the zeros simple, which neither side proves.
+
+## 297. The null symplectic Grassmannian over `F₂` is stabilizer-code data: `(1 | S)` with `S` symmetric, CSS, Steane from Hamming, the toric code, and six-dimensional momentum conservation as isotropy, 2026-12-29
+
+Tom: "binary codes can you show", "what else from nima and physics can we extract", "all of them agents now".
+Lean: `Vendor/Whole/Dec29/SymplecticCodes/{Symplectic, CSS, Steane, Toric, BigCell}.lean`, `RH.SymplecticCodes`, 52 theorems with `#print axioms`
+(`Axioms.lean`), standard, no `sorry`. Written by an agent; statements and axioms checked here.
+
+**Read before building.** arXiv:1212.5605 §13.2 (ABJM on the null orthogonal Grassmannian) and §17, (17.2)–(17.4) (six-dimensional data: `Λ J Λᵀ = 0`
+with `J` one `2 × 2` symplectic block per particle; the paper asks whether the null symplectic Grassmannian has a role). In the tree:
+`gauge`, `gauge_null_iff` (`AmplituhedronCodes/NullGrassmannian`: `(1 | R)` null over `F₂` iff `R Rᵀ = 1`), `SelfOrth`, `SelfDual`, `golay_selfDual`,
+`glue_selfDual` (`Glue`), `ham7Gen`, `ham7_dist` (`FlipTiling`), `finrank_rowCode` (`CodeLadder`), `rowCode_orth` (`ConstructionA`), and Kitaev's toric
+code `stars`, `faces`, `edgeCode`, `coCode`, `homology`, `le_weight` (`Dec25/ToricCode`).
+
+- **The form.** `sympForm` `ω((x, z), (x′, z′)) = x·z′ − z·x′`, nondegenerate (`sympForm_nondegenerate`). Over a field an isotropic subspace has
+  dimension at most `n` (`isotropic_finrank_le`), and Lagrangian = its own complement = maximal isotropic (`lagrangian_iff_orthogonal_eq`,
+  `lagrangian_maximal`).
+- **The gauge.** `graph_isotropic_iff`: `(1 | S)` is isotropic iff `Sᵀ = S`, over every commutative ring. `gauge_symp_null_iff` states it on the tree's
+  `gauge`. **`orthogonal_vs_symplectic`**: over `F₂`, ABJM's chart is `M Mᵀ = 1` and the symplectic chart is `Mᵀ = M`. **`eq_rowSpace_of_transverse`**:
+  every Lagrangian transverse to `{0} × Kⁿ` is `(1 | S)` for a unique symmetric `S` (`bigCellEquiv`). At `F₂` there are 2, 8, 64 such for `n = 1, 2, 3`.
+- **Classical into quantum.** `css_isotropic_iff`: `C_X × C_Z` is isotropic iff `C_Z ≤ C_X^⊥`; `orthogonal_css`. **`css_lagrangian_iff_selfDual`**:
+  `C × C` is Lagrangian iff `C` is self-dual. So every point of ABJM's chart gives a Lagrangian (`abjm_css_lagrangian`), and so do Golay
+  (`golay_css_lagrangian`, 24-dimensional in `F₂⁴⁸`) and any glued self-dual code (`glue_css_lagrangian`).
+- **Steane from the tree's Hamming code.** The simplex code `[7, 3]` and Hamming `[7, 4]` are each other's duals (`orth_ham7`, `orth_sim7`, by
+  dimension). The Steane stabilizer is isotropic and 6-dimensional, with normalizer Hamming × Hamming (`orthogonal_steane`), one logical qubit,
+  and distance exactly 3 (`steane_distance`, `steane_distance_attained`).
+- **The tree's toric code is the CSS stabilizer code** (`toric_stabilizer_code`): stars × faces is isotropic, its complement is cocode × code,
+  the distance is exactly `L`, and over a field the normalizer exceeds the stabilizer by `2·2` dimensions, two logical qubits (`toric_two_logical`).
+- **Six dimensions.** **`mul_J6_mul`**: `Λ J Λᵀ = Σ_a p_a`. **`momentum_conservation_iff_isotropic`**: `Σ_a p_a = 0` iff the row space of `Λ` is
+  isotropic for `ω`. **`mom_det`**: each `p_a` is an antisymmetric `4 × 4` matrix of determinant `0`, a null six-momentum.
+
+**What it teaches.** At `q = 2` the paper's two null Grassmannians carry the two kinds of code data. The orthogonal one (ABJM) carries
+self-dual classical codes, the tree's Hamming, Golay and glued codes. The symplectic one (six dimensions) carries stabilizer codes. The doubling
+`C ↦ C × C` sends the first into the second, and it is exact: a self-dual code is exactly a doubled Lagrangian. The orthogonal chart's
+condition `R Rᵀ = 1` becomes the symplectic chart's `S = Sᵀ`. And the physical condition on the symplectic side, momentum conservation in
+six dimensions, is the same isotropy that makes a stabilizer group commute. The Steane code is the tree's Hamming code read on this side, and
+the toric code on the tree's torus is already a point of it.
+
+**Triviality, and what it does not say.** `graph_isotropic_iff`, `gauge_Jfin`, `fromCols_J` are the gauge's one-line identity `(1 | S) J (1 | S)ᵀ =
+±(S − Sᵀ)`. `mul_J6_mul` expands (17.4), and `orth_stars`, `orth_faces` restate the tree's `mem_*_iff_sum`. The content is in four places: the
+nondegeneracy and dimension statements, `eq_rowSpace_of_transverse`, the duality `orth_ham7`/`orth_sim7`, and `toric_two_logical`. Both distance
+bounds are attained. Not proved: the count `∏(2ⁱ + 1)` of all Lagrangians (only the big cell, `n ≤ 3`); the Pauli group, so "isotropic =
+commuting" is a reading; any role of the symplectic Grassmannian in six-dimensional amplitudes, which remains the paper's open question.

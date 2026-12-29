@@ -15824,3 +15824,9 @@ import Vendor.Whole.Dec29.AmplituhedronCodes.Glue
 import Vendor.Whole.Dec29.AmplituhedronCodes.Defects
 import Vendor.Whole.Dec29.AmplituhedronCodes.SmallCodes
 import Vendor.Whole.Dec29.AmplituhedronCodes.Axioms
+import Vendor.Whole.Dec29.SymplecticCodes.Symplectic
+import Vendor.Whole.Dec29.SymplecticCodes.CSS
+import Vendor.Whole.Dec29.SymplecticCodes.Steane
+import Vendor.Whole.Dec29.SymplecticCodes.Toric
+import Vendor.Whole.Dec29.SymplecticCodes.BigCell
+import Vendor.Whole.Dec29.SymplecticCodes.Axioms
