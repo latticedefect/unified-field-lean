@@ -6352,3 +6352,12 @@ continuous `ρ : π₁(U) → GL₂(ℚ_ℓ)` (`exists_monodromy_rep`). Joins 24
 counting, so `τ`'s monodromy representation `ρ : π₁(U) → GL₂(ℚ_ℓ)` exists exactly when the fibre has genus one
 (`RH.WeilFamily.r1FreeRankTwo_iff_genusOne`, `exists_monodromy_rep_of_genusOne`). The genus is the plane-cubic formula once the
 fibre is identified with its Proj, the one isomorphism neither the port nor Mathlib has. Joins 249.
+
+### 10.260 The 29th: τ's ℓ-adic representation exists
+
+Tom: "build the universal curve for tau too". Every fibre of the universal curve `E → U` over every field is the plane
+cubic, of genus one (`RH.WeilFamily.genus_fibre`, through the Proj base change `isPullback_projMapK`), so its `R¹π_*` is a
+rank-2 local system and `τ`'s monodromy `ρ : π₁(U) → GL₂(ℚ_ℓ)` exists unconditionally (`exists_monodromy_rep_univ`). In one day
+the curve went from a hypothesis to a scheme: base, points, smoothness, properness, irreducibility, genus, monodromy (joins
+245–250). What is left for `τ` is the Frobenius trace of `ρ`, the global Lefschetz step on `U`, and the Eichler–Shimura
+identification of the cohomology with `τ`'s pair.

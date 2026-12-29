@@ -402,5 +402,8 @@ Kuga–Sato occurrence (`RH.WeilDischarge.deligneBound_of_occurs`), from Weil II
 All three routes need the same object as the curve above, in a family: the universal elliptic curve over
 `U = {4A³ + 27B² ≠ 0}`. Its base is built: `#U(𝔽_q) = q² − q`, and the free action `(λ²a, λ³b)` of `𝔾_m` writes the tower sum
 as `pⁿ − 1` times a `j`-line sum plus the two CM points (`RH.WeilFamily.towerSum_decomp`), the factor `pⁿ − 1` of
-`TowerLefschetz`. The shtuka, the rank-16 gap and `Δ`'s phases take these inputs one prime at a time
+`TowerLefschetz`. The universal curve itself is built: `E → U` is proper, smooth (2 invertible) and geometrically irreducible,
+every fibre over every field is the plane cubic of genus one (`RH.WeilFamily.genus_fibre`), and its `R¹π_*` gives one
+continuous `ρ : π₁(U) → GL₂(ℚ_ℓ)` (`exists_monodromy_rep_univ`). `τ`'s tower sum is the sum of `Sym¹⁰` traces on the port's `H¹`
+of its fibres (`towerSum_eq_sum_sym10_H1_univ_irred`). The shtuka, the rank-16 gap and `Δ`'s phases take these inputs one prime at a time
 (`RH.WeilShtuka`).

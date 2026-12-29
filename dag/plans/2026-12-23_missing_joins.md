@@ -7862,3 +7862,29 @@ number, the genus of the geometric fibre, and the iff shows the hypothesis is ex
 **Open.** `GeomFibreGenusOne`: the base change `E ×_U Spec Ω ≅ Proj Ω[X, Y, Z]/(Y²Z − X³ − aXZ² − bZ³)` (in neither the port nor
 Mathlib), then the port's `genus_planeCurve` (Tag 0BYD) at `d = 3`. The port's Weil multisets carry no genus clause, so the
 finite-field count does not give it.
+
+## 250. Every fibre of `τ`'s universal curve is the plane cubic, of genus one; `τ`'s `ℓ`-adic monodromy, unconditional, 2026-12-29
+
+`Vendor/Whole/Dec29/WeilFamily/{FibreGenus, FibreGenusOne}.lean` (import the port), 44 declarations, standard
+(`fibregenus_axioms.log`; one `maxHeartbeats 800000`, on `compareK_isIso`).
+
+**In Lean.**
+- `idealOfClosedSubscheme_spanIdeal`: the ideal of `Proj K[X, Y, Z]/(F)` is `(F)` for every homogeneous `F` (the port's
+  plane-cubic proof, which never used irreducibility); `genus_projQuotient_span`: genus `(d − 1)(d − 2)/2` (Tag 0BYD) for it.
+- **`isPullback_projMapK`**: `E ×_U Spec K ≅ Proj K[X, Y, Z]/(Y²Z − X³ − aXZ² − bZ³)` over every field `K` over `U`, the Proj base
+  change that neither Mathlib nor the port had; an isomorphism chart by chart over `D₊(X), D₊(Y), D₊(Z)`.
+- **`genus_fibre`**: every fibre of `E → U` over every field has genus 1, with no hypothesis (the characteristic-2 fibres are
+  singular cubics, still of arithmetic genus 1).
+- `geomFibreGenusOne`, `r1FreeRankTwo`, `H1_geomFibre_addEquiv` (`H¹(E_x̄, ℤ/N) ≃ (ℤ/N)²`), `natCard_monodromyModule_eq`
+  (`#Mₙ = ℓ^{2(n+1)}`), **`exists_monodromy_rep_univ`**: a continuous `ρ : π₁(U, x̄) → GL₂(ℚ_ℓ)` with `ℤ_ℓ` entries reducing to
+  the action on `R¹π_*(ℤ/ℓⁿ⁺¹)` at every `n`, from `2 ≠ 0` and `ℓ ≠ 0` in `k` alone.
+
+**What it teaches.** `τ`'s sheaf is now an actual object of the tree: the universal curve over `{4A³ + 27B² ≠ 0}` is a
+smooth proper family of genus-one plane cubics, its `R¹` is a rank-2 local system, and its monodromy is one continuous
+two-dimensional `ℓ`-adic representation, built from compiled theorems (proper base change, 0GKD, 0GJ7, 0DV5, Kummer, the
+Jacobian, Tag 0BYD) and the tree's joins (245–249). `Sym¹⁰ ρ` is the sheaf whose `H¹_c` Deligne's argument is about, and
+246's `towerSum_eq_sum_sym10_H1_univ_irred` already writes `τ`'s tower sum as its traces fibre by fibre.
+
+**Open.** `MonodromyFrobeniusTrace` (`Tr ρ(Frob_y) = a_{E_y}`, and `det ρ(Frob_y) = #κ(y)`), the global Lefschetz step
+`towerSum = Σ (−1)^i Tr(Frob | H^i_c(U, Sym¹⁰ ρ))` through the port's `pointSum_eq_alternating`, and `TowerLefschetz` itself: the
+identification of `H¹_c` of the `j`-line with `Sym¹⁰` coefficients with `τ`'s pair (Eichler–Shimura–Deligne).
