@@ -10387,3 +10387,21 @@ what a circuit with no measurement pays for the classical message.
 **Triviality, and what it does not say.** `run_teleport` is where the content is: four computations with `ψ` arbitrary, each reading `ψ` at
 the moved argument (`clear2` and its laws under `upd`). `price_teleport` composes proved statements. Not proved: that the direct move costs
 one bit, or any lower bound on teleportation's wire.
+
+## 340. The null rotation at every prime of the gap is a sum of phases 2^i 3^(−m_i), 2026-12-29
+
+Tom: "Primes of the gap", "Read the null rotation mod each prime of 2^K − 3^m as a phase sum". `Vendor/Whole/Dec29/CollatzWindow/GapPhases.lean`, `RH.CollatzWindow`, 9 theorems and 3 definitions, all with `#print axioms` (`Axioms.lean`), within the standard three, built under memguard.
+
+**What was there.** `five_interference` (304): `5 ∣ S` as a sum of fourth roots of unity classed by `(j + m_j) mod 4`. `pattern_cycle_iff`, `gap_not_three`; `nullTurn`, `patGap_ge` (328); Mathlib's `Nat.dvd_iff_prime_pow_dvd_dvd`.
+
+**In Lean.**
+- `phase N ε i = 2^i 3^{−m_i}` in `ZMod N`, `phaseSum N ε K` over the odd letters. **`patGap_phase`**: for `N` prime to 3, `3S = 3^m · phaseSum`. **`dvd_iff_phaseSum`**: `N ∣ S` exactly when the phase sum vanishes.
+- **`cycle_iff_phases`**: for `3^m < 2^K`, `m ≥ 1`, the pattern closes on a whole number exactly when its phase sum vanishes mod every prime power `p^k ∣ 2^K − 3^m`.
+- **`phaseSum_classes`**: when `2^d = 1` and `3⁻¹ = 2^b` in `ZMod N`, the phase sum is `Σ_{r<d} n_r 2^r`, `n_r` the odd letters with `(i + b·m_i) mod d = r`. **`five_phases`**: at 5, `d = 4`, `b = 1`.
+- `sortedPhase N m = Σ_{i<m} (2/3)^i`; **`sortedPhase_mul`**: `3^m · sortedPhase + 3·2^m = 3·3^m`. **`nullTurn_phase`**: `3W = 3^m (phaseSum − sortedPhase)`.
+
+**At stdout.** The identity for every word of length up to 12 at `N = 5, 7, 11, 13, 25, 37, 1201`. The share of random charged patterns passing at a prime power `p^e ∥ D` is close to `1/p^e`: at `(24, 14)`, `D = 23 · 61 · 83 · 103`, shares `0.0412, 0.0155, 0.0122, 0.0095` against `1/23, 1/61, 1/83, 1/103`; at `(21, 12)`, `0.0003` at `4759`.
+
+**What it teaches.** Read at a prime `p` of its gap, the null rotation of a loop is an interference sum: each odd letter contributes a root of unity `2^i 3^{−m_i}` of `ZMod p`, and the loop survives at `p` when they cancel. At 5 there are four phases; at a large prime many, and about one pattern in `p` cancels. A cycle cancels at every prime of `2^K − 3^m` at once, about one pattern in `D`; the patterns number about `2^{0.95K}` while `D` is `3^m` times the heat, so the filters outrun the patterns except near the convergents of `log₂ 3`, where the window and the check sit.
+
+**Triviality, and what it does not say.** `patGap_phase` is an induction on the word; `dvd_iff_phaseSum` divides by a unit; `cycle_iff_phases` is `pattern_cycle_iff` with factorization; `phaseSum_classes` regroups by fibres; `nullTurn_phase` subtracts the sorted word. No range moves. **Not here:** that a charged pattern's phases cannot all cancel; the `1/p` shares are measured, not proved.

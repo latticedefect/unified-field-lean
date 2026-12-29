@@ -7054,3 +7054,11 @@ in the folder).
 
 **What it says.** Swapping and teleportation are one circuit, and in the RH proof's prices teleportation's resources are the textbook ones:
 one Bell pair and two bits, three bits of wire to the far site.
+
+### 10.331 The 29th: the null rotation at every prime of the gap is a phase sum
+
+Tom: "Primes of the gap". `Vendor/Whole/Dec29/CollatzWindow/GapPhases.lean` (9 theorems, standard axioms; join 340).
+
+Each odd letter at place `i` carries the phase `2^i 3^{−m_i}`; mod any `N` prime to 3, `3S = 3^m` times their sum (`patGap_phase`), so `N ∣ S` exactly when the phases cancel (`dvd_iff_phaseSum`), and a pattern closes on a whole number exactly when they cancel at every prime power of `2^K − 3^m` (`cycle_iff_phases`). The phases are roots of unity, `Σ n_r 2^r` (`phaseSum_classes`); at 5, the four quarter turns (`five_phases`). The null rotation mod `N` is the phase sum beyond the sorted word's (`nullTurn_phase`). At stdout about one pattern in `p^e` cancels at each prime power of the gap.
+
+**What it says.** A cycle is an interference pattern that cancels at every prime of its gap at once.
