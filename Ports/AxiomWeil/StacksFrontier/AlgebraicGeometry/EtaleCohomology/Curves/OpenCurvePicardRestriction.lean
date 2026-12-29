@@ -7,6 +7,10 @@ public import StacksFrontier.AlgebraicGeometry.Chow.RationalFunctions.OpenImmers
 public import StacksFrontier.AlgebraicGeometry.Properties.ReducedSubschemeSmoothPullback
 public import StacksFrontier.Algebra.Group.EigenvectorCount
 
+-- PORT: our pin's overlapping-instances linter (a linter, not a proof check) throws a typeclass timeout on
+-- PORT: `LinearOrder (Submodule (RegularModelSituation.R _) _)` for the declarations below, reported as errors
+set_option linter.overlappingInstances false -- PORT: (same)
+
 /-!
 # The Picard group of an open subcurve
 
