@@ -1,0 +1,142 @@
+# Arkani-Hamed's papers, read whole: what each states, and what it meets in the tree
+
+Tom, 2026-12-28: "should we dig in deep into Nima's work and do a through deep dive page on the viewer and start to link more stuff";
+"you need to read nima's important work in full".
+
+One section per paper, written after reading it from the first page to the last. "In Lean" names a theorem of the tree. "By hand" is a
+computation made while reading and not in Lean.
+
+## The Amplituhedron (Arkani-Hamed, Trnka 2013, arXiv:1312.2007, 36 pp.)
+
+- §3, (3.7)-(3.10), pp. 7-8: `A_{n,k,m}(Z)`, `Y = C Z`, `C` in `G₊(k, n)`, `Z` in `M₊(k + m, n)`. In Lean: `RH.PositiveGeometry.amplituhedron`.
+- §4, (4.4)-(4.5), pp. 9-10: `⟨Y i i+1 j j+1⟩ > 0`; full rank follows, for even `m` and positive `C`. In Lean: `bracket_four_nonneg`,
+  `bracket_four_pos`; `finrank_of_mem` has every `m` and nonnegative `C`.
+- §5, (5.2), p. 11: the cells `(1 i i+1 j j+1)` for `k = 1`, `m = 4`, the BCFW form of the NMHV tree. In Lean: `BlockCanonicalFour.canonical4`,
+  `BCFWFour.bcfw_eq`, `PositiveFour.canonical4_pos`.
+- §6, pp. 12-13: the form with logarithmic singularities on all boundaries; the area of the dual polygon. In Lean for the polygon: `Tri.form_eq`.
+- §7, pp. 13-15: the superamplitude: `Y → Y₀`, the last `k` entries of `Z` are `φ · η`, integrate over `φ`. Weight zero only for `N = 4`. Not in Lean.
+- §8-9, pp. 15-18: loops. Hiding adjacent pairs of columns gives 2-planes `D₍ᵢ₎` with every stack `(D₍ᵢ₁₎, …, D₍ᵢₗ₎, C)` positive.
+- §10, (10.4)-(10.6), pp. 18-19: one loop, `k = 0`: `AB = D Z`, `D` in `G₊(2, n)`, `Z` positive in 4 dimensions; cells `[1 i i+1; 1 j j+1]`.
+  **This is the tree's `amplituhedron 2 2 Z`.** So `finrank_of_mem` says `AB` is a line, and `bracket_two_nonneg`, `bracket_two_cyclic_nonneg`
+  at `k = 2` are the loop poles `⟨AB i i+1⟩ ≥ 0`. The viewer page's "everything here is for tree diagrams" is wrong as it stands.
+- §11, pp. 21-23: locality and unitarity: on `⟨Y i i+1 j j+1⟩ = 0` positivity makes `C` block triangular, `k_L + k_R = k − 1`; the single cut is the forward
+  limit. Checked in the paper by examples, not proved there. Not in Lean.
+- §12, (12.1)-(12.3), pp. 23-24: four particles at `L` loops: `D₍ᵢ₎ = [1 xᵢ 0 −wᵢ; 0 yᵢ 1 zᵢ]`, all positive, and for every pair
+  `(xᵢ − xⱼ)(zᵢ − zⱼ) + (yᵢ − yⱼ)(wᵢ − wⱼ) < 0`. By hand: the 4 × 4 minor is minus that sum, and the sum is `RH.PositiveGeometry.interval` between the
+  points `(x, y, w, z)`. So the all-loop four-particle amplituhedron is `L` positive points of a (2,2) space-time, every pair with interval of one sign,
+  never light-like. (12.5): on `w = 0` the points are ordered, `x` up and `z` down, and the form is the ladder diagram.
+- The paper calls the link between the shape and the amplitudes a conjecture with many checks (p. 4), and says a dual amplituhedron and a non-perturbative
+  question are missing (p. 30).
+
+## Kerr Black Holes as Elementary Particles (Arkani-Hamed, Huang, O'Connell 2019, arXiv:1906.10100, 6 pp.)
+
+- (4)-(8), p. 2: Kerr-Schild `g = η + k k φ`. `φ_Schw = r₀/r`, `φ_Kerr = r₀ r/(r² + a² cos²θ)`; the shift `z → z + i a` is `r → r + i a cos θ`, and
+  `φ_Kerr` is the real part of `r₀/(r + i a cos θ)`.
+- (1), (24), pp. 1, 4: the minimally coupled three-particle amplitude of spin `S`; as `S → ∞` with `ħS` fixed the spin factor becomes `e^{± q·a}`, `a = s/m`.
+- (26)-(28), p. 4: the ratio of the two `x` factors is `e^w`, `w` the rapidity; the electromagnetic impulse carries `Σ_± e^{±(w − q·a)}`.
+- (35), p. 5: gravity squares the `x` factors: `w → 2w`, **with the spin factor `e^{± q·a}` unchanged**.
+- Compare `RH.DoubleCopy`: `gravity_vacuum` is the rapidity doubled, as here at `a = 0`; `gravity_matter` doubles the angle too (`2q cos 2θ`). The paper's
+  spin exponent does not double. So the tree's identity matches the spinless part of the paper, not the spin part. Say so wherever the two are put together.
+- p. 6: three-particle amplitudes are real only in signature `(2, 2)`; the authors ask for the Kerr statement there. In the tree the positive data of
+  `positive_never_light` are in that signature.
+- Limits stated by the paper: leading order in the coupling, a light probe in a heavy background.
+
+## Cosmological Polytopes and the Emergence of Time(s) (Arkani-Hamed, Figueiredo, Glew, Vazão, 30 Nov 2026, arXiv:2611.41424, 7 pp.)
+
+- (7)-(9), p. 3: incidence coordinates `p_v = x_v + Σ_{e∋v} y_e`, `q_e = −2 y_e`; the cone of the cosmological polytope is spanned by `P_v − Q_e`, `Q_e`, `P_v' − Q_e`.
+- (11)-(12), p. 3: the dual cone is `0 ≤ τ_e ≤ τ_v, τ_v'`, and `Ψ_G = ∫ e^{−p·τ_v − q·τ_e} ∏ Θ(τ_v − τ_e)`. By hand for two sites: `1/(p₁ p₂ (p₁ + p₂ + q))`,
+  that is `1/((x₁ + y)(x₂ + y)(x₁ + x₂))`.
+- (14)-(15), pp. 3-4: integrating the edges gives the propagator `(e^{−y|τ−τ'|} − e^{−y(τ+τ')})/2y` and the usual time integral. Time is the vertex variable of the dual cone.
+- (16)-(17), p. 4: integrating the vertices gives a second time, on the edges, with `max` in the exponent: the tropical form of the graph associahedron.
+- (19)-(20), p. 4: smallest vertex time: vertex deletion for the connected part. **(21), p. 5: smallest edge time: `Ψ_G = (1/E_tot) Σ_f Ψ_{G∖f}`. This is the recursion
+  that defines `RH.PositiveGeometry.Diagram.psi`** (a sum over `cuts`, divided by the energy).
+- p. 5: the chain of `n` sites with equal energies grows like `(2/(x j_{2y/x,1}))^{2n}`, `j` the first zero of a Bessel function.
+- **p. 6: the cosmohedron's canonical form "does not give directly the wavefunction".** The tree's open item "the wavefunction read off the cosmohedron as its canonical
+  form" (`docs/record/open.md`, the amplituhedron page) has to be reworded after reading 2412.19881.
+- Not in Lean: the Laplace integral (12) for a tree diagram, equal to `psi`.
+
+## Cosmological Polytopes and the Wavefunction of the Universe (Arkani-Hamed, Benincasa, Postnikov 2017, arXiv:1709.02813, 69 pp.)
+
+- (2.15)-(2.16), p. 10: the residue at zero total energy is the flat-space amplitude. (2.41), p. 18: `E_tot ψ = Σ_e` (cut the edge, give its energy to both ends). In
+  Lean: `Diagram.psi`, `residue_tendsto` for every tree diagram.
+- (2.56), p. 24: a second recursion: collapse an outer site, two terms, one spurious pole `y² − x²`. Not in Lean.
+- §3, pp. 28-32: the definition. A triangle for each edge, two of its sides may be glued at midpoints, the third never; hull of `x + x' − y`, `x + y − x'`, `x' + y − x`.
+  p. 28-29: the three sides are past, future and space-like. Not in Lean.
+- (3.16)-(3.17), pp. 37-38: one facet for each connected subgraph, `Σ x_v + Σ y_e` over the edges leaving it.
+- §3.3, (3.24), pp. 41-43: for a tree the scattering facet is a simplex with `2E` vertices, so the residue is one product of propagators: the geometric reason for `residue_tendsto`.
+- §4, pp. 43-48: old-fashioned perturbation theory triangulates the dual without new vertices; the time integral uses the outside points `Y_e`, hence `1/y`.
+- §7, (7.5), (7.10): integrated in `dS₄` the two-site graph is a dilogarithm; the symbol of any graph is read off paths through projections of the polytope (stated, not proved there).
+- p. 66: one polytope for one graph; combining graphs is left as the large open question. The cosmohedron is the later answer.
+
+## Hidden zeros and the unity of colored scalars, pions and gluons (Arkani-Hamed, Cao, Dong, Figueiredo, He 2023, arXiv:2312.16282, 57 pp.)
+
+- (2.4), p. 5: the mesh: `c_{ij} = X_{ij} + X_{i+1,j+1} − X_{i,j+1} − X_{i+1,j}`, `c = −2 p_i·p_j`. (2.6)-(2.7): at 4 points a segment, at 5 a pentagon.
+- §3.2, (3.8), pp. 14-16: set every `c` in a maximal causal diamond to zero and the `Tr φ³` amplitude vanishes; turn one back on and it is
+  `(1/X_B + 1/X_T) × A_up × A_down`. Reason: the associahedron is a Minkowski sum and collapses. Proved there from the polytope and again from the string integral.
+- (6.2)-(6.3), pp. 22-23: `u_{ij} = z_{i−1,j} z_{i,j−1}/(z_{ij} z_{i−1,j−1})` and `u_{ij} + ∏_{crossing} u = 1`. (6.10): four points is the Beta function `Γ(X)Γ(Y)/Γ(X + Y)`, zero
+  when `X + Y` is a whole number `≤ 0`.
+- (7.1)-(7.2), §7.1, pp. 32-35: `X_ee → X_ee + δ`, `X_oo → X_oo − δ` is the only shift that keeps every `c`: `δ = 0` scalars, `0 < α'δ < 1` pions, `α'δ = 1` scalars with gluons.
+- p. 48: that the zeros determine the amplitude is an experiment (`n = 5, 6, 7`; pions `6, 8`), not a theorem.
+- By hand, against the tree: with unit boundary minors the three-term Plücker relation gives `1 − u_{ij} = 1/(z_{ij} z_{i−1,j−1})`. So each triangulation, a whole point of `Gr₊(2, n)`
+  (`exists_unique_tri`), is a rational point inside the string's moduli space, and Conway and Coxeter's frieze rule is the multiplicative form of the mesh (2.4). At the regular
+  pentagon all `u` are equal, `u + u² = 1`, `u = 1/φ`. Not in Lean.
+
+## Correlators are simpler than wavefunctions (Arkani-Hamed, Glew, Vazão, Dec 2025, arXiv:2512.23795v4, 8 pp.)
+
+- (3)-(6), p. 1: the wavefunction integrates over half of time with `G_BB = (e^{−y|t−t'|} − e^{−y(t+t')})/2y`; the correlator over all of time with `e^{−y|t−t'|}/2y`.
+- (13)-(15), p. 2: poles with `2y` are gone. (16): at tree level the residue is amplitude times shifted correlators.
+- (32)-(33), p. 4: near zero total energy the leading term is `(2/Σx) ∏ 2/y_e` and **the next term is zero**, because the integrand is odd in time. (35): the term after is a
+  differential operator on the amplitude. The vanishing holds at every pole (p. 5).
+- By hand, one prime: at whole times, `y = σ log p`: the half-time sum is `1/(1 − p^{−s})`, Euler's factor, `= 1/ε + 1/2 + ε/12 + …`; the full-time sum is
+  `Σ_k e^{−y|k|} e^{ikθ} = sinh y/(cosh y − cos θ) = (1 − p^{−2σ}) |1 − p^{−s}|^{−2}`, at `θ = 0` `coth(y/2) = 2/ε + 0 + ε/6 + …`. To be matched with `DensityFabric` by name.
+
+## Binary Geometries, Generalized Particles and Strings, and Cluster Algebras (Arkani-Hamed, He, Lam, Thomas 2019, arXiv:1912.11764, 8 pp.)
+
+- (1), (3), pp. 1-2: for each facet `a` a variable `u_a` with `u_a + ∏ u_b^{b||a} = 1`; `n` dimensions of solutions for a Dynkin diagram of rank `n`; when `u_a = 0` every incompatible `u_b` is 1, over ℂ too.
+- (6), p. 3: type A: the `u` are cross-ratios `(ad)(bc)/((ac)(bd))` of a point of `G(2, n)`; positive ones are `G₊(2, n)` modulo the torus, the open string's moduli space.
+- (15), p. 5: `((1 − u_{ij})/u_{ij}) ((1 − u_{i+1,j+1})/u_{i+1,j+1}) = (1 − u_{i,j+1})(1 − u_{i+1,j})`: the Y-system.
+- p. 4: type `D₄` has 50 vertices, facets 12 `A₃` and 4 cubes; type `D_n` is the one-loop integrand of cubic scalars. The tree's `Gr(3, 6)` seed is `D₄` (`gr36_star`), `Gr(3, 7)` is `E₆`, `Gr(3, 8)` is `E₈`.
+- §VI, p. 6: points over `𝔽_q`: type `A_{n−3}`: `(q − 2)(q − 3)…(q − n + 2)`; `|N(−1)|` counts the real pieces, `|N(1)|` the saddle points. `G₂` and `D₄` depend on `q mod 3`. Stated there, proofs in 2005.11419.
+- Compare `tori_eq_moment`: it counts the toric variety of the associahedron, a different space with the same faces. At the pentagon `q² + 3q + 1` against `(q − 2)(q − 3)`.
+
+## The String Landscape, Black Holes and Gravity as the Weakest Force (Arkani-Hamed, Motl, Nicolis, Vafa 2006, hep-th/0601001, 20 pp.)
+
+- (19) and I-III, p. 10: a conjecture: some charged state has `M/Q ≤ 1`, the ratio of a large extremal black hole. Form I fails in string theory; II and III stand as conjectures. Evidence, not proof.
+- (20)-(25), pp. 12-14: heterotic string on a torus: charges are an even self-dual lattice of signature `(22, 6)`; the light state is a vector with `Q_L² − Q_R² = 2`, a root.
+- (30), p. 16: `M² = Q² − 2a/5` at first order in the coefficient `a` of `(F²)²`, and `a > 0` is what causality asks.
+- Tree: searched `weak gravity`, `extremal`; no statement of the conjecture. The meeting point is the lattice: `e8_roots_card_vendored`, `gluedG` (Leech, rootless).
+
+## Unwinding the Amplituhedron in Binary (Arkani-Hamed, Thomas, Trnka 2017, arXiv:1704.05069, 42 pp.)
+
+- §2, pp. 3-7: project the data through `Y`: `⟨Z_a1 … Z_am⟩ = [Y Z_a1 … Z_am]`. For `m = 2`, `k = n − 2 = 2` the boundary inequalities do not suffice: `[Y13][Y24]` is fixed, not its two signs (2.1).
+- (5.1), p. 13: `m = 1`: `⟨1⟩, …, ⟨n⟩` has exactly `k` sign flips. **(5.6), p. 14: `m = 2`: `⟨i i+1⟩ > 0` and `⟨12⟩, …, ⟨1n⟩` has exactly `k` sign flips.** (5.13), p. 15: `m = 4`: the same with `⟨123i⟩`.
+- (3.9), p. 11: winding number `⌊(k+1)/2⌋` for `m = 2`. Proved for `n = k + m`, checked numerically otherwise.
+- §5.3, p. 18: `k` is the largest number of flips positive data allow. §5.4, pp. 18-19: `Y = C Z` gives the right flips. **The converse, right flips imply `Y = C Z`, is left open there (p. 40).**
+- §6, pp. 19-22: factorization, `k_L + k_R = k − 1`, from the flips.
+- §8, p. 26: one loop is the intersection of the `m = 2`, `k + 2` and the `m = 4`, `k` tree amplituhedra; "1-loop (same as m=2 tree)" at `k = 0` (pp. 26-27). So the tree's `amplituhedron 2 2 Z` is the one-loop
+  object, as found by hand from 1312.2007. Loops with each other: `⟨(AB)_i (AB)_j⟩ > 0` only.
+- (10.11), p. 32: the `m = 2` form for any `k` is the `k`-th power of the `k = 1` form over `k!`. Stated, not proved there. The `k = 1` form is the polygon of `Tri.form_eq`.
+- p. 36: planes with `⟨L_i L_j⟩ > 0` for every pair are proposed as the geometry of correlation functions; no form is known.
+- **Against the tree, by hand:** in two dimensions scale the vectors so that `⟨i i+1⟩ = 1`. Then `z_{j+2} = c_j z_{j+1} − z_j`, a chain of lenses, and `⟨z_0 z_j⟩` is the height `solR c j` of its ray.
+  `RH.LensSturm.chain_index` counts the sign changes of the heights as the negative squares of the chain's form. So the helicity sector `k` is a Morse index; a triangulation's row, once round, has `k = 1` (`tri_index_one`).
+
+## Cosmohedra (Arkani-Hamed, Figueiredo, Vazão 2024, arXiv:2412.19881, 55 pp.)
+
+- (4)-(5), p. 6: `Ψ = Σ over Russian dolls ∏ 1/perimeter`. (7): the recursion by cuts, for a sum over graphs. In Lean for one graph: `Diagram.psi`, `leaf_formula`.
+- (16)-(18), pp. 12-14: faces are the nested subpolygons; a facet is a product of smaller cosmohedra and a graph associahedron.
+- (20)-(26), p. 19: the inequalities `Σ_{c∈C} X_c ≥ ε_C`, `ε_C = Σ δ_P`, `δ_P + δ_P' < δ_{P∩P'} + δ_{P∪P'}`. The tree's choice is one of these (`bfun`, from 2603.03425).
+- p. 21: f-vector at 6 points `44, 114, 72`, as on the viewer page. p. 18: not a simple polytope.
+- **§8, (34)-(35), pp. 23-25: the wavefunction is not the canonical form of the cosmohedron.** Blow it up to the simple "permuto-cosmohedron"; give each facet `C` the function `1/X_C`, a sum of products of two
+  poles over neighbouring polygons; take the canonical function and keep only the terms with simple poles; divide by the total energy. Called a claim; worked out at 5 points and for one pair of vertices at 6 points.
+  p. 37: the authors ask what this means and whether a larger shape has one pole for each facet.
+- §10, pp. 32-36: the correlahedron for the full correlator: associahedron at the top, cosmohedron at the bottom, one more dimension. Checked at `n = 6`, vertex counts to `n = 8`.
+
+## To come back to (abstract read, paper not read)
+
+Tom, 2026-12-28: "lets get the important one and work we can come back to the other ones later".
+Downloaded: 1212.5605 positive Grassmannian; 0907.5418 duality for the S-matrix; 1412.8478 positive amplitudes; 2012.15849 EFT-hedron; 1812.07739 positive geometry of CFT; 2109.13937 causality
+and weak gravity; 2201.11575 unitarity of string amplitudes; 2401.00041 scaffolded gluons; 2309.15913, 2311.09284 all-loop counting; 2412.21027 cut equation; 2405.09608 splits; 1912.08707 stringy
+canonical forms; 2003.03904, 2005.11419 configuration spaces; 2512.24870 finite representation type (Rogers dilogarithms); 1811.00024 cosmological bootstrap; 1811.01125 scattering facet; 2312.05300
+kinematic flow; 1503.08043 cosmological collider; 1712.09991 one-loop integrals; 2012.04208 celestial amplitudes; 0808.1446 simplest quantum field theory; 2606.28280 hydrotope.
+On disk: 1709.04891 all masses and spins (`intake/raw/thesis_other/Refs/notes/arkani_onshell.md`), 1703.04541 positive geometries, 1711.09102 scattering forms, 2603.03425 combinatorics of the cosmohedron
+(the last three were used for `Dec25/PositiveGeometry`; not re-read this time).

@@ -7051,3 +7051,21 @@ Tom: "tie the photon condensing to the rank + 1". `Vendor/Whole/Dec28/DensityFab
 
 **Triviality, and what it does not say.** The orders copy `zetaShift_order` and use Mathlib's order-one criterion; the ratio `−1` is three limits; the rank statements are `curve_density_product` with these orders substituted, so `rank_plus_one_photon` is the identity `(r + 1) + (−1) = r` read with names. The content is that the `+1` has the photon's order and the photon's location, exactly, and that one prime's channel carries it. The photon's global product `ζ(s)ζ(s − 1)` has a second pole at `s = 2`, away from the centre.
 
+## 215. Arkani-Hamed's sector k is a Morse index, his loops are events of a (2, 2) space-time, and half of time is Euler's factor, 2026-12-28
+
+Tom: "should we dig in deep into Nima's work and do a through deep dive page on the viewer and start to link more stuff", "you need to read nima's important work in full", "lets get the important one and work we can come back to the other
+ones later". Read whole: arXiv:1312.2007, 1704.05069, 1709.02813, 2611.41424, 2412.19881, 2512.23795, 2312.16282, 1912.11764, 1906.10100, hep-th/0601001; notes and the list of what is left: `literature/papers/arkanihamed_reading_notes.md`.
+Lean: `Vendor/Whole/Dec28/ArkaniHamed/{ArkaniHamedJoin, LoopLight}.lean`, `RH.ArkaniHamedJoin`, standard axioms. Page: `dag/viewer/arkanihamed.html` (`scripts/arkanihamedview.py`).
+
+- **`helicity_is_index`**: plane vectors `z_0, …, z_{K+1}` with `⟨i i+1⟩ > 0` and `⟨0 j⟩ ≠ 0`. After the scaling `scl` that makes `⟨i i+1⟩ = 1`, `z_{j+2} = c_j z_{j+1} − z_j` with `c_j = ⟨j j+2⟩`, so `⟨0 j⟩ = solR c j` (`height_eq`) and the number of sign flips
+  is the number of negative squares of `chainOp c K`. In arXiv:1704.05069, (5.6), that number is the amplituhedron's `k` at `m = 2`.
+- `oneLoop_line`, `oneLoop_poles`: §10 of arXiv:1312.2007 at `k = 0` is `amplituhedron 2 2 Z`. The viewer page had said that everything in the tree is for tree diagrams; corrected.
+- **`loop_eq_interval`**, `loops_meet_iff`: the loop `[1 x 0 −w; 0 y 1 z]` is the point `(x, −w, y, −z)` and the bracket of two loops is the interval between them.
+- `halfTime`, **`born`**, `half_split`, `full_odd`: `(1 − r e^{iθ})⁻¹` is the sum over half of time, `poissonK r θ = (1 − r²)|·|²`, and at `θ = 0` the full sum is odd in the energy. The one-mode analogue of arXiv:2512.23795, (33).
+- `pentagon_u`, `frieze_rule`, `golden_u`: `u₁₃ + u₂₄u₂₅ = 1`; `ΔᵢⱼΔᵢ₊₁ⱼ₊₁ = Δᵢⱼ₊₁Δᵢ₊₁ⱼ + 1` on a triangulation, so `u` is rational there; `1/φ` at the regular pentagon.
+
+**What it teaches.** The three counts the tree had for a bench of lenses, the times its light crosses the axis, its negative squares and its laps, are the amplituhedron's flips, its helicity sector and (halved) its winding.
+
+**Triviality, and what it does not say.** `height_eq` is one Plücker relation used at each step and the count is `chain_index_heights`; `loop_eq_interval` is a determinant; `born` is the kernel's definition with its denominator read as a norm. The projection from `amplituhedron k 2 Z` to the plane, and that it has exactly `k`
+flips, are in the paper and not in Lean. Nothing here is an amplitude. **Corrected:** the open item "the wavefunction read off the cosmohedron as its canonical form": the authors say it is not (arXiv:2611.41424, p. 6; the recipe is arXiv:2412.19881, (34)-(35)).
+**Where the match stops:** in arXiv:1906.10100, (35), the rapidity doubles and the spin factor is unchanged. `RH.DoubleCopy` has the rapidity (`gravity_vacuum`); its doubled angle (`gravity_matter`) belongs to matter in a Hecke step and has not been shown to be a spin.

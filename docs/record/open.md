@@ -131,7 +131,9 @@ large `η`.
   be built.
 - That the rank-`8·4ⁿ` tower is the Barnes–Wall tower.
 - The amplituhedron's canonical form for planes, `k ≥ 2` (for `k = 1`, `m = 4` it is defined and positive at the
-  moment points, `canonical4_pos`); the wavefunction read off the cosmohedron as its canonical form.
+  moment points, `canonical4_pos`); the wavefunction from the blown-up cosmohedron by the recipe of arXiv:2412.19881, (34)-(35),
+  for every polygon (it is not the cosmohedron's own canonical form); for a tree diagram, the integral over the dual cone of the
+  cosmological polytope (arXiv:2611.41424, (12)) as the tree's `Diagram.psi`.
 
 **5. Between the two sets of proofs.**
 

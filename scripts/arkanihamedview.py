@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""scripts/arkanihamedview.py — write dag/viewer/arkanihamed.html: Arkani-Hamed's work, paper by paper, against the tree.
+
+Tom 2026-12-28: "should we dig in deep into Nima's work and do a through deep dive page on the viewer and start to link more stuff", "you need to read
+nima's important work in full", "lets get the important one and work we can come back to the other ones later". Ten papers were read whole that day; the
+readings are literature/papers/arkanihamed_reading_notes.md, with the list of the ones not read yet. The shapes themselves are drawn on amplituhedron.html.
+The four figures are computed in the page and each is checked there against the theorem it shows. The frame, the reading of the Lean and the check of the
+axioms are scripts/notepage.py; the words for how a paper and a theorem meet are scripts/overlaptable.py's. Run from the repo root with /usr/bin/python3;
+`--axioms` asks Lean again."""
+import html
+import notepage as N
+import overlaptable as O
+from dec25view import need
+
+W = N.W
+JOIN = 'Dec28/ArkaniHamed/ArkaniHamedJoin'
+PG = 'Dec25/PositiveGeometry/'
+CITED = [(JOIN, ['height_eq', 'helicity_is_index', 'oneLoop_line', 'oneLoop_poles', 'halfTime', 'born', 'half_split', 'full_odd', 'pentagon_u',
+                 'frieze_rule', 'golden_u']),
+         ('Dec28/ArkaniHamed/LoopLight', ['loop_eq_interval', 'loops_meet_iff']), (PG + 'LensSturm', ['chain_index_heights']), (PG + 'LensIndex', ['tri_index_one']), (PG + 'LensLaps', ['lap_index']),
+         (PG + 'Amplituhedron', ['finrank_of_mem', 'bracket_four_nonneg', 'form_eq']), (PG + 'PenroseLightCone', ['bracket_eq_interval', 'positive_never_light', 'amp_eq_interval']),
+         (PG + 'Wavefunction', ['residue_tendsto']), (PG + 'Cosmohedron', ['cosmohedron_eq_convexHull', 'cosmohedron_faces']),
+         (PG + 'AssociahedronHecke', ['faces_weight_eq_moment', 'tori_eq_moment']), (PG + 'PenroseLenses', ['exists_unique_tri']),
+         ('Dec27/SyntheticRR/BCFWFour', ['bcfw_eq']), ('Dec27/SyntheticRR/PositiveFour', ['canonical4_pos']),
+         ('Dec28/DensityFabric/GibbsDensity', ['density_zero_split', 'minima_hasProd']), ('Dec28/DensityFabric/DoublingDefect', ['purity_eq_coth']),
+         ('Dec14/DoubleCopy/DoubleCopy', ['gravity_vacuum', 'gravity_matter']),
+         ('Dec26/GrassmannCluster/Triality', ['gr36_star']), ('Dec26/GrassmannCluster/GrassmannE8', ['gr47_typeE6', 'gr38_typeE8'])]
+
+# title, authors and year, arXiv, rows (where, what it says, theorems, relation, difference), what it comes to
+PAPERS = [
+    ('The Amplituhedron', 'with Trnka, 2013', '1312.2007', [
+        ('(3.8)', 'the planes Y = C · Z', ['finrank_of_mem'], 'same', 'the same definition, for every k and m; the form for planes is not defined'),
+        ('(4.5)', 'the poles sit on the boundary', ['bracket_four_nonneg'], 'same', 'for m = 4'),
+        ('(5.2)', 'cutting it up for k = 1, m = 4', ['bcfw_eq', 'canonical4_pos'], 'obj', 'the tree proves the sum and its sign at moment points'),
+        ('§10', 'one loop, k = 0', ['oneLoop_line', 'oneLoop_poles'], 'same', 'it is the tree’s own definition at k = 2, m = 2'),
+        ('(12.3)', 'four particles, any number of loops', ['loop_eq_interval', 'loops_meet_iff'], 'obj', 'the condition on a pair is the sign of an interval; the form is not in the tree')],
+     'The shape is in Lean with its dimension and its walls. That its form gives the amplitudes of N = 4 Yang–Mills is called a conjecture in the paper, with many checks. Nothing in the tree bears on it.'),
+    ('Unwinding the Amplituhedron in Binary', 'with Thomas and Trnka, 2017', '1704.05069', [
+        ('(5.6)', 'for m = 2 the sector k is a number of sign flips', ['height_eq', 'helicity_is_index'], 'obj', 'the tree counts the same flips as negative squares of a chain of lenses'),
+        ('§5.3', 'k is the most flips there can be', [], 'computed', ''),
+        ('p. 26', 'one loop is an m = 2 tree shape', ['oneLoop_line'], 'same', 'at k = 0')],
+     'This is where the two bodies of work touch most directly. The paper proves that every point of the shape has the right flips and leaves the converse open. In Lean there is the count; the projection through Y that leads to it is not.'),
+    ('Cosmological Polytopes and the Wavefunction of the Universe', 'with Benincasa and Postnikov, 2017', '1709.02813', [
+        ('(2.41)', 'cut every edge, add, divide by the energy', ['residue_tendsto'], 'same', 'the tree takes this as the definition'),
+        ('(2.16), §3.3', 'the amplitude is the residue at zero energy', ['residue_tendsto'], 'same', 'for tree diagrams, when no nested piece has energy zero'),
+        ('(2.16)', 'the propagator', ['amp_eq_interval'], 'obj', 'one over twice an interval of space-time')],
+     'The recursion and the residue are theorems here. The polytope they come from, a triangle glued in for every edge, is not in the tree, and with it the reason why the residue is a single product.'),
+    ('Cosmological Polytopes and the Emergence of Time(s)', 'with Figueiredo, Glew and Vazão, 30 November 2026', '2611.41424', [
+        ('(12)–(15)', 'the volume of the dual cone is the integral over time', [], 'computed', 'checked by hand for two sites'),
+        ('(21)', 'the smallest edge time gives the cutting recursion', ['residue_tendsto'], 'same', 'the same recursion as above'),
+        ('p. 6', 'the cosmohedron’s form is not the wavefunction', ['cosmohedron_faces'], 'obj', 'this corrected an item on our list')],
+     'Time appears when the edges are integrated first; integrate the vertices first and a second time appears, on the edges. For one diagram this is a finite integral, and a good next theorem.'),
+    ('Cosmohedra', 'with Figueiredo and Vazão, 2024', '2412.19881', [
+        ('(17), (20)–(25)', 'the shape and its faces', ['cosmohedron_eq_convexHull', 'cosmohedron_faces'], 'sup', 'proved for one choice of the constants, by another argument'),
+        ('(34)–(35)', 'the wavefunction from a blown-up shape', [], 'computed', 'a recipe the paper checks at 5 and 6 points')],
+     'The recipe gives each face two poles instead of one and keeps only the terms with simple poles. The authors ask what it means. That is the open statement, and it is finite for each polygon.'),
+    ('Correlators are simpler than wavefunctions', 'with Glew and Vazão, 2025', '2512.23795', [
+        ('(3)–(4)', 'half of time against all of time', ['halfTime', 'born'], 'analogy', 'their time is continuous and has many sites; ours is one mode at whole times'),
+        ('(33)', 'the next term after a pole is zero', ['half_split', 'full_odd'], 'analogy', 'the same reason, oddness in time, for one mode')],
+     'For one prime the two sums are old friends: Euler’s factor and the density on the density page.'),
+    ('Hidden zeros and the unity of colored scalars, pions and gluons', 'with Cao, Dong, Figueiredo and He, 2023', '2312.16282', [
+        ('(2.4)', 'the kinematic mesh', ['frieze_rule'], 'analogy', 'Conway and Coxeter’s rule is the same relation with products in place of sums'),
+        ('(6.2)–(6.3)', 'the u variables', ['pentagon_u', 'golden_u'], 'sub', 'the pentagon only'),
+        ('(3.8)', 'where the amplitude vanishes, and how it splits nearby', [], 'computed', '')],
+     'One function gives scalars, pions and gluons, by one shift. The zeros come from an associahedron falling flat. The tree has the faces of that associahedron and not this realization of it.'),
+    ('Binary Geometries, Generalized Particles and Strings, and Cluster Algebras', 'with He, Lam and Thomas, 2019', '1912.11764', [
+        ('(3), (6)', 'the u equations and cross-ratios', ['pentagon_u', 'frieze_rule', 'exists_unique_tri'], 'sub', 'on whole-number points, one for each cubic diagram'),
+        ('types D, E', 'one space for each Dynkin diagram', ['gr36_star', 'gr47_typeE6', 'gr38_typeE8'], 'obj', 'the tree finds D₄, E₆ and E₈ in the Grassmannians of 6, 7 and 8 particles'),
+        ('§VI', 'points over a finite field', ['tori_eq_moment', 'faces_weight_eq_moment'], 'obj', 'a different space with the same faces: q² + 3q + 1 against (q − 2)(q − 3) at the pentagon')],
+     'Both sides count points over finite fields on spaces built from the associahedron, and the spaces are not the same.'),
+    ('Kerr Black Holes as Elementary Particles', 'with Huang and O’Connell, 2019', '1906.10100', [
+        ('(35)', 'gravity doubles the rapidity', ['gravity_vacuum'], 'obj', 'the same identity on the vacuum of a Hecke step'),
+        ('(35)', 'and leaves the spin factor alone', ['gravity_matter'], 'analogy', 'the tree’s step doubles an angle, which has not been shown to be a spin')],
+     'The match holds for a hole that does not turn. With spin the tree has nothing to set against the paper’s rule, so the double copy here is a statement about rapidity only.'),
+    ('The String Landscape, Black Holes and Gravity as the Weakest Force', 'with Motl, Nicolis and Vafa, 2006', 'hep-th/0601001', [
+        ('(19)', 'some charged state is lighter than its charge', [], 'computed', 'a conjecture')],
+     'In the string example the light state is a root of an even self-dual lattice. The tree has such lattices and counts their roots, and does not have the physics that turns one into the other.')]
+
+LATER = ('the positive Grassmannian (1212.5605), the EFT-hedron (2012.15849), scaffolded gluons (2401.00041), all-loop counting (2309.15913, 2311.09284), massive spins (1709.04891), the geometry of conformal field '
+         'theory (1812.07739) and the cosmological bootstrap (1811.00024)')
+
+
+def papers():
+    out = []
+    for i, (title, who, arx, rows, comes) in enumerate(PAPERS):
+        tr = ''.join(f'<tr><td>{html.escape(eq)}</td><td>{says}</td><td>{", ".join("{{" + n + "}}" for n in ns) or "·"}</td><td><span class="rel {O.REL[rel][1]}">{"not a Lean statement" if rel == "computed" else O.REL[rel][0]}</span> '
+                     f'{diff}</td></tr>' for eq, says, ns, rel, diff in rows)
+        out.append(f'<details class="pp"{" open" if i < 2 else ""}><summary>{title} <span>{who}, <a href="https://arxiv.org/abs/{arx}">arXiv:{arx}</a></span></summary>'
+                   f'<table class="ov"><tr><th>Paper</th><th>What it says</th><th>The tree</th><th>How they meet</th></tr>{tr}</table><p class="lede going">{comes}</p></details>')
+    return ''.join(out)
+
+
+BODY = r'''
+<style>#loopa,#loopb{touch-action:none;user-select:none} #loopa circle,#loopb circle{cursor:grab}</style>
+<section>
+  <h2>One question, asked five times</h2>
+  <p class="lede">When particles collide, or when the early universe leaves its pattern on the sky, physicists compute the answer by following everything through space and time. Nima Arkani-Hamed's question is whether the answer can be had without that: find a shape, defined with no mention of space or time, whose
+  form is the physics. He and his co-authors have asked it of gluons (the amplituhedron), of scalars, pions and gluons together (the associahedron and the variables of string theory), of cosmology (the cosmological polytope and the cosmohedron), of the constraints on any theory at low energy (the EFT-hedron), and of
+  spinning black holes.</p>
+  <p class="lede">Ten of the papers were read from the first page to the last for this page, and set against the Lean. The shapes are drawn on <a href="amplituhedron.html">the amplituhedron page</a>. Here is where his statements and ours turn out to be about the same thing, where they only look alike, and where the match stops.</p>
+  <p class="not"><b>None of this proves that a shape gives the amplitudes of a physical theory.</b> The joins below are theorems about the mathematics on both sides.</p>
+</section>
+
+<section id="flip-s">
+  <h2>His k is a count of negative squares</h2>
+  <p class="lede">The amplituhedron comes in sectors, numbered by k: how many gluons are of the other hand, beyond the first two. In 2017 he, Thomas and Trnka found that for the simplest family (m = 2) you can read k off a row of signs. Project the data to the plane, so that each particle is an arrow and each arrow is turned the
+  same way from the one before. Take the area between the first arrow and each of the others in turn. The number of times that area changes sign is k.</p>
+  <p class="lede">Scale the arrows and the same row of areas is the height of a ray of light passing through lenses, one lens for each arrow in between ({{height_eq}}). The tree had already counted how often such a ray crosses the axis: it is the number of negative squares of the lenses' quadratic form
+  ({{chain_index_heights}}). So k is a Morse index ({{helicity_is_index}}).</p>
+  <div class="controls"><label for="fn">particles</label> <input id="fn" type="range" min="4" max="10" value="7"> <span id="fnv" class="mono"></span> <label for="fk">k</label> <input id="fk" type="range" min="0" max="5" value="2"> <span id="fkv" class="mono"></span> <button class="btn" id="fr" type="button">draw again</button></div>
+  <div class="two"><div class="chart"><div id="arrows"></div><div class="cap">The arrows, in order</div></div><div class="chart"><div id="ray"></div></div></div>
+  <div class="card" id="flipt" style="overflow-x:auto"></div>
+  <p class="lede">The row of lenses of a triangulated polygon, once round, has exactly one negative square ({{tri_index_one}}), and m times round it has m ({{lap_index}}).</p>
+</section>
+
+<section id="loop-s">
+  <h2>Loops are points of space-time</h2>
+  <p class="lede">The amplituhedron page used to say that everything in the tree is for tree diagrams. That was wrong. With one loop and k = 0 the shape is a set of lines in twistor space, and it is the tree's own definition with k = 2 and m = 2: every point of it is a line ({{oneLoop_line}}), and the loop's poles are
+  its walls ({{oneLoop_poles}}).</p>
+  <p class="lede">For four particles the paper goes to any number of loops. Each loop is four positive numbers x, y, z, w, and every pair of loops has to satisfy one inequality. That inequality is the sign of the interval between two points of a space-time with two times ({{loop_eq_interval}}), and it fails first where one
+  light ray joins them ({{loops_meet_iff}}). So a point of that shape is a set of events, one for each loop, no two of them on each other's light cone and all on the same side. Drag the loops:</p>
+  <div class="two"><div class="chart"><div id="loopa"></div><div class="cap">x across, y up</div></div><div class="chart"><div id="loopb"></div><div class="cap">z across, w up</div></div></div>
+  <div class="card" id="loopt" style="overflow-x:auto"></div>
+</section>
+
+<section id="time-s">
+  <h2>Half of time, and all of it</h2>
+  <p class="lede">The wavefunction of the universe adds up everything that happened before now. What is measured, a correlation, adds up over all of time. In 2025 he, Glew and Vazão showed that the second is simpler, and why: all of time looks the same forwards and backwards, so after each pole the next term is missing.</p>
+  <p class="lede">Take a single mode of a prime p, at whole times. Half of time gives 1/(1 − p<sup>−s</sup>), Euler's factor ({{halfTime}}). All of time gives the density at that prime, and the density is the square of the first, as in Born's rule, times 1 − p<sup>−2σ</sup> ({{born}}, {{density_zero_split}}). The first has
+  the constant ½ after its pole, the second has none ({{half_split}}, {{full_odd}}).</p>
+  <div class="controls"><label for="tp">prime</label> <select id="tp"><option>2</option><option>3</option><option>5</option><option>7</option><option>11</option><option>13</option></select> <label for="tt">angle</label> <input id="tt" type="range" min="0" max="3.14" step="0.01" value="1.1"> <span id="ttv" class="mono"></span></div>
+  <div class="two"><div class="chart"><div id="pole"></div><div class="key"><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s1)"/></svg>half of time</span><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s2)"/></svg>all of time, halved</span></div><div class="cap">What is left when the pole 1/E is taken away</div></div><div class="card" id="timet"></div></div>
+  <p class="lede">The factors 1 − p<sup>−2σ</sup> multiply, over all the primes, to 1/ζ(2σ) ({{minima_hasProd}}). This is an analogy with his statement and not a case of it: his diagrams have many sites and continuous time.</p>
+</section>
+
+<section id="u-s">
+  <h2>Every cubic diagram is a point of the string's space</h2>
+  <p class="lede">The tree amplitudes of string theory are integrals over a space of n points on a line. He and his co-authors describe it by one variable u for each diagonal of a polygon, with one equation each: u plus the product of the u's of all the diagonals that cross it is 1. For the pentagon the equation is one
+  relation among areas ({{pentagon_u}}).</p>
+  <p class="lede">Cut the polygon into triangles, which is a cubic diagram. Conway and Coxeter's rule then fills in a whole number for every diagonal ({{frieze_rule}}), and these are exactly the whole points of the positive Grassmannian ({{exists_unique_tri}}). They put a rational point inside the string's space: each u is 1 less one over
+  a product of two of the numbers. For the regular pentagon all five u's are equal, and equal to 1/φ ({{golden_u}}).</p>
+  <div class="controls"><label for="un">sides</label> <input id="un" type="range" min="5" max="8" value="6"> <span id="unv" class="mono"></span> <button class="btn" id="ut" type="button">another triangulation</button> <button class="btn" id="ur" type="button">regular polygon</button></div>
+  <div class="two"><div class="chart"><div id="upoly"></div><div class="cap">The cuts of the triangulation are in blue</div></div><div class="card" id="utab" style="overflow-x:auto"></div></div>
+</section>
+
+<section id="kerr-s">
+  <h2>Where the match stops: a hole that turns</h2>
+  <p class="lede">In 2019 he, Huang and O'Connell derived the pull of a spinning black hole from particle amplitudes. A charge and a mass differ by one step: for gravity the rapidity is doubled. The tree's step of a Hecke operator does the same to the vacuum: q² + 1 = 2q cosh 2η ({{gravity_vacuum}}). That much agrees.</p>
+  <p class="lede">With spin the match stops. In the paper the spin enters as a separate factor, and doubling the rapidity leaves it as it was. The tree's step has no such factor. What it has besides the rapidity is the angle of matter, and that it doubles too ({{gravity_matter}}). Nothing here says that this angle is his spin, and if it were the two
+  rules would differ. So our double copy is about rapidity, and should not be quoted for a hole that turns.</p>
+</section>
+
+<section id="papers-s">
+  <h2>Paper by paper</h2>
+  <p class="lede">Each row is a statement of the paper, the theorem of the tree that meets it, and how. Equation numbers are the arXiv version's. The notes are in <a class="mono" href="../../literature/papers/arkanihamed_reading_notes.md">arkanihamed_reading_notes.md</a>.</p>
+  __PAPERS__
+  <p class="note">Not read yet, only their abstracts: __LATER__. He has about 150 papers on arXiv. The earlier ones on extra dimensions, supersymmetry and the Higgs are not covered here.</p>
+</section>
+
+<section id="open-s">
+  <h2>What is missing</h2>
+  <ul class="open">
+    <li><b>The projection.</b> That a point of the tree's amplituhedron, projected to the plane, has exactly k flips. The paper proves it; here only the count after the projection is in Lean. The converse is left open in the paper.</li>
+    <li><b>Time from the polytope.</b> For one tree diagram: the integral over the dual cone equals the wavefunction the tree defines. It is a finite statement, and the letter of November gives the argument.</li>
+    <li><b>The wavefunction from the cosmohedron.</b> The recipe with two poles for each face, for every polygon. Our list had asked for the wavefunction as the cosmohedron's own form, and the authors say it is not.</li>
+    <li><b>The u equations for every polygon.</b> Only the pentagon's is proved here. The figure above checks the others up to eight sides by arithmetic.</li>
+    <li><b>The amplitudes.</b> No part of the link from any of these shapes to a theory of particles, beyond the wavefunction's residue ({{residue_tendsto}}).</li>
+  </ul>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files.</p>
+  <div class="card"><table class="thm">__ROWS__</table></div>
+</section>
+'''
+
+SCRIPT = r'''
+// the Arkani-Hamed page (scripts/arkanihamedview.py)
+const sg = x => x > 0 ? '+' : '−', f3 = x => (x < 0 ? '−' : '') + Math.abs(x).toFixed(3);
+function detN(M){ const A = M.map(r => r.slice()), n = A.length; let d = 1; for (let i = 0; i < n; i++){ let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r; if (A[p][i] === 0) return 0; if (p !== i){ [A[p], A[i]] = [A[i], A[p]]; d = -d; } d *= A[i][i]; for (let r = i + 1; r < n; r++){ const f = A[r][i] / A[i][i]; for (let c = i; c < n; c++) A[r][c] -= f * A[i][c]; } } return d; }
+// eigenvalues of a symmetric matrix by Jacobi's rotations: the count of negative squares, without using the ray
+function eig(M){ const A = M.map(r => r.slice()), n = A.length; for (let s = 0; s < 80; s++){ let off = 0; for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++){ off += A[p][q] ** 2; if (Math.abs(A[p][q]) < 1e-15) continue; const t0 = (A[q][q] - A[p][p]) / (2 * A[p][q]), t = Math.sign(t0 || 1) / (Math.abs(t0) + Math.sqrt(t0 * t0 + 1)), c = 1 / Math.sqrt(t * t + 1), u = t * c; for (let k = 0; k < n; k++){ const a = A[k][p], b = A[k][q]; A[k][p] = c * a - u * b; A[k][q] = u * a + c * b; } for (let k = 0; k < n; k++){ const a = A[p][k], b = A[q][k]; A[p][k] = c * a - u * b; A[q][k] = u * a + c * b; } } if (off < 1e-24) break; } return A.map((r, i) => r[i]); }
+
+// ---- 1. sign flips: n arrows, each less than half a turn from the one before; the total turn between k and k + 1 half turns
+let ARR = null;
+function drawArrows(){ const n = +$('fn').value, k = +$('fk').value; let st; for (let t = 0; t < 400; t++){ const T = (k + .2 + .6 * Math.random()) * Math.PI, w = Array.from({length: n - 1}, () => 1 + (t < 200 ? .8 : .1) * Math.random()), S = w.reduce((a, b) => a + b, 0); st = w.map(x => x * T / S); let a = 0; if (Math.max(...st) < .96 * Math.PI && st.every(x => (a += x, Math.abs(Math.sin(a)) > .06))) break; }
+  let a = .3; const z = [[a, .9]]; st.forEach(x => { a += x; z.push([a, .6 + .55 * Math.random()]); }); ARR = z; showFlips(); }
+function showFlips(){ const z = ARR, n = z.length, K = n - 2, br = (i, j) => z[i][1] * z[j][1] * Math.sin(z[j][0] - z[i][0]), s = [1]; for (let j = 0; j < n - 1; j++) s.push(1 / (s[j] * br(j, j + 1)));
+  const B = (i, j) => s[i] * s[j] * br(i, j), c = Array.from({length: K}, (_, j) => B(j, j + 2)), y = z.map((_, j) => j ? B(0, j) : 0); let fl = 0; for (let j = 1; j < n - 1; j++) if (br(0, j) * br(0, j + 1) < 0) fl++;
+  const ev = eig(c.map((x, i) => c.map((_, j) => i === j ? x : Math.abs(i - j) === 1 ? -1 : 0))), neg = ev.filter(x => x < 0).length;
+  const S = 340, R = 135, X = p => S / 2 + R * p[1] * Math.cos(p[0]), Y = p => S / 2 - R * p[1] * Math.sin(p[0]);
+  $('arrows').innerHTML = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="the projected vectors, one for each particle"><path d="M${z.map(p => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join('L')}" fill="none" stroke="var(--s1)" stroke-width="2"/>${z.map((p, i) => `<line x1="${S / 2}" y1="${S / 2}" x2="${X(p).toFixed(1)}" y2="${Y(p).toFixed(1)}" stroke="var(--line)" stroke-width="1.4"/><circle cx="${X(p).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="${i ? 4 : 6}" fill="var(${i ? '--s1' : '--s2'})"/><text x="${(S / 2 + (R * p[1] + 15) * Math.cos(p[0])).toFixed(1)}" y="${(S / 2 - (R * p[1] + 15) * Math.sin(p[0]) + 4).toFixed(1)}" text-anchor="middle" font-size="13" fill="var(--muted)">${i + 1}</text>`).join('')}<circle cx="${S / 2}" cy="${S / 2}" r="3.5" fill="var(--ink)"/></svg>`;
+  const top = Math.max(1, ...y.map(Math.abs)) * 1.1; plot($('ray'), {aria: 'the height of the ray at each lens', x: {min: 1, max: n, ticks: z.map((_, i) => i + 1), label: 'particle j'}, y: {min: -top, max: top, label: 'height of the ray'}, series: [{pts: [[1, 0], [n, 0]], line: true, r: 0, color: 'var(--muted)'}, {pts: y.map((v, j) => [j + 1, v]), line: true, r: 4, color: 'var(--s1)'}]});
+  $('fnv').textContent = n; $('fkv').textContent = fl; $('flipt').dataset.bad = +(fl !== neg || fl !== +$('fk').value);
+  $('flipt').innerHTML = `<table class="n"><tr><th>j</th>${z.slice(1).map((_, j) => `<th>${j + 2}</th>`).join('')}</tr><tr><td>sign of ⟨1 j⟩</td>${z.slice(1).map((_, j) => `<td style="color:var(${br(0, j + 1) > 0 ? '--s1' : '--s2'})">${sg(br(0, j + 1))}</td>`).join('')}</tr></table><div class="kv" style="margin-top:12px"><span>sign flips</span><b>${fl}</b><span>negative squares of the ${K} lenses, from the eigenvalues</span><b>${neg}</b><span>times round the centre, ⌊(k + 1)/2⌋</span><b>${Math.floor((fl + 1) / 2)}</b></div>`; }
+function kmax(){ const n = +$('fn').value; $('fk').max = n - 2; if (+$('fk').value > n - 2) $('fk').value = n - 2; }
+$('fn').addEventListener('input', () => { kmax(); drawArrows(); }); $('fk').addEventListener('input', drawArrows); $('fr').addEventListener('click', drawArrows);
+
+// ---- 2. three loops of the four-particle amplitude: (x, y) and (z, w); the bracket of a pair as a 4 × 4 determinant and as an interval
+const LP = [[.8, 1.1, 3, 2.7], [2, 2.1, 1.9, 1.6], [3.2, 2.9, .8, .9]], LC = ['--s1', '--s2', '--ink'];
+const rows4 = q => [[1, q[0], 0, -q[3]], [0, q[1], 1, q[2]]], pt4 = q => [q[0], -q[3], q[1], -q[2]], itv = (p, q) => (q[0] - p[0]) * (q[3] - p[3]) + (q[1] - p[1]) * (q[2] - p[2]);
+function drawLoops(){ const S = 300, k = 66, pane = (id, a, b) => { $(id).innerHTML = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="the loops in one of the two planes"><path d="M24,10V${S - 24}H${S - 10}" fill="none" stroke="var(--muted)"/><path d="M${LP.map(q => (24 + k * q[a]).toFixed(1) + ',' + (S - 24 - k * q[b]).toFixed(1)).join('L')}" fill="none" stroke="var(--line)" stroke-width="1.5"/>${LP.map((q, i) => `<circle data-i="${i}" cx="${(24 + k * q[a]).toFixed(1)}" cy="${(S - 24 - k * q[b]).toFixed(1)}" r="9" fill="var(${LC[i]})"/><text x="${(24 + k * q[a] + 13).toFixed(1)}" y="${(S - 24 - k * q[b] + 5).toFixed(1)}" font-size="13" fill="var(--ink)">${i + 1}</text>`).join('')}</svg>`; }; pane('loopa', 0, 1); pane('loopb', 2, 3);
+  let bad = 0, all = true; $('loopt').innerHTML = `<table class="n"><tr><th>pair</th><th>the bracket of the two loops</th><th>the interval</th><th></th></tr>${[[0, 1], [0, 2], [1, 2]].map(([i, j]) => { const d = detN([...rows4(LP[i]), ...rows4(LP[j])]), v = itv(pt4(LP[i]), pt4(LP[j])); if (Math.abs(d - v) > 1e-9) bad++; if (v <= 0) all = false; return `<tr><td>${i + 1} and ${j + 1}</td><td>${f3(d)}</td><td>${f3(v)}</td><td style="color:var(${v > 0 ? '--s1' : '--s2'})">${v > 0 ? 'allowed' : 'not allowed'}</td></tr>`; }).join('')}</table><p class="note" style="margin:10px 0 0">${all ? 'All three pairs are allowed: this is a point of the three-loop shape.' : 'A pair is not allowed: this is outside the shape. Between inside and outside the two points pass through each other’s light cone.'}</p>`; $('loopt').dataset.bad = bad; }
+[['loopa', 0, 1], ['loopb', 2, 3]].forEach(([id, a, b]) => { let hit = -1; const el = $(id); el.addEventListener('pointerdown', e => { const c = e.target.closest('[data-i]'); if (c){ hit = +c.dataset.i; e.preventDefault(); } }); addEventListener('pointerup', () => { hit = -1; }); addEventListener('pointermove', e => { if (hit < 0) return; const r = el.querySelector('svg').getBoundingClientRect(), cl = v => Math.min(4, Math.max(.05, v)); LP[hit][a] = cl(((e.clientX - r.left) / r.width * 300 - 24) / 66); LP[hit][b] = cl((276 - (e.clientY - r.top) / r.height * 300) / 66); drawLoops(); }); });
+
+// ---- 3. one mode of a prime at σ = ½: r = p^(−1/2)
+function drawTime(){ const p = +$('tp').value, th = +$('tt').value, r = 1 / Math.sqrt(p); $('ttv').textContent = th.toFixed(2); let re = 0, im = 0, full = 1; for (let k = 0; k < 400; k++){ re += r ** k * Math.cos(k * th); im += r ** k * Math.sin(k * th); if (k) full += 2 * r ** k * Math.cos(k * th); }
+  const half2 = re * re + im * im, dens = (1 - r * r) / (1 - 2 * r * Math.cos(th) + r * r); $('timet').dataset.bad = +(Math.abs(full - dens) > 1e-9 || Math.abs(half2 * (1 - r * r) - dens) > 1e-9);
+  $('timet').innerHTML = `<table class="n"><tr><th>σ = ½, p = ${p}</th><th></th></tr><tr><td>half of time: 400 terms, size squared</td><td>${half2.toFixed(6)}</td></tr><tr><td>times 1 − 1/p</td><td>${(half2 * (1 - 1 / p)).toFixed(6)}</td></tr><tr><td>all of time: 799 terms</td><td>${full.toFixed(6)}</td></tr><tr><td><b>the density of the prime</b></td><td><b>${dens.toFixed(6)}</b></td></tr></table><p class="note" style="margin:10px 0 0">The three last lines are one number.</p>`; }
+{ const h = [], g = []; for (let i = 1; i <= 160; i++){ const e = 4 * i / 160, H = 1 / (1 - Math.exp(-e)); h.push([e, H - 1 / e]); g.push([e, H - .5 - 1 / e]); } plot($('pole'), {aria: 'what is left after the pole', x: {min: 0, max: 4, label: 'energy E'}, y: {min: 0, max: 1, label: 'the sum less 1/E'}, series: [{pts: h, line: true, r: 0, color: 'var(--s1)'}, {pts: g, line: true, r: 0, color: 'var(--s2)'}, {pts: [[0, .5, '½']], r: 5, color: 'var(--s1)'}, {pts: [[0, 0, '0']], r: 5, color: 'var(--s2)'}]}); }
+$('tp').addEventListener('change', drawTime); $('tt').addEventListener('input', drawTime);
+
+// ---- 4. minors of a triangulation by Conway and Coxeter's rule, and the u variable of each diagonal
+function tri(i, j){ if (j - i < 2) return [[]]; const r = []; for (let k = i + 1; k < j; k++) for (const a of tri(i, k)) for (const b of tri(k, j)) r.push([[i, k, j], ...a, ...b]); return r; }
+let UI = 0, REG = false; const gcd = (a, b) => b ? gcd(b, a % b) : a;
+function drawU(){ const n = +$('un').value, all = tri(0, n - 1); UI %= all.length; const T = all[UI], v = []; v[0] = [1, 0]; v[n - 1] = [0, 1]; T.forEach(([i, k, j]) => { v[k] = [v[i][0] + v[j][0], v[i][1] + v[j][1]]; });
+  const D = REG ? (i, j) => Math.sin(Math.PI * Math.abs(i - j) / n) / Math.sin(Math.PI / n) : (i, j) => Math.abs(v[i][0] * v[j][1] - v[i][1] * v[j][0]), m = i => (i % n + n) % n, dg = []; for (let i = 0; i < n; i++) for (let j = i + 2; j < n; j++) if (!(i === 0 && j === n - 1)) dg.push([i, j]);
+  const uf = ([i, j]) => [D(m(i - 1), j) * D(i, m(j - 1)), D(i, j) * D(m(i - 1), m(j - 1))], cr = (a, b) => (a[0] < b[0] && b[0] < a[1] && a[1] < b[1]) || (b[0] < a[0] && a[0] < b[1] && b[1] < a[1]), u = dg.map(d => { const q = uf(d); return q[0] / q[1]; }), sum = dg.map((d, i) => u[i] + dg.reduce((s, e, j) => cr(d, e) ? s * u[j] : s, 1)), bad = sum.filter(x => Math.abs(x - 1) > 1e-9).length;
+  const S = 360, R = 140, P = i => { const a = Math.PI / 2 + Math.PI / n - 2 * Math.PI * i / n; return [S / 2 + R * Math.cos(a), S / 2 - R * Math.sin(a)]; }, cut = new Set(T.flatMap(([i, k, j]) => [[i, k], [k, j], [i, j]]).filter(([a, b]) => b - a > 1 && !(a === 0 && b === n - 1)).map(x => x.join()));
+  $('upoly').innerHTML = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="a polygon with its diagonals and their numbers"><path d="M${v.map((_, i) => P(i).map(x => x.toFixed(1)).join(',')).join('L')}Z" fill="none" stroke="var(--ink)" stroke-width="2"/>${dg.map(([i, j]) => { const a = P(i), b = P(j), on = !REG && cut.has(i + ',' + j); return `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="var(${on ? '--s1' : '--line'})" stroke-width="${on ? 2.6 : 1}"/>`; }).join('')}${v.map((_, i) => { const q = P(i); return `<text x="${(S / 2 + (q[0] - S / 2) * 1.12).toFixed(1)}" y="${(S / 2 + (q[1] - S / 2) * 1.12 + 4).toFixed(1)}" text-anchor="middle" font-size="13" fill="var(--muted)">${i + 1}</text>`; }).join('')}</svg>`;
+  $('unv').textContent = n; $('ur').classList.toggle('on', REG); $('utab').dataset.bad = bad;
+  $('utab').innerHTML = `<table class="n"><tr><th>diagonal</th><th>minor</th><th>u</th><th>u + product of the crossing u’s</th></tr>${dg.map((d, i) => { const q = uf(d), g = REG ? 1 : gcd(q[0], q[1]); return `<tr><td>${d[0] + 1}–${d[1] + 1}</td><td>${REG ? D(...d).toFixed(3) : D(...d)}</td><td>${REG ? u[i].toFixed(4) : q[0] / g + '/' + q[1] / g}</td><td>${+sum[i].toFixed(9)}</td></tr>`; }).join('')}</table><p class="note" style="margin:10px 0 0">${REG ? (n === 5 ? '1/φ = 0.6180.' : 'The regular polygon, for comparison: its minors are not whole.') : `Triangulation ${UI + 1} of ${all.length}. The diagonals that were cut have minor 1.`}</p>`; }
+$('un').addEventListener('input', () => { UI = 0; drawU(); }); $('ut').addEventListener('click', () => { if (REG) REG = false; else UI++; drawU(); }); $('ur').addEventListener('click', () => { REG = !REG; drawU(); });
+kmax(); drawArrows(); drawLoops(); drawTime(); drawU();
+'''
+
+
+def main():
+    J = W + JOIN + '.lean'
+    need(W + 'Dec28/ArkaniHamed/LoopLight.lean', 'interval (x, -w, y, -z) (x\', -w\', y\', -z\')')
+    need(J, '1 / 2 + poissonK (Real.exp (-ε)) 0 / 2', 'def lens (z : ℕ → ℝ × ℝ) (j : ℕ) : ℝ := brk (z j) (z (j + 2))')
+    need('literature/papers/arkanihamed_reading_notes.md', '## Unwinding the Amplituhedron in Binary', '## Cosmohedra', '## To come back to')
+    body = O.CSS + BODY.replace('__PAPERS__', papers()).replace('__LATER__', LATER)
+    N.build('arkanihamed', 'Arkani-Hamed', CITED, body, SCRIPT, [('flip-s', 'k as a Morse index'), ('loop-s', 'Loops'), ('time-s', 'Half of time'), ('u-s', 'The string’s space'), ('kerr-s', 'Where the match stops'),
+                                                                ('papers-s', 'Paper by paper'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], {})
+
+
+if __name__ == '__main__':
+    main()

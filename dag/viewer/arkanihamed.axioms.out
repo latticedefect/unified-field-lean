@@ -1,0 +1,56 @@
+-- module Vendor/Whole/Dec27/SyntheticRR/PositiveFour.lean fc1c3ed3e748fec7
+-- module Vendor/Whole/Dec27/SyntheticRR/BCFWFour.lean 0a66ec4c79e3704f
+-- module Vendor/Whole/Dec14/DoubleCopy/DoubleCopy.lean b42b67c722a9ec24
+-- module Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean 447de1f9e90b42d9
+-- module Vendor/Whole/Dec25/PositiveGeometry/AssociahedronHecke.lean 59ca456d4c420b62
+-- module Vendor/Whole/Dec25/PositiveGeometry/Cosmohedron.lean 10a9553221b9473b
+-- module Vendor/Whole/Dec25/PositiveGeometry/LensIndex.lean 078ca7c4d654d588
+-- module Vendor/Whole/Dec25/PositiveGeometry/LensLaps.lean 9793ca4cf56b2198
+-- module Vendor/Whole/Dec25/PositiveGeometry/LensSturm.lean 7f526533f92b17ba
+-- module Vendor/Whole/Dec25/PositiveGeometry/PenroseLenses.lean 5b8e34313b71c323
+-- module Vendor/Whole/Dec25/PositiveGeometry/PenroseLightCone.lean 692d77aa3f2224bb
+-- module Vendor/Whole/Dec25/PositiveGeometry/Wavefunction.lean f4ff14273eca135b
+-- module Vendor/Whole/Dec26/GrassmannCluster/GrassmannE8.lean f3e457ea09dfb4b4
+-- module Vendor/Whole/Dec26/GrassmannCluster/Triality.lean e11865b741e16fba
+-- module Vendor/Whole/Dec28/ArkaniHamed/ArkaniHamedJoin.lean 4db8287c69dafdd7
+-- module Vendor/Whole/Dec28/ArkaniHamed/LoopLight.lean 235f84688f7e2dc0
+-- module Vendor/Whole/Dec28/DensityFabric/DoublingDefect.lean abbd90d18c68cbcb
+-- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean a30f20c3f20b15ca
+'RH.ArkaniHamedJoin.height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.helicity_is_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.oneLoop_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.oneLoop_poles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.halfTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.born' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.half_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.full_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.pentagon_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.frieze_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.golden_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.loop_eq_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.loops_meet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LensSturm.chain_index_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LensIndex.tri_index_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LensLaps.lap_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PositiveGeometry.finrank_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PositiveGeometry.bracket_four_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PositiveGeometry.Tri.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PositiveGeometry.bracket_eq_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PositiveGeometry.positive_never_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PositiveGeometry.amp_eq_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PositiveGeometry.Diagram.residue_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PositiveGeometry.Cosmo.cosmohedron_eq_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PositiveGeometry.Cosmo.cosmohedron_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PositiveGeometry.faces_weight_eq_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PositiveGeometry.tori_eq_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PositiveGeometry.exists_unique_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_zero_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.minima_hasProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.purity_eq_coth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DoubleCopy.gravity_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DoubleCopy.gravity_matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.gr36_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.gr47_typeE6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.gr38_typeE8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SyntheticRR.BCFWFour.bcfw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SyntheticRR.PositiveFour.canonical4_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,7 +4,8 @@ The amplituhedron, the cosmohedron, the associahedron and the Grassmannian.
 
 [The record](README.md) · [The front page](../../README.md)
 
-Drawn on the site: [The amplituhedron](https://latticedefect.github.io/unified-field-lean/amplituhedron.html).
+Drawn on the site: [The amplituhedron](https://latticedefect.github.io/unified-field-lean/amplituhedron.html) and
+[Arkani-Hamed](https://latticedefect.github.io/unified-field-lean/arkanihamed.html), his papers against the Lean.
 
 **On this page**
 
@@ -15,6 +16,7 @@ Drawn on the site: [The amplituhedron](https://latticedefect.github.io/unified-f
 - [Arkani-Hamed's poles are Penrose's light cone](#arkani-hameds-poles-are-penroses-light-cone)
 - [Every tree diagram is a bench of Penrose's lenses](#every-tree-diagram-is-a-bench-of-penroses-lenses)
 - [The Grassmannian](#the-grassmannian)
+- [His k is a Morse index, and his loops are events](#his-k-is-a-morse-index-and-his-loops-are-events)
 
 ## The amplituhedron
 
@@ -120,3 +122,22 @@ every `n`: the nucleus `[[0, 1], [1, −n]]` and the Milnor lattice of `Σ(2, 3,
 `E₈ ⊕ (E₈ ⊕ U ⊕ U)^(n−1)`, glue to a unimodular form of rank `12n − 2` and signature `(2n − 1, 10n − 1)`, even exactly
 for even `n`, and for `n = 1` it is the lattice of `Bl₉ℙ²` (`milnor_frame_all`, `gompf_split`, `gompf_det`,
 `gompf_one`); the smooth decomposition needs 4-manifolds Mathlib does not have.
+## His k is a Morse index, and his loops are events
+
+For `m = 2` the amplituhedron's sector `k` is read off plane vectors with `⟨i i+1⟩ > 0`: the sequence `⟨12⟩, …, ⟨1n⟩` changes
+sign `k` times (Arkani-Hamed, Thomas and Trnka, arXiv:1704.05069, (5.6)). After a positive scaling that sequence is the height
+of a ray through a chain of lenses, so the number of flips is the number of negative squares of the chain's form
+(`RH.ArkaniHamedJoin.height_eq`, `helicity_is_index`, on `RH.LensSturm.chain_index_heights`). The projection of the
+amplituhedron's points to such vectors is not in Lean.
+
+The one-loop amplituhedron at `k = 0` is the tree's `amplituhedron 2 2 Z` (`oneLoop_line`, `oneLoop_poles`). For four particles
+at any number of loops each loop is a point of a real space-time of signature `(2, 2)`, and the bracket of two loops is the
+interval between their points, zero exactly when one light ray joins them (`loop_eq_interval`, `loops_meet_iff`).
+
+For one mode of a prime the sum over half of time is Euler's factor, and the density is `1 − r²` times its square (`halfTime`,
+`born`); the sum over all of time is odd in the energy and has no constant term (`half_split`, `full_odd`), the analogue for one
+mode of a statement of Arkani-Hamed, Glew and Vazão (arXiv:2512.23795). The string's `u` variables satisfy `u₁₃ + u₂₄ u₂₅ = 1`
+for any five plane vectors (`pentagon_u`), are rational on every triangulation by Conway and Coxeter's rule (`frieze_rule`),
+and are `1/φ` at the regular pentagon (`golden_u`). With his work on Kerr the match is for
+rapidity only: his double copy doubles the rapidity and leaves the spin factor, and the tree's step has no spin factor; it
+doubles the angle of matter (`gravity_matter`), which has not been shown to be a spin.

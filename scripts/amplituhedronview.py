@@ -84,9 +84,9 @@ BODY = r'''
   <h2>What is missing</h2>
   <ul class="open">
     <li><b>The form of the amplituhedron.</b> The polygon is done, and so is the physical case m = 4 for a line (k = 1): the form is a sum over the ways of cutting, equal to a sum over the outer facets ({{bcfw_eq}}), and it is positive at every point built from positive weights on the moment curve, off the places where a cut's own pole sits ({{canonical4_pos}}). For planes (k ≥ 2) the form is not defined in the tree.</li>
-    <li><b>Loops.</b> Everything here is for tree diagrams.</li>
+    <li><b>Loops.</b> The shape with one loop and k = 0 is the definition above with k = 2 and m = 2, and with four particles each loop is a point of space-time: both are on <a href="arkanihamed.html#loop-s">Arkani-Hamed's page</a>. The forms with loops are not in the tree.</li>
     <li><b>The link to the theory.</b> That the form is the amplitude of N = 4 Yang–Mills is a statement of physics with a large literature. No part of it is in Lean here.</li>
-    <li><b>From the cosmohedron to the wavefunction.</b> The two halves are proved separately: the shape with its faces, and the wavefunction with its residue. Reading the wavefunction off the shape is not done.</li>
+    <li><b>From the cosmohedron to the wavefunction.</b> The two halves are proved separately: the shape with its faces, and the wavefunction with its residue. The authors read the first off the second by a recipe that gives each face two poles and keeps the terms with simple poles; it is not the shape's own form. The recipe is not in the tree.</li>
     <li><b>A claimed proof elsewhere.</b> A proof that the m = 4 amplituhedron is a positive geometry was posted on 24 December 2026 with a Lean library (<a href="https://doi.org/10.5281/zenodo.25606793">Henry</a>). We compiled the library. Its main theorem takes the paper's chief steps as hypotheses, and as stated it can be instantiated for any true proposition
       ({{exists_foundations_iff}}). So the library does not settle the question, and we do not use it. This says nothing about the paper's own argument.</li>
   </ul>
