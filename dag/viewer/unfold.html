@@ -935,7 +935,7 @@ oSet(4); drawJit(); drawE8(); drawSph(); drawCD(3); drawFlow(167);
     const T = A1.map((a, i) => { const c = Math.max(-1, Math.min(1, dot(a, B1[i]))), w = B1[i].map((x, j) => x - c * a[j]), l = Math.sqrt(dot(w, w)); return {a, th: Math.acos(c), w: l > 1e-9 ? w.map(x => x / l) : w.map(() => 0)}; });
     return t => gs(T.map(({a, th, w}) => a.map((x, j) => Math.cos(t * th) * x + Math.sin(t * th) * w[j]))); };
   // ---------------------------------------------------------------- the state
-  const ST = {set: 'e8', view: 'golden', F: GOLD, k: 4, path: null, raf: 0, playing: false};
+  const ST = {set: 'e8', view: 'golden', F: GOLD, k: 4, raf: 0, wait: 0, playing: false};
   const NAME = {golden: 'the golden fold', tri: 'the triality projection', col: 'the six signed colours', axes: 'coordinate axes', rnd: 'a view at random'};
   const frameOf = (v, n, k) => v === 'golden' ? GOLD : v === 'tri' ? TRI : v === 'col' ? COL : v === 'axes' ? Array.from({length: k}, (_, i) => ax(n, i)) : randomFrame(n, k);
   const measure = F => { const S = SETS[ST.set], N = S.V.length, L2 = dot(S.V[0], S.V[0]), vel = S.V.map(x => 2 * F.reduce((s, u) => s + dot(u, x) ** 2, 0) / L2 - 1).map(v => Math.max(-1, Math.min(1, v)));
@@ -995,7 +995,7 @@ oSet(4); drawJit(); drawE8(); drawSph(); drawCD(3); drawFlow(167);
   function buttons(){ const S = SETS[ST.set], e = ST.set === 'e8';
     $('dvk').max = S.n - 1; $('dvk').value = ST.k; $('dvkv').textContent = `${ST.k} of ${S.n}`; $('dvk').disabled = S.n === 2;
     document.querySelectorAll('[data-dv]').forEach(b => { const v = b.dataset.dv; b.hidden = !e && (v === 'golden' || v === 'tri' || v === 'col'); b.classList.toggle('on', v === ST.view); b.setAttribute('aria-pressed', v === ST.view); }); }
-  function stop(){ cancelAnimationFrame(ST.raf); ST.playing = false; $('dvplay').textContent = 'Keep turning'; $('dvplay').classList.remove('on'); }
+  function stop(){ cancelAnimationFrame(ST.raf); clearTimeout(ST.wait); ST.playing = false; $('dvplay').textContent = 'Keep turning'; $('dvplay').classList.remove('on'); }
   const ease = t => t * t * (3 - 2 * t);
   function go(view, F, done, ms = 2600){ cancelAnimationFrame(ST.raf); ST.view = view; const A = ST.F, same = A.length === F.length && A[0].length === F[0].length; ST.k = F.length;
     if (!same || matchMedia('(prefers-reduced-motion: reduce)').matches) { ST.F = F; draw(); if (done) ST.raf = requestAnimationFrame(done); return; }
@@ -1007,7 +1007,7 @@ oSet(4); drawJit(); drawE8(); drawSph(); drawCD(3); drawFlow(167);
   $('dvk').addEventListener('input', e => { stop(); ST.k = +e.target.value; ST.view = ST.view === 'axes' ? 'axes' : 'rnd'; ST.F = frameOf(ST.view, SETS[ST.set].n, ST.k); draw(); });
   $('dvplay').addEventListener('click', () => { if (ST.playing) { stop(); draw(); return; } ST.playing = true; $('dvplay').textContent = 'Stop'; $('dvplay').classList.add('on');
     const S = SETS[ST.set]; let i = 0; const seq = ST.set === 'e8' && ST.k === 4 ? ['tri', 'rnd', 'golden', 'rnd'] : ['rnd'];
-    const next = () => { if (!ST.playing) return; const v = seq[i++ % seq.length], F = frameOf(v, S.n, ST.k); let t0 = 0; const hold = now => { if (!ST.playing) return; if (!t0) t0 = now; if (now - t0 < 1300) { ST.raf = requestAnimationFrame(hold); return; } next(); }; go(v, F, () => { if (ST.playing) ST.raf = requestAnimationFrame(hold); }, 3600); };
+    const next = () => { if (!ST.playing) return; const v = seq[i++ % seq.length], F = frameOf(v, S.n, ST.k); go(v, F, () => { if (ST.playing) ST.wait = setTimeout(next, 1300); }, 3600); };
     next(); });
   draw();
   // ---------------------------------------------------------------- picture 3: half kept, in every even dimension
