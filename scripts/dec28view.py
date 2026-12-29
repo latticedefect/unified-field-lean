@@ -50,7 +50,8 @@ CITED = {
              ('Dec28/Hysteresis/Bose', ['gas_condenses_at_barrier', 'vacuum_condenses']), ('Dec28/Hysteresis/FluxAverage', ['flux_average']),
              ('Dec28/Hysteresis/HeilmannLieb', ['real_roots', 'no_hole']), ('Dec28/DensityFabric/DensityFabric', ['density_fabric', 'mermin_fabric']),
              ('Dec28/DensityFabric/CriticalLine', ['tempered_real_zero_iff', 'density_tendsto_delta']),
-             ('Dec28/DensityFabric/AllPrimes', ['curve_density_product']), ('Dec28/DensityFabric/TorusLaw', ['jointLaw_tendsto_dirac'])],
+             ('Dec28/DensityFabric/AllPrimes', ['curve_density_product']), ('Dec28/DensityFabric/TorusLaw', ['jointLaw_tendsto_dirac']),
+             ('Dec28/DensityFabric/GibbsDensity', ['density_minimizes', 'minima_hasProd'])],
     'gauge': [('Dec28/FreeTurns/LightAndGluons', ['light_free', 'su2_angle_iff', 'su2_angle_cost']), ('Dec28/CurvatureBite/SharpStep', ['peak_step_sharp', 'steps_sharp', 'gap_after_sharp']),
               ('Dec28/CurvatureBite/Flat', ['light_stays']), ('Dec28/CellDefect/Cell', ['density_glue', 'defect_wins', 'cell_running', 'flat_iff']),
               ('Dec27/ColourClimb/StringAllN', ['tension_all_N']), ('Dec27/WallDrop/OneTwist', ['one_twist']),
@@ -264,7 +265,8 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   is the logarithm of the slope of the free energy drawn here ({{mermin_fabric}}). A tempered prime's gas condenses only on the critical line: on the real axis its factor vanishes
   only at s = ½ ({{tempered_real_zero_iff}}), and there its density is a point mass at the Satake angle ({{density_tendsto_delta}}). Over all the primes at once, the product of an
   elliptic curve's densities continues to the centre and vanishes there to order exactly rank + 1, with no hypothesis ({{curve_density_product}}). At σ → 0 the joint law of every prime's angle, on the torus of all the primes,
-  converges weakly to the point mass at the Satake point ({{jointLaw_tendsto_dirac}}).</p>
+  converges weakly to the point mass at the Satake point ({{jointLaw_tendsto_dirac}}). Each prime's density is the unique minimiser of an entropy plus
+  the gas's energy at its imaginary potential ({{density_minimizes}}), and the minima of all the primes multiply to 1/ζ(2σ) ({{minima_hasProd}}).</p>
   <p class="not">The band is where Ramanujan's bound and the Riemann hypothesis say no wave sits; what is proved here is the shape of the landscape and the joins. The two bounds are theorems of the tree, proved elsewhere. More on its own page:
   <a href="hysteresis.html">hysteresis and condensation</a>.</p>
 </section>
