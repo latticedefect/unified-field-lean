@@ -110,6 +110,7 @@ computation made while reading and not in Lean.
 
 - §2, pp. 3-7: project the data through `Y`: `⟨Z_a1 … Z_am⟩ = [Y Z_a1 … Z_am]`. For `m = 2`, `k = n − 2 = 2` the boundary inequalities do not suffice: `[Y13][Y24]` is fixed, not its two signs (2.1).
 - (5.1), p. 13: `m = 1`: `⟨1⟩, …, ⟨n⟩` has exactly `k` sign flips. **(5.6), p. 14: `m = 2`: `⟨i i+1⟩ > 0` and `⟨12⟩, …, ⟨1n⟩` has exactly `k` sign flips.** (5.13), p. 15: `m = 4`: the same with `⟨123i⟩`.
+- §5, pp. 13-16, is titled "The Amplituhedron As Binary Code". None of the titles arXiv lists under his name (151 on 2026-12-28) has the word "code". In Lean on the zeros of L-functions: `RH.ArkaniHamedJoin.block_flips_two`, `block_flips_four`, `block_word`.
 - (3.9), p. 11: winding number `⌊(k+1)/2⌋` for `m = 2`. Proved for `n = k + m`, checked numerically otherwise.
 - §5.3, p. 18: `k` is the largest number of flips positive data allow. In Lean: `RH.ArkaniHamedJoin.flips_le`. §5.4, pp. 18-19: `Y = C Z` gives the right flips. In Lean, by another proof, for `m = 2` and `m = 4`: `flips_two`, `flips_four`. **The converse, right flips imply `Y = C Z`, is left open there (p. 40).**
 - §6, pp. 19-22: factorization, `k_L + k_R = k − 1`, from the flips.

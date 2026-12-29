@@ -122,6 +122,7 @@ every `n`: the nucleus `[[0, 1], [1, −n]]` and the Milnor lattice of `Σ(2, 3,
 `E₈ ⊕ (E₈ ⊕ U ⊕ U)^(n−1)`, glue to a unimodular form of rank `12n − 2` and signature `(2n − 1, 10n − 1)`, even exactly
 for even `n`, and for `n = 1` it is the lattice of `Bl₉ℙ²` (`milnor_frame_all`, `gompf_split`, `gompf_det`,
 `gompf_one`); the smooth decomposition needs 4-manifolds Mathlib does not have.
+
 ## His k is a Morse index, and his loops are events
 
 For `m = 2` the amplituhedron's sector `k` is read off plane vectors with `⟨i i+1⟩ > 0`: the sequence `⟨12⟩, …, ⟨1n⟩` changes
@@ -136,6 +137,19 @@ most `k` because the data are positive (`flips_le`), at least `k` because the se
 carries one bracket to the other (`plane_bracket`), so off the walls the chain of `n − 2` lenses of the projected data has
 exactly `k` negative squares: `k` is a Morse index (`amplituhedron_index`). The converse, that the flips put a plane in the
 shape, is open in the paper and not in Lean.
+
+**The binary word of a block of zeros.** Section 5 of the same paper is called "The Amplituhedron As Binary Code". On the
+tree's points made from zeros of L-functions (`RH.SyntheticRR.BlockAmplituhedron`), the flips are exactly `k` for every
+window that sees at least `k` of the zeros, wherever no term of the sequence is zero (`RH.ArkaniHamedJoin.block_flips_two`,
+`block_flips_four`), and at `m = 2` each has a meaning. `x ↦ ⟨Y Z_0 Z(x)⟩` is a polynomial orthogonal to the powers below
+`k` for the window's weights on the zeros (`linePoly_orth`). For a window that sees every zero of the piece it has `k + 1`
+real roots, all different, the first zero among them, with a zero of the piece strictly between any two (`block_roots`; no
+condition on the sequence). If no later zero is a root, the letter `j` of the word is a one exactly when a root lies between the
+zeros `j + 1` and `j + 2` (`block_word`), and the chain of lenses of the zeros has exactly `k` negative squares
+(`block_index`). The `k + 1` roots with positive weights make the same point `Y` as all the zeros (`block_same_point`),
+because `Y` holds the moments up to degree `2k`. The roots are Radau's nodes (1880) and the separation is Chebyshev's, Markov's
+and Stieltjes's; both are proved in `RadauNodes.lean`, from one lemma (`no_nonneg_factor`). Nothing here says where the zeros
+are: that they are on the line is an input.
 
 The one-loop amplituhedron at `k = 0` is the tree's `amplituhedron 2 2 Z` (`oneLoop_line`, `oneLoop_poles`). For four particles
 at any number of loops each loop is a point of a real space-time of signature `(2, 2)`, and the bracket of two loops is the

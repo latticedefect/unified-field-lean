@@ -15592,3 +15592,6 @@ import Vendor.Whole.Dec28.ArkaniHamed.LoopLight
 import Vendor.Whole.Dec28.ArkaniHamed.ArkaniHamedJoin
 import Vendor.Whole.Dec28.ArkaniHamed.FlipCount
 import Vendor.Whole.Dec28.ArkaniHamed.HelicityIndex
+import Vendor.Whole.Dec28.ArkaniHamed.RadauNodes
+import Vendor.Whole.Dec28.ArkaniHamed.BlockFlips
+import Vendor.Whole.Dec28.ArkaniHamed.BlockIndex

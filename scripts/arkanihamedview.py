@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """scripts/arkanihamedview.py — write dag/viewer/arkanihamed.html: Arkani-Hamed's work, paper by paper, against the tree.
 
-Tom 2026-12-28: "should we dig in deep into Nima's work and do a through deep dive page on the viewer and start to link more stuff", "you need to read
+The word of a block of zeros is Tom's "Wire it" of the same day. Tom 2026-12-28: "should we dig in deep into Nima's work and do a through deep dive page on the viewer and start to link more stuff", "you need to read
 nima's important work in full", "lets get the important one and work we can come back to the other ones later". Ten papers were read whole that day; the
 readings are literature/papers/arkanihamed_reading_notes.md, with the list of the ones not read yet. The shapes themselves are drawn on amplituhedron.html.
-The four figures are computed in the page and each is checked there against the theorem it shows. The frame, the reading of the Lean and the check of the
+The five figures are computed in the page and each is checked there against the theorem it shows. The frame, the reading of the Lean and the check of the
 axioms are scripts/notepage.py; the words for how a paper and a theorem meet are scripts/overlaptable.py's. Run from the repo root with /usr/bin/python3;
 `--axioms` asks Lean again."""
 import html
@@ -19,6 +19,8 @@ CITED = [(JOIN, ['height_eq', 'helicity_is_index', 'oneLoop_line', 'oneLoop_pole
                  'frieze_rule', 'golden_u']),
          ('Dec28/ArkaniHamed/FlipCount', ['flips_le', 'le_flips', 'mem_closure_posMinors', 'flips_two', 'flips_four', 'amplituhedron_flips_two', 'amplituhedron_flips_four', 'plane_bracket',
                                           'hypotheses_met']),
+         ('Dec28/ArkaniHamed/BlockFlips', ['block_flips_two', 'block_flips_four', 'linePoly_orth', 'block_roots', 'block_word', 'block_same_point', 'word_met']), ('Dec28/ArkaniHamed/BlockIndex', ['block_index']),
+         ('Dec28/ArkaniHamed/RadauNodes', ['no_nonneg_factor', 'orth_between', 'quadrature']), ('Dec27/SyntheticRR/BlockAmplituhedron', ['block_mem_amplituhedron']),
          ('Dec28/ArkaniHamed/HelicityIndex', ['amplituhedron_index', 'mem_amplituhedron_index']), ('Dec28/ArkaniHamed/LoopLight', ['loop_eq_interval', 'loops_meet_iff']), (PG + 'LensSturm', ['chain_index_heights']), (PG + 'LensIndex', ['tri_index_one']), (PG + 'LensLaps', ['lap_index']),
          (PG + 'Amplituhedron', ['finrank_of_mem', 'bracket_four_nonneg', 'form_eq']), (PG + 'PenroseLightCone', ['bracket_eq_interval', 'positive_never_light', 'amp_eq_interval']),
          (PG + 'Wavefunction', ['residue_tendsto']), (PG + 'Cosmohedron', ['cosmohedron_eq_convexHull', 'cosmohedron_faces']),
@@ -42,6 +44,7 @@ PAPERS = [
         ('(5.13), §5.4', 'the same for m = 4, the physical case', ['flips_four', 'amplituhedron_flips_four'], 'same', ''),
         ('(5.20)', 'positive data allow no more than k flips', ['flips_le'], 'same', ''),
         ('(5.6)', 'the flips are k', ['height_eq', 'amplituhedron_index'], 'obj', 'the tree also counts them as negative squares of a chain of lenses, for m = 2'),
+        ('§5', '“The Amplituhedron As Binary Code”: seen through one of its points, the shape is a row of signs', ['block_flips_two', 'block_word'], 'obj', 'at zeros of L-functions, where each flip marks a root'),
         ('p. 26', 'one loop is an m = 2 tree shape', ['oneLoop_line'], 'same', 'at k = 0')],
      'This is where the two bodies of work touch most directly. That every point of the shape has the right flips is now a theorem on both sides. The paper leaves the converse open, and it is not in the tree either.'),
     ('Cosmological Polytopes and the Wavefunction of the Universe', 'with Benincasa and Postnikov, 2017', '1709.02813', [
@@ -119,6 +122,21 @@ BODY = r'''
   <p class="lede">The row of lenses of a triangulated polygon, once round, has exactly one negative square ({{tri_index_one}}), and m times round it has m ({{lap_index}}).</p>
 </section>
 
+<section id="word-s">
+  <h2>The amplituhedron as binary code, on the zeros</h2>
+  <p class="lede">“The Amplituhedron As Binary Code” is the title of section 5 of the paper of 2017. Look at the shape through one of its points and everything else falls on a line: what is left is a row of signs, a word in two letters, with a one wherever the sign flips. Where no sign is missing, the word has k ones.</p>
+  <p class="lede">The tree has points of this shape made from zeros of L-functions. Take some zeros in order, weigh each by how strongly a window sees it, and the sums of the weights times powers of the heights are a point Y ({{block_mem_amplituhedron}}). The weights are never negative because the zeros are on the critical line. So the word of
+  the zeros has exactly k ones too, wherever no term of the row is zero ({{block_flips_two}}; for m = 4, {{block_flips_four}}).</p>
+  <p class="lede">Here the ones can be read, when the window sees every zero that was taken. Slide the second point along the line and the row of signs becomes one polynomial, at right angles to all the lower powers ({{linePoly_orth}}). It has k + 1 roots, all real and all different: the first zero, and k others. Between any two of them there is a zero of the L-functions ({{block_roots}}).
+  <b>A one in the word marks a gap between neighbouring zeros that holds a root, and a nought a gap that does not</b> ({{block_word}}), as long as no zero after the first is itself a root.</p>
+  <p class="lede">And the roots are enough. Give the k + 1 of them the right positive weights, throw all the zeros away, and the point Y is the same ({{block_same_point}}).</p>
+  <div class="controls"><label for="wn">zeros of ζ</label> <input id="wn" type="range" min="4" max="10" value="9"> <span id="wnv" class="mono"></span> <label for="wk">k</label> <input id="wk" type="range" min="0" max="5" value="3"> <span id="wkv" class="mono"></span> <button class="btn" id="wr" type="button">other weights</button></div>
+  <div class="card" id="wordp" style="overflow-x:auto"></div>
+  <div class="card" id="wordt" style="overflow-x:auto"></div>
+  <p class="note">The heights are the first zeros of ζ. The weights are drawn at random here; in the theorems they are the window's. The roots are the eigenvalues of a k × k matrix built from the zeros and weights, and the word is read from determinants, so the two are found separately.</p>
+  <p class="not"><b>This says nothing new about where the zeros are.</b> That they are on the line goes in at the start. The roots are Radau's points of 1880, and that such roots lie between the nodes is Chebyshev's, Markov's and Stieltjes's. What is joined is that they are the letters of his word.</p>
+</section>
+
 <section id="loop-s">
   <h2>Loops are points of space-time</h2>
   <p class="lede">The amplituhedron page used to say that everything in the tree is for tree diagrams. That was wrong. With one loop and k = 0 the shape is a set of lines in twistor space, and it is the tree's own definition with k = 2 and m = 2: every point of it is a line ({{oneLoop_line}}), and the loop's poles are
@@ -167,7 +185,7 @@ BODY = r'''
   <h2>What is missing</h2>
   <ul class="open">
     <li><b>The converse of the count.</b> That neighbouring areas above zero and k flips put a point in the amplituhedron. The paper of 2017 leaves it open, and it is not in the tree.</li>
-    <li><b>The walls.</b> The count is for points where none of the areas in the row is zero. For m = 4 there is the count and no chain of lenses.</li>
+    <li><b>The walls.</b> The count is for points where none of the areas in the row is zero. For m = 4 there is the count and no chain of lenses. On the zeros: whether a later zero is ever one of the roots.</li>
     <li><b>Time from the polytope.</b> For one tree diagram: the integral over the dual cone equals the wavefunction the tree defines. It is a finite statement, and the letter of November gives the argument.</li>
     <li><b>The wavefunction from the cosmohedron.</b> The recipe with two poles for each face, for every polygon. Our list had asked for the wavefunction as the cosmohedron's own form, and the authors say it is not.</li>
     <li><b>The u equations for every polygon.</b> Only the pentagon's is proved here. The figure above checks the others up to eight sides by arithmetic.</li>
@@ -210,6 +228,20 @@ function showFlips(){ const z = ARR, n = z.length, K = n - 2, br = (i, j) => z[i
 function kmax(){ const n = +$('fn').value; $('fk').max = n - 2; if (+$('fk').value > n - 2) $('fk').value = n - 2; }
 $('fn').addEventListener('input', () => { kmax(); drawArrows(); }); $('fk').addEventListener('input', drawArrows); $('fr').addEventListener('click', drawArrows);
 
+// ---- 1b. the word of the first zeros of ζ: signs from determinants of moments, roots from the eigenvalues of the Jacobi matrix of the weights (t - t0) w
+const ZZ = [14.134725142, 21.022039639, 25.010857580, 30.424876126, 32.935061588, 37.586178159, 40.918719012, 43.327073281, 48.005150881, 49.773832478]; let WW = ZZ.map(() => .3 + Math.random());
+function drawWord(){ const n = +$('wn').value, k = +$('wk').value, mid = (ZZ[0] + ZZ[n - 1]) / 2, half = (ZZ[n - 1] - ZZ[0]) / 2, t = ZZ.slice(0, n).map(x => (x - mid) / half), w = WW.slice(0, n), pw = (x, d) => Array.from({length: d}, (_, i) => x ** i), mom = (T, V) => Array.from({length: k}, (_, a) => pw(0, k + 2).map((_, i) => T.reduce((s, x, j) => s + V[j] * x ** (a + i), 0)));
+  const Y = mom(t, w), row = t.slice(1).map(x => detN([...Y, pw(t[0], k + 2), pw(x, k + 2)])), word = row.slice(1).map((v, j) => +(v * row[j] < 0));
+  const mu = t.map((x, j) => w[j] * (x - t[0])), ip = (f, g) => mu.reduce((s, m, j) => s + m * f[j] * g[j], 0), al = [], be = []; let p0 = t.map(() => 0), p1 = t.map(() => 1), h0 = 1; for (let i = 0; i < k; i++){ const h = ip(p1, p1), a = ip(p1, p1.map((v, j) => v * t[j])) / h, b = i ? h / h0 : 0; al.push(a); if (i) be.push(Math.sqrt(b)); const p2 = t.map((x, j) => (x - a) * p1[j] - b * p0[j]); p0 = p1; p1 = p2; h0 = h; }
+  const free = k ? eig(al.map((a, i) => al.map((_, j) => i === j ? a : Math.abs(i - j) === 1 ? be[Math.min(i, j)] : 0))).sort((a, b) => a - b) : [], R = [t[0], ...free], V = R.map((r, i) => t.reduce((s, x, j) => s + w[j] * R.reduce((q, y, l) => l === i ? q : q * (x - y) / (r - y), 1), 0)), Y2 = mom(R, V), diff = Math.max(0, ...Y.flatMap((q, a) => q.map((v, i) => Math.abs(v - Y2[a][i])))) / w.reduce((a, b) => a + b);
+  const has = t.slice(2).map((x, j) => +free.some(r => r > t[j + 1] && r < x)), ones = word.reduce((a, b) => a + b, 0), un = x => mid + half * x; $('wnv').textContent = n; $('wkv').textContent = k;
+  $('wordt').dataset.bad = +(ones !== k || word.join() !== has.join() || diff > 1e-8 || V.some(v => !(v > 0)));
+  const S = 760, X = x => 40 + (x + 1) / 2 * (S - 80), wm = Math.max(...w), vm = Math.max(...V);
+  $('wordp').innerHTML = `<svg viewBox="0 0 ${S} 190" style="min-width:560px" role="img" aria-label="zeros on a line, the roots between them, and the word"><path d="M20,120H${S - 20}" stroke="var(--line)" stroke-width="1.5"/>${word.map((b, j) => `<rect x="${X(t[j + 1]).toFixed(1)}" y="20" width="${(X(t[j + 2]) - X(t[j + 1])).toFixed(1)}" height="100" fill="var(${b ? '--s2' : '--line'})" opacity="${b ? .16 : .12}"/><text x="${((X(t[j + 1]) + X(t[j + 2])) / 2).toFixed(1)}" y="46" text-anchor="middle" font-size="22" font-family="ui-monospace,monospace" fill="var(${b ? '--s2' : '--muted'})">${b}</text>`).join('')}${t.map((x, j) => `<circle cx="${X(x).toFixed(1)}" cy="120" r="${(4 + 5 * w[j] / wm).toFixed(1)}" fill="var(--s1)"/><text x="${X(x).toFixed(1)}" y="${j % 2 ? 160 : 146}" text-anchor="middle" font-size="11.5" fill="var(--muted)">${ZZ[j].toFixed(2)}</text>`).join('')}${R.map((r, i) => `<path d="M${X(r).toFixed(1)},${(120 - 14 - 34 * V[i] / vm).toFixed(1)}V126" stroke="var(--s2)" stroke-width="3" stroke-linecap="round"/>`).join('')}<circle cx="48" cy="180" r="5" fill="var(--s1)"/><text x="60" y="184" font-size="12.5" fill="var(--ink)">a zero of ζ, its size the weight</text><path d="M290,186V173" stroke="var(--s2)" stroke-width="3" stroke-linecap="round"/><text x="300" y="184" font-size="12.5" fill="var(--ink)">a root, its height the weight</text></svg>`;
+  $('wordt').innerHTML = `<div class="kv"><span>the word, from the signs of ${n - 1} determinants</span><b class="mono">${word.join(' ') || '·'}</b><span>gaps that hold a root, from the eigenvalues</span><b class="mono">${has.join(' ') || '·'}</b><span>the ${k + 1} roots</span><b class="mono">${R.map(r => un(r).toFixed(3)).join(', ')}</b><span>${k ? `largest difference between the ${k * (k + 2)} entries of Y from ${n} zeros and from ${k + 1} root${k ? 's' : ''}, over the total weight` : 'at k = 0 the point has no rows'}</span><b class="mono">${k ? diff.toExponential(1) : '·'}</b></div>`; }
+function wmax(){ const n = +$('wn').value, m = Math.min(5, n - 2); $('wk').max = m; if (+$('wk').value > m) $('wk').value = m; }
+$('wn').addEventListener('input', () => { wmax(); drawWord(); }); $('wk').addEventListener('input', drawWord); $('wr').addEventListener('click', () => { WW = ZZ.map(() => .05 + Math.random() ** 2); drawWord(); });
+
 // ---- 2. three loops of the four-particle amplitude: (x, y) and (z, w); the bracket of a pair as a 4 × 4 determinant and as an interval
 const LP = [[.8, 1.1, 3, 2.7], [2, 2.1, 1.9, 1.6], [3.2, 2.9, .8, .9]], LC = ['--s1', '--s2', '--ink'];
 const rows4 = q => [[1, q[0], 0, -q[3]], [0, q[1], 1, q[2]]], pt4 = q => [q[0], -q[3], q[1], -q[2]], itv = (p, q) => (q[0] - p[0]) * (q[3] - p[3]) + (q[1] - p[1]) * (q[2] - p[2]);
@@ -235,7 +267,7 @@ function drawU(){ const n = +$('un').value, all = tri(0, n - 1); UI %= all.lengt
   $('unv').textContent = n; $('ur').classList.toggle('on', REG); $('utab').dataset.bad = bad;
   $('utab').innerHTML = `<table class="n"><tr><th>diagonal</th><th>minor</th><th>u</th><th>u + product of the crossing u’s</th></tr>${dg.map((d, i) => { const q = uf(d), g = REG ? 1 : gcd(q[0], q[1]); return `<tr><td>${d[0] + 1}–${d[1] + 1}</td><td>${REG ? D(...d).toFixed(3) : D(...d)}</td><td>${REG ? u[i].toFixed(4) : q[0] / g + '/' + q[1] / g}</td><td>${+sum[i].toFixed(9)}</td></tr>`; }).join('')}</table><p class="note" style="margin:10px 0 0">${REG ? (n === 5 ? '1/φ = 0.6180.' : 'The regular polygon, for comparison: its minors are not whole.') : `Triangulation ${UI + 1} of ${all.length}. The diagonals that were cut have minor 1.`}</p>`; }
 $('un').addEventListener('input', () => { UI = 0; drawU(); }); $('ut').addEventListener('click', () => { if (REG) REG = false; else UI++; drawU(); }); $('ur').addEventListener('click', () => { REG = !REG; drawU(); });
-kmax(); drawArrows(); drawLoops(); drawTime(); drawU();
+kmax(); drawArrows(); wmax(); drawWord(); drawLoops(); drawTime(); drawU();
 '''
 
 
@@ -243,10 +275,11 @@ def main():
     J = W + JOIN + '.lean'
     need(W + 'Dec28/ArkaniHamed/LoopLight.lean', 'interval (x, -w, y, -z) (x\', -w\', y\', -z\')')
     need(W + 'Dec28/ArkaniHamed/HelicityIndex.lean', 'HasNeg (chainOp (lens (nrm (planeData (C * Z) Z))) K) k')
+    need(W + 'Dec28/ArkaniHamed/BlockFlips.lean', 'point r v k 2 = point (ords M y) (wts M g y) k 2', 'j ∈ word (seq (ords M y) (wts M g y) k) K ↔')
     need(J, '1 / 2 + poissonK (Real.exp (-ε)) 0 / 2', 'def lens (z : ℕ → ℝ × ℝ) (j : ℕ) : ℝ := brk (z j) (z (j + 2))')
     need('literature/papers/arkanihamed_reading_notes.md', '## Unwinding the Amplituhedron in Binary', '## Cosmohedra', '## To come back to')
     body = O.CSS + BODY.replace('__PAPERS__', papers()).replace('__LATER__', LATER)
-    N.build('arkanihamed', 'Arkani-Hamed', CITED, body, SCRIPT, [('flip-s', 'k as a Morse index'), ('loop-s', 'Loops'), ('time-s', 'Half of time'), ('u-s', 'The string’s space'), ('kerr-s', 'Where the match stops'),
+    N.build('arkanihamed', 'Arkani-Hamed', CITED, body, SCRIPT, [('flip-s', 'k as a Morse index'), ('word-s', 'The binary word of the zeros'), ('loop-s', 'Loops'), ('time-s', 'Half of time'), ('u-s', 'The string’s space'), ('kerr-s', 'Where the match stops'),
                                                                 ('papers-s', 'Paper by paper'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], {})
 
 

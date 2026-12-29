@@ -262,7 +262,9 @@ nonnegative locality brackets (`RH.SyntheticRR.BlockAmplituhedron.block_amplituh
 `block_bracket_four_nonneg`). Its canonical form, the tree's `Tri.form` on the conic through the zeros, is the fan
 over the dual polygon, every pole an edge (`RH.SyntheticRR.BlockCanonical.canonical_eq_dual`); at a window's moment
 point every edge is a moment of a quadratic that is `≥ 0` at the zeros, so for such a window the canonical form of
-every block is positive (`block_canonical_pos`).
+every block is positive (`block_canonical_pos`). Such a point has exactly `k` sign flips, and they mark the gaps between zeros
+that hold a root of the window's orthogonal polynomial (`RH.ArkaniHamedJoin.block_flips_two`, `block_word`; [the binary
+word](positive-geometry.md#his-k-is-a-morse-index-and-his-loops-are-events)).
 
 At `m = 4` the piece spans the cyclic polytope on the degree-4 moment curve; each facet is the moment of the quartic
 vanishing at two pairs of consecutive zeros, which keeps one sign at the other zeros (Gale's evenness), so the

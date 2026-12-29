@@ -11,11 +11,15 @@
 -- module Vendor/Whole/Dec26/GrassmannCluster/GrassmannE8.lean f3e457ea09dfb4b4
 -- module Vendor/Whole/Dec26/GrassmannCluster/Triality.lean e11865b741e16fba
 -- module Vendor/Whole/Dec27/SyntheticRR/BCFWFour.lean 0a66ec4c79e3704f
+-- module Vendor/Whole/Dec27/SyntheticRR/BlockAmplituhedron.lean 38dfa968636cc2f4
 -- module Vendor/Whole/Dec27/SyntheticRR/PositiveFour.lean fc1c3ed3e748fec7
 -- module Vendor/Whole/Dec28/ArkaniHamed/ArkaniHamedJoin.lean ca3b262b2e086cf8
+-- module Vendor/Whole/Dec28/ArkaniHamed/BlockFlips.lean b86fd6cf02e17c5b
+-- module Vendor/Whole/Dec28/ArkaniHamed/BlockIndex.lean 05b210d35b973c9c
 -- module Vendor/Whole/Dec28/ArkaniHamed/FlipCount.lean fc55a0d914bd801c
 -- module Vendor/Whole/Dec28/ArkaniHamed/HelicityIndex.lean 129871ecc322c116
 -- module Vendor/Whole/Dec28/ArkaniHamed/LoopLight.lean 235f84688f7e2dc0
+-- module Vendor/Whole/Dec28/ArkaniHamed/RadauNodes.lean adf2f5efe4fddd55
 -- module Vendor/Whole/Dec28/DensityFabric/DoublingDefect.lean abbd90d18c68cbcb
 -- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean a30f20c3f20b15ca
 'RH.ArkaniHamedJoin.height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -38,6 +42,18 @@
 'RH.ArkaniHamedJoin.amplituhedron_flips_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.plane_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.hypotheses_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.block_flips_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.block_flips_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.linePoly_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.block_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.block_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.block_same_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.word_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.block_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.no_nonneg_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.orth_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SyntheticRR.BlockAmplituhedron.block_mem_amplituhedron' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.amplituhedron_index' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.mem_amplituhedron_index' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.loop_eq_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -67,4 +83,4 @@
 'RH.GrassmannCluster.gr36_star' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.gr47_typeE6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.gr38_typeE8' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 16373 MB, largest Lean process 10345 MB, 19 s compiling, done
+memguard: lowest available 15328 MB, largest Lean process 12399 MB, 21 s compiling, done
