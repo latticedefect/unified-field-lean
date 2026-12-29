@@ -15618,6 +15618,7 @@ import Vendor.Whole.Dec28.ArkaniHamed.BlockIndex
 import Vendor.Whole.Dec28.ArkaniHamed.BlockFlipsFour
 import Vendor.Whole.Dec29.DedekindSum.Reciprocity
 import Vendor.Whole.Dec29.DedekindSum.Formula
+import Vendor.Whole.Dec29.DrumWalls.DrumWalls
 import Vendor.Whole.Dec29.EraKnot.LogDelta
 import Vendor.Whole.Dec29.EraKnot.Words
 import Vendor.Whole.Dec29.EraKnot.EraKnot
@@ -15700,6 +15701,16 @@ import Vendor.Whole.Dec29.WeilFamily.LAdicPassageProof
 import Vendor.Whole.Dec29.WeilFamily.Axioms.LAdicPassageProof
 import Vendor.Whole.Dec29.WeilFamily.HypersurfaceSmooth
 import Vendor.Whole.Dec29.WeilFamily.Axioms.HypersurfaceSmooth
+import Vendor.Whole.Dec29.WeilES.EisensteinWeights
+import Vendor.Whole.Dec29.WeilES.FourthMoment
+import Vendor.Whole.Dec29.WeilES.TowerOne
+import Vendor.Whole.Dec29.WeilES.EichlerShimura12
+import Vendor.Whole.Dec29.WeilES.DeuringSelberg
+import Vendor.Whole.Dec29.WeilES.Axioms.EisensteinWeights
+import Vendor.Whole.Dec29.WeilES.Axioms.FourthMoment
+import Vendor.Whole.Dec29.WeilES.Axioms.TowerOne
+import Vendor.Whole.Dec29.WeilES.Axioms.EichlerShimura12
+import Vendor.Whole.Dec29.WeilES.Axioms.DeuringSelberg
 import Vendor.Whole.Dec29.WeilModel.Setup
 import Vendor.Whole.Dec29.WeilModel.ChartPoints
 import Vendor.Whole.Dec29.WeilModel.Affine
