@@ -1,6 +1,6 @@
-import Vendor.Whole.Dec29.DrumWalls.NodesBlock
+import Vendor.Whole.Dec29.DrumWalls.ShearTurns
 
-/-! The axioms of the drums and walls on the pairs of contacts (`RH.DrumWalls`). -/
+/-! The axioms of the drums and walls on the pairs of contacts, why nodes block, and the shears that turn the cell (`RH.DrumWalls`). -/
 
 #print axioms RH.DrumWalls.move_mem
 #print axioms RH.DrumWalls.neg_mem
@@ -52,3 +52,48 @@ import Vendor.Whole.Dec29.DrumWalls.NodesBlock
 #print axioms RH.DrumWalls.turns_fix_seven
 #print axioms RH.DrumWalls.turns_fix_dim
 #print axioms RH.DrumWalls.turns_fix_reach
+#print axioms RH.DrumWalls.red_mul
+#print axioms RH.DrumWalls.red_det
+#print axioms RH.DrumWalls.det1_mul
+#print axioms RH.DrumWalls.turn_exists
+#print axioms RH.DrumWalls.turn_mul
+#print axioms RH.DrumWalls.faithful
+#print axioms RH.DrumWalls.move_lin
+#print axioms RH.DrumWalls.turnOf_spec
+#print axioms RH.DrumWalls.turnOf_rot
+#print axioms RH.DrumWalls.turnOf_lin
+#print axioms RH.DrumWalls.turnOf_mul
+#print axioms RH.DrumWalls.det_shT
+#print axioms RH.DrumWalls.det_shR
+#print axioms RH.DrumWalls.shears_turn
+#print axioms RH.DrumWalls.turnOf_one
+#print axioms RH.DrumWalls.det1_pow
+#print axioms RH.DrumWalls.turnOf_pow
+#print axioms RH.DrumWalls.words
+#print axioms RH.DrumWalls.onto_turns
+#print axioms RH.DrumWalls.zero_swap
+#print axioms RH.DrumWalls.stretch_flip
+#print axioms RH.DrumWalls.sign_qT
+#print axioms RH.DrumWalls.sign_qR
+#print axioms RH.DrumWalls.shear_flips
+#print axioms RH.DrumWalls.par_add
+#print axioms RH.DrumWalls.par_sub
+#print axioms RH.DrumWalls.par_nat
+#print axioms RH.DrumWalls.chi1_mul
+#print axioms RH.DrumWalls.chi1_one
+#print axioms RH.DrumWalls.chi1_pow
+#print axioms RH.DrumWalls.chi1_qT
+#print axioms RH.DrumWalls.chi1_qR
+#print axioms RH.DrumWalls.shT_pow
+#print axioms RH.DrumWalls.shR_pow
+#print axioms RH.DrumWalls.era_pair
+#print axioms RH.DrumWalls.cycle_parity
+#print axioms RH.DrumWalls.cycle_stage
+#print axioms RH.DrumWalls.R_comp
+#print axioms RH.DrumWalls.R_one
+#print axioms RH.DrumWalls.fix_pow
+#print axioms RH.DrumWalls.chi3_qT
+#print axioms RH.DrumWalls.chi3_qR
+#print axioms RH.DrumWalls.shears_fix_seven
+#print axioms RH.DrumWalls.shears_fix_dim
+#print axioms RH.DrumWalls.cycle_fixes

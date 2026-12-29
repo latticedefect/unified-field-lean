@@ -183,7 +183,7 @@ table.cd th{{color:var(--muted);font-weight:600}}
   themselves or to minus themselves (standing_iff), and the three signed ones are 3 + 2 + 2 = 7 of the 36 (seven_standing), the seven of
   <span class="mono">ringing_seven</span>. The other 29 pinned dimensions are carried into each other by the moves, so they do not keep their nodes in place: none of them is a standing wave of any sign (not_standing); the
   five standing waves without a sign reach the wall.
-  Proved in Lean, 50 theorems with the next paragraph's, standard axioms. Below, everything is computed in your browser from the same definitions: the moves, the characters, the dimensions by
+  Proved in Lean, 95 theorems with the next two paragraphs', standard axioms. Below, everything is computed in your browser from the same definitions: the moves, the characters, the dimensions by
   the trace, the walls by the sums of the characters of the moves from one contact to another.</p>
   <p class="lede"><b>Why nodes block, and what they do not explain.</b> The coupling is the exchange with the neighbours (Tom's rule of 13 December,
   <span class="mono">RH.ExchangeCoupling</span>), and a cell exchanges through its twelve contacts, its windows. Take any rule that reads off a pattern what each window
@@ -193,6 +193,13 @@ table.cd th{{color:var(--muted);font-weight:600}}
   is not the nodes' seven. The patterns that every turn of the cube leaves in place, the turns the two shears make, are 5 + 2 = 7: the five with no sign and the two
   handed ones (turns_fix_seven, turns_fix_dim). If light is the turning, those are the seven that take no part in it, and five of them reach the walls (turns_fix_reach).
   That is the seven of the note of 12 September 2026, not the seven of <span class="mono">ringing_seven</span>.</p>
+  <p class="lede"><b>The billiard's shears turn the cell, and the geometry changes.</b> Read modulo 4, a matrix of determinant one permutes the six points of the line
+  over ℤ/4, and those are the cube's six faces, so every matrix of the billiard turns the cube, products to products (<a href="../../Vendor/Whole/Dec29/DrumWalls/ShearTurns.lean">turnOf_mul</a>),
+  and every one of the 24 turns is a product of the two shears (onto_turns). The shear (1 1; 0 1) is the quarter turn about x, (1 0; 1 1) the quarter turn about y
+  (shears_turn). Each shear carries the jitterbug's cell at the stage t onto the cell at the stage 1/t, t times larger, contact to contact (shear_flips): the icosahedron
+  at φ to the icosahedron at 1/φ. A cycle of the billiard comes back to its own stage when its linking number with the trefoil is even, and goes to 1/t when it is odd
+  (cycle_parity, cycle_stage). Only the cuboctahedron, t = 1, is its own reciprocal: there the shears are the cube's 24 turns, the patterns both leave in place are
+  the seven of the paragraph above (shears_fix_seven, shears_fix_dim), and every cycle leaves them in place (cycle_fixes).</p>
   <div class="controls"><div class="ctl"><label for="dwk">kind</label><select id="dwk" class="btn"></select></div>
     <div class="ctl"><label for="dwb">ripple out at</label><select id="dwb" class="btn"></select></div></div>
   <div class="grid2"><div class="chart"><h4>The pattern of that kind made from one ripple, read from the contact it came in at</h4><div id="dwpic"></div></div>

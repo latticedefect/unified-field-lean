@@ -8146,3 +8146,20 @@ Stop at the first `j` with `a_j < 1/16`. Every step before it starts at `a ≥ 1
 **What it teaches.** The Migdal–Kadanoff comparison has a window. Above `a = 1/16` the flow is slower than the true theory and the step has the right sign. Below, it collapses doubly exponentially, while a 4D blocking only doubles the mass, so the big table is the more impure. The chain from the passage has to hand over to a strong-coupling bound at the crossover. The flat end, where the tree's crude bound `1536 ε` works, lies past the line. For `U(1)` the weak-coupling flow is marginal, so it never reaches the line and there is no stop.
 
 **Triviality, and what is open.** `chain_to` is SameTable's induction. The rates theorems are a limit, an exponential beating a constant, and `mk_outruns_iff` is arithmetic. The rate hypotheses are the leading tubes, named, not proved. Open: `Purer` above the line, the stopped weight's box at influence up to `1/4`, and the compression.
+
+## 261. The billiard's shears turn the cell: each carries the stage `t` to `1/t`, and at the cuboctahedron they are the cube's 24 turns, fixing seven, 2026-12-29
+
+Tom: "Prove the shear. Lean: the billiard's two shears turn the contacts as the cube's 24 turns, fixing that seven"; then, while it ran, "you do realize the geometry changes with every cycle it goes up", "no I'm just saying it changes". `Vendor/Whole/Dec29/DrumWalls/ShearTurns.lean`, `RH.DrumWalls`, 45 theorems (95 in the folder's `Axioms.lean`), standard, built under memguard. On unfold.html, panel 7.
+
+**What was there.** `shT`, `shR`, `Am`, `Pm`, `cq` (`RH.DedekindSum`, `RH.GravityLaw.ClassicalLimit`); `cq_floor`, `turns_Pm`, `era_dedekind`, `ghys_dedekind` (233, 235, 236); `stretch`, `moveR`, `stretch_move`, `stretch_stage`, `jitterbug_half_turn` (the jitterbug's mirror is a half-turn, `t · P(1/t)`); 259 and 260. My earlier "the twist is the shear" was a Python run (Tom: "that was a bullshit simulation"); this replaces it.
+
+**In Lean.**
+- `red`, `det4`, `Det1`, `face` (the six points of `P¹(ℤ/4)` as the six faces), `img`, `lin`; finite checks `turn_exists`, `turn_mul`, `faithful`; **`turnOf`**, `turnOf_rot`, **`turnOf_mul`**, `turnOf_pow`, `turnOf_one`.
+- `qT`, `qR`; **`shears_turn`** (quarter turns about `x` and `y`); `words`; **`onto_turns`**.
+- `zero_swap`, **`stretch_flip`** (every move reversing the order of the axes carries `stretch t c` to `t · stretch (1/t)` of the moved contact); **`shear_flips`** (on `Jitterbug.P` too).
+- `par`, `era_pair` (`Am a · Am b = shT^a · shR^b`), **`cycle_parity`** (the sign of a cycle's turn is `(−1)^k`, `k` the alternating era sum), **`cycle_stage`**.
+- `R_comp`, `fix_pow`, **`shears_fix_seven`**, `shears_fix_dim`, **`cycle_fixes`**.
+
+**What it teaches.** The billiard and the jitterbug are one motion read twice: a shear is a quarter turn of the cube, and a quarter turn is the jitterbug run through its middle, stage `t` to stage `1/t`. Every shear changes the geometry; a cycle returns to its stage exactly when its knotting with the trefoil is even, the parity of the number Dedekind's formula reads off the matrix (Rademacher's function mod 2). Only the cuboctahedron is its own reciprocal, and only there are the shears symmetries of one cell, the 24 turns with their seven fixed patterns.
+
+**Triviality, and what it does not say.** The finite checks are kernel `decide` over the 256 matrices mod 4 and the 48 moves; multiplicativity, the flip and the parity are proved from them. `SL₂(ℤ) → PSL₂(ℤ/4) ≅ S₄` is classical; the face labelling is chosen so that `shT`, `shR` are rotations. **Not here:** "going up" a ladder (the next shell, or `8 → 16 → 24`); which seven is physical; the measured 137.036.

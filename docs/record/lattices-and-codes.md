@@ -320,6 +320,15 @@ in place are `5 + 2 = 7`, the five with no sign and the two handed ones (`turns_
 reach the walls (`turns_fix_reach`). That is the seven of the note of 2026-09-12, not the seven of `ringing_seven`: the
 two readings of `144 − 7` use different sevens.
 
+**The billiard's shears turn the cell.** Read modulo 4, a matrix of determinant one permutes the six points of the line
+over `ℤ/4`, the cube's six faces, so every matrix of the billiard turns the cube, products to products
+(`RH.DrumWalls.turnOf_mul`), and the 24 turns are products of the two shears (`onto_turns`); `(1 1; 0 1)` is the
+quarter turn about `x`, `(1 0; 1 1)` about `y` (`shears_turn`). Each shear carries the jitterbug's cell at the stage `t`
+onto the cell at `1/t`, `t` times larger, contact to contact (`shear_flips`, `stretch_flip`). A cycle comes back to its
+stage when its linking number with the trefoil is even and goes to `1/t` when it is odd (`cycle_parity`, `cycle_stage`).
+Only `t = 1` is kept: at the cuboctahedron the patterns both shears fix are the turning seven (`shears_fix_seven`), and
+every cycle fixes them (`cycle_fixes`).
+
 ## Objects the tree had written twice
 
 A scan found pairs of definitions in bodies of work that never cited each other, and proved them equal: the 't Hooft
