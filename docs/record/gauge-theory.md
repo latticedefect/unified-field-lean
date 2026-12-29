@@ -49,7 +49,7 @@ vacuum, the next is the lightest glueball, and the gap is the distance between t
 
 **Strong coupling.** The points are spread over the sphere. A tube of colour costs a fixed amount for each link, so the lightest thing
 is the smallest closed tube, four links round one plaquette (`mass_four_links`). Doubling a box costs `e^{−m a}`, one glueball going once
-round it. The gap is proved here, in every volume, for SU(2) up to `β = 11/25`, for SU(3) up to `2/21` and for every SU(N) up to `1/14`.
+round it. The gap is proved here, in every volume, for SU(2) up to `β = 11/25`, for SU(3) up to `2/21`, for every odd `N` up to `1/(7(1 + cos(π/N)))` and for every SU(N) up to `1/14`.
 
 **Towards weak coupling.** The points gather round the identity and the sphere looks flat. What is left of its curvature is that turns do
 not commute. Light has the flat part and not this. The glueball grows in lattice units while its physical size stays, so the gap in
@@ -139,7 +139,7 @@ with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `ga
 | | statement | status |
 |---|---|---|
 | 1 | a small box at strong coupling | proved |
-| 2 | no zeros of the boxes near the real couplings, up to `β₂` | proved for SU(2) below `11/25`, for SU(3) below `2/27`, for every SU(N) below `1/18`; **open** from there: no transition |
+| 2 | no zeros of the boxes near the real couplings, up to `β₂` | proved for SU(2) below `11/25`, for SU(3) below `2/27`, for odd `N ≥ 3` below `1/(9(1 + cos(π/N)))`, for every SU(N) below `1/18`; **open** from there: no transition |
 | 3 | from 1 and 2 (for each `β₂`), the gap at every coupling, in every volume | proved |
 | 4 | past `β₂` the cost of the box follows the spacing | **open**: scaling |
 | 5 | from 1, 2 and 4, a gap in physical units on every large torus | proved |
@@ -209,6 +209,11 @@ For SU(3) the influences reach further. A plaquette of three colours never turns
 centre `ωI`, where `Re tr/3 = −1/2` (`RH.SU3Floor.re_trace_ge`, reached at `plaq_centre`). So Wilson's weight has the floor `e^{−3β/2}`
 there, not `e^{−2β}`, the influence of a plaquette is `tanh(3β/4)`, and the gap and the one box hold for SU(3) up to `β = 2/21`
 (`uniformGap_su3`, `smallBox_su3`), where they held to `1/14`. For even `N` the centre contains `−1` and `1/14` stands.
+The same holds for every odd `N`: the trace of SU(N) is at least `−N cos(π/N)`, reached at the centre element at angle `π − π/N`
+(`RH.SU3Floor.re_trace_ge_odd`, `plaq_centre_odd`), so the spread of the weight is `1 + cos(π/N)` and the gap holds for
+`(1 + cos(π/N)) β ≤ 1/7` (`uniformGap_odd`), the strip for `9 (1 + cos(π/N)) |Re β| < 1` (`noZeros_odd`). At SU(5), where
+`cos(π/5) = φ/2`, that is `β ≤ 2/(7(2 + φ)) ≈ 0.0790` (`uniformGap_su5`); as `N` grows the centre comes within `π/N` of `−1` and the
+ranges fall back to `1/14` and `1/18`.
 
 On a fixed box the defect tends to 1 as the coupling weakens, and a box that meets the criterion has
 `log β ≤ 1000 L₀⁵` (`tendsto_boxDefect`, `log_le_of_small`). The block step of Migdal and Kadanoff is exact in one

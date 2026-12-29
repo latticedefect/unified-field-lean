@@ -10710,3 +10710,35 @@ Tom: "you're not looking for things we already have that would fit and close it"
 **What it teaches.** The arithmetic of 2 and 3 caps the least element of a cycle from above (subexponential in `K` with abc, quasi-polynomial with two logarithms); the check and the heat lift it from below, but not by anything that grows with `K`: `1/Λ` falls as abc raises `Λ`, and the bracket's sides differ by `m/3`. The cycle half is now exactly `LeastBeatsAbc`, and nothing in the tree supplies it.
 
 **Triviality, and what it does not say.** `cycle_sandwich` collects proved theorems; `noNontrivialCycle_of_leastBeatsAbc` is conditional on the open input. No range moves. **Not here:** `LeastBeatsAbc`.
+
+## 352. The floor of the Wilson weight on SU(N), N odd: `Re tr g ≥ −N cos(π/N)`, the gap for `(1 + cos(π/N)) β ≤ 1/7` and the strip for `9 (1 + cos(π/N)) |Re z| < 1`, 2026-12-29
+
+Tom: "Do the odd N case too, −cos(π/N)". After §348 (SU(3)).
+Lean: `Vendor/Whole/Dec29/SU3Floor/Odd.lean`, `RH.SU3Floor`, 23 theorems, `#print axioms` standard, no `sorry`; `lake build`. Not checked by a second reader.
+
+**Proved, with no hypothesis.**
+- **`re_trace_ge_odd`**: `Re tr g ≥ −N cos(π/N)` for every `g ∈ SU(N)`, `N` odd. **`plaq_centre_odd`**: equality at the centre element `e^{iπ(N−1)/N} I`.
+- **`uniformGap_odd`**, **`smallBox_odd`**: Wilson's four-dimensional SU(N) lattice theory, `N` odd, has a mass gap uniform in the volume and the one-box inequality for `0 ≤ β` with `(1 + cos(π/N)) β ≤ 1/7`. **`uniformGap_su5`**, **`smallBox_su5`**: at `N = 5`, `cos(π/5) = φ/2`, so `β ≤ 2/(7(2 + φ)) ≈ 0.0790`.
+- **`noZeros_odd`**, **`strip_odd`**: no zeros of the SU(N) partition functions, `N ≥ 3` odd, at `|Re z| ≤ B`, `|Im z| ≤ δ`, for `9 (1 + cos(π/N)) B < 1`, one `δ` for every volume. **`noZeros_su5`**: `B < 2/(9(2 + φ)) ≈ 0.0614`.
+
+| `N` | `cos(π/N)` | gap, before | gap, now | strip, before | strip, now |
+|---|---|---|---|---|---|
+| 3 | `1/2` | `1/14 = 0.0714` | `2/21 = 0.0952` | `1/18 = 0.0556` | `2/27 = 0.0741` |
+| 5 | `φ/2` | `0.0714` | `2/(7(2 + φ)) = 0.0790` | `0.0556` | `2/(9(2 + φ)) = 0.0614` |
+| 7 | `0.9010` | `0.0714` | `0.0751` | `0.0556` | `0.0585` |
+| 9 | `0.9397` | `0.0714` | `0.0736` | `0.0556` | `0.0573` |
+| `N → ∞` | `1` | `1/14` | `1/14` | `1/18` | `1/18` |
+
+**The argument.**
+1. *The angles* (`re_eq_neg_cos`, `sum_arg_ge`). Write each eigenvalue as `λ = −e^{iψ}`, `ψ = arg(−λ) ∈ (−π, π]`, so `Re λ = −cos |ψ|`. The product of the eigenvalues is `1` and `N` is odd, so `Π e^{iψ} = −1`, `Σ ψ = π + 2πk` for an integer `k`, `|Σ ψ| ≥ π`, and `Σ |ψ| ≥ π`.
+2. *The cosines* (`tangent_cos`, `sum_cos_le`). `N ≥ 5` angles in `[0, π]` adding to at least `π` have `Σ cos ≤ N cos(π/N)`. If every angle is at most `π/2`, each `cos t ≤ cos a − sin a (t − a)` at `a = π/N`, the tangent of `cos` where it is concave (`ConcaveOn.slope_le_deriv`, `deriv_le_slope`), and the tangent terms add to `N cos a − sin a (Σ t − π) ≤ N cos a`. If one angle passes `π/2`, its cosine is at most `0` and the rest at most `1`, and `N − 1 ≤ N cos(π/N)` because `cos x ≥ 1 − x²/2` and `π² ≤ 10 ≤ 2N`. `N = 3` is §348's `re_sum_three` (there the second case fails, `2 > 3/2`, and the identity `|1 + a + b̄|²` does the work); `N = 1` is `g = 1` (`re_sum_odd`).
+3. *The floor, the gap, the strip* (`wilsonOdd`, `infl_odd`, `floor_le`, `trO`, `ZZ_trO`). As in §348 with `3/2` replaced by `1 + cos(π/N)`: the influence is `tanh((1 + cos(π/N))β/2)` and `14 tanh(x/2) < 1` for `x ≤ 1/7`; the plaquette function centred at `(1 − cos(π/N))/2` has half-width `(1 + cos(π/N))/2`, and GapStrip's `6 · 3` becomes `9 (1 + cos(π/N))`.
+
+**Used by name.** §348's `re_sum_three`, `norm_root`; `RH.SpectralWeight.{infl_floor, smallBox_of_infl, uniformGapW_of_infl}`, `RH.HurwitzGauge.{wilson, uniformGapW_wilson_iff}`, `RH.GapStrip.{width, no_zero, sys_trS, card_through, card_lkS, siteZc_eq_ZZ, boxSh_injective}`; Mathlib's `strictConcaveOn_cos_Icc`, `one_sub_sq_div_two_le_cos`, `Complex.exp_eq_one_iff`, `Complex.cos_arg`, `Real.cos_pi_div_five`, `Real.goldenRatio`.
+
+**What it is not.**
+- Strong coupling, as at `N = 3`; the gain falls with `N`, from a third at `N = 3` to nothing as `N → ∞`, where the centre comes within `π/N` of `−1`.
+- Even `N` stays at `1/14` and `1/18`: `−1` is in SU(N).
+- Each range is the influence method's own end up to `14 tanh(1/14) = 0.9983`: the exact end is `(1 + cos(π/N)) β = 2 artanh(1/14)`, `0.0954` at `N = 3`, `0.0791` at `N = 5`.
+
+**What it teaches.** On SU(N) the trace is pushed down by the centre: the nearest a turn of an odd number of colours comes to `−1` is the centre element at angle `π − π/N`, so the spread of the Wilson weight is `1 + cos(π/N)` where it was `2`, and every strong-coupling bound that charges the weight's spread gains that ratio. At `N = 5` the ratio is golden, `(2 + φ)/4`.

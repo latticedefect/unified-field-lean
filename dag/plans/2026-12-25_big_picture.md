@@ -7141,3 +7141,13 @@ Tom: "you're not looking for things we already have", "Wire it". `Vendor/Whole/D
 The tree already capped the least element `n₀` of a cycle: `2m e^{3·10⁶ L⁴}` from its linear form in two logarithms, `C(δ) m 2^{δK/(1+δ)}` from OpenAI's effective abc. With the million check and the bracket by the heat, `cycle_sandwich` puts all of it on one nontrivial cycle. `noNontrivialCycle_of_leastBeatsAbc`: a lower bound on `n₀` that beats the abc ceiling would end the cycle half.
 
 **What it says.** The squeeze is real but open at the bottom: no lower bound grows with `K`.
+
+### 10.340 The 29th: the floor of SU(N), N odd
+
+Tom: "Do the odd N case too, −cos(π/N)". Join 352. `RH.SU3Floor.re_trace_ge_odd`: on SU(N), `N` odd, `Re tr g ≥ −N cos(π/N)`, reached at the centre element
+`e^{iπ(N−1)/N} I` (`plaq_centre_odd`): with every eigenvalue `−e^{iψ}`, an odd number of them multiplying to `1` forces `Σ|ψ| ≥ π`, and then the tangent of `cos` at
+`π/N`, or one negative cosine, bounds the sum. So the gap holds for `(1 + cos(π/N)) β ≤ 1/7` (`uniformGap_odd`, `smallBox_odd`) and the strip for
+`9 (1 + cos(π/N)) |Re z| < 1` (`noZeros_odd`): at SU(5), `cos(π/5) = φ/2`, `β ≤ 2/(7(2 + φ)) ≈ 0.0790` and `|Re z| < 2/(9(2 + φ)) ≈ 0.0614`. 23 theorems, standard axioms.
+
+**What it says.** The spread of the Wilson weight on SU(N) is `1 + cos(π/N)`, set by the centre element nearest `−1`; the strong-coupling ranges scale by `2/(1 + cos(π/N))`,
+a third at SU(3), golden at SU(5), nothing as `N → ∞`. Even `N` is unchanged.
