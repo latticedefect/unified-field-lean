@@ -86,6 +86,31 @@
     gx += `<rect x="${x + 1}" y="${y + 1}" width="${sq - 2}" height="${sq - 2}" rx="3" fill="${fill}"><title>${KINDS[k][1]}: ${pinned[k] ? 'pinned' : 'reaches the wall'}${st ? ', standing' : ''}</title></rect>`;
   }
   document.getElementById('dwgrid').innerHTML = gx + '</svg>';
+  // light and mass: the level-167 equation 1/alpha = 137 + 1/240 + Tr[B (beta - B)^-1], split into the photon's term 3/(beta - 3) and the mass modes' (RH.LightMass)
+  const lmTab = document.getElementById('dwlight');
+  if (lmTab && typeof D !== 'undefined' && D.levels) {
+    const lv = D.levels.find(l => l.q === 167);
+    if (lv) {
+      const n = lv.n, B = lv.B;
+      const steps = beta => { // trace of B (beta I - B)^-1, by Gauss-Jordan
+        const M = B.map((r, i) => r.map((x, j) => (i === j ? beta : 0) - x).concat(r.map((_, j) => (i === j ? 1 : 0))));
+        for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+          [M[c], M[p]] = [M[p], M[c]]; const d = M[c][c]; for (let j = 0; j < 2 * n; j++) M[c][j] /= d;
+          for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; if (f) for (let j = 0; j < 2 * n; j++) M[r][j] -= f * M[c][j]; } }
+        let t = 0; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) t += B[i][j] * M[j][n + i]; return t; };
+      let beta = 137; for (let k = 0; k < 60; k++) beta = 137 + 1 / 240 + steps(beta);
+      const light = 3 / (beta - 3), mass = steps(beta) - light, bm = 137.035999177, need = bm - 137 - 1 / 240 - 3 / (bm - 3), massM = steps(bm) - 3 / (bm - 3);
+      const ex = beta - 137, pc = x => (100 * x / ex).toFixed(1) + ' %';
+      lmTab.innerHTML = '<table class="cd"><tr><th></th><th>share of 1/α</th><th>of the excess over 137</th></tr>' +
+        `<tr><td style="text-align:left">whole channels</td><td>137</td><td></td></tr>` +
+        `<tr><td style="text-align:left">the photon hands on, 3/(β − 3)</td><td>${light.toFixed(7)}</td><td>${pc(light)}</td></tr>` +
+        `<tr><td style="text-align:left">the 14 mass modes hand on</td><td>${mass.toFixed(7)}</td><td>${pc(mass)}</td></tr>` +
+        `<tr><td style="text-align:left">the vacuum's 1/240, put in</td><td>${(1 / 240).toFixed(7)}</td><td>${pc(1 / 240)}</td></tr>` +
+        `<tr><th style="text-align:left">the coupling</th><th>${beta.toFixed(7)}</th><th></th></tr>` +
+        `<tr><td style="text-align:left">measured (CODATA 2022)</td><td>${bm.toFixed(7)}</td><td></td></tr></table>` +
+        `<div class="kv" style="margin-top:8px"><span>to meet it</span><b>the mass modes on ${(100 * need / massM).toFixed(2)} % of the time, photon and 1/240 kept</b></div>`;
+    }
+  }
   // up the shells: the sites of the close packing within n steps (RH.PlaneJoins.inCuboct), what the 24 turns leave in place (Burnside: the mean number of fixed points)
   const shTab = document.getElementById('dwshells');
   if (shTab) {

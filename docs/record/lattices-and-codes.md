@@ -338,6 +338,13 @@ the pairs (`same_kinds`): the shears move `147 − 10 = 137` and `144 − 7 = 13
 origin document's "147 nodes, 10 forbidden, 137 windows" with `147 = 144 + 3`, `10 = 7 + 3`; the 10 split `1 + 1 + 3 + 5`
 by shell, and the mirrors break it (the move through the centre keeps one site and no pair).
 
+**Light and mass in the 0.036.** The level-167 equation `1/α = 137 + 1/240 + Σ λ/(β − λ)` splits by value: exactly one
+of the fifteen values of `B₂(167)` is the photon's, `3` (`RH.LightMass.photon_unique`), the other fourteen are mass modes
+under Ramanujan's bound with `1, 41, 7, 197` closed walks (`mass_modes`, `mass_traces`). So `1/α = 137 + 3/(β − 3) + mass +
+1/240` (`coupling_split`); at the coupling the photon hands on `0.0223820`, the mass modes `0.009483` to `0.009484`, the
+vacuum `0.0041667` (`shares`). To meet the measured value with the photon and the `1/240` kept, the mass modes' share would
+have to be `3.35·10⁻⁵` smaller, on `99.64 %` to `99.66 %` of the time (`measured_needs`); nothing derives that factor.
+
 ## Objects the tree had written twice
 
 A scan found pairs of definitions in bodies of work that never cited each other, and proved them equal: the 't Hooft

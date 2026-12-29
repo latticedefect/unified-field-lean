@@ -183,7 +183,7 @@ table.cd th{{color:var(--muted);font-weight:600}}
   themselves or to minus themselves (standing_iff), and the three signed ones are 3 + 2 + 2 = 7 of the 36 (seven_standing), the seven of
   <span class="mono">ringing_seven</span>. The other 29 pinned dimensions are carried into each other by the moves, so they do not keep their nodes in place: none of them is a standing wave of any sign (not_standing); the
   five standing waves without a sign reach the wall.
-  Proved in Lean, 132 theorems with the next three paragraphs', standard axioms. Below, everything is computed in your browser from the same definitions: the moves, the characters, the dimensions by
+  Proved in Lean, 132 theorems with the next three paragraphs', standard axioms, and 10 for the light and mass split below. Below, everything is computed in your browser from the same definitions: the moves, the characters, the dimensions by
   the trace, the walls by the sums of the characters of the moves from one contact to another.</p>
   <p class="lede"><b>Why nodes block, and what they do not explain.</b> The coupling is the exchange with the neighbours (Tom's rule of 13 December,
   <span class="mono">RH.ExchangeCoupling</span>), and a cell exchanges through its twelve contacts, its windows. Take any rule that reads off a pattern what each window
@@ -209,6 +209,13 @@ table.cd th{{color:var(--muted);font-weight:600}}
   the shears; the three extra are three still patterns, and the split of the 10 is 1 + 1 + 3 + 5 by shell, not the document's 7 blocked and 3 colour modes. It needs the
   turns alone: the move through the centre keeps one site and no pair. Further out nothing is 137.</p>
   <div class="chart" style="max-width:640px"><h4>Up the shells: computed here from the cuboctahedra and the 24 turns</h4><div id="dwshells"></div></div>
+  <p class="lede"><b>Light and mass in the 0.036.</b> The tree's equation at level 167, 1/α = 137 + 1/240 + Σ λ/(β − λ) over the fifteen values of B₂(167), splits by
+  value. Exactly one value is the photon's, 3 (<a href="../../Vendor/Whole/Dec29/LightMass/LightMass.lean">photon_unique</a>, from the uniqueness of the vacuum at 167); the other
+  fourteen are the mass modes, each under Ramanujan's bound 2√2, with 1, 41, 7, 197 closed walks of one to four steps (mass_modes, mass_traces). So
+  1/α = 137 + 3/(β − 3) + (the mass modes' term) + 1/240 (split, coupling_split), and at the coupling the photon hands on 0.0223820, the mass modes 0.009483 to 0.009484,
+  the vacuum 0.0041667 (shares). It misses the measured value: to meet it with the photon's share and the 1/240 kept, the mass modes' share would have to be 3.35·10⁻⁵
+  smaller, switched on 99.64 % to 99.66 % of the time (measured_needs). That factor would be a duty cycle on matter; nothing here derives it.</p>
+  <div class="chart" style="max-width:640px"><h4>Light and mass: computed here from B₂(167) itself</h4><div id="dwlight"></div></div>
   <div class="controls"><div class="ctl"><label for="dwk">kind</label><select id="dwk" class="btn"></select></div>
     <div class="ctl"><label for="dwb">ripple out at</label><select id="dwb" class="btn"></select></div></div>
   <div class="grid2"><div class="chart"><h4>The pattern of that kind made from one ripple, read from the contact it came in at</h4><div id="dwpic"></div></div>

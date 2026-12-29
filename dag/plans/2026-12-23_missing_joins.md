@@ -8304,3 +8304,18 @@ Lean: `Vendor/Whole/Dec29/TwistedTorus/{FluxFree, RunChain, Running}.lean`, `RH.
 **What is open.** `RunStep b β₁` for any `b > 0`. No case of it is proved in which its premise holds.
 
 **What it teaches.** Neither half of the statement sees a mass alone. The doubling is true of light at weak coupling and the start is true of light at strong coupling. Together they are false of light, because its flux does not know the length. So a proof of the step has to break exactly where compact light changes phase: it must use, at every coupling between `1/8` and the weak end, something that the group's turns do and an angle does not.
+
+## 266. Light and mass in the 0.036: the level-167 coupling split into the photon's share, the mass modes' share and the 1/240, 2026-12-29
+
+Tom: "it is the probability of a electrons emitting or absorbing a energy photon so it has to be relative to the lattice light mode vs. the mass mode and the duty cycle"; "Split light and mass. Lean: split the tree's 0.036 into the photon's share, the mass modes' share and the 1/240". `Vendor/Whole/Dec29/LightMass/LightMass.lean`, `RH.LightMass`, 10 theorems in `Axioms.lean`, standard, built under memguard. On unfold.html, panel 7, with the table computed in the browser from `B₂(167)`.
+
+**What was there.** `RH.DressedLight` (`Dressed`, `bare167`, `steps`, `light_at_167`, `not_measured`, `counts`, `steps_shift`); `RH.GapSurvival` (`spec167`, `spec167_eigen`, `eigen_three_photon`, `ramanujan_two`, `perp_of_ne_three`, `Q_mul_P`); `RH.AlphaDigits` (`sum_pow_spec167`, `sigma_values`, `alphaFull_lower`, `alphaFull_upper`); `RH.JitterbugPhase.three_is_value`; the duty cycle of 2026-11-21 (`RH.CrossThread.aligned_iff_dvd`).
+
+**In Lean.**
+- `i₀`, `photon_value`, **`photon_unique`** (one value `3`), **`mass_modes`** (the other fourteen under `2√2`), **`mass_traces`** (`1, 41, 7, 197`).
+- `light β = 3/(β − 3)`, `mass`, **`split`**, **`coupling_split`** (`1/α = 137 + light + mass + 1/240`).
+- **`shares`** (photon `0.02238204`–`0.02238205`, mass `0.0094832`–`0.0094843`, `1/240`), `steps_measured`, `need`, **`measured_needs`**.
+
+**What it teaches.** The tree's equation has the shape of the reading: 137 whole channels, then what the photon hands on (62 % of the excess), what the mass modes hand on (26 %) and the vacuum's 1/240 (12 %). The photon's part is fixed by its one value; the miss to the measured value is a factor of about `0.9965` on the mass modes, which would be a duty cycle on matter.
+
+**Triviality, and what it does not say.** `split` takes one term out of a sum; the content is that exactly one term is the photon, from the uniqueness of the vacuum at 167. `measured_needs` is `not_measured` written as a fraction of the mass share. **Not here:** a reason for the factor `0.9965`; the `1/240`; the level 167 (2377 lands nearer, `RH.OneUnit`).
