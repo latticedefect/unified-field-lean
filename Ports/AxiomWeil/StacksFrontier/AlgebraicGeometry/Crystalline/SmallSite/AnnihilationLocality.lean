@@ -134,7 +134,7 @@ theorem coneHomologyAnnihilation_iff_of_distTriang (q : ℕ)
     ConeHomologyAnnihilation 𝒜 q α ↔
       ∀ j : ℤ, (q : ℤ) • 𝟙 ((DerivedCategory.Plus.homologyFunctor 𝒜 j).obj E₀) = 0 :=
   ⟨fun h j ↦ h E₀ v₀ w₀ hT₀ j, fun h E v wE hT j ↦
-    smul_id_homology_eq_zero_of_distTriang 𝒜 hT hT₀ (Iso.refl A) (Iso.refl B) (by simp) _ j (h j)⟩
+    smul_id_homology_eq_zero_of_distTriang 𝒜 hT hT₀ (Iso.refl A) (Iso.refl B) (by exact (Category.comp_id _).trans (Category.id_comp _).symm) _ j (h j)⟩ -- PORT: simp misses comp_id/id_comp on DerivedCategory.Plus
 
 /-- **`ConeHomologyAnnihilation` absorbs an isomorphism on the target side**: if it holds for `α`
 and `e` is invertible, it holds for `α ≫ e`. -/
@@ -143,7 +143,7 @@ theorem coneHomologyAnnihilation_comp_isIso (q : ℕ) {A B B' : DerivedCategory.
     ConeHomologyAnnihilation 𝒜 q (α ≫ e) := by
   intro E v wE hT j
   obtain ⟨E₀, v₀, w₀, hT₀⟩ := distinguished_cocone_triangle α
-  exact smul_id_homology_eq_zero_of_distTriang 𝒜 hT hT₀ (Iso.refl A) (asIso e).symm (by simp) _ j
+  exact smul_id_homology_eq_zero_of_distTriang 𝒜 hT hT₀ (Iso.refl A) (asIso e).symm (by simp; exact (Category.id_comp _).symm) _ j -- PORT: simp leaves 𝟙 A ≫ α
     (h E₀ v₀ w₀ hT₀ j)
 
 /-- **`ConeHomologyAnnihilation` absorbs an isomorphism on the source side**: if it holds for `α`
@@ -153,7 +153,7 @@ theorem coneHomologyAnnihilation_isIso_comp (q : ℕ) {A' A B : DerivedCategory.
     ConeHomologyAnnihilation 𝒜 q (e ≫ α) := by
   intro E v wE hT j
   obtain ⟨E₀, v₀, w₀, hT₀⟩ := distinguished_cocone_triangle α
-  exact smul_id_homology_eq_zero_of_distTriang 𝒜 hT hT₀ (asIso e) (Iso.refl B) (by simp) _ j
+  exact smul_id_homology_eq_zero_of_distTriang 𝒜 hT hT₀ (asIso e) (Iso.refl B) (by exact Category.comp_id _) _ j -- PORT: simp misses comp_id on DerivedCategory.Plus
     (h E₀ v₀ w₀ hT₀ j)
 
 variable (ℬ : Type u₂) [Category.{v₂} ℬ] [Abelian ℬ] [HasDerivedCategory.{w'} ℬ]

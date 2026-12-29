@@ -148,7 +148,8 @@ theorem etaleModuleDerivedDirectImageUnboundedDerivedCompIso_assoc :
     ← Functor.map_comp_assoc, ← Functor.map_comp_assoc]
   congr 2
   ext n : 1
-  simpa [etaleModuleDirectImageComp] using
+  -- PORT: simpa's closing check fails on the Hom-type spelling at our pin; simp the goal, then exact
+  simp [etaleModuleDirectImageComp]; exact -- PORT: (same)
     smallEtalePushforwardComp'_inv_app_cocycle f g h fg hfg gh hgh fgh h₁ h₂
       (ModuleCat.{max (u + 1) r} Λ) (K.X n)
 
@@ -409,7 +410,8 @@ theorem etaleModuleDerivedBaseChange_vComp :
   simp only [← DerivedCategory.Q.map_comp_assoc]
   congr 2
   ext n : 1
-  simpa [etaleModuleDirectImageComp] using etaleModuleBaseChange_vComp_app.{u, r} a b ab hab g g₁ g₂
+  -- PORT: simpa's closing check fails on the Hom-type spelling at our pin; simp the goal, then exact
+  simp [etaleModuleDirectImageComp]; exact etaleModuleBaseChange_vComp_app.{u, r} a b ab hab g g₁ g₂ -- PORT: (same)
     a' b' ab' hab' ha hb hc Λ (K.X n)
 
 end DerivedPaste
@@ -552,7 +554,7 @@ theorem etaleModuleDerivedDirectImageUnboundedDerivedCompIso_id_left :
   rw [reassoc_of% etaleModuleDerivedDirectImageUnboundedUnit_app_comp_map_Q_map]
   congr 2
   ext n : 1
-  simp [etaleModuleDirectImageComp_id_left_inv_app]
+  simp [etaleModuleDirectImageComp_id_left_inv_app]; exact (Category.id_comp _).symm -- PORT: simp leaves 𝟙 _ ≫ _
 end LeftUnit
 
 end Stacks.EtaleCohomology

@@ -89,8 +89,11 @@ public noncomputable def specModuleIsoUnitOfSectionsEquiv (A : Type u) [CommRing
     (F : (Spec (CommRingCat.of A)).Modules) [F.IsQuasicoherent]
     (e : ((moduleSpecΓFunctor (R := CommRingCat.of A)).obj F) ≃ₗ[A] A) :
     F ≅ SheafOfModules.unit (Spec (CommRingCat.of A)).ringCatSheaf :=
-  (asIso F.fromTildeΓ).symm ≪≫ (tilde.functor (CommRingCat.of A)).mapIso e.toModuleIso ≪≫
-    tildeSelf
+  -- PORT: ring of `fromTildeΓ` named (`.of A`) and its `IsIso` given by name; not read off
+  -- PORT: `(Spec (.of A)).Modules` at our pin
+  (@asIso _ _ _ _ (Scheme.Modules.fromTildeΓ (R := CommRingCat.of A) F)
+      (Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent (R := CommRingCat.of A) F)).symm ≪≫
+    (tilde.functor (CommRingCat.of A)).mapIso e.toModuleIso ≪≫ tildeSelf
 
 /-- The quotient of a local ring by an element of its maximal ideal is local. -/
 private theorem isLocalRing_quotient_span_singleton_of_mem_maximalIdeal {A : Type u} [CommRing A]
