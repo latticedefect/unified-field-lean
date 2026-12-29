@@ -15685,3 +15685,15 @@ import Vendor.Whole.Dec29.WeilFamily.UniversalCurve
 import Vendor.Whole.Dec29.WeilFamily.JLine
 import Vendor.Whole.Dec29.WeilFamily.Axioms.UniversalCurve
 import Vendor.Whole.Dec29.WeilFamily.Axioms.JLine
+import Vendor.Whole.Dec29.WeilModel.Setup
+import Vendor.Whole.Dec29.WeilModel.ChartPoints
+import Vendor.Whole.Dec29.WeilModel.Affine
+import Vendor.Whole.Dec29.WeilModel.Infinity
+import Vendor.Whole.Dec29.WeilModel.Count
+import Vendor.Whole.Dec29.WeilModel.Constants
+import Vendor.Whole.Dec29.WeilModel.Axioms.Setup
+import Vendor.Whole.Dec29.WeilModel.Axioms.ChartPoints
+import Vendor.Whole.Dec29.WeilModel.Axioms.Affine
+import Vendor.Whole.Dec29.WeilModel.Axioms.Infinity
+import Vendor.Whole.Dec29.WeilModel.Axioms.Count
+import Vendor.Whole.Dec29.WeilModel.Axioms.Constants
