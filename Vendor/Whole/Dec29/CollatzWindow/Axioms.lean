@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec29.CollatzWindow.Window
 import Vendor.Whole.Dec29.CollatzWindow.Twist
+import Vendor.Whole.Dec29.CollatzWindow.Thermal
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -39,3 +40,16 @@ import Vendor.Whole.Dec29.CollatzWindow.Twist
 #print axioms RH.CollatzWindow.twist_nontrivial_small_gap
 #print axioms RH.CollatzWindow.noNontrivialCycle_iff_chargedTwist
 #print axioms RH.CollatzWindow.chargedTwist_le_two_runs
+
+-- the thermal and time-reversal forms (Thermal.lean)
+#print axioms RH.CollatzWindow.prefix_product
+#print axioms RH.CollatzWindow.second_law_least
+#print axioms RH.CollatzWindow.second_law_max
+#print axioms RH.CollatzWindow.heat_least
+#print axioms RH.CollatzWindow.charge_window
+#print axioms RH.CollatzWindow.charge_lower
+#print axioms RH.CollatzWindow.corner_heights
+#print axioms RH.CollatzWindow.reversal_mirror
+#print axioms RH.CollatzWindow.reversal_uncertainty
+#print axioms RH.CollatzWindow.cycle_reversal_uncertainty
+#print axioms RH.CollatzWindow.ground_state_saturates

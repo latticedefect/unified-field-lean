@@ -9257,3 +9257,20 @@ in (11.1) and in the reduction of the `W` sequence to (11.2). All of its sign co
 **Triviality.** `pair_bracket`, `parity_bracket`, `triple_bracket`, `row_plucker` and `bracketFour_eq_br4` are polynomial identities in
 arbitrary vectors; the degree-8 one needs a raised heartbeat for `ring`. The leaders apply the uniqueness half of perfection at weight `k`.
 `resign_flips_four` is `flips_four` with `parity_flips`. `two_rows` is not vacuous: its hypotheses hold on the tree.
+
+## 300. The thermal and time-reversal forms against the charge: a second law, a charge window, an uncertainty relation, and no contradiction from sizes, 2026-12-29
+
+Tom: "it should be elegant and base don the physics", "Physics attack. Use the Boltzmann and time-reversal forms in Lean to look for a contradiction from the charge". `Vendor/Whole/Dec29/CollatzWindow/Thermal.lean`, `RH.CollatzWindow`, 13 theorems, 11 with `#print axioms` (`Axioms.lean`), standard, built under memguard. The forms were written down in `dag/plans/2026-12-29_three_runs_blueprint.md` and checked at stdout.
+
+**What was there.** `two_pow_mul_prod` (65); `patGap_heights` (115), the Boltzmann form once `2^j = 4^{c(j)} 2^{j − 2c(j)}`; `heat_bounds`, `K_le_two_m` (281); the reversed pattern's corner as the `q = 3` corner (`corner_three`, 276); `ChargedTwist` (294); Mathlib's `Finset.sum_mul_sq_le_sq_mul_sq`.
+
+**In Lean.**
+- **`prefix_product`**: along any orbit `2^k x_k ∏_{odd i<k} x_i = x_0 ∏_{odd i<k} (3x_i + 1)`.
+- **`second_law_least`**: read from the least point, every prefix has `2^k n₀^{c_k} ≤ (3n₀ + 1)^{c_k}`: the walk's height `k − 2c_k` stays below `−c_k (2 − log₂ (3 + 1/n₀))`. **`second_law_max`**: from the largest point, `(3N + 1)^{c_k} ≤ 2^k N^{c_k}`.
+- `heat_least`; **`charge_window`**: with `c = 2m − K`, `(4n₀)^m ≤ 2^c (3n₀ + 1)^m` and `2^c (3N + 1)^m ≤ (4N)^m`. **`charge_lower`**: if the least point is at least 3, `6^m ≤ 5^m 2^c`.
+- **`corner_heights`**: in a field, the reversed pattern's corner is `Σ_{odd j<k} 3^{c(j)} 2^k/2^{j+1}`. **`reversal_mirror`**: `(2^j/3^c)(3^c 2^K/2^{j+1}) = 2^K/2`.
+- **`reversal_uncertainty`**: `S · C₃ ≥ m² 3^m 2^K/6`, by Cauchy–Schwarz on the mirrored terms; `cycle_reversal_uncertainty`: on a cycle through `n`, `n (2^K − 3^m) C₃ ≥ m² 3^m 2^K/6`; `ground_state_saturates`: `1 → 2 → 1` gives `S = 1`, `C₃ = 2`, equality.
+
+**What it teaches.** The walk of a cycle obeys a second law: read from its hottest point it falls at least at that point's rate, from its coldest at most at that one's, so its charge per odd step lies between `log₂ (4n₀/(3n₀ + 1))` and `log₂ (4N/(3N + 1))`. A cycle whose least point is at least 3 carries charge at least `0.26 m`; the ground state carries none. Time reversal inverts every phase up to one constant, and a pattern and its reverse obey an uncertainty relation that the ground state saturates. None of it contradicts a charged cycle. Every statement is a size; the window (`window_nonempty`, 281) shows sizes exclude no `(K, m)`, and the charge window is never empty. A contradiction has to come from the phases themselves, `Σ τⱼ ≡ 0` at every prime power of the gap, and neither the temperature nor the charge controls them.
+
+**Triviality, and what it does not say.** `prefix_product` is `two_pow_mul_prod` with the even points cancelled; `second_law_*` and `heat_least` are `(3x + 1) n₀ ≤ (3n₀ + 1) x` term by term; `charge_window` is the heat bounds times `2^c`; `corner_heights` is the corner's recursion; `reversal_mirror` is one line; `reversal_uncertainty` is Cauchy–Schwarz. **Not here:** a contradiction; control of the phases at any prime.

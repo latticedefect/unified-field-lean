@@ -22,7 +22,8 @@ CITED = [('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/CycleDiv
          ('Dec29/CollatzKnot/Length', ['loopDen_rotate', 'pair_loop', 'no_trace_dedekind_criterion']),
          ('Dec29/CollatzKnot/Minkowski', ['minkowskiEq_mink', 'mink_bkl', 'one_family_mink']),
          ('Dec29/CollatzWindow/Window', ['K_le_two_m', 'knot_zero_iff', 'least_bracket', 'window_nonempty', 'least_lower_bound']),
-         ('Dec29/CollatzWindow/Twist', ['twist_nontrivial_of_negative_charge', 'twist_trivial_charge_zero', 'noNontrivialCycle_iff_chargedTwist'])]
+         ('Dec29/CollatzWindow/Twist', ['twist_nontrivial_of_negative_charge', 'twist_trivial_charge_zero', 'noNontrivialCycle_iff_chargedTwist']),
+         ('Dec29/CollatzWindow/Thermal', ['second_law_least', 'charge_lower', 'reversal_uncertainty'])]
 
 BODY = r'''
 <style>#word{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0} #word button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px var(--sans);cursor:pointer} #word button.o{background:var(--s2);border-color:var(--s2);color:#fff} #word button.e{background:var(--s1);border-color:var(--s1);color:#fff}</style>
@@ -96,6 +97,7 @@ BODY = r'''
 <section id="win-s">
   <h2>The window</h2>
   <p class="lede">Every number on a loop is at least about 1/Λ, where Λ = K log 2 − m log 3, and the smallest is at most about m/(3Λ) ({{least_bracket}}). These two bounds never contradict each other for any K and m ({{window_nonempty}}), so sizes alone cannot rule a loop out. When K/m is a convergent of log₂ 3 the window gives more: the smallest number is at least about the next denominator of the continued fraction of log₂ 3, one era further along the billiard's history ({{least_lower_bound}}). What none of the size bounds reaches is a loop made of many short runs.</p>
+  <p class="lede">Read as thermodynamics: going round a loop from its smallest number, the excess of halvings over odd steps keeps falling at least as fast as the hottest point allows ({{second_law_least}}), so a loop whose smallest number is at least 3 has at least about 0.26 m more odd steps than halvings in its knot count ({{charge_lower}}). A pattern and the same pattern read backwards obey an uncertainty relation: their two corners cannot both be small, and 1 → 2 → 1 is exactly on the edge ({{reversal_uncertainty}}). None of these rules a loop out: each is a statement about sizes.</p>
 </section>
 
 <section id="open-s">

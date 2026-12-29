@@ -6717,3 +6717,11 @@ Join 299. `Vendor/Whole/Dec29/AmplituhedronParity/` (36 theorems, standard axiom
 
 **What it says.** One parity is a code translation that keeps every tiling. The other is exact algebra, with all its sign content in one
 statement that remains open.
+
+### 10.297 The 29th: the physics attack on the charge
+
+Tom: "it should be elegant and base don the physics", "Physics attack. Use the Boltzmann and time-reversal forms in Lean to look for a contradiction from the charge". `Vendor/Whole/Dec29/CollatzWindow/Thermal.lean` (13 theorems, standard axioms; join 300).
+
+The physics forms are in Lean. A cycle's walk has a second law: read from its least, hottest point, the excess of halvings over odd steps falls at least at that point's rate at every prefix (`second_law_least`), and from its largest, coldest point at most at that one's (`second_law_max`). So the charge per odd step is pinned between the two rates (`charge_window`), and a cycle whose least point is at least 3 has charge at least `0.26 m` (`charge_lower`). Time reversal inverts each phase up to one constant (`reversal_mirror`), and a pattern and its reverse obey an uncertainty relation, `S · C₃ ≥ m² 3^m 2^K/6`, that `1 → 2 → 1` saturates (`reversal_uncertainty`, `ground_state_saturates`).
+
+**What it says.** There is no contradiction from the charge in these forms: they are all sizes, and sizes are consistent for every `(K, m)`. What is left of the cycle half is interference: the phases `τⱼ` summing to zero at every prime power of the gap.

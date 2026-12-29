@@ -23,6 +23,7 @@
 -- module Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean 86f8553763f893a1
 -- module Vendor/Whole/Dec29/CollatzKnot/Length.lean cc6ca64c3f2451ee
 -- module Vendor/Whole/Dec29/CollatzKnot/Minkowski.lean 4b1a774e75d10ef7
+-- module Vendor/Whole/Dec29/CollatzWindow/Thermal.lean 2801e6c855486c52
 -- module Vendor/Whole/Dec29/CollatzWindow/Twist.lean a050f033dc84c685
 -- module Vendor/Whole/Dec29/CollatzWindow/Window.lean f94650a935f37bea
 'RH.Collatz.collatz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -82,4 +83,7 @@
 'RH.CollatzWindow.twist_nontrivial_of_negative_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.twist_trivial_charge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.noNontrivialCycle_iff_chargedTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6626 MB, largest Lean process 8455 MB, 29 s compiling, done
+'RH.CollatzWindow.second_law_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.charge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.reversal_uncertainty' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 5944 MB, largest Lean process 8306 MB, 24 s compiling, done
