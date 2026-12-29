@@ -1,0 +1,23 @@
+import Vendor.Whole.Dec29.CircuitPrice.Gates
+
+#print axioms RH.CircuitPrice.code_eq_layer
+#print axioms RH.CircuitPrice.layer_pure
+#print axioms RH.CircuitPrice.price_layer_le
+#print axioms RH.CircuitPrice.relay_pure
+#print axioms RH.CircuitPrice.act_two_eq
+#print axioms RH.CircuitPrice.price_two_le
+#print axioms RH.CircuitPrice.price_two_le_width
+#print axioms RH.CircuitPrice.price_gate_le
+#print axioms RH.CircuitPrice.price_run_le
+#print axioms RH.CircuitPrice.price_le_cost
+#print axioms RH.CircuitPrice.cost_width_eq_length
+#print axioms RH.CircuitPrice.cold_run_le
+#print axioms RH.CircuitPrice.price_bell
+#print axioms RH.CircuitPrice.price_bell_width
+#print axioms RH.CircuitPrice.act_hadamardOn
+#print axioms RH.CircuitPrice.act_two_apply
+#print axioms RH.CircuitPrice.run_bell
+#print axioms RH.CircuitPrice.bell_attains
+#print axioms RH.CircuitPrice.bell_needs_length
+#print axioms RH.CircuitPrice.exists_cold_bell
+#print axioms RH.CircuitPrice.no_bell_from_layers

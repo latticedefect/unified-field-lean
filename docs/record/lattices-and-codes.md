@@ -21,6 +21,7 @@ Drawn on the site: [The shtuka over ℚ](https://latticedefect.github.io/unified
 - [The spectrum of a space is blind to the step; the spectrum of the step is not](#the-spectrum-of-a-space-is-blind-to-the-step-the-spectrum-of-the-step-is-not)
 - [At rank 32 the doubling and Frobenius split](#at-rank-32-the-doubling-and-frobenius-split)
 - [BW₃₂ is the tree's rootless lattice, with its 5-qubit Clifford symmetry](#bw-is-the-trees-rootless-lattice-with-its-5-qubit-clifford-symmetry)
+- [A qubit circuit's price: one-qubit gates are free, a two-qubit gate costs one wire](#a-qubit-circuits-price-one-qubit-gates-are-free-a-two-qubit-gate-costs-one-wire)
 - [The Frobenius equation at rank 32, on every eigen-system theta sees](#the-frobenius-equation-at-rank-32-on-every-eigen-system-theta-sees)
 - [Eichler's commutation relation in degree one, proved from the lattices](#eichlers-commutation-relation-in-degree-one-proved-from-the-lattices)
 - [Eichler's relation in degree g, and CountCL as the Schottky form](#eichlers-relation-in-degree-g-and-countcl-as-the-schottky-form)
@@ -169,6 +170,20 @@ copy of `√2·BW₃₂` strictly between `2L32rm` and `L32rm`, the same for eve
 certificate. The tree's `L32qr` has the same theta series and is not BW₃₂ (the catalogue's `Λ(QR)`,
 `|Aut| = 2²¹·3·5·31` against `2³¹·3⁵·5²·7·17·31`; the orders are the catalogue's, not proved here).
 
+## A qubit circuit's price: one-qubit gates are free, a two-qubit gate costs one wire
+
+Put `n` qubits at points, qubit `i` at the site `σ i`, and give their states OpenAI's prices of placed tensors, the functionals the proof of
+the Riemann hypothesis is built on. A layer of one-qubit gates whose entries are integral at the place never raises a price
+(`RH.CircuitPrice.price_layer_le`); the code transform of the code chain is the Hadamard gate on every qubit (`code_eq_layer`), so
+`RH.OpenAIERH.Tensor.price_walsh_le` is a case. A two-qubit gate `Σ_{r<m} A r ⊗ B r` with integral terms raises a price by at most the price
+of a wire with `m` letters between its two sites (`price_two_le`): the gate factors through that wire. With a direct-sum law of width `W` the
+wire costs `W {σ j, σ k} · log m` (`price_two_le_width`), so a circuit raises a price by at most the sum of its wires (`price_run_le`). For
+every cold price, over any field and with no condition on the gates, that sum is `log 2` times the length of each controlled gate, `log m`
+times in general (`cold_run_le`). The bound is exact: the Hadamard gate and a controlled NOT make the Bell pair from the vacuum, and the Bell
+pair costs exactly one wire (`run_bell`, `price_bell_width`, `bell_attains`). So every circuit that makes a Bell pair has length at least
+`log 2` times the distance between its qubits (`bell_needs_length`), and one-qubit gates never make one between distinct points
+(`no_bell_from_layers`, over `ℚ`, from `ColdPrice.exists_pf`). Gates are any matrices; nothing is said at the real place. Open: the RH proof's
+own circuit (`Resonance.Fork`, products of signals split by direction) is not a circuit of `2 × 2` gates and is not priced here.
 ## The Frobenius equation at rank 32, on every eigen-system theta sees
 
 A Kneser eigen-system of a genus of rank 32 whose theta series is not zero has one of two eigenvalue systems, by

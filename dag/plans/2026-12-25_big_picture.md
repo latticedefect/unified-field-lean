@@ -6951,3 +6951,15 @@ dimensions 2, 4 and 8: `(1 + √2)²`, `2 + √3`, `φ²`. `golden_velocity`: in
 
 **What it says.** `log φ` is the typical rapidity of `E₈` seen from any four of its dimensions, and the golden fold is the view in which every root has it.
 Six signed colours against two signed times move at `½`, as three dimensions against one. The velocity is between dimensions, not of a motion in space-time.
+
+### 10.320 The 29th: a qubit circuit priced by the RH proof's functionals
+
+Tom: "did we have anything about circuits", "don't we have the circstuit in this math we are using", "Yes, write it". Join 327. The proof of
+the Riemann hypothesis uses a circuit: OpenAI's `Resonance.Pulse` (a signal raised to a power one product at a time, each product split by
+direction) is among the constants of `RH.riemann_hypothesis`. Its prices, put on qubits at points: `RH.CircuitPrice.price_layer_le`, one-qubit
+gates never raise a price; `price_two_le`, a two-qubit gate costs at most one wire between its sites, `W {σ j, σ k} log m`; `price_run_le`,
+a circuit costs at most the sum of its wires; `cold_run_le`, on the plane that sum is its two-qubit length. `bell_attains`: Hadamard then a
+controlled NOT make the Bell pair, which costs exactly one wire. Standard axioms (21 theorems, `Vendor/Whole/Dec29/CircuitPrice/`).
+
+**What it says.** The price that proves RH is a price of entanglement: local work is free, joining two sites costs a wire of their
+distance, and a Bell pair costs exactly one. A state's price bounds the length any circuit needs to make it.

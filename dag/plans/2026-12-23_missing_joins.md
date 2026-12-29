@@ -10013,3 +10013,47 @@ sees two things: the ratio of what it keeps to what it hides, which is a velocit
 number" once `8/n` is known; no reason through the lattices is given. The hypothesis is needed: the eight `±eᵢ` of `ℤ⁴` on a plane of axes all move at `±1`
 (`cubic_velocity`). At `n = 2` the vectors are the hexagon's, not the four of `ℤ²`. The velocity is between dimensions, not of a motion: a boost of space-time does
 not change their number. Dimensions that add compose this way only through their counts `p^D`.
+
+## 327. The price of a qubit circuit: one-qubit gates are free, a two-qubit gate costs one wire, and a Bell pair costs exactly one, 2026-12-29
+
+Tom: "did we have anything about circuits, in rh-lean or the ymgap?", "don't we have the circstuit in this math we are using", "Yes, write it".
+`Vendor/Whole/Dec29/CircuitPrice/Gates.lean`, `RH.CircuitPrice`, 21 theorems printed in `Axioms.lean`, all standard, no `sorry`.
+
+**Read before building.** The circuit inside the RH proof: OpenAI's `Resonance.Circuit` (`Setup`, `Fork`, `Branch`, `Run`, `Pulse`) and
+`HasDigitCircuits`, `FullDigit` (`Comparison/DigitCircuit`). A walk over the constants of `RH.riemann_hypothesis` reaches `Resonance.Pulse`
+through `pulseSaturation`, `pulse`, `hasDigitCircuits`, `gainLowerBound`, `dedekindZeta_criticalLine`; the paper's subsection "The circuit" is at line 8810 of
+`intake/raw/plans_2026-12-12/glued_genus/upstream/openai-erh/preprint/main.tex`. The price laws used: `FlexPrice.mono_kernel`, `val_tmul`,
+`val_le_of_pull_contract`, `val_le_of_push`, `val_le_of_pull`, `val_delta`, `Price.val_wire` (`W {a, b} · log |X|`), `Flat.Cap.width_pair`
+(`W {a, b} = dist a b`), `ColdPrice.exists_pf`; the pure-kernel calculus `Layout.pure_prod`, `At.pure`, `Pure.mul`. The tree's
+`RH.OpenAIERH.Tensor.{code, walsh, cubeLayout, code_pure, price_walsh_le}` (`Dec12/OpenaiErh/CodeTensor`). OpenAI's gate calculus
+`HeckeWeil.EN.Circuit` (`Trip`) works in its entropy geometry, not these prices, and is not used. The tree had no two-qubit gate or Bell pair
+priced (`rg -i 'CNOT|bell pair|two-qubit'`: the BW₃₂ `h ⊗ h` only), and no `val_wire` outside OpenAI's files.
+
+- **`code_eq_layer`**: the code transform is the Hadamard gate on every qubit. **`price_layer_le`**: a layer of one-qubit gates whose entries
+  are integral at `v` never raises a price (`layer_pure`: one factor per qubit, at its site), with `price_walsh_le` as the Hadamard case.
+- **`price_two_le`**: a two-qubit gate `Σ_{r<m} A r ⊗ B r` with integral terms raises a price by at most the price of a wire with `m` letters
+  between the sites of its qubits. The gate factors through the wire (`relay_pure`, `act_two_eq`): the letter `r₁` read at the first site
+  applies `A r₁`, `r₂` at the second applies `B r₂`. **`price_two_le_width`**: with a direct-sum law the wire costs `W {σ j, σ k} · log m`,
+  and nothing when the two qubits share a site (`W {a} = 0`).
+- **`price_run_le`**, **`price_le_cost`**: a circuit raises a price by at most the sum of its wires, and what it makes from a basis state costs
+  at most that. **`cold_run_le`**: for every cold price, the type of the RH proof's functionals `H`, `J`, over any field and with no
+  condition on the gates, that sum is `log m` times the distance between the qubits of each two-qubit gate (`cost_width_eq_length`).
+- **`price_bell`**, **`price_bell_width`**: the Bell pair on two qubits costs exactly a one-bit wire, `W {σ j, σ k} · log 2`, for every price.
+  **`run_bell`**: the Hadamard gate and a controlled NOT make it from the vacuum. **`bell_attains`**: so `price_le_cost` is an equality there.
+- **`bell_needs_length`**: every circuit that makes the Bell pair from the vacuum has length at least `log 2` times the distance between its
+  two qubits. **`exists_cold_bell`**: a cold price exists and charges the pair exactly that. **`no_bell_from_layers`**: over `ℚ`, with no
+  hypothesis, one-qubit gates never make a Bell pair between two distinct points.
+
+**What it teaches.** The price the RH proof is built on prices entanglement. Gates inside one site are free at every place where their
+entries are integral. A gate that joins two sites is paid for by one wire between them carrying `log m` bits, `m` its number of
+operator-Schmidt terms, and the Bell pair shows that this one wire is the exact price, not an overestimate. On the plane a wire's price is
+its length, so a circuit's price is its two-qubit length, and the price of a state bounds from below the length any circuit needs to make
+it. The same functionals measure the RH proof's digit circuits, and the code chain's "the transform never raises a price" is the first case:
+a layer of Hadamard gates.
+
+**Triviality, and what it does not say.** `price_layer_le` is `mono_kernel` once the kernel is shown pure. The content of `price_two_le` is
+the factorisation through one wire; its tightness, `bell_attains`, has two sides computed separately (`price_bell` by push and pull through
+`emb`, `run_bell` by the gate formula `act_two_apply`). `no_bell_from_layers` is the known fact that product states stay product; here it
+checks that the price is not degenerate. The RH proof's own circuit is not priced here: `Resonance.Fork` multiplies signals and splits them
+by direction, it is not a circuit of `2 × 2` gates, and joining the two is open. Gates are any matrices, unitary or not, and nothing is said
+at the real place: `FlexPrice` asks for a nonarchimedean or trivial absolute value.
