@@ -38,6 +38,11 @@ the passage is what makes the descent a physical statement. What is open is the 
 SameTable's `chain` and the tree's box chain. `PassageDescent` carries the open comparisons: at the junction, their blocked theory against a
 plaquette weight with curvature `P`; at each step, the true lattice against the moved one (`Purer`, ym_gap's `CompressionAt` for these weights; two-sided
 bond moving cannot give it, `BondMoving.D_sandwich_sharp`).
+
+**Correction (the same day, `Steps.lean`).** The last steps of this descent are at strong coupling, where `Purer` fails. Below a fundamental
+coefficient `a = 1/16` a Migdal–Kadanoff step `a ↦ 256a⁴` makes the small table's defect fall faster than the big table's (`mk_outruns_iff`,
+`not_purer_strong`), and the flat end `K ≤ 2⁻²¹` is far below that line. So `PassageDescent`, which asks `Purer` all the way down, cannot hold. The
+chain has to stop at the crossover and hand over to a strong-coupling bound on the stopped weight's box (`WilsonStop`, `physical_gap_of_stop`).
 -/
 
 set_option autoImplicit false
@@ -111,7 +116,7 @@ theorem descent_flat {P : ℝ} (hP : 1 ≤ P) {ω : PlaqWeight 2} (h : Peak P ω
     nlinarith
   exact hf.trans hc
 
-/-- **The descent from the passage along a family**: eventually a block `ℓ` of physical length `≤ λ` and a plaquette weight `ω` with curvature bound
+/-- **The descent from the passage along a family** (false as stated at its strong-coupling tail, `Steps.lean`): eventually a block `ℓ` of physical length `≤ λ` and a plaquette weight `ω` with curvature bound
 `P`, with the junction (the true box defect at side `ℓ s` at most `defB ω s` at `s = 2^{descentSteps P}·2`) and the steps (`Purer` at each). -/
 def PassageDescent (P lam : ℝ) (T : Tori) : Prop :=
   ∀ᶠ x in T.l, ∃ ℓ : ℕ, 0 < ℓ ∧ T.a x * ℓ ≤ lam ∧ ∃ ω : PlaqWeight 2, Peak P ω ∧

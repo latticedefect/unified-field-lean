@@ -548,6 +548,14 @@ comparisons at the one coupling `P`, which give the four-dimensional lattice's g
 give a gap in physical units (`physical_gap_of_compression`). The compression is matching between scales and does not see the
 group; the confinement is at one coupling. Both are open.
 
+The steps at `P` have a window. A weight with fundamental coefficient `a` has a true box defect of about `6(2L₀)³a^{4L₀}`, from
+tubes winding in time, and a Migdal–Kadanoff step sends `a` to `256a⁴`. So below `a = 1/16` the small table falls faster than the
+big one, and the step fails at large boxes, with any constant (`mk_outruns_iff`, `not_purer_strong`, `not_purityStep_of_rates`, on
+the leading tubes as named rates). Above the line Migdal–Kadanoff is the slower flow and the step has the right sign. Run to the
+flat end, as first stated, the steps are false. Stopped at the crossover with any end box (`chain_to`, `WilsonStop`,
+`physical_gap_of_stop`), what is left is `Purer` above the line and the box of one weight of influence below `1/4`; the tree has
+that box below `1/14` (`defW_le_of_infl`).
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

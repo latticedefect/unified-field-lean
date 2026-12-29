@@ -34,7 +34,9 @@ own-period part.
 * **`WilsonDescent P`**: SameTable's `Purer` at the `descentSteps P ≤ 4P + 8 log P + 118` Migdal–Kadanoff steps from Wilson's weight at `P`. It is
   finitely many inequalities between explicit integrals at one coupling, with no family and no limit. From it, **`box_at_passage`**:
   `P_P(2^{descentSteps P}·2) ≤ 1/100`, and **`uniformGap_at_passage`**: the uniform gap of the 4D lattice at the one coupling `P`. This is
-  SameTable's `uniformGap_of_purer` with the entry made explicit: `descent_flat` in place of `exists_entry`.
+  SameTable's `uniformGap_of_purer` with the entry made explicit: `descent_flat` in place of `exists_entry`. **Correction (`Steps.lean`):** as
+  stated, down to the flat end, it is false. Below `a = 1/16` Migdal–Kadanoff outruns the true theory and `Purer` fails, so the chain stops at
+  the crossover instead (`WilsonStop`).
 * **`PassageCompression P λ η T`**: along the family, a block `ℓ` of physical length `≤ λ` with `P_β(ℓs) ≤ P_P(s) + η`.
 
 **`physicalBox_of_compression`**, **`physical_gap_of_compression`**: with `η ≤ 1/500`, a box of physical size `≤ λ 2^{descentSteps P + 1}` and
@@ -54,7 +56,7 @@ Wilson's at `P` to be extensive up to `η`, not merely bounded per site. The fou
 
 **What is not trivial and what is.** `junction_identity`, `junction_iff`, `junction_of_perSite`, `boxDefect_le_of_slack` and `slack_of_sandwich`
 are algebra on `log Z`: they say what the junction is and what kind of bound cannot reach it. `box_at_passage` and `uniformGap_at_passage` are the
-descent (`descent_flat`, `chain`) read at Wilson's weight. The assembly is the box chain. `WilsonDescent` and `PassageCompression` are open.
+descent (`descent_flat`, `chain`) read at Wilson's weight. The assembly is the box chain. `PassageCompression` is open; `WilsonDescent` fails at its tail (`Steps.lean`).
 -/
 
 set_option autoImplicit false
@@ -168,7 +170,7 @@ theorem compression_of_slack {β P η : ℝ} (hP : 0 ≤ P) {ℓ s : ℕ} (hs : 
   have h1 : boxDefect 2 P s ≤ 1 := by linarith [one_sub_defB_pos (wilson 2 hP) s, defB_wilson hP s]
   exact boxDefect_le_of_slack hη h0 h1 hslack (defB_wilson hP s).le
 
-/-- **Wilson's descent at the passage coupling** (open): SameTable's `Purer` at each of the `descentSteps P` Migdal–Kadanoff steps from Wilson's
+/-- **Wilson's descent at the passage coupling** (false as stated at its strong-coupling tail, `Steps.lean`): SameTable's `Purer` at each of the `descentSteps P` Migdal–Kadanoff steps from Wilson's
 weight at `P`. One coupling, finitely many inequalities. -/
 def WilsonDescent (P : ℝ) (hP : 0 ≤ P) : Prop :=
   ∀ i < descentSteps P, Purer (mkIter i (wilson 2 hP)) (2 ^ (descentSteps P - 1 - i) * 2)

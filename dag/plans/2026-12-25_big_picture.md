@@ -6416,3 +6416,15 @@ on fibre products. FLT's weight-2 Eichler–Shimura on `J₀` and Kronecker's co
 its Hecke fibre being defined as `F + V`); weight 12 is not, and `TowerLefschetz` is reduced, by
 theorems, to weight-12 Eichler–Shimura on a 2-dimensional Frobenius module, or to Deuring's count and the Eichler–Selberg
 trace formula, both named in standard form.
+
+### 10.267 The 29th: the steps at the passage coupling
+
+Tom: "Steps at P. Attack WilsonDescent at one coupling through purer_iff: the heat of each step at most additive in time".
+`Vendor/Whole/Dec29/YMLight/Steps.lean` (11 theorems, standard axioms, 21 s; join 260).
+
+A weight with fundamental coefficient `a` has a true box defect of about `6(2L₀)³a^{4L₀}`, from the tubes winding in time. One Migdal–Kadanoff step
+sends `a` to `256a⁴`, so the small table falls faster than the big one exactly when `a < 1/16` (`mk_outruns_iff`). There `Purer` fails at large boxes,
+and ym_gap's `PurityStep` fails with every constant (`not_purer_strong`, `not_purityStep_of_rates`). The descent's flat end is far below the line, so
+`WilsonDescent` as stated is false: a negative, recorded in the docstrings of `Descent` and `Junction`. Above the line Migdal–Kadanoff is the slower flow
+and the step has the right sign. The repair stops the chain at the crossover with any end box (`chain_to`, `WilsonStop`, `physical_gap_of_stop`). The
+end input is then the box of one weight of influence below `1/4`; the tree has it below `1/14`.

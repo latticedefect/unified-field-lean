@@ -8118,3 +8118,31 @@ Tom: "Why nodes block. Prove from the tree that a standing wave pinned at the wa
 **What it teaches.** The order is proved, and it proves too much: nodes block every pinned pattern, standing or not, so nodes give 108 windows, not 137. The 137 of `144 − 7` cannot be "the patterns not blocked by nodes". The symmetry seven that gives 137 is the patterns the cube's turns leave in place, which, if light is the turning (the shear), take no part in it; five of them reach the walls. So `ringing_seven`'s seven (the signs) and the 2026-09-12 seven (the rotation-fixed) are different subspaces with the same count, and a derivation of 137 has to choose one.
 
 **Triviality, and what it does not say.** `nodes_block` is the general fact that an equivariant map from a kind into the windows vanishes when the kind does not occur among the windows; the finite input is `pinned_fibres`. That the share is what the windows hand on, and that light is the turning, are readings. **Not here:** which seven is physical; the measured 137.036.
+
+## 260. The steps at the passage coupling: below `a = 1/16` Migdal–Kadanoff outruns the true theory and `Purer` fails, so the descent stops at the crossover, 2026-12-29
+
+Tom: "Steps at P. Attack WilsonDescent at one coupling through purer_iff: the heat of each step at most additive in time".
+Lean: `Vendor/Whole/Dec29/YMLight/Steps.lean`, `RH.YMLight`, 11 theorems with `#print axioms`, standard (`AxiomsSteps.lean`); 11,465 jobs, 21 s. Corrections in the docstrings of `Descent.lean` and `Junction.lean`.
+
+**Used by name.** `RH.SameTable.chain` (generalised), `Purer`, `purer_iff`, `defB_wilson`; `RH.BoxPurity.PurityStep`, `defW`, `defW_le_of_infl` (ym_gap's purity step and the tree's strong-coupling box bound, influence `τ < 1/14`); `RH.YMLight.WilsonDescent`, `descent_flat`, `PassageCompression` (joins 255, 256); ym_gap's laboratory `scratch_mkflow/RESULTS.md` (near Haar one step is `a ↦ 256a⁴`; `MixCount`'s `4β` against `3.88β`); `ModelRate`'s reading that an unstopped flow outruns the defect after three strong-coupling steps.
+
+**The step at strong coupling.** By `purer_iff`, `Purer ω L₀` is the heat of bond moving at most additive in the period. Equivalently, the true theory of `ω` on the big table is no more impure than the true theory of `mkStep ω` on the small one. For a weight with fundamental coefficient `a`, the true defect to leading order is `6(2L₀)³ a^{4L₀}`: tubes of four plaquettes per unit of time winding once round the period. Under one step `a ↦ 256a⁴`, so the big table falls like `(a⁴)^{2L₀}` and the small one like `((256a⁴)⁴)^{L₀}`.
+- **`mk_outruns_iff`**: `(256a⁴)⁴ < (a⁴)²` ⟺ `a < 1/16`, since `(256a⁴)⁴ = (16a)⁸ (a⁴)²`.
+- **`not_purer_of_rates`**: if the big table's defect is at least `A (r²)^L` and the small table's at most `B L³ ρ^L`, with `ρ < r²`, then `Purer ω L` fails at every large `L`. **`not_purer_strong`**: the same with the leading tubes, below `a = 1/16`.
+- **`not_purityStep_of_rates`**: under the same rates no constant `C` gives ym_gap's `PurityStep ω ω' C n₀`. This is the docstring's `m_c ≤ 2m_f`, made a theorem: below the line Migdal–Kadanoff's coarse mass `4m − log 256` exceeds the true `2m`.
+- At the box `L₀ = 2` the leading terms put the threshold at `a ≥ 8^{1/16}/16 = 0.071`.
+
+**The negative.** The flat end `K ≤ 2⁻²¹` of `descent_flat` has `a ≲ 2⁻²³` (Wilson's weight at curvature `K` has `a = I₂(K)/I₁(K) ≈ K/4`), and from `a = 1/16` the flow reaches `10⁻⁶` in two steps. So the last steps of `WilsonDescent P` are below the line, and as stated it is false for every `P`. The same holds for the `Purer` steps of `PassageDescent` (join 255) and of SameTable's `condenses_at_entry` (end `Near e₀`). At leading order it also holds for `MKPurity` (end `Entered`, `a < 1/56`) at about 62% of couplings, those whose flow lands in `[1/56, 1/16)`. This rests on the leading strong-coupling tubes, which the convergent strong-coupling expansion makes dominant at small `a`; it is physics, and Lean has the rates form.
+
+**Above the line the step is consistent.** At weak coupling Migdal–Kadanoff lowers `β` by `1/4` per doubling against asymptotic freedom's `0.2575`. So its blocked weight is the weaker-coupled one, with the smaller mass and the larger defect: `Purer` has the right sign, with a 3% margin. For `1/16 ≤ a ≤ 256^{−1/3}`, `256a⁴ ≥ a²` and the exponents agree with `Purer`.
+
+**The repair.**
+- **`chain_to`**: SameTable's chain with any end box `L`.
+- **`WilsonStop P j L`**: `Purer` at the first `j` steps, at the boxes `2^{j−1−i} L`, and the stopped weight's box `defB (mkIter j ω) L ≤ 1/100`. **`box_of_stop`** (`P_P(2^j L) ≤ 1/100`), **`uniformGap_of_stop`**, **`stop_of_wilsonDescent`** (the old form is `j = descentSteps P`, `L = 2`).
+- **`PassageCompressionAt`**, **`passageCompression_iff`**, **`physicalBox_of_stop`**, **`physical_gap_of_stop`**: with the compression to the box `2^j L`, a gap in physical units for SU(2).
+
+Stop at the first `j` with `a_j < 1/16`. Every step before it starts at `a ≥ 1/16`, and the stopped weight has `1/256 ≤ a_j < 1/16`, influence about `4a_j < 1/4`. The end input is a strong-coupling statement about one fixed weight: its box at a large side is pure. The tree has it for `τ < 1/14` (`defW_le_of_infl`, defect `κ(n + 1)³/s^{n+1}`, a large box beating any prefactor); this asks it up to `1/4`. For Wilson's weight the gap, not the box, is proved up to `β = 2/5`, `a ≈ 0.1` (`uniformGap_two_fifths`).
+
+**What it teaches.** The Migdal–Kadanoff comparison has a window. Above `a = 1/16` the flow is slower than the true theory and the step has the right sign. Below, it collapses doubly exponentially, while a 4D blocking only doubles the mass, so the big table is the more impure. The chain from the passage has to hand over to a strong-coupling bound at the crossover. The flat end, where the tree's crude bound `1536 ε` works, lies past the line. For `U(1)` the weak-coupling flow is marginal, so it never reaches the line and there is no stop.
+
+**Triviality, and what is open.** `chain_to` is SameTable's induction. The rates theorems are a limit, an exponential beating a constant, and `mk_outruns_iff` is arithmetic. The rate hypotheses are the leading tubes, named, not proved. Open: `Purer` above the line, the stopped weight's box at influence up to `1/4`, and the compression.

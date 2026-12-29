@@ -1315,6 +1315,13 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   cannot give it. With Wilson's own weight at `P` (`peak_wilson`) the junction is the compression `P_β(ℓs) ≤ P_P(s) + η` (`compression_of_slack`), and the hypothesis splits: `PassageCompression`
   along the family, and `WilsonDescent P`, at most `4P + 8 log P + 118` `Purer` steps at one coupling, which give the uniform gap at `P` (`box_at_passage`, `uniformGap_at_passage`). Together:
   `physicalBox_of_compression`, `physical_gap_of_compression` (SU(2), `η ≤ 1/500`). Open: `WilsonDescent P` and `PassageCompression`.
+- **YM, the steps at the passage coupling: a negative and its repair** (Tom: "Steps at P. Attack WilsonDescent at one coupling through purer_iff"; `Vendor/Whole/Dec29/YMLight/Steps.lean`,
+  11 theorems, standard axioms, 21 s). NEGATIVE: `WilsonDescent P`, `PassageDescent` and SameTable's `condenses_at_entry` ask `Purer` down to the flat end, where it fails. A weight with
+  fundamental coefficient `a` has a true defect of about `6(2L₀)³a^{4L₀}` (tubes winding in time), and a Migdal–Kadanoff step sends `a` to `256a⁴`, so below `a = 1/16` the small table falls faster
+  than the big one (`mk_outruns_iff`; `not_purer_strong`, `not_purityStep_of_rates` on the leading tubes as named rates). The flat end `K ≤ 2⁻²¹` has `a ≲ 2⁻²³`. Physics, from the strong-coupling
+  expansion, with Lean for the rates form. Above the line Migdal–Kadanoff is the slower flow (`1/4` against `0.2575` per doubling) and the step has the right sign. REPAIR: stop at the crossover
+  with any end box (`chain_to`, `WilsonStop`, `box_of_stop`, `uniformGap_of_stop`, `physical_gap_of_stop`). Open: `Purer` above the line, the stopped weight's box at influence up to `1/4` (the tree
+  has `τ < 1/14`, `defW_le_of_infl`), the compression.
 
 - FIX (Tom: "i'm concerned we havne't been updateding the dag and state here properly"). The statement graph had stood still since 23 December: 3,993 modules with
   about 56,800 theorems were not on it, and it had no edge into the ports, so `RH.generalized_riemann_hypothesis` was drawn as resting on nothing. The full
