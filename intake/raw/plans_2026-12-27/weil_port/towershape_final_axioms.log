@@ -1,0 +1,8 @@
+Vendor/Whole/Dec29/TowerShape/Axioms/Final.lean:3:0: 'RH.TowerShape.isSquare_prime_pow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Final.lean:4:0: 'RH.TowerShape.hKH_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Final.lean:5:0: 'RH.TowerShape.hES2_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Final.lean:6:0: 'RH.TowerShape.hES4_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Final.lean:7:0: 'RH.TowerShape.hτ_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Final.lean:8:0: 'RH.TowerShape.tau_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Final.lean:9:0: 'RH.TowerShape.powSum_eq_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Final.lean:10:0: 'RH.TowerShape.towerLefschetz_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,4 +1,5 @@
 Vendor/Whole/Dec29/EichlerSelbergLevel/Axioms/Level.lean:5:0: 'RH.EichlerSelbergLevel.Hr_support_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/EichlerSelbergLevel/Axioms/Level.lean:6:0: 'RH.EichlerSelbergLevel.Φ_H_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 Vendor/Whole/Dec29/EichlerSelbergLevel/Axioms/Level.lean:7:0: 'RH.EichlerSelbergLevel.trace_V_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 Vendor/Whole/Dec29/EichlerSelbergLevel/Axioms/Level.lean:8:0: 'RH.EichlerSelbergLevel.trace_W_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 Vendor/Whole/Dec29/EichlerSelbergLevel/Axioms/Level.lean:10:0: 'RH.EichlerSelbergLevel.zeta_upper_val' depends on axioms: [propext, Quot.sound]
@@ -37,4 +38,5 @@ Vendor/Whole/Dec29/EichlerSelbergLevel/Axioms/Level.lean:46:0: 'RH.EichlerSelber
 Vendor/Whole/Dec29/EichlerSelbergLevel/Axioms/Level.lean:47:0: 'RH.EichlerSelbergLevel.coset_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 Vendor/Whole/Dec29/EichlerSelbergLevel/Axioms/Level.lean:48:0: 'RH.EichlerSelbergLevel.sum_pzW' depends on axioms: [propext, Classical.choice, Quot.sound]
 Vendor/Whole/Dec29/EichlerSelbergLevel/Axioms/Level.lean:49:0: 'RH.EichlerSelbergLevel.coset_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/EichlerSelbergLevel/Axioms/Level.lean:50:0: 'RH.EichlerSelbergLevel.Φ0_Ar' depends on axioms: [propext, Classical.choice, Quot.sound]
 Vendor/Whole/Dec29/EichlerSelbergLevel/Axioms/Level.lean:51:0: 'RH.EichlerSelbergLevel.classSum_zero_level' depends on axioms: [propext, Classical.choice, Quot.sound]
