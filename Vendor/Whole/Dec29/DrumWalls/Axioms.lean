@@ -19,9 +19,11 @@ import Vendor.Whole.Dec29.DrumWalls.DrumWalls
 #print axioms RH.DrumWalls.pinned_fibres
 #print axioms RH.DrumWalls.reach_fibres
 #print axioms RH.DrumWalls.signs
+#print axioms RH.DrumWalls.cross
 #print axioms RH.DrumWalls.R_apply
 #print axioms RH.DrumWalls.P_apply
 #print axioms RH.DrumWalls.P_sq
+#print axioms RH.DrumWalls.P_cross
 #print axioms RH.DrumWalls.trace_R
 #print axioms RH.DrumWalls.fixed_contacts
 #print axioms RH.DrumWalls.fixed_pairs
@@ -35,6 +37,7 @@ import Vendor.Whole.Dec29.DrumWalls.DrumWalls
 #print axioms RH.DrumWalls.reach
 #print axioms RH.DrumWalls.reach_kinds
 #print axioms RH.DrumWalls.standing_iff
+#print axioms RH.DrumWalls.not_standing
 #print axioms RH.DrumWalls.seven_standing
 #print axioms RH.DrumWalls.wired
 #print axioms RH.DrumWalls.frobenius_pairs

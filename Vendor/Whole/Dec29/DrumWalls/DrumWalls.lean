@@ -20,8 +20,8 @@ character `chi k` of the 48 moves: four one-fold (`k = 0, 1, 2, 3`: no sign, and
 * **`pinned_kinds`**: five kinds, `1, 2, 3, 5, 7`, are pinned at every contact in every one of their patterns. **`thirty_six`**: together they are `3 + 2 + 2 + 8 + 21 = 36` dimensions.
 * **`reach_kinds`**: each of the other five kinds has a pattern that does not vanish at the wall.
 * **`standing_iff`**: the patterns of a one-fold kind are exactly the standing waves of that sign: every move sends them to themselves or to minus themselves.
-  So **`seven_standing`**: of the 36 pinned dimensions, `3 + 2 + 2 = 7` are standing waves, the seven of `RH.TwelveRound.ringing_seven`; the other 29 are moved into each
-  other by the cube's moves. The five standing waves without a sign reach the wall.
+  So **`seven_standing`**: of the 36 pinned dimensions, `3 + 2 + 2 = 7` are standing waves, the seven of `RH.TwelveRound.ringing_seven`; no pattern of the other 29
+  is a standing wave of any sign (**`not_standing`**, from `ε * χ = 0`, `cross`): the cube's moves carry it into other patterns. The five standing waves without a sign reach the wall.
 * **`frobenius_pairs`**: the 144 here are the 144 of Frobenius at 11: the icosians of squared length 11 are `120` times the pairs of contacts.
 
 **How it goes.** `P K χ = Σ_g χ(g) R_g`, `R_g` the pattern read after the move `g`. Each character satisfies `χ * χ = (48/d) χ` under the moves' own product (`conv`, a
@@ -155,6 +155,9 @@ theorem reach_fibres : ∀ k ∉ pinnedK, ∑ g ∈ univ.filter (fun g => act g 
 theorem signs : ∀ k ∈ oneFold, (∀ a b, chi k (mul a b) = chi k a * chi k b) ∧ (∀ a, chi k (inv a) = chi k a) ∧ ∀ a, chi k a * chi k a = 1 := by
   decide +kernel
 
+/-- A one-fold kind and a kind of two or three directions have nothing in common: `ε * χ = 0`. -/
+theorem cross : ∀ j ∈ oneFold, ∀ k ∉ oneFold, ∀ h : Move, ∑ g, chi j g * chi k (mul h (inv g)) = 0 := by decide +kernel
+
 /-! ### Patterns -/
 
 variable (K : Type*) [Field K]
@@ -190,6 +193,23 @@ theorem P_sq (χ : Move → ℤ) (m : ℤ) (h : ∀ k, ∑ g, χ g * χ (mul k (
   have : ∑ g, (χ g : K) * ((χ (mul k (inv g)) : K) * F (act k p.1, act k p.2)) = (∑ g, (χ g : K) * χ (mul k (inv g))) * F (act k p.1, act k p.2) := by
     rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun g _ => by ring
   rw [this, h']; ring
+
+/-- **The part of one kind of the part of another**, by their product `χ * ψ`. -/
+theorem P_cross (χ ψ : Move → ℤ) (h : ∀ k, ∑ g, χ g * ψ (mul k (inv g)) = 0) (F : Ct × Ct → K) : P K χ (P K ψ F) = 0 := by
+  funext p
+  have h' : ∀ k, ∑ g, (χ g : K) * ψ (mul k (inv g)) = 0 := fun k => by
+    have := congrArg (Int.cast : ℤ → K) (h k); push_cast at this; exact this
+  have e : ∀ g, ∑ h, (χ g : K) * ((ψ h : K) * F (act (mul h g) p.1, act (mul h g) p.2)) =
+      ∑ k, (χ g : K) * ((ψ (mul k (inv g)) : K) * F (act k p.1, act k p.2)) := fun g => by
+    have := reindex g (fun k => (χ g : K) * ((ψ (mul k (inv g)) : K) * F (act k p.1, act k p.2)))
+    simp only [mul_mul_inv] at this
+    exact this
+  simp only [P_apply, Pi.zero_apply, ← act_mul, Finset.mul_sum]
+  rw [Finset.sum_congr rfl fun g _ => e g, Finset.sum_comm]
+  refine Finset.sum_eq_zero fun k _ => ?_
+  have : ∑ g, (χ g : K) * ((ψ (mul k (inv g)) : K) * F (act k p.1, act k p.2)) = (∑ g, (χ g : K) * ψ (mul k (inv g))) * F (act k p.1, act k p.2) := by
+    rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun g _ => by ring
+  rw [this, h', zero_mul]
 
 /-- The trace of reading after a move is the number of pairs it keeps. -/
 theorem trace_R (g : Move) : LinearMap.trace K _ (R K g) = ((univ.filter fun p : Ct × Ct => (act g p.1, act g p.2) = p).card : K) := by
@@ -314,14 +334,31 @@ theorem standing_iff [CharZero K] (ε : Move → ℤ) (hmul : ∀ a b, ε (mul a
       rw [show Fintype.card Move = 48 by decide, ← Nat.cast_smul_eq_nsmul K]; norm_num
     rw [this, smul_smul, inv_mul_cancel₀ (by norm_num), one_smul]
 
+/-- **No pattern of two or three directions is a standing wave**, of any sign: the cube's moves carry it into other patterns. -/
+theorem not_standing [CharZero K] (k : Fin 10) (hk : k ∉ oneFold) (j : Fin 10) (hj : j ∈ oneFold) (F : Ct × Ct → K) (hF : F ∈ kind K (chi k))
+    (hs : ∀ g, R K g F = (chi j g : K) • F) : F = 0 := by
+  obtain ⟨G, rfl⟩ := hF
+  obtain ⟨-, -, q⟩ := signs j hj
+  have h48 : P K (chi j) (P K (chi k) G) = (48 : K) • P K (chi k) G := by
+    rw [P, LinearMap.sum_apply]
+    simp only [LinearMap.smul_apply, hs, smul_smul]
+    have e : ∀ g, ((chi j g : K) * chi j g) = 1 := fun g => by exact_mod_cast q g
+    simp only [e, one_smul, Finset.sum_const, Finset.card_univ]
+    rw [show Fintype.card Move = 48 by decide, ← Nat.cast_smul_eq_nsmul K]; norm_num
+  rw [P_cross K (chi j) (chi k) (cross j hj k hk) G] at h48
+  have := congrArg (fun F => (48 : K)⁻¹ • F) h48
+  simpa [smul_smul] using this.symm
+
 /-- **Seven of the 36 are standing waves.** The pinned one-fold kinds, the three signs, are the standing waves of their sign and have `3 + 2 + 2 = 7` dimensions;
-the five standing waves without a sign reach the wall. -/
+no pattern of the other 29 is a standing wave of any sign; the five standing waves without a sign reach the wall. -/
 theorem seven_standing [CharZero K] :
     (∀ k ∈ pinnedK ∩ oneFold, ∀ F, F ∈ kind K (chi k) ↔ ∀ g, R K g F = (chi k g : K) • F) ∧
       ∑ k ∈ pinnedK ∩ oneFold, Module.finrank K (kind K (chi k)) = 7 ∧
       ∑ k ∈ pinnedK \ oneFold, Module.finrank K (kind K (chi k)) = 29 ∧
+      (∀ k ∈ pinnedK \ oneFold, ∀ j ∈ oneFold, ∀ F ∈ kind K (chi k), (∀ g, R K g F = (chi j g : K) • F) → F = 0) ∧
       Module.finrank K (kind K (chi 0)) = 5 ∧ (∃ F ∈ kind K (chi 0), F (c₀, c₀) ≠ 0) := by
-  refine ⟨fun k hk F => ?_, by simp only [finrank_kinds]; decide, by simp only [finrank_kinds]; decide, finrank_kinds K 0, reach_kinds K 0 (by decide)⟩
+  refine ⟨fun k hk F => ?_, by simp only [finrank_kinds]; decide, by simp only [finrank_kinds]; decide,
+    fun k hk j hj F hF hs => not_standing K k (Finset.mem_sdiff.1 hk).2 j hj F hF hs, finrank_kinds K 0, reach_kinds K 0 (by decide)⟩
   obtain ⟨m, i, q⟩ := signs k (Finset.mem_inter.1 hk).2
   exact standing_iff K (chi k) m i q F
 

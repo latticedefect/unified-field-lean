@@ -307,8 +307,8 @@ kinds of dimensions `5, 3, 2, 2, 16, 8, 27, 21, 30, 30`, and every pattern is th
 (`RH.DrumWalls.finrank_kinds`, `parts_sum`). Five kinds are pinned in every pattern (`pinned_kinds`), together 36
 dimensions (`thirty_six`); each of the other five reaches the wall (`reach_kinds`). Being pinned does not single out
 seven. Pinned and standing does: a one-fold kind is exactly the standing waves of its sign (`standing_iff`), and the
-three signed ones are `3 + 2 + 2 = 7` of the 36 (`seven_standing`), the seven of `ringing_seven`; the other 29 are
-carried into each other by the moves. The 144 are the pairs Frobenius counts at 11 (`frobenius_pairs`). Lean:
+three signed ones are `3 + 2 + 2 = 7` of the 36 (`seven_standing`), the seven of `ringing_seven`; none of the other 29 is a
+standing wave of any sign (`not_standing`). The 144 are the pairs Frobenius counts at 11 (`frobenius_pairs`). Lean:
 [DrumWalls](../../Vendor/Whole/Dec29/DrumWalls/).
 
 ## Objects the tree had written twice
