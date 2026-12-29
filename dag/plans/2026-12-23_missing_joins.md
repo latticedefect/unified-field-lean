@@ -8940,3 +8940,44 @@ There are two strips.
 **What it is not.** The range of the gap does not move: it was `1/14` for every SU(N) and `11/25` for SU(2). Between `1/18` and those couplings the gap is proved and the strip in the coupling is not, so the converse, the gap gives the strip, is **open** here. Past them `NoZeros` is open, as before. The width `δ` is small and shrinks to zero as `B` goes to `1/18`.
 
 **What it teaches.** A gap is a statement about how far the nearest other pole is. Zeros in the coupling are where that distance could close, and near strong coupling they cannot come close because a phase is a small thing passed from link to link, at most eighteen neighbours at a time, and it dies out when each pass loses some.
+
+## 292. Li's criterion and Weil's positivity criterion as Formal Conjectures states them, 2026-12-29
+
+Tom: "Li and Weil / Prove both criteria in Formal Conjectures' form, using Hardy's theorem and the zero count / I thought we have done this
+already", "have you sreached".
+Lean: `Vendor/Whole/Dec29/FormalConjectures/{LiCriterion, WeilCriterion}.lean`, `RH.FormalConjectures`, standard axioms (each file ends with
+`#print axioms`). Li in commit 1c8d1d028.
+
+**Searched before building.** Formal Conjectures' names (`li_criterion`, `weil_positivity_criterion`, `IsTestFunction`, `weilArchimedean`) occur on
+disk only in the thesis's lists of axioms: the two criteria in this form had not been proved. By object every input was there: Li's numbers in the
+tree's own normalisation, with multiplicity (`li_nonneg_iff_rh_vendored`); Hardy's theorem (`RH.Hardy.hardy_zeta_vendored`, `Vendor/Nov05/Hardy.lean`);
+`Σ 1/|ρ|²` over the zeros of `ξ` (`RH.Thesis.Xi.xiZeros_summable_inv_sq_vendored`); Weil's quadratic form in the Levinson normalisation and its
+positivity under RH on every smooth function supported in `[0, L]`, of either parity (`RH.LevinsonStep.weilS`, `RH.LevinsonEquiv.statPos_of_rh`);
+its archimedean term in Lévy form (`RH.CrossPairing.archS_bump`, `RH.ConnesVSQuad.levyW`, `levyW_hasSum`); the digamma series
+(`RH.DigammaSeries.hasSum_digamma_of_re_pos`).
+
+- **Li** (`li_criterion`, `li_criterion_rhs`). On the line `w = 1 − 1/ρ` has `|w| = 1`, so each term `2 Re(1 − wⁿ) = |1 − wⁿ|²`
+  (`two_re_one_sub_eq`) lies in `[0, n²/|ρ|²]` (`term_bounds`); the sum over the zeros with `Im ρ > 0`, without multiplicity, converges because it
+  is a part of the sum with multiplicity (`summable_inv_sq_pos`). Positivity needs one nonzero term: Hardy gives a zero `½ + it` with `t > n`, so
+  `|1 − w| = 1/|ρ| < 1/n`, and a point of the circle that close to `1`, other than `1`, has `wⁿ ≠ 1` (`pow_ne_one_of_close`). The zero count enters
+  only through the summability.
+- **Weil** (`weil_positivity_criterion`, `weil_positivity_criterion_rhs`). Formal Conjectures' `g ⋆ g(−·)` is the autocorrelation `A` of `g`
+  (`conv_neg_eq_autocorr`), which a shift does not change (`autocorr_shift`), so `g` moves into `[0, 2R]`. The tree's `weilS` is
+  `(pole) − (archimedean) − 2 Σ_n Λ(n) n^{−½} A(log n)`. The pole part is `2 M₊ M₋` and `IsTestFunction` says `M₊ = M₋ = 0`. Formal Conjectures'
+  sum over primes `p` of `Σ_k log p · p^{−k/2} (A(k log p) + A(−k log p))` is the tree's prime sum, by `Nat.Primes.prodNatEquiv` (`primes_eq`).
+  Formal Conjectures' archimedean kernel `e^{x/2}/(e^x − e^{−x})` is half the Lévy weight `w(x) = 2e^{−x/2}/(1 − e^{−2x})` (`fc_kernel`); its
+  integrand is `w(x)(A(x) − e^{−x/2} A(0))`, the tree's is `(k(0) + ∫_L^∞ w) A(0) + ∫_0^L w (A(0) − A)`, and the two differ by `A(0)` times
+  **`weil_constant`**: `log 4π + γ + k(0) + ∫_0^∞ w(x)(1 − e^{−x/2}) dx = 0`. Term by term the integral is
+  `Σ_n (1/(n + ¼) − 1/(n + ½)) = ψ(½) − ψ(¼)` (`integral_levy_term`, `hasSum_quarter_half`), `k(0) = ψ(¼) − log π`, and Mathlib's
+  `ψ(½) = −γ − 2 log 2` closes it (`weilArchimedean_eq`). So Formal Conjectures' sum is `−weilS` of the shifted `g`, which is `≤ 0`.
+
+**What it teaches.** Formal Conjectures' two criteria differ from the tree's only in bookkeeping, and the bookkeeping has content. For Li, dropping
+multiplicity costs positivity its easy proof: a sum of nonnegative terms is positive only if one term is, and that needs a zero `ρ` with `(1 − 1/ρ)ⁿ`
+not `1`; a zero high enough on the line does it, so Hardy's theorem, which in the tree only said the line has infinitely many zeros, is what makes every
+`λ_n` strictly positive. For Weil, Formal Conjectures' archimedean factor and the tree's Lévy form are the same distribution written against two
+different reference points, `e^{−x/2} A(0)` and `A(0)` on `[0, L]`; the constant between them is `ψ(½) − ψ(¼)` from the Lévy series, and it cancels
+against the `ψ(¼)` in `k(0)` and the `γ` and `log 4` in Formal Conjectures' constant. The `¼` in `k(0)` is the `Γ(s/2)` of `ζ` at `s = ½`, and
+the `½` in Formal Conjectures' kernel `e^{x/2}` is the same `½`: the archimedean place of Weil's form is fixed by the critical line.
+
+**What is left.** Nothing of the two criteria. Formal Conjectures' other equivalents in `RiemannHypothesisEquivalents.lean` and the value of Mills'
+constant (§286) are not done here.
