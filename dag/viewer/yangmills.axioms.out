@@ -35,6 +35,8 @@
 -- module Vendor/Whole/Dec28/FreeTurns/LightAndGluons.lean aefcd569aaf02bda
 -- module Vendor/Whole/Dec28/OneTorusChain/ChainSU3.lean 6232a46f89549d7c
 -- module Vendor/Whole/Dec28/OneTorusChain/Family.lean cc6b97cf2ecbdd85
+-- module Vendor/Whole/Dec29/FractalFabric/Cell.lean 1759a4e62d0000d4
+-- module Vendor/Whole/Dec29/FractalFabric/Forget.lean c523054ede5cd2e7
 -- module Vendor/Whole/Dec29/GapStrip/Lattice.lean b1caaddad6a18dff
 -- module Vendor/Whole/Dec29/GapStrip/Time.lean 542f803ec7b07c30
 -- module Vendor/Whole/Dec29/GapToStrip/Region.lean 66b974fdd922241d
@@ -65,6 +67,11 @@
 'RH.GapStrip.strip_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapStrip.noZeros_base' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ZeroFree.gap_of_noZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FractalFabric.cell_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FractalFabric.forgets_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FractalFabric.area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FractalFabric.light_remembers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FractalFabric.flip_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.noZeros_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.mix_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.strip_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -176,4 +183,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6542 MB, largest Lean process 6165 MB, 103 s compiling, done
+memguard: lowest available 8857 MB, largest Lean process 6044 MB, 5 s compiling, done

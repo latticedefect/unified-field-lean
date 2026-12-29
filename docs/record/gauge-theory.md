@@ -74,6 +74,13 @@ a second one. It gives the gap, and it is proved where `|Re β| < 1/18`, with on
 zero (`strip_of_mix`). The time links go last: a gauge transformation moves the value of one half way round the torus, where nothing remembers
 it (`time_real`). The width this gives is tiny, about `10⁻⁶⁵`. That the gap of the torus alone, without the mixing, gives the strip is not proved.
 
+**The fabric of flips.** Take the picture down to links that flip, the same at every size: a cell is two by two tiles, each tile four smaller
+cells on one edge. On this lattice a doubling is exact (`RH.FractalFabric.cell_exact`). SU(2) forgets the edge of a large enough cell at
+every stiffness, with an area law, and nothing is assumed (`forgets_all`, `area_law`); light on a line remembers it at every size
+(`light_remembers`). What decides is the heat of a flip: a stiff link still wanders by its temperature, and where turns do not commute the
+wander has a price, the same at every doubling (`flip_heat`, `drift`). On `ℤ⁴` cubes close, and on paper a
+screening gives about a tenth of the drift back; no theorem bounds that part.
+
 **The continuum.** The gap in lattice units has to fall no faster than the spacing. That is a statement on one box, that its cost follows
 the running coupling (`RunBound`). With it there is a small box of fixed physical size, a gap in physical units on every large torus, and
 with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `gap_in_units_su2`, `start_to_finish_su3`).

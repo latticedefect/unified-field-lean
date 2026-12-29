@@ -9509,3 +9509,29 @@ Tom: "Divergence half", "Turn to the escape half: a pointwise statement that no 
 **What it teaches.** On the billiard an escaping orbit is a path that keeps winding round the cusp: read from its lowest point it links the trefoil at least `0.26154` times per step, at every prefix. The critical rate is `2/log₂ 3 − 1 = 0.26186`, which every cycle stays below; so an escape would have to hold its winding within `0.0004` of the critical rate forever. That almost no number does this is in the tree (`density_not_drops`); that no number does is the escape half of the conjecture, open. The same kernel check, against the edge, settles the cycle half below 75 odd steps.
 
 **Triviality, and what it does not say.** `checkUpTo_eq` and `smallGapCheck_eq` are evaluations; `escape_*` are `least_not_drops` and `second_law_least`; `winding_of_second_law` is their logarithm; `cycle_below_critical` is `3^m < 2^K`; `small_cycles` is the edge against the check. **Not here:** `NoDivergence`; any bound on an orbit's height by its start; the charged twist above 74 odd steps.
+
+## 310. The fractal fabric of flips: one doubling is exact, SU(2) forgets its edge at every stiffness, light on a line never does, 2026-12-29
+
+Tom: "its a lattice of tiny flipping blackholes.. the flip and the rate is all you have.. there seems to be a modes that travel instantly light, through the lattice and modes that cause curvature e.g. mass..  gluons are those flip exchanges .. when they clog up they defect and take on the mass.. that defect if the lowest energy one"; "its fractally invariant"; "see the consecturive flip work"; "and thermo picturae".
+Lean: `Vendor/Whole/Dec29/FractalFabric/{Cell, Forget}.lean`, `RH.FractalFabric`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of both. Not checked by a second reader.
+
+**What was there**, used by name. The doubling of Migdal and Kadanoff and its drift (`RH.WeakCoupling.mkStep`, `conv_glue`, `peak_iterate`; `RH.CurvatureBite.least_spread`, `peak_step_sharp`, `falls`, `light_stays`), the collapse of a soft weight (`RH.YMLight.near_mkIter`). There the step was a bound for the lattice `ℤ⁴`, or a flow of weights; ym_gap's `HierarchicalMK` has the exact model for `SO(3) × ℤ/2` with the count of doublings as an input. No lattice of links was written down on which the step is exact.
+
+**The lattice** (`Cell`). A side of size `2ⁿ` is `2ⁿ` links. A cell of size `2ⁿ⁺¹` is two by two tiles round one point, and each tile is four cells of size `2ⁿ` side by side on one edge. Every doubling multiplies the plaquettes by sixteen, as in four dimensions, and the rule is the same at every size. **`cell_exact`**: with the edge held and every inner link free under Haar measure, the partition function is `(mkStep^[n] ω)` at the turn round the edge.
+
+**What it does, with no hypothesis** (`Forget`).
+- **`forgets`**: from Wilson's weight at the stiffness `β ≥ 1` there is `k ≤ 4β + 8 log β + 59` such that a cell of size `2^(m+k)` has the same partition function for any two edges, up to the share `(1/2)^(4^m)`. **`forgets_all`**: some `k` at every `β ≥ 0`.
+- **`area_law`**: the share is at most `e^{−σA}`, `A` the area inside the edge, `σ = log 2/4^k > 0`. A clog costs something for each unit of area at every stiffness.
+- **`light_remembers`**: a turn `x` on a line costs `K x²/2` at every size.
+
+**The drift is heat per flip** (`flip_heat`, `drift`). A shared link under a weight of stiffness `K` wanders by at least `1/(K + 4)` in the mean: that is its temperature. The price of the wander not commuting is `K` times it. Stiffness times temperature is a number, so a doubling takes the same quarter of a unit however stiff the fabric is. Where turns commute the price is nothing. This answers the question put to Tom, what makes the rate drift from one size to the next, with his thermo picture; the estimate itself is §150's.
+
+**The consecutive flips** (`RH.AmplituhedronParity.consecutiveFlips`) count something else: the sign flips of the brackets of a scattering amplitude, exactly `k` from wherever one starts, by telescoping. They are a whole number and do not run. By what is known outside the tree, the amplitudes they belong to are those of a theory whose coupling does not drift, where nothing sets a size and there is no gap. So the count is fixed there and the rate is what differs here. No theorem joins the two flips.
+
+**What it is not.**
+- Not the lattice `ℤ⁴`, where cubes close, and not a wider range for its gap. There, by one loop on paper, a doubling takes `0.2575`: `0.2809` from the deficit and `0.0234` given back by the screening (§150).
+- Not the size of the cost. That the fabric does not forget sooner than `k` is **open**, so `σ` is a lower bound.
+- Light is on a line and not wound round a circle.
+- The fractal lattice has no rotations and no smooth space in the limit is shown for it. That the links are black holes is Tom's picture and is not used.
+
+**What it teaches.** The gap on a self-similar fabric needs two things and no more: that flips do not commute, and that a stiff link still has a temperature. `ℤ⁴` differs in that cubes close, and on paper a screening there gives about a tenth of the drift back; that the second comes from the first is not shown. So the open problem on this side is one comparison, whether what is given back can ever eat the rest.

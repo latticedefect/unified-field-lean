@@ -12,7 +12,7 @@ KG, LG = W + 'Dec23/TransferOperator/KernelGap.lean', W + 'Dec23/TransferOperato
 SK, BT, OB = W + 'Dec23/TransferOperator/SliceKernel.lean', W + 'Dec23/OneBox/BoxTorus.lean', W + 'Dec23/OneBox/OneBox.lean'
 CITED = [('Dec23/TransferOperator/LatticeGap', ['transfer_spectrum_nonneg', 'transfer_hasRatio']),
          ('Dec24/OpenaiLawBridge/Lattice', ['wilsonAction_eq']), ('Dec24/OpenaiLawBridge/Slice', ['periodZ_eq_boxZ']),
-         ('Dec29/GapStrip/Time', ['gap_iff_strip', 'strip_su2']), ('Dec29/GapStrip/Lattice', ['strip_sites', 'noZeros_base']), ('Dec29/ZeroFree/Coupling', ['gap_of_noZeros']), ('Dec29/GapToStrip/Strip', ['noZeros_su2']), ('Dec29/GapToStrip/Su2', ['mix_su2']), ('Dec29/GapToStrip/Region', ['strip_of_mix']),
+         ('Dec29/GapStrip/Time', ['gap_iff_strip', 'strip_su2']), ('Dec29/GapStrip/Lattice', ['strip_sites', 'noZeros_base']), ('Dec29/ZeroFree/Coupling', ['gap_of_noZeros']), ('Dec29/FractalFabric/Cell', ['cell_exact']), ('Dec29/FractalFabric/Forget', ['forgets_all', 'area_law', 'light_remembers', 'flip_heat']), ('Dec29/GapToStrip/Strip', ['noZeros_su2']), ('Dec29/GapToStrip/Su2', ['mix_su2']), ('Dec29/GapToStrip/Region', ['strip_of_mix']),
          ('Dec29/PatchWide/Gap', ['uniformGap_wide', 'smallBox_wide']), ('Dec25/PatchGap/SlabSU2', ['uniformGap_two_fifths']), ('Dec25/PatchGap/LastDoubling', ['plaquette_decay_two_fifths']),
          ('Dec25/SpectralWeight/SlabRatio', ['uniformGap_fourteenth']), ('Dec25/ToricCode/CentreArea', ['wilson_area_strong_su']),
          ('Dec24/TwoDTransfer/WilsonSlice', ['sliceKer_ratio_attained', 'uniformGap2D']), ('Dec18/SethWilsonNotes/MigdalJoin', ['migdal_torus']),
@@ -135,6 +135,8 @@ BODY = r'''
   <p class="lede"><b>The gap is a strip.</b> Read the partition functions of the boxes n × L³ as one function of the length n, with a complex time. The vacuum puts a pole in it. The gap is the width of the strip beside that pole that holds no other: this is exact, at every coupling and for every SU(N) ({{gap_iff_strip}}), and for SU(2) up to 11/25 one strip serves every volume ({{strip_su2}}).
   There is a second strip, in the coupling. If the partition functions of the boxes have no zeros near the real couplings, the gap at strong coupling is carried along to every coupling ({{gap_of_noZeros}}). That strip is proved for |Re β| below 1/18, one width for every SU(N) and every volume ({{strip_sites}}, {{noZeros_base}}), and for SU(2) up to every β below 11/25, as far as the gap is known, in every large box ({{noZeros_su2}}).
   What proves the gap there is that far links are nearly independent, in every region and with every boundary ({{mix_su2}}), and that gives the strip back ({{strip_of_mix}}). The width it gives is tiny. Past 11/25 the strip is open.</p>
+  <p class="lede"><b>The fabric of flips.</b> There is a lattice, the same at every size, on which the doubling is not an approximation: a cell is two by two tiles, and each tile is four smaller cells side by side on one edge ({{cell_exact}}). There SU(2) forgets the edge of a large cell at every coupling, with an area law and nothing assumed ({{forgets_all}}, {{area_law}}), and light on a line never does ({{light_remembers}}).
+  What decides is the heat of a flip. A stiff link still wanders by its temperature, and where turns do not commute that wander has a price, the same at every doubling ({{flip_heat}}). This is not the ordinary four-dimensional grid. There cubes close, and by a calculation on paper a screening gives about a tenth of the price back; no theorem here bounds it.</p>
   <ul class="open">
     <li><b>The gap at weak coupling.</b> For Wilson's theory in four dimensions it is not proved at any β above 11/25; the section above has it up to one constant. The tree has it in several forms, each a theorem with the open statement as its hypothesis. One is the box: if along a family of couplings going to the continuum one box of bounded physical size passes the
       test, the family has a gap in physical units ({{gap_of_physicalBox}}). Another is a single doubling of the lattice spacing, compared with the theory it came from ({{uniformGap_weak_of_oneStep}}).</li>
@@ -205,6 +207,7 @@ def main():
     need(W + 'Dec25/PatchGap/SlabSU2.lean', '(hβ2 : β ≤ 2 / 5) : UniformGap 2 β')
     need(W + 'Dec29/PatchWide/Gap.lean', '(hβ2 : β ≤ 11 / 25) : UniformGap 2 β')
     need(W + 'Dec29/GapStrip/Lattice.lean', '(hB : B < 1 / 18)')
+    need(W + 'Dec29/FractalFabric/Forget.lean', '(k : ℝ) ≤ 4 * β + 8 * Real.log β + 59')
     need(W + 'Dec29/GapToStrip/Strip.lean', '(hB : B < 11 / 25) : ∃ δ : ℝ, 0 < δ ∧ NoZeros 2 (-(1 / 20)) B δ')
     need(W + 'Dec29/GapStrip/Time.lean', 'UniformGap N β ↔ ∃ δ : ℝ, 0 < δ ∧ ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], L₀ ≤ L → Strip N β L δ')
     need(W + 'Dec29/PatchWide/Gap.lean', '(hβ2 : β ≤ 11 / 25) : RH.OneBox.SmallBox 2 β')
