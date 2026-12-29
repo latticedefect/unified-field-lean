@@ -6220,3 +6220,14 @@ Statements: `RH.JacobiThroat.jacobiR`, `towerR`, `FR`, `cR_sq_le`, `norm_evoluti
 `jacobi_throat_gamma`, `RH.BerryKeating.Plancherel.throat_spectral_gammaR`. The note reads the dilation as the Gaussian soliton's Ricci flow
 (classical, no Lean) and the twist as the phase `i^m` per level and, on the spectral side, the Kerr factor's phase, odd under `t ↦ −t` while
 the throat is even.
+
+### 10.246 The 29th: Cassels–Tate and the toric code
+
+Tom: "Cassels–Tate pairing. Prove |Ш| is a square from an alternating perfect pairing, the toric code's |e|·|m|".
+`Vendor/Whole/Dec29/StrongBSD/CasselsTate.lean`, 10 theorems, standard axioms (join 231).
+
+**What it says.** An alternating perfect pairing on a finite abelian group has a Lagrangian subgroup `L = L^⊥` (`exists_lagrangian`).
+`|L^⊥| = |G/L|` (`card_orth`, on the Leech-lattice port's circle characters), so `|G| = |L| · |G/L| = |L|²` (`card_eq_sq`): the toric
+code's `|e| · |m|`. With the Cassels–Tate pairing, `|Ш| = |L|²`. Through strong BSD, `L*(E, 1) · |T|²/(Ω R ∏ c_p)` is a square
+(`analytic_sha_square`), and so is the BF partition function (`bf_partition_square`). OpenAI's Lean has the stronger `Ш ≅ M × M` for
+every elliptic curve (`Double.alternating`, `square_sha_of_dim_one`).

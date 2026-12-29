@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec29.StrongBSD.ResidualEntropy
 import Vendor.Whole.Dec29.StrongBSD.TopologicalOrder
+import Vendor.Whole.Dec29.StrongBSD.CasselsTate
 
 #print axioms RH.StrongBSD.curveL_continues
 #print axioms RH.StrongBSD.tendsto_div_pow_of_order
@@ -25,3 +26,13 @@ import Vendor.Whole.Dec29.StrongBSD.TopologicalOrder
 #print axioms RH.StrongBSD.bf_partition
 #print axioms RH.StrongBSD.BFTheory.partition_eq
 #print axioms RH.StrongBSD.sha_topological
+#print axioms RH.StrongBSD.CasselsTate.skew
+#print axioms RH.StrongBSD.CasselsTate.le_orth_comm
+#print axioms RH.StrongBSD.CasselsTate.card_orth
+#print axioms RH.StrongBSD.CasselsTate.exists_lagrangian
+#print axioms RH.StrongBSD.CasselsTate.card_eq_sq
+#print axioms RH.StrongBSD.CasselsTate.isSquare_card
+#print axioms RH.StrongBSD.sha_card_eq_sq
+#print axioms RH.StrongBSD.sha_isSquare
+#print axioms RH.StrongBSD.analytic_sha_square
+#print axioms RH.StrongBSD.bf_partition_square

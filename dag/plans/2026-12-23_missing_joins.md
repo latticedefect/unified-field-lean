@@ -7345,3 +7345,22 @@ Lean: `Vendor/Whole/Dec29/StrongBSD/{ShaDensities, ResidualEntropy, TopologicalO
 **What it teaches.** Ш is the part of the arithmetic that no local probe sees, and its size is still a functional of the local densities. This is the density-functional principle in its strongest form. In physics language it is a ground-state degeneracy: the BF path integral counts flat fields, Carlson and Kim's arithmetic BF theory counts `Ш[n]`, and Park and Park read its functional as the Cassels–Tate pairing. The critical free energy of the prime gas splits into the universal `(rank + 1) log |u − 1|` and a residual entropy assembled from the BSD factors.
 
 **Triviality, and what it does not say.** `sha_eq` is algebra once `bsdQuotient_ne_zero` is known; the nonvanishing comes from the exact order. `curveL_eq_of_den` is uniqueness. `bf_partition` is character orthogonality. `BFTheory` is a hypothesis: Carlson and Kim prove its counts over totally imaginary fields, and over ℚ the real place has to enter. Not here: the Cassels–Tate pairing (|Ш| a square), isogeny ⇒ same local factors.
+
+## 231. Cassels–Tate and the toric code: an alternating perfect pairing makes |Ш| a square, `|e| · |m|`, 2026-12-29
+
+Tom: "Cassels–Tate pairing. Prove |Ш| is a square from an alternating perfect pairing, the toric code's |e|·|m|".
+Lean: `Vendor/Whole/Dec29/StrongBSD/CasselsTate.lean`, `RH.StrongBSD.CasselsTate` and `RH.StrongBSD`, 10 theorems, standard axioms (`Axioms.lean`, 34 lines).
+
+**Searched first.** The tree: `Vendor/Whole/Dec14/LeechLattice/SP/Dim24/Uniqueness/Rigidity/Classify/IsotropicBound.lean` (the sphere-packing port's `FinitePairing`: `circleChar`, `circleChar_injective_of_nondegenerate_left`, `card_chars_trivial_on`, `card_isotropic_sq_le`: `|H|² ≤ |G|` for isotropic `H`). OpenAI: `BSD/Common/Parity.lean` (`Double G := G ≃+ M × M`, `Double.card_square`, `Double.alternating`: an alternating perfect pairing into `ℚ/ℤ` gives `Double G`, by splitting off `⟨x, y⟩ ≅ ℤ/n × ℤ/n`), `BSD/Common/AV/CasselsElliptic.lean` (`square_sha_of_dim_one`: `IsSquare (Nat.card A.Sha)` for every elliptic curve, the Cassels–Tate form alternating through the origin line bundle's principal polarization); both in the strong-BSD cone copied on 12-29, not compiled.
+
+- `orth`, `mem_orth`, **`skew`**, **`le_orth_comm`**: the left orthogonal; an alternating pairing is skew, so `M ≤ N^⊥ ↔ N ≤ M^⊥`.
+- **`card_orth`**: `|H^⊥| = |G/H|`. The circle characters are injective (the port's lemma) and number `|G|` (`AddCharCircle.card_eq`), so every character trivial on `H` is `circleChar a` for one `a ∈ H^⊥` (`card_chars_trivial_on`).
+- **`exists_lagrangian`**: a maximal isotropic `L` (maximal `|L|`) has `L^⊥ = L`: for `z ∈ L^⊥ \ L`, `L + ℤz` is isotropic and larger (`AddSubgroup.eq_of_le_of_card_ge`).
+- **`card_eq_sq`**, `isSquare_card`: `|G/L| = |L|`, `|G| = |L|²`. It sharpens the port's `|H|² ≤ |G|` to equality at a Lagrangian.
+- `CasselsTatePairing`, **`sha_card_eq_sq`**, **`sha_isSquare`**: `|Ш| = |L|²`.
+- **`analytic_sha_square`**: under strong BSD, `L*(E, 1) · |T|²/(Ω R ∏ c_p) = |L|²`.
+- **`bf_partition_square`**: the BF partition function of join 230 is `(|E(ℚ)/n| · |L|)²`.
+
+**What it teaches.** The toric code's degeneracy `n² = |e| · |m|` and the squareness of Ш are one statement: a perfect alternating pairing has a Lagrangian, half of the group, and the whole is that half times its dual. In the arithmetic reading, `L` is an electric sector of Ш, and `Ш/L ≅ L^∨` is the magnetic one. Read through strong BSD, the leading coefficient `L*(E, 1)`, divided by the local and geometric factors, is a perfect square.
+
+**Triviality, and what it does not say.** `card_orth` and `exists_lagrangian` are the content. `sha_isSquare` needs the pairing, which is `CasselsTatePairing` here and OpenAI's theorem in their Lean. Not here: `Ш ≅ M × M` (OpenAI's `Double`), the construction of the Cassels–Tate pairing.

@@ -194,6 +194,15 @@ BF theory with Carlson and Kim's counts at a level that kills Ш, it is `|E(ℚ)
 arithmetic ground-state degeneracy, and the densities fix it. Carlson and Kim's counts over ℚ, with the real place, are a hypothesis
 here (`BFTheory`).
 
+**Cassels–Tate and the toric code** (`Vendor/Whole/Dec29/StrongBSD/CasselsTate.lean`, standard axioms). An alternating perfect pairing
+`G × G → ℝ/ℤ` on a finite abelian group makes `|G|` a square. A maximal isotropic subgroup `L` is its own orthogonal
+(`exists_lagrangian`), and `|L^⊥| = |G/L|` (`card_orth`, on the circle characters of the Leech-lattice port's `FinitePairing`), so
+`|G| = |L| · |G/L| = |L|²` (`card_eq_sq`). This is the toric code's ground-state count `|e| · |m|`, with `L` the electric sector and `G/L`
+the magnetic. With the Cassels–Tate pairing on Ш, `|Ш| = |L|²` (`sha_card_eq_sq`). By strong BSD the analytic order
+`L*(E, 1) · |T|²/(Ω R ∏ c_p)` is that square (`analytic_sha_square`), and the BF partition function is `(|E(ℚ)/n| · |L|)²`
+(`bf_partition_square`). OpenAI's Lean has `Ш ≅ M × M` for every elliptic curve (`Double.alternating`, `square_sha_of_dim_one`),
+in its strong-BSD proof; here the pairing is the input `CasselsTatePairing`.
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis
