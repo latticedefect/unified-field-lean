@@ -1307,6 +1307,12 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   `4P + 8 log P + 118` steps to `K ≤ 2⁻²¹`; CurvatureBite's 36 reach the weight's own gap region `K ≤ 1/75`, SameTable's box test needs the flat end, 82 more), `descent_flat` (`defB ≤ 1/100`
   on the box `2`), `boxDefect_le_of_descent`, `physicalBox_of_descent` (box of side `ℓ·2^{n+1}`, bounded physical size), `physical_gap_of_descent`. Open: `PassageDescent`'s comparisons,
   the junction (their blocked theory against a plaquette weight with curvature `P`) and `Purer` at each step (ym_gap's `CompressionAt`; `D_sandwich_sharp` rules out two-sided bond moving).
+- **YM, the junction** (Tom: "The junction. Compare their blocked theory at the passage with a plaquette weight of curvature P"; `Vendor/Whole/Dec29/YMLight/Junction.lean`,
+  13 theorems, standard axioms, 11 s). `junction_identity`, `junction_iff`: the junction holds exactly when the free energy of the true theory over the weight is superadditive in the period,
+  `1 − P_β(ℓs) = e^{F(2s) − 2F(s)}(1 − defB ω s)`. `junction_of_perSite`: a free energy per site cancels. `slack_of_sandwich`: a per-site sandwich leaves `16(c₊ − c₋)s⁴`, so their pointwise bounds
+  cannot give it. With Wilson's own weight at `P` (`peak_wilson`) the junction is the compression `P_β(ℓs) ≤ P_P(s) + η` (`compression_of_slack`), and the hypothesis splits: `PassageCompression`
+  along the family, and `WilsonDescent P`, at most `4P + 8 log P + 118` `Purer` steps at one coupling, which give the uniform gap at `P` (`box_at_passage`, `uniformGap_at_passage`). Together:
+  `physicalBox_of_compression`, `physical_gap_of_compression` (SU(2), `η ≤ 1/500`). Open: `WilsonDescent P` and `PassageCompression`.
 
 - FIX (Tom: "i'm concerned we havne't been updateding the dag and state here properly"). The statement graph had stood still since 23 December: 3,993 modules with
   about 56,800 theorems were not on it, and it had no edge into the ports, so `RH.generalized_riemann_hypothesis` was drawn as resting on nothing. The full

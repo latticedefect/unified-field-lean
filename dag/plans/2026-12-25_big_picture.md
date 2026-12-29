@@ -6393,3 +6393,17 @@ curvature bound `P` at the passage, at most `4P + 8 log P + 118` Migdal–Kadano
 `1/100` (`descentSteps_le`, `descent_flat`); CurvatureBite's 36 reach the weight's own gap, the box test needs 82 more. With SameTable's chain, one comparison at
 the junction and one at each step give a box of bounded physical size and a gap in physical units (`physicalBox_of_descent`, `physical_gap_of_descent`).
 From the bare coupling the count grows like `4β` and outruns asymptotic freedom; from the passage it is fixed. Open: the comparisons.
+
+### 10.265 The 29th: the junction
+
+Tom: "The junction. Compare their blocked theory at the passage with a plaquette weight of curvature P". `Vendor/Whole/Dec29/YMLight/Junction.lean`
+(13 theorems, standard axioms, 11 s; join 256).
+
+The junction holds exactly when the free energy of the true theory over the weight, `F`, is superadditive in the period, because
+`1 − P_β(ℓs) = e^{F(2s) − 2F(s)}(1 − defB ω s)` (`junction_identity`, `junction_iff`). A free energy per site cancels (`junction_of_perSite`). A
+per-site sandwich leaves `16(c₊ − c₋)s⁴` (`slack_of_sandwich`), so Alpöge and Sussman's pointwise bounds on their blocked density cannot give it.
+
+Wilson's own weight at the passage coupling has curvature `P` (`peak_wilson`). With it the junction is the compression `P_β(ℓs) ≤ P_P(s) + η`
+(`compression_of_slack`), and the hypothesis splits. One part is the compression along the family. The other is `WilsonDescent P`, at most
+`4P + 8 log P + 118` `Purer` steps at one coupling, which gives the uniform gap at `P` (`uniformGap_at_passage`). Together they give a box of bounded
+physical size and a gap for SU(2) (`physical_gap_of_compression`). Matching between scales is blind to the group; the confinement is at one coupling.
