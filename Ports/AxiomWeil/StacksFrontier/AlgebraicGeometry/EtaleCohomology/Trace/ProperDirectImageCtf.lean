@@ -405,7 +405,7 @@ theorem isCtf_etaleModuleDerivedDirectImage_of_isProper
               isStrictlyGE_map_obj (InjectiveObject.ι _) J.obj a
             have : ∀ p, Injective (Jc.X p) := fun p => by
               dsimp [Jc]
-              infer_instance
+              exact (J.obj.X p).property -- PORT: the instance search for `Injective` times out at our pin; the object's property
             refine isZero_homology_mapBifunctor_stalk_directImage π Λ C a b (fun n x => ?_) Jc
               iJ.hom hiJ' N (fun L hL c hc => ?_) R m hR hm (s.map (B.inclusion.map g))
             · exact module_projective_sheafFiber_of_isConstructibleFlatEtaleModule B (B.obj X hX) Λ

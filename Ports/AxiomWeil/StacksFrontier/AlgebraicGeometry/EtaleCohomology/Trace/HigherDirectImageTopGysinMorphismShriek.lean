@@ -113,6 +113,9 @@ theorem exists_natCard_residueField_eq_pow_succ {X Y : Scheme.{u}} (f : X ⟶ Y)
   have : Finite (Y.residueField (f.base x)) :=
     Finite.of_injective _ (algebraMap (Y.residueField (f.base x)) (X.residueField x)).injective
   have : Module.Finite (Y.residueField (f.base x)) (X.residueField x) := Module.Finite.of_finite
+  -- PORT: instance search for `Module.IsTorsionFree` of the residue-field extension times out at our pin; give it
+  have : Module.IsTorsionFree (Y.residueField (f.base x)) (X.residueField x) := -- PORT: (same)
+    @Module.Free.instIsTorsionFree _ _ _ _ _ (Module.Free.of_divisionRing _ _) -- PORT: (same)
   have hpos : 0 < Module.finrank (Y.residueField (f.base x)) (X.residueField x) :=
     Module.finrank_pos
   refine ⟨Module.finrank (Y.residueField (f.base x)) (X.residueField x) - 1, inferInstance, ?_⟩
@@ -198,6 +201,10 @@ theorem LAdicSheaf.higherDirectImageTopGysinMorphismInput_of_levelInput
             (SmallEtale.LAdicSheaf.directImage π (LAdicSheaf.inverseImage i G) hF) w.1
             (finite_residueField fV w.1 w.2) ^ m) := by
     intro hF w m hm
+    -- PORT: `LocallyOfFiniteType` of the closed immersion `i` is found through `IsFinite` too slowly at our pin; in steps
+    have : IsFinite (B.inclusion.map i) := inferInstance -- PORT: (same)
+    have : LocallyOfFiniteType (B.inclusion.map i) := -- PORT: (same)
+      ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mp ‹_›).2 -- PORT: (same)
     have : Finite (V.1.residueField w.1) := finite_residueField fV w.1 w.2
     have hi' := LAdicSheaf.isFiniteTypeLocallyConstant_level_of_isLisse _ hi
     have h1 := LAdicSheaf.trace_rationalStalkFrobenius_directImage_pow_of_pointwise π _ _ hAf hi' 1
