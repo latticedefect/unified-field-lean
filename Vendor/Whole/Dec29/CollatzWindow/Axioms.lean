@@ -12,6 +12,7 @@ import Vendor.Whole.Dec29.CollatzWindow.GapPhases
 import Vendor.Whole.Dec29.CollatzWindow.PhaseShare
 import Vendor.Whole.Dec29.CollatzWindow.Frozen
 import Vendor.Whole.Dec29.CollatzWindow.Sandwich
+import Vendor.Whole.Dec29.CollatzWindow.Plays
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -215,3 +216,8 @@ import Vendor.Whole.Dec29.CollatzWindow.Sandwich
 #print axioms RH.CollatzWindow.cycle_sandwich
 #print axioms RH.CollatzWindow.least_rotation
 #print axioms RH.CollatzWindow.noNontrivialCycle_of_leastBeatsAbc
+#print axioms RH.CollatzWindow.cycle_gap_le_of_filters
+#print axioms RH.CollatzWindow.collatz_of_frozenDips
+#print axioms RH.CollatzWindow.patOdd_all_true
+#print axioms RH.CollatzWindow.patOdd_all_false
+#print axioms RH.CollatzWindow.parity_play

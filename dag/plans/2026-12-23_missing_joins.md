@@ -10808,3 +10808,13 @@ unimodular Hermitian lattices of rank 12 over the Eisenstein integers. Dummigan 
 operators and guess Arthur parameters, matched by classical modular forms and `U(2,2)` forms. From the abstract alone, it is not known here
 whether any constituent is 3-dimensional and full. Not built: Feit's genus, its neighbours, a definite `U(3)` form of nontrivial weight or
 level.
+
+## 355. SPECULATIVE: three plays on Collatz, named guesses wired by proof, 2026-12-29
+
+Tom: "make a few speculative lean plays". `Vendor/Whole/Dec29/CollatzWindow/Plays.lean`, `RH.CollatzWindow`, 5 theorems and 4 definitions, all with `#print axioms` (`Axioms.lean`), within the standard three. The three hypotheses are guesses, not proved; only the wiring is.
+
+- **Play 1, `FiltersOutrun`**: at each prime power of the gap one pattern in `p^e` passes (340, 341), so about `C(K, m)/D` patterns of type `(K, m)` close; the guess is `closingCount · D ≤ K · C(K, m)` on charged future types. **`cycle_gap_le_of_filters`**: under it every nontrivial cycle has `2^K − 3^m ≤ K · C(K, m)`. At stdout this inequality fails for every `(K, m)` with `2966 ≤ m < 3200` (and every 97th `m` to 6000) on every charge `charge_lower` allows, 129 735 pairs; without the charge bound it would hold at charges 1 to 216. The guess holds exactly for lengths up to 20.
+- **Play 2, `FrozenDips`**: every `x > 10^6` has a prefix winding below `k (2/log₂ 3 − 1 − C/x)`. **`collatz_of_frozenDips`**: the whole conjecture follows (`escape_deficit`). At stdout every `x ≤ 10^6 + 20000` dips within 154 steps. This guess is the conjecture in relativistic form.
+- **Play 3, `ParityKeepsClosing`**: the amplituhedron's parity keeps closing future words with an odd step closing. **`parity_play`**: under it a closing future word whose parity image stays future with at most 2965 odd steps is the ground state read from 2. At stdout the guess holds on the 36 future closing words of length up to 18, the zero word at odd length excepted (excluded by the odd step).
+
+**What it teaches.** The weight sits on Play 1: the `1/p` filters at every prime of the gap, multiplied, beat the pattern count on every allowed charge tested, and the low charges are the ones the heat already excludes. Play 2 restates the conjecture; Play 3 pushes a cycle's parity partner across the cone.

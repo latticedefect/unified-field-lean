@@ -32,6 +32,7 @@
 -- module Vendor/Whole/Dec29/CollatzWindow/Interference.lean aac9bff6bf62c562
 -- module Vendor/Whole/Dec29/CollatzWindow/Million.lean 19052993f10b45f8
 -- module Vendor/Whole/Dec29/CollatzWindow/PhaseShare.lean 51c95a650ba539bf
+-- module Vendor/Whole/Dec29/CollatzWindow/Plays.lean 058d56d9cd2ebce5
 -- module Vendor/Whole/Dec29/CollatzWindow/Sandwich.lean a2badd5142dcc3cf
 -- module Vendor/Whole/Dec29/CollatzWindow/Thermal.lean 2801e6c855486c52
 -- module Vendor/Whole/Dec29/CollatzWindow/Twist.lean a050f033dc84c685
@@ -138,4 +139,7 @@
 'RH.CollatzWindow.escape_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.cycle_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.noNontrivialCycle_of_leastBeatsAbc' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6800 MB, largest Lean process 8545 MB, 16 s compiling, done
+'RH.CollatzWindow.cycle_gap_le_of_filters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.collatz_of_frozenDips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.parity_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 6822 MB, largest Lean process 8646 MB, 8 s compiling, done
