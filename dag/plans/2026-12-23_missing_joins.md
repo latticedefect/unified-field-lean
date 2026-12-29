@@ -7780,3 +7780,32 @@ it is proved, `lAdicPassage`, `lAdicPassage_of_isTopologicalGroup` (the form the
 (`LAdicPassageProof.lean`, 23 declarations, standard). And `UnivSmooth` as named (any field) is false in characteristic 2,
 where the fibres are singular; it is being proved with `2, 3` invertible. With `UnivSmooth`, the port's Tag 0GKD makes `R¹π_*` locally constant and Tag 0DV5 a `π₁`-module at
 each level; `LAdicPassage` then gives `ρ`.
+
+## 247. The universal curve is smooth and proper; its fibres have the points of `y² = x³ + ax + b`, 2026-12-29
+
+`Vendor/Whole/Dec29/WeilFamily/{HypersurfaceSmooth, QuotientChart, UniversalSmooth, UniversalTower, UniversalCount}.lean`,
+51 declarations, standard (`univsmooth_axioms.log`); `HypersurfaceSmooth` (Mathlib only) in `Vendor.lean`, the rest import
+the port. `LAdicPassageProof.lean` (246's correction) the same day.
+
+**In Lean.**
+- `locally_isStandardSmoothOfRelativeDimension_of_span_pderiv`: a hypersurface `R[X]/(f)` whose partials generate the unit
+  ideal is locally standard smooth of relative dimension `#vars − 1` (Mathlib's `localizationAway` composed with `naive`).
+- `chartQuotEquiv`: each standard chart of `Proj(R[T]/(F))` is the dehomogenised hypersurface, for any ring and any
+  homogeneous `F` (the port's `chartEquiv`, `awayMk_mem_ker_awayMap_iff`, `surjective_awayMap_of_eventually_surjective`).
+- **`smoothOfRelativeDimension_toU`** (`2 ≠ 0`): `E → U` is smooth of relative dimension 1. `D₊(Y) ∪ D₊(Z) = E`; on `Z = 1`,
+  `2Δ = 2(−6Ax² + 9Bx − 4A²)(−3x² − A) − (18Ax − 27B)y·2y + 2(18Ax − 27B)f`, on `Y = 1` a second certificate, both by
+  `linear_combination`; characteristic 3 included. `smooth_isProper_toU`: the instance hypotheses of the port's Tag 0GKD.
+  `singular_fibre_char_two`: in characteristic 2 the fibre over `(0, 1) ∈ U` is singular at `(0, 1)`.
+- **`card_EPoints`**: the `F`-points of `E` over a point `φ` of `U` are the points of `y² = x³ + ax + b`, the affine ones on
+  `D₊(Z)` and `(0 : 1 : 0)`; `univFibreCount`. `towerSum_eq_sum_sym10_H1_univ_count`: 246's tower theorem on `E`'s own fibres,
+  from `UnivFibreGeomIrred` alone.
+
+**What it teaches.** The universal curve is a smooth proper family over `U` whose fibre at each point is that point's curve,
+points and all. That is exactly what the port's Tag 0GKD takes, and the port's 0GKD and 0DV5 modules are compiled (round
+25k), so `R¹π_*` locally constant and its `π₁`-modules at each level are joins on compiled theorems, and 246's
+`lAdicPassage_of_isTopologicalGroup` turns the levels into one `ρ`. The discriminant is the Jacobian's certificate: the
+curve is smooth exactly where `Δ` is a unit, which is why `U` is the base.
+
+**Open.** `UnivFibreGeomIrred`; the application of Tag 0GKD and 0DV5 to `E → U` (or to its restriction to the slice
+`{(c, c)}`, the curve carrying `jGeneric`), compatibility of the levels, and the Frobenius at a closed point acting on the
+stalk as on the fibre's `H¹`.

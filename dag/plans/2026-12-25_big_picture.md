@@ -6330,3 +6330,11 @@ Every term of `τ`'s tower sum is now the trace of Frobenius on `Sym¹⁰` of th
 hypothesis (`RH.WeilFamily.towerSum_eq_sum_sym10_H1_model`), and the universal curve `E → U` is built as a scheme, proper
 (`isProper_toU`). What stands between this and `TowerLefschetz` is one global step: `R¹π_*` as an `ℓ`-adic sheaf on `U`,
 which needs `E → U` smooth and the passage from the levels `ℤ/ℓⁿ` to `ℚ_ℓ`. Joins 246.
+
+### 10.257 The 29th: the universal curve is smooth
+
+`E → U` is smooth and proper with 2 invertible, by two Jacobian certificates that hold because `Δ` is a unit on `U`, and its
+fibres have exactly the points of `y² = x³ + ax + b` (`RH.WeilFamily.smoothOfRelativeDimension_toU`, `card_EPoints`). The
+step from mod-`ℓⁿ` representations to one `ℓ`-adic `ρ` is proved for topological groups (`lAdicPassage_of_isTopologicalGroup`;
+false for a bare topology, also in Lean). The port's Tag 0GKD and 0DV5 are compiled, so `R¹π_*` as a representation is a
+join, not a port. Joins 247.
