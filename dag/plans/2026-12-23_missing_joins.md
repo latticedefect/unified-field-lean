@@ -7941,6 +7941,14 @@ of its stalk comparison in degree 0 only and records that degree `j > 0` needs a
 **Named.** `StalkLevelExt` (one point, one level, degree one: Tag 0DDF natural in the geometric point). After it, for
 `TowerLefschetz`: the alternating trace on `H^*_c(U, Sym¹⁰ ρ)` identified with `τ`'s pair (Eichler–Shimura–Deligne).
 
+**Same day, degree one from degree zero** (`DimensionShift`, `DegreeOne`, `StalkLevelWiring`, `StalkLevelExtProof`, 44
+declarations, standard, `stalklevelext_axioms.log`): for any `f`, geometric point and Frobenius-type endomorphism, a natural,
+bijective, equivariant degree-zero comparison `(f_*G)_s̄ → H⁰(fibre, G)` gives the degree-one one (`exists_stalk_r1_injective`:
+embed `ℤ/N` in an injective, `R¹f_*I = 0`, the port's δ-functor and restriction-commutes-with-`δ`, then counting both sides at
+`ℓ^{2(n+1)}`). **`stalkLevelExt_of_degreeZeroFrobenius`**, `exists_monodromy_rep_frobenius_of_degreeZero`,
+`towerSum_eq_pointSum_sym10_of_degreeZero`. Named: `DegreeZeroFrobenius` (Tags 0A3T and 03ST in degree zero for `toU_*` at
+`ȳ`; the port has them for sheaves of sets and germwise).
+
 ## 253. Alpöge and Sussman's cube constant, read: an extensive slack of at least `log 2 + 2` per coarse block, so `K n⁴ < 1/1280` is out of reach of their proof, 2026-12-29
 
 Tom: "Read their constant. Read Alpöge–Sussman's pressure_at_mirrors for C and its n⁴ growth, no Lean yet". No Lean. Read at `ethanwsussman/QFT@d4fb857`, `YM4_general_v1/Solution`: `Ultraviolet/RectangularTori/UVCube.lean` (`CubeBound`, `cube_of_gain`, `pressure_at_mirrors`), `Renormalization/ScaleBounds/PhysicalRatio.lean` (`ratio_of_gain`, `price_at_radius`), `Response/ResponseStop.lean` (`mass_upper`, `power`, `partition_power`, `vacuumGain`, `compare_trivial`), `Response/Flux/Anchor.lean` (`stage_upper_of_jump`, `stage_upper`), `Polymers/Contours/LabelDataOfAStep.lean` (`E_ge : 1 ≤ p.E`).
