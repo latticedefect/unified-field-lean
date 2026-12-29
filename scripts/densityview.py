@@ -40,7 +40,9 @@ CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenval
                                            'box_primonBox', 'primonBox_purity', 'hasProd_tanh', 'primonBox_defect_prod', 'primonBox_purity_cube']),
          ('Dec28/DensityFabric/CondensateFraction', ['bose_condensed', 'condFrac_eq_weight', 'condFrac_eq_exp_ground', 'min_eq_log_condFrac', 'purity_condFrac', 'tanh_condFrac',
                                                     'boxDefect_condFrac', 'tree_bound', 'defect_ratio_tendsto', 'gap_condFrac', 'density_zero_condFrac', 'hasProd_condFrac',
-                                                    'primon_condensed', 'condensate_evaporates'])]
+                                                    'primon_condensed', 'condensate_evaporates']),
+         ('Dec28/DensityFabric/PhotonCondensate', ['gas_neutral', 'neutral_hasSum', 'neutral_eq_photon', 'neutral_is_bose', 'photon_vacuum', 'photon_vacuum_tendsto',
+                                                  'photon_iff_neutral', 'neutral_hasProd', 'neutral_eq_zeta', 'neutral_condensate_tendsto', 'neutral_at_photon_point'])]
 DFB = W + 'Dec28/DensityFabric/DensityFabric.lean'
 CJ = W + 'Dec28/DensityFabric/ConnesJoin.lean'
 
@@ -190,6 +192,16 @@ BODY = r'''
   <p class="not">Each identity is algebra in p<sup>−σ</sup> once the earlier sections are in place. The bound is the tree's own theorem, and the product over the primes is Euler's. The condensate fraction does not depend on the wave.</p>
 </section>
 
+<section id="ph-s">
+  <h2>The condensate and the photon at s = 1</h2>
+  <p class="lede">Hartnoll and Yang's gas at a prime q has quanta of charge +1 and −1, weighted by the Frobenius pair α, β of the eigenvalue (αβ = q) and the fugacity q<sup>−s</sup>, in their variable s = σ + ½. The photon is (α, β) = (q, 1), and its gas converges exactly for s &gt; 1 (photon_condenses): at s = 1 its quanta of charge +1 cost nothing.</p>
+  <p class="lede"><b>The condensate is the neutral channel.</b> A state with n quanta of each charge weighs (αβρ²)<sup>n</sup>, so the neutral sector is a Bose mode ({{gas_neutral}}, {{neutral_hasSum}}). Since αβ = q = q · 1, a neutral pair of any wave weighs one photon of each charge ({{neutral_eq_photon}}); that is why the condensate does not see the wave. At ρ = q<sup>−s</sup> the neutral sector is the Bose mode of the sections above, Z<sub>q</sub>(2s − 1), and its inverse is the condensate fraction c<sub>q</sub> = 1 − q<sup>1−2s</sup> ({{neutral_is_bose}}).</p>
+  <p class="lede"><b>One point, read locally and globally.</b> At one prime, the weight of the photon's empty state, (1 − q<sup>1−s</sup>)(1 − q<sup>−s</sup>), goes to 0 as s → 1, because its quanta of charge +1 fill ({{photon_vacuum}}, {{photon_vacuum_tendsto}}). Over all the primes, the neutral condensate ∏<sub>p</sub> c<sub>p</sub> = 1/ζ(2s − 1) goes to 0 at the same point ({{neutral_hasProd}}, {{neutral_condensate_tendsto}}). The reason: at s = 1 a neutral pair weighs exactly one photon of charge −1, 1/q ({{neutral_at_photon_point}}), and Σ 1/q diverges. For every prime q, the photon's gas at q converges exactly when the energies log c<sub>p</sub> of all the neutral channels are summable ({{photon_iff_neutral}}). The exponent of a pair is the sum of the photon's two, 2s − 1 = (s − 1) + s. So the pole of ζ(2s − 1), which is AllPrimes' zetaShift and the extra 1 in rank + 1 ({{neutral_eq_zeta}}), is the equation s − 1 = 0: the photon's quanta of charge +1 becoming free.</p>
+  <div class="controls"><label>prime <select id="hp" class="btn"></select></label> <label for="hs">s</label> <input id="hs" type="range" min="0.55" max="2.5" step="0.01" value="1.5"> <span id="hsv" class="mono"></span></div>
+  <div class="two"><div class="chart"><h4>The photon's empty state and the neutral condensate against s</h4><div class="cap">Solid: the weight of the photon's empty state at one prime, for s &gt; 1. Dotted: that prime's neutral condensate fraction c = 1 − q<sup>1−2s</sup>. Dashed: the neutral condensate of all the primes, 1/ζ(2s − 1). The vertical line is s = 1</div><div id="phc"></div><div class="key" id="phk"></div></div><div class="card" id="phf"></div></div>
+  <p class="not">The language differs between the two. The tree's Condensed means one state carries most of the weight, here the empty one. Bose–Einstein condensation is a mode's occupation growing without bound, which drains that state. "The photon condenses" and "the empty-state condensate evaporates" are the same event. The global photon product ζ(s)ζ(s − 1) has its pole at s = 2. The coincidence at s = 1 is between the photon at each prime and the neutral channels of all of them.</p>
+</section>
+
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
@@ -318,7 +330,21 @@ function drawCond(){ const p = +$('kp').value, s = +$('ks').value, r = p ** -s, 
   $('kf').dataset.err = Math.max(Math.abs(1 / Zb(2 * s) - c), Math.abs(pur - (2 - c) / c), Math.abs(bd - 2 * (1 - c) / (2 - c)), Math.abs(rho0 - c * eul), Math.abs(1 - r - (1 - Math.sqrt(1 - c))));
   $('kf').innerHTML = `<div class="kv"><span>1/Z_p(2σ)</span><b>${(1 / Zb(2 * s)).toFixed(6)} = c</b><span>∫ρ²/2π, the curve of conductor 37</span><b>${pur.toFixed(6)}</b><span>(2 − c)/c</span><b>${((2 - c) / c).toFixed(6)}</b><span>box defect from Z_p</span><b>${bd.toFixed(6)}</b><span>2(1 − c)/(2 − c)</span><b>${(2 * (1 - c) / (2 - c)).toFixed(6)}</b><span>ρ_p(0)</span><b>${rho0.toFixed(6)}</b><span>c × Euler factor</span><b>${(c * eul).toFixed(6)}</b><span>∏ over primes ≤ 5000 of c_p</span><b>${pc.toFixed(6)}</b><span>1/ζ(2σ)</span><b>${s > .5 ? zc.toFixed(6) + (s < .8 ? ' (the primes past 5000 still count)' : '') : 'no value: σ ≤ ½'}</b></div>`; }
 ['kp', 'ks'].forEach(i => $(i).addEventListener('input', drawCond));
-drawDen(); drawLeg(); drawOne(); drawCvs(); drawDef(); drawBox(); drawCond();
+
+// the photon at s = 1 (PhotonCondensate.lean): photon's empty state (1 − q^{1−s})(1 − q^{−s}) for s > 1; neutral condensate c = 1 − q^{1−2s};
+// all the primes 1/ζ(2s − 1); at s = 1 a neutral pair weighs 1/q
+PR.filter(p => p < 100).forEach(p => $('hp').add(new Option(p, p))); $('hp').value = 2;
+function drawPh(){ const q = +$('hp').value, s = +$('hs').value; $('hsv').textContent = s.toFixed(2);
+  const V = [], C = [], A = []; for (let i = 0; i <= 300; i++){ const t = .52 + 1.98 * i / 300; C.push([t, 1 - q ** (1 - 2 * t)]); if (t > 1.002) { V.push([t, (1 - q ** (1 - t)) * (1 - q ** -t)]); A.push([t, 1 / zeta(2 * t - 1)]); } }
+  plot($('phc'), {aria: 'the photon empty state and the neutral condensate against s', x: {min: .5, max: 2.5, label: 's'}, y: {min: 0, max: 1, label: 'weight'}, series: [{pts: [[1, 0], [1, 1]], line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: A, line: true, r: 0, dash: true, color: 'var(--s4)'}, {pts: C, line: true, r: 0, dash: true, color: 'var(--s3)'}, {pts: V, line: true, r: 0, color: 'var(--s1)'}, {pts: [[1, 1 - 1 / q, `s = 1: c = 1 − 1/${q}, the photon condenses`]], r: 5, color: 'var(--s2)'}]});
+  $('phk').innerHTML = [['s1', "the photon's empty state at " + q], ['s3', 'the neutral condensate at ' + q], ['s4', 'the neutral condensate of all the primes']].map(([k, t]) => `<span><svg viewBox="0 0 12 12"><rect y="4" width="12" height="4" rx="2" fill="var(--${k})"/></svg>${t}</span>`).join('');
+  const x = q ** (1 - 2 * s); let ns = 0; for (let n = 0; n < 4000; n++) ns += x ** n; const bz = 1 / (1 - q ** -(2 * s - 1));
+  let pg = NaN, pz = NaN; if (s > 1) { pg = 0; for (let a = 0; a < 600; a++) for (let b = 0; b < 200; b++) pg += q ** a * q ** (-s * (a + b)); pz = 1 / ((1 - q ** (1 - s)) * (1 - q ** -s)); }
+  let pc = 1; PR.forEach(r => { pc *= 1 - r ** (1 - 2 * s); }); const zc = s > 1 ? 1 / zeta(2 * s - 1) : NaN;
+  $('phf').dataset.err = Math.max(Math.abs(ns - bz) / bz, s > 1.2 ? Math.abs(pg - pz) / pz : 0);
+  $('phf').innerHTML = `<div class="kv"><span>neutral sector Σ (q·q^−2s)ⁿ</span><b>${ns.toFixed(8)}</b><span>Z_q(2s − 1) = 1/c</span><b>${bz.toFixed(8)}</b><span>photon's gas, summed</span><b>${s > 1 ? pg.toFixed(6) : 'diverges: s ≤ 1'}</b><span>1/((1 − q^(1−s))(1 − q^−s))</span><b>${s > 1 ? pz.toFixed(6) : '—'}</b><span>its empty state</span><b>${s > 1 ? (1 / pz).toFixed(6) : '0'}</b><span>a neutral pair at s = 1</span><b>${q}·${q}^−2 = 1/${q}</b><span>∏ over primes ≤ 5000 of c_p</span><b>${pc.toFixed(6)}</b><span>1/ζ(2s − 1)</span><b>${s > 1 ? zc.toFixed(6) + (s < 1.4 ? ' (the primes past 5000 still count)' : '') : 'no value: s ≤ 1'}</b></div>`; }
+['hp', 'hs'].forEach(i => $(i).addEventListener('input', drawPh));
+drawDen(); drawLeg(); drawOne(); drawCvs(); drawDef(); drawBox(); drawCond(); drawPh();
 '''
 
 
@@ -331,7 +357,7 @@ def main():
     code['__CLS__'] = N.block(CJ, 'def classDensity')
     code['__QCL__'] = N.statement(CJ, 'theorem qDensity_class ')
     need(DFB, 'def pairZ (r : ℝ) (w : ℂ) : ℂ := 1 / (1 - 2 * (r : ℂ) * Complex.cosh w + (r : ℂ) ^ 2)', 'poissonK (Real.exp (-ε)) φ = Real.sinh ε / (Real.cosh ε - Real.cos φ)')
-    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('cond-s', 'The condensate'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('cond-s', 'The condensate'), ('ph-s', 'The photon at s = 1'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':

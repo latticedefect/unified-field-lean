@@ -15,6 +15,7 @@
 -- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean a30f20c3f20b15ca
 -- module Vendor/Whole/Dec28/DensityFabric/GroundState.lean adbbf0ead044ec7e
 -- module Vendor/Whole/Dec28/DensityFabric/KohnSham.lean 1af90d8f4c1d418e
+-- module Vendor/Whole/Dec28/DensityFabric/PhotonCondensate.lean 75597f886cbde6b9
 -- module Vendor/Whole/Dec28/DensityFabric/TorusLaw.lean 6b37468888ebe4f9
 'RH.DensityFunctional.density_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.eigenvalue_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -154,4 +155,15 @@
 'RH.DensityFabric.hasProd_condFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.primon_condensed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.condensate_evaporates' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 20404 MB, largest Lean process 10331 MB, 13 s compiling, done
+'RH.DensityFabric.gas_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.neutral_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.neutral_eq_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.neutral_is_bose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.photon_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.photon_vacuum_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.photon_iff_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.neutral_hasProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.neutral_eq_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.neutral_condensate_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.neutral_at_photon_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 20527 MB, largest Lean process 10330 MB, 9 s compiling, done
