@@ -94,7 +94,8 @@ Further results, by subject:
   (`RH.FourRows.integralPoints_le_of_abc`).
 - `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite; the sign of the functional equation is `(−1)^rank`; and the rank is a residue
   of the curve's densities at the primes (`RH.DensityFunctional.curveL_one_ne_zero_iff_finite`,
-  `sign_eq_neg_one_pow_rank`, `rank_density_curve_unconditional`).
+  `sign_eq_neg_one_pow_rank`, `rank_density_curve_unconditional`; with the densities named as the curve's own,
+  `RH.DensityFabric.rank_density_curve_frobenius`).
 - For every elliptic curve `E` over ℚ, the zeta function built from its point counts is `ζ(s) ζ(s − 1) / L(E, s)`, and
   right of `0` its zeros are on `Re s = ½` and `Re s = 3/2` and its poles on `Re s = 1`, of order `rank E(ℚ) + 1` at
   `s = 1`, except for one simple pole at `s = 2` (`RH.CurveZeta.zeros_on_lines`, `poles_on_line`, `pole_one`,
