@@ -8201,3 +8201,32 @@ Tom: "Up the shells. Follow the shears out through the close packing's shells, 1
 **What it teaches.** The origin document's 137 windows come out of the shears: 147 is the sites within three steps, 10 the patterns on them that no turn moves, and as motions of the turns the 147 sites are the 144 pairs of contacts plus three still patterns, kind for kind. The `144 − 7` of the pairs and the `147 − 10` of the sites are one 137. It needs the turns alone (with the mirrors the sites keep 9 and the pairs 5), and it does not continue: the shells' pairs keep 7, 76, 355 and the balls 2, 5, 10, so 137 belongs to the first shell's pairs and the three-step ball's sites only.
 
 **Triviality, and what it does not say.** The counts are traces by kernel `decide`; that they count patterns is proved. `nodes_are_pairs` is a finite comparison of fixed points: two permutation representations of the rotation group differing by three trivial ones. The document's split `10 = 7 + 3` (blocked and colour modes) is not this one (`1 + 1 + 3 + 5` by shell). **Not here:** why three steps; the measured 137.036; the ladder `8 → 16 → 24`.
+
+## 260. At ranks 4 and 8 the tower's moments are the moments of `|Γ(1 + it/2)|²` and `|Γ(2 + it/2)|²`, 2026-12-29
+
+Tom: "Now do ranks 4 and 8".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/HigherMoments.lean`, `RH.ThroatNodes`, standard axioms (each printed with `#print axioms`).
+
+**Searched before building.** No Fourier transform at ranks 4 or 8 is in the tree (`rg` for `sinh` weights, `sech²` transforms, `Γ(1 + ·)`,
+`Γ(2 + ·)`, rank-`n` Plancherel); the tree's Plancherel is rank 1 and `sech_fourier` is rank 2. So ranks 4 and 8 are built from rank 2 (join 242)
+with Mathlib's `iteratedDeriv_mul`, `integral_convolution`, `Integrable.integrable_convolution`, `Integrable.ae_convolution_exists`,
+`intervalIntegral_tendsto_integral`, `Complex.Gamma_add_one`, `Complex.Gamma_mul_Gamma_one_sub`.
+
+- **Rank 4.** **`norm_Gamma_one_sq`**: `|Γ(1 + it/2)|² = (πt/2)/sinh(πt/2)`. **`integral_sech_conv`**: `∫ sech a · sech(B − a) da = 2B/sinh B`, from
+  `sinh B · sech a · sech(B − a) = tanh a + tanh(B − a)` (`sinh_mul_sech_sech`) and `∫_{−R}^{R} = log cosh(B + R) − log cosh(B − R) → 2B`
+  (`integral_tanh_add`). **`conv_g2`**: `g₂ ⋆ g₂ = 4π g₄`. **`moment_conv`**: the moments of the convolution are the binomial sums of the moments.
+  **`moment_mul`**: Leibniz on the throats, `⟨e₀, Jʲ e₀⟩_{a+b} = ∑ₖ C(j, k) ⟨e₀, Jᵏ e₀⟩_a ⟨e₀, J^{j−k} e₀⟩_b`. **`hurwitz_moments`**:
+  `⟨e₀, Jʲ e₀⟩ = (1/π) ∫ tʲ |Γ(1 + it/2)|² dt`.
+- **Rank 8.** **`norm_Gamma_two_sq`**: `|Γ(2 + it/2)|² = (1 + t²/4)|Γ(1 + it/2)|²`. `deriv_deriv_thr4`: `(sech²)'' = 4 sech² − 6 sech⁴`, so
+  **`octavian_tower`**: `⟨e₀, Jʲ e₀⟩₈ = (2/3)(⟨e₀, Jʲ e₀⟩₄ + ¼ ⟨e₀, J^{j+2} e₀⟩₄)`. **`octavian_moments`**: `⟨e₀, Jʲ e₀⟩ = (2/3π) ∫ tʲ |Γ(2 + it/2)|² dt`.
+- **Gauss.** **`hurwitz_cut_gauss`**, **`octavian_cut_gauss`**: the cut towers are the Gauss rules of `(1/π)|Γ(1 + it/2)|² dt` and `(2/3π)|Γ(2 + it/2)|² dt`.
+
+**What it teaches.** The ladder of number systems is a ladder of convolutions and multiplications. The Hurwitz rung's measure is the
+Gaussian rung's measure convolved with itself, because its throat is the square of the Gaussian throat; the octavian rung's measure is
+the Hurwitz measure times `1 + t²/4`, which on the throat is the operator `1 − ¼ d²/du²`. Every one of these is a Gamma factor on a vertical
+line, and every one is the spectral measure of its tower. Checked from both sides: `1, 2, 16, 272, 7936` (rank 4) and `1, 4, 56, 1504, 64256`
+(rank 8).
+
+**What is left.** Rank 1, the integers: the Plancherel identity `throat_spectral_gamma` is in the tree, and the step to the moments needs
+integrability of `tʲ |Γ(¼ + it/2)|²` (a decay bound for `Γ` on vertical lines; the tree has `‖Γ(¼ + iy)‖(1/16 + y²) ≤ Γ(9/4)`, which gives `O(1/t²)` and so only
+moments `j < 1`). The rank-1 measure is not the convolution of anything already done.
