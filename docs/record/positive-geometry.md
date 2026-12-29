@@ -127,8 +127,15 @@ for even `n`, and for `n = 1` it is the lattice of `Bl₉ℙ²` (`milnor_frame_a
 For `m = 2` the amplituhedron's sector `k` is read off plane vectors with `⟨i i+1⟩ > 0`: the sequence `⟨12⟩, …, ⟨1n⟩` changes
 sign `k` times (Arkani-Hamed, Thomas and Trnka, arXiv:1704.05069, (5.6)). After a positive scaling that sequence is the height
 of a ray through a chain of lenses, so the number of flips is the number of negative squares of the chain's form
-(`RH.ArkaniHamedJoin.height_eq`, `helicity_is_index`, on `RH.LensSturm.chain_index_heights`). The projection of the
-amplituhedron's points to such vectors is not in Lean.
+(`RH.ArkaniHamedJoin.height_eq`, `helicity_is_index`, on `RH.LensSturm.chain_index_heights`).
+
+Every point of the tree's amplituhedron has exactly `k` flips, wherever no term of the sequence is zero: for `m = 2`
+(`flips_two`, `amplituhedron_flips_two`) and for the physical `m = 4` (`flips_four`, `amplituhedron_flips_four`). There are at
+most `k` because the data are positive (`flips_le`), at least `k` because the sequence is orthogonal to the rows of `C`
+(`le_flips`), and the interior is dense in the whole shape (`mem_closure_posMinors`). The projection through `Y` to the plane
+carries one bracket to the other (`plane_bracket`), so off the walls the chain of `n − 2` lenses of the projected data has
+exactly `k` negative squares: `k` is a Morse index (`amplituhedron_index`). The converse, that the flips put a plane in the
+shape, is open in the paper and not in Lean.
 
 The one-loop amplituhedron at `k = 0` is the tree's `amplituhedron 2 2 Z` (`oneLoop_line`, `oneLoop_poles`). For four particles
 at any number of loops each loop is a point of a real space-time of signature `(2, 2)`, and the bracket of two loops is the

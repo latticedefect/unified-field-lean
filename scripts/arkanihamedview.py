@@ -17,7 +17,9 @@ JOIN = 'Dec28/ArkaniHamed/ArkaniHamedJoin'
 PG = 'Dec25/PositiveGeometry/'
 CITED = [(JOIN, ['height_eq', 'helicity_is_index', 'oneLoop_line', 'oneLoop_poles', 'halfTime', 'born', 'half_split', 'full_odd', 'pentagon_u',
                  'frieze_rule', 'golden_u']),
-         ('Dec28/ArkaniHamed/LoopLight', ['loop_eq_interval', 'loops_meet_iff']), (PG + 'LensSturm', ['chain_index_heights']), (PG + 'LensIndex', ['tri_index_one']), (PG + 'LensLaps', ['lap_index']),
+         ('Dec28/ArkaniHamed/FlipCount', ['flips_le', 'le_flips', 'mem_closure_posMinors', 'flips_two', 'flips_four', 'amplituhedron_flips_two', 'amplituhedron_flips_four', 'plane_bracket',
+                                          'hypotheses_met']),
+         ('Dec28/ArkaniHamed/HelicityIndex', ['amplituhedron_index', 'mem_amplituhedron_index']), ('Dec28/ArkaniHamed/LoopLight', ['loop_eq_interval', 'loops_meet_iff']), (PG + 'LensSturm', ['chain_index_heights']), (PG + 'LensIndex', ['tri_index_one']), (PG + 'LensLaps', ['lap_index']),
          (PG + 'Amplituhedron', ['finrank_of_mem', 'bracket_four_nonneg', 'form_eq']), (PG + 'PenroseLightCone', ['bracket_eq_interval', 'positive_never_light', 'amp_eq_interval']),
          (PG + 'Wavefunction', ['residue_tendsto']), (PG + 'Cosmohedron', ['cosmohedron_eq_convexHull', 'cosmohedron_faces']),
          (PG + 'AssociahedronHecke', ['faces_weight_eq_moment', 'tori_eq_moment']), (PG + 'PenroseLenses', ['exists_unique_tri']),
@@ -36,10 +38,12 @@ PAPERS = [
         ('(12.3)', 'four particles, any number of loops', ['loop_eq_interval', 'loops_meet_iff'], 'obj', 'the condition on a pair is the sign of an interval; the form is not in the tree')],
      'The shape is in Lean with its dimension and its walls. That its form gives the amplitudes of N = 4 Yang–Mills is called a conjecture in the paper, with many checks. Nothing in the tree bears on it.'),
     ('Unwinding the Amplituhedron in Binary', 'with Thomas and Trnka, 2017', '1704.05069', [
-        ('(5.6)', 'for m = 2 the sector k is a number of sign flips', ['height_eq', 'helicity_is_index'], 'obj', 'the tree counts the same flips as negative squares of a chain of lenses'),
-        ('§5.3', 'k is the most flips there can be', [], 'computed', ''),
+        ('(5.6), §5.4', 'for m = 2 every point of the shape has k sign flips', ['flips_two', 'amplituhedron_flips_two'], 'same', 'by another proof'),
+        ('(5.13), §5.4', 'the same for m = 4, the physical case', ['flips_four', 'amplituhedron_flips_four'], 'same', ''),
+        ('(5.20)', 'positive data allow no more than k flips', ['flips_le'], 'same', ''),
+        ('(5.6)', 'the flips are k', ['height_eq', 'amplituhedron_index'], 'obj', 'the tree also counts them as negative squares of a chain of lenses, for m = 2'),
         ('p. 26', 'one loop is an m = 2 tree shape', ['oneLoop_line'], 'same', 'at k = 0')],
-     'This is where the two bodies of work touch most directly. The paper proves that every point of the shape has the right flips and leaves the converse open. In Lean there is the count; the projection through Y that leads to it is not.'),
+     'This is where the two bodies of work touch most directly. That every point of the shape has the right flips is now a theorem on both sides. The paper leaves the converse open, and it is not in the tree either.'),
     ('Cosmological Polytopes and the Wavefunction of the Universe', 'with Benincasa and Postnikov, 2017', '1709.02813', [
         ('(2.41)', 'cut every edge, add, divide by the energy', ['residue_tendsto'], 'same', 'the tree takes this as the definition'),
         ('(2.16), §3.3', 'the amplitude is the residue at zero energy', ['residue_tendsto'], 'same', 'for tree diagrams, when no nested piece has energy zero'),
@@ -105,10 +109,12 @@ BODY = r'''
   <h2>His k is a count of negative squares</h2>
   <p class="lede">The amplituhedron comes in sectors, numbered by k: how many gluons are of the other hand, beyond the first two. In 2017 he, Thomas and Trnka found that for the simplest family (m = 2) you can read k off a row of signs. Project the data to the plane, so that each particle is an arrow and each arrow is turned the
   same way from the one before. Take the area between the first arrow and each of the others in turn. The number of times that area changes sign is k.</p>
+  <p class="lede">For the tree's own amplituhedron this is a theorem: exactly k, at every point where none of the areas is zero ({{flips_two}}), and the same in the physical case, m = 4 ({{flips_four}}). No more than k, because positive data allow no more ({{flips_le}}). No fewer, because the row of areas is at right
+  angles to every row of C ({{le_flips}}). That is for the inside of the shape; every other point is a limit of points inside ({{mem_closure_posMinors}}).</p>
   <p class="lede">Scale the arrows and the same row of areas is the height of a ray of light passing through lenses, one lens for each arrow in between ({{height_eq}}). The tree had already counted how often such a ray crosses the axis: it is the number of negative squares of the lenses' quadratic form
-  ({{chain_index_heights}}). So k is a Morse index ({{helicity_is_index}}).</p>
-  <div class="controls"><label for="fn">particles</label> <input id="fn" type="range" min="4" max="10" value="7"> <span id="fnv" class="mono"></span> <label for="fk">k</label> <input id="fk" type="range" min="0" max="5" value="2"> <span id="fkv" class="mono"></span> <button class="btn" id="fr" type="button">draw again</button></div>
-  <div class="two"><div class="chart"><div id="arrows"></div><div class="cap">The arrows, in order</div></div><div class="chart"><div id="ray"></div></div></div>
+  ({{chain_index_heights}}, {{helicity_is_index}}). So k, which was the size of the table C, is a Morse index ({{amplituhedron_index}}). The picture is a random point Y = C · Z of the shape, seen in the plane ({{plane_bracket}}).</p>
+  <div class="controls"><label for="fn">particles</label> <input id="fn" type="range" min="4" max="9" value="7"> <span id="fnv" class="mono"></span> <label for="fk">k</label> <input id="fk" type="range" min="0" max="5" value="2"> <span id="fkv" class="mono"></span> <button class="btn" id="fr" type="button">draw again</button></div>
+  <div class="two"><div class="chart"><div id="arrows"></div><div class="cap">A point of the shape: its particles as arrows, in order</div></div><div class="chart"><div id="ray"></div></div></div>
   <div class="card" id="flipt" style="overflow-x:auto"></div>
   <p class="lede">The row of lenses of a triangulated polygon, once round, has exactly one negative square ({{tri_index_one}}), and m times round it has m ({{lap_index}}).</p>
 </section>
@@ -160,7 +166,8 @@ BODY = r'''
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>The projection.</b> That a point of the tree's amplituhedron, projected to the plane, has exactly k flips. The paper proves it; here only the count after the projection is in Lean. The converse is left open in the paper.</li>
+    <li><b>The converse of the count.</b> That neighbouring areas above zero and k flips put a point in the amplituhedron. The paper of 2017 leaves it open, and it is not in the tree.</li>
+    <li><b>The walls.</b> The count is for points where none of the areas in the row is zero. For m = 4 there is the count and no chain of lenses.</li>
     <li><b>Time from the polytope.</b> For one tree diagram: the integral over the dual cone equals the wavefunction the tree defines. It is a finite statement, and the letter of November gives the argument.</li>
     <li><b>The wavefunction from the cosmohedron.</b> The recipe with two poles for each face, for every polygon. Our list had asked for the wavefunction as the cosmohedron's own form, and the authors say it is not.</li>
     <li><b>The u equations for every polygon.</b> Only the pentagon's is proved here. The figure above checks the others up to eight sides by arithmetic.</li>
@@ -182,18 +189,24 @@ function detN(M){ const A = M.map(r => r.slice()), n = A.length; let d = 1; for 
 // eigenvalues of a symmetric matrix by Jacobi's rotations: the count of negative squares, without using the ray
 function eig(M){ const A = M.map(r => r.slice()), n = A.length; for (let s = 0; s < 80; s++){ let off = 0; for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++){ off += A[p][q] ** 2; if (Math.abs(A[p][q]) < 1e-15) continue; const t0 = (A[q][q] - A[p][p]) / (2 * A[p][q]), t = Math.sign(t0 || 1) / (Math.abs(t0) + Math.sqrt(t0 * t0 + 1)), c = 1 / Math.sqrt(t * t + 1), u = t * c; for (let k = 0; k < n; k++){ const a = A[k][p], b = A[k][q]; A[k][p] = c * a - u * b; A[k][q] = u * a + c * b; } for (let k = 0; k < n; k++){ const a = A[p][k], b = A[q][k]; A[p][k] = c * a - u * b; A[q][k] = u * a + c * b; } } if (off < 1e-24) break; } return A.map((r, i) => r[i]); }
 
-// ---- 1. sign flips: n arrows, each less than half a turn from the one before; the total turn between k and k + 1 half turns
-let ARR = null;
-function drawArrows(){ const n = +$('fn').value, k = +$('fk').value; let st; for (let t = 0; t < 400; t++){ const T = (k + .2 + .6 * Math.random()) * Math.PI, w = Array.from({length: n - 1}, () => 1 + (t < 200 ? .8 : .1) * Math.random()), S = w.reduce((a, b) => a + b, 0); st = w.map(x => x * T / S); let a = 0; if (Math.max(...st) < .96 * Math.PI && st.every(x => (a += x, Math.abs(Math.sin(a)) > .06))) break; }
-  let a = .3; const z = [[a, .9]]; st.forEach(x => { a += x; z.push([a, .6 + .55 * Math.random()]); }); ARR = z; showFlips(); }
+// ---- 1. sign flips at a random point Y = C · Z: C and Z on a moment curve, then neighbouring columns added to each other, which keeps every ordered minor positive
+let ARR = null, TRY = null; const dot = (u, v) => u.reduce((t, x, i) => t + x * v[i], 0);
+function gs(M){ const R = []; M.forEach(v => { let u = v.slice(); for (let p = 0; p < 2; p++) R.forEach(q => { const d = dot(u, q); u = u.map((x, i) => x - d * q[i]); }); const l = Math.sqrt(dot(u, u)); R.push(u.map(x => x / l)); }); return R; }
+function posMat(r, n){ const t = Array.from({length: n}, (_, j) => -1 + 2 * (j + .8 * Math.random()) / n), w = t.map(() => .4 + Math.random()), M = Array.from({length: r}, (_, a) => t.map((x, j) => w[j] * x ** a)); for (let c = 0; c < 2 * n; c++){ const j = Math.floor(Math.random() * (n - 1)), x = .7 * Math.random(), up = Math.random() < .5; M.forEach(q => { if (up) q[j + 1] += x * q[j]; else q[j] += x * q[j + 1]; }); } return gs(M); }
+function point(n, k, m){ const Zt = posMat(k + m, n), Z = Array.from({length: n}, (_, j) => Zt.map(q => q[j])), C = posMat(k, n), Y = gs(C.map(c => Z[0].map((_, a) => c.reduce((t, x, j) => t + x * Z[j][a], 0)))); return {Y, Z}; }
+const flipsOf = v => v.slice(1).reduce((t, x, i) => t + (x * v[i] < 0 ? 1 : 0), 0), countAt = (n, k, m) => { const {Y, Z} = point(n, k, m), v = []; for (let j = m - 1; j < n; j++) v.push(detN([...Y, ...Z.slice(0, m - 1), Z[j]])); return flipsOf(v); };
+function drawArrows(){ const n = +$('fn').value, k = +$('fk').value; for (let t = 0; t < 200; t++){ const {Y, Z} = point(n, k, 2), B = (u, v) => detN([...Y, u, v]), d = B(Z[0], Z[1]), P = Z.map(u => [B(u, Z[1]) / d, B(Z[0], u)]);
+    const g = [[0, 0], [0, 0]]; P.forEach(v => { for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) g[i][j] += v[i] * v[j]; }); const D = Math.sqrt(g[0][0] * g[1][1] - g[0][1] ** 2), T = Math.sqrt(g[0][0] + g[1][1] + 2 * D), W = [[(g[1][1] + D) / T, -g[0][1] / T], [-g[0][1] / T, (g[0][0] + D) / T]], Q = P.map(v => [W[0][0] * v[0] + W[0][1] * v[1], W[1][0] * v[0] + W[1][1] * v[1]]), L = Q.map(v => Math.hypot(...v)), top = Math.max(...L);
+    let a = Math.atan2(Q[0][1], Q[0][0]); const z = [[a, .5 + .5 * L[0] / top]]; let ok = true; for (let j = 1; j < n; j++){ const st = Math.atan2(Q[j - 1][0] * Q[j][1] - Q[j - 1][1] * Q[j][0], Q[j - 1][0] * Q[j][0] + Q[j - 1][1] * Q[j][1]); if (!(st > 0)) ok = false; a += st; z.push([a, .5 + .5 * L[j] / top]); if (Math.abs(Math.sin(a - z[0][0])) < .04) ok = false; } ARR = z; if (ok) break; }
+  const N = 200, c2 = Array.from({length: N}, () => countAt(n, k, 2)).filter(x => x === k).length, c4 = k <= n - 4 ? Array.from({length: N}, () => countAt(n, k, 4)).filter(x => x === k).length : null; TRY = {N, c2, c4}; showFlips(); }
 function showFlips(){ const z = ARR, n = z.length, K = n - 2, br = (i, j) => z[i][1] * z[j][1] * Math.sin(z[j][0] - z[i][0]), s = [1]; for (let j = 0; j < n - 1; j++) s.push(1 / (s[j] * br(j, j + 1)));
   const B = (i, j) => s[i] * s[j] * br(i, j), c = Array.from({length: K}, (_, j) => B(j, j + 2)), y = z.map((_, j) => j ? B(0, j) : 0); let fl = 0; for (let j = 1; j < n - 1; j++) if (br(0, j) * br(0, j + 1) < 0) fl++;
   const ev = eig(c.map((x, i) => c.map((_, j) => i === j ? x : Math.abs(i - j) === 1 ? -1 : 0))), neg = ev.filter(x => x < 0).length;
   const S = 340, R = 135, X = p => S / 2 + R * p[1] * Math.cos(p[0]), Y = p => S / 2 - R * p[1] * Math.sin(p[0]);
   $('arrows').innerHTML = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="the projected vectors, one for each particle"><path d="M${z.map(p => X(p).toFixed(1) + ',' + Y(p).toFixed(1)).join('L')}" fill="none" stroke="var(--s1)" stroke-width="2"/>${z.map((p, i) => `<line x1="${S / 2}" y1="${S / 2}" x2="${X(p).toFixed(1)}" y2="${Y(p).toFixed(1)}" stroke="var(--line)" stroke-width="1.4"/><circle cx="${X(p).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="${i ? 4 : 6}" fill="var(${i ? '--s1' : '--s2'})"/><text x="${(S / 2 + (R * p[1] + 15) * Math.cos(p[0])).toFixed(1)}" y="${(S / 2 - (R * p[1] + 15) * Math.sin(p[0]) + 4).toFixed(1)}" text-anchor="middle" font-size="13" fill="var(--muted)">${i + 1}</text>`).join('')}<circle cx="${S / 2}" cy="${S / 2}" r="3.5" fill="var(--ink)"/></svg>`;
   const top = Math.max(1, ...y.map(Math.abs)) * 1.1; plot($('ray'), {aria: 'the height of the ray at each lens', x: {min: 1, max: n, ticks: z.map((_, i) => i + 1), label: 'particle j'}, y: {min: -top, max: top, label: 'height of the ray'}, series: [{pts: [[1, 0], [n, 0]], line: true, r: 0, color: 'var(--muted)'}, {pts: y.map((v, j) => [j + 1, v]), line: true, r: 4, color: 'var(--s1)'}]});
-  $('fnv').textContent = n; $('fkv').textContent = fl; $('flipt').dataset.bad = +(fl !== neg || fl !== +$('fk').value);
-  $('flipt').innerHTML = `<table class="n"><tr><th>j</th>${z.slice(1).map((_, j) => `<th>${j + 2}</th>`).join('')}</tr><tr><td>sign of ⟨1 j⟩</td>${z.slice(1).map((_, j) => `<td style="color:var(${br(0, j + 1) > 0 ? '--s1' : '--s2'})">${sg(br(0, j + 1))}</td>`).join('')}</tr></table><div class="kv" style="margin-top:12px"><span>sign flips</span><b>${fl}</b><span>negative squares of the ${K} lenses, from the eigenvalues</span><b>${neg}</b><span>times round the centre, ⌊(k + 1)/2⌋</span><b>${Math.floor((fl + 1) / 2)}</b></div>`; }
+  $('fnv').textContent = n; $('fkv').textContent = fl; $('flipt').dataset.bad = +(fl !== neg || fl !== +$('fk').value || TRY.c2 !== TRY.N || (TRY.c4 !== null && TRY.c4 !== TRY.N));
+  $('flipt').innerHTML = `<table class="n"><tr><th>j</th>${z.slice(1).map((_, j) => `<th>${j + 2}</th>`).join('')}</tr><tr><td>sign of ⟨1 j⟩</td>${z.slice(1).map((_, j) => `<td style="color:var(${br(0, j + 1) > 0 ? '--s1' : '--s2'})">${sg(br(0, j + 1))}</td>`).join('')}</tr></table><div class="kv" style="margin-top:12px"><span>sign flips</span><b>${fl}</b><span>negative squares of the ${K} lenses, from the eigenvalues</span><b>${neg}</b><span>times round the centre, ⌊(k + 1)/2⌋</span><b>${Math.floor((fl + 1) / 2)}</b></div><p class="note" style="margin:10px 0 0">Of ${TRY.N} more random points of the same shape, ${TRY.c2 === TRY.N ? 'all' : TRY.c2} had ${fl} flips.${TRY.c4 === null ? '' : ` Of ${TRY.N} points of the shape with m = 4 and the same k and number of particles, ${TRY.c4 === TRY.N ? 'all' : TRY.c4} did.`}</p>`; }
 function kmax(){ const n = +$('fn').value; $('fk').max = n - 2; if (+$('fk').value > n - 2) $('fk').value = n - 2; }
 $('fn').addEventListener('input', () => { kmax(); drawArrows(); }); $('fk').addEventListener('input', drawArrows); $('fr').addEventListener('click', drawArrows);
 
@@ -229,6 +242,7 @@ kmax(); drawArrows(); drawLoops(); drawTime(); drawU();
 def main():
     J = W + JOIN + '.lean'
     need(W + 'Dec28/ArkaniHamed/LoopLight.lean', 'interval (x, -w, y, -z) (x\', -w\', y\', -z\')')
+    need(W + 'Dec28/ArkaniHamed/HelicityIndex.lean', 'HasNeg (chainOp (lens (nrm (planeData (C * Z) Z))) K) k')
     need(J, '1 / 2 + poissonK (Real.exp (-ε)) 0 / 2', 'def lens (z : ℕ → ℝ × ℝ) (j : ℕ) : ℝ := brk (z j) (z (j + 2))')
     need('literature/papers/arkanihamed_reading_notes.md', '## Unwinding the Amplituhedron in Binary', '## Cosmohedra', '## To come back to')
     body = O.CSS + BODY.replace('__PAPERS__', papers()).replace('__LATER__', LATER)

@@ -7087,3 +7087,20 @@ Tom: "The RH is proved", "Wire it". `Vendor/Whole/Dec28/DensityFabric/DeepCentre
 
 **Triviality, and what it does not say.** `density_centre` and `densityCentreProduct_eq` are identities; the asymptotics are limit algebra; the two named hypotheses are not proved. `DeepRHCentre` is open (the deep form at the centre). `MertensProduct` is a classical theorem to bring into the tree. The exponent is set to the rank; Goldfeld's theorem that it must be the analytic order is not in the tree, and the order is the rank by weakBSD.
 
+## 217. Every point of the amplituhedron has exactly k sign flips, for m = 2 and m = 4, so its k is the Morse index of a chain of lenses, 2026-12-28
+
+Tom: "Prove the projection", "Prove in Lean that our amplituhedron's points have exactly k flips; no new papers". It closes what §215 left out.
+Lean: `Vendor/Whole/Dec28/ArkaniHamed/{FlipCount, HelicityIndex}.lean`, `RH.ArkaniHamedJoin`, standard axioms. On `RH.PositiveGeometry.{amplituhedron, TNN, FullRank, PosData, addRow, bracketTwo, bracketFour, det_mul_pos}` and `RH.GrassmannJoin.sum_mul_det_succAbove`.
+
+- **`flips_two`**, **`flips_four`**: `Z` with positive ordered maximal minors, `C` totally nonnegative of rank `k`, `Y = C · Z`. Where no term is zero, `⟨Y 0 1⟩, …, ⟨Y 0 n−1⟩` (`m = 2`) and `⟨Y 0 1 2 3⟩, …, ⟨Y 0 1 2 n−1⟩` (`m = 4`) change sign exactly `k` times. `amplituhedron_flips_two`,
+  `amplituhedron_flips_four`: for every `L` in the set.
+- `flips_le`: a linear function `l` that vanishes on the first `m − 1` of the data has at most `k` flips on the rest. With `k + 1` flips take `k + 2` places of alternating sign and the first `m − 1`: `k + m + 1` vectors in dimension `k + m`, and in their one relation (`alternating_relation`) all terms have one sign.
+- `le_flips`: for `C` with all ordered minors positive, the sequence `s = Z l` has `C s = 0`. With fewer than `k` flips it has constant sign on `k` consecutive blocks; the block sums of the columns of `C` have positive determinant (`block_tnn`, `det_mul_pos`), a contradiction (`no_sign_vector`).
+- `mem_closure_posMinors`: a small multiple of a column added to its neighbour lowers no ordered minor (`minor_le_mv`) and makes one more positive; `all_of_step` finds the place.
+- `plane_bracket`, `bracketTwo_plucker`: the projection through `Y`, `u ↦ (⟨Y u f⟩/⟨Y e f⟩, ⟨Y e u⟩)`, takes `⟨Y u v⟩` to the plane bracket.
+- **`amplituhedron_index`**: off the walls `⟨Y i i+1⟩ = 0` as well, `chainOp (lens (nrm (planeData Y Z))) (n − 2)` has exactly `k` negative squares. `hypotheses_met`: the hypotheses hold at the middle of a triangle.
+
+**What it teaches.** `k` is the number of rows of `C`, and it comes back as a count of negative directions of a form that is built from the plane data alone. The two halves of positivity do different work: the positivity of the data keeps the light from crossing the axis more than `k` times, and the positivity of `C` makes it
+cross at least `k` times. The amplituhedron is where both bounds meet.
+
+**Triviality, and what it does not say.** `flips_le` and `le_flips` are Gantmacher and Krein's theorem, classical and new to Mathlib and the tree; the statement is the paper's (§5.4), the proof is not. The converse is open in arXiv:1704.05069 (p. 40) and not proved here. Nothing is said where a term of the sequence is zero.

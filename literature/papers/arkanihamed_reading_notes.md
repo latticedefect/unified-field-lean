@@ -111,13 +111,13 @@ computation made while reading and not in Lean.
 - §2, pp. 3-7: project the data through `Y`: `⟨Z_a1 … Z_am⟩ = [Y Z_a1 … Z_am]`. For `m = 2`, `k = n − 2 = 2` the boundary inequalities do not suffice: `[Y13][Y24]` is fixed, not its two signs (2.1).
 - (5.1), p. 13: `m = 1`: `⟨1⟩, …, ⟨n⟩` has exactly `k` sign flips. **(5.6), p. 14: `m = 2`: `⟨i i+1⟩ > 0` and `⟨12⟩, …, ⟨1n⟩` has exactly `k` sign flips.** (5.13), p. 15: `m = 4`: the same with `⟨123i⟩`.
 - (3.9), p. 11: winding number `⌊(k+1)/2⌋` for `m = 2`. Proved for `n = k + m`, checked numerically otherwise.
-- §5.3, p. 18: `k` is the largest number of flips positive data allow. §5.4, pp. 18-19: `Y = C Z` gives the right flips. **The converse, right flips imply `Y = C Z`, is left open there (p. 40).**
+- §5.3, p. 18: `k` is the largest number of flips positive data allow. In Lean: `RH.ArkaniHamedJoin.flips_le`. §5.4, pp. 18-19: `Y = C Z` gives the right flips. In Lean, by another proof, for `m = 2` and `m = 4`: `flips_two`, `flips_four`. **The converse, right flips imply `Y = C Z`, is left open there (p. 40).**
 - §6, pp. 19-22: factorization, `k_L + k_R = k − 1`, from the flips.
 - §8, p. 26: one loop is the intersection of the `m = 2`, `k + 2` and the `m = 4`, `k` tree amplituhedra; "1-loop (same as m=2 tree)" at `k = 0` (pp. 26-27). So the tree's `amplituhedron 2 2 Z` is the one-loop
   object, as found by hand from 1312.2007. Loops with each other: `⟨(AB)_i (AB)_j⟩ > 0` only.
 - (10.11), p. 32: the `m = 2` form for any `k` is the `k`-th power of the `k = 1` form over `k!`. Stated, not proved there. The `k = 1` form is the polygon of `Tri.form_eq`.
 - p. 36: planes with `⟨L_i L_j⟩ > 0` for every pair are proposed as the geometry of correlation functions; no form is known.
-- **Against the tree, by hand:** in two dimensions scale the vectors so that `⟨i i+1⟩ = 1`. Then `z_{j+2} = c_j z_{j+1} − z_j`, a chain of lenses, and `⟨z_0 z_j⟩` is the height `solR c j` of its ray.
+- **Against the tree** (now in Lean: `plane_bracket`, `helicity_is_index`, `amplituhedron_index`): in two dimensions scale the vectors so that `⟨i i+1⟩ = 1`. Then `z_{j+2} = c_j z_{j+1} − z_j`, a chain of lenses, and `⟨z_0 z_j⟩` is the height `solR c j` of its ray.
   `RH.LensSturm.chain_index` counts the sign changes of the heights as the negative squares of the chain's form. So the helicity sector `k` is a Morse index; a triangulation's row, once round, has `k = 1` (`tri_index_one`).
 
 ## Cosmohedra (Arkani-Hamed, Figueiredo, Vazão 2024, arXiv:2412.19881, 55 pp.)

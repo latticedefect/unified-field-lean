@@ -1,5 +1,3 @@
--- module Vendor/Whole/Dec27/SyntheticRR/PositiveFour.lean fc1c3ed3e748fec7
--- module Vendor/Whole/Dec27/SyntheticRR/BCFWFour.lean 0a66ec4c79e3704f
 -- module Vendor/Whole/Dec14/DoubleCopy/DoubleCopy.lean b42b67c722a9ec24
 -- module Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean 447de1f9e90b42d9
 -- module Vendor/Whole/Dec25/PositiveGeometry/AssociahedronHecke.lean 59ca456d4c420b62
@@ -12,7 +10,11 @@
 -- module Vendor/Whole/Dec25/PositiveGeometry/Wavefunction.lean f4ff14273eca135b
 -- module Vendor/Whole/Dec26/GrassmannCluster/GrassmannE8.lean f3e457ea09dfb4b4
 -- module Vendor/Whole/Dec26/GrassmannCluster/Triality.lean e11865b741e16fba
--- module Vendor/Whole/Dec28/ArkaniHamed/ArkaniHamedJoin.lean 4db8287c69dafdd7
+-- module Vendor/Whole/Dec27/SyntheticRR/BCFWFour.lean 0a66ec4c79e3704f
+-- module Vendor/Whole/Dec27/SyntheticRR/PositiveFour.lean fc1c3ed3e748fec7
+-- module Vendor/Whole/Dec28/ArkaniHamed/ArkaniHamedJoin.lean ca3b262b2e086cf8
+-- module Vendor/Whole/Dec28/ArkaniHamed/FlipCount.lean fc55a0d914bd801c
+-- module Vendor/Whole/Dec28/ArkaniHamed/HelicityIndex.lean 129871ecc322c116
 -- module Vendor/Whole/Dec28/ArkaniHamed/LoopLight.lean 235f84688f7e2dc0
 -- module Vendor/Whole/Dec28/DensityFabric/DoublingDefect.lean abbd90d18c68cbcb
 -- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean a30f20c3f20b15ca
@@ -27,6 +29,17 @@
 'RH.ArkaniHamedJoin.pentagon_u' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.frieze_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.golden_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.flips_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.le_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.mem_closure_posMinors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.flips_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.flips_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.amplituhedron_flips_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.amplituhedron_flips_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.plane_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.hypotheses_met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.amplituhedron_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.mem_amplituhedron_index' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.loop_eq_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.loops_meet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LensSturm.chain_index_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -44,6 +57,8 @@
 'RH.PositiveGeometry.faces_weight_eq_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.tori_eq_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.exists_unique_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SyntheticRR.BCFWFour.bcfw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SyntheticRR.PositiveFour.canonical4_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.density_zero_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.minima_hasProd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.purity_eq_coth' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -52,5 +67,4 @@
 'RH.GrassmannCluster.gr36_star' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.gr47_typeE6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.gr38_typeE8' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SyntheticRR.BCFWFour.bcfw_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SyntheticRR.PositiveFour.canonical4_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 16373 MB, largest Lean process 10345 MB, 19 s compiling, done

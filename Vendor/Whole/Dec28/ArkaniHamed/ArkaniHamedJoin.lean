@@ -25,8 +25,10 @@ important work in full", "lets get the important one and work". The papers read 
 **Triviality check.** `height_eq` is one three-term Plücker relation used at each step; the content of `helicity_is_index` is in `chain_index_heights`. `loop_eq_interval` is a determinant.
 `pentagon_u` and `frieze_rule` are the three-term relation. `born` is the definition of the kernel with the denominator read as a norm. What is new is where each is put.
 
-**Not here.** The projection through `Y` that takes the data of `amplituhedron k 2 Z` to plane vectors, and that its points have exactly `k` flips (proved in arXiv:1704.05069, §5.4; the
-converse is left open there); that any of this is an amplitude of a physical theory.
+**Elsewhere.** `FlipCount.lean`: the points of `amplituhedron k 2 Z` and `amplituhedron k 4 Z` have exactly `k` flips, and the projection through `Y` to the plane. `HelicityIndex.lean`: so the
+index is `k`.
+
+**Not here.** That any of this is an amplitude of a physical theory.
 -/
 
 set_option autoImplicit false
