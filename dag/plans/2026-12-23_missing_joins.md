@@ -8021,3 +8021,26 @@ Lean: `Vendor/Whole/Dec29/YMLight/Junction.lean`, `RH.YMLight`, 13 theorems with
 4. A first-order line between bare `β` and `P` puts two vacua in `F`, whose own-period part is then `≈ log 2`, and the compression fails.
 
 **Triviality, and what is open.** `junction_identity`, `junction_iff`, `junction_of_perSite`, `boxDefect_le_of_slack` and `slack_of_sandwich` are algebra on `log Z`. They say what the junction is, and that a per-site bound cannot reach it. `box_at_passage` and `uniformGap_at_passage` are join 255's descent read at Wilson's weight. This is SameTable's `uniformGap_of_purer` with the entry explicit, `descent_flat` in place of `exists_entry`. Open: `WilsonDescent P` (one coupling) and `PassageCompression` (the matching, along the family). SU(3) has no Migdal–Kadanoff machinery in the tree.
+
+## 257. From `l` to `2l` at one length: the doubling of the twisted torus stated, with the flux put back and light tested first, 2026-12-29
+
+Tom: "Step from l to 2l. State the doubling with the flux put back, and test it against light first", and on the gap of §244: "but I don't think that is the correct picture for the glueballs".
+Lean: `Vendor/Whole/Dec29/TwistedTorus/{Waves, Doubling}.lean`, `RH.TwistedTorus`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of both, 28,010 jobs. Not checked by a second reader.
+
+**Used by name.** §244's `sector_limit`, `det_purity`, `sector_top`, `Box2.scales`; `RH.OneBox.box_boxZ`, `uniformGap_of_box`; `RH.ToricCode.sigZ_congr`; `RH.YmChainJoins.PhysicalBox`, `gap_of_physicalBox`.
+
+**The step.** `Pass β l a`: the box of the slice `a × l × l`, one unit of flux through `l × l`, passes the criterion at the periods `a` and `2a`, on the states with no electric flux along `a`. `Step β a l`: `Pass β l a → Pass β (2l) a`. The length `a` stays while `l` doubles: at one coupling the lattice unit is one length, so this is a mass fixed in physical units. Each side has one unit of flux; four boxes `l` side by side have four, which are none (`four_units`), so the unit is put back by hand. The sector with flux along `a` is not asked: its lowest state is a line of length `a`, not the vacuum.
+
+**The test against light, first.**
+- `Am_wave`: at `β = ∞` the slowest coloured wave makes half a turn round the small torus, `2 − 2cos(π/l)`, so §244's gap closes like `π/l`.
+- **`one_wave`**, `wave_flip`: every colour changes sign under a flip of the centre round one side of the small torus. So one wave carries flux round it: it is a line that winds, not a glueball. `two_waves`: two waves carry none exactly when the colours are equal. Tom's objection is right: the lightest state behind §244 is not a glueball.
+- **`coloured_light`**: the purity of the free coloured waves is at most `tanh(πa/2l)²`; on `l ≥ 2a` at most `5/8`. **`light_fails`**: so `SU(2)` fails on `l ≥ 2a` at large `β`, for each fixed `a`. **`step_breaks`**: for each fixed `a = 2ʲ` some step fails at large `β`. **`length_grows`**: a length `a(β)` that serves tends to infinity.
+- `light_zero`: light the flux does not turn has a constant wave of energy zero. **`light_price`**: for light a unit of flux costs the factor `e^{−π²β}` on the box `m × (2m)³`, the same at every size `m`.
+
+**What the step gives.** `start` (proved): from one `β₀` on, the torus of one link passes at every `a = 2ʲ`, `j ≥ 4`. **`gap_of_doubling`**: with the steps from `l = 1` to `l = 2a`, every slice `b × 2ⁱ × 2ⁱ`, `b ≥ 2a`, has the ratio `e^{−(log 2)/a}`, one mass for every `l`; and if the unit of flux costs at most `1/400` on the last box (`price`), then `boxDefect 2 β a ≤ 23/2000` and `UniformGap 2 β`. **`gap_of_doublingStep`**: with `ε(β) a(β)` bounded, a gap in the units of the continuum, through `PhysicalBox`.
+
+**What is open.** `DoublingStep ε`: at every large `β` a length `a = 2ʲ`, bounded in physical units, at which the `j + 1` steps hold and the last unit costs at most `1/400`. No step is proved at a length that grows with `β`.
+
+**Triviality.** `Step` is not vacuous (`start`) and is false at a fixed length (`step_breaks`). If the length may change with `l` there is nothing to prove (`box_passes`). `DoublingStep` is not weaker than `PhysicalBox`: the way out uses only the last box; the steps are a way to it from a box that is proved. `coloured_light` is a bound on a product of `tanh²`; `light_flux` is a sum by parts.
+
+**What it teaches.** Two numbers tell the theory from light. The length: light, coloured or not, needs `a` to double with `l`. The price of the flux: for light it is the same at every size. Any proof of the step has to read how `a(β)` grows with `β`; an argument that works at a fixed `a` proves something false.

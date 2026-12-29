@@ -15672,6 +15672,8 @@ import Vendor.Whole.Dec29.TwistedTorus.Limit
 import Vendor.Whole.Dec29.TwistedTorus.Criterion
 import Vendor.Whole.Dec29.TwistedTorus.Slice
 import Vendor.Whole.Dec29.TwistedTorus.Gap
+import Vendor.Whole.Dec29.TwistedTorus.Waves
+import Vendor.Whole.Dec29.TwistedTorus.Doubling
 import Vendor.Whole.Dec29.WeilShtuka.SheafTower
 import Vendor.Whole.Dec29.WeilShtuka.WeilShtuka
 import Vendor.Whole.Dec29.WeilShtuka.EichlerHalfStep

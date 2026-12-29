@@ -9675,6 +9675,7 @@ Vendor.Whole.Dec29.TwistedTorus.Average	48c35ce2d5730b1892ca2d4216125f1ca1f5fb5b
 Vendor.Whole.Dec29.TwistedTorus.Box	0c0103cf01842e96ef25d1a20f084709cb58ec7c	37
 Vendor.Whole.Dec29.TwistedTorus.CircleDet	76c61bd50c94862866343c2341af08bd1ffdf0dd	9
 Vendor.Whole.Dec29.TwistedTorus.Criterion	fad1f147fed8885eba6463cb55fcb5abe968f856	13
+Vendor.Whole.Dec29.TwistedTorus.Doubling	d0ca666266e61bd5c1c2ae2061bbe765b5d49a5c	22
 Vendor.Whole.Dec29.TwistedTorus.Field	7b666576b9b54becaf92793a44087a4435af3243	33
 Vendor.Whole.Dec29.TwistedTorus.Gap	4994c7cba53ac16ad51075c0d9cca19c9d94fff3	34
 Vendor.Whole.Dec29.TwistedTorus.Gauss	c2db63b266b5dca5efc4199e005ca96c55a6ff34	6
@@ -9688,6 +9689,7 @@ Vendor.Whole.Dec29.TwistedTorus.Quat	4426f19dc309fc244d0500e548d2826f8514369b	31
 Vendor.Whole.Dec29.TwistedTorus.Slice	f7aec442897abe075e7e769852b443373eabe853	15
 Vendor.Whole.Dec29.TwistedTorus.Spec	f07f6e71a0dfeb3ba694222d7e3b43b783120845	27
 Vendor.Whole.Dec29.TwistedTorus.Squares	b8263dad18f39f8f3b14d27fd88161ff2904cc30	31
+Vendor.Whole.Dec29.TwistedTorus.Waves	841035cca323b54036e0b8f4be5d1a1f78b4279f	25
 Vendor.Whole.Dec29.TwistedTorus.Weak	09bd44630ea56d76f1538f289d53945f06d58f88	28
 Vendor.Whole.Dec29.WeilFamily.FibreH1	09f3e0dd25d035144eed30f35acffc1a58d4778b	6
 Vendor.Whole.Dec29.WeilFamily.JLine	9f4610fba898a1310ed60d6d4bf069c3de969053	30

@@ -111,13 +111,26 @@ coupling goes to zero: its ratio is `e^{−(log 2)/L₀}` with `L₀` depending 
 dimensions.
 
 The flux turns every colour. Carried round the small torus a colour comes back turned by `i` or by `j`, so none can stand
-still, and the slowest wave has an energy of about `2/l` (`bg_gapped`). It takes two turns that do not commute, which light
+still: the slowest wave makes half a turn, with an energy of about `π/l` (`bg_gapped`, `Am_wave`). It takes two turns that do not commute, which light
 does not have. At weak coupling the box is one over a determinant, exactly in the limit (`box_limit`), the same in both flux
 sectors, and that determinant passes the one-box test when the box is long enough (`box_passes`).
 
 The torus is a fixed number of sites, so it shrinks as the coupling goes to zero: this is not the gap of the theory on
-all of space, and it says nothing on the continuum. What is open is the step from `l` to `2l`. T. Misumi has claimed the
+all of space, and it says nothing on the continuum. T. Misumi has claimed the
 same gap on paper (arXiv:2612.00849); the proof here does not use that paper.
+
+**Those waves are not glueballs.** Every colour changes sign under a flip of the centre round one side of the small torus, so a
+state of one wave carries flux round it: it is a line that winds. Two waves carry none exactly when their colours are equal
+(`one_wave`, `two_waves`).
+
+**From `l` to `2l`.** A mass fixed in physical units means that the torus `2l` passes the box test at the same length `a` as
+the torus `l`, each with one unit of flux (`Step`). Four units are none, so the unit is put back at each doubling. From the
+torus of one link, which passes (`start`), these steps up to `l = 2a`, with a last unit of flux that costs at most `1/400`, give
+the gap in every volume (`gap_of_doubling`), and in the units of the continuum when `a` is a bounded physical length
+(`gap_of_doublingStep`). The step is open (`DoublingStep`). Light was tested first. Free coloured waves fail the box as soon
+as `l ≥ 2a` (`coloured_light`), so with `a` fixed the step is false for SU(2) itself at weak coupling (`step_breaks`), and a
+length that serves must grow with `β` (`length_grows`). For light a unit of flux costs the same factor `e^{−π²β}` at every
+size (`light_price`).
 
 ## What the one-box inequality is
 
