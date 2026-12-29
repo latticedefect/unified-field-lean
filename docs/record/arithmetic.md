@@ -142,6 +142,15 @@ photon of each charge (`RH.DensityFabric.neutral_eq_photon`); at `ρ = q^{−s}`
 neutral channels are summable (`photon_iff_neutral`). The pair's exponent is `2s − 1 = (s − 1) + s`, so the pole of
 `ζ(2s − 1) = zetaShift s` (`neutral_eq_zeta`), the `+1` of `rank + 1`, is the photon's `s − 1 = 0`.
 
+**The photon condensing is the `+1` of `rank + 1`.** The photon's `L`-function `ζ(s) ζ(s − 1)`
+(`RH.CascadeBridge.photon_carries_zeta`) has a simple pole at `s = 1` (`RH.DensityFabric.photonL_order`), the same order as the
+neutral channel `ζ(2s − 1)` (`photonL_order_eq_zetaShift`), with ratio `ζ(s)ζ(s − 1)/ζ(2s − 1) → −1`
+(`photonL_div_zetaShift_tendsto`). One prime's channel of charge `+1`, `(1 − q^{1−s})⁻¹`, whose divergence is `photon_condenses`, has
+a simple pole there too (`plusChannel_order`), and the photon at level `q`, without it, has none (`photonLevel_order`,
+`photon_carries_zeta_order`). For every elliptic curve over ℚ, `ord₁ ∏_p ρ_p(0) + ord₁ L(photon) = ord₁ L(E, s) = rank`
+(`rank_plus_one_photon`), and the same with one prime's charge `+1` channel (`rank_plus_one_local`): the extra zero of the
+product of the densities is one prime's worth of photon condensation.
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

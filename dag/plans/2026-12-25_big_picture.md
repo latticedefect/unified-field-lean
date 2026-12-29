@@ -6083,3 +6083,11 @@ Tom: "tie the condensate to the photon condensing at s = 1". `DensityFabric/Phot
 
 **What it says.** The condensate is the photon's: each neutral pair is one photon of each charge, whatever the wave. Its exponent `2s − 1` is the sum of the photon's two, so the pole of `ζ(2s − 1)` (`zetaShift`, the `+1` of `rank + 1`) is the photon's `s − 1 = 0`. At `s = 1` the photon condenses at every prime and the neutral pairs of all the primes condense together: one point, read locally and globally.
 
+### 10.235 The 28th: the photon condensing is the +1 of rank + 1
+
+Tom: "tie the photon condensing to the rank + 1". `DensityFabric/PhotonRank.lean` (14 theorems, standard axioms).
+
+**What is proved.** The photon's `L`-function `ζ(s)ζ(s − 1)` (`photon_carries_zeta`) has a simple pole at `s = 1` (`RH.DensityFabric.photonL_order`), the order of the neutral channel `ζ(2s − 1)` (`photonL_order_eq_zetaShift`), with ratio `−1` (`photonL_div_zetaShift_tendsto`). One prime's charge `+1` channel has a simple pole there too (`plusChannel_order`), and the photon at level `q` has none (`photonLevel_order`). For every elliptic curve over ℚ, `ord₁ ∏ρ_p(0) + ord₁ L(photon) = rank` (`rank_plus_one_photon`), and likewise with one prime's channel (`rank_plus_one_local`).
+
+**What it says.** The `+1` of `rank + 1` is the photon condensing: the product of the densities is `L(E, s)` times the neutral condensate, which vanishes at `s = 1` to the order of the photon's pole, one prime's worth. Subtract the photon and the rank is left.
+

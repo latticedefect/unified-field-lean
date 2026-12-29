@@ -88,7 +88,10 @@ value as `λ = 2√q cosh m`. Then there are two potentials: `½ log q` for the 
   of a charged pair converges exactly while the potential is below the energy (`pair_summable_iff`). The neutral pairs
   of every wave weigh one photon of each charge (`RH.DensityFabric.neutral_eq_photon`); over all the primes they give
   `ζ(2s − 1)`, whose empty state `1/ζ(2s − 1)` vanishes at the same `s = 1` (`neutral_condensate_tendsto`), and the photon's
-  gas at one prime converges exactly when their energies are summable (`photon_iff_neutral`).
+  gas at one prime converges exactly when their energies are summable (`photon_iff_neutral`). As a function of the complex
+  `s`, that one prime's charge `+1` channel has a simple pole at `s = 1`, the photon's `L`-function `ζ(s)ζ(s − 1)` has one of the
+  same order, and the product of a curve's densities has order `rank + 1` because of it:
+  `ord₁ ∏ρ_p(0) + ord₁ L(photon) = rank` (`RH.DensityFabric.plusChannel_order`, `photonL_order`, `rank_plus_one_photon`).
 - **The charge has a law**, `(1 − r)/(1 + r) · r^{|Q|}`, and the twist by the angle is its characteristic function
   (`charge_law`); in Hartnoll and Yang's model at every level the state with a real potential, the photon, wins
   (`level_pressure`).

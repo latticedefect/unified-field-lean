@@ -171,7 +171,9 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     evaporates at `σ = ½` (`RH.DensityFabric.purity_condFrac`, `boxDefect_condFrac`, `hasProd_condFrac`,
     `condensate_evaporates`). That condensate is the neutral channel of Hartnoll and Yang's gas, a photon of each charge per
     pair, and it evaporates at `s = σ + ½ = 1`, exactly where the photon condenses at every prime
-    (`RH.DensityFabric.neutral_eq_photon`, `photon_iff_neutral`, `neutral_condensate_tendsto`).
+    (`RH.DensityFabric.neutral_eq_photon`, `photon_iff_neutral`, `neutral_condensate_tendsto`). The extra zero of the
+    product of a curve's densities is that condensation: `ord₁ ∏ρ_p(0) + ord₁ L(photon) = rank`, the photon's pole at `s = 1`
+    having the order of one prime's charge `+1` channel (`RH.DensityFabric.rank_plus_one_photon`, `rank_plus_one_local`).
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.
