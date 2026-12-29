@@ -6002,3 +6002,11 @@ Tom: "Landen join in Lean while the port builds". `LandenJoin/LandenJoin.lean` (
 **What is proved.** For a Boyle–Turok universe with turning points `α²` and `β²`, the cross-ratio of the four roots `±α, ±β` of `λa⁴ − 3κa² + r`, their 2022 modulus, is Landen's transform `4t/(1 + t)²` of their 2021 modulus `t² = (α/β)²` (`RH.LandenJoin.universe_landen`); Legendre's curve at the first has the `j` of the `sn` torus, at the second the `j` of its quotient by `a ↦ −a`, and the two are 2-isogenous (`landen_isogenous`).
 
 **What it says.** The two papers describe the same universe by the two ends of one 2-isogeny: the time torus and its quotient by the sheet exchange.
+
+### 10.224 The 28th: the product of an elliptic curve's densities over all the primes vanishes at the centre to order rank + 1
+
+Tom: "do the product over all primes at the line... holy shit". `DensityFabric/AllPrimes.lean` (11 theorems, standard axioms).
+
+**What is proved.** For every elliptic curve `E` over ℚ, with no hypothesis, the product over all the primes of the densities at the photon's angle, `∏_p ρ_p(0)`, converging for `σ > 1`, has a meromorphic continuation to the plane. Every meromorphic continuation has a zero of order exactly `rank E(ℚ) + 1` at the centre `σ = ½` (`RH.DensityFabric.curve_density_product`). The `+1` is the simple pole of `ζ(2σ)` at `σ = ½` (`zetaShift_order`, new in the tree). The order does not depend on the continuation (`order_eq_of_eq_on_ray`). For an odd Hecke wave the order is `waveRank + 1 ≥ 2` (`wave_density_product`). At `σ → 0` the product has no value, and as a joint law of the angles it tends to the point mass at the Satake angles (`density_product_tendsto_delta`).
+
+**What it says.** The density functional on the primes counts rational points. Continued to the centre, the product of the densities vanishes to the rank plus one, and the one comes from the squares of the primes. The rank theorem of Birch and Swinnerton-Dyer proved in the tree becomes a statement about one product of Poisson kernels.

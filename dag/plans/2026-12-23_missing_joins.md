@@ -6755,3 +6755,24 @@ Tom: "Landen join in Lean while the port builds". `Vendor/Whole/Dec28/LandenJoin
 **What it teaches.** The 2022 modulus is the Legendre modulus of the time torus itself, the torus of `sn`; the 2021 modulus is that of its quotient by `a ↦ −a`. Landen's transformation is the 2-isogeny, and the two papers' elliptic functions are its two ends.
 
 **Triviality.** Identities of rational functions, with two theorems of the tree. Checked at `t = 2`: both `j` are `1556068/81`, and `Φ₂` with an unrelated modulus is not zero. The labelling of the roots is the one giving the reader's `4√m′/(1 + √m′)²`. **Not here:** dust, the periods.
+
+## 197. The product of the densities over all the primes vanishes at the centre to order rank + 1, 2026-12-28
+
+Tom: "do the product over all primes at the line... holy shit". `Vendor/Whole/Dec28/DensityFabric/AllPrimes.lean`, `RH.DensityFabric`, 11 theorems with `#print axioms` (`AxiomsAllPrimes.lean`), standard, built under memguard.
+
+**What was there.** `RH.PrimeLayer.poisson_of`, `wave_poisson` (`∏_p P_{p^{−σ}}(θ_p) = L/ζ(2σ)` for a wave, `σ > 1`); `RH.DensityFunctional.Presentation`, `hasProd_tempered`, `exists_presentation` (every curve over ℚ), `wave_presentation`, `waveRank_spec` (`waveRank ≥ 1`), `order_curveL_eq_finrank` (OpenAI's weak BSD in the tree), `rank_residue`/`rank_density_curve_unconditional` (the order of `L` as minus the residue of the excess). `Rank.lean`'s note: the first moment's residue "differs from the rank by the pole of the squares". No statement about the order of the product of the densities itself, and no order of `ζ` at `1` anywhere in the tree (searched `meromorphicOrderAt riemannZeta`, `MeromorphicAt riemannZeta`; Mathlib has only `riemannZeta_residue_one`).
+
+**Which line.** The product converges only for `σ > 1`. At `σ → 0` (Hartnoll's `s = ½`, where each density is a point mass, §196) it has no value; what has a limit there is the joint law of the angles. At `σ = ½` (Hartnoll's `s = 1`, the centre of the wave's and the curve's `L`-function, `RankJoins`' `w = 1`) the product has a meromorphic continuation, and that is where its order is computed.
+
+**In Lean.**
+- **`zetaShift_order`**: `ζ(2u − 1)` is meromorphic at `u = 1` of order `−1` (removable singularity of `(u − 1)ζ(2u − 1)`, limit `½`); `meromorphic_zetaShift`.
+- **`hasProd_density`**: for tempered `c` and `σ > 1`, `∏_p P_{p^{−σ}}(arccos(c_p/2)) = exp(logL c σ)/ζ(2σ)` (`poisson_of` for any tempered `c`).
+- `densityL L G = L/(G · ζ(2u − 1))`; **`densityL_hasProd`** (for a presentation it is the product at `σ + ½`), **`densityL_order`** (order `n + 1` when `L` has order `n`), `meromorphic_densityL`.
+- **`order_eq_of_eq_on_ray`**: meromorphic functions on the plane agreeing at `σ + ½`, `σ > 1`, have the same order at `1` (identity theorem: `frequently_eq_iff_eventuallyEq` at `2`, `meromorphicOrderAt_ne_top_of_isPreconnected`).
+- **`curve_density_product`**: every elliptic curve over ℚ, no hypothesis: the product of its densities at the photon's angle has a meromorphic continuation, and every meromorphic continuation has order exactly `rank E(ℚ) + 1` at the centre.
+- **`wave_density_product`**: an odd Hecke wave inside the light cone: order `waveRank ψ + 1 ≥ 2`, for every continuation.
+- `density_product_tendsto_delta`: at `σ → 0`, `∏_{p ∈ S} ∫ f_p ρ_p → ∏ 2π f_p(θ_p)` (factor by factor from §196).
+
+**What it teaches.** The density functional of the Hohenberg–Kohn page, `∏_p ρ_p(0)`, reaches the centre only by continuation, and there it vanishes, for every elliptic curve over ℚ, to one more than its rank. The one is `ζ(2σ)`'s pole at `σ = ½`, the primes' squares (the `(1 − p^{−2σ})` in each Poisson kernel); the rest is the Mordell–Weil rank. Rank `0` curves have a simple zero; the excess's residue counts the `L`-function, the product's order counts the rank plus the squares. For a wave the order is at least two. At the other line, `σ → 0`, the same product read as a law on the angles collapses to the one point `(θ_p)_p`, which by `hohenberg_kohn` is the wave.
+
+**Triviality.** `densityL_order` is `n − (0 + (−1))`; the work is `zetaShift_order` (new: the tree had no order of `ζ` at `1`), `order_eq_of_eq_on_ray` (the identity theorem), and `order_curveL_eq_finrank` (OpenAI's BSD rank theorem, already in the tree). `density_product_tendsto_delta` is the one-prime limit prime by prime. **Not here:** weak convergence on the infinite torus against all continuous functions; the value of the continued product at `σ → 0`.
