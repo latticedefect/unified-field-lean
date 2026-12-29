@@ -1,0 +1,11 @@
+info: Vendor/Whole/Dec29/EichlerSelberg/Axioms/Assemble.lean:3:0: 'RH.EichlerSelberg.eichlerSelberg12_of_periodData' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/EichlerSelberg/Axioms/Assemble.lean:4:0: 'RH.EichlerSelberg.finrank_A10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/EichlerSelberg/Axioms/Assemble.lean:5:0: 'RH.EichlerSelberg.finrank_B10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/EichlerSelberg/Axioms/Assemble.lean:6:0: 'RH.EichlerSelberg.finrank_W10' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/EichlerSelberg/Axioms/Assemble.lean:7:0: 'RH.EichlerSelberg.real_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/EichlerSelberg/Axioms/Assemble.lean:8:0: 'RH.EichlerSelberg.eichlerΔ_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/EichlerSelberg/Axioms/Assemble.lean:9:0: 'RH.EichlerSelberg.differentiableOn_eichlerΔ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/EichlerSelberg/Axioms/Assemble.lean:10:0: 'RH.EichlerSelberg.cE_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/EichlerSelberg/Axioms/Assemble.lean:11:0: 'RH.EichlerSelberg.gsum_eichlerΔ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (11207 jobs).
+memguard: lowest available 11441 MB, largest Lean process 6352 MB, 6 s compiling, done
