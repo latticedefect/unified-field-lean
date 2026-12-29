@@ -9668,3 +9668,44 @@ The sign of that amount is the sign of `Δ` on the imaginary axis, a square time
 
 **What it does not say.** Only lattices of codes are compared with Leech. For every even unimodular lattice of `ℝ²⁴`, the same argument needs the
 throat over a general lattice of `ℝ²⁴` (the port's `S` law and `lattice_theta` hold for all of them), which is not set up here.
+
+## 316. The count on the grid: the sheet takes twenty-four, each direction off it gives back one, and links off the sheet never soften it, 2026-12-29
+
+Tom: "Count on ℤ⁴ / Count idle walls against turn-carrying surfaces on blocks of the real 4D grid".
+Lean: `Vendor/Whole/Dec29/FractalFabric/{OffSheet, Means, Walls, Grid, Count}.lean`, `RH.OffSheet`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of all five. Not checked by a second reader. The blocks are floating point (`compute/z4_drift.py`), not Lean.
+
+**What was there**, used by name. The two parts `4` and `1/3` of the running and what a scalar adds, `−1/6` (`RH.CellDefect.glue_parts`, `cell_running`, §153's cell of `Gr(2, 4)`); the mean of a derivative along a flow (`RH.ScaleSplit.flow_stein`), the turns of a link (`RH.SharedLink.rot`), the lattice and its faces (`RH.CubeGlue.Face`, `hol`), a block of links drawn anew (`RH.WeakCoupling.integral_ovr`). §150 and §310 had `0.2809` taken and `0.0234` given back on `ℤ⁴` by one loop on paper, and did not say which links give back.
+
+**The measurement** (leading order at weak coupling). The block `[0, L]⁴` with every link of its boundary held at a uniform turn of one sheet, all inner links free. One face at each site turns and five do not.
+- **The links that point off the sheet split off exactly**: no entry of the quadratic form joins them to anything else (entry by entry at sides `2` and `3`, where two gauges also agree to nine digits; the larger blocks use it), and each direction is one charge going round in the turn. They are what gives back. The links of the sheet, less the two gauge directions, are what takes.
+- On every block computed, sides `4` to `32`, both signs hold, and the share given back grows with the side:
+
+| doubling | taken | given back by both directions | ratio |
+|---|---|---|---|
+| `4 → 8` | `0.3055` | `0.0105` | `29.0` |
+| `8 → 16` | `0.3120` | `0.0164` | `19.0` |
+| `16 → 32` | `0.3025` | `0.0198` | `15.3` |
+| large blocks (fit) | `0.2811` | `0.0234` | `12.0` |
+
+- So the `12` to `1` of the grid is `24` to `2`: **the sheet takes `24` parts and each direction off it gives back one.** What counts is the number of directions, not the five idle faces to each turned one.
+- One more link at each site, a loop one link long with a wall along every edge, gives back the same one part. At `22` of them (fit `22.1`) nothing is left.
+
+**Proved, at every coupling and in every volume** (`Means`, `Walls`, `Grid`).
+- **`walls_le`**: on any finite graph, a free element of SU(2) at each site and a wall along each edge, with any turns of the sheets it stands on: the partition function is largest where nothing is turned. For Wilson's weight at every `β ≥ 0` and for every power series in the half trace with coefficients `≥ 0`. The half trace of a wall is `φ_x · M φ_y` on the three-sphere with `M` a rotation of four-space. Turning one site takes a wall away and passes its rotation to a wall at the same site, all coefficients `≥ 0` (`recur`); a closed loop leaves a trace, at most `4` (`means_le`).
+- **`heavy_le`**: on `(ℤ/L)⁴`, for any direction `ν` and any values of all other links, the links along `ν` weigh at most what they weigh where the others do not turn. So a direction off the sheet gives stiffness back and never takes any, at every coupling. **`stiffer`**, **`grid_le`**, **`whole_le`**: against the weight of the faces without `ν`, and averaged over the other links.
+
+**Proved, on the count** (`Count`).
+- **`off_sheet_split`**: faces and gauge condition together are the Laplacian of a charge on every link and one term that holds only links of the sheet. `of_shifts`: steps of a grid qualify.
+- `landau`: a charge going round in the turn `x` keeps `x/sinh x`. So one direction gives back `back x = 1 − x/sinh x` and the sheet takes `taken x = (2 cosh 2x − 2) x/sinh x = 4 x sinh x`. **`taken_gt`**: `24 back x < taken x` at every `x > 0`; **`taken_wins`**: with at most `24` directions off the sheet more is taken than given back at every turn. `back_limit`, `taken_limit`: `x²/6` and `4x²` for a small turn.
+- **`count`**, `balance_iff`: with `s` further directions `(24 − (2 + s))/6` is left, nothing exactly at `s = 22`.
+
+**What it teaches.** §313 found that closing cubes gives back only through walls that carry no turn, and that enough of them would make the fabric remember. The grid has such links too: two of its four directions. Each costs the sheet one part in twenty-four, and their sign is now known without any expansion. The grid forgets, to leading order, because it has two directions off a sheet and not twenty-four. In all that is a grid of `26` directions, and that number is known: Nepomechie (1983) saw the one-loop coefficient vanish there and Metsaev and Tseytlin (1988) got it from the open string (as reported on nLab's page on the beta function; the papers were not read here). No link to the tree's other `24`s is claimed.
+
+**What it is not.**
+- Not a bound on how much is given back. `heavy_le` has the sign and not the size; that the sheet always takes more is proved for the charge going round (`taken_gt`) and not for the lattice at a finite coupling. That is still the open part of §150.
+- One direction at a time. Two free directions share faces, and such a face is not a wall. To leading order the two separate.
+- SU(2) only: the proof uses that SU(2) is the round three-sphere.
+- That the determinants are the leading order of the partition function is by hand.
+- `heavy_le` does not say that the weight is strictly smaller at a turn.
+
+**Triviality.** Each face alone is heaviest at no turn, but the free links wander there too, so the bound on the whole is not the product of the bounds on the faces.

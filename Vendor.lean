@@ -15765,6 +15765,11 @@ import Vendor.Whole.Dec29.FractalFabric.Cell
 import Vendor.Whole.Dec29.FractalFabric.Forget
 import Vendor.Whole.Dec29.FractalFabric.Ring
 import Vendor.Whole.Dec29.FractalFabric.GiveBack
+import Vendor.Whole.Dec29.FractalFabric.OffSheet
+import Vendor.Whole.Dec29.FractalFabric.Means
+import Vendor.Whole.Dec29.FractalFabric.Walls
+import Vendor.Whole.Dec29.FractalFabric.Grid
+import Vendor.Whole.Dec29.FractalFabric.Count
 import Vendor.Whole.Dec29.WeilShtuka.SheafTower
 import Vendor.Whole.Dec29.WeilShtuka.WeilShtuka
 import Vendor.Whole.Dec29.WeilShtuka.EichlerHalfStep

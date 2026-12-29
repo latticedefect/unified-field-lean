@@ -89,6 +89,14 @@ group such a ring is largest where the loop does not turn (`RH.FractalFabric.rin
 to leading order, stiffen at each doubling and not forget. That flips do not commute is therefore not enough for a gap; how many idle walls
 the net has matters.
 
+**The count on `ℤ⁴`.** A turn lies in one sheet of the grid, and two of the four directions point off it. At every coupling, in every volume
+and for every value of the other links, the SU(2) links along one direction weigh most where the others do not turn
+(`RH.OffSheet.heavy_le`; on any finite graph, `walls_le`): links off a sheet give stiffness back and never take any. To leading order at weak
+coupling they split off exactly as free charges (`off_sheet_split`), and the sheet takes more than `24` times what one direction gives back,
+at every turn (`taken_gt`). The grid has two, so the known `12` to `1` is `24` to `2`; with `22` further directions, one link long at each
+site, nothing would be left (`balance_iff`). Finite blocks up to side `32` agree (`compute/z4_drift.py`). How much is given back at a finite
+coupling is not bounded.
+
 **The continuum.** The gap in lattice units has to fall no faster than the spacing. That is a statement on one box, that its cost follows
 the running coupling (`RunBound`). With it there is a small box of fixed physical size, a gap in physical units on every large torus, and
 with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `gap_in_units_su2`, `start_to_finish_su3`).

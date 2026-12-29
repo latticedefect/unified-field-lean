@@ -36,9 +36,12 @@
 -- module Vendor/Whole/Dec28/OneTorusChain/ChainSU3.lean 6232a46f89549d7c
 -- module Vendor/Whole/Dec28/OneTorusChain/Family.lean cc6b97cf2ecbdd85
 -- module Vendor/Whole/Dec29/FractalFabric/Cell.lean 1759a4e62d0000d4
+-- module Vendor/Whole/Dec29/FractalFabric/Count.lean fdb22017d1c08dc8
 -- module Vendor/Whole/Dec29/FractalFabric/Forget.lean c523054ede5cd2e7
 -- module Vendor/Whole/Dec29/FractalFabric/GiveBack.lean a3cf95157f844032
+-- module Vendor/Whole/Dec29/FractalFabric/Grid.lean aefbdb77f481455a
 -- module Vendor/Whole/Dec29/FractalFabric/Ring.lean 5a6f3a0b586e3132
+-- module Vendor/Whole/Dec29/FractalFabric/Walls.lean ef7e23b6afec0580
 -- module Vendor/Whole/Dec29/GapStrip/Lattice.lean b1caaddad6a18dff
 -- module Vendor/Whole/Dec29/GapStrip/Time.lean 542f803ec7b07c30
 -- module Vendor/Whole/Dec29/GapToStrip/Region.lean 66b974fdd922241d
@@ -78,6 +81,12 @@
 'RH.FractalFabric.ring_light' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FractalFabric.ringed_stiffer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FractalFabric.ring_gives_144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OffSheet.walls_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OffSheet.heavy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OffSheet.whole_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OffSheet.off_sheet_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OffSheet.taken_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OffSheet.balance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.noZeros_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.mix_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.strip_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -189,4 +198,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 11377 MB, largest Lean process 5815 MB, 4 s compiling, done
+memguard: lowest available 6598 MB, largest Lean process 5870 MB, 20 s compiling, done
