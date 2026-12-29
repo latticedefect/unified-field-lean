@@ -610,6 +610,15 @@ curl of the sphere squares to `n²` (`curl_curl`, `light_wave_iff`), and a mirro
 the time (`light_complete`). The lowest six, `n = 2`, are `x ↦ Mx` with `M` antisymmetric, three for each hand, and their lines are the
 circles of Hopf's fibration (`hopf_light`, `hopf_hand`, `hopf_circle`).
 
+**Any two of these circles are linked exactly once.** For every antisymmetric `M` with `M² = −1`, and any two different circles
+`cos t · x + sin t · Mx` that miss the point at infinity, Gauss's linking integral `(1/4π)∮∮ (γ − δ)·(γ' × δ')/|γ − δ|³` of the two curves in
+space is `pf M = M₀₁M₂₃ − M₀₂M₁₃ + M₀₃M₁₂`, which is `1` or `−1` (`hopf_gauss`, `hopf_linked_once`). The integral does not change while
+closed curves move without touching, because `r/|r|³` has no sources (`flux_div`, `deform`); one circle is moved until it runs through infinity
+and is a straight line (`family`), where the integral is elementary (`line_integral`). In the sphere itself: no circle can be shrunk to a point
+without crossing another (`hopf_linked`), and each passes exactly once through the half sphere whose edge is another (`hopf_disc_once`). **The
+hand of the light is the linking number `L` of its lines**: `curl V = −2 L V` (`light_hand_is_linking`). That Hopf's circles are linked once is
+Hopf's (1931); the names are in `RH.HopfLink` (`Vendor/Whole/Dec28/HopfLink/`).
+
 For a massless spinor Weyl's equation in flat space is Dirac's on the sphere, with the logarithm of the distance as the time
 (`weyl_iff_dirac`). Weyl's operator takes the spinors of one degree onto those of the degree below, because the Laplacian is onto, so there
 are `(l + 1)(l + 2) = ν² − ¼` solutions at `ν = l + 3/2` and as many antiparticles at `−ν` (`weyl_count`, `weyl_wave_iff`), **`2(ν² − ¼)`

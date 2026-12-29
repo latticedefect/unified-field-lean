@@ -16,13 +16,17 @@
 -- module Vendor/Whole/Dec25/AeonCurve/Epochs.lean 4068c44a8e537eb6
 -- module Vendor/Whole/Dec25/HoleComplexTime/ComplexTime.lean f9e7d783966e4df4
 -- module Vendor/Whole/Dec25/PenroseSky/Sky.lean b8c72038f41ab88d
--- module Vendor/Whole/Dec25/PenroseTiles/PenroseTiles.lean d66126b50086dca1
+-- module Vendor/Whole/Dec25/PenroseTiles/PenroseTiles.lean 594a0339a45a9e71
 -- module Vendor/Whole/Dec25/WeakCoupling/OnePrinciple.lean e098747290627e11
 -- module Vendor/Whole/Dec26/DiracTwistor/GammaMatrices.lean c82ca0ee4beda5f4
 -- module Vendor/Whole/Dec26/HalfTurns/HalfTurns.lean d0972544c5bdf9f1
 -- module Vendor/Whole/Dec27/CMTorus/JInvariant.lean 3d59d97517d0ac3f
 -- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
 -- module Vendor/Whole/Dec28/GhostField/GhostField.lean f958b0bb5091bdc1
+-- module Vendor/Whole/Dec28/HopfLink/Deform.lean 21d80b3dfaaa9810
+-- module Vendor/Whole/Dec28/HopfLink/GaussLink.lean 693edb3157c3918b
+-- module Vendor/Whole/Dec28/HopfLink/LightLink.lean 3ec1a957da5c2252
+-- module Vendor/Whole/Dec28/HopfLink/Linked.lean 72281a5256db580a
 -- module Vendor/Whole/Dec28/LandenJoin/LandenJoin.lean e4e3a6632c5db1f6
 -- module Vendor/Whole/Dec28/RadiationEntropy/ExactEnergy.lean e9298d8cd618526c
 -- module Vendor/Whole/Dec28/RadiationEntropy/LightHands.lean 87833467400e4751
@@ -159,6 +163,12 @@
 'RH.RadiationEntropy.weyl_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RadiationEntropy.gasEntropy_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RadiationEntropy.stefan_boltzmann_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.hopf_linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.hopf_disc_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.deform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.hopf_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.hopf_linked_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.light_hand_is_linking' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.phi4_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.phi4_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -194,4 +204,4 @@
 'RH.WallLattice.parabolic_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseTiles.inflate_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 19442 MB, largest Lean process 5989 MB, 3 s compiling, done
+memguard: lowest available 17464 MB, largest Lean process 6753 MB, 7 s compiling, done

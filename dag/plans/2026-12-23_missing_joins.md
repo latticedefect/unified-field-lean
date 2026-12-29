@@ -7030,7 +7030,7 @@ Tom: "Prove the mode counts for light and fermions". `Vendor/Whole/Dec28/Radiati
 
 **What it teaches.** The three counts are one statement, that a first or second order operator is onto: `n² = P(l) − P(l − 2)` for the Laplacian, `4n² − (n − 1)² − (n + 1)² = 2n² − 2` for the divergence and the radial part, `2(P(l + 1) − P(l))` for Weyl's operator, `P` the number of homogeneous polynomials. The missing constants, `−2` for light and `−½` for a Weyl fermion, are what the gauge condition and the half-integer frequencies cost; they are the `E₂` beside the `E₄` in `light_exact`. The spinor's count is the statement that Weyl's operator is a square root of the Laplacian.
 
-**Triviality, and what it does not say.** The spaces are defined by the field equations and the ranks are theorems. The completeness is for polynomial fields on the sphere; that smooth fields are limits of them is not said. The counts are known physics. **Check.** Exact ranks modulo a prime for `l = 0, …, 4`: `0, 6, 16, 30, 48` and `2, 6, 12, 20, 30`. **Not here:** gravitons and the higher spins; that two circles of the lowest mode are linked, computed on the page.
+**Triviality, and what it does not say.** The spaces are defined by the field equations and the ranks are theorems. The completeness is for polynomial fields on the sphere; that smooth fields are limits of them is not said. The counts are known physics. **Check.** Exact ranks modulo a prime for `l = 0, …, 4`: `0, 6, 16, 30, 48` and `2, 6, 12, 20, 30`. **Not here:** gravitons and the higher spins. That two circles of the lowest mode are linked once is section 218.
 
 ## 214. The photon condensing is the +1 of rank + 1: ord₁ ∏ρ_p(0) + ord₁ L(photon) = rank, the photon's pole at s = 1 having the order of one prime's charge +1 channel, 2026-12-28
 
@@ -7104,3 +7104,21 @@ Lean: `Vendor/Whole/Dec28/ArkaniHamed/{FlipCount, HelicityIndex}.lean`, `RH.Arka
 cross at least `k` times. The amplituhedron is where both bounds meet.
 
 **Triviality, and what it does not say.** `flips_le` and `le_flips` are Gantmacher and Krein's theorem, classical and new to Mathlib and the tree; the statement is the paper's (§5.4), the proof is not. The converse is open in arXiv:1704.05069 (p. 40) and not proved here. Nothing is said where a term of the sequence is zero.
+
+## 218. Any two circles of Hopf's fibration are linked exactly once, and the hand of light is that linking number, 2026-12-28
+
+Tom: "Prove the Hopf circles are linked once". `Vendor/Whole/Dec28/HopfLink/` (`Linked`, `Deform`, `Stereo`, `Straight`, `GaussLink`, `LightLink`), `RH.HopfLink`, 14 theorems with `#print axioms` (`Axioms.lean`), standard, built under memguard. Drawn in picture 6 of the Turok page ("why they are linked").
+
+**What was there.** `RH.RadiationEntropy.hopf_light`, `hopf_hand`, `hopf_circle` (213): the lines of the lowest light are circles, with a hand. No linking number, in the tree or in Mathlib.
+
+**In Lean.**
+- `gaussLink`, Gauss's integral of two closed curves in space; `flux_div` (the solid angle has no sources), **`deform`** (it is the same at both ends of a family of closed curves that never touch, by the divergence theorem on a box).
+- `st`, the sphere laid out in space; `G_le`: the element of the integral is at most `1/|X − Y|²` on the sphere, so it stays bounded when a circle runs through infinity; `family` (the end of the family may be there, by dominated convergence); **`line_integral`** (`2 pf M` for each point of the other circle).
+- **`hopf_gauss`** (`= pf M`), `pf_sq`, `hopf_linked_once`; **`hopf_linked`** (no circle can be shrunk to a point off another; by the logarithm, a covering), `disc_edge`, `hopf_disc_once`.
+- **`light_hand_is_linking`**: `curl V = −2 L V`. `handM_link`: the two fields of the picture.
+
+**What it teaches.** The Pfaffian does three jobs at once: it is the sign of the orientation `M` gives to four-space, the linking number of the circles, and minus half the eigenvalue of the curl on the lowest light. So the helicity of the lowest photon is a topological number of its lines.
+
+**Whose it is.** The integral is Gauss's (1833), the fibration and its linking Hopf's (1931); that helicity measures linking is known (Moffatt 1969). The proofs are this project's.
+
+**Triviality, and what it does not say.** `gaussLink` is defined for any two curves and is not told about circles. `hopf_gauss` leaves out circles through the point at infinity, which are lines in space; `hopf_linked` and `hopf_disc_once` have no such condition. **Check.** The integral summed for random `M` of both hands and random pairs of circles gives `±1.00000`. **Not here:** that Gauss's integral is a whole number for every pair of closed curves.
