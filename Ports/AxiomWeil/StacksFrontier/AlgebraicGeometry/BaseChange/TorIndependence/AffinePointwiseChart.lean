@@ -177,7 +177,10 @@ theorem isIso_comp_specMap_of_isQuasicoherent (h : IsPushout a b c d)
   refine (@Stacks.Cohomology.BaseChangeCover.isIso_bc_iff_of_iso _ _ _ _ _ _ _ _ _ _ _ _ _
     (specPullbackDatum c M N g) χ uu.hom vv.hom (Iso.isIso_hom uu) (Iso.isIso_hom vv)
     (transport_chase _ _ _ χ _ _ _ _ v'.hom _ (L.map_comp _ _) (specPullbackDatum_eq M N g)
-      ((L.map_comp _ _).symm.trans ((congrArg L.map (Iso.hom_inv_id_app _ _)).trans (L.map_id _)))
+      -- PORT: the iso and object of `Iso.hom_inv_id_app` named; unification across the two module-category spellings fails
+      ((L.map_comp _ _).symm.trans ((congrArg L.map (Iso.hom_inv_id_app -- PORT: (same)
+        (DerivedCategory.quotientCompQhIso (Spec A).Modules) -- PORT: (same)
+        ((T.mapHomologicalComplex (ComplexShape.up ℤ)).obj M))).trans (L.map_id _))) -- PORT: (same)
       (Iso.inv_hom_id_app _ _) key2)).1
     (isIso_comp_specMap_of_pointwise h M hM N g fun x' n => ?_)
   exact (isIso_baseChangeCohomologyMap_iff_of_isIso_target _ _ _ _ hw _ _ E' _ v'.hom

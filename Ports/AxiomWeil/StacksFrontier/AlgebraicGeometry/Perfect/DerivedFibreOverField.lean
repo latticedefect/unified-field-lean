@@ -50,6 +50,14 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable (K : Type u) [Field K] {Y : Scheme.{u}} (g : Y ⟶ Spec (.of K))
 
+-- PORT: the complexes here take their zero morphisms from `Abelian.toPreadditive` of `Scheme.Modules`; instance search
+-- PORT: does not derive `PreservesZeroMorphisms` of `moduleSpecΓFunctor` over those at our pin, so it is passed by name
+theorem moduleSpecΓFunctor_preservesZeroMorphisms (R : CommRingCat.{u}) : -- PORT: (same)
+    @Functor.PreservesZeroMorphisms _ _ _ _ -- PORT: (same)
+      (@Preadditive.preadditiveHasZeroMorphisms _ _ (@Abelian.toPreadditive _ _ Scheme.Modules.instAbelian)) -- PORT: (same)
+      (@Preadditive.preadditiveHasZeroMorphisms _ _ ModuleCat.instPreadditive) -- PORT: (same)
+      (moduleSpecΓFunctor (R := R)) := ⟨fun _ _ => rfl⟩ -- PORT: (same)
+
 /-- The structure homomorphism `K → Γ(Y, 𝒪_Y)` of a scheme over `K`. -/
 abbrev sectionsRingHom : CommRingCat.of K →+* Y.ringCatSheaf.obj.obj (op ⊤) :=
   ((Scheme.ΓSpecIso (.of K)).inv ≫ g.appLE ⊤ ⊤ (by simp)).hom
@@ -57,11 +65,11 @@ abbrev sectionsRingHom : CommRingCat.of K →+* Y.ringCatSheaf.obj.obj (op ⊤) 
 /-- Global sections over `Spec K` of a direct image are global sections over `Y`, as
 `K`-modules: `Γ(Spec K, g_*ℱ) = Γ(g⁻¹(Spec K), ℱ) = Γ(Y, ℱ)`, the identity on elements. -/
 def pushforwardCompSectionsIso :
-    modulePushforward g.toLRSHom.toShHom ⋙ moduleSpecΓFunctor ≅
+    modulePushforward g.toLRSHom.toShHom ⋙ (moduleSpecΓFunctor (R := .of K)) ≅  -- PORT: ring named (`.of K`); not read off `(Spec (.of K)).Modules` at our pin
       SheafOfModules.evaluation Y.ringCatSheaf (op ⊤) ⋙
         ModuleCat.restrictScalars (sectionsRingHom K g) :=
   NatIso.ofComponents (fun F =>
-    let A := (modulePushforward g.toLRSHom.toShHom ⋙ moduleSpecΓFunctor).obj F
+    let A := (modulePushforward g.toLRSHom.toShHom ⋙ (moduleSpecΓFunctor (R := .of K))).obj F  -- PORT: (same)
     let B := (SheafOfModules.evaluation Y.ringCatSheaf (op ⊤) ⋙
         ModuleCat.restrictScalars (sectionsRingHom K g)).obj F
     let e : A →ₗ[CommRingCat.of K] B :=
@@ -138,7 +146,8 @@ def homologyDerivedPushforwardModuleIso (i : ℤ) :
 /-- `Γ(Spec K, g_*J) ≅ Γ(Y, J)` as complexes of `K`-modules, termwise
 `pushforwardCompSectionsIso`. -/
 def sectionsComplexIso :
-    (moduleSpecΓFunctor.mapHomologicalComplex (.up ℤ)).obj (pushforwardResolution K g F) ≅
+    (@Functor.mapHomologicalComplex _ _ _ _ _ _ _ (moduleSpecΓFunctor (R := .of K)) -- PORT: (same)
+      (moduleSpecΓFunctor_preservesZeroMorphisms _) (.up ℤ)).obj (pushforwardResolution K g F) ≅ -- PORT: (same)
       ((ModuleCat.restrictScalars (sectionsRingHom K g)).mapHomologicalComplex (.up ℤ)).obj
         (sectionsResolution F) :=
   HomologicalComplex.Hom.isoOfComponents
@@ -149,7 +158,7 @@ def sectionsComplexIso :
 /-- Global sections over `Spec K` of the homology of `g_*J` are the homology of `Γ(Y, J)`,
 `K`-linearly. -/
 def sectionsHomologyIso (i : ℤ) :
-    moduleSpecΓFunctor.obj ((pushforwardResolution K g F).homology i) ≅
+    (moduleSpecΓFunctor (R := .of K)).obj ((pushforwardResolution K g F).homology i) ≅  -- PORT: (same)
       (ModuleCat.restrictScalars (sectionsRingHom K g)).obj
         ((sectionsResolution F).homology i) :=
   have : (moduleSpecΓFunctor (R := .of K)).IsEquivalence :=
@@ -162,7 +171,7 @@ def sectionsHomologyIso (i : ℤ) :
         exact hS
   have := hexact.1
   have := hexact.2
-  ((pushforwardResolution K g F).sc i |>.mapHomologyIso moduleSpecΓFunctor).symm ≪≫
+  ((pushforwardResolution K g F).sc i |>.mapHomologyIso (moduleSpecΓFunctor (R := .of K))).symm ≪≫  -- PORT: (same)
     (HomologicalComplex.homologyFunctor _ _ i).mapIso (sectionsComplexIso K g F) ≪≫
     ((sectionsResolution F).sc i |>.mapHomologyIso
       (ModuleCat.restrictScalars (sectionsRingHom K g)))
@@ -179,10 +188,10 @@ def cohomologyOverFieldIsoHomology (n : ℕ) :
 
 /-- `Γ(Spec K, H^n(Rg_*ℱ)) ≅ H^n(Y, ℱ)` as `K`-modules, for `n ≥ 0`. -/
 def sectionsHomologyDerivedPushforwardIso (n : ℕ) :
-    moduleSpecΓFunctor.obj ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules n).obj
+    (moduleSpecΓFunctor (R := .of K)).obj ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules n).obj  -- PORT: (same)
         (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule g F)) ≅
       cohomologyOverField K g F n :=
-  moduleSpecΓFunctor.mapIso (homologyDerivedPushforwardModuleIso K g F n) ≪≫
+  (moduleSpecΓFunctor (R := .of K)).mapIso (homologyDerivedPushforwardModuleIso K g F n) ≪≫  -- PORT: (same)
     sectionsHomologyIso K g F n ≪≫ (cohomologyOverFieldIsoHomology K g F n).symm
 
 /-- `Rg_*ℱ` has no cohomology in negative degrees. -/
@@ -200,14 +209,14 @@ theorem derivedFiberBetti_specField (E : DerivedCategory (Spec (.of K)).Modules)
     (hE : RingedSpace.IsPseudoCoherent (X := (Spec (.of K)).toRingedSpace) E) (i : ℤ)
     (pt : Spec (.of K)) :
     DerivedFibreBetti.derivedFiberBetti (Spec (.of K)) E hE i pt =
-      Module.finrank K (moduleSpecΓFunctor.obj
+      Module.finrank K ((moduleSpecΓFunctor (R := .of K)).obj  -- PORT: (same)
         ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules i).obj E)) := by
   rw [DerivedFibreBetti.derivedFiberBetti_apply]
   have key : ∀ {S : CommRingCat.{u}} (hS : IsField S) (f : Spec S ⟶ Spec (.of K)),
       Module.finrank S ((moduleSpecΓFunctor (R := S)).obj
         ((DerivedCategory.homologyFunctor (Spec S).Modules i).obj
           ((derivedPullback f.toLRSHom.toShHom).obj E))) =
-      Module.finrank K (moduleSpecΓFunctor.obj
+      Module.finrank K ((moduleSpecΓFunctor (R := .of K)).obj  -- PORT: (same)
         ((DerivedCategory.homologyFunctor (Spec (.of K)).Modules i).obj E)) := by
     intro S hS f
     obtain ⟨φ, rfl⟩ : ∃ φ, Spec.map φ = f := ⟨_, Spec.map_preimage f⟩
@@ -234,8 +243,9 @@ theorem derivedFiberBetti_derivedPushforwardModule_of_neg {i : ℤ} (hi : i < 0)
     DerivedFibreBetti.derivedFiberBetti (Spec (.of K))
         (ProperFlatFibreEulerCharacteristic.derivedPushforwardModule g F) hE i pt = 0 := by
   rw [derivedFiberBetti_specField]
-  have := ModuleCat.subsingleton_of_isZero
-    (moduleSpecΓFunctor.map_isZero (isZero_homology_derivedPushforwardModule_of_neg K g F hi))
+  have := ModuleCat.subsingleton_of_isZero (@Functor.map_isZero _ _ _ _ _ _ -- PORT: (same)
+    (moduleSpecΓFunctor (R := .of K)) (moduleSpecΓFunctor_preservesZeroMorphisms _) _ -- PORT: (same)
+    (isZero_homology_derivedPushforwardModule_of_neg K g F hi)) -- PORT: (same)
   exact Module.finrank_zero_of_subsingleton
 
 /-- The derived-fibre Euler characteristic of `Rg_*ℱ` at the point of `Spec K` is

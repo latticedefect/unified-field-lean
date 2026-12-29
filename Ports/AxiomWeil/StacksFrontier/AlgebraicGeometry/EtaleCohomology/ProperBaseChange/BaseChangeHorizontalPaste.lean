@@ -456,7 +456,8 @@ theorem etaleModuleDerivedBaseChange_hComp :
   have key := congr_app (congrArg TwoSquare.natTrans
     (etaleModuleBaseChange_hComp.{u, r} a b a' b' h₁ h₂ h₃ wa wb w Λ))
   ext n : 1
-  simpa [TwoSquare.vComp] using key (K.X n)
+  -- PORT: simpa's closing check fails on the Hom-type spelling at our pin; simp key and the goal apart, then exact
+  have k := key (K.X n); simp [TwoSquare.vComp] at k; simp; exact k -- PORT: (same)
 
 end DerivedPaste
 

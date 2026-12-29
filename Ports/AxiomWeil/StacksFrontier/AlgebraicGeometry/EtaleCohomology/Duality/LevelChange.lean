@@ -190,7 +190,7 @@ theorem reductionShortComplex_exact [NeZero N] : (reductionShortComplex X h).Exa
   refine ShortComplex.isoMk (Iso.refl _) (Iso.refl _)
     ((etaleModuleRestrictScalarsConstantIso (ZMod.castHom h (ZMod d)) X).app
       (ModuleCat.of (ZMod d) (ULift.{u + 1} (ZMod d)))).symm ?_ ?_
-  · simp [Sm, C]
+  · simp [Sm, C, ShortComplex.map] -- PORT: `ShortComplex.map`'s @[simps] lemma is skipped here; unfold it
   · simp [Sm, C, reduction]
 
 /-- **In degree zero, `f ↦ π ≫ R f` is bijective**, from maps `ℤ/d_X ⟶ G` to maps

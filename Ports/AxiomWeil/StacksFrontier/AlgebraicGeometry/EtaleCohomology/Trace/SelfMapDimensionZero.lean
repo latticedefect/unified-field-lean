@@ -367,7 +367,8 @@ lemma twistChainEndo_f_comp_selfMapSectionsIso_hom
         (selfMapSectionsIso Λ f).hom.app (C.obj.X n) =
       (selfMapSectionsIso Λ f).hom.app (C.obj.X n) ≫
         (selfMapSectionsTwistEndo Λ f φ w (selfMapTwist.{u, r} Λ f φ w)).app (C.obj.X n) := by
-  have h := (Sheaf.ΓNatIsoSheafSections _ (ModuleCat.{max (u + 1) r} Λ)
+  -- PORT: the site named; with `_` the instance search for the global sections functor times out at our pin
+  have h := (Sheaf.ΓNatIsoSheafSections (Spec (.of Ω)).smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ) -- PORT: (same)
     (isTerminalEtaleMkId (Spec (.of Ω)))).hom.naturality
       ((etaleModuleDirectImage.{u, r} Λ f).map ((selfMapTwist.{u, r} Λ f φ w).app (C.obj.X n)) ≫
         (selfMapDirectImageComp.{u, r} Λ f φ w).hom.app

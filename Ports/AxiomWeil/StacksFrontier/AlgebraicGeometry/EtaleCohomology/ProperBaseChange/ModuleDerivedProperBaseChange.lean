@@ -102,7 +102,10 @@ def etaleModuleForgetHomologyIso {X : Scheme.{u}}
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
         (((etaleModuleForgetAb.{u, w} Λ X).mapHomologicalComplex (ComplexShape.up ℤ)).obj I))) ≅
       (etaleModuleForgetAb.{u, w} Λ X).obj (I.homology m) :=
-  (DerivedCategory.homologyFunctor _ m).mapIso ((DerivedCategory.quotientCompQhIso _).app _) ≪≫
+  -- PORT: the category and complex of `quotientCompQhIso.app` named; unification leaves them open at our pin
+  (DerivedCategory.homologyFunctor _ m).mapIso -- PORT: (same)
+    ((DerivedCategory.quotientCompQhIso (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) w})).app -- PORT: (same)
+      (((etaleModuleForgetAb.{u, w} Λ X).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ≪≫ -- PORT: (same)
     (DerivedCategory.homologyFunctorFactors _ m).app _ ≪≫
       (I.sc m).mapHomologyIso (etaleModuleForgetAb.{u, w} Λ X)
 
@@ -360,7 +363,8 @@ theorem isIso_etaleModuleDerivedBaseChange_of_isProper {X Y X' Y' : Scheme.{u}} 
           ((InjectiveObject.ι (EtaleModules.{u, 0} Λ X)).mapCochainComplexPlus.obj L₀)))
         (Y := DerivedCategory.Plus.Q.obj
           ((InjectiveObject.ι (EtaleModules.{u, 0} Λ X)).mapCochainComplexPlus.obj L₀))
-        ((DerivedCategory.quotientCompQhIso _).app _) ≪≫ e⟩⟩
+        ((DerivedCategory.quotientCompQhIso (EtaleModules.{u, 0} Λ X)).app -- PORT: category and complex named
+          ((InjectiveObject.ι (EtaleModules.{u, 0} Λ X)).mapCochainComplexPlus.obj L₀).obj) ≪≫ e⟩⟩ -- PORT: (same)
   refine (NatTrans.isIso_app_iff_of_iso _ e').1 ?_
   obtain ⟨n₁, hn₁⟩ := ((etaleModuleInverseImage.{u, 0} Λ g').mapCochainComplexPlus.obj I).property
   obtain ⟨L₁, _, i, hi⟩ := CochainComplex.Plus.exists_quasiIso_injective

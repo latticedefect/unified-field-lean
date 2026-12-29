@@ -265,7 +265,8 @@ lemma frobeniusRestrictionSectionsEndo_f_comp_sectionsIso_hom
         (sectionsIso Λ Y kbar).hom.app (C.obj.X n) =
       (sectionsIso Λ Y kbar).hom.app (C.obj.X n) ≫
         (sectionsTwistEndo Λ Y kbar p q hcard).app (C.obj.X n) :=
-  (Sheaf.ΓNatIsoSheafSections _ (ModuleCat.{max (u + 1) r} Λ)
+  -- PORT: the site named; with `_` the instance search for the global sections functor times out at our pin
+  (Sheaf.ΓNatIsoSheafSections (Spec (.of kbar)).smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ) -- PORT: (same)
     (isTerminalEtaleMkId (Spec (.of kbar)))).hom.naturality
       ((etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).map
           ((frobeniusBaseChangeTwist.{u, r} Λ Y kbar p q hcard).app (C.obj.X n)) ≫

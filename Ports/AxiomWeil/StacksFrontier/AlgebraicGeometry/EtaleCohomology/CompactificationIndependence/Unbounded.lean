@@ -123,7 +123,9 @@ lemma isIso_etaleModuleDerivedDirectImageUnboundedUnit_app_of_rightAcyclic {A B 
       RF.map ((DerivedCategory.quotientCompQhIso _).inv.app L)) :=
     IsIso.of_isIso_comp_left (DerivedCategory.Qh.map
       ((F.mapHomotopyCategoryFactors (ComplexShape.up ℤ)).hom.app L) ≫
-        (DerivedCategory.quotientCompQhIso _).hom.app _) _
+        -- PORT: the category and complex of `quotientCompQhIso.app` named; unification leaves them open at our pin
+        (DerivedCategory.quotientCompQhIso (EtaleModules.{u, 0} Λ B)).hom.app -- PORT: (same)
+          ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj L)) _ -- PORT: (same)
   exact IsIso.of_isIso_comp_right _ (RF.map ((DerivedCategory.quotientCompQhIso _).inv.app L))
 
 end Units
@@ -336,7 +338,8 @@ lemma derivedBaseComparisonUnbounded_comp :
       (etaleModuleDirectImage.{u, 0} Λ l.toBase).mapIso (B.app (K.X n)).symm) =
       (C.app (K.X n)).symm ≪≫ (D.app ((etaleModuleDirectImage.{u, 0} Λ
         (CompactificationOf.Hom.map g)).obj (K.X n))).symm := Iso.ext hc
-  simpa [A, B, C, D] using congrArg (fun e => e.symm.hom) hc'
+  -- PORT: simpa's closing check fails on the Hom-type spelling at our pin; simp the hypothesis, then exact
+  have k := congrArg (fun e => e.symm.hom) hc'; simp [A, B, C, D] at k; exact k -- PORT: (same)
 
 /-- **The cocycle law** on unbounded derived categories. -/
 theorem derivedLowerShriekUnboundedHomIso_comp [CompactSpace Y]
