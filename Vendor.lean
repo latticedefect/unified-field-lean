@@ -15761,6 +15761,8 @@ import Vendor.Whole.Dec29.GapToStrip.TimeLinks
 import Vendor.Whole.Dec29.GapToStrip.Strip
 import Vendor.Whole.Dec29.FractalFabric.Cell
 import Vendor.Whole.Dec29.FractalFabric.Forget
+import Vendor.Whole.Dec29.FractalFabric.Ring
+import Vendor.Whole.Dec29.FractalFabric.GiveBack
 import Vendor.Whole.Dec29.WeilShtuka.SheafTower
 import Vendor.Whole.Dec29.WeilShtuka.WeilShtuka
 import Vendor.Whole.Dec29.WeilShtuka.EichlerHalfStep

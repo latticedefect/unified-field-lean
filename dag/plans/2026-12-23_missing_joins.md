@@ -9596,3 +9596,33 @@ integral throat only at the second shell, and 196560 measures how far. The three
 
 **What it does not say.** `Δ(i/s) > 0` is not proved here. With it, the Leech throat would be the smallest of the rank-24 throats over lattices of
 codes. The Golay comparison uses `golayLeech`.
+
+## 313. Closing cubes on the fractal fabric: what is taken, what is given back, and a ring that light cannot see, 2026-12-29
+
+Tom: "Close the cubes / Add closing cubes to the fractal lattice and measure how much drift they give back"; "start and end?"; "yeah lets dig into it"; "the step that are negative what special about them"; "that is intersting 12^2 and triangles".
+Lean: `Vendor/Whole/Dec29/FractalFabric/{Ring, GiveBack}.lean`, `RH.FractalFabric`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of both. Not checked by a second reader. The table is exact rational arithmetic (`compute/net_drift.py`), not Lean.
+
+**The measurement** (leading order at weak coupling, by hand and computed). A finite net of SU(2) links with one loop held: `x ↦ s x − c`, `x` the stiffness of a face, `s` what light has, `c` the drift, from the determinant of the charged wander at the turn `θ`. It gives back the proved quarter for four cells on two by two tiles, and it does not depend on the gauge.
+
+| net | stiffness of light | drift |
+|---|---|---|
+| four cells on each of four tiles (`cell_exact`) | `1` | `1/4` |
+| one cube on a loop | `6/5` | `1/3` |
+| sheet of four tiles and a dome over it, one box | `1/3` | `1/3` |
+| the same with the four inner walls, four cubes | `1/3` | `7/48` |
+| one cell, and a ring of four closed cubes round it | `1` | `−1/144` |
+| the same ring, filled at one corner only, no cube closed | `1` | `−1/2` |
+
+- **A closed surface that carries the turn takes a third of a unit**, on the loop it closes on. So a cube on a loop takes; it gives nothing back.
+- **Walls that carry none of the turn give back.** With three cells on each face so that light stays where it is, the box takes `5/9` at a doubling and the four cubes `53/144`: the inner walls, which light cannot see, give back `3/16`, about a third.
+- **What is special about the nets with a negative drift**: they have no sheet parallel to the loop, so no closed surface carries the turn and nothing is taken. What is left is walls round the loop. **Closing the cubes holds this down**: from `1/2` with one corner filled to `1/144` with all four.
+
+**Proved, at every coupling, with no leading order** (`Ring`).
+- **`ring_light`**: in any compact group whose turns commute the ring is the same for every loop.
+- **`ring_le`**: in any compact group, for any continuous class weight `≥ 0` with `w(g⁻¹) = w(g)`, the ring is largest where the loop does not turn. Cut the net at two opposite corners; the halves are mirror images, `ab ≤ (a² + b²)/2`, and a gauge transformation undoes a half against its own mirror. **`ringed_stiffer`**: so rings on a cell of SU(2) never help it to forget.
+
+**The numbers** (`GiveBack`). The ring has the determinant `(s⁴ − 4s² + 2) − 2 cos 2θ`, `s = m + 2` for `m` copies (`ring_det4`; `ring_det3` for a triangle), and gives back `8/(T − 2)`: `1/144` (`ring_gives_144`), `2/27` for a triangle and a ring of three (`tri_gives`). The `12` is a Pell number: rings of four belong to `1 + √2`, `(1 + √2)⁴ = 17 + 12√2` (`twelve_pell`); loops of two, four, six sides have `2, 12, 70`. Rings of five are golden, `7⁴ − 4·7² = 5 F₈²` (`five_golden`). Cutting every square into two triangles leaves `1/144` where it is. (Tom was told first that the `12` came from thirds and quarters; that was wrong.) That the determinant is the leading order of the ring's partition function is by hand.
+
+**Start and end.** With four cells and `r` closed rings on each tile a doubling moves the stiffness by `−1/4 + r/576` (`balance`). Below `144` rings the fabric starts stiff and ends soft: it forgets. Above, to leading order and from a stiff enough start, it ends stiffer than it began: it remembers, as light does. So flips that do not commute and are the same at every size are not enough by themselves for a gap: **it depends on how many walls the net has that carry nothing.** `144` rings are about `11500` cells to a doubling where four dimensions have `16`.
+
+**What it is not.** Not `ℤ⁴`. There, by one loop on paper, `0.2809` is taken and `0.0234` given back (§150). Not a proof that a fabric with many rings remembers. `ring_le` does not say that the ring is strictly smaller at a turned loop; that rests on the leading order.

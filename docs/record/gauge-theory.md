@@ -81,6 +81,14 @@ every stiffness, with an area law, and nothing is assumed (`forgets_all`, `area_
 wander has a price, the same at every doubling (`flip_heat`, `drift`). On `ℤ⁴` cubes close, and on paper a
 screening gives about a tenth of the drift back; no theorem bounds that part.
 
+**What closing cubes does.** To leading order at weak coupling a closed surface that carries the turn of a loop takes a third of a unit.
+Walls that carry none of it, which light cannot see, give back: closing one box into four cubes returns `3/16` of the `5/9` it takes. A ring
+of four closed cubes round a single cell takes nothing and gives back `1/144`. Without leading order: for every weight and in every compact
+group such a ring is largest where the loop does not turn (`RH.FractalFabric.ring_le`), and where turns commute it does not see the loop
+(`ring_light`), so it never helps SU(2) to forget (`ringed_stiffer`). With more than `144` closed rings on each tile the fractal fabric would,
+to leading order, stiffen at each doubling and not forget. That flips do not commute is therefore not enough for a gap; how many idle walls
+the net has matters.
+
 **The continuum.** The gap in lattice units has to fall no faster than the spacing. That is a statement on one box, that its cost follows
 the running coupling (`RunBound`). With it there is a small box of fixed physical size, a gap in physical units on every large torus, and
 with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `gap_in_units_su2`, `start_to_finish_su3`).
