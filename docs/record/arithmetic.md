@@ -61,6 +61,20 @@ potential `i(θ − θ_p)` (`extPot_eq_pairZ`). Over continuous trial densities 
 product is the `+1` of `curve_density_product`. The principle is Gibbs's, relative entropy `≥ 0`, proved on the circle;
 the trial densities are continuous.
 
+**A Kohn–Sham equation, with interaction between two primes.** For one wave the primes do not interact: Hecke's
+relations make the joint law a product. They interact in a family of states, such as a network's eigenvectors or the
+states of Hartnoll and Yang's level model. The family's joint density at two primes,
+`avg_a P_r(θ − α_a) P_s(φ − β_a)`, is a mixture. Its one-prime densities are the family's averages
+(`famDensity_marginal_left`, `famDensity_marginal_right`). Each is the unique minimiser of the entropy plus the effective
+potential `ksPot = −log avg_a e^{−v_a}`, with minimum `2π log(1 − r²)` (`ks_equation`, `ks_minimizer`). The
+exchange–correlation potential `ksPot − avg_a v_a` is never positive (`ksPot_le_mean`). What the product of these
+densities misses of the joint density, at the first harmonics, is `(2π)² r s` times the covariance of the two primes'
+normalised eigenvalues over the family (`connected_correlation`). That covariance is the gas's mixed response
+`joint_response` over `4√q√r` (`covariance_eq_response`). On the supersingular networks it tends to `0` with the level
+(`network_interaction_vanishes`, from Serre's joint law `RH.SerreLaw.jointLaw`): the primes stop interacting and the
+Kohn–Sham system becomes exact. The Kohn–Sham equation holds by the definition of the effective potential; the content is
+the marginals, the sign of the exchange–correlation potential, the form of the interaction and its limit.
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

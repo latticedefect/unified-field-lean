@@ -150,7 +150,11 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     (`RH.DensityFunctional.rank_density_curve_unconditional`). Each prime's density is the unique minimiser of an
     entropy plus an external potential, `−log` of the charged gas at the prime's imaginary potential
     (`RH.DensityFabric.density_minimizes`). Over all the primes the minima multiply to `1/ζ(2σ)`
-    (`RH.DensityFabric.minima_hasProd`). Their sum, `−log ζ(2σ)`, is unbounded below as `σ → ½`, the centre.
+    (`RH.DensityFabric.minima_hasProd`). Their sum, `−log ζ(2σ)`, is unbounded below as `σ → ½`, the centre. For a
+    family of states the primes interact through the covariance of their eigenvalues; a Kohn–Sham system of
+    independent primes reproduces every one-prime density, with a non-positive exchange–correlation potential, and on
+    the supersingular networks the interaction tends to `0` with the level (`RH.DensityFabric.ks_minimizer`,
+    `connected_correlation`, `network_interaction_vanishes`).
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.

@@ -15500,6 +15500,8 @@ import Vendor.Whole.Dec28.DensityFabric.TorusLaw
 import Vendor.Whole.Dec28.DensityFabric.AxiomsTorusLaw
 import Vendor.Whole.Dec28.DensityFabric.GibbsDensity
 import Vendor.Whole.Dec28.DensityFabric.AxiomsGibbsDensity
+import Vendor.Whole.Dec28.DensityFabric.KohnSham
+import Vendor.Whole.Dec28.DensityFabric.AxiomsKohnSham
 import Vendor.Whole.Nov17.YmGapNewer.MassGap
 import Vendor.Whole.Nov17.YmGapNewer.PhaseUniqueness
 import Vendor.Whole.Nov17.YmGapNewer.EnergyGap

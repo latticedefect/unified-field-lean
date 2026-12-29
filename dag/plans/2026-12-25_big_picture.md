@@ -6026,3 +6026,11 @@ Tom: "prove the minimum principle for the densities at imaginary potential". `De
 **What is proved.** On the circle, the functional `∫ q (log q + v)` has two parts. The entropy is the same for every wave. The potential `v(θ) = log(1 − 2r cos(θ − θ_p) + r²)` is minus the logarithm of the charged gas at the imaginary potential `i(θ − θ_p)` (`RH.DensityFabric.extPot_eq_pairZ`). The density of each prime is its unique minimiser among continuous trial densities (`density_minimizes`), with minimum `2π log(1 − p^{−2σ})`. At the photon's angle the density is the minimum times the Euler factor (`density_zero_split`), and the minima of all the primes multiply to `1/ζ(2σ)` (`minima_hasProd`).
 
 **What it says.** The minimum principle at an imaginary potential is on the angle, not the charge. Its minimum is the gas's neutral sector, and over all the primes these give `1/ζ(2σ)`: the `+1` in the order `rank + 1` of the product of the densities at the centre. The total minimum, `−log ζ(2σ)`, runs to `−∞` at the centre.
+
+### 10.228 The 28th: a Kohn–Sham equation for a family of states, and on the networks the primes stop interacting
+
+Tom: "prove the Kohn–Sham equation with interaction between primes". `DensityFabric/KohnSham.lean` (20 theorems, standard axioms).
+
+**What is proved.** In a family of states the joint density at two primes is a mixture, and the primes interact. Its one-prime densities are the family's averages (`RH.DensityFabric.famDensity_marginal_left`). Each is the unique minimiser of an entropy plus the effective potential `−log avg_a e^{−v_a}` (`ks_minimizer`), and that potential lies below the mean of the states' potentials (`ksPot_le_mean`). The interaction the product of one-prime densities misses is, at the first harmonics, `(2π)² r s` times the covariance of the normalised eigenvalues (`connected_correlation`), which is the gas's mixed response (`covariance_eq_response`). On the supersingular networks that covariance tends to `0` with the level (`network_interaction_vanishes`, from Serre's joint law).
+
+**What it says.** The interaction between primes is a covariance over the family, and Kohn and Sham's independent primes carry everything else. On the networks the interaction vanishes in the limit, so there the system of independent primes is exact.

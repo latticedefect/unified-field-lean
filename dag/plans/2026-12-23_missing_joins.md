@@ -6812,3 +6812,23 @@ Tom: "prove the minimum principle for the densities at imaginary potential". `Ve
 **What it teaches.** The density functional has its minimum principle at the imaginary potential after all: the entropy is universal, the wave enters only through its Satake angle as the external potential `−log Z(i(θ − θ_p))`, and each prime's density is the unique minimiser. The minimum is the neutral sector of the prime's gas, and the minima over all the primes multiply to `1/ζ(2σ)`, which is the `+1` of §198: `∏_p ρ_p(0) = (∏_p e^{min_p/2π}) · L = L/ζ(2σ)`. The total minimum `−log ζ(2σ)` goes to `−∞` as `σ → ½`, the centre: the ground states of all the primes together condense at the centre, and that condensation is the extra order of the product's zero there.
 
 **Triviality.** The principle is Gibbs's (relative entropy `≥ 0`); every positive density is the Gibbs state of its own `−log`. It is the continuum form of `boltz_unique_min`. What is particular is the potential (the gas at the imaginary potential), the minimum (its neutral sector) and the product of the minima (`1/ζ(2σ)`). Trial densities are continuous. **Not here:** a Kohn–Sham equation, a principle with interaction between the primes.
+
+## 201. A Kohn–Sham equation for a family of states: the interaction between two primes is the covariance, and on the networks it vanishes, 2026-12-28
+
+Tom: "prove the Kohn–Sham equation with interaction between primes". `Vendor/Whole/Dec28/DensityFabric/KohnSham.lean`, `RH.DensityFabric`, 20 theorems with `#print axioms` (`AxiomsKohnSham.lean`), standard, built under memguard.
+
+**What was there.** §199–200: for one wave the joint law of the angles is a product (`TorusLaw`), and each prime's density is its own Gibbs minimiser (`GibbsDensity`): no interaction. `RH.ChemicalPotential.jointZ`, **`joint_response`** (Dec 23: over a set of states, the mixed derivative of the log of the two-prime gas at zero fugacity is the covariance of the eigenvalues). `RH.SerreLaw.jointLaw`, `tendsto_of_jointLim`, `jointPlanch`, `innerPl` (today: on the supersingular networks the joint eigenvalue pairs at `q ≠ r` equidistribute in `μ_q ⊗ μ_r`). `RH.HeckeAngleLaw.average_heckePow`, `plancherel_mass`.
+
+**Where the primes interact.** Hecke's relations make one wave's primes independent; a family of states (a network's eigenvectors, Hartnoll and Yang's level model) makes them interact, because its gas is a sum over states of products over primes.
+
+**In Lean.**
+- `gibbs_general`: `∫ q log(q/g) ≥ 0` for any positive continuous `g` of mass `2π`, equality only at `q = g`.
+- `famDensity α β r s θ φ = avg_a P_r(θ − α_a) P_s(φ − β_a)`; **`famDensity_marginal_left`**, **`famDensity_marginal_right`**: its one-prime densities are `ksDensity = avg_a P(· − α_a)`.
+- `ksPot α r θ = −log avg_a e^{−extPot r α_a θ}`; **`ks_equation`** (`ksDensity = (1 − r²) e^{−ksPot}`), **`ks_minimizer`** (unique minimiser of `∫ q (log q + ksPot)`, minimum `2π log(1 − r²)`), **`ksPot_le_mean`** (`ksPot ≤ avg_a v_a`: the exchange–correlation potential is never positive).
+- **`connected_correlation`**: `∫∫ cos θ cos φ (famDensity − ksDensity ⊗ ksDensity) = (2π)² r s Cov_a(cos α_a, cos β_a)`.
+- **`covariance_eq_response`**: with `λ_a = 2√q cos α_a`, `μ_a = 2√r cos β_a`, that covariance is `joint_response / (4√q√r)`.
+- `planch_cos_zero` (the Plancherel mean of `cos θ` is `0`), `covariance_tendsto_zero` (under any joint law of independent Serre laws), **`network_interaction_vanishes`**: on the networks of `jointLaw`, the covariance of the joint eigenvalues at `q` and `r` tends to `0`.
+
+**What it teaches.** A family of states makes the primes interact, through the covariance of their eigenvalues. The Kohn–Sham system of independent primes reproduces every one-prime density in an effective potential that is the family's average gas at the imaginary potential, and the exchange–correlation potential it adds is never positive. The minimum of each prime's functional stays the neutral sector. The interaction the Kohn–Sham system leaves out is the covariance; on the networks Serre's joint law sends it to `0`, so in the level limit the primes stop interacting and the Kohn–Sham description is exact.
+
+**Triviality.** The Kohn–Sham equation holds by the definition of `ksPot`, as in DFT, where the Kohn–Sham potential is defined to reproduce the density. The content is the marginals, the sign of the exchange–correlation potential (Jensen), the interaction as the covariance (iterated integrals of Poisson's kernel; `joint_response`), and its limit (`jointLaw` at `xy`, `x`, `y`). **Not here:** the interaction beyond the first harmonics; a uniqueness statement for the joint density on the two-torus; a ground state on the critical line.
