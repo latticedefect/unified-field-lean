@@ -418,7 +418,13 @@ __STANDS__
 
 <section id="new"><h2>Newest: 29 December</h2>
 <div class="card">
-  <p style="margin-top:0"><b>Deuring's count by trace is a theorem at every prime <code>p ≥ 5</code></b>: <code>(p − 1)/2 · H(4p − t²)</code> curves over <code>𝔽_p</code> have trace <code>t</code>,
+  <p style="margin-top:0"><b>The Eichler–Selberg trace formula for <code>τ</code> holds at every prime</b>, by Popa and Zagier's Hecke element on
+  <code>Δ</code>'s period polynomials, and with it <code>τ</code>'s first floor at every <code>p ≥ 5</code> (<code>RH.EichlerSelberg.eichlerSelberg12</code>,
+  <code>towerOne</code>). <b>On the fractal fabric the SU(2) flux string is the parity of the clogs</b>, its cost growing with its area at every coupling
+  (<code>RH.ClogString.string_is_parity</code>, <code>string_area</code>). <b>A qubit circuit has a price in the prices of the proof of the Riemann
+  hypothesis</b>: one-qubit gates are free and <code>m</code> Bell pairs cost exactly <code>m</code> wires (<code>RH.CircuitPrice.Pairs.price_bells</code>).
+  <b>Over the even unimodular lattices of rank 24 the throat is smallest exactly at Leech</b> (<code>RH.ThroatNodes.lat_throat_minimal_iff_leech</code>).
+  <b>Deuring's count by trace is a theorem at every prime <code>p ≥ 5</code></b>: <code>(p − 1)/2 · H(4p − t²)</code> curves over <code>𝔽_p</code> have trace <code>t</code>,
   the Kronecker–Hurwitz relation <code>Σ H(4p − t²) = 2p</code> follows, and from counting curves alone so does the Eichler–Selberg trace formula in weights 4 and 6
   (<code>RH.DeuringCount.deuringCount_proved</code>, <code>lefschetzSum_eq_classSum_proved</code>).
   <b>The SU(2) lattice gap holds up to <code>β = 11/25</code> in every volume</b> (<code>RH.PatchWide.uniformGap_wide</code>), and below <code>11/25</code> the boxes' partition functions have no

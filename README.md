@@ -32,7 +32,8 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    `blocked_flux_area`, `blocked_charges`); the comparison with the fine lattice is open. On a self-similar fabric of SU(2) links, sixteen plaquettes
    to a doubling, the Migdal–Kadanoff step is exact, and at every coupling the partition function forgets its edge, with an area law
    (`RH.FractalFabric.cell_exact`, `forgets_all`, `area_law`). Light may be turned by any angle, the gluons of SU(2) only by a half turn
-   (`RH.FreeTurns.light_free`, `su2_free_iff`).
+   (`RH.FreeTurns.light_free`, `su2_free_iff`). On the fabric the SU(2) flux string is the parity of the clogs, and its cost grows with its area at
+   every coupling (`RH.ClogString.string_is_parity`, `string_area`).
 3. **Two-dimensional rotors: a mass gap at every coupling, and Lee–Yang.**
    - Rotors with three or more components on the torus `(ℤ/L)²`, coupled between neighbours by `β`, at zero field: for every `β ≥ 0` the two-point
      function decays like `A e^{−μ d}`, with `A` and `μ` the same for every `L` (`RH.RotorGap.rotorGap2D`, from the box criterion at every coupling,
@@ -86,14 +87,16 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      sums of four squares, through the Hurwitz order (`RH.DLadder.Four.jacobi_four_squares`).
    - Deuring's count of elliptic curves over `𝔽_p` by trace, `(p − 1)/2 · H(4p − t²)` models of trace `t`, and the Kronecker–Hurwitz relation
      `Σ H(4p − t²) = 2p`, at every prime `p ≥ 5`; from counting curves alone, the Eichler–Selberg relations in weights 4 and 6; and
-     Eichler–Selberg for `τ` at every prime, from the periods of `Δ` (`RH.DeuringCount.deuringCount_proved`, `khPrime`,
-     `classRelation_two_proved`, `classRelation_four_proved`, `RH.EichlerSelberg.eichlerSelberg12`).
+     Eichler–Selberg for `τ` at every prime, from the periods of `Δ`, with `τ`'s first floor, the `Sym¹⁰` Lefschetz sum over the curves over `𝔽_p`,
+     equal to `(p − 1)(−1 − τ(p))` at every `p ≥ 5` (`RH.DeuringCount.deuringCount_proved`, `khPrime`, `classRelation_two_proved`,
+     `classRelation_four_proved`, `RH.EichlerSelberg.eichlerSelberg12`, `RH.EichlerSelberg.towerOne`).
    - The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`,
      `RH.NiemeierClasses.niemeier`); the Leech lattice's 196560 shortest vectors in their three shapes (`RH.LeechLattice.leechMin_ncard`); Reed–Muller
      duality and minimum weight for every `r` and `m`, and Turyn's construction of the Golay code (`RH.CodeDescent.rm_dual`, `rm_minWeight`,
      `RH.Turyn.golay_from_tensor`).
    - Steiner's and Simons's theorems: no Collatz loop with one or two runs of odd steps (`RH.Collatz.steiner`, `RH.Collatz.tworun_simons`); a cycle with
-     `r` runs has fewer than `(8·10¹³ · 3^r (r + 1))²` steps (`RH.Collatz.runs_cycle_bound`); and the
+     `r` runs has fewer than `(8·10¹³ · 3^r (r + 1))²` steps (`RH.Collatz.runs_cycle_bound`); the Collatz steps are Lorentz boosts of Penrose's sky
+     sharing the light ray of the cusp (`RH.CollatzWindow.evenLorentz_sky`, `oddLorentz_sky`); and the
      kernel checks that every number up to a million reaches 1, so no nontrivial cycle has fewer than 2966 odd steps (`RH.CollatzWindow.verified_million`,
      `cycles_million`).
    - Ghys's theorem for the cosmological billiard: a closed orbit, as a knot in the three-sphere, links the trefoil by the alternating sum of its eras'
@@ -172,7 +175,11 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      `hole_orbit`, `period_injective`);
    - the throat: the Jacobi tower converges to it (`RH.JacobiThroat.jacobi_throat`); at every rank `n` it is the Fourier transform of
      `|Γ(n/4 + it/2)|²`, its gap is the strip `n/2`, and it is the sum of its residues (`RH.ThroatNodes.throatN_spectral_exp`, `gap_eq_strip`,
-     `throat_is_residue_sum`); over the even unimodular lattices of rank 24 the Leech throat is strictly the smallest (`RH.ThroatNodes.leech_throat_lt_code`);
+     `throat_is_residue_sum`); over the even unimodular lattices of rank 24 the throat is smallest exactly at Leech, the one rootless lattice by the
+     tree's Niemeier theorem (`RH.ThroatNodes.leech_throat_lt_code`, `lat_throat_minimal_iff_leech`, `conway_leech`); the modular `S` law acts on the
+     throat's cells as the Hadamard transform, Kramers–Wannier duality (`RH.ThroatLattice.cell_hadamard`);
+   - the price of a qubit circuit, in the prices of the proof of the Riemann hypothesis: one-qubit gates are free, a two-qubit gate costs at most one
+     wire, and `m` disjoint Bell pairs cost exactly `m` wires (`RH.CircuitPrice.price_layer_le`, `price_two_le`, `RH.CircuitPrice.Pairs.price_bells`);
    - OpenAI's and Alpöge's proofs charge the same price: the width of OpenAI's flat tensors is Alpöge's `w844658` (`RH.PictureJoins.width_eq_w844658`);
    - Wilson loops of the four-dimensional lattice are bounded by a power of the share of a hole's energy the Penrose process can mine, at every coupling,
      for every gauge group whose centre contains `−1` (`RH.PenroseProcess.wilson_le_mined'`).
@@ -197,7 +204,7 @@ the two tables of [Where it stands](#where-it-stands).
 | The Yang–Mills gap in the continuum, which the Millennium problem asks for | no zeros of the boxes' partition functions past `β = 11/25` and the rate of the box past it, equivalently one box at large `β`; with ym_gap's door, existence with a mass gap at SU(3) | `RH.ZeroFree.NoZeros`, `RH.ZeroFree.RunBound`, `RH.OneBox.SmallBox` |
 | Root I's waves and its many points | Ramanujan's bound for the waves, their zeros on the line, Lindenstrauss's limits (published), the continuum of points | `RH.GravityLaw.Root.RootIInputs`: `RamanujanPetersson`, `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` |
 | Quantum gravity on a whole circle, Root II | a statement, repaired twice, not known to be satisfiable | `RH.GravityLaw.Root.RootII`, `RH.GravityLaw.RootIILimit.RootIIRen` |
-| Deligne's bound for `τ`, from the Weil side | the occurrence of `Sym¹⁰` in the cohomology of a variety, and the tower identity | `RH.WeilDischarge.Sym10Occurs`, `RH.TowerCancellation.TowerLefschetz` |
+| Deligne's bound for `τ`, from the Weil side | the occurrence of `Sym¹⁰` in the cohomology of a variety, and the tower identity, which is now the shape of `τ`'s tower: its first floor is proved | `RH.WeilDischarge.Sym10Occurs`, `RH.TowerCancellation.TowerLefschetz`, `RH.EichlerSelberg.towerLefschetz_iff_shape` |
 | Tunnell's criterion for every squarefree `n` | the vanishing half of Tunnell's formula, which needs Waldspurger's formula (published, not in Lean) | `RH.CongruentNumber.TunnellVanishing` |
 | The Riemann hypothesis for `GL_n`, on OpenAI's pole theorem | the occurrence in cohomology: Harris–Taylor, Shin, Caraiani (published, not in Lean) | `RH.GLnPolarized.WeilRoots.InCohomology` |
 | Sato–Tate for the Hurwitz quaternion angles, and Deligne's bound for the forms of level 2 | the occurrence of the forms in cohomology, and nothing else: the Weil conjectures are discharged by AxiomMath's theorem (`RH.WeilWired.hurwitz_satoTate_of_occurrence`, `formsRamanujan_of_occurrence`) | `RH.HurwitzWeil.FormsInCohomology` |
