@@ -17,7 +17,8 @@ CITED = [('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/CycleDiv
          ('Dec27/Collatz/CycleBrandt', ['brandt_cycle_class_unconditional']), ('Dec27/Collatz/OneRunSteiner', ['no_leading_ones', 'steiner', 'one_run_no_cycle']),
          ('Dec27/Collatz/TwoRunSimons', ['tworun_simons', 'two_run_no_cycle', 'le_two_runs_trivial']),
          ('Dec28/CollatzTable/CollatzTable', ['convergent_era', 'cycle_convergent']), ('Dec28/CollatzTable/TwoThreeFive', ['herschfeld_five', 'gap_five_no_cycle', 'nontrivial_cycle_gap_ge_seven']),
-         ('Dec27/Collatz/LoopBench', ['same_count_test'])]
+         ('Dec27/Collatz/LoopBench', ['same_count_test']),
+         ('Dec29/CollatzKnot/CollatzKnot', ['cycle_eras', 'collatz_cycle_link', 'cycle_link_floor', 'no_link_criterion', 'every_word_is_a_pattern', 'test_words'])]
 
 BODY = r'''
 <style>#word{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0} #word button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px var(--sans);cursor:pointer} #word button.o{background:var(--s2);border-color:var(--s2);color:#fff} #word button.e{background:var(--s1);border-color:var(--s1);color:#fff}</style>
@@ -83,6 +84,7 @@ BODY = r'''
   <h2>The same loop in the project's own terms</h2>
   <p class="lede">The step matrices for odd and even multiply up to one matrix with 3<sup>m</sup> and 2<sup>K</sup> on the diagonal and S in the corner. Traces, and everything built from them, see only the diagonal, so they cannot tell two patterns with the same counts apart ({{holo_trace_eq_of_count}}). The whole difficulty is in the corner. In the language of the
   <a href="shtuka.html">shtuka page</a>, the pattern gives a change of ℤ² at the primes where the division fails, and it carries a loop exactly when that change is balanced ({{cycle_iff_balanced}}).</p>
+  <p class="lede">Each pattern is also a closed path of the billiard on the <a href="hartnoll.html">Hartnoll page</a>. An odd step is one shear of the lattice and an even step the other, so a run of odd steps followed by a run of even ones is one pair of eras. Every closed path of the billiard comes from exactly one pattern in this way ({{every_word_is_a_pattern}}), and a loop, read from its smallest number, is the path whose eras are its runs ({{cycle_eras}}). By Ghys's theorem the path is a knot that winds round the trefoil 2m − K times, the odd steps less the even ones ({{collatz_cycle_link}}); for a loop whose smallest number is not small that is the whole part of m(2 − log₂3) ({{cycle_link_floor}}), and 1 → 2 → 1 winds 0 times. The winding is a count again, so it cannot tell a loop from a non-loop: odd, even, odd, even and even, odd, odd, even both wind 0 times, and only the first closes ({{no_link_criterion}}). The path itself does tell them apart. Their billiard matrices have traces 7 and 6 ({{test_words}}), so the order of the steps is in the length of the path, not in its knot.</p>
   <p class="lede">The files also read K log 2 − m log 3 as a phase on supersingular graphs ({{brandt_cycle_class_unconditional}}) and as the heat of a black hole's quadratic. These statements see a loop only through K and m. They restate the gap between 2<sup>K</sup> and 3<sup>m</sup>, and they do not bound it.</p>
 </section>
 

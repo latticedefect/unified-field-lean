@@ -1,0 +1,25 @@
+import Vendor.Whole.Dec29.CollatzKnot.CollatzKnot
+
+/-! The axioms of the Collatz patterns as closed orbits of the billiard (`RH.CollatzKnot`). -/
+
+#print axioms RH.CollatzKnot.bword_turns_links
+#print axioms RH.CollatzKnot.bword_dedekind
+#print axioms RH.CollatzKnot.runs_word
+#print axioms RH.CollatzKnot.cycle_eras
+#print axioms RH.CollatzKnot.axis_of_pos
+#print axioms RH.CollatzKnot.bword_axis
+#print axioms RH.CollatzKnot.pattern_winds
+#print axioms RH.CollatzKnot.pattern_link
+#print axioms RH.CollatzKnot.pattern_ghys
+#print axioms RH.CollatzKnot.cycle_letters
+#print axioms RH.CollatzKnot.collatz_cycle_link
+#print axioms RH.CollatzKnot.collatz_cycle_ghys
+#print axioms RH.CollatzKnot.cycle_conj
+#print axioms RH.CollatzKnot.cycle_link_floor
+#print axioms RH.CollatzKnot.cycle_link_pos
+#print axioms RH.CollatzKnot.trivial_link
+#print axioms RH.CollatzKnot.no_link_criterion
+#print axioms RH.CollatzKnot.bword_inj
+#print axioms RH.CollatzKnot.cycle_iff_of_bword
+#print axioms RH.CollatzKnot.every_word_is_a_pattern
+#print axioms RH.CollatzKnot.test_words

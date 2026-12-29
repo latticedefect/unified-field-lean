@@ -1,25 +1,26 @@
--- module Vendor/Whole/Dec27/Collatz/Conjecture.lean 28b4e3ac862902e2
+-- module Vendor/Whole/Dec27/Collatz/Conjecture.lean b5a3c1bc6a3d96a3
 -- module Vendor/Whole/Dec27/Collatz/CycleAbc.lean 9db0a0dd810dc181
 -- module Vendor/Whole/Dec27/Collatz/CycleBrandt.lean fe566dbd3e84f38e
--- module Vendor/Whole/Dec27/Collatz/CycleCircuit.lean ddfa25048e0a2c7d
--- module Vendor/Whole/Dec27/Collatz/CycleDivide.lean f1553329d5134f6b
+-- module Vendor/Whole/Dec27/Collatz/CycleCircuit.lean 6fd88d0aa6c1b001
+-- module Vendor/Whole/Dec27/Collatz/CycleDivide.lean 633a4bcfb6dd5c4b
 -- module Vendor/Whole/Dec27/Collatz/CycleGap.lean 06fb39d0397f102b
--- module Vendor/Whole/Dec27/Collatz/CycleGapPrimes.lean ef0c56e3956a6e1d
--- module Vendor/Whole/Dec27/Collatz/CycleLens.lean 0153e95a56ed921b
--- module Vendor/Whole/Dec27/Collatz/CycleProduct.lean 2fe3e3907198fbbe
--- module Vendor/Whole/Dec27/Collatz/CycleRuns.lean e2d73d72d02d3ee7
+-- module Vendor/Whole/Dec27/Collatz/CycleGapPrimes.lean 96ca7e1c429bfa6a
+-- module Vendor/Whole/Dec27/Collatz/CycleLens.lean 6e37a4351c239f75
+-- module Vendor/Whole/Dec27/Collatz/CycleProduct.lean b31a09d2e8f885ff
+-- module Vendor/Whole/Dec27/Collatz/CycleRuns.lean 2df2097c4cd31bb9
 -- module Vendor/Whole/Dec27/Collatz/CycleTwoLogs.lean 2701a297a99d0c74
--- module Vendor/Whole/Dec27/Collatz/CycleTwoRuns.lean 1bcae822f762c238
--- module Vendor/Whole/Dec27/Collatz/EigenLattice.lean ead71f684e8cc260
--- module Vendor/Whole/Dec27/Collatz/Holonomy.lean ee344f161dcb0042
--- module Vendor/Whole/Dec27/Collatz/LoopBench.lean 113cf9c66bb1f16e
--- module Vendor/Whole/Dec27/Collatz/LoopDen.lean 406cf964e09dc9b9
--- module Vendor/Whole/Dec27/Collatz/LoopPoint.lean 1cdd5434b4990e4f
--- module Vendor/Whole/Dec27/Collatz/OneRunSteiner.lean 8c8f23fdd63afb16
+-- module Vendor/Whole/Dec27/Collatz/CycleTwoRuns.lean c5eaa1de0b7a48f0
+-- module Vendor/Whole/Dec27/Collatz/EigenLattice.lean 12d847137e22d47b
+-- module Vendor/Whole/Dec27/Collatz/Holonomy.lean 55bcc39d3fc7d496
+-- module Vendor/Whole/Dec27/Collatz/LoopBench.lean 524b266cd6050198
+-- module Vendor/Whole/Dec27/Collatz/LoopDen.lean d01d81638805716e
+-- module Vendor/Whole/Dec27/Collatz/LoopPoint.lean f0f3d5f5d5ac45e7
+-- module Vendor/Whole/Dec27/Collatz/OneRunSteiner.lean 79c918018d4c45bc
 -- module Vendor/Whole/Dec27/Collatz/TwoRunSimons.lean 178c0f1787785898
--- module Vendor/Whole/Dec27/Collatz/Words.lean 478be715ea9e5567
--- module Vendor/Whole/Dec28/CollatzTable/CollatzTable.lean 91935f7c51d1c677
+-- module Vendor/Whole/Dec27/Collatz/Words.lean 5c92e91a7194bd7b
+-- module Vendor/Whole/Dec28/CollatzTable/CollatzTable.lean 806465d433865104
 -- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 16727d50c2742894
+-- module Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean 86f8553763f893a1
 'RH.Collatz.collatz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.pat_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.pattern_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -52,10 +53,15 @@
 'RH.Collatz.two_run_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.le_two_runs_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.convergent_era' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CollatzTable.one_run_convergent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.cycle_convergent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.herschfeld_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.gap_five_no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.nontrivial_cycle_gap_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.same_count_test' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8213 MB, largest Lean process 4551 MB, 208 s compiling, done
+'RH.CollatzKnot.cycle_eras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzKnot.collatz_cycle_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzKnot.cycle_link_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzKnot.no_link_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzKnot.every_word_is_a_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzKnot.test_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 9697 MB, largest Lean process 8139 MB, 7 s compiling, done
