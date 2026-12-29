@@ -15681,3 +15681,7 @@ import Vendor.Whole.Dec29.WeilHodge.GluedFinite
 import Vendor.Whole.Dec29.WeilHodge.Axioms.PowerSums
 import Vendor.Whole.Dec29.WeilHodge.Axioms.HodgeShape
 import Vendor.Whole.Dec29.WeilHodge.Axioms.GluedFinite
+import Vendor.Whole.Dec29.WeilFamily.UniversalCurve
+import Vendor.Whole.Dec29.WeilFamily.JLine
+import Vendor.Whole.Dec29.WeilFamily.Axioms.UniversalCurve
+import Vendor.Whole.Dec29.WeilFamily.Axioms.JLine
