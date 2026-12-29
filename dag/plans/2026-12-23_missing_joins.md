@@ -10211,7 +10211,7 @@ Tom: "its future and past the direction in time or backwards, and the amplitudeh
 
 **Triviality, and what it does not say.** `parityPat` is pointwise `xor`; the apex statements are evaluations and two inductions; `parity_flips_collatz` is `parity_flips`; the `−5` and `−17` statements are evaluations with `pattern_cycle_iff`. No range moves. **Not here:** a divisibility-keeping swap of the sheets; the charged twist above 2965 odd steps.
 
-## 332. Entanglement swapping as a circuit: two pairs that meet at a site give the long pair at no cost, and that is OpenAI's `wire_triangle`, 2026-12-29
+## 333. Entanglement swapping as a circuit: two pairs that meet at a site give the long pair at no cost, and that is OpenAI's `wire_triangle`, 2026-12-29
 
 Tom: "Swapping as a circuit", "State wire_triangle on qubits: two pairs meeting at a site give the long pair at no cost".
 `Vendor/Whole/Dec29/CircuitPrice/Swap.lean`, `RH.CircuitPrice`, 7 theorems printed in `Axioms.lean` (34 in the folder, all standard), no

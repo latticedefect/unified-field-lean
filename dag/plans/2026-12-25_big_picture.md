@@ -7003,9 +7003,9 @@ The parity `Z_a ↦ (−1)^a Z_a` flips every other letter of a Collatz word; it
 
 **What it says.** The two apexes of the bipyramid are one word in two parities; the loops whose integrality is earned have no partner under this swap.
 
-### 10.324 The 29th: entanglement swapping is the triangle inequality of the price
+### 10.325 The 29th: entanglement swapping is the triangle inequality of the price
 
-Tom: "Swapping as a circuit", "State wire_triangle on qubits". Join 332. `RH.CircuitPrice.run_swap`: projecting the two middle qubits onto
+Tom: "Swapping as a circuit", "State wire_triangle on qubits". Join 333. `RH.CircuitPrice.run_swap`: projecting the two middle qubits onto
 the Bell pair, `Σ_r |0⟩⟨r| ⊗ |0⟩⟨r|`, takes the pairs `(a, b)`, `(b', c)` to the pair `(a, c)`. Inside one site it is free (`val_wire_self`),
 so the long pair costs at most the two short ones (`price_swap`). `wire_triangle_of_swap` and `wire_triangle_openai` are one statement:
 OpenAI's `FlexPrice.wire_triangle` at one bit. Standard axioms.
