@@ -1297,6 +1297,11 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   (`TomDoor₃`). Their bound puts one box of bounded physical size on each family (`physicalBox_of_passageAlong`: `boxDefect ≤ cubeDefect ≤ 16 K n⁴`), which is `ChainOpen₃`
   (`chainOpen₃_of_passage`), so `JointExistenceWithGapAt gauge₃` follows from one inequality on their constant, `K n⁴ < 1/1280` (`ym_mass_gap_su3`); for every SU(N) a gap in physical
   units (`physical_gap_of_passage`). Link 5 is that number. Alpöge and Sussman's own theorem (`continuum_limit`) has clustering without a rate, so no gap.
+- **YM, the input restated** (Tom: "Read their constant", then "Fluctuation input"; join 253 and `Vendor/Whole/Dec29/YMLight/Fluctuation.lean`, standard axioms, 7 s). Their cube constant is
+  `2B + (log 2 + 2E) + H(1 + log x)` per coarse block, `E ≥ 1`: only `2B/n⁵` (the trivial connection on two tori) decays; the rest bounds the last stage's fluctuation integral from
+  both sides and is extensive, so `K n⁴ ≥ 43` and `K n⁴ < 1/1280` is out of reach. With `log Z = vac + fluct` at the passage and the vacuum decay kept, `cubeDefect(ℓn) ≤ 32B/n + 16 n⁴ ε(n)`
+  (`cubeDefect_le_of_split`), so a fluctuation rate `ε` with `n⁴ ε(n) → 0` gives a box of fixed physical size (`physicalBox_of_split`), `ChainOpen₃`, and with Tom's door existence with a
+  mass gap at SU(3) (`ym_mass_gap_su3_of_fluctuation`). The open input is that rate: the blocked theory's finite-size correction at the passage, its own gap.
 
 - FIX (Tom: "i'm concerned we havne't been updateding the dag and state here properly"). The statement graph had stood still since 23 December: 3,993 modules with
   about 56,800 theorems were not on it, and it had no edge into the ports, so `RH.generalized_riemann_hypothesis` was drawn as resting on nothing. The full

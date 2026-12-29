@@ -7957,3 +7957,20 @@ Tom: "Read their constant. Read Alpöge–Sussman's pressure_at_mirrors for C an
 **What is needed instead, located.** The same comparison for the fluctuation integral of the last stage. That is the per-block fluctuation free energy of the blocked theory on the coarse torus of side `n`, at the passage coupling, equal on the two tori up to `o(n⁻⁴)` per block. At the passage the running inverse coupling is still above their floor, weak coupling, so this is the finite-size correction of the blocked theory at that coupling: its own gap, the tree's "theory at `bar`" (`RH.OwnTorus.gap_from_bottom`, `ε₀ ≤ C e^(−ΔP)`, LIVE_PROOF link 5). Their renormalisation group carries the short-distance half; it moves the open input to the blocked theory and leaves it there.
 
 **For the light layer.** `RH.YMLight.ym_mass_gap_su3` stays as stated, but its `hsmall` is not met by their proof's constant. The input to aim at is the fluctuation comparison at the passage, with `vacuumGain`'s decay kept.
+
+## 254. The YM input restated: the last stage's fluctuation part settling faster than `n⁻⁴`, with the vacuum part's `n⁻⁵` kept, 2026-12-29
+
+Tom: "Fluctuation input. Restate hsmall as the last-stage fluctuation comparison, keeping vacuumGain's n⁻⁵ decay".
+Lean: `Vendor/Whole/Dec29/YMLight/Fluctuation.lean`, `RH.YMLight`, 6 theorems with `#print axioms`, standard (`Axioms.lean`, 11 lines); 7 s.
+
+From join 253: their constant's only decaying part is `2B/n⁵` (`vacuumGain`, `compare_trivial`); the fluctuation integral of the last stage is bounded from both sides with fixed losses per block.
+
+- `CoarseSide q n₀ n₁ n` (their block-torus sides), **`Split N β ℓ vac fluct`** (`log Z(nℓ) = vac n + fluct n`; in their proof `vac` is `log` of the last stage's density at the trivial connection, `fluct` the log of its integral over that), **`VacuumDecay B vac`** (theirs, `compare_trivial` with the decay kept: `vac n/n⁴ − vac m/m⁴ ≤ 2B/n⁵`), **`FluctuationDecay ε fluct`** (open: `fluct n/n⁴ − fluct m/m⁴ ≤ ε n`), **`PassageSplit`** (along the family: a block of physical length `≤ λ` with both).
+- **`cubeDefect_le_of_split`**: `cubeDefect(ℓn) ≤ 32B/n + 16 n⁴ ε n`.
+- **`exists_coarse_side`**: if `n⁴ ε n → 0`, one coarse side `n ≥ 2`, depending on `B` and `ε` only, has `32B/n + 16 n⁴ ε n ≤ 1/160`.
+- **`physicalBox_of_split`**: a box of side `ℓn`, physical size `≤ λn`, defect `≤ 1/160` on the family (with `boxDefect_le_cubeDefect`).
+- **`chainOpen₃_of_fluctuation`**, **`ym_mass_gap_su3_of_fluctuation`** (with Tom's door), **`physical_gap_of_fluctuation`** (every `SU(N)`).
+
+**What it teaches.** With the vacuum decay kept, nothing about the size of a constant is asked. A decay is asked: the fluctuation free energy per block settling faster than `n⁻⁴` between two tori. `e^{−cn}`, the finite-size correction of a theory with a gap, is far inside that. At the passage the running coupling is still weak, so the input is the blocked theory's own gap there, the tree's theory at `bar`.
+
+**Triviality.** `cubeDefect_le_of_split` is algebra on the split, `exists_coarse_side` a limit along the multiples of `q`, the rest the chain. `Split` and `VacuumDecay` are their construction read on our `boxZ` (named, not built); `FluctuationDecay` is open.

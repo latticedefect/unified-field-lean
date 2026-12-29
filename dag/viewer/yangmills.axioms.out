@@ -88,4 +88,10 @@
 'RH.YMLight.ym_mass_gap_su3_of_input' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.ym_mass_gap_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physical_gap_of_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.cubeDefect_le_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.exists_coarse_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.physicalBox_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.chainOpen₃_of_fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.ym_mass_gap_su3_of_fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.physical_gap_of_fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
 memguard: lowest available 31447 MB, largest Lean process 5317 MB, 5 s compiling, done

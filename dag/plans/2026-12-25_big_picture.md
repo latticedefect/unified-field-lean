@@ -6377,3 +6377,11 @@ Every arithmetic input of the trace route for `τ` is now proved: Weil's formula
 (`towerPointOrbits`), and the determinant from the traces of `F` and `F²`. Given one compatibility of the étale formalism,
 proper base change commuting with Frobenius in degree one (`StalkLevelExt`), `τ`'s monodromy has `Tr = a_E`, `det = q` at every
 closed point and `τ`'s tower sum is the point side of the trace formula for `Sym¹⁰ ρ`. Joins 252.
+
+### 10.263 The 29th: the YM input as the fluctuation comparison
+
+Tom: "Read their constant", "Fluctuation input". Their cube constant is `2B + (log 2 + 2E) + H(1 + log x)` per block, and only `2B/n⁵` decays (join 253).
+`Vendor/Whole/Dec29/YMLight/Fluctuation.lean` (6 theorems, standard axioms, 7 s; join 254): `log Z` at the passage split as vacuum plus fluctuation, the vacuum
+part's `n⁻⁵` kept, gives `cubeDefect(ℓn) ≤ 32B/n + 16 n⁴ ε(n)` (`cubeDefect_le_of_split`). If the fluctuation part settles faster than `n⁻⁴`, one coarse side
+fixed independently of `β` gives a box of bounded physical size (`physicalBox_of_split`), and with Tom's door existence with a mass gap at SU(3)
+(`ym_mass_gap_su3_of_fluctuation`). The input is a decay, the blocked theory's own gap at the passage.
