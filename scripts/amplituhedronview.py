@@ -7,7 +7,8 @@ an integral; and what is missing. Tom 2026-12-29: "add the tiling and the gluing
 to the defects on the amplitudedron", "binary codes can you show": the binary code tiled by the repetition, Hamming and Golay codes at 4, 8, 16, 24 brackets, gluing two legs of a self-dual code, and the cell defect with
 those codes as the rule (Dec29/AmplituhedronCodes). Tom 2026-12-29: "add the proof to the amplituhedron viewer page": the two parities of §11 and the proof of
 (11.2), that ⟨Y 0 j+1 j+2 j+3⟩ flips k times, with the rows ⟨0 a b b+1⟩ telescoping (Dec29/AmplituhedronParity/Consecutive). Tom 2026-12-29: "add the throat lattice to the amplituhedron page how does the defect affect the geometry": the throat over a code's
-lattice, and the defect on it (Dec29/ThroatLattice/ThroatDefect). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
+lattice, and the defect on it (Dec29/ThroatLattice/ThroatDefect). Tom 2026-12-29: "add the duality to the amplituhedron page": the S law of θ₃ as
+Kramers–Wannier duality on the throat's cells, and the gap at one width as a flip's cost at the dual width (Dec29/ThroatLattice/ThroatDuality). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
 /usr/bin/python3; `--axioms` asks Lean again."""
 import notepage as N
 from dec25view import need
@@ -39,7 +40,9 @@ CITED = [('Dec25/PositiveGeometry/Amplituhedron', ['posData_moment', 'finrank_of
          ('Dec29/ThroatLattice/ThroatLattice', ['throat_rank', 'throat_lattice', 'throat_Zn', 'throat_e8', 'throat_golay']),
          ('Dec29/ThroatLattice/ThroatDefect', ['throat_coset', 'cosetWeight_eq_word', 'word_sum_one', 'throat_rule', 'agree_cosets', 'throat_e8_agree',
                                                'throat_golay_agree']),
-         ('Dec29/ThroatNodes/LatticeLevels', ['lattice_throat_poisson', 'zero_shell_is_integral']), ('Dec29/ThroatNodes/LeechThroat', ['leech_throat_poisson', 'golay_minus_leech'])]
+         ('Dec29/ThroatNodes/LatticeLevels', ['lattice_throat_poisson', 'zero_shell_is_integral']), ('Dec29/ThroatNodes/LeechThroat', ['leech_throat_poisson', 'golay_minus_leech']),
+         ('Dec29/ThroatLattice/ThroatDuality', ['thA_S', 'thrQ_halves', 'cell_hadamard', 'kramers_wannier', 'self_dual_odds', 'self_dual_place', 'throat_signed',
+                                                'throat_parity_dual', 'throat_self_dual'])]
 
 BODY = r'''
 <style>:root{--s3:#00b894} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888}} :root[data-theme="dark"]{--s3:#00a888} #poly,#cosmo{touch-action:none;cursor:grab;user-select:none}</style>
@@ -144,6 +147,15 @@ BODY = r'''
   <div class="card" id="thrf"></div>
   <div class="card" style="overflow-x:auto"><table class="n" id="thrt"></table></div>
   <p class="note">Qₑ and Qₒ are summed in the page over |m| ≤ 60, and the enumerators are made from the generators of the codes above. The share is the throat over the code's lattice divided by the throat over ℤⁿ; the last column is n free cells, the code ℤⁿ itself. The limits x → 1 and x → ½ are read off the sums; they are not in the Lean.</p>
+</section>
+
+<section id="dual-s">
+  <h2>The duality: the gap at one width is a flip's cost at the other</h2>
+  <p class="lede">Under the throat of width s each coordinate of a lattice point is a cell, flipped (odd) or not (even). Its two halves are Qₒ and Qₑ, the sums of e<sup>−π s m²/2</sup> over the odd and the even m ({{thrQ_halves}}). Jacobi's θ₃ obeys the modular S law θ₃(it) = t<sup>−1/2</sup> θ₃(i/t), which is Poisson summation ({{thA_S}}). On a cell's two halves it is the Hadamard transform: at the dual width 1/s the even half is proportional to Qₑ + Qₒ, and the odd half to Qₑ − Qₒ ({{cell_hadamard}}). So the odds r = Qₒ/Qₑ of a flipped cell go to (1 − r)/(1 + r) ({{kramers_wannier}}). That is Kramers and Wannier's duality between order and disorder, here the S law on one coordinate. Its fixed point is the width s = 1, with odds √2 − 1 and place 1/√2 ({{self_dual_odds}}, {{self_dual_place}}).</p>
+  <p class="lede">Now weight each point by the parity sign of its coordinates. Over d coordinates the throat's mean parity is ((Qₑ − Qₒ)/(Qₑ + Qₒ))<sup>d</sup> ({{throat_signed}}), and that ratio at width s is the odds of a flipped cell at width 1/s ({{throat_parity_dual}}). So the parity forgets across d cells as e<sup>−δd</sup>, with δ(s) = log(Qₑ/Qₒ) at 1/s. <b>The gap at one width is the cost of one flip at the dual width.</b> A narrow throat sees a wide dual, where flips cost nothing, and its gap closes. A wide throat sees a narrow dual, where a flip is dear, and its gap opens. The two curves below are mirror images and cross at s = 1, at log(1 + √2) per cell ({{throat_self_dual}}). The cells are independent, so the correlation is exactly geometric and the gap is the strip. For a code, the same law is MacWilliams: a code's lattice throat at 1/s is its dual code's at s, and for self-dual codes it is self-dual (the section above).</p>
+  <div class="controls"><label for="ds">s = e<sup>2a</sup> + e<sup>2b</sup></label> <input id="ds" type="range" min="-3" max="3" step="0.01" value="0.7"> <span id="dsv" class="mono"></span></div>
+  <div class="two"><div class="chart"><div id="dualc"></div><div class="key"><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s1)"/></svg>gap at s, δ(s) = log(Qₑ/Qₒ) at 1/s</span><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s2)"/></svg>cost of a flip at s, log(Qₑ/Qₒ) at s</span></div><div class="cap">The horizontal axis is log s; the dashed line is the self-dual width s = 1</div></div><div class="card" id="dualf"></div></div>
+  <p class="note">Qₑ and Qₒ are summed in the page over |m| ≤ 80; the curves are cut at 6. <b>This is not the Yang–Mills gap.</b> The cells are independent parities of one Gaussian lattice, a model in which the gap is exactly the dual flip cost. Whether non-commuting flips keep a gap at weak coupling is the fabric's open question. √2 − 1 is the fixed point of the same duality map as the square-lattice Ising model's e<sup>−2K<sub>c</sub></sup>; nothing here is a theorem about a spin lattice.</p>
 </section>
 
 <section id="par-s">
@@ -323,7 +335,22 @@ function drawThr(){ const s = Math.exp(+$('ts').value); $('tsv').textContent = s
   $('thrf').dataset.ok = ok; $('thrf').innerHTML = `<div class="kv"><span>Qₑ, Qₒ (per coordinate, up to the throat's constant)</span><b class="mono">${qe.toPrecision(5)}, ${qo.toPrecision(5)}</b><span>the place x = Qₑ/(Qₑ + Qₒ)</span><b>${x.toFixed(4)}</b><span>the throat</span><b>${say}</b><span>agreement within the proved bound</span><b>${ok ? 'yes, both codes' : 'no'}</b></div>`;
 }
 $('ts').addEventListener('input', drawThr);
-drawCode(); drawGlue(); drawDef(); drawThr(); drawPar();
+// ---- the duality (ThroatDuality): r = Qₒ/Qₑ; r(1/s) = (1 − r)/(1 + r) (kramers_wannier); gap δ(s) = log(Qₑ/Qₒ) at 1/s (throat_parity_dual)
+const halves = s => { let e = 0, o = 0; for (let m = -80; m <= 80; m++){ const v = Math.exp(-Math.PI * s * m * m / 2); if (m % 2 === 0) e += v; else o += v; } return [e, o]; };
+function drawDual(){ const ls = +$('ds').value, s = Math.exp(ls); $('dsv').textContent = s < 1 ? s.toFixed(3) : s.toFixed(2);
+  const [e, o] = halves(s), [ed, od] = halves(1 / s), r = o / e, rd = od / ed, kw = (1 - r) / (1 + r), gap = Math.log(ed / od), cost = Math.log(e / o);
+  const cond = 2.3e-16 * (e + o) / Math.abs(e - o), corr = ((e - o) / (e + o)) ** 4, viaGap = Math.exp(-4 * gap);   // cond: the rounding of e − o when e ≈ o
+  const ok = Math.abs(rd - kw) <= (1e-9 + 20 * cond) * Math.max(kw, 1e-300) && Math.abs(corr - viaGap) <= (1e-9 + 80 * cond) * Math.max(corr, 1e-300);
+  const W = 560, H = 240, X = t => 44 + (t + 3) / 6 * (W - 60), YM = 6, Y = v => H - 32 - Math.min(Math.max(v, 0), YM) / YM * (H - 52);
+  let pg = '', pc = ''; for (let i = 0; i <= 240; i++){ const t = -3 + 6 * i / 240, q = Math.exp(t), [a, b] = halves(1 / q), [c, d] = halves(q); pg += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(Math.log(a / b)).toFixed(1); pc += (i ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(Math.log(c / d)).toFixed(1); }
+  const ticks = [-3, -2, -1, 0, 1, 2, 3].map(t => `<line x1="${X(t)}" y1="${H - 32}" x2="${X(t)}" y2="${H - 27}" stroke="currentColor" opacity=".5"/><text x="${X(t)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${t}</text>`).join('') + [0, 2, 4, 6].map(v => `<text x="36" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${v}</text>`).join('');
+  const sd = Math.log(1 + Math.SQRT2);
+  $('dualc').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="the gap and the cost of a flip against log s"><line x1="44" y1="${H - 32}" x2="${W - 16}" y2="${H - 32}" stroke="currentColor" opacity=".35"/><line x1="44" y1="20" x2="44" y2="${H - 32}" stroke="currentColor" opacity=".35"/>${ticks}<line x1="${X(0)}" y1="20" x2="${X(0)}" y2="${H - 32}" stroke="currentColor" opacity=".4" stroke-dasharray="4 4"/><path d="${pg}" fill="none" stroke="var(--s1)" stroke-width="2.2"/><path d="${pc}" fill="none" stroke="var(--s2)" stroke-width="2.2"/><circle cx="${X(0)}" cy="${Y(sd)}" r="4" fill="currentColor" opacity=".75"/><circle cx="${X(ls)}" cy="${Y(gap)}" r="5.5" fill="var(--s1)"/><circle cx="${X(ls)}" cy="${Y(cost)}" r="5.5" fill="var(--s2)"/></svg>`;
+  const f = v => v < 1e-4 || v > 1e4 ? v.toExponential(3) : v.toPrecision(5);
+  $('dualf').dataset.ok = ok; $('dualf').innerHTML = `<div class="kv"><span>width s, dual width 1/s</span><b class="mono">${f(s)}, ${f(1 / s)}</b><span>odds of a flip at s, r = Qₒ/Qₑ</span><b>${f(r)}</b><span>odds at 1/s</span><b>${f(rd)}</b><span>(1 − r)/(1 + r)</span><b>${f(kw)}</b><span>gap at s, δ = log(Qₑ/Qₒ) at 1/s</span><b>${f(gap)}</b><span>cost of a flip at s</span><b>${f(cost)}</b><span>parity over 4 cells, and e<sup>−4δ</sup></span><b class="mono">${f(corr)}, ${f(viaGap)}</b><span>at s = 1</span><b>odds √2 − 1 = ${f(Math.SQRT2 - 1)}, gap log(1 + √2) = ${f(sd)}</b><span>Kramers–Wannier and the parity identity, here</span><b>${ok ? (cond > 1e-12 ? 'both hold, to the rounding of Qₑ − Qₒ at this width' : 'both hold') : 'no'}</b></div>`;
+}
+$('ds').addEventListener('input', drawDual);
+drawCode(); drawGlue(); drawDef(); drawThr(); drawDual(); drawPar();
 '''
 
 
@@ -333,7 +360,7 @@ def main():
     need(ASS, '∑ F ∈ faces (n + 1), (q - 1) ^ F.dim = ∫ θ in (0 : ℝ)..π, rotEnergy q θ ^ n * haar θ')
     code = {'__TNN__': N.block(AMP, 'def TNN'), '__POS__': N.block(AMP, 'def PosData'), '__AMP__': N.block(AMP, 'def amplituhedron'), '__CUTS__': N.block(WAV, 'def cuts'), '__PSI__': N.block(WAV, 'def psi').split('\n  termination_by')[0],
             '__AMPL__': N.block(WAV, 'def amp '), '__COS__': N.block(COS, 'def cosmohedron')}
-    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('thr-s', 'The throat over a lattice'), ('par-s', 'Two parities'), ('open-s', 'What is missing'),
+    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('thr-s', 'The throat over a lattice'), ('dual-s', 'The duality'), ('par-s', 'Two parities'), ('open-s', 'What is missing'),
             ('thm-s', 'The theorems')], code)
 
 

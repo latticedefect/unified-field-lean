@@ -23,6 +23,7 @@
 -- module Vendor/Whole/Dec29/AmplituhedronParity/Resign.lean b3ff9c600c69d2da
 -- module Vendor/Whole/Dec29/AmplituhedronParity/TwoRows.lean 878e7a533db32fb9
 -- module Vendor/Whole/Dec29/ThroatLattice/ThroatDefect.lean 6e569933d98c57e1
+-- module Vendor/Whole/Dec29/ThroatLattice/ThroatDuality.lean c0435335cda6ad85
 -- module Vendor/Whole/Dec29/ThroatLattice/ThroatLattice.lean 4ce193073fca9c19
 -- module Vendor/Whole/Dec29/ThroatNodes/LatticeLevels.lean 44efff3a7dbebb52
 -- module Vendor/Whole/Dec29/ThroatNodes/LeechThroat.lean 90f85fd8fe3646dd
@@ -126,4 +127,13 @@
 'RH.ThroatNodes.zero_shell_is_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.leech_throat_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.golay_minus_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6402 MB, largest Lean process 6502 MB, 90 s compiling, done
+'RH.ThroatLattice.thA_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.thrQ_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.cell_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.kramers_wannier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.self_dual_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.self_dual_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_parity_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_self_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 8369 MB, largest Lean process 5923 MB, 6 s compiling, done

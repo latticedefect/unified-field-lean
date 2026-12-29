@@ -6940,6 +6940,10 @@ throat's parity correlation over `d` coordinates is the dual width's odds to the
 **What it says.** The modular involution exchanges the flips and their cost. Order and disorder meet at the self-dual width, at the fixed point
 `√2 − 1` of Kramers–Wannier. For codes the same law is MacWilliams. Not the Yang–Mills gap: the cells here are independent.
 
+On the amplituhedron page, section "The duality" (Tom: "add the duality to the amplituhedron page"). A slider for `s` drives a chart of the gap
+`δ(s)` and the cost of a flip, mirror images in `log s` that cross on the self-dual line at `log(1 + √2)`. Beside it are the odds at `s` and
+`1/s`, the Kramers–Wannier check and the parity over four cells against `e^{−4δ}`. The page names 109 theorems.
+
 ### 10.319 The 29th: the projection is the relative difference of the dimensions
 
 Tom: "see if relativistic dimensios make sense.. the projection is he relative difference in the dimensions", "Yes, prove them". Join 326.
