@@ -6979,3 +6979,14 @@ Tom: "keep going, prove Eichler–Selberg for τ", "keep going, close Eichler–
 Popa and Zagier's Hecke element on period polynomials has trace `24(−Σ h_w(t, p) H(4p − t²) + p^{w+1} − 1)` on the period space (`trace_W`), computed over the same tree of `PSL₂(ℤ)` as Kronecker–Hurwitz. The Eichler integral of `Δ` is a Hecke eigenfunction (`gsum_eichlerΔ`); its periods are the moments `∫₀^∞ Δ(it) tʲ dt`, none zero because `Δ(it)` keeps one sign (`ρR_ne_zero`); `dim W₁₀ = 3` (`finrank_W10`). So `eichlerSelberg12`: `τ(p) = −½ Σ h₁₀(t, p) H(4p − t²) − 1` at every prime. With Deuring's count, `towerOne` at every `p ≥ 5`, and `towerLefschetz_iff_shape`: the tower over every `𝔽_{pⁿ}` holds exactly when `H¹_c` has its shape. Standard axioms. At `p = 5` the class sum gives `4830`.
 
 **What it says.** `τ(p)` is a weighted count of elliptic curves over `𝔽_p` at every prime. What is left of `τ`'s tower is the shape of `H¹_c`, not its trace.
+
+### 10.323 The 29th: many Bell pairs, and the pairs that were already proved
+
+Tom: "we have a lot of pairs that likely are done already but name them". Join 331. They were, in OpenAI's files inside the RH proof's imports:
+the product law `val_tpi`, one wire `val_wire`, the relay `wire_triangle`, the square's crossing pairs `Tropical.Square.pair_price` and `tx`. On
+qubits a wire is a Bell pair. `RH.CircuitPrice.Pairs.price_bells`: `m` disjoint Bell pairs cost exactly `m` wires. `pairs_across`: a circuit that
+makes `m` pairs, each spanning at least `d`, has two-qubit length at least `m · d · log 2`. Standard axioms.
+
+**What it says.** Pairs add, so the wire a circuit needs counts the pairs it makes: a capacity, not only a light cone. The relay is
+entanglement swapping, and the square's crossing law, the obstruction the RH proof's tensor part runs on, says crossing pairs cannot be
+re-routed as planar ones.

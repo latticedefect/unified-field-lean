@@ -10152,3 +10152,46 @@ polynomials. In weights 4 and 6 only the Eisenstein line is there (307). In weig
 the moments of `Δ` on the imaginary axis, which cannot vanish because `Δ` keeps one sign there. So `τ(p)` is a weighted count of
 elliptic curves over `𝔽_p` at every prime, with no cohomology, and of `τ`'s tower only its shape is left open: the Eisenstein
 root and a pair of product `p¹¹`, the higher floors. At `p = 5` the class sum is `−9662`, and `τ(5) = 9662/2 − 1 = 4830`.
+
+## 331. Many Bell pairs: `m` pairs cost `m` wires, so a circuit that makes them needs `m` times the length; the pairs that were already proved, 2026-12-29
+
+Tom: "we have a lot of pairs that likely are done already but name them". `Vendor/Whole/Dec29/CircuitPrice/Pairs.lean`,
+`RH.CircuitPrice.Pairs`, 6 theorems printed in `Axioms.lean` (27 in the folder, all standard), no `sorry`.
+
+**What was there, by name.** The pairs were proved in OpenAI's files, all in the import cone of `RH.riemann_hypothesis`, as wires of a tensor
+network; none was stated on qubits.
+- Many pairs at once: `FlexPrice.val_tmul` (an axiom of a price), `val_tpi`, `val_tpow`, `real_tmul`, `real_tpi` (`Price/Basic`): a product
+  costs the sum of its factors.
+- One pair: `Price.val_wire`, `val_shared` (`Price/Sum`), `W {a, b} · log |X|`; for a cold price `val_wire` (`Price/Envelope/Wire`),
+  `dist a b · log |X|` by `Flat.Cap.width_pair`.
+- Two pairs into one: `wire_triangle` (`Price/Envelope/Wire`), `a–c ≤ a–b + b–c`, by a contraction at `b`. On qubits this is entanglement
+  swapping.
+- Two pairs on a square: `Tropical.Square.pair`, `cross`, `horiz`, `vert`, `pair_price` (two pairs cost the sum of their lengths) and `tx`
+  (`Tropical/Crossing`): if every modular price met the tree four-point condition, the crossing pairs could be traded for the planar ones,
+  which the diagonal obstruction (`Diagonal/PatchCrossing`) forbids. The same law as an inequality is `WireGeometry.WireLaws.crossing`, from
+  `FieldLogPrice` (`wire_charge`, `cut`).
+- The supply side: `supply_wire`, `Supply.tmul`, `supply_tpi`, `tp_wire`, `TP.tmul`, `TP.tpi`, `TP.tpow` (`Transcendence/Tensor/Price/Basic`),
+  `Width`, `width_pair` (`Transcendence/Tensor/Price/Width`), `Flat.Target`, `Label.cost`, `Target.ftp_any`, `Robust.Wires.isTarget`, `of_wire`.
+- The tree's own: `RH.PictureJoins.priceVal_mul`, `priceVal_shared`, `toV412880_d` (Alpöge's distance is the price of one shared bit on two
+  points over `log 2`), `width_eq_w844658`; Alpöge's `w383758`; join 327's `price_bell`, `run_bell`, `bell_attains`.
+- Not these: ym_gap's two `pair_price` lemmas (`YM/RG12/Spins/Cane`, a chain rule for second derivatives; `YM/MultipleContact/Pair/Move`, a
+  kernel's rate in the renormalisation), and the area laws of `YMGap/`, which are Wilson-loop area laws.
+
+**New: the join.**
+- `Pairs n m`: `m` disjoint pairs of qubits; `bells`: a Bell pair on each, `0` elsewhere. **`price_bells`**: its price is exactly the sum of
+  the `m` one-bit wires, for every price (push and pull through `emb`, then `val_tpi`). **`price_bells_width`**: `Σ W {σ aᵢ, σ bᵢ} · log 2`.
+- **`bells_need_cost`**: every circuit integral at `v` that makes the pairs from the vacuum costs at least that. **`bells_need_length`**: for
+  every cold price, over any field, its two-qubit length is at least `log 2 · Σ dist(σ aᵢ, σ bᵢ)`.
+- **`pairs_across`**: if every pair spans at least `d`, that length is at least `m · d · log 2`. **`exists_cold_bells`**: a cold price exists
+  and charges the pairs exactly `log 2` times the sum of their distances.
+
+**What it teaches.** On qubits a wire is a Bell pair, and the product law makes pairs add. So the length a circuit needs counts the pairs it
+must make, times their spans: a capacity, not only a light cone. `wire_triangle` is entanglement swapping: two pairs that meet at one site
+make the long pair at no cost, which is why the bound is a sum of distances and nothing larger. The square's crossing law says that some
+modular price is not a tree metric: crossing pairs cannot be re-routed as planar ones, and that is the obstruction the RH proof's tensor
+part runs on.
+
+**Triviality, and what it does not say.** The two sides of `price_bells` are computed separately: the push sums the wires' product over the
+preimages of a state, the pull reads the product off the state. The content of `pairs_across` is the factor `m`, from additivity; a
+light-cone argument gives one distance. Not proved here: the matching circuit for `m` pairs (`m` copies of the Hadamard and a controlled NOT;
+`m = 1` is `bell_attains`), and swapping as a statement about circuits.

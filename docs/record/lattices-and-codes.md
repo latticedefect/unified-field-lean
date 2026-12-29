@@ -184,6 +184,13 @@ pair costs exactly one wire (`run_bell`, `price_bell_width`, `bell_attains`). So
 `log 2` times the distance between its qubits (`bell_needs_length`), and one-qubit gates never make one between distinct points
 (`no_bell_from_layers`, over `ℚ`, from `ColdPrice.exists_pf`). Gates are any matrices; nothing is said at the real place. Open: the RH proof's
 own circuit (`Resonance.Fork`, products of signals split by direction) is not a circuit of `2 × 2` gates and is not priced here.
+
+Many pairs. OpenAI's price is additive over tensor products (`FlexPrice.val_tpi`) and prices one shared bit on two sites (`Price.val_wire`);
+on qubits a shared bit is a Bell pair. So `m` disjoint Bell pairs cost exactly the sum of their `m` wires (`RH.CircuitPrice.Pairs.price_bells`),
+every circuit that makes them costs at least that (`bells_need_cost`), on the plane at least `log 2` times the sum of their distances
+(`bells_need_length`), and when each spans at least `d`, at least `m · d · log 2` (`pairs_across`). The other pair results were proved already,
+in OpenAI's files: two pairs that meet at a site give the long pair (`wire_triangle`, entanglement swapping), and crossing pairs on a square
+cannot be traded for planar wires (`Tropical.Square.tx`). Open: the matching circuit for `m` pairs.
 ## The Frobenius equation at rank 32, on every eigen-system theta sees
 
 A Kneser eigen-system of a genus of rank 32 whose theta series is not zero has one of two eigenvalue systems, by
