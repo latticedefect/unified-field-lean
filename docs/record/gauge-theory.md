@@ -22,6 +22,7 @@ Drawn on the site: [The Yang–Mills gap](https://latticedefect.github.io/unifie
 - [The area law, and the Penrose process](#the-area-law-and-the-penrose-process)
 - [The gap of the 4D lattice is one box condensing at its own temperature](#the-gap-of-the-4d-lattice-is-one-box-condensing-at-its-own-temperature)
 - [Blocking keeps the box condensed, in purity; exactly so in two dimensions](#blocking-keeps-the-box-condensed-in-purity-exactly-so-in-two-dimensions)
+- [The box defect computed exactly on the primes](#the-box-defect-computed-exactly-on-the-primes)
 - [The big table and the small table are one box, up to the heat of the step](#the-big-table-and-the-small-table-are-one-box-up-to-the-heat-of-the-step)
 - [A twist on the wall of a block loses a fixed amount at each of the first ½ log₂ β doublings, and light does not lose it](#a-twist-on-the-wall-of-a-block-loses-a-fixed-amount-at-each-of-the-first--log-β-doublings-and-light-does-not-lose-it)
 - [The curvature of SU(2) takes a fixed bite out of the coupling each time the lattice is unfolded, and light has none](#the-curvature-of-su2-takes-a-fixed-bite-out-of-the-coupling-each-time-the-lattice-is-unfolded-and-light-has-none)
@@ -238,6 +239,17 @@ hypothesis is `MKPurity hβ` (`uniformGap_of_mkPurity`). In two dimensions two s
 weight, so the 2D box defect of `ω` at `2p` equals that of `dec2 ω` at `p` (`purityStep2D`): the step with `C = 1`.
 What is asked in four dimensions is no loss of exponent per step: blocking may not raise the mass in physical units.
 Open.
+
+## The box defect computed exactly on the primes
+
+The box defect is `1 − e^{−D}`, `D = 2 log Z(L₀, 2L₀, 2L₀, 2L₀) − log Z(2L₀, …)`, the doubling defect of the slice's
+transfer spectrum (`RH.DensityFabric.boxDefect_eq_exp`). Two systems where it is known exactly. One prime's Bose mode
+(transfer operator `p^{−N}`, `spectral_bose`) has box defect `2p^{−t}/(1 + p^{−t})` at the period `t`, which is
+`1 − tanh(σ log p)` at `t = 2σ`, the defect of a prime's density (`boseBox_defect_tanh`); it passes `< 1/80` exactly when
+`p^t > 159` (`bose_smallBox_iff`), and the rate `−log(80u)/t` of `transfer_hasRatio_of_box` tends to its gap `log p`
+(`bose_box_rate_tendsto`): the criterion is sharp here. The primon gas in a box, `ζ(s·tabc)`, satisfies the four axioms
+of `RH.OneBox.Box` for `s > 1` (`box_primonBox`, `primonBox_purity_cube`), with box defect `1 − ∏_p tanh(4sL₀⁴ log p)`
+(`primonBox_defect_prod`). Its gap grows with the slice, so it is a test of the criterion, not a model of Yang–Mills.
 
 ## The big table and the small table are one box, up to the heat of the step
 

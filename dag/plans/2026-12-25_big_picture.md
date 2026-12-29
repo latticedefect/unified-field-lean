@@ -6059,3 +6059,11 @@ Tom: "thats perfect that sigma is the defect", "Prove it". `DensityFabric/Doubli
 
 **What it says.** `σ log p` is the one number in a density besides the Satake angle: it is the density's defect, a Bose mode's collision entropy at `β = 2σ`, and the Connes–van Suijlekom gap `2π(1 − e^{−σ log p})`. The defect is unbounded as `σ → 0` for one prime and at `σ = ½` for all of them, the pole that places the ground state at the critical line.
 
+### 10.232 The 28th: the defect is the Yang–Mills box defect
+
+Tom: "tie the defect to the Yang–Mills box defect". `DensityFabric/BoxDefect.lean` (14 theorems, standard axioms).
+
+**What is proved.** The tree's Yang–Mills box defect is `1 − e^{−D}` with `D` the doubling defect of the slice's transfer spectrum (`RH.DensityFabric.boxDefect_eq_exp`). One prime's Bose mode is a transfer spectrum in the tree's sense (`spectral_bose`); its box defect at the period `2σ` is `1 − tanh(σ log p)`, the defect of the density (`boseBox_defect_tanh`); it passes the one-box test exactly when `p^{2σ} > 159` (`bose_smallBox_iff`), and the test's rate tends to the gap `log p` (`bose_box_rate_tendsto`). The primon gas in a box, `ζ(s·tabc)`, is an `RH.OneBox.Box` (`box_primonBox`), with box defect `1 − ∏_p tanh(4sL₀⁴ log p)` (`primonBox_defect_prod`).
+
+**What it says.** The density's defect and Yang–Mills' one-box number are the same functional of a transfer spectrum. On the primes it is exact, and the one-box criterion is sharp there: it certifies the true gap `log p` in the limit. What Yang–Mills lacks at weak coupling is this number on one box; the primes show what the number looks like when it is known.
+

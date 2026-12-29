@@ -15508,6 +15508,8 @@ import Vendor.Whole.Dec28.DensityFabric.ConnesJoin
 import Vendor.Whole.Dec28.DensityFabric.AxiomsConnesJoin
 import Vendor.Whole.Dec28.DensityFabric.DoublingDefect
 import Vendor.Whole.Dec28.DensityFabric.AxiomsDoublingDefect
+import Vendor.Whole.Dec28.DensityFabric.BoxDefect
+import Vendor.Whole.Dec28.DensityFabric.AxiomsBoxDefect
 import Vendor.Whole.Nov17.YmGapNewer.MassGap
 import Vendor.Whole.Nov17.YmGapNewer.PhaseUniqueness
 import Vendor.Whole.Nov17.YmGapNewer.EnergyGap

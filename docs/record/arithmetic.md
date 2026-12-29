@@ -113,6 +113,15 @@ purities multiply to `ζ(2σ)²/ζ(4σ)` (`purity_hasProd`), so the defects add 
 `Σ_p log coth(σ log p) = 2 log ζ(2σ) − log ζ(4σ)` (`totalDefect_eq_doubling`), infinite at `σ = ½`. At `σ = 1` the sum is
 `log(5/2)`. The same `σ log p` opens the Connes–van Suijlekom gap `2π(1 − e^{−σ log p})`. The purity does not see the wave.
 
+**The defect is the Yang–Mills box defect.** The tree's one-box criterion for the mass gap,
+`RH.OneBox.boxDefect = 1 − Z(2L₀, …)/Z(L₀, 2L₀, …)²`, is `1 − e^{−D}` with `D` the doubling defect of the slice's transfer
+spectrum (`RH.DensityFabric.boxDefect_eq_exp`). One prime's Bose mode is a transfer spectrum in the tree's sense
+(`spectral_bose`), its box defect at the period `2σ` is `1 − tanh(σ log p) = 1 − 1/purity` (`boseBox_defect_tanh`), it passes
+the test `< 1/80` exactly when `p^{2σ} > 159` (`bose_smallBox_iff`), and the test's rate `−log(80u)/2σ` tends to the true gap
+`log p` (`bose_box_rate_tendsto`). The primon gas in a box, `ζ(s·tabc)`, is an `RH.OneBox.Box` for `s > 1` (`box_primonBox`),
+so `Box.purity_cube` runs on it; its box defect at the side `L₀` is `1 − ∏_p tanh(σ log p)` with `σ = 4sL₀⁴`
+(`primonBox_defect_prod`). The primon box is not Yang–Mills; the functional and the criterion are shared.
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

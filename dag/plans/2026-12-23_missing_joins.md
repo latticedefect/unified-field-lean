@@ -6943,3 +6943,22 @@ Tom: "thats perfect that sigma is the defect", "Prove it". `Vendor/Whole/Dec28/D
 
 **Triviality, and what it does not say.** Parseval for Poisson's kernel is classical, proved here; `bose_doubling` and `purity_eq_coth` are algebra after it; `totalDefect_eq_doubling` is Euler's product. The purity does not depend on the wave. `doublingDefect_bose_tendsto` uses the tree's definition by name, for the Bose mode; the primon gas itself is infinite and is not a `Fintype` instance of it. The page checks the identities numerically (`data-err` 1e−15).
 
+## 209. The densities' defect is the Yang–Mills box defect: one prime's mode has box defect 1 − tanh(σ log p), passes the one-box test exactly when p^{2σ} > 159, and the test's rate tends to log p; the primon box is a `Box`, 2026-12-28
+
+Tom: "tie the defect to the Yang–Mills box defect". `Vendor/Whole/Dec28/DensityFabric/BoxDefect.lean`, `RH.DensityFabric`, 14 theorems with `#print axioms` (`AxiomsBoxDefect.lean`), standard, built under memguard.
+
+**What was there.** `RH.OneBox.boxDefect` (`1 − Z(2L₀, 2L₀, 2L₀, 2L₀)/Z(L₀, 2L₀, 2L₀, 2L₀)²`), `uniformGap_of_box`, `transfer_hasRatio_of_box` (rate `−log(80u)/L₀`), `SmallBox` (`Dec23/OneBox/OneBox.lean`); `boxZ`, `box_boxZ` (`BoxTorus.lean`); the abstract `Spectral`, `Box` (positive, symmetric in the four periods, a sum of powers in each), `Spectral.double`, `exists_top`, `Box.purity_cube` (`Doubling.lean`); `RH.DefectClimb.cubeDefect` (`16 ×` ym_gap's `StiffnessDoor.doublingDefect`, `TwoCubes.lean`); `RH.SpectralWeight` (`Dec25/SpectralWeight/DoublingDefect.lean`, `trace_doubling`); `RH.GapSurvival.doublingDefect`; §208 (`boseZ`, `purity_eq`, `purity_eq_coth`, `primonZ`, `totalDefect_eq_doubling`, `summable_log_purity`).
+
+**In Lean.**
+- **`boxDefect_eq_exp`**: `boxDefect N β L₀ = 1 − exp(−(2 log Z(L₀, 2L₀, 2L₀, 2L₀) − log Z(2L₀, 2L₀, 2L₀, 2L₀)))`, `β ≥ 0`.
+- `bose_period` (`Z_p(2t)/Z_p(t)² = (1 − p^{−t})/(1 + p^{−t})`), **`boseBox_defect`** (`1 − Z_p(2t)/Z_p(t)² = 2p^{−t}/(1 + p^{−t})`), **`boseBox_defect_tanh`** (at `t = 2σ`: `1 − tanh(σ log p)` and `1 − 1/purity`).
+- **`spectral_bose`**: `RH.OneBox.Spectral (n ↦ Z_p(n h))`, eigenvalues `p^{−kh}`, any step `h > 0`.
+- **`bose_smallBox_iff`**: the box defect at `2σ` is `< 1/80` iff `159 < p^{2σ}`.
+- **`bose_box_rate_tendsto`**: `−log(80 u(t))/t → log p` as `t → ∞`.
+- `primonBox s t a b c = if tabc = 0 then 1 else primonZ(s·tabc)`; **`box_primonBox`**: `RH.OneBox.Box (primonBox s)` for `s > 1`; `primonBox_purity_cube` (`Box.purity_cube` on it).
+- **`primonBox_purity`** (`Z(2L₀, …)/Z(L₀, 2L₀, …)² = e^{−totalDefect(4sL₀⁴)}`), **`hasProd_tanh`** (`∏_p tanh(σ log p) = e^{−Σ_p log coth(σ log p)}`, `σ > ½`), **`primonBox_defect_prod`** (`∏_p tanh(4sL₀⁴ log p) = 1 − box defect`).
+
+**What it teaches.** The box defect and the density defect are one functional, `1 − Z(2t)/Z(t)²`, of a partition function that is a sum of powers: the weight off a pure state when the period doubles. On one prime it is computed in closed form, `1 − tanh(σ log p)`, so the one-box test becomes `p^{2σ} > 159` and the rate it certifies, `−log(80u)/2σ`, converges to the true gap `log p` (slowly: `log p − log 160/2σ + o(1/σ)`): the criterion loses nothing in the limit. The period of the box is twice the density's `σ`; the line `σ = 0` is where the box defect is `1` and the test cannot pass. Over all the primes the box defect is `1 − ∏_p tanh(σ log p)`.
+
+**Triviality, and what it does not say.** `boxDefect_eq_exp` is `exp ∘ log`; the Bose formulas are algebra after §208; the rate is an elementary limit; `primonBox_defect_prod` is Euler's product through §208. `box_primonBox` is the one check that is about the tree's structure: the primon gas meets the four `Box` axioms, so the one-box theorems apply with nothing translated. The primon box is not a gauge theory: its energies `s·abc·log n` grow with the slice and its gap with the volume. Nothing here bounds the Yang–Mills box defect at weak coupling, which stays the open input of link 5.
+

@@ -164,7 +164,9 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     `±n` pair up, so no other even state has a gap (`class_H2_fails`). That ground state does not see the wave. The
     purity of each density is `coth(σ log p)`, the doubling defect of one Bose mode of energy `log p` at `β = 2σ`, and over
     all the primes the defects add up to the primon gas's `2 log ζ(2σ) − log ζ(4σ)` (`RH.DensityFabric.purity_eq_coth`,
-    `bose_doubling`, `doublingDefect_bose_tendsto`, `totalDefect_eq_doubling`).
+    `bose_doubling`, `doublingDefect_bose_tendsto`, `totalDefect_eq_doubling`). It is the Yang–Mills box defect of the
+    tree's one-box criterion on the prime's mode, `1 − tanh(σ log p)`, which passes `< 1/80` exactly when `p^{2σ} > 159`
+    (`RH.DensityFabric.boseBox_defect_tanh`, `bose_smallBox_iff`, `bose_box_rate_tendsto`, `box_primonBox`).
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.
