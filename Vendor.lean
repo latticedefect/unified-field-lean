@@ -15733,6 +15733,10 @@ import Vendor.Whole.Dec29.PatchWide.Moment
 import Vendor.Whole.Dec29.PatchWide.Spin
 import Vendor.Whole.Dec29.PatchWide.Plaq
 import Vendor.Whole.Dec29.PatchWide.Gap
+import Vendor.Whole.Dec29.GapStrip.Cone
+import Vendor.Whole.Dec29.GapStrip.Strip
+import Vendor.Whole.Dec29.GapStrip.Lattice
+import Vendor.Whole.Dec29.GapStrip.Time
 import Vendor.Whole.Dec29.WeilShtuka.SheafTower
 import Vendor.Whole.Dec29.WeilShtuka.WeilShtuka
 import Vendor.Whole.Dec29.WeilShtuka.EichlerHalfStep

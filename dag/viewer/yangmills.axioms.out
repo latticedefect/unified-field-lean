@@ -35,6 +35,8 @@
 -- module Vendor/Whole/Dec28/FreeTurns/LightAndGluons.lean aefcd569aaf02bda
 -- module Vendor/Whole/Dec28/OneTorusChain/ChainSU3.lean 6232a46f89549d7c
 -- module Vendor/Whole/Dec28/OneTorusChain/Family.lean cc6b97cf2ecbdd85
+-- module Vendor/Whole/Dec29/GapStrip/Lattice.lean b1caaddad6a18dff
+-- module Vendor/Whole/Dec29/GapStrip/Time.lean 9aa5ac285464f706
 -- module Vendor/Whole/Dec29/PatchWide/Gap.lean 223b37061a5e0384
 -- module Vendor/Whole/Dec29/YMLight/Bridge.lean 451a751a96baff9b
 -- module Vendor/Whole/Dec29/YMLight/Collapse.lean 9a58a4ba1373222f
@@ -49,11 +51,17 @@
 -- module Vendor/Whole/Dec29/YMLight/Steps.lean 887efa1a6d2fc06a
 -- module Vendor/Whole/Dec29/YMLight/WilsonChain.lean 9517973d567a3c76
 -- module Vendor/Whole/Dec29/YMLight/WilsonCompression.lean fa04e657222c50f6
+-- module Vendor/Whole/Dec29/ZeroFree/Coupling.lean d35e3b9908b577f4
 -- module Vendor/Whole/Nov17/YmGapNewer/CurrentMoment.lean 60a3d6aafaa980cb
 'RH.TransferOperator.transfer_spectrum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TransferOperator.transfer_hasRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenaiLawBridge.wilsonAction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenaiLawBridge.periodZ_eq_boxZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GapStrip.gap_iff_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GapStrip.strip_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GapStrip.strip_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GapStrip.noZeros_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ZeroFree.gap_of_noZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchWide.uniformGap_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchWide.smallBox_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchGap.uniformGap_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -162,4 +170,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7607 MB, largest Lean process 10616 MB, 10 s compiling, done
+memguard: lowest available 6191 MB, largest Lean process 8707 MB, 57 s compiling, done

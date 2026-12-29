@@ -9685,6 +9685,10 @@ Vendor.Whole.Dec29.FormalConjectures.Hall	f56b886766034ffec3c7b356975433b32b0b21
 Vendor.Whole.Dec29.FormalConjectures.Hooley	32b4e88842d24578bc0340cba68cc9ff3501ba07	1
 Vendor.Whole.Dec29.FormalConjectures.Millennium	954e26a65e61d8ffaf4270e3806e6eb2a320cb0c	5
 Vendor.Whole.Dec29.FormalConjectures.Mills	ec5be223f8f4e8093f7388382cfad52bc8897dbb	8
+Vendor.Whole.Dec29.GapStrip.Cone	45cf6f180e3d34d6b0110565cba1a4c18421977f	9
+Vendor.Whole.Dec29.GapStrip.Lattice	43ea0972efc3bc52e02636288f413720128f1845	11
+Vendor.Whole.Dec29.GapStrip.Strip	ed351e3dadb7aaee7d8e20126b2590e2c4de9aaf	18
+Vendor.Whole.Dec29.GapStrip.Time	09f3fab4a28f1e5e30c018164797170b91c71977	10
 Vendor.Whole.Dec29.GhysLink.Ghys	ca8c3cccc16d739521545dcf576ffdb7de1a920f	21
 Vendor.Whole.Dec29.GhysLink.Lattice	6ac0462d05b04f31ab6b534f98b79e34808438b8	31
 Vendor.Whole.Dec29.GhysLink.Paths	076a1a1f9d90c629a8f5c221b1b4a7aef64a9610	29

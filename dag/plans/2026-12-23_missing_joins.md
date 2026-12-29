@@ -8921,3 +8921,22 @@ point of the amplituhedron, reads the tiling of the binary code by the perfect c
 
 **What it does not say.** The node counts 9 and 25 are where the codes tile, at every rank; they are not the ranks 8 and 24, and the coincidence with
 `E₈` and Leech is not joined. As in `throat_flips`, the brackets are assumed nonzero.
+
+## 291. The gap is the strip: exact in complex time, and proved in the coupling below `1/18`, 2026-12-29
+
+Tom: "the gap is the strip".
+Lean: `Vendor/Whole/Dec29/GapStrip/{Cone, Strip, Lattice, Time}.lean`, `RH.GapStrip`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of all four. Not checked by a second reader.
+
+There are two strips.
+
+**In complex time the sentence is exact, with no hypothesis.** The partition functions of the boxes `n × L³` are one function of the length, `Σ_{n ≥ 2} Z(n, L, L, L) zⁿ` with `z = e^{−s}`. The vacuum, of value `λ = e^E`, puts a pole at `s = E`. **`ratio_iff_strip`**: the transfer operator has the ratio `e^{−δ}` exactly when the function has no other pole on `Re s > E − δ` (`Strip`). **`gap_iff_strip`**: `UniformGap N β` is one width `δ > 0` for every large side, at every `N` and every `β ≥ 0`. **`strip_su2`**: for SU(2) and `β ≤ 11/25` one width serves. One way is the spectrum of the transfer operator, the other Cauchy's coefficients. It is a restatement and moves no range. It is the shape of the prime number theorem: a pole, a strip beside it, and the width of the strip is the error term, `Z(n) = λⁿ (1 + O(e^{−δ n}))`.
+
+**In the complex coupling the strip gives the gap, and a piece of it is now proved.** `RH.ZeroFree.NoZeros`, no zeros of the boxes' partition functions near the real couplings, was a hypothesis everywhere. **`strip_sites`**: for every `B < 1/18` there is one `δ > 0` such that `Z(z) ≠ 0` for `|Re z| ≤ B`, `|Im z| ≤ δ`, for every SU(N), every finite set of sites and any four injective shifts. There `Z = e^w` with `|w| ≤ C |z| |X|`, one `C` for all. **`noZeros_base`**: `NoZeros N (−B) B δ`. **`gap_by_strip`**: from the start at `β ≤ 1/245761` the strip alone carries the gap to every `β < 1/18`.
+
+**The proof** (`good`). Freeze the links one at a time and watch only the phase of `Z`. Turning one link changes its six plaquettes, and the phase turns at the rate `Im (β Σ ⟨f' − f⟩)`. Each average sees at most three more links, and each of those has turned the phase by at most `θ`. A real function averaged against a weight whose phase stays within `θ` has an imaginary part of at most `θ/2`, because the imaginary part of the weight has mean zero (`im_mass_le`). So `θ ≥ 12 (|Im β| + |Re β| · 3 θ/2)` closes, up to powers of `1/cos² θ`, as long as `6 · 3 · |Re β| < 1`. No expansion in polymers and no counting. `1/18` is one over the number of links that share a plaquette with a given one.
+
+**Used by name.** `RH.ZeroFree.{siteZc_eq, NoZeros, smallBox_of_noZeros}`, `RH.OneBox.{smallBox_strong, uniformGap_of_smallBox, hasRatio_of_eigenbasis, plaq_le_two}`, `RH.YmChainJoins.spectrum_of_hasRatio`, `RH.TransferOperator.{transfer_hasRatio, measurePreserving_curry}`, `RH.PatchWide.uniformGap_wide`, `YMIRBasin.ConcreteLink.measurePreserving_update_pi`.
+
+**What it is not.** The range of the gap does not move: it was `1/14` for every SU(N) and `11/25` for SU(2). Between `1/18` and those couplings the gap is proved and the strip in the coupling is not, so the converse, the gap gives the strip, is **open** here. Past them `NoZeros` is open, as before. The width `δ` is small and shrinks to zero as `B` goes to `1/18`.
+
+**What it teaches.** A gap is a statement about how far the nearest other pole is. Zeros in the coupling are where that distance could close, and near strong coupling they cannot come close because a phase is a small thing passed from link to link, at most eighteen neighbours at a time, and it dies out when each pass loses some.

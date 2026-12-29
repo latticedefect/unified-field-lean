@@ -62,6 +62,13 @@ along the axis by ellipses with their foci on it, by Hadamard's three lines, to 
 door. By hand, to leading order, a shift of `β` by `iη` turns the size of the box by the angle `3π²η/11`, so a zero stays at one distance
 from the axis for boxes of every size, and at `η = 0.58` the box would be turned from Euclidean to real time.
 
+**The gap is a strip.** The partition functions of the boxes `n × L³` are one function of the length `n`, with a complex time. The vacuum
+puts a pole in it, and the gap is the width of the strip beside that pole that holds no other: at every coupling, for every SU(N), with no
+hypothesis (`RH.GapStrip.gap_iff_strip`). For SU(2) up to `11/25` one strip serves every volume (`strip_su2`). The strip in the coupling is
+a second one. It gives the gap, and it is proved where `|Re β| < 1/18`, with one width for every SU(N) and every volume (`strip_sites`,
+`noZeros_base`): the phase of the partition function is passed from a link to its eighteen neighbours and loses some at each pass. That the
+gap gives the strip in the coupling is not proved, also between `1/18` and `11/25`.
+
 **The continuum.** The gap in lattice units has to fall no faster than the spacing. That is a statement on one box, that its cost follows
 the running coupling (`RunBound`). With it there is a small box of fixed physical size, a gap in physical units on every large torus, and
 with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `gap_in_units_su2`, `start_to_finish_su3`).
@@ -69,7 +76,7 @@ with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `ga
 | | statement | status |
 |---|---|---|
 | 1 | a small box at strong coupling | proved |
-| 2 | no zeros of the boxes near the real couplings, up to `β₂` | **open**: no transition |
+| 2 | no zeros of the boxes near the real couplings, up to `β₂` | proved below `1/18`; **open** from there: no transition |
 | 3 | from 1 and 2 (for each `β₂`), the gap at every coupling, in every volume | proved |
 | 4 | past `β₂` the cost of the box follows the spacing | **open**: scaling |
 | 5 | from 1, 2 and 4, a gap in physical units on every large torus | proved |
