@@ -6472,3 +6472,13 @@ per link (`slab_forget_one`), and any change costs a factor `3L³` (`slab_forget
 forgetting rate (`trace_doubling_gen`, `defB_le_of_forget`). The slab-loss forgetting with both ends held supplies one, from the losses of the cells
 (`end_forget_one`, `endForget_of_endLoss`). So slab losses with `2δt + 4δs < 1` make the box pure (`eventually_defB_small_of_endLoss`), and the
 descent can stop at that criterion. Left: the losses of the stopped weights with the last slice frozen, `EndLoss`.
+
+### 10.272 The 29th: up the rungs by four
+
+Tom: "take it higher rungs". Join 268. `RH.ThroatNodes.ladder_step`: one step climbs four ranks, `|Γ(n/4 + 1 + it/2)|² = ((n/4)² + t²/4)|Γ(n/4 + it/2)|²`
+on the measure and `(n/4)² − ¼ d²/du²` on the throat (`deriv_deriv_thrN`), `⟨e₀, Jʲ e₀⟩_{n+4} = (k²⟨e₀, Jʲ e₀⟩_n + ⟨e₀, J^{j+2} e₀⟩_n)/(k(k + 1))` on the
+tower (`tower_add_four`). From the bases 1, 2, 4: **`ladder_moments`**, **`ladder_cut_gauss`** for every `n ≢ 3 (mod 4)`; **`lattice_rungs_gauss`** at
+16, 24, 32. Standard axioms; checked at 12, 16, 24, 32.
+
+**What it says.** The ladder does not stop at the octonions: the tower, its throat, the Gamma measure and its Gauss nodes go on through the
+lattice ranks, four at a time. The ranks `3 (mod 4)` wait on one base.

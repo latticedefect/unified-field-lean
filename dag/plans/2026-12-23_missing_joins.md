@@ -8339,3 +8339,31 @@ Lean: `Vendor/Whole/Dec29/YMLight/{PatchLocal, PatchEnds}.lean`, `RH.YMLight`, 2
 **What it teaches.** The box needs only a forgetting rate. The slab-loss criterion, which counts 6 neighbours (`2δt + 4δs < 1`) against Dobrushin's 14, gives one link by link with a constant that does not see the volume. PatchGap's gap-but-no-box was a feature of changing the whole slice at once, not of the criterion. So where the descent can stop is now decided by a weight's patch losses. For Wilson's weight they are computed up to `β = 2/5`, `a ≈ 0.1`, past the crossover `a = 1/16` (`loss_space`, `loss_time`, free last slice).
 
 **Triviality, and what is open.** (A) is PatchGap's proof with the constant made a parameter; (B) is DoublingDefect's chain with the estimate as a hypothesis; (C) is `cov_decay` on the slab with both ends held, plus inclusions into PatchGap's cells. Open: `EndLoss` for any weight. For Wilson's weight it is `loss_space` and `loss_time` with the last slice frozen; for the weights of the Migdal–Kadanoff flow between the entry `a < 1/56` and the crossover `a = 1/16` it is not computed. That computation is what remains of the box between influence `1/14` and `1/4`.
+
+## 268. Up the rungs by four: the tower's moments are the moments of `|Γ(n/4 + it/2)|²` for every rank `n ≢ 3 (mod 4)`, 2026-12-29
+
+Tom: "take it higher rungs".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/LadderMoments.lean`, `RH.ThroatNodes`, standard axioms (each printed with `#print axioms`).
+
+**Searched before building.** Joins 242, 260 and 265 closed ranks 1, 2, 4, 8 one by one. The step used for rank 8 (`norm_Gamma_two_sq`,
+`deriv_deriv_thr4`, `octavian_tower`) is the case `n = 4` of a step that works at every rank; nothing else was needed from outside the
+`ThroatNodes` files.
+
+- **`gN_add_four`**: `|Γ(n/4 + 1 + it/2)|² = ((n/4)² + t²/4)|Γ(n/4 + it/2)|²` (`Γ(z + 1) = zΓ(z)`), for `n ≥ 1`.
+- **`deriv_deriv_thrN`**: with `k = n/2`, `(sechᵏ)'' = k² sechᵏ − k(k + 1) sech^{k+2}` (`hasDerivAt_isqrt_cosh`, `hasDerivAt_isqrt_cosh_pow`, `isqrt_cosh_four`).
+  So `((n/4)² − ¼ d²/du²) sechᵏ = (k(k + 1)/4) sech^{k+2}`: the Fourier side of multiplying the measure by `(n/4)² + t²/4`.
+- **`tower_add_four`**: `⟨e₀, Jʲ e₀⟩_{n+4} = (k²⟨e₀, Jʲ e₀⟩_n + ⟨e₀, J^{j+2} e₀⟩_n)/(k(k + 1))`.
+- **`ladder_step`**: `LadderAt n → LadderAt (n + 4)` with `c_{n+4} = 16c_n/(n(n + 2))` (`LadderAt n`: all moments of `|Γ(n/4 + it/2)|²` finite and the tower's
+  moments `c` times them).
+- `ladder_one`, `ladder_two`, `ladder_four` (joins 265, 242, 260); `ladder_climb`; **`ladder_moments`**: `LadderAt n` for every `n ≥ 1`, `n % 4 ≠ 3`;
+  **`ladder_cut_gauss`**: the cut tower is the Gauss rule of `c |Γ(n/4 + it/2)|² dt`; **`lattice_rungs_gauss`**: ranks 16, 24, 32.
+
+**What it teaches.** Climbing the ladder four ranks at a time is one operator. On the measure it multiplies by `(n/4)² + t²/4 = |n/4 + it/2|²`,
+the Gamma recursion at the point of the line; on the throat it is `(n/4)² − ¼ d²/du²`, which raises `sech^{n/2}` to `sech^{n/2+2}` because the
+`sech^{n/2}` term cancels exactly at `a = n/4`; on the tower it mixes the moment `j` with the moment `j + 2`. Above the octonions there is no
+division algebra, but the tower, the throat, the Gamma measure and its Gauss rules go on, through the lattice ranks 16, 24 and 32.
+Checked at stdout at ranks 12, 16, 24, 32 (e.g. rank 24: `12, 456, 30432` from both sides).
+
+**What is left.** The ranks `3, 7, 11, …`. The step is the same; the base `|Γ(¾ + it/2)|²` is missing. Its Fourier transform `sech^{3/2}` is neither in
+the tree's Plancherel identities (rank 1) nor reachable by the elementary convolution used at rank 4: `g₁ ⋆ g₂ ∝ g₃` is Barnes' first lemma, and the
+tree does not have it (`rg Barnes` finds only names).
