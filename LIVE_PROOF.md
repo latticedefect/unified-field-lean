@@ -247,6 +247,8 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   `e^{−(log 2)/L₀(l)}` that does not depend on `β` (`RH.TwistedTorus.twisted_torus_gap`, `twisted_torus_uniform`). Not on `ℝ⁴`: `l` is fixed in sites. Joins §244.
   Open: `RH.TwistedTorus.DoublingStep`, the step from `l` to `2l` at one length `a(β)`, one unit of flux on each side. The steps are proved up to `l ≤ c β^{1/66}`, with one `c` (`steps_growing`, `pass_up_to`; joins §262); open are the later ones (`LateStep`), up to `l` of the size of `a(β)`. With `a` fixed it is false at large `β` (`step_breaks`), as for free coloured waves
   (`coloured_light`). With it, and a price of the last unit of flux at most `1/400`: `UniformGap 2 β` (`gap_of_doubling`) and a gap in the units of the continuum (`gap_of_doublingStep`). Joins §257.
+  In one step with the coupling running (`RH.TwistedTorus.RunStep b β₁`, open): a good box at `β − b` gives a good box twice as large at `β`. At any `b > 0` from `β = 1/8` on it gives `UniformGap 2 β` at every `β` (`run_gap`), and with the true rate from some `β₁` on
+  a gap in the units of the continuum (`run_two`). The price of the flux is no longer an input (`good_iff_small`). For the electric flux of compact light the step is false at every rate (`light_no_run`). Joins §265.
 - The target's gap clause: in `WightmanMassGapQFT` the fields `hamiltonian_mass_gap` and `Δ_pos` follow from the others
   (`hamiltonian_mass_gap_of`, `Δ_pos_of`, `Vendor/Whole/Dec24/OSFields/MassGapFields.lean`), so the gap content is `semigroup_mass_gap`
   alone, whose lattice form is `UniformGap`.

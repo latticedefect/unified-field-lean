@@ -9680,6 +9680,7 @@ Vendor.Whole.Dec29.TwistedTorus.Doubling	6345d0c29e32a9e91cc20b937c79da5df3c4618
 Vendor.Whole.Dec29.TwistedTorus.Expand	274182ad9b3bf8a786659bb2bdf7ac889005b12e	29
 Vendor.Whole.Dec29.TwistedTorus.Explicit	6d6bc3276fdceb133feb2be6c233edb20c0b1faa	23
 Vendor.Whole.Dec29.TwistedTorus.Field	7b666576b9b54becaf92793a44087a4435af3243	33
+Vendor.Whole.Dec29.TwistedTorus.FluxFree	a46253016f507a6e771f4cfe3faf54b111e0a592	12
 Vendor.Whole.Dec29.TwistedTorus.Gap	4994c7cba53ac16ad51075c0d9cca19c9d94fff3	34
 Vendor.Whole.Dec29.TwistedTorus.Gauss	c2db63b266b5dca5efc4199e005ca96c55a6ff34	6
 Vendor.Whole.Dec29.TwistedTorus.Growing	9821b4da1c4ffbfe13e407180cb5dea33168640d	12
@@ -9693,6 +9694,8 @@ Vendor.Whole.Dec29.TwistedTorus.OneSite	bb1df3a0c9f396a1e6d48b71608d0ddcac77fe01
 Vendor.Whole.Dec29.TwistedTorus.Orbit	c8752036fca11d7269e0762c86dd5fc1cc2079d9	6
 Vendor.Whole.Dec29.TwistedTorus.Quat	4426f19dc309fc244d0500e548d2826f8514369b	31
 Vendor.Whole.Dec29.TwistedTorus.Rate	6322eb0ba56b5e4d97bebea0f2755ca574b26a24	5
+Vendor.Whole.Dec29.TwistedTorus.RunChain	7b4360a57615d02e9ad02a25ad1c4e9a503be98d	11
+Vendor.Whole.Dec29.TwistedTorus.Running	7fab0575659710315dfd7a7abee50f92304fab11	11
 Vendor.Whole.Dec29.TwistedTorus.Slice	f7aec442897abe075e7e769852b443373eabe853	15
 Vendor.Whole.Dec29.TwistedTorus.Spec	f07f6e71a0dfeb3ba694222d7e3b43b783120845	27
 Vendor.Whole.Dec29.TwistedTorus.Squares	b8263dad18f39f8f3b14d27fd88161ff2904cc30	31

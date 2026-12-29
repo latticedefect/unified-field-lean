@@ -8280,3 +8280,27 @@ its evolution converges to the throat `(1/√cosh u)ⁿ` (join 227); its cut tow
 nodes carry the measure's positive point of the amplituhedron (join 239, `throat_point`). The rank-1 input was already in the tree, in a
 sphere-packing file: the polynomial vertical Gamma bound Cohn–Elkies needed is the bound the integers' moments need. Checked from both sides:
 `1, 0.5, 1.75, 17.375, 342.0625`.
+
+## 265. One doubling at a falling coupling: the step stated, light tested first, and the flux free once the box is small, 2026-12-29
+
+Tom: "Run the coupling. State one step comparing 2l at β with l at a lower β, tested on light first".
+Lean: `Vendor/Whole/Dec29/TwistedTorus/{FluxFree, RunChain, Running}.lean`, `RH.TwistedTorus`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of `Running`. Not checked by a second reader.
+
+**Used by name.** §257's `Pass`, `price`, `box_of_pass`, `Zs_le_box`; §262's `box_explicit`; `RH.OneBox.Twist.double_le`, `Spectral.double`, `Box.scales`; `RH.SpectralWeight.smallBox_two_eighth` (`SmallBox 2 β` for `β ≤ 1/8`); `RH.WeakCoupling.continuous_boxDefect`; `RH.YmChainJoins.GrowingBox`, `PhysicalBox`, `gap_of_physicalBox`; Seth's `compactU1RotorSpectrum`, `compact_u1_rotor_purity_le`. ym_gap's `CompressionDoor.CompressionAt` is the untwisted ancestor of the step.
+
+**The step.** `Good β a`: the twisted box `l = 2a` passes at the length `a`, and its unit of flux costs at most `1/400`. **`RunStep b β₁`** (open): for `β > β₁` and `a ≥ 2`, `Good (fall b β) a → Good β (2a)`, `fall b β = max (β − b) (β/2)`. Twice the box is paid by the amount `b` of the inverse coupling. Asymptotic freedom's amount is `11 log 2/(3π²) = 0.2575` (known, not used).
+
+**Light first.**
+- Free waves, computed from the product of the modes (stdout, not Lean): on the last box their purity does not fall under doubling from `a = 2` to `64` and levels off at `6.7·10⁻⁵`, against the `0.994` asked. So "no less pure at every size" holds for light with no running and says nothing on a mass. The step is asked only of boxes that pass.
+- **`never_good`**: `Pass β (2a) a` fails for `β ≥ K a³³`. The step is empty there (`run_empty`).
+- **`no_run`**: a test that passes at every coupling up to `β₁` and fails at one coupling at every length has the step at no rate `b > 0`. **`light_no_run`**: the electric flux of compact light (Seth's three rotors, a model, not derived from the `U(1)` Wilson action) passes for `β ≤ 1/64` and never for `β ≥ 1`, so it has no step.
+
+**The flux is free.** **`good_of_box`**: `boxDefect 2 β a ≤ 1/800` gives `Good β a`, by squaring alone, first for the flux through the small torus and then for the flux along the long side. **`good_iff_small`**: some `a` is good exactly when `SmallBox 2 β`. So the price of the last unit of flux, a second input in §257 and §262, is not one: it comes with the box.
+
+**What the step gives.** **`run_reach`**: a good length `a ≤ C 2^{β/b}` at every `β > 0`. **`run_gap`**: from `RunStep b (1/8)` at any `b > 0`, `UniformGap 2 β` at every `β ≥ 0`. `run_growing`: `GrowingBox 2 c` for `c > (log 2)/b`. **`run_continuum`**: with `ε(β) ≤ C 2^{−β/b}` a gap in the units of the continuum. **`run_two`**: a step at any small rate from `1/8` on, and the step at the rate `b` only from some `β₁` on, give the same. The second is for the crossover, where lattice measurements have the running slower than `0.2575` (from memory, not checked).
+
+**Triviality.** `chain` is an induction and `no_run` its contrapositive. The step is at least as strong as what it gives; it ties the lengths at two couplings, and that is where `2^{β/b}` comes from. Its premise holds on the whole start (`start_uniform`, `start_eighth`).
+
+**What is open.** `RunStep b β₁` for any `b > 0`. No case of it is proved in which its premise holds.
+
+**What it teaches.** Neither half of the statement sees a mass alone. The doubling is true of light at weak coupling and the start is true of light at strong coupling. Together they are false of light, because its flux does not know the length. So a proof of the step has to break exactly where compact light changes phase: it must use, at every coupling between `1/8` and the weak end, something that the group's turns do and an angle does not.

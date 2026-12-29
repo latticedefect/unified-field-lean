@@ -136,6 +136,14 @@ as `l ≥ 2a` (`coloured_light`), so with `a` fixed the step is false for SU(2) 
 length that serves must grow with `β` (`length_grows`). For light a unit of flux costs the same factor `e^{−π²β}` at every
 size (`light_price`).
 
+**With the coupling running.** The same as one step (`RunStep`, open): a box that passes at the coupling `β − b` gives a box twice
+as large that passes at `β`. Up to `β = 1/8` the boxes pass, by an earlier theorem, so at any rate `b > 0` this one step would give
+the lattice theory its gap at every coupling and in every volume (`run_gap`), and at the rate of the true running a gap in the units
+of the continuum (`run_two`). The unit of flux is no longer paid apart: some box passes with its flux exactly when the box with no
+flux is small (`good_iff_small`). Light was tested first. Free waves never pass, so the step says nothing on them (`never_good`). The
+electric flux of compact light, taken as three rotors, does pass at strong coupling and never at weak, so for it the step is
+false at every rate (`light_no_run`).
+
 ## What the one-box inequality is
 
 For every SU(N) and every coupling the free energy for each site exists (`tendsto_freeEnergy`), and the one-box
