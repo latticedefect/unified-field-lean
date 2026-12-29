@@ -2,7 +2,7 @@
 -- module Vendor/Whole/Dec14/HeckeAngleLaw/HeckeAngleLaw.lean 026d6fe8cbd8c369
 -- module Vendor/Whole/Dec14/PrimonAverage/PrimonAverage.lean ac3f275a4b14bd08
 -- module Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean 285aa089efcb4bea
--- module Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralSeat.lean cead2931c322723b
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralSeat.lean 18b673e0739afb88
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/Glue.lean 650be6d96d8aab5d
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/HartnollTurok.lean dd3e817988e7faa1
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/SelbergHalf.lean 4081d08513d36712
@@ -31,12 +31,13 @@
 -- module Vendor/Whole/Dec24/GravityLaw/BianchiTwo.lean 7a248a85a1f17e0d
 -- module Vendor/Whole/Dec24/GravityLaw/BianchiTwo/Bounce.lean 6e0809934a121fd9
 -- module Vendor/Whole/Dec24/GravityLaw/ClassicalLimit.lean afd069aa2bc8b488
+-- module Vendor/Whole/Dec24/GravityLaw/ClassicalLimit/OrbitClasses.lean 1360e9b1b4d5e959
 -- module Vendor/Whole/Dec24/GravityLaw/CoverJoins.lean 2f1a3325ae27d60f
 -- module Vendor/Whole/Dec24/GravityLaw/CoverSum.lean 02e1c7bbb07b8c9d
 -- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic.lean 65e9700eb6385cda
--- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Eras.lean 5f6a4e42a01f95fa
--- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Levy.lean 8dfce8467f04b69a
--- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Mixing.lean fb3bb6290fce227c
+-- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Eras.lean 2cad8abff8e4a1f7
+-- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Levy.lean 3241865143a80ca5
+-- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Mixing.lean a5145414001d3d1c
 -- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Return.lean e4f3ad62a6b34605
 -- module Vendor/Whole/Dec24/GravityLaw/Gowdy.lean 0db75c0bad564341
 -- module Vendor/Whole/Dec24/GravityLaw/Kasner/Epochs.lean 307107fab7640a99
@@ -45,7 +46,7 @@
 -- module Vendor/Whole/Dec24/GravityLaw/Root/Path.lean 1871d3d17fcf32a1
 -- module Vendor/Whole/Dec24/GravityLaw/TwoDim/Area.lean 3b17ddd89122014f
 -- module Vendor/Whole/Dec24/GravityLaw/WaveRamanujan/ZeroFree.lean 3eed36817b1e48b2
--- module Vendor/Whole/Dec24/GravityLaw/WeylLaw/OnTable.lean beb1197c2d1944a3
+-- module Vendor/Whole/Dec24/GravityLaw/WeylLaw/OnTable.lean a676e122ff9f133b
 -- module Vendor/Whole/Dec24/PrimeLayer/DecayCone.lean 571974da96a576fb
 -- module Vendor/Whole/Dec25/AbcStacking/CornerWave.lean 46895741440d97f3
 -- module Vendor/Whole/Dec25/EichlerLink/Check.lean 30f36f875dcc31ba
@@ -62,6 +63,9 @@
 -- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 16727d50c2742894
 -- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
 -- module Vendor/Whole/Dec28/VeiledTable/VeiledTable.lean 2d8d972599a03896
+-- module Vendor/Whole/Dec29/EraKnot/EraKnot.lean f798182e75fea7d1
+-- module Vendor/Whole/Dec29/EraKnot/LogDelta.lean 63e4fa9bf72df979
+-- module Vendor/Whole/Dec29/EraKnot/Words.lean 48597607cee36dd5
 -- module Vendor/Whole/Nov07/KerrComplexTime.lean 456f52221b0cb2b8
 -- module Vendor/Whole/Nov16/LightCone.lean 74fbe499712694cc
 -- module Vendor/Whole/Nov17/YmGapNewer/LadderBridge.lean 6403bb9664d802a0
@@ -118,6 +122,15 @@
 'RH.WallLattice.ae3_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YangMillsTheta.ymRenorm_zero_iff_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeBoundary.epoch_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.orbitClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EraKnot.logD_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EraKnot.logD_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EraKnot.turns_Pm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EraKnot.era_knot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EraKnot.two_eras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EraKnot.odd_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EraKnot.Axis.trefoil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EraKnot.Axis.off_trefoil' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BilliardBound.HeckeWave.coeff_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HartnollTurok.odd_automorphic_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BilliardBound.HeckeWave.fe' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -183,4 +196,4 @@
 'RH.BilliardBound.whittaker_ode_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.gauss_kuzmin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.LadderBridge.hyG_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 26047 MB, largest Lean process 10332 MB, 18 s compiling, done
+memguard: lowest available 14970 MB, largest Lean process 7273 MB, 9 s compiling, done

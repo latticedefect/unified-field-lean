@@ -7364,3 +7364,19 @@ Lean: `Vendor/Whole/Dec29/StrongBSD/CasselsTate.lean`, `RH.StrongBSD.CasselsTate
 **What it teaches.** The toric code's degeneracy `n² = |e| · |m|` and the squareness of Ш are one statement: a perfect alternating pairing has a Lagrangian, half of the group, and the whole is that half times its dual. In the arithmetic reading, `L` is an electric sector of Ш, and `Ш/L ≅ L^∨` is the magnetic one. Read through strong BSD, the leading coefficient `L*(E, 1)`, divided by the local and geometric factors, is a perfect square.
 
 **Triviality, and what it does not say.** `card_orth` and `exists_lagrangian` are the content. `sha_isSquare` needs the pairing, which is `CasselsTatePairing` here and OpenAI's theorem in their Lean. Not here: `Ш ≅ M × M` (OpenAI's `Double`), the construction of the Cassels–Tate pairing.
+
+## 233. A closed cycle of the billiard turns the discriminant round zero, first era minus second plus third, 2026-12-29
+
+Tom: "yeah dude the whole point is the physics=number theory", "so serach for it", "use use the lean mcp to serach properly". `Vendor/Whole/Dec29/EraKnot/LogDelta.lean`, `Words.lean`, `EraKnot.lean`, `RH.EraKnot`, 16 theorems in `Axioms.lean`, standard, built under memguard. Shown in the billiard section of the Hartnoll page.
+
+**What was there**, found with `lean_local_search` and `lean_tree_search`. `orbitClasses` (the closed orbits of the era map are the primitive hyperbolic classes of `SL₂(ℤ)`), `Am`, `Pm`, `cq`, `mob_orbit`, `dn_orbit`, `PerT` (`RH.GravityLaw.ClassicalLimit`); `epochs` and `epochs_eq` (`GaussErgodic`); the cycle `x² = ax + a` (`bkl_cycle`); in Mathlib `eta_comp_eq_csqrt_I_inv`, `discriminant_eq_q_prod`, `discriminant_eq_E₄_cube_sub_E₆_sq`. No Rademacher function, no Dedekind sum, no logarithm of `Δ`.
+
+**In Lean.**
+- `logD`, `exp_logD`, `logD_cont`; `logD_T`, **`logD_S`** (the constant from `τ = i`), **`logD_R`**.
+- `Pos`, `Turns`, **`Turns.mul`**, `turns_T`, `turns_R`, `turns_pair`, **`turns_Pm`**, `Turns.unique`.
+- `Winds`, `Winds.unique`, `Winds.closed`; `Axis`, `Axis.cycle_closed`, **`Axis.cycle_winds`**; `Axis.trefoil`, `Axis.off_trefoil`.
+- `eraLen`, `axis_of_cycle`, **`era_knot`**, `odd_cycle`, `two_eras`.
+
+**What it teaches.** An epoch near the bang is a shear of the lattice, and a shear is one turn of `log Δ`. The two shears turn it opposite ways, and the eras alternate between them; so the history of a cycle is read by the modular form as an alternating sum. The dynamics needs all the digits; `Δ` keeps one number of them, and that number belongs to the class in the modular group.
+
+**Triviality, and what it does not say.** The alternating sum is not put in: `Winds` speaks of a continuous logarithm along the path of lattices and determines the number (`Winds.unique`), and the path is the geodesic of the cycle's matrix (`axis_of_cycle`). `two_eras` shows that every whole number from `0` up occurs. **Check.** For twelve cycles of two to six eras: the turns of `g₄³ − g₆²` counted along the path, and Gauss's integral of the path with a trefoil, both equal to the alternating sum. (With the path as it is, four of the integrals came out wrong at first: in a long era it runs within `10⁻³` and less of the knot, nearer than the polygons were exact. Drawn out of the cusp, or with finer polygons, they agree.) **Not here:** that the turns are the linking number with the trefoil (Ghys 2007), for which `gaussLink` of a curve with the trefoil has to be compared with the turns of `g₄³ − g₆²`.

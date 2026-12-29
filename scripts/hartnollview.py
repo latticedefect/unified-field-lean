@@ -33,7 +33,8 @@ CITED = [('Dec24/GravityLaw/BianchiNine/Walls', ['walls_betaOf', 'reflect_curvWa
          ('Dec28/CollatzTable/TwoThreeFive', ['table_is_half_modular', 'two_three_hyperbolic_iff', 'spherical_primes_unique', 'icosahedral_orbifold_order', 'herschfeld_five', 'gap_five_no_cycle', 'nontrivial_cycle_gap_ge_seven',
                                               'two_three_five_cell_and_klein', 'two_three_five_galois_bridge']),
                            ('Dec22/HartnollAdelic/AE3Walls', ['ae3_walls']), ('Dec22/HartnollAdelic/ScatteringJoin', ['ymRenorm_zero_iff_resonance']),
-         ('Dec28/FreeBoundary/EpochsNotFree', ['epoch_not_free'])]
+         ('Dec28/FreeBoundary/EpochsNotFree', ['epoch_not_free']), ('Dec24/GravityLaw/ClassicalLimit/OrbitClasses', ['orbitClasses']),
+         ('Dec29/EraKnot/LogDelta', ['logD_T', 'logD_R']), ('Dec29/EraKnot/Words', ['turns_Pm']), ('Dec29/EraKnot/EraKnot', ['era_knot', 'two_eras', 'odd_cycle', 'trefoil', 'off_trefoil'])]
 
 HPAPERS = [
     dict(key='hartnoll2025primongas', title='The conformal primon gas at the end of time', who='Hartnoll, Yang', arxiv='2502.02661',
@@ -146,6 +147,7 @@ __STORY__
   <p class="lede">In the Lean the return map of the flow to the wall x = 0 is conjugate to the two-sided BKL map (a clause of {{billiard_ergodic}}), which steps u ↦ u − 1 inside an era and u ↦ 1/(u − 1) to the
   next, and for almost every history the share of eras with k epochs tends to log₂(1 + 1/(k(k + 2))), the Gauss–Kuzmin law ({{era_frequency}}). Read on the table, and not a Lean statement: two bounces on the
   straight walls compose to a translation z ↦ z ± 1, the step inside an era, and a long era is a long climb into the cusp before the ball comes back to the circle.</p>
+  __KNOT__
 </section>
 
 <section id="wave-s">
@@ -241,6 +243,8 @@ __STORY__
     <li><b>Their table, in the kernel.</b> The first column of the adelic sigma model's Table 1 at p = 3 is a list of kernel values (12 in {{eichler_link_six}}, −156 and 6252 in <span class="mono">heckeTr_eight_three</span> and <span class="mono">heckeTr_fourteen_three</span>).</li>
     <li><b>Their numerical table, predicted.</b> In the veiled paper's Table 1, M2's ratio and the BKL map give the rows M3–M7 to between four and six digits ({{table_one}}): an era of one
     epoch, one of two, then an era of eleven with a magnetic bounce every other epoch ({{bkl_even}}). Their M-theory interior bounces by BKL's map.</li>
+    <li><b>A cycle of the billiard is a knot that Δ counts.</b> Round a cycle with eras of a₀, a₁, a₂, … epochs the modular discriminant turns round zero a₀ − a₁ + a₂ − … times ({{era_knot}}): the epochs near the bang are the turns of log η
+    ({{logD_T}}, {{logD_R}}). The number is Rademacher's function, and by Ghys the linking number of the cycle with the trefoil.</li>
     <li><b>Schwarzschild, then flat.</b> The Schwarzschild interior is the epoch u = 1, the curve j = 1728 ({{kasner_one}}, {{schwarzschild_j}}), and the epoch after it is the flat one, their resonant
     α = 0 ({{bkl_one}}).</li>
   </ul>
@@ -460,7 +464,7 @@ def main():
     import json
     forms = maass()
     opts = ''.join(f'<option value="{i}">{f["label"]}, r = {f["rs"][:7]}</option>' for i, f in enumerate(forms))
-    body = O.CSS + D.CSS + F.CSS + BODY.replace('__STORY__', F.STORY).replace('__SHAPE__', F.SHAPE).replace('__COVER__', F.COVER).replace('__PRIMON__', F.PRIMON).replace('__WOPTS__', opts).replace('__ROOTMAP__', rootmap()).replace('__PAPERS__', O.render(HPAPERS))
+    body = O.CSS + D.CSS + F.CSS + BODY.replace('__STORY__', F.STORY).replace('__SHAPE__', F.SHAPE).replace('__KNOT__', F.KNOT).replace('__COVER__', F.COVER).replace('__PRIMON__', F.PRIMON).replace('__WOPTS__', opts).replace('__ROOTMAP__', rootmap()).replace('__PAPERS__', O.render(HPAPERS))
     script = SCRIPT.replace('__MAASS__', json.dumps([{'label': f['label'], 'r': f['r'], 'rs': f['rs'], 'a': f['a']} for f in forms]))
     script += D.JS + F.JS
     N.build('hartnoll', 'Hartnoll and Yang', O.merge(CITED, O.cited(O.names(HPAPERS))), body, script,

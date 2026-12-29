@@ -81,6 +81,15 @@ product of two shifted zeta functions, and that its local characters never glue 
 Ramanujan's bound for the wave, the mean of `cos 2θ_p` over the primes is `−½`, the Sato–Tate value
 (`RH.PrimeLayer.mean_cos_two_theta`).
 
+## A cycle of the billiard is a knot that the discriminant counts
+
+A path of the billiard that repeats is a periodic point of the Gauss map of the eras; its matrix is `∏ (a 1; 1 0)`, `a` the number of Kasner epochs in each era, and the cycles are the hyperbolic classes of the modular group (`orbitClasses`). Such
+a cycle is a closed path of lattices (`Axis.cycle_closed`), and the discriminant `Δ` of a lattice is never zero. **Once round a cycle of `2m` eras `Δ` turns round zero exactly `a₀ − a₁ + a₂ − … − a_{2m−1}` times**
+(`RH.EraKnot.era_knot`); the cycle with eras of `a` epochs and of one gives `a − 1` (`two_eras`), and a cycle of an odd number of eras, run twice, gives `0` (`odd_cycle`). The reason is Dedekind's `log η`: of the two shears of the lattice
+that make up the eras, `z ↦ z + 1` adds one turn to `log Δ` (`logD_T`) and `z ↦ z/(z + 1)` takes one away (`logD_R`, from `logD_S`), and on matrices without negative entries the turns add up (`Turns.mul`, `turns_Pm`). The number is
+Rademacher's function. Since `1728 Δ = g₄³ − g₆²` (`Axis.trefoil`), the path `(g₄, g₆)` never meets the curve where the cube is the square (`Axis.off_trefoil`), whose link is the trefoil. That the number of turns is the linking number of the cycle with
+the trefoil is Ghys's theorem (2007) and is not proved here; Gauss's integral (`gaussLink`), added up for twelve cycles, gives it. Lean: [EraKnot](../../Vendor/Whole/Dec29/EraKnot/).
+
 ## No mass escapes to the cusp
 
 Soundararajan's theorem is proved for the odd Hecke waves of the table: the mass of a wave above height `Y` is at most
