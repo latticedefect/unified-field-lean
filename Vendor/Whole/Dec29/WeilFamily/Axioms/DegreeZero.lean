@@ -1,0 +1,56 @@
+import Vendor.Whole.Dec29.WeilFamily.DegreeZero
+
+/-! The axioms of `DegreeZero.lean`, on our pin. -/
+
+#print axioms RH.WeilFamily.unit_comp_unit_compIso'_inv
+#print axioms RH.WeilFamily.bk_sq
+#print axioms RH.WeilFamily.bk_tri
+#print axioms RH.WeilFamily.bk_comp3
+#print axioms RH.WeilFamily.bk_fst
+#print axioms RH.WeilFamily.bk_chain
+#print axioms RH.WeilFamily.bk_const
+#print axioms RH.WeilFamily.bk_nat
+#print axioms RH.WeilFamily.bk_eqv
+#print axioms RH.WeilFamily.bk_assoc_trans
+#print axioms RH.WeilFamily.bk_sigma
+#print axioms RH.WeilFamily.bk_crux
+#print axioms RH.WeilFamily.bk_map3
+#print axioms RH.WeilFamily.bk_map2
+#print axioms RH.WeilFamily.secRestr_congr
+#print axioms RH.WeilFamily.smallEtaleBaseChangeLift_left_fst
+#print axioms RH.WeilFamily.secRestr_naturality
+#print axioms RH.WeilFamily.map_comp_secRestr
+#print axioms RH.WeilFamily.secRestr_comp_restrC
+#print axioms RH.WeilFamily.evH_mk₀
+#print axioms RH.WeilFamily.evH_bijective
+#print axioms RH.WeilFamily.evH_comp_mk₀
+#print axioms RH.WeilFamily.constantSheafAdj_unit_map
+#print axioms RH.WeilFamily.constIso_unit
+#print axioms RH.WeilFamily.secRestr_oneZ
+#print axioms RH.WeilFamily.evH_fibreEndo
+#print axioms RH.WeilFamily.fibLift_snd
+#print axioms RH.WeilFamily.fibLift_fst
+#print axioms RH.WeilFamily.fibLift_comp_map
+#print axioms RH.WeilFamily.fibStage_compat
+#print axioms RH.WeilFamily.toPresheafFiber_germCmp
+#print axioms RH.WeilFamily.germCmp_naturality
+#print axioms RH.WeilFamily.toPresheafFiber_stalkEndo
+#print axioms RH.WeilFamily.fibLift_frob
+#print axioms RH.WeilFamily.germCmp_equivariant
+#print axioms RH.WeilFamily.mateEquiv_app_eq
+#print axioms RH.WeilFamily.baseChangeComp'_inv_left_fst
+#print axioms RH.WeilFamily.toPresheafFiber_stalkSec
+#print axioms RH.WeilFamily.stalkSec_bijective
+#print axioms RH.WeilFamily.baseChange_lift_eq
+#print axioms RH.WeilFamily.secRestr_baseChange
+#print axioms RH.WeilFamily.germCmp_eq
+#print axioms RH.WeilFamily.germCmp_bijective
+#print axioms RH.WeilFamily.evH_ofBijective_symm
+#print axioms RH.WeilFamily.isPullback_gW
+#print axioms RH.WeilFamily.psiW_comp_fW
+#print axioms RH.WeilFamily.degreeZeroFrobenius
+#print axioms RH.WeilFamily.stalkLevelExt_of_two_ne_zero
+#print axioms RH.WeilFamily.stalkLevelExt
+#print axioms RH.WeilFamily.exists_monodromy_rep_frobenius
+#print axioms RH.WeilFamily.towerSum_eq_pointSum_sym10_unconditional
+#print axioms RH.WeilFamily.degreeZeroComparison
