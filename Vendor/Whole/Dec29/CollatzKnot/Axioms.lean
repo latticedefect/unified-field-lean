@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec29.CollatzKnot.CollatzKnot
+import Vendor.Whole.Dec29.CollatzKnot.Length
 
 /-! The axioms of the Collatz patterns as closed orbits of the billiard (`RH.CollatzKnot`). -/
 
@@ -23,3 +24,30 @@ import Vendor.Whole.Dec29.CollatzKnot.CollatzKnot
 #print axioms RH.CollatzKnot.cycle_iff_of_bword
 #print axioms RH.CollatzKnot.every_word_is_a_pattern
 #print axioms RH.CollatzKnot.test_words
+
+-- the length against the gap (Length.lean)
+#print axioms RH.CollatzKnot.patGap_head
+#print axioms RH.CollatzKnot.rotate_gap
+#print axioms RH.CollatzKnot.gcd_rotate
+#print axioms RH.CollatzKnot.loopDen_rotate
+#print axioms RH.CollatzKnot.bword_transpose
+#print axioms RH.CollatzKnot.trace_bwordL
+#print axioms RH.CollatzKnot.bwordL_time_reversal
+#print axioms RH.CollatzKnot.pair_reversed
+#print axioms RH.CollatzKnot.pair_words
+#print axioms RH.CollatzKnot.pair_counts
+#print axioms RH.CollatzKnot.pair_dedekind
+#print axioms RH.CollatzKnot.pair_loop
+#print axioms RH.CollatzKnot.no_trace_dedekind_criterion
+#print axioms RH.CollatzKnot.mobR_mul
+#print axioms RH.CollatzKnot.minkowski_word
+#print axioms RH.CollatzKnot.fixPt_pos
+#print axioms RH.CollatzKnot.mobR_fixPt
+#print axioms RH.CollatzKnot.minkowski_loop
+#print axioms RH.CollatzKnot.minkowski_scaling
+#print axioms RH.CollatzKnot.mob_near_fix
+#print axioms RH.CollatzKnot.rholo_eq
+#print axioms RH.CollatzKnot.corner_one
+#print axioms RH.CollatzKnot.rholo_three
+#print axioms RH.CollatzKnot.corner_three
+#print axioms RH.CollatzKnot.one_family

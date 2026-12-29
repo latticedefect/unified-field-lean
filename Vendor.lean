@@ -15619,6 +15619,7 @@ import Vendor.Whole.Dec28.ArkaniHamed.BlockFlipsFour
 import Vendor.Whole.Dec29.DedekindSum.Reciprocity
 import Vendor.Whole.Dec29.DedekindSum.Formula
 import Vendor.Whole.Dec29.CollatzKnot.CollatzKnot
+import Vendor.Whole.Dec29.CollatzKnot.Length
 import Vendor.Whole.Dec29.DrumWalls.DrumWalls
 import Vendor.Whole.Dec29.DrumWalls.NodesBlock
 import Vendor.Whole.Dec29.DrumWalls.ShearTurns

@@ -6525,3 +6525,11 @@ moments of that measure and the cut tower is its Gauss rule, ranks `3, 7, 11, �
 
 **What it says.** The rank of the throat is the shift of the Mellin variable: `v^{(n−1)/2}` moves the critical-line Gamma factor from
 `Γ(¼ + it/2)` to `Γ(n/4 + it/2)`. Every rank is closed by one identity.
+
+### 10.278 The 29th: the billiard word against the gap
+
+Tom: "Length against the gap", "Look for an identity tying the billiard word's trace and Dedekind sum to S mod 2^K − 3^m". `Vendor/Whole/Dec29/CollatzKnot/Length.lean` (47 theorems, standard axioms; join 276).
+
+No identity takes the billiard word's trace and Dedekind sum to `S mod 2^K − 3^m`. The order of the turn about the cusp, `D/gcd(D, S)`, is the same for every rotation of the pattern (`loopDen_rotate`), so it belongs to the closed orbit. But reading a pattern backwards is running its billiard orbit backwards (`bword_transpose`, `bwordL_time_reversal`), which keeps the trace, the corner `c`, the Dedekind sum and the knot, and `101001000` and `000100101` have turn orders 485 and 97 with all of those equal (`pair_loop`, `no_trace_dedekind_criterion`). What does carry `S` is Minkowski's function: under its two functional equations, taken as a named statement, it turns the billiard's shears into the binary steps, so the orbit's fixed point goes to `C₁/(2^K − 1)` (`minkowski_loop`), and the matrices `(q 1; 0 2)`, `(1 0; 0 2)` give that corner at `q = 1` and the Collatz corner of the pattern read backwards at `q = 3` (`one_family`). The orbit's length enters only through the scaling at its fixed point, `λ²` against `2^K` (`minkowski_scaling`, `mob_near_fix`).
+
+**What it says.** The cycle test is not a function of what Dedekind's formula sees. It is invariant under rotating the orbit, not under reversing it, and it lives in Minkowski's image of the orbit, the binary point, deformed from `q = 1` to `q = 3`.
