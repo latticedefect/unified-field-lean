@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec29.AmplituhedronCodes.NullGrassmannian
 import Vendor.Whole.Dec29.AmplituhedronCodes.Glue
 import Vendor.Whole.Dec29.AmplituhedronCodes.Defects
+import Vendor.Whole.Dec29.AmplituhedronCodes.SmallCodes
 
 #print axioms RH.AmplituhedronCodes.card_ball
 #print axioms RH.AmplituhedronCodes.perfect_of_card
@@ -48,3 +49,10 @@ import Vendor.Whole.Dec29.AmplituhedronCodes.Defects
 #print axioms RH.AmplituhedronCodes.e8_cells_lose
 #print axioms RH.AmplituhedronCodes.golay_cells_lose
 #print axioms RH.AmplituhedronCodes.glued_cells_lose
+#print axioms RH.AmplituhedronCodes.rep3_perfect
+#print axioms RH.AmplituhedronCodes.four_signs
+#print axioms RH.AmplituhedronCodes.four_split
+#print axioms RH.AmplituhedronCodes.ham15_dist
+#print axioms RH.AmplituhedronCodes.ham15_perfect
+#print axioms RH.AmplituhedronCodes.sixteen_signs
+#print axioms RH.AmplituhedronCodes.ones_ham15

@@ -6611,6 +6611,7 @@ The amplituhedron page now has the three together: click the signs of 8 or 24 br
 
 **What it says.** The tiling, the gluing and the defect are one arithmetic of `𝔽₂` on the amplituhedron: the codes that tile its signs are the rules under which glued cells keep their defects, one free move at a time.
 
+
 ### 10.287 The 29th: the throat's point on the Arkani-Hamed page
 
 Tom: "add the throat point to the arkanihamed page". `arkanihamed.html`, section "The throat is a point of the shape" (`scripts/arkanihamedview.py`),
@@ -6621,3 +6622,12 @@ moments (`throat_point`) and its row of signs has exactly `k` flips (`throat_fli
 weights, the entries of `Y` against the tower's moments, the row of signs and its word, with a self-check (passed at ranks 1, 2, 3, 8, 16, 24,
 `k = 0 … 4`). A row added to "Unwinding the Amplituhedron in Binary" in the paper table; the page's status line in `viewer_nav.py`. The page cites
 73 theorems, all on the standard axioms (`arkanihamed.axioms.out`, 8 new).
+
+### 10.288 The 29th: the smaller tilings, and the cell's defect sorted
+
+Tom: "don't we have smaller gram?", "binary codes can you show". `Vendor/Whole/Dec29/AmplituhedronCodes/SmallCodes.lean` (7 theorems with `#print axioms`, standard axioms; join 287); the amplituhedron page now has 4, 8, 16 and 24 brackets.
+
+The amplituhedron's cells with at most one flip tile its sign space not only at 8 brackets: at every power of two, by the Hamming codes. At 16 brackets Hamming's `[15, 11, 3]` does it, `2048 · 16 = 2¹⁵`, its distance counted by the kernel over all 2048 words (`ham15_perfect`, `sixteen_signs`). At 4 brackets the code is `{000, 111}` (`rep3_perfect`, `four_signs`), and the four letters can be read as the ways of four copies of one cell of `Gr(2, 4)`: the 14 words that are not constant are the cell's defect, and the tiling sorts them into 6 within one change of agreeing and 8 within one change of alternating (`four_split`).
+
+**What it says.** The smallest tiling of the amplituhedron's signs is the defect of its smallest cell.
+

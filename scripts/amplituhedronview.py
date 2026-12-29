@@ -4,7 +4,7 @@
 Tom 2026-12-28: "All four, BSD first". The amplituhedron's definition and what positivity gives; the polygon, whose form does not depend on how it is cut;
 the wavefunction whose residue is the amplitude; the cosmohedron, built here from the inequalities in the Lean; the associahedron's faces counted against
 an integral; and what is missing. Tom 2026-12-29: "add the tiling and the gluing to the amplituhedron viewer page", "you should be also able to link it
-to the defects on the amplitudedron": the binary code tiled by the Hamming and Golay codes, gluing two legs of a self-dual code, and the cell defect with
+to the defects on the amplitudedron", "binary codes can you show": the binary code tiled by the repetition, Hamming and Golay codes at 4, 8, 16, 24 brackets, gluing two legs of a self-dual code, and the cell defect with
 those codes as the rule (Dec29/AmplituhedronCodes). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
 /usr/bin/python3; `--axioms` asks Lean again."""
 import notepage as N
@@ -26,8 +26,9 @@ CITED = [('Dec25/PositiveGeometry/Amplituhedron', ['posData_moment', 'finrank_of
          ('Dec29/AmplituhedronCodes/NullGrassmannian', ['gauge_null_iff', 'golay_gauge', 'ham_gauge', 'det_eq_compl', 'golayA_det', 'abjm_vertex_null', 'vertex_angles']),
          ('Dec29/AmplituhedronCodes/Glue', ['glue_selfOrth', 'finrank_le_inf_legs', 'finrank_glue_ge', 'glue_selfDual', 'finrank_glue', 'golay_glue']),
          ('Dec26/GrassmannCluster/Seam', ['halves_D4', 'glue_root_counts']),
-         ('Dec28/CellDefect/Glue', ['four_words', 'disagree_cell', 'agree_glue']), ('Dec28/CellDefect/Shared', ['code_lose']),
-         ('Dec29/AmplituhedronCodes/Defects', ['e8_cells_lose', 'golay_cells_lose', 'glued_cells_lose'])]
+         ('Dec28/CellDefect/Glue', ['four_words', 'fourteen', 'disagree_cell', 'agree_glue']), ('Dec28/CellDefect/Shared', ['code_lose']),
+         ('Dec29/AmplituhedronCodes/Defects', ['e8_cells_lose', 'golay_cells_lose', 'glued_cells_lose']),
+         ('Dec29/AmplituhedronCodes/SmallCodes', ['rep3_perfect', 'four_signs', 'four_split', 'ham15_perfect', 'sixteen_signs', 'ones_ham15'])]
 
 BODY = r'''
 <style>:root{--s3:#00b894} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888}} :root[data-theme="dark"]{--s3:#00a888} #poly,#cosmo{touch-action:none;cursor:grab;user-select:none}</style>
@@ -96,11 +97,12 @@ BODY = r'''
   <h2>The binary code, and the Hamming and Golay codes</h2>
   <p class="lede">Arkani-Hamed, Thomas and Trnka described the amplituhedron "in binary": a point is read by the signs of one row of brackets, and it has exactly k changes of sign. On the tree's amplituhedron that is a theorem for m = 2 and m = 4 ({{flips_two}}, {{flips_four}}). Write each sign as 0 or 1 and mark where neighbours differ: that is the
   <b>flip word</b>, and the number of flips is its weight ({{nflips_eq_wt}}), so a point's flip word has weight k ({{amplituhedron_word_two}}). For m = 1 their cells are exactly the flip words of weight k (arXiv:1704.05069, (7.1)).</p>
-  <p class="lede">The cells with few flips form a ball around the all-plus signs. A linear code whose balls fill the space with no overlap tiles it ({{perfect_of_card}}, {{card_ball}}). With 8 brackets the Hamming code does, 16 · 8 = 2⁷ ({{ham7_perfect}}); with 24 the Golay code, 4096 · 2048 = 2²³, its distance read off the tree's minimum weight ({{golay23_dist}}, {{golay23_perfect}}). So every row of signs is a cell with at most one flip (three for 24), re-signed by a word whose flips are a codeword, and that codeword is unique ({{eight_signs}}, {{resign_eight}}, {{twentyfour_signs}}, {{resign_twentyfour}}). Click the signs:</p>
-  <div class="controls"><button class="btn on" id="c8" type="button">8 brackets, Hamming</button><button class="btn" id="c24" type="button">24 brackets, Golay</button><button class="btn" id="crand" type="button">random signs</button><button class="btn" id="cpar" type="button">parity (−1)ᵃ</button></div>
+  <p class="lede">The cells with few flips form a ball around the all-plus signs. A linear code whose balls fill the space with no overlap tiles it ({{perfect_of_card}}, {{card_ball}}). With 8 brackets the Hamming code does, 16 · 8 = 2⁷ ({{ham7_perfect}}); with 24 the Golay code, 4096 · 2048 = 2²³, its distance read off the tree's minimum weight ({{golay23_dist}}, {{golay23_perfect}}). So every row of signs is a cell with at most one flip (three for 24), re-signed by a word whose flips are a codeword, and that codeword is unique ({{eight_signs}}, {{resign_eight}}, {{twentyfour_signs}}, {{resign_twentyfour}}).</p>
+  <p class="lede">The same holds at every power of two brackets, by the Hamming codes of length 2<sup>r</sup> − 1. At 4 brackets the code is {000, 111} ({{rep3_perfect}}, {{four_signs}}), and the four letters can be the ways of four copies of one cell: the 14 words that are not constant are the cell's defect ({{fourteen}}), and the tiling splits them into 6 within one change of agreeing and 8 within one change of alternating ({{four_split}}). At 16 brackets the code is Hamming's [15, 11, 3], 2048 · 16 = 2¹⁵, its distance counted over all 2048 words ({{ham15_perfect}}, {{sixteen_signs}}). Click the signs:</p>
+  <div class="controls"><button class="btn" id="c4" type="button">4 brackets, repetition</button><button class="btn on" id="c8" type="button">8 brackets, Hamming</button><button class="btn" id="c16" type="button">16 brackets, Hamming [15, 11]</button><button class="btn" id="c24" type="button">24 brackets, Golay</button><button class="btn" id="crand" type="button">random signs</button><button class="btn" id="cpar" type="button">parity (−1)ᵃ</button></div>
   <div class="card" id="signs" style="overflow-x:auto"></div>
   <div class="card" id="tile"></div>
-  <p class="lede">The paper's parity, Z<sub>a</sub> ↦ (−1)<sup>a</sup> Z<sub>a</sub>, adds the all-ones word to the flip word, k ↦ N − k ({{parity_flips}}), and the all-ones word is in both codes ({{ones_ham7}}, {{ones_golay23}}), so parity maps the tiling to itself. Put the deleted coordinate back as a parity bit and these are the tree's codes of E₈ and of the Golay lattice ({{ham7_extend}}, {{golay23_extend}}; E₈ by Construction A, {{constructionA_e8}}). With 9 particles and k ≤ 1, or 25 and k ≤ 3, the amplituhedron's points sit at the centres of their tiles ({{amplituhedron_leader_nine}}, {{amplituhedron_leader_twentyfive}}).</p>
+  <p class="lede">The paper's parity, Z<sub>a</sub> ↦ (−1)<sup>a</sup> Z<sub>a</sub>, adds the all-ones word to the flip word, k ↦ N − k ({{parity_flips}}), and the all-ones word is in every one of these codes ({{ones_ham7}}, {{ones_ham15}}, {{ones_golay23}}), so parity maps the tiling to itself. Put the deleted coordinate back as a parity bit and these are the tree's codes of E₈ and of the Golay lattice ({{ham7_extend}}, {{golay23_extend}}; E₈ by Construction A, {{constructionA_e8}}). With 9 particles and k ≤ 1, or 25 and k ≤ 3, the amplituhedron's points sit at the centres of their tiles ({{amplituhedron_leader_nine}}, {{amplituhedron_leader_twentyfive}}).</p>
   <p class="note">That every flip word of weight k is read by some point is not proved for m ≥ 2; the paper leaves it open.</p>
 </section>
 
@@ -206,18 +208,24 @@ const mask = r => r.reduce((m, b, j) => m | (b << j), 0), pc = x => { let c = 0;
 const span = G => { const R = G.map(mask), W = []; for (let c = 0; c < 1 << R.length; c++){ let w = 0; R.forEach((r, i) => { if (c >> i & 1) w ^= r; }); W.push(w); } return W; };
 const E8W = span(HAMG), GOLW = span(GOLG);
 // the punctured codes: Hamming = E8 code less coordinate 0; Golay23 = Golay less coordinate 23
-const H7 = [...new Set(E8W.map(w => w >> 1))], G23 = [...new Set(GOLW.map(w => w & ((1 << 23) - 1)))];
+const H7 = [...new Set(E8W.map(w => w >> 1))], G23 = [...new Set(GOLW.map(w => w & ((1 << 23) - 1)))], REP3 = [0, 7];
+// Hamming [15, 11]: ham15Mask of SmallCodes.lean
+const H15 = (() => { const R = [24577, 20482, 12292, 18440, 10256, 6176, 28736, 26752, 22784, 14848, 31744], W = []; for (let c = 0; c < 2048; c++){ let w = 0; R.forEach((r, i) => { if (c >> i & 1) w ^= r; }); W.push(w); } return W; })();
+const CODES = {4: [REP3, 1, 'repetition'], 8: [H7, 1, 'Hamming'], 16: [H15, 1, 'Hamming [15, 11]'], 24: [G23, 3, 'Golay']};
+const DIST = Object.fromEntries(Object.entries(CODES).map(([n, [C]]) => [n, Math.min(...C.filter(w => w).map(pc))]));
+const BALL = (N, t) => { let s = 0; for (let i = 0; i <= t; i++) s += choose(N, i); return s; };
 let CM = 8, SG = [0, 0, 1, 1, 1, 0, 0, 0];
 function flipOf(s){ let f = 0; for (let i = 0; i + 1 < s.length; i++) if (s[i] !== s[i + 1]) f |= 1 << i; return f; }
-function drawCode(){ $('c8').classList.toggle('on', CM === 8); $('c24').classList.toggle('on', CM === 24); const N = CM - 1, C = CM === 8 ? H7 : G23, t = CM === 8 ? 1 : 3, f = flipOf(SG);
+function drawCode(){ [4, 8, 16, 24].forEach(n => $('c' + n).classList.toggle('on', CM === n)); const N = CM - 1, [C, t, nm] = CODES[CM], f = flipOf(SG);
   let best = null, cnt = 0; for (const c of C){ const d = pc(f ^ c); if (d <= t){ cnt++; best = c; } }
   const s0 = SG.slice(); { let e = 0; for (let i = 0; i < CM; i++){ if (i > 0 && (best >> (i - 1) & 1)) e ^= 1; s0[i] ^= e; } }
   const sg = b => b ? '−' : '+', bits = (x, n) => Array.from({length: n}, (_, i) => x >> i & 1 ? '1' : '0').join('');
   $('signs').innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:4px">${SG.map((b, i) => `<button class="btn${b ? '' : ' on'}" data-i="${i}" type="button" style="min-width:2.2em;padding:4px 6px">${sg(b)}</button>`).join('')}</div><p class="note" style="margin:8px 0 0">The signs of ${CM} brackets ⟨Y Z₀ Zⱼ⟩. Click one to turn it over.</p>`;
   $('signs').querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { SG[+b.dataset.i] ^= 1; drawCode(); }));
-  $('tile').dataset.unique = cnt; $('tile').dataset.hok = HOK; $('tile').innerHTML = `<div class="kv"><span>flip word</span><b class="mono">${bits(f, N)}</b><span>flips k</span><b>${pc(f)}</b><span>the ${CM === 8 ? 'Hamming' : 'Golay'} word within ${t}</span><b class="mono">${bits(best, N)}</b><span>codewords within ${t}</span><b>${cnt}</b><span>the cell, re-signed</span><b class="mono">${s0.map(sg).join(' ')}</b><span>its flips</span><b>${pc(f ^ best)}</b></div>
-    <p class="note" style="margin:10px 0 0">${CM === 8 ? (HOK ? `All 128 flip words checked here: each has exactly one Hamming word within one flip (${H7.length} words, ${H7.length} · 8 = 128).` : 'The check over the 128 flip words failed.') : `The ${G23.length} Golay words are at distance at least ${GMIN} from each other, so the balls of radius 3 do not overlap, and ${G23.length} · 2048 = ${num(G23.length * 2048)} = 2²³ fills the space.`}</p>`; }
+  $('tile').dataset.unique = cnt; $('tile').dataset.hok = HOK; $('tile').innerHTML = `<div class="kv"><span>flip word</span><b class="mono">${bits(f, N)}</b><span>flips k</span><b>${pc(f)}</b><span>the ${nm} word within ${t}</span><b class="mono">${bits(best, N)}</b><span>codewords within ${t}</span><b>${cnt}</b><span>the cell, re-signed</span><b class="mono">${s0.map(sg).join(' ')}</b><span>its flips</span><b>${pc(f ^ best)}</b></div>
+    <p class="note" style="margin:10px 0 0">${CM === 8 ? (HOK ? `All 128 flip words checked here: each has exactly one Hamming word within one flip (${H7.length} words, ${H7.length} · 8 = 128).` : 'The check over the 128 flip words failed.') : `The ${num(C.length)} ${nm} words are at distance at least ${DIST[CM]} from each other, so the balls of radius ${t} do not overlap, and ${num(C.length)} · ${num(BALL(N, t))} = ${num(C.length * BALL(N, t))} = 2<sup>${N}</sup> fills the space.`}${CM === 4 ? ' Read the four letters as the ways of four copies of a cell: + + + + and − − − − are the copies that agree.' : ''}</p>`; }
 const GMIN = Math.min(...G23.filter(w => w).map(pc)), HOK = (() => { for (let f = 0; f < 128; f++){ if (H7.filter(c => pc(f ^ c) <= 1).length !== 1) return false; } return true; })();
+$('c4').addEventListener('click', () => { CM = 4; SG = [0, 1, 1, 0]; drawCode(); }); $('c16').addEventListener('click', () => { CM = 16; SG = Array.from({length: 16}, (_, i) => i > 3 && i < 9 ? 1 : 0); drawCode(); });
 $('c8').addEventListener('click', () => { CM = 8; SG = [0, 0, 1, 1, 1, 0, 0, 0]; drawCode(); }); $('c24').addEventListener('click', () => { CM = 24; SG = Array.from({length: 24}, (_, i) => i > 7 && i < 15 ? 1 : 0); drawCode(); });
 $('crand').addEventListener('click', () => { SG = SG.map(() => Math.random() < .5 ? 1 : 0); drawCode(); }); $('cpar').addEventListener('click', () => { SG = SG.map((b, i) => b ^ (i & 1)); drawCode(); });
 

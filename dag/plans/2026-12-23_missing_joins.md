@@ -8880,3 +8880,23 @@ sequence checked. Li's criterion and Weil positivity are proved in the tree in t
 `P2MW.S_ConnesRZFrontier_weilPositive_iff_mathlib_RH`); Formal Conjectures' versions sum over zeros with positive imaginary part without multiplicity,
 so the bridge needs summability over that set and, for Li, one zero with `(1 − 1/ρ)ⁿ ≠ 1` at each `n` (the tree has Hardy's theorem,
 `Vendor/Nov05/Hardy.lean`, and the zero count `xi_zeroCount`). Artin's primitive root conjecture needs Hooley's theorem.
+
+## 287. The smaller tilings: 4 brackets by the repetition code (the cell's own defect), 16 by Hamming `[15, 11, 3]`, 2026-12-29
+
+Tom: "don't we have smaller gram?", "binary codes can you show". `Vendor/Whole/Dec29/AmplituhedronCodes/SmallCodes.lean`, `RH.AmplituhedronCodes`,
+7 theorems with `#print axioms` (`Axioms.lean`), standard, built under memguard; page `amplituhedron.html#code-s`, buttons for 4, 8, 16, 24 brackets.
+
+**What was there.** Join 282: `perfect_of_card`, the tilings at 8 and 24 brackets. `RH.CellDefect.fourteen`: the 14 words of four ways that are not one
+letter four times. The tree's mask counting (`maskGen`, `spanMask`, `forall_wt_of_masks`, `forall_of_count`, from `CodeLadder`).
+
+**In Lean.** **`rep3_perfect`**, **`four_signs`**: `{000, 111}` tiles the flip words of 4 brackets, `2 · 4 = 2³`. **`four_split`**: of the 14
+non-constant words of four ways, 6 are within one change of agreeing and 8 within one change of alternating. **`ham15_perfect`**, **`sixteen_signs`**:
+Hamming `[15, 11, 3]` (`ham15Gen`, systematic, `P` the eleven words of weight at least 2) tiles 16 brackets, `2048 · 16 = 2¹⁵`, its distance by a kernel
+count over the 2048 masks (`ham15_support`, `ham15_dist`); **`ones_ham15`**: the parity of §11 is again a codeword.
+
+**What it teaches.** The tiling is not special to 8 and 24: the cells with at most one flip tile the sign space at every power of two brackets, and the
+cells with at most three at 24 (Golay; with the Hamming codes these are all the nontrivial perfect binary codes, a theorem of Tietäväinen and van Lint, cited).
+At the smallest case the four letters are the ways of four copies of the cell, and the tiling is the cell's defect sorted: the copies agree, or are one change
+from agreeing (6 words), or one change from alternating (8 words).
+
+**Triviality.** `rep3_perfect` and `four_split` are checks over 8 and 16 words; the point is that `perfect_of_card` covers every size with the same proof.

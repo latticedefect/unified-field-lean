@@ -15810,4 +15810,5 @@ import Vendor.Whole.Dec29.AmplituhedronCodes.FlipTiling
 import Vendor.Whole.Dec29.AmplituhedronCodes.NullGrassmannian
 import Vendor.Whole.Dec29.AmplituhedronCodes.Glue
 import Vendor.Whole.Dec29.AmplituhedronCodes.Defects
+import Vendor.Whole.Dec29.AmplituhedronCodes.SmallCodes
 import Vendor.Whole.Dec29.AmplituhedronCodes.Axioms

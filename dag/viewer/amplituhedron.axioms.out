@@ -16,6 +16,7 @@
 -- module Vendor/Whole/Dec29/AmplituhedronCodes/FlipTiling.lean 4ee7fddaae630fdc
 -- module Vendor/Whole/Dec29/AmplituhedronCodes/Glue.lean 9ec88e204923d77b
 -- module Vendor/Whole/Dec29/AmplituhedronCodes/NullGrassmannian.lean e598582ff871762c
+-- module Vendor/Whole/Dec29/AmplituhedronCodes/SmallCodes.lean 0e7687bc95a2fbc6
 'RH.PositiveGeometry.posData_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.finrank_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.bracket_four_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -73,10 +74,17 @@
 'RH.GrassmannCluster.halves_D4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.glue_root_counts' depends on axioms: [propext]
 'RH.CellDefect.four_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CellDefect.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CellDefect.disagree_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CellDefect.agree_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CellDefect.code_lose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AmplituhedronCodes.e8_cells_lose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AmplituhedronCodes.golay_cells_lose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AmplituhedronCodes.glued_cells_lose' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6739 MB, largest Lean process 5861 MB, 6 s compiling, done
+'RH.AmplituhedronCodes.rep3_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronCodes.four_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronCodes.four_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronCodes.ham15_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronCodes.sixteen_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronCodes.ones_ham15' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 8811 MB, largest Lean process 5719 MB, 3 s compiling, done
