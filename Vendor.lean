@@ -15638,3 +15638,11 @@ import Vendor.Whole.Dec29.StrongBSD.CasselsTate
 import Vendor.Whole.Dec29.StrongBSD.OAIDouble
 import Vendor.Whole.Dec29.StrongBSD.CasselsDouble
 import Vendor.Whole.Dec29.StrongBSD.Axioms
+import Vendor.Whole.Dec29.WeilShtuka.SheafTower
+import Vendor.Whole.Dec29.WeilShtuka.WeilShtuka
+import Vendor.Whole.Dec29.WeilShtuka.EichlerHalfStep
+import Vendor.Whole.Dec29.WeilShtuka.Axioms.SheafTower
+import Vendor.Whole.Dec29.WeilShtuka.Axioms.WeilShtuka
+import Vendor.Whole.Dec29.WeilShtuka.Axioms.EichlerHalfStep
+import Vendor.Whole.Dec29.WeilSums.CubicSums
+import Vendor.Whole.Dec29.WeilSums.Axioms.CubicSums
