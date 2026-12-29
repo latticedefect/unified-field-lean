@@ -1,6 +1,6 @@
 import Vendor.Whole.Dec28.DensityFabric.AllPrimes
 
-/-! The axioms of `AllPrimes.lean` (11 theorems), on our pin. -/
+/-! The axioms of `AllPrimes.lean` (12 theorems), on our pin. -/
 
 #print axioms RH.DensityFabric.zetaShift_order
 #print axioms RH.DensityFabric.differentiableAt_zetaShift
@@ -11,5 +11,6 @@ import Vendor.Whole.Dec28.DensityFabric.AllPrimes
 #print axioms RH.DensityFabric.densityL_hasProd
 #print axioms RH.DensityFabric.densityL_order
 #print axioms RH.DensityFabric.curve_density_product
+#print axioms RH.DensityFabric.rank_density_curve_frobenius
 #print axioms RH.DensityFabric.wave_density_product
 #print axioms RH.DensityFabric.density_product_tendsto_delta

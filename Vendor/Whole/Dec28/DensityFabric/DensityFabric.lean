@@ -51,21 +51,23 @@ potential is `x` (`potential_temps`): the hole of `Λ = 2√q cosh ε` for the e
   the mean charge, and its least value is `−grand t ε μ`.
 * **`grand_hecke`**, **`grand_offShell`**: with the energy `ε = −log(√q ρ)`, `grand 1 ε m = −log ρ − log(hecke d ρ − λ)` and
   `= (d − 3) log ρ − log F′(ρ)`, `F = offShell d λ` the off-shell free energy of the hole held at `λ = 2√q cosh m`.
-* **`mermin_fabric`**: so the least value of the grand functional is `log F′(ρ) − (d − 3) log ρ`, the logarithm of the force of the
-  fabric's off-shell free energy at the radius `ρ`.
+* **`mermin_fabric`**: so the least value of the grand functional is `log F′(ρ) − (d − 3) log ρ`, the logarithm of the off-shell
+  force `F′(ρ)` over `ρ^{d−3}`; **`mermin_min_eq_log_factor`**: that is `log(1 − λρ + qρ²)`, the logarithm of the Hecke factor.
 
 **What it teaches.** The density of the Hohenberg–Kohn page, the mean charge of the chemical potential's gas and the partition
 function of the fabric's hole are one formula: a right temperature over a gap of left temperatures between two holes of the fabric,
 the hole of the energy `ε` and the hole of the potential `w`. Under Ramanujan's bound the potential's hole is over-extremal, its left
-temperature `cos φ` is at most `1`, and the gap is never closed; that side is the density, with no Legendre transform. Above the
+temperature `cos φ` is at most `1`, and the gap is open at every radius off `1/√q`; that side is the density, with no Legendre
+transform. Above the
 bound the potential is real, the gap closes where the two holes are equally hot, the gas condenses there (`Hysteresis.Bose`), and the
-Legendre transform has Mermin's minimum principle, whose minimum is the logarithm of the force of the fabric's off-shell energy.
+Legendre transform has Mermin's minimum principle, whose minimum is the logarithm of the Hecke factor `1 − λρ + qρ²`, the off-shell
+force over `ρ^{d−3}`.
 
 **Triviality check.** Every identity here is algebra once the objects are lined up: `density_charge` is `charge_law` at a turned
 angle, `pairZ_real` is `exp_grand`, the temperature forms are `twoPi_tL_hole` and `potential_temps`, and `mermin` is `young` with
 `grand_eq` read as a minimum. What is new is that the same function covers the two sides of the bound, that the density is a ratio of
-the fabric's temperatures and entropies, and that the minimum of the grand functional is the off-shell energy's force. Not here: a
-minimum principle for the density itself at an imaginary potential, and the sum over all the primes.
+the fabric's temperatures and entropies, and that the minimum of the grand functional is the logarithm of the off-shell force over
+`ρ^{d−3}`. The minimum principle at an imaginary potential is `GibbsDensity.lean`, the product over all the primes `AllPrimes.lean`.
 -/
 
 set_option autoImplicit false
@@ -319,7 +321,7 @@ theorem factor_temps {q ρ : ℝ} (hq : 0 < q) (hρ : 0 < ρ) (lam : ℝ) :
   field_simp
   ring
 
-/-- **Under Ramanujan's bound the gap never closes**: for `|λ| ≤ 2√q` and `ρ > 0` off `1/√q`, the left temperature of the hole
+/-- **Under Ramanujan's bound the gap is open off the critical line**: for `|λ| ≤ 2√q` and `ρ > 0` off `1/√q`, the left temperature of the hole
 of `λ` is below that of the hole of `1/ρ + qρ`. -/
 theorem gap_pos_of_ramanujan {q ρ lam : ℝ} (hq : 0 < q) (hρ : 0 < ρ) (hne : √q * ρ ≠ 1) (hl : |lam| ≤ 2 * √q) :
     2 * π * tL (lam / 4) (√q / 2) < 2 * π * tL ((1 / ρ + q * ρ) / 4) (√q / 2) := by
@@ -424,7 +426,7 @@ theorem grand_hecke (hd : 2 < d) {ρ m : ℝ} (hρ : 0 < ρ) (h : |m| < -Real.lo
   rw [← Real.log_exp (grand 1 _ m), exp_grand_hecke hd hρ h, Real.log_inv, Real.log_mul hg.ne' hρ.ne']
   ring
 
-/-- **The gas's grand potential is the fabric's off-shell force**: `grand 1 ε m = (d − 3) log ρ − log F′(ρ)`, `F` the off-shell free
+/-- **The gas's grand potential is minus the log of the off-shell force over `ρ^{d−3}`**: `grand 1 ε m = (d − 3) log ρ − log F′(ρ)`, `F` the off-shell free
 energy of the hole held at `λ = 2√q cosh m`, `ε = −log(√q ρ)`. -/
 theorem grand_offShell (hd : 2 < d) {ρ m : ℝ} (hρ : 0 < ρ) (h : |m| < -Real.log (√(degree d) * ρ)) :
     grand 1 (-Real.log (√(degree d) * ρ)) m =
@@ -435,7 +437,7 @@ theorem grand_offShell (hd : 2 < d) {ρ m : ℝ} (hρ : 0 < ρ) (h : |m| < -Real
     grand_hecke hd hρ h]
   ring
 
-/-- **Mermin's minimum is the logarithm of the fabric's force**: at the energy `ε = −log(√q ρ)` and a real potential `m` below it,
+/-- **Mermin's minimum is the logarithm of the off-shell force over `ρ^{d−3}`**: at the energy `ε = −log(√q ρ)` and a real potential `m` below it,
 the least value of `free 1 ε Q − mQ` over the charges is `log F′(ρ) − (d − 3) log ρ`, `F` the off-shell free energy of the hole
 held at `2√q cosh m`; it is attained exactly at the mean charge. -/
 theorem mermin_fabric (hd : 2 < d) {ρ m : ℝ} (hρ : 0 < ρ) (h : |m| < -Real.log (√(degree d) * ρ)) :
@@ -449,5 +451,11 @@ theorem mermin_fabric (hd : 2 < d) {ρ m : ℝ} (hρ : 0 < ρ) (h : |m| < -Real.
     rw [grand_offShell hd hρ h]; ring
   rw [e]
   exact ⟨mermin one_pos h, mermin_eq_iff one_pos h⟩
+
+/-- **Mermin's minimum is the logarithm of the Hecke factor**: `−grand 1 ε m = log(1 − λρ + qρ²)` for `λ = 2√q cosh m`,
+`ε = −log(√q ρ)`; this is `log F′(ρ) − (d − 3) log ρ` of `mermin_fabric`, since `F′(ρ) = ρ^{d−3}(1 − λρ + qρ²)`. -/
+theorem mermin_min_eq_log_factor (hd : 2 < d) {ρ m : ℝ} (hρ : 0 < ρ) (h : |m| < -Real.log (√(degree d) * ρ)) :
+    -grand 1 (-Real.log (√(degree d) * ρ)) m = Real.log (1 - 2 * √(degree d) * Real.cosh m * ρ + degree d * ρ ^ 2) := by
+  rw [← Real.log_exp (grand 1 _ m), exp_grand_hecke hd hρ h, Real.log_inv, neg_neg, ← RH.HorizonFreeEnergy.factor_eq hd hρ.ne']
 
 end RH.DensityFabric

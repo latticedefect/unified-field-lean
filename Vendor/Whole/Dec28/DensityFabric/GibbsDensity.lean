@@ -23,17 +23,17 @@ is no Legendre transform. Its Fourier transform, the density on the circle, is p
 * **`grandFunctional_ge`**: every trial density gives at least `2π log(1 − r²)`.
 * **`grandFunctional_eq_iff`**: equality holds exactly when the trial density is the density on `[0, 2π]`.
 * **`density_minimizes`**: for the prime `p` at `σ > 0` the density `ρ_p` is the unique minimiser, with minimum
-  `2π log(1 − p^{−2σ})`, the logarithm of the gas's neutral sector (`1/(1 − r²)` is the weight of charge `0`,
+  `2π log(1 − p^{−2σ})`, minus the logarithm of the gas's neutral sector, whose weight is `1/(1 − r²)` (charge `0` in
   `RH.ChemicalPotential.sector_hasSum`).
 
 **Over all the primes.**
-* **`density_zero_split`**: at the photon's angle, `ρ_p(0) = e^{min_p/2π} · (1 − 2r cos θ_p + r²)⁻¹`: the Gibbs minimum times the Euler
+* **`density_zero_split`**: at the angle `0`, `ρ_p(0) = e^{min_p/2π} · (1 − 2r cos θ_p + r²)⁻¹`: the Gibbs minimum times the Euler
   factor.
 * **`minima_hasProd`**: for `σ > ½` the exponentiated minima multiply to `1/ζ(2σ)`.
 
 **What it teaches.** The density functional of the Hohenberg–Kohn page has a minimum principle at an imaginary potential after
 all, on the circle: the entropy is universal, the wave enters only through its Satake angle as the external potential
-`−log Z(i(θ − θ_p))`, and the density of each prime is the unique minimiser. The minimum is the neutral sector of the prime's gas, and
+`−log Z(i(θ − θ_p))`, and the density of each prime is the unique minimiser. The minimum is minus the logarithm of the neutral sector of the prime's gas, and
 over all the primes the minima multiply to `1/ζ(2σ)`. That is the factor that gives the `+1` of `curve_density_product`: since
 `ρ_p(0)` is the minimum times the Euler factor, `∏_p ρ_p(0) = L/ζ(2σ)`, and `1/ζ(2σ)` vanishes to first order at the centre. The
 squares of the primes, which add one to the rank there, are the minima of the density functional.
@@ -41,8 +41,8 @@ squares of the primes, which add one to the rank there, are the minima of the de
 **Triviality check.** The principle is Gibbs's variational principle (relative entropy `≥ 0`), proved here on the circle from
 `log t ≤ t − 1`; any positive density is the Gibbs state of its own `−log`. It is the continuum form of the tree's finite
 `RH.ChemicalPotential.boltz_unique_min`. What is particular here is the potential, `−log` of the gas's partition function at the
-imaginary potential (`extPot_eq_pairZ`), the minimum, the neutral sector, and its product over the primes, `1/ζ(2σ)`. Trial densities
-are continuous; the interacting (Kohn–Sham) form is not here.
+imaginary potential (`extPot_eq_pairZ`), the minimum, minus the log of the neutral sector, and the product over the primes, `1/ζ(2σ)`.
+Trial densities are continuous; the interacting (Kohn–Sham) form is `KohnSham.lean`.
 -/
 
 set_option autoImplicit false

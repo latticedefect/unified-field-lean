@@ -34,7 +34,7 @@ gap is open at every radius, and at the line it closes at the single angle `θ_p
 **Triviality check.** `tempered_factor_eq_zero_iff` is a sum of two nonnegative terms; `poisson_delta` is the approximate-identity
 property of Poisson's kernel, proved here from its positivity, its mass `2π` and the bound `sinh ε/(1 − cos δ)` away from `0`.
 `density_tendsto_delta` is `poisson_delta` at `ε = σ log p`. Not here: the complex zeros (`RH.ChemicalPotential.pole_line` has them
-on `Re s = ½` for every tempered factor), and the sum over the primes.
+on `Re s = ½` for every tempered factor). The product over the primes is `AllPrimes.lean` and `TorusLaw.lean`.
 -/
 
 set_option autoImplicit false

@@ -32,7 +32,8 @@ has a density, and the densities of the primes fix an odd Hecke wave that satisf
 of them (`wave_functional`); and the rank of an elliptic curve over ℚ is minus the residue, at the centre, of the
 excess of its densities, with no hypothesis (`rank_density_curve_unconditional`). As stated that theorem says only that
 some sequence of densities has this residue; that the sequence is the curve's own, its Frobenius traces at all but finitely
-many primes, is `exists_presentation`, from which it is proved.
+many primes, is `exists_presentation`, from which it is proved. `RH.DensityFabric.rank_density_curve_frobenius` states it
+with that clause carried, and `curve_density_product` below carries it too.
 
 **The density, the chemical potential and the fabric's hole are one formula** (`RH.DensityFabric`): the density of a
 prime is the tree's charged gas at the imaginary potential `i(θ − θ_p)` (`density_pairZ`, `density_charge`), and it is
@@ -56,7 +57,8 @@ at the wave's Satake point** (`jointLaw_tendsto_dirac`, against every bounded co
 `v(θ) = log(1 − 2r cos(θ − θ_p) + r²)` is minus the logarithm of the charged gas's partition function at the imaginary
 potential `i(θ − θ_p)` (`extPot_eq_pairZ`). Over continuous trial densities of mass `2π`, the density of each prime,
 `r = p^{−σ}` with `σ > 0`, is the unique minimiser (`density_minimizes`, `grandFunctional_eq_iff`). The minimum is
-`2π log(1 − p^{−2σ})`, the gas's neutral sector. At the photon's angle the density is the minimum times the Euler factor
+`2π log(1 − p^{−2σ})`, minus the logarithm of the gas's neutral sector `1/(1 − r²)`. At the angle `0` the density is the minimum
+times the Euler factor
 (`density_zero_split`), and for `σ > ½` the exponentiated minima multiply to `1/ζ(2σ)` (`minima_hasProd`). That
 product is the `+1` of `curve_density_product`. The principle is Gibbs's, relative entropy `≥ 0`, proved on the circle;
 the trial densities are continuous.

@@ -8,7 +8,7 @@ Tom, 2026-12-28: "do the product over all primes at the line... holy shit".
 
 The product `∏_p ρ_p` converges only for `σ > 1`, so "at the line" has two readings, and both are here.
 
-**At the centre of the wave's `L`-function, `σ = ½`.** The density of a prime at the photon's angle is `ρ_p(0) = P_{p^{−σ}}(θ_p)`;
+**At the centre of the wave's `L`-function, `σ = ½`.** The density of a prime at the angle `0` is `ρ_p(0) = P_{p^{−σ}}(θ_p)`;
 for `σ > 1` the product of all of them is the Euler product divided by `ζ(2σ)` (`RH.PrimeLayer.poisson_of` for a wave). With a
 presentation `L(σ + ½) = G(σ + ½) · (Euler product)` (`RH.DensityFunctional.Presentation`), the product continues to
 `densityL L G u = L(u)/(G(u) ζ(2u − 1))`, `u = σ + ½`.
@@ -21,8 +21,11 @@ presentation `L(σ + ½) = G(σ + ½) · (Euler product)` (`RH.DensityFunctional
 * **`densityL_hasProd`**: for a presentation, `densityL L G (σ + ½)` is that product, `σ > 1`.
 * **`densityL_order`**: if `L` has order `n` at the centre, `densityL L G` has order `n + 1` there.
 * **`curve_density_product`**: for every elliptic curve over `ℚ`, with no hypothesis, the product over all the primes of its
-  densities at the photon's angle continues meromorphically to the plane, and every such continuation **vanishes at the centre to
-  order exactly `rank E(ℚ) + 1`**.
+  densities at the angle `0` continues meromorphically to the plane, and every such continuation **vanishes at the centre to
+  order exactly `rank E(ℚ) + 1`**. The densities are the curve's: at all but finitely many primes `√p · c_p` is the integer `a_p`
+  with local factor `1 − a_p p^{−s} + p · p^{−2s}` (the clause of `exists_presentation`, carried in the statement).
+* **`rank_density_curve_frobenius`**: `rank_density_curve_unconditional` with the same clause carried: the rank is minus the residue
+  of the excess of the curve's own densities.
 * **`wave_density_product`**: for an odd Hecke wave inside the light cone at every prime, the order is `waveRank ψ + 1 ≥ 2`.
 
 **At the line where each density is a point mass, `σ → 0`.** There the product has no value: each factor `ρ_p(0)` tends to `0` or
@@ -151,7 +154,7 @@ theorem order_eq_of_eq_on_ray {D D' : ℂ → ℂ} (hD : Meromorphic D) (hD' : M
 
 /-! ## 2. The product of the densities -/
 
-/-- **The product over all the primes of the densities at the photon's angle**, for tempered coefficients: `∏_p P_{p^{−σ}}(θ_p)`,
+/-- **The product over all the primes of the densities at the angle `0`**, for tempered coefficients: `∏_p P_{p^{−σ}}(θ_p)`,
 `2 cos θ_p = c_p`. -/
 def densityProduct (c : Nat.Primes → ℝ) (σ : ℝ) : ℝ := ∏' p : Nat.Primes, poissonK (((p : ℕ) : ℝ) ^ (-σ)) (arccos (c p / 2))
 
@@ -218,11 +221,15 @@ theorem densityL_order {L G : ℂ → ℂ} {c : Nat.Primes → ℝ} (hP : Presen
 
 /-- **The product of an elliptic curve's densities over all the primes vanishes at the centre to order `rank + 1`**, with no
 hypothesis. There are tempered coefficients `c` (`2 cos θ_p` at all but finitely many primes) and a factor `G` such that the product
-of the densities at the photon's angle converges for `σ > 1` to `densityL (curveL E) G (σ + ½)`, a meromorphic function on the plane
+of the densities at the angle `0` converges for `σ > 1` to `densityL (curveL E) G (σ + ½)`, a meromorphic function on the plane
 of order `rank E(ℚ) + 1` at the centre `1`; and every meromorphic function on the plane that is that product for `σ > 1` has the same
 order there. -/
 theorem curve_density_product (E : WeierstrassCurve ℚ) [E.IsElliptic] :
     ∃ (c : Nat.Primes → ℝ) (G : ℂ → ℂ), (∀ p, |c p| ≤ 2) ∧
+      (∀ᶠ p : Nat.Primes in Filter.cofinite, ∃ a : ℤ, √((p : ℕ) : ℝ) * c p = a ∧
+        ∀ s : ℂ, OAI.NumberTheory.RankCircuits.HW.den E p s =
+          1 - (a : ℂ) * OAI.NumberTheory.RankCircuits.HW.basePow p s +
+            ((p : ℕ) : ℂ) * OAI.NumberTheory.RankCircuits.HW.basePow p s ^ 2) ∧
       (∀ σ : ℝ, 1 < σ → HasProd (fun p : Nat.Primes => ((poissonK (((p : ℕ) : ℝ) ^ (-σ)) (arccos (c p / 2)) : ℝ) : ℂ))
         (densityL (RH.DensityFunctional.curveL E) G ((σ + 1 / 2 : ℝ) : ℂ))) ∧
       Meromorphic (densityL (RH.DensityFunctional.curveL E) G) ∧
@@ -232,7 +239,7 @@ theorem curve_density_product (E : WeierstrassCurve ℚ) [E.IsElliptic] :
         (∀ σ : ℝ, 1 < σ → HasProd (fun p : Nat.Primes => ((poissonK (((p : ℕ) : ℝ) ^ (-σ)) (arccos (c p / 2)) : ℝ) : ℂ))
           (D ((σ + 1 / 2 : ℝ) : ℂ))) →
         meromorphicOrderAt D 1 = ((((Module.finrank ℤ E.toAffine.Point : ℕ) : ℤ) + 1 : ℤ) : WithTop ℤ) := by
-  obtain ⟨c, G, hP, -⟩ := RH.DensityFunctional.exists_presentation E (RH.DensityFunctional.isLFunction_curveL E)
+  obtain ⟨c, G, hP, hfrob⟩ := RH.DensityFunctional.exists_presentation E (RH.DensityFunctional.isLFunction_curveL E)
   have hent := (RH.DensityFunctional.isLFunction_curveL E).1
   have han : AnalyticAt ℂ (RH.DensityFunctional.curveL E) 1 := hent.analyticAt 1
   have hfin := RH.DensityFunctional.analyticOrderAt_curveL_ne_top E
@@ -246,8 +253,25 @@ theorem curve_density_product (E : WeierstrassCurve ℚ) [E.IsElliptic] :
   obtain ⟨-, ho⟩ := densityL_order hP han.meromorphicAt hn
   have hdm : Meromorphic (densityL (RH.DensityFunctional.curveL E) G) :=
     meromorphic_densityL (fun x => (hent.analyticAt x).meromorphicAt) hP.mero
-  refine ⟨c, G, hP.tempered, fun σ hσ => densityL_hasProd hP hσ, hdm, ho, fun D hD hprod => ?_⟩
+  refine ⟨c, G, hP.tempered, hfrob, fun σ hσ => densityL_hasProd hP hσ, hdm, ho, fun D hD hprod => ?_⟩
   rw [order_eq_of_eq_on_ray hdm hD fun σ hσ => (densityL_hasProd hP hσ).unique (hprod σ hσ), ho]
+
+/-- **The rank is minus the residue of the excess of the curve's own densities**, with no hypothesis: there are tempered `c` with
+`√p · c_p` the integer `a_p` of the curve's local factor `1 − a_p p^{−s} + p · p^{−2s}` at all but finitely many primes, whose excess
+has a continuation, and every continuation `E'` has `(s − 1) E'(s) → −rank E(ℚ)`. -/
+theorem rank_density_curve_frobenius (E : WeierstrassCurve ℚ) [E.IsElliptic] :
+    ∃ c : Nat.Primes → ℝ, (∀ p, |c p| ≤ 2) ∧
+      (∀ᶠ p : Nat.Primes in Filter.cofinite, ∃ a : ℤ, √((p : ℕ) : ℝ) * c p = a ∧
+        ∀ s : ℂ, OAI.NumberTheory.RankCircuits.HW.den E p s =
+          1 - (a : ℂ) * OAI.NumberTheory.RankCircuits.HW.basePow p s +
+            ((p : ℕ) : ℂ) * OAI.NumberTheory.RankCircuits.HW.basePow p s ^ 2) ∧
+      (∃ E' : ℂ → ℂ, RH.DensityFunctional.Continues c 1 (1 / 2) E') ∧
+      ∀ E' : ℂ → ℂ, RH.DensityFunctional.Continues c 1 (1 / 2) E' →
+        Tendsto (fun s => (s - 1) * E' s) (𝓝[≠] 1) (𝓝 (-((Module.finrank ℤ E.toAffine.Point : ℕ) : ℂ))) := by
+  obtain ⟨c, G, hP, hfrob⟩ := RH.DensityFunctional.exists_presentation E (RH.DensityFunctional.isLFunction_curveL E)
+  obtain ⟨hE, hlim⟩ := hP.residue_entire (RH.DensityFunctional.isLFunction_curveL E).1
+  rw [RH.DensityFunctional.order_curveL_eq_finrank E] at hlim
+  exact ⟨c, hP.tempered, hfrob, ⟨_, hE⟩, hlim⟩
 
 section Wave
 

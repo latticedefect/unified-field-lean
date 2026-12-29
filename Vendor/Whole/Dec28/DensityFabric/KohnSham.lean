@@ -23,7 +23,7 @@ system gives it.
   `v_a = extPot r α_a` the potential of the state `a` (`GibbsDensity.lean`).
 * **`ks_equation`**: `ksDensity = (1 − r²) e^{−ksPot}`: the one-prime density is the Gibbs state of the effective potential.
 * **`ks_minimizer`**: it is the unique minimiser of `∫ q (log q + ksPot)` over continuous trial densities of mass `2π`, with
-  minimum `2π log(1 − r²)`, the same neutral sector as for one state.
+  minimum `2π log(1 − r²)`, minus the log of the same neutral sector as for one state.
 * **`ksPot_le_mean`**: `ksPot ≤ avg_a v_a`: the effective potential lies below the mean of the states' potentials, so the
   exchange–correlation potential `ksPot − avg_a v_a` is never positive (Jensen, the concavity of `log`).
 
@@ -41,7 +41,7 @@ system gives it.
 system of independent primes reproduces every one-prime density exactly, in an effective potential that is the family's average
 gas at the imaginary potential. The exchange–correlation potential is never positive. The interaction it leaves out is the
 covariance, and on the networks Serre's joint law sends it to zero: as the level grows, the primes stop interacting. The minimum of
-each prime's functional does not change: it is the neutral sector, as for one wave.
+each prime's functional does not change: it is minus the log of the neutral sector, as for one wave.
 
 **Triviality check.** The Kohn–Sham equation `ksDensity = (1 − r²) e^{−ksPot}` holds by the definition of `ksPot`, as Kohn and
 Sham's potential is defined to reproduce the density; the content is that it is the average gas of the family, that the marginals
