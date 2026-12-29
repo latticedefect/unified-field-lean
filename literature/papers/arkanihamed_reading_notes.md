@@ -121,6 +121,59 @@ computation made while reading and not in Lean.
 - **Against the tree** (now in Lean: `plane_bracket`, `helicity_is_index`, `amplituhedron_index`): in two dimensions scale the vectors so that `⟨i i+1⟩ = 1`. Then `z_{j+2} = c_j z_{j+1} − z_j`, a chain of lenses, and `⟨z_0 z_j⟩` is the height `solR c j` of its ray.
   `RH.LensSturm.chain_index` counts the sign changes of the heights as the negative squares of the chain's form. So the helicity sector `k` is a Morse index; a triangulation's row, once round, has `k = 1` (`tri_index_one`).
 
+- Re-read whole 2026-12-29 for the codes (Tom: "CAN YOU FUCKING READ NIMA's papers on this"). What bears on the codes:
+  - §7, (7.1)-(7.4), pp. 22-23: the `m = 1` amplituhedron is triangulated by the slots of its flips: the cell with flips at `i₁ < ⋯ < i_k` is
+    `Y = ∏ (Z_{iα} + x_α Z_{iα+1})`, `x_α ≥ 0`, with form `∏ dlog x_α`; the full form sums over `1 ≤ i₁ < ⋯ < i_k ≤ n − 1`. So the cells of `A_{n,k,1}` are the
+    words of weight `k` in `F₂^{n−1}`, the flip words. `m = 2`, (7.5)-(7.7): the same with the slots of `⟨12⟩, …, ⟨1n⟩`. "Starting with `m = 3, 4`, there
+    isn't a simple relation between the image of a particular cell of `G₊(k, n)`, and any one sign pattern" (p. 24).
+  - §11, p. 33: `Z_a → (−1)^a Z_a` turns every agreement of consecutive signs into a flip and back, so `k → n − m − k`: on flip words it adds the all-ones
+    word. The second `Z₂` is `Z → W = (Z_{a−1} Z_a Z_{a+1})` at the same `k`, (11.1)-(11.3), proved by the shifted-row Plücker argument of §5.
+  - §15, p. 40: equivalence of the flip definition with `Y = C Z` is left open (the tree has the forward direction, `flips_two`, `flips_four`).
+  - The paper never mentions error-correcting codes; "binary code" is the sign-flip description. By hand, against the tree (now in Lean,
+    `Dec29/AmplituhedronCodes`): with 8 brackets the flip words have length 7, the cells with `k ≤ 1` are the Hamming ball of radius 1, `8 = 2³`, and the
+    16 words of the Hamming code tile all 128 flip words by translates of it; with 24 brackets the cells with `k ≤ 3` are `1 + 23 + 253 + 1771 = 2048` words
+    and the 4096 Golay words tile `2²³`. Both codes contain the all-ones word, so §11's parity is a translation by a codeword.
+
+## Scattering Amplitudes and the Positive Grassmannian (Arkani-Hamed, Bourjaily, Cachazo, Goncharov, Postnikov, Trnka 2012/2014, arXiv:1212.5605v2, 142 pp.)
+
+Read whole 2026-12-29, text of all 17 sections (the figures are not in the text).
+
+- §2, pp. 7-19: on-shell diagrams glued from the two three-particle amplitudes (2.12); BCFW bridge (2.18)-(2.19) adds `dα/α`; all-loop recursion (2.26);
+  merger, square move (2.29), bubble deletion (2.36). The one-loop four-particle integrand is `dlog α₁ ⋯ dlog α₄` times the tree (2.33), (2.35).
+- §3, pp. 20-27: left-right paths give a decorated permutation, `a ≤ σ(a) ≤ a + n`, `k = (1/n) Σ (σ(a) − a)`; mergers and square moves keep it; a BCFW bridge
+  is an adjacent transposition (3.9); reduced iff faces − 1 = number of bridges.
+- §4, pp. 28-46: a white vertex is `W ∈ G(1, 3)`, a black one `B ∈ G(2, 3)`; `k = 2n_b + n_w − n_I` (4.35), `dim = n_F − 1` (4.42). **§4.4, (4.43)-(4.47): gluing
+  is amalgamation, two operations: direct product, minors multiply (4.45); projection, identifying legs `A, B`, `(a₁⋯a_k)|_Ĉ = (A a₁⋯a_k)|_C + (B a₁⋯a_k)|_C`
+  (4.47).** Boundary measurements are sums over paths of edge weights (4.57); face variables, `∏ (−f_i) = 1`; the square move is a cluster `X` mutation (4.68).
+- §5, pp. 47-60: the positroid stratification by ranks of cyclically consecutive columns; `σ(a)` is the first column with `c_a ∈ span{c_{a+1}, …, c_{σ(a)}}`;
+  `dim = Σ r[a; σ(a)] − k²` (5.9); Grassmann necklace (5.11). Positive part = all ordered minors positive; twisted cyclic symmetry (5.18). **Amalgamation
+  preserves positivity, (5.23)-(5.24).** Signed bridge shifts (5.30) make the bridge coordinates positive.
+- §6, pp. 61-65: boundaries are transpositions that remove one crossing of hooks (6.2); the poset is Eulerian; `∂² = 0` only mod 2, a signed `∂` is
+  "an open and important problem" (p. 64).
+- §7, pp. 66-69: the top form is `d^{k×n}C / ((1⋯k)(2⋯k+1)⋯(n 1⋯k−1))` (7.4), equal to `∏ dlog α` (7.5), checked by the Jacobian (7.11)-(7.14).
+- §8-9, pp. 70-79: twistors make `SL(4|4)` manifest (8.15); momentum twistors, `Ĉ = C·Q` maps consecutive chains to consecutive chains (8.24), `σ̂(a) = σ(a−1) − 1`
+  (8.25), the Parke-Taylor factor is the Jacobian (8.26); positive diffeomorphisms at quadratic order are the level-one Yangian generators (9.7)-(9.12).
+- §10-12, pp. 80-93: `Γ_m(C)`, the number of points of `C ∩ Z^⊥`, by the recursion over distinguished boundaries (10.6); the four-mass box has `Γ₄ = 2`; residue
+  theorems give all identities (11.1); NMHV invariants are the 5-bracket (12.1); 14 cyclic classes of N²MHV invariants, 24 classes of identities (Tables 1-3).
+- **§13, pp. 94-100: (1+1) dimensions: a blown-up four-point vertex is `C = (1₂ | R₁₂)` (13.3), a diagram is `C = (1_n | R)` (13.4), Yang-Baxter from moves
+  (13.6). ABJM: the vertex is a null 2-plane in `G(2, 4)`, `C·C = 0` (13.9), `C = (1 0 is ic; 0 1 ic is)` (13.10), `n = 2k` always; external data is a point of
+  the null Grassmannian because `Σ λ_a λ_a = 0` (13.13); gluing projects relative to `c_A + i c_B`, (13.23); amalgamation keeps every minor relation of a null
+  plane (13.24), so gluing null `G(2, 4)`s gives the null Grassmannian `G(k, 2k)` with measure `∏ dlog z_v` over vertices (13.25); top measure (13.26); every
+  diagram is `C = −i(i1_k | R)` with `R ∈ SO(k)` (13.30), built from rotations in 2-planes, Euler angles; the square move is Yang-Baxter.**
+- §14, pp. 101-105: for `N < 4` the measure gains `J^{N−4}`, `J = det(1 − A)` (14.7), the ultraviolet singularities; `J` is regular on the positive part.
+- §15, pp. 106-117: the dual of an on-shell diagram is a quiver (15.1); square move = Seiberg duality = Fomin-Zelevinsky mutation (15.12); cluster `A` and `X`
+  coordinates (15.14)-(15.15); **cluster amalgamation (15.23)-(15.27): direct product of seeds, then reduce along a pair of frozen vectors `f_a + f_b`, defrost
+  if integral.** Positive cluster varieties and their quantization (15.28)-(15.31).
+- §16, pp. 118-137: diagrammatic proof of BCFW (16.1); number of BCFW terms (16.8), (16.22); every integrand is a wedge of dlogs (16.24), so MHV amplitudes
+  are pure of weight `2L` (16.25); elliptic functions from N³MHV at ten points (16.26).
+- §17, pp. 138-141: totally positive `n × n` matrices are `C = (1_n | M) ∈ G₊(n, 2n)` (17.1); six dimensions gives a null symplectic Grassmannian (17.4).
+- **Against the tree** (in Lean, `Dec29/AmplituhedronCodes/NullGrassmannian.lean`): over `F₂` a null `k`-plane in `F₂^{2k}` is a self-dual binary code. The
+  gauge (13.30) at `F₂`, where `i = 1`: `(1 | R)` is null iff `R Rᵀ = 1`. The tree's Golay generator `golayGen` is literally `(1₁₂ | A)` with `A Aᵀ = 1`; the
+  Hamming code is `(1₄ | B)` after one swap of coordinates, `B` the transvection `x ↦ x + (Σx)·1` followed by a reversal. The vertex (13.10) over `F₂` has
+  `c + s = 1`, so it is the identity or the swap, and gluing vertices builds only permutation `R`: the E₈ code is not an on-shell diagram over `F₂`. Huang–Wen's
+  branch relation `M_σ / M_σ̄ = ±i^k` becomes at `F₂` `Δ_σ = Δ_σ̄`: an information set's complement is one. The tree's own gluing is §15.3 cluster
+  amalgamation: `GrassmannCluster.Seam` (`grid 2 4` is two `grid 2 2` and a seam, `E₈` is two `D₄` and a glue).
+
 ## Cosmohedra (Arkani-Hamed, Figueiredo, Vazão 2024, arXiv:2412.19881, 55 pp.)
 
 - (4)-(5), p. 6: `Ψ = Σ over Russian dolls ∏ 1/perimeter`. (7): the recursion by cuts, for a sum over graphs. In Lean for one graph: `Diagram.psi`, `leaf_formula`.

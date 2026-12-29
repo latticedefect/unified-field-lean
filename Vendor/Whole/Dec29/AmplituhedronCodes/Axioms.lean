@@ -1,0 +1,34 @@
+import Vendor.Whole.Dec29.AmplituhedronCodes.NullGrassmannian
+
+#print axioms RH.AmplituhedronCodes.card_ball
+#print axioms RH.AmplituhedronCodes.perfect_of_card
+#print axioms RH.AmplituhedronCodes.nflips_eq_wt
+#print axioms RH.AmplituhedronCodes.parity_flips
+#print axioms RH.AmplituhedronCodes.ham7_perfect
+#print axioms RH.AmplituhedronCodes.golay23_dist
+#print axioms RH.AmplituhedronCodes.golay23_perfect
+#print axioms RH.AmplituhedronCodes.ones_golay23
+#print axioms RH.AmplituhedronCodes.ham7_extend
+#print axioms RH.AmplituhedronCodes.golay23_extend
+#print axioms RH.AmplituhedronCodes.eight_signs
+#print axioms RH.AmplituhedronCodes.twentyfour_signs
+#print axioms RH.AmplituhedronCodes.resign_eight
+#print axioms RH.AmplituhedronCodes.resign_twentyfour
+#print axioms RH.AmplituhedronCodes.amplituhedron_word_two
+#print axioms RH.AmplituhedronCodes.amplituhedron_word_four
+#print axioms RH.AmplituhedronCodes.amplituhedron_leader_nine
+#print axioms RH.AmplituhedronCodes.amplituhedron_leader_twentyfive
+#print axioms RH.AmplituhedronCodes.gauge_mul_transpose
+#print axioms RH.AmplituhedronCodes.gauge_null_iff
+#print axioms RH.AmplituhedronCodes.golay_gauge
+#print axioms RH.AmplituhedronCodes.golayA_orth
+#print axioms RH.AmplituhedronCodes.ham_gauge
+#print axioms RH.AmplituhedronCodes.ham_rowCode_gauge
+#print axioms RH.AmplituhedronCodes.hamB_orth
+#print axioms RH.AmplituhedronCodes.hamB_eq
+#print axioms RH.AmplituhedronCodes.det_ne_zero_compl
+#print axioms RH.AmplituhedronCodes.det_eq_compl
+#print axioms RH.AmplituhedronCodes.golayA_det
+#print axioms RH.AmplituhedronCodes.abjm_vertex_null
+#print axioms RH.AmplituhedronCodes.vertex_null_iff
+#print axioms RH.AmplituhedronCodes.vertex_angles

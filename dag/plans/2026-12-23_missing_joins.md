@@ -8694,6 +8694,52 @@ Tom: "we have a lower bound form another section you just haven't connecte the d
 
 **Triviality, and what it does not say.** `heat_product` is `two_pow_mul_prod_cycle` with the even points cancelled; `K_le_two_m` is `3x + 1 ≤ 4x`, its equality case the strict product inequality; `least_bracket` joins two theorems that were there; `window_nonempty` is an inequality between powers; `convergent_heat` is Mathlib's error bound through `logForm`; `three_adic_iff_two_adic` is `odd_run`; `same_count_cycle_iff` is `pattern_cycle_iff` twice. **Not here:** a bound on cycles with many short runs.
 
+## 282. The amplituhedron's binary code is tiled by the Hamming code at 8 brackets and by the Golay code at 24; ABJM's Grassmannian over `F₂` is the self-dual codes, 2026-12-29
+
+Tom: "yuo need to read some of Nima work on the amplitude dron and the codes and connect it to our lean hamming, golay and the codes from e8 geometry",
+"also we proved the gluing the amplitudrehdron", "CAN YOU FUCKING READ NIMA's papers on this". `Vendor/Whole/Dec29/AmplituhedronCodes/{FlipTiling,
+NullGrassmannian}.lean`, `RH.AmplituhedronCodes`, 32 theorems with `#print axioms` (`Axioms.lean`), standard, built under memguard. Papers read whole:
+arXiv:1704.05069 (42 pp.) and 1212.5605 (142 pp.), notes in `literature/papers/arkanihamed_reading_notes.md`.
+
+**What was there.** The flips: every point of the tree's amplituhedron has exactly `k` sign flips, `m = 2` and `m = 4` (`RH.ArkaniHamedJoin.flips_two`,
+`flips_four`). The codes: `hamGen` is `RM(1, 3)` and its Construction A is `E₈` (`rowCode_hamGen`, `constructionA_e8`); `golayGen`, 4096 words, minimum
+weight 8 (`golay_card`, `golay_minWeight`), self-dual (`golay_orth`), Construction A even unimodular (`golay_even_unimodular`). The gluing:
+`RH.GrassmannCluster.left_half`, `right_half`, `seam`, `halves_D4`, `glue_root_counts` (the seed of `Gr(3, 8)` is two seeds of `Gr(3, 6)` and a seam;
+`E₈` is two `D₄` and a glue). None of the papers' "binary code" was compared with a linear code, and the null Grassmannian of ABJM was not in Lean.
+
+**In Lean.**
+- **The binary code.** `flip` (the flip word of a sign word); **`nflips_eq_wt`**: the number of flips of a sequence with no zero term is the weight of
+  the flip word of its signs; **`amplituhedron_word_two`**, `amplituhedron_word_four`: on the amplituhedron that weight is `k`. **`parity_flips`**: the
+  parity of 1704.05069 §11 adds the all-ones word, `k ↦ N − k`.
+- **Perfect codes.** **`card_ball`**: `Σ_{i ≤ t} (N choose i)` words of weight at most `t`; **`perfect_of_card`**: distance `2t + 1` and
+  `|C| · |ball| = 2^N` give a tiling. `ham7Gen` = `hamGen` less its first coordinate, **`ham7_perfect`** (`16 · 8 = 2⁷`); `golay23Gen` = `golayGen` less
+  its last, **`golay23_dist`** (7, from the tree's 8), **`golay23_perfect`** (`4096 · 2048 = 2²³`); `ones_ham7`, `ones_golay23`; `ham7_extend`,
+  `golay23_extend`: the deleted coordinate is the parity, so the extensions are the tree's `E₈` and Golay codes.
+- **The join.** **`eight_signs`**, **`resign_eight`**: every word of 8 signs is a word with at most one flip (an `m = 1` cell with `k ≤ 1`, §7 of
+  1704.05069) re-signed by a word whose flips are a Hamming word, that word unique; **`twentyfour_signs`**, **`resign_twentyfour`**: 24 signs, Golay, at
+  most three flips. **`amplituhedron_leader_nine`**, **`amplituhedron_leader_twentyfive`**: at `m = 2` with 9 particles and `k ≤ 1` (25 and `k ≤ 3`)
+  the amplituhedron's points read the coset leaders.
+- **ABJM's Grassmannian over `F₂`.** **`gauge_mul_transpose`**, **`gauge_null_iff`**: `(1 | R)` is null over `F₂` exactly when `R Rᵀ = 1` (1212.5605,
+  (13.30) at `i = 1`). **`golay_gauge`**, **`golayA_orth`**: `golayGen = (1 | A)`, `A Aᵀ = 1` from `golay_orth`. **`ham_gauge`**, `ham_rowCode_gauge`,
+  **`hamB_orth`**, **`hamB_eq`**: the `E₈` code is `(1 | B)` after one swap of coordinates, `B = J + rev`. **`det_ne_zero_compl`** (any field) and
+  **`det_eq_compl`** (`F₂`): a null plane's maximal minor and its complement vanish together, and over `F₂` they are equal: Huang–Wen's
+  `M_σ/M_σ̄ = ±iᵏ` at `q = 2`. **`golayA_det`**: `det A = 1` from it. **`abjm_vertex_null`**: the vertex `(1 0 −is ic; 0 1 ic is)` is null for every
+  angle; **`vertex_null_iff`**, **`vertex_angles`**: over `F₂` it is null exactly when `c² + s² = 1`, so `(c, s) = (1, 0)` or `(0, 1)`.
+
+**What it teaches.** The amplituhedron's "binary code" and the error-correcting codes are the same arithmetic of `F₂`. The amplituhedron's cells with few
+flips are a Hamming ball around the all-plus signs, and only at 8 and 24 brackets do translates of that ball by a linear code fill the sign space with no
+overlap; those codes are Hamming's and Golay's, whose extensions are the codes of `E₈` and of the Golay lattice (and, with Leech's twist, the Leech
+lattice). The parity of §11 is the all-ones codeword, so it maps the tiling to itself. On the Grassmannian side, ABJM's null Grassmannian read at the prime
+2 is the space of self-dual codes; its gauge matrix `R` is an orthogonal matrix over `F₂`: the Hamming code is one transvection, the Golay code the tree's
+`A`. The vertex over `F₂` can only make a quarter turn, so on-shell gluing over `F₂` builds the permutation codes and never the `E₈` code
+(`hamB_rows`: weight 3). The tree's own gluing of the amplituhedron, `Seam`, is the other amalgamation of 1212.5605, the cluster one (§15.3), and it does
+reach `E₈`, by mutation.
+
+**Triviality, and what it does not say.** `nflips_eq_wt` is the count of sign changes rewritten; `gauge_mul_transpose` is block multiplication. The content
+is the perfection of the two codes, proved from their distances and sizes (for Golay from the tree's minimum weight), and the complement theorem, proved
+over any field. Not here: that every flip word of weight `k` is read by a point (open in the paper for `m ≥ 2`); gluing two legs of a self-dual code as a
+theorem on subspaces; the count of null planes over `F₂`.
+
 ## 283. Start to finish: no zeros near the real couplings give the gap at every coupling, and the rate of one box gives the continuum, 2026-12-29
 
 Tom: "its all fucked there is a bunch fo shit that is not right.. what is the physcial picture from from start to finish what do we see mathetmically and geometrically and please finish htis"; "SU2 is not D4".
