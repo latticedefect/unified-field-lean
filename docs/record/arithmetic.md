@@ -89,6 +89,20 @@ where a wave's own `L`-function vanishes. That sharper sense, the zeros of a gro
 Connes and van Suijlekom's theorem in the tree (`RH.ConnesVS.theorem_6_1`), whose spectral gap (H2) and approximation
 (H3) are hypotheses there.
 
+**The densities in Connes and van Suijlekom's form.** Their Proposition 4.1 turns a density on `[0, L]` into a matrix
+`q_{mn}` (`RH.ConnesVSQuad.qDensity`). A density symmetric under `y ↦ L − y` has a diagonal matrix, with the cosine
+coefficients on the diagonal (`RH.DensityFabric.qDensity_reflect_off`, `qDensity_reflect_diag`). The density of the
+unordered Satake pair, `(ρ_p(θ) + ρ_p(−θ))/2`, is such a density on the circle `L = 2π`, and its matrix is
+`q_{nn} = 2π p^{−σ|n|} cos(nθ_p) = 2π p^{−σ|n|} T_{|n|}(λ_p/2√p)`, the traces of the powers of the Satake matrix
+(`qDensity_class`, `qDensity_class_chebyshev`); the first entry is `π λ_p p^{−σ}/√p` (`qDensity_class_one`). The trace is
+`2π ρ_p(0)` (`class_trace`), so the wave's `L`-function is `ζ(2σ)` times the product over the primes of the traces over
+`2π` (`wave_trace`). For `−Q_p` every hypothesis of Theorem 6.1 is proved, at the ground state `e₀` with the gap
+`2π(1 − p^{−σ})` (`class_specialQ`, `class_H1`, `class_H2`, `class_H3`, `class_theorem_6_1`). The conclusion is
+elementary there: the transform of `e₀` is `(e^{−iz} − 1)/(−iz)`. It goes no further, for a structural reason: every level
+`n ≠ 0` is paired with `−n` at the same height, so the gap fails at every other even state (`class_odd_partner`,
+`class_H2_fails`, `negClass_H2_fails`). The ground state is `e₀` for every prime, so it does not feed the door from ground
+states of densities to RH (`riemannHypothesis_of_density_ground_states`).
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

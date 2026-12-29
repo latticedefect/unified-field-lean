@@ -157,7 +157,11 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     `connected_correlation`, `network_interaction_vanishes`). The total ground-state energy of all the primes,
     `−2π log ζ(2σ)`, is finite exactly for `σ > ½`, rises with `σ`, and falls to `−∞` at the critical line `σ = ½`
     (`RH.DensityFabric.ground_state_at_critical_line`). It is the same for every wave, so it does not locate the zeros
-    of a wave's own `L`-function.
+    of a wave's own `L`-function. In Connes and van Suijlekom's form the density of a prime's Satake pair has the
+    diagonal matrix `2π p^{−σ|n|} cos(nθ_p)`, whose trace is `2π ρ_p(0)`, so the wave's `L`-function is `ζ(2σ)` times
+    the product of the traces over `2π` (`RH.DensityFabric.qDensity_class`, `class_trace`, `wave_trace`). Their
+    Theorem 6.1 holds for it with every hypothesis proved, at the ground state `e₀` (`class_theorem_6_1`); the levels
+    `±n` pair up, so no other even state has a gap (`class_H2_fails`). That ground state does not see the wave.
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.
