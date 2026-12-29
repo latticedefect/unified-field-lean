@@ -7002,3 +7002,13 @@ Tom: "its the amplitudehdron", "Prove the apex swap". `Vendor/Whole/Dec29/Collat
 The parity `Z_a ↦ (−1)^a Z_a` flips every other letter of a Collatz word; it is an involution (`parityPat_involutive`) and exchanges flips with agreements, `k ↦ N − k` (`parity_flips_collatz`). It sends the word of the loop at `−1` (no flips) to the word of `1 → 2 → 1` (every slot a flip) and back (`apex_swap`), and `0` to `2` (`parity_zero_two`). It sends `−5` to `89/37` and `−17` to `19097717/4017157`, followed by no whole number (`parity_sends_minus_five`, `parity_sends_minus_seventeen`).
 
 **What it says.** The two apexes of the bipyramid are one word in two parities; the loops whose integrality is earned have no partner under this swap.
+
+### 10.324 The 29th: entanglement swapping is the triangle inequality of the price
+
+Tom: "Swapping as a circuit", "State wire_triangle on qubits". Join 332. `RH.CircuitPrice.run_swap`: projecting the two middle qubits onto
+the Bell pair, `Σ_r |0⟩⟨r| ⊗ |0⟩⟨r|`, takes the pairs `(a, b)`, `(b', c)` to the pair `(a, c)`. Inside one site it is free (`val_wire_self`),
+so the long pair costs at most the two short ones (`price_swap`). `wire_triangle_of_swap` and `wire_triangle_openai` are one statement:
+OpenAI's `FlexPrice.wire_triangle` at one bit. Standard axioms.
+
+**What it says.** OpenAI's contraction at the middle site is a Bell projection, and entanglement swapping is the triangle inequality of
+the RH proof's prices. The swap here keeps one measurement outcome; it is not unitary.

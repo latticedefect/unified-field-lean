@@ -10210,3 +10210,34 @@ Tom: "its future and past the direction in time or backwards, and the amplitudeh
 **What it teaches.** The bipyramid's two apexes, the loop at `−1` on the past sheet (`K/m = 1`) and the ground state `1 → 2 → 1` on the future sheet (`K/m = 2`), are one word in the amplituhedron's two parities: every slot an agreement, or every slot a flip. The parity is an involution, so the swap brings the apex back; it also pairs `0` with `2`. The loops whose integrality is earned are not carried across: the parity keeps the letters, not whether `2^K − 3^m` divides the corner. At stdout, over every word of even length up to 16, 38 close on a whole number and the parity keeps exactly the 32 that repeat the trivial loops. A swap of the sheets that keeps the divisibility is what would carry loops between them.
 
 **Triviality, and what it does not say.** `parityPat` is pointwise `xor`; the apex statements are evaluations and two inductions; `parity_flips_collatz` is `parity_flips`; the `−5` and `−17` statements are evaluations with `pattern_cycle_iff`. No range moves. **Not here:** a divisibility-keeping swap of the sheets; the charged twist above 2965 odd steps.
+
+## 332. Entanglement swapping as a circuit: two pairs that meet at a site give the long pair at no cost, and that is OpenAI's `wire_triangle`, 2026-12-29
+
+Tom: "Swapping as a circuit", "State wire_triangle on qubits: two pairs meeting at a site give the long pair at no cost".
+`Vendor/Whole/Dec29/CircuitPrice/Swap.lean`, `RH.CircuitPrice`, 7 theorems printed in `Axioms.lean` (34 in the folder, all standard), no
+`sorry`.
+
+**Read before building.** OpenAI's `FlexPrice.wire_triangle` (`Price/Envelope/Wire`, in the import cone of `RH.riemann_hypothesis`): `a–c`
+costs at most `a–b` plus `b–c`, proved by `val_le_of_pull_contract` at the site `b` with the kernel that sets the two middle ends equal. Join
+331's `Pairs`, `price_bells`; join 327's `price_two_le`, `price_bell`, `act_two_apply`, `upd`; `FlexPrice.val_pure`. The tree had no swapping
+(`rg -i 'swapping|entanglement swap'`: nothing).
+
+- **`val_wire_self`**: a wire whose two ends sit at one site costs nothing, for every price (the tensor lives at that site).
+- **`swapGate b b'`** `= Σ_r |0⟩⟨r| ⊗ |0⟩⟨r|`: the projection of qubits `b`, `b'` onto the Bell pair, leaving `|00⟩`. **`swap_cost_zero`**:
+  at one site its cost in `price_run_le` is `0`.
+- **`run_swap`**: the gate takes the Bell pairs `(a, b)` and `(b', c)` to the Bell pair `(a, c)`, for distinct qubits.
+- **`price_swap`**: for every price, when `b`, `b'` share a site, `val(a–c) ≤ val(a–b) + val(b–c)`, from `price_two_le` (the gate's wire is
+  inside one site), `price_bells` and `price_bell`.
+- **`wire_triangle_of_swap`**: for every price and any three sites, OpenAI's `wire_triangle` at one bit, from four qubits at `x, y, y, z`.
+  **`wire_triangle_openai`**: the same statement, closed by `FlexPrice.wire_triangle P x y z (Fin 2)`: the two are one statement.
+  **`width_triangle_of_swap`**: with a direct-sum law, `W {x, z} ≤ W {x, y} + W {y, z}`.
+
+**What it teaches.** OpenAI's contraction at the middle site is the projection of two qubits onto a Bell pair. Done at one site it is
+free, so two pairs that meet there are worth at least the long pair. That is why a wire's price obeys the triangle inequality, and why
+the bound of join 331 is a sum of distances and nothing smaller can be forced by routing. Entanglement swapping is the triangle inequality
+of the RH proof's prices.
+
+**Triviality, and what it does not say.** `run_swap` is where the content is: a computation over the four values of the middle qubits. The
+price bound then follows from proved statements, and `wire_triangle_openai` checks that the circuit is OpenAI's contraction. The swap is
+the projected one: `swapGate` keeps one of the four outcomes of a Bell measurement and is not unitary, and this model has no measurement or
+classical message. The other outcomes, corrected by a Pauli gate at `c`, would need a gate between the site of `b` and that of `c`.

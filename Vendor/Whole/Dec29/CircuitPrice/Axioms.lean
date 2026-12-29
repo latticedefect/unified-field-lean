@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec29.CircuitPrice.Gates
 import Vendor.Whole.Dec29.CircuitPrice.Pairs
+import Vendor.Whole.Dec29.CircuitPrice.Swap
 
 #print axioms RH.CircuitPrice.code_eq_layer
 #print axioms RH.CircuitPrice.layer_pure
@@ -28,3 +29,10 @@ import Vendor.Whole.Dec29.CircuitPrice.Pairs
 #print axioms RH.CircuitPrice.Pairs.bells_need_length
 #print axioms RH.CircuitPrice.Pairs.pairs_across
 #print axioms RH.CircuitPrice.Pairs.exists_cold_bells
+#print axioms RH.CircuitPrice.val_wire_self
+#print axioms RH.CircuitPrice.swap_cost_zero
+#print axioms RH.CircuitPrice.run_swap
+#print axioms RH.CircuitPrice.price_swap
+#print axioms RH.CircuitPrice.wire_triangle_of_swap
+#print axioms RH.CircuitPrice.wire_triangle_openai
+#print axioms RH.CircuitPrice.width_triangle_of_swap

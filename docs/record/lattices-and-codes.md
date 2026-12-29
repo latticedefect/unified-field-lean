@@ -191,6 +191,12 @@ every circuit that makes them costs at least that (`bells_need_cost`), on the pl
 (`bells_need_length`), and when each spans at least `d`, at least `m · d · log 2` (`pairs_across`). The other pair results were proved already,
 in OpenAI's files: two pairs that meet at a site give the long pair (`wire_triangle`, entanglement swapping), and crossing pairs on a square
 cannot be traded for planar wires (`Tropical.Square.tx`). Open: the matching circuit for `m` pairs.
+
+Swapping. OpenAI's `FlexPrice.wire_triangle` (a wire `a–c` costs at most `a–b` plus `b–c`) is proved by contracting the two ends that meet at
+`b`. On qubits that contraction is a gate, `Σ_r |0⟩⟨r| ⊗ |0⟩⟨r|` on the two middle qubits, the projection onto the Bell pair; it takes the
+pairs `(a, b)`, `(b', c)` to the pair `(a, c)` (`RH.CircuitPrice.run_swap`). Inside one site it costs nothing (`val_wire_self`,
+`swap_cost_zero`), so the long pair costs at most the two short ones (`price_swap`), and this is OpenAI's lemma at one bit
+(`wire_triangle_of_swap`, `wire_triangle_openai`). The swap kept here is the projected one: one outcome of a Bell measurement, not unitary.
 ## The Frobenius equation at rank 32, on every eigen-system theta sees
 
 A Kneser eigen-system of a genus of rank 32 whose theta series is not zero has one of two eigenvalue systems, by
