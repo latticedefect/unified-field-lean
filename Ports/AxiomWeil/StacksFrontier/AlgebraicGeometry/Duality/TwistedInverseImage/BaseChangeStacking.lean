@@ -261,7 +261,6 @@ variable {X' X Y' Y Z' Z : Scheme.{u}} (k : X' ⟶ X) (f' : X' ⟶ Y') (f : X �
     ((DerivedCategory.homologyFunctor Z'.Modules i).obj
       ((derivedPushforward (f' ≫ g')).obj K.obj)).IsQuasicoherent)
 
-set_option maxHeartbeats 4000000 in  -- PORT: heartbeats (the kernel check is slower at our pin)
 /-- **Derived direct image around a vertical stack of two commutative squares, on the
 quasi-coherent derived categories.** `Stacks.Duality.derivedPushforwardSquareIso_vcomp` read on
 the full subcategories of complexes with quasi-coherent cohomology, for a stack along each of
@@ -294,12 +293,16 @@ theorem quasiCoherentDerivedPushforwardSquareIso_vcomp (w : k ≫ f ≫ g = (f' 
   refine Iso.ext (NatTrans.ext (funext fun K => ?_))
   apply ObjectProperty.hom_ext
   have h := NatTrans.congr_app amb K.obj
+  -- PORT: was a 4000000-heartbeat budget: the kernel matched `(derivedPushforwardSquareIso l g' g m w₂).hom.app` at the two spellings `((quasiCoherentDerivedPushforward f' _).obj K).obj` and `(derivedPushforward f').obj K.obj` by unfolding it to the `eqToHom` along `w₂`, which unfolds `derivedPushforward`; `ef'` (the nat. trans. a variable) equates the objects first
+  have ef' : ∀ {G G' : DerivedCategory Y'.Modules ⥤ DerivedCategory Z.Modules} (α : G ⟶ G'),  -- PORT: (same)
+      α.app ((quasiCoherentDerivedPushforward f' hpushf').obj K).obj =  -- PORT: (same)
+        α.app ((derivedPushforward f').obj K.obj) := fun _ => rfl  -- PORT: (same)
   simp only [quasiCoherentDerivedPushforwardSquareIso, quasiCoherentDerivedPushforwardCompIso,
     Iso.trans_hom, Iso.symm_hom, Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom,
     NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp,
     NatIso.ofComponents_hom_app, NatIso.ofComponents_inv_app, ObjectProperty.isoMk_hom,
-    ObjectProperty.isoMk_inv, ObjectProperty.homMk_hom] at h ⊢
+    ObjectProperty.isoMk_inv, ObjectProperty.homMk_hom, Iso.app_hom, ef'] at h ⊢  -- PORT: `Iso.app_hom, ef'` (same)
   exact h
 
 end QuasiCoherentStacking
