@@ -35,7 +35,8 @@ CITED = [('Dec24/GravityLaw/BianchiNine/Walls', ['walls_betaOf', 'reflect_curvWa
                            ('Dec22/HartnollAdelic/AE3Walls', ['ae3_walls']), ('Dec22/HartnollAdelic/ScatteringJoin', ['ymRenorm_zero_iff_resonance']),
          ('Dec28/FreeBoundary/EpochsNotFree', ['epoch_not_free']), ('Dec24/GravityLaw/ClassicalLimit/OrbitClasses', ['orbitClasses']),
          ('Dec29/EraKnot/LogDelta', ['logD_T', 'logD_R']), ('Dec29/EraKnot/Words', ['turns_Pm']), ('Dec29/EraKnot/EraKnot', ['era_knot', 'two_eras', 'odd_cycle', 'trefoil', 'off_trefoil']),
-         ('Dec29/GhysLink/View', ['I_view']), ('Dec29/GhysLink/ShearLoop', ['ring_link', 'F_shear']), ('Dec29/GhysLink/Ghys', ['links_Pm', 'ghys', 'turns_eq_linking'])]
+         ('Dec29/GhysLink/View', ['I_view']), ('Dec29/GhysLink/ShearLoop', ['ring_link', 'F_shear']), ('Dec29/GhysLink/Ghys', ['links_Pm', 'ghys', 'turns_eq_linking']),
+         ('Dec29/DedekindSum/Reciprocity', ['reciprocity']), ('Dec29/DedekindSum/Formula', ['pos_word', 'dedekind_log', 'ghys_dedekind', 'ghys_length'])]
 
 HPAPERS = [
     dict(key='hartnoll2025primongas', title='The conformal primon gas at the end of time', who='Hartnoll, Yang', arxiv='2502.02661',
@@ -246,7 +247,7 @@ __STORY__
     epoch, one of two, then an era of eleven with a magnetic bounce every other epoch ({{bkl_even}}). Their M-theory interior bounces by BKL's map.</li>
     <li><b>A cycle of the billiard is a knot that Δ counts.</b> Round a cycle with eras of a₀, a₁, a₂, … epochs the modular discriminant turns round zero a₀ − a₁ + a₂ − … times ({{era_knot}}): the epochs near the bang are the turns of log η
     ({{logD_T}}, {{logD_R}}). The number is Rademacher's function, and it is the linking number of the cycle with the trefoil, by Gauss's integral
-    ({{ghys}}, {{turns_eq_linking}}): Ghys's theorem, for the cycles of the billiard.</li>
+    ({{ghys}}, {{turns_eq_linking}}): Ghys's theorem, for the cycles of the billiard. It can be read off the matrix (a b; c d) of the cycle without its eras, as (a + d)/c − 3 − 12 s(d, c) with Dedekind's sum ({{ghys_dedekind}}).</li>
     <li><b>Schwarzschild, then flat.</b> The Schwarzschild interior is the epoch u = 1, the curve j = 1728 ({{kasner_one}}, {{schwarzschild_j}}), and the epoch after it is the flat one, their resonant
     α = 0 ({{bkl_one}}).</li>
   </ul>

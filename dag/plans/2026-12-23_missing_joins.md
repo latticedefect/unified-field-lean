@@ -7448,3 +7448,18 @@ Tom: "Prove Ghys's step. Show the turns of Δ equal Gauss's linking integral wit
 **What it teaches.** The logarithm of `Δ` and the magnetic field of a current in the knot are the same potential on the space of lattices. Both add up along paths, both do not see the choice of basis, and so both are fixed by one number, that of one shear; and there both are one turn. The matrix `S` alone decides the sign of the other shear. Nothing about the knot is used but the ring round it: the 240 and −504 of the Eisenstein series, `240 · 3 + 504 · 2 = 1728`, say that the disc of `q` crosses the knot cleanly.
 
 **Triviality, and what it does not say.** `ghys` speaks of `gaussLink`, the double integral of two explicit closed curves in space, and `Winds` of a logarithm along the path of lattices; neither is defined by the other. The viewpoints exist and are dense (`ghys_views`), and the cycles exist (`two_eras`). **Check.** Section 233: twelve cycles, the integral with a trefoil in closed form, with the same sign. **Not here:** the class of the linking number for words that are not products of the two shears with positive exponents (every hyperbolic class has such a word up to sign, `orbitClasses`, but the theorem is stated for the cycles); cycles linked with each other.
+
+## 236. Dedekind sums: the linking number of a cycle from its matrix alone, 2026-12-29
+
+Tom: "Add Dedekind sums. Get the linking number from a cycle's matrix alone, by Dedekind's formula". `Vendor/Whole/Dec29/DedekindSum/Reciprocity.lean`, `Formula.lean`, `RH.DedekindSum`, 16 theorems in `Axioms.lean`, standard, built under memguard. Shown in the billiard section of the Hartnoll page ("The same number from the matrix alone").
+
+**What was there.** `Turns.mul`, `turns_T`, `turns_R₁`, `Turns.unique`, `Axis.trace_eq` (233); `Links.mul`, `links_T₁`, `links_R₁`, `ghys` (235). No Dedekind sum and no reciprocity law, in the tree or in Mathlib.
+
+**In Lean.**
+- `saw`, `ded`, `perm_sum`, `ded_mod` (`s(h, k) = Σ r (hr mod k)/k² − (k − 1)/4`), `count_twice`, **`reciprocity`**, `ded_period`, **`ded_shift`**.
+- `turnsOf`, `turnsOf_T`, `turnsOf_R`, **`pos_word`**, `turnsOf_whole`, **`rademacher`**, **`dedekind_log`**.
+- `era_dedekind`, **`ghys_dedekind`**, `ghys_length`, `two_three` (eras 2 and 3: `(7 2; 3 1)`, `s(1, 3) = 1/18`, the number `−1`).
+
+**What it teaches.** The alternating sum of the eras and Dedekind's sum are the same bookkeeping, once along the word and once from its product. The reciprocity law is what the second shear does to the sum; it is the crossover `S` again, `τ ↦ −1/τ`, which 233 used for `log η` and 235 for the ring round the knot. And the formula splits the linking number into the size of the cycle, `(λ + 1/λ)/c`, and an arithmetic part, `12 s(d, c)`.
+
+**Triviality, and what it does not say.** `ded` is defined by the saw tooth and knows nothing of `log η` or of words; the join is the induction in `pos_word` with `ded_shift`. **Check.** 1,437 cycles of two, four and six eras: the formula and the alternating sum agree at each, `c` up to 1,003. **Not here:** matrices with negative entries, where the formula has the signs of `c` and `a + d` in it; `s(h, k)` for `h` and `k` with a common factor.

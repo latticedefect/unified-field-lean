@@ -63,6 +63,8 @@
 -- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 16727d50c2742894
 -- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
 -- module Vendor/Whole/Dec28/VeiledTable/VeiledTable.lean 2d8d972599a03896
+-- module Vendor/Whole/Dec29/DedekindSum/Formula.lean 0bc77dacc93d43da
+-- module Vendor/Whole/Dec29/DedekindSum/Reciprocity.lean 5fbd9ec5317acaaa
 -- module Vendor/Whole/Dec29/EraKnot/EraKnot.lean 799acbe4d439ffda
 -- module Vendor/Whole/Dec29/EraKnot/LogDelta.lean 63e4fa9bf72df979
 -- module Vendor/Whole/Dec29/EraKnot/Words.lean 48597607cee36dd5
@@ -140,6 +142,11 @@
 'RH.GhysLink.links_Pm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhysLink.ghys' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhysLink.turns_eq_linking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindSum.reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindSum.pos_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindSum.dedekind_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindSum.ghys_dedekind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindSum.ghys_length' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BilliardBound.HeckeWave.coeff_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HartnollTurok.odd_automorphic_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BilliardBound.HeckeWave.fe' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -205,4 +212,4 @@
 'RH.BilliardBound.whittaker_ode_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.gauss_kuzmin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.LadderBridge.hyG_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8658 MB, largest Lean process 5786 MB, 11 s compiling, done
+memguard: lowest available 14009 MB, largest Lean process 5979 MB, 7 s compiling, done

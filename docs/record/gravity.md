@@ -95,6 +95,11 @@ on the curves (`I_contAt`), is a whole number (`I_int`), and is the same from ev
 (`F_deck`). So each of the two shears has a number, the second is minus the first (`links_R₁`, the crossover), and they add up along the eras (`links_Pm`), just as the turns of `log Δ` do. One loop is left: high in the cusp a shear is a small ring round the knot in the disc of `q = e^{2πiτ}`, where
 `E₄ = 1 + 240 q + …` and `E₆ = 1 − 504 q − …`, and by the jump of the linking number at a crossing (`Crossing.jump`) it is linked with the knot once (`ring_link`, `F_shear`). Lean: [GhysLink](../../Vendor/Whole/Dec29/GhysLink/).
 
+**The number from the matrix alone.** If `(a b; c d)` is the matrix of the cycle, its linking number with the trefoil is `(a + d)/c − 3 − 12 s(d, c)` (`RH.DedekindSum.ghys_dedekind`), with Dedekind's sum `s(h, k) = Σ_{r < k} ((r/k)) ((h r/k))` (`ded`); the eras need not be known.
+It is Dedekind's transformation of `log Δ = 24 log η` (`dedekind_log`), for every matrix without negative entries. Every such matrix is a word in the two shears (`pos_word`); one more shear of the first kind leaves `s(d, c)` as it is (`ded_period`), one of the second kind takes it to `s(d, c + d)`
+(`ded_shift`), and for that one needs **Dedekind's reciprocity law** `s(h, k) + s(k, h) = −¼ + (h/k + k/h + 1/(hk))/12` (`reciprocity`), proved by counting the points under a line by columns and by rows (`count_twice`). In the formula `a + d = λ + 1/λ`, `2 log λ` the length of the cycle
+(`ghys_length`). Lean: [DedekindSum](../../Vendor/Whole/Dec29/DedekindSum/).
+
 ## No mass escapes to the cusp
 
 Soundararajan's theorem is proved for the odd Hecke waves of the table: the mass of a wave above height `Y` is at most

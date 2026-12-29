@@ -171,6 +171,11 @@ NAMEFILE = {
     'links_Pm': 'Dec29/GhysLink/Ghys',
     'ghys': 'Dec29/GhysLink/Ghys',
     'turns_eq_linking': 'Dec29/GhysLink/Ghys',
+    'reciprocity': 'Dec29/DedekindSum/Reciprocity',
+    'pos_word': 'Dec29/DedekindSum/Formula',
+    'dedekind_log': 'Dec29/DedekindSum/Formula',
+    'ghys_dedekind': 'Dec29/DedekindSum/Formula',
+    'ghys_length': 'Dec29/DedekindSum/Formula',
     # Turok's recent papers
     'kasner_not_free': 'Dec18/TurokCmHartnollMp/TurokRecent', 'mirror_coordinate': 'Dec18/TurokCmHartnollMp/TurokRecent',
     'mirror_period': 'Dec18/TurokCmHartnollMp/TurokRecent', 'mirror_radial': 'Dec18/TurokCmHartnollMp/TurokRecent',
