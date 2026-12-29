@@ -10775,3 +10775,36 @@ Today's Wegner theorem (join 344) is the square shadow's flip carried onto the f
 **Triviality, and what it does not say.** The two flips were proved separately before. New here: they are one Fourier transform, and the fixed
 point comes from `potts_fixed` for every `q > 1` at once. The seed itself is not covered: nothing says what the flip does on the cube, whose shells
 do not factor. The widths `s` and `y` are separate variables, not identified with each other or with a hole's time.
+
+## 354. Hunting an SU(3) form in constantterm/gln: the classification is there, the form is not; where the tree's glue leads, 2026-12-29
+
+Tom: "Hunt an SU(3) form", "Search their repo for a GL_3 form whose Frobenius classes fill SU(3)", then "yeah but it glues up from there".
+No Lean: a search, recorded so that it is not repeated.
+
+**Searched.** Their `Challenge.lean` by `specialUnitaryGroup`, `Full`, `Fin 3`, `n = 3`, existence of a `CuspidalRep` of rank 3; their file tree
+by `RankThree`, `GL3`, `SteinbergRankThree`, `Larsen`, `FourthMoment`, `Picard`, `Unitary`, `SelfDual`, `SatoTate`. Read whole:
+`SatoTateGroup/RankThree.lean`, `LanglandsGroup/AutomorphicForms/GL3/{Trichotomy, Main}.lean`, `SteinbergRankThree/Statement.lean`,
+`SteinbergRankThree/Automorphic/GL3/Statement.lean`, `SatoTate/LarsenAlternative.lean`, and the outline of `SatoTate/GL3Pieri.lean`.
+
+**Found.**
+- The classification. `Sato2.SatoTateGroupClassification.three`: a rank-3 system with non-lacunary trace has full group (contains
+  `SU(3)`) or preserves a symmetric form. `LanglandsGroupTheory.RankThree` (`Trichotomy.lean`): a rank-3 form over `ℚ` is induced from a
+  cubic Hecke character, a twisted adjoint lift of a `GL_2` form (self-dual, `SO(3)`), or neither, and then full. `GL3Pieri.lean`: Weyl's
+  criterion on `PU(3)` by Schur characters.
+- `SteinbergRankThree`: eigenforms on `D^×`, `D` a central division algebra of degree 3 over a totally real cubic field, Steinberg at a
+  rational place, with Riemann and Ramanujan claimed for the rational `GL_3` forms they are base changes of. Steinberg at a place rules
+  out the induced case. A non-self-dual one would therefore fill `SU(3)`.
+- None of these is among the 29 theorems their comparator checks, and no theorem of theirs asserts that a form of rank 3 with full group
+  exists. Every rank-3 statement found is universally quantified.
+
+**Why the waves do not reach it.** Symmetric powers, tensor products and joint parameters of waves are images of `SU(2) × ⋯ × SU(2)`, and
+`su(3)` is simple and not `su(2)`.
+
+**Where the tree's glue leads.** Gluing in the lattice sense (Kneser neighbours, genera) is not a homomorphism of Frobenius classes, and
+it makes new automorphic objects. The tree's colour lattice is `ℤ[ω]` (`RH.ColourLattice`), `E₈` is four `A₂` glued by the tetracode
+(`RH.ColourGlue.roots_states`), and the definite unitary genus has a structure and a transfer (`RH.GluedGenus.UnitaryGenus`,
+`UnitaryTransfer`, with grh-compact's Galois representations). The genus where the `ℤ[ω]` glue first has many classes is Feit's: 20 classes of
+unimodular Hermitian lattices of rank 12 over the Eisenstein integers. Dummigan and Schönnenbeck (arXiv:1804.05884) diagonalise its Hecke
+operators and guess Arthur parameters, matched by classical modular forms and `U(2,2)` forms. From the abstract alone, it is not known here
+whether any constituent is 3-dimensional and full. Not built: Feit's genus, its neighbours, a definite `U(3)` form of nontrivial weight or
+level.
