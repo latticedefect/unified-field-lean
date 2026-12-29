@@ -17,13 +17,14 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
 
 1. **Every squarefree `n ≡ 5, 6 or 7 mod 8` is a congruent number**, the area of a right triangle with rational sides
    (`RH.CongruentNumber.isCongruent_of_mod_eight`), and a positive `n` is congruent exactly when `L(y² = x³ − n²x, 1) = 0`
-   (`RH.CongruentNumber.isCongruent_iff_curveL_eq_zero`), the direction that needed Birch and Swinnerton-Dyer included. The congruent number problem
+   (`RH.CongruentNumber.isCongruent_iff_curveL_eq_zero`), the direction that needed Birch and Swinnerton-Dyer included; in each class `1, 2, 3 mod 8`
+   an infinite family is not congruent, every prime `p ≡ 3 mod 8` among them (`RH.CongruentNumber.not_isCongruent_prime`). The congruent number problem
    is one of the oldest in number theory. Stephens (1975) showed that the first statement follows from Birch and Swinnerton-Dyer; with OpenAI's proof
    of its rank statement compiled in the same build, both hold outright.
 2. **A mass gap on the four-dimensional lattice, the same in every large volume, with explicit ranges and no hypothesis**: SU(2) for `β ≤ 11/25`, every
    SU(N) for `β ≤ 1/14` (`RH.PatchWide.uniformGap_wide`, `RH.SpectralWeight.uniformGap_fourteenth`). Gaps at strong coupling have been known in
    principle since Osterwalder and Seiler (1978); here one is checked by machine, uniform in the volume, with its constants. Weak coupling and the
-   continuum, which the Millennium problem asks for, are open.
+   continuum, which the Millennium problem asks for, are open. In two dimensions the gap holds at every coupling (`RH.TwoDTransfer.uniformGap2D`).
 3. **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
    (`RH.DensityFunctional.sign_eq_neg_one_pow_rank`); `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite (`curveL_one_ne_zero_iff_finite`); Szpiro's and
    Hall's conjectures and Lang's lower bound for the height, from abc and Alpöge's implications (`RH.FourRows.szpiro_of_abc`, `hall_of_abc`,
@@ -40,13 +41,20 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      (`RH.DeuringCount.deuringCount_proved`, `khPrime`, `classRelation_two_proved`, `classRelation_four_proved`).
    - The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`,
      `RH.NiemeierClasses.niemeier`); the Leech lattice's 196560 shortest vectors in their three shapes (`RH.LeechLattice.leechMin_ncard`).
+   - Steiner's and Simons's theorems: no Collatz loop with one or two runs of odd steps (`RH.Collatz.steiner`, `RH.Collatz.tworun_simons`); and the
+     kernel checks that every number up to a million reaches 1, so no nontrivial cycle has fewer than 2966 odd steps (`RH.CollatzWindow.verified_million`,
+     `cycles_million`).
    - Ghys's theorem for the cosmological billiard: a closed orbit, as a knot in the three-sphere, links the trefoil by the alternating sum of its eras'
      lengths, the Rademacher function of its matrix (`RH.GhysLink.ghys`, `RH.DedekindSum.ghys_dedekind`).
 5. **Classical theorems in the kernel, physics.**
-   - Hawking's radiation from the Kerr metric, with neither of its two relations assumed (`RH.GravityLaw.Bogoliubov.hawking_metric`).
+   - The Kerr metric solves Einstein's vacuum equations (`RH.GravityLaw.KerrVacuum.kerr_isVacuum`); Hawking's radiation from it, with neither of its
+     two relations assumed (`RH.GravityLaw.Bogoliubov.hawking_metric`); the first law of its horizon, every quantity taken from the metric
+     (`RH.GravityLaw.Horizon.first_law_of_metric`).
    - Mode stability of the Kerr black hole below extremality for scalar waves, at every real frequency other than `0` and `mΩ₊`
      (`RH.GravityLaw.Greybody.hole_noMode_all`).
    - Weyl's law on the modular surface, with an explicit error term (`RH.GravityLaw.WeylLaw.table_weyl_law`).
+   - The Tomboulis–Yaffe inequality for every gauge group with a scalar centre element (`YangMills.KanazawaEndgame.tomboulis_yaffe`); the published
+     closing step fails for the quaternion group, and the proof here stops one doubling earlier.
 6. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
    and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
    its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
@@ -61,7 +69,8 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    - an answer to a question of Hartnoll and Yang: the local factors of an odd Hecke wave never glue to one global character
      (`RH.BilliardBound.HeckeWave.no_global_character`).
 7. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
-   (`RH.PrimesInAP.psiAP_bound_uniform`); Mills' theorem, with Mills' constant (`RH.FormalConjectures.mills_exists`, `mills_exists_least`); and
+   (`RH.PrimesInAP.psiAP_bound_uniform`); square-root cancellation in the Frobenius traces of every elliptic curve over ℚ
+   (`RH.CurveExplicit.curve_trace_sum_bound`); Mills' theorem, with Mills' constant (`RH.FormalConjectures.mills_exists`, `mills_exists_least`); and
    Formal Conjectures' Fermat–Catalan, Darmon–Granville, Beal, Erdős 393 and Erdős 977 for factorials, word for word as they state them
    (`Vendor/Whole/Dec29/FormalConjectures/`).
 
@@ -77,10 +86,12 @@ are this project's. Its own theorems have been checked by Lean and by nobody els
 | The Riemann hypothesis, Mathlib's `RiemannHypothesis` | `RH.riemann_hypothesis` | OpenAI |
 | The same for Dirichlet `L`-functions, no zero right of `½` | `RH.generalized_riemann_hypothesis` | grh-compact, after Levent Alpöge |
 | The same for every number field, and Artin's conjecture | `RH.AlpogePortErh.erh`, `RH.AlpogePortTargets.artinHolomorphy` | Levent Alpöge |
-| The abc conjecture, and Beal's conjecture | `RH.AbcRow.conjecture`, `OAI.NumberTheory.Beal.conjecture` | OpenAI |
+| The abc conjecture, Beal's conjecture, and with it Fermat's Last Theorem | `RH.AbcRow.conjecture`, `OAI.NumberTheory.Beal.conjecture`, `RH.BealBridge.fermatLastTheorem` | OpenAI |
 | abc over every number field, uniform in the discriminant | `RH.AlpogeP05Bridge.uniformImpl` | Levent Alpöge |
 | Birch and Swinnerton-Dyer, the rank statement, for every elliptic curve over ℚ | `RH.DensityFunctional.weakBSD_rat` | OpenAI |
+| The Riemann hypothesis for `L(E, s)`, every elliptic curve over ℚ: every zero with `Re s > 0` is on `Re s = 1` | `RH.DensityFunctional.curveL_zero_re_eq_one` | OpenAI |
 | The Weil conjectures, every dimension: smooth proper geometrically irreducible varieties over a finite field | `LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures`, `RH.WeilDischarge.weilConjectures` | AxiomMath (Grothendieck, Deligne, Laumon) |
+| `E₈` and the Leech lattice are the densest sphere packings in dimensions 8 and 24 | `RH.PackingJoins.spherePackingConstant_eight`, `spherePackingConstant_twentyFour` | Math Inc, after Viazovska, and Cohn, Kumar, Miller, Radchenko and Viazovska |
 
 OpenAI's proof that four-dimensional Yang–Mills theory exists is here as its own package, on Lean 4.32. Its lattice and its statement are compiled
 with everything else, and the lattice used below is proved to be the same one (`RH.OpenaiLawBridge`).
