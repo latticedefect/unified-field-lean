@@ -43,8 +43,17 @@ The two bookkeepings are one Gauss–Bonnet. In Popa–Zagier the weights `12, 6
 every vertex of the tiling, `1/6 + 1/6 + 1/6 + 1/2 = 1` and `1/4 + 1/4 + 1/2 = 1`, so all the curvature sits at the cone points `i` and
 `ρ` of the modular group, where the class number counts with weights `1/2` and `1/3`. In a triangulated polygon the same closing at
 the interior vertices leaves the whole defect at the corners, `6 − n`; the modular group is its `n = ∞` case, the triangle `(2, 3, ∞)`
-with excess `−π/6`. Deuring's count by trace counts curves by these defect weights. The Lean join of the two (`Vendor/Whole/Dec29/DefectJoin/`)
-is in progress: the chain of tree matrices of a triangulation, the vertex counts as cusp counts, and the telescoped cone identity.
+with excess `−π/6`. Deuring's count by trace counts curves by these defect weights.
+
+In Lean (`RH.DefectJoin`): the sides of a triangulation's chain of tree matrices are the consecutive vectors of the
+amplituhedron point (`sideQuads_eq`), every triangle is a node of the tree with its third vertex the mediant (`nodes_spec`), and
+the vertex count is the number of tree triangles at that cusp (`count_eq_cusps`). Walking once round the polygon multiplies by
+`S T^{count_j}` at each vertex and gives `−1` (`boundary_word`): Conway–Coxeter's relation, now read off the tree. Popa–Zagier's
+cone identity telescoped along any triangulation closes at every interior point and leaves the shortfall on the cones over the
+sides (`chain_cone`, `chain_closes`); a deep enough polygon carries each Hecke coset's full weight, so the Kronecker–Hurwitz sum is
+the angle count of one triangulation (`chain_hurwitz`). At a triangle's centre the weights read `12 = 6 + 2 + 2 + 2`, at an edge
+`6 = 3 + 3` (`centre_weights`, `edge_weights`), and the `(2, 3, n)` excess tends to `−π/6` (`excess_tendsto_pz`). The
+identification is combinatorial: no map from Popa–Zagier's plane to the upper half-plane is built.
 
 ## The cosmohedron is a polytope, and its faces are the Matryoshkas
 

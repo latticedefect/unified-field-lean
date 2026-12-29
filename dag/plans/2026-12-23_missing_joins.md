@@ -9307,3 +9307,22 @@ condition `poleMoment g = 0`: their criterion is the photon-free criterion, the 
 without multiplicity, is still a door because the Keiper–Li door never uses the multiplicities beyond `m ≥ 1`: the door sees only
 where the zeros are, so counting each zero once loses nothing in the converse, and loses only the equality `λ_n = liCoeff n` (§296)
 in the forward direction.
+
+## 302. The amplituhedron's triangulations are finite subtrees of Popa–Zagier's tiling; Kronecker–Hurwitz is the angle count of one polygon, 2026-12-29
+
+Tom: "yeah its the defect on the amplitudehedron", "Yes, after Deuring". `Vendor/Whole/Dec29/DefectJoin/{TreeChain, BoundaryWord, ChainCone,
+CornerAngles}.lean` (`RH.DefectJoin`, 61 declarations, standard, `defectjoin_axioms.log`; in `Vendor.lean`).
+
+**In Lean.** `Tri.vec`'s recursion is the descent of the tree of `PSL₂(ℤ)` on matrix columns: `mulT (quadOf u w) = quadOf u (u + w)`,
+`mulT′ = quadOf (u + w) w`, `mulS = quadOf w (−u)`. **`count_eq_cusps`**: the vertex count of a triangulation is the number of tree
+triangles at that cusp; `sideQuads_eq`, `nodes_spec`, `inTP_of_mem_nodes`. **`boundary_word`**: `∏_j S T^{count_j} = −1`, and
+`quiddity_word`, Conway–Coxeter from the tree walk. **`chain_cone`**, `chain_closes`, `chain_cover`, `chain_coset`, **`chain_hurwitz`**:
+Popa–Zagier's cone identity telescoped along a triangulation, every interior point closing at 12, and the Kronecker–Hurwitz sum as the
+angle count of one deep polygon. `centre_weights` (`12 = 6 + 2 + 2 + 2`), `edge_weights` (`6 = 3 + 3`), `excess_tendsto_pz` (`−π/6`).
+
+**What it teaches.** The lens power `2 − count_j` at a vertex of the amplituhedron is the exponent of the tree's parabolic at that
+cusp, and the class number counts curves by the same angle defect. The polygon is a finite piece of the tiling; its defect sits at
+the corners, the modular group's at `i` and `ρ`.
+
+**Not here.** A geometric map from Popa–Zagier's plane to `ℍ`; the per-node pairing is shifted one level (`Δ(ν)` belongs to the parent's
+Farey triangle); the `F⁺` halves; Rademacher along the chain (`RH.DedekindSum.turnsOf_T`, `turnsOf_R`).

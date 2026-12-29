@@ -6725,3 +6725,11 @@ Tom: "it should be elegant and base don the physics", "Physics attack. Use the B
 The physics forms are in Lean. A cycle's walk has a second law: read from its least, hottest point, the excess of halvings over odd steps falls at least at that point's rate at every prefix (`second_law_least`), and from its largest, coldest point at most at that one's (`second_law_max`). So the charge per odd step is pinned between the two rates (`charge_window`), and a cycle whose least point is at least 3 has charge at least `0.26 m` (`charge_lower`). Time reversal inverts each phase up to one constant (`reversal_mirror`), and a pattern and its reverse obey an uncertainty relation, `S · C₃ ≥ m² 3^m 2^K/6`, that `1 → 2 → 1` saturates (`reversal_uncertainty`, `ground_state_saturates`).
 
 **What it says.** There is no contradiction from the charge in these forms: they are all sizes, and sizes are consistent for every `(K, m)`. What is left of the cycle half is interference: the phases `τⱼ` summing to zero at every prime power of the gap.
+
+### 10.298 The 29th: the amplituhedron's defect is the class number's angle weight
+
+The recursion that builds an amplituhedron point from a triangulation is the descent of the `PSL₂(ℤ)` tree that Popa and Zagier tile
+with, so every triangulation is a finite subtree of their tiling, its vertex counts are cusp counts, and its boundary word is `−1`
+(`RH.DefectJoin.count_eq_cusps`, `boundary_word`). The Kronecker–Hurwitz sum behind Deuring's count is the angle count of one deep
+polygon (`chain_hurwitz`), and the `(2, 3, n)` defect tends to the `(2, 3, ∞)` defect `−π/6`. Tom: "its the defect on the amplitudehedron".
+Joins 302.
