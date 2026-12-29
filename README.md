@@ -33,7 +33,15 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    to a doubling, the Migdal–Kadanoff step is exact, and at every coupling the partition function forgets its edge, with an area law
    (`RH.FractalFabric.cell_exact`, `forgets_all`, `area_law`). Light may be turned by any angle, the gluons of SU(2) only by a half turn
    (`RH.FreeTurns.light_free`, `su2_free_iff`).
-3. **Hecke waves: the quantum states of a universe near its singularity.**
+3. **Two-dimensional rotors: a mass gap at every coupling, and Lee–Yang.**
+   - Rotors with three or more components on the torus `(ℤ/L)²`, coupled between neighbours by `β`, at zero field: for every `β ≥ 0` the two-point
+     function decays like `A e^{−μ d}`, with `A` and `μ` the same for every `L` (`RH.RotorGap.rotorGap2D`, from the box criterion at every coupling,
+     `RH.RotorGap.smallBox`). Four components is SU(2), the principal chiral model, the two-dimensional model with Yang–Mills' asymptotic freedom.
+   - The Lee–Yang theorem for rotors with any number of components (`RH.RotorLeeYang.leeYangRotors`), and all sixteen theorems and corollaries of
+     D'Ambrosio's paper on it, arXiv:2612.05780, as the paper states them (`Solution.answer`).
+   - The Lee–Yang circle for every Hecke operator: with one fugacity at every class, every zero of the partition function is on `|z| = 1`
+     (`RH.HeckeLeeYang.leeYang_circle`).
+4. **Hecke waves: the quantum states of a universe near its singularity.**
    - A space-time with two commuting symmetries carries a torus; its covers of degree `p` are again solutions of Einstein's equations, `log p` earlier in
      time, and summing a wave over them is the Hecke operator at `p`; over all covers it is the wave times its `L`-function
      (`RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp`, `wave_cover_sum`).
@@ -49,13 +57,13 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      (`RH.DensityFunctional.hohenberg_kohn`).
    - The whole chain, from Einstein's vacuum equations near a singularity to the billiard on `PGL₂(ℤ)\ℍ` and its complete basis of waves, is one
      theorem of 45 clauses with no hypothesis (`RH.GravityLaw.Root.RootI`).
-4. **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
+5. **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
    (`RH.DensityFunctional.sign_eq_neg_one_pow_rank`); `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite (`curveL_one_ne_zero_iff_finite`); Szpiro's and
    Hall's conjectures and Lang's lower bound for the height, from abc and Alpöge's implications (`RH.FourRows.szpiro_of_abc`, `hall_of_abc`,
    `lang_of_abc`). The zeta function of every elliptic curve over ℚ, built from its point counts, has its zeros on `Re s = ½` and `3/2` and its poles on
    `Re s = 1`, of order `rank + 1` at `s = 1`, and one more simple pole at `s = 2`, which the statement as Baez gives it leaves out
    (`RH.CurveZeta.zeros_on_lines`, `pole_one`, `pole_two`).
-5. **On OpenAI's strong Birch and Swinnerton-Dyer and their Cassels–Tate pairing**, both proved by OpenAI and stated here word for word. Each
+6. **On OpenAI's strong Birch and Swinnerton-Dyer and their Cassels–Tate pairing**, both proved by OpenAI and stated here word for word. Each
    theorem below is proved from them; it takes them as named statements only because the build of their proofs here (11,978 modules, every source
    on disk) is deferred.
    - The order of Ш is read off the `L`-function: the leading coefficient of `L(E, s)` at `s = 1`, times the torsion squared, over the period, the
@@ -65,7 +73,7 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      (`RH.StrongBSD.density_leading`, `leading_curveL`).
    - Ш is a double, `Ш ≅ M × M`, and its order a square `|e| · |m|`, the two sectors of a toric code, from the alternating perfect pairing
      (`RH.StrongBSD.sha_double`, `sha_card_eq_sq`, `sector_sizes`).
-6. **Classical theorems in the kernel, number theory.**
+7. **Classical theorems in the kernel, number theory.**
    - Ogg's theorem: the supersingular `j`-invariants all lie in `𝔽_p` exactly at the primes dividing the order of the Monster (`RH.OggTheorem.ogg`).
    - Hardy's theorem: infinitely many zeros of `ζ` on the critical line (`RH.Hardy.hardy_zeta`).
    - Ramanujan's and Kolberg's congruences for `τ`, from Ramanujan's differential equations; with them Lehmer's `τ(p) ≠ 0` at every prime outside three
@@ -89,7 +97,7 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      `cycles_million`).
    - Ghys's theorem for the cosmological billiard: a closed orbit, as a knot in the three-sphere, links the trefoil by the alternating sum of its eras'
      lengths, the Rademacher function of its matrix (`RH.GhysLink.ghys`, `RH.DedekindSum.ghys_dedekind`).
-7. **Classical theorems in the kernel, physics.**
+8. **Classical theorems in the kernel, physics.**
    - The Kerr metric solves Einstein's vacuum equations (`RH.GravityLaw.KerrVacuum.kerr_isVacuum`); Hawking's radiation from it, with neither of its
      two relations assumed (`RH.GravityLaw.Bogoliubov.hawking_metric`); the first law of its horizon, every quantity taken from the metric
      (`RH.GravityLaw.Horizon.first_law_of_metric`).
@@ -102,7 +110,16 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      (`RH.TwistedTime.twisted_iff_never_turns`, `RH.TwistedTime.first_law`, `RH.RadiationEntropy.never_turns_iff_radiation`).
    - Ringström's theorem: the past attractor of every generic vacuum Bianchi IX universe lies in the Mixmaster attractor (`RH.ColeyProblems.ringstrom`);
      the Penrose inequality on the Kerr family, `8πM² ≤ A ≤ 16πM²` (`RH.ColeyProblems.penrose_kerr`); Christodoulou's irreducible mass
-     (`RH.PenroseProcess.christodoulou`).
+     (`RH.PenroseProcess.christodoulou`); no overspinning of an extremal Kerr hole by scalar waves at first order, and the Newtonian limit of Einstein's
+     equations to first order (`RH.ColeyProblems.no_overspin`, `newtonian_limit`).
+   - Kerr's theorem and Penrose's contour integrals: twistor functions give shear-free congruences and massless fields of every spin, and on the Kerr hole
+     the field is the spinor along its light (`RH.PenroseTwistor.kerr_theorem`, `RH.DiracTwistor.every_spin`, `kerr_spinor`).
+   - Every Ricci flow of a closed homogeneous universe with three distinct faces is, near each time, a Möbius image of one modular solution of Halphen's
+     system, and it lives less than `3/(2R(0))` (`RH.HalphenFlow.every_universe_modular`, `universe_life`).
+   - Penrose's aeons on an elliptic curve: the epochs of the crossover `a ↦ −1/a` are the rational points of the aeon curve, infinitely many exactly
+     when its `L(E, 1) = 0` (`RH.AeonCurve.curveL_one_eq_zero_iff_infinite`).
+   - A closed line with a tension breathes in steps of `8πσ` (`RH.ClosedLine.breathing`); in Turok's four-derivative field the Ward identity protects
+     the perfect square (`RH.GhostField.ward_protects_square`).
    - The modes of light and of a Weyl fermion on the three-sphere, counted from their field equations: `2((l + 1)² − 1)` and `2((l + 3/2)² − ¼)`
      (`RH.RadiationEntropy.light_count`, `fermion_count`).
    - A de Sitter minimum of an eleven-field potential of M-theory, located by interval certificates (`RH.ReferenceWell.exists_deSitter_minimum`).
@@ -116,7 +133,7 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      `flips_four`, `RH.AmplituhedronParity.consecutiveFlips`).
    - The Tomboulis–Yaffe inequality for every gauge group with a scalar centre element (`YangMills.KanazawaEndgame.tomboulis_yaffe`); the published
      closing step fails for the quaternion group, and the proof here stops one doubling earlier.
-8. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
+9. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
    and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
    its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
    the critical line for `ζ`. Proved on it:
@@ -147,10 +164,18 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      and every prime, the numerator of Siegel's mass divides the cusp determinant of every balanced shtuka (`RH.ShtukaMassLaw.shtuka_mass_law`); three
      copies of `E₈` glued by the fivefold turn give an even unimodular rootless lattice of rank 24, isometric to Turyn's Leech lattice
      (`RH.InversionPath.leech_from_fivefold_turn`, `RH.LeechIsometry.gluings_isometric`);
+   - `Re s = ½` exactly when the mode at `p` is inside the light cone (`RH.LightCone.re_half_iff_confined`); boost and twist are one phase at both
+     horizons of every Kerr hole, `(κ + iΩ) · 2r = tanh y + i sech y` (`RH.KerrPhase.complex_surface_gravity_rap`);
+   - the torus of a Gowdy universe carries the lattice whose Epstein zeta function it is, the interior of a Kerr hole is a Gowdy universe, and the hole of
+     each prime is a closed orbit of the modular table whose period determines the prime (`RH.TorusJoins.torusEpstein_gowdy`, `hole_torus`,
+     `hole_orbit`, `period_injective`);
+   - the throat: the Jacobi tower converges to it (`RH.JacobiThroat.jacobi_throat`); at every rank `n` it is the Fourier transform of
+     `|Γ(n/4 + it/2)|²`, its gap is the strip `n/2`, and it is the sum of its residues (`RH.ThroatNodes.throatN_spectral_exp`, `gap_eq_strip`,
+     `throat_is_residue_sum`); over the even unimodular lattices of rank 24 the Leech throat is strictly the smallest (`RH.ThroatNodes.leech_throat_lt_code`);
    - OpenAI's and Alpöge's proofs charge the same price: the width of OpenAI's flat tensors is Alpöge's `w844658` (`RH.PictureJoins.width_eq_w844658`);
    - Wilson loops of the four-dimensional lattice are bounded by a power of the share of a hole's energy the Penrose process can mine, at every coupling,
      for every gauge group whose centre contains `−1` (`RH.PenroseProcess.wilson_le_mined'`).
-9. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
+10. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
    (`RH.PrimesInAP.psiAP_bound_uniform`); the same in every number field, `|ψ_K(x) − x| ≤ C √x log² x` (`RH.NFExplicit.psiBoundK_all`); square-root cancellation in the Frobenius traces of every elliptic curve over ℚ
    (`RH.CurveExplicit.curve_trace_sum_bound`); Mills' theorem, with Mills' constant (`RH.FormalConjectures.mills_exists`, `mills_exists_least`); and
    Formal Conjectures' Fermat–Catalan, Darmon–Granville, Beal, Erdős 393 and Erdős 977 for factorials, word for word as they state them
