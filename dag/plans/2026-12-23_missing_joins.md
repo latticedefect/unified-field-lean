@@ -7188,3 +7188,36 @@ Tom: "Prove the total jumps by one when they cross". `Vendor/Whole/Dec28/HopfLin
 **What it teaches.** The element is of the order `1/ρ²` and the correction for the bend `1/ρ`; over a surface the first is just not integrable and the second is. So all of the jump comes from the straight wires, and it is half the sky twice, `4π`. With 220 this gives the way to compute a linking number: pull the curves apart and count the crossings with their signs.
 
 **Triviality, and what it does not say.** The jump is not put in: `Crossing` says only where the curves touch, and `speed ≠ 0` that they do so cleanly. `rings_cross` shows that the hypotheses can be met. **Check.** The closed form against its derivatives, and its limits, at random `a, b, c`; the integral of the two rings at `s = ±½`: `−1.000` and `0.000`. **Not here:** a contact that only grazes; several contacts at one moment; curves of class `C¹`.
+
+## 223. The Weil conjectures in every dimension discharge the tree's statement, 2026-12-28
+
+Tom: "keep going, discharge WeilConjecturesStatement when it builds". `Ports/AxiomWeil`: AxiomMath/Weil's
+`weil_conjectures` and its whole import cone (19,587 modules, AxiomMath/Stacks with it) compile on our pin
+(`intake/raw/plans_2026-12-27/weil_port/NOTES.md`, rounds 19-25n). `Vendor/Whole/Dec28/WeilDischarge/WeilDischarge.lean`,
+`RH.WeilDischarge`, 7 theorems; `Axioms/WeilDischarge.lean` prints `propext, Classical.choice, Quot.sound` for them and for
+`LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures`.
+
+**What was there.** The statement `WeilConjecturesStatement` in four verbatim copies (`RHIntake.WeilDeligne`,
+`RHIntake.PointCount`, `RHIntake.WeilKummer` in `Nov07`, root in `Nov07/WeilPositivity/WeilStatement`); its consumers
+`test_ramanujan_of_weil`, `test_ramanujan_of_pointCount`, `test_ramanujan_of_weil_kummer` (Nov07), WireWeil's Eichler
+doors (Nov10), `WeilRoots`, `HurwitzWeil`, `PotentialJoin` (Dec28); for projective curves, `Dec27/WeilCurves` from the
+tree's own `weil_conjectures_curves`.
+
+**In Lean.** `weilConjectures`, `weilConjectures_pointCount`, `weilConjectures_kummer`, `weilConjectures_positivity`:
+each copy is AxiomMath's theorem at universe 0, for a smooth proper geometrically irreducible `X` of any dimension `d` over
+a finite field: the multisets `A i` with `A 0 = {1}`, Poincaré duality `A (2d − i) = q^d / A i`, Galois stability, integrality,
+`‖α‖ = q^{i/2}`, and the Lefschetz trace formula for every finite extension. `ramanujan_of_weil`,
+`ramanujan_of_pointCount`, `ramanujan_of_weil_kummer`: Ramanujan's bound for `Fr + Ver` from a proper curve, unconditional.
+
+**What it teaches.** The tree has carried the Weil conjectures as a hypothesis since November; every door that used it
+(Ramanujan at every prime for curves, Eichler's correspondence, purity of Galois representations, Deligne's bound for the
+level-2 forms) now rests on a theorem in every dimension, not only on curves. The Riemann hypothesis for varieties over
+finite fields sits beside RH for `ζ` (OpenAI), GRH (grh-compact) and ERH (Alpöge) as a compiled theorem.
+
+**Triviality, and what it does not say.** Not trivial: the proof is AxiomMath's full cone (Grothendieck's trace formula,
+Poincaré duality, ℓ-independence, Deligne's weight bound through Laumon's Fourier transform), checked here by the kernel.
+It does not yet reach WireWeil's two Eichler doors, `WeilRoots`, `HurwitzWeil` or `PotentialJoin`: their closures hold the
+tree's Prove2me `AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected` and grh-compact's root `reprMap`, which
+the port declares too, and one environment cannot hold both; for the same reason `WeilDischarge` is not in `Vendor.lean`.
+Renaming the port's `reprMap` (in `StacksFrontier/RingTheory/CompleteLocalRing/Noetherian/LeadingTerm`) would recompile
+2,135 port modules; its `geometricallyConnected` 136.

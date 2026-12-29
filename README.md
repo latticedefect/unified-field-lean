@@ -25,6 +25,7 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
 | The abc conjecture, and Beal's conjecture | `RH.AbcRow.conjecture`, `OAI.NumberTheory.Beal.conjecture` | OpenAI |
 | abc over every number field, uniform in the discriminant | `RH.AlpogeP05Bridge.uniformImpl` | Levent Alpöge |
 | Birch and Swinnerton-Dyer, the rank statement, for every elliptic curve over ℚ | `RH.DensityFunctional.weakBSD_rat` | OpenAI |
+| The Weil conjectures, every dimension: smooth proper geometrically irreducible varieties over a finite field | `LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures`, `RH.WeilDischarge.weilConjectures` | AxiomMath (Grothendieck, Deligne, Laumon) |
 
 OpenAI's proof that four-dimensional Yang–Mills theory exists is here as its own package, on Lean 4.32. Its lattice and its statement are compiled
 with everything else, and the lattice used below is proved to be the same one (`RH.OpenaiLawBridge`).
@@ -164,7 +165,7 @@ Lean and Mathlib are pinned in [lean-toolchain](lean-toolchain) and [lakefile.le
 - [grh-compact](https://github.com/lsernau/grh-lean): the generalised Riemann hypothesis
 - Levent Alpöge's proofs, in the [edition published with Andrew Sutherland's report](https://math.mit.edu/~drew/alpoge-anon-claude/)
 - [Fermat's Last Theorem](https://github.com/anthropics/fermats-last-theorem) by Anthropic
-- [AxiomMath/Weil](https://github.com/AxiomMath/Weil) and [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks): the Weil conjectures, being ported
+- [AxiomMath/Weil](https://github.com/AxiomMath/Weil) and [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks): the Weil conjectures, compiled here (`Ports/AxiomWeil`, 19,587 modules)
 - [Prove2me](https://github.com/prove2me/prove2me_workspace): the workspace layout, `SKILL.md` and `references/`
 - [Mathlib](https://github.com/leanprover-community/mathlib4) and the Lean community
 

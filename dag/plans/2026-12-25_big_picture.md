@@ -6107,3 +6107,16 @@ Tom: "Prove Mertens". `DensityFabric/MertensSecond.lean`, `MertensThird.lean`, `
 
 **What it says.** The photon's `+1` at the centre is now a theorem in its truncated form: Mertens' product of the condensate fractions `1 − 1/p`. The curve's `r` waits on the deep form, the one log beyond the Riemann hypothesis for `L(E, s)`.
 
+### 10.238 The 28th: the Weil conjectures compile
+
+Tom: "keep going, discharge WeilConjecturesStatement when it builds". AxiomMath/Weil's `weil_conjectures` and its cone,
+19,587 modules of `Ports/AxiomWeil`, compile on our pin after rounds 19-25n (the last 18 in round 25n, no failure);
+`Vendor/Whole/Dec28/WeilDischarge` discharges the four copies of the tree's `WeilConjecturesStatement` and the three Nov07
+Ramanujan consumers, standard axioms (joins 223).
+
+**What it says.** The Riemann hypothesis over finite fields, in every dimension, is now a theorem of the tree next to RH,
+GRH and ERH: every door that took it as `hW` rests on a proof. **Still open:** WireWeil's Eichler doors, WeilRoots,
+HurwitzWeil and PotentialJoin, blocked by two name clashes between the port and the tree (Prove2me's
+`GeometricallyIrreducible.geometricallyConnected`, grh-compact's root `reprMap`), which also keep WeilDischarge out of
+`Vendor.lean`.
+

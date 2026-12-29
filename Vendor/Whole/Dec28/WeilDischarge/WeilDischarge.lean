@@ -2,7 +2,7 @@ import Weil.LeanEval.WeilConjectures
 import Vendor.Whole.Nov07.ESWeilFromWeil
 import Vendor.Whole.Nov07.WeilDeligne.RamanujanFromPointCount
 import Vendor.Whole.Nov07.WeilDeligne.ESWeilFromWeilKummer
-import Vendor.Whole.Nov10.WireWeil.WireWeil
+import Vendor.Whole.Nov07.WeilPositivity.WeilStatement
 
 /-!
 # The Weil conjectures, every dimension: the tree's statement discharged
@@ -18,9 +18,9 @@ geometrically irreducible `X` of any dimension `d` over a finite field (Grothend
 coefficients by Laumon's Fourier transform). Ported to our pin in `Ports/AxiomWeil` (AxiomMath/Stacks @ 012108f with it).
 
 Here:
-* `weilConjectures`, `weilConjectures_pointCount`, `weilConjectures_kummer`: the three statement copies the consumers use,
-  each AxiomMath's theorem at universe `0`;
-* the five consumers with `hW` discharged.
+* `weilConjectures`, `weilConjectures_pointCount`, `weilConjectures_kummer`, `weilConjectures_positivity`: the four
+  statement copies, each AxiomMath's theorem at universe `0`;
+* the three Ramanujan consumers with `hW` discharged (`WireWeil`'s two doors: see the note at the end).
 
 `Vendor/Whole/Dec27/WeilCurves` proved the consumers for projective curves from the tree's own
 `RH.P2M.WeilConjectures.weil_conjectures_curves`; here they hold for every proper curve (no `IsProjectiveOver`), and
@@ -46,6 +46,10 @@ theorem weilConjectures_pointCount : RHIntake.PointCount.WeilConjecturesStatemen
 
 /-- The same, as `RHIntake.WeilKummer` states it. -/
 theorem weilConjectures_kummer : RHIntake.WeilKummer.WeilConjecturesStatement :=
+  fun F _ _ X _ _ d _ => LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures F X d
+
+/-- The same, as `Nov07/WeilPositivity/WeilStatement.lean` states it (the fourth copy, root namespace). -/
+theorem weilConjectures_positivity : _root_.WeilConjecturesStatement :=
   fun F _ _ X _ _ d _ => LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures F X d
 
 /-- **Ramanujan from the Weil conjectures, unconditional.** For a smooth proper geometrically irreducible curve `X` over a
@@ -94,52 +98,22 @@ theorem ramanujan_of_weil_kummer {ℓ : ℕ} (hℓ : 0 < ℓ)
     ∀ a : ℂ, Module.End.HasEigenvalue (Fr + Ver) a → a.im = 0 ∧ |a.re| ≤ 2 * Real.sqrt ℓ :=
   RHIntake.WeilKummer.test_ramanujan_of_weil_kummer weilConjectures_kummer hℓ F hF X V Fr Ver hFV hVF hLef hdual
 
-section Eichler
+/-! ### `WireWeil`'s Eichler doors
 
-open Matrix RH.EsTower AlgebraicCurve ModularCurve
+`RH.EsTower.Wire.eichlerCorrespondence_of_weil_pointCount` and `…_of_tate_lefschetz` (`Vendor/Whole/Nov10/WireWeil`) take the
+statement too, but their import closure holds the tree's Prove2me theorem
+`AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected`
+(`Vendor/P2M/Theorems/Thm_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected.lean`, through the P2M proof of
+Weil for curves), and the port declares the same name in
+`StacksFrontier/AlgebraicGeometry/Variety/GeometricIrreducibleComponents/ConnectedComponents.lean`; one environment cannot
+hold both. For projective curves those two doors are discharged in `Vendor/Whole/Dec27/WeilCurves` from the tree's own
+`weil_conjectures_curves`. -/
 
-variable {ι : Type} [Fintype ι] [DecidableEq ι]
+/-! ### `WeilRoots`, `HurwitzWeil`, `PotentialJoin`
 
-/-- **Eichler's correspondence from point counts, unconditional**: `WireWeil`'s door with the Weil conjectures
-discharged, for proper curves. -/
-theorem eichlerCorrespondence_of_pointCount
-    {m : ι → ℝ} {B : ℕ → Matrix ι ι ℝ} {primes : Set ℕ}
-    (hPC : ∀ ℓ ∈ primes, ∃ (F : Type) (_ : Finite F) (_ : Field F) (_ : Nat.card F = ℓ)
-      (X : Over (Spec (.of F))) (_ : GeometricallyIrreducible X.hom) (_ : IsProper X.hom)
-      (_ : SmoothOfRelativeDimension 1 X.hom) (κ : Type) (_ : Fintype κ) (α β : κ → ℂ),
-      (∀ n : ℕ, 0 < n → ∃ (E : Type) (_ : Field E) (_ : Algebra F E) (_ : FiniteDimensional F E),
-        Module.finrank F E = n ∧
-        (Nat.card (Over.mk (Spec.map <| CommRingCat.ofHom <| algebraMap F E) ⟶ X) : ℂ) =
-          1 + (ℓ : ℂ) ^ n - ∑ j, (α j ^ n + β j ^ n)) ∧
-      ∀ (v : ι → ℝ) (lam : ℝ), v ≠ 0 → m ⬝ᵥ v = 0 → B ℓ *ᵥ v = lam • v → ∃ j, (lam : ℂ) = α j + β j) :
-    RH.EsTower.EichlerCorrespondence m B primes :=
-  RH.EsTower.Wire.eichlerCorrespondence_of_weil_pointCount weilConjectures_pointCount hPC
+These three (2026-12-28) take the same `hW`, but their closure holds `Ports/GrhCompact/Lib/Cohomology/Etale/Defs.lean`,
+whose root-namespace `reprMap` the port declares too (`StacksFrontier/RingTheory/CompleteLocalRing/Noetherian/LeadingTerm`).
+For the same reason this file is not imported in `Vendor.lean`, whose closure holds both. -/
 
-/-- **Eichler's correspondence from the Tate module and the Lefschetz count, unconditional**: `WireWeil`'s door with the
-Weil conjectures discharged, for proper curves. -/
-theorem eichlerCorrespondence_of_tate_lefschetz
-    {m : ι → ℝ} {B : ℕ → Matrix ι ι ℝ} {primes : Set ℕ}
-    (h : ∀ ℓ ∈ primes,
-      ∃ (K : Type) (_ : Field K) (N : ℕ) (_ : NeZero N) (_ : IsAlgClosed K)
-        (_ : IsCurveOver K (modularFunctionFieldC K N)) (_ : Fact ℓ.Prime) (_ : CharP K ℓ)
-        (data : ModularPolynomialData ℓ) (hKr : KroneckerCongruence ℓ data)
-        (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V) (_ : FiniteDimensional ℂ V)
-        (ρ : AddMonoid.End (Pic0 K (modularFunctionFieldC K N)) →+* Module.End ℂ V)
-        (φ : (ι → ℂ) →ₗ[ℂ] V) (F : Type) (_ : Finite F) (_ : Field F) (_ : Nat.card F = ℓ)
-        (X : Over (Spec (.of F))) (_ : GeometricallyIrreducible X.hom) (_ : IsProper X.hom)
-        (_ : SmoothOfRelativeDimension 1 X.hom),
-        (∀ n : ℕ, 0 < n → ∃ (E : Type) (_ : Field E) (_ : Algebra F E) (_ : FiniteDimensional F E),
-          Module.finrank F E = n ∧
-          (Nat.card (Over.mk (Spec.map <| CommRingCat.ofHom <| algebraMap F E) ⟶ X) : ℂ) =
-            1 + (ℓ : ℂ) ^ n -
-              (((LinearMap.charpoly (ρ (RHIntake.FLTLink.FrE K N data hKr))).roots).map (· ^ n)).sum) ∧
-        ((LinearMap.charpoly (ρ (RHIntake.FLTLink.FrE K N data hKr))).roots).map (fun z => (ℓ : ℂ) / z) =
-          (LinearMap.charpoly (ρ (RHIntake.FLTLink.FrE K N data hKr))).roots ∧
-        (∀ v : ι → ℝ, m ⬝ᵥ v = 0 → φ (fun i => (v i : ℂ)) = 0 → v = 0) ∧
-        (∀ w : ι → ℂ, φ ((B ℓ).map (Complex.ofRealHom) *ᵥ w) = ρ (RHIntake.FLTLink.TE K N data hKr) (φ w))) :
-    RH.EsTower.EichlerCorrespondence m B primes :=
-  RH.EsTower.Wire.eichlerCorrespondence_of_tate_lefschetz weilConjectures_pointCount h
-
-end Eichler
 
 end RH.WeilDischarge
