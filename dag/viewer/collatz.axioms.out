@@ -28,6 +28,7 @@
 -- module Vendor/Whole/Dec29/CollatzWindow/Million.lean 19052993f10b45f8
 -- module Vendor/Whole/Dec29/CollatzWindow/Thermal.lean 2801e6c855486c52
 -- module Vendor/Whole/Dec29/CollatzWindow/Twist.lean a050f033dc84c685
+-- module Vendor/Whole/Dec29/CollatzWindow/TwoThree.lean 72bbabff62e72c1c
 -- module Vendor/Whole/Dec29/CollatzWindow/Window.lean f94650a935f37bea
 'RH.Collatz.collatz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.pat_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -100,4 +101,8 @@
 'RH.CollatzWindow.cycles_million' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.cycle_long' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.escape_winds_million' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6222 MB, largest Lean process 6607 MB, 94 s compiling, done
+'RH.CollatzWindow.loop_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.ends_of_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.both_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.cycle_iff_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 6525 MB, largest Lean process 2879 MB, 167 s compiling, done

@@ -6899,3 +6899,11 @@ exactly when it is rootless, at one and then every `(a, b)`. Ten theorems, stand
 
 **What it says.** The throat over a rank-24 even unimodular lattice depends on it only through its root count; the rootless lattices are the
 minimum.
+
+### 10.315 The 29th: the 2-adic and 3-adic sides of one number
+
+Tom: "Tie the 2-adic and 3-adic sides in Lean". `Vendor/Whole/Dec29/CollatzWindow/TwoThree.lean` (19 theorems, standard axioms; join 320).
+
+A word of length `K` read at 2 is the one start below `2^K` that follows it (Terras); read at 3 it is where that start is after `K` steps, up to `3^m`. The ends of a word form one class mod `3^m` (`ends_of_word`). For every `n ≥ 1` and every `K` with `2n ≤ 2^K`, the word of `n` reads `n` at 2 and `T^K(n)` at 3 (`both_readings`), so a cycle is a word whose two readings agree (`cycle_iff_readings`), and the loop point of the word sits at the start 2-adically and at the present 3-adically (`loop_two_three`). The word of 7 reads 7 and 8; the word of 27 reads 27 and 137; the word of 1 reads 1 and 1.
+
+**What it says.** A whole number is a word whose 2-adic reading has stopped moving, and its orbit is the 3-adic reading. The tie is one identity at 2, 3 and ∞; what is left is at the real place and the primes of `2^K − 3^m`.

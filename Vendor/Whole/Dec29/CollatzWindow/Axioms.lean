@@ -4,6 +4,7 @@ import Vendor.Whole.Dec29.CollatzWindow.Thermal
 import Vendor.Whole.Dec29.CollatzWindow.Interference
 import Vendor.Whole.Dec29.CollatzWindow.Escape
 import Vendor.Whole.Dec29.CollatzWindow.Million
+import Vendor.Whole.Dec29.CollatzWindow.TwoThree
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -104,3 +105,22 @@ import Vendor.Whole.Dec29.CollatzWindow.Million
 #print axioms RH.CollatzWindow.chargedTwist_million
 #print axioms RH.CollatzWindow.escape_avoids_million
 #print axioms RH.CollatzWindow.escape_winds_million
+#print axioms RH.CollatzWindow.loop_three
+#print axioms RH.CollatzWindow.three_pow_dvd_loop
+#print axioms RH.CollatzWindow.loop_two_three
+#print axioms RH.CollatzWindow.card_oddSteps_mod
+#print axioms RH.CollatzWindow.ends_of_word
+#print axioms RH.CollatzWindow.patGap_le
+#print axioms RH.CollatzWindow.gapSum_le
+#print axioms RH.CollatzWindow.orbit_bound
+#print axioms RH.CollatzWindow.orbit_lt_three_pow
+#print axioms RH.CollatzWindow.twoRead_natPat
+#print axioms RH.CollatzWindow.threeRead_natPat
+#print axioms RH.CollatzWindow.both_readings
+#print axioms RH.CollatzWindow.word_readings
+#print axioms RH.CollatzWindow.cycle_iff_readings
+#print axioms RH.CollatzWindow.collatz_iff_readings
+#print axioms RH.CollatzWindow.escape_reading
+#print axioms RH.CollatzWindow.readings_seven
+#print axioms RH.CollatzWindow.readings_27
+#print axioms RH.CollatzWindow.readings_one

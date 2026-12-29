@@ -9808,3 +9808,20 @@ Lean: `Vendor/Whole/Dec29/FractalFabric/Words.lean`, `RH.FluxWords`, `#print axi
 - That the constant field has a level below zero is known (Nielsen and Olesen, 1978, from memory). The drift of the listed theories is known. The reading by the dual code was not found in the tree; the literature was not searched.
 
 **Triviality.** `word_same` is two integrals and one limit that agree for `k = 1, 2, 3`. `dual_drift` is the transform of a function on sixteen words. What is new here is that they are the same function.
+
+## 320. The 2-adic and 3-adic sides of one number: the start is the word read at 2, the present is the word read at 3, 2026-12-29
+
+Tom: "Tie the 2-adic and 3-adic sides in Lean". `Vendor/Whole/Dec29/CollatzWindow/TwoThree.lean`, `RH.CollatzWindow`, 19 theorems and 2 definitions, all with `#print axioms` (`Axioms.lean`), within the standard three, built under memguard.
+
+**What was there.** `orbit_affine`, `2^K x_K = 3^m n + S`; Terras's bijection (`terras`, `word_dvd`, `parity_mod`) and the shift rule `orbit_shift_full` (Words); the loop point read at 2 (`two_pow_dvd_loop`) and at the real place (`orbit_sub_loopPt`), `drops_iff_loop`, `collatz_iff_loop` (LoopPoint); `whole_of_two_three`, `gap_not_two`, `gap_not_three`: every loop point is integral at 2 and 3, so a cycle is decided at the primes of `2^K − 3^m` (CycleLens, 4); `three_adic_iff_two_adic` (281) and `odd_run_end`: for a run, start `≡ −1 mod 2^k` exactly when end `≡ −1 mod 3^k`; `escape_avoids_million` (314). The 3-adic reading of a general word was not there.
+
+**In Lean.**
+- **`loop_three`**: `S − (2^K − 3^m) x_K = 3^m (x_K − n)`. **`loop_two_three`**: with the tree's `S − (2^K − 3^m) n = 2^K (x_K − n)`, the loop point of a number's own word is `≡ n (mod 2^K)` and `≡ x_K (mod 3^m)`, displaced by the same `x_K − n` at both primes.
+- **`ends_of_word`**: the ends `T^K(n')` over all `n'` with the word of `n` are exactly the `x ≥ T^K(r)` with `3^m ∣ x − T^K(r)`, `r = n mod 2^K`: Terras read at 3, the run theorem for every word.
+- `twoRead`, `threeRead`: the residues `a < 2^K` with `3^m a + S ≡ 0 (mod 2^K)` and `b < 3^m` with `2^K b ≡ S (mod 3^m)`, from the word alone. **`patGap_le`**: `2^m S ≤ 2^K (3^m − 2^m)`. **`orbit_bound`**: `(x_K + 1)/3^m ≤ n/2^K + 2^{−m}`. **`orbit_lt_three_pow`**.
+- **`both_readings`**: for `n ≥ 1` and every `K` with `2n ≤ 2^K`, the word of `n` reads `n` at 2 and `T^K(n)` at 3. **`word_readings`**: every word's 2-adic reading realizes it, and the realizer's present is the 3-adic reading or that plus `3^m`.
+- **`cycle_iff_readings`**: for `2n ≤ 2^K`, `T^K(n) = n` exactly when the two readings agree. **`collatz_iff_readings`**: the conjecture is that every `n ≥ 1` has a length at which its 3-adic reading is 1. **`escape_reading`**: an escape's 3-adic reading stays above `10^6`. `readings_seven` (7 and 8), `readings_27` (27 and 137), `readings_one` (1 and 1).
+
+**What it teaches.** A whole number is a word whose 2-adic reading has stopped moving; its orbit is the same word's 3-adic reading, exactly, at every length from `log₂ 2n` on. A cycle is a word whose two readings agree; an escape is a frozen 2-adic reading whose 3-adic reading never comes down. The loop point carries both: 2-adically it is the start, 3-adically the present, and the real place decides whether the start lies above it (`drops_iff_loop`). The tie is one identity read at 2, 3 and ∞. Nothing at 2 or 3 separates a whole number from a 2-adic one, and with CycleLens this places what is left at the real place and at the primes of `2^K − 3^m`.
+
+**Triviality, and what it does not say.** `loop_three` is `orbit_affine` rearranged; `ends_of_word` is the shift rule with Terras; `patGap_le` is an induction on the word; the readings are `orbit_affine` in `ZMod (2^K)` and `ZMod (3^m)` with the size bound. `cycle_iff_readings` and `collatz_iff_readings` restate `T^K(n) = n` and reaching 1 through `both_readings` and move no range. **Not here:** why a frozen 2-adic reading forces the 3-adic reading down; `NoDivergence`; `NoNontrivialCycle`.
