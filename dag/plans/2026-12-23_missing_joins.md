@@ -10358,3 +10358,32 @@ The cheapest goes up towards `π² = 9.870` (§324). The bound `461` for the exp
 - Only the sector with one unit of flux through the short sheet.
 
 **Triviality.** `tiles_le` is a statement about any links and tiles. The content is that a tile at rest can hold a clog for a price without `l`: `trial_cost` and `tile_rigid`. A clog of the thinnest kind would give `2l²` in the place of `461`.
+
+## 338. Teleportation: the unitary swap's correction moves any qubit to `c`, for one Bell pair and a two-bit wire, 2026-12-29
+
+Tom: "Teleportation", "Same correction teleports any qubit to c's site: one Bell pair plus a two-bit wire".
+`Vendor/Whole/Dec29/CircuitPrice/Teleport.lean`, `RH.CircuitPrice`, 9 theorems printed in `Axioms.lean` (53 in the folder, all standard),
+no `sorry`.
+
+**Read before building.** Join 335's `unitarySwap`, `unitary_swap_cost_site`, `unitarySwap_integral`, `act_hadamardOn_apply`, `cz`, `pauliZ`;
+join 327's `act_two_apply`, `upd`, `price_run_le`; `FlexPrice.val_tmul`, `val_one`, `val_le_of_pull`; `Price.val_wire`. The tree had no
+teleportation (`rg -i teleport` over the Lean: nothing).
+
+- **`teleIn b' c ψ`**: any state `ψ` of the qubits other than `b'`, `c` (so `q` may be entangled with all of them), beside the Bell pair on
+  `b'`, `c`. **`teleOut q b' c ψ`**: `ψ` with qubit `q`'s value read at `c`, and `q`, `b'` free.
+- **`run_teleport`**: for every `ψ`, the circuit `unitarySwap q b' c`, the same four gates, takes `teleIn` to `teleOut`, every coefficient of
+  `ψ` carried over exactly (`tele_step_cnot`, `tele_step_hadamard`, `tele_step_x`, `tele_step_z`).
+- **`val_mul_le`**: a pointwise product costs at most the sum of the prices (a pull along the diagonal). **`price_bellInd`**: a Bell pair with
+  every other qubit free costs at most the one-bit wire between its sites.
+- **`price_teleport`**: for every price at which the gates are integral, with `q` and `b'` at one site `s`, the teleported state costs at
+  most `ψ`'s price plus `W {s, σ c} log 2` (the Bell pair) plus `W {s, σ c} log 4` (the correction wire). **`price_teleport_three`**: three
+  bits of wire, `3 W {s, σ c} log 2`.
+
+**What it teaches.** The swap and teleportation are one circuit. Swapping teleports the half of a pair; teleportation moves any qubit,
+with its entanglement intact. In the RH proof's prices its resources are exactly the textbook ones, one Bell pair and two bits, both laid
+from the qubit's site to `c`: three bits of wire in all. Moving the qubit along one identity wire would charge one bit. The other two are
+what a circuit with no measurement pays for the classical message.
+
+**Triviality, and what it does not say.** `run_teleport` is where the content is: four computations with `ψ` arbitrary, each reading `ψ` at
+the moved argument (`clear2` and its laws under `upd`). `price_teleport` composes proved statements. Not proved: that the direct move costs
+one bit, or any lower bound on teleportation's wire.

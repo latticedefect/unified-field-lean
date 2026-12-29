@@ -7044,3 +7044,13 @@ swap site to `c`, `W {s, σ c} log 4`. `price_long_pair`: the output costs the l
 
 **What it says.** The two classical bits of swapping are a two-bit wire to the far end. The projected swap makes the same pair for nothing,
 so the price charges the correction but does not force it; unitarity does, and the price does not see unitarity.
+
+### 10.329 The 29th: teleportation is the swap's circuit, for one Bell pair and two bits
+
+Tom: "Teleportation", "Same correction teleports any qubit to c's site". Join 338. `RH.CircuitPrice.run_teleport`: the unitary swap's four
+gates move any qubit, with its entanglement, to `c` through the Bell pair `(b', c)`, every coefficient carried over. `price_teleport`: the
+teleported state costs at most the original's price plus one Bell pair `W log 2` and a two-bit wire `W log 4`. Standard axioms (53 theorems
+in the folder).
+
+**What it says.** Swapping and teleportation are one circuit, and in the RH proof's prices teleportation's resources are the textbook ones:
+one Bell pair and two bits, three bits of wire to the far site.

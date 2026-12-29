@@ -2,6 +2,7 @@ import Vendor.Whole.Dec29.CircuitPrice.Gates
 import Vendor.Whole.Dec29.CircuitPrice.Pairs
 import Vendor.Whole.Dec29.CircuitPrice.Swap
 import Vendor.Whole.Dec29.CircuitPrice.UnitarySwap
+import Vendor.Whole.Dec29.CircuitPrice.Teleport
 
 #print axioms RH.CircuitPrice.code_eq_layer
 #print axioms RH.CircuitPrice.layer_pure
@@ -47,3 +48,12 @@ import Vendor.Whole.Dec29.CircuitPrice.UnitarySwap
 #print axioms RH.CircuitPrice.unitary_swap_cost_site
 #print axioms RH.CircuitPrice.price_long_pair
 #print axioms RH.CircuitPrice.price_unitary_swap
+#print axioms RH.CircuitPrice.val_mul_le
+#print axioms RH.CircuitPrice.price_bellInd
+#print axioms RH.CircuitPrice.tele_step_cnot
+#print axioms RH.CircuitPrice.tele_step_hadamard
+#print axioms RH.CircuitPrice.tele_step_x
+#print axioms RH.CircuitPrice.tele_step_z
+#print axioms RH.CircuitPrice.run_teleport
+#print axioms RH.CircuitPrice.price_teleport
+#print axioms RH.CircuitPrice.price_teleport_three

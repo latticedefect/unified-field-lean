@@ -203,6 +203,11 @@ inside the swap site, then the corrections `X^{b'}` and `Z^{b}` on `c`. This tak
 left in `|+⟩|+⟩`, on all four outcomes (`RH.CircuitPrice.run_unitary_swap`), and costs one wire of four letters, two bits, from the swap site
 to `c` (`unitary_swap_cost_site`). Its output costs exactly the long pair's wire (`price_long_pair`). The projected swap makes the same pair
 for nothing, so the price charges the correction but does not force it; that a unitary circuit needs the two bits is not proved here.
+
+Teleportation. The same four gates move any qubit `q`, with whatever it is entangled with, to `c` through the Bell pair `(b', c)`, every
+coefficient carried over (`RH.CircuitPrice.run_teleport`). For every price at which the gates are integral, with `q` and `b'` at one site,
+the teleported state costs at most the original's price plus one Bell pair and a two-bit wire to `c`, three bits of wire in all
+(`price_teleport`, `price_teleport_three`). That a direct move along one identity wire costs one bit is not proved here.
 ## The Frobenius equation at rank 32, on every eigen-system theta sees
 
 A Kneser eigen-system of a genus of rank 32 whose theta series is not zero has one of two eigenvalue systems, by
