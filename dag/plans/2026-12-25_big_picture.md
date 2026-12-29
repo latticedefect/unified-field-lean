@@ -7027,7 +7027,7 @@ to `10⁻¹⁵` at five pairs `(a, b)` on both sides of `y = 1`.
 **What it shows.** The rank-24 lattice throats lie on one straight line in the root count, and Leech is its foot; in the wide regime the roots are
 the whole difference, first order against second.
 
-### 10.326 The 29th: a divisibility-keeping swap is a second cycle
+### 10.327 The 29th: a divisibility-keeping swap is a second cycle
 
 Tom: "Divisibility-keeping swap". `Vendor/Whole/Dec29/CollatzWindow/Crossing.lean` (7 theorems, standard axioms; join 334).
 
