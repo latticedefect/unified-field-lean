@@ -10114,3 +10114,41 @@ Lean: `Vendor/Whole/Dec29/FractalFabric/{ClogString, ClogStringGrid}.lean`, `RH.
 - That the lumps come and go independently is measured, not proved.
 
 **Triviality.** `string_is_parity` is the sum over the patterns of signs, once `Zs_parity` is known. `string_area` is `|sinh y| ≤ tanh c · cosh y` at each place under the integral.
+
+## 330. Eichler–Selberg for `τ` at every prime, `τ`'s first floor at every `p ≥ 5`, and the tower is its shape, 2026-12-29
+
+Tom: "keep going, prove Eichler–Selberg for τ", "keep going, close Eichler–Selberg for τ". Lean: `Vendor/Whole/Dec29/EichlerSelberg/`,
+22 modules, `RH.EichlerSelberg`, standard axioms (`intake/raw/plans_2026-12-27/weil_port/eichlerselberg_closed_axioms.log`, 41
+declarations printed), no `sorry`; in `Vendor.lean` except `TowerOne`, which sits on Deuring's lifting files (293).
+
+**Used by name.** The statement `RH.WeilES.EichlerSelberg12` (`DeuringSelberg.lean`); `RH.WeilES.weightedClassSum` (307); the
+Popa–Zagier tree `RH.DeuringCount.PZCore` (293, 302); `RH.DeuringCount.towerOne_of_eichlerSelberg` (Deuring's count, 293);
+`RH.HeckeTau.hecke_eigen` (`Δ`'s coefficients are Hecke eigenvalues, Dec18) and Mathlib's `ModularForm.discriminant`;
+`RH.LefschetzTau.symTrace`, `hurwitzH`; `RH.WeilES.towerLefschetz_iff_shape_and_one`.
+
+**In Lean.**
+- `V_w`, the polynomials of degree at most `w`, and the period space `W_w = ker(1 + S) ∩ ker(1 + U + U²)`; **`finrank_W10`**:
+  `dim W₁₀ = 3`.
+- Popa and Zagier's Hecke element `T̃_p` (arXiv 1711.00327) acting on `V_w`. Property (B): it carries `ker(1 + U + U²)` into
+  `ker(1 + S)` and back (`maps_B_A`, `maps_A_B`), so its trace on `V_w` is its trace on `W_w` (`trace_W_eq_trace_V`).
+- **`trace_W`**: `tr(T̃_p | W_w) = 24(−Σ_{t² < 4p} h_w(t, p) H(4p − t²) + p^{w+1} − 1)` for every even `w ≠ 0` and every prime `p`,
+  computed coset by coset over the tree of `PSL₂(ℤ)` that gives Kronecker–Hurwitz.
+- Property (A), the Hecke condition, as an orbit property (`orbit_principle`, `descent`). **`heckeA_poly`**: if `F` is
+  1-periodic with `F − F|S = P` on the upper half-plane, `T̃_p P` is 24 times the period polynomial of the Hecke transform of `F`.
+  `hk_eisP`: the Eisenstein polynomial `1 − X^w` has eigenvalue `24(1 + p^{w+1})`.
+- **`gsum_eichlerΔ`**: the Eichler integral `Σ τ(n) n⁻¹¹ qⁿ` of `Δ` is a Hecke eigenfunction with eigenvalue `τ(p)` (`cE_hecke`).
+- `period_I_mul`, **`period_eq_on_upper`**: its period polynomial is `−i ∫₀^∞ Δ(it)(t − y)¹⁰ dt` at `z = iy`, continued to the
+  upper half-plane, with coefficients the moments `∫₀^∞ Δ(it) tʲ dt`. **`ρR_ne_zero`**: `Δ(it)` is real and of one sign for
+  `t > 0` (`gΔ_re_sign`), so no moment vanishes; the odd part is real and the even part imaginary, both nonzero (`periodDataΔ`).
+- `eichlerSelberg12_of_periodData`: `W₁₀` is the Eisenstein line and the two periods of `Δ`, so the trace is
+  `24(1 + p¹¹ + 2τ(p))`; set equal to `trace_W`.
+- **`eichlerSelberg12`**: `τ(p) = −½ Σ_{t² < 4p} h₁₀(t, p) H(4p − t²) − ½ Σ_{dd' = p} min(d, d')¹¹` at every prime `p`.
+- **`towerOne`**: `towerSum p 1 = (p − 1)(−1 − τ(p))`, the `Sym¹⁰` Lefschetz sum over the curves `y² = x³ + Ax + B` over `𝔽_p`,
+  at every prime `p ≥ 5`. The tree had it as a kernel check at `p ≤ 19`.
+- **`towerLefschetz_iff_shape`**: `TowerLefschetz p ↔ TowerShape p` at every prime `p ≥ 5`.
+
+**What it teaches.** The class number counts curves; weighted by `h_k` the same tiling is the trace of Hecke on period
+polynomials. In weights 4 and 6 only the Eisenstein line is there (307). In weight 12 the tiling sees `Δ`, through its periods:
+the moments of `Δ` on the imaginary axis, which cannot vanish because `Δ` keeps one sign there. So `τ(p)` is a weighted count of
+elliptic curves over `𝔽_p` at every prime, with no cohomology, and of `τ`'s tower only its shape is left open: the Eisenstein
+root and a pair of product `p¹¹`, the higher floors. At `p = 5` the class sum is `−9662`, and `τ(5) = 9662/2 − 1 = 4830`.

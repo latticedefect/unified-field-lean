@@ -85,8 +85,9 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    - Weil's point count `#E(𝔽_{pⁿ}) = pⁿ + 1 − αⁿ − βⁿ` for every `n`, with no bound of Hasse's assumed (`RH.CurveZeta.count_eq`); Jacobi's count of the
      sums of four squares, through the Hurwitz order (`RH.DLadder.Four.jacobi_four_squares`).
    - Deuring's count of elliptic curves over `𝔽_p` by trace, `(p − 1)/2 · H(4p − t²)` models of trace `t`, and the Kronecker–Hurwitz relation
-     `Σ H(4p − t²) = 2p`, at every prime `p ≥ 5`; from counting curves alone, the Eichler–Selberg relations in weights 4 and 6
-     (`RH.DeuringCount.deuringCount_proved`, `khPrime`, `classRelation_two_proved`, `classRelation_four_proved`).
+     `Σ H(4p − t²) = 2p`, at every prime `p ≥ 5`; from counting curves alone, the Eichler–Selberg relations in weights 4 and 6; and
+     Eichler–Selberg for `τ` at every prime, from the periods of `Δ` (`RH.DeuringCount.deuringCount_proved`, `khPrime`,
+     `classRelation_two_proved`, `classRelation_four_proved`, `RH.EichlerSelberg.eichlerSelberg12`).
    - The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`,
      `RH.NiemeierClasses.niemeier`); the Leech lattice's 196560 shortest vectors in their three shapes (`RH.LeechLattice.leechMin_ncard`); Reed–Muller
      duality and minimum weight for every `r` and `m`, and Turyn's construction of the Golay code (`RH.CodeDescent.rm_dual`, `rm_minWeight`,
@@ -258,6 +259,7 @@ with everything else, and the lattice used below is proved to be the same one (`
 | Primes in every arithmetic progression, with square-root error and one constant for every modulus | `RH.PrimesInAP.psiAP_bound_uniform` | [record](docs/record/primes-and-zeta.md) |
 | Deuring's count of elliptic curves over `𝔽_p` by trace, `(p − 1)/2 · H(4p − t²)` models of trace `t`, and the Kronecker–Hurwitz relation `Σ H(4p − t²) = 2p`, at every prime `p ≥ 5` | `RH.DeuringCount.deuringCount_proved`, `RH.DeuringCount.khPrime` | [record](docs/record/arithmetic.md) |
 | The Eichler–Selberg trace formula on `S₄` and `S₆` at every prime, `Σ (t² − p) H(4p − t²) = Σ h₄(t, p) H(4p − t²) = −2`, from counting curves | `RH.DeuringCount.classRelation_two_proved`, `RH.DeuringCount.classRelation_four_proved` | [record](docs/record/arithmetic.md) |
+| The Eichler–Selberg trace formula for `τ` at every prime, `τ(p) = −½ Σ_{t² < 4p} h₁₀(t, p) H(4p − t²) − 1`; with Deuring's count, the first floor of `τ`'s tower over the curves mod `p`, at every `p ≥ 5` | `RH.EichlerSelberg.eichlerSelberg12`, `RH.EichlerSelberg.towerOne` | [record](docs/record/arithmetic.md) |
 | The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four | `RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`, `RH.NiemeierClasses.niemeier` | [record](docs/record/lattices-and-codes.md) |
 | A candidate definition of a shtuka over ℚ, met with nothing assumed at ranks 2, 4 and 8 | `RH.CdBalance.AbsShtukaInf`, `RH.HurwitzShtuka.doubling_run` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html) · [record](docs/record/the-step.md) |
 

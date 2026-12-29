@@ -474,6 +474,24 @@ where there are no cusp forms, the curve sums were already counted by fibre prod
 weight 12 the same identity is `τ`'s first floor: `TowerOne p ↔ EichlerSelberg12 p` (`towerOne_iff_eichlerSelberg_proved`),
 with `S₁₂ = ℂΔ` contributing `τ(p)`. The same tiling is the amplituhedron's (in [positive geometry](positive-geometry.md)).
 
+**Weight 12: Eichler–Selberg for `τ`.** At every prime `p`,
+`τ(p) = −½ Σ_{t² < 4p} h₁₀(t, p) H(4p − t²) − ½ Σ_{dd' = p} min(d, d')¹¹` (`RH.EichlerSelberg.eichlerSelberg12`). The proof is
+Popa and Zagier's elementary one (arXiv 1711.00327), on period polynomials. On the polynomials of degree at most `w`, their Hecke
+element `T̃_p` carries `ker(1 + U + U²)` into `ker(1 + S)` and back (`maps_A_B`, `maps_B_A`), so its trace there is its trace on
+the period space `W_w`; computed coset by coset over the same tree of `PSL₂(ℤ)` that gives Kronecker–Hurwitz, it is
+`24(−Σ h_w(t, p) H(4p − t²) + p^{w+1} − 1)` (`trace_W`). In weight 12, `dim W₁₀ = 3` (`finrank_W10`): the Eisenstein polynomial
+`1 − X¹⁰`, with eigenvalue `24(1 + p¹¹)` (`hk_eisP`), and the even and odd periods of `Δ`. `T̃_p` carries the period polynomial
+of a periodic function to that of its Hecke transform (`heckeA_poly`), and the Eichler integral `Σ τ(n) n⁻¹¹ qⁿ` of `Δ` is a
+Hecke eigenfunction with eigenvalue `τ(p)` (`gsum_eichlerΔ`). Its period polynomial comes from `Δ` on the imaginary axis
+(`period_I_mul`, `period_eq_on_upper`), with the moments `∫₀^∞ Δ(it) tʲ dt` as coefficients; `Δ(it)` is real and keeps one sign
+for `t > 0`, so none vanishes (`ρR_ne_zero`), and both periods are independent of the Eisenstein line (`periodDataΔ`). The trace
+is then `24(1 + p¹¹ + 2τ(p))`, which is the formula. At `p = 5` the class sum is `−9662`, and `τ(5) = 4830`.
+
+With Deuring's count this is the first floor of `τ`'s tower over the curves: `towerSum p 1 = (p − 1)(−1 − τ(p))`, the `Sym¹⁰`
+Lefschetz sum over `y² = x³ + Ax + B` over `𝔽_p`, at every prime `p ≥ 5` (`RH.EichlerSelberg.towerOne`); the tree had it as a
+kernel check at `p ≤ 19`. The tower identity over every `𝔽_{pⁿ}` is then equivalent to the shape of `H¹_c` alone, the
+Eisenstein root and a rank-2 piece of determinant `p¹¹` (`towerLefschetz_iff_shape`).
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.
@@ -486,3 +504,4 @@ Mathlib at the version used here had none of these.
   (`RH.CurveZeta.localZeta_eq`). Mathlib at this pin has neither.
 - The Kronecker–Hurwitz class number relation `Σ_{t² < 4p} H(4p − t²) = 2p` at every prime `p ≥ 5` (`RH.DeuringCount.khPrime`), and
   Deuring's count of elliptic curves over `𝔽_p` by trace (`RH.DeuringCount.deuringCount_proved`).
+- The Eichler–Selberg trace formula for `τ` at every prime (`RH.EichlerSelberg.eichlerSelberg12`).

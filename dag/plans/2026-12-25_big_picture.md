@@ -6971,3 +6971,11 @@ Tom: "the levels of the cycle might be relatvisistic", "prove it". `Vendor/Whole
 On Penrose's sky, halving is the boost of rapidity `−log 2` along the axis through `0`, and `(3x + 1)/2` the boost of rapidity `log 3/2` along the axis through `−1` (`oddLorentz_sky`); both fix the light ray `∞`, the cusp. Their commutator is the null rotation by `1/4` (`step_commutator`), and the corner `S` is the null rotation a word's order builds up, `2^j 3^a` per exchange (`patGap_swap`); a cycle is an integral null rotation (`cycle_iff_nullTurn`). On the sheet `3^m > 2^K` charged loops close, `−5 → −7 → −10 → −5` and the loop through `−17` (`arrow_of_time`). Each odd level carries rapidity between `1/(3x + 1)` and `1/(3x)`, summing to `K log 2 − m log 3` (`cycle_levels`); an escape stays within `0.383/x` of the critical rate at level `x` (`escape_deficit`).
 
 **What it says.** The time orientation `K log 2 > m log 3` is the input a proof of the cycle half must use: without it, charged loops close.
+
+### 10.322 The 29th: Eichler–Selberg for `τ`, and `τ`'s tower is its shape
+
+Tom: "keep going, prove Eichler–Selberg for τ", "keep going, close Eichler–Selberg for τ". `Vendor/Whole/Dec29/EichlerSelberg/` (22 modules, standard axioms; join 330).
+
+Popa and Zagier's Hecke element on period polynomials has trace `24(−Σ h_w(t, p) H(4p − t²) + p^{w+1} − 1)` on the period space (`trace_W`), computed over the same tree of `PSL₂(ℤ)` as Kronecker–Hurwitz. The Eichler integral of `Δ` is a Hecke eigenfunction (`gsum_eichlerΔ`); its periods are the moments `∫₀^∞ Δ(it) tʲ dt`, none zero because `Δ(it)` keeps one sign (`ρR_ne_zero`); `dim W₁₀ = 3` (`finrank_W10`). So `eichlerSelberg12`: `τ(p) = −½ Σ h₁₀(t, p) H(4p − t²) − 1` at every prime. With Deuring's count, `towerOne` at every `p ≥ 5`, and `towerLefschetz_iff_shape`: the tower over every `𝔽_{pⁿ}` holds exactly when `H¹_c` has its shape. Standard axioms. At `p = 5` the class sum gives `4830`.
+
+**What it says.** `τ(p)` is a weighted count of elliptic curves over `𝔽_p` at every prime. What is left of `τ`'s tower is the shape of `H¹_c`, not its trace.
