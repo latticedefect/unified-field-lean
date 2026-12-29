@@ -286,6 +286,11 @@ one Hecke eigenvalue, `1 + p^{D/2 − 1}`, and up to a constant and a factor at 
 | 4 | the Hurwitz quaternions | 24 | `24 (p + 1)`, `p` odd | `8 (1 − 4^{1−s}) ζ(s) ζ(s − 1)` for `ℤ⁴` | `card_S_prime`, `jacobi_four_squares`, `ZZ4_eq_zeta` |
 | 8 | the octavians, `E8` | 240 | `240 (p³ + 1)` | `240 · 2^{−s} ζ(s) ζ(s − 3)` | `rE8_eq`, `thetaE8MF_eq_E4`, `ZE8_eq_zeta` |
 
+Each rung has a throat: the dilation coefficient of the Gaussian of its rank, `(1/√cosh u)^D`, is the limit of the Jacobi tower
+`b_m = √(m(m − 1 + D/2))`, the discrete series of `su(1, 1)` of index `D/4`: `b_m = √(m(m − ½))`, `m`, `√(m(m + 1))`, `√(m(m + 3))`
+with limits `sech(u)^{1/2}`, `sech u`, `sech² u`, `sech⁴ u` (`RH.JacobiThroat.jacobi_throatR`, `throat_integers`, `throat_gaussian`,
+`throat_hurwitz`, `throat_octavian`). The index is half the weight `D/2` of the rung's theta series.
+
 In one statement, at every odd prime: the elements of norm `p` are the elements of norm 1 times `1 + χ₄(p)`, `1 + p`,
 `1 + p³` at ranks 2, 4, 8 (`RH.PictureJoins.ladder_hecke`, `ladder_units`). The zeta function keeps its shape one rung
 further, where the number system does not: for both even unimodular lattices of rank 16 it is
