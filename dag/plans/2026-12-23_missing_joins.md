@@ -8411,6 +8411,34 @@ machinery (the transversality of branches to the diagonal is not there), and `�
 discriminant `t² − 4p` with `formAut ≤ #Aut`. Route in the docstring: FLT's Deuring lifting of `π + n` (CRT choice of `n`), then
 uniformization; the obstacle is that the lifting's valuation ring is existential, so the lifts must be put at one place.
 
+## 271. Problems of Formal Conjectures from the tree's abc and Beal, with no hypothesis, 2026-12-29
+
+Tom: the link to Sutherland's page of bridges (`math.mit.edu/~drew/alpoge-anon-claude/bridges`, 2026-12-16).
+Lean: `Vendor/Whole/Dec29/FormalConjectures/AbcProblems.lean`, `RH.FormalConjectures`, standard axioms (`Axioms.lean`).
+
+**What the page is.** Eleven Lean files, 40 theorems. Each takes one further theorem of the Alpöge–Anonymous–Claude release as a hypothesis and
+gives a statement of Formal Conjectures (@dafc97c4): 14 declarations as stated there, 2 negated, 8 in part.
+
+**Searched before building.** `RH.AbcFormalConjectures.fc_all` (14 December) already has the page's three abc rows with no hypothesis.
+`RH.AbcRow.fermat_catalan`, `fermat_catalan_fixed` and OpenAI's `OAI.NumberTheory.Beal.conjecture` are stronger than the page's rows, which stop at
+exponents at least 7. The other targets were in no folder.
+
+- **`fermatCatalan`**, **`darmonGranville`**, **`beal`**: the three statements in full, by name from those theorems.
+- **`lt_of_close`**: if `x + d = y` and every prime of `xdy` is at most `n`, then `y < K d 16ⁿ`. abc at `ε = 1` on the coprime parts, and
+  `primorial_le_four_pow`.
+- **`factorial_spread`**: for each `m`, once `n` is large, distinct numbers with product `n!` include two more than `m` apart. Otherwise there are at most
+  `m + 1` of them, each below `C · 16ⁿ`, and `n!` outgrows `(C · 16ⁿ)^{m+1}`. So **`erdos_393`**, **`not_erdos_393_infinitely_often_one`**, `brocard_finite`.
+- **`erdos_977_factorial`**: the primes of `n!(n! + 1)` are at most `P = P(n! + 1)`, so `n! < K · 16^P`, and `P/n → ∞`.
+- `full_pairs_finite`: `rad(n(n+1))⁶ ≤ (n+1)⁵` when one is 2-full and the other 3-full, against abc at `ε = 1/10`.
+
+**What it teaches.** The logarithm of `n!` is about `n log n`; the logarithms of all the primes up to `n` add to at most `n log 4`. abc bounds the size of
+a sum by the second kind of number, each prime counted once. A factorial is the extreme case of the first kind, so it cannot sit next to another
+number with small primes. The size of abc's constant never enters, only that there is one.
+
+**What is left.** The rows on powerful parts of consecutive numbers (367, 935), squarefree gaps (145, 208) and power-free values (978) need abc for the
+values of a polynomial, which the tree does not have. Project 05 of the release proves it. Beyond the 2,254 of its modules compiled here, `ExplicitAbcConsequences`
+needs 904 more, and all six of its statements that the page uses (with Goormaghtigh, 672, 978, the short intervals and Büchi) need 2,050.
+
 ## 270. A Collatz pattern is a closed orbit of the billiard: its runs are its eras, and it links the trefoil `2m − K` times, 2026-12-29
 
 Tom: "Join Collatz to the knots", "Write a Collatz pattern as a billiard word, compute its linking number, set it against the cycle test". `Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean`, `RH.CollatzKnot`, 21 theorems with `#print axioms` (`Axioms.lean`), standard, built under memguard.

@@ -12,6 +12,7 @@ Drawn on the site: [Birch and Swinnerton-Dyer](https://latticedefect.github.io/u
 - [A right triangle of area n](#a-right-triangle-of-area-n)
 - [The congruent number problem is a genus with two classes](#the-congruent-number-problem-is-a-genus-with-two-classes)
 - [abc over every number field, and two routes to it](#abc-over-every-number-field-and-two-routes-to-it)
+- [Factorials, and problems that follow from abc](#factorials-and-problems-that-follow-from-abc)
 - [The L-series of an elliptic curve, from its primes](#the-l-series-of-an-elliptic-curve-from-its-primes)
 - [Birch and Swinnerton-Dyer on the shtuka](#birch-and-swinnerton-dyer-on-the-shtuka)
 - [Beal on the shtuka](#beal-on-the-shtuka)
@@ -291,6 +292,19 @@ every field with one infinite place (`relativeAbc_onePlace_201`): a second proof
 power is set by one size fact: an integer `β` of the field outside `ℤ` has `|disc F| + Tr(β)² ≤ 4 N(β)`, so it is
 never smaller than `√|disc F|/2` (`abs_discr_add_trace_sq_le`). Alpöge's proof is linear in `log |disc F|` at every
 degree; OpenAI's forms, by an argument on paper, need a power above 200.
+
+## Factorials, and problems that follow from abc
+
+A factorial is large and has only small primes. abc says those cannot both hold next door: if `x + d = y` and every prime of
+`x d y` is at most `n`, then `y < K d 16ⁿ` (`RH.FormalConjectures.lt_of_close`). So `n!` is not a product of close numbers:
+for each `m`, once `n` is large, distinct numbers with product `n!` include two more than `m` apart (`factorial_spread`). That
+is Erdős problem 393 (`erdos_393`), and with it `n!` is a product of two consecutive integers only finitely often
+(`not_erdos_393_infinitely_often_one`) and `n! + 1 = m²` has finitely many solutions (`brocard_finite`). The largest prime of
+`n! + 1`, over `n`, tends to infinity (`erdos_977_factorial`). Finitely many `n` have one of `n, n + 1` 2-full and the other
+3-full (`full_pairs_finite`). The input is OpenAI's abc, with no hypothesis.
+
+The Fermat–Catalan conjecture, Darmon and Granville's finiteness and Beal's conjecture hold as the Formal Conjectures
+repository states them (`fermatCatalan`, `darmonGranville`, `beal`), from `RH.AbcRow` and OpenAI's Beal.
 
 ## The `L`-series of an elliptic curve, from its primes
 
