@@ -16,22 +16,38 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
 ## Milestones
 
 1. **Every squarefree `n ≡ 5, 6 or 7 mod 8` is a congruent number**, the area of a right triangle with rational sides
-   (`RH.CongruentNumber.isCongruent_of_mod_eight`). The congruent number problem is one of the oldest in number theory. Stephens (1975) showed that this
-   family follows from Birch and Swinnerton-Dyer; with OpenAI's proof of its rank statement compiled in the same build, it holds outright.
+   (`RH.CongruentNumber.isCongruent_of_mod_eight`), and a positive `n` is congruent exactly when `L(y² = x³ − n²x, 1) = 0`
+   (`RH.CongruentNumber.isCongruent_iff_curveL_eq_zero`), the direction that needed Birch and Swinnerton-Dyer included. The congruent number problem
+   is one of the oldest in number theory. Stephens (1975) showed that the first statement follows from Birch and Swinnerton-Dyer; with OpenAI's proof
+   of its rank statement compiled in the same build, both hold outright.
 2. **A mass gap on the four-dimensional lattice, the same in every large volume, with explicit ranges and no hypothesis**: SU(2) for `β ≤ 11/25`, every
    SU(N) for `β ≤ 1/14` (`RH.PatchWide.uniformGap_wide`, `RH.SpectralWeight.uniformGap_fourteenth`). Gaps at strong coupling have been known in
    principle since Osterwalder and Seiler (1978); here one is checked by machine, uniform in the volume, with its constants. Weak coupling and the
    continuum, which the Millennium problem asks for, are open.
-3. **Classical theorems in the kernel.**
-   - Ghys's theorem for the cosmological billiard: a closed orbit, as a knot in the three-sphere, links the trefoil by the alternating sum of its eras'
-     lengths, the Rademacher function of its matrix (`RH.GhysLink.ghys`, `RH.DedekindSum.ghys_dedekind`).
+3. **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
+   (`RH.DensityFunctional.sign_eq_neg_one_pow_rank`); `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite (`curveL_one_ne_zero_iff_finite`); Szpiro's and
+   Hall's conjectures and Lang's lower bound for the height, from abc and Alpöge's implications (`RH.FourRows.szpiro_of_abc`, `hall_of_abc`,
+   `lang_of_abc`).
+4. **Classical theorems in the kernel, number theory.**
+   - Ogg's theorem: the supersingular `j`-invariants all lie in `𝔽_p` exactly at the primes dividing the order of the Monster (`RH.OggTheorem.ogg`).
+   - Hardy's theorem: infinitely many zeros of `ζ` on the critical line (`RH.Hardy.hardy_zeta`).
+   - Soundararajan's theorem: no mass of a Hecke–Maass wave escapes into the cusp of the modular surface, uniformly
+     (`RH.GravityLaw.NoEscapeProof.noEscape`); and the completed symmetric-square `L`-function of every odd wave of level one is entire, by Shimura's
+     integral (`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`), with Gauss's sign of the quadratic Gauss sum at every odd prime on the way
+     (`gaussSign`).
    - Deuring's count of elliptic curves over `𝔽_p` by trace, `(p − 1)/2 · H(4p − t²)` models of trace `t`, and the Kronecker–Hurwitz relation
      `Σ H(4p − t²) = 2p`, at every prime `p ≥ 5`; from counting curves alone, the Eichler–Selberg relations in weights 4 and 6
      (`RH.DeuringCount.deuringCount_proved`, `khPrime`, `classRelation_two_proved`, `classRelation_four_proved`).
    - The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`,
-     `RH.NiemeierClasses.niemeier`).
+     `RH.NiemeierClasses.niemeier`); the Leech lattice's 196560 shortest vectors in their three shapes (`RH.LeechLattice.leechMin_ncard`).
+   - Ghys's theorem for the cosmological billiard: a closed orbit, as a knot in the three-sphere, links the trefoil by the alternating sum of its eras'
+     lengths, the Rademacher function of its matrix (`RH.GhysLink.ghys`, `RH.DedekindSum.ghys_dedekind`).
+5. **Classical theorems in the kernel, physics.**
    - Hawking's radiation from the Kerr metric, with neither of its two relations assumed (`RH.GravityLaw.Bogoliubov.hawking_metric`).
-4. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
+   - Mode stability of the Kerr black hole below extremality for scalar waves, at every real frequency other than `0` and `mΩ₊`
+     (`RH.GravityLaw.Greybody.hole_noMode_all`).
+   - Weyl's law on the modular surface, with an explicit error term (`RH.GravityLaw.WeylLaw.table_weyl_law`).
+6. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
    and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
    its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
    the critical line for `ζ`. Proved on it:
@@ -41,8 +57,10 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      `weil_positivity_criterion_door`);
    - `ℤ²`, `D₄`, `E₈` and the Barnes–Wall lattices in 16 and 32 dimensions are one lattice doubled four times (`RH.DoublingLadder.doubling_ladder`);
    - Einstein's equations near a singularity give the billiard on `PGL₂(ℤ)\ℍ`, whose quantum states are the Hecke waves: 45 clauses, no hypothesis
-     (`RH.GravityLaw.Root.RootI`).
-5. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
+     (`RH.GravityLaw.Root.RootI`);
+   - an answer to a question of Hartnoll and Yang: the local factors of an odd Hecke wave never glue to one global character
+     (`RH.BilliardBound.HeckeWave.no_global_character`).
+7. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
    (`RH.PrimesInAP.psiAP_bound_uniform`); Mills' theorem, with Mills' constant (`RH.FormalConjectures.mills_exists`, `mills_exists_least`); and
    Formal Conjectures' Fermat–Catalan, Darmon–Granville, Beal, Erdős 393 and Erdős 977 for factorials, word for word as they state them
    (`Vendor/Whole/Dec29/FormalConjectures/`).
