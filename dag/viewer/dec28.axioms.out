@@ -33,12 +33,12 @@
 -- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 16727d50c2742894
 -- module Vendor/Whole/Dec28/CurvatureBite/Flat.lean 89498020be84da31
 -- module Vendor/Whole/Dec28/CurvatureBite/SharpStep.lean 7d51c52bb7ab8687
--- module Vendor/Whole/Dec28/DensityFabric/AllPrimes.lean cf1b041cd7dbc729
--- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 694a9c7595c8e213
--- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean efe9454703b9c020
--- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean 9c020af579beacae
--- module Vendor/Whole/Dec28/DensityFabric/KohnSham.lean b56671e788bcbca0
--- module Vendor/Whole/Dec28/DensityFabric/TorusLaw.lean 73379b08cfba9de4
+-- module Vendor/Whole/Dec28/DensityFabric/AllPrimes.lean bf4a50db6f399d05
+-- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 83e85bc4b56ae653
+-- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean 4e97fa6fb0f620bc
+-- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean a30f20c3f20b15ca
+-- module Vendor/Whole/Dec28/DensityFabric/KohnSham.lean 1af90d8f4c1d418e
+-- module Vendor/Whole/Dec28/DensityFabric/TorusLaw.lean 6b37468888ebe4f9
 -- module Vendor/Whole/Dec28/FreeTurns/LightAndGluons.lean aefcd569aaf02bda
 -- module Vendor/Whole/Dec28/FrobeniusCount/FixedPoints.lean 207daf2c6d71f9a7
 -- module Vendor/Whole/Dec28/FrobeniusCount/TateTrace.lean 4670a7b3bd93aa31
@@ -176,4 +176,4 @@
 'RH.Collatz.cycle_iff_den_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.same_count_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WeilCurves.weilConjectures_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 27609 MB, largest Lean process 10281 MB, 33 s compiling, done
+memguard: lowest available 25478 MB, largest Lean process 14787 MB, 62 s compiling, done
