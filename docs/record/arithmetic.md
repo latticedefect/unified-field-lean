@@ -122,6 +122,16 @@ the test `< 1/80` exactly when `p^{2σ} > 159` (`bose_smallBox_iff`), and the te
 so `Box.purity_cube` runs on it; its box defect at the side `L₀` is `1 − ∏_p tanh(σ log p)` with `σ = 4sL₀⁴`
 (`primonBox_defect_prod`). The primon box is not Yang–Mills; the functional and the criterion are shared.
 
+**The defect is a function of the condensate fraction.** The prime's Bose mode at `β = 2σ` is a condensate in the sense of
+`RH.Condensation.Condensed`, its empty state carrying the fraction `c_p = 1 − p^{−2σ} = 1/Z_p(2σ)`
+(`RH.DensityFabric.bose_condensed`, `condFrac_eq_weight`). The Gibbs minimum is `2π log c` (`min_eq_log_condFrac`), the
+purity `(2 − c)/c` (`purity_condFrac`), the box defect `2(1 − c)/(2 − c)` (`boxDefect_condFrac`), the Connes–van Suijlekom gap
+`2π(1 − √(1 − c))` (`gap_condFrac`), and `ρ_p(0) = c ×` the Euler factor (`density_zero_condFrac`); only the Euler factor sees the
+wave. The tree's bound `defect_le_of_condensed` gives at most `2(1 − c)` (`tree_bound`), and the ratio tends to `2`
+(`defect_ratio_tendsto`). Over all the primes `∏_p c_p = 1/ζ(2σ)` (`hasProd_condFrac`), the primon gas's condensate in the tree's
+sense (`primon_condensed`), and it tends to `0` as `σ → ½⁺` (`condensate_evaporates`): the condensate of all the primes evaporates at
+the critical line.
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

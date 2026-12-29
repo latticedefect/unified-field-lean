@@ -6067,3 +6067,11 @@ Tom: "tie the defect to the Yang–Mills box defect". `DensityFabric/BoxDefect.l
 
 **What it says.** The density's defect and Yang–Mills' one-box number are the same functional of a transfer spectrum. On the primes it is exact, and the one-box criterion is sharp there: it certifies the true gap `log p` in the limit. What Yang–Mills lacks at weak coupling is this number on one box; the primes show what the number looks like when it is known.
 
+### 10.233 The 28th: the defect is the condensate fraction
+
+Tom: "tie the density defect to the condensate fraction". `DensityFabric/CondensateFraction.lean` (18 theorems, standard axioms).
+
+**What is proved.** A prime's Bose mode at `β = 2σ` is a condensate in the tree's sense (`RH.Condensation.Condensed`), with fraction `c_p = 1 − p^{−2σ}` (`RH.DensityFabric.bose_condensed`). The Gibbs minimum is `2π log c`, the purity `(2 − c)/c`, the box defect `2(1 − c)/(2 − c)`, the Connes–van Suijlekom gap `2π(1 − √(1 − c))`, and `ρ_p(0)` is `c` times the Euler factor (`min_eq_log_condFrac`, `purity_condFrac`, `boxDefect_condFrac`, `gap_condFrac`, `density_zero_condFrac`). The tree's bound `defect_le_of_condensed` holds with its factor 2 sharp (`tree_bound`, `defect_ratio_tendsto`). Over all the primes `∏_p c_p = 1/ζ(2σ)` (`hasProd_condFrac`), which tends to 0 at `σ = ½` (`condensate_evaporates`).
+
+**What it says.** The density defect, the box defect, the Gibbs minimum and the Connes–van Suijlekom gap of a prime are four readings of one number, the weight of its mode's empty state; the wave enters only through the Euler factor. The condensate of all the primes is `1/ζ(2σ)` and evaporates at the critical line: the ground state, the infinite defect and the vanishing condensate are one event, the pole of `ζ(2σ)`.
+

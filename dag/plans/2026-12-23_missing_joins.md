@@ -6962,6 +6962,25 @@ Tom: "tie the defect to the Yang–Mills box defect". `Vendor/Whole/Dec28/Densit
 
 **Triviality, and what it does not say.** `boxDefect_eq_exp` is `exp ∘ log`; the Bose formulas are algebra after §208; the rate is an elementary limit; `primonBox_defect_prod` is Euler's product through §208. `box_primonBox` is the one check that is about the tree's structure: the primon gas meets the four `Box` axioms, so the one-box theorems apply with nothing translated. The primon box is not a gauge theory: its energies `s·abc·log n` grow with the slice and its gap with the volume. Nothing here bounds the Yang–Mills box defect at weak coupling, which stays the open input of link 5.
 
+## 210. The density defect is a function of the condensate fraction c = 1 − p^{−2σ}, and the condensate of all the primes, 1/ζ(2σ), evaporates at the critical line, 2026-12-28
+
+Tom: "tie the density defect to the condensate fraction". `Vendor/Whole/Dec28/DensityFabric/CondensateFraction.lean`, `RH.DensityFabric`, 18 theorems with `#print axioms` (`AxiomsCondensateFraction.lean`), standard, built under memguard.
+
+**What was there.** `RH.Condensation.Condensed z n ε` (one state carries `≥ 1 − ε` of `z n` in a spectral representation), `defect_le_of_condensed` (box defect `≤ 2ε`), `condensed_of_defect`, `uniformGap_of_condensed`, `condensed_of_smallBox` (`Dec27/Condensation/Condensation.lean`, the Yang–Mills gap as one box condensing); `RH.Hysteresis` (`vacuum_condenses`, `gas_condenses_at_barrier`, `Dec28/Hysteresis/Bose.lean`); `photon_condenses`; §202 (`groundEnergy`, `groundEnergy_eq_min`, `exp_totalGround`, `totalGround_tendsto_atBot`, `summable_groundEnergy_iff`); §200 (`density_zero_split`); §208, §209 (`boseZ`, `purity_eq`, `purity_eq_coth`, `boseBox_defect`, `primonZ_eq`).
+
+**In Lean.**
+- `condFrac p σ = 1 − p^{−2σ}`; `condFrac_eq` (`1 − (p^{−σ})²`), `condFrac_mem` (`0 < c < 1`), **`condFrac_eq_weight`** (`c = 1/Z_p(2σ)`).
+- `hasSum_bose_pow`, **`bose_condensed`**: `Condensed (m ↦ Z_p(mh)) n (p^{−nh})`, the empty state at `i₀ = 0`.
+- **`condFrac_eq_exp_ground`** (`c = e^{groundEnergy σ p}`), **`min_eq_log_condFrac`** (minimum of the grand functional `= 2π log c`).
+- **`purity_condFrac`** (`(2 − c)/c`), **`tanh_condFrac`** (`tanh(σ log p) = c/(2 − c)`), **`boxDefect_condFrac`** (`2(1 − c)/(2 − c)`).
+- **`tree_bound`**: `defect_le_of_condensed` on the mode at `n = 2`, step `σ`: box defect `≤ 2(1 − c)`; **`defect_ratio_tendsto`**: box defect over `1 − c` tends to `2` as `σ → ∞`.
+- **`gap_condFrac`**: `2π(1 − p^{−σ}) = 2π(1 − √(1 − c))`; **`density_zero_condFrac`**: `ρ_p(0) = c · (1 − 2p^{−σ} cos θ_p + p^{−2σ})⁻¹`.
+- **`exp_totalGround_eq`** (`e^{totalGround σ} = 1/primonZ(2σ)`), **`hasProd_condFrac`** (`∏_p c_p = 1/ζ(2σ)`, `σ > ½`), **`primon_condensed`** (`Condensed (m ↦ primonZ(ms)) n (1 − 1/primonZ(ns))`, the state `k = 1`), **`condensate_evaporates`** (`1/ζ(2σ) → 0` as `σ → ½⁺`).
+
+**What it teaches.** One number per prime carries the defect: the condensate fraction `c_p` of a Bose mode of energy `log p` at `β = 2σ`. The Gibbs minimum is its logarithm, the purity `(2 − c)/c`, the box defect `2(1 − c)/(2 − c)`, the Connes–van Suijlekom gap `2π(1 − √(1 − c))`; the density at `θ = 0` is `c` times the Euler factor, the only part that sees the wave. `σ → 0` (Re s = ½ in Hartnoll and Yang's variable) is `c → 0`: no condensate, box defect 1, gap 0, the density a point mass. Large `σ` is `c → 1`, where the box defect is twice the uncondensed fraction: the tree's factor 2 is attained. Over all the primes the condensate is the primon gas's vacuum weight `1/ζ(2σ)`, and it evaporates at `σ = ½`, the pole of `ζ(2σ)`, the same place the ground-state energy of all the primes falls to `−∞` (§202) and their defect becomes infinite (§208).
+
+**Triviality, and what it does not say.** The identities are algebra in `p^{−σ}` after §200–§209; `tree_bound` is the tree's theorem applied, and `defect_ratio_tendsto` shows the constant is sharp; `hasProd_condFrac` and `condensate_evaporates` are Euler's product and §202. The condensate fraction does not depend on the wave. Nothing here is about the Yang–Mills box at weak coupling, whose condensation stays open.
+
 ## 211. The entropy of the radiation: the gas of Planck modes on the three-sphere is E₄, and it decides whether the universe turns, 2026-12-28
 
 Tom: "Prove the radiation's entropy". `Vendor/Whole/Dec28/RadiationEntropy/` (`ModeSums`, `SphereGas`, `SphereModes`, `ExactEnergy`, `Lemniscate`, `RadiationEntropy`), `RH.RadiationEntropy`, 40 theorems with `#print axioms` (`Axioms.lean`), standard, built under memguard. Drawn as picture 5 of the Turok page.

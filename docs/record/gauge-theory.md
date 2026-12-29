@@ -250,6 +250,9 @@ transfer spectrum (`RH.DensityFabric.boxDefect_eq_exp`). Two systems where it is
 (`bose_box_rate_tendsto`): the criterion is sharp here. The primon gas in a box, `ζ(s·tabc)`, satisfies the four axioms
 of `RH.OneBox.Box` for `s > 1` (`box_primonBox`, `primonBox_purity_cube`), with box defect `1 − ∏_p tanh(4sL₀⁴ log p)`
 (`primonBox_defect_prod`). Its gap grows with the slice, so it is a test of the criterion, not a model of Yang–Mills.
+On the prime's mode the condensate of `RH.Condensation.Condensed` is the empty state, of fraction `c = 1 − p^{−t}`
+(`RH.DensityFabric.bose_condensed`); the box defect is `2(1 − c)/(2 − c)` exactly (`boxDefect_condFrac`), so the factor `2` of
+`defect_le_of_condensed` is attained in the limit (`tree_bound`, `defect_ratio_tendsto`).
 
 ## The big table and the small table are one box, up to the heat of the step
 

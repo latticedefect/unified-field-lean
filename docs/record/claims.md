@@ -166,7 +166,10 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     all the primes the defects add up to the primon gas's `2 log ζ(2σ) − log ζ(4σ)` (`RH.DensityFabric.purity_eq_coth`,
     `bose_doubling`, `doublingDefect_bose_tendsto`, `totalDefect_eq_doubling`). It is the Yang–Mills box defect of the
     tree's one-box criterion on the prime's mode, `1 − tanh(σ log p)`, which passes `< 1/80` exactly when `p^{2σ} > 159`
-    (`RH.DensityFabric.boseBox_defect_tanh`, `bose_smallBox_iff`, `bose_box_rate_tendsto`, `box_primonBox`).
+    (`RH.DensityFabric.boseBox_defect_tanh`, `bose_smallBox_iff`, `bose_box_rate_tendsto`, `box_primonBox`). Each of
+    these is a function of the condensate fraction `c_p = 1 − p^{−2σ}` of the mode, and over all the primes `∏ c_p = 1/ζ(2σ)`
+    evaporates at `σ = ½` (`RH.DensityFabric.purity_condFrac`, `boxDefect_condFrac`, `hasProd_condFrac`,
+    `condensate_evaporates`).
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.
