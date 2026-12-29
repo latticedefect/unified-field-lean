@@ -6776,3 +6776,20 @@ Tom: "do the product over all primes at the line... holy shit". `Vendor/Whole/De
 **What it teaches.** The density functional of the Hohenberg–Kohn page, `∏_p ρ_p(0)`, reaches the centre only by continuation, and there it vanishes, for every elliptic curve over ℚ, to one more than its rank. The one is `ζ(2σ)`'s pole at `σ = ½`, the primes' squares (the `(1 − p^{−2σ})` in each Poisson kernel); the rest is the Mordell–Weil rank. Rank `0` curves have a simple zero; the excess's residue counts the `L`-function, the product's order counts the rank plus the squares. For a wave the order is at least two. At the other line, `σ → 0`, the same product read as a law on the angles collapses to the one point `(θ_p)_p`, which by `hohenberg_kohn` is the wave.
 
 **Triviality.** `densityL_order` is `n − (0 + (−1))`; the work is `zetaShift_order` (new: the tree had no order of `ζ` at `1`), `order_eq_of_eq_on_ray` (the identity theorem), and `order_curveL_eq_finrank` (OpenAI's BSD rank theorem, already in the tree). `density_product_tendsto_delta` is the one-prime limit prime by prime. **Not here:** weak convergence on the infinite torus against all continuous functions; the value of the continued product at `σ → 0`.
+
+## 199. The joint law of all the primes' densities converges weakly to the Satake point, on the full torus, 2026-12-28
+
+Tom: "do the weak convergence on the full torus". `Vendor/Whole/Dec28/DensityFabric/TorusLaw.lean`, `RH.DensityFabric`, 11 theorems with `#print axioms` (`AxiomsTorusLaw.lean`), standard, built under memguard.
+
+**What was there.** §196–198: `density_tendsto_delta` (one prime), `density_product_tendsto_delta` (finite products of one-prime test functions only). Mathlib: `Measure.infinitePi` (products of arbitrary families of probability measures, `Probability/ProductMeasure.lean`), `measurePreserving_eval_infinitePi`, `ProbabilityMeasure.tendsto_iff_forall_integral_tendsto`, `nhds_pi`, `Filter.mem_pi'`. The tree had no product measure over the primes (searched `infinitePi`, `Measure.pi` over `Nat.Primes`).
+
+**In Lean.**
+- `circ θ = e^{iθ}`, `norm_exp_sub_sq` (`‖e^{iθ} − e^{iφ}‖² = 2 − 2 cos(θ − φ)`); `angleLaw` (`ρ_p(θ)/2π dθ` on `(0, 2π]`), `angleLaw_univ` (mass `1`, from `integral_poissonK_shift`); `primeLaw` (its image on the circle for `σ > 0`), `primeLaw_isProb`; `jointLaw = Measure.infinitePi (primeLaw lam σ)` on `ℂ^ℙ`, `jointLaw_isProb`; `satakePoint lam = (e^{iθ_p})_p`.
+- **`jointLaw_torus`**: the complement of the torus `{z | ∀ p, ‖z_p‖ = 1}` is null.
+- **`primeLaw_far_le`**: `primeLaw σ p {z | δ ≤ dist z e^{iθ_p}} ≤ 2 sinh(σ log p)/δ²`; `primeLaw_far_tendsto`.
+- **`jointLaw_integral_tendsto`**: for every bounded continuous `F` on `ℂ^ℙ`, `∫ F d(jointLaw σ) → F(satakePoint)` as `σ → 0⁺`.
+- **`jointLaw_tendsto_dirac`**: `jointProb σ → satakeProb` in `ProbabilityMeasure (Nat.Primes → ℂ)`.
+
+**What it teaches.** The proof needs only the continuity of `F` at the one point: a neighbourhood of the Satake point in the product topology constrains finitely many primes, so the union bound is a finite sum of one-prime tails, each `≤ 2 sinh(σ log p)/δ²`. No rate uniform in `p` is needed or true. At `σ → 0`, Hartnoll and Yang's `Re s = ½`, the joint law of the angles of every prime together is a single point of the torus, the Satake point; by `hohenberg_kohn` that point fixes the wave.
+
+**Triviality.** The product measure is Mathlib's; the content is the one-prime tail bound and the reduction to finitely many coordinates. For `σ ≤ 0` `primeLaw` is defined as the point mass (so that `infinitePi` gets probability measures for every `σ`); the limit is taken in `𝓝[>] 0`, where the law is the density's. **Not here:** a rate; the law at `σ > 0` against the Sato–Tate product law.

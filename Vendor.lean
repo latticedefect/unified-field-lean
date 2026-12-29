@@ -15496,6 +15496,8 @@ import Vendor.Whole.Dec28.DensityFabric.CriticalLine
 import Vendor.Whole.Dec28.DensityFabric.Axioms
 import Vendor.Whole.Dec28.DensityFabric.AllPrimes
 import Vendor.Whole.Dec28.DensityFabric.AxiomsAllPrimes
+import Vendor.Whole.Dec28.DensityFabric.TorusLaw
+import Vendor.Whole.Dec28.DensityFabric.AxiomsTorusLaw
 import Vendor.Whole.Nov17.YmGapNewer.MassGap
 import Vendor.Whole.Nov17.YmGapNewer.PhaseUniqueness
 import Vendor.Whole.Nov17.YmGapNewer.EnergyGap

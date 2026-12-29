@@ -6010,3 +6010,11 @@ Tom: "do the product over all primes at the line... holy shit". `DensityFabric/A
 **What is proved.** For every elliptic curve `E` over ℚ, with no hypothesis, the product over all the primes of the densities at the photon's angle, `∏_p ρ_p(0)`, converging for `σ > 1`, has a meromorphic continuation to the plane. Every meromorphic continuation has a zero of order exactly `rank E(ℚ) + 1` at the centre `σ = ½` (`RH.DensityFabric.curve_density_product`). The `+1` is the simple pole of `ζ(2σ)` at `σ = ½` (`zetaShift_order`, new in the tree). The order does not depend on the continuation (`order_eq_of_eq_on_ray`). For an odd Hecke wave the order is `waveRank + 1 ≥ 2` (`wave_density_product`). At `σ → 0` the product has no value, and as a joint law of the angles it tends to the point mass at the Satake angles (`density_product_tendsto_delta`).
 
 **What it says.** The density functional on the primes counts rational points. Continued to the centre, the product of the densities vanishes to the rank plus one, and the one comes from the squares of the primes. The rank theorem of Birch and Swinnerton-Dyer proved in the tree becomes a statement about one product of Poisson kernels.
+
+### 10.226 The 28th: the joint law of every prime's angle converges weakly to the Satake point
+
+Tom: "do the weak convergence on the full torus". `DensityFabric/TorusLaw.lean` (11 theorems, standard axioms).
+
+**What is proved.** Put each prime's angle on the unit circle with its density `ρ_p/2π`, and take the product over all the primes (Mathlib's `Measure.infinitePi`). The result is a probability measure on `ℂ^ℙ`, carried by the torus `∏_p S¹` (`RH.DensityFabric.jointLaw_torus`). As `σ → 0⁺` it converges weakly to the point mass at the Satake point `(e^{iθ_p})_p`: `∫ F → F(satakePoint)` for every bounded continuous `F` (`jointLaw_integral_tendsto`, `jointLaw_tendsto_dirac`). The work is the tail bound `2 sinh(σ log p)/δ²` for one prime (`primeLaw_far_le`), since a neighbourhood of a point in the product sees only finitely many primes.
+
+**What it says.** At Hartnoll and Yang's line `Re s = ½` the densities of all the primes together are one point, and by Hohenberg–Kohn that point is the wave.

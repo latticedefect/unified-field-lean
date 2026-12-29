@@ -530,7 +530,9 @@ same object:
   **The product of the densities over all the primes vanishes at the centre to order `rank + 1`**: for every elliptic curve
   over ℚ, with no hypothesis, every meromorphic continuation of `∏_p ρ_p(0)` from `σ > 1` has a zero of order exactly
   `rank E(ℚ) + 1` at `σ = ½` (`curve_density_product`; the `+1` is the pole of `ζ(2σ)`). For an odd Hecke wave the order is
-  `waveRank + 1 ≥ 2` (`wave_density_product`).
+  `waveRank + 1 ≥ 2` (`wave_density_product`). At `σ → 0` the joint law of the angles of all the primes, a probability
+  measure on the torus `∏_p S¹`, **converges weakly to the point mass at the wave's Satake point** (`jointLaw_tendsto_dirac`,
+  against every bounded continuous function on `ℂ^ℙ`).
 - **Birch and Swinnerton-Dyer on the shtuka.** The savings of OpenAI's rank proof at all the primes are one change of
   the lattice `ℤ²`, balanced with infinity as a place exactly at the scale `1/N` (`quotInf_balancedInf_iff`). Its moduli
   is the points of the curve modulo `p`, glued by the graph of Frobenius, so the proof's local model is a shtuka with one
