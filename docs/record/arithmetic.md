@@ -103,6 +103,16 @@ elementary there: the transform of `e₀` is `(e^{−iz} − 1)/(−iz)`. It goe
 `class_H2_fails`, `negClass_H2_fails`). The ground state is `e₀` for every prime, so it does not feed the door from ground
 states of densities to RH (`riemannHypothesis_of_density_ground_states`).
 
+**σ is the defect.** The purity of a prime's density, the mean of its square round the circle, is
+`(1 + p^{−2σ})/(1 − p^{−2σ}) = coth(σ log p)` for every wave (`RH.DensityFabric.integral_sq_poissonK`, `purity_eq`,
+`purity_eq_coth`): Parseval for Poisson's kernel. It is the doubling defect `2 log Z(t) − log Z(2t)` of one Bose mode of
+energy `log p` at `t = 2σ` (`bose_doubling`), and the tree's `RH.GapSurvival.doublingDefect` of that mode cut off at `N`
+quanta tends to it (`doublingDefect_bose_tendsto`). It falls off like `2e^{−2σ log p}` (`log_purity_le`), the gap bound of
+`GapSurvival` for a gap `log p`, and is unbounded as `σ → 0`, where the density is a point mass. Over all the primes the
+purities multiply to `ζ(2σ)²/ζ(4σ)` (`purity_hasProd`), so the defects add up to the doubling defect of the primon gas,
+`Σ_p log coth(σ log p) = 2 log ζ(2σ) − log ζ(4σ)` (`totalDefect_eq_doubling`), infinite at `σ = ½`. At `σ = 1` the sum is
+`log(5/2)`. The same `σ log p` opens the Connes–van Suijlekom gap `2π(1 − e^{−σ log p})`. The purity does not see the wave.
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

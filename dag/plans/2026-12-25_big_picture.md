@@ -6050,3 +6050,12 @@ Tom: "Join to Connes–vS / Wire the densities' functional to the tree's Connes�
 **What is proved.** A density symmetric under `y ↦ L − y` has a diagonal Connes–van Suijlekom matrix with its cosine coefficients on the diagonal (`RH.DensityFabric.qDensity_reflect_off`, `qDensity_reflect_diag`). For the density of a prime's Satake pair on the circle the diagonal is `2π p^{−σ|n|} cos(nθ_p) = 2π p^{−σ|n|} T_{|n|}(λ_p/2√p)` (`qDensity_class`, `qDensity_class_chebyshev`), the first entry the Hecke eigenvalue (`qDensity_class_one`). The trace is `2π ρ_p(0)` (`class_trace`), so `L(ψ, σ) = ζ(2σ) ∏_p tr Q_p/2π` (`wave_trace`). For `−Q_p` all of Theorem 6.1's hypotheses are proved at `e₀`, gap `2π(1 − p^{−σ})` (`class_theorem_6_1`), and for `k ≠ 0` the gap fails at `e_k + e_{−k}` (`class_H2_fails`).
 
 **What it says.** The functional of the densities is a product of the traces of their Connes–van Suijlekom forms, and each form is the Fourier side of its density, carrying the Satake traces. The ground-state theorem holds here unconditionally but only at the top state, because the levels `±n` pair up; its conclusion there is elementary. A ground state that sees the wave needs a density without that pairing, or the primes on one line at `n log p`, as in the Weil matrix.
+
+### 10.231 The 28th: σ is the defect
+
+Tom: "thats perfect that sigma is the defect", "Prove it". `DensityFabric/DoublingDefect.lean` (16 theorems, standard axioms).
+
+**What is proved.** The purity of a prime's density, the mean of its square, is `coth(σ log p)` for every wave (`RH.DensityFabric.purity_eq_coth`, from Parseval for Poisson's kernel, `integral_sq_poissonK`). It is the doubling defect `2 log Z(2σ) − log Z(4σ)` of one Bose mode of energy `log p` (`bose_doubling`), the limit of the tree's `RH.GapSurvival.doublingDefect` for that mode (`doublingDefect_bose_tendsto`), and it falls off like `2e^{−2σ log p}` (`log_purity_le`). Over the primes the purities multiply to `ζ(2σ)²/ζ(4σ)` (`purity_hasProd`), so the defects add up to the primon gas's doubling defect `2 log ζ(2σ) − log ζ(4σ)` (`totalDefect_eq_doubling`).
+
+**What it says.** `σ log p` is the one number in a density besides the Satake angle: it is the density's defect, a Bose mode's collision entropy at `β = 2σ`, and the Connes–van Suijlekom gap `2π(1 − e^{−σ log p})`. The defect is unbounded as `σ → 0` for one prime and at `σ = ½` for all of them, the pole that places the ground state at the critical line.
+

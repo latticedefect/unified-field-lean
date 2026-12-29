@@ -161,7 +161,10 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     diagonal matrix `2π p^{−σ|n|} cos(nθ_p)`, whose trace is `2π ρ_p(0)`, so the wave's `L`-function is `ζ(2σ)` times
     the product of the traces over `2π` (`RH.DensityFabric.qDensity_class`, `class_trace`, `wave_trace`). Their
     Theorem 6.1 holds for it with every hypothesis proved, at the ground state `e₀` (`class_theorem_6_1`); the levels
-    `±n` pair up, so no other even state has a gap (`class_H2_fails`). That ground state does not see the wave.
+    `±n` pair up, so no other even state has a gap (`class_H2_fails`). That ground state does not see the wave. The
+    purity of each density is `coth(σ log p)`, the doubling defect of one Bose mode of energy `log p` at `β = 2σ`, and over
+    all the primes the defects add up to the primon gas's `2 log ζ(2σ) − log ζ(4σ)` (`RH.DensityFabric.purity_eq_coth`,
+    `bose_doubling`, `doublingDefect_bose_tendsto`, `totalDefect_eq_doubling`).
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.
