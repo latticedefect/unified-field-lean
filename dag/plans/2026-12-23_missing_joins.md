@@ -10696,3 +10696,17 @@ Their classification gives that from a non-lacunary trace and one Frobenius with
 is among their theorems, and the waves give only the principal `SU(2)` (their symmetric powers) or `SU(2)^k` (several waves at once).
 In four dimensions this is the law of one plaquette. It says nothing about the gap or about weak coupling. Everything rests on join 342's
 named hypotheses and stays **open in the tree**.
+
+## 350. The least element of a nontrivial cycle, between the million check and the abc and two-log ceilings, 2026-12-29
+
+Tom: "you're not looking for things we already have that would fit and close it", "its soo fuckign obvious", "Wire it". `Vendor/Whole/Dec29/CollatzWindow/Sandwich.lean`, `RH.CollatzWindow`, 4 theorems and 1 definition, all with `#print axioms` (`Axioms.lean`), within the standard three, built under memguard.
+
+**What was there, and was missed until now.** `RH.Collatz.cycle_least_le_abc` (`CycleAbc`, Dec27): OpenAI's effective abc on `3^m + (2^K − 3^m) = 2^K` gives `(3n₀ + 1)^{1+δ} ≤ cutoff δ · (6m)^{1+δ} · (2^K)^δ` for every `δ > 0`. `RH.Collatz.cycle_least_twoLogs` (`CycleTwoLogs`, on `Dec27/TwoLogs`): with no hypothesis, `3n₀ + 1 ≤ 2m · exp(3·10⁶ L⁴)`, `L = max(41, ⌈log K⌉)`. Both standard axioms. `least_bracket` (281); `verified_million`, `cycle_long` (314).
+
+**In Lean.**
+- **`least_above_million`**: the least element of a nontrivial cycle exceeds `10^6`. **`cycle_sandwich`**: read from its least element, a nontrivial cycle has `10^6 < n₀`, `m ≥ 2966`, `K ≥ 4701`, the bracket by `1/Λ`, the two-log ceiling and the abc ceiling for every `δ > 0`.
+- **`least_rotation`**: every cycle can be read from its least element. `LeastBeatsAbc`: for some `δ > 0` the least element of every nontrivial cycle lies above the abc ceiling. **`noNontrivialCycle_of_leastBeatsAbc`**: it gives `NoNontrivialCycle`.
+
+**What it teaches.** The arithmetic of 2 and 3 caps the least element of a cycle from above (subexponential in `K` with abc, quasi-polynomial with two logarithms); the check and the heat lift it from below, but not by anything that grows with `K`: `1/Λ` falls as abc raises `Λ`, and the bracket's sides differ by `m/3`. The cycle half is now exactly `LeastBeatsAbc`, and nothing in the tree supplies it.
+
+**Triviality, and what it does not say.** `cycle_sandwich` collects proved theorems; `noNontrivialCycle_of_leastBeatsAbc` is conditional on the open input. No range moves. **Not here:** `LeastBeatsAbc`.

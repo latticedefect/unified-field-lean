@@ -11,6 +11,7 @@ import Vendor.Whole.Dec29.CollatzWindow.Crossing
 import Vendor.Whole.Dec29.CollatzWindow.GapPhases
 import Vendor.Whole.Dec29.CollatzWindow.PhaseShare
 import Vendor.Whole.Dec29.CollatzWindow.Frozen
+import Vendor.Whole.Dec29.CollatzWindow.Sandwich
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -210,3 +211,7 @@ import Vendor.Whole.Dec29.CollatzWindow.Frozen
 #print axioms RH.CollatzWindow.unbounded_word_aperiodic
 #print axioms RH.CollatzWindow.unbounded_no_long_repeat
 #print axioms RH.CollatzWindow.escape_dichotomy
+#print axioms RH.CollatzWindow.least_above_million
+#print axioms RH.CollatzWindow.cycle_sandwich
+#print axioms RH.CollatzWindow.least_rotation
+#print axioms RH.CollatzWindow.noNontrivialCycle_of_leastBeatsAbc

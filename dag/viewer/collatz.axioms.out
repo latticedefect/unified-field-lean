@@ -32,6 +32,7 @@
 -- module Vendor/Whole/Dec29/CollatzWindow/Interference.lean aac9bff6bf62c562
 -- module Vendor/Whole/Dec29/CollatzWindow/Million.lean 19052993f10b45f8
 -- module Vendor/Whole/Dec29/CollatzWindow/PhaseShare.lean 51c95a650ba539bf
+-- module Vendor/Whole/Dec29/CollatzWindow/Sandwich.lean a2badd5142dcc3cf
 -- module Vendor/Whole/Dec29/CollatzWindow/Thermal.lean 2801e6c855486c52
 -- module Vendor/Whole/Dec29/CollatzWindow/Twist.lean a050f033dc84c685
 -- module Vendor/Whole/Dec29/CollatzWindow/TwoThree.lean 72bbabff62e72c1c
@@ -135,4 +136,6 @@
 'RH.CollatzWindow.periodic_word_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.unbounded_no_long_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.escape_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 10335 MB, largest Lean process 8627 MB, 9 s compiling, done
+'RH.CollatzWindow.cycle_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.noNontrivialCycle_of_leastBeatsAbc' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 6800 MB, largest Lean process 8545 MB, 16 s compiling, done

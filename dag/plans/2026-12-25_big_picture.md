@@ -7133,3 +7133,11 @@ hypothesis), a lattice's shells exceed Leech's by `r τ(m)`; `shell_frobenius`, 
 
 **What it says.** From the throat to Galois: the lattice throat is a theta lift, its cusp part is `Δ`, and `Δ`'s coefficients at primes are Frobenius
 traces.
+
+### 10.339 The 29th: the least element of a cycle, squeezed
+
+Tom: "you're not looking for things we already have", "Wire it". `Vendor/Whole/Dec29/CollatzWindow/Sandwich.lean` (4 theorems, standard axioms; join 350).
+
+The tree already capped the least element `n₀` of a cycle: `2m e^{3·10⁶ L⁴}` from its linear form in two logarithms, `C(δ) m 2^{δK/(1+δ)}` from OpenAI's effective abc. With the million check and the bracket by the heat, `cycle_sandwich` puts all of it on one nontrivial cycle. `noNontrivialCycle_of_leastBeatsAbc`: a lower bound on `n₀` that beats the abc ceiling would end the cycle half.
+
+**What it says.** The squeeze is real but open at the bottom: no lower bound grows with `K`.
