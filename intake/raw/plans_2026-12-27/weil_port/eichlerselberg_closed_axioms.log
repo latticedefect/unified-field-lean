@@ -44,3 +44,4 @@ info: Vendor/Whole/Dec29/EichlerSelberg/Axioms/TowerOne.lean:3:0: 'RH.EichlerSel
 info: Vendor/Whole/Dec29/EichlerSelberg/Axioms/TowerOne.lean:4:0: 'RH.EichlerSelberg.eichlerSelberg12' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (27288 jobs).
 memguard: lowest available 999999 MB, largest Lean process 0 MB, 0 s compiling, done
+Vendor/Whole/Dec29/EichlerSelberg/Axioms/TowerOne.lean:5:0: 'RH.EichlerSelberg.towerLefschetz_iff_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
