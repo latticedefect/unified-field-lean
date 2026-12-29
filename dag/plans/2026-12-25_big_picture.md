@@ -6631,3 +6631,11 @@ The amplituhedron's cells with at most one flip tile its sign space not only at 
 
 **What it says.** The smallest tiling of the amplituhedron's signs is the defect of its smallest cell.
 
+### 10.289 The 29th: the throat reads the codes
+
+Tom: "Throat reads the codes". Join 289. `RH.ThroatNodes.throat_leader_nine`, `throat_leader_twentyfive`: at every rank, the throat's point with 9 Gauss nodes
+and `k ≤ 1` reads a Hamming coset leader, with 25 nodes and `k ≤ 3` a Golay one, by `throat_flips` and the AmplituhedronCodes line's
+`amplituhedron_leader_nine`, `amplituhedron_leader_twentyfive`. Standard axioms. On `arkanihamed.html` in the throat section (75 theorems on the page).
+
+**What it says.** Two lines of the day are one: the Kerr factor's Gamma measure is a point of the amplituhedron, and its binary code is read
+through the tiling by the Hamming and Golay codes.

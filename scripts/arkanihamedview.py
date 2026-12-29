@@ -24,7 +24,7 @@ CITED = [(JOIN, ['height_eq', 'helicity_is_index', 'oneLoop_line', 'oneLoop_pole
          ('Dec28/ArkaniHamed/RadauNodes', ['no_nonneg_factor', 'orth_between', 'quadrature']),
          ('Dec29/ThroatNodes/ThroatNodes', ['iteratedDeriv_throat', 'cut_tower_gauss', 'throat_point', 'throat_flips']),
          ('Dec29/ThroatNodes/GaussianMoments', ['gaussian_moments', 'gaussian_point']), ('Dec29/ThroatNodes/PlancherelN', ['throatN_spectral_exp']),
-         ('Dec29/ThroatNodes/AllRankMoments', ['allrank_moments']), ('Dec27/SyntheticRR/BlockAmplituhedron', ['block_mem_amplituhedron']),
+         ('Dec29/ThroatNodes/AllRankMoments', ['allrank_moments']), ('Dec29/ThroatNodes/ThroatCodes', ['throat_leader_nine', 'throat_leader_twentyfive']), ('Dec27/SyntheticRR/BlockAmplituhedron', ['block_mem_amplituhedron']),
          ('Dec28/ArkaniHamed/HelicityIndex', ['amplituhedron_index', 'mem_amplituhedron_index']), ('Dec28/ArkaniHamed/LoopLight', ['loop_eq_interval', 'loops_meet_iff']), (PG + 'LensSturm', ['chain_index_heights']), (PG + 'LensIndex', ['tri_index_one']), (PG + 'LensLaps', ['lap_index']),
          (PG + 'Amplituhedron', ['finrank_of_mem', 'bracket_four_nonneg', 'form_eq']), (PG + 'PenroseLightCone', ['bracket_eq_interval', 'positive_never_light', 'amp_eq_interval']),
          (PG + 'Wavefunction', ['residue_tendsto']), (PG + 'Cosmohedron', ['cosmohedron_eq_convexHull', 'cosmohedron_faces']),
@@ -156,6 +156,10 @@ BODY = r'''
   k flips, wherever none of its terms is zero ({{throat_flips}}). And the moments are those of the Kerr factor's Gamma measure on the critical line: at rank 2,
   of |Γ(½ + it/2)|² ({{gaussian_moments}}, {{gaussian_point}}); at every rank, of |Γ(n/4 + it/2)|², by the rank-n Plancherel identity ({{throatN_spectral_exp}},
   {{allrank_moments}}). <b>So the Gamma measure of the Kerr factor is a positive point of the amplituhedron, and its binary code reads k.</b></p>
+  <p class="lede">The code is a code. Read the flips as a word over F₂: on the amplituhedron page that word space is tiled by the Hamming code at 8 brackets and by the
+  Golay code at 24, and every point with few flips reads a coset leader. The throat's point is such a point. With the 9 Gauss nodes of the tower cut at
+  level 8 and k ≤ 1, the only Hamming word within one flip of its word is 0 ({{throat_leader_nine}}); with 25 nodes and k ≤ 3, the only Golay word within
+  three flips is 0 ({{throat_leader_twentyfive}}). The node counts are where the codes tile, at every rank; they are not the ranks.</p>
   <div class="controls"><label for="tn">rank n</label> <select id="tn"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>8</option><option>16</option><option>24</option></select>
     <label for="tk">k</label> <input id="tk" type="range" min="0" max="4" value="2"> <span id="tkv" class="mono"></span>
     <label for="tK">K + 2 nodes, K =</label> <input id="tK" type="range" min="2" max="9" value="6"> <span id="tKv" class="mono"></span></div>

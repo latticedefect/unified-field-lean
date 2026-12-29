@@ -26,6 +26,7 @@
 -- module Vendor/Whole/Dec29/ThroatNodes/AllRankMoments.lean 24621adc759a1139
 -- module Vendor/Whole/Dec29/ThroatNodes/GaussianMoments.lean 2e967a2669d021ba
 -- module Vendor/Whole/Dec29/ThroatNodes/PlancherelN.lean a7cb5cf5a50478b0
+-- module Vendor/Whole/Dec29/ThroatNodes/ThroatCodes.lean 595ecb0c7bf6dc39
 -- module Vendor/Whole/Dec29/ThroatNodes/ThroatNodes.lean 81011262212c46a0
 'RH.ArkaniHamedJoin.height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.helicity_is_index' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -70,6 +71,8 @@
 'RH.ThroatNodes.gaussian_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.throatN_spectral_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.allrank_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatNodes.throat_leader_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatNodes.throat_leader_twentyfive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SyntheticRR.BlockAmplituhedron.block_mem_amplituhedron' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.amplituhedron_index' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.mem_amplituhedron_index' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -100,4 +103,4 @@
 'RH.GrassmannCluster.gr36_star' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.gr47_typeE6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.gr38_typeE8' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 5647 MB, largest Lean process 6426 MB, 71 s compiling, done
+memguard: lowest available 7426 MB, largest Lean process 10098 MB, 9 s compiling, done

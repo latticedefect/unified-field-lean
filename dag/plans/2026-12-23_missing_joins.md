@@ -8900,3 +8900,24 @@ At the smallest case the four letters are the ways of four copies of the cell, a
 from agreeing (6 words), or one change from alternating (8 words).
 
 **Triviality.** `rep3_perfect` and `four_split` are checks over 8 and 16 words; the point is that `perfect_of_card` covers every size with the same proof.
+
+## 289. The throat's point reads the Hamming and Golay coset leaders, 2026-12-29
+
+Tom: "Throat reads the codes. Prove the throat point at 9 and 25 nodes reads a Hamming and a Golay coset leader".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/ThroatCodes.lean`, `RH.ThroatNodes`, 2 theorems, standard axioms.
+
+**Read before building.** `Vendor/Whole/Dec29/AmplituhedronCodes/FlipTiling.lean` (the same day, another line): the flip word of a point of the `m = 2`
+amplituhedron over `F₂`, the Hamming code tiling `F₂⁷` and the Golay code tiling `F₂²³` (`ham7_perfect`, `golay23_perfect`), and
+`amplituhedron_leader_nine`, `amplituhedron_leader_twentyfive`: for 9 particles and `k ≤ 1` (25 and `k ≤ 3`), with positive data, a totally nonnegative
+full-rank `C` and nonzero brackets, the only codeword within `t` flips of the point's flip word is `0`.
+
+- **`throat_leader_nine`**: at every rank `n ≥ 1`, with the 9 Gauss nodes of the throat tower (cut at level 8) and `k ≤ 1`, the throat's point `Y`, the
+  Hankel matrix of the moments of `|Γ(n/4 + it/2)|²`, reads a Hamming coset leader.
+- **`throat_leader_twentyfive`**: with 25 Gauss nodes and `k ≤ 3`, a Golay coset leader.
+
+**What it teaches.** The Gauss rule supplies every hypothesis of the code theorems: strictly increasing nodes give positive data (`posData_nodeCurve`),
+positive weights a totally nonnegative `C` (`tnn_momentRows`), any `k` nodes full rank (`fullRank_of_seen`). So the Kerr factor's Gamma measure, as a
+point of the amplituhedron, reads the tiling of the binary code by the perfect codes, at every rank.
+
+**What it does not say.** The node counts 9 and 25 are where the codes tile, at every rank; they are not the ranks 8 and 24, and the coincidence with
+`E₈` and Leech is not joined. As in `throat_flips`, the brackets are assumed nonzero.
