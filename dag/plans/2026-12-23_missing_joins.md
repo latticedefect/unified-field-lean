@@ -8411,6 +8411,18 @@ machinery (the transversality of branches to the diagonal is not there), and `�
 discriminant `t² − 4p` with `formAut ≤ #Aut`. Route in the docstring: FLT's Deuring lifting of `π + n` (CRT choice of `n`), then
 uniformization; the obstacle is that the lifting's valuation ring is existential, so the lifts must be put at one place.
 
+**Same day, the fixed place and injectivity** (`Upper`, `FixedTwoTorsion`, `FixedLevelTwo`, `FixedLift`, `LiftAll`, `Integral`, `Compare`,
+`Descent`, `Lattice`, `OmegaComplex`, `Multiplier`; 2,742 lines, about 1,000 of them FLT's proof text; standard axioms; the copied FLT
+files keep FLT's options, 4,000,000 and 6,400,000 heartbeats). FLT's place comes from one Witt-vector lemma that never sees the
+curve, so its lifting theorems re-proved with the place as an argument (`main_at`, `exists_marked_lift_at`) put every lift of
+`π + n` (`exists_lift`, `n` by CRT) at one place of `Ω`. **`cls_eq_of_liftIso`**: two classes of trace `t` whose lifts there are
+isomorphic compatibly with the lifted endomorphism are equal (integrality of isomorphisms of good-reduction models, reduction,
+Frobenius descent). `nonempty_omega_ringEquiv_complex` (`Ω ≅ ℂ`), `exists_multiplier` (the endomorphism is `z ↦ az`, `aΛ ⊆ Λ`,
+`a² − sa + m = 0`). `deuringUpper_of_deuringInjection`, **`deuringCount_of_deuringLattice`**. Correction: the unoriented form is
+not injective at `t = 0` (a curve and its twist share the lattice with `a`, `ā`); the invariant is the oriented form. **Open:**
+`DeuringLattice` (normalisation to the fundamental domain and the oriented form; equal forms give compatible isomorphisms;
+`formAut ≤ #Aut`; the orientation, by the root in `m_V` for `t ≠ 0` and by Galois fixing the place for `t = 0`).
+
 ## 271. Problems of Formal Conjectures from the tree's abc and Beal, with no hypothesis, 2026-12-29
 
 Tom: the link to Sutherland's page of bridges (`math.mit.edu/~drew/alpoge-anon-claude/bridges`, 2026-12-16).
