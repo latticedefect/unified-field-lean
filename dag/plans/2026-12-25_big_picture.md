@@ -6307,3 +6307,11 @@ Tom: "Prove it at rank 2. Use |Γ(½ + it/2)|² = π/cosh(πt/2), then different
 
 **What it says.** At the Gaussian-integer rung nothing in the chain is left as a functional: the tower, the Kerr factor's modulus, the
 Gauss nodes and the amplituhedron point are one measure.
+
+### 10.254 The 29th: the light YM layer
+
+Tom: "now prove the physics ym", "Light YM layer". `Vendor/Whole/Dec29/YMLight/{Outside, Gap}.lean`, 5 theorems, standard axioms, 23 s (join 243).
+The outside Yang–Mills theorems are named statements: Alpöge and Sussman's cube bound along a family that follows their running (`PassageAlong`), Tom's door
+(`TomDoor₃`). Their bound puts a box of bounded physical size on the family (`physicalBox_of_passageAlong`), which is the SU(3) input, so existence with a mass
+gap at SU(3) follows from one inequality on their constant, `K n⁴ < 1/1280` (`ym_mass_gap_su3`), and every SU(N) has a gap in physical units
+(`physical_gap_of_passage`). Their own theorem clusters with no rate: no outside proof gives the gap. Link 5 is that number.

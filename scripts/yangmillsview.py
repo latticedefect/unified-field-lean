@@ -27,7 +27,8 @@ CITED = [('Dec23/TransferOperator/LatticeGap', ['transfer_spectrum_nonneg', 'tra
          ('Dec28/BoundedExcess/TheirLattice', ['cubeZ_su_eq_boxZ', 'cubeBoundAt_iff_theirs']), ('Dec28/BoundedExcess/CubeGap', ['cubeDefect_le_of_cubeBoundAt', 'gap_of_passage']), ('Dec28/OneTorusChain/ChainSU3', ['chain_su3']), ('Dec28/OneTorusChain/Family', ['far_iff_periodRate']),
          ('Nov17/YmGapNewer/CurrentMoment', ['current_moment']), ('Dec28/CarriedColour/CurrentTails', ['current_tails', 'light_tails']), ('Dec28/CarriedColour/Round', ['light_balanced', 'balanced_round']),
          ('Dec28/CarriedColour/Deficit', ['swap_price']), ('Dec28/CarriedColour/TwoCycles', ['deficit_floor', 'balanced_pair_iff']),
-         ('Dec25/WeakCoupling/BlockTwist', ['flat_drop_unit_flux']), ('Dec28/CurvatureBite/Flat', ['light_stays']), ('Dec28/CurvatureBite/SharpStep', ['steps_sharp'])]
+         ('Dec25/WeakCoupling/BlockTwist', ['flat_drop_unit_flux']), ('Dec28/CurvatureBite/Flat', ['light_stays']), ('Dec28/CurvatureBite/SharpStep', ['steps_sharp']),
+         ('Dec29/YMLight/Gap', ['physicalBox_of_passageAlong', 'ym_mass_gap_su3', 'physical_gap_of_passage'])]
 
 BODY = r'''
 <section>
@@ -100,6 +101,7 @@ BODY = r'''
   infinite volume ({{cubeDefect_le_of_cubeBoundAt}}). So with one constant K at every large β and K n⁴ below 1/1280, the transfer operator has a mass m per block of ℓ(β) sites, with the same m at every large β
   ({{gap_of_passage}}). Their block ℓ(β) is where their running coupling reaches a fixed level, a fixed physical length, so read with their passage scale that mass is a gap of fixed physical size. That
   reading is not Lean.</p>
+  <p class="lede"><b>The light layer</b> (2026-12-29) joins this to the chain. The outside theorems enter as named statements: their cube bound read along a family whose lattice spacing follows their running coupling (PassageAlong), and Tom's door from ym_gap (TomDoor₃). Their bound then puts one box of bounded physical size on the family, with defect at most 16 K n⁴ ({{physicalBox_of_passageAlong}}). That is the SU(3) input, so existence with a mass gap at SU(3) follows from one inequality on their constant, K n⁴ &lt; 1/1280 ({{ym_mass_gap_su3}}). For every SU(N), with no door, it is a gap in physical units along the family ({{physical_gap_of_passage}}). These modules compile in 23 seconds.</p>
   <p class="not">So the constant is the whole question, and their bound does not make it small. Their flow needs the running coupling above its floor, while the correction can only become small on tori
   many correlation lengths across, past where the flow reaches. Their bound also grows like n⁴ with the coarse side. Reading their flow as one constant at the passage scale is the hypothesis, not a Lean theorem.</p>
   <p class="lede">The same day put the open link of the chain for SU(3) in one place. If on each large torus, at its own coupling, time slices half a period apart are nearly independent, there is a gap in physical units ({{chain_su3}}). That hypothesis is equivalent to the one ym_gap's theorem takes: the defect at one period falls exponentially in the period ({{far_iff_periodRate}}). One more route was tested and set aside, in NumPy and not in Lean: a curvature bound on

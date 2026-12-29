@@ -1288,6 +1288,12 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
 
 ### 2026-12-29
 
+- **YM, the light layer** (Tom: "Light YM layer. Outside YM theorems as named statements; prove the gap target from the one open input, fast compiles"; `Vendor/Whole/Dec29/YMLight/`,
+  standard axioms, 23 s). The outside theorems as named statements: Alpöge and Sussman's cube bound read along a family whose spacing follows their running (`PassageAlong`), Tom's door
+  (`TomDoor₃`). Their bound puts one box of bounded physical size on each family (`physicalBox_of_passageAlong`: `boxDefect ≤ cubeDefect ≤ 16 K n⁴`), which is `ChainOpen₃`
+  (`chainOpen₃_of_passage`), so `JointExistenceWithGapAt gauge₃` follows from one inequality on their constant, `K n⁴ < 1/1280` (`ym_mass_gap_su3`); for every SU(N) a gap in physical
+  units (`physical_gap_of_passage`). Link 5 is that number. Alpöge and Sussman's own theorem (`continuum_limit`) has clustering without a rate, so no gap.
+
 - FIX (Tom: "i'm concerned we havne't been updateding the dag and state here properly"). The statement graph had stood still since 23 December: 3,993 modules with
   about 56,800 theorems were not on it, and it had no edge into the ports, so `RH.generalized_riemann_hypothesis` was drawn as resting on nothing. The full
   generator walked Mathlib once for every door, so nobody ran it. `scripts/graph_update.py` reads only what is new and takes reachability from the edges (the same answer as the full

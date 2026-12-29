@@ -15646,6 +15646,9 @@ import Vendor.Whole.Dec29.StrongBSD.CasselsTateAlternating
 import Vendor.Whole.Dec29.StrongBSD.Axioms
 import Vendor.Whole.Dec29.StrongBSD.Curve
 import Vendor.Whole.Dec29.StrongBSD.AxiomsCurve
+import Vendor.Whole.Dec29.YMLight.Outside
+import Vendor.Whole.Dec29.YMLight.Gap
+import Vendor.Whole.Dec29.YMLight.Axioms
 import Vendor.Whole.Dec29.WeilShtuka.SheafTower
 import Vendor.Whole.Dec29.WeilShtuka.WeilShtuka
 import Vendor.Whole.Dec29.WeilShtuka.EichlerHalfStep

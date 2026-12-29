@@ -83,4 +83,9 @@
 'RH.SharedLink.flat_drop_unit_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CurvatureBite.light_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CurvatureBite.steps_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.physicalBox_of_passageAlong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.chainOpen₃_of_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.ym_mass_gap_su3_of_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.ym_mass_gap_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.physical_gap_of_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
 memguard: lowest available 31447 MB, largest Lean process 5317 MB, 5 s compiling, done

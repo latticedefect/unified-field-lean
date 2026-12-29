@@ -7656,3 +7656,20 @@ Fourier transform of `sech` is in the tree: `sech_fourier` (`Theorems/Thm_sech_f
 **Triviality, and what it does not say.** The two sides are defined apart: the tower's recursion in `b_m = m`, and the integral of `|Γ|²`.
 For ranks other than 2 the Fourier transform of `|Γ(n/4 + it/2)|²` is in the tree only at rank 1 (`throat_spectral_gamma`), and the
 moments there would need the same differentiation with a decay bound for `Γ`; not done here.
+
+## 243. The light YM layer: existence with a mass gap at SU(3) from one inequality on Alpöge and Sussman's constant, 2026-12-29
+
+Tom: "now prove the physics ym", "Light YM layer. Outside YM theorems as named statements; prove the gap target from the one open input, fast compiles".
+Lean: `Vendor/Whole/Dec29/YMLight/{Outside, Gap}.lean`, `RH.YMLight`, 5 theorems with `#print axioms`, standard (`Axioms.lean`); 8,948 jobs, 23 s, 5.8 GB.
+
+**The outside theorems, read first.** OpenAI's `JointExistence` (existence, 10-28) and running to `bar` (`History`); Alpöge and Sussman's `continuum_limit` (`ethanwsussman/QFT@d4fb857`, `YM4_general_v1/Challenge.lean:258`: Osterwalder–Schrader axioms with `cluster`, a limit with no rate, so no gap) and `CubeBound` (`UVCube.lean`); Tom's door `jointExistenceWithGapAt_of_periodRateAt` (ym_gap). None gives the gap.
+
+- `TomDoor₃` (= `Door₃`), `PassageAlong N K q n₀ n₁ ℓphys T`: Alpöge and Sussman's cube bound at the passage, read along a family whose spacing follows their running (their `passage_slope` makes the passage block a fixed physical length; that reading is the statement's content).
+- **`physicalBox_of_passageAlong`**: with `K n⁴ < 1/1280`, one box of side `ℓ n`, physical size at most `ℓphys`, defect at most `16 K n⁴ < 1/80` on the family: `boxDefect ≤ cubeDefect` (`RH.DefectClimb.boxDefect_le_cubeDefect`) and `cubeDefect(ℓn) ≤ 16 K n⁴` (`RH.CubeExcess.cubeDefect_le_of_cubeBoundAt`).
+- **`chainOpen₃_of_passage`**: so `ChainOpen₃` (`chainOpen₃_of_physicalBox`).
+- **`ym_mass_gap_su3`**: `JointExistenceWithGapAt gauge₃` from Tom's door, their bound along the families and `K n⁴ < 1/1280`; `ym_mass_gap_su3_of_input` is `target_su3`.
+- **`physical_gap_of_passage`**: for every `SU(N)`, no door: a ratio `e^{−Δ a}` of the transfer spectra along the family, `Δ > 0` (`far_of_physicalBox`, `gap_of_far`).
+
+**What it teaches.** The short-distance half is Alpöge and Sussman's renormalisation group, the passage to the continuum is Tom's door, and the tree's chain joins them: what is left of the Yang–Mills mass gap is one number, their constant at the passage, below `1/1280`. On the tree's side it is one box of bounded physical size with defect below `1/80`, the whole of link 5, now in a layer that compiles in 23 seconds.
+
+**Triviality, and what it does not say.** `physicalBox_of_passageAlong` assembles two proved inequalities and arithmetic; the rest is the chain. `PassageAlong` is their theorem read along a family (the reading of their flow is not Lean); `TomDoor₃` is ym_gap's theorem, not built at our pin. The inequality is open: their bound grows like `n⁴`, and nothing shows the constant below the threshold.
