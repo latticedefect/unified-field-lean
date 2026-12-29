@@ -56,7 +56,7 @@ Further results, by subject:
 | Mode stability of the Kerr black hole below extremality for scalar waves at every real frequency other than `0` and `mΩ₊` | `RH.GravityLaw.Greybody.hole_noMode_all` | this project |
 | A mass gap in two-dimensional lattice Yang–Mills at every coupling | `RH.TwoDTransfer.uniformGap2D` | this project |
 | A mass gap in four-dimensional lattice Yang–Mills with Wilson's weight, uniform in the volume: SU(2) for `β ≤ 11/25`, every SU(N) for `β ≤ 1/14` | `RH.PatchWide.uniformGap_wide`, `RH.SpectralWeight.uniformGap_fourteenth` | this project |
-| No zeros of the four-dimensional Wilson partition function near the real couplings below `1/18`: one width for every SU(N) and every volume | `RH.GapStrip.strip_sites` | this project |
+| No zeros of the four-dimensional Wilson partition function near the real couplings: below `1/18` with one width for every SU(N) and every volume, and for SU(2) below `11/25` in every large box | `RH.GapStrip.strip_sites`, `RH.GapToStrip.noZeros_su2` | this project |
 | The blocked four-dimensional SU(2) theory, from Wilson's weight at every coupling: a gap, an area law for the flux, and an area law between two static charges | `RH.WeakCoupling.mk_uniformGapW`, `blocked_flux_area`, `blocked_charges` | this project |
 | The supersingular Hecke step at every prime level has a gap, in the transfer operator's definition | `RH.PictureJoins.brandt_hasRatio_every_level_supplied` | this project, on the row for Ramanujan's bound above |
 | OpenAI's price and Alpöge's price charge the same width | `RH.PictureJoins.width_eq_w844658` | this project, on both ports |

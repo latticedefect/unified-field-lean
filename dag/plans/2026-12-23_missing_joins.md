@@ -9373,3 +9373,27 @@ Tom: "Interference at primes", "Attack the phase sum Στⱼ ≡ 0 at the primes
 **What it teaches.** At 5 the charge decides how deep the gap reaches into the icosian tower: each layer is a congruence on `c`, the 5-adic twin of the heat. At each layer the cycle test is interference of roots of unity along the pattern's phase walk, the phase `j + c(j)` advancing by 1 at an even step and by 2 at an odd one and closing on `ℤ/4` exactly when `5 ∣ D`. About one charged pattern in five cancels at 5, and charged three-run patterns cancel there and fail at another prime of the gap. So no single prime excludes the charged patterns; where there is an obstruction it is the whole gap, the cancellation at every prime power at once, which is the cycle test again.
 
 **Triviality, and what it does not say.** The charge forms are the tree's tests with `K = 2m − c`; `five_interference` is `five_count` with `4 = −1`, `3 = −2`; the witnesses are evaluated. **Not here:** a prime, or finite set of primes, at which no charged pattern cancels.
+
+## 305. Gap gives strip: no zeros of the SU(2) boxes near the real couplings below `11/25`, 2026-12-29
+
+Tom: "the gap is the strip"; "Gap gives strip".
+Lean: `Vendor/Whole/Dec29/GapToStrip/{ThreeLinks, Freeze, Region, Mixing, Losses, Torus, Su2, Forget, OffAxis, TimeLinks, Strip}.lean`, `RH.GapToStrip`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of all eleven. Not checked by a second reader.
+
+**Proved, with no hypothesis.** **`noZeros_su2`**: for every `B < 11/25` there is `δ > 0` with `RH.ZeroFree.NoZeros 2 (−1/20) B δ`: the partition functions of all large boxes have no zero at `−1/20 ≤ Re β ≤ B`, `|Im β| < δ`. Before, the strip was proved below `1/18` (§291). The strip in the coupling now reaches as far as the gap of the SU(2) lattice theory is proved, up to the open end.
+
+**The argument.**
+1. *A region against its real self* (`Freeze`). Hold every link off a region `J`. `DD J σ = Z(x + iy) / Z(x)`. It is the mean, in the real theory, of `DD` of a part of `J` (`DD_tower`).
+2. *Mixing gives the strip* (**`strip_of_mix`**). Turn one held link `a`. The links within `R` of `a` that do not touch the rest multiply `DD` by a phase `e^{iyΔ}`, small with `y`. Those at the distance `R` were turned before, each by the share `θ`, and the mean of what they do feels `a` only through the real mixing, `C κ^R`. There are at most `4 (2R + 1)⁴` of them, and `κ^R` beats that. So the share `θ` reproduces itself in a region of any size, and nothing vanishes. No expansion in polymers.
+3. *Mixing in every region* (`mix_of_loss`, **`mix_su2`**). `RH.PatchGap.cov_decay` needs only the losses of the plaquettes, `2 · 0.145 + 4 · 0.176 = 0.994` at `11/25`, in every surrounding. A cut region leaves plaquettes with two or three live links. Two are `cor_held`. Three are new: **`three_links`**, loss at most `0.176`, from the correlations with the fourth link held.
+4. *The time links* (`Forget`, `TimeLinks`, `OffAxis`). The losses are for the spatial links with the time links held. A time link held at any value hardly matters: a gauge transformation moves its value `m` steps along the time direction (`carry_link`); averaged over the link it is moved to, it is gone; and by the mixing the two are nearly independent (`forget`). So it changes `Z` by the share `C κⁿ`, `2n + 1 < T` (**`time_real`**), and by three lines on ellipses the same with half the exponent off the axis (`off_axis`, `time_complex`). The volume times that goes to zero (`no_zero_torus`).
+
+**Used by name.** `RH.PatchGap.{cov_decay, PatchLoss, patchLoss_of_poincare, pair_of_cor2, Reads, chain_step, two_angles, norm_Mq, Tq_eq}`, `RH.PatchWide.{cor_held, cor_one, loss_four, loss_le_one}` (the last two now for any index set), `RH.GapStrip.{noZeros_base, siteZc_eq_ZZ, card_through, sys_trS}`, `RH.SpectralWeight.ov`, `YangMills.VitaliDoor.interp_le_half`, `RH.TransferOperator.plaq_conj`.
+
+**What it is not.**
+- Not a wider range: the gap was proved on `[0, 11/25]` already.
+- Not "the gap of the torus gives the strip". What is used is what proves the gap there, mixing in every region with every boundary. Whether the gap of the torus alone gives it is **open**. For finite spins the equivalence of such mixing with analyticity is Dobrushin and Shlosman's complete analyticity; it is not in the tree and was not checked against this.
+- Not a usable width. The constants give `R` about `2 · 10⁷` and `δ` about `10⁻⁶⁵`, because `0.994` is close to `1`.
+- Past `11/25` `NoZeros` is open, as before. For `SU(N)`, `N ≥ 3`, it is open from `1/18` on, also up to `1/14` where the gap is known.
+- The header of `GapStrip/Lattice.lean` and §291 were written before this; where they say that the strip is not proved between `1/18` and `11/25`, for SU(2) it now is.
+
+**What it teaches.** Together with `gap_of_noZeros` the two directions meet: a strip carries the gap forward, and local mixing gives a strip back. So the object to carry towards weak coupling is one, the independence of far links in every surrounding, and the gap and the strip are two readings of it. The step that is special to a gauge theory is the fourth: a time link has no value of its own, only what it is compared with once round the torus.

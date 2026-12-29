@@ -36,8 +36,11 @@
 -- module Vendor/Whole/Dec28/OneTorusChain/ChainSU3.lean 6232a46f89549d7c
 -- module Vendor/Whole/Dec28/OneTorusChain/Family.lean cc6b97cf2ecbdd85
 -- module Vendor/Whole/Dec29/GapStrip/Lattice.lean b1caaddad6a18dff
--- module Vendor/Whole/Dec29/GapStrip/Time.lean 9aa5ac285464f706
--- module Vendor/Whole/Dec29/PatchWide/Gap.lean 223b37061a5e0384
+-- module Vendor/Whole/Dec29/GapStrip/Time.lean 542f803ec7b07c30
+-- module Vendor/Whole/Dec29/GapToStrip/Region.lean 66b974fdd922241d
+-- module Vendor/Whole/Dec29/GapToStrip/Strip.lean cbc6ace1be70b598
+-- module Vendor/Whole/Dec29/GapToStrip/Su2.lean c78fec02b03f8133
+-- module Vendor/Whole/Dec29/PatchWide/Gap.lean 193bdac97260da71
 -- module Vendor/Whole/Dec29/YMLight/Bridge.lean 451a751a96baff9b
 -- module Vendor/Whole/Dec29/YMLight/Collapse.lean 9a58a4ba1373222f
 -- module Vendor/Whole/Dec29/YMLight/Descent.lean 88e22be50ca9e30e
@@ -62,6 +65,9 @@
 'RH.GapStrip.strip_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapStrip.noZeros_base' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ZeroFree.gap_of_noZeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GapToStrip.noZeros_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GapToStrip.mix_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GapToStrip.strip_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchWide.uniformGap_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchWide.smallBox_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchGap.uniformGap_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -170,4 +176,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6191 MB, largest Lean process 8707 MB, 57 s compiling, done
+memguard: lowest available 6542 MB, largest Lean process 6165 MB, 103 s compiling, done

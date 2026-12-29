@@ -15744,6 +15744,17 @@ import Vendor.Whole.Dec29.GapStrip.Cone
 import Vendor.Whole.Dec29.GapStrip.Strip
 import Vendor.Whole.Dec29.GapStrip.Lattice
 import Vendor.Whole.Dec29.GapStrip.Time
+import Vendor.Whole.Dec29.GapToStrip.ThreeLinks
+import Vendor.Whole.Dec29.GapToStrip.Freeze
+import Vendor.Whole.Dec29.GapToStrip.Region
+import Vendor.Whole.Dec29.GapToStrip.Mixing
+import Vendor.Whole.Dec29.GapToStrip.Losses
+import Vendor.Whole.Dec29.GapToStrip.Torus
+import Vendor.Whole.Dec29.GapToStrip.Su2
+import Vendor.Whole.Dec29.GapToStrip.Forget
+import Vendor.Whole.Dec29.GapToStrip.OffAxis
+import Vendor.Whole.Dec29.GapToStrip.TimeLinks
+import Vendor.Whole.Dec29.GapToStrip.Strip
 import Vendor.Whole.Dec29.WeilShtuka.SheafTower
 import Vendor.Whole.Dec29.WeilShtuka.WeilShtuka
 import Vendor.Whole.Dec29.WeilShtuka.EichlerHalfStep

@@ -36,11 +36,11 @@ attribute [local instance 10000] instDecidableEqFin
 
 section losses
 
-variable {β : ℝ} (hβ : 0 ≤ β) (hβ2 : β ≤ 11 / 25) {n L : ℕ} [NeZero L] {ρ : Wt (SUN 2) (Lk n L)}
+variable {β : ℝ} (hβ : 0 ≤ β) (hβ2 : β ≤ 11 / 25) {I : Type*} [Fintype I] [DecidableEq I] {ρ : Wt (SUN 2) I}
 
 include hβ hβ2 in
 /-- The correlations of four links in the weight `w4`, for any weight of that form (`RH.PatchGap.space_cor`). -/
-theorem cor_of_form {e : Fin 4 → Lk n L} (he : Injective e) (hform : ∀ z, ∃ C : ℝ, 0 < C ∧ ∃ H : Fin 4 → ℍ[ℝ], (∀ k, ‖H k‖ ≤ 5 * β) ∧ ∀ u : Fin 4 → SUN 2, ρ.w (extend e u z) = C * w4 β H u) :
+theorem cor_of_form {e : Fin 4 → I} (he : Injective e) (hform : ∀ z, ∃ C : ℝ, 0 < C ∧ ∃ H : Fin 4 → ℍ[ℝ], (∀ k, ‖H k‖ ≤ 5 * β) ∧ ∀ u : Fin 4 → SUN 2, ρ.w (extend e u z) = C * w4 β H u) :
     (rd (sunHaar 2) ρ e).PairCor (145 / 1000) (63 / 1000) (314 / 10000) := by
   intro A i j hij hi hj u hu v hv h0
   obtain ⟨l, m, hil, him, hjl, hjm, hlm, h⟩ := split_sets A i j hij hi hj
@@ -87,7 +87,7 @@ theorem cor_of_form {e : Fin 4 → Lk n L} (he : Injective e) (hform : ∀ z, �
 
 include hβ hβ2 in
 /-- The loss of four links. -/
-theorem loss_four {e : Fin 4 → Lk n L} (he : Injective e) (hform : ∀ z, ∃ C : ℝ, 0 < C ∧ ∃ H : Fin 4 → ℍ[ℝ], (∀ k, ‖H k‖ ≤ 5 * β) ∧ ∀ u : Fin 4 → SUN 2, ρ.w (extend e u z) = C * w4 β H u) :
+theorem loss_four {e : Fin 4 → I} (he : Injective e) (hform : ∀ z, ∃ C : ℝ, 0 < C ∧ ∃ H : Fin 4 → ℍ[ℝ], (∀ k, ‖H k‖ ≤ 5 * β) ∧ ∀ u : Fin 4 → SUN 2, ρ.w (extend e u z) = C * w4 β H u) :
     PatchLoss (sunHaar 2) ρ (univ.image e) (176 / 1000) := by
   refine patchLoss_of_poincare (sunHaar 2) _ he (by norm_num) fun x => ?_
   have := four_links (cor_of_form hβ hβ2 he hform) x
@@ -96,7 +96,7 @@ theorem loss_four {e : Fin 4 → Lk n L} (he : Injective e) (hform : ∀ z, ∃ 
 
 include hβ hβ2 in
 /-- The loss of two links. -/
-theorem loss_two {e : Fin 2 → Lk n L} (he : Injective e)
+theorem loss_two {e : Fin 2 → I} (he : Injective e)
     (hform : ∀ z, ∃ C : ℝ, 0 < C ∧ ∃ H : Fin 2 → ℍ[ℝ], (∀ k, ‖H k‖ ≤ 5 * β) ∧ ∀ u : Fin 2 → SUN 2, ρ.w (extend e u z) = C * twoW qu qu (H 0) (H 1) β (u 0, u 1)) :
     PatchLoss (sunHaar 2) ρ (univ.image e) (145 / 1000) := by
   have hcor : ∀ z, Cor2 (sunHaar 2) (fun p => avL (sunHaar 2) [] ρ.w (at2 (e 0) (e 1) z p)) (145 / 1000) := fun z => by
@@ -121,12 +121,12 @@ theorem loss_two {e : Fin 2 → Lk n L} (he : Injective e)
   linarith
 
 /-- A patch of one link has no loss, and one of none. -/
-theorem loss_le_one (S : Finset (Lk n L)) (hS : S = ∅ ∨ ∃ i, S = {i}) {δ : ℝ} (hδ : 0 ≤ δ) : PatchLoss (sunHaar 2) ρ S δ := by
+theorem loss_le_one (S : Finset I) (hS : S = ∅ ∨ ∃ i, S = {i}) {δ : ℝ} (hδ : 0 ≤ δ) : PatchLoss (sunHaar 2) ρ S δ := by
   intro f
   rcases hS with rfl | ⟨i, rfl⟩
   · simp
   · rw [sum_singleton, sum_singleton]
-    have : 0 ≤ ∫ z, (f - fl (sunHaar 2) ρ i f) z ^ 2 * ρ.w z ∂pr (sunHaar 2) (Lk n L) := integral_nonneg fun z => mul_nonneg (sq_nonneg _) (ρ.pos z).le
+    have : 0 ≤ ∫ z, (f - fl (sunHaar 2) ρ i f) z ^ 2 * ρ.w z ∂pr (sunHaar 2) I := integral_nonneg fun z => mul_nonneg (sq_nonneg _) (ρ.pos z).le
     nlinarith
 
 end losses

@@ -9694,6 +9694,17 @@ Vendor.Whole.Dec29.GapStrip.Cone	45cf6f180e3d34d6b0110565cba1a4c18421977f	9
 Vendor.Whole.Dec29.GapStrip.Lattice	43ea0972efc3bc52e02636288f413720128f1845	11
 Vendor.Whole.Dec29.GapStrip.Strip	ed351e3dadb7aaee7d8e20126b2590e2c4de9aaf	18
 Vendor.Whole.Dec29.GapStrip.Time	09f3fab4a28f1e5e30c018164797170b91c71977	10
+Vendor.Whole.Dec29.GapToStrip.Forget	b0fb0652dc663e922ef71851c842f14171bd0611	7
+Vendor.Whole.Dec29.GapToStrip.Freeze	85e3d68e93648f84a56666d02f37be7c281e50b6	22
+Vendor.Whole.Dec29.GapToStrip.Losses	1ac2462abe0edb16e3cc3e072da2f94978de229c	8
+Vendor.Whole.Dec29.GapToStrip.Mixing	81325bb0c7b0f99f6a5642d406b1a424b153245d	5
+Vendor.Whole.Dec29.GapToStrip.OffAxis	893ec87ad9fb2351e2c4a115983ba290619bbfbd	1
+Vendor.Whole.Dec29.GapToStrip.Region	570be7c41c28ace0a656df8c563cad55ab7d6139	2
+Vendor.Whole.Dec29.GapToStrip.Strip	a4e941b5dc46ec148fe6b783f8b5caf08076f767	13
+Vendor.Whole.Dec29.GapToStrip.Su2	904a14f7064eb54caa18c8c4344a21a8a77aab35	16
+Vendor.Whole.Dec29.GapToStrip.ThreeLinks	e2a4749299a584ea2bb3990540afbb1892c861f5	8
+Vendor.Whole.Dec29.GapToStrip.TimeLinks	8ae42a72d5c5d5b875836bb5698a610e9e4b71d0	11
+Vendor.Whole.Dec29.GapToStrip.Torus	2a599c10daff23aa787ee08015cae75b13a15c07	22
 Vendor.Whole.Dec29.GhysLink.Ghys	ca8c3cccc16d739521545dcf576ffdb7de1a920f	21
 Vendor.Whole.Dec29.GhysLink.Lattice	6ac0462d05b04f31ab6b534f98b79e34808438b8	31
 Vendor.Whole.Dec29.GhysLink.Paths	076a1a1f9d90c629a8f5c221b1b4a7aef64a9610	29
@@ -9708,7 +9719,7 @@ Vendor.Whole.Dec29.KerrPhase.KerrPhase	b905c4dff61b775a6e0113bdbf18b63c8ee7ae8a	
 Vendor.Whole.Dec29.LightMass.LightMass	7e37bb0f9198b74517b34d647934baa365466caa	10
 Vendor.Whole.Dec29.PatchBox.BoxTwoFifths	882be03538dfcaffde3420ba4384242d9980dfdf	4
 Vendor.Whole.Dec29.PatchWide.Energy	b64ecebe1eed746c65a40a2bcb49f2dc52607897	8
-Vendor.Whole.Dec29.PatchWide.Gap	9c1178398d1fedc0a5ea6649c2588e290effbf12	11
+Vendor.Whole.Dec29.PatchWide.Gap	6a7b1491898d4287b6532c94cd44506423e0e80a	11
 Vendor.Whole.Dec29.PatchWide.Moment	a6efae3c201c436092692e307ef1eaed59a58f4f	11
 Vendor.Whole.Dec29.PatchWide.Plaq	4e97e6a19801144f6be90061eda9d4d5b3db3b4d	7
 Vendor.Whole.Dec29.PatchWide.Spin	d7039abf2908cc197dbeb9f0692a184570661dac	8

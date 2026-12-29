@@ -66,8 +66,13 @@ from the axis for boxes of every size, and at `η = 0.58` the box would be turne
 puts a pole in it, and the gap is the width of the strip beside that pole that holds no other: at every coupling, for every SU(N), with no
 hypothesis (`RH.GapStrip.gap_iff_strip`). For SU(2) up to `11/25` one strip serves every volume (`strip_su2`). The strip in the coupling is
 a second one. It gives the gap, and it is proved where `|Re β| < 1/18`, with one width for every SU(N) and every volume (`strip_sites`,
-`noZeros_base`): the phase of the partition function is passed from a link to its eighteen neighbours and loses some at each pass. That the
-gap gives the strip in the coupling is not proved, also between `1/18` and `11/25`.
+`noZeros_base`): the phase of the partition function is passed from a link to its eighteen neighbours and loses some at each pass.
+
+**And back.** For SU(2) the strip in the coupling is proved as far as the gap is, for `Re β` below `11/25` in every large box
+(`RH.GapToStrip.noZeros_su2`). What proves the gap there is that far links are nearly independent in every region with every boundary
+(`mix_su2`). A held link then turns the phase of the partition function only through what is near it, so no region of any size reaches a
+zero (`strip_of_mix`). The time links go last: a gauge transformation moves the value of one half way round the torus, where nothing remembers
+it (`time_real`). The width this gives is tiny, about `10⁻⁶⁵`. That the gap of the torus alone, without the mixing, gives the strip is not proved.
 
 **The continuum.** The gap in lattice units has to fall no faster than the spacing. That is a statement on one box, that its cost follows
 the running coupling (`RunBound`). With it there is a small box of fixed physical size, a gap in physical units on every large torus, and
@@ -76,7 +81,7 @@ with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `ga
 | | statement | status |
 |---|---|---|
 | 1 | a small box at strong coupling | proved |
-| 2 | no zeros of the boxes near the real couplings, up to `β₂` | proved below `1/18`; **open** from there: no transition |
+| 2 | no zeros of the boxes near the real couplings, up to `β₂` | proved for SU(2) below `11/25`, for every SU(N) below `1/18`; **open** from there: no transition |
 | 3 | from 1 and 2 (for each `β₂`), the gap at every coupling, in every volume | proved |
 | 4 | past `β₂` the cost of the box follows the spacing | **open**: scaling |
 | 5 | from 1, 2 and 4, a gap in physical units on every large torus | proved |
