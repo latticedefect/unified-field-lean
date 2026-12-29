@@ -12,6 +12,7 @@ Drawn on the site: [The Yang–Mills gap](https://latticedefect.github.io/unifie
 - [The mass gap](#the-mass-gap)
 - [A mass gap in four dimensions on an explicit range, and a coarse theory that confines from every coupling](#a-mass-gap-in-four-dimensions-on-an-explicit-range-and-a-coarse-theory-that-confines-from-every-coupling)
 - [The four-dimensional gap on an explicit range, and the weak-coupling gap as one doubling of scale](#the-four-dimensional-gap-on-an-explicit-range-and-the-weak-coupling-gap-as-one-doubling-of-scale)
+- [A gap at weak coupling, on a small torus with a unit of flux](#a-gap-at-weak-coupling-on-a-small-torus-with-a-unit-of-flux)
 - [What the one-box inequality is](#what-the-one-box-inequality-is)
 - [The one doubling is no easier than the gap, and in two dimensions it is exact](#the-one-doubling-is-no-easier-than-the-gap-and-in-two-dimensions-it-is-exact)
 - [From every coupling the coarse theory confines, so the gap and the area law wait for one comparison](#from-every-coupling-the-coarse-theory-confines-so-the-gap-and-the-area-law-wait-for-one-comparison)
@@ -99,6 +100,24 @@ partition function is at most the coarse lattice's with the blocked weight (`bon
 blocked theory has a uniform gap with no hypothesis (`mk_reaches`, `mk_uniformGapW`). What is left for Wilson's theory
 at weak coupling is one statement about one doubling of scale, `OneStepAbove`, from which the gap follows
 (`uniformGap_weak_of_oneStep`). It is not proved.
+
+## A gap at weak coupling, on a small torus with a unit of flux
+
+Put SU(2) on a lattice with two long directions and a small torus of `l × l` sites, with one unit of 't Hooft flux
+through the small torus. For every `l` there is a coupling beyond which the transfer operator has a gap, the same for
+every long side; and inside each of the two sectors of electric flux along the long side the gap does not close as the
+coupling goes to zero: its ratio is `e^{−(log 2)/L₀}` with `L₀` depending on `l` alone
+(`RH.TwistedTorus.twisted_torus_gap`, `twisted_torus_uniform`). It is the first gap here at weak coupling in four
+dimensions.
+
+The flux turns every colour. Carried round the small torus a colour comes back turned by `i` or by `j`, so none can stand
+still, and the slowest wave has an energy of about `2/l` (`bg_gapped`). It takes two turns that do not commute, which light
+does not have. At weak coupling the box is one over a determinant, exactly in the limit (`box_limit`), the same in both flux
+sectors, and that determinant passes the one-box test when the box is long enough (`box_passes`).
+
+The torus is a fixed number of sites, so it shrinks as the coupling goes to zero: this is not the gap of the theory on
+all of space, and it says nothing on the continuum. What is open is the step from `l` to `2l`. T. Misumi has claimed the
+same gap on paper (arXiv:2612.00849); the proof here does not use that paper.
 
 ## What the one-box inequality is
 

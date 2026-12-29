@@ -241,6 +241,8 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   parameters `[[6L⁴, 6, L²]]` and is the tensor square of the toric code `[[2L², 2, L]]` (`RH.ToricCode.faceCode_parameters`,
   `toricCode_parameters`).
 - 4D strong coupling in ym_gap: the infinite-volume gap for `|β| < 0.0039`, the transfer gap for `β < 0.0556`, and the area law.
+- 4D weak coupling on a **fixed** small torus `(ℤ/l)²` with one unit of 't Hooft flux (2026-12-29, `Vendor/Whole/Dec29/TwistedTorus/`): at every `β ≥ β₀(l)` one gap for every long side, and in each electric flux sector a ratio
+  `e^{−(log 2)/L₀(l)}` that does not depend on `β` (`RH.TwistedTorus.twisted_torus_gap`, `twisted_torus_uniform`). Not on `ℝ⁴`: `l` is fixed in sites. Open: from `l` to `2l`. Joins §244.
 - The target's gap clause: in `WightmanMassGapQFT` the fields `hamiltonian_mass_gap` and `Δ_pos` follow from the others
   (`hamiltonian_mass_gap_of`, `Δ_pos_of`, `Vendor/Whole/Dec24/OSFields/MassGapFields.lean`), so the gap content is `semigroup_mass_gap`
   alone, whose lattice form is `UniformGap`.

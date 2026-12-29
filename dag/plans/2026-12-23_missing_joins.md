@@ -7673,3 +7673,35 @@ Lean: `Vendor/Whole/Dec29/YMLight/{Outside, Gap}.lean`, `RH.YMLight`, 5 theorems
 **What it teaches.** The short-distance half is Alpöge and Sussman's renormalisation group, the passage to the continuum is Tom's door, and the tree's chain joins them: what is left of the Yang–Mills mass gap is one number, their constant at the passage, below `1/1280`. On the tree's side it is one box of bounded physical size with defect below `1/80`, the whole of link 5, now in a layer that compiles in 23 seconds.
 
 **Triviality, and what it does not say.** `physicalBox_of_passageAlong` assembles two proved inequalities and arithmetic; the rest is the chain. `PassageAlong` is their theorem read along a family (the reading of their flow is not Lean); `TomDoor₃` is ym_gap's theorem, not built at our pin. The inequality is open: their bound grows like `n⁴`, and nothing shows the constant below the threshold.
+
+## 244. The SU(2) gap at weak coupling on a fixed twisted torus, 2026-12-29
+
+Tom: "how do we prove yang mills now given the recent developments", then "Twisted torus gap. Prove the weak-coupling SU(2) gap on a fixed twisted torus; no continuum claim".
+Lean: `Vendor/Whole/Dec29/TwistedTorus/` (18 files, 5,300 lines), `RH.TwistedTorus`, `#print axioms` in each file, standard, no `sorry`; built under memguard; not checked by a second reader.
+
+**What was there.** `RH.TwinObjects.flat_iff`, `hard_floor` (when a twisted field can be flat, on cubes `L⁴`); `RH.OneBox` (the doubling criterion for four equal directions, `exists_top`, `Twist`, the kernel of a slice); `RH.ToricCode.sigZ`,
+`sigZ_congr` (signs on the faces); `RH.DefectClimb.sec_contract` (the flux against the area). Not there: a kernel whose slice carries a twist, Laplace's method, any gap at weak coupling in four dimensions.
+
+**In Lean.** Wilson's `SU(2)` theory on `(ℤ/l)² × ℤ/a × time`, one unit of 't Hooft flux through `(ℤ/l)²`.
+- **`twisted_torus_gap`**: for every `l ≥ 1` there are `L₀`, `β₀` such that at every `β ≥ β₀` and every long side `a ≥ 2L₀` the transfer operator has, in each of the two electric flux sectors along `a`, the ratio `e^{−(log 2)/L₀}`, whatever `a`
+  **and whatever `β`**; on all states the ratio is `max (e^{−(log 2)/L₀}) (tanh (β l²))`. **`twisted_torus_uniform`**: one `δ(β) > 0` for all long sides.
+- `laplace`, `moving_zero`: Laplace's method at finitely many minima that move with a parameter, from first derivatives. `orbit_limit`: an integral of a gauge-invariant weight from one with the gauge fixed, by one exact average over the gauge
+  group (`fix_eq`), with no slice and no Jacobian. `integral_links`: Haar measure on `SU(2)` as an integral over the quaternions.
+- `act_eq_sq`: round a flat twisted field the action is `½ ∑ |u_μ · T_μ u_ν − u_ν · T_ν u_μ|²`. `hodge`: with the gauge function its second order is one Laplacian for each direction. `weak_limit`: the limit for any flat twisted field with a gap.
+- `bg_zeros`: the zeros of the action of the twisted box are four gauge orbits; `no_flat`: with a second unit of flux there are none; `bg_rigid`: the gauge symmetries are `±1`; `bg_gapped`: the covariant Laplacian is at least `4/l²`.
+- **`box_limit`**: the box tends to `2 ((2π)⁶)^{sites} / ∏ det (lap t (Am c))`, `c` over the three colours; `lap_purity`: its purity at the time `t` is at least `1 − O(l² a (1 + 2/l)^{−t})`.
+
+**What it teaches.** The flux makes each colour come back from the small torus turned by `i` or by `j`, so no colour can stand still: that is the whole gap at weak coupling, about `2/l` in lattice units, and it needs two holonomies that do not
+commute. Light has no such pair, so nothing here applies to it. The two electric fluxes along the long side have the same limit, so their splitting is the only thing left that closes as `β → ∞`: the gap of the full operator is a string of flux, and
+its cost is what falls with the coupling.
+
+**What it is not.** `l` is a number of sites, fixed while `β → ∞`: no gap on `ℝ⁴`, nothing on the continuum, and `β₀(l)` is not computed. **Open:** the step from `l` to `2l` with the coupling falling. Doubling both sides of the small torus puts
+four units of flux through it, and four are none, so the twist has to be put back at each size.
+
+**Beside it.** T. Misumi, arXiv:2612.00849 (1 December 2026), claims this gap in infinite volume, with the glueball below two torelons, on paper; only its abstract was read and nothing of it is used. The plan of the Lean proof (a sector-wise
+box test, Laplace's method, the determinants) follows a paper proof in `github.com/arhancanli/yang-mills-mass-gap`, `core/CORE.md` §5 (22 December 2026, read on 29 December), which credits Misumi.
+
+**A reading of §186 and §243, not a theorem.** Both ask that the constant of Alpöge and Sussman's cube bound at their passage be below `1/1280`. There the coupling is still weak and the box is a fixed number of blocks, and `fixed_box_fails` says that in
+Wilson's own theory such a box fails the test. I expect the inequality to be false at their passage for that reason; the box has to be taken further, by the number of doublings left to strong coupling. Neither is proved.
+
+**Triviality.** `HasRatio` is asked on every long side at once, with a rate that does not see `β`; `untwisted`: without the signs `s3W` the kernel is `RH.OneBox.siteKernel`, so the flux is the only thing added to Wilson's theory.
