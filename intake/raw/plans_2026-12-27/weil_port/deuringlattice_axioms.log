@@ -1,0 +1,19 @@
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Lattice.lean:5:0: 'RH.DeuringCount.deuringInjection_of_deuringLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Lattice.lean:6:0: 'RH.DeuringCount.deuringCount_of_deuringLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Lattice.lean:7:0: 'RH.DeuringCount.towerOne_of_deuringLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [27241/27241] Replayed Vendor.Whole.Dec29.DeuringCount.Axioms.OmegaComplex
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/OmegaComplex.lean:5:0: 'RH.DeuringCount.mk_kbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/OmegaComplex.lean:6:0: 'RH.DeuringCount.mk_witt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/OmegaComplex.lean:7:0: 'RH.DeuringCount.mk_K0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/OmegaComplex.lean:8:0: 'RH.DeuringCount.mk_omega' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/OmegaComplex.lean:9:0: 'RH.DeuringCount.nonempty_omega_ringEquiv_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (27241 jobs).
+memguard: lowest available 999999 MB, largest Lean process 0 MB, 0 s compiling, done
+⚠ [8710/8919] Replayed Vendor.FLT.Definitions.Def_WeierstrassCurve_TorsionIntegral
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Multiplier.lean:5:0: 'RH.DeuringCount.natCast_kappa_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Multiplier.lean:6:0: 'RH.DeuringCount.LiftAt.charPoly_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Multiplier.lean:7:0: 'RH.DeuringCount.eq_zero_of_forall_div_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Multiplier.lean:8:0: 'RH.DeuringCount.toPointHom_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Multiplier.lean:9:0: 'RH.DeuringCount.LiftAt.exists_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (27241 jobs).
+memguard: lowest available 999999 MB, largest Lean process 0 MB, 0 s compiling, done
