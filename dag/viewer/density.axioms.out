@@ -7,6 +7,7 @@
 -- module Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean 7136a813e5023b5a
 -- module Vendor/Whole/Dec28/DensityFabric/AllPrimes.lean bf4a50db6f399d05
 -- module Vendor/Whole/Dec28/DensityFabric/BoxDefect.lean 62f391374c59ae5a
+-- module Vendor/Whole/Dec28/DensityFabric/CondensateFraction.lean 4e490e7a34f837b6
 -- module Vendor/Whole/Dec28/DensityFabric/ConnesJoin.lean 4d66c0c1e5b2e1f6
 -- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 83e85bc4b56ae653
 -- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean 4e97fa6fb0f620bc
@@ -139,4 +140,18 @@
 'RH.DensityFabric.hasProd_tanh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.primonBox_defect_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.primonBox_purity_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 17296 MB, largest Lean process 10321 MB, 11 s compiling, done
+'RH.DensityFabric.bose_condensed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.condFrac_eq_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.condFrac_eq_exp_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.min_eq_log_condFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.purity_condFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.tanh_condFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.boxDefect_condFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.defect_ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.gap_condFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_zero_condFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.hasProd_condFrac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.primon_condensed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.condensate_evaporates' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 20404 MB, largest Lean process 10331 MB, 13 s compiling, done

@@ -37,7 +37,10 @@ CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenval
          ('Dec28/DensityFabric/DoublingDefect', ['integral_sq_poissonK', 'purity_eq', 'purity_eq_coth', 'hasSum_boseZ', 'bose_doubling', 'doublingDefect_bose_tendsto',
                                                 'log_purity_le', 'purity_hasProd', 'primonZ_eq', 'totalDefect_eq_doubling']),
          ('Dec28/DensityFabric/BoxDefect', ['boxDefect_eq_exp', 'boseBox_defect', 'boseBox_defect_tanh', 'spectral_bose', 'bose_smallBox_iff', 'bose_box_rate_tendsto',
-                                           'box_primonBox', 'primonBox_purity', 'hasProd_tanh', 'primonBox_defect_prod', 'primonBox_purity_cube'])]
+                                           'box_primonBox', 'primonBox_purity', 'hasProd_tanh', 'primonBox_defect_prod', 'primonBox_purity_cube']),
+         ('Dec28/DensityFabric/CondensateFraction', ['bose_condensed', 'condFrac_eq_weight', 'condFrac_eq_exp_ground', 'min_eq_log_condFrac', 'purity_condFrac', 'tanh_condFrac',
+                                                    'boxDefect_condFrac', 'tree_bound', 'defect_ratio_tendsto', 'gap_condFrac', 'density_zero_condFrac', 'hasProd_condFrac',
+                                                    'primon_condensed', 'condensate_evaporates'])]
 DFB = W + 'Dec28/DensityFabric/DensityFabric.lean'
 CJ = W + 'Dec28/DensityFabric/ConnesJoin.lean'
 
@@ -170,6 +173,23 @@ BODY = r'''
   <p class="not">The identities are algebra, a limit and Euler's product. The primon box is not Yang–Mills: its energies s·abc·log n grow with the slice, so its gap grows with the volume. What is shared is the functional and the criterion. In Yang–Mills the box defect at weak coupling is the open input. Here it is computed exactly, and the gap it certifies is log p for one prime.</p>
 </section>
 
+<section id="cond-s">
+  <h2>The condensate fraction</h2>
+  <p class="lede">The tree's condensate (RH.Condensation.Condensed, 27 December) says that one state carries at least 1 − ε of the weight. It then bounds the box defect by 2ε, and a box defect u forces a condensate of fraction 1 − u. For Yang–Mills that is the open input. For a prime's Bose mode at β = 2σ the condensate is the empty state, and its fraction is c<sub>p</sub> = 1 − p<sup>−2σ</sup> = 1/Z<sub>p</sub>(2σ) ({{bose_condensed}}, {{condFrac_eq_weight}}).</p>
+  <p class="lede">Every number of the density is a function of c alone:</p>
+  <ul class="open">
+    <li>the minimum of the Gibbs functional is 2π log c ({{condFrac_eq_exp_ground}}, {{min_eq_log_condFrac}});</li>
+    <li>the purity is (2 − c)/c, and tanh(σ log p) = c/(2 − c) ({{purity_condFrac}}, {{tanh_condFrac}});</li>
+    <li>the box defect is 2(1 − c)/(2 − c) ({{boxDefect_condFrac}}). The tree's bound, at most twice the uncondensed fraction, follows from its own theorem ({{tree_bound}}), and the ratio tends to 2 as σ grows, so the factor 2 cannot be improved ({{defect_ratio_tendsto}});</li>
+    <li>the Connes–van Suijlekom gap is 2π(1 − √(1 − c)) ({{gap_condFrac}});</li>
+    <li>the density at θ = 0 is c times the Euler factor ({{density_zero_condFrac}}). Only the Euler factor sees the wave.</li>
+  </ul>
+  <p class="lede"><b>All the primes.</b> The fractions multiply to 1/ζ(2σ) for σ &gt; ½ ({{hasProd_condFrac}}). That is the fraction of the primon gas's ground state, its state n = 1, and in the tree's sense the gas is a condensate of that fraction ({{primon_condensed}}). As σ comes down to ½ it tends to 0 ({{condensate_evaporates}}): the condensate of all the primes evaporates at the critical line, where their ground-state energy falls to −∞ (<a href="#gs-s">above</a>).</p>
+  <div class="controls"><label>prime <select id="kp" class="btn"></select></label> <label for="ks">σ</label> <input id="ks" type="range" min="0.05" max="2" step="0.01" value="1"> <span id="ksv" class="mono"></span></div>
+  <div class="two"><div class="chart"><h4>Everything as a function of the condensate fraction</h4><div class="cap">Against σ for one prime: the condensate fraction c, the box defect 2(1 − c)/(2 − c), the gap over 2π, 1 − √(1 − c), and the inverse purity c/(2 − c). Dashed: the condensate of all the primes, 1/ζ(2σ), which reaches 0 at σ = ½</div><div id="kc"></div><div class="key" id="kk"></div></div><div class="card" id="kf"></div></div>
+  <p class="not">Each identity is algebra in p<sup>−σ</sup> once the earlier sections are in place. The bound is the tree's own theorem, and the product over the primes is Euler's. The condensate fraction does not depend on the wave.</p>
+</section>
+
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
@@ -284,7 +304,21 @@ function drawBox(){ const p = +$('bp').value, s = +$('bs').value, lp = Math.log(
   $('bxf').dataset.err = Math.max(Math.abs(ub - (1 - T)), Math.abs(ub - u), Math.abs(prodT - zr));
   $('bxf').innerHTML = `<div class="kv"><span>1 − Z(4σ)/Z(2σ)² for the mode</span><b>${ub.toExponential(6)}</b><span>1 − tanh(σ log ${p})</span><b>${(1 - T).toExponential(6)}</b><span>the one-box test</span><b>${u < 1 / 80 ? 'passes: ' + p + '^2σ = ' + (p ** (2 * s)).toFixed(1) + ' > 159' : 'fails: ' + p + '^2σ = ' + (p ** (2 * s)).toFixed(2) + ' ≤ 159'}</b><span>its rate −log(80u)/2σ</span><b>${u < 1 / 80 ? rate.toFixed(5) : '—'}</b><span>the gap log ${p}</span><b>${lp.toFixed(5)}</b><span>primon box, s = 1.05, L₀ = 1: ζ(16s)/ζ(8s)²</span><b>${zr.toFixed(12)}</b><span>∏ over primes ≤ 5000 of tanh(4s log p)</span><b>${prodT.toFixed(12)}</b></div>`; }
 ['bp', 'bs'].forEach(i => $(i).addEventListener('input', drawBox));
-drawDen(); drawLeg(); drawOne(); drawCvs(); drawDef(); drawBox();
+
+// the condensate fraction (CondensateFraction.lean): c = 1 − p^{−2σ}; purity (2 − c)/c; box defect 2(1 − c)/(2 − c); gap 2π(1 − √(1 − c));
+// ρ_p(0) = c · Euler factor; ∏_p c_p = 1/ζ(2σ)
+PR.filter(p => p < 100).forEach(p => $('kp').add(new Option(p, p))); $('kp').value = 2;
+function drawCond(){ const p = +$('kp').value, s = +$('ks').value, r = p ** -s, c = 1 - r * r, T = 2 * Math.PI; $('ksv').textContent = s.toFixed(2);
+  const C = [], B = [], G = [], P = [], A = [];
+  for (let i = 0; i <= 300; i++){ const t = .02 + 1.98 * i / 300, cc = 1 - p ** (-2 * t); C.push([t, cc]); B.push([t, 2 * (1 - cc) / (2 - cc)]); G.push([t, 1 - Math.sqrt(1 - cc)]); P.push([t, cc / (2 - cc)]); if (t > .505) A.push([t, 1 / zeta(2 * t)]); }
+  plot($('kc'), {aria: 'the numbers of a prime density as functions of the condensate fraction', x: {min: 0, max: 2, label: 'σ'}, y: {min: 0, max: 1, label: 'value'}, series: [{pts: [[.5, 0], [.5, 1]], line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: A, line: true, r: 0, dash: true, color: 'var(--s4)'}, {pts: P, line: true, r: 0, color: 'var(--s3)'}, {pts: G, line: true, r: 0, color: 'var(--open)'}, {pts: B, line: true, r: 0, color: 'var(--s2)'}, {pts: C, line: true, r: 0, color: 'var(--s1)'}, {pts: [[s, c, `c = ${c.toFixed(4)}`]], r: 5, color: 'var(--s1)'}]});
+  $('kk').innerHTML = [['s1', 'condensate fraction c'], ['s2', 'box defect'], ['open', 'gap over 2π'], ['s3', 'inverse purity'], ['s4', 'all the primes: 1/ζ(2σ)']].map(([k, t]) => `<span><svg viewBox="0 0 12 12"><rect y="4" width="12" height="4" rx="2" fill="var(--${k})"/></svg>${t}</span>`).join('');
+  const a = CV[1].a[p], t0 = Math.acos(a / Math.sqrt(p) / 2), Zb = b => 1 / (1 - p ** -b), pur = simpson(y => pois(r, y - t0) ** 2, 0, T, 4000) / T, bd = 1 - Zb(4 * s) / Zb(2 * s) ** 2, rho0 = pois(r, t0), eul = 1 / (1 - 2 * r * Math.cos(t0) + r * r);
+  let pc = 1; PR.forEach(q => { pc *= 1 - q ** (-2 * s); }); const zc = s > .5 ? 1 / zeta(2 * s) : NaN;
+  $('kf').dataset.err = Math.max(Math.abs(1 / Zb(2 * s) - c), Math.abs(pur - (2 - c) / c), Math.abs(bd - 2 * (1 - c) / (2 - c)), Math.abs(rho0 - c * eul), Math.abs(1 - r - (1 - Math.sqrt(1 - c))));
+  $('kf').innerHTML = `<div class="kv"><span>1/Z_p(2σ)</span><b>${(1 / Zb(2 * s)).toFixed(6)} = c</b><span>∫ρ²/2π, the curve of conductor 37</span><b>${pur.toFixed(6)}</b><span>(2 − c)/c</span><b>${((2 - c) / c).toFixed(6)}</b><span>box defect from Z_p</span><b>${bd.toFixed(6)}</b><span>2(1 − c)/(2 − c)</span><b>${(2 * (1 - c) / (2 - c)).toFixed(6)}</b><span>ρ_p(0)</span><b>${rho0.toFixed(6)}</b><span>c × Euler factor</span><b>${(c * eul).toFixed(6)}</b><span>∏ over primes ≤ 5000 of c_p</span><b>${pc.toFixed(6)}</b><span>1/ζ(2σ)</span><b>${s > .5 ? zc.toFixed(6) + (s < .8 ? ' (the primes past 5000 still count)' : '') : 'no value: σ ≤ ½'}</b></div>`; }
+['kp', 'ks'].forEach(i => $(i).addEventListener('input', drawCond));
+drawDen(); drawLeg(); drawOne(); drawCvs(); drawDef(); drawBox(); drawCond();
 '''
 
 
@@ -297,7 +331,7 @@ def main():
     code['__CLS__'] = N.block(CJ, 'def classDensity')
     code['__QCL__'] = N.statement(CJ, 'theorem qDensity_class ')
     need(DFB, 'def pairZ (r : ℝ) (w : ℂ) : ℂ := 1 / (1 - 2 * (r : ℂ) * Complex.cosh w + (r : ℂ) ^ 2)', 'poissonK (Real.exp (-ε)) φ = Real.sinh ε / (Real.cosh ε - Real.cos φ)')
-    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('cond-s', 'The condensate'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':
