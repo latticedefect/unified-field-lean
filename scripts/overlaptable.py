@@ -67,6 +67,8 @@ NAMEFILE = {
     'move_sheetM': 'Dec26/HalfTurns/HalfTurns', 'frob_is_boosted_dual': 'Dec26/HalfTurns/HalfTurns',
     'turok_zero_iso': 'Dec27/CMTorus/JInvariant', 'exists_epoch': 'Dec25/AeonCurve/Crossover', 'dust_iff': 'Dec25/AeonCurve/Epochs',
     'jLegendre_eq_jTurok': 'Dec14/CMCorners/CMCorners',
+    'exists_complexUniverse': 'Dec28/TwistedTime/TwistedTime', 'exists_periodPair': 'Dec28/TwistedTime/TwistedTime',
+    'twisted_iff': 'Dec28/TwistedTime/TwistedTime', 'half_loops': 'Dec28/TwistedTime/TwistedTime',
     # Turok's recent papers
     'kasner_not_free': 'Dec18/TurokCmHartnollMp/TurokRecent', 'mirror_coordinate': 'Dec18/TurokCmHartnollMp/TurokRecent',
     'mirror_period': 'Dec18/TurokCmHartnollMp/TurokRecent', 'mirror_radial': 'Dec18/TurokCmHartnollMp/TurokRecent',

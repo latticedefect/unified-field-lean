@@ -6849,3 +6849,18 @@ Tom: "prove the ground state on the critical line". `Vendor/Whole/Dec28/DensityF
 **What it teaches.** The ground state of the whole system of independent primes sits at the critical line of the wave's `L`-function, `σ = ½` in the analytic variable, `s = 1` in Hartnoll and Yang's: right of it the total minimum is finite and rises with `σ`, at it the total falls to `−∞`, left of it there is no total. The cause is Euler's divergence of `Σ_p 1/p`, the pole of `ζ(2σ)` at `σ = ½`: the same pole that adds one to the order of the product of the densities at the centre (§198) and that condenses the photon's gas (`photon_condenses`).
 
 **Triviality, and what it does not say.** The minima `log(1 − p^{−2σ})` do not depend on the wave, so the statement locates the ground state of the density functional, which is built from `ζ(2σ)`; it does not locate the zeros of a wave's own `L`-function. That sharper sense is Connes and van Suijlekom's Theorem 6.1 in the tree, with H2 and H3 as hypotheses. **Not here:** a ground state that depends on the wave and whose position gives its zeros.
+
+## 203. The torus of complex time, glued by the bang's `a ↦ −a`, is twisted exactly when the universe never turns, 2026-12-28
+
+Tom: "where is the twisting ?", then "Prove it". `Vendor/Whole/Dec28/TwistedTime/` (`ComplexTime`, `Existence`, `TwistedTime`, `RealTime`), `RH.TwistedTime`, 12 theorems with `#print axioms` (`Axioms.lean`), standard, built under memguard.
+
+**What was there.** `RH.AeonCurve.epochPoint_sheet` (the swap is the translation by `scri`), `RH.HalfTurns.aeon_swaps_are_half_turns`, `RH.SheetSwap.sheet_quotient_isogenous`, `RH.GravityLaw.Friedmann.close_to_flat_universe_iff`; the FLT tree's `PeriodPair.jLattice_surjective`, `PeriodPair.isUniformization_toPoint`; Mathlib's `℘`. The curve was algebraic: no function of time on it.
+
+**In Lean.**
+- `IsAeon K a`: `a` meromorphic, `a(0) = 0`, `a'(0) = 1`, `a'² = a⁴ − K a² + 1`; `IsAeon.same` (one solution, by the order of vanishing of the difference), `exists_aeon` (`a = −2(℘ − K/6)/℘'`, `g₂ = 1 + K²/12`, `g₃ = K³/216 − K/6`), `exists_periodPair`, `exists_swap`.
+- `shift_of_zero'` (a zero is a shift), `inv_of_pole` (a pole is a crossover, `a(z + x) a(z) = ±1`), `rot` (`−i a(iz)` is the universe of `−K`).
+- `two_le_of_swap`, `le_two_of_pole`, `half_loops`; **`IsComplexUniverse.twisted_iff`**, `swap_real_iff`, `swap_imag_iff`, **`twisted_iff_never_turns`**, `isUniverse_near_bang`.
+
+**What it teaches.** The three swaps of the universe (`−1/a`, `1/a`, `−a`) are the three half-way shifts of its time torus, and which one the bang performs is decided by the discriminant. Close to flat the crossover `−1/a` is half the loop of ordinary time and the duality `1/a` half the loop of imaginary time (their signs are computed on the Turok page; in Lean `inv_of_pole` has them up to sign), so the swap is both together and the gluing is twisted (`half_loops`); far from flat the turning points become real and the swap falls into one of the two times. So the sign of Boyle and Turok's discriminant is the topology of the gluing over the reals.
+
+**Triviality.** `Twisted` is defined from the shifts of `a` and does not mention the constants. The flat universe is twisted and `λ = r = κ = 1` is not (`flat_twisted`, `recollapse_not_twisted`). **Not here:** a closed form for the periods; the entropy.

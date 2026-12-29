@@ -23,6 +23,8 @@
 -- module Vendor/Whole/Dec27/CMTorus/JInvariant.lean 3d59d97517d0ac3f
 -- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
 -- module Vendor/Whole/Dec28/LandenJoin/LandenJoin.lean e4e3a6632c5db1f6
+-- module Vendor/Whole/Dec28/TwistedTime/RealTime.lean 8309071def9c72c9
+-- module Vendor/Whole/Dec28/TwistedTime/TwistedTime.lean af281a487604efea
 -- module Vendor/Whole/Nov17/GhostHost.lean 873c9fb422246982
 'RH.FriedmannBilliard.beta_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FriedmannBilliard.walls_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -86,6 +88,13 @@
 'RH.FreeBoundary.epoch_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeBoundary.history_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CMCorners.jLegendre_eq_jTurok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.exists_complexUniverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.IsComplexUniverse.exists_periodPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.IsComplexUniverse.twisted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.IsComplexUniverse.half_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.IsComplexUniverse.swap_real_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.twisted_iff_never_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTime.IsComplexUniverse.isUniverse_near_bang' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Friedmann.pullback_reversal_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Friedmann.einstein_sheetSwap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Friedmann.einstein_inversion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -109,4 +118,4 @@
 'RH.WallLattice.parabolic_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseTiles.inflate_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 27166 MB, largest Lean process 7967 MB, 22 s compiling, done
+memguard: lowest available 32406 MB, largest Lean process 5732 MB, 12 s compiling, done

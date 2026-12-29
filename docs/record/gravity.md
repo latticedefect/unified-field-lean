@@ -30,6 +30,7 @@ Drawn on the site: [Quantum gravity: Root I and Root II, in 3D](https://latticed
 - [What a closed universe that pauses forever would be](#what-a-closed-universe-that-pauses-forever-would-be)
 - [A horizon is one sign](#a-horizon-is-one-sign)
 - [Penrose, three times](#penrose-three-times)
+- [The bang's half-turn, and when it twists time](#the-bangs-half-turn-and-when-it-twists-time)
 - [Coley's open problems, stated against the tree](#coleys-open-problems-stated-against-the-tree)
 - [A de Sitter vacuum, certified](#a-de-sitter-vacuum-certified)
 - [One crystal's colours, read at one time and over all times](#one-crystals-colours-read-at-one-time-and-over-all-times)
@@ -526,6 +527,29 @@ And a fourth: a moving ball still looks round, because a change of observer move
 (`RH.PenroseSky.ball_stays_round`), and one complex speed zooms the sky by its rapidity and turns it by its angle; the
 vacuum's value `q + 1` is a boost of rapidity `log q`, and Ramanujan–Petersson is that the waves only turn the sky,
 never zoom it (`rp_iff_sky_turns`, the band in other words).
+
+## The bang's half-turn, and when it twists time
+
+Boyle and Turok's universe goes through the bang with `a ↦ −a`. Over complex conformal time the scale factor is one
+meromorphic function with the bang at `0`, a solution of `a′² = (λa⁴ − 3κa² + r)/3`; it exists for `λ, r > 0` and
+`(3κ)² ≠ 4λr`, there is only one, and near the bang along ordinary time it is a solution of Einstein's equations on
+each side (`exists_complexUniverse`, `IsComplexUniverse.same`, `isUniverse_near_bang`). Its periods are a lattice of
+rank two, so time is a torus, and some complex time carries `a` to `−a` (`exists_periodPair`, `exists_swap`). Making
+the two sheets one glues the torus along that shift.
+
+**The gluing is twisted exactly when `(3κ)² < 4λr`** (`twisted_iff`), where twisted means that some shift has a real
+part that is not a shift, so the glued torus is not a rectangle with opposite sides glued straight. The swap is then
+half a loop along time and half a loop along imaginary time, both at once (`half_loops`). For positive `Λ`, `K` and
+radiation this is the same as: no solution of Einstein's equations with these constants ever turns
+(`twisted_iff_never_turns`). Otherwise one time does it alone: ordinary time exactly for `3κ > 2√(λr)`, the universe
+that recollapses, and imaginary time exactly for `3κ < −2√(λr)` (`swap_real_iff`, `swap_imag_iff`).
+
+The proof uses the equation and no formula for its solution. In the units `λ = r = 1`, `K = 3κ`: a pole at a real time
+`ρ` makes `a(η + ρ) a(η) = ±1`, so half way there `a² = 1` and `a′² = 2 − K` is the square of a real number; if a real
+time `2ρ` performs the swap, `a′ = 0` at `ρ`, and the turning point there is real only for `K ≥ 2`. The names are in
+`RH.TwistedTime` (`Vendor/Whole/Dec28/TwistedTime/`). The doubly periodic solution is Boyle and Turok's (2021, eq. 5,
+as `α sn(βη, m)`); the statement about the twist is this project's. Not here: a closed form for the periods, or
+Turok and Boyle's entropy.
 
 ## Coley's open problems, stated against the tree
 

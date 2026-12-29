@@ -35,7 +35,8 @@ UNI = r'''<section id="uni-s">
     <div class="two"><div class="chart"><h4>The scale factor over complex time</h4><div class="cap">Orange where the real part of a is positive, blue where negative, stronger as |a| grows. Dots: bangs, a = 0. Rings: a infinite. Dashed box: one tile</div><div id="um" class="pic"></div></div>
       <div class="chart"><h4>The tile, glued</h4><div class="cap">The loop along the top is ordinary time. Front: our history. Back: the mirror's. A picture of the gluing, not to scale</div><canvas id="u3" style="display:block;width:100%" role="img" aria-label="the time torus"></canvas></div></div>
     <div class="card" id="umf"></div>
-    <p class="src">In Lean: the curve behind the pattern, and that dividing it by a ↦ −a (the arrow: our side to the mirror side) gives a torus 2-isogenous to it ({{sheet_quotient_isogenous}}); at 3κ = 0 it is the square torus, with a
+    <p class="src">In Lean: the scale factor over complex time exists ({{exists_complexUniverse}}) and its periods are a lattice, so time is a torus ({{exists_periodPair}}); along ordinary time it is Einstein's universe on both sides
+    of the bang ({{isUniverse_near_bang}}); dividing the torus by a ↦ −a (the arrow: our side to the mirror side) gives a torus 2-isogenous to it ({{sheet_quotient_isogenous}}); at 3κ = 0 it is the square torus, with a
     quarter-turn symmetry that exchanges ordinary and imaginary time ({{turok_zero_iso}}). The gravitational entropy of Turok and Boyle is a statement about these loops; the entropy is not in the Lean, and the
     lengths of the loops are computed here, not proved.</p>
   </div>
@@ -44,12 +45,15 @@ UNI = r'''<section id="uni-s">
     <h3>3. Where the twist is</h3>
     <p class="lede say">The bang turns the universe half way round. A galaxy that was on one side before comes out on the opposite side, because a distance a in one direction, with a negative, is a distance |a| in the other direction. No one
     inside could feel it, since lengths depend only on a². On the torus it is the arrow a ↦ −a of picture 2, and for a universe close to flat, |3κ| &lt; 2, that arrow is slanted: half a loop along time and half a loop along imaginary time, both at
-    once. Now say that the mirror side <i>is</i> our side. The torus is then glued to itself along the arrow, with half a twist in it, and time has to go round twice to close.</p>
+    once. Now say that the mirror side <i>is</i> our side. The torus is then glued to itself along the arrow, with half a twist in it, and time has to go round twice to close. For a closed universe this is the same as
+    never turning back: the twist is there exactly when the universe grows for ever.</p>
     <div class="two"><div class="chart"><h4>The two sheets made one</h4><div class="cap" id="twc"></div><canvas id="tw2" style="display:block;width:100%" role="img" aria-label="the torus glued with a half twist"></canvas></div>
       <div class="card" id="tw3" style="margin:0"></div></div>
     <p class="src">In Lean: a ↦ −a, 1/a and −1/a are the three points of order two of the universe's curve and, on the scale factor, half-turns about three perpendicular axes ({{aeon_swaps_are_half_turns}}). As a matrix each half-turn done
     twice is −1, not 1, the rule of a spinning electron ({{quaternion_relations}}), and a ↦ −a is a boost by the imaginary amount iπ ({{sheetM_eq_boost}}). It keeps the direction of time ({{move_sheetM}}), so it is the turn and not the
-    whole of their mirror, which also reverses time and exchanges left and right. That the glued torus is twisted for |3κ| &lt; 2 and not beyond is read off the computed loops; it is not a theorem in the tree.</p>
+    whole of their mirror, which also reverses time and exchanges left and right. <b>The twist is a theorem:</b> the glued torus is twisted exactly for (3κ)² &lt; 4λr ({{twisted_iff}}), the swap is then half a loop along each of
+    the two times at once ({{half_loops}}), and for positive λ, κ and r that is exactly when no solution of Einstein's equations turns ({{twisted_iff_never_turns}}). Ordinary time alone performs the swap exactly for 3κ &gt; 2√(λr), the
+    universe that recollapses ({{swap_real_iff}}).</p>
   </div>
 </section>
 '''
