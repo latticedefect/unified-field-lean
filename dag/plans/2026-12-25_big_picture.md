@@ -6928,3 +6928,14 @@ hypothesis of `RH.HurwitzWeil`, being AxiomMath's theorem compiled here (`RH.Wei
 source on disk.
 
 **What it says.** One input stands between the Hurwitz quaternions and Sato–Tate: that the forms of level 2 occur in a variety's cohomology.
+
+### 10.318 The 29th: the gap at one width is a flip's cost at the dual width
+
+Tom: "I still don't think you're getting it", "its fine we're back lets prove it". Join 325. `RH.ThroatLattice.kramers_wannier`: under the throat
+of width `s` the odds of a flipped cell go to `(1 − r)/(1 + r)` at `1/s`, from the `S` law of `θ₃` (Poisson summation). `throat_parity_dual`: the
+throat's parity correlation over `d` coordinates is the dual width's odds to the power `d`. The gap at `s` is the cost of one flip at `1/s`.
+`throat_self_dual`: at `s = 1` the odds are `√2 − 1` and the gap `log(1 + √2)` per coordinate. Standard axioms. The memory guard
+`scripts/lean_watch.sh` ran through the pass (Tom: "build your process to guard memory").
+
+**What it says.** The modular involution exchanges the flips and their cost. Order and disorder meet at the self-dual width, at the fixed point
+`√2 − 1` of Kramers–Wannier. For codes the same law is MacWilliams. Not the Yang–Mills gap: the cells here are independent.

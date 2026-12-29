@@ -9944,3 +9944,38 @@ It closes in on `π² = 9.870`, the cost of half a unit of topological charge (k
 - `L⁴` only in Lean; the long blocks are computed.
 
 **Triviality.** `point_le` is Stokes on a sheet with the triangle inequality, then the inequality of Cauchy and Schwarz over `L²` faces against the `L²` sheets a site can lie on: the two powers of `L` cancel because the block has four dimensions.
+
+## 325. The throat's cells under the modular S law: Kramers–Wannier, and the gap at one width is a flip's cost at the dual width, 2026-12-29
+
+Tom: "I still don't think you're getting it", then "its fine we're back lets prove it" (the join from the day's codes and flips to the fabric and
+the gap). Lean: `Vendor/Whole/Dec29/ThroatLattice/ThroatDuality.lean`, `RH.ThroatLattice`, 9 theorems printed in `Axioms.lean` (26 lines in the
+folder, all standard), no `sorry`.
+
+**Read before building.** `thrQ`, `thr1_eq`, `throat_coset`, `cosetWeight`, `throatPlace` (joins 295, 317); `sum_moves` (`Dec28/CellDefect`); the
+tree's theta pair `RH.PlaneJoins.th3_half`, `th4_half`, `thetaA_S`, `macwilliams_selfDual` (`Dec24/PlaneJoins/ThetaPair`), its complex `S` laws
+`th3_S`, `th2_S`, `th4_S` (`Dec18/TurokCmHartnollMp/E8ThetaModular`), and `RH.ThroatNodes.lattice_throat_poisson` (join 311). Used here instead:
+Mathlib's real Poisson summation `Real.tsum_exp_neg_mul_int_sq`. The tree had no Kramers–Wannier (`rg -i 'kramers|wannier'`: nothing), and
+`RH.GapStrip.gap_iff_strip` is stated for the SU(N) lattice model, not for these cells.
+
+- **`thA_S`**: `θ₃(it) = t^{−1/2} θ₃(i/t)`. **`cellE_eq`**, **`cellE_add_cellO`**: a coordinate's even half is `θ₃` at twice the width and the
+  whole is `θ₃` at half. **`thrQ_halves`**: the throat's `Qₑ`, `Qₒ` are these halves times one constant.
+- **`cell_hadamard`**: the `S` law acts on the two halves as the Hadamard transform: `Qₑ(1/s) ∝ Qₑ + Qₒ`, `Qₒ(1/s) ∝ Qₑ − Qₒ` at `s`.
+- **`kramers_wannier`**: the odds of a flipped cell, `r = Qₒ/Qₑ`, go to `(1 − r)/(1 + r)` at the dual width. **`self_dual_odds`**,
+  **`self_dual_place`**: at `s = 1`, `r = √2 − 1` and `x = 1/√2`.
+- **`throat_signed`**, **`throat_parity_dual`**: over `d` coordinates the throat's mean parity is `((Qₑ − Qₒ)/(Qₑ + Qₒ))ᵈ`, and that ratio at
+  width `s` is the odds of a flipped cell at width `1/s`. **`throat_self_dual`**: at `s = 1` it is `(√2 − 1)ᵈ`.
+
+**What it teaches.** The gap is the lowest defect, read across `τ ↦ −1/τ`. Under the throat each coordinate's parity is a flip or not. The
+parity forgets across `d` cells as `e^{−δ d}`, with `δ(s) = log(Qₑ/Qₒ)(1/s)`: the gap at width `s` is exactly the cost of one flip at the dual
+width. The modular involution exchanges the two, so the order/disorder duality of Kramers and Wannier is the `S` law of `θ₃` on one
+coordinate. A narrow throat sees a wide dual, where flips are free: the gap closes. A wide throat sees a narrow dual, where a flip is dear: the
+gap opens. They meet at the self-dual width, with odds `√2 − 1`, the fixed point of the duality map and the square-lattice Ising critical value
+`e^{−2K_c}`. On codes the same `S` law is MacWilliams. A code's lattice throat at `1/s` is its dual code's at `s`, and for self-dual codes it
+is self-dual (`lattice_throat_poisson`). So today's tilings, gluing and defects sit on one side of a duality whose other side is the code's
+dual. Here the cells are independent and the correlation is exactly geometric, so the gap is the strip with nothing in between.
+
+**Triviality, and what it does not say.** The two sides of `kramers_wannier` and `throat_parity_dual` are sums at different widths, joined
+only by Poisson summation. `√2 − 1` is forced by the duality: it is the positive root of `r(1 + r) = 1 − r`. This is not the Yang–Mills gap.
+The cells are independent parities of one Gaussian lattice, a model in which the gap is exactly the dual flip cost. Whether non-commuting flips
+keep a gap at weak coupling is the fabric's open question (`RH.FractalFabric`, `RH.GapToStrip`), and nothing here moves it. The Ising
+reading is the fixed point of the same map, not a theorem about a spin lattice.

@@ -15665,6 +15665,7 @@ import Vendor.Whole.Dec29.ThroatNodes.LatticeThroat24
 import Vendor.Whole.Dec29.ThroatNodes.ConwayLeech
 import Vendor.Whole.Dec29.ThroatLattice.ThroatLattice
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDefect
+import Vendor.Whole.Dec29.ThroatLattice.ThroatDuality
 import Vendor.Whole.Dec29.ThroatLattice.Axioms
 import Vendor.Whole.Dec29.StrongBSD.Statement
 import Vendor.Whole.Dec29.StrongBSD.DensityLeading

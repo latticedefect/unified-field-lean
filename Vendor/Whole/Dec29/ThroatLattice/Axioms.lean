@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec29.ThroatLattice.ThroatLattice
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDefect
+import Vendor.Whole.Dec29.ThroatLattice.ThroatDuality
 
 #print axioms RH.ThroatLattice.hasSum_pi_prod
 #print axioms RH.ThroatLattice.constrA_hasSum
@@ -18,3 +19,12 @@ import Vendor.Whole.Dec29.ThroatLattice.ThroatDefect
 #print axioms RH.ThroatLattice.agree_cosets
 #print axioms RH.ThroatLattice.throat_e8_agree
 #print axioms RH.ThroatLattice.throat_golay_agree
+#print axioms RH.ThroatLattice.thA_S
+#print axioms RH.ThroatLattice.cell_hadamard
+#print axioms RH.ThroatLattice.kramers_wannier
+#print axioms RH.ThroatLattice.self_dual_odds
+#print axioms RH.ThroatLattice.self_dual_place
+#print axioms RH.ThroatLattice.thrQ_halves
+#print axioms RH.ThroatLattice.throat_signed
+#print axioms RH.ThroatLattice.throat_parity_dual
+#print axioms RH.ThroatLattice.throat_self_dual
