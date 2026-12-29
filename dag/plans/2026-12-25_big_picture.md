@@ -6793,3 +6793,14 @@ Tom: "Divergence half", "Turn to the escape half: a pointwise statement that no 
 The kernel checks that every number up to 1199 reaches 1 (`checkUpTo_eq`), so an orbit that never reaches 1 lives above 1199 (`escape_avoids_small`). Read from its lowest point, its walk obeys the second law (`escape_second_law`), and on the billiard that is winding: the path links the trefoil at least `0.26154` times per step at every prefix (`escape_winds`), against a critical rate `2/log₂ 3 − 1 = 0.26186` that every cycle stays below (`cycle_below_critical`). The same check, against the edge, rules out every nontrivial cycle with at most 74 odd steps (`small_cycles`).
 
 **What it says.** An escape would be a billiard path holding its winding round the cusp within `0.0004` of the critical rate forever. The averaged statement that almost none do is proved; the pointwise one is the escape half, open.
+
+### 10.305 The 29th: the throat over a code's lattice, level by level
+
+Tom: "Join ThroatLattice". Join 311. `RH.ThroatNodes.lattice_throat_poisson`: for a Type II code of length `8l`, the throat's integrand summed over the
+code's lattice is the integral throat `cosh(a − b)^{−4l}` times `Θ_L(i/(e^{2a} + e^{2b}))`, by the tree's `S` law `thetaA_S`. Shell by shell, the zero
+shell is the integral (`zero_shell_is_integral`); level by level, it is a double series over the ladder's levels and the lattice's shells
+(`lattice_throat_levels`). `E₈` has shells `1, 240, 2160`, Golay `1, 48, 195408` (`e8_lattice_levels`, `golay_lattice_levels`). Fifteen theorems,
+standard axioms. On `kerr.html`, "Every rank": the fact.
+
+**What it says.** The comparison join 295 left open is Poisson, and the tree already had it as the theta function's `S` law: the integral throat is
+the lattice throat's zero shell, and the modular weight `4l` is the throat's exponent.

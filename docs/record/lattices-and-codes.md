@@ -239,7 +239,7 @@ For every binary code the theta function of its lattice is the weight enumerator
 18 (`theta_d16_eq_e8e8`, `theta_pair`). The theta function of the Leech lattice is `E₄³ − 720Δ`, as a function, with
 `(65520/691)(σ₁₁(m) − τ(m))` vectors in every shell (`theta_leechQ`, `leechQ_shell`), and every even unimodular
 lattice of rank 24 has `r(2) + 24·r(1) = 196560` (`lattice_shell_two`). Leech and `N(A₁²⁴)` are one lattice at rank 26
-and their theta functions differ by `48Δ` (`leech_theta_contrast`): adding the plane forgets the theta function.
+and their theta functions differ by `48Δ` (`leech_theta_contrast`): adding the plane forgets the theta function. The same theta function is the throat's correction over the lattice: for a Type II code of length `8l` the throat's integrand `(U_a ξₙ)(U_b ξₙ)` summed over the code's lattice is the integral throat `cosh(a − b)^{−4l}` times `Θ_L(i/(e^{2a} + e^{2b}))`, by `thetaA_S` (`RH.ThroatNodes.lattice_throat_poisson`); its zero shell is the integral (`zero_shell_is_integral`), and with the throat's own levels it is a double series over the ladder and the shells (`lattice_throat_levels`).
 
 ## The numbers of the cascade are counts
 

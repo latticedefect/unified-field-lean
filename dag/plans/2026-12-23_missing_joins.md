@@ -9535,3 +9535,35 @@ Lean: `Vendor/Whole/Dec29/FractalFabric/{Cell, Forget}.lean`, `RH.FractalFabric`
 - The fractal lattice has no rotations and no smooth space in the limit is shown for it. That the links are black holes is Tom's picture and is not used.
 
 **What it teaches.** The gap on a self-similar fabric needs two things and no more: that flips do not commute, and that a stiff link still has a temperature. `ℤ⁴` differs in that cubes close, and on paper a screening there gives about a tenth of the drift back; that the second comes from the first is not shown. So the open problem on this side is one comparison, whether what is given back can ever eat the rest.
+
+## 311. The throat over a code's lattice, level by level: Poisson by the theta function's `S` law, the zero shell is the integral, and the ladder times the shells, 2026-12-29
+
+Tom: "Join ThroatLattice. Read join 295 (the throat over a code's lattice) and expand it level by level".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/LatticeLevels.lean`, `RH.ThroatNodes`, 15 theorems, standard axioms.
+
+**Read before building.** Join 295 (`Vendor/Whole/Dec29/ThroatLattice/ThroatLattice.lean`): `throat_lattice`, the throat's integrand summed over
+Construction A is `W_C(Qₑ, Qₒ)`; `throat_rank`, the integral is `cosh(a − b)^{−n/2}`; left open there, the comparison of the two by Poisson summation.
+`Vendor/Whole/Dec24/PlaneJoins/ThetaPair.lean`: `thetaA`, `hasSum_constrA` (Broué–Enguehard), `thetaA_S` (the `S` law of every Type II code, from
+Jacobi's `S` law and `macwilliams_selfDual`), `hasSum_thetaA_q` (the `q`-expansion over the shell counts `rA`), `rA_zero`, `rA_one`, `rA_two`,
+`roots_twentyfour`, `golay_second_shell`, `typeII_golay`. `ThroatResidues.lean` (join 308): `throat_levels_real`. Poisson for these lattices was in
+the tree, so it is used here, not proved again.
+
+- **`lattice_throat_theta`**: for every code with independent generators, the lattice throat is `Kⁿ Θ_L(i s)`, with `K = √2 e^{(a+b)/2}` and
+  `s = e^{2a} + e^{2b}`.
+- **`lattice_throat_poisson`**: for a Type II code of length `8l` it is `cosh(a − b)^{−4l} Θ_L(i/s)`, the integral throat times the lattice's theta
+  function at the dual point; `latK_sq_div`: `K²/s = 1/cosh(a − b)`.
+- **`lattice_throat_shells`**: shell by shell it is `Σ_m r_L(m) cosh(a − b)^{−4l} e^{−2πm/s}`. **`zero_shell_is_integral`**: the term `m = 0` is
+  `∫_{ℝⁿ} (U_a ξₙ)(U_b ξₙ)`.
+- **`lattice_throat_levels`**: for `a ≠ b`, level by level, `Σ_{k, m} 2^{4l} C(−4l, k) e^{−(4l + 2k)|a − b|} · r_L(m) e^{−2πm/s}`, absolutely
+  convergent (`abs_binomial_summable`).
+- **`e8_lattice_levels`**: rank 8, `E₈` (`typeII_ham`), with shells `1, 240, 2160` computed from the code (`e8_shells`, by `rA_one`, `rA_two`,
+  `ham_wcount`). **`golay_lattice_levels`**: rank 24, the Golay code as `golayLeech`, with shells `1, 48, 195408`.
+
+**What it teaches.** The lattice throat is the integral throat corrected shell by shell, and it has two kinds of level. In the throat's variable
+`a − b` it has the ladder `4l + 2k` with alternating weights. In the lattice's variable `s = e^{2a} + e^{2b}` it has the shells with positive counts,
+which form the theta series. The two scales are dual. The shells die like `e^{−2πm/s}`: when both Gaussians are wide (`s → 0`) only the zero shell
+survives and the lattice sum is the integral, and when one is narrow the lattice sees only the origin. The rank enters as the exponent `4l = n/2` of the
+throat and as the weight `4l` of `Θ_L`, and the `S` law makes them one number: its factor `(i/s)^{4l}`, times `K^{8l}`, is exactly the integral throat.
+
+**What it does not say.** Poisson is used only for Type II codes. Join 295 writes Golay as `golayGen`; here it is `golayLeech`, the same code with
+its columns permuted, and the two are not identified here. The Leech lattice is not Construction A of a binary code and is not here.
