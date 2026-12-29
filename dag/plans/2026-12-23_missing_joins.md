@@ -7629,3 +7629,30 @@ theorem in the model is Tate's theorem for the real `H¹`, once the curve is a s
 apply to a curve. **Open, and shared with 237:** the scheme. For `W`: `L/𝔽_q(x)` finite separable as `IntermediateField`
 data, `GeometricallyIrreducible` of the glued model, and its point count (the port's `natCard_fieldValuedPoints` with
 P2M's place count). For `τ`: the same in the family over `{4A³ + 27B² ≠ 0}`. One construction serves both.
+
+## 242. At rank 2 the tower's moments are the moments of `|Γ(½ + it/2)|²`; the cut tower is the Gauss rule of the measure, 2026-12-29
+
+Tom: "Prove it at rank 2. Use |Γ(½ + it/2)|² = π/cosh(πt/2), then differentiate the Fourier integral".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/GaussianMoments.lean`, `RH.ThroatNodes`, 13 theorems, standard axioms (`sech_fourier` too).
+
+**Searched before building.** The tree's Plancherel identity (`throat_spectral_gamma`, `throat_spectral_gammaR`) is stated at rank 1 only. The
+Fourier transform of `sech` is in the tree: `sech_fourier` (`Theorems/Thm_sech_fourier.lean`, from `EllipticLimit`): for `|Re ω| < π`,
+`∫ e^{ωr}/cosh(πr) dr = 1/cos(ω/2)`, with integrability; also `RH.ZQSwitch.MagicMap.integral_sech_half_cos`. Used by name with Mathlib's
+`Complex.Gamma_mul_Gamma_one_sub`, `Complex.Gamma_conj`, `Real.iteratedDeriv_fourier`, `iteratedDeriv_comp_const_smul`,
+`Measure.integral_comp_div`, `integral_neg_eq_self`, and join 239's `iteratedDeriv_throat`, `cut_tower_gauss`, `throat_point`.
+
+- **`norm_Gamma_half_sq`**: `|Γ(½ + it/2)|² = π/cosh(πt/2)` (on `Re s = ½`, `1 − s = s̄`).
+- **`fourier_sechC`**: `𝓕(1/cosh(π·))(w) = 1/cosh(πw)`; `integrable_pow_sechC`: every moment is finite (`|x|ⁿ ≤ (2/π)ⁿ n! (e^{πx/2} + e^{−πx/2})`,
+  `sech_fourier` at `ω = ±π/2`).
+- `moment_two_fourier`: `(iπ)ʲ ⟨e₀, Jʲ e₀⟩ = (−2πi)ʲ ∫ xʲ/cosh(πx) dx`, by differentiating the Fourier integral `j` times.
+- **`gaussian_moments`**: `⟨e₀, Jʲ e₀⟩ = (1/2π) ∫ tʲ |Γ(½ + it/2)|² dt` (evenness, then `t = 2x`).
+- **`gaussian_cut_gauss`**: the rank-2 tower cut at `N` integrates `tʲ`, `j ≤ 2N + 1`, exactly against `(1/2π)|Γ(½ + it/2)|² dt`, with distinct
+  nodes and positive weights. **`gaussian_point`**: its amplituhedron point is the Hankel matrix of the measure's moments.
+
+**What it teaches.** At rank 2 the chain is closed from end to end: the Gaussian-integer tower's coherent state, the Kerr factor's modulus
+`|Γ(½ + it/2)|²`, its Gauss nodes, and Arkani-Hamed's positive point are one object. The moments are the Euler numbers `1, 1, 5, 61, 1385`
+(the integral checked at stdout).
+
+**Triviality, and what it does not say.** The two sides are defined apart: the tower's recursion in `b_m = m`, and the integral of `|Γ|²`.
+For ranks other than 2 the Fourier transform of `|Γ(n/4 + it/2)|²` is in the tree only at rank 1 (`throat_spectral_gamma`), and the
+moments there would need the same differentiation with a decay bound for `Γ`; not done here.

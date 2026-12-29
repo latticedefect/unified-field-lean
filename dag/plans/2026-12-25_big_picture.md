@@ -6297,3 +6297,13 @@ of any curve with `W`'s point counts are the roots of `x² − a x + q`, `{π, �
 tree's Hodge model `frob` on `H¹(Wⁿ)` where Tate's theorem is proved (`RH.WeilHodge`, joins 241, standard axioms). The
 missing piece is the scheme for `W` with its point count, the same object `τ` needs in the family (10.249); an agent is
 building it.
+
+### 10.253 The 29th: at rank 2 the moments are the measure's
+
+Tom: "Prove it at rank 2. Use |Γ(½ + it/2)|² = π/cosh(πt/2), then differentiate the Fourier integral". Join 242.
+`RH.ThroatNodes.norm_Gamma_half_sq` (`|Γ(½ + it/2)|² = π/cosh(πt/2)`, reflection), `fourier_sechC` (from the tree's `sech_fourier`),
+`moment_two_fourier` (Mathlib's `Real.iteratedDeriv_fourier`), **`gaussian_moments`**: `⟨e₀, Jʲ e₀⟩ = (1/2π) ∫ tʲ |Γ(½ + it/2)|² dt`;
+**`gaussian_cut_gauss`**, **`gaussian_point`**. Standard axioms; the integral gives `1, 1, 5, 61, 1385` at stdout.
+
+**What it says.** At the Gaussian-integer rung nothing in the chain is left as a functional: the tower, the Kerr factor's modulus, the
+Gauss nodes and the amplituhedron point are one measure.
