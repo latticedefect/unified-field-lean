@@ -10,6 +10,7 @@ Drawn on the site: [The amplituhedron](https://latticedefect.github.io/unified-f
 **On this page**
 
 - [The amplituhedron](#the-amplituhedron)
+- [The amplituhedron's defect is the class number's angle weight](#the-amplituhedrons-defect-is-the-class-numbers-angle-weight)
 - [The cosmohedron is a polytope, and its faces are the Matryoshkas](#the-cosmohedron-is-a-polytope-and-its-faces-are-the-matryoshkas)
 - [The amplitude is the residue of the wavefunction of the universe](#the-amplitude-is-the-residue-of-the-wavefunction-of-the-universe)
 - [The faces of the associahedron count the Hecke gap](#the-faces-of-the-associahedron-count-the-hecke-gap)
@@ -26,6 +27,24 @@ about it. It is a set of `k`-planes, for every `k`, `m` and `n ≥ k + m`, from 
 the external data alone (`finrank_of_mem`). Locality from positivity: the brackets `⟨Y i i+1 j j+1⟩`, where the planar
 amplitude has its poles, are nonnegative on it (`bracket_four_nonneg`). For a polygon the canonical form is the same
 for every triangulation (`Tri.form_eq`).
+
+## The amplituhedron's defect is the class number's angle weight
+
+The points of the positive Grassmannian `Gr(2, n)` with unit boundary minors are the triangulations of the polygon
+(`RH.PositiveGeometry.exists_unique_tri`), and their lens powers add to `6 − n`, the angle excess of the triangle `(2, 3, n)`
+(`total_power_eq_excess`). The vectors of the point are built by a recursion (`Tri.vec`): the left subtree of a triangle on the
+base `(u, w)` gets `(u, u + w)`, the right gets `(u + w, w)`. Written as matrices with those columns, these are exactly the two moves
+`T, T′` by which Popa and Zagier descend the tree of `PSL₂(ℤ)` in their proof of the Kronecker–Hurwitz relation above (in
+[arithmetic](arithmetic.md)), and the swap of the two columns is their `S`. So every triangle of every triangulation is a triangle
+of their tiling, the point's vectors are its cusps, and walking once around the polygon by `S T^{count_j}` is the Conway–Coxeter
+relation.
+
+The two bookkeepings are one Gauss–Bonnet. In Popa–Zagier the weights `12, 6, 3` (inside, on an edge, at a corner) close up around
+every vertex of the tiling, `1/6 + 1/6 + 1/6 + 1/2 = 1` and `1/4 + 1/4 + 1/2 = 1`, so all the curvature sits at the cone points `i` and
+`ρ` of the modular group, where the class number counts with weights `1/2` and `1/3`. In a triangulated polygon the same closing at
+the interior vertices leaves the whole defect at the corners, `6 − n`; the modular group is its `n = ∞` case, the triangle `(2, 3, ∞)`
+with excess `−π/6`. Deuring's count by trace counts curves by these defect weights. The Lean join of the two (`Vendor/Whole/Dec29/DefectJoin/`)
+is in progress: the chain of tree matrices of a triangulation, the vertex counts as cusp counts, and the telescoped cone identity.
 
 ## The cosmohedron is a polytope, and its faces are the Matryoshkas
 

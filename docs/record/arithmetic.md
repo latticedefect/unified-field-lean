@@ -23,6 +23,7 @@ Drawn on the site: [Birch and Swinnerton-Dyer](https://latticedefect.github.io/u
 - [Thresholds, and one lemma for three bodies](#thresholds-and-one-lemma-for-three-bodies)
 - [Arithmetic](#arithmetic)
 - [The Monster](#the-monster)
+- [Deuring's count of curves by trace, and the Kronecker–Hurwitz relation](#deurings-count-of-curves-by-trace-and-the-kroneckerhurwitz-relation)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
 
 ## The rank is a density functional
@@ -435,6 +436,38 @@ proofs gives one of Alpöge's (`toFlat`); that the two are one engine is claim 6
 The primes that divide the order of the Monster group are exactly the primes at which the shtuka's Frobenius flip is
 trivial: Ogg's theorem, proved here (`RH.OggTheorem.ogg`, `dvd_monsterOrder_iff_flipTrivial`).
 
+## Deuring's count of curves by trace, and the Kronecker–Hurwitz relation
+
+For every prime `p ≥ 5` and every integer `t` with `t² < 4p`, the elliptic curves `y² = x³ + Ax + B` over `𝔽_p` with trace of
+Frobenius `t` number `(p − 1)/2 · H(4p − t²)` models, with `H` the Hurwitz class number; equivalently
+`Σ_{E/𝔽_p, a_E = t} 1/#Aut_{𝔽_p}(E) = H(4p − t²)/2` (`RH.DeuringCount.deuringCount_proved`, `deuringCount_classes`). The tree had
+this only as a kernel check at `p ≤ 19` (`RH.LefschetzTau.deuring_count`).
+
+The proof has two halves, each now a theorem.
+
+**The class numbers.** The Kronecker–Hurwitz relation `Σ_{t² < 4p} H(4p − t²) = 2p` holds at every prime `p ≥ 5`
+(`RH.DeuringCount.khPrime`). The proof is Popa and Zagier's combinatorial one (arXiv 1604.02822): the triangles of the tree of
+`PSL₂(ℤ)` tile a half-plane, and with angle weights `1, 1/2, 1/4` inside, on an edge and at a corner, every one of the `p` Hecke
+cosets `(p r; 0 1)Γ` carries weight exactly one (`pzCoset`), while the coset `(1 0; 0 p)Γ` carries none. The count of all
+`p² − p` models then makes Deuring's count equivalent to its upper bound (`deuringCount_iff_deuringUpper`). From the tree's
+modular polynomial, `deg Φ_p(X, X) = 2p` (`natDegree_diagPoly`), Kronecker's own form of the total.
+
+**The curves.** Each curve of trace `t` is lifted, with the endomorphism `π + n`, to characteristic 0 by the Fermat tree's Deuring
+lifting, re-proved so that every lift sits at one place of `Ω`, the algebraic closure of `Frac W(𝔽̄_p)` (`main_at`, `exists_lift`).
+There `Ω ≅ ℂ`, the endomorphism is multiplication by `a` on a lattice with `a² − (t + 2n)a + (n² + tn + p) = 0`
+(`exists_multiplier`), and the lattice, normalised into the fundamental domain, is a reduced form of discriminant `t² − 4p`
+(`exists_reducedForm`). Equal forms give lifts isomorphic compatibly with the endomorphism (`exists_liftIso`); such an
+isomorphism is integral at the place, reduces, and descends to `𝔽_p` (`cls_eq_of_liftIso`). So curve classes inject into forms,
+with `#Aut(form) ≤ #Aut(E)` (`formAut_le_card_aut`).
+
+Two `p`-adic facts fix the orientation, the sign of `a − n`: Frobenius kills the invariant differential, so `a ≡ n` at the place
+(`multiplierMemMaximal`, through the Vélu identity `℘(wz) = w⁻² Σ ℘(z + g) + K`); and the place over `W(𝔽̄_p)` is unique
+(`valuationSubring_eq_of_dominates`, after Alpöge's theorem that a domain finite over a complete local ring is local), so at
+`t = 0` the swap `√−p ↦ −√−p` keeps a lift where it is (`swapLift`).
+
+For `τ`: with Deuring's count, the first floor of the tower identity follows from the Eichler–Selberg trace formula alone
+(`RH.DeuringCount.towerOne_of_eichlerSelberg`).
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.
@@ -445,3 +478,5 @@ Mathlib at the version used here had none of these.
 - Weil's theorem for an elliptic curve over `𝔽_p` in its point-count form, `#E(𝔽_{pⁿ}) = pⁿ + 1 − αⁿ − βⁿ` for every `n`
   (`RH.CurveZeta.count_eq`), and the local zeta function it gives, with no bound of Hasse's assumed
   (`RH.CurveZeta.localZeta_eq`). Mathlib at this pin has neither.
+- The Kronecker–Hurwitz class number relation `Σ_{t² < 4p} H(4p − t²) = 2p` at every prime `p ≥ 5` (`RH.DeuringCount.khPrime`), and
+  Deuring's count of elliptic curves over `𝔽_p` by trace (`RH.DeuringCount.deuringCount_proved`).

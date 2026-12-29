@@ -42,6 +42,7 @@ with everything else, and the lattice used below is proved to be the same one (`
 | Hawking's radiation from the Kerr metric, with neither of its two relations assumed | `RH.GravityLaw.Bogoliubov.hawking_metric` | [record](docs/record/gravity.md) |
 | Every squarefree `n ≡ 5, 6, 7 mod 8` is the area of a right triangle with rational sides | `RH.CongruentNumber.isCongruent_of_mod_eight` | [page](https://latticedefect.github.io/unified-field-lean/bsd.html) · [record](docs/record/arithmetic.md) |
 | Primes in every arithmetic progression, with square-root error and one constant for every modulus | `RH.PrimesInAP.psiAP_bound_uniform` | [record](docs/record/primes-and-zeta.md) |
+| Deuring's count of elliptic curves over `𝔽_p` by trace, `(p − 1)/2 · H(4p − t²)` models of trace `t`, and the Kronecker–Hurwitz relation `Σ H(4p − t²) = 2p`, at every prime `p ≥ 5` | `RH.DeuringCount.deuringCount_proved`, `RH.DeuringCount.khPrime` | [record](docs/record/arithmetic.md) |
 | The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four | `RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`, `RH.NiemeierClasses.niemeier` | [record](docs/record/lattices-and-codes.md) |
 | A candidate definition of a shtuka over ℚ, met with nothing assumed at ranks 2, 4 and 8 | `RH.CdBalance.AbsShtukaInf`, `RH.HurwitzShtuka.doubling_run` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html) · [record](docs/record/the-step.md) |
 
