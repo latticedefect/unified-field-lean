@@ -9058,7 +9058,7 @@ Tom: "do you not see the physics and how this all works", "prove the cusp twist 
 
 **Triviality, and what it does not say.** `twist_iff_closes` is `pattern_cycle_iff`; `twist_nontrivial_of_negative_charge` is `K_le_two_m` through `pattern_point`; the equivalence is bookkeeping once the heat ceiling is proved, and its content is that the uncharged patterns need nothing more. **Not here:** `ChargedTwist` for three or more runs.
 
-## 295. Formal Conjectures' Li and Weil joined to the tree's other forms: Connes's distribution is the Levinson form, and `λ_n ≤ liCoeff n`, 2026-12-29
+## 296. Formal Conjectures' Li and Weil joined to the tree's other forms: Connes's distribution is the Levinson form, and `λ_n ≤ liCoeff n`, 2026-12-29
 
 Tom: "did you serach the rest of the lean repo and dag state or".
 Lean: `Vendor/Whole/Dec29/FormalConjectures/CriterionJoins.lean`, `RH.FormalConjectures`, standard axioms (the file ends with `#print axioms`).
