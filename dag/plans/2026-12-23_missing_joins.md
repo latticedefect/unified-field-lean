@@ -10491,3 +10491,20 @@ bound alone already makes the far shells round from every side, at rate `1/n`; D
 theta series, a modular form of weight 12 with no constant term. That every degree-8 shell sum is round plus `Δ` is Venkov's theorem for `E₈` in degree 8; the
 tree had it for `y₀⁸`. Deligne's bound is not proved: `ramanujan_iff_view` is an equivalence. Not vacuous: `ratio_two_three` from the counted shells, and over
 random views the departures on shells 2 and 3 agree with `r(n)` to eight digits. Drawn live on `unfold.html#dv-s`, "Shell by shell".
+
+## 343. Frozen means descent, relativistically: a whole number with a periodic word is a cycle, and an escape rides the light cone with a word that never repeats for long, 2026-12-29
+
+Tom: "frozen mean decesne releatistically down", "Start it". `Vendor/Whole/Dec29/CollatzWindow/Frozen.lean`, `RH.CollatzWindow`, 10 theorems, all with `#print axioms` (`Axioms.lean`), within the standard three, built under memguard.
+
+**What was there.** `prefix_product` (300); `cycle_rapidity`, `cycle_levels`, `escape_deficit` (328); `both_readings` (320); Terras's `word_dvd`; `orbit_mod`; `cycle_long` (314). Nothing on periodic words of orbits anywhere in the tree.
+
+**In Lean.**
+- **`prefix_rapidity`**: for every start `n` and `k`, `log x_k − log n = −(k log 2 − m log 3) + Σ_odd log (1 + 1/(3x_i))`. **`prefix_levels`**: the correction lies between `Σ 1/(3x_i + 1)` and `Σ 1/(3x_i)`. **`above_start_iff`**: the orbit is at or above its start exactly when the heat is paid by the rest-mass rapidities.
+- **`periodic_stretch_cycle`**: a `K`-periodic stretch of `(t + 1)K` letters from `y`, with `y` and `T^K(y)` below `2^{tK}`, gives `T^K(y) = y` (Terras). **`periodic_word_cycle`**: a word periodic forever makes a cycle point. **`bounded_of_return`**. **`unbounded_word_aperiodic`**: the word of a divergent orbit is never eventually periodic. **`unbounded_no_long_repeat`**: at level `y` it cannot repeat a block of length `K` for `(t + 1)K` letters with `2^{tK}` above `y` and `T^K(y)`.
+- **`escape_dichotomy`**: an orbit of `n > 0` that never reaches 1 enters a cycle other than `1 → 2 → 1` of at least 2966 odd steps and 4701 steps, or is unbounded, with a word never eventually periodic and a winding within `C/x` of the critical rate from a point `x > 10^6`.
+
+**At stdout.** No violation of `periodic_stretch_cycle` in 28 334 periodic stretches from random starts below `10^6`; the bound is sharp: `1 + 4^t` repeats the ground-state block `10` exactly `t = log₄` of itself times.
+
+**What it teaches.** A whole number is a frozen 2-adic reading and a periodic word is a rational one, its loop point; frozen and periodic is a cycle, the orbit comes back. An escape must carry infinite information in its word, never repeating a block of length `K` much past `log₂ y / K` turns at level `y`, while it rides within `0.383/x` of the light cone, a fixed event pushed along the cone by its rest-mass rapidities. That no whole number does this is the escape half, open.
+
+**Triviality, and what it does not say.** `prefix_rapidity` is the logarithm of `prefix_product`; `periodic_stretch_cycle` is `word_dvd` with a size bound; the rest are limits, pigeonhole, `cycle_long` and `escape_deficit`. No range moves. **Not here:** `NoDivergence`.

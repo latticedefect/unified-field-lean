@@ -7081,3 +7081,11 @@ round. 21 theorems, standard axioms. On `unfold.html`, "Shell by shell": the bar
 
 **What it says.** What a projection of `E₈` sees beyond its dimension count is `Δ`. At a prime the departure from round is rotation over boost, `Δ`'s eigenvalue
 over `E₄`'s; Ramanujan's conjecture is a bound on every view.
+
+### 10.333 The 29th: frozen means descent, relativistically
+
+Tom: "frozen mean decesne releatistically down", "Start it". `Vendor/Whole/Dec29/CollatzWindow/Frozen.lean` (10 theorems, standard axioms; join 343).
+
+An open path's rapidity: `log x_k − log n = −(k log 2 − m log 3) + Σ_odd log (1 + 1/(3x_i))` (`prefix_rapidity`); the orbit is above its start exactly when the heat is paid by the rest mass (`above_start_iff`). A frozen start with a periodic word is a cycle (`periodic_word_cycle`): two starts that share a word of length `tK` differ by a multiple of `2^{tK}`. So a divergent orbit's word is never eventually periodic (`unbounded_word_aperiodic`) and cannot repeat for long at a low level (`unbounded_no_long_repeat`; sharp at `1 + 4^t`), and an orbit that never reaches 1 is a cycle of at least 2966 odd steps or such an aperiodic rider of the light cone (`escape_dichotomy`).
+
+**What it says.** Frozen and periodic comes back; an escape needs a word that never settles while it rides the light cone.
