@@ -38,6 +38,8 @@
 -- module Vendor/Whole/Dec29/FractalFabric/Cell.lean 1759a4e62d0000d4
 -- module Vendor/Whole/Dec29/FractalFabric/Clog.lean 89e5fa4b310c7cc2
 -- module Vendor/Whole/Dec29/FractalFabric/ClogCost.lean 9c1d3d5f6cd50bd7
+-- module Vendor/Whole/Dec29/FractalFabric/ClogString.lean 2e757424d3e6bf74
+-- module Vendor/Whole/Dec29/FractalFabric/ClogStringGrid.lean 9603e0a62746c465
 -- module Vendor/Whole/Dec29/FractalFabric/Count.lean fdb22017d1c08dc8
 -- module Vendor/Whole/Dec29/FractalFabric/Forget.lean c523054ede5cd2e7
 -- module Vendor/Whole/Dec29/FractalFabric/GiveBack.lean a3cf95157f844032
@@ -106,6 +108,12 @@
 'RH.Clog.clog_between' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Clog.both_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Clog.clog_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogString.string_is_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogString.coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogString.string_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogString.string_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogString.grid_string' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogString.string_price' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.noZeros_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.mix_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.strip_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -217,4 +225,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 16606 MB, largest Lean process 5788 MB, 3 s compiling, done
+memguard: lowest available 10860 MB, largest Lean process 6649 MB, 4 s compiling, done

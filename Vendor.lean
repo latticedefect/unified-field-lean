@@ -15785,6 +15785,8 @@ import Vendor.Whole.Dec29.FractalFabric.Drain
 import Vendor.Whole.Dec29.FractalFabric.Settle
 import Vendor.Whole.Dec29.FractalFabric.Clog
 import Vendor.Whole.Dec29.FractalFabric.ClogCost
+import Vendor.Whole.Dec29.FractalFabric.ClogString
+import Vendor.Whole.Dec29.FractalFabric.ClogStringGrid
 import Vendor.Whole.Dec29.WeilShtuka.SheafTower
 import Vendor.Whole.Dec29.WeilShtuka.WeilShtuka
 import Vendor.Whole.Dec29.WeilShtuka.EichlerHalfStep

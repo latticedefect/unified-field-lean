@@ -10075,3 +10075,42 @@ Tom: "the levels of the cycle might be relatvisistic", "prove it". `Vendor/Whole
 **What it teaches.** The two steps are boosts along two axes that meet at the light ray `∞`, the cusp. A word is a boost of rapidity `−Λ` about its loop point, and its corner `S` is the null rotation built up from the commutators, one quantum `2^j 3^a` per exchange; a cycle is a closed loop whose null rotation is integral. The light cone `Λ = 0` is never reached. On the sheet `Λ < 0` charged loops close (the negative-integer cycles), so the integrality of the null rotation is not a fact about charge, order or runs alone: a proof of the cycle half must use the time orientation `Λ > 0`. The levels behave as `γ²`: each odd level carries rapidity `≈ 1/(3x)`, a cycle's least level is of order `1/Λ` (`least_bracket`), and an escape stays within `C/x` of the light cone at level `x` (`γ²(1 − v) → ½`).
 
 **Triviality, and what it does not say.** §1 and §2 are `2 × 2` and affine computations; `patGap_ge`, `sorted_gap`, `patGap_swap` are inductions on the word; `cycle_iff_nullTurn` is `pattern_cycle_iff` with `S + D = W + 2^K − 2^m`; the past-sheet loops are evaluations; `cycle_rapidity` is the logarithm of `heat_product`; `escape_deficit` is `second_law_least` with `log (1 + t) ≤ t`. No range moves. **Not here:** that a charged loop on the future sheet never has integral null rotation (the charged twist above 2965 odd steps); `NoDivergence`.
+
+## 329. Clogs make the string: the flux string is the parity of the clogs, its cost grows with its area at every coupling, and on long blocks it is twice their number, 2026-12-29
+
+Tom: "Clogs make string / Test whether clogs along a long block give the flux string its cost, then try to prove it".
+Lean: `Vendor/Whole/Dec29/FractalFabric/{ClogString, ClogStringGrid}.lean`, `RH.ClogString`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of both. Not checked by a second reader. The test is a Monte Carlo (`compute/clog_string.py`), not Lean and not a proof.
+
+**What was there**, used by name. The two flux levels of a box as half the sum and half the difference of two partition functions (`RH.ToricCode.seam_levels`, `RH.OneBox.fluxZ`, `noFluxZ`); that the seam may stand at any place (`wordZ_planeSeam`, on `L⁴`); links turned to their negatives (`cs`, `cs_mul_cs_mul`); the price of the clog (`RH.Clog.clog_weight`, §324). §244 has, on `l² × a × t` with one unit of flux through `l²`, the ratio `tanh(β l²)` between the two electric fluxes for one step in time, whatever `a`. Not there: that it falls with `a`, and what a clog has to do with it.
+
+**The test.** Blocks `2² × a × T`, one unit of flux through the small sheet, the flux through the long sheet free. Each block is run down the slope of its action for a while, which leaves the clogs.
+- **They can be counted.** The action left stands at whole multiples of `7.0`, the price of one clog on such a block. In every run at `β ≥ 2.2` at least `99.8%` of the blocks have an odd number of clogs exactly where the string's sign is `−1`.
+- **Their number sets the cost** where they are rare. `F` is what the string costs over the length `T`, `n` the mean number of clogs left:
+
+| `a`, `T` | `β` | `F` | `2n` |
+|---|---|---|---|
+| `2`, `4` | `2.5` | `0.133(13)` | `0.09(5)` |
+| `2`, `8` | `2.5` | `0.204(23)` | `0.17(6)` |
+| `2`, `16` | `2.5` | `0.415(24)` | `0.40(10)` |
+| `4`, `8` | `2.5` | `1.10(10)` | `0.88(15)` |
+| `2`, `16` | `2.8` | `0.045(9)` | `0.04(3)` |
+| `4`, `8` | `2.8` | `0.166(22)` | `0.13(6)` |
+
+- `F` grows with `T`, and it falls by a factor of about `e⁶` to `e⁷` for each unit of `β`: the clog's price, less a power of `β`. At `β = 2.2` and below the count after running down is a quarter to two fifths too low, since pairs of clogs are lost on the way. Short sides of `4` were tried and gave too few turns to say anything.
+
+**Proved**, for a closed block with any four sides `N₀, N₁, N₂, N₃`, any signs on its faces and every `β ≥ 0`. A sign `−1` on all `N₀N₁` faces over one place of the long sheet is a clog of the thinnest kind.
+- **`Zs_move`**, **`Zs_parity`**: such a clog moves from place to place at no cost, and two of them undo each other. Only the parity of their number counts.
+- **`string_is_parity`**: let the clogs come and go freely. The share of the string, `(even − odd)/(even + odd)`, is the mean of `(−1)` to the number of clogs. Nothing else enters.
+- **`coins`**: with the links held the places are independent coins.
+- **`string_area`**: so the string's share is at most `tanh(β N₀N₁)` to the power `N₂N₃`, its area. **`string_cost`**: at most `exp(−N₂N₃ e^{−2βN₀N₁})`. At every coupling, however stiff, the string costs at least `e^{−2βN₀N₁}` for each unit of its area, along the block and in time alike.
+- **`grid_string`**: the same for the tree's `fluxZ` and `noFluxZ` on `(ℤ/L)⁴`.
+- **`twisted_even_odd`**, **`string_price`**: with one unit of flux in the box `L⁴` the string is set apart by the clog of §324 and nothing else, and its share is below `1` by at least `m e^{−π²β}` and at most `C e^{−(2 − ε)β}`.
+
+**What it teaches.** The string is not a thing beside the clogs. It is their count, odd or even. A clog anywhere on the sheet that the string sweeps turns its sign, the places are independent once the links are given, and signs that turn independently lose the memory of the string at a fixed rate for each place. That is why it costs in proportion to its area. In Tom's picture: the fabric clogs here and there, and a flux that has to pass pays for each place where it could.
+
+**What it is not.**
+- Not a string on the whole of `ℤ⁴`. The cost for each unit of area is `e^{−2β}` to the area of the short sheet, and falls to nothing as that grows. For a short sheet of fixed size there is a string at every coupling; that quasi two-dimensional systems of this kind confine is known (Durhuus and Fröhlich, 1980, from memory).
+- The bound uses the thinnest clog, which costs `2N₀N₁`, and not the thick one at `π²`. For short sides of `3` and more the thick one is cheaper. To have the area with the thick clog's price is **open**, and is what would let the short sheet grow.
+- That the lumps come and go independently is measured, not proved.
+
+**Triviality.** `string_is_parity` is the sum over the patterns of signs, once `Zs_parity` is known. `string_area` is `|sinh y| ≤ tanh c · cosh y` at each place under the integral.

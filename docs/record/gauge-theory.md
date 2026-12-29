@@ -117,6 +117,14 @@ twisted action lies between `2` and `π²` (`RH.Clog.clog_between`): a block nev
 size (`clog_weight`). Computed, the least cost is `7.841`, `9.661`, `9.799` at the sides `2`, `3`, `4`, and on a long block the clog is a lump as
 wide as the short sides (`compute/crossed_flux.py`). That the cost tends to `π²`, and that such clogs make the gap, are open.
 
+**Clogs make the string.** On a closed block with any four sides, at every coupling, the share of the electric flux string is the mean of `(−1)`
+to the number of clogs on the sheet it sweeps (`RH.ClogString.string_is_parity`), a clog being a sign on all faces over one place. With the
+links held the places are independent coins (`coins`), so the share is at most `tanh(β N₀N₁)` to the area `N₂N₃` of the sheet (`string_area`): the
+string costs at least `e^{−2βN₀N₁}` for each unit of its area, `N₀N₁` the area across it (`string_cost`; for the tree's flux levels on `(ℤ/L)⁴`,
+`grid_string`). With one unit of flux in the box `L⁴` its cost closes as `β` grows at a rate between `2` and `π²` (`string_price`). A Monte Carlo
+on blocks `2² × a × T` finds the lumps countable, their parity the sign of the string, and the cost twice their number where they are rare
+(`compute/clog_string.py`). The bound falls away as the area across the string grows, so this is not a string on `ℤ⁴`.
+
 **The continuum.** The gap in lattice units has to fall no faster than the spacing. That is a statement on one box, that its cost follows
 the running coupling (`RunBound`). With it there is a small box of fixed physical size, a gap in physical units on every large torus, and
 with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `gap_in_units_su2`, `start_to_finish_su3`).
