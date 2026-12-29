@@ -301,6 +301,8 @@ that fold on the Wick line while it keeps the two golden sides apart (`wick_twic
 Why a mode with a sign should hold no share of light's coupling is put in, not derived, and 137 is not the measured
 number.
 
+*The paragraphs from here to the end of this section are speculative and exploratory (Tom 2026-12-29): the theorems are proved; their reading as α, light, a share of the coupling or a force is a guess, not a result.*
+
 **Drums and walls.** A pattern on the 144 pairs of contacts is pinned at a contact when it is zero on the pair that
 goes back (`c, c`) and on the pair that goes straight through (`c, −c`). The cube's 48 moves split the patterns into ten
 kinds of dimensions `5, 3, 2, 2, 16, 8, 27, 21, 30, 30`, and every pattern is the sum of its ten parts

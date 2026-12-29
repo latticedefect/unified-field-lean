@@ -2417,6 +2417,8 @@ here. Odd characters (Mathlib's odd Hurwitz kernel, `θ` with an `n`) are not do
 
 ## 52. The seed: ten glued triangles, shell 55, spin `11/2`, and the fold as the Wick turn done twice, 2026-12-27
 
+**Speculative, exploratory** (Tom 2026-12-29: "I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr"): the theorems are proved; their reading as α, light, a share of the coupling or a force is a guess, not a result.
+
 Tom: "with the glugin of the amplituide of hedron do we get the 55, 144 from shellings?", "can you figure it out gemoetrically mathematically", "if this is the central
 seed.. does it give 144 modes and 7 are blocked", "along the 111 path?", "Spin = N-1/2", "that should be the wick rotation but folding and split the frobiues part to
 communicate", "prove it in lean and wire it". Lean: `Vendor/Whole/Dec27/SeedShell/`, `RH.SeedShell`, 37 theorems with `#print axioms`, standard.
@@ -8090,6 +8092,8 @@ five and six points, which do not factor; `k = 10` carries `Δ`).
 
 ## 259. Drums and walls: of the 144 pair patterns, 36 are pinned at the walls, and 7 of those are standing waves, 2026-12-29
 
+**Speculative, exploratory** (Tom 2026-12-29: "I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr"): the theorems are proved; their reading as α, light, a share of the coupling or a force is a guess, not a result.
+
 Tom: "or windows drums walls to transmit"; "Prove the 36". `Vendor/Whole/Dec29/DrumWalls/DrumWalls.lean`, `RH.DrumWalls`, 39 theorems in `Axioms.lean`, standard, built under memguard. Shown on the jitterbug page (unfold.html), panel 7, computed in the browser from the same definitions.
 
 **What was there.** `contacts`, `Move`, `move`, `sgn`, `ring48`, `ringing_seven` (`144 − 7 = 137` by the character formula, not proved to count patterns), `signed_never_straight` (`RH.TwelveRound`); `norm_eleven_ncard`, `vertex_contact` (`RH.SeedShell`); the harmonic count in `RH.OneUnit` noting that the two- and three-fold types `E_u`, `T₁g` vanish at the contacts too (35, outside Lean).
@@ -8105,6 +8109,8 @@ Tom: "or windows drums walls to transmit"; "Prove the 36". `Vendor/Whole/Dec29/D
 **Triviality, and what it does not say.** The finite checks are kernel `decide` over 48 moves and 144 pairs; the content proved by hand is that they mean what is said (projections, ranks by trace, completeness, vanishing at the walls for every pattern of a kind, standing waves). That the ten characters are the irreducible ones is not used. **Not here:** why a standing wave with nodes at the walls carries no share of the coupling; the measured 137.036.
 
 ## 260. Why nodes block: a pattern pinned at the walls hands nothing to the neighbours, and that blocks 36, not 7, 2026-12-29
+
+**Speculative, exploratory** (Tom 2026-12-29: "I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr"): the theorems are proved; their reading as α, light, a share of the coupling or a force is a guess, not a result.
 
 Tom: "Why nodes block. Prove from the tree that a standing wave pinned at the walls carries no share of the coupling". `Vendor/Whole/Dec29/DrumWalls/NodesBlock.lean`, `RH.DrumWalls`, 11 theorems (50 with 259's in `Axioms.lean`), standard, built under memguard. On unfold.html, panel 7.
 
@@ -8149,6 +8155,8 @@ Stop at the first `j` with `a_j < 1/16`. Every step before it starts at `a ≥ 1
 
 ## 261. The billiard's shears turn the cell: each carries the stage `t` to `1/t`, and at the cuboctahedron they are the cube's 24 turns, fixing seven, 2026-12-29
 
+**Speculative, exploratory** (Tom 2026-12-29: "I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr"): the theorems are proved; their reading as α, light, a share of the coupling or a force is a guess, not a result.
+
 Tom: "Prove the shear. Lean: the billiard's two shears turn the contacts as the cube's 24 turns, fixing that seven"; then, while it ran, "you do realize the geometry changes with every cycle it goes up", "no I'm just saying it changes". `Vendor/Whole/Dec29/DrumWalls/ShearTurns.lean`, `RH.DrumWalls`, 45 theorems (95 in the folder's `Axioms.lean`), standard, built under memguard. On unfold.html, panel 7.
 
 **What was there.** `shT`, `shR`, `Am`, `Pm`, `cq` (`RH.DedekindSum`, `RH.GravityLaw.ClassicalLimit`); `cq_floor`, `turns_Pm`, `era_dedekind`, `ghys_dedekind` (233, 235, 236); `stretch`, `moveR`, `stretch_move`, `stretch_stage`, `jitterbug_half_turn` (the jitterbug's mirror is a half-turn, `t · P(1/t)`); 259 and 260. My earlier "the twist is the shear" was a Python run (Tom: "that was a bullshit simulation"); this replaces it.
@@ -8187,6 +8195,8 @@ Lean: `Vendor/Whole/Dec29/TwistedTorus/{Rate, OneSite, Tree, NearFlat, Expand, E
 **What it teaches.** Weak coupling at a fixed box is a power of `β` deep and no more: every estimate here is polynomial in `m`, and the expected length is exponential in `β`. To go further the coupling must be allowed to run from one `l` to the next; no sharper constant in this argument reaches it.
 
 ## 263. The shears out through the shells: 1, 3, 5 on 12, 42, 92 sites, and the 147 nodes as the 144 pairs and three, 2026-12-29
+
+**Speculative, exploratory** (Tom 2026-12-29: "I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr"): the theorems are proved; their reading as α, light, a share of the coupling or a force is a guess, not a result.
 
 Tom: "Up the shells. Follow the shears out through the close packing's shells, 12, 42, 92, and count what each fixes". `Vendor/Whole/Dec29/DrumWalls/ShellShears.lean`, `RH.DrumWalls`, 37 theorems (132 in the folder's `Axioms.lean`), standard, built under memguard. On unfold.html, panel 7, with a table computed in the browser.
 
@@ -8306,6 +8316,8 @@ Lean: `Vendor/Whole/Dec29/TwistedTorus/{FluxFree, RunChain, Running}.lean`, `RH.
 **What it teaches.** Neither half of the statement sees a mass alone. The doubling is true of light at weak coupling and the start is true of light at strong coupling. Together they are false of light, because its flux does not know the length. So a proof of the step has to break exactly where compact light changes phase: it must use, at every coupling between `1/8` and the weak end, something that the group's turns do and an angle does not.
 
 ## 266. Light and mass in the 0.036: the level-167 coupling split into the photon's share, the mass modes' share and the 1/240, 2026-12-29
+
+**Speculative, exploratory** (Tom 2026-12-29: "I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr"): the theorems are proved; their reading as α, light, a share of the coupling or a force is a guess, not a result.
 
 Tom: "it is the probability of a electrons emitting or absorbing a energy photon so it has to be relative to the lattice light mode vs. the mass mode and the duty cycle"; "Split light and mass. Lean: split the tree's 0.036 into the photon's share, the mass modes' share and the 1/240". `Vendor/Whole/Dec29/LightMass/LightMass.lean`, `RH.LightMass`, 10 theorems in `Axioms.lean`, standard, built under memguard. On unfold.html, panel 7, with the table computed in the browser from `B₂(167)`.
 

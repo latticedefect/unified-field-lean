@@ -3,6 +3,8 @@ import Vendor.Whole.Dec27.SeedShell.Seed
 /-!
 # Drums and walls: of the 144 pair patterns, 36 are pinned at the walls, and 7 of those are standing waves
 
+**Status: speculative and exploratory** (Tom, 2026-12-29: "I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr"). The theorems below are proved mathematics; every reading of them as `α`, light, a share of the coupling or the electromagnetic force is a guess, not a result.
+
 Tom, 2026-12-29: "or windows drums walls to transmit"; "Prove the 36".
 
 **What the tree had**, used here by name: the twelve contacts of a cell of the close packing (`RH.TwelveRound.contacts`), the cube's 48 moves on them

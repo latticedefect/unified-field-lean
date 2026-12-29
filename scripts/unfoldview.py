@@ -173,6 +173,9 @@ table.cd th{{color:var(--muted);font-weight:600}}
 </section>
 <section id="dw-s">
   <h2>7. Drums and walls: 144 pairs, 36 pinned, 7 standing</h2>
+  <p class="lede"><b>Speculative and exploratory.</b> Tom, 29 December 2026: &quot;I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr&quot;. Every theorem named in this panel is proved
+  in Lean, as mathematics about the cube's turns, the close packing and the level-167 network. What it is taken to mean for α, for light or for the electromagnetic force is
+  a guess, not a result, and none of it reaches the measured 137.035999.</p>
   <p class="lede">At the cuboctahedron, the jitterbug's resting cell, a ripple comes in at one of the twelve contacts and goes out at one: 12 × 12 = 144 ways, the
   same 144 that Frobenius at 11 counts in the icosians (<a href="../../Vendor/Whole/Dec29/DrumWalls/DrumWalls.lean">frobenius_pairs</a>). Going back out where it came in
   is bouncing off the wall; going out at the opposite contact is going straight through. A pattern is <b>pinned</b> when it is zero on both.
@@ -233,7 +236,7 @@ table.cd th{{color:var(--muted);font-weight:600}}
               '<span class="mono">Definitions/Def_RH_Tower_FillM8.lean</span> through <span class="mono">scripts/cuspview.py</span>. Everything else is computed '
               'in the browser from its definition. Statuses: <span class="mono">dag/routes.jsonl</span> and <span class="mono">dag/intake_graph.jsonl</span>.')
     out = RL.page('unfold.html', 'Derived: the jitterbug, the swaps, E₈', [('one-s', 'The doubling'), ('jit-s', 'Jitterbug'), ('quad-s', 'Swaps'), ('e8-s', 'E₈ and torus'),
-                                                                             ('sph-s', 'Spheres'), ('cd-s', 'C H O'), ('flow-s', 'Flow'), ('dw-s', 'Drums'), ('lean-s', 'Record')],
+                                                                             ('sph-s', 'Spheres'), ('cd-s', 'C H O'), ('flow-s', 'Flow'), ('dw-s', 'Drums (exploratory)'), ('lean-s', 'Record')],
                   body, footer, blob, open(P('scripts', 'unfoldview.js'), encoding='utf-8').read() + '\n' + open(P('scripts', 'drumwalls.js'), encoding='utf-8').read())
     with open(P('dag', 'viewer', 'unfold.html'), 'w', encoding='utf-8') as f:
         f.write(out)

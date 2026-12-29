@@ -4,6 +4,8 @@ import Vendor.Whole.Dec29.DedekindSum.Formula
 /-!
 # The billiard's shears turn the cell: each shear carries the stage `t` to `1/t`, and at the cuboctahedron they are the cube's 24 turns, fixing seven
 
+**Status: speculative and exploratory** (Tom, 2026-12-29: "I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr"). The theorems below are proved mathematics; every reading of them as `α`, light, a share of the coupling or the electromagnetic force is a guess, not a result.
+
 Tom, 2026-12-29: "Prove the shear. Lean: the billiard's two shears turn the contacts as the cube's 24 turns, fixing that seven"; "you do realize the geometry changes with every
 cycle it goes up"; "no I'm just saying it changes".
 

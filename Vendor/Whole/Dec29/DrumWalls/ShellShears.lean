@@ -4,6 +4,8 @@ import Vendor.Whole.Dec24.PlaneJoins.CascadeSpins
 /-!
 # The shears out through the shells: what they leave in place on 12, 42 and 92 points, and the 147 nodes as the 144 pairs and three
 
+**Status: speculative and exploratory** (Tom, 2026-12-29: "I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr"). The theorems below are proved mathematics; every reading of them as `α`, light, a share of the coupling or the electromagnetic force is a guess, not a result.
+
 Tom, 2026-12-29: "Up the shells. Follow the shears out through the close packing's shells, 12, 42, 92, and count what each fixes".
 
 **What the tree had**, used here by name: the cuboctahedra of the close packing, `RH.PlaneJoins.inCuboct`, with `1, 13, 55, 147` sites and so shells of `1, 12, 42, 92`

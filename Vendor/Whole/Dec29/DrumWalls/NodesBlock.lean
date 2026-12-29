@@ -3,6 +3,8 @@ import Vendor.Whole.Dec29.DrumWalls.DrumWalls
 /-!
 # Why nodes block: a pattern pinned at the walls hands nothing to the neighbours, and that blocks 36, not 7
 
+**Status: speculative and exploratory** (Tom, 2026-12-29: "I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr"). The theorems below are proved mathematics; every reading of them as `α`, light, a share of the coupling or the electromagnetic force is a guess, not a result.
+
 Tom, 2026-12-29: "Why nodes block. Prove from the tree that a standing wave pinned at the walls carries no share of the coupling".
 
 **The share, from the tree.** Tom's rule of 2026-12-13 (`RH.ExchangeCoupling`): the coupling is the exchange between neighbours. A cell of the close packing exchanges with

@@ -4,6 +4,8 @@ import Vendor.Whole.Dec26.ScratchAlpha.SelfAdjust
 /-!
 # The level-167 coupling split: the photon's share, the mass modes' share and the `1/240`
 
+**Status: speculative and exploratory** (Tom, 2026-12-29: "I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr"). The theorems below are proved mathematics; every reading of them as `α`, light, a share of the coupling or the electromagnetic force is a guess, not a result.
+
 Tom, 2026-12-29: "it is the probability of a electrons emitting or absorbing a energy photon so it has to be relative to the lattice light mode vs. the mass mode and the
 duty cycle"; "Split light and mass. Lean: split the tree's 0.036 into the photon's share, the mass modes' share and the 1/240".
 
