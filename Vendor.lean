@@ -15727,6 +15727,12 @@ import Vendor.Whole.Dec29.WeilES.Axioms.FourthMoment
 import Vendor.Whole.Dec29.WeilES.Axioms.TowerOne
 import Vendor.Whole.Dec29.WeilES.Axioms.EichlerShimura12
 import Vendor.Whole.Dec29.WeilES.Axioms.DeuringSelberg
+import Vendor.Whole.Dec29.DeuringCount.Halves
+import Vendor.Whole.Dec29.DeuringCount.KroneckerDegree
+import Vendor.Whole.Dec29.DeuringCount.Classes
+import Vendor.Whole.Dec29.DeuringCount.Axioms.Halves
+import Vendor.Whole.Dec29.DeuringCount.Axioms.KroneckerDegree
+import Vendor.Whole.Dec29.DeuringCount.Axioms.Classes
 import Vendor.Whole.Dec29.WeilModel.Setup
 import Vendor.Whole.Dec29.WeilModel.ChartPoints
 import Vendor.Whole.Dec29.WeilModel.Affine
