@@ -24,7 +24,10 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
 2. **A mass gap on the four-dimensional lattice, the same in every large volume, with explicit ranges and no hypothesis**: SU(2) for `β ≤ 11/25`, every
    SU(N) for `β ≤ 1/14` (`RH.PatchWide.uniformGap_wide`, `RH.SpectralWeight.uniformGap_fourteenth`). Gaps at strong coupling have been known in
    principle since Osterwalder and Seiler (1978); here one is checked by machine, uniform in the volume, with its constants. Weak coupling and the
-   continuum, which the Millennium problem asks for, are open. In two dimensions the gap holds at every coupling (`RH.TwoDTransfer.uniformGap2D`).
+   continuum, which the Millennium problem asks for, are open. In two dimensions the gap holds at every coupling (`RH.TwoDTransfer.uniformGap2D`). At
+   weak coupling, on a fixed twisted torus with one unit of 't Hooft flux, SU(2) has one gap for every long side (`RH.TwistedTorus.twisted_torus_gap`).
+   At strong coupling the lightest glueball weighs four links for every SU(N), and the confining string one quark link per unit of length, from both
+   sides, with one `β₀` for every `N ≥ 3` (`RH.ClosedLine.FullStep.mass_four_links`, `RH.ColourClimb.string_two_sides`, `tension_all_N`).
 3. **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
    (`RH.DensityFunctional.sign_eq_neg_one_pow_rank`); `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite (`curveL_one_ne_zero_iff_finite`); Szpiro's and
    Hall's conjectures and Lang's lower bound for the height, from abc and Alpöge's implications (`RH.FourRows.szpiro_of_abc`, `hall_of_abc`,
@@ -41,6 +44,7 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    - Ramanujan's and Kolberg's congruences for `τ`, from Ramanujan's differential equations; with them Lehmer's `τ(p) ≠ 0` at every prime outside three
      residue classes modulo `151653648384000`, and at every prime below `3.96 × 10¹⁴`, with no value of `τ` computed (`RH.LehmerClasses.tauZ_kolberg_mod`,
      `tau_ne_zero_of_not_inResidualClasses16384`, `lehmer_lt_396156469247999`).
+   - Mertens' second and third theorems, with the constant `γ` (`RH.MertensProd.mertens_second`, `mertens_log`).
    - Weil's point count `#E(𝔽_{pⁿ}) = pⁿ + 1 − αⁿ − βⁿ` for every `n`, with no bound of Hasse's assumed (`RH.CurveZeta.count_eq`); Jacobi's count of the
      sums of four squares, through the Hurwitz order (`RH.DLadder.Four.jacobi_four_squares`).
    - Deuring's count of elliptic curves over `𝔽_p` by trace, `(p − 1)/2 · H(4p − t²)` models of trace `t`, and the Kronecker–Hurwitz relation
@@ -50,7 +54,8 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      `RH.NiemeierClasses.niemeier`); the Leech lattice's 196560 shortest vectors in their three shapes (`RH.LeechLattice.leechMin_ncard`); Reed–Muller
      duality and minimum weight for every `r` and `m`, and Turyn's construction of the Golay code (`RH.CodeDescent.rm_dual`, `rm_minWeight`,
      `RH.Turyn.golay_from_tensor`).
-   - Steiner's and Simons's theorems: no Collatz loop with one or two runs of odd steps (`RH.Collatz.steiner`, `RH.Collatz.tworun_simons`); and the
+   - Steiner's and Simons's theorems: no Collatz loop with one or two runs of odd steps (`RH.Collatz.steiner`, `RH.Collatz.tworun_simons`); a cycle with
+     `r` runs has fewer than `(8·10¹³ · 3^r (r + 1))²` steps (`RH.Collatz.runs_cycle_bound`); and the
      kernel checks that every number up to a million reaches 1, so no nontrivial cycle has fewer than 2966 odd steps (`RH.CollatzWindow.verified_million`,
      `cycles_million`).
    - Ghys's theorem for the cosmological billiard: a closed orbit, as a knot in the three-sphere, links the trefoil by the alternating sum of its eras'
@@ -64,6 +69,11 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    - Weyl's law on the modular surface, with an explicit error term (`RH.GravityLaw.WeylLaw.table_weyl_law`).
    - Penrose's theorem of 1959: a moving sphere still looks round, because a change of observer moves the sky by a Möbius map
      (`RH.PenroseSky.ball_stays_round`).
+   - Gauss's linking integral of two closed curves is a whole number, also with corners; it jumps by one when the curves cross cleanly, and it is half the
+     signed crossings of a drawing; any two circles of Hopf's fibration link once (`RH.HopfLink.gauss_whole`, `RH.HopfLink.Crossing.jump`,
+     `RH.HopfLink.crossing_half`, `RH.HopfLink.hopf_linked`).
+   - Every point of the amplituhedron has exactly `k` sign flips, for `m = 2` and `m = 4`, and so do its dual twistors (`RH.ArkaniHamedJoin.flips_two`,
+     `flips_four`, `RH.AmplituhedronParity.consecutiveFlips`).
    - The Tomboulis–Yaffe inequality for every gauge group with a scalar centre element (`YangMills.KanazawaEndgame.tomboulis_yaffe`); the published
      closing step fails for the quaternion group, and the proof here stops one doubling earlier.
 6. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
@@ -80,7 +90,7 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    - an answer to a question of Hartnoll and Yang: the local factors of an odd Hecke wave never glue to one global character
      (`RH.BilliardBound.HeckeWave.no_global_character`).
 7. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
-   (`RH.PrimesInAP.psiAP_bound_uniform`); square-root cancellation in the Frobenius traces of every elliptic curve over ℚ
+   (`RH.PrimesInAP.psiAP_bound_uniform`); the same in every number field, `|ψ_K(x) − x| ≤ C √x log² x` (`RH.NFExplicit.psiBoundK_all`); square-root cancellation in the Frobenius traces of every elliptic curve over ℚ
    (`RH.CurveExplicit.curve_trace_sum_bound`); Mills' theorem, with Mills' constant (`RH.FormalConjectures.mills_exists`, `mills_exists_least`); and
    Formal Conjectures' Fermat–Catalan, Darmon–Granville, Beal, Erdős 393 and Erdős 977 for factorials, word for word as they state them
    (`Vendor/Whole/Dec29/FormalConjectures/`).
