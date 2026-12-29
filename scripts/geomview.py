@@ -77,6 +77,7 @@ YMN = 'intake/raw/plans_2026-11-17/ym_gap_newer/'   # the Yang–Mills intake: t
 HSL, HSO, HUR = [YMN + 'HalfStepLetters.lean'], [YMN + 'HalfStepOperators.lean'], [YMN + 'HurwitzOrder.lean']
 HAWK = ['Vendor/Whole/Nov16/HawkingPage.lean', 'intake/raw/plans_2026-11-16/hawking_page/HawkingPage.lean']
 MIDPT = ['intake/raw/plans_2026-11-16/modular_bootstrap/Midpoint.lean']
+QK = 'Vendor/Whole/Dec23/QueensKerr/'   # the Myers–Perry holes: Tom 2026-12-29, "I want to see the higher dimensions kerr's represented", "in 3d would be nice"
 LOCATE = {
     **{'YangMills.HalfStepLetters.' + t: HSL for t in ['symTr_scale', 'counts', 'low_spins', 'spin_three', 'spin_four', 'spin_five', 'spin_six', 'spin_seven',
                                                     'odd_spins', 'sum_zero', 'letter_values', 'ramanujan_checked']},
@@ -103,6 +104,18 @@ LOCATE = {
                                              'rh_iff_confined_rungs', 'riemannHypothesis_of_confined_rungs',
                                              'hagedorn_rung_definite']},
     **{'RH.Bootstrap.Midpoint.' + t: MIDPT for t in ['poissonK_twist', 'prograde_retrograde', 'euler_pair', 'term_lower']},
+    **{'RH.QueensKerr.' + t: [QK + 'MyersPerry.lean'] for t in ['myersPerry_slice', 'mpSlice_kerr', 'mpHor_eq', 'mpHor_totalCurvature',
+                                                                'tendsto_gaussK_mpHor', 'mpHor_embeds_iff']},
+    **{'RH.QueensKerr.' + t: [QK + 'MyersPerryErgo.lean'] for t in ['mpSlice_dt_iff', 'mpErgo_totalCurvature', 'mpErgo_totalCurvature_extremal',
+                                                                    'tendsto_gaussK_mpErgo_extremal', 'mpErgo_kerr', 'cell_mass', 'cell_horizon', 'cell_ergo']},
+    # the twist as the light cones' and the flip (Tom 2026-12-29: "isn't the light cone twist needed and the inovlaution")
+    **{'RH.KerrComplexTime.' + t: ['Vendor/Whole/Nov07/KerrComplexTime.lean'] for t in ['complex_surface_gravity', 'foldKerr_phase', 'omega_div_kappa',
+                                                                                     'kappa_sq_add_omega_sq', 'rotation_periodic', 'foldKerr_kappa', 'boost_mul']},
+    **{'YangMills.SurfaceGravity.' + t: ['Vendor/Whole/Nov17/YmGapNewer/SurfaceGravity.lean'] for t in ['boost_lightcone', 'boost_flip', 'boost_shell']},
+    'RH.LightCone.re_half_iff_confined': ['Vendor/Whole/Nov16/LightCone.lean'],
+    'RH.QueensKerr.ergoRad_spec': [QK + 'StaticLimit.lean'],
+    **{'RH.QueensKerr.' + t: [QK + 'RungDimension.lean'] for t in ['partner_planes', 'partner_extremal', 'partner_horizon', 'partner_omega',
+                                                                   'partner_cold', 'partner_mass', 'partner_pole', 'cell_rung']},
 }
 
 
@@ -681,7 +694,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>Groups and geometry</h1>
-  <nav class="sec"><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#wl-s">Wilson loops</a><a href="#pr-s">Prolate</a><a href="#touch-s">Touch angle</a><a href="#hp-s">Phases</a><a href="#tw-s">Twist</a><a href="#hs-s">Half-steps</a><a href="#yt-s">Torus doubling</a><a href="#yb-s">Hecke doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
+  <nav class="sec"><a href="#col-s">Collapse</a><a href="#e8-s">ζ on E8</a><a href="#walk8-s">Photon walk</a><a href="#fan-s">Fan</a><a href="#kerr3-s">Kerr rungs 3D</a><a href="#mp3-s">Higher dimensions 3D</a><a href="#ergo-s">Ergospheres touch</a><a href="#wl-s">Wilson loops</a><a href="#pr-s">Prolate</a><a href="#touch-s">Touch angle</a><a href="#hp-s">Phases</a><a href="#tw-s">Twist</a><a href="#hs-s">Half-steps</a><a href="#yt-s">Torus doubling</a><a href="#yb-s">Hecke doubling</a><a href="#hod-s">Hodge index</a><a href="#spin-s">Walk home</a><a href="#home-s">Window space</a><a href="#gold-s">Golden sheets</a><a href="#wick-s">Wick</a><a href="#walk-s">Walk angle</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
@@ -847,6 +860,44 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   </div>
   <div class="stats" id="k3-stats" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
   <p class="note" id="k3-note"></p>
+</section>
+
+<section id="mp3-s">
+  <h2>The rungs in higher dimensions: the Myers–Perry partners, in 3D</h2>
+  <p class="lede">Each even rung D has a partner: the rotating black hole in D + 2 spacetime dimensions that turns in D/2 planes at once, all with the same spin
+  a = √(D − 1)/2 and with its horizon at r = ½, ζ's line. Its spin is the largest a hole with that horizon can have, so it is extremal and cold. Through the D/2 spin
+  planes, whichever direction you slice in, the hole looks the same: the same three-dimensional picture, whatever the dimension. That is what is drawn. Its horizon
+  is the same surface in every dimension, and it is the four-dimensional rung's own inner horizon, metric for metric. What changes as D grows is
+  the ergosurface, the boundary inside which nothing can stand still: it bulges further out at the equator and stays pinned to the horizon at the poles, and the hole
+  turns more slowly. At D = 6 the partner is the eight-dimensional cell, three planes. Press <b>Climb the dimensions</b>.
+  The twist is drawn below as the light cones themselves: the rotation tips every light cone forward, until at the ergosurface its back edge stands still and at
+  the horizon it closes onto the hole's own turning. At a horizon the boost (the surface gravity κ) and the twist (the turning Ω) are one complex number κ + iΩ:
+  the flip r ↦ 2M − r reverses the boost and keeps the twist's angle, and the partner keeps the twist and has no boost.</p>
+  <div class="card facts" id="mp3-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div><span class="seg" id="mp3seg"></span></div>
+    <div class="ctl"><label for="mp3s">spin a² / (D − 1)R² = <b id="mp3sv"></b></label><input id="mp3s" type="range" min="0.05" max="1" step="0.01" value="1"></div>
+    <button class="btn" id="mp3play" type="button">Climb the dimensions</button>
+    <button class="btn" id="mp3rev" type="button">Reverse the twist: t ↦ −t</button>
+  </div></div>
+  <div class="grid2">
+    <div class="chart"><h4>The hole in D + 2 dimensions, sliced through its spin planes</h4><div class="cap" id="mp3-cap"></div><div class="cvwrap" id="w-mp3a" style="cursor:grab"><canvas class="pc" id="c-mp3a"></canvas></div>
+      <div class="legend"><span><span class="sw" style="background:var(--c1)"></span>horizon r = R = ½ (the rung's inner horizon)</span><span><span class="sw" style="background:var(--muted)"></span>ergosurface</span>
+        <span><span class="sw" style="background:var(--ink)"></span>r = 0, radius a</span><span>both turn at Ω = a/(R² + a²): drag to turn the view</span></div></div>
+    <div class="chart"><h4>Its D/2 spin planes</h4><div class="cap" id="mp3b-cap"></div><div class="cvwrap" id="w-mp3b" style="cursor:grab"><canvas class="pc" id="c-mp3b"></canvas></div>
+      <div class="legend"><span>one ring per plane, each carrying a point turning at Ω; in D + 2 dimensions the planes are at right angles to one another, which three dimensions cannot show, so they are spread at equal angles</span></div></div>
+  </div>
+  <div class="stats" id="mp3-stats" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="chart"><h4>The twist is in the light cones: the equatorial plane, down the spin axis</h4><div class="cap" id="mp3c-cap"></div><div class="cvwrap" id="w-mp3c"><canvas class="pc" id="c-mp3c"></canvas></div>
+      <div class="legend"><span><span class="sw" style="background:var(--c2)"></span>where light from the dot can be a moment dt later</span><span><span class="sw" style="background:var(--c1)"></span>horizon; the arc is Ω dt</span>
+        <span><span class="sw" style="background:var(--muted)"></span>ergosurface</span><span><span class="sw" style="background:repeating-linear-gradient(90deg,var(--muted) 0 4px,transparent 4px 7px)"></span>inner horizon, below the partner's spin</span><span>radius drawn is r; each oval drawn to the same size</span></div></div>
+    <div class="chart"><h4>Boost and twist are one phase: κ + iΩ at the horizons</h4><div class="cap" id="mp3d-cap"></div><div class="cvwrap" id="w-mp3d"><canvas class="pc" id="c-mp3d"></canvas></div>
+      <div class="legend"><span><span class="sw" style="background:var(--c1)"></span>the four-dimensional rung's two horizons, on one ray; the moving dot is the flip</span><span><span class="sw" style="background:var(--c2)"></span>the partner: κ = 0, Ω = Ω₋</span>
+        <span><span class="sw" style="background:var(--muted)"></span>the hole drawn above, at the slider's spin</span></div></div>
+  </div>
+  <p class="note" id="mp3-twist"></p>
+  <p class="note" id="mp3-note"></p>
 </section>
 
 <section id="ergo-s">
@@ -1949,6 +2000,137 @@ for (const [wid, view, redraw] of [['w-k3a', K3A, null], ['w-k3b', K3F, () => dr
   wrap.addEventListener('pointermove', e => { if (!drag) return; view.yaw = drag.yaw + (e.clientX - drag.x) * 0.01; view.pitch = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01)); if (redraw) redraw(); });
   wrap.addEventListener('pointerup', () => { drag = null; wrap.style.cursor = 'grab'; }); }
 
+// ---------- the rungs' partners in D + 2 dimensions, in 3D (RH.QueensKerr: MyersPerry, MyersPerryErgo, RungDimension) ----------
+let MPD = 8, MPS = 1, MPPLAY = 0, MPREV = 1, MPA = {yaw: 0.55, pitch: 0.3}, MPB = {yaw: 0.3, pitch: 0.45};
+const mpOf = (D, s) => { const k = D / 2 - 1, R = 0.5, a = Math.sqrt(s * (2 * k + 1)) * R, B = R * R + a * a, mu = Math.pow(B, k + 1) / R;
+  const statF = r => r * r + a * a - mu * r / Math.pow(r * r + a * a, k);
+  const ergo = th => { const tg = a * a * Math.sin(th) ** 2; let lo = R, hi = 2 * R + 1; while (statF(hi) < tg) hi *= 2; for (let i = 0; i < 80; i++){ const m = (lo + hi) / 2; if (statF(m) < tg) lo = m; else hi = m; } return (lo + hi) / 2; };
+  const kap = ((2 * k + 1) * R * R - a * a) / (2 * R * B), om = a / B;
+  // the inner horizon: B^(k+1) − μr is convex in r, zero at R with slope 2Rκ·B^k·… > 0 below the extremal, positive at 0, so one root in (0, R)
+  const Dk = r => Math.pow(r * r + a * a, k + 1) - mu * r; let rin = R;
+  if (kap > 1e-9 && Dk(R * (1 - 1e-7)) < 0){ let lo = 0, hi = R * (1 - 1e-7); for (let i = 0; i < 90; i++){ const m = (lo + hi) / 2; if (Dk(m) > 0) lo = m; else hi = m; } rin = (lo + hi) / 2; }
+  return {k, R, a, B, mu, ergo, kap, om, rin, hpole: (R * R - 3 * a * a) / (B * B), tot: 4 * Math.PI * kap / Math.sqrt(kap * kap + om * om)}; };
+// the light cone at radius r on the equator, from mpSlice: ω = −g_tφ/g_φφ, and g_tφ² − g_tt g_φφ = (B^(k+1) − μr)/B^k.
+// Per unit dt the light reaches the oval centred ω ahead with angular half-width √(Δ/B^k)/g_φφ and, in ρ = √(r² + a²), radial half-width Δ/(B^k ρ √g_φφ).
+const mpCone = (h, r) => { const B = r * r + h.a * h.a, Bk = Math.pow(B, h.k), Dl = Math.max(0, B * Bk - h.mu * r), X = h.mu / (Bk * r), gpp = B + X * h.a * h.a;
+  return {rho: Math.sqrt(B), om: h.mu * h.a / (B * Bk * r + h.mu * h.a * h.a), wphi: Math.sqrt(Dl / Bk) / gpp, wrho: Dl / (Bk * Math.sqrt(B) * Math.sqrt(gpp)), gtt: X - 1}; };
+function drawMPA(time){
+  const {g, W} = setupCanvas('w-mp3a', 'c-mp3a', 520), c = W / 2, h = mpOf(MPD, MPS), P = proj3(MPA);
+  const req = h.ergo(Math.PI / 2), S = (W / 2 - 16) / (1.08 * Math.sqrt(req * req + h.a * h.a));
+  const to = (x, y, z) => { const q = P(x, y, z); return [c + S * q[0], c - S * q[1]]; };
+  const surf = (rOf, mer, par, phase, col, alpha, lw, dash) => { g.strokeStyle = col; g.globalAlpha = alpha; g.lineWidth = lw; g.setLineDash(dash || []);
+    for (let i = 0; i < mer; i++){ const ph = phase + i * TAU / mer; g.beginPath(); for (let j = 0; j <= 48; j++){ const th = Math.PI * j / 48, r = rOf(th), Rr = Math.sqrt(r * r + h.a * h.a) * Math.sin(th), [X, Y] = to(Rr * Math.cos(ph), Rr * Math.sin(ph), r * Math.cos(th)); j ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.stroke(); }
+    for (let i = 1; i <= par; i++){ const th = Math.PI * i / (par + 1), r = rOf(th), Rr = Math.sqrt(r * r + h.a * h.a) * Math.sin(th), z = r * Math.cos(th); g.beginPath(); for (let j = 0; j <= 72; j++){ const ph = phase + TAU * j / 72, [X, Y] = to(Rr * Math.cos(ph), Rr * Math.sin(ph), z); j ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.stroke(); }
+    g.globalAlpha = 1; g.setLineDash([]); };
+  const sp = 0.9 * time / 1000, blue = css('--c1'), mut = css('--muted'), ink = css('--ink');
+  { const [x1, y1] = to(0, 0, -1.5 * req), [x2, y2] = to(0, 0, 1.5 * req); g.strokeStyle = mut; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.setLineDash([]); }
+  const ER = []; for (let j = 0; j <= 48; j++) ER.push(h.ergo(Math.PI * j / 48)); const ergoAt = th => ER[Math.max(0, Math.min(48, Math.round(48 * th / Math.PI)))];
+  surf(ergoAt, 14, 4, MPREV * sp * h.om, mut, 0.42, 1);
+  if (h.rin < h.R - 1e-4) surf(() => h.rin, 10, 3, MPREV * sp * h.a / (h.rin * h.rin + h.a * h.a), mut, 0.6, 1, [3, 3]);
+  surf(() => h.R, 14, 5, MPREV * sp * h.om, blue, 0.9, 1.4);
+  { g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); for (let j = 0; j <= 80; j++){ const ph = TAU * j / 80, [X, Y] = to(h.a * Math.cos(ph), h.a * Math.sin(ph), 0); j ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.stroke(); }
+  const lab = (t, x, y, z, col) => { const [X, Y] = to(x, y, z); g.font = '600 11.5px ' + css('--sans'); g.lineWidth = 3; g.strokeStyle = css('--panel'); g.strokeText(t, X + 6, Y); g.fillStyle = col; g.fillText(t, X + 6, Y); };
+  lab(`${MPD + 2} dimensions, ${h.k + 1} plane${h.k ? 's' : ''}`, -1.0 * req, 0, 1.25 * req, ink);
+  lab('ergosurface', -1.02 * Math.sqrt(req * req + h.a * h.a), 0, 0.32 * req, mut); }
+function drawMPB(time){
+  const {g, W} = setupCanvas('w-mp3b', 'c-mp3b', 520), c = W / 2, h = mpOf(MPD, MPS), P = proj3(MPB), n = h.k + 1, S = (W / 2 - 18) / 1.15;
+  const to = (x, y, z) => { const q = P(x, y, z); return [c + S * q[0], c - S * q[1]]; }, sp = 0.9 * time / 1000, blue = css('--c1');
+  for (let i = 0; i < n; i++){ const tilt = n === 1 ? 0 : (Math.PI / 2) * i / (n - 1), az = i * Math.PI / Math.max(1, n);
+    const pt = ph => { const x = Math.cos(ph), y = Math.sin(ph), y2 = y * Math.cos(tilt), z = y * Math.sin(tilt); return [x * Math.cos(az) - y2 * Math.sin(az), x * Math.sin(az) + y2 * Math.cos(az), z]; };
+    g.strokeStyle = blue; g.globalAlpha = 0.25 + 0.6 / n; g.lineWidth = 1.3; g.beginPath(); for (let j = 0; j <= 72; j++){ const [X, Y] = to(...pt(TAU * j / 72)); j ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.stroke(); g.globalAlpha = 1;
+    const [X, Y] = to(...pt(MPREV * sp * h.om * 4 + i * 0.9)); g.fillStyle = blue; g.beginPath(); g.arc(X, Y, 4, 0, TAU); g.fill(); }
+  g.font = '600 12px ' + css('--sans'); g.fillStyle = css('--ink'); g.fillText(`${n} plane${n > 1 ? 's' : ''}, one rate Ω = ${h.om.toFixed(3)}`, 10, 18); }
+function drawMPC(){
+  const {g, W} = setupCanvas('w-mp3c', 'c-mp3c', 520), c = W / 2, h = mpOf(MPD, MPS);
+  const re = h.ergo(Math.PI / 2), span = re - h.R, rs = [0.12, 0.5, 1, 1.8].map(f => h.R + f * span), rout = h.R + 2.05 * span;
+  const S = (W / 2 - 14) / rout, L = 0.058 * W;   // drawn radius is r; every oval drawn to the same reach L px
+  const xy = (r, ph) => [c + S * r * Math.cos(ph), c - S * r * Math.sin(ph)];
+  const blue = css('--c1'), pink = css('--c2'), mut = css('--muted'), ink = css('--ink');
+  const circ = (r, col, lw, dash) => { g.beginPath(); g.arc(c, c, S * r, 0, TAU); g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash || []); g.stroke(); g.setLineDash([]); };
+  g.beginPath(); g.arc(c, c, S * re, 0, TAU); g.arc(c, c, S * h.R, 0, TAU, true); g.fillStyle = css('--band'); g.fill();
+  circ(re, mut, 1.2); if (h.rin < h.R - 1e-4) circ(h.rin, mut, 1, [3, 3]); circ(h.R, blue, 1.8);
+  g.fillStyle = ink; g.beginPath(); g.arc(c, c, 2.5, 0, TAU); g.fill();
+  for (let i = 0; i < 8; i++){ const ph0 = Math.PI / 2 + i * TAU / 8;
+    for (const r of rs){ const q = mpCone(h, r), wr = q.wrho * q.rho / r, reach = Math.max(wr, r * (q.om + q.wphi)), dt = L / (S * reach), phc = ph0 + MPREV * q.om * dt;
+      g.beginPath(); for (let j = 0; j <= 56; j++){ const al = TAU * j / 56, [X, Y] = xy(r + wr * dt * Math.cos(al), phc + q.wphi * dt * Math.sin(al)); j ? g.lineTo(X, Y) : g.moveTo(X, Y); }
+      g.closePath(); g.globalAlpha = 0.25; g.fillStyle = pink; g.fill(); g.globalAlpha = 1; g.strokeStyle = pink; g.lineWidth = 1.3; g.stroke();
+      const [X0, Y0] = xy(r, ph0); g.fillStyle = ink; g.beginPath(); g.arc(X0, Y0, 2.6, 0, TAU); g.fill(); }
+    const dth = L / (S * h.R), ph1 = ph0 + MPREV * dth; g.strokeStyle = blue; g.lineWidth = 2.4; g.beginPath();
+    for (let j = 0; j <= 16; j++){ const [X, Y] = xy(h.R, ph0 + MPREV * dth * j / 16); j ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.stroke();
+    const [Xa, Ya] = xy(h.R, ph1), tx = -Math.sin(ph1) * MPREV, ty = -Math.cos(ph1) * MPREV; g.fillStyle = blue; g.beginPath();
+    g.moveTo(Xa + 6 * tx, Ya + 6 * ty); g.lineTo(Xa - 3.5 * ty, Ya + 3.5 * tx); g.lineTo(Xa + 3.5 * ty, Ya - 3.5 * tx); g.closePath(); g.fill(); }
+  g.font = '600 11.5px ' + css('--sans'); g.fillStyle = mut; g.fillText(MPREV > 0 ? 'turning anticlockwise' : 'twist reversed: turning clockwise', 10, 18); }
+function drawMPD(time){
+  const {g, W} = setupCanvas('w-mp3d', 'c-mp3d', 520), c = W / 2, S = (W / 2 - 16) / 1.28, D = MPD, h = mpOf(MPD, MPS);
+  const to = (x, y) => [c + S * x, c - S * y], blue = css('--c1'), pink = css('--c2'), mut = css('--muted'), ink = css('--ink');
+  const y = 0.5 * Math.log(D - 1), km = Math.tanh(y), om = MPREV / Math.cosh(y), rr = 1 / (D - 1);   // κ₋ = tanh y = (D − 2)/D, Ω₋ = sech y = 2√(D − 1)/D; r₋/r₊ = e^(−2y)
+  g.strokeStyle = css('--line'); g.lineWidth = 1; g.beginPath(); g.moveTo(...to(-1.25, 0)); g.lineTo(...to(1.25, 0)); g.moveTo(...to(0, -1.25)); g.lineTo(...to(0, 1.25)); g.stroke();
+  g.strokeStyle = mut; g.lineWidth = 1.2; g.beginPath(); g.arc(c, c, S, 0, TAU); g.stroke();
+  if (D > 2){ g.setLineDash([3, 3]); g.beginPath(); g.arc(c, c, S * rr, 0, TAU); g.stroke(); g.setLineDash([]); }
+  const th = Math.atan2(om, km);
+  g.strokeStyle = blue; g.globalAlpha = 0.5; g.beginPath(); g.moveTo(...to(0, 0)); g.lineTo(...to(1.18 * km, 1.18 * om)); g.stroke(); g.globalAlpha = 1;
+  g.strokeStyle = ink; g.beginPath(); g.arc(c, c, S * 0.22, -Math.min(0, th), -Math.max(0, th), th > 0); g.stroke();
+  const dot = (x, yy, col, r, hollow) => { const [X, Y] = to(x, yy); g.beginPath(); g.arc(X, Y, r, 0, TAU); if (hollow){ g.strokeStyle = col; g.lineWidth = 2; g.stroke(); } else { g.fillStyle = col; g.fill(); } };
+  const lab = (t, x, yy, col, dx, dy) => { const [X, Y] = to(x, yy); g.font = '600 11.5px ' + css('--sans'); g.lineWidth = 3; g.strokeStyle = css('--panel'); g.strokeText(t, X + (dx || 6), Y + (dy || 0)); g.fillStyle = col; g.fillText(t, X + (dx || 6), Y + (dy || 0)); };
+  if (D > 2){ g.strokeStyle = pink; g.setLineDash([4, 3]); g.lineWidth = 1.4; g.beginPath(); g.moveTo(...to(km, om)); g.lineTo(...to(0.04, om)); g.stroke(); g.setLineDash([]); }
+  dot(km, om, blue, 5); if (D > 2) dot(km * rr, om * rr, blue, 4);
+  const f = Math.pow(rr, (1 - Math.cos(time / 1000 * 1.1)) / 2); dot(km * f, om * f, blue, 7, true);
+  dot(0, om, pink, 5.5); { let hx = h.kap, hy = MPREV * h.om; const m = Math.max(Math.abs(hx), Math.abs(hy)); if (m > 1.22){ hx *= 1.22 / m; hy *= 1.22 / m; } dot(hx, hy, mut, 5, true); }
+  lab('boost κ', 1.0, 0, mut, 0, -6); lab('twist Ω', 0, 1.2 * Math.sign(om), mut, 6, 4);
+  lab(D > 2 ? 'r₋ = ½' : 'r₊ = r₋ = ½: the flip\'s fixed point', km, om, blue, 8, -6); if (D > 2) lab('r₊', km * rr, om * rr, blue, 8, 12);
+  lab('partner', 0, om, pink, -58, -8); lab('θ', 0.24 * Math.cos(th / 2), 0.24 * Math.sin(th / 2), ink, 4, 4); }
+function renderMP(){
+  const h = mpOf(MPD, MPS), ext = MPS > 0.995;
+  $('mp3sv').textContent = MPS.toFixed(2) + (ext ? ' (extremal: the partner)' : '');
+  $('mp3seg').innerHTML = [2, 4, 6, 8, 16, 24, 32].map(D => `<button type="button" class="${MPD === D ? 'on' : ''}" data-d="${D}">D = ${D}</button>`).join('');
+  $('mp3seg').querySelectorAll('button').forEach(b => b.onclick = () => { clearTimeout(MPPLAY); MPD = +b.dataset.d; renderMP(); });
+  $('mp3-cap').textContent = `rung D = ${MPD}: the hole in ${MPD + 2} dimensions with ${h.k + 1} equal spin${h.k ? 's' : ''} a = ${h.a.toFixed(3)}, horizon R = ½` + (MPD === 6 ? ', the eight-dimensional cell' : MPD === 2 ? ', four-dimensional Kerr itself' : '');
+  $('mp3b-cap').textContent = `${h.k + 1} plane${h.k ? 's' : ''}: rotationPlanes(${MPD + 2}) = D/2`;
+  { const re = h.ergo(Math.PI / 2), y = 0.5 * Math.log(MPD - 1);
+    $('mp3c-cap').textContent = `rung D = ${MPD}, spin fraction ${MPS.toFixed(2)}: rings of light cones from just outside the horizon to beyond the ergosurface (r = ${re.toFixed(3)} on the equator); outside it each dot is inside its oval, on it the oval's back edge meets the dot, inside it the oval has left the dot, at the horizon it has closed onto Ω`;
+    $('mp3d-cap').textContent = MPD > 2 ? `rung D = ${MPD}: y = ½ log(D − 1) = ${y.toFixed(4)}; at r₋ = ½, κ₋ = tanh y = ${Math.tanh(y).toFixed(4)}, Ω₋ = sech y = ${(1 / Math.cosh(y)).toFixed(4)}, θ = ${(Math.atan2(1 / Math.cosh(y), Math.tanh(y)) * 180 / Math.PI).toFixed(2)}° = 90° − gd(y)`
+      : 'rung D = 2: y = 0, the two horizons coincide at ½, κ = 0, Ω = 1; the hole is extremal Kerr and is its own partner'; }
+  $('mp3-stats').innerHTML = [[`${MPD + 2}`, 'spacetime dimensions'], [`${h.k + 1}`, 'spin planes, D/2'], [h.a.toFixed(4), 'spin a' + (ext ? ' = √(D − 1)/2, extremal' : '')],
+    [h.mu < 1e5 ? h.mu.toPrecision(5) : h.mu.toExponential(3), 'mass parameter μ' + (ext ? ' = 2(D/4)^(D/2)' : '')], [h.om.toFixed(4), 'Ω = a/(R² + a²)' + (ext ? ': the rung\'s inner Ω₋' : '')],
+    [Math.abs(h.kap) < 1e-9 ? '0' : h.kap.toFixed(4), 'surface gravity κ: 0 when extremal (cold)'], [h.hpole.toFixed(3), 'curvature of the horizon at the pole, (R² − 3a²)/(R² + a²)²'],
+    [ext ? (-((MPD - 1) / MPD) / 0.25).toFixed(3) : '—', 'curvature of the ergosurface at the pole, −((D − 1)/D)/R², at the extremal'], [(Math.abs(h.tot) < 5e-4 ? '0' : (h.tot / Math.PI).toFixed(3) + 'π'), 'total curvature of the ergosurface, 4πκ/√(κ² + Ω²)']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('mp3-note').innerHTML = `Drawn in the coordinates of the four-dimensional panel above, (√(r² + a²) sin θ cos φ, √(r² + a²) sin θ sin φ, r cos θ), from the slice metric ${lref('RH.QueensKerr.myersPerry_slice', true)}: the ergosurface is where
+    r² + a² − μr/(r² + a²)<sup>k</sup> = a² sin²θ (${lref('RH.QueensKerr.mpSlice_dt_iff', true)}, ${lref('RH.QueensKerr.ergoRad_spec', true)}), solved here by bisection, with μ = (R² + a²)<sup>k+1</sup>/R. This is not an isometric
+    embedding: the horizon embeds in flat space only when 3a² ≤ R² (${lref('RH.QueensKerr.mpHor_embeds_iff', true)}), which no partner meets. The rings on the right are a picture of the count of planes, not of a metric.`; }
+function renderMPFacts(){
+  const lref = (n) => LREF(n, true);
+  $('mp3-facts').innerHTML = [
+    `<div>${lref('RH.QueensKerr.partner_planes')}, ${lref('RH.QueensKerr.partner_extremal')}: the partner of the rung D = 2k + 2 lives in 2k + 4 dimensions with k + 1 spin planes, and spin √(D − 1)/2 is extremal for horizon ½.</div>`,
+    `<div>${lref('RH.QueensKerr.myersPerry_slice')}: through the spin planes, in any direction, the metric is the one slice; ${lref('RH.QueensKerr.mpSlice_kerr')}: for k = 0 it is Kerr.</div>`,
+    `<div>${lref('RH.QueensKerr.mpHor_eq')}: the horizon is the same surface in every even dimension, total curvature 4π (${lref('RH.QueensKerr.mpHor_totalCurvature')}); ${lref('RH.QueensKerr.partner_horizon')}: it is the rung's inner horizon.</div>`,
+    `<div>${lref('RH.QueensKerr.partner_omega')}, ${lref('RH.QueensKerr.partner_cold')}, ${lref('RH.QueensKerr.partner_mass')}: it turns at the rung's Ω₋, its κ is 0, its mass parameter 2(D/4)<sup>D/2</sup>.</div>`,
+    `<div>${lref('RH.QueensKerr.mpErgo_totalCurvature')}, ${lref('RH.QueensKerr.mpErgo_totalCurvature_extremal')}, ${lref('RH.QueensKerr.partner_pole')}: the ergosurface has total curvature 4πκ/√(κ² + Ω²), 0 at the extremal, and curvature −((D − 1)/D)/R² at the pole.</div>`,
+    `<div>${lref('RH.QueensKerr.cell_rung')}, ${lref('RH.QueensKerr.cell_mass')}, ${lref('RH.QueensKerr.cell_horizon')}, ${lref('RH.QueensKerr.cell_ergo')}: at D = 6 the partner is the eight-dimensional cell, mass 216 r₀⁵.</div>`,
+    `<div>${lref('RH.KerrComplexTime.complex_surface_gravity')}, ${lref('RH.KerrComplexTime.omega_div_kappa')}: at both horizons (κ + iΩ)·2r = (√(M² − a²) + ia)/M, of modulus one, so the two horizons lie on one ray; ${lref('RH.KerrComplexTime.foldKerr_phase')}: for the rung D at r₋ = ½ it is the pure phase ((√(D − 1) + i)/√D)².</div>`,
+    `<div>${lref('YangMills.SurfaceGravity.boost_lightcone')}, ${lref('YangMills.SurfaceGravity.boost_shell')}, ${lref('YangMills.SurfaceGravity.boost_flip')}: the horizons are the light-cone components a e<sup>±y</sup> of a boost of rapidity y, a/M = 1/cosh y, and the flip r ↦ 2M − r is the boost reversed.</div>`].join('');
+  $('mp3-twist').innerHTML = `<b>The twist.</b> On the left, the light cone at points of the equatorial plane, from the slice metric ${lref('RH.QueensKerr.myersPerry_slice')}: light leaving a dot is, a moment dt later, inside the drawn oval (drawn with r as the radius, each oval magnified to the same size, which moves no dot across an edge), centred ω dt ahead with
+    ω = −g<sub>tφ</sub>/g<sub>φφ</sub> = μra/(B<sup>k+1</sup>Σ + μra² sin²θ), and with half-widths set by g<sub>tφ</sub>² − g<sub>tt</sub>g<sub>φφ</sub> = sin²θ (B<sup>k+1</sup> − μr)/B<sup>k</sup> (computed here from mpSlice, B = r² + a², Σ = r² + a² cos²θ).
+    Outside the ergosurface the dot is inside its oval, so a body can hold still. On the ergosurface g<sub>tt</sub> = 0 (${lref('RH.QueensKerr.mpSlice_dt_iff')}) and the oval's back edge passes through the dot. Inside, the oval has left the dot: everything turns.
+    At the horizon B<sup>k+1</sup> = μr, the oval shrinks to a point, and ω = a/(r² + a²) = Ω: light there can only turn with the hole. The twist is the tipping of the light cones, the same in every dimension, with Ω falling as D grows.
+    <br><b>Boost and twist are one phase.</b> At a horizon of a Kerr hole, time translation is the boost (u, v) ↦ (e<sup>−κt</sup>u, e<sup>κt</sup>v) of the light-cone coordinates (${lref('RH.KerrComplexTime.boost_mul')}), and the turning is Ω.
+    By ${lref('RH.KerrComplexTime.complex_surface_gravity')} the two make one number, (κ + iΩ)·2r = (√(M² − a²) + ia)/M, of modulus one, with the same angle at both horizons (${lref('RH.KerrComplexTime.omega_div_kappa')}).
+    With the horizons as light-cone components a e<sup>±y</sup> (${lref('YangMills.SurfaceGravity.boost_lightcone')}) and a/M = 1/cosh y (${lref('YangMills.SurfaceGravity.boost_shell')}), the angle θ has cos θ = tanh y and sin θ = sech y, that is θ = 90° − gd(y): the boost's rapidity, turned into an angle.
+    For the rung D, y = ½ log(D − 1) (${lref('RH.KerrComplexTime.foldKerr_touch')}), so κ₋ = tanh y = (D − 2)/D and Ω₋ = sech y = 2√(D − 1)/D (${lref('RH.KerrComplexTime.foldKerr_kappa')}, ${lref('RH.KerrComplexTime.foldKerr_phase')}; the tanh and sech are by hand from these, no Lean statement says them in one line).
+    <br><b>The involution.</b> The flip r ↦ 2M − r reverses the rapidity (${lref('YangMills.SurfaceGravity.boost_flip')}): on the right it slides along the ray from one horizon to the other, a dilation by e<sup>∓2y</sup>, and leaves the angle alone. In complex time the boost is itself a rotation (${lref('RH.KerrComplexTime.rotation_periodic')}).
+    The partner keeps Ω₋ and has κ = 0 (${lref('RH.QueensKerr.partner_omega')}, ${lref('RH.QueensKerr.partner_cold')}): up two dimensions the boost goes and the twist stays, and the hole is extremal, one horizon, where the flip has nothing left to exchange.
+    It is the split of the Hecke light cone: u = p<sup>s − ½</sup> has boost (σ − ½) log p and twist t log p, and Re s = ½ is exactly no boost (${lref('RH.LightCone.re_half_iff_confined')}).
+    There the functional equation s ↦ 1 − s acts as t ↦ −t, which reverses only the twist: <b>Reverse the twist</b> does that to every picture here, the cones tip the other way and κ + iΩ goes to κ − iΩ.`; }
+function mpLoop(now){ if (!document.hidden){ drawMPA(now); drawMPB(now); drawMPC(); drawMPD(now); } requestAnimationFrame(mpLoop); }
+$('mp3rev').addEventListener('click', () => { MPREV = -MPREV; renderMP(); });
+$('mp3s').addEventListener('input', e => { MPS = +e.target.value; renderMP(); });
+$('mp3play').addEventListener('click', () => { clearTimeout(MPPLAY); const seq = [2, 4, 6, 8, 16, 24, 32]; let i = 0;
+  const step = () => { MPD = seq[i]; renderMP(); i++; if (i < seq.length) MPPLAY = setTimeout(step, 1800); }; step(); });
+for (const [wid, view] of [['w-mp3a', MPA], ['w-mp3b', MPB]]){ const wrap = $(wid); let drag = null;
+  wrap.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, yaw: view.yaw, pitch: view.pitch}; wrap.setPointerCapture(e.pointerId); wrap.style.cursor = 'grabbing'; });
+  wrap.addEventListener('pointermove', e => { if (!drag) return; view.yaw = drag.yaw + (e.clientX - drag.x) * 0.01; view.pitch = Math.max(-1.5, Math.min(1.5, drag.pitch + (e.clientY - drag.y) * 0.01)); });
+  wrap.addEventListener('pointerup', () => { drag = null; wrap.style.cursor = 'grab'; }); }
+
 // ---------- section 2: Hodge index ----------
 function renderHodge(){
   $('hod-facts').innerHTML = `<div>${ref('RH.E8Hodge.lattice_photonFree')}: for A₀ = (−U) ⊕ E₈ and H = e + f, ⟨A₀H, H⟩ = −2, and ⟨A₀H, w⟩ = 0 ⟹ wᵀA₀w ≥ 0: photon-free positive.</div>
@@ -2725,6 +2907,7 @@ $('ybgplay').addEventListener('click', () => { YBGPLAY = !YBGPLAY; $('ybgplay').
 $('ybgrst').addEventListener('click', () => { YBGRUN++; YBF = 0; YBGPLAY = false; YBT = 0; renderYBG(); });
 
 // ---- the step from level 3 to 4 (RH.Bootstrap.StepThree; RH.Bootstrap.Kerr): computed here in float64 from the definitions ----
+const LREF = (n, quiet) => lref(n, quiet);
 const lref = (n, quiet) => { if (NODE(n)) return ref(n); const i = (D.loc || {})[n]; if (!i) return `<span class="mono" style="font-size:11.5px">${esc(short(n))}</span> <span class="badge b-missing">not found</span>`;
   const nm = `<span class="mono" style="font-size:11.5px" title="${esc(i.f)}">${esc(short(n))}</span> `;
   return nm + (i.kind === 'whole' ? `<span class="badge b-missing" title="${esc(i.f)}: a whole-file module, not yet in routes.jsonl">${quiet ? 'whole file' : 'whole-file module, not yet in routes.jsonl'}</span>` : `<span class="badge b-intake" title="${esc(i.f)}">intake</span>` + (i.ax ? `<span class="ax">${esc(i.ax)}</span>` : quiet ? '' : `<span class="ax">no recorded output</span>`)); };
@@ -3117,7 +3300,7 @@ $('twp').addEventListener('input', () => { TWP = +$('twp').value; renderTW(); })
 $('twt').addEventListener('input', () => { TWT = +$('twt').value; renderTW(); });
 
 function renderAll(){ renderHome(); renderSpin(); renderErgo(); renderWL(); renderPR(); renderTouch(); renderStree(); renderHP(); renderTW(); renderHS(); renderYT(); renderYB(); renderZ2(); rootPlot($('c-d4'), D.d4xy, D.d4r, D.D4, true, 6); renderE8(); drawChain(); renderChainSide(); renderStrips(); renderE8Trace(); renderBShell(); renderShells(); renderW8(); renderFan(); renderFanStrip(); renderK3(); drawK3B(); renderHodge(); renderGold(); renderWick(); renderWalk(); }
-requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderYTFacts(); renderYBFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop);
+requestAnimationFrame(es3Loop); renderGoldFacts(); renderHomeFacts(); renderSpinFacts(); renderErgoFacts(); renderYTFacts(); renderYBFacts(); renderChain(); renderE8Facts(); $('e8flip-cap').textContent = e8CapText(); $('chflip-cap').textContent = chFlipCap(); renderW8Facts(); renderFanFacts(); renderK3Facts(); renderMPFacts(); renderMP(); renderAll(); W8RAF = requestAnimationFrame(w8Loop); requestAnimationFrame(k3Loop); requestAnimationFrame(mpLoop);
 
 renderWLFacts(); renderPRFacts(); renderTouchFacts(); renderHPFacts(); renderTWFacts(); renderHSFacts();
 const setHdr = () => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);

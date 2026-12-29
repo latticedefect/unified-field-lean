@@ -6168,3 +6168,31 @@ the Hurwitz quaternions with `√(m(m + 1))` and `sech² u` (`throat_hurwitz`), 
 **What it says.** Each rung of the ladder has a throat, and its tower is the discrete series of `su(1,1)` of index `n/4`. The
 weight `n/2` is the weight of the rung's theta series, `½, 1, 2, 4`: the Gaussian state is the lowest vector of the oscillator
 representation, and the same vector gives the throat and, summed over the lattice, the theta series.
+
+### 10.243 The 29th: the higher-dimensional Kerr holes in 3D; the twist is the light cones', and the flip
+
+Tom: "I want to see the higher dimensions kerr's represented", "in 3d would be nice", "isn't the light cone twist needed and the
+inovlaution". Viewer: `geometry.html`, section "The rungs in higher dimensions: the Myers–Perry partners, in 3D" (`scripts/geomview.py`).
+The partner of the rung `D` (`RH.QueensKerr.partner_planes`, `partner_extremal`) is drawn from the slice metric `mpSlice`
+(`myersPerry_slice`) for `D = 2, 4, …, 32`: its horizon at `r = ½`, its ergosurface by bisection of `mpSlice_dt_iff`, an inner horizon
+when the spin is below the partner's, and its `D/2` spin planes turning at one rate `Ω`.
+
+**The twist is the tipping of the light cones.** From `mpSlice` on the equator, `ω = −g_tφ/g_φφ = μra/(B^{k+1}Σ + μra² sin²θ)` and
+`g_tφ² − g_tt g_φφ = sin²θ (B^{k+1} − μr)/B^k`: light leaving a point lies a moment later in an oval centred `ω dt` ahead. Outside the
+ergosurface the point is inside its oval; on it (`g_tt = 0`) the oval's back edge meets the point; inside, the oval has left the
+point; at the horizon (`B^{k+1} = μr`) the oval closes to a point and `ω = a/(r² + a²) = Ω`. Computed in the browser; no new Lean.
+
+**Boost and twist are one phase, and the flip slides along it.** `RH.KerrComplexTime.complex_surface_gravity`: at both horizons
+`(κ + iΩ)·2r = (√(M² − a²) + ia)/M`, modulus one, one angle at both (`omega_div_kappa`). With the horizons as light-cone components
+`a e^{±y}` (`YangMills.SurfaceGravity.boost_lightcone`) and `a/M = 1/cosh y` (`boost_shell`), the angle has `cos θ = tanh y`,
+`sin θ = sech y`: `θ = 90° − gd(y)`. For the rung `D`, `y = ½ log(D − 1)` (`foldKerr_touch`), so `κ₋ = tanh y = (D − 2)/D` and
+`Ω₋ = sech y = 2√(D − 1)/D` (`foldKerr_kappa`, `foldKerr_phase`; the tanh/sech form is by hand from these). The flip `r ↦ 2M − r` is
+the boost reversed (`boost_flip`): a dilation by `e^{∓2y}` along the ray, the angle fixed. The partner keeps `Ω₋` and has `κ = 0`
+(`partner_omega`, `partner_cold`).
+
+**What it says.** Up two dimensions the boost goes and the twist stays: the partner sits where the flip has nothing to exchange, one
+horizon, rapidity zero. It is the Hecke light cone's split (`RH.LightCone`): `u = p^{s−½}` has boost `(σ − ½) log p` and twist
+`t log p`, and `Re s = ½` is exactly no boost (`re_half_iff_confined`). There the functional equation acts as `t ↦ −t`, reversing
+only the twist; the throat `|Γ(¼ + it/2)|²` is even under it and the Kerr factor's phase is odd. Read with "the dilation is Ricci
+flow": the dilation is the real rapidity, the twist the imaginary one. Exact by algebra, meaning not proved: the rung's inner boost
+`κ₋ = (D − 2)/D = k/(k + 1)` is the share of the partner's `k + 1` spin planes beyond the first.
