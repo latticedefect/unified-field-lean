@@ -6666,3 +6666,16 @@ Tom: "do you not see the physics and how this all works", "prove the cusp twist 
 Modulo its gap a pattern's composite is a turn about the cusp of `X(D)`, the identity exactly when the pattern closes. With the heat ceiling the knot sorts the patterns: below charge zero no orbit closes (`twist_nontrivial_of_negative_charge`), at charge zero only the ground state does (`twist_trivial_charge_zero`), and for one and two runs of any charge only the ground state does (Steiner, Simons). So the cycle half of the Collatz conjecture is exactly the charged twist: every billiard orbit linking the trefoil at least once turns nontrivially about the cusp (`noNontrivialCycle_iff_chargedTwist`).
 
 **What it says.** A second Collatz cycle would be a charged, cold, closed universe near the bang whose turn about the cusp is the identity. Charged orbits of three or more runs are the whole of what is left in the cycle half.
+
+### 10.293 The 29th: the throat's rank is the code's length
+
+Tom: "join the throat rank to the E8 and Golay codes". Join 295. `Vendor/Whole/Dec29/ThroatLattice/ThroatLattice.lean`, 10 theorems, standard axioms.
+`RH.ThroatLattice.constrA_hasSum`, Broué and Enguehard in product form: summed over the Construction A lattice of a code, a product `∏ p(vᵢ)` is the
+code's weight enumerator at the even and odd sums of `p`. Applied to the throat's integrand `(U_a ξₙ)(U_b ξₙ)`:
+- **`throat_e8`**: at rank 8 the `E₈` lattice gives `Qₑ⁸ + 14Qₑ⁴Qₒ⁴ + Qₒ⁸`, and `ℝ⁸` gives `(1/√cosh(a − b))⁸` (`throatN_pair_vendored`).
+- **`throat_golay`**: at rank 24 the Golay lattice gives the Golay enumerator in `Qₑ`, `Qₒ`, and `ℝ²⁴` gives the 24th power.
+- **`throat_Zn`**, the control: `ℤⁿ` gives `(Qₑ + Qₒ)ⁿ`.
+
+**What it says.** The rank is the number of coordinates of the Gaussian, and so is the length of the code. Join 289 left the ranks 8 and 24 unjoined to
+`E₈` and Golay; they are joined here. The code's weight distribution takes the place of the binomial expansion, and the degree `n` is the throat's `½`
+per dimension (join 290).

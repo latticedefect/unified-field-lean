@@ -15651,6 +15651,8 @@ import Vendor.Whole.Dec29.ThroatNodes.PlancherelN
 import Vendor.Whole.Dec29.ThroatNodes.AllRankMoments
 import Vendor.Whole.Dec29.ThroatNodes.ThroatCodes
 import Vendor.Whole.Dec29.ThroatNodes.ThroatGap
+import Vendor.Whole.Dec29.ThroatLattice.ThroatLattice
+import Vendor.Whole.Dec29.ThroatLattice.Axioms
 import Vendor.Whole.Dec29.StrongBSD.Statement
 import Vendor.Whole.Dec29.StrongBSD.DensityLeading
 import Vendor.Whole.Dec29.StrongBSD.ShaDensities

@@ -9094,3 +9094,41 @@ Conjectures' form is its negative. For Li, Formal Conjectures' `λ_n` and the tr
 beyond one, and the two agree when every zero is simple: Formal Conjectures' criterion is the tree's on the simple-zero part.
 
 **What is left.** `λ_n = liCoeff n` needs the zeros simple, which neither side proves.
+
+## 295. The throat of rank `n` summed over the lattice of a code of length `n`: the rank is the length, `E₈` at 8 and Golay at 24, 2026-12-29
+
+Tom: "join the throat rank to the E8 and Golay codes".
+Lean: `Vendor/Whole/Dec29/ThroatLattice/ThroatLattice.lean`, `RH.ThroatLattice`, 10 theorems (`Axioms.lean` beside it), standard axioms.
+
+**Read before building.** `throatN_pair_vendored` (`Vendor/Nov01/Throat.lean`): `∫_{ℝⁿ} (U_a ξₙ)(U_b ξₙ) = (1/√cosh(a − b))ⁿ`, the throat of rank `n`,
+`ξₙ` the product Gaussian (`dilateN`). `constrA`, `rowCode`, `redN` (`Dec12/OpenaiErh/ConstructionA.lean`) and `constructionA_e8` (`E₈` is Construction A
+of the Hamming `[8, 4, 4]` code, scaled by `1/√2`). `wEnum`, `wEnum_ham` (`W₈ = x⁸ + 14x⁴y⁴ + y⁸`), `wEnum_golay`, `hamGen`/`hamR`/`ham_R`,
+`golayGen`/`golayR`/`golay_R`, `vecMul_injective` (`Dec14/CodeLadder`). Join 289 left this open: "the node counts 9 and 25 … are not the ranks 8 and
+24, and the coincidence with `E₈` and Leech is not joined".
+
+- `hasSum_pi_prod`: a sum over `Fin n → β` of a product of nonnegative summable factors is the product of the sums.
+- **`constrA_hasSum`**, Broué and Enguehard's formula in product form: for a code with independent generators and any nonnegative summable `p` on `ℤ`,
+  `Σ_{v ∈ Λ(C)} ∏ᵢ p(vᵢ) = W_C(Q₀, Q₁)`, with `Q₀`, `Q₁` the sums of `p` over the even and the odd integers. The lattice is the union of the cosets of
+  `2ℤⁿ` over the codewords; each coset sum factors into `n` one-coordinate sums, `Q₀` where the codeword is `0` and `Q₁` where it is `1`.
+- `throat_lattice`: the throat's integrand `(U_a ξₙ)(U_b ξₙ)` at the points `v/√2`, summed over `Λ(C)`, is `W_C(Qₑ, Qₒ)`. Here `Qₑ`, `Qₒ` (`thrQ`) are
+  the even and odd sums of the one-dimensional integrand at `m/√2`, which is the Gaussian `e^{−πcm²}` with `c = (e^{2a} + e^{2b})/2`. It is summable
+  by Jacobi's theta term (`summable_gauss`).
+- **`throat_Zn`** (with `wEnum_one`), the control: the full code `F₂ⁿ` has lattice `ℤⁿ`, and its lattice throat is `(Qₑ + Qₒ)ⁿ`.
+- **`throat_e8`**: at rank 8 with the `E₈` code, the lattice gives `Qₑ⁸ + 14Qₑ⁴Qₒ⁴ + Qₒ⁸` and `ℝ⁸` gives `(1/√cosh(a − b))⁸`.
+- **`throat_golay`**: at rank 24 with the Golay code, the lattice gives `Qₑ²⁴ + 759Qₑ¹⁶Qₒ⁸ + 2576Qₑ¹²Qₒ¹² + 759Qₑ⁸Qₒ¹⁶ + Qₒ²⁴` and `ℝ²⁴` gives
+  `(1/√cosh(a − b))²⁴`.
+
+**What it teaches.** The throat's rank and the code's length are the same number: the number of coordinates of the Gaussian. The throat is the one
+coordinate's overlap raised to the `n`-th power. On `ℝⁿ` each coordinate gives the same factor, and on `ℤⁿ` (`throat_Zn`) each gives the same sum
+`Qₑ + Qₒ`. On a code's lattice the coordinates are tied together: each coset of `2ℤⁿ` picks `Qₑ` or `Qₒ` coordinate by coordinate, following the
+codeword's bits. So the weight distribution of the code, `1, 14, 1` for `E₈` and `1, 759, 2576, 759, 1` for Golay, takes the place of the binomial
+coefficients of `(Qₑ + Qₒ)ⁿ`. The degree stays `n`. That degree is the throat's `½` per dimension (join 290): the rate `n/2` at which
+`cosh^{−n/2}` decays, the modular weight `n/2` of the lattice's theta series (`4` for `Θ_{E₈} = E₄`, `thetaE8MF_eq_E4_vendored`; `12` at 24), and the
+`n` factors of weight `½` in `W_C(Qₑ, Qₒ)` are all the same count. Join 289's point read the codes through the 9 and 25 Gauss nodes, where the codes of
+length 7 and 23 tile. Here the extended codes of length 8 and 24 are read at the throat's own ranks 8 and 24.
+
+**Triviality, and what it does not say.** `hasSum_pi_prod` is Fubini for products. `constrA_hasSum` carries the content: the coset decomposition, and
+the injectivity of the generators, so that each codeword is counted once. The throat theorems specialise it and set the tree's integral beside it.
+`throat_Zn` is the control that shows the code is what changes the answer. Not proved here: `Qₑ` and `Qₒ` as `θ₃(2τ)` and `θ₂(2τ)` at complex `τ`; the
+lattice sum as a modular form of weight `n/2`; the comparison of the lattice sum with the integral, which is Poisson summation; the Leech lattice, which
+needs Leech's twist of the Golay lattice.
