@@ -7365,6 +7365,39 @@ Lean: `Vendor/Whole/Dec29/StrongBSD/CasselsTate.lean`, `RH.StrongBSD.CasselsTate
 
 **Triviality, and what it does not say.** `card_orth` and `exists_lagrangian` are the content. `sha_isSquare` needs the pairing, which is `CasselsTatePairing` here and OpenAI's theorem in their Lean. Not here: `Ш ≅ M × M` (OpenAI's `Double`), the construction of the Cassels–Tate pairing.
 
+## 232. Boost and twist as one phase; the flip along its ray; the touch and the temperature exchanged by an involution, 2026-12-29
+
+Tom: "isn't the light cone twist needed and the inovlaution", then "Prove it in Lean".
+Lean: `Vendor/Whole/Dec29/KerrPhase/KerrPhase.lean`, `RH.KerrPhase`, 23 theorems, standard axioms (each printed with `#print axioms`).
+
+**Searched before building.** `rg` over the tree for `tanh`, `sech`, `gudermann`, `light cone`, `frame dragging` in the Kerr files. Found and used
+by name: `RH.KerrComplexTime.complex_surface_gravity` (`(κ + iΩ)·2r = (√(M² − a²) + ia)/M` at both horizons), `ergo_touch`
+(`a cosh y = M`), `foldKerr_touch`, `foldKerr_horizons`; `ErgoHecke.inner_phase` (`κ₋ = cos θ`, `Ω₋ = sin θ`, `θ = π/2 − gd(½ log q)`, on
+`ErgoHecke`'s own hole of the step at `q`); `RH.HawkingPage.yRung_eq_tanh_touch`, `sech_betaRung` (`κ₋ = sech(β/2)`), `tanh_betaRung`
+(`Ω₋ = tanh(β/2)`); `WickAngle.gd`; `RH.QueensKerr.partner_omega`, `partner_cold`. `θ_D = gd(β_D/2)` was only in `hawking_page/NOTES.md` §2.
+
+- **The hole.** `spin_div_mass` `a/M = sech y`; `gap_div_mass` `√(M² − a²)/M = tanh y`; **`complex_surface_gravity_rap`**:
+  `(κ± + iΩ±)·2r± = tanh y + i sech y`, `y = ½ log(r₊/r₋)`. **`flip_dilation`**: `κ₊ + iΩ₊ = e^{−2y}(κ₋ + iΩ₋)`.
+- **The rung.** **`foldKerr_kappa_tanh`** `κ₋ = tanh(½ log(D − 1))`; **`foldKerr_omega_sech`** `Ω₋ = sech(½ log(D − 1))`;
+  `foldKerr_eq_ergoHecke`, `foldKerr_inner_phase`.
+- **The involution** `x* = −log tanh(x/2)`: `sinh_conjRap`, `cosh_conjRap`, `tanh_conjRap`, `sech_conjRap`, **`conjRap_conjRap`**,
+  `gd_conjRap` (`gd x* = π/2 − gd x`). **`betaRung_half_eq_conjRap`**: `β_D/2 = (½ log(D − 1))*`; `touch_eq_conjRap_beta`;
+  `foldKerr_touch_temperature`: `κ₋ = tanh y = sech(β/2)`, `Ω₋ = sech y = tanh(β/2)`. **`innerPhase_eq_gd_beta`**: `θ_D = gd(β_D/2)`.
+- **The partner.** **`partner_phase`**: `κ = 0`, `Ω = sech y` for the partner of `D = 2k + 2`; the rung's `κ₋ = tanh y`.
+  `rung_boost_share`: `κ₋ = k/(k + 1)`.
+
+**What it teaches.** At a horizon the boost and the twist are the real and imaginary parts of one unit number, and its angle is
+the rapidity turned into an angle: `cos θ = tanh y`, `sin θ = sech y`. Two involutions act on it. The flip `r ↦ 2M − r` keeps the
+angle and slides the scale along the ray by `e^{∓2y}`; its fixed points are the extremal holes, and the partners are extremal, so
+they keep `Ω₋ = sech y` and lose the boost. The conjugation `y ↦ −log tanh(y/2)` reflects the angle `θ ↦ π/2 − θ`, swapping `tanh` and
+`sech`: it carries the rung's touching rapidity to half its inverse temperature. So the Hawking–Page reading (`κ₋ = sech(β/2)`) and the
+touching reading (`κ₋ = tanh y`) of the same horizon are one statement seen through the involution.
+
+**Triviality, and what it does not say.** `foldKerr_eq_ergoHecke` holds by `rfl` after unfolding: the two files define the same hole.
+The rest are identities between different expressions (checked at `D = 8`: `κ₋ = 0.75 = tanh(½ log 7)`). `rung_boost_share` is
+algebra; no reading of `k/(k + 1)` as a share of spin planes is claimed. No higher-dimensional flip is stated: for `k ≥ 1` the tree has
+no map `r ↦ 2M − r`.
+
 ## 233. A closed cycle of the billiard turns the discriminant round zero, first era minus second plus third, 2026-12-29
 
 Tom: "yeah dude the whole point is the physics=number theory", "so serach for it", "use use the lean mcp to serach properly". `Vendor/Whole/Dec29/EraKnot/LogDelta.lean`, `Words.lean`, `EraKnot.lean`, `RH.EraKnot`, 16 theorems in `Axioms.lean`, standard, built under memguard. Shown in the billiard section of the Hartnoll page.

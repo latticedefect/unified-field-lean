@@ -244,6 +244,8 @@ is cold exactly where `Re s = ½` (`cold_rung_wired`); and a zero `½ + iγ` is 
 (`zero_rest_hole`). Between its horizons the hole's torus traces a path on the modular table whose inner end is the
 degree-`p` cover of the outer (`RH.GravityLaw.KerrTorus.kerr_interior_torus`, `inner_horizon_cover_rung`).
 
+At each horizon the boost and the twist are one unit number: `(κ + iΩ)·2r = tanh y + i sech y` with `y = ½ log(r₊/r₋)`, the angle at which the ergosurfaces touch (`RH.KerrPhase.complex_surface_gravity_rap`). The flip `r ↦ 2M − r` slides along that ray by `e^{−2y}` (`flip_dilation`); the conjugation `y ↦ −log tanh(y/2)` reflects its angle, swapping `tanh` and `sech`, and carries a rung's touching rapidity to half its inverse temperature (`betaRung_half_eq_conjRap`), so `θ_D = gd(β_D/2)` (`innerPhase_eq_gd_beta`). The rung's partner in `D + 2` dimensions keeps the twist `sech y` and has no boost (`partner_phase`).
+
 ## The horizon equation is a Hecke factor in every dimension
 
 For the Schwarzschild hole of anti-de Sitter space in any dimension the horizon equation is `1 − λρ + qρ² = 0`

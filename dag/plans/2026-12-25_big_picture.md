@@ -6231,3 +6231,15 @@ Tom: "Cassels–Tate pairing. Prove |Ш| is a square from an alternating perfect
 code's `|e| · |m|`. With the Cassels–Tate pairing, `|Ш| = |L|²`. Through strong BSD, `L*(E, 1) · |T|²/(Ω R ∏ c_p)` is a square
 (`analytic_sha_square`), and so is the BF partition function (`bf_partition_square`). OpenAI's Lean has the stronger `Ш ≅ M × M` for
 every elliptic curve (`Double.alternating`, `square_sha_of_dim_one`).
+
+### 10.247 The 29th: boost and twist as one phase, in Lean
+
+Tom: "Prove it in Lean". `Vendor/Whole/Dec29/KerrPhase/KerrPhase.lean`, `RH.KerrPhase`, 23 theorems, standard axioms (join 232).
+What section 10.243 had by hand is now Lean: `complex_surface_gravity_rap`, `(κ± + iΩ±)·2r± = tanh y + i sech y` for every Kerr hole;
+`foldKerr_kappa_tanh` and `foldKerr_omega_sech` for the rung; `flip_dilation`, the flip as `e^{−2y}` along the ray; `partner_phase`, the
+partner's `κ = 0`, `Ω = sech y`. New with it: the involution `y* = −log tanh(y/2)` swaps `tanh` and `sech` (`tanh_conjRap`,
+`sech_conjRap`, `conjRap_conjRap`), carries the touching rapidity to half the inverse temperature (`betaRung_half_eq_conjRap`), and
+proves `θ_D = gd(β_D/2)` (`innerPhase_eq_gd_beta`), which `ErgoHecke` cited to a note.
+
+**What it says.** The touching rapidity and the temperature are one horizon read through an involution that exchanges the boost
+and the twist; the flip slides along the ray and fixes the extremal holes, where the partners live.
