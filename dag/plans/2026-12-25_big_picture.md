@@ -6515,3 +6515,13 @@ the gap's range; before it stopped at `β = 1/8`.
 with no hypothesis (`RH.WeilFamily.exists_monodromy_rep_frobenius`): proper base change commutes with Frobenius in degree zero
 (built germwise) and so in degree one (dimension shifting). `τ`'s tower sum is the point side of the trace formula for `Sym¹⁰ σ`
 (`towerSum_eq_pointSum_sym10_unconditional`). Joins 273.
+
+### 10.277 The 29th: the rank-n Plancherel identity
+
+Tom: "Rank-n Plancherel. Generalize the tree's rank-1 Mellin–Plancherel proof to the n-dimensional Gaussian; closes every rank". Join 274.
+**`throatN_spectral_exp`**: `cosh(x)^{−n/2} = (2^{n/2}/(4πΓ(n/2))) ∫ e^{−ixt} |Γ(n/4 + it/2)|² dt`, by the rank-1 proof run on the radial profile
+`v^{(n−1)/2}e^{−πv²}` (`mellin_fN`, `autocorr_rN`). **`allrank_moments`**, **`allrank_cut_gauss`**: at every rank `n ≥ 1` the tower's moments are the
+moments of that measure and the cut tower is its Gauss rule, ranks `3, 7, 11, …` included. Standard axioms; checked at 3, 7, 11, 13.
+
+**What it says.** The rank of the throat is the shift of the Mellin variable: `v^{(n−1)/2}` moves the critical-line Gamma factor from
+`Γ(¼ + it/2)` to `Γ(n/4 + it/2)`. Every rank is closed by one identity.

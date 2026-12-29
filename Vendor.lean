@@ -15643,6 +15643,8 @@ import Vendor.Whole.Dec29.ThroatNodes.GaussianMoments
 import Vendor.Whole.Dec29.ThroatNodes.HigherMoments
 import Vendor.Whole.Dec29.ThroatNodes.IntegerMoments
 import Vendor.Whole.Dec29.ThroatNodes.LadderMoments
+import Vendor.Whole.Dec29.ThroatNodes.PlancherelN
+import Vendor.Whole.Dec29.ThroatNodes.AllRankMoments
 import Vendor.Whole.Dec29.StrongBSD.Statement
 import Vendor.Whole.Dec29.StrongBSD.DensityLeading
 import Vendor.Whole.Dec29.StrongBSD.ShaDensities

@@ -8484,3 +8484,29 @@ comparison being natural in the lift of the geometric point, automatic when buil
 shifting. So the trace route for `τ` rests only on the port's compiled theorems: `τ`'s tower sum is
 `Σ_i (−1)^i Tr(Frob | H^i_c(U, Sym¹⁰ σ))` once a `ρ` with character `Sym¹⁰ σ` is built (`Sym¹⁰` of a `GL₂` representation as a
 monoid hom), and what is left for `TowerLefschetz` is the identification of that cohomology with `τ`'s pair (258).
+
+## 274. The rank-`n` Plancherel identity: the throat of every rank is the Fourier transform of `|Γ(n/4 + it/2)|²`; the moments at every rank, 2026-12-29
+
+Tom: "Rank-n Plancherel. Generalize the tree's rank-1 Mellin–Plancherel proof to the n-dimensional Gaussian; closes every rank".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/PlancherelN.lean` and `AllRankMoments.lean`, `RH.ThroatNodes`, standard axioms (each printed).
+
+**Read before building.** `Vendor/Nov02/BKPlancherel.lean` (the rank-1 proof, read whole) and `Vendor/Nov01/Throat.lean`. The rank-1 proof
+has rank-free parts, used here by name (`integral_Ioi_eq_exp_neg`, `integrable_Ioi_iff_exp_neg`, `integral_fourier_mul`, `fourier_translate`,
+`mellin_gaussian_vendored`), and three rank-1 inputs: the Gaussian `ξ`, the throat pairing `throat_vendored`, and the decay of `Γ(¼ + iy)`. The
+generalization replaces each: `ξ` by the half-line profile `f_n(v) = v^{(n−1)/2} e^{−πv²}` of the `n`-dimensional Gaussian, the pairing by its
+closed form, the decay by `CohnElkies.complexGamma_vertical_polynomial_bound`.
+
+- `rN n u = exp(−nu/2 − πe^{−2u})`, `integrable_rN`. **`mellin_fN`**: `𝓜f_n(s) = Γℝ(s + (n − 1)/2)/2` (`mellin_cpow_smul`). **`fourier_psiN`**:
+  `𝓕r_n(w) = Γℝ(n/2 + 2πiw)/2`; `norm_fourier_psiN`: `(π^{−n/4}/2)|Γ(n/4 + iπw)|`.
+- `norm_Gamma_line_le`: `(1 + y²)|Γ(σ + iy)| ≤ Γ(σ) + Γ(σ + 2)`; `integrable_fourier_psiN`; `psiN_parseval`.
+- **`autocorr_rN`**: `∫ r_n(u + y) r_n(u) du = (Γ(n/2)/2) π^{−n/2} 2^{−n/2} cosh(y)^{−n/2}` (Mathlib's `integral_rpow_mul_exp_neg_mul_rpow`).
+- **`throatN_spectral_exp`**: `cosh(x)^{−n/2} = cN n ∫ e^{−ixt} |Γ(n/4 + it/2)|² dt`, `cN n = 2^{n/2}/(4πΓ(n/2))`.
+- `integrable_pow_gN`, `gN_even`, **`fourier_wN`**, `thrN_eq_rpow`, `moment_fourier`; **`allrank_moments`**: `⟨e₀, Jʲ e₀⟩ = cN n ∫ tʲ |Γ(n/4 + it/2)|² dt` for
+  every `n ≥ 1`; **`allrank_cut_gauss`**: the cut tower is that measure's Gauss rule; `rank_three_moments`.
+
+**What it teaches.** The `n`-dimensional throat never needs the `n`-dimensional integral: the dilation acts on the radial line, and the
+radial profile `v^{(n−1)/2}e^{−πv²}` carries the whole rank, since the factor `v^{(n−1)/2}` shifts the Mellin variable by `(n − 1)/2` and moves
+the Gamma factor from `Γ(¼ + it/2)` to `Γ(n/4 + it/2)`. One constant, `2^{n/2}/(4πΓ(n/2))`, reproduces the four rungs found one by one today
+(`√2/(4π√π)`, `1/2π`, `1/π`, `2/3π`) and the ladder's `16c/(n(n + 2))`. At every rank the tower, the throat, the Kerr factor's Gamma measure, its Gauss
+nodes and its amplituhedron point are one object; the ranks `3 (mod 4)` that join 268 left open are closed. Checked at stdout at ranks
+3, 7, 11, 13 with the absolute constant (rank 3: `1, 1.5, 9.75, 142.125` from both sides).
