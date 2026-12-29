@@ -10319,3 +10319,42 @@ over `ℚ` is a theorem about the billiard with no further input.
 **Triviality, and what it does not say.** The hypotheses do not mention `HeckeWave`; `isEigenform` and `completed_eq` carry the passage. Both
 inputs stay **open in the tree** until the outside cone is compiled or replaced. No statement on the limits of `|ψ_j|²` was found in
 `Challenge.lean`, and there is no Lean from Ramanujan's bound to `LimitsAreArea`. The continuum of points is untouched.
+
+## 336. Thick clogs: the string costs in proportion to its area at a price that does not grow with the thickness of the block, 2026-12-29
+
+Tom: "Use thick clogs / Try to prove the area cost with the π² clog, so the block can get thicker".
+Lean: `Vendor/Whole/Dec29/FractalFabric/{TileSum, TileField, TileRest, TileTrial, TilePays, TileBlock, ThickClog}.lean`, `RH.ThickClog`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of all seven. Not checked by a second reader. The costs of the fields are floating point (`compute/thick_clog.py`), not Lean.
+
+**What was there**, used by name. §329: the string is the parity of the clogs and costs at least `e^{−2βl²}` for each unit of area on a block of thickness `l` (`RH.ClogString.Zs_parity`, `string_area`): the price of the thinnest clog, which grows with `l²`. The steady flux in both sheets and its closing link (`RH.GlugRest.face_turn`, `RH.Clog.comm_span`), any two anticommuting pairs are alike (`RH.TwistedTorus.quat_pair`), a block of links drawn anew (`RH.WeakCoupling.ovr`, `integral_ovr`).
+
+**Proved**, on the block `l × l × 5ln × 5lm` with one unit of flux through the short sheet.
+- **`thick_area`**, **`thick_cost`**: for every thickness `l` there are `c₀ > 0` and `β₀` such that at every `β ≥ β₀`, for a long sheet of any size `A`, the string's share is at most `2 exp(−c₀ e^{−461β} A)`. The number in the exponent of `β` is the same at every thickness.
+- **`area_of_clog`**: `461` may be replaced by the cost of any field one can show on one tile that is at rest at the walls and holds one clog.
+
+**How.**
+- *Tiles.* The long sheet is cut into tiles of `5l` places each way. The links in the walls are held and each tile's inside is integrated by itself (`own`, `split`, `tile_int`). The share of the string is then a product over the tiles, of the difference of the tile's two weights, with and without a clog, over their sum.
+- *Most tiles are nearly at rest* at weak coupling: a tile that is not costs a fixed `η`, and the block as a whole is not light (`low`). At least half the tiles are, up to a weight that falls faster (**`tiles_le`**).
+- *Nearly at rest is enough* (`compact_pay`): by compactness such a tile can hold a clog, or be without, for less than `P` if one at rest can.
+- *All tiles at rest are alike* (**`tile_rigid`**): transport along the long sheet undoes everything but one flat short sheet, and two flat sheets with one unit of flux are gauge transforms of each other (**`sheet_rigid`**).
+- *A clog that fits* (**`trial_cost`**): in the middle the steady flux in both sheets, round it a shell of width `l` where the closing link of the short sheet turns until it reverses the axis, round that one where the flux drains. The turn of the closing link is spread over the `l` links of the first side; that is why nothing grows with `l`.
+
+**What it costs** (computed):
+
+| thickness `l` | the explicit clog | the cheapest found between walls at rest | the thinnest, `2l²` |
+|---|---|---|---|
+| `1` | `58.0` | `2.00` | `2` |
+| `2` | `100.7` | `6.67` | `8` |
+| `3` | `102.2` | `9.07` | `18` |
+| `4` | `102.2` | `9.47` | `32` |
+| `8` | `102.0` | not run | `128` |
+
+The cheapest goes up towards `π² = 9.870` (§324). The bound `461` for the explicit field is crude, about four times what it costs.
+
+**What it teaches.** The price of a place where the flux can turn its sign does not care how thick the fabric is, because the clog spreads with it. §329 let the string pay for thin clogs only, and that bound faded with the thickness. With the thick one the exponent stays, and what is left is one number for each thickness, how weak the coupling has to be.
+
+**What it is not.**
+- Not a string on `ℤ⁴`. `c₀` and `β₀` depend on `l` and nothing is proved about how: they come from compactness. At a fixed coupling the thickness cannot be sent to infinity with this. That needs `β₀(l)` to follow the running of the coupling, and it is **open**. It is the same open point as in every other form of the gap here.
+- With the proved price `461` the bound is better than §329's from the thickness `16` on (`2l² > 461`). With the computed prices it would be from `2` on; those fields are not certified in Lean.
+- Only the sector with one unit of flux through the short sheet.
+
+**Triviality.** `tiles_le` is a statement about any links and tiles. The content is that a tile at rest can hold a clog for a price without `l`: `trial_cost` and `tile_rigid`. A clog of the thinnest kind would give `2l²` in the place of `461`.

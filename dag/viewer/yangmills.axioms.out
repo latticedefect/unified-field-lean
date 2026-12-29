@@ -46,6 +46,10 @@
 -- module Vendor/Whole/Dec29/FractalFabric/Grid.lean aefbdb77f481455a
 -- module Vendor/Whole/Dec29/FractalFabric/Ring.lean 5a6f3a0b586e3132
 -- module Vendor/Whole/Dec29/FractalFabric/Settle.lean 36ba3073a5875d44
+-- module Vendor/Whole/Dec29/FractalFabric/ThickClog.lean a3bf5a445e40fc00
+-- module Vendor/Whole/Dec29/FractalFabric/TilePays.lean d49de73397b95c57
+-- module Vendor/Whole/Dec29/FractalFabric/TileRest.lean 1dd2770af12c6057
+-- module Vendor/Whole/Dec29/FractalFabric/TileSum.lean 54b19a8c7569b453
 -- module Vendor/Whole/Dec29/FractalFabric/Walls.lean ef7e23b6afec0580
 -- module Vendor/Whole/Dec29/FractalFabric/Words.lean 5844064d22957922
 -- module Vendor/Whole/Dec29/GapStrip/Lattice.lean b1caaddad6a18dff
@@ -114,6 +118,12 @@
 'RH.ClogString.string_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ClogString.grid_string' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ClogString.string_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.tiles_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.tile_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.trial_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.thick_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.thick_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.area_of_clog' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.noZeros_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.mix_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.strip_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -225,4 +235,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 10860 MB, largest Lean process 6649 MB, 4 s compiling, done
+memguard: lowest available 15632 MB, largest Lean process 6642 MB, 4 s compiling, done

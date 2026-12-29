@@ -125,6 +125,13 @@ string costs at least `e^{−2βN₀N₁}` for each unit of its area, `N₀N₁`
 on blocks `2² × a × T` finds the lumps countable, their parity the sign of the string, and the cost twice their number where they are rare
 (`compute/clog_string.py`). The bound falls away as the area across the string grows, so this is not a string on `ℤ⁴`.
 
+**Thick clogs.** On a block `l × l × 5ln × 5lm` with one unit of flux through the short sheet the price does not grow with the thickness: for
+every `l` there are `c₀ > 0` and `β₀` such that at every `β ≥ β₀` the string's share is at most `2 exp(−c₀ e^{−461β} A)`, `A` the area of the long
+sheet (`RH.ThickClog.thick_cost`). The long sheet is cut into tiles; most of them are nearly at rest (`tiles_le`), all tiles at rest are gauge
+transforms of one (`tile_rigid`), and an explicit clog fits between walls at rest for less than `461` at every thickness (`trial_cost`). Any
+other clog between such walls gives its own price (`area_of_clog`); computed, the cheapest costs `6.67`, `9.07`, `9.47` at the thickness `2`, `3`,
+`4`, on the way to `π²` (`compute/thick_clog.py`). How `c₀` and `β₀` depend on `l` is open, and with it the string on `ℤ⁴`.
+
 **The continuum.** The gap in lattice units has to fall no faster than the spacing. That is a statement on one box, that its cost follows
 the running coupling (`RunBound`). With it there is a small box of fixed physical size, a gap in physical units on every large torus, and
 with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `gap_in_units_su2`, `start_to_finish_su3`).
