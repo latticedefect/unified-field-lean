@@ -6209,3 +6209,14 @@ the same BSD quotient (`sha_from_densities`), and Cassels' invariance follows in
 `(rank + 1) log |u − 1|` plus the residual entropy `log 2 + log |Ω| + log |R| + log |Ш| + log ∏ c_p − 2 log |T| − log |G(1)|`
 (`residual_entropy`). The BF path integral counts flat fields (`bf_partition`), and Carlson and Kim's arithmetic BF theory counts
 `Ш[n]`. So Ш is a ground-state degeneracy that the densities fix (`sha_topological`).
+
+### 10.245 The 29th: the throat tower on the Kerr page
+
+Tom: "that great in the vierwer please". `kerr.html`, section "The throat as a tower: the disc, the levels, the climb"
+(`scripts/kerrview.py`): for the rungs `n = 1, 2, 4, 8` the state of the tower run for a time `u` is drawn as the point `z = i·tanh u` of the
+disc, its level weights `c_m² tanh^{2m}u sech^n u` against the tower cut at `N` (Runge–Kutta in the browser), and what stays on the bottom
+level, `sech(u)^{n/2}`, against the cut tower's `⟨e₀, e^{iuJ_N}e₀⟩`, which holds the throat until the state's weight reaches the cut.
+Statements: `RH.JacobiThroat.jacobiR`, `towerR`, `FR`, `cR_sq_le`, `norm_evolutionR_sub_le`, `jacobi_throatR`, the four rungs,
+`jacobi_throat_gamma`, `RH.BerryKeating.Plancherel.throat_spectral_gammaR`. The note reads the dilation as the Gaussian soliton's Ricci flow
+(classical, no Lean) and the twist as the phase `i^m` per level and, on the spectral side, the Kerr factor's phase, odd under `t ↦ −t` while
+the throat is even.

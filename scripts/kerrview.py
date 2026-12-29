@@ -18,8 +18,13 @@ NAMED = [
     'RH.BerryKeating.Plancherel.throat_spectral_gamma', 'RH.Thesis.Throat.throatN', 'RH.Thesis.Throat.throatN_pair', 'RH.Thesis.Throat.throatN_posDef',
     'RH.Thesis.Throat.throat', 'RH.FoldOrbits.rungDefinite_iff_completed', 'RH.Counting.A.throat_eq_thermal',
     'Thermo47.D3_min_eq_cuboct', 'Thermo47.cuboct_kissing', 'Thermo47.theta_D3_2', 'Thermo47.theta_D3_4', 'Thermo47.theta_D3_6',
-    'Thermo47.theta_D3_8', 'RH.FoldOrbits.re_rungRefl',
+    'Thermo47.theta_D3_8', 'RH.FoldOrbits.re_rungRefl', 'RH.BerryKeating.Plancherel.throat_spectral_gammaR',
 ]
+# the throat tower (Tom 2026-12-29, "that great in the vierwer please"): whole-file modules not yet in routes.jsonl, each checked to be declared
+JT = 'Vendor/Whole/Dec29/JacobiThroat/'
+WHOLE = {**{'RH.JacobiThroat.' + t: JT + 'ThroatN.lean' for t in ['jacobiR', 'towerR', 'FR', 'cR_sq_le', 'norm_evolutionR_sub_le', 'jacobi_throatR',
+                                                              'throat_integers', 'throat_gaussian', 'throat_hurwitz', 'throat_octavian']},
+         'RH.JacobiThroat.jacobi_throat_gamma': JT + 'Spectral.lean', 'RH.JacobiThroat.jacobi_throat': JT + 'JacobiThroat.lean'}
 REC = 'compute/receipts/2026-10-31_kerr_235'
 
 
@@ -33,6 +38,9 @@ def main():
     nodes = {n: (None if n not in R else {'o': R[n]['open'], 'd': R[n]['door'], 'e': R[n]['equiv'], 'l': R[n]['live'],
                                           'ro': R[n]['reaches_open']}) for n in NAMED}
     missing = [n for n in NAMED if nodes[n] is None]
+    for n, fp in WHOLE.items():
+        with open(P(fp), encoding='utf-8') as f:
+            assert re.search(r'^(?:noncomputable\s+)?(?:theorem|lemma|def|abbrev)\s+' + re.escape(n.rsplit('.', 1)[1]) + r'\b', f.read(), re.M), (n, fp)
     with open(P(REC, 'data', 'kerr_235.json'), encoding='utf-8') as f:
         K = json.load(f)
     with open(P(REC, 'RESULTS.md'), encoding='utf-8') as f:
@@ -48,7 +56,7 @@ def main():
     for a in A:
         if not any(abs(b['x'] - a['x']) < 1e-9 for b in B):
             assert set(primes_below(a['x'])) <= {2, 3, 5}, a['x']
-    blob = json.dumps({'nodes': nodes, 'A': A, 'B': B, 'verdict': verdict, 'rec': REC},
+    blob = json.dumps({'nodes': nodes, 'A': A, 'B': B, 'verdict': verdict, 'rec': REC, 'whole': WHOLE},
                       ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'kerr.html')
     with open(out, 'w', encoding='utf-8') as f:
@@ -174,7 +182,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>The Kerr factor</h1>
-  <nav class="sec"><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#t3-s">Throat 3D</a><a href="#fcc-s">Kerr in fcc</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
+  <nav class="sec"><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#t3-s">Throat 3D</a><a href="#tw-s">Throat tower</a><a href="#fcc-s">Kerr in fcc</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
@@ -309,6 +317,34 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
       <div id="w-t3"><canvas id="c-t3" style="display:block;touch-action:none;cursor:grab"></canvas></div></div>
     <div><div class="stats" id="t3-stats"></div><p class="note" id="t3-note"></p></div>
   </div>
+</section>
+
+<section id="tw-s">
+  <h2>The throat as a tower: the disc, the levels, the climb</h2>
+  <p class="lede">The throat is also the end of a ladder. Put levels 0, 1, 2, … in a row and join level m − 1 to level m with weight
+  b<sub>m</sub> = √(m(m − 1 + n/2)): that is the Jacobi tower of rank n, the boost of su(1,1) in its discrete series of index k = n/4. Start on the bottom level
+  and run the tower for a time u. The state stays on one curve: it is the point z = i·tanh u of the unit disc, walking out along a geodesic, with weight
+  c<sub>m</sub>² tanh<sup>2m</sup>u · sech<sup>n</sup>u on level m, c<sub>m</sub>² = (n/2)<sub>m</sub>/m!. What stays on the bottom level is sech(u)<sup>n/2</sup> = (1/√cosh u)<sup>n</sup>,
+  the throat of the section above. Cut the ladder at level N and the cut tower follows the throat until the state's weight reaches the cut, then
+  bounces back; the error is at most |u|(n + 1)2<sup>n</sup>(N + 1)<sup>n+1</sup>tanh(|u|)<sup>N+1</sup>, which goes to zero, so the towers converge to the throat.
+  On the ladder of number systems, n = 1, 2, 4, 8 give b<sub>m</sub> = √(m(m − ½)), m, √(m(m + 1)), √(m(m + 3)): the integers, the Gaussian integers, the
+  Hurwitz quaternions and the octavians, with throats 1/√cosh u, sech u, sech² u and sech⁴ u. Raise N and watch the cut tower hold the throat further out.</p>
+  <div class="card facts" id="tw-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div><span class="seg" id="twseg"></span></div>
+    <div class="ctl"><label for="twu">time u = <b id="twuv"></b></label><input id="twu" type="range" min="0" max="3" step="0.01" value="1.2"></div>
+    <div class="ctl"><label for="twn">cut at level N = <b id="twnv"></b></label><input id="twn" type="range" min="2" max="40" step="1" value="8"></div>
+    <button class="btn" id="twplay" type="button">Run the tower</button>
+  </div></div>
+  <div class="grid2">
+    <div class="chart"><h4>The state on the disc: z = i·tanh u</h4><div class="cap" id="tw-cap1"></div><div id="w-tw1"><canvas id="c-tw1" style="display:block"></canvas></div></div>
+    <div class="chart"><h4>Its weight on each level</h4><div class="cap" id="tw-cap2"></div><div id="w-tw2"><canvas id="c-tw2" style="display:block"></canvas></div></div>
+  </div>
+  <div class="grid-sp" style="margin-top:14px">
+    <div class="chart"><h4>What stays on the bottom level: the throat, and the tower cut at N</h4><div class="cap" id="tw-cap3"></div><div id="w-tw3"><canvas id="c-tw3" style="display:block"></canvas></div></div>
+    <div><div class="stats" id="tw-stats"></div></div>
+  </div>
+  <p class="note" id="tw-note"></p>
 </section>
 
 <section id="fcc-s">
@@ -954,6 +990,92 @@ $('c-fcc').addEventListener('pointerdown', e => { FC.drag = {x: e.clientX, y: e.
 $('c-fcc').addEventListener('pointermove', e => { if (!FC.drag) return; FC.yaw = FC.drag.yaw + (e.clientX - FC.drag.x) * 0.01; FC.pitch = Math.max(-1.4, Math.min(1.4, FC.drag.pitch + (e.clientY - FC.drag.y) * 0.01)); });
 $('c-fcc').addEventListener('pointerup', () => { FC.drag = null; });
 renderFccFacts(); requestAnimationFrame(fccLoop);
+// ---------- the throat tower (RH.JacobiThroat): computed here in float64 from the definitions ----------
+const TW = {n: 2, u: 1.2, N: 8, run: 0, cut: null, key: ''};
+const TWNAME = {1: 'integers', 2: 'Gaussian integers', 4: 'Hurwitz quaternions', 8: 'octavians'};
+const twb = (n, m) => Math.sqrt(m * (m - 1 + n / 2));                                   // RH.JacobiThroat.bR n m
+const wref = n => `<span class="mono" style="font-size:11.5px" title="${esc(D.whole[n])}">${esc(short(n))}</span> <span class="badge b-missing" title="${esc(D.whole[n])}: a whole-file module, not yet in routes.jsonl">whole file</span>`;
+function twFit(id, cid, ratio){ const wrap = $(id), W = Math.max(260, Math.min(wrap.clientWidth, 640)), H = Math.round(W * ratio), dpr = window.devicePixelRatio || 1, cv = $(cid);
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); return {g, W, H}; }
+const twCol = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const twWeights = (n, u, M) => { const t2 = Math.tanh(u) ** 2, out = []; let c2 = 1, p = Math.pow(1 / Math.cosh(u), n);   // c_m² t^{2m} sech^n
+  for (let m = 0; m <= M; m++){ out.push(c2 * p); c2 *= (n / 2 + m) / (m + 1); p *= t2; } return out; };
+// the cut tower e^{iuJ_N} e₀ by RK4 on ψ' = iJψ, sampled on the grid u = 0, h, …, 3
+function twCut(n, N){ const key = n + ':' + N; if (TW.key === key) return TW.cut; const K = 600, h = 3 / K, re = new Float64Array(N + 1), im = new Float64Array(N + 1); re[0] = 1;
+  const b = [0]; for (let m = 1; m <= N; m++) b.push(twb(n, m));
+  const f = (xr, xi, dr, di) => { for (let m = 0; m <= N; m++){ let jr = 0, ji = 0; if (m > 0){ jr += b[m] * xr[m - 1]; ji += b[m] * xi[m - 1]; } if (m < N){ jr += b[m + 1] * xr[m + 1]; ji += b[m + 1] * xi[m + 1]; } dr[m] = -ji; di[m] = jr; } };
+  const k = Array.from({length: 8}, () => new Float64Array(N + 1)), tr = new Float64Array(N + 1), ti = new Float64Array(N + 1);
+  const amp = [1], lev = [Array.from(re, (x, i) => x * x + im[i] * im[i])];
+  for (let s = 1; s <= K; s++){
+    f(re, im, k[0], k[1]); for (let m = 0; m <= N; m++){ tr[m] = re[m] + h / 2 * k[0][m]; ti[m] = im[m] + h / 2 * k[1][m]; }
+    f(tr, ti, k[2], k[3]); for (let m = 0; m <= N; m++){ tr[m] = re[m] + h / 2 * k[2][m]; ti[m] = im[m] + h / 2 * k[3][m]; }
+    f(tr, ti, k[4], k[5]); for (let m = 0; m <= N; m++){ tr[m] = re[m] + h * k[4][m]; ti[m] = im[m] + h * k[5][m]; }
+    f(tr, ti, k[6], k[7]); for (let m = 0; m <= N; m++){ re[m] += h / 6 * (k[0][m] + 2 * k[2][m] + 2 * k[4][m] + k[6][m]); im[m] += h / 6 * (k[1][m] + 2 * k[3][m] + 2 * k[5][m] + k[7][m]); }
+    amp.push(re[0]); lev.push(Array.from(re, (x, i) => x * x + im[i] * im[i])); }
+  TW.key = key; TW.cut = {amp, lev, K, h}; return TW.cut; }
+function drawTW(){
+  const n = TW.n, u = TW.u, N = TW.N, t = Math.tanh(u), cut = twCut(n, N), idx = Math.min(cut.K, Math.round(u / cut.h));
+  const ink = twCol('--ink'), mut = twCol('--muted'), acc = twCol('--accent'), zer = twCol('--zero'), line = twCol('--line'), band = twCol('--band'), sans = twCol('--sans');
+  { const {g, W, H} = twFit('w-tw1', 'c-tw1', 1), c = W / 2, R = W / 2 - 16;
+    g.fillStyle = band; g.beginPath(); g.arc(c, c, R, 0, TAU); g.fill(); g.strokeStyle = ink; g.lineWidth = 1.4; g.stroke();
+    g.font = '11px ' + sans;
+    for (let j = 1; j <= 5; j++){ const r = Math.tanh(j / 2) * R; g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.arc(c, c, r, 0, TAU); g.stroke(); if (j <= 3){ g.fillStyle = mut; g.fillText('u = ' + (j / 2), c + r * 0.5 + 4, c + r * 0.866 - 3); } }
+    g.strokeStyle = line; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(c, c + R); g.lineTo(c, c - R); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = acc; g.lineWidth = 3; g.beginPath(); g.moveTo(c, c); g.lineTo(c, c - t * R); g.stroke();
+    g.fillStyle = ink; g.beginPath(); g.arc(c, c, 3, 0, TAU); g.fill(); g.fillStyle = zer; g.beginPath(); g.arc(c, c - t * R, 6, 0, TAU); g.fill();
+    g.fillStyle = ink; g.font = '600 12px ' + sans; g.fillText('z = i·tanh u = ' + t.toFixed(4) + 'i', c + 10, c - t * R + 4); g.fillStyle = mut; g.font = '11px ' + sans; g.fillText('bottom level, z = 0', c + 8, c + 14); }
+  { const {g, W, H} = twFit('w-tw2', 'c-tw2', 1), M = Math.max(24, Math.min(60, Math.max(Math.ceil(n / 2 * Math.sinh(u) ** 2 * 3 + 12), N + 6))), w = twWeights(n, u, M), lv = cut.lev[idx];
+    const L = 34, B = H - 28, T = 22, sx = (W - L - 10) / (M + 1), ymax = Math.max(1e-9, ...w, ...lv) * 1.08, Y = v => B - (B - T) * v / ymax;
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(W - 8, B); g.stroke();
+    for (let m = 0; m <= M; m++){ g.fillStyle = m > N ? zer : acc; g.globalAlpha = m > N ? 0.75 : 0.85; g.fillRect(L + m * sx + 1, Y(w[m]), Math.max(1, sx - 2), B - Y(w[m])); } g.globalAlpha = 1;
+    g.fillStyle = ink; for (let m = 0; m <= N && m <= M; m++){ g.beginPath(); g.arc(L + (m + 0.5) * sx, Y(lv[m]), 2.6, 0, TAU); g.fill(); }
+    const xc = L + (N + 1) * sx; g.strokeStyle = zer; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(xc, T - 6); g.lineTo(xc, B); g.stroke(); g.setLineDash([]);
+    g.fillStyle = zer; g.font = '600 11px ' + sans; g.fillText('cut, N = ' + N, Math.min(xc + 4, W - 70), T + 4);
+    g.fillStyle = mut; g.font = '11px ' + sans; g.fillText('level m', W - 52, B + 18); for (let m = 0; m <= M; m += 10) g.fillText(String(m), L + (m + 0.3) * sx, B + 14); }
+  { const {g, W, H} = twFit('w-tw3', 'c-tw3', 0.55), L = 36, B = H - 26, T = 14, X = v => L + (W - L - 10) * v / 3, Y = v => B - (B - T) * (v + 0.25) / 1.25;
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(W - 8, B); g.moveTo(L, Y(0)); g.lineTo(W - 8, Y(0)); g.stroke();
+    g.fillStyle = mut; g.font = '11px ' + sans; [0, 0.5, 1].forEach(v => g.fillText(String(v), 8, Y(v) + 4)); [0, 1, 2, 3].forEach(v => g.fillText(String(v), X(v) - 3, B + 15));
+    g.strokeStyle = acc; g.lineWidth = 2.6; g.beginPath(); for (let j = 0; j <= 300; j++){ const x = 3 * j / 300, v = Math.pow(1 / Math.cosh(x), n / 2); j ? g.lineTo(X(x), Y(v)) : g.moveTo(X(x), Y(v)); } g.stroke();
+    g.strokeStyle = zer; g.lineWidth = 1.6; g.setLineDash([5, 3]); g.beginPath(); for (let j = 0; j <= cut.K; j += 2){ const x = j * cut.h; j ? g.lineTo(X(x), Y(cut.amp[j])) : g.moveTo(X(x), Y(cut.amp[j])); } g.stroke(); g.setLineDash([]);
+    g.strokeStyle = ink; g.lineWidth = 1; g.beginPath(); g.moveTo(X(u), T); g.lineTo(X(u), B); g.stroke();
+    g.fillStyle = ink; g.beginPath(); g.arc(X(u), Y(Math.pow(1 / Math.cosh(u), n / 2)), 4, 0, TAU); g.fill(); }
+  const thr = Math.pow(1 / Math.cosh(u), n / 2), tow = cut.amp[idx], w = twWeights(n, u, 400), past = w.slice(N + 1).reduce((a, b) => a + b, 0);
+  const lb = Math.log10(Math.max(1e-300, u)) + Math.log10(n + 1) + n * Math.log10(2) + (n + 1) * Math.log10(N + 1) + (N + 1) * Math.log10(Math.max(1e-300, t));
+  const fmt = v => Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(2) : v.toFixed(4);
+  $('tw-stats').innerHTML = [[String(n / 4), 'index k = n/4 of the discrete series'], [[1, 2, 3].map(m => twb(n, m).toFixed(3)).join(', '), 'b₁, b₂, b₃'],
+    [thr.toFixed(5), 'throat sech(u)^(n/2)'], [tow.toFixed(5), 'tower cut at N, bottom level'], [fmt(Math.abs(thr - tow)), 'their difference'],
+    [u > 0 ? '10^' + lb.toFixed(1) : '0', 'the proved bound on the whole state'], [fmt(past), 'weight past the cut, uncut state'], [(n / 2 * Math.sinh(u) ** 2).toFixed(3), 'mean level (n/2)·sinh² u']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('tw-cap1').textContent = `rank n = ${n}, the ${TWNAME[n] || 'rank ' + n}: circles of hyperbolic radius 2u for u = ½, 1, …; at u = ${u.toFixed(2)} the state is ${t.toFixed(3)} of the way to the edge`;
+  $('tw-cap2').innerHTML = `bars: the uncut state's weights c<sub>m</sub>² tanh<sup>2m</sup>u sech<sup>n</sup>u (red past the cut); dots: the tower cut at N = ${N}`;
+  $('tw-cap3').innerHTML = `solid: sech(u)<sup>${n}/2</sup>; dashed: ⟨e₀, e<sup>iuJ<sub>N</sub></sup>e₀⟩ for the tower cut at N = ${N}, by Runge–Kutta here; the line is u = ${u.toFixed(2)}`; }
+function renderTW(){
+  $('twseg').innerHTML = [1, 2, 4, 8].map(n => `<button type="button" class="${TW.n === n ? 'on' : ''}" data-n="${n}">n = ${n}, ${TWNAME[n]}</button>`).join('');
+  $('twseg').querySelectorAll('button').forEach(b => b.onclick = () => { TW.n = +b.dataset.n; renderTW(); });
+  $('twuv').textContent = TW.u.toFixed(2); $('twnv').textContent = TW.N; drawTW(); }
+function renderTWFacts(){
+  $('tw-facts').innerHTML = [
+    [`The tower of rank n, b<sub>m</sub> = √(m(m − 1 + n/2)), is self-adjoint; ${wref('RH.JacobiThroat.jacobiR')}, ${wref('RH.JacobiThroat.towerR')}`],
+    [`The state at time u is F<sub>m</sub> = c<sub>m</sub> i<sup>m</sup> tanh<sup>m</sup>u (1/√cosh u)<sup>n</sup>, with c<sub>m</sub>² ≤ (m + 1)<sup>n</sup>; ${wref('RH.JacobiThroat.FR')}, ${wref('RH.JacobiThroat.cR_sq_le')}`],
+    [`Cut at N, ‖e<sup>iuJ<sub>N</sub></sup>e₀ − F<sup>N</sup>(u)‖ ≤ |u|(n + 1)2<sup>n</sup>(N + 1)<sup>n+1</sup>tanh(|u|)<sup>N+1</sup>, so the towers converge to (1/√cosh u)<sup>n</sup>; ${wref('RH.JacobiThroat.norm_evolutionR_sub_le')}, ${wref('RH.JacobiThroat.jacobi_throatR')}, ${wref('RH.JacobiThroat.jacobi_throat')}`],
+    [`The four rungs; ${wref('RH.JacobiThroat.throat_integers')}, ${wref('RH.JacobiThroat.throat_gaussian')}, ${wref('RH.JacobiThroat.throat_hurwitz')}, ${wref('RH.JacobiThroat.throat_octavian')}`],
+    [`The limit is the Fourier transform of |Γ(n/4 + it/2)|²; ${ref('RH.BerryKeating.Plancherel.throat_spectral_gammaR')}, ${ref('RH.Thesis.Throat.throatN')}, ${wref('RH.JacobiThroat.jacobi_throat_gamma')}`],
+  ].map(([t]) => `<div>${t}</div>`).join('');
+  $('tw-note').innerHTML = `<b>The dilation.</b> The throat is the overlap of the Gaussian with its own dilation x ↦ e<sup>u</sup>x (${ref('RH.Thesis.Throat.throatN')}). Read classically
+    (Tom: "the dilation is Ricci flow"; no Lean statement in the tree says it): the Gaussian on ℝ<sup>n</sup> is the shrinking soliton of Ricci flow, the flat metric
+    with potential |x|²/4τ, whose flow is exactly this rescaling; the throat is how far the flow has carried the Gaussian from itself, and the disc's tanh u
+    is the same distance read in the tower. <b>The twist.</b> The state at z = i·tanh u carries the phase i<sup>m</sup> on level m, a quarter turn per level, and
+    what stays on the bottom level is real. On the spectral side the throat's Fourier transform is |Γ(n/4 + it/2)|², the modulus of the Kerr factor; the Kerr
+    factor's phase, the twist θ(t) of the spiral at the top of this page, is odd under t ↦ −t while the throat is even. On the critical line the functional
+    equation is t ↦ −t: it keeps the dilation and reverses the twist. The light-cone reading of the same split, boost against twist, is on the geometry
+    page's Myers–Perry section.`; }
+$('twu').addEventListener('input', e => { TW.u = +e.target.value; renderTW(); });
+$('twn').addEventListener('input', e => { TW.N = +e.target.value; renderTW(); });
+$('twplay').addEventListener('click', () => { const id = ++TW.run, t0 = performance.now(); const step = now => { if (id !== TW.run) return; const a = Math.min(1, (now - t0) / 6000); TW.u = 3 * a; $('twu').value = TW.u; renderTW(); if (a < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+addEventListener('resize', () => drawTW());
+renderTWFacts(); renderTW();
+
 
 renderDkFacts(); renderDk();
 renderFacts(); renderSpiral(); renderZFacts(); renderTurn(); renderZP(); renderArrows(); renderPhase(); renderAllText(); renderHeat(); renderLine();
