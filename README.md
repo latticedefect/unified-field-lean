@@ -28,7 +28,9 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
 3. **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
    (`RH.DensityFunctional.sign_eq_neg_one_pow_rank`); `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite (`curveL_one_ne_zero_iff_finite`); Szpiro's and
    Hall's conjectures and Lang's lower bound for the height, from abc and Alpöge's implications (`RH.FourRows.szpiro_of_abc`, `hall_of_abc`,
-   `lang_of_abc`).
+   `lang_of_abc`). The zeta function of every elliptic curve over ℚ, built from its point counts, has its zeros on `Re s = ½` and `3/2` and its poles on
+   `Re s = 1`, of order `rank + 1` at `s = 1`, and one more simple pole at `s = 2`, which the statement as Baez gives it leaves out
+   (`RH.CurveZeta.zeros_on_lines`, `pole_one`, `pole_two`).
 4. **Classical theorems in the kernel, number theory.**
    - Ogg's theorem: the supersingular `j`-invariants all lie in `𝔽_p` exactly at the primes dividing the order of the Monster (`RH.OggTheorem.ogg`).
    - Hardy's theorem: infinitely many zeros of `ζ` on the critical line (`RH.Hardy.hardy_zeta`).
@@ -36,11 +38,18 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      (`RH.GravityLaw.NoEscapeProof.noEscape`); and the completed symmetric-square `L`-function of every odd wave of level one is entire, by Shimura's
      integral (`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`), with Gauss's sign of the quadratic Gauss sum at every odd prime on the way
      (`gaussSign`).
+   - Ramanujan's and Kolberg's congruences for `τ`, from Ramanujan's differential equations; with them Lehmer's `τ(p) ≠ 0` at every prime outside three
+     residue classes modulo `151653648384000`, and at every prime below `3.96 × 10¹⁴`, with no value of `τ` computed (`RH.LehmerClasses.tauZ_kolberg_mod`,
+     `tau_ne_zero_of_not_inResidualClasses16384`, `lehmer_lt_396156469247999`).
+   - Weil's point count `#E(𝔽_{pⁿ}) = pⁿ + 1 − αⁿ − βⁿ` for every `n`, with no bound of Hasse's assumed (`RH.CurveZeta.count_eq`); Jacobi's count of the
+     sums of four squares, through the Hurwitz order (`RH.DLadder.Four.jacobi_four_squares`).
    - Deuring's count of elliptic curves over `𝔽_p` by trace, `(p − 1)/2 · H(4p − t²)` models of trace `t`, and the Kronecker–Hurwitz relation
      `Σ H(4p − t²) = 2p`, at every prime `p ≥ 5`; from counting curves alone, the Eichler–Selberg relations in weights 4 and 6
      (`RH.DeuringCount.deuringCount_proved`, `khPrime`, `classRelation_two_proved`, `classRelation_four_proved`).
    - The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`,
-     `RH.NiemeierClasses.niemeier`); the Leech lattice's 196560 shortest vectors in their three shapes (`RH.LeechLattice.leechMin_ncard`).
+     `RH.NiemeierClasses.niemeier`); the Leech lattice's 196560 shortest vectors in their three shapes (`RH.LeechLattice.leechMin_ncard`); Reed–Muller
+     duality and minimum weight for every `r` and `m`, and Turyn's construction of the Golay code (`RH.CodeDescent.rm_dual`, `rm_minWeight`,
+     `RH.Turyn.golay_from_tensor`).
    - Steiner's and Simons's theorems: no Collatz loop with one or two runs of odd steps (`RH.Collatz.steiner`, `RH.Collatz.tworun_simons`); and the
      kernel checks that every number up to a million reaches 1, so no nontrivial cycle has fewer than 2966 odd steps (`RH.CollatzWindow.verified_million`,
      `cycles_million`).
@@ -53,6 +62,8 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    - Mode stability of the Kerr black hole below extremality for scalar waves, at every real frequency other than `0` and `mΩ₊`
      (`RH.GravityLaw.Greybody.hole_noMode_all`).
    - Weyl's law on the modular surface, with an explicit error term (`RH.GravityLaw.WeylLaw.table_weyl_law`).
+   - Penrose's theorem of 1959: a moving sphere still looks round, because a change of observer moves the sky by a Möbius map
+     (`RH.PenroseSky.ball_stays_round`).
    - The Tomboulis–Yaffe inequality for every gauge group with a scalar centre element (`YangMills.KanazawaEndgame.tomboulis_yaffe`); the published
      closing step fails for the quaternion group, and the proof here stops one doubling earlier.
 6. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
