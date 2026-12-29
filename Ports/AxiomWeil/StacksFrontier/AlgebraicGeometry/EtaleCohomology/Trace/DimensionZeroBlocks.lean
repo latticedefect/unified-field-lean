@@ -84,7 +84,10 @@ theorem perfectDerivedTrace_mapHomologicalComplex_eq_sum
         (NatTrans.mapHomologicalComplex (inc i) (ComplexShape.up ℤ)).app K = 𝟙 _ := by
       ext n : 1
       refine ((HomologicalComplex.eval _ (ComplexShape.up ℤ) n).map_sum _ s).trans ?_
-      simpa using congrArg (fun φ => φ.app (K.X n)) h
+      -- PORT: simpa's closing check fails on the Hom-type spelling at our pin; simp h' and the goal apart, then exact
+      have h' := congrArg (fun φ => φ.app (K.X n)) h -- PORT: (same)
+      simp only [NatTrans.app_sum, NatTrans.comp_app, NatTrans.id_app] at h' -- PORT: (same)
+      simp; exact h' -- PORT: (same)
     simp_rw [← Functor.map_comp, ← Functor.map_sum, hc, CategoryTheory.Functor.map_id]
   · simp only [NatTrans.mapHomologicalComplex_comp, NatTrans.comp_app, Functor.map_comp]
 
