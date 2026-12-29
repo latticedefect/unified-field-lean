@@ -27,7 +27,12 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    continuum, which the Millennium problem asks for, are open. In two dimensions the gap holds at every coupling (`RH.TwoDTransfer.uniformGap2D`). At
    weak coupling, on a fixed twisted torus with one unit of 't Hooft flux, SU(2) has one gap for every long side (`RH.TwistedTorus.twisted_torus_gap`).
    At strong coupling the lightest glueball weighs four links for every SU(N), and the confining string one quark link per unit of length, from both
-   sides, with one `β₀` for every `N ≥ 3` (`RH.ClosedLine.FullStep.mass_four_links`, `RH.ColourClimb.string_two_sides`, `tension_all_N`).
+   sides, with one `β₀` for every `N ≥ 3` (`RH.ClosedLine.FullStep.mass_four_links`, `RH.ColourClimb.string_two_sides`, `tension_all_N`). From every
+   coupling the blocked SU(2) theory has a gap, an area law for the flux and an area law between two static charges (`RH.WeakCoupling.mk_uniformGapW`,
+   `blocked_flux_area`, `blocked_charges`); the comparison with the fine lattice is open. On a self-similar fabric of SU(2) links, sixteen plaquettes
+   to a doubling, the Migdal–Kadanoff step is exact, and at every coupling the partition function forgets its edge, with an area law
+   (`RH.FractalFabric.cell_exact`, `forgets_all`, `area_law`). Light may be turned by any angle, the gluons of SU(2) only by a half turn
+   (`RH.FreeTurns.light_free`, `su2_free_iff`).
 3. **Hecke waves: the quantum states of a universe near its singularity.**
    - A space-time with two commuting symmetries carries a torus; its covers of degree `p` are again solutions of Einstein's equations, `log p` earlier in
      time, and summing a wave over them is the Hecke operator at `p`; over all covers it is the wave times its `L`-function
@@ -92,7 +97,15 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      (`RH.GravityLaw.Greybody.hole_noMode_all`).
    - Penrose's theorem of 1959: a moving sphere still looks round, because a change of observer moves the sky by a Möbius map
      (`RH.PenroseSky.ball_stays_round`).
-   - Boyle and Turok's universe over complex time is twisted exactly when it never turns (`RH.TwistedTime.twisted_iff_never_turns`).
+   - Boyle and Turok's universe over complex time is twisted exactly when it never turns; its gravitational entropy has a first law; a closed universe
+     of radiation and dark energy never turns back exactly when the radiation's entropy exceeds a fixed power of de Sitter's
+     (`RH.TwistedTime.twisted_iff_never_turns`, `RH.TwistedTime.first_law`, `RH.RadiationEntropy.never_turns_iff_radiation`).
+   - Ringström's theorem: the past attractor of every generic vacuum Bianchi IX universe lies in the Mixmaster attractor (`RH.ColeyProblems.ringstrom`);
+     the Penrose inequality on the Kerr family, `8πM² ≤ A ≤ 16πM²` (`RH.ColeyProblems.penrose_kerr`); Christodoulou's irreducible mass
+     (`RH.PenroseProcess.christodoulou`).
+   - The modes of light and of a Weyl fermion on the three-sphere, counted from their field equations: `2((l + 1)² − 1)` and `2((l + 3/2)² − ¼)`
+     (`RH.RadiationEntropy.light_count`, `fermion_count`).
+   - A de Sitter minimum of an eleven-field potential of M-theory, located by interval certificates (`RH.ReferenceWell.exists_deSitter_minimum`).
    - Gauss's linking integral of two closed curves is a whole number, also with corners; it jumps by one when the curves cross cleanly, and it is half the
      signed crossings of a drawing; any two circles of Hopf's fibration link once (`RH.HopfLink.gauss_whole`, `RH.HopfLink.Crossing.jump`,
      `RH.HopfLink.crossing_half`, `RH.HopfLink.hopf_linked`).
@@ -116,7 +129,11 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    - the rank of an elliptic curve over ℚ is read off the densities at the primes: their product vanishes at the centre to order `rank + 1`, and the
      ground state of all of them is at `σ = ½` (`RH.DensityFabric.curve_density_product`, `ground_state_at_critical_line`);
    - a black hole in anti-de Sitter space held at a temperature remembers its phase exactly on the band between Ramanujan's bound and the trivial
-     eigenvalue (`RH.Hysteresis.band_eq`).
+     eigenvalue (`RH.Hysteresis.band_eq`);
+   - the horizon equation of the anti-de Sitter black hole is a Hecke factor in every dimension, and Cardy's entropy of a prime's hole is a quarter of
+     its horizon area (`RH.HorizonHecke.horizon_is_hecke_factor`, `RH.FabricEntropy.cardy_eq_area`);
+   - Wilson loops of the four-dimensional lattice are bounded by a power of the share of a hole's energy the Penrose process can mine, at every coupling,
+     for every gauge group whose centre contains `−1` (`RH.PenroseProcess.wilson_le_mined'`).
 9. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
    (`RH.PrimesInAP.psiAP_bound_uniform`); the same in every number field, `|ψ_K(x) − x| ≤ C √x log² x` (`RH.NFExplicit.psiBoundK_all`); square-root cancellation in the Frobenius traces of every elliptic curve over ℚ
    (`RH.CurveExplicit.curve_trace_sum_bound`); Mills' theorem, with Mills' constant (`RH.FormalConjectures.mills_exists`, `mills_exists_least`); and
