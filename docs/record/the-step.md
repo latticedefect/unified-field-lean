@@ -85,7 +85,10 @@ value as `λ = 2√q cosh m`. Then there are two potentials: `½ log q` for the 
   imaginary potential (`ising_zero_imaginary`).
 - **The photon condenses at `s = 1`.** The photon's potential is the rapidity `½ log q`, and it reaches the energy
   exactly at `s = 1`, at every prime (`photon_condenses`): the pole of the zeta function is a Bose condensation. The gas
-  of a charged pair converges exactly while the potential is below the energy (`pair_summable_iff`).
+  of a charged pair converges exactly while the potential is below the energy (`pair_summable_iff`). The neutral pairs
+  of every wave weigh one photon of each charge (`RH.DensityFabric.neutral_eq_photon`); over all the primes they give
+  `ζ(2s − 1)`, whose empty state `1/ζ(2s − 1)` vanishes at the same `s = 1` (`neutral_condensate_tendsto`), and the photon's
+  gas at one prime converges exactly when their energies are summable (`photon_iff_neutral`).
 - **The charge has a law**, `(1 − r)/(1 + r) · r^{|Q|}`, and the twist by the angle is its characteristic function
   (`charge_law`); in Hartnoll and Yang's model at every level the state with a real potential, the photon, wins
   (`level_pressure`).

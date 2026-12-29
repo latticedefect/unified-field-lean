@@ -169,7 +169,9 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     (`RH.DensityFabric.boseBox_defect_tanh`, `bose_smallBox_iff`, `bose_box_rate_tendsto`, `box_primonBox`). Each of
     these is a function of the condensate fraction `c_p = 1 − p^{−2σ}` of the mode, and over all the primes `∏ c_p = 1/ζ(2σ)`
     evaporates at `σ = ½` (`RH.DensityFabric.purity_condFrac`, `boxDefect_condFrac`, `hasProd_condFrac`,
-    `condensate_evaporates`).
+    `condensate_evaporates`). That condensate is the neutral channel of Hartnoll and Yang's gas, a photon of each charge per
+    pair, and it evaporates at `s = σ + ½ = 1`, exactly where the photon condenses at every prime
+    (`RH.DensityFabric.neutral_eq_photon`, `photon_iff_neutral`, `neutral_condensate_tendsto`).
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.

@@ -132,6 +132,16 @@ wave. The tree's bound `defect_le_of_condensed` gives at most `2(1 − c)` (`tre
 sense (`primon_condensed`), and it tends to `0` as `σ → ½⁺` (`condensate_evaporates`): the condensate of all the primes evaporates at
 the critical line.
 
+**The condensate and the photon at `s = 1`.** In Hartnoll and Yang's variable `s = σ + ½`, the condensate lives in the neutral
+channel of their charged gas: `n` quanta of each charge weigh `(αβρ²)ⁿ`, and `αβ = q` for every wave, so a neutral pair weighs one
+photon of each charge (`RH.DensityFabric.neutral_eq_photon`); at `ρ = q^{−s}` the neutral sector is `Z_q(2s − 1) = 1/c_q`
+(`neutral_is_bose`). The photon's empty state `(1 − q^{1−s})(1 − q^{−s})` vanishes as `s → 1⁺` at every prime (`photon_vacuum`,
+`photon_vacuum_tendsto`), and the neutral condensate of all the primes, `1/ζ(2s − 1)`, vanishes at the same point
+(`neutral_hasProd`, `neutral_condensate_tendsto`): at `s = 1` a pair weighs one photon of charge `−1`, `1/q`
+(`neutral_at_photon_point`). For every prime `q` the photon's gas at `q` converges exactly when the energies `log c_p` of all the
+neutral channels are summable (`photon_iff_neutral`). The pair's exponent is `2s − 1 = (s − 1) + s`, so the pole of
+`ζ(2s − 1) = zetaShift s` (`neutral_eq_zeta`), the `+1` of `rank + 1`, is the photon's `s − 1 = 0`.
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

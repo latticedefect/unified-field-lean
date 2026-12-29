@@ -6075,3 +6075,11 @@ Tom: "tie the density defect to the condensate fraction". `DensityFabric/Condens
 
 **What it says.** The density defect, the box defect, the Gibbs minimum and the Connes–van Suijlekom gap of a prime are four readings of one number, the weight of its mode's empty state; the wave enters only through the Euler factor. The condensate of all the primes is `1/ζ(2σ)` and evaporates at the critical line: the ground state, the infinite defect and the vanishing condensate are one event, the pole of `ζ(2σ)`.
 
+### 10.234 The 28th: the condensate and the photon at s = 1
+
+Tom: "tie the condensate to the photon condensing at s = 1". `DensityFabric/PhotonCondensate.lean` (13 theorems, standard axioms).
+
+**What is proved.** The neutral sector of Hartnoll and Yang's charged gas, `n` quanta of each charge, is a Bose mode of fugacity `αβρ²`, and `αβ = q` for every wave, so a neutral pair weighs one photon of each charge (`RH.DensityFabric.neutral_eq_photon`); at `ρ = q^{−s}` it is `Z_q(2s − 1)`, the inverse of the condensate fraction (`neutral_is_bose`). The photon's empty state at one prime vanishes as `s → 1⁺` (`photon_vacuum_tendsto`), the neutral condensate of all the primes `1/ζ(2s − 1)` vanishes at the same point (`neutral_condensate_tendsto`), and the photon's gas at `q` converges exactly when the neutral energies of all the primes are summable (`photon_iff_neutral`).
+
+**What it says.** The condensate is the photon's: each neutral pair is one photon of each charge, whatever the wave. Its exponent `2s − 1` is the sum of the photon's two, so the pole of `ζ(2s − 1)` (`zetaShift`, the `+1` of `rank + 1`) is the photon's `s − 1 = 0`. At `s = 1` the photon condenses at every prime and the neutral pairs of all the primes condense together: one point, read locally and globally.
+

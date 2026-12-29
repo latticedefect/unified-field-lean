@@ -15512,6 +15512,8 @@ import Vendor.Whole.Dec28.DensityFabric.BoxDefect
 import Vendor.Whole.Dec28.DensityFabric.AxiomsBoxDefect
 import Vendor.Whole.Dec28.DensityFabric.CondensateFraction
 import Vendor.Whole.Dec28.DensityFabric.AxiomsCondensateFraction
+import Vendor.Whole.Dec28.DensityFabric.PhotonCondensate
+import Vendor.Whole.Dec28.DensityFabric.AxiomsPhotonCondensate
 import Vendor.Whole.Nov17.YmGapNewer.MassGap
 import Vendor.Whole.Nov17.YmGapNewer.PhaseUniqueness
 import Vendor.Whole.Nov17.YmGapNewer.EnergyGap
