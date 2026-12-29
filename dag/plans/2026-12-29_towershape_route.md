@@ -42,7 +42,7 @@ Kronecker–Hurwitz and Eichler–Selberg in weights 4, 6, 12 at every `n ≤ 13
 | piece | where | status |
 |---|---|---|
 | Kronecker–Hurwitz and Eichler–Selberg (weights 4, 6, 12) at every level | `Vendor/Whole/Dec29/EichlerSelbergLevel/` | agent running |
-| Hurwitz relation at `p²` | `Vendor/Whole/Dec29/HurwitzP2/` | agent running |
+| Hurwitz relation at `p²` | `Vendor/Whole/Dec29/HurwitzP2/` | **proved** (`RH.HurwitzP2.hurwitzH_p2`) |
 | Deuring over `𝔽_q`, upper bound for `p ∤ t` | | next |
 | Hasse over `𝔽_q`, supersingular count, traces | | next |
 | assembly: class identity induction, the counting, `towerShape` | | last |

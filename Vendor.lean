@@ -15900,6 +15900,11 @@ import Vendor.Whole.Dec29.EichlerSelberg.Axioms.SlashA
 import Vendor.Whole.Dec29.EichlerSelberg.Axioms.Assemble
 import Vendor.Whole.Dec29.EichlerSelberg.Axioms.PeriodPoly
 import Vendor.Whole.Dec29.EichlerSelberg.Axioms.PeriodDataDelta
+import Vendor.Whole.Dec29.HurwitzP2.Reduction
+import Vendor.Whole.Dec29.HurwitzP2.Cosets
+import Vendor.Whole.Dec29.HurwitzP2.Lattices
+import Vendor.Whole.Dec29.HurwitzP2.Relation
+import Vendor.Whole.Dec29.HurwitzP2.Axioms.Relation
 import Vendor.Whole.Dec29.DefectJoin.TreeChain
 import Vendor.Whole.Dec29.DefectJoin.BoundaryWord
 import Vendor.Whole.Dec29.DefectJoin.ChainCone
