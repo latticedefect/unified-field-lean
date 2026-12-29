@@ -33,8 +33,10 @@ whose `B` has rows of weight 3 (`hamB_rows`), is not among them. The tree's own 
 same paper: `RH.GrassmannCluster.left_half`, `right_half`, `seam` (the seed of `Gr(3, 8)` is two seeds of `Gr(3, 6)` and a seam) and `halves_D4`,
 `glue_root_counts` (`E₈` is two `D₄` and a glue, `240 = 48 + 3 · 64`).
 
-**What is not here.** The gluing of two legs of a self-dual code as a theorem on subspaces (ABJM's projection at `q = 2`, which identifies
-`x_A = x_B` and deletes both); the count of null planes over `F₂`.
+**The gluing** of two legs (ABJM's projection at `q = 2`: keep `x_A = x_B`, delete both) is `Glue.lean`: it takes a self-dual code of length
+`n + 2` to one of length `n` and lowers the dimension by one (`glue_selfDual`, `finrank_glue`).
+
+**What is not here.** The count of null planes over `F₂`.
 -/
 
 set_option autoImplicit false

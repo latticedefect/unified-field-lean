@@ -171,7 +171,8 @@ Read whole 2026-12-29, text of all 17 sections (the figures are not in the text)
   gauge (13.30) at `F₂`, where `i = 1`: `(1 | R)` is null iff `R Rᵀ = 1`. The tree's Golay generator `golayGen` is literally `(1₁₂ | A)` with `A Aᵀ = 1`; the
   Hamming code is `(1₄ | B)` after one swap of coordinates, `B` the transvection `x ↦ x + (Σx)·1` followed by a reversal. The vertex (13.10) over `F₂` has
   `c + s = 1`, so it is the identity or the swap, and gluing vertices builds only permutation `R`: the E₈ code is not an on-shell diagram over `F₂`. Huang–Wen's
-  branch relation `M_σ / M_σ̄ = ±i^k` becomes at `F₂` `Δ_σ = Δ_σ̄`: an information set's complement is one. The tree's own gluing is §15.3 cluster
+  branch relation `M_σ / M_σ̄ = ±i^k` becomes at `F₂` `Δ_σ = Δ_σ̄`: an information set's complement is one. Gluing two legs (13.23) at `F₂` keeps a self-dual code self-dual
+  with one dimension less (`Glue.lean`, `glue_selfDual`). The tree's own gluing is §15.3 cluster
   amalgamation: `GrassmannCluster.Seam` (`grid 2 4` is two `grid 2 2` and a seam, `E₈` is two `D₄` and a glue).
 
 ## Cosmohedra (Arkani-Hamed, Figueiredo, Vazão 2024, arXiv:2412.19881, 55 pp.)

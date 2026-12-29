@@ -6582,6 +6582,15 @@ On the Grassmannian side, the ABJM on-shell diagrams of 1212.5605 §13.2 live on
 
 **What it says.** The amplituhedron's sign code and the error-correcting codes are one arithmetic: the few-flip cells are Hamming balls, and exactly at 8 and 24 brackets they tile, by the codes whose extensions are `E₈` and Golay. On-shell gluing over `F₂` turns only by quarter turns, so it builds permutation codes and never `E₈`; the tree's gluing that does reach `E₈` is the cluster amalgamation of the same paper, `Seam`.
 
+### 10.284 The 29th: gluing two legs of a self-dual code
+
+Tom: "Prove the gluing. Gluing legs A, B of a self-dual code (x_A = x_B, delete both) gives a self-dual code, with dimension". `Vendor/Whole/Dec29/AmplituhedronCodes/Glue.lean` (8 theorems with `#print axioms`, standard axioms; join 284).
+
+An ABJM on-shell diagram is glued by identifying two legs, and over `F₂` that is: keep the codewords with `x_A = x_B` and delete both coordinates. A self-dual code of length `n + 2` glues to a self-dual code of length `n`, its dimension one less (`glue_selfDual`, `finrank_glue`). Orthogonality survives because two equal coordinates contribute `2 x_A y_A = 0` (`glue_selfOrth`); the dimension is the content: the condition `x_A = x_B` costs at most one dimension (`finrank_le_inf_legs`), deleting the legs at most one more, and the two never both happen, because if `e_A + e_B` is a codeword then every codeword already has `x_A = x_B` (`finrank_glue_ge`). The Golay code glued at its last two coordinates is a self-dual `[22, 11]` code (`golay_glue`).
+
+**What it says.** The null Grassmannian is closed under ABJM's gluing at the prime 2, `G(k + 1, 2k + 2) → G(k, 2k)`, by a count in which the two losses of dimension exclude each other.
+
+
 ### 10.285 The 29th: every rank, in the viewer
 
 Tom: "put it in the viewer". `kerr.html`, section "Every rank: the throat, its Gamma measure, and the tower's Gauss nodes" (`scripts/kerrview.py`).

@@ -8773,3 +8773,28 @@ Lean: `Vendor/Whole/Dec29/ZeroFree/{EllipseStep, Continue, Coupling, Scaling}.le
 **What is open.** Two facts, and with them the door's port: `NoZeros` from strong coupling to `β₂` (no transition), and `RunBound` past `β₂` (the box follows the running coupling). Nothing here proves either.
 
 **What it teaches.** The gap at every coupling is a zero-free region, and it is carried by the same two tools as the zero-free region of `ζ`: Hadamard's convexity, and Borel and Carathéodory for the logarithm. The method is the classical one for spin systems (Lebowitz and Penrose, from memory). What is particular to the group is where its zeros are.
+
+## 284. Gluing two legs of a self-dual code gives a self-dual code: ABJM's projection at `q = 2`, 2026-12-29
+
+Tom: "Prove the gluing. Gluing legs A, B of a self-dual code (x_A = x_B, delete both) gives a self-dual code, with dimension".
+`Vendor/Whole/Dec29/AmplituhedronCodes/Glue.lean`, `RH.AmplituhedronCodes`, 8 theorems with `#print axioms` (`Axioms.lean`), standard, built under memguard.
+
+**What was there.** Join 282: over `F₂` ABJM's null Grassmannian is the self-dual codes; 1212.5605 §4.4 amalgamation is direct product and
+projection, `(a₁⋯a_k)|_Ĉ = (A a₁⋯a_k)|_C + (B a₁⋯a_k)|_C` (4.47); for ABJM relative to `c_A + i c_B` (13.23), which keeps a plane null (13.24). The
+tree's `RH.PrimeLadder.two_mul_finrank_le` (a self-orthogonal row code has at most half the length in dimension).
+
+**In Lean.** `glue C` keeps the words with `x_A = x_B` and deletes the last two coordinates; over `F₂` this is the row-space form of the projection
+(its Plücker vector is the contraction of `C`'s with `x_A + x_B`, whose coefficients are `(A a₁⋯a_k) ± (B a₁⋯a_k)`; by hand, not in Lean).
+**`glue_selfOrth`**: self-orthogonal stays self-orthogonal (`dot_split`: deleting two equal coordinates changes a dot product by `2 x_A y_A`).
+**`two_mul_finrank_le_of_selfOrth`**: for any subspace, through a basis and the tree's lemma. **`finrank_le_inf_legs`**: one condition costs at most one
+dimension. **`finrank_glue_ge`**: the deletion costs at most one more, and only when `e_A + e_B ∈ C`; then every word already has `x_A = x_B`
+(`legs_dot`), so the condition cost nothing. **`glue_selfDual`**, **`finrank_glue`**: a self-dual code of length `n + 2` glues to a self-dual code of
+length `n`, dimension one less. **`golay_glue`**: the Golay code glued at its last two coordinates is a self-dual `[22, 11]` code.
+
+**What it teaches.** ABJM's gluing, read at the prime 2, maps maximal null planes to maximal null planes, `G(k + 1, 2k + 2) → G(k, 2k)`, by the same
+count that makes the on-shell diagram's `k` go down by one with each identified pair. The two possible losses of dimension never both happen: either
+`e_A + e_B` is a codeword, and then the condition `x_A = x_B` was already satisfied, or it is not, and then nothing nonzero lives on the legs alone.
+
+**Triviality, and what it does not say.** `glue_selfOrth` is a one-line identity; the content is the dimension. The minor formula (4.47) for the
+row-space gluing is stated by hand above, not proved in Lean. Gluing does not keep a code doubly even: a word with `x_A = x_B = 1` loses weight 2.
+
