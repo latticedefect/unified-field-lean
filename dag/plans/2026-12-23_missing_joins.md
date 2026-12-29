@@ -8826,27 +8826,6 @@ below the bound: the bounds count only disjoint moves.
 **Triviality, and what it does not say.** `code_lose` applied three times; what is found is the disjoint codewords. That physical cells are bound by these
 codes is supposed, as `faceCode` is in `shared_in_four_dims`, not derived.
 
-## 288. The SU(2) gap up to `β = 11/25`, with no hypothesis, 2026-12-29
-
-Tom: "you're spinning"; "Raise 2/5".
-Lean: `Vendor/Whole/Dec29/PatchWide/{Energy, Moment, Spin, Plaq, Gap}.lean`, `RH.PatchWide`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of `Gap`. Not checked by a second reader.
-
-**Proved, with no hypothesis.** **`uniformGap_wide`**: `UniformGap 2 β` for `0 ≤ β ≤ 11/25`, the four-dimensional SU(2) lattice theory in every volume. **`smallBox_wide`**: `SmallBox 2 β` on the same range. Before, `2/5` since 2026-12-25.
-
-**Used by name.** `RH.PatchGap` (`Reads`, `PairCor`, `chain_step`, `two_angles`, `six_sum`, `gram_row`, `moments`, `centre`'s contraction, `exp_rem`, `marg_ge`, `twoW_eq`, `spin_Mq`, `J_le_exp`, `J_ge_exp`, `space_form`, `others_field`); `RH.YMLight.eventually_defB_small_of_endLoss`; `RH.OneBox.uniformGap_of_smallBox`.
-
-**Where `2/5` stopped.** The criterion of PatchGap is `2 δt + 4 δs < 1`, `δt` and `δs` the losses of a time and of a spatial plaquette charged as one unit. At `2/5` it stood at `2 · 0.1395 + 4 · 0.18 = 0.999`. Most of that was the estimates and not the theory.
-
-**Two repairs.**
-- **`second_order`**, **`two_cor`**. The correlation of two links with the coupling `b` is `b/4` at first order, carried by the linear functions. The second order was bounded by its square mean, `0.354 b² c(b)`. By one use of Cauchy and Schwarz with the lengths `‖X‖`, `‖Y‖` as weights it is bounded as an operator, `¼ b² c(b)`. That needs **`var_len`**: `∫ ⟨e, Y⟩² ‖Y‖² ≤ ¼` in every field up to `2.42`, `Y` the link less its mean; from the third moments, by moving the field along itself (`along`), and an inequality in the ratios of Bessel functions (`ratio_bound`).
-- **`energy`**. A plaquette function with no one-link part had energy at least `(1 − c)(5 − 4ε − c₁)/3`, at most `5/3`; the value without coupling is `2`. Squaring the sum of the four projections, where two of them overlap only on the two links they share, gives `4 − U` with `U² = (1 + 3c) U + 2(1 − c)(1 + 4ε + c₁)`: `1.57` at `11/25`, where the old bound gives about `1.31`.
-
-With the correlations `0.145`, `0.063`, `0.0314` at `11/25` (`cor_held`, `cor_one`, `cor_two`) the losses are `0.145` and `0.176` (`endLoss_wide`), and the criterion stands at `0.994`.
-
-**What it is not.** `11/25` is strong coupling still; the crossover of SU(2) is near `β = 2.2`. The method has an end. With the correlation at its leading value `b/4` the same argument stops near `β = 1/2` (arithmetic, not Lean), so weak coupling needs another idea and not a sharper constant.
-
-**What it teaches.** The loss was in adding what does not add. The first order of the coupling acts on linear functions and the second on quadratic ones; a bound that takes the worst of each at once pays for a function that is both. The same holds of a plaquette: a function of two links costs two links.
-
 ## 286. Formal Conjectures' RH, GRH, weak BSD, weak Hall, Hooley's hypothesis and Mills' theorem, from the tree, 2026-12-29
 
 Tom: "make all the connections make sure to sereach throughths I thohught we had mills constant".
@@ -8900,6 +8879,27 @@ At the smallest case the four letters are the ways of four copies of the cell, a
 from agreeing (6 words), or one change from alternating (8 words).
 
 **Triviality.** `rep3_perfect` and `four_split` are checks over 8 and 16 words; the point is that `perfect_of_card` covers every size with the same proof.
+
+## 288. The SU(2) gap up to `β = 11/25`, with no hypothesis, 2026-12-29
+
+Tom: "you're spinning"; "Raise 2/5".
+Lean: `Vendor/Whole/Dec29/PatchWide/{Energy, Moment, Spin, Plaq, Gap}.lean`, `RH.PatchWide`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of `Gap`. Not checked by a second reader.
+
+**Proved, with no hypothesis.** **`uniformGap_wide`**: `UniformGap 2 β` for `0 ≤ β ≤ 11/25`, the four-dimensional SU(2) lattice theory in every volume. **`smallBox_wide`**: `SmallBox 2 β` on the same range. Before, `2/5` since 2026-12-25.
+
+**Used by name.** `RH.PatchGap` (`Reads`, `PairCor`, `chain_step`, `two_angles`, `six_sum`, `gram_row`, `moments`, `centre`'s contraction, `exp_rem`, `marg_ge`, `twoW_eq`, `spin_Mq`, `J_le_exp`, `J_ge_exp`, `space_form`, `others_field`); `RH.YMLight.eventually_defB_small_of_endLoss`; `RH.OneBox.uniformGap_of_smallBox`.
+
+**Where `2/5` stopped.** The criterion of PatchGap is `2 δt + 4 δs < 1`, `δt` and `δs` the losses of a time and of a spatial plaquette charged as one unit. At `2/5` it stood at `2 · 0.1395 + 4 · 0.18 = 0.999`. Most of that was the estimates and not the theory.
+
+**Two repairs.**
+- **`second_order`**, **`two_cor`**. The correlation of two links with the coupling `b` is `b/4` at first order, carried by the linear functions. The second order was bounded by its square mean, `0.354 b² c(b)`. By one use of Cauchy and Schwarz with the lengths `‖X‖`, `‖Y‖` as weights it is bounded as an operator, `¼ b² c(b)`. That needs **`var_len`**: `∫ ⟨e, Y⟩² ‖Y‖² ≤ ¼` in every field up to `2.42`, `Y` the link less its mean; from the third moments, by moving the field along itself (`along`), and an inequality in the ratios of Bessel functions (`ratio_bound`).
+- **`energy`**. A plaquette function with no one-link part had energy at least `(1 − c)(5 − 4ε − c₁)/3`, at most `5/3`; the value without coupling is `2`. Squaring the sum of the four projections, where two of them overlap only on the two links they share, gives `4 − U` with `U² = (1 + 3c) U + 2(1 − c)(1 + 4ε + c₁)`: `1.57` at `11/25`, where the old bound gives about `1.31`.
+
+With the correlations `0.145`, `0.063`, `0.0314` at `11/25` (`cor_held`, `cor_one`, `cor_two`) the losses are `0.145` and `0.176` (`endLoss_wide`), and the criterion stands at `0.994`.
+
+**What it is not.** `11/25` is strong coupling still; the crossover of SU(2) is near `β = 2.2`. The method has an end. With the correlation at its leading value `b/4` the same argument stops near `β = 1/2` (arithmetic, not Lean), so weak coupling needs another idea and not a sharper constant.
+
+**What it teaches.** The loss was in adding what does not add. The first order of the coupling acts on linear functions and the second on quadratic ones; a bound that takes the worst of each at once pays for a function that is both. The same holds of a plaquette: a function of two links costs two links.
 
 ## 289. The throat's point reads the Hamming and Golay coset leaders, 2026-12-29
 
@@ -9058,43 +9058,6 @@ Tom: "do you not see the physics and how this all works", "prove the cusp twist 
 
 **Triviality, and what it does not say.** `twist_iff_closes` is `pattern_cycle_iff`; `twist_nontrivial_of_negative_charge` is `K_le_two_m` through `pattern_point`; the equivalence is bookkeeping once the heat ceiling is proved, and its content is that the uncharged patterns need nothing more. **Not here:** `ChargedTwist` for three or more runs.
 
-## 296. Formal Conjectures' Li and Weil joined to the tree's other forms: Connes's distribution is the Levinson form, and `λ_n ≤ liCoeff n`, 2026-12-29
-
-Tom: "did you serach the rest of the lean repo and dag state or".
-Lean: `Vendor/Whole/Dec29/FormalConjectures/CriterionJoins.lean`, `RH.FormalConjectures`, standard axioms (the file ends with `#print axioms`).
-
-**The search, read again.** Before §292 the Lean was searched by name and object, and the Li file names `li_nonneg_iff_rh_vendored`; STATE's
-§3 was not read then. The search over every folder and `dag/` gives, besides what §292 used:
-- Li: `RH.Connections.li_nonneg_iff_rh` (`Σ_ρ m_ρ Re(1 − (1 − 1/ρ)ⁿ) ≥ 0` for every `n` ↔ RH, over all zeros of `ξ` with multiplicity),
-  `RH.DoorDeBruijn.LiXi.liCoeff` and the Keiper–Li bounds `thesisRH_iff_li_poly_lower`, `thesisRH_iff_li_subexp_lower`, `widen_core_iff_li_nonneg`
-  (STATE §3, ROUTES); the thesis's `Framework/Riemann/LiCriterion.lean` and `ClassicalRH.WeilExplicit.li_criterion` (axioms).
-- Weil: Prove2me's sealed `RH.P2M.ConnesRZFrontier.weilPositive_iff_mathlib_RH` (`Re W(g ⋆ g*) ≥ 0` for every complex test function ↔
-  Mathlib's RH, `W = ConnesRZ.weilDistribution`), in real form `RH.Plans.FillM3M7.Phi` with `Phi_conv_nonneg_of_RH` and, on even windows,
-  `Phi_conv_window` (`Phi(g ⋆ g) = weilForm x g`); `RH.WeilParity.WeilPositive` (`W(g ⋆ g̃) ≥ 0` on `C_c^∞`) with its two sectors;
-  `PFLevel` at every level, Weil's criterion on windows (STATE §3, `widen_core_iff_riemannHypothesis`).
-None of these is Formal Conjectures' statement; none was joined to it. This section joins them.
-
-- **`cosTransform_autocorr_bump`**: `∫ A_u(t) cos(τt) dt = C_u(τ)² + S_u(τ)²` for every smooth `u` of compact support (the tree had it on even
-  windows only, `Lvl3TheSwing.cosTransform_autocorr`, `FillM3M7.convSq_cos`). Fubini on the compact square, as in `CrossPairing.integral_crossCorr_exp`.
-- **`phi_autocorr_eq_weilS`**: `Phi(A_u) = weilS u` for every such `u`, of either parity. Connes's distribution of a convolution square and the
-  Levinson stationary form are one functional: the poles are `2 M₊ M₋` by `integral_crossCorr_exp` at `c = ±½`, the primes are `2 combS`
-  because `A` is even, and the archimedean term `(1/2π) ∫_ℝ (C² + S²) k` folds to `(1/π) ∫_0^∞` by `integral_comp_abs` and `archKernel_even`.
-- **`fc_sum_eq_neg_phi`**: for Formal Conjectures' test functions, `weilArchimedean (g ⋆ g̃) + Σ'_p weilNonArchimedean p (g ⋆ g̃) = −Phi(g ⋆ g̃)`.
-- **`weil_positivity_criterion_rhs_of_connes`**: Formal Conjectures' right side from the sealed Connes criterion. The two proofs now on file use
-  independent routes from RH to positivity: §292 through the thesis's even sector and the odd sector (`statPos_of_rh`), this one through
-  Prove2me's `weil_positivity_of_RH`.
-- **`lambda_le_liCoeff`**: `λ_n ≤ liCoeff n`. A zero `ρ` above the axis and its conjugate contribute `2 Re(1 − wⁿ)` to `λ_n` and
-  `(m_ρ + m_ρ̄) Re(1 − wⁿ)` to `liCoeff n`; on the line every term is nonnegative, so the gap is the multiplicities beyond the first
-  (the zeros embed by `Sum.elim (ρ ↦ ρ) (ρ ↦ ρ̄)`, injective because the two images lie on opposite sides of the axis).
-
-**What it teaches.** The tree's three Weil functionals were three normalisations of one distribution, and the identification needed one
-fact the tree lacked, Wiener–Khinchin for functions of no parity; with it the Levinson door's form is Connes's distribution on every
-convolution square, so the Levinson door, the thesis's window form and Prove2me's Connes criterion are one statement, and Formal
-Conjectures' form is its negative. For Li, Formal Conjectures' `λ_n` and the tree's `liCoeff n` differ exactly by the multiplicities
-beyond one, and the two agree when every zero is simple: Formal Conjectures' criterion is the tree's on the simple-zero part.
-
-**What is left.** `λ_n = liCoeff n` needs the zeros simple, which neither side proves.
-
 ## 295. The throat of rank `n` summed over the lattice of a code of length `n`: the rank is the length, `E₈` at 8 and Golay at 24, 2026-12-29
 
 Tom: "join the throat rank to the E8 and Golay codes".
@@ -9132,3 +9095,40 @@ the injectivity of the generators, so that each codeword is counted once. The th
 `throat_Zn` is the control that shows the code is what changes the answer. Not proved here: `Qₑ` and `Qₒ` as `θ₃(2τ)` and `θ₂(2τ)` at complex `τ`; the
 lattice sum as a modular form of weight `n/2`; the comparison of the lattice sum with the integral, which is Poisson summation; the Leech lattice, which
 needs Leech's twist of the Golay lattice.
+
+## 296. Formal Conjectures' Li and Weil joined to the tree's other forms: Connes's distribution is the Levinson form, and `λ_n ≤ liCoeff n`, 2026-12-29
+
+Tom: "did you serach the rest of the lean repo and dag state or".
+Lean: `Vendor/Whole/Dec29/FormalConjectures/CriterionJoins.lean`, `RH.FormalConjectures`, standard axioms (the file ends with `#print axioms`).
+
+**The search, read again.** Before §292 the Lean was searched by name and object, and the Li file names `li_nonneg_iff_rh_vendored`; STATE's
+§3 was not read then. The search over every folder and `dag/` gives, besides what §292 used:
+- Li: `RH.Connections.li_nonneg_iff_rh` (`Σ_ρ m_ρ Re(1 − (1 − 1/ρ)ⁿ) ≥ 0` for every `n` ↔ RH, over all zeros of `ξ` with multiplicity),
+  `RH.DoorDeBruijn.LiXi.liCoeff` and the Keiper–Li bounds `thesisRH_iff_li_poly_lower`, `thesisRH_iff_li_subexp_lower`, `widen_core_iff_li_nonneg`
+  (STATE §3, ROUTES); the thesis's `Framework/Riemann/LiCriterion.lean` and `ClassicalRH.WeilExplicit.li_criterion` (axioms).
+- Weil: Prove2me's sealed `RH.P2M.ConnesRZFrontier.weilPositive_iff_mathlib_RH` (`Re W(g ⋆ g*) ≥ 0` for every complex test function ↔
+  Mathlib's RH, `W = ConnesRZ.weilDistribution`), in real form `RH.Plans.FillM3M7.Phi` with `Phi_conv_nonneg_of_RH` and, on even windows,
+  `Phi_conv_window` (`Phi(g ⋆ g) = weilForm x g`); `RH.WeilParity.WeilPositive` (`W(g ⋆ g̃) ≥ 0` on `C_c^∞`) with its two sectors;
+  `PFLevel` at every level, Weil's criterion on windows (STATE §3, `widen_core_iff_riemannHypothesis`).
+None of these is Formal Conjectures' statement; none was joined to it. This section joins them.
+
+- **`cosTransform_autocorr_bump`**: `∫ A_u(t) cos(τt) dt = C_u(τ)² + S_u(τ)²` for every smooth `u` of compact support (the tree had it on even
+  windows only, `Lvl3TheSwing.cosTransform_autocorr`, `FillM3M7.convSq_cos`). Fubini on the compact square, as in `CrossPairing.integral_crossCorr_exp`.
+- **`phi_autocorr_eq_weilS`**: `Phi(A_u) = weilS u` for every such `u`, of either parity. Connes's distribution of a convolution square and the
+  Levinson stationary form are one functional: the poles are `2 M₊ M₋` by `integral_crossCorr_exp` at `c = ±½`, the primes are `2 combS`
+  because `A` is even, and the archimedean term `(1/2π) ∫_ℝ (C² + S²) k` folds to `(1/π) ∫_0^∞` by `integral_comp_abs` and `archKernel_even`.
+- **`fc_sum_eq_neg_phi`**: for Formal Conjectures' test functions, `weilArchimedean (g ⋆ g̃) + Σ'_p weilNonArchimedean p (g ⋆ g̃) = −Phi(g ⋆ g̃)`.
+- **`weil_positivity_criterion_rhs_of_connes`**: Formal Conjectures' right side from the sealed Connes criterion. The two proofs now on file use
+  independent routes from RH to positivity: §292 through the thesis's even sector and the odd sector (`statPos_of_rh`), this one through
+  Prove2me's `weil_positivity_of_RH`.
+- **`lambda_le_liCoeff`**: `λ_n ≤ liCoeff n`. A zero `ρ` above the axis and its conjugate contribute `2 Re(1 − wⁿ)` to `λ_n` and
+  `(m_ρ + m_ρ̄) Re(1 − wⁿ)` to `liCoeff n`; on the line every term is nonnegative, so the gap is the multiplicities beyond the first
+  (the zeros embed by `Sum.elim (ρ ↦ ρ) (ρ ↦ ρ̄)`, injective because the two images lie on opposite sides of the axis).
+
+**What it teaches.** The tree's three Weil functionals were three normalisations of one distribution, and the identification needed one
+fact the tree lacked, Wiener–Khinchin for functions of no parity; with it the Levinson door's form is Connes's distribution on every
+convolution square, so the Levinson door, the thesis's window form and Prove2me's Connes criterion are one statement, and Formal
+Conjectures' form is its negative. For Li, Formal Conjectures' `λ_n` and the tree's `liCoeff n` differ exactly by the multiplicities
+beyond one, and the two agree when every zero is simple: Formal Conjectures' criterion is the tree's on the simple-zero part.
+
+**What is left.** `λ_n = liCoeff n` needs the zeros simple, which neither side proves.
