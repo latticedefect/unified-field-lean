@@ -9709,3 +9709,36 @@ Lean: `Vendor/Whole/Dec29/FractalFabric/{OffSheet, Means, Walls, Grid, Count}.le
 - `heavy_le` does not say that the weight is strictly smaller at a turn.
 
 **Triviality.** Each face alone is heaviest at no turn, but the free links wander there too, so the bound on the whole is not the product of the bounds on the faces.
+
+## 317. The defect on the throat's lattice: the code's lattice is the code as the cells' rule, and four lattice points share a coset as often as four copies of the cells agree, 2026-12-29
+
+Tom: "add the throat lattice to the amplituhedron page how does the defect affect the geometry".
+Lean: `Vendor/Whole/Dec29/ThroatLattice/ThroatDefect.lean`, `RH.ThroatLattice`, 7 theorems printed in `Axioms.lean` (17 lines in the folder, all
+standard), no `sorry`. On `amplituhedron.html`, section "The throat over a lattice".
+
+**Read before building.** `throat_lattice`, `throat_Zn`, `thrQ`, `hasSum_pi_prod`, `resPart` (join 295); `way`, `word`, `agree`, `sum_moves`,
+`code_lose` (`Dec28/CellDefect`); `e8_cells_lose`, `golay_cells_lose` (`AmplituhedronCodes/Defects`, join 287). Joins 311 and 312 put the
+lattice throat on the theta functions (`lattice_throat_poisson`, `leech_throat_poisson`). The weight enumerator `W_C` is one object in both: the
+throat over the lattice is `W_C(Qₑ, Qₒ)`, and the cells' total weight on the codewords is `W_C(x, 1 − x)`.
+
+- **`throat_coset`**: the throat over one coset of `2ℤⁿ`, the integer vectors with a given reduction `w`, is `∏ᵢ (Qₑ or Qₒ)` (`cosetWeight`).
+- **`cosetWeight_eq_word`**: that is `(Qₑ + Qₒ)ⁿ · word x w` at the throat's place **`x = Qₑ/(Qₑ + Qₒ)`** (`throatPlace`, in `(0, 1)` by `thrQ_pos`).
+- **`throat_rule`**: the throat over the code's lattice is the throat over `ℤⁿ` times `Σ_{codewords} word x c`, and `word_sum_one`: over all
+  words that sum is `1`. So the code's lattice keeps the share of the `ℤⁿ` throat that equals the chance that `n` free cells at `x` obey the
+  code.
+- **`agree_cosets`**: the chance that four points of the lattice throat share a coset is the cells' `agree` at `x` (`agree_mul`: `agree` does
+  not see a positive factor). **`throat_e8_agree`**: at most `exp(−7 (m(1 − m))⁴)` on `E₈`; **`throat_golay_agree`**: at most
+  `exp(−(21/2)(m(1 − m))⁸)` on the Golay lattice, `m = min(x, 1 − x)`.
+
+**What it teaches.** The defect acts on the geometry through the cosets of `2ℤⁿ`. Cutting `ℤⁿ` down to a code's lattice is imposing the code as
+the rule on `n` cells, each cell being one coordinate's parity. The throat decides how the cells weigh their two ways: `x` is the even share of
+`Σ e^{−π s m²/2}`, `s = e^{2a} + e^{2b}`. A narrow throat (`s` large) puts its weight at the origin, so `x → 1`, the code's lattice keeps all of the
+`ℤⁿ` throat, and four copies agree. A wide throat (`s` small) weighs even and odd alike, so `x → ½`. Then the lattice keeps `|C|/2ⁿ` of it
+(`1/16` for `E₈`, `1/4096` for Golay) and four points share a coset with chance `1/|C|³` (`1/4096`, `2⁻³⁶`). At `s = 1` the place is exactly
+`1/√2`, by `θ₃(i/2) = √2 θ₃(2i)`. The defect grows as the throat widens: the throat's width is the coupling of the cells.
+
+**Triviality, and what it does not say.** `throat_coset` is `hasSum_pi_prod` on one coset, and `cosetWeight_eq_word` pulls the factor
+`Qₑ + Qₒ` out of each coordinate. The content is the identification: the throat's coset weights are the defect's word weights, so the defect
+bounds proved for cells hold verbatim on the lattice. The bounds are weak: at `x = 1/√2` the `E₈` chance is `0.25` against a bound of `0.987`,
+because they use only the code's disjoint moves. The limits `x → 1`, `x → ½` and the value at `s = 1` are read off the sums and computed on
+the page; they are not in the Lean.

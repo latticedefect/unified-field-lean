@@ -22,6 +22,10 @@
 -- module Vendor/Whole/Dec29/AmplituhedronParity/ParityW.lean f032062ed15ce060
 -- module Vendor/Whole/Dec29/AmplituhedronParity/Resign.lean b3ff9c600c69d2da
 -- module Vendor/Whole/Dec29/AmplituhedronParity/TwoRows.lean 878e7a533db32fb9
+-- module Vendor/Whole/Dec29/ThroatLattice/ThroatDefect.lean 6e569933d98c57e1
+-- module Vendor/Whole/Dec29/ThroatLattice/ThroatLattice.lean 4ce193073fca9c19
+-- module Vendor/Whole/Dec29/ThroatNodes/LatticeLevels.lean 44efff3a7dbebb52
+-- module Vendor/Whole/Dec29/ThroatNodes/LeechThroat.lean 90f85fd8fe3646dd
 'RH.PositiveGeometry.posData_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.finrank_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.bracket_four_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -106,4 +110,20 @@
 'RH.AmplituhedronParity.dense_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AmplituhedronParity.consecutiveFlips' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AmplituhedronParity.amplituhedron_W_flips_k'' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6330 MB, largest Lean process 5384 MB, 51 s compiling, done
+'RH.ThroatLattice.throat_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_Zn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_e8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_golay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.cosetWeight_eq_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.word_sum_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.agree_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_e8_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_golay_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatNodes.lattice_throat_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatNodes.zero_shell_is_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatNodes.leech_throat_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatNodes.golay_minus_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 6402 MB, largest Lean process 6502 MB, 90 s compiling, done

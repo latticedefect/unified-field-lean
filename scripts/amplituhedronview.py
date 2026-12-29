@@ -6,7 +6,8 @@ the wavefunction whose residue is the amplitude; the cosmohedron, built here fro
 an integral; and what is missing. Tom 2026-12-29: "add the tiling and the gluing to the amplituhedron viewer page", "you should be also able to link it
 to the defects on the amplitudedron", "binary codes can you show": the binary code tiled by the repetition, Hamming and Golay codes at 4, 8, 16, 24 brackets, gluing two legs of a self-dual code, and the cell defect with
 those codes as the rule (Dec29/AmplituhedronCodes). Tom 2026-12-29: "add the proof to the amplituhedron viewer page": the two parities of §11 and the proof of
-(11.2), that ⟨Y 0 j+1 j+2 j+3⟩ flips k times, with the rows ⟨0 a b b+1⟩ telescoping (Dec29/AmplituhedronParity/Consecutive). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
+(11.2), that ⟨Y 0 j+1 j+2 j+3⟩ flips k times, with the rows ⟨0 a b b+1⟩ telescoping (Dec29/AmplituhedronParity/Consecutive). Tom 2026-12-29: "add the throat lattice to the amplituhedron page how does the defect affect the geometry": the throat over a code's
+lattice, and the defect on it (Dec29/ThroatLattice/ThroatDefect). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
 /usr/bin/python3; `--axioms` asks Lean again."""
 import notepage as N
 from dec25view import need
@@ -34,7 +35,11 @@ CITED = [('Dec25/PositiveGeometry/Amplituhedron', ['posData_moment', 'finrank_of
          ('Dec29/AmplituhedronParity/ParityW', ['amplituhedron_W_pos', 'amplituhedron_W_flips']),
          ('Dec29/AmplituhedronParity/TwoRows', ['two_rows', 'row_coefficient_changes_sign']),
          ('Dec29/AmplituhedronParity/Consecutive', ['plucker_left', 'plucker_right', 'rowR_step', 'consecutive_of_twistors', 'dense_generic', 'consecutiveFlips',
-                                                    "amplituhedron_W_flips_k'"])]
+                                                    "amplituhedron_W_flips_k'"]),
+         ('Dec29/ThroatLattice/ThroatLattice', ['throat_rank', 'throat_lattice', 'throat_Zn', 'throat_e8', 'throat_golay']),
+         ('Dec29/ThroatLattice/ThroatDefect', ['throat_coset', 'cosetWeight_eq_word', 'word_sum_one', 'throat_rule', 'agree_cosets', 'throat_e8_agree',
+                                               'throat_golay_agree']),
+         ('Dec29/ThroatNodes/LatticeLevels', ['lattice_throat_poisson', 'zero_shell_is_integral']), ('Dec29/ThroatNodes/LeechThroat', ['leech_throat_poisson', 'golay_minus_leech'])]
 
 BODY = r'''
 <style>:root{--s3:#00b894} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888}} :root[data-theme="dark"]{--s3:#00a888} #poly,#cosmo{touch-action:none;cursor:grab;user-select:none}</style>
@@ -128,6 +133,17 @@ BODY = r'''
   <div class="controls"><label for="dx">place x</label> <input id="dx" type="range" min="0.02" max="0.98" step="0.01" value="0.3"> <span id="dxv" class="mono"></span></div>
   <div class="card" style="overflow-x:auto"><table class="n" id="deft"></table></div>
   <p class="note">The exact chance is the sum over the codewords of the fourth power of each word's weight, over the fourth power of the sum, computed here from the generators. The rule raises the chance to agree far above that of free cells, because it allows far fewer words; the free moves still keep it below the bound. The proved bounds use only the disjoint moves, so they are far from sharp, most of all for the octads away from the middle of the cell. That physical cells are bound by these codes is the rule supposed, not derived.</p>
+</section>
+
+<section id="thr-s">
+  <h2>The throat over a code's lattice, and the defect on it</h2>
+  <p class="lede">The throat of rank n is the overlap of two Gaussians in n dimensions, one widened by e<sup>a</sup> and one by e<sup>b</sup>. Integrated over all of space it is (1/√cosh(a − b))<sup>n</sup> ({{throat_rank}}). Sum it instead over the lattice of a binary code of length n, the integer vectors that reduce mod 2 to a codeword, placed at v/√2. Then it is the code's weight enumerator, evaluated at Qₑ and Qₒ, the sums of one coordinate over the even and over the odd integers ({{throat_lattice}}). For the E₈ code at rank 8 that is Qₑ⁸ + 14 Qₑ⁴Qₒ⁴ + Qₒ⁸ ({{throat_e8}}); for the Golay code at rank 24, its own enumerator ({{throat_golay}}); for all of ℤⁿ, (Qₑ + Qₒ)<sup>n</sup> ({{throat_Zn}}). For a doubly even self-dual code it is the integral throat times the lattice's theta function at the dual point ({{lattice_throat_poisson}}, {{zero_shell_is_integral}}). Over the Leech lattice it is cosh(a − b)<sup>−12</sup>(E₄³ − 720Δ) at that point, and the Golay lattice exceeds it by 48 Δ ({{leech_throat_poisson}}, {{golay_minus_leech}}).</p>
+  <p class="lede"><b>How the defect acts on it.</b> Each coset of 2ℤⁿ, the integer vectors with one given reduction mod 2, carries a throat weight that is a product of Qₑ's and Qₒ's ({{throat_coset}}). That weight is (Qₑ + Qₒ)<sup>n</sup> times the weight of a word of ways in the cell defect above, with every cell at the place x = Qₑ/(Qₑ + Qₒ) ({{cosetWeight_eq_word}}). So the code's lattice keeps, out of the throat over ℤⁿ, exactly the chance that n free cells at the place x obey the code: the code's rule and the code's lattice are the same cut ({{throat_rule}}, {{word_sum_one}}). The defect, four copies that do not agree, becomes four points of the throat in different cosets. Their chance to agree is the cells' chance at x ({{agree_cosets}}), so the bounds proved for cells hold on the lattice: exp(−7 (m(1 − m))⁴) on E₈ and exp(−(21/2)(m(1 − m))⁸) on the Golay lattice, with m = min(x, 1 − x) ({{throat_e8_agree}}, {{throat_golay_agree}}).</p>
+  <p class="lede">The geometry sets the place. Qₑ and Qₒ are the sums of e<sup>−π s m²/2</sup> over even and odd m, with s = e<sup>2a</sup> + e<sup>2b</sup>. When the throat is narrow (s large) nearly all of its weight sits at the origin: x is near 1, every cell takes the same way, and four copies agree. When it is wide (s small) the even and odd integers weigh alike: x is near ½, the cells are fair coins, and four copies agree with chance near 1/|C|³, 1/4096 for the E₈ code. The defect grows as the throat widens.</p>
+  <div class="controls"><label for="ts">s = e<sup>2a</sup> + e<sup>2b</sup></label> <input id="ts" type="range" min="-3.9" max="3" step="0.01" value="0"> <span id="tsv" class="mono"></span></div>
+  <div class="card" id="thrf"></div>
+  <div class="card" style="overflow-x:auto"><table class="n" id="thrt"></table></div>
+  <p class="note">Qₑ and Qₒ are summed in the page over |m| ≤ 60, and the enumerators are made from the generators of the codes above. The share is the throat over the code's lattice divided by the throat over ℤⁿ; the last column is n free cells, the code ℤⁿ itself. The limits x → 1 and x → ½ are read off the sums; they are not in the Lean.</p>
 </section>
 
 <section id="par-s">
@@ -293,7 +309,21 @@ function drawPar(){ [1, 2, 3].forEach(q => $('pk' + q).classList.toggle('on', PK
   $('parf').innerHTML = `<div class="kv"><span>k</span><b>${k}</b><span>flips of ⟨0 j+1 j+2 j+3⟩</span><b>${fl(s)}</b><span>R<sub>b</sub> − R<sub>b+1</sub> is the flip at b</span><b>${generic ? (okAll ? 'at every b' : 'no') : 'at every b where no bracket is 0'}</b><span>steps b where the paper's ⟨0 b+1 a a+1⟩ changes sign</span><b>${paperBad} of ${K - 1}</b><span>the coefficients used here, ⟨b b+1 a a+1⟩ and ⟨b+1 b+2 a a+1⟩</span><b>${bdMin > 0 ? 'all positive' : bdMin === 0 ? 'never negative, some 0' : 'a negative one'}</b>${exv}</div>`;
 }
 [1, 2, 3].forEach(q => $('pk' + q).addEventListener('click', () => { PK = q; drawPar(); })); $('pnew').addEventListener('click', () => { if (PK === 'ex') PK = 1; drawPar(); }); $('pex').addEventListener('click', () => { PK = 'ex'; drawPar(); });
-drawCode(); drawGlue(); drawDef(); drawPar();
+// ---- the throat over a code's lattice and the defect on it (ThroatLattice, ThroatDefect): x = Qₑ/(Qₑ + Qₒ), Qₑ, Qₒ = Σ over even, odd m of e^(−π s m²/2)
+function drawThr(){ const s = Math.exp(+$('ts').value); $('tsv').textContent = s < 1 ? s.toFixed(3) : s.toFixed(2);
+  let qe = 0, qo = 0; for (let m = -60; m <= 60; m++){ const v = Math.exp(-Math.PI * s * m * m / 2); if (m % 2 === 0) qe += v; else qo += v; }
+  const x = qe / (qe + qo), mm = Math.min(x, 1 - x), t = mm * (1 - mm);
+  const W = (D, n, p, q) => { let r = 0; for (const w in D) r += D[w] * p ** (n - w) * q ** w; return r; };
+  const R = [['E₈ code', 8, wdist(E8W), u => Math.exp(-7 * u ** 4)], ['Golay code', 24, wdist(GOLW), u => Math.exp(-10.5 * u ** 8)]];
+  let ok = true;
+  $('thrt').innerHTML = '<tr><th>lattice</th><th>rank</th><th>share of the ℤⁿ throat, W(x, 1 − x)</th><th>chance four points share a coset</th><th>proved bound</th><th>ℤⁿ, same rank</th></tr>' + R.map(([nm, n, D, bd]) => {
+    const share = W(D, n, x, 1 - x), ag = W(D, n, x ** 4, (1 - x) ** 4) / share ** 4, b = bd(t), free = (x ** 4 + (1 - x) ** 4) ** n; ok = ok && ag <= b * (1 + 1e-12);
+    return `<tr><td>${nm}</td><td>${n}</td><td>${share.toPrecision(4)}</td><td>${ag.toPrecision(4)}</td><td>${b > 0.99 ? '1 − ε' : b.toPrecision(4)}</td><td>${free.toPrecision(4)}</td></tr>`; }).join('');
+  const say = x > 0.99 ? 'narrow: nearly all the weight is at the origin, the copies agree' : x < 0.52 ? 'wide: even and odd weigh alike, the copies disagree most' : 'between';
+  $('thrf').dataset.ok = ok; $('thrf').innerHTML = `<div class="kv"><span>Qₑ, Qₒ (per coordinate, up to the throat's constant)</span><b class="mono">${qe.toPrecision(5)}, ${qo.toPrecision(5)}</b><span>the place x = Qₑ/(Qₑ + Qₒ)</span><b>${x.toFixed(4)}</b><span>the throat</span><b>${say}</b><span>agreement within the proved bound</span><b>${ok ? 'yes, both codes' : 'no'}</b></div>`;
+}
+$('ts').addEventListener('input', drawThr);
+drawCode(); drawGlue(); drawDef(); drawThr(); drawPar();
 '''
 
 
@@ -303,7 +333,7 @@ def main():
     need(ASS, '∑ F ∈ faces (n + 1), (q - 1) ^ F.dim = ∫ θ in (0 : ℝ)..π, rotEnergy q θ ^ n * haar θ')
     code = {'__TNN__': N.block(AMP, 'def TNN'), '__POS__': N.block(AMP, 'def PosData'), '__AMP__': N.block(AMP, 'def amplituhedron'), '__CUTS__': N.block(WAV, 'def cuts'), '__PSI__': N.block(WAV, 'def psi').split('\n  termination_by')[0],
             '__AMPL__': N.block(WAV, 'def amp '), '__COS__': N.block(COS, 'def cosmohedron')}
-    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('par-s', 'Two parities'), ('open-s', 'What is missing'),
+    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('thr-s', 'The throat over a lattice'), ('par-s', 'Two parities'), ('open-s', 'What is missing'),
             ('thm-s', 'The theorems')], code)
 
 
