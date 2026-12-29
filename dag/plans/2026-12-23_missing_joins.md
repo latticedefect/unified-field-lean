@@ -10455,3 +10455,39 @@ edge. For the wave the characters are its symmetric powers; for the walk they ar
 
 **Triviality, and what it does not say.** The hypotheses name none of the tree's objects. All the inputs stay **open in the tree** until the
 outside cone is compiled or replaced.
+
+## 345. Every view of every shell of `E₈` is round plus Ramanujan's `τ`: what the projection proves, wired, 2026-12-29
+
+Tom: "okay what does it prove wire?". `Vendor/Whole/Dec29/DimensionVelocity/Ramanujan.lean`, `RH.DimensionVelocity`, 21 theorems, standard axioms.
+
+**What the projection had proved (join 326).** The mean velocity `(A − B)/(A + B)` and the variance `(1 − v²)·2/(n + 2)`: facts of degree 2 and 4 about
+vectors spread like a sphere, fixed by the dimensions; its only number theory was the three units at `n = 2, 4, 8`.
+
+**What was in the tree.** The six degree-8 monomial classes of the `E₈` shells and `sum_peval` (`RH.LisiTriality`, `ShellClasses.lean`); `DefectAll`'s four
+relations, which pin one combination, `Σ y₀⁸ = 32|S_n|n⁴ − 384 τ(n)` (`moment_eq`, `e8_defect_eq_tau_all`); the harmonic theta series of one isotropic
+direction (`RH.E8Harmonic.harmCoeff_eq`); `θ_{E₈} = E₄` (`RH.E8Modular.e8Count_eq`); Mordell and Hecke for `τ` (`RH.HeckeTau.tau_mul_of_coprime`,
+`tau_isBigO`); the boost and the rotation (`RH.BoostRotation`).
+
+**What is proved.**
+
+- **`rel5`**, **`relX`**: triality on `y₀⋯y₇` and on `y₂²y₃²y₄y₅y₆y₇`, monomials that straddle its two `D₄` blocks; with the four of `DefectAll` the six relations
+  are independent. **`classVal_closed`**: every class value on the shell of norm `2n` is `rnd c·|S_n|·n⁴ + ram c·τ(n)`; `round_moments`: the `rnd` are `4096`
+  times the sphere's monomial moments. **`msum_closed`**: every degree-8 monomial summed over every shell is round plus `τ(n)` times a constant.
+- **`quartic_shell`**, **`quartic_departure`**: for every real `8 × 8` matrix `M`, `Σ_{S_n} (yᵀMy)⁴ = |S_n| n⁴ R(M) + τ(n) H(M)`, the same two numbers on every
+  shell, so its departure from round is `τ(n)` times the departure on the roots.
+- **`velocity_departure`**, **`mean_departure`**: for every orthogonal projection, the mean fourth power of the velocity on `S_n` departs from round by
+  `r(n) = τ(n)/(n⁴σ₃(n))` times the roots' departure (`card_shell`: `|S_n| = 240σ₃(n)`). **`ratio_two_three`**: `r(2) = −1/6`, `r(3) = 1/9`.
+- **`ratio_mul`**: `r` is multiplicative. **`ratio_tendsto`**: `r(n) → 0`, from Hecke's `τ(n) = O(n⁶)` against `n⁴σ₃(n) ≥ n⁷`.
+- **`ratio_prime`**, **`ramanujan_iff_view`**: `r(p) = λ/(q + 1)` with `q = p³`, `λ = τ(p)/p⁴`; `|τ(p)| ≤ 2p^{11/2}` iff `|r(p)| ≤ sech(3·½ log p)` iff
+  `r(p) = cos θ/cosh(3·½ log p)` for an angle `θ` (`angle_of_ramanujan`, `decay_ratio`, `cosh_rapidity`).
+
+**What it teaches.** The dimensions fix a view's first two moments. The fourth moment is the first freedom a view has, and that freedom is one number per view,
+`H(M)`, which `τ(n)` scales from shell to shell. Beyond counting dimensions, what any projection of `E₈` sees is `Δ` and nothing else. At a prime the scale is
+`Δ`'s Hecke eigenvalue over `E₄`'s, rotation over boost in the reading of `RH.BoostRotation`, with `E₈`'s own theta series as the vacuum at rapidity
+`3·½ log p`. Ramanujan's conjecture for `τ` becomes a statement about views: no view of shell `p` is further from round than that step's time dilation. Hecke's
+bound alone already makes the far shells round from every side, at rate `1/n`; Deligne's would give `n^{−3/2}`.
+
+**Triviality, and what it does not say.** The two new relations are of the same kind as `rel1`, `rel2`; the number theory enters only through `relH`, the harmonic
+theta series, a modular form of weight 12 with no constant term. That every degree-8 shell sum is round plus `Δ` is Venkov's theorem for `E₈` in degree 8; the
+tree had it for `y₀⁸`. Deligne's bound is not proved: `ramanujan_iff_view` is an equivalence. Not vacuous: `ratio_two_three` from the counted shells, and over
+random views the departures on shells 2 and 3 agree with `r(n)` to eight digits. Drawn live on `unfold.html#dv-s`, "Shell by shell".

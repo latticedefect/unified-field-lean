@@ -171,6 +171,18 @@ table.cd th{{color:var(--muted);font-weight:600}}
     <div class="chart"><h4>How many at each velocity</h4><div id="dvhist"></div></div></div>
   <div class="card" id="dvfacts"></div>
   <details class="wr"><summary>The velocities as a table</summary><div class="tbl"><table id="dvtab"></table></div></details>
+  <div id="dvshellbox">
+  <h3 style="font-size:16px;margin:22px 0 4px">Shell by shell: the first number a view can change is Ramanujan's τ</h3>
+  <p class="lede">The mean and the spread are fixed by the dimensions. The fourth power of the velocity is the first statistic a view can change. On
+  the shell of E₈ of norm 2n its mean differs from the round value by τ(n)/(n⁴σ₃(n)) times the difference on the roots, for every view at once
+  (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Ramanujan.lean">mean_departure</a>): −1/6 on the second shell and 1/9 on the third (ratio_two_three). τ(n) is Ramanujan's, the coefficients of
+  Δ; σ₃(n) counts the shell, 240σ₃(n) vectors. The ratio is multiplicative (ratio_mul) and tends to zero (ratio_tendsto, from Hecke's bound), so the far shells
+  look round from every side. At a prime p it is the decay per step of a Hecke step of degree p³ + 1, Δ's eigenvalue over E₄'s. Ramanujan's conjecture
+  for τ says exactly that every view of the shell p is round to within that step's time dilation (ramanujan_iff_view). Deligne proved the conjecture; that
+  proof is not in Lean here. Turn the view: the bars move, and their ratios do not.</p>
+  <div class="chart" style="max-width:640px"><div id="dvshell"></div><p class="note" id="dvshellnote"></p>
+    <div class="legend"><span><i style="background:var(--dvk)"></i>above round</span><span><i style="background:var(--dvh)"></i>below round</span><span><i class="ln" style="color:var(--ink)"></i>τ(n)/(n⁴σ₃(n)) × the roots' bar</span></div></div>
+  </div>
   <h3 style="font-size:16px;margin:22px 0 4px">Half kept: a unit only in dimensions 2, 4 and 8</h3>
   <p class="lede">With half of n dimensions kept the typical speed is √(2/(n + 2)). Its Doppler factor (1 + v)/(1 − v) and the inverse of that factor add up to
   2 + 8/n (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Rungs.lean">doppler_add_inv</a>). For even n that is a whole number only at 2, 4 and 8, and there the factor is a unit: (1 + √2)²,
@@ -178,7 +190,7 @@ table.cd th{{color:var(--muted);font-weight:600}}
   <div class="chart" style="max-width:640px"><div id="dvunit"></div></div>
   <p class="note">This velocity is between dimensions. It is not a motion in space-time, and a boost does not change how many dimensions there are. The spread needs vectors that
   are spread like a sphere up to fourth powers, as the roots, the 24 units and the hexagon are; choose ±eᵢ to see it fail (cubic_velocity). Why the three
-  numbers are also those of ℤ², D₄ and E₈ is not proved: the theorem says only that 8/n is whole. 28 theorems, standard axioms.</p>
+  numbers are also those of ℤ², D₄ and E₈ is not proved: the theorem says only that 8/n is whole. 49 theorems, standard axioms.</p>
 </section>
 <section id="sph-s">
   <h2>4. The spheres and their kissing points</h2>

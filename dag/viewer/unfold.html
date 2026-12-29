@@ -146,7 +146,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
   <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The Kerr factor</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">Groups and geometry</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="levels.html">One motion: D from 2 to 36</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="loops.html">Loops: the determinant and its traces</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">The proof as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
 </header>
 <main>
-<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Objects, drawn</p><p><span class="vk vk-picture">Pictures</span>Shapes built by one doubling move from a point to dimension 32, and the two golden roots. E₈ seen from any four of its dimensions, at the typical rapidity log φ. The 144 pair patterns of the cuboctahedron: 36 pinned at the walls, 7 of them standing waves.</p></div>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Objects, drawn</p><p><span class="vk vk-picture">Pictures</span>Shapes built by one doubling move from a point to dimension 32, and the two golden roots. E₈ seen from any four of its dimensions, at the typical rapidity log φ; shell by shell, every view departs from round by Ramanujan’s τ(n). The 144 pair patterns of the cuboctahedron: 36 pinned at the walls, 7 of them standing waves.</p></div>
 
 <style>
 .cv3{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:grab;touch-action:none}
@@ -265,6 +265,18 @@ table.cd th{color:var(--muted);font-weight:600}
     <div class="chart"><h4>How many at each velocity</h4><div id="dvhist"></div></div></div>
   <div class="card" id="dvfacts"></div>
   <details class="wr"><summary>The velocities as a table</summary><div class="tbl"><table id="dvtab"></table></div></details>
+  <div id="dvshellbox">
+  <h3 style="font-size:16px;margin:22px 0 4px">Shell by shell: the first number a view can change is Ramanujan's τ</h3>
+  <p class="lede">The mean and the spread are fixed by the dimensions. The fourth power of the velocity is the first statistic a view can change. On
+  the shell of E₈ of norm 2n its mean differs from the round value by τ(n)/(n⁴σ₃(n)) times the difference on the roots, for every view at once
+  (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Ramanujan.lean">mean_departure</a>): −1/6 on the second shell and 1/9 on the third (ratio_two_three). τ(n) is Ramanujan's, the coefficients of
+  Δ; σ₃(n) counts the shell, 240σ₃(n) vectors. The ratio is multiplicative (ratio_mul) and tends to zero (ratio_tendsto, from Hecke's bound), so the far shells
+  look round from every side. At a prime p it is the decay per step of a Hecke step of degree p³ + 1, Δ's eigenvalue over E₄'s. Ramanujan's conjecture
+  for τ says exactly that every view of the shell p is round to within that step's time dilation (ramanujan_iff_view). Deligne proved the conjecture; that
+  proof is not in Lean here. Turn the view: the bars move, and their ratios do not.</p>
+  <div class="chart" style="max-width:640px"><div id="dvshell"></div><p class="note" id="dvshellnote"></p>
+    <div class="legend"><span><i style="background:var(--dvk)"></i>above round</span><span><i style="background:var(--dvh)"></i>below round</span><span><i class="ln" style="color:var(--ink)"></i>τ(n)/(n⁴σ₃(n)) × the roots' bar</span></div></div>
+  </div>
   <h3 style="font-size:16px;margin:22px 0 4px">Half kept: a unit only in dimensions 2, 4 and 8</h3>
   <p class="lede">With half of n dimensions kept the typical speed is √(2/(n + 2)). Its Doppler factor (1 + v)/(1 − v) and the inverse of that factor add up to
   2 + 8/n (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Rungs.lean">doppler_add_inv</a>). For even n that is a whole number only at 2, 4 and 8, and there the factor is a unit: (1 + √2)²,
@@ -272,7 +284,7 @@ table.cd th{color:var(--muted);font-weight:600}
   <div class="chart" style="max-width:640px"><div id="dvunit"></div></div>
   <p class="note">This velocity is between dimensions. It is not a motion in space-time, and a boost does not change how many dimensions there are. The spread needs vectors that
   are spread like a sphere up to fourth powers, as the roots, the 24 units and the hexagon are; choose ±eᵢ to see it fail (cubic_velocity). Why the three
-  numbers are also those of ℤ², D₄ and E₈ is not proved: the theorem says only that 8/n is whole. 28 theorems, standard axioms.</p>
+  numbers are also those of ℤ², D₄ and E₈ is not proved: the theorem says only that 8/n is whole. 49 theorems, standard axioms.</p>
 </section>
 <section id="sph-s">
   <h2>4. The spheres and their kissing points</h2>
@@ -991,7 +1003,37 @@ oSet(4); drawJit(); drawE8(); drawSph(); drawCD(3); drawFlow(167);
     else if (still) { const c = bins(M.vel); $('dvtab').innerHTML = `<tr><th>velocity from</th><th>to</th><th>${M.S.many}</th></tr>` + c.map((k, i) => { const v = (i - (NB - 1) / 2) * 2 / NB; return k ? `<tr><td class="n">${sg(v - 1 / NB, 2)}</td><td class="n">${sg(v + 1 / NB, 2)}</td><td class="n">${k}</td></tr>` : ''; }).join(''); }
   }
   const topOf = F => 1.12 * Math.max(...bins(measure(F).vel));
-  function draw(still = true, top = 0){ const M = measure(ST.F); drawArc(M, still); drawHist(M, top, still); facts(M, still); if (still) buttons(); }
+  // ---------------------------------------------------------------- picture 4: the shells of norm 4 and 6, and Ramanujan's τ (RH.DimensionVelocity.mean_departure)
+  const SHELL = {1: E8R};
+  const shellOf = n => { if (SHELL[n]) return SHELL[n]; const out = [], N = 8 * n, B = Math.floor(Math.sqrt(N));
+    for (const par of [0, 1]) { const vals = []; for (let a = -B; a <= B; a++) if (((a % 2) + 2) % 2 === par) vals.push(a);
+      const rec = (y, left, sum) => { if (y.length === 8) { if (left === 0 && ((sum % 4) + 4) % 4 === 0) out.push(y.map(v => v / 2)); return; }
+        for (const a of vals) if (a * a <= left) rec(y.concat(a), left - a * a, sum + a); };
+      rec([], N, 0); }
+    return (SHELL[n] = out); };
+  const TAU = {1: 1, 2: -24, 3: 252}, SIG = {1: 1, 2: 9, 3: 28}, RAT = n => TAU[n] / (n ** 4 * SIG[n]);
+  const round4 = k => { const t = 2 * k - 8; return (t ** 4 + 128 * t * t + 1152) / 13440; };
+  const meanV4 = (F, V) => V.reduce((s, x) => { const L = dot(x, x), v = 2 * F.reduce((a, u) => a + dot(u, x) ** 2, 0) / L - 1; return s + v ** 4; }, 0) / V.length;
+  function drawShells(F){
+    const el = $('dvshell'); if (!el) return; const box = $('dvshellbox');
+    if (ST.set !== 'e8') { box.hidden = true; return; } box.hidden = false;
+    const R = round4(F.length), d = [1, 2, 3].map(n => meanV4(F, shellOf(n)) - R), pr = [1, 2, 3].map(n => RAT(n) * d[0]);
+    const W = 560, H = 270, m = {l: 64, r: 16, t: 26, b: 42}, ym = Math.max(1e-6, ...d.map(Math.abs), ...pr.map(Math.abs)) * 1.18, cw = (W - m.l - m.r) / 3;
+    const fy = v => m.t + (H - m.t - m.b) / 2 - v / ym * (H - m.t - m.b) / 2, f = x => x.toFixed(1), bw = 24;
+    let s = `<g class="ax"><line x1="${m.l}" y1="${f(fy(0))}" x2="${W - m.r}" y2="${f(fy(0))}" stroke="var(--line)"/>`;
+    [-1, -.5, .5, 1].forEach(t => { const v = t * ym / 1.18; s += `<line x1="${m.l}" y1="${f(fy(v))}" x2="${W - m.r}" y2="${f(fy(v))}"/><text x="${m.l - 7}" y="${f(fy(v) + 4)}" text-anchor="end">${v.toFixed(4)}</text>`; });
+    s += `<text x="${m.l - 7}" y="${f(fy(0) + 4)}" text-anchor="end">0</text><text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">mean v⁴ − round value</text></g>`;
+    const name = ['roots, |x|² = 2: 240', 'shell |x|² = 4: 2160', 'shell |x|² = 6: 6720'];
+    d.forEach((v, i) => { const x0 = m.l + i * cw + cw / 2 - bw / 2, y = fy(Math.max(v, 0)), h = Math.abs(fy(v) - fy(0)), up = v >= 0;
+      s += `<rect x="${f(x0)}" y="${f(up ? y : fy(0))}" width="${bw}" height="${f(Math.max(1, h))}" rx="3" fill="${up ? 'var(--dvk)' : 'var(--dvh)'}" data-tip="${name[i]} vectors<br>mean v⁴ − round = ${v.toExponential(4)}${i ? `<br>τ(${i + 1})/(${i + 1}⁴σ₃(${i + 1})) × roots' = ${pr[i].toExponential(4)}` : ''}"/>`;
+      if (i) s += `<line x1="${f(x0 - 10)}" y1="${f(fy(pr[i]))}" x2="${f(x0 + bw + 10)}" y2="${f(fy(pr[i]))}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`;
+      s += `<text x="${f(x0 + bw / 2)}" y="${H - m.b + 16}" text-anchor="middle" font-size="12" fill="var(--muted)">${name[i]}</text>`;
+      s += `<text x="${f(x0 + bw / 2)}" y="${f(up ? fy(v) - 7 : fy(v) + 15)}" text-anchor="middle" font-size="12" fill="var(--ink)">${i ? `× ${(v / d[0]).toFixed(4)}` : 'roots'}</text>`; });
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="departure from round on the first three shells of E8 for this view">${s}</svg>`;
+    $('dvshellnote').textContent = Math.abs(d[0]) < 1e-9 ? 'This view is round on the roots to the fourth power, so it is round on every shell.' :
+      `Ratios to the roots: ${(d[1] / d[0]).toFixed(6)} and ${(d[2] / d[0]).toFixed(6)}; Ramanujan's τ gives −24/(16·9) = −1/6 and 252/(81·28) = 1/9.`;
+  }
+  function draw(still = true, top = 0){ const M = measure(ST.F); drawArc(M, still); drawHist(M, top, still); facts(M, still); drawShells(ST.F); if (still) buttons(); }
   function buttons(){ const S = SETS[ST.set], e = ST.set === 'e8';
     $('dvk').max = S.n - 1; $('dvk').value = ST.k; $('dvkv').textContent = `${ST.k} of ${S.n}`; $('dvk').disabled = S.n === 2;
     document.querySelectorAll('[data-dv]').forEach(b => { const v = b.dataset.dv; b.hidden = !e && (v === 'golden' || v === 'tri' || v === 'col'); b.classList.toggle('on', v === ST.view); b.setAttribute('aria-pressed', v === ST.view); }); }

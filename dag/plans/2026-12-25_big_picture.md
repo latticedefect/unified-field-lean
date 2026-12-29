@@ -7070,3 +7070,14 @@ Tom: "Prove the 1/p share". `Vendor/Whole/Dec29/CollatzWindow/PhaseShare.lean` (
 Exactly `1/p` is false at short length (273 of 1716 at 5 for `(13, 7)`, `share_thirteen_seven`) and is the limit. Underneath: sliding the last odd step through one period of 2 mod `p` gives pairwise distinct phase sums (`window_distinct`), so at most one placement passes (`window_at_most_one`), and when 2 is a primitive root they are every residue but the prefix's, each once (`window_exact`, `window_one_passes`). Putting a letter in front moves `(S, 3^m)` by a bijection (`prepend_state`, `prependMap_bijective`): the walk is doubly stochastic, and the uniform law is its invariant one.
 
 **What it says.** Each prime of the gap passes exactly one placement per period of 2; the `1/p` share is the walk forgetting its start.
+
+### 10.335 The 29th: every view of every shell of `E₈` is round plus Ramanujan's `τ`
+
+Tom: "okay what does it prove wire?". Join 345. `RH.DimensionVelocity.mean_departure`: for every projection of `ℝ⁸`, the mean fourth power of the velocity on the
+shell of norm `2n` departs from the round value by `τ(n)/(n⁴σ₃(n))` times its departure on the roots: `−1/6` on the second shell, `1/9` on the third
+(`ratio_two_three`). `classVal_closed`: every degree-8 shell sum is round plus `τ(n)`, from two new triality relations and the harmonic theta series.
+`ratio_mul`, `ratio_tendsto` (Hecke's bound), `ramanujan_iff_view`: `|τ(p)| ≤ 2p^{11/2}` exactly when every view of shell `p` is within `sech(3·½ log p)` of
+round. 21 theorems, standard axioms. On `unfold.html`, "Shell by shell": the bars move as the view turns, and their ratios hold at `−1/6` and `1/9`.
+
+**What it says.** What a projection of `E₈` sees beyond its dimension count is `Δ`. At a prime the departure from round is rotation over boost, `Δ`'s eigenvalue
+over `E₄`'s; Ramanujan's conjecture is a bound on every view.
