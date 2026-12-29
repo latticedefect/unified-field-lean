@@ -118,7 +118,8 @@ or a theorem of a module with its own `Axioms/` file.
 
 **What stands between the tree and Root I with nothing left open:**
 1. Two wave inputs: `RamanujanPetersson`, `WaveZerosOnLine` (`WaveEdge` and `SymSqEntire` are proved). The shortest stated
-   door for the zeros is `WavePrimeSum`.
+   door for the zeros is `WavePrimeSum`. Since 2026-12-29 both follow from two named statements that constantterm/gln proves in Lean
+   (`RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`); its cone is not compiled here, so both stay open in the tree.
 2. The classical limit: `LimitsAreArea` (`NoEscape` is proved).
 3. The quantisation link as a clause: `quantum_walls` joined into the statement, and the same for the evolution in `s`. First half **proved** 2026-12-26 (`RH.GravityLaw.Root.RootI_quantised`, `walls_resolvent`, `Vendor/Whole/Dec26/GeneratorSquare/Walls.lean`): `quantum_walls` is a clause, and the walls' limit solves `(energy² + 5/4 + η) u = f`, the resolvent of the generator's square. Second half **proved** 2026-12-26 at the level of states (`RH.GravityLaw.Root.wheelerDeWitt_every`, `Vendor/Whole/Dec26/GeneratorSquare/WheelerDeWitt.lean`): the evolution of every state in the domain of `Δ` solves `(∂_τ² + Δ − ¼) Φ = 0` in `τ = log s`. Open: that a solution of the whole equation in `s` with the walls' potential follows it at late times (B3).
 4. ~~`generator² = hypLap − ¼` as an operator identity.~~ **Proved** 2026-12-26 (`RH.GravityLaw.Root.generator_sq`, `evolution_generator`, `Vendor/Whole/Dec26/GeneratorSquare/Square.lean`): `lapOp.closure = energy² + ¼` with the natural domain of the square, for every complete family of normalised waves.

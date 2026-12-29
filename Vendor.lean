@@ -15645,6 +15645,11 @@ import Vendor.Whole.Dec29.GhysLink.Lattice
 import Vendor.Whole.Dec29.GhysLink.Paths
 import Vendor.Whole.Dec29.GhysLink.ShearLoop
 import Vendor.Whole.Dec29.GhysLink.Ghys
+import Vendor.Whole.Dec29.GLnWaves.Statement
+import Vendor.Whole.Dec29.GLnWaves.Eigenform
+import Vendor.Whole.Dec29.GLnWaves.Join
+import Vendor.Whole.Dec29.GLnWaves.Roots
+import Vendor.Whole.Dec29.GLnWaves.Axioms
 import Vendor.Whole.Dec29.JacobiThroat.JacobiThroat
 import Vendor.Whole.Dec29.JacobiThroat.Spectral
 import Vendor.Whole.Dec29.JacobiThroat.ThroatN

@@ -10288,3 +10288,34 @@ and the price, which allows any integral gate, does not see it.
 **Triviality, and what it does not say.** The four steps are computations over the sixteen values of `a, b, b', c`; `price_long_pair` is a
 push and a pull through `embL`. `price_unitary_swap` follows from proved statements and is weaker than `price_swap`. Not proved: that a
 unitary circuit making the long pair from the two pairs must have a gate between the swap site and `a` or `c`, or carry two bits there.
+
+## 337. The waves of the billiard are the Maass forms of constantterm/gln: Ramanujan's bound and the zeros on the line from one outside theorem, 2026-12-29
+
+Tom: "https://github.com/constantterm/gln".
+`Vendor/Whole/Dec29/GLnWaves/{Statement, Eigenform, Join, Roots}.lean`, `RH.GLnWaves`, 11 theorems printed in `Axioms.lean`, all standard,
+no `sorry`.
+
+**The source.** github.com/constantterm/gln at `2e2c0bfdd88e`: anonymous, Apache 2.0, 129,496 Lean files, 18,164,373 lines, Lean 4.34.1. Its
+`Challenge.lean` states 29 theorems: reciprocity, Ramanujan, Selberg and the grand Riemann hypothesis for `GL_n` over number fields, and more.
+Andrew Sutherland's check (math.mit.edu/~drew/gln, 12-29, 15:31 UTC): 5 of 8 passed, the comparator running, 2 without a verdict because the
+export is too large, none rejected. That check does not say whether the definitions mean what their names say. Nothing of it is compiled here.
+
+**Read before building.** `RootIInputs` and `openInputs_iff` (`Dec26/RootInputs/Now.lean`); `RamanujanPetersson`, `exists_ne`
+(`WaveRamanujan/Door.lean`); `WaveZerosOnLine` (`Zeros.lean`); `HeckeWave` and its `half`, `bounded`, `euler_one`, `lambda`; `wave_coeff_odd`,
+`slice_periodic`, `lap_eq_second`, `hypLap_eq`. On their side `Classical2`, `MaassFormsAdelic`, `Newform.IsLocalGlobal`.
+
+- **`Statement.lean`** (Mathlib alone): 23 definitions copied word for word, compared by script with `Challenge.lean`. `MaassCoefficients` is their
+  field `coefficients` word for word. `EigenformSource` is their field `oldforms` with conjuncts dropped, so weaker than theirs.
+- **`isEigenform`**, no hypothesis: every `HeckeWave` is an eigenform of level one there, with eigenvalue `¼ + (Im s)²` and `a_p = λ_p/√p`.
+- **`completed_eq`**, no outside hypothesis: a `Λ` with their Euler product and Gamma factors at the wave's eigenvalues is the tree's Mellin
+  transform, `∫₀^∞ ∂ₓψ(iy) y^{u−½} dy = 2πi C₁ Λ(u)`. The Gamma side is `(2π)^{−(u+1)} 2^u ΓΓ = ½ Γ_ℝ(u+1+it) Γ_ℝ(u+1−it)` (`gamma_match`).
+- **`ramanujan_of_gln`**, **`waveZerosOnLine_of_gln`**, **`rootIInputs_iff_of_gln`**: on the two statements, Root I's four inputs are
+  `LimitsAreArea` and `ContinuumCore`.
+
+**What it teaches.** The billiard's Dirichlet wave and the arithmetic's Maass form are one function: the walls are the oddness, the finite energy
+gives the growth condition, and the Mellin transform of the slope on the mirror `x = 0` is the completed `L`-function. So a theorem about `GL₂`
+over `ℚ` is a theorem about the billiard with no further input.
+
+**Triviality, and what it does not say.** The hypotheses do not mention `HeckeWave`; `isEigenform` and `completed_eq` carry the passage. Both
+inputs stay **open in the tree** until the outside cone is compiled or replaced. No statement on the limits of `|ψ_j|²` was found in
+`Challenge.lean`, and there is no Lean from Ramanujan's bound to `LimitsAreArea`. The continuum of points is untouched.
