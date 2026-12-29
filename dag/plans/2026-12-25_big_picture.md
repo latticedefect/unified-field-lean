@@ -6764,3 +6764,10 @@ sequence's `k` (`rowR_step`, `consecutive_of_twistors`). Genericity is dense by 
 
 **What it says.** Projective duality preserves the amplituhedron's winding: the osculating planes of the projected curve flip as many times
 as the curve. The second parity of §11 keeps `k`, and the first takes it to `n − 4 − k`.
+
+### 10.302 The 29th: one weighted tiling carries class numbers, Hecke traces and the amplituhedron
+
+With Deuring's count, every weighted sum over the elliptic curves over `𝔽_p` is a weighted class-number sum
+(`RH.DeuringCount.lefschetzSum_eq_classSum_proved`). Weight 0 is Kronecker–Hurwitz, `Σ H(4p − t²) = 2p`; weights 4 and 6 are the
+Eichler–Selberg trace formula on `S₄ = S₆ = 0`, `Σ (t² − p) H = −2` and `Σ h₄ H = −2`, at every prime; weight 12 is `τ`'s first floor
+(`towerOne_iff_eichlerSelberg_proved`). The same tiling is the amplituhedron's (10.298). Tom: "wire that up its huge". Joins 307.

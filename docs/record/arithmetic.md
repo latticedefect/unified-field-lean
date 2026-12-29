@@ -465,8 +465,14 @@ Two `p`-adic facts fix the orientation, the sign of `a − n`: Frobenius kills t
 (`valuationSubring_eq_of_dominates`, after Alpöge's theorem that a domain finite over a complete local ring is local), so at
 `t = 0` the swap `√−p ↦ −√−p` keeps a lift where it is (`swapLift`).
 
-For `τ`: with Deuring's count, the first floor of the tower identity follows from the Eichler–Selberg trace formula alone
-(`RH.DeuringCount.towerOne_of_eichlerSelberg`).
+**One weighted tiling, every weight.** With Deuring's count, every weighted sum over the curves over `𝔽_p` is a weighted
+class-number sum: `Σ_E h_k(a_E, p) = (p − 1)/2 · Σ_{t² < 4p} h_k(t, p) H(4p − t²)` for every `k`, with `h_k` the trace of `Sym^k` of
+Frobenius (`RH.DeuringCount.lefschetzSum_eq_classSum_proved`). Weight 0 is Kronecker–Hurwitz, `Σ H = 2p`. In weights 4 and 6,
+where there are no cusp forms, the curve sums were already counted by fibre products (`RH.WeilES.lefschetzSum_two`,
+`lefschetzSum_four`, `−(p − 1)`), so `Σ_t (t² − p) H(4p − t²) = −2` and `Σ_t h₄(t, p) H(4p − t²) = −2` at every prime `p ≥ 5`
+(`classRelation_two_proved`, `classRelation_four_proved`): the Eichler–Selberg trace formula for `T_p` on `S₄ = S₆ = 0`. In
+weight 12 the same identity is `τ`'s first floor: `TowerOne p ↔ EichlerSelberg12 p` (`towerOne_iff_eichlerSelberg_proved`),
+with `S₁₂ = ℂΔ` contributing `τ(p)`. The same tiling is the amplituhedron's (in [positive geometry](positive-geometry.md)).
 
 ## Classical theorems first proved in Lean here
 

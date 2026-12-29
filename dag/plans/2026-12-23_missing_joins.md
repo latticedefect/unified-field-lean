@@ -9442,3 +9442,20 @@ count `R_b` and the consecutive sequence.
 that the boundaries through `Z₀` alone do not suffice. The case `k = 0` is `consecutiveFlips_zero`. Points where a term of the sequence is
 zero are excluded, as in `flips_four`. The identity `R_b − R_{b+1} = [flip]` was tested on 400 random points before the Lean was written;
 the test is not part of the proof.
+
+## 307. One weighted tiling, every weight: Eichler–Selberg in weights 4 and 6 at every prime, and `τ`'s floor as weight 12, 2026-12-29
+
+Tom: "wire that up its huge". `Vendor/Whole/Dec29/WeilES/TraceClassSum.lean` (in `Vendor.lean`) and
+`Vendor/Whole/Dec29/DeuringCount/ClassRelations.lean`; 11 declarations, standard (`classrelations_axioms.log`).
+
+**In Lean.** `weightedClassSum p k = Σ_{t² < 4p} h_k(t, p) H(4p − t²)`. **`lefschetzSum_eq_classSum_proved`**: the `Sym^k` Lefschetz sum
+over the curves `y² = x³ + Ax + B` over `𝔽_p` is `(p − 1)/2 · weightedClassSum p k`, every `k`, every prime `p ≥ 5` (the regrouping of
+`towerOne_of_deuring_eichlerSelberg` done for every `k`, with Deuring's count, 293). `classSum_zero` (`= 2p`, Kronecker–Hurwitz);
+**`classRelation_two_proved`**, **`classRelation_four_proved`** (`= −2`: Eichler–Selberg for `T_p` on `S₄ = S₆ = 0`, from 258's
+fibre-product counts); `classRelation_odd_proved` (`= 0`); **`towerOne_iff_eichlerSelberg_proved`** (`τ`'s first floor ⟺ Eichler–Selberg
+in weight 12).
+
+**What it teaches.** The class number counts curves, the Hecke trace counts the same weighted points with `h_k`, and the
+amplituhedron's defect is the bookkeeping of one polygon of the same tiling (302). Weights 0, 4 and 6 are theorems; weight 12 is
+`τ`, and the Eichler–Selberg agent is proving it by Popa–Zagier's period polynomials. At `p = 5`:
+`Σ_t (t² − 5) H(20 − t²) = −10 − 8 − 3 + 8 + 11 = −2`.
