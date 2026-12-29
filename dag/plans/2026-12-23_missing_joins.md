@@ -9018,3 +9018,25 @@ the `½` in Formal Conjectures' kernel `e^{x/2}` is the same `½`: the archimede
 
 **What is left.** Nothing of the two criteria. Formal Conjectures' other equivalents in `RiemannHypothesisEquivalents.lean` and the value of Mills'
 constant (§286) are not done here.
+
+## 293. Deuring's count of elliptic curves over `𝔽_p` by trace, proved at every prime `p ≥ 5`, 2026-12-29
+
+Tom: "prove Deuring's count by trace then", "Put FLT's Deuring lifts at one fixed place", "close Deuring's count". `Vendor/Whole/Dec29/DeuringCount/`
+(`RH.DeuringCount`, standard axioms; the final chain 70 declarations, `deuringclosed_axioms.log`; the copied FLT lifting files keep FLT's
+options, 4,000,000 and 6,400,000 heartbeats; the rest default).
+
+**In Lean.** **`deuringCount_proved`**: for every prime `p ≥ 5` and `t² < 4p`, `#{(A, B) ∈ 𝔽_p² : 4A³ + 27B² ≠ 0, a = t} = (p − 1)/2 · H(4p − t²)`;
+`deuringCount_classes` (`Σ_{a_E = t} 1/#Aut E = H(4p − t²)/2`), `deuringCount_list` (the kernel's `deuring_count`, until now checked only at
+`p ≤ 19`), `deuringInjection`, `deuringUpper`, **`towerOne_of_eichlerSelberg`** (`τ`'s first floor from the Eichler–Selberg trace formula alone).
+The chain: `khPrime` (Kronecker–Hurwitz, 269) makes the count its upper bound; FLT's Deuring lift of `π + n` at one place
+(`main_at`, `exists_lift`), comparison and descent (`cls_eq_of_liftIso`), `Ω ≅ ℂ` and the multiplier (`exists_multiplier`), the oriented
+reduced form and the isomorphism from equal forms (`exists_reducedForm`, `exists_liftIso`), `formAut_le_card_aut`; the orientation:
+**`multiplierMemMaximal`** (the multiplier of `π + n` reduces to `n`, from the Vélu identity `℘(wz) = w⁻² Σ ℘(z + g) + K`: otherwise
+`y^p = y` on `𝔽̄_p`) and **`swapLift`** (at `t = 0`, `√−p ↦ −√−p` fixes the place, `valuationSubring_eq_of_dominates`, after Alpöge's
+`isLocalRing_finite_domain`).
+
+**What it teaches.** Deuring's count is a class-number statement and a curve statement fused, and both halves are now theorems: the
+class numbers by Popa–Zagier's tiling, the curves by lifting to characteristic 0 at one place, where an elliptic curve with
+Frobenius `π` becomes a lattice with multiplication by `π₊`, and the lattice is a reduced form. The only `p`-adic facts used are that
+Frobenius kills the invariant differential and that the place over `W(𝔽̄_p)` is unique. For `τ`, `TowerLefschetz` at `n = 1` now waits
+on Eichler–Selberg alone.

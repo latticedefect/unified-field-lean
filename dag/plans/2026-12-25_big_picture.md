@@ -6651,3 +6651,10 @@ dies at the rate `n/2` (`throat_decay`), it is the Fourier transform of `|Γ(n/4
 dies with no gap in the spectrum of its tower: the decay comes from the analyticity of the spectral density, the momentum-space reading of a mass gap,
 not the energy-support reading of `YM.Paley.supports_above`. Against GapStrip (join 291, the same hour): the density's poles are at `i(n/2 + 2k)`, so the
 leading pole moves with the dimension and the strip beside it, GapStrip's width, is `2` at every rank; only the first pole is in Lean.
+
+### 10.291 The 29th: Deuring's count by trace is a theorem
+
+For every prime `p ≥ 5`, the elliptic curves over `𝔽_p` with trace `t` number `(p − 1)/2 · H(4p − t²)` models, the Hurwitz class number
+of `4p − t²` (`RH.DeuringCount.deuringCount_proved`, standard axioms). The class-number half is Kronecker–Hurwitz by Popa–Zagier, the
+curve half is FLT's Deuring lifting put at one place, with the orientation from the Vélu identity and the uniqueness of the place.
+`τ`'s first floor now follows from the Eichler–Selberg trace formula alone (`towerOne_of_eichlerSelberg`). Joins 293.
