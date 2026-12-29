@@ -7705,3 +7705,46 @@ box test, Laplace's method, the determinants) follows a paper proof in `github.c
 Wilson's own theory such a box fails the test. I expect the inequality to be false at their passage for that reason; the box has to be taken further, by the number of doublings left to strong coupling. Neither is proved.
 
 **Triviality.** `HasRatio` is asked on every long side at once, with a rate that does not see `β`; `untwisted`: without the signs `s3W` the kernel is `RH.OneBox.siteKernel`, so the flux is the only thing added to Wilson's theory.
+
+## 245. Every elliptic curve over a finite field as a scheme with its points; `τ`'s tower sum on the universal curve's base, 2026-12-29
+
+Tom: "keep going", "build the universal curve for tau too". `Vendor/Whole/Dec29/WeilModel/` (`RH.WeilModel`, 8 modules, 78
+declarations, `weilmodel_axioms.log`) and `Vendor/Whole/Dec29/WeilFamily/{UniversalCurve, JLine}.lean` (`RH.WeilFamily`,
+48 declarations, `weilfamily_l1_axioms.log`); all within `propext, Classical.choice, Quot.sound`. In `Vendor.lean` but
+`WeilModel/{GeomIrred, WeilModel}.lean`, which import the port.
+
+**What was there.** 241's `IsWeierstrassModel`, `weil_H1_eq_curveRoots` and `glued_finite`; FLT's glued curve model and
+`ιInf_mem_range_ι₀_iff`; P2M's function field and separability of `W` (private, from its Hasse solution) and Riemann–Roch's
+`coordinateRingEquivIntegers` and `infinityZ`; the port's Stacks 054Q `geometricallyIrreducible_tfae_functionField`;
+`RH.TowerCancellation.towerSum`, `TowerLefschetz`, `RH.RankinPower.isElliptic_shortW`, `RH.CongruentNumber.card_shortCurve`.
+
+**In Lean.**
+- `model W` (FLT's glued curve of `Frac k[W]` at `x`), proper, smooth of relative dimension 1, and
+  `geometricallyIrreducible_model` (`separableClosure_eq_bot`: an element algebraic over `k` lies in `k[W]`, and the degree of its
+  norm forces it into `k`).
+- **`natCard_points`**: `#Hom_k(Spec E, model W) = #W(E)` for every finite `E ⊇ k`, in every characteristic. The affine chart is
+  `k[W]`; at infinity `z(z + a₁s + a₃s²) = s(1 + a₂s + a₄s² + a₆s³)` gives `e ≥ 2`, so `Σ e f = 2` leaves one point.
+- **`weil_H1_curveRoots`**: for every elliptic `W` over every finite field, the port's `H¹` Frobenius multiset of `model W` is
+  `{π, π̄}`, the roots of `x² − a x + q`. No hypothesis. `hasse` (Hasse from Deligne), `weil_H1_frobenius`,
+  `weil_H1_shortW`, `weil_H1_shortW_five` (`y² = x³ + x + 1` over `𝔽₅`).
+- `U = Spec k[A, B][1/(4A³ + 27B²)]`, `univCurve`, `overHomEquiv`/`pointEquiv` (the points of `U` are the nonsingular pairs),
+  `fibre_eq`, `cuspEquiv` (`t ↦ (−3t², 2t³)`), **`natCard_U`**: `#U(𝔽_q) = q² − q`; `traceOfFrobenius_scale`
+  (`(u⁴a, u⁶b)`: unchanged), `traceOfFrobenius_twist` (`(u²a, u³b)`: times `χ(u)`).
+- `towerSum_eq_sum_schemePoints`, `towerSum_eq_sum_roots`; `sum_generic` (`(λ, c) ↦ (λ²c, λ³c)` is a bijection
+  `𝔽^× × {c ≠ 0, 4c + 27 ≠ 0} → {ab ≠ 0} ∩ U`); **`towerSum_decomp`**: `towerSum p n = (pⁿ − 1) Σ_c h₁₀(c, c) + Σ_{b≠0} h₁₀(0, b)
+  + Σ_{a≠0} h₁₀(a, 0)`; `towerSum_jZero`, `towerSum_j1728` (each `(pⁿ − 1)(−p^{5n})` where the curve is supersingular);
+  **`towerSum_eq_of_mod_twelve`**: for `pⁿ ≡ 11 mod 12`, `towerSum = (pⁿ − 1)(J − 2p^{5n})`; `jLine_of_towerLefschetz`;
+  `decomp_check` (kernel, `p = 5, 7, 11`, on the tree's `lefschetzSum`).
+
+**What it teaches.** 241's three Frobenii now meet on an actual curve: every elliptic curve over a finite field is a scheme,
+its étale `H¹` is `{π, π̄}`, and Tate's theorem in the Hodge model is Tate's theorem for it. For `τ` the factor `pⁿ − 1` of
+`TowerLefschetz` is the free action `λ·(a, b) = (λ²a, λ³b)` of `𝔾_m` on the surface away from `j = 0, 1728`; its orbits
+are the fibres of `a³/b²`, the `j`-invariant in other coordinates. So the surface sum is `pⁿ − 1` times a `j`-line sum plus
+the two CM points, and where both CM curves are supersingular (`pⁿ ≡ 11 mod 12`) the whole sum is `(pⁿ − 1)(J − 2p^{5n})`.
+
+**Triviality, and what it does not say.** `natCard_points` compares two different counts through the charts;
+`weil_H1_shortW_five` meets every hypothesis on a real curve. `towerSum_decomp` is a reindexing, but through a bijection
+that is proved, and its special terms are closed only in the supersingular residue classes; elsewhere they are
+`(pⁿ − 1)/3` and `(pⁿ − 1)/2` times sums over cube and square classes, not yet shown to be `(pⁿ − 1)` times an integer.
+**Open:** the fibres joined to the port's `H¹` (`FibreH1`, with `model` per fibre), `E → U` as a scheme, `R¹π_*` (locally
+constant by the port's Tag 0GKD, a `π₁`-module at each level `ℤ/ℓⁿ` by its Tag 0DV5) and the passage to one `ℚ_ℓ`-representation.

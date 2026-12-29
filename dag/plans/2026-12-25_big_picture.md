@@ -6315,3 +6315,11 @@ The outside Yang–Mills theorems are named statements: Alpöge and Sussman's cu
 (`TomDoor₃`). Their bound puts a box of bounded physical size on the family (`physicalBox_of_passageAlong`), which is the SU(3) input, so existence with a mass
 gap at SU(3) follows from one inequality on their constant, `K n⁴ < 1/1280` (`ym_mass_gap_su3`), and every SU(N) has a gap in physical units
 (`physical_gap_of_passage`). Their own theorem clusters with no rate: no outside proof gives the gap. Link 5 is that number.
+
+### 10.255 The 29th: every elliptic curve as a scheme; `τ`'s factor `pⁿ − 1`
+
+Tom: "keep going, build the universal curve for tau too". Every elliptic curve over a finite field is now a scheme with its
+points (`RH.WeilModel.natCard_points`), and its étale `H¹` in the port is `{π, π̄}` with no hypothesis
+(`weil_H1_curveRoots`): the three Frobenii of 10.252 are one on a real curve. `τ`'s tower sum lives on the universal curve's
+base `U = {4A³ + 27B² ≠ 0}`, `#U(𝔽_q) = q² − q`, and `𝔾_m` acting freely by `(λ²a, λ³b)` makes it `pⁿ − 1` times a `j`-line sum
+plus the two CM points (`RH.WeilFamily.towerSum_decomp`). Joins 245. The curve `E → U` itself is being built.

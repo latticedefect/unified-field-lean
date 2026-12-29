@@ -390,12 +390,17 @@ port's étale `H¹` of any curve with `W`'s point counts are the roots of `x² �
 and those are exactly the eigenvalues of the Hodge model's `frob` on `H¹(Wⁿ)` (`hasEigenvalue_frob_iff`), `π` and `π̄`
 (`curveRoots_eq_holeShape`). Power sums are point counts and fix a multiset of nonzero numbers
 (`multiset_eq_of_powerSum_eq`), so the real `H¹`, the model and the count agree, and Tate's theorem in the model
-(`tate_ordinary`) is about the real Frobenius. The scheme for `W` with its point count is the one input not yet built.
+(`tate_ordinary`) is about the real Frobenius. The curve is a scheme: FLT's glued model of `W`'s function field, proper,
+smooth and geometrically irreducible, with `#Hom_k(Spec E, model W) = #W(E)` over every finite extension
+(`RH.WeilModel.natCard_points`), so `A 1 = {π, π̄}` holds for every elliptic curve over every finite field with no hypothesis
+(`RH.WeilModel.weil_H1_curveRoots`).
 
 **`τ` from the Weil side.** Deligne's bound `|τ(p)| ≤ 2p^{11/2}` reduces (`RH.TauSheaf`) to a size bound on a multiset with
 the tower trace formula and the tower identity. The size bound now comes from the Weil conjectures given Deligne's
 Kuga–Sato occurrence (`RH.WeilDischarge.deligneBound_of_occurs`), from Weil II with the purity of `H¹_c` proved
 (`RH.TauWeilII.h1cRoots_weight`), and the trace formula's half of the trace identity is proved (`pointSum_eq_neg_trace_h1c`).
-All three routes now miss the same object as the curve above, in a family: the universal elliptic curve over
-`{4A³ + 27B² ≠ 0}` as a scheme. The shtuka, the rank-16 gap and `Δ`'s phases take these inputs one prime at a time
+All three routes need the same object as the curve above, in a family: the universal elliptic curve over
+`U = {4A³ + 27B² ≠ 0}`. Its base is built: `#U(𝔽_q) = q² − q`, and the free action `(λ²a, λ³b)` of `𝔾_m` writes the tower sum
+as `pⁿ − 1` times a `j`-line sum plus the two CM points (`RH.WeilFamily.towerSum_decomp`), the factor `pⁿ − 1` of
+`TowerLefschetz`. The shtuka, the rank-16 gap and `Δ`'s phases take these inputs one prime at a time
 (`RH.WeilShtuka`).
