@@ -169,3 +169,7 @@ for any five plane vectors (`pentagon_u`), are rational on every triangulation b
 and are `1/φ` at the regular pentagon (`golden_u`). With his work on Kerr the match is for
 rapidity only: his double copy doubles the rapidity and leaves the spin factor, and the tree's step has no spin factor; it
 doubles the angle of matter (`gravity_matter`), which has not been shown to be a spin.
+
+## The throat as a point of the amplituhedron
+
+The throat tower of rank `n` is a Jacobi matrix, and its moments are the throat's derivatives: `dʲ/duʲ (1/√cosh u)ⁿ |₀ = iʲ ⟨e₀, Jʲ e₀⟩`, read off the coherent state with no integral (`RH.ThroatNodes.iteratedDeriv_throat`). Cut at level `N`, the tower keeps the first `2N + 1` moments; its eigenvalues are distinct and the first components of its eigenvectors are nonzero, because its Krylov matrix is triangular with diagonal `b₁ ⋯ bₘ > 0` (`eig_injective`, `weight_ne_zero`). So the eigenvalues are an `(N + 1)`-point Gauss rule for the throat (`cut_tower_gauss`, `throat_gauss`): at rank 2 it reproduces the Euler numbers `1, 1, 5, 61`, the moments of `sech`. Those nodes and weights make a positive point of the amplituhedron whose entries are the throat's moments (`throat_point`), and its word along the moment curve has exactly `k` flips (`throat_flips`, through `nodes_flips_two`). Arkani-Hamed's binary code and the throat are one Hankel matrix. That these are the moments of `|Γ(n/4 + it/2)|²` itself, by differentiating the Fourier transform, is not yet proved.

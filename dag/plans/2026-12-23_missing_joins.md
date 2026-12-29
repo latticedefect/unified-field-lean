@@ -7476,3 +7476,38 @@ Lean: `Vendor/Whole/Dec29/StrongBSD/`, standard axioms: `Axioms.lean` (light, 47
 **What it teaches.** The joins never needed `curveL`: strong BSD supplies its own continuation, with its order and leading coefficient. The tree's analytic machinery is needed only to say that the density product is that continuation over `ζ(2u − 1)`. So the physics can be built on statements and compiled in seconds; the heavy specialization is one module, compiled when the result is worth it.
 
 **Triviality, and what it does not say.** The light theorems are the earlier ones with `curveL` replaced by a hypothesis `Continues E L`; the heavy ones restate the earlier names through them. `CasselsTateAlternating` and `StrongBSD` are named statements of OpenAI's theorems, not compiled here.
+
+## 239. The Gaussian throat carries the horizon's phase; the cut tower's eigenvalues are the throat's Gauss nodes, and the throat is a point of the amplituhedron, 2026-12-29
+
+Tom: "so we totally blew the whole nima stuff .. yeah I mean you could prove those two joins it will work".
+Lean: `Vendor/Whole/Dec29/KerrPhase/GaussianPhase.lean` (`RH.KerrPhase`, 6 theorems) and `Vendor/Whole/Dec29/ThroatNodes/ThroatNodes.lean`
+(`RH.ThroatNodes`), standard axioms (each printed with `#print axioms`).
+
+**Searched before building.** Meixner–Pollaczek is recorded in the tree (`OAI/Bridge/JacobiTower.lean`, `JacobiThroat.lean`, the prolate gate
+notes, which checked the bridge's moments numerically to `n ≤ 59`). Used by name: `RH.JacobiThroat.hasDerivAt_FR`, `bR_zero`, `bR_two`, `FR`,
+`throat_gaussian`; `RH.KerrPhase.foldKerr_omega_sech`, `foldKerr_kappa_tanh`; Mathlib's `IsHermitian.spectral_theorem`,
+`det_vandermonde_ne_zero_iff`, `Tuple.monotone_sort`; `RH.SyntheticRR.BlockAmplituhedron.momentRows_mul`; `RH.ArkaniHamedJoin.nodes_flips_two`.
+`RadauNodes.quadrature` works with finitely many weighted points, so it could not take the throat measure directly; the join goes through
+the tower's moments.
+
+- **Gaussian phase.** **`omega_gaussian_throat`**: the rank-2 tower run for `y = ½ log(D − 1)` has bottom-level limit `Ω₋`.
+  **`rung_phase_gaussian_state`**: at `y` the coherent state keeps amplitude `Ω₋` and has moved weight `κ₋²` (`hasSum_FR_two_succ`).
+- **Moments.** **`iteratedDeriv_throat`**: `dʲ/duʲ (1/√cosh u)ⁿ |₀ = iʲ ⟨e₀, Jʲ e₀⟩` (`Φ`, `iteratedDeriv_Φ`, `Φ_at_zero`).
+- **Cut tower.** `mvN_eq_mv` (finite propagation to `2N + 1`), `towerMat_pow_apply`, `towerMat_pow_entry` (`(Aʲ)ₘ₀ = ∑ᵢ Uₘᵢ U₀ᵢ λᵢʲ`),
+  `krylov_eq` (`K = U · diag(U₀·) · V(λ)`), `krylov_det` (triangular, diagonal `∏ b_l > 0`, `mv_diag`), **`eig_injective`**,
+  **`weight_ne_zero`**.
+- **Gauss.** **`cut_tower_gauss`**: `∑ᵢ (U₀ᵢ)² λᵢʲ = ⟨e₀, Jʲ e₀⟩` for `j ≤ 2N + 1`, distinct `λ`, positive weights; **`throat_gauss`**,
+  `throat_gauss_deriv` (sorted, and read on the derivatives).
+- **Amplituhedron.** **`throat_point`**: `momentRows x w k · nodeCurve x d = (⟨e₀, J^{a+I} e₀⟩)` when `k + d ≤ 2N + 3`; **`throat_flips`**:
+  for `k ≤ K` the throat's point in `G(k, k + 2)` reads exactly `k` flips, given no bracket vanishes.
+
+**What it teaches.** The throat is a positive point of the amplituhedron. Its Hankel matrix of moments is what Arkani-Hamed's binary code
+reads, and the nodes that carry it are the eigenvalues of the cut tower: the same Jacobi matrix whose evolution converges to the throat
+(`jacobi_throatR`). The Nima half of the day and the throat half meet in one matrix. Checked at stdout: rank 2 gives the Euler numbers
+`1, 1, 5, 61`, rank 4 `1, 2, 16, 272` (the Taylor coefficients of `sech² u`). The Gaussian phase says the horizon's unit number is a
+state of the rank-2 tower: twist the amplitude that stayed, boost squared the weight that left.
+
+**Triviality, and what it does not say.** `throat_gauss` is existential; `cut_tower_gauss` names the nodes (the eigenvalues of `towerMat n N`)
+and weights. The moments are those of the functional `(−i)ʲ dʲ/duʲ|₀` of `(1/√cosh u)ⁿ`; that it is the moment functional of `|Γ(n/4 + it/2)|²`
+needs differentiation under `throat_spectral_gammaR`'s integral and is not proved. `throat_flips` keeps `nodes_flips_two`'s hypothesis that no
+bracket vanishes. In `GaussianPhase` both sides are `sech` and `tanh` of the same number; why the hole's rapidity is the tower's time is open.

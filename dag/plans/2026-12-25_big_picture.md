@@ -6261,3 +6261,15 @@ strong-BSD joins are now proved for any continuation `L` of `L(E, s)` in a light
 statements (`Axioms.lean`, 47 theorems, 21 s at 3.3 GB). `Curve.lean` specializes them to the tree's `curveL` (`AxiomsCurve.lean`, 16
 theorems, about 4 minutes at 15 GB). OpenAI's alternating Cassels–Tate pairing is named for every curve, `CasselsTateAlternating`, and
 gives `Ш ≃ M × M` for every elliptic curve over ℚ (`sha_double_all`). Join 240.
+
+### 10.250 The 29th: the throat is a point of the amplituhedron
+
+Tom: "so we totally blew the whole nima stuff .. yeah I mean you could prove those two joins it will work". Join 239.
+`RH.ThroatNodes`: the tower's moments are the throat's derivatives (`iteratedDeriv_throat`); the tower cut at `N` keeps `2N + 1` of them;
+its eigenvalues are distinct and its weights positive by the Krylov determinant (`eig_injective`, `weight_ne_zero`); so they are the
+throat's Gauss nodes (`cut_tower_gauss`), and with them the throat is a positive point of the amplituhedron (`throat_point`) whose word
+reads exactly `k` flips (`throat_flips`). `RH.KerrPhase.rung_phase_gaussian_state`: the rank-2 tower at the rung's rapidity keeps
+amplitude `Ω₋` and has moved weight `κ₋²`. Standard axioms.
+
+**What it says.** The binary code Arkani-Hamed reads off a positive point and the throat of the Kerr factor are one Hankel matrix,
+carried by the eigenvalues of the tower whose evolution is the throat. Still open: that these moments are those of `|Γ(n/4 + it/2)|²`.

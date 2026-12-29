@@ -15631,6 +15631,8 @@ import Vendor.Whole.Dec29.JacobiThroat.JacobiThroat
 import Vendor.Whole.Dec29.JacobiThroat.Spectral
 import Vendor.Whole.Dec29.JacobiThroat.ThroatN
 import Vendor.Whole.Dec29.KerrPhase.KerrPhase
+import Vendor.Whole.Dec29.KerrPhase.GaussianPhase
+import Vendor.Whole.Dec29.ThroatNodes.ThroatNodes
 import Vendor.Whole.Dec29.StrongBSD.Statement
 import Vendor.Whole.Dec29.StrongBSD.DensityLeading
 import Vendor.Whole.Dec29.StrongBSD.ShaDensities

@@ -24,7 +24,9 @@ NAMED = [
 JT = 'Vendor/Whole/Dec29/JacobiThroat/'
 WHOLE = {**{'RH.JacobiThroat.' + t: JT + 'ThroatN.lean' for t in ['jacobiR', 'towerR', 'FR', 'cR_sq_le', 'norm_evolutionR_sub_le', 'jacobi_throatR',
                                                               'throat_integers', 'throat_gaussian', 'throat_hurwitz', 'throat_octavian']},
-         'RH.JacobiThroat.jacobi_throat_gamma': JT + 'Spectral.lean', 'RH.JacobiThroat.jacobi_throat': JT + 'JacobiThroat.lean'}
+         'RH.JacobiThroat.jacobi_throat_gamma': JT + 'Spectral.lean', 'RH.JacobiThroat.jacobi_throat': JT + 'JacobiThroat.lean',
+         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/ThroatNodes.lean' for t in ['iteratedDeriv_throat', 'cut_tower_gauss', 'throat_point', 'throat_flips']},
+         'RH.KerrPhase.rung_phase_gaussian_state': 'Vendor/Whole/Dec29/KerrPhase/GaussianPhase.lean'}
 REC = 'compute/receipts/2026-10-31_kerr_235'
 
 
@@ -1061,6 +1063,8 @@ function renderTWFacts(){
     [`Cut at N, ‖e<sup>iuJ<sub>N</sub></sup>e₀ − F<sup>N</sup>(u)‖ ≤ |u|(n + 1)2<sup>n</sup>(N + 1)<sup>n+1</sup>tanh(|u|)<sup>N+1</sup>, so the towers converge to (1/√cosh u)<sup>n</sup>; ${wref('RH.JacobiThroat.norm_evolutionR_sub_le')}, ${wref('RH.JacobiThroat.jacobi_throatR')}, ${wref('RH.JacobiThroat.jacobi_throat')}`],
     [`The four rungs; ${wref('RH.JacobiThroat.throat_integers')}, ${wref('RH.JacobiThroat.throat_gaussian')}, ${wref('RH.JacobiThroat.throat_hurwitz')}, ${wref('RH.JacobiThroat.throat_octavian')}`],
     [`The limit is the Fourier transform of |Γ(n/4 + it/2)|²; ${ref('RH.BerryKeating.Plancherel.throat_spectral_gammaR')}, ${ref('RH.Thesis.Throat.throatN')}, ${wref('RH.JacobiThroat.jacobi_throat_gamma')}`],
+    [`The tower's moments are the throat's derivatives, d<sup>j</sup>/du<sup>j</sup> (1/√cosh u)<sup>n</sup> at 0 = i<sup>j</sup>⟨e₀, J<sup>j</sup>e₀⟩; cut at N its eigenvalues are distinct and its weights positive, and they are the throat's Gauss nodes to degree 2N + 1 (at rank 2 the moments are the Euler numbers 1, 1, 5, 61); with them the throat is a positive point of the amplituhedron whose word reads exactly k flips; ${wref('RH.ThroatNodes.iteratedDeriv_throat')}, ${wref('RH.ThroatNodes.cut_tower_gauss')}, ${wref('RH.ThroatNodes.throat_point')}, ${wref('RH.ThroatNodes.throat_flips')}`],
+    [`At rank 2, run for a rung's touching rapidity y = ½ log(D − 1), the state keeps amplitude Ω₋ on the bottom level and has moved weight κ₋² off it: the horizon's twist and boost, as a state of the tower; ${wref('RH.KerrPhase.rung_phase_gaussian_state')}`],
   ].map(([t]) => `<div>${t}</div>`).join('');
   $('tw-note').innerHTML = `<b>The dilation.</b> The throat is the overlap of the Gaussian with its own dilation x ↦ e<sup>u</sup>x (${ref('RH.Thesis.Throat.throatN')}). Read classically
     (Tom: "the dilation is Ricci flow"; no Lean statement in the tree says it): the Gaussian on ℝ<sup>n</sup> is the shrinking soliton of Ricci flow, the flat metric
