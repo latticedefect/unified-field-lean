@@ -8,6 +8,7 @@ Drawn on the site: [The Yang–Mills gap](https://latticedefect.github.io/unifie
 
 **On this page**
 
+- [The picture, from strong coupling to the continuum](#the-picture-from-strong-coupling-to-the-continuum)
 - [Gauge theory](#gauge-theory)
 - [The mass gap](#the-mass-gap)
 - [A mass gap in four dimensions on an explicit range, and a coarse theory that confines from every coupling](#a-mass-gap-in-four-dimensions-on-an-explicit-range-and-a-coarse-theory-that-confines-from-every-coupling)
@@ -38,6 +39,44 @@ Drawn on the site: [The Yang–Mills gap](https://latticedefect.github.io/unifie
 - [The gap as an index that changes only at a resonance](#the-gap-as-an-index-that-changes-only-at-a-resonance)
 - [From the passage, one compression and finitely many steps at one coupling](#from-the-passage-one-compression-and-finitely-many-steps-at-one-coupling)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
+
+## The picture, from strong coupling to the continuum
+
+**The object.** Space and time are a lattice. On each link sits an element of the gauge group; for SU(2) that is a point of the
+three-sphere. The four links round a plaquette multiply to a turn, and the action measures how far that turn is from none: it is the
+curvature. `β` is the stiffness against curvature. In a box, going once round in time is a trace over states. The top state is the
+vacuum, the next is the lightest glueball, and the gap is the distance between them.
+
+**Strong coupling.** The points are spread over the sphere. A tube of colour costs a fixed amount for each link, so the lightest thing
+is the smallest closed tube, four links round one plaquette (`mass_four_links`). Doubling a box costs `e^{−m a}`, one glueball going once
+round it. The gap is proved here, in every volume, for SU(2) up to `β = 2/5` and for every SU(N) up to `1/14`.
+
+**Towards weak coupling.** The points gather round the identity and the sphere looks flat. What is left of its curvature is that turns do
+not commute. Light has the flat part and not this. The glueball grows in lattice units while its physical size stays, so the gap in
+lattice units falls like the spacing.
+
+**What could go wrong, and where it would be seen.** Between the two the theory could change phase. On the real couplings nothing shows
+before it happens. In the complex coupling it does: the partition function of a box is an entire function of `β`, and at a transition the
+zeros of larger and larger boxes come down to the real axis (`zeros_reach_axis`). If they stay away, the gap at strong coupling is carried
+along the axis by ellipses with their foci on it, by Hadamard's three lines, to every coupling (`gap_of_noZeros`). This is Tom's Vitali
+door. By hand, to leading order, a shift of `β` by `iη` turns the size of the box by the angle `3π²η/11`, so a zero stays at one distance
+from the axis for boxes of every size, and at `η = 0.58` the box would be turned from Euclidean to real time.
+
+**The continuum.** The gap in lattice units has to fall no faster than the spacing. That is a statement on one box, that its cost follows
+the running coupling (`RunBound`). With it there is a small box of fixed physical size, a gap in physical units on every large torus, and
+with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `gap_in_units_su2`, `start_to_finish_su3`).
+
+| | statement | status |
+|---|---|---|
+| 1 | a small box at strong coupling | proved |
+| 2 | no zeros of the boxes near the real couplings, up to `β₂` | **open**: no transition |
+| 3 | from 1 and 2 (for each `β₂`), the gap at every coupling, in every volume | proved |
+| 4 | past `β₂` the cost of the box follows the spacing | **open**: scaling |
+| 5 | from 1, 2 and 4, a gap in physical units on every large torus | proved |
+| 6 | from 5, existence with a mass gap at SU(3) | proved in ym_gap's build, a hypothesis in this one |
+
+The sections below on one doubling, on the action of one box and on the action of one state came first. Each has its own input, and these
+two take their place. The three-sphere is the group of a link; it has nothing to do with the root lattice `D₄`.
 
 ## Gauge theory
 

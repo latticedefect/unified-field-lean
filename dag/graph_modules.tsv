@@ -9791,6 +9791,10 @@ Vendor.Whole.Dec29.YMLight.Outside	f4e015dc69c27eccab7321ed6cadf45ab28d178c	0
 Vendor.Whole.Dec29.YMLight.PatchEnds	4903e3f74a62cde7dec93748d92bcafacd2e3828	20
 Vendor.Whole.Dec29.YMLight.PatchLocal	71ea0de73ba96fb4c6a30cf020113422b331ac52	14
 Vendor.Whole.Dec29.YMLight.Steps	50e8ba1ff9d5c5fcb4e2481badc6b67b09479439	11
+Vendor.Whole.Dec29.ZeroFree.Continue	79bc144965c34a8bff590931278d580685f2239f	6
+Vendor.Whole.Dec29.ZeroFree.Coupling	6d9a701f033c2fa1c7dd7fbb35a412910bc8580a	14
+Vendor.Whole.Dec29.ZeroFree.EllipseStep	fde176b9c5f68ee407dcc67446e8bf4da566d5fa	10
+Vendor.Whole.Dec29.ZeroFree.Scaling	358553b077e427fee7a6f218d7cd4ae625d218dd	6
 Vendor.Whole.Nov01.ArgumentPrinciple	bb73fbcd7f2bf6a59fbfa7a91c1f0009ca2d3687	33
 Vendor.Whole.Nov01.BCGNS	8fefa4eb0a3d3600d279234c573bc92f86c397a0	2
 Vendor.Whole.Nov01.BCPartition	34f2f6df62f420672987fcb6424b89b7ebfa30a0	13

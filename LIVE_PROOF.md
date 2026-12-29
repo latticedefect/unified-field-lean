@@ -255,6 +255,12 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   (`hamiltonian_mass_gap_of`, `Δ_pos_of`, `Vendor/Whole/Dec24/OSFields/MassGapFields.lean`), so the gap content is `semigroup_mass_gap`
   alone, whose lattice form is `UniformGap`.
 
+**The chain from start to finish** (2026-12-29, `Vendor/Whole/Dec29/ZeroFree/`, joins §283). It has two open facts, and it takes the place of the inputs `DoublingStep`, `LateStep`, `RunStep`, `ActionBound` and `LowestBound` above.
+1. Strong coupling: a small box for SU(2) at `β ≤ 2/5` and for every SU(N) at `β ≤ 1/14`. **Proved.**
+2. **`RH.ZeroFree.NoZeros`** (**open**): the partition functions of the boxes have no zeros near the real couplings, from there to `β₂`. Then every coupling up to `β₂` has a small box, and with it for each `β₂` the lattice theory has its gap at every coupling (`smallBox_of_noZeros`, `gap_of_noZeros`, `gap_su2`; Tom's Vitali door, with its bound on the ratio no longer asked).
+3. **`RH.ZeroFree.RunBound`** (**open**): past `β₂` the cost of the box follows the rate of the spacing. Then there is a small box of bounded physical size (`physicalBox_of_run`), so a gap in physical units on every large torus (`gap_in_units_su2`).
+4. With Tom's door, a theorem in ym_gap's build and a hypothesis here, existence with a mass gap at SU(3) (`start_to_finish_su3`).
+
 **The missing link in one sentence:** a gap at one weak coupling that does not close as the volume grows (link 5 here,
 `RatioBaseAt` in ym_gap), and its transport along their levels. No route in the record supplies control across the way down
 from their coupling (ym_gap's `PLAN.md`), and another door does not change this.

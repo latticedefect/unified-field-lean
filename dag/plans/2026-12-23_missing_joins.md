@@ -8667,7 +8667,7 @@ Lean: `Vendor/Whole/Dec29/StateAction/{Kernel, Lowest, States}.lean`, `RH.StateA
 
 **Triviality.** Where the lowest mass has a derivative, the bound says `−d(mass)/dβ ≤ r · mass`, and the conclusion is its integral. What is proved beyond that: the rate is a matrix element at one coupling, one vector is enough, and nothing is asked of the other states, of their number or of the volume. The box, its criterion and the steps from `l` to `2l` are not used. On a bounded range the bound is not known here to follow from the gap, unlike `ActionBound` (`bound_iff`).
 
-**Against §275.** To bound the box's own sum state by state one needs besides `∑ p_i · a · log (λ_0/λ_i)`, the thermal energy of the box times its length (by hand). The lowest state alone makes that unnecessary, so `LowestBound` replaces `ActionBound` as the input, and it reaches the units of the continuum, which `ActionBound` does not.
+**Against §275.** To bound the box's own sum state by state one needs besides `∑ p_i · a · log (λ_0/λ_i)`, the thermal energy of the box times its length (by hand). The lowest state alone makes that unnecessary, so for the lowest mass on each slice `LowestBound` replaces `ActionBound`. (Corrected in §283: the torus closed at its own period needs the number of states as well, so for the continuum the inequality has to be on the box, at the running rate.)
 
 **A correction to §265.** `run_continuum` and `run_two` ask a spacing at most `C 2^{−β/b}` at a fixed `b`. The two-loop spacing is `β^{51/121} e^{−(3π²/11)β}`, and no fixed `b ≤ 0.2575` keeps up with it, by the factor `β^{51/121}` (`RH.YMLight.fixed_rate_unbounded`, `not_matched_oneLoop`, the other session's). So with the true running `RunStep` at a fixed rate gives the gap at every coupling, and a gap in the units of the continuum only up to that power of `β`. The bound on one state may run with `β`, so it is not held back by this.
 
@@ -8693,3 +8693,37 @@ Tom: "we have a lower bound form another section you just haven't connecte the d
 **What it teaches.** One new fact and five stops. The fact: each odd point heats a cycle by at most `4/3`, so a cycle has at most twice as many steps as odd steps, and only `1 → 2 → 1` has exactly twice; on the billiard, every Collatz cycle links the trefoil a non-negative number of times, and only the trivial one is unlinked. The stops: the window and the edge pin the least element to `1/Λ` up to a factor `m` and exclude no `(K, m)`; the floors move `Λ`, not the window; at a convergent the window bounds the least element below by the next denominator of `log₂ 3`; the 3-adic ends say what the 2-adic starts say, run by run; the deficit compares a pattern only with a closing pattern of the same counts, and the only family that has one is the trivial cycle's. Each pairing is a statement about sizes, and none reaches a cycle made of many short runs.
 
 **Triviality, and what it does not say.** `heat_product` is `two_pow_mul_prod_cycle` with the even points cancelled; `K_le_two_m` is `3x + 1 ≤ 4x`, its equality case the strict product inequality; `least_bracket` joins two theorems that were there; `window_nonempty` is an inequality between powers; `convergent_heat` is Mathlib's error bound through `logForm`; `three_adic_iff_two_adic` is `odd_run`; `same_count_cycle_iff` is `pattern_cycle_iff` twice. **Not here:** a bound on cycles with many short runs.
+
+## 283. Start to finish: no zeros near the real couplings give the gap at every coupling, and the rate of one box gives the continuum, 2026-12-29
+
+Tom: "its all fucked there is a bunch fo shit that is not right.. what is the physcial picture from from start to finish what do we see mathetmically and geometrically and please finish htis"; "SU2 is not D4".
+Lean: `Vendor/Whole/Dec29/ZeroFree/{EllipseStep, Continue, Coupling, Scaling}.lean`, `RH.ZeroFree`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of `Scaling`. Not checked by a second reader.
+
+**What was not right.**
+- §257 to §280 left one conditional theorem after another, each with its own open input (`DoublingStep`, `LateStep`, `RunStep`, `ActionBound`, `LowestBound`), and no one argument.
+- §280 called the bound on the lowest state enough for the continuum. It is enough for the lowest mass on each slice. The last link closes the torus at its own period, and there the number of states counts too. The inequality has to be on the box.
+- §275 set the bound at a fixed number `K`, so at a fixed fall. It has to run with the coupling.
+- Tom's Vitali door (ym_gap, `YMGap/VitaliDoor.lean`, 2026-11-23) already had the way from strong coupling to every coupling, and these sections did not use it.
+
+**What was there, used by name.** `YangMills.VitaliDoor.ellipse_step` and the lemmas on the interpolated bound (carried over word for word); §275's `cost`, `hasDerivAt_cost`, `small_of_cost`; `RH.WeakCoupling.excess_exp`, `defect_le_excess`; `RH.ToricCode.boxDefect_nonneg'`; `RH.SpectralWeight.smallBox_fourteenth`, `RH.YMLight.smallBox_two_fifths`; `RH.OneTorusChain.far_of_physicalBox`, `gap_of_far`, `Door₃`, `target_su3`; Mathlib's three lines, Borel and Carathéodory, `complexMGF`.
+
+**First half: no zeros.** `Z(β) = ∫ e^{−βS}` is entire in a complex `β` (`differentiable_siteZc`). **`NoZeros N b B δ`** (open past strong coupling): the boxes `a × (2a)³` and `(2a)⁴`, from some `a₀` on, have no zero with `b ≤ Re β ≤ B`, `|Im β| < δ`.
+- `cost_exp`: at strong coupling the cost of a doubling is at most `e^{−m a}`, one `m` for a whole segment.
+- **`carry`**: an ellipse with its foci on the real axis takes a small bound from the segment between the foci to the points beyond it. Each `δ/16` along the axis halves the exponent.
+- **`log_ext`**: where there are no zeros the logarithm is bounded by the volume, by Borel and Carathéodory. So the second hypothesis of the Vitali door, a bound on the ratio, is not needed.
+- **`smallBox_of_noZeros`**, **`gap_of_noZeros`**, **`gap_su2`**: a small box at every coupling, and `UniformGap N β` at every `β ≥ 0`, for every SU(N), with some `δ > 0` for each `B`.
+- **`zeros_reach_axis`**: a coupling with no small box has zeros of arbitrarily large boxes within any `δ` of the real segment below it.
+
+**Second half: the rate.** **`RunBound N R C c₀ β₂`** (open): past `β₂`, on every box of cost `c ≤ c₀`, `actDiff ≤ R(β) · c · (y + C √y)`, `y = −log c`, with `R` the rate at which the spacing `ε = e^{−ρ}` falls.
+- **`cost_falls`**: one box, one length, no doubling and no fixed fall: `√y + C` falls no faster than `e^{−ρ/2}`.
+- **`physicalBox_of_run`**: a small box of bounded physical size along every family whose spacing follows `ε`.
+
+**Start to finish.** **`gap_in_units_su2`**: for SU(2), `FarSlices` and one `Δ > 0` for the transfer spectra in physical units on every large torus. **`start_to_finish_su3`**: with Tom's door (a theorem of ym_gap's build, a hypothesis here), existence with a mass gap at SU(3).
+
+**The picture.** On each link a point of SU(2), the three-sphere. At strong coupling the points are spread, a tube of colour costs a fixed amount for each link, and the lightest thing is the smallest closed tube. As `β` grows the points gather round the identity, the sphere looks flat, and what is left of its curvature is that turns do not commute; light has the flat part and not this. The box's cost `e^{−y}` is one glueball going once round the box. Along the real couplings nothing can be seen to go wrong before it does; in the complex coupling it can. A shift of `β` by `iη` turns the size of the box in lattice units, `ε(β + iη) = ε(β) e^{−iγη}`, `γ = 3π²/11` (leading order, by hand). So a zero of the box at the angle `θ` in its size lies `θ/γ` from the real couplings whatever the size of the box, and the strip has a fixed width. At a transition the zeros of larger and larger boxes come down to the axis.
+
+**Triviality.** The first half is an implication of complex analysis with one input. The input is about zeros of explicit entire functions and says nothing on a mass. It is false for a theory with a transition: SU(N), `N ≥ 5`, with Wilson's action, and compact light (known, not in Lean). For SU(2) ym_gap's record has the Fisher zeros more than `0.15` from the axis (arXiv:1005.1993), a measurement. The second input is a statement of scaling and is the stronger of the two.
+
+**What is open.** Two facts, and with them the door's port: `NoZeros` from strong coupling to `β₂` (no transition), and `RunBound` past `β₂` (the box follows the running coupling). Nothing here proves either.
+
+**What it teaches.** The gap at every coupling is a zero-free region, and it is carried by the same two tools as the zero-free region of `ζ`: Hadamard's convexity, and Borel and Carathéodory for the logarithm. The method is the classical one for spin systems (Lebowitz and Penrose, from memory). What is particular to the group is where its zeros are.
