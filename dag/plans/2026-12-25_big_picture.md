@@ -7012,3 +7012,17 @@ OpenAI's `FlexPrice.wire_triangle` at one bit. Standard axioms.
 
 **What it says.** OpenAI's contraction at the middle site is a Bell projection, and entanglement swapping is the triangle inequality of
 the RH proof's prices. The swap here keeps one measurement outcome; it is not unitary.
+
+### 10.326 The 29th: the throat over Leech, in the viewer
+
+Tom: "put the throat over Leech in the viewer". On `kerr.html`, a new section "Leech" (`#lk-s`), computed in the browser from the definitions: for
+sliders `a`, `b`, the throat over each of the 24 even unimodular lattices of `ℝ²⁴` as `cosh(a − b)^{−12} (Θ_Leech + r(1) Δ)(i/s)`, with `E₄` from `σ₃`, `Δ`
+from its product and the weight-12 `S` law below `y = 1`; the 24 root counts `24h` read from `RH.Rank24Ladder.niemeier` when the page is built; the
+Leech shells from `leechQ_shell_sigma` and the others' from `lattice_count`. Three figures: the 24 lattices on one line against their roots, foot at
+Leech (`lat_minus_leech`); shell by shell, Leech's `1, 0, 196560, …` against the chosen lattice; and the departure from the integral over `a`, where in
+the wide regime Leech departs at second order (`196560 q²`) and a lattice with roots at first order (`r(1) q`). Checked before publishing: the page's
+formula agrees with the direct lattice sums over the Golay and `E₈³` lattices (weight enumerators in the even and odd one-dimensional sums, no `S` law)
+to `10⁻¹⁵` at five pairs `(a, b)` on both sides of `y = 1`.
+
+**What it shows.** The rank-24 lattice throats lie on one straight line in the root count, and Leech is its foot; in the wide regime the roots are
+the whole difference, first order against second.

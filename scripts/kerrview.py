@@ -48,6 +48,45 @@ def primes_below(x):
     return [p for p in range(2, int(x) + 1) if p < x and all(p % q for q in range(2, int(p ** 0.5) + 1))]
 
 
+SUB = str.maketrans('0123456789', '₀₁₂₃₄₅₆₇₈₉')
+SUP = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
+
+
+def niemeier_table():
+    """The 24 classes of RH.Rank24Ladder.niemeier, read from the Lean file: name, Coxeter number h, roots 24h (niemeier_roots)."""
+    with open(P('Vendor', 'Whole', 'Dec14', 'Rank24Ladder', 'Rank24Ladder.lean'), encoding='utf-8') as f:
+        src = f.read()
+    body = src.split('def niemeier : List NiemeierClass :=', 1)[1].split('theorem niemeier_length', 1)[0]
+    cox = lambda t, n: {'A': n + 1, 'D': 2 * n - 2, 'E6': 12, 'E7': 18, 'E8': 30}[t] if t in 'AD' else {'E6': 12, 'E7': 18, 'E8': 30}[t]
+    out = []
+    for m in re.finditer(r'⟨\[([^\]]*)\],\s*\d+⟩|⟨List\.replicate (\d+) \((A|D) (\d+)\),\s*\d+⟩|a1Class|leechClass', body):
+        if m.group(0) == 'leechClass':
+            comps = []
+        elif m.group(0) == 'a1Class':
+            comps = [('A', 1)] * 24
+        elif m.group(2):
+            comps = [(m.group(3), int(m.group(4)))] * int(m.group(2))
+        else:
+            comps = [(c[0], int(c[1])) if c[0] else (c[2], 0) for c in re.findall(r'(A|D) (\d+)|(E6|E7|E8)', m.group(1))]
+        hs = {cox(t, n) for t, n in comps}
+        assert len(hs) <= 1, comps
+        h = hs.pop() if hs else 0
+        if not comps:
+            name = 'Leech'
+        else:
+            name, i = '', 0
+            while i < len(comps):
+                j = i
+                while j < len(comps) and comps[j] == comps[i]:
+                    j += 1
+                t, n = comps[i]
+                name += (t + str(n).translate(SUB) if t in 'AD' else 'E' + t[1].translate(SUB)) + (str(j - i).translate(SUP) if j - i > 1 else '')
+                i = j
+        out.append({'name': name, 'h': h, 'roots': 24 * h})
+    assert len(out) == 24 and out[-1]['name'] == 'Leech' and out[-2]['roots'] == 48, out
+    return out
+
+
 def main():
     with open(P('dag', 'routes.jsonl'), encoding='utf-8') as f:
         R = {r['name']: r for r in (json.loads(l) for l in f if l.strip())}
@@ -72,7 +111,7 @@ def main():
     for a in A:
         if not any(abs(b['x'] - a['x']) < 1e-9 for b in B):
             assert set(primes_below(a['x'])) <= {2, 3, 5}, a['x']
-    blob = json.dumps({'nodes': nodes, 'A': A, 'B': B, 'verdict': verdict, 'rec': REC, 'whole': WHOLE},
+    blob = json.dumps({'nodes': nodes, 'A': A, 'B': B, 'verdict': verdict, 'rec': REC, 'whole': WHOLE, 'niemeier': niemeier_table()},
                       ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'kerr.html')
     with open(out, 'w', encoding='utf-8') as f:
@@ -198,7 +237,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>The Kerr factor</h1>
-  <nav class="sec"><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#t3-s">Throat 3D</a><a href="#tw-s">Throat tower</a><a href="#rk-s">Every rank</a><a href="#fcc-s">Kerr in fcc</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
+  <nav class="sec"><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#t3-s">Throat 3D</a><a href="#tw-s">Throat tower</a><a href="#rk-s">Every rank</a><a href="#lk-s">Leech</a><a href="#fcc-s">Kerr in fcc</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
@@ -389,6 +428,32 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div><div class="stats" id="rk-stats"></div><div id="rk-table" style="margin-top:12px"></div></div>
   </div>
   <p class="note" id="rk-note"></p>
+</section>
+
+<section id="lk-s">
+  <h2>The throat over the Leech lattice, and over the 24 lattices of its rank</h2>
+  <p class="lede">Put the throat's integrand (U<sub>a</sub>ξ₂₄)(U<sub>b</sub>ξ₂₄) on the points of an even unimodular lattice L of ℝ<sup>24</sup> and add,
+  instead of integrating it. By Poisson (the S law of the lattice's theta function, proved in the port) the sum is the integral throat
+  cosh(a − b)<sup>−12</sup> times Θ<sub>L</sub> at the dual point i/s, with s = e<sup>2a</sup> + e<sup>2b</sup>. For the Leech lattice Θ = E₄³ − 720Δ, whose shells hold
+  1, 0, 196560, 16773120, … vectors: the zero shell is the integral throat itself, and there is nothing at the first shell, because Leech has no roots.
+  Every other lattice of rank 24 is Leech plus its number of roots times Δ, and Δ is positive on the imaginary axis, so each root raises the throat by
+  the same amount and the Leech lattice is the minimum. Below, the 24 classes of the tree's table are placed by their root counts 24h; they lie on one
+  line, whose foot is Leech. Move a and b to make the two Gaussians wide (both small) or narrow.</p>
+  <div class="card facts" id="lk-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="lka">a = <b id="lkav"></b></label><input id="lka" type="range" min="-3" max="2" step="0.01" value="-0.4"></div>
+    <div class="ctl"><label for="lkb">b = <b id="lkbv"></b></label><input id="lkb" type="range" min="-3" max="2" step="0.01" value="-0.8"></div>
+    <div class="ctl"><label for="lkc">compare with</label> <select id="lkc"></select></div>
+  </div></div>
+  <div class="grid2">
+    <div class="chart"><h4>The throat over each of the 24 lattices, against its number of roots</h4><div class="cap" id="lk-cap1"></div><div id="w-lk1"><canvas id="c-lk1" style="display:block"></canvas></div></div>
+    <div class="chart"><h4>Shell by shell: Leech and the lattice chosen</h4><div class="cap" id="lk-cap2"></div><div id="w-lk2"><canvas id="c-lk2" style="display:block"></canvas></div></div>
+  </div>
+  <div class="grid-sp" style="margin-top:14px">
+    <div class="chart"><h4>From wide to narrow: how far each lattice throat is from the integral</h4><div class="cap" id="lk-cap3"></div><div id="w-lk3"><canvas id="c-lk3" style="display:block"></canvas></div></div>
+    <div><div class="stats" id="lk-stats"></div></div>
+  </div>
+  <p class="note" id="lk-note"></p>
 </section>
 
 <section id="fcc-s">
@@ -1216,6 +1281,90 @@ $('rkn').addEventListener('input', e => { RK.n = +e.target.value; renderRK(); })
 $('rkN').addEventListener('input', e => { RK.N = +e.target.value; renderRK(); });
 addEventListener('resize', () => drawRK());
 renderRKFacts(); renderRK();
+// ---------- the throat over Leech (RH.ThroatNodes.LeechThroat, LeechMinimal, LatticeThroat24, ConwayLeech): computed here from the definitions ----------
+const LK = {a: -0.4, b: -0.8, c: 22};
+const NIEM = D.niemeier;                                                                  // RH.Rank24Ladder.niemeier, roots 24h
+const lkSig = (k, m) => { let t = 0; for (let d = 1; d <= m; d++) if (m % d === 0) t += Math.pow(d, k); return t; };
+const lkTau = (() => { const M = 12, c = new Float64Array(M + 1); c[0] = 1;              // Δ = q ∏ (1 − qⁿ)²⁴: τ(m) is the coefficient of q^m
+  for (let n = 1; n <= M; n++) for (let r = 0; r < 24; r++) for (let k = M; k >= n; k--) c[k] -= c[k - n];
+  const t = new Float64Array(M + 2); for (let k = 0; k <= M; k++) t[k + 1] = c[k]; return t; })();
+const lkShell = m => m === 0 ? 1 : Math.round(65520 * (lkSig(11, m) - lkTau[m]) / 691);  // r_Λ(m), RH.PlaneJoins.leechQ_shell_sigma
+const lkShellL = (r1, m) => m === 0 ? 1 : lkShell(m) + r1 * lkTau[m];                     // r_L(m) = r_Λ(m) + r_L(1) τ(m), RH.PlaneJoins.lattice_count
+function lkForms(y){ // log Θ_Leech(iy) = log(E₄³ − 720Δ) and log Δ(iy); below y = 1 by the weight-12 S law f(iy) = y^{−12} f(i/y)
+  let sh = 0; if (y < 1){ sh = -12 * Math.log(y); y = 1 / y; }
+  const q = Math.exp(-2 * Math.PI * y); let e4 = 1, qn = 1; for (let n = 1; n <= 24; n++){ qn *= q; e4 += 240 * lkSig(3, n) * qn; }
+  let lp = 0; qn = 1; for (let n = 1; n <= 80; n++){ qn *= q; lp += 24 * Math.log1p(-qn); }
+  const ld = -2 * Math.PI * y + lp; return {lt: Math.log(e4 ** 3 - 720 * Math.exp(ld)) + sh, ld: ld + sh}; }
+const lkLogCosh = x => { const u = Math.abs(x); return u + Math.log1p(Math.exp(-2 * u)) - Math.LN2; };
+function lkAt(a, b){ const s = Math.exp(2 * a) + Math.exp(2 * b), f = lkForms(1 / s), li = -12 * lkLogCosh(a - b);
+  return {s, li, lt: f.lt, ld: f.ld, logT: r1 => li + f.lt + Math.log1p(r1 * Math.exp(f.ld - f.lt))}; }   // log throat over a lattice with r1 roots
+function lkDepart(a, b, r1){ // log₁₀(Θ_L(i/s) − 1): Leech's part from its shells Σ_{m≥2} r_Λ(m) qᵐ where q is small, so nothing cancels
+  const s = Math.exp(2 * a) + Math.exp(2 * b), y = 1 / s, f = lkForms(y);
+  if (y >= 1){ const q = Math.exp(-2 * Math.PI * y); let t = 0; for (let m = 2; m <= 12; m++) t += lkShell(m) * Math.pow(q, m); return Math.log10(t + r1 * Math.exp(f.ld)); }
+  return Math.log10(Math.exp(f.lt) + r1 * Math.exp(f.ld) - 1); }
+const lkFmt = v => Math.abs(v) >= 1e5 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(4) : String(Number(v.toPrecision(6)));
+function drawLK(){
+  const ink = twCol('--ink'), mut = twCol('--muted'), acc = twCol('--accent'), zer = twCol('--zero'), line = twCol('--line'), sans = twCol('--sans');
+  const {a, b} = LK, P0 = lkAt(a, b), C = NIEM[LK.c], rmax = 1150;
+  const ratio = r1 => Math.exp(P0.lt) + r1 * Math.exp(P0.ld);                            // lattice throat ÷ integral throat = Θ_L(i/s)
+  { const {g, W, H} = twFit('w-lk1', 'c-lk1', 0.75), L = 56, B = H - 26, T = 14, Rr = W - 12;
+    const y0 = 1, y1 = Math.max(ratio(rmax), 1 + 1e-9) * 1.02 + (ratio(rmax) - 1) * 0.04, X = r => L + (Rr - L) * r / rmax, Y = v => B - (B - T) * (v - y0) / (y1 - y0 || 1);
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(Rr, B); g.stroke();
+    g.setLineDash([5, 4]); g.strokeStyle = mut; g.beginPath(); g.moveTo(L, Y(1)); g.lineTo(Rr, Y(1)); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = acc; g.lineWidth = 2; g.beginPath(); g.moveTo(X(0), Y(ratio(0))); g.lineTo(X(rmax), Y(ratio(rmax))); g.stroke();
+    NIEM.forEach((L1, i) => { g.fillStyle = i === LK.c ? zer : (L1.roots === 0 ? acc : ink); g.beginPath(); g.arc(X(L1.roots), Y(ratio(L1.roots)), i === LK.c || L1.roots === 0 ? 5 : 3, 0, 7); g.fill(); });
+    g.fillStyle = mut; g.font = '11px ' + sans; [0, 240, 480, 720, 960].forEach(r => g.fillText(String(r), X(r) - 8, B + 15)); g.fillText('roots', Rr - 30, B + 15);
+    g.fillText(lkFmt(y1), 4, T + 8); g.fillText('1', L - 12, Y(1) + 4); g.fillText('the integral throat', Rr - 112, Y(1) - 6);
+    g.fillStyle = acc; g.fillText('Leech: ' + lkFmt(ratio(0)), X(0) + 8, Y(ratio(0)) - 12);
+    g.fillStyle = zer; g.fillText(C.name + ': ' + lkFmt(ratio(C.roots)), Math.min(X(C.roots) + 10, Rr - 150), Y(ratio(C.roots)) + 16); }
+  { const {g, W, H} = twFit('w-lk2', 'c-lk2', 0.75), L = 46, B = H - 26, T = 14, M = 6, q = Math.exp(-2 * Math.PI / P0.s);
+    const terms = []; for (let m = 0; m <= M; m++) terms.push([lkShell(m) * Math.pow(q, m), lkShellL(C.roots, m) * Math.pow(q, m)]);
+    const logs = terms.flat().filter(v => v > 0).map(Math.log10), lo = Math.floor(Math.min(...logs)) - 0.5, hi = Math.max(0, Math.ceil(Math.max(...logs))) + 0.3;
+    const bw = (W - L - 12) / (M + 1), Y = v => B - (B - T) * (Math.log10(v) - lo) / (hi - lo);
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(W - 8, B); g.stroke();
+    terms.forEach(([u, v], m) => { const x = L + m * bw + bw * 0.12;
+      if (u > 0){ g.fillStyle = acc; g.fillRect(x, Y(u), bw * 0.36, B - Y(u)); } else { g.fillStyle = acc; g.font = '11px ' + sans; g.fillText('0', x + bw * 0.12, B - 4); }
+      if (v > 0){ g.strokeStyle = zer; g.lineWidth = 1.6; g.strokeRect(x + bw * 0.40, Y(v), bw * 0.36, B - Y(v)); }
+      g.fillStyle = mut; g.font = '11px ' + sans; g.fillText(String(m), x + bw * 0.3, B + 15); });
+    g.fillStyle = mut; for (let e = Math.ceil(lo); e <= Math.floor(hi); e += Math.max(1, Math.round((hi - lo) / 5))) { g.fillText('1e' + e, 4, Y(Math.pow(10, e)) + 4); }
+    g.fillText('shell m', W - 56, T + 10); }
+  { const {g, W, H} = twFit('w-lk3', 'c-lk3', 0.55), L = 50, B = H - 26, T = 12, Rr = W - 10, A0 = -3, A1 = 2, K = 200;
+    const pts = []; for (let j = 0; j <= K; j++){ const aa = A0 + (A1 - A0) * j / K; pts.push([aa, lkDepart(aa, b, 0), lkDepart(aa, b, C.roots)]); }
+    const vals = pts.flatMap(p => [p[1], p[2]]).filter(Number.isFinite), lo = Math.min(...vals), hi = Math.max(...vals);
+    const X = v => L + (Rr - L) * (v - A0) / (A1 - A0), Y = v => B - (B - T) * (v - lo) / (hi - lo || 1);
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(Rr, B); g.stroke();
+    if (lo < 0 && hi > 0){ g.setLineDash([5, 4]); g.strokeStyle = mut; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(Rr, Y(0)); g.stroke(); g.setLineDash([]); }
+    [[2, zer], [1, acc]].forEach(([k, col]) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath();
+      pts.forEach((p, j) => j ? g.lineTo(X(p[0]), Y(p[k])) : g.moveTo(X(p[0]), Y(p[k]))); g.stroke(); });
+    g.strokeStyle = ink; g.lineWidth = 1; g.beginPath(); g.moveTo(X(a), T); g.lineTo(X(a), B); g.stroke();
+    g.fillStyle = mut; g.font = '11px ' + sans; [-3, -2, -1, 0, 1, 2].forEach(v => g.fillText(String(v), X(v) - 4, B + 15)); g.fillText('a', Rr - 10, B - 6);
+    g.fillText('10^' + hi.toFixed(0), 4, T + 8); g.fillText('10^' + lo.toFixed(0), 4, B);
+    g.fillStyle = acc; g.fillText('Leech', X(A0) + 6, Y(pts[0][1]) - 6); g.fillStyle = zer; g.fillText(C.name, X(A0) + 6, Y(pts[0][2]) - 6); }
+  const exc = Math.exp(P0.li + P0.ld);
+  $('lk-stats').innerHTML = [[lkFmt(P0.s), 's = e^{2a} + e^{2b}; the dual point is i/s'], [lkFmt(Math.exp(P0.li)), 'the integral throat cosh(a − b)^(−12)'],
+    [lkFmt(Math.exp(P0.logT(0))), 'the Leech throat'], [lkFmt(Math.exp(P0.lt)), 'Leech ÷ integral = Θ_Leech(i/s) = (E₄³ − 720Δ)(i/s)'],
+    [lkFmt(Math.exp(P0.ld)), 'Δ(i/s), positive'], [lkFmt(exc), 'each root adds cosh(a − b)^(−12) Δ(i/s)'],
+    [lkFmt(Math.exp(P0.logT(C.roots))), C.name + ' (' + C.roots + ' roots): Leech + ' + C.roots + ' × that']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('lk-cap1').innerHTML = `lattice throat ÷ integral throat for each class, against its roots 24h; the line has slope Δ(i/s) = ${lkFmt(Math.exp(P0.ld))} and its foot is Leech; dashed: the integral`;
+  $('lk-cap2').innerHTML = `bars r(m) q<sup>m</sup>, q = e<sup>−2π/s</sup> = ${lkFmt(Math.exp(-2 * Math.PI / P0.s))}: filled Leech (1, 0, 196560, …), outlined ${C.name}; shell 0 is the integral, shell 1 the roots`;
+  $('lk-cap3').innerHTML = `log₁₀(lattice throat ÷ integral throat − 1) over a, at b = ${b.toFixed(2)}. Wide on the left: Leech departs from the integral only at second order, 196560 q², and ${C.name} at first order, ${C.roots} q (q = e<sup>−2π/s</sup>), so the roots are the gap between the curves. Narrow on the right: both are far from the integral, and the lattice sees only its origin`; }
+function renderLK(){ $('lkav').textContent = LK.a.toFixed(2); $('lkbv').textContent = LK.b.toFixed(2); drawLK(); }
+function renderLKFacts(){
+  $('lkc').innerHTML = NIEM.map((L1, i) => `<option value="${i}"${i === LK.c ? ' selected' : ''}>${L1.name} (${L1.roots} roots)</option>`).join('');
+  $('lk-facts').innerHTML = [
+    [`The throat over the Leech lattice is cosh(a − b)<sup>−12</sup> (E₄³ − 720Δ)(i/s), by the port's S law (Poisson for even unimodular lattices of ℝ<sup>24</sup>) and the tree's theta function of Leech; its shells are 1, 0, 196560; ${wref('RH.ThroatNodes.leech_throat_poisson')}, ${wref('RH.ThroatNodes.leech_shells')}, ${wref('RH.ThroatNodes.leech_throat_levels')}`],
+    [`Over every even unimodular lattice of ℝ<sup>24</sup> the throat is the Leech throat plus r(1) cosh(a − b)<sup>−12</sup> Δ(i/s), and Δ is a positive real on the imaginary axis; ${wref('RH.ThroatNodes.lat_minus_leech')}, ${wref('RH.ThroatNodes.discriminant_imag')}, ${wref('RH.ThroatNodes.deltaR_pos')}`],
+    [`So the throat is minimal exactly at the lattices with no roots, which by the tree's Niemeier theorem are the Leech lattice alone, and among the 24 classes exactly at the one whose sphere packing is optimal; ${wref('RH.ThroatNodes.lat_throat_minimal_iff_leech')}, ${wref('RH.ThroatNodes.niemeier_throat_class23')}, ${wref('RH.ThroatNodes.golay_minus_leech_real')}`],
+  ].map(([t]) => `<div>${t}</div>`).join('');
+  $('lk-note').innerHTML = `Computed in the browser from the definitions: E₄ from σ₃, Δ from its product q ∏(1 − qⁿ)²⁴, both at y = 1/s and, below y = 1, by the
+    weight-12 S law; the Leech shells from 65520(σ₁₁(m) − τ(m))/691 (leechQ_shell_sigma), the other lattices' from r<sub>L</sub>(m) = r<sub>Λ</sub>(m) + r<sub>L</sub>(1) τ(m)
+    (lattice_count); the 24 root counts 24h read from the tree's table RH.Rank24Ladder.niemeier when the page is built.`; }
+$('lka').addEventListener('input', e => { LK.a = +e.target.value; renderLK(); });
+$('lkb').addEventListener('input', e => { LK.b = +e.target.value; renderLK(); });
+$('lkc').addEventListener('change', e => { LK.c = +e.target.value; renderLK(); });
+addEventListener('resize', () => drawLK());
+renderLKFacts(); renderLK();
 
 
 
