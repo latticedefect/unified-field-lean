@@ -16,10 +16,12 @@ literature/papers/<key>.md), and the open questions and highlights; Boyle and Tu
 import sys
 import notepage as N
 import overlaptable as O
+import spacedraw as D, hartnollfigs as F   # the drawing helpers; the pictures of what the ball, the waves and the gas stand for
 from dec25view import need
 
 W = N.W
-CITED = [('Dec24/GravityLaw/Root/Path', ['RootI']), ('Dec24/GravityLaw/BianchiNine', ['table_of_bianchiNine']), ('Dec24/GravityLaw/GaussErgodic', ['billiard_ergodic']),
+CITED = [('Dec24/GravityLaw/BianchiNine/Walls', ['walls_betaOf', 'reflect_curvWall']), ('Dec24/GravityLaw/BianchiTwo/Bounce', ['bounce_law']), ('Dec24/GravityLaw/BianchiTwo', ['bkl_is_taub_transition']),
+         ('Dec24/GravityLaw/CoverJoins', ['coverOp_eq_heckeOp']), ('Dec24/GravityLaw/CoverSum', ['cover_count']), ('Dec24/GravityLaw/Root/Path', ['RootI']), ('Dec24/GravityLaw/BianchiNine', ['table_of_bianchiNine']), ('Dec24/GravityLaw/GaussErgodic', ['billiard_ergodic']),
          ('Dec21/BilliardBound/EnergyBound', ['energy_bound']), ('Dec21/BilliardBound/WaveDoor', ['wave_on_half_line']), ('Dec21/BilliardBound/Existence', ['exists_wave']),
          ('Dec21/BilliardBound/HeckeWave', ['exists_hecke_wave']), ('Dec21/BilliardBound/HeckeSymm', ['heckeOp_symm']), ('Dec24/GravityLaw/WeylLaw/OnTable', ['table_weyl_law']),
          ('Dec24/GravityLaw/Root/Complete', ['evolution_complete']),
@@ -126,15 +128,17 @@ BODY = r'''
   <p class="not"><b>What is not claimed.</b> That our universe is this billiard; the theorems are about the picture. Four inputs of Root I, the last of them the continuum of points, and Root II are open, and
   the section at the end lists them.</p>
 </section>
+__STORY__
 
 <section id="bil-s">
   <h2>The singularity is a billiard</h2>
   <p class="lede">Near the singularity of a vacuum Bianchi IX universe the potential of Einstein's equations tends to 0 inside the ideal triangle 0 &lt; x &lt; 1, x² + y² &gt; x and to +∞ beyond each of its three sides, and relabelling the axes folds that triangle six to one onto the table ({{table_of_bianchiNine}}), so the
   shape of space moves freely and bounces. The motion is chaotic: for almost every starting state there is one path, the flow is ergodic for Liouville measure of total mass π²/3, and
   its return map to the wall x = 0 is the map of Belinski, Khalatnikov and Lifshitz ({{billiard_ergodic}}).</p>
-  <div class="controls"><div class="ctl"><label for="bx">start x = <b id="bxv"></b></label><input id="bx" type="range" min="0.02" max="0.48" step="0.005" value="0.31"></div>
-    <div class="ctl"><label for="bt">direction = <b id="btv"></b></label><input id="bt" type="range" min="0" max="360" step="0.5" value="62"></div>
-    <div class="ctl"><label for="bn">bounces = <b id="bnv"></b></label><input id="bn" type="range" min="1" max="160" step="1" value="40"></div></div>
+  __SHAPE__
+  <h3 style="font-size:16.5px;margin:0 0 4px">Its path, bounce by bounce</h3>
+  <p class="lede">The same ball, from the start and direction set above, followed for as many bounces as you like.</p>
+  <div class="controls"><div class="ctl"><label for="bn">bounces = <b id="bnv"></b></label><input id="bn" type="range" min="1" max="160" step="1" value="40"></div></div>
   <div class="two"><div class="chart"><h4>The ball on Hartnoll and Yang's table</h4><div class="cap">The walls x = 0, x = ½ and x² + y² = 1; the cusp goes on upward</div><div id="bil"></div></div><div class="card" id="bilf"></div></div>
   <div class="two"><div class="chart"><h4>How high the ball climbs</h4><div class="cap">The height y along the path, on a log scale; dots mark the bounces on the circle</div><div id="bht"></div></div>
     <div class="chart"><h4>The lengths of the eras</h4><div class="cap">20,000 eras of the BKL map, counted in this page, against the Gauss–Kuzmin law</div><div id="era"></div>
@@ -153,6 +157,7 @@ BODY = r'''
   <div class="controls"><div class="ctl"><label for="wf">wave</label><select id="wf">__WOPTS__</select></div></div>
   <div class="two"><div class="chart"><h4>An odd Hecke wave on Hartnoll and Yang's table</h4><div class="cap">ψ = Σ a(n) √y K<sub>ir</sub>(2πny) sin 2πnx with the LMFDB's coefficients; orange above zero, blue below</div>
     <canvas id="wav" style="display:block;margin:6px auto 0;width:200px;max-width:100%" role="img" aria-label="a wave on the table"></canvas></div><div class="card" id="wavf"></div></div>
+  __COVER__
   <p class="lede"><b>The light cone at each prime.</b> At a prime p a wave's Hecke eigenvalue λ<sub>p</sub> has two roots, α + β = λ<sub>p</sub> and αβ = p, and the wave is inside the light cone at p
   when λ<sub>p</sub>² ≤ 4p. Inside, and only there, the sum over the covers of degree p<sup>k</sup> grows no faster than e<sup>τ/2</sup> in the area time τ = k log p ({{cone_iff_rate}}), the zeros of
   the local factor are on Re s = ½ ({{cone_iff_local_rh}}), and the hole of λ has no two distinct real horizons ({{cone_iff_no_horizon}}). For a wave, the summed covers balance its own decay
@@ -198,6 +203,8 @@ BODY = r'''
 
 <section id="gas-s">
   <h2>The primon gas</h2>
+  __PRIMON__
+  <h3 style="font-size:16.5px;margin:0 0 4px">One prime at a time</h3>
   <p class="lede">Add a wave up along the axis iy against the tones y<sup>s−1</sup> (the tree takes the derivative ∂ₓψ on x = 0; Hartnoll and Yang take their own Mellin transform, eqs. 21–24) and
   what comes out, either way, is the same completed L-function, the partition function of a gas whose particles are the primes. At one prime the tree's version is the horizon factor
   1 − λρ + qρ² of a Hecke eigenvalue λ = 2√q cos θ. The average of its logarithm over θ, against the Plancherel measure of the tree, is −((q − 1)/2) log(1 − ρ²) inside the Ramanujan radius ρ₀ = 1/√q, Hartnoll and Yang's
@@ -453,10 +460,11 @@ def main():
     import json
     forms = maass()
     opts = ''.join(f'<option value="{i}">{f["label"]}, r = {f["rs"][:7]}</option>' for i, f in enumerate(forms))
-    body = O.CSS + BODY.replace('__WOPTS__', opts).replace('__ROOTMAP__', rootmap()).replace('__PAPERS__', O.render(HPAPERS))
+    body = O.CSS + D.CSS + F.CSS + BODY.replace('__STORY__', F.STORY).replace('__SHAPE__', F.SHAPE).replace('__COVER__', F.COVER).replace('__PRIMON__', F.PRIMON).replace('__WOPTS__', opts).replace('__ROOTMAP__', rootmap()).replace('__PAPERS__', O.render(HPAPERS))
     script = SCRIPT.replace('__MAASS__', json.dumps([{'label': f['label'], 'r': f['r'], 'rs': f['rs'], 'a': f['a']} for f in forms]))
+    script += D.JS + F.JS
     N.build('hartnoll', 'Hartnoll and Yang', O.merge(CITED, O.cited(O.names(HPAPERS))), body, script,
-            [('bil-s', 'The billiard'), ('wave-s', 'The waves'), ('two-s', 'Two, three, five'), ('gas-s', 'The primon gas'), ('papers-s', 'The papers'),
+            [('story-s', 'In four pictures'), ('bil-s', 'The billiard'), ('wave-s', 'The waves'), ('two-s', 'Two, three, five'), ('gas-s', 'The primon gas'), ('papers-s', 'The papers'),
              ('hi-s', 'Highlights'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 

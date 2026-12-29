@@ -74,6 +74,9 @@
 'RH.SheetSwap.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SheetSwap.turok_eq6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalfTurns.move_sheetM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfTurns.aeon_swaps_are_half_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfTurns.quaternion_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfTurns.sheetM_eq_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalfTurns.frob_is_boosted_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Friedmann.exists_two_sheeted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeBoundary.radiation_free_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -106,4 +109,4 @@
 'RH.WallLattice.parabolic_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseTiles.inflate_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 22185 MB, largest Lean process 5579 MB, 11 s compiling, done
+memguard: lowest available 27166 MB, largest Lean process 7967 MB, 22 s compiling, done

@@ -27,7 +27,12 @@
 -- module Vendor/Whole/Dec22/HartnollAdelic/Whittaker.lean 007cd82e17e843b1
 -- module Vendor/Whole/Dec23/ChemicalPotential/ChargedGas.lean 8d82829bbfbe19a2
 -- module Vendor/Whole/Dec24/GravityLaw/BianchiNine.lean a40870a9919f012a
+-- module Vendor/Whole/Dec24/GravityLaw/BianchiNine/Walls.lean a758bcec9af88216
+-- module Vendor/Whole/Dec24/GravityLaw/BianchiTwo.lean 7a248a85a1f17e0d
+-- module Vendor/Whole/Dec24/GravityLaw/BianchiTwo/Bounce.lean 6e0809934a121fd9
 -- module Vendor/Whole/Dec24/GravityLaw/ClassicalLimit.lean afd069aa2bc8b488
+-- module Vendor/Whole/Dec24/GravityLaw/CoverJoins.lean 2f1a3325ae27d60f
+-- module Vendor/Whole/Dec24/GravityLaw/CoverSum.lean 02e1c7bbb07b8c9d
 -- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic.lean 65e9700eb6385cda
 -- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Eras.lean 5f6a4e42a01f95fa
 -- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Levy.lean 8dfce8467f04b69a
@@ -41,13 +46,13 @@
 -- module Vendor/Whole/Dec24/GravityLaw/TwoDim/Area.lean 3b17ddd89122014f
 -- module Vendor/Whole/Dec24/GravityLaw/WaveRamanujan/ZeroFree.lean 3eed36817b1e48b2
 -- module Vendor/Whole/Dec24/GravityLaw/WeylLaw/OnTable.lean beb1197c2d1944a3
--- module Vendor/Whole/Dec24/PrimeLayer/DecayCone.lean e31de009fb74c2e5
+-- module Vendor/Whole/Dec24/PrimeLayer/DecayCone.lean 571974da96a576fb
 -- module Vendor/Whole/Dec25/AbcStacking/CornerWave.lean 46895741440d97f3
 -- module Vendor/Whole/Dec25/EichlerLink/Check.lean 30f36f875dcc31ba
 -- module Vendor/Whole/Dec25/EichlerLink/Eigenform.lean 13423f706006f8da
 -- module Vendor/Whole/Dec25/EichlerLink/Link.lean 886ba13cf7663d16
 -- module Vendor/Whole/Dec25/EichlerTheta/ThetaForm.lean aed3b2d519f5b6ed
--- module Vendor/Whole/Dec25/HurwitzGauge/HurwitzPlaquette.lean 8f8ace6452471441
+-- module Vendor/Whole/Dec25/HurwitzGauge/HurwitzPlaquette.lean ddf8f8f761215fda
 -- module Vendor/Whole/Dec25/HurwitzWalk/LocalRH.lean 893914b016fb8a3a
 -- module Vendor/Whole/Dec25/HurwitzWalk/Photon.lean 9841a3fe8f56ade1
 -- module Vendor/Whole/Dec25/NoEscape/Join.lean 453bb3cae8fd413e
@@ -60,6 +65,12 @@
 -- module Vendor/Whole/Nov07/KerrComplexTime.lean 456f52221b0cb2b8
 -- module Vendor/Whole/Nov16/LightCone.lean 74fbe499712694cc
 -- module Vendor/Whole/Nov17/YmGapNewer/LadderBridge.lean 6403bb9664d802a0
+'RH.GravityLaw.BianchiNine.walls_betaOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.BianchiNine.reflect_curvWall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.BianchiTwo.bounce_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.BianchiTwo.bkl_is_taub_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.HoleLattice.cover_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.RootI' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.BianchiNine.table_of_bianchiNine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.billiard_ergodic' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -91,7 +102,6 @@
 'RH.ChemicalPotential.photon_condenses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.convergent_era' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.cycle_convergent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CollatzTable.one_run_convergent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.table_area_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.weyl_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.circle_wall_is_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -173,4 +183,4 @@
 'RH.BilliardBound.whittaker_ode_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.gauss_kuzmin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.LadderBridge.hyG_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 32679 MB, largest Lean process 6694 MB, 15 s compiling, done
+memguard: lowest available 26047 MB, largest Lean process 10332 MB, 18 s compiling, done

@@ -10,6 +10,7 @@ Lean and the check of the axioms are scripts/notepage.py; the tables are scripts
 import json
 import notepage as N
 import overlaptable as O
+import spacedraw as D, turokfigs as F   # the drawing helpers; the pictures of the universe itself
 from dec25view import need
 from hartnollview import maass
 
@@ -21,7 +22,7 @@ BASE = [('Dec18/TurokCmHartnollMp/FriedmannBilliard', ['beta_pt', 'walls_pt', 'b
         ('Dec18/TurokCmHartnollMp/TurokRecent', ['cubic_vertex', 'ghost_pole', 'ghost_swap', 'kasner_not_free', 'mirror_radial']),
         ('Dec25/WeakCoupling/OnePrinciple', ['frame_blind', 'action_is_square', 'self_force']),
         ('Dec24/GravityLaw/Friedmann', ['einstein_iff_turning', 'close_to_flat_universe_iff', 'far_from_flat_universe_iff', 'static_universe_iff']),
-        ('Dec18/TurokCmHartnollMp/SheetSwap', ['close_to_flat_iff', 'sheet_quotient_isogenous']), ('Dec26/HalfTurns/HalfTurns', ['move_sheetM']),
+        ('Dec18/TurokCmHartnollMp/SheetSwap', ['close_to_flat_iff', 'sheet_quotient_isogenous']), ('Dec26/HalfTurns/HalfTurns', ['move_sheetM', 'aeon_swaps_are_half_turns', 'quaternion_relations', 'sheetM_eq_boost']),
         ('Dec24/GravityLaw/Friedmann/Solutions', ['exists_two_sheeted']), ('Dec28/FreeBoundary/EpochsNotFree', ['radiation_free_metric', 'stiff_not_free']),
         ('Dec14/CMCorners/CMCorners', ['jLegendre_eq_jTurok'])]
 FE, FB, SS, HT = (W + x for x in ('Dec14/FabricEntropy/FabricEntropy.lean', 'Dec18/TurokCmHartnollMp/FriedmannBilliard.lean', 'Dec18/TurokCmHartnollMp/SheetSwap.lean',
@@ -256,6 +257,8 @@ $('twb').addEventListener('click', () => { const F = MAASS[+$('tw').value]; $('t
 '''
 RECBLOCK = r'''<section id="rec-s">
   <h2>Turok's recent papers</h2>
+  __FIGS__
+  <h3 style="font-size:16.5px;margin:0 0 4px">The same papers against the quadratic</h3>
   <p class="lede">Turok's papers since 2024 were read equation by equation against the same quadratic. The cubic vertex of his four-derivative scalar is half the quadratic's discriminant ({{cubic_vertex}}).
   The inverse of a quadratic splits into two poles of opposite sign, which in quadratic gravity are the graviton and the ghost ({{ghost_pole}}), and his ghost symmetry exchanges the two null fields
   ({{ghost_swap}}). The radial equation of his black mirror is the tree's horizon function less Λr⁴, and without mass his Friedmann polynomial ({{mirror_radial}}; the Friedmann reading needs λ = −Λ and 3κ = −1). The beta functions of Boyle, Turok and
@@ -280,11 +283,11 @@ def main():
             '__CAY__': N.block(HT, 'noncomputable def cay')}
     forms = maass()
     opts = ''.join(f'<option value="{i}">{f["label"]}, r = {f["rs"][:7]}</option>' for i, f in enumerate(forms))
-    body = O.CSS + BODY_HEAD + TURBLOCK.replace('__WOPTS__', opts) + RECBLOCK + BODY_TAIL.replace('__PAPERS__', O.render(PAPERS))
-    script = SCRIPT_HEAD.replace('__MAASS__', json.dumps([{'label': f['label'], 'r': f['r'], 'rs': f['rs'], 'a': f['a']} for f in forms])) + TURJS
+    body = O.CSS + D.CSS + BODY_HEAD + F.UNI + TURBLOCK.replace('__WOPTS__', opts) + RECBLOCK.replace('__FIGS__', F.REC) + BODY_TAIL.replace('__PAPERS__', O.render(PAPERS))
+    script = SCRIPT_HEAD.replace('__MAASS__', json.dumps([{'label': f['label'], 'r': f['r'], 'rs': f['rs'], 'a': f['a']} for f in forms])) + D.JS + F.JS + TURJS
     cited = O.merge(BASE, O.cited(O.names(PAPERS)))
     N.build('turok', 'Boyle and Turok', cited, body, script,
-            [('tur-s', 'One quadratic'), ('rec-s', 'Recent papers'), ('papers-s', 'The papers'), ('hi-s', 'Highlights'), ('stops-s', 'Where it stops'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+            [('uni-s', 'In pictures'), ('tur-s', 'One quadratic'), ('rec-s', 'Recent papers'), ('papers-s', 'The papers'), ('hi-s', 'Highlights'), ('stops-s', 'Where it stops'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':
