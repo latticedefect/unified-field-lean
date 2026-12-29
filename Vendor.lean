@@ -15685,6 +15685,7 @@ import Vendor.Whole.Dec29.ThroatNodes.LeechThroat
 import Vendor.Whole.Dec29.ThroatNodes.LeechMinimal
 import Vendor.Whole.Dec29.ThroatNodes.LatticeThroat24
 import Vendor.Whole.Dec29.ThroatNodes.ConwayLeech
+import Vendor.Whole.Dec29.ThroatNodes.SiegelWeilThroat
 import Vendor.Whole.Dec29.ThroatLattice.ThroatLattice
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDefect
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDuality

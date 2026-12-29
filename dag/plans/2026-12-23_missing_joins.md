@@ -10578,3 +10578,28 @@ containing the angles. This group contains the energy as well.
 **Triviality, and what it does not say.** `energy_at_infinity` is a definition read off. `one_group` assembles join 342's pieces plus the
 wave's roots (`wave_roots`). It does not identify the dilations with the tree's evolution in `log s` in Lean; that is a reading. All of it
 stays **open in the tree** until the outside cone is compiled or replaced.
+
+## 347. Siegel–Weil on the throat: the mass-weighted mean throat over the 24 Niemeier lattices is the Eisenstein throat, and Leech is `(65520/691)Δ` below it, 2026-12-29
+
+Tom: "Prove Siegel–Weil throat. Mass-weighted mean throat over the 24 lattices = cosh^(−12) E₁₂(i/s); Leech sits (65520/691)Δ below".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/SiegelWeilThroat.lean`, `RH.ThroatNodes`, 12 theorems, standard axioms.
+
+**Used by name.** `RH.NiemeierClasses.classLat`, `classLat_goodLatN`, `latR`, `evenNormSq_latR`, `unimodular_latR`, `rR_latR`, `all_classes_rootSystem`,
+`class_rootCount` (the 24 lattices and their root counts against the table); `RH.ShtukaThree.aut24`, `roots24`, `sum_inv_aut24` (`Σ 1/|Aut| = siegelMass 24`),
+`sum_roots_aut24` (`Σ r/|Aut| = (65520/691) siegelMass 24`), and `siegel_weil` (Siegel–Weil coefficient by coefficient below `q¹²`);
+`RH.Rank24Ladder.siegelMass_24`; `RH.LeechLock.ThetaLeech` (defined as `E₁₂ − lockConst 12 · Δ`), `lockConst_twelve`; `RH.PlaneJoins.lattice_theta`;
+joins 312–322 (`lat_minus_leech`, `lat_throat_hasSum`, `discriminant_dual`, `deltaR_pos`); Mathlib's `ModularForm.E` at weight 12.
+
+- **`siegel_weil_theta`**: `Σ_i Θ_{L_i}(τ)/|Aut L_i| = siegelMass 24 · E₁₂(τ)` at every `τ` of the upper half plane: Siegel–Weil for the Niemeier genus as an
+  identity of functions, each `Θ_{L_i}` the theta series of the real lattice `latR (classLat i)`.
+- **`nie_minus_leech`**: the throat over class `i` is the Leech throat plus `cosh(a − b)^{−12} r_i Δ(i/s)`, `r_i` the table's root count (`rR_classLat`).
+- **`mass_minus_leech`**, **`leech_lt_mass`**: the mass-weighted mean throat is the Leech throat plus exactly `(65520/691) cosh(a − b)^{−12} Δ(i/s)`, strictly.
+- **`mass_throat_eisenstein`**: the mass-weighted mean throat is `cosh(a − b)^{−12} E₁₂(i/s)`, the integral throat times the Eisenstein series at the dual point.
+  **`siegel_weil_throat`**: all of it together. (`E12_apply`, `E₁₂ = Θ_Leech + (65520/691)Δ`, is the tree's definition of `Θ_Leech` read backwards.)
+
+**What it teaches.** The theta lift of the whole genus is Eisenstein, so the genus-averaged throat is the Eisenstein throat: the cusp form averages away.
+Each lattice departs from the mean by its cusp coefficient, `(r_i − 65520/691)` times `cosh(a − b)^{−12} Δ(i/s)`, so the mean sits on the line of join 318
+at `65520/691 ≈ 94.8` roots, and the Leech lattice, with no roots, is below it by exactly `65520/691` of those units.
+
+**What it does not say.** The weights `1/|Aut|` are the tree's table of automorphism orders (`aut24`, Conway–Sloane's glue orders, cited there); that they
+are the orders of the automorphism groups of `classLat i` is not proved here. The Galois side of `Δ` is the next join.

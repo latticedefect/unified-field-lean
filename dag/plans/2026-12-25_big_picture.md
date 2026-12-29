@@ -7099,3 +7099,12 @@ Tom: "frozen mean decesne releatistically down", "Start it". `Vendor/Whole/Dec29
 An open path's rapidity: `log x_k − log n = −(k log 2 − m log 3) + Σ_odd log (1 + 1/(3x_i))` (`prefix_rapidity`); the orbit is above its start exactly when the heat is paid by the rest mass (`above_start_iff`). A frozen start with a periodic word is a cycle (`periodic_word_cycle`): two starts that share a word of length `tK` differ by a multiple of `2^{tK}`. So a divergent orbit's word is never eventually periodic (`unbounded_word_aperiodic`) and cannot repeat for long at a low level (`unbounded_no_long_repeat`; sharp at `1 + 4^t`), and an orbit that never reaches 1 is a cycle of at least 2966 odd steps or such an aperiodic rider of the light cone (`escape_dichotomy`).
 
 **What it says.** Frozen and periodic comes back; an escape needs a word that never settles while it rides the light cone.
+
+### 10.336 The 29th: Siegel–Weil on the throat
+
+Tom: "Prove Siegel–Weil throat". Join 347. `RH.ThroatNodes.siegel_weil_throat`: weighted by `1/|Aut|`, the 24 Niemeier theta series average to `E₁₂` as
+functions on the upper half plane (`siegel_weil_theta`; the tree had it below `q¹²`), so the mass-weighted mean throat is `cosh(a − b)^{−12} E₁₂(i/s)`, and the
+Leech throat lies exactly `(65520/691) cosh(a − b)^{−12} Δ(i/s)` below it. Twelve theorems, standard axioms. On `kerr.html`, "Leech": the genus mean as a
+diamond on the root-count line at `65520/691 ≈ 94.8` roots, and its value among the numbers.
+
+**What it says.** No cusp form survives the genus average; the Leech lattice is the farthest below it.

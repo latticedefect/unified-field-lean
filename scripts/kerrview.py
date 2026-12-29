@@ -40,7 +40,8 @@ WHOLE = {**{'RH.JacobiThroat.' + t: JT + 'ThroatN.lean' for t in ['jacobiR', 'to
          **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/LeechThroat.lean' for t in ['leech_throat_poisson', 'leech_shells', 'leech_throat_shells', 'leech_throat_levels', 'code_minus_leech', 'golay_minus_leech']},
          **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/LeechMinimal.lean' for t in ['discriminant_imag', 'deltaR_pos', 'code_minus_leech_real', 'leech_throat_lt_code', 'golay_minus_leech_real']},
          **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/LatticeThroat24.lean' for t in ['lat_throat_hasSum', 'lat_minus_leech', 'leech_throat_le', 'lat_throat_eq_leech_iff', 'lat_throat_minimal_iff_rootless']},
-         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/ConwayLeech.lean' for t in ['conway_leech', 'lat_throat_minimal_iff_leech', 'throat_minimal_iff_optimal', 'niemeier_throat_class23']}}
+         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/ConwayLeech.lean' for t in ['conway_leech', 'lat_throat_minimal_iff_leech', 'throat_minimal_iff_optimal', 'niemeier_throat_class23']},
+         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/SiegelWeilThroat.lean' for t in ['siegel_weil_theta', 'mass_throat_eisenstein', 'mass_minus_leech', 'leech_lt_mass', 'siegel_weil_throat']}}
 REC = 'compute/receipts/2026-10-31_kerr_235'
 
 
@@ -1313,6 +1314,8 @@ function drawLK(){
     g.setLineDash([5, 4]); g.strokeStyle = mut; g.beginPath(); g.moveTo(L, Y(1)); g.lineTo(Rr, Y(1)); g.stroke(); g.setLineDash([]);
     g.strokeStyle = acc; g.lineWidth = 2; g.beginPath(); g.moveTo(X(0), Y(ratio(0))); g.lineTo(X(rmax), Y(ratio(rmax))); g.stroke();
     NIEM.forEach((L1, i) => { g.fillStyle = i === LK.c ? zer : (L1.roots === 0 ? acc : ink); g.beginPath(); g.arc(X(L1.roots), Y(ratio(L1.roots)), i === LK.c || L1.roots === 0 ? 5 : 3, 0, 7); g.fill(); });
+    { const rb = 65520 / 691, xm = X(rb), ym = Y(ratio(rb)); g.fillStyle = mut; g.beginPath(); g.moveTo(xm, ym - 6); g.lineTo(xm + 6, ym); g.lineTo(xm, ym + 6); g.lineTo(xm - 6, ym); g.closePath(); g.fill();
+      g.font = '11px ' + sans; g.fillText('genus mean (Siegel–Weil): E₁₂, at 65520/691 ≈ 94.8 roots', Math.min(xm + 10, Rr - 300), ym - 26); }
     g.fillStyle = mut; g.font = '11px ' + sans; [0, 240, 480, 720, 960].forEach(r => g.fillText(String(r), X(r) - 8, B + 15)); g.fillText('roots', Rr - 30, B + 15);
     g.fillText(lkFmt(y1), 4, T + 8); g.fillText('1', L - 12, Y(1) + 4); g.fillText('the integral throat', Rr - 112, Y(1) - 6);
     g.fillStyle = acc; g.fillText('Leech: ' + lkFmt(ratio(0)), X(0) + 8, Y(ratio(0)) - 12);
@@ -1344,7 +1347,8 @@ function drawLK(){
   $('lk-stats').innerHTML = [[lkFmt(P0.s), 's = e^{2a} + e^{2b}; the dual point is i/s'], [lkFmt(Math.exp(P0.li)), 'the integral throat cosh(a − b)^(−12)'],
     [lkFmt(Math.exp(P0.logT(0))), 'the Leech throat'], [lkFmt(Math.exp(P0.lt)), 'Leech ÷ integral = Θ_Leech(i/s) = (E₄³ − 720Δ)(i/s)'],
     [lkFmt(Math.exp(P0.ld)), 'Δ(i/s), positive'], [lkFmt(exc), 'each root adds cosh(a − b)^(−12) Δ(i/s)'],
-    [lkFmt(Math.exp(P0.logT(C.roots))), C.name + ' (' + C.roots + ' roots): Leech + ' + C.roots + ' × that']]
+    [lkFmt(Math.exp(P0.logT(C.roots))), C.name + ' (' + C.roots + ' roots): Leech + ' + C.roots + ' × that'],
+    [lkFmt(Math.exp(P0.li) * ratio(65520 / 691)), 'the mass-weighted mean over the 24 = cosh(a − b)^(−12) E₁₂(i/s) (Siegel–Weil); Leech + (65520/691) × that']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
   $('lk-cap1').innerHTML = `lattice throat ÷ integral throat for each class, against its roots 24h; the line has slope Δ(i/s) = ${lkFmt(Math.exp(P0.ld))} and its foot is Leech; dashed: the integral`;
   $('lk-cap2').innerHTML = `bars r(m) q<sup>m</sup>, q = e<sup>−2π/s</sup> = ${lkFmt(Math.exp(-2 * Math.PI / P0.s))}: filled Leech (1, 0, 196560, …), outlined ${C.name}; shell 0 is the integral, shell 1 the roots`;
@@ -1355,6 +1359,7 @@ function renderLKFacts(){
   $('lk-facts').innerHTML = [
     [`The throat over the Leech lattice is cosh(a − b)<sup>−12</sup> (E₄³ − 720Δ)(i/s), by the port's S law (Poisson for even unimodular lattices of ℝ<sup>24</sup>) and the tree's theta function of Leech; its shells are 1, 0, 196560; ${wref('RH.ThroatNodes.leech_throat_poisson')}, ${wref('RH.ThroatNodes.leech_shells')}, ${wref('RH.ThroatNodes.leech_throat_levels')}`],
     [`Over every even unimodular lattice of ℝ<sup>24</sup> the throat is the Leech throat plus r(1) cosh(a − b)<sup>−12</sup> Δ(i/s), and Δ is a positive real on the imaginary axis; ${wref('RH.ThroatNodes.lat_minus_leech')}, ${wref('RH.ThroatNodes.discriminant_imag')}, ${wref('RH.ThroatNodes.deltaR_pos')}`],
+    [`Siegel–Weil on the throat: weighted by 1/|Aut|, the mean of the 24 theta series is the Eisenstein series E₁₂, so the mean throat is cosh(a − b)<sup>−12</sup> E₁₂(i/s), and the Leech throat is exactly (65520/691) cosh(a − b)<sup>−12</sup> Δ(i/s) below it: the diamond on the line; ${wref('RH.ThroatNodes.siegel_weil_theta')}, ${wref('RH.ThroatNodes.mass_throat_eisenstein')}, ${wref('RH.ThroatNodes.mass_minus_leech')}, ${wref('RH.ThroatNodes.leech_lt_mass')}`],
     [`So the throat is minimal exactly at the lattices with no roots, which by the tree's Niemeier theorem are the Leech lattice alone, and among the 24 classes exactly at the one whose sphere packing is optimal; ${wref('RH.ThroatNodes.lat_throat_minimal_iff_leech')}, ${wref('RH.ThroatNodes.niemeier_throat_class23')}, ${wref('RH.ThroatNodes.golay_minus_leech_real')}`],
   ].map(([t]) => `<div>${t}</div>`).join('');
   $('lk-note').innerHTML = `Computed in the browser from the definitions: E₄ from σ₃, Δ from its product q ∏(1 − qⁿ)²⁴, both at y = 1/s and, below y = 1, by the
