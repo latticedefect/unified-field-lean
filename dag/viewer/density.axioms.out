@@ -6,6 +6,7 @@
 -- module Vendor/Whole/Dec24/DensityFunctional/RankJoins.lean 2d5a125ff87835c2
 -- module Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean 7136a813e5023b5a
 -- module Vendor/Whole/Dec28/DensityFabric/AllPrimes.lean bf4a50db6f399d05
+-- module Vendor/Whole/Dec28/DensityFabric/ConnesJoin.lean 4d66c0c1e5b2e1f6
 -- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 83e85bc4b56ae653
 -- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean 4e97fa6fb0f620bc
 -- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean a30f20c3f20b15ca
@@ -97,4 +98,22 @@
 'RH.DensityFabric.totalGround_tendsto_atBot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.exp_totalGround' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.ground_state_at_critical_line' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 26916 MB, largest Lean process 10310 MB, 28 s compiling, done
+'RH.DensityFabric.qDensity_reflect_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.qDensity_reflect_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.integral_cos_mul_poissonK_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.qDensity_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.qDensity_class_chebyshev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.qDensity_class_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.class_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.wave_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.classEnergy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.classEnergy_le_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.class_specialQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.class_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.class_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.class_H3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.class_theorem_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.class_odd_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.class_H2_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.negClass_H2_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 18653 MB, largest Lean process 10301 MB, 9 s compiling, done
