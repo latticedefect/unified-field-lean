@@ -7464,18 +7464,87 @@ Tom: "Add Dedekind sums. Get the linking number from a cycle's matrix alone, by 
 
 **Triviality, and what it does not say.** `ded` is defined by the saw tooth and knows nothing of `log η` or of words; the join is the induction in `pos_word` with `ded_shift`. **Check.** 1,437 cycles of two, four and six eras: the formula and the alternating sum agree at each, `c` up to 1,003. **Not here:** matrices with negative entries, where the formula has the signs of `c` and `a + d` in it; `s(h, k)` for `h` and `k` with a common factor.
 
-## 240. The strong-BSD joins in two layers; OpenAI's Cassels–Tate pairing named for every curve, 2026-12-29
+## 237. What the Weil conjectures give: the Riemann hypothesis for every variety, Lang–Weil, and three routes to Deligne's bound for `τ`, 2026-12-29
 
-Tom: "can we just bring what we need in a a hypothesis", "Name it", "we're here to prove the physics and I'll leverae the outside proofs.. and I can COMPILE them laster", "make the joins light, statements in Mathlib-only files".
-Lean: `Vendor/Whole/Dec29/StrongBSD/`, standard axioms: `Axioms.lean` (light, 47 lines), `AxiomsCurve.lean` (heavy, 16 lines).
+Tom: "okay what else does weil give us?", "go do all of it", "fix the two cheap budgets and wire TauSheaf". On the compiled
+port (223): `Vendor/Whole/Dec29/WeilRH/WeilRH.lean` (`RH.WeilRH`), `Vendor/Whole/Dec28/WeilDischarge/TauWeil.lean`
+(`RH.WeilDischarge`), `Vendor/Whole/Dec29/TauWeilII/{TauWeilII, TauTrace}.lean` (`RH.TauWeilII`); each with an `Axioms`
+file, all standard, built under memguard (`weilrh_axioms.log`, `tauweilii_axioms.log`, `tautrace_axioms.log`). All import
+the port, so none is in `Vendor.lean`.
 
-- **`CasselsTateAlternating`** (`CasselsTateAlternating.lean`): every elliptic curve over ℚ has a `CasselsTatePairingQ`, OpenAI's theorem (`AV.double_sha_of_dim_one`, through `EC.origin_class`, `EC.exists_cross_pairing`, `Biext.ct_alternating`; its cone 718 modules, 361 built here). **`sha_double_all`**, **`sha_isSquare_all`**, `analytic_sha_double_all_of`, `bf_partition_square_all`.
-- **The light layer** speaks of any continuation `L` of `L(E, s)` (`Continues E L`): `exists_continues`, `order_of_continues`, `leading_of_continues`, `div_pow_tendsto_of_continues`, `densityL_leading` (for `G` analytic and nonzero at `1`), `leading_ne_zero_of_continues`, `sha_eq_of_continues`, **`continuation_eq_of_lseries`**, **`sha_from_lseries`**, `bsdQuotient_eq_of_lseries`, `residual_entropy_of`, `sha_topological_of`, `analytic_sha_square_of`, `analytic_sha_double_of`. `zetaShift` and `densityL` are restated with the density fabric's definitions (`densityL_eq` is `rfl`). It imports Mathlib, `Statement.lean`, `IsotropicBound` and `OAIDouble`: 3,850 jobs, 21 s, 3.3 GB.
-- **`Curve.lean`** keeps the earlier names for the specializations to `curveL`: `curveL_continues`, `leading_curveL`, `curveL_div_pow_tendsto`, `density_leading`, `residual_entropy`, `leading_ne_zero` (unconditional, weakBSD), `sha_eq`, `sha_topological`, `analytic_sha_square`, `analytic_sha_double`, `analytic_sha_double_all`, and the densities' side: `curveL_eq_of_den`, `coeff_eq_of_density` (Hohenberg–Kohn at one prime), `sha_from_densities`, `bsdQuotient_eq_of_den`, `exists_densities`. 41,607 jobs, 232 s, 15 GB.
+**What was there.** `RH.TauSheaf` (Dec28): Deligne's bound `|τ(p)| ≤ 2p^{11/2}` from two inputs at each `p ≥ 5`,
+`Sym10Sheaf p` (a multiset `H` of size `≤ p^{11/2}` with the tower trace formula `towerSum p n = −(pⁿ − 1) Σ_{z∈H} zⁿ`)
+and the tower identity `TowerLefschetz p`. In the port: `weil_conjectures` (223), `LAdicSheaf.weightBound` (Tag 03VH,
+Weil II), `LAdicSheaf.traceFormula` (Tag 03V2), the vanishing of `H⁰_c` off proper curves (Tag 03VL) and
+`curveCoinvariantsInput` (Tag 03VN). For curves, `Dec27/WeilCurves` (131).
 
-**What it teaches.** The joins never needed `curveL`: strong BSD supplies its own continuation, with its order and leading coefficient. The tree's analytic machinery is needed only to say that the density product is that continuation over `ζ(2u − 1)`. So the physics can be built on statements and compiled in seconds; the heavy specialization is one module, compiled when the result is worth it.
+**In Lean.**
+- `riemannHypothesis`: for every smooth proper geometrically irreducible `X` of dimension `d` over `𝔽_q`, every zero of every
+  factor `1 − α q^{−s}`, `α ∈ A i`, is on `Re s = i/2`; `riemannHypothesis_curve`: `Re s = ½` for `H¹` of a curve.
+- `top_eq` (`A (2d) = {q^d}`, from duality and `A 0 = {1}`), **`langWeil`**:
+  `‖#X(𝔽_{qⁿ}) − 1 − q^{dn}‖ ≤ (Σ_{0<i<2d} #A i) · q^{(2d−1)n/2}`.
+- `Sym10Occurs p`, `sym10SheafW_of_occurs`, `ramanujan_of_occurs`, `deligneBound_of_occurs`: with `H` inside the
+  weight-11 multiset of a smooth proper variety over `𝔽_p` (Deligne's Kuga–Sato occurrence), `‖z‖ = p^{11/2}` exactly.
+- `h1cRoots`, **`h1cRoots_weight`** (Weil II in degree 1, from `weightBound`), `sym10SheafW_iff_twist`,
+  `sym10SheafW_of_weightBound`, `ramanujan_of_weightBound`, `WeilIIData`, `deligneBound_of_weightBound`.
+- `WeilDischargeConsumers` (`RH.WeilDischarge`, 10 theorems, `discharge_consumers_build.log`): the rest of 223's consumers
+  with `hW` gone, `weil_roots`, `isPure_of_inCohomology`, `isPure_of_eqCohomology` (WeilRoots), `formsRamanujan`,
+  `hurwitzRamanujan`, `hurwitz_satoTate` (HurwitzWeil), `weil_potentials`, `forms_roots_potential`. Every consumer of
+  `WeilConjecturesStatement` in the tree is now discharged; what each still takes is the occurrence of its roots in cohomology.
+- `pointSum`, `pointSum_eq_alternating` (the trace formula at `𝔽_{p^N}`), **`pointSum_eq_neg_trace_h1c`** (on a smooth
+  non-proper curve with `H²_c = 0`; `H⁰_c = 0` is the port's theorem), `subsingleton_h2c_of_coinvariants`,
+  `TowerPointSide`, `towerPointSide_iff_htr`, `TraceData`, `deligneBound_of_traceData`.
 
-**Triviality, and what it does not say.** The light theorems are the earlier ones with `curveL` replaced by a hypothesis `Continues E L`; the heavy ones restate the earlier names through them. `CasselsTateAlternating` and `StrongBSD` are named statements of OpenAI's theorems, not compiled here.
+**What it teaches.** The Weil conjectures settle the analytic half of every one of the three routes to `τ`, and what is left
+on all three is one geometric object: the universal elliptic curve over the surface `{4A³ + 27B² ≠ 0}`, written as a scheme
+in the port's language. Its tenfold fibre power is the Kuga–Sato variety of `Sym10Occurs`; `Sym¹⁰` of its `R¹π_*ℚ_ℓ` is the
+`ρ` of `WeilIIData`, whose pointwise purity is the tree's Hasse bound at each closed point; and its point count over
+`𝔽_{p^N}`, with the `𝔾_m` factor `p^N − 1`, is `TowerPointSide`. The sizes are no longer assumed anywhere.
+Lang–Weil is the counting form of the same multisets: a variety over `𝔽_q` has `q^{dn}` points up to the middle weights.
+
+**Triviality, and what it does not say.** `riemannHypothesis` and `langWeil` are short corollaries; their content is
+`weil_conjectures`. `towerPointSide_iff_htr` is an equivalence, so `TauTrace` adds no strength to `htr`; what it proves
+is that the trace formula, `H⁰_c = 0` and the coinvariants reduce `htr` to a statement about stalks and points only.
+**Open:** `Sym10Occurs`; `hD` for `ρ`; `TowerPointSide` (no map yet from the closed points of a port scheme to the tree's
+pairs `(A, B)` in `GaloisField p N`); the coinvariants of `Sym¹⁰`; `TowerLefschetz p`. The constant in `langWeil` is the sum
+of the middle Betti numbers, not Lang–Weil's bound by degree.
+
+## 238. The shtuka on the Weil-side inputs, prime by prime; Eichler for every half-step family; Weil's bound for cubic sums, 2026-12-29
+
+Tom: "go do all of it". `Vendor/Whole/Dec29/WeilShtuka/{SheafTower, WeilShtuka, EichlerHalfStep}.lean` and
+`Vendor/Whole/Dec29/WeilSums/CubicSums.lean`, in `Vendor.lean`; `WeilShtuka/WeilShtukaPort.lean` imports the port and is
+not. `RH.WeilShtuka`, `RH.WeilSums`; 44 declarations, standard (`weilshtuka_axioms.log`). Commit b91d03a01.
+
+**What was there.** `DeligneBound` as the hypothesis of the shtuka picture (`RH.PhaseIndependence.Shtuka`,
+`RH.ProofStitch.shtuka_picture_proved`, `RH.SpectralShtuka.shtuka_picture_genus`), of `RH.Rank16Holonomy.massGap_rank16` and
+of `Δ`'s phases. `HalfStepFamily.Ramanujan` as the hypothesis of `RH.ShtukaRungs.cusp_on_spin_circle` and
+`HalfStepFamily.contracts`; `RH.EsTower`'s Eichler correspondence; `RH.TwistHasse.kloosterman_hasse`.
+
+**In Lean.**
+- `SheafTowerAt p` (`Sym10Sheaf p ∧ TowerLefschetz p` at `p ≥ 5`), `deligneAt_of_sheafTowerAt`, `deligneBound_of_sheafTower`.
+- At one prime, from the inputs at that prime only: `localRH_of_sheafTowerAt`, `gap16_of_sheafTowerAt`,
+  `delta_touch_of_sheafTowerAt`, `delta_on_spin_circle_of_sheafTowerAt`, `rapidity_of_sheafTowerAt`. At every prime:
+  `massGap_rank16_of_sheafTower`, `delta_phases_of_sheafTower`, `shtuka_picture_of_sheafTower`,
+  `shtuka_picture_proved_of_sheafTower`, `shtuka_picture_genus_of_sheafTower`.
+- **`familyEichler_iff_ramanujan`** (`q > 0`), `ramanujan_of_familyEichler`, `cusp_on_spin_circle_of_familyEichler`,
+  `contracts_of_familyEichler`.
+- Port side: `sheafTowerAt_of_occursTowerAt` (Deligne's occurrence gives `SheafTowerAt p` through the discharged Weil
+  conjectures), **`ramanujan_of_familyPointCount`**, `ramanujan_of_familyTateLefschetz`.
+- `asCurve_isElliptic` (`y² + sy = x³ + A₂x² + A₄x + A₆`, `Δ = s⁴`), `card_point`, `traceOfFrobenius_asCurve`,
+  **`cubic_sum_sq_le`**: `(Σ_{x∈𝔽_{2ⁿ}} χ(cx³ + b₂x² + b₁x + b₀))² ≤ 4q` for `c ≠ 0`; `cubic_sum_char_sq_le` for every
+  nontrivial character; `cubic_sum_spin_circle`: the sum is `−(α + ᾱ)` with `|α| = √q`.
+
+**What it teaches.** The shtuka's dependence on `τ` is local: at each prime the gap, the spin circle, local RH and the
+rapidity need only the two inputs at that prime, and the global statements are the conjunction. The Eichler door is exactly
+Ramanujan for the family (`familyEichler_iff_ramanujan`), so the Weil conjectures reach every half-step family through one
+object, the curve whose Jacobian carries the family's Hecke module (`FamilyPointCount`). The cubic sums are the third
+complete exponential sum on the spin circle beside Kloosterman's and the curves' traces: an Artin–Schreier curve turns the
+sum into a trace of Frobenius, and Hasse gives square-root cancellation.
+
+**Triviality, and what it does not say.** The shtuka theorems are the old consumers with `DeligneBound` replaced; the
+content is the localisation and the port-side producer of `SheafTowerAt`. **Open:** `FamilyPointCount` for any family but
+the level-1 genus (which `RH.FltInputs.ramanujan_every_level` already gives); exponential sums for odd `p` (the
+Artin–Schreier curve of degree `p` as a port scheme, `H²_c = 0` and `dim H¹_c = deg f − 1`).
 
 ## 239. The Gaussian throat carries the horizon's phase; the cut tower's eigenvalues are the throat's Gauss nodes, and the throat is a point of the amplituhedron, 2026-12-29
 
@@ -7511,3 +7580,16 @@ state of the rank-2 tower: twist the amplitude that stayed, boost squared the we
 and weights. The moments are those of the functional `(−i)ʲ dʲ/duʲ|₀` of `(1/√cosh u)ⁿ`; that it is the moment functional of `|Γ(n/4 + it/2)|²`
 needs differentiation under `throat_spectral_gammaR`'s integral and is not proved. `throat_flips` keeps `nodes_flips_two`'s hypothesis that no
 bracket vanishes. In `GaussianPhase` both sides are `sech` and `tanh` of the same number; why the hole's rapidity is the tower's time is open.
+
+## 240. The strong-BSD joins in two layers; OpenAI's Cassels–Tate pairing named for every curve, 2026-12-29
+
+Tom: "can we just bring what we need in a a hypothesis", "Name it", "we're here to prove the physics and I'll leverae the outside proofs.. and I can COMPILE them laster", "make the joins light, statements in Mathlib-only files".
+Lean: `Vendor/Whole/Dec29/StrongBSD/`, standard axioms: `Axioms.lean` (light, 47 lines), `AxiomsCurve.lean` (heavy, 16 lines).
+
+- **`CasselsTateAlternating`** (`CasselsTateAlternating.lean`): every elliptic curve over ℚ has a `CasselsTatePairingQ`, OpenAI's theorem (`AV.double_sha_of_dim_one`, through `EC.origin_class`, `EC.exists_cross_pairing`, `Biext.ct_alternating`; its cone 718 modules, 361 built here). **`sha_double_all`**, **`sha_isSquare_all`**, `analytic_sha_double_all_of`, `bf_partition_square_all`.
+- **The light layer** speaks of any continuation `L` of `L(E, s)` (`Continues E L`): `exists_continues`, `order_of_continues`, `leading_of_continues`, `div_pow_tendsto_of_continues`, `densityL_leading` (for `G` analytic and nonzero at `1`), `leading_ne_zero_of_continues`, `sha_eq_of_continues`, **`continuation_eq_of_lseries`**, **`sha_from_lseries`**, `bsdQuotient_eq_of_lseries`, `residual_entropy_of`, `sha_topological_of`, `analytic_sha_square_of`, `analytic_sha_double_of`. `zetaShift` and `densityL` are restated with the density fabric's definitions (`densityL_eq` is `rfl`). It imports Mathlib, `Statement.lean`, `IsotropicBound` and `OAIDouble`: 3,850 jobs, 21 s, 3.3 GB.
+- **`Curve.lean`** keeps the earlier names for the specializations to `curveL`: `curveL_continues`, `leading_curveL`, `curveL_div_pow_tendsto`, `density_leading`, `residual_entropy`, `leading_ne_zero` (unconditional, weakBSD), `sha_eq`, `sha_topological`, `analytic_sha_square`, `analytic_sha_double`, `analytic_sha_double_all`, and the densities' side: `curveL_eq_of_den`, `coeff_eq_of_density` (Hohenberg–Kohn at one prime), `sha_from_densities`, `bsdQuotient_eq_of_den`, `exists_densities`. 41,607 jobs, 232 s, 15 GB.
+
+**What it teaches.** The joins never needed `curveL`: strong BSD supplies its own continuation, with its order and leading coefficient. The tree's analytic machinery is needed only to say that the density product is that continuation over `ζ(2u − 1)`. So the physics can be built on statements and compiled in seconds; the heavy specialization is one module, compiled when the result is worth it.
+
+**Triviality, and what it does not say.** The light theorems are the earlier ones with `curveL` replaced by a hypothesis `Continues E L`; the heavy ones restate the earlier names through them. `CasselsTateAlternating` and `StrongBSD` are named statements of OpenAI's theorems, not compiled here.

@@ -212,3 +212,16 @@ hand; the overlapping-instances linter switched off where it times out; heartbea
 800000) and BaseChangeStacking (one at 4000000, a kernel check). Name clashes with the tree, found by the discharge:
 `AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected` (the tree's Prove2me file, reached through WireWeil)
 and root `reprMap` (`Ports/GrhCompact/Lib/Cohomology/Etale/Defs.lean`); so WeilDischarge stays out of `Vendor.lean`.
+
+**State, 2026-12-29.** Both heartbeat budgets of round 25n are gone, each replaced by its cause (Tom: "fix the two cheap
+budgets"). One cause in both: at our pin Lean's defeq check does not compare the arguments of a projection application, so
+when the same object is spelled two ways it unfolds the structure under the projection. TwistNegOneTrace (commit
+bf481c2c9): the stalk of `(twistNegOne fX hF).level n` was unfolded down to the internal Hom `Stacks.Kummer.twistNegOneModule`;
+`twistNegOneModule` locally irreducible in section Twist (semireducible in the two proofs that read its sections), the last
+`mapIso` of `twistNegOneStalkIso` with its objects named, a variable-sheaf germ lemma; under 100000 heartbeats, all 40
+declarations hash equal to the budgeted build. BaseChangeStacking (commit df0941743): the kernel compared
+`(derivedPushforwardSquareIso ..).hom.app` at two spellings of one object (`NatTrans.app` is a projection); a local `rfl`
+lemma `ef'` and `Iso.app_hom` in the simp set make them syntactically equal. Round 25o (`weil_port_pairs.py --above
+TwistNegOneTrace`, `build_r25o.log`): the 47 modules above rebuilt, 0 failed, up to `Weil.LeanEval.WeilConjectures`. The port
+still has 54 budgets added by the repair passes (`-- PORT: heartbeats`, mostly 800000), not yet examined for the same cause;
+AxiomMath's own budgets are unchanged.

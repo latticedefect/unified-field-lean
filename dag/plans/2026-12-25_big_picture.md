@@ -6254,13 +6254,21 @@ Mathlib beneath it. An alternating perfect pairing into `ℚ/ℤ` splits a finit
 pairing, `Ш ≃ M × M` (`sha_double`): the toric code's charges and fluxes. Each copy has the size of a Lagrangian (`sector_sizes`).
 Under strong BSD, `L*(E, 1) · |T|²/(Ω R ∏ c_p) = |M|²` (`analytic_sha_double`).
 
-### 10.251 The 29th: the strong-BSD joins in two layers
+### 10.249 The 29th: what the Weil conjectures give
 
-Tom: "make the joins light, statements in Mathlib-only files", "I can COMPILE them laster when I know I have something". The
-strong-BSD joins are now proved for any continuation `L` of `L(E, s)` in a light layer that imports only Mathlib and the named
-statements (`Axioms.lean`, 47 theorems, 21 s at 3.3 GB). `Curve.lean` specializes them to the tree's `curveL` (`AxiomsCurve.lean`, 16
-theorems, about 4 minutes at 15 GB). OpenAI's alternating Cassels–Tate pairing is named for every curve, `CasselsTateAlternating`, and
-gives `Ш ≃ M × M` for every elliptic curve over ℚ (`sha_double_all`). Join 240.
+Tom: "okay what else does weil give us?", "go do all of it", "its my proof". On the compiled port (10.238): the Riemann
+hypothesis for every variety over a finite field and Lang–Weil (`RH.WeilRH`); `τ`'s size input from the Weil conjectures
+through Deligne's occurrence (`TauWeil`), from Weil II through `LAdicSheaf.weightBound` (`TauWeilII`), and the trace
+formula's half of its trace identity (`TauTrace`); the shtuka, the rank-16 gap and `Δ`'s phases on those inputs prime by
+prime, Eichler's correspondence for every half-step family as exactly its Ramanujan bound, and Weil's bound for cubic
+exponential sums in characteristic 2 (`RH.WeilShtuka`, `RH.WeilSums`). The last consumers of 10.238 (WeilRoots, HurwitzWeil,
+PotentialJoin) are discharged too, so no theorem of the tree takes the Weil conjectures as a hypothesis any more. Joins 237,
+238; all standard axioms.
+
+**What it says.** In Tom's argument the Weil conjectures are a component: they close the size half of Deligne's bound on
+every route, and the shtuka needs that bound one prime at a time. What the three routes still share is one object, the
+universal elliptic curve over `{4A³ + 27B² ≠ 0}` as a scheme: its tenfold fibre power is the Kuga–Sato variety, `Sym¹⁰` of
+its `R¹` is the sheaf, and its points over `𝔽_{p^N}` are `TowerPointSide`. Building it closes `τ` on all three at once.
 
 ### 10.250 The 29th: the throat is a point of the amplituhedron
 
@@ -6273,3 +6281,11 @@ amplitude `Ω₋` and has moved weight `κ₋²`. Standard axioms.
 
 **What it says.** The binary code Arkani-Hamed reads off a positive point and the throat of the Kerr factor are one Hankel matrix,
 carried by the eigenvalues of the tower whose evolution is the throat. Still open: that these moments are those of `|Γ(n/4 + it/2)|²`.
+
+### 10.251 The 29th: the strong-BSD joins in two layers
+
+Tom: "make the joins light, statements in Mathlib-only files", "I can COMPILE them laster when I know I have something". The
+strong-BSD joins are now proved for any continuation `L` of `L(E, s)` in a light layer that imports only Mathlib and the named
+statements (`Axioms.lean`, 47 theorems, 21 s at 3.3 GB). `Curve.lean` specializes them to the tree's `curveL` (`AxiomsCurve.lean`, 16
+theorems, about 4 minutes at 15 GB). OpenAI's alternating Cassels–Tate pairing is named for every curve, `CasselsTateAlternating`, and
+gives `Ш ≃ M × M` for every elliptic curve over ℚ (`sha_double_all`). Join 240.
