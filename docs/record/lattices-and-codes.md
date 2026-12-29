@@ -31,6 +31,7 @@ Drawn on the site: [The shtuka over ℚ](https://latticedefect.github.io/unified
 - [E8 and Ramanujan's τ](#e8-and-ramanujans-τ)
 - [One change at the prime 2, on the Gaussian integers, the Hurwitz quaternions and the octavians](#one-change-at-the-prime-2-on-the-gaussian-integers-the-hurwitz-quaternions-and-the-octavians)
 - [The eight of E₈: three colours and time, each with a sign, and the projection into time](#the-eight-of-e-three-colours-and-time-each-with-a-sign-and-the-projection-into-time)
+- [The projection is the relative difference of the dimensions](#the-projection-is-the-relative-difference-of-the-dimensions)
 - [The seed: ten glued triangles, shell 55 and spin 11/2](#the-seed-ten-glued-triangles-shell-55-and-spin-112)
 - [Objects the tree had written twice](#objects-the-tree-had-written-twice)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
@@ -285,6 +286,22 @@ turns by `120°` (`four_of_time`). `E₈` is positive definite, so this time is 
 spacetime is a reading. Wired: the colour cycle is the `Gr(3, 6)` column shift (`colour_cycle_is_column_shift`), the
 glue roots carry both signs (`glue_signs`), and every shell of `E₈` is colour-blind (`colour_blind`, on
 `sum_e8ShellDbl_tri`).
+
+## The projection is the relative difference of the dimensions
+
+Let a projection of `ℝⁿ` keep `A` dimensions and hide `B`, and call (length² kept − length² hidden)/length² the velocity of a vector under it. Over the
+240 roots of `E₈`, over the 24 Hurwitz units, and over any vectors with the second and fourth moments of the sphere, the mean velocity is
+`v = (A − B)/(A + B)` (`RH.DimensionVelocity.mean_velocity`) and the variance is `(1 − v²)·2/(n + 2)` (`spread`). These relative differences compose by
+Einstein's rule, and the rapidity of a dimension is half its logarithm (`velocity_chain`, `velocity_eq_tanh`).
+
+When half is kept the mean is zero and the typical velocity is `√(2/(n + 2))`. Its Doppler factor is a unit exactly in dimensions 2, 4 and 8
+(`typical_unit`): `(1 + √2)²`, `2 + √3` and `φ²` (`doppler_two`, `doppler_four`, `doppler_eight`). So `E₈` seen from any four of its dimensions has
+typical rapidity `log φ` (`e8_half`). In the golden fold every root moves at exactly `±1/√5` (`golden_velocity`); in the triality projection 24 roots move
+at `±1` and 216 at `±⅓` (`triality_velocity`, `triality_counts`). The six signed colours against the two signed times move at `½`, as three dimensions
+against one (`colour_time`).
+
+The velocity is between dimensions and not of a motion in space-time. The dimensions 2, 4, 8 come out of "`8/n` is a whole number"; no reason through the
+lattices is proved.
 
 ## The seed: ten glued triangles, shell 55 and spin `11/2`
 

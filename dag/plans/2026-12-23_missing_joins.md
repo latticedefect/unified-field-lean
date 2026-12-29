@@ -9979,3 +9979,37 @@ only by Poisson summation. `√2 − 1` is forced by the duality: it is the posi
 The cells are independent parities of one Gaussian lattice, a model in which the gap is exactly the dual flip cost. Whether non-commuting flips
 keep a gap at weak coupling is the fabric's open question (`RH.FractalFabric`, `RH.GapToStrip`), and nothing here moves it. The Ising
 reading is the fixed point of the same map, not a theorem about a spin lattice.
+
+## 326. The projection is the relative difference of the dimensions, and half of `E₈` moves at rapidity `log φ`, 2026-12-29
+
+Tom: "can you look at the math and see if relativistic dimensios make sense.. the projection is he relative difference in the dimensions", then
+"Yes, prove them". `Vendor/Whole/Dec29/DimensionVelocity/{Spread, Rungs, Shells}.lean`, `RH.DimensionVelocity`, 28 theorems, standard axioms.
+
+**What was in the tree.** The relative difference of a pair as a velocity, with Einstein's composition (`YangMills.SurfaceGravity.velocity`,
+`velocity_mul`); the rapidity `½ log q` (`RH.BoostRotation`); eight dimensions up as a boost of `4 log p` (`rapidity_up_eight`), which is the same law on
+the counts `p^D`; the roots of `E₈` as a 7-design (`RH.PackingJoins.e8_isDesign_seven`); the fourth moment of the 24 Hurwitz units
+(`RH.FourD.hurwitz_moment_four`); the golden fold's two shells (`RH.Connect.E8Fold.two_shells`); the triality average (`RH.ColourTime.avg`). They had not been
+joined this way.
+
+**What is proved.**
+
+- **`velocity_chain`**, `velocity_eq_tanh`: `v(A, C)` is the relativistic sum of `v(A, B)` and `v(B, C)`; the rapidity of a dimension is half its logarithm.
+- **`mean_velocity`**: for vectors with the second and fourth moments of the sphere (`Round4`) and any orthogonal projection, the velocity of a vector being
+  (length² kept − length² hidden)/length², the mean is `(A − B)/(A + B)`, `A` the rank kept and `B` the rank hidden.
+- **`spread`**: the variance is `(1 − v²)·2/(n + 2)`. `1 − v²` is the contraction `κ` of the step.
+- **`typical_unit`**, `unit_iff`, `doppler_add_inv`: when half is kept, the Doppler factor `d` of the root mean square velocity has `d + 1/d = 2 + 8/n`, and is a
+  unit exactly for `n = 2, 4, 8`: `(1 + √2)²`, `2 + √3`, `φ²`. On the ladder's lengths `2^m` the units stop at `m = 3` (`ladder_unit`).
+- **`e8_mean_spread`**, **`e8_half`**: for every orthogonal projection of `ℝ⁸` on the 240 roots; onto any four dimensions the typical velocity is `1/√5`, rapidity
+  `log φ`.
+- **`golden_velocity`**: in the golden fold every root is at `±1/√5`. **`triality_velocity`**, `triality_counts`: under triality 12 + 12 roots are at `±1` and
+  108 + 108 at `±⅓`, the rung `q = 2`. `colour_time`: the six signed colours against the two signed times move at `½`, as three dimensions against one.
+
+**What it teaches.** `log φ` is not special to the golden fold. It is the typical rapidity of `E₈` seen from any four of its eight
+dimensions, because `2/(8 + 2) = 1/5`; the golden fold is the projection that puts every root on it at once, where the triality fold puts none. A projection
+sees two things: the ratio of what it keeps to what it hides, which is a velocity, and a spread that is that velocity's time dilation squared over
+`(n + 2)/2`. The first knows nothing of `n`, so doubling each colour and time by its sign changes nothing; the second knows only `n`.
+
+**Triviality, and what it does not say.** The variance is the sphere's fourth moment on a reflection, classical. "Unit exactly for 2, 4, 8" is "`8/n` is a whole
+number" once `8/n` is known; no reason through the lattices is given. The hypothesis is needed: the eight `±eᵢ` of `ℤ⁴` on a plane of axes all move at `±1`
+(`cubic_velocity`). At `n = 2` the vectors are the hexagon's, not the four of `ℤ²`. The velocity is between dimensions, not of a motion: a boost of space-time does
+not change their number. Dimensions that add compose this way only through their counts `p^D`.

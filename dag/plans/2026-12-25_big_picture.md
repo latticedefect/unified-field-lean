@@ -6939,3 +6939,15 @@ throat's parity correlation over `d` coordinates is the dual width's odds to the
 
 **What it says.** The modular involution exchanges the flips and their cost. Order and disorder meet at the self-dual width, at the fixed point
 `√2 − 1` of Kramers–Wannier. For codes the same law is MacWilliams. Not the Yang–Mills gap: the cells here are independent.
+
+### 10.319 The 29th: the projection is the relative difference of the dimensions
+
+Tom: "see if relativistic dimensios make sense.. the projection is he relative difference in the dimensions", "Yes, prove them". Join 326.
+`RH.DimensionVelocity.mean_velocity`: over the 240 roots of `E₈`, or any vectors with the sphere's second and fourth moments, the mean of
+(kept − hidden)/total under an orthogonal projection is `v = (A − B)/(A + B)`, `A` dimensions kept and `B` hidden, and these compose by Einstein's rule
+(`velocity_chain`). `spread`: the variance is `(1 − v²)·2/(n + 2)`. `typical_unit`: with half kept, the typical Doppler factor is a unit exactly in
+dimensions 2, 4 and 8: `(1 + √2)²`, `2 + √3`, `φ²`. `golden_velocity`: in the golden fold every root moves at `±1/√5`; `triality_velocity`: under triality at
+`±1` and `±⅓`. 28 theorems, standard axioms.
+
+**What it says.** `log φ` is the typical rapidity of `E₈` seen from any four of its dimensions, and the golden fold is the view in which every root has it.
+Six signed colours against two signed times move at `½`, as three dimensions against one. The velocity is between dimensions, not of a motion in space-time.
