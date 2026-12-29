@@ -8053,7 +8053,10 @@ no port import, in `Vendor.lean`).
 
 **What was there.** FLT's `eichlerShimura_special_fibre_geom_level_unconditional` (weight 2). Read whole, it holds by
 construction: `heckeFibreGeomLevelUnconditional` is defined as `F + V` with `V` ℓ times a left inverse of `F`, so `F∘F − T∘F + ℓ =
-0` is `rw` and `abel`; its content, Kronecker's congruence, is a hypothesis in `RH.MixedEichlerShimura`. `RH.LefschetzTau`'s
+0` is `rw` and `abel`. Its content is elsewhere and is proved: Kronecker's congruence
+(`RH.KroneckerVanishing.modularCurve_kroneckerCongruence`, §2, discharged in `KroneckerDoors` and `KroneckerFill`) and
+Eichler–Shimura on `J₀` (FLT's `ModularCurve_frobeniusQuadratic_JZero`, proved in `Vendor/FLT/P2M/Sol`), with Deuring's
+correspondence both ways and Čerednik–Drinfeld (§1). What the tree lacks is weight 12 and Deuring's count by trace. `RH.LefschetzTau`'s
 `lefschetz_tau`, `deuring_count`, `eichler_selberg_tau` and `RH.RankinPower.exact_balance`: kernel checks at `p ≤ 19` only.
 
 **In Lean.**

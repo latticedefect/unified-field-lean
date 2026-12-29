@@ -6412,6 +6412,7 @@ physical size and a gap for SU(2) (`physical_gap_of_compression`). Matching betw
 
 `τ`'s tower identity holds with no hypothesis in weights 4 and 6 (`Sym²`, `Sym⁴`) and for every odd `Sym^k`, at every prime
 power (`RH.WeilES.towerSumK_two`, `towerSumK_four`, `towerSumK_odd`): the `−(q − 1)` is the Eisenstein class, from counting points
-on fibre products. FLT's weight-2 Eichler–Shimura relation turned out to hold by construction; `TowerLefschetz` is reduced, by
+on fibre products. FLT's weight-2 Eichler–Shimura on `J₀` and Kronecker's congruence are proved in the tree (one wrapper theorem is formal,
+its Hecke fibre being defined as `F + V`); weight 12 is not, and `TowerLefschetz` is reduced, by
 theorems, to weight-12 Eichler–Shimura on a 2-dimensional Frobenius module, or to Deuring's count and the Eichler–Selberg
 trace formula, both named in standard form.
