@@ -26,7 +26,9 @@ CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenval
                                            'density_product_tendsto_delta']),
          ('Dec28/DensityFabric/TorusLaw', ['jointLaw_torus', 'primeLaw_far_le', 'jointLaw_integral_tendsto', 'jointLaw_tendsto_dirac']),
          ('Dec28/DensityFabric/GibbsDensity', ['extPot_eq_pairZ', 'grandFunctional_poisson', 'grandFunctional_ge', 'grandFunctional_eq_iff', 'density_minimizes', 'density_zero_split',
-                                              'minima_hasProd'])]
+                                              'minima_hasProd']),
+         ('Dec28/DensityFabric/KohnSham', ['famDensity_marginal_left', 'ks_equation', 'ks_minimizer', 'ksPot_le_mean', 'connected_correlation', 'covariance_eq_response',
+                                          'network_interaction_vanishes'])]
 DFB = W + 'Dec28/DensityFabric/DensityFabric.lean'
 
 BODY = r'''
@@ -38,7 +40,7 @@ BODY = r'''
   potential are exchanged by a Legendre transform.</p>
   <p class="lede"><b>New on 28 December: the density, the chemical potential and the fabric's black holes are one formula.</b> The density of a prime is the tree's charged gas evaluated at an imaginary chemical potential ({{density_pairZ}}). It is also a right temperature over a gap of left temperatures between two of the fabric's holes ({{density_temps}}, {{density_fabric}}). The mean charge of the chemical potential's gas is the same formula, with the right temperature taken from the other hole
   ({{meanCharge_temps}}). At a real potential, Mermin's minimum principle holds, and its minimum is the logarithm of the force of the fabric's off-shell free energy ({{mermin_fabric}}). <a href="#one-s">The section below</a> lines the three up.</p>
-  <p class="not"><b>These theorems are not about electrons, and the likeness is a likeness.</b> The heart of the method in chemistry is an energy that the true density minimises. Here it holds for each prime separately, at both kinds of potential (<a href="#gibbs-s">below</a>). What is still missing is the counterpart of the Kohn–Sham equations, in which the primes would interact.</p>
+  <p class="not"><b>These theorems are not about electrons, and the likeness is a likeness.</b> The heart of the method in chemistry is an energy that the true density minimises. Here it holds for each prime separately, at both kinds of potential (<a href="#gibbs-s">below</a>). In a family of states the primes interact, and Kohn and Sham's construction holds there too (<a href="#ks-s">below</a>).</p>
 </section>
 
 <section id="dens-s">
@@ -111,10 +113,18 @@ BODY = r'''
   <p class="not">The principle is Gibbs's: relative entropy is never negative, so every positive density is the minimiser of its own −log. What belongs to the primes is the potential (the gas at the imaginary potential), the minimum (its neutral sector) and the product of the minima (1/ζ(2σ)). The trial densities are continuous. The finite form of the same principle is in the tree as the Boltzmann law of the Ricci step.</p>
 </section>
 
+<section id="ks-s">
+  <h2>Kohn and Sham, with the primes interacting</h2>
+  <p class="lede">For one wave the primes do not interact: Hecke's relations make the joint law of the angles a product. They interact in a family of states, such as the eigenvectors of a network or the states of Hartnoll and Yang's level model. The family's gas is a sum over states of products over primes, and its joint density at two primes is a mixture, avg<sub>a</sub> P<sub>r</sub>(θ − α<sub>a</sub>) P<sub>s</sub>(φ − β<sub>a</sub>).</p>
+  <p class="lede">Kohn and Sham replace the interacting system by independent primes with the same one-prime densities. The joint density's density at each prime is the family's average ({{famDensity_marginal_left}}). That average is the Gibbs state of an effective potential, minus the logarithm of the family's average Boltzmann factor ({{ks_equation}}), and it is the unique minimiser of the entropy plus that potential, with the same minimum as for one state ({{ks_minimizer}}). The exchange–correlation part of the potential, its difference from the mean of the states' potentials, is never positive ({{ksPot_le_mean}}).</p>
+  <p class="lede">What the independent primes miss is the interaction. At the first harmonics it is (2π)² r s times the covariance over the family of the two primes' normalised eigenvalues ({{connected_correlation}}). That covariance is the response of the family's gas in one prime's potential to the other's ({{covariance_eq_response}}). On the supersingular networks, Serre's joint law makes the eigenvalues at two primes independent as the level grows. The covariance tends to 0 there, and the Kohn–Sham system of independent primes becomes exact ({{network_interaction_vanishes}}).</p>
+  <p class="not">The Kohn–Sham equation holds by the definition of the effective potential, as it does in chemistry. The content is that the marginals of the interacting density are exactly these densities, that the exchange–correlation potential is never positive, that the interaction is the covariance, and that it vanishes on the networks. The interaction beyond the first harmonics is not here.</p>
+</section>
+
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>Equations to solve.</b> Each prime's density minimises its own functional ({{density_minimizes}}), but the primes do not interact: the functional is a sum over the primes. The project conjectures a Kohn–Sham equation for L-functions, with a ground state on the critical line. That is number 12 in the <a href="notebook.html#claims">list of claims</a>. Without an interaction there is nothing yet to solve.</li>
+    <li><b>A ground state on the critical line.</b> Each prime's density minimises its own functional ({{density_minimizes}}), and for a family of states the Kohn–Sham construction holds, with an interaction that vanishes on the networks ({{network_interaction_vanishes}}). The project conjectures more: a ground state of the whole functional on the critical line. That is number 12 in the <a href="notebook.html#claims">list of claims</a>. The interaction beyond the first harmonics is not yet computed.</li>
     <li><b>Which densities occur.</b> The theorem says that at most one wave has given densities. It does not say which families of densities come from a wave.</li>
     <li><b>Ramanujan's bound.</b> For the waves it is assumed. For elliptic curves it is Hasse's theorem.</li>
     <li><b>All primes together.</b> The Legendre transform is for one prime at a time. The product of the densities over all the primes is done at the centre ({{curve_density_product}}). At σ → 0 it is done on the full torus, by weak convergence to the Satake point ({{jointLaw_tendsto_dirac}}), but with no rate.</li>
@@ -191,7 +201,7 @@ def main():
     need(LG, 'exp (grand t ε μ) = (1 - 2 * exp (-(ε / t)) * cosh (μ / t) + exp (-(ε / t)) ^ 2)⁻¹', 'potentialOf t ε q * q - grand t ε (potentialOf t ε q)')
     code = {'__POI__': N.block(W + 'Nov05/Hammer/EulerPoisson.lean', 'noncomputable def poissonK'), '__ANG__': N.block(HK, 'def angle'), '__DEN__': N.block(HK, 'def density'), '__HK__': N.statement(HK, 'theorem hohenberg_kohn ')}
     need(DFB, 'def pairZ (r : ℝ) (w : ℂ) : ℂ := 1 / (1 - 2 * (r : ℂ) * Complex.cosh w + (r : ℂ) ^ 2)', 'poissonK (Real.exp (-ε)) φ = Real.sinh ε / (Real.cosh ε - Real.cos φ)')
-    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':

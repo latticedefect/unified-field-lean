@@ -8,6 +8,7 @@
 -- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 694a9c7595c8e213
 -- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean efe9454703b9c020
 -- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean 9c020af579beacae
+-- module Vendor/Whole/Dec28/DensityFabric/KohnSham.lean b56671e788bcbca0
 -- module Vendor/Whole/Dec28/DensityFabric/TorusLaw.lean 73379b08cfba9de4
 'RH.DensityFunctional.density_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.eigenvalue_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -78,4 +79,11 @@
 'RH.DensityFabric.density_minimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.density_zero_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.minima_hasProd' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 27586 MB, largest Lean process 10297 MB, 37 s compiling, done
+'RH.DensityFabric.famDensity_marginal_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.ks_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.ks_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.ksPot_le_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.connected_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.covariance_eq_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.network_interaction_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 28637 MB, largest Lean process 10419 MB, 34 s compiling, done

@@ -10,9 +10,9 @@
 -- module Vendor/Whole/Dec27/Collatz/Words.lean 478be715ea9e5567
 -- module Vendor/Whole/Dec27/ColourClimb/StringAllN.lean e46d1f5e725e4140
 -- module Vendor/Whole/Dec27/DoublingLadder/Ladder.lean a91029222f9183c6
--- module Vendor/Whole/Dec27/PastExtremal/EntryMult.lean 88fb909561f90edd
+-- module Vendor/Whole/Dec27/PastExtremal/EntryMult.lean fcedda3e1f49e526
 -- module Vendor/Whole/Dec27/PastExtremal/HeckeRelation.lean 174f12179f419449
--- module Vendor/Whole/Dec27/PastExtremal/Root.lean 650166c384a90d02
+-- module Vendor/Whole/Dec27/PastExtremal/Root.lean 037525ea644c1419
 -- module Vendor/Whole/Dec27/PastExtremal/TraceBound.lean 7410931596ba29fc
 -- module Vendor/Whole/Dec27/WallDrop/OneTwist.lean 90a014438bfdbf68
 -- module Vendor/Whole/Dec27/WeilCurves/WeilCurves.lean b42fb6a3b95d9e71
@@ -37,6 +37,7 @@
 -- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 694a9c7595c8e213
 -- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean efe9454703b9c020
 -- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean 9c020af579beacae
+-- module Vendor/Whole/Dec28/DensityFabric/KohnSham.lean b56671e788bcbca0
 -- module Vendor/Whole/Dec28/DensityFabric/TorusLaw.lean 73379b08cfba9de4
 -- module Vendor/Whole/Dec28/FreeTurns/LightAndGluons.lean aefcd569aaf02bda
 -- module Vendor/Whole/Dec28/FrobeniusCount/FixedPoints.lean 207daf2c6d71f9a7
@@ -53,9 +54,9 @@
 -- module Vendor/Whole/Dec28/OneTorusChain/Family.lean cc6b97cf2ecbdd85
 -- module Vendor/Whole/Dec28/PhaseJoin/PhaseJoin.lean 34f8053d15695685
 -- module Vendor/Whole/Dec28/PotentialJoin/PotentialJoin.lean 405df5232a5c60fa
--- module Vendor/Whole/Dec28/SerreLaw/Coprime.lean ea35c17a6d8c6502
+-- module Vendor/Whole/Dec28/SerreLaw/Coprime.lean c7a3421650af5976
 -- module Vendor/Whole/Dec28/SerreLaw/FixedPair.lean 3b452f3a550f0571
--- module Vendor/Whole/Dec28/SerreLaw/JointLaw.lean 23537dc8d0677089
+-- module Vendor/Whole/Dec28/SerreLaw/JointLaw.lean ce886797d49fa75c
 -- module Vendor/Whole/Dec28/SerreLaw/PolyaEdge.lean 93cab9d1ade72ba0
 -- module Vendor/Whole/Dec28/SerreLaw/TwistedGram.lean 217da3bdc2110bbe
 -- module Vendor/Whole/Dec28/SerreLaw/WeilJoin.lean d9ba065fc6d6081f
@@ -124,6 +125,7 @@
 'RH.DensityFabric.jointLaw_tendsto_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.density_minimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.minima_hasProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.network_interaction_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeTurns.light_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeTurns.su2_angle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeTurns.su2_angle_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -174,4 +176,4 @@
 'RH.Collatz.cycle_iff_den_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.same_count_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WeilCurves.weilConjectures_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 28623 MB, largest Lean process 10257 MB, 45 s compiling, done
+memguard: lowest available 27609 MB, largest Lean process 10281 MB, 33 s compiling, done
