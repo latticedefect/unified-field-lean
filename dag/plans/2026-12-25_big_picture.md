@@ -6771,3 +6771,13 @@ With Deuring's count, every weighted sum over the elliptic curves over `𝔽_p` 
 (`RH.DeuringCount.lefschetzSum_eq_classSum_proved`). Weight 0 is Kronecker–Hurwitz, `Σ H(4p − t²) = 2p`; weights 4 and 6 are the
 Eichler–Selberg trace formula on `S₄ = S₆ = 0`, `Σ (t² − p) H = −2` and `Σ h₄ H = −2`, at every prime; weight 12 is `τ`'s first floor
 (`towerOne_iff_eichlerSelberg_proved`). The same tiling is the amplituhedron's (10.298). Tom: "wire that up its huge". Joins 307.
+
+### 10.303 The 29th: the throat is the sum of its residues
+
+Tom: "Contour shift". Join 308. `RH.ThroatNodes.throat_is_residue_sum`: for `x > 0`, `cosh(x)^{−n/2} = Σₖ 2^{n/2} C(−n/2, k) e^{−(n/2+2k)x}`, the weights
+alternating (`level_weight_sign`), each term `cN·(−2πi)` times the residue of `e^{−ixz}G(z)` at `−i(n/2 + 2k)` (`Gc_residue_neg`, `residue_weight`),
+so `∫ e^{−ixt}G(t) dt = −2πi Σ residues` (`fourier_eq_residue_sum`). Through the binomial series and the Plancherel identity, not by moving the line.
+Fourteen theorems, standard axioms. On `kerr.html`, "Every rank": the first weights for the chosen rank, and the fact.
+
+**What it says.** Each pole of the density is one level of the throat, weighted by its residue; the weights alternate, so the throat has the strip
+but not a positive spectrum.

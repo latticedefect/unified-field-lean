@@ -9459,3 +9459,36 @@ in weight 12).
 amplituhedron's defect is the bookkeeping of one polygon of the same tiling (302). Weights 0, 4 and 6 are theorems; weight 12 is
 `τ`, and the Eichler–Selberg agent is proving it by Popa–Zagier's period polynomials. At `p = 5`:
 `Σ_t (t² − 5) H(20 − t²) = −10 − 8 − 3 + 8 + 11 = −2`.
+
+## 308. The throat is the sum of its residues: the level expansion with alternating weights, 2026-12-29
+
+Tom: "Contour shift. Prove the throat equals its residue sum: the full level expansion with alternating weights".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/ThroatResidues.lean`, `RH.ThroatNodes`, 14 theorems, standard axioms.
+
+**Used by name.** `throatN_spectral_exp`, `cN`, `cN_pos`, `gN` (`PlancherelN.lean`, `AllRankMoments.lean`); `ladder`, `Gc_residue`, `Gc_even`
+(`ThroatLadder.lean`, join 303) and `Gc_real` (`ThroatGap.lean`, join 290); Mathlib's binomial series `Real.one_add_rpow_hasFPowerSeriesOnBall_zero`
+and `Ring.choose`. Searched first for contour machinery: Hardy's `horizontal_line_shift` and `line_shift` in
+`Vendor/Whole/Dec24/GravityLaw/ClassicalLimit/TraceAdm.lean` move a line through a strip with no poles; `plusSaddleProfile_eq_residue_sum_add_remainder`
+in `Def_SpherePacking.lean` is a residue expansion built for the sphere-packing saddle profiles with Gaussian pole representatives. None is a general
+residue theorem that applies here.
+
+- **`throat_levels`**: for `x > 0`, `cosh(x)^{−n/2} = Σₖ 2^{n/2} C(−n/2, k) e^{−Im(ladder n k)·x}`: the levels are the heights `n/2 + 2k` of the ladder.
+- **`level_weight_eq`**, **`level_weight_sign`**: `2^{n/2} C(−n/2, k) = 2^{n/2} (−1)ᵏ Γ(n/2 + k)/(Γ(n/2) k!)` (`choose_neg_eq_gamma`, through
+  Pochhammer), so `(−1)ᵏ · weight > 0`: the weights alternate.
+- **`Gc_residue_neg`**: the residue of `G` at `−i(n/2 + 2k)` is `resLow n k = 2i (−1)ᵏ Γ(n/2 + k)/k!`. **`residue_weight`**:
+  `cN · (−2πi) · resLow n k = 2^{n/2} C(−n/2, k)`.
+- **`throat_residue_sum`**: `cosh(x)^{−n/2} = cN · (−2πi) Σₖ Res_{z = −i(n/2+2k)} (e^{−ixz} G(z))`. **`fourier_eq_residue_sum`**:
+  `∫ e^{−ixt} G(t) dt = −2πi Σₖ Res_{z = −i(n/2+2k)} (e^{−ixz} G(z))`. **`throat_is_residue_sum`**: all of it together.
+
+**How it is proved.** Not by moving the line of integration. The integral is the throat, by the rank-`n` Plancherel identity; the throat is the
+binomial series of `(1 + u)^{−n/2}` at `u = e^{−2x} < 1`; its coefficients are written through `Γ` and matched with the residues one by one. The
+identity is the one the contour shift gives. The shift itself, with bounds of `G` on far horizontal lines and a residue theorem on rectangles, is not
+formalized.
+
+**What it teaches.** The throat is a signed sum over the oscillator's rotation-invariant levels. Each pole of its density contributes one exponential,
+decaying at the pole's height, with the residue as its weight. The weights alternate, so the throat is positive definite (`|Γ|² > 0`) but not
+completely monotone. In Euclidean time it has no positive spectral measure: `YM.Paley.supports_above` does not apply to it, and GapStrip's spectral
+form `Σ ℓᵢᵐ` does not hold for it, though its strip (join 303) does. At rank 2 it is the familiar `sech x = 2 Σ (−1)ᵏ e^{−(2k+1)x}`.
+
+**What it does not say.** Only `x > 0`; the throat is even, and at `x = 0` the series would be the binomial series at `u = 1`, which is not used. The
+argument that moves the line is not formalized.
