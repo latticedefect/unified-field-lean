@@ -6831,3 +6831,74 @@ theorems, standard axioms. On `kerr.html`: the fact.
 
 **What it says.** Each root raises the lattice throat by the same positive amount; codes always give at least 48 roots, so Leech, with none, is the
 minimum.
+
+### 10.309 The 29th: Formal Conjectures' Riemann hypothesis, GRH, weak BSD, Hall, Hooley and Mills, from the tree
+
+Tom: "make all the connections make sure to sereach throughths I thohught we had mills constant". Join 286. In Formal Conjectures' words
+(@dafc97c4): `RH.FormalConjectures.riemannHypothesis`; `RH.FormalConjectures.generalized_riemann_hypothesis`, every nontrivial zero of a primitive
+`L(χ, s)` on the line at every `s`, the strip from grh-compact's reflection and `Re s ≤ 0` by `RH.FormalConjectures.gammaFactor_eq_zero_of_re_nonpos`;
+`RH.FormalConjectures.weakBSD`; `RH.FormalConjectures.weak_hall_conjecture`; `RH.FormalConjectures.hooleyHypothesis`; and Mills' theorem with Mills'
+constant, `RH.FormalConjectures.mills_exists`, `RH.FormalConjectures.mills_exists_least`, through `RH.FormalConjectures.exists_prime_between_cubes`.
+Standard axioms (`Vendor/Whole/Dec29/FormalConjectures/`).
+
+The tree had no Mills' constant anywhere; it had the input, `θ(x) = x + O(√x log² x)` from the Riemann hypothesis (`RH.PrimeErrors.theta_sharp`). If
+`(N³, (N + 1)³ − 2]` held no prime, `θ` would agree at its ends, and `3N²` would be at most a constant times `N^{7/4}`. GRH at `Re s ≤ 0` needs no Gauss
+sum: the functional equation for `χ⁻¹` is read from the side where the root number multiplies a known zero.
+
+**What it says.** Mills' formula is a statement about the error term of the primes and nothing else: any error `x^θ` with `θ < 2/3` puts a prime
+between consecutive cubes, and the Riemann hypothesis gives `θ = ½ + ε`.
+
+### 10.310 The 29th: Li's and Weil's criteria as Formal Conjectures states them
+
+Tom: "Li and Weil / Prove both criteria in Formal Conjectures' form, using Hardy's theorem and the zero count / I thought we have done this already",
+"have you sreached". Joins 292. `RH.FormalConjectures.li_criterion`, `RH.FormalConjectures.li_criterion_rhs`: `0 < λ_n` for every `n > 0`, with
+Formal Conjectures' `λ_n`, a sum over the zeros above the axis each counted once. `RH.FormalConjectures.weil_positivity_criterion`,
+`RH.FormalConjectures.weil_positivity_criterion_rhs`: their Weil sum of `g ⋆ g(−·)` is `≤ 0` for every smooth compactly supported `g` with both pole
+moments zero. Standard axioms (`Vendor/Whole/Dec29/FormalConjectures/{LiCriterion, WeilCriterion}.lean`).
+
+Li: on the line each term is `|1 − wⁿ|²`, at most `n²/|ρ|²`, summable by the zero count (`RH.Thesis.Xi.xiZeros_summable_inv_sq_vendored`); Hardy's
+zero above height `n` (`RH.Hardy.hardy_zeta_vendored`) has `|1 − w| < 1/n`, so `wⁿ ≠ 1` (`RH.FormalConjectures.pow_ne_one_of_close`). Weil: their sum is
+minus the Levinson form of `g` shifted into `[0, L]` (`RH.LevinsonEquiv.statPos_of_rh`); the archimedean parts differ by
+`RH.FormalConjectures.weil_constant`, `log 4π + γ + k(0) + ∫₀^∞ w(x)(1 − e^{−x/2}) dx = 0`, which is `ψ(½) = −γ − 2 log 2`.
+
+**What it says.** Counting each zero once costs Li's positivity its easy proof: one zero has to give a nonzero term, and Hardy's theorem, which said
+only that the line has infinitely many zeros, is what makes every `λ_n` strictly positive.
+
+### 10.311 The 29th: Connes's Weil distribution is the Levinson form
+
+Tom: "did you serach the rest of the lean repo and dag state or". Join 296. `RH.FormalConjectures.cosTransform_autocorr_bump`: Wiener–Khinchin,
+`∫ A_u(t) cos(τt) dt = C_u(τ)² + S_u(τ)²`, for every smooth `u` of compact support. `RH.FormalConjectures.phi_autocorr_eq_weilS`: Connes's Weil
+distribution of `A_u` (`RH.Plans.FillM3M7.Phi`, the real form of Prove2me's `ConnesRZ.weilDistribution`) is the Levinson door's form `weilS u`, of
+either parity. `RH.FormalConjectures.fc_sum_eq_neg_phi`: Formal Conjectures' sum is its negative; so `RH.FormalConjectures.weil_positivity_criterion_rhs_of_connes`
+proves their criterion again, from the sealed Connes criterion. `RH.FormalConjectures.lambda_le_liCoeff`: their `λ_n` is at most the tree's Keiper–Li
+coefficient `RH.DoorDeBruijn.LiXi.liCoeff`, the difference being the multiplicities beyond the first. Standard axioms
+(`Vendor/Whole/Dec29/FormalConjectures/CriterionJoins.lean`).
+
+**What it says.** The tree's three Weil functionals, the Levinson door's, the thesis's window form and Connes's distribution, are one, and the only fact
+missing was Wiener–Khinchin for functions of no parity.
+
+### 10.312 The 29th: the two criteria as doors
+
+Tom: "wire it up". Join 301. `RH.FormalConjectures.weil_positivity_criterion_door`, `RH.FormalConjectures.li_criterion_door`: each criterion an
+equivalence in which neither direction uses the proof of the Riemann hypothesis; in the graph no path from them reaches `RH.riemann_hypothesis`.
+Weil backward, `RH.FormalConjectures.photonFree_of_fcWeil`: on even windows their test condition is the thesis's `poleMoment g = 0` and their sum is
+`−weilForm x g`, so their right side is photon-free positivity. Li backward, `RH.FormalConjectures.rh_of_fcLi`: the zeros of `ξ` each once are zero
+data of the Keiper–Li door (`RH.FormalConjectures.xiZeroSet`); `ζ` has no real zero in `(0, 1)`, so that door's coefficient is their `λ_n`
+(`RH.FormalConjectures.lam_eq_lambda`). The hub: `RH.FormalConjectures.widen_core_iff_fc_weil`, `RH.FormalConjectures.widen_core_iff_fc_li`,
+`RH.FormalConjectures.li_nonneg_iff_fc_li`, `RH.FormalConjectures.connes_iff_fc_weil`, `RH.FormalConjectures.fc_weil_iff_fc_li`. Standard axioms
+(`Vendor/Whole/Dec29/FormalConjectures/CriterionDoors.lean`); the map now has 786 doors.
+
+**What it says.** Formal Conjectures' Weil criterion is the photon-free criterion that the thesis's knife proves, and their Li criterion, without
+multiplicity, is still a door, because the Keiper–Li door sees only where the zeros are, not how often they are counted.
+
+### 10.313 The 29th: the defect on the throat's lattice
+
+Tom: "add the throat lattice to the amplituhedron page how does the defect affect the geometry". Join 317. `RH.ThroatLattice.throat_rule`: the
+throat over a code's lattice is the throat over `ℤⁿ` times the chance that `n` free cells at the place `x = Qₑ/(Qₑ + Qₒ)` obey the code.
+`throat_e8_agree`, `throat_golay_agree`: four points of the throat share a coset of `2ℤⁿ` as often as four copies of the cells agree, so the
+`E₈` and Golay defect bounds hold on the lattice. Standard axioms. On `amplituhedron.html`, "The throat over a lattice": a slider for
+`s = e^{2a} + e^{2b}`, the place `x`, the lattice's share of the `ℤⁿ` throat and the chance of agreement for both codes. The page names 100
+theorems.
+
+**What it says.** The code's rule and the code's lattice are one cut, and the throat's width sets the cells' weights. A narrow throat makes
+them agree; a wide one makes them fair coins, `1/|C|³`.

@@ -416,13 +416,22 @@ the same objects. The biggest theorems were proved by others. Everything called 
 __STANDS__
 </section>
 
-<section id="new"><h2>Newest: 27 and 28 December</h2>
+<section id="new"><h2>Newest: 29 December</h2>
 <div class="card">
-  <p style="margin-top:0"><b>The supersingular networks fill their band by Serre's law</b>, with no hypothesis left. <b>There is one Frobenius</b>: the Frobenius of the Frey curve at a good prime is
-  multiplication by a complex number on a torus, and its trace is the point count. <b>Every rational Hodge class on the powers of an elliptic curve comes from divisors</b>, at every shape.
-  <b>Light may be turned by any angle and the gluons of SU(2) only by a half turn</b>, and each step of Migdal and Kadanoff lowers the gluons' coupling by about a quarter of a unit and leaves light's
-  as it was. <b>ℤ², D₄, E₈, BW₁₆ and BW₃₂ are one lattice doubled four times.</b></p>
-  <p style="margin-bottom:0"><a href="dec28.html">See them drawn, with their theorems</a></p>
+  <p style="margin-top:0"><b>Deuring's count by trace is a theorem at every prime <code>p ≥ 5</code></b>: <code>(p − 1)/2 · H(4p − t²)</code> curves over <code>𝔽_p</code> have trace <code>t</code>,
+  the Kronecker–Hurwitz relation <code>Σ H(4p − t²) = 2p</code> follows, and from counting curves alone so does the Eichler–Selberg trace formula in weights 4 and 6
+  (<code>RH.DeuringCount.deuringCount_proved</code>, <code>lefschetzSum_eq_classSum_proved</code>).
+  <b>The SU(2) lattice gap holds up to <code>β = 11/25</code> in every volume</b> (<code>RH.PatchWide.uniformGap_wide</code>), and below <code>11/25</code> the boxes' partition functions have no
+  zeros near the real couplings (<code>RH.GapToStrip.noZeros_su2</code>); for every SU(N) there are none for <code>|Re β| &lt; 1/18</code> (<code>RH.GapStrip.noZeros_base</code>).
+  <b>Ghys's theorem for the billiard</b>: a closed orbit links the trefoil by its first era less its second plus its third (<code>RH.GhysLink.ghys</code>, <code>RH.EraKnot.era_knot</code>),
+  and a Collatz pattern is such an orbit.
+  <b>Formal Conjectures' Riemann hypothesis, GRH on the whole line, weak Birch and Swinnerton-Dyer, Hall, Hooley's hypothesis and Mills' theorem hold as they state them</b>,
+  and their Li and Weil criteria are doors that do not use the proof of the Riemann hypothesis (<code>RH.FormalConjectures.li_criterion_door</code>,
+  <code>weil_positivity_criterion_door</code>).
+  <b>(11.2) is a theorem</b>: at every point of the amplituhedron the dual twistors flip exactly <code>k</code> times (<code>RH.AmplituhedronParity.consecutiveFlips</code>).
+  <b>Lean's kernel checks that every number up to a million reaches 1</b>, so no nontrivial Collatz cycle has fewer than 2966 odd steps
+  (<code>RH.CollatzWindow.verified_million</code>, <code>cycles_million</code>).</p>
+  <p style="margin-bottom:0"><a href="notebook.html">Each has a dated entry in the notebook</a> · <a href="dec28.html">27 and 28 December, drawn with their theorems</a></p>
 </div></section>
 
 <section id="pages"><h2>Every page</h2>
