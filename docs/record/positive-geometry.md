@@ -151,6 +151,13 @@ because `Y` holds the moments up to degree `2k`. The roots are Radau's nodes (18
 and Stieltjes's; both are proved in `RadauNodes.lean`, from one lemma (`no_nonneg_factor`). Nothing here says where the zeros
 are: that they are on the line is an input.
 
+The same holds in the physical case `m = 4`, seen through three points. `x ↦ ⟨Y Z_0 Z_1 Z_2 Z(x)⟩` vanishes at the first three
+zeros and at `k` free roots, real and different, all after the fourth zero, with a zero of the piece between any two
+(`radau4_roots`, `block_roots4`). If no zero after the third is a root, the letter `j` of the word of `⟨Y Z_0 Z_1 Z_2 Z_j⟩` is a
+one exactly when a free root lies between the zeros `j + 3` and `j + 4` (`block_word4`); at five zeros and `k = 1` that
+condition always holds (`word_met4`). The `k + 3` roots also reproduce `Y` with suitable weights, but the weight at the
+second zero can be negative (computed, not in Lean).
+
 The one-loop amplituhedron at `k = 0` is the tree's `amplituhedron 2 2 Z` (`oneLoop_line`, `oneLoop_poles`). For four particles
 at any number of loops each loop is a point of a real space-time of signature `(2, 2)`, and the bracket of two loops is the
 interval between their points, zero exactly when one light ray joins them (`loop_eq_interval`, `loops_meet_iff`).

@@ -7221,3 +7221,16 @@ tree's Prove2me `AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnect
 the port declares too, and one environment cannot hold both; for the same reason `WeilDischarge` is not in `Vendor.lean`.
 Renaming the port's `reprMap` (in `StacksFrontier/RingTheory/CompleteLocalRing/Noetherian/LeadingTerm`) would recompile
 2,135 port modules; its `geometricallyConnected` 136.
+
+## 224. The binary word of a block of zeros at m = 4: its k flips are the k free roots of ⟨Y Z_0 Z_1 Z_2 Z(x)⟩, 2026-12-28
+
+Tom: "Do it for m = 4", "Prove that the four-dimensional flips also mark roots between zeros". The physical case of §219; the sequence is arXiv:1704.05069 (5.13), counted by `flips_four`.
+Lean: `Vendor/Whole/Dec28/ArkaniHamed/BlockFlipsFour.lean`, `RH.ArkaniHamedJoin`, standard axioms. Uses `RadauNodes` (`orth_card_roots`, `orth_nodup`, `orth_below`, `orth_above`, `orth_between`), `nodes_flips_four`, `bracket_four_pos`, `posMinors_momentRows`, `root_of_flip`, `word`.
+
+- `fourPoly`, `fourPoly_orth`: `x ↦ ⟨Y Z(a) Z(b) Z(c) Z(x)⟩` has degree at most `k + 3`, vanishes at `a, b, c`, and is orthogonal to the powers below `k` for the weights on the zeros.
+- **`radau4_roots`**: at `t_0, t_1, t_2` it is `(x − t_0)(x − t_1)(x − t_2) Q(x)`, and `Q` is orthogonal on the zeros after the third for `w_j (t_j − t_0)(t_j − t_1)(t_j − t_2) > 0`. So the `k` free roots are real, different, strictly between `t_3` and the last zero, with a zero strictly between any two. `quartPoly_ne_zero`: `⟨Y Z_0 Z_1 Z_2 Z_3⟩ > 0`.
+- **`word_reads4`**, **`block_word4`**: if no zero after the third is a root, the word of `⟨Y Z_0 Z_1 Z_2 Z_(j+3)⟩` has `k` ones, and letter `j` is a one exactly when a free root lies between `t_(j+3)` and `t_(j+4)`, and then exactly one does. `block_roots4` for the Artin zeros. `word_met4`: at five zeros and `k = 1` the condition always holds, since the free root lies strictly between the last two zeros.
+
+**What it teaches.** In both cases the flips are the roots that the positivity of `C` forces into the gaps. Seen through one point the free roots are `k` of `k + 1`; seen through three, `k` of `k + 3`. The three fixed roots are where the projection sends the first three zeros, and the rest is the same orthogonal polynomial for a weight that the projection multiplies by `(t − t_0)(t − t_1)(t − t_2)`, positive on the zeros that are left.
+
+**Triviality, and what it does not say.** The count is `flips_four` at the block's `Y`; the join is the reading of each flip. The zeros enter as real numbers with positive weights. Not here: whether a later zero is ever a root beyond five zeros. The `k + 3` roots reproduce `Y` with the weights of the rule, but those weights are not all positive: computed in exact arithmetic on 43,760 random cases, the weight at `t_1` was negative 11,712 times, the others never; so there is no `same_point` at `m = 4`. **Check.** Exact arithmetic on 61,605 random cases, about half on the first zeros of ζ: the word has `k` ones and marks the gaps with free roots every time; the page's figure checks itself at `m = 4` on 9,640 draws.

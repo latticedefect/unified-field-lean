@@ -25,7 +25,7 @@ Three things of the tree are joined. `BlockAmplituhedron` (2026-12-27): ordinate
 there are only `k`, so no gap without a flip has one. What the numbers are is classical: `k + 1` such roots are Radau's nodes of 1880, and nodes between roots are Chebyshev, Markov and Stieltjes (`RadauNodes`).
 Nothing here uses that the `t_j` are zeros of L-functions except that they are real and the weights are nonnegative, which is the critical line (`BlockAmplituhedron`).
 
-**Not here.** Whether a bracket is ever zero, that is whether a later zero is ever a root. The word for `m = 4`: the count is here, the roots are not. That a window exists that sees every zero of a given piece: it is a
+**Not here.** Whether a bracket is ever zero, that is whether a later zero is ever a root. The word for `m = 4` is `BlockFlipsFour.lean`. That a window exists that sees every zero of a given piece: it is a
 hypothesis, as in `block_mem_amplituhedron`.
 -/
 

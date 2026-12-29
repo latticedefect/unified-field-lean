@@ -14,8 +14,9 @@
 -- module Vendor/Whole/Dec27/SyntheticRR/BlockAmplituhedron.lean 38dfa968636cc2f4
 -- module Vendor/Whole/Dec27/SyntheticRR/PositiveFour.lean fc1c3ed3e748fec7
 -- module Vendor/Whole/Dec28/ArkaniHamed/ArkaniHamedJoin.lean ca3b262b2e086cf8
--- module Vendor/Whole/Dec28/ArkaniHamed/BlockFlips.lean b86fd6cf02e17c5b
--- module Vendor/Whole/Dec28/ArkaniHamed/BlockIndex.lean 05b210d35b973c9c
+-- module Vendor/Whole/Dec28/ArkaniHamed/BlockFlips.lean e0240fcbf8165cc2
+-- module Vendor/Whole/Dec28/ArkaniHamed/BlockFlipsFour.lean 6c072665e9d205f9
+-- module Vendor/Whole/Dec28/ArkaniHamed/BlockIndex.lean b4ac6862c9b0f504
 -- module Vendor/Whole/Dec28/ArkaniHamed/FlipCount.lean fc55a0d914bd801c
 -- module Vendor/Whole/Dec28/ArkaniHamed/HelicityIndex.lean 129871ecc322c116
 -- module Vendor/Whole/Dec28/ArkaniHamed/LoopLight.lean 235f84688f7e2dc0
@@ -50,6 +51,10 @@
 'RH.ArkaniHamedJoin.block_same_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.word_met' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.block_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.radau4_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.block_roots4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.block_word4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ArkaniHamedJoin.word_met4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.no_nonneg_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.orth_between' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ArkaniHamedJoin.quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -83,4 +88,4 @@
 'RH.GrassmannCluster.gr36_star' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.gr47_typeE6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.gr38_typeE8' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 15328 MB, largest Lean process 12399 MB, 21 s compiling, done
+memguard: lowest available 16259 MB, largest Lean process 12274 MB, 10 s compiling, done
