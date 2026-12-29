@@ -157,6 +157,9 @@ def affinePushforwardTildeDerivedObjIso {R S : CommRingCat.{u}} (φ : R ⟶ S)
       (tilde.functor R).mapDerivedCategory.obj
         (DerivedCategory.Q.obj (((ModuleCat.restrictScalars φ.hom).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj M)) :=
+  -- PORT: instance search does not find the composite's `Additive` here at our pin; give it
+  letI : (ModuleCat.restrictScalars φ.hom ⋙ tilde.functor R).Additive :=
+    Functor.instAdditiveComp (ModuleCat.restrictScalars φ.hom) (tilde.functor R)
   schemeDerivedPushforwardObjQIso (Spec.map φ)
       (((tilde.functor S).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
       (fun n => inferInstanceAs ((tilde.functor S).obj (M.X n)).IsQuasicoherent) ≪≫

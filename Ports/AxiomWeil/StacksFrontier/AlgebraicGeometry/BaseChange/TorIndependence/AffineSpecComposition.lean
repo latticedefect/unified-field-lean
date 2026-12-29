@@ -54,6 +54,7 @@ def specPullbackDatum (c : A ⟶ A') (M : CochainComplex (ModuleCat.{u} A) ℤ)
       ((AlgebraicGeometry.tildePullbackComplexIso A A' c).hom.app M ≫
         ((tilde.functor A').mapHomologicalComplex (ComplexShape.up ℤ)).map ψ₀))
 
+set_option maxHeartbeats 800000 in  -- PORT: heartbeats
 /-- **The degreewise composite through the base change morphism, on complexes.** -/
 theorem tilde_baseChange_comp_complex (w : Spec.map c ≫ Spec.map a = Spec.map d ≫ Spec.map b)
     (P : CochainComplex (ModuleCat.{u} R) ℤ) (M : CochainComplex (ModuleCat.{u} A) ℤ)
@@ -159,6 +160,35 @@ theorem isIso_pullbackOnHomotopy_comp_underived_comp {X X' S S' : Scheme.{u}} {f
     θ
   exact (congrArg IsIso k).mpr h
 
+/-- `isIso_pullbackOnHomotopy_comp_underived_comp` with its hypothesis a quasi-isomorphism of complexes
+written with `Scheme.Modules.pullback`/`Scheme.Modules.pushforward`, the spelling the tilde complexes
+carry. The two spellings agree by `rfl` (`schemeModulesPullback_eq`); the comparison is made here, over
+arbitrary schemes, where it is cheap. -/ -- PORT: matching the class in `D` at the tilde complexes does not finish
+private theorem isIso_pullbackOnHomotopy_comp_underived_comp_schemeModules -- PORT: (same)
+    {X X' S S' : Scheme.{u}} {f : X ⟶ S} -- PORT: (same)
+    {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (w : g' ≫ f = f' ≫ g) -- PORT: (same)
+    {𝒜 : Type*} [Category 𝒜] [Preadditive 𝒜] (F : 𝒜 ⥤ X.Modules) [F.Additive] -- PORT: (same)
+    (M₀ : CochainComplex 𝒜 ℤ) {K : CochainComplex S.Modules ℤ} {L : CochainComplex X'.Modules ℤ} -- PORT: (same)
+    (e : K ⟶ ((F ⋙ Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj M₀) -- PORT:
+    (θ : (F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ -- PORT: (same)
+      (Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj M₀ ⟶ L) -- PORT: (same)
+    (h : QuasiIso -- PORT: (same)
+      (((Scheme.Modules.pullback g).mapHomologicalComplex (ComplexShape.up ℤ)).map e ≫ -- PORT: (same)
+        (NatTrans.mapHomologicalComplex -- PORT: (same)
+          (Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans w) -- PORT: (same)
+            (ComplexShape.up ℤ)).app ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M₀) ≫ -- PORT: (same)
+        ((Scheme.Modules.pushforward f').mapHomologicalComplex (ComplexShape.up ℤ)).map θ)) : -- PORT: (same)
+    IsIso ((pullbackOnHomotopy g.toLRSHom.toShHom).map -- PORT: (same)
+        ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map e) ≫ -- PORT: (same)
+      DerivedCategory.Qh.map ((underivedBaseChangeSquare g'.toLRSHom.toShHom -- PORT: (same)
+        f'.toLRSHom.toShHom f.toLRSHom.toShHom g.toLRSHom.toShHom (comp_toShHom_of_comm w)).app -- PORT: (same)
+          ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj -- PORT: (same)
+            ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M₀))) ≫ -- PORT: (same)
+      (pushforwardToDerivedCategory f'.toLRSHom.toShHom).map -- PORT: (same)
+        ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map θ)) := -- PORT: (same)
+  isIso_pullbackOnHomotopy_comp_underived_comp w ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M₀) -- PORT:
+    e θ ((DerivedCategory.isIso_Qh_map_iff _).2 ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 h)) -- PORT:
+
 /-- The chase closing the composition over a pushout square: a composite `X ≫ B ≫ R` is
 invertible once it is related through two naturality squares and an invertible middle factor to
 a composite of isomorphisms. -/
@@ -175,6 +205,60 @@ theorem isIso_of_chase {𝒞 : Type*} [Category 𝒞] {o₀ o₁ o₂ o₃ o₄ 
     infer_instance
   exact IsIso.of_isIso_comp_left (Le ≫ A) _
 
+/-- The closing chase of `isIso_comp_specMap_of_quasiIso`, over arbitrary schemes and with the complex on
+`X` given as `F` applied to a complex, so that the identifications between the `Scheme.Modules` and
+ringed-space spellings are made where they are cheap. -/ -- PORT: the chase at the tilde complexes does not finish
+private theorem isIso_comp_of_chase_schemeModules -- PORT: (same)
+    {X X' S S' : Scheme.{u}} {f : X ⟶ S} -- PORT: (same)
+    {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X} (w : g' ≫ f = f' ≫ g) -- PORT: (same)
+    {𝒜 : Type*} [Category 𝒜] [Preadditive 𝒜] (F : 𝒜 ⥤ X.Modules) [F.Additive] -- PORT: (same)
+    (M₀ : CochainComplex 𝒜 ℤ) {K : CochainComplex S.Modules ℤ} {L : CochainComplex X'.Modules ℤ} -- PORT: (same)
+    (e : K ⟶ ((F ⋙ Scheme.Modules.pushforward f).mapHomologicalComplex (ComplexShape.up ℤ)).obj M₀) -- PORT:
+    (θ : (F.mapHomologicalComplex (ComplexShape.up ℤ) ⋙ -- PORT: (same)
+      (Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj M₀ ⟶ L) -- PORT: (same)
+    (hA : IsIso ((derivedPushforwardUnit f.toLRSHom.toShHom).app -- PORT: (same)
+      ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing X.toSheafedSpace)) -- PORT: (same)
+        (ComplexShape.up ℤ)).obj ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M₀)))) -- PORT: (same)
+    (hE' : IsIso ((derivedPushforwardUnit f'.toLRSHom.toShHom).app -- PORT: (same)
+      ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing X'.toSheafedSpace)) -- PORT: (same)
+        (ComplexShape.up ℤ)).obj L))) -- PORT: (same)
+    (hC' : IsIso ((derivedPullbackComparison g.toLRSHom.toShHom).app -- PORT: (same)
+      ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing S.toSheafedSpace)) -- PORT: (same)
+        (ComplexShape.up ℤ)).obj K))) -- PORT: (same)
+    (he : QuasiIso e) -- PORT: (same)
+    (hm : IsIso ((pullbackOnHomotopy g.toLRSHom.toShHom).map -- PORT: (same)
+        ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map e) ≫ -- PORT: (same)
+      DerivedCategory.Qh.map ((underivedBaseChangeSquare g'.toLRSHom.toShHom -- PORT: (same)
+        f'.toLRSHom.toShHom f.toLRSHom.toShHom g.toLRSHom.toShHom (comp_toShHom_of_comm w)).app -- PORT: (same)
+          ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj -- PORT: (same)
+            ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M₀))) ≫ -- PORT: (same)
+      (pushforwardToDerivedCategory f'.toLRSHom.toShHom).map -- PORT: (same)
+        ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map θ))) : -- PORT: (same)
+    IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom -- PORT: (same)
+        g.toLRSHom.toShHom (comp_toShHom_of_comm w) -- PORT: (same)
+        (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj -- PORT: (same)
+          ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M₀))) ≫ -- PORT: (same)
+      (derivedPushforward f'.toLRSHom.toShHom).map -- PORT: (same)
+        ((derivedPullbackComparison g'.toLRSHom.toShHom).app _ ≫ -- PORT: (same)
+          DerivedCategory.Qh.map ((HomotopyCategory.quotient -- PORT: (same)
+            (SheafOfModules.{u} (structureSheafRing X'.toSheafedSpace)) (ComplexShape.up ℤ)).map θ))) := by -- PORT:
+  have hη := (derivedPushforwardUnit f'.toLRSHom.toShHom).naturality -- PORT: (same)
+    ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map θ) -- PORT: (same)
+  have hν := (derivedPullbackComparison g.toLRSHom.toShHom).naturality -- PORT: (same)
+    ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map e) -- PORT: (same)
+  have hG := derivedBaseChangeMap_Qh_comparison g'.toLRSHom.toShHom f'.toLRSHom.toShHom -- PORT: (same)
+    f.toLRSHom.toShHom g.toLRSHom.toShHom (comp_toShHom_of_comm w) -- PORT: (same)
+    ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj M₀)) -- PORT:
+  have := hA -- PORT: (same)
+  have hLe' : IsIso ((derivedPullback g.toLRSHom.toShHom).map (DerivedCategory.Qh.map -- PORT: (same)
+      ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing S.toSheafedSpace)) -- PORT: (same)
+        (ComplexShape.up ℤ)).map e))) := -- PORT: (same)
+    ((derivedPullback g.toLRSHom.toShHom).mapIso (@asIso _ _ _ _ _ -- PORT: (same)
+      ((DerivedCategory.isIso_Qh_map_iff _).2 ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 he)))).isIso_hom -- PORT:
+  rw [Functor.map_comp] -- PORT: (same)
+  exact isIso_of_chase _ _ _ _ _ _ _ _ _ _ _ _ hG hη.symm hν (Functor.map_isIso _ _) -- PORT: (same)
+    hLe' hC' hE' hm -- PORT: (same)
+
 /-- The comparison `pushforwardTildeNatTrans` is an isomorphism on every complex of modules. -/
 private theorem isIso_mapHomologicalComplex_pushforwardTildeNatTrans_app {R S : CommRingCat.{u}}
     (φ : R ⟶ S) (M : CochainComplex (ModuleCat.{u} S) ℤ) :
@@ -184,6 +268,7 @@ private theorem isIso_mapHomologicalComplex_pushforwardTildeNatTrans_app {R S : 
     (ComplexShape.up ℤ)).app M).f n) := fun n => isIso_pushforwardTildeNatTrans_app R S φ (M.X n)
   HomologicalComplex.Hom.isIso_of_components _
 
+set_option maxHeartbeats 800000 in  -- PORT: heartbeats
 /-- **The composition over a pushout square of rings, from a quasi-isomorphism of complexes.** -/
 theorem isIso_comp_specMap_of_quasiIso (h : IsPushout a b c d)
     (M : CochainComplex (ModuleCat.{u} A) ℤ) (_hM : CochainComplex.KFlat.{u, u} M)
@@ -239,27 +324,23 @@ theorem isIso_comp_specMap_of_quasiIso (h : IsPushout a b c d)
       ((tilde.functor R').mapHomologicalComplex (ComplexShape.up ℤ)).map κ₀ ≫
       (NatTrans.mapHomologicalComplex (pushforwardTildeNatTrans R' A' d)
         (ComplexShape.up ℤ)).app N) := by
-    have := hq
+    have h₁ : QuasiIso (((tilde.functor R').mapHomologicalComplex (ComplexShape.up ℤ)).map κ₀) := by -- PORT:
+      have := hq -- PORT: the three factors' instances are found one at a time and composed by name,
+      infer_instance -- PORT: the composite's middle objects matching only at default transparency
     have := isIso_mapHomologicalComplex_pushforwardTildeNatTrans_app d N
-    infer_instance
-  have hX' := (DerivedCategory.isIso_Qh_map_iff _).2
-    ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 hX)
-  rw [← tilde_baseChange_comp_complex sq.w P M N π ψ₀ κ₀ hκ] at hX'
-  have hm := isIso_pullbackOnHomotopy_comp_underived_comp sq.w
-    (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) e θ hX'
-  have hη := (derivedPushforwardUnit (Spec.map d).toLRSHom.toShHom).naturality
-    ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map θ)
-  have hν := (derivedPullbackComparison (Spec.map b).toLRSHom.toShHom).naturality
-    ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map e)
-  have hG := derivedBaseChangeMap_Qh_comparison (Spec.map c).toLRSHom.toShHom
-    (Spec.map d).toLRSHom.toShHom (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-    (comp_toShHom_of_comm sq.w) ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
-      (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))
-  have hLe' : IsIso ((derivedPullback (Spec.map b).toLRSHom.toShHom).map
-      (DerivedCategory.Qh.map ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map e))) :=
-    ((derivedPullback (Spec.map b).toLRSHom.toShHom).mapIso (@asIso _ _ _ _ _ hLe)).isIso_hom
-  rw [specPullbackDatum, Functor.map_comp]
-  exact isIso_of_chase _ _ _ _ _ _ _ _ _ _ _ _ hG hη.symm hν (Functor.map_isIso _ _)
-    hLe' hC' hE' hm
+    have h₂ := quasiIso_comp (hφ := h₁) -- PORT: (same)
+      (((tilde.functor R').mapHomologicalComplex (ComplexShape.up ℤ)).map κ₀) -- PORT: (same)
+      ((NatTrans.mapHomologicalComplex (pushforwardTildeNatTrans R' A' d) -- PORT: (same)
+        (ComplexShape.up ℤ)).app N) -- PORT: (same)
+    exact quasiIso_comp (hφ' := h₂) _ _ -- PORT: (same)
+  letI : Functor.Additive (D := (Spec A).Modules) (tilde.functor A) := -- PORT: our pin's instance, for
+    (inferInstance : (tilde.functor A).Additive) -- PORT: `(Spec A).Modules` (as in `tildeRestrictDerivedIso`)
+  have hm := isIso_pullbackOnHomotopy_comp_underived_comp_schemeModules sq.w -- PORT: the variant in the
+    (tilde.functor A) M e θ (by -- PORT: `Scheme.Modules` spelling, the quasi-isomorphism read on complexes
+      rw [tilde_baseChange_comp_complex sq.w P M N π ψ₀ κ₀ hκ] -- PORT: before any derived category is
+      exact hX) -- PORT: involved
+  have key := isIso_comp_of_chase_schemeModules sq.w (tilde.functor A) M e θ hA hE' hC' he hm -- PORT:
+  rw [specPullbackDatum] -- PORT: `Functor.map_comp` now inside the chase lemma
+  exact key -- PORT: (same)
 
 end Stacks.Cohomology.DerivedBaseChange
