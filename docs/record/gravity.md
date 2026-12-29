@@ -626,7 +626,7 @@ misses it (`exists_free`), and round the curve the potentials of two strings hav
 (`dirac_string`), because half their difference is the angle of a complex number that is never zero (`string_moves`, `normSq_Gs`) and a closed
 curve turns a whole number of times (`winding`). So the phase `e^{i circ/2}` of a charge carried round the first curve does not depend on the string.
 When the pole goes once round the second curve the phase changes at the rate of Gauss's inner integral (`circ_deriv`) and comes back. The theorem is
-classical. Not here: curves with corners.
+classical.
 
 **When two curves pass through each other the number changes by exactly one.** Two closed curves of class `C²` move and touch once, in one point, with
 the directions `a` and `b` there and the speed `c` of the first against the second. If `c · (a × b) ≠ 0`, the linking number after the crossing minus the
@@ -636,6 +636,17 @@ one before is its sign (`Crossing.jump`, `Crossing.jump_one`). `4π` times the l
 distance from the crossing (`near`), which can be integrated, so the rest is continuous (`Crossing.rest_limit`). Between crossings the number is constant
 (`link_const`). Two rings, one standing upright on the other, have the number `0` before they cross and `−1` after (`rings_apart`, `rings_linked`). Not
 here: a contact that only grazes; several contacts at one moment.
+
+**Both hold for curves with sharp corners.** A curve here is Lipschitz: closed, run through at a bounded speed, with any number of corners. It has a velocity at almost
+every time (Rademacher), so Gauss's integral makes sense as it stands. Averaged over a short time `h` the curve is of class `C¹`, no faster than before and within
+`L h` of where it was (`avg_smooth`, `avg_lip`, `avg_close`), and the integral of the averaged curves tends to that of the curves (`LPair.link_avg`); a limit of whole
+numbers is a whole number (**`LPair.gauss_whole_corners`**). Two pairs of curves that are nearer to each other than the curves of a pair are have the same number
+(`link_close`), so it stays the same in every continuous motion that keeps the curves apart, with or without a speed (**`link_homotopy`**). If the curves cross in a point
+that is not a corner, everything away from that point can be rounded off without touching anything (`rounded_smooth`), and the number jumps by the sign of
+`c · (a × b)` as before (**`CornerCrossing.corner_jump`**, `corner_jump_one`). **If a corner itself goes through, each of its two arms counts for a half**, with the sign of its own
+`c · (a × b)` (**`CornerPass.corner_half`**): one when the arms agree (`jump_agree`), nothing when they do not (`jump_differ`), because then the other curve comes to the tip and leaves on
+the same side. Two frames of any shape have the numbers of the rings, `0` and `−1` (`shapes_apart`, `shapes_linked`); on two squares and on the tip of a diamond the jump theorems give the
+same (`squares_jump`, `tip_jump`, `brush_jump`). Not here: a corner that meets a corner.
 
 For a massless spinor Weyl's equation in flat space is Dirac's on the sphere, with the logarithm of the distance as the time
 (`weyl_iff_dirac`). Weyl's operator takes the spinors of one degree onto those of the degree below, because the Laplacian is onto, so there

@@ -15595,6 +15595,11 @@ import Vendor.Whole.Dec28.HopfLink.TwoWires
 import Vendor.Whole.Dec28.HopfLink.NearCrossing
 import Vendor.Whole.Dec28.HopfLink.Crossing
 import Vendor.Whole.Dec28.HopfLink.Rings
+import Vendor.Whole.Dec28.HopfLink.Average
+import Vendor.Whole.Dec28.HopfLink.Homotopy
+import Vendor.Whole.Dec28.HopfLink.Corners
+import Vendor.Whole.Dec28.HopfLink.CornerPass
+import Vendor.Whole.Dec28.HopfLink.Frames
 import Vendor.Whole.Dec28.GhostField.GhostField
 import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
 import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin

@@ -23,9 +23,14 @@
 -- module Vendor/Whole/Dec27/CMTorus/JInvariant.lean 3d59d97517d0ac3f
 -- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
 -- module Vendor/Whole/Dec28/GhostField/GhostField.lean f958b0bb5091bdc1
+-- module Vendor/Whole/Dec28/HopfLink/Average.lean 4b8a5a8c1d9b6985
+-- module Vendor/Whole/Dec28/HopfLink/CornerPass.lean f8d15986f3cd9a69
+-- module Vendor/Whole/Dec28/HopfLink/Corners.lean 187b382dde08e0d5
 -- module Vendor/Whole/Dec28/HopfLink/Crossing.lean c910f4d286e26fb4
 -- module Vendor/Whole/Dec28/HopfLink/Deform.lean 21d80b3dfaaa9810
+-- module Vendor/Whole/Dec28/HopfLink/Frames.lean ea3577e4f82c4959
 -- module Vendor/Whole/Dec28/HopfLink/GaussLink.lean 693edb3157c3918b
+-- module Vendor/Whole/Dec28/HopfLink/Homotopy.lean fbe430e15510e702
 -- module Vendor/Whole/Dec28/HopfLink/LightLink.lean 3ec1a957da5c2252
 -- module Vendor/Whole/Dec28/HopfLink/Linked.lean 72281a5256db580a
 -- module Vendor/Whole/Dec28/HopfLink/Monopole.lean d4af93108617d73e
@@ -182,6 +187,17 @@
 'RH.HopfLink.Crossing.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HopfLink.Crossing.jump_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HopfLink.rings_linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.LPair.link_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.LPair.gauss_whole_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.link_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.CornerCrossing.corner_jump_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.CornerPass.corner_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.CornerPass.jump_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.CornerPass.jump_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.squares_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.shapes_linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.tip_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.brush_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.phi4_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.phi4_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -217,4 +233,3 @@
 'RH.WallLattice.parabolic_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseTiles.inflate_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 16129 MB, largest Lean process 2680 MB, 1 s compiling, done

@@ -7156,7 +7156,7 @@ Tom: "Prove Gauss's integral is always a whole number". `Vendor/Whole/Dec28/Hopf
 
 **Whose it is.** Gauss's (1833) and Dirac's (1931). The proof by a phase is the integrality of the first Chern number of the Hopf bundle pulled back to the torus, written without bundles.
 
-**Triviality, and what it does not say.** The curves are any two of class `C¹` with period `2π`; nothing about their shape is used but that they do not touch. **Check.** Two bent loops on the page, 27 positions: the sum misses a whole number by at most `10⁻⁵`, and it is the count of signed crossings. The jump by one at a crossing is section 222. **Not here:** curves with corners; that equal numbers mean the curves can be pulled into each other, which is false.
+**Triviality, and what it does not say.** The curves are any two of class `C¹` with period `2π`; nothing about their shape is used but that they do not touch. **Check.** Two bent loops on the page, 27 positions: the sum misses a whole number by at most `10⁻⁵`, and it is the count of signed crossings. The jump by one at a crossing is section 222. Curves with corners are section 228. **Not here:** that equal numbers mean the curves can be pulled into each other, which is false.
 
 ## 221. Mertens' second and third theorems, with the constant γ through ζ near 1; Mertens' product discharged at the centre, so the deep form alone gives the truncated density product's rank + 1, 2026-12-28
 
@@ -7187,7 +7187,7 @@ Tom: "Prove the total jumps by one when they cross". `Vendor/Whole/Dec28/HopfLin
 
 **What it teaches.** The element is of the order `1/ρ²` and the correction for the bend `1/ρ`; over a surface the first is just not integrable and the second is. So all of the jump comes from the straight wires, and it is half the sky twice, `4π`. With 220 this gives the way to compute a linking number: pull the curves apart and count the crossings with their signs.
 
-**Triviality, and what it does not say.** The jump is not put in: `Crossing` says only where the curves touch, and `speed ≠ 0` that they do so cleanly. `rings_cross` shows that the hypotheses can be met. **Check.** The closed form against its derivatives, and its limits, at random `a, b, c`; the integral of the two rings at `s = ±½`: `−1.000` and `0.000`. **Not here:** a contact that only grazes; several contacts at one moment; curves of class `C¹`.
+**Triviality, and what it does not say.** The jump is not put in: `Crossing` says only where the curves touch, and `speed ≠ 0` that they do so cleanly. `rings_cross` shows that the hypotheses can be met. **Check.** The closed form against its derivatives, and its limits, at random `a, b, c`; the integral of the two rings at `s = ±½`: `−1.000` and `0.000`. Curves of class `C¹`, and curves with corners, are section 228. **Not here:** a contact that only grazes; several contacts at one moment.
 
 ## 223. The Weil conjectures in every dimension discharge the tree's statement, 2026-12-28
 
@@ -7290,3 +7290,20 @@ Lean: `Vendor/Whole/Dec29/JacobiThroat/ThroatN.lean`, `RH.JacobiThroat`, standar
 **What it teaches.** The rank of the number system is the dimension of the Gaussian whose dilation the tower carries, and four times the Bargmann index; the weight `n/2 = ½, 1, 2, 4` of the coherent state is the weight of the rung's theta series (`θ`, `θ²`, `θ⁴`, and `E₄` for `E₈`, `thetaE8MF_eq_E4_vendored`). Both are the oscillator representation: the `n`-dimensional Gaussian is its lowest vector, the throat is that vector's dilation coefficient, and the theta series is the same vector summed over the lattice. The spectral weights are `|Γ(n/4 + it/2)|²`: at rank 1 the archimedean factor of `ζ` on its line (in Lean, `jacobi_throat_gamma`), at ranks 2, 4, 8 the Gamma factors `Γ(s)` of the rung's zeta at its centre `s = n/4 + it`. That reading of the Gamma factors is not a Lean statement here.
 
 **Triviality, and what it does not say.** `jacobiR n N` is defined from `bR n` alone; `(1/√cosh)^n` enters only as the `0`-th coordinate of a vector whose derivative is checked against `J_N`. The Lean is the four towers and their limits; the weights, the oscillator representation and the Gamma factors at ranks 2, 4, 8 are stated in words. **Check.** Numerically for `n = 1, 2, 4, 8`, `N = 10, 40, 120`, four values of `u`: within the bound every time, and `c_m² ≤ (m + 1)^n` throughout.
+
+## 228. Curves with sharp corners: the whole number, the jump by one, and a half for each arm of a corner, 2026-12-29
+
+Tom: "Prove it for curves with sharp corners". `Vendor/Whole/Dec28/HopfLink/Average.lean`, `Homotopy.lean`, `Corners.lean`, `CornerPass.lean`, `Frames.lean`, `RH.HopfLink`, 19 more theorems in `Axioms.lean`, standard, built under memguard. Shown in picture 7 of the Turok page ("sharp corners", and the panel for the corner itself).
+
+**What was there.** `gauss_whole` (220) for curves of class `C¹`; `link_const`, `Crossing.jump` (222) for `C²`; `rings_apart`, `rings_linked`.
+
+**In Lean.**
+- `avg`, `avg_smooth`, `avg_smooth₂`, `avg_lip`, `avg_close`, `avg_deriv_limit`; `LPair`; **`LPair.link_avg`**, **`LPair.gauss_whole_corners`**.
+- `close_two`, `close_step`, **`link_close`**; `near_all`, **`link_homotopy`** (the motion is only continuous).
+- `cut`, `slow`, `rounded`, `rounded_smooth`, `rounded_near`; `far`; `CornerCrossing`, **`CornerCrossing.corner_jump`**, `corner_jump_one`.
+- `arm`, `CornerPass.side`, **`CornerPass.jump_agree`**, **`CornerPass.jump_differ`**, **`CornerPass.corner_half`**.
+- `Shape`, `square`, `diamond`, **`shapes_linked`**, `shapes_apart`; `squares_cross`, `squares_jump`; `tip_through`, `tip_jump`; `tip_brush`, `brush_jump`.
+
+**What it teaches.** The linking number does not see how smooth a curve is. A whole number that depends continuously on the curve cannot change under a small one, so every curve may be exchanged for a round one next to it; the smoothness in 220 and 222 was a means and not a condition. What is left to a corner is its two directions, and they enter by halves: slide the other curve a little along one arm, and it meets the curve once beside the corner or not at all.
+
+**Triviality, and what it does not say.** `squares_cross`, `tip_through` and `tip_brush` show that the hypotheses can be met by curves with corners. The number of the frames is found twice, by drawing them out of the rings (`shapes_linked`) and by the jump (`squares_jump`, `tip_jump`), and it is the same. **Check.** For polygons with 6 and 8 sides, in closed form, at 200 positions: within `2·10⁻¹⁴` of a whole number and equal to the count of the signed crossings at each. **Not here:** a corner that meets a corner; a contact that only grazes; several contacts at one moment.
