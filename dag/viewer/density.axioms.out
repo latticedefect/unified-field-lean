@@ -16,6 +16,7 @@
 -- module Vendor/Whole/Dec28/DensityFabric/GroundState.lean adbbf0ead044ec7e
 -- module Vendor/Whole/Dec28/DensityFabric/KohnSham.lean 1af90d8f4c1d418e
 -- module Vendor/Whole/Dec28/DensityFabric/PhotonCondensate.lean 75597f886cbde6b9
+-- module Vendor/Whole/Dec28/DensityFabric/PhotonRank.lean a6c9922c2b17272b
 -- module Vendor/Whole/Dec28/DensityFabric/TorusLaw.lean 6b37468888ebe4f9
 'RH.DensityFunctional.density_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.eigenvalue_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -166,4 +167,16 @@
 'RH.DensityFabric.neutral_eq_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.neutral_condensate_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.neutral_at_photon_point' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 20527 MB, largest Lean process 10330 MB, 9 s compiling, done
+'RH.DensityFabric.zeta_order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.photonL_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.photonL_order_eq_zetaShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.photonL_div_zetaShift_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.plusFactor_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.plusChannel_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.photonLevel_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.photon_carries_zeta_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.neutral_condensate_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.curveL_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.rank_plus_one_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.rank_plus_one_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 17790 MB, largest Lean process 14703 MB, 12 s compiling, done

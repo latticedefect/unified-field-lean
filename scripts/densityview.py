@@ -42,7 +42,9 @@ CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenval
                                                     'boxDefect_condFrac', 'tree_bound', 'defect_ratio_tendsto', 'gap_condFrac', 'density_zero_condFrac', 'hasProd_condFrac',
                                                     'primon_condensed', 'condensate_evaporates']),
          ('Dec28/DensityFabric/PhotonCondensate', ['gas_neutral', 'neutral_hasSum', 'neutral_eq_photon', 'neutral_is_bose', 'photon_vacuum', 'photon_vacuum_tendsto',
-                                                  'photon_iff_neutral', 'neutral_hasProd', 'neutral_eq_zeta', 'neutral_condensate_tendsto', 'neutral_at_photon_point'])]
+                                                  'photon_iff_neutral', 'neutral_hasProd', 'neutral_eq_zeta', 'neutral_condensate_tendsto', 'neutral_at_photon_point']),
+         ('Dec28/DensityFabric/PhotonRank', ['zeta_order_one', 'photonL_order', 'photonL_order_eq_zetaShift', 'photonL_div_zetaShift_tendsto', 'plusFactor_order', 'plusChannel_order',
+                                            'photonLevel_order', 'photon_carries_zeta_order', 'neutral_condensate_order', 'curveL_order', 'rank_plus_one_photon', 'rank_plus_one_local'])]
 DFB = W + 'Dec28/DensityFabric/DensityFabric.lean'
 CJ = W + 'Dec28/DensityFabric/ConnesJoin.lean'
 
@@ -202,6 +204,16 @@ BODY = r'''
   <p class="not">The language differs between the two. The tree's Condensed means one state carries most of the weight, here the empty one. Bose–Einstein condensation is a mode's occupation growing without bound, which drains that state. "The photon condenses" and "the empty-state condensate evaporates" are the same event. The global photon product ζ(s)ζ(s − 1) has its pole at s = 2. The coincidence at s = 1 is between the photon at each prime and the neutral channels of all of them.</p>
 </section>
 
+<section id="pr-s">
+  <h2>The photon condensing is the +1 of rank + 1</h2>
+  <p class="lede">The product of an elliptic curve's densities vanishes at the centre to order rank + 1 (<a href="#rank-s">above</a>). It is L(E, s) divided by G(s) ζ(2s − 1), and the +1 is the simple pole of ζ(2s − 1), the neutral channel of all the primes. The tree has the photon's L-function: the photon carries ζ (RH.CascadeBridge.photon_carries_zeta), with L-function ζ(s) ζ(s − 1), times 1 − q<sup>1−s</sup> at level q.</p>
+  <p class="lede"><b>One pole.</b> The photon's L-function has a simple pole at s = 1, from ζ(s); there ζ(s − 1) is ζ(0) = −½ ({{zeta_order_one}}, {{photonL_order}}). It is the neutral channel's pole: the orders are equal, and the ratio ζ(s) ζ(s − 1)/ζ(2s − 1) tends to −1 ({{photonL_order_eq_zetaShift}}, {{photonL_div_zetaShift_tendsto}}). At a single prime q the photon's channel of charge +1, (1 − q<sup>1−s</sup>)⁻¹, the sum whose divergence at s = 1 is photon_condenses, has a simple pole there too, with residue 1/log q ({{plusFactor_order}}, {{plusChannel_order}}). The photon at level q, with that one channel removed, has no pole at s = 1 ({{photonLevel_order}}, {{photon_carries_zeta_order}}).</p>
+  <p class="lede"><b>The rank is what is left.</b> For every elliptic curve over ℚ, the order of the product of its densities plus the order of the photon's L-function at s = 1 is the order of L(E, s), which is the rank ({{curveL_order}}, {{rank_plus_one_photon}}). The same holds with one prime's channel of charge +1 in place of the photon's L-function, at every prime ({{rank_plus_one_local}}). The neutral condensate 1/ζ(2s − 1) vanishes to order exactly 1 there ({{neutral_condensate_order}}). So the extra zero of the product of the densities at the centre is one prime's worth of photon condensation.</p>
+  <div class="controls"><label>prime <select id="rp" class="btn"></select></label></div>
+  <div class="two"><div class="chart"><h4>Three poles at s = 1, one order</h4><div class="cap">(s − 1) times: the photon's L-function ζ(s)ζ(s − 1) (tending to −½), the neutral channel ζ(2s − 1) (tending to ½), and one prime's channel of charge +1, (1 − q<sup>1−s</sup>)⁻¹ (tending to 1/log q). Each is finite and nonzero at s = 1, so each pole is simple. Dashed: the ratio ζ(s)ζ(s − 1)/ζ(2s − 1), tending to −1</div><div id="rpc"></div><div class="key" id="rpk"></div></div><div class="card" id="rpf"></div></div>
+  <p class="not">The pole orders follow the argument of zetaShift_order, from the residue of ζ at 1. The prime's channel uses Mathlib's order-one criterion, with derivative log q. The rank statement is curve_density_product with these orders put in. The ratio −1 and the cancellation at level q are exact. The photon's own product over all the primes has a second pole at s = 2, from ζ(s − 1). That pole lies away from the centre.</p>
+</section>
+
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
@@ -344,7 +356,20 @@ function drawPh(){ const q = +$('hp').value, s = +$('hs').value; $('hsv').textCo
   $('phf').dataset.err = Math.max(Math.abs(ns - bz) / bz, s > 1.2 ? Math.abs(pg - pz) / pz : 0);
   $('phf').innerHTML = `<div class="kv"><span>neutral sector Σ (q·q^−2s)ⁿ</span><b>${ns.toFixed(8)}</b><span>Z_q(2s − 1) = 1/c</span><b>${bz.toFixed(8)}</b><span>photon's gas, summed</span><b>${s > 1 ? pg.toFixed(6) : 'diverges: s ≤ 1'}</b><span>1/((1 − q^(1−s))(1 − q^−s))</span><b>${s > 1 ? pz.toFixed(6) : '—'}</b><span>its empty state</span><b>${s > 1 ? (1 / pz).toFixed(6) : '0'}</b><span>a neutral pair at s = 1</span><b>${q}·${q}^−2 = 1/${q}</b><span>∏ over primes ≤ 5000 of c_p</span><b>${pc.toFixed(6)}</b><span>1/ζ(2s − 1)</span><b>${s > 1 ? zc.toFixed(6) + (s < 1.4 ? ' (the primes past 5000 still count)' : '') : 'no value: s ≤ 1'}</b></div>`; }
 ['hp', 'hs'].forEach(i => $(i).addEventListener('input', drawPh));
-drawDen(); drawLeg(); drawOne(); drawCvs(); drawDef(); drawBox(); drawCond(); drawPh();
+
+// the photon and rank + 1 (PhotonRank.lean): (s − 1)ζ(s)ζ(s − 1) → −½, (s − 1)ζ(2s − 1) → ½, (s − 1)/(1 − q^{1−s}) → 1/log q; ratio → −1;
+// at level q, ζ(s)ζ(s − 1)(1 − q^{1−s}) → −(log q)/2
+PR.filter(p => p < 100).forEach(p => $('rp').add(new Option(p, p))); $('rp').value = 2;
+function drawPr(){ const q = +$('rp').value, lq = Math.log(q), F = [], N = [], P = [], R = [];
+  for (let i = 0; i <= 240; i++){ const s = .6 + 1.0 * i / 240; if (Math.abs(s - 1) < 1e-6) continue; const ph = zeta(s) * zeta(s - 1), ns = zeta(2 * s - 1); F.push([s, (s - 1) * ph]); N.push([s, (s - 1) * ns]); P.push([s, (s - 1) / (1 - q ** (1 - s))]); R.push([s, ph / ns]); }
+  const top = Math.max(1.6, 1.2 / lq);
+  plot($('rpc'), {aria: 'three poles at s = 1', x: {min: .6, max: 1.6, label: 's'}, y: {min: -1.6, max: top, label: 'value'}, hlines: [{y: 0, label: '', color: 'var(--muted)'}], series: [{pts: [[1, -1.6], [1, top]], line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: R, line: true, r: 0, dash: true, color: 'var(--s4)'}, {pts: F, line: true, r: 0, color: 'var(--s1)'}, {pts: N, line: true, r: 0, color: 'var(--s2)'}, {pts: P, line: true, r: 0, color: 'var(--s3)'}, {pts: [[1, -.5, '−½'], [1, .5, '½'], [1, 1 / lq, `1/log ${q}`], [1, -1, '−1']], r: 4, color: 'var(--muted)'}]});
+  $('rpk').innerHTML = [['s1', "the photon's L, times s − 1"], ['s2', 'the neutral channel ζ(2s − 1), times s − 1'], ['s3', `the charge +1 channel at ${q}, times s − 1`], ['s4', 'ratio photon / neutral']].map(([k, t]) => `<span><svg viewBox="0 0 12 12"><rect y="4" width="12" height="4" rx="2" fill="var(--${k})"/></svg>${t}</span>`).join('');
+  const h = 1e-4, s1 = 1 + h, ratio = zeta(s1) * zeta(s1 - 1) / zeta(2 * s1 - 1), lev = zeta(s1) * zeta(s1 - 1) * (1 - q ** (1 - s1)), pc = h / (1 - q ** (-h));
+  $('rpf').dataset.err = Math.max(Math.abs(ratio + 1), Math.abs(lev + lq / 2), Math.abs(pc - 1 / lq));
+  $('rpf').innerHTML = `<div class="kv"><span>ζ(s)ζ(s − 1)/ζ(2s − 1) at s = 1 + 10⁻⁴</span><b>${ratio.toFixed(5)}</b><span>(s − 1)/(1 − ${q}^(1−s))</span><b>${pc.toFixed(5)}</b><span>1/log ${q}</span><b>${(1 / lq).toFixed(5)}</b><span>the photon at level ${q}, at s = 1 + 10⁻⁴</span><b>${lev.toFixed(5)}: finite</b><span>−(log ${q})/2</span><b>${(-lq / 2).toFixed(5)}</b><span>order of ∏ρ_p(0) at the centre</span><b>rank + 1 = rank − (−1)</b></div>`; }
+$('rp').addEventListener('input', drawPr);
+drawDen(); drawLeg(); drawOne(); drawCvs(); drawDef(); drawBox(); drawCond(); drawPh(); drawPr();
 '''
 
 
@@ -357,7 +382,7 @@ def main():
     code['__CLS__'] = N.block(CJ, 'def classDensity')
     code['__QCL__'] = N.statement(CJ, 'theorem qDensity_class ')
     need(DFB, 'def pairZ (r : ℝ) (w : ℂ) : ℂ := 1 / (1 - 2 * (r : ℂ) * Complex.cosh w + (r : ℂ) ^ 2)', 'poissonK (Real.exp (-ε)) φ = Real.sinh ε / (Real.cosh ε - Real.cos φ)')
-    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('cond-s', 'The condensate'), ('ph-s', 'The photon at s = 1'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('cond-s', 'The condensate'), ('ph-s', 'The photon at s = 1'), ('pr-s', 'The photon and rank + 1'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':
