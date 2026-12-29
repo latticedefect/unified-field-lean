@@ -113,6 +113,11 @@ for functions of no parity, `cosTransform_autocorr_bump`), and Formal Conjecture
 criterion also follows from Prove2me's sealed Connes criterion (`weil_positivity_criterion_rhs_of_connes`). Formal Conjectures' Li
 number is at most the tree's Keiper–Li coefficient, which counts multiplicity (`lambda_le_liCoeff`).
 
+Both criteria are also doors in Formal Conjectures' form, with neither direction using the proof of RH
+(`weil_positivity_criterion_door`, `li_criterion_door`). Their Weil test condition is, on even windows, the thesis's
+`poleMoment g = 0`, so their right side is photon-free positivity; their Li numbers are the Keiper–Li coefficients of the zeros of
+`ξ` counted once, which carry the same door because `ζ` has no real zero in `(0, 1)`.
+
 ## Primes in arithmetic progressions with square-root error, from the tree's GRH, with one constant for every modulus
 
 There is one `C` such that for every modulus `Q`, every unit `a` mod `Q` and every `x ≥ 16`,

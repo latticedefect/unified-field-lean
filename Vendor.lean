@@ -15819,6 +15819,7 @@ import Vendor.Whole.Dec29.FormalConjectures.WeakBSD
 import Vendor.Whole.Dec29.FormalConjectures.LiCriterion
 import Vendor.Whole.Dec29.FormalConjectures.WeilCriterion
 import Vendor.Whole.Dec29.FormalConjectures.CriterionJoins
+import Vendor.Whole.Dec29.FormalConjectures.CriterionDoors
 import Vendor.Whole.Dec29.AmplituhedronCodes.FlipTiling
 import Vendor.Whole.Dec29.AmplituhedronCodes.NullGrassmannian
 import Vendor.Whole.Dec29.AmplituhedronCodes.Glue

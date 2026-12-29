@@ -9274,3 +9274,36 @@ Tom: "it should be elegant and base don the physics", "Physics attack. Use the B
 **What it teaches.** The walk of a cycle obeys a second law: read from its hottest point it falls at least at that point's rate, from its coldest at most at that one's, so its charge per odd step lies between `log₂ (4n₀/(3n₀ + 1))` and `log₂ (4N/(3N + 1))`. A cycle whose least point is at least 3 carries charge at least `0.26 m`; the ground state carries none. Time reversal inverts every phase up to one constant, and a pattern and its reverse obey an uncertainty relation that the ground state saturates. None of it contradicts a charged cycle. Every statement is a size; the window (`window_nonempty`, 281) shows sizes exclude no `(K, m)`, and the charge window is never empty. A contradiction has to come from the phases themselves, `Σ τⱼ ≡ 0` at every prime power of the gap, and neither the temperature nor the charge controls them.
 
 **Triviality, and what it does not say.** `prefix_product` is `two_pow_mul_prod` with the even points cancelled; `second_law_*` and `heat_least` are `(3x + 1) n₀ ≤ (3n₀ + 1) x` term by term; `charge_window` is the heat bounds times `2^c`; `corner_heights` is the corner's recursion; `reversal_mirror` is one line; `reversal_uncertainty` is Cauchy–Schwarz. **Not here:** a contradiction; control of the phases at any prime.
+
+## 301. Formal Conjectures' Li and Weil criteria as doors: neither direction uses the proof of RH, and both join the hub, 2026-12-29
+
+Tom: "wire it up".
+Lean: `Vendor/Whole/Dec29/FormalConjectures/CriterionDoors.lean`, `RH.FormalConjectures`, standard axioms (the file ends with `#print axioms`).
+
+**Searched first.** The graph's 22 open statements include six Weil-positivity statements (`Door2.photonFree_two_three`,
+`ConnesConsani.photonFree_lt_two`, `WidenCoreHammer.hole`, `hole_two`, the two knife statements); all six were filled on 24 December
+(`Vendor/Whole/Dec24/SorryFill/RootFills.lean`), so they were not the wiring left. What was left: `li_criterion` and
+`weil_positivity_criterion` (§292) are `iff_of_true`, both sides from the proof of RH, so they were not doors.
+
+- **`weil_positivity_criterion_door`**: `RiemannHypothesis ↔ FCWeilPositive`. Forward from the hypothesis through Connes's criterion
+  (`FillM3M7.Phi_conv_nonneg_of_RH`) and `fc_sum_eq_neg_phi` (§296). Backward, **`photonFree_of_fcWeil`**: a window `g` of level `x`
+  with zero pole moment is a Formal Conjectures test function, because `g` is even and so `∫ g e^{x/2} = ∫ g e^{−x/2}`; its Formal
+  Conjectures sum is `−Phi(g ⋆ g) = −weilForm x g` (`FillM3M7.Phi_conv_window`); so their right side is photon-free positivity, and
+  `RH.Hub.leaf_iff_photonFree` with `leaf_iff_mathlibRH` gives RH.
+- **`li_criterion_door`**: `RiemannHypothesis ↔ FCLiPositive`. Forward from the hypothesis, Hardy's zero and the zero count. Backward,
+  **`rh_of_fcLi`**: the zeros of `ξ` each once are zero data of the Keiper–Li door (**`xiZeroSet`**, multiplicity 1, summable by the zero
+  count); `ζ` has no real zero in `(0, 1)` (`RH.Shot.riemannZeta_ne_zero_of_real`), so the zeros of `ξ` are exactly those above the
+  axis and their conjugates (**`bothZeros_surjective`**, `bothZeros_injective`), and the door's Li coefficient is Formal Conjectures'
+  `lambda n` (**`lam_eq_lambda`**; the sum converges because `lambda n > 0`: a divergent `tsum` is `0`). The door
+  (`RH.DoorDeBruijn.Li.re_ge_half_of_poly_lower_vendored`, lower bound `0`) puts every zero at `Re ≥ ½`, and `ξ(1 − s) = ξ(s)` at `Re ≤ ½`.
+- **The hub**: `widen_core_iff_fc_weil`, `widen_core_iff_fc_li` (the integer widening step of STATE §3), `li_nonneg_iff_fc_li` (the tree's
+  Keiper–Li positivity, with multiplicity, is Formal Conjectures', without), `connes_iff_fc_weil` (Prove2me's Connes criterion),
+  `fc_weil_iff_fc_li`.
+- **Checked in the graph**: from `rh_of_fcWeil`, `rh_of_fcLi` and both doors no edge path reaches `RH.riemann_hypothesis`; the map now has
+  786 doors (784 before), these two among them, and the two criteria are equivalences. The `iff_of_true` versions of §292 still reach it.
+
+**What it teaches.** Formal Conjectures' Weil test condition (both pole moments zero) is, on even functions, the thesis's single
+condition `poleMoment g = 0`: their criterion is the photon-free criterion, the one the thesis's knife proves. Their Li criterion,
+without multiplicity, is still a door because the Keiper–Li door never uses the multiplicities beyond `m ≥ 1`: the door sees only
+where the zeros are, so counting each zero once loses nothing in the converse, and loses only the equality `λ_n = liCoeff n` (§296)
+in the forward direction.
