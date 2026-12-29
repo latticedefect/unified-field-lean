@@ -6555,3 +6555,11 @@ A Wilson chain of doublings from the passage coupling up to the bare coupling is
 What the compression adds is pacing. Under two-loop spacing, `a ∝ β^{51/121} e^{−(3π²/11)β}` for SU(2) (`oneLoop_rate_su2`, `twoLoop_exponent_su2`),
 no chain at a fixed rate up to `11 log 2/(3π²)` keeps the block bounded (`fixed_rate_unbounded`, `not_matched_oneLoop`); a faster fixed rate compares
 boxes that shrink in correlation lengths. The fall must run with the two-loop coupling, which is what the passage supplies.
+
+### 10.281 The 29th: Minkowski's function from the continued fraction
+
+Tom: "Minkowski in Lean", "Define ? from continued fractions and prove MinkowskiEq, so one_family holds with no assumption". `Vendor/Whole/Dec29/CollatzKnot/Minkowski.lean` (25 theorems, standard axioms; join 279).
+
+Minkowski's question-mark function is now in Lean, defined from the continued fraction: undo one shear at a time, `x ↦ x − 1` when `x ≥ 1` and `x ↦ x/(1 − x)` below, write `1` or `0`, and read the digits as a binary number (`mink`). Its two functional equations are its first digit (`minkowskiEq_mink`), so the assumption of join 276 is discharged and `one_family_mink` holds outright: Minkowski's function takes the fixed point of a pattern's billiard orbit to the pattern's binary loop point, and the Collatz loop point of the pattern read backwards is the same corner at `q = 3`. That this is Minkowski's function: the integer part (`mink_floor`), one partial quotient at a time on the tree's Gauss map, `mink r = (1 − mink (gaussMap r))/2^{⌊1/r⌋}` (`mink_gauss`), the inversion `mink (1/x) = 1 − mink x` (`mink_inv`), and `?(y/(y + 1)) = ?(y)/2`, `?(1 − y) = 1 − ?(y)`, `?(1/3) = 1/4`, `?(2/3) = 3/4` (`question_half`, `question_flip`, `question_values`).
+
+**What it says.** On the billiard, Minkowski's function is the record of the history: each Kasner epoch writes a binary `1` and each change of era complements what follows (`mink_bkl`). That is the alternating sum of the partial quotients, and through `one_family_mink` it is the binary loop point of a Collatz pattern.

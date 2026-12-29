@@ -21,7 +21,8 @@
 -- module Vendor/Whole/Dec28/CollatzTable/CollatzTable.lean 806465d433865104
 -- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 16727d50c2742894
 -- module Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean 86f8553763f893a1
--- module Vendor/Whole/Dec29/CollatzKnot/Length.lean f5002f9270b85c1b
+-- module Vendor/Whole/Dec29/CollatzKnot/Length.lean cc6ca64c3f2451ee
+-- module Vendor/Whole/Dec29/CollatzKnot/Minkowski.lean 4b1a774e75d10ef7
 'RH.Collatz.collatz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.pat_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.pattern_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -68,5 +69,7 @@
 'RH.CollatzKnot.loopDen_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzKnot.pair_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzKnot.no_trace_dedekind_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CollatzKnot.one_family' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 11507 MB, largest Lean process 8403 MB, 4 s compiling, done
+'RH.CollatzKnot.minkowskiEq_mink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzKnot.mink_bkl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzKnot.one_family_mink' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 11508 MB, largest Lean process 8421 MB, 4 s compiling, done

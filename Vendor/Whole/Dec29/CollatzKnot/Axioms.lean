@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec29.CollatzKnot.CollatzKnot
 import Vendor.Whole.Dec29.CollatzKnot.Length
+import Vendor.Whole.Dec29.CollatzKnot.Minkowski
 
 /-! The axioms of the Collatz patterns as closed orbits of the billiard (`RH.CollatzKnot`). -/
 
@@ -51,3 +52,25 @@ import Vendor.Whole.Dec29.CollatzKnot.Length
 #print axioms RH.CollatzKnot.rholo_three
 #print axioms RH.CollatzKnot.corner_three
 #print axioms RH.CollatzKnot.one_family
+
+-- Minkowski's function from the continued fraction (Minkowski.lean)
+#print axioms RH.CollatzKnot.summable_mink
+#print axioms RH.CollatzKnot.mink_step
+#print axioms RH.CollatzKnot.mink_nonneg
+#print axioms RH.CollatzKnot.mink_le_one
+#print axioms RH.CollatzKnot.minkowskiEq_mink
+#print axioms RH.CollatzKnot.mink_zero
+#print axioms RH.CollatzKnot.mink_one
+#print axioms RH.CollatzKnot.mink_add_nat
+#print axioms RH.CollatzKnot.mink_floor
+#print axioms RH.CollatzKnot.mink_R_pow
+#print axioms RH.CollatzKnot.mink_inv
+#print axioms RH.CollatzKnot.mink_gauss
+#print axioms RH.CollatzKnot.mink_bkl
+#print axioms RH.CollatzKnot.mink_eq_question
+#print axioms RH.CollatzKnot.question_half
+#print axioms RH.CollatzKnot.question_flip
+#print axioms RH.CollatzKnot.question_values
+#print axioms RH.CollatzKnot.minkowski_loop_mink
+#print axioms RH.CollatzKnot.one_family_mink
+#print axioms RH.CollatzKnot.minkowski_scaling_mink

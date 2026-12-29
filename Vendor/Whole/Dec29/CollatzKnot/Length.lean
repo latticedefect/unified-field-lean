@@ -56,7 +56,8 @@ through the scaling at the fixed point, `λ²` against `2^K`.
 **Triviality check.** `rotate_gap` is the recursion of `S` read from the other end; `gcd_rotate` uses only that `D` is odd and prime
 to 3. The pair is computed. `minkowski_word` and `minkowski_loop` assume Minkowski's functional equations, named, and are the
 conjugacy written out; at stdout, with `?` from the continued fraction, `F(fixPt W)` and `C₁/(2^K − 1)` agree to about 90 digits for
-six words. `rholo_eq` and `corner_one` are matrix multiplication. **Not here:** Minkowski's function in Lean; a function of the
+six words. `rholo_eq` and `corner_one` are matrix multiplication. **Not here:** Minkowski's function in Lean (since in
+`Minkowski.lean`, from the continued fraction, with `minkowskiEq_mink` and `one_family_mink`); a function of the
 billiard class that does give `gcd(D, S)`; the reversal behaviour of whether a pattern closes (only `1 → 2 → 1` is known to close).
 -/
 
