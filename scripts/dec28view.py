@@ -50,7 +50,7 @@ CITED = {
              ('Dec28/Hysteresis/Bose', ['gas_condenses_at_barrier', 'vacuum_condenses']), ('Dec28/Hysteresis/FluxAverage', ['flux_average']),
              ('Dec28/Hysteresis/HeilmannLieb', ['real_roots', 'no_hole']), ('Dec28/DensityFabric/DensityFabric', ['density_fabric', 'mermin_fabric']),
              ('Dec28/DensityFabric/CriticalLine', ['tempered_real_zero_iff', 'density_tendsto_delta']),
-             ('Dec28/DensityFabric/AllPrimes', ['curve_density_product'])],
+             ('Dec28/DensityFabric/AllPrimes', ['curve_density_product']), ('Dec28/DensityFabric/TorusLaw', ['jointLaw_tendsto_dirac'])],
     'gauge': [('Dec28/FreeTurns/LightAndGluons', ['light_free', 'su2_angle_iff', 'su2_angle_cost']), ('Dec28/CurvatureBite/SharpStep', ['peak_step_sharp', 'steps_sharp', 'gap_after_sharp']),
               ('Dec28/CurvatureBite/Flat', ['light_stays']), ('Dec28/CellDefect/Cell', ['density_glue', 'defect_wins', 'cell_running', 'flat_iff']),
               ('Dec27/ColourClimb/StringAllN', ['tension_all_N']), ('Dec27/WallDrop/OneTwist', ['one_twist']),
@@ -64,7 +64,7 @@ CITED = {
     'ladder': [('Dec27/DoublingLadder/Ladder', ['doubling_ladder', 'step_stops'])],
     'collatz': [('Dec27/Collatz/CycleRuns', ['cycle_runs']), ('Dec27/Collatz/Words', ['density_not_drops']), ('Dec27/Collatz/EigenLattice', ['cycle_iff_balanced', 'mem_loop_legs_iff']),
                 ('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/OneRunSteiner', ['steiner', 'one_run_no_cycle']), ('Dec27/Collatz/TwoRunSimons', ['tworun_simons', 'two_run_no_cycle']),
-                ('Dec28/CollatzTable/CollatzTable', ['one_run_convergent', 'cycle_reversed_by_wall']), ('Dec28/CollatzTable/TwoThreeFive', ['gap_five_no_cycle', 'nontrivial_cycle_gap_ge_seven']),
+                ('Dec28/CollatzTable/CollatzTable', ['convergent_era', 'cycle_reversed_by_wall']), ('Dec28/CollatzTable/TwoThreeFive', ['gap_five_no_cycle', 'nontrivial_cycle_gap_ge_seven']),
                 ('Dec27/Collatz/LoopDen', ['cycle_iff_den_one']), ('Dec27/Collatz/LoopBench', ['same_count_test'])],
     'weil': [('Dec27/WeilCurves/WeilCurves', ['weilConjectures_curve'])],
 }
@@ -197,8 +197,8 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   become independent, each with its own law ({{jointLaw}}). The one arithmetic
   input that the thesis left as an external input, the fixed-pair limit, is a theorem on the actual networks: the normalised trace of two cyclic steps tends to the number of non-backtracking walks of
   that length on the tree when the two are the same, and to 0 when they differ ({{fixedPair_error}}).</p>
-  <p class="lede"><b>The thesis's consumer, without its tower.</b> The step that uses the fixed-pair limit needs a Ward bound and a summable majorant, and nothing of the tower the thesis built it on. On the
-  networks the class error is at most 20mn for prime powers m, n below the level ({{abs_netError_le}}), so for every summable family of edge vectors the networks' twisted V-trace Gram tends to the
+  <p class="lede"><b>The thesis's consumer, without its tower.</b> The thesis derived this limit inside a larger construction. Only two estimates are needed, and both are proved here. On the
+  networks the class error is at most 20mn for prime powers m, n below the level ({{abs_netError_le}}), so for every family of edge vectors with Σ n‖e(n)‖ finite the networks' twisted V-trace Gram tends to the
   diagonal prime packing ({{twistedTraceGram_tendsto}}). On the thesis's Pólya edges, built on the tree's own kernel Φ, that limit is the prime side of Weil's explicit formula, for every window
   ({{twistedTraceGram_tendsto_window}}).</p>
   <p class="lede"><b>From there to the Riemann hypothesis.</b> One square opened per prime turns the tree's
@@ -219,10 +219,10 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
       <div class="key"><span><i style="background:var(--s1);border-radius:50%"></i>ordinary: Tate's theorem holds for every power</span><span><i style="background:var(--s2);border-radius:50%"></i>supersingular: a quarter turn</span></div></div>
     <div class="card" id="freyf"></div></div>
   <p class="lede"><b>What it gives.</b> At every ordinary prime, each class that Frobenius fixes on any power of the curve is built from divisors: Tate's theorem ({{frey_tate_deuring}}). The primes with no corner are the odd primes
-  that divide ABC, and abc bounds the discriminant by their product ({{abc_frey_corners}}). There the curve has a different fixed point, and both kinds are Banach's ({{curve_unit_root}}, {{frey_tateParameter}}).</p>
+  that divide ABC, and abc bounds the discriminant by a constant times the power 6 + ε of their product ({{abc_frey_corners}}). At those primes the curve has a Tate parameter and at ordinary primes a unit root, and each is the fixed point of a contraction ({{curve_unit_root}}, {{frey_tateParameter}}).</p>
   <p class="lede"><b>One Frobenius in every degree.</b> On the ℓ-adic Tate module Frobenius has the characteristic polynomial X² − a_p X + p, the same for every ℓ ≠ p ({{trace_frobenius_tateModule}}), and the number of
   points over every 𝔽_{pⁿ} is 1 − trace + determinant, one term for each degree ({{lefschetz_tate_pow}}). In the tree's holes the vacuum is H⁰ ⊕ H² ({{vacuum_kerrDelta}}), a state is H¹, and the number
-  of points is the mass the state lacks ({{count_eq_mass_deficit}}).</p>
+  of points is four times the mass the state lacks ({{count_eq_mass_deficit}}).</p>
   <p class="lede"><b>Purity.</b> The Weil conjectures, in the form AxiomMath proves them, give the three root conditions of Alpöge's route to purity once the Frobenius roots occur in a variety's
   cohomology ({{isPure_of_inCohomology}}). Where the roots are roots of unity nothing is needed: Artin representations are pure ({{artin_isPure}}). The same pattern gives Sato–Tate for the angles of
   the Hurwitz quaternions from the Weil conjectures and one occurrence ({{hurwitz_satoTate_of_weil}}), and Ramanujan's bound for τ from Weil II for the tenth symmetric power of the elliptic curves
@@ -232,7 +232,7 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   degree form and one fixed point of order 2 make it a root of ω² − ω + 2, that is (1 + √−7)/2 ({{exists_cm7_omega}}), and 2ω − 1 squares to −7 ({{exists_cm7_sqrt_neg_seven}}). Deuring's criterion then
   holds both ways ({{hasse_f3375_iff}}), for j = −3375 and for j = 16581375 ({{deuring_criterion_neg3375}}, {{deuring_criterion_16581375}}), and the supersingular roots of Φ₂(X, X) are counted by the coin
   formula at every prime q ≥ 5, q ≠ 7 ({{ssRootsTwo_eq_coins}}). The positivity used is Hasse's, the same t² &lt; 4n that puts Frobenius on its circle, here with n = 2.</p>
-  <p class="not">Each purity statement has an input that is named and not proved: the Weil conjectures themselves (AxiomMath's theorem, through a port not yet in the tree), the roots' occurrence in
+  <p class="not">Each purity statement has an input that is named and not proved: the Weil conjectures themselves (AxiomMath's theorem, whose port here does not yet compile in full), the roots' occurrence in
   cohomology, the Sym¹⁰ sheaf with its tower identity, the cube lift. They are hypotheses of the theorems, stated in Lean.</p>
 </section>
 
@@ -264,8 +264,9 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   the fabric's entropies, S<sub>R</sub>/(S<sub>L</sub> − 2πJ cos(θ − θ<sub>p</sub>)), for the hole of p<sup>σ+½</sup> + p<sup>½−σ</sup> ({{density_fabric}}). At a real potential the gas has Mermin's minimum principle, and its minimum
   is the logarithm of the slope of the free energy drawn here ({{mermin_fabric}}). A tempered prime's gas condenses only on the critical line: on the real axis its factor vanishes
   only at s = ½ ({{tempered_real_zero_iff}}), and there its density is a point mass at the Satake angle ({{density_tendsto_delta}}). Over all the primes at once, the product of an
-  elliptic curve's densities continues to the centre and vanishes there to order exactly rank + 1, with no hypothesis ({{curve_density_product}}).</p>
-  <p class="not">The band is where Ramanujan's bound and the Riemann hypothesis say no wave sits; what is proved here is the shape of the landscape and the joins, not either bound. More on its own page:
+  elliptic curve's densities continues to the centre and vanishes there to order exactly rank + 1, with no hypothesis ({{curve_density_product}}). At σ → 0 the joint law of every prime's angle, on the torus of all the primes,
+  converges weakly to the point mass at the Satake point ({{jointLaw_tendsto_dirac}}).</p>
+  <p class="not">The band is where Ramanujan's bound and the Riemann hypothesis say no wave sits; what is proved here is the shape of the landscape and the joins. The two bounds are theorems of the tree, proved elsewhere. More on its own page:
   <a href="hysteresis.html">hysteresis and condensation</a>.</p>
 </section>
 
@@ -276,7 +277,7 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   <div class="half"><div class="chart"><h4>What a turn costs, for each link of the sheet</h4><div id="turn"></div></div>
     <div class="chart"><h4>The coupling as the lattice is unfolded</h4><div id="bite"></div>
       <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="bb">start at β = <b id="bbv"></b></label><input id="bb" type="range" min="2" max="40" step="1" value="12"></div></div></div></div>
-  <p class="lede"><b>The same difference, step after step.</b> Unfold the lattice by Migdal and Kadanoff's step, which doubles its spacing. Each unfolding takes a bite of about a quarter out of the gluons' coupling once it is large ({{peak_step_sharp}}). Light's does not move ({{light_stays}}). So after at most
+  <p class="lede"><b>The same difference, step after step.</b> Unfold the lattice by Migdal and Kadanoff's step, which doubles its spacing. Each unfolding lowers the gluons' coupling by about a quarter of a unit once it is large ({{peak_step_sharp}}). Light's does not move ({{light_stays}}). So after at most
   4β + 8 log β + 36 steps the unfolded theory is where a gap is proved ({{steps_sharp}}, {{gap_after_sharp}}).</p>
   <div class="two"><div class="chart"><h4>The defect of one cell, by the matter in the theory</h4><div id="cell"></div></div><div class="card" id="cellf"></div></div>
   <p class="lede">On a cell of the amplituhedron the gluons' copies fail to agree. The defect beats the screening at least eight to one at every point ({{density_glue}}, {{defect_wins}}), and it adds up to 11/3
@@ -321,7 +322,7 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   rational number, and a pattern carries a whole-number loop exactly when it is a whole number ({{cycle_iff_den_one}}); no count of the steps decides that, as two patterns with the same counts show
   ({{same_count_test}}).</p>
   <p class="lede"><b>Two, three, five.</b> The gap 2<sup>K</sup> − 3<sup>m</sup> of a loop is never 5 ({{gap_five_no_cycle}}), so every loop but 1 → 2 → 1 has a gap of at least 7 ({{nontrivial_cycle_gap_ge_seven}}). The convergents of log 3/log 2
-  that Steiner's argument checks are the eras of the billiard at the singularity started at that number ({{one_run_convergent}}), and that billiard's circle wall runs a loop backwards ({{cycle_reversed_by_wall}}).
+  that Steiner's argument checks are the eras of the billiard at the singularity started at that number ({{convergent_era}}), and that billiard's circle wall runs a loop backwards ({{cycle_reversed_by_wall}}).
   The <a href="hartnoll.html#two-s">Hartnoll–Yang page</a> draws both.</p>
   <div class="controls"><div class="ctl"><label for="rk">k = <b id="rkv"></b></label><input id="rk" type="range" min="1" max="60" value="5"></div></div>
   <div class="card" id="runf"></div>
@@ -330,7 +331,7 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
 
 <section id="all">
   <h2>The theorems on this page</h2>
-  <p class="lede">Also new: the Weil conjectures for curves over finite fields in the form AxiomMath states them ({{weilConjectures_curve}}), and at every prime level the network's step is past extremal ({{every_level_root}}). The running record of all of it is the
+  <p class="lede">Also new: the Weil conjectures for curves over finite fields in the form AxiomMath states them ({{weilConjectures_curve}}), and at every prime level all eigenvalues of the network but the constant's lie within Ramanujan's bound ({{every_level_root}}). The running record of all of it is the
   <a href="notebook.html">notebook</a>. Every line below prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. None has had a second reader.</p>
   <div class="card"><table class="thm">__ROWS__</table></div>
 </section>

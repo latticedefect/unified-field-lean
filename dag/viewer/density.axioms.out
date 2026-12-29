@@ -7,6 +7,7 @@
 -- module Vendor/Whole/Dec28/DensityFabric/AllPrimes.lean cf1b041cd7dbc729
 -- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 694a9c7595c8e213
 -- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean efe9454703b9c020
+-- module Vendor/Whole/Dec28/DensityFabric/TorusLaw.lean 73379b08cfba9de4
 'RH.DensityFunctional.density_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.eigenvalue_of_density' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.hohenberg_kohn' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -65,4 +66,8 @@
 'RH.DensityFabric.curve_density_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.wave_density_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.density_product_tendsto_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 21763 MB, largest Lean process 14693 MB, 61 s compiling, done
+'RH.DensityFabric.jointLaw_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.primeLaw_far_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.jointLaw_integral_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.jointLaw_tendsto_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 28515 MB, largest Lean process 10312 MB, 36 s compiling, done
