@@ -6649,8 +6649,8 @@ dies at the rate `n/2` (`throat_decay`), it is the Fourier transform of `|Γ(n/4
 
 **What it says.** The gap is half a unit per dimension, because the throat is a product over dimensions; the dual strip `π/2` does not move. The throat
 dies with no gap in the spectrum of its tower: the decay comes from the analyticity of the spectral density, the momentum-space reading of a mass gap,
-not the energy-support reading of `YM.Paley.supports_above`. Against GapStrip (join 291, the same hour): the density's poles are at `i(n/2 + 2k)`, so the
-leading pole moves with the dimension and the strip beside it, GapStrip's width, is `2` at every rank; only the first pole is in Lean.
+not the energy-support reading of `YM.Paley.supports_above`. Against GapStrip (join 291, the same hour): the throat is a connected correlator, so GapStrip's
+width `δ` is its `n/2`; the density's further poles are at `i(n/2 + 2k)`, `2` apart at every rank; only the first is in Lean.
 
 ### 10.291 The 29th: Deuring's count by trace is a theorem
 

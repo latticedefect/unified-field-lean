@@ -8949,11 +8949,11 @@ momentum space it is the propagator's first pole at `i·m`, `m = n/2`; read as a
 e^{−(n/2 + 2k)x}` has levels `n/2 + 2k` but alternating weights, so it is positive definite (Bochner, from `|Γ|² > 0`) and not completely monotone, and
 `supports_above`, which needs a positive measure, does not apply to it as it stands.
 
-**With join 291.** GapStrip's `gap_iff_strip` is the same sentence in Euclidean form: `Σ Z(n) e^{−sn}` has the vacuum's pole, and the gap is the width of
-the pole-free strip beside it. On the throat the two readings separate. The poles of `G` are where `n/4 + iz/2` is `0, −1, −2, …`, at
-`z = i(n/2 + 2k)`, which are the levels of the expansion above, the residues its alternating weights. The first pole, the throat's mass, moves by `½`
-per dimension (`Gc_pole`); the distance from it to the next, the width of GapStrip's strip, is `2` at every rank, because the poles of `Γ` are one
-apart. Only the first pole is proved here.
+**With join 291.** GapStrip's `gap_iff_strip` is the same sentence in Euclidean form: past the vacuum's own term, `Σ Z(n) e^{−sn}` has no pole
+within `δ` of the vacuum's, which is `Z(n)/λⁿ − 1 = O(e^{−δn})`. The throat is already the part with the vacuum taken out, a connected correlator, so
+its `δ` is `n/2`: the same width, read in Fourier form where GapStrip reads it in Laplace form. The poles of `G` are where `n/4 + iz/2` is
+`0, −1, −2, …`, at `z = i(n/2 + 2k)`, the levels of the expansion above, with its alternating weights as residues. The first, the gap, moves by `½` per
+dimension (`Gc_pole`); the levels above it are `2` apart at every rank, because the poles of `Γ` are one apart. Only the first pole is proved here.
 
 **What it does not say.** The two numbers are computed separately, each from its closed form; the general theorem that analyticity in a strip gives the
 decay (a contour shift) is not proved, nor is the density's decay `e^{−π|t|/2}` (Stirling on vertical lines). The level expansion above is written here,
