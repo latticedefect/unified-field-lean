@@ -6863,4 +6863,28 @@ Tom: "where is the twisting ?", then "Prove it". `Vendor/Whole/Dec28/TwistedTime
 
 **What it teaches.** The three swaps of the universe (`−1/a`, `1/a`, `−a`) are the three half-way shifts of its time torus, and which one the bang performs is decided by the discriminant. Close to flat the crossover `−1/a` is half the loop of ordinary time and the duality `1/a` half the loop of imaginary time (their signs are computed on the Turok page; in Lean `inv_of_pole` has them up to sign), so the swap is both together and the gluing is twisted (`half_loops`); far from flat the turning points become real and the swap falls into one of the two times. So the sign of Boyle and Turok's discriminant is the topology of the gluing over the reals.
 
-**Triviality.** `Twisted` is defined from the shifts of `a` and does not mention the constants. The flat universe is twisted and `λ = r = κ = 1` is not (`flat_twisted`, `recollapse_not_twisted`). **Not here:** a closed form for the periods; the entropy.
+**Triviality.** `Twisted` is defined from the shifts of `a` and does not mention the constants. The flat universe is twisted and `λ = r = κ = 1` is not (`flat_twisted`, `recollapse_not_twisted`). **Not here:** the entropy. The periods in closed form are the join `Loop.lean`, below.
+
+## 204. The loop of ordinary time is twice the universe's conformal length, and the period lattice is two Gauss means, 2026-12-28
+
+Tom: "Prove the length". `Vendor/Whole/Dec28/TwistedTime/Loop.lean`, `Periods.lean`, `RH.TwistedTime`, 10 more theorems in `Axioms.lean`, standard, built under memguard.
+
+**What was there.** `RH.AeonCurve.aeon_length`, `integrableOn_clock` (Dec 25: the aeon's length is finite), `RH.GaussMean.aeon_life` (`π/M(2, √(2 − K))`), `line_step`, `gauss_circle`; the scale factor over complex time of the join above. `GaussMean.lean` says "What is not here: the second period".
+
+**In Lean.** `clock_run` (the size measures the time), **`end_of_time`** (`K < 2`: analytic and positive until `∫₀^∞ clock`, a pole there), `swap_of_turn` (symmetric about a turning point, by the second-order equation), **`turn`** (`K > 2`), **`period_iff`** (for every `K² ≠ 4` the periods are `2 life(K) ℤ + 2 life(−K) iℤ`), `mean_step`, `quarter`, **`life_of_gt`** (`π/M(√(K + 2), √(K − 2))`), `conformalLength_eq_integral`, `conformalLength_eq_mean`, `conformalLength_eq_mean_of_gt`, `IsComplexUniverse.period_iff`.
+
+**What it teaches.** The second period that `GaussMean.lean` lacked is the life of the universe of opposite curvature. One formula covers all universes: the time torus is always a rectangle, its sides the two lives, and what changes at Einstein's static universe is only which half-way point the bang's swap sits at.
+
+**Check.** The closed forms agree with the loops the Turok page computes from its theta functions (6.95452 and 6.04261 at `3κ = 0.6`; 8.6636 and 5.3125 at `3κ = 2.4`). **Not here:** the entropy, the action integrated over the loops.
+
+## 205. Turok's φ⁴ field, Ward identity, Krein index and Born rule, on his own objects, 2026-12-28
+
+Tom: "where is turoks krien index, ward identity, born rule, and phi^4 feild here". `Vendor/Whole/Dec28/GhostField/GhostField.lean`, `RH.GhostField`, 15 theorems with `#print axioms`, standard, built under memguard. Drawn as picture 8 of the Turok page.
+
+**What was there.** `RH.TurokRecent.perfect_square_line`, `cubic_vertex`, `ghost_swap`; `RH.SharedLink.host_curvature`; `RH.GhostParity.ZeroHost.weakGhost_nonneg` and `Scratch.weakGhost_iff` (the Born rule for a vector, on the zeros of zeta). Under the same words, other objects: `RH.KreinLanger.kernel_card_negEigen_le_one` (index at most one, at a finite level), ym_gap's `ward_two_axis` (Ward identities of Wilson's lattice), `RH.BrandtCells.ward` (a row sum), `RH.GravityLaw`'s `born_probability` (the Born measure of a wave on the table).
+
+**In Lean.** `complete_square`, **`phi4_is_square`**, `phi4_coupling`; `shift_is_boost`, `current_conserved`, **`ward_quartic`**, **`ward_protects_square`**; **`krein_index`**; **`born_total`**, `born_ghost_even`, **`born_weak`**, `born_negative`.
+
+**What it teaches.** One plane carries all four: the norm is `ΩΥ`, the interaction is its square, the shift is the boost that keeps it, and the ghost parity is its reflection. The Ward identity protects the square because `ΩΥ` is the only thing the boost leaves.
+
+**Triviality.** Completing a square, powers of `e^s`, linear algebra, traces: the paper's steps at a point or in finite dimension. **Not here:** the path integral, the renormalisation constants, weak ghost symmetry of the theory's processes. The ghost-parity paper's text is not on disk.

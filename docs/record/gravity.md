@@ -31,6 +31,7 @@ Drawn on the site: [Quantum gravity: Root I and Root II, in 3D](https://latticed
 - [A horizon is one sign](#a-horizon-is-one-sign)
 - [Penrose, three times](#penrose-three-times)
 - [The bang's half-turn, and when it twists time](#the-bangs-half-turn-and-when-it-twists-time)
+- [Turok's four-derivative field: its Ward identity, Krein index and Born rule](#turoks-four-derivative-field-its-ward-identity-krein-index-and-born-rule)
 - [Coley's open problems, stated against the tree](#coleys-open-problems-stated-against-the-tree)
 - [A de Sitter vacuum, certified](#a-de-sitter-vacuum-certified)
 - [One crystal's colours, read at one time and over all times](#one-crystals-colours-read-at-one-time-and-over-all-times)
@@ -548,8 +549,35 @@ The proof uses the equation and no formula for its solution. In the units `λ = 
 `ρ` makes `a(η + ρ) a(η) = ±1`, so half way there `a² = 1` and `a′² = 2 − K` is the square of a real number; if a real
 time `2ρ` performs the swap, `a′ = 0` at `ρ`, and the turning point there is real only for `K ≥ 2`. The names are in
 `RH.TwistedTime` (`Vendor/Whole/Dec28/TwistedTime/`). The doubly periodic solution is Boyle and Turok's (2021, eq. 5,
-as `α sn(βη, m)`); the statement about the twist is this project's. Not here: a closed form for the periods, or
-Turok and Boyle's entropy.
+as `α sn(βη, m)`); the statement about the twist is this project's.
+
+**The loop of ordinary time is twice the universe's conformal length**, the conformal time from the bang to infinite size
+or, for a universe that recollapses, to the crunch; the loop of imaginary time is twice that of the universe with the
+opposite curvature; and the periods are exactly the rectangle lattice with those two sides (`IsComplexUniverse.period_iff`,
+`real_period_iff`). The length is a Gauss mean: `√3 π / M(2(λr)^{1/4}, √(2√(λr) − 3κ))` for a universe that never turns, which
+is `∫₀^∞ da/√((λa⁴ − 3κa² + r)/3)`, and `√3 π / M(√(3κ + 2√(λr)), √(3κ − 2√(λr)))` for one that recollapses
+(`conformalLength_eq_mean`, `conformalLength_eq_integral`, `conformalLength_eq_mean_of_gt`). The first comes from the tree's
+`aeon_life`; the second is new here. Along the way: the universe reaches infinite size at that time and not before
+(`end_of_time`), and one that recollapses is symmetric about its largest size and on the other sheet after the crunch
+(`turn`). Not here: Turok and Boyle's entropy, the action integrated over these loops.
+
+## Turok's four-derivative field: its Ward identity, Krein index and Born rule
+
+Turok's four-derivative scalar has the action `−½(□φ + λ(∂φ)²)²`. Behind it stands a field with two components and a φ⁴
+interaction, `∂Ω·∂Υ + ½λ²Ω²Υ²`. At a point of space-time and in finite dimension the paper's steps are in Lean
+(`RH.GhostField`, `Vendor/Whole/Dec28/GhostField/`):
+
+- integrating out `Υ` gives the perfect square (`phi4_is_square`), and in `T, X` with `Ω, Υ = T ± X` the interaction is the
+  O(1, 1) model `(T² − X²)²` at coupling `g = −3λ²` (`phi4_coupling`);
+- the shift `φ ↦ φ + c` is the boost of the pair, with a conserved current (`shift_is_boost`, `current_conserved`); of the five
+  quartic terms it allows only `Ω²Υ²` (`ward_quartic`), so a factor on either allowed term gives a perfect square again, with
+  only `λ` moved (`ward_protects_square`);
+- `n` modes have Krein index `n`, one ghost for each (`krein_index`);
+- `Prob(A) = tr(A†A)` adds up to the trace of the initial projection (`born_total`), can be negative (`born_negative`), and is not
+  negative under ghost parity and under weak ghost symmetry (`born_ghost_even`, `born_weak`).
+
+Not here: the path integral, the renormalisation constants, and that the theory's own processes satisfy weak ghost symmetry.
+The ghost-parity paper was read from notes; its text is not on disk.
 
 ## Coley's open problems, stated against the tree
 

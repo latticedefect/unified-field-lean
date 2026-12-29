@@ -26,7 +26,10 @@ BASE = [('Dec18/TurokCmHartnollMp/FriedmannBilliard', ['beta_pt', 'walls_pt', 'b
         ('Dec24/GravityLaw/Friedmann/Solutions', ['exists_two_sheeted']), ('Dec28/FreeBoundary/EpochsNotFree', ['radiation_free_metric', 'stiff_not_free']),
         ('Dec14/CMCorners/CMCorners', ['jLegendre_eq_jTurok']),
         ('Dec28/TwistedTime/TwistedTime', ['exists_complexUniverse', 'exists_periodPair', 'twisted_iff', 'half_loops', 'swap_real_iff', 'twisted_iff_never_turns']),
-        ('Dec28/TwistedTime/RealTime', ['isUniverse_near_bang'])]
+        ('Dec28/TwistedTime/RealTime', ['isUniverse_near_bang']),
+        ('Dec28/TwistedTime/Periods', ['period_iff', 'real_period_iff', 'conformalLength_eq_mean', 'conformalLength_eq_mean_of_gt', 'conformalLength_eq_integral']),
+        ('Dec28/GhostField/GhostField', ['phi4_is_square', 'complete_square', 'phi4_coupling', 'shift_is_boost', 'current_conserved', 'ward_quartic', 'ward_protects_square', 'krein_index',
+                                         'born_total', 'born_ghost_even', 'born_weak', 'born_negative'])]
 FE, FB, SS, HT = (W + x for x in ('Dec14/FabricEntropy/FabricEntropy.lean', 'Dec18/TurokCmHartnollMp/FriedmannBilliard.lean', 'Dec18/TurokCmHartnollMp/SheetSwap.lean',
                                   'Dec18/TurokCmHartnollMp/HartnollTurok.lean'))
 
@@ -70,7 +73,7 @@ PAPERS = [
                ('Table I', 'm/(1 + m)² = λr/(3κ)²', ['turokX_cay', 'turok_eq6_wdw'], 'same', 'with s = m/(1 + m) it is s(1 − s)'),
                ('Fig. 3', 'one torus', ['exists_periodPair', 'exists_epoch'], 'same', 'complex time modulo the periods, and the curve'),
                ('flat limit', 'm = −1, self-dual', ['turok_zero_iso'], 'obj', 'the self-duality is the automorphism [i] of the square torus')],
-         going='The tree has the torus in the paper\'s own normalisation, the trichotomy and the parametrisation by m. The rotation to complex time is κ ↦ −κ; on the flat wall it maps the universe to itself, the automorphism [i] of the square torus, which is why the lemniscatic K(½) and Γ(¼)² appear. The tree has one real period, the conformal length of an aeon, finite and twice the time to size 1 (aeon_length), and the whole period lattice as a lattice of rank two (exists_periodPair); no closed form for the periods, so no gravitational entropy.'),
+         going='The tree has the torus in the paper\'s own normalisation, the trichotomy and the parametrisation by m. The rotation to complex time is κ ↦ −κ; on the flat wall it maps the universe to itself, the automorphism [i] of the square torus, which is why the lemniscatic K(½) and Γ(¼)² appear. The tree has one real period, the conformal length of an aeon, finite and twice the time to size 1 (aeon_length), and the whole period lattice as a lattice of rank two (exists_periodPair); each side in closed form (period_iff, conformalLength_eq_mean); not the action integrated over them, so no gravitational entropy.'),
     dict(key='boyle2022thermodynamic', title='Thermodynamic solution of the homogeneity, isotropy and flatness puzzles', who='Boyle, Turok', arxiv='2210.01142', read='Read whole from its text.',
          rows=[('dust, −µa', 'adding dust', ['dust_iff'], 'obj', 'dust breaks the crossover, and a ↦ −a too'),
                ('(11a)', 'the modulus as a cross-ratio of four roots', ['universe_landen', 'landen_isogenous'], 'sub', 'at µ = 0 it is Landen\'s transform of the 2021 modulus; its Legendre curve is the time torus, the 2021 one its quotient, and the two are 2-isogenous')],
@@ -105,7 +108,9 @@ PAPERS = [
          rows=[('(2.5), (2.7)', 'the cubic vertex', ['cubic_vertex'], 'same', ''),
                ('(2.3), (5.1)', 'the action is a perfect square', ['perfect_square_line'], 'same', 'RG invariance not in Lean'),
                ('(5.4), (5.5)', 'the curvature of the host', ['host_curvature'], 'same', 'pointwise'),
-               ('(5.3)–(5.6)', 'the shift symmetry', ['ghost_swap'], 'obj', 'up to the factor 1/λ')],
+               ('(5.3)–(5.6)', 'the φ⁴ field behind the square, at g = −3λ²', ['phi4_is_square', 'phi4_coupling'], 'same', 'at a point of space-time; the path integral over Υ is not in Lean'),
+               ('(5.8)', 'the symmetry keeps the action a square', ['ward_quartic', 'ward_protects_square'], 'obj', 'which terms the shift allows, and that they give a square again; not the renormalisation constants'),
+               ('(5.3)–(5.6)', 'the shift symmetry', ['shift_is_boost', 'ghost_swap'], 'same', 'the shift is the boost of the pair')],
          going='The ghost half of the programme: the scalars are renormalisable, IR finite and asymptotically free, and a Ward identity keeps the square. The tree meets it at the algebra, and in OnePrinciple\'s run of the same principle on Wilson\'s SU(2) lattice, which parts where links fail to commute.'),
     dict(key='boyle2025kahlerdirac', title='CPT-symmetric Kähler–Dirac fermions', who='Boyle, Deng', arxiv='2511.11548', read='Read whole from its text.',
          rows=[('(5), (6)', 'Λ = diag(1, 1, −1, −1)', ['krein_kappa_self'], 'obj', 'the second sheet against κ-positivity'),
@@ -117,10 +122,12 @@ PAPERS = [
                ('φ inflation', 'golden self-similarity', ['inflate_eigen'], 'obj', '')],
          going='Their E₁₀ = II₉,₁ is the BKL wall lattice, which the tree proves is E₈ ⊕ U; its smallest cousin is Hartnoll\'s AE₃, whose Coxeter element has characteristic polynomial (λ + 1)(λ² − 3λ + 1), eigenvalue φ² and infinite order (coxAE3_golden, coxAE3_eigen, coxAE3_infinite_order): a φ² boost on a Lorentzian lattice, not a quasicrystal. The free-boundary paper removes the billiard; this one uses its lattice.'),
     dict(key='bateman2026ghostparity', title='Escape from Ostrogradsky via hidden ghost parity', who='Bateman, Turok', arxiv='2607.00096', read='No text of this paper is on disk; read from the earlier read notes and the tree\'s GhostParity work.',
-         rows=[('(1)', 'a Krein space', ['krein_kappa_self'], 'obj', 'κ is a reflection of zeros, not charge conjugation'),
-               ('(7), (8)', 'the generalised Born rule', ['weakGhost_nonneg'], 'sup', 'in vector form'),
+         rows=[('(1)', 'a Krein space, one ghost in every mode', ['krein_index', 'krein_kappa_self'], 'same', 'finitely many modes; the older one has κ a reflection of zeros'),
+               ('(6)', 'the Born rule tr(A†A), and that it adds up', ['born_total'], 'same', 'in finite dimension'),
+               ('(7), (8)', 'weak ghost symmetry gives positive probabilities', ['born_weak', 'born_ghost_even', 'weakGhost_nonneg'], 'same', 'in finite dimension; that the theory satisfies it is not in Lean'),
+               ('(14)', 'the O(1, 1) φ⁴ model', ['phi4_is_square', 'phi4_coupling'], 'same', 'at a point'),
                ('light cone', 'the null pair', ['krein_null_of_eigen'], 'obj', '')],
-         going='Ghost parity is what makes the scalars acceptable. The tree built a Krein space on the zeros with κ the reflection and proved the paper\'s (8) there in vector form; the mechanism adds nothing to the Weil form\'s own positivity.'),
+         going='Ghost parity is what makes the scalars acceptable. The tree has the paper\'s own steps in finite dimension: the Krein index, the Born rule, that it adds up, and weak ghost symmetry. An older Krein space on the zeros of zeta, with κ the reflection, has (8) in vector form; there the mechanism adds nothing to the Weil form\'s own positivity.'),
     dict(key='boyle2026radiationera', title='Might the radiation era extend back to the Big Bang?', who='Boyle, Turok, Vaibhav', arxiv='2609.11750', read='No text of this paper is on disk; read from TUROK_RECENT_READING.md.',
          rows=[('(2), (3)', 'the spin-2 propagator\'s poles', ['ghost_pole'], 'same', 'the spin-2 part'),
                ('(4), (5)', 'the double pole', ['two_pole'], 'analogy', 'two_pole assumes two distinct poles')],
@@ -195,7 +202,7 @@ BODY_TAIL = r'''
   <h2>What is missing</h2>
   <ul class="open">
     <li><b>The quantum state.</b> The CPT-invariant vacuum is not in the tree. A Fock space, its vacuum and a Bogoliubov transformation are, for the horizon of a Kerr hole (<span class="mono">GravityLaw/Bogoliubov/Fock.lean</span>) and not for Boyle and Turok's frames. Their classification is short SL₂ algebra and could be written.</li>
-    <li><b>Periods.</b> The gravitational entropy and the thermodynamics are period integrals of the time torus; the tree has the torus, its period lattice ({{exists_periodPair}}) and one real period as an integral, the conformal length of an aeon (<span class="mono">aeon_length</span>), with no closed form. For the flat universe the period is a
+    <li><b>Periods.</b> The gravitational entropy and the thermodynamics are period integrals of the time torus; the tree has the torus, its period lattice ({{exists_periodPair}}) and both sides of it in closed form, as twice the conformal lengths of the universe and of its opposite ({{period_iff}}, {{conformalLength_eq_mean}}); the action integrated over them, which is the entropy, is not there. For the flat universe the period is a
     central L-value of the congruent-number curve of 2 (a computation, not Lean).</li>
     <li><b>The anomaly and the fermions.</b> The trace anomaly, the dimension-zero vacuum and the Kähler–Dirac fermions have no counterpart in the Lean.</li>
   </ul>
