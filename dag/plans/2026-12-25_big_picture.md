@@ -6243,3 +6243,13 @@ proves `θ_D = gd(β_D/2)` (`innerPhase_eq_gd_beta`), which `ErgoHecke` cited to
 
 **What it says.** The touching rapidity and the temperature are one horizon read through an involution that exchanges the boost
 and the twist; the flip slides along the ray and fixes the extremal holes, where the partners live.
+
+### 10.248 The 29th: Ш ≅ M × M
+
+Tom: "Ш ≅ M × M. Prove the strong form, two copies e and m, as OpenAI's Double does". `Vendor/Whole/Dec29/StrongBSD/{OAIDouble,
+CasselsDouble}.lean`, standard axioms (join 234).
+
+**What it says.** OpenAI's `Double.alternating` is in the tree, ported unchanged with the `ℚ/ℤ` lemmas it uses, and compiles with only
+Mathlib beneath it. An alternating perfect pairing into `ℚ/ℤ` splits a finite abelian group as `M × M`. With the Cassels–Tate
+pairing, `Ш ≃ M × M` (`sha_double`): the toric code's charges and fluxes. Each copy has the size of a Lagrangian (`sector_sizes`).
+Under strong BSD, `L*(E, 1) · |T|²/(Ω R ∏ c_p) = |M|²` (`analytic_sha_double`).

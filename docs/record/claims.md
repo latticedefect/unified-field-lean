@@ -181,7 +181,8 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     at the centre is `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` (`RH.StrongBSD.density_leading`). The densities fix `|Ш|`
     (`RH.StrongBSD.sha_from_densities`). The critical free energy splits into a residual entropy built from Ω, R, Ш, the Tamagawa
     numbers and the torsion (`residual_entropy`). Ш is the ground-state degeneracy of an arithmetic BF theory (`sha_topological`).
-    With the Cassels–Tate pairing, `|Ш| = |L|²` for a Lagrangian `L`, the toric code's `|e| · |m|` (`RH.StrongBSD.sha_card_eq_sq`).
+    With the Cassels–Tate pairing, `|Ш| = |L|²` for a Lagrangian `L`, the toric code's `|e| · |m|` (`RH.StrongBSD.sha_card_eq_sq`),
+    and in the strong form `Ш ≃ M × M` (OpenAI's `Double.alternating`, ported; `RH.StrongBSD.sha_double`).
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.

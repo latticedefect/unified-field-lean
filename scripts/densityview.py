@@ -57,7 +57,8 @@ CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenval
          ('Dec29/StrongBSD/ResidualEntropy', ['log_norm_two_bsd', 'residual_entropy']),
          ('Dec29/StrongBSD/TopologicalOrder', ['bf_partition', 'sha_topological']),
          ('Dec29/StrongBSD/CasselsTate', ['skew', 'le_orth_comm', 'card_orth', 'exists_lagrangian', 'card_eq_sq', 'isSquare_card', 'sha_card_eq_sq', 'sha_isSquare',
-                                         'analytic_sha_square', 'bf_partition_square'])]
+                                         'analytic_sha_square', 'bf_partition_square']),
+         ('Dec29/StrongBSD/CasselsDouble', ['qToR_injective', 'sha_double', 'sector_sizes', 'analytic_sha_double'])]
 DFB = W + 'Dec28/DensityFabric/DensityFabric.lean'
 CJ = W + 'Dec28/DensityFabric/ConnesJoin.lean'
 
@@ -268,7 +269,14 @@ BODY = r'''
   <p class="lede">In the toric code the anyons are the charges e and the fluxes m. Their braiding is an alternating perfect pairing, and the ground states on a torus number |e| · |m| = n². The Cassels–Tate pairing on Ш is an alternating perfect pairing into ℚ/ℤ, and Park and Park read it as the arithmetic BF functional. The same counting makes |Ш| a square.</p>
   <p class="lede"><b>The proof.</b> It runs on the tree's pairing machinery from the Leech lattice work: circle characters, and the count of characters trivial on a subgroup. An alternating pairing is skew ({{skew}}). The orthogonal of a subgroup H has |H<sup>⊥</sup>| = |G/H| ({{card_orth}}). A maximal isotropic subgroup L is its own orthogonal ({{exists_lagrangian}}): if some z ∈ L<sup>⊥</sup> lay outside L, then L + ℤz would be isotropic and larger. So |G/L| = |L| and |G| = |L| · |G/L| = |L|² ({{card_eq_sq}}). L is the electric sector and G/L the magnetic.</p>
   <p class="lede"><b>For Ш.</b> With the Cassels–Tate pairing, |Ш| = |L|² ({{sha_card_eq_sq}}, {{sha_isSquare}}). By strong BSD the analytic order L*(E, 1) · |T|²/(Ω R ∏ c<sub>p</sub>) is the square |L|² ({{analytic_sha_square}}), and the BF partition function is (|E(ℚ)/n| · |L|)² ({{bf_partition_square}}).</p>
-  <p class="not">OpenAI's Lean has the stronger statement Ш ≅ M × M, two copies (Double.alternating). It proves |Ш| a square for every elliptic curve, the Cassels–Tate form being alternating through the principal polarization (square_sha_of_dim_one, December 25). Those files are in their strong-BSD proof, which is not compiled here, so on this page the pairing on Ш is the input CasselsTatePairing.</p>
+  <p class="not">OpenAI's Lean has the stronger statement Ш ≅ M × M, two copies (Double.alternating). It proves |Ш| a square for every elliptic curve, the Cassels–Tate form being alternating through the principal polarization (square_sha_of_dim_one, December 25). Double.alternating is now in the tree (next section). The construction of the pairing for elliptic curves is in their strong-BSD proof, which is not compiled here, so on this page the pairing on Ш is the input CasselsTatePairing.</p>
+</section>
+
+<section id="dbl-s">
+  <h2>Ш ≅ M × M</h2>
+  <p class="lede">The strong form: Ш is two copies of one group, the charges e and the fluxes m. OpenAI proves it as Double.alternating. A finite abelian group with an alternating pairing into ℚ/ℤ, nondegenerate, is M × M. The proof is by induction. Take y of maximal order n; some x has ⟨x, y⟩ = 1/n; then ⟨x⟩ ≅ ⟨y⟩ ≅ ℤ/n, and the group is ⟨x⟩ ⊕ ⟨y⟩ ⊕ K with K the joint kernel, on which the pairing is again alternating and perfect. Their code (the ℚ/ℤ lemmas, KilledBy.card and Double) is now in the tree, ported unchanged from their December 25 files. It compiles on our pin with only Mathlib beneath it.</p>
+  <p class="lede"><b>For Ш.</b> With the Cassels–Tate pairing in ℚ/ℤ, Ш ≃ M × M and |Ш| = |M|² ({{sha_double}}). The same pairing in ℝ/ℤ, through the injection ℚ/ℤ ↪ ℝ/ℤ ({{qToR_injective}}), has a Lagrangian L, and each copy has its size: |M| = |L| ({{sector_sizes}}). These are two descriptions of one sector: half of Ш as a subgroup, and one factor of a splitting. By strong BSD the analytic order L*(E, 1) · |T|²/(Ω R ∏ c<sub>p</sub>) is |M|² ({{analytic_sha_double}}).</p>
+  <p class="not">For elliptic curves OpenAI build the pairing alternating from the principal polarization of the origin line bundle (square_sha_of_dim_one). That construction is in their strong-BSD proof, which is not compiled here, so on this page the pairing is the input CasselsTatePairingQ.</p>
 </section>
 
 <section id="open-s">
@@ -453,7 +461,7 @@ def main():
     code['__CLS__'] = N.block(CJ, 'def classDensity')
     code['__QCL__'] = N.statement(CJ, 'theorem qDensity_class ')
     need(DFB, 'def pairZ (r : ℝ) (w : ℂ) : ℂ := 1 / (1 - 2 * (r : ℂ) * Complex.cosh w + (r : ℂ) ^ 2)', 'poissonK (Real.exp (-ε)) φ = Real.sinh ε / (Real.cosh ε - Real.cos φ)')
-    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('cond-s', 'The condensate'), ('ph-s', 'The photon at s = 1'), ('pr-s', 'The photon and rank + 1'), ('deep-s', 'The deep form at the centre'), ('mert-s', "Mertens' theorems"), ('sbsd-s', 'Strong BSD'), ('sha-s', 'Ш from the densities'), ('ct-s', 'Cassels–Tate'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('cond-s', 'The condensate'), ('ph-s', 'The photon at s = 1'), ('pr-s', 'The photon and rank + 1'), ('deep-s', 'The deep form at the centre'), ('mert-s', "Mertens' theorems"), ('sbsd-s', 'Strong BSD'), ('sha-s', 'Ш from the densities'), ('ct-s', 'Cassels–Tate'), ('dbl-s', 'Ш ≅ M × M'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':

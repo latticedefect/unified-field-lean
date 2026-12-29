@@ -203,6 +203,12 @@ the magnetic. With the Cassels–Tate pairing on Ш, `|Ш| = |L|²` (`sha_card_e
 (`bf_partition_square`). OpenAI's Lean has `Ш ≅ M × M` for every elliptic curve (`Double.alternating`, `square_sha_of_dim_one`),
 in its strong-BSD proof; here the pairing is the input `CasselsTatePairing`.
 
+**Ш ≅ M × M** (`OAIDouble.lean`, `CasselsDouble.lean`, standard axioms). OpenAI's `Double.alternating` (an alternating pairing into
+`ℚ/ℤ`, nondegenerate, splits a finite abelian group as `M × M`) is ported unchanged from their December 25 files, with the `ℚ/ℤ`
+lemmas and `KilledBy.card` it uses, and compiles on our pin. With the Cassels–Tate pairing in `ℚ/ℤ`, `Ш ≃ M × M` and `|Ш| = |M|²`
+(`sha_double`): two copies, the charges and the fluxes of the toric code. The same pairing in `ℝ/ℤ` (`qToR_injective`) has a Lagrangian
+`L` with `|M| = |L|` (`sector_sizes`), and under strong BSD `L*(E, 1) · |T|²/(Ω R ∏ c_p) = |M|²` (`analytic_sha_double`).
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

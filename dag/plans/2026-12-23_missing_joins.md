@@ -7413,3 +7413,21 @@ Tom: "yeah dude the whole point is the physics=number theory", "so serach for it
 **What it teaches.** An epoch near the bang is a shear of the lattice, and a shear is one turn of `log Δ`. The two shears turn it opposite ways, and the eras alternate between them; so the history of a cycle is read by the modular form as an alternating sum. The dynamics needs all the digits; `Δ` keeps one number of them, and that number belongs to the class in the modular group.
 
 **Triviality, and what it does not say.** The alternating sum is not put in: `Winds` speaks of a continuous logarithm along the path of lattices and determines the number (`Winds.unique`), and the path is the geodesic of the cycle's matrix (`axis_of_cycle`). `two_eras` shows that every whole number from `0` up occurs. **Check.** For twelve cycles of two to six eras: the turns of `g₄³ − g₆²` counted along the path, and Gauss's integral of the path with a trefoil, both equal to the alternating sum. (With the path as it is, four of the integrals came out wrong at first: in a long era it runs within `10⁻³` and less of the knot, nearer than the polygons were exact. Drawn out of the cusp, or with finer polygons, they agree.) **Not here:** that the turns are the linking number with the trefoil (Ghys 2007), for which `gaussLink` of a curve with the trefoil has to be compared with the turns of `g₄³ − g₆²`.
+
+## 234. Ш ≅ M × M: OpenAI's `Double.alternating` in the tree; two copies, `e` and `m`, 2026-12-29
+
+Tom: "Ш ≅ M × M. Prove the strong form, two copies e and m, as OpenAI's Double does".
+Lean: `Vendor/Whole/Dec29/StrongBSD/OAIDouble.lean` (`RH.StrongBSD.OAIDouble`, OpenAI's code), `Vendor/Whole/Dec29/StrongBSD/CasselsDouble.lean` (`RH.StrongBSD`), standard axioms (`Axioms.lean`, 44 lines).
+
+**Searched first.** OpenAI's `BSD/Common/Parity.lean` (`Double`, `Double.alternating`, its private `pair` and `orth`), `CohomCharacter.lean` (`QModZ`, `torsion`, `generator`, `order_generator`, `torsion_eq`, `card_torsion`, `dual`), `Admissible.lean` (`KilledBy`, `KilledBy.card`), in the strong-BSD cone copied on 12-29 and not compiled. These declarations need only Mathlib; the files they sit in import Selmer and Sha machinery they do not use.
+
+- `OAIDouble.lean`: those declarations, unchanged, under `RH.StrongBSD.OAIDouble` (1,518 Mathlib jobs, 2 s). **`Double.alternating`**: a finite abelian group with an alternating pairing into `ℚ/ℤ`, nondegenerate on the right, is `M × M`. By strong induction on `|G|`: `y` of maximal order `n`, `x` with `⟨x, y⟩ = 1/n` (`pair`), `G = ⟨x⟩ ⊕ ⟨y⟩ ⊕ K` with `K` the joint kernel (`orth`), and the pairing on `K` again alternating and perfect.
+- **`qToR`**, **`qToR_injective`**: `ℚ/ℤ ↪ ℝ/ℤ`.
+- `CasselsTatePairingQ`, `toReal`: the Cassels–Tate pairing in `ℚ/ℤ` (OpenAI's hypotheses), and the same pairing in `ℝ/ℤ` as a `CasselsTatePairing` (join 231).
+- **`sha_double`**: `Ш ≃ M × M`, `|Ш| = |M|²`.
+- **`sector_sizes`**: each copy has the size of a Lagrangian, `|M| = |L|`.
+- **`analytic_sha_double`**: under strong BSD, `L*(E, 1) · |T|²/(Ω R ∏ c_p) = |M|²`.
+
+**What it teaches.** The toric code's anyons are `e × m` with `e ≅ m`, and Ш is the same: two copies of `M = ⊕ ℤ/n_i`, built from the successive pairs `⟨x_i, y_i⟩ = 1/n_i`. A Lagrangian is half of Ш as a subgroup; `M` is one factor of a splitting. Their sizes agree.
+
+**Triviality, and what it does not say.** The content is OpenAI's induction. `sector_sizes` compares two square roots of `|Ш|`. Not here: the construction of the Cassels–Tate pairing and its alternation for elliptic curves (OpenAI's `square_sha_of_dim_one`, uncompiled), which is the input `CasselsTatePairingQ`; a choice of `L` that is one of the two copies.
