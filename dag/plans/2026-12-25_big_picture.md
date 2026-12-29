@@ -6115,8 +6115,7 @@ Tom: "keep going, discharge WeilConjecturesStatement when it builds". AxiomMath/
 Ramanujan consumers, standard axioms (joins 223).
 
 **What it says.** The Riemann hypothesis over finite fields, in every dimension, is now a theorem of the tree next to RH,
-GRH and ERH: every door that took it as `hW` rests on a proof. **Still open:** WireWeil's Eichler doors, WeilRoots,
-HurwitzWeil and PotentialJoin, blocked by two name clashes between the port and the tree (Prove2me's
-`GeometricallyIrreducible.geometricallyConnected`, grh-compact's root `reprMap`), which also keep WeilDischarge out of
-`Vendor.lean`.
+GRH and ERH: every door that took it as `hW` rests on a proof. WireWeil's two Eichler doors are discharged too, after moving them into a file clear of the clash. **Still open:**
+WeilRoots, HurwitzWeil and PotentialJoin's two theorems (`WeilDischargeConsumers.lean`, waiting on the OpenAI port's BSD
+chain); WeilDischarge stays out of `Vendor.lean` (two name clashes between the port and the tree).
 

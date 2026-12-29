@@ -7216,11 +7216,17 @@ finite fields sits beside RH for `ζ` (OpenAI), GRH (grh-compact) and ERH (Alpö
 
 **Triviality, and what it does not say.** Not trivial: the proof is AxiomMath's full cone (Grothendieck's trace formula,
 Poincaré duality, ℓ-independence, Deligne's weight bound through Laumon's Fourier transform), checked here by the kernel.
-It does not yet reach WireWeil's two Eichler doors, `WeilRoots`, `HurwitzWeil` or `PotentialJoin`: their closures hold the
-tree's Prove2me `AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected` and grh-compact's root `reprMap`, which
-the port declares too, and one environment cannot hold both; for the same reason `WeilDischarge` is not in `Vendor.lean`.
-Renaming the port's `reprMap` (in `StacksFrontier/RingTheory/CompleteLocalRing/Noetherian/LeadingTerm`) would recompile
-2,135 port modules; its `geometricallyConnected` 136.
+**The consumers moved instead of the port.** Tom: "what if we changed the consumer". The two clashing names reach the
+consumers only through files they need for other theorems, so the `hW` theorems were moved, names unchanged, into files
+that avoid them: `WireWeil/WireWeilDoors.lean` (the two Eichler doors, without the P2M curves chain that holds the
+Prove2me `GeometricallyIrreducible.geometricallyConnected`) and `PotentialJoin/WeilPotentials.lean` (`weil_potentials`,
+`forms_roots_potential`, without `PhaseJoin`'s path to grh-compact's root `reprMap`); `WireWeil.lean` and
+`PotentialJoin.lean` import them, so nothing downstream changes (`WeilCurves`, `PotentialJoin`'s axioms rebuilt).
+`eichlerCorrespondence_of_pointCount`, `eichlerCorrespondence_of_tate_lefschetz` are now in `WeilDischarge.lean`, standard
+axioms. `WeilDischargeConsumers.lean` discharges `WeilRoots`, `HurwitzWeil` and the two potentials; it waits on
+`OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Places`, which another session's OpenAI-port work (2,673 untracked files in
+`Ports/OpenaiErh`, 2026-12-29) has left without an olean. `WeilDischarge` stays out of `Vendor.lean`: `Vendor.lean`'s own
+closure holds both copies of each name.
 
 ## 224. The binary word of a block of zeros at m = 4: its k flips are the k free roots of ⟨Y Z_0 Z_1 Z_2 Z(x)⟩, 2026-12-28
 

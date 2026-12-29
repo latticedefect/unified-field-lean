@@ -14477,6 +14477,7 @@ import Vendor.Whole.Nov08.ZeroSquares
 import Vendor.Whole.Nov10.CoupledNoGo
 import Vendor.Whole.Nov10.WireConnes
 import Vendor.Whole.Nov10.WireKerr
+import Vendor.Whole.Nov10.WireWeil.WireWeilDoors
 import Vendor.Whole.Nov10.WireWeil.WireWeil
 import Vendor.Whole.Nov11.BornFloor
 import Vendor.Whole.Nov11.CheckSound
@@ -15490,6 +15491,7 @@ import Vendor.Whole.Dec28.HurwitzWeil.HurwitzWeil
 import Vendor.Whole.Dec28.TauSheaf.Axioms.TauSheaf
 import Vendor.Whole.Dec28.TauSheaf.TauSheaf
 import Vendor.Whole.Dec28.PotentialJoin.Axioms.PotentialJoin
+import Vendor.Whole.Dec28.PotentialJoin.WeilPotentials
 import Vendor.Whole.Dec28.PotentialJoin.PotentialJoin
 import Vendor.Whole.Dec28.DensityFabric.DensityFabric
 import Vendor.Whole.Dec28.DensityFabric.CriticalLine

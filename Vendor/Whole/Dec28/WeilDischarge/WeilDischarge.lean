@@ -3,6 +3,7 @@ import Vendor.Whole.Nov07.ESWeilFromWeil
 import Vendor.Whole.Nov07.WeilDeligne.RamanujanFromPointCount
 import Vendor.Whole.Nov07.WeilDeligne.ESWeilFromWeilKummer
 import Vendor.Whole.Nov07.WeilPositivity.WeilStatement
+import Vendor.Whole.Nov10.WireWeil.WireWeilDoors
 
 /-!
 # The Weil conjectures, every dimension: the tree's statement discharged
@@ -20,7 +21,7 @@ coefficients by Laumon's Fourier transform). Ported to our pin in `Ports/AxiomWe
 Here:
 * `weilConjectures`, `weilConjectures_pointCount`, `weilConjectures_kummer`, `weilConjectures_positivity`: the four
   statement copies, each AxiomMath's theorem at universe `0`;
-* the three Ramanujan consumers with `hW` discharged (`WireWeil`'s two doors: see the note at the end).
+* the three Ramanujan consumers and `WireWeil`'s two Eichler doors with `hW` discharged.
 
 `Vendor/Whole/Dec27/WeilCurves` proved the consumers for projective curves from the tree's own
 `RH.P2M.WeilConjectures.weil_conjectures_curves`; here they hold for every proper curve (no `IsProjectiveOver`), and
@@ -98,22 +99,61 @@ theorem ramanujan_of_weil_kummer {ℓ : ℕ} (hℓ : 0 < ℓ)
     ∀ a : ℂ, Module.End.HasEigenvalue (Fr + Ver) a → a.im = 0 ∧ |a.re| ≤ 2 * Real.sqrt ℓ :=
   RHIntake.WeilKummer.test_ramanujan_of_weil_kummer weilConjectures_kummer hℓ F hF X V Fr Ver hFV hVF hLef hdual
 
-/-! ### `WireWeil`'s Eichler doors
+/-! ## `WireWeil`'s Eichler doors -/
 
-`RH.EsTower.Wire.eichlerCorrespondence_of_weil_pointCount` and `…_of_tate_lefschetz` (`Vendor/Whole/Nov10/WireWeil`) take the
-statement too, but their import closure holds the tree's Prove2me theorem
-`AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected`
-(`Vendor/P2M/Theorems/Thm_AlgebraicGeometry_GeometricallyIrreducible_geometricallyConnected.lean`, through the P2M proof of
-Weil for curves), and the port declares the same name in
-`StacksFrontier/AlgebraicGeometry/Variety/GeometricIrreducibleComponents/ConnectedComponents.lean`; one environment cannot
-hold both. For projective curves those two doors are discharged in `Vendor/Whole/Dec27/WeilCurves` from the tree's own
-`weil_conjectures_curves`. -/
+section Eichler
 
-/-! ### `WeilRoots`, `HurwitzWeil`, `PotentialJoin`
+open Matrix RH.EsTower AlgebraicCurve ModularCurve
 
-These three (2026-12-28) take the same `hW`, but their closure holds `Ports/GrhCompact/Lib/Cohomology/Etale/Defs.lean`,
-whose root-namespace `reprMap` the port declares too (`StacksFrontier/RingTheory/CompleteLocalRing/Noetherian/LeadingTerm`).
-For the same reason this file is not imported in `Vendor.lean`, whose closure holds both. -/
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+
+/-- **Eichler's correspondence from point counts, unconditional**: `WireWeil`'s door with the Weil conjectures
+discharged, for proper curves. -/
+theorem eichlerCorrespondence_of_pointCount
+    {m : ι → ℝ} {B : ℕ → Matrix ι ι ℝ} {primes : Set ℕ}
+    (hPC : ∀ ℓ ∈ primes, ∃ (F : Type) (_ : Finite F) (_ : Field F) (_ : Nat.card F = ℓ)
+      (X : Over (Spec (.of F))) (_ : GeometricallyIrreducible X.hom) (_ : IsProper X.hom)
+      (_ : SmoothOfRelativeDimension 1 X.hom) (κ : Type) (_ : Fintype κ) (α β : κ → ℂ),
+      (∀ n : ℕ, 0 < n → ∃ (E : Type) (_ : Field E) (_ : Algebra F E) (_ : FiniteDimensional F E),
+        Module.finrank F E = n ∧
+        (Nat.card (Over.mk (Spec.map <| CommRingCat.ofHom <| algebraMap F E) ⟶ X) : ℂ) =
+          1 + (ℓ : ℂ) ^ n - ∑ j, (α j ^ n + β j ^ n)) ∧
+      ∀ (v : ι → ℝ) (lam : ℝ), v ≠ 0 → m ⬝ᵥ v = 0 → B ℓ *ᵥ v = lam • v → ∃ j, (lam : ℂ) = α j + β j) :
+    RH.EsTower.EichlerCorrespondence m B primes :=
+  RH.EsTower.Wire.eichlerCorrespondence_of_weil_pointCount weilConjectures_pointCount hPC
+
+/-- **Eichler's correspondence from the Tate module and the Lefschetz count, unconditional**: `WireWeil`'s door with the
+Weil conjectures discharged, for proper curves. -/
+theorem eichlerCorrespondence_of_tate_lefschetz
+    {m : ι → ℝ} {B : ℕ → Matrix ι ι ℝ} {primes : Set ℕ}
+    (h : ∀ ℓ ∈ primes,
+      ∃ (K : Type) (_ : Field K) (N : ℕ) (_ : NeZero N) (_ : IsAlgClosed K)
+        (_ : IsCurveOver K (modularFunctionFieldC K N)) (_ : Fact ℓ.Prime) (_ : CharP K ℓ)
+        (data : ModularPolynomialData ℓ) (hKr : KroneckerCongruence ℓ data)
+        (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V) (_ : FiniteDimensional ℂ V)
+        (ρ : AddMonoid.End (Pic0 K (modularFunctionFieldC K N)) →+* Module.End ℂ V)
+        (φ : (ι → ℂ) →ₗ[ℂ] V) (F : Type) (_ : Finite F) (_ : Field F) (_ : Nat.card F = ℓ)
+        (X : Over (Spec (.of F))) (_ : GeometricallyIrreducible X.hom) (_ : IsProper X.hom)
+        (_ : SmoothOfRelativeDimension 1 X.hom),
+        (∀ n : ℕ, 0 < n → ∃ (E : Type) (_ : Field E) (_ : Algebra F E) (_ : FiniteDimensional F E),
+          Module.finrank F E = n ∧
+          (Nat.card (Over.mk (Spec.map <| CommRingCat.ofHom <| algebraMap F E) ⟶ X) : ℂ) =
+            1 + (ℓ : ℂ) ^ n -
+              (((LinearMap.charpoly (ρ (RHIntake.FLTLink.FrE K N data hKr))).roots).map (· ^ n)).sum) ∧
+        ((LinearMap.charpoly (ρ (RHIntake.FLTLink.FrE K N data hKr))).roots).map (fun z => (ℓ : ℂ) / z) =
+          (LinearMap.charpoly (ρ (RHIntake.FLTLink.FrE K N data hKr))).roots ∧
+        (∀ v : ι → ℝ, m ⬝ᵥ v = 0 → φ (fun i => (v i : ℂ)) = 0 → v = 0) ∧
+        (∀ w : ι → ℂ, φ ((B ℓ).map (Complex.ofRealHom) *ᵥ w) = ρ (RHIntake.FLTLink.TE K N data hKr) (φ w))) :
+    RH.EsTower.EichlerCorrespondence m B primes :=
+  RH.EsTower.Wire.eichlerCorrespondence_of_tate_lefschetz weilConjectures_pointCount h
+
+end Eichler
+
+/-! The two doors are taken from `WireWeil/WireWeilDoors.lean`: `WireWeil.lean` itself imports the tree's Prove2me
+`AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected`, which the port declares too
+(`StacksFrontier/AlgebraicGeometry/Variety/GeometricIrreducibleComponents/ConnectedComponents.lean`). `WeilRoots`,
+`HurwitzWeil` and `PotentialJoin`'s two `hW` theorems are discharged in `WeilDischargeConsumers.lean`. This file is not
+imported in `Vendor.lean`, whose closure holds both copies of that name and grh-compact's root `reprMap` (also in the port). -/
 
 
 end RH.WeilDischarge
