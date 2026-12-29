@@ -17,7 +17,7 @@ Tom, 2026-12-29: "Spectral form. Write the difference over the excited states of
 **What must be bounded.** `s_0 − s_i` is the rate at which the mass `log (λ_0/λ_i)` falls when `β` grows. So the size of the box is not in the problem: `LowestBound N L r β` asks it of one state, a lowest excited one: `s_0 − s_v ≤ r · log (Λ/σ)`, its deficit of action at most `r` times its own mass.
 * **`mass_falls`**: with this from `β₁` to `β`, a mass `δ` at `β₁` leaves at least `δ e^{−(ρ β − ρ β₁)}`, `ρ' = r`, on every slice where it holds.
 * **`gap_of_lowest`**: for `SU(2)`, one `R` for every `β ≥ 2/5` and every side from some `L₀` on gives `UniformGap 2 β` at every `β ≥ 0`. `gap_of_lowest_su`: for every `SU(N)`, one `R` on each bounded range from `1/14` on.
-* **`mass_in_units`**: with a spacing `ε`, and `r = −ε'/ε`, the rate at which the spacing falls, the mass is at least `Δ ε(β)` with one `Δ > 0`: the gap in the units of the continuum. The step at the fall `1/(2000 K)` could not reach this.
+* **`mass_in_units`**: with a spacing `ε`, and `r = −ε'/ε`, the rate at which the spacing falls, the mass is at least `Δ ε(β)` with one `Δ > 0`: the gap in the units of the continuum. A step at a fixed fall cannot follow the running coupling; here the rate may run. **`twoLoop_of_lowest`**: with the two-loop spacing `β^p e^{−γβ}` and the rate `γ − p/β + c/β²`.
 * **`no_gap_breaks`**: where the gap ends, the deficit of action of the lowest state passes every multiple of its mass.
 
 **Triviality check.** The hypothesis is about one coupling at a time and is not the conclusion: it is a matrix element. Where the lowest mass has a derivative in `β`, it says `−d(mass)/dβ ≤ r · mass`, no more. What is proved is that nothing else is needed: no bound on the other states, on the number of
@@ -247,6 +247,28 @@ theorem mass_in_units {N : ℕ} {β₁ : ℝ} (h0 : 0 ≤ β₁) (hg : UniformGa
     rw [show -(-log (ε β) - -log (ε β₁)) = log (ε β) - log (ε β₁) by ring, exp_sub, exp_log (hε β hβ), exp_log e0]; ring
   rwa [e1] at h2
 
+/-- **With the two-loop spacing** `β^p e^{−γβ}`: some bound `R` up to `β₂`, and from there on the running rate `γ − p/β`, with room for an error `c/β²`. For `SU(2)` `γ = 3π²/11` and `p = 51/121` (`RH.YMLight.oneLoop_rate_su2`, `twoLoop_exponent_su2`). A step at a
+fixed fall `b ≤ (log 2)/γ` cannot follow this spacing (`RH.YMLight.fixed_rate_unbounded`); here the rate runs. -/
+theorem twoLoop_of_lowest {γ p c β₂ R : ℝ} (hc : 0 ≤ c) (hβ₂ : 2 / 5 ≤ β₂) {L₀ : ℕ} (h : ∀ (L : ℕ) [NeZero L], L₀ ≤ L → ∀ s ∈ Icc (2 / 5) β₂, LowestBound 2 L R s) :
+    ∃ Δ : ℝ, 0 < Δ ∧ ∃ L₁ : ℕ, ∀ (L : ℕ) [NeZero L], L₁ ≤ L → ∀ β, β₂ ≤ β → (∀ s ∈ Icc β₂ β, LowestBound 2 L (γ - p / s + c / s ^ 2) s) → HasRatio (transfer 2 L β) (exp (-(Δ * (β ^ p * exp (-(γ * β)))))) := by
+  have h0 : 0 < β₂ := by linarith
+  have hg := uniformGap_of_lowest (by norm_num) hβ₂ (RH.PatchGap.uniformGap_two_fifths (by norm_num) le_rfl) h
+  set ε : ℝ → ℝ := fun s => exp (p * log s - γ * s + c * s⁻¹) with hε
+  have hd : ∀ s, β₂ ≤ s → HasDerivAt ε (ε s * (p * s⁻¹ - γ + c * -(s ^ 2)⁻¹)) s := fun s hs => by
+    have hs0 : s ≠ 0 := (h0.trans_le hs).ne'
+    have h1 := (((hasDerivAt_log hs0).const_mul p).sub ((hasDerivAt_id s).const_mul γ)).add ((hasDerivAt_inv hs0).const_mul c)
+    exact (h1.congr_deriv (by ring)).exp
+  obtain ⟨Δ, hΔ, L₁, h2⟩ := mass_in_units (ε := ε) h0.le hg (fun s _ => exp_pos _) hd
+  refine ⟨Δ, hΔ, L₁, fun L _ hL β hβ hb => (h2 L hL β hβ fun s hs => ?_).mono (exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_left ?_ hΔ.le)))⟩
+  · have e : -(ε s * (p * s⁻¹ - γ + c * -(s ^ 2)⁻¹) / ε s) = γ - p / s + c / s ^ 2 := by
+      rw [mul_div_cancel_left₀ _ (exp_pos _).ne']; ring
+    rw [e]; exact hb s hs
+  · have hβ0 : 0 < β := h0.trans_le hβ
+    rw [rpow_def_of_pos hβ0, ← exp_add]
+    refine exp_le_exp.2 ?_
+    have : 0 ≤ c * β⁻¹ := by positivity
+    linarith
+
 /-- **The gap in the units of the continuum**, for ym_gap's `SliceRatio`, on tori whose side may grow with `β`. -/
 theorem continuum_of_lowest {β₁ : ℝ} (h0 : 0 ≤ β₁) (hg : UniformGap 2 β₁) {ε ε' : ℝ → ℝ} (hε : ∀ s, β₁ ≤ s → 0 < ε s) (hε' : ∀ s, β₁ ≤ s → HasDerivAt ε (ε' s) s) {side : ℝ → YM.Lattice.Side} (hside : Tendsto (fun β => ((side β : ℕ) : ℝ)) atTop atTop)
     (hb : ∀ᶠ β in atTop, ∀ s ∈ Icc β₁ β, LowestBound 2 (side β) (-(ε' s / ε s)) s) : ∃ Δ : ℝ, 0 < Δ ∧ ∀ᶠ β in atTop, RH.YmChainJoins.SliceRatio (YangMills.SpecialUnitary.suGauge 1) β (side β) (exp (-(Δ * ε β))) := by
@@ -269,4 +291,5 @@ end
 #print axioms RH.StateAction.gap_of_lowest_su
 #print axioms RH.StateAction.no_gap_breaks
 #print axioms RH.StateAction.mass_in_units
+#print axioms RH.StateAction.twoLoop_of_lowest
 #print axioms RH.StateAction.continuum_of_lowest

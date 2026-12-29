@@ -141,8 +141,9 @@ size (`light_price`).
 as large that passes at `β`. With no fall it is a theorem at every coupling, because doubling a box squares its defect
 (`good_double`), and it stays true for a fall of at most `1/(8·10⁶ a⁴)` (`step_explicit`). Up to `β = 2/5` it is proved at one small
 `b > 0` for every length (`step_two_fifths`); there all long boxes pass. What is open is a fixed `b > 0` above `2/5`. This one step would give
-the lattice theory its gap at every coupling and in every volume (`run_gap`), and at the rate of the true running a gap in the units
-of the continuum (`run_two`). The unit of flux is no longer paid apart: some box passes with its flux exactly when the box with no
+the lattice theory its gap at every coupling and in every volume (`run_gap`), and a gap in the units of a spacing that falls at that
+fixed rate (`run_two`). The spacing of the two-loop running is larger than that by `β^{51/121}`, so no fixed fall gives the units of the
+continuum (`RH.YMLight.fixed_rate_unbounded`). The unit of flux is no longer paid apart: some box passes with its flux exactly when the box with no
 flux is small (`good_iff_small`). Light was tested first. Free waves never pass, so the step says nothing on them (`never_good`). The
 electric flux of compact light, taken as three rotors, does pass at strong coupling and never at weak, so for it the step is
 false at every rate (`light_no_run`).
@@ -162,6 +163,7 @@ is left of the volume is by how much an excited state has less action than the v
 as `β` grows, read off at one coupling (`hasDerivAt_transfer`). So only the lowest excited state matters: if its deficit is at most `R`
 times its mass, for SU(2) from `β = 2/5` on and at every large side, the lattice theory has its gap at every coupling (`gap_of_lowest`),
 and if `R` is the rate at which the spacing falls, the gap is one in the units of the continuum (`mass_in_units`, `continuum_of_lowest`).
+That rate may run with `β`, as the two-loop spacing asks (`twoLoop_of_lowest`).
 No box and no doubling is used. The bound itself is open (`RH.StateAction.LowestBound`). Where a gap ends, this deficit passes every
 multiple of the mass (`no_gap_breaks`).
 

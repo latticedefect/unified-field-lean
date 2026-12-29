@@ -8311,7 +8311,7 @@ Lean: `Vendor/Whole/Dec29/TwistedTorus/{FluxFree, RunChain, Running}.lean`, `RH.
 
 **Triviality.** `chain` is an induction and `no_run` its contrapositive. The step is at least as strong as what it gives; it ties the lengths at two couplings, and that is where `2^{β/b}` comes from. Its premise holds on the whole start (`start_uniform`, `start_eighth`).
 
-**What is open.** `RunStep b β₁` for any `b > 0`. No case of it is proved in which its premise holds. (Since then: proved for `β ≤ 2/5`, §272; the open part starts there.)
+**What is open.** `RunStep b β₁` for any `b > 0`. No case of it is proved in which its premise holds. (Since then: proved for `β ≤ 2/5`, §272; the open part starts there. On the units of the continuum see the correction in §280.)
 
 **What it teaches.** Neither half of the statement sees a mass alone. The doubling is true of light at weak coupling and the start is true of light at strong coupling. Together they are false of light, because its flux does not know the length. So a proof of the step has to break exactly where compact light changes phase: it must use, at every coupling between `1/8` and the weak end, something that the group's turns do and an angle does not.
 
@@ -8650,12 +8650,14 @@ Lean: `Vendor/Whole/Dec29/StateAction/{Kernel, Lowest, States}.lean`, `RH.StateA
 - **`slope_lt`**, **`lowest`**: for any family of symmetric operators with a simple top. Only the two highest levels enter, as suprema of quadratic forms, and one vector at each coupling.
 - **`mass_falls`**: with the bound from `β₁` to `β` a mass `δ` at `β₁` leaves at least `δ e^{−(ρ β − ρ β₁)}`, `ρ' = r`, on every slice where it holds.
 - **`gap_of_lowest`**: for SU(2), one `R` for `β ≥ 2/5` and every side from some `L₀` on gives `UniformGap 2 β` at every `β ≥ 0`. `gap_of_lowest_su`: for every SU(N), one `R` on each bounded range from `1/14` on.
-- **`mass_in_units`**, **`continuum_of_lowest`**: with a spacing `ε(β)` and `r = −ε'/ε`, the mass is at least `Δ ε(β)` with one `Δ > 0`, on tori whose side may grow with `β`: a gap in the units of the continuum.
+- **`mass_in_units`**, **`continuum_of_lowest`**: with a spacing `ε(β)` and `r = −ε'/ε`, the mass is at least `Δ ε(β)` with one `Δ > 0`, on tori whose side may grow with `β`: a gap in the units of the continuum. **`twoLoop_of_lowest`**: with the two-loop spacing `β^p e^{−γβ}`, from the rate `γ − p/β + c/β²` past some `β₂`.
 - **`no_gap_breaks`**: if the gap is there at `β₁` and not at `β⋆`, then for every `R` there are arbitrarily large slices and a coupling between them where the bound fails.
 
 **Triviality.** Where the lowest mass has a derivative, the bound says `−d(mass)/dβ ≤ r · mass`, and the conclusion is its integral. What is proved beyond that: the rate is a matrix element at one coupling, one vector is enough, and nothing is asked of the other states, of their number or of the volume. The box, its criterion and the steps from `l` to `2l` are not used. On a bounded range the bound is not known here to follow from the gap, unlike `ActionBound` (`bound_iff`).
 
 **Against §275.** To bound the box's own sum state by state one needs besides `∑ p_i · a · log (λ_0/λ_i)`, the thermal energy of the box times its length (by hand). The lowest state alone makes that unnecessary, so `LowestBound` replaces `ActionBound` as the input, and it reaches the units of the continuum, which `ActionBound` does not.
+
+**A correction to §265.** `run_continuum` and `run_two` ask a spacing at most `C 2^{−β/b}` at a fixed `b`. The two-loop spacing is `β^{51/121} e^{−(3π²/11)β}`, and no fixed `b ≤ 0.2575` keeps up with it, by the factor `β^{51/121}` (`RH.YMLight.fixed_rate_unbounded`, `not_matched_oneLoop`, the other session's). So with the true running `RunStep` at a fixed rate gives the gap at every coupling, and a gap in the units of the continuum only up to that power of `β`. The bound on one state may run with `β`, so it is not held back by this.
 
 **Light.** A free photon on a slice of side `L` has the mass `2π/L` at every `β`: the deficit is `0`, the bound holds, and there is no start (by hand). Compact light has the start and a massless phase; `lowest` holds for its operators too, so on the way to that phase its lowest state breaks the bound for every `R`.
 
