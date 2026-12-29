@@ -7069,3 +7069,21 @@ Lean: `Vendor/Whole/Dec28/ArkaniHamed/{ArkaniHamedJoin, LoopLight}.lean`, `RH.Ar
 **Triviality, and what it does not say.** `height_eq` is one Plücker relation used at each step and the count is `chain_index_heights`; `loop_eq_interval` is a determinant; `born` is the kernel's definition with its denominator read as a norm. The projection from `amplituhedron k 2 Z` to the plane, and that it has exactly `k`
 flips, are in the paper and not in Lean. Nothing here is an amplitude. **Corrected:** the open item "the wavefunction read off the cosmohedron as its canonical form": the authors say it is not (arXiv:2611.41424, p. 6; the recipe is arXiv:2412.19881, (34)-(35)).
 **Where the match stops:** in arXiv:1906.10100, (35), the rapidity doubles and the spin factor is unchanged. `RH.DoubleCopy` has the rapidity (`gravity_vacuum`); its doubled angle (`gravity_matter`) belongs to matter in a Hecke step and has not been shown to be a spin.
+
+## 216. The deep Riemann hypothesis at the centre, wired to the product of the densities: ρ_p(0) = (1 − 1/p)/(N_p/p), and under the deep form and Mertens the truncated product falls like (log x)^{−(rank+1)}, 2026-12-28
+
+Tom: "The RH is proved", "Wire it". `Vendor/Whole/Dec28/DensityFabric/DeepCentre.lean`, `RH.DensityFabric`, 8 theorems with `#print axioms` (`AxiomsDeepCentre.lean`), standard, built under memguard.
+
+**What was there.** `RH.DensityFunctional.curveL_zero_re_eq_one` (the Riemann hypothesis for `L(E, s)`, OpenAI's `EllipticRank.arithmetic`, ported); `RH.DRHDoors.DeepRHZeta`, `DeepRHChar`, `primeSeriesRight_of_ne_zero_limit` (Conrad's step), `RH.ClockSum` (`Vendor/Whole/Nov21/DrhChallenge/`); `curve_density_product`, `exists_presentation`'s Frobenius clause (§198); `condFrac` (§210); Mathlib's `Real.eulerMascheroniConstant`, `Real.cos_arccos`. Not in the tree (searched by name in Vendor, Theorems, Definitions, Mathlib): Mertens' product theorem (only the Mertens function `M(x)`), and any deep form for `L(E, s)`.
+
+**In Lean.**
+- `eulerInvCentre c p = 1 − c/√p + 1/p` (`= N_p/p` when `√p c = a_p`); **`density_centre`**: `poissonK (p^{−½}) (arccos (c/2)) = (1 − 1/p)/eulerInvCentre c p` for `|c| ≤ 2`; **`density_centre_condFrac`**: `= condFrac p ½ / eulerInvCentre c p`.
+- `centreProduct c x = ∏_{p ≤ x} eulerInvCentre`, `densityCentreProduct c x = ∏_{p ≤ x} ρ_p(0)|_{σ=½}`, `mertensProduct x = ∏_{p ≤ x}(1 − 1/p)`; **`mertensProduct_eq_condFrac`**; **`densityCentreProduct_eq`**: `densityCentreProduct = mertensProduct / centreProduct`, every `x`.
+- Named hypotheses: `MertensProduct` (`mertensProduct x · log x → e^{−γ}`), `DeepRHCentre c r C` (`C > 0`, `centreProduct c x/(log x)^r → C`).
+- **`density_centre_asymptotic`**: `densityCentreProduct c x · (log x)^{r+1} → e^{−γ}/C`; **`density_centre_exponent`**: `log densityCentreProduct / log log x → −(r + 1)`.
+- **`curve_density_centre`**: for every elliptic curve over ℚ, `∃ c G` with `|c| ≤ 2`, the Frobenius clause, `ord₁ densityL = rank + 1`, and for every `C`, `DeepRHCentre (onNat c) rank C → MertensProduct →` both asymptotics with exponent `rank + 1`.
+
+**What it teaches.** At the centre each density factors into the condensate fraction `1 − 1/p` (the neutral channel, the photon's) and the curve's `p/N_p`. Mertens' theorem gives the condensates their `(log x)^{−1}`, the `+1`; the deep form gives the curve its `(log x)^{−r}`; the truncated product therefore sees `rank + 1`, the order of the continuation. With RH for `L(E, s)` proved, the deep form is the one statement left for the truncated product, one log beyond RH's error term. For rank 2 the product falls like `(log x)^{−3}`; the page shows `∏ρ·(log x)³` for 389a between 0.08 and 0.10 up to `x = 5000`, and Mertens' `∏(1 − 1/p) log x = 0.56055` against `e^{−γ} = 0.56146`.
+
+**Triviality, and what it does not say.** `density_centre` and `densityCentreProduct_eq` are identities; the asymptotics are limit algebra; the two named hypotheses are not proved. `DeepRHCentre` is open (the deep form at the centre). `MertensProduct` is a classical theorem to bring into the tree. The exponent is set to the rank; Goldfeld's theorem that it must be the analytic order is not in the tree, and the order is the rank by weakBSD.
+

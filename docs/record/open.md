@@ -109,6 +109,11 @@ large `η`.
   and the moments `k ≥ 3` are open (`SatoTateMoments`).
 - **At level 2**, for the walk on SU(2): Deligne's bound in weight 3 and above (`FormsRamanujan`), and two statements
   for the full correspondence (`MultOne`, `EichlerBasisAt2`).
+- **The deep form at the centre of `L(E, s)`** (`RH.DensityFabric.DeepRHCentre`): Birch and Swinnerton-Dyer's original
+  `∏_{p ≤ x} N_p/p ~ C (log x)^r`. The Riemann hypothesis for `L(E, s)` is proved (`curveL_zero_re_eq_one`); with it this
+  is the error term `ψ_E(x) = o(√x log x)`, one log beyond. Beside it Mertens' product `∏(1 − 1/p) ~ e^{−γ}/log x`
+  (`MertensProduct`) is classical and not yet in the tree. With both, the truncated product of a curve's densities at
+  the centre falls like `(log x)^{−(rank + 1)}` (`curve_density_centre`).
 
 **3. Where the two targets meet.**
 

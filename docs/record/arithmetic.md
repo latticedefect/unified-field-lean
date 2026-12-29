@@ -151,6 +151,16 @@ a simple pole there too (`plusChannel_order`), and the photon at level `q`, with
 (`rank_plus_one_photon`), and the same with one prime's charge `+1` channel (`rank_plus_one_local`): the extra zero of the
 product of the densities is one prime's worth of photon condensation.
 
+**The deep Riemann hypothesis at the centre.** The Riemann hypothesis for `L(E, s)` is a theorem here
+(`RH.DensityFunctional.curveL_zero_re_eq_one`). With it Birch and Swinnerton-Dyer's original `∏_{p ≤ x} N_p/p ~ C (log x)^r` is
+the deep form at the centre, `ψ_E(x) = o(√x log x)`, stated as `RH.DensityFabric.DeepRHCentre`, beside the tree's
+`RH.DRHDoors.DeepRHZeta`, `DeepRHChar`. At `σ = ½` each density splits exactly: `ρ_p(0) = (1 − 1/p)/(N_p/p)`, the condensate
+fraction over `N_p/p` (`density_centre`, `density_centre_condFrac`), so the truncated product of the densities is Mertens' product
+over the truncated Euler product for every `x` (`densityCentreProduct_eq`, `mertensProduct_eq_condFrac`). Under `DeepRHCentre` and
+Mertens' product (`MertensProduct`, classical, not yet in the tree), `∏_{p ≤ x} ρ_p(0) · (log x)^{r+1} → e^{−γ}/C` and the exponent
+is `−(r + 1)` (`density_centre_asymptotic`, `density_centre_exponent`); for every curve over ℚ, with its own coefficients and the
+rank as exponent, the truncated product sees the same `rank + 1` as the continuation (`curve_density_centre`).
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

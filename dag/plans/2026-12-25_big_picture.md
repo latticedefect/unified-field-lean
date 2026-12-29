@@ -6091,3 +6091,11 @@ Tom: "tie the photon condensing to the rank + 1". `DensityFabric/PhotonRank.lean
 
 **What it says.** The `+1` of `rank + 1` is the photon condensing: the product of the densities is `L(E, s)` times the neutral condensate, which vanishes at `s = 1` to the order of the photon's pole, one prime's worth. Subtract the photon and the rank is left.
 
+### 10.236 The 28th: the deep Riemann hypothesis at the centre
+
+Tom: "The RH is proved", "Wire it". `DensityFabric/DeepCentre.lean` (8 theorems, standard axioms).
+
+**What is proved.** At `σ = ½` each density is `ρ_p(0) = (1 − 1/p)/(N_p/p)`, the condensate fraction over `N_p/p` (`RH.DensityFabric.density_centre`), so the truncated product of the densities is Mertens' product over the truncated Euler product (`densityCentreProduct_eq`). Under the deep form at the centre (`DeepRHCentre`, Birch and Swinnerton-Dyer's original `∏ N_p/p ~ C (log x)^r`) and Mertens' product (`MertensProduct`), the truncated product falls like `e^{−γ}/C · (log x)^{−(r+1)}` (`density_centre_asymptotic`, `density_centre_exponent`); for every curve over ℚ it sees the continuation's `rank + 1` (`curve_density_centre`).
+
+**What it says.** RH for `L(E, s)` is a theorem; what is left for the truncated product at the centre is the deep form, one log beyond, and Mertens' classical product. The `+1` is Mertens (the condensates, the photon), the `r` is the deep form (the curve). For rank 2, `(log x)^{−3}`.
+
