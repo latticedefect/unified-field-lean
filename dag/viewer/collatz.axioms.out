@@ -23,6 +23,7 @@
 -- module Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean 86f8553763f893a1
 -- module Vendor/Whole/Dec29/CollatzKnot/Length.lean cc6ca64c3f2451ee
 -- module Vendor/Whole/Dec29/CollatzKnot/Minkowski.lean 4b1a774e75d10ef7
+-- module Vendor/Whole/Dec29/CollatzWindow/Window.lean f94650a935f37bea
 'RH.Collatz.collatz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.pat_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.pattern_cycle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -72,4 +73,9 @@
 'RH.CollatzKnot.minkowskiEq_mink' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzKnot.mink_bkl' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzKnot.one_family_mink' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 11508 MB, largest Lean process 8421 MB, 4 s compiling, done
+'RH.CollatzWindow.K_le_two_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.knot_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.least_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.window_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.least_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 6203 MB, largest Lean process 8143 MB, 12 s compiling, done
