@@ -8465,3 +8465,22 @@ Lean: `Vendor/Whole/Dec29/TwistedTorus/{FluxFree, FirstStep, Running}.lean` (`RH
 **What is open.** `RunStep b (2/5)` for any `b > 0`. Along a chain of doublings the falls of `step_explicit` add up to at most `16/15` of the first, so it does not leave a bounded range of `β`.
 
 **What it teaches.** The doubling costs nothing and the whole content of the step is the fall. `step_explicit` pays for it with the whole action of the box, which grows like `a⁴`. The price is really a difference: `d/dβ log(Z(2a)/Z(a)²) = 2⟨S⟩ₐ − ⟨S⟩₂ₐ`, the mean action of the box twice as long against two of the short ones, where the volume cancels. If that difference is at most one `K` for good boxes, whatever their size, the step holds at a fixed `b` of about `5·10⁻⁴/K`. That is one inequality on one box (by hand, not in Lean). Scaling expects it: there the ratio depends on `a/ξ(β)` alone.
+
+## 273. `τ`'s monodromy has trace `a_E` and determinant `q` at every closed point, with no hypothesis, 2026-12-29
+
+Tom: "Both in parallel" (StalkLevelExt and Eichler–Shimura). `Vendor/Whole/Dec29/WeilFamily/DegreeZero.lean` (`RH.WeilFamily`, 52
+declarations, standard, `degreezero_axioms.log`; imports the port).
+
+**In Lean.**
+- `degreeZeroComparison`: for `f` proper and a cartesian square, the germ at `(V, v)` of a section over `X ×_Y V` goes to its
+  restriction to the fibre along `(f' ≫ v, g')`; `germCmp_bijective` (Stacks 03Q1 then the port's base change, Tag 0A3U),
+  `germCmp_equivariant` (Frobenius moves the lift `v` to `a ≫ v`), `degreeZeroFrobenius` at every prime.
+- With 252's dimension shift: **`stalkLevelExt`**, **`exists_monodromy_rep_frobenius`**: `τ`'s monodromy `σ : π₁(U) → GL₂(ℚ_ℓ)` has
+  `Tr σ(Frob_y) = a_{E_y}` and `det σ(Frob_y) = #κ(y)` at every closed point, for `p ≥ 5`, `ℓ ≠ p`;
+  **`towerSum_eq_pointSum_sym10_unconditional`**: `τ`'s tower sum is the point side of the port's trace formula for `Sym¹⁰ σ`.
+
+**What it teaches.** Frobenius-equivariance of proper base change in degree zero is not an extra fact: it is the fibre
+comparison being natural in the lift of the geometric point, automatic when built germwise. Degree one follows by dimension
+shifting. So the trace route for `τ` rests only on the port's compiled theorems: `τ`'s tower sum is
+`Σ_i (−1)^i Tr(Frob | H^i_c(U, Sym¹⁰ σ))` once a `ρ` with character `Sym¹⁰ σ` is built (`Sym¹⁰` of a `GL₂` representation as a
+monoid hom), and what is left for `TowerLefschetz` is the identification of that cohomology with `τ`'s pair (258).

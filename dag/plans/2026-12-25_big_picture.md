@@ -6508,3 +6508,10 @@ PatchGap's slab losses for Wilson's SU(2) weight, `18/100` per spatial cell and 
 the proofs see only which links are free, and freezing the last slice only removes links from cells (`loss_spaceJ`, `loss_timeJ`, `endLoss_wilson`).
 With the local slab-loss forgetting that gives the box: `SmallBox 2 β` for every `0 ≤ β ≤ 2/5` (`smallBox_two_fifths`). The one-box criterion now reaches
 the gap's range; before it stopped at `β = 1/8`.
+
+### 10.276 The 29th: τ's monodromy, its traces unconditional
+
+`τ`'s monodromy representation `σ : π₁(U) → GL₂(ℚ_ℓ)` has `Tr σ(Frob_y) = a_E` and `det σ(Frob_y) = #κ(y)` at every closed point,
+with no hypothesis (`RH.WeilFamily.exists_monodromy_rep_frobenius`): proper base change commutes with Frobenius in degree zero
+(built germwise) and so in degree one (dimension shifting). `τ`'s tower sum is the point side of the trace formula for `Sym¹⁰ σ`
+(`towerSum_eq_pointSum_sym10_unconditional`). Joins 273.
