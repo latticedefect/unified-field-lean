@@ -7151,3 +7151,13 @@ Tom: "Do the odd N case too, −cos(π/N)". Join 352. `RH.SU3Floor.re_trace_ge_o
 
 **What it says.** The spread of the Wilson weight on SU(N) is `1 + cos(π/N)`, set by the centre element nearest `−1`; the strong-coupling ranges scale by `2/(1 + cos(π/N))`,
 a third at SU(3), golden at SU(5), nothing as `N → ∞`. Even `N` is unchanged.
+
+### 10.341 The 29th: the two shadows joined
+
+Tom: "this shape is a shadow", "Join the two shadows". Join 353. `RH.ThroatLattice.two_shadows`: on the seed's square shadow (two colours, the throat's
+cells) and its hexagonal shadow (three colours, an `A₂` layer), the modular flip is the Fourier transform of `ℤ/q`. The odds go to
+`(1 − r)/(1 + (q − 1) r)` and are `1/(1 + √q)` at the self-dual point: `√2 − 1` and `(√3 − 1)/2`. `potts_fixed` gives that fixed point for every
+`q > 1`. Standard axioms.
+
+**What it says.** One flip, read on each shadow by its colours. The fixed points are the Potts family's `1/(1 + √q)` at `q = 2, 3`. Each shadow
+picks out its own prime gas and its own self-dual codes. The seed, whose shells do not factor, is not covered.

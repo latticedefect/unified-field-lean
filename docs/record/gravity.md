@@ -371,7 +371,7 @@ At a hole's complex time `y` the flip `y ↦ 1/y` acts on the three colour share
 `(√3 − 1)/2` of the share of no colour (`flip_zero`, `cold_confines`, `hot_frees`, `balanced_share`); four crystals
 glued by the tetracode are `E₈` state for state, and for every hole `M⁴ − M²a² + a⁴` is `E₈`'s theta function at its
 time times the fourth power of its size (`crystals_are_E8`, `hole_is_four_crystals`), the height of the stacking peak
-of the universe of that time (`universe_is_four_crystals`).
+of the universe of that time (`universe_is_four_crystals`). The square shadow carries the same flip on two colours. The throat's even and odd halves go to their Hadamard transform, so the odds go to `(1 − r)/(1 + r)` with fixed point `√2 − 1` (`RH.ThroatLattice.kramers_wannier`). In one statement (`RH.ThroatLattice.two_shadows`), on both of the seed's shadows the flip is the Fourier transform of `ℤ/q`, the odds go to `(1 − r)/(1 + (q − 1) r)`, and the self-dual odds are `1/(1 + √q)` for every `q > 1` (`potts_fixed`). `1 + √q` is the Potts model's self-dual point at `q = 2, 3`.
 
 Gauss's integral is `π` over the arithmetic–geometric mean (`RH.GaussMean.gauss_mean`, `gauss_circle`), and it is the
 reason in physics that the complex time lacked: the integral over the latitudes of the ergosurface is

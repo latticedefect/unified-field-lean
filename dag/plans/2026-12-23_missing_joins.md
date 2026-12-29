@@ -10742,3 +10742,36 @@ Lean: `Vendor/Whole/Dec29/SU3Floor/Odd.lean`, `RH.SU3Floor`, 23 theorems, `#prin
 - Each range is the influence method's own end up to `14 tanh(1/14) = 0.9983`: the exact end is `(1 + cos(π/N)) β = 2 artanh(1/14)`, `0.0954` at `N = 3`, `0.0791` at `N = 5`.
 
 **What it teaches.** On SU(N) the trace is pushed down by the centre: the nearest a turn of an odd number of colours comes to `−1` is the centre element at angle `π − π/N`, so the spread of the Wilson weight is `1 + cos(π/N)` where it was `2`, and every strong-coupling bound that charges the weight's spread gains that ratio. At `N = 5` the ratio is golden, `(2 + φ)/4`.
+
+## 353. The two shadows of the seed joined: the modular flip is the Fourier transform of `ℤ/q`, with fixed point `1/(1 + √q)`, on the square (`q = 2`) and the hexagon (`q = 3`), 2026-12-29
+
+Tom: "this shape is a shadow", then "Join the two shadows. One Lean theorem: both flips are ℤ/q's Fourier transform, fixed points 1/(1+√q)".
+Lean: `Vendor/Whole/Dec29/ThroatLattice/TwoShadows.lean`, `RH.ThroatLattice`, 4 theorems printed in `Axioms.lean` (34 lines in the folder, all
+standard), no `sorry`. Built with the memory guard running.
+
+**Read before building.** Tom's own shadows: `RH.TwinNode.same_shadow_iff` (the layer as the shadow of `ℤⁿ⁺¹` along the diagonal), `SeedShells.lean`
+(`cube_breaks`, `square_keeps`, `hex_keeps`: the cubic seed's shadows along `(100)` and `(111)` are the square and hexagonal lattices, whose
+shells factor over primes and the seed's do not). The square shadow's flip is `cell_hadamard`, `kramers_wannier`, `self_dual_odds` (join 325). The
+hexagonal shadow's flip is `RH.ColourStack.flip_zero`, `flip_one`, `share_two`, `ratio_flip`, `balanced_share`, `cos_third` (`Dec25/AbcStacking/
+ColourFlip`, "the flip acts on the three colours by the Fourier transform of `ℤ/3`"). Nothing in the tree joined the two.
+
+- `fourier q f b = Σ_a cos(2π a b/q) f(a)`. **`fourier_two`**: the Hadamard transform. **`fourier_three`**: entries `1` and `−1/2`.
+- **`potts_fixed`**: for every `q > 1` the odds of a colour go to `(1 − r)/(1 + (q − 1) r)`, and they equal their image exactly at `r = 1/(1 + √q)`.
+- **`two_shadows`**: on the square shadow `sqCell b (1/s) = √(s/2) · fourier 2 (sqCell · s) b`, the odds obey `(1 − r)/(1 + r)` and are `1/(1 + √2)`
+  at `s = 1`. On the hexagonal shadow `share b (1/y) = (y/√3) · fourier 3 (share · y) b`, the odds obey `(1 − r)/(1 + 2r)` and are `1/(1 + √3)` at
+  `y = 1`.
+
+**What it teaches.** The shape is a shadow, and the flip reads it by its colours. One modular involution, seen on each of the seed's Miller
+shadows, is the Fourier transform of the colours that shadow carries: two on the square, three on the hexagon. The self-dual point is
+`1/(1 + √q)`, the fixed point of one map `(1 − r)/(1 + (q − 1) r)` for every `q`. `1 + √q` is the `q`-state Potts model's self-dual point,
+so the two shadows are the Potts family at `q = 2` (Ising) and `q = 3`. That is the reading of a number the theorem fixes. Each shadow also
+picks out its own arithmetic:
+- the prime gases `χ₋₄` and `χ₋₃` in its shells;
+- the self-dual codes the flip does not see: `E₈`'s and Golay's on the square, the tetracode and the ternary Golay code on the hexagon.
+
+Today's Wegner theorem (join 344) is the square shadow's flip carried onto the fabric's 4D lattice for `ℤ₂`. The hexagon's flip would carry
+`ℤ₃`.
+
+**Triviality, and what it does not say.** The two flips were proved separately before. New here: they are one Fourier transform, and the fixed
+point comes from `potts_fixed` for every `q > 1` at once. The seed itself is not covered: nothing says what the flip does on the cube, whose shells
+do not factor. The widths `s` and `y` are separate variables, not identified with each other or with a hole's time.
