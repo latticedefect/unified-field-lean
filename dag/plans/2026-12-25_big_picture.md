@@ -7108,3 +7108,13 @@ Leech throat lies exactly `(65520/691) cosh(a − b)^{−12} Δ(i/s)` below it. 
 diamond on the root-count line at `65520/691 ≈ 94.8` roots, and its value among the numbers.
 
 **What it says.** No cusp form survives the genus average; the Leech lattice is the farthest below it.
+
+### 10.337 The 29th: the floor of SU(3)
+
+Back to the open weak-coupling link; join 348. `RH.SU3Floor.re_trace_ge`: on SU(3), `Re tr g ≥ −3/2`, with equality at the centre `ωI` (`plaq_centre`), from the three
+unit eigenvalues with product one, `2 Re (a + b + ā b̄) + 3 = |1 + a + b̄|²`. So Wilson's weight has the floor `e^{−3β/2}`, a plaquette's influence is `tanh(3β/4)`,
+and the gap of the four-dimensional SU(3) lattice theory, uniform in the volume, holds for `β ≤ 2/21` (`uniformGap_su3`, `smallBox_su3`; `1/14` before). Centred at
+`1/4`, the plaquette lies in `[−3/4, 3/4]` and the strip in the coupling reaches `|Re z| < 2/27` (`noZeros_su3`; `1/18` before). 16 theorems, standard axioms.
+
+**What it says.** The strong-coupling bounds charged every group as if a plaquette could turn to `−1`. SU(3) cannot; its farthest turn is the centre, and the
+physical group's gap reaches a third further. The SU(2) criterion at `11/25` stands at `0.994`, spent; moving it needs a sharper estimate at the worst field.

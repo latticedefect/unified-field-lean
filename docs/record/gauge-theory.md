@@ -49,7 +49,7 @@ vacuum, the next is the lightest glueball, and the gap is the distance between t
 
 **Strong coupling.** The points are spread over the sphere. A tube of colour costs a fixed amount for each link, so the lightest thing
 is the smallest closed tube, four links round one plaquette (`mass_four_links`). Doubling a box costs `e^{−m a}`, one glueball going once
-round it. The gap is proved here, in every volume, for SU(2) up to `β = 11/25` and for every SU(N) up to `1/14`.
+round it. The gap is proved here, in every volume, for SU(2) up to `β = 11/25`, for SU(3) up to `2/21` and for every SU(N) up to `1/14`.
 
 **Towards weak coupling.** The points gather round the identity and the sphere looks flat. What is left of its curvature is that turns do
 not commute. Light has the flat part and not this. The glueball grows in lattice units while its physical size stays, so the gap in
@@ -66,7 +66,7 @@ from the axis for boxes of every size, and at `η = 0.58` the box would be turne
 puts a pole in it, and the gap is the width of the strip beside that pole that holds no other: at every coupling, for every SU(N), with no
 hypothesis (`RH.GapStrip.gap_iff_strip`). For SU(2) up to `11/25` one strip serves every volume (`strip_su2`). The strip in the coupling is
 a second one. It gives the gap, and it is proved where `|Re β| < 1/18`, with one width for every SU(N) and every volume (`strip_sites`,
-`noZeros_base`): the phase of the partition function is passed from a link to its eighteen neighbours and loses some at each pass.
+`noZeros_base`): the phase of the partition function is passed from a link to its eighteen neighbours and loses some at each pass. For SU(3) it reaches `2/27` (`RH.SU3Floor.noZeros_su3`): a plaquette of three colours never turns past the centre `ωI`, so its function, centred, spreads three quarters as far.
 
 **And back.** For SU(2) the strip in the coupling is proved as far as the gap is, for `Re β` below `11/25` in every large box
 (`RH.GapToStrip.noZeros_su2`). What proves the gap there is that far links are nearly independent in every region with every boundary
@@ -139,7 +139,7 @@ with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `ga
 | | statement | status |
 |---|---|---|
 | 1 | a small box at strong coupling | proved |
-| 2 | no zeros of the boxes near the real couplings, up to `β₂` | proved for SU(2) below `11/25`, for every SU(N) below `1/18`; **open** from there: no transition |
+| 2 | no zeros of the boxes near the real couplings, up to `β₂` | proved for SU(2) below `11/25`, for SU(3) below `2/27`, for every SU(N) below `1/18`; **open** from there: no transition |
 | 3 | from 1 and 2 (for each `β₂`), the gap at every coupling, in every volume | proved |
 | 4 | past `β₂` the cost of the box follows the spacing | **open**: scaling |
 | 5 | from 1, 2 and 4, a gap in physical units on every large torus | proved |
@@ -204,6 +204,11 @@ order of the pull of two links, which acts on other functions than the first and
 the energy of a plaquette function that is not a sum of functions of one link (`energy`). The method ends near `β = 1/2`. The idea, that a term with no sign is averaged before the
 diffusion absorbs it, is taken from Alpöge and Buckmaster's Navier–Stokes paper, and none of their code is used. The
 criterion holds for every SU(N) and every plaquette weight.
+
+For SU(3) the influences reach further. A plaquette of three colours never turns to `−1`: the farthest it goes, in the trace, is the
+centre `ωI`, where `Re tr/3 = −1/2` (`RH.SU3Floor.re_trace_ge`, reached at `plaq_centre`). So Wilson's weight has the floor `e^{−3β/2}`
+there, not `e^{−2β}`, the influence of a plaquette is `tanh(3β/4)`, and the gap and the one box hold for SU(3) up to `β = 2/21`
+(`uniformGap_su3`, `smallBox_su3`), where they held to `1/14`. For even `N` the centre contains `−1` and `1/14` stands.
 
 On a fixed box the defect tends to 1 as the coupling weakens, and a box that meets the criterion has
 `log β ≤ 1000 L₀⁵` (`tendsto_boxDefect`, `log_le_of_small`). The block step of Migdal and Kadanoff is exact in one

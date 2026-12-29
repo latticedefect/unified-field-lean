@@ -10603,3 +10603,32 @@ at `65520/691 ≈ 94.8` roots, and the Leech lattice, with no roots, is below it
 
 **What it does not say.** The weights `1/|Aut|` are the tree's table of automorphism orders (`aut24`, Conway–Sloane's glue orders, cited there); that they
 are the orders of the automorphism groups of `classLat i` is not proved here. The Galois side of `Δ` is the next join.
+
+## 348. The floor of the SU(3) weight: the SU(3) lattice gap up to `β = 2/21` and its strip up to `2/27`, with no hypothesis, 2026-12-29
+
+The brief of 2026-12-29: the circuit line dropped, back to the open weak-coupling link, and a proved range moved with no hypothesis.
+Lean: `Vendor/Whole/Dec29/SU3Floor/{Floor, Strip}.lean`, `RH.SU3Floor`, 16 theorems, `#print axioms` standard, no `sorry`; `lake build` of both. Not checked by a second reader.
+
+**Proved, with no hypothesis.**
+- **`re_trace_ge`**: `Re tr g ≥ −3/2` for every `g ∈ SU(3)`. **`plaq_centre`**: equality at the centre element `ωI`, so `−3/2` is the minimum.
+- **`uniformGap_su3`**, **`smallBox_su3`**: Wilson's four-dimensional SU(3) lattice theory has a mass gap uniform in the volume, and the one-box inequality, for `0 ≤ β ≤ 2/21`. Before: `1/14` (`RH.SpectralWeight.uniformGap_fourteenth`, every SU(N)).
+- **`strip_su3`**, **`noZeros_su3`**: no zeros of the SU(3) partition functions at `|Re z| ≤ B`, `|Im z| ≤ δ`, for every `B < 2/27`, one `δ` for every volume; `RH.ZeroFree.NoZeros 3 (−B) B δ`. Before: `1/18` (`RH.GapStrip.noZeros_base`, every SU(N)).
+
+**The argument.**
+1. *The eigenvalues* (`norm_root`, `re_trace_ge`). The characteristic polynomial of `g ∈ SU(3)` has three roots; each is an eigenvalue of a unitary matrix, so of modulus one; their sum is `tr g` and their product `det g = 1`. For unit `a, b` and `c = ā b̄`, `2 Re (a + b + c) + 3 = |1 + a + b̄|² ≥ 0` (`re_sum_three`).
+2. *The floor* (`wilson3`, `infl_su3`). Wilson's weight `e^{−β(1 − Re tr/3)}` lies in `[e^{−3β/2}, 1]` on SU(3); `RH.HurwitzGauge.wilson` gives every `N` the floor `e^{−2β}`, reached only where `−1` is in the group. ym_gap's tilt bound (`infl_floor`) turns a floor `c` into the influence `(1 − c)/(1 + c)` of one plaquette: `tanh(3β/4)` for SU(3), where it was `tanh β`.
+3. *The criterion* (`floor_su3`). `smallBox_of_infl` and `uniformGapW_of_infl` need `14 τ < 1`: twelve spatial neighbours of a link and two in time. At `β = 2/21`, `3β/4 = 1/14`, the number `floor_fourteenth` checked (`e^{−1/7} > 13/15`).
+4. *The strip* (`trC`, `ZZ_trC`). GapStrip's cone needs a plaquette function with `|f| ≤ 1` and `6 · 3 · |Re z| < 1`. On SU(3), `Re tr/3 ∈ [−1/2, 1]`; centred at `1/4` and scaled by `4/3` it lies in `[−1, 1]`, and the partition function at `z` is `e^{z|P|/4}` times that of the centred function at `3z/4`. So `18 · (3/4) |Re z| < 1`, `|Re z| < 2/27`.
+
+**Used by name.** `RH.SpectralWeight.{Infl, infl_floor, smallBox_of_infl, uniformGapW_of_infl}`, `RH.HurwitzGauge.{PlaqWeight, wilson, uniformGapW_wilson_iff}`, `RH.GapStrip.{width, no_zero, Sys, trS, sys_trS, lkS, card_through, card_lkS, siteZc_eq_ZZ, boxSh_injective}`, `RH.ZeroFree.NoZeros`, `RH.TransferOperator.{plaq, plaq_nonneg}`; Mathlib's `Matrix.trace_eq_sum_roots_charpoly`, `det_eq_prod_roots_charpoly`, `mem_spectrum_iff_isRoot_charpoly`.
+
+**Searched first.** No bound on the SU(3) trace sharper than `abs_re_trace_le` (`|Re tr g| ≤ N`) and no SU(3) range for the gap or the strip: `rg` for `2 / 21`, `2 / 27`, `three_halves`, `deltoid`, `SUN 3` with `trace` over `Vendor`, `Theorems`, `Definitions` and `.lake/ym_gap`; `Matrix.schur_triangulation` is only in an intake copy of Physlib, so the eigenvalues come from the characteristic polynomial.
+
+**What it is not.**
+- Still strong coupling. In this normalisation (`β = 2N/g²`) the SU(3) crossover is near `β = 6`.
+- Not every SU(N). For even `N`, `−1 ∈ SU(N)` reaches the floor `e^{−2β}`, and `1/14` stands for SU(4), SU(6), …. For odd `N` the minimum of `Re tr/N` is `−cos(π/N)`, which moves each odd `N` a little; only `N = 3` is proved here.
+- Not a new method: the influence criterion with the true floor. Its end for SU(3) is `3β/4 = artanh(1/14)`, `β ≈ 0.0954`; `2/21 ≈ 0.0952`.
+- Between `2/27` and `2/21` the SU(3) gap is proved and the strip is not. GapToStrip's route (mixing in every region, §305) uses SU(2)'s plaquette losses; for SU(3) those losses are not computed.
+- The open link (`RH.OneBox.SmallBox` at weak coupling, `OneStepAbove`, `SmallExcess`, ym_gap's `RatioBaseAt`) is untouched. Why the SU(2) range `11/25` did not move: its criterion `2 · 0.145 + 4 · 0.176 = 0.994` is spent, and every constant in it (`kap2`, `cor_held`, `cor_one`, `cor_two`, `energy`) is computed at the worst field `5β`, so `β = 0.45` needs a sharper estimate, not a recount.
+
+**What it teaches.** The influence of a plaquette is the spread of its weight over the group. Three colours cannot turn a plaquette to `−1`: the farthest a turn of SU(3) goes from the identity, in the trace, is the centre `ωI`, at `Re tr/3 = −1/2`. The centre `ℤ₃`, the same elements that carry 't Hooft flux, sets the floor, and with it the strong-coupling gap of the physical group reaches a third further than the bound for every SU(N).
