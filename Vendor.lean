@@ -15701,6 +15701,8 @@ import Vendor.Whole.Dec29.WeilFamily.LAdicPassageProof
 import Vendor.Whole.Dec29.WeilFamily.Axioms.LAdicPassageProof
 import Vendor.Whole.Dec29.WeilFamily.HypersurfaceSmooth
 import Vendor.Whole.Dec29.WeilFamily.Axioms.HypersurfaceSmooth
+import Vendor.Whole.Dec29.WeilFamily.DimensionShift
+import Vendor.Whole.Dec29.WeilFamily.Axioms.DimensionShift
 import Vendor.Whole.Dec29.WeilES.EisensteinWeights
 import Vendor.Whole.Dec29.WeilES.FourthMoment
 import Vendor.Whole.Dec29.WeilES.TowerOne
