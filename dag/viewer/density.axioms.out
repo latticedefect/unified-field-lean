@@ -1,9 +1,10 @@
 -- module Vendor/Whole/Dec23/ChemicalPotential/ChargedGas.lean 8d82829bbfbe19a2
 -- module Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean f476bafb9f7f1725
 -- module Vendor/Whole/Dec24/DensityFunctional/Legendre.lean a2dcd5fc0485e079
--- module Vendor/Whole/Dec24/DensityFunctional/Rank.lean a0d408c7763f48e3
--- module Vendor/Whole/Dec24/DensityFunctional/RankJoins.lean 0e21b9d98ab4d340
--- module Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean 83d30dffacb75c0d
+-- module Vendor/Whole/Dec24/DensityFunctional/Rank.lean c6e5a96fd280c522
+-- module Vendor/Whole/Dec24/DensityFunctional/RankJoins.lean 2d5a125ff87835c2
+-- module Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean 7136a813e5023b5a
+-- module Vendor/Whole/Dec28/DensityFabric/AllPrimes.lean cf1b041cd7dbc729
 -- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 694a9c7595c8e213
 -- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean efe9454703b9c020
 'RH.DensityFunctional.density_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -57,4 +58,11 @@
 'RH.DensityFabric.poissonK_exp_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.poisson_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.density_tendsto_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 11423 MB, largest Lean process 7484 MB, 78 s compiling, done
+'RH.DensityFabric.zetaShift_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.order_eq_of_eq_on_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.hasProd_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.densityL_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.curve_density_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.wave_density_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_product_tendsto_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 21763 MB, largest Lean process 14693 MB, 61 s compiling, done

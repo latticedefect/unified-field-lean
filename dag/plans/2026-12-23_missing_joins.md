@@ -6756,7 +6756,7 @@ Tom: "Landen join in Lean while the port builds". `Vendor/Whole/Dec28/LandenJoin
 
 **Triviality.** Identities of rational functions, with two theorems of the tree. Checked at `t = 2`: both `j` are `1556068/81`, and `Φ₂` with an unrelated modulus is not zero. The labelling of the roots is the one giving the reader's `4√m′/(1 + √m′)²`. **Not here:** dust, the periods.
 
-## 197. The product of the densities over all the primes vanishes at the centre to order rank + 1, 2026-12-28
+## 198. The product of the densities over all the primes vanishes at the centre to order rank + 1, 2026-12-28
 
 Tom: "do the product over all primes at the line... holy shit". `Vendor/Whole/Dec28/DensityFabric/AllPrimes.lean`, `RH.DensityFabric`, 11 theorems with `#print axioms` (`AxiomsAllPrimes.lean`), standard, built under memguard.
 

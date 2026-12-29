@@ -33,6 +33,7 @@
 -- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 16727d50c2742894
 -- module Vendor/Whole/Dec28/CurvatureBite/Flat.lean 89498020be84da31
 -- module Vendor/Whole/Dec28/CurvatureBite/SharpStep.lean 7d51c52bb7ab8687
+-- module Vendor/Whole/Dec28/DensityFabric/AllPrimes.lean cf1b041cd7dbc729
 -- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 694a9c7595c8e213
 -- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean efe9454703b9c020
 -- module Vendor/Whole/Dec28/FreeTurns/LightAndGluons.lean aefcd569aaf02bda
@@ -117,6 +118,7 @@
 'RH.DensityFabric.mermin_fabric' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.tempered_real_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.density_tendsto_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.curve_density_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeTurns.light_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeTurns.su2_angle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeTurns.su2_angle_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -167,4 +169,4 @@
 'RH.Collatz.cycle_iff_den_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.same_count_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WeilCurves.weilConjectures_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8751 MB, largest Lean process 5739 MB, 111 s compiling, done
+memguard: lowest available 23931 MB, largest Lean process 14677 MB, 108 s compiling, done

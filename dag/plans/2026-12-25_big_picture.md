@@ -6003,7 +6003,7 @@ Tom: "Landen join in Lean while the port builds". `LandenJoin/LandenJoin.lean` (
 
 **What it says.** The two papers describe the same universe by the two ends of one 2-isogeny: the time torus and its quotient by the sheet exchange.
 
-### 10.224 The 28th: the product of an elliptic curve's densities over all the primes vanishes at the centre to order rank + 1
+### 10.225 The 28th: the product of an elliptic curve's densities over all the primes vanishes at the centre to order rank + 1
 
 Tom: "do the product over all primes at the line... holy shit". `DensityFabric/AllPrimes.lean` (11 theorems, standard axioms).
 
