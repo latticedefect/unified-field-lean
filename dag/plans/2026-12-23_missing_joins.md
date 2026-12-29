@@ -8076,3 +8076,19 @@ five and six points, which do not factor; `k = 10` carries `Δ`).
 
 **Open.** For every `p ≥ 5`: `EichlerShimura12 ∧ LefschetzH1` (route A; `LefschetzH1` is the port side, 252's trace route) or
 `TowerShape ∧ DeuringCount ∧ EichlerSelberg12` (route B). `k = 6, 8` at every `q`.
+
+## 259. Drums and walls: of the 144 pair patterns, 36 are pinned at the walls, and 7 of those are standing waves, 2026-12-29
+
+Tom: "or windows drums walls to transmit"; "Prove the 36". `Vendor/Whole/Dec29/DrumWalls/DrumWalls.lean`, `RH.DrumWalls`, 36 theorems in `Axioms.lean`, standard, built under memguard. Shown on the jitterbug page (unfold.html), panel 7, computed in the browser from the same definitions.
+
+**What was there.** `contacts`, `Move`, `move`, `sgn`, `ring48`, `ringing_seven` (`144 − 7 = 137` by the character formula, not proved to count patterns), `signed_never_straight` (`RH.TwelveRound`); `norm_eleven_ncard`, `vertex_contact` (`RH.SeedShell`); the harmonic count in `RH.OneUnit` noting that the two- and three-fold types `E_u`, `T₁g` vanish at the contacts too (35, outside Lean).
+
+**In Lean.**
+- The moves' own product `mul`, `inv`, `act_mul`, `reindex`; the ten characters `chi` (fast sign `psign`, `ps_eq` to the tree's `sgn`); the finite checks `conv` (`χ * χ = (48/d) χ`), `traces`, `columns`, `pinned_fibres`, `reach_fibres`, `signs`, by `decide`.
+- `P_sq`: the part of a kind is a projection up to `48/d`; `trace_R`, `fixed_pairs`, `trace_P`; **`finrank_kind`**, **`finrank_kinds`** (`5, 3, 2, 2, 16, 8, 27, 21, 30, 30`); **`parts_sum`**.
+- **`pinned`**, **`pinned_kinds`**, **`thirty_six`**; `reach`, **`reach_kinds`**.
+- **`standing_iff`**, **`seven_standing`** (7 standing, 29 carried by the moves, 5 standing without a sign that reach the wall); `wired` (the one-fold dimensions are `ring48 / 48`, from `ringing_seven`); `frobenius_pairs`.
+
+**What it teaches.** On the pairs, as for the harmonics, a node at every wall does not pick out seven: it holds for 36 dimensions. Seven is what is pinned and standing: patterns that every move of the cell sends to plus or minus themselves and that are zero going back and going straight through. The other 29 pinned dimensions are moved into each other by the cell's moves, so their nodes do not stay put. This sharpens the input left in `RH.OneUnit`: the claim needed is that a standing wave with nodes at the walls carries no share, not that every pinned pattern does.
+
+**Triviality, and what it does not say.** The finite checks are kernel `decide` over 48 moves and 144 pairs; the content proved by hand is that they mean what is said (projections, ranks by trace, completeness, vanishing at the walls for every pattern of a kind, standing waves). That the ten characters are the irreducible ones is not used. **Not here:** why a standing wave with nodes at the walls carries no share of the coupling; the measured 137.036.

@@ -301,6 +301,16 @@ that fold on the Wick line while it keeps the two golden sides apart (`wick_twic
 Why a mode with a sign should hold no share of light's coupling is put in, not derived, and 137 is not the measured
 number.
 
+**Drums and walls.** A pattern on the 144 pairs of contacts is pinned at a contact when it is zero on the pair that
+goes back (`c, c`) and on the pair that goes straight through (`c, −c`). The cube's 48 moves split the patterns into ten
+kinds of dimensions `5, 3, 2, 2, 16, 8, 27, 21, 30, 30`, and every pattern is the sum of its ten parts
+(`RH.DrumWalls.finrank_kinds`, `parts_sum`). Five kinds are pinned in every pattern (`pinned_kinds`), together 36
+dimensions (`thirty_six`); each of the other five reaches the wall (`reach_kinds`). Being pinned does not single out
+seven. Pinned and standing does: a one-fold kind is exactly the standing waves of its sign (`standing_iff`), and the
+three signed ones are `3 + 2 + 2 = 7` of the 36 (`seven_standing`), the seven of `ringing_seven`; the other 29 are
+carried into each other by the moves. The 144 are the pairs Frobenius counts at 11 (`frobenius_pairs`). Lean:
+[DrumWalls](../../Vendor/Whole/Dec29/DrumWalls/).
+
 ## Objects the tree had written twice
 
 A scan found pairs of definitions in bodies of work that never cited each other, and proved them equal: the 't Hooft

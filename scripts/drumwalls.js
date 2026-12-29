@@ -1,0 +1,89 @@
+// Panel 7 of unfold.html: drums and walls on the 144 pairs of contacts (RH.DrumWalls, Vendor/Whole/Dec29/DrumWalls/DrumWalls.lean).
+// Everything is computed here from the definitions: the twelve contacts, the cube's 48 moves, the ten characters, the dimensions by the trace,
+// the walls by the fibre sums, and the pattern of a kind made from one ripple.
+(() => {
+  const pic = document.getElementById('dwpic'); if (!pic) return;
+  const C = [];
+  for (let z = 0; z < 3; z++) for (const a of [1, -1]) for (const b of [1, -1]) { const v = [0, 0, 0]; v[(z + 1) % 3] = a; v[(z + 2) % 3] = b; C.push(v); }
+  const key = v => v.join(','), IDX = new Map(C.map((v, i) => [key(v), i]));
+  const PERMS = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [2, 1, 0], [1, 0, 2]];
+  const G = [];
+  for (const p of PERMS) for (let m = 0; m < 8; m++) G.push({ p, s: [m & 1 ? -1 : 1, m & 2 ? -1 : 1, m & 4 ? -1 : 1] });
+  const move = (g, v) => [0, 1, 2].map(i => g.s[i] * v[g.p[i]]);
+  const A = G.map(g => C.map(v => IDX.get(key(move(g, v)))));
+  const opp = C.map(v => IDX.get(key(v.map(x => -x))));
+  const prodS = g => g.s[0] * g.s[1] * g.s[2];
+  const psign = g => (g.p[1] - g.p[0]) * (g.p[2] - g.p[0]) * (g.p[2] - g.p[1]) / 2;
+  const tr = g => [0, 1, 2].reduce((t, i) => t + (g.p[i] === i ? g.s[i] : 0), 0);
+  const fx = g => [0, 1, 2].filter(i => g.p[i] === i).length - 1;
+  const ps = (a, b, g) => (a ? prodS(g) : 1) * (b ? psign(g) : 1);
+  const KINDS = [
+    ['no sign', 'A₁g', 1, g => 1], ['sign of the swaps x ↔ y', 'A₂g', 1, g => ps(0, 1, g)], ['sign of the mirrors z → −z', 'A₂u', 1, g => ps(1, 0, g)],
+    ['both signs: handedness', 'A₁u', 1, g => ps(1, 1, g)], ['two-fold, even', 'E_g', 2, fx], ['two-fold, odd', 'E_u', 2, g => fx(g) * ps(1, 1, g)],
+    ['three-fold', 'T₂g', 3, g => tr(g) * ps(1, 0, g)], ['three-fold, turning', 'T₁g', 3, g => tr(g) * ps(1, 1, g)], ['three-fold: space itself', 'T₁u', 3, tr],
+    ['three-fold', 'T₂u', 3, g => tr(g) * ps(0, 1, g)]];
+  const fix = A.map(a => a.filter((j, i) => j === i).length);
+  const dims = KINDS.map(([, , d, ch]) => d * G.reduce((t, g, i) => t + ch(g) * fix[i] * fix[i], 0) / 48);
+  const fibre = (ch, c, c2) => G.reduce((t, g, i) => t + (A[i][c] === c2 ? ch(g) : 0), 0);
+  const pinned = KINDS.map(([, , , ch]) => C.every((_, c) => C.every((__, c2) => fibre(ch, c, c2) === 0)));
+  // the pattern of a kind made from the ripple (c0 -> b), read from c0: F(y) = sum of chi(g) over the moves with g c0 = c0 and g y = b
+  const c0 = IDX.get('1,1,0');
+  const pattern = (ch, b) => C.map((_, y) => G.reduce((t, g, i) => t + (A[i][c0] === c0 && A[i][y] === b ? ch(g) : 0), 0));
+  // screen: an orthographic view
+  const vdir = [0.62, 0.38, 0.69], nv = Math.hypot(...vdir), w0 = vdir.map(x => x / nv);
+  let u = [w0[1], -w0[0], 0]; const nu = Math.hypot(...u); u = u.map(x => x / nu);
+  const up = [w0[1] * u[2] - w0[2] * u[1], w0[2] * u[0] - w0[0] * u[2], w0[0] * u[1] - w0[1] * u[0]];
+  const W = 380, H = 320, S = 105;
+  const scr = v => [W / 2 + S * (v[0] * u[0] + v[1] * u[1] + v[2] * u[2]), H / 2 - S * (v[0] * up[0] + v[1] * up[1] + v[2] * up[2]), v[0] * w0[0] + v[1] * w0[1] + v[2] * w0[2]];
+  const P = C.map(scr);
+  const EDGES = [];
+  for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) { const d = C[i].reduce((t, x, k) => t + (x - C[j][k]) ** 2, 0); if (d === 2) EDGES.push([i, j]); }
+  const ksel = document.getElementById('dwk'), bsel = document.getElementById('dwb');
+  KINDS.forEach(([n, l, d], k) => { const o = document.createElement('option'); o.value = k; o.textContent = `${l}: ${n} (${dims[k]})`; ksel.appendChild(o); });
+  C.forEach((v, j) => { const o = document.createElement('option'); o.value = j; o.textContent = `(${v.join(', ')})` + (j === c0 ? ' back' : j === opp[c0] ? ' straight' : ''); bsel.appendChild(o); });
+  ksel.value = 1;
+  const firstGood = k => { for (let b = 0; b < 12; b++) if (pattern(KINDS[k][3], b).some(x => x !== 0)) return b; return 0; };
+  bsel.value = firstGood(1);
+  const fmt = x => (x > 0 ? '+' : '') + x;
+  function draw(){
+    const k = +ksel.value, b = +bsel.value, F = pattern(KINDS[k][3], b), m = Math.max(1, ...F.map(Math.abs));
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="the twelve contacts and the pattern on them">`;
+    for (const [i, j] of EDGES) s += `<line x1="${P[i][0].toFixed(1)}" y1="${P[i][1].toFixed(1)}" x2="${P[j][0].toFixed(1)}" y2="${P[j][1].toFixed(1)}" stroke="var(--line)" stroke-width="1.2"/>`;
+    s += `<circle cx="${W / 2}" cy="${H / 2}" r="3" fill="var(--muted)"/>`;
+    const order = C.map((_, i) => i).sort((i, j) => P[i][2] - P[j][2]);
+    for (const i of order) {
+      const [x, y] = P[i], f = F[i], r = 6 + 10 * Math.abs(f) / m;
+      if (f === 0) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="2 2"/>`;
+      else s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${f > 0 ? 'var(--accent)' : 'var(--open)'}" fill-opacity="0.85" stroke="var(--panel)" stroke-width="2"/>`;
+      if (f !== 0) s += `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-size="11" fill="#fff" font-family="var(--mono)">${fmt(f)}</text>`;
+      const tag = i === c0 ? 'back' : i === opp[c0] ? 'straight' : '';
+      if (tag) s += `<text x="${(x + 14).toFixed(1)}" y="${(y - 12).toFixed(1)}" font-size="12" fill="var(--ink)">${tag}</text>`;
+    }
+    s += `<text x="8" y="${H - 8}" font-size="11" fill="var(--muted)">in at (1, 1, 0); hollow = a node, zero</text></svg>`;
+    pic.innerHTML = s;
+    const [n, l, d] = KINDS[k], zero = F.every(x => x === 0);
+    document.getElementById('dwfacts').innerHTML = `<div class="kv"><span>kind</span><b>${l}: ${n}</b><span>fold</span><b>${d}</b>` +
+      `<span>dimension</span><b>${dims[k]} of 144</b><span>at the walls</span><b>${pinned[k] ? 'pinned in every pattern' : 'reaches the wall'}</b>` +
+      `<span>standing wave</span><b>${d === 1 ? 'yes: every move sends it to ± itself' : 'no: the moves carry it into other patterns'}</b>` +
+      `<span>this pattern</span><b>${zero ? 'the ripple has no part of this kind; choose another way out' : `back ${fmt(F[c0])}, straight through ${fmt(F[opp[c0]])}`}</b></div>`;
+  }
+  ksel.onchange = () => { const k = +ksel.value; if (pattern(KINDS[k][3], +bsel.value).every(x => x === 0)) bsel.value = firstGood(k); draw(); };
+  bsel.onchange = draw;
+  draw();
+  // the ledger of the ten kinds
+  let t = '<table class="cd"><tr><th>kind</th><th>fold</th><th>dimension</th><th>at the walls</th><th>standing</th></tr>';
+  KINDS.forEach(([n, l, d], k) => { t += `<tr><td style="text-align:left">${l}: ${n}</td><td>${d}</td><td>${dims[k]}</td><td>${pinned[k] ? 'pinned' : 'reaches'}</td><td>${d === 1 ? 'yes' : ''}</td></tr>`; });
+  const sum = f => KINDS.reduce((x, kk, k) => x + (f(kk, k) ? dims[k] : 0), 0);
+  t += `<tr><th style="text-align:left">pinned</th><th></th><th>${sum((kk, k) => pinned[k])}</th><th></th><th>${sum((kk, k) => pinned[k] && kk[2] === 1)}</th></tr>`;
+  t += `<tr><th style="text-align:left">reach the wall</th><th></th><th>${sum((kk, k) => !pinned[k])}</th><th></th><th>${sum((kk, k) => !pinned[k] && kk[2] === 1)}</th></tr></table>`;
+  document.getElementById('dwtab').innerHTML = t;
+  // 144 squares, one per dimension, by kind
+  const cols = 12, sq = 22; let gx = `<svg viewBox="0 0 ${cols * sq} ${12 * sq}" width="100%" role="img" aria-label="144 squares, one for each dimension, by kind">`;
+  let n = 0; const order = [1, 2, 3, 5, 7, 0, 4, 6, 8, 9];
+  for (const k of order) for (let i = 0; i < dims[k]; i++, n++) {
+    const x = (n % cols) * sq, y = Math.floor(n / cols) * sq, st = KINDS[k][2] === 1;
+    const fill = pinned[k] ? (st ? 'var(--open)' : 'var(--live)') : (st ? 'var(--accent)' : 'var(--soft)');
+    gx += `<rect x="${x + 1}" y="${y + 1}" width="${sq - 2}" height="${sq - 2}" rx="3" fill="${fill}"><title>${KINDS[k][1]}: ${pinned[k] ? 'pinned' : 'reaches the wall'}${st ? ', standing' : ''}</title></rect>`;
+  }
+  document.getElementById('dwgrid').innerHTML = gx + '</svg>';
+})();
