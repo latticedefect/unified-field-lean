@@ -21,7 +21,8 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
    (`RH.WittEight.isGenusOfLattices_rank8`, `RH.PlaneJoins.isGenusOfLattices_rank16`).
 
    *Not proved:* the object at every rank at once. It is assembled from named hypotheses
-   (`RH.GlobalShtuka.globalShtuka_of_nodes`), and at rank 16 two are left, `CountCL` and `DeligneDelta`. The table
+   (`RH.GlobalShtuka.globalShtuka_of_nodes`), and at rank 16 two are left, `CountCL` and `DeligneDelta` (the second
+   follows from constantterm/gln's theorems, taken as named hypotheses: `RH.GLnGalois.deligneDelta_of_gln`). The table
    used at rank `8k`, `photonGenus`, is not the genus of any lattices (`RH.ThetaEveryRank.photonGenus_not_genus`).
 
    *Claim:* the shtuka over ℚ exists at every rank, and its Frobenius equation is the Langlands correspondence there.

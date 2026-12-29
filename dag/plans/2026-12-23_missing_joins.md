@@ -10421,3 +10421,37 @@ Tom: "Prove the 1/p share", "Prove the phase sums equidistribute over words, so 
 **What it teaches.** The phases do not equidistribute pattern by pattern, but in every period of 2 mod `p` they are exactly spread: sliding the last odd step through `orderOf 2` places gives `orderOf 2` distinct phases, so at most one placement cancels, and exactly one when 2 is a primitive root (as at 5, 59, 61, 83, not at 7, 23, 103, 1201, 2617). Globally the walk on `(S, 3^m)` permutes its states at every letter, so it forgets its start and the share tends to `1/p`.
 
 **Triviality, and what it does not say.** Inductions on the word, `orderOf` divisibility, an injection between sets of size `p − 1`, units, and an evaluation. **Not here:** the convergence of the walk (irreducibility and aperiodicity); that the one-in-`p` events cannot all occur for a charged pattern.
+
+## 342. Mining constantterm/gln: `Δ`'s Galois representation, Deligne's bound, the Hurwitz walk on SU(2) and the Sato–Tate law of the waves, 2026-12-29
+
+Tom: "The τ representation. Match its Galois representations to DeligneDelta, the open rank 16 input; no port", then "okay lets mine it then".
+`Vendor/Whole/Dec29/GLnGalois/`, `RH.GLnGalois`, 22 theorems printed in `Axioms.lean`, all standard, no `sorry`. The source is join 337's.
+
+**Read before building.** `DeligneDelta` (`Def_U64_Rank16Defs`), `IsFrobeniusAt`, `isFrobeniusAt_iff_vendored`; `RH.HeckeTau.hasSum_heckeT`,
+`hecke_eigen`; `RH.EtaExpansion.tauLink`; `DeligneBound`, `massGap_rank16`; `globalHolonomy_rank16_of_count_vendored`;
+`RH.WittSixteen.wardBalanced16`; `FormsRamanujan`, `RH.HurwitzWalk.deligne_at_two_gives_all`; the Fermat tree's `qCoeff_heckeT`, `heckeTLin`;
+`SatoTateMoments`, `satoTate_of_moments`, `waveDeep`, `primeSum_tendsto_atTop`. On their side `Langlands`, `Params.Sources`,
+`Classical2.Attached`, `MainStatements₂.Ramanujan`, `Recip.IsCompatible`.
+
+- **`Statement.lean`**: 82 declarations with the sections they stand in, taken by script; 78 are identical, and 4 differ in a proof only (three
+  lemmas their file leaves to its solution, one field of `WeilReal`). Three hypotheses, each a conjunct of theirs with others dropped.
+- **`deligneDelta_of_gln`**: `Δ` is their eigenform (`isEigenform_delta`), its representation has exponents `±11/2`, which is weight 11 on their
+  group: `|u|¹¹(e^{11iθ} + e^{−11iθ}) = u¹¹ + ū¹¹` (`hasWeight_of_exponents`). A parameter of weight 11 has its `ℓ`-adic representations, with
+  Frobenius polynomial `X² − τ(p)X + p¹¹`, for every `ℓ`.
+- **`eigenvalue_le_two`**, **`deligneBound_of_gln`**, **`formsRamanujan_of_gln`**: the bound for every classical eigenform at every `p ∤ N`.
+- **`hurwitzWalk_of_gln`**: the tree's one hypothesis for the walk on SU(2) supplied, so its bound at every spin and odd prime, the
+  equidistribution of the points of norm `p^k`, and the Sato–Tate law of the angles as `p → ∞`.
+- **`satoTate_of_gln`**: every symmetric power of a wave has an entire `Λ` that does not vanish at `1`; its Euler product is `exp` of the first
+  layer and the deep layers, so the first layer stays bounded at the edge (`bounded_of_completed`) and the mean of `χ_m(θ_p)` is `0`.
+- **`rank16_of_gln`**: the glue's Galois object and its gap at every prime from `CountCL genusNbr` alone.
+- **`symmetricPower_zeros`**: the Riemann hypothesis for every symmetric power of a form of squarefree level with trivial character.
+
+**What it teaches.** The angles of a gravity wave over the primes and the angles of the Hurwitz points on the gauge group follow one law, Haar
+measure on the classes of SU(2), and for one reason: every character of SU(2) read on them is an Euler product with no pole and no zero at the
+edge. For the wave the characters are its symmetric powers; for the walk they are the forms of level 2.
+
+**Not found there.** The Yang–Mills gap, `ContinuumCore`, Root II, `LimitsAreArea`, `CountCL` (a Siegel form of degree 4), strong BSD,
+`DeepRHCentre` and `GenusRatioFormula` have no statement among their 29. `MultOne` and `EichlerBasisAt2` were not compared.
+
+**Triviality, and what it does not say.** The hypotheses name none of the tree's objects. All the inputs stay **open in the tree** until the
+outside cone is compiled or replaced.

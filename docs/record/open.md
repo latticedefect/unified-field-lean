@@ -109,9 +109,11 @@ large `η`.
   the bound the amplifier has to beat; the count of Hecke returns is left. The microlocal lift, the entropy and the
   classification are stated in Lean (`MicrolocalLift`, `BourgainLindenstrauss`, `MeasureRigidity`) and not proved.
 - **The Sato–Tate law** for one wave over all primes: under Ramanujan's bound for the wave the first two moments hold,
-  and the moments `k ≥ 3` are open (`SatoTateMoments`).
+  and the moments `k ≥ 3` are open (`SatoTateMoments`). On constantterm/gln's theorems, as named hypotheses, all of them and
+  the law hold for every wave (`RH.GLnGalois.satoTate_of_gln`, 2026-12-29).
 - **At level 2**, for the walk on SU(2): Deligne's bound in weight 3 and above (`FormsRamanujan`), and two statements
-  for the full correspondence (`MultOne`, `EichlerBasisAt2`).
+  for the full correspondence (`MultOne`, `EichlerBasisAt2`). The bound follows from the same named hypotheses, and with it
+  everything the tree derives from it for the walk (`RH.GLnGalois.formsRamanujan_of_gln`, `hurwitzWalk_of_gln`).
 - **The deep form at the centre of `L(E, s)`** (`RH.DensityFabric.DeepRHCentre`): Birch and Swinnerton-Dyer's original
   `∏_{p ≤ x} N_p/p ~ C (log x)^r`. The Riemann hypothesis for `L(E, s)` is proved (`curveL_zero_re_eq_one`); with it this
   is the error term `ψ_E(x) = o(√x log x)`, one log beyond. Mertens' product `∏(1 − 1/p) ~ e^{−γ}/log x` is proved
@@ -134,7 +136,8 @@ large `η`.
 
 - The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate
   definition; two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture, and `CountCL` is equivalent
-  to the Hecke relation of one Siegel form, `SchottkyEigen`). Its rank-`8k` table `photonGenus` is proved not to be
+  to the Hecke relation of one Siegel form, `SchottkyEigen`; on constantterm/gln's theorems as named hypotheses `CountCL` is
+  the only one, `RH.GLnGalois.rank16_of_gln`). Its rank-`8k` table `photonGenus` is proved not to be
   the genus of any lattices (`photonGenus_not_genus`), so above rank 24 the table of the actual lattices is still to
   be built.
 - That the rank-`8·4ⁿ` tower is the Barnes–Wall tower.

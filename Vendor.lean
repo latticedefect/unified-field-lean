@@ -15652,6 +15652,15 @@ import Vendor.Whole.Dec29.GLnWaves.Eigenform
 import Vendor.Whole.Dec29.GLnWaves.Join
 import Vendor.Whole.Dec29.GLnWaves.Roots
 import Vendor.Whole.Dec29.GLnWaves.Axioms
+import Vendor.Whole.Dec29.GLnGalois.Statement
+import Vendor.Whole.Dec29.GLnGalois.Delta
+import Vendor.Whole.Dec29.GLnGalois.Representation
+import Vendor.Whole.Dec29.GLnGalois.Bound
+import Vendor.Whole.Dec29.GLnGalois.SatoTate
+import Vendor.Whole.Dec29.GLnGalois.LevelTwo
+import Vendor.Whole.Dec29.GLnGalois.Rank16
+import Vendor.Whole.Dec29.GLnGalois.SymmetricPowers
+import Vendor.Whole.Dec29.GLnGalois.Axioms
 import Vendor.Whole.Dec29.JacobiThroat.JacobiThroat
 import Vendor.Whole.Dec29.JacobiThroat.Spectral
 import Vendor.Whole.Dec29.JacobiThroat.ThroatN

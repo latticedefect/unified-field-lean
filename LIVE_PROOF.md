@@ -686,7 +686,8 @@ All in Lean, standard axioms.
   (`exists_cm7_sqrt_neg_seven`) and Deuring's criterion is an iff for `j = −3375` and `16581375` (`deuring_criterion_neg3375`,
   `deuring_criterion_16581375`). `RH.ClosedPolynomial.hasse_3375` and `ssRootsTwo_eq_coins` are theorems on the standard axioms at
   every prime `q ≥ 5`, `q ≠ 7` (`Vendor/Whole/Dec28/SqrtNegSeven/`).
-- Rank 16: `DeligneDelta`, `DeligneBound`, `LehmerTau`, `CountCL` are hypotheses where used. `WardBalanced16 genusNbr` is proved
+- Rank 16: `DeligneDelta`, `DeligneBound`, `LehmerTau`, `CountCL` are hypotheses where used; since 2026-12-29 the first two follow from
+  constantterm/gln's theorems, taken as named hypotheses (`RH.GLnGalois.deligneDelta_of_gln`, `deligneBound_of_gln`). `WardBalanced16 genusNbr` is proved
   (`RH.WittSixteen.wardBalanced16`). `LehmerTau` holds at every prime below `5970239999` and is open on three residue classes mod
   `2925417600` (`RH.LehmerClasses.lehmer_lt_5970239999`, `lehmerTau_iff_residual`). `ShellInertia` is proved; an extension
   unramified at the shells is open, and Gross–Koblitz is not in Lean.
