@@ -76,3 +76,7 @@ Past `µ = 0` the curve still has its four points of order two, and translation 
 pair the roots of `V`. Those maps are no longer `a ↦ −a`, `c/a`, `−c/a`, so they are no longer sheet swap, duality and
 crossover. The thermodynamics (`S_g`, the sign of
 `T_g`, the preference for small `λ`) is a statement about periods, and the tree has no period integrals of these curves.
+
+## Since this reading, 2026-12-28
+
+At `µ = 0` the entropy (16) is now in Lean: `RH.TwistedTime` (`Vendor/Whole/Dec28/TwistedTime/GravitationalEntropy.lean`) has the action around the loop, the same on every line of imaginary time (`exponent_eq`), the two checks (`tendsto_deSitter`, `entropy_static`), Figs. 2 and 4 read together (`entropy_strictAnti`) and the signs of `T_g` from a first law (`temperature_neg`, `temperature_pos`), with the loop in conformal time where (20) has ordinary time. As printed, (20) `T_g = i/Δt` has the opposite sign to (15), `Δt = −i/T`; the text's signs are those of (15). Where the tables above say there is no `S_g`, read this.

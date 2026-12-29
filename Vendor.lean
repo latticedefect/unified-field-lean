@@ -15506,6 +15506,8 @@ import Vendor.Whole.Dec28.DensityFabric.GroundState
 import Vendor.Whole.Dec28.DensityFabric.AxiomsGroundState
 import Vendor.Whole.Dec28.DensityFabric.ConnesJoin
 import Vendor.Whole.Dec28.DensityFabric.AxiomsConnesJoin
+import Vendor.Whole.Dec28.DensityFabric.DoublingDefect
+import Vendor.Whole.Dec28.DensityFabric.AxiomsDoublingDefect
 import Vendor.Whole.Nov17.YmGapNewer.MassGap
 import Vendor.Whole.Nov17.YmGapNewer.PhaseUniqueness
 import Vendor.Whole.Nov17.YmGapNewer.EnergyGap
@@ -15548,6 +15550,9 @@ import Vendor.Whole.Dec28.TwistedTime.TwistedTime
 import Vendor.Whole.Dec28.TwistedTime.RealTime
 import Vendor.Whole.Dec28.TwistedTime.Loop
 import Vendor.Whole.Dec28.TwistedTime.Periods
+import Vendor.Whole.Dec28.TwistedTime.EntropyIntegral
+import Vendor.Whole.Dec28.TwistedTime.Instanton
+import Vendor.Whole.Dec28.TwistedTime.GravitationalEntropy
 import Vendor.Whole.Dec28.GhostField.GhostField
 import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
 import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin

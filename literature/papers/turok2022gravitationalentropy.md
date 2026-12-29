@@ -85,3 +85,7 @@ curve: there is no period integral, so no `S_g`, no `S_Λ`, no `T_g`. The flat c
 has more than the paper. Its curve is the congruent-number curve of 2, with `L(E, 1) ≠ 0` and only the bang rational.
 The `AeonCurve` docstring records, as computation only, that the conformal length of the flat aeon is twice `L(E, 1)`.
 Proving that one period identity in Lean would join Turok–Boyle's flat-limit constants to a central `L`-value.
+
+## Since this reading, 2026-12-28
+
+The entropy is now in Lean, without the radiation's: `RH.TwistedTime` (`Vendor/Whole/Dec28/TwistedTime/GravitationalEntropy.lean`) has (2) as an integral over complex time, the same on every loop (`exponent_eq`), `S_g = 0` at `r = r_s` (`entropy_static`), (5) in the flat case with `C = 8K(½)/√3` (`entropy_flat`), Fig. 4's limits (`tendsto_deSitter`, `tendsto_flat`) and, not in the paper, the first law (`first_law`) and `S_g > S_Λ ⇒` the universe never turns (`never_turns_of_deSitter_lt`). Where the tables above say there is no `S_g`, read this.

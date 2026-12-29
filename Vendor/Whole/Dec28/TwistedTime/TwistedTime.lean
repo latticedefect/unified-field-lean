@@ -23,7 +23,7 @@ Making its two sheets `a` and `−a` one glues the time torus along the shifts `
 way along a shift, in `ComplexTime.lean`. The hypotheses are met: `exists_complexUniverse`.
 
 That `a` along ordinary time is Einstein's universe on both sides of the bang is `RealTime.lean`. The periods in closed form are
-`Loop.lean` and `Periods.lean`. What is not here: Turok and Boyle's entropy.
+`Loop.lean` and `Periods.lean`; Turok and Boyle's gravitational entropy is `GravitationalEntropy.lean`.
 -/
 
 set_option autoImplicit false
@@ -260,11 +260,11 @@ theorem half_loops (hlt : (3 * κ) ^ 2 < 4 * lam * r) (ha : IsComplexUniverse la
 
 end IsComplexUniverse
 
-/-- **The scale factor over complex time exists** for `λ, r > 0` and `(3κ)² ≠ 4λr`. -/
-theorem exists_complexUniverse (hl : 0 < lam) (hr : 0 < r) (hne : (3 * κ) ^ 2 ≠ 4 * lam * r) : ∃ a, IsComplexUniverse lam κ r a := by
+/-- A scale factor in its own units gives one in dark energy, curvature and radiation. -/
+theorem IsAeon.toUniverse (hl : 0 < lam) (hr : 0 < r) {b : ℂ → ℂ} (hb : IsAeon (curv lam κ r) b) :
+    IsComplexUniverse lam κ r fun z => (unitA lam r : ℂ) * b ((unitT lam r : ℂ) * z) := by
   have hA : (unitA lam r : ℂ) ≠ 0 := ofReal_ne_zero.2 (unitA_pos hl hr).ne'
   have hT : (unitT lam r : ℂ) ≠ 0 := ofReal_ne_zero.2 (unitT_pos hl hr).ne'
-  obtain ⟨b, hb⟩ := exists_aeon (K := (curv lam κ r : ℂ)) (by exact_mod_cast curv_sq_ne hl hr hne)
   have e1 : (unitT lam r : ℂ) * unitA lam r = (√(r / 3) : ℝ) := by exact_mod_cast unitT_mul hl hr
   have e2 : ((unitT lam r : ℂ) * unitA lam r) ^ 2 = r / 3 := by
     rw [e1]; exact_mod_cast Real.sq_sqrt (by positivity : (0 : ℝ) ≤ r / 3)
@@ -273,7 +273,7 @@ theorem exists_complexUniverse (hl : 0 < lam) (hr : 0 < r) (hne : (3 * κ) ^ 2 �
   have hd : ∀ z, deriv (fun z => (unitA lam r : ℂ) * b ((unitT lam r : ℂ) * z)) z =
       (unitA lam r : ℂ) * ((unitT lam r : ℂ) * deriv b ((unitT lam r : ℂ) * z)) := fun z => by
     rw [deriv_const_mul_field, deriv_comp_mul_left, smul_eq_mul]
-  refine ⟨fun z => (unitA lam r : ℂ) * b ((unitT lam r : ℂ) * z), fun x => ?_, ?_, ?_, ?_, fun x => ?_⟩
+  refine ⟨fun x => ?_, ?_, ?_, ?_, fun x => ?_⟩
   · exact (MeromorphicAt.const _ x).mul ((hb.mero _).comp_analyticAt (f := b) (g := fun z => (unitT lam r : ℂ) * z) (by fun_prop))
   · refine analyticAt_const.mul (AnalyticAt.comp (g := b) (f := fun z => (unitT lam r : ℂ) * z) ?_ (by fun_prop))
     simpa using hb.analytic
@@ -287,6 +287,11 @@ theorem exists_complexUniverse (hl : 0 < lam) (hr : 0 < r) (hne : (3 * κ) ^ 2 �
     generalize deriv b ((unitT lam r : ℂ) * z) = d at hz ⊢
     unfold turning
     linear_combination (d ^ 2) * e2 + (r / 3 : ℂ) * hz - (y ^ 4 / 3) * e3 + (y ^ 2 / 3) * e4
+
+/-- **The scale factor over complex time exists** for `λ, r > 0` and `(3κ)² ≠ 4λr`. -/
+theorem exists_complexUniverse (hl : 0 < lam) (hr : 0 < r) (hne : (3 * κ) ^ 2 ≠ 4 * lam * r) : ∃ a, IsComplexUniverse lam κ r a := by
+  obtain ⟨b, hb⟩ := exists_aeon (K := (curv lam κ r : ℂ)) (by exact_mod_cast curv_sq_ne hl hr hne)
+  exact ⟨_, hb.toUniverse hl hr⟩
 
 /-- **The gluing is twisted exactly when the universe never turns.** For a positive cosmological constant, curvature and radiation: the torus of the
 scale factor over complex time, glued by `a ↦ −a`, is twisted if and only if no solution of Einstein's equations with these constants has `a' = 0`. -/

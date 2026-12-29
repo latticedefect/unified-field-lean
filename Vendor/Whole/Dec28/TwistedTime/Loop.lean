@@ -436,7 +436,8 @@ theorem swap_of_turn {K : ℂ} (hb : IsAeon K b) {ρ : ℂ} (hρ : AnalyticAt �
 `x⁴ − K x² + 1`, at the time `ρ = ∫₀^α dx/√(x⁴ − K x² + 1)`, and after `2ρ` it is on the other sheet. -/
 theorem turn (hb : IsAeon K b) (hn : ∀ x v, Tendsto b (𝓝[≠] x) (𝓝 v) → AnalyticAt ℂ b x) (hK : 2 < K) :
     ∃ ρ α : ℝ, 0 < ρ ∧ 0 < α ∧ (∀ t ∈ Ioc 0 ρ, AnalyticAt ℂ b (t : ℝ) ∧ 0 < (b (t : ℝ)).re) ∧ α ^ 4 - K * α ^ 2 + 1 = 0 ∧
-      (∀ x ∈ Ico 0 α, 0 < x ^ 4 - K * x ^ 2 + 1) ∧ Shift b (-1) (2 * (ρ : ℂ)) ∧ ∫ x in (0 : ℝ)..α, clock K x = ρ := by
+      (∀ x ∈ Ico 0 α, 0 < x ^ 4 - K * x ^ 2 + 1) ∧ Shift b (-1) (2 * (ρ : ℂ)) ∧ ∫ x in (0 : ℝ)..α, clock K x = ρ ∧
+      b ρ = α ∧ deriv b ρ = 0 := by
   have han : ∀ t : ℝ, AnalyticAt ℂ b t := fun t => by
     rcases limit_or_pole (hb.mero t) with ⟨v, hv⟩ | hp
     · exact hn _ v hv
@@ -490,12 +491,13 @@ theorem turn (hb : IsAeon K b) (hn : ∀ x v, Tendsto b (𝓝[≠] x) (𝓝 v) �
     have h1 : t < ρ := lt_of_le_of_ne ht.2 fun h => by rw [h] at hx; exact lt_irrefl _ hx.2
     rw [← hq t]
     exact pow_pos (hrun t ⟨ht.1, h1⟩).1 2
-  refine ⟨ρ, u ρ, hρ0, hα0, fun t ht => ⟨han t, ?_⟩, ?_, hquart, hb.swap_of_turn (han ρ) ?_, ?_⟩
+  have hdρ : deriv b ρ = 0 := by
+    rw [← (hb.real_at (han ρ)).2.1]
+    exact_mod_cast hρR.2
+  refine ⟨ρ, u ρ, hρ0, hα0, fun t ht => ⟨han t, ?_⟩, ?_, hquart, hb.swap_of_turn (han ρ) hdρ, ?_, (hb.real_at (han ρ)).1.symm, hdρ⟩
   · show 0 < u t
     rw [← hu0]; exact hmono h0ρ ⟨ht.1.le, ht.2⟩ ht.1
   · rw [← hq ρ, hρR.2]; norm_num
-  · rw [← (hb.real_at (han ρ)).2.1]
-    exact_mod_cast hρR.2
   · -- the time to the largest size, as a limit from below
     set τ : ℕ → ℝ := fun n => ρ - ρ / (n + 2) with hτ
     have hτm : ∀ n, τ n ∈ Ico 0 ρ := fun n => by
@@ -559,7 +561,7 @@ theorem real_shifts (hb : IsAeon K b) (hK : K ^ 2 ≠ 4) :
     exact ⟨(hc.end_of_time hn h).1, fun t => (hb.real_glued_of_lt h t).2, fun h' => absurd h (not_lt.2 h'.le)⟩
   · have h' : 2 < K := lt_of_le_of_ne h fun e => hK (by rw [← e]; norm_num)
     obtain ⟨c, hc, hbc, hn⟩ := hb.exists_normal
-    obtain ⟨ρ, α, hρ, hα, hin, h0, hq, hsw, hint⟩ := hc.turn hn h'
+    obtain ⟨ρ, α, hρ, hα, hin, h0, hq, hsw, hint, -, -⟩ := hc.turn hn h'
     have hl : life K = 2 * ρ := by rw [life, if_neg (not_lt.2 h), ← eq_maxSize h' hα h0 hq, hint]
     have hs : Shift b (-1) ((2 * ρ : ℝ) : ℂ) := by push_cast; exact hsw.congr hbc.symm
     have h1 : Shift b 1 ((2 * (2 * ρ) : ℝ) : ℂ) := by

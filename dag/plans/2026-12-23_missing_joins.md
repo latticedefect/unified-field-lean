@@ -6863,7 +6863,7 @@ Tom: "where is the twisting ?", then "Prove it". `Vendor/Whole/Dec28/TwistedTime
 
 **What it teaches.** The three swaps of the universe (`−1/a`, `1/a`, `−a`) are the three half-way shifts of its time torus, and which one the bang performs is decided by the discriminant. Close to flat the crossover `−1/a` is half the loop of ordinary time and the duality `1/a` half the loop of imaginary time (their signs are computed on the Turok page; in Lean `inv_of_pole` has them up to sign), so the swap is both together and the gluing is twisted (`half_loops`); far from flat the turning points become real and the swap falls into one of the two times. So the sign of Boyle and Turok's discriminant is the topology of the gluing over the reals.
 
-**Triviality.** `Twisted` is defined from the shifts of `a` and does not mention the constants. The flat universe is twisted and `λ = r = κ = 1` is not (`flat_twisted`, `recollapse_not_twisted`). **Not here:** the entropy. The periods in closed form are the join `Loop.lean`, below.
+**Triviality.** `Twisted` is defined from the shifts of `a` and does not mention the constants. The flat universe is twisted and `λ = r = κ = 1` is not (`flat_twisted`, `recollapse_not_twisted`). The periods in closed form are section 204, the entropy section 207.
 
 ## 204. The loop of ordinary time is twice the universe's conformal length, and the period lattice is two Gauss means, 2026-12-28
 
@@ -6875,11 +6875,11 @@ Tom: "Prove the length". `Vendor/Whole/Dec28/TwistedTime/Loop.lean`, `Periods.le
 
 **What it teaches.** The second period that `GaussMean.lean` lacked is the life of the universe of opposite curvature. One formula covers all universes: the time torus is always a rectangle, its sides the two lives, and what changes at Einstein's static universe is only which half-way point the bang's swap sits at.
 
-**Check.** The closed forms agree with the loops the Turok page computes from its theta functions (6.95452 and 6.04261 at `3κ = 0.6`; 8.6636 and 5.3125 at `3κ = 2.4`). **Not here:** the entropy, the action integrated over the loops.
+**Check.** The closed forms agree with the loops the Turok page computes from its theta functions (6.95452 and 6.04261 at `3κ = 0.6`; 8.6636 and 5.3125 at `3κ = 2.4`). The entropy, the action integrated over the loops, is section 207.
 
 ## 205. Turok's φ⁴ field, Ward identity, Krein index and Born rule, on his own objects, 2026-12-28
 
-Tom: "where is turoks krien index, ward identity, born rule, and phi^4 feild here". `Vendor/Whole/Dec28/GhostField/GhostField.lean`, `RH.GhostField`, 15 theorems with `#print axioms`, standard, built under memguard. Drawn as picture 8 of the Turok page.
+Tom: "where is turoks krien index, ward identity, born rule, and phi^4 feild here". `Vendor/Whole/Dec28/GhostField/GhostField.lean`, `RH.GhostField`, 15 theorems with `#print axioms`, standard, built under memguard. Drawn as picture 9 of the Turok page.
 
 **What was there.** `RH.TurokRecent.perfect_square_line`, `cubic_vertex`, `ghost_swap`; `RH.SharedLink.host_curvature`; `RH.GhostParity.ZeroHost.weakGhost_nonneg` and `Scratch.weakGhost_iff` (the Born rule for a vector, on the zeros of zeta). Under the same words, other objects: `RH.KreinLanger.kernel_card_negEigen_le_one` (index at most one, at a finite level), ym_gap's `ward_two_axis` (Ward identities of Wilson's lattice), `RH.BrandtCells.ward` (a row sum), `RH.GravityLaw`'s `born_probability` (the Born measure of a wave on the table).
 
@@ -6909,3 +6909,19 @@ Tom: "Join to Connes–vS / Wire the densities' functional to the tree's Connes�
 
 **Triviality, and what it does not say.** The conclusion of `class_theorem_6_1` is elementary on its own (`(e^{−iz} − 1)/(−iz)` has its zeros at `2πk`); the content is the instance, with H2 and H3 proved, against `theorem_6_1_weil` where they are hypotheses, and the diagonal and trace formulas, which the page checks against the integral (`data-err` 1e−14). The parity pairing `n ↔ −n` is why the instance stops at `e₀`: an even ground state needs a level of its own (`class_H2_fails`). The ground state is `e₀` for every prime, so the door `riemannHypothesis_of_density_ground_states` is not fed. **Not here:** a density without the pairing (the unsymmetrised `ρ_p` gives a non-diagonal matrix, `b_n = −2r^{|n|} sin(nθ_p) ≠ 0`), or a sum over primes placed on one line at `y = n log p` as in the Weil matrix's prime comb.
 
+## 207. Turok and Boyle's gravitational entropy is the action around the loop of imaginary time, and its first law gives the sign of the temperature, 2026-12-28
+
+Tom: "Prove the entropy". `Vendor/Whole/Dec28/TwistedTime/EntropyIntegral.lean`, `Instanton.lean`, `GravitationalEntropy.lean`, `RH.TwistedTime`, 23 more theorems in `Axioms.lean`, standard, built under memguard. Drawn as picture 4 of the Turok page.
+
+**What was there.** The scale factor over complex time and its period lattice (203, 204), `RH.GravityLaw.Friedmann.close_to_flat_universe_iff`, `RH.GaussMean.aeon_life`; for other space-times `RH.GravityLaw.AdsHole.action_euclid` (the same method on the AdS hole), `RH.FabricEntropy.cardy_eq_area`. No action of a universe over its loop.
+
+**In Lean.**
+- `Instanton`: along the line half way between poles the scale factor is a pendulum, in closed form (`line_eq`, `loop_of_line`); `loop_action`: the action around the loop is one real integral, `loopE K`.
+- `EntropyIntegral`: `loopE_eq` (in the two elliptic integrals), `loopE_two` (`0` at `K = 2`), **`first_law_unit`** (`3E − 2K E' = 4 life(−K)`), `loopE_tendsto`.
+- `GravitationalEntropy`: **`exponent_eq`**, `exists_loop`, `entropy_static`, `entropy_pos`, `entropy_neg`, **`first_law`**, **`temperature_neg`**, **`temperature_pos`**, `entropy_flat`, `entropy_eq_rel`, `rel_strictAnti`, `tendsto_deSitter`, `tendsto_flat`, `entropy_strictAnti`, **`never_turns_of_deSitter_lt`**.
+
+**What it teaches.** The first law carries the rest. The derivative in the radiation is the second period of 204, which is a length and so positive; that is why the entropy rises strictly through zero at the static universe, why flat space has the most, and why the threshold at one de Sitter entropy exists (the turning side is trapped between `0` and de Sitter's). With the total energy zero, gravity has energy `−U`, so the positive derivative in `U` is Boyle and Turok's negative temperature for a universe that never turns.
+
+**Whose it is.** The exponent, its invariance under deforming the contour, the values for static, flat and empty universes, "the larger the entropy, the flatter" and the signs of the temperature are Turok and Boyle's (arXiv:2201.07279, 2210.01142; both read whole). The first law and the threshold at one de Sitter entropy are in neither paper; their example is a thousand de Sitter entropies, with curvature at most a hundredth.
+
+**Triviality.** The exponent is defined from the scale factor over complex time and the action; that it is real, does not depend on the line and has the loop as its derivative are theorems. **Check.** The formula gives the paper's Table I to eight digits at `K = 2.5, 3, 5`, and the action summed along three loops of the theta-function solution on the page agrees with it to `10⁻¹⁴`. **Not here:** that the number counts states; the radiation's entropy and `S_g ≈ D S_r S_Λ^{1/4}`; dust; their temperature in ordinary time, `∮ a dη`; open universes with `3κ < −2√(λr)`; the perturbations.

@@ -28,6 +28,8 @@ BASE = [('Dec18/TurokCmHartnollMp/FriedmannBilliard', ['beta_pt', 'walls_pt', 'b
         ('Dec28/TwistedTime/TwistedTime', ['exists_complexUniverse', 'exists_periodPair', 'twisted_iff', 'half_loops', 'swap_real_iff', 'twisted_iff_never_turns']),
         ('Dec28/TwistedTime/RealTime', ['isUniverse_near_bang']),
         ('Dec28/TwistedTime/Periods', ['period_iff', 'real_period_iff', 'conformalLength_eq_mean', 'conformalLength_eq_mean_of_gt', 'conformalLength_eq_integral']),
+        ('Dec28/TwistedTime/GravitationalEntropy', ['exponent_eq', 'exists_loop', 'entropy_pos', 'entropy_neg', 'entropy_static', 'first_law', 'temperature_neg', 'temperature_pos', 'entropy_flat', 'rel_strictAnti', 'tendsto_deSitter', 'tendsto_flat',
+                                                    'entropy_strictAnti', 'never_turns_of_deSitter_lt']),
         ('Dec28/GhostField/GhostField', ['phi4_is_square', 'complete_square', 'phi4_coupling', 'shift_is_boost', 'current_conserved', 'ward_quartic', 'ward_protects_square', 'krein_index',
                                          'born_total', 'born_ghost_even', 'born_weak', 'born_negative'])]
 FE, FB, SS, HT = (W + x for x in ('Dec14/FabricEntropy/FabricEntropy.lean', 'Dec18/TurokCmHartnollMp/FriedmannBilliard.lean', 'Dec18/TurokCmHartnollMp/SheetSwap.lean',
@@ -72,12 +74,22 @@ PAPERS = [
          rows=[('ESU', 'r_s = 9κ²/4λ', ['static_universe_iff', 'static_value'], 'same', ''),
                ('Table I', 'm/(1 + m)² = λr/(3κ)²', ['turokX_cay', 'turok_eq6_wdw'], 'same', 'with s = m/(1 + m) it is s(1 − s)'),
                ('Fig. 3', 'one torus', ['exists_periodPair', 'exists_epoch'], 'same', 'complex time modulo the periods, and the curve'),
+               ('(2), Fig. 3', 'the exponent iS/ħ is the same on every loop', ['exponent_eq', 'exists_loop'], 'same', 'for 3κ > −2√(λr); the reading as an entropy is theirs'),
+               ('r = r_s', 'the static universe has none', ['entropy_static'], 'same', ''),
+               ('(5)', 'S_g ≈ C V r^¾ λ^−¼, C = 8K(½)/√3', ['entropy_flat'], 'same', 'exact for flat space; their form with the radiation\'s entropy is not in Lean'),
+               ('Fig. 4', 'the flatter, the more entropy', ['entropy_strictAnti', 'tendsto_flat', 'tendsto_deSitter'], 'same', 'strictly, and to de Sitter\'s without radiation'),
+               ('—', 'dS/dU is the loop of imaginary time', ['first_law'], 'obj', 'not stated in the paper'),
+               ('p. 4', 'a thousand times de Sitter\'s: curvature at most a hundredth', ['never_turns_of_deSitter_lt'], 'obj', 'ours is the case of one de Sitter entropy: the universe never turns'),
                ('flat limit', 'm = −1, self-dual', ['turok_zero_iso'], 'obj', 'the self-duality is the automorphism [i] of the square torus')],
-         going='The tree has the torus in the paper\'s own normalisation, the trichotomy and the parametrisation by m. The rotation to complex time is κ ↦ −κ; on the flat wall it maps the universe to itself, the automorphism [i] of the square torus, which is why the lemniscatic K(½) and Γ(¼)² appear. The tree has one real period, the conformal length of an aeon, finite and twice the time to size 1 (aeon_length), and the whole period lattice as a lattice of rank two (exists_periodPair); each side in closed form (period_iff, conformalLength_eq_mean); not the action integrated over them, so no gravitational entropy.'),
+         going='The tree has the torus in the paper\'s own normalisation, the trichotomy and the parametrisation by m. The rotation to complex time is κ ↦ −κ; on the flat wall it maps the universe to itself, the automorphism [i] of the square torus, which is why the lemniscatic K(½) and Γ(¼)² appear. The tree has one real period, the conformal length of an aeon, finite and twice the time to size 1 (aeon_length), and the whole period lattice as a lattice of rank two (exists_periodPair); each side in closed form (period_iff, conformalLength_eq_mean), and the action around the loop of imaginary time, which is their gravitational entropy: the same on every loop (exponent_eq), zero for the static universe, their constant for the flat one, de Sitter\'s without radiation, and larger the flatter space is. What is not there is that it counts states, the entropy of the radiation, and the open universes far from flat.'),
     dict(key='boyle2022thermodynamic', title='Thermodynamic solution of the homogeneity, isotropy and flatness puzzles', who='Boyle, Turok', arxiv='2210.01142', read='Read whole from its text.',
          rows=[('dust, −µa', 'adding dust', ['dust_iff'], 'obj', 'dust breaks the crossover, and a ↦ −a too'),
-               ('(11a)', 'the modulus as a cross-ratio of four roots', ['universe_landen', 'landen_isogenous'], 'sub', 'at µ = 0 it is Landen\'s transform of the 2021 modulus; its Legendre curve is the time torus, the 2021 one its quotient, and the two are 2-isogenous')],
-         going='The tree sits at this paper\'s µ = 0 edge. Their cross-ratio modulus belongs to the time torus, the 2021 modulus to the quotient by a ↦ −a, and the tree\'s modular relation between jSn and jTurok is the 2-isogeny between them, which neither paper states. The thermodynamics is integrals over the periods; the tree has the periods as a lattice and no such integral.'),
+               ('(11a)', 'the modulus as a cross-ratio of four roots', ['universe_landen', 'landen_isogenous'], 'sub', 'at µ = 0 it is Landen\'s transform of the 2021 modulus; its Legendre curve is the time torus, the 2021 one its quotient, and the two are 2-isogenous'),
+               ('(16)', 'S_g is the same on every contour that avoids the poles', ['exponent_eq'], 'sup', 'without dust, on every line of imaginary time'),
+               ('two checks', 'de Sitter\'s entropy without matter; none for the static universe', ['tendsto_deSitter', 'entropy_static'], 'sup', 'without dust'),
+               ('(20)', 'T_g is positive for a turnaround universe and negative otherwise', ['temperature_neg', 'temperature_pos'], 'obj', 'here the sign comes from the first law, with the loop in conformal time; theirs is in ordinary time'),
+               ('Figs. 2, 4', 'more entropy, less curvature', ['entropy_strictAnti'], 'sup', 'without dust, for closed universes at fixed dark energy; they read it from the plots')],
+         going='The tree sits at this paper\'s µ = 0 edge. Their cross-ratio modulus belongs to the time torus, the 2021 modulus to the quotient by a ↦ −a, and the tree\'s modular relation between jSn and jTurok is the 2-isogeny between them, which neither paper states. The thermodynamics is integrals over the periods; the tree has the periods as a lattice and, at µ = 0, the action around one of them (exponent_eq) with the sign of the temperature as its first law; not with dust.'),
     dict(key='turok2023minimalperturbations', title='A minimal explanation of the primordial cosmological perturbations', who='Turok, Boyle', arxiv='2302.00344', read='Read whole from its text.',
          rows=[('premise', 'Kasner and BKL are excluded', ['kasner_not_free'], 'obj', 'the later free-boundary form'),
                ('N₀ = 36', 'the count of dimension-zero fields', ['btv_fixed_ray', 'btv_standard_model'], 'same', '')],
@@ -141,8 +153,8 @@ BODY_HEAD = r'''
   curvature and r the radiation, and it continues through the bang onto a second sheet. Since 2024 Turok and his collaborators have added black mirrors, a free boundary at the bang, the fixed points of
   classical gravity and a four-derivative scalar whose ghosts are kept in check by a hidden parity.</p>
   <p class="lede">Sixteen of their papers were set against the Lean on 28 December, fourteen read whole and two from earlier notes. The tree holds the classical background of their universe as theorems derived from
-  Einstein's equations: the Friedmann quadratic, the two sheets, the duality, the trichotomy and the time torus ({{einstein_iff_turning}}, {{exists_two_sheeted}}). It holds none of their quantum field
-  theory or thermodynamics. The <a href="hartnoll.html">Hartnoll–Yang page</a> is the other half: the billiard their universe lands on.</p>
+  Einstein's equations: the Friedmann quadratic, the two sheets, the duality, the trichotomy and the time torus ({{einstein_iff_turning}}, {{exists_two_sheeted}}), and since the same evening the gravitational entropy as an action
+  ({{exponent_eq}}). It holds their quantum field theory only at a point or in finite dimension. The <a href="hartnoll.html">Hartnoll–Yang page</a> is the other half: the billiard their universe lands on.</p>
 </section>
 '''
 BODY_TAIL = r'''
@@ -163,6 +175,9 @@ BODY_TAIL = r'''
     the two Legendre curves are 2-isogenous ({{landen_isogenous}}). Neither paper states it.</li>
     <li><b>The gluing is twisted exactly when the universe never turns.</b> Over complex time the scale factor has a lattice of periods ({{exists_periodPair}}), and some complex time carries a to −a. Glued along it, the torus has
     half a twist if and only if (3κ)² &lt; 4λr ({{twisted_iff}}); for positive λ, κ and r that is, if and only if no solution of Einstein's equations with those constants ever turns ({{twisted_iff_never_turns}}).</li>
+    <li><b>The entropy has a first law.</b> The derivative of Turok and Boyle's gravitational entropy in the radiation's energy is the length of the loop of imaginary time ({{first_law}}). Gravity's own energy is minus the radiation's, so the first law
+    gives a sign they met and called a possible clue: the temperature is negative for a universe that never turns ({{temperature_neg}}) and positive for one that recollapses ({{temperature_pos}}). And a closed universe with more entropy than de
+    Sitter space never turns back ({{never_turns_of_deSitter_lt}}). The first law and that threshold are in neither of their two papers.</li>
     <li><b>The flat universe is the square torus.</b> The rotation to complex time is κ ↦ −κ, and on the flat wall it maps the universe to itself: the automorphism [i] of the square torus
     ({{turok_zero_iso}}). That is why the lemniscatic K(½) and Γ(¼)² appear in the entropy paper.</li>
     <li><b>No mirror at a close-to-flat universe.</b> A close-to-flat universe sits at a hole with no horizon ({{close_to_flat_iff}}), where no black mirror can form.</li>
@@ -202,7 +217,7 @@ BODY_TAIL = r'''
   <h2>What is missing</h2>
   <ul class="open">
     <li><b>The quantum state.</b> The CPT-invariant vacuum is not in the tree. A Fock space, its vacuum and a Bogoliubov transformation are, for the horizon of a Kerr hole (<span class="mono">GravityLaw/Bogoliubov/Fock.lean</span>) and not for Boyle and Turok's frames. Their classification is short SL₂ algebra and could be written.</li>
-    <li><b>Periods.</b> The gravitational entropy and the thermodynamics are period integrals of the time torus; the tree has the torus, its period lattice ({{exists_periodPair}}) and both sides of it in closed form, as twice the conformal lengths of the universe and of its opposite ({{period_iff}}, {{conformalLength_eq_mean}}); the action integrated over them, which is the entropy, is not there. For the flat universe the period is a
+    <li><b>What the entropy counts.</b> The gravitational entropy is the action around a loop of the time torus, and that is a theorem ({{exponent_eq}}); that it counts states is not, nor is the entropy of the radiation. The tree has the period lattice ({{exists_periodPair}}) and both sides of it in closed form, as twice the conformal lengths of the universe and of its opposite ({{period_iff}}, {{conformalLength_eq_mean}}). For the flat universe the period is a
     central L-value of the congruent-number curve of 2 (a computation, not Lean).</li>
     <li><b>The anomaly and the fermions.</b> The trace anomaly, the dimension-zero vacuum and the Kähler–Dirac fermions have no counterpart in the Lean.</li>
   </ul>

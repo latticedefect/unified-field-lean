@@ -559,7 +559,26 @@ is `∫₀^∞ da/√((λa⁴ − 3κa² + r)/3)`, and `√3 π / M(√(3κ + 2�
 (`conformalLength_eq_mean`, `conformalLength_eq_integral`, `conformalLength_eq_mean_of_gt`). The first comes from the tree's
 `aeon_life`; the second is new here. Along the way: the universe reaches infinite size at that time and not before
 (`end_of_time`), and one that recollapses is symmetric about its largest size and on the other sheet after the crunch
-(`turn`). Not here: Turok and Boyle's entropy, the action integrated over these loops.
+(`turn`).
+
+**The gravitational entropy.** Turok and Boyle (2022) take the action `iS/ħ` once around the loop of imaginary time and read it
+as the entropy of the universe. For `3κ > −2√(λr)` it is the same real number along every such loop that avoids the poles
+(`exponent_eq`), and off the static universe there is always such a loop (`exists_loop`). It is zero for Einstein's static
+universe (`entropy_static`) and changes sign there (`entropy_pos`, `entropy_neg`); for flat space it is `(8/√3) K(½) V r^{3/4} λ^{−1/4}/L²`,
+their constant, with no approximation (`entropy_flat`). For a closed universe, in units of de Sitter's `24π²/(λL²)`, it depends on
+`3κ/√(λr)` alone and falls strictly as that grows (`entropy_eq_rel`, `rel_strictAnti`); its size tends to de Sitter's as the
+radiation goes to zero and it grows without bound as space becomes flat (`tendsto_deSitter`, `tendsto_flat`).
+
+Two statements are in neither of their two papers. **The first law:** the derivative of the entropy in the radiation's conformal
+energy `U = V r/L²` is the length of the loop, `2 · conformalLength λ (−κ) r` (`first_law`), through the static universe too. The
+constraint makes the total energy zero, so gravity's own energy is `−U`, and in it the temperature is negative for a universe that
+never turns and positive for one that recollapses (`temperature_neg`, `temperature_pos`). Boyle and Turok (2022, eq. 20) found the
+same signs, with the loop measured in ordinary time, and called the negative one a possible clue to how the universe was born.
+**The threshold:** a closed universe with more gravitational entropy than de Sitter space never turns back
+(`never_turns_of_deSitter_lt`).
+
+Not here: that the number counts states, which is their reading; the entropy of the radiation and their `S_g ≈ D S_r S_Λ^{1/4}`;
+dust; open universes with `3κ < −2√(λr)`; the perturbations.
 
 ## Turok's four-derivative field: its Ward identity, Krein index and Born rule
 

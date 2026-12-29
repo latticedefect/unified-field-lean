@@ -37,7 +37,7 @@ UNI = r'''<section id="uni-s">
     <div class="card" id="umf"></div>
     <p class="src">In Lean: the scale factor over complex time exists ({{exists_complexUniverse}}) and its periods are a lattice, so time is a torus ({{exists_periodPair}}); along ordinary time it is Einstein's universe on both sides
     of the bang ({{isUniverse_near_bang}}); dividing the torus by a ↦ −a (the arrow: our side to the mirror side) gives a torus 2-isogenous to it ({{sheet_quotient_isogenous}}); at 3κ = 0 it is the square torus, with a
-    quarter-turn symmetry that exchanges ordinary and imaginary time ({{turok_zero_iso}}). The gravitational entropy of Turok and Boyle is a statement about these loops; the entropy is not in the Lean. The lengths of the
+    quarter-turn symmetry that exchanges ordinary and imaginary time ({{turok_zero_iso}}). The gravitational entropy of Turok and Boyle is the action around these loops: picture 4. The lengths of the
     loops are: each is twice a conformal length ({{period_iff}}, {{real_period_iff}}), and each is a Gauss mean, √3π/M(2(λr)<sup>1/4</sup>, √(2√(λr) − 3κ)) for a universe that never turns ({{conformalLength_eq_mean}}), which is the time
     from the bang to infinite size ({{conformalLength_eq_integral}}), and √3π/M(√(3κ + 2√(λr)), √(3κ − 2√(λr))) from bang to crunch for one that recollapses ({{conformalLength_eq_mean_of_gt}}).</p>
   </div>
@@ -56,12 +56,29 @@ UNI = r'''<section id="uni-s">
     the two times at once ({{half_loops}}), and for positive λ, κ and r that is exactly when no solution of Einstein's equations turns ({{twisted_iff_never_turns}}). Ordinary time alone performs the swap exactly for 3κ &gt; 2√(λr), the
     universe that recollapses ({{swap_real_iff}}).</p>
   </div>
+  <div class="fig" id="ent-f">
+    <h3>4. The entropy of a universe</h3>
+    <p class="lede say">Hawking found that a black hole's entropy can be read from its history in imaginary time, which closes into a loop. Turok and Boyle do the same for a whole universe: go once round the loop of imaginary time and add
+    up the action. The number you get is the universe's gravitational entropy. Going round the other way changes its sign, and they take the positive one. For a given dark energy, the size of a closed universe's entropy depends on one number, the curvature on the slider. A universe balanced on the edge, Einstein's static one, has none. The
+    flatter space is, the more it has, without limit. So if universes are weighed by their entropy, flat ones win.</p>
+    <div class="controls"><div class="ctl"><label for="ek">curvature 3κ/√(λr) = <b id="ekv"></b></label><input id="ek" type="range" min="-1.9" max="6" step="0.02" value="0.6"></div>
+      <div class="ctl"><label for="ea">round the loop = <b id="eav"></b></label><input id="ea" type="range" min="0" max="1" step="any" value="0.09"></div><button type="button" class="btn" id="eab">go round</button></div>
+    <div class="two"><div class="chart"><h4>One trip round the loop of imaginary time</h4><div class="cap" id="elc"></div><div id="el" class="pic"></div></div>
+      <div class="chart"><h4>Entropy against curvature</h4><div class="cap">Closed universes, in units of de Sitter's entropy, both axes on log scales. Dashed: de Sitter. Everything above it lies left of 2, where the universe never turns back</div><div id="es"></div></div></div>
+    <div class="card" id="ef"></div>
+    <p class="src">In Lean: along any loop of imaginary time that avoids the points where a is infinite, their exponent iS/ħ is the same real number ({{exponent_eq}}), and every universe has such a loop ({{exists_loop}}). It is zero for the static
+    universe ({{entropy_static}}), has their constant 8K(½)/√3 for a flat one, with no approximation ({{entropy_flat}}), tends to de Sitter's entropy as the radiation goes to zero ({{tendsto_deSitter}}), and grows without bound as a closed
+    universe becomes flat ({{tendsto_flat}}, {{entropy_strictAnti}}). <b>First law:</b> counted with its sign, it changes with the radiation's energy at a rate equal to the length of the loop ({{first_law}}). Gravity's own energy is minus the radiation's, since the total is zero, so in gravity's energy
+    the temperature is negative for a universe that never turns ({{temperature_neg}}) and positive for one that recollapses ({{temperature_pos}}), the signs Boyle and Turok found with the loop measured in ordinary time. <b>And</b> a closed universe with more
+    entropy than de Sitter space never turns back ({{never_turns_of_deSitter_lt}}). <b>Not in Lean:</b> that this number counts states, which is Turok and Boyle's reading; the entropy of the radiation itself; and open universes with
+    3κ &lt; −2√(λr).</p>
+  </div>
 </section>
 '''
 
 REC = r'''
   <div class="fig" id="free-f">
-    <h3>4. Two kinds of bang</h3>
+    <h3>5. Two kinds of bang</h3>
     <p class="lede say">Hartnoll's universe and Turok's start in different ways. In Turok's, all three directions of space open together from a point. In an epoch of Hartnoll's billiard, one direction is stretched without limit
     as you go back to the bang while the other two close, and the bang is a line rather than a point. Turok's free-boundary condition separates them: a certain rate, one for each direction, has to die away at the bang.</p>
     <div class="controls"><div class="ctl"><label for="fu">the billiard's epoch u = <b id="fuv"></b></label><input id="fu" type="range" min="1" max="5" step="0.05" value="2"></div></div>
@@ -75,7 +92,7 @@ REC = r'''
   </div>
 
   <div class="fig" id="hole-f">
-    <h3>5. The black mirror</h3>
+    <h3>6. The black mirror</h3>
     <p class="lede say">Turok's black hole has no inside. Walk toward the horizon and space narrows to a throat; walk on and it opens again into a copy of the outside. The rate at which a clock there ticks, seen from far away, falls to
     zero at the throat and comes out with the opposite sign, just as the scale factor does at the bang.</p>
     <div class="controls"><div class="ctl"><label for="hs">distance from the throat σ = <b id="hsv"></b></label><input id="hs" type="range" min="0" max="7" step="any" value="4"></div><button type="button" class="btn" id="hsb">walk away</button></div>
@@ -86,7 +103,7 @@ REC = r'''
   </div>
 
   <div class="fig" id="ray-f">
-    <h3>6. Why 36 extra fields</h3>
+    <h3>7. Why 36 extra fields</h3>
     <p class="lede say">Every quantum field shakes even in empty space, and the shaking feeds back on gravity in three sums. Matter particles pull the first sum down, light and the other forces push it up, and with the known particles alone
     none of the three is zero. Turok's extra scalars are what is needed to cancel all three at once, and with 12 force fields the count is forced: 48 matter fields, three generations of 16, and 36 scalars.</p>
     <div class="controls"><div class="ctl"><label for="rh">matter fields n½ = <b id="rhv"></b></label><input id="rh" type="range" min="0" max="96" step="1" value="48"></div>
@@ -99,16 +116,16 @@ REC = r'''
   </div>
 
   <div class="fig" id="ghost-f">
-    <h3>7. What a ghost is for</h3>
+    <h3>8. What a ghost is for</h3>
     <p class="lede say">Add a second, faster term to gravity's equation and the force carrier splits in two: the graviton, and a heavy partner that enters with a minus sign, the ghost. At long distance only the graviton is felt. At short
     distance the two nearly cancel, and what is left falls so fast that the infinities of quantum gravity are tamed. The minus sign is the price, and Turok's hidden parity is his way of paying it.</p>
     <div class="controls"><div class="ctl"><label for="gm">ghost mass M = <b id="gmv"></b></label><input id="gm" type="range" min="0" max="1.5" step="any" value="0.6"></div></div>
     <div class="wide"><div class="chart"><h4>Graviton minus ghost</h4><div class="cap">Strength of each term against momentum k, both on log scales; long distance is to the left</div><div id="gp"></div>
       <div class="key"><span><i class="sw" style="background:var(--s1)"></i>graviton, 1/k²</span><span><i class="sw" style="background:var(--s2)"></i>ghost, 1/(k² + M²), subtracted</span><span><i class="sw" style="background:var(--ink)"></i>what is left</span></div></div><div class="card" id="gpf"></div></div>
-    <p class="src">In Lean: 1/(k²(k² + M²)) = (1/M²)(1/k² − 1/(k² + M²)) ({{ghost_pole}}). The parity and the Born rule that go with the minus sign are picture 8.</p>
+    <p class="src">In Lean: 1/(k²(k² + M²)) = (1/M²)(1/k² − 1/(k² + M²)) ({{ghost_pole}}). The parity and the Born rule that go with the minus sign are picture 9.</p>
   </div>
   <div class="fig" id="field-f">
-    <h3>8. Turok's field in one plane: φ⁴, Ward identity, Krein index, Born rule</h3>
+    <h3>9. Turok's field in one plane: φ⁴, Ward identity, Krein index, Born rule</h3>
     <p class="lede say">Behind the ghost there is an ordinary field with two components, Ω and Υ (upsilon), and a φ⁴ interaction, ½λ²Ω²Υ². Everything Turok uses can be read off the plane of those two components. Its upright direction, T, is a normal
     particle. Its sideways direction, X, is the ghost: moving that way counts as negative.</p>
     <div class="controls"><div class="ctl"><label for="fs">shift the field: φ ↦ φ + c, c = <b id="fsv"></b></label><input id="fs" type="range" min="-1.2" max="1.2" step="any" value="0.45"></div>
@@ -291,4 +308,27 @@ on(['fs', 'fb', 'fn'], () => { const s = +$('fs').value, B = +$('fb').value, n =
   $('ffc').dataset.v = e.toExponential(1); $('ffc').innerHTML = `<div class="kv"><span>shifting φ</span><b style="font-weight:400">slides the dot along the green curve: Ω = ${O.toFixed(3)}, Υ = ${U.toFixed(3)}, and ΩΥ = ${(O * U).toFixed(3)} stays put. That is the Ward identity</b><span>why there is a ghost</span><b style="font-weight:400">the norm is ΩΥ = T² − X²: one direction of every mode counts as negative, so the index grows with the field</b>
     <span>why the square survives</span><b style="font-weight:400">quantum corrections may only change the size of Ω²Υ² and of ∂Ω·∂Υ, and either way integrating out Υ gives a perfect square</b><span>check</span><b style="font-weight:400">norm, sum of chances, lowest point and the split agree within ${ten(e)}</b></div>`; });
 player('fsb', 'fs', 5);
+// ---- the entropy: loopE K = (2 − K) ∫₀^π cos²θ (Δ − 2)/√Δ dθ, Δ = 4 cos²θ + (2 + K) sin²θ (EntropyIntegral.lean); the scale factor on the loop is (√Δ(φ) − c sin φ)/2, c² = K − 2 (Instanton.lean)
+const lapse = (K, t) => 4 * Math.cos(t) ** 2 + (2 + K) * Math.sin(t) ** 2, overPi = f => { const n = 600, h = Math.PI / n; let s = 0; for (let i = 0; i < n; i++) s += f((i + .5) * h); return s * h; };
+const loopE = K => (2 - K) * overPi(t => Math.cos(t) ** 2 * (lapse(K, t) - 2) / Math.sqrt(lapse(K, t))), halfLoop = K => overPi(t => 1 / Math.sqrt(lapse(K, t))), relS = K => 1.5 * loopE(K) / (Math.abs(K) * Math.sqrt(Math.abs(K)));
+const RELS = Array.from({length: 140}, (_, i) => { const K = 0.05 * Math.pow(160, i / 139); return [K, Math.abs(relS(K))]; });
+on(['ek', 'ea'], () => { const K = +$('ek').value, u = +$('ea').value, ph = 2 * Math.PI * u, near = Math.abs(K - 2) < 1e-9; $('ekv').textContent = K.toFixed(2).replace('-', '−'); $('eav').textContent = Math.round(100 * u) + '%';
+  const at = f => { const R = Math.sqrt(lapse(K, f)), s = Math.sin(f); return K < 2 ? [R / 2, Math.sqrt(2 - K) * s / 2] : [(R - Math.sqrt(K - 2) * s) / 2, 0]; }, W = 440, H = 330, k = K < 2 ? 135 : Math.min(135, 175 / at(-Math.PI / 2)[0]), cx = K < 2 ? W / 2 : 30, cy = H / 2, X = p => (cx + p[0] * k).toFixed(1), Y = p => (cy - p[1] * k).toFixed(1);
+  const path = Array.from({length: 121}, (_, i) => at(2 * Math.PI * i / 120)), e1 = at(Math.PI / 2), e2 = at(-Math.PI / 2), now = at(ph), stat = Math.abs(K - 2) < .011;
+  $('el').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="max-width:470px;margin:0 auto;overflow:hidden" role="img" aria-label="the scale factor along the loop of imaginary time"><line x1="6" y1="${cy}" x2="${W - 6}" y2="${cy}" stroke="var(--line)"/><line x1="${cx}" y1="6" x2="${cx}" y2="${H - 6}" stroke="var(--line)"/>
+    <circle cx="${cx}" cy="${cy}" r="${k}" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/><path d="${path.map((p, i) => (i ? 'L' : 'M') + X(p) + ',' + Y(p)).join('')}" fill="none" stroke="var(--s2)" stroke-width="4" stroke-linecap="round"/>
+    ${[e1, e2].map(p => `<circle cx="${X(p)}" cy="${Y(p)}" r="5.5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>`).join('')}<circle cx="${X(now)}" cy="${Y(now)}" r="8" fill="var(--s2)" stroke="var(--panel)" stroke-width="1.5"/>
+    <text class="ink" x="${(+X(e1)) + (K < 2 ? 12 : 0)}" y="${(+Y(e1)) + (K < 2 ? 0 : 26)}" text-anchor="${K < 2 ? 'start' : 'middle'}">${K < 2 ? 'turning point' : stat ? '' : 'inner turning point'}</text>${K < 2 ? `<text class="ink" x="${(+X(e2)) + 12}" y="${(+Y(e2)) + 10}">turning point</text>` : stat ? '' : `<text class="ink" x="${X(e2)}" y="${(+Y(e2)) + 26}" text-anchor="middle">outer</text>`}
+    <text x="${W - 8}" y="${cy - 7}" text-anchor="end">real size a</text><text x="${cx + 6}" y="16">imaginary</text>${K < 2 ? `<text x="${(cx - k * .72).toFixed(0)}" y="${(cy + k * .8).toFixed(0)}" text-anchor="end">|a| = 1</text>` : ''}</svg>`;
+  $('elc').textContent = K < 2 ? 'The size a becomes a complex number of length 1 and swings like a pendulum between the two turning points, which ordinary time never reaches' : 'The size stays real and swings like a pendulum between the two turning points: the largest size of the universe that recollapses and the smallest of the one that bounces';
+  const r = Math.abs(relS(K)), tk = [.05, .1, .2, .5, 1, 2, 4, 8];
+  plot($('es'), {w: 480, h: 330, x: {min: .05, max: 8, log: true, label: 'curvature 3κ/√(λr)', ticks: tk}, y: {min: .01, max: 300, log: true, label: 'entropy / de Sitter', ticks: [.01, .1, 1, 10, 100], fmt: v => String(v)}, aria: 'the gravitational entropy of closed universes',
+    series: [{pts: [[.05, 1], [8, 1]], line: true, r: 0, dash: true, color: 'var(--ink)'}, {pts: [[2, .01], [2, 300]], line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: RELS.filter(p => p[0] < 2), line: true, r: 0, color: 'var(--s2)'}, {pts: RELS.filter(p => p[0] > 2), line: true, r: 0, color: 'var(--s1)'}, ...(K >= .05 && !near ? [{pts: [[K, Math.max(.0101, r), `${r.toPrecision(3)} times de Sitter's`]], r: 6.5, color: K < 2 ? 'var(--s2)' : 'var(--s1)'}] : [])]});
+  // the action added up along three different loops of the theta-function solution, λ = r = 1: 6 ∫ a'² dy against 6 √(1/3) loopE
+  const Th = near ? null : thetaA(K); let chk = ''; if (Th){ const R = Th.R, end = R.P / 2, N = 1500, h = Th.Q / N, act = x => { let s = 0; for (let i = 0; i < N; i++){ const a = Th.f(x, (i + .5) * h), a2 = [a[0] * a[0] - a[1] * a[1], 2 * a[0] * a[1]], re4 = a2[0] * a2[0] - a2[1] * a2[1]; s += (re4 - K * a2[0] + 1) / 3; } return 6 * s * h; }; const th = 6 * Math.sqrt(1 / 3) * loopE(K), v = [.5, .35, .7].map(q => act(q * end)), e = Math.max(...v.map(w => Math.abs(w - th) / (1 + Math.abs(th))));
+    $('ef').dataset.v = e.toExponential(1); chk = `<span>check</span><b style="font-weight:400">the action added up along three different loops of picture 2 gives the formula within ${ten(e)}</b>`; }
+  $('ef').innerHTML = `<div class="kv"><span>the entropy</span><b>${near ? 'zero: the static universe has no horizon' : K <= 0 ? (K === 0 ? '8K(½)/√3 · V r^¾ λ^−¼/L² = 8.5636 V r^¾ λ^−¼/L², for any piece of flat space' : `${(2 * Math.sqrt(3) * loopE(K)).toFixed(4)} · V r^¾ λ^−¼/L², V the volume of the open space`) : `${r.toPrecision(4)} times de Sitter’s 24π²/(λL²)`}</b>
+    <span>what it means here</span><b style="font-weight:400">${near ? 'the two turning points meet, and there is nothing to go round' : K > 2 ? 'less than de Sitter’s, whatever the curvature: this universe recollapses' : r > 1 ? 'more than de Sitter’s, which already means the universe never turns back' : 'this universe never turns back, but has less than de Sitter’s'}</b>
+    <span>length of the loop</span><b>${(2 * Math.sqrt(3) * halfLoop(K)).toFixed(4)} in the light's own time</b><span>first law</span><b style="font-weight:400">${near ? 'add a little radiation and the entropy appears, at a rate equal to the loop' : `add a little radiation energy and the entropy ${K < 2 ? 'grows' : 'shrinks'} by the loop times that energy`}</b><span>temperature</span><b style="font-weight:400">${near ? 'changes sign here' : K < 2 ? 'negative: gravity’s energy is minus the radiation’s, so the entropy grows as gravity’s energy falls' : 'positive: gravity’s energy is minus the radiation’s, and the entropy grows with it'}</b>${chk}</div>`; });
+player('eab', 'ea', 6);
 '''
