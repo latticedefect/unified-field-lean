@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec29.DimensionVelocity.Shells
+import Vendor.Whole.Dec29.DimensionVelocity.Ramanujan
 
 /-! The axioms of the theorems of `RH.DimensionVelocity`. -/
 
@@ -30,3 +31,24 @@ import Vendor.Whole.Dec29.DimensionVelocity.Shells
 #print axioms RH.DimensionVelocity.triality_velocity
 #print axioms RH.DimensionVelocity.triality_counts
 #print axioms RH.DimensionVelocity.cubic_velocity
+#print axioms RH.DimensionVelocity.rel5
+#print axioms RH.DimensionVelocity.relX
+#print axioms RH.DimensionVelocity.round_moments
+#print axioms RH.DimensionVelocity.classVal_closedC
+#print axioms RH.DimensionVelocity.tauQ_eq
+#print axioms RH.DimensionVelocity.tauQ_one
+#print axioms RH.DimensionVelocity.classVal_closed
+#print axioms RH.DimensionVelocity.msum_closed
+#print axioms RH.DimensionVelocity.qf_pow
+#print axioms RH.DimensionVelocity.quartic_shell
+#print axioms RH.DimensionVelocity.quartic_departure
+#print axioms RH.DimensionVelocity.vel_shell
+#print axioms RH.DimensionVelocity.velocity_departure
+#print axioms RH.DimensionVelocity.card_shell
+#print axioms RH.DimensionVelocity.mean_departure
+#print axioms RH.DimensionVelocity.ratio_two_three
+#print axioms RH.DimensionVelocity.tauQ_mul
+#print axioms RH.DimensionVelocity.ratio_mul
+#print axioms RH.DimensionVelocity.ratio_tendsto
+#print axioms RH.DimensionVelocity.ratio_prime
+#print axioms RH.DimensionVelocity.ramanujan_iff_view

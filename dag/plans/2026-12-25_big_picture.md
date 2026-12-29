@@ -7081,3 +7081,21 @@ Tom: "Duality on the fabric. General MacWilliams on the throat, then the 4D face
 
 **What it says.** One duality from the cell to the fabric: the `S` law of `θ₃` on a cell, MacWilliams on a code, Wegner on the 4D lattice. The
 same map `(1 − r)/(1 + r)` and the same fixed point `√2 − 1`. Abelian only: where SU(2) has no dual is where the strip question lives.
+### 10.335 The 29th: every view of every shell of `E₈` is round plus Ramanujan's `τ`
+
+Tom: "okay what does it prove wire?". Join 345. `RH.DimensionVelocity.mean_departure`: for every projection of `ℝ⁸`, the mean fourth power of the velocity on the
+shell of norm `2n` departs from the round value by `τ(n)/(n⁴σ₃(n))` times its departure on the roots: `−1/6` on the second shell, `1/9` on the third
+(`ratio_two_three`). `classVal_closed`: every degree-8 shell sum is round plus `τ(n)`, from two new triality relations and the harmonic theta series.
+`ratio_mul`, `ratio_tendsto` (Hecke's bound), `ramanujan_iff_view`: `|τ(p)| ≤ 2p^{11/2}` exactly when every view of shell `p` is within `sech(3·½ log p)` of
+round. 21 theorems, standard axioms. On `unfold.html`, "Shell by shell": the bars move as the view turns, and their ratios hold at `−1/6` and `1/9`.
+
+**What it says.** What a projection of `E₈` sees beyond its dimension count is `Δ`. At a prime the departure from round is rotation over boost, `Δ`'s eigenvalue
+over `E₄`'s; Ramanujan's conjecture is a bound on every view.
+
+### 10.333 The 29th: frozen means descent, relativistically
+
+Tom: "frozen mean decesne releatistically down", "Start it". `Vendor/Whole/Dec29/CollatzWindow/Frozen.lean` (10 theorems, standard axioms; join 343).
+
+An open path's rapidity: `log x_k − log n = −(k log 2 − m log 3) + Σ_odd log (1 + 1/(3x_i))` (`prefix_rapidity`); the orbit is above its start exactly when the heat is paid by the rest mass (`above_start_iff`). A frozen start with a periodic word is a cycle (`periodic_word_cycle`): two starts that share a word of length `tK` differ by a multiple of `2^{tK}`. So a divergent orbit's word is never eventually periodic (`unbounded_word_aperiodic`) and cannot repeat for long at a low level (`unbounded_no_long_repeat`; sharp at `1 + 4^t`), and an orbit that never reaches 1 is a cycle of at least 2966 odd steps or such an aperiodic rider of the light cone (`escape_dichotomy`).
+
+**What it says.** Frozen and periodic comes back; an escape needs a word that never settles while it rides the light cone.

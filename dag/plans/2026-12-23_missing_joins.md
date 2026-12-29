@@ -10493,3 +10493,55 @@ gauge fluxes. `surfaces_twists` turns the tree's decomposition into a bijection,
 SU(2) has none, and the strip question for the real gap sits exactly where this argument stops. The dual side is stated as sums over cube
 words, the dual theory's flux patterns. Writing it over dual link configurations adds the cube map's kernel as a constant, and neither that
 constant nor the relabelling of cubes as dual links is proved here.
+## 345. Every view of every shell of `E₈` is round plus Ramanujan's `τ`: what the projection proves, wired, 2026-12-29
+
+Tom: "okay what does it prove wire?". `Vendor/Whole/Dec29/DimensionVelocity/Ramanujan.lean`, `RH.DimensionVelocity`, 21 theorems, standard axioms.
+
+**What the projection had proved (join 326).** The mean velocity `(A − B)/(A + B)` and the variance `(1 − v²)·2/(n + 2)`: facts of degree 2 and 4 about
+vectors spread like a sphere, fixed by the dimensions; its only number theory was the three units at `n = 2, 4, 8`.
+
+**What was in the tree.** The six degree-8 monomial classes of the `E₈` shells and `sum_peval` (`RH.LisiTriality`, `ShellClasses.lean`); `DefectAll`'s four
+relations, which pin one combination, `Σ y₀⁸ = 32|S_n|n⁴ − 384 τ(n)` (`moment_eq`, `e8_defect_eq_tau_all`); the harmonic theta series of one isotropic
+direction (`RH.E8Harmonic.harmCoeff_eq`); `θ_{E₈} = E₄` (`RH.E8Modular.e8Count_eq`); Mordell and Hecke for `τ` (`RH.HeckeTau.tau_mul_of_coprime`,
+`tau_isBigO`); the boost and the rotation (`RH.BoostRotation`).
+
+**What is proved.**
+
+- **`rel5`**, **`relX`**: triality on `y₀⋯y₇` and on `y₂²y₃²y₄y₅y₆y₇`, monomials that straddle its two `D₄` blocks; with the four of `DefectAll` the six relations
+  are independent. **`classVal_closed`**: every class value on the shell of norm `2n` is `rnd c·|S_n|·n⁴ + ram c·τ(n)`; `round_moments`: the `rnd` are `4096`
+  times the sphere's monomial moments. **`msum_closed`**: every degree-8 monomial summed over every shell is round plus `τ(n)` times a constant.
+- **`quartic_shell`**, **`quartic_departure`**: for every real `8 × 8` matrix `M`, `Σ_{S_n} (yᵀMy)⁴ = |S_n| n⁴ R(M) + τ(n) H(M)`, the same two numbers on every
+  shell, so its departure from round is `τ(n)` times the departure on the roots.
+- **`velocity_departure`**, **`mean_departure`**: for every orthogonal projection, the mean fourth power of the velocity on `S_n` departs from round by
+  `r(n) = τ(n)/(n⁴σ₃(n))` times the roots' departure (`card_shell`: `|S_n| = 240σ₃(n)`). **`ratio_two_three`**: `r(2) = −1/6`, `r(3) = 1/9`.
+- **`ratio_mul`**: `r` is multiplicative. **`ratio_tendsto`**: `r(n) → 0`, from Hecke's `τ(n) = O(n⁶)` against `n⁴σ₃(n) ≥ n⁷`.
+- **`ratio_prime`**, **`ramanujan_iff_view`**: `r(p) = λ/(q + 1)` with `q = p³`, `λ = τ(p)/p⁴`; `|τ(p)| ≤ 2p^{11/2}` iff `|r(p)| ≤ sech(3·½ log p)` iff
+  `r(p) = cos θ/cosh(3·½ log p)` for an angle `θ` (`angle_of_ramanujan`, `decay_ratio`, `cosh_rapidity`).
+
+**What it teaches.** The dimensions fix a view's first two moments. The fourth moment is the first freedom a view has, and that freedom is one number per view,
+`H(M)`, which `τ(n)` scales from shell to shell. Beyond counting dimensions, what any projection of `E₈` sees is `Δ` and nothing else. At a prime the scale is
+`Δ`'s Hecke eigenvalue over `E₄`'s, rotation over boost in the reading of `RH.BoostRotation`, with `E₈`'s own theta series as the vacuum at rapidity
+`3·½ log p`. Ramanujan's conjecture for `τ` becomes a statement about views: no view of shell `p` is further from round than that step's time dilation. Hecke's
+bound alone already makes the far shells round from every side, at rate `1/n`; Deligne's would give `n^{−3/2}`.
+
+**Triviality, and what it does not say.** The two new relations are of the same kind as `rel1`, `rel2`; the number theory enters only through `relH`, the harmonic
+theta series, a modular form of weight 12 with no constant term. That every degree-8 shell sum is round plus `Δ` is Venkov's theorem for `E₈` in degree 8; the
+tree had it for `y₀⁸`. Deligne's bound is not proved: `ramanujan_iff_view` is an equivalence. Not vacuous: `ratio_two_three` from the counted shells, and over
+random views the departures on shells 2 and 3 agree with `r(n)` to eight digits. Drawn live on `unfold.html#dv-s`, "Shell by shell".
+
+## 343. Frozen means descent, relativistically: a whole number with a periodic word is a cycle, and an escape rides the light cone with a word that never repeats for long, 2026-12-29
+
+Tom: "frozen mean decesne releatistically down", "Start it". `Vendor/Whole/Dec29/CollatzWindow/Frozen.lean`, `RH.CollatzWindow`, 10 theorems, all with `#print axioms` (`Axioms.lean`), within the standard three, built under memguard.
+
+**What was there.** `prefix_product` (300); `cycle_rapidity`, `cycle_levels`, `escape_deficit` (328); `both_readings` (320); Terras's `word_dvd`; `orbit_mod`; `cycle_long` (314). Nothing on periodic words of orbits anywhere in the tree.
+
+**In Lean.**
+- **`prefix_rapidity`**: for every start `n` and `k`, `log x_k − log n = −(k log 2 − m log 3) + Σ_odd log (1 + 1/(3x_i))`. **`prefix_levels`**: the correction lies between `Σ 1/(3x_i + 1)` and `Σ 1/(3x_i)`. **`above_start_iff`**: the orbit is at or above its start exactly when the heat is paid by the rest-mass rapidities.
+- **`periodic_stretch_cycle`**: a `K`-periodic stretch of `(t + 1)K` letters from `y`, with `y` and `T^K(y)` below `2^{tK}`, gives `T^K(y) = y` (Terras). **`periodic_word_cycle`**: a word periodic forever makes a cycle point. **`bounded_of_return`**. **`unbounded_word_aperiodic`**: the word of a divergent orbit is never eventually periodic. **`unbounded_no_long_repeat`**: at level `y` it cannot repeat a block of length `K` for `(t + 1)K` letters with `2^{tK}` above `y` and `T^K(y)`.
+- **`escape_dichotomy`**: an orbit of `n > 0` that never reaches 1 enters a cycle other than `1 → 2 → 1` of at least 2966 odd steps and 4701 steps, or is unbounded, with a word never eventually periodic and a winding within `C/x` of the critical rate from a point `x > 10^6`.
+
+**At stdout.** No violation of `periodic_stretch_cycle` in 28 334 periodic stretches from random starts below `10^6`; the bound is sharp: `1 + 4^t` repeats the ground-state block `10` exactly `t = log₄` of itself times.
+
+**What it teaches.** A whole number is a frozen 2-adic reading and a periodic word is a rational one, its loop point; frozen and periodic is a cycle, the orbit comes back. An escape must carry infinite information in its word, never repeating a block of length `K` much past `log₂ y / K` turns at level `y`, while it rides within `0.383/x` of the light cone, a fixed event pushed along the cone by its rest-mass rapidities. That no whole number does this is the escape half, open.
+
+**Triviality, and what it does not say.** `prefix_rapidity` is the logarithm of `prefix_product`; `periodic_stretch_cycle` is `word_dvd` with a size bound; the rest are limits, pigeonhole, `cycle_long` and `escape_deficit`. No range moves. **Not here:** `NoDivergence`.

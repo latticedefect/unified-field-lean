@@ -10,6 +10,7 @@ import Vendor.Whole.Dec29.CollatzWindow.ApexSwap
 import Vendor.Whole.Dec29.CollatzWindow.Crossing
 import Vendor.Whole.Dec29.CollatzWindow.GapPhases
 import Vendor.Whole.Dec29.CollatzWindow.PhaseShare
+import Vendor.Whole.Dec29.CollatzWindow.Frozen
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -199,3 +200,13 @@ import Vendor.Whole.Dec29.CollatzWindow.PhaseShare
 #print axioms RH.CollatzWindow.prepend_state
 #print axioms RH.CollatzWindow.prependMap_bijective
 #print axioms RH.CollatzWindow.share_thirteen_seven
+#print axioms RH.CollatzWindow.prefix_rapidity
+#print axioms RH.CollatzWindow.prefix_levels
+#print axioms RH.CollatzWindow.above_start_iff
+#print axioms RH.CollatzWindow.natPat_shift
+#print axioms RH.CollatzWindow.periodic_stretch_cycle
+#print axioms RH.CollatzWindow.periodic_word_cycle
+#print axioms RH.CollatzWindow.bounded_of_return
+#print axioms RH.CollatzWindow.unbounded_word_aperiodic
+#print axioms RH.CollatzWindow.unbounded_no_long_repeat
+#print axioms RH.CollatzWindow.escape_dichotomy
