@@ -131,8 +131,10 @@ large `η`.
   Since 2026-12-29, on constantterm/gln's named hypotheses, each wave's Frobenius elements are `SU(2)` links with `tr = a_p`, and the
   primes weighted by `e^{β a_p}` sample the one-link Wilson law at every coupling (`RH.GLnGalois.wilson_of_wave`); for `SU(N)` only its
   principal `SU(2)` (`principal_of_wave`).
-  `SU(3)` itself needs a form on `GL_3` with full group: constantterm/gln classify (induced, adjoint, full) but construct none; the
-  tree's `ℤ[ω]` glue reaches Feit's rank-12 Hermitian genus, whose parameters are not computed here.
+  `SU(3)` itself needs a form on `GL_3` with full group. constantterm/gln classify (induced, adjoint, full) but construct none, and
+  Feit's rank-12 genus over `ℤ[ω]` has only pieces of dimension 1, 2 and 4. Loeffler's weight-`(3,3)` form on the rank-3 genus over
+  `ℚ(√−7)` is full. That genus has two classes, `O_E³` and the Jacobian of Klein's quartic, and the form's normalised Frobenius classes
+  lie in `SU(3)` (joins record §356). Open: their equidistribution (Sato–Tate) on `SU(3)`.
 - **Yang–Mills on a dynamical metric**: the statement in which the two targets are one. Untouched.
 - **The heat of the lattice and the thermodynamics of the holes.** Joined since 2026-12-25 by Gibbs's inequality on
   the lattice itself (`flipEntropy_le`). Open: that the evolved state is thermal, and any statement uniform in the

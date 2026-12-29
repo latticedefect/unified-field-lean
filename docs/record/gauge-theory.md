@@ -359,6 +359,13 @@ decay ratio `W_k(β)`, Migdal's coefficients of the 2D lattice torus and the cla
 (`decayRatio_of_wave`, `migdal_of_wave`, `area_law_of_wave`). Every wave gives the same limit. For `SU(N)` the symmetric powers reach only the
 principal `SU(2)` (`principal_of_wave`). It rests on three named statements of that repository, and says nothing about the gap.
 
+`SU(3)` is not reached this way, since symmetric powers and products of waves are images of `SU(2) × ⋯ × SU(2)`. It has a form of its own.
+On the definite unitary group `U3` over `ℚ(√−7)` at level one there are two lattice classes: `O_E³`, and the lattice of the Jacobian of
+Klein's quartic, whose stabiliser `±PSL2(𝔽7)` holds the curve's 168 symmetries. Loeffler's weight-`(3,3)` eigenform there is neither
+induced nor self-dual up to a twist. Its normalised Frobenius class at a prime above 2 is an element of `SU(3)` with trace `(−7 + √−259)/16`,
+and every such class has determinant 1 (joins record §356). That these classes sample Haar measure on `SU(3)`, which would give the `SU(3)`
+one-link law in the same way, is not proved.
+
 ## A gauge theory in four dimensions whose plaquette weight is a Hecke step, with a mass gap
 
 Take SU(2) on the four-dimensional lattice and, in place of Wilson's weight, let each plaquette take `k` steps of the

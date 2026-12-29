@@ -10818,3 +10818,63 @@ Tom: "make a few speculative lean plays". `Vendor/Whole/Dec29/CollatzWindow/Play
 - **Play 3, `ParityKeepsClosing`**: the amplituhedron's parity keeps closing future words with an odd step closing. **`parity_play`**: under it a closing future word whose parity image stays future with at most 2965 odd steps is the ground state read from 2. At stdout the guess holds on the 36 future closing words of length up to 18, the zero word at odd length excepted (excluded by the odd step).
 
 **What it teaches.** The weight sits on Play 1: the `1/p` filters at every prime of the gap, multiplied, beat the pattern count on every allowed charge tested, and the low charges are the ones the heat already excludes. Play 2 restates the conjecture; Play 3 pushes a cycle's parity partner across the cone.
+
+## 356. The SU(3) form: not in Feit's genus, not in constantterm/gln's Steinberg files; on the rank-3 Hermitian genus over `ℤ[(1+√−7)/2]`, whose second class is the Jacobian of Klein's quartic, 2026-12-29
+
+Tom: "try both": read Dummigan–Schönnenbeck whole for a 3-dimensional full piece in Feit's genus, and read constantterm/gln's Steinberg
+rank-three proofs for a non-self-dual example. No Lean. This settles the question §354 left open.
+
+**Feit's genus (arXiv:1804.05884, read whole).** The 20 classes of unimodular Hermitian lattices of rank 12 over `ℤ[ω]` carry 20 Hecke
+eigenforms (`T(2)` and `T(√−3)` from Kneser neighbours). Every conjectured Arthur parameter in their table (§4.1; it recovers `λ(T(2))` for
+18 of the 20 and `λ(T(√−3))` for 16) is a sum of pieces of dimension 1, 2 and 4. These are: the blocks `[d]`; the characters `ψ6, ψ̄6`;
+base changes of elliptic forms of level 1 and 3 (`Δ11`, `³Δ11`, `³Δ10`, `³Δ9`, `³Δ8`, `³Δ7`, `³Δ6 = ψ6 ⊕ ψ̄6`, `³Δ5`); and three `U(4)`
+forms (`Δ9,1`, `Δ9,3`, `Δ11,5^(2)`). No 3-dimensional piece occurs. A slot exists: a `GL_3` form with exponents `(4, 0, −4)`, under `[4]`,
+would fill `11/2, …, −11/2` exactly, and no class uses it. Gluing `ℤ[ω]` up to rank 12 makes no `SU(3)`.
+
+**Their Steinberg forms (constantterm/gln at 9924a353; all 3,449 files of `SteinbergRankThree` and `LanglandsGroup/AutomorphicForms/GL3`
+searched, the statement and main files read).**
+- `Statement.Eigenform E D` is a structure, and nothing in those files builds one or discharges `¬ f.Degenerate` for a given form.
+- `Analysis.claims : Statement.Claims` is proved from a hypothesis, `geometry`: every Steinberg form has `Congruence f.α`.
+  `Statement.Eigenform.congruence` supplies it from `SteinbergForm.congruence` on the geometric side.
+- `RankThree.steinberg` and `represents_steinberg` put the Satake triples of any such form into their Langlands group.
+- Every statement is universally quantified over forms. Their trichotomy (`RankThree.represents_of_solves`) is for rank-3 forms over `ℚ`.
+- None of it is among the 29 theorems their comparator checks. There is no example, self-dual or not.
+
+**Where the form is (Loeffler, arXiv:0801.3176, read whole).**
+- The genus. The definite unitary group `U3` over `E = ℚ(√−7)`, at level `G(Ẑ)`, has two classes:
+  - the standard lattice `O_E³`, with stabiliser of order 48 (monomial, entries `±1`);
+  - a second class with stabiliser `±1 × PSL2(𝔽7)`, of order 336. The masses check: `1/48 + 1/336 = 1/42`.
+- The second class is the curve's lattice. It is the unique indecomposable unimodular Hermitian form of rank 3 over `O_E`: the principal
+  polarisation that makes `E³`, with `E` having CM by `O_E`, the Jacobian of Klein's quartic. Its automorphism group is `±H168`
+  (Markushevich–Moreau, arXiv:2107.03745 and 2208.08737; arXiv:0901.2920).
+- The form. In weight `(3,3)` Loeffler finds a Galois-conjugate pair of eigenforms. Their Satake polynomial at a prime above 2 is
+  `X³ − ((−7 + √−259)/8) X² + ((−7 − √−259)/4) X − 8`. It is irreducible over `E(√−259)`, so the attached ℓ-adic representations
+  (Blasius–Rogawski) are irreducible of dimension 3.
+
+**Derived here, in chat; not in Lean.**
+- Determinant 1. Weight `(3,3,0)` has `a − b + 3c = 0`, so `T_{p,3} = 1`, and the normalised Frobenius class at every split prime has
+  determinant 1.
+- The class at 2 is in `SU(3)`. At `p | 2` the normalised class (the roots divided by 2) has characteristic polynomial `u³ − a u² + ā u − 1`,
+  with `a = (−7 + √−259)/16`. Loeffler's deltoid test, `C = −56727/4096 < 0`, puts its roots on the unit circle; this was checked at stdout,
+  which gives moduli 1, product 1 and trace `a`.
+- Not self-dual up to a twist. If `g ~ c g⁻¹` with `det g = 1` in dimension 3, some eigenvalue is a root of unity of order dividing 6. Such a
+  root has degree at most 2 over `E(√−259)`, which contradicts irreducibility. So the form is not a twisted adjoint lift (`SO(3)` times the
+  centre), and it is not the principal `SU(2)`.
+- Not induced.
+  - A cubic Hecke character `η` with `Π ⊗ η ≅ Π` is unramified wherever `Π` is, so outside `√−7`.
+  - The ray class groups of `E` at the powers of `√−7` are `(O/λ^k)^×/{±1}`, of order `3·7^{k−1}`. So `η` is unique up to inverse, and it
+    cuts out `E·ℚ(ζ7)⁺`.
+  - 2 is inert in `E·ℚ(ζ7)⁺`, since 2 has order 3 in `(ℤ/7)^×/{±1}`.
+  - So the Satake set at `p | 2` would be stable under a primitive cube root of unity and its trace would be 0. Loeffler's trace is
+    `(−7 + √−259)/8 ≠ 0`.
+- Full. In the trichotomy (induced, twisted adjoint, full) the form is the full case: the Zariski closure of its image contains `SL3`, and its
+  normalised Frobenius classes lie in `SU(3)` at every split prime.
+
+**Not proved.** That these classes equidistribute for Haar measure on `SU(3)`, which is Sato–Tate for this form. The waves had theirs as
+named statements of constantterm/gln; for this form there is none, in the tree or there.
+
+**What it teaches.** `SU(3)` is not glued from copies of `SU(2)`, and the rank-12 Eisenstein glue does not reach it. It sits on a genus of two
+points: `E³` with the product polarisation, and `E³` as the Jacobian of Klein's quartic. The tree already has the curve: its point counts over
+`𝔽_p` for `p ≤ 31` (`RH.RHCurves.kleinCount`, `klein_hasse_weil_counts_vendored`) and its 168 symmetries through the `(2,3,7)` triangle group
+(`klein_riemann_hurwitz_vendored`: `168 · area(2,3,7)` is the area of genus 3). With `±1`, those 168 are the stabiliser of the second point,
+and the form's value there is a `PSL2(𝔽7)`-invariant vector in the weight-`(3,3)` representation of `U3`.
