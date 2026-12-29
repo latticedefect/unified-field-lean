@@ -10257,3 +10257,34 @@ Tom: "Divisibility-keeping swap", "Look for a sheet swap that keeps 2^K − 3^m 
 **What it teaches.** A divisibility-keeping swap of the sheets that does not collapse the past loops would land them on loops of positive numbers other than `1 → 2 → 1`, and every such loop has at least 2966 odd steps: the swap and a second cycle are the same object. The amplituhedron's parity (332) is the best a length-preserving swap can do: it carries the apex `−1` to the ground state, the one place on the future sheet where a past loop can land, and sends `−5` and `−17` off the integers.
 
 **Triviality, and what it does not say.** `future_integral_words` is `pattern_cycle_iff` with `cycles_million`; `crossing_needs_length` its contrapositive; the counts are evaluations; `no_swap_*` is pigeonhole. No range moves beyond 314. **Not here:** a divisibility-keeping crossing.
+
+## 335. The unitary swap: all four Bell outcomes, corrected by one two-bit wire from the swap site to `c`, 2026-12-29
+
+Tom: "Unitary swap", "Price all four Bell outcomes with Pauli corrections: one wire from the swap site to c".
+`Vendor/Whole/Dec29/CircuitPrice/UnitarySwap.lean`, `RH.CircuitPrice`, 10 theorems printed in `Axioms.lean` (44 in the folder, all
+standard), no `sorry`. `Swap.lean`'s `Rest` is now a definition with a decidability instance, so that `simp` reads it as one proposition.
+
+**Read before building.** Join 333's `swapGate`, `swapPairs`, `bells_upd`, `Rest`, `price_swap`; join 327's `cnot`, `hadamardOn`,
+`act_two_apply`, `upd`, `price_run_le`, `price_bell`; join 331's `price_bells`; `FlexPrice.val_tmul`, `val_one`, `val_le_of_push`,
+`val_le_of_pull`. The tree had no Pauli correction or coherent Bell measurement (`rg -i 'teleport|pauli correction|bell measurement'` over
+the Lean: nothing).
+
+- **`unitarySwap b b' c`** `= [cnot b b', hadamardOn b, cnot b' c, cz b c]`: rotate the Bell basis of `b, b'` to the computational one, then
+  correct `c` by `X^{b'}` and `Z^{b}`. **`act_hadamardOn_apply`**: a one-qubit Hadamard gate reads only its qubit.
+- **`step_cnot`**, **`step_hadamard`**, **`step_correct_x`**, **`step_correct_z`**, **`run_unitary_swap`**: the circuit takes the Bell pairs
+  `(a, b)`, `(b', c)` to the long pair `(a, c)` with `b` and `b'` left in `|+⟩|+⟩`, all four outcomes at once, every coefficient `1`. The
+  Hadamard gate leaves the sign `(-1)^{(z a)(z b)}`, and `Z^{b}` removes it.
+- **`unitary_swap_cost`**: `W {σ b, σ b'} log 2 + W {σ b', σ c} log 2 + W {σ b, σ c} log 2`. **`unitary_swap_cost_site`**: with `b`, `b'` at
+  one site `s`, `W {s, σ c} · log 4`: one wire of four letters, two bits, from the swap site to `c`, and nothing inside the site.
+- **`price_long_pair`**: the output costs exactly the long pair's wire, for every price; `|+⟩|+⟩` adds nothing.
+- **`price_unitary_swap`**: `val(a–c) ≤ val(a–b) + val(b–c) + W {s, σ c} log 4`.
+
+**What it teaches.** The two classical bits of entanglement swapping are, in a unitary circuit, a wire of four letters from the swap site to
+the far end of the second pair, and the price charges exactly that. The projected swap of join 333 makes the same long pair for nothing
+and keeps one outcome in four. Both outputs cost the long pair's wire, and the triangle inequality already bounds it with nothing paid.
+So the price charges the correction and does not force it: what makes the two bits necessary is unitarity, the reduced state of `a` and `c`,
+and the price, which allows any integral gate, does not see it.
+
+**Triviality, and what it does not say.** The four steps are computations over the sixteen values of `a, b, b', c`; `price_long_pair` is a
+push and a pull through `embL`. `price_unitary_swap` follows from proved statements and is weaker than `price_swap`. Not proved: that a
+unitary circuit making the long pair from the two pairs must have a gate between the swap site and `a` or `c`, or carry two bits there.

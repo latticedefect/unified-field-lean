@@ -7034,3 +7034,13 @@ Tom: "Divisibility-keeping swap". `Vendor/Whole/Dec29/CollatzWindow/Crossing.lea
 On the future sheet, up to 2965 odd steps, the only words with `2^K − 3^m ∣ S` are `0^K` and the words of 1 and 2 (`future_integral_words`); any other divisibility-keeping image has at least 2966 odd steps (`crossing_needs_length`). At length 3 the past sheet has four such words and the future sheet one; at length 11, twelve and one (`count_three`, `count_eleven`, kernel), so no swap of one length carries the past loops injectively across (`no_swap_three`, `no_swap_eleven`). At stdout no complement, reversal or periodic re-signing up to period 4 keeps the divisibility.
 
 **What it says.** The swap that would carry `−5` or `−17` across the light cone and a second cycle are the same object.
+
+### 10.328 The 29th: the unitary swap pays two bits to the far end
+
+Tom: "Unitary swap", "Price all four Bell outcomes with Pauli corrections: one wire from the swap site to c". Join 335.
+`RH.CircuitPrice.run_unitary_swap`: a controlled NOT and a Hadamard gate at the swap site, then `X^{b'}` and `Z^{b}` on `c`, take the pairs
+`(a, b)`, `(b', c)` to the long pair `(a, c)` on all four Bell outcomes at once. `unitary_swap_cost_site`: one wire of four letters from the
+swap site to `c`, `W {s, σ c} log 4`. `price_long_pair`: the output costs the long pair's wire. Standard axioms (44 theorems in the folder).
+
+**What it says.** The two classical bits of swapping are a two-bit wire to the far end. The projected swap makes the same pair for nothing,
+so the price charges the correction but does not force it; unitarity does, and the price does not see unitarity.

@@ -197,6 +197,12 @@ Swapping. OpenAI's `FlexPrice.wire_triangle` (a wire `a–c` costs at most `a–
 pairs `(a, b)`, `(b', c)` to the pair `(a, c)` (`RH.CircuitPrice.run_swap`). Inside one site it costs nothing (`val_wire_self`,
 `swap_cost_zero`), so the long pair costs at most the two short ones (`price_swap`), and this is OpenAI's lemma at one bit
 (`wire_triangle_of_swap`, `wire_triangle_openai`). The swap kept here is the projected one: one outcome of a Bell measurement, not unitary.
+
+The unitary swap. Replace the projection by the coherent Bell measurement: a controlled NOT from `b` to `b'` and the Hadamard gate on `b`,
+inside the swap site, then the corrections `X^{b'}` and `Z^{b}` on `c`. This takes the two pairs to the long pair `(a, c)` with `b` and `b'`
+left in `|+⟩|+⟩`, on all four outcomes (`RH.CircuitPrice.run_unitary_swap`), and costs one wire of four letters, two bits, from the swap site
+to `c` (`unitary_swap_cost_site`). Its output costs exactly the long pair's wire (`price_long_pair`). The projected swap makes the same pair
+for nothing, so the price charges the correction but does not force it; that a unitary circuit needs the two bits is not proved here.
 ## The Frobenius equation at rank 32, on every eigen-system theta sees
 
 A Kneser eigen-system of a genus of rank 32 whose theta series is not zero has one of two eigenvalue systems, by

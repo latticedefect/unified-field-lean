@@ -15918,6 +15918,7 @@ import Vendor.Whole.Dec29.SymplecticCodes.Axioms
 import Vendor.Whole.Dec29.CircuitPrice.Gates
 import Vendor.Whole.Dec29.CircuitPrice.Pairs
 import Vendor.Whole.Dec29.CircuitPrice.Swap
+import Vendor.Whole.Dec29.CircuitPrice.UnitarySwap
 import Vendor.Whole.Dec29.CircuitPrice.Axioms
 import Vendor.Whole.Dec29.CodeSeam.Halves
 import Vendor.Whole.Dec29.CodeSeam.Seam

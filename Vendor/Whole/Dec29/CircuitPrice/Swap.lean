@@ -90,7 +90,9 @@ variable {a b b' c : Fin n}
 def swapPairs (h : Function.Injective (Sum.elim ![a, b'] ![b, c])) : Pairs n 2 := ⟨![a, b'], ![b, c], h⟩
 
 /-- Every qubit other than the four is `0`. -/
-abbrev Rest (a b b' c : Fin n) (z : Cube n) : Prop := ∀ q, q ≠ a → q ≠ b → q ≠ b' → q ≠ c → z q = 0
+def Rest (a b b' c : Fin n) (z : Cube n) : Prop := ∀ q, q ≠ a → q ≠ b → q ≠ b' → q ≠ c → z q = 0
+
+instance (a b b' c : Fin n) (z : Cube n) : Decidable (Rest a b b' c z) := by unfold Rest; infer_instance
 
 variable (hab : a ≠ b) (hab' : a ≠ b') (hac : a ≠ c) (hbb' : b ≠ b') (hbc : b ≠ c) (hb'c : b' ≠ c)
 include hab hab' hac hbb' hbc hb'c
