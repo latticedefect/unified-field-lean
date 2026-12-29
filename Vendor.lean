@@ -15636,6 +15636,7 @@ import Vendor.Whole.Dec29.CollatzWindow.PhaseShare
 import Vendor.Whole.Dec29.CollatzWindow.Frozen
 import Vendor.Whole.Dec29.CollatzWindow.Sandwich
 import Vendor.Whole.Dec29.CollatzWindow.Plays
+import Vendor.Whole.Dec29.CollatzWindow.FilterAttack
 import Vendor.Whole.Dec29.DrumWalls.DrumWalls
 import Vendor.Whole.Dec29.DrumWalls.NodesBlock
 import Vendor.Whole.Dec29.DrumWalls.ShearTurns

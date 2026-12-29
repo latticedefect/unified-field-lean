@@ -7171,3 +7171,11 @@ hexagon's `share₁/share₀` at `t` and `1/t` land on their curves. 131 theorem
 Tom: "make a few speculative lean plays". `Vendor/Whole/Dec29/CollatzWindow/Plays.lean` (5 theorems, standard axioms; join 355). Three named guesses, none proved: the gap's prime filters outrun the patterns (`FiltersOutrun` gives `2^K − 3^m ≤ K · C(K, m)` on any cycle, which fails on every allowed charge for `2966 ≤ m < 3200` at stdout); every frozen start falls off the light cone (`FrozenDips` gives the conjecture); the amplituhedron's parity keeps closing words closing (`parity_play`).
 
 **What it says.** If one guess carries weight it is the filters: multiplied over the primes of the gap they outrun the patterns.
+
+### 10.344 The 29th: the attack on the filter guess
+
+Tom: "Attack the filter guess". `Vendor/Whole/Dec29/CollatzWindow/FilterAttack.lean` (7 theorems, standard axioms; join 358).
+
+The window law holds at the full gap: for each prefix at most one completion closes per period of 2 mod `2^K − 3^m` (`closing_window`). The count it gives is `10^5` to `10^10` times the guess, and where `K · C(K, m) < 2^K − 3^m` (every allowed type with `2966 ≤ m < 3200`) the guess is exactly that nothing closes (`filters_at_iff`).
+
+**What it says.** The filters cannot prove the filter guess: the gap outgrows the patterns, and one in `D` means none.

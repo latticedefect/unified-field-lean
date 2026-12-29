@@ -13,6 +13,7 @@ import Vendor.Whole.Dec29.CollatzWindow.PhaseShare
 import Vendor.Whole.Dec29.CollatzWindow.Frozen
 import Vendor.Whole.Dec29.CollatzWindow.Sandwich
 import Vendor.Whole.Dec29.CollatzWindow.Plays
+import Vendor.Whole.Dec29.CollatzWindow.FilterAttack
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -221,3 +222,10 @@ import Vendor.Whole.Dec29.CollatzWindow.Plays
 #print axioms RH.CollatzWindow.patOdd_all_true
 #print axioms RH.CollatzWindow.patOdd_all_false
 #print axioms RH.CollatzWindow.parity_play
+#print axioms RH.CollatzWindow.window_distinct_mod
+#print axioms RH.CollatzWindow.patGap_lastAt_tail
+#print axioms RH.CollatzWindow.window_at_most_one_mod
+#print axioms RH.CollatzWindow.gap_coprime_two
+#print axioms RH.CollatzWindow.gap_coprime_three
+#print axioms RH.CollatzWindow.closing_window
+#print axioms RH.CollatzWindow.filters_at_iff

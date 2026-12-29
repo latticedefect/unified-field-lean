@@ -10878,3 +10878,19 @@ points: `E³` with the product polarisation, and `E³` as the Jacobian of Klein'
 `𝔽_p` for `p ≤ 31` (`RH.RHCurves.kleinCount`, `klein_hasse_weil_counts_vendored`) and its 168 symmetries through the `(2,3,7)` triangle group
 (`klein_riemann_hurwitz_vendored`: `168 · area(2,3,7)` is the area of genus 3). With `±1`, those 168 are the stabiliser of the second point,
 and the form's value there is a `PSL2(𝔽7)`-invariant vector in the weight-`(3,3)` representation of `U3`.
+
+## 358. The attack on the filter guess: the window law at the full gap, and why it cannot reach FiltersOutrun, 2026-12-29
+
+Tom: "Attack the filter guess", "Try to prove FiltersOutrun from the window law and the walk on (S, 3^m)". `Vendor/Whole/Dec29/CollatzWindow/FilterAttack.lean`, `RH.CollatzWindow`, 7 theorems, all with `#print axioms` (`Axioms.lean`), within the standard three, built under memguard.
+
+**What was there.** `window_at_most_one`, `prependMap_bijective` (341); `phaseSum_lastAt`, `dvd_iff_phaseSum` (340); `closingCount`, `FiltersOutrun` (355); `gap_not_three`.
+
+**In Lean.**
+- **`window_distinct_mod`**, **`window_at_most_one_mod`**: for every `N` prime to 6, sliding the last odd step through `orderOf 2` places mod `N` gives distinct phase sums, so at most one placement has `N ∣ S`; `patGap_lastAt_tail` (trailing halvings keep `S`). `gap_coprime_two`, `gap_coprime_three`. **`closing_window`**: at `N = 2^K − 3^m`, at most one completion of each prefix closes per window.
+- **`filters_at_iff`**: at a type with `K · C(K, m) < 2^K − 3^m`, the guess holds exactly when no word of the type closes.
+
+**At stdout.** The window law counts at most `C(K, m)/ord_D(2) + C(K − 1, m − 1)` closing words: 1 144 070 at `(24, 14)` against the guess's 3.92, `3.8 · 10^10` at `(40, 24)` against 3.08. Every type the heat allows with `2966 ≤ m < 3200` has `K · C(K, m) < D` (355).
+
+**What it teaches.** The attack fails, and the reason is the size of the gap: there are fewer patterns of a type than residues mod `2^K − 3^m`, so at the allowed types the share is `0` or at least `1/C(K, m)`, never `1/D`. The `1/p` laws hold at a fixed modulus as the words grow; the cycle half asks about a modulus that outgrows the words. `FiltersOutrun` at those types is the cycle half itself and cannot be derived from equidistribution.
+
+**Triviality, and what it does not say.** `window_distinct_mod` is `window_distinct` with units; `filters_at_iff` is arithmetic. `FiltersOutrun` is not proved.
