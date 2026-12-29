@@ -50,12 +50,23 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    `lang_of_abc`). The zeta function of every elliptic curve over ℚ, built from its point counts, has its zeros on `Re s = ½` and `3/2` and its poles on
    `Re s = 1`, of order `rank + 1` at `s = 1`, and one more simple pole at `s = 2`, which the statement as Baez gives it leaves out
    (`RH.CurveZeta.zeros_on_lines`, `pole_one`, `pole_two`).
-5. **Classical theorems in the kernel, number theory.**
+5. **On OpenAI's strong Birch and Swinnerton-Dyer and their Cassels–Tate pairing**, both proved by OpenAI and stated here word for word; each of
+   these is unconditional here once those proofs' modules are compiled (11,978 to build, every source on disk).
+   - The order of Ш is read off the `L`-function: the leading coefficient of `L(E, s)` at `s = 1`, times the torsion squared, over the period, the
+     regulator and the Tamagawa numbers, none of which vanishes (`RH.StrongBSD.sha_eq`, `bsdQuotient_factors_ne_zero`); two curves with the same
+     `L`-series have the same rank and the same order of Ш (`RH.StrongBSD.sha_from_lseries`).
+   - The densities at the primes fix Ш: their product has the leading coefficient `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` at the centre
+     (`RH.StrongBSD.density_leading`, `leading_curveL`).
+   - Ш is a double, `Ш ≅ M × M`, and its order a square `|e| · |m|`, the two sectors of a toric code, from the alternating perfect pairing
+     (`RH.StrongBSD.sha_double`, `sha_card_eq_sq`, `sector_sizes`).
+6. **Classical theorems in the kernel, number theory.**
    - Ogg's theorem: the supersingular `j`-invariants all lie in `𝔽_p` exactly at the primes dividing the order of the Monster (`RH.OggTheorem.ogg`).
    - Hardy's theorem: infinitely many zeros of `ζ` on the critical line (`RH.Hardy.hardy_zeta`).
    - Ramanujan's and Kolberg's congruences for `τ`, from Ramanujan's differential equations; with them Lehmer's `τ(p) ≠ 0` at every prime outside three
      residue classes modulo `151653648384000`, and at every prime below `3.96 × 10¹⁴`, with no value of `τ` computed (`RH.LehmerClasses.tauZ_kolberg_mod`,
      `tau_ne_zero_of_not_inResidualClasses16384`, `lehmer_lt_396156469247999`).
+   - The Riemann hypothesis for every smooth proper geometrically irreducible variety over a finite field, in every dimension, and Lang–Weil with
+     the Betti numbers as its constant, from AxiomMath's Weil conjectures (`RH.WeilRH.riemannHypothesis`, `langWeil`).
    - Mertens' second and third theorems, with the constant `γ` (`RH.MertensProd.mertens_second`, `mertens_log`).
    - Weil's point count `#E(𝔽_{pⁿ}) = pⁿ + 1 − αⁿ − βⁿ` for every `n`, with no bound of Hasse's assumed (`RH.CurveZeta.count_eq`); Jacobi's count of the
      sums of four squares, through the Hurwitz order (`RH.DLadder.Four.jacobi_four_squares`).
@@ -72,7 +83,7 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      `cycles_million`).
    - Ghys's theorem for the cosmological billiard: a closed orbit, as a knot in the three-sphere, links the trefoil by the alternating sum of its eras'
      lengths, the Rademacher function of its matrix (`RH.GhysLink.ghys`, `RH.DedekindSum.ghys_dedekind`).
-6. **Classical theorems in the kernel, physics.**
+7. **Classical theorems in the kernel, physics.**
    - The Kerr metric solves Einstein's vacuum equations (`RH.GravityLaw.KerrVacuum.kerr_isVacuum`); Hawking's radiation from it, with neither of its
      two relations assumed (`RH.GravityLaw.Bogoliubov.hawking_metric`); the first law of its horizon, every quantity taken from the metric
      (`RH.GravityLaw.Horizon.first_law_of_metric`).
@@ -88,7 +99,7 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      `flips_four`, `RH.AmplituhedronParity.consecutiveFlips`).
    - The Tomboulis–Yaffe inequality for every gauge group with a scalar centre element (`YangMills.KanazawaEndgame.tomboulis_yaffe`); the published
      closing step fails for the quaternion group, and the proof here stops one doubling earlier.
-7. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
+8. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
    and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
    its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
    the critical line for `ζ`. Proved on it:
@@ -105,7 +116,7 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      ground state of all of them is at `σ = ½` (`RH.DensityFabric.curve_density_product`, `ground_state_at_critical_line`);
    - a black hole in anti-de Sitter space held at a temperature remembers its phase exactly on the band between Ramanujan's bound and the trivial
      eigenvalue (`RH.Hysteresis.band_eq`).
-8. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
+9. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
    (`RH.PrimesInAP.psiAP_bound_uniform`); the same in every number field, `|ψ_K(x) − x| ≤ C √x log² x` (`RH.NFExplicit.psiBoundK_all`); square-root cancellation in the Frobenius traces of every elliptic curve over ℚ
    (`RH.CurveExplicit.curve_trace_sum_bound`); Mills' theorem, with Mills' constant (`RH.FormalConjectures.mills_exists`, `mills_exists_least`); and
    Formal Conjectures' Fermat–Catalan, Darmon–Granville, Beal, Erdős 393 and Erdős 977 for factorials, word for word as they state them
@@ -166,6 +177,13 @@ the two tables of [Where it stands](#where-it-stands).
 
 OpenAI's proof that four-dimensional Yang–Mills theory exists is here as its own package, on Lean 4.32. Its lattice and its statement are compiled
 with everything else, and the lattice used below is proved to be the same one (`RH.OpenaiLawBridge`).
+
+**Proved by others, in this tree's sources, still to be compiled here.**
+
+| Statement | Lean name | Whose proof |
+|---|---|---|
+| Birch and Swinnerton-Dyer's leading coefficient, every elliptic curve over ℚ: `Ω R` times the order of Ш times the Tamagawa numbers over the torsion squared | `OAI.NumberTheory.EllipticCurve.BSD.strong_bsd`; here word for word as `RH.StrongBSD.StrongBSD` | OpenAI |
+| The Tate–Shafarevich group is finite, for every abelian variety over ℚ and over every number field | `OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Relative.sha_finite`, `sha_finite_numberField` | OpenAI |
 
 **Proved here, on top of them.**
 
