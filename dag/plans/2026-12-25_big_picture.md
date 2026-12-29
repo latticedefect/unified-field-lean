@@ -6498,3 +6498,13 @@ Tom: "Join Collatz to the knots", "Write a Collatz pattern as a billiard word, c
 The Collatz steps are the billiard's two shears, an odd step `T` and an even step `R`. A run of odd steps followed by a run of even ones is one pair of eras, so a cycle read from its least element is the closed orbit whose eras are its runs (`cycle_eras`), and every point of the cycle gives a conjugate word: one orbit (`cycle_conj`). Every matrix without negative entries is the word of exactly one pattern (`every_word_is_a_pattern`, `bword_inj`), so the closed orbits of the billiard are the Collatz patterns. Ghys's theorem, proved this morning for the billiard's cycles, knots the orbit: the discriminant turns round zero, and the orbit links the trefoil, `2m − K` times (`collatz_cycle_link`, `collatz_cycle_ghys`). On words with no negative entry Rademacher's function is additive, `T ↦ 1`, `R ↦ −1`, so the knot counts letters, odd steps less even ones. On a cycle whose least element is not small it is `⌊m(2 − log₂ 3)⌋`, at least 1 from `m = 3` (`cycle_link_floor`, `cycle_link_pos`); `1 → 2 → 1` is unknotted. Being a count, it cannot be the cycle test: `1010` and `0110` both link `0` times, and only the first closes (`no_link_criterion`). The billiard's length does separate them, traces 7 and 6 (`test_words`).
 
 **What it says.** The cycle half of Collatz is a question about closed orbits of the billiard near the bang: which of them, read as patterns, have `2^K − 3^m ∣ S`. Their knot does not decide it; the order of the steps is in their length and in the Dedekind sum of their row.
+
+
+### 10.275 The 29th: the one box up to β = 2/5
+
+Tom: "Wilson, ends held". `Vendor/Whole/Dec29/YMLight/EndLossWilson.lean` (11 theorems, standard axioms; join 271).
+
+PatchGap's slab losses for Wilson's SU(2) weight, `18/100` per spatial cell and `1395/10000` per time cell, hold with both ends of the slab held:
+the proofs see only which links are free, and freezing the last slice only removes links from cells (`loss_spaceJ`, `loss_timeJ`, `endLoss_wilson`).
+With the local slab-loss forgetting that gives the box: `SmallBox 2 β` for every `0 ≤ β ≤ 2/5` (`smallBox_two_fifths`). The one-box criterion now reaches
+the gap's range; before it stopped at `β = 1/8`.

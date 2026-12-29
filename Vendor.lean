@@ -15673,6 +15673,8 @@ import Vendor.Whole.Dec29.YMLight.AxiomsCollapse
 import Vendor.Whole.Dec29.YMLight.PatchLocal
 import Vendor.Whole.Dec29.YMLight.PatchEnds
 import Vendor.Whole.Dec29.YMLight.AxiomsPatch
+import Vendor.Whole.Dec29.YMLight.EndLossWilson
+import Vendor.Whole.Dec29.YMLight.AxiomsEndLossWilson
 import Vendor.Whole.Dec29.YMLight.Axioms
 import Vendor.Whole.Dec29.TwistedTorus.Laplace
 import Vendor.Whole.Dec29.TwistedTorus.Gauss

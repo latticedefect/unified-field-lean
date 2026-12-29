@@ -580,6 +580,10 @@ time its constant is `2c⁻²` (`slab_forget_one`). DoublingDefect's box chain n
 (`endForget_of_endLoss`). So slab losses with `2δt + 4δs < 1` make the box pure (`eventually_defB_small_of_endLoss`), and the descent
 can stop at that criterion. What is left is to compute those losses, with the last slice frozen, for the weights near the crossover.
 
+For Wilson's SU(2) weight they are computed. PatchGap's losses, `18/100` per spatial cell and `1395/10000` per time cell, hold with
+both ends held, since the proofs see only which links are free and freezing a slice only removes links from cells (`endLoss_wilson`).
+So the one-box criterion holds for every `0 ≤ β ≤ 2/5` (`smallBox_two_fifths`), the range of the gap; before it stopped at `β = 1/8`.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.
