@@ -1,0 +1,209 @@
+=== weil_port_pairs: 154 to build, 0 held above []
+--- StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.OpenImmersionBaseChange StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedTensorHom.InverseImageBaseChangeSquare
+ in scope or explicitly omit them:
+  omit [X.J.HasSheafCompose
+  (forget₂ CommRingCat
+    RingCat)] hcomm [X.J.HasSheafCompose
+  (forget
+    AddCommGrpCat)] hab [HasWeakSheafify (X.J.over U)
+  AddCommGrpCat] [(X.J.over U).WEqualsLocallyBijective AddCommGrpCat] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [24387/24420] Replayed StacksFrontier.CategoryTheory.Sites.Modules.Localization.ModulePushforwardLocalization
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/Localization/ModulePushforwardLocalization.lean:995:10: Variable name `M` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _M
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/Localization/ModulePushforwardLocalization.lean:995:12: Variable name `M'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _M'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [24425/24474] Replayed StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperProjectionFormula.RingedBaseChangeComplex
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/ProperProjectionFormula/RingedBaseChangeComplex.lean:222:6: This simp argument is unused:
+  Functor.mapHomologicalComplex_obj_X
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f, hx, hy, ht, Lc, Rc,
+    Functor.map_comp, Category.assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [24426/24474] Replayed StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperProjectionFormula.TorsionPointEquivalence
+warning: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/ProperProjectionFormula/TorsionPointEquivalence.lean:150:0: automatically included section variable(s) unused in theorem `Stacks.EtaleCohomology.smul_etalePointUnitSectionsOne`:
+  [IsSepClosed k]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsSepClosed k] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [24433/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.ProperVanishing
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/ProperVanishing.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ProperBaseChangeTheoremUnconditional'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/ProperVanishing.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleProperVanishing'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/ProperVanishing.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.BoundednessTorsion'
+✖ [24436/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.Derived
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/Derived.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.ProperVanishing'
+✖ [24437/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.CoefficientUniverse
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/CoefficientUniverse.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.ProperVanishing'
+✖ [24438/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.ModuleCoefficientUniverse
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/ModuleCoefficientUniverse.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.CoefficientUniverse'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/ModuleCoefficientUniverse.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleProperVanishing'
+✖ [24439/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.DerivedCoefficientUniverse
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/DerivedCoefficientUniverse.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.Derived'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/DerivedCoefficientUniverse.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.ModuleCoefficientUniverse'
+✖ [24440/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.BoundednessUnbounded
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/DerivedLowerShriek/BoundednessUnbounded.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.BoundednessTorsion'
+⚠ [24442/24474] Replayed StacksFrontier.CategoryTheory.Functor.Derived.RightDerivedComp
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/Derived/RightDerivedComp.lean:69:8: Overlapping instance parameters in `bijective_map_of_isLocalOn`:
+
+⚠️ `[W.HasRightCalculusOfFractions]` and `[W.IsMultiplicative]` each imply `[W.ContainsIdentities]` and `[W.IsStableUnderComposition]`.
+💡️ Of these, `[W.IsMultiplicative]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/Derived/RightDerivedComp.lean:90:8: Overlapping instance parameters in `bijective_comp_map_of_isLocalOn`:
+
+⚠️ `[W.HasRightCalculusOfFractions]` and `[W.IsMultiplicative]` each imply `[W.ContainsIdentities]` and `[W.IsStableUnderComposition]`.
+💡️ Of these, `[W.IsMultiplicative]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/Derived/RightDerivedComp.lean:112:8: Overlapping instance parameters in `isIso_map_of_bijective_comp`:
+
+⚠️ `[W.HasRightCalculusOfFractions]` and `[W.IsMultiplicative]` each imply `[W.ContainsIdentities]` and `[W.IsStableUnderComposition]`.
+💡️ Of these, `[W.IsMultiplicative]` may be removed.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+⚠ [24444/24474] Replayed StacksFrontier.CategoryTheory.Functor.Derived.BaseChangePasting
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/Derived/BaseChangePasting.lean:184:4: This simp argument is unused:
+  Category.assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.rightDerivedCompUnit_app] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/Derived/BaseChangePasting.lean:236:35: This simp argument is unused:
+  Functor.comp_map
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app, Functor.associator_hom_app,
+    Functor.associator_inv_app, Functor.comp_obj, Category.comp_id, Category.id_comp, whiskerUnit]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Functor/Derived/BaseChangePasting.lean:440:4: This simp argument is unused:
+  Functor.mapHomotopyCategory_obj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [homotopySquareIso_hom_app, mapHomotopyCategoryCompIso_hom_app, HomotopyCategory.quotient_obj_as]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [24446/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.Unbounded
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/Unbounded.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.Derived'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/Unbounded.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.BoundednessUnbounded'
+✖ [24447/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.UnboundedCoefficientUniverse
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/UnboundedCoefficientUniverse.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.DerivedCoefficientUniverse'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/UnboundedCoefficientUniverse.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.Unbounded'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/CompactificationIndependence/UnboundedCoefficientUniverse.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.BoundednessUnbounded'
+✖ [24450/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperDirectImageDirectSums
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/ProperDirectImageDirectSums.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.UnboundedCoefficientUniverse'
+✖ [24452/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperProjectionFormula.TorsionPointProjectionFormula
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/ProperProjectionFormula/TorsionPointProjectionFormula.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperDirectImageDirectSums'
+✖ [24458/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleProperBaseChangeUnbounded
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/ProperBaseChange/ModuleProperBaseChangeUnbounded.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleDerivedProperBaseChange'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/ProperBaseChange/ModuleProperBaseChangeUnbounded.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleProperVanishing'
+✖ [24460/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperProjectionFormula.TorsionProjectionFormula
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/ProperProjectionFormula/TorsionProjectionFormula.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperProjectionFormula.TorsionPointProjectionFormula'
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/ProperProjectionFormula/TorsionProjectionFormula.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleProperBaseChangeUnbounded'
+⚠ [24462/24474] Replayed StacksFrontier.CategoryTheory.Sites.Modules.InternalHomAndFlatness.ExtensionByZeroTensor
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/InternalHomAndFlatness/ExtensionByZeroTensor.lean:114:0: automatically included section variable(s) unused in theorem `Stacks.SheafOfModules.ExtensionByZero.tensorHomEquiv_apply`:
+  [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/InternalHomAndFlatness/ExtensionByZeroTensor.lean:187:0: automatically included section variable(s) unused in theorem `Stacks.SheafOfModules.ExtensionByZero.tensorHomEquiv_section_apply`:
+  [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AxiomWeil/StacksFrontier/CategoryTheory/Sites/Modules/InternalHomAndFlatness/ExtensionByZeroTensor.lean:344:0: automatically included section variable(s) unused in theorem `Stacks.SheafOfModules.ExtensionByZero.internalHomRestrictionNatIso_naturality`:
+  [X.J.HasSheafCompose (forget₂ CommRingCat RingCat)]
+  [(X.J.over U).HasSheafCompose (forget₂ CommRingCat RingCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [X.J.HasSheafCompose
+  (forget₂ CommRingCat RingCat)] [(X.J.over U).HasSheafCompose (forget₂ CommRingCat RingCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [24471/24474] Running StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedTensorHom.InverseImageBaseChangeSquare
+error: Ports/AxiomWeil/StacksFrontier/AlgebraicGeometry/EtaleCohomology/DerivedTensorHom/InverseImageBaseChangeSquare.lean: bad import 'StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperProjectionFormula.TorsionProjectionFormula'
+✔ [24472/24474] Built StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProjectiveEquivalenceAuxDegreeBound (4.1s)
+✔ [24473/24474] Built StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProjectiveEquivalenceAuxFreeGradedMap (4.0s)
+Some required targets logged failures:
+- StacksFrontier.Algebra.Category.ModuleCat.Sheaf.GradedAlgebraOnBasis
+- StacksFrontier.AlgebraicGeometry.Picard.HilbertFunctorAffineRepresentableUnconditional
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.CoherentAdicSystem.GradedSplitting
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProjectiveEquivalenceAuxDevissage
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProjectiveEquivalenceAuxPresentation
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.AssociatedGradedPolynomialCover
+- StacksFrontier.AlgebraicGeometry.SymmetricFree.PolyAlgebraTotalNoetherian
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.CoherentAdicSystem.TransitionKernelTwistVanishing
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProjectiveEquivalenceAuxVanishing
+- StacksFrontier.AlgebraicGeometry.SymmetricFree.SchemeFinitePieces
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProjectiveEquivalenceAuxPolyPresentation
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProjectiveEquivalenceAuxEpiAssembly
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProjectiveEquivalenceAuxGen
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProjectiveEquivalence
+- StacksFrontier.AlgebraicGeometry.Variety.Bertini.ProjectiveDivisorReduction
+- StacksFrontier.AlgebraicGeometry.WeilCohomology.FurtherProperties.RationalPointsAlgebraicClosure
+- StacksFrontier.AlgebraicGeometry.WeilCohomology.FurtherProperties.RationalPointsProjectiveJacobian
+- StacksFrontier.AlgebraicGeometry.PicardScheme.Jacobian.ProjectiveJacobian
+- StacksFrontier.AlgebraicGeometry.PicardScheme.Jacobian.CohomologyClassDivisor
+- StacksFrontier.AlgebraicGeometry.PicardScheme.Jacobian.PicardOfCurve
+- StacksFrontier.AlgebraicGeometry.PicardScheme.CurvePicard.DegreeComponentProper
+- StacksFrontier.AlgebraicGeometry.PicardScheme.CurvePicard.Jacobian
+- StacksFrontier.AlgebraicGeometry.PicardScheme.CurvePicard.JacobianPoints
+- StacksFrontier.AlgebraicGeometry.PicardScheme.CurvePicard.JacobianPointGroup
+- StacksFrontier.AlgebraicGeometry.PicardScheme.Jacobian.PicardFunctorRepresentable
+- StacksFrontier.AlgebraicGeometry.PicardScheme.CurvePicard.DegreeZeroDivisibility
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ClassGroupPicardBridge
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ScalarExtensionRootsOfUnity
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ScalarExtensionAffineClassGroup
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ScalarExtensionAffineUnits
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ScalarExtensionAffine
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.ScalarExtensionConstantSheaf
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.TorsionSheavesCurves.CurveCohomologyTheorem
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProper.DevissageChowStep
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.CompletionProper.GrothendieckExistenceProper
+- StacksFrontier.AlgebraicGeometry.FormalGeometry.FiniteAlgebraization.Existence
+- StacksFrontier.AlgebraicGeometry.FundamentalGroup.FiniteEtaleProperHenselianLimit
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperHenselianFirstCohomologyBijective
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ClosedFibreFirstCohomologyInjective
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.AffineClosedInjectiveVanishing
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ClosedFibreProjectiveLineInjective
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ProjectiveLineInjectiveVanishing
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ProperBaseChangeFromAlgClosed
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ProperBaseChangeTheoremUnconditional
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.DerivedProperBaseChange
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleProperVanishing
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.Boundedness
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.BoundednessTorsion
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleDerivedProperBaseChange
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.OpenImmersionBaseChange
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.ProperVanishing
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.Derived
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.CoefficientUniverse
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.ModuleCoefficientUniverse
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.DerivedCoefficientUniverse
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.BoundednessUnbounded
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.Unbounded
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.CompactificationIndependence.UnboundedCoefficientUniverse
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperDirectImageDirectSums
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperProjectionFormula.TorsionPointProjectionFormula
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.ModuleProperBaseChangeUnbounded
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperProjectionFormula.TorsionProjectionFormula
+- StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedTensorHom.InverseImageBaseChangeSquare
+error: build failed
+memguard: lowest available 22332 MB, largest Lean process 2369 MB, 4 s compiling, done
+FAILED StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedLowerShriek.OpenImmersionBaseChange
+FAILED StacksFrontier.AlgebraicGeometry.EtaleCohomology.DerivedTensorHom.InverseImageBaseChangeSquare
+=== stopped by me to read the root failure behind the bad imports (lake output truncated)

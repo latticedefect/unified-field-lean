@@ -120,6 +120,12 @@ Weil.LeanEval.WeilConjectures`), one log per round.
 | 25f | `build_r25f.log` | `InductiveSteps`, `DegreeZero`, `Additivity`, `AffineSpecBaseChange` (agent B) compile |
 | 25g | `build_r25g.log` | two held (`AffinePullbackComparisonCocycle`, `AbelianBaseChangeQuasiIso`): 201 built, 5 failures, all repaired by agent B; the held three repaired by agent A |
 | 25h | `build_r25h.log` | nothing held: 1,232 to build toward `Weil.LeanEval.WeilConjectures`, two at a time |
+| 25i | `build_r25i.log` | AffineSpecComposition held: 42 built; stopped when agent B's repair of it checked clean |
+| 25j | `build_r25j.log` | nothing held: 242 built, 10 failures, all repaired |
+| 25k | `build_r25k.log` | 463 built, 11 failures, all repaired; the runner died on a system file-table overflow (Errno 23) |
+| 25l | `build_r25l.log` | ~40 spurious `bad import` failures from a second file-table overflow; `probe_r25l.log` shows the module builds alone |
+| 25m | `build_r25m.log` | `weil_port_pairs.py` retries a lake call after a file-table overflow: 136 built, 1 failure (CompactSupportSheafCohomologyLinear, repaired) |
+| 25n | `build_r25n.log` | the last 18: **`Weil.LeanEval.WeilConjectures` compiles**, 0 failures |
 
 **State at the wrap-up, 2026-12-28.** 17,781 of the 20,649 port modules compile on our pin; `Weil.LeanEval.WeilConjectures`
 does not yet. The 39 failing files of round 22 and their repair lists are `repair_r19_*`–`repair_r22_*`; the homology agent
@@ -192,3 +198,17 @@ compiles, by walking `weil_conjectures`'s constants through the oleans.
 `WeilConjecturesStatement` uses it only for curves, and `Vendor/Whole/Dec27/WeilCurves/WeilCurves.lean` (commit 5ca644781,
 joins §131) proves that case, for projective curves, from the tree's `RH.P2M.WeilConjectures.weil_conjectures_curves`. This port
 then adds dimension `d ≥ 2` and proper (not only projective) varieties. Tom: "Finish the port".
+
+
+**State, 2026-12-28 23:41.** `Weil.LeanEval.WeilConjectures` and its whole cone (19,587 modules) compile on our pin;
+`LeanEval.AlgebraicGeometry.WeilConjectures.weil_conjectures` prints `propext, Classical.choice, Quot.sound`
+(`Vendor/Whole/Dec28/WeilDischarge/Axioms/WeilDischarge.lean`, `discharge_build.log`). Repairs of rounds 25h-25n, by kind
+(proofs only, each `-- PORT:`): arguments unification no longer finds, named (`quotientCompQhIso`'s category and complex,
+`ΓNatIsoSheafSections`'s site, `Iso.hom_inv_id_app`'s iso and object, the ring of `moduleSpecΓFunctor`/`fromTildeΓ`,
+`Plus.Qh`'s object); instances supplied (`Additive`/`PreservesZeroMorphisms` over `Abelian.toPreadditive`, `IsTorsionFree`,
+`LocallyOfFiniteType` of a closed immersion, `Injective` of injective-object terms); `simpa` split where its closing check
+fails on Hom-type spelling; `homologySequenceδ_naturality` given `T T'`; `@[simps]` lemmas skipped by `dsimp` unfolded by
+hand; the overlapping-instances linter switched off where it times out; heartbeat budgets in TwistNegOneTrace (six at
+800000) and BaseChangeStacking (one at 4000000, a kernel check). Name clashes with the tree, found by the discharge:
+`AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected` (the tree's Prove2me file, reached through WireWeil)
+and root `reprMap` (`Ports/GrhCompact/Lib/Cohomology/Etale/Defs.lean`); so WeilDischarge stays out of `Vendor.lean`.

@@ -80,7 +80,8 @@ theorem isIso_etaleModuleDerivedBaseChange_app_single_of_isIso_smallEtaleDerived
           ((InjectiveObject.ι (EtaleModules.{u, 0} Λ X)).mapCochainComplexPlus.obj L₀)))
         (Y := DerivedCategory.Plus.Q.obj
           ((InjectiveObject.ι (EtaleModules.{u, 0} Λ X)).mapCochainComplexPlus.obj L₀))
-        ((DerivedCategory.quotientCompQhIso _).app _) ≪≫ e⟩⟩
+        ((DerivedCategory.quotientCompQhIso (EtaleModules.{u, 0} Λ X)).app -- PORT: category and complex named
+          ((InjectiveObject.ι (EtaleModules.{u, 0} Λ X)).mapCochainComplexPlus.obj L₀).obj) ≪≫ e⟩⟩ -- PORT: (same)
   refine (NatTrans.isIso_app_iff_of_iso _ e').1 ?_
   obtain ⟨n₁, hn₁⟩ := ((etaleModuleInverseImage.{u, 0} Λ g').mapCochainComplexPlus.obj I).property
   obtain ⟨L₁, _, i, hi⟩ := CochainComplex.Plus.exists_quasiIso_injective

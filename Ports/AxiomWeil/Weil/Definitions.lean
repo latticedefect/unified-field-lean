@@ -100,12 +100,16 @@ section RationalCohomology
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] [Fintype k]
   (f : X.1 ⟶ Spec (.of k)) [IsProper f] (ℓ : ℕ) [Fact ℓ.Prime]
 
+-- PORT: at our pin the proof of `hN` below picks up the section's `[Fintype k]`, which then
+-- PORT: (same) becomes an argument of `rationalCohomology`; upstream it has none (bettiNumber uses it without).
+omit [Fintype k] in  -- PORT: (same)
 /-- `H^ν(X_k̄, ℚ_ℓ) = H^ν_c(X_k̄, ℤ_ℓ) ⊗ ℚ_ℓ` for `X` proper over the finite field `k`, computed
 with the compactification `id_X` and the algebraic closure `AlgebraicClosure k`. A scheme proper
 over a field is noetherian, hence quasi-separated. -/
 @[weil "def_fk401_frobenius_on_rational_cohomology"]
 noncomputable abbrev rationalCohomology (ν : ℕ) : ModuleCat.{u + 1} ℚ_[ℓ] :=
   haveI hN : IsNoetherian X.1 := by
+    clear ‹Fintype k›  -- PORT: keep `[Fintype k]` out of the term (see the comment above)
     have := LocallyOfFiniteType.isLocallyNoetherian f
     have : CompactSpace X.1 :=
       ⟨by simpa using (quasiCompact_iff f).mp inferInstance _ isOpen_univ isCompact_univ⟩

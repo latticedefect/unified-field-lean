@@ -329,6 +329,7 @@ attribute [local instance] neZero_pow_of_fact_prime neZero_natCast_pow
 variable {k : Type u} [Field k] (fX : X.1 ⟶ Spec (.of k)) [NeZero (ℓ : k)]
   {F : LAdicSheaf.{u, u + 1} B X ℓ} (hF : F.IsLisse) (t : GeometricPoint X.1)
 
+set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- **The level-`n` stalk of `F(-1)` is the stalk of `𝓗om(μ_{ℓⁿ⁺¹}, Fₙ)` on Mathlib's site.** -/
 def LAdicSheaf.twistNegOneStalkIso (n : ℕ) :
     finiteLevelStalk B X ℓ (LAdicSheaf.twistNegOne fX hF) t n ≅
@@ -341,6 +342,7 @@ def LAdicSheaf.twistNegOneStalkIso (n : ℕ) :
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).counitIso.app
           (LAdicSheaf.twistNegOneLevel F n))
 
+set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- The germ formula for `Stacks.EtaleCohomology.LAdicSheaf.twistNegOneStalkIso`: the germ of a
 section `σ` of `𝓗om(μ_{ℓⁿ⁺¹}, Fₙ)` at a neighbourhood of the bounded site goes to its germ at the
 same neighbourhood of Mathlib's site. -/
@@ -601,6 +603,7 @@ def LAdicSheaf.twistStalkMap (n : ℕ)
   ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n))
     (LAdicSheaf.twistPairingGen fX t n ((LAdicSheaf.twistNegOneStalkIso fX hF t n).hom a))
 
+set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- The germ formula for `Stacks.EtaleCohomology.LAdicSheaf.twistStalkMap`: on the germ of a
 section `σ` it is the stalk comparison applied to the pairing with `eₙ` of the germ of `σ` on
 Mathlib's site. -/
@@ -627,6 +630,7 @@ def LAdicSheaf.twistSectionCast (n : ℕ) (U : SmallEtale B X.1 X.property)
     ToType ((LAdicSheaf.twistNegOneLevel F n).obj.obj
       (op ((SmallEtale.toEtaleSite B X.1 X.property).obj U))) := σ
 
+set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- The comparison commutes with the transitions, on germs. -/
 theorem LAdicSheaf.stalkTransition_twistStalkMap_germ (n : ℕ) (U : SmallEtale B X.1 X.property)
     (x : (geometricPointFiber B X.1 X.property t).obj U)
@@ -660,6 +664,7 @@ theorem LAdicSheaf.stalkTransition_twistStalkMap_germ (n : ℕ) (U : SmallEtale 
     ((congrArg _ (LAdicSheaf.twistNegOne_transition_app fX hF n U σ)).symm.trans
       (LAdicSheaf.stalkTransition_germ t (LAdicSheaf.twistNegOne fX hF) n U x σ).symm)
 
+set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- **The comparison commutes with the transitions.** -/
 theorem LAdicSheaf.stalkTransition_twistStalkMap (n : ℕ)
     (a : finiteLevelStalk B X ℓ (LAdicSheaf.twistNegOne fX hF) t (n + 1)) :
@@ -707,6 +712,7 @@ theorem LAdicSheaf.twistStalkMap_smul (n : ℕ) (c : ℤ_[ℓ])
   show f ((PadicInt.toZModPow (n + 1) c) • a) = (PadicInt.toZModPow (n + 1) c) • f a
   rw [zmod_smul_eq_val_nsmul, zmod_smul_eq_val_nsmul, map_nsmul]
 
+set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- **The ℓ-adic stalks of `F(-1)` and `F` at `t` are isomorphic**, level by level by the
 comparison of the level stalks. -/
 def LAdicSheaf.twistStalkEquiv :
@@ -731,6 +737,7 @@ section Frobenius
 
 variable (x : X.1) [Finite (X.1.residueField x)]
 
+set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- **The geometric Frobenius on the level stalks of `F(-1)` is `#κ(x)` times that of `F`**, under
 the comparison of the level stalks. -/
 theorem LAdicSheaf.twistStalkMap_finiteLevelStalkEnd (n : ℕ)

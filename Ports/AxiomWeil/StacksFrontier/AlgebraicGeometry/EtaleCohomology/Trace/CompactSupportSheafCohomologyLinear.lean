@@ -61,8 +61,10 @@ private theorem functorLinear_of_map_smul_id {A B E : Type*} [Category A] [Categ
 /-- **The localization `K⁺(C) ⥤ D⁺(C)` is `R`-linear**: the unbounded `K(C) ⥤ D(C)` is, and
 `D⁺(C) ⥤ D(C)` is a faithful inclusion. -/
 theorem plusQh_functorLinear : Functor.Linear R (DerivedCategory.Plus.Qh (C := C)) :=
-  functorLinear_of_map_smul_id R _ DerivedCategory.Plus.ι fun _ a =>
-    (Functor.linear_iff (R := R) DerivedCategory.Qh).mp inferInstance _ a
+  -- PORT: `Plus.Qh` is an `ObjectProperty.lift` at our pin, so unification no longer finds the
+  -- PORT: (same) object of `K(C)`; it is named (`x.obj`)
+  functorLinear_of_map_smul_id R _ DerivedCategory.Plus.ι fun x a => -- PORT: (same)
+    (Functor.linear_iff (R := R) DerivedCategory.Qh).mp inferInstance x.obj a -- PORT: (same)
 
 /-- **The localization `C⁺(C) ⥤ D⁺(C)` is `R`-linear.** -/
 theorem plusQ_functorLinear : Functor.Linear R (DerivedCategory.Plus.Q (C := C)) :=

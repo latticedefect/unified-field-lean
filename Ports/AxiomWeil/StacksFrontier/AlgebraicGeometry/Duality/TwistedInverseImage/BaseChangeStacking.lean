@@ -261,6 +261,7 @@ variable {X' X Y' Y Z' Z : Scheme.{u}} (k : X' ⟶ X) (f' : X' ⟶ Y') (f : X �
     ((DerivedCategory.homologyFunctor Z'.Modules i).obj
       ((derivedPushforward (f' ≫ g')).obj K.obj)).IsQuasicoherent)
 
+set_option maxHeartbeats 4000000 in  -- PORT: heartbeats (the kernel check is slower at our pin)
 /-- **Derived direct image around a vertical stack of two commutative squares, on the
 quasi-coherent derived categories.** `Stacks.Duality.derivedPushforwardSquareIso_vcomp` read on
 the full subcategories of complexes with quasi-coherent cohomology, for a stack along each of

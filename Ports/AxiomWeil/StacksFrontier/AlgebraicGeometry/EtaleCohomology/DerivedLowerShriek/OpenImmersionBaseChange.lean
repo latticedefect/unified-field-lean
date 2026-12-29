@@ -55,7 +55,8 @@ theorem isIso_etaleModuleDerivedBaseChange_of_isOpenImmersion {X Y X' Y' : Schem
           ((InjectiveObject.ι (EtaleModules.{u, w} Λ X)).mapCochainComplexPlus.obj L₀)))
         (Y := DerivedCategory.Plus.Q.obj
           ((InjectiveObject.ι (EtaleModules.{u, w} Λ X)).mapCochainComplexPlus.obj L₀))
-        ((DerivedCategory.quotientCompQhIso _).app _) ≪≫ e⟩⟩
+        ((DerivedCategory.quotientCompQhIso (EtaleModules.{u, w} Λ X)).app -- PORT: category and complex named
+          ((InjectiveObject.ι (EtaleModules.{u, w} Λ X)).mapCochainComplexPlus.obj L₀).obj) ≪≫ e⟩⟩ -- PORT: (same)
   refine (NatTrans.isIso_app_iff_of_iso _ e').1 ?_
   obtain ⟨n₁, hn₁⟩ := ((etaleModuleInverseImage.{u, w} Λ g').mapCochainComplexPlus.obj I).property
   obtain ⟨L₁, _, i, hi⟩ := CochainComplex.Plus.exists_quasiIso_injective

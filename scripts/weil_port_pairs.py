@@ -9,7 +9,7 @@ not retried. Every call is appended to the log.
 
 Usage (repository root): /opt/homebrew/bin/python3 -I scripts/weil_port_pairs.py <log> [held substring,held substring,...]
 """
-import collections, os, re, subprocess, sys
+import collections, os, re, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'Ports', 'AxiomWeil')
@@ -27,7 +27,7 @@ def cone(top):
         m = st.pop()
         if m in mods or not os.path.exists(path(m, SRC, '.lean')):
             continue
-        mods[m] = IMP.findall(open(path(m, SRC, '.lean'), encoding='utf-8').read(40000))
+        mods[m] = IMP.findall(open(path(m, SRC, '.lean'), encoding="utf-8").read())
         st += mods[m]
     return {m: [d for d in ds if d in mods] for m, ds in mods.items()}
 
@@ -76,9 +76,19 @@ def main():
         for m in batch:
             pending.remove(m)
         cmd = ['sh', 'scripts/memguard.sh', '1500', '0', '7200', 'lake', 'build', *batch]
-        r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        for attempt in range(4):
+            r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+            out = r.stdout + r.stderr
+            # 2026-12-28: the system file table overflowed twice during a lake call (ENFILE); lake then reports
+            # `bad import` for modules whose oleans are fine. Retry such a call after a pause.
+            if r.returncode == 0 or not ('file table overflow' in out or 'Too many open files' in out):
+                break
+            with open(log, 'a', encoding='utf-8') as h:
+                h.write(f'=== file table overflow during {" ".join(batch)}; retry {attempt + 1} in 60 s\n')
+            time.sleep(60)
         with open(log, 'a', encoding='utf-8') as h:
-            h.write(f'--- {" ".join(batch)}\n' + r.stdout[-20000:] + r.stderr[-4000:])
+            head = r.stdout[:8000] + '\n[...]\n' if len(r.stdout) > 28000 else ''
+            h.write(f'--- {" ".join(batch)}\n' + head + r.stdout[-20000:] + r.stderr[-4000:])
             for m in batch:
                 ok = built(m)
                 done += ok
