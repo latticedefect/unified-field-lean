@@ -574,6 +574,12 @@ and the flow collapses doubly exponentially (`near_conv`, `near_mkIter`). Agains
 steps into the collapse is false (`eventually_not_purer_chain`, `not_wilsonDescent_of_mass`). Between the entry and the crossover
 the box needs PatchGap's slab-loss forgetting in a form that does not see the volume.
 
+That form is now proved. PatchGap's forgetting saw the volume only because it changed the whole first slice at once; one link at a
+time its constant is `2c⁻²` (`slab_forget_one`). DoublingDefect's box chain needs nothing from Dobrushin but a forgetting rate
+(`trace_doubling_gen`, `defB_le_of_forget`), and the slab with both ends held supplies one from the losses of its cells
+(`endForget_of_endLoss`). So slab losses with `2δt + 4δs < 1` make the box pure (`eventually_defB_small_of_endLoss`), and the descent
+can stop at that criterion. What is left is to compute those losses, with the last slice frozen, for the weights near the crossover.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

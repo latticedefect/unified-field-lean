@@ -1330,6 +1330,11 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   from constant; a step sends `ε` to `2¹⁷ε⁴`); `not_purer_chain_of_mass`, `eventually_not_purer_chain`, `not_wilsonDescent_of_mass` (every long chain into the collapse is false for a theory with a
   finite mass, named). NOT REACHED: the box at influence up to `1/4`. The tree's box bound is Dobrushin's, `τ(12 + s + 1/s) < 1`; PatchGap's slab loss has a forgetting constant of the whole slice. The
   missing statement is a local slab-loss forgetting. Open: `Purer` above the crossover, that estimate, the compression.
+- **YM, the slab-loss forgetting made local** (Tom: "Local slab-loss forgetting"; `Vendor/Whole/Dec29/YMLight/{PatchLocal, PatchEnds}.lean`, 24 theorems, standard axioms).
+  PROVED: `slab_forget_one` (one link of the first slice moves the mean by at most `2c⁻² r⁻¹ ‖a‖ r^{n+1}`, volume-free), `slab_forget_poly` (any change, `3L³` times that), `trace_doubling_gen`,
+  `defB_le_of_forget` (the box from any forgetting rate of the slab with the last slice held), `endForget_of_endLoss` (that rate from slab losses with both ends held, by `cov_decay`),
+  `eventually_defB_small_of_endLoss` (losses with `2δt + 4δs < 1` make the box pure), `uniformGap_of_steps_endLoss` (the descent stops at the slab-loss criterion). Open: `EndLoss`, the
+  losses with the last slice frozen, for the stopped weights between the entry and the crossover.
 
 - FIX (Tom: "i'm concerned we havne't been updateding the dag and state here properly"). The statement graph had stood still since 23 December: 3,993 modules with
   about 56,800 theorems were not on it, and it had no edge into the ports, so `RH.generalized_riemann_hypothesis` was drawn as resting on nothing. The full

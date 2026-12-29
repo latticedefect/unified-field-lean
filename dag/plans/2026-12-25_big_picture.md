@@ -6461,3 +6461,14 @@ port) makes every moment finite, and `throat_spectral_gamma` is the Fourier tran
 
 **What it says.** On all four rungs of the ladder of number systems the tower, the Kerr factor's Gamma measure, its Gauss nodes and its
 amplituhedron point are one object.
+
+
+### 10.271 The 29th: the slab-loss forgetting made local
+
+Tom: "Local slab-loss forgetting". `Vendor/Whole/Dec29/YMLight/{PatchLocal, PatchEnds}.lean` (24 theorems, standard axioms; join 267).
+
+PatchGap's forgetting saw the volume only because it changed the whole first slice at once. Changed one link at a time, its constant is `2c⁻²`
+per link (`slab_forget_one`), and any change costs a factor `3L³` (`slab_forget_poly`). DoublingDefect's box chain needs nothing from Dobrushin but a
+forgetting rate (`trace_doubling_gen`, `defB_le_of_forget`). The slab-loss forgetting with both ends held supplies one, from the losses of the cells
+(`end_forget_one`, `endForget_of_endLoss`). So slab losses with `2δt + 4δs < 1` make the box pure (`eventually_defB_small_of_endLoss`), and the
+descent can stop at that criterion. Left: the losses of the stopped weights with the last slice frozen, `EndLoss`.
