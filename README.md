@@ -10,7 +10,7 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
 [the notebook](https://latticedefect.github.io/unified-field-lean/notebook.html) ·
 [what is new](https://latticedefect.github.io/unified-field-lean/dec28.html)
 
-**On this page:** [Milestones](#milestones) · [Where it stands](#where-it-stands) · [The idea](#the-idea) · [What is new here](#what-is-new-here) ·
+**On this page:** [Milestones](#milestones) · [Proved, conditional, to compile](#proved-conditional-and-to-be-compiled) · [Where it stands](#where-it-stands) · [The idea](#the-idea) · [What is new here](#what-is-new-here) ·
 [What is open](#what-is-open) · [Check it yourself](#check-it-yourself) · [Where things are](#where-things-are) · [Built on](#built-on)
 
 ## Milestones
@@ -28,19 +28,31 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    weak coupling, on a fixed twisted torus with one unit of 't Hooft flux, SU(2) has one gap for every long side (`RH.TwistedTorus.twisted_torus_gap`).
    At strong coupling the lightest glueball weighs four links for every SU(N), and the confining string one quark link per unit of length, from both
    sides, with one `β₀` for every `N ≥ 3` (`RH.ClosedLine.FullStep.mass_four_links`, `RH.ColourClimb.string_two_sides`, `tension_all_N`).
-3. **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
+3. **Hecke waves: the quantum states of a universe near its singularity.**
+   - A space-time with two commuting symmetries carries a torus; its covers of degree `p` are again solutions of Einstein's equations, `log p` earlier in
+     time, and summing a wave over them is the Hecke operator at `p`; over all covers it is the wave times its `L`-function
+     (`RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp`, `wave_cover_sum`).
+   - The Laplacian of the modular table has a complete basis of Hecke waves, all with `Re s = ½` (`RH.GravityLaw.WaveBasis.exists_waveBasis`), counted by
+     Weyl's law with an explicit error (`RH.GravityLaw.WeylLaw.table_weyl_law`); odd Hecke–Maass waves exist (`RH.BilliardBound.exists_hecke_wave`), and
+     none has the `L`-function of a pair of shifted zeta functions (`RH.BilliardBound.HeckeWave.no_eisenstein`).
+   - No zero of a wave's `L`-function on the edge of its strip (`RH.GravityLaw.Root.waveEdge`); no mass escapes into the cusp, uniformly, Soundararajan's
+     theorem (`RH.GravityLaw.NoEscapeProof.noEscape`); the completed symmetric-square `L`-function of every odd wave is entire, by Shimura's integral
+     (`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`), with Gauss's sign of the quadratic Gauss sum at every odd prime on the way (`gaussSign`).
+   - The local factors of an odd wave never glue to one global character, an answer to a question of Hartnoll and Yang
+     (`RH.BilliardBound.HeckeWave.no_global_character`).
+   - A wave that satisfies Ramanujan's bound is fixed by its densities at the primes, as a molecule by its density of electrons
+     (`RH.DensityFunctional.hohenberg_kohn`).
+   - The whole chain, from Einstein's vacuum equations near a singularity to the billiard on `PGL₂(ℤ)\ℍ` and its complete basis of waves, is one
+     theorem of 45 clauses with no hypothesis (`RH.GravityLaw.Root.RootI`).
+4. **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
    (`RH.DensityFunctional.sign_eq_neg_one_pow_rank`); `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite (`curveL_one_ne_zero_iff_finite`); Szpiro's and
    Hall's conjectures and Lang's lower bound for the height, from abc and Alpöge's implications (`RH.FourRows.szpiro_of_abc`, `hall_of_abc`,
    `lang_of_abc`). The zeta function of every elliptic curve over ℚ, built from its point counts, has its zeros on `Re s = ½` and `3/2` and its poles on
    `Re s = 1`, of order `rank + 1` at `s = 1`, and one more simple pole at `s = 2`, which the statement as Baez gives it leaves out
    (`RH.CurveZeta.zeros_on_lines`, `pole_one`, `pole_two`).
-4. **Classical theorems in the kernel, number theory.**
+5. **Classical theorems in the kernel, number theory.**
    - Ogg's theorem: the supersingular `j`-invariants all lie in `𝔽_p` exactly at the primes dividing the order of the Monster (`RH.OggTheorem.ogg`).
    - Hardy's theorem: infinitely many zeros of `ζ` on the critical line (`RH.Hardy.hardy_zeta`).
-   - Soundararajan's theorem: no mass of a Hecke–Maass wave escapes into the cusp of the modular surface, uniformly
-     (`RH.GravityLaw.NoEscapeProof.noEscape`); and the completed symmetric-square `L`-function of every odd wave of level one is entire, by Shimura's
-     integral (`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`), with Gauss's sign of the quadratic Gauss sum at every odd prime on the way
-     (`gaussSign`).
    - Ramanujan's and Kolberg's congruences for `τ`, from Ramanujan's differential equations; with them Lehmer's `τ(p) ≠ 0` at every prime outside three
      residue classes modulo `151653648384000`, and at every prime below `3.96 × 10¹⁴`, with no value of `τ` computed (`RH.LehmerClasses.tauZ_kolberg_mod`,
      `tau_ne_zero_of_not_inResidualClasses16384`, `lehmer_lt_396156469247999`).
@@ -60,15 +72,15 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      `cycles_million`).
    - Ghys's theorem for the cosmological billiard: a closed orbit, as a knot in the three-sphere, links the trefoil by the alternating sum of its eras'
      lengths, the Rademacher function of its matrix (`RH.GhysLink.ghys`, `RH.DedekindSum.ghys_dedekind`).
-5. **Classical theorems in the kernel, physics.**
+6. **Classical theorems in the kernel, physics.**
    - The Kerr metric solves Einstein's vacuum equations (`RH.GravityLaw.KerrVacuum.kerr_isVacuum`); Hawking's radiation from it, with neither of its
      two relations assumed (`RH.GravityLaw.Bogoliubov.hawking_metric`); the first law of its horizon, every quantity taken from the metric
      (`RH.GravityLaw.Horizon.first_law_of_metric`).
    - Mode stability of the Kerr black hole below extremality for scalar waves, at every real frequency other than `0` and `mΩ₊`
      (`RH.GravityLaw.Greybody.hole_noMode_all`).
-   - Weyl's law on the modular surface, with an explicit error term (`RH.GravityLaw.WeylLaw.table_weyl_law`).
    - Penrose's theorem of 1959: a moving sphere still looks round, because a change of observer moves the sky by a Möbius map
      (`RH.PenroseSky.ball_stays_round`).
+   - Boyle and Turok's universe over complex time is twisted exactly when it never turns (`RH.TwistedTime.twisted_iff_never_turns`).
    - Gauss's linking integral of two closed curves is a whole number, also with corners; it jumps by one when the curves cross cleanly, and it is half the
      signed crossings of a drawing; any two circles of Hopf's fibration link once (`RH.HopfLink.gauss_whole`, `RH.HopfLink.Crossing.jump`,
      `RH.HopfLink.crossing_half`, `RH.HopfLink.hopf_linked`).
@@ -76,7 +88,7 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      `flips_four`, `RH.AmplituhedronParity.consecutiveFlips`).
    - The Tomboulis–Yaffe inequality for every gauge group with a scalar centre element (`YangMills.KanazawaEndgame.tomboulis_yaffe`); the published
      closing step fails for the quaternion group, and the proof here stops one doubling earlier.
-6. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
+7. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
    and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
    its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
    the critical line for `ζ`. Proved on it:
@@ -85,11 +97,15 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      Conjectures' Li and Weil criteria are doors with neither direction using the proof of the Riemann hypothesis (`li_criterion_door`,
      `weil_positivity_criterion_door`);
    - `ℤ²`, `D₄`, `E₈` and the Barnes–Wall lattices in 16 and 32 dimensions are one lattice doubled four times (`RH.DoublingLadder.doubling_ladder`);
-   - Einstein's equations near a singularity give the billiard on `PGL₂(ℤ)\ℍ`, whose quantum states are the Hecke waves: 45 clauses, no hypothesis
-     (`RH.GravityLaw.Root.RootI`);
-   - an answer to a question of Hartnoll and Yang: the local factors of an odd Hecke wave never glue to one global character
-     (`RH.BilliardBound.HeckeWave.no_global_character`).
-7. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
+   - the supersingular networks spread out by Serre's law at every prime `ℓ`, and obey Ramanujan's bound at every prime level
+     (`RH.PastExtremal.EntryMult.serreMoments_supersingular`, `RH.PastExtremal.every_level_root`);
+   - one root for both open targets: every state above the vacuum is past extremal, which is Ramanujan's bound for the waves and the mass gap for the
+     lattice (`RH.PastExtremal.rp_iff_root`, `uniformGap_iff_root`);
+   - the rank of an elliptic curve over ℚ is read off the densities at the primes: their product vanishes at the centre to order `rank + 1`, and the
+     ground state of all of them is at `σ = ½` (`RH.DensityFabric.curve_density_product`, `ground_state_at_critical_line`);
+   - a black hole in anti-de Sitter space held at a temperature remembers its phase exactly on the band between Ramanujan's bound and the trivial
+     eigenvalue (`RH.Hysteresis.band_eq`).
+8. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
    (`RH.PrimesInAP.psiAP_bound_uniform`); the same in every number field, `|ψ_K(x) − x| ≤ C √x log² x` (`RH.NFExplicit.psiBoundK_all`); square-root cancellation in the Frobenius traces of every elliptic curve over ℚ
    (`RH.CurveExplicit.curve_trace_sum_bound`); Mills' theorem, with Mills' constant (`RH.FormalConjectures.mills_exists`, `mills_exists_least`); and
    Formal Conjectures' Fermat–Catalan, Darmon–Granville, Beal, Erdős 393 and Erdős 977 for factorials, word for word as they state them
@@ -97,6 +113,40 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
 
 The large inputs are others' proofs, credited in [Where it stands](#where-it-stands) and [Built on](#built-on); the argument, the statements and the joins
 are this project's. Its own theorems have been checked by Lean and by nobody else.
+
+## Proved, conditional, and to be compiled
+
+**Proved outright**, on the three standard axioms with no hypothesis left and nothing open underneath: everything in [Milestones](#milestones) and in
+the two tables of [Where it stands](#where-it-stands).
+
+**Conditional.** An input is open, or is published and not in Lean.
+
+| Result | What it still needs | Lean |
+|---|---|---|
+| The Yang–Mills gap in the continuum, which the Millennium problem asks for | no zeros of the boxes' partition functions past `β = 11/25` and the rate of the box past it, equivalently one box at large `β`; with ym_gap's door, existence with a mass gap at SU(3) | `RH.ZeroFree.NoZeros`, `RH.ZeroFree.RunBound`, `RH.OneBox.SmallBox` |
+| Root I's waves and its many points | Ramanujan's bound for the waves, their zeros on the line, Lindenstrauss's limits (published), the continuum of points | `RH.GravityLaw.Root.RootIInputs`: `RamanujanPetersson`, `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` |
+| Quantum gravity on a whole circle, Root II | a statement, repaired twice, not known to be satisfiable | `RH.GravityLaw.Root.RootII`, `RH.GravityLaw.RootIILimit.RootIIRen` |
+| Deligne's bound for `τ`, from the Weil side | the occurrence of `Sym¹⁰` in the cohomology of a variety, and the tower identity | `RH.WeilDischarge.Sym10Occurs`, `RH.TowerCancellation.TowerLefschetz` |
+| Tunnell's criterion for every squarefree `n` | the vanishing half of Tunnell's formula, which needs Waldspurger's formula (published, not in Lean) | `RH.CongruentNumber.TunnellVanishing` |
+| The Riemann hypothesis for `GL_n`, on OpenAI's pole theorem | the occurrence in cohomology: Harris–Taylor, Shin, Caraiani (published, not in Lean) | `RH.GLnPolarized.WeilRoots.InCohomology` |
+| Sato–Tate for the quaternion angles, and Deligne's bound for the forms of level 2 | the forms in cohomology; their other input, the Weil conjectures, is in the next table | `RH.HurwitzWeil.FormsInCohomology` |
+| Artin's primitive root conjecture | Hooley's argument of 1967; its hypothesis is proved here | `RH.FormalConjectures.hooleyHypothesis` |
+| One shtuka over ℚ at every rank | two inputs at rank 16 | `RH.GluedGenus.CountCL`, `RH.Rank16Holonomy.DeligneDelta` |
+| The value of Mills' constant, `1.3063778838…` | an explicit constant in the square-root error of `θ` | `RH.PrimeErrors.theta_sharp` |
+| The size of the truncated product of the densities at the centre | the deep Riemann hypothesis there | `RH.DensityFabric.DeepRHCentre` |
+| The Collatz conjecture | both halves: no other cycle, no divergent orbit | `RH.Collatz.CollatzConjecture` |
+
+**Proved elsewhere, to be compiled or imported here.**
+
+| Result | Where it stands | Lean |
+|---|---|---|
+| Birch and Swinnerton-Dyer's leading coefficient (OpenAI, 25 December) | their statement word for word as a named hypothesis, the modules of their proof not built; with it the `L`-function fixes the order of Ш | `RH.StrongBSD.StrongBSD`, `RH.StrongBSD.sha_eq_of_continues` |
+| The Cassels–Tate pairing for every elliptic curve over ℚ (OpenAI) | named, not compiled | `RH.StrongBSD.CasselsTatePairing` |
+| The Tate–Shafarevich group is finite, for every abelian variety over ℚ and over every number field (OpenAI) | in the port's source; its module is not compiled here (3,674 of the release's Birch and Swinnerton-Dyer modules are) | `OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Relative.sha_finite`, `sha_finite_numberField` |
+| The Weil conjectures in every dimension (AxiomMath) | compiled, 19,587 modules, but not imported by `Vendor.lean` because two names clash; imported, they discharge the Weil-conjectures hypothesis wherever it appears | `RH.WeilDischarge.weilConjectures` |
+| Erdős problems 145, 672 and 978, part (i) of 208, 367 and 935, and Büchi's and Goormaghtigh's problems (Alpöge, project 05) | about 904 modules past the 2,254 compiled here; Erdős–Ulam needs projects 03 and 08 | — |
+| The existence of Yang–Mills theory on `ℝ⁴` (OpenAI) | its lattice and statement compiled here; the proof in its own package, on Lean 4.32 | `RH.OpenaiLawBridge` |
+| Lindenstrauss's theorem on the classical limit of the waves | published; here as a statement | `RH.GravityLaw.ClassicalLimit.LimitsAreArea` |
 
 ## Where it stands
 
