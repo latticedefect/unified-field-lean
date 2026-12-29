@@ -7156,7 +7156,7 @@ Tom: "Prove Gauss's integral is always a whole number". `Vendor/Whole/Dec28/Hopf
 
 **Whose it is.** Gauss's (1833) and Dirac's (1931). The proof by a phase is the integrality of the first Chern number of the Hopf bundle pulled back to the torus, written without bundles.
 
-**Triviality, and what it does not say.** The curves are any two of class `C¹` with period `2π`; nothing about their shape is used but that they do not touch. **Check.** Two bent loops on the page, 27 positions: the sum misses a whole number by at most `10⁻⁵`, and it is the count of signed crossings. **Not here:** the jump by one at a crossing; curves with corners; that equal numbers mean the curves can be pulled into each other, which is false.
+**Triviality, and what it does not say.** The curves are any two of class `C¹` with period `2π`; nothing about their shape is used but that they do not touch. **Check.** Two bent loops on the page, 27 positions: the sum misses a whole number by at most `10⁻⁵`, and it is the count of signed crossings. The jump by one at a crossing is section 222. **Not here:** curves with corners; that equal numbers mean the curves can be pulled into each other, which is false.
 
 ## 221. Mertens' second and third theorems, with the constant γ through ζ near 1; Mertens' product discharged at the centre, so the deep form alone gives the truncated density product's rank + 1, 2026-12-28
 
@@ -7173,3 +7173,18 @@ Tom: "Prove Mertens" (and, mid-turn, "deep rh for l function should be avaliabel
 
 **Triviality, and what it does not say.** Classical mathematics brought into the tree, in the standard route: Mertens' first theorem is the port's, the second is Abel's summation, the constant comes through `ζ(1 + ε)` and `Γ'(1)`. No hypothesis remains in `mertens_product`. The deep form `DeepRHCentre` is still open and is not touched.
 
+## 222. The linking number changes by exactly one when two curves cross, 2026-12-28
+
+Tom: "Prove the total jumps by one when they cross". `Vendor/Whole/Dec28/HopfLink/TwoWires.lean`, `NearCrossing.lean`, `Crossing.lean`, `Rings.lean`, `RH.HopfLink`, 11 more theorems in `Axioms.lean`, standard, built under memguard. Shown in picture 7 of the Turok page (green dots).
+
+**What was there.** `gaussLink`, `deform` (218), `gauss_whole` (220).
+
+**In Lean.**
+- `corner`, `corner_x`, `edge_y`, **`wires_exact`** (Gauss's integral of two straight wires over a square, in closed form), **`two_wires`** (its limits `±2π`).
+- `W_close`, `taylor_at`, **`near`** (the elements of the curves and of the straight wires differ by at most `C/ρ`).
+- `link_const`; `Crossing`, `speed`; `Crossing.value`, `Crossing.rest_bound`, **`Crossing.rest_limit`**, **`Crossing.jump`**, `Crossing.jump_one`.
+- `rings_cross`, `rings_apart` (far apart the number is whole and less than one), **`rings_linked`**.
+
+**What it teaches.** The element is of the order `1/ρ²` and the correction for the bend `1/ρ`; over a surface the first is just not integrable and the second is. So all of the jump comes from the straight wires, and it is half the sky twice, `4π`. With 220 this gives the way to compute a linking number: pull the curves apart and count the crossings with their signs.
+
+**Triviality, and what it does not say.** The jump is not put in: `Crossing` says only where the curves touch, and `speed ≠ 0` that they do so cleanly. `rings_cross` shows that the hypotheses can be met. **Check.** The closed form against its derivatives, and its limits, at random `a, b, c`; the integral of the two rings at `s = ±½`: `−1.000` and `0.000`. **Not here:** a contact that only grazes; several contacts at one moment; curves of class `C¹`.

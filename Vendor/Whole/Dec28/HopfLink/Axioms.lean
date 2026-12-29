@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec28.HopfLink.LightLink
 import Vendor.Whole.Dec28.HopfLink.WholeNumber
+import Vendor.Whole.Dec28.HopfLink.Rings
 
 /-! The axioms of the linking of Hopf's circles (`RH.HopfLink`). -/
 
@@ -26,3 +27,14 @@ import Vendor.Whole.Dec28.HopfLink.WholeNumber
 #print axioms RH.HopfLink.circ_deriv
 #print axioms RH.HopfLink.gauss_whole
 #print axioms RH.HopfLink.gaussLink_symm
+#print axioms RH.HopfLink.wires_exact
+#print axioms RH.HopfLink.two_wires
+#print axioms RH.HopfLink.near
+#print axioms RH.HopfLink.link_const
+#print axioms RH.HopfLink.Crossing.value
+#print axioms RH.HopfLink.Crossing.rest_limit
+#print axioms RH.HopfLink.Crossing.jump
+#print axioms RH.HopfLink.Crossing.jump_one
+#print axioms RH.HopfLink.rings_cross
+#print axioms RH.HopfLink.rings_apart
+#print axioms RH.HopfLink.rings_linked

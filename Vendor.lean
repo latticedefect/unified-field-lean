@@ -15589,6 +15589,10 @@ import Vendor.Whole.Dec28.HopfLink.GaussLink
 import Vendor.Whole.Dec28.HopfLink.LightLink
 import Vendor.Whole.Dec28.HopfLink.Monopole
 import Vendor.Whole.Dec28.HopfLink.WholeNumber
+import Vendor.Whole.Dec28.HopfLink.TwoWires
+import Vendor.Whole.Dec28.HopfLink.NearCrossing
+import Vendor.Whole.Dec28.HopfLink.Crossing
+import Vendor.Whole.Dec28.HopfLink.Rings
 import Vendor.Whole.Dec28.GhostField.GhostField
 import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
 import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin

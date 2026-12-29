@@ -133,6 +133,10 @@ NAMEFILE = {
     'dirac_string': 'Dec28/HopfLink/Monopole',
     'gauss_whole': 'Dec28/HopfLink/WholeNumber',
     'gaussLink_symm': 'Dec28/HopfLink/WholeNumber',
+    'two_wires': 'Dec28/HopfLink/TwoWires',
+    'jump': 'Dec28/HopfLink/Crossing',
+    'jump_one': 'Dec28/HopfLink/Crossing',
+    'rings_linked': 'Dec28/HopfLink/Rings',
     # Turok's recent papers
     'kasner_not_free': 'Dec18/TurokCmHartnollMp/TurokRecent', 'mirror_coordinate': 'Dec18/TurokCmHartnollMp/TurokRecent',
     'mirror_period': 'Dec18/TurokCmHartnollMp/TurokRecent', 'mirror_radial': 'Dec18/TurokCmHartnollMp/TurokRecent',

@@ -23,11 +23,14 @@
 -- module Vendor/Whole/Dec27/CMTorus/JInvariant.lean 3d59d97517d0ac3f
 -- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
 -- module Vendor/Whole/Dec28/GhostField/GhostField.lean f958b0bb5091bdc1
+-- module Vendor/Whole/Dec28/HopfLink/Crossing.lean c910f4d286e26fb4
 -- module Vendor/Whole/Dec28/HopfLink/Deform.lean 21d80b3dfaaa9810
 -- module Vendor/Whole/Dec28/HopfLink/GaussLink.lean 693edb3157c3918b
 -- module Vendor/Whole/Dec28/HopfLink/LightLink.lean 3ec1a957da5c2252
 -- module Vendor/Whole/Dec28/HopfLink/Linked.lean 72281a5256db580a
 -- module Vendor/Whole/Dec28/HopfLink/Monopole.lean d4af93108617d73e
+-- module Vendor/Whole/Dec28/HopfLink/Rings.lean d9b74f989424d2fe
+-- module Vendor/Whole/Dec28/HopfLink/TwoWires.lean 11f90d67da2bcc75
 -- module Vendor/Whole/Dec28/HopfLink/WholeNumber.lean bdad5bf7b38a1025
 -- module Vendor/Whole/Dec28/LandenJoin/LandenJoin.lean e4e3a6632c5db1f6
 -- module Vendor/Whole/Dec28/RadiationEntropy/ExactEnergy.lean e9298d8cd618526c
@@ -175,6 +178,10 @@
 'RH.HopfLink.dirac_string' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HopfLink.gauss_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HopfLink.gaussLink_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.two_wires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.Crossing.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.Crossing.jump_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HopfLink.rings_linked' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.phi4_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.phi4_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -210,4 +217,4 @@
 'RH.WallLattice.parabolic_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseTiles.inflate_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 22219 MB, largest Lean process 2420 MB, 2 s compiling, done
+memguard: lowest available 16129 MB, largest Lean process 2680 MB, 1 s compiling, done

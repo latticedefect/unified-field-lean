@@ -626,7 +626,16 @@ misses it (`exists_free`), and round the curve the potentials of two strings hav
 (`dirac_string`), because half their difference is the angle of a complex number that is never zero (`string_moves`, `normSq_Gs`) and a closed
 curve turns a whole number of times (`winding`). So the phase `e^{i circ/2}` of a charge carried round the first curve does not depend on the string.
 When the pole goes once round the second curve the phase changes at the rate of Gauss's inner integral (`circ_deriv`) and comes back. The theorem is
-classical. Not here: that the number jumps by one when the curves cross; curves with corners.
+classical. Not here: curves with corners.
+
+**When two curves pass through each other the number changes by exactly one.** Two closed curves of class `C²` move and touch once, in one point, with
+the directions `a` and `b` there and the speed `c` of the first against the second. If `c · (a × b) ≠ 0`, the linking number after the crossing minus the
+one before is its sign (`Crossing.jump`, `Crossing.jump_one`). `4π` times the linking number is the integral for two straight wires and a rest
+(`Crossing.value`). The integral for straight wires over a square is an alternating sum of four arctangents (`wires_exact`) and goes from `−2π` to `2π`
+(`two_wires`): the directions from one wire to the other fill half the sky, and then the other half. The element of the rest is at most a constant over the
+distance from the crossing (`near`), which can be integrated, so the rest is continuous (`Crossing.rest_limit`). Between crossings the number is constant
+(`link_const`). Two rings, one standing upright on the other, have the number `0` before they cross and `−1` after (`rings_apart`, `rings_linked`). Not
+here: a contact that only grazes; several contacts at one moment.
 
 For a massless spinor Weyl's equation in flat space is Dirac's on the sphere, with the logarithm of the distance as the time
 (`weyl_iff_dirac`). Weyl's operator takes the spinors of one degree onto those of the degree below, because the Laplacian is onto, so there
