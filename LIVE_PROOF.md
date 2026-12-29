@@ -1302,6 +1302,11 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   both sides and is extensive, so `K n⁴ ≥ 43` and `K n⁴ < 1/1280` is out of reach. With `log Z = vac + fluct` at the passage and the vacuum decay kept, `cubeDefect(ℓn) ≤ 32B/n + 16 n⁴ ε(n)`
   (`cubeDefect_le_of_split`), so a fluctuation rate `ε` with `n⁴ ε(n) → 0` gives a box of fixed physical size (`physicalBox_of_split`), `ChainOpen₃`, and with Tom's door existence with a
   mass gap at SU(3) (`ym_mass_gap_su3_of_fluctuation`). The open input is that rate: the blocked theory's finite-size correction at the passage, its own gap.
+- **YM, the descent chain** (Tom: "Descent chain. Reduce it to ≤ 4P+8 log P+36 Migdal–Kadanoff steps from P to the proved strong-coupling gap"; `Vendor/Whole/Dec29/YMLight/Descent.lean`,
+  standard axioms, 10 s). For SU(2), from a plaquette weight with curvature bound `P` at the passage: `near_of_peak` (`Peak K ω → Near (Kπ²) ω`, from `peak_osc`), `descentSteps_le` (at most
+  `4P + 8 log P + 118` steps to `K ≤ 2⁻²¹`; CurvatureBite's 36 reach the weight's own gap region `K ≤ 1/75`, SameTable's box test needs the flat end, 82 more), `descent_flat` (`defB ≤ 1/100`
+  on the box `2`), `boxDefect_le_of_descent`, `physicalBox_of_descent` (box of side `ℓ·2^{n+1}`, bounded physical size), `physical_gap_of_descent`. Open: `PassageDescent`'s comparisons,
+  the junction (their blocked theory against a plaquette weight with curvature `P`) and `Purer` at each step (ym_gap's `CompressionAt`; `D_sandwich_sharp` rules out two-sided bond moving).
 
 - FIX (Tom: "i'm concerned we havne't been updateding the dag and state here properly"). The statement graph had stood still since 23 December: 3,993 modules with
   about 56,800 theorems were not on it, and it had no edge into the ports, so `RH.generalized_riemann_hypothesis` was drawn as resting on nothing. The full

@@ -94,4 +94,11 @@
 'RH.YMLight.chainOpen₃_of_fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.ym_mass_gap_su3_of_fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physical_gap_of_fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.near_of_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.descentSteps_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.clock_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.descent_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.boxDefect_le_of_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.physicalBox_of_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.physical_gap_of_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
 memguard: lowest available 31447 MB, largest Lean process 5317 MB, 5 s compiling, done

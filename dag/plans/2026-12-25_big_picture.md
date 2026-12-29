@@ -6385,3 +6385,11 @@ Tom: "Read their constant", "Fluctuation input". Their cube constant is `2B + (l
 part's `n⁻⁵` kept, gives `cubeDefect(ℓn) ≤ 32B/n + 16 n⁴ ε(n)` (`cubeDefect_le_of_split`). If the fluctuation part settles faster than `n⁻⁴`, one coarse side
 fixed independently of `β` gives a box of bounded physical size (`physicalBox_of_split`), and with Tom's door existence with a mass gap at SU(3)
 (`ym_mass_gap_su3_of_fluctuation`). The input is a decay, the blocked theory's own gap at the passage.
+
+### 10.264 The 29th: the descent chain from the passage
+
+Tom: "Descent chain". `Vendor/Whole/Dec29/YMLight/Descent.lean` (7 theorems, standard axioms, 10 s; join 255). For SU(2), from a plaquette weight with
+curvature bound `P` at the passage, at most `4P + 8 log P + 118` Migdal–Kadanoff steps reach the flat end `K ≤ 2⁻²¹`, where the box defect is below
+`1/100` (`descentSteps_le`, `descent_flat`); CurvatureBite's 36 reach the weight's own gap, the box test needs 82 more. With SameTable's chain, one comparison at
+the junction and one at each step give a box of bounded physical size and a gap in physical units (`physicalBox_of_descent`, `physical_gap_of_descent`).
+From the bare coupling the count grows like `4β` and outruns asymptotic freedom; from the passage it is fixed. Open: the comparisons.

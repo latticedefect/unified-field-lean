@@ -7974,3 +7974,22 @@ From join 253: their constant's only decaying part is `2B/n⁵` (`vacuumGain`, `
 **What it teaches.** With the vacuum decay kept, nothing about the size of a constant is asked. A decay is asked: the fluctuation free energy per block settling faster than `n⁻⁴` between two tori. `e^{−cn}`, the finite-size correction of a theory with a gap, is far inside that. At the passage the running coupling is still weak, so the input is the blocked theory's own gap there, the tree's theory at `bar`.
 
 **Triviality.** `cubeDefect_le_of_split` is algebra on the split, `exists_coarse_side` a limit along the multiples of `q`, the rest the chain. `Split` and `VacuumDecay` are their construction read on our `boxZ` (named, not built); `FluctuationDecay` is open.
+
+## 255. The descent chain from the passage: at most `4P + 8 log P + 118` Migdal–Kadanoff steps to the flat end, for SU(2), 2026-12-29
+
+Tom: "Descent chain. Reduce it to ≤ 4P+8 log P+36 Migdal–Kadanoff steps from P to the proved strong-coupling gap".
+Lean: `Vendor/Whole/Dec29/YMLight/Descent.lean`, `RH.YMLight`, 7 theorems with `#print axioms`, standard (`AxiomsDescent.lean`); 11,463 jobs, 10 s.
+
+**Used by name.** `RH.CurvatureBite.peak_step_sharp` (any weight: `Peak K → Peak (fall K)` under `mkStep`), `fall_drop` (the clock `4K + 8 log K` falls by one), `fall_pos`, `clock_mono`; `RH.SameTable.chain` (any weight: `Purer` at `n` steps gives `defB ω (2ⁿ·2) ≤ defB (mkIter n ω) 2`), `defB_le_of_near` (the flat end); `RH.WeakCoupling.peak_osc`, `mkIter_succ`.
+
+- **`near_of_peak`**: `Peak K ω → Near (Kπ²) ω`.
+- **`descentSteps_le`**: `descentSteps P = ⌈clock P + 117⌉ ≤ 4P + 8 log P + 118`; **`clock_flat`**: `clock 2⁻²¹ > −117`.
+- **`descent_flat`**: from any weight with `Peak P`, `P ≥ 1`, after `descentSteps P` steps, `defB ≤ 1536 · 2⁻²¹ π² ≤ 1/100` on the box `2`.
+- `PassageDescent P λ T`: a block `ℓ` of physical length `≤ λ`, a weight `ω` with `Peak P`, the junction `boxDefect 2 β (ℓs) ≤ defB ω s` at `s = 2^{descentSteps P}·2`, and `Purer` at each step.
+- **`boxDefect_le_of_descent`**, **`physicalBox_of_descent`** (a box of side `ℓ·2^{n+1}`, physical size `≤ λ·2^{n+1}`, defect `≤ 1/100`), **`physical_gap_of_descent`** (SU(2), a gap in physical units).
+
+**Why 118 and not 36.** CurvatureBite's `steps_sharp` counts to `K ≤ 1/75`, where the weight's own theory has its gap (`Entered`). SameTable's box test needs the weight within `e₀`-type distance of constant, `K ≲ 2⁻²¹`; below `K = 1/75` each step keeps `7/8` of `K`, so the tail costs about 82 more steps.
+
+**What it teaches.** From the passage the descent is finite with a length set by `P` alone, so the box is a fixed number of passage blocks: a physical statement. From the bare coupling the same count grows like `4β`, and `4 log 2 = 2.77` exceeds asymptotic freedom's `2.69` per unit of `β`, so the box grows in physical units (ym_gap's `MixCount`, `44 log 2/(3π²) = 1.030`). The passage, Alpöge and Sussman's renormalisation group, is what removes the 3% loss.
+
+**Triviality, and what is open.** The count and the flat end are proved; the rest is SameTable's chain. Open: the junction (their blocked theory at the passage against a plaquette weight with curvature `P`) and `Purer` at each of the `descentSteps P` steps (ym_gap's `CompressionAt` for these weights; `BondMoving.D_sandwich_sharp`: two-sided bond moving cannot give it). SU(3) has no Migdal–Kadanoff machinery in the tree.
