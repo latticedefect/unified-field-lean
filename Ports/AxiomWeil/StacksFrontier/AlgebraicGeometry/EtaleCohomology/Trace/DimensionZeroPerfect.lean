@@ -108,8 +108,14 @@ theorem isPerfect_frobeniusRestriction_of_etale
         (ComplexShape.up ℤ)).app C.obj = 𝟙 _ := by
     ext n : 1
     refine ((HomologicalComplex.eval _ (ComplexShape.up ℤ) n).map_sum _ _).trans ?_
-    simpa using congrArg (fun φ => φ.app (C.obj.X n))
-      (sum_blockRestriction_comp_blockInclusion Λ Y kbar)
+    -- PORT: simpa's closing check fails on the Hom-type spelling at our pin (and `simp` leaves `𝟙 _ ≫` in the goal);
+    -- PORT: both sides put in `NatTrans.app` form, then exact
+    have k := congrArg (fun φ => φ.app (C.obj.X n)) -- PORT: (same)
+      (sum_blockRestriction_comp_blockInclusion Λ Y kbar) -- PORT: (same)
+    simp only [NatTrans.app_sum, NatTrans.comp_app, NatTrans.id_app] at k -- PORT: (same)
+    simp only [HomologicalComplex.eval_map, HomologicalComplex.comp_f, -- PORT: (same)
+      NatTrans.mapHomologicalComplex_app_f, HomologicalComplex.id_f] -- PORT: (same)
+    exact k -- PORT: (same)
   simp_rw [← Functor.map_comp, ← Functor.map_sum, hc, CategoryTheory.Functor.map_id]
 
 end Stacks.EtaleCohomology

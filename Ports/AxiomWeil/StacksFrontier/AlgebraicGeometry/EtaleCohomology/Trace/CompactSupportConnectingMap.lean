@@ -178,7 +178,7 @@ public theorem compactSupportSheafδ_naturality (ψ : G ⟶ G') (i i' : ℤ) (hi
         compactSupportSheafδ Λ f j kbar p q hcard hG' i i' hi =
       compactSupportSheafδ Λ f j kbar p q hcard hG i i' hi ≫
         (compactSupportSheafCohomology Λ f j kbar i').map ψ.τ₁ :=
-  (DerivedCategory.homologyFunctor (ModuleCat.{u + 1} Λ) 0).homologySequenceδ_naturality
+  (DerivedCategory.homologyFunctor (ModuleCat.{u + 1} Λ) 0).homologySequenceδ_naturality _ _ -- PORT: `T T'` explicit here
     (compactSupportSheafTriangleMap Λ f j kbar p q hcard hG hG' ψ) i i' hi
 
 include hG in
@@ -188,7 +188,7 @@ public theorem compactSupportSheafδ_frobenius (i i' : ℤ) (hi : i + 1 = i') :
         compactSupportSheafδ Λ f j kbar p q hcard hG i i' hi =
       compactSupportSheafδ Λ f j kbar p q hcard hG i i' hi ≫
         (compactSupportSheafFrobenius Λ f j kbar p q hcard i').app G.X₁ :=
-  (DerivedCategory.homologyFunctor (ModuleCat.{u + 1} Λ) 0).homologySequenceδ_naturality
+  (DerivedCategory.homologyFunctor (ModuleCat.{u + 1} Λ) 0).homologySequenceδ_naturality _ _ -- PORT: (same)
     (compactSupportFrobeniusTriangleEndo.{u, 0} Λ f j kbar p q hcard
       (sheafSingleShortComplex_shortExact Λ hG) (plus_single Λ G.X₁) (plus_single Λ G.X₂)
       (plus_single Λ G.X₃)) i i' hi

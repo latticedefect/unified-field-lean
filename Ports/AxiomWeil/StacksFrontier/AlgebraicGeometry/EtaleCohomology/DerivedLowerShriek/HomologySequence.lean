@@ -134,10 +134,10 @@ def singleTriangleMap {S S' : ShortComplex A} (φ : S ⟶ S') (hS : S.ShortExact
       (DerivedCategory.Plus.Q.map ((singlePlus A).map φ.τ₃))
       (by
         dsimp [Stacks.Cech.Hypercohomology.plusTriangle]
-        simp only [← Functor.map_comp, φ.comm₁₂])
+        dsimp only [Triangle.mk, ShortComplex.map]; simp only [← Functor.map_comp, φ.comm₁₂]) -- PORT: dsimp skips the @[simps] lemmas here
       (by
         dsimp [Stacks.Cech.Hypercohomology.plusTriangle]
-        simp only [← Functor.map_comp, φ.comm₂₃])
+        dsimp only [Triangle.mk, ShortComplex.map]; simp only [← Functor.map_comp, φ.comm₂₃]) -- PORT: dsimp skips the @[simps] lemmas here
       (Stacks.Cech.Hypercohomology.plusδ_naturality (shortExact_toSC_map_singlePlus hS)
         (shortExact_toSC_map_singlePlus hS') ((singlePlus A).mapShortComplex.map φ))))
 
@@ -147,7 +147,7 @@ theorem singleHomologyδ_naturality {S S' : ShortComplex A} (φ : S ⟶ S') (hS 
     (hS' : S'.ShortExact) (q q' : ℤ) (hq : q + 1 = q') :
     (singleHomology Φ q).map φ.τ₃ ≫ singleHomologyδ Φ hS' q q' hq =
       singleHomologyδ Φ hS q q' hq ≫ (singleHomology Φ q').map φ.τ₁ :=
-  Functor.homologySequenceδ_naturality (DerivedCategory.homologyFunctor B 0)
+  Functor.homologySequenceδ_naturality (DerivedCategory.homologyFunctor B 0) _ _ -- PORT: `T T'` explicit here
     (singleTriangleMap Φ φ hS hS') q q' hq
 
 end Generic

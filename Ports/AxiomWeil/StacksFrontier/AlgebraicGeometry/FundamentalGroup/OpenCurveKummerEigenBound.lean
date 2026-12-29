@@ -11,6 +11,10 @@ public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.KummerTheory.Coho
 public import StacksFrontier.Algebra.Group.EigenvectorCount
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Duality.WeilPairingFrobenius
 
+-- PORT: our pin's overlapping-instances linter (a linter, not a proof check) throws a typeclass timeout on
+-- PORT: `LinearOrder (Submodule (RegularModelSituation.R _) _)` for a declaration below, reported as an error
+set_option linter.overlappingInstances false -- PORT: (same)
+
 /-!
 # Frobenius eigenvectors in `H¹(Y_k̄, μ_n)` of an open curve over a finite field
 
