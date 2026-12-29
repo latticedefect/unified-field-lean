@@ -49,6 +49,16 @@ within Ramanujan's bound at every prime the order is `waveRank + 1 ≥ 2` (`wave
 law of the angles of all the primes, a probability measure on the torus `∏_p S¹`, **converges weakly to the point mass
 at the wave's Satake point** (`jointLaw_tendsto_dirac`, against every bounded continuous function on `ℂ^ℙ`).
 
+**The densities satisfy a minimum principle at their imaginary potential.** On the circle, the functional
+`Ω[q] = ∫₀^{2π} q (log q + v)` has two parts. The entropy part is the same for every wave. The potential
+`v(θ) = log(1 − 2r cos(θ − θ_p) + r²)` is minus the logarithm of the charged gas's partition function at the imaginary
+potential `i(θ − θ_p)` (`extPot_eq_pairZ`). Over continuous trial densities of mass `2π`, the density of each prime,
+`r = p^{−σ}` with `σ > 0`, is the unique minimiser (`density_minimizes`, `grandFunctional_eq_iff`). The minimum is
+`2π log(1 − p^{−2σ})`, the gas's neutral sector. At the photon's angle the density is the minimum times the Euler factor
+(`density_zero_split`), and for `σ > ½` the exponentiated minima multiply to `1/ζ(2σ)` (`minima_hasProd`). That
+product is the `+1` of `curve_density_product`. The principle is Gibbs's, relative entropy `≥ 0`, proved on the circle;
+the trial densities are continuous.
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

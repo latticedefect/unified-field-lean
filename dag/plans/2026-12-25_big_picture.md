@@ -6018,3 +6018,11 @@ Tom: "do the weak convergence on the full torus". `DensityFabric/TorusLaw.lean` 
 **What is proved.** Put each prime's angle on the unit circle with its density `ρ_p/2π`, and take the product over all the primes (Mathlib's `Measure.infinitePi`). The result is a probability measure on `ℂ^ℙ`, carried by the torus `∏_p S¹` (`RH.DensityFabric.jointLaw_torus`). As `σ → 0⁺` it converges weakly to the point mass at the Satake point `(e^{iθ_p})_p`: `∫ F → F(satakePoint)` for every bounded continuous `F` (`jointLaw_integral_tendsto`, `jointLaw_tendsto_dirac`). The work is the tail bound `2 sinh(σ log p)/δ²` for one prime (`primeLaw_far_le`), since a neighbourhood of a point in the product sees only finitely many primes.
 
 **What it says.** At Hartnoll and Yang's line `Re s = ½` the densities of all the primes together are one point, and by Hohenberg–Kohn that point is the wave.
+
+### 10.227 The 28th: each prime's density is the unique minimiser at its imaginary potential, and the minima multiply to 1/ζ(2σ)
+
+Tom: "prove the minimum principle for the densities at imaginary potential". `DensityFabric/GibbsDensity.lean` (14 theorems, standard axioms).
+
+**What is proved.** On the circle, the functional `∫ q (log q + v)` has two parts. The entropy is the same for every wave. The potential `v(θ) = log(1 − 2r cos(θ − θ_p) + r²)` is minus the logarithm of the charged gas at the imaginary potential `i(θ − θ_p)` (`RH.DensityFabric.extPot_eq_pairZ`). The density of each prime is its unique minimiser among continuous trial densities (`density_minimizes`), with minimum `2π log(1 − p^{−2σ})`. At the photon's angle the density is the minimum times the Euler factor (`density_zero_split`), and the minima of all the primes multiply to `1/ζ(2σ)` (`minima_hasProd`).
+
+**What it says.** The minimum principle at an imaginary potential is on the angle, not the charge. Its minimum is the gas's neutral sector, and over all the primes these give `1/ζ(2σ)`: the `+1` in the order `rank + 1` of the product of the densities at the centre. The total minimum, `−log ζ(2σ)`, runs to `−∞` at the centre.

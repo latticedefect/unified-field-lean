@@ -147,7 +147,10 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     *Proved:* Hohenberg and Kohn's theorem for the Hecke waves: two odd waves that satisfy Ramanujan's bound and have
     the same density at every prime are proportional (`RH.DensityFunctional.hohenberg_kohn`). The rank of every
     elliptic curve over ℚ is minus the residue of the excess of its densities, with no hypothesis
-    (`RH.DensityFunctional.rank_density_curve_unconditional`).
+    (`RH.DensityFunctional.rank_density_curve_unconditional`). Each prime's density is the unique minimiser of an
+    entropy plus an external potential, `−log` of the charged gas at the prime's imaginary potential
+    (`RH.DensityFabric.density_minimizes`). Over all the primes the minima multiply to `1/ζ(2σ)`
+    (`RH.DensityFabric.minima_hasProd`). Their sum, `−log ζ(2σ)`, is unbounded below as `σ → ½`, the centre.
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.

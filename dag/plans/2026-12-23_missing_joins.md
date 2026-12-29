@@ -6793,3 +6793,22 @@ Tom: "do the weak convergence on the full torus". `Vendor/Whole/Dec28/DensityFab
 **What it teaches.** The proof needs only the continuity of `F` at the one point: a neighbourhood of the Satake point in the product topology constrains finitely many primes, so the union bound is a finite sum of one-prime tails, each `≤ 2 sinh(σ log p)/δ²`. No rate uniform in `p` is needed or true. At `σ → 0`, Hartnoll and Yang's `Re s = ½`, the joint law of the angles of every prime together is a single point of the torus, the Satake point; by `hohenberg_kohn` that point fixes the wave.
 
 **Triviality.** The product measure is Mathlib's; the content is the one-prime tail bound and the reduction to finitely many coordinates. For `σ ≤ 0` `primeLaw` is defined as the point mass (so that `infinitePi` gets probability measures for every `σ`); the limit is taken in `𝓝[>] 0`, where the law is the density's. **Not here:** a rate; the law at `σ > 0` against the Sato–Tate product law.
+
+## 200. The densities at their imaginary potential satisfy a minimum principle, and the minima multiply to 1/ζ(2σ), 2026-12-28
+
+Tom: "prove the minimum principle for the densities at imaginary potential". `Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean`, `RH.DensityFabric`, 14 theorems with `#print axioms` (`AxiomsGibbsDensity.lean`), standard, built under memguard.
+
+**What was there.** §195: Mermin's principle at a real potential (`mermin`, `mermin_fabric`), over the charge, and the page's open item "a minimum principle for the densities at imaginary potential". `RH.ChemicalPotential.boltz_unique_min`, `hawking_unique_min` (Dec 23): Gibbs's variational principle for finite laws (mean cost plus `T` times relative entropy). `pairZ_imag`, `density_charge`, `integral_poissonK_shift`, `riemannZeta_eulerProduct_hasProd`. No continuum Gibbs principle on the circle.
+
+**Why on the circle.** At an imaginary potential the charge law `r^{|Q|} e^{−iQθ_p}` is complex, so there is no Legendre transform and no Mermin principle over the charge. Its Fourier transform, the density, is positive, and the principle lives on the angle.
+
+**In Lean.**
+- `extPot r a θ = log(1 − 2r cos(θ − a) + r²)`; **`extPot_eq_pairZ`**: `pairZ r (i(θ − a)) = e^{−extPot}`, the potential is `−log` of the gas at the imaginary potential.
+- `grandFunctional r a q = ∫₀^{2π} q (log q + extPot)`; `log_poissonK_shift` (`log P_r(θ − a) = log(1 − r²) − extPot`); `mul_log_sub_mul_log_ge`, `mul_log_sub_mul_log_eq_iff` (from `log t ≤ t − 1`); `gibbs_pointwise`.
+- **`grandFunctional_poisson`** (`2π log(1 − r²)` at the density), **`grandFunctional_ge`**, **`grandFunctional_eq_iff`** (equality iff `q = P_r(· − a)` on `[0, 2π]`, via `integral_eq_zero_iff_of_le_of_nonneg_ae`, `Measure.eqOn_open_of_ae_eq`, closure).
+- **`density_minimizes`**: the density of `p` at `σ > 0` is the unique minimiser, minimum `2π log(1 − p^{−2σ})`.
+- **`density_zero_split`**: `ρ_p(0) = e^{min_p/2π} · (1 − 2r cos θ_p + r²)⁻¹`; **`minima_hasProd`**: `∏_p e^{min_p/2π} = 1/ζ(2σ)` for `σ > ½`.
+
+**What it teaches.** The density functional has its minimum principle at the imaginary potential after all: the entropy is universal, the wave enters only through its Satake angle as the external potential `−log Z(i(θ − θ_p))`, and each prime's density is the unique minimiser. The minimum is the neutral sector of the prime's gas, and the minima over all the primes multiply to `1/ζ(2σ)`, which is the `+1` of §198: `∏_p ρ_p(0) = (∏_p e^{min_p/2π}) · L = L/ζ(2σ)`. The total minimum `−log ζ(2σ)` goes to `−∞` as `σ → ½`, the centre: the ground states of all the primes together condense at the centre, and that condensation is the extra order of the product's zero there.
+
+**Triviality.** The principle is Gibbs's (relative entropy `≥ 0`); every positive density is the Gibbs state of its own `−log`. It is the continuum form of `boltz_unique_min`. What is particular is the potential (the gas at the imaginary potential), the minimum (its neutral sector) and the product of the minima (`1/ζ(2σ)`). Trial densities are continuous. **Not here:** a Kohn–Sham equation, a principle with interaction between the primes.
