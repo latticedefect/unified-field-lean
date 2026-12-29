@@ -7748,3 +7748,31 @@ that is proved, and its special terms are closed only in the supersingular resid
 `(pⁿ − 1)/3` and `(pⁿ − 1)/2` times sums over cube and square classes, not yet shown to be `(pⁿ − 1)` times an integer.
 **Open:** the fibres joined to the port's `H¹` (`FibreH1`, with `model` per fibre), `E → U` as a scheme, `R¹π_*` (locally
 constant by the port's Tag 0GKD, a `π₁`-module at each level `ℤ/ℓⁿ` by its Tag 0DV5) and the passage to one `ℚ_ℓ`-representation.
+
+## 246. `τ`'s tower sum is a sum of `Sym¹⁰` traces on the port's `H¹` of the fibres; the universal curve `E → U`, proper, 2026-12-29
+
+Tom: "build the universal curve for tau too". `Vendor/Whole/Dec29/WeilFamily/{FibreH1, TowerModel, UniversalScheme,
+UniversalFibres, TowerPointSideJLine}.lean` (import the port) and `{JLineSums, LAdicPassage}.lean` (in `Vendor.lean`);
+25 declarations, standard (`weilfamily_axioms.log`).
+
+**In Lean.**
+- **`towerSum_eq_sum_sym10_H1_model`**: for `p ≥ 5`, `n ≥ 1`, at every `𝔽_{pⁿ}`-point `φ` of `U` the fibre's curve
+  `model (shortW a b)` (245) has Weil multisets, and for every choice `A φ 1 = {π_φ, π̄_φ}`, `‖π_φ‖ = √pⁿ`, and
+  `towerSum p n = Σ_φ Σ_{s ≤ 10} π_φ^s π̄_φ^{10−s}`; the same over the scheme points `Spec 𝔽_{pⁿ} ⟶ U`. No hypothesis.
+- `E = Proj(R[X, Y, Z]/(Y²Z − X³ − AXZ² − BZ³))` over `R = k[A, B][1/Δ]` (the port's `projQuotient`), `E_closedImmersion`,
+  **`isProper_toU`**: `E → U` is proper. `isProper_fibre`, `fibrePointsEquiv`, `fibre_baseChange`.
+- `towerSum_eq_jLine`, `towerPointSide_iff_jLine`: TauTrace's `TowerPointSide` is a statement on the `j`-line,
+  `(pᴺ − 1)·jGeneric + jZero + j1728 = (pᴺ − 1) p^{5N} · pointSum`; at `pᴺ ≡ 11 mod 12`, `jGeneric − 2p^{5N} = p^{5N} · pointSum`.
+
+**What it teaches.** Every term of `τ`'s tower sum is now a trace of Frobenius on `Sym¹⁰` of an actual étale `H¹`, the port's,
+of an actual curve: the Lefschetz side of Deligne's argument holds point by point with nothing assumed. What separates it
+from `TowerLefschetz` is the global step, the same sum as one alternating trace on `H^*_c(U, Sym¹⁰ R¹π_*)`, and that needs
+`R¹π_*` as one `ℓ`-adic sheaf on `U`.
+
+**Triviality, and what it does not say.** `TowerModel` is FibreH1 with 245's models plugged in; its content is 245 and the
+port. `towerPointSide_iff_jLine` is `towerSum_eq_jLine` substituted. **Named, not proved:** `UnivSmooth` (`E → U` smooth of
+relative dimension 1; on the affine chart `(18Ax − 27B)g + (−6Ax² + 9Bx − 4A²)g′ = −(4A³ + 27B²)`, `g = x³ + Ax + B`, puts `Δ` in
+the Jacobian ideal), `UnivFibreCount`, `UnivFibreGeomIrred` (`E`'s own fibres; `TowerModel` does without them through 245's
+models), and `LAdicPassage` (compatible mod-`ℓⁿ` representations with open kernels are the reductions of one continuous
+`ρ : G → GL_r(ℚ_ℓ)`). With `UnivSmooth`, the port's Tag 0GKD makes `R¹π_*` locally constant and Tag 0DV5 a `π₁`-module at
+each level; `LAdicPassage` then gives `ρ`.

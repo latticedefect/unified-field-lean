@@ -6323,3 +6323,10 @@ points (`RH.WeilModel.natCard_points`), and its étale `H¹` in the port is `{π
 (`weil_H1_curveRoots`): the three Frobenii of 10.252 are one on a real curve. `τ`'s tower sum lives on the universal curve's
 base `U = {4A³ + 27B² ≠ 0}`, `#U(𝔽_q) = q² − q`, and `𝔾_m` acting freely by `(λ²a, λ³b)` makes it `pⁿ − 1` times a `j`-line sum
 plus the two CM points (`RH.WeilFamily.towerSum_decomp`). Joins 245. The curve `E → U` itself is being built.
+
+### 10.256 The 29th: `τ`'s tower sum on actual étale cohomology
+
+Every term of `τ`'s tower sum is now the trace of Frobenius on `Sym¹⁰` of the port's étale `H¹` of an actual curve, with no
+hypothesis (`RH.WeilFamily.towerSum_eq_sum_sym10_H1_model`), and the universal curve `E → U` is built as a scheme, proper
+(`isProper_toU`). What stands between this and `TowerLefschetz` is one global step: `R¹π_*` as an `ℓ`-adic sheaf on `U`,
+which needs `E → U` smooth and the passage from the levels `ℤ/ℓⁿ` to `ℚ_ℓ`. Joins 246.
