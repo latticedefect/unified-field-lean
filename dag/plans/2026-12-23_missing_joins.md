@@ -7911,3 +7911,8 @@ Frobenius on the fibre's `H¹` has trace `a_E` and determinant `q`. What separat
 **Named.** `StalkFibreH1` and `StalkFibreH1Det` (that one fact, with the comparison of level traces and the `ℓ`-adic trace);
 `TowerPointOrbits` (regrouping `(A, B) ∈ 𝔽_{p^N}²` by closed points of `U`, a point count; the port's
 `finsum_fieldValuedPoints_eq_sum`); a `Sym¹⁰` representation as a monoid hom (none in the tree).
+
+**Same day, `TowerOrbits.lean`** (10 declarations, standard, `towerorbits_axioms.log`): **`towerPointOrbits`** proves the
+regrouping for `p ≥ 5`, `N ≥ 1`, its one arithmetic input new here, `traceOfFrobenius_map_of_card` (after a degree-`m` base
+change the trace is `s_m(a, q)`); `towerSum_eq_pointSum_sym10_orbits` drops it from the hypotheses. Kernel check at `p = 5`:
+the `N = 2` sum `1,783,856,376 = 256,725,916 + 1,527,130,460`, degree-1 points with `s₂` and 290 degree-2 orbits with weight 2.
