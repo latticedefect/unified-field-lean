@@ -266,7 +266,10 @@ multiplier is unitary for every `x` exactly on the line `Re s = ½` (`hasDerivAt
 normalisation, the Riemann hypothesis follows (`riemannHypothesis_of_berryKeating`). The quadratic form of
 Heisenberg's `ln|x| + ln|p|` on the Gaussian ground state is the archimedean kernel of Weil's form averaged over the
 state's spectrum, and the overlap of the state with its dilate by `x`, which is `1/√cosh x`, is the cosine transform
-of `|𝓜ξ(½ + it)|²` (`heis_xi`, `throat_spectral`). Under the flip `u ↦ 1/u` the periodised state returns to itself up
+of `|𝓜ξ(½ + it)|²` (`heis_xi`, `throat_spectral`). The Jacobi matrix of that spectral measure, `b_n = √(n(n − ½))`, cut at
+`N`, has ground coefficient `⟨e₀, e^{iuJ_N} e₀⟩ → 1/√cosh u = (√2/(4π√π)) ∫ |Γ(¼ + it/2)|² cos(ut) dt`
+(`RH.JacobiThroat.jacobi_throat`, `jacobi_throat_gamma`): the cut evolution stays within `|u|(N + 1) tanh(|u|)^{N+1}` of the
+`su(1,1)` coherent state `c_m i^m tanh^m u/√cosh u` (`norm_evolution_sub_le`). Under the flip `u ↦ 1/u` the periodised state returns to itself up
 to the photon, `1/(2u) − ½` (`packet_flip`). Hardy's theorem, that infinitely many zeros lie on the line, is proved
 through Pólya's kernel (`RH.Hardy.hardy_zeta`).
 

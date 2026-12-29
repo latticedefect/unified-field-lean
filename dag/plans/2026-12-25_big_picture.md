@@ -6119,3 +6119,27 @@ GRH and ERH: every door that took it as `hW` rests on a proof. WireWeil's two Ei
 WeilRoots, HurwitzWeil and PotentialJoin's two theorems (`WeilDischargeConsumers.lean`, waiting on the OpenAI port's BSD
 chain); WeilDischarge stays out of `Vendor.lean` (two name clashes between the port and the tree).
 
+### 10.239 The 28th: Arkani-Hamed's binary code on the zeros
+
+Tom: "haven't we done this", "Wire it", "didn't he have codes in it", "the literal title of the paper", "Do it for m = 4". Section 5 of
+arXiv:1704.05069 is "The Amplituhedron As Binary Code". On the amplituhedron point that a window makes from zeros of L-functions,
+the `k` sign flips are exactly `k` (`RH.ArkaniHamedJoin.block_flips_two`, `block_flips_four`), and each marks a gap between neighbouring
+zeros that holds a root of `x ↦ ⟨Y Z_0 Z(x)⟩` (`block_word`), or at `m = 4` of `x ↦ ⟨Y Z_0 Z_1 Z_2 Z(x)⟩` (`block_word4`). The roots
+are real, different, with a zero between any two (`block_roots`, `block_roots4`), and at `m = 2` the `k + 1` of them make the same
+point (`block_same_point`). `Vendor/Whole/Dec28/ArkaniHamed/{RadauNodes, BlockFlips, BlockIndex, BlockFlipsFour}.lean`, standard
+axioms (joins 219, 224).
+
+**What it says.** The flips of the amplituhedron, the negative squares of the lenses and the roots of the window's orthogonal
+polynomial are one count. Nothing is said about where the zeros are: that they are on the line is the input.
+
+### 10.240 The 29th: the Jacobi tower converges to the throat
+
+Tom: "Close jacobi_throat", "check the dag". The bridge's one open `sorry` in `JacobiTower` is a theorem:
+`⟨e₀, e^{iuJ_N} e₀⟩ → 1/√cosh u` (`RH.JacobiThroat.jacobi_throat_closed`), which is `⟨ξ|U_u|ξ⟩` (`jacobi_throat`) and
+`(√2/(4π√π)) ∫ ‖Γ(¼ + it/2)‖² cos(ut) dt` (`jacobi_throat_gamma`). `Vendor/Whole/Dec29/JacobiThroat/{JacobiThroat, Spectral}.lean`,
+standard axioms (join 225).
+
+**What it says.** The Jacobi matrix `b_n = √(n(n − ½))` is `K₊ + K₋` in the discrete series of `su(1,1)` of index `¼`, and its
+evolution from `e₀` is the coherent state `c_m i^m tanh^m u/√cosh u` (`hasDerivAt_F`). Cut at `N`, the evolution stays within
+`|u|(N + 1) tanh(|u|)^{N+1}` of it (`norm_evolution_sub_le`). The archimedean factor is the ground state of this tower; the
+quadrature theorem was not needed and would not have reached it without the moments.

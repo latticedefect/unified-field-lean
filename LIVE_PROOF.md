@@ -677,8 +677,8 @@ All in Lean, standard axioms.
     from `E8 ⊕ E8` (`RH.D16Rung.inG_of_rootFrame`). Witt's classification is proved (`RH.WittSixteen.wittRank16`), so
     reciprocity at every odd `p` and `WardBalanced16 genusNbr` hold with no hypothesis; the root side's identifications
     have a second proof from frames (`RH.D16Rung.identifyE8E8_frames`, `identifyD16_frames`). Open: `CountCL` at odd `p`.
-- Other open nodes: `XiIsLeeYangLimit`, Connes–Consani N1 and N2, `jacobi_throat`, `KappaOne`,
-  `ClassSetHeckeLaws`. Deuring's CM window `CMWindow.LevelOf.cm_window` is an input field (exact in Sage). `L(η)` zero-free right
+- Other open nodes: `XiIsLeeYangLimit`, Connes–Consani N1 and N2, `KappaOne`, `ClassSetHeckeLaws`. `jacobi_throat` is proved
+  (2026-12-29, `RH.JacobiThroat.jacobi_throat`, by the `su(1,1)` coherent state; join 225). Deuring's CM window `CMWindow.LevelOf.cm_window` is an input field (exact in Sage). `L(η)` zero-free right
   of ½ from ERH through `ζ_H = ζ_K · L(η)²` is not stated.
 
 ## 5. Register (by date)
