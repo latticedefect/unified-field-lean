@@ -50,8 +50,9 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    `lang_of_abc`). The zeta function of every elliptic curve over ℚ, built from its point counts, has its zeros on `Re s = ½` and `3/2` and its poles on
    `Re s = 1`, of order `rank + 1` at `s = 1`, and one more simple pole at `s = 2`, which the statement as Baez gives it leaves out
    (`RH.CurveZeta.zeros_on_lines`, `pole_one`, `pole_two`).
-5. **On OpenAI's strong Birch and Swinnerton-Dyer and their Cassels–Tate pairing**, both proved by OpenAI and stated here word for word; each of
-   these is unconditional here once those proofs' modules are compiled (11,978 to build, every source on disk).
+5. **On OpenAI's strong Birch and Swinnerton-Dyer and their Cassels–Tate pairing**, both proved by OpenAI and stated here word for word. Each
+   theorem below is proved from them; it takes them as named statements only because the build of their proofs here (11,978 modules, every source
+   on disk) is deferred.
    - The order of Ш is read off the `L`-function: the leading coefficient of `L(E, s)` at `s = 1`, times the torsion squared, over the period, the
      regulator and the Tamagawa numbers, none of which vanishes (`RH.StrongBSD.sha_eq`, `bsdQuotient_factors_ne_zero`); two curves with the same
      `L`-series have the same rank and the same order of Ш (`RH.StrongBSD.sha_from_lseries`).
@@ -147,7 +148,7 @@ the two tables of [Where it stands](#where-it-stands).
 | The size of the truncated product of the densities at the centre | the deep Riemann hypothesis there | `RH.DensityFabric.DeepRHCentre` |
 | The Collatz conjecture | both halves: no other cycle, no divergent orbit | `RH.Collatz.CollatzConjecture` |
 
-**Proved elsewhere, to be compiled or imported here.**
+**Proved elsewhere; the build or import here is deferred.**
 
 | Result | Where it stands | Lean |
 |---|---|---|
@@ -178,7 +179,7 @@ the two tables of [Where it stands](#where-it-stands).
 OpenAI's proof that four-dimensional Yang–Mills theory exists is here as its own package, on Lean 4.32. Its lattice and its statement are compiled
 with everything else, and the lattice used below is proved to be the same one (`RH.OpenaiLawBridge`).
 
-**Proved by others, in this tree's sources, still to be compiled here.**
+**Proved by others, in this tree's sources; their build here is deferred.** The proofs are on disk; their modules are compiled later.
 
 | Statement | Lean name | Whose proof |
 |---|---|---|
