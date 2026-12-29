@@ -10632,3 +10632,32 @@ Lean: `Vendor/Whole/Dec29/SU3Floor/{Floor, Strip}.lean`, `RH.SU3Floor`, 16 theor
 - The open link (`RH.OneBox.SmallBox` at weak coupling, `OneStepAbove`, `SmallExcess`, ym_gap's `RatioBaseAt`) is untouched. Why the SU(2) range `11/25` did not move: its criterion `2 · 0.145 + 4 · 0.176 = 0.994` is spent, and every constant in it (`kap2`, `cor_held`, `cor_one`, `cor_two`, `energy`) is computed at the worst field `5β`, so `β = 0.45` needs a sharper estimate, not a recount.
 
 **What it teaches.** The influence of a plaquette is the spread of its weight over the group. Three colours cannot turn a plaquette to `−1`: the farthest a turn of SU(3) goes from the identity, in the trace, is the centre `ωI`, at `Re tr/3 = −1/2`. The centre `ℤ₃`, the same elements that carry 't Hooft flux, sets the floor, and with it the strong-coupling gap of the physical group reaches a third further than the bound for every SU(N).
+
+## 349. The Galois side of the throat: the roots' imprint on each prime shell is `r` times a Frobenius trace of `Δ`'s `ℓ`-adic representation, 2026-12-29
+
+Tom: "and then the galois side".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/GaloisThroat.lean`, `RH.ThroatNodes`, 6 theorems, standard axioms; three of them on constantterm/gln's named
+statements as hypotheses.
+
+**Searched first, the whole tree.** `Vendor/Whole/Dec29/GLnGalois/` (another session, the same day; joins 346 and before): `RH.GLnGalois.isEigenform_delta`
+(no hypothesis), `deligneDelta_of_gln` (the tree's `RH.Rank16Holonomy.DeligneDelta ℓ`, Deligne's continuous 2-dimensional `ℓ`-adic representation of
+`Gal(ℚ̄/ℚ)` with Frobenius traces `τ(p)`, at every `ℓ`), `deligneBound_of_gln` (`|τ(p)| ≤ 2p^{11/2}`), on `LanglandsGroup`, `EigenformRepresentation`,
+`RepresentationRamanujan` (`Statement.lean`, from constantterm/gln, not compiled). The link of the record's `τ` with Mathlib's `Δ`:
+`RH.EtaExpansion.tauLink`. Also on disk and not used here: the FLT tree's Galois representations (`Vendor/FLT`), the Weil conjectures' étale side
+(`Ports/AxiomWeil`), `Vendor/Whole/Dec14/MixedEichlerShimura`.
+
+- **`lat_throat_shells`**: for every even unimodular `L ⊂ ℝ²⁴`, the throat over `L` is `Σ_m cosh(a − b)^{−12} r_L(m) e^{−2πm/s}`.
+- **`throat_minus_leech_shells`**: its excess over the Leech throat, shell by shell, is `Σ_m cosh(a − b)^{−12} (r_L(m) − r_Λ(m)) e^{−2πm/s}`.
+- **`shell_tau`** (no hypothesis): `r_L(m) − r_Λ(m) = r_L(1) τ(m)` in the integers for `m ≥ 1`, from `lattice_count` and `tauLink`.
+- **`shell_frobenius`** (on `LanglandsGroup`, `EigenformRepresentation`): there are a continuous `ρ : Gal(ℚ̄/ℚ) → GL₂(ℚ̄_ℓ)` and a finite `S` with
+  `r_L(p) − r_Λ(p) = r_L(1) · tr ρ(σ)` for every prime `p ∉ S` and every Frobenius `σ` at `p`.
+- **`shell_deligne`** (on `EigenformRepresentation`, `RepresentationRamanujan`): `|r_L(p) − r_Λ(p)| ≤ 2 r_L(1) p^{11/2}` at every prime.
+- **`galois_throat`**: the four together.
+
+**What it teaches.** The chain is now whole from the throat to Galois. The throat over a rank-24 lattice is a theta lift (join 347: Eisenstein plus
+`r` times `Δ`), and the cusp part is read prime by prime as Frobenius traces: each prime shell's departure from Leech is `r` copies of the trace of
+Frobenius in `Δ`'s Galois representation, bounded by Deligne. The Leech lattice is where the Galois representation leaves no imprint. This is the
+Langlands correspondence for `Δ` (automorphic `Δ` ↔ `ℓ`-adic `ρ_Δ`), seen on the throat.
+
+**What it does not say.** `ρ_Δ` and Deligne's bound are not proved in the tree: they rest on constantterm/gln's three statements, hypotheses here.
+`shell_tau` and the shell expansions use none of them.

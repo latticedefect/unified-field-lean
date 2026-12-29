@@ -7122,3 +7122,14 @@ and the gap of the four-dimensional SU(3) lattice theory, uniform in the volume,
 
 **What it says.** The strong-coupling bounds charged every group as if a plaquette could turn to `−1`. SU(3) cannot; its farthest turn is the centre, and the
 physical group's gap reaches a third further. The SU(2) criterion at `11/25` stands at `0.994`, spent; moving it needs a sharper estimate at the worst field.
+
+### 10.338 The 29th: the Galois side of the throat
+
+Tom: "and then the galois side". Join 349. The whole-tree search found the Galois side of `Δ` already in `Vendor/Whole/Dec29/GLnGalois/`
+(`deligneDelta_of_gln`, `deligneBound_of_gln`, on constantterm/gln's three named statements). Wired to the throat: `RH.ThroatNodes.shell_tau` (no
+hypothesis), a lattice's shells exceed Leech's by `r τ(m)`; `shell_frobenius`, each prime shell's excess is `r` times a Frobenius trace of `Δ`'s
+`ℓ`-adic representation; `shell_deligne`, at most `2 r p^{11/2}`; `galois_throat`. Six theorems, standard axioms, the gln statements as hypotheses. On
+`kerr.html`: a table of `r τ(p)`, Deligne's bound and `cos θ_p` at the first primes for the lattice chosen.
+
+**What it says.** From the throat to Galois: the lattice throat is a theta lift, its cusp part is `Δ`, and `Δ`'s coefficients at primes are Frobenius
+traces.

@@ -41,7 +41,9 @@ WHOLE = {**{'RH.JacobiThroat.' + t: JT + 'ThroatN.lean' for t in ['jacobiR', 'to
          **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/LeechMinimal.lean' for t in ['discriminant_imag', 'deltaR_pos', 'code_minus_leech_real', 'leech_throat_lt_code', 'golay_minus_leech_real']},
          **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/LatticeThroat24.lean' for t in ['lat_throat_hasSum', 'lat_minus_leech', 'leech_throat_le', 'lat_throat_eq_leech_iff', 'lat_throat_minimal_iff_rootless']},
          **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/ConwayLeech.lean' for t in ['conway_leech', 'lat_throat_minimal_iff_leech', 'throat_minimal_iff_optimal', 'niemeier_throat_class23']},
-         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/SiegelWeilThroat.lean' for t in ['siegel_weil_theta', 'mass_throat_eisenstein', 'mass_minus_leech', 'leech_lt_mass', 'siegel_weil_throat']}}
+         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/SiegelWeilThroat.lean' for t in ['siegel_weil_theta', 'mass_throat_eisenstein', 'mass_minus_leech', 'leech_lt_mass', 'siegel_weil_throat']},
+         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/GaloisThroat.lean' for t in ['lat_throat_shells', 'shell_tau', 'shell_frobenius', 'shell_deligne', 'galois_throat']},
+         **{'RH.GLnGalois.' + t: 'Vendor/Whole/Dec29/GLnGalois/' + f for t, f in [('isEigenform_delta', 'Delta.lean'), ('deligneDelta_of_gln', 'Representation.lean'), ('deligneBound_of_gln', 'Bound.lean')]}}
 REC = 'compute/receipts/2026-10-31_kerr_235'
 
 
@@ -452,7 +454,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   </div>
   <div class="grid-sp" style="margin-top:14px">
     <div class="chart"><h4>From wide to narrow: how far each lattice throat is from the integral</h4><div class="cap" id="lk-cap3"></div><div id="w-lk3"><canvas id="c-lk3" style="display:block"></canvas></div></div>
-    <div><div class="stats" id="lk-stats"></div></div>
+    <div><div class="stats" id="lk-stats"></div><div id="lk-galois" style="margin-top:12px"></div></div>
   </div>
   <p class="note" id="lk-note"></p>
 </section>
@@ -1350,6 +1352,9 @@ function drawLK(){
     [lkFmt(Math.exp(P0.logT(C.roots))), C.name + ' (' + C.roots + ' roots): Leech + ' + C.roots + ' × that'],
     [lkFmt(Math.exp(P0.li) * ratio(65520 / 691)), 'the mass-weighted mean over the 24 = cosh(a − b)^(−12) E₁₂(i/s) (Siegel–Weil); Leech + (65520/691) × that']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('lk-galois').innerHTML = `<table class="tbl" style="width:100%;font-size:13px;border-collapse:collapse"><thead><tr><th style="text-align:left">prime p</th><th style="text-align:left">${C.name}'s shell minus Leech's: r τ(p)</th><th style="text-align:left">Deligne's bound 2 r p<sup>11/2</sup></th><th style="text-align:left">cos θ<sub>p</sub> = τ(p)/(2p<sup>11/2</sup>)</th></tr></thead><tbody>` +
+    [2, 3, 5, 7, 11].map(p => { const t = lkTau[p], b = 2 * Math.pow(p, 5.5); return `<tr><td>${p}</td><td class="mono">${(C.roots * t).toLocaleString('en-US')}</td><td class="mono">${C.roots ? '± ' + lkFmt(C.roots * b) : '0 (no roots)'}</td><td class="mono">${(t / b).toFixed(5)}</td></tr>`; }).join('') +
+    `</tbody></table><div class="cap" style="margin-top:4px">the roots' imprint on the p-th shell is r times the Frobenius trace τ(p) of Δ's ℓ-adic Galois representation; Leech (r = 0) carries none</div>`;
   $('lk-cap1').innerHTML = `lattice throat ÷ integral throat for each class, against its roots 24h; the line has slope Δ(i/s) = ${lkFmt(Math.exp(P0.ld))} and its foot is Leech; dashed: the integral`;
   $('lk-cap2').innerHTML = `bars r(m) q<sup>m</sup>, q = e<sup>−2π/s</sup> = ${lkFmt(Math.exp(-2 * Math.PI / P0.s))}: filled Leech (1, 0, 196560, …), outlined ${C.name}; shell 0 is the integral, shell 1 the roots`;
   $('lk-cap3').innerHTML = `log₁₀(lattice throat ÷ integral throat − 1) over a, at b = ${b.toFixed(2)}. Wide on the left: Leech departs from the integral only at second order, 196560 q², and ${C.name} at first order, ${C.roots} q (q = e<sup>−2π/s</sup>), so the roots are the gap between the curves. Narrow on the right: both are far from the integral, and the lattice sees only its origin`; }
@@ -1360,6 +1365,7 @@ function renderLKFacts(){
     [`The throat over the Leech lattice is cosh(a − b)<sup>−12</sup> (E₄³ − 720Δ)(i/s), by the port's S law (Poisson for even unimodular lattices of ℝ<sup>24</sup>) and the tree's theta function of Leech; its shells are 1, 0, 196560; ${wref('RH.ThroatNodes.leech_throat_poisson')}, ${wref('RH.ThroatNodes.leech_shells')}, ${wref('RH.ThroatNodes.leech_throat_levels')}`],
     [`Over every even unimodular lattice of ℝ<sup>24</sup> the throat is the Leech throat plus r(1) cosh(a − b)<sup>−12</sup> Δ(i/s), and Δ is a positive real on the imaginary axis; ${wref('RH.ThroatNodes.lat_minus_leech')}, ${wref('RH.ThroatNodes.discriminant_imag')}, ${wref('RH.ThroatNodes.deltaR_pos')}`],
     [`Siegel–Weil on the throat: weighted by 1/|Aut|, the mean of the 24 theta series is the Eisenstein series E₁₂, so the mean throat is cosh(a − b)<sup>−12</sup> E₁₂(i/s), and the Leech throat is exactly (65520/691) cosh(a − b)<sup>−12</sup> Δ(i/s) below it: the diamond on the line; ${wref('RH.ThroatNodes.siegel_weil_theta')}, ${wref('RH.ThroatNodes.mass_throat_eisenstein')}, ${wref('RH.ThroatNodes.mass_minus_leech')}, ${wref('RH.ThroatNodes.leech_lt_mass')}`],
+    [`The Galois side: shell by shell a lattice exceeds Leech by r τ(m), and on constantterm/gln's three statements (hypotheses, not compiled in the tree) τ(p) is the trace of Frobenius at p in Δ's ℓ-adic Galois representation and |τ(p)| ≤ 2p<sup>11/2</sup>, so each prime shell's imprint is r times a Frobenius trace, at most 2r p<sup>11/2</sup>; ${wref('RH.ThroatNodes.shell_tau')}, ${wref('RH.ThroatNodes.shell_frobenius')}, ${wref('RH.ThroatNodes.shell_deligne')}, ${wref('RH.GLnGalois.isEigenform_delta')}, ${wref('RH.GLnGalois.deligneDelta_of_gln')}, ${wref('RH.GLnGalois.deligneBound_of_gln')}`],
     [`So the throat is minimal exactly at the lattices with no roots, which by the tree's Niemeier theorem are the Leech lattice alone, and among the 24 classes exactly at the one whose sphere packing is optimal; ${wref('RH.ThroatNodes.lat_throat_minimal_iff_leech')}, ${wref('RH.ThroatNodes.niemeier_throat_class23')}, ${wref('RH.ThroatNodes.golay_minus_leech_real')}`],
   ].map(([t]) => `<div>${t}</div>`).join('');
   $('lk-note').innerHTML = `Computed in the browser from the definitions: E₄ from σ₃, Δ from its product q ∏(1 − qⁿ)²⁴, both at y = 1/s and, below y = 1, by the
