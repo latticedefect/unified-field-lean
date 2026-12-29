@@ -8254,3 +8254,29 @@ Lean: `Vendor/Whole/Dec29/YMLight/{Bridge, Entry, Collapse}.lean`, `RH.YMLight`,
 **What it teaches.** The descent's steps live in a window, and both edges are now in Lean. Above the crossover the steps are open, with the right sign. Below it, any long chain is refuted: a Migdal–Kadanoff weight loses its distance from constant like `θ^{4^K}`, while a theory with a mass loses its box defect only like `e^{−M 2^K}`. The end of the window is proved at the tree's entry, through the bridge. Between the entry `a < 1/56` and the crossover `a = 1/16` lies one missing estimate, a local slab-loss forgetting. The two box defects were the same numbers all along; the bridge makes SameTable's exact chain and PurityStep's strong-coupling bound one tool.
 
 **Triviality, and what is open.** The bridge is the tree's Wilson time-slicing redone for weights, with nothing new in the method; `defB_eq_defW` is the join. `defB_renorm` is algebra on the plaquette count. `near_conv` is the new estimate; its iterates and the refutations are short. `FiniteMass` is named, not proved. Open: `Purer` above the line, the local patch forgetting (the box between influence `1/14` and `1/4`), and the compression.
+
+## 265. At rank 1 the tower's moments are the moments of `|Γ(¼ + it/2)|²`; all four rungs closed, 2026-12-29
+
+Tom: "Do rank 1".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/IntegerMoments.lean`, `RH.ThroatNodes`, 12 theorems, standard axioms; its two inputs from the tree,
+`CohnElkies.complexGamma_vertical_polynomial_bound` and `RH.BerryKeating.Plancherel.throat_spectral_gamma`, print standard axioms too.
+
+**Searched before building.** The step that was missing at rank 1 (join 260) was a decay bound for `Γ(¼ + it/2)`; the tree's bound in
+`BKPlancherel` (`‖Γ(¼ + iy)‖(1/16 + y²) ≤ Γ(9/4)`) gives only `O(1/t²)`. `rg` for vertical Gamma bounds found
+`complexGamma_vertical_polynomial_bound` in `Vendor/P2M/Definitions/Def_SpherePacking.lean` (namespace `CohnElkies`): `|Im z|ᵏ ‖Γ(z)‖ ≤ Γ(Re z + k)`
+for `Re z > 0` and every `k`, from `Γ(z + k) = Γ(z) ∏ (z + j)` and `‖Γ(w)‖ ≤ Γ(Re w)`. That is polynomial decay of every order, which is all the
+moments need; no exponential bound was built.
+
+- `norm_Gamma_quarter_bound`, `pow_mul_g1_le`: `|t|ⁿ |Γ(¼ + it/2)|² ≤ K/(1 + t²)`; **`integrable_pow_g1`**: every moment is finite.
+- `g1_even`: `|Γ(¼ − it/2)| = |Γ(¼ + it/2)|`; `integral_g1_sin`: the sine part vanishes.
+- **`fourier_g1`**: `𝓕|Γ(¼ + i·/2)|²(ξ) = (4π√π/√2)/√cosh(2πξ)`, from `throat_spectral_gamma` at `x = 2πξ`.
+- `moment_one_fourier`: `Real.iteratedDeriv_fourier` with `iteratedDeriv_throat` at rank 1.
+- **`integers_moments`**: `⟨e₀, Jʲ e₀⟩ = (√2/(4π√π)) ∫ tʲ |Γ(¼ + it/2)|² dt`. **`integers_cut_gauss`**: the bridge's tower cut at `N` is the Gauss rule
+  of that measure to degree `2N + 1`.
+
+**What it teaches.** The ladder is closed. At every rung `n = 1, 2, 4, 8` (integers, Gaussian integers, Hurwitz quaternions, octavians) the
+Jacobi tower `b_m = √(m(m − 1 + n/2))` is the three-term recurrence of the Kerr factor's Gamma measure `|Γ(n/4 + it/2)|²` on a vertical line;
+its evolution converges to the throat `(1/√cosh u)ⁿ` (join 227); its cut towers are the measure's Gauss rules (joins 242, 260, 265); and its Gauss
+nodes carry the measure's positive point of the amplituhedron (join 239, `throat_point`). The rank-1 input was already in the tree, in a
+sphere-packing file: the polynomial vertical Gamma bound Cohn–Elkies needed is the bound the integers' moments need. Checked from both sides:
+`1, 0.5, 1.75, 17.375, 342.0625`.

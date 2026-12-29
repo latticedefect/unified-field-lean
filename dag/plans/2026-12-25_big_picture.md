@@ -6451,3 +6451,13 @@ most `4P + 8 log P + 36` of them, with the box enlarged (`uniformGap_of_steps_to
 (`near_conv`), so one Migdal–Kadanoff step sends `ε` to `2¹⁷ε⁴` and the flow collapses doubly exponentially (`near_mkIter`). Against a theory with
 a finite mass, whose box defect falls only like `e^{−M·2^K}`, every long chain of steps into the collapse is false (`eventually_not_purer_chain`,
 `not_wilsonDescent_of_mass`). Not reached: the box at influence up to `1/4`, which needs PatchGap's slab-loss forgetting in a local form.
+
+### 10.270 The 29th: rank 1, and the ladder closed
+
+Tom: "Do rank 1". Join 265. `RH.ThroatNodes.integers_moments`: `⟨e₀, Jʲ e₀⟩ = (√2/(4π√π)) ∫ tʲ |Γ(¼ + it/2)|² dt`, and `integers_cut_gauss`. The
+analytic input was in the tree: `CohnElkies.complexGamma_vertical_polynomial_bound` (`|Im z|ᵏ |Γ(z)| ≤ Γ(Re z + k)`, from the sphere-packing
+port) makes every moment finite, and `throat_spectral_gamma` is the Fourier transform. Standard axioms; both sides give
+`1, 0.5, 1.75, 17.375, 342.0625`.
+
+**What it says.** On all four rungs of the ladder of number systems the tower, the Kerr factor's Gamma measure, its Gauss nodes and its
+amplituhedron point are one object.

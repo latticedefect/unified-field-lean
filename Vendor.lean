@@ -15639,6 +15639,7 @@ import Vendor.Whole.Dec29.KerrPhase.GaussianPhase
 import Vendor.Whole.Dec29.ThroatNodes.ThroatNodes
 import Vendor.Whole.Dec29.ThroatNodes.GaussianMoments
 import Vendor.Whole.Dec29.ThroatNodes.HigherMoments
+import Vendor.Whole.Dec29.ThroatNodes.IntegerMoments
 import Vendor.Whole.Dec29.StrongBSD.Statement
 import Vendor.Whole.Dec29.StrongBSD.DensityLeading
 import Vendor.Whole.Dec29.StrongBSD.ShaDensities
