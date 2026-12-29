@@ -6034,3 +6034,11 @@ Tom: "prove the Kohn–Sham equation with interaction between primes". `DensityF
 **What is proved.** In a family of states the joint density at two primes is a mixture, and the primes interact. Its one-prime densities are the family's averages (`RH.DensityFabric.famDensity_marginal_left`). Each is the unique minimiser of an entropy plus the effective potential `−log avg_a e^{−v_a}` (`ks_minimizer`), and that potential lies below the mean of the states' potentials (`ksPot_le_mean`). The interaction the product of one-prime densities misses is, at the first harmonics, `(2π)² r s` times the covariance of the normalised eigenvalues (`connected_correlation`), which is the gas's mixed response (`covariance_eq_response`). On the supersingular networks that covariance tends to `0` with the level (`network_interaction_vanishes`, from Serre's joint law).
 
 **What it says.** The interaction between primes is a covariance over the family, and Kohn and Sham's independent primes carry everything else. On the networks the interaction vanishes in the limit, so there the system of independent primes is exact.
+
+### 10.229 The 28th: the ground state of all the primes is at the critical line
+
+Tom: "prove the ground state on the critical line". `DensityFabric/GroundState.lean` (12 theorems, standard axioms).
+
+**What is proved.** Each prime's density minimises its functional with minimum `2π log(1 − p^{−2σ})`. Adding over all the primes gives the ground-state energy of the whole system. For `σ > 0` it is finite exactly when `σ > ½` (`RH.DensityFabric.summable_groundEnergy_iff`, from Euler's `Σ 1/p = ∞`). It increases strictly on `σ > ½` (`totalGround_strictMonoOn`), falls to `−∞` as `σ → ½` (`totalGround_tendsto_atBot`), and equals `−2π log ζ(2σ)` (`exp_totalGround`). Here `σ` is the analytic variable of the wave's `L`-function, whose critical line is `σ = ½`.
+
+**What it says.** The lowest energy of all the primes together is reached at the critical line and nowhere else, by the pole of `ζ(2σ)`: the same pole that adds one to the rank. The minima do not see the wave, so this places the ground state of the density functional on the line, not the zeros of a wave's `L`-function. The ground state whose transform has its zeros on the line is Connes and van Suijlekom's (`RH.ConnesVS.theorem_6_1`), with its gap as a hypothesis.

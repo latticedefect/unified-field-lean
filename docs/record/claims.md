@@ -154,7 +154,10 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     family of states the primes interact through the covariance of their eigenvalues; a Kohn–Sham system of
     independent primes reproduces every one-prime density, with a non-positive exchange–correlation potential, and on
     the supersingular networks the interaction tends to `0` with the level (`RH.DensityFabric.ks_minimizer`,
-    `connected_correlation`, `network_interaction_vanishes`).
+    `connected_correlation`, `network_interaction_vanishes`). The total ground-state energy of all the primes,
+    `−2π log ζ(2σ)`, is finite exactly for `σ > ½`, rises with `σ`, and falls to `−∞` at the critical line `σ = ½`
+    (`RH.DensityFabric.ground_state_at_critical_line`). It is the same for every wave, so it does not locate the zeros
+    of a wave's own `L`-function.
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.

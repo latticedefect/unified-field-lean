@@ -77,6 +77,18 @@ normalised eigenvalues over the family (`connected_correlation`). That covarianc
 Kohn–Sham system becomes exact. The Kohn–Sham equation holds by the definition of the effective potential; the content is
 the marginals, the sign of the exchange–correlation potential, the form of the interaction and its limit.
 
+**The ground state of all the primes is at the critical line.** Adding each prime's minimum `2π log(1 − p^{−2σ})` over
+all the primes gives the ground-state energy of the whole system, `2π Σ_p log(1 − p^{−2σ})`. Here `σ` is the analytic
+variable of the wave's `L`-function, with critical line `σ = ½`. For `σ > 0` the sum is finite exactly when `σ > ½`
+(`summable_groundEnergy_iff`, from Euler's divergence of `Σ_p 1/p`). On `σ > ½` it increases strictly
+(`totalGround_strictMonoOn`), and it falls to `−∞` as `σ → ½` (`totalGround_tendsto_atBot`). It equals `−2π log ζ(2σ)`
+(`exp_totalGround`). So the lowest energy the system reaches is at the critical line and nowhere else
+(`ground_state_at_critical_line`), by the same pole of `ζ(2σ)` that adds one to the rank in `curve_density_product`.
+The minima do not depend on the wave, so this locates the ground state of the density functional. It says nothing about
+where a wave's own `L`-function vanishes. That sharper sense, the zeros of a ground state's transform on the line, is
+Connes and van Suijlekom's theorem in the tree (`RH.ConnesVS.theorem_6_1`), whose spectral gap (H2) and approximation
+(H3) are hypotheses there.
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis
