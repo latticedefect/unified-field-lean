@@ -49,7 +49,7 @@ vacuum, the next is the lightest glueball, and the gap is the distance between t
 
 **Strong coupling.** The points are spread over the sphere. A tube of colour costs a fixed amount for each link, so the lightest thing
 is the smallest closed tube, four links round one plaquette (`mass_four_links`). Doubling a box costs `e^{−m a}`, one glueball going once
-round it. The gap is proved here, in every volume, for SU(2) up to `β = 2/5` and for every SU(N) up to `1/14`.
+round it. The gap is proved here, in every volume, for SU(2) up to `β = 11/25` and for every SU(N) up to `1/14`.
 
 **Towards weak coupling.** The points gather round the identity and the sphere looks flat. What is left of its curvature is that turns do
 not commute. Light has the flat part and not this. The glueball grows in lattice units while its physical size stays, so the gap in
@@ -105,8 +105,8 @@ any reciprocal Hecke gluing have their zeros on the imaginary axis (`RH.RotorLee
 (`RH.CMTorus.HodgeLocus.corner_weights_aut`).
 
 In four dimensions the Wilson lattice has a transfer operator whose trace powers are the partition function, a gap at
-every volume, and a gap uniform in the volume for SU(2) up to `β = 2/5` and for every SU(N) up to `β = 1/14`
-(`RH.TransferOperator.transfer_spectrum`, `transfer_hasRatio`, `RH.PatchGap.uniformGap_two_fifths`,
+every volume, and a gap uniform in the volume for SU(2) up to `β = 11/25` and for every SU(N) up to `β = 1/14`
+(`RH.TransferOperator.transfer_spectrum`, `transfer_hasRatio`, `RH.PatchWide.uniformGap_wide`,
 `RH.SpectralWeight.uniformGap_fourteenth`); and the gap at any coupling follows from one inequality between partition
 functions on one finite box (`RH.OneBox.uniformGap_of_box`), the same criterion that closes the rotors. The shtuka's
 own step has a gap in that same definition at every prime level
@@ -121,15 +121,17 @@ gap, the area law for the flux and the area law between two static charges (`RH.
 
 ## The four-dimensional gap on an explicit range, and the weak-coupling gap as one doubling of scale
 
-For SU(2) at `0 ≤ β ≤ 2/5`, and for every SU(N) at `0 ≤ β ≤ 1/14`, Wilson's lattice theory in four dimensions has a
-mass gap uniform in the volume, and the correlation of two plaquettes decays at one rate at every side
-(`uniformGap_two_fifths`, `uniformGap_fourteenth`, `plaquette_decay_two_fifths`, `plaquette_decay`). The one-box
-inequality holds up to `1/14`, and up to `2/5` for SU(2) (`smallBox_fourteenth`, `RH.YMLight.smallBox_two_fifths`; by influences
+For SU(2) at `0 ≤ β ≤ 11/25`, and for every SU(N) at `0 ≤ β ≤ 1/14`, Wilson's lattice theory in four dimensions has a
+mass gap uniform in the volume, and up to `2/5` and `1/14` the correlation of two plaquettes decays at one rate at every side
+(`RH.PatchWide.uniformGap_wide`, `uniformGap_two_fifths`, `uniformGap_fourteenth`, `plaquette_decay_two_fifths`, `plaquette_decay`). The one-box
+inequality holds up to `1/14`, and up to `11/25` for SU(2) (`smallBox_fourteenth`, `RH.PatchWide.smallBox_wide`; by influences
 alone it was `1/8`, `smallBox_two_eighth`). What took the gap of
 SU(2) from `1/8` to `2/5` is charging a plaquette as one unit. Its four links pull on each other with no fixed sign.
 Charged link by link, at the worst case of each, the method stopped at `1/8`. Averaged over the other links first, a
 plaquette of space loses `0.18` and one of time `0.1395`, and the gap needs only `2 · 0.1395 + 4 · 0.18 < 1`
-(`loss_space`, `loss_time`, `uniformGapW_of_slabLoss`). The idea, that a term with no sign is averaged before the
+(`loss_space`, `loss_time`, `uniformGapW_of_slabLoss`). What took it from `2/5` to `11/25` is two of the estimates: the second
+order of the pull of two links, which acts on other functions than the first and need not be added at its worst (`second_order`), and
+the energy of a plaquette function that is not a sum of functions of one link (`energy`). The method ends near `β = 1/2`. The idea, that a term with no sign is averaged before the
 diffusion absorbs it, is taken from Alpöge and Buckmaster's Navier–Stokes paper, and none of their code is used. The
 criterion holds for every SU(N) and every plaquette weight.
 

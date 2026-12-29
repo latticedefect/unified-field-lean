@@ -7,13 +7,13 @@
 -- module Vendor/Whole/Dec24/OpenaiLawBridge/Slice.lean e8ee97f3ef9e817b
 -- module Vendor/Whole/Dec24/TwoDTransfer/WilsonSlice.lean 073641e42c4f563c
 -- module Vendor/Whole/Dec25/FixedBox/TwoDDoubling.lean 0cd8d944965abd30
--- module Vendor/Whole/Dec25/HurwitzGauge/HurwitzFourD.lean a666c78b47aa9242
+-- module Vendor/Whole/Dec25/HurwitzGauge/HurwitzFourD.lean 10879e19004b9044
 -- module Vendor/Whole/Dec25/HurwitzGauge/ObsHurwitz.lean 3f9d41c3be2b8257
 -- module Vendor/Whole/Dec25/PatchGap/LastDoubling.lean 549bcb03f0d2d9ad
--- module Vendor/Whole/Dec25/PatchGap/SlabSU2.lean aeef68ca4e8fbd62
+-- module Vendor/Whole/Dec25/PatchGap/SlabSU2.lean 2e4fe3caf371443f
 -- module Vendor/Whole/Dec25/SpectralWeight/DoublingDefect.lean 31efe0535398e64e
 -- module Vendor/Whole/Dec25/SpectralWeight/SlabRatio.lean f183073bbe93337c
--- module Vendor/Whole/Dec25/SpectralWeight/SmallBoxTwo.lean a3beafaf1751e15b
+-- module Vendor/Whole/Dec25/SpectralWeight/SmallBoxTwo.lean a8d831e6ebc10ce0
 -- module Vendor/Whole/Dec25/ToricCode/CentreArea.lean 0fb638b6ca8a1a6c
 -- module Vendor/Whole/Dec25/WeakCoupling/BlockGap.lean d318bd839fb80d8f
 -- module Vendor/Whole/Dec25/WeakCoupling/BlockTwist.lean f1b387423b48858e
@@ -35,11 +35,27 @@
 -- module Vendor/Whole/Dec28/FreeTurns/LightAndGluons.lean aefcd569aaf02bda
 -- module Vendor/Whole/Dec28/OneTorusChain/ChainSU3.lean 6232a46f89549d7c
 -- module Vendor/Whole/Dec28/OneTorusChain/Family.lean cc6b97cf2ecbdd85
+-- module Vendor/Whole/Dec29/PatchWide/Gap.lean 223b37061a5e0384
+-- module Vendor/Whole/Dec29/YMLight/Bridge.lean 451a751a96baff9b
+-- module Vendor/Whole/Dec29/YMLight/Collapse.lean 9a58a4ba1373222f
+-- module Vendor/Whole/Dec29/YMLight/Descent.lean 88e22be50ca9e30e
+-- module Vendor/Whole/Dec29/YMLight/EndLossWilson.lean f0d02831a6443d7b
+-- module Vendor/Whole/Dec29/YMLight/Entry.lean 339c8cebc15ff163
+-- module Vendor/Whole/Dec29/YMLight/Fluctuation.lean 4f924194cc9d1d20
+-- module Vendor/Whole/Dec29/YMLight/Gap.lean 7a185101102c3abd
+-- module Vendor/Whole/Dec29/YMLight/Junction.lean 572fa1e2d10f4377
+-- module Vendor/Whole/Dec29/YMLight/PatchEnds.lean c8dcbb85b870f90d
+-- module Vendor/Whole/Dec29/YMLight/PatchLocal.lean 922cf2728325d285
+-- module Vendor/Whole/Dec29/YMLight/Steps.lean 887efa1a6d2fc06a
+-- module Vendor/Whole/Dec29/YMLight/WilsonChain.lean 9517973d567a3c76
+-- module Vendor/Whole/Dec29/YMLight/WilsonCompression.lean fa04e657222c50f6
 -- module Vendor/Whole/Nov17/YmGapNewer/CurrentMoment.lean 60a3d6aafaa980cb
 'RH.TransferOperator.transfer_spectrum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TransferOperator.transfer_hasRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenaiLawBridge.wilsonAction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenaiLawBridge.periodZ_eq_boxZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PatchWide.uniformGap_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PatchWide.smallBox_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchGap.uniformGap_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchGap.plaquette_decay_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpectralWeight.uniformGap_fourteenth' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -84,19 +100,15 @@
 'RH.CurvatureBite.light_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CurvatureBite.steps_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physicalBox_of_passageAlong' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.chainOpen₃_of_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.ym_mass_gap_su3_of_input' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.ym_mass_gap_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physical_gap_of_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.cubeDefect_le_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.exists_coarse_side' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physicalBox_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.chainOpen₃_of_fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.ym_mass_gap_su3_of_fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physical_gap_of_fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.near_of_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.descentSteps_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.clock_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.descent_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.boxDefect_le_of_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physicalBox_of_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -104,109 +116,50 @@
 'RH.YMLight.junction_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.junction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.junction_of_perSite' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.boxDefect_le_of_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.slack_of_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.relF_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.junction_wilson_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.zero_le_boxDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.compression_of_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.box_at_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.uniformGap_at_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physicalBox_of_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physical_gap_of_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.chain_to' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.not_purer_of_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.not_purityStep_of_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.mk_outruns_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.not_purer_of_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_purer_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.not_purityStep_of_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.box_of_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.stop_of_wilsonDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.uniformGap_of_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.passageCompression_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.physicalBox_of_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physical_gap_of_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.sHalf_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.prod_planes4' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.prodW_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.partW_time' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.prod_planes3' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.siteKernelW_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.partW_time_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.boxW_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.defB_eq_defW' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.defB_le_of_infl' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.eventually_defB_small' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.wilsonStop_of_infl' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.uniformGap_of_steps_infl' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.prodW_renorm' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.partW_renorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.defB_renorm' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.eventually_defB_small_of_entered' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.wilsonStop_of_entered' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.uniformGap_of_steps_to_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.blockSteps_le_count' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.near_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.integral_inv_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.near_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.near_mkStep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.near_mkIter' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.defB_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.not_purer_chain_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.eventually_not_purer_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_wilsonDescent_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.chg_local' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.slab_forget_patch_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.slab_forget_local' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.slab_forget_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.slab_forget_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.endD_one_link_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.endD_cross_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.cross_ratio_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.trace_doubling_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.defW_le_of_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.defB_le_of_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.eventually_defB_small_of_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.local_osc' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.local_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.ov_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.end_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.end_ratio_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.end_ratio_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.end_forget_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.end_forget_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.endForget_of_endLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.eventually_defB_small_of_endLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.wilsonStop_of_endLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.uniformGap_of_steps_endLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.patchLoss_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.patchLoss_single' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.cell_fieldJ' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.others_fieldJ' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.space_formJ' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.space_corJ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.loss_spaceJ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.loss_timeJ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.endLoss_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.eventually_boxDefect_small_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.smallBox_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.runStepUpTo_of_runStep' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.fall_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.good_at_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.smallBox_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.physicalBox_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physical_gap_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physicalBox_of_passage_box' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.smallBox_passage_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.oneLoop_rate_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.chainTo_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.compression_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.compression_of_matchedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.matchedChain_of_at' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.good_uniform_below' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.physicalBox_of_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.physical_gap_of_matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.YMLight.not_matched_fixed_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 31447 MB, largest Lean process 5317 MB, 5 s compiling, done
+memguard: lowest available 7607 MB, largest Lean process 10616 MB, 10 s compiling, done

@@ -20,7 +20,7 @@ Each item is a named Lean statement that is not a theorem, or what is left aroun
   the classical limit, and the continuum of points on a circle (`ContinuumCore`). The escape of mass is a theorem (`noEscape`), and so is the
   symmetric square (`symSqEntire`).
 - **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap uniform in the volume for SU(2) up to
-  `β = 2/5` and for every SU(N) up to `β = 1/14` (`RH.PatchGap.uniformGap_two_fifths`,
+  `β = 11/25` and for every SU(N) up to `β = 1/14` (`RH.PatchWide.uniformGap_wide`,
   `RH.SpectralWeight.uniformGap_fourteenth`), a gap and an area law for the blocked theory from every coupling
   (`mk_uniformGapW`, `blocked_flux_area`), and a gap at every coupling in two dimensions. Open: the gap at weak coupling,
   where OpenAI's theory lives.
@@ -44,7 +44,7 @@ in [LIVE_PROOF.md](../../LIVE_PROOF.md) and in the record of the joins,
 variable the scale is the rapidity `η = ½ log q` of the step: the continuum is `η → 0`, and the gap is proved for
 large `η`.
 
-- **Yang–Mills at weak coupling.** The gap is proved for SU(2) up to `β = 2/5` and for every SU(N) up to `β = 1/14`.
+- **Yang–Mills at weak coupling.** The gap is proved for SU(2) up to `β = 11/25` and for every SU(N) up to `β = 1/14`.
   Beyond that it is one of three equivalent-looking statements, none proved: one box whose side grows with `β`
   (`RH.OneBox.SmallBox`; the side is at least `(β/(80(2 log β + 58)))^{1/4}`), one doubling of scale along the block
   flow (`OneStepAbove`), or the finite-size correction to the free energy on a torus of side at most `exp(cβ)`

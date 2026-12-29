@@ -31,8 +31,8 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
    *Proved:* for every SU(N) and every coupling, the gap at every large enough volume follows from one inequality
    between partition functions on one finite box, `SmallBox` (`RH.OneBox.uniformGap_of_smallBox`). For SU(2) the
    inequality comes down to two facts, that electric flux is suppressed and that the states with no flux have a gap
-   (`RH.OneBox.boxDefect_le`). The gap itself is proved for SU(2) up to `β = 2/5`
-   (`RH.PatchGap.uniformGap_two_fifths`) and for every SU(N) up to `β = 1/14`
+   (`RH.OneBox.boxDefect_le`). The gap itself is proved for SU(2) up to `β = 11/25`
+   (`RH.PatchWide.uniformGap_wide`) and for every SU(N) up to `β = 1/14`
    (`RH.SpectralWeight.uniformGap_fourteenth`). For two-dimensional rotors of three or more components the box
    criterion holds at every coupling (`RH.RotorGap.smallBox`). For a gauge group whose centre contains `−1`, Wilson
    loops are bounded at every coupling by a power of the mined share of each time sheet's hole

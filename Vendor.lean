@@ -15727,6 +15727,11 @@ import Vendor.Whole.Dec29.ZeroFree.EllipseStep
 import Vendor.Whole.Dec29.ZeroFree.Continue
 import Vendor.Whole.Dec29.ZeroFree.Coupling
 import Vendor.Whole.Dec29.ZeroFree.Scaling
+import Vendor.Whole.Dec29.PatchWide.Energy
+import Vendor.Whole.Dec29.PatchWide.Moment
+import Vendor.Whole.Dec29.PatchWide.Spin
+import Vendor.Whole.Dec29.PatchWide.Plaq
+import Vendor.Whole.Dec29.PatchWide.Gap
 import Vendor.Whole.Dec29.WeilShtuka.SheafTower
 import Vendor.Whole.Dec29.WeilShtuka.WeilShtuka
 import Vendor.Whole.Dec29.WeilShtuka.EichlerHalfStep

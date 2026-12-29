@@ -12,7 +12,7 @@ KG, LG = W + 'Dec23/TransferOperator/KernelGap.lean', W + 'Dec23/TransferOperato
 SK, BT, OB = W + 'Dec23/TransferOperator/SliceKernel.lean', W + 'Dec23/OneBox/BoxTorus.lean', W + 'Dec23/OneBox/OneBox.lean'
 CITED = [('Dec23/TransferOperator/LatticeGap', ['transfer_spectrum_nonneg', 'transfer_hasRatio']),
          ('Dec24/OpenaiLawBridge/Lattice', ['wilsonAction_eq']), ('Dec24/OpenaiLawBridge/Slice', ['periodZ_eq_boxZ']),
-         ('Dec25/PatchGap/SlabSU2', ['uniformGap_two_fifths']), ('Dec25/PatchGap/LastDoubling', ['plaquette_decay_two_fifths']),
+         ('Dec29/PatchWide/Gap', ['uniformGap_wide', 'smallBox_wide']), ('Dec25/PatchGap/SlabSU2', ['uniformGap_two_fifths']), ('Dec25/PatchGap/LastDoubling', ['plaquette_decay_two_fifths']),
          ('Dec25/SpectralWeight/SlabRatio', ['uniformGap_fourteenth']), ('Dec25/ToricCode/CentreArea', ['wilson_area_strong_su']),
          ('Dec24/TwoDTransfer/WilsonSlice', ['sliceKer_ratio_attained', 'uniformGap2D']), ('Dec18/SethWilsonNotes/MigdalJoin', ['migdal_torus']),
          ('Dec25/FixedBox/TwoDDoubling', ['doubling2D_iff']), ('Dec22/YangMillsTheta/LatticeZeta', ['lattice_yangMills_zeta']),
@@ -67,7 +67,7 @@ BODY = r'''
 
 <section id="where-s">
   <h2>Where it is proved</h2>
-  <p class="lede">For SU(2) the gap is uniform in the volume for every β from 0 to 2/5 ({{uniformGap_two_fifths}}), and there the correlation of two squares dies off exponentially in time ({{plaquette_decay_two_fifths}}). For every SU(N) it holds from 0 to 1/14
+  <p class="lede">For SU(2) the gap is uniform in the volume for every β from 0 to 11/25 ({{uniformGap_wide}}; to 2/5 first, {{uniformGap_two_fifths}}), and up to 2/5 the correlation of two squares is proved to die off exponentially in time ({{plaquette_decay_two_fifths}}). For every SU(N) it holds from 0 to 1/14
   ({{uniformGap_fourteenth}}). Wilson loops obey an area law, which is how quarks are held together, but only for β below about 0.0004, and for loops whose sides are the side of the box over a power of two ({{wilson_area_strong_su}}).</p>
   <div class="chart"><div id="map"></div>
     <div class="key"><span><svg viewBox="0 0 12 12"><rect y="3" width="12" height="6" rx="3" fill="var(--s1)"/></svg>Wilson's theory in four dimensions</span><span><svg viewBox="0 0 12 12"><rect y="3" width="12" height="6" rx="3" fill="var(--s2)"/></svg>a different theory</span></div></div>
@@ -132,7 +132,7 @@ BODY = r'''
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>The gap at weak coupling.</b> For Wilson's theory in four dimensions it is not proved at any β above 2/5; the section above has it up to one constant. The tree has it in several forms, each a theorem with the open statement as its hypothesis. One is the box: if along a family of couplings going to the continuum one box of bounded physical size passes the
+    <li><b>The gap at weak coupling.</b> For Wilson's theory in four dimensions it is not proved at any β above 11/25; the section above has it up to one constant. The tree has it in several forms, each a theorem with the open statement as its hypothesis. One is the box: if along a family of couplings going to the continuum one box of bounded physical size passes the
       test, the family has a gap in physical units ({{gap_of_physicalBox}}). Another is a single doubling of the lattice spacing, compared with the theory it came from ({{uniformGap_weak_of_oneStep}}).</li>
     <li><b>The open part of the chain for SU(N) is one statement with three clauses,</b> and for SU(3) one input. With it, with a theorem of ym_gap that is proved in ym_gap's own build and is a hypothesis in this one, and with the other simple groups treated, existence and gap follow together ({{jointExistenceWithGap_of_chainOpen}}). That is a reduction. It makes the problem no smaller.</li>
     <li><b>The simplified theories are no substitute.</b> Two dimensions has no running coupling: one doubling there is exact ({{doubling2D_iff}}). The blocked theory bounds Wilson's partition function from above, and bounds from above on two numbers say nothing about their ratio.</li>
@@ -163,7 +163,7 @@ function bess(n, x){ const key = n + ',' + x; if (key in BM) return BM[key]; con
 const w = (k, b) => bess(k + 1, b) / bess(1, b), tension = b => -Math.log(w(1, b)), g3 = v => v >= 100 ? v.toFixed(0) : String(+v.toPrecision(3));
 
 // where the gap is proved: the end of each range is the theorem's own number
-{ const rows = [['a gap, SU(2)', .4, 's1', 'proved for 0 ≤ β ≤ 2/5', '2/5'], ['a gap, every SU(N)', 1 / 14, 's1', 'proved for 0 ≤ β ≤ 1/14', '1/14'], ['one box is enough, SU(2)', 1 / 8, 's1', 'proved for 0 ≤ β ≤ 1/8', '1/8'],
+{ const rows = [['a gap, SU(2)', .44, 's1', 'proved for 0 ≤ β ≤ 11/25', '11/25'], ['a gap, every SU(N)', 1 / 14, 's1', 'proved for 0 ≤ β ≤ 1/14', '1/14'], ['one box is enough, SU(2)', .44, 's1', 'proved for 0 ≤ β ≤ 11/25', '11/25'],
     ['area law, every SU(N)', -Math.log(1 - 1 / 1152) / 2, 's1', 'proved while 576 (1 − e^(−2β)) ≤ ½', '0.00043'], ['two dimensions, SU(2)', Infinity, 's2', 'a gap at every β > 0', 'every β'], ['blocked theory, SU(2)', Infinity, 's2', 'a gap from every β ≥ 0, after enough doublings', 'every β']];
   const draw = () => { const nar = innerWidth < 640, W = nar ? 420 : 860, l = nar ? 10 : 190, r = 16, t = 34, rh = nar ? 44 : 32, H = t + rows.length * rh + 36, lo = -4, hi = 2, X = b => l + (Math.log10(b) - lo) / (hi - lo) * (W - l - r); let s = '<g class="ax">';
     for (let k = lo; k <= hi; k++) s += `<line x1="${X(10 ** k)}" y1="${t}" x2="${X(10 ** k)}" y2="${H - 36}"/><text x="${X(10 ** k)}" y="${H - 20}" text-anchor="middle">${10 ** k}</text>`; s += `<text class="lab" x="${(l + W - r) / 2}" y="${H - 4}" text-anchor="middle">β (strong coupling on the left, the continuum far to the right)</text></g>`;
@@ -199,6 +199,8 @@ def main():
     need(W + 'Dec25/ToricCode/OddSheets.lean', 'def sheetBase : ℕ := 576')
     need(W + 'Dec25/ToricCode/CentreArea.lean', '(sheetBase : ℝ) * (1 - Real.exp (-(2 * β))) ≤ 1 / 2')
     need(W + 'Dec25/PatchGap/SlabSU2.lean', '(hβ2 : β ≤ 2 / 5) : UniformGap 2 β')
+    need(W + 'Dec29/PatchWide/Gap.lean', '(hβ2 : β ≤ 11 / 25) : UniformGap 2 β')
+    need(W + 'Dec29/PatchWide/Gap.lean', '(hβ2 : β ≤ 11 / 25) : RH.OneBox.SmallBox 2 β')
     need(W + 'Dec25/SpectralWeight/SlabRatio.lean', '(h : β ≤ 1 / 14) : UniformGap N β')
     need(W + 'Dec25/SpectralWeight/SmallBoxTwo.lean', '(h : β ≤ 1 / 8) : RH.OneBox.SmallBox 2 β')
     code = {'__PLAQ4__': N.block(BT, 'def plaq4'), '__PLAQ__': N.block(SK, 'noncomputable def plaq '), '__ACT4__': N.block(BT, 'noncomputable def act4'), '__RATIO__': N.block(KG, 'def HasRatio'),

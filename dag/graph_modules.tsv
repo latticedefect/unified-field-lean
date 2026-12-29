@@ -9698,6 +9698,11 @@ Vendor.Whole.Dec29.KerrPhase.GaussianPhase	1732bba6bc84577b38717dcb2d336fa37eeda
 Vendor.Whole.Dec29.KerrPhase.KerrPhase	b905c4dff61b775a6e0113bdbf18b63c8ee7ae8a	28
 Vendor.Whole.Dec29.LightMass.LightMass	7e37bb0f9198b74517b34d647934baa365466caa	10
 Vendor.Whole.Dec29.PatchBox.BoxTwoFifths	882be03538dfcaffde3420ba4384242d9980dfdf	4
+Vendor.Whole.Dec29.PatchWide.Energy	b64ecebe1eed746c65a40a2bcb49f2dc52607897	8
+Vendor.Whole.Dec29.PatchWide.Gap	9c1178398d1fedc0a5ea6649c2588e290effbf12	11
+Vendor.Whole.Dec29.PatchWide.Moment	a6efae3c201c436092692e307ef1eaed59a58f4f	11
+Vendor.Whole.Dec29.PatchWide.Plaq	4e97e6a19801144f6be90061eda9d4d5b3db3b4d	7
+Vendor.Whole.Dec29.PatchWide.Spin	d7039abf2908cc197dbeb9f0692a184570661dac	8
 Vendor.Whole.Dec29.StateAction.Kernel	b0ccbb1618373dbe8eb62d0ca2527857ef156ab0	16
 Vendor.Whole.Dec29.StateAction.Lowest	489d898442e5cd2ca5fa6676b3ebf79e5ac02076	27
 Vendor.Whole.Dec29.StateAction.States	b069ec606b3cbebffb832803cc0fa4dcdf5a035a	22

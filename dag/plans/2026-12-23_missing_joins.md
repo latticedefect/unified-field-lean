@@ -8826,3 +8826,23 @@ below the bound: the bounds count only disjoint moves.
 **Triviality, and what it does not say.** `code_lose` applied three times; what is found is the disjoint codewords. That physical cells are bound by these
 codes is supposed, as `faceCode` is in `shared_in_four_dims`, not derived.
 
+## 288. The SU(2) gap up to `β = 11/25`, with no hypothesis, 2026-12-29
+
+Tom: "you're spinning"; "Raise 2/5".
+Lean: `Vendor/Whole/Dec29/PatchWide/{Energy, Moment, Spin, Plaq, Gap}.lean`, `RH.PatchWide`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of `Gap`. Not checked by a second reader.
+
+**Proved, with no hypothesis.** **`uniformGap_wide`**: `UniformGap 2 β` for `0 ≤ β ≤ 11/25`, the four-dimensional SU(2) lattice theory in every volume. **`smallBox_wide`**: `SmallBox 2 β` on the same range. Before, `2/5` since 2026-12-25.
+
+**Used by name.** `RH.PatchGap` (`Reads`, `PairCor`, `chain_step`, `two_angles`, `six_sum`, `gram_row`, `moments`, `centre`'s contraction, `exp_rem`, `marg_ge`, `twoW_eq`, `spin_Mq`, `J_le_exp`, `J_ge_exp`, `space_form`, `others_field`); `RH.YMLight.eventually_defB_small_of_endLoss`; `RH.OneBox.uniformGap_of_smallBox`.
+
+**Where `2/5` stopped.** The criterion of PatchGap is `2 δt + 4 δs < 1`, `δt` and `δs` the losses of a time and of a spatial plaquette charged as one unit. At `2/5` it stood at `2 · 0.1395 + 4 · 0.18 = 0.999`. Most of that was the estimates and not the theory.
+
+**Two repairs.**
+- **`second_order`**, **`two_cor`**. The correlation of two links with the coupling `b` is `b/4` at first order, carried by the linear functions. The second order was bounded by its square mean, `0.354 b² c(b)`. By one use of Cauchy and Schwarz with the lengths `‖X‖`, `‖Y‖` as weights it is bounded as an operator, `¼ b² c(b)`. That needs **`var_len`**: `∫ ⟨e, Y⟩² ‖Y‖² ≤ ¼` in every field up to `2.42`, `Y` the link less its mean; from the third moments, by moving the field along itself (`along`), and an inequality in the ratios of Bessel functions (`ratio_bound`).
+- **`energy`**. A plaquette function with no one-link part had energy at least `(1 − c)(5 − 4ε − c₁)/3`, at most `5/3`; the value without coupling is `2`. Squaring the sum of the four projections, where two of them overlap only on the two links they share, gives `4 − U` with `U² = (1 + 3c) U + 2(1 − c)(1 + 4ε + c₁)`: `1.57` at `11/25`, where the old bound gives about `1.31`.
+
+With the correlations `0.145`, `0.063`, `0.0314` at `11/25` (`cor_held`, `cor_one`, `cor_two`) the losses are `0.145` and `0.176` (`endLoss_wide`), and the criterion stands at `0.994`.
+
+**What it is not.** `11/25` is strong coupling still; the crossover of SU(2) is near `β = 2.2`. The method has an end. With the correlation at its leading value `b/4` the same argument stops near `β = 1/2` (arithmetic, not Lean), so weak coupling needs another idea and not a sharper constant.
+
+**What it teaches.** The loss was in adding what does not add. The first order of the coupling acts on linear functions and the second on quadratic ones; a bound that takes the worst of each at once pays for a function that is both. The same holds of a plaquette: a function of two links costs two links.
