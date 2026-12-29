@@ -15774,6 +15774,8 @@ import Vendor.Whole.Dec29.FractalFabric.Walls
 import Vendor.Whole.Dec29.FractalFabric.Grid
 import Vendor.Whole.Dec29.FractalFabric.Count
 import Vendor.Whole.Dec29.FractalFabric.Words
+import Vendor.Whole.Dec29.FractalFabric.Drain
+import Vendor.Whole.Dec29.FractalFabric.Settle
 import Vendor.Whole.Dec29.WeilShtuka.SheafTower
 import Vendor.Whole.Dec29.WeilShtuka.WeilShtuka
 import Vendor.Whole.Dec29.WeilShtuka.EichlerHalfStep

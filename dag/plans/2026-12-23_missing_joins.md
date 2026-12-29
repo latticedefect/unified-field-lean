@@ -9797,12 +9797,12 @@ Lean: `Vendor/Whole/Dec29/FractalFabric/Words.lean`, `RH.FluxWords`, `#print axi
 **Is the flux constant?** Not if it is left to itself.
 - On a closed sheet with `q` units of flux and the same turn on every face, exactly `q` levels lie below zero, all at `−1` (computed at sides `10` and `16`, up to `5` units): **one for each unit of flux.** The next is at `+1`.
 - On a block held on its boundary a steady flux up to about `3.4` units through the sheet is a resting place, and no more, whatever the side (`3.27` at side `8`, `3.36` at `16`).
-- What does not change is the total. A flux that is a closed word on the faces of `(ℤ/L)⁴` is the same through every place (`RH.ToricCode.wrapAt_eq_wrap`) and needs at least one face at each, `L²` in all (`sq_le_weight`, attained by `planeWord_weight`).
+- What does not change is the sign, `−1` to the number of units, on every parallel sheet (`RH.GlugRest.same_parity`, `area_le`, §321). (First written here with `RH.ToricCode.wrapAt_eq_wrap`, which is for words that close at the links and not for this flux.)
 
 **What it teaches.** The codes on the amplituhedron do show it, and they separate two things. Whether the flux flows steadily is settled by the word `0000`, the state with no flip, and every code has it. Whether the coupling drifts is settled by the words that are missing. In the amplituhedron's theory the flux does not flow steadily either, and nothing drifts. So the glugging alone does not make a mass: it takes the missing words. The weight on the cell and the give-back in the flux, which §153 could only put side by side, are now one number, word by word.
 
 **What it is not.**
-- Not what the flux breaks into, nor what that costs. That the word `0000` settles into a closed word on the faces, one face at each place, is the natural guess and is **open**.
+- Not what the flux breaks into, nor what that costs. That is §321: it drains, and leaves a sign on one face of each parallel sheet.
 - That a state of spin `σ` has these levels, and that the determinants are the leading order, is physics and not Lean.
 - These codes are of length four, on the states. The Hamming and Golay codes that tile the signs of `8` and `24` brackets (§282) are other codes, and nothing here joins them to the flux.
 - That the constant field has a level below zero is known (Nielsen and Olesen, 1978, from memory). The drift of the listed theories is known. The reading by the dual code was not found in the tree; the literature was not searched.
@@ -9825,3 +9825,35 @@ Tom: "Tie the 2-adic and 3-adic sides in Lean". `Vendor/Whole/Dec29/CollatzWindo
 **What it teaches.** A whole number is a word whose 2-adic reading has stopped moving; its orbit is the same word's 3-adic reading, exactly, at every length from `log₂ 2n` on. A cycle is a word whose two readings agree; an escape is a frozen 2-adic reading whose 3-adic reading never comes down. The loop point carries both: 2-adically it is the start, 3-adically the present, and the real place decides whether the start lies above it (`drops_iff_loop`). The tie is one identity read at 2, 3 and ∞. Nothing at 2 or 3 separates a whole number from a 2-adic one, and with CycleLens this places what is left at the real place and at the primes of `2^K − 3^m`.
 
 **Triviality, and what it does not say.** `loop_three` is `orbit_affine` rearranged; `ends_of_word` is the shift rule with Terras; `patGap_le` is an induction on the word; the readings are `orbit_affine` in `ZMod (2^K)` and `ZMod (3^m)` with the size bound. `cycle_iff_readings` and `collatz_iff_readings` restate `T^K(n) = n` and reaching 1 through `both_readings` and move no range. **Not here:** why a frozen 2-adic reading forces the 3-adic reading down; `NoDivergence`; `NoNontrivialCycle`.
+
+## 321. One unit of steady flux drains, and leaves a sign on one face of each parallel sheet: the way down, what is left, and light, which cannot drain, 2026-12-29
+
+Tom: "is the flux constant e.g. glugging?"; "Follow one glug / Relax one unit of flux on a block; see if it settles into one face per place".
+Lean: `Vendor/Whole/Dec29/FractalFabric/{Drain, Settle}.lean`, `RH.GlugRest`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of both. Not checked by a second reader. The relaxation is floating point (`compute/flux_relax.py`), not Lean.
+
+**What was there**, used by name. The action in which 't Hooft's signs are free (`YMCentre.Twist.twistedAction`, `twBit`); when it can be nothing and what the field then is (`RH.TwinObjects.flat_iff`, `eater_of_flat`, `Rel`, `line_link`, `line_line`); the turns of a link (`RH.SharedLink.rot`); the gap round that field at weak coupling (`RH.TwistedTorus.twisted_torus_gap`, §244). §319: a steady flux has one level below zero for each unit. Not there: a way from the steady flux to rest, and what is left of it.
+
+**The relaxation.** A steady flux on closed blocks (`10²`, `16²`, `6⁴`), a small random kick, then straight down the slope of the action.
+- **It settles**: with one unit, or three, exactly one face of each parallel sheet ends at `−1`, every other face of the block is flat, and nothing of the action is left. With two units, or eight, no face is at `−1` and nothing is left at all.
+- **It does not gather.** On the way the largest turn of a face never passes the steady one. With one unit the top tenth of the faces holds a tenth of the squares to begin with and a seventh when a tenth of the action is left; with eight units nearly a quarter.
+- On the block `6⁴` held on its boundary one unit and three stay as they are. Four, six, eight units fall to `0.97`, `0.85`, `0.74` of the action: the middle empties most and the walls keep the rest.
+
+**Proved**, for every side `L` and every number of units `q ≤ L²`.
+- **`face_turn`**, **`face_flat`**: a field on `(ℤ/L)⁴` on which every face of the parallel sheets turns by exactly `k`, up to the sign `(−1)^q` on one face of each, and all others are flat. `k` is any real number once the closing link reverses the axis of the flux (`J_rev`).
+- **`settles`**: so there is a continuous path from the steady flux on which the action never rises: at first it is level, while the closing link turns, then it falls strictly to nothing. At every moment all faces turn by the same amount.
+- **`rest_faces`**, **`rest_count`**: at the end one face of each parallel sheet is `−1` when `q` is odd, `L²` faces in all, and none when `q` is even.
+- **`same_parity`**, **`area_le`**: in any field whose faces are all `±1` the number of faces at `−1` is odd on all parallel sheets or even on all, and if odd there are at least `L²`. So the sign cannot go, and the drained unit has the least there can be.
+- **`light_holds`**: for light the turns of a closed sheet multiply to `1` (`light_total`), so an even turn `k` has `L² k ∈ 2πℤ`. **`any_turn`**: a closed sheet of SU(2) takes every even turn.
+
+**Is the flux constant?** For light, yes: its amount is a whole number and it has nowhere to go. For SU(2) only its sign is. The rest drains away evenly, because the axis of the flux can be turned round on the way about the sheet, and then nothing counts it.
+
+**A correction.** Tom was told that a steady flux "gains by bunching up" and "has to gather". It does not. The level below zero empties it.
+
+**A second one**, of §319. It named `wrapAt_eq_wrap` and `sq_le_weight` for this flux. Those are for words that close at the links, the electric side of the code. The signs a flux leaves close on the cubes; for them the statement is `same_parity` and `area_le` here (over `ℤ/2` ym_gap has it as `Z2Torus.flux_invariant`, `Z2Peierls.piece_card_ge`). The numbers are the same, `L²`, one on each parallel sheet and not one at each place of a sheet.
+
+**What it teaches.** What stays of one unit is a sign, `L²` faces that cost nothing, and two lines round the sheet that do not commute. It is the field of §244: round it no colour can stand still, and that is the gap of the small torus at weak coupling. So the drained unit does not carry the mass as energy in its place; it gives the waves that pass it their mass. In the amplituhedron's words (§319) the level below zero is `0000`; it does not make a lump, it lets the flux out.
+
+**What it is not.**
+- The action is the classical one. What the sign costs where the links wander, `−log` of the twisted partition function over the other, is not here; at strong coupling the tree has it falling with the area (`RH.ToricCode.centre_deficit_area`), at weak coupling on large blocks it is **open**, and it is the gap.
+- In Wilson's action the sign is not free: a face at `−1` costs `2β`. There the statement is about the flux that the boundary puts through.
+- `settles` is a way down and not the only one. That the kicked flux takes a way of this kind is computed.

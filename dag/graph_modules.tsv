@@ -9692,14 +9692,16 @@ Vendor.Whole.Dec29.FormalConjectures.WeakBSD	81556eb12f35109209d6f9d7f7c00e009ab
 Vendor.Whole.Dec29.FormalConjectures.WeilCriterion	11f6d3ca26749471249fd6026547ec1774a1d585	11
 Vendor.Whole.Dec29.FractalFabric.Cell	db6a64495677cb1721d933b2a7eedd649907cff6	24
 Vendor.Whole.Dec29.FractalFabric.Count	b4dc2cfe92367b688643835d5fa2803f4efd48d0	15
+Vendor.Whole.Dec29.FractalFabric.Drain	ed158c5489215b8acaab4d1278eb59f6a884b079	14
 Vendor.Whole.Dec29.FractalFabric.Forget	4e10e5e9620b392b5662d57685d1a60267731421	17
 Vendor.Whole.Dec29.FractalFabric.GiveBack	cc12421e40ccded1214cf85675331d4123e520b4	11
 Vendor.Whole.Dec29.FractalFabric.Grid	49e73831a90eb77bfbd3f4fb7e5421c6e8f18ef2	17
 Vendor.Whole.Dec29.FractalFabric.Means	58466d7183df3da179172be5192216e81eb40ff0	16
 Vendor.Whole.Dec29.FractalFabric.OffSheet	917b0a728de1284dccdcd80cf9631f3a7341b49e	29
 Vendor.Whole.Dec29.FractalFabric.Ring	58168bb17235de27503862f5a7faf3183fd08ded	34
+Vendor.Whole.Dec29.FractalFabric.Settle	dde53011e2739dc538ce9d99717e841bd94a0739	21
 Vendor.Whole.Dec29.FractalFabric.Walls	37eeb6a0116fa67895917749a2b486d8c9185ca5	12
-Vendor.Whole.Dec29.FractalFabric.Words	857e8c851f147e6e93947ec6f13850f9d2c25dd0	25
+Vendor.Whole.Dec29.FractalFabric.Words	f23e633790c2753c88d261e9a18a6044a42f0a2c	25
 Vendor.Whole.Dec29.GapStrip.Cone	45cf6f180e3d34d6b0110565cba1a4c18421977f	9
 Vendor.Whole.Dec29.GapStrip.Lattice	43ea0972efc3bc52e02636288f413720128f1845	11
 Vendor.Whole.Dec29.GapStrip.Strip	ed351e3dadb7aaee7d8e20126b2590e2c4de9aaf	18

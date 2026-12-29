@@ -17,7 +17,7 @@ On the cell of `Gr(2, 4)` four copies choose between two ways, and the sixteen w
 
 **What it says.** Whether a flux flows steadily and whether the coupling drifts are two questions. The first is settled by the word `0000`, which is always there. The second is settled by which words are missing. In the amplituhedron's theory the flux does not flow steadily either, and nothing drifts.
 
-**Not here**: what the flux breaks into. In the tree, a flux that is a closed word on the faces of `(ℤ/L)⁴` is the same through every place (`RH.ToricCode.wrapAt_eq_wrap`) and needs at least `L²` faces (`RH.ToricCode.sq_le_weight`). That the word `0000` settles into such a word is not shown.
+**Not here**: what the flux becomes. That is `Drain.lean` and `Settle.lean`: it drains evenly (`RH.GlugRest.settles`) and an odd number of units leaves a sign on one face of each parallel sheet (`rest_faces`, `area_le`).
 
 **Physics, not Lean**: that a state of spin `σ` and unit charge has these levels in a steady turn, and that the determinants are the leading order.
 -/

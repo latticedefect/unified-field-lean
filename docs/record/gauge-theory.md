@@ -102,7 +102,14 @@ steady turn the lowest level of a word is its number of ones less one, so only `
 code of states has that word (`one_glug`): a steady flux is no resting place. On a closed sheet there is one such level for each unit of flux
 (`compute/flux_levels.py`). Each of the fourteen words that are not constant gives back in the flux exactly what it weighs on the cell
 (`word_same`), so the drift of a code of states is the weight of the words it lacks (`code_drift`), `|C|(A₂/4 + A₄/3)` in the dual code
-(`dual_drift`), and it is zero only for all sixteen, the amplituhedron's theory (`drift_zero_iff`). What the flux breaks into is open.
+(`dual_drift`), and it is zero only for all sixteen, the amplituhedron's theory (`drift_zero_iff`).
+
+**One unit of flux at rest.** On `(ℤ/L)⁴` there is a continuous path from the steady SU(2) flux of `q` units to nothing on which the action,
+with 't Hooft's sign free, never rises, and on which every face turns by the same amount at every moment (`RH.GlugRest.settles`). The flux
+drains evenly and does not gather. With `q` odd it leaves the sign `−1` on exactly one face of each parallel sheet, `L²` in all, which is the
+least there can be (`rest_faces`, `rest_count`, `area_le`); with `q` even it leaves nothing. A flux of light cannot drain (`light_holds`). The
+field that is left is the one of the twisted torus, round which no colour can stand still (`RH.TwistedTorus.twisted_torus_gap`). What the sign
+costs at a finite coupling on large blocks is open.
 
 **The continuum.** The gap in lattice units has to fall no faster than the spacing. That is a statement on one box, that its cost follows
 the running coupling (`RunBound`). With it there is a small box of fixed physical size, a gap in physical units on every large torus, and

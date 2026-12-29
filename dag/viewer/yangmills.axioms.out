@@ -41,8 +41,9 @@
 -- module Vendor/Whole/Dec29/FractalFabric/GiveBack.lean a3cf95157f844032
 -- module Vendor/Whole/Dec29/FractalFabric/Grid.lean aefbdb77f481455a
 -- module Vendor/Whole/Dec29/FractalFabric/Ring.lean 5a6f3a0b586e3132
+-- module Vendor/Whole/Dec29/FractalFabric/Settle.lean af9ec374d1fdc693
 -- module Vendor/Whole/Dec29/FractalFabric/Walls.lean ef7e23b6afec0580
--- module Vendor/Whole/Dec29/FractalFabric/Words.lean 1e502e5e80bfe7a4
+-- module Vendor/Whole/Dec29/FractalFabric/Words.lean 5844064d22957922
 -- module Vendor/Whole/Dec29/GapStrip/Lattice.lean b1caaddad6a18dff
 -- module Vendor/Whole/Dec29/GapStrip/Time.lean 542f803ec7b07c30
 -- module Vendor/Whole/Dec29/GapToStrip/Region.lean 66b974fdd922241d
@@ -94,6 +95,10 @@
 'RH.FluxWords.code_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FluxWords.dual_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FluxWords.drift_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GlugRest.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GlugRest.rest_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GlugRest.area_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GlugRest.light_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.noZeros_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.mix_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.strip_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -205,4 +210,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6516 MB, largest Lean process 5485 MB, 21 s compiling, done
+memguard: lowest available 21500 MB, largest Lean process 5706 MB, 3 s compiling, done
