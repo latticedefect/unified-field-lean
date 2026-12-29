@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec28.TwistedTime.RealTime
+import Vendor.Whole.Dec28.TwistedTime.Periods
 
 /-!
 # Axioms of `TwistedTime`, and a check that its statement is not empty
@@ -32,3 +33,13 @@ end RH.TwistedTime
 #print axioms RH.TwistedTime.flat_twisted
 #print axioms RH.TwistedTime.recollapse_not_twisted
 #print axioms RH.TwistedTime.IsComplexUniverse.isUniverse_near_bang
+#print axioms RH.TwistedTime.IsAeon.end_of_time
+#print axioms RH.TwistedTime.IsAeon.turn
+#print axioms RH.TwistedTime.IsAeon.period_iff
+#print axioms RH.TwistedTime.life_of_lt
+#print axioms RH.TwistedTime.life_of_gt
+#print axioms RH.TwistedTime.conformalLength_eq_integral
+#print axioms RH.TwistedTime.conformalLength_eq_mean
+#print axioms RH.TwistedTime.conformalLength_eq_mean_of_gt
+#print axioms RH.TwistedTime.IsComplexUniverse.period_iff
+#print axioms RH.TwistedTime.IsComplexUniverse.real_period_iff

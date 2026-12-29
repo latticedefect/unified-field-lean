@@ -22,8 +22,8 @@ Making its two sheets `a` and `−a` one glues the time torus along the shifts `
 **Triviality check.** `Twisted` is defined from the periods of `a` and does not mention `λ, κ, r`. The discriminant enters through the values of `a` half
 way along a shift, in `ComplexTime.lean`. The hypotheses are met: `exists_complexUniverse`.
 
-That `a` along ordinary time is Einstein's universe on both sides of the bang is `RealTime.lean`. What is not here: a formula for the periods, and Turok
-and Boyle's entropy.
+That `a` along ordinary time is Einstein's universe on both sides of the bang is `RealTime.lean`. The periods in closed form are
+`Loop.lean` and `Periods.lean`. What is not here: Turok and Boyle's entropy.
 -/
 
 set_option autoImplicit false
