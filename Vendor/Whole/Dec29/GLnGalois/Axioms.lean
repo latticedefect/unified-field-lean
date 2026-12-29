@@ -4,6 +4,7 @@ import Vendor.Whole.Dec29.GLnGalois.Rank16
 import Vendor.Whole.Dec29.GLnGalois.SymmetricPowers
 import Vendor.Whole.Dec29.GLnGalois.Serre
 import Vendor.Whole.Dec29.GLnGalois.WaveParameter
+import Vendor.Whole.Dec29.GLnGalois.LatticeParameter
 
 /-! Axioms of the Galois joins with constantterm/gln: every line should show `propext`, `Classical.choice`, `Quot.sound` alone. The outside
 statements are hypotheses in the types, not axioms. -/
@@ -35,3 +36,16 @@ statements are hypotheses in the types, not axioms. -/
 #print axioms RH.GLnGalois.one_group
 #print axioms RH.GLnGalois.energy_at_infinity
 #print axioms RH.GLnGalois.wave_langlands
+#print axioms RH.GLnGalois.wavePhases_sum
+#print axioms RH.GLnGalois.wavePhases_prod
+#print axioms RH.GLnGalois.tiltedMean_tendsto
+#print axioms RH.GLnGalois.wilson_of_satoTate
+#print axioms RH.GLnGalois.wilson_of_wave
+#print axioms RH.GLnGalois.haar_of_wave
+#print axioms RH.GLnGalois.wilsonLaw_E_char
+#print axioms RH.GLnGalois.decayRatio_of_wave
+#print axioms RH.GLnGalois.migdal_of_wave
+#print axioms RH.GLnGalois.area_law_of_wave
+#print axioms RH.GLnGalois.principalPhases_sum
+#print axioms RH.GLnGalois.principalPhases_prod
+#print axioms RH.GLnGalois.principal_of_wave

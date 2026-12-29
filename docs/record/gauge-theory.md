@@ -345,6 +345,15 @@ Give the plaquettes between time slices and those inside a slice two couplings, 
 state at the threshold has magnetic energy below the vacuum's by more than a set margin (`uniformGap_of_magnetic`).
 That inequality is open (`MagneticBound`).
 
+## The primes sample Wilson's one-link law
+
+Each wave of the billiard has a Langlands parameter on constantterm/gln's group, and its Frobenius element at `p` is the class of an `SU(2)`
+link with trace `a_p = λ_p/√p`. Weighting the primes by Wilson's `e^{β a_p}` and by `p^{−σ}`, the average of `f(θ_p)` tends as `σ → 1⁺` to the
+one-plaquette integral `∫ f e^{β Re tr U} dU / Z` on Haar measure, at every coupling (`RH.GLnGalois.wilson_of_wave`, `haar_of_wave`); the
+decay ratio `W_k(β)`, Migdal's coefficients of the 2D lattice torus and the class model's Wilson loops are such limits of Hecke sums
+(`decayRatio_of_wave`, `migdal_of_wave`, `area_law_of_wave`). Every wave gives the same limit. For `SU(N)` the symmetric powers reach only the
+principal `SU(2)` (`principal_of_wave`). It rests on three named statements of that repository, and says nothing about the gap.
+
 ## A gauge theory in four dimensions whose plaquette weight is a Hecke step, with a mass gap
 
 Take SU(2) on the four-dimensional lattice and, in place of Wilson's weight, let each plaquette take `k` steps of the

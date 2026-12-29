@@ -128,6 +128,9 @@ large `η`.
   walks to the four-dimensional lattice is open, and the nine class inputs once offered for it carry no number theory
   (they are `DescentDecay`). In the theory with Hurwitz plaquettes a loop of width one carries a Hecke eigenvalue;
   nothing wider does.
+  Since 2026-12-29, on constantterm/gln's named hypotheses, each wave's Frobenius elements are `SU(2)` links with `tr = a_p`, and the
+  primes weighted by `e^{β a_p}` sample the one-link Wilson law at every coupling (`RH.GLnGalois.wilson_of_wave`); for `SU(N)` only its
+  principal `SU(2)` (`principal_of_wave`).
 - **Yang–Mills on a dynamical metric**: the statement in which the two targets are one. Untouched.
 - **The heat of the lattice and the thermodynamics of the holes.** Joined since 2026-12-25 by Gibbs's inequality on
   the lattice itself (`flipEntropy_le`). Open: that the evolved state is thermal, and any statement uniform in the

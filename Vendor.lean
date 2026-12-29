@@ -15663,6 +15663,7 @@ import Vendor.Whole.Dec29.GLnGalois.Rank16
 import Vendor.Whole.Dec29.GLnGalois.SymmetricPowers
 import Vendor.Whole.Dec29.GLnGalois.Serre
 import Vendor.Whole.Dec29.GLnGalois.WaveParameter
+import Vendor.Whole.Dec29.GLnGalois.LatticeParameter
 import Vendor.Whole.Dec29.GLnGalois.Axioms
 import Vendor.Whole.Dec29.JacobiThroat.JacobiThroat
 import Vendor.Whole.Dec29.JacobiThroat.Spectral

@@ -10661,3 +10661,38 @@ Langlands correspondence for `Δ` (automorphic `Δ` ↔ `ℓ`-adic `ρ_Δ`), see
 
 **What it does not say.** `ρ_Δ` and Deligne's bound are not proved in the tree: they rest on constantterm/gln's three statements, hypotheses here.
 `shell_tau` and the shell expansions use none of them.
+
+## 351. A Langlands parameter for the lattice's SU(2) link: the primes sample Wilson's law at every coupling, 2026-12-29
+
+Tom: "Langlands for Yang–Mills", "Look for a parameter for the lattice's SU(N) states; no port".
+`Vendor/Whole/Dec29/GLnGalois/LatticeParameter.lean`, `RH.GLnGalois`, 13 theorems printed in `Axioms.lean`, all standard, no `sorry`.
+
+**Read before building.** `RH.ClassGaugeBridge` (`classWeight`, `classZ`, `decayRatio`, `r1`; "strong coupling is Haar, which is
+Sato–Tate"); `RH.WilsonLoops.wilsonLaw`, `wilson_area_law`; `RH.MigdalJoin.wilsonLaw_eq_haar`, `cHat_eq_decayRatio`, `migdal_torus` (Seth
+Schultz's lattice on `sunHaar 2`); `RH.HeckeAngleLaw` (the Plancherel law is no Wilson law, `plancherel_ne_wilson`); `RH.WilsonHecke`;
+`RH.PrimeLayer.angleMean`, `SatoTateLaw`, `wave_coeff_pow`; joins 342 and 346. On their side `Sato2.SatoTateGroupClassification`,
+`IsSatoTate`, `Group.satoTate`.
+
+- **The link variable.** On join 346's group every wave `ψ` has a parameter `ρ_ψ`. Its Frobenius element at `p` has eigenvalues `e^{±iθ_p}`,
+  product `1`, trace `2 cos θ_p = a_p` (`wavePhases_sum`, `wavePhases_prod`). It is the class of an `SU(2)` link `U_p`, and Wilson's
+  weight there is `e^{β tr U_p} = e^{β a_p}`.
+- **`tiltedMean_tendsto`**, **`wilson_of_satoTate`**, on the Sato–Tate law alone: the prime average of `f(θ_p)` weighted by
+  `e^{β a_p} p^{−σ}` tends, as `σ → 1⁺`, to the one-link Wilson law's mean of `f`. **`wilson_of_wave`**: on constantterm/gln's theorems, for
+  every wave. **`haar_of_wave`**: as the one-plaquette integral `∫_{SU(2)} f(½ Re tr U) e^{β Re tr U} dU / Z` on Haar measure.
+- **`decayRatio_of_wave`**: `W_k(β) = lim_{σ→1⁺} Σ_p b(p^k)/(k + 1) · e^{β b(p)} p^{−σ} / Σ_p e^{β b(p)} p^{−σ}`, with `b` the wave's normalised
+  Hecke coefficients. **`migdal_of_wave`**: Migdal's coefficients of the 2D lattice torus, `ĉ_k(β) = W_k(β/2)`, are such limits.
+  **`area_law_of_wave`**: so are the class model's Wilson loops `W_k(β)^{n+1}`.
+- **SU(N).** `Sym^{N−1} ρ_ψ(Frob_p)` has eigenvalues `e^{i(N−1−2j)θ_p}`, product `1`, trace `χ_{N−1}(θ_p) = b(p^{N−1})`
+  (`principalPhases_sum`, `principalPhases_prod`): an element of `SU(N)` on its principal `SU(2)`. **`principal_of_wave`**: weighted by the
+  SU(N) Wilson weight `e^{β b(p^{N−1})}`, the primes sample the Wilson law on that `SU(2)`.
+
+**What it teaches.** The one-plaquette numbers of SU(2) lattice gauge theory, the decay ratio and the coefficients of the 2D torus, are
+averages over the primes of Hecke eigenvalues, tilted by Wilson's weight `e^{β a_p}`. Every wave gives the same limit. So the arithmetic
+enters how the plaquette law is sampled, prime by prime, and not the values: those are Haar's, which is why the Plancherel law of a single
+prime, with `p` fixed, is no Wilson law (`plancherel_ne_wilson`), while the limit over all primes is the Wilson law at every coupling.
+
+**Not found, and what it does not say.** For `SU(N)`, `N ≥ 3`, the parameter needs a form on `GL_N` whose Frobenius classes fill `SU(N)`.
+Their classification gives that from a non-lacunary trace and one Frobenius with multiplicatively independent eigenvalues, but no such form
+is among their theorems, and the waves give only the principal `SU(2)` (their symmetric powers) or `SU(2)^k` (several waves at once).
+In four dimensions this is the law of one plaquette. It says nothing about the gap or about weak coupling. Everything rests on join 342's
+named hypotheses and stays **open in the tree**.
