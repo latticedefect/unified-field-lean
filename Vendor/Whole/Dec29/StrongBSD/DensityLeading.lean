@@ -1,34 +1,26 @@
 import Vendor.Whole.Dec29.StrongBSD.Statement
-import Vendor.Whole.Dec28.DensityFabric.AllPrimes
+import Mathlib.NumberTheory.LSeries.RiemannZeta
 
 /-!
-# Strong BSD on the product of the densities
+# Strong BSD on the product of the densities (light layer)
 
-Tom, 2026-12-29: "wire the strong BSD statement to the density product".
+Tom, 2026-12-29: "wire the strong BSD statement to the density product", "make the joins light, statements in Mathlib-only files".
 
-The product over all primes of the densities at the angle `0`, `∏_p P_{p^{−σ}}(θ_p)`, continues to `densityL (curveL E) G` at
-`u = σ + ½`. That function is `L(E, u)/(G(u) ζ(2u − 1))`, of order `rank + 1` at the centre (`RH.DensityFabric.curve_density_product`).
-Under OpenAI's strong BSD statement (`RH.StrongBSD.StrongBSD`, `Statement.lean`) the coefficient of `(u − 1)^{rank+1}` is fixed:
+This file imports only Mathlib and `Statement.lean`. It speaks of any entire continuation `L` of `L(E, s)` (`Continues E L`), the one
+strong BSD quantifies over. The tree's `curveL`, the presentation of the densities and the weakBSD cone enter only in `Curve.lean`,
+which specializes everything here to `L = curveL E`.
 
-* **`curveL_continues`**: the tree's `curveL E` is an entire continuation of `L(E, s)` in OpenAI's sense, so it is the one their
-  statement speaks of.
-* **`tendsto_div_pow_of_order`**: an analytic `f` of order `r` at `1` has `f(s)/(s − 1)^r → f^{(r)}(1)/r!` (Taylor, from Mathlib's
-  `AnalyticAt.exists_eventuallyEq_sum_add_pow_mul`).
-* **`leading_curveL`**, **`curveL_div_pow_tendsto`**: under `StrongBSD E`, `L(E, s)/(s − 1)^r → Ω R |Ш| ∏ c_p / |E(ℚ)_tors|²`.
-* **`zetaShift_residue`**: `(u − 1) ζ(2u − 1) → ½`, from Mathlib's residue of `ζ` at `1`.
-* **`density_leading`**: for every elliptic curve over ℚ there are tempered `c` and `G`, with `G` analytic and nonzero at the centre.
-  The product of the densities converges to `densityL (curveL E) G` for `σ > 1`. Under `StrongBSD E`,
-  `densityL (curveL E) G (u)/(u − 1)^{r+1} → 2 · Ω R |Ш| ∏ c_p / (|E(ℚ)_tors|² G(1))`.
+* **`zetaShift`**, **`densityL`**: the photon's `ζ(2u − 1)` and the continuation `L/(G ζ(2u − 1))` of the product of the densities.
+  They are the definitions of `RH.DensityFabric.zetaShift`, `densityL`, restated here so that this layer stays light.
+* **`tendsto_div_pow_of_order`**: an analytic `f` of order `r` at `1` has `f(s)/(s − 1)^r → f^{(r)}(1)/r!` (Taylor).
+* **`exists_continues`**, **`order_of_continues`**, **`leading_of_continues`**: strong BSD gives a continuation, its order at `1` is the
+  rank, and its leading coefficient is `Ω R |Ш| ∏ c_p / |E(ℚ)_tors|²`.
+* **`div_pow_tendsto_of_continues`**: `L(s)/(s − 1)^rank → Ω R |Ш| ∏ c_p / |T|²`.
+* **`zetaShift_residue`**: `(u − 1) ζ(2u − 1) → ½`.
+* **`densityL_leading`**: for `G` analytic and nonzero at `1`, `densityL L G (u)/(u − 1)^{rank+1} → 2 · Ω R |Ш| ∏ c_p / (|T|² G(1))`.
 
-**What it teaches.** The density product at the centre has order `rank + 1`: the curve gives the rank and the photon gives the `+1`.
-Its leading coefficient factors the same way. The curve contributes the BSD quotient `Ω R |Ш| ∏ c_p / |T|²`, and the photon `1/ζ(2u − 1)`
-contributes `2`, the inverse of its residue `½`. `G(1)` is the bounded part of the Euler product where the densities' coefficients
-differ from `a_p/√p`.
-
-**What is not trivial and what is.** `leading_curveL` is the hypothesis read on `curveL`: the content is that `curveL` is the
-continuation the statement quantifies over. `density_leading` adds the Taylor expansion and the residue of `ζ`. `StrongBSD E` is a
-named hypothesis here; in OpenAI's Lean it is the theorem `OAI.NumberTheory.EllipticCurve.BSD.strong_bsd`, whose proof cone is not
-built on our pin.
+**What it teaches.** The order `rank + 1` at the centre splits as curve plus photon, and so does the leading coefficient: the curve gives
+the BSD quotient, the photon `1/ζ(2u − 1)` gives `2`, the inverse of its residue.
 -/
 
 set_option autoImplicit false
@@ -38,16 +30,12 @@ noncomputable section
 namespace RH.StrongBSD
 
 open Filter Topology
-open RH.DensityFabric
-open RH.Hammer.WeilCohnElkies (poissonK)
 
-/-! ## 1. `curveL` is the continuation of the statement -/
+/-- **The photon's factor** `ζ(2u − 1)`; the definition of `RH.DensityFabric.zetaShift`. -/
+def zetaShift (u : ℂ) : ℂ := riemannZeta (2 * u - 1)
 
-/-- **The tree's `curveL E` is an entire continuation of `L(E, s)` from `Re s > 3/2`.** -/
-theorem curveL_continues (E : WeierstrassCurve ℚ) [E.IsElliptic] : Continues E (RH.DensityFunctional.curveL E) :=
-  ⟨(RH.DensityFunctional.isLFunction_curveL E).1, fun _ hs => RH.DensityFunctional.curveL_eq_lSeries E hs⟩
-
-/-! ## 2. Leading coefficients -/
+/-- **The continuation of the product of the densities**, `L/(G ζ(2u − 1))`; the definition of `RH.DensityFabric.densityL`. -/
+def densityL (L G : ℂ → ℂ) : ℂ → ℂ := L / (G * zetaShift)
 
 /-- **Taylor at a zero of order `r`**: `f(s)/(s − 1)^r → f^{(r)}(1)/r!`. -/
 theorem tendsto_div_pow_of_order {f : ℂ → ℂ} {r : ℕ} (hf : AnalyticAt ℂ f 1) (hr : analyticOrderAt f 1 = r) :
@@ -91,32 +79,34 @@ theorem tendsto_div_pow_of_order {f : ℂ → ℂ} {r : ℕ} (hf : AnalyticAt �
 
 variable {E : WeierstrassCurve ℚ} [E.IsElliptic]
 
-/-- **Under strong BSD the leading coefficient of `curveL` at `1` is the BSD quotient**, for every minimal model, Tamagawa numbers,
-pairing and basis. -/
-theorem leading_curveL (hS : StrongBSD E) {C : WeierstrassCurve.VariableChange ℚ} (hC : IsGloballyMinimal (C • E))
-    {c : Nat.Primes → ℕ} (hc : HasTamagawaNumbers E c) {b : LatticeBilinearForm E} (hb : IsNeronTatePairing E b)
-    (e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E)) :
-    iteratedDeriv (Module.finrank ℤ E.toAffine.Point) (RH.DensityFunctional.curveL E) 1 /
-        (Module.finrank ℤ E.toAffine.Point).factorial = (bsdQuotient E C c b e : ℂ) := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, hL⟩ := hS
-  exact (hL _ (curveL_continues E)).2 C hC c hc b hb e
+/-- **Strong BSD gives an entire continuation of `L(E, s)`.** -/
+theorem exists_continues (hS : StrongBSD E) : ∃ L, Continues E L := by
+  obtain ⟨-, -, -, -, -, -, -, -, ⟨L, hL, -⟩, -⟩ := hS
+  exact ⟨L, hL⟩
 
-/-- **Under strong BSD, `L(E, s)/(s − 1)^rank → Ω R |Ш| ∏ c_p / |E(ℚ)_tors|²`.** -/
-theorem curveL_div_pow_tendsto (hS : StrongBSD E) {C : WeierstrassCurve.VariableChange ℚ} (hC : IsGloballyMinimal (C • E))
-    {c : Nat.Primes → ℕ} (hc : HasTamagawaNumbers E c) {b : LatticeBilinearForm E} (hb : IsNeronTatePairing E b)
-    (e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E)) :
-    Tendsto (fun s => RH.DensityFunctional.curveL E s / (s - 1) ^ Module.finrank ℤ E.toAffine.Point) (𝓝[≠] 1)
-      (𝓝 (bsdQuotient E C c b e : ℂ)) := by
-  have han : AnalyticAt ℂ (RH.DensityFunctional.curveL E) 1 :=
-    (RH.DensityFunctional.isLFunction_curveL E).1.analyticAt 1
-  have hfin := RH.DensityFunctional.analyticOrderAt_curveL_ne_top E
-  have hord : analyticOrderAt (RH.DensityFunctional.curveL E) 1 = (Module.finrank ℤ E.toAffine.Point : ℕ∞) := by
-    rw [← RH.DensityFunctional.order_curveL_eq_finrank E]
-    exact (Nat.cast_analyticOrderNatAt hfin).symm
-  rw [← leading_curveL hS hC hc hb e]
-  exact tendsto_div_pow_of_order han hord
+/-- **Its order at `1` is the rank.** -/
+theorem order_of_continues (hS : StrongBSD E) {L : ℂ → ℂ} (hL : Continues E L) :
+    analyticOrderAt L 1 = (Module.finrank ℤ E.toAffine.Point : ℕ∞) := by
+  obtain ⟨-, -, -, -, -, -, -, -, -, h⟩ := hS
+  exact (h L hL).1
 
-/-! ## 3. The photon's residue -/
+/-- **Its leading coefficient at `1` is the BSD quotient**, for every minimal model, Tamagawa numbers, pairing and basis. -/
+theorem leading_of_continues (hS : StrongBSD E) {L : ℂ → ℂ} (hL : Continues E L) {C : WeierstrassCurve.VariableChange ℚ}
+    (hC : IsGloballyMinimal (C • E)) {t : Nat.Primes → ℕ} (ht : HasTamagawaNumbers E t) {b : LatticeBilinearForm E}
+    (hb : IsNeronTatePairing E b) (e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E)) :
+    iteratedDeriv (Module.finrank ℤ E.toAffine.Point) L 1 / (Module.finrank ℤ E.toAffine.Point).factorial =
+      (bsdQuotient E C t b e : ℂ) := by
+  obtain ⟨-, -, -, -, -, -, -, -, -, h⟩ := hS
+  exact (h L hL).2 C hC t ht b hb e
+
+/-- **`L(s)/(s − 1)^rank → Ω R |Ш| ∏ c_p / |E(ℚ)_tors|²`.** -/
+theorem div_pow_tendsto_of_continues (hS : StrongBSD E) {L : ℂ → ℂ} (hL : Continues E L)
+    {C : WeierstrassCurve.VariableChange ℚ} (hC : IsGloballyMinimal (C • E)) {t : Nat.Primes → ℕ} (ht : HasTamagawaNumbers E t)
+    {b : LatticeBilinearForm E} (hb : IsNeronTatePairing E b)
+    (e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E)) :
+    Tendsto (fun s => L s / (s - 1) ^ Module.finrank ℤ E.toAffine.Point) (𝓝[≠] 1) (𝓝 (bsdQuotient E C t b e : ℂ)) := by
+  rw [← leading_of_continues hS hL hC ht hb e]
+  exact tendsto_div_pow_of_order (hL.1.analyticAt 1) (order_of_continues hS hL)
 
 /-- **`(u − 1) ζ(2u − 1) → ½`** at the centre. -/
 theorem zetaShift_residue : Tendsto (fun u : ℂ => (u - 1) * zetaShift u) (𝓝[≠] 1) (𝓝 (1 / 2)) := by
@@ -135,36 +125,20 @@ theorem zetaShift_residue : Tendsto (fun u : ℂ => (u - 1) * zetaShift u) (𝓝
   simp only [Function.comp_apply, zetaShift]
   ring
 
-/-! ## 4. The product of the densities -/
-
-/-- **Strong BSD fixes the leading coefficient of the product of the densities at the centre.** For every elliptic curve over ℚ there
-are tempered coefficients `c` (`√p c_p = a_p` at all but finitely many primes) and a factor `G`, analytic and nonzero at the centre,
-such that the product of the densities converges to `densityL (curveL E) G` for `σ > 1`. Under `StrongBSD E`,
-`densityL (curveL E) G (u)/(u − 1)^{rank+1} → 2 · Ω R |Ш| ∏ c_p / (|E(ℚ)_tors|² G(1))` for every minimal model, Tamagawa numbers,
-pairing and basis. -/
-theorem density_leading (E : WeierstrassCurve ℚ) [E.IsElliptic] :
-    ∃ (c : Nat.Primes → ℝ) (G : ℂ → ℂ), (∀ p, |c p| ≤ 2) ∧
-      (∀ᶠ p : Nat.Primes in Filter.cofinite, ∃ a : ℤ, √((p : ℕ) : ℝ) * c p = a ∧
-        ∀ s : ℂ, OAI.NumberTheory.RankCircuits.HW.den E p s =
-          1 - (a : ℂ) * OAI.NumberTheory.RankCircuits.HW.basePow p s +
-            ((p : ℕ) : ℂ) * OAI.NumberTheory.RankCircuits.HW.basePow p s ^ 2) ∧
-      (∀ σ : ℝ, 1 < σ → HasProd (fun p : Nat.Primes => ((poissonK (((p : ℕ) : ℝ) ^ (-σ)) (Real.arccos (c p / 2)) : ℝ) : ℂ))
-        (densityL (RH.DensityFunctional.curveL E) G ((σ + 1 / 2 : ℝ) : ℂ))) ∧
-      AnalyticAt ℂ G 1 ∧ G 1 ≠ 0 ∧
-      ∀ _ : StrongBSD E, ∀ C : WeierstrassCurve.VariableChange ℚ, IsGloballyMinimal (C • E) →
-        ∀ t : Nat.Primes → ℕ, HasTamagawaNumbers E t → ∀ b : LatticeBilinearForm E, IsNeronTatePairing E b →
-        ∀ e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E),
-          Tendsto (fun u => densityL (RH.DensityFunctional.curveL E) G u / (u - 1) ^ (Module.finrank ℤ E.toAffine.Point + 1))
-            (𝓝[≠] 1) (𝓝 (2 * (bsdQuotient E C t b e : ℂ) / G 1)) := by
-  obtain ⟨c, G, hP, hfrob⟩ := RH.DensityFunctional.exists_presentation E (RH.DensityFunctional.isLFunction_curveL E)
-  refine ⟨c, G, hP.tempered, hfrob, fun σ hσ => densityL_hasProd hP hσ, hP.centre, hP.centre_ne,
-    fun hS C hC t ht b hb e => ?_⟩
-  have hL := curveL_div_pow_tendsto hS hC ht hb e
-  have hG : Tendsto G (𝓝[≠] 1) (𝓝 (G 1)) := hP.centre.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+/-- **The leading coefficient of the product of the densities at the centre**: for a continuation `L` and `G` analytic and nonzero
+at `1`, `densityL L G (u)/(u − 1)^{rank+1} → 2 · Ω R |Ш| ∏ c_p / (|T|² G(1))`. -/
+theorem densityL_leading (hS : StrongBSD E) {L G : ℂ → ℂ} (hL : Continues E L) (hG : AnalyticAt ℂ G 1) (hG0 : G 1 ≠ 0)
+    {C : WeierstrassCurve.VariableChange ℚ} (hC : IsGloballyMinimal (C • E)) {t : Nat.Primes → ℕ} (ht : HasTamagawaNumbers E t)
+    {b : LatticeBilinearForm E} (hb : IsNeronTatePairing E b)
+    (e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E)) :
+    Tendsto (fun u => densityL L G u / (u - 1) ^ (Module.finrank ℤ E.toAffine.Point + 1))
+      (𝓝[≠] 1) (𝓝 (2 * (bsdQuotient E C t b e : ℂ) / G 1)) := by
+  have hL' := div_pow_tendsto_of_continues hS hL hC ht hb e
+  have hGt : Tendsto G (𝓝[≠] 1) (𝓝 (G 1)) := hG.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
   have hden : Tendsto (fun u : ℂ => G u * ((u - 1) * zetaShift u)) (𝓝[≠] 1) (𝓝 (G 1 * (1 / 2))) :=
-    hG.mul zetaShift_residue
-  have hne : G 1 * (1 / 2) ≠ 0 := mul_ne_zero hP.centre_ne (by norm_num)
-  have hq := hL.div hden hne
+    hGt.mul zetaShift_residue
+  have hne : G 1 * (1 / 2) ≠ 0 := mul_ne_zero hG0 (by norm_num)
+  have hq := hL'.div hden hne
   have hval : (bsdQuotient E C t b e : ℂ) / (G 1 * (1 / 2)) = 2 * (bsdQuotient E C t b e : ℂ) / G 1 := by
     rw [mul_one_div, div_div_eq_mul_div, mul_comm]
   rw [hval] at hq

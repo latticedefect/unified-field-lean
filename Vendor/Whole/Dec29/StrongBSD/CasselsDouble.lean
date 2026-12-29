@@ -16,7 +16,7 @@ The Cassels–Tate pairing takes values in `ℚ/ℤ`. With it, OpenAI's `Double.
 * **`sha_double`**: `Ш ≃ M × M` and `|Ш| = |M|²`.
 * **`sector_sizes`**: each copy `M` has the size of a Lagrangian `L = L^⊥` of `CasselsTate.lean`, `|M| = |L|`. Two
   descriptions of one sector: half of Ш as a subgroup, and one factor of a splitting.
-* **`analytic_sha_double`**: under strong BSD, `L*(E, 1) · |T|² / (Ω R ∏ c_p) = |M|²`, with Ш ≃ M × M.
+* **`analytic_sha_double_of`**: under strong BSD, `L*(E, 1) · |T|² / (Ω R ∏ c_p) = |M|²`, with Ш ≃ M × M.
 
 **What is not trivial and what is.** The content is OpenAI's induction (`OAIDouble.Double.alternating`). `qToR_injective` is
 `ℤ = ℚ ∩ ℤ`. `sector_sizes` compares two square roots of `|Ш|`. For elliptic curves the pairing is OpenAI's: their
@@ -107,17 +107,18 @@ theorem sector_sizes (P : CasselsTatePairingQ E) :
   refine ⟨M, i, L, he, Nat.pow_left_injective two_ne_zero (hM.symm.trans hL), hq⟩
 
 /-- **The analytic order of Ш is `|M|²` for `Ш ≃ M × M`**: under strong BSD, `L*(E, 1) · |T|² / (Ω R ∏ c_p) = |M|²`. -/
-theorem analytic_sha_double (hS : StrongBSD E) (P : CasselsTatePairingQ E) {C : WeierstrassCurve.VariableChange ℚ}
+theorem analytic_sha_double_of (hS : StrongBSD E) (P : CasselsTatePairingQ E) {L : ℂ → ℂ} (hL : Continues E L)
+    {C : WeierstrassCurve.VariableChange ℚ}
     (hC : IsGloballyMinimal (C • E)) {t : Nat.Primes → ℕ} (ht : HasTamagawaNumbers E t) {b : LatticeBilinearForm E}
     (hb : IsNeronTatePairing E b) (e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E)) :
     ∃ (M : Type) (_ : AddCommGroup M), Nonempty (LocallyTrivialClasses E ≃ M × M) ∧
-      iteratedDeriv (Module.finrank ℤ E.toAffine.Point) (RH.DensityFunctional.curveL E) 1 /
+      iteratedDeriv (Module.finrank ℤ E.toAffine.Point) L 1 /
         (Module.finrank ℤ E.toAffine.Point).factorial * ((Nat.card (mordellWeilTorsion E) : ℝ) : ℂ) ^ 2 /
         ((omegaIntegral ((C • E).baseChange ℝ) * regulator E b e * (((∏ᶠ p, t p : ℕ)) : ℝ) : ℝ) : ℂ) =
         (Nat.card M : ℂ) ^ 2 := by
   obtain ⟨M, i, -, he, hM⟩ := sha_double P
   refine ⟨M, i, he, ?_⟩
-  rw [← sha_eq hS hC ht hb e, hM]
+  rw [← sha_eq_of_continues hS hL hC ht hb e, hM]
   norm_cast
 
 end RH.StrongBSD

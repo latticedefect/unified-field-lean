@@ -51,14 +51,19 @@ CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenval
          ('Dec28/DensityFabric/MertensThird', ['integral_log_exp', 'laplace_log', 'zetaLog_exp', 'zetaLog_add_log_tendsto', 'zetaLog_sub_weighted_tendsto',
                                               'weighted_eq_laplace', 'laplace_rem_tendsto', 'K_eq_gamma', 'mertens_third', 'mertens_product', 'mertens_product_nat']),
          ('Dec28/DensityFabric/MertensCentre', ['mertensProduct_holds', 'density_centre_asymptotic_deep', 'density_centre_exponent_deep', 'curve_density_centre_deep']),
-         ('Dec29/StrongBSD/DensityLeading', ['curveL_continues', 'tendsto_div_pow_of_order', 'leading_curveL', 'curveL_div_pow_tendsto', 'zetaShift_residue', 'density_leading']),
-         ('Dec29/StrongBSD/ShaDensities', ['leading_ne_zero', 'bsdQuotient_ne_zero', 'bsdQuotient_factors_ne_zero', 'omega_ne_zero', 'regulator_ne_zero', 'sha_card_ne_zero',
-                                          'sha_eq_quotient', 'sha_eq', 'curveL_eq_of_den', 'coeff_eq_of_density', 'sha_from_densities', 'bsdQuotient_eq_of_den', 'exists_densities']),
-         ('Dec29/StrongBSD/ResidualEntropy', ['log_norm_two_bsd', 'residual_entropy']),
-         ('Dec29/StrongBSD/TopologicalOrder', ['bf_partition', 'sha_topological']),
+         ('Dec29/StrongBSD/DensityLeading', ['tendsto_div_pow_of_order', 'exists_continues', 'order_of_continues', 'leading_of_continues', 'div_pow_tendsto_of_continues',
+                                            'zetaShift_residue', 'densityL_leading']),
+         ('Dec29/StrongBSD/ShaDensities', ['leading_ne_zero_of_continues', 'bsdQuotient_ne_zero', 'bsdQuotient_factors_ne_zero', 'omega_ne_zero', 'regulator_ne_zero',
+                                          'sha_card_ne_zero', 'sha_eq_quotient', 'sha_eq_of_continues', 'continuation_eq_of_lseries', 'sha_from_lseries', 'bsdQuotient_eq_of_lseries']),
+         ('Dec29/StrongBSD/ResidualEntropy', ['log_norm_two_bsd', 'residual_entropy_of']),
+         ('Dec29/StrongBSD/TopologicalOrder', ['bf_partition', 'sha_topological_of']),
          ('Dec29/StrongBSD/CasselsTate', ['skew', 'le_orth_comm', 'card_orth', 'exists_lagrangian', 'card_eq_sq', 'isSquare_card', 'sha_card_eq_sq', 'sha_isSquare',
-                                         'analytic_sha_square', 'bf_partition_square']),
-         ('Dec29/StrongBSD/CasselsDouble', ['qToR_injective', 'sha_double', 'sector_sizes', 'analytic_sha_double'])]
+                                         'analytic_sha_square_of', 'bf_partition_square']),
+         ('Dec29/StrongBSD/CasselsDouble', ['qToR_injective', 'sha_double', 'sector_sizes', 'analytic_sha_double_of']),
+         ('Dec29/StrongBSD/CasselsTateAlternating', ['sha_double_all', 'sha_isSquare_all', 'analytic_sha_double_all_of', 'bf_partition_square_all']),
+         ('Dec29/StrongBSD/Curve', ['curveL_continues', 'leading_curveL', 'curveL_div_pow_tendsto', 'density_leading', 'residual_entropy', 'leading_ne_zero', 'sha_eq',
+                                   'sha_topological', 'analytic_sha_square', 'analytic_sha_double', 'analytic_sha_double_all', 'curveL_eq_of_den', 'coeff_eq_of_density',
+                                   'sha_from_densities', 'bsdQuotient_eq_of_den', 'exists_densities'])]
 DFB = W + 'Dec28/DensityFabric/DensityFabric.lean'
 CJ = W + 'Dec28/DensityFabric/ConnesJoin.lean'
 
@@ -252,7 +257,7 @@ BODY = r'''
   <p class="lede">OpenAI proves strong Birch–Swinnerton-Dyer over ℚ in Lean (strong_bsd, their December 25 release): Ш is finite, and the leading Taylor coefficient of L(E, s) at 1 is Ω R |Ш| ∏ c<sub>p</sub>/|E(ℚ)<sub>tors</sub>|², with Ω the real period over the whole real locus, R the Néron–Tate regulator of a basis and c<sub>p</sub> the Tamagawa numbers of a global minimal model. Their statement is in the tree word for word, as the named hypothesis StrongBSD E; the proof is not compiled here.</p>
   <p class="lede"><b>The curve's coefficient.</b> The tree's curveL is an entire continuation of L(E, s) in OpenAI's sense ({{curveL_continues}}), so it is the L their statement speaks of. Under StrongBSD its leading coefficient is the BSD quotient ({{leading_curveL}}), and by Taylor at a zero of order r ({{tendsto_div_pow_of_order}}), L(E, s)/(s − 1)<sup>rank</sup> → Ω R |Ш| ∏ c<sub>p</sub>/|T|² ({{curveL_div_pow_tendsto}}).</p>
   <p class="lede"><b>The photon's coefficient.</b> The photon enters the product of the densities as 1/ζ(2u − 1), and (u − 1) ζ(2u − 1) → ½ at the centre ({{zetaShift_residue}}). So the product of the densities over all the primes, of order rank + 1 at the centre, has leading coefficient 2 · Ω R |Ш| ∏ c<sub>p</sub>/(|T|² G(1)) ({{density_leading}}). The curve gives the BSD quotient, the photon gives 2, the inverse of its residue, and G(1) is the bounded part of the Euler product at the primes where the densities' coefficients differ from a<sub>p</sub>/√p.</p>
-  <p class="not">Strong BSD is OpenAI's theorem. In this tree its statement is used by name, StrongBSD E; OpenAI's proof is not compiled on our pin. On truncated products the constant in ∏ N<sub>p</sub>/p ~ C (log x)<sup>r</sup> is Goldfeld's C = √2 e<sup>rγ</sup>/L*(E, 1), which is not in the tree.</p>
+  <p class="not">Strong BSD is OpenAI's theorem. In this tree its statement is used by name, StrongBSD E; OpenAI's proof is not compiled on our pin. The joins on this page are proved for any continuation L of L(E, s), in a light layer that imports only Mathlib and the statements and compiles in seconds; one module, Curve.lean, specializes them to the tree's curveL with the presentation of the densities and weakBSD. On truncated products the constant in ∏ N<sub>p</sub>/p ~ C (log x)<sup>r</sup> is Goldfeld's C = √2 e<sup>rγ</sup>/L*(E, 1), which is not in the tree.</p>
 </section>
 
 <section id="sha-s">
@@ -276,7 +281,7 @@ BODY = r'''
   <h2>Ш ≅ M × M</h2>
   <p class="lede">The strong form: Ш is two copies of one group, the charges e and the fluxes m. OpenAI proves it as Double.alternating. A finite abelian group with an alternating pairing into ℚ/ℤ, nondegenerate, is M × M. The proof is by induction. Take y of maximal order n; some x has ⟨x, y⟩ = 1/n; then ⟨x⟩ ≅ ⟨y⟩ ≅ ℤ/n, and the group is ⟨x⟩ ⊕ ⟨y⟩ ⊕ K with K the joint kernel, on which the pairing is again alternating and perfect. Their code (the ℚ/ℤ lemmas, KilledBy.card and Double) is now in the tree, ported unchanged from their December 25 files. It compiles on our pin with only Mathlib beneath it.</p>
   <p class="lede"><b>For Ш.</b> With the Cassels–Tate pairing in ℚ/ℤ, Ш ≃ M × M and |Ш| = |M|² ({{sha_double}}). The same pairing in ℝ/ℤ, through the injection ℚ/ℤ ↪ ℝ/ℤ ({{qToR_injective}}), has a Lagrangian L, and each copy has its size: |M| = |L| ({{sector_sizes}}). These are two descriptions of one sector: half of Ш as a subgroup, and one factor of a splitting. By strong BSD the analytic order L*(E, 1) · |T|²/(Ω R ∏ c<sub>p</sub>) is |M|² ({{analytic_sha_double}}).</p>
-  <p class="not">For elliptic curves OpenAI build the pairing alternating from the principal polarization of the origin line bundle (square_sha_of_dim_one). That construction is in their strong-BSD proof, which is not compiled here, so on this page the pairing is the input CasselsTatePairingQ.</p>
+  <p class="not">For elliptic curves OpenAI build the pairing alternating from the principal polarization of the origin line bundle (square_sha_of_dim_one). That construction is in their strong-BSD proof, which is not compiled here, so on this page the pairing is the input CasselsTatePairingQ. Named for every curve as OpenAI's theorem, CasselsTateAlternating, it gives Ш ≅ M × M and |Ш| a square for every elliptic curve over ℚ ({{sha_double_all}}, {{sha_isSquare_all}}).</p>
 </section>
 
 <section id="open-s">

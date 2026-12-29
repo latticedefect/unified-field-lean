@@ -23,7 +23,7 @@ has `|H|² ≤ |G|`. Here:
   `G/L ≅ L^∨`.
 * **`CasselsTatePairing`**: Ш with a group structure and an alternating perfect pairing into `ℝ/ℤ`. **`sha_isSquare`**,
   **`sha_card_eq_sq`**: `|Ш| = |L|²`.
-* **`analytic_sha_square`**: under strong BSD, `L*(E, 1) · |T|² / (Ω R ∏ c_p) = |L|²`, the analytic order of Ш is a square.
+* **`analytic_sha_square_of`**: under strong BSD, `L*(E, 1) · |T|² / (Ω R ∏ c_p) = |L|²`, the analytic order of Ш is a square.
 * **`bf_partition_square`**: the BF partition function of `TopologicalOrder.lean` is `(|E(ℚ)/n| · |L|)²`.
 
 **OpenAI's Lean has the stronger statement.** `OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Double.alternating` gives
@@ -185,15 +185,16 @@ theorem sha_isSquare (P : CasselsTatePairing E) : IsSquare (Nat.card (LocallyTri
   exact ⟨Nat.card L, by rw [h, sq]⟩
 
 /-- **The analytic order of Ш is a square**: under strong BSD, `L*(E, 1) · |T|² / (Ω R ∏ c_p) = |L|²`. -/
-theorem analytic_sha_square (hS : StrongBSD E) (P : CasselsTatePairing E) {C : WeierstrassCurve.VariableChange ℚ}
+theorem analytic_sha_square_of (hS : StrongBSD E) (P : CasselsTatePairing E) {L : ℂ → ℂ} (hL : Continues E L)
+    {C : WeierstrassCurve.VariableChange ℚ}
     (hC : IsGloballyMinimal (C • E)) {t : Nat.Primes → ℕ} (ht : HasTamagawaNumbers E t) {b : LatticeBilinearForm E}
     (hb : IsNeronTatePairing E b) (e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E)) :
-    ∃ m : ℕ, iteratedDeriv (Module.finrank ℤ E.toAffine.Point) (RH.DensityFunctional.curveL E) 1 /
+    ∃ m : ℕ, iteratedDeriv (Module.finrank ℤ E.toAffine.Point) L 1 /
         (Module.finrank ℤ E.toAffine.Point).factorial * ((Nat.card (mordellWeilTorsion E) : ℝ) : ℂ) ^ 2 /
         ((omegaIntegral ((C • E).baseChange ℝ) * regulator E b e * (((∏ᶠ p, t p : ℕ)) : ℝ) : ℝ) : ℂ) = (m : ℂ) ^ 2 := by
   obtain ⟨L, -, h⟩ := sha_card_eq_sq P
   refine ⟨Nat.card L, ?_⟩
-  rw [← sha_eq hS hC ht hb e, h]
+  rw [← sha_eq_of_continues hS hL hC ht hb e, h]
   norm_cast
 
 /-- **The BF partition function is a square**, `(|E(ℚ)/n| · |L|)²`: the toric code's degeneracy. -/

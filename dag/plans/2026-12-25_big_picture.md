@@ -6253,3 +6253,11 @@ CasselsDouble}.lean`, standard axioms (join 234).
 Mathlib beneath it. An alternating perfect pairing into `ℚ/ℤ` splits a finite abelian group as `M × M`. With the Cassels–Tate
 pairing, `Ш ≃ M × M` (`sha_double`): the toric code's charges and fluxes. Each copy has the size of a Lagrangian (`sector_sizes`).
 Under strong BSD, `L*(E, 1) · |T|²/(Ω R ∏ c_p) = |M|²` (`analytic_sha_double`).
+
+### 10.251 The 29th: the strong-BSD joins in two layers
+
+Tom: "make the joins light, statements in Mathlib-only files", "I can COMPILE them laster when I know I have something". The
+strong-BSD joins are now proved for any continuation `L` of `L(E, s)` in a light layer that imports only Mathlib and the named
+statements (`Axioms.lean`, 47 theorems, 21 s at 3.3 GB). `Curve.lean` specializes them to the tree's `curveL` (`AxiomsCurve.lean`, 16
+theorems, about 4 minutes at 15 GB). OpenAI's alternating Cassels–Tate pairing is named for every curve, `CasselsTateAlternating`, and
+gives `Ш ≃ M × M` for every elliptic curve over ℚ (`sha_double_all`). Join 240.

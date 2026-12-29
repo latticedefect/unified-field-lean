@@ -22,7 +22,9 @@ The exponent counts the massless modes, the rank and the photon. `S₀` is the r
 
 * **`residualEntropy`**: the sum above without `G`.
 * **`log_norm_two_bsd`**: `log ‖2 Q‖ = residualEntropy`, each term finite because `Q ≠ 0` (`bsdQuotient_factors_ne_zero`).
-* **`residual_entropy`**: `log ‖Z(u)‖ − (rank + 1) log ‖u − 1‖ → residualEntropy − log ‖G(1)‖` as `u → 1`.
+* **`residual_entropy_of`**: `log ‖Z(u)‖ − (rank + 1) log ‖u − 1‖ → residualEntropy − log ‖G(1)‖` as `u → 1`, for `Z = densityL L G`
+  with `L` a continuation of `L(E, s)`. Light layer: Mathlib and `Statement.lean` beneath it; `Curve.lean` takes `L = curveL E` and
+  the presentation of the densities (`residual_entropy`).
 
 **What is not trivial and what is.** `residual_entropy` is `density_leading` under `log ‖·‖`. The splitting needs every factor
 nonzero, which is `bsdQuotient_ne_zero`: the order of `L(E, s)` at `1` is exactly the rank. The reading of `Z` as a partition function is
@@ -36,8 +38,6 @@ noncomputable section
 namespace RH.StrongBSD
 
 open Filter Topology
-open RH.DensityFabric
-open RH.Hammer.WeilCohnElkies (poissonK)
 
 /-- **The residual entropy** `log 2 + log |Ω| + log |R| + log |Ш| + log ∏ c_p − 2 log |T|`. -/
 def residualEntropy (E : WeierstrassCurve ℚ) [E.IsElliptic] (C : WeierstrassCurve.VariableChange ℚ) (t : Nat.Primes → ℕ)
@@ -66,24 +66,16 @@ theorem log_norm_two_bsd (hS : StrongBSD E) {C : WeierstrassCurve.VariableChange
   push_cast
   ring
 
-/-- **The residual entropy of the prime gas at the critical line.** For every elliptic curve over ℚ there are tempered coefficients `c` and
-a factor `G`, analytic and nonzero at the centre, such that the product of the densities converges to `Z = densityL (curveL E) G` for
-`σ > 1`. Under strong BSD, `log ‖Z(u)‖ − (rank + 1) log ‖u − 1‖ → residualEntropy − log ‖G(1)‖` as `u → 1`, for every minimal model,
-Tamagawa numbers, pairing and basis. -/
-theorem residual_entropy (E : WeierstrassCurve ℚ) [E.IsElliptic] :
-    ∃ (c : Nat.Primes → ℝ) (G : ℂ → ℂ), (∀ p, |c p| ≤ 2) ∧
-      (∀ σ : ℝ, 1 < σ → HasProd (fun p : Nat.Primes => ((poissonK (((p : ℕ) : ℝ) ^ (-σ)) (Real.arccos (c p / 2)) : ℝ) : ℂ))
-        (densityL (RH.DensityFunctional.curveL E) G ((σ + 1 / 2 : ℝ) : ℂ))) ∧
-      AnalyticAt ℂ G 1 ∧ G 1 ≠ 0 ∧
-      ∀ _ : StrongBSD E, ∀ C : WeierstrassCurve.VariableChange ℚ, IsGloballyMinimal (C • E) →
-        ∀ t : Nat.Primes → ℕ, HasTamagawaNumbers E t → ∀ b : LatticeBilinearForm E, IsNeronTatePairing E b →
-        ∀ e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E),
-          Tendsto (fun u => Real.log ‖densityL (RH.DensityFunctional.curveL E) G u‖ -
-              ((Module.finrank ℤ E.toAffine.Point : ℝ) + 1) * Real.log ‖u - 1‖)
-            (𝓝[≠] 1) (𝓝 (residualEntropy E C t b e - Real.log ‖G 1‖)) := by
-  obtain ⟨c, G, hc, -, hprod, hG, hG0, hlead⟩ := density_leading E
-  refine ⟨c, G, hc, hprod, hG, hG0, fun hS C hC t ht b hb e => ?_⟩
-  have hq := hlead hS C hC t ht b hb e
+/-- **The residual entropy of the prime gas at the critical line.** For a continuation `L` of `L(E, s)` and `G` analytic and nonzero
+at the centre, under strong BSD, `log ‖densityL L G (u)‖ − (rank + 1) log ‖u − 1‖ → residualEntropy − log ‖G(1)‖` as `u → 1`, for every
+minimal model, Tamagawa numbers, pairing and basis. -/
+theorem residual_entropy_of (hS : StrongBSD E) {L G : ℂ → ℂ} (hL : Continues E L) (hG : AnalyticAt ℂ G 1) (hG0 : G 1 ≠ 0)
+    {C : WeierstrassCurve.VariableChange ℚ} (hC : IsGloballyMinimal (C • E)) {t : Nat.Primes → ℕ} (ht : HasTamagawaNumbers E t)
+    {b : LatticeBilinearForm E} (hb : IsNeronTatePairing E b)
+    (e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E)) :
+    Tendsto (fun u => Real.log ‖densityL L G u‖ - ((Module.finrank ℤ E.toAffine.Point : ℝ) + 1) * Real.log ‖u - 1‖)
+      (𝓝[≠] 1) (𝓝 (residualEntropy E C t b e - Real.log ‖G 1‖)) := by
+  have hq := densityL_leading hS hL hG hG0 hC ht hb e
   have hQ := bsdQuotient_ne_zero hS hC ht hb e
   have hlim0 : 2 * (bsdQuotient E C t b e : ℂ) / G 1 ≠ 0 :=
     div_ne_zero (mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.2 hQ)) hG0

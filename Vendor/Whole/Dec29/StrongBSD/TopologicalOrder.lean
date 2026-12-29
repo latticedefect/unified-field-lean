@@ -24,7 +24,7 @@ Its classes are trivial at every place, invisible to every local probe, and the 
 * **`BFTheory`**: a finite BF theory for a curve at a level `n` killing Ш: fields `P`, `Q`, a perfect pairing and a Bockstein, with
   `|P| = |E(ℚ)/n| · |Ш|` (Selmer) and `|E(ℚ)/n|` flat fields (`Ker δ = ℬ(F)/n`). These are the two counts of Carlson–Kim's proof,
   through Česnavičius.
-* **`sha_topological`**: under strong BSD the partition function of such a theory is
+* **`sha_topological_of`**: under strong BSD the partition function of such a theory is
   `|E(ℚ)/n|² · L*(E, 1) · |E(ℚ)_tors|² / (Ω R ∏ c_p)`. With `sha_from_densities` it is a functional of the densities.
 
 **What it teaches.** The density functional fixes the size of a sector that is invisible locally: Ш is the ground-state degeneracy of
@@ -109,14 +109,15 @@ theorem BFTheory.partition_eq {E : WeierstrassCurve ℚ} [E.IsElliptic] {n : ℕ
 /-- **Ш as topological order: the BF partition function is fixed by the `L`-function.** Under strong BSD, the partition function of a BF
 theory for `E` at a level killing Ш is `|E(ℚ)/n|² · L*(E, 1) · |E(ℚ)_tors|² / (Ω R ∏ c_p)`: the arithmetic ground-state degeneracy from
 the leading coefficient, and so, with `sha_from_densities`, from the densities of the primes. -/
-theorem sha_topological {E : WeierstrassCurve ℚ} [E.IsElliptic] (hS : StrongBSD E) {n : ℕ} (T : BFTheory E n)
+theorem sha_topological_of {E : WeierstrassCurve ℚ} [E.IsElliptic] (hS : StrongBSD E) {L : ℂ → ℂ} (hL : Continues E L) {n : ℕ}
+    (T : BFTheory E n)
     {C : WeierstrassCurve.VariableChange ℚ} (hC : IsGloballyMinimal (C • E))
     {t : Nat.Primes → ℕ} (ht : HasTamagawaNumbers E t) {b : LatticeBilinearForm E} (hb : IsNeronTatePairing E b)
     (e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E)) :
     T.partition = (Nat.card (mwModN E n) : ℂ) ^ 2 *
-      (iteratedDeriv (Module.finrank ℤ E.toAffine.Point) (RH.DensityFunctional.curveL E) 1 /
+      (iteratedDeriv (Module.finrank ℤ E.toAffine.Point) L 1 /
         (Module.finrank ℤ E.toAffine.Point).factorial * ((Nat.card (mordellWeilTorsion E) : ℝ) : ℂ) ^ 2 /
         ((omegaIntegral ((C • E).baseChange ℝ) * regulator E b e * (((∏ᶠ p, t p : ℕ)) : ℝ) : ℝ) : ℂ)) := by
-  rw [T.partition_eq, ← sha_eq hS hC ht hb e, Complex.ofReal_natCast]
+  rw [T.partition_eq, ← sha_eq_of_continues hS hL hC ht hb e, Complex.ofReal_natCast]
 
 end RH.StrongBSD

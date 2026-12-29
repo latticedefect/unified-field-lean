@@ -208,6 +208,15 @@ in its strong-BSD proof; here the pairing is the input `CasselsTatePairing`.
 lemmas and `KilledBy.card` it uses, and compiles on our pin. With the Cassels–Tate pairing in `ℚ/ℤ`, `Ш ≃ M × M` and `|Ш| = |M|²`
 (`sha_double`): two copies, the charges and the fluxes of the toric code. The same pairing in `ℝ/ℤ` (`qToR_injective`) has a Lagrangian
 `L` with `|M| = |L|` (`sector_sizes`), and under strong BSD `L*(E, 1) · |T|²/(Ω R ∏ c_p) = |M|²` (`analytic_sha_double`).
+OpenAI's pairing for elliptic curves is named as their theorem, `CasselsTateAlternating` (every curve over ℚ has an alternating
+Cassels–Tate pairing on Ш), and gives `Ш ≃ M × M` and `|Ш|` a square for every curve (`sha_double_all`, `sha_isSquare_all`).
+
+**Two layers.** The strong-BSD joins are proved for any continuation `L` of `L(E, s)`. The light layer (`Vendor/Whole/Dec29/StrongBSD/`:
+`DensityLeading`, `ShaDensities`, `ResidualEntropy`, `TopologicalOrder`, `CasselsTate`, `CasselsDouble`, `CasselsTateAlternating`, with
+`Axioms.lean`, 47 theorems) has only Mathlib, `Statement.lean`, the Leech-lattice port's `IsotropicBound` and OpenAI's `Double` beneath it,
+and compiles in 21 s at 3.3 GB. `Curve.lean` (`AxiomsCurve.lean`, 16 theorems) specializes it to `curveL` with the presentation of the
+densities and weakBSD; it imports the density fabric (about 28,000 modules) and compiles in about 4 minutes at 15 GB. The outside
+theorems (`StrongBSD`, `CasselsTateAlternating`) are named statements, to be discharged when their proofs are compiled.
 
 ## A right triangle of area `n`
 
