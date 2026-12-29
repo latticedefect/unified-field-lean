@@ -9356,3 +9356,20 @@ ratio (`ratio_iff_strip`); for the throat it is the spacing of the poles of `Γ`
 **What it does not say.** The generating function's further poles `e^{n/2 + 2k}`, `k ≥ 2`, and the contour shift that would expand the throat over
 the residues are not proved. The throat's weights alternate in sign, so it is not of GapStrip's spectral form `Σ ℓᵢᵐ` with `ℓᵢ ≥ 0`; `stripOf_iff`
 does not need that. `strip_eq_stripOf` is a definitional identity: it says the throat's statements are GapStrip's statement, nothing more.
+
+## 304. Interference at the prime 5: the charge sets the depth in the 5-adic tower, the test is a sum of fourth roots of unity, and 5 alone does not decide, 2026-12-29
+
+Tom: "Interference at primes", "Attack the phase sum Στⱼ ≡ 0 at the primes of D, starting from the tree's 5-adic tests". `Vendor/Whole/Dec29/CollatzWindow/Interference.lean`, `RH.CollatzWindow`, 6 theorems and 2 definitions, all with `#print axioms` (`Axioms.lean`), standard, built under memguard.
+
+**What was there.** `five_dvd_gap_iff`, `five_count` (117); `five_pow_dvd_gap_iff`, `tower_levels` (119); `five_pow_dvd_patGap_iff` (127); `pattern_cycle_iff_primes` (115); `gap_five_no_cycle` (191); the charge `c = 2m − K` and `TwistTrivial` (270, 294).
+
+**Looked at first, at stdout.** Every charged `(K, m)` with `K ≤ 18` and `5 ∣ D`: `(5, 3)` cancels none of its 10 patterns at 5 (it is gap 5); `(10, 6)`, `(13, 7)`, `(15, 9)`, `(18, 10)` cancel 60 of 210, 273 of 1716, 840 of 5005 and 9414 of 43758 at the whole 5-part of the gap, about one in five, and none closes. Every one has `m + c ≡ 0 mod 4`.
+
+**In Lean.**
+- **`five_dvd_gap_charge`**: for `K ≤ 2m`, `5 ∣ D` exactly when `m + c ≡ 0 mod 4`. **`five_pow_dvd_gap_charge`**: for `5^e ∣ 2^a − 3`, `5^e ∣ D` exactly when `c ≡ (2 − a)m mod 4·5^{e−1}`.
+- `two_is_i`: `2² = −1`, `2⁴ = 1` in `𝔽₅`. **`five_interference`**: `5 ∣ S` exactly when `(N₀ − N₂) + 2(N₁ − N₃) = 0` in `𝔽₅`, `N_r` the odd steps with `j + c(j) ≡ r mod 4`.
+- **`witness_thirteen`**: `1111101000100`, `K = 13`, `m = 7`, charge 1, three runs: `S = 3115`, `D = 6005 = 5·1201`, `5 ∣ S`, `1201 ∤ S`, so its twist is nontrivial. **`witness_fifteen`**: `111111101000100`, `K = 15`, `m = 9`, charge 3, three runs: `S = 23395`, `D = 13085 = 5·2617`.
+
+**What it teaches.** At 5 the charge decides how deep the gap reaches into the icosian tower: each layer is a congruence on `c`, the 5-adic twin of the heat. At each layer the cycle test is interference of roots of unity along the pattern's phase walk, the phase `j + c(j)` advancing by 1 at an even step and by 2 at an odd one and closing on `ℤ/4` exactly when `5 ∣ D`. About one charged pattern in five cancels at 5, and charged three-run patterns cancel there and fail at another prime of the gap. So no single prime excludes the charged patterns; where there is an obstruction it is the whole gap, the cancellation at every prime power at once, which is the cycle test again.
+
+**Triviality, and what it does not say.** The charge forms are the tree's tests with `K = 2m − c`; `five_interference` is `five_count` with `4 = −1`, `3 = −2`; the witnesses are evaluated. **Not here:** a prime, or finite set of primes, at which no charged pattern cancels.

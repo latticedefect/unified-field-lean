@@ -6743,3 +6743,11 @@ is GapStrip's `Strip` itself) the throat's strip is exactly `n/2` above a vacuum
 `kerr.html`, "Every rank": the spacing `2` beside the gap `n/2`, and the ladder among the facts.
 
 **What it says.** The gap and the spacing are the first two rungs of the poles of `Γ`: the gap moves with the dimension, the spacing does not.
+
+### 10.300 The 29th: interference at the prime 5
+
+Tom: "Interference at primes", "Attack the phase sum Στⱼ ≡ 0 at the primes of D, starting from the tree's 5-adic tests". `Vendor/Whole/Dec29/CollatzWindow/Interference.lean` (6 theorems, standard axioms; join 304).
+
+At the prime 5 the charge decides the depth: `5 ∣ D` exactly when `m + c ≡ 0 mod 4`, and each further power of 5 is a congruence on `c` (`five_dvd_gap_charge`, `five_pow_dvd_gap_charge`). The test there is interference: in `𝔽₅` the number 2 is `i`, the odd steps carry the phases `i^{j + c(j)}`, and a pattern passes when they cancel (`five_interference`). About one charged pattern in five does, and charged three-run patterns cancel at 5 and fail at the other prime of their gap (`witness_thirteen`, `witness_fifteen`).
+
+**What it says.** No single prime decides the charged twist. The obstruction, where there is one, is the gap taken whole.

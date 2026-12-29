@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec29.CollatzWindow.Window
 import Vendor.Whole.Dec29.CollatzWindow.Twist
 import Vendor.Whole.Dec29.CollatzWindow.Thermal
+import Vendor.Whole.Dec29.CollatzWindow.Interference
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -53,3 +54,11 @@ import Vendor.Whole.Dec29.CollatzWindow.Thermal
 #print axioms RH.CollatzWindow.reversal_uncertainty
 #print axioms RH.CollatzWindow.cycle_reversal_uncertainty
 #print axioms RH.CollatzWindow.ground_state_saturates
+
+-- interference at the prime 5 (Interference.lean)
+#print axioms RH.CollatzWindow.five_dvd_gap_charge
+#print axioms RH.CollatzWindow.five_pow_dvd_gap_charge
+#print axioms RH.CollatzWindow.two_is_i
+#print axioms RH.CollatzWindow.five_interference
+#print axioms RH.CollatzWindow.witness_thirteen
+#print axioms RH.CollatzWindow.witness_fifteen
