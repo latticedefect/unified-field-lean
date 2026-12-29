@@ -9742,3 +9742,29 @@ the rule on `n` cells, each cell being one coordinate's parity. The throat decid
 bounds proved for cells hold verbatim on the lattice. The bounds are weak: at `x = 1/√2` the `E₈` chance is `0.25` against a bound of `0.987`,
 because they use only the code's disjoint moves. The limits `x → 1`, `x → ½` and the value at `s = 1` are read off the sums and computed on
 the page; they are not in the Lean.
+
+## 318. The throat over every even unimodular lattice of `ℝ²⁴`: the Leech value plus `r_L(1)` units, minimal exactly when rootless, 2026-12-29
+
+Tom: "All of ℝ²⁴. Set up the throat over any even unimodular L ⊂ ℝ²⁴; minimal exactly when rootless".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/LatticeThroat24.lean`, `RH.ThroatNodes`, 10 theorems, standard axioms.
+
+**Used by name.** The port: `thetaSeries_transform_S_of_even_unimodular` (Poisson for every even unimodular lattice of `ℝ²⁴`), `summable_thetaTerm`,
+`isZLattice_of_unimodular_work`, `finite_thetaShell`, `Rootless`. `LeechTheta.lean`: `lattice_theta` (`Θ_L = Θ_Leech + r_L(1) Δ`), `discrete_of_even`,
+`rR_leech_one`. `LeechThroat.lean` (join 312) and `LeechMinimal.lean` (join 315): `leech_integrand_eq`, `dualPt`, `dual_im_pos`, `latK_sq_div`,
+`discriminant_dual`, `deltaR_pos`. Searched for a single port theorem "rootless even unimodular ⇒ isometric to Leech" (Conway); found the pieces
+(`spanZ_minShell_eq_leechLattice`, `lattice_isometric_leech_of_contactSet_is_leech`), not one statement, so it is not used.
+
+- **`latThroat L a b`**: the throat's integrand summed over `L`; `leechThroat_eq`: the Leech throat is `latThroat Λ`.
+- **`lat_throat_theta`**, **`lat_S`**: `K²⁴ Θ_L(i s) = cosh(a − b)^{−12} Θ_L(i/s)`, for every even unimodular `L`.
+- **`lat_throat_hasSum`**: the sum converges, to `cosh(a − b)^{−12} (Θ_Leech(i/s) + r_L(1) Δ(i/s))`.
+- **`lat_minus_leech`**: `latThroat L − leechThroat = cosh(a − b)^{−12} r_L(1) Δ(i/s)`.
+- **`leech_throat_le`**: the Leech throat is at most every one of them. **`lat_throat_eq_leech_iff`**: with equality exactly when `r_L(1) = 0`, and
+  **`rootless_iff`**: that is the port's `Rootless L`. **`lat_throat_minimal_iff_rootless`**: `L` attains the minimum at one pair `(a, b)` if and only if
+  it is rootless, and then it attains it at every pair.
+
+**What it teaches.** Over all even unimodular lattices of `ℝ²⁴` the throat sees the lattice through one number, its root count. Each root adds
+the same positive amount `cosh(a − b)^{−12} Δ(i/s)`, so the minimum is the rootless value, reached at every pair of dilations at once or at none.
+Join 315's statement about code lattices is the case where `r_L(1) = 48 + 16 A₄`.
+
+**What it does not say.** That the rootless lattice is unique, namely the Leech lattice (Conway), is not proved here; with it, "minimal" would mean
+"Leech".
