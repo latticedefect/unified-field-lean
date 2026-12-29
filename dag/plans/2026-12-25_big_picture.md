@@ -6658,3 +6658,11 @@ For every prime `p ≥ 5`, the elliptic curves over `𝔽_p` with trace `t` numb
 of `4p − t²` (`RH.DeuringCount.deuringCount_proved`, standard axioms). The class-number half is Kronecker–Hurwitz by Popa–Zagier, the
 curve half is FLT's Deuring lifting put at one place, with the orientation from the Vélu identity and the uniqueness of the place.
 `τ`'s first floor now follows from the Eichler–Selberg trace formula alone (`towerOne_of_eichlerSelberg`). Joins 293.
+
+### 10.292 The 29th: the cusp twist, and the cycle half as one statement
+
+Tom: "do you not see the physics and how this all works", "prove the cusp twist is nontrivial in lean". `Vendor/Whole/Dec29/CollatzWindow/Twist.lean` (11 theorems, standard axioms; join 294).
+
+Modulo its gap a pattern's composite is a turn about the cusp of `X(D)`, the identity exactly when the pattern closes. With the heat ceiling the knot sorts the patterns: below charge zero no orbit closes (`twist_nontrivial_of_negative_charge`), at charge zero only the ground state does (`twist_trivial_charge_zero`), and for one and two runs of any charge only the ground state does (Steiner, Simons). So the cycle half of the Collatz conjecture is exactly the charged twist: every billiard orbit linking the trefoil at least once turns nontrivially about the cusp (`noNontrivialCycle_iff_chargedTwist`).
+
+**What it says.** A second Collatz cycle would be a charged, cold, closed universe near the bang whose turn about the cusp is the identity. Charged orbits of three or more runs are the whole of what is left in the cycle half.

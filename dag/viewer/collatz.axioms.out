@@ -16,13 +16,14 @@
 -- module Vendor/Whole/Dec27/Collatz/LoopDen.lean d01d81638805716e
 -- module Vendor/Whole/Dec27/Collatz/LoopPoint.lean f0f3d5f5d5ac45e7
 -- module Vendor/Whole/Dec27/Collatz/OneRunSteiner.lean 79c918018d4c45bc
--- module Vendor/Whole/Dec27/Collatz/TwoRunSimons.lean 178c0f1787785898
+-- module Vendor/Whole/Dec27/Collatz/TwoRunSimons.lean 13cd6394ad4971bd
 -- module Vendor/Whole/Dec27/Collatz/Words.lean 5c92e91a7194bd7b
 -- module Vendor/Whole/Dec28/CollatzTable/CollatzTable.lean 806465d433865104
--- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 16727d50c2742894
+-- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 7dccd3cdcfbe1f47
 -- module Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean 86f8553763f893a1
 -- module Vendor/Whole/Dec29/CollatzKnot/Length.lean cc6ca64c3f2451ee
 -- module Vendor/Whole/Dec29/CollatzKnot/Minkowski.lean 4b1a774e75d10ef7
+-- module Vendor/Whole/Dec29/CollatzWindow/Twist.lean a050f033dc84c685
 -- module Vendor/Whole/Dec29/CollatzWindow/Window.lean f94650a935f37bea
 'RH.Collatz.collatz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.pat_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -78,4 +79,7 @@
 'RH.CollatzWindow.least_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.window_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.least_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6203 MB, largest Lean process 8143 MB, 12 s compiling, done
+'RH.CollatzWindow.twist_nontrivial_of_negative_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.twist_trivial_charge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.noNontrivialCycle_iff_chargedTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 6626 MB, largest Lean process 8455 MB, 29 s compiling, done

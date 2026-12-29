@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec29.CollatzWindow.Window
+import Vendor.Whole.Dec29.CollatzWindow.Twist
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -26,3 +27,15 @@ import Vendor.Whole.Dec29.CollatzWindow.Window
 #print axioms RH.CollatzWindow.letter_comm
 #print axioms RH.CollatzWindow.holo_sub_same_count
 #print axioms RH.CollatzWindow.same_count_cycle_iff
+
+-- the cusp twist (Twist.lean)
+#print axioms RH.CollatzWindow.twist_iff_closes
+#print axioms RH.CollatzWindow.twist_iff_order_one
+#print axioms RH.CollatzWindow.pattern_point
+#print axioms RH.CollatzWindow.twist_nontrivial_of_negative_charge
+#print axioms RH.CollatzWindow.twist_trivial_charge_zero
+#print axioms RH.CollatzWindow.twist_nontrivial_one_run
+#print axioms RH.CollatzWindow.twist_nontrivial_two_runs
+#print axioms RH.CollatzWindow.twist_nontrivial_small_gap
+#print axioms RH.CollatzWindow.noNontrivialCycle_iff_chargedTwist
+#print axioms RH.CollatzWindow.chargedTwist_le_two_runs

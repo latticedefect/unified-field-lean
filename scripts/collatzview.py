@@ -21,7 +21,8 @@ CITED = [('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/CycleDiv
          ('Dec29/CollatzKnot/CollatzKnot', ['cycle_eras', 'collatz_cycle_link', 'cycle_link_floor', 'no_link_criterion', 'every_word_is_a_pattern', 'test_words']),
          ('Dec29/CollatzKnot/Length', ['loopDen_rotate', 'pair_loop', 'no_trace_dedekind_criterion']),
          ('Dec29/CollatzKnot/Minkowski', ['minkowskiEq_mink', 'mink_bkl', 'one_family_mink']),
-         ('Dec29/CollatzWindow/Window', ['K_le_two_m', 'knot_zero_iff', 'least_bracket', 'window_nonempty', 'least_lower_bound'])]
+         ('Dec29/CollatzWindow/Window', ['K_le_two_m', 'knot_zero_iff', 'least_bracket', 'window_nonempty', 'least_lower_bound']),
+         ('Dec29/CollatzWindow/Twist', ['twist_nontrivial_of_negative_charge', 'twist_trivial_charge_zero', 'noNontrivialCycle_iff_chargedTwist'])]
 
 BODY = r'''
 <style>#word{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0} #word button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px var(--sans);cursor:pointer} #word button.o{background:var(--s2);border-color:var(--s2);color:#fff} #word button.e{background:var(--s1);border-color:var(--s1);color:#fff}</style>
@@ -100,6 +101,7 @@ BODY = r'''
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
+    <li><b>The charged twist.</b> The first half is now exactly one statement: every pattern whose billiard path links the trefoil at least once has a nontrivial turn about the cusp, that is, does not close ({{noNontrivialCycle_iff_chargedTwist}}). The patterns that link it zero times or fewer are done: below zero none closes ({{twist_nontrivial_of_negative_charge}}), and at zero only 1 → 2 → 1 does ({{twist_trivial_charge_zero}}). One and two runs are done for every charge.</li>
     <li><b>A bound on loops that does not depend on the number of runs.</b> With one, together with a large finite search, the first half would follow.</li>
     <li><b>Anything about escape.</b> On the second half the tree has only what holds for almost every number. Nothing excludes a single path that runs off to infinity. Terence Tao's theorem of 2019, that almost all paths come down almost as far as one likes, is much stronger than what is here, and it is not in the tree.</li>
     <li><b>The finite checks.</b> Computers have verified the conjecture for every number up to more than 10²⁰. No such range is in the Lean.</li>

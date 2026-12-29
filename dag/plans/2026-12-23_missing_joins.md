@@ -9040,3 +9040,20 @@ class numbers by Popa–Zagier's tiling, the curves by lifting to characteristic
 Frobenius `π` becomes a lattice with multiplication by `π₊`, and the lattice is a reduced form. The only `p`-adic facts used are that
 Frobenius kills the invariant differential and that the place over `W(𝔽̄_p)` is unique. For `τ`, `TowerLefschetz` at `n = 1` now waits
 on Eichler–Selberg alone.
+
+## 294. The cusp twist of a Collatz pattern is nontrivial at charge at most zero, for one and two runs, and below gap 7; the cycle half is exactly the charged twist, 2026-12-29
+
+Tom: "do you not see the physics and how this all works", "prove the cusp twist is nontrivial in lean". `Vendor/Whole/Dec29/CollatzWindow/Twist.lean`, `RH.CollatzWindow`, 11 theorems and 2 definitions, 10 with `#print axioms` (`Axioms.lean`), standard, built under memguard.
+
+**What was there.** The composite mod its gap is `3^m` times a turn about the cusp of order `D/gcd(D, S)`, the identity exactly when the pattern closes (`holo_mod_gap_translation`, `addOrderOf_gap_translation`, `cycle_iff_translation_order_one`, 192; `pattern_cycle_iff`, 103); the heat ceiling and its equality case (`K_le_two_m`, `knot_zero_iff`, 281); Steiner's and Simons's theorems on patterns (`one_run_no_cycle`, `two_run_no_cycle`, 182, 187); the gap at least 7 (`nontrivial_cycle_gap_ge_seven`, 191); `NoNontrivialCycle` (132).
+
+**In Lean.**
+- `TwistTrivial ε K` (`D ∣ S`); `twist_iff_closes`; **`twist_iff_order_one`**: the turn about the cusp has order one.
+- `orbit_zero_zero`, **`pattern_point`**: a closing pattern with an odd step closes at a positive point with the pattern's counts.
+- **`twist_nontrivial_of_negative_charge`**: every contracting pattern with an odd step and `K > 2m` has a nontrivial twist. **`twist_trivial_charge_zero`**: with `K = 2m` a trivial twist only on the pattern of `1` or of `2`.
+- **`twist_nontrivial_one_run`**, **`twist_nontrivial_two_runs`**: every contracting pattern of one or two runs other than the ground state's. **`twist_nontrivial_small_gap`**: every pattern with an odd step and gap below 7 other than `K = 2`, `m = 1`.
+- `ChargedTwist`: every contracting pattern with an odd step and `K < 2m` has a nontrivial twist. **`noNontrivialCycle_iff_chargedTwist`**: `NoNontrivialCycle ↔ ChargedTwist`. `chargedTwist_le_two_runs`.
+
+**What it teaches.** The knot sorts the patterns and the twist tests them. Below charge zero no billiard orbit closes on the integers, because each odd point heats it by at most `4/3`; at charge zero only the ground state does. So the cycle half of the Collatz conjecture is exactly one statement about charged orbits: every billiard orbit that links the trefoil at least once turns nontrivially about the cusp of `X(D)`. It is proved for one and two runs of every charge and for every gap below 7; the charged orbits of three or more runs are what is left.
+
+**Triviality, and what it does not say.** `twist_iff_closes` is `pattern_cycle_iff`; `twist_nontrivial_of_negative_charge` is `K_le_two_m` through `pattern_point`; the equivalence is bookkeeping once the heat ceiling is proved, and its content is that the uncharged patterns need nothing more. **Not here:** `ChargedTwist` for three or more runs.
