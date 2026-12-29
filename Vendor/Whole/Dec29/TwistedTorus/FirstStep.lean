@@ -37,18 +37,6 @@ section change
 
 variable {N : ℕ} {X : Type} [Fintype X] (sh : Fin 4 → X → X)
 
-theorem act4_nonneg (U : X → Fin 4 → SUN N) : 0 ≤ act4 sh U := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => plaq_nonneg N _
-
-/-- There are six faces at a site, each at most `2`. -/
-theorem act4_le (U : X → Fin 4 → SUN N) : act4 sh U ≤ 12 * Fintype.card X := by
-  have h1 : ∀ x : X, ∑ μ : Fin 4, ∑ ν ∈ Finset.univ.filter (fun ν : Fin 4 => μ < ν), plaq N (plaq4 sh U x μ ν) ≤ 12 := fun x => by
-    refine (Finset.sum_le_sum fun μ _ => Finset.sum_le_card_nsmul _ _ 2 fun ν _ => RH.TransferOperator.plaq_le_two N _).trans (le_of_eq ?_)
-    have hc : ∀ μ : Fin 4, (Finset.univ.filter fun ν : Fin 4 => μ < ν).card = 3 - μ := by decide
-    simp only [hc, nsmul_eq_mul, Fin.sum_univ_four]
-    norm_num
-  refine (Finset.sum_le_card_nsmul Finset.univ _ 12 fun x _ => h1 x).trans (le_of_eq ?_)
-  rw [Finset.card_univ, nsmul_eq_mul]; ring
-
 theorem int_siteZ (β : ℝ) : Integrable (fun U : X → Fin 4 → SUN N => exp (-(β * act4 sh U))) (Measure.pi fun _ : X => Measure.pi fun _ : Fin 4 => sunHaar N) := by
   have hc := continuous_act4 (N := N) sh
   exact compact_integrable (by fun_prop)

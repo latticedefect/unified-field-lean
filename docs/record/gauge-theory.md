@@ -147,6 +147,15 @@ flux is small (`good_iff_small`). Light was tested first. Free waves never pass,
 electric flux of compact light, taken as three rotors, does pass at strong coupling and never at weak, so for it the step is
 false at every rate (`light_no_run`).
 
+**From the action of one box.** The step at a fixed `b` follows from one inequality (`RH.ActionBound.ActionBound`, open). Take a box at
+the edge of passing. Its mean action, doubled, and the mean action of the box twice as long should differ by at most one number `K`,
+whatever the size of the box. That difference is the derivative in `β` of what the doubling costs (`hasDerivAt_cost`), and with `K` the
+step holds at `b = 1/(2000 K)` (`runStep_of_bound`). For SU(2) one `K` from `β = 2/5` on gives the gap at every coupling
+(`gap_of_bound`); for every SU(N) a `K` for each bounded range is enough (`gap_of_local_bound`),
+though for `N ≥ 5` simulations show a transition of Wilson's action, where it should fail. On a bounded range the inequality is
+the one-box input in other words (`bound_iff`). A coupling with no small box makes the difference exceed every `K` below it
+(`no_box_breaks`), so it is also how a phase transition shows on boxes of finite size.
+
 ## What the one-box inequality is
 
 For every SU(N) and every coupling the free energy for each site exists (`tendsto_freeEnergy`), and the one-box

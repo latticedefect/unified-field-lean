@@ -8538,3 +8538,26 @@ the Gamma factor from `Γ(¼ + it/2)` to `Γ(n/4 + it/2)`. One constant, `2^{n/2
 (`√2/(4π√π)`, `1/2π`, `1/π`, `2/3π`) and the ladder's `16c/(n(n + 2))`. At every rank the tower, the throat, the Kerr factor's Gamma measure, its Gauss
 nodes and its amplituhedron point are one object; the ranks `3 (mod 4)` that join 268 left open are closed. Checked at stdout at ranks
 3, 7, 11, 13 with the absolute constant (rank 3: `1, 1.5, 9.75, 142.125` from both sides).
+
+## 275. The action-difference bound: one inequality on one box, and the step at a fixed fall from it, 2026-12-29
+
+Tom: "Bound the difference. State the action-difference bound and prove it gives the step at a fixed fall".
+Lean: `Vendor/Whole/Dec29/ActionBound/{BoxRun, Step}.lean`, `RH.ActionBound`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of `Step`. Not checked by a second reader.
+
+**Used by name.** `RH.OneBox.Box.scale`, `Box.scales`, `box_boxZ`, `act4_le`; `RH.WeakCoupling.excess_exp`, `defect_le_excess`, `extensive_boxZ`; `RH.SpectralWeight.smallBox_fourteenth`; `RH.TwistedTorus.good_of_box`, `defect_of_good`, `RunStep`, `run_gap`, `run_reach`; Mathlib's `hasDerivAt_mgf`, `image_le_of_deriv_right_lt_deriv_boundary`.
+
+**The quantity.** `cost a = 2 log Z(a; (2a)³) − log Z((2a)⁴) = −log(1 − boxDefect)`. `actDiff N β a = ⟨S⟩ on (2a)⁴ − 2⟨S⟩ on a × (2a)³`. **`hasDerivAt_cost`**: the second is the derivative of the first in `β`. The two boxes have the same number of sites, so `actDiff` is the volume times the difference of the actions per site (`actDiff_eq`).
+
+**The bound, the open input.** **`ActionBound N K S`**: for `β` in `S`, `actDiff N β (2a) ≤ K` on every box `2a` on the edge, with a cost between `1/1650` and `1/900`. `K` does not see the size of the box; the volume gives `12 (2a)⁴` (`actDiff_le`).
+
+**It gives the step.** **`runStep_of_bound`**: `RunStep (1/(2000 K)) β₁`. A good box at the lower coupling has the cost at most `1/1650` at twice its length; on the way up in `β` the slope is at most `K` while the cost is on the edge, so the cost cannot pass `1/900` (`edge_step`). **`step_of_bound`**, **`gap_of_bound`**: for SU(2) the bound from `2/5` on gives one `b > 0` with `RunStep b (2/5)`, and `UniformGap 2 β` at every `β ≥ 0`; `reach_of_bound`: with a good length at most `C 2^{β/b}`. **`gap_of_local_bound`**: for every SU(N), `UniformGap N β` at every `β ≥ 0` from one `K` on each bounded range from `1/14` on.
+
+**Triviality.** **`bound_iff`**: on a bounded range the bound with some `K` holds exactly when every coupling of the range has a small box. There it is the one-box input in other words, and nothing is gained. More is asked only in one `K` for all `β`, which gives the rate.
+
+**Light.** `BoxRun.lean` uses only `RH.OneBox.Box`, so it holds for any theory with a reflection-positive box. **`no_box_breaks`**: with a small box at `β₁` and none at `β⋆`, the edge boxes between them have slopes above every `K`. So compact light breaks the bound on the way to its massless phase (that phase is known, not in Lean here). The three rotors of §265 fail at the other end: their flux does not see the length (`rot_same`), so a doubling gains nothing to pay with.
+
+**What is open.** `ActionBound 2 K (Ici (2/5))` for some `K`. The fall `1/(2000 K)` is not the `0.2575` of asymptotic freedom, so this is the gap at each coupling and not a gap in the units of the continuum.
+
+**Which groups.** The theorems are for every SU(N); the hypothesis need not be true for all. For `N ≥ 5` simulations show a first-order transition of Wilson's action at one `β` (from memory, not checked). There two phases weigh the same, no box is small, and the bound fails below it. SU(2) and SU(3) show none.
+
+**What it teaches.** The step has two halves and they are now apart. What the doubling gains is a theorem for any theory with a reflection-positive box: the defect is squared. What the fall costs is one number, how fast the action of a box on the edge differs from that of its two halves. It passes every `K` below a coupling with no small box, and it is finite on every bounded range where each coupling has one. So the gap at all couplings asks that SU(2) has no transition in `β`, and the mass in the units of the continuum asks that the number stays bounded as `β` grows. Scaling expects it to be the rate of `log ξ` in `β`, `3π²/11` at weak coupling, times about `7·10⁻³`, so `K` about `0.02` and `b` about `1/40`, a tenth of the true amount (by hand).
