@@ -7062,3 +7062,11 @@ Tom: "Primes of the gap". `Vendor/Whole/Dec29/CollatzWindow/GapPhases.lean` (9 t
 Each odd letter at place `i` carries the phase `2^i 3^{−m_i}`; mod any `N` prime to 3, `3S = 3^m` times their sum (`patGap_phase`), so `N ∣ S` exactly when the phases cancel (`dvd_iff_phaseSum`), and a pattern closes on a whole number exactly when they cancel at every prime power of `2^K − 3^m` (`cycle_iff_phases`). The phases are roots of unity, `Σ n_r 2^r` (`phaseSum_classes`); at 5, the four quarter turns (`five_phases`). The null rotation mod `N` is the phase sum beyond the sorted word's (`nullTurn_phase`). At stdout about one pattern in `p^e` cancels at each prime power of the gap.
 
 **What it says.** A cycle is an interference pattern that cancels at every prime of its gap at once.
+
+### 10.332 The 29th: one per period of 2, and why the limit is 1/p
+
+Tom: "Prove the 1/p share". `Vendor/Whole/Dec29/CollatzWindow/PhaseShare.lean` (14 theorems, standard axioms; join 341).
+
+Exactly `1/p` is false at short length (273 of 1716 at 5 for `(13, 7)`, `share_thirteen_seven`) and is the limit. Underneath: sliding the last odd step through one period of 2 mod `p` gives pairwise distinct phase sums (`window_distinct`), so at most one placement passes (`window_at_most_one`), and when 2 is a primitive root they are every residue but the prefix's, each once (`window_exact`, `window_one_passes`). Putting a letter in front moves `(S, 3^m)` by a bijection (`prepend_state`, `prependMap_bijective`): the walk is doubly stochastic, and the uniform law is its invariant one.
+
+**What it says.** Each prime of the gap passes exactly one placement per period of 2; the `1/p` share is the walk forgetting its start.

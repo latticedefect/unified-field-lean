@@ -9,6 +9,7 @@ import Vendor.Whole.Dec29.CollatzWindow.Boosts
 import Vendor.Whole.Dec29.CollatzWindow.ApexSwap
 import Vendor.Whole.Dec29.CollatzWindow.Crossing
 import Vendor.Whole.Dec29.CollatzWindow.GapPhases
+import Vendor.Whole.Dec29.CollatzWindow.PhaseShare
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -184,3 +185,17 @@ import Vendor.Whole.Dec29.CollatzWindow.GapPhases
 #print axioms RH.CollatzWindow.five_phases
 #print axioms RH.CollatzWindow.sortedPhase_mul
 #print axioms RH.CollatzWindow.nullTurn_phase
+#print axioms RH.CollatzWindow.phaseSum_congr
+#print axioms RH.CollatzWindow.lastAt_low
+#print axioms RH.CollatzWindow.lastAt_odd_phase
+#print axioms RH.CollatzWindow.phaseSum_lastAt
+#print axioms RH.CollatzWindow.two_ne_zero_of_order
+#print axioms RH.CollatzWindow.inv_three_ne_zero
+#print axioms RH.CollatzWindow.window_distinct
+#print axioms RH.CollatzWindow.window_at_most_one
+#print axioms RH.CollatzWindow.window_exact
+#print axioms RH.CollatzWindow.window_one_passes
+#print axioms RH.CollatzWindow.cons_odd_gap
+#print axioms RH.CollatzWindow.prepend_state
+#print axioms RH.CollatzWindow.prependMap_bijective
+#print axioms RH.CollatzWindow.share_thirteen_seven

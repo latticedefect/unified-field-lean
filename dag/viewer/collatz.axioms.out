@@ -30,6 +30,7 @@
 -- module Vendor/Whole/Dec29/CollatzWindow/GapPhases.lean 81af3e2773e972c5
 -- module Vendor/Whole/Dec29/CollatzWindow/Interference.lean aac9bff6bf62c562
 -- module Vendor/Whole/Dec29/CollatzWindow/Million.lean 19052993f10b45f8
+-- module Vendor/Whole/Dec29/CollatzWindow/PhaseShare.lean 51c95a650ba539bf
 -- module Vendor/Whole/Dec29/CollatzWindow/Thermal.lean 2801e6c855486c52
 -- module Vendor/Whole/Dec29/CollatzWindow/Twist.lean a050f033dc84c685
 -- module Vendor/Whole/Dec29/CollatzWindow/TwoThree.lean 72bbabff62e72c1c
@@ -125,4 +126,8 @@
 'RH.CollatzWindow.cycle_iff_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.phaseSum_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.nullTurn_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 15943 MB, largest Lean process 8344 MB, 8 s compiling, done
+'RH.CollatzWindow.window_at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.window_one_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.prependMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.share_thirteen_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 11489 MB, largest Lean process 8594 MB, 9 s compiling, done

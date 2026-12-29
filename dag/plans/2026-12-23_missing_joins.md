@@ -10405,3 +10405,19 @@ Tom: "Primes of the gap", "Read the null rotation mod each prime of 2^K − 3^m 
 **What it teaches.** Read at a prime `p` of its gap, the null rotation of a loop is an interference sum: each odd letter contributes a root of unity `2^i 3^{−m_i}` of `ZMod p`, and the loop survives at `p` when they cancel. At 5 there are four phases; at a large prime many, and about one pattern in `p` cancels. A cycle cancels at every prime of `2^K − 3^m` at once, about one pattern in `D`; the patterns number about `2^{0.95K}` while `D` is `3^m` times the heat, so the filters outrun the patterns except near the convergents of `log₂ 3`, where the window and the check sit.
 
 **Triviality, and what it does not say.** `patGap_phase` is an induction on the word; `dvd_iff_phaseSum` divides by a unit; `cycle_iff_phases` is `pattern_cycle_iff` with factorization; `phaseSum_classes` regroups by fibres; `nullTurn_phase` subtracts the sorted word. No range moves. **Not here:** that a charged pattern's phases cannot all cancel; the `1/p` shares are measured, not proved.
+
+## 341. The share passing at a prime of the gap: exactly one per period of 2, and why the limit is 1/p, 2026-12-29
+
+Tom: "Prove the 1/p share", "Prove the phase sums equidistribute over words, so each prime passes 1/p of patterns". `Vendor/Whole/Dec29/CollatzWindow/PhaseShare.lean`, `RH.CollatzWindow`, 14 theorems and 3 definitions, all with `#print axioms` (`Axioms.lean`), within the standard three, built under memguard.
+
+**What was there.** `phase`, `phaseSum`, `dvd_iff_phaseSum`, `cycle_iff_phases` (340); `bitPat` (334); `patOdd_congr`.
+
+**What is true.** Exactly `1/p` is false at short length: at `(K, m) = (13, 7)`, 273 of 1716 patterns pass at 5, not 343.2 (**`share_thirteen_seven`**, kernel). It is the limit, at stdout: over all words of length `K` the share at 5 is off by 0.004 at `K = 12`, 0.00084 at `K = 20`, 0.000012 at `K = 40`; for fixed `(K, m)` below `10^-6` by `K = 80`.
+
+**In Lean.**
+- `lastAt ε L k` (the prefix below `L`, one odd step at `k`, halvings around it). **`phaseSum_lastAt`**: its phase sum is the prefix's plus `2^k 3^{−j}`. **`window_distinct`**: through `orderOf 2` consecutive places these are pairwise distinct mod `p`; **`window_at_most_one`**: at most one placement passes. **`window_exact`**: when 2 generates the units mod `p`, the `p − 1` placements reach every residue but the prefix's, each once; **`window_one_passes`**: exactly one passes unless the prefix cancels.
+- `consPat`; **`cons_odd_gap`**: `S(0w) = 2S(w)`, `S(1w) = 2S(w) + 3^{m(w)}`. `prependMap`; **`prepend_state`**: putting a letter in front moves `(S, 3^m)` mod `N` by `(s, u) ↦ (2s, u)` or `(2s + u, 3u)`; **`prependMap_bijective`**: each move is a bijection for `N` prime to 6, so the walk is doubly stochastic and the uniform law is invariant.
+
+**What it teaches.** The phases do not equidistribute pattern by pattern, but in every period of 2 mod `p` they are exactly spread: sliding the last odd step through `orderOf 2` places gives `orderOf 2` distinct phases, so at most one placement cancels, and exactly one when 2 is a primitive root (as at 5, 59, 61, 83, not at 7, 23, 103, 1201, 2617). Globally the walk on `(S, 3^m)` permutes its states at every letter, so it forgets its start and the share tends to `1/p`.
+
+**Triviality, and what it does not say.** Inductions on the word, `orderOf` divisibility, an injection between sets of size `p − 1`, units, and an evaluation. **Not here:** the convergence of the walk (irreducibility and aperiodicity); that the one-in-`p` events cannot all occur for a charged pattern.
