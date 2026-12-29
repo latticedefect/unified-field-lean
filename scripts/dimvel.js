@@ -114,6 +114,10 @@
     return (SHELL[n] = out); };
   const TAU = {1: 1, 2: -24, 3: 252}, SIG = {1: 1, 2: 9, 3: 28}, RAT = n => TAU[n] / (n ** 4 * SIG[n]);
   const round4 = k => { const t = 2 * k - 8; return (t ** 4 + 128 * t * t + 1152) / 13440; };
+  const A16 = {1: 1, 2: 216, 3: -3348};   // the coefficients of ΔE₄ = Δ·θ_E8 (RH.DimensionVelocity.aQ_values)
+  const roundP = (k, p) => { const a = k / 2, b = (8 - k) / 2; let m = [1]; for (let j = 0; j < p; j++) m.push(m[j] * (a + j) / (a + b + j));
+    let c = 1, t = 0; for (let j = 0; j <= p; j++) { t += c * 2 ** j * m[j] * (-1) ** (p - j); c = c * (p - j) / (j + 1); } return t; };
+  const meanVp = (F, V, p) => V.reduce((s, x) => { const L = dot(x, x), v = 2 * F.reduce((a, u) => a + dot(u, x) ** 2, 0) / L - 1; return s + v ** p; }, 0) / V.length;
   const meanV4 = (F, V) => V.reduce((s, x) => { const L = dot(x, x), v = 2 * F.reduce((a, u) => a + dot(u, x) ** 2, 0) / L - 1; return s + v ** 4; }, 0) / V.length;
   function drawShells(F){
     const el = $('dvshell'); if (!el) return; const box = $('dvshellbox');
@@ -131,8 +135,12 @@
       s += `<text x="${f(x0 + bw / 2)}" y="${H - m.b + 16}" text-anchor="middle" font-size="12" fill="var(--muted)">${name[i]}</text>`;
       s += `<text x="${f(x0 + bw / 2)}" y="${f(up ? fy(v) - 7 : fy(v) + 15)}" text-anchor="middle" font-size="12" fill="var(--ink)">${i ? `× ${(v / d[0]).toFixed(4)}` : 'roots'}</text>`; });
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="departure from round on the first three shells of E8 for this view">${s}</svg>`;
-    $('dvshellnote').textContent = Math.abs(d[0]) < 1e-9 ? 'This view is round on the roots to the fourth power, so it is round on every shell.' :
-      `Ratios to the roots: ${(d[1] / d[0]).toFixed(6)} and ${(d[2] / d[0]).toFixed(6)}; Ramanujan's τ gives −24/(16·9) = −1/6 and 252/(81·28) = 1/9.`;
+    const R6 = roundP(F.length, 6), e = [1, 2, 3].map(n => meanVp(F, shellOf(n), 6) - R6);
+    const c = n => [TAU[n] / (n ** 4 * SIG[n]), A16[n] / (n ** 6 * SIG[n])], [a1, b1] = c(1), [a2, b2] = c(2), det = a1 * b2 - a2 * b1;
+    const X = (e[0] * b2 - e[1] * b1) / det, Y = (a1 * e[1] - a2 * e[0]) / det, [a3, b3] = c(3), pred = a3 * X + b3 * Y;
+    $('dvshellnote').textContent = (Math.abs(d[0]) < 1e-9 ? 'Fourth power: this view is round on the roots, so on every shell. ' :
+      `Fourth power: ratios to the roots ${(d[1] / d[0]).toFixed(6)} and ${(d[2] / d[0]).toFixed(6)}; τ gives −1/6 and 1/9. `) +
+      `Sixth power: from shells 1 and 2 the part Δ carries is ${X.toExponential(4)} and the part ΔE₄ carries ${Y.toExponential(4)}; they predict shell 3 at ${pred.toExponential(6)}, counted ${e[2].toExponential(6)}.`;
   }
   function draw(still = true, top = 0){ const M = measure(ST.F); drawArc(M, still); drawHist(M, top, still); facts(M, still); drawShells(ST.F); if (still) buttons(); }
   function buttons(){ const S = SETS[ST.set], e = ST.set === 'e8';

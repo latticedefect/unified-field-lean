@@ -180,6 +180,11 @@ table.cd th{{color:var(--muted);font-weight:600}}
   look round from every side. At a prime p it is the decay per step of a Hecke step of degree p³ + 1, Δ's eigenvalue over E₄'s. Ramanujan's conjecture
   for τ says exactly that every view of the shell p is round to within that step's time dilation (ramanujan_iff_view). Deligne proved the conjecture; that
   proof is not in Lean here. Turn the view: the bars move, and their ratios do not.</p>
+  <p class="lede">The sixth power is the next freedom, and it has two parts. On the shell of norm 2n its mean differs from round by
+  τ(n)/(n⁴σ₃(n)) · X + a(n)/(n⁶σ₃(n)) · Y, two numbers per view (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Sixth.lean">mean_six</a>). a(n) are the
+  coefficients of ΔE₄, the one cusp form of weight 16: 1, 216, −3348 (aQ_values), and a(n) = Σ τ(i)·|S_(n−i)|, Ramanujan's τ against E₈'s own shell counts, ΔE₄ =
+  Δ·θ_E₈ (aQ_conv). Behind it, every sum of degree 12 over every shell is round plus n²τ(n) plus a(n) (classVal12_closedC). Below the chart the page fits X and Y
+  on the first two shells and predicts the third.</p>
   <div class="chart" style="max-width:640px"><div id="dvshell"></div><p class="note" id="dvshellnote"></p>
     <div class="legend"><span><i style="background:var(--dvk)"></i>above round</span><span><i style="background:var(--dvh)"></i>below round</span><span><i class="ln" style="color:var(--ink)"></i>τ(n)/(n⁴σ₃(n)) × the roots' bar</span></div></div>
   </div>

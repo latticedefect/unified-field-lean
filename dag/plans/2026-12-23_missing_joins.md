@@ -10894,3 +10894,40 @@ Tom: "Attack the filter guess", "Try to prove FiltersOutrun from the window law 
 **What it teaches.** The attack fails, and the reason is the size of the gap: there are fewer patterns of a type than residues mod `2^K − 3^m`, so at the allowed types the share is `0` or at least `1/C(K, m)`, never `1/D`. The `1/p` laws hold at a fixed modulus as the words grow; the cycle half asks about a modulus that outgrows the words. `FiltersOutrun` at those types is the cycle half itself and cannot be derived from equidistribution.
 
 **Triviality, and what it does not say.** `window_distinct_mod` is `window_distinct` with units; `filters_at_iff` is arithmetic. `FiltersOutrun` is not proved.
+
+## 359. The sixth moment of every view of every shell of `E₈`: round, plus Ramanujan's `τ`, plus `ΔE₄`, 2026-12-29
+
+Tom: "prove the sixth moment with ΔE₄". `Vendor/Whole/Dec29/DimensionVelocity/{HarmonicTheta, Classes12, Sixth}.lean`, `RH.DimensionVelocity`, 184 theorems,
+standard axioms. `HarmonicTheta.lean` was written by an agent from a brief; its statements and axioms are checked.
+
+**What was in the tree.** The harmonic theta series of `E₈` in one direction, with its transformation laws `harmSum_S` and `harmSum_add_one` for every degree but
+packaged as a modular form only in degree 8 (`RH.E8Harmonic`); the degree-8 classes and `relH` (`RH.LisiTriality`); join 345's fourth moment
+(`RH.DimensionVelocity.mean_departure`); Mathlib's `CuspForm.discriminantEquiv` (cusp forms of weight `k` are `Δ` times forms of weight `k − 12`),
+`levelOne_weight_four_rank_one`, `CuspForm.rank_eq_zero_of_weight_lt_twelve`, `ModularFormClass.qExpansion_mul`; `θ_{E₈} = E₄` (`RH.E8Modular.e8Count_eq`).
+
+**What is proved.**
+
+- **`HarmTheta.thetaK k`**: the harmonic theta series of degree `k` is a modular form of weight `k + 4`, for every `k`. **`shell_harm_four`**: in degree 4 it is
+  zero on every shell, there being no cusp form of weight 8. **`shell_harm_twelve`**: in degree 12 it is `−860160 a(n)`, `a(n)` the `q`-coefficients of
+  `Δ·E₄`, the one cusp form of weight 16 (the root sum `−860160 = 4096·(−210)` by the kernel in `ℤ[i]`).
+- **`msum_eq_classVal12`**: a degree-12 monomial summed over a shell depends only on its class, one of thirteen. Nine triality relations (`relR1` … `relR9`, on
+  monomials chosen by a search for the smallest independent set; the larger ones are products of a polynomial in each block, `peval_pmulL`), the norm (`relN`),
+  `|y|⁴ Re(y₀ + iy₁)⁸` (`relT`, with `relH`), `|y|⁸ Re(y₀ + iy₁)⁴` (`relZ4`, with `shell_harm_four`) and `Re(y₀ + iy₁)¹²` fix all thirteen:
+  **`classVal12_closedC`**, each is `A_c|S_n|n⁶ + B_c n²τ(n) + C_c a(n)`, the `A_c` the sphere's moments.
+- **`aQ_eq`**, **`aQ_conv`**: `a(n)` read off the lattice is the coefficient of `Δ·E₄`, and `a(n) = Σ_{i≤n} τ(i)|S_{n−i}|`, Ramanujan's `τ` against `E₈`'s own
+  shell counts. `aQ_values`: `1, 216, −3348`.
+- **`sextic_shell`**: for every real `8 × 8` matrix `M`, `Σ_{S_n} (yᵀMy)⁶ = |S_n| n⁶ R₆(M) + n² τ(n) B₆(M) + a(n) C₆(M)`. **`velocity_six`**, **`mean_six`**: every
+  view's mean sixth power of the velocity on `S_n` differs from round by `τ(n)/(n⁴σ₃(n))·X + a(n)/(n⁶σ₃(n))·Y`, two numbers per view whose sum is the departure
+  on the roots.
+
+**What it teaches.** A view of `E₈` has one free number in its fourth moment and two in its sixth, and each free number is carried by a cusp form: `Δ` from the
+degree-8 harmonic part, `ΔE₄` from the degree-12 part. The two cusp forms are not independent of the lattice: `ΔE₄ = Δ·θ_{E₈}`, so the new coefficient is
+Ramanujan's `τ` smeared over `E₈`'s own shells. The moments of the views therefore climb the ladder of level-one cusp forms, `Δ`, then `ΔE₄`, and the
+lattice's theta series is the step between them. Weight 20 is the first with two cusp forms (`ΔE₈`, `ΔE₄²` span it, `Δ·θ_{E₈}²` among them), so the eighth moment
+should be the first whose new part splits.
+
+**Triviality, and what it does not say.** The class values are fixed by thirteen relations; the number theory enters through two modular forms, the harmonic theta
+series in degrees 8 and 12, whose spaces are spanned by `Δ` and `ΔE₄`. That degree-12 shell sums form a three-dimensional space is Venkov's theorem for `E₈` in
+degree 12. Not vacuous: `aQ_values`; the thirteen class values agree with a direct count on shells 1 to 4; on the page, for every view tried, `X` and `Y` fitted on
+shells 1 and 2 predict shell 3's sixth moment to all digits shown. Not proved: that `X` is a fixed multiple of the fourth-moment departure, though on random
+views it is, with the multiple depending only on the number of dimensions kept.

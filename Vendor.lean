@@ -15703,6 +15703,9 @@ import Vendor.Whole.Dec29.DimensionVelocity.Spread
 import Vendor.Whole.Dec29.DimensionVelocity.Rungs
 import Vendor.Whole.Dec29.DimensionVelocity.Shells
 import Vendor.Whole.Dec29.DimensionVelocity.Ramanujan
+import Vendor.Whole.Dec29.DimensionVelocity.HarmonicTheta
+import Vendor.Whole.Dec29.DimensionVelocity.Classes12
+import Vendor.Whole.Dec29.DimensionVelocity.Sixth
 import Vendor.Whole.Dec29.DimensionVelocity.Axioms
 import Vendor.Whole.Dec29.StrongBSD.Statement
 import Vendor.Whole.Dec29.StrongBSD.DensityLeading

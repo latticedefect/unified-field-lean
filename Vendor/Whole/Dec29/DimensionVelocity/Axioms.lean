@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec29.DimensionVelocity.Shells
 import Vendor.Whole.Dec29.DimensionVelocity.Ramanujan
+import Vendor.Whole.Dec29.DimensionVelocity.Sixth
 
 /-! The axioms of the theorems of `RH.DimensionVelocity`. -/
 
@@ -52,3 +53,34 @@ import Vendor.Whole.Dec29.DimensionVelocity.Ramanujan
 #print axioms RH.DimensionVelocity.ratio_tendsto
 #print axioms RH.DimensionVelocity.ratio_prime
 #print axioms RH.DimensionVelocity.ramanujan_iff_view
+#print axioms RH.DimensionVelocity.msum_eq_classVal12
+#print axioms RH.DimensionVelocity.sum_peval12
+#print axioms RH.DimensionVelocity.peval_pmulL
+#print axioms RH.DimensionVelocity.relR1
+#print axioms RH.DimensionVelocity.relR2
+#print axioms RH.DimensionVelocity.relR3
+#print axioms RH.DimensionVelocity.relR4
+#print axioms RH.DimensionVelocity.relR5
+#print axioms RH.DimensionVelocity.relR6
+#print axioms RH.DimensionVelocity.relR7
+#print axioms RH.DimensionVelocity.relR8
+#print axioms RH.DimensionVelocity.relR9
+#print axioms RH.DimensionVelocity.relN
+#print axioms RH.DimensionVelocity.relT
+#print axioms RH.DimensionVelocity.relZ4
+#print axioms RH.DimensionVelocity.sum_RE4
+#print axioms RH.DimensionVelocity.sum_RE12
+#print axioms RH.DimensionVelocity.classVal12_closedC
+#print axioms RH.DimensionVelocity.aQ_eq
+#print axioms RH.DimensionVelocity.aQ_values
+#print axioms RH.DimensionVelocity.aQ_conv
+#print axioms RH.DimensionVelocity.msum12_closed
+#print axioms RH.DimensionVelocity.qf_powm
+#print axioms RH.DimensionVelocity.sextic_shell
+#print axioms RH.DimensionVelocity.velocity_six
+#print axioms RH.DimensionVelocity.mean_six
+#print axioms RH.DimensionVelocity.HarmTheta.shell_harm_twelve
+#print axioms RH.DimensionVelocity.HarmTheta.shell_harm_four
+#print axioms RH.DimensionVelocity.HarmTheta.aDE_eq
+#print axioms RH.DimensionVelocity.HarmTheta.aDE_two
+#print axioms RH.DimensionVelocity.HarmTheta.aDE_three

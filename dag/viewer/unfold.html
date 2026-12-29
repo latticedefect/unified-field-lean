@@ -146,7 +146,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
   <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The Kerr factor</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">Groups and geometry</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="levels.html">One motion: D from 2 to 36</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="loops.html">Loops: the determinant and its traces</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">The proof as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
 </header>
 <main>
-<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Objects, drawn</p><p><span class="vk vk-picture">Pictures</span>Shapes built by one doubling move from a point to dimension 32, and the two golden roots. E₈ seen from any four of its dimensions, at the typical rapidity log φ; shell by shell, every view departs from round by Ramanujan’s τ(n). The 144 pair patterns of the cuboctahedron: 36 pinned at the walls, 7 of them standing waves.</p></div>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Objects, drawn</p><p><span class="vk vk-picture">Pictures</span>Shapes built by one doubling move from a point to dimension 32, and the two golden roots. E₈ seen from any four of its dimensions, at the typical rapidity log φ; shell by shell, every view departs from round by Ramanujan’s τ(n) in the fourth power, and by τ and ΔE₄ in the sixth. The 144 pair patterns of the cuboctahedron: 36 pinned at the walls, 7 of them standing waves.</p></div>
 
 <style>
 .cv3{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:grab;touch-action:none}
@@ -274,6 +274,11 @@ table.cd th{color:var(--muted);font-weight:600}
   look round from every side. At a prime p it is the decay per step of a Hecke step of degree p³ + 1, Δ's eigenvalue over E₄'s. Ramanujan's conjecture
   for τ says exactly that every view of the shell p is round to within that step's time dilation (ramanujan_iff_view). Deligne proved the conjecture; that
   proof is not in Lean here. Turn the view: the bars move, and their ratios do not.</p>
+  <p class="lede">The sixth power is the next freedom, and it has two parts. On the shell of norm 2n its mean differs from round by
+  τ(n)/(n⁴σ₃(n)) · X + a(n)/(n⁶σ₃(n)) · Y, two numbers per view (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Sixth.lean">mean_six</a>). a(n) are the
+  coefficients of ΔE₄, the one cusp form of weight 16: 1, 216, −3348 (aQ_values), and a(n) = Σ τ(i)·|S_(n−i)|, Ramanujan's τ against E₈'s own shell counts, ΔE₄ =
+  Δ·θ_E₈ (aQ_conv). Behind it, every sum of degree 12 over every shell is round plus n²τ(n) plus a(n) (classVal12_closedC). Below the chart the page fits X and Y
+  on the first two shells and predicts the third.</p>
   <div class="chart" style="max-width:640px"><div id="dvshell"></div><p class="note" id="dvshellnote"></p>
     <div class="legend"><span><i style="background:var(--dvk)"></i>above round</span><span><i style="background:var(--dvh)"></i>below round</span><span><i class="ln" style="color:var(--ink)"></i>τ(n)/(n⁴σ₃(n)) × the roots' bar</span></div></div>
   </div>
@@ -1013,6 +1018,10 @@ oSet(4); drawJit(); drawE8(); drawSph(); drawCD(3); drawFlow(167);
     return (SHELL[n] = out); };
   const TAU = {1: 1, 2: -24, 3: 252}, SIG = {1: 1, 2: 9, 3: 28}, RAT = n => TAU[n] / (n ** 4 * SIG[n]);
   const round4 = k => { const t = 2 * k - 8; return (t ** 4 + 128 * t * t + 1152) / 13440; };
+  const A16 = {1: 1, 2: 216, 3: -3348};   // the coefficients of ΔE₄ = Δ·θ_E8 (RH.DimensionVelocity.aQ_values)
+  const roundP = (k, p) => { const a = k / 2, b = (8 - k) / 2; let m = [1]; for (let j = 0; j < p; j++) m.push(m[j] * (a + j) / (a + b + j));
+    let c = 1, t = 0; for (let j = 0; j <= p; j++) { t += c * 2 ** j * m[j] * (-1) ** (p - j); c = c * (p - j) / (j + 1); } return t; };
+  const meanVp = (F, V, p) => V.reduce((s, x) => { const L = dot(x, x), v = 2 * F.reduce((a, u) => a + dot(u, x) ** 2, 0) / L - 1; return s + v ** p; }, 0) / V.length;
   const meanV4 = (F, V) => V.reduce((s, x) => { const L = dot(x, x), v = 2 * F.reduce((a, u) => a + dot(u, x) ** 2, 0) / L - 1; return s + v ** 4; }, 0) / V.length;
   function drawShells(F){
     const el = $('dvshell'); if (!el) return; const box = $('dvshellbox');
@@ -1030,8 +1039,12 @@ oSet(4); drawJit(); drawE8(); drawSph(); drawCD(3); drawFlow(167);
       s += `<text x="${f(x0 + bw / 2)}" y="${H - m.b + 16}" text-anchor="middle" font-size="12" fill="var(--muted)">${name[i]}</text>`;
       s += `<text x="${f(x0 + bw / 2)}" y="${f(up ? fy(v) - 7 : fy(v) + 15)}" text-anchor="middle" font-size="12" fill="var(--ink)">${i ? `× ${(v / d[0]).toFixed(4)}` : 'roots'}</text>`; });
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="departure from round on the first three shells of E8 for this view">${s}</svg>`;
-    $('dvshellnote').textContent = Math.abs(d[0]) < 1e-9 ? 'This view is round on the roots to the fourth power, so it is round on every shell.' :
-      `Ratios to the roots: ${(d[1] / d[0]).toFixed(6)} and ${(d[2] / d[0]).toFixed(6)}; Ramanujan's τ gives −24/(16·9) = −1/6 and 252/(81·28) = 1/9.`;
+    const R6 = roundP(F.length, 6), e = [1, 2, 3].map(n => meanVp(F, shellOf(n), 6) - R6);
+    const c = n => [TAU[n] / (n ** 4 * SIG[n]), A16[n] / (n ** 6 * SIG[n])], [a1, b1] = c(1), [a2, b2] = c(2), det = a1 * b2 - a2 * b1;
+    const X = (e[0] * b2 - e[1] * b1) / det, Y = (a1 * e[1] - a2 * e[0]) / det, [a3, b3] = c(3), pred = a3 * X + b3 * Y;
+    $('dvshellnote').textContent = (Math.abs(d[0]) < 1e-9 ? 'Fourth power: this view is round on the roots, so on every shell. ' :
+      `Fourth power: ratios to the roots ${(d[1] / d[0]).toFixed(6)} and ${(d[2] / d[0]).toFixed(6)}; τ gives −1/6 and 1/9. `) +
+      `Sixth power: from shells 1 and 2 the part Δ carries is ${X.toExponential(4)} and the part ΔE₄ carries ${Y.toExponential(4)}; they predict shell 3 at ${pred.toExponential(6)}, counted ${e[2].toExponential(6)}.`;
   }
   function draw(still = true, top = 0){ const M = measure(ST.F); drawArc(M, still); drawHist(M, top, still); facts(M, still); drawShells(ST.F); if (still) buttons(); }
   function buttons(){ const S = SETS[ST.set], e = ST.set === 'e8';

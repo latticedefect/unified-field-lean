@@ -7179,3 +7179,13 @@ Tom: "Attack the filter guess". `Vendor/Whole/Dec29/CollatzWindow/FilterAttack.l
 The window law holds at the full gap: for each prefix at most one completion closes per period of 2 mod `2^K − 3^m` (`closing_window`). The count it gives is `10^5` to `10^10` times the guess, and where `K · C(K, m) < 2^K − 3^m` (every allowed type with `2966 ≤ m < 3200`) the guess is exactly that nothing closes (`filters_at_iff`).
 
 **What it says.** The filters cannot prove the filter guess: the gap outgrows the patterns, and one in `D` means none.
+
+### 10.345 The 29th: the sixth moment of every view, and `ΔE₄`
+
+Tom: "prove the sixth moment with ΔE₄". Join 359. `RH.DimensionVelocity.mean_six`: on the shell of norm `2n` every view's mean sixth power of the velocity departs
+from round by `τ(n)/(n⁴σ₃(n))·X + a(n)/(n⁶σ₃(n))·Y`, `a(n)` the coefficients of `ΔE₄`. `classVal12_closedC`: every degree-12 shell sum is round plus `n²τ(n)` plus
+`a(n)`. `HarmTheta.shell_harm_twelve`: `Σ (y₀ + iy₁)¹² = −860160 a(n)`. `aQ_conv`: `a(n) = Σ τ(i)|S_{n−i}|`, so `ΔE₄ = Δ·θ_{E₈}`. 184 theorems, standard axioms.
+On `unfold.html` the page fits the two parts on shells 1 and 2 and predicts shell 3.
+
+**What it says.** The views' moments climb the level-one cusp forms: `Δ` at the fourth power, `ΔE₄` at the sixth, and `E₈`'s own theta series is the factor
+between them.

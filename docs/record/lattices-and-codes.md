@@ -339,6 +339,11 @@ typical rapidity `log φ` (`e8_half`). In the golden fold every root moves at ex
 at `±1` and 216 at `±⅓` (`triality_velocity`, `triality_counts`). The six signed colours against the two signed times move at `½`, as three dimensions
 against one (`colour_time`).
 
+**The sixth power: `τ` and `ΔE₄`.** The sixth power of the velocity has two free numbers per view. On the shell of norm `2n` its mean differs from round by
+`τ(n)/(n⁴σ₃(n))·X + a(n)/(n⁶σ₃(n))·Y` (`RH.DimensionVelocity.mean_six`), where `a(n)` are the coefficients of `ΔE₄`, the one cusp form of weight 16
+(`HarmTheta.shell_harm_twelve`; `1, 216, −3348`, `aQ_values`). Behind it every degree-12 sum over every shell is round plus `n²τ(n)` plus `a(n)`
+(`classVal12_closedC`), and `a(n) = Σ τ(i)|S_{n−i}|`: `ΔE₄ = Δ·θ_{E₈}` (`aQ_conv`).
+
 Drawn, with the view turning, on [the page of E₈](https://latticedefect.github.io/unified-field-lean/unfold.html#dv-s).
 
 **Shell by shell, the first number a view can change is Ramanujan's `τ`.** The mean and the spread are fixed by the dimensions. The fourth power of the
