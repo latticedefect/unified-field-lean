@@ -107,6 +107,12 @@ compactly supported and both pole moments zero, is minus the tree's Weil form of
 nonnegative; matching the archimedean parts is the identity `log 4π + γ + k(0) + ∫₀^∞ w(x)(1 − e^{−x/2}) dx = 0`, which comes down to
 `ψ(½) = −γ − 2 log 2`.
 
+The tree's three Weil functionals are one: Connes's Weil distribution of a convolution square equals the Levinson door's
+stationary form for every smooth function of compact support, of either parity (`phi_autocorr_eq_weilS`, through Wiener–Khinchin
+for functions of no parity, `cosTransform_autocorr_bump`), and Formal Conjectures' sum is its negative (`fc_sum_eq_neg_phi`), so their
+criterion also follows from Prove2me's sealed Connes criterion (`weil_positivity_criterion_rhs_of_connes`). Formal Conjectures' Li
+number is at most the tree's Keiper–Li coefficient, which counts multiplicity (`lambda_le_liCoeff`).
+
 ## Primes in arithmetic progressions with square-root error, from the tree's GRH, with one constant for every modulus
 
 There is one `C` such that for every modulus `Q`, every unit `a` mod `Q` and every `x ≥ 16`,

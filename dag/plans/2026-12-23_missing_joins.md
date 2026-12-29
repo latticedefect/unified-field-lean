@@ -9057,3 +9057,40 @@ Tom: "do you not see the physics and how this all works", "prove the cusp twist 
 **What it teaches.** The knot sorts the patterns and the twist tests them. Below charge zero no billiard orbit closes on the integers, because each odd point heats it by at most `4/3`; at charge zero only the ground state does. So the cycle half of the Collatz conjecture is exactly one statement about charged orbits: every billiard orbit that links the trefoil at least once turns nontrivially about the cusp of `X(D)`. It is proved for one and two runs of every charge and for every gap below 7; the charged orbits of three or more runs are what is left.
 
 **Triviality, and what it does not say.** `twist_iff_closes` is `pattern_cycle_iff`; `twist_nontrivial_of_negative_charge` is `K_le_two_m` through `pattern_point`; the equivalence is bookkeeping once the heat ceiling is proved, and its content is that the uncharged patterns need nothing more. **Not here:** `ChargedTwist` for three or more runs.
+
+## 295. Formal Conjectures' Li and Weil joined to the tree's other forms: Connes's distribution is the Levinson form, and `λ_n ≤ liCoeff n`, 2026-12-29
+
+Tom: "did you serach the rest of the lean repo and dag state or".
+Lean: `Vendor/Whole/Dec29/FormalConjectures/CriterionJoins.lean`, `RH.FormalConjectures`, standard axioms (the file ends with `#print axioms`).
+
+**The search, read again.** Before §292 the Lean was searched by name and object, and the Li file names `li_nonneg_iff_rh_vendored`; STATE's
+§3 was not read then. The search over every folder and `dag/` gives, besides what §292 used:
+- Li: `RH.Connections.li_nonneg_iff_rh` (`Σ_ρ m_ρ Re(1 − (1 − 1/ρ)ⁿ) ≥ 0` for every `n` ↔ RH, over all zeros of `ξ` with multiplicity),
+  `RH.DoorDeBruijn.LiXi.liCoeff` and the Keiper–Li bounds `thesisRH_iff_li_poly_lower`, `thesisRH_iff_li_subexp_lower`, `widen_core_iff_li_nonneg`
+  (STATE §3, ROUTES); the thesis's `Framework/Riemann/LiCriterion.lean` and `ClassicalRH.WeilExplicit.li_criterion` (axioms).
+- Weil: Prove2me's sealed `RH.P2M.ConnesRZFrontier.weilPositive_iff_mathlib_RH` (`Re W(g ⋆ g*) ≥ 0` for every complex test function ↔
+  Mathlib's RH, `W = ConnesRZ.weilDistribution`), in real form `RH.Plans.FillM3M7.Phi` with `Phi_conv_nonneg_of_RH` and, on even windows,
+  `Phi_conv_window` (`Phi(g ⋆ g) = weilForm x g`); `RH.WeilParity.WeilPositive` (`W(g ⋆ g̃) ≥ 0` on `C_c^∞`) with its two sectors;
+  `PFLevel` at every level, Weil's criterion on windows (STATE §3, `widen_core_iff_riemannHypothesis`).
+None of these is Formal Conjectures' statement; none was joined to it. This section joins them.
+
+- **`cosTransform_autocorr_bump`**: `∫ A_u(t) cos(τt) dt = C_u(τ)² + S_u(τ)²` for every smooth `u` of compact support (the tree had it on even
+  windows only, `Lvl3TheSwing.cosTransform_autocorr`, `FillM3M7.convSq_cos`). Fubini on the compact square, as in `CrossPairing.integral_crossCorr_exp`.
+- **`phi_autocorr_eq_weilS`**: `Phi(A_u) = weilS u` for every such `u`, of either parity. Connes's distribution of a convolution square and the
+  Levinson stationary form are one functional: the poles are `2 M₊ M₋` by `integral_crossCorr_exp` at `c = ±½`, the primes are `2 combS`
+  because `A` is even, and the archimedean term `(1/2π) ∫_ℝ (C² + S²) k` folds to `(1/π) ∫_0^∞` by `integral_comp_abs` and `archKernel_even`.
+- **`fc_sum_eq_neg_phi`**: for Formal Conjectures' test functions, `weilArchimedean (g ⋆ g̃) + Σ'_p weilNonArchimedean p (g ⋆ g̃) = −Phi(g ⋆ g̃)`.
+- **`weil_positivity_criterion_rhs_of_connes`**: Formal Conjectures' right side from the sealed Connes criterion. The two proofs now on file use
+  independent routes from RH to positivity: §292 through the thesis's even sector and the odd sector (`statPos_of_rh`), this one through
+  Prove2me's `weil_positivity_of_RH`.
+- **`lambda_le_liCoeff`**: `λ_n ≤ liCoeff n`. A zero `ρ` above the axis and its conjugate contribute `2 Re(1 − wⁿ)` to `λ_n` and
+  `(m_ρ + m_ρ̄) Re(1 − wⁿ)` to `liCoeff n`; on the line every term is nonnegative, so the gap is the multiplicities beyond the first
+  (the zeros embed by `Sum.elim (ρ ↦ ρ) (ρ ↦ ρ̄)`, injective because the two images lie on opposite sides of the axis).
+
+**What it teaches.** The tree's three Weil functionals were three normalisations of one distribution, and the identification needed one
+fact the tree lacked, Wiener–Khinchin for functions of no parity; with it the Levinson door's form is Connes's distribution on every
+convolution square, so the Levinson door, the thesis's window form and Prove2me's Connes criterion are one statement, and Formal
+Conjectures' form is its negative. For Li, Formal Conjectures' `λ_n` and the tree's `liCoeff n` differ exactly by the multiplicities
+beyond one, and the two agree when every zero is simple: Formal Conjectures' criterion is the tree's on the simple-zero part.
+
+**What is left.** `λ_n = liCoeff n` needs the zeros simple, which neither side proves.
