@@ -8103,3 +8103,18 @@ Tom: "or windows drums walls to transmit"; "Prove the 36". `Vendor/Whole/Dec29/D
 **What it teaches.** On the pairs, as for the harmonics, a node at every wall does not pick out seven: it holds for 36 dimensions. Seven is what is pinned and standing: patterns that every move of the cell sends to plus or minus themselves and that are zero going back and going straight through. The other 29 pinned dimensions are moved into each other by the cell's moves, so their nodes do not stay put. This sharpens the input left in `RH.OneUnit`: the claim needed is that a standing wave with nodes at the walls carries no share, not that every pinned pattern does.
 
 **Triviality, and what it does not say.** The finite checks are kernel `decide` over 48 moves and 144 pairs; the content proved by hand is that they mean what is said (projections, ranks by trace, completeness, vanishing at the walls for every pattern of a kind, standing waves). That the ten characters are the irreducible ones is not used. **Not here:** why a standing wave with nodes at the walls carries no share of the coupling; the measured 137.036.
+
+## 260. Why nodes block: a pattern pinned at the walls hands nothing to the neighbours, and that blocks 36, not 7, 2026-12-29
+
+Tom: "Why nodes block. Prove from the tree that a standing wave pinned at the walls carries no share of the coupling". `Vendor/Whole/Dec29/DrumWalls/NodesBlock.lean`, `RH.DrumWalls`, 11 theorems (50 with 259's in `Axioms.lean`), standard, built under memguard. On unfold.html, panel 7.
+
+**What was there.** 259 (`pinned_fibres`, `seven_standing`, `reach_kinds`, `standing_iff`); Tom's rule that the coupling is the exchange between neighbours (`RH.ExchangeCoupling`, 2026-12-13); the note `intake/raw/thesis_rh/KISSING_PAIR_ROTATION_PROJECTION_2026-09-12.md` (averaging over the 24 rotations has rank 7, complement 137; outside Lean). The tree had no definition of a pattern's share.
+
+**In Lean.**
+- `Symmetric ℓ`: a linear rule from patterns to the twelve windows with `ℓ (R g F) c = ℓ F (g c)`; `wall`, `wall_symmetric`.
+- **`nodes_block`**: every symmetric rule reads zero on the pinned kinds. **`standing_blocked`**: the seven standing waves pinned at the walls carry no share. **`nodes_count`**: only the pinned kinds are blocked; 36 against 108.
+- `centre`, `det_total`, `one_or_neg`; **`turns_fix_seven`**: fixed by every rotation ⟺ in the trivial kind plus the handed kind; **`turns_fix_dim`**: 7; `turns_fix_reach`: 5 of them reach the wall.
+
+**What it teaches.** The order is proved, and it proves too much: nodes block every pinned pattern, standing or not, so nodes give 108 windows, not 137. The 137 of `144 − 7` cannot be "the patterns not blocked by nodes". The symmetry seven that gives 137 is the patterns the cube's turns leave in place, which, if light is the turning (the shear), take no part in it; five of them reach the walls. So `ringing_seven`'s seven (the signs) and the 2026-09-12 seven (the rotation-fixed) are different subspaces with the same count, and a derivation of 137 has to choose one.
+
+**Triviality, and what it does not say.** `nodes_block` is the general fact that an equivariant map from a kind into the windows vanishes when the kind does not occur among the windows; the finite input is `pinned_fibres`. That the share is what the windows hand on, and that light is the turning, are readings. **Not here:** which seven is physical; the measured 137.036.

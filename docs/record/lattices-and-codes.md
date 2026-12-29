@@ -311,6 +311,15 @@ three signed ones are `3 + 2 + 2 = 7` of the 36 (`seven_standing`), the seven of
 standing wave of any sign (`not_standing`). The 144 are the pairs Frobenius counts at 11 (`frobenius_pairs`). Lean:
 [DrumWalls](../../Vendor/Whole/Dec29/DrumWalls/).
 
+**Why nodes block, and what they do not explain.** Read the coupling as the exchange with the neighbours
+(`RH.ExchangeCoupling`), through the twelve windows. Every linear rule that reads off what each window hands on and
+treats the windows alike up to the cube's moves reads zero on every pinned pattern (`RH.DrumWalls.nodes_block`): a
+standing wave pinned at the walls carries no share (`standing_blocked`). So do the 29 pinned dimensions that are not
+standing waves: by nodes 36 carry no share and 108 do (`nodes_count`), not 137. The patterns every turn of the cube leaves
+in place are `5 + 2 = 7`, the five with no sign and the two handed ones (`turns_fix_seven`, `turns_fix_dim`); five of them
+reach the walls (`turns_fix_reach`). That is the seven of the note of 2026-09-12, not the seven of `ringing_seven`: the
+two readings of `144 − 7` use different sevens.
+
 ## Objects the tree had written twice
 
 A scan found pairs of definitions in bodies of work that never cited each other, and proved them equal: the 't Hooft

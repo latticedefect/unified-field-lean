@@ -279,9 +279,17 @@ table.cd th{color:var(--muted);font-weight:600}
   <p class="lede">Being pinned does not single out seven. What does is pinned <b>and standing</b>: a one-fold kind is exactly the patterns that every move sends to
   themselves or to minus themselves (standing_iff), and the three signed ones are 3 + 2 + 2 = 7 of the 36 (seven_standing), the seven of
   <span class="mono">ringing_seven</span>. The other 29 pinned dimensions are carried into each other by the moves, so they do not keep their nodes in place: none of them is a standing wave of any sign (not_standing); the
-  five standing waves without a sign reach the wall. Why a standing wave with nodes at the walls carries no share of the coupling is still put in.
-  Proved in Lean, 39 theorems, standard axioms. Below, everything is computed in your browser from the same definitions: the moves, the characters, the dimensions by
+  five standing waves without a sign reach the wall.
+  Proved in Lean, 50 theorems with the next paragraph's, standard axioms. Below, everything is computed in your browser from the same definitions: the moves, the characters, the dimensions by
   the trace, the walls by the sums of the characters of the moves from one contact to another.</p>
+  <p class="lede"><b>Why nodes block, and what they do not explain.</b> The coupling is the exchange with the neighbours (Tom's rule of 13 December,
+  <span class="mono">RH.ExchangeCoupling</span>), and a cell exchanges through its twelve contacts, its windows. Take any rule that reads off a pattern what each window
+  hands on, linear and the same at every window up to the cube's moves. Every such rule reads zero on every pinned pattern
+  (<a href="../../Vendor/Whole/Dec29/DrumWalls/NodesBlock.lean">nodes_block</a>), so a standing wave pinned at the walls carries no share of the coupling (standing_blocked).
+  But neither do the 29 pinned dimensions that are not standing waves: by nodes, 36 dimensions carry no share and 108 do (nodes_count), not 137. The seven of 144 − 7
+  is not the nodes' seven. The patterns that every turn of the cube leaves in place, the turns the two shears make, are 5 + 2 = 7: the five with no sign and the two
+  handed ones (turns_fix_seven, turns_fix_dim). If light is the turning, those are the seven that take no part in it, and five of them reach the walls (turns_fix_reach).
+  That is the seven of the note of 12 September 2026, not the seven of <span class="mono">ringing_seven</span>.</p>
   <div class="controls"><div class="ctl"><label for="dwk">kind</label><select id="dwk" class="btn"></select></div>
     <div class="ctl"><label for="dwb">ripple out at</label><select id="dwb" class="btn"></select></div></div>
   <div class="grid2"><div class="chart"><h4>The pattern of that kind made from one ripple, read from the contact it came in at</h4><div id="dwpic"></div></div>

@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec29.DrumWalls.DrumWalls
+import Vendor.Whole.Dec29.DrumWalls.NodesBlock
 
 /-! The axioms of the drums and walls on the pairs of contacts (`RH.DrumWalls`). -/
 
@@ -41,3 +41,14 @@ import Vendor.Whole.Dec29.DrumWalls.DrumWalls
 #print axioms RH.DrumWalls.seven_standing
 #print axioms RH.DrumWalls.wired
 #print axioms RH.DrumWalls.frobenius_pairs
+#print axioms RH.DrumWalls.wall_symmetric
+#print axioms RH.DrumWalls.nodes_block
+#print axioms RH.DrumWalls.standing_blocked
+#print axioms RH.DrumWalls.nodes_count
+#print axioms RH.DrumWalls.centre_det
+#print axioms RH.DrumWalls.det_total
+#print axioms RH.DrumWalls.one_or_neg
+#print axioms RH.DrumWalls.chi_zero
+#print axioms RH.DrumWalls.turns_fix_seven
+#print axioms RH.DrumWalls.turns_fix_dim
+#print axioms RH.DrumWalls.turns_fix_reach
