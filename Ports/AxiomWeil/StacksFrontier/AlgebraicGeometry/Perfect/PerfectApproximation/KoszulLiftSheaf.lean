@@ -165,8 +165,7 @@ factorization and transporting it along
 `CategoryTheory.Functor.mapDerivedCategoryFactors` gives the conclusion. -/
 theorem exists_koszulPowerTilde_lift_of_fullyFaithful
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [HasDerivedCategory.{w'} (Spec R).Modules]
-    (hff : ((tilde.functor R).mapDerivedCategory
-      (C₁ := ModuleCat.{u} R) (C₂ := (Spec R).Modules)).FullyFaithful)
+    (hff : ((tilde.functor R).mapDerivedCategory).FullyFaithful) -- PORT: named (C₁ := …) (C₂ := …) dropped: with them `(tilde.functor R).Additive` is not found at our pin; they named the categories inference gives
     (f : Fin r → R) {F : DerivedCategory (Spec R).Modules}
     (E : DerivedCategory (ModuleCat.{u} R))
     (hEF : (tilde.functor R).mapDerivedCategory.obj E ≅ F)
@@ -222,8 +221,7 @@ faithful inclusion of `D_QCoh(𝒪_{Spec R})` and transported along
 `AlgebraicGeometry.derivedTildeCompι`. -/
 def mapDerivedCategoryTildeFullyFaithful (R : CommRingCat.{u})
     [HasDerivedCategory.{w} (ModuleCat.{u} R)] [HasDerivedCategory.{w'} (Spec R).Modules] :
-    ((tilde.functor R).mapDerivedCategory
-      (C₁ := ModuleCat.{u} R) (C₂ := (Spec R).Modules)).FullyFaithful :=
+    ((tilde.functor R).mapDerivedCategory).FullyFaithful := -- PORT: (same)
   ((derivedTildeFullyFaithfulAnyModel.{w, w'} R).comp
       (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
         (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).fullyFaithfulι).ofIso
