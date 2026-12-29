@@ -190,7 +190,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
 <body>
 <header>
   <h1>The Kerr factor</h1>
-  <nav class="sec"><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#t3-s">Throat 3D</a><a href="#tw-s">Throat tower</a><a href="#fcc-s">Kerr in fcc</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
+  <nav class="sec"><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#t3-s">Throat 3D</a><a href="#tw-s">Throat tower</a><a href="#rk-s">Every rank</a><a href="#fcc-s">Kerr in fcc</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a><a href="geometry.html">Geometry</a><a href="flow.html">Flow</a><a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a></nav></details>
 </header>
 <main>
@@ -353,6 +353,34 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
     <div><div class="stats" id="tw-stats"></div></div>
   </div>
   <p class="note" id="tw-note"></p>
+</section>
+
+<section id="rk-s">
+  <h2>Every rank: the throat, its Gamma measure, and the tower's Gauss nodes</h2>
+  <p class="lede">Pick a rank n. The throat of rank n is cosh(x)<sup>−n/2</sup>, the overlap of the n-dimensional Gaussian with its own dilation. It is the
+  Fourier transform of one measure on the line: cN·|Γ(n/4 + it/2)|², with cN = 2<sup>n/2</sup>/(4πΓ(n/2)). That is the Kerr factor's Gamma measure at
+  the point n/4 of the critical-line family. The proof runs the tree's rank-1 Mellin–Plancherel argument on the half-line profile
+  v<sup>(n−1)/2</sup>e<sup>−πv²</sup> of the n-dimensional Gaussian: the power v<sup>(n−1)/2</sup> shifts the Mellin variable by (n − 1)/2, and that moves the Gamma
+  factor from Γ(¼ + it/2) to Γ(n/4 + it/2). The tower b<sub>m</sub> = √(m(m − 1 + n/2)) is that measure's three-term recurrence. Cut at N, its N + 1
+  eigenvalues are distinct and its weights positive, and they are the measure's Gauss rule: they integrate every tʲ, j ≤ 2N + 1, exactly. Below, the
+  stems are the eigenvalues, each drawn at its weight divided by its local spacing, so a Gauss rule shows as stems standing under the curve. The
+  table compares the moments three ways, and they agree. Ranks 1, 2, 4 and 8 are the integers, Gaussian integers, Hurwitz quaternions and octavians;
+  the ladder does not stop there.</p>
+  <div class="card facts" id="rk-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div><span class="seg" id="rkseg"></span></div>
+    <div class="ctl"><label for="rkn">rank n = <b id="rknv"></b></label><input id="rkn" type="range" min="1" max="40" step="1" value="3"></div>
+    <div class="ctl"><label for="rkN">cut at level N = <b id="rkNv"></b></label><input id="rkN" type="range" min="1" max="20" step="1" value="6"></div>
+  </div></div>
+  <div class="grid2">
+    <div class="chart"><h4>The measure cN·|Γ(n/4 + it/2)|² and the cut tower's eigenvalues</h4><div class="cap" id="rk-cap1"></div><div id="w-rk1"><canvas id="c-rk1" style="display:block"></canvas></div></div>
+    <div class="chart"><h4>Its Fourier transform: the throat cosh(x)<sup>−n/2</sup>, and the Gauss rule</h4><div class="cap" id="rk-cap2"></div><div id="w-rk2"><canvas id="c-rk2" style="display:block"></canvas></div></div>
+  </div>
+  <div class="grid-sp" style="margin-top:14px">
+    <div class="chart"><h4>The half-line profile v<sup>(n−1)/2</sup>e<sup>−πv²</sup>: the rank is its power</h4><div class="cap" id="rk-cap3"></div><div id="w-rk3"><canvas id="c-rk3" style="display:block"></canvas></div></div>
+    <div><div class="stats" id="rk-stats"></div><div id="rk-table" style="margin-top:12px"></div></div>
+  </div>
+  <p class="note" id="rk-note"></p>
 </section>
 
 <section id="fcc-s">
@@ -1090,6 +1118,89 @@ $('twn').addEventListener('input', e => { TW.N = +e.target.value; renderTW(); })
 $('twplay').addEventListener('click', () => { const id = ++TW.run, t0 = performance.now(); const step = now => { if (id !== TW.run) return; const a = Math.min(1, (now - t0) / 6000); TW.u = 3 * a; $('twu').value = TW.u; renderTW(); if (a < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
 addEventListener('resize', () => drawTW());
 renderTWFacts(); renderTW();
+// ---------- every rank (RH.ThroatNodes.PlancherelN, AllRankMoments): computed here in float64 from the definitions ----------
+const RK = {n: 3, N: 6, key: '', mom: null};
+const RKNAME = {1: 'integers', 2: 'Gaussian integers', 4: 'Hurwitz quaternions', 8: 'octavians', 24: 'the Leech lattice\'s rank'};
+const rkC = n => Math.exp((n / 2) * Math.LN2 - Math.log(4 * Math.PI) - lgam(n / 2, 0)[0]);   // cN n = 2^{n/2}/(4πΓ(n/2))
+const rkW = (n, t) => rkC(n) * Math.exp(2 * lgam(n / 4, t / 2)[0]);                         // cN |Γ(n/4 + it/2)|²
+function rkTower(n, N){ // the tower cut at N: eigenvalues and weights (first components squared), by Jacobi rotations
+  const m = N + 1, A = Array.from({length: m}, () => new Float64Array(m)), V = Array.from({length: m}, (_, i) => { const r = new Float64Array(m); r[i] = 1; return r; });
+  for (let i = 0; i < N; i++){ const b = twb(n, i + 1); A[i][i + 1] = b; A[i + 1][i] = b; }
+  for (let sweep = 0; sweep < 200; sweep++){
+    let off = 0; for (let p = 0; p < m; p++) for (let q = p + 1; q < m; q++) off += A[p][q] ** 2;
+    if (off < 1e-26) break;
+    for (let p = 0; p < m; p++) for (let q = p + 1; q < m; q++){
+      if (Math.abs(A[p][q]) < 1e-300) continue;
+      const th = 0.5 * Math.atan2(2 * A[p][q], A[q][q] - A[p][p]), c = Math.cos(th), s = Math.sin(th);
+      for (let k = 0; k < m; k++){ const a1 = A[k][p], a2 = A[k][q]; A[k][p] = c * a1 - s * a2; A[k][q] = s * a1 + c * a2; }
+      for (let k = 0; k < m; k++){ const a1 = A[p][k], a2 = A[q][k]; A[p][k] = c * a1 - s * a2; A[q][k] = s * a1 + c * a2; }
+      for (let k = 0; k < m; k++){ const v1 = V[k][p], v2 = V[k][q]; V[k][p] = c * v1 - s * v2; V[k][q] = s * v1 + c * v2; } } }
+  const out = []; for (let i = 0; i < m; i++) out.push({x: A[i][i], w: V[0][i] * V[0][i]});
+  return out.sort((a, b) => a.x - b.x); }
+function rkTowerMoment(n, j){ let v = [1]; for (let s = 0; s < j; s++){ const w = new Array(v.length + 1).fill(0);   // ⟨e₀, Jʲ e₀⟩ of the uncut tower
+    for (let m = 0; m < w.length; m++){ let a = 0; if (m >= 1 && m - 1 < v.length) a += twb(n, m) * v[m - 1]; if (m + 1 < v.length) a += twb(n, m + 1) * v[m + 1]; w[m] = a; } v = w; } return v[0]; }
+function rkIntegralMoments(n){ // cN ∫ tʲ |Γ(n/4 + it/2)|² dt, j = 0, 2, 4, 6, by the midpoint rule
+  const L = 90 + 2 * n, h = 0.01, out = [0, 0, 0, 0];
+  for (let t = -L + h / 2; t < L; t += h){ const w = rkW(n, t) * h, t2 = t * t; out[0] += w; out[1] += w * t2; out[2] += w * t2 * t2; out[3] += w * t2 * t2 * t2; }
+  return out; }
+function drawRK(){
+  const n = RK.n, N = RK.N, nodes = rkTower(n, N);
+  const ink = twCol('--ink'), mut = twCol('--muted'), acc = twCol('--accent'), zer = twCol('--zero'), line = twCol('--line'), sans = twCol('--sans');
+  const xmax = Math.max(nodes[nodes.length - 1].x * 1.12, 4 * Math.sqrt(n / 2), 3);
+  { const {g, W, H} = twFit('w-rk1', 'c-rk1', 0.75), L = 40, B = H - 24, T = 12, X = v => L + (W - L - 10) * (v + xmax) / (2 * xmax);
+    let ymax = 0; const pts = []; for (let j = 0; j <= 400; j++){ const t = -xmax + 2 * xmax * j / 400, y = rkW(n, t); pts.push([t, y]); if (y > ymax) ymax = y; }
+    const stems = nodes.map((p, i) => { const lo = i > 0 ? nodes[i - 1].x : p.x - (nodes[1] ? nodes[1].x - nodes[0].x : 1), hi = i < nodes.length - 1 ? nodes[i + 1].x : p.x + (nodes.length > 1 ? nodes[nodes.length - 1].x - nodes[nodes.length - 2].x : 1);
+      return {x: p.x, h: p.w / ((hi - lo) / 2)}; });
+    ymax = Math.max(ymax, ...stems.map(s => s.h)) * 1.1; const Y = v => B - (B - T) * v / ymax;
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(W - 8, B); g.stroke();
+    g.strokeStyle = acc; g.lineWidth = 2.4; g.beginPath(); pts.forEach(([t, y], j) => j ? g.lineTo(X(t), Y(y)) : g.moveTo(X(t), Y(y))); g.stroke();
+    g.strokeStyle = zer; g.fillStyle = zer; g.lineWidth = 2;
+    for (const s of stems){ g.beginPath(); g.moveTo(X(s.x), B); g.lineTo(X(s.x), Y(s.h)); g.stroke(); g.beginPath(); g.arc(X(s.x), Y(s.h), 3.5, 0, TAU); g.fill(); }
+    g.fillStyle = mut; g.font = '11px ' + sans; g.fillText('t', W - 16, B + 16); g.fillText((-xmax).toFixed(1), L - 6, B + 16); g.fillText(xmax.toFixed(1), W - 40, B + 16); }
+  { const {g, W, H} = twFit('w-rk2', 'c-rk2', 0.75), L = 40, B = H - 24, T = 12, X = v => L + (W - L - 10) * v / 3, Y = v => B - (B - T) * (v + 0.25) / 1.3;
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(W - 8, B); g.moveTo(L, Y(0)); g.lineTo(W - 8, Y(0)); g.stroke();
+    g.fillStyle = mut; g.font = '11px ' + sans; [0, 0.5, 1].forEach(v => g.fillText(String(v), 10, Y(v) + 4)); [0, 1, 2, 3].forEach(v => g.fillText(String(v), X(v) - 3, B + 15));
+    g.strokeStyle = acc; g.lineWidth = 2.6; g.beginPath(); for (let j = 0; j <= 300; j++){ const x = 3 * j / 300, v = Math.pow(Math.cosh(x), -n / 2); j ? g.lineTo(X(x), Y(v)) : g.moveTo(X(x), Y(v)); } g.stroke();
+    g.strokeStyle = zer; g.lineWidth = 1.7; g.setLineDash([5, 3]); g.beginPath();
+    for (let j = 0; j <= 300; j++){ const x = 3 * j / 300; let v = 0; for (const p of nodes) v += p.w * Math.cos(x * p.x); j ? g.lineTo(X(x), Y(v)) : g.moveTo(X(x), Y(v)); } g.stroke(); g.setLineDash([]); }
+  { const {g, W, H} = twFit('w-rk3', 'c-rk3', 0.55), L = 36, B = H - 24, T = 12, X = v => L + (W - L - 10) * v / 3;
+    const prof = (k, v) => Math.pow(v, (k - 1) / 2) * Math.exp(-Math.PI * v * v); let m1 = 0, mn = 0;
+    for (let j = 1; j <= 300; j++){ const v = 3 * j / 300; m1 = Math.max(m1, prof(1, v)); mn = Math.max(mn, prof(n, v)); }
+    const Y = v => B - (B - T) * v / 1.08;
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(W - 8, B); g.stroke();
+    g.strokeStyle = mut; g.lineWidth = 1.5; g.setLineDash([4, 3]); g.beginPath(); for (let j = 0; j <= 300; j++){ const v = 3 * j / 300, y = prof(1, Math.max(v, 1e-9)) / m1; j ? g.lineTo(X(v), Y(y)) : g.moveTo(X(v), Y(y)); } g.stroke(); g.setLineDash([]);
+    g.strokeStyle = acc; g.lineWidth = 2.6; g.beginPath(); for (let j = 0; j <= 300; j++){ const v = 3 * j / 300, y = prof(n, Math.max(v, 1e-9)) / mn; j ? g.lineTo(X(v), Y(y)) : g.moveTo(X(v), Y(y)); } g.stroke();
+    g.fillStyle = mut; g.font = '11px ' + sans; [0, 1, 2, 3].forEach(v => g.fillText(String(v), X(v) - 3, B + 15)); g.fillText('v', W - 14, B - 6); }
+  const key = n; if (RK.key !== key){ RK.key = key; RK.mom = rkIntegralMoments(n); }
+  const fmt = v => Math.abs(v) >= 1e7 ? v.toExponential(6) : String(Number(v.toPrecision(9)));
+  const rows = [0, 2, 4, 6].map((j, r) => { const tw = rkTowerMoment(n, j), gs = nodes.reduce((a, p) => a + p.w * Math.pow(p.x, j), 0), it = RK.mom[r];
+    return `<tr><td>${j}</td><td class="mono">${fmt(tw)}</td><td class="mono" style="color:${j <= 2 * N + 1 ? 'inherit' : 'var(--muted)'}">${fmt(gs)}</td><td class="mono">${fmt(it)}</td></tr>`; }).join('');
+  $('rk-table').innerHTML = `<table class="tbl" style="width:100%;font-size:13px;border-collapse:collapse"><thead><tr><th style="text-align:left">j</th><th style="text-align:left">tower ⟨e₀, Jʲe₀⟩</th><th style="text-align:left">Gauss rule ∑wᵢλᵢʲ</th><th style="text-align:left">cN∫tʲ|Γ|²dt</th></tr></thead><tbody>${rows}</tbody></table><div class="cap" style="margin-top:4px">the Gauss column is exact for j ≤ 2N + 1 = ${2 * N + 1}; greyed past it</div>`;
+  $('rk-stats').innerHTML = [[String(n), 'rank n' + (RKNAME[n] ? ', ' + RKNAME[n] : '')], [(n / 4).toFixed(2), 'the point n/4 on the line'], [rkC(n).toPrecision(5), 'cN = 2^(n/2)/(4πΓ(n/2))'], [String(N + 1), 'Gauss nodes, the cut tower\'s eigenvalues']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('rk-cap1').innerHTML = `rank ${n}: curve cN·|Γ(${(n / 4).toFixed(2)} + it/2)|²; stems the ${N + 1} eigenvalues of the tower cut at N = ${N}, each at weight ÷ local spacing`;
+  $('rk-cap2').innerHTML = `solid: cosh(x)<sup>−${n}/2</sup>; dashed: ∑ wᵢ cos(xλᵢ) over the ${N + 1} nodes, which agrees near 0 to order 2N + 1`;
+  $('rk-cap3').innerHTML = `solid: v<sup>(${n} − 1)/2</sup>e<sup>−πv²</sup>; dashed: the rank-1 Gaussian e<sup>−πv²</sup> (each scaled to height 1)`; }
+function renderRK(){
+  $('rkseg').innerHTML = [1, 2, 3, 4, 8, 16, 24, 32].map(n => `<button type="button" class="${RK.n === n ? 'on' : ''}" data-n="${n}">${n}</button>`).join('');
+  $('rkseg').querySelectorAll('button').forEach(b => b.onclick = () => { RK.n = +b.dataset.n; $('rkn').value = RK.n; renderRK(); });
+  $('rknv').textContent = RK.n + (RKNAME[RK.n] ? ' (' + RKNAME[RK.n] + ')' : ''); $('rkNv').textContent = RK.N; drawRK(); }
+function renderRKFacts(){
+  $('rk-facts').innerHTML = [
+    [`The Mellin transform of the half-line profile v<sup>(n−1)/2</sup>e<sup>−πv²</sup> is Γℝ(s + (n − 1)/2)/2, and its multiplicative autocorrelation is cosh<sup>−n/2</sup> in closed form; ${wref('RH.ThroatNodes.mellin_fN')}, ${wref('RH.ThroatNodes.autocorr_rN')}`],
+    [`The rank-n Plancherel identity: cosh(x)<sup>−n/2</sup> = (2<sup>n/2</sup>/(4πΓ(n/2))) ∫ e<sup>−ixt</sup>|Γ(n/4 + it/2)|² dt; ${wref('RH.ThroatNodes.throatN_spectral_exp')}`],
+    [`At every rank n ≥ 1 the tower's moments are that measure's, and the cut tower is its Gauss rule; ${wref('RH.ThroatNodes.allrank_moments')}, ${wref('RH.ThroatNodes.allrank_cut_gauss')}, ${wref('RH.ThroatNodes.rank_three_moments')}`],
+    [`The four rungs found one by one, and the step up by four ranks; ${wref('RH.ThroatNodes.integers_moments')}, ${wref('RH.ThroatNodes.gaussian_moments')}, ${wref('RH.ThroatNodes.hurwitz_moments')}, ${wref('RH.ThroatNodes.octavian_moments')}, ${wref('RH.ThroatNodes.gN_add_four')}, ${wref('RH.ThroatNodes.ladder_step')}`],
+    [`The Gauss nodes carry the measure's positive point of the amplituhedron; ${wref('RH.ThroatNodes.cut_tower_gauss')}, ${wref('RH.ThroatNodes.throat_point')}`],
+  ].map(([t]) => `<div>${t}</div>`).join('');
+  $('rk-note').innerHTML = `Everything here is computed in the browser from the definitions: the measure from log Γ by Stirling, the nodes by diagonalizing the cut tower, the
+    tower moments by its recursion, the integral by the midpoint rule on [−(90 + 2n), 90 + 2n]. The agreement of the three columns is the theorem, read at
+    the screen's precision. One constant, 2<sup>n/2</sup>/(4πΓ(n/2)), covers every rank: √2/(4π√π) at 1, 1/2π at 2, 1/π at 4, 2/3π at 8.`; }
+$('rkn').addEventListener('input', e => { RK.n = +e.target.value; renderRK(); });
+$('rkN').addEventListener('input', e => { RK.N = +e.target.value; renderRK(); });
+addEventListener('resize', () => drawRK());
+renderRKFacts(); renderRK();
+
 
 
 renderDkFacts(); renderDk();

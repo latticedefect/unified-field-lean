@@ -6582,3 +6582,12 @@ On the Grassmannian side, the ABJM on-shell diagrams of 1212.5605 §13.2 live on
 
 **What it says.** The amplituhedron's sign code and the error-correcting codes are one arithmetic: the few-flip cells are Hamming balls, and exactly at 8 and 24 brackets they tile, by the codes whose extensions are `E₈` and Golay. On-shell gluing over `F₂` turns only by quarter turns, so it builds permutation codes and never `E₈`; the tree's gluing that does reach `E₈` is the cluster amalgamation of the same paper, `Seam`.
 
+### 10.285 The 29th: every rank, in the viewer
+
+Tom: "put it in the viewer". `kerr.html`, section "Every rank: the throat, its Gamma measure, and the tower's Gauss nodes" (`scripts/kerrview.py`).
+Pick a rank `n` (1 to 40, with buttons at 1, 2, 3, 4, 8, 16, 24, 32) and a cut `N`. In the browser, from the definitions: the measure
+`cN·|Γ(n/4 + it/2)|²` from log Γ, the cut tower's eigenvalues and weights by diagonalizing it, drawn as stems at weight over local spacing under
+the curve; the throat `cosh(x)^{−n/2}` against the Gauss rule `∑ wᵢ cos(xλᵢ)`; the half-line profile `v^{(n−1)/2}e^{−πv²}` against the rank-1 Gaussian;
+and a table of moments three ways, the tower's recursion, the Gauss rule and the integral, which agree (rank 3: `1, 1.5, 9.75, 142.125`; rank 24:
+`1, 12, 456, 30432`). Facts cite `mellin_fN`, `autocorr_rN`, `throatN_spectral_exp`, `allrank_moments`, `allrank_cut_gauss`, the four rungs, the
+ladder step and `throat_point` (joins 239, 242, 260, 265, 268, 274).
