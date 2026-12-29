@@ -97,6 +97,13 @@ at every turn (`taken_gt`). The grid has two, so the known `12` to `1` is `24` t
 site, nothing would be left (`balance_iff`). Finite blocks up to side `32` agree (`compute/z4_drift.py`). How much is given back at a finite
 coupling is not bounded.
 
+**The words of the cell in a steady flux.** The sixteen words of four letters on the cell of `Gr(2, 4)` are the states that can go round. In a
+steady turn the lowest level of a word is its number of ones less one, so only `0000` lies below zero (`RH.FluxWords.below_iff`), and every
+code of states has that word (`one_glug`): a steady flux is no resting place. On a closed sheet there is one such level for each unit of flux
+(`compute/flux_levels.py`). Each of the fourteen words that are not constant gives back in the flux exactly what it weighs on the cell
+(`word_same`), so the drift of a code of states is the weight of the words it lacks (`code_drift`), `|C|(A₂/4 + A₄/3)` in the dual code
+(`dual_drift`), and it is zero only for all sixteen, the amplituhedron's theory (`drift_zero_iff`). What the flux breaks into is open.
+
 **The continuum.** The gap in lattice units has to fall no faster than the spacing. That is a statement on one box, that its cost follows
 the running coupling (`RunBound`). With it there is a small box of fixed physical size, a gap in physical units on every large torus, and
 with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `gap_in_units_su2`, `start_to_finish_su3`).

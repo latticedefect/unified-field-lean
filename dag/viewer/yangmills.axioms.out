@@ -42,6 +42,7 @@
 -- module Vendor/Whole/Dec29/FractalFabric/Grid.lean aefbdb77f481455a
 -- module Vendor/Whole/Dec29/FractalFabric/Ring.lean 5a6f3a0b586e3132
 -- module Vendor/Whole/Dec29/FractalFabric/Walls.lean ef7e23b6afec0580
+-- module Vendor/Whole/Dec29/FractalFabric/Words.lean 1e502e5e80bfe7a4
 -- module Vendor/Whole/Dec29/GapStrip/Lattice.lean b1caaddad6a18dff
 -- module Vendor/Whole/Dec29/GapStrip/Time.lean 542f803ec7b07c30
 -- module Vendor/Whole/Dec29/GapToStrip/Region.lean 66b974fdd922241d
@@ -87,6 +88,12 @@
 'RH.OffSheet.off_sheet_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OffSheet.taken_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OffSheet.balance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluxWords.below_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluxWords.one_glug' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluxWords.word_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluxWords.code_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluxWords.dual_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluxWords.drift_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.noZeros_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.mix_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.strip_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -198,4 +205,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6598 MB, largest Lean process 5870 MB, 20 s compiling, done
+memguard: lowest available 6516 MB, largest Lean process 5485 MB, 21 s compiling, done

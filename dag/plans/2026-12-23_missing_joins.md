@@ -9768,3 +9768,43 @@ Join 315's statement about code lattices is the case where `r_L(1) = 48 + 16 A�
 
 **What it does not say.** That the rootless lattice is unique, namely the Leech lattice (Conway), is not proved here; with it, "minimal" would mean
 "Leech".
+
+## 319. The words of the cell in a steady flux: one word cannot hold it, each other word gives back what it weighs on the cell, and the drift is what a code lacks, 2026-12-29
+
+Tom: "is the flux constant e.g. glugging?"; "shouldn't the codes be showing you on the amplitudehedron?".
+Lean: `Vendor/Whole/Dec29/FractalFabric/Words.lean`, `RH.FluxWords`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build`. Not checked by a second reader. The levels on blocks are floating point (`compute/flux_levels.py`), not Lean.
+
+**What was there**, used by name. Four copies on the cell of `Gr(2, 4)` and their sixteen words (`RH.CellDefect.four_words`, `fourteen`, `way`), the integral `11/3 − 2f/3 − s/6` (`cell_running`, §153); the dual of a code by its transform (`RH.ToricCode.perp`, `walshOn_indicator`, `perp_perp`); the levels of a charge in a turn (`RH.OffSheet.landau`, `back_limit`, the count on the grid). §153 called it physics, not Lean, that the integral over the cell is the coefficient of the running. No file joined the words to the levels.
+
+**The words as states.** A word with `k` ones has the spin `1 − k/2`: `0000` and `1111` are the gluon's two spins, `8` words are fermions, `6` are scalars. In a steady turn `x` its levels are `(2n + 1)x − 2(1 − k/2)x`.
+
+**Proved.**
+- **`lowest`**, **`below_iff`**: the lowest level of a word is its number of ones less one, in units of `x`. Only `0000` is below zero, at `−1`. **`one_glug`**: a linear code always holds `0000`, so every set of states that is a code has exactly one such level; it occurs once for each unit of flux (computed, below).
+- **`word_same`**: for a small turn each of the fourteen other words gives back in the flux what it weighs on the cell against `dx/(x(1 − x))`: `1/3` for one or three ones, `1/6` for two. **`steady_takes`**: the two constant words take `11/6` each. **`fourteen_give`**: the fourteen together give back `11/3`, all that the two take.
+- **`code_drift`**: for a code `C` that holds `1111` the drift in the flux is the weight on the cell of the words that `C` lacks. **`dual_drift`**: that is `|C| (A₂/4 + A₄/3)`, `A₂` and `A₄` the dual words with two and four ones. **`drift_nonneg`**, **`drift_zero_iff`**: never negative, and zero only for all sixteen words.
+
+| states | code | drift |
+|---|---|---|
+| gluons | `{0000, 1111}` | `11/3` |
+| and two scalars (3 codes) | one pair of words with two ones | `10/3` |
+| one supersymmetry (4 codes) | one letter free, three alike | `3` |
+| and six scalars | all words with an even number of ones | `8/3` |
+| two supersymmetries (6 codes) | two letters free, two alike | `2` |
+| the amplituhedron's | all sixteen | `0` |
+
+- `crossed`: two sheets with no common direction turned by `x` and `y`: the lowest level of a gluon is `−|x − y|`. A steady flux can rest only if both turn alike.
+
+**Is the flux constant?** Not if it is left to itself.
+- On a closed sheet with `q` units of flux and the same turn on every face, exactly `q` levels lie below zero, all at `−1` (computed at sides `10` and `16`, up to `5` units): **one for each unit of flux.** The next is at `+1`.
+- On a block held on its boundary a steady flux up to about `3.4` units through the sheet is a resting place, and no more, whatever the side (`3.27` at side `8`, `3.36` at `16`).
+- What does not change is the total. A flux that is a closed word on the faces of `(ℤ/L)⁴` is the same through every place (`RH.ToricCode.wrapAt_eq_wrap`) and needs at least one face at each, `L²` in all (`sq_le_weight`, attained by `planeWord_weight`).
+
+**What it teaches.** The codes on the amplituhedron do show it, and they separate two things. Whether the flux flows steadily is settled by the word `0000`, the state with no flip, and every code has it. Whether the coupling drifts is settled by the words that are missing. In the amplituhedron's theory the flux does not flow steadily either, and nothing drifts. So the glugging alone does not make a mass: it takes the missing words. The weight on the cell and the give-back in the flux, which §153 could only put side by side, are now one number, word by word.
+
+**What it is not.**
+- Not what the flux breaks into, nor what that costs. That the word `0000` settles into a closed word on the faces, one face at each place, is the natural guess and is **open**.
+- That a state of spin `σ` has these levels, and that the determinants are the leading order, is physics and not Lean.
+- These codes are of length four, on the states. The Hamming and Golay codes that tile the signs of `8` and `24` brackets (§282) are other codes, and nothing here joins them to the flux.
+- That the constant field has a level below zero is known (Nielsen and Olesen, 1978, from memory). The drift of the listed theories is known. The reading by the dual code was not found in the tree; the literature was not searched.
+
+**Triviality.** `word_same` is two integrals and one limit that agree for `k = 1, 2, 3`. `dual_drift` is the transform of a function on sixteen words. What is new here is that they are the same function.
