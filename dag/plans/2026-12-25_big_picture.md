@@ -6533,3 +6533,14 @@ Tom: "Length against the gap", "Look for an identity tying the billiard word's t
 No identity takes the billiard word's trace and Dedekind sum to `S mod 2^K − 3^m`. The order of the turn about the cusp, `D/gcd(D, S)`, is the same for every rotation of the pattern (`loopDen_rotate`), so it belongs to the closed orbit. But reading a pattern backwards is running its billiard orbit backwards (`bword_transpose`, `bwordL_time_reversal`), which keeps the trace, the corner `c`, the Dedekind sum and the knot, and `101001000` and `000100101` have turn orders 485 and 97 with all of those equal (`pair_loop`, `no_trace_dedekind_criterion`). What does carry `S` is Minkowski's function: under its two functional equations, taken as a named statement, it turns the billiard's shears into the binary steps, so the orbit's fixed point goes to `C₁/(2^K − 1)` (`minkowski_loop`), and the matrices `(q 1; 0 2)`, `(1 0; 0 2)` give that corner at `q = 1` and the Collatz corner of the pattern read backwards at `q = 3` (`one_family`). The orbit's length enters only through the scaling at its fixed point, `λ²` against `2^K` (`minkowski_scaling`, `mob_near_fix`).
 
 **What it says.** The cycle test is not a function of what Dedekind's formula sees. It is invariant under rotating the orbit, not under reversing it, and it lives in Minkowski's image of the orbit, the binary point, deformed from `q = 1` to `q = 3`.
+
+
+### 10.279 The 29th: the descent Wilson to Wilson
+
+Tom: "Wilson chain". `Vendor/Whole/Dec29/YMLight/WilsonChain.lean` (8 theorems, standard axioms; join 277).
+
+The TwistedTorus session's step at a falling coupling, Wilson to Wilson, needs to hold only on the window `(2/5, P]` to give a good box at the passage
+coupling (`good_at_passage`), and with the passage compression a gap in physical units (`physical_gap_of_run`). The passage compression needs only
+one small box at `P` (`physicalBox_of_passage_box`), so below the passage there is one statement, the one-box criterion at the single coupling `P`.
+The Migdal–Kadanoff steps, the step on the window, and the ActionBound inequality (`smallBox_passage_of_bound`) are routes to it from the proved
+box at `2/5`. Unlike Migdal–Kadanoff, the Wilson chain has nothing that fails at the bottom.

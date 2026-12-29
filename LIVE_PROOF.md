@@ -1340,6 +1340,10 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   standard axioms). PatchGap's `loss_space` and `loss_time` redone for any set of free links (`loss_spaceJ`, `loss_timeJ`), so `endLoss_wilson`: the losses `18/100` and `1395/10000` hold with both
   ends held, `β ≤ 2/5`. With `eventually_defB_small_of_endLoss`: `smallBox_two_fifths`, **`SmallBox 2 β` for `0 ≤ β ≤ 2/5`** (link 5 at strong coupling, from `1/8`). Open: the losses of the
   Migdal–Kadanoff weights near the crossover.
+- **YM, the descent Wilson to Wilson** (Tom: "Wilson chain"; `Vendor/Whole/Dec29/YMLight/WilsonChain.lean`, 8 theorems, standard axioms). TwistedTorus's step at a falling
+  coupling is needed only on the window `(2/5, P]` for a good box at the passage coupling (`good_at_passage`); with the passage compression, a gap in physical units (`physical_gap_of_run`).
+  The compression needs only one small box at `P` (`physicalBox_of_passage_box`), so below the passage the open input is `SmallBox 2 P` at the single coupling `P`; the Migdal–Kadanoff steps,
+  the window step and the ActionBound inequality (`smallBox_passage_of_bound`) are routes to it from the box at `2/5`. Open: the compression and `SmallBox 2 P`.
 
 - FIX (Tom: "i'm concerned we havne't been updateding the dag and state here properly"). The statement graph had stood still since 23 December: 3,993 modules with
   about 56,800 theorems were not on it, and it had no edge into the ports, so `RH.generalized_riemann_hypothesis` was drawn as resting on nothing. The full

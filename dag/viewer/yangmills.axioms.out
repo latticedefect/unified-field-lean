@@ -189,4 +189,12 @@
 'RH.YMLight.endLoss_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.eventually_boxDefect_small_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.smallBox_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.runStepUpTo_of_runStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.fall_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.good_at_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.smallBox_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.physicalBox_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.physical_gap_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.physicalBox_of_passage_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YMLight.smallBox_passage_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 memguard: lowest available 31447 MB, largest Lean process 5317 MB, 5 s compiling, done

@@ -596,6 +596,11 @@ For Wilson's SU(2) weight they are computed. PatchGap's losses, `18/100` per spa
 both ends held, since the proofs see only which links are free and freezing a slice only removes links from cells (`endLoss_wilson`).
 So the one-box criterion holds for every `0 ≤ β ≤ 2/5` (`smallBox_two_fifths`), the range of the gap; before it stopped at `β = 1/8`.
 
+The descent can run Wilson to Wilson instead. The TwistedTorus session's step at a falling coupling, needed only on the window from
+`2/5` to the passage coupling `P`, gives a good box at `P` (`good_at_passage`), and the passage compression needs nothing more than one small
+box there (`physicalBox_of_passage_box`). So below the passage the open input is the one-box criterion at a single coupling, and unlike the
+Migdal–Kadanoff descent nothing fails at the strong-coupling end, which is proved.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.
