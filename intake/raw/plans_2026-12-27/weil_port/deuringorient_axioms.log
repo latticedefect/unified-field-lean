@@ -1,0 +1,54 @@
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:5:0: 'RH.DeuringCount.mem_ofTau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:6:0: 'RH.DeuringCount.Homothetic.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:7:0: 'RH.DeuringCount.Homothetic.jLattice_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:8:0: 'RH.DeuringCount.denom_ne_zero'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:9:0: 'RH.DeuringCount.coe_smul_SL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:10:0: 'RH.DeuringCount.lattice_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:11:0: 'RH.DeuringCount.exists_smul_halfFD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:12:0: 'RH.DeuringCount.span_neg_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:13:0: 'RH.DeuringCount.exists_halfFD' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:14:0: 'RH.DeuringCount.eq_of_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:15:0: 'RH.DeuringCount.exists_coords_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:16:0: 'RH.DeuringCount.exists_reducedForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:17:0: 'RH.DeuringCount.jLattice_eq_of_form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:18:0: 'RH.DeuringCount.jLattice_of_formAut_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:19:0: 'RH.DeuringCount.lattice_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Forms.lean:20:0: 'RH.DeuringCount.jLattice_of_formAut_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [27237/27243] Replayed Vendor.Whole.Dec29.DeuringCount.Integral
+warning: Vendor/Whole/Dec29/DeuringCount/Integral.lean:36:49: `zero_le'` has been deprecated: Use `zero_le` instead
+Build completed successfully (27243 jobs).
+memguard: lowest available 999999 MB, largest Lean process 0 MB, 0 s compiling, done
+⚠ [8710/8870] Replayed Vendor.FLT.Definitions.Def_WeierstrassCurve_TorsionIntegral
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Homothety.lean:5:0: 'RH.DeuringCount.mapEquiv_vcAddEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Homothety.lean:6:0: 'RH.DeuringCount.LiftAt.hasMultiplier_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Homothety.lean:7:0: 'RH.DeuringCount.LiftAt.isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Homothety.lean:8:0: 'RH.DeuringCount.LiftAt.j_eq_jLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/Homothety.lean:9:0: 'RH.DeuringCount.exists_liftIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [27246/27246] Replayed Vendor.Whole.Dec29.DeuringCount.Axioms.AutBound
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/AutBound.lean:5:0: 'RH.DeuringCount.LiftAt.curve_j_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/AutBound.lean:6:0: 'RH.DeuringCount.curve_j_mul_Δ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/AutBound.lean:7:0: 'RH.DeuringCount.curve_a₆_eq_zero_of_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/AutBound.lean:8:0: 'RH.DeuringCount.curve_a₄_eq_zero_of_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/AutBound.lean:9:0: 'RH.DeuringCount.orderOf_le_card_aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/AutBound.lean:10:0: 'RH.DeuringCount.smul_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/AutBound.lean:11:0: 'RH.DeuringCount.orderOf_eq_of_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/AutBound.lean:12:0: 'RH.DeuringCount.formAut_le_card_aut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (27246 jobs).
+memguard: lowest available 999999 MB, largest Lean process 0 MB, 0 s compiling, done
+⚠ [8710/8780] Replayed Vendor.FLT.Definitions.Def_WeierstrassCurve_TorsionIntegral
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/CountCheck.lean:5:0: 'RH.DeuringCount.deuringCount_list_of_deuringCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/CountCheck.lean:6:0: 'RH.DeuringCount.deuringCount_list_of_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/CountCheck.lean:7:0: 'RH.DeuringCount.check_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/CountCheck.lean:8:0: 'RH.DeuringCount.check_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [27248/27248] Replayed Vendor.Whole.Dec29.DeuringCount.Axioms.LatticeProof
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/LatticeProof.lean:6:0: 'RH.DeuringCount.frobShift_charPoly_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/LatticeProof.lean:7:0: 'RH.DeuringCount.dvd_of_intCast_mem_nonunits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/LatticeProof.lean:8:0: 'RH.DeuringCount.add_mem_nonunits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/LatticeProof.lean:9:0: 'RH.DeuringCount.eq_zero_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/LatticeProof.lean:10:0: 'RH.DeuringCount.oneMultiplier_of_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/LatticeProof.lean:11:0: 'RH.DeuringCount.deuringLattice_of_oneMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/LatticeProof.lean:12:0: 'RH.DeuringCount.deuringLattice_of_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/LatticeProof.lean:13:0: 'RH.DeuringCount.deuringCount_of_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/LatticeProof.lean:14:0: 'RH.DeuringCount.towerOne_of_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (27248 jobs).
+memguard: lowest available 999999 MB, largest Lean process 0 MB, 0 s compiling, done
