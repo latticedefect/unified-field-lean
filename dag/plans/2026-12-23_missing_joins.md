@@ -7837,3 +7837,28 @@ representation here, since its `higherDirectImageShriek` is zero off a side cond
 `ℓ^{2(n+1)}` elements, so it is not a formality); `MonodromyFrobeniusTrace` (`Tr ρ(Frob_y) = a_{E_y}` at closed points).
 After them: `det ρ(Frob_y) = #κ(y)`, `Sym¹⁰ ρ` into `TowerPointSide`, and for `TowerLefschetz` the identification of
 `H¹_c` of the `j`-line with `Sym¹⁰` coefficients with `τ`'s pair (Eichler–Shimura–Deligne).
+
+## 249. `τ`'s monodromy is free of rank two exactly when the geometric fibre has genus one, 2026-12-29
+
+`Vendor/Whole/Dec29/WeilFamily/{R1Tower, R1Fibre, R1Rank}.lean` (import the port), 39 declarations, standard
+(`r1rank_axioms.log`; no port module rebuilt).
+
+**In Lean.**
+- `levelTrivialization_of_tower`, `surjective_of_tower`: equivariant transitions `T`, additive `ι` with `ι ∘ T = ℓ`, and abstract
+  `Mₙ ≃ (ℤ/ℓⁿ⁺¹)ʳ` give the compatible bases; `T` is onto by counting.
+- `isCurve_geomFibre`; `nonempty_H1_geomFibre_addEquiv`: `H¹(E_x̄, ℤ/N) ≃ (ℤ/N)^{2g}` (the port's `μ_N ≅ ℤ/N`, Kummer, and
+  `exists_torsionBy_addEquiv_pi_zmod` with the rank named `2·genus` through `exists_jacobian_dim_eq_genus`).
+- `monoH1AddEquiv` (the 0DV5 module's group is `H¹` of the geometric fibre: the chosen and canonical 0DV5(2) equivalences are
+  the same definition), **`natCard_monodromyModule`**: `#Mₙ = ℓ^{2g(n+1)}`, no hypothesis; `towerT` (`R¹` of reduction,
+  equivariant), `towerI` (`R¹` of `·ℓ`), `towerI_towerT`.
+- **`r1FreeRankTwo_iff_genusOne`**: `R1FreeRankTwo ↔ GeomFibreGenusOne`; **`exists_monodromy_rep_of_genusOne`**: the
+  trivialization constructed and `ρ : π₁(U, x̄) → GL₂(ℚ_ℓ)` from it.
+
+**What it teaches.** The `ℓ`-adic tower of `H¹` needed no long exact sequence and no compatibility of Kummer in `n`:
+functoriality, `ι ∘ T = ℓ`, and the size of each level force the transitions onto. So the rank of `τ`'s monodromy is one
+number, the genus of the geometric fibre, and the iff shows the hypothesis is exactly that number (genus 0 or 2 makes
+`R1FreeRankTwo` false).
+
+**Open.** `GeomFibreGenusOne`: the base change `E ×_U Spec Ω ≅ Proj Ω[X, Y, Z]/(Y²Z − X³ − aXZ² − bZ³)` (in neither the port nor
+Mathlib), then the port's `genus_planeCurve` (Tag 0BYD) at `d = 3`. The port's Weil multisets carry no genus clause, so the
+finite-field count does not give it.

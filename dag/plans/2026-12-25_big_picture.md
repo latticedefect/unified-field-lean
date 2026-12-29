@@ -6345,3 +6345,10 @@ The universal curve `E → U` is geometrically irreducible over every field, so 
 the port's `H¹` of the fibres of `E → U` itself, with no hypothesis (`RH.WeilFamily.towerSum_eq_sum_sym10_H1_univ_irred`). Its
 `R¹π_*(ℤ/ℓⁿ⁺¹)` is locally constant at every level and, given `H¹` of an elliptic curve free of rank 2, the levels are one
 continuous `ρ : π₁(U) → GL₂(ℚ_ℓ)` (`exists_monodromy_rep`). Joins 248; rank two is being built.
+
+### 10.259 The 29th: τ's monodromy, one number short
+
+`H¹` of the geometric fibre of `τ`'s universal curve at every level `ℓⁿ⁺¹` is `(ℤ/ℓⁿ⁺¹)^{2g}`, with transitions forced onto by
+counting, so `τ`'s monodromy representation `ρ : π₁(U) → GL₂(ℚ_ℓ)` exists exactly when the fibre has genus one
+(`RH.WeilFamily.r1FreeRankTwo_iff_genusOne`, `exists_monodromy_rep_of_genusOne`). The genus is the plane-cubic formula once the
+fibre is identified with its Proj, the one isomorphism neither the port nor Mathlib has. Joins 249.
