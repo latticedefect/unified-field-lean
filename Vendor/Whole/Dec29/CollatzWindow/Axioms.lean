@@ -3,6 +3,7 @@ import Vendor.Whole.Dec29.CollatzWindow.Twist
 import Vendor.Whole.Dec29.CollatzWindow.Thermal
 import Vendor.Whole.Dec29.CollatzWindow.Interference
 import Vendor.Whole.Dec29.CollatzWindow.Escape
+import Vendor.Whole.Dec29.CollatzWindow.Million
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -78,3 +79,28 @@ import Vendor.Whole.Dec29.CollatzWindow.Escape
 #print axioms RH.CollatzWindow.smallGapCheck_eq
 #print axioms RH.CollatzWindow.small_cycles
 #print axioms RH.CollatzWindow.chargedTwist_small
+#print axioms RH.CollatzWindow.drops_spec
+#print axioms RH.CollatzWindow.reach_of_drops
+#print axioms RH.CollatzWindow.even_drops
+#print axioms RH.CollatzWindow.one_mod_four_drops
+#print axioms RH.CollatzWindow.drop3Range_spec
+#print axioms RH.CollatzWindow.block_0
+#print axioms RH.CollatzWindow.block_1
+#print axioms RH.CollatzWindow.block_2
+#print axioms RH.CollatzWindow.block_3
+#print axioms RH.CollatzWindow.block_4
+#print axioms RH.CollatzWindow.block_5
+#print axioms RH.CollatzWindow.block_6
+#print axioms RH.CollatzWindow.block_7
+#print axioms RH.CollatzWindow.all_drop
+#print axioms RH.CollatzWindow.verified_million
+#print axioms RH.CollatzWindow.gap_step
+#print axioms RH.CollatzWindow.gap_mono
+#print axioms RH.CollatzWindow.pairCheck_spec
+#print axioms RH.CollatzWindow.pairCheck_eq
+#print axioms RH.CollatzWindow.cycle_trivial_of_reach
+#print axioms RH.CollatzWindow.cycles_million
+#print axioms RH.CollatzWindow.cycle_long
+#print axioms RH.CollatzWindow.chargedTwist_million
+#print axioms RH.CollatzWindow.escape_avoids_million
+#print axioms RH.CollatzWindow.escape_winds_million

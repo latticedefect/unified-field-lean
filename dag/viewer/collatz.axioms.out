@@ -25,6 +25,7 @@
 -- module Vendor/Whole/Dec29/CollatzKnot/Minkowski.lean 4b1a774e75d10ef7
 -- module Vendor/Whole/Dec29/CollatzWindow/Escape.lean c060d58f5707126b
 -- module Vendor/Whole/Dec29/CollatzWindow/Interference.lean aac9bff6bf62c562
+-- module Vendor/Whole/Dec29/CollatzWindow/Million.lean 19052993f10b45f8
 -- module Vendor/Whole/Dec29/CollatzWindow/Thermal.lean 2801e6c855486c52
 -- module Vendor/Whole/Dec29/CollatzWindow/Twist.lean a050f033dc84c685
 -- module Vendor/Whole/Dec29/CollatzWindow/Window.lean f94650a935f37bea
@@ -95,4 +96,8 @@
 'RH.CollatzWindow.escape_winds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.cycle_below_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.small_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 10929 MB, largest Lean process 8637 MB, 7 s compiling, done
+'RH.CollatzWindow.verified_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.cycles_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.cycle_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.escape_winds_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 6222 MB, largest Lean process 6607 MB, 94 s compiling, done

@@ -6813,3 +6813,11 @@ Tom: "Leech lattice". Join 312. `RH.ThroatNodes.leech_throat_poisson`: the throa
 `cosh(a − b)^{−12} r(1) Δ(i/s)` (`code_minus_leech`), `48 Δ` for Golay (`golay_minus_leech`). Twelve theorems, standard axioms. On `kerr.html`, the fact.
 
 **What it says.** The rank-24 lattice throats differ only by their roots times the discriminant; Leech has none, and 196560 is its first correction.
+
+### 10.307 The 29th: the check raised to a million
+
+Tom: "Raise the check", "Extend the kernel check past 1199 to lift the small-cycle bound above 74 odd steps". `Vendor/Whole/Dec29/CollatzWindow/Million.lean` (25 theorems, standard axioms or fewer; join 314).
+
+The kernel now follows each start only until it falls below itself, and strong induction closes the rest: every number up to a million reaches 1 (`verified_million`). Even starts and `4j + 1` fall by hand; only `n ≡ 3 (mod 4)` goes to the kernel, eight blocks, 305 s. The edge bound decreases in `K`, so one `K` per number of odd steps is checked (`pairCheck_spec`): no nontrivial cycle has at most 2965 odd steps (`cycles_million`), so every nontrivial cycle has at least 2966 odd steps and 4701 steps (`cycle_long`). An escape winds at rate at least `0.2618591` from its least point (`escape_winds_million`), within `4 · 10^-7` of the critical rate.
+
+**What it says.** The bound on cycles climbs by the continued fraction of `log₂ 3`: the first `m` missed has `m log₂ 3` just short of a whole number (`2966 log₂ 3 = 4700.9988`). At `N = 10^5` the same check reaches 970 (at stdout); tenfold more reaches 2965.
