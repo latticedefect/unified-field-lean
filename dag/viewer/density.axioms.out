@@ -9,6 +9,7 @@
 -- module Vendor/Whole/Dec28/DensityFabric/ConnesJoin.lean 4d66c0c1e5b2e1f6
 -- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 83e85bc4b56ae653
 -- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean 4e97fa6fb0f620bc
+-- module Vendor/Whole/Dec28/DensityFabric/DoublingDefect.lean abbd90d18c68cbcb
 -- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean a30f20c3f20b15ca
 -- module Vendor/Whole/Dec28/DensityFabric/GroundState.lean adbbf0ead044ec7e
 -- module Vendor/Whole/Dec28/DensityFabric/KohnSham.lean 1af90d8f4c1d418e
@@ -116,4 +117,14 @@
 'RH.DensityFabric.class_odd_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.class_H2_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.negClass_H2_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 18653 MB, largest Lean process 10301 MB, 9 s compiling, done
+'RH.DensityFabric.integral_sq_poissonK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.purity_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.purity_eq_coth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.hasSum_boseZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.bose_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.doublingDefect_bose_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.log_purity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.purity_hasProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.primonZ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.totalDefect_eq_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 18242 MB, largest Lean process 10323 MB, 8 s compiling, done

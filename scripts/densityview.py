@@ -33,7 +33,9 @@ CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenval
                                              'ground_state_at_critical_line']),
          ('Dec28/DensityFabric/ConnesJoin', ['qDensity_reflect_off', 'qDensity_reflect_diag', 'integral_cos_mul_poissonK_shift', 'qDensity_class', 'qDensity_class_chebyshev',
                                             'qDensity_class_one', 'class_trace', 'wave_trace', 'classEnergy_le', 'classEnergy_le_of_ne', 'class_specialQ', 'class_H1', 'class_H2', 'class_H3',
-                                            'class_theorem_6_1', 'class_odd_partner', 'class_H2_fails', 'negClass_H2_fails'])]
+                                            'class_theorem_6_1', 'class_odd_partner', 'class_H2_fails', 'negClass_H2_fails']),
+         ('Dec28/DensityFabric/DoublingDefect', ['integral_sq_poissonK', 'purity_eq', 'purity_eq_coth', 'hasSum_boseZ', 'bose_doubling', 'doublingDefect_bose_tendsto',
+                                                'log_purity_le', 'purity_hasProd', 'primonZ_eq', 'totalDefect_eq_doubling'])]
 DFB = W + 'Dec28/DensityFabric/DensityFabric.lean'
 CJ = W + 'Dec28/DensityFabric/ConnesJoin.lean'
 
@@ -146,6 +148,16 @@ BODY = r'''
   <p class="not">The conclusion of Theorem 6.1 here is elementary on its own: the transform of e<sub>0</sub> is (e<sup>−iz</sup> − 1)/(−iz), with zeros at 2πk. The content is that the prime's density is a case where every hypothesis of the theorem is proved, together with the diagonal and the trace. It goes no further, for a structural reason. Every level n ≠ 0 has −n at the same height. The odd vector e<sub>k</sub> − e<sub>−k</sub> is orthogonal to the even e<sub>k</sub> + e<sub>−k</sub> and has the same energy, so the gap fails at every level but the top, for the matrix and for its negative ({{class_odd_partner}}, {{class_H2_fails}}, {{negClass_H2_fails}}). An even ground state needs a level of its own. The ground state is e<sub>0</sub> for every prime, so this does not feed the tree's door from the ground states of densities to the Riemann hypothesis (riemannHypothesis_of_density_ground_states), which asks for ground states whose transforms converge to Ξ.</p>
 </section>
 
+<section id="def-s">
+  <h2>σ is the defect</h2>
+  <p class="lede">σ enters the density only through its radius r = p<sup>−σ</sup> = e<sup>−σ log p</sup>. The purity of the density, the mean of its square round the circle, is (1 + p<sup>−2σ</sup>)/(1 − p<sup>−2σ</sup>) = coth(σ log p), for every wave ({{integral_sq_poissonK}}, {{purity_eq}}, {{purity_eq_coth}}). It depends on σ log p and on nothing else.</p>
+  <p class="lede">The tree has a name for this number. Its doubling defect, 2 log Z(t) − log Z(2t), is the collision entropy of a Gibbs state (RH.GapSurvival.doublingDefect, where it measures the gap of a Brandt level). Take one Bose mode of energy log p at inverse temperature β = 2σ, with partition function (1 − p<sup>−β</sup>)⁻¹ ({{hasSum_boseZ}}). Its doubling defect is the logarithm of the purity ({{bose_doubling}}), and the tree's own definition, applied to the mode cut off at N quanta, tends to it ({{doublingDefect_bose_tendsto}}). A density sharp in the angle is a mode spread over its quanta. As σ grows the mode freezes into its ground state, and the defect falls off like 2e<sup>−2σ log p</sup> ({{log_purity_le}}): GapSurvival's bound for a gap of log p. As σ → 0, the line Re s = ½ in Hartnoll and Yang's variable, coth(σ log p) is unbounded and the density becomes the point mass.</p>
+  <p class="lede"><b>All the primes.</b> The purities multiply to ζ(2σ)²/ζ(4σ) for σ &gt; ½ ({{purity_hasProd}}). So the defects of all the primes add up to the doubling defect of Julia's primon gas, whose partition function is ζ ({{primonZ_eq}}): Σ<sub>p</sub> log coth(σ log p) = 2 log ζ(2σ) − log ζ(4σ) ({{totalDefect_eq_doubling}}). It is infinite at σ = ½, the pole of ζ(2σ), where the ground state of all the primes sits (<a href="#gs-s">above</a>). In Connes and van Suijlekom's form the same σ log p opens the gap, 2π(1 − e<sup>−σ log p</sup>) (<a href="#cvs-s">above</a>).</p>
+  <div class="controls"><label>prime <select id="fp" class="btn"></select></label> <label for="fs">σ</label> <input id="fs" type="range" min="0.05" max="1.5" step="0.01" value="1"> <span id="fsv" class="mono"></span></div>
+  <div class="two"><div class="chart"><h4>The defect and the gap against σ</h4><div class="cap">Solid: the defect of one prime, log coth(σ log p). Dotted: the Connes–van Suijlekom gap over 2π, 1 − p<sup>−σ</sup>. Dashed: the defect of all the primes, 2 log ζ(2σ) − log ζ(4σ), for σ &gt; ½</div><div id="dfc"></div><div class="key" id="dfk"></div></div><div class="card" id="dff"></div></div>
+  <p class="not">The purity does not depend on the wave: σ carries the defect, and the Satake angle carries the wave. Parseval for Poisson's kernel is proved here by dominated convergence. The rest is algebra and Euler's product.</p>
+</section>
+
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
@@ -231,7 +243,22 @@ function drawCvs(){ const e = CV[+$('cc').value], p = +$('cp').value, s = +$('cs
   $('cvsf').dataset.err = Math.max(Math.abs(qd(0) - T), Math.abs(q11 - Math.PI * a * r / Math.sqrt(p)), Math.abs(o12), Math.abs(o13), Math.abs(o02), Math.abs(tr - T * rho0), Math.abs(qd(2) - f(2)));
   $('cvsf').innerHTML = `<div class="kv"><span>eigenvalue at ${p}</span><b>λ = ${a}, θ_p = ${t0.toFixed(4)}</b><span>q₀₀ from the integral</span><b>${qd(0).toFixed(6)} = 2π</b><span>q₁₁ from the integral</span><b>${q11.toFixed(6)}</b><span>π λ p^−σ/√p</span><b>${(Math.PI * a * r / Math.sqrt(p)).toFixed(6)}</b><span>q₁₂, q₋₁,₃, q₀₂ from the integral</span><b>${o12.toExponential(1)}, ${o13.toExponential(1)}, ${o02.toExponential(1)}</b><span>trace Σ q_nn</span><b>${tr.toFixed(6)}</b><span>2π ρ_p(0)</span><b>${(T * rho0).toFixed(6)}</b><span>the gap of −Q above e₀</span><b>2π(1 − p^−σ) = ${(T * (1 - r)).toFixed(4)}</b></div>`; }
 ['cc', 'cp', 'cs'].forEach(i => $(i).addEventListener('input', drawCvs));
-drawDen(); drawLeg(); drawOne(); drawCvs();
+
+// σ is the defect (DoublingDefect.lean): purity ∫ρ²/2π = coth(σ log p); one Bose mode of energy log p at β = 2σ; GapSurvival's doubling defect
+// 2 log Z(t) − log Z(2t) of the mode cut at N quanta; over the primes 2 log ζ(2σ) − log ζ(4σ)
+PR.filter(p => p < 100).forEach(p => $('fp').add(new Option(p, p))); $('fp').value = 2;
+const lcoth = x => Math.log(Math.cosh(x) / Math.sinh(x));
+function drawDef(){ const p = +$('fp').value, s = +$('fs').value, x = s * Math.log(p), r = p ** -s, T = 2 * Math.PI; $('fsv').textContent = s.toFixed(2);
+  const D = [], G = [], A = []; for (let i = 0; i <= 300; i++){ const t = .02 + 1.48 * i / 300; D.push([t, Math.min(4.2, lcoth(t * Math.log(p)))]); G.push([t, 1 - p ** -t]); if (t > .515) A.push([t, Math.min(4.2, 2 * Math.log(zeta(2 * t)) - Math.log(zeta(4 * t)))]); }
+  plot($('dfc'), {aria: 'the defect and the gap of a prime density against sigma', x: {min: 0, max: 1.5, label: 'σ'}, y: {min: 0, max: 4.2, label: 'value'}, series: [{pts: [[.5, 0], [.5, 4.2]], line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: A, line: true, r: 0, dash: true, color: 'var(--s4)'}, {pts: G, line: true, r: 0, dash: true, color: 'var(--s3)'}, {pts: D, line: true, r: 0, color: 'var(--s1)'}, {pts: [[s, lcoth(x), `log coth(σ log ${p}) = ${lcoth(x).toFixed(4)}`]], r: 5, color: 'var(--s2)'}]});
+  $('dfk').innerHTML = [['s1', 'the defect of the prime'], ['s3', 'the gap over 2π'], ['s4', 'the defect of all the primes']].map(([k, t]) => `<span><svg viewBox="0 0 12 12"><rect y="4" width="12" height="4" rx="2" fill="var(--${k})"/></svg>${t}</span>`).join('');
+  const a = CV[1].a[p], t0 = Math.acos(a / Math.sqrt(p) / 2), pur = simpson(y => pois(r, y - t0) ** 2, 0, T, 4000) / T, Zb = b => 1 / (1 - p ** -b), bose = 2 * Math.log(Zb(2 * s)) - Math.log(Zb(4 * s));
+  const Zn = (b, N) => { let z = 0; for (let n = 0; n <= N; n++) z += Math.exp(-b * n * Math.log(p)); return z; }, gs = 2 * Math.log(Zn(2 * s, 60)) - Math.log(Zn(4 * s, 60));
+  let sp = 0; PR.forEach(q => { sp += lcoth(s * Math.log(q)); }); const zf = s > .5 ? 2 * Math.log(zeta(2 * s)) - Math.log(zeta(4 * s)) : NaN;
+  $('dff').dataset.err = Math.max(Math.abs(pur - Math.cosh(x) / Math.sinh(x)), Math.abs(bose - lcoth(x)), Math.abs(gs - lcoth(x)));
+  $('dff').innerHTML = `<div class="kv"><span>∫ρ²/2π, the curve of conductor 37 at ${p}</span><b>${pur.toFixed(6)}</b><span>coth(σ log ${p})</span><b>${(Math.cosh(x) / Math.sinh(x)).toFixed(6)}</b><span>2 log Z_p(2σ) − log Z_p(4σ)</span><b>${bose.toFixed(6)}</b><span>GapSurvival's doubling defect, 60 quanta</span><b>${gs.toFixed(6)}</b><span>Σ over primes ≤ 5000 of log coth</span><b>${sp.toFixed(5)}</b><span>2 log ζ(2σ) − log ζ(4σ)</span><b>${s > .5 ? zf.toFixed(5) + (s < .9 ? ' (the primes past 5000 still count)' : '') : 'no value: σ ≤ ½'}</b><span>the gap 2π(1 − p^−σ)</span><b>${(T * (1 - r)).toFixed(4)}</b></div>`; }
+['fp', 'fs'].forEach(i => $(i).addEventListener('input', drawDef));
+drawDen(); drawLeg(); drawOne(); drawCvs(); drawDef();
 '''
 
 
@@ -244,7 +271,7 @@ def main():
     code['__CLS__'] = N.block(CJ, 'def classDensity')
     code['__QCL__'] = N.statement(CJ, 'theorem qDensity_class ')
     need(DFB, 'def pairZ (r : ℝ) (w : ℂ) : ℂ := 1 / (1 - 2 * (r : ℂ) * Complex.cosh w + (r : ℂ) ^ 2)', 'poissonK (Real.exp (-ε)) φ = Real.sinh ε / (Real.cosh ε - Real.cos φ)')
-    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':
