@@ -106,6 +106,9 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    - The modes of light and of a Weyl fermion on the three-sphere, counted from their field equations: `2((l + 1)² − 1)` and `2((l + 3/2)² − ¼)`
      (`RH.RadiationEntropy.light_count`, `fermion_count`).
    - A de Sitter minimum of an eleven-field potential of M-theory, located by interval certificates (`RH.ReferenceWell.exists_deSitter_minimum`).
+   - Turok's free boundary condition holds for a Kasner power law exactly when `p = 0` or `Σ pᵢ > 1`, so it fails at every epoch of the BKL billiard
+     (`RH.FreeBoundary.kasner_free_iff`, `epoch_not_free`); the BKL map reproduces Hartnoll and Zhiboedov's Table 1 of the veiled singularity from its
+     second row (`RH.VeiledTable.table_one`).
    - Gauss's linking integral of two closed curves is a whole number, also with corners; it jumps by one when the curves cross cleanly, and it is half the
      signed crossings of a drawing; any two circles of Hopf's fibration link once (`RH.HopfLink.gauss_whole`, `RH.HopfLink.Crossing.jump`,
      `RH.HopfLink.crossing_half`, `RH.HopfLink.hopf_linked`).
@@ -130,8 +133,21 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      ground state of all of them is at `σ = ½` (`RH.DensityFabric.curve_density_product`, `ground_state_at_critical_line`);
    - a black hole in anti-de Sitter space held at a temperature remembers its phase exactly on the band between Ramanujan's bound and the trivial
      eigenvalue (`RH.Hysteresis.band_eq`);
-   - the horizon equation of the anti-de Sitter black hole is a Hecke factor in every dimension, and Cardy's entropy of a prime's hole is a quarter of
-     its horizon area (`RH.HorizonHecke.horizon_is_hecke_factor`, `RH.FabricEntropy.cardy_eq_area`);
+   - the black hole of a prime, the Kerr hole of mass `λ/4` and spin `√q/2`, has the step's thermodynamics: Cardy's entropy is a quarter of its horizon
+     area, and the entropies of its two horizons multiply to `(2πJ)²` because the two Frobenius roots multiply to `q` (`RH.FabricEntropy.cardy_eq_area`,
+     `entropy_product`); for the photon's hole, `2π` times its two Kerr/CFT temperatures are `cosh` and `sinh` of the step's rapidity
+     (`RH.KerrCFT.photon_temps`); the horizon equation of the anti-de Sitter hole is a Hecke factor in every dimension, with a first law in every
+     dimension (`RH.HorizonHecke.horizon_is_hecke_factor`, `RH.HawkingRungs.first_law_high`); its gas of primes condenses exactly on the edges of the
+     band (`RH.Hysteresis.gas_condenses_at_barrier`, `onset_in_band_iff`), and the gas's neutral channel is a Bose gas of photons
+     (`RH.DensityFabric.neutral_is_bose`);
+   - heat, entropy, the gap and the area law are one inequality: Gibbs's inequality for the quantised lattice at every number of points, with the
+     partition function the gap is read from, and the lattice's first law, the flip being the energy (`RH.GravityLaw.RootIILimit.flipEntropy_le`,
+     `thermZ_eq`, `gowdy_first_law`);
+   - the walk between `E₈ ⊕ E₈` and `D₁₆⁺` has one vacuum and a gap at every prime (`RH.D16Rung.massGap_lattices_every_prime`); at every rank `8k`
+     and every prime, the numerator of Siegel's mass divides the cusp determinant of every balanced shtuka (`RH.ShtukaMassLaw.shtuka_mass_law`); three
+     copies of `E₈` glued by the fivefold turn give an even unimodular rootless lattice of rank 24, isometric to Turyn's Leech lattice
+     (`RH.InversionPath.leech_from_fivefold_turn`, `RH.LeechIsometry.gluings_isometric`);
+   - OpenAI's and Alpöge's proofs charge the same price: the width of OpenAI's flat tensors is Alpöge's `w844658` (`RH.PictureJoins.width_eq_w844658`);
    - Wilson loops of the four-dimensional lattice are bounded by a power of the share of a hole's energy the Penrose process can mine, at every coupling,
      for every gauge group whose centre contains `−1` (`RH.PenroseProcess.wilson_le_mined'`).
 9. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
