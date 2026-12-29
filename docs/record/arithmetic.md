@@ -26,76 +26,79 @@ Drawn on the site: [Birch and Swinnerton-Dyer](https://latticedefect.github.io/u
 
 ## The rank is a density functional
 
-In chemistry, Hohenberg and Kohn's theorem says the density of the electrons
-fixes the whole system. Here each prime has a density, and the densities of the primes fix an odd Hecke wave that
-satisfies Ramanujan's bound at every prime (`RH.DensityFunctional.hohenberg_kohn`); the `L`-function of such a wave
-is, for `σ > 1`, `ζ(2σ)` times one functional of them (`wave_functional`); and the rank of an elliptic curve over ℚ
-is minus the residue, at the centre, of the excess of its densities, with no hypothesis
-(`rank_density_curve_unconditional`). **The density, the chemical potential and the fabric's hole are one formula**
-(`RH.DensityFabric`): the density of a prime is the tree's charged gas at the imaginary potential `i(θ − θ_p)`
-(`density_pairZ`, `density_charge`), and it is `S_R/(S_L − 2πJ cos(θ − θ_p))` for the fabric's hole of
-`p^{σ+½} + p^{½−σ}` (`density_fabric`). The gas's mean charge at a real potential is the same ratio of temperatures
-(`meanCharge_temps`). Under Ramanujan's bound the gap never closes off the critical line (`gap_pos_of_ramanujan`).
-At a real potential, Mermin's minimum principle holds, and its minimum is `log F′(ρ) − (d − 3) log ρ`, `F′` the
-force of the hole's off-shell free energy (`mermin_fabric`). A tempered gas condenses only on the critical line: its
-Euler factor vanishes on the real axis only at `s = ½` (`tempered_real_zero_iff`), against `|s − ½| log q = |m|` for
-a real potential (`real_potential_zero_iff`). There the density is a delta at `θ_p` (`density_tendsto_delta`), and
-the energy's hole is extremal (`extremal_at_line`). **The product of the densities over all the primes vanishes at
-the centre to order `rank + 1`**: for every elliptic curve over ℚ, with no hypothesis, every meromorphic
-continuation of `∏_p ρ_p(0)` from `σ > 1` has a zero of order exactly `rank E(ℚ) + 1` at `σ = ½`
-(`curve_density_product`; the `+1` is the pole of `ζ(2σ)`). For an odd Hecke wave within Ramanujan's bound at every
-prime the order is `waveRank + 1 ≥ 2` (`wave_density_product`). At `σ → 0` the joint law of the angles of all the
-primes, a probability measure on the torus `∏_p S¹`, **converges weakly to the point mass at the wave's Satake
-point** (`jointLaw_tendsto_dirac`, against every bounded continuous function on `ℂ^ℙ`).
+In chemistry, Hohenberg and Kohn's theorem says the density of the electrons fixes the whole system. Here each prime
+has a density, and the densities of the primes fix an odd Hecke wave that satisfies Ramanujan's bound at every prime
+(`RH.DensityFunctional.hohenberg_kohn`); the `L`-function of such a wave is, for `σ > 1`, `ζ(2σ)` times one functional
+of them (`wave_functional`); and the rank of an elliptic curve over ℚ is minus the residue, at the centre, of the
+excess of its densities, with no hypothesis (`rank_density_curve_unconditional`).
+
+**The density, the chemical potential and the fabric's hole are one formula** (`RH.DensityFabric`): the density of a
+prime is the tree's charged gas at the imaginary potential `i(θ − θ_p)` (`density_pairZ`, `density_charge`), and it is
+`S_R/(S_L − 2πJ cos(θ − θ_p))` for the fabric's hole of `p^{σ+½} + p^{½−σ}` (`density_fabric`). The gas's mean charge
+at a real potential is the same ratio of temperatures (`meanCharge_temps`). Under Ramanujan's bound the gap never
+closes off the critical line (`gap_pos_of_ramanujan`). At a real potential, Mermin's minimum principle holds, and its
+minimum is `log F′(ρ) − (d − 3) log ρ`, `F′` the force of the hole's off-shell free energy (`mermin_fabric`). A
+tempered gas condenses only on the critical line: its Euler factor vanishes on the real axis only at `s = ½`
+(`tempered_real_zero_iff`), against `|s − ½| log q = |m|` for a real potential (`real_potential_zero_iff`). There the
+density is a delta at `θ_p` (`density_tendsto_delta`), and the energy's hole is extremal (`extremal_at_line`).
+
+**The product of the densities over all the primes vanishes at the centre to order `rank + 1`**: for every elliptic
+curve over ℚ, with no hypothesis, every meromorphic continuation of `∏_p ρ_p(0)` from `σ > 1` has a zero of order
+exactly `rank E(ℚ) + 1` at `σ = ½` (`curve_density_product`; the `+1` is the pole of `ζ(2σ)`). For an odd Hecke wave
+within Ramanujan's bound at every prime the order is `waveRank + 1 ≥ 2` (`wave_density_product`). At `σ → 0` the joint
+law of the angles of all the primes, a probability measure on the torus `∏_p S¹`, **converges weakly to the point mass
+at the wave's Satake point** (`jointLaw_tendsto_dirac`, against every bounded continuous function on `ℂ^ℙ`).
 
 ## A right triangle of area `n`
 
-Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with
-rational sides, with no hypothesis (`RH.CongruentNumber.isCongruent_of_mod_eight`). The proof is the dictionary run
-forwards. The curve `y² = x³ − n²x` is the twist of `y² = x³ − x`, or of `y² = x³ − 4x`, by a quadratic character,
-and the twist multiplies the sign of the functional equation by `χ(−N)` (`twistF_fricke`, `isCompletion_of_cusp`,
-`twistAtlas_poly`). The sign is `(−1)` to the rank (`sign_eq_neg_one_pow_rank`). In those three classes the sign is
-`−1`, so the rank is odd and there is a point of infinite order (`exists_infinite_order_of_sign`), and that point is
-the triangle. The signs of the base curves are fixed by descent: Fermat's proof that 1 is not such an area, and the
-same for 2, 3 and 10 (`not_isCongruent_one`, `not_isCongruent_two`, `not_isCongruent_three`, `not_isCongruent_ten`).
-In the classes `1, 2, 3 mod 8` the sign is `+1` and parity does not decide; descent settles families, for example
-that no prime `p ≡ 3 mod 8` is such an area (`not_isCongruent_prime`). In the dictionary's words the sign is the
-parity of the wave under the exchange of the two horizons: the triangle exists because the wave of its curve is odd
-under that exchange.
+Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis
+(`RH.CongruentNumber.isCongruent_of_mod_eight`). The proof is the dictionary run forwards. The curve `y² = x³ − n²x`
+is the twist of `y² = x³ − x`, or of `y² = x³ − 4x`, by a quadratic character, and the twist multiplies the sign of
+the functional equation by `χ(−N)` (`twistF_fricke`, `isCompletion_of_cusp`, `twistAtlas_poly`). The sign is `(−1)` to
+the rank (`sign_eq_neg_one_pow_rank`). In those three classes the sign is `−1`, so the rank is odd and there is a
+point of infinite order (`exists_infinite_order_of_sign`), and that point is the triangle. The signs of the base
+curves are fixed by descent: Fermat's proof that 1 is not such an area, and the same for 2, 3 and 10
+(`not_isCongruent_one`, `not_isCongruent_two`, `not_isCongruent_three`, `not_isCongruent_ten`). In the classes
+`1, 2, 3 mod 8` the sign is `+1` and parity does not decide; descent settles families, for example that no prime
+`p ≡ 3 mod 8` is such an area (`not_isCongruent_prime`). In the dictionary's words the sign is the parity of the wave
+under the exchange of the two horizons: the triangle exists because the wave of its curve is odd under that exchange.
 
 ## The congruent number problem is a genus with two classes
 
-A positive integer `n` is the area of such a triangle
-exactly when `L(y² = x³ − n²x, 1) = 0`, with no hypothesis (`isCongruent_iff_curveL_eq_zero`). Tunnell's criterion
-replaces the `L`-value by a count: for odd squarefree `n`, that `x² + 2y² + 8z² = n` has exactly twice as many
-solutions as `x² + 2y² + 32z² = n`, and a like count for even `n`. It is a theorem here for every squarefree
-`n ≡ 5, 6, 7 mod 8`, where both sides are true, and at every prime `p ≡ 3 mod 8`, where both are false
-(`isCongruent_iff_tunnellCondition_of_mod_eight`, `isCongruent_iff_tunnellCondition_of_prime`), and for all
-squarefree `n` it is equivalent to one open statement, the vanishing half of Tunnell's formula, which is needed only
-in the classes `1, 2, 3` (`tunnellVanishing_iff`, `tunnellVanishing_iff_classes`). Tunnell's coefficient is half the
-difference between the counts of two lattices of rank 3 (`two_mul_coeff_tunnellSeries_genus`), and by a computation
-in Sage those two are the whole genus. The step on such a lattice is Kneser's: summed over the neighbours at an odd
-prime `p` that does not divide the form, the counts are `r(p²n) + χ(−abc·n) r(n) + p·r(n/p²)`, Eichler's relation,
-which is Hecke's operator at half-integral weight (`sum_nbrCount`, each neighbour counted `p − 1` times). So the
-arithmetic is in the difference between two classes of one genus, as `691 t(p)` is at rank 16 between `E8 ⊕ E8` and
-`D16⁺`. One theorem serves both genera with two classes: whenever the two rows of neighbour counts have one sum, the
-difference of the classes is an eigenvector of the step, with eigenvalue the row sum less the two cross counts
-(`two_class_eigen`). At rank 16 that eigenvalue is `N − 691 t(p)` at every prime (`rank16_difference`). At rank 3
-the difference is twice Tunnell's form, and it is an eigenvector of `T(9)` with eigenvalue `0 = a₃` of
-`y² = x³ − x`, with nothing assumed (`tunnell_eigen_three`: the four 3-neighbours of each class found and
-certified); at every other odd prime it is one finite check of the neighbours (`tunnell_difference`,
-`TunnellNeighbours`). Certificates for every odd prime up to 17 give `GenusHeckeEigen` there with nothing assumed
+A positive integer `n` is the area of such a triangle exactly when `L(y² = x³ − n²x, 1) = 0`, with no hypothesis
+(`isCongruent_iff_curveL_eq_zero`). Tunnell's criterion replaces the `L`-value by a count: for odd squarefree `n`,
+that `x² + 2y² + 8z² = n` has exactly twice as many solutions as `x² + 2y² + 32z² = n`, and a like count for even `n`.
+It is a theorem here for every squarefree `n ≡ 5, 6, 7 mod 8`, where both sides are true, and at every prime
+`p ≡ 3 mod 8`, where both are false (`isCongruent_iff_tunnellCondition_of_mod_eight`,
+`isCongruent_iff_tunnellCondition_of_prime`), and for all squarefree `n` it is equivalent to one open statement, the
+vanishing half of Tunnell's formula, which is needed only in the classes `1, 2, 3` (`tunnellVanishing_iff`,
+`tunnellVanishing_iff_classes`). Tunnell's coefficient is half the difference between the counts of two lattices of
+rank 3 (`two_mul_coeff_tunnellSeries_genus`), and by a computation in Sage those two are the whole genus.
+
+The step on such a lattice is Kneser's: summed over the neighbours at an odd prime `p` that does not divide the form,
+the counts are `r(p²n) + χ(−abc·n) r(n) + p·r(n/p²)`, Eichler's relation, which is Hecke's operator at half-integral
+weight (`sum_nbrCount`, each neighbour counted `p − 1` times). So the arithmetic is in the difference between two
+classes of one genus, as `691 t(p)` is at rank 16 between `E8 ⊕ E8` and `D16⁺`. One theorem serves both genera with
+two classes: whenever the two rows of neighbour counts have one sum, the difference of the classes is an eigenvector
+of the step, with eigenvalue the row sum less the two cross counts (`two_class_eigen`). At rank 16 that eigenvalue is
+`N − 691 t(p)` at every prime (`rank16_difference`). At rank 3 the difference is twice Tunnell's form, and it is an
+eigenvector of `T(9)` with eigenvalue `0 = a₃` of `y² = x³ − x`, with nothing assumed (`tunnell_eigen_three`: the four
+3-neighbours of each class found and certified); at every other odd prime it is one finite check of the neighbours
+(`tunnell_difference`, `TunnellNeighbours`).
+
+Certificates for every odd prime up to 17 give `GenusHeckeEigen` there with nothing assumed
 (`genusHeckeEigen_le_seventeen`). Not proved: the primes above 17, and the formula for the `L`-value
 (`GenusRatioFormula`), from which the full criterion follows (`isCongruent_iff_tunnellCondition_of_genusRatio`). The
 curves' Frobenius sits on the first rung of the code tower: over every finite field of odd order `q ≡ 1 mod 4` the
 trace of `y² = x³ − d²x` is `2 Re π` for a Gaussian integer `π` of norm `q`, a vector of `ℤ²`, so
-`1 − aX + qX² = (1 − πX)(1 − π̄X)` (`congruent_frobenius`, `frobenius_in_rung_one`); for `q ≡ 3 mod 4` it is `0`.
-For `y² = x³ − x` eight divides the number of points, and at a prime `q` that fixes which leg of `q = A² + B²` the
-trace is and with which sign (`eight_dvd_card`, `frobenius_pinned`): at `p = 13` it is 6 (`trace_thirteen`). For
-`y² = x³ − d²x` the sign is multiplied by the character of `d` (`congruent_trace_zmod`). Put on the `SU(2)` torus as
-a turn, the Frobenius has the Higgs mass `4 − a²/q = 4B²/q`, which is `0` or at least `16/q`; at a prime it is never
-`0`, at 13 it is the floor `16/13`, and for `q ≡ 3 mod 4` the turn is the vortex, of mass 4 (`frob_mass_eq_sq`,
-`frob_mass_dichotomy`, `frob_mass_thirteen`, `frob_vortex`).
+`1 − aX + qX² = (1 − πX)(1 − π̄X)` (`congruent_frobenius`, `frobenius_in_rung_one`); for `q ≡ 3 mod 4` it is `0`. For
+`y² = x³ − x` eight divides the number of points, and at a prime `q` that fixes which leg of `q = A² + B²` the trace
+is and with which sign (`eight_dvd_card`, `frobenius_pinned`): at `p = 13` it is 6 (`trace_thirteen`). For
+`y² = x³ − d²x` the sign is multiplied by the character of `d` (`congruent_trace_zmod`).
+
+Put on the `SU(2)` torus as a turn, the Frobenius has the Higgs mass `4 − a²/q = 4B²/q`, which is `0` or at least
+`16/q`; at a prime it is never `0`, at 13 it is the floor `16/13`, and for `q ≡ 3 mod 4` the turn is the vortex, of
+mass 4 (`frob_mass_eq_sq`, `frob_mass_dichotomy`, `frob_mass_thirteen`, `frob_vortex`).
 
 ## abc over every number field, and two routes to it
 
@@ -109,139 +112,144 @@ order of `L(E, s)` at `s = 1` (`RH.FourRows.integralPoints_le_of_abc`,
 `RH.InputJoins.MordellWeilInput.integralPoints_le_order_bsd`). OpenAI's proof gives a second route, from its finite
 obstruction through its one-target criterion: abc over every number field follows from one named construction,
 `NFProbes` (`uniformImpl_of_probes`), which is OpenAI's own at `ℚ`, where the chain closes (`rat_probes`,
-`relativeAbc_rat`). At an imaginary quadratic field the construction is rebuilt over the field's integers with the
-discriminant to the power 201 (`NFProbesOnePlace 201`); its seven steps compile (`exists_triple_small`,
-`exists_frame`, `exists_replacement`, `frame_fits`) and assemble (`probesOnePlace_201`), so OpenAI's method alone
-gives abc over every imaginary quadratic field, with `(1 + log |disc F|)^201`
-(`RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`), and over every field with one infinite place
-(`relativeAbc_onePlace_201`): a second proof there, independent of Alpöge's. The power is set by one size fact: an
-integer `β` of the field outside `ℤ` has `|disc F| + Tr(β)² ≤ 4 N(β)`, so it is never smaller than `√|disc F|/2`
-(`abs_discr_add_trace_sq_le`). Alpöge's proof is linear in `log |disc F|` at every degree; OpenAI's forms, by an
-argument on paper, need a power above 200.
+`relativeAbc_rat`).
+
+At an imaginary quadratic field the construction is rebuilt over the field's integers with the discriminant to the
+power 201 (`NFProbesOnePlace 201`); its seven steps compile (`exists_triple_small`, `exists_frame`,
+`exists_replacement`, `frame_fits`) and assemble (`probesOnePlace_201`), so OpenAI's method alone gives abc over every
+imaginary quadratic field, with `(1 + log |disc F|)^201` (`RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`), and over
+every field with one infinite place (`relativeAbc_onePlace_201`): a second proof there, independent of Alpöge's. The
+power is set by one size fact: an integer `β` of the field outside `ℤ` has `|disc F| + Tr(β)² ≤ 4 N(β)`, so it is
+never smaller than `√|disc F|/2` (`abs_discr_add_trace_sq_le`). Alpöge's proof is linear in `log |disc F|` at every
+degree; OpenAI's forms, by an argument on paper, need a power above 200.
 
 ## The `L`-series of an elliptic curve, from its primes
 
-Mathlib's `L`-series of an elliptic curve over ℚ is the
-product of its local factors (`hasProd_localFactor_lSeries`); every curve is presented by the densities of its primes
-(`exists_presentation`); and the logarithmic derivative of the Euler product is minus the sum over the primes of
-`log p` times the excess of each prime's density (`hasDerivAt_logL`, `logDeriv_density`).
+Mathlib's `L`-series of an elliptic curve over ℚ is the product of its local factors (`hasProd_localFactor_lSeries`);
+every curve is presented by the densities of its primes (`exists_presentation`); and the logarithmic derivative of the
+Euler product is minus the sum over the primes of `log p` times the excess of each prime's density (`hasDerivAt_logL`,
+`logDeriv_density`).
 
 ## Birch and Swinnerton-Dyer on the shtuka
 
-The savings of OpenAI's rank proof at all the primes are one change of
-the lattice `ℤ²`, balanced with infinity as a place exactly at the scale `1/N` (`quotInf_balancedInf_iff`). Its moduli
-is the points of the curve modulo `p`, glued by the graph of Frobenius, so the proof's local model is a shtuka with one
-leg at `p` whose Frobenius is the curve's own (`frobShtuka`, `frobModuli_pointFrobeniusAt`). The intersection numbers
-of the graphs of Frobenius are the traces of its Hecke powers (`trace_heckeOp_pow`), and Hasse's bound `a² ≤ 4p` is the
-positivity of those graphs (`ramanujan_iff_graphPositive`).
+The savings of OpenAI's rank proof at all the primes are one change of the lattice `ℤ²`, balanced with infinity as a
+place exactly at the scale `1/N` (`quotInf_balancedInf_iff`). Its moduli is the points of the curve modulo `p`, glued
+by the graph of Frobenius, so the proof's local model is a shtuka with one leg at `p` whose Frobenius is the curve's
+own (`frobShtuka`, `frobModuli_pointFrobeniusAt`). The intersection numbers of the graphs of Frobenius are the traces
+of its Hecke powers (`trace_heckeOp_pow`), and Hasse's bound `a² ≤ 4p` is the positivity of those graphs
+(`ramanujan_iff_graphPositive`).
 
 ## Beal on the shtuka
 
-A flag of OpenAI's proof of Beal is a one-leg change of the lattice `ℤ²`, and fitting a flag
-is lying in its lattice (`flagMod_degChange`, `fits_mem`). Beal's conjugation branch inverts a Satake ratio exactly
-when the Riemann hypothesis holds for that Euler factor (`conj_inv_ratio_iff_local_rh`). Deligne's bound for `Δ` is
-that local Riemann hypothesis at every prime (`deligneBound_iff_local_rh`), and Lehmer's conjecture `τ(p) ≠ 0` is
-the one residue class `p ≡ −1 mod 691` (`lehmerTau_iff_class`). With congruences for `τ` proved here from
-Ramanujan's three differential equations in `ℤ[[q]]` (`theta_e2Z`), at every `n` modulo `3⁴`, `5³` and 7, and modulo
-`2¹¹`, `3⁷` and `7²` after multiplying by `n⁴`, `n³(n − 1)` and `n(n³ − 1)` (`tauZ_mod81`, `tauZ_mod125`,
-`tauZ_mod2048`, `tauZ_mod2187`, `tauZ_mod49`), a zero of `τ` at a prime is confined to three residue classes modulo
+A flag of OpenAI's proof of Beal is a one-leg change of the lattice `ℤ²`, and fitting a flag is lying in its lattice
+(`flagMod_degChange`, `fits_mem`). Beal's conjugation branch inverts a Satake ratio exactly when the Riemann
+hypothesis holds for that Euler factor (`conj_inv_ratio_iff_local_rh`). Deligne's bound for `Δ` is that local Riemann
+hypothesis at every prime (`deligneBound_iff_local_rh`), and Lehmer's conjecture `τ(p) ≠ 0` is the one residue class
+`p ≡ −1 mod 691` (`lehmerTau_iff_class`). With congruences for `τ` proved here from Ramanujan's three differential
+equations in `ℤ[[q]]` (`theta_e2Z`), at every `n` modulo `3⁴`, `5³` and 7, and modulo `2¹¹`, `3⁷` and `7²` after
+multiplying by `n⁴`, `n³(n − 1)` and `n(n³ − 1)` (`tauZ_mod81`, `tauZ_mod125`, `tauZ_mod2048`, `tauZ_mod2187`,
+`tauZ_mod49`), a zero of `τ` at a prime is confined to three residue classes modulo
 `18956706048000 = 2¹¹·3⁷·5³·7²·691` (`lehmerTau_iff_residual2187`), and those classes hold no prime below
-`113740236287999` (`lehmer_lt_113740236287999`). Kolberg's congruence is proved the same way, from Ramanujan's
-equations: `2¹⁹ ∣ M(n)(τ(n) − F(n))` for every `n`, with `M(x) = x⁵(x − 4)(x − 1)²(x − 3)(x − 5)` and `F` a
-combination of divisor sums (`tauZ_kolberg_mod`), so `τ(n) ≡ 705 σ₁₁(n) mod 2¹⁴` on `n ≡ 7 mod 8` (`kolberg705`) and
-a zero at a prime forces `p ≡ −1 mod 2¹⁴` (`tau_zero_mod16384`). The classes, now modulo
-`151653648384000 = 2¹⁴·3⁷·5³·7²·691`, hold no prime below `396156469247999`: Lehmer's statement holds for every
-prime below `3.96 × 10¹⁴`, from the congruences alone, with no value of `τ` computed (`lehmer_lt_396156469247999`).
-The same powers of 2 come from the Leech lattice: its shells split into the octad count and two sheets
-(`golayShell_sheets`), `τ(n) ≡ σ₁₁(n) − 600 C(n) mod 2¹¹` at odd `n` with `C(n)` the octad count
-(`tau_octad_mod2048`), `τ(m)` is a signed count of tetrad vectors of `ℤ²⁴` (`tau_tetrad`), and Kolberg's congruence
-is a statement about the shells (`kolberg705_iff_shells`). And Lehmer's statement sits at the centre of the band: a
-real matrix of determinant 1 squares to `−1` exactly when its trace is `0`, the step of `Δ` at `p` has the trace
-`τ(p)/p^{11/2}`, so Lehmer's statement is that no prime step of `Δ` is a quarter turn, and the boost
-`τ(p)²/(4p¹¹) − 1` never takes its least value `−1` (`sq_eq_neg_one_iff_trace`, `lehmerTau_iff_no_quarter_turn`,
-`lehmerTau_iff_boost`); with Deligne's bound it is `|τ(p)| = 2p^{11/2}/cosh u` for a finite real rapidity `u`
-(`deligne_lehmer_iff_rapidity`). The file calls these Lehmer's statement in other words; the placement is new.
+`113740236287999` (`lehmer_lt_113740236287999`).
+
+Kolberg's congruence is proved the same way, from Ramanujan's equations: `2¹⁹ ∣ M(n)(τ(n) − F(n))` for every `n`, with
+`M(x) = x⁵(x − 4)(x − 1)²(x − 3)(x − 5)` and `F` a combination of divisor sums (`tauZ_kolberg_mod`), so
+`τ(n) ≡ 705 σ₁₁(n) mod 2¹⁴` on `n ≡ 7 mod 8` (`kolberg705`) and a zero at a prime forces `p ≡ −1 mod 2¹⁴`
+(`tau_zero_mod16384`). The classes, now modulo `151653648384000 = 2¹⁴·3⁷·5³·7²·691`, hold no prime below
+`396156469247999`: Lehmer's statement holds for every prime below `3.96 × 10¹⁴`, from the congruences alone, with no
+value of `τ` computed (`lehmer_lt_396156469247999`). The same powers of 2 come from the Leech lattice: its shells
+split into the octad count and two sheets (`golayShell_sheets`), `τ(n) ≡ σ₁₁(n) − 600 C(n) mod 2¹¹` at odd `n` with
+`C(n)` the octad count (`tau_octad_mod2048`), `τ(m)` is a signed count of tetrad vectors of `ℤ²⁴` (`tau_tetrad`), and
+Kolberg's congruence is a statement about the shells (`kolberg705_iff_shells`).
+
+And Lehmer's statement sits at the centre of the band: a real matrix of determinant 1 squares to `−1` exactly when its
+trace is `0`, the step of `Δ` at `p` has the trace `τ(p)/p^{11/2}`, so Lehmer's statement is that no prime step of `Δ`
+is a quarter turn, and the boost `τ(p)²/(4p¹¹) − 1` never takes its least value `−1` (`sq_eq_neg_one_iff_trace`,
+`lehmerTau_iff_no_quarter_turn`, `lehmerTau_iff_boost`); with Deligne's bound it is `|τ(p)| = 2p^{11/2}/cosh u` for a
+finite real rapidity `u` (`deligne_lehmer_iff_rapidity`). The file calls these Lehmer's statement in other words; the
+placement is new.
 
 ## The curve of discriminant −7 carries `(1 + √−7)/2`
 
-`y² = x³ − 35x − 98` has a 2-isogeny to itself: its kernel
-is `(t, 0)` with `t² + 7t + 14 = 0`, and scaling by `u² = 2 + t` brings the quotient back. The map `ω` has degree 2,
-and one point of order 2 makes its trace odd, so `ω² − ω + 2 = 0` and `2ω − 1` squares to `−7`
-(`RH.OggShtuka.exists_cm7_omega`, `exists_cm7_sqrt_neg_seven`), over every algebraically closed field where 2 is not
-zero and the curve is elliptic. So Deuring's criterion holds in both directions for `j = −3375` and `16581375`: in
-characteristic `p ≠ 2, 7` such a curve has no point of order `p` exactly when `−7` is not a square mod `p`
-(`deuring_criterion_neg3375`, `deuring_criterion_16581375`), as it did for `j = 8000, 287496, 54000`.
+`y² = x³ − 35x − 98` has a 2-isogeny to itself: its kernel is `(t, 0)` with `t² + 7t + 14 = 0`, and scaling by
+`u² = 2 + t` brings the quotient back. The map `ω` has degree 2, and one point of order 2 makes its trace odd, so
+`ω² − ω + 2 = 0` and `2ω − 1` squares to `−7` (`RH.OggShtuka.exists_cm7_omega`, `exists_cm7_sqrt_neg_seven`), over
+every algebraically closed field where 2 is not zero and the curve is elliptic. So Deuring's criterion holds in both
+directions for `j = −3375` and `16581375`: in characteristic `p ≠ 2, 7` such a curve has no point of order `p` exactly
+when `−7` is not a square mod `p` (`deuring_criterion_neg3375`, `deuring_criterion_16581375`), as it did for
+`j = 8000, 287496, 54000`.
 
 ## The inputs of the two sets of proofs, joined
 
-OpenAI's modularity theorem gives the Fermat route's first input
-as a theorem, so that route rests on Mazur and Ribet's statement alone, and `X₀(11)` is an actual instance
-(`semistableModularity`, `no_freyPackage_of_mazurRibet`, `x011_modular`). The completed Dedekind zeta function of
-every number field has Hecke's functional equation in the tree's own object, its Weil form is the sum over its
-zeros, and it is nonnegative on every window at every level (`completedDedekind_one_sub`, `explicit_formula_field`,
-`weil_nonneg_field`); at `ℚ` and `ℚ(i)` it is the Weil form the tree already had (`weilFormField_rat`,
-`weilFormField_gaussian`). The two statements of abc, OpenAI's and Alpöge's qualitative one, are one statement
-(`conjecture_iff_qualitative`). The analytic bundle of Alpöge's Zilber–Pink proof, six statements, holds with
-nothing assumed (`RH.InputJoins.ZilberPinkInput.bundle`).
+OpenAI's modularity theorem gives the Fermat route's first input as a theorem, so that route rests on Mazur and
+Ribet's statement alone, and `X₀(11)` is an actual instance (`semistableModularity`, `no_freyPackage_of_mazurRibet`,
+`x011_modular`). The completed Dedekind zeta function of every number field has Hecke's functional equation in the
+tree's own object, its Weil form is the sum over its zeros, and it is nonnegative on every window at every level
+(`completedDedekind_one_sub`, `explicit_formula_field`, `weil_nonneg_field`); at `ℚ` and `ℚ(i)` it is the Weil form
+the tree already had (`weilFormField_rat`, `weilFormField_gaussian`). The two statements of abc, OpenAI's and Alpöge's
+qualitative one, are one statement (`conjecture_iff_qualitative`). The analytic bundle of Alpöge's Zilber–Pink proof,
+six statements, holds with nothing assumed (`RH.InputJoins.ZilberPinkInput.bundle`).
 
 ## The zeta function of a curve: three proofs on three lines
 
-Build the zeta function of an elliptic curve `E` over ℚ
-the way Weil and Serre do, from the number of points of `E` mod `p` over every finite field `𝔽_{pⁿ}`. Those counts are
-`pⁿ + 1 − αⁿ − βⁿ` with `α + β = a_p`, `αβ = p`, for every `n` (`RH.CurveZeta.count_eq`): on the Fermat tree's Tate
-module the Frobenius of `𝔽_{pⁿ}` is the `n`-th power of the Frobenius of `𝔽_p` (`rep_frobN`), and the counts follow
-from its trace and determinant. So the Euler product of the counts is `ζ(s) ζ(s − 1) / L(E, s)`
-(`hasProd_zetaFactor`; at the finitely many bad primes the factor is the motive's). Its three factors are the curve's
-three cohomology groups `H⁰`, `H²`, `H¹`, and each line is placed by a different proof: Alpöge's Riemann hypothesis puts
-the zeros of `ζ(s)` on `Re s = ½` and, the same theorem shifted by one, the zeros of `ζ(s − 1)` on `Re s = 3/2`;
-OpenAI's Riemann hypothesis for `L(E, s)` puts the poles on `Re s = 1` (`zeros_on_lines`, `poles_on_line`). This is the
-consequence John Baez draws from his first post-millennium problem, reciprocity with the Grand Riemann hypothesis
-(25 December 2026), now a theorem for every elliptic curve over ℚ: for the curve's `H¹` both halves of his problem are
-theorems here, reciprocity as OpenAI's modularity and the Grand Riemann hypothesis as their Riemann hypothesis for
-`L(E, s)`. The rank statement of Birch and Swinnerton-Dyer then reads the rank off the zeta function of the curve: the
-pole at `s = 1` has order `rank E(ℚ) + 1` (`pole_one`). One correction to the statement as Baez gives it: there is also
-a simple pole at `s = 2`, at the edge of the strip of `H²`, as `s = 1` is the edge of the strip of `H⁰` (`pole_two`).
+Build the zeta function of an elliptic curve `E` over ℚ the way Weil and Serre do, from the number of points of `E`
+mod `p` over every finite field `𝔽_{pⁿ}`. Those counts are `pⁿ + 1 − αⁿ − βⁿ` with `α + β = a_p`, `αβ = p`, for every
+`n` (`RH.CurveZeta.count_eq`): on the Fermat tree's Tate module the Frobenius of `𝔽_{pⁿ}` is the `n`-th power of the
+Frobenius of `𝔽_p` (`rep_frobN`), and the counts follow from its trace and determinant. So the Euler product of the
+counts is `ζ(s) ζ(s − 1) / L(E, s)` (`hasProd_zetaFactor`; at the finitely many bad primes the factor is the
+motive's). Its three factors are the curve's three cohomology groups `H⁰`, `H²`, `H¹`, and each line is placed by a
+different proof: Alpöge's Riemann hypothesis puts the zeros of `ζ(s)` on `Re s = ½` and, the same theorem shifted by
+one, the zeros of `ζ(s − 1)` on `Re s = 3/2`; OpenAI's Riemann hypothesis for `L(E, s)` puts the poles on `Re s = 1`
+(`zeros_on_lines`, `poles_on_line`).
+
+This is the consequence John Baez draws from his first post-millennium problem, reciprocity with the Grand Riemann
+hypothesis (25 December 2026), now a theorem for every elliptic curve over ℚ: for the curve's `H¹` both halves of his
+problem are theorems here, reciprocity as OpenAI's modularity and the Grand Riemann hypothesis as their Riemann
+hypothesis for `L(E, s)`. The rank statement of Birch and Swinnerton-Dyer then reads the rank off the zeta function of
+the curve: the pole at `s = 1` has order `rank E(ℚ) + 1` (`pole_one`). One correction to the statement as Baez gives
+it: there is also a simple pole at `s = 2`, at the edge of the strip of `H²`, as `s = 1` is the edge of the strip of
+`H⁰` (`pole_two`).
 
 ## Artin representations, the corners, and curves without complex multiplication
 
-Every Euler factor of an Artin
-representation is a product over roots of unity (`eulerFactor_rung`); in dimension two, at an unramified prime, it
-is a rung on the unit circle with no photon, Ramanujan's bound at weight zero (`artin_rung_two`). The two shapes of
-OpenAI's Beal proof, the square and the hexagon, are the quarter turn and the third turn at the two corners of the
-modular table, with the orders 4 and 6 of the corners' stabilisers (`corner_order`). A curve over `ℚ` whose `j` is
-not an integer has no complex multiplication, with no hypothesis, so the Frey curve of coprime `A + B = C` has none
-as soon as an odd prime divides `ABC` (`withoutCM_of_j_not_int`, `freyAB_withoutCM`).
+Every Euler factor of an Artin representation is a product over roots of unity (`eulerFactor_rung`); in dimension two,
+at an unramified prime, it is a rung on the unit circle with no photon, Ramanujan's bound at weight zero
+(`artin_rung_two`). The two shapes of OpenAI's Beal proof, the square and the hexagon, are the quarter turn and the
+third turn at the two corners of the modular table, with the orders 4 and 6 of the corners' stabilisers
+(`corner_order`). A curve over `ℚ` whose `j` is not an integer has no complex multiplication, with no hypothesis, so
+the Frey curve of coprime `A + B = C` has none as soon as an odd prime divides `ABC` (`withoutCM_of_j_not_int`,
+`freyAB_withoutCM`).
 
 ## Thresholds, and one lemma for three bodies
 
-On a minimal model every rational point of an elliptic curve has
-height `0` or at least `c log H(E)`, one `c` for every curve (`canon_threshold`, Lang's bound through abc). The area
-of a hyperbolic triangle group is at least `π/21`, sharp at Klein's `(2, 3, 7)` (`groupArea_ge_klein`), and the same
-integrality gap `1/42` gives Hurwitz's bound `84(g − 1)` and a floor on the identity term of Selberg's formula
-(`degree_le_84`, `identityKernel_ge`). Another integrality, a whole trace and a degree that is not a square, gives
-`4p − t² ≥ 3` for an endomorphism of prime degree (`endo_disc_ge_three`). The supersingular Hecke step has the
-energy gap `(√ℓ − 1)²/(ℓ + 1)` at every prime level, the graphs grow like `p/12`, and a gap fixed per step leaves no
-continuum limit with anything in it but the vacuum (`brandt_energy_gap_every_level`, `card_ssPlaces_ge`,
-`brandt_excludes_continuum`), the same exclusion as for Yang–Mills at a coupling with a uniform gap
-(`gap_excludes_continuum`). One lemma serves the Brandt walk, the gravity lattice and Yang–Mills: the gap times the
-weight of a state off the vacuum is at most what it loses in one step (`price_of_ratio`), and for a positive step
-this is the ratio itself (`ratio_iff_price`, `uniformGap_iff_price`); with it, the Arrhenius bound on the thermal
-weight off the lowest state at every prime level (`brandt_arrhenius_every_level`). The lemma transports a gap and
-creates none. The price at every rung of the Riemann hypothesis is positive and at least `2 log 2 √n`
-(`price_at_every_rung`, `sqrt_price_at_every_rung`; its content is the Riemann hypothesis, which is proved).
+On a minimal model every rational point of an elliptic curve has height `0` or at least `c log H(E)`, one `c` for
+every curve (`canon_threshold`, Lang's bound through abc). The area of a hyperbolic triangle group is at least `π/21`,
+sharp at Klein's `(2, 3, 7)` (`groupArea_ge_klein`), and the same integrality gap `1/42` gives Hurwitz's bound
+`84(g − 1)` and a floor on the identity term of Selberg's formula (`degree_le_84`, `identityKernel_ge`). Another
+integrality, a whole trace and a degree that is not a square, gives `4p − t² ≥ 3` for an endomorphism of prime degree
+(`endo_disc_ge_three`). The supersingular Hecke step has the energy gap `(√ℓ − 1)²/(ℓ + 1)` at every prime level, the
+graphs grow like `p/12`, and a gap fixed per step leaves no continuum limit with anything in it but the vacuum
+(`brandt_energy_gap_every_level`, `card_ssPlaces_ge`, `brandt_excludes_continuum`), the same exclusion as for
+Yang–Mills at a coupling with a uniform gap (`gap_excludes_continuum`).
+
+One lemma serves the Brandt walk, the gravity lattice and Yang–Mills: the gap times the weight of a state off the
+vacuum is at most what it loses in one step (`price_of_ratio`), and for a positive step this is the ratio itself
+(`ratio_iff_price`, `uniformGap_iff_price`); with it, the Arrhenius bound on the thermal weight off the lowest state
+at every prime level (`brandt_arrhenius_every_level`). The lemma transports a gap and creates none. The price at every
+rung of the Riemann hypothesis is positive and at least `2 log 2 √n` (`price_at_every_rung`,
+`sqrt_price_at_every_rung`; its content is the Riemann hypothesis, which is proved).
 
 ## Arithmetic
 
-The Frey curve of `a + b = c` is the quotient of a two-sheeted universe by the same swap
-(`frey_is_sheet_quotient`); at a prime dividing `abc` it collapses to a node on which `P ↦ −P` is `u ↦ u⁻¹`
-(`frey_switch`, `uOf_neg`); Szpiro's inequality is the bound on how far its shtuka is from balanced
-(`frey_szpiro_legs`); and every cold price of OpenAI's proofs gives one of Alpöge's (`toFlat`); that the two are one
-engine is claim 6, not proved.
+The Frey curve of `a + b = c` is the quotient of a two-sheeted universe by the same swap (`frey_is_sheet_quotient`);
+at a prime dividing `abc` it collapses to a node on which `P ↦ −P` is `u ↦ u⁻¹` (`frey_switch`, `uOf_neg`); Szpiro's
+inequality is the bound on how far its shtuka is from balanced (`frey_szpiro_legs`); and every cold price of OpenAI's
+proofs gives one of Alpöge's (`toFlat`); that the two are one engine is claim 6, not proved.
 
 ## The Monster
 
-The primes that divide the order of the Monster group are exactly the primes at which the shtuka's
-Frobenius flip is trivial: Ogg's theorem, proved here (`RH.OggTheorem.ogg`, `dvd_monsterOrder_iff_flipTrivial`).
+The primes that divide the order of the Monster group are exactly the primes at which the shtuka's Frobenius flip is
+trivial: Ogg's theorem, proved here (`RH.OggTheorem.ogg`, `dvd_monsterOrder_iff_flipTrivial`).
 
 ## Classical theorems first proved in Lean here
 

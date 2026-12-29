@@ -25,246 +25,250 @@ Drawn on the site: [Light and matter on the networks](https://latticedefect.gith
 
 ## A mass gap at every prime level, and what a gap is
 
-The walk on the supersingular elliptic curves modulo `p` has
-a vacuum and a gap, `2√ℓ/(ℓ+1) < 1`, in the definition the Yang–Mills transfer operator uses, for every prime `p`
-and every prime `ℓ ≠ p` (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`). Between the two even unimodular
-lattices of rank 16 the gap is `691·t(p)`, proved for the lattices themselves (`RH.WittSixteen.massGap_691`), and it
-is positive at every prime (`RH.D16Rung.massGap_lattices_every_prime`). A step contracts everything off its vacuum
-by `r` exactly when it contracts the area spanned by every pair of states by `r²` (`eigen_ratio_iff_area` in
+The walk on the supersingular elliptic curves modulo `p` has a vacuum and a gap, `2√ℓ/(ℓ+1) < 1`, in the definition
+the Yang–Mills transfer operator uses, for every prime `p` and every prime `ℓ ≠ p`
+(`RH.PictureJoins.brandt_hasRatio_every_level_supplied`). Between the two even unimodular lattices of rank 16 the gap
+is `691·t(p)`, proved for the lattices themselves (`RH.WittSixteen.massGap_691`), and it is positive at every prime
+(`RH.D16Rung.massGap_lattices_every_prime`). A step contracts everything off its vacuum by `r` exactly when it
+contracts the area spanned by every pair of states by `r²` (`eigen_ratio_iff_area` in
 [GrassmannLevels](../../Vendor/Whole/Dec25/GrassmannLevels/)). The gap is a boost against a rotation:
 `(q + 1) − λ = 2√q (cosh η − cos θ)` (`RH.BoostRotation.gap_eq`).
 
 ## One root for both targets: every state above the vacuum is past extremal
 
-A step with a vacuum, read at `q`, makes a state
-of value `l` the hole of value `(q + 1) l / vac` and spin `√q/2`; the vacuum itself is the photon `q + 1`, the one state with two
-horizons (`RH.PastExtremal.Step.vacuum_two_horizons`). The root asks that every other state be in the band, no two horizons
-(`Step.Root`), or strictly, none (`Step.StrictRoot`). Three instances. Proved on the network of curves: every half-step family
-with the Ramanujan bound, so the supersingular curves of every prime level `p` with the step at every prime `ℓ ≠ p`, no hypothesis
-left (`brandt_root`, `every_level_root`). Root I's `RamanujanPetersson` is the root on the odd Hecke waves, vacuum the constant of
-value `p + 1` (`rp_iff_root`). The volume-uniform gap of the 4D `SU(N)` lattice is the strict root at one `q` in every large
-volume (`uniformGap_iff_root`), proved for `SU(2)` up to `β = 2/5` and every `SU(N)` up to `β = 1/14` (`root_two_fifths`,
-`root_fourteenth`). The two open instances restate the tree's `rp_iff_band` and `uniformGap_iff_past`; what is new is that they are
-one statement with a proved case, uniform over the primes on one side and over the volumes on the other. Not covered:
-`WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` and Root II.
+A step with a vacuum, read at `q`, makes a state of value `l` the hole of value `(q + 1) l / vac` and spin `√q/2`; the
+vacuum itself is the photon `q + 1`, the one state with two horizons (`RH.PastExtremal.Step.vacuum_two_horizons`). The
+root asks that every other state be in the band, no two horizons (`Step.Root`), or strictly, none (`Step.StrictRoot`).
+Three instances. Proved on the network of curves: every half-step family with the Ramanujan bound, so the
+supersingular curves of every prime level `p` with the step at every prime `ℓ ≠ p`, no hypothesis left (`brandt_root`,
+`every_level_root`). Root I's `RamanujanPetersson` is the root on the odd Hecke waves, vacuum the constant of value
+`p + 1` (`rp_iff_root`). The volume-uniform gap of the 4D `SU(N)` lattice is the strict root at one `q` in every large
+volume (`uniformGap_iff_root`), proved for `SU(2)` up to `β = 2/5` and every `SU(N)` up to `β = 1/14`
+(`root_two_fifths`, `root_fourteenth`). The two open instances restate the tree's `rp_iff_band` and
+`uniformGap_iff_past`; what is new is that they are one statement with a proved case, uniform over the primes on one
+side and over the volumes on the other. Not covered: `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` and Root II.
 
 ## The network's root carried over: to the lattice through one box, to the waves through closure
 
-At the coupling
-matched to `q`, one `SU(2)` link has the network's ratio `2√q/(q + 1)` by the choice of that coupling
+At the coupling matched to `q`, one `SU(2)` link has the network's ratio `2√q/(q + 1)` by the choice of that coupling
 (`RH.PastExtremal.link_is_network`); that the network is made of unit quaternions, which are SU(2), is a reading and
 not a theorem. In every volume of side at least 4 the eigenvalue of every state above the vacuum of the `SU(2)`
 lattice is then at most that ratio to the fourth power (`eigen_low`, `excited_at_network`). This is the eigenvalue
 itself, not divided by the vacuum's, so it is not yet a gap. If one box of side `L₀` is pure enough,
-`160 · low^{L₀−2} · Z(2) ≤ r^{L₀} · Z(L₀)` with `r` below the network's ratio, the lattice is a strict root at `q`
-at every side from `2L₀` (`su2_root_of_box`, `su2_root_of_orbits`). For `SU(N)`, `N ≥ 3`, and `β ≤ ½` the same holds
-with the quark's link as the ratio (`colour_root_of_orbits`, `exists_matched`); there the match is a number only,
-and the network behind it would be the definite `U(N)`, whose root is the open Hecke-root condition of
-`RH.GLnPolarized.Compact.zeros_on_line_of_unitary`. To the waves the root passes through closure: the band is
-closed, so a wave whose `λ_p` is a limit of network values at `p` is a root there, and if every wave is,
-`RamanujanPetersson` holds (`wave_root_of_network_limit`, `rp_of_network_limits`); if the network's values fill the
-band (`NetworkDense`) it is an equivalence (`rp_iff_network_limits`). They do, at every prime
-(`RH.SerreLaw.networkDense_supersingular`), so the equivalence has no hypothesis
-(`RH.SerreLaw.rp_iff_supersingular`). Open: the one-box inequality at weak coupling, and the `U(N)` network.
+`160 · low^{L₀−2} · Z(2) ≤ r^{L₀} · Z(L₀)` with `r` below the network's ratio, the lattice is a strict root at `q` at
+every side from `2L₀` (`su2_root_of_box`, `su2_root_of_orbits`). For `SU(N)`, `N ≥ 3`, and `β ≤ ½` the same holds with
+the quark's link as the ratio (`colour_root_of_orbits`, `exists_matched`); there the match is a number only, and the
+network behind it would be the definite `U(N)`, whose root is the open Hecke-root condition of
+`RH.GLnPolarized.Compact.zeros_on_line_of_unitary`.
+
+To the waves the root passes through closure: the band is closed, so a wave whose `λ_p` is a limit of network values
+at `p` is a root there, and if every wave is, `RamanujanPetersson` holds (`wave_root_of_network_limit`,
+`rp_of_network_limits`); if the network's values fill the band (`NetworkDense`) it is an equivalence
+(`rp_iff_network_limits`). They do, at every prime (`RH.SerreLaw.networkDense_supersingular`), so the equivalence has
+no hypothesis (`RH.SerreLaw.rp_iff_supersingular`). Open: the one-box inequality at weak coupling, and the `U(N)`
+network.
 
 ## The one box at the network's ratio, and the network filling the band from Serre's moments
 
-For every `SU(N)` and
-`β ≥ 0`, one box of side `L₀` with defect `u`, `80u < netRatio(q)^{L₀}`, makes every side `L ≥ 2L₀` a strict root at
-`q` (`RH.PastExtremal.root_of_box_defect`); from a condensate of fraction `1 − ε` with `160ε < netRatio(q)^{L₀}`,
-the same and the volume-uniform gap (`root_of_condensed_box`, `uniformGap_of_condensed_at`; at the matched coupling
-of `SU(2)` with the excitations bounded by the network, `matched_root_of_condensed_box`). As the coupling weakens
-the demand tends to `160ε < 1`, the tree's own `uniformGap_of_condensed_box`. On the waves' side, `NetworkDense`
-follows from Serre's moments (`networkDense_of_serre`): the step `√mᵢ countᵢⱼ/√mⱼ` is symmetric by Eichler's balance
-(`symStep_isHermitian`), its eigenvalues other than the vacuum's are network values (`netEig_mem`), and if their
-normalized moments tend to those of Serre's law (`RH.HeckeAngleLaw.plancherel`), Weierstrass and the law's
-positivity put a network value within any distance of every point of the band (`dense_of_moments`). So with
+For every `SU(N)` and `β ≥ 0`, one box of side `L₀` with defect `u`, `80u < netRatio(q)^{L₀}`, makes every side
+`L ≥ 2L₀` a strict root at `q` (`RH.PastExtremal.root_of_box_defect`); from a condensate of fraction `1 − ε` with
+`160ε < netRatio(q)^{L₀}`, the same and the volume-uniform gap (`root_of_condensed_box`, `uniformGap_of_condensed_at`;
+at the matched coupling of `SU(2)` with the excitations bounded by the network, `matched_root_of_condensed_box`). As
+the coupling weakens the demand tends to `160ε < 1`, the tree's own `uniformGap_of_condensed_box`. On the waves' side,
+`NetworkDense` follows from Serre's moments (`networkDense_of_serre`): the step `√mᵢ countᵢⱼ/√mⱼ` is symmetric by
+Eichler's balance (`symStep_isHermitian`), its eigenvalues other than the vacuum's are network values (`netEig_mem`),
+and if their normalized moments tend to those of Serre's law (`RH.HeckeAngleLaw.plancherel`), Weierstrass and the
+law's positivity put a network value within any distance of every point of the band (`dense_of_moments`). So with
 `SerreMoments p` at every prime, `RamanujanPetersson` holds exactly when every wave's `λ_p` is a limit of network
 values (`rp_iff_of_serre`). `SerreMoments` is proved at every prime (`serreMoments_supersingular`, below). Open: the
 condensed box at weak coupling.
 
 ## The trace of the supersingular step is bounded independently of the level
 
-At every prime level `p ≥ 5` and
-every prime `ℓ ≠ p`, the Ramanujan network that `RH.FltInputs.ramanujan_every_level` builds has
-`Σᵢ countᵢᵢ ≤ (ℓ + 1) · deg Φ_ℓ(X, X)` (`RH.PastExtremal.TraceBound.every_level_trace_le`, `trace_le`). A diagonal
-entry counts places `W` of the degeneracy roof `k(j(q), j(q^ℓ))` over `(x, x)`; each puts `j(x)` on the diagonal of
-the modular curve, `Φ_ℓ(j(x), j(x)) = 0` in characteristic `p` (`diag_root`, from the FLT body's
+At every prime level `p ≥ 5` and every prime `ℓ ≠ p`, the Ramanujan network that `RH.FltInputs.ramanujan_every_level`
+builds has `Σᵢ countᵢᵢ ≤ (ℓ + 1) · deg Φ_ℓ(X, X)` (`RH.PastExtremal.TraceBound.every_level_trace_le`, `trace_le`). A
+diagonal entry counts places `W` of the degeneracy roof `k(j(q), j(q^ℓ))` over `(x, x)`; each puts `j(x)` on the
+diagonal of the modular curve, `Φ_ℓ(j(x), j(x)) = 0` in characteristic `p` (`diag_root`, from the FLT body's
 `ModularPolynomialData.eval_jqNModC_mul_eq_zero` evaluated at `W`); the diagonal keeps its degree mod every `p`
-(`diagPoly_map_ne_zero`, its leading coefficient a unit); and at level one a supersingular place is determined by
-its `j`-value (`ss_evalAt_injOn`, from the moduli-point counts at level one). The network has about `p/12` classes,
-so the normalized trace tends to 0: the first of Serre's moments, the law's mean. The higher moments are the next
-item.
+(`diagPoly_map_ne_zero`, its leading coefficient a unit); and at level one a supersingular place is determined by its
+`j`-value (`ss_evalAt_injOn`, from the moduli-point counts at level one). The network has about `p/12` classes, so the
+normalized trace tends to 0: the first of Serre's moments, the law's mean. The higher moments are the next item.
 
 ## The Hecke relation for the modular polynomials, and Serre's law for the supersingular networks
 
-For every prime
-`ℓ` and `m ≥ 1`, `Res_Z(Φ_ℓ(X, Z), Φ_{ℓ^m}(Z, Y)) = Φ_{ℓ^{m+1}}(X, Y) · Φ_{ℓ^{m−1}}(X, Y)^c` in `ℤ[X][Y]`,
-`c = ℓ + 1` at `m = 1` and `ℓ` after (`RH.PastExtremal.HeckeRelation.resultant_eq`):
+For every prime `ℓ` and `m ≥ 1`, `Res_Z(Φ_ℓ(X, Z), Φ_{ℓ^m}(Z, Y)) = Φ_{ℓ^{m+1}}(X, Y) · Φ_{ℓ^{m−1}}(X, Y)^c` in
+`ℤ[X][Y]`, `c = ℓ + 1` at `m = 1` and `ℓ` after (`RH.PastExtremal.HeckeRelation.resultant_eq`):
 `T_ℓ T_{ℓ^m} = T_{ℓ^{m+1}} + ℓ T_{ℓ^{m−1}}` as an identity of modular polynomials. From the FLT body: `Φ_{ℓ^{m+1}}`
 divides the resultant (`ModularPolynomialData.dvd_resultant_of_mul`); at `j(q)`, sent by `q ↦ q^{ℓ^{m+1}}` into the
-cyclotomic Laurent series, every fibre splits over the cosets (`minpoly_jqN_map_eq_prod_slots`), and a level-`ℓ`
-coset followed by a level-`ℓ^m` coset is a level-`ℓ^{m+1}` coset or backtracks to a level-`ℓ^{m−1}` one
-(`HeckeCoset.compose`, three cases, Mathlib only); every `Φ_N` is irreducible (`phiIrreducible_all`), so the
-quotient is a power of `Φ_{ℓ^{m−1}}` and the degrees fix the exponent. The square levels: `Φ_N(X, X)` is a nonzero
-integer polynomial at every `N ≥ 2` (`SquareDiag.diagPoly_ne_zero`, `j(q^N) = j(ζ^{ab}q^{a²})` only at `N = 1`), so
-it keeps its degree mod every prime above its leading coefficient. On the spectral side, `SerreMoments q` follows
-from the traces of the Hecke polynomials alone (`serreMoments_of_trace`: `Tr p_k(count)/h → [k even]`, by the
-spectral theorem, the Hecke polynomials as a basis, and the vacuum's multiplicity `o(h)`), and those from bounded
-loops of the cyclic matrices `c_m` (`trace_limit_of_loops`, `p_{k+2} = c_{k+2} + p_k`); on the supersingular
-networks of every level, with `h ≥ (p − 1)/12` classes (`card_ssPlaces_ge`), `SerreMoments ℓ` holds once a loop of
-`c_m` sits at a root of `Φ_{ℓ^m}(X, X)` (`SupersingularSerre.serreMoments_of_cycDiag`). That diagonal follows from
-the relation read mod `p` on the supersingular roots: the root-multiplicity matrices
-`N_k(y, x) = mult_{j(y)} Φ_k(j(x), Y)` satisfy `N_{ℓ^m} N_ℓ = N_{ℓ^{m+1}} + c N_{ℓ^{m−1}}` (`HeckeMatrix.nmat_rel`),
-so `N_{ℓ^m}` is the cyclic matrix `c_m` of `N_ℓ` (`nmat_eq_cycMat`), and `SerreMoments ℓ` holds once the network's
-entry is the root multiplicity of `j(y)` in `Φ_ℓ(j(x), Y)` at every large level (`serreMoments_of_entryMult`,
-`cycDiag_of_entryMult`). That entry is proved (`EntryMult.entry_eq_rootMult`): along `κ(j) ⊂ κ(j, j_ℓ)`,
-`ord_W(j_ℓ − j(x))` is `e_β(W)` over `x` and `0` elsewhere, the norm formula sums it to `ord_y N(j_ℓ − j(x))`, the
-roof is `κ(j)(j_ℓ)` of degree `ℓ + 1` with minimal polynomial `Φ_ℓ(j, T)`, and `ord_y` of a polynomial in `j` is its
-root multiplicity at `j(y)`. So **Serre's law holds for the supersingular networks**
-(`EntryMult.serreMoments_supersingular`, and on the networks of every level `RH.SerreLaw.traceLimit_supersingular`):
-for every prime `ℓ`, with no hypothesis. Wired (`Dec28/SerreLaw/Joins.lean`): Eichler's trace limit
-`Tr p_k(T_ℓ)/h → [k even]` on the networks (`traceLimit_supersingular`); the closed walks
-`Tr T_ℓ^{2k}/h → ℓ + 1, (ℓ + 1)(2ℓ + 1)`, and at `ℓ = 2` the thesis's measured `87, 543` (`walks_six_two`,
-`walks_eight_two`, against `Theorem_YM2.tree_walks_q2_len*`); the Ihara zeta's closed cycles `N_m/h → 0`
-(`iharaCycles_small`: the networks' normalized Ihara zeta tends to the tree's); `NetworkDense` and
-`closure (networkVals ℓ) = band` at every prime; and the thesis's continuum limit, stated there as `True` by `rfl`,
-as a theorem: `SerreMoments q` with the closure equal to `RamanujanBand q` (`continuumLimit_genuine`, at `q = 3`
-`continuumLimit_three`). Two primes at once (`Dec28/SerreLaw/Coprime.lean`): at coprime levels the Hecke relation
-has no backtracking term, `Res_Z(Φ_M(X, Z), Φ_N(Z, Y)) = Φ_{MN}(X, Y)` over `ℤ` (`resultant_coprime`, from the FLT
-body's `dvd_resultant_of_mul` and `ψ(MN) = ψ(M)ψ(N)`). Mod `p` the roots of `Φ_{q^a}(j, Y)` at a supersingular `j`
-stay supersingular (`ss_roots_pow`), so `N_{r^b} N_{q^a} = N_{q^a r^b}` on the classes (`nmat_mul`) and
-`c_a(T_q) c_b(T_r) = N_{q^a r^b}ᵀ` on the networks (`cycMat_mul_eq`), whose trace is at most
-`ψ(q^a r^b) · deg Φ_{q^a r^b}(X, X)` at every level above the leading coefficient of that polynomial
-(`trace_nmat_le`). So for primes `q ≠ r`, `(1/h) Tr c_a(T_q) c_b(T_r) → [a = b = 0]` (`pairTrace`): walks
-alternating steps at two primes close up as on the product of the two trees. That is the content of the thesis's
-`ss_fixedPair_limit` at `q ≠ r` (its `V_{q^a}` is `c_a(T_q)`), a `sorry` there. **The joint law**
-(`Dec28/SerreLaw/JointLaw.lean`, `jointLaw`): the two steps are symmetrized by one diagonal (the FLT body's masses
-`1/w(x)` are the same at every prime) and commute, so they have an orthonormal basis of joint eigenvectors
-(`exists_joint_basis`, from Mathlib's joint eigenspaces). On it the traces are the joint moments, the cyclic
-polynomials span, and Stone–Weierstrass in two variables (`exists_ev_near`, `tendsto_of_jointLim`) gives, for every
-continuous `f`, `(1/h) Σᵢ f(λᵢ/2√q, μᵢ/2√r) → ∫∫ f(cos θ, cos φ) μ_q(θ) μ_r(φ)`. The eigenvalues at `q` and at `r`
-become independent, each with its own Plancherel law: Serre's 1997 joint equidistribution, for the supersingular
-networks. **The thesis's fixed-pair input, on the actual networks** (`Dec28/SerreLaw/FixedPair.lean`,
-`fixedPair_error`): at the thesis's own levels (the least prime `≥ j + 5`), for every two prime-power teeth
-`(q, a)`, `(r, b)`, `12/(p − 1) · Tr c_a(T_q) c_b(T_r) → q^{a−1} + q^a` if `(q, a) = (r, b)` and `→ 0` otherwise.
-That is its `ss_fixedPair_limit` (a `sorry` there), with its own `massInnerVAll` as the limit. One prime twice comes
-from the recursion `T c_b = c_{b+1} + w_b c_{b−1}` (`same_trace`: the diagonal value is the number of
-non-backtracking walks of length `a` on the tree), the normalization from the class-number formula (`ratio_tendsto`,
-`12h/(p − 1) → 1`). The thesis's consumer `finiteResidual_tendsto_cutoff_of_ssFixedPairs` has no arithmetic
-hypothesis left; its tower is a `sorry` definition, so the chain is run below on the networks in its place; the
-positivity of its residual is still open there. **The consumer, wired on the networks**
-(`Dec28/SerreLaw/TwistedGram.lean`). The one step of that chain which uses the tower,
-`TwistedVFixedPairLimit.twistedClassError_tendsto_zero_of_fixedPairs`, is ported tower-free (its Tannery lemma
+cyclotomic Laurent series, every fibre splits over the cosets (`minpoly_jqN_map_eq_prod_slots`), and a level-`ℓ` coset
+followed by a level-`ℓ^m` coset is a level-`ℓ^{m+1}` coset or backtracks to a level-`ℓ^{m−1}` one
+(`HeckeCoset.compose`, three cases, Mathlib only); every `Φ_N` is irreducible (`phiIrreducible_all`), so the quotient
+is a power of `Φ_{ℓ^{m−1}}` and the degrees fix the exponent. The square levels: `Φ_N(X, X)` is a nonzero integer
+polynomial at every `N ≥ 2` (`SquareDiag.diagPoly_ne_zero`, `j(q^N) = j(ζ^{ab}q^{a²})` only at `N = 1`), so it keeps
+its degree mod every prime above its leading coefficient.
+
+On the spectral side, `SerreMoments q` follows from the traces of the Hecke polynomials alone
+(`serreMoments_of_trace`: `Tr p_k(count)/h → [k even]`, by the spectral theorem, the Hecke polynomials as a basis, and
+the vacuum's multiplicity `o(h)`), and those from bounded loops of the cyclic matrices `c_m` (`trace_limit_of_loops`,
+`p_{k+2} = c_{k+2} + p_k`); on the supersingular networks of every level, with `h ≥ (p − 1)/12` classes
+(`card_ssPlaces_ge`), `SerreMoments ℓ` holds once a loop of `c_m` sits at a root of `Φ_{ℓ^m}(X, X)`
+(`SupersingularSerre.serreMoments_of_cycDiag`). That diagonal follows from the relation read mod `p` on the
+supersingular roots: the root-multiplicity matrices `N_k(y, x) = mult_{j(y)} Φ_k(j(x), Y)` satisfy
+`N_{ℓ^m} N_ℓ = N_{ℓ^{m+1}} + c N_{ℓ^{m−1}}` (`HeckeMatrix.nmat_rel`), so `N_{ℓ^m}` is the cyclic matrix `c_m` of `N_ℓ`
+(`nmat_eq_cycMat`), and `SerreMoments ℓ` holds once the network's entry is the root multiplicity of `j(y)` in
+`Φ_ℓ(j(x), Y)` at every large level (`serreMoments_of_entryMult`, `cycDiag_of_entryMult`).
+
+That entry is proved (`EntryMult.entry_eq_rootMult`): along `κ(j) ⊂ κ(j, j_ℓ)`, `ord_W(j_ℓ − j(x))` is `e_β(W)` over
+`x` and `0` elsewhere, the norm formula sums it to `ord_y N(j_ℓ − j(x))`, the roof is `κ(j)(j_ℓ)` of degree `ℓ + 1`
+with minimal polynomial `Φ_ℓ(j, T)`, and `ord_y` of a polynomial in `j` is its root multiplicity at `j(y)`. So
+**Serre's law holds for the supersingular networks** (`EntryMult.serreMoments_supersingular`, and on the networks of
+every level `RH.SerreLaw.traceLimit_supersingular`): for every prime `ℓ`, with no hypothesis.
+
+Wired (`Dec28/SerreLaw/Joins.lean`): Eichler's trace limit `Tr p_k(T_ℓ)/h → [k even]` on the networks
+(`traceLimit_supersingular`); the closed walks `Tr T_ℓ^{2k}/h → ℓ + 1, (ℓ + 1)(2ℓ + 1)`, and at `ℓ = 2` the thesis's
+measured `87, 543` (`walks_six_two`, `walks_eight_two`, against `Theorem_YM2.tree_walks_q2_len*`); the Ihara zeta's
+closed cycles `N_m/h → 0` (`iharaCycles_small`: the networks' normalized Ihara zeta tends to the tree's);
+`NetworkDense` and `closure (networkVals ℓ) = band` at every prime; and the thesis's continuum limit, stated there
+only as `∃ S, S = RamanujanBand q`, as a theorem: `SerreMoments q` with the closure equal to `RamanujanBand q`
+(`continuumLimit_genuine`, at `q = 3` `continuumLimit_three`). Two primes at once (`Dec28/SerreLaw/Coprime.lean`): at
+coprime levels the Hecke relation has no backtracking term, `Res_Z(Φ_M(X, Z), Φ_N(Z, Y)) = Φ_{MN}(X, Y)` over `ℤ`
+(`resultant_coprime`, from the FLT body's `dvd_resultant_of_mul` and `ψ(MN) = ψ(M)ψ(N)`).
+
+Mod `p` the roots of `Φ_{q^a}(j, Y)` at a supersingular `j` stay supersingular (`ss_roots_pow`), so
+`N_{r^b} N_{q^a} = N_{q^a r^b}` on the classes (`nmat_mul`) and `c_a(T_q) c_b(T_r) = N_{q^a r^b}ᵀ` on the networks
+(`cycMat_mul_eq`), whose trace is at most `ψ(q^a r^b) · deg Φ_{q^a r^b}(X, X)` at every level above the leading
+coefficient of that polynomial (`trace_nmat_le`). So for primes `q ≠ r`, `(1/h) Tr c_a(T_q) c_b(T_r) → [a = b = 0]`
+(`pairTrace`): walks alternating steps at two primes close up as on the product of the two trees. That is the content
+of the thesis's `ss_fixedPair_limit` at `q ≠ r` (its `V_{q^a}` is `c_a(T_q)`), a `sorry` there.
+
+**The joint law** (`Dec28/SerreLaw/JointLaw.lean`, `jointLaw`): the two steps are symmetrized by one diagonal (the FLT
+body's masses `1/w(x)` are the same at every prime) and commute, so they have an orthonormal basis of joint
+eigenvectors (`exists_joint_basis`, from Mathlib's joint eigenspaces). On it the traces are the joint moments, the
+cyclic polynomials span, and Stone–Weierstrass in two variables (`exists_ev_near`, `tendsto_of_jointLim`) gives, for
+every continuous `f`, `(1/h) Σᵢ f(λᵢ/2√q, μᵢ/2√r) → ∫∫ f(cos θ, cos φ) μ_q(θ) μ_r(φ)`. The eigenvalues at `q` and at
+`r` become independent, each with its own Plancherel law: Serre's 1997 joint equidistribution, for the supersingular
+networks.
+
+**The thesis's fixed-pair input, on the actual networks** (`Dec28/SerreLaw/FixedPair.lean`, `fixedPair_error`): at the
+thesis's own levels (the least prime `≥ j + 5`), for every two prime-power teeth `(q, a)`, `(r, b)`,
+`12/(p − 1) · Tr c_a(T_q) c_b(T_r) → q^{a−1} + q^a` if `(q, a) = (r, b)` and `→ 0` otherwise. That is its
+`ss_fixedPair_limit` (a `sorry` there), with its own `massInnerVAll` as the limit. One prime twice comes from the
+recursion `T c_b = c_{b+1} + w_b c_{b−1}` (`same_trace`: the diagonal value is the number of non-backtracking walks of
+length `a` on the tree), the normalization from the class-number formula (`ratio_tendsto`, `12h/(p − 1) → 1`). The
+thesis's consumer `finiteResidual_tendsto_cutoff_of_ssFixedPairs` has no arithmetic hypothesis left; its tower is a
+`sorry` definition, so the chain is run below on the networks in its place; the positivity of its residual is still
+open there.
+
+**The consumer, wired on the networks** (`Dec28/SerreLaw/TwistedGram.lean`). The one step of that chain which uses the
+tower, `TwistedVFixedPairLimit.twistedClassError_tendsto_zero_of_fixedPairs`, is ported tower-free (its Tannery lemma
 verbatim) and run on the supersingular networks. The networks satisfy a Ward bound, `|vClassError(m, n)| ≤ 20mn` for
 prime powers below `p` (`abs_netError_le`: `V_{q^a} = N_{q^a}ᵀ` is nonnegative with column sums `ψ(q^a)`). So for
 every family of edge vectors with `Σ n‖e(n)‖ < ∞` and every sequence of phases, the networks' twisted `V`-trace Gram
 tends to the diagonal prime packing `Σ_{n prime power} ‖e(n)‖²` (`twistedTraceGram_tendsto`). For the thesis's Pólya
 edges (`primeEdgeLp`, summable by its `summable_pow5_primeEdge_norm`) that limit is its `fullWeightedPrimeEnergy f`,
-the prime side of Weil's explicit formula in Pólya's form. **The Pólya edges, ported**
-(`Dec28/SerreLaw/PolyaEdge.lean`): on the tree's own kernel `RH.Thesis.Polya.Phi`, with its facts (`Phi_pos`, the
-evenness `polya_even_vendored`, `Phi_bound`, continuity through `PhiC_eq_Phi`), `Φ` beats every exponential on both
-sides (`phi_tail`), the weighted jump `∫ Φ(w)Φ(w + u)(f(w) − f(w + u))² dw` decays like `e^{−20u}`
-(`weightedJump_le`), and the edges `e(n) = √(Λ(n)/√n) · √(Φ(w)Φ(w + log n))(f(w) − f(w + log n))` satisfy
-`Σ n‖e(n)‖ < ∞` (`summable_primeEdge`). So **the networks' twisted V-trace Gram on the Pólya edges tends to the
-Pólya prime energy** `Σ_n (Λ(n)/√n) ∫ Φ(w)Φ(w + log n)(f(w) − f(w + log n))² dw`, the prime side of Weil's explicit
-formula (`twistedTraceGram_tendsto_polya`), for every continuous compactly supported `f`, in particular every window
-of the tree's Weil form (`twistedTraceGram_tendsto_window`). Left to the thesis's Weil form: its archimedean and
-horizon limits. **The networks joined to the Weil form** (`Dec28/SerreLaw/WeilJoin.lean`): one line of algebra per
-prime, `(a − b)² = a² + b² − 2ab`, turns the Pólya prime energy into the tree's own prime comb:
+the prime side of Weil's explicit formula in Pólya's form.
+
+**The Pólya edges, ported** (`Dec28/SerreLaw/PolyaEdge.lean`): on the tree's own kernel `RH.Thesis.Polya.Phi`, with
+its facts (`Phi_pos`, the evenness `polya_even_vendored`, `Phi_bound`, continuity through `PhiC_eq_Phi`), `Φ` beats
+every exponential on both sides (`phi_tail`), the weighted jump `∫ Φ(w)Φ(w + u)(f(w) − f(w + u))² dw` decays like
+`e^{−20u}` (`weightedJump_le`), and the edges `e(n) = √(Λ(n)/√n) · √(Φ(w)Φ(w + log n))(f(w) − f(w + log n))` satisfy
+`Σ n‖e(n)‖ < ∞` (`summable_primeEdge`). So **the networks' twisted V-trace Gram on the Pólya edges tends to the Pólya
+prime energy** `Σ_n (Λ(n)/√n) ∫ Φ(w)Φ(w + log n)(f(w) − f(w + log n))² dw`, the prime side of Weil's explicit formula
+(`twistedTraceGram_tendsto_polya`), for every continuous compactly supported `f`, in particular every window of the
+tree's Weil form (`twistedTraceGram_tendsto_window`). Left to the thesis's Weil form: its archimedean and horizon
+limits.
+
+**The networks joined to the Weil form** (`Dec28/SerreLaw/WeilJoin.lean`): one line of algebra per prime,
+`(a − b)² = a² + b² − 2ab`, turns the Pólya prime energy into the tree's own prime comb:
 `E(f) = diagEnergy f − 2 primeComb x (Φf)` on a window (`primeEnergy_eq`; the window forces the comb's cutoff
 `n ≤ x`), so **the Weil form of every window is the networks' limit plus the pole and archimedean terms, less a
 diagonal**, `W_x(g) = archPart g + E(g/Φ) − diagEnergy(g/Φ)` (`weilForm_eq_primeEnergy`), and the networks' Gram on
 the edges of `g/Φ` with `archPart g − diagEnergy(g/Φ)` added tends to `RH.Thesis.weilForm x g` (`weilForm_network`).
 The diagonal is a potential: each prime contributes `(Λ(n)/√n) ∫ g(w)² (Φ(w + log n) + Φ(w − log n))/Φ(w) dw`
 (`weilForm_eq_potential`), so the Weil form reads as archimedean form plus the networks' jump energy less a one-body
-potential. The Riemann hypothesis is the statement that the jump energy pays for the potential beyond the
-archimedean part, `diagEnergy(g/Φ) − archPart g ≤ E(g/Φ)` on every window (`rh_iff_network`, through `RH.Hub.hub`),
-and that holds (`network_bound`, from `RH.riemann_hypothesis`). **One potential** (same file): the primes'
-potentials add to a single function, `V(w) = Σ_n (Λ(n)/√n)(Φ(w + log n) + Φ(w − log n))/Φ(w)`, finite at every
-point, nonnegative and even (`primePotential`), its terms `O(n^{−2})` uniformly on compact sets because `Φ` sits
-under one exponential `D e^{−3|t|}` on the whole line (`phi_exp_bound`, `primePot_le`), so the sum passes under the
-integral (`tsum_integral_primePot`) and **`W_x(g) = archPart g + E(g/Φ) − ∫ g(w)² V(w) dw`** for every window
+potential. The Riemann hypothesis is the statement that the jump energy pays for the potential beyond the archimedean
+part, `diagEnergy(g/Φ) − archPart g ≤ E(g/Φ)` on every window (`rh_iff_network`, through `RH.Hub.hub`), and that holds
+(`network_bound`, from `RH.riemann_hypothesis`).
+
+**One potential** (same file): the primes' potentials add to a single function,
+`V(w) = Σ_n (Λ(n)/√n)(Φ(w + log n) + Φ(w − log n))/Φ(w)`, finite at every point, nonnegative and even
+(`primePotential`), its terms `O(n^{−2})` uniformly on compact sets because `Φ` sits under one exponential
+`D e^{−3|t|}` on the whole line (`phi_exp_bound`, `primePot_le`), so the sum passes under the integral
+(`tsum_integral_primePot`) and **`W_x(g) = archPart g + E(g/Φ) − ∫ g(w)² V(w) dw`** for every window
 (`weilForm_eq_primePotential`). RH is `∫ g² V − archPart g ≤ E(g/Φ)` on every window (`rh_iff_potential`,
 `potential_bound`).
 
 ## Averaged over every flux, a network has no condensate and no metastable hole
 
-A `ℤ₂` flux on every edge of a
-network (the centre flips of the Yang–Mills box, on a graph) averages `det(x − A)` to the matching polynomial
-(`RH.FluxAverage.flux_average`, Godsil–Gutman, over any commutative ring). Heilmann and Lieb's half-plane theorem,
-the Lee–Yang theorem of the monomer–dimer gas, makes its roots real (`halfPlane`, `real_roots`), and their bound
-puts them in `[−2√k, 2√k]` for degree at most `k + 1`, `k ≥ 1` (`bound`, `root_bound`), with no arithmetic input.
-Joined to the band: for a network of degree at most `q + 1` every root of the flux average is real, inside
-Ramanujan's interval, with one well (`no_hole`), and the average is positive in the hysteresis band and at the
-vacuum (`band_free`, `no_condensate`); at level 167 for the graph under `B₂(167)` (`brandt167_no_hole`). The
-project's receipts 316 and 317 found the first half on the Brandt networks in September.
+A `ℤ₂` flux on every edge of a network (the centre flips of the Yang–Mills box, on a graph) averages `det(x − A)` to
+the matching polynomial (`RH.FluxAverage.flux_average`, Godsil–Gutman, over any commutative ring). Heilmann and Lieb's
+half-plane theorem, the Lee–Yang theorem of the monomer–dimer gas, makes its roots real (`halfPlane`, `real_roots`),
+and their bound puts them in `[−2√k, 2√k]` for degree at most `k + 1`, `k ≥ 1` (`bound`, `root_bound`), with no
+arithmetic input. Joined to the band: for a network of degree at most `q + 1` every root of the flux average is real,
+inside Ramanujan's interval, with one well (`no_hole`), and the average is positive in the hysteresis band and at the
+vacuum (`band_free`, `no_condensate`); at level 167 for the graph under `B₂(167)` (`brandt167_no_hole`). The project's
+receipts 316 and 317 found the first half on the Brandt networks in September.
 
 ## Supersingular curves from one polynomial
 
-The diagonal of the modular polynomial of level 2 is
-`Φ₂(X, X) = −(X − 8000)(X − 1728)(X + 3375)²` (`phi2_diag`): its roots are three fixed curves with complex
-multiplication. At every prime `q ≥ 5`, `q ≠ 7`, twice the number of roots, with multiplicity, that are
-supersingular mod `q` is the coin formula `(1 − χ₋₈) + 2(1 − χ₋₇) + (1 − χ₋₄)` (`ssRootsTwo_eq_coins`, by Hasse
-invariants), and at each of the 58 certified levels the number of roots itself, half the coin formula, is the trace
-of the Brandt matrix `B₂` (`trace_eq_ssRoots_167` and its fellows).
+The diagonal of the modular polynomial of level 2 is `Φ₂(X, X) = −(X − 8000)(X − 1728)(X + 3375)²` (`phi2_diag`): its
+roots are three fixed curves with complex multiplication. At every prime `q ≥ 5`, `q ≠ 7`, twice the number of roots,
+with multiplicity, that are supersingular mod `q` is the coin formula `(1 − χ₋₈) + 2(1 − χ₋₇) + (1 − χ₋₄)`
+(`ssRootsTwo_eq_coins`, by Hasse invariants), and at each of the 58 certified levels the number of roots itself, half
+the coin formula, is the trace of the Brandt matrix `B₂` (`trace_eq_ssRoots_167` and its fellows).
 
 ## The quaternions of norm `ℓ` and the covers of degree `ℓ`
 
-At an odd prime `ℓ` the Hurwitz quaternions of norm
-`ℓ`, up to units, are in bijection with the `ℓ + 1` points of the projective line over `𝔽_ℓ`, which index the
-`ℓ + 1` covers of degree `ℓ` of the symmetry torus of a universe (`hurwitz_covers`). The sums written over that
-bijection (`quaternion_wave`, `three_hecke_sums`) are relabellings: the independent check found that any 24-to-one
-labelling gives the same identities. The first statements that are not: the period lattice of the cover of a
-quaternion of norm `ℓ` is the kernel of that quaternion modulo `ℓ`, and its left ideal is the annihilator of its
-line (`kernel_lattice`, `leftIdeal_eq_ann`). That the covers are matched to the Brandt neighbours by a map that
-carries the Hecke action is not yet proved. The Yang–Mills programme's step on the classes
+At an odd prime `ℓ` the Hurwitz quaternions of norm `ℓ`, up to units, are in bijection with the `ℓ + 1` points of the
+projective line over `𝔽_ℓ`, which index the `ℓ + 1` covers of degree `ℓ` of the symmetry torus of a universe
+(`hurwitz_covers`). The sums written over that bijection (`quaternion_wave`, `three_hecke_sums`) are relabellings: the
+independent check found that any 24-to-one labelling gives the same identities. The first statements that are not: the
+period lattice of the cover of a quaternion of norm `ℓ` is the kernel of that quaternion modulo `ℓ`, and its left
+ideal is the annihilator of its line (`kernel_lattice`, `leftIdeal_eq_ann`). That the covers are matched to the Brandt
+neighbours by a map that carries the Hecke action is not yet proved. The Yang–Mills programme's step on the classes
 is, letter for letter, the Hecke operator of the theta lifts, and the bound it assumed at every prime level is
 supplied (`hecke_eq_step`, `icosian_every_level`).
 
 ## The Hurwitz walk on SU(2), and the forms of level 2 as theorems
 
-Each Hurwitz quaternion of norm `N` acts on the
-spin-`n/2` space as `√Nⁿ` times a unitary, so the Hecke operators of the link are sums of rotations
-(`ρU_conjTranspose_mul_self`, `inner_step_self`). Ramanujan's bound for the forms of level 2 is exactly the bound
-`2√p/(p + 1)` for this walk, a real angle, roots of one modulus, the local zeros on the line, and a hole with no two
-real horizons (`eichler_link_ramanujan`, `ramanujanAtTwo_iff_angle`, `ramanujanAtTwo_iff_roots`,
-`ramanujanAtTwo_iff_local_rh`). From Deligne's bound at level 2 alone the Hurwitz points equidistribute and their
-angles follow the Sato–Tate law (`deligne_at_two_gives_all`, `hurwitz_satoTate`, `law_of_moments`). The numbers of
-the database of modular forms become theorems about actual cusp forms: the forms of weights 10 and 16 with
-`a(2), a(3) = 16, −156` and `−128, 6252`, and the two forms of weight 14 separated one from the other
-(`eigenform_eight`, `eigenform_fourteen`, `eigenform_twelve`). The dimension of the cusp forms of every even weight
-`k ≥ 4` on `Γ₀(2)` is `⌊k/4⌋ − 1`, and it is the vectors fixed by the 24 units plus two copies of level 1
+Each Hurwitz quaternion of norm `N` acts on the spin-`n/2` space as `√Nⁿ` times a unitary, so the Hecke operators of
+the link are sums of rotations (`ρU_conjTranspose_mul_self`, `inner_step_self`). Ramanujan's bound for the forms of
+level 2 is exactly the bound `2√p/(p + 1)` for this walk, a real angle, roots of one modulus, the local zeros on the
+line, and a hole with no two real horizons (`eichler_link_ramanujan`, `ramanujanAtTwo_iff_angle`,
+`ramanujanAtTwo_iff_roots`, `ramanujanAtTwo_iff_local_rh`). From Deligne's bound at level 2 alone the Hurwitz points
+equidistribute and their angles follow the Sato–Tate law (`deligne_at_two_gives_all`, `hurwitz_satoTate`,
+`law_of_moments`). The numbers of the database of modular forms become theorems about actual cusp forms: the forms of
+weights 10 and 16 with `a(2), a(3) = 16, −156` and `−128, 6252`, and the two forms of weight 14 separated one from the
+other (`eigenform_eight`, `eigenform_fourteen`, `eigenform_twelve`). The dimension of the cusp forms of every even
+weight `k ≥ 4` on `Γ₀(2)` is `⌊k/4⌋ − 1`, and it is the vectors fixed by the 24 units plus two copies of level 1
 (`dimGammaZeroTwo`, `finrank_eq_new_add_old`); every form of the link has `a(2)² = 2ⁿ`, the mark of a new form at 2
 (`eichler_link_atkinLehner`, `eichler_link_ops`).
 
 ## Eichler's link at every weight: the sums of the gauge group over the lattice are a Hecke algebra
 
-Take the
-`n`-th symmetric power of a quaternion as a 2 × 2 matrix (the spin-`n/2` representation of SU(2), at every norm) and
-sum it over the Hurwitz quaternions of norm `m`. One twenty-fourth of these sums, `T(m)`, multiply as Hecke
+Take the `n`-th symmetric power of a quaternion as a 2 × 2 matrix (the spin-`n/2` representation of SU(2), at every
+norm) and sum it over the Hurwitz quaternions of norm `m`. One twenty-fourth of these sums, `T(m)`, multiply as Hecke
 operators of weight `n + 2`: `T(m)T(m′) = T(mm′)` for coprime `m, m′`, and
 `T(p)T(p^{k+1}) = T(p^{k+2}) + p^{n+1}T(p^k)` at every odd prime; they all commute and are self-adjoint
 (`T_mul_coprime`, `T_prime_pow`, `T_comm`, `commute_TU`). Every matrix entry, as a series in `m`, is a cusp form of
-weight `n + 2` on `Γ₀(2)` (`eichler_matrixCoeff`, `eichler_theta`), by one Poisson summation with a weight
-`ℓ_a(x)ⁿ`, `a` isotropic, in any dimension (`fourier_isoKer`, `iso_transform_S`). The traces of the sums are 24
-times the sums of the coefficients of Hecke eigenforms, for every `n ≥ 1` and every `m` (`eichler_link`). The spins
-the lattice cannot see are exactly the odd `n` and `n = 2, 4, 10`: there the 24 units fix no vector, and every sum
-is zero at every norm (`finrank_range_P`, `B_eq_zero`). The characters of the gauge group on the half-steps of the
-lattice are modular forms.
+weight `n + 2` on `Γ₀(2)` (`eichler_matrixCoeff`, `eichler_theta`), by one Poisson summation with a weight `ℓ_a(x)ⁿ`,
+`a` isotropic, in any dimension (`fourier_isoKer`, `iso_transform_S`). The traces of the sums are 24 times the sums of
+the coefficients of Hecke eigenforms, for every `n ≥ 1` and every `m` (`eichler_link`). The spins the lattice cannot
+see are exactly the odd `n` and `n = 2, 4, 10`: there the 24 units fix no vector, and every sum is zero at every norm
+(`finrank_range_P`, `B_eq_zero`). The characters of the gauge group on the half-steps of the lattice are modular
+forms.
 
 ## The walk of a genus in the transfer operator's shape
 
-A reciprocal gluing walk with Kneser's row sums whose
-second eigenvalue is bounded by `r` has the ratio `r` in the same definition as the Yang–Mills transfer operator
-(`glued_hasRatio`), and the walk between the two lattices of rank 16 has such an `r < 1` at every prime with no
-hypothesis (`rank16_hasRatio`).
+A reciprocal gluing walk with Kneser's row sums whose second eigenvalue is bounded by `r` has the ratio `r` in the
+same definition as the Yang–Mills transfer operator (`glued_hasRatio`), and the walk between the two lattices of rank
+16 has such an `r < 1` at every prime with no hypothesis (`rank16_hasRatio`).
 
 ## Hecke operators on hyperbolic five-space
 
-For an order of Hamilton's quaternions with division with remainder, the
-quaternionic modular group has finitely many cosets at every level, so its Hecke operators exist and send invariant
-functions to invariant functions (`exists_isReps`, `heckeOp_automorphic`): the operators of the quaternionic billiard.
+For an order of Hamilton's quaternions with division with remainder, the quaternionic modular group has finitely many
+cosets at every level, so its Hecke operators exist and send invariant functions to invariant functions
+(`exists_isReps`, `heckeOp_automorphic`): the operators of the quaternionic billiard.
 
 ## Classical theorems first proved in Lean here
 

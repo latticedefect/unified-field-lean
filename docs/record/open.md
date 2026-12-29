@@ -30,15 +30,15 @@ Each item is a named Lean statement that is not a theorem, or what is left aroun
   (`Z_zero_normalised`); the lattice has a first law, and its temperature, entropy and heat satisfy Gibbs's inequality
   with the partition function of the gap (`gowdy_first_law`, `flipEntropy_le`).
 
-[LIVE_PROOF.md](../../LIVE_PROOF.md) lists every link of the gravity and Yang–Mills chains, with its Lean name if it is proved and
-what it needs if it is open.
+[LIVE_PROOF.md](../../LIVE_PROOF.md) lists every link of the gravity and Yang–Mills chains, with its Lean name if it
+is proved and what it needs if it is open.
 
 ## The list
 
-This is the frontier of the picture, in its own terms. Each item is a named Lean statement that is not yet a theorem, or what
-is left around one that has just been proved.
-The fuller account, with what each independent check found, is in [LIVE_PROOF.md](../../LIVE_PROOF.md) and in the record of
-the joins, [dag/plans/2026-12-23_missing_joins.md](../../dag/plans/2026-12-23_missing_joins.md).
+This is the frontier of the picture, in its own terms. Each item is a named Lean statement that is not yet a theorem,
+or what is left around one that has just been proved. The fuller account, with what each independent check found, is
+in [LIVE_PROOF.md](../../LIVE_PROOF.md) and in the record of the joins,
+[dag/plans/2026-12-23_missing_joins.md](../../dag/plans/2026-12-23_missing_joins.md).
 
 **1. The coupling has to run with the scale.** The two targets are open at the same place. In the picture's own
 variable the scale is the rapidity `η = ½ log q` of the step: the continuum is `η → 0`, and the gap is proved for

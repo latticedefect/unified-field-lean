@@ -18,74 +18,75 @@ Drawn on the site: [The amplituhedron](https://latticedefect.github.io/unified-f
 
 ## The amplituhedron
 
-Arkani-Hamed and Trnka's tree amplituhedron as a definition (`RH.PositiveGeometry.amplituhedron`),
-and three theorems about it. It is a set of `k`-planes, for every `k`, `m` and `n ≥ k + m`, from the positivity of the maximal
-minors of the external data alone (`finrank_of_mem`). Locality from positivity: the brackets `⟨Y i i+1 j j+1⟩`, where the
-planar amplitude has its poles, are nonnegative on it (`bracket_four_nonneg`). For a polygon the canonical form is the same
+Arkani-Hamed and Trnka's tree amplituhedron as a definition (`RH.PositiveGeometry.amplituhedron`), and three theorems
+about it. It is a set of `k`-planes, for every `k`, `m` and `n ≥ k + m`, from the positivity of the maximal minors of
+the external data alone (`finrank_of_mem`). Locality from positivity: the brackets `⟨Y i i+1 j j+1⟩`, where the planar
+amplitude has its poles, are nonnegative on it (`bracket_four_nonneg`). For a polygon the canonical form is the same
 for every triangulation (`Tri.form_eq`).
 
 ## The cosmohedron is a polytope, and its faces are the Matryoshkas
 
-The polytope of the cosmological wavefunction, from the
-inequalities of Ardila-Mantilla, Arkani-Hamed, Figueiredo and Vazão (2026) with one choice of their constants, for every
-`n ≥ 1` and `0 < ε < 1/(n + 2)⁵`: it is the convex hull of finitely many points (`RH.PositiveGeometry.Cosmo.cosmohedron_eq_convexHull`),
-and its faces, ordered by inclusion, are the nested polygons of the `(n + 2)`-gon, reversed (`cosmohedron_faces`). The proof is
-not the paper's: with this choice the correction term counts the pairs of vertices a subdivision separates (`sum_bfun`), and
-tight inequalities uncross by the algebra of sets.
+The polytope of the cosmological wavefunction, from the inequalities of Ardila-Mantilla, Arkani-Hamed, Figueiredo and
+Vazão (2026) with one choice of their constants, for every `n ≥ 1` and `0 < ε < 1/(n + 2)⁵`: it is the convex hull of
+finitely many points (`RH.PositiveGeometry.Cosmo.cosmohedron_eq_convexHull`), and its faces, ordered by inclusion, are
+the nested polygons of the `(n + 2)`-gon, reversed (`cosmohedron_faces`). The proof is not the paper's: with this
+choice the correction term counts the pairs of vertices a subdivision separates (`sum_bfun`), and tight inequalities
+uncross by the algebra of sets.
 
 ## The amplitude is the residue of the wavefunction of the universe
 
-For every tree diagram, the flat-space
-cosmological wavefunction of Arkani-Hamed, Benincasa and Postnikov, the sum over nested pieces that the cosmohedron
-organises, has residue `∏ 1/(y² − E²)` over the edges at total energy zero, as long as none of its proper nested
-pieces has energy zero (`RH.PositiveGeometry.Diagram.residue_tendsto`).
+For every tree diagram, the flat-space cosmological wavefunction of Arkani-Hamed, Benincasa and Postnikov, the sum
+over nested pieces that the cosmohedron organises, has residue `∏ 1/(y² − E²)` over the edges at total energy zero, as
+long as none of its proper nested pieces has energy zero (`RH.PositiveGeometry.Diagram.residue_tendsto`).
 
 ## The faces of the associahedron count the Hecke gap
 
-The associahedron is the polytope of tree scattering for
-`Tr φ³` in Arkani-Hamed's programme, and its faces are the dissections of a polygon. For every `q ≥ 0` and every `n`,
-`Σ_F (q − 1)^{dim F}` over the faces of the associahedron of the `(n + 3)`-gon is the `n`-th moment of
-`q + 1 − 2√q cos θ`, the vacuum eigenvalue of a Hecke step less that of matter, under Sato and Tate's measure
-(`RH.PositiveGeometry.faces_weight_eq_moment`); over a finite field the left side counts the points of the tori of
-its faces (`tori_eq_moment`). On the Hurwitz quaternions the count is exact, with no hypothesis: for every odd prime `p`
-and `n ≤ 5`, `Σ N(x − 1)ⁿ` over the `24(p + 1)` quaternions `x` of norm `p` is `24(p + 1) Σ_F (p − 1)^{dim F}`
-(`sum_nrm_sub_one_pow`). At `n = 6` the two differ by exactly `24 a(p)`, `a` the coefficients of an eigenform of weight 8
-on `Γ₀(2)`, the first cusp form there is (`sum_nrm_sub_one_pow_six_form`).
+The associahedron is the polytope of tree scattering for `Tr φ³` in Arkani-Hamed's programme, and its faces are the
+dissections of a polygon. For every `q ≥ 0` and every `n`, `Σ_F (q − 1)^{dim F}` over the faces of the associahedron
+of the `(n + 3)`-gon is the `n`-th moment of `q + 1 − 2√q cos θ`, the vacuum eigenvalue of a Hecke step less that of
+matter, under Sato and Tate's measure (`RH.PositiveGeometry.faces_weight_eq_moment`); over a finite field the left
+side counts the points of the tori of its faces (`tori_eq_moment`). On the Hurwitz quaternions the count is exact,
+with no hypothesis: for every odd prime `p` and `n ≤ 5`, `Σ N(x − 1)ⁿ` over the `24(p + 1)` quaternions `x` of norm
+`p` is `24(p + 1) Σ_F (p − 1)^{dim F}` (`sum_nrm_sub_one_pow`). At `n = 6` the two differ by exactly `24 a(p)`, `a`
+the coefficients of an eigenform of weight 8 on `Γ₀(2)`, the first cusp form there is
+(`sum_nrm_sub_one_pow_six_form`).
 
 ## Arkani-Hamed's poles are Penrose's light cone
 
-On the twistors of two points of space-time the bracket `⟨i i+1 j j+1⟩`,
-the amplituhedron's boundary bracket at `k = 0`, is the interval between the two points, times a factor from the light rays
-chosen (`RH.PositiveGeometry.bracket_eq_interval`), so it vanishes exactly when one light ray joins them
+On the twistors of two points of space-time the bracket `⟨i i+1 j j+1⟩`, the amplituhedron's boundary bracket at
+`k = 0`, is the interval between the two points, times a factor from the light rays chosen
+(`RH.PositiveGeometry.bracket_eq_interval`), so it vanishes exactly when one light ray joins them
 (`bracket_eq_zero_iff`). The propagator left by the wavefunction of the universe is one over twice the same interval
 (`amp_eq_interval`). For positive real data, signature `(2, 2)`, the interval is never zero (`positive_never_light`).
 
 ## Every tree diagram is a bench of Penrose's lenses
 
-Take a triangulation of a polygon, that is a tree diagram of
-`Tr φ³`, and put at each vertex a thin lens of power 2 less the number of triangles there, at unit distances. Every
-ray comes back upside down (`tri_bench`), and a ray that leaves the axis meets it again only after the whole turn
-(`tri_focus`). These diagrams are exactly the whole-number points of the positive Grassmannian `Gr(2, n)` with
-boundary minors 1 (`exists_unique_tri`; Conway and Coxeter's friezes of 1973, read as optics). The powers add up to
-`6 − n`, the sign of the angle excess of the triangle `(2, 3, n)` (`total_power_eq_excess`). With `n` equal lenses
-the power is `2 − 2cos(π/n)` (`regular_bench`); at `n = 5` it is `1/φ²`, and Penrose's tiles inflate by that focal
-length (`inflate_focal`). Frobenius turns or scales every lens of these benches: the corner with `t` triangles, the
-matrix `[[t − 1, 1], [t − 2, 1]]`, has order dividing `p + 1` or `p − 1` mod `p` by the Legendre symbol of `t² − 4`,
-as over the reals it turns or scales by the sign of `t² − 4`, and the trace of a partial bench is a difference of
-two Plücker coordinates of the amplituhedron point (`frob_root`, `corner_frob`, `tri_bench_trace`,
-`amplituhedron_frob`). Through the companion matrix it is Lucas's congruences of 1878, `p ∣ F(p ∓ 1)` (`lucas_frob`,
-`fib_frob`); the corners with 0, 1 and 3 triangles all turn at `p` exactly when `p ≡ 23, 47 (mod 60)`, by quadratic
-reciprocity (`three_inert_iff`, `three_corners_turn`), and at 167, one of those, the corners with 4, 5 and 6
-triangles scale (`corners_turn_167`, `corners_scale_167`). In a row the lenses' quadratic form has exactly one
-negative square, the bench's one focus: the frieze's ground ray makes the ring closed with the bench's sign `−1`
-positive semidefinite, with the ray as its null vector (`RH.LensIndex.tri_index_one`, `picone`, `row_form_ge`).
+Take a triangulation of a polygon, that is a tree diagram of `Tr φ³`, and put at each vertex a thin lens of power 2
+less the number of triangles there, at unit distances. Every ray comes back upside down (`tri_bench`), and a ray that
+leaves the axis meets it again only after the whole turn (`tri_focus`). These diagrams are exactly the whole-number
+points of the positive Grassmannian `Gr(2, n)` with boundary minors 1 (`exists_unique_tri`; Conway and Coxeter's
+friezes of 1973, read as optics). The powers add up to `6 − n`, the sign of the angle excess of the triangle
+`(2, 3, n)` (`total_power_eq_excess`). With `n` equal lenses the power is `2 − 2cos(π/n)` (`regular_bench`); at
+`n = 5` it is `1/φ²`, and Penrose's tiles inflate by that focal length (`inflate_focal`).
+
+Frobenius turns or scales every lens of these benches: the corner with `t` triangles, the matrix
+`[[t − 1, 1], [t − 2, 1]]`, has order dividing `p + 1` or `p − 1` mod `p` by the Legendre symbol of `t² − 4`, as over
+the reals it turns or scales by the sign of `t² − 4`, and the trace of a partial bench is a difference of two Plücker
+coordinates of the amplituhedron point (`frob_root`, `corner_frob`, `tri_bench_trace`, `amplituhedron_frob`). Through
+the companion matrix it is Lucas's congruences of 1878, `p ∣ F(p ∓ 1)` (`lucas_frob`, `fib_frob`); the corners with 0,
+1 and 3 triangles all turn at `p` exactly when `p ≡ 23, 47 (mod 60)`, by quadratic reciprocity (`three_inert_iff`,
+`three_corners_turn`), and at 167, one of those, the corners with 4, 5 and 6 triangles scale (`corners_turn_167`,
+`corners_scale_167`). In a row the lenses' quadratic form has exactly one negative square, the bench's one focus: the
+frieze's ground ray makes the ring closed with the bench's sign `−1` positive semidefinite, with the ray as its null
+vector (`RH.LensIndex.tri_index_one`, `picone`, `row_form_ge`).
+
 Every Plücker coordinate of the triangulation's point of `Gr(2, n)` is at most `F(n − 1)`, attained by the zigzags
 (`tri_plucker_le_fib`, `fib_attained`). Its determinant is `−1`, the sign of the bench, and `(−1)^m` taken `m` times
 around, with `m` negative squares (`RH.LensDet.row_det`, `lap_det`). For every chain of lenses whose ray is never on
 the axis at a lens the negative squares are the times the ray crosses the axis, the discrete Morse index
-(`RH.LensSturm.chain_index`; Jacobi and Sturm), and raising the powers lowers it, from `m` to `0` on the row taken
-`m` times around (`shift_antitone`, `lap_index_moves`); the tree's Frobenius lemmas are one rule, with `√−2` split
-at `p ≡ 1, 3 (mod 8)` new (`RH.LensCM.sqrt_neg_two_split`).
+(`RH.LensSturm.chain_index`; Jacobi and Sturm), and raising the powers lowers it, from `m` to `0` on the row taken `m`
+times around (`shift_antitone`, `lap_index_moves`); the tree's Frobenius lemmas are one rule, with `√−2` split at
+`p ≡ 1, 3 (mod 8)` new (`RH.LensCM.sqrt_neg_two_split`).
 
 ## The Grassmannian
 
@@ -95,21 +96,27 @@ Grassmannians `Gr(k, S)`, of the trace of one torus element (`eulerDet_eq_sum_tr
 positive-geometry conjecture for the amplituhedron, with a Lean library, was posted on 24 December 2026; the project
 proves that the library's main theorem holds of any true statement (`RH.AmplituhedronCheck.exists_foundations_iff`),
 that one relation displayed in the paper is not the Plücker relation (`henry_relation_fails`), and the lemma that
-relation was for (`interior_zero_loop`). The amplituhedron's Grassmannians are lattices: six Fomin–Zelevinsky mutations
-take the seed of `Gr(3, 8)` to `E₈`, whose companion is the `E₈` lattice, determinant 1 and 240 roots; `Gr(4, 7)` is `E₆`;
-`Gr(4, 8)` and `Gr(3, 9)` are the elliptic `E₇^(1,1)` and `E₈^(1,1)` (`gr38_typeE8`, `gr38_lattice`, `gr47_typeE6`,
-`gr48_elliptic_E7`, `gr39_elliptic_E8`). Triality is the shift by two of the six columns of `Gr(3, 6)`, and Lisi's `E₈`
-triality is that shift on each `D₄` (`lisi_tri_eq_rot2`); `Gr(3, 8)` is two `Gr(3, 6)` and a seam, `E₈` two `D₄` glued, and
-triality turns the three glue classes, `240 = 48 + 3 · 64` (`halves_D4`, `glueClass_tri`, `glue_root_counts`); up the
-ladder `Gr(3, b + 4)` the determinant of the all-plus form repeats with period 6, `1, 3, 4, 3, 1, 0`, through `A₂, D₄, E₆,
-E₈` and the elliptic form (`ladder_periodic`, `ladder_det_mod6`). Each six more particles add `E₈ ⊕ U ⊕ U` orthogonally, so the rungs
-`Gr(3, 6χ + 2)` are the frame lattices `E₈^χ ⊕ U^(2χ−2)` of elliptic surfaces (`ladder_step`, `frame_step`), and for `χ = 1` the map is proved:
-eight points of the plane give the rational elliptic surface, whose frame is the `Gr(3, 8)` lattice and whose lines through three of the points
-are its 56 Plücker coordinates (`gr38_is_frame`, `plucker_roots`). The ladder is also a ladder of singularities: for every `b` the Milnor lattice
-of `z² + x³ + y^(b+1)`, Sebastiani and Thom's tensor product of the Seifert forms of `A₂` and `A_b`, is the seed's form up to the signs
-`(−1)^(i+j)` (`milnor_ladder`), so `x³ + y², …, x³ + y⁵` are `A₂, D₄, E₆, E₈`, `x³ + y⁶` the simple elliptic one and `x³ + y⁷` Arnold's `E₁₂`
-(`milnor_base`, `milnor_det`); the `E₈` singularity's lattice is the lattice of the 120 unit icosians, and Klein's invariants of the icosahedral
-group satisfy its equation, `T² + H³ = 1728 f⁵` (`milnor_icosian`, `klein_relation`). Gompf's nucleus decomposition `E(n) = N(n) ∪ M(2, 3, 6n − 1)`
-is proved on second homology for every `n`: the nucleus `[[0, 1], [1, −n]]` and the Milnor lattice of `Σ(2, 3, 6n − 1)`, which is
-`E₈ ⊕ (E₈ ⊕ U ⊕ U)^(n−1)`, glue to a unimodular form of rank `12n − 2` and signature `(2n − 1, 10n − 1)`, even exactly for even `n`, and for `n = 1`
-it is the lattice of `Bl₉ℙ²` (`milnor_frame_all`, `gompf_split`, `gompf_det`, `gompf_one`); the smooth decomposition needs 4-manifolds Mathlib does not have.
+relation was for (`interior_zero_loop`). The amplituhedron's Grassmannians are lattices: six Fomin–Zelevinsky
+mutations take the seed of `Gr(3, 8)` to `E₈`, whose companion is the `E₈` lattice, determinant 1 and 240 roots;
+`Gr(4, 7)` is `E₆`; `Gr(4, 8)` and `Gr(3, 9)` are the elliptic `E₇^(1,1)` and `E₈^(1,1)` (`gr38_typeE8`,
+`gr38_lattice`, `gr47_typeE6`, `gr48_elliptic_E7`, `gr39_elliptic_E8`).
+
+Triality is the shift by two of the six columns of `Gr(3, 6)`, and Lisi's `E₈` triality is that shift on each `D₄`
+(`lisi_tri_eq_rot2`); `Gr(3, 8)` is two `Gr(3, 6)` and a seam, `E₈` two `D₄` glued, and triality turns the three glue
+classes, `240 = 48 + 3 · 64` (`halves_D4`, `glueClass_tri`, `glue_root_counts`); up the ladder `Gr(3, b + 4)` the
+determinant of the all-plus form repeats with period 6, `1, 3, 4, 3, 1, 0`, through `A₂, D₄, E₆, E₈` and the elliptic
+form (`ladder_periodic`, `ladder_det_mod6`). Each six more particles add `E₈ ⊕ U ⊕ U` orthogonally, so the rungs
+`Gr(3, 6χ + 2)` are the frame lattices `E₈^χ ⊕ U^(2χ−2)` of elliptic surfaces (`ladder_step`, `frame_step`), and for
+`χ = 1` the map is proved: eight points of the plane give the rational elliptic surface, whose frame is the `Gr(3, 8)`
+lattice and whose lines through three of the points are its 56 Plücker coordinates (`gr38_is_frame`, `plucker_roots`).
+
+The ladder is also a ladder of singularities: for every `b` the Milnor lattice of `z² + x³ + y^(b+1)`, Sebastiani and
+Thom's tensor product of the Seifert forms of `A₂` and `A_b`, is the seed's form up to the signs `(−1)^(i+j)`
+(`milnor_ladder`), so `x³ + y², …, x³ + y⁵` are `A₂, D₄, E₆, E₈`, `x³ + y⁶` the simple elliptic one and `x³ + y⁷`
+Arnold's `E₁₂` (`milnor_base`, `milnor_det`); the `E₈` singularity's lattice is the lattice of the 120 unit icosians,
+and Klein's invariants of the icosahedral group satisfy its equation, `T² + H³ = 1728 f⁵` (`milnor_icosian`,
+`klein_relation`). Gompf's nucleus decomposition `E(n) = N(n) ∪ M(2, 3, 6n − 1)` is proved on second homology for
+every `n`: the nucleus `[[0, 1], [1, −n]]` and the Milnor lattice of `Σ(2, 3, 6n − 1)`, which is
+`E₈ ⊕ (E₈ ⊕ U ⊕ U)^(n−1)`, glue to a unimodular form of rank `12n − 2` and signature `(2n − 1, 10n − 1)`, even exactly
+for even `n`, and for `n = 1` it is the lattice of `Bl₉ℙ²` (`milnor_frame_all`, `gompf_split`, `gompf_det`,
+`gompf_one`); the smooth decomposition needs 4-manifolds Mathlib does not have.

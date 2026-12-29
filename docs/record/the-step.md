@@ -8,19 +8,23 @@ Drawn on the site: [The shtuka over ℚ](https://latticedefect.github.io/unified
 
 ## What a shtuka is
 
-A shtuka is the object behind the Langlands correspondence over function fields: a bundle changed at a few points, the change balanced, with
-Frobenius acting on it. At a single prime there are Scholze's p-adic shtukas. For all of ℚ at once we know of no published definition. The candidate here is a
-lattice changed at one prime, balanced in degree with infinity as a place, with a Frobenius equation
-(`RH.CdBalance.AbsShtukaInf`; with the finite leg balanced alone `RH.AbsoluteShtuka.AbsShtuka`; glued over the primes `RH.GlobalShtuka.GlobalShtuka`). It is built with no hypothesis at ranks 2, 4 and 8, at
-every prime where it can exist (`gaussShtukaInf`, `d4ShtukaInf`, `e8ShtukaInf`, `RH.HurwitzShtuka.doubling_run`). The first of its systems of eigenvalues, the
-part every step leaves alone, has its Galois representation at every rank `8k` (`RH.ShtukaFamily.hasGaloisRep_photon`).
-[Its page](https://latticedefect.github.io/unified-field-lean/shtuka.html) gives the definition, a step you can watch, and what it does not do yet.
+A shtuka is the object behind the Langlands correspondence over function fields: a bundle changed at a few points, the
+change balanced, with Frobenius acting on it. At a single prime there are Scholze's p-adic shtukas. For all of ℚ at
+once we know of no published definition. The candidate here is a lattice changed at one prime, balanced in degree with
+infinity as a place, with a Frobenius equation (`RH.CdBalance.AbsShtukaInf`; with the finite leg balanced alone
+`RH.AbsoluteShtuka.AbsShtuka`; glued over the primes `RH.GlobalShtuka.GlobalShtuka`). It is built with no hypothesis
+at ranks 2, 4 and 8, at every prime where it can exist (`gaussShtukaInf`, `d4ShtukaInf`, `e8ShtukaInf`,
+`RH.HurwitzShtuka.doubling_run`). The first of its systems of eigenvalues, the part every step leaves alone, has its
+Galois representation at every rank `8k` (`RH.ShtukaFamily.hasGaloisRep_photon`). [Its
+page](https://latticedefect.github.io/unified-field-lean/shtuka.html) gives the definition, a step you can watch, and
+what it does not do yet.
 
 ## The quadratic of a step is the quadratic of a spinning black hole
 
-At each prime `q` an eigenvalue `λ` of a step gives `X² − λX + q`. Its two roots
-are twice the two horizons of a rotating black hole of mass `λ/4` and spin `√q/2`. So a formula about that hole is a formula about the step, and the ones below
-are proved as exact identities. They show one algebra behind both. They do not say that a lattice is a black hole. For the hole of a step:
+At each prime `q` an eigenvalue `λ` of a step gives `X² − λX + q`. Its two roots are twice the two horizons of a
+rotating black hole of mass `λ/4` and spin `√q/2`. So a formula about that hole is a formula about the step, and the
+ones below are proved as exact identities. They show one algebra behind both. They do not say that a lattice is a
+black hole. For the hole of a step:
 
 - its Frobenius roots are its temperatures: `α, β = √q · 2π(T_L ± T_R)` (`RH.KerrCFT.frobenius_of_temps`);
 - its two horizons are one point of the modular curve. Put on the imaginary axis at `i r₊/a` and `i r₋/a`, the flip
@@ -71,9 +75,9 @@ are proved as exact identities. They show one algebra behind both. They do not s
 
 ## The charge and the chemical potential
 
-At a prime `q` the gas of Hartnoll and Yang has two kinds of quanta, of
-energy `log q` and charge `±1`. Write a Hecke value as `λ = 2√q cosh m`. Then there are two potentials: `½ log q` for the
-number of quanta, and `m` for the charge (in [ChemicalPotential](../../Vendor/Whole/Dec23/ChemicalPotential/)).
+At a prime `q` the gas of Hartnoll and Yang has two kinds of quanta, of energy `log q` and charge `±1`. Write a Hecke
+value as `λ = 2√q cosh m`. Then there are two potentials: `½ log q` for the number of quanta, and `m` for the charge
+(in [ChemicalPotential](../../Vendor/Whole/Dec23/ChemicalPotential/)).
 
 - **Ramanujan's bound says the charge's potential is imaginary** (`ramanujan_iff_imaginary`). Above the bound it is
   real, and `cosh m`, `sinh m` are `2π` times the hole's left and right temperatures (`potential_temps`). A pole of
@@ -99,8 +103,8 @@ number of quanta, and `m` for the charge (in [ChemicalPotential](../../Vendor/Wh
 
 ## The charge on the four-dimensional lattice
 
-On the lattice of OpenAI's
-Yang–Mills statement (in [CubeGlue](../../Vendor/Whole/Dec23/CubeGlue/) and [CentreFlux](../../Vendor/Whole/Dec24/CentreFlux/)):
+On the lattice of OpenAI's Yang–Mills statement (in [CubeGlue](../../Vendor/Whole/Dec23/CubeGlue/) and
+[CentreFlux](../../Vendor/Whole/Dec24/CentreFlux/)):
 
 - **A cube carries one flux.** Integrating the links, the six faces of a cube carry the same flux, with weight
   `1/(a + 1)⁴` for SU(2) and `1/(dim r)⁴` for a colour flux of SU(N); any other choice integrates to zero (`cube_flux`,
@@ -150,14 +154,14 @@ Yang–Mills statement (in [CubeGlue](../../Vendor/Whole/Dec23/CubeGlue/) and [C
 
 ## The step is a Lorentz boost
 
-The change of the shtuka at a prime `p` is Kneser's neighbour step. For every even
-lattice and every prime it is a Lorentz boost of rapidity `log p` in one added hyperbolic plane, between two shears
-(`RH.D16Rung.map_nbrIso`, `boostU_lorentz`). So two lattices joined by a step are one lattice two dimensions up: `E8`
-with the plane at rank 10 (`e8_plane`); `E8 ⊕ E8` and `D16⁺`, different at rank 16, are one lattice at rank 18
-(`e8e8_d16_one_lattice`); the Leech lattice, which has no roots, and `N(A₁²⁴)`, which has, are one lattice at rank 26
-(`leech_one_lattice`). Ranks 10 and 26 are the dimensions of the superstring and of the bosonic string, and the
-lattice of rank 18 is the one on which the two heterotic strings become one. Adding the plane raises the rank by two,
-and there the step is a Lorentz boost.
+The change of the shtuka at a prime `p` is Kneser's neighbour step. For every even lattice and every prime it is a
+Lorentz boost of rapidity `log p` in one added hyperbolic plane, between two shears (`RH.D16Rung.map_nbrIso`,
+`boostU_lorentz`). So two lattices joined by a step are one lattice two dimensions up: `E8` with the plane at rank 10
+(`e8_plane`); `E8 ⊕ E8` and `D16⁺`, different at rank 16, are one lattice at rank 18 (`e8e8_d16_one_lattice`); the
+Leech lattice, which has no roots, and `N(A₁²⁴)`, which has, are one lattice at rank 26 (`leech_one_lattice`). Ranks
+10 and 26 are the dimensions of the superstring and of the bosonic string, and the lattice of rank 18 is the one on
+which the two heterotic strings become one. Adding the plane raises the rank by two, and there the step is a Lorentz
+boost.
 
 What that one boost is, each a theorem in [PlaneJoins](../../Vendor/Whole/Dec24/PlaneJoins/):
 
@@ -277,9 +281,9 @@ one Hecke eigenvalue, `1 + p^{D/2 − 1}`, and up to a constant and a factor at 
 | 8 | the octavians, `E8` | 240 | `240 (p³ + 1)` | `240 · 2^{−s} ζ(s) ζ(s − 3)` | `rE8_eq`, `thetaE8MF_eq_E4`, `ZE8_eq_zeta` |
 
 In one statement, at every odd prime: the elements of norm `p` are the elements of norm 1 times `1 + χ₄(p)`, `1 + p`,
-`1 + p³` at ranks 2, 4, 8 (`RH.PictureJoins.ladder_hecke`, `ladder_units`).
-The zeta function keeps its shape one rung further, where the number system does not: for both even unimodular
-lattices of rank 16 it is `480 · 2^{−s} ζ(s) ζ(s − 7)` (`epstein_sixteen`).
+`1 + p³` at ranks 2, 4, 8 (`RH.PictureJoins.ladder_hecke`, `ladder_units`). The zeta function keeps its shape one rung
+further, where the number system does not: for both even unimodular lattices of rank 16 it is
+`480 · 2^{−s} ζ(s) ζ(s − 7)` (`epstein_sixteen`).
 
 - **The shtuka's count at rank `2m` is the rung's eigenvalue times a bracket.** It is `[m]_p (1 + p^{m−1})`
   (`photon_double`). On the Galois side rank `2^{k+1}` is a product of `k` two-dimensional blocks,
@@ -310,9 +314,9 @@ lattices of rank 16 it is `480 · 2^{−s} ζ(s) ζ(s − 7)` (`epstein_sixteen`
 
 ## The L-function is a sum over covers
 
-A solution of Einstein's equations with a torus of symmetries has one
-cover for every sublattice of that torus, and each cover is again a solution, `log n` earlier in time for a cover of degree
-`n` (`cover_isGowdySolution`, `cover_pow_isGowdySolution`). For a Hecke wave `ψ` on such a universe:
+A solution of Einstein's equations with a torus of symmetries has one cover for every sublattice of that torus, and
+each cover is again a solution, `log n` earlier in time for a cover of degree `n` (`cover_isGowdySolution`,
+`cover_pow_isGowdySolution`). For a Hecke wave `ψ` on such a universe:
 
 - the sum of `ψ` over the `p + 1` covers of degree `p` is `λ_p ψ`: that is the Hecke operator (`cover_hecke`);
 - the sum over the covers of degree `p^k`, weighted by `x^k`, is `ψ / (1 − λ_p x + p x²)`: **the Euler factor at `p` is the
@@ -327,5 +331,5 @@ cover for every sublattice of that torus, and each cover is again a solution, `l
 - the functional equation `s ↦ 1 − s` of the factor is the inversion `r ↦ a²/r` between the two horizons, and the critical
   line is the sphere `r = a` between them (`inversion_is_reflection`, `critical_radius`).
 
-So an `L`-function is a partition function: the sum, over all the covers of one universe, of its wave. Its Euler factors
-are black holes, one per prime.
+So an `L`-function is a partition function: the sum, over all the covers of one universe, of its wave. Its Euler
+factors are black holes, one per prime.

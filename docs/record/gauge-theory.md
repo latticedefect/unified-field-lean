@@ -38,46 +38,49 @@ Drawn on the site: [The Yang–Mills gap](https://latticedefect.github.io/unifie
 
 ## Gauge theory
 
-The partition function of SU(2) Yang–Mills on a surface of genus `g`, built on the lattice and
-taken to the continuum, has area transform `Γ(s) ζ(2s + 2g − 2)`; **the Riemann hypothesis is a statement about that
-partition function, at every genus, and it is proved in that form** (`RH.YangMillsTheta.lattice_yangMills_zeta`,
+The partition function of SU(2) Yang–Mills on a surface of genus `g`, built on the lattice and taken to the continuum,
+has area transform `Γ(s) ζ(2s + 2g − 2)`; **the Riemann hypothesis is a statement about that partition function, at
+every genus, and it is proved in that form** (`RH.YangMillsTheta.lattice_yangMills_zeta`,
 `riemannHypothesis_iff_genus`, `genus_zeros_on_line`). SU(3) gives the zeta function of `ℚ(√−3)` less `ζ(2s)`
-(`mellin_su3Torus_eq`), and one unit of flux of the centre acts at the prime 2 for SU(2) and at the prime 3 for
-SU(3) (`mellin_ymTorusTwisted`, `mellin_su3TorusTwisted_eq`).
+(`mellin_su3Torus_eq`), and one unit of flux of the centre acts at the prime 2 for SU(2) and at the prime 3 for SU(3)
+(`mellin_ymTorusTwisted`, `mellin_su3TorusTwisted_eq`).
 
 ## The mass gap
 
-Proved: two-dimensional rotors with three or more components have a mass gap at every coupling, with
-constants that do not depend on the volume (`RH.RotorGap.rotorGap2D`); four components is SU(2), the principal chiral
-model. This is the two-dimensional model with the asymptotic freedom of Yang–Mills. With it, the Lee–Yang theorem for
-rotors with any number of components (`RH.RotorLeeYang.leeYangRotors`), and all sixteen statements of D'Ambrosio's
-paper on it, arXiv:2612.05780 (`Solution.answer`, `Vendor/Whole/Dec23/RotorLeeYang/LeeYang/Solution.lean`). On the
-network of curves it holds at every prime: Ising spins coupled by a Hecke operator have every zero on the circle at every
-temperature, given only `m ≥ 0`, `B ≥ 0` and the reciprocity `m_i B_ij = m_j B_ji` (`RH.HeckeLeeYang.leeYang_circle`), and
-those are the fields `mass_pos` and `balance` of the family `RH.FltInputs.ramanujan_every_level` builds on the
-supersingular curves of every prime level `p`, the step at every prime `ℓ ≠ p`, the masses one over the widths
-(`ModularCurve.placeWidthChar`); rotors of every number of components on any reciprocal Hecke gluing have their zeros on the imaginary axis
-(`RH.RotorLeeYang.hecke_rotor_zeros'`). At level 167 the weights at the two corners are proved to be `|Aut E|/2` from
-the automorphism groups of the tori (`RH.CMTorus.HodgeLocus.corner_weights_aut`). In four dimensions the Wilson lattice has a
-transfer operator whose trace powers are the partition function, a gap at every volume, and a gap uniform in the volume
-for SU(2) up to `β = 2/5` and for every SU(N) up to `β = 1/14` (`RH.TransferOperator.transfer_spectrum`,
-`transfer_hasRatio`, `RH.PatchGap.uniformGap_two_fifths`, `RH.SpectralWeight.uniformGap_fourteenth`); and the gap at
-any coupling follows from one inequality between partition functions on one finite box (`RH.OneBox.uniformGap_of_box`),
-the same criterion that closes the rotors. The shtuka's own step has a gap in that same definition at every prime level
+Proved: two-dimensional rotors with three or more components have a mass gap at every coupling, with constants that do
+not depend on the volume (`RH.RotorGap.rotorGap2D`); four components is SU(2), the principal chiral model. This is the
+two-dimensional model with the asymptotic freedom of Yang–Mills. With it, the Lee–Yang theorem for rotors with any
+number of components (`RH.RotorLeeYang.leeYangRotors`), and all sixteen statements of D'Ambrosio's paper on it,
+arXiv:2612.05780 (`Solution.answer`, `Vendor/Whole/Dec23/RotorLeeYang/LeeYang/Solution.lean`).
+
+On the network of curves it holds at every prime: Ising spins coupled by a Hecke operator have every zero on the
+circle at every temperature, given only `m ≥ 0`, `B ≥ 0` and the reciprocity `m_i B_ij = m_j B_ji`
+(`RH.HeckeLeeYang.leeYang_circle`), and those are the fields `mass_pos` and `balance` of the family
+`RH.FltInputs.ramanujan_every_level` builds on the supersingular curves of every prime level `p`, the step at every
+prime `ℓ ≠ p`, the masses one over the widths (`ModularCurve.placeWidthChar`); rotors of every number of components on
+any reciprocal Hecke gluing have their zeros on the imaginary axis (`RH.RotorLeeYang.hecke_rotor_zeros'`). At level
+167 the weights at the two corners are proved to be `|Aut E|/2` from the automorphism groups of the tori
+(`RH.CMTorus.HodgeLocus.corner_weights_aut`).
+
+In four dimensions the Wilson lattice has a transfer operator whose trace powers are the partition function, a gap at
+every volume, and a gap uniform in the volume for SU(2) up to `β = 2/5` and for every SU(N) up to `β = 1/14`
+(`RH.TransferOperator.transfer_spectrum`, `transfer_hasRatio`, `RH.PatchGap.uniformGap_two_fifths`,
+`RH.SpectralWeight.uniformGap_fourteenth`); and the gap at any coupling follows from one inequality between partition
+functions on one finite box (`RH.OneBox.uniformGap_of_box`), the same criterion that closes the rotors. The shtuka's
+own step has a gap in that same definition at every prime level
 (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`).
 
 ## A mass gap in four dimensions on an explicit range, and a coarse theory that confines from every coupling
 
 Wilson's SU(2) lattice theory has a gap uniform in the volume for `β ≤ 2/5`, by charging each plaquette as one unit
-(`RH.PatchGap.uniformGap_two_fifths`). From any `β`, after enough doublings of the spacing, the blocked theory has
-the gap, the area law for the flux and the area law between two static charges (`RH.WeakCoupling.mk_uniformGapW`,
+(`RH.PatchGap.uniformGap_two_fifths`). From any `β`, after enough doublings of the spacing, the blocked theory has the
+gap, the area law for the flux and the area law between two static charges (`RH.WeakCoupling.mk_uniformGapW`,
 `blocked_flux_area`, `blocked_charges`). Comparing it with Wilson's theory at weak coupling is open.
 
 ## The four-dimensional gap on an explicit range, and the weak-coupling gap as one doubling of scale
 
-For SU(2) at
-`0 ≤ β ≤ 2/5`, and for every SU(N) at `0 ≤ β ≤ 1/14`, Wilson's lattice theory in four dimensions has a mass gap
-uniform in the volume, and the correlation of two plaquettes decays at one rate at every side
+For SU(2) at `0 ≤ β ≤ 2/5`, and for every SU(N) at `0 ≤ β ≤ 1/14`, Wilson's lattice theory in four dimensions has a
+mass gap uniform in the volume, and the correlation of two plaquettes decays at one rate at every side
 (`uniformGap_two_fifths`, `uniformGap_fourteenth`, `plaquette_decay_two_fifths`, `plaquette_decay`). The one-box
 inequality holds up to `1/14`, and up to `1/8` for SU(2) (`smallBox_fourteenth`, `smallBox_two_eighth`). What took
 SU(2) from `1/8` to `2/5` is charging a plaquette as one unit. Its four links pull on each other with no fixed sign.
@@ -85,386 +88,395 @@ Charged link by link, at the worst case of each, the method stopped at `1/8`. Av
 plaquette of space loses `0.18` and one of time `0.1395`, and the gap needs only `2 · 0.1395 + 4 · 0.18 < 1`
 (`loss_space`, `loss_time`, `uniformGapW_of_slabLoss`). The idea, that a term with no sign is averaged before the
 diffusion absorbs it, is taken from Alpöge and Buckmaster's Navier–Stokes paper, and none of their code is used. The
-criterion holds for every SU(N) and every plaquette weight. On a fixed box the defect tends to 1 as the coupling
-weakens, and a box that meets the criterion has `log β ≤ 1000 L₀⁵` (`tendsto_boxDefect`, `log_le_of_small`). The
-block step of Migdal and Kadanoff is exact in one direction: moving bonds does not lower the partition function, the
-decimation is an identity, so the fine lattice's partition function is at most the coarse lattice's with the blocked
-weight (`bondMove_le`, `decimation`, `partW_le_mkStep`). From Wilson's weight at every coupling the flow reaches the
-range where the gap is proved, so the blocked theory has a uniform gap with no hypothesis (`mk_reaches`,
-`mk_uniformGapW`). What is left for Wilson's theory at weak coupling is one statement about one doubling of scale,
-`OneStepAbove`, from which the gap follows (`uniformGap_weak_of_oneStep`). It is not proved.
+criterion holds for every SU(N) and every plaquette weight.
+
+On a fixed box the defect tends to 1 as the coupling weakens, and a box that meets the criterion has
+`log β ≤ 1000 L₀⁵` (`tendsto_boxDefect`, `log_le_of_small`). The block step of Migdal and Kadanoff is exact in one
+direction: moving bonds does not lower the partition function, the decimation is an identity, so the fine lattice's
+partition function is at most the coarse lattice's with the blocked weight (`bondMove_le`, `decimation`,
+`partW_le_mkStep`). From Wilson's weight at every coupling the flow reaches the range where the gap is proved, so the
+blocked theory has a uniform gap with no hypothesis (`mk_reaches`, `mk_uniformGapW`). What is left for Wilson's theory
+at weak coupling is one statement about one doubling of scale, `OneStepAbove`, from which the gap follows
+(`uniformGap_weak_of_oneStep`). It is not proved.
 
 ## What the one-box inequality is
 
-For every SU(N) and every coupling the free energy for each site exists
-(`tendsto_freeEnergy`), and the one-box inequality holds exactly when the finite-size correction to it is below
-`1/1280` on one torus, exactly when that correction tends to zero; it is then exponentially small, and the couplings
-where it holds are an open set (`smallBox_iff_torusExcess`, `torusExcess_dichotomy`, `isOpen_smallBox`). It is the
-statement that one box has a hole of small spin, `(a/M)² < 1/40` (`smallBox_iff_slow_hole`). On a box of fixed size
-it fails for SU(2) at weak coupling, because a Polyakov loop keeps a fixed share of the weight in the sectors with
-electric flux, so the box must grow with the coupling (`loop_moment_ge`, `fixed_box_fails`,
-`smallBox_side_unbounded`). The gap itself says that for some `r < 1` and every large side the form
-`r²‖T‖²‖u‖² − ‖Tu‖²`, `T` the transfer operator, is negative definite on no plane, the same form as on the Brandt
-walk (`uniformGap_iff_no_negPlane`, `hasRatio_iff_foldHorizon`). Eight class inputs of the Yang–Mills gap programme
-are equivalent to one statement about the Wilson theory with no lattice classes in it, `DescentDecay`
-(`class_inputs_tfae`, `coarseClassInput_iff`). The open part of the chain at SU(N) is one structure of three inputs,
-`ChainOpen`; with ym_gap's door, and the target assumed at the simple groups that are not a full SU(N), it gives
-OpenAI's existence with a gap (`jointExistenceWithGap_of_chainOpen`).
+For every SU(N) and every coupling the free energy for each site exists (`tendsto_freeEnergy`), and the one-box
+inequality holds exactly when the finite-size correction to it is below `1/1280` on one torus, exactly when that
+correction tends to zero; it is then exponentially small, and the couplings where it holds are an open set
+(`smallBox_iff_torusExcess`, `torusExcess_dichotomy`, `isOpen_smallBox`). It is the statement that one box has a hole
+of small spin, `(a/M)² < 1/40` (`smallBox_iff_slow_hole`). On a box of fixed size it fails for SU(2) at weak coupling,
+because a Polyakov loop keeps a fixed share of the weight in the sectors with electric flux, so the box must grow with
+the coupling (`loop_moment_ge`, `fixed_box_fails`, `smallBox_side_unbounded`). The gap itself says that for some
+`r < 1` and every large side the form `r²‖T‖²‖u‖² − ‖Tu‖²`, `T` the transfer operator, is negative definite on no
+plane, the same form as on the Brandt walk (`uniformGap_iff_no_negPlane`, `hasRatio_iff_foldHorizon`). Eight class
+inputs of the Yang–Mills gap programme are equivalent to one statement about the Wilson theory with no lattice classes
+in it, `DescentDecay` (`class_inputs_tfae`, `coarseClassInput_iff`). The open part of the chain at SU(N) is one
+structure of three inputs, `ChainOpen`; with ym_gap's door, and the target assumed at the simple groups that are not a
+full SU(N), it gives OpenAI's existence with a gap (`jointExistenceWithGap_of_chainOpen`).
 
 ## The one doubling is no easier than the gap, and in two dimensions it is exact
 
-At one coupling, one doubling
-with some factor at every step down to strong coupling holds exactly when Wilson's theory and every blocked theory
-on the way have a gap uniform in the volume (`clauses_iff_gaps`, `one_coupling_iff_gaps`). So what `OneStepAbove`
-and its form `MoveRateAbove` add to the gap is only that one constant serves every coupling. Up to `β = 2/5` these
-two hold, with one step (`oneStep_upto_two_fifths`, `moveRate_upto_two_fifths`). Where the masses of the blocked
-theories exist, `MoveRateAbove` is a law on them, `f μ_{i+1} ≤ 2 μ_i`, with factors shared by all couplings
-(`moveRateAbove_iff_masses`); if the factors may depend on the coupling it is exactly a lower bound `c 2^{−K}` on
-Wilson's mass, `K` the number of doublings, together with positive masses for the blocked theories in between
-(`ownLaw_iff`). In two dimensions every doubling is exact, with factor one (`doubling2D_iff`, `chain2D_iff`): there
-the middle link of a coarse bond lies on two plaquettes, so integrating it out convolves two weights. In four
-dimensions it lies on six, and that is the step bond moving has to restore. Two tools that would close it are proved
-not to be enough by themselves: at the uniform end of the path the vacuum pays nothing at first order
+At one coupling, one doubling with some factor at every step down to strong coupling holds exactly when Wilson's
+theory and every blocked theory on the way have a gap uniform in the volume (`clauses_iff_gaps`,
+`one_coupling_iff_gaps`). So what `OneStepAbove` and its form `MoveRateAbove` add to the gap is only that one constant
+serves every coupling. Up to `β = 2/5` these two hold, with one step (`oneStep_upto_two_fifths`,
+`moveRate_upto_two_fifths`). Where the masses of the blocked theories exist, `MoveRateAbove` is a law on them,
+`f μ_{i+1} ≤ 2 μ_i`, with factors shared by all couplings (`moveRateAbove_iff_masses`); if the factors may depend on
+the coupling it is exactly a lower bound `c 2^{−K}` on Wilson's mass, `K` the number of doublings, together with
+positive masses for the blocked theories in between (`ownLaw_iff`). In two dimensions every doubling is exact, with
+factor one (`doubling2D_iff`, `chain2D_iff`): there the middle link of a coarse bond lies on two plaquettes, so
+integrating it out convolves two weights.
+
+In four dimensions it lies on six, and that is the step bond moving has to restore. Two tools that would close it are
+proved not to be enough by themselves: at the uniform end of the path the vacuum pays nothing at first order
 (`sum_moveE_one`), and first order with convexity does not bound the ratio, already for two-point kernels
-(`first_order_and_convexity_do_not_suffice`). `MoveBoundAbove` asks more, the linear lower bound of the rate at
-every point of every path (`moveBoundAbove_iff_pathRate`), and it gives `MoveRateAbove`
-(`moveRateAbove_of_moveBound`).
+(`first_order_and_convexity_do_not_suffice`). `MoveBoundAbove` asks more, the linear lower bound of the rate at every
+point of every path (`moveBoundAbove_iff_pathRate`), and it gives `MoveRateAbove` (`moveRateAbove_of_moveBound`).
 
 ## From every coupling the coarse theory confines, so the gap and the area law wait for one comparison
 
-Take
-Wilson's SU(2) weight at any `β` and double the spacing often enough. After some number of doublings the blocked
-theory has a gap uniform in the volume (`mk_uniformGapW`). From some number on, a wrapped plane of electric flux
-costs `y^{L²}` on every side `L`, for any `y < 1` chosen beforehand (`blocked_flux_area`), and two static charges a
-distance `R` apart average to at most `y^{RL}`, for `R` up to half the side, the area between their lines
-(`blocked_charges`). The reason is geometry: blocking flattens the weight, and near a flat weight a pair of charges
-averages to zero unless the marked faces contain a surface that spans the two lines. Such a surface exists by the
-duality of the lattice's code, has at least that area, and there are few of them (`exists_span`, `area_le_card`,
-`sum_spanSheets_le`). So this is the strong-coupling end, reached from every coupling, and **it is not Wilson's
-theory at weak coupling**. Of the way back this much is known. The signs of the centre go through the block step
-exactly (`decimation_sign`), and Wilson's partition function is at most the blocked one, with the flux and without it
-(`wordZ_le_mkIter`, `wilson_le_mkIter`); but the weight of the flux is the ratio of the two, and two bounds from
-above do not bound a ratio. The gap asks for the same thing in the spectrum: `doubled_gap` gives one gap on all the
-sides `2^K m` at every `β` from one inequality at each doubling, that moving the bonds back costs a state at the
-threshold at least what it costs the vacuum, less a set margin (`MoveBound`, open).
+Take Wilson's SU(2) weight at any `β` and double the spacing often enough. After some number of doublings the blocked
+theory has a gap uniform in the volume (`mk_uniformGapW`). From some number on, a wrapped plane of electric flux costs
+`y^{L²}` on every side `L`, for any `y < 1` chosen beforehand (`blocked_flux_area`), and two static charges a distance
+`R` apart average to at most `y^{RL}`, for `R` up to half the side, the area between their lines (`blocked_charges`).
+The reason is geometry: blocking flattens the weight, and near a flat weight a pair of charges averages to zero unless
+the marked faces contain a surface that spans the two lines. Such a surface exists by the duality of the lattice's
+code, has at least that area, and there are few of them (`exists_span`, `area_le_card`, `sum_spanSheets_le`). So this
+is the strong-coupling end, reached from every coupling, and **it is not Wilson's theory at weak coupling**. Of the
+way back this much is known.
+
+The signs of the centre go through the block step exactly (`decimation_sign`), and Wilson's partition function is at
+most the blocked one, with the flux and without it (`wordZ_le_mkIter`, `wilson_le_mkIter`); but the weight of the flux
+is the ratio of the two, and two bounds from above do not bound a ratio. The gap asks for the same thing in the
+spectrum: `doubled_gap` gives one gap on all the sides `2^K m` at every `β` from one inequality at each doubling, that
+moving the bonds back costs a state at the threshold at least what it costs the vacuum, less a set margin
+(`MoveBound`, open).
 
 ## At every electric coupling there is a gap, if the magnetic one is small
 
-Give the plaquettes between time slices
-and those inside a slice two couplings, `β` and `s`. For every SU(N) and every `β ≥ 0` the four-dimensional step has
-the ratio `1 − e^{−4β}/2` at every side whenever `512 s ≤ e^{−4β}` (`wilsonSplit_hasRatio`). Wilson's theory is
-`s = β`. Along the path from one to the other the gap survives if no state at the threshold has magnetic energy below
-the vacuum's by more than a set margin (`uniformGap_of_magnetic`). That inequality is open (`MagneticBound`).
+Give the plaquettes between time slices and those inside a slice two couplings, `β` and `s`. For every SU(N) and every
+`β ≥ 0` the four-dimensional step has the ratio `1 − e^{−4β}/2` at every side whenever `512 s ≤ e^{−4β}`
+(`wilsonSplit_hasRatio`). Wilson's theory is `s = β`. Along the path from one to the other the gap survives if no
+state at the threshold has magnetic energy below the vacuum's by more than a set margin (`uniformGap_of_magnetic`).
+That inequality is open (`MagneticBound`).
 
 ## A gauge theory in four dimensions whose plaquette weight is a Hecke step, with a mass gap
 
-Take SU(2) on the
-four-dimensional lattice and, in place of Wilson's weight, let each plaquette take `k` steps of the Hurwitz
-quaternions of norm `p`, each averaged over its conjugacy class. In two dimensions the Wilson loop of spin `n/2`
-around `A` plaquettes is the `A`-th power of a Hecke eigenvalue sum, the loops of half-integer spin vanish, and every
-loop obeys an area law at every odd prime (`hurwitz_loop_odd`, `hurwitz_loop_gap`). The partition function of a torus is
-`1 + Σ_n (Σ_i a_i(p)/((p + 1)√pⁿ(n + 1)))^k`, the Hecke eigenvalues of level 2 with no hypothesis
+Take SU(2) on the four-dimensional lattice and, in place of Wilson's weight, let each plaquette take `k` steps of the
+Hurwitz quaternions of norm `p`, each averaged over its conjugacy class. In two dimensions the Wilson loop of spin
+`n/2` around `A` plaquettes is the `A`-th power of a Hecke eigenvalue sum, the loops of half-integer spin vanish, and
+every loop obeys an area law at every odd prime (`hurwitz_loop_odd`, `hurwitz_loop_gap`). The partition function of a
+torus is `1 + Σ_n (Σ_i a_i(p)/((p + 1)√pⁿ(n + 1)))^k`, the Hecke eigenvalues of level 2 with no hypothesis
 (`hurwitz_torus`). For every odd prime there is a number of steps from which the four-dimensional theory has a mass
 gap uniform in the volume, with no hypothesis, and under Ramanujan's bound ten steps serve every prime from 20000 on
 (`hurwitz_fourD_gap`, `hurwitz_fourD_gap_ramanujan`). The gap comes from the influence of one plaquette on its
 fourteen neighbours: a weight whose influence is below `1/14` has a uniform gap (`uniformGapW_of_infl`,
-`uniformGapW_of_coef`). This is the strong-coupling end, as the files say; Wilson's weight at weak coupling is the
-open case. What the four-dimensional gap does not use is the arithmetic: three independent checks found that the same
-theorem holds for the steps of any non-central element of SU(2), because it needs only a weight that is nearly
-constant. The Hecke eigenvalues are the character coefficients of the weight. They are in the two-dimensional loops
-and torus, and in four dimensions in one family of loops: round a `T × 1` rectangle the Wilson loop of spin `n/2` is
-`κ_n(p)^{kT}` up to an error that does not depend on the side (`hurwitz_loop_fourD`, `hurwitz_tension`). For an even
-number of steps, at least 8, the transfer operator is positive, so the gap is the gap of a Hamiltonian
-(`transferW_dens_nonneg`). The eigenvalue is read off because it was put into the weight; the same loop theorem
-holds for any non-central element (`one_point_tension`).
+`uniformGapW_of_coef`).
+
+This is the strong-coupling end, as the files say; Wilson's weight at weak coupling is the open case. What the
+four-dimensional gap does not use is the arithmetic: three independent checks found that the same theorem holds for
+the steps of any non-central element of SU(2), because it needs only a weight that is nearly constant. The Hecke
+eigenvalues are the character coefficients of the weight. They are in the two-dimensional loops and torus, and in four
+dimensions in one family of loops: round a `T × 1` rectangle the Wilson loop of spin `n/2` is `κ_n(p)^{kT}` up to an
+error that does not depend on the side (`hurwitz_loop_fourD`, `hurwitz_tension`). For an even number of steps, at
+least 8, the transfer operator is positive, so the gap is the gap of a Hamiltonian (`transferW_dens_nonneg`). The
+eigenvalue is read off because it was put into the weight; the same loop theorem holds for any non-central element
+(`one_point_tension`).
 
 ## Confinement at strong coupling is a statement about an error-correcting code
 
-For every SU(N) on the
-four-dimensional lattice, at strong coupling, the Wilson loop of an `R × T` rectangle is at most
-`(N² + 1)(1152 ε)^{RT}`, `ε = 1 − e^{−2β}`: an area law (`wilson_area_strong_su`). The proof is the lattice's own
-code. A set of marked faces can either be undone by signs on the links, or it contains an odd sheet, a closed
-surface that crosses the seam of the twist an odd number of times. Such a sheet has at least `L²` faces, and there
-are at most 576 choices for each face, so the weight of the states with flux is at most `½ (2304 β)^{L²}`, uniformly
-in the volume (`sq_le_weight`, `word_deficit_area`, `vortexArea_box`). The gauge group supplies only its centre. At
-the coupling matched to a prime `q ≥ 4·10⁸` the base is 9500 times the step's ratio `2√q/(q + 1)`
-(`wilson_area_matched`), and the two sectors, with flux and without, are a hole whose inner horizon is the flux
-(`sheet_hole`). Where the one-box inequality holds the loops fall exponentially in the side (`wilson_of_smallBox`),
-the electric flux of a central sign falls with the area of the twist plane on slabs twice as thick as that box
-(`flux_slab_of_smallBox`), and slice observables cluster exponentially in time on the periodic lattice, uniformly in
-the side (`torus_cluster`). Weak coupling is not reached: there the weight of a marked face tends to one.
+For every SU(N) on the four-dimensional lattice, at strong coupling, the Wilson loop of an `R × T` rectangle is at
+most `(N² + 1)(1152 ε)^{RT}`, `ε = 1 − e^{−2β}`: an area law (`wilson_area_strong_su`). The proof is the lattice's own
+code. A set of marked faces can either be undone by signs on the links, or it contains an odd sheet, a closed surface
+that crosses the seam of the twist an odd number of times. Such a sheet has at least `L²` faces, and there are at most
+576 choices for each face, so the weight of the states with flux is at most `½ (2304 β)^{L²}`, uniformly in the volume
+(`sq_le_weight`, `word_deficit_area`, `vortexArea_box`). The gauge group supplies only its centre. At the coupling
+matched to a prime `q ≥ 4·10⁸` the base is 9500 times the step's ratio `2√q/(q + 1)` (`wilson_area_matched`), and the
+two sectors, with flux and without, are a hole whose inner horizon is the flux (`sheet_hole`). Where the one-box
+inequality holds the loops fall exponentially in the side (`wilson_of_smallBox`), the electric flux of a central sign
+falls with the area of the twist plane on slabs twice as thick as that box (`flux_slab_of_smallBox`), and slice
+observables cluster exponentially in time on the periodic lattice, uniformly in the side (`torus_cluster`). Weak
+coupling is not reached: there the weight of a marked face tends to one.
 
 ## Wilson loops are bounded by Penrose mining
 
-At every coupling, for a gauge group whose centre contains `−1`
-(SU(N) with `N` even), on a lattice of even side `l` the Wilson loop of an `R × T` rectangle, `R` and `T` being `l`
-over powers of 2, is at most an explicit prefactor times the power `RT/l²` of the share of a black hole's mass that
-the Penrose process can extract (`RH.PenroseProcess.wilson_le_mined'`). Confinement would need that share to be
-exponentially small in `l²`, which is open.
+At every coupling, for a gauge group whose centre contains `−1` (SU(N) with `N` even), on a lattice of even side `l`
+the Wilson loop of an `R × T` rectangle, `R` and `T` being `l` over powers of 2, is at most an explicit prefactor
+times the power `RT/l²` of the share of a black hole's mass that the Penrose process can extract
+(`RH.PenroseProcess.wilson_le_mined'`). Confinement would need that share to be exponentially small in `l²`, which is
+open.
 
 ## The area law, and the Penrose process
 
-The Wilson loops of a class law on SU(2) obey an area law
-(`RH.WilsonLoops.wilson_area_law`), and at the coupling matched to a prime the string tension is
-`log((q + 1)/(2√q))`, the trivial eigenvalue over Ramanujan's bound. In two dimensions the cost of a centre twist
-falls with the area at that tension (`RH.PenroseProcess.torus_stiffness_le_tension`). In four dimensions, at every
-coupling, for a gauge group whose centre contains `−1`, a Wilson loop with one side along time, its sides those of
-the lattice over powers of 2, is bounded up to an explicit prefactor by a power of one number, the stiffness of a
-time sheet, and that number is the share of a black hole's mass that the Penrose process can mine
-(`RH.PenroseProcess.wilson_le_mined'`, on the Tomboulis–Yaffe inequality, proved here on the lattice of OpenAI's
-statement).
+The Wilson loops of a class law on SU(2) obey an area law (`RH.WilsonLoops.wilson_area_law`), and at the coupling
+matched to a prime the string tension is `log((q + 1)/(2√q))`, the trivial eigenvalue over Ramanujan's bound. In two
+dimensions the cost of a centre twist falls with the area at that tension
+(`RH.PenroseProcess.torus_stiffness_le_tension`). In four dimensions, at every coupling, for a gauge group whose
+centre contains `−1`, a Wilson loop with one side along time, its sides those of the lattice over powers of 2, is
+bounded up to an explicit prefactor by a power of one number, the stiffness of a time sheet, and that number is the
+share of a black hole's mass that the Penrose process can mine (`RH.PenroseProcess.wilson_le_mined'`, on the
+Tomboulis–Yaffe inequality, proved here on the lattice of OpenAI's statement).
 
 ## The gap of the 4D lattice is one box condensing at its own temperature
 
-The one input of the uniform gap,
-`RH.OneBox.SmallBox N β`, is up to constants the statement that one box puts almost all of its thermal weight at the
-period `L₀` on one state, a condensate, and no longer sees the centre flips through its three planes: the electric
-flux weight is one eighth of the sum of `1 − Z_g/Z` over the seven flips (`RH.Condensation.fluxFrac3_eq_seen`), a
-condensate of fraction `1 − ε` makes the defect at most `2ε` and a defect `u` forces a condensate of fraction
-`1 − u` (`defect_le_of_condensed`, `condensed_of_defect`), so `uniformGap_of_condensed` and its converse
-`condensed_of_smallBox`. A restatement of the open input, not a weaker one; a box of fixed side keeps seeing the
-flips at weak coupling (`fixed_box_fails`), so the box must grow.
+The one input of the uniform gap, `RH.OneBox.SmallBox N β`, is up to constants the statement that one box puts almost
+all of its thermal weight at the period `L₀` on one state, a condensate, and no longer sees the centre flips through
+its three planes: the electric flux weight is one eighth of the sum of `1 − Z_g/Z` over the seven flips
+(`RH.Condensation.fluxFrac3_eq_seen`), a condensate of fraction `1 − ε` makes the defect at most `2ε` and a defect `u`
+forces a condensate of fraction `1 − u` (`defect_le_of_condensed`, `condensed_of_defect`), so
+`uniformGap_of_condensed` and its converse `condensed_of_smallBox`. A restatement of the open input, not a weaker one;
+a box of fixed side keeps seeing the flips at weak coupling (`fixed_box_fails`), so the box must grow.
 
 ## Blocking keeps the box condensed, in purity; exactly so in two dimensions
 
-The one-step hypothesis restated in the box's own
-terms: `RH.BoxPurity.PurityStep ω ω' C n₀` asks that the fine theory's box `2m + 2` be at most `C` times as impure as the blocked
-theory's box `m + 1`. A chain of such steps from Wilson's weight at `β` to a flat weight gives `SmallBox N β` and the gap, with
-constants that may be anything finite and may depend on `β` (`smallBox_of_purityChain`, `uniformGap_of_purityChain`); along the
-Migdal–Kadanoff flow the hypothesis is `MKPurity hβ` (`uniformGap_of_mkPurity`). In two dimensions two steps of `ω` are one step of
-the blocked weight, so the 2D box defect of `ω` at `2p` equals that of `dec2 ω` at `p` (`purityStep2D`): the step with `C = 1`. What
-is asked in four dimensions is no loss of exponent per step: blocking may not raise the mass in physical units. Open.
+The one-step hypothesis restated in the box's own terms: `RH.BoxPurity.PurityStep ω ω' C n₀` asks that the fine
+theory's box `2m + 2` be at most `C` times as impure as the blocked theory's box `m + 1`. A chain of such steps from
+Wilson's weight at `β` to a flat weight gives `SmallBox N β` and the gap, with constants that may be anything finite
+and may depend on `β` (`smallBox_of_purityChain`, `uniformGap_of_purityChain`); along the Migdal–Kadanoff flow the
+hypothesis is `MKPurity hβ` (`uniformGap_of_mkPurity`). In two dimensions two steps of `ω` are one step of the blocked
+weight, so the 2D box defect of `ω` at `2p` equals that of `dec2 ω` at `p` (`purityStep2D`): the step with `C = 1`.
+What is asked in four dimensions is no loss of exponent per step: blocking may not raise the mass in physical units.
+Open.
 
 ## The big table and the small table are one box, up to the heat of the step
 
-In four dimensions, after bond moving, the box
-of side `2L₀` with a weight `ω` has exactly the partition function and the defect of the box of side `L₀` with the blocked weight
-`mkStep ω` (`RH.SameTable.moved_eq`, `movedDef_eq`, from the tree's `decimation`; the box `2t × 2a × 2b × 2c` is the small box with
-every link cut in two, `fine_eq`). The true big box differs by the free energy bond moving gives up, `loss ≥ 0`, and
-`1 − defB ω (2L₀) = e^{−(loss(2L₀) − 2 loss(L₀))}(1 − defB (mkStep ω) L₀)` (`fine_defect`): heat additive in the period cancels from
-the defect (`sameTable_iff`, `purer_iff`). The flow from Wilson's weight reaches a weight within `e₀` of the constant, whose box is
-pure to `1536 e₀ < 1/80` (`exists_entry`, `defB_le_of_near`), so the gap of the 4D `SU(2)` lattice at `β` follows from `K`
-inequalities between explicit finite-dimensional integrals, one per blocking step (`uniformGap_of_purer`, `uniformGap_of_heat`), and
-the box that condenses is the one at the temperature `1/2^{K+1}` of the crossover (`condenses_at_entry`). Open: those inequalities,
-which are ym_gap's `CompressionAt` for this weight; its `D_sandwich_sharp` shows two-sided bond-moving bounds cannot give them.
+In four dimensions, after bond moving, the box of side `2L₀` with a weight `ω` has exactly the partition function and
+the defect of the box of side `L₀` with the blocked weight `mkStep ω` (`RH.SameTable.moved_eq`, `movedDef_eq`, from
+the tree's `decimation`; the box `2t × 2a × 2b × 2c` is the small box with every link cut in two, `fine_eq`). The true
+big box differs by the free energy bond moving gives up, `loss ≥ 0`, and
+`1 − defB ω (2L₀) = e^{−(loss(2L₀) − 2 loss(L₀))}(1 − defB (mkStep ω) L₀)` (`fine_defect`): heat additive in the
+period cancels from the defect (`sameTable_iff`, `purer_iff`). The flow from Wilson's weight reaches a weight within
+`e₀` of the constant, whose box is pure to `1536 e₀ < 1/80` (`exists_entry`, `defB_le_of_near`), so the gap of the 4D
+`SU(2)` lattice at `β` follows from `K` inequalities between explicit finite-dimensional integrals, one per blocking
+step (`uniformGap_of_purer`, `uniformGap_of_heat`), and the box that condenses is the one at the temperature
+`1/2^{K+1}` of the crossover (`condenses_at_entry`). Open: those inequalities, which are ym_gap's `CompressionAt` for
+this weight; its `D_sandwich_sharp` shows two-sided bond-moving bounds cannot give them.
 
 ## A twist on the wall of a block loses a fixed amount at each of the first `½ log₂ β` doublings, and light does not lose it
 
-On the full four-dimensional SU(2) lattice take the flux through a big plaquette and carry its colour
-round the block, along the wall or through the middle. For light the two ways agree. For SU(2) they differ, and when
-the middle is averaged away the twist loses at least `M²/(9/2 + 6/β)`, `M` the mean of the big plaquette, at every
-doubling and with one twist for all of them (`one_twist`): at least `1/5` at the fourth doubling for every
-`β ≥ 650000` (`slip_fourth`). The twist of Wilson's own action along the wall loses at least `5` for each block
-there (`wall_fourth`), but light shares that. The range is about `½ log₂ β` doublings, from a mean plaquette of at
-least `1 − (12 + log β)/β` (`mean_sharp`); a gap at weak coupling asks for of the size `β` of them, and that is
-open.
+On the full four-dimensional SU(2) lattice take the flux through a big plaquette and carry its colour round the block,
+along the wall or through the middle. For light the two ways agree. For SU(2) they differ, and when the middle is
+averaged away the twist loses at least `M²/(9/2 + 6/β)`, `M` the mean of the big plaquette, at every doubling and with
+one twist for all of them (`one_twist`): at least `1/5` at the fourth doubling for every `β ≥ 650000` (`slip_fourth`).
+The twist of Wilson's own action along the wall loses at least `5` for each block there (`wall_fourth`), but light
+shares that. The range is about `½ log₂ β` doublings, from a mean plaquette of at least `1 − (12 + log β)/β`
+(`mean_sharp`); a gap at weak coupling asks for of the size `β` of them, and that is open.
 
 ## The curvature of SU(2) takes a fixed bite out of the coupling each time the lattice is unfolded, and light has none
 
-Under Migdal and Kadanoff's step the coupling `K` goes to at most `K − K/(4(K + 2))`, a quarter of a unit at
-weak coupling (`peak_step_sharp`), so from `β ≥ 1` at most `4β + 8 log β + 36` steps reach the region where the gap
-is proved (`steps_sharp`); the bound had been exponential in `β`, and followed numerically the step takes about
-`4β − 1`. On a flat line the same step gives the coupling back exactly (`light_stays`). The step is exact in two
-dimensions and an approximation in four, and its comparison with the true lattice at weak coupling is open.
+Under Migdal and Kadanoff's step the coupling `K` goes to at most `K − K/(4(K + 2))`, a quarter of a unit at weak
+coupling (`peak_step_sharp`), so from `β ≥ 1` at most `4β + 8 log β + 36` steps reach the region where the gap is
+proved (`steps_sharp`); the bound had been exponential in `β`, and followed numerically the step takes about `4β − 1`.
+On a flat line the same step gives the coupling back exactly (`light_stays`). The step is exact in two dimensions and
+an approximation in four, and its comparison with the true lattice at weak coupling is open.
 
 ## The gluons' defect has a place on the amplituhedron's cell
 
-Two charges and the pair they exchange are a point
-of `Gr(2, 4)`, at `x` between 0 and 1. In the amplituhedron's theory the sum over what goes round is
-`(x + (1 − x))⁴ = 1`; gluons alone fall short by `x(1 − x)(4 − 2x(1 − x))`, zero exactly on the boundary
-(`disagree_cell`, `defect_zero_iff`). Against the cell's form `dx/(x(1 − x))` that is `4 − 2x(1 − x)`, the defect
-less the screening, at least eight to one at every point (`defect_wins`). Its integral is `11/3`, and the lattice's
-slope is that times `C/8π²` (`slope_from_cell`). That this sum is the one-loop running is physics, not Lean. The
-defect is the chance that four copies of the exchange do not agree, glued cells add theirs in the exponent, also
-when the lattice's rule binds them at every link (`shared_in_four_dims`), and the defect in the gap criterion is the
-same chance for two copies of a box (`box_copies`).
+Two charges and the pair they exchange are a point of `Gr(2, 4)`, at `x` between 0 and 1. In the amplituhedron's
+theory the sum over what goes round is `(x + (1 − x))⁴ = 1`; gluons alone fall short by `x(1 − x)(4 − 2x(1 − x))`,
+zero exactly on the boundary (`disagree_cell`, `defect_zero_iff`). Against the cell's form `dx/(x(1 − x))` that is
+`4 − 2x(1 − x)`, the defect less the screening, at least eight to one at every point (`defect_wins`). Its integral is
+`11/3`, and the lattice's slope is that times `C/8π²` (`slope_from_cell`). That this sum is the one-loop running is
+physics, not Lean. The defect is the chance that four copies of the exchange do not agree, glued cells add theirs in
+the exponent, also when the lattice's rule binds them at every link (`shared_in_four_dims`), and the defect in the gap
+criterion is the same chance for two copies of a box (`box_copies`).
 
 ## Light may be turned by any angle, the gluons of SU(2) only by a half turn
 
-Turn a sheet of links across OpenAI's
-lattice by one element of the gauge group. For U(1) the energy of every field stays the same at any angle
-(`light_free`); for SU(2) only for `1` and `−1` (`su2_free_iff`), and at an angle `θ` between there is a field of energy
-zero on which it costs `2 sin² θ` for each link of the sheet (`su2_angle_cost`). For any closed group a turn is free
-exactly when it commutes with the group (`free_iff`). This is a difference between light and gluons, not a gap.
+Turn a sheet of links across OpenAI's lattice by one element of the gauge group. For U(1) the energy of every field
+stays the same at any angle (`light_free`); for SU(2) only for `1` and `−1` (`su2_free_iff`), and at an angle `θ`
+between there is a field of energy zero on which it costs `2 sin² θ` for each link of the sheet (`su2_angle_cost`).
+For any closed group a turn is free exactly when it commutes with the group (`free_iff`). This is a difference between
+light and gluons, not a gap.
 
 ## Colour carried on the fine links is lost after a length of about `β`, along one line or averaged over many
 
-In
-Wilson's SU(2) state on the four-dimensional lattice, at every coupling and every size, a loop with a straight stretch
-of `n` links has `⟨½tr⟩² ≤ ((6β + 1)/(6β + 4))ⁿ`, and so has every average of such loops (`straight_loop`,
-`mixed_loops`). So the floors proved for the twist above add up, over all doublings, to at most about
-`(2/9) log₂ β` (`thin_floors`). Past that the links have to be averaged and made rotations again at each scale. The gap at weak
+In Wilson's SU(2) state on the four-dimensional lattice, at every coupling and every size, a loop with a straight
+stretch of `n` links has `⟨½tr⟩² ≤ ((6β + 1)/(6β + 4))ⁿ`, and so has every average of such loops (`straight_loop`,
+`mixed_loops`). So the floors proved for the twist above add up, over all doublings, to at most about `(2/9) log₂ β`
+(`thin_floors`). Past that the links have to be averaged and made rotations again at each scale. The gap at weak
 coupling stays open.
 
 ## The gap as an angle, and a quark's pair
 
-A hole that is not extremal is off by an angle: its horizons are
-`a e^{±off}`, their distance is `2a sinh off`, and that is the Wick angle of the step
-(`RH.DefectClimb.horizons_exp`, `defect_eq`, `defect_wickAngle`). Matter is the same equation at a real angle, and
-the gap between the two is `4(M − a)` (`horizons_wick`, `gap_defect`). Gluing doubles the angle; the extremal hole
-alone stays, and any other passes every size (`climb`, `stays_iff`). The glue field does the same if its one step
-holds, a named hypothesis that is open at weak coupling (`glue_climb`, from `OneStepAbove`). The angle a small hole
-starts with is a temperature, and it is the ratio of the two ends of the scale: with the mass at the strong end
-bounded, the floor under Wilson's mass is exactly a first angle `c/2^K`, `K` the number of doublings
-(`first_temperature`, `floor_iff_temperature`). The electric flux of a box is such a hole. In a box of fixed side
-its angle is below 1 at weak coupling (`weak_box_angle`); in a box that is nearly pure it is at least `3/2`, and
-from there `n` doublings of the period give at least `2^n` (`pure_box_angle`, `pure_box_climbs`); as a bound on the
-two sectors this has no hypothesis for `β ≤ 1/14` (`climbs_of_smallBox`). In the language of codes one more bit adds
-an angle and a word twice as long doubles it (`bit_adds`, `word_doubles`); and a word contracts by one factor for
-every coupling over the glued block, while the product of the factors of its single steps tends to 1, which is no
-contraction (`block_contracts`, `steps_tendsto`). Each blocking step lowers `log Z`. A big box and the small box it
-is blocked to differ, for the flux, by one number, the excess: how much more `log Z` falls with a plane of signs
+A hole that is not extremal is off by an angle: its horizons are `a e^{±off}`, their distance is `2a sinh off`, and
+that is the Wick angle of the step (`RH.DefectClimb.horizons_exp`, `defect_eq`, `defect_wickAngle`). Matter is the
+same equation at a real angle, and the gap between the two is `4(M − a)` (`horizons_wick`, `gap_defect`). Gluing
+doubles the angle; the extremal hole alone stays, and any other passes every size (`climb`, `stays_iff`). The glue
+field does the same if its one step holds, a named hypothesis that is open at weak coupling (`glue_climb`, from
+`OneStepAbove`). The angle a small hole starts with is a temperature, and it is the ratio of the two ends of the
+scale: with the mass at the strong end bounded, the floor under Wilson's mass is exactly a first angle `c/2^K`, `K`
+the number of doublings (`first_temperature`, `floor_iff_temperature`). The electric flux of a box is such a hole.
+
+In a box of fixed side its angle is below 1 at weak coupling (`weak_box_angle`); in a box that is nearly pure it is at
+least `3/2`, and from there `n` doublings of the period give at least `2^n` (`pure_box_angle`, `pure_box_climbs`); as
+a bound on the two sectors this has no hypothesis for `β ≤ 1/14` (`climbs_of_smallBox`). In the language of codes one
+more bit adds an angle and a word twice as long doubles it (`bit_adds`, `word_doubles`); and a word contracts by one
+factor for every coupling over the glued block, while the product of the factors of its single steps tends to 1, which
+is no contraction (`block_contracts`, `steps_tendsto`). Each blocking step lowers `log Z`. A big box and the small box
+it is blocked to differ, for the flux, by one number, the excess: how much more `log Z` falls with a plane of signs
 than without (`twist_step`). The small end is confined at every coupling (`small_box_twist`), so the flux's angle
 passes 1 on the big box if that excess is at most `¼` in all (`flux_passes_of_heat`); at weak coupling this bound is
-open. What is proved at every coupling, with no hypothesis, is that one step of time contracts the flux by `tanh` of
-`β` times the area across it, whatever its length: `fluxZ ≤ tanh(β b c)^t · noFluxZ` (`flux_le_tanh`). So on a slab
-of fixed thickness `ℓ` the flux is confined from a side `2e^{2βℓ²}` on (`slab_passes`), a length exponential in `β`.
-That pays for the flip at the worst configuration. A low-lying state sees only nearly flat slices, and there the
-flip can be done as a slow turn: for `SU(2)` on a fixed cross-section the exponent falls from a multiple of `β` to
-one of `(1 + log β) β^{3/4}` (`flux_typical`, `exponent_down`), again with no hypothesis. On a cube of side `L` the
-energy of the flux is at most the smaller of `2βL²` and `L⁴(72 + 6 log β)` (`cube_energy_min`). Both grow with the
-side and are not enough, and the argument would serve `U(1)` too, which has no gap at weak coupling, so it is not a
-route to one. The one-box criterion itself can be read on two cubes (`smallBox_iff_cubeDefect`), the only lattices
-of OpenAI's exact blocking. That blocking tunes the coupling of each volume by itself, and a second volume turns out
-not to be needed: a torus of side `L` has a gap as soon as two opposite time slices of that same torus, at its own
-coupling, are within `ε < 1/4` of independent (`RH.OwnTorus.own_torus_gap`), the condition is necessary up to a
-square root (`dep_le_purity`), and it passes down a chain of exact blockings with an error for each step
-(`gap_from_bottom`). OpenAI's estimates do not bound those errors: they control what the blocking reads and say
-nothing of what it misses (`tilts_nearly_independent`, `hidden_same_eff`). Where time does not end the errors need
-not be added at all: the gap is the rate of the blocked field or the least energy of the states it does not see,
-whichever is less, however many the levels (`visible_or_fast`, `ladder`). That energy, and the rate at the bottom,
-are open at weak coupling. Counted without waves, a state of a time slice is a set of links that carry spin, and
-Gauss's law closes them into orbits. For the part of a time step that turns the links the masses are then exact, at
-every coupling and volume: the lightest state is the plaquette, four links of spin `½`
-(`RH.PrimeOrbits.first_orbit`), every simple closed orbit weighs its length (`steps_loop`), and a twist weighs the
-side of the torus (`first_twist`). In the full step every excited state still pays that much (`excited_le`), but the
-vacuum pays an amount that grows with the volume, and the gap is the difference (`mass_ge`). That share has to be
-paid on one box only (`RH.ClosedLine.FullStep.ratio_of_one_box`): at strong coupling, with every plaquette in and in
-every large volume at once, the lightest glueball weighs four links (`mass_four_links`). The same holds for SU(3),
-and with the same constants for every number of colours from three on, a link carrying a quark
-(`RH.ColourOrbits.mass_su3`): four is the shortest closed path of the lattice, and the group gives only the weight
-of one link and what a twist is. The twist climbs for every number of colours: doubling both sides of its plane
-takes the share of the states that the centre turns to the fourth power (`RH.ColourClimb.charged_climbs`), and at
-strong coupling, on a slice of fixed thickness, such a state weighs at least one quark link for each unit of the
-side (`twist_grows`). The glueball closes and weighs four links; the twist cannot close and grows. It grows by no
-more than that link: on every slice there is a string that weighs at most `E + 10β` for each unit of length, `E` the
-cost of a quark on one link (`string_above`, `N ≥ 3`, `β ≤ 1/2`), so at strong coupling and fixed thickness the
-tension is one quark link from both sides (`string_tension`). Nor does it fall when the slice gets thicker: the area
-law of the full lattice, for the whole centre of `SU(N)` (`charged_sheets`), gives a string at least
-`log(1/(1152β))` for each unit of length on every cube of side six or more, for `β ≤ 1/2500` (`string_cube`), and
-one quark link from both sides on every thickness at strong coupling (`tension_every_thickness`). And this holds for
-every number of colours at once: for `β ≤ 1/250`, on every slice `a × b × c` and for every `N ≥ 3`, the lightest
-string weighs between `E − log 120` and `E + 10β` for each unit of length (`string_two_sides`, `tension_all_N`). The
-thickness is paid once, where the seam begins and ends in time, and the length in every step. Give such an orbit a
-tension `σ` and let it breathe: a circle's mass squared goes up by `8πσ` with every breath, in every spin and
-dimension (`RH.ClosedLine.breathing`). In lattice tables of the glueballs the step is near that, short by about 6
-per cent, in most channels; the lattice's orbits have a tension at every coupling as long as only the links turn,
-the string tension of the planar Wilson loop, which at a prime's bridge coupling is the turning of the inner horizon
-of its hole (`orbit_sweeps`, `orbit_inner_horizon`); that it lasts at weak coupling with the plaquettes of space in
-is not proved. The running of the strong force is then a running of holes, one `q` for each scale (`eff_hole`,
-`eff_runs`). In the thesis's Ricci flow on the fifteen classes at 167, whose surgery is computed and not in Lean,
-the golden pair passes the cut unchanged and is carried by the one edge that pinches inside
-(`RH.ClosedLine.Surgery.golden_survives`, `golden_is_the_edge`). Let one closed orbit carry every spin and it is the
-torus it sweeps, and over all areas a product over the primes, a prime `p` being a link with `p` spin states
-(`orbit_is_torus`, `primon`): the primes pile up at `s = ½`, and the flip of the centre stops it (`pile_up`,
-`twist_stops`). Read one step of time as a Hecke operator and each state is a hole: the vacuum's has two horizons, a
-single link is exactly extremal, and every state of the glue above the vacuum is past extremal, at every coupling
-and volume as long as only the links turn (`RH.ClosedLine.Overspin.glue_overspins`), by its mass less the tension of
-one link (`overspin`); with the plaquettes of space in, at strong coupling too (`FullStep.glue_past`), and at any
-coupling the lattice's gap is one `q > 1` at which every large volume is past extremal (`uniformGap_iff_past`). And
-at a fixed side it is false that the angle has passed 1 when `β` is large (`fixed_side_fails`). For quantum gravity
-at one point of space the same angle passes every number, with no hypothesis (`table_passes`): its table does not
-grow. There a closed path of the billiard is itself a hole, of angle half its length, and running it twice is a
+open.
+
+What is proved at every coupling, with no hypothesis, is that one step of time contracts the flux by `tanh` of `β`
+times the area across it, whatever its length: `fluxZ ≤ tanh(β b c)^t · noFluxZ` (`flux_le_tanh`). So on a slab of
+fixed thickness `ℓ` the flux is confined from a side `2e^{2βℓ²}` on (`slab_passes`), a length exponential in `β`. That
+pays for the flip at the worst configuration. A low-lying state sees only nearly flat slices, and there the flip can
+be done as a slow turn: for `SU(2)` on a fixed cross-section the exponent falls from a multiple of `β` to one of
+`(1 + log β) β^{3/4}` (`flux_typical`, `exponent_down`), again with no hypothesis. On a cube of side `L` the energy of
+the flux is at most the smaller of `2βL²` and `L⁴(72 + 6 log β)` (`cube_energy_min`). Both grow with the side and are
+not enough, and the argument would serve `U(1)` too, which has no gap at weak coupling, so it is not a route to one.
+The one-box criterion itself can be read on two cubes (`smallBox_iff_cubeDefect`), the only lattices of OpenAI's exact
+blocking.
+
+That blocking tunes the coupling of each volume by itself, and a second volume turns out not to be needed: a torus of
+side `L` has a gap as soon as two opposite time slices of that same torus, at its own coupling, are within `ε < 1/4`
+of independent (`RH.OwnTorus.own_torus_gap`), the condition is necessary up to a square root (`dep_le_purity`), and it
+passes down a chain of exact blockings with an error for each step (`gap_from_bottom`). OpenAI's estimates do not
+bound those errors: they control what the blocking reads and say nothing of what it misses
+(`tilts_nearly_independent`, `hidden_same_eff`). Where time does not end the errors need not be added at all: the gap
+is the rate of the blocked field or the least energy of the states it does not see, whichever is less, however many
+the levels (`visible_or_fast`, `ladder`). That energy, and the rate at the bottom, are open at weak coupling. Counted
+without waves, a state of a time slice is a set of links that carry spin, and Gauss's law closes them into orbits.
+
+For the part of a time step that turns the links the masses are then exact, at every coupling and every side of at
+least 4: the lightest state is the plaquette, four links of spin `½` (`RH.PrimeOrbits.first_orbit`), every simple
+closed orbit weighs its length (`steps_loop`), and a twist weighs the side of the torus (`first_twist`). In the full
+step every excited state still pays that much (`excited_le`), but the vacuum pays an amount that grows with the
+volume, and the gap is at least the difference (`mass_ge`). That share has to be paid on one box only
+(`RH.ClosedLine.FullStep.ratio_of_one_box`): at strong coupling, with every plaquette in and in every large volume at
+once, the lightest glueball weighs four links (`mass_four_links`). The same holds for SU(3), and with the same
+constants for every number of colours from three on, a link carrying a quark (`RH.ColourOrbits.mass_su3`): four is the
+shortest closed path of the lattice, and the group gives only the weight of one link and what a twist is.
+
+The twist climbs for every number of colours: doubling both sides of its plane takes the share of the states that the
+centre turns to the fourth power (`RH.ColourClimb.charged_climbs`), and at strong coupling, on a slice of fixed
+thickness, such a state weighs at least one quark link for each unit of the side (`twist_grows`). The glueball closes
+and weighs four links; the twist cannot close and grows. It grows by no more than that link: on every slice there is a
+string that weighs at most `E + 10β` for each unit of length, `E` the cost of a quark on one link (`string_above`,
+`N ≥ 3`, `β ≤ 1/2`), so at strong coupling and fixed thickness the tension is one quark link from both sides
+(`string_tension`). Nor does it fall when the slice gets thicker: the area law of the full lattice, for the whole
+centre of `SU(N)` (`charged_sheets`), gives a string at least `log(1/(1152β))` for each unit of length, less `log 2`
+in all on every cube of side six or more, for `β ≤ 1/2500` (`string_cube`), and one quark link from both sides on
+every thickness at strong coupling (`tension_every_thickness`).
+
+And this holds for every number of colours at once: for `β ≤ 1/250`, on every slice `a × b × c` and for every `N ≥ 3`,
+the lightest string weighs between `E − log 120` and `E + 10β` for each unit of length (`string_two_sides`,
+`tension_all_N`). The thickness is paid once, where the seam begins and ends in time, and the length in every step.
+Give such an orbit a tension `σ` and let it breathe: a circle's mass squared goes up by `8πσ` with every breath, in
+every spin and dimension (`RH.ClosedLine.breathing`). In lattice tables of the glueballs the step is near that, short
+by about 6 per cent, in most channels; the lattice's orbits have a tension at every coupling as long as only the links
+turn, the string tension of the planar Wilson loop, which at a prime's bridge coupling is the turning of the inner
+horizon of its hole (`orbit_sweeps`, `orbit_inner_horizon`); that it lasts at weak coupling with the plaquettes of
+space in is not proved. The running of the strong force is then a running of holes, one `q` for each scale
+(`eff_hole`, `eff_runs`).
+
+In the thesis's Ricci flow on the fifteen classes at 167, whose surgery is computed and not in Lean, the golden pair
+passes the cut unchanged and is carried by the one edge that pinches inside (`RH.ClosedLine.Surgery.golden_survives`,
+`golden_is_the_edge`). Let one closed orbit carry every spin and it is the torus it sweeps, and over all areas a
+product over the primes, a prime `p` being a link with `p` spin states (`orbit_is_torus`, `primon`): the primes pile
+up at `s = ½`, and the flip of the centre stops it (`pile_up`, `twist_stops`). Read one step of time as a Hecke
+operator and each state is a hole: the vacuum's has two horizons, a single link is exactly extremal, and every state
+of the glue above the vacuum is past extremal, at every coupling and every side of at least 4, as long as only the
+links turn (`RH.ClosedLine.Overspin.glue_overspins`), by its mass less the tension of one link (`overspin`); with the
+plaquettes of space in, at strong coupling too (`FullStep.glue_past`), and at any coupling the lattice's gap is one
+`q > 1` at which every large volume is past extremal (`uniformGap_iff_past`).
+
+And at a fixed side it is false that the angle has passed 1 when `β` is large (`fixed_side_fails`). For quantum
+gravity at one point of space the same angle passes every number, with no hypothesis (`table_passes`): its table does
+not grow. There a closed path of the billiard is itself a hole, of angle half its length, and running it twice is a
 gluing (`path_weight`, `three_is_glued`). On the tree's lattice a quark now has its operator and, for every
-configuration of links, its propagator (`RH.QuarkPair.dirac_invertible`); the way back is the mirror of the way
-there, so a quark and antiquark of the pion's kind have a signal that is a sum of squares, at least as large as any
-other pair's after every average over the links (`pion_dominates_average`), and its sum over the lattice is the
-condensate over the quark's mass (`pion_sum_rule`). No mass of a pion follows from this: that needs the condensate
-and the decay with distance, which are not proved.
+configuration of links, its propagator (`RH.QuarkPair.dirac_invertible`); the way back is the mirror of the way there,
+so a quark and antiquark of the pion's kind have a signal that is a sum of squares, at least as large as any other
+pair's after every average over the links (`pion_dominates_average`), and its sum over the lattice is at most the
+condensate over the quark's mass (`pion_sum_le`), with equality without Wilson's term (`pion_sum_rule`). No mass of a
+pion follows from this: that needs the condensate and the decay with distance, which are not proved.
 
 ## In two dimensions the flux sector of the torus is the torus at four times the area
 
-For SU(2) on a torus of area
-`t`, half the difference with and without one unit of 't Hooft flux is `e^{−3t}` times the partition function at
-area `4t` (`torus_flux_eq`); in the sum `Σ e^{−n²t}` the even `n` are the half-integer spins. So the vortex deficit
-is `heatTrace(4t)/heatTrace(t)`, between `e^{−3t}/Z(t)` and `e^{−3t}/(1 + e^{−3t})` at every area, the rate 3 being
-the first Casimir (`torus_deficit_eq`, `le_torus_deficit`, `torus_deficit_le_half`), and the flux sector's area
-transform is `4^{−s} Γ(s) ζ(2s)` (`mellin_flux`). The lattice's own area law has this rate in the continuum limit
-and a prefactor that grows without bound (`tendsto_stiffness`, `lattice_bound_large`), so in the limit the continuum
-bound replaces it. On the 4D box the defect is at least twice the flux weight times the no-flux weight
-(`two_fluxFrac_le_boxDefect`, `boxDefect_bracket`). At a supersingular prime the CM unit and Frobenius, `ι² = −1`,
-`π² = −p`, `πι = −ιπ`, give a centre-vortex pair in SU(2) (`su2_pair_of_anticomm`, `frobenius_vortex`; the statement
-asserts the relations, not that `π` is Frobenius). The cost of a twist splits exactly over the scales of a block
-flow, each scale's drop bounded below by any trial function (`cost_split`, `trial_le_drop`). At the first scale, one
-link, the drop is computed. Two plaquettes glued along a link lose, when the link is integrated, between `2m²` and
-`6m − 4m²` of the twist's variance, `m` the mean plaquette, so for SU(2) the drop tends to `2` as `β → ∞`; for U(1)
-it is at most `64/β` (`two_mul_sq_le_gluedDrop`, `gluedDrop_le`, `tendsto_gluedDrop`). Each doubling of a row of
-plaquettes loses at least `2 · 4ⁿ · m^(2ⁿ⁺¹)` (`rowDrop_ge`), and the `2(d − 1)` plaquettes on one link of a
-`d`-dimensional lattice lose `2/(d − 1)` in the limit, `2/3` in four dimensions and at least `1/2` there from
-`β = 3`, against `0` for U(1) in every dimension (`tendsto_starDrop_dim`, `tendsto_linkDrop4`, `half_le_linkDrop4`).
-Integrating the shared link conjugates one plaquette by the other, so the trial function vanishes when the
-plaquettes commute: the drop is what a non-abelian group keeps at weak coupling, and U(1), whose four-dimensional
-theory has massless photons, cannot. With every plaquette of the four-dimensional lattice in the weight the drop at
-one link is still at least `m³/(36 + 27m + 6m/β)`, where now `m ≥ 1 − 8/√β` on every lattice, so it is at least
-`1/400` for `β ≥ 256` on every side `L ≥ 2`: a floor that depends neither on the size of the lattice nor on how weak
-the coupling is (`linkDrop_ge`, `meanPlaquette_ge`, `linkDrop_pos_uniform`). The block is where the twist has to be
-chosen. Written in one fixed colour, as ym_gap's `unitTwist` is, a twist averages to zero on every plaquette whose
-corner is off the coarse lattice, because the frame there can be turned unseen, so the doubling from `2ᵏ` to `2ᵏ⁺¹`
-drops it by at most `(βA)²/16ᵏ` for a fixed total twist `A`, on every lattice (`condExp_plaquette_zero`,
-`flat_drop_unit_flux`): for that twist `ShellDropAt` is the wrong question. A coarse plaquette is seen with nothing
-lost (`carried_seen`), so the question is a drop at every scale for a twist carried to the coarse lattice or put on
-the walls of the block. Such a drop is proved at every doubling, with a floor that dies after about `½ log₂ β` of
-them (`one_twist`, `slip_every`, `thin_floors`); open is a floor that lasts for of the size `β` doublings. For any
-current and coupling, what one step removes is at least the square of the turned current still seen, over `6β`
-(`drop_ge_square`, Bogoliubov's inequality conditional on what is seen), and at one link that gives `m²/(18 + 6/β)`,
-at least `1/73` from `β = 256` (`linkDrop_ge_sq`, `linkDrop_uniform`); at larger spacings a move of many links needs
-the colour frames of its sites to agree, which in a gauge field they do not. Along one line they agree exactly: a
-column of `n` links turned in one colour costs `4n + 2` plaquettes, not `6n`, and its drop is at least
-`m²n²/((4n + 2)(2n + 1 + 1/β))`, rising toward `m²/8` (`col_cost`, `columnDrop_ge`), and since links that share no
-plaquette add their drops exactly, every second link counts and the column's floor grows without bound,
-`⌈n/2⌉ m²/(18 + 6/β)` (`drops_add`, `columnDrop_grows`); in a sheet or a cube the frames disagree by the flux around
-loops (`many_links`, `quad_form`), so the obstruction to a drop at every scale is the field strength itself, small
-at weak coupling (`mean_sharp`; the value, about `1.6/β` per plane, is computed). The mass gap is not proved.
+For SU(2) on a torus of area `t`, half the difference with and without one unit of 't Hooft flux is `e^{−3t}` times
+the partition function at area `4t` (`torus_flux_eq`); in the sum `Σ e^{−n²t}` the even `n` are the half-integer
+spins. So the vortex deficit is `heatTrace(4t)/heatTrace(t)`, between `e^{−3t}/Z(t)` and `e^{−3t}/(1 + e^{−3t})` at
+every area, the rate 3 being the first Casimir (`torus_deficit_eq`, `le_torus_deficit`, `torus_deficit_le_half`), and
+the flux sector's area transform is `4^{−s} Γ(s) ζ(2s)` (`mellin_flux`). The lattice's own area law has this rate in
+the continuum limit and a prefactor that grows without bound (`tendsto_stiffness`, `lattice_bound_large`), so in the
+limit the continuum bound replaces it. On the 4D box the defect is at least twice the flux weight times the no-flux
+weight (`two_fluxFrac_le_boxDefect`, `boxDefect_bracket`).
+
+At a supersingular prime the CM unit and Frobenius, `ι² = −1`, `π² = −p`, `πι = −ιπ`, give a centre-vortex pair in
+SU(2) (`su2_pair_of_anticomm`, `frobenius_vortex`; the statement asserts the relations, not that `π` is Frobenius).
+The cost of a twist splits exactly over the scales of a block flow, each scale's drop bounded below by any trial
+function (`cost_split`, `trial_le_drop`). At the first scale, one link, the drop is computed. Two plaquettes glued
+along a link lose, when the link is integrated, between `2m²` and `6m − 4m²` of the twist's variance, `m` the mean
+plaquette, so for SU(2) the drop tends to `2` as `β → ∞`; for U(1) it is at most `64/β` (`two_mul_sq_le_gluedDrop`,
+`gluedDrop_le`, `tendsto_gluedDrop`). Each doubling of a row of plaquettes loses at least `2 · 4ⁿ · m^(2ⁿ⁺¹)`
+(`rowDrop_ge`), and the `2(d − 1)` plaquettes on one link of a `d`-dimensional lattice lose `2/(d − 1)` in the limit,
+`2/3` in four dimensions and at least `1/2` there from `β = 3`, against `0` for U(1) in every dimension
+(`tendsto_starDrop_dim`, `tendsto_linkDrop4`, `half_le_linkDrop4`).
+
+Integrating the shared link conjugates one plaquette by the other, so the trial function vanishes when the plaquettes
+commute: the drop is what a non-abelian group keeps at weak coupling, and U(1), whose four-dimensional theory has
+massless photons, cannot. With every plaquette of the four-dimensional lattice in the weight the drop at one link is
+still at least `m³/(36 + 27m + 6m/β)`, where now `m ≥ 1 − 8/√β` on every lattice, so it is at least `1/400` for
+`β ≥ 256` on every side `L ≥ 2`: a floor that depends neither on the size of the lattice nor on how weak the coupling
+is (`linkDrop_ge`, `meanPlaquette_ge`, `linkDrop_pos_uniform`). The block is where the twist has to be chosen. Written
+in one fixed colour, as ym_gap's `unitTwist` is, a twist averages to zero on every plaquette whose corner is off the
+coarse lattice, because the frame there can be turned unseen, so the doubling from `2ᵏ` to `2ᵏ⁺¹` drops it by at most
+`(βA)²/16ᵏ` for a fixed total twist `A`, on every lattice (`condExp_plaquette_zero`, `flat_drop_unit_flux`): for that
+twist `ShellDropAt` is the wrong question.
+
+A coarse plaquette is seen with nothing lost (`carried_seen`), so the question is a drop at every scale for a twist
+carried to the coarse lattice or put on the walls of the block. Such a drop is proved at every doubling, with a floor
+that dies after about `½ log₂ β` of them (`one_twist`, `slip_every`, `thin_floors`); open is a floor that lasts for of
+the size `β` doublings. For any current and coupling, what one step removes is at least the square of the turned
+current still seen, over `6β` (`drop_ge_square`, Bogoliubov's inequality conditional on what is seen), and at one link
+that gives `m²/(18 + 6/β)`, at least `1/73` from `β = 256` (`linkDrop_ge_sq`, `linkDrop_uniform`); at larger spacings
+a move of many links needs the colour frames of its sites to agree, which in a gauge field they do not.
+
+Along one line they agree exactly: a column of `n` links turned in one colour costs `4n + 2` plaquettes, not `6n`, and
+its drop is at least `m²n²/((4n + 2)(2n + 1 + 1/β))`, rising toward `m²/8` (`col_cost`, `columnDrop_ge`), and since
+links that share no plaquette add their drops exactly, every second link counts and the column's floor grows without
+bound, `⌈n/2⌉ m²/(18 + 6/β)` (`drops_add`, `columnDrop_grows`); in a sheet or a cube the frames disagree by the flux
+around loops (`many_links`, `quad_form`), so the obstruction to a drop at every scale is the field strength itself,
+small at weak coupling (`mean_sharp`; the value, about `1.6/β` per plane, is computed). The mass gap is not proved.
 
 ## The SU(3) torus is an Eisenstein series at a point with complex multiplication
 
-The area transform of SU(3)
-Yang–Mills on a torus is the Eisenstein series at `ρ = e^{iπ/3}` less its edge,
-`(2π√3)^s/3 · E*(ρ, s) − Γ(s) 3^s ζ(2s)` (`su3Torus_eq_eisStar`), and every zero of `E*(ρ, ·)` other than `0` and
-`1` is on the line `Re s = ½` (`eisStar_rho_zero_re`). The corner `j = 0` of the cosmological billiard is
-supersingular at a prime `ℓ ≥ 5` exactly when `ℓ` is inert in `ℚ(ζ₃)`, the field of that torus
-(`flux_supersingular_iff_inertiaDegIn`).
+The area transform of SU(3) Yang–Mills on a torus is the Eisenstein series at `ρ = e^{iπ/3}` less its edge,
+`(2π√3)^s/3 · E*(ρ, s) − Γ(s) 3^s ζ(2s)` (`su3Torus_eq_eisStar`), and every zero of `E*(ρ, ·)` other than `0` and `1`
+is on the line `Re s = ½` (`eisStar_rho_zero_re`). The corner `j = 0` of the cosmological billiard is supersingular at
+a prime `ℓ ≥ 5` exactly when `ℓ` is inert in `ℚ(ζ₃)`, the field of that torus (`flux_supersingular_iff_inertiaDegIn`).
 
 ## The rapidity of the step is the lattice spacing
 
-At the coupling matched to Hecke degree `q` the fundamental
-Wilson weight is the step's ratio `2√q/(q + 1) = 1/cosh η`, `η = ½ log q`. As `q → ∞` the matched coupling tends to
-zero, and from some degree on it lies where the four-dimensional gap is proved (`tendsto_couplingStar`,
-`matched_uniformGap`); there every face weight of the flux sum is below the Ramanujan edge of the Hecke step
-(`flux_weight_matched`). As `q → 1⁺` the two-dimensional lattice torus at the matched coupling, and the torus of the
-Ramanujan edge above it, converge to the continuum torus when the number of plaquettes times `η²/6` tends to the
-area, so one plaquette has area `η²/6` (`hecke_edge_squeeze`, `tendsto_edge_torus_hecke`), and the rate of the edge
-weight is the Casimir, `(1 − H_k(η))/η² → k(k + 2)/6` (`tendsto_one_sub_heckeEdge`). The continuum is the limit of
-zero rapidity. In four dimensions the gap is proved at the couplings matched to all large primes, and is open at the
-small primes and in that limit.
+At the coupling matched to Hecke degree `q` the fundamental Wilson weight is the step's ratio
+`2√q/(q + 1) = 1/cosh η`, `η = ½ log q`. As `q → ∞` the matched coupling tends to zero, and from some degree on it
+lies where the four-dimensional gap is proved (`tendsto_couplingStar`, `matched_uniformGap`); there every face weight
+of the flux sum is below the Ramanujan edge of the Hecke step (`flux_weight_matched`). As `q → 1⁺` the two-dimensional
+lattice torus at the matched coupling, and the torus of the Ramanujan edge above it, converge to the continuum torus
+when the number of plaquettes times `η²/6` tends to the area, so one plaquette has area `η²/6` (`hecke_edge_squeeze`,
+`tendsto_edge_torus_hecke`), and the rate of the edge weight is the Casimir, `(1 − H_k(η))/η² → k(k + 2)/6`
+(`tendsto_one_sub_heckeEdge`). The continuum is the limit of zero rapidity. In four dimensions the gap is proved at
+the couplings matched to all large primes, and is open at the small primes and in that limit.
 
 ## What comes home turned has a mass
 
-A field that returns after `L` steps turned by an isometry `R` has
-`Σ ‖RX − X‖² ≤ L² Σ ‖X(n + 1) − X(n)‖²` (`turned_poincare`). For a pair `AB = −BA` in SU(2), a vortex, this removes
-the zero mode, light included (`vortex_floor_all`, `twisted_box_gap`). For Frobenius: with period `log p` and turn
-`χ(p)⁻¹` a wave fits exactly when the Euler factor `1 − χ(p)p^{iω}` vanishes, and the characters with no mass at `p`
-are as many as the primes over `p` in the cyclotomic field; for a quadratic character a split prime is massless and
-an inert prime has the vortex's value (`fits_iff_euler_pole`, `massless_characters_eq_primes`, `quadratic_mass`).
+A field that returns after `L` steps turned by an isometry `R` has `Σ ‖RX − X‖² ≤ L² Σ ‖X(n + 1) − X(n)‖²`
+(`turned_poincare`). For a pair `AB = −BA` in SU(2), a vortex, this removes the zero mode, light included
+(`vortex_floor_all`, `twisted_box_gap`). For Frobenius: with period `log p` and turn `χ(p)⁻¹` a wave fits exactly when
+the Euler factor `1 − χ(p)p^{iω}` vanishes, and the characters with no mass at `p` are as many as the primes over `p`
+in the cyclotomic field; for a quadratic character a split prime is massless and an inert prime has the vortex's value
+(`fits_iff_euler_pole`, `massless_characters_eq_primes`, `quadratic_mass`).
 
 ## The gap as an index that changes only at a resonance
 
-Along a path of symmetric operators with no kernel the
-number of negative squares is constant, so a step that starts with rank one and never has a level exactly at the
-threshold ends with a gap (`hasNeg_iff_of_path`, `contracts_of_path`). It is enough that a level at the threshold
-gains less from the coupling than the threshold does, the place vortex stretching has in the growth of enstrophy
-(`not_hasNeg_of_crossing`, `gap_of_stretch_bound`). These are finite-dimensional, and the inequality at a resonance
-is open for the transfer step.
+Along a path of symmetric operators with no kernel the number of negative squares is constant, so a step that starts
+with rank one and never has a level exactly at the threshold ends with a gap (`hasNeg_iff_of_path`,
+`contracts_of_path`). It is enough that a level at the threshold gains less from the coupling than the threshold does,
+the place vortex stretching has in the growth of enstrophy (`not_hasNeg_of_crossing`, `gap_of_stretch_bound`). These
+are finite-dimensional, and the inequality at a resonance is open for the transfer step.
 
 ## Classical theorems first proved in Lean here
 
