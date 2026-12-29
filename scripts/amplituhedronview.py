@@ -8,7 +8,8 @@ to the defects on the amplitudedron", "binary codes can you show": the binary co
 those codes as the rule (Dec29/AmplituhedronCodes). Tom 2026-12-29: "add the proof to the amplituhedron viewer page": the two parities of §11 and the proof of
 (11.2), that ⟨Y 0 j+1 j+2 j+3⟩ flips k times, with the rows ⟨0 a b b+1⟩ telescoping (Dec29/AmplituhedronParity/Consecutive). Tom 2026-12-29: "add the throat lattice to the amplituhedron page how does the defect affect the geometry": the throat over a code's
 lattice, and the defect on it (Dec29/ThroatLattice/ThroatDefect). Tom 2026-12-29: "add the duality to the amplituhedron page": the S law of θ₃ as
-Kramers–Wannier duality on the throat's cells, and the gap at one width as a flip's cost at the dual width (Dec29/ThroatLattice/ThroatDuality). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
+Kramers–Wannier duality on the throat's cells, and the gap at one width as a flip's cost at the dual width (Dec29/ThroatLattice/ThroatDuality). Tom 2026-12-29: "Add a fabric-duality section to the amplituhedron page":
+MacWilliams for every code on the throat, and Wegner's duality of the fabric's ℤ₂ gauge theory (Dec29/ThroatLattice/CodeDuality, Dec29/FabricDuality). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
 /usr/bin/python3; `--axioms` asks Lean again."""
 import notepage as N
 from dec25view import need
@@ -42,7 +43,10 @@ CITED = [('Dec25/PositiveGeometry/Amplituhedron', ['posData_moment', 'finrank_of
                                                'throat_golay_agree']),
          ('Dec29/ThroatNodes/LatticeLevels', ['lattice_throat_poisson', 'zero_shell_is_integral']), ('Dec29/ThroatNodes/LeechThroat', ['leech_throat_poisson', 'golay_minus_leech']),
          ('Dec29/ThroatLattice/ThroatDuality', ['thA_S', 'thrQ_halves', 'cell_hadamard', 'kramers_wannier', 'self_dual_odds', 'self_dual_place', 'throat_signed',
-                                                'throat_parity_dual', 'throat_self_dual'])]
+                                                'throat_parity_dual', 'throat_self_dual']),
+         ('Dec29/ThroatLattice/CodeDuality', ['macwilliams', 'throat_code_duality', 'throat_e8_selfdual']),
+         ('Dec29/FabricDuality/Wegner', ['mem_faceCode_iff_incid', 'gauge_surfaces', 'gauge_tanh', 'surfaces_twists', 'wegner', 'dual_coupling', 'self_dual_coupling',
+                                         'throat_fabric'])]
 
 BODY = r'''
 <style>:root{--s3:#00b894} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888}} :root[data-theme="dark"]{--s3:#00a888} #poly,#cosmo{touch-action:none;cursor:grab;user-select:none}</style>
@@ -156,6 +160,17 @@ BODY = r'''
   <div class="controls"><label for="ds">s = e<sup>2a</sup> + e<sup>2b</sup></label> <input id="ds" type="range" min="-3" max="3" step="0.01" value="0.7"> <span id="dsv" class="mono"></span></div>
   <div class="two"><div class="chart"><div id="dualc"></div><div class="key"><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s1)"/></svg>gap at s, δ(s) = log(Qₑ/Qₒ) at 1/s</span><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s2)"/></svg>cost of a flip at s, log(Qₑ/Qₒ) at s</span></div><div class="cap">The horizontal axis is log s; the dashed line is the self-dual width s = 1</div></div><div class="card" id="dualf"></div></div>
   <p class="note">Qₑ and Qₒ are summed in the page over |m| ≤ 80; the curves are cut at 6. <b>This is not the Yang–Mills gap.</b> The cells are independent parities of one Gaussian lattice, a model in which the gap is exactly the dual flip cost. Whether non-commuting flips keep a gap at weak coupling is the fabric's open question. √2 − 1 is the fixed point of the same duality map as the square-lattice Ising model's e<sup>−2K<sub>c</sub></sup>; nothing here is a theorem about a spin lattice.</p>
+</section>
+
+<section id="fab-s">
+  <h2>The duality on the fabric</h2>
+  <p class="lede">On n coordinates bound by a code, the S law of the section above becomes MacWilliams' identity, here proved for every binary code ({{macwilliams}}). A code's throat sum at width 1/s is (s/2)<sup>n/2</sup>·|C| times its dual code's at width s ({{throat_code_duality}}). The Hamming code [7, 4] goes to the simplex code [7, 3], and the repetition code to the even-weight code. The E₈ code is its own dual, so its throat sum is self-dual ({{throat_e8_selfdual}}).</p>
+  <p class="lede">The fabric's own code is the code of face words that close up at every link of the 4D lattice, the rule the cell defect uses on the faces. Over ℤ₂ a configuration of link flips gives each face the sum of its four edges. A face word closes up exactly when it is orthogonal to every link's flux, so the fabric's code is the dual code of ℤ₂ gauge theory ({{mem_faceCode_iff_incid}}). MacWilliams then makes the strong-coupling expansion exact. The gauge theory with face weights e<sup>±β</sup> is 2<sup>links</sup> cosh(β)<sup>faces</sup> times the sum over closed surfaces of tanh(β)<sup>area</sup> ({{gauge_surfaces}}, {{gauge_tanh}}). Every closed surface is, once, a word of cubes plus a combination of the six planes that wrap the torus. A cube is a link of the dual lattice, so the closed surfaces are the dual theory's flux sums over 't Hooft's six twists, at the dual coupling e<sup>−2β*</sup> = tanh β ({{surfaces_twists}}, {{wegner}}). That is Wegner's duality on the torus.</p>
+  <p class="lede">The map between the couplings is the one the S law puts on a cell: tanh β = (1 − r)/(1 + r) at r = e<sup>−2β</sup> ({{dual_coupling}}). Read a throat of width s as a face weight, r = Qₒ/Qₑ. Then the width s is the coupling β(s) = ½ log(Qₑ/Qₒ), and the dual width 1/s is the dual coupling β* ({{throat_fabric}}). They meet at s = 1, at β = ½ log(1 + √2) ≈ 0.4407 ({{self_dual_coupling}}). That is where 4D ℤ₂ lattice gauge theory has its transition (first order: Creutz, Jacobs and Rebbi; known, not proved here). On the strong side the smallest closed surface, a cube's six faces, costs tanh⁶ β: the lowest defect, on the fabric's own lattice.</p>
+  <div class="controls"><label for="fs">s = e<sup>2a</sup> + e<sup>2b</sup></label> <input id="fs" type="range" min="-2.5" max="2.5" step="0.01" value="-0.5"> <span id="fsv" class="mono"></span></div>
+  <div class="card" id="fabf"></div>
+  <div class="card" style="overflow-x:auto"><table class="n" id="fabt"></table></div>
+  <p class="note">The duals are found in the page by testing every word against the code, and both sides are summed over the words. <b>The duality is abelian.</b> SU(2) has none, and the strip question for the real gap sits where this argument stops. In the Lean the dual side is a sum over cube words, the dual theory's flux patterns. Writing it over dual link configurations needs one more constant, and spelling out cubes as dual links would take a relabelling proof. Neither is proved here.</p>
 </section>
 
 <section id="par-s">
@@ -350,7 +365,22 @@ function drawDual(){ const ls = +$('ds').value, s = Math.exp(ls); $('dsv').textC
   $('dualf').dataset.ok = ok; $('dualf').innerHTML = `<div class="kv"><span>width s, dual width 1/s</span><b class="mono">${f(s)}, ${f(1 / s)}</b><span>odds of a flip at s, r = Qₒ/Qₑ</span><b>${f(r)}</b><span>odds at 1/s</span><b>${f(rd)}</b><span>(1 − r)/(1 + r)</span><b>${f(kw)}</b><span>gap at s, δ = log(Qₑ/Qₒ) at 1/s</span><b>${f(gap)}</b><span>cost of a flip at s</span><b>${f(cost)}</b><span>parity over 4 cells, and e<sup>−4δ</sup></span><b class="mono">${f(corr)}, ${f(viaGap)}</b><span>at s = 1</span><b>odds √2 − 1 = ${f(Math.SQRT2 - 1)}, gap log(1 + √2) = ${f(sd)}</b><span>Kramers–Wannier and the parity identity, here</span><b>${ok ? (cond > 1e-12 ? 'both hold, to the rounding of Qₑ − Qₒ at this width' : 'both hold') : 'no'}</b></div>`;
 }
 $('ds').addEventListener('input', drawDual);
-drawCode(); drawGlue(); drawDef(); drawThr(); drawDual(); drawPar();
+// ---- the duality on the fabric (CodeDuality, FabricDuality): β(s) = ½ log(Qₑ/Qₒ)(s), β* at 1/s, tanh β = e^(−2β*); MacWilliams on the throat for small codes
+const dualOf = (C, n) => { const D = []; for (let u = 0; u < 1 << n; u++) if (C.every(c => pc(u & c) % 2 === 0)) D.push(u); return D; };
+const FABC = [['repetition [3, 1]', 3, REP3], ['Hamming [7, 4]', 7, H7], ['E₈ code [8, 4]', 8, E8W]].map(([nm, n, C]) => [nm, n, C, dualOf(C, n)]);
+function drawFab(){ const s = Math.exp(+$('fs').value); $('fsv').textContent = s < 1 ? s.toFixed(3) : s.toFixed(2);
+  const [e, o] = halves(s), [ed, od] = halves(1 / s), b = Math.log(e / o) / 2, bs = Math.log(ed / od) / 2, th = Math.tanh(b), ok1 = Math.abs(th - Math.exp(-2 * bs)) <= 1e-9 + 1e-6 * th;
+  const bc = Math.log(1 + Math.SQRT2) / 2, side = Math.abs(b - bc) < 0.01 ? 'at the self-dual coupling' : b < bc ? 'strong coupling (β < 0.4407): each face of a closed surface weighs tanh β, which is small' : 'weak coupling (β > 0.4407): the dual coupling β* is strong';
+  const f = v => v < 1e-4 || v > 1e4 ? v.toExponential(3) : v.toPrecision(5);
+  let ok2 = true;
+  $('fabt').innerHTML = '<tr><th>code</th><th>n</th><th>words</th><th>dual words</th><th>code at 1/s</th><th>(s/2)<sup>n/2</sup>·|C|·dual at s</th><th></th></tr>' + FABC.map(([nm, n, C, D]) => {
+    const lhs = C.reduce((t, c) => t + ed ** (n - pc(c)) * od ** pc(c), 0), rhs = (s / 2) ** (n / 2) * C.length * D.reduce((t, u) => t + e ** (n - pc(u)) * o ** pc(u), 0), good = Math.abs(lhs - rhs) <= 1e-9 * Math.abs(rhs); ok2 = ok2 && good;
+    return `<tr><td>${nm}</td><td>${n}</td><td>${C.length}</td><td>${D.length}${D.length === C.length && D.every(u => C.includes(u)) ? ' (itself)' : ''}</td><td>${f(lhs)}</td><td>${f(rhs)}</td><td>${good ? '✓' : '✗'}</td></tr>`; }).join('');
+  $('fabf').dataset.ok = ok1 && ok2;
+  $('fabf').innerHTML = `<div class="kv"><span>the face weight r = Qₒ/Qₑ at s</span><b>${f(o / e)}</b><span>the coupling β(s) = ½ log(Qₑ/Qₒ)</span><b>${f(b)}</b><span>the dual coupling β* at 1/s</span><b>${f(bs)}</b><span>tanh β and e<sup>−2β*</sup></span><b class="mono">${f(th)}, ${f(Math.exp(-2 * bs))}</b><span>a cube's six faces on the strong side, tanh⁶ β</span><b>${f(th ** 6)}</b><span>the self-dual coupling ½ log(1 + √2)</span><b>${f(bc)}</b><span>here</span><b>${side}</b></div>`;
+}
+$('fs').addEventListener('input', drawFab);
+drawCode(); drawGlue(); drawDef(); drawThr(); drawDual(); drawFab(); drawPar();
 '''
 
 
@@ -360,7 +390,7 @@ def main():
     need(ASS, '∑ F ∈ faces (n + 1), (q - 1) ^ F.dim = ∫ θ in (0 : ℝ)..π, rotEnergy q θ ^ n * haar θ')
     code = {'__TNN__': N.block(AMP, 'def TNN'), '__POS__': N.block(AMP, 'def PosData'), '__AMP__': N.block(AMP, 'def amplituhedron'), '__CUTS__': N.block(WAV, 'def cuts'), '__PSI__': N.block(WAV, 'def psi').split('\n  termination_by')[0],
             '__AMPL__': N.block(WAV, 'def amp '), '__COS__': N.block(COS, 'def cosmohedron')}
-    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('thr-s', 'The throat over a lattice'), ('dual-s', 'The duality'), ('par-s', 'Two parities'), ('open-s', 'What is missing'),
+    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('thr-s', 'The throat over a lattice'), ('dual-s', 'The duality'), ('fab-s', 'The duality on the fabric'), ('par-s', 'Two parities'), ('open-s', 'What is missing'),
             ('thm-s', 'The theorems')], code)
 
 

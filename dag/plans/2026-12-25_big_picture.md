@@ -7081,6 +7081,10 @@ Tom: "Duality on the fabric. General MacWilliams on the throat, then the 4D face
 
 **What it says.** One duality from the cell to the fabric: the `S` law of `θ₃` on a cell, MacWilliams on a code, Wegner on the 4D lattice. The
 same map `(1 − r)/(1 + r)` and the same fixed point `√2 − 1`. Abelian only: where SU(2) has no dual is where the strip question lives.
+
+On the amplituhedron page, section "The duality on the fabric" (Tom: "Add a fabric-duality section to the amplituhedron page, then push"). A slider
+reads the throat's width `s` as a face weight: the coupling `β(s)`, the dual `β*` at `1/s`, the check `tanh β = e^{−2β*}` and a cube's cost `tanh⁶ β`.
+A table checks MacWilliams on the throat for the repetition, Hamming and `E₈` codes against their duals, found in the page. 120 theorems named.
 ### 10.335 The 29th: every view of every shell of `E₈` is round plus Ramanujan's `τ`
 
 Tom: "okay what does it prove wire?". Join 345. `RH.DimensionVelocity.mean_departure`: for every projection of `ℝ⁸`, the mean fourth power of the velocity on the

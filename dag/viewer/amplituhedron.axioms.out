@@ -22,6 +22,8 @@
 -- module Vendor/Whole/Dec29/AmplituhedronParity/ParityW.lean f032062ed15ce060
 -- module Vendor/Whole/Dec29/AmplituhedronParity/Resign.lean b3ff9c600c69d2da
 -- module Vendor/Whole/Dec29/AmplituhedronParity/TwoRows.lean 878e7a533db32fb9
+-- module Vendor/Whole/Dec29/FabricDuality/Wegner.lean aa8698ba64b39a8f
+-- module Vendor/Whole/Dec29/ThroatLattice/CodeDuality.lean d7f042093fd03eff
 -- module Vendor/Whole/Dec29/ThroatLattice/ThroatDefect.lean 6e569933d98c57e1
 -- module Vendor/Whole/Dec29/ThroatLattice/ThroatDuality.lean c0435335cda6ad85
 -- module Vendor/Whole/Dec29/ThroatLattice/ThroatLattice.lean 4ce193073fca9c19
@@ -136,4 +138,15 @@
 'RH.ThroatLattice.throat_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatLattice.throat_parity_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatLattice.throat_self_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8369 MB, largest Lean process 5923 MB, 6 s compiling, done
+'RH.ThroatLattice.macwilliams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_code_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_e8_selfdual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FabricDuality.mem_faceCode_iff_incid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FabricDuality.gauge_surfaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FabricDuality.gauge_tanh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FabricDuality.surfaces_twists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FabricDuality.wegner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FabricDuality.dual_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FabricDuality.self_dual_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FabricDuality.throat_fabric' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 6895 MB, largest Lean process 5850 MB, 4 s compiling, done
