@@ -648,6 +648,14 @@ that is not a corner, everything away from that point can be rounded off without
 the same side. Two frames of any shape have the numbers of the rings, `0` and `−1` (`shapes_apart`, `shapes_linked`); on two squares and on the tip of a diamond the jump theorems give the
 same (`squares_jump`, `tip_jump`, `brush_jump`). Not here: a corner that meets a corner.
 
+**The linking number is half the signed crossings.** Two closed curves, with corners or not, are drawn from above. The drawing has finitely many crossings, none in a corner, and at each the
+curves point different ways. The sign of a crossing is that of the height of the first curve over the second times the oriented area of the two directions (`crossSign`). Then Gauss's integral is half the sum of the signs
+(**`Drawing.crossing_count`**). The proof presses the curves flat. The height times `l > 0` does not change the integral, because the curves stay apart on the way (`link_press`, by `link_homotopy`). As `l → 0` Gauss's element tends to zero
+except at the crossings, where the curves are two straight wires at the distance `l` times their height; each leaves `±2π`, half of the whole sky (**`crossing_half`**, by `two_wires` and `near`). Lifted high enough the second curve is not linked with the first
+(`lifted`), and all its crossings are then of one kind; so without the heights the signs cancel (`Drawing.signs_cancel`), two closed curves in the plane cross an even number of times (**`Drawing.even_crossings`**), and it is
+enough to add up the crossings where the first curve is on top, with whole signs (**`Drawing.over_count`**). For the two rings and for two square frames the count gives `−1`, as the jump did (`rings_count`, `squares_count`). The theorem is classical. Not
+here: a crossing in a corner; curves that run along each other in the drawing.
+
 For a massless spinor Weyl's equation in flat space is Dirac's on the sphere, with the logarithm of the distance as the time
 (`weyl_iff_dirac`). Weyl's operator takes the spinors of one degree onto those of the degree below, because the Laplacian is onto, so there
 are `(l + 1)(l + 2) = ν² − ¼` solutions at `ν = l + 3/2` and as many antiparticles at `−ν` (`weyl_count`, `weyl_wave_iff`), **`2(ν² − ¼)`

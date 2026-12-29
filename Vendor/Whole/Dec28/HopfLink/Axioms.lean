@@ -2,6 +2,7 @@ import Vendor.Whole.Dec28.HopfLink.LightLink
 import Vendor.Whole.Dec28.HopfLink.WholeNumber
 import Vendor.Whole.Dec28.HopfLink.Rings
 import Vendor.Whole.Dec28.HopfLink.Frames
+import Vendor.Whole.Dec28.HopfLink.CountRings
 
 /-! The axioms of the linking of Hopf's circles (`RH.HopfLink`). -/
 
@@ -58,3 +59,13 @@ import Vendor.Whole.Dec28.HopfLink.Frames
 #print axioms RH.HopfLink.tip_jump
 #print axioms RH.HopfLink.tip_brush
 #print axioms RH.HopfLink.brush_jump
+#print axioms RH.HopfLink.link_press
+#print axioms RH.HopfLink.crossing_half
+#print axioms RH.HopfLink.count_in
+#print axioms RH.HopfLink.Drawing.crossing_count
+#print axioms RH.HopfLink.lifted
+#print axioms RH.HopfLink.Drawing.signs_cancel
+#print axioms RH.HopfLink.Drawing.over_count
+#print axioms RH.HopfLink.Drawing.even_crossings
+#print axioms RH.HopfLink.rings_count
+#print axioms RH.HopfLink.squares_count

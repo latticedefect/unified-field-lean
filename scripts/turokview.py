@@ -40,6 +40,7 @@ BASE = [('Dec18/TurokCmHartnollMp/FriedmannBilliard', ['beta_pt', 'walls_pt', 'b
         ('Dec28/HopfLink/TwoWires', ['two_wires']), ('Dec28/HopfLink/Crossing', ['jump', 'jump_one']), ('Dec28/HopfLink/Rings', ['rings_linked']),
         ('Dec28/HopfLink/Average', ['link_avg', 'gauss_whole_corners']), ('Dec28/HopfLink/Homotopy', ['link_homotopy']), ('Dec28/HopfLink/Corners', ['corner_jump_one']),
         ('Dec28/HopfLink/CornerPass', ['corner_half', 'jump_agree', 'jump_differ']), ('Dec28/HopfLink/Frames', ['squares_jump', 'shapes_linked', 'tip_jump', 'brush_jump']),
+        ('Dec28/HopfLink/Flat', ['link_press', 'crossing_half']), ('Dec28/HopfLink/Count', ['crossing_count', 'signs_cancel', 'even_crossings', 'over_count']), ('Dec28/HopfLink/CountRings', ['rings_count', 'squares_count']),
         ('Dec28/GhostField/GhostField', ['phi4_is_square', 'complete_square', 'phi4_coupling', 'shift_is_boost', 'current_conserved', 'ward_quartic', 'ward_protects_square', 'krein_index',
                                          'born_total', 'born_ghost_even', 'born_weak', 'born_negative'])]
 FE, FB, SS, HT = (W + x for x in ('Dec14/FabricEntropy/FabricEntropy.lean', 'Dec18/TurokCmHartnollMp/FriedmannBilliard.lean', 'Dec18/TurokCmHartnollMp/SheetSwap.lean',
@@ -198,7 +199,8 @@ BODY_TAIL = r'''
     antisymmetric, and their lines are circles ({{hopf_light}}, {{hopf_circle}}), any two linked exactly once ({{hopf_gauss}}); the hand of the light is their linking number, curl V = −2 L V ({{light_hand_is_linking}}). The counts are textbook physics; here they are ranks computed from the field equations, with a proof that nothing is missing ({{light_complete}}, {{weyl_complete}}).</li>
     <li><b>Gauss's linking integral is always a whole number, by Dirac's argument.</b> For any two closed curves that do not touch ({{gauss_whole}}). The element of the integral is the field of a magnetic pole, and the string of its potential can
     be moved for whole multiples of 4π ({{dirac_string}}). And when two curves pass cleanly through each other the number changes by exactly one ({{jump_one}}). Both hold for curves with sharp
-    corners ({{gauss_whole_corners}}, {{corner_jump_one}}); when a corner itself goes through, each of its arms counts for a half ({{corner_half}}). The theorems are classical; they were not in Mathlib.</li>
+    corners ({{gauss_whole_corners}}, {{corner_jump_one}}); when a corner itself goes through, each of its arms counts for a half ({{corner_half}}). And it is
+    half the sum of the signed crossings in a flat drawing ({{crossing_count}}): press the curves flat, and Gauss's integral is left with a half from each crossing ({{crossing_half}}). The theorems are classical; they were not in Mathlib.</li>
     <li><b>The energy of the light is E₄.</b> On a closed universe the sum over the modes of a scalar field is the modular form E₄ at i√κ/(2πT) ({{cub_eq_E4}}, {{scalar_exact}}). That such sums are modular is known in physics (Cardy 1991; Kutasov and Larsen 2001); here it
     is proved, with the lowest energy ½ζ(−3) as the same constant term.</li>
     <li><b>The flat universe is the square torus.</b> The rotation to complex time is κ ↦ −κ, and on the flat wall it maps the universe to itself: the automorphism [i] of the square torus

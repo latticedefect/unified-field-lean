@@ -15600,6 +15600,9 @@ import Vendor.Whole.Dec28.HopfLink.Homotopy
 import Vendor.Whole.Dec28.HopfLink.Corners
 import Vendor.Whole.Dec28.HopfLink.CornerPass
 import Vendor.Whole.Dec28.HopfLink.Frames
+import Vendor.Whole.Dec28.HopfLink.Flat
+import Vendor.Whole.Dec28.HopfLink.Count
+import Vendor.Whole.Dec28.HopfLink.CountRings
 import Vendor.Whole.Dec28.GhostField.GhostField
 import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
 import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin

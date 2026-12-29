@@ -7307,3 +7307,19 @@ Tom: "Prove it for curves with sharp corners". `Vendor/Whole/Dec28/HopfLink/Aver
 **What it teaches.** The linking number does not see how smooth a curve is. A whole number that depends continuously on the curve cannot change under a small one, so every curve may be exchanged for a round one next to it; the smoothness in 220 and 222 was a means and not a condition. What is left to a corner is its two directions, and they enter by halves: slide the other curve a little along one arm, and it meets the curve once beside the corner or not at all.
 
 **Triviality, and what it does not say.** `squares_cross`, `tip_through` and `tip_brush` show that the hypotheses can be met by curves with corners. The number of the frames is found twice, by drawing them out of the rings (`shapes_linked`) and by the jump (`squares_jump`, `tip_jump`), and it is the same. **Check.** For polygons with 6 and 8 sides, in closed form, at 200 positions: within `2·10⁻¹⁴` of a whole number and equal to the count of the signed crossings at each. **Not here:** a corner that meets a corner; a contact that only grazes; several contacts at one moment.
+
+## 229. The linking number is half the signed crossings of a flat drawing, 2026-12-29
+
+Tom: "Prove the crossing count. The total is half the signed crossings in a flat drawing; the page uses this unproved". `Vendor/Whole/Dec28/HopfLink/Flat.lean`, `Count.lean`, `CountRings.lean`, `RH.HopfLink`, 10 more theorems in `Axioms.lean`, standard, built under memguard. Shown in picture 7 of the Turok page ("press the wires flat", and the drawing from above).
+
+**What was there.** `two_wires`, `near`, `root_int`, `inv_norm_le` (222); `link_homotopy`, `W_bound`, `W_tendsto`, `LPair.gauss_whole_corners` (228).
+
+**In Lean.**
+- `press`, `det3_press`, **`link_press`**; `flatR`, `flatR_linear`, **`crossing_half`**.
+- `link_G`, **`count_in`** (one period that starts at no crossing); `Drawing`, `crossSign`, `base`, **`Drawing.crossing_count`**.
+- `link_small`, `lifted`, **`Drawing.signs_cancel`**, **`Drawing.over_count`**, **`Drawing.even_crossings`**.
+- `rings_drawing`, `rings_count`; `squares_drawing`, `squares_count`.
+
+**What it teaches.** The pressing `l` stands where the time `s` stood in 222: a crossing of the drawing is a crossing in space at `l = 0`, with the height as its speed, and `near` and `two_wires` apply word for word. Pressed through to the mirror image the number would change sign, and each crossing would jump by one; at `l = 0+` one is half way, so each is a half. All the crossings come at the same moment `l = 0`, and the integral does not mind, because it is a sum over the places.
+
+**Triviality, and what it does not say.** The half is not put in: `Drawing` says only where the curves cross in the drawing, and `clean` that they point different ways there. `rings_drawing` and `squares_drawing` show that the hypotheses can be met, the second with corners, and the count agrees with `rings_linked` and `shapes_linked`, which come from the jump. **Check.** The page's loops, round and with corners, at 153 positions: half the signed crossings, the crossings with the first on top, and the integral in closed form, pressed and not, all the same; the number of crossings even at each. **Not here:** a crossing in a corner; curves that run along each other in the drawing; the drawing from another direction than the third axis, which is a rotation away.
