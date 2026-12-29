@@ -9643,3 +9643,28 @@ Tom: "Raise the check", "Extend the kernel check past 1199 to lift the small-cyc
 **What it teaches.** The stopping time, not the orbit, is what a check must pay for: at most 176 steps for every start below a million (at stdout; the kernel allows 300), and three residue classes mod 4 fall by hand. Against the edge, the bound on cycles climbs by the continued fraction of `log₂ 3`, as the window (281) says it must: the first `m` the check misses, 971 at `N = 10^5` (at stdout) and 2966 at `N = 10^6`, are where `m log₂ 3` falls just short of a whole number (`1538.9986`, `4700.9988`); there `2^K − 3^m` is smallest against `3^m` and a cycle has the most room. A tenfold check bought a threefold bound. An escape is now pinned within `4 · 10^-7` of the critical winding at every prefix.
 
 **Triviality, and what it does not say.** `block_i`, `pairCheck_eq` and `2^4700 < 3^2966` are evaluations; the rest is strong induction, the edge and monotonicity in `K`. Published computer searches go much further (every start below `2^68` falls); the point here is a kernel-checked bound in the tree. **Not here:** `NoDivergence`; the charged twist above 2965 odd steps; a bound that does not depend on the size of the check.
+
+## 315. `Δ > 0` on the imaginary axis, and the Leech throat is strictly the smallest of the rank-24 code lattice throats, 2026-12-29
+
+Tom: "Prove Δ > 0".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/LeechMinimal.lean`, `RH.ThroatNodes`, 9 theorems, standard axioms.
+
+**Used by name.** Mathlib: `ModularForm.discriminant_eq_q_prod` (`Δ = q ∏ (1 − qⁿ⁺¹)²⁴`), `multipliableLocallyUniformlyOn_eta`,
+`ModularForm.discriminant_ne_zero`, `Multipliable.tprod_pow`, `HasProd.map`. The tree: `code_minus_leech`, `golay_minus_leech`, `dualPt`
+(`LeechThroat.lean`, join 312); `RH.PlaneJoins.rA_one` (`r(1) = 2n + 16 A₄`). The search for positivity of `Δ` found none in the tree.
+
+- **`discriminant_imag`**: for every `z` with `Re z = 0`, `Δ(z)` is a positive real number. On the imaginary axis `q = e^{−2π Im z}` is real, so every factor
+  of the product is real; `P = ∏ (1 − qⁿ⁺¹)` is its own conjugate (`HasProd.map` with the continuous conjugation, then uniqueness), hence real; and
+  `Δ = q P²⁴` with `P ≠ 0` because `Δ ≠ 0`, so `P²⁴ > 0`. No positivity of the infinite product is used.
+- **`deltaR_pos`**, **`discriminant_dual`**: at the throat's dual point `i/(e^{2a} + e^{2b})`, `Δ = deltaR a b > 0`.
+- **`code_minus_leech_real`**: for every Type II code of length 24, the throat over its lattice minus the Leech throat is
+  `cosh(a − b)^{−12} (48 + 16 A₄) Δ(i/s)`.
+- **`code_minus_leech_ge`**, **`leech_throat_lt_code`**: the difference is at least `48 cosh(a − b)^{−12} Δ(i/s) > 0`: **the Leech throat is strictly
+  below the throat over the lattice of every Type II code of length 24**, at every `a, b`. **`golay_minus_leech_real`**: Golay attains the bound.
+
+**What it teaches.** A code's lattice always has the 48 roots `±2eᵢ`, so it is never rootless. Each root adds the same positive amount,
+`cosh(a − b)^{−12} Δ(i/s)`, to the throat. The Leech lattice has none and sits below all of them, and Golay, with no words of weight 4, is the nearest.
+The sign of that amount is the sign of `Δ` on the imaginary axis, a square times `q`.
+
+**What it does not say.** Only lattices of codes are compared with Leech. For every even unimodular lattice of `ℝ²⁴`, the same argument needs the
+throat over a general lattice of `ℝ²⁴` (the port's `S` law and `lattice_theta` hold for all of them), which is not set up here.

@@ -6821,3 +6821,13 @@ Tom: "Raise the check", "Extend the kernel check past 1199 to lift the small-cyc
 The kernel now follows each start only until it falls below itself, and strong induction closes the rest: every number up to a million reaches 1 (`verified_million`). Even starts and `4j + 1` fall by hand; only `n ≡ 3 (mod 4)` goes to the kernel, eight blocks, 305 s. The edge bound decreases in `K`, so one `K` per number of odd steps is checked (`pairCheck_spec`): no nontrivial cycle has at most 2965 odd steps (`cycles_million`), so every nontrivial cycle has at least 2966 odd steps and 4701 steps (`cycle_long`). An escape winds at rate at least `0.2618591` from its least point (`escape_winds_million`), within `4 · 10^-7` of the critical rate.
 
 **What it says.** The bound on cycles climbs by the continued fraction of `log₂ 3`: the first `m` missed has `m log₂ 3` just short of a whole number (`2966 log₂ 3 = 4700.9988`). At `N = 10^5` the same check reaches 970 (at stdout); tenfold more reaches 2965.
+
+### 10.308 The 29th: `Δ > 0`, and Leech is the smallest throat
+
+Tom: "Prove Δ > 0". Join 315. `RH.ThroatNodes.discriminant_imag`: `Δ` is a positive real on the imaginary axis, from Mathlib's product: the product
+is its own conjugate, so it is real, and `Δ = q P²⁴` with `P ≠ 0`. With it, `leech_throat_lt_code`: the Leech throat is strictly below the throat over
+the lattice of every Type II code of length 24, by at least `48 cosh(a − b)^{−12} Δ(i/s)`, and Golay attains that (`golay_minus_leech_real`). Nine
+theorems, standard axioms. On `kerr.html`: the fact.
+
+**What it says.** Each root raises the lattice throat by the same positive amount; codes always give at least 48 roots, so Leech, with none, is the
+minimum.

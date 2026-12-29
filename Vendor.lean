@@ -15659,6 +15659,7 @@ import Vendor.Whole.Dec29.ThroatNodes.ThroatLadder
 import Vendor.Whole.Dec29.ThroatNodes.ThroatResidues
 import Vendor.Whole.Dec29.ThroatNodes.LatticeLevels
 import Vendor.Whole.Dec29.ThroatNodes.LeechThroat
+import Vendor.Whole.Dec29.ThroatNodes.LeechMinimal
 import Vendor.Whole.Dec29.ThroatLattice.ThroatLattice
 import Vendor.Whole.Dec29.ThroatLattice.Axioms
 import Vendor.Whole.Dec29.StrongBSD.Statement
