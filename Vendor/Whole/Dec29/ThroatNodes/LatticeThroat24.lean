@@ -20,9 +20,9 @@ For any lattice `L ⊂ ℝ²⁴` that is even (`EvenNormSq`) and unimodular, `la
 raises it by the same positive amount `cosh(a − b)^{−12} Δ(i/s)`. So the minimum is reached exactly by the rootless lattices, at every pair of
 dilations at once.
 
-**What it does not say.** That a rootless even unimodular lattice of `ℝ²⁴` is the Leech lattice (Conway) is not used or proved here. The port has
-pieces of that classification (`spanZ_minShell_eq_leechLattice`, `lattice_isometric_leech_of_contactSet_is_leech`), but no single theorem that was found
-in the search. Here "minimal" is stated for rootless lattices; with Conway's theorem it would be the Leech lattice alone.
+**What it does not say.** That a rootless even unimodular lattice of `ℝ²⁴` is the Leech lattice is not used here. The tree has it,
+`RH.NiemeierClasses.niemeier_class23`, `isometricR_leech` and `niemeierR_existsUnique` in `Vendor/Whole/Dec24/NiemeierClasses/`, and
+`ConwayLeech.lean` puts it in this file's form: the minimum is the Leech lattice alone (`lat_throat_minimal_iff_leech`).
 -/
 
 set_option autoImplicit false

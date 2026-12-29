@@ -9751,8 +9751,9 @@ Lean: `Vendor/Whole/Dec29/ThroatNodes/LatticeThroat24.lean`, `RH.ThroatNodes`, 1
 **Used by name.** The port: `thetaSeries_transform_S_of_even_unimodular` (Poisson for every even unimodular lattice of `ℝ²⁴`), `summable_thetaTerm`,
 `isZLattice_of_unimodular_work`, `finite_thetaShell`, `Rootless`. `LeechTheta.lean`: `lattice_theta` (`Θ_L = Θ_Leech + r_L(1) Δ`), `discrete_of_even`,
 `rR_leech_one`. `LeechThroat.lean` (join 312) and `LeechMinimal.lean` (join 315): `leech_integrand_eq`, `dualPt`, `dual_im_pos`, `latK_sq_div`,
-`discriminant_dual`, `deltaR_pos`. Searched for a single port theorem "rootless even unimodular ⇒ isometric to Leech" (Conway); found the pieces
-(`spanZ_minShell_eq_leechLattice`, `lattice_isometric_leech_of_contactSet_is_leech`), not one statement, so it is not used.
+`discriminant_dual`, `deltaR_pos`. Niemeier's theorem, rootless class included, is in the tree (`RH.NiemeierClasses.niemeier_class23`,
+`isometricR_leech`, `niemeierR_existsUnique`, in `Vendor/Whole/Dec24/NiemeierClasses/`); it is not used here, and join 322 wires it to the throat.
+(Corrected: this paragraph first said no such theorem had been found, after a search of the port alone.)
 
 - **`latThroat L a b`**: the throat's integrand summed over `L`; `leechThroat_eq`: the Leech throat is `latThroat Λ`.
 - **`lat_throat_theta`**, **`lat_S`**: `K²⁴ Θ_L(i s) = cosh(a − b)^{−12} Θ_L(i/s)`, for every even unimodular `L`.
@@ -9766,7 +9767,7 @@ Lean: `Vendor/Whole/Dec29/ThroatNodes/LatticeThroat24.lean`, `RH.ThroatNodes`, 1
 the same positive amount `cosh(a − b)^{−12} Δ(i/s)`, so the minimum is the rootless value, reached at every pair of dilations at once or at none.
 Join 315's statement about code lattices is the case where `r_L(1) = 48 + 16 A₄`.
 
-**What it does not say.** That the rootless lattice is unique, namely the Leech lattice (Conway), is not proved here; with it, "minimal" would mean
+**What it does not say.** Uniqueness of the rootless lattice is not used here; with the tree's Niemeier theorem (join 322), "minimal" means
 "Leech".
 
 ## 319. The words of the cell in a steady flux: one word cannot hold it, each other word gives back what it weighs on the cell, and the drift is what a code lacks, 2026-12-29
@@ -9857,3 +9858,32 @@ Lean: `Vendor/Whole/Dec29/FractalFabric/{Drain, Settle}.lean`, `RH.GlugRest`, `#
 - The action is the classical one. What the sign costs where the links wander, `−log` of the twisted partition function over the other, is not here; at strong coupling the tree has it falling with the area (`RH.ToricCode.centre_deficit_area`), at weak coupling on large blocks it is **open**, and it is the gap.
 - In Wilson's action the sign is not free: a face at `−1` costs `2β`. There the statement is about the flux that the boundary puts through.
 - `settles` is a way down and not the only one. That the kicked flux takes a way of this kind is computed.
+
+## 322. The throat's minimiser is the Leech lattice, and the densest Niemeier lattice: Niemeier's theorem from the tree, wired to the throat, 2026-12-29
+
+Tom: "Conway uniqueness. Assemble the port's pieces into rootless even unimodular ⇒ isometric to Leech"; then "you sure we don't have this" and
+"again the tree is the whole tree please serach all of it".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/ConwayLeech.lean`, `RH.ThroatNodes`, 7 theorems, standard axioms.
+
+**Searched first, the whole tree** (`rg --no-ignore --hidden` from the root, every file type). Niemeier's theorem, the rootless class included,
+is proved in `Vendor/Whole/Dec24/NiemeierClasses/` (90 files, 2026-12-24/25): `RH.NiemeierClasses.niemeier_class23` (an even unimodular lattice of
+`ℚ²⁴` without roots is isometric to `leechQ`), `isometricR_leech` and `niemeierR_existsUnique` (over `ℝ`, every even unimodular lattice is isometric
+to exactly one of the 24 classes), all from the port's `minShell_ncard_eq_196560_of_even_unimodular_rootless`,
+`BS81.kissing_configuration_unique_24_bs81` and `CE.lattice_isometric_leech_of_contactSet_is_leech`. `Vendor/Whole/Dec24/PackingJoins/NiemeierOptimal.lean`:
+`optimal_iff_rootless` and `niemeier_optimal_iff` (a lattice of the 24 carries an optimal packing exactly when it is rootless, exactly at class 23).
+`Theta24.lean`: `evenNormSq_latR`, `unimodular_latR`, `rR_latR`. Not found anywhere: a Gaussian-energy (universal optimality) theorem (the hits are
+CKMRV's packing statements, cited) and any positivity of `Δ` other than join 315's.
+
+- **`shell_isKissing`**, **`conway_leech`**: Niemeier's rootless case in the port's own form (`Submodule ℤ ℝ²⁴`, `EvenNormSq`, `Unimodular`), the
+  form of joins 312–318, by the same three port theorems and the tree's `RH.NiemeierClasses.shell2`, `shell2_eq`.
+- **`rootless_of_isometric_leech`**, **`rootless_iff_isometric_leech`**: the converse, so rootless means Leech.
+- **`lat_throat_minimal_iff_leech`**: the throat over an even unimodular lattice of `ℝ²⁴` is minimal exactly when the lattice is isometric to Leech.
+- **`throat_minimal_iff_optimal`**: for `A` even unimodular in `ℚ²⁴`, the throat over `latR A` is minimal exactly when `latR A` carries a sphere packing
+  of the optimal density; **`niemeier_throat_class23`**: among the 24 classes, exactly at `i = 23`.
+
+**What it teaches.** The throat and the packing pick the same lattice. On the Niemeier lattices both see one number, the root count: the throat
+rises by `cosh(a − b)^{−12} Δ(i/s)` per root, and the packing density drops below the optimum as soon as there is one root. The lattice with none is
+the Leech lattice, unique by the tree's Niemeier theorem.
+
+**What it does not say.** The Leech lattice is shown minimal among the even unimodular lattices of `ℝ²⁴`, not among all lattices or periodic
+configurations of the same density (universal optimality, Cohn–Kumar–Miller–Radchenko–Viazovska), which is not in the tree.

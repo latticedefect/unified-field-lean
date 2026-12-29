@@ -6907,3 +6907,13 @@ Tom: "Tie the 2-adic and 3-adic sides in Lean". `Vendor/Whole/Dec29/CollatzWindo
 A word of length `K` read at 2 is the one start below `2^K` that follows it (Terras); read at 3 it is where that start is after `K` steps, up to `3^m`. The ends of a word form one class mod `3^m` (`ends_of_word`). For every `n ≥ 1` and every `K` with `2n ≤ 2^K`, the word of `n` reads `n` at 2 and `T^K(n)` at 3 (`both_readings`), so a cycle is a word whose two readings agree (`cycle_iff_readings`), and the loop point of the word sits at the start 2-adically and at the present 3-adically (`loop_two_three`). The word of 7 reads 7 and 8; the word of 27 reads 27 and 137; the word of 1 reads 1 and 1.
 
 **What it says.** A whole number is a word whose 2-adic reading has stopped moving, and its orbit is the 3-adic reading. The tie is one identity at 2, 3 and ∞; what is left is at the real place and the primes of `2^K − 3^m`.
+
+### 10.316 The 29th: the throat's minimiser is Leech, and the densest lattice
+
+Tom: "Conway uniqueness", "you sure we don't have this", "again the tree is the whole tree please serach all of it". Join 322. The tree had Niemeier's
+theorem (`RH.NiemeierClasses.niemeier_class23`, `niemeierR_existsUnique`); a search of the port alone had missed it, and join 318's text is corrected.
+`RH.ThroatNodes.lat_throat_minimal_iff_leech`: the throat over an even unimodular lattice of `ℝ²⁴` is minimal exactly at the Leech lattice;
+`niemeier_throat_class23`: among the 24 classes exactly at class 23, the one with the optimal packing (`RH.PackingJoins.niemeier_optimal_iff`). Seven
+theorems, standard axioms.
+
+**What it says.** The throat and the sphere packing choose the same lattice, because both depend on it only through its roots.
