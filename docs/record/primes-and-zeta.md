@@ -100,13 +100,6 @@ stated there (`riemannHypothesis`, `generalized_riemann_hypothesis`); so do its 
 that very declaration) and Hooley's hypothesis for every `a` (`hooleyHypothesis`), the input of Hooley's conditional proof of Artin's primitive root
 conjecture.
 
-Li's criterion and Weil's positivity criterion hold as Formal Conjectures states them, both sides (`li_criterion`, `weil_positivity_criterion`).
-Li's numbers, summed over the zeros with positive imaginary part without multiplicity, are positive for every `n > 0`: on the line each term is
-`|1 − (1 − 1/ρ)ⁿ|²`, at most `n²/|ρ|²`, and Hardy's zero above height `n` makes one of them nonzero. Weil's sum for `g ⋆ g(−·)`, with `g` smooth,
-compactly supported and both pole moments zero, is minus the tree's Weil form of `g` shifted into `[0, L]`, which the Riemann hypothesis makes
-nonnegative; matching the archimedean parts is the identity `log 4π + γ + k(0) + ∫₀^∞ w(x)(1 − e^{−x/2}) dx = 0`, which comes down to
-`ψ(½) = −γ − 2 log 2`.
-
 ## Primes in arithmetic progressions with square-root error, from the tree's GRH, with one constant for every modulus
 
 There is one `C` such that for every modulus `Q`, every unit `a` mod `Q` and every `x ≥ 16`,

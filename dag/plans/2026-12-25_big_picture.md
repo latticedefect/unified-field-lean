@@ -6639,3 +6639,15 @@ and `k ≤ 1` reads a Hamming coset leader, with 25 nodes and `k ≤ 3` a Golay 
 
 **What it says.** Two lines of the day are one: the Kerr factor's Gamma measure is a point of the amplituhedron, and its binary code is read
 through the tiling by the Hamming and Golay codes.
+
+### 10.290 The 29th: the gap as a strip, and the strip with the dimension
+
+Tom: "Gap as a strip", then "strip changes with dimensions". Join 290. `RH.ThroatNodes.gap_eq_strip`: at every rank `n ≥ 1` the throat `cosh(x)^{−n/2}`
+dies at the rate `n/2` (`throat_decay`), it is the Fourier transform of `|Γ(n/4 + it/2)|²` (`throatN_spectral_exp`), and that density continues to
+`Γ(n/4 + iz/2)Γ(n/4 − iz/2)`, holomorphic on `|Im z| < n/2` (`Gc_holo`) and unbounded at `i·n/2` (`Gc_pole`). `throat_strip_fixed`: the throat's own strip is
+`|Im x| < π/2` at every rank. Nine theorems, standard axioms. On `kerr.html`, "Every rank": the gap and both strips for the chosen `n`.
+
+**What it says.** The gap is half a unit per dimension, because the throat is a product over dimensions; the dual strip `π/2` does not move. The throat
+dies with no gap in the spectrum of its tower: the decay comes from the analyticity of the spectral density, the momentum-space reading of a mass gap,
+not the energy-support reading of `YM.Paley.supports_above`. Against GapStrip (join 291, the same hour): the density's poles are at `i(n/2 + 2k)`, so the
+leading pole moves with the dimension and the strip beside it, GapStrip's width, is `2` at every rank; only the first pole is in Lean.

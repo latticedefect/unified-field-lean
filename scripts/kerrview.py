@@ -32,7 +32,8 @@ WHOLE = {**{'RH.JacobiThroat.' + t: JT + 'ThroatN.lean' for t in ['jacobiR', 'to
          **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/IntegerMoments.lean' for t in ['integrable_pow_g1', 'integers_moments', 'integers_cut_gauss']},
          **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/LadderMoments.lean' for t in ['gN_add_four', 'deriv_deriv_thrN', 'ladder_step', 'ladder_moments', 'lattice_rungs_gauss']},
          **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/PlancherelN.lean' for t in ['mellin_fN', 'autocorr_rN', 'throatN_spectral_exp']},
-         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/AllRankMoments.lean' for t in ['allrank_moments', 'allrank_cut_gauss', 'rank_three_moments']}}
+         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/AllRankMoments.lean' for t in ['allrank_moments', 'allrank_cut_gauss', 'rank_three_moments']},
+         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/ThroatGap.lean' for t in ['throat_decay', 'Gc_holo', 'Gc_pole', 'gap_eq_strip', 'throat_strip_fixed']}}
 REC = 'compute/receipts/2026-10-31_kerr_235'
 
 
@@ -1176,7 +1177,7 @@ function drawRK(){
   const rows = [0, 2, 4, 6].map((j, r) => { const tw = rkTowerMoment(n, j), gs = nodes.reduce((a, p) => a + p.w * Math.pow(p.x, j), 0), it = RK.mom[r];
     return `<tr><td>${j}</td><td class="mono">${fmt(tw)}</td><td class="mono" style="color:${j <= 2 * N + 1 ? 'inherit' : 'var(--muted)'}">${fmt(gs)}</td><td class="mono">${fmt(it)}</td></tr>`; }).join('');
   $('rk-table').innerHTML = `<table class="tbl" style="width:100%;font-size:13px;border-collapse:collapse"><thead><tr><th style="text-align:left">j</th><th style="text-align:left">tower ⟨e₀, Jʲe₀⟩</th><th style="text-align:left">Gauss rule ∑wᵢλᵢʲ</th><th style="text-align:left">cN∫tʲ|Γ|²dt</th></tr></thead><tbody>${rows}</tbody></table><div class="cap" style="margin-top:4px">the Gauss column is exact for j ≤ 2N + 1 = ${2 * N + 1}; greyed past it</div>`;
-  $('rk-stats').innerHTML = [[String(n), 'rank n' + (RKNAME[n] ? ', ' + RKNAME[n] : '')], [(n / 4).toFixed(2), 'the point n/4 on the line'], [rkC(n).toPrecision(5), 'cN = 2^(n/2)/(4πΓ(n/2))'], [String(N + 1), 'Gauss nodes, the cut tower\'s eigenvalues']]
+  $('rk-stats').innerHTML = [[String(n), 'rank n' + (RKNAME[n] ? ', ' + RKNAME[n] : '')], [(n / 4).toFixed(2), 'the point n/4 on the line'], [rkC(n).toPrecision(5), 'cN = 2^(n/2)/(4πΓ(n/2))'], [String(N + 1), 'Gauss nodes, the cut tower\'s eigenvalues'], [(n / 2).toFixed(1), 'gap: the throat dies at rate n/2, the half-width of the density\'s pole-free strip; ½ per dimension'], ['π/2', 'the throat\'s own strip |Im x| < π/2, the same at every rank']]
     .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
   $('rk-cap1').innerHTML = `rank ${n}: curve cN·|Γ(${(n / 4).toFixed(2)} + it/2)|²; stems the ${N + 1} eigenvalues of the tower cut at N = ${N}, each at weight ÷ local spacing`;
   $('rk-cap2').innerHTML = `solid: cosh(x)<sup>−${n}/2</sup>; dashed: ∑ wᵢ cos(xλᵢ) over the ${N + 1} nodes, which agrees near 0 to order 2N + 1`;
@@ -1192,6 +1193,7 @@ function renderRKFacts(){
     [`At every rank n ≥ 1 the tower's moments are that measure's, and the cut tower is its Gauss rule; ${wref('RH.ThroatNodes.allrank_moments')}, ${wref('RH.ThroatNodes.allrank_cut_gauss')}, ${wref('RH.ThroatNodes.rank_three_moments')}`],
     [`The four rungs found one by one, and the step up by four ranks; ${wref('RH.ThroatNodes.integers_moments')}, ${wref('RH.ThroatNodes.gaussian_moments')}, ${wref('RH.ThroatNodes.hurwitz_moments')}, ${wref('RH.ThroatNodes.octavian_moments')}, ${wref('RH.ThroatNodes.gN_add_four')}, ${wref('RH.ThroatNodes.ladder_step')}`],
     [`The Gauss nodes carry the measure's positive point of the amplituhedron; ${wref('RH.ThroatNodes.cut_tower_gauss')}, ${wref('RH.ThroatNodes.throat_point')}`],
+    [`Gap = strip: the throat dies at the rate n/2, and the density continued off the line, Γ(n/4 + iz/2)Γ(n/4 − iz/2), is holomorphic on |Im z| < n/2 and unbounded at i·n/2, so the gap grows by ½ per dimension; the throat's own strip |Im x| < π/2 does not move (cosh(iπ/2) = 0); ${wref('RH.ThroatNodes.throat_decay')}, ${wref('RH.ThroatNodes.Gc_holo')}, ${wref('RH.ThroatNodes.Gc_pole')}, ${wref('RH.ThroatNodes.gap_eq_strip')}, ${wref('RH.ThroatNodes.throat_strip_fixed')}`],
   ].map(([t]) => `<div>${t}</div>`).join('');
   $('rk-note').innerHTML = `Everything here is computed in the browser from the definitions: the measure from log Γ by Stirling, the nodes by diagonalizing the cut tower, the
     tower moments by its recursion, the integral by the midpoint rule on [−(90 + 2n), 90 + 2n]. The agreement of the three columns is the theorem, read at

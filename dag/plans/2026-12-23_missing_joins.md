@@ -8922,6 +8922,43 @@ point of the amplituhedron, reads the tiling of the binary code by the perfect c
 **What it does not say.** The node counts 9 and 25 are where the codes tile, at every rank; they are not the ranks 8 and 24, and the coincidence with
 `E₈` and Leech is not joined. As in `throat_flips`, the brackets are assumed nonzero.
 
+## 290. The throat's gap is the strip of its spectral density; the strip grows by ½ per dimension, 2026-12-29
+
+Tom: "Gap as a strip"; during the pass: "strip changes with dimensions".
+Lean: `Vendor/Whole/Dec29/ThroatNodes/ThroatGap.lean`, `RH.ThroatNodes`, 9 theorems, standard axioms.
+
+**Read before building.** `throatN_spectral_exp` (`PlancherelN.lean`): `cosh(x)^{−n/2} = cN n ∫ e^{−ixt} |Γ(n/4 + it/2)|² dt` at every rank, with
+`gN n t = |Γ(n/4 + it/2)|²`. The tree's Paley–Wiener step is `YM.Paley.supports_above` (`.lake/ym_gap/YMGap/GapSupport.lean`, from the submission's
+`YM.Paley.supports`): decay `e^{−Δ·Im z}` of a bounded holomorphic `F(p) = ∫ e^{ix p} dμ` on the upper half-plane puts `μ` on `{x ≥ Δ}`. No general
+"strip ⇒ decay" theorem is in the tree (`rg -i 'paley.?wiener'` over Vendor, Theorems, Definitions: only that one and a note of its absence in
+`PinningLemma.lean`).
+
+- **`throat_decay`**, **`throat_rate`**: `cosh(x)^{−n/2} e^{nx/2} → 2^{n/2}`, so the throat dies at exactly the rate `n/2`.
+- **`Gc`**, **`Gc_real`**: the density continued off the line, `G(z) = Γ(n/4 + iz/2) Γ(n/4 − iz/2)`, equal to `|Γ(n/4 + it/2)|²` on it.
+- **`Gc_holo`**: `G` is holomorphic on `|Im z| < n/2` (both arguments have positive real part there). **`Gc_pole`**: `|G(z)| → ∞` at `z = i·n/2`,
+  where `n/4 + iz/2` reaches the pole of `Γ` at `0` and `Γ(n/4 − iz/2) → Γ(n/2) ≠ 0` (`norm_Gamma_tendsto_zero`, from `Γ(w) = Γ(w + 1)/w`).
+- **`gap_eq_strip`**: the five together: the throat's decay rate equals the half-width of its spectral density's pole-free strip, `n/2` both.
+- **`throat_strip_fixed`** (with `cosh_ne_zero_strip`): the throat itself continues to `|Im x| < π/2` and no further, `cosh(iπ/2) = 0`, at every rank.
+
+**What it teaches.** The strip moves with the dimension and its dual does not. The `n`-dimensional throat is the one-dimensional one to the `n`-th
+power, so its decay rate adds, `½` per dimension, and the density's first pole moves out to `i·n/2` with it; the throat's own strip `π/2` is fixed by the
+zero of `cosh`, the same at every rank, which is the density's decay `e^{−π|t|/2}`. And the mechanism is not the one in `supports_above`. In the
+tower picture `u` is real time, the throat is `⟨e₀, e^{iuJ} e₀⟩`, and the spectrum of `J` is all of `ℝ` (the density is positive everywhere): the
+throat dies exponentially with no gap in the spectrum, because the spectral density is analytic, and the rate is the width of its strip. Read in
+momentum space it is the propagator's first pole at `i·m`, `m = n/2`; read as a Euclidean correlator, `cosh(x)^{−n/2} = 2^{n/2} Σₖ (−1)ᵏ ((n/2)ₖ/k!)
+e^{−(n/2 + 2k)x}` has levels `n/2 + 2k` but alternating weights, so it is positive definite (Bochner, from `|Γ|² > 0`) and not completely monotone, and
+`supports_above`, which needs a positive measure, does not apply to it as it stands.
+
+**With join 291.** GapStrip's `gap_iff_strip` is the same sentence in Euclidean form: `Σ Z(n) e^{−sn}` has the vacuum's pole, and the gap is the width of
+the pole-free strip beside it. On the throat the two readings separate. The poles of `G` are where `n/4 + iz/2` is `0, −1, −2, …`, at
+`z = i(n/2 + 2k)`, which are the levels of the expansion above, the residues its alternating weights. The first pole, the throat's mass, moves by `½`
+per dimension (`Gc_pole`); the distance from it to the next, the width of GapStrip's strip, is `2` at every rank, because the poles of `Γ` are one
+apart. Only the first pole is proved here.
+
+**What it does not say.** The two numbers are computed separately, each from its closed form; the general theorem that analyticity in a strip gives the
+decay (a contour shift) is not proved, nor is the density's decay `e^{−π|t|/2}` (Stirling on vertical lines). The level expansion above is written here,
+not proved in Lean. Nothing here is the lattice Yang–Mills gap: it is the same shape, gap = strip, in a model where both sides are explicit.
+
 ## 291. The gap is the strip: exact in complex time, and proved in the coupling below `1/18`, 2026-12-29
 
 Tom: "the gap is the strip".
@@ -8940,44 +8977,3 @@ There are two strips.
 **What it is not.** The range of the gap does not move: it was `1/14` for every SU(N) and `11/25` for SU(2). Between `1/18` and those couplings the gap is proved and the strip in the coupling is not, so the converse, the gap gives the strip, is **open** here. Past them `NoZeros` is open, as before. The width `δ` is small and shrinks to zero as `B` goes to `1/18`.
 
 **What it teaches.** A gap is a statement about how far the nearest other pole is. Zeros in the coupling are where that distance could close, and near strong coupling they cannot come close because a phase is a small thing passed from link to link, at most eighteen neighbours at a time, and it dies out when each pass loses some.
-
-## 292. Li's criterion and Weil's positivity criterion as Formal Conjectures states them, 2026-12-29
-
-Tom: "Li and Weil / Prove both criteria in Formal Conjectures' form, using Hardy's theorem and the zero count / I thought we have done this
-already", "have you sreached".
-Lean: `Vendor/Whole/Dec29/FormalConjectures/{LiCriterion, WeilCriterion}.lean`, `RH.FormalConjectures`, standard axioms (each file ends with
-`#print axioms`). Li in commit 1c8d1d028.
-
-**Searched before building.** Formal Conjectures' names (`li_criterion`, `weil_positivity_criterion`, `IsTestFunction`, `weilArchimedean`) occur on
-disk only in the thesis's lists of axioms: the two criteria in this form had not been proved. By object every input was there: Li's numbers in the
-tree's own normalisation, with multiplicity (`li_nonneg_iff_rh_vendored`); Hardy's theorem (`RH.Hardy.hardy_zeta_vendored`, `Vendor/Nov05/Hardy.lean`);
-`Σ 1/|ρ|²` over the zeros of `ξ` (`RH.Thesis.Xi.xiZeros_summable_inv_sq_vendored`); Weil's quadratic form in the Levinson normalisation and its
-positivity under RH on every smooth function supported in `[0, L]`, of either parity (`RH.LevinsonStep.weilS`, `RH.LevinsonEquiv.statPos_of_rh`);
-its archimedean term in Lévy form (`RH.CrossPairing.archS_bump`, `RH.ConnesVSQuad.levyW`, `levyW_hasSum`); the digamma series
-(`RH.DigammaSeries.hasSum_digamma_of_re_pos`).
-
-- **Li** (`li_criterion`, `li_criterion_rhs`). On the line `w = 1 − 1/ρ` has `|w| = 1`, so each term `2 Re(1 − wⁿ) = |1 − wⁿ|²`
-  (`two_re_one_sub_eq`) lies in `[0, n²/|ρ|²]` (`term_bounds`); the sum over the zeros with `Im ρ > 0`, without multiplicity, converges because it
-  is a part of the sum with multiplicity (`summable_inv_sq_pos`). Positivity needs one nonzero term: Hardy gives a zero `½ + it` with `t > n`, so
-  `|1 − w| = 1/|ρ| < 1/n`, and a point of the circle that close to `1`, other than `1`, has `wⁿ ≠ 1` (`pow_ne_one_of_close`). The zero count enters
-  only through the summability.
-- **Weil** (`weil_positivity_criterion`, `weil_positivity_criterion_rhs`). Formal Conjectures' `g ⋆ g(−·)` is the autocorrelation `A` of `g`
-  (`conv_neg_eq_autocorr`), which a shift does not change (`autocorr_shift`), so `g` moves into `[0, 2R]`. The tree's `weilS` is
-  `(pole) − (archimedean) − 2 Σ_n Λ(n) n^{−½} A(log n)`. The pole part is `2 M₊ M₋` and `IsTestFunction` says `M₊ = M₋ = 0`. Formal Conjectures'
-  sum over primes `p` of `Σ_k log p · p^{−k/2} (A(k log p) + A(−k log p))` is the tree's prime sum, by `Nat.Primes.prodNatEquiv` (`primes_eq`).
-  Formal Conjectures' archimedean kernel `e^{x/2}/(e^x − e^{−x})` is half the Lévy weight `w(x) = 2e^{−x/2}/(1 − e^{−2x})` (`fc_kernel`); its
-  integrand is `w(x)(A(x) − e^{−x/2} A(0))`, the tree's is `(k(0) + ∫_L^∞ w) A(0) + ∫_0^L w (A(0) − A)`, and the two differ by `A(0)` times
-  **`weil_constant`**: `log 4π + γ + k(0) + ∫_0^∞ w(x)(1 − e^{−x/2}) dx = 0`. Term by term the integral is
-  `Σ_n (1/(n + ¼) − 1/(n + ½)) = ψ(½) − ψ(¼)` (`integral_levy_term`, `hasSum_quarter_half`), `k(0) = ψ(¼) − log π`, and Mathlib's
-  `ψ(½) = −γ − 2 log 2` closes it (`weilArchimedean_eq`). So Formal Conjectures' sum is `−weilS` of the shifted `g`, which is `≤ 0`.
-
-**What it teaches.** Formal Conjectures' two criteria differ from the tree's only in bookkeeping, and the bookkeeping has content. For Li, dropping
-multiplicity costs positivity its easy proof: a sum of nonnegative terms is positive only if one term is, and that needs a zero `ρ` with `(1 − 1/ρ)ⁿ`
-not `1`; a zero high enough on the line does it, so Hardy's theorem, which in the tree only said the line has infinitely many zeros, is what makes every
-`λ_n` strictly positive. For Weil, Formal Conjectures' archimedean factor and the tree's Lévy form are the same distribution written against two
-different reference points, `e^{−x/2} A(0)` and `A(0)` on `[0, L]`; the constant between them is `ψ(½) − ψ(¼)` from the Lévy series, and it cancels
-against the `ψ(¼)` in `k(0)` and the `γ` and `log 4` in Formal Conjectures' constant. The `¼` in `k(0)` is the `Γ(s/2)` of `ζ` at `s = ½`, and
-the `½` in Formal Conjectures' kernel `e^{x/2}` is the same `½`: the archimedean place of Weil's form is fixed by the critical line.
-
-**What is left.** Nothing of the two criteria. Formal Conjectures' other equivalents in `RiemannHypothesisEquivalents.lean` and the value of Mills'
-constant (§286) are not done here.

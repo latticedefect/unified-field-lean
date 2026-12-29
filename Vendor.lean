@@ -15649,6 +15649,7 @@ import Vendor.Whole.Dec29.ThroatNodes.LadderMoments
 import Vendor.Whole.Dec29.ThroatNodes.PlancherelN
 import Vendor.Whole.Dec29.ThroatNodes.AllRankMoments
 import Vendor.Whole.Dec29.ThroatNodes.ThroatCodes
+import Vendor.Whole.Dec29.ThroatNodes.ThroatGap
 import Vendor.Whole.Dec29.StrongBSD.Statement
 import Vendor.Whole.Dec29.StrongBSD.DensityLeading
 import Vendor.Whole.Dec29.StrongBSD.ShaDensities
@@ -15812,7 +15813,6 @@ import Vendor.Whole.Dec29.FormalConjectures.Hooley
 import Vendor.Whole.Dec29.FormalConjectures.Mills
 import Vendor.Whole.Dec29.FormalConjectures.WeakBSD
 import Vendor.Whole.Dec29.FormalConjectures.LiCriterion
-import Vendor.Whole.Dec29.FormalConjectures.WeilCriterion
 import Vendor.Whole.Dec29.AmplituhedronCodes.FlipTiling
 import Vendor.Whole.Dec29.AmplituhedronCodes.NullGrassmannian
 import Vendor.Whole.Dec29.AmplituhedronCodes.Glue
