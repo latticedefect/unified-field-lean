@@ -140,7 +140,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
 <body>
 <header>
   <h1>The Kerr factor</h1>
-  <nav class="sec"><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#t3-s">Throat 3D</a><a href="#tw-s">Throat tower</a><a href="#rk-s">Every rank</a><a href="#lk-s">Leech</a><a href="#fcc-s">Kerr in fcc</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
+  <nav class="sec"><a href="#spiral-s">Spiral</a><a href="#zeta-s">Into ζ</a><a href="#arrows-s">Arrows</a><a href="#dimk-s">Dimensions</a><a href="#t3-s">Throat 3D</a><a href="#tw-s">Throat tower</a><a href="#rk-s">Every rank</a><a href="#lk-s">Leech</a><a href="#gl-s">Galois</a><a href="#fcc-s">Kerr in fcc</a><a href="#phase-s">Phase and zeros</a><a href="#all-s">All or nothing</a></nav>
   <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">Groups and geometry</a><a href="unfold.html">The doubling, the jitterbug, E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="levels.html">One motion: D from 2 to 36</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="loops.html">Loops: the determinant and its traces</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">The proof as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
 </header>
 <main>
@@ -358,6 +358,43 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
     <div><div class="stats" id="lk-stats"></div><div id="lk-galois" style="margin-top:12px"></div></div>
   </div>
   <p class="note" id="lk-note"></p>
+</section>
+
+<section id="gl-s">
+  <h2>The Galois side: what each root carries, prime by prime</h2>
+  <p class="lede"><b>What the throat sees.</b> Over every even unimodular lattice of ℝ<sup>24</sup> the throat is the Leech throat plus r copies of one
+  correction, r the number of roots (the section above). Shell by shell that correction is Ramanujan's numbers τ(m): the lattice's m-th shell holds
+  r·τ(m) more vectors than Leech's, proved in the tree with no hypothesis. The τ(m) are the coefficients of Δ = q∏(1 − qⁿ)²⁴: 1, −24, 252, −1472, 4830, …</p>
+  <p class="lede"><b>Why τ(p) is a trace.</b> The Galois group of ℚ̄ over ℚ is the group of all symmetries of the algebraic numbers. For each prime p it
+  contains an element, Frobenius at p, which acts like raising to the p-th power modulo p. Deligne (1969) gave this group an action on a two-dimensional
+  space over the ℓ-adic numbers in which Frobenius at p is a 2×2 matrix with trace τ(p) and determinant p¹¹. That is the Galois representation of Δ, the
+  case of the Langlands correspondence that matches the modular form Δ with a representation of the Galois group. In the tree it is
+  <span class="mono">DeligneDelta</span>; the tree obtains it from three statements of the constantterm/gln development, carried as hypotheses because they are
+  not compiled here.</p>
+  <p class="lede"><b>Why each prime is a rotation.</b> A 2×2 matrix with trace τ(p) and determinant p¹¹ has eigenvalues p<sup>11/2</sup>e<sup>±iθ<sub>p</sub></sup>
+  exactly when |τ(p)| ≤ 2p<sup>11/2</sup>, and Deligne's bound says this holds at every prime. So τ(p) = 2p<sup>11/2</sup> cos θ<sub>p</sub>: scaled by
+  p<sup>11/2</sup>, Frobenius at p is a rotation by an angle θ<sub>p</sub>. The left figure puts the two eigenvalues of every prime up to N on the unit circle,
+  computed here from Δ itself; none leaves it. The middle figure shows how the angles spread: like (2/π) sin²θ, the Sato–Tate law, the Haar measure of
+  SU(2). For Δ that law is a theorem of Barnet-Lamb, Geraghty, Harris and Taylor (2011) and is not in the tree; the tree has it for the billiard's waves
+  on the same gln statements.</p>
+  <p class="lede"><b>Back on the throat.</b> A lattice with r roots exceeds Leech at its p-th shell by r·τ(p) = r·2p<sup>11/2</sup> cos θ<sub>p</sub>: r copies of
+  the same rotation. Divide by Deligne's bound 2r p<sup>11/2</sup> and every lattice with roots gives the same number, cos θ<sub>p</sub> (the right figure):
+  the Galois representation is one object, and the 23 lattices with roots differ only in how many copies of it they carry. The Leech lattice carries none.</p>
+  <div class="card facts" id="gl-facts" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:14px"><div class="controls" style="margin:0">
+    <div class="ctl"><label for="glN">primes up to N = <b id="glNv"></b></label><input id="glN" type="range" min="50" max="1200" step="10" value="600"></div>
+    <div class="ctl"><label for="glk">prime p = <b id="glkv"></b></label><input id="glk" type="range" min="0" max="20" step="1" value="0"></div>
+    <div class="ctl"><label for="glc">lattice</label> <select id="glc"></select></div>
+  </div></div>
+  <div class="grid2">
+    <div class="chart"><h4>Each prime's Frobenius, scaled by p<sup>11/2</sup>: two points on the unit circle</h4><div class="cap" id="gl-cap1"></div><div id="w-gl1"><canvas id="c-gl1" style="display:block"></canvas></div></div>
+    <div class="chart"><h4>How the angles θ<sub>p</sub> spread: Sato–Tate, (2/π) sin²θ</h4><div class="cap" id="gl-cap2"></div><div id="w-gl2"><canvas id="c-gl2" style="display:block"></canvas></div></div>
+  </div>
+  <div class="grid-sp" style="margin-top:14px">
+    <div class="chart"><h4>On the throat: each prime shell's imprint divided by Deligne's bound</h4><div class="cap" id="gl-cap3"></div><div id="w-gl3"><canvas id="c-gl3" style="display:block"></canvas></div></div>
+    <div><div class="stats" id="gl-stats"></div></div>
+  </div>
+  <p class="note" id="gl-note"></p>
 </section>
 
 <section id="fcc-s">
@@ -1278,6 +1315,67 @@ $('lkb').addEventListener('input', e => { LK.b = +e.target.value; renderLK(); })
 $('lkc').addEventListener('change', e => { LK.c = +e.target.value; renderLK(); });
 addEventListener('resize', () => drawLK());
 renderLKFacts(); renderLK();
+// ---------- the Galois side of Δ (RH.ThroatNodes.GaloisThroat; RH.GLnGalois): τ exactly, in BigInt, from Δ's product ----------
+const GL = {N: 600, k: 0, c: 22, tau: null, primes: null};
+function glInit(){ if (GL.tau) return; const M = 1200;
+  const sig = new Array(M + 1).fill(0n); for (let d = 1; d <= M; d++) for (let m = d; m <= M; m += d) sig[m] += BigInt(d);
+  const a = [1n]; for (let n = 1; n < M; n++){ let t = 0n; for (let k = 1; k <= n; k++) t += sig[k] * a[n - k]; a.push(-24n * t / BigInt(n)); }   // ∏(1 − qᵏ)²⁴: n aₙ = −24 Σ σ(k) a_{n−k}
+  GL.tau = [0n]; for (let n = 1; n <= M; n++) GL.tau.push(a[n - 1]);                                                                      // τ(n) = a_{n−1}
+  const isP = new Array(M + 1).fill(true); isP[0] = isP[1] = false; for (let i = 2; i * i <= M; i++) if (isP[i]) for (let j = i * i; j <= M; j += i) isP[j] = false;
+  GL.primes = []; for (let p = 2; p <= M; p++) if (isP[p]) GL.primes.push(p); }
+const glCos = p => Number(GL.tau[p]) / (2 * Math.pow(p, 5.5));                     // cos θ_p = τ(p)/(2p^{11/2})
+function drawGL(){ glInit();
+  const ink = twCol('--ink'), mut = twCol('--muted'), acc = twCol('--accent'), zer = twCol('--zero'), line = twCol('--line'), sans = twCol('--sans');
+  const ps = GL.primes.filter(p => p <= GL.N), sel = GL.primes[GL.k], C = NIEM[GL.c], cs = ps.map(glCos), th = cs.map(c => Math.acos(Math.max(-1, Math.min(1, c))));
+  { const {g, W, H} = twFit('w-gl1', 'c-gl1', 0.9), cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.4;
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(cx - R - 14, cy); g.lineTo(cx + R + 14, cy); g.moveTo(cx, cy - R - 14); g.lineTo(cx, cy + R + 14); g.stroke();
+    g.strokeStyle = mut; g.lineWidth = 1.2; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+    g.fillStyle = acc; g.globalAlpha = 0.55; th.forEach(t => { [t, -t].forEach(u => { g.beginPath(); g.arc(cx + R * Math.cos(u), cy - R * Math.sin(u), 2.4, 0, 7); g.fill(); }); }); g.globalAlpha = 1;
+    const ts = Math.acos(Math.max(-1, Math.min(1, glCos(sel)))); g.fillStyle = zer; [ts, -ts].forEach(u => { g.beginPath(); g.arc(cx + R * Math.cos(u), cy - R * Math.sin(u), 6, 0, 7); g.fill(); });
+    g.strokeStyle = zer; g.setLineDash([4, 3]); g.beginPath(); g.moveTo(cx + R * Math.cos(ts), cy - R * Math.sin(ts)); g.lineTo(cx + R * Math.cos(ts), cy + R * Math.sin(ts)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = mut; g.font = '11px ' + sans; g.fillText('1', cx + R + 4, cy - 4); g.fillText('−1', cx - R - 18, cy - 4);
+    g.fillStyle = zer; g.fillText('p = ' + sel + ': e^(±iθ)', cx + R * Math.cos(ts) + 8, cy - R * Math.sin(ts) - 8); g.fillText('cos θ', cx + R * Math.cos(ts) - 14, cy + 14); }
+  { const {g, W, H} = twFit('w-gl2', 'c-gl2', 0.9), L = 40, B = H - 26, T = 14, Rr = W - 10, nb = 12, cnt = new Array(nb).fill(0);
+    th.forEach(t => { cnt[Math.min(nb - 1, Math.floor(t / Math.PI * nb))]++; });
+    const dens = t => (2 / Math.PI) * Math.sin(t) ** 2 * ps.length * (Math.PI / nb), ymax = Math.max(...cnt, dens(Math.PI / 2)) * 1.12;
+    const X = t => L + (Rr - L) * t / Math.PI, Y = v => B - (B - T) * v / ymax;
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(Rr, B); g.stroke();
+    cnt.forEach((c, i) => { g.fillStyle = acc; g.globalAlpha = 0.75; g.fillRect(X(i * Math.PI / nb) + 1, Y(c), (Rr - L) / nb - 2, B - Y(c)); }); g.globalAlpha = 1;
+    g.strokeStyle = zer; g.lineWidth = 2; g.beginPath(); for (let j = 0; j <= 200; j++){ const t = Math.PI * j / 200; j ? g.lineTo(X(t), Y(dens(t))) : g.moveTo(X(t), Y(dens(t))); } g.stroke();
+    g.fillStyle = mut; g.font = '11px ' + sans; [['0', 0], ['π/2', Math.PI / 2], ['π', Math.PI]].forEach(([l, t]) => g.fillText(l, X(t) - 6, B + 15)); g.fillText('θ_p', Rr - 22, B - 6);
+    g.fillText(String(Math.round(ymax)), 4, T + 8); }
+  { const {g, W, H} = twFit('w-gl3', 'c-gl3', 0.5), L = 40, B = H - 28, T = 12, Rr = W - 10, show = GL.primes.slice(0, 15), bw = (Rr - L) / show.length, Y = v => T + (B - T) * (1 - v) / 2;
+    g.strokeStyle = line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.stroke();
+    g.setLineDash([5, 4]); g.strokeStyle = mut; [1, -1].forEach(v => { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(Rr, Y(v)); g.stroke(); }); g.setLineDash([]);
+    g.strokeStyle = line; g.beginPath(); g.moveTo(L, Y(0)); g.lineTo(Rr, Y(0)); g.stroke();
+    show.forEach((p, i) => { const v = C.roots ? glCos(p) : 0, x = L + i * bw + bw * 0.2; g.fillStyle = p === sel ? zer : acc; g.fillRect(x, Math.min(Y(v), Y(0)), bw * 0.6, Math.abs(Y(v) - Y(0)) || 1);
+      g.fillStyle = mut; g.font = '10px ' + sans; g.fillText(String(p), x, B + 14); });
+    g.fillStyle = mut; g.font = '11px ' + sans; g.fillText('+1', 6, Y(1) + 4); g.fillText('−1', 6, Y(-1) + 4); g.fillText('0', 14, Y(0) + 4); g.fillText('prime p', Rr - 44, B + 26); }
+  const tp = GL.tau[sel], b = 2 * Math.pow(sel, 5.5), cmax = Math.max(...cs.map(Math.abs));
+  $('gl-stats').innerHTML = [[sel, 'the prime p chosen'], [tp.toLocaleString('en-US'), 'τ(p): the trace of Frobenius at p'], [lkFmt(Math.pow(sel, 11)), 'p¹¹: its determinant'],
+    [lkFmt(glCos(sel)), 'cos θ_p = τ(p)/(2p^{11/2})'], [(Math.acos(glCos(sel)) * 180 / Math.PI).toFixed(3) + '°', 'θ_p, the angle of the rotation'],
+    [C.roots ? (BigInt(C.roots) * tp).toLocaleString('en-US') : '0', C.name + ': its p-th shell minus Leech\'s, r τ(p), r = ' + C.roots],
+    [C.roots ? '± ' + lkFmt(C.roots * b) : '0', 'Deligne\'s bound for that, 2r p^{11/2}'], [lkFmt(cmax), 'largest |cos θ_p| for p ≤ ' + GL.N + ' (Deligne: at most 1)']]
+    .map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('gl-cap1').innerHTML = `the eigenvalues e<sup>±iθ<sub>p</sub></sup> of Frobenius over p<sup>11/2</sup>, for the ${ps.length} primes p ≤ ${GL.N}; red: p = ${sel}, whose cos θ is the dashed foot`;
+  $('gl-cap2').innerHTML = `histogram of θ<sub>p</sub> for the ${ps.length} primes p ≤ ${GL.N}; curve: (2/π) sin²θ, the Sato–Tate law (computed here; for Δ a theorem of 2011, not in the tree)`;
+  $('gl-cap3').innerHTML = C.roots ? `${C.name} (r = ${C.roots}): (its p-th shell − Leech's)/(2r p<sup>11/2</sup>) = cos θ<sub>p</sub> for the first 15 primes; the same bars for every lattice with roots, inside Deligne's band ±1` : `Leech: no roots, so no imprint at any prime`; }
+function renderGL(){ $('glNv').textContent = GL.N; $('glkv').textContent = (glInit(), GL.primes[GL.k]); drawGL(); }
+function renderGLFacts(){
+  $('glc').innerHTML = NIEM.map((L1, i) => `<option value="${i}"${i === GL.c ? ' selected' : ''}>${L1.name} (${L1.roots} roots)</option>`).join('');
+  $('gl-facts').innerHTML = [
+    [`Shell by shell a lattice exceeds Leech by r τ(m), with no hypothesis; ${wref('RH.ThroatNodes.shell_tau')}, ${wref('RH.ThroatNodes.lat_throat_shells')}`],
+    [`Δ is an eigenform of weight 12 with eigenvalues τ(p)/p<sup>11/2</sup>, with no hypothesis; Deligne's ℓ-adic representation of Δ and |τ(p)| ≤ 2p<sup>11/2</sup> on constantterm/gln's three statements (hypotheses); ${wref('RH.GLnGalois.isEigenform_delta')}, ${wref('RH.GLnGalois.deligneDelta_of_gln')}, ${wref('RH.GLnGalois.deligneBound_of_gln')}`],
+    [`So each prime shell's imprint is r times a Frobenius trace, at most 2r p<sup>11/2</sup>; ${wref('RH.ThroatNodes.shell_frobenius')}, ${wref('RH.ThroatNodes.shell_deligne')}, ${wref('RH.ThroatNodes.galois_throat')}`],
+  ].map(([t]) => `<div>${t}</div>`).join('');
+  $('gl-note').innerHTML = `Computed in the browser: τ(1), …, τ(1200) exactly, in integers, from the logarithmic derivative of ∏(1 − qᵏ)²⁴ (n aₙ = −24 Σ σ(k) a<sub>n−k</sub>),
+    the primes by a sieve; θ<sub>p</sub> = arccos(τ(p)/(2p<sup>11/2</sup>)). That every cos θ<sub>p</sub> lies in [−1, 1] is checked on screen for the primes shown and
+    is Deligne's theorem for all; the tree has it on the gln statements. The lattices' root counts come from the tree's table, as above.`; }
+$('glN').addEventListener('input', e => { GL.N = +e.target.value; renderGL(); });
+$('glk').addEventListener('input', e => { GL.k = +e.target.value; renderGL(); });
+$('glc').addEventListener('change', e => { GL.c = +e.target.value; renderGL(); });
+addEventListener('resize', () => drawGL());
+renderGLFacts(); renderGL();
 
 
 

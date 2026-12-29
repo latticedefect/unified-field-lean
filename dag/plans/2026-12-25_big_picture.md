@@ -7189,3 +7189,15 @@ On `unfold.html` the page fits the two parts on shells 1 and 2 and predicts shel
 
 **What it says.** The views' moments climb the level-one cusp forms: `Δ` at the fourth power, `ΔE₄` at the sixth, and `E₈`'s own theta series is the factor
 between them.
+
+### 10.346 The 29th: the Galois side, in the viewer
+
+Tom: "put the Galois side in the viewer", "with the explaination". On `kerr.html`, a new section "Galois" (`#gl-s`) with the explanation in four paragraphs
+(what the throat sees; why `τ(p)` is a trace; why each prime is a rotation; back on the throat) and three live figures computed in the browser:
+`τ(1), …, τ(1200)` exactly in integers from the logarithmic derivative of `∏(1 − qᵏ)²⁴`; the eigenvalues `e^{±iθ_p}` of Frobenius over `p^{11/2}` on the unit
+circle; the angles against `(2/π) sin²θ`; and, for the lattice chosen, each prime shell's imprint over Deligne's bound, `cos θ_p`, the same for every
+lattice with roots. Checked before publishing: `τ(2), τ(3), τ(5), τ(7), τ(11), τ(13), τ(23)` against their known values, `τ(4) = τ(2)² − 2¹¹`,
+`τ(6) = τ(2)τ(3)`, and `|cos θ_p| ≤ 0.9595` for the 196 primes below 1200. Cites `shell_tau`, `shell_frobenius`, `shell_deligne`, `galois_throat` and
+`RH.GLnGalois.isEigenform_delta`, `deligneDelta_of_gln`, `deligneBound_of_gln`; Sato–Tate for `Δ` is labelled as not in the tree.
+
+**What it shows.** Each root carries one copy of `Δ`'s Galois representation: at every prime a rotation by `θ_p`, the same for all 23 lattices with roots.
