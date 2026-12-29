@@ -10456,55 +10456,40 @@ edge. For the wave the characters are its symmetric powers; for the walk they ar
 **Triviality, and what it does not say.** The hypotheses name none of the tree's objects. All the inputs stay **open in the tree** until the
 outside cone is compiled or replaced.
 
-## 345. Every view of every shell of `E₈` is round plus Ramanujan's `τ`: what the projection proves, wired, 2026-12-29
+## 344. The duality on the fabric: MacWilliams for every code, the throat's code duality, and Wegner's duality of the fabric's ℤ₂ gauge theory on the 4D torus, 2026-12-29
 
-Tom: "okay what does it prove wire?". `Vendor/Whole/Dec29/DimensionVelocity/Ramanujan.lean`, `RH.DimensionVelocity`, 21 theorems, standard axioms.
+Tom: "Duality on the fabric. General MacWilliams on the throat, then the 4D face code: Wegner's self-duality".
+Lean: `Vendor/Whole/Dec29/ThroatLattice/CodeDuality.lean` (`RH.ThroatLattice`, 4 theorems printed) and `Vendor/Whole/Dec29/FabricDuality/Wegner.lean`
+(`RH.FabricDuality`, 10 printed in `FabricDuality/Axioms.lean`). All standard, no `sorry`. Built under `scripts/memguard.sh` with the session guard
+`scripts/lean_watch.sh` running.
 
-**What the projection had proved (join 326).** The mean velocity `(A − B)/(A + B)` and the variance `(1 − v²)·2/(n + 2)`: facts of degree 2 and 4 about
-vectors spread like a sphere, fixed by the dimensions; its only number theory was the three units at `n = 2, 4, 8`.
+**Read before building.** `cell_hadamard`, `kramers_wannier` (join 325); `RH.PlaneJoins.macwilliams_selfDual`, `sum_sgC` (the tree's MacWilliams,
+self-dual codes only; `rg -i macwilliams`: also the ternary `ColourFlip` and the whole-space `walsh_weight`, no general binary form);
+`RH.CubeGlue.faceCode`, `mem_faceCode`, `turn`, `cubes`, `cubes_le`, `planeWord_mem`, `wrap`, `wrap_cubes`, `wrap_plane`, `codeword_decomp`,
+`planes_free`, `faceCode_eq` (`Dec23/CubeGlue/LatticeCode`, the flux patterns of the 4D lattice as a code); `RH.CellDefect.shared_in_four_dims`
+(the fabric's rule on the faces). `rg -i wegner`: nothing.
 
-**What was in the tree.** The six degree-8 monomial classes of the `E₈` shells and `sum_peval` (`RH.LisiTriality`, `ShellClasses.lean`); `DefectAll`'s four
-relations, which pin one combination, `Σ y₀⁸ = 32|S_n|n⁴ − 384 τ(n)` (`moment_eq`, `e8_defect_eq_tau_all`); the harmonic theta series of one isotropic
-direction (`RH.E8Harmonic.harmCoeff_eq`); `θ_{E₈} = E₄` (`RH.E8Modular.e8Count_eq`); Mordell and Hecke for `τ` (`RH.HeckeTau.tau_mul_of_coprime`,
-`tau_isBigO`); the boost and the rotation (`RH.BoostRotation`).
+- **`macwilliams`**: for every binary linear code, rows and columns indexed by any finite types, `codeSum G (x + y) (x − y) = 2^{rows} dualSum G x y`.
+- **`throat_code_duality`**: with the throat's halves, a code's sum at width `1/s` is `(s/2)^{n/2} 2^{rows}` times its dual code's sum at `s`.
+  `throat_e8_selfdual`: the `E₈` code, its own dual, is self-dual on the throat.
+- **`mem_faceCode_iff_incid`**: the fabric's code (faces closing up at every link) is the dual code of the ℤ₂ gauge fluxes `v ↦ (Σ of the four
+  edges)`. **`gauge_surfaces`**, **`gauge_tanh`**: the fabric's ℤ₂ gauge theory with face weights `e^{±β}` is `2^{links} cosh(β)^{faces}` times the
+  sum over closed surfaces of `tanh(β)^{area}`, the strong-coupling expansion as an identity.
+- **`surfaces_twists`**: every closed surface is once a word of cubes plus a combination of the six wrapped planes. **`wegner`**: so the gauge
+  theory at `β` is the sum over 't Hooft's six twists of the dual lattice's flux sums at weight `tanh β`, the dual coupling `e^{−2β*} = tanh β`.
+- **`dual_coupling`**: `tanh β = (1 − r)/(1 + r)` at `r = e^{−2β}`, the throat's Kramers–Wannier map. **`self_dual_coupling`**: the coupling equals
+  its dual exactly at `β = ½ log(1 + √2)`. **`throat_fabric`**: the gauge fabric at width `1/s` is the closed surfaces at width `s`.
 
-**What is proved.**
+**What it teaches.** The fabric's flips and its closed surfaces are one theory seen from the two sides of the modular involution. Flips of
+the links at `β` are closed surfaces at `tanh β`. Closed surfaces are the flips of the dual lattice, up to the six ways of wrapping the torus.
+The map between the couplings is the same `(1 − r)/(1 + r)` that the `S` law of `θ₃` puts on one cell (join 325). Its fixed point
+`β = ½ log(1 + √2) ≈ 0.4407` is the throat's self-dual width `√2 − 1`, and it is where 4D ℤ₂ lattice gauge theory has its (first-order)
+transition, which is known and not proved here. On the strong side the smallest closed surface, a cube's six faces, costs `tanh⁶ β`: the
+lowest defect, now on the fabric's own lattice. The tree's strong-coupling area law (`wilson_area_strong_su`, "the proof is the lattice's own
+code") uses that code. This makes its expansion exact for the centre ℤ₂ and puts its dual at weak coupling.
 
-- **`rel5`**, **`relX`**: triality on `y₀⋯y₇` and on `y₂²y₃²y₄y₅y₆y₇`, monomials that straddle its two `D₄` blocks; with the four of `DefectAll` the six relations
-  are independent. **`classVal_closed`**: every class value on the shell of norm `2n` is `rnd c·|S_n|·n⁴ + ram c·τ(n)`; `round_moments`: the `rnd` are `4096`
-  times the sphere's monomial moments. **`msum_closed`**: every degree-8 monomial summed over every shell is round plus `τ(n)` times a constant.
-- **`quartic_shell`**, **`quartic_departure`**: for every real `8 × 8` matrix `M`, `Σ_{S_n} (yᵀMy)⁴ = |S_n| n⁴ R(M) + τ(n) H(M)`, the same two numbers on every
-  shell, so its departure from round is `τ(n)` times the departure on the roots.
-- **`velocity_departure`**, **`mean_departure`**: for every orthogonal projection, the mean fourth power of the velocity on `S_n` departs from round by
-  `r(n) = τ(n)/(n⁴σ₃(n))` times the roots' departure (`card_shell`: `|S_n| = 240σ₃(n)`). **`ratio_two_three`**: `r(2) = −1/6`, `r(3) = 1/9`.
-- **`ratio_mul`**: `r` is multiplicative. **`ratio_tendsto`**: `r(n) → 0`, from Hecke's `τ(n) = O(n⁶)` against `n⁴σ₃(n) ≥ n⁷`.
-- **`ratio_prime`**, **`ramanujan_iff_view`**: `r(p) = λ/(q + 1)` with `q = p³`, `λ = τ(p)/p⁴`; `|τ(p)| ≤ 2p^{11/2}` iff `|r(p)| ≤ sech(3·½ log p)` iff
-  `r(p) = cos θ/cosh(3·½ log p)` for an angle `θ` (`angle_of_ramanujan`, `decay_ratio`, `cosh_rapidity`).
-
-**What it teaches.** The dimensions fix a view's first two moments. The fourth moment is the first freedom a view has, and that freedom is one number per view,
-`H(M)`, which `τ(n)` scales from shell to shell. Beyond counting dimensions, what any projection of `E₈` sees is `Δ` and nothing else. At a prime the scale is
-`Δ`'s Hecke eigenvalue over `E₄`'s, rotation over boost in the reading of `RH.BoostRotation`, with `E₈`'s own theta series as the vacuum at rapidity
-`3·½ log p`. Ramanujan's conjecture for `τ` becomes a statement about views: no view of shell `p` is further from round than that step's time dilation. Hecke's
-bound alone already makes the far shells round from every side, at rate `1/n`; Deligne's would give `n^{−3/2}`.
-
-**Triviality, and what it does not say.** The two new relations are of the same kind as `rel1`, `rel2`; the number theory enters only through `relH`, the harmonic
-theta series, a modular form of weight 12 with no constant term. That every degree-8 shell sum is round plus `Δ` is Venkov's theorem for `E₈` in degree 8; the
-tree had it for `y₀⁸`. Deligne's bound is not proved: `ramanujan_iff_view` is an equivalence. Not vacuous: `ratio_two_three` from the counted shells, and over
-random views the departures on shells 2 and 3 agree with `r(n)` to eight digits. Drawn live on `unfold.html#dv-s`, "Shell by shell".
-
-## 343. Frozen means descent, relativistically: a whole number with a periodic word is a cycle, and an escape rides the light cone with a word that never repeats for long, 2026-12-29
-
-Tom: "frozen mean decesne releatistically down", "Start it". `Vendor/Whole/Dec29/CollatzWindow/Frozen.lean`, `RH.CollatzWindow`, 10 theorems, all with `#print axioms` (`Axioms.lean`), within the standard three, built under memguard.
-
-**What was there.** `prefix_product` (300); `cycle_rapidity`, `cycle_levels`, `escape_deficit` (328); `both_readings` (320); Terras's `word_dvd`; `orbit_mod`; `cycle_long` (314). Nothing on periodic words of orbits anywhere in the tree.
-
-**In Lean.**
-- **`prefix_rapidity`**: for every start `n` and `k`, `log x_k − log n = −(k log 2 − m log 3) + Σ_odd log (1 + 1/(3x_i))`. **`prefix_levels`**: the correction lies between `Σ 1/(3x_i + 1)` and `Σ 1/(3x_i)`. **`above_start_iff`**: the orbit is at or above its start exactly when the heat is paid by the rest-mass rapidities.
-- **`periodic_stretch_cycle`**: a `K`-periodic stretch of `(t + 1)K` letters from `y`, with `y` and `T^K(y)` below `2^{tK}`, gives `T^K(y) = y` (Terras). **`periodic_word_cycle`**: a word periodic forever makes a cycle point. **`bounded_of_return`**. **`unbounded_word_aperiodic`**: the word of a divergent orbit is never eventually periodic. **`unbounded_no_long_repeat`**: at level `y` it cannot repeat a block of length `K` for `(t + 1)K` letters with `2^{tK}` above `y` and `T^K(y)`.
-- **`escape_dichotomy`**: an orbit of `n > 0` that never reaches 1 enters a cycle other than `1 → 2 → 1` of at least 2966 odd steps and 4701 steps, or is unbounded, with a word never eventually periodic and a winding within `C/x` of the critical rate from a point `x > 10^6`.
-
-**At stdout.** No violation of `periodic_stretch_cycle` in 28 334 periodic stretches from random starts below `10^6`; the bound is sharp: `1 + 4^t` repeats the ground-state block `10` exactly `t = log₄` of itself times.
-
-**What it teaches.** A whole number is a frozen 2-adic reading and a periodic word is a rational one, its loop point; frozen and periodic is a cycle, the orbit comes back. An escape must carry infinite information in its word, never repeating a block of length `K` much past `log₂ y / K` turns at level `y`, while it rides within `0.383/x` of the light cone, a fixed event pushed along the cone by its rest-mass rapidities. That no whole number does this is the escape half, open.
-
-**Triviality, and what it does not say.** `prefix_rapidity` is the logarithm of `prefix_product`; `periodic_stretch_cycle` is `word_dvd` with a size bound; the rest are limits, pigeonhole, `cycle_long` and `escape_deficit`. No range moves. **Not here:** `NoDivergence`.
+**Triviality, and what it does not say.** `gauge_surfaces` is MacWilliams on one code; the content is that the fabric's rule is the dual of the
+gauge fluxes. `surfaces_twists` turns the tree's decomposition into a bijection, and `wegner` composes the two. The duality is abelian:
+SU(2) has none, and the strip question for the real gap sits exactly where this argument stops. The dual side is stated as sums over cube
+words, the dual theory's flux patterns. Writing it over dual link configurations adds the cube map's kernel as a constant, and neither that
+constant nor the relabelling of cubes as dual links is proved here.

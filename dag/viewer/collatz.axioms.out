@@ -27,7 +27,6 @@
 -- module Vendor/Whole/Dec29/CollatzWindow/Boosts.lean c7463613689c2136
 -- module Vendor/Whole/Dec29/CollatzWindow/Crossing.lean 9b43a93e5651ec56
 -- module Vendor/Whole/Dec29/CollatzWindow/Escape.lean c060d58f5707126b
--- module Vendor/Whole/Dec29/CollatzWindow/Frozen.lean 3b96edcc8e64f55c
 -- module Vendor/Whole/Dec29/CollatzWindow/GapPhases.lean 81af3e2773e972c5
 -- module Vendor/Whole/Dec29/CollatzWindow/Interference.lean aac9bff6bf62c562
 -- module Vendor/Whole/Dec29/CollatzWindow/Million.lean 19052993f10b45f8
@@ -131,8 +130,4 @@
 'RH.CollatzWindow.window_one_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.prependMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.share_thirteen_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CollatzWindow.prefix_rapidity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CollatzWindow.periodic_word_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CollatzWindow.unbounded_no_long_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CollatzWindow.escape_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 10335 MB, largest Lean process 8627 MB, 9 s compiling, done
+memguard: lowest available 11489 MB, largest Lean process 8594 MB, 9 s compiling, done

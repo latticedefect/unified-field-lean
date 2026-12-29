@@ -341,13 +341,6 @@ against one (`colour_time`).
 
 Drawn, with the view turning, on [the page of E₈](https://latticedefect.github.io/unified-field-lean/unfold.html#dv-s).
 
-**Shell by shell, the first number a view can change is Ramanujan's `τ`.** The mean and the spread are fixed by the dimensions. The fourth power of the
-velocity is not: on the shell of norm `2n` its mean differs from the round value by `τ(n)/(n⁴σ₃(n))` times the difference on the roots, for every view at once
-(`RH.DimensionVelocity.mean_departure`; `−1/6` and `1/9` on the second and third shells, `ratio_two_three`). Behind it, every degree-8 sum over every shell of
-`E₈` is round plus `τ(n)` (`classVal_closed`). The ratio is multiplicative (`ratio_mul`) and tends to zero (`ratio_tendsto`); at a prime `p`,
-`|τ(p)| ≤ 2p^{11/2}` holds exactly when every view of the shell `p` is within `sech(3·½ log p)` of round (`ramanujan_iff_view`), rotation over boost with `E₄` the
-vacuum. Deligne's bound itself is not proved here.
-
 The velocity is between dimensions and not of a motion in space-time. The dimensions 2, 4, 8 come out of "`8/n` is a whole number"; no reason through the
 lattices is proved.
 

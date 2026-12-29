@@ -15633,7 +15633,6 @@ import Vendor.Whole.Dec29.CollatzWindow.ApexSwap
 import Vendor.Whole.Dec29.CollatzWindow.Crossing
 import Vendor.Whole.Dec29.CollatzWindow.GapPhases
 import Vendor.Whole.Dec29.CollatzWindow.PhaseShare
-import Vendor.Whole.Dec29.CollatzWindow.Frozen
 import Vendor.Whole.Dec29.DrumWalls.DrumWalls
 import Vendor.Whole.Dec29.DrumWalls.NodesBlock
 import Vendor.Whole.Dec29.DrumWalls.ShearTurns
@@ -15686,11 +15685,13 @@ import Vendor.Whole.Dec29.ThroatNodes.ConwayLeech
 import Vendor.Whole.Dec29.ThroatLattice.ThroatLattice
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDefect
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDuality
+import Vendor.Whole.Dec29.ThroatLattice.CodeDuality
+import Vendor.Whole.Dec29.FabricDuality.Wegner
+import Vendor.Whole.Dec29.FabricDuality.Axioms
 import Vendor.Whole.Dec29.ThroatLattice.Axioms
 import Vendor.Whole.Dec29.DimensionVelocity.Spread
 import Vendor.Whole.Dec29.DimensionVelocity.Rungs
 import Vendor.Whole.Dec29.DimensionVelocity.Shells
-import Vendor.Whole.Dec29.DimensionVelocity.Ramanujan
 import Vendor.Whole.Dec29.DimensionVelocity.Axioms
 import Vendor.Whole.Dec29.StrongBSD.Statement
 import Vendor.Whole.Dec29.StrongBSD.DensityLeading

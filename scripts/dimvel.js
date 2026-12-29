@@ -104,37 +104,7 @@
     else if (still) { const c = bins(M.vel); $('dvtab').innerHTML = `<tr><th>velocity from</th><th>to</th><th>${M.S.many}</th></tr>` + c.map((k, i) => { const v = (i - (NB - 1) / 2) * 2 / NB; return k ? `<tr><td class="n">${sg(v - 1 / NB, 2)}</td><td class="n">${sg(v + 1 / NB, 2)}</td><td class="n">${k}</td></tr>` : ''; }).join(''); }
   }
   const topOf = F => 1.12 * Math.max(...bins(measure(F).vel));
-  // ---------------------------------------------------------------- picture 4: the shells of norm 4 and 6, and Ramanujan's τ (RH.DimensionVelocity.mean_departure)
-  const SHELL = {1: E8R};
-  const shellOf = n => { if (SHELL[n]) return SHELL[n]; const out = [], N = 8 * n, B = Math.floor(Math.sqrt(N));
-    for (const par of [0, 1]) { const vals = []; for (let a = -B; a <= B; a++) if (((a % 2) + 2) % 2 === par) vals.push(a);
-      const rec = (y, left, sum) => { if (y.length === 8) { if (left === 0 && ((sum % 4) + 4) % 4 === 0) out.push(y.map(v => v / 2)); return; }
-        for (const a of vals) if (a * a <= left) rec(y.concat(a), left - a * a, sum + a); };
-      rec([], N, 0); }
-    return (SHELL[n] = out); };
-  const TAU = {1: 1, 2: -24, 3: 252}, SIG = {1: 1, 2: 9, 3: 28}, RAT = n => TAU[n] / (n ** 4 * SIG[n]);
-  const round4 = k => { const t = 2 * k - 8; return (t ** 4 + 128 * t * t + 1152) / 13440; };
-  const meanV4 = (F, V) => V.reduce((s, x) => { const L = dot(x, x), v = 2 * F.reduce((a, u) => a + dot(u, x) ** 2, 0) / L - 1; return s + v ** 4; }, 0) / V.length;
-  function drawShells(F){
-    const el = $('dvshell'); if (!el) return; const box = $('dvshellbox');
-    if (ST.set !== 'e8') { box.hidden = true; return; } box.hidden = false;
-    const R = round4(F.length), d = [1, 2, 3].map(n => meanV4(F, shellOf(n)) - R), pr = [1, 2, 3].map(n => RAT(n) * d[0]);
-    const W = 560, H = 270, m = {l: 64, r: 16, t: 26, b: 42}, ym = Math.max(1e-6, ...d.map(Math.abs), ...pr.map(Math.abs)) * 1.18, cw = (W - m.l - m.r) / 3;
-    const fy = v => m.t + (H - m.t - m.b) / 2 - v / ym * (H - m.t - m.b) / 2, f = x => x.toFixed(1), bw = 24;
-    let s = `<g class="ax"><line x1="${m.l}" y1="${f(fy(0))}" x2="${W - m.r}" y2="${f(fy(0))}" stroke="var(--line)"/>`;
-    [-1, -.5, .5, 1].forEach(t => { const v = t * ym / 1.18; s += `<line x1="${m.l}" y1="${f(fy(v))}" x2="${W - m.r}" y2="${f(fy(v))}"/><text x="${m.l - 7}" y="${f(fy(v) + 4)}" text-anchor="end">${v.toFixed(4)}</text>`; });
-    s += `<text x="${m.l - 7}" y="${f(fy(0) + 4)}" text-anchor="end">0</text><text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">mean v⁴ − round value</text></g>`;
-    const name = ['roots, |x|² = 2: 240', 'shell |x|² = 4: 2160', 'shell |x|² = 6: 6720'];
-    d.forEach((v, i) => { const x0 = m.l + i * cw + cw / 2 - bw / 2, y = fy(Math.max(v, 0)), h = Math.abs(fy(v) - fy(0)), up = v >= 0;
-      s += `<rect x="${f(x0)}" y="${f(up ? y : fy(0))}" width="${bw}" height="${f(Math.max(1, h))}" rx="3" fill="${up ? 'var(--dvk)' : 'var(--dvh)'}" data-tip="${name[i]} vectors<br>mean v⁴ − round = ${v.toExponential(4)}${i ? `<br>τ(${i + 1})/(${i + 1}⁴σ₃(${i + 1})) × roots' = ${pr[i].toExponential(4)}` : ''}"/>`;
-      if (i) s += `<line x1="${f(x0 - 10)}" y1="${f(fy(pr[i]))}" x2="${f(x0 + bw + 10)}" y2="${f(fy(pr[i]))}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`;
-      s += `<text x="${f(x0 + bw / 2)}" y="${H - m.b + 16}" text-anchor="middle" font-size="12" fill="var(--muted)">${name[i]}</text>`;
-      s += `<text x="${f(x0 + bw / 2)}" y="${f(up ? fy(v) - 7 : fy(v) + 15)}" text-anchor="middle" font-size="12" fill="var(--ink)">${i ? `× ${(v / d[0]).toFixed(4)}` : 'roots'}</text>`; });
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="departure from round on the first three shells of E8 for this view">${s}</svg>`;
-    $('dvshellnote').textContent = Math.abs(d[0]) < 1e-9 ? 'This view is round on the roots to the fourth power, so it is round on every shell.' :
-      `Ratios to the roots: ${(d[1] / d[0]).toFixed(6)} and ${(d[2] / d[0]).toFixed(6)}; Ramanujan's τ gives −24/(16·9) = −1/6 and 252/(81·28) = 1/9.`;
-  }
-  function draw(still = true, top = 0){ const M = measure(ST.F); drawArc(M, still); drawHist(M, top, still); facts(M, still); drawShells(ST.F); if (still) buttons(); }
+  function draw(still = true, top = 0){ const M = measure(ST.F); drawArc(M, still); drawHist(M, top, still); facts(M, still); if (still) buttons(); }
   function buttons(){ const S = SETS[ST.set], e = ST.set === 'e8';
     $('dvk').max = S.n - 1; $('dvk').value = ST.k; $('dvkv').textContent = `${ST.k} of ${S.n}`; $('dvk').disabled = S.n === 2;
     document.querySelectorAll('[data-dv]').forEach(b => { const v = b.dataset.dv; b.hidden = !e && (v === 'golden' || v === 'tri' || v === 'col'); b.classList.toggle('on', v === ST.view); b.setAttribute('aria-pressed', v === ST.view); }); }

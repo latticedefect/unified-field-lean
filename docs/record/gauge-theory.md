@@ -378,6 +378,8 @@ falls with the area of the twist plane on slabs twice as thick as that box (`flu
 observables cluster exponentially in time on the periodic lattice, uniformly in the side (`torus_cluster`). Weak
 coupling is not reached: there the weight of a marked face tends to one.
 
+For the centre ℤ₂ the strong-coupling expansion is exact, and its dual is the weak side. The lattice's code of closed faces is the dual code of the ℤ₂ gauge fluxes (`RH.FabricDuality.mem_faceCode_iff_incid`). So by MacWilliams, proved for every binary code (`RH.ThroatLattice.macwilliams`), the ℤ₂ gauge theory with face weights `e^{±β}` is `2^{links} cosh(β)^{faces}` times the sum over closed surfaces of `tanh(β)^{area}` (`gauge_tanh`). Every closed surface is once a word of cubes plus a combination of the six wrapped planes, and the cubes are the dual lattice's links. So the closed surfaces are the dual theory's flux sums over 't Hooft's six twists, at the dual coupling `e^{−2β*} = tanh β`: Wegner's duality on the torus (`wegner`). The coupling equals its dual at `β = ½ log(1 + √2)` (`self_dual_coupling`). That is the fixed point `√2 − 1` of the map `(1 − r)/(1 + r)` that the `S` law of `θ₃` puts on one cell of the throat (`RH.ThroatLattice.kramers_wannier`). SU(2) has no such duality.
+
 ## Wilson loops are bounded by Penrose mining
 
 At every coupling, for a gauge group whose centre contains `−1` (SU(N) with `N` even), on a lattice of even side `l`
