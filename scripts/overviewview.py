@@ -239,22 +239,55 @@ def md(t):
     return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, t)
 
 
-def standing():
-    """README.md's section "Where it stands": its paragraphs and its tables. Every Lean name in it is looked up in the sources, or the generator stops."""
+def readme_section(title):
+    """The body of README.md's section `## title`. Every Lean name in it is looked up in the sources, or the generator stops."""
     text = open(P('README.md'), encoding='utf-8').read()
-    m = re.search(r'^## Where it stands\n(.*?)(?=^## )', text, re.S | re.M)
+    m = re.search(r'^## ' + re.escape(title) + r'\n(.*?)(?=^## )', text, re.S | re.M)
     if not m:
-        sys.exit('overview: README.md has no section "Where it stands"')
-    names = {n for n in re.findall(r"`([A-Za-z_][\w.']*)`", m.group(1)) if '.' in n or re.search('[a-z][A-Z]', n)}
+        sys.exit(f'overview: README.md has no section "{title}"')
+    names = {n for n in re.findall(r"`([A-Za-z_][\w.']*)`", m.group(1)) if '.' in n or re.search('[a-z][A-Z]', n) or '_' in n}
     last = {n: n.split('.')[-1] for n in names if n not in ('RH.OpenaiLawBridge', 'RiemannHypothesis')}
     hits = subprocess.run(['git', 'grep', '-hoE', r'(theorem|lemma|def|abbrev|structure) [^ ({:]*(' + '|'.join(sorted(set(last.values()))) + r')([ ({:]|$)', '--', 'Vendor/Whole', 'Theorems', 'Definitions',
                            'Ports/OpenaiErh/OAI/NumberTheory/Beal', 'Ports/AxiomWeil/Weil/LeanEval'], capture_output=True, text=True, cwd=ROOT).stdout
     seen = {h.split()[1].split('.')[-1].strip('({:') for h in hits.splitlines() if len(h.split()) > 1}
     lost = sorted(n for n, k in last.items() if k not in seen)
     if lost:
-        sys.exit(f'overview: README.md names Lean statements not found in the sources: {lost}')
+        sys.exit(f'overview: README.md section "{title}" names Lean statements not found in the sources: {lost}')
+    return m.group(1)
+
+
+def milestones():
+    """README.md's section "Milestones": a numbered list, its items' sub-points, and the paragraph after it."""
+    body = readme_section('Milestones').strip()
+    blocks = re.split(r'\n\s*\n', body)
+    items = []                                     # [text lines, [sub-points, each a list of lines]]
+    for line in blocks[0].split('\n'):
+        if re.match(r'^\d+\. ', line):
+            items.append([[line.split('. ', 1)[1]], []])
+        elif re.match(r'^   - ', line):
+            items[-1][1].append([line[5:]])
+        elif line.startswith('     ') and items and items[-1][1]:
+            items[-1][1][-1].append(line.strip())
+        elif line.startswith('   ') and items:
+            items[-1][0].append(line.strip())
+        else:
+            sys.exit(f'overview: README.md "Milestones": a line the list cannot hold: {line!r}')
+    out = ['<ol class="ms">']
+    for text, subs in items:
+        out.append('<li>' + md(' '.join(text)))
+        if subs:
+            out.append('<ul>' + ''.join('<li>' + md(' '.join(s)) + '</li>' for s in subs) + '</ul>')
+        out.append('</li>')
+    out.append('</ol>')
+    out += ['<p class="pr">' + md(' '.join(b.split())) + '</p>' for b in blocks[1:]]
+    return ''.join(out)
+
+
+def standing():
+    """README.md's section "Where it stands": its paragraphs and its tables. Every Lean name in it is looked up in the sources, or the generator stops."""
+    body = readme_section('Where it stands')
     out = []
-    for b in re.split(r'\n\s*\n', m.group(1).strip()):
+    for b in re.split(r'\n\s*\n', body.strip()):
         if b.startswith('|'):
             rows = [[c.strip() for c in re.split(r'(?<!\\)\|', r.strip().strip('|'))] for r in b.split('\n')]
             out.append('<div class="tblw"><table class="stands"><tr>' + ''.join(f'<th>{md(c)}</th>' for c in rows[0]) + '</tr>'
@@ -325,7 +358,7 @@ def main():
     css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'overview.html')
-    page = HTML.replace('__CSS__', css).replace('__STANDS__', standing()).replace('__PAGES__', pages()).replace('__DATA__', blob)   # before the file is opened: standing() may stop
+    page = HTML.replace('__CSS__', css).replace('__MILESTONES__', milestones()).replace('__STANDS__', standing()).replace('__PAGES__', pages()).replace('__DATA__', blob)   # before the file is opened: standing() may stop
     with open(out, 'w', encoding='utf-8') as f:
         f.write(page)
     print(f'overview: {len(AREAS)} areas, {len(links)} links, {sum(len(l["L"]) for l in links)} statements '
@@ -358,6 +391,8 @@ table.stands tr:first-child th{border-top:0;font-size:12.5px;color:var(--muted);
 .pgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;margin:0 0 8px}
 a.pg{display:block;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px 12px;text-decoration:none} a.pg:hover,a.pg:focus-visible{border-color:var(--accent);text-decoration:none}
 a.pg b{font-weight:600} a.pg .vk{display:inline-block;margin-left:8px;padding:0 7px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:18px;vertical-align:1px} a.pg .ln2{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--muted)} a.pg .ln2 b{color:var(--ink)}
+ol.ms{max-width:940px;margin:0 0 12px;padding-left:24px} ol.ms>li{margin:0 0 12px} ol.ms ul{margin:6px 0 0;padding-left:18px} ol.ms ul li{margin:0 0 5px}
+ol.ms code{overflow-wrap:anywhere}
 details.more{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px} details.more>summary{cursor:pointer;font-weight:600}
 @media (max-width:700px){.pgs{grid-template-columns:minmax(0,1fr)}main table.stands,main table.stands tbody,main table.stands tr,main table.stands td{display:block;width:auto!important}main table.stands tr:first-child{display:none}
   main table.stands tr{padding:10px 12px;border-top:1px solid var(--line)}main table.stands tr:nth-child(2){border-top:0}main table.stands td{border:0;padding:2px 0;white-space:normal!important}main table.stands td:nth-child(2){color:var(--muted)}}
@@ -366,11 +401,15 @@ details.more{border:1px solid var(--line);border-radius:12px;background:var(--pa
 <body>
 <header>
   <h1>Overview</h1>
-  <nav class="sec"><a href="#stands">Where it stands</a><a href="#new">Newest</a><a href="#pages">Every page</a><a href="#map">The map</a><a href="#links-sec">Every link</a></nav>
+  <nav class="sec"><a href="#milestones">Milestones</a><a href="#stands">Where it stands</a><a href="#new">Newest</a><a href="#pages">Every page</a><a href="#map">The map</a><a href="#links-sec">Every link</a></nav>
   <details><summary>Pages ▾</summary><nav><a href="notebook.html">Notebook</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a><a href="codes.html">Codes</a><a href="kerr.html">Kerr</a><a href="loops.html">Loops</a><a href="zeros.html">Zeros</a><a href="routes.html">Routes</a><a href="graph.html#/live">Statement graph</a></nav></details>
 </header>
 <div id="tip"></div>
 <main>
+<section id="milestones"><h2>Milestones</h2>
+__MILESTONES__
+</section>
+
 <section id="stands"><h2>Where it stands</h2>
 <p class="pr">This is a library of mathematics checked by the Lean proof assistant. It puts several large proofs from number theory and physics side by side and proves where they are about
 the same objects. The biggest theorems were proved by others. Everything called proved rests on Lean's three standard axioms and nothing else.</p>
