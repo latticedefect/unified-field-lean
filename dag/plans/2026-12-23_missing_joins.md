@@ -9241,7 +9241,7 @@ Lean: `Vendor/Whole/Dec29/AmplituhedronParity/{Leaders, Resign, DualTwistor, Par
 - **The shifted rows.** **`two_rows`**, (5.7)–(5.10) for any real rows with no zero term and nonnegative `2 × 2` coefficients. It holds on the
   tree's `m = 2` amplituhedron (`shifted_rows_two`).
 
-**Open: (11.2) for `k ≥ 1`.** `ConsecutiveFlips` states that `⟨Y Z0 Z_{j+1} Z_{j+2} Z_{j+3}⟩` has exactly `k` flips. It is used only in
+**Open: (11.2) for `k ≥ 1`** (closed in join 306: `consecutiveFlips`). `ConsecutiveFlips` states that `⟨Y Z0 Z_{j+1} Z_{j+2} Z_{j+3}⟩` has exactly `k` flips. It is used only in
 `amplituhedron_W_flips_k`, which gives the paper's claim that the `W` have `k` flips. Its `k = 0` case is proved (`consecutiveFlips_zero`). Carried
 to (11.3), the shifted-row argument needs the block coefficient `⟨1 r+1 r+2 r+3⟩⟨1 r+2 j j+1⟩` to keep one sign along each row, and the second
 factor is not a boundary bracket. **`row_coefficient_changes_sign`** shows it changes sign at an explicit point of the tree's amplituhedron
@@ -9397,3 +9397,48 @@ Lean: `Vendor/Whole/Dec29/GapToStrip/{ThreeLinks, Freeze, Region, Mixing, Losses
 - The header of `GapStrip/Lattice.lean` and §291 were written before this; where they say that the strip is not proved between `1/18` and `11/25`, for SU(2) it now is.
 
 **What it teaches.** Together with `gap_of_noZeros` the two directions meet: a strip carries the gap forward, and local mixing gives a strip back. So the object to carry towards weak coupling is one, the independence of far links in every surrounding, and the gap and the strip are two readings of it. The step that is special to a gauge theory is the fourth: a time link has no value of its own, only what it is compared with once round the torus.
+
+## 306. (11.2) is a theorem: at every point of the amplituhedron `⟨Y 0 j+1 j+2 j+3⟩` flips exactly `k` times, so the dual twistors do too, 2026-12-29
+
+Tom: "prove ConsecutiveFlips".
+Lean: `Vendor/Whole/Dec29/AmplituhedronParity/Consecutive.lean`, `RH.AmplituhedronParity`, 10 of its theorems printed in `Axioms.lean` (46 lines in
+the folder, all standard), no `sorry`. **`consecutiveFlips : ConsecutiveFlips`** closes the open statement of join 299;
+**`amplituhedron_W_flips_k'`**: the dual twistors of every point have exactly `k` flips, with no hypothesis.
+
+**Read before building.** `ConsecutiveFlips`, `amplituhedron_W_flips_k`, `exists_frame`, `bracketFour_eq_br4`, `twistW_seq` (`ParityW`,
+`DualTwistor`); `two_rows`, `rows_plucker`, `row_coefficient_changes_sign` (`TwoRows`); `flips_four`, `flips_of_closure`,
+`mem_closure_posMinors` (`Dec28/ArkaniHamed/FlipCount`); `bracket_four_nonneg`, `bracket_four_cyclic_nonneg` (`Dec25/PositiveGeometry`).
+Mathlib's `coeff_det_X_add_C_zero`, `RingHom.map_det`, `finite_setOfPred_isRoot`, `Dense.inter_of_isOpen_left`, `det_permute`.
+
+**The proof.** The paper compares the row `⟨0 a b b+1⟩` with the row `⟨0 a b+1 b+2⟩`. The two share `0` and `b+1`, which are not neighbours,
+so the coefficient is `⟨0 b+1 a a+1⟩`, and join 299 showed it changes sign. The route here goes between the same two rows through the row
+`⟨b b+1 b+2 a⟩`, which shares a consecutive pair with each. The coefficients become boundaries:
+- `plucker_left`: `⟨0 a b b+1⟩` over `⟨b b+1 b+2 a⟩` has coefficient `⟨0 b b+1 b+2⟩ · ⟨b b+1 a a+1⟩`.
+- `plucker_right`: `⟨b b+1 b+2 a⟩` over `⟨0 a b+1 b+2⟩` has coefficient `−⟨0 b b+1 b+2⟩ · ⟨b+1 b+2 a a+1⟩`.
+
+The first factor is a term of the consecutive sequence and the second is a boundary `≥ 0`, so `two_rows` applies to both comparisons.
+The ends are fixed by `⟨b b+1 b+2 b+3⟩ > 0` and by the two twisted cyclic boundaries through `Z₀`, `Z_{n−1}`, which have one sign
+(`rowR_step`, `step_arith`).
+
+Write `R_b` for the flips of `⟨0 a b b+1⟩` over `a = b+2, …, n−1`. Then `R_b = R_{b+1} + [the consecutive sequence flips at b]`. The flips of
+the consecutive sequence therefore telescope to `R_1 − R_{n−3} = R_1`, and `R_1` is the flips of `⟨0 1 2 a⟩`, which is `k` by the tree's
+`flips_four` (`consecutive_of_twistors`).
+
+The chain needs every bracket nonzero. That holds on a dense set (`dense_generic`): along `s C₀ + D`, with `D` a coordinate matrix, each
+bracket is a polynomial in `s` whose constant term is a nonzero minor of `Z` (`dense_bracket_ne`, `eventually_det_ne`), and it scales as
+`c^k` (`bracketFour_smulY`). `flips_of_mem_closure` then carries the count to every point where the sequence has no zero.
+
+**What it teaches.** The second parity of §11 preserves `k`. The consecutive sequence of a point is the first sequence of its projective dual
+(`twistW_seq`). So the osculating planes `W_a = (a−1 a a+1)` of the projected curve wind as many times as the curve itself, at every point
+of the amplituhedron, not only on average or numerically. The first parity takes `k` to `n − 4 − k` (join 299). The two parities are now
+both theorems, and the paper's composite statement holds.
+
+The method is general. Rows that share a consecutive pair compare with boundary coefficients, so any sequence reachable from the first
+sequence by such steps inherits its count. The flips do not move by more than one at a step: each step trades one flip between the tail
+count `R_b` and the consecutive sequence.
+
+**Triviality, and what it does not say.** The conclusion `= k` is not assumed: only the count of the first sequence enters, through
+`flips_four`. `consecutive_of_twistors` uses the boundaries `⟨b b+1 a a+1⟩`, which do not contain `Z₀`. The agent's numerical test had found
+that the boundaries through `Z₀` alone do not suffice. The case `k = 0` is `consecutiveFlips_zero`. Points where a term of the sequence is
+zero are excluded, as in `flips_four`. The identity `R_b − R_{b+1} = [flip]` was tested on 400 random points before the Lean was written;
+the test is not part of the proof.

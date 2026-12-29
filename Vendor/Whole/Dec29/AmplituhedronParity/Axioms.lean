@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec29.AmplituhedronParity.Leaders
 import Vendor.Whole.Dec29.AmplituhedronParity.TwoRows
+import Vendor.Whole.Dec29.AmplituhedronParity.Consecutive
 
 /-! The axioms of the main theorems of `AmplituhedronParity`. Proved means: only `propext`, `Classical.choice`, `Quot.sound`. -/
 
@@ -39,3 +40,13 @@ import Vendor.Whole.Dec29.AmplituhedronParity.TwoRows
 #print axioms RH.AmplituhedronParity.row_plucker
 #print axioms RH.AmplituhedronParity.rows_plucker
 #print axioms RH.AmplituhedronParity.row_coefficient_changes_sign
+#print axioms RH.AmplituhedronParity.plucker_left
+#print axioms RH.AmplituhedronParity.plucker_right
+#print axioms RH.AmplituhedronParity.rowR_step
+#print axioms RH.AmplituhedronParity.consecutive_of_twistors
+#print axioms RH.AmplituhedronParity.consecutive_generic
+#print axioms RH.AmplituhedronParity.det_ne_zero_of_injective
+#print axioms RH.AmplituhedronParity.dense_bracket_ne
+#print axioms RH.AmplituhedronParity.dense_generic
+#print axioms RH.AmplituhedronParity.consecutiveFlips
+#print axioms RH.AmplituhedronParity.amplituhedron_W_flips_k'

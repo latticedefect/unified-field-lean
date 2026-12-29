@@ -15861,4 +15861,5 @@ import Vendor.Whole.Dec29.AmplituhedronParity.Resign
 import Vendor.Whole.Dec29.AmplituhedronParity.DualTwistor
 import Vendor.Whole.Dec29.AmplituhedronParity.ParityW
 import Vendor.Whole.Dec29.AmplituhedronParity.TwoRows
+import Vendor.Whole.Dec29.AmplituhedronParity.Consecutive
 import Vendor.Whole.Dec29.AmplituhedronParity.Axioms

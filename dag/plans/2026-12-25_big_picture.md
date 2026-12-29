@@ -6751,3 +6751,16 @@ Tom: "Interference at primes", "Attack the phase sum Στⱼ ≡ 0 at the primes
 At the prime 5 the charge decides the depth: `5 ∣ D` exactly when `m + c ≡ 0 mod 4`, and each further power of 5 is a congruence on `c` (`five_dvd_gap_charge`, `five_pow_dvd_gap_charge`). The test there is interference: in `𝔽₅` the number 2 is `i`, the odd steps carry the phases `i^{j + c(j)}`, and a pattern passes when they cancel (`five_interference`). About one charged pattern in five does, and charged three-run patterns cancel at 5 and fail at the other prime of their gap (`witness_thirteen`, `witness_fifteen`).
 
 **What it says.** No single prime decides the charged twist. The obstruction, where there is one, is the gap taken whole.
+
+### 10.301 The 29th: (11.2) is a theorem
+
+Tom: "prove ConsecutiveFlips". Join 306. `RH.AmplituhedronParity.consecutiveFlips`: at every point of the tree's amplituhedron the sequence
+`⟨Y 0 j+1 j+2 j+3⟩` has exactly `k` sign flips wherever no term is zero. `amplituhedron_W_flips_k'`: so do the dual twistors, with no hypothesis.
+Standard axioms (`Vendor/Whole/Dec29/AmplituhedronParity/Consecutive.lean`).
+
+The paper's row comparison has a coefficient that changes sign (join 299). Going through the row `⟨b b+1 b+2 a⟩`, which shares a consecutive
+pair with each neighbour, both coefficients become boundaries (`plucker_left`, `plucker_right`). The flips then telescope from the first
+sequence's `k` (`rowR_step`, `consecutive_of_twistors`). Genericity is dense by a determinant polynomial in one variable (`dense_generic`).
+
+**What it says.** Projective duality preserves the amplituhedron's winding: the osculating planes of the projected curve flip as many times
+as the curve. The second parity of §11 keeps `k`, and the first takes it to `n − 4 − k`.
