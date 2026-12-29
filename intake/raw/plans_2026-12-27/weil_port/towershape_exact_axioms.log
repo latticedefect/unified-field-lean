@@ -1,0 +1,6 @@
+Vendor/Whole/Dec29/TowerShape/Axioms/Exact.lean:3:0: 'RH.TowerShape.D_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Exact.lean:4:0: 'RH.TowerShape.D_two_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Exact.lean:5:0: 'RH.TowerShape.ord_zero_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Exact.lean:6:0: 'RH.TowerShape.ord_zero_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Exact.lean:7:0: 'RH.TowerShape.exact_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Exact.lean:8:0: 'RH.TowerShape.ss_trace_zero_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
