@@ -16,6 +16,9 @@
 -- module Vendor/Whole/Dec28/DensityFabric/GibbsDensity.lean a30f20c3f20b15ca
 -- module Vendor/Whole/Dec28/DensityFabric/GroundState.lean adbbf0ead044ec7e
 -- module Vendor/Whole/Dec28/DensityFabric/KohnSham.lean 1af90d8f4c1d418e
+-- module Vendor/Whole/Dec28/DensityFabric/MertensCentre.lean cc91e174ed212275
+-- module Vendor/Whole/Dec28/DensityFabric/MertensSecond.lean 14d0aedd757d2847
+-- module Vendor/Whole/Dec28/DensityFabric/MertensThird.lean d4b076c9d6de5775
 -- module Vendor/Whole/Dec28/DensityFabric/PhotonCondensate.lean 75597f886cbde6b9
 -- module Vendor/Whole/Dec28/DensityFabric/PhotonRank.lean a6c9922c2b17272b
 -- module Vendor/Whole/Dec28/DensityFabric/TorusLaw.lean 6b37468888ebe4f9
@@ -187,4 +190,24 @@
 'RH.DensityFabric.density_centre_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.density_centre_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.curve_density_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 17074 MB, largest Lean process 14706 MB, 14 s compiling, done
+'RH.MertensProd.sum_vonMangoldt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.S_sub_log_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.recipSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.mertens_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.mertens_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.integral_log_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.laplace_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.zetaLog_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.zetaLog_add_log_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.zetaLog_sub_weighted_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.weighted_eq_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.laplace_rem_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.K_eq_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.mertens_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.mertens_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MertensProd.mertens_product_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.mertensProduct_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_centre_asymptotic_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.density_centre_exponent_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.curve_density_centre_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 14756 MB, largest Lean process 14681 MB, 14 s compiling, done
