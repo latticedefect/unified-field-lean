@@ -1,36 +1,82 @@
-# STATE — where the proof stands (2026-12-26)
+# STATE — where the proof stands (2026-12-29)
 
 The one page to read first. It is kept by hand, so every claim names the Lean statement or the generated file it rests on;
 where it and a generated file differ, the generated file wins. **What is current here:** the section "Now" just below (written
-2026-12-26, each name looked up in the Lean that day) and the rows of §5, which each session adds as it proves things. **What is
+2026-12-29, each name looked up in the Lean that day) and the rows of §5, which each session adds as it proves things. **What is
 history:** §1, §3, §4 and §§7–10 are the attack on the Riemann hypothesis as it stood in November, before it was closed; they are kept
 as the record of the routes and their negatives, and no work follows from them. What is being proved now, link by link, is
-`LIVE_PROOF.md`; the whole picture is `README.md` and `dag/plans/2026-12-25_big_picture.md`.
+`LIVE_PROOF.md`; the whole picture is `README.md`, `docs/record/` and `dag/plans/2026-12-25_big_picture.md`.
 
-## Now (2026-12-26)
+**Keeping it so** (Tom 2026-12-29: "i'm concerned we havne't been updateding the dag and state here properly"). A pass that proves something ends
+with four things: its row in §5 here; a line in "Now" if it opens, closes or narrows a target or an input; `/usr/bin/python3 scripts/graph_update.py`,
+which reads the new modules into the statement graph; its section in the joins record. `scripts/graph_update.py --check` lists every module that is not
+on the graph and every folder since 23 December that has no row here, and fails if there is one.
 
-**The targets** are quantum gravity and the Yang–Mills mass gap (Tom 2026-12-24). The Riemann hypothesis, the generalized one for
-Dirichlet characters and the rank part of Birch and Swinnerton-Dyer are proved, and are inputs.
+## Now (2026-12-29)
+
+**The targets** are quantum gravity and the Yang–Mills mass gap (Tom 2026-12-24), read as one theory with the number theory. The Riemann hypothesis,
+the generalized one for Dirichlet characters, the rank part of Birch and Swinnerton-Dyer and the Weil conjectures are proved, and are inputs.
+
+**The inputs**
+
+| statement | status | Lean |
+|---|---|---|
+| the Riemann hypothesis; GRH for Dirichlet `L` right of ½ | **proved** | `RH.riemann_hypothesis`, `RH.generalized_riemann_hypothesis` (`lake build FinalCheck` prints their axioms) |
+| the same for every number field; Artin's conjecture; abc, and abc over every number field; Beal | **proved** by Alpöge and OpenAI, compiled here | `RH.AlpogePortErh.erh`, `RH.AlpogePortTargets.artinHolomorphy`, `RH.AbcRow.conjecture`, `RH.AlpogeP05Bridge.uniformImpl`, `OAI.NumberTheory.Beal.conjecture` |
+| the rank part of Birch and Swinnerton-Dyer, every elliptic curve over ℚ | **proved** (12-25) | `RH.DensityFunctional.weakBSD_rat` |
+| its leading coefficient, `Ω R` times the order of Ш times the Tamagawa numbers over the torsion squared | **proved** by OpenAI (their release of 12-25); here their statement word for word as a **named hypothesis**, its cone not built | `RH.StrongBSD.StrongBSD`; on it the `L`-function fixes the order of Ш (`sha_eq_of_continues`), and with their Cassels–Tate pairing, also named, that order is a square (`sha_card_eq_sq`) (12-29) |
+| the Weil conjectures, every dimension | **proved** by AxiomMath, compiled here (12-28); not imported by `Vendor.lean`, because two names clash | `RH.WeilDischarge.weilConjectures`; from it the Riemann hypothesis and Lang–Weil for every smooth proper geometrically irreducible variety over a finite field, `RH.WeilRH.riemannHypothesis`, `langWeil` (12-29) |
+| Ramanujan's bound at every prime level, weight two; Serre's law for the supersingular networks | **proved** | `RH.FltInputs.ramanujan_every_level`, `RH.PastExtremal.EntryMult.serreMoments_supersingular` |
+
+**What follows from them**
+
+| statement | status | Lean |
+|---|---|---|
+| square-root error for primes in every number field, in every progression, and for the traces of every elliptic curve over ℚ | **proved** (12-26) | `RH.NFExplicit.psiBoundK_all`, `RH.PrimesInAP.least_prime_AP_sharp`, `RH.CurveExplicit.curve_trace_sum_bound` |
+| Weil's form is the networks' energy plus the archimedean part, less one potential of the primes, and the Riemann hypothesis is the bound on that potential | **proved** (12-28) | `RH.SerreLaw.rh_iff_network`, `rh_iff_potential` |
+| the densities at the primes: their product over all the primes has order rank + 1 at the centre; the ground state of all of them is at `σ = ½` | **proved** (12-28) | `RH.DensityFabric.curve_density_product`, `ground_state_at_critical_line`, `RH.MertensProd.mertens_product` |
+| the size of the truncated product at the centre, `(log x)` to the power `−(rank + 1)` | on one input, **open** | `RH.DensityFabric.DeepRHCentre`, `curve_density_centre_deep` |
+| Deligne's bound for `τ` at a prime, from the Weil side | on two inputs at each prime `p ≥ 5`, **open**: the occurrence of `Sym¹⁰` in the cohomology of a variety, and the tower identity | `Sym10Occurs`, `RH.TowerCancellation.TowerLefschetz`; the size half from Weil II with no hypothesis on sizes, `RH.TauWeilII.h1cRoots_weight` (12-29) |
+
+**Gravity**
 
 | | statement | status | Lean |
 |---|---|---|---|
-| input | the Riemann hypothesis; GRH for Dirichlet `L` right of ½ | **proved** | `RH.riemann_hypothesis`, `RH.generalized_riemann_hypothesis` (`lake build FinalCheck` prints their axioms) |
-| input | the rank part of Birch and Swinnerton-Dyer, every elliptic curve over ℚ | **proved** (12-25) | `RH.DensityFunctional.weakBSD_rat` |
-| input | Ramanujan's bound at every prime level, weight two | **proved** | `RH.FltInputs.ramanujan_every_level` (`Vendor/Whole/Dec23/FltInputs/`) |
-| from them | square-root error for primes in every number field, in every progression, and for the traces of every elliptic curve over ℚ | **proved** (12-26) | `RH.NFExplicit.psiBoundK_all`, `RH.PrimesInAP.least_prime_AP_sharp`, `RH.CurveExplicit.curve_trace_sum_bound` |
 | Root I | quantum gravity at one point of space: a closed homogeneous universe near its singularity is the billiard; its quantum states are the Hecke waves, a complete basis, evolved by a unitary group | **proved**, 45 clauses, no hypothesis; since 12-26 the energy squared plus ¼ is the table's Laplacian, and the walls come from the potential | `RH.GravityLaw.Root.RootI`; `generator_sq`, `RootI_quantised`, `wheelerDeWitt_every` (`Dec26/GeneratorSquare/`) |
+| Root I, its cycles | a cycle of the billiard is a knot: the number of times the discriminant `Δ` turns round zero along it is its linking number with the trefoil, first era less second plus third, `(a + d)/c − 12 s(d, c) − 3` from its matrix | **proved** (12-29) | `RH.EraKnot.era_knot`, `RH.GhysLink.ghys`, `RH.DedekindSum.ghys_dedekind` |
 | Root I, the waves | no zero on the edge; no mass escapes up the cusp; the symmetric square is entire | **proved** (12-25) | `waveEdge`, `noEscape`, `symSqEntire` |
-| Root I, the waves | Ramanujan's bound for every wave; every zero on its line; the limits are area (Lindenstrauss) | **open**: the arithmetic inputs left | `RamanujanPetersson`, `WaveZerosOnLine` (equivalent to `WavePrimeSum`: `waveZerosOnLine_iff_primeSum`), `LimitsAreArea`; with `ContinuumCore` the four fields of `RootIInputs` (`openInputs_iff`) |
+| Root I, the waves | Ramanujan's bound for every wave; every zero on its line; the limits are area (Lindenstrauss) | **open** | `RamanujanPetersson`, `WaveZerosOnLine` (equivalent to `WavePrimeSum`: `waveZerosOnLine_iff_primeSum`; from the symmetric cube and one prime sum: `RH.TrialityJoin.waveZerosOnLine_of_triality`), `LimitsAreArea`; with `ContinuumCore` the four fields of `RootIInputs` (`openInputs_iff`) |
+| Root I, many points | the continuum of points on a circle, at one time | **open**: of its two uniform bounds the one in time is proved for insertions of slope `C/g_n` (12-28), and insertions of bounded slope are excluded | `ContinuumCore`; `RH.GravityLaw.CircleTime.uniformTime_of_normalised`, `not_coreAt_of_slope`; left: `UniformField` and the clauses of the limit |
 | Root II | gravity with one direction of dependence, all the points of a circle at once | **open**: a statement, repaired twice (`RootII'`, `RootIIRen`), not known to be satisfiable | `RH.GravityLaw.Root.RootII`, `Dec25/RootIILimit/` |
-| Yang–Mills | existence on `ℝ⁴` | **proved** by OpenAI (2026-10-28), its lattice identified with the tree's | `RH.OpenaiLawBridge` |
-| Yang–Mills | the gap of the four-dimensional lattice, one rate for every size of box | **proved** for SU(2) at `β ≤ 2/5` and every SU(N) at `β ≤ 1/14` | `RH.PatchGap.uniformGap_two_fifths`, `RH.SpectralWeight.uniformGap_fourteenth` |
-| Yang–Mills | the mass of the lightest glueball on the four-dimensional lattice, in every large box at once | **proved** for every SU(N), `N ≥ 2`, to leading order at strong coupling: four links | `RH.ClosedLine.FullStep.mass_four_links`, `RH.ColourOrbits.mass_four_links` |
-| Yang–Mills | the same at weak coupling, and its transport along OpenAI's family (which runs above 650000) | **open: the open link** | `RH.OneBox.SmallBox`, `OneStepAbove`, `SmallExcess`; ym_gap's `RatioBaseAt` |
-| confinement | the twist costs area, the Wilson loop falls with area | **proved** at strong coupling, every SU(N), and from every coupling for the blocked SU(2) theory; open at weak coupling; at strong coupling the string weighs one quark link per unit of length up to `ε`, from both sides, with one `β₀` for every `N ≥ 3` and every slice; between `E − log 120` and `E + 10β` for `β ≤ 1/250` | `RH.ToricCode`, `blocked_flux_area`, `RH.ColourClimb.tension_all_N`, `string_two_sides`, `string_cube`, `string_above` |
-| above rank 8 | the glue at rank `8k` as one object over all places (hypothesis-free at ranks 2, 4, 8) | a candidate definition with two hypotheses; the table of the actual lattices is to be built | `RH.GlobalShtuka` |
-| light | the strength of light | enters in several exact places, is derived in none (`every_coupling`, `alpha_of_bound`, `prime_alphas`) | `Dec26/{LightCoupling,RunningElectron,JitterbugPhase,DiracTwistor}` |
+| holes | boost and twist are one phase, `(κ + iΩ)·2r = tanh y + i sech y`, at both horizons of every Kerr hole with `0 < a < M`; the Jacobi tower converges to the throat | **proved** (12-29) | `RH.KerrPhase.complex_surface_gravity_rap`, `flip_dilation`; `RH.JacobiThroat.jacobi_throat`, `RH.ThroatNodes.throat_gauss` |
+| Boyle and Turok's universe | off the static universe, the two sheets are twisted exactly when it never turns; its gravitational entropy has a first law; the radiation's entropy decides whether a closed one turns | **proved** (12-28) | `RH.TwistedTime.twisted_iff_never_turns`, `first_law`; `RH.RadiationEntropy.never_turns_iff_radiation` |
 
-The blowups of Navier–Stokes announced this autumn are **claims**: nothing here proves or checks one.
+**Yang–Mills**
+
+| | statement | status | Lean |
+|---|---|---|---|
+| existence | the theory on `ℝ⁴` | **proved** by OpenAI (2026-10-28), its lattice identified with the tree's | `RH.OpenaiLawBridge` |
+| the gap | the four-dimensional lattice, one rate for every size of box | **proved** for SU(2) at `β ≤ 2/5` and every SU(N) at `β ≤ 1/14` | `RH.PatchGap.uniformGap_two_fifths`, `RH.SpectralWeight.uniformGap_fourteenth` |
+| the mass | the lightest glueball on the four-dimensional lattice, in every large box at once | **proved** for every SU(N), `N ≥ 2`, to leading order at strong coupling: four links | `RH.ClosedLine.FullStep.mass_four_links`, `RH.ColourOrbits.mass_four_links` |
+| weak coupling | the gap there, and its transport along OpenAI's family (which runs above 650000) | **open: the open link** | `RH.OneBox.SmallBox`, `OneStepAbove`, `SmallExcess`; ym_gap's `RatioBaseAt` |
+| the same, at SU(3) | time slices half a period apart are independent up to `K` times `e` to the `−Δ` times the period, on each torus alone at its own coupling | **open**; it gives a gap in physical units on every large torus with nothing else assumed (12-28) | `RH.OneTorusChain.ChainOpen₃`, `chain_su3` |
+| the same, by volume | the finite-size correction to the free energy | bounded uniformly in `β` on Alpöge and Sussman's cube bound (**a named hypothesis**; their lattice at SU(N) is proved to be ours); **open**: a constant small enough (`1/1280`), which gives the gap | `RH.CubeExcess.Theirs.cubeZ_su_eq_boxZ`, `boundedExcess_of_theirs`, `RH.CubeExcess.gap_of_passage` (12-28) |
+| a twist | what a twist costs is the commutator of its turn with the relative colour, nothing in light; its current has Gaussian tails | **proved** for every SU(N) and `β > 0` (12-28); light has the same ceiling, so it gives no gap | `RH.CarriedColour.swap_price`, `light_balanced`, `carried_ceiling` |
+| confinement | the twist costs area, the Wilson loop falls with area | **proved** at strong coupling, every SU(N), and from every coupling for the blocked SU(2) theory; open at weak coupling; at strong coupling the string weighs one quark link per unit of length up to `ε`, from both sides, with one `β₀` for every `N ≥ 3` and every slice; between `E − log 120` and `E + 10β` for `β ≤ 1/250` | `RH.ToricCode`, `blocked_flux_area`, `RH.ColourClimb.tension_all_N`, `string_two_sides`, `string_cube`, `string_above` |
+
+**The one object, and the rest**
+
+| statement | status | Lean |
+|---|---|---|
+| the glue at rank `8k` as one object over all places | hypothesis-free at ranks 2, 4, 8; at rank 16 two inputs, `CountCL` and `DeligneDelta`, the second now also one prime at a time from the Weil side (12-29); above, the table of the actual lattices is to be built | `RH.GlobalShtuka`, `SheafTowerAt` (`Dec29/WeilShtuka/`) |
+| `ℤ²`, `D₄`, `E₈` and the Barnes–Wall lattices of rank 16 and 32 are one lattice doubled four times | **proved** (12-27) | `RH.DoublingLadder.doubling_ladder` |
+| every rational Hodge class on the powers of an elliptic curve comes from divisors, in the exterior-algebra model of its cohomology | **proved** (12-27) | `RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors_all` |
+| a point of the amplituhedron at which no term is zero has exactly `k` sign flips, for `m = 2` and `m = 4`; at `m = 2` its `k` is the Morse index of a chain of lenses | **proved** (12-28) | `RH.ArkaniHamedJoin.flips_two`, `flips_four`, `amplituhedron_index` |
+| Collatz: a cycle with one or two runs of odd steps is `1 → 2 → 1` | **proved** (12-28); the conjecture is **open** in both halves | `RH.Collatz.steiner`, `tworun_simons`, `collatz_iff` |
+| the strength of light | enters in several exact places, is derived in none (`every_coupling`, `alpha_of_bound`, `prime_alphas`) | `Dec26/{LightCoupling,RunningElectron,JitterbugPhase,DiracTwistor}` |
+
+The full list of open statements, by Lean name, is `docs/record/open.md`. The blowups of Navier–Stokes announced this autumn are **claims**: nothing
+here proves or checks one.
 
 ## 0. The documents: what each one is, and which are current
 

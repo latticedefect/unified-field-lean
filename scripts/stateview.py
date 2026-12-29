@@ -16,7 +16,9 @@ import receiptlib as RL, viewer_nav
 
 SRC = P('dag', 'STATE.md')
 OUT = P('dag', 'viewer', 'state.html')
-DAYS = ('2026-12-28', '2026-12-27')
+DAYS = tuple(sorted(set(re.findall(r'\b20\d\d-\d\d-\d\d\b', open(SRC, encoding='utf-8').read())))[-2:][::-1])   # the last two days the file names
+MON = 'January February March April May June July August September October November December'.split()
+day_name = lambda d: f'{int(d[8:])} {MON[int(d[5:7]) - 1]}'                                       # 2026-12-29 -> 29 December
 
 TRACKED = set(subprocess.run(['git', '-C', ROOT, 'ls-files'], capture_output=True, text=True).stdout.split('\n'))
 DIRS = {os.path.dirname(f) for f in TRACKED} | {f.rsplit('/', 2)[0] for f in TRACKED if f.count('/') >= 2}
@@ -207,12 +209,12 @@ def main():
 <section>
   <p class="lede"><b>The map of the tree.</b> This is <a class="mono" href="../../dag/STATE.md">dag/STATE.md</a> ({html.escape(title)}), rendered word for word. It is kept
   by hand: each session adds a row when it proves something, and where it and a generated file differ, the generated file wins. File paths link to the files.
-  Rows that name 28 December carry a blue bar, 27 December a grey one.</p>
-  <div class="tiles"><div><b>{rows:,}</b><span>rows that name a file of the tree</span></div><div><b>{n28}</b><span>lines that name 28 December</span></div>
-    <div><b>{n27}</b><span>lines that name 27 December</span></div><div><b>{len(anchors)}</b><span>sections</span></div></div>
-  <p class="note">Last changed in commit {html.escape(when)}. The statement graph of November is <a href="graph.html#/live">another page</a>; the running record is the <a href="notebook.html">notebook</a>.</p>
+  Rows that name {day_name(DAYS[0])} carry a blue bar, {day_name(DAYS[1])} a grey one.</p>
+  <div class="tiles"><div><b>{rows:,}</b><span>rows that name a file of the tree</span></div><div><b>{n28}</b><span>lines that name {day_name(DAYS[0])}</span></div>
+    <div><b>{n27}</b><span>lines that name {day_name(DAYS[1])}</span></div><div><b>{len(anchors)}</b><span>sections</span></div></div>
+  <p class="note">Last changed in commit {html.escape(when)}. The statement graph, every theorem with what it uses, is <a href="graph.html#/live">another page</a>; the running record is the <a href="notebook.html">notebook</a>.</p>
   <div class="bar"><input id="q" type="search" placeholder="Filter: a theorem, a folder, a word" aria-label="filter the rows">
-    <button class="btn on" id="ball" type="button">everything</button><button class="btn" id="b28" type="button">28 December</button><button class="btn" id="b27" type="button">27 and 28 December</button>
+    <button class="btn on" id="ball" type="button">everything</button><button class="btn" id="b28" type="button">{day_name(DAYS[0])}</button><button class="btn" id="b27" type="button">{int(DAYS[1][8:])} and {day_name(DAYS[0])}</button>
     <span class="note" id="cnt"></span></div>
 </section>
 '''
@@ -220,7 +222,7 @@ def main():
     page = RL.page('state.html', 'The state map', anchors, CSS + head + body, footer, {}, SCRIPT)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(page)
-    print(f'stateview: {len(anchors)} sections, {rows} rows naming files, {n28} lines naming 28 December; wrote dag/viewer/state.html ({len(page) // 1024} KB)')
+    print(f'stateview: {len(anchors)} sections, {rows} rows naming files, {n28} lines naming {day_name(DAYS[0])}; wrote dag/viewer/state.html ({len(page) // 1024} KB)')
     viewer_nav.main()
 
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """scripts/viewer.py — write dag/viewer/graph.html, a self-contained clickable view of the proof DAG.
 
-Reads dag/routes.jsonl (`lake env lean scripts/routes.lean`), dag/graph.jsonl (`lake env lean scripts/graph.lean`) and
+Reads dag/routes.jsonl and dag/graph.jsonl (both written by scripts/graph_update.py) and
 dag/nodes.yaml (registry prose only). Status (open / sealed / live / door / used by) comes only from the two Lean files;
 nodes.yaml contributes the plain-English line, never a status. No library: the page is HTML, CSS and JS inline.
 Run from the repo root with /usr/bin/python3 (standard library only)."""
@@ -116,8 +116,34 @@ AREAS = [
     'Curves, triangle groups, E8 and lattices',
     'Doors, hubs and reductions',
     'Computation certificates',
+    'Gravity: Einstein, the billiard, the waves, holes',      # 2026-12-29: three subjects the table of November had no place for
+    'Gauge theory and the mass gap',
+    'Elliptic curves, abc, primes and Frobenius',
 ]
 OTHER = 'Other'
+# Where the namespace table has no entry, the folder of the module decides (Vendor/Whole/<day>/<folder>/): new work is placed by one word here.
+AREA_OF_FOLDER = {k: a for a, ks in {
+    0: 'PrimeLayer',
+    1: 'FieldWeilLevels FieldLines EisensteinTorus SerreLaw',
+    2: 'DeBruijnStrip JensenHyperbolic RotorLeeYang',
+    4: '''GlobalShtuka HurwitzShtuka ShtukaRH FamilyNodes D16Rung SpectralShtuka FltInputs DeuringBridge OggTheorem IcosianStitch HeckeMatchLevelOne HeckeEulerStitch
+          EichlerProof EichlerNew EichlerLink EichlerHurwitz EichlerTheta EichlerW2 HurwitzWalk PastExtremal IcosianEveryLevel TwistHasse TwinObjects TwinNode Rank16Joins
+          InputJoins ColeyProblems WeilShtuka HurwitzWeil TauSheaf TauWeilII ShellTwoAdic ShellInertia ShellQuintuples LehmerClasses SixteenEuler ThresholdJoins''',
+    6: 'CMTorus WeilHodge',
+    9: '''LeechLattice WittEight WittSixteen WittRoots NiemeierClasses PackingJoins LeechIsometry MetricCodes DoublingLadder BW32Clifford Rank32Node SeedShell GolayTheta
+          ThetaEveryRank PlaneJoins SpinCharacters GrassmannLevels TwoClassGenus ColourTime AmplituhedronABL PositiveGeometry GrassmannCluster ArkaniHamed CyclotomicStitch''',
+    12: '''GravityLaw RootIILimit RootInputs GeneratorSquare QueensKerr HartnollAdelic HoleComplexTime HoleQuasicrystal HoleDirections PenroseProcess PenroseCollapse PenroseFigures
+          PenroseFocusing PenroseSky PenroseTiles PenroseTwistor AeonCurve HalphenFlow TwistedTime RadiationEntropy KerrPhase JacobiThroat ThroatNodes FreeBoundary VeiledTable
+          LandenJoin GhostField EraKnot GhysLink DedekindSum HopfLink TwistedTorus RapidityFreeze RapidityPause WaveEdge NoEscape SymSqEntire LimitsAreArea QUE WaveExplicit
+          WaveDoors WavePrimeDoor CircleTime Hysteresis Condensation InversionPath TrialityJoin LongWaveFricke''',
+    13: '''OneBox TransferOperator RotorGap CubeGlue CentreFlux ColourLattice FluxSpectrum OSFields OneLinkSphere OpenaiLawBridge TorusContinuum TwoDTransfer TransferCluster
+          HeckeCoupling FlatConnections PatchGap SpectralWeight WeakCoupling YmChainJoins YmGapSupplied ToricCode CircleBox FixedBox HurwitzGauge TorusJoins ColourClimb ColourOrbits
+          ClosedLine DefectClimb WallDrop OwnTorus PrimeOrbits PurityStep BoundedExcess CarriedColour CellDefect CellGap CurvatureBite FreeTurns OneTorusChain YmGapNewer
+          SethWilsonNotes YangMillsTheta LightCoupling RunningElectron JitterbugPhase DiracTwistor MagneticPath VortexJoins ScratchAlpha HiggsTorus''',
+    14: '''DensityFunctional DensityFabric CongruentNumbers StrongBSD MordellWeil NumberFieldAbc AbcStacking FourRows CurveZeta CurveExplicit AlpogePortErh AlpogePortTargets
+          AlpogeP05Bridge FrobeniusCount OneFrobenius GaussianFrobenius WeilCurves WeilRoots WeilDischarge WeilRH WeilSums PhaseJoin PotentialJoin SqrtNegSeven Collatz CollatzTable
+          TwoLogs SyntheticRR PrimeErrors PrimesInAP NFExplicit GLnPolarized''',
+}.items() for k in ks.split()}
 AREA_OF_PREFIX = {
     'RH.PhaseIndependence': 0,
     'RH.OpenAIERH': 0, 'OAI': 0, 'RH.TwinGoldFqt': 9,
@@ -386,7 +412,7 @@ def scope_of(name, hyps, concl):
     return ''
 
 
-def area_of(namespace):
+def area_of(namespace, module=''):
     if namespace in AREA_OF_EXACT:
         return AREAS[AREA_OF_EXACT[namespace]]
     p = namespace.split('.')
@@ -394,6 +420,9 @@ def area_of(namespace):
         a = AREA_OF_PREFIX.get('.'.join(p[:k]))
         if a is not None:
             return AREAS[a]
+    m = module.split('.')
+    if m[:2] == ['Vendor', 'Whole'] and len(m) > 4 and m[3] in AREA_OF_FOLDER:
+        return AREAS[AREA_OF_FOLDER[m[3]]]
     return OTHER
 
 
@@ -452,7 +481,7 @@ def main():
             'h': r['hyps'], 'c': r['concl'],
             'ro': ix(r['reaches_open']), 'ub': ix(r['used_by_doors']),
             'dp': ix(g['deps']), 'tw': ix(g['twins']), 'df': g['defs'],
-            'ar': area_of(g['namespace']), 'en': en, 'rt': route, 'ti': y.get('tier', ''), 'bp': y.get('blueprint', ''), 'src': y.get('source', ''),
+            'ar': area_of(g['namespace'], mod), 'en': en, 'rt': route, 'ti': y.get('tier', ''), 'bp': y.get('blueprint', ''), 'src': y.get('source', ''),
             'sc': scope_of(n, r['hyps'], r['concl']),
         })
     # an intake theorem is used by the intake doors that reach it through intake edges
@@ -906,14 +935,14 @@ function legendHTML(){
 }
 function vLegend(){
   M().innerHTML = `<h2>Legend and how to read this</h2>
-  <p class="sub">Every box is a frozen statement (one <code>Theorems/Thm_*.lean</code>) or, dashed and marked intake, a theorem of an
-  intake file compiled as a module (<code>scripts/intake_graph.py</code>). An edge A → B means A's statement or proof
+  <p class="sub">Every box is a theorem of <code>Theorems/</code> or <code>Vendor/Whole/</code>, a theorem of a port (<code>Ports/</code>) that one of them uses, or,
+  dashed and marked intake, a theorem of an intake file compiled as a module (<code>scripts/intake_graph.py</code>). An edge A → B means A's statement or proof
   uses B, following through solutions, vendored theorems and definitions to the next frozen statement.</p>${legendHTML()}
   <h3>Levels</h3><div class="prose"><p><b>0 · Live path</b>: the root <code>RH.riemann_hypothesis</code> and the chain down to the open inputs it still needs.</p>
   <p><b>1 · Routes</b>: every door (a statement concluding RH, the thesis RH, the leaf, or ζ s ≠ 0), grouped live / rests on open / sealed reduction, with its hypotheses; equivalences with RH listed apart.</p>
   <p><b>2 · A route</b>: click a door: its hypotheses are the missing inputs; below them the statements its proof uses, as a tree and a graph.</p>
   <p><b>Any statement</b>: click to see it in the side panel; double-click or “Neighbourhood graph” for its own view. Back/forward work.</p></div>
-  <h3>Where the data comes from</h3><p class="note">Regenerate with <code>lake env lean scripts/routes.lean</code>, <code>lake env lean scripts/graph.lean</code>, then
+  <h3>Where the data comes from</h3><p class="note">Regenerate with <code>/usr/bin/python3 scripts/graph_update.py</code>, then
   <code>/usr/bin/python3 scripts/viewer.py</code>. Open / sealed / live / door are read off the kernel environment; nothing here is typed by hand.</p>`;
 }
 
@@ -1093,8 +1122,12 @@ function vLoose(){
   const g = {};
   ids.forEach(i => (g[top2(N[i].ns || N[i].n)] = g[top2(N[i].ns || N[i].n)] || []).push(i));
   const keys = Object.keys(g).sort((a, b) => g[b].length - g[a].length);
-  M().innerHTML = `<h2>Loose statements</h2><p class="sub">${ids.length} non-door statements that no route's proof reaches: to be wired into a route or explained (ROUTES.md §4).</p>
-    ${keys.map(k => `<details class="card"><summary><code>${esc(k)}</code> <span class="note">${g[k].length}</span></summary><div style="margin-top:6px">${g[k].sort((a, b) => N[a].n < N[b].n ? -1 : 1).map(j => chip(j, {label: N[j].n.replace(k + '.', '')})).join('')}</div></details>`).join('')}`;
+  M().innerHTML = `<h2>Loose statements</h2><p class="sub">${ids.length} non-door statements that no route to the Riemann hypothesis reaches (ROUTES.md §4): most are about something else.
+    Open a namespace to list it.</p>
+    ${keys.map(k => `<details class="card" data-k="${esc(k)}"><summary><code>${esc(k)}</code> <span class="note">${g[k].length}</span></summary><div style="margin-top:6px"></div></details>`).join('')}`;
+  // a namespace is drawn when it is opened: the page has tens of thousands of these
+  M().querySelectorAll('details[data-k]').forEach(d => d.addEventListener('toggle', () => { const k = d.dataset.k, box = d.lastElementChild; if (!d.open || box.innerHTML) return;
+    box.innerHTML = g[k].sort((a, b) => N[a].n < N[b].n ? -1 : 1).map(j => chip(j, {label: N[j].n.replace(k + '.', '')})).join(''); }));
 }
 function vSearch(q){
   qEl.value = q;
@@ -1114,7 +1147,7 @@ function vAreas(arg){
   const k = AREAS.indexOf(arg);
   if (k < 0){
     const tot = N.length;
-    M().innerHTML = `<h2>Areas of mathematics</h2><p class="sub">Each statement is placed by its Lean namespace through one table in <code>scripts/viewer.py</code> (longest prefix wins; the rest is “Other”). The area is a reading aid from the name; it says nothing about status. Use the selector in the header to filter every list and dim the graphs.</p>
+    M().innerHTML = `<h2>Areas of mathematics</h2><p class="sub">Each statement is placed by its Lean namespace through one table in <code>scripts/viewer.py</code> (longest prefix wins), and where that has no entry by its folder; the rest is “Other”. The area is a reading aid from the name; it says nothing about status. Use the selector in the header to filter every list and dim the graphs.</p>
       <div class="abar">${AREAS.map((a, j) => `<span style="width:${100 * AIDX[j].length / tot}%;background:${acol(j)}" title="${esc(a)}: ${AIDX[j].length}"></span>`).join('')}</div>
       ${areaLegend(-1)}
       <div class="card" style="padding:4px 6px;overflow-x:auto"><table><thead><tr><th>area</th><th class="num">statements</th><th class="num">doors / ≡</th><th class="num">open</th><th class="num">live</th><th class="num">loose</th></tr></thead><tbody>

@@ -10,7 +10,7 @@
 > - §4: the proved inputs, each with what it feeds; the standing facts; the open arithmetic.
 > - §5: the register of negatives, tests and corrections, by date.
 >
-> **Where it stands** (reviewed against the Lean on 2026-12-25, the Yang–Mills links again on 2026-12-26; Tom: "review where we are in the proof and update the proof path").
+> **Where it stands** (reviewed against the Lean on 2026-12-25, the Yang–Mills links again on 2026-12-26, this list on 2026-12-29; Tom: "review where we are in the proof and update the proof path").
 > - **Root I is a Lean theorem**, `RH.GravityLaw.Root.RootI`: 45 clauses, no hypothesis (§1). Of the eight fields of
 >   `RH.GravityLaw.Root.OpenInputs` three are now proved, all on 2026-12-25: `WaveEdge` (`RH.GravityLaw.Root.waveEdge`), `NoEscape`
 >   (`RH.GravityLaw.NoEscapeProof.noEscape`) and `SymSqEntire` (`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`). Five are
@@ -29,6 +29,16 @@
 > - **Inputs proved since the rebuild of 2026-12-24** (§4): BSD's rank statement; all 24 FLT inputs, so Ramanujan at every prime
 >   level with no hypothesis; Ogg's theorem; the even unimodular lattices classified at ranks 8, 16 and 24; the sphere-packing
 >   constants in dimensions 8 and 24.
+> - **Since then, 27 to 29 December.** Both targets are open at the same places. What changed around them:
+>   - The Yang–Mills link has two narrower forms. At SU(3) it is one statement about one torus at its own coupling, that time slices half
+>     a period apart are independent (`RH.OneTorusChain.ChainOpen₃`, `chain_su3`; link 6). In volume it is one constant: on Alpöge and Sussman's cube bound, a
+>     named hypothesis, the finite-size correction is bounded uniformly in `β`, and a small enough bound gives the gap (`RH.CubeExcess.boundedExcess_of_passage`, `gap_of_passage`; link 5).
+>   - Of the two uniform bounds in `ContinuumCore` the one in time is proved for insertions of slope `C/g_n`, and bounded slopes are excluded
+>     (`RH.GravityLaw.CircleTime.uniformTime_of_normalised`, `not_coreAt_of_slope`; §1).
+>   - The zeros of the waves follow from the symmetric cube and a bound on one prime sum, both named (`RH.TrialityJoin.waveZerosOnLine_of_triality`).
+>   - New inputs: the Weil conjectures in every dimension, compiled; strong BSD over ℚ, OpenAI's, as a named hypothesis (§4).
+>   - The cycles of Root I's billiard carry number theory: the turns of the discriminant along a cycle are its linking number with the trefoil, given by a
+>     Dedekind sum (`RH.EraKnot.era_knot`, `RH.GhysLink.ghys`, `RH.DedekindSum.ghys_dedekind`).
 > - How the review read a status: from the Lean source, the module's `Axioms/` file and its recorded output, and its
 >   `notes/<Module>.verify.md`. Nothing was rebuilt in the review.
 >
@@ -621,6 +631,14 @@ All in Lean, standard axioms.
     `isCongruent_of_mod_eight_eq_six`, `isCongruent_of_mod_eight_eq_seven`). In each class `1, 2, 3 mod 8` an infinite family
     is not congruent (`not_isCongruent_mul_primes`, `not_isCongruent_two_mul_prime`, `not_isCongruent_prime`). Open there:
     Tunnell's criterion, which needs Waldspurger's formula for `L(y² = x³ − n²x, 1)`.
+- **BSD, the leading coefficient** (`RH.StrongBSD`, `Vendor/Whole/Dec29/StrongBSD/`, 2026-12-29). A theorem in OpenAI's Lean (`strong_bsd`, their release
+  of 25 December); here their statement word for word, taken as the named hypothesis `StrongBSD E` because its cone (15,523 modules) is not built. Feeds: the
+  leading coefficient of the product of the densities (`density_leading`), and the order of Ш from the `L`-function (`sha_eq_of_continues`).
+- **The Weil conjectures** (2026-12-28, 29). AxiomMath's proof, every dimension, compiled at this pin (`Ports/AxiomWeil`); it is not imported by `Vendor.lean`,
+  because two of its names clash with the tree's. `RH.WeilDischarge.weilConjectures` discharges the tree's own statement of them, and with it every theorem that
+  took it as a hypothesis; the Riemann hypothesis and Lang–Weil for every smooth proper geometrically irreducible variety over a finite field
+  (`RH.WeilRH.riemannHypothesis`, `langWeil`). Feeds: the bound on `τ` and the rank-16 rung, one prime at a time (`RH.WeilShtuka.SheafTowerAt`), where two inputs are left,
+  the occurrence of the tenth symmetric power (`RH.WeilDischarge.Sym10Occurs`) and the tower identity (`RH.TowerCancellation.TowerLefschetz`).
 - **The even unimodular lattices** (2026-12-25). Classified at rank 8 (`RH.WittEight.mordellRank8`, `mordellR8`: `E8` alone), at
   rank 16 (`RH.WittSixteen.wittRank16`: `E8 ⊕ E8` or `D16⁺`) and at rank 24 (`RH.NiemeierClasses.niemeier`, `niemeierR`: exactly one
   of the 24 classes). The rank is divisible by 8 (`RH.WittSixteen.rank_dvd_eight`). At every prime the number of Kneser neighbours
@@ -1267,3 +1285,10 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
 
 - **TEST** (negative) the curvature of the space of gauge fields with the frames divided out, as a route to the gap (Ricci of the links, plus the gain from the frames, plus the Hessian of the action, positive at every field). One plaquette: positive up to
   `β = 3√3` in place of `2`. On periodic lattices with every plaquette near `−1` it fails by `β ≈ 1.0` on `6²` and `0.44` on `4³`; the gain does not grow with `β`. It does not beat `RH.PatchGap.uniformGap_two_fifths` and cannot reach weak coupling. Joins §174.
+
+### 2026-12-29
+
+- FIX (Tom: "i'm concerned we havne't been updateding the dag and state here properly"). The statement graph had stood still since 23 December: 3,993 modules with
+  about 56,800 theorems were not on it, and it had no edge into the ports, so `RH.generalized_riemann_hypothesis` was drawn as resting on nothing. The full
+  generator walked Mathlib once for every door, so nobody ran it. `scripts/graph_update.py` reads only what is new and takes reachability from the edges (the same answer as the full
+  run on all 23,800 rows of that day). The summaries of this page and of `dag/STATE.md` were three days behind their own tables; thirteen rows were missing from STATE §5.

@@ -53,7 +53,8 @@ large `η`.
   (`RH.CubeExcess.Theirs.cubeZ_su_eq_boxZ`), taken as a named hypothesis (`boundedExcess_of_theirs`); what is open is
   the constant below `1/1280` (`window_of_passage`); below it, the gap comes with one mass per block of their passage
   scale (`RH.CubeExcess.gap_of_passage`). After it, the transport of the gap along the family of OpenAI's
-  construction. Of the target's fields the gap asks for one, the decay of the semigroup: the Hamiltonian's gap and the
+  construction. At SU(3) both are one statement about one torus alone at its own coupling, that time slices half a period
+  apart are independent (`RH.OneTorusChain.ChainOpen₃`; it gives a gap in physical units on every large torus, `chain_su3`). Of the target's fields the gap asks for one, the decay of the semigroup: the Hamiltonian's gap and the
   positivity of the mass follow from it (`hamiltonian_mass_gap_of`, `Δ_pos_of`), and the lattice fields hold for the
   action density (`actionObs_lattice_fields`). One route is closed: the Polyakov-gap statement of the compactified
   three-dimensional model is false as stated (`not_latticePolyakovGap1`). Towards it, proved: a wall twist passes
@@ -154,6 +155,12 @@ large `η`.
   `OverRationals`).
 - `TunnellNeighbours p S` at every odd prime `p > 17`, which with `tunnell_difference` gives `GenusHeckeEigen` there;
   one certificate per prime is found by search, so the open part is a uniform argument.
+- Strong Birch and Swinnerton-Dyer over ℚ, a theorem in OpenAI's Lean, whose cone is not built here: what uses it takes the
+  named hypothesis `RH.StrongBSD.StrongBSD`, and their Cassels–Tate pairing on Ш as a second one.
+- Deligne's bound for `τ` from the Weil side. The Weil conjectures are compiled, and the size half comes from Weil II with no
+  hypothesis on sizes (`RH.TauWeilII.h1cRoots_weight`). Two inputs are left at each prime `p ≥ 5`: the occurrence of the tenth
+  symmetric power in the cohomology of a variety (`RH.WeilDischarge.Sym10Occurs`) and the tower identity
+  (`RH.TowerCancellation.TowerLefschetz`).
 - The special-value formula behind Tunnell's criterion (`GenusRatioFormula`): the central values of the twists of
   `y² = x³ − x` as squares of the difference between two ternary lattices. With it, congruent numbers are decided by a
   finite count.

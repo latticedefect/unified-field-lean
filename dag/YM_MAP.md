@@ -173,7 +173,7 @@ that tie fails on the thesis's own numbers (§6).
 - **Between them**: no theorem in either repository maps a Brandt object into a 4D gauge theory, or a 4D gauge theory's
   transfer matrix onto the Brandt operator. In `ym_gap` this is the class model (`ClassTimeInput`, `ClassBlockInput`), open.
 
-## 8. Where the 4D mass gap stands (2026-12-23)
+## 8. Where the 4D mass gap stands (written 2026-12-23, brought up to 2026-12-29)
 
 Tom, 2026-12-23: "update the notes on where we are with YM". This replaces the entry of 2026-11-15, which stopped at
 `OneScaleInequality`. Read for it: `ym_gap`'s `Challenge.lean`, `dag/ROUTES.md` (generated 2026-11-27), the route tables and
@@ -231,6 +231,8 @@ inputs as "hypothesis". The connected-group forms are live; groups with several 
 | 4D, `SU(N)`, small coupling, every side `L ≥ 1` | the transfer operator has the ratio `40(1 − e^{−4β})`, the same at every volume; below `1` for `0 ≤ β ≤ 1/160` | **in this tree**: `RH.TransferOperator.transfer_hasRatio_rate`, `uniformGap_small` |
 | 4D, `SU(N)`, `β ≥ 0`, **from one box** | if `1 − Z(2L₀,2L₀,2L₀,2L₀)/Z(L₀,2L₀,2L₀,2L₀)² < 1/80` for one `L₀ ≥ 2`, one ratio `e^{−δ}` at every side `L ≥ 2L₀`; the box holds for `β < 1/245760` | **in this tree**: `RH.OneBox.uniformGap_of_box`, `uniformGap_strong` |
 | 4D, one finite torus, any `β` | a gap that falls to 0 as the slice grows | `ym_gap`: `TripleJoin.slicePoincare_finite_volume` |
+| 4D, `SU(N)`, large `β`, **from a cube bound** | on Alpöge and Sussman's cube bound for their partition function (a named hypothesis; at `SU(N)` it is proved to be `boxZ`), the finite-size correction on one torus of side at most `e^{cβ}` is bounded uniformly in `β`; a bound small enough gives one mass per block of their passage scale (2026-12-28) | **in this tree**: `RH.CubeExcess.Theirs.cubeZ_su_eq_boxZ`, `boundedExcess_of_theirs`, `RH.CubeExcess.gap_of_passage` |
+| 4D, `SU(N)`, every `β > 0`, a twist | what it costs is the commutator of its turn with the relative colour, nothing for light; its current has Gaussian tails. No gap: light has the same ceiling (2026-12-28) | **in this tree**: `RH.CarriedColour.swap_price`, `light_balanced`, `carried_ceiling` |
 | 4D, weak coupling, every volume | **open** | — |
 
 OpenAI's family runs at couplings above `650000`. The 2D gap says nothing about 4D.

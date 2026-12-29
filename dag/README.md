@@ -1,4 +1,20 @@
-# dag/ — the node registry
+# dag/ — the map of the tree
+
+| file | what it is | how it is kept |
+|---|---|---|
+| `STATE.md` | where everything stands: "Now", and a row in §5 for every folder of work | by hand, in the pass that proves the thing |
+| `graph.jsonl`, `routes.jsonl`, `graph_modules.tsv` | every theorem of `Theorems/` and `Vendor/Whole/` and what it uses, the port theorems it rests on, its hypotheses, whether it uses `sorry`, which doors reach it; and for each module the version of its source that was read | `/usr/bin/python3 scripts/graph_update.py`, after the day's modules are compiled: it reads only what is new or changed |
+| `ROUTES.md` | the routes to the Riemann hypothesis, rendered from `routes.jsonl` | `/usr/bin/python3 scripts/routes.py` |
+| `viewer/` | the site; `graph.html` is the graph, `state.html` is `STATE.md` | `scripts/viewer.py`, `scripts/stateview.py`, then `scripts/viewer_nav.py` |
+| `plans/2026-12-23_missing_joins.md`, `plans/2026-12-25_big_picture.md` | the joins record and the notebook, one section to a result | by hand, in the same pass |
+| `YM_MAP.md` | the Yang–Mills mass gap in detail (§8) | by hand |
+| `nodes.yaml`, `transfer.yaml` | the registry of `Theorems/` below, and the ledger of what moved from where | in the commit that adds the statement |
+| `INVENTORY.md`, `inventory/` | every Lean declaration of `intake/`, as of 2026-11-21 | `scripts/inventory.py` |
+
+**Is it up to date?** `/usr/bin/python3 scripts/graph_update.py --check` reads no Lean. It lists every module with theorems that is new or changed
+since the graph was made and every folder since 23 December that `STATE.md` never names, and it fails if there is one.
+
+# The node registry
 
 `nodes.yaml` registers every node of the proof DAG: the metadata a human needs to find, judge and cite a node. It is
 the natural-language side of a statement in `Theorems/`; the Lean statement is authoritative.
