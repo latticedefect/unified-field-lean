@@ -172,6 +172,15 @@ the comparison with `Σ_p p^{−ε}(−log(1 − 1/p))` goes to `0` by dominated
 `MertensProduct` (`RH.DensityFabric.mertensProduct_holds`): at the centre the photon's `(log x)^{−1}` needs no hypothesis, and every
 curve's truncated product falls like `(log x)^{−(rank + 1)}` under the deep form alone (`curve_density_centre_deep`).
 
+**Strong BSD on the densities** (`Vendor/Whole/Dec29/StrongBSD/`, `RH.StrongBSD`, standard axioms). OpenAI proves strong BSD over ℚ
+in Lean (`OAI.NumberTheory.EllipticCurve.BSD.strong_bsd`, December 25). Its comparator statement is in the tree word for word as
+the named hypothesis `StrongBSD E`, with their Mathlib's `naiveHeight` restated as `logHeight P.xRep`. The tree's `curveL E` is an
+entire continuation in their sense (`curveL_continues`), so under `StrongBSD E`, `L(E, s)/(s − 1)^r → Ω R |Ш| ∏ c_p / |E(ℚ)_tors|²`
+(`leading_curveL`, `curveL_div_pow_tendsto`, through Taylor at a zero of order `r`, `tendsto_div_pow_of_order`). The photon
+`1/ζ(2u − 1)` has `(u − 1) ζ(2u − 1) → ½` (`zetaShift_residue`), so the product of the densities, of order `rank + 1` at the
+centre, has leading coefficient `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` (`density_leading`). The curve gives the BSD quotient and the
+photon gives `2`. OpenAI's proof (15,523 modules, of which the SAC and pole ports' 3,442 are built) is not compiled here.
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

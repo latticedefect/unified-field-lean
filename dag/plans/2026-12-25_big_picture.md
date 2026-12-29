@@ -6143,3 +6143,28 @@ standard axioms (join 225).
 evolution from `e₀` is the coherent state `c_m i^m tanh^m u/√cosh u` (`hasDerivAt_F`). Cut at `N`, the evolution stays within
 `|u|(N + 1) tanh(|u|)^{N+1}` of it (`norm_evolution_sub_le`). The archimedean factor is the ground state of this tower; the
 quadrature theorem was not needed and would not have reached it without the moments.
+
+
+### 10.241 The 29th: strong BSD on the product of the densities
+
+Tom: "we should have strong BSD now", "wire the strong BSD statement to the density product". OpenAI's strong BSD over ℚ
+(`strong_bsd`, December 25) is in the tree as its comparator statement word for word, the named hypothesis
+`RH.StrongBSD.StrongBSD E`; its proof cone (15,523 modules, 3,442 built in the 12-27 ports) is not compiled.
+`Vendor/Whole/Dec29/StrongBSD/{Statement, DensityLeading}.lean`, 6 theorems, standard axioms (join 226).
+
+**What it says.** The tree's `curveL` is the continuation the statement speaks of (`curveL_continues`), so under it
+`L(E, s)/(s − 1)^rank → Ω R |Ш| ∏ c_p/|T|²` (`curveL_div_pow_tendsto`). The photon's `1/ζ(2u − 1)` contributes `2`, the inverse of
+the residue `½` (`zetaShift_residue`), and the product of the densities at the centre has leading coefficient
+`2 · Ω R |Ш| ∏ c_p/(|T|² G(1))` (`density_leading`). The order `rank + 1` and the coefficient split the same way: curve and photon.
+
+### 10.242 The 29th: the throat tower up the ladder of number systems
+
+Tom: "intergrater, gausian, quaterions, octonaians". The tower of rank `n`, `b_m = √(m(m − 1 + n/2))`, converges to the throat of the
+`n`-dimensional Gaussian, `(1/√cosh u)^n` (`RH.JacobiThroat.jacobi_throatR`); rank 1 is the bridge's tower (`jacobiR_one`). On the
+ladder of number systems: the integers (`throat_integers`), the Gaussian integers with `b_m = m` and limit `sech u` (`throat_gaussian`),
+the Hurwitz quaternions with `√(m(m + 1))` and `sech² u` (`throat_hurwitz`), the octavians with `√(m(m + 3))` and `sech⁴ u`
+(`throat_octavian`). `Vendor/Whole/Dec29/JacobiThroat/ThroatN.lean`, standard axioms (join 227).
+
+**What it says.** Each rung of the ladder has a throat, and its tower is the discrete series of `su(1,1)` of index `n/4`. The
+weight `n/2` is the weight of the rung's theta series, `½, 1, 2, 4`: the Gaussian state is the lowest vector of the oscillator
+representation, and the same vector gives the throat and, summed over the lattice, the theta series.

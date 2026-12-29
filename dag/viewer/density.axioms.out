@@ -210,4 +210,10 @@
 'RH.DensityFabric.density_centre_asymptotic_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.density_centre_exponent_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.curve_density_centre_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.StrongBSD.curveL_continues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.StrongBSD.tendsto_div_pow_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.StrongBSD.leading_curveL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.StrongBSD.curveL_div_pow_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.StrongBSD.zetaShift_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.StrongBSD.density_leading' depends on axioms: [propext, Classical.choice, Quot.sound]
 memguard: lowest available 14756 MB, largest Lean process 14681 MB, 14 s compiling, done

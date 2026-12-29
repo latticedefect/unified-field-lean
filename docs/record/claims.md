@@ -177,6 +177,8 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     At the centre each density is the condensate fraction `1 − 1/p` over `N_p/p`, and under the deep form at the centre
     (`DeepRHCentre`, open; RH for `L(E, s)` is proved) the truncated product falls like `(log x)^{−(rank + 1)}`; Mertens'
     product, the `+1`, is proved (`RH.MertensProd.mertens_product`, `RH.DensityFabric.curve_density_centre_deep`).
+    Under OpenAI's strong BSD statement (`RH.StrongBSD.StrongBSD`, a named hypothesis here), the product's leading coefficient
+    at the centre is `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` (`RH.StrongBSD.density_leading`).
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.

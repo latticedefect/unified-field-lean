@@ -50,7 +50,8 @@ CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenval
          ('Dec28/DensityFabric/MertensSecond', ['sum_vonMangoldt_eq', 'S_sub_log_le', 'recipSum_eq', 'mertens_second', 'mertens_log']),
          ('Dec28/DensityFabric/MertensThird', ['integral_log_exp', 'laplace_log', 'zetaLog_exp', 'zetaLog_add_log_tendsto', 'zetaLog_sub_weighted_tendsto',
                                               'weighted_eq_laplace', 'laplace_rem_tendsto', 'K_eq_gamma', 'mertens_third', 'mertens_product', 'mertens_product_nat']),
-         ('Dec28/DensityFabric/MertensCentre', ['mertensProduct_holds', 'density_centre_asymptotic_deep', 'density_centre_exponent_deep', 'curve_density_centre_deep'])]
+         ('Dec28/DensityFabric/MertensCentre', ['mertensProduct_holds', 'density_centre_asymptotic_deep', 'density_centre_exponent_deep', 'curve_density_centre_deep']),
+         ('Dec29/StrongBSD/DensityLeading', ['curveL_continues', 'tendsto_div_pow_of_order', 'leading_curveL', 'curveL_div_pow_tendsto', 'zetaShift_residue', 'density_leading'])]
 DFB = W + 'Dec28/DensityFabric/DensityFabric.lean'
 CJ = W + 'Dec28/DensityFabric/ConnesJoin.lean'
 
@@ -239,6 +240,14 @@ BODY = r'''
   <p class="not">The first theorem is the PrimeNumberTheorem+ port's, and the rest is classical mathematics brought into the tree: Abel's summation, Euler's product, the pole of ζ, Γ′(1) = −γ and two limit exchanges, dominated convergence and Tonelli. The identification of the constant follows the standard route through ζ(1 + ε).</p>
 </section>
 
+<section id="sbsd-s">
+  <h2>Strong BSD and the leading coefficient</h2>
+  <p class="lede">OpenAI proves strong Birch–Swinnerton-Dyer over ℚ in Lean (strong_bsd, their December 25 release): Ш is finite, and the leading Taylor coefficient of L(E, s) at 1 is Ω R |Ш| ∏ c<sub>p</sub>/|E(ℚ)<sub>tors</sub>|², with Ω the real period over the whole real locus, R the Néron–Tate regulator of a basis and c<sub>p</sub> the Tamagawa numbers of a global minimal model. Their statement is in the tree word for word, as the named hypothesis StrongBSD E; the proof is not compiled here.</p>
+  <p class="lede"><b>The curve's coefficient.</b> The tree's curveL is an entire continuation of L(E, s) in OpenAI's sense ({{curveL_continues}}), so it is the L their statement speaks of. Under StrongBSD its leading coefficient is the BSD quotient ({{leading_curveL}}), and by Taylor at a zero of order r ({{tendsto_div_pow_of_order}}), L(E, s)/(s − 1)<sup>rank</sup> → Ω R |Ш| ∏ c<sub>p</sub>/|T|² ({{curveL_div_pow_tendsto}}).</p>
+  <p class="lede"><b>The photon's coefficient.</b> The photon enters the product of the densities as 1/ζ(2u − 1), and (u − 1) ζ(2u − 1) → ½ at the centre ({{zetaShift_residue}}). So the product of the densities over all the primes, of order rank + 1 at the centre, has leading coefficient 2 · Ω R |Ш| ∏ c<sub>p</sub>/(|T|² G(1)) ({{density_leading}}). The curve gives the BSD quotient, the photon gives 2, the inverse of its residue, and G(1) is the bounded part of the Euler product at the primes where the densities' coefficients differ from a<sub>p</sub>/√p.</p>
+  <p class="not">StrongBSD E is a hypothesis on this page. In OpenAI's Lean it is a theorem; it becomes one here when their proof, 15,523 modules of which the 3,442 of the SAC and pole ports are built, compiles on our pin. On truncated products the constant in ∏ N<sub>p</sub>/p ~ C (log x)<sup>r</sup> is Goldfeld's C = √2 e<sup>rγ</sup>/L*(E, 1), which is not in the tree.</p>
+</section>
+
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
@@ -421,7 +430,7 @@ def main():
     code['__CLS__'] = N.block(CJ, 'def classDensity')
     code['__QCL__'] = N.statement(CJ, 'theorem qDensity_class ')
     need(DFB, 'def pairZ (r : ℝ) (w : ℂ) : ℂ := 1 / (1 - 2 * (r : ℂ) * Complex.cosh w + (r : ℂ) ^ 2)', 'poissonK (Real.exp (-ε)) φ = Real.sinh ε / (Real.cosh ε - Real.cos φ)')
-    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('cond-s', 'The condensate'), ('ph-s', 'The photon at s = 1'), ('pr-s', 'The photon and rank + 1'), ('deep-s', 'The deep form at the centre'), ('mert-s', "Mertens' theorems"), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('cond-s', 'The condensate'), ('ph-s', 'The photon at s = 1'), ('pr-s', 'The photon and rank + 1'), ('deep-s', 'The deep form at the centre'), ('mert-s', "Mertens' theorems"), ('sbsd-s', 'Strong BSD'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':
