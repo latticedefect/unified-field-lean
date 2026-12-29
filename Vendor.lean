@@ -15797,6 +15797,14 @@ import Vendor.Whole.Dec29.DeuringCount.Axioms.PZTree
 import Vendor.Whole.Dec29.DeuringCount.Axioms.PZCore
 import Vendor.Whole.Dec29.DeuringCount.Upper
 import Vendor.Whole.Dec29.DeuringCount.Axioms.Upper
+import Vendor.Whole.Dec29.DefectJoin.TreeChain
+import Vendor.Whole.Dec29.DefectJoin.BoundaryWord
+import Vendor.Whole.Dec29.DefectJoin.ChainCone
+import Vendor.Whole.Dec29.DefectJoin.CornerAngles
+import Vendor.Whole.Dec29.DefectJoin.Axioms.TreeChain
+import Vendor.Whole.Dec29.DefectJoin.Axioms.BoundaryWord
+import Vendor.Whole.Dec29.DefectJoin.Axioms.ChainCone
+import Vendor.Whole.Dec29.DefectJoin.Axioms.CornerAngles
 import Vendor.Whole.Dec29.WeilModel.Setup
 import Vendor.Whole.Dec29.WeilModel.ChartPoints
 import Vendor.Whole.Dec29.WeilModel.Affine

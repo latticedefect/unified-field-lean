@@ -1,0 +1,68 @@
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/BoundaryWord.lean:5:0: 'RH.DefectJoin.tMat_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/BoundaryWord.lean:6:0: 'RH.DefectJoin.stPow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/BoundaryWord.lean:7:0: 'RH.DefectJoin.mulT_iter' depends on axioms: [propext, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/BoundaryWord.lean:8:0: 'RH.DefectJoin.toMat_walkStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/BoundaryWord.lean:9:0: 'RH.DefectJoin.toMat_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/BoundaryWord.lean:10:0: 'RH.DefectJoin.toMat_negQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/BoundaryWord.lean:11:0: 'RH.DefectJoin.boundary_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/BoundaryWord.lean:12:0: 'RH.DefectJoin.prod_map_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/BoundaryWord.lean:13:0: 'RH.DefectJoin.quiddity_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [13486/13486] Replayed Vendor.Whole.Dec29.DefectJoin.Axioms.TreeChain
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:5:0: 'RH.DefectJoin.detQ_quadOf' depends on axioms: [propext]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:6:0: 'RH.DefectJoin.mulT_quadOf' depends on axioms: [propext]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:7:0: 'RH.DefectJoin.mulT'_quadOf' depends on axioms: [propext]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:8:0: 'RH.DefectJoin.mulS_quadOf' depends on axioms: [propext]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:9:0: 'RH.DefectJoin.detQ_mulT' depends on axioms: [propext]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:10:0: 'RH.DefectJoin.detQ_mulT'' depends on axioms: [propext]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:11:0: 'RH.DefectJoin.length_nodes' depends on axioms: [propext, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:12:0: 'RH.DefectJoin.length_sideQuads' depends on axioms: [propext]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:13:0: 'RH.DefectJoin.sideQuads_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:14:0: 'RH.DefectJoin.nodes_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:15:0: 'RH.DefectJoin.detQ_of_mem_nodes' depends on axioms: [propext]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:16:0: 'RH.DefectJoin.inTP_of_mem_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:17:0: 'RH.DefectJoin.inTP_of_mem_sideQuads' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:18:0: 'RH.DefectJoin.cusps_quadOf' does not depend on any axioms
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:19:0: 'RH.DefectJoin.cusps_eq_pz' does not depend on any axioms
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:20:0: 'RH.DefectJoin.dt_self' depends on axioms: [propext]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:21:0: 'RH.DefectJoin.vec_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:22:0: 'RH.DefectJoin.mem_cusps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:23:0: 'RH.DefectJoin.count_eq_cusps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:24:0: 'RH.DefectJoin.mulT_iter_quadOf' depends on axioms: [propext, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:25:0: 'RH.DefectJoin.walkStep_quadOf' depends on axioms: [propext, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:26:0: 'RH.DefectJoin.walk_first' depends on axioms: [propext, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:27:0: 'RH.DefectJoin.walk_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:28:0: 'RH.DefectJoin.walk_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:29:0: 'RH.DefectJoin.walk_eq_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/TreeChain.lean:30:0: 'RH.DefectJoin.walk_around' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (13486 jobs).
+memguard: lowest available 999999 MB, largest Lean process 0 MB, 0 s compiling, done
+⚠ [8723/8804] Replayed Definitions.Def_U64_OAIStatements
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/ChainCone.lean:5:0: 'RH.DefectJoin.chain_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/ChainCone.lean:6:0: 'RH.DefectJoin.chain_cone_TP' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/ChainCone.lean:7:0: 'RH.DefectJoin.chain_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/ChainCone.lean:8:0: 'RH.DefectJoin.chain_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/ChainCone.lean:9:0: 'RH.DefectJoin.deepTri_deep' depends on axioms: [propext, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/ChainCone.lean:10:0: 'RH.DefectJoin.exists_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/ChainCone.lean:11:0: 'RH.DefectJoin.chain_coset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/ChainCone.lean:12:0: 'RH.DefectJoin.chain_coset_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/ChainCone.lean:13:0: 'RH.DefectJoin.chain_hurwitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [13487/13487] Replayed Vendor.Whole.Dec29.DefectJoin.Axioms.CornerAngles
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:5:0: 'RH.DefectJoin.f_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:6:0: 'RH.DefectJoin.g_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:7:0: 'RH.DefectJoin.f_edgeMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:8:0: 'RH.DefectJoin.g_edgeMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:9:0: 'RH.DefectJoin.centre_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:10:0: 'RH.DefectJoin.edge_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:11:0: 'RH.DefectJoin.rootU_eq' does not depend on any axioms
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:12:0: 'RH.DefectJoin.dt_uU_wU' does not depend on any axioms
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:13:0: 'RH.DefectJoin.chain_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:14:0: 'RH.DefectJoin.rhoWt_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:15:0: 'RH.DefectJoin.sum_rhoWt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:16:0: 'RH.DefectJoin.lens_defect_pz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:17:0: 'RH.DefectJoin.excess_eq_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:18:0: 'RH.DefectJoin.chiMinus12_i' does not depend on any axioms
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:19:0: 'RH.DefectJoin.chiMinus12_rho' does not depend on any axioms
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:20:0: 'RH.DefectJoin.excess_tendsto_pz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DefectJoin/Axioms/CornerAngles.lean:21:0: 'RH.DefectJoin.lens_average_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (13487 jobs).
+memguard: lowest available 999999 MB, largest Lean process 0 MB, 0 s compiling, done
