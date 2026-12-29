@@ -24,6 +24,10 @@
 -- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
 -- module Vendor/Whole/Dec28/GhostField/GhostField.lean f958b0bb5091bdc1
 -- module Vendor/Whole/Dec28/LandenJoin/LandenJoin.lean e4e3a6632c5db1f6
+-- module Vendor/Whole/Dec28/RadiationEntropy/ExactEnergy.lean de3e68d0cdfcc2a5
+-- module Vendor/Whole/Dec28/RadiationEntropy/RadiationEntropy.lean 353b27a542578f03
+-- module Vendor/Whole/Dec28/RadiationEntropy/SphereGas.lean cd3a28851fab1543
+-- module Vendor/Whole/Dec28/RadiationEntropy/SphereModes.lean ccfa09bf76a86c84
 -- module Vendor/Whole/Dec28/TwistedTime/GravitationalEntropy.lean fc428042b3e9e660
 -- module Vendor/Whole/Dec28/TwistedTime/Periods.lean 6d690ad2f358ab99
 -- module Vendor/Whole/Dec28/TwistedTime/RealTime.lean f14b6b163fa290ec
@@ -117,6 +121,23 @@
 'RH.TwistedTime.tendsto_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwistedTime.entropy_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwistedTime.never_turns_of_deSitter_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.modes_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.modes_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.gasEntropy_boltzmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.gas_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.gas_first_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.cub_eq_E4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.scalar_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.light_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.stefan_boltzmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.adiabatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.radEntropy_curv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.entropy_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.total_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.never_turns_iff_radiation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.entropy_flat_radiation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.turok_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.entropy_per_radiation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.phi4_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.phi4_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -152,4 +173,4 @@
 'RH.WallLattice.parabolic_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseTiles.inflate_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 21410 MB, largest Lean process 6059 MB, 5 s compiling, done
+memguard: lowest available 21241 MB, largest Lean process 6126 MB, 5 s compiling, done

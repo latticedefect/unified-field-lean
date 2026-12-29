@@ -6879,7 +6879,7 @@ Tom: "Prove the length". `Vendor/Whole/Dec28/TwistedTime/Loop.lean`, `Periods.le
 
 ## 205. Turok's φ⁴ field, Ward identity, Krein index and Born rule, on his own objects, 2026-12-28
 
-Tom: "where is turoks krien index, ward identity, born rule, and phi^4 feild here". `Vendor/Whole/Dec28/GhostField/GhostField.lean`, `RH.GhostField`, 15 theorems with `#print axioms`, standard, built under memguard. Drawn as picture 9 of the Turok page.
+Tom: "where is turoks krien index, ward identity, born rule, and phi^4 feild here". `Vendor/Whole/Dec28/GhostField/GhostField.lean`, `RH.GhostField`, 15 theorems with `#print axioms`, standard, built under memguard. Drawn on the Turok page as "Turok's field in one plane".
 
 **What was there.** `RH.TurokRecent.perfect_square_line`, `cubic_vertex`, `ghost_swap`; `RH.SharedLink.host_curvature`; `RH.GhostParity.ZeroHost.weakGhost_nonneg` and `Scratch.weakGhost_iff` (the Born rule for a vector, on the zeros of zeta). Under the same words, other objects: `RH.KreinLanger.kernel_card_negEigen_le_one` (index at most one, at a finite level), ym_gap's `ward_two_axis` (Ward identities of Wilson's lattice), `RH.BrandtCells.ward` (a row sum), `RH.GravityLaw`'s `born_probability` (the Born measure of a wave on the table).
 
@@ -6924,7 +6924,7 @@ Tom: "Prove the entropy". `Vendor/Whole/Dec28/TwistedTime/EntropyIntegral.lean`,
 
 **Whose it is.** The exponent, its invariance under deforming the contour, the values for static, flat and empty universes, "the larger the entropy, the flatter" and the signs of the temperature are Turok and Boyle's (arXiv:2201.07279, 2210.01142; both read whole). The first law and the threshold at one de Sitter entropy are in neither paper; their example is a thousand de Sitter entropies, with curvature at most a hundredth.
 
-**Triviality.** The exponent is defined from the scale factor over complex time and the action; that it is real, does not depend on the line and has the loop as its derivative are theorems. **Check.** The formula gives the paper's Table I to eight digits at `K = 2.5, 3, 5`, and the action summed along three loops of the theta-function solution on the page agrees with it to `10⁻¹⁴`. **Not here:** that the number counts states; the radiation's entropy and `S_g ≈ D S_r S_Λ^{1/4}`; dust; their temperature in ordinary time, `∮ a dη`; open universes with `3κ < −2√(λr)`; the perturbations.
+**Triviality.** The exponent is defined from the scale factor over complex time and the action; that it is real, does not depend on the line and has the loop as its derivative are theorems. **Check.** The formula gives the paper's Table I to eight digits at `K = 2.5, 3, 5`, and the action summed along three loops of the theta-function solution on the page agrees with it to `10⁻¹⁴`. The radiation's entropy is section 211. **Not here:** that the number counts states; dust; their temperature in ordinary time, `∮ a dη`; open universes with `3κ < −2√(λr)`; the perturbations.
 
 ## 208. σ is the defect: the purity of a prime's density is coth(σ log p), the doubling defect of one Bose mode, and over all the primes the primon gas's 2 log ζ(2σ) − log ζ(4σ), 2026-12-28
 
@@ -6962,3 +6962,20 @@ Tom: "tie the defect to the Yang–Mills box defect". `Vendor/Whole/Dec28/Densit
 
 **Triviality, and what it does not say.** `boxDefect_eq_exp` is `exp ∘ log`; the Bose formulas are algebra after §208; the rate is an elementary limit; `primonBox_defect_prod` is Euler's product through §208. `box_primonBox` is the one check that is about the tree's structure: the primon gas meets the four `Box` axioms, so the one-box theorems apply with nothing translated. The primon box is not a gauge theory: its energies `s·abc·log n` grow with the slice and its gap with the volume. Nothing here bounds the Yang–Mills box defect at weak coupling, which stays the open input of link 5.
 
+## 211. The entropy of the radiation: the gas of Planck modes on the three-sphere is E₄, and it decides whether the universe turns, 2026-12-28
+
+Tom: "Prove the radiation's entropy". `Vendor/Whole/Dec28/RadiationEntropy/` (`ModeSums`, `SphereGas`, `SphereModes`, `ExactEnergy`, `Lemniscate`, `RadiationEntropy`), `RH.RadiationEntropy`, 40 theorems with `#print axioms` (`Axioms.lean`), standard, built under memguard. Drawn as picture 5 of the Turok page.
+
+**What was there.** `RH.GravityLaw.RootIILimit.Planck`: one mode (`mode_thermal`, `entr_bose'`), its integrals in one dimension (`integral_entF = π²/3`), the circle with its flip through `E₂` and `η` (`kos_flip`). `SpherePacking.finrank_harmonicHomogeneousSubmodule`; `RH.RotorLeeYang.lap`, `spectral`; `SPPort.E₄_S_transform`; `RH.OneUnit.scalar_zero_point`, `light_zero_point` (`1/240`, `11/120` as values of `ζ`). Section 207 for the gravitational entropy. Nothing joined the Planck modes to a sphere, or to a universe.
+
+**In Lean.**
+- `SphereModes`: `modes_count` (`(l + 1)²`), `modes_frequency`, `wave_solves_iff` (the conformal wave equation has the whole numbers as frequencies).
+- `SphereGas`: **`gasEntropy_boltzmann`**, `gas_trace`, **`gas_first_law`**, `gas_limits`; fermions by `ent_fermi` (`Φ(x) − Φ(2x)`), which gives the `7/8`.
+- `ExactEnergy`: **`cub_eq_E4`**, `cub_flip`, **`scalar_exact`**, `light_exact`.
+- `RadiationEntropy`: **`stefan_boltzmann`**, `adiabatic`, `light_first_law`, **`radEntropy_curv`**, **`never_turns_iff_radiation`**, `entropy_lt_iff`, `total_lt_iff`, **`entropy_flat_radiation`**, `turok_D`, `entropy_per_radiation`, `entropy_ratio_flat`. `Lemniscate`: `ellK_eq` (`K(½) = Γ(¼)²/(4√π)`).
+
+**What it teaches.** The frequencies of a conformal field on the three-sphere are whole numbers, so its heat is a sum over `n`, and the square in the count of modes lifts the circle's `E₂` to `E₄`. The flip `y ↦ 1/y` exchanges the two ends: the lowest energy `½ζ(−3)` at one is Stefan and Boltzmann's `T⁴` at the other. For the universe, `S_r` is the one invariant: the size drops out, `K` is a function of `S_r/S_Λ^{3/4}`, and Einstein's static universe sits at `S_r⁴ = (π⁴g/720) S_Λ³`. So the trichotomy of 203 is a statement about one entropy.
+
+**Whose it is.** The comparison of `S_g` with `S_r`, its figure, `Tr e^{−βH} = e^{S − βU}`, the adiabatic invariance and `D` are Turok and Boyle's (arXiv:2201.07279); the laws of radiation are Stefan's, Boltzmann's and Planck's; that such sums over modes are modular is known (Cardy 1991; Kutasov and Larsen 2001). The threshold and the exact constant are not in their paper.
+
+**Triviality, and what it does not say.** `adiabatic` is the scale invariance of the sums. The statements about the universe use the law for short waves (`lightEntropy`), which `stefan_boltzmann` proves to be the limit of the gas, not the gas at a finite temperature. **Check.** At `T√κ⁻¹ = 1/2, 1, 3` the sum over modes agrees with `scalar_exact` to `10⁻¹⁵`, light on the page likewise. **Not here:** the counts `2(n² − 1)` of light and `2(ν² − ¼)` of a Weyl fermion; interactions; `g` changing with temperature; that `S_g` counts states.

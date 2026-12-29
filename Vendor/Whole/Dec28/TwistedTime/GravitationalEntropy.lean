@@ -26,7 +26,7 @@ take the positive one.
 **Triviality check.** The exponent is defined from the scale factor over complex time and the action; that it is a real number, does not depend on the line, and has the loop of time as its derivative are
 theorems. The formula agrees with the paper's Table I to eight digits at `K = 2.5, 3, 5`, a computation.
 
-What is not here: that this exponent counts states; the entropy of the radiation and their `S_g ≈ D S_r S_Λ^{1/4}`; open universes with `3κ < −2√(λr)`; the perturbations.
+The entropy of the radiation and `S_g ≈ D S_r S_Λ^{1/4}` are `Vendor/Whole/Dec28/RadiationEntropy/`. What is not here: that this exponent counts states; open universes with `3κ < −2√(λr)`; the perturbations.
 -/
 
 set_option autoImplicit false

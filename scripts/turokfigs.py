@@ -70,15 +70,32 @@ UNI = r'''<section id="uni-s">
     universe ({{entropy_static}}), has their constant 8K(½)/√3 for a flat one, with no approximation ({{entropy_flat}}), tends to de Sitter's entropy as the radiation goes to zero ({{tendsto_deSitter}}), and grows without bound as a closed
     universe becomes flat ({{tendsto_flat}}, {{entropy_strictAnti}}). <b>First law:</b> counted with its sign, it changes with the radiation's energy at a rate equal to the length of the loop ({{first_law}}). Gravity's own energy is minus the radiation's, since the total is zero, so in gravity's energy
     the temperature is negative for a universe that never turns ({{temperature_neg}}) and positive for one that recollapses ({{temperature_pos}}), the signs Boyle and Turok found with the loop measured in ordinary time. <b>And</b> a closed universe with more
-    entropy than de Sitter space never turns back ({{never_turns_of_deSitter_lt}}). <b>Not in Lean:</b> that this number counts states, which is Turok and Boyle's reading; the entropy of the radiation itself; and open universes with
+    entropy than de Sitter space never turns back ({{never_turns_of_deSitter_lt}}). <b>Not in Lean:</b> that this number counts states, which is Turok and Boyle's reading; and open universes with
     3κ &lt; −2√(λr).</p>
+  </div>
+  <div class="fig" id="rad-f">
+    <h3>5. The entropy of the light</h3>
+    <p class="lede say">A closed universe is a sphere, and light on it can only vibrate at whole-number notes, like a bell. Heat it, and each note holds as many quanta as Planck's law allows. Adding up the disorder of every note
+    gives the entropy of the light. It never changes as the universe grows: the waves get longer and the light cooler by the same factor. In a closed universe made of light and
+    dark energy, that one number decides the fate. With enough of it space grows for ever after the bang, with less it falls back.</p>
+    <div class="controls"><div class="ctl"><label for="rt">left: heat of the light = <b id="rtv"></b></label><input id="rt" type="range" min="0.2" max="2.4" step="0.02" value="1.2"></div>
+      <div class="ctl"><label for="rx">right: entropy of the light, in units of (de Sitter’s)<sup>¾</sup> = <b id="rxv"></b></label><input id="rx" type="range" min="-0.6" max="1.4" step="0.01" value="0.35"></div></div>
+    <div class="two"><div class="chart"><h4>The notes of light on a sphere</h4><div class="cap">Bars: energy in each note. Dashed: Planck's curve for flat space. The hotter the light, the less it notices that space is closed</div><div id="rn" class="pic"></div></div>
+      <div class="chart"><h4>The entropy of the light decides the fate</h4><div class="cap">Closed universes. Blue: the ones that turn back. Orange: the ones that never do. Dashed upright: the border</div><div id="rp"></div></div></div>
+    <div class="card" id="rf"></div>
+    <p class="src">In Lean: a sphere has n² harmonics of the frequency n ({{modes_count}}, {{modes_frequency}}). The entropy is the sum of −p log p over the Boltzmann weights of every note ({{gasEntropy_boltzmann}}), it obeys dU = T dS exactly
+    ({{gas_first_law}}), it does not change with the size of the universe ({{adiabatic}}), and for hot light it is (2π²/45) g V T³, with g = 2 for light and ⅞ for each state of a fermion ({{stefan_boltzmann}}). <b>The energy is a modular
+    form:</b> for one scalar field the sum over the notes is E₄, so the law T⁴ and the lowest energy ½ζ(−3) = 1/240 are one term seen from the two sides of y ↦ 1/y ({{cub_eq_E4}}, {{scalar_exact}}); for light it is {{light_exact}}.
+    <b>The fate</b>, with that law for the entropy: a closed universe never turns back exactly when S⁴ &gt; (π⁴g/720) S<sub>Λ</sub>³ ({{never_turns_iff_radiation}}). The gravitational entropy rises strictly with the entropy of the light ({{entropy_lt_iff}}); for flat space
+    it is (180/(π⁴g))<sup>¼</sup> K(½) S S<sub>Λ</sub><sup>¼</sup> ({{entropy_flat_radiation}}), and Turok and Boyle's constant D comes out when the entropy density is rounded to ρ<sup>¾</sup> as they do ({{turok_D}}). <b>Not in Lean:</b> that light
+    has 2(n² − 1) modes at the note n, which is the textbook count and changes nothing for hot light; forces between the particles; and matter, which this universe does not contain.</p>
   </div>
 </section>
 '''
 
 REC = r'''
   <div class="fig" id="free-f">
-    <h3>5. Two kinds of bang</h3>
+    <h3>6. Two kinds of bang</h3>
     <p class="lede say">Hartnoll's universe and Turok's start in different ways. In Turok's, all three directions of space open together from a point. In an epoch of Hartnoll's billiard, one direction is stretched without limit
     as you go back to the bang while the other two close, and the bang is a line rather than a point. Turok's free-boundary condition separates them: a certain rate, one for each direction, has to die away at the bang.</p>
     <div class="controls"><div class="ctl"><label for="fu">the billiard's epoch u = <b id="fuv"></b></label><input id="fu" type="range" min="1" max="5" step="0.05" value="2"></div></div>
@@ -92,7 +109,7 @@ REC = r'''
   </div>
 
   <div class="fig" id="hole-f">
-    <h3>6. The black mirror</h3>
+    <h3>7. The black mirror</h3>
     <p class="lede say">Turok's black hole has no inside. Walk toward the horizon and space narrows to a throat; walk on and it opens again into a copy of the outside. The rate at which a clock there ticks, seen from far away, falls to
     zero at the throat and comes out with the opposite sign, just as the scale factor does at the bang.</p>
     <div class="controls"><div class="ctl"><label for="hs">distance from the throat σ = <b id="hsv"></b></label><input id="hs" type="range" min="0" max="7" step="any" value="4"></div><button type="button" class="btn" id="hsb">walk away</button></div>
@@ -103,7 +120,7 @@ REC = r'''
   </div>
 
   <div class="fig" id="ray-f">
-    <h3>7. Why 36 extra fields</h3>
+    <h3>8. Why 36 extra fields</h3>
     <p class="lede say">Every quantum field shakes even in empty space, and the shaking feeds back on gravity in three sums. Matter particles pull the first sum down, light and the other forces push it up, and with the known particles alone
     none of the three is zero. Turok's extra scalars are what is needed to cancel all three at once, and with 12 force fields the count is forced: 48 matter fields, three generations of 16, and 36 scalars.</p>
     <div class="controls"><div class="ctl"><label for="rh">matter fields n½ = <b id="rhv"></b></label><input id="rh" type="range" min="0" max="96" step="1" value="48"></div>
@@ -116,7 +133,7 @@ REC = r'''
   </div>
 
   <div class="fig" id="ghost-f">
-    <h3>8. What a ghost is for</h3>
+    <h3>9. What a ghost is for</h3>
     <p class="lede say">Add a second, faster term to gravity's equation and the force carrier splits in two: the graviton, and a heavy partner that enters with a minus sign, the ghost. At long distance only the graviton is felt. At short
     distance the two nearly cancel, and what is left falls so fast that the infinities of quantum gravity are tamed. The minus sign is the price, and Turok's hidden parity is his way of paying it.</p>
     <div class="controls"><div class="ctl"><label for="gm">ghost mass M = <b id="gmv"></b></label><input id="gm" type="range" min="0" max="1.5" step="any" value="0.6"></div></div>
@@ -125,7 +142,7 @@ REC = r'''
     <p class="src">In Lean: 1/(k²(k² + M²)) = (1/M²)(1/k² − 1/(k² + M²)) ({{ghost_pole}}). The parity and the Born rule that go with the minus sign are picture 9.</p>
   </div>
   <div class="fig" id="field-f">
-    <h3>9. Turok's field in one plane: φ⁴, Ward identity, Krein index, Born rule</h3>
+    <h3>10. Turok's field in one plane: φ⁴, Ward identity, Krein index, Born rule</h3>
     <p class="lede say">Behind the ghost there is an ordinary field with two components, Ω and Υ (upsilon), and a φ⁴ interaction, ½λ²Ω²Υ². Everything Turok uses can be read off the plane of those two components. Its upright direction, T, is a normal
     particle. Its sideways direction, X, is the ghost: moving that way counts as negative.</p>
     <div class="controls"><div class="ctl"><label for="fs">shift the field: φ ↦ φ + c, c = <b id="fsv"></b></label><input id="fs" type="range" min="-1.2" max="1.2" step="any" value="0.45"></div>
@@ -331,4 +348,19 @@ on(['ek', 'ea'], () => { const K = +$('ek').value, u = +$('ea').value, ph = 2 * 
     <span>what it means here</span><b style="font-weight:400">${near ? 'the two turning points meet, and there is nothing to go round' : K > 2 ? 'less than de Sitter’s, whatever the curvature: this universe recollapses' : r > 1 ? 'more than de Sitter’s, which already means the universe never turns back' : 'this universe never turns back, but has less than de Sitter’s'}</b>
     <span>length of the loop</span><b>${(2 * Math.sqrt(3) * halfLoop(K)).toFixed(4)} in the light's own time</b><span>first law</span><b style="font-weight:400">${near ? 'add a little radiation and the entropy appears, at a rate equal to the loop' : `add a little radiation energy and the entropy ${K < 2 ? 'grows' : 'shrinks'} by the loop times that energy`}</b><span>temperature</span><b style="font-weight:400">${near ? 'changes sign here' : K < 2 ? 'negative: gravity’s energy is minus the radiation’s, so the entropy grows as gravity’s energy falls' : 'positive: gravity’s energy is minus the radiation’s, and the entropy grows with it'}</b>${chk}</div>`; });
 player('eab', 'ea', 6);
+// ---- the light on the three-sphere: modeSum heatF/entF 2 2 1 (SphereGas.lean), light_exact (ExactEnergy.lean), radEntropy_curv (RadiationEntropy.lean)
+const bose = x => 1 / Math.expm1(x), cube = (p, y) => { let s = 0; for (let n = 1; n < 400; n++){ const x = 2 * Math.PI * y * n; if (x > 700) break; s += n ** p * bose(x); } return s; };
+const FATE = Math.pow(Math.PI ** 4 / 360, .25), curvOf = x => Math.pow(8 * Math.PI ** 4 / 45 / x ** 4, 1 / 6), FATES = Array.from({length: 150}, (_, i) => { const x = Math.pow(10, -.6 + 2 * i / 149); return [x, Math.abs(relS(curvOf(x))), curvOf(x)]; });
+on(['rt', 'rx'], () => { const T = +$('rt').value, x = Math.pow(10, +$('rx').value), K = curvOf(x), g = Math.abs(relS(K)); $('rtv').textContent = T.toFixed(2) + ' (temperature × radius)'; $('rxv').textContent = x.toFixed(2);
+  let U = 0, S = 0; for (let n = 1; n < 700 * T; n++){ const q = n / T, d = 2 * (n * n - 1); U += d * n * bose(q); S += d * (q * bose(q) - Math.log(-Math.expm1(-q))); }
+  const N = 24, e = n => 2 * (n * n - 1) * n * bose(n / T), P = z => 2 * z ** 3 * bose(z / T), W = 480, H = 330, L0 = 44, B = 288, w = (W - L0 - 10) / N, top = 1.42 * 2 * T ** 3 * 1.05, Y = v => B - v / top * (B - 14), X = z => L0 + (z - .5) * w;
+  let b = `<line x1="${L0}" y1="${B}" x2="${W - 8}" y2="${B}" stroke="var(--ink)"/>`; for (let n = 1; n <= N; n++){ const v = e(n), h = B - Y(v); b += (h > .6 ? `<rect x="${(X(n) - w / 2 + 1).toFixed(1)}" y="${Y(v).toFixed(1)}" width="${(w - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="2.5" fill="var(--s3)" data-tip="note ${n}: ${2 * (n * n - 1)} modes, energy ${v.toPrecision(3)}"/>` : '') + (n === 1 || n % 4 === 0 ? `<text x="${X(n).toFixed(1)}" y="${B + 16}" text-anchor="middle">${n}</text>` : ''); }
+  b += `<path d="${Array.from({length: 121}, (_, i) => { const z = .5 + (N - .001) * i / 120; return (i ? 'L' : 'M') + X(z).toFixed(1) + ',' + Y(P(z)).toFixed(1); }).join('')}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${(L0 + W) / 2}" y="${H - 6}" text-anchor="middle">the note n: how many waves fit round the sphere</text><text x="14" y="${(B + 14) / 2}" text-anchor="middle" transform="rotate(-90 14 ${(B + 14) / 2})">energy in the note</text>`;
+  $('rn').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="energy of the light in each note of the sphere">${b}</svg>`;
+  plot($('rp'), {w: 480, h: 330, x: {min: .25, max: 25, log: true, label: 'entropy of the light ÷ (de Sitter’s)^¾', ticks: [.3, 1, 3, 10], fmt: v => String(v)}, y: {min: .01, max: 1000, log: true, label: 'gravitational entropy ÷ de Sitter’s', ticks: [.01, .1, 1, 10, 100, 1000], fmt: v => String(v)}, aria: 'gravitational entropy against the entropy of the light',
+    series: [{pts: [[.25, 1], [25, 1]], line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: [[FATE, .01], [FATE, 1000]], line: true, r: 0, dash: true, color: 'var(--ink)'}, {pts: FATES.filter(p => p[0] < FATE && p[1] > .01), line: true, r: 0, color: 'var(--s1)'}, {pts: FATES.filter(p => p[0] > FATE && p[1] > .01), line: true, r: 0, color: 'var(--s2)'}, {pts: [[x, Math.max(.0101, g), `${g.toPrecision(3)} times de Sitter’s, curvature ${K.toFixed(2)}`]], r: 6.5, color: x < FATE ? 'var(--s1)' : 'var(--s2)'}]});
+  const y = 1 / (2 * Math.PI * T), V = 2 * Math.PI ** 2, ex = Math.PI ** 2 / 15 * V * T ** 4 * (1 + 240 * cube(3, 1 / y)) - Math.PI ** 2 / 3 * T * T * (1 - 24 * cube(1, 1 / y)) + T, er = Math.abs(U + 11 / 120 - ex) / ex, law = 4 / 3 * Math.pow(Math.PI ** 2 / 15, .25) * Math.pow(V, .25) * Math.pow(U, .75);
+  $('rf').dataset.v = er.toExponential(1); $('rf').innerHTML = `<div class="kv"><span>left: entropy of this light</span><b>${S.toFixed(3)}</b><span>left: the law for hot light</span><b style="font-weight:400">${law.toFixed(3)} from its energy, so the sum over the notes is ${(100 * S / law).toFixed(1)}% of it</b>
+    <span>right: its fate</span><b>${x < FATE ? 'falls back' : 'grows for ever'}</b><span>right: the border</span><b style="font-weight:400">${FATE.toFixed(4)} = (π⁴/360)^¼, Einstein’s static universe</b><span>right: its curvature</span><b style="font-weight:400">3κ/√(λr) = ${K.toFixed(3)}, fixed by the entropy of the light alone</b>
+    <span>left: check</span><b style="font-weight:400">the energy added up note by note agrees with E₄ and E₂ within ${ten(er)}</b></div>`; });
 '''

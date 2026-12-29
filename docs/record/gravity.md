@@ -577,8 +577,28 @@ same signs, with the loop measured in ordinary time, and called the negative one
 **The threshold:** a closed universe with more gravitational entropy than de Sitter space never turns back
 (`never_turns_of_deSitter_lt`).
 
-Not here: that the number counts states, which is their reading; the entropy of the radiation and their `S_g ≈ D S_r S_Λ^{1/4}`;
-dust; open universes with `3κ < −2√(λr)`; the perturbations.
+Not here: that the number counts states, which is their reading; dust; open universes with `3κ < −2√(λr)`; the perturbations.
+
+**The entropy of the radiation.** A closed universe is a three-sphere, with `n²` harmonics of the frequency `n` in conformal time
+(`modes_count`, `modes_frequency`). The radiation's entropy is the sum of `−p log p` over the Boltzmann weights of all its modes
+(`gasEntropy_boltzmann`); `Tr e^{−H/T} = e^{S − U/T}`, the formula Turok and Boyle start from (`gas_trace`); `dU = T dS` exactly
+(`gas_first_law`); and it is the same at every size of the universe (`adiabatic`). When the waves are short against the radius of
+space, `S = (2π²/45) g V T³` and `U = (π²/30) g V T⁴`, with `g = 1` for each polarisation of a boson and `7/8` for each state of a
+fermion (`stefan_boltzmann`). At every temperature the energy of a scalar's radiation is the Eisenstein series `E₄` at
+`i√κ/(2πT)`: `U + √κ/240 = (π²/30) V T⁴ (1 + 240 ∑ n³/(e^{4π²nT/√κ} − 1))`, so the law `T⁴` and the lowest energy `½ζ(−3)√κ` are one
+term, seen from the two sides of `y ↦ 1/y` (`cub_eq_E4`, `scalar_exact`); light has `E₂` beside it (`light_exact`).
+
+With the law for short waves, the radiation's entropy `S_r` alone fixes the shape of a closed universe:
+`S_r⁴ K⁶ = (4π⁴g/45) S_Λ³`, `K = 3κ/√(λr)` (`radEntropy_curv`). **A closed universe never turns back exactly when
+`S_r⁴ > (π⁴g/720) S_Λ³`** (`never_turns_iff_radiation`). The gravitational entropy is a strictly rising function of `S_r`, and the
+larger their sum the smaller `K` (`entropy_lt_iff`, `total_lt_iff`): Turok and Boyle's Fig. 4. For flat space
+`S_g = (180/(π⁴g))^{1/4} K(½) S_r S_Λ^{1/4}` exactly (`entropy_flat_radiation`); with the entropy density rounded to `ρ^{3/4}`, as they
+do, the constant is their `D = 2^{1/4} Γ(¼)²/(3^{3/4} π)` (`turok_D`, with `K(½) = Γ(¼)²/(4√π)` proved in `ellK_eq`). Each unit of
+radiation entropy brings gravitational entropy at the rate `T · (loop of imaginary time)` (`entropy_per_radiation`).
+
+The names are in `RH.RadiationEntropy` (`Vendor/Whole/Dec28/RadiationEntropy/`). That sums over the modes of a sphere are modular is
+known in physics (Cardy 1991; Kutasov and Larsen 2001). Not here: that light has `2(n² − 1)` modes and a Weyl fermion `2(ν² − ¼)`,
+the textbook counts; forces between the particles; the changes of `g` as the universe cools.
 
 ## Turok's four-derivative field: its Ward identity, Krein index and Born rule
 
