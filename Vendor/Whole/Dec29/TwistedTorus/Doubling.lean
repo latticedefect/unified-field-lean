@@ -32,9 +32,9 @@ size (`light_price`).
 **The sector.** The step is asked only of the states with no flux along `a`. With a unit of flux along `a` the lowest state is a line of length `a`, not the vacuum, and what lies above it is its motion, not a mass.
 
 **What is proved of it.** `first_steps`: any fixed number of steps, from `l = 1` to `l = 2ⁿ`, from one `β₀(n)` on, at every long enough length. What is open is the steps near the end, where `l` is of the size of `a(β)` and so grows with `β`:
-there `β₀(n)` is of no use, because the number of steps grows too.
+there `β₀(n)` is of no use, because the number of steps grows too. `Growing.lean` gives `β₀` a rate, `K l⁶⁶`, so the steps hold up to an `l` that is a power of `β`.
 
-**What it is not.** Nothing here proves the step for an `l` that grows with `β`. `β₀(n)` is not computed.
+**What it is not.** Nothing here proves the step for an `l` of the size of `a(β)`.
 -/
 
 set_option autoImplicit false

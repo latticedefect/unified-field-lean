@@ -8163,3 +8163,25 @@ Tom: "Prove the shear. Lean: the billiard's two shears turn the contacts as the 
 **What it teaches.** The billiard and the jitterbug are one motion read twice: a shear is a quarter turn of the cube, and a quarter turn is the jitterbug run through its middle, stage `t` to stage `1/t`. Every shear changes the geometry; a cycle returns to its stage exactly when its knotting with the trefoil is even, the parity of the number Dedekind's formula reads off the matrix (Rademacher's function mod 2). Only the cuboctahedron is its own reciprocal, and only there are the shears symmetries of one cell, the 24 turns with their seven fixed patterns.
 
 **Triviality, and what it does not say.** The finite checks are kernel `decide` over the 256 matrices mod 4 and the 48 moves; multiplicativity, the flip and the parity are proved from them. `SL₂(ℤ) → PSL₂(ℤ/4) ≅ S₄` is classical; the face labelling is chosen so that `shT`, `shR` are rotations. **Not here:** "going up" a ladder (the next shell, or `8 → 16 → 24`); which seven is physical; the measured 137.036.
+
+## 262. From `l` to `2l` with a rate: `β₀(l) = K l⁶⁶` with one `K` for every `l`, so the steps hold up to a power of `β`, 2026-12-29
+
+Tom: "Let l grow. Make β₀(l) explicit, so the steps reach an l that grows with β".
+Lean: `Vendor/Whole/Dec29/TwistedTorus/{Rate, OneSite, Tree, NearFlat, Expand, Explicit, BoxRate, Growing}.lean`, `RH.TwistedTorus`, 2,529 lines, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of `Growing`. Not checked by a second reader.
+
+**Used by name.** §244's `laplace`'s pieces (`QForm.integral_univ`, `local_of_deriv`), `integral_sites`, `flip_limit`, `fix_eq`, `bg_zeros`, `no_flat`, `det_purity`, `Z0_limit`; §257's `Pass`, `Step`, `pass_later`, `box_of_pass`, `DoublingStep`.
+
+**Where compactness was, and what replaces it.**
+- `laplace_rate`: Laplace's method with two written conditions in place of a limit.
+- **`integral_cut`**, `card_free`: a tree of links set to `1` does not change the integral of a gauge invariant function; `3|X| + 1` links are left. This takes out the gauge group exactly, so §244's average over `4|X|` dimensions with moving minima is not needed.
+- `holLow`, `holAve`, `holFar`: the only compactness left is on the lattice of one site, the four holonomies. Its constants know nothing of `l`.
+- **`near_hub`**, `coercive`, `twice_far`: if every face is open by at most `δ`, a link is within `28m²δ` of its holonomy, by walking to the tree. So `act + gauge ≥ c m⁻⁴ |u − 1|²`, and a second unit of flux costs at least `κ m⁻⁴` on every field, `m` the largest side.
+- `FF_expand`: the action to first order with the remainder `34|w − 1|²` and a derivative of norm at most `8`, whatever the box.
+
+**What it gives.** `box_explicit`: for sides at most `m` and `β ≥ K m³³` the twisted box is its limit up to `11ε`. **`pass_growing`**: for `β ≥ K l⁶⁶` the torus `l` passes at every length `2ʲ ≥ 64 l²`; `pass_up_to`: every `l ≤ c β^{1/66}`. **`steps_growing`**: the steps from `l` to `2l` hold that far. **`gap_of_late_steps`**, `doublingStep_of_late`: what is left are the steps with `2l > (β/K)^{1/66}`, and the price of the last unit of flux.
+
+**Triviality.** `first_steps` (§257) already gives some `l(β) → ∞` with no rate, by waiting for each `β₀(n)`. New is the rate and that one `K` serves every `l`. The tree gauge, walking to the tree and Laplace with a rate are textbook; the join is that nothing but one site needs compactness.
+
+**What it is not.** `K` is not evaluated. `66` is what the proof gives. The length at which the last box can pass is expected to grow like `e^{cβ}`, so a power of `β` is far below it: about `(log₂ β)/66` of some `cβ/log 2` steps are proved.
+
+**What it teaches.** Weak coupling at a fixed box is a power of `β` deep and no more: every estimate here is polynomial in `m`, and the expected length is exponential in `β`. To go further the coupling must be allowed to run from one `l` to the next; no sharper constant in this argument reaches it.

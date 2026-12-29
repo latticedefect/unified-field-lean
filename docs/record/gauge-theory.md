@@ -128,8 +128,10 @@ state of one wave carries flux round it: it is a line that winds. Two waves carr
 the torus `l`, each with one unit of flux (`Step`). Four units are none, so the unit is put back at each doubling. From the
 torus of one link, which passes (`start`), these steps up to `l = 2a`, with a last unit of flux that costs at most `1/400`, give
 the gap in every volume (`gap_of_doubling`), and in the units of the continuum when `a` is a bounded physical length
-(`gap_of_doublingStep`). Any fixed number of steps is proved (`first_steps`); what is open is the steps near the end, where `l` is
-of the size of `a` and grows with `β` (`DoublingStep`). Light was tested first. Free coloured waves fail the box as soon
+(`gap_of_doublingStep`). The steps are proved up to an `l` that grows with the coupling: there is one constant `c`
+such that every torus `l ≤ c β^{1/66}` passes, at every length `2ʲ ≥ 64 l²` (`pass_up_to`, `steps_growing`). The constant exists and
+is not evaluated. What is open is the later steps, up to `l` of the size of `a` (`LateStep`), and the length `a` is expected to grow
+like `e^{cβ}`, far above any power (`gap_of_late_steps`). Light was tested first. Free coloured waves fail the box as soon
 as `l ≥ 2a` (`coloured_light`), so with `a` fixed the step is false for SU(2) itself at weak coupling (`step_breaks`), and a
 length that serves must grow with `β` (`length_grows`). For light a unit of flux costs the same factor `e^{−π²β}` at every
 size (`light_price`).
