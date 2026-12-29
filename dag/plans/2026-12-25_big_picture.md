@@ -6196,3 +6196,16 @@ horizon, rapidity zero. It is the Hecke light cone's split (`RH.LightCone`): `u 
 only the twist; the throat `|Γ(¼ + it/2)|²` is even under it and the Kerr factor's phase is odd. Read with "the dilation is Ricci
 flow": the dilation is the real rapidity, the twist the imaginary one. Exact by algebra, meaning not proved: the rung's inner boost
 `κ₋ = (D − 2)/D = k/(k + 1)` is the share of the partner's `k + 1` spin planes beyond the first.
+
+### 10.244 The 29th: Ш from the densities
+
+Tom: "prove Ш from the densities", "build all 3 please". `Vendor/Whole/Dec29/StrongBSD/{ShaDensities, ResidualEntropy,
+TopologicalOrder}.lean`, 18 theorems, standard axioms (join 230).
+
+**What it says.** The order of `L(E, s)` at `1` is exactly the rank, so its leading coefficient is nonzero. With strong BSD,
+`|Ш| = L*(E, 1) · |T|²/(Ω R ∏ c_p)`, and Ω, R and the Tamagawa product are nonzero (`sha_eq`, `regulator_ne_zero`). One value of a
+density fixes `a_p` (Hohenberg–Kohn at one prime). So curves with the same densities have the same `L`-function, the same rank and
+the same BSD quotient (`sha_from_densities`), and Cassels' invariance follows in that form. The prime gas's critical free energy is
+`(rank + 1) log |u − 1|` plus the residual entropy `log 2 + log |Ω| + log |R| + log |Ш| + log ∏ c_p − 2 log |T| − log |G(1)|`
+(`residual_entropy`). The BF path integral counts flat fields (`bf_partition`), and Carlson and Kim's arithmetic BF theory counts
+`Ш[n]`. So Ш is a ground-state degeneracy that the densities fix (`sha_topological`).

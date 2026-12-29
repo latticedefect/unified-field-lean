@@ -178,7 +178,9 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     (`DeepRHCentre`, open; RH for `L(E, s)` is proved) the truncated product falls like `(log x)^{−(rank + 1)}`; Mertens'
     product, the `+1`, is proved (`RH.MertensProd.mertens_product`, `RH.DensityFabric.curve_density_centre_deep`).
     Under OpenAI's strong BSD statement (`RH.StrongBSD.StrongBSD`, a named hypothesis here), the product's leading coefficient
-    at the centre is `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` (`RH.StrongBSD.density_leading`).
+    at the centre is `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` (`RH.StrongBSD.density_leading`). The densities fix `|Ш|`
+    (`RH.StrongBSD.sha_from_densities`). The critical free energy splits into a residual entropy built from Ω, R, Ш, the Tamagawa
+    numbers and the torsion (`residual_entropy`). Ш is the ground-state degeneracy of an arithmetic BF theory (`sha_topological`).
 
     *Claim:* the energy of arithmetic is a functional of the primes' densities. There is a minimum principle, a
     Kohn–Sham equation for `L`-functions, whose ground state is on the critical line.

@@ -15621,4 +15621,7 @@ import Vendor.Whole.Dec29.JacobiThroat.Spectral
 import Vendor.Whole.Dec29.JacobiThroat.ThroatN
 import Vendor.Whole.Dec29.StrongBSD.Statement
 import Vendor.Whole.Dec29.StrongBSD.DensityLeading
+import Vendor.Whole.Dec29.StrongBSD.ShaDensities
+import Vendor.Whole.Dec29.StrongBSD.ResidualEntropy
+import Vendor.Whole.Dec29.StrongBSD.TopologicalOrder
 import Vendor.Whole.Dec29.StrongBSD.Axioms

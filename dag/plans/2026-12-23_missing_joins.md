@@ -7323,3 +7323,25 @@ Tom: "Prove the crossing count. The total is half the signed crossings in a flat
 **What it teaches.** The pressing `l` stands where the time `s` stood in 222: a crossing of the drawing is a crossing in space at `l = 0`, with the height as its speed, and `near` and `two_wires` apply word for word. Pressed through to the mirror image the number would change sign, and each crossing would jump by one; at `l = 0+` one is half way, so each is a half. All the crossings come at the same moment `l = 0`, and the integral does not mind, because it is a sum over the places.
 
 **Triviality, and what it does not say.** The half is not put in: `Drawing` says only where the curves cross in the drawing, and `clean` that they point different ways there. `rings_drawing` and `squares_drawing` show that the hypotheses can be met, the second with corners, and the count agrees with `rings_linked` and `shapes_linked`, which come from the jump. **Check.** The page's loops, round and with corners, at 153 positions: half the signed crossings, the crossings with the first on top, and the integral in closed form, pressed and not, all the same; the number of crossings even at each. **Not here:** a crossing in a corner; curves that run along each other in the drawing; the drawing from another direction than the third axis, which is a rotation away.
+
+## 230. Ш from the densities: Hohenberg–Kohn and strong BSD fix |Ш|; the residual entropy; Ш as the ground states of arithmetic BF theory, 2026-12-29
+
+Tom: "prove Ш from the densities", "build all 3 please", "strong bsd is already proved what is the goal here unifed number theory and physics".
+Lean: `Vendor/Whole/Dec29/StrongBSD/{ShaDensities, ResidualEntropy, TopologicalOrder}.lean`, `RH.StrongBSD`, 18 theorems, standard axioms (`Axioms.lean`, 24 lines with join 226).
+
+**Searched first.** Hohenberg–Kohn: `RH.DensityFunctional.hohenberg_kohn`, `poissonK_cos_inj` (`Dec24/DensityFunctional/HohenbergKohn.lean`, for Hecke waves); the curve's densities: `exists_presentation`; local factors: OpenAI's `HW.localFactor`, `HW.den` (`RankCircuits/Arithmetic.lean`, `Analytic/HW/Local.lean`); uniqueness `eq_curveL`; Mathlib's `analyticOrderAt_eq_nat_iff_iteratedDeriv_eq_zero`, `AddChar.sum_eq_ite`. Cassels–Tate, BF theory, Carlson–Kim: not in the tree (read from arXiv:1911.02236; arXiv:2602.19621 abstract and §4).
+
+- **`leading_ne_zero`**: the order of `L(E, s)` at `1` is exactly the rank (weakBSD), so `L*(E, 1) ≠ 0`.
+- **`bsdQuotient_ne_zero`**, **`bsdQuotient_factors_ne_zero`**, `omega_ne_zero`, **`regulator_ne_zero`**, `sha_card_ne_zero`: so Ω, R, |Ш|, ∏c_p, |T| are nonzero; the Néron–Tate pairing is nondegenerate on every basis.
+- **`sha_eq`**, `sha_eq_quotient`: `|Ш| = L*(E, 1) · |T|²/(Ω R ∏ c_p)`.
+- **`coeff_eq_of_density`**: Hohenberg–Kohn at one prime: where `√p c = a`, `|c| ≤ 2`, one value of the density at the angle `0` at one time fixes `a`.
+- **`curveL_eq_of_den`**: same local factors at every prime ⇒ same `curveL` (the Euler product is unique).
+- **`sha_from_densities`**: same densities outside `S`, same local factors on `S` ⇒ same `L`, same rank, equal BSD quotients, and `|Ш(E')|` from `E`'s quotient. `exists_densities`: every curve has densities with `S` finite.
+- **`bsdQuotient_eq_of_den`**: Cassels' invariance, in the form "the `L`-function determines `Ω R |Ш| ∏ c_p / |T|²`".
+- **`residual_entropy`**, `log_norm_two_bsd`: `log ‖Z(u)‖ − (rank + 1) log ‖u − 1‖ → log 2 + log |Ω| + log |R| + log |Ш| + log ∏ c_p − 2 log |T| − log ‖G(1)‖`.
+- **`bf_partition`**: for a perfect pairing `R → AddChar P ℂ` and `δ : Q → R`, `Σ_{a, b} ⟨a, δb⟩ = #{δb = 0} · |P|`: the BF path integral counts flat fields (Carlson–Kim's Props 1.1–1.2 mechanism).
+- `BFTheory`, `BFTheory.partition_eq`, **`sha_topological`**: a BF theory with Carlson and Kim's counts (`|P| = |E(ℚ)/n| |Ш|`, `|E(ℚ)/n|` flat fields, `n` killing Ш) has partition function `|E(ℚ)/n|² |Ш| = |E(ℚ)/n|² L*(E, 1) |T|²/(Ω R ∏ c_p)`.
+
+**What it teaches.** Ш is the part of the arithmetic that no local probe sees, and its size is still a functional of the local densities. This is the density-functional principle in its strongest form. In physics language it is a ground-state degeneracy: the BF path integral counts flat fields, Carlson and Kim's arithmetic BF theory counts `Ш[n]`, and Park and Park read its functional as the Cassels–Tate pairing. The critical free energy of the prime gas splits into the universal `(rank + 1) log |u − 1|` and a residual entropy assembled from the BSD factors.
+
+**Triviality, and what it does not say.** `sha_eq` is algebra once `bsdQuotient_ne_zero` is known; the nonvanishing comes from the exact order. `curveL_eq_of_den` is uniqueness. `bf_partition` is character orthogonality. `BFTheory` is a hypothesis: Carlson and Kim prove its counts over totally imaginary fields, and over ℚ the real place has to enter. Not here: the Cassels–Tate pairing (|Ш| a square), isogeny ⇒ same local factors.

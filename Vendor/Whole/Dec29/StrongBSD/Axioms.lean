@@ -1,4 +1,5 @@
-import Vendor.Whole.Dec29.StrongBSD.DensityLeading
+import Vendor.Whole.Dec29.StrongBSD.ResidualEntropy
+import Vendor.Whole.Dec29.StrongBSD.TopologicalOrder
 
 #print axioms RH.StrongBSD.curveL_continues
 #print axioms RH.StrongBSD.tendsto_div_pow_of_order
@@ -6,3 +7,21 @@ import Vendor.Whole.Dec29.StrongBSD.DensityLeading
 #print axioms RH.StrongBSD.curveL_div_pow_tendsto
 #print axioms RH.StrongBSD.zetaShift_residue
 #print axioms RH.StrongBSD.density_leading
+#print axioms RH.StrongBSD.leading_ne_zero
+#print axioms RH.StrongBSD.bsdQuotient_ne_zero
+#print axioms RH.StrongBSD.bsdQuotient_factors_ne_zero
+#print axioms RH.StrongBSD.omega_ne_zero
+#print axioms RH.StrongBSD.regulator_ne_zero
+#print axioms RH.StrongBSD.sha_card_ne_zero
+#print axioms RH.StrongBSD.sha_eq_quotient
+#print axioms RH.StrongBSD.sha_eq
+#print axioms RH.StrongBSD.curveL_eq_of_den
+#print axioms RH.StrongBSD.coeff_eq_of_density
+#print axioms RH.StrongBSD.sha_from_densities
+#print axioms RH.StrongBSD.bsdQuotient_eq_of_den
+#print axioms RH.StrongBSD.exists_densities
+#print axioms RH.StrongBSD.log_norm_two_bsd
+#print axioms RH.StrongBSD.residual_entropy
+#print axioms RH.StrongBSD.bf_partition
+#print axioms RH.StrongBSD.BFTheory.partition_eq
+#print axioms RH.StrongBSD.sha_topological

@@ -181,6 +181,19 @@ entire continuation in their sense (`curveL_continues`), so under `StrongBSD E`,
 centre, has leading coefficient `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` (`density_leading`). The curve gives the BSD quotient and the
 photon gives `2`. OpenAI's proof (15,523 modules, of which the SAC and pole ports' 3,442 are built) is not compiled here.
 
+**Ш from the densities** (`ShaDensities`, `ResidualEntropy`, `TopologicalOrder` in `Vendor/Whole/Dec29/StrongBSD/`, standard axioms).
+The order of `L(E, s)` at `1` is exactly the rank, so its leading coefficient is nonzero (`leading_ne_zero`). With strong BSD every
+factor of `Ω R |Ш| ∏ c_p / |T|²` is then nonzero: the real period, the regulator (the Néron–Tate pairing is nondegenerate on every basis),
+`|Ш|` and the Tamagawa product (`bsdQuotient_factors_ne_zero`). So `|Ш| = L*(E, 1) · |T|² / (Ω R ∏ c_p)` (`sha_eq`). One value of a
+density at one time fixes `a_p` (`coeff_eq_of_density`, Hohenberg–Kohn at one prime). Two curves with the same densities outside a finite
+set of primes and the same local factors on it have the same `L`-function, the same rank and the same BSD quotient
+(`sha_from_densities`, `curveL_eq_of_den`). Cassels' invariance follows in that form (`bsdQuotient_eq_of_den`). The critical free energy
+splits as `log |Z(u)| = (rank + 1) log |u − 1| + S₀ + o(1)`, with `S₀ = log 2 + log |Ω| + log |R| + log |Ш| + log ∏ c_p − 2 log |T| − log |G(1)|`
+(`residual_entropy`). The BF partition function counts flat fields (`bf_partition`, the mechanism of Carlson–Kim, arXiv:1911.02236). For a
+BF theory with Carlson and Kim's counts at a level that kills Ш, it is `|E(ℚ)/n|² · L*(E, 1) · |T|²/(Ω R ∏ c_p)` (`sha_topological`): Ш is the
+arithmetic ground-state degeneracy, and the densities fix it. Carlson and Kim's counts over ℚ, with the real place, are a hypothesis
+here (`BFTheory`).
+
 ## A right triangle of area `n`
 
 Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with rational sides, with no hypothesis

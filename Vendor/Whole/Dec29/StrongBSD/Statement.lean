@@ -203,11 +203,17 @@ variable (E : WeierstrassCurve ℚ) [E.IsElliptic]
 /-- An entire continuation of `L(E, s)` from `Re s > 3/2`. -/
 def Continues (L : ℂ → ℂ) : Prop := Differentiable ℂ L ∧ ∀ s : ℂ, 3 / 2 < s.re → L s = E.LSeries s
 
+/-- **The regulator** of a basis: the Gram determinant of the pairing. Named here so that its `DecidableEq (Fin r)` instance is fixed
+once; the tree's larger import cones carry a classical instance of their own. -/
+def regulator (b : LatticeBilinearForm E)
+    (e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E)) : ℝ :=
+  (Matrix.of fun i j => b (e i) (e j)).det
+
 /-- **The Birch and Swinnerton-Dyer quotient** `Ω R |Ш| ∏ c_p / |E(ℚ)_tors|²`, for a change of variables `C` (to a minimal model),
 Tamagawa numbers `c`, a pairing `b` and a basis `e` of the Mordell–Weil lattice. -/
 def bsdQuotient (C : WeierstrassCurve.VariableChange ℚ) (c : Nat.Primes → ℕ) (b : LatticeBilinearForm E)
     (e : Module.Basis (Fin (Module.finrank ℤ E.toAffine.Point)) ℤ (MordellWeilLattice E)) : ℝ :=
-  omegaIntegral ((C • E).baseChange ℝ) * (Matrix.of fun i j => b (e i) (e j)).det * Nat.card (LocallyTrivialClasses E) *
+  omegaIntegral ((C • E).baseChange ℝ) * regulator E b e * Nat.card (LocallyTrivialClasses E) *
     (∏ᶠ p, c p : ℕ) / (Nat.card (mordellWeilTorsion E) : ℝ) ^ 2
 
 /-- **Strong Birch–Swinnerton-Dyer over ℚ**, OpenAI's comparator statement (`ComparatorChallenges/StrongBSD.lean:153–174`) word for
