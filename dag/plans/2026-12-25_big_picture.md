@@ -7162,6 +7162,10 @@ cells) and its hexagonal shadow (three colours, an `A₂` layer), the modular fl
 **What it says.** One flip, read on each shadow by its colours. The fixed points are the Potts family's `1/(1 + √q)` at `q = 2, 3`. Each shadow
 picks out its own prime gas and its own self-dual codes. The seed, whose shells do not factor, is not covered.
 
+On the amplituhedron page, section "The two shadows" (Tom: "Add a two-shadows section to the amplituhedron page, then push"). A chart of the two
+maps `(1 − r)/(1 + r)` and `(1 − r)/(1 + 2r)` with their fixed points on the diagonal. A slider sets a width `t`; the square's odds `Qₒ/Qₑ` and the
+hexagon's `share₁/share₀` at `t` and `1/t` land on their curves. 131 theorems named.
+
 ### 10.342 The 29th: three speculative plays on Collatz
 
 Tom: "make a few speculative lean plays". `Vendor/Whole/Dec29/CollatzWindow/Plays.lean` (5 theorems, standard axioms; join 355). Three named guesses, none proved: the gap's prime filters outrun the patterns (`FiltersOutrun` gives `2^K − 3^m ≤ K · C(K, m)` on any cycle, which fails on every allowed charge for `2966 ≤ m < 3200` at stdout); every frozen start falls off the light cone (`FrozenDips` gives the conjecture); the amplituhedron's parity keeps closing words closing (`parity_play`).

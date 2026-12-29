@@ -1,4 +1,5 @@
 -- module Vendor/Whole/Dec12/OpenaiErh/ConstructionE8.lean 5b0010925fe49e2e
+-- module Vendor/Whole/Dec25/AbcStacking/ColourFlip.lean 410f6dfdc6e52996
 -- module Vendor/Whole/Dec25/AmplituhedronABL/PluckerRelation.lean 168f6b51ad273faa
 -- module Vendor/Whole/Dec25/AmplituhedronABL/WhatItStates.lean ab3782b24f2ece46
 -- module Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean 447de1f9e90b42d9
@@ -7,6 +8,7 @@
 -- module Vendor/Whole/Dec25/PositiveGeometry/PenroseLightCone.lean 692d77aa3f2224bb
 -- module Vendor/Whole/Dec25/PositiveGeometry/Wavefunction.lean f4ff14273eca135b
 -- module Vendor/Whole/Dec26/GrassmannCluster/Seam.lean 3c4a3aecba5232ac
+-- module Vendor/Whole/Dec26/TwinNode/SeedShells.lean d827aef0b51d85bf
 -- module Vendor/Whole/Dec27/SyntheticRR/BCFWFour.lean 0a66ec4c79e3704f
 -- module Vendor/Whole/Dec27/SyntheticRR/PositiveFour.lean fc1c3ed3e748fec7
 -- module Vendor/Whole/Dec28/ArkaniHamed/FlipCount.lean fc55a0d914bd801c
@@ -27,6 +29,7 @@
 -- module Vendor/Whole/Dec29/ThroatLattice/ThroatDefect.lean 6e569933d98c57e1
 -- module Vendor/Whole/Dec29/ThroatLattice/ThroatDuality.lean c0435335cda6ad85
 -- module Vendor/Whole/Dec29/ThroatLattice/ThroatLattice.lean 4ce193073fca9c19
+-- module Vendor/Whole/Dec29/ThroatLattice/TwoShadows.lean 6514c2b03141a248
 -- module Vendor/Whole/Dec29/ThroatNodes/LatticeLevels.lean 44efff3a7dbebb52
 -- module Vendor/Whole/Dec29/ThroatNodes/LeechThroat.lean 90f85fd8fe3646dd
 'RH.PositiveGeometry.posData_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -149,4 +152,15 @@
 'RH.FabricDuality.dual_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FabricDuality.self_dual_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FabricDuality.throat_fabric' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6895 MB, largest Lean process 5850 MB, 4 s compiling, done
+'RH.TwinNode.cube_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinNode.square_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinNode.hex_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.flip_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.flip_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.ratio_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.balanced_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.potts_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.fourier_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.fourier_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.two_shadows' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 11979 MB, largest Lean process 8377 MB, 13 s compiling, done

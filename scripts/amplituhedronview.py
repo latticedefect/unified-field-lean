@@ -9,7 +9,8 @@ those codes as the rule (Dec29/AmplituhedronCodes). Tom 2026-12-29: "add the pro
 (11.2), that ⟨Y 0 j+1 j+2 j+3⟩ flips k times, with the rows ⟨0 a b b+1⟩ telescoping (Dec29/AmplituhedronParity/Consecutive). Tom 2026-12-29: "add the throat lattice to the amplituhedron page how does the defect affect the geometry": the throat over a code's
 lattice, and the defect on it (Dec29/ThroatLattice/ThroatDefect). Tom 2026-12-29: "add the duality to the amplituhedron page": the S law of θ₃ as
 Kramers–Wannier duality on the throat's cells, and the gap at one width as a flip's cost at the dual width (Dec29/ThroatLattice/ThroatDuality). Tom 2026-12-29: "Add a fabric-duality section to the amplituhedron page":
-MacWilliams for every code on the throat, and Wegner's duality of the fabric's ℤ₂ gauge theory (Dec29/ThroatLattice/CodeDuality, Dec29/FabricDuality). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
+MacWilliams for every code on the throat, and Wegner's duality of the fabric's ℤ₂ gauge theory (Dec29/ThroatLattice/CodeDuality, Dec29/FabricDuality). Tom 2026-12-29: "this shape is a shadow",
+"Add a two-shadows section to the amplituhedron page": the seed's square and hexagonal shadows, one Fourier transform of ℤ/q (Dec29/ThroatLattice/TwoShadows). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
 /usr/bin/python3; `--axioms` asks Lean again."""
 import notepage as N
 from dec25view import need
@@ -46,7 +47,9 @@ CITED = [('Dec25/PositiveGeometry/Amplituhedron', ['posData_moment', 'finrank_of
                                                 'throat_parity_dual', 'throat_self_dual']),
          ('Dec29/ThroatLattice/CodeDuality', ['macwilliams', 'throat_code_duality', 'throat_e8_selfdual']),
          ('Dec29/FabricDuality/Wegner', ['mem_faceCode_iff_incid', 'gauge_surfaces', 'gauge_tanh', 'surfaces_twists', 'wegner', 'dual_coupling', 'self_dual_coupling',
-                                         'throat_fabric'])]
+                                         'throat_fabric']),
+         ('Dec26/TwinNode/SeedShells', ['cube_breaks', 'square_keeps', 'hex_keeps']), ('Dec25/AbcStacking/ColourFlip', ['flip_zero', 'flip_one', 'ratio_flip', 'balanced_share']),
+         ('Dec29/ThroatLattice/TwoShadows', ['potts_fixed', 'fourier_two', 'fourier_three', 'two_shadows'])]
 
 BODY = r'''
 <style>:root{--s3:#00b894} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888}} :root[data-theme="dark"]{--s3:#00a888} #poly,#cosmo{touch-action:none;cursor:grab;user-select:none}</style>
@@ -171,6 +174,15 @@ BODY = r'''
   <div class="card" id="fabf"></div>
   <div class="card" style="overflow-x:auto"><table class="n" id="fabt"></table></div>
   <p class="note">The duals are found in the page by testing every word against the code, and both sides are summed over the words. <b>The duality is abelian.</b> SU(2) has none, and the strip question for the real gap sits where this argument stops. In the Lean the dual side is a sum over cube words, the dual theory's flux patterns. Writing it over dual link configurations needs one more constant, and spelling out cubes as dual links would take a relabelling proof. Neither is proved here.</p>
+</section>
+
+<section id="sha-s">
+  <h2>The two shadows of the seed</h2>
+  <p class="lede">This shape is a shadow. The cubic seed's shadows along (100) and (111) are the square and the hexagonal lattices. Their shells factor over primes, and the seed's do not ({{cube_breaks}}, {{square_keeps}}, {{hex_keeps}}). Each shadow carries its own cells. On the square they have two colours: a coordinate even or odd, the throat's cells above. On the hexagon they have three: the colours of an A₂ layer.</p>
+  <p class="lede">On both, the modular flip t ↦ 1/t is the Fourier transform of ℤ/q, with q the number of colours ({{fourier_two}}, {{fourier_three}}, {{two_shadows}}). On the hexagon this was proved first, from Poisson summation along and across the rows of a layer ({{flip_zero}}, {{flip_one}}). So the odds r of a colour against none go to (1 − r)/(1 + (q − 1)r): (1 − r)/(1 + r) on the square ({{kramers_wannier}}) and (1 − r)/(1 + 2r) on the hexagon ({{ratio_flip}}). For every q > 1, the odds that equal their image are exactly 1/(1 + √q) ({{potts_fixed}}): √2 − 1 on the square ({{self_dual_odds}}) and (√3 − 1)/2 on the hexagon ({{balanced_share}}). 1 + √q is the self-dual point of the q-state Potts model, Ising at q = 2, so the two shadows are the Potts family at q = 2 and 3. Each shadow also brings its own arithmetic: the prime gases in its shells, and the codes the flip does not see, E₈'s and Golay's on the square and the tetracode and the ternary Golay code on the hexagon.</p>
+  <div class="controls"><label for="st">width t</label> <input id="st" type="range" min="-2" max="2" step="0.01" value="-0.4"> <span id="stv" class="mono"></span></div>
+  <div class="two"><div class="chart"><div id="shac"></div><div class="key"><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s1)"/></svg>square, q = 2: (1 − r)/(1 + r)</span><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s2)"/></svg>hexagon, q = 3: (1 − r)/(1 + 2r)</span></div><div class="cap">Horizontal: the odds at t. Vertical: at 1/t. The dashed diagonal meets each curve at 1/(1 + √q); the large dots are the two shadows' odds at the chosen width</div></div><div class="card" id="shaf"></div></div>
+  <p class="note">The square's odds are Qₒ/Qₑ, summed over |m| ≤ 80. The hexagon's are share₁/share₀, the sums of e<sup>−(2π/3) t (a² + ab + b²)</sup> over the points of colour (a − b) mod 3 with |a|, |b| ≤ 24. The seed itself, whose shells do not factor, is not covered: nothing here says what the flip does on the cube. The two widths are separate variables, set equal here only to draw them together. The Potts reading is the reading of a number the theorem fixes.</p>
 </section>
 
 <section id="par-s">
@@ -380,7 +392,21 @@ function drawFab(){ const s = Math.exp(+$('fs').value); $('fsv').textContent = s
   $('fabf').innerHTML = `<div class="kv"><span>the face weight r = Qₒ/Qₑ at s</span><b>${f(o / e)}</b><span>the coupling β(s) = ½ log(Qₑ/Qₒ)</span><b>${f(b)}</b><span>the dual coupling β* at 1/s</span><b>${f(bs)}</b><span>tanh β and e<sup>−2β*</sup></span><b class="mono">${f(th)}, ${f(Math.exp(-2 * bs))}</b><span>a cube's six faces on the strong side, tanh⁶ β</span><b>${f(th ** 6)}</b><span>the self-dual coupling ½ log(1 + √2)</span><b>${f(bc)}</b><span>here</span><b>${side}</b></div>`;
 }
 $('fs').addEventListener('input', drawFab);
-drawCode(); drawGlue(); drawDef(); drawThr(); drawDual(); drawFab(); drawPar();
+// ---- the two shadows (TwoShadows): odds r ↦ (1 − r)/(1 + (q − 1) r), fixed point 1/(1 + √q); square Qₒ/Qₑ, hexagon share₁/share₀ (ColourFlip)
+const hexShares = y => { const sh = [0, 0, 0], N = 24; for (let a = -N; a <= N; a++) for (let b = -N; b <= N; b++){ const q = a * a + a * b + b * b; sh[((a - b) % 3 + 3) % 3] += Math.exp(-(2 * Math.PI / 3) * y * q); } return sh; };
+function drawSha(){ const lt = +$('st').value, t = Math.exp(lt); $('stv').textContent = t < 1 ? t.toFixed(3) : t.toFixed(2);
+  const [e, o] = halves(t), [ed, od] = halves(1 / t), r2 = o / e, r2d = od / ed, m2 = (1 - r2) / (1 + r2);
+  const h = hexShares(t), hd = hexShares(1 / t), r3 = h[1] / h[0], r3d = hd[1] / hd[0], m3 = (1 - r3) / (1 + 2 * r3);
+  const ok = Math.abs(r2d - m2) <= 1e-8 * Math.max(m2, 1e-12) + 1e-14 && Math.abs(r3d - m3) <= 1e-8 * Math.max(m3, 1e-12) + 1e-14 && Math.abs(h[1] - h[2]) <= 1e-12 * h[1];
+  const W = 420, H = 300, X = r => 44 + r * (W - 64), Y = v => H - 34 - v * (H - 54), f2 = r => (1 - r) / (1 + r), f3 = r => (1 - r) / (1 + 2 * r);
+  let p2 = '', p3 = ''; for (let i = 0; i <= 200; i++){ const r = i / 200; p2 += (i ? 'L' : 'M') + X(r).toFixed(1) + ' ' + Y(f2(r)).toFixed(1); p3 += (i ? 'L' : 'M') + X(r).toFixed(1) + ' ' + Y(f3(r)).toFixed(1); }
+  const fp2 = 1 / (1 + Math.SQRT2), fp3 = 1 / (1 + Math.sqrt(3)), tk = [0, 0.25, 0.5, 0.75, 1];
+  $('shac').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="the duality maps of the two shadows"><line x1="44" y1="${H - 34}" x2="${W - 20}" y2="${H - 34}" stroke="currentColor" opacity=".35"/><line x1="44" y1="20" x2="44" y2="${H - 34}" stroke="currentColor" opacity=".35"/>${tk.map(v => `<text x="${X(v)}" y="${H - 16}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">${v}</text><text x="36" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${v}</text>`).join('')}<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="currentColor" opacity=".4" stroke-dasharray="4 4"/><path d="${p2}" fill="none" stroke="var(--s1)" stroke-width="2.2"/><path d="${p3}" fill="none" stroke="var(--s2)" stroke-width="2.2"/><circle cx="${X(fp2)}" cy="${Y(fp2)}" r="4" fill="var(--s1)" stroke="var(--panel)" stroke-width="1.5"/><circle cx="${X(fp3)}" cy="${Y(fp3)}" r="4" fill="var(--s2)" stroke="var(--panel)" stroke-width="1.5"/><text x="${X(fp2) + 8}" y="${Y(fp2) - 6}" font-size="11" fill="currentColor">√2 − 1</text><text x="${X(fp3) - 8}" y="${Y(fp3) + 16}" text-anchor="end" font-size="11" fill="currentColor">(√3 − 1)/2</text><circle cx="${X(r2)}" cy="${Y(r2d)}" r="6.5" fill="var(--s1)"/><circle cx="${X(r3)}" cy="${Y(r3d)}" r="6.5" fill="var(--s2)"/></svg>`;
+  const f = v => v < 1e-4 || v > 1e4 ? v.toExponential(3) : v.toPrecision(5);
+  $('shaf').dataset.ok = ok; $('shaf').innerHTML = `<div class="kv"><span>width t, and 1/t</span><b class="mono">${f(t)}, ${f(1 / t)}</b><span>square: odds at t, at 1/t</span><b class="mono">${f(r2)}, ${f(r2d)}</b><span>square: (1 − r)/(1 + r)</span><b>${f(m2)}</b><span>hexagon: odds at t, at 1/t</span><b class="mono">${f(r3)}, ${f(r3d)}</b><span>hexagon: (1 − r)/(1 + 2r)</span><b>${f(m3)}</b><span>fixed points 1/(1 + √q)</span><b class="mono">${f(fp2)}, ${f(fp3)}</b><span>both flips, and a colour equal to its anticolour</span><b>${ok ? 'hold here' : 'no'}</b></div>`;
+}
+$('st').addEventListener('input', drawSha);
+drawCode(); drawGlue(); drawDef(); drawThr(); drawDual(); drawFab(); drawSha(); drawPar();
 '''
 
 
@@ -390,7 +416,7 @@ def main():
     need(ASS, '∑ F ∈ faces (n + 1), (q - 1) ^ F.dim = ∫ θ in (0 : ℝ)..π, rotEnergy q θ ^ n * haar θ')
     code = {'__TNN__': N.block(AMP, 'def TNN'), '__POS__': N.block(AMP, 'def PosData'), '__AMP__': N.block(AMP, 'def amplituhedron'), '__CUTS__': N.block(WAV, 'def cuts'), '__PSI__': N.block(WAV, 'def psi').split('\n  termination_by')[0],
             '__AMPL__': N.block(WAV, 'def amp '), '__COS__': N.block(COS, 'def cosmohedron')}
-    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('thr-s', 'The throat over a lattice'), ('dual-s', 'The duality'), ('fab-s', 'The duality on the fabric'), ('par-s', 'Two parities'), ('open-s', 'What is missing'),
+    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('thr-s', 'The throat over a lattice'), ('dual-s', 'The duality'), ('fab-s', 'The duality on the fabric'), ('sha-s', 'The two shadows'), ('par-s', 'Two parities'), ('open-s', 'What is missing'),
             ('thm-s', 'The theorems')], code)
 
 
