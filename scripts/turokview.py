@@ -36,6 +36,7 @@ BASE = [('Dec18/TurokCmHartnollMp/FriedmannBilliard', ['beta_pt', 'walls_pt', 'b
         ('Dec28/RadiationEntropy/LightModes', ['conformal_four', 'light_scaling', 'light_count']), ('Dec28/RadiationEntropy/LightHands', ['curl_curl', 'light_wave_iff', 'light_count_hand', 'light_complete', 'hopf_light', 'hopf_hand', 'hopf_circle']),
         ('Dec28/RadiationEntropy/WeylCount', ['weyl_iff_dirac', 'weyl_count', 'weyl_wave_iff', 'fermion_count', 'weyl_complete']), ('Dec28/RadiationEntropy/ModeCounts', ['gasEntropy_modes', 'stefan_boltzmann_modes']),
         ('Dec28/HopfLink/Linked', ['hopf_linked', 'hopf_disc_once']), ('Dec28/HopfLink/Deform', ['deform']), ('Dec28/HopfLink/GaussLink', ['hopf_gauss', 'hopf_linked_once']), ('Dec28/HopfLink/LightLink', ['light_hand_is_linking']),
+        ('Dec28/HopfLink/Monopole', ['curl_Apot', 'dirac_string']), ('Dec28/HopfLink/WholeNumber', ['gauss_whole', 'gaussLink_symm']),
         ('Dec28/GhostField/GhostField', ['phi4_is_square', 'complete_square', 'phi4_coupling', 'shift_is_boost', 'current_conserved', 'ward_quartic', 'ward_protects_square', 'krein_index',
                                          'born_total', 'born_ghost_even', 'born_weak', 'born_negative'])]
 FE, FB, SS, HT = (W + x for x in ('Dec14/FabricEntropy/FabricEntropy.lean', 'Dec18/TurokCmHartnollMp/FriedmannBilliard.lean', 'Dec18/TurokCmHartnollMp/SheetSwap.lean',
@@ -192,6 +193,8 @@ BODY_TAIL = r'''
     ({{never_turns_iff_radiation}}): S alone fixes the shape ({{radEntropy_curv}}). And each unit of it brings gravitational entropy at the rate of the radiation's temperature times the loop of imaginary time ({{entropy_per_radiation}}).</li>
     <li><b>The lowest light on a closed universe is Hopf's fibration.</b> Maxwell's equations on the three-sphere have 2(n² − 1) modes at the frequency n, half for each hand ({{light_count_hand}}); the six at n = 2 are the fields x ↦ Mx with M
     antisymmetric, and their lines are circles ({{hopf_light}}, {{hopf_circle}}), any two linked exactly once ({{hopf_gauss}}); the hand of the light is their linking number, curl V = −2 L V ({{light_hand_is_linking}}). The counts are textbook physics; here they are ranks computed from the field equations, with a proof that nothing is missing ({{light_complete}}, {{weyl_complete}}).</li>
+    <li><b>Gauss's linking integral is always a whole number, by Dirac's argument.</b> For any two closed curves that do not touch ({{gauss_whole}}). The element of the integral is the field of a magnetic pole, and the string of its potential can
+    be moved for whole multiples of 4π ({{dirac_string}}). The theorem is classical; it was not in Mathlib.</li>
     <li><b>The energy of the light is E₄.</b> On a closed universe the sum over the modes of a scalar field is the modular form E₄ at i√κ/(2πT) ({{cub_eq_E4}}, {{scalar_exact}}). That such sums are modular is known in physics (Cardy 1991; Kutasov and Larsen 2001); here it
     is proved, with the lowest energy ½ζ(−3) as the same constant term.</li>
     <li><b>The flat universe is the square torus.</b> The rotation to complex time is κ ↦ −κ, and on the flat wall it maps the universe to itself: the automorphism [i] of the square torus

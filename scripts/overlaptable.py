@@ -129,6 +129,10 @@ NAMEFILE = {
     'hopf_gauss': 'Dec28/HopfLink/GaussLink',
     'hopf_linked_once': 'Dec28/HopfLink/GaussLink',
     'light_hand_is_linking': 'Dec28/HopfLink/LightLink',
+    'curl_Apot': 'Dec28/HopfLink/Monopole',
+    'dirac_string': 'Dec28/HopfLink/Monopole',
+    'gauss_whole': 'Dec28/HopfLink/WholeNumber',
+    'gaussLink_symm': 'Dec28/HopfLink/WholeNumber',
     # Turok's recent papers
     'kasner_not_free': 'Dec18/TurokCmHartnollMp/TurokRecent', 'mirror_coordinate': 'Dec18/TurokCmHartnollMp/TurokRecent',
     'mirror_period': 'Dec18/TurokCmHartnollMp/TurokRecent', 'mirror_radial': 'Dec18/TurokCmHartnollMp/TurokRecent',

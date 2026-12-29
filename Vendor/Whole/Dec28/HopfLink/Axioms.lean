@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec28.HopfLink.LightLink
+import Vendor.Whole.Dec28.HopfLink.WholeNumber
 
 /-! The axioms of the linking of Hopf's circles (`RH.HopfLink`). -/
 
@@ -16,3 +17,12 @@ import Vendor.Whole.Dec28.HopfLink.LightLink
 #print axioms RH.HopfLink.hopf_linked_once
 #print axioms RH.HopfLink.light_hand_is_linking
 #print axioms RH.HopfLink.handM_link
+#print axioms RH.HopfLink.curl_Apot
+#print axioms RH.HopfLink.normSq_Gs
+#print axioms RH.HopfLink.string_moves
+#print axioms RH.HopfLink.winding
+#print axioms RH.HopfLink.exists_free
+#print axioms RH.HopfLink.dirac_string
+#print axioms RH.HopfLink.circ_deriv
+#print axioms RH.HopfLink.gauss_whole
+#print axioms RH.HopfLink.gaussLink_symm

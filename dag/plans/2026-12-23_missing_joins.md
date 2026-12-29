@@ -7121,4 +7121,20 @@ Tom: "Prove the Hopf circles are linked once". `Vendor/Whole/Dec28/HopfLink/` (`
 
 **Whose it is.** The integral is Gauss's (1833), the fibration and its linking Hopf's (1931); that helicity measures linking is known (Moffatt 1969). The proofs are this project's.
 
-**Triviality, and what it does not say.** `gaussLink` is defined for any two curves and is not told about circles. `hopf_gauss` leaves out circles through the point at infinity, which are lines in space; `hopf_linked` and `hopf_disc_once` have no such condition. **Check.** The integral summed for random `M` of both hands and random pairs of circles gives `±1.00000`. **Not here:** that Gauss's integral is a whole number for every pair of closed curves.
+**Triviality, and what it does not say.** `gaussLink` is defined for any two curves and is not told about circles. `hopf_gauss` leaves out circles through the point at infinity, which are lines in space; `hopf_linked` and `hopf_disc_once` have no such condition. **Check.** The integral summed for random `M` of both hands and random pairs of circles gives `±1.00000`. That Gauss's integral is a whole number for every pair of closed curves is section 220.
+
+## 220. Gauss's integral is always a whole number, by Dirac's string, 2026-12-28
+
+Tom: "Prove Gauss's integral is always a whole number". `Vendor/Whole/Dec28/HopfLink/Monopole.lean`, `WholeNumber.lean`, `RH.HopfLink`, 9 more theorems in `Axioms.lean`, standard, built under memguard. Drawn as picture 7 of the Turok page.
+
+**What was there.** `gaussLink`, `W`, `flux_div`, `deform` (218). In ym_gap "monopole" is the lattice object of `SO3Lift.lean`, a sign on cubes; no pole in space, no Dirac string. Mathlib's `ContDiff.dimH_range_le` and `dense_compl_of_dimH_lt_finrank`.
+
+**In Lean.**
+- `Apot a r v = a·(r × v)/(|r|(|r| + a·r))`, **`curl_Apot`** (its curl is Gauss's element `W`); `Gs`, `normSq_Gs` (`|Gs|² = 2(1 + a·b)(|r| + a·r)(|r| + b·r)`), **`string_moves`**; `winding`; `exists_free` (the cone over a curve has dimension two); **`dirac_string`**.
+- `circ`, **`circ_deriv`** (the circulation changes at the rate of Gauss's inner integral), `rate_cont`, `link_eq_rate`, **`gauss_whole`**, `gaussLink_symm`.
+
+**What it teaches.** Linking is quantised for the reason magnetic charge is. The string is a choice; a quantity that cannot see it is a phase, and a phase that comes back has turned a whole number of times. In 218 the whole number was the Pfaffian; here it is the winding of a phase, and the two agree on Hopf's circles.
+
+**Whose it is.** Gauss's (1833) and Dirac's (1931). The proof by a phase is the integrality of the first Chern number of the Hopf bundle pulled back to the torus, written without bundles.
+
+**Triviality, and what it does not say.** The curves are any two of class `C¹` with period `2π`; nothing about their shape is used but that they do not touch. **Check.** Two bent loops on the page, 27 positions: the sum misses a whole number by at most `10⁻⁵`, and it is the count of signed crossings. **Not here:** the jump by one at a crossing; curves with corners; that equal numbers mean the curves can be pulled into each other, which is false.

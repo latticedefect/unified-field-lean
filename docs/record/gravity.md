@@ -619,6 +619,15 @@ without crossing another (`hopf_linked`), and each passes exactly once through t
 hand of the light is the linking number `L` of its lines**: `curl V = −2 L V` (`light_hand_is_linking`). That Hopf's circles are linked once is
 Hopf's (1931); the names are in `RH.HopfLink` (`Vendor/Whole/Dec28/HopfLink/`).
 
+**Gauss's integral is always a whole number**: for any two closed curves of class `C¹` in space that do not touch (`gauss_whole`), and the same
+whichever comes first (`gaussLink_symm`). The proof is Dirac's argument for magnetic charge. The element of the integral is the field of a pole,
+`r/|r|³`; off a half line, the string, it has the potential `a·(r × v)/(|r|(|r| + a·r))` (`curl_Apot`). For every closed curve there is a string that
+misses it (`exists_free`), and round the curve the potentials of two strings have circulations that differ by a whole multiple of `4π`
+(`dirac_string`), because half their difference is the angle of a complex number that is never zero (`string_moves`, `normSq_Gs`) and a closed
+curve turns a whole number of times (`winding`). So the phase `e^{i circ/2}` of a charge carried round the first curve does not depend on the string.
+When the pole goes once round the second curve the phase changes at the rate of Gauss's inner integral (`circ_deriv`) and comes back. The theorem is
+classical. Not here: that the number jumps by one when the curves cross; curves with corners.
+
 For a massless spinor Weyl's equation in flat space is Dirac's on the sphere, with the logarithm of the distance as the time
 (`weyl_iff_dirac`). Weyl's operator takes the spinors of one degree onto those of the degree below, because the Laplacian is onto, so there
 are `(l + 1)(l + 2) = ν² − ¼` solutions at `ν = l + 3/2` and as many antiparticles at `−ν` (`weyl_count`, `weyl_wave_iff`), **`2(ν² − ¼)`

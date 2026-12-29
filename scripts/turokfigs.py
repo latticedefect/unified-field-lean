@@ -108,12 +108,28 @@ UNI = r'''<section id="uni-s">
     integral of any two of the circles, drawn in space, is exactly 1 or −1 ({{hopf_gauss}}), because it does not change while closed curves move without touching ({{deform}}), and one circle can be moved until it is a straight line. No circle can be
     shrunk to a point without crossing another ({{hopf_linked}}), and each passes once through the disc of another ({{hopf_disc_once}}). <b>The hand of the light is this number:</b> curl V = −2 · (linking number) · V ({{light_hand_is_linking}}).</p>
   </div>
+  <div class="fig" id="gauss-f">
+    <h3>7. Linking is always a whole number</h3>
+    <p class="lede say">Take any two closed loops of wire that do not touch, bent however you like. Gauss's formula adds up a small contribution from every pair of points, one on each loop. The contributions are ordinary decimals, but the
+    total is always a whole number: how many times one loop winds through the other. Slide the orange loop along. The total does not move at all, until the wires touch.</p>
+    <div class="controls"><div class="ctl"><label for="gs">slide the orange loop = <b id="gsv"></b></label><input id="gs" type="range" min="-2.6" max="2.6" step="any" value="-1.02"></div><button type="button" class="btn" id="gsb">slide it through</button>
+      <div class="ctl"><label for="gb">bend the blue loop</label><input id="gb" type="range" min="0" max="1" step="any" value="0.35"></div>
+      <div class="ctl"><label for="gy">turn the picture</label><input id="gy" type="range" min="0" max="6.283" step="any" value="0.7"></div></div>
+    <div class="two"><div class="chart"><h4>Two closed loops</h4><div class="cap">The orange one goes round twice before it closes</div><canvas id="gc" style="display:block;width:100%" role="img" aria-label="two closed loops of wire"></canvas></div>
+      <div><div class="chart"><h4>Gauss's total, wherever the orange loop is</h4><div id="gp1"></div></div>
+      <div class="chart" style="margin-top:14px"><h4>How the total builds up along the orange loop</h4><div class="cap">It wanders on the way, and lands on a whole number when the loop closes</div><div id="gp2"></div></div></div></div>
+    <div class="card" id="gf"></div>
+    <p class="src">In Lean: for any two closed curves in space with a continuous velocity that do not touch, Gauss's integral is a whole number ({{gauss_whole}}); it is the same whichever curve comes first ({{gaussLink_symm}}), and it stays the same while
+    the curves move smoothly without touching ({{deform}}). <b>The reason is Dirac's.</b> Gauss's element is the magnetic field of a single pole ({{curl_Apot}}). Its potential has to be cut along a half line, a string, and moving the string changes the
+    total round a closed curve by whole multiples of 4π ({{dirac_string}}). So the phase of a charge carried round the first loop does not see the string. Carry the pole once round the second loop: the phase comes back, and it has turned by 2π times
+    Gauss's integral. <b>Not in Lean:</b> that the total jumps by one when the wires pass through each other; curves with corners.</p>
+  </div>
 </section>
 '''
 
 REC = r'''
   <div class="fig" id="free-f">
-    <h3>7. Two kinds of bang</h3>
+    <h3>8. Two kinds of bang</h3>
     <p class="lede say">Hartnoll's universe and Turok's start in different ways. In Turok's, all three directions of space open together from a point. In an epoch of Hartnoll's billiard, one direction is stretched without limit
     as you go back to the bang while the other two close, and the bang is a line rather than a point. Turok's free-boundary condition separates them: a certain rate, one for each direction, has to die away at the bang.</p>
     <div class="controls"><div class="ctl"><label for="fu">the billiard's epoch u = <b id="fuv"></b></label><input id="fu" type="range" min="1" max="5" step="0.05" value="2"></div></div>
@@ -127,7 +143,7 @@ REC = r'''
   </div>
 
   <div class="fig" id="hole-f">
-    <h3>8. The black mirror</h3>
+    <h3>9. The black mirror</h3>
     <p class="lede say">Turok's black hole has no inside. Walk toward the horizon and space narrows to a throat; walk on and it opens again into a copy of the outside. The rate at which a clock there ticks, seen from far away, falls to
     zero at the throat and comes out with the opposite sign, just as the scale factor does at the bang.</p>
     <div class="controls"><div class="ctl"><label for="hs">distance from the throat σ = <b id="hsv"></b></label><input id="hs" type="range" min="0" max="7" step="any" value="4"></div><button type="button" class="btn" id="hsb">walk away</button></div>
@@ -138,7 +154,7 @@ REC = r'''
   </div>
 
   <div class="fig" id="ray-f">
-    <h3>9. Why 36 extra fields</h3>
+    <h3>10. Why 36 extra fields</h3>
     <p class="lede say">Every quantum field shakes even in empty space, and the shaking feeds back on gravity in three sums. Matter particles pull the first sum down, light and the other forces push it up, and with the known particles alone
     none of the three is zero. Turok's extra scalars are what is needed to cancel all three at once, and with 12 force fields the count is forced: 48 matter fields, three generations of 16, and 36 scalars.</p>
     <div class="controls"><div class="ctl"><label for="rh">matter fields n½ = <b id="rhv"></b></label><input id="rh" type="range" min="0" max="96" step="1" value="48"></div>
@@ -151,7 +167,7 @@ REC = r'''
   </div>
 
   <div class="fig" id="ghost-f">
-    <h3>10. What a ghost is for</h3>
+    <h3>11. What a ghost is for</h3>
     <p class="lede say">Add a second, faster term to gravity's equation and the force carrier splits in two: the graviton, and a heavy partner that enters with a minus sign, the ghost. At long distance only the graviton is felt. At short
     distance the two nearly cancel, and what is left falls so fast that the infinities of quantum gravity are tamed. The minus sign is the price, and Turok's hidden parity is his way of paying it.</p>
     <div class="controls"><div class="ctl"><label for="gm">ghost mass M = <b id="gmv"></b></label><input id="gm" type="range" min="0" max="1.5" step="any" value="0.6"></div></div>
@@ -160,7 +176,7 @@ REC = r'''
     <p class="src">In Lean: 1/(k²(k² + M²)) = (1/M²)(1/k² − 1/(k² + M²)) ({{ghost_pole}}). The parity and the Born rule that go with the minus sign are picture 9.</p>
   </div>
   <div class="fig" id="field-f">
-    <h3>11. Turok's field in one plane: φ⁴, Ward identity, Krein index, Born rule</h3>
+    <h3>12. Turok's field in one plane: φ⁴, Ward identity, Krein index, Born rule</h3>
     <p class="lede say">Behind the ghost there is an ordinary field with two components, Ω and Υ (upsilon), and a φ⁴ interaction, ½λ²Ω²Υ². Everything Turok uses can be read off the plane of those two components. Its upright direction, T, is a normal
     particle. Its sideways direction, X, is the ghost: moving that way counts as negative.</p>
     <div class="controls"><div class="ctl"><label for="fs">shift the field: φ ↦ φ + c, c = <b id="fsv"></b></label><input id="fs" type="range" min="-1.2" max="1.2" step="any" value="0.45"></div>
@@ -408,4 +424,26 @@ on(['nq'], () => { const q = +$('nq').value, half = q % 1 !== 0, W = 480, H = 38
     <span>linked</span><b style="font-weight:400">any two of these circles exactly once. Their linking number is ${HAND > 0 ? '−1' : '1'}; in the mirror image it is ${HAND > 0 ? '1' : '−1'}</b><span>check</span><b style="font-weight:400">Gauss's integral added up over two of the curves drawn here gives ${LINK.toFixed(3).replace('-', '−')}</b></div>`; });
 const nudge = () => $('nq').dispatchEvent(new Event('input')), setHand = h => { HAND = h; $('hl').classList.toggle('on', h > 0); $('hr').classList.toggle('on', h < 0); relink(); nudge(); drawHopf(); };
 $('hl').addEventListener('click', () => setHand(1)); $('hr').addEventListener('click', () => setHand(-1)); $('hd').addEventListener('click', () => { DISC = !DISC; $('hd').classList.toggle('on', DISC); drawHopf(); }); ['hq', 'hy'].forEach(i => $(i).addEventListener('input', drawHopf)); setHand(1); player('hqb', 'hq', 9); onTheme(drawHopf);
+// ---- Gauss's integral of two closed curves: W and gaussLink of Deform.lean, summed over a grid; the steps in the first plot are counted from the crossings seen from above
+const blueLoop = (b, t) => [Math.cos(t) * (1 + .22 * b * Math.cos(3 * t)), Math.sin(t) * (1 - .3 * b * Math.cos(2 * t)), b * (.42 * Math.cos(3 * t) + .2 * Math.sin(2 * t))], orangeLoop = (x, u) => { const r = .72 + .2 * Math.cos(u); return [x + r * Math.cos(2 * u), .32 * Math.sin(u) + .1 * Math.sin(3 * u), r * Math.sin(2 * u)]; };
+const ring = (f, N, o = 0) => Array.from({length: N}, (_, i) => f(2 * Math.PI * (i + o) / N)), vel = (f, N, o = 0) => ring(t => { const h = 1e-5, a = f(t + h), b = f(t - h); return a.map((x, k) => (x - b[k]) / (2 * h)); }, N, o);
+const apart2 = (A, B) => { let m = 9; for (const p of A) for (const q of B) m = Math.min(m, (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2); return Math.sqrt(m); };
+function gaussSum(f, g){ const d = apart2(ring(f, 150), ring(g, 150)), N = Math.round(Math.max(120, Math.min(560, 26 / Math.max(d, .01)))), A = ring(f, N), dA = vel(f, N), B = ring(g, N, .5), dB = vel(g, N, .5), h = 2 * Math.PI / N, run = [0]; let s = 0;
+  for (let j = 0; j < N; j++){ const q = B[j], b = dB[j]; for (let i = 0; i < N; i++){ const p = A[i], a = dA[i], x = p[0] - q[0], y = p[1] - q[1], z = p[2] - q[2], n = Math.sqrt(x * x + y * y + z * z); s += (x * (a[1] * b[2] - a[2] * b[1]) - y * (a[0] * b[2] - a[2] * b[0]) + z * (a[0] * b[1] - a[1] * b[0])) / (n * n * n); } run.push(s * h * h / (4 * Math.PI)); } return {d, L: run[N], run}; }
+// half the signed crossings, seen along the third axis
+function crossings(A, B){ let s = 0; const n = A.length, m = B.length; for (let i = 0; i < n; i++){ const a = A[i], b = A[(i + 1) % n]; for (let j = 0; j < m; j++){ const c = B[j], d = B[(j + 1) % m], ux = b[0] - a[0], uy = b[1] - a[1], vx = d[0] - c[0], vy = d[1] - c[1], D = ux * vy - uy * vx; if (!D) continue; const wx = c[0] - a[0], wy = c[1] - a[1], p = (wx * vy - wy * vx) / D, q = (wx * uy - wy * ux) / D;
+    if (p >= 0 && p < 1 && q >= 0 && q < 1) s += Math.sign(D) * Math.sign(a[2] + p * (b[2] - a[2]) - c[2] - q * (d[2] - c[2])); } } return s / 2; }
+let STEPS = [], STEPB = -1;
+on(['gs', 'gb', 'gy'], () => { const x = +$('gs').value, b = +$('gb').value, f = t => blueLoop(b, t), g = u => orangeLoop(x, u); $('gsv').textContent = x.toFixed(2).replace('-', '−');
+  if (b !== STEPB){ STEPB = b; const A = ring(t => f(t + .0137), 130); STEPS = []; let last = null; for (let i = 0; i <= 170; i++){ const X = -2.6 + 5.2 * i / 170, k = crossings(A, ring(u => orangeLoop(X, u + .0071), 130)); if (last !== null && k !== last) STEPS.push([X - .0153, last], [X - .0153, k]); STEPS.push([X, k]); last = k; } }
+  const R = gaussSum(f, g), touch = R.d < .035, k = Math.round(R.L);
+  plot($('gp1'), {w: 480, h: 190, x: {min: -2.6, max: 2.6, label: 'where the orange loop is'}, y: {min: -2.6, max: 2.6, label: 'the total', ticks: [-2, -1, 0, 1, 2]}, aria: 'Gauss total against the position of the orange loop', series: [{pts: STEPS, line: true, r: 0, color: 'var(--ink)'}, {pts: [[x, Math.max(-2.5, Math.min(2.5, R.L)), touch ? 'the wires touch' : R.L.toFixed(4)]], r: 6.5, color: 'var(--s2)'}]});
+  const n = R.run.length - 1, lo = Math.min(-1, Math.floor(Math.min(...R.run))), hi = Math.max(1, Math.ceil(Math.max(...R.run))); plot($('gp2'), {w: 480, h: 190, x: {min: 0, max: 1, label: 'how far along the orange loop'}, y: {min: lo - .1, max: hi + .1, label: 'the total so far', ticks: Array.from({length: hi - lo + 1}, (_, i) => lo + i)}, aria: 'the total building up along the orange loop',
+    series: [{pts: [[0, k], [1, k]], line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: R.run.map((v, i) => [i / n, v]), line: true, r: 0, color: 'var(--s2)'}, {pts: [[1, R.L]], r: 5, color: 'var(--s2)'}]});
+  $('gf').dataset.v = touch ? '' : Math.abs(R.L - k).toExponential(1); $('gf').innerHTML = `<div class="kv"><span>Gauss's total</span><b>${touch ? 'the wires touch: the formula has no value here' : `${R.L.toFixed(5).replace('-', '−')}, that is ${String(k).replace('-', '−')}`}</b><span>what it says</span><b style="font-weight:400">${touch ? 'pull them apart and it is a whole number again' : k === 0 ? 'in all, the orange loop does not wind through the blue one' : `the orange loop winds through the blue one ${Math.abs(k) === 1 ? 'once' : 'twice'}`}</b>
+    <span>closest approach</span><b style="font-weight:400">${R.d.toFixed(3)}, with the blue loop about 2 across</b><span>check</span><b style="font-weight:400">${touch ? '' : `${n * n} pairs of points added up miss the whole number by ${ten(Math.abs(R.L - k))} at most. Counting the crossings gives the steps in the upper plot`}</b></div>`;
+  const cv = $('gc'), W = 900, H = 690; cv.width = W; cv.height = H; const c = cv.getContext('2d'), st = getComputedStyle(document.documentElement), col = n => toRgb(st.getPropertyValue('--' + n)), bg = col('panel'), yaw = +$('gy').value, cy = Math.cos(yaw), sy = Math.sin(yaw), ct = Math.cos(1.05), sn = Math.sin(1.05), K = 188, mix = (q, t) => `rgb(${q.map((v, i) => Math.round(t * v + (1 - t) * bg[i])).join()})`, V = p => { const X = cy * (p[0] - x / 2) - sy * p[1], Y = sy * (p[0] - x / 2) + cy * p[1]; return [W / 2 + K * X, H / 2 - K * (Y * ct + p[2] * sn), Y * sn - p[2] * ct]; }, seg = [];
+  for (const [F, cl] of [[f, col('s1')], [g, col('s2')]]){ const P = ring(F, 260).map(V); P.forEach((q, i) => { const r = P[(i + 1) % 260]; seg.push([(q[2] + r[2]) / 2, q, r, cl]); }); } seg.sort((a, b) => b[0] - a[0]);
+  for (const [z, a, b, cl] of seg){ const near = Math.max(0, Math.min(1, (2.4 - z) / 4.2)); for (const [cap, q, w] of [['butt', mix(bg, 1), 19], ['round', mix(cl, .5 + .5 * near), 7 + 4 * near]]){ c.lineCap = cap; c.strokeStyle = q; c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); } } });
+player('gsb', 'gs', 12); onTheme(() => $('gy').dispatchEvent(new Event('input')));
 '''

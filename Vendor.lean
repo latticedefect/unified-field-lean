@@ -15581,6 +15581,8 @@ import Vendor.Whole.Dec28.HopfLink.Stereo
 import Vendor.Whole.Dec28.HopfLink.Straight
 import Vendor.Whole.Dec28.HopfLink.GaussLink
 import Vendor.Whole.Dec28.HopfLink.LightLink
+import Vendor.Whole.Dec28.HopfLink.Monopole
+import Vendor.Whole.Dec28.HopfLink.WholeNumber
 import Vendor.Whole.Dec28.GhostField.GhostField
 import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
 import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin
