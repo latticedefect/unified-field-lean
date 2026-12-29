@@ -9174,3 +9174,42 @@ the toric code on the tree's torus is already a point of it.
 nondegeneracy and dimension statements, `eq_rowSpace_of_transverse`, the duality `orth_ham7`/`orth_sim7`, and `toric_two_logical`. Both distance
 bounds are attained. Not proved: the count `∏(2ⁱ + 1)` of all Lagrangians (only the big cell, `n ≤ 3`); the Pauli group, so "isotropic =
 commuting" is a reading; any role of the symplectic Grassmannian in six-dimensional amplitudes, which remains the paper's open question.
+
+## 298. The two moves of the cell defect are the two `D₄` of `E₈`, and the seed's two `Gr(3, 6)` halves are not, 2026-12-29
+
+Tom: "you should be also able to link it to the defects on the amplitudedron", "all of them agents now".
+Lean: `Vendor/Whole/Dec29/CodeSeam/{Halves, Seam}.lean`, `RH.CodeSeam`, 41 theorems with `#print axioms` (`Axioms.lean`), standard, no `sorry`.
+An agent wrote it; its statements and axioms were checked here.
+
+**Read before building.** `e8Moves`, `e8_cells_lose` (`AmplituhedronCodes/Defects`: the cell defect `exp(−7t⁴)` from the two disjoint moves
+`00001111`, `11110000` of the `E₈` code); `cA`, `rootB` (`Dec12/OpenaiErh/ConstructionE8`: `E₈` as Construction A of `RM(1, 3)`); `blockGen`,
+`constrA_blockGen_iff` (`Dec14/CodeLadder`); and the seam of `Dec26/GrassmannCluster/Seam`: `InD4D4`, `glueClass`, `glueClass_tri`,
+`glue_root_counts` (roots `48 + 64 + 64 + 64`), `A38`, `leftV`, `rightV`, `halves_D4` (each `Gr(3, 6)` half of the `Gr(3, 8)` seed has form
+`D₄`, the whole `E₈`). Also Lisi's triality `tri` (`Dec20/LisiTriality`) and the gluing map `J` (`Dec24/WittEight/D4Glue`). The tree had no
+code-level `rep₄ ⊕ rep₄` statement.
+
+- **Codes.** `rowCode_moves_eq`: the two moves span `rep₄ ⊕ rep₄` inside the `E₈` code (`moves_le_e8`). The class map `w ↦ (w₀ + w₁, w₀ + w₂)` has
+  kernel exactly that span and image all of `(ℤ/2)²` (`codeClass_eq_zero_iff`, `codeClass_surj`), so the quotient has four classes (`card_glueQuot`).
+- **Lattices.** `rep4_lattice`: Construction A of `{0000, 1111}` is `D₄` (det 4, 24 roots, `rep4_roots`). This uses `constrA_iso_half`,
+  Construction A with a certified basis when the form is not unimodular. **`moves_lattice`**: Construction A of the moves is `D₄ ⊕ D₄`, and
+  **`moves_relIndex`**: it has index 4 in `E₈`.
+- **The seam's glue is the code's glue.** `had x = (x₀ ± x₁, …, x₆ ± x₇)` is the tree's `J` (`had_eq_J`); it doubles the dot product and maps `cA`
+  onto the seam's doubled `E₈` (`inE8Dbl_iff_had`). It sends the moves' `D₄ ⊕ D₄` to the seam's `InD4D4` (`had_moves_iff`), and
+  **`glueClass_had`**: the seam's glue class is the code class mod 2. **`code_root_counts`**: the 240 roots split `48 / 64 / 64 / 64` by code
+  class. Triality acts on both sides: on the lattice (`triA`, order 3, `triA_cube`) and on the cells as the permutation `(1 3 2)(5 7 6)`
+  (`codeTri`). Each turns the glue `(a, b) ↦ (a + b, a)` (`codeClass_triA`, `codeTri_class`) and fixes both moves.
+- **The halves.** Each `Gr(3, 6)` half of the seed, taken alone, is a move's `D₄`: an isometry of `E₈` carries the left half onto a basis of the
+  first move's `D₄` (`left_half_to_move`, `seed_half_lattice`). But the seam couples the halves (`seam_not_orth`: `A38[left, right] ≠ 0`), and
+  **`halves_not_moves`**: no map preserving the dot product on `E₈` puts the left half in cells `0–3` and the right half in cells `4–7`.
+
+**What it teaches.** The defect bound and the cluster seam describe the same `E₈ ⊃ D₄ ⊕ D₄`, and the two descriptions differ in which pair of
+`D₄` they cut out. The cell defect's two disjoint moves cut `E₈` into two orthogonal `D₄`. They meet only through the glue `(ℤ/2)²`, whose
+four classes carry `48, 64, 64, 64` roots, and triality turns the three nonzero classes into one another. The cluster seam's two `Gr(3, 6)`
+halves are each a `D₄` too, but not orthogonal ones: the seam vertex is an inner product between them. So in the amplituhedron's
+`Gr(3, 8)` the seam is the coupling, and the defect's moves are the decoupled picture of the same lattice. The two pictures agree on each
+half and on the glue (`glueClass_had`), and Lean shows they cannot agree on both halves at once.
+
+**Triviality, and what it does not say.** The code statements and `rep4_roots` are finite kernel checks over 16 words and `5⁴` vectors.
+`code_root_counts` and `codeClass_triA` are the tree's seam theorems carried along `had`, and the new content is the bijection
+`inE8Dbl_iff_had` with `had_moves_iff`. Not proved: that the second move's `D₄` is the orthogonal complement of the image of the left half;
+that `had` agrees with the tree's `cAEquiv`, which is built by `Classical.choose`; that `triA` and `codeTri` agree up to `W(D₄) × W(D₄)`.

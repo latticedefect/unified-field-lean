@@ -1,0 +1,44 @@
+import Vendor.Whole.Dec29.CodeSeam.Halves
+import Vendor.Whole.Dec29.CodeSeam.Seam
+
+#print axioms RH.CodeSeam.rowCode_moves_eq_span
+#print axioms RH.CodeSeam.rowCode_moves_eq
+#print axioms RH.CodeSeam.moves_le_e8
+#print axioms RH.CodeSeam.codeClass_eq_zero_iff
+#print axioms RH.CodeSeam.codeClass_surj
+#print axioms RH.CodeSeam.card_glueQuot
+#print axioms RH.CodeSeam.constrA_iso_half
+#print axioms RH.CodeSeam.d4_det
+#print axioms RH.CodeSeam.rep4_lattice
+#print axioms RH.CodeSeam.mem_rep4_iff
+#print axioms RH.CodeSeam.rep4_roots
+#print axioms RH.CodeSeam.mem_moves_iff_blk
+#print axioms RH.CodeSeam.moves_lattice
+#print axioms RH.CodeSeam.had_eq_J
+#print axioms RH.CodeSeam.had_dot
+#print axioms RH.CodeSeam.mem_cA_iff
+#print axioms RH.CodeSeam.had_mem
+#print axioms RH.CodeSeam.mem_cA_of_had
+#print axioms RH.CodeSeam.inE8Dbl_iff_had
+#print axioms RH.CodeSeam.had_moves_iff
+#print axioms RH.CodeSeam.glueClass_had
+#print axioms RH.CodeSeam.moves_relIndex
+#print axioms RH.CodeSeam.ncard_class
+#print axioms RH.CodeSeam.code_root_counts
+#print axioms RH.CodeSeam.triA_dot
+#print axioms RH.CodeSeam.triA_cube
+#print axioms RH.CodeSeam.codeClass_triA
+#print axioms RH.CodeSeam.triA_moves
+#print axioms RH.CodeSeam.codeTri_ham
+#print axioms RH.CodeSeam.codeTri_class
+#print axioms RH.CodeSeam.codeTri_moves
+#print axioms RH.CodeSeam.seed_half_lattice
+#print axioms RH.CodeSeam.moves_seed_lattice
+#print axioms RH.CodeSeam.seedV_gram
+#print axioms RH.CodeSeam.seam_not_orth
+#print axioms RH.CodeSeam.swapG_dot
+#print axioms RH.CodeSeam.swapG_bij
+#print axioms RH.CodeSeam.left_half_to_move
+#print axioms RH.CodeSeam.right_vertex_glue
+#print axioms RH.CodeSeam.halves_not_moves
+#print axioms RH.CodeSeam.moves_are_halves

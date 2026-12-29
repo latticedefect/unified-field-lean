@@ -15830,3 +15830,6 @@ import Vendor.Whole.Dec29.SymplecticCodes.Steane
 import Vendor.Whole.Dec29.SymplecticCodes.Toric
 import Vendor.Whole.Dec29.SymplecticCodes.BigCell
 import Vendor.Whole.Dec29.SymplecticCodes.Axioms
+import Vendor.Whole.Dec29.CodeSeam.Halves
+import Vendor.Whole.Dec29.CodeSeam.Seam
+import Vendor.Whole.Dec29.CodeSeam.Axioms

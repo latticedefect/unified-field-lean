@@ -6691,3 +6691,15 @@ two logical qubits (`toric_two_logical`). And `Σ_a p_a = 0` in six dimensions i
 
 **What it says.** Orthogonal is classical, symplectic is quantum, and the doubling joins them exactly. Momentum conservation in six dimensions is
 the commuting condition of a stabilizer group.
+
+### 10.295 The 29th: the defect's two moves are the two `D₄` of `E₈`; the seed's halves are coupled
+
+Join 298. `Vendor/Whole/Dec29/CodeSeam/` (41 theorems, standard axioms; an agent's, checked here). The two moves of the cell defect span
+`rep₄ ⊕ rep₄` in the `E₈` code, with glue `(ℤ/2)²` (`rowCode_moves_eq`, `card_glueQuot`), and their lattice is `D₄ ⊕ D₄` of index 4 in `E₈`
+(`moves_lattice`, `moves_relIndex`). Under the tree's gluing map `J`, the code class is the cluster seam's glue class (`glueClass_had`). The roots
+split `48/64/64/64` (`code_root_counts`), and triality turns the glue on the lattice and on the cells alike (`codeClass_triA`, `codeTri_class`).
+Each `Gr(3, 6)` half of the seed is a move's `D₄` (`left_half_to_move`), but the seam couples them (`seam_not_orth`), and no isometry makes both
+halves the moves at once (`halves_not_moves`).
+
+**What it says.** The defect and the seam describe one `E₈ ⊃ D₄ ⊕ D₄`. The defect splits it into orthogonal halves, while the seam vertex is
+the inner product that couples them.
