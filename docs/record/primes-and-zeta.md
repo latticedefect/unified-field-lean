@@ -88,6 +88,18 @@ through von Koch's converse (`riemannHypothesis_of_numberFields`); `ℚ(i)` minu
 `|Σ_{n ≤ x} Λ(n) χ₄(n)| ≤ C √x log² x` (`prime_race_four`); and `ℚ(∛2)`, proved not Galois (`not_isGalois_cbrt2`), is
 covered (`psiBoundK_cbrt2`).
 
+## Mills' theorem, and the Riemann hypotheses as Formal Conjectures states them
+
+There is a real `A > 1` with `⌊A^{3^n}⌋` prime for every `n ≥ 1`, and a least such `A`, Mills' constant
+(`RH.FormalConjectures.mills_exists`, `mills_exists_least`). The input is the prime number theorem with square-root error, which the tree
+has from the Riemann hypothesis (`RH.PrimeErrors.theta_sharp`): it puts a prime between any two large consecutive cubes
+(`exists_prime_between_cubes`), and Mills' nested intervals do the rest. The value `1.3063778838…` is not proved here.
+
+Formal Conjectures' Riemann hypothesis and its GRH for primitive Dirichlet characters, every non-trivial zero on the line at every `s`, hold as
+stated there (`riemannHypothesis`, `generalized_riemann_hypothesis`); so do its weak Birch and Swinnerton-Dyer over `ℚ` (`weakBSD`, OpenAI's proof of
+that very declaration) and Hooley's hypothesis for every `a` (`hooleyHypothesis`), the input of Hooley's conditional proof of Artin's primitive root
+conjecture.
+
 ## Primes in arithmetic progressions with square-root error, from the tree's GRH, with one constant for every modulus
 
 There is one `C` such that for every modulus `Q`, every unit `a` mod `Q` and every `x ≥ 16`,

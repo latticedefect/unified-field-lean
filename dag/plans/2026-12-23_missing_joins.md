@@ -8846,3 +8846,37 @@ With the correlations `0.145`, `0.063`, `0.0314` at `11/25` (`cor_held`, `cor_on
 **What it is not.** `11/25` is strong coupling still; the crossover of SU(2) is near `β = 2.2`. The method has an end. With the correlation at its leading value `b/4` the same argument stops near `β = 1/2` (arithmetic, not Lean), so weak coupling needs another idea and not a sharper constant.
 
 **What it teaches.** The loss was in adding what does not add. The first order of the coupling acts on linear functions and the second on quadratic ones; a bound that takes the worst of each at once pays for a function that is both. The same holds of a plaquette: a function of two links costs two links.
+
+## 286. Formal Conjectures' RH, GRH, weak BSD, weak Hall, Hooley's hypothesis and Mills' theorem, from the tree, 2026-12-29
+
+Tom: "make all the connections make sure to sereach throughths I thohught we had mills constant".
+Lean: `Vendor/Whole/Dec29/FormalConjectures/{Millennium, Hall, Hooley, Mills, WeakBSD}.lean`, `RH.FormalConjectures`, standard axioms (each file ends with
+`#print axioms`).
+
+**Searched before building.** Mills' constant: no Lean, note, Sage or Python file on disk has it (searched by name, by `⌊A^{3^n}⌋`, by primes between
+cubes, Ingham, Caldwell, `1.3063`; OpenAI's `HeckeWeil/M/Gauss/Mills.lean` is the Gaussian Mills ratio). Its input was there: `RH.PrimeErrors.theta_sharp`,
+`|θ(x) − x| ≤ C √x log² x`, from RH through OpenAI's effective prime number theorem. GRH in the strip: `RH.FieldLines.Forms.primitiveDirichletLZerosOnLine`
+(grh-compact's reflection). Weak BSD: OpenAI's `WeakBSD.lean` is Formal Conjectures' file with the proof filled in, at the root name
+`WeierstrassCurve.Affine.Rat.weakBSD`. Hall: `RH.FourRows.hall_of_abc`. ERH in Formal Conjectures' form: `RH.ERHBridge.fc_of_openai`.
+
+- **`riemannHypothesis`**, **`weakBSD`**: identifications by name.
+- **`generalized_riemann_hypothesis`**: Formal Conjectures asks for every `s`, the tree had the strip. At `Re s ≥ 1` Mathlib's nonvanishing. At `Re s ≤ 0`
+  **`gammaFactor_eq_zero_of_re_nonpos`**: if the gamma factor did not vanish, `Λ(χ, s) = 0`, and the functional equation for the primitive `χ⁻¹`,
+  `Λ(χ⁻¹, 1 − s) = N^{s − ½} ε(χ⁻¹) Λ(χ, s)`, gives `L(χ⁻¹, 1 − s) = 0` at `Re(1 − s) ≥ 1`. No Gauss sum is needed, because the equation is used in the
+  direction where the root number multiplies the known zero. The poles of `Γ_ℝ(s)` or `Γ_ℝ(s + 1)` are exactly Formal Conjectures' trivial zeros.
+- **`weak_hall_conjecture`**: `|x| ≤ C₀ |x³ − y²|^{2+δ}` raised to `e = ½ − ε` with `δ = 1/e − 2`; for `ε ≥ ½` the exponent is `≤ 0`.
+- **`hooleyHypothesis`**: ERH at each Kummer field `ℚ(ζ_k, a^{1/k})`.
+- **`exists_prime_between_cubes`**: if `(N³, (N + 1)³ − 2]` had no prime, `θ` would agree at the two ends, and `3N² ≤ 2C √b log² b ≤ 1152 C b^{7/12}`
+  with `b ≈ N³`, against `3N² ≥ ¾ b^{2/3}`. **`mills_exists`**: Mills' nested intervals `[q_n^{3^{-n}}, (q_n + 1)^{3^{-n}})`. **`mills_exists_least`**:
+  every Mills number has `A³ ≥ 2`, and `⌊·⌋` is continuous from the right, so the infimum is a Mills number.
+
+**What it teaches.** Mills' formula is a statement about the error term of the primes and nothing else: any error `x^{θ}` with `θ < 2/3` puts a prime
+between consecutive cubes, and the Riemann hypothesis gives `θ = ½ + ε`. The same input with the tree's earlier exponent `4/5`
+(`SelbergZeros.ShortIntervalPrimes`) would only give fifth powers. And GRH on the whole line costs nothing beyond the strip: the functional equation,
+read from the side where the root number multiplies a zero, needs no information about the root number.
+
+**What is left.** The value of Mills' constant needs `theta_sharp` with an explicit `C` (Schoenfeld's `1/8π` form) and the first terms of the least
+sequence checked. Li's criterion and Weil positivity are proved in the tree in their own normalisation (`li_nonneg_iff_rh_vendored`,
+`P2MW.S_ConnesRZFrontier_weilPositive_iff_mathlib_RH`); Formal Conjectures' versions sum over zeros with positive imaginary part without multiplicity,
+so the bridge needs summability over that set and, for Li, one zero with `(1 − 1/ρ)ⁿ ≠ 1` at each `n` (the tree has Hardy's theorem,
+`Vendor/Nov05/Hardy.lean`, and the zero count `xi_zeroCount`). Artin's primitive root conjecture needs Hooley's theorem.

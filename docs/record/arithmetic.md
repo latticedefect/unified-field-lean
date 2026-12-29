@@ -304,7 +304,8 @@ is Erdős problem 393 (`erdos_393`), and with it `n!` is a product of two consec
 3-full (`full_pairs_finite`). The input is OpenAI's abc, with no hypothesis.
 
 The Fermat–Catalan conjecture, Darmon and Granville's finiteness and Beal's conjecture hold as the Formal Conjectures
-repository states them (`fermatCatalan`, `darmonGranville`, `beal`), from `RH.AbcRow` and OpenAI's Beal.
+repository states them (`fermatCatalan`, `darmonGranville`, `beal`), from `RH.AbcRow` and OpenAI's Beal. Its weak Hall conjecture,
+`|y² − x³| > C |x|^{1/2 − ε}`, holds too (`weak_hall_conjecture`, from `RH.FourRows.hall_of_abc`).
 
 ## The `L`-series of an elliptic curve, from its primes
 
