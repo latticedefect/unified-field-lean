@@ -6407,3 +6407,11 @@ Wilson's own weight at the passage coupling has curvature `P` (`peak_wilson`). W
 (`compression_of_slack`), and the hypothesis splits. One part is the compression along the family. The other is `WilsonDescent P`, at most
 `4P + 8 log P + 118` `Purer` steps at one coupling, which gives the uniform gap at `P` (`uniformGap_at_passage`). Together they give a box of bounded
 physical size and a gap for SU(2) (`physical_gap_of_compression`). Matching between scales is blind to the group; the confinement is at one coupling.
+
+### 10.266 The 29th: the Eisenstein −1 at every q
+
+`τ`'s tower identity holds with no hypothesis in weights 4 and 6 (`Sym²`, `Sym⁴`) and for every odd `Sym^k`, at every prime
+power (`RH.WeilES.towerSumK_two`, `towerSumK_four`, `towerSumK_odd`): the `−(q − 1)` is the Eisenstein class, from counting points
+on fibre products. FLT's weight-2 Eichler–Shimura relation turned out to hold by construction; `TowerLefschetz` is reduced, by
+theorems, to weight-12 Eichler–Shimura on a 2-dimensional Frobenius module, or to Deuring's count and the Eichler–Selberg
+trace formula, both named in standard form.

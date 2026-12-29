@@ -8044,3 +8044,35 @@ Lean: `Vendor/Whole/Dec29/TwistedTorus/{Waves, Doubling}.lean`, `RH.TwistedTorus
 **Triviality.** `Step` is not vacuous (`start`) and is false at a fixed length (`step_breaks`). If the length may change with `l` there is nothing to prove (`box_passes`). `DoublingStep` is not weaker than `PhysicalBox`: the way out uses only the last box; the steps are a way to it from a box that is proved. `coloured_light` is a bound on a product of `tanh²`; `light_flux` is a sum by parts.
 
 **What it teaches.** Two numbers tell the theory from light. The length: light, coloured or not, needs `a` to double with `l`. The price of the flux: for light it is the same at every size. Any proof of the step has to read how `a(β)` grows with `β`; an argument that works at a fixed `a` proves something false.
+
+## 258. `τ`'s tower identity in weights 4 and 6 at every prime power; `TowerLefschetz` reduced to the classical theorems, 2026-12-29
+
+Tom: "one on weight-12 Eichler–Shimura from FLT's weight-2 version". `Vendor/Whole/Dec29/WeilES/{EisensteinWeights,
+FourthMoment, TowerOne, EichlerShimura12, DeuringSelberg}.lean` (`RH.WeilES`, 93 declarations, standard, `weiles_axioms.log`;
+no port import, in `Vendor.lean`).
+
+**What was there.** FLT's `eichlerShimura_special_fibre_geom_level_unconditional` (weight 2). Read whole, it holds by
+construction: `heckeFibreGeomLevelUnconditional` is defined as `F + V` with `V` ℓ times a left inverse of `F`, so `F∘F − T∘F + ℓ =
+0` is `rw` and `abel`; its content, Kronecker's congruence, is a hypothesis in `RH.MixedEichlerShimura`. `RH.LefschetzTau`'s
+`lefschetz_tau`, `deuring_count`, `eichler_selberg_tau` and `RH.RankinPower.exact_balance`: kernel checks at `p ≤ 19` only.
+
+**In Lean.**
+- `towerSumK p n k` (the `Sym^k` Lefschetz sum; `k = 10` is `towerSum`); **`towerSumK_odd`** (0), **`towerSumK_two`** and
+  **`towerSumK_four`** (`−(pⁿ − 1)`), at every prime power with `p ≥ 5`: monic cubics and the shift `x ↦ x + s`, three distinct points
+  uniform, four distinct points `−q` by Lagrange interpolation and the tree's `jacobsthal`, so `Σ S⁴ = q(q − 1)(2q² − 3)`
+  (`sum_charSum_four`). `exact_balance` for `k = 1, …, 5, 7, 9, 11` now holds at every prime.
+- `towerSumK_one_eq_lefschetzSum` (Euler's criterion), **`towerSum_one_small`**: `TowerLefschetz` at `n = 1` for `5 ≤ p ≤ 19`.
+- `congruence_relation_formal`; `EichlerShimura12` (on a 2×2 Frobenius module: `T = F + V`, `VF = p¹¹`, `T = τ(p)`, `det F = p¹¹`),
+  `LefschetzH1`, **`towerLefschetz_of_eichlerShimura12`**, `eichlerShimura12_companion` (the module statement holds with no
+  point count, so it is not `TowerLefschetz` restated), `towerLefschetz_iff_eichlerShimura12`; `TowerShape`,
+  `towerLefschetz_iff_shape_and_one`, `towerLefschetz_of_shape_small`.
+- `DeuringCount`, `EichlerSelberg12` (standard form), **`towerOne_of_deuring_eichlerSelberg`** (every prime), both inputs
+  discharged at `p ≤ 19` from the kernel checks.
+
+**What it teaches.** The `−1` in `TowerLefschetz` is the Eisenstein class, and in weights 4 and 6, where there are no cusp
+forms, it is the whole answer at every `q`: it comes out of counting points on fibre products, and in weight 6 the one term
+that does not factor, four distinct points, is exactly `−q`. `τ` enters where the counting stops factoring (`k = 6, 8` need
+five and six points, which do not factor; `k = 10` carries `Δ`).
+
+**Open.** For every `p ≥ 5`: `EichlerShimura12 ∧ LefschetzH1` (route A; `LefschetzH1` is the port side, 252's trace route) or
+`TowerShape ∧ DeuringCount ∧ EichlerSelberg12` (route B). `k = 6, 8` at every `q`.
