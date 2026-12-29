@@ -23,6 +23,7 @@
 -- module Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean 86f8553763f893a1
 -- module Vendor/Whole/Dec29/CollatzKnot/Length.lean cc6ca64c3f2451ee
 -- module Vendor/Whole/Dec29/CollatzKnot/Minkowski.lean 4b1a774e75d10ef7
+-- module Vendor/Whole/Dec29/CollatzWindow/Boosts.lean c7463613689c2136
 -- module Vendor/Whole/Dec29/CollatzWindow/Escape.lean c060d58f5707126b
 -- module Vendor/Whole/Dec29/CollatzWindow/Interference.lean aac9bff6bf62c562
 -- module Vendor/Whole/Dec29/CollatzWindow/Million.lean 19052993f10b45f8
@@ -105,4 +106,10 @@
 'RH.CollatzWindow.ends_of_word' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.both_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.cycle_iff_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6525 MB, largest Lean process 2879 MB, 167 s compiling, done
+'RH.CollatzWindow.oddLorentz_sky' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.step_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.patGap_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.arrow_of_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.cycle_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.escape_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 12559 MB, largest Lean process 8528 MB, 8 s compiling, done

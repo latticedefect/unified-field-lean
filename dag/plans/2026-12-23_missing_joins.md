@@ -10057,3 +10057,21 @@ the factorisation through one wire; its tightness, `bell_attains`, has two sides
 checks that the price is not degenerate. The RH proof's own circuit is not priced here: `Resonance.Fork` multiplies signals and splits them
 by direction, it is not a circuit of `2 × 2` gates, and joining the two is open. Gates are any matrices, unitary or not, and nothing is said
 at the real place: `FlexPrice` asks for a nonarchimedean or trivial absolute value.
+
+## 328. The Collatz steps are Lorentz boosts: the corner is the summed null rotation, and the arrow of time is what a proof must use, 2026-12-29
+
+Tom: "the levels of the cycle might be relatvisistic", "prove it". `Vendor/Whole/Dec29/CollatzWindow/Boosts.lean`, `RH.CollatzWindow`, 26 theorems and 8 definitions, all with `#print axioms` (`Axioms.lean`), within the standard three, built under memguard.
+
+**What was there.** Penrose's sky (`RH.PenroseSky`): events as Hermitian matrices, `move_det`, the Möbius action `sky`, `boost z` with `boost_sky` (`w ↦ e^z w`). On the Collatz side `patStep`, `patGap`, `patOdd`, `patOdd_le`; `pattern_cycle_iff` and `pattern_conj_rat` (CycleLens); `heat_product` (281); `second_law_least` (300); `least_not_drops`; `escape_avoids_million`, `chargedTwist_million` (314); `winding_of_second_law` (309).
+
+**In Lean.**
+- `nullRot b` (`w ↦ w + b`), **`nullRot_sky`**, **`nullRot_det`**, **`sky_upper_mul`**. **`evenLorentz_sky`**: halving is `boost (log ½)`. **`oddLorentz_sky`**, **`oddLorentz_det`**: `(3w + 1)/2` is `nullRot (−1) · boost (log 3/2) · nullRot 1`, determinant one. **`oddLorentz_fixes_infinity`**, **`axes_ends`**: both fix the light ray `∞`; their axes end at `−1` and `0`. **`patStep_sky`**: every step of every pattern is one of the two.
+- **`step_order`**, **`step_commutator`**: `O E O⁻¹ E⁻¹ = (w ↦ w + 1/4)`, a pure null rotation.
+- **`patGap_ge`**: `S ≥ 3^m − 2^m`; **`sorted_gap`**: equality for the sorted word. `nullTurn ε K = S − (3^m − 2^m)`. **`patGap_swap`**: exchanging an odd letter at `j` with the even letter at `j + 1` adds `2^j 3^a` to `S` (`a` the odd letters after) and keeps `m`.
+- **`cycle_iff_nullTurn`**: for `3^m < 2^K`, the pattern closes on a whole number exactly when `2^K − 3^m ∣ W + 2^K − 2^m`.
+- **`past_sheet_minus_five`**, **`past_sheet_minus_seventeen`**: the charged patterns `110` and `11110111000` close on `−5` and `−17` (`D = −1`, `−139`; `S = 5`, `2363`; null rotation `0` and `304`). **`arrow_of_time`**: some charged pattern with `3^m > 2^K` has `D ∣ S`, and none with `3^m < 2^K` and at most 2965 odd steps does.
+- **`cycle_rapidity`**: around a cycle `K log 2 − m log 3 = Σ_odd log (1 + 1/(3x_i))`. **`cycle_levels`**: `Σ_odd 1/(3x_i + 1) ≤ K log 2 − m log 3 ≤ Σ_odd 1/(3x_i)`. **`escape_deficit`**: an orbit that never reaches 1 has a point `x > 10^6` from which its winding is at least `k (2 log 2/log 3 − 1 − C/x)` at every `k`, `C = 2 log 2/(3 (log 3)²) = 0.38286`.
+
+**What it teaches.** The two steps are boosts along two axes that meet at the light ray `∞`, the cusp. A word is a boost of rapidity `−Λ` about its loop point, and its corner `S` is the null rotation built up from the commutators, one quantum `2^j 3^a` per exchange; a cycle is a closed loop whose null rotation is integral. The light cone `Λ = 0` is never reached. On the sheet `Λ < 0` charged loops close (the negative-integer cycles), so the integrality of the null rotation is not a fact about charge, order or runs alone: a proof of the cycle half must use the time orientation `Λ > 0`. The levels behave as `γ²`: each odd level carries rapidity `≈ 1/(3x)`, a cycle's least level is of order `1/Λ` (`least_bracket`), and an escape stays within `C/x` of the light cone at level `x` (`γ²(1 − v) → ½`).
+
+**Triviality, and what it does not say.** §1 and §2 are `2 × 2` and affine computations; `patGap_ge`, `sorted_gap`, `patGap_swap` are inductions on the word; `cycle_iff_nullTurn` is `pattern_cycle_iff` with `S + D = W + 2^K − 2^m`; the past-sheet loops are evaluations; `cycle_rapidity` is the logarithm of `heat_product`; `escape_deficit` is `second_law_least` with `log (1 + t) ≤ t`. No range moves. **Not here:** that a charged loop on the future sheet never has integral null rotation (the charged twist above 2965 odd steps); `NoDivergence`.

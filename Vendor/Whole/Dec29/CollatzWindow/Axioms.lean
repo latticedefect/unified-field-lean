@@ -5,6 +5,7 @@ import Vendor.Whole.Dec29.CollatzWindow.Interference
 import Vendor.Whole.Dec29.CollatzWindow.Escape
 import Vendor.Whole.Dec29.CollatzWindow.Million
 import Vendor.Whole.Dec29.CollatzWindow.TwoThree
+import Vendor.Whole.Dec29.CollatzWindow.Boosts
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -124,3 +125,29 @@ import Vendor.Whole.Dec29.CollatzWindow.TwoThree
 #print axioms RH.CollatzWindow.readings_seven
 #print axioms RH.CollatzWindow.readings_27
 #print axioms RH.CollatzWindow.readings_one
+#print axioms RH.CollatzWindow.nullRot_det
+#print axioms RH.CollatzWindow.nullRot_sky
+#print axioms RH.CollatzWindow.sky_upper_mul
+#print axioms RH.CollatzWindow.evenLorentz_det
+#print axioms RH.CollatzWindow.evenLorentz_sky
+#print axioms RH.CollatzWindow.oddLorentz_det
+#print axioms RH.CollatzWindow.oddLorentz_sky
+#print axioms RH.CollatzWindow.oddLorentz_fixes_infinity
+#print axioms RH.CollatzWindow.axes_ends
+#print axioms RH.CollatzWindow.patStep_sky
+#print axioms RH.CollatzWindow.patStep_true_boost
+#print axioms RH.CollatzWindow.patStep_false_boost
+#print axioms RH.CollatzWindow.step_order
+#print axioms RH.CollatzWindow.step_commutator
+#print axioms RH.CollatzWindow.patOdd_mono'
+#print axioms RH.CollatzWindow.patGap_ge
+#print axioms RH.CollatzWindow.sorted_odd_gap
+#print axioms RH.CollatzWindow.sorted_gap
+#print axioms RH.CollatzWindow.patGap_swap
+#print axioms RH.CollatzWindow.cycle_iff_nullTurn
+#print axioms RH.CollatzWindow.past_sheet_minus_five
+#print axioms RH.CollatzWindow.past_sheet_minus_seventeen
+#print axioms RH.CollatzWindow.arrow_of_time
+#print axioms RH.CollatzWindow.cycle_rapidity
+#print axioms RH.CollatzWindow.cycle_levels
+#print axioms RH.CollatzWindow.escape_deficit

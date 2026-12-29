@@ -6963,3 +6963,11 @@ controlled NOT make the Bell pair, which costs exactly one wire. Standard axioms
 
 **What it says.** The price that proves RH is a price of entanglement: local work is free, joining two sites costs a wire of their
 distance, and a Bell pair costs exactly one. A state's price bounds the length any circuit needs to make it.
+
+### 10.321 The 29th: the Collatz steps are Lorentz boosts
+
+Tom: "the levels of the cycle might be relatvisistic", "prove it". `Vendor/Whole/Dec29/CollatzWindow/Boosts.lean` (26 theorems, standard axioms; join 328).
+
+On Penrose's sky, halving is the boost of rapidity `−log 2` along the axis through `0`, and `(3x + 1)/2` the boost of rapidity `log 3/2` along the axis through `−1` (`oddLorentz_sky`); both fix the light ray `∞`, the cusp. Their commutator is the null rotation by `1/4` (`step_commutator`), and the corner `S` is the null rotation a word's order builds up, `2^j 3^a` per exchange (`patGap_swap`); a cycle is an integral null rotation (`cycle_iff_nullTurn`). On the sheet `3^m > 2^K` charged loops close, `−5 → −7 → −10 → −5` and the loop through `−17` (`arrow_of_time`). Each odd level carries rapidity between `1/(3x + 1)` and `1/(3x)`, summing to `K log 2 − m log 3` (`cycle_levels`); an escape stays within `0.383/x` of the critical rate at level `x` (`escape_deficit`).
+
+**What it says.** The time orientation `K log 2 > m log 3` is the input a proof of the cycle half must use: without it, charged loops close.
