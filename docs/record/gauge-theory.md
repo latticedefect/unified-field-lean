@@ -111,6 +111,12 @@ least there can be (`rest_faces`, `rest_count`, `area_le`); with `q` even it lea
 field that is left is the one of the twisted torus, round which no colour can stand still (`RH.TwistedTorus.twisted_torus_gap`). What the sign
 costs at a finite coupling on large blocks is open.
 
+**Two crossed units.** With one unit through the planes `0, 1` and one through `2, 3` the flux cannot drain. On every block `(ℤ/L)⁴` the least
+twisted action lies between `2` and `π²` (`RH.Clog.clog_between`): a block never makes such a clog cheaper than one single site does (`point_le`,
+`unit_two`), and the steady flux in both sheets costs `2L⁴(1 − cos(π/L²)) < π²` (`both_price`). So its weight is at most `e^{−2β}` whatever the
+size (`clog_weight`). Computed, the least cost is `7.841`, `9.661`, `9.799` at the sides `2`, `3`, `4`, and on a long block the clog is a lump as
+wide as the short sides (`compute/crossed_flux.py`). That the cost tends to `π²`, and that such clogs make the gap, are open.
+
 **The continuum.** The gap in lattice units has to fall no faster than the spacing. That is a statement on one box, that its cost follows
 the running coupling (`RunBound`). With it there is a small box of fixed physical size, a gap in physical units on every large torus, and
 with ym_gap's door existence with a mass gap at SU(3) (`physicalBox_of_run`, `gap_in_units_su2`, `start_to_finish_su3`).

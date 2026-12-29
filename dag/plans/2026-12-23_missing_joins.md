@@ -9905,3 +9905,42 @@ Lean: `Vendor/Whole/Dec29/WeilWired/HurwitzOccurrence.lean`, `RH.WeilWired`, sta
 
 **What it teaches.** Between the Hurwitz quaternions and the Sato–Tate law there is now one statement, that the forms of level 2 occur in the
 cohomology of a variety; the Weil conjectures in every dimension are a theorem of the build.
+
+## 324. Two crossed units of flux: a clog that cannot drain costs between `2` and `π²` on every block, and on a long block it is a lump, 2026-12-29
+
+Tom: "Cross two glugs / Put units in two crossed sheets, where they can't drain, and find what the clog costs".
+Lean: `Vendor/Whole/Dec29/FractalFabric/{Clog, ClogCost}.lean`, `RH.Clog`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of both. Not checked by a second reader. The blocks are floating point (`compute/crossed_flux.py`), not Lean.
+
+**What was there**, used by name. With one unit through the planes `0, 1` and one through `2, 3` 't Hooft's form is odd and the twisted action of SU(2) stays above some `δ > 0` on each block (`RH.TwinObjects.hard_floor`, `flat_iff`, `eater_soft`), by compactness: `δ` is not known and may fall with `L`. The weights that follow (`twistedZ_hard_le`, `twistedZ_le`, `le_twistedZ_soft`). The lines of a field and the signs of its sheets (`line`, `steps`, `twBit`, `RH.GlugRest.sheetSum`). On disk and not in the build: a floor `4/3` for every odd twist on one single site (`intake/raw/plans_2026-12-18/seth_wilson_notes/…/Twist/AllHardTwistsFloor.lean`).
+
+**What it costs** (computed; the action is the sum over faces of `1 −` half trace, to be multiplied by `β`):
+
+| block | steady in both sheets | the least found |
+|---|---|---|
+| one site | `4` | `2.0000` |
+| `2⁴` | `9.373` | `7.841` |
+| `3⁴` | `9.770` | `9.661` |
+| `4⁴` | `9.838` | `9.799` |
+| `3³ × 6`, `3³ × 12` | `12.2`, `20.8` | `9.275`, `9.252` |
+| `4³ × 12` | `16.4` | `9.553` |
+
+It closes in on `π² = 9.870`, the cost of half a unit of topological charge (known in the continuum, 't Hooft; from memory).
+
+**Its shape.** On a block with four like sides it is spread out: at side `4` the fullest site holds `1.19` of the mean. On a long block it gathers: nearly nine tenths of it lie in three slices of the long side when the short sides are `3`, in four when they are `4`, and it is the same lump at nearly the same cost when the long side is doubled. Its width is about that of the short sides. So a clog is a lump where a single unit is not (§321).
+
+**Proved, for every side `L`.**
+- **`sheet_le`**: the two lines round a sheet commute, up to the sign of the sheet, to within the sum of the distances of its faces from their signs.
+- **`point_le`**: so for any signs and any field on `(ℤ/L)⁴` the four lines through a site are a field on one single site, and in the mean over the sites it costs at most what the field costs. **`floor_of_point`**: a floor on one site is a floor on every block.
+- **`unit_two`**, **`clog_floor`**: on one site two crossed units cost at least `2`, so at least `2` on every block. The value `2` is attained on one site.
+- **`both_price`**, **`clog_ceiling`**: the steady flux in both sheets costs `2L⁴(1 − cos(π/L²)) < π²`. **`clog_between`**: the least cost lies between `2` and `π²` at every size.
+- **`clog_weight`**, **`clog_rare`**: at the coupling `β` the partition function of the clog is at most `e^{−2β}` on every block and at least `m e^{−π²β}`. Against no flux it is at most `C e^{−(2−ε)β}`. For a single unit there is no such cost (`le_twistedZ_soft`).
+
+**What the cost means.** It does not depend on the size: a clog costs the same small or large, which is what "fractally invariant" asks of it. What changes with the size is the coupling. With the price `π²β` and the known fall of `β` at a doubling the weight of a clog grows by `2^{11/3}` (**`doubling`**), while a given volume holds `2⁴` times fewer blocks of twice the side. So clogs of twice the size are `2^{−1/3}`, four fifths, as many: nearly the same number at every size. The `4` is the four directions a clog can be moved in, and the `1/3` is the screening of the cell of `Gr(2, 4)`, the `4 − 1/3` of §153 and §316. They get denser with the size until `β` has fallen to order one and they touch. That is the size where the fabric clogs, and in Tom's picture the size of the mass.
+
+**What it is not.**
+- Not that the least cost tends to `π²`: computed, not proved. The proved floor is `2`.
+- Not a density of clogs. The count at a doubling uses the price at leading order and the known running; neither the running nor the numbers in front are in Lean.
+- Not that clogs make the gap. That fractional charges of this kind confine is a proposal in the literature (from memory: 't Hooft; González-Arroyo and coworkers), and **open**.
+- `L⁴` only in Lean; the long blocks are computed.
+
+**Triviality.** `point_le` is Stokes on a sheet with the triangle inequality, then the inequality of Cauchy and Schwarz over `L²` faces against the `L²` sheets a site can lie on: the two powers of `L` cancel because the block has four dimensions.

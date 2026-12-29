@@ -9691,6 +9691,8 @@ Vendor.Whole.Dec29.FormalConjectures.Mills	ec5be223f8f4e8093f7388382cfad52bc8897
 Vendor.Whole.Dec29.FormalConjectures.WeakBSD	81556eb12f35109209d6f9d7f7c00e009ab84e30	1
 Vendor.Whole.Dec29.FormalConjectures.WeilCriterion	11f6d3ca26749471249fd6026547ec1774a1d585	11
 Vendor.Whole.Dec29.FractalFabric.Cell	db6a64495677cb1721d933b2a7eedd649907cff6	24
+Vendor.Whole.Dec29.FractalFabric.Clog	fc31ee76f84caece80814f9a7dc6f97343a02e99	28
+Vendor.Whole.Dec29.FractalFabric.ClogCost	b1ea5db773642ce61b81c2e8648eb8be77a4f90f	10
 Vendor.Whole.Dec29.FractalFabric.Count	b4dc2cfe92367b688643835d5fa2803f4efd48d0	15
 Vendor.Whole.Dec29.FractalFabric.Drain	ed158c5489215b8acaab4d1278eb59f6a884b079	14
 Vendor.Whole.Dec29.FractalFabric.Forget	4e10e5e9620b392b5662d57685d1a60267731421	17

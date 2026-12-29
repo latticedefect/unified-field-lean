@@ -36,12 +36,14 @@
 -- module Vendor/Whole/Dec28/OneTorusChain/ChainSU3.lean 6232a46f89549d7c
 -- module Vendor/Whole/Dec28/OneTorusChain/Family.lean cc6b97cf2ecbdd85
 -- module Vendor/Whole/Dec29/FractalFabric/Cell.lean 1759a4e62d0000d4
+-- module Vendor/Whole/Dec29/FractalFabric/Clog.lean 89e5fa4b310c7cc2
+-- module Vendor/Whole/Dec29/FractalFabric/ClogCost.lean 9c1d3d5f6cd50bd7
 -- module Vendor/Whole/Dec29/FractalFabric/Count.lean fdb22017d1c08dc8
 -- module Vendor/Whole/Dec29/FractalFabric/Forget.lean c523054ede5cd2e7
 -- module Vendor/Whole/Dec29/FractalFabric/GiveBack.lean a3cf95157f844032
 -- module Vendor/Whole/Dec29/FractalFabric/Grid.lean aefbdb77f481455a
 -- module Vendor/Whole/Dec29/FractalFabric/Ring.lean 5a6f3a0b586e3132
--- module Vendor/Whole/Dec29/FractalFabric/Settle.lean af9ec374d1fdc693
+-- module Vendor/Whole/Dec29/FractalFabric/Settle.lean 36ba3073a5875d44
 -- module Vendor/Whole/Dec29/FractalFabric/Walls.lean ef7e23b6afec0580
 -- module Vendor/Whole/Dec29/FractalFabric/Words.lean 5844064d22957922
 -- module Vendor/Whole/Dec29/GapStrip/Lattice.lean b1caaddad6a18dff
@@ -99,6 +101,11 @@
 'RH.GlugRest.rest_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GlugRest.area_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GlugRest.light_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Clog.clog_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Clog.floor_of_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Clog.clog_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Clog.both_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Clog.clog_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.noZeros_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.mix_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.strip_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -210,4 +217,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 21500 MB, largest Lean process 5706 MB, 3 s compiling, done
+memguard: lowest available 16606 MB, largest Lean process 5788 MB, 3 s compiling, done
