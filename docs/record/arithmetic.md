@@ -30,7 +30,9 @@ In chemistry, Hohenberg and Kohn's theorem says the density of the electrons fix
 has a density, and the densities of the primes fix an odd Hecke wave that satisfies Ramanujan's bound at every prime
 (`RH.DensityFunctional.hohenberg_kohn`); the `L`-function of such a wave is, for `σ > 1`, `ζ(2σ)` times one functional
 of them (`wave_functional`); and the rank of an elliptic curve over ℚ is minus the residue, at the centre, of the
-excess of its densities, with no hypothesis (`rank_density_curve_unconditional`).
+excess of its densities, with no hypothesis (`rank_density_curve_unconditional`). As stated that theorem says only that
+some sequence of densities has this residue; that the sequence is the curve's own, its Frobenius traces at all but finitely
+many primes, is `exists_presentation`, from which it is proved.
 
 **The density, the chemical potential and the fabric's hole are one formula** (`RH.DensityFabric`): the density of a
 prime is the tree's charged gas at the imaginary potential `i(θ − θ_p)` (`density_pairZ`, `density_charge`), and it is

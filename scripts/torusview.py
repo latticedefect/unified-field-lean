@@ -205,8 +205,7 @@ input[type=range]{width:200px}
 <section id="open"><h2>Not proved</h2>
 <div class="card"><ul style="margin:0;padding-left:18px">
   <li>Four dimensions. The gauge theory here is two-dimensional, on a torus; nothing about the mass gap.</li>
-  <li>The SU(3) lattice. The SU(3) torus is defined by its heat-kernel sum over irreps; the lattice measure and its continuum limit are
-    in Lean for SU(2) only. SU(N) for N ≥ 4 is not done.</li>
+  <li>The SU(3) lattice. The SU(3) torus is defined by its heat-kernel sum over irreps; the lattice measure and its continuum limit are in Lean for SU(2), for SO(3) as the mean of its two flux sectors (<code>tendsto_latticeSO3</code>), and for U(1) as a sum over charges (<code>lattice_light</code>), and not for SU(3). SU(N) for N ≥ 4 is not done.</li>
   <li>ζ from the prime tori alone. The area transform integrates over all areas, not over the areas <span class="mono">(log p)²/24</span>.</li>
   <li>The angle between two primes' directions in OpenAI's Euclidean placement: products of holes do not see it (<code>width_product_holes</code>); one
     bit shared by three horizons would fix it (<code>width_shared_bit</code>), and no arithmetic value of that cost is in the record.</li>

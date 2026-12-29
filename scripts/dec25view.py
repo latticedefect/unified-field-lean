@@ -586,8 +586,7 @@ the way back: the tree bounds both of Wilson's partition functions, with the flu
 their ratio.</p>
 <p><b>On the arithmetic side, three proofs land on three lines, and one hard problem becomes a difference of two lattices.</b> The zeta
 function of an elliptic curve, built from its point counts, has its zeros on <span class="mono">Re s = ½</span> and <span class="mono">3/2</span>
-(Alpöge's Riemann hypothesis, twice) and its poles on <span class="mono">Re s = 1</span> (OpenAI's), the pole at <span class="mono">s = 1</span> of
-order rank + 1. Whether <i>n</i> is the area of a rational right triangle is <span class="mono">L(E_n, 1) = 0</span>, a theorem, and Tunnell's
+(Alpöge's Riemann hypothesis, twice) and its poles right of <span class="mono">0</span> on <span class="mono">Re s = 1</span> (OpenAI's), the one at <span class="mono">s = 1</span> of order rank + 1, but for a simple pole at <span class="mono">s = 2</span>. Whether <i>n</i> is the area of a rational right triangle is <span class="mono">L(E_n, 1) = 0</span>, a theorem, and Tunnell's
 count reads it off two lattices of one genus, as the gap at rank 16 is read off <span class="mono">E₈ ⊕ E₈</span> and <span class="mono">D₁₆⁺</span>.</p>
 <p><b>And abc holds over every number field.</b> Alpöge's proof, his project 05, compiles here whole, 2,254 modules: abc over number fields of
 every degree, uniform in the discriminant (<code>uniformImpl</code>). With it every minimal elliptic curve <span class="mono">y² = x³ + Ax + B</span>
@@ -646,8 +645,7 @@ diffusion absorbs it, is from Alpöge and Buckmaster's Navier–Stokes paper; no
 (<code>mkStep = convW ∘ convW ∘ powW</code>). It flattens the weight. The gap's criterion asks its floor to be above <span class="mono">13/15</span> of its peak
 (<code>Entered</code>; then a gap uniform in the volume, <code>mk_uniformGapW</code>); once the least value is above <span class="mono">1 − y/1152</span>
 a wrapped plane of flux costs <span class="mono">y^{L²}</span> on every side (<code>blocked_flux_area</code>, with <span class="mono">sheetBase = 576</span>).
-Lean proves that both happen from every <span class="mono">β</span> (<code>mk_reaches</code>); its own count of the steps is exponential in
-<span class="mono">β</span>. The curve here is computed in your browser from the definition, by the character expansion of <span class="mono">SU(2)</span>
+Lean proves that both happen from every <span class="mono">β</span> (<code>mk_reaches</code>); since 28 December also that for <span class="mono">β ≥ 1</span> at most <span class="mono">4β + 8 log β + 36</span> steps reach the region of the gap (<code>steps_sharp</code>). The curve here is computed in your browser from the definition, by the character expansion of <span class="mono">SU(2)</span>
 on 400 angles and 60 spins: an illustration, not a receipt. It needs about <span class="mono">4β</span> doublings, which is
 <span class="mono">32β/C</span> with <span class="mono">C = 8</span>, the count <code>blocked_length_unbounded</code> compares with asymptotic freedom: there
 <span class="mono">a · 2^{32β/C} → ∞</span>, so a comparison that loses a bounded amount over these doublings gives a gap of the lattice at each
@@ -665,11 +663,9 @@ magnetic energy below the vacuum's by more than a set margin (<code>uniformGap_o
 <div class="card" style="margin-top:14px"><h3>The one doubling is no easier than the gap</h3>
 <p class="note" style="margin:0">At one coupling, one doubling with some factor at every step down to strong coupling holds exactly when Wilson's
 theory and every blocked theory on the way have a gap uniform in the volume (<code>clauses_iff_gaps</code>, <code>one_coupling_iff_gaps</code>): what
-<code>OneStepAbove</code>, <code>MoveRateAbove</code> and <code>MoveBoundAbove</code> add is one constant for all couplings. Up to
-<span class="mono">β = 2/5</span> they hold (<code>oneStep_upto_two_fifths</code>, <code>moveRate_upto_two_fifths</code>). Where the masses of the blocked
+<code>OneStepAbove</code> and <code>MoveRateAbove</code> add is one constant for all couplings. Up to <span class="mono">β = 2/5</span> these two hold (<code>oneStep_upto_two_fifths</code>, <code>moveRate_upto_two_fifths</code>). <code>MoveBoundAbove</code> asks more, the linear bound at every point of every path. Where the masses of the blocked
 theories exist, <code>MoveRateAbove</code> is the law <span class="mono">f μ_{i+1} ≤ 2 μ_i</span> with factors shared by all couplings
-(<code>moveRateAbove_iff_masses</code>); with factors allowed to depend on the coupling it is exactly a lower bound <span class="mono">c 2^{−K}</span> on
-Wilson's mass (<code>ownLaw_iff</code>). In two dimensions every doubling is exact with factor one (<code>doubling2D_iff</code>, <code>chain2D_iff</code>): the
+(<code>moveRateAbove_iff_masses</code>); with factors allowed to depend on the coupling it is exactly a lower bound <span class="mono">c 2^{−K}</span> on Wilson's mass together with positive masses for the blocked theories in between (<code>ownLaw_iff</code>). In two dimensions every doubling is exact with factor one (<code>doubling2D_iff</code>, <code>chain2D_iff</code>): the
 middle link of a coarse bond lies on two plaquettes, so integrating it out is a convolution; in four it lies on six. At the uniform end the vacuum pays
 nothing at first order (<code>sum_moveE_one</code>), and first order with convexity does not bound the ratio (<code>first_order_and_convexity_do_not_suffice</code>,
 two-point kernels).</p></div>
@@ -710,7 +706,7 @@ question. A coarse plaquette, whose sides are whole lines, is seen with nothing 
 carried to the coarse lattice or put on the walls of the block.</p>
 <p class="note"><b>The glued plaquettes are a hole.</b> A Myers–Perry hole in <span class="mono">2n + 2</span> dimensions turns in <span class="mono">n</span> planes; read the plane
 <span class="mono">i</span> at the horizon <span class="mono">r</span> as the SU(2) plaquette <span class="mono">Uᵢ = (r + i aᵢ)/√(r² + aᵢ²)</span>. Then, for any spins, the metric's
-own surface gravity is <span class="mono">κr + ½ = Σ(½tr Uᵢ)²</span>, the area over the unit sphere's is <span class="mono">∏(½tr Uᵢ)⁻²</span>, and each plane turns at
+own surface gravity is <span class="mono">κr + ½ = Σ(½tr Uᵢ)²</span>, the area over that of the round sphere of radius <span class="mono">r</span> is <span class="mono">∏(½tr Uᵢ)⁻²</span>, and each plane turns at
 <span class="mono">rΩᵢ = −(½tr Uᵢ)c₁(Uᵢ)</span> (<code>temperature_is_plaquettes</code>, <code>area_is_plaquettes</code>, <code>rate_is_plaquette</code>). Gluing on one more
 plaquette adds two dimensions; any <span class="mono">n</span> plaquettes of positive trace are such a hole; the logarithm of the area is Wilson's action to leading
 order (<code>glue_plane</code>, <code>every_glue_is_a_hole</code>, <code>area_is_action</code>). At a link of the <span class="mono">d</span>-dimensional lattice
@@ -724,17 +720,17 @@ the square of the turned current that is still seen, over <span class="mono">6β
 If nothing is removed, the turned current averages to zero at every unseen link (<code>still_only_if_commuting</code>). At one link the inequality closes on itself, so the
 drop is at least <span class="mono">m²/(18 + 6/β)</span>, <span class="mono">1/73</span> from <span class="mono">β = 256</span> on every lattice, up from
 <span class="mono">1/400</span> (<code>linkDrop_ge_sq</code>, <code>linkDrop_uniform</code>). At larger spacings a move of many links needs the colour frames of its sites to agree,
-which in a gauge field they do not: no drop of a fixed size at every scale follows yet.</p>
+which in a gauge field they do not. Since 27 December a twist on the wall of a block loses a fixed amount at each of the first <span class="mono">½ log₂ β</span> doublings (<code>one_twist</code>, <code>slip_every</code>); open is a floor that lasts for of the size <span class="mono">β</span> of them.</p>
 <p class="note"><b>Many links in one colour.</b> Turning all links of one direction together, with colour frames taken from what is seen, removes at least the square of the
 turned current over <span class="mono">β</span> times the move's cost, and a plaquette pays only for the mismatch of the colours on its two turned links
 (<code>many_links</code>, <code>quad_form</code>, <code>edgeCost_aligned</code>). Along one line the frames agree exactly: a column of <span class="mono">n</span> links costs
 <span class="mono">4n + 2</span> plaquettes, not <span class="mono">6n</span>, and its drop is at least <span class="mono">m²n²/((4n + 2)(2n + 1 + 1/β))</span>, rising with
 <span class="mono">n</span> toward <span class="mono">m²/8</span> (<code>col_cost</code>, <code>columnDrop_ge</code>, <code>columnDrop_uniform</code>). In a sheet or a cube the frames
-disagree by the flux around loops: the obstruction is the field strength itself, small at weak coupling (computed, about <span class="mono">1.6/β</span> per plane; not proved).</p>
+disagree by the flux around loops: the obstruction is the field strength itself, small at weak coupling (at most <span class="mono">(12 + log β)/β</span> for a plaquette, <code>mean_sharp</code>; the value, about <span class="mono">1.6/β</span> per plane, is computed).</p>
 <p class="note"><b>Drops add.</b> Two links that share no plaquette, averaged with the others held, do not feel each other: their drops add exactly (<code>drops_add</code>). In a colour frame
 the other links carry, each link drops at least <span class="mono">m²/(18 + 6/β)</span> (<code>framed_link_ge</code>), so a column of <span class="mono">n</span> links drops at least
 <span class="mono">⌈n/2⌉</span> times that, growing without bound where one common turn levels off at <span class="mono">m²/8</span> (<code>columnDrop_grows</code>,
-<code>columnDrop_grows_uniform</code>: <span class="mono">⌈n/2⌉/73</span> from <span class="mono">β = 256</span>). The drop at the first scale is extensive; the next spacing is open.</p>
+<code>columnDrop_grows_uniform</code>: <span class="mono">⌈n/2⌉/73</span> from <span class="mono">β = 256</span>). The drop at the first scale is extensive.</p>
 <div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop linkDrop_ge meanPlaquette_ge half_le_meanPlaquette linkDrop_pos_uniform linkDrop_add gibbs_stein condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind drop_ge_square still_only_if_commuting linkDrop_ge_sq linkDrop_uniform many_links quad_form edgeCost_aligned col_cost column_fraction columnDrop_ge columnDrop_uniform drops_add framed_link_ge columnDrop_grows columnDrop_grows_uniform"></div></div></div>
 </section>
 
@@ -787,8 +783,7 @@ at a zero exactly when <span class="mono">Ξ′</span> vanishes there, and <span
 <p class="note">Hilbert and Pólya asked for an inner product in which such an operator is self-adjoint. Here the answer is exact at the level of eigenvalues: any
 Hermitian form, positive or indefinite, that makes <span class="mono">T</span> symmetric with no neutral eigenvector forces every zero real <i>and simple</i>, because a
 Jordan chain makes its eigenvector neutral (<code>real_and_simple</code>, <code>hilbertPolya</code>). With the Riemann hypothesis proved, the Hilbert–Pólya question for this
-operator is the question of simple zeros, and that is the arithmetic question of <span class="mono">ζ′(ρ) ≠ 0</span>; with the count of distinct zeros on the line, at
-least a third of the zeros in each window <span class="mono">T &lt; γ ≤ 2T</span> are eigenvalues with no Jordan chain (<code>third_chainFree</code>). The analytic content of
+operator is the question of simple zeros, and that is the arithmetic question of <span class="mono">ζ′(ρ) ≠ 0</span>; with the count of distinct zeros on the line, for every <span class="mono">ε &gt; 0</span> and all large <span class="mono">T</span> at least the share <span class="mono">1/3 − ε</span> of the zeros with <span class="mono">T &lt; γ ≤ 2T</span> are eigenvalues with no Jordan chain (<code>third_chainFree</code>). The analytic content of
 Laugesen's paper (closedness, compact resolvent, completeness) is in the domain and is not in Lean.</p>
 <p class="note">His Dirac operator is self-adjoint for an indefinite form, <span class="mono">[Y, Z]_J = ⟪J Y, Z⟫</span> with <span class="mono">J Y(x) = (v(−x), u(−x))</span>, and
 his eigenfunction <span class="mono">u = √F e^{iλx}</span>, <span class="mono">v = (i/u) ∫_{−∞}^x u²</span> has <span class="mono">[Y_λ, Y_λ]_J = −Ξ′(λ)</span> at every real zero: the integrand is
@@ -935,10 +930,9 @@ spinning hole the sky after one turn is the same sky zoomed by <span class="mono
 flow, and along the flow the universe never becomes less round (<code>isRicciFlow_still_iff</code>, <code>aniso_antitone</code>); positive curvature
 lasts less than <span class="mono">3/2R(0)</span> (<code>universe_life</code>). On its faces the flow is the Darboux–Halphen system, and the faces give
 <span class="mono">e₂, e₄, e₆, δ</span> with Ramanujan's identities: <span class="mono">e₄ = 0</span> exactly when the universe is round,
-<span class="mono">δ = 0</span> exactly when two sides are equal (<code>halphen_of_force</code>, <code>ramanujan_of_halphen</code>). Every uneven universe is,
-for its whole life, the universe of the theta functions read through one Möbius map of the time; the order of its sides never changes
+<span class="mono">δ = 0</span> exactly when two sides are equal (<code>halphen_of_force</code>, <code>ramanujan_of_halphen</code>). Every universe with three different sides is, for its whole life, the universe of the theta functions read through one Möbius map of the time; the order of its sides never changes
 (<code>every_universe_modular</code>, <code>ricci_flow_whole_life</code>, <code>order_kept</code>). Its faces make a triple <span class="mono">A + B = C</span>
-whose Frey curve has discriminant <span class="mono">δ</span>, Ramanujan's <span class="mono">Δ</span> for the theta universe (<code>delta_eq_frey</code>,
+whose Frey curve has discriminant <span class="mono">δ/64</span>, and for the theta universe <span class="mono">δ</span> is Ramanujan's <span class="mono">Δ</span> (<code>delta_eq_frey</code>,
 <code>theta_delta</code>); with the time as a fourth direction the space is Ricci-flat (<code>flow_ricci_flat</code>, <code>modular_ricci_flat</code>); and the
 squared sides solve Einstein's equations with the force reversed, the flow as Einstein in imaginary time (<code>flow_mixmasterAt</code>). Known in the
 literature: Halphen's system and its theta solution; new here, the joins to the tree's metric, its Frey curve and its Δ.</p><div class="stl" data-names="isRicciFlow_still_iff aniso_antitone universe_life halphen_of_force ramanujan_of_halphen modular_universe every_universe_modular ricci_flow_whole_life order_kept flow_ricci_flat modular_ricci_flat delta_eq_frey theta_delta flow_mixmasterAt gowdyTarget_ricciFlow target_expands_sphere_contracts kasner_lambda_scaled"></div></div><div class="card" style="margin-top:14px"><h3>Three layers, and a hole that is a time crystal</h3><p class="note" style="margin-top:0">With the faces <span class="mono">p, q, r</span> as the three layers of a stack, <span class="mono">F = p + ωq + ω²r</span>, the structure factor:
@@ -1005,7 +999,7 @@ is the law of the angles at one prime (<code>wave_heat</code>, <code>law_is_heat
 <p class="note">Jacobi's <span class="mono">θ₂⁴ + θ₄⁴ = θ₃⁴</span> has the form <span class="mono">a² + D² = M²</span>, <span class="mono">D = √(M² − a²)</span>. So a point
 <span class="mono">τ</span> of the upper half-plane is a hole, <span class="mono">M = θ₃²</span>, <span class="mono">a = θ₂²</span>, <span class="mono">D = θ₄²</span>, and doubling
 <span class="mono">τ</span> turns mass and spin into the two horizons: <span class="mono">M ± D</span> at <span class="mono">τ</span> are twice the mass and the spin at
-<span class="mono">2τ</span> (<code>doubling</code>). Every spinning hole has exactly one time <span class="mono">iy</span>, up to its size; the hole of mass
+<span class="mono">2τ</span> (<code>doubling</code>). Every spinning hole below extremality has exactly one time <span class="mono">iy</span>, up to its size; the hole of mass
 <span class="mono">r₊</span> and spin <span class="mono">r₋</span> has the time <span class="mono">2y</span>, the hole of spin <span class="mono">D</span> the time
 <span class="mono">1/y</span>; the time is 1 exactly where heat and spin turn at one rate, and at the time 2, <span class="mono">j = 66³</span> (<code>hole_time</code>,
 <code>time_doubles</code>, <code>time_flip</code>, <code>time_one_iff</code>, <code>corner_two</code>). Repeated, the step to half the two horizons takes the spin to 0 and the mass
@@ -1025,8 +1019,7 @@ integral alone. It is the reason in physics that the complex time of a hole lack
 inside which Penrose's process takes energy from the hole, is <span class="mono">π/agm(√(M² − a²), M)</span>, unchanged by the step to the two horizons, and the time
 of the hole is a ratio of two such integrals, <span class="mono">y = agm(D, M)/agm(a, M)</span> (<code>ergo_mean</code>, <code>ergo_mean_step</code>, <code>time_formula</code>,
 <code>time_from_ergo</code>). Penrose's process runs that time up: of two holes with one irreducible mass, the one with less spin has the later time
-(<code>penrose_process_time</code>). The cube root of the Weyl curvature over each horizon is such a mean, the two horizons' shapes add to one, and the irreducible mass
-is the mean over the latitudes of Penrose's complex distance <span class="mono">r₊ − i a cos θ</span> (<code>weyl_mean</code>, <code>meridian_shapes</code>,
+(<code>penrose_process_time</code>). The cube root of the Weyl curvature over each horizon is such a mean, the two horizons' shapes add to one, and twice the irreducible mass is the harmonic mean over the latitudes of Penrose's complex distance <span class="mono">r₊ − i a cos θ</span> (<code>weyl_mean</code>, <code>meridian_shapes</code>,
 <code>irreducible_is_mean</code>). An aeon of conformal cyclic cosmology with curvature <span class="mono">K &lt; 2</span> lasts the conformal time
 <span class="mono">π/agm(2, √(2 − K))</span>, which for <span class="mono">−2 &lt; K &lt; 2</span> is exactly the ergosurface integral of the hole of mass 2 and spin
 <span class="mono">√(2 + K)</span>; the flat aeon is the hole at the time 1, and <span class="mono">−K</span> has the time <span class="mono">1/y</span> (<code>aeon_life</code>,
@@ -1065,9 +1058,7 @@ not the deconfinement of quarks.</p><div class="stl" data-names="flip_zero flip_
 <section id="thresholds"><h2>Thresholds, and one lemma for three bodies</h2>
 <div class="card" style="margin-top:14px"><h3>A gap above zero, in five places</h3><p class="note" style="margin-top:0">A rational point of a scaling-minimal elliptic curve has height <span class="mono">0</span> or at least <span class="mono">c log H(E)</span>, one
 <span class="mono">c</span> for every curve (<code>canon_threshold</code>). A hyperbolic triangle group has area at least <span class="mono">π/21</span>, sharp at Klein's
-<span class="mono">(2, 3, 7)</span> (<code>groupArea_ge_klein</code>), and the same <span class="mono">1/42</span> gives Hurwitz's <span class="mono">84(g − 1)</span>, a floor
-on Selberg's identity term, and <span class="mono">4p − t² ≥ 3</span> for an endomorphism of prime degree (<code>degree_le_84</code>, <code>identityKernel_ge</code>,
-<code>endo_disc_ge_three</code>). The supersingular Hecke step has the energy gap <span class="mono">(√ℓ − 1)²/(ℓ + 1)</span> at every prime level, its graphs have
+<span class="mono">(2, 3, 7)</span> (<code>groupArea_ge_klein</code>), and the same <span class="mono">1/42</span> gives Hurwitz's <span class="mono">84(g − 1)</span> and a floor on Selberg's identity term (<code>degree_le_84</code>, <code>identityKernel_ge</code>). Another integrality, a whole trace and a degree that is not a square, gives <span class="mono">4p − t² ≥ 3</span> for an endomorphism of prime degree (<code>endo_disc_ge_three</code>). The supersingular Hecke step has the energy gap <span class="mono">(√ℓ − 1)²/(ℓ + 1)</span> at every prime level, its graphs have
 at least <span class="mono">(p − 1)/12</span> vertices, and a gap fixed per step leaves no continuum limit with anything but the vacuum
 (<code>brandt_energy_gap_every_level</code>, <code>card_ssPlaces_ge</code>, <code>brandt_excludes_continuum</code>, <code>gap_excludes_continuum</code>). One lemma serves
 the Brandt walk, the gravity lattice and Yang–Mills: the gap times the weight off the vacuum is at most the loss in one step, and for a positive step that
@@ -1085,7 +1076,7 @@ from the theorems' names; hover a bar for its statement.</p></div>
 <span class="mono">τ</span> at a prime forces <span class="mono">p ≡ −1 mod 2¹⁴</span> (<code>tau_zero_mod16384</code>); it comes from
 <span class="mono">2¹⁹ ∣ M(n)(τ(n) − F(n))</span> (<code>tauZ_kolberg_mod</code>). The same powers of 2 come from the Leech lattice: its shells split into the
 octad count and two sheets (<code>golayShell_sheets</code>), <span class="mono">τ(n) ≡ σ₁₁(n) − 600 C(n) mod 2¹¹</span> at odd <span class="mono">n</span>
-(<code>tau_octad_mod2048</code>), <span class="mono">τ(m)</span> is a count of tetrad vectors (<code>tau_tetrad</code>), and Kolberg's congruence is a statement about
+(<code>tau_octad_mod2048</code>), <span class="mono">τ(m)</span> is a signed count of tetrad vectors (<code>tau_tetrad</code>), and Kolberg's congruence is a statement about
 the shells (<code>kolberg705_iff_shells</code>).</p><div class="stl" data-names="kolberg705 tau_zero_mod16384 tauZ_kolberg_mod tau_octad_mod2048 golayShell_sheets tau_tetrad kolberg705_iff_shells"></div></div>
 <div class="row" style="margin-top:14px"><div class="card grow" style="min-width:420px"><h3>Lehmer is the centre of the band</h3><svg id="lturnsvg" viewBox="0 0 640 330"></svg>
 <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>the trace τ(p)/p^{11/2} of Δ's step at the prime p</span><span>dashed: the centre, a quarter turn, where τ(p) = 0</span>
@@ -1137,7 +1128,7 @@ the Matryoshkas (<code>cosmohedron_eq_convexHull</code>, <code>cosmohedron_faces
 points of space-time, so the poles are Penrose's light cone, and the propagator is one over twice it (<code>bracket_eq_interval</code>, <code>amp_eq_interval</code>).
 Every tree diagram is a bench of Penrose's lenses that turns every ray upside down, the triangulations are the whole points of the positive
 <span class="mono">Gr(2, n)</span> with unit boundary minors (Conway and Coxeter's friezes), and <span class="mono">n</span> equal lenses have power
-<span class="mono">2 − 2cos(π/n)</span>, at <span class="mono">n = 5</span> the tiles' <span class="mono">φ²</span> (<code>tri_bench</code>, <code>exists_unique_tri</code>,
+<span class="mono">2 − 2cos(π/n)</span>, at <span class="mono">n = 5</span> the power <span class="mono">1/φ²</span>, so that the focal length is the tiles' <span class="mono">φ²</span> (<code>tri_bench</code>, <code>exists_unique_tri</code>,
 <code>regular_bench</code>, <code>inflate_focal</code>).</p><div class="stl" data-names="faces_weight_eq_moment sum_nrm_sub_one_pow sum_nrm_sub_one_pow_six_form finrank_of_mem bracket_four_nonneg residue_tendsto cosmohedron_eq_convexHull cosmohedron_faces bracket_eq_interval amp_eq_interval tri_bench exists_unique_tri regular_bench inflate_focal"></div></div>
 <div class="row" style="margin-top:14px"><div class="card grow"><h3>Frobenius turns or scales every lens</h3>
 <div class="ctl"><label>prime p <select id="lp"><option>3</option><option>5</option><option>7</option><option>11</option><option>13</option><option>17</option><option>19</option><option>23</option><option>29</option><option>41</option><option>47</option><option>83</option><option selected>167</option></select></label></div>
@@ -1177,8 +1168,7 @@ pivots, the minors by the frieze's recursion.</p>
 of its bench (<code>row_det</code>), and taken <span class="mono">m</span> times around <span class="mono">(−1)^m</span>, with <span class="mono">m</span> negative squares
 (<code>lap_det</code>).</p><div class="stl" data-names="det_triMat row_det lap_det"></div></div>
 <div class="card" style="margin-top:14px"><p class="note" style="margin:0">For every chain of lenses whose ray never sits on the axis, the number of negative squares is the number of
-times the ray crosses the axis (<code>chain_index</code>, by Lagrange's completion of squares, <code>chain_ldl</code>; Jacobi and Sturm, the discrete Morse index, the Gouy phase); raising the
-powers can only lower it (<code>shift_antitone</code>), and on the row taken <span class="mono">m</span> times around it falls from <span class="mono">m</span> to <span class="mono">0</span>
+times the ray crosses the axis (<code>chain_index</code>, by Lagrange's completion of squares, <code>chain_ldl</code>; Jacobi and Sturm, the discrete Morse index, the Gouy phase); weakening every lens by the same amount can only lower it (<code>shift_antitone</code>), and on the row taken <span class="mono">m</span> times around it falls from <span class="mono">m</span> to <span class="mono">0</span>
 (<code>lap_index_moves</code>). The tree's five Frobenius lemmas are one rule (<code>sqrt_frob</code>, <code>fib_ranks_of_rule</code>, <code>hum167_of_rule</code>), with
 <span class="mono">√−2</span> split at <span class="mono">p ≡ 1, 3 (mod 8)</span> the statement it lacked (<code>sqrt_neg_two_split</code>).</p>
 <div class="stl" data-names="chain_ldl chain_index shift_antitone lap_index_moves mode_index sqrt_frob sqrt_neg_two_split fib_ranks_of_rule hum167_of_rule"></div></div></section>
@@ -1199,8 +1189,7 @@ made states grows at least like <span class="mono">1/(ħZ)</span> (<code>split_n
 animated, is on <a href="roots.html">Root I and Root II, in 3D</a>.</p></div>
 <div class="card" style="margin-top:14px"><h3>Two choices of the split, settled</h3><p class="note" style="margin-top:0">Tying the steep fields to the plain ones by exactly <span class="mono">1/√Z</span> leaves no data, with no hypothesis (<code>not_rootIISplitTied</code>), so the steep
 fields have to be a family of their own. The heat floor holds at one of finitely many small <span class="mono">ħ</span> for all large <span class="mono">n</span>
-(<code>split_heat_floor</code>), and from above the heat is at most of the size <span class="mono">(n + 1)²</span> (<code>split_heat_square</code>). Thermal states fall onto
-the lowest state below a fixed temperature, exponentially in the number of points, and at a fixed inverse temperature the entropy wins
+(<code>split_heat_floor</code>), and from above the heat is at most of the size <span class="mono">(n + 1)²</span> (<code>split_heat_square</code>). With <span class="mono">Z</span> bounded below, so not in Root II's window, at late times thermal states fall onto the lowest state below a fixed temperature, exponentially in the number of points; at a fixed inverse temperature and weak coupling the entropy wins
 (<code>thermal_collapse</code>, <code>thermal_weight_tendsto_one</code>).</p><div class="stl" data-names="not_rootIISplitTied split_heat_floor split_heat_square thermal_collapse thermal_weight_tendsto_one"></div></div>
 <div class="row" style="margin-top:14px"><div class="card grow" style="min-width:440px"><h3>Where the heat of the Gowdy lattice sits, and what a kick costs</h3>
 <svg id="sqsvg" viewBox="0 0 640 330"></svg>
@@ -1265,9 +1254,9 @@ censorship and the general Penrose inequality, which need Cauchy developments th
 with the Penrose inequality between the last two (<code>penrose_kerr_komar</code>). Censorship on the Kerr family holds exactly up to <span class="mono">J = M²</span>: light is
 trapped iff <span class="mono">a² &lt; M²</span>, past the bound the principal rays are complete through <span class="mono">r = 0</span>, and the extremal hole is not overspun
 (<code>kerr_censorship</code>). The Penrose inequality on equal-spin Myers–Perry (<code>mp_penrose</code>); locality on Gowdy universes (<code>bkl_locality_gowdy</code>); the
-Mixmaster billiard ergodic and mixing (<code>bs3_mixmaster</code>); Hilbert's sixth (i) with the central limit theorem and Birkhoff (<code>h6i_full</code>); the lattice gap and
-Wilson's area law on one range for every SU(N) (<code>gap_and_area_law</code>); Simon's BS5, two-dimensional rotors decaying at every coupling (<code>bs5_rotors</code>); approach to
-equilibrium for the Gauss map (<code>bs2B_gauss</code>). Two of the 42 are solved as stated, about a dozen on a named class.</p>
+Mixmaster billiard ergodic, and the Gauss map of its eras exponentially mixing (<code>bs3_mixmaster</code>); Hilbert's sixth (i) with the central limit theorem and Birkhoff (<code>h6i_full</code>); the lattice gap and
+Wilson's area law on one range for every SU(N) (<code>gap_and_area_law</code>); Simon's BS5, two-dimensional rotors of three or more components decaying at every coupling (<code>bs5_rotors</code>); approach to
+equilibrium for the Gauss map (<code>bs2B_gauss</code>). One part of each of two of the 42 is settled, H6(i), and BS14(B) given OpenAI's theorem, and about a dozen more on a named class.</p>
 <p class="note"><b>P15, spikes exist.</b> From Kasner, two exchanges of the torus cycles and two Gowdy-to-Ernst steps (<code>ernst_equations</code>) give a vacuum
 solution whose velocity tends to <span class="mono">v</span> at every point but one, and to <span class="mono">2 − v</span> there, the value before Taub's bounce
 (<code>spike_velocity</code>); the jump is in the hyperbolic speed, unchanged by every isometry and every relabelling (<code>speedSq_mob</code>, <code>spike_true</code>), while
@@ -1276,9 +1265,7 @@ locality theorem applies (<code>periodic_spike</code>). The spike narrows like <
 (<code>spike_not_uniform</code>).</p>
 <p class="note"><b>Ramanujan for the waves, against the unitarity of Bianchi IX.</b> Unitarity with the walls gives the strict first rung of Langlands' tower,
 <span class="mono">‖λ_p‖ &lt; p + 1</span>: the value <span class="mono">p + 1</span> is the vacuum's, and the Dirichlet walls exclude it (<code>lam_lt</code>, <code>vacuum_excluded</code>).
-Unitarity cannot climb: <span class="mono">λ = q + ½</span> passes the cover bound of every rung and breaks Ramanujan (<code>vacuum_every_rung_not_ramanujan</code>). Born
-positivity at every rung gives it (<code>rp_of_symPowBorn</code>; <code>symPowBorn_one</code> proved, the rest the existence of the symmetric-power state on
-<span class="mono">GL(k + 1)</span>). Ramanujan itself is not proved.</p>
+Unitarity cannot climb: for <span class="mono">q ≥ 3</span>, <span class="mono">λ = q + ½</span> passes the cover bound of every rung and breaks Ramanujan (<code>vacuum_every_rung_not_ramanujan</code>). Born positivity at every rung is Ramanujan itself, restated (<code>rp_of_symPowBorn</code>, <code>rp_iff_symPowBorn</code>); the first rung is proved (<code>symPowBorn_one</code>). Ramanujan itself is not proved.</p>
 <p class="note"><b>The waves as a ferromagnet.</b> The Hecke step joins each lattice to its <span class="mono">p + 1</span> sublattices with weight <span class="mono">+1</span>, so it keeps
 every positive function positive and puts the vacuum on top at <span class="mono">p + 1</span>, every wave strictly below (<code>heckeOp_real_nonneg</code>, <code>waves_ferromagnet</code>): the
 kind of coupling for which Lee–Yang puts the zeros on the circle. Alignment does not give <span class="mono">2√p</span>: two disjoint <span class="mono">K₄</span> are a ferromagnet with every
@@ -1298,7 +1285,7 @@ without hand and weigh the handed part by their roots, the Leech lattice least, 
 <code>never_balanced</code>, <code>hand_from_colours</code>): a universe is handed because its crystal is neither frozen nor balanced.
 <b>The time.</b> The clock <span class="mono">b/a</span> falls strictly from 1 to 0 and takes each value once; its rate is <span class="mono">−(2π/3) b(a³ − b³)/a²</span>, the hand; for Kerr holes
 more spin for the mass is more colour (<code>clock_bijOn</code>, <code>clock_rate</code>, <code>rate_is_hand</code>, <code>spin_is_colour</code>).
-<b>The gas.</b> Over all the times of the holes the share of no colour is <span class="mono">6Γ(s)u^{−s}ζ_{ℚ(ω)}(s)</span>, the partition function of the primes of <span class="mono">ℤ[ω]</span>;
+<b>The gas.</b> Over all the times of the holes the share of no colour is, for <span class="mono">Re s &gt; 1</span>, <span class="mono">6Γ(s)(2π/√3)^{−s}ζ_{ℚ(ω)}(s)</span>, the partition function of the primes of <span class="mono">ℤ[ω]</span>;
 the flip is <span class="mono">s ↦ 1 − s</span>, a silent tone between the walls has <span class="mono">Re s = ½</span>, and the colour enters only as <span class="mono">(3^s − 1)/2</span> (<code>gas</code>,
 <code>time_reversal</code>, <code>silent</code>, <code>colour_gas</code>). <b>Two corners.</b> That gas is the wave from the cusp, <span class="mono">E*(z, s)</span>, at the corner <span class="mono">ρ</span>, and the
 mass of the holes is the same wave at <span class="mono">i</span>, <span class="mono">4π^{−s}Γ(s)ζ(s)L(χ₄, s)</span>, the gas of <span class="mono">ℤ[i]</span>; Hartnoll and Yang's odd waves vanish at both

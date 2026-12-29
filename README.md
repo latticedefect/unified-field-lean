@@ -86,8 +86,9 @@ what we think it means, each kept apart from what is proved under it.
 - **Hysteresis measures a gap.** A black hole in anti-de Sitter space held at a temperature remembers its phase exactly on the band between Ramanujan's
   bound and the trivial eigenvalue (`RH.Hysteresis.band_eq`). [Its page](https://latticedefect.github.io/unified-field-lean/hysteresis.html)
 - **The rank of an elliptic curve is read off densities.** The densities at the primes determine a wave that satisfies Ramanujan's bound, as the density
-  of electrons determines a molecule, and the rank over ℚ is minus the residue of their excess (`RH.DensityFunctional.hohenberg_kohn`,
-  `rank_density_curve_unconditional`). [Its page](https://latticedefect.github.io/unified-field-lean/density.html)
+  of electrons determines a molecule, and for an elliptic curve over ℚ the excess of its densities has residue minus the rank
+  (`RH.DensityFunctional.hohenberg_kohn`, `exists_presentation`, `rank_density_curve_unconditional`).
+  [Its page](https://latticedefect.github.io/unified-field-lean/density.html)
 - **From every coupling the coarse gauge theory confines.** Double the lattice spacing often enough and the blocked SU(2) theory has a gap and an area
   law, whatever coupling it started from (`mk_uniformGapW`, `blocked_flux_area`). The comparison with the fine lattice is the open step.
   [Gauge theory](docs/record/gauge-theory.md)

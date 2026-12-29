@@ -440,8 +440,7 @@ def main():
   <p class="lede">The record uses the rung D in many places: the dimension of a lattice (Z², Z⁴, E8, E8², Leech), twice the weight of a
   modular form (k = D/2), the length of a code (2, 4, 8, 16, 24, 32), the fold of a Kerr hole (r₊/r₋ = D − 1) and the reflection
   w ↦ D/2 − w of RH.FoldOrbits.rungRefl. Here D is one number on one slider, moved continuously. Every panel below follows it. Where a
-  panel is a Lean statement it carries its status from Lean's output. Where it is a picture computed in the browser it says so. Your
-  hypothesis is that the motion is smooth and that it produces the Wick rotation and the swaps. The panels show what happens to each
+  panel is a Lean statement it carries its status from Lean's output. Where it is a picture computed in the browser it says so. The question is whether the motion is smooth and produces the Wick rotation and the swaps. The panels show what happens to each
   piece as D moves.</p>
 </section>
 <div class="dbar" id="dbar">
@@ -564,17 +563,16 @@ def main():
 
 <section id="brandt-s">
   <h2>The primes through the Brandt towers: curves, Kerr modes, codes and ζ</h2>
-  <p class="lede">The record has T₂ on the supersingular classes mod q for {len(B['levels'])} prime levels 11 ≤ q ≤ 293
+  <p class="lede">This page draws T₂ on the supersingular classes mod q at {len(B['levels'])} prime levels 11 ≤ q ≤ 293
   (RH.FillM8.tower_levels; the integers are checked again here). Each level is the curve X₀(q) of genus g = classes − 1. Its cusp eigenvalues λ
-  give the curve's zeta over F₂, Z(t) = ∏(1 − λt + 2t²)/((1 − t)(1 − 2t)), so the point counts N_r are computed on this page. RH for the
-  curve is |λ| ≤ 2√2, the record's Ramanujan certificates. Read through the sealed mode map (RH.KerrModeMap.hecke_eq_cos), λ = 2√2 cos(ω log 2)
+  give the curve's zeta over F₂, Z(t) = ∏(1 − λt + 2t²)/((1 − t)(1 − 2t)), so the point counts N_r are computed on this page. RH for the curve is |λ| ≤ 2√2, proved at every prime level (RH.PastExtremal.every_level_root); the certificates at these levels came first. Read through the sealed mode map (RH.KerrModeMap.hecke_eq_cos), λ = 2√2 cos(ω log 2)
   makes each eigenvalue a Kerr mode ω. It is real exactly when RH holds for that mode (omega_real_iff). The photon λ = 3 is ρ = 1 with
   ω = −i/2, the one mode off the circle (omega_photon). The level follows the slider: rung D = q + 1 is the Kerr fold r₊/r₋ = q
   (RH.Bootstrap.Kerr.rung_horizons).</p>
   <p class="lede">The codes: the levels whose Fricke involution fixes every class are exactly the record's monsterPrimes (Ogg's primes). Every
   join between levels starts at one of them. The QR primes of the code ladder are 7, 23 and 31, at D = 8, 24 and 32. Level 7 has genus 0, the
   Golay prime 23 carries the golden pair x² + x − 1, and 31 carries x² − x − 1. The joins agree at the prime 2 only: by LMFDB the forms at the
-  two ends already differ at a₃. As the level grows, the trace of the tower, tr T_n / g, goes to 1 at squares and to 0 elsewhere. The tower
+  two ends already differ at a₃. As the level grows, the trace of the tower, tr T_n / g, goes to 1 at squares and to 0 elsewhere. For n a power of one prime that is a theorem along a sequence of prime levels (serreMoments_supersingular); for the other n it is computed here. The tower
   traces out ζ(2s), the ζ(2s) of the sealed RH.Paths.Scattering.rh_iff_zeta_two_mul. The reflection, the Fricke involution that sets each
   curve's root number, splits each non-square trace into two equal and opposite halves. The checks are quick tests, not receipts
   (<span class="mono">{B['dir']}/</span>). The doors from the towers to RH are at the end of the Lean card. Each takes a hypothesis of RH strength.</p>
@@ -594,7 +592,7 @@ def main():
   {card('brandt')}
   <h3>The walk's Ricci flow at every level</h3>
   <p class="lede">The record's Ricci flow is x ↦ x − dt·H x with H = (3I − B)D, B the walk T₂ on the classes and D the Eichler weights
-  (RH.Thesis.RicciClip.flowMap). It fixes the photon 1/w and shrinks every cusp mode. Lean proves the rate 3 − 2√2 = (√2 − 1)² at level 167 only
+  (RH.Thesis.RicciClip.flowMap). It fixes the photon 1/w and shrinks every cusp mode. For this flow, with its weights, Lean proves the rate 3 − 2√2 = (√2 − 1)² at level 167 only; without them, in the mass norm, the same gap is proved at every certified level (heckeClip_gap_cert)
   (ricci_flow_gap_167, for dt ≤ 1/18). That number is the walk angle: on the 3-regular tree a backward step has probability cos² θ = 1/3, and
   tan(θ − π/4) = (√2 − 1)² at θ = arccos(1/√3) (RH.WalkAngle.gap_eq_angle, magic_angle). The same H is built here at every level, and the
   chosen level's two slowest modes drive the jitterbug past twist 3, above. A quick test (<span class="mono">{RICCI}</span> with its .py), not a

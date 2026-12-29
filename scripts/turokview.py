@@ -30,12 +30,12 @@ FE, FB, SS, HT = (W + x for x in ('Dec14/FabricEntropy/FabricEntropy.lean', 'Dec
 T = 'intake/raw/thesis_other/notes/Turok Correspondance/turok papers/'
 PAPERS = [
     dict(key='boyle2018cptuniverse', title='CPT-symmetric universe', who='Boyle, Finn, Turok', arxiv='1803.08928', read='Read whole from its text, equations (1)–(9) included.',
-         rows=[('(1), i)', 'a is odd at the bang, a ∝ τ', ['exists_two_sheeted'], 'sub', 'they impose the oddness; the tree gets it from uniqueness for the Friedmann equation, for every Λ and K'),
+         rows=[('(1), i)', 'a is odd at the bang, a ∝ τ', ['exists_two_sheeted'], 'sub', 'they impose the oddness; the tree has an odd solution through the bang for positive radiation and every Λ and K; that every solution is odd is used in the proof and not stated'),
                ('τ → −τ', 'time reversal is an isometry', ['pullback_reversal_of_odd'], 'same', 'of the metric; the tree has no tetrad'),
                ('pair', 'a universe and its anti-universe', ['sheetSwap', 'einstein_sheetSwap_iff'], 'same', 'classical only'),
                ('"bounces are misguided"', 'no bounce is needed', ['close_to_flat_universe_iff', 'far_from_flat_universe_iff'], 'obj', 'close to flat never turns; bounces happen only far from flat'),
                ('(8)', 'the CPT vacuum at half the rapidity', ['frob_is_boosted_dual'], 'analogy', 'the same midpoint of a boost, on different objects')],
-         going='The tree has the classical skeleton: the Friedmann flow is odd in a, so continuing through a = 0 forces an odd scale factor, the metric a²η is even, and η ↦ −η is an isometry, all from the Einstein tensor. Oddness at the bang costs nothing classically; the paper\'s one real hypothesis is the CPT-invariant vacuum, and the Fock spaces it lives on are not in the tree.'),
+         going='The tree has the classical skeleton: for positive radiation there is an odd solution through a = 0, the metric a²η is even, and η ↦ −η is an isometry, all from the Einstein tensor. Oddness at the bang costs nothing classically; the paper\'s one real hypothesis is the CPT-invariant vacuum, and the Fock spaces it lives on are not in the tree.'),
     dict(key='boyle2018neutrinodm', title='The Big Bang, CPT, and neutrino dark matter', who='Boyle, Finn, Turok', arxiv='1803.08930', read='Read whole from its text.',
          rows=[('§I, §VI', 'a passes through zero', ['exists_two_sheeted'], 'sub', ''),
                ('(7e)', 'time reversal of the background', ['pullback_reversal_of_odd'], 'same', 'the metric only'),
@@ -65,7 +65,7 @@ PAPERS = [
                ('Table I', 'm/(1 + m)² = λr/(3κ)²', ['turokX_cay', 'turok_eq6_wdw'], 'same', 'with s = m/(1 + m) it is s(1 − s)'),
                ('Fig. 3', 'one torus', ['exists_epoch'], 'same', 'algebraic, not by uniformisation'),
                ('flat limit', 'm = −1, self-dual', ['turok_zero_iso'], 'obj', 'the self-duality is the automorphism [i] of the square torus')],
-         going='The tree has the torus in the paper\'s own normalisation, the trichotomy and the parametrisation by m. The rotation to complex time is κ ↦ −κ; on the flat wall it maps the universe to itself, the automorphism [i] of the square torus, which is why the lemniscatic K(½) and Γ(¼)² appear. The tree stops at the curve: no period integrals, so no gravitational entropy.'),
+         going='The tree has the torus in the paper\'s own normalisation, the trichotomy and the parametrisation by m. The rotation to complex time is κ ↦ −κ; on the flat wall it maps the universe to itself, the automorphism [i] of the square torus, which is why the lemniscatic K(½) and Γ(¼)² appear. The tree has one real period, the conformal length of an aeon, finite and twice the time to size 1 (aeon_length); no closed form, no complex period, so no gravitational entropy.'),
     dict(key='boyle2022thermodynamic', title='Thermodynamic solution of the homogeneity, isotropy and flatness puzzles', who='Boyle, Turok', arxiv='2210.01142', read='Read whole from its text.',
          rows=[('dust, −µa', 'adding dust', ['dust_iff'], 'obj', 'dust breaks the crossover, and a ↦ −a too'),
                ('(11a)', 'the modulus as a cross-ratio of four roots', ['universe_landen', 'landen_isogenous'], 'sub', 'at µ = 0 it is Landen\'s transform of the 2021 modulus; its Legendre curve is the time torus, the 2021 one its quotient, and the two are 2-isogenous')],
@@ -86,13 +86,13 @@ PAPERS = [
          rows=[('(12), (17)', 'the β functions vanish on one ray', ['btv_fixed_ray'], 'same', 'β_{1/G}, β₄ not stated'),
                ('(14)', 'the Standard Model content', ['btv_standard_model'], 'same', 'arithmetic'),
                ('§III', 'realistic parameters', ['turok_eq6_wdw'], 'obj', 'close-to-flat universes sit on Re s = ½')],
-         going='The condition n½ = 4n₁, n₀′ = 3n₁, n₀ = 0 is the hinge of the programme: it cancels the vacuum energy, both Weyl anomalies and the gravitational running, and with twelve gauge fields gives three generations. The tree holds the linear algebra, one ray of rank 3.'),
+         going='The condition n½ = 4n₁, n₀′ = 3n₁, n₀ = 0 is the hinge of the programme: it cancels the vacuum energy, both Weyl anomalies and the gravitational running, and with twelve gauge fields gives three generations. The tree holds the linear algebra: three equations of rank 3 in four unknowns, so one ray.'),
     dict(key='tzanavaris2026freeboundary', title='The free boundary problem in general relativity', who='Tzanavaris, Boyle, Turok', arxiv='2606.18128', read='Read whole from its text.',
          rows=[('(6), (17)', 'the free boundary condition', ['power_law_free'], 'obj', 'for power laws; K and µ entered by hand'),
                ('(8)', 'radiation satisfies it', ['radiation_free'], 'same', 'leading term'),
                ('(9)', 'Kasner does not', ['kasner_not_free'], 'same', "the paper's own claim; the Lean is the component identity (pᵢ/t)·t^{Σp} = pᵢ"),
                ('(9), vacuum', 'vacuum Kasner', ['kasner_isVacuum_iff', 'kasner_epoch_isVacuum'], 'sub', 'the tree derives which power laws are vacuum'),
-               ('(6) on power laws', 'which power laws are free', ['kasner_freeQuantity', 'kasner_free_iff'], 'sub', 'read off the metric: K^i_i μ_t = pᵢ t^{∑p−1}, free exactly when ∑p > 1'),
+               ('(6) on power laws', 'which power laws are free', ['kasner_freeQuantity', 'kasner_free_iff'], 'sub', 'read off the metric: K^i_i μ_t = pᵢ t^{∑p−1}, free exactly when p = 0 (flat space) or ∑p > 1'),
                ('BKL', 'Kasner and BKL are excluded', ['epoch_not_free', 'history_not_free'], 'same', 'every epoch of every history, from Einstein\'s equations'),
                ('(10)', 'the Neumann condition on perturbations', ['odd_automorphic_walls'], 'disagree', "Turok's sector is even; Hartnoll and Yang's walls are odd (Dirichlet)")],
          going='The paper derives the reflecting bang from a variational principle, and the same condition removes Kasner and BKL, the regime Root I is built on. The tree holds both sides of this fork: the billiard derived from Einstein\'s equations, and Turok\'s condition on the billiard\'s exponents. On perturbations the two sectors are opposite.'),
@@ -105,12 +105,12 @@ PAPERS = [
     dict(key='boyle2025kahlerdirac', title='CPT-symmetric Kähler–Dirac fermions', who='Boyle, Deng', arxiv='2511.11548', read='Read whole from its text.',
          rows=[('(5), (6)', 'Λ = diag(1, 1, −1, −1)', ['krein_kappa_self'], 'obj', 'the second sheet against κ-positivity'),
                ('PT', 'the mirror of the columns', ['dirac_iff'], 'obj', 'P on Weyl halves against PT on Kähler–Dirac columns')],
-         going='Boyle and Deng carry the two sheets down to fermions. No Kähler–Dirac, polyform or lattice-fermion object exists in the Lean, so the main claim has nothing in Lean to stand on or against.'),
+         going='Boyle and Deng carry the two sheets down to fermions. No Kähler–Dirac or polyform object exists in the Lean; the lattice fermion there is Wilson\'s operator (DefectClimb/QuarkPair.lean), so the main claim has nothing in Lean to stand on or against.'),
     dict(key='boyle2026spacetimequasicrystals', title='Spacetime quasicrystals', who='Boyle, Mygdalas', arxiv='2601.07769', read='Read whole from its text.',
          rows=[('(12)–(13)', 'the pairing at m = ∞', ['parabolic_pairing'], 'same', ''),
-               ('II₉,₁ = E₁₀', 'the hyperbolic lattice', ['split_gram'], 'obj', 'the tree has E₈ ⊕ U; no Coxeter element, no Salem number'),
+               ('II₉,₁ = E₁₀', 'the hyperbolic lattice', ['split_gram'], 'obj', 'the tree has E₈ ⊕ U and its Coxeter element, with Lehmer\'s polynomial and a real eigenvalue between 1.17 and 1.18 (coxStar_charpoly, coxStar_eigenvalue); that this is the least Salem number is not in Lean'),
                ('φ inflation', 'golden self-similarity', ['inflate_eigen'], 'obj', '')],
-         going='Their E₁₀ = II₉,₁ is the BKL wall lattice, which the tree proves is E₈ ⊕ U; its smallest cousin is Hartnoll\'s AE₃, whose Coxeter element has characteristic polynomial (λ + 1)(λ² − 3λ + 1), eigenvalues −1, φ², φ⁻² (by hand, not in Lean): a φ² boost on a Lorentzian lattice, not a quasicrystal. The free-boundary paper removes the billiard; this one uses its lattice.'),
+         going='Their E₁₀ = II₉,₁ is the BKL wall lattice, which the tree proves is E₈ ⊕ U; its smallest cousin is Hartnoll\'s AE₃, whose Coxeter element has characteristic polynomial (λ + 1)(λ² − 3λ + 1), eigenvalue φ² and infinite order (coxAE3_golden, coxAE3_eigen, coxAE3_infinite_order): a φ² boost on a Lorentzian lattice, not a quasicrystal. The free-boundary paper removes the billiard; this one uses its lattice.'),
     dict(key='bateman2026ghostparity', title='Escape from Ostrogradsky via hidden ghost parity', who='Bateman, Turok', arxiv='2607.00096', read='No text of this paper is on disk; read from the earlier read notes and the tree\'s GhostParity work.',
          rows=[('(1)', 'a Krein space', ['krein_kappa_self'], 'obj', 'κ is a reflection of zeros, not charge conjugation'),
                ('(7), (8)', 'the generalised Born rule', ['weakGhost_nonneg'], 'sup', 'in vector form'),
@@ -128,7 +128,7 @@ BODY_HEAD = r'''
   <p class="lede">Latham Boyle and Neil Turok describe a universe that is its own mirror image in time. Its expansion obeys one quadratic, λA² − 3κA + r in A = a², with λ the dark energy, κ the
   curvature and r the radiation, and it continues through the bang onto a second sheet. Since 2024 Turok and his collaborators have added black mirrors, a free boundary at the bang, the fixed points of
   classical gravity and a four-derivative scalar whose ghosts are kept in check by a hidden parity.</p>
-  <p class="lede">Sixteen of their papers were read whole on 28 December, each equation set against the Lean. The tree holds the classical background of their universe as theorems derived from
+  <p class="lede">Sixteen of their papers were set against the Lean on 28 December, fourteen read whole and two from earlier notes. The tree holds the classical background of their universe as theorems derived from
   Einstein's equations: the Friedmann quadratic, the two sheets, the duality, the trichotomy and the time torus ({{einstein_iff_turning}}, {{exists_two_sheeted}}). It holds none of their quantum field
   theory or thermodynamics. The <a href="hartnoll.html">Hartnoll–Yang page</a> is the other half: the billiard their universe lands on.</p>
 </section>
@@ -153,9 +153,9 @@ BODY_TAIL = r'''
     ({{turok_zero_iso}}). That is why the lemniscatic K(½) and Γ(¼)² appear in the entropy paper.</li>
     <li><b>No mirror at a close-to-flat universe.</b> A close-to-flat universe sits at a hole with no horizon ({{close_to_flat_iff}}), where no black mirror can form.</li>
     <li><b>Turok's bang and Hartnoll's billiard exclude each other.</b> Read off the metric, Turok's free boundary quantity for a power law is K<sup>i</sup><sub>i</sub>μ<sub>t</sub> =
-    pᵢ t<sup>∑p − 1</sup> ({{kasner_freeQuantity}}), so the condition holds exactly when ∑ pᵢ &gt; 1 ({{kasner_free_iff}}). The billiard's epochs sit on the edge ∑ pᵢ = 1: every one solves
+    pᵢ t<sup>∑p − 1</sup> ({{kasner_freeQuantity}}), so the condition holds exactly when p = 0, flat space, or ∑ pᵢ &gt; 1 ({{kasner_free_iff}}). The billiard's epochs sit on the edge ∑ pᵢ = 1: every one solves
     Einstein's vacuum equations and violates the condition ({{epoch_not_free}}), at every epoch of every history ({{history_not_free}}); radiation satisfies it ({{radiation_free_metric}}).</li>
-    <li><b>Close to flat is the critical line.</b> Every close-to-flat universe has a wave with weight on Re s = ½ ({{turok_eq6_wdw}}).</li>
+    <li><b>Close to flat is the critical line.</b> Every close-to-flat universe with κ ≠ 0 has a wave with weight on Re s = ½ ({{turok_eq6_wdw}}).</li>
   </ul>
   <p class="lede"><b>Open, and what would close it.</b></p>
   <ul class="open">
@@ -187,8 +187,8 @@ BODY_TAIL = r'''
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>The quantum state.</b> The CPT-invariant vacuum, the Bogoliubov frames, the Fock spaces CPT exchanges: none is in the tree. Their classification is short SL₂ algebra and could be written.</li>
-    <li><b>Periods.</b> The gravitational entropy and the thermodynamics are period integrals of the time torus; the tree has the torus and not its periods. For the flat universe the period is a
+    <li><b>The quantum state.</b> The CPT-invariant vacuum is not in the tree. A Fock space, its vacuum and a Bogoliubov transformation are, for the horizon of a Kerr hole (<span class="mono">GravityLaw/Bogoliubov/Fock.lean</span>) and not for Boyle and Turok's frames. Their classification is short SL₂ algebra and could be written.</li>
+    <li><b>Periods.</b> The gravitational entropy and the thermodynamics are period integrals of the time torus; the tree has the torus and one real period, the conformal length of an aeon (<span class="mono">aeon_length</span>), with no closed form. For the flat universe the period is a
     central L-value of the congruent-number curve of 2 (a computation, not Lean).</li>
     <li><b>The anomaly and the fermions.</b> The trace anomaly, the dimension-zero vacuum and the Kähler–Dirac fermions have no counterpart in the Lean.</li>
   </ul>

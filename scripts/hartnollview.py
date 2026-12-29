@@ -27,7 +27,7 @@ CITED = [('Dec24/GravityLaw/Root/Path', ['RootI']), ('Dec24/GravityLaw/BianchiNi
          ('Dec24/GravityLaw/GaussErgodic/Eras', ['era_frequency']),
          ('Dec14/PrimonAverage/PrimonAverage', ['primonAverage_inside', 'primonAverage_outside', 'kink_third', 'witten_ramanujan']),
          ('Dec14/FabricEntropy/FabricEntropy', ['gas_summable_iff']), ('Dec23/ChemicalPotential/ChargedGas', ['ramanujan_iff_imaginary', 'photon_condenses']),
-         ('Dec28/CollatzTable/CollatzTable', ['convergent_era', 'cycle_convergent', 'one_run_convergent', 'table_area_corners', 'weyl_constant', 'circle_wall_is_crossover', 'cycle_reversed_by_wall']),
+         ('Dec28/CollatzTable/CollatzTable', ['convergent_era', 'cycle_convergent', 'table_area_corners', 'weyl_constant', 'circle_wall_is_crossover', 'cycle_reversed_by_wall']),
          ('Dec28/CollatzTable/TwoThreeFive', ['table_is_half_modular', 'two_three_hyperbolic_iff', 'spherical_primes_unique', 'icosahedral_orbifold_order', 'herschfeld_five', 'gap_five_no_cycle', 'nontrivial_cycle_gap_ge_seven',
                                               'two_three_five_cell_and_klein', 'two_three_five_galois_bridge']),
                            ('Dec22/HartnollAdelic/AE3Walls', ['ae3_walls']), ('Dec22/HartnollAdelic/ScatteringJoin', ['ymRenorm_zero_iff_resonance']),
@@ -60,7 +60,7 @@ HPAPERS = [
                ('(105)–(109)', 'the simplest complex primon gas: ζ_𝒪 = ζ·L(χ)', ['dedekindZeta_eq_gaussLFun', 'mass_primon'], 'same', 'and the two gases are the ℍ² Eisenstein series at the corners of Hartnoll and Yang\'s table'),
                ('"by GRH"', 'the zeros of the two Dedekind gases', ['dchy_gaussian', 'dchy_eisenstein'], 'same', 'proved; the cusp-form L_n have no zero statement'),
                ('(115)', 'the averaged gas', ['primonAverage_inside'], 'sub', 'n = 0'),
-               ('(135), (138)', 'local Γ factors and their product', ['gammaP_phase', 'glued_phase'], 'sub', 'each a phase on Re s = 1; the ramified factor is not covered')],
+               ('(135), (138)', 'local Γ factors and their product', ['gammaP_phase', 'glued_phase'], 'sub', 'each a phase on Re s = ½ in the Lean\'s variable, their Re s = 1; the ramified factor is not covered')],
          going='The paper moves Hartnoll and Yang one rung up, to ℍ³ modulo a Bianchi group, with the axis Re s = 1 = (D − 1)/2. The tree has that rung\'s skeleton: Selberg\'s dichotomy on every ℍ^D, the Bianchi Hecke operators, every local statement at a complex prime, Kesten–McKay with its average, and the two simplest gases with their zeros proved rather than assumed. What it lacks is the analytic heart: a Bianchi cusp form with its Euler product and reflection.'),
     dict(key='hartnoll2026adelicsigma', title='Adelic sigma models and L-functions', who='Hartnoll, Yang', arxiv='2612.30019', read='Read whole, all 57 pages and equations (1)–(213).',
          rows=[('Thm 2.1', 'p + 1 Hurwitz quaternions of norm p', ['ncard_norm_prime'], 'same', 'by the same route'),
@@ -68,7 +68,7 @@ HPAPERS = [
                ('(29)–(32)', 'harmonic theta series', ['eichler_theta'], 'same', 'cuspidal'),
                ('(173)–(176)', 'Hecke matrices and their eigenforms', ['exists_eigenform'], 'same', ''),
                ('(37)–(38)', 'Jacquet–Langlands', ['eichler_link'], 'obj', 'surjectivity and multiplicity one not stated'),
-               ('Table 1', 'the first column, p = 3', ['eichler_link_six'], 'same', 'kernel values: 12, −156, 6252'),
+               ('Table 1', 'the first column, p = 3', ['eichler_link_six'], 'same', 'kernel values: 12 here, and −156 and 6252 in HurwitzWalk/Ramanujan.lean'),
                ('(73)–(76)', 'the principal series and the band', ['re_half_iff_confined', 'ramanujanAtTwo_iff_local_rh'], 'sub', 'both directions'),
                ('(56)–(59)', 'the uniform state', ['hurwitz_walk_photon_and_cusp'], 'same', ''),
                ('(114)–(129)', 'the transfer matrix and partition function', ['hurwitz_torus'], 'obj', 'the tree gives the trace at one prime, the paper Σ L_i^M'),
@@ -91,7 +91,7 @@ HPAPERS = [
                ('(2.15)–(2.17)', 'Misner\'s triangle', ['table_subset_hzTable'], 'obj', 'the tree proves only that the table lies inside it'),
                ('Fig. 3', 'the three walls', ['hz_walls', 'hecke_wave_hz'], 'sub', ''),
                ('(5.33)', 'the epochs before and after a bounce', ['hz_bounce'], 'same', ''),
-               ('Table 1', 'q_in/q_out for M1–M7', ['table_one', 'bkl_even'], 'sub', 'from M2 alone the BKL map gives M3–M7 to five or six digits, what M2\'s printed digits allow; M1, which the paper calls least accurate, does not fit'),
+               ('Table 1', 'q_in/q_out for M1–M7', ['table_one', 'bkl_even'], 'sub', 'from M2 alone the BKL map gives M3–M7 to between four and six digits, what M2\'s printed digits allow; M1, which the paper calls least accurate, does not fit'),
                ('§2.4', 'interiors oscillating between p_t = −⅓ and 1', ['kasner_zero', 'schwarzschild_j'], 'obj', 'mass inflation runs between j = 1728 and the cusp j = ∞'),
                ('(5.3)', 'Δ = 3/2 − iμ', ['hz_principal_series', 'selberg_iff'], 'same', ''),
                ('§6 (speculative)', 'automorphic forms of the billiard, zeros on a line', ['waves_and_cycles', 'bounce_strip'], 'sub', 'on the 4D table; their billiard is the six-fold cover')],
@@ -120,17 +120,17 @@ BODY = r'''
   hyperbolic plane, the table 0 ≤ x ≤ ½, x² + y² ≥ 1; its quantum states are the standing waves of that table, and adding them up gives L-functions, the partition functions of gases whose particles
   are the primes (Hartnoll and Yang, <i>The conformal primon gas at the end of time</i>, 2025). Their later papers take the table one rung up, to ℍ³ and the Bianchi groups, build it from quaternions as
   a statistical model, hear its epochs in the ringing of a black hole, and hide it behind a veil in M-theory.</p>
-  <p class="lede">Six of these papers were read whole on 28 December, each equation against the Lean. The tree proves the first picture, at one point of space, as one theorem with no hypothesis
+  <p class="lede">Five of these six papers were read whole on 28 December, each equation against the Lean, and the first from a text copy and earlier notes. The tree proves the first picture, at one point of space, as one theorem with no hypothesis
   left ({{RootI}}), and in three places it is ahead of the papers: they cite the Gauss map behind the bounces, assume that every wave has real ε, and leave open how to glue the local factors into a
   global character; the tree proves the first two and settles the third in the negative. Boyle and Turok's universe, which lands on this table, has <a href="turok.html">its own page</a>.</p>
-  <p class="not"><b>What is not claimed.</b> That our universe is this billiard; the theorems are about the picture. Four inputs of Root I and everything past one point of space are open, and
+  <p class="not"><b>What is not claimed.</b> That our universe is this billiard; the theorems are about the picture. Four inputs of Root I, the last of them the continuum of points, and Root II are open, and
   the section at the end lists them.</p>
 </section>
 
 <section id="bil-s">
   <h2>The singularity is a billiard</h2>
-  <p class="lede">Near the singularity of a vacuum Bianchi IX universe the potential of Einstein's equations tends to 0 inside the table and to +∞ beyond each of its walls ({{table_of_bianchiNine}}), so the
-  shape of space moves freely and bounces. The motion is chaotic in the strongest sense: for almost every starting state there is one path, the flow is ergodic for Liouville measure of total mass π²/3, and
+  <p class="lede">Near the singularity of a vacuum Bianchi IX universe the potential of Einstein's equations tends to 0 inside the ideal triangle 0 &lt; x &lt; 1, x² + y² &gt; x and to +∞ beyond each of its three sides, and relabelling the axes folds that triangle six to one onto the table ({{table_of_bianchiNine}}), so the
+  shape of space moves freely and bounces. The motion is chaotic: for almost every starting state there is one path, the flow is ergodic for Liouville measure of total mass π²/3, and
   its return map to the wall x = 0 is the map of Belinski, Khalatnikov and Lifshitz ({{billiard_ergodic}}).</p>
   <div class="controls"><div class="ctl"><label for="bx">start x = <b id="bxv"></b></label><input id="bx" type="range" min="0.02" max="0.48" step="0.005" value="0.31"></div>
     <div class="ctl"><label for="bt">direction = <b id="btv"></b></label><input id="bt" type="range" min="0" max="360" step="0.5" value="62"></div>
@@ -175,15 +175,14 @@ BODY = r'''
 
 <section id="two-s">
   <h2>Two, three, five</h2>
-  <p class="lede"><b>The table is made of 2, 3 and π.</b> Its corner i is fixed by a turn of order 2 and its corner at the top of the arc by a turn of order 3, and the area is what the two corners leave of a
+  <p class="lede"><b>The table is made of 2, 3 and π.</b> Its corner i is fixed by a turn of order 2 and its corner e<sup>iπ/3</sup>, at the other end of the arc, by a turn of order 3, and the area is what the two corners leave of a
   half-turn: π(1 − ½ − ⅓) = π/6 ({{table_area_corners}}). Divided by 4π that is 1/24, the constant in Weyl's count of the waves ({{weyl_constant}}). The table is half of the triangle orbifold (2, 3, ∞)
   ({{table_is_half_modular}}), the last member of a family: replace the cusp by a corner of order n. Up to n = 5 the triangle lies on a sphere, at 6 it is flat, from 7 on it is hyperbolic
   ({{two_three_hyperbolic_iff}}). So 5 is where 2 and 3 stop closing up, and (2, 3, 5) is the only spherical triangle whose three orders are different primes ({{spherical_primes_unique}}).</p>
   <div class="controls"><div class="ctl"><label for="tn">third corner n = <b id="tnv"></b></label><input id="tn" type="range" min="2" max="13" step="1" value="5"></div></div>
   <div class="two"><div class="chart"><h4>The area of the (2, 3, n) orbifold, in units of π</h4><div class="cap">2(1 − ½ − ⅓ − 1/n); the dashed line is the cusp, 1/3, twice the table</div><div id="tri"></div></div><div class="card" id="trif"></div></div>
   <p class="lede"><b>Collatz walks the same table.</b> A Collatz loop with K steps, m of them odd, needs 2<sup>K</sup> just above 3<sup>m</sup>, so K/m just above log₂ 3. Start the billiard's map at log₂ 3 and read the
-  lengths of its eras: they are the digits of the continued fraction ({{convergent_era}}). A loop with one run of five or more odd steps has K/m at one of the fractions they build
-  ({{one_run_convergent}}), and so has any loop whose smallest number is at least 2m² ({{cycle_convergent}}). Steiner's theorem, that 1 → 2 → 1 is the only loop with one run, is a check along this one history of
+  lengths of its eras: they are the digits of the continued fraction ({{convergent_era}}). Any loop whose smallest number is at least 2m² has K/m at one of the fractions they build ({{cycle_convergent}}). Steiner's theorem, that 1 → 2 → 1 is the only loop with one run, is a check along this one history of
   the ball. And the circle wall, which is the swap τ ↦ −1/τ after the mirror x = 0 ({{circle_wall_is_crossover}}), runs a loop backwards: once round, distances from the
   loop shrink by 3<sup>m</sup>/2<sup>K</sup>, and the wall turns that into growth by 2<sup>K</sup>/3<sup>m</sup> ({{cycle_reversed_by_wall}}).</p>
   <div class="card" style="overflow-x:auto"><table class="n" id="erat"></table><p class="note" style="margin:10px 0 0">The history of log₂ 3, computed in this page. The proof uses 29 of these fractions, each checked in the kernel (<a href="collatz.html#cyc-s">the Collatz page</a>).</p></div>
@@ -201,7 +200,7 @@ BODY = r'''
   <h2>The primon gas</h2>
   <p class="lede">Add a wave up along the axis iy against the tones y<sup>s−1</sup> (the tree takes the derivative ∂ₓψ on x = 0; Hartnoll and Yang take their own Mellin transform, eqs. 21–24) and
   what comes out, either way, is the same completed L-function, the partition function of a gas whose particles are the primes. At one prime the tree's version is the horizon factor
-  1 − λρ + qρ² of a Hecke eigenvalue λ = 2√q cos θ. Averaged over θ against the Plancherel measure of the tree, it is −((q − 1)/2) log(1 − ρ²) inside the Ramanujan radius ρ₀ = 1/√q, Hartnoll and Yang's
+  1 − λρ + qρ² of a Hecke eigenvalue λ = 2√q cos θ. The average of its logarithm over θ, against the Plancherel measure of the tree, is −((q − 1)/2) log(1 − ρ²) inside the Ramanujan radius ρ₀ = 1/√q, Hartnoll and Yang's
   equation 91 ({{primonAverage_inside}}), and log(qρ²) − ((q − 1)/2) log(1 − 1/(q²ρ²)) outside it ({{primonAverage_outside}}). The two agree to second order at ρ₀ and the third derivative jumps there
   ({{kink_third}}): at that radius the horizon factor is the edge's, |1 − e<sup>iθ</sup>|² ({{witten_ramanujan}}).</p>
   <div class="controls"><div class="ctl"><label for="gq">q = <b id="gqv"></b></label><input id="gq" type="range" min="1.2" max="12" step="0.01" value="3"></div></div>
@@ -231,9 +230,9 @@ BODY = r'''
     <li><b>What they assume, proved.</b> Every finite-energy wave has real ε, Selberg's bound for the table ({{wave_on_half_line}}); the bounces follow the Gauss map ({{returnMap_conjugate}}); the
     billiard is ergodic with area exactly π/6 ({{billiard_ergodic}}, {{lintegral_table_density}}).</li>
     <li><b>Their gases are the table's corners.</b> De Clerck, Hartnoll and Yang's two simplest complex primon gases are the ℍ² Eisenstein series at the corners i and ρ of Hartnoll and Yang's own table
-    ({{mass_primon}}), and their zeros are proved on the line ({{dchy_gaussian}}, {{dchy_eisenstein}}).</li>
-    <li><b>Their table, in the kernel.</b> The first column of the adelic sigma model's Table 1 at p = 3 is a list of kernel values ({{eichler_link_six}}).</li>
-    <li><b>Their numerical table, predicted.</b> In the veiled paper's Table 1, M2's ratio and the BKL map give the rows M3–M7 to five or six digits ({{table_one}}): an era of one
+    ({{mass_primon}}, and <span class="mono">eisStar_rho</span> for ρ), and their zeros are proved on the line ({{dchy_gaussian}}, {{dchy_eisenstein}}).</li>
+    <li><b>Their table, in the kernel.</b> The first column of the adelic sigma model's Table 1 at p = 3 is a list of kernel values (12 in {{eichler_link_six}}, −156 and 6252 in <span class="mono">heckeTr_eight_three</span> and <span class="mono">heckeTr_fourteen_three</span>).</li>
+    <li><b>Their numerical table, predicted.</b> In the veiled paper's Table 1, M2's ratio and the BKL map give the rows M3–M7 to between four and six digits ({{table_one}}): an era of one
     epoch, one of two, then an era of eleven with a magnetic bounce every other epoch ({{bkl_even}}). Their M-theory interior bounces by BKL's map.</li>
     <li><b>Schwarzschild, then flat.</b> The Schwarzschild interior is the epoch u = 1, the curve j = 1728 ({{kasner_one}}, {{schwarzschild_j}}), and the epoch after it is the flat one, their resonant
     α = 0 ({{bkl_one}}).</li>
@@ -243,10 +242,10 @@ BODY = r'''
     <li><b>Abramov's formula.</b> Lévy's constant per era ({{levy_orbit}}) against the papers' time per epoch, T(m) ∼ m/log m, and the banners' mixing time: Abramov's identity ties era to flow time
     (about 2.37 units of τ per era) and is not in the Lean.</li>
     <li><b>Hearing the eras.</b> On Hartnoll and Zhiboedov's picture each band of overtones hears one epoch; the tree's {{convergent_era}} then says the bands spell out the continued fraction of u. Stated
-    for quasinormal modes this needs a wave equation on the black hole, which the tree does not have.</li>
+    for quasinormal modes this needs complex frequencies and the paper's anti-de Sitter holes. The tree has the scalar wave equation on Kerr, separated, with its scattering at real frequency (<span class="mono">separation</span>, <span class="mono">exists_hole_scattering_all</span>).</li>
     <li><b>The ℍ³ rung.</b> A Bianchi cusp form with its Euler product and reflection; on ℍ³ the reflection does not commute with the Hecke operators, so the gas belongs to the eigenform, not the billiard
     wave.</li>
-    <li><b>Smaller joins.</b> Misner's triangle is the tree's six-fold table ({{table_subset_hzTable}} gives one inclusion only); QUE, conditional on Lindenstrauss ({{que_of_lindenstrauss_soundararajan}}).</li>
+    <li><b>Smaller joins.</b> Misner's triangle is the tree's six-fold triangle under w = 2z − 1; that map is not in Lean, only that the small table lies inside it ({{table_subset_hzTable}}); QUE, conditional on Lindenstrauss ({{que_of_lindenstrauss_soundararajan}}).</li>
   </ul>
 </section>
 
@@ -258,8 +257,7 @@ BODY = r'''
     statement in the shape of OpenAI's JointExistence is written for the 45 clauses to prove.</li>
     <li><b>Past one point.</b> N coupled points have a unitary evolution that decouples at the singularity, for every finite N. The linear Gowdy lattice has no signal outside the light cone of the
     Gowdy metric in the limit, uniformly in the number of points ({{linear_causal}}); that signals reach the edge of that cone is not proved. The continuum of points and the whole metric, Root II, are open.</li>
-    <li><b>From the waves to the primon gas.</b> Hartnoll and Yang's gas is built from the waves; the tree's gas is a theta function on the same axis and an average over one prime. No map from the waves
-    to that gas is in Lean.</li>
+    <li><b>From the waves to the primon gas.</b> Hartnoll and Yang's gas is built from the waves; the tree's gas is a theta function on the same axis and an average over one prime. For σ &gt; 1, and under Ramanujan's bound, a wave's L-function is a product over the primes of the tree's charged gas (<span class="mono">wave_functional</span>, <span class="mono">density_pairZ</span>); no theorem joins it to the theta-function gas or to the average.</li>
     <li><b>Nature.</b> That the universe is mirror-symmetric in time, or that its beginning is this billiard, is not claimed. Turok's free boundary and the billiard disagree on the approach to the bang, and that they do is a theorem: every epoch of the billiard violates the free boundary condition
     ({{epoch_not_free}}); but
     which one nature follows is not a theorem.</li>
