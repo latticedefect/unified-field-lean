@@ -8379,3 +8379,34 @@ Checked at stdout at ranks 12, 16, 24, 32 (e.g. rank 24: `12, 456, 30432` from b
 **What is left.** The ranks `3, 7, 11, …`. The step is the same; the base `|Γ(¾ + it/2)|²` is missing. Its Fourier transform `sech^{3/2}` is neither in
 the tree's Plancherel identities (rank 1) nor reachable by the elementary convolution used at rank 4: `g₁ ⋆ g₂ ∝ g₃` is Barnes' first lemma, and the
 tree does not have it (`rg Barnes` finds only names).
+
+## 269. The Kronecker–Hurwitz class number relation at every prime; Deuring's count by trace is one CM injection, 2026-12-29
+
+Tom: "prove Deuring's count by trace then", "we have the modular". `Vendor/Whole/Dec29/DeuringCount/` (`RH.DeuringCount`, 8
+modules, 95 declarations, standard, `deuringcount1_axioms.log`, `deuringcount2_axioms.log`; in `Vendor.lean`).
+
+**What was there.** `RH.WeilES.DeuringCount` (the statement) and `deuring_count`/`eichler_selberg_tau` (kernel checks at
+`p ≤ 19`); `Gross23.hurwitz12`; the Kronecker–Hurwitz relation as a named hypothesis in the thesis intake
+(`RHClose/KroneckerHurwitz.lean`, "not proved in general anywhere"); the FLT tree's modular polynomial for every `N`
+(`nonempty_modularPolynomialData`, `isUnit_leadingCoeff_diag`, `eval_jLattice_eq_zero_of_isAddCyclic`, `hasRamBound_*`), its
+Deuring lifting and uniformization; the tree's proved Kronecker congruence; `natCard_U` (`p² − p` models).
+
+**In Lean.**
+- **`khPrime`**: for every prime `p ≥ 5`, `Σ_{t² < 4p} H(4p − t²) = 2p`, by Popa–Zagier (arXiv 1604.02822): each of the `p` Hermite
+  cosets `(p r; 0 1)Γ` holds angle-weighted elliptic weight exactly 1 per half (`pzCoset`), through their tiling of `{y ≥ 1}` by
+  triangles indexed by the tree of `PSL₂(ℤ)` (`cone_step`, `sum_TP_wt`), and the coset `(1 0; 0 p)Γ` holds none.
+- `deuringCount_iff_upper` (`DeuringCount ↔ DeuringUpper ∧ KHPrime`, since the gaps are nonnegative and sum to zero over
+  `p² − p` models), `deuringCount_of_upper_of_le`, **`deuringCount_iff_deuringUpper`**.
+- `card_modelsWithTrace_eq_classes` (`#models_t = (p − 1) Σ_{[E], a_E = t} 1/#Aut E`, the `(u⁴, u⁶)` action with stabiliser
+  `Aut`), `deuringCount_iff_classes` (Deuring's classical form).
+- `natDegree_diagPoly`: `deg Φ_p(X, X) = 2p` (Kronecker's congruence and the unit leading coefficient), `card_roots_diagPoly`.
+- `kh_hurwitz12_small` (`p ≤ 61`), `pzCoset_small` (`p ≤ 31`), kernel.
+
+**What it teaches.** Deuring's count was a curve statement and a class-number statement fused together. The class-number
+half is a theorem at every prime, by elementary combinatorics: the Stern–Brocot tree of `SL₂(ℤ)` tiles a half-plane so that
+every Hecke coset carries the same weight. Kronecker's own route through `Φ_p(X, X)` gives only `≤` from the tree's branch
+machinery (the transversality of branches to the diagonal is not there), and `≤` would also have sufficed with the upper bound.
+
+**Open.** `DeuringInjection` (`LiftLattice.lean`): the `𝔽_p`-classes of trace `t` inject into the reduced forms of
+discriminant `t² − 4p` with `formAut ≤ #Aut`. Route in the docstring: FLT's Deuring lifting of `π + n` (CRT choice of `n`), then
+uniformization; the obstacle is that the lifting's valuation ring is existential, so the lifts must be put at one place.

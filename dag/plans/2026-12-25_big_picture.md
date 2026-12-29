@@ -6482,3 +6482,11 @@ tower (`tower_add_four`). From the bases 1, 2, 4: **`ladder_moments`**, **`ladde
 
 **What it says.** The ladder does not stop at the octonions: the tower, its throat, the Gamma measure and its Gauss nodes go on through the
 lattice ranks, four at a time. The ranks `3 (mod 4)` wait on one base.
+
+### 10.273 The 29th: Kronecker–Hurwitz at every prime
+
+`Σ_{t² < 4p} H(4p − t²) = 2p` is a theorem at every prime `p ≥ 5` (`RH.DeuringCount.khPrime`), by Popa–Zagier's tiling of a
+half-plane by the tree of `SL₂(ℤ)`. With it, Deuring's count of curves by trace, `Σ_{a_E = t} 1/#Aut E = H(4p − t²)/2`, is
+equivalent to its upper bound alone (`deuringCount_iff_deuringUpper`), and that upper bound is one CM injection of curve
+classes into reduced forms (`DeuringInjection`). `deg Φ_p(X, X) = 2p` from the tree's modular polynomial (Tom: "we have the
+modular").
