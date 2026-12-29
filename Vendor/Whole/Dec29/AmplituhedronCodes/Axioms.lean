@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec29.AmplituhedronCodes.NullGrassmannian
 import Vendor.Whole.Dec29.AmplituhedronCodes.Glue
+import Vendor.Whole.Dec29.AmplituhedronCodes.Defects
 
 #print axioms RH.AmplituhedronCodes.card_ball
 #print axioms RH.AmplituhedronCodes.perfect_of_card
@@ -41,3 +42,9 @@ import Vendor.Whole.Dec29.AmplituhedronCodes.Glue
 #print axioms RH.AmplituhedronCodes.finrank_glue
 #print axioms RH.AmplituhedronCodes.golay_selfDual
 #print axioms RH.AmplituhedronCodes.golay_glue
+#print axioms RH.AmplituhedronCodes.e8Moves_mem
+#print axioms RH.AmplituhedronCodes.golayMoves_mem
+#print axioms RH.AmplituhedronCodes.gluedMoves_mem
+#print axioms RH.AmplituhedronCodes.e8_cells_lose
+#print axioms RH.AmplituhedronCodes.golay_cells_lose
+#print axioms RH.AmplituhedronCodes.glued_cells_lose

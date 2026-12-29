@@ -6600,3 +6600,14 @@ the curve; the throat `cosh(x)^{−n/2}` against the Gauss rule `∑ wᵢ cos(x�
 and a table of moments three ways, the tower's recursion, the Gauss rule and the integral, which agree (rank 3: `1, 1.5, 9.75, 142.125`; rank 24:
 `1, 12, 456, 30432`). Facts cite `mellin_fN`, `autocorr_rN`, `throatN_spectral_exp`, `allrank_moments`, `allrank_cut_gauss`, the four rungs, the
 ladder step and `throat_point` (joins 239, 242, 260, 265, 268, 274).
+
+### 10.286 The 29th: the defect with the codes as the rule, and the codes on the amplituhedron page
+
+Tom: "add the tiling and the gluing to the amplituhedron viewer page", "you should be also able to link it to the defects on the amplitudedron". `Vendor/Whole/Dec29/AmplituhedronCodes/Defects.lean` (6 theorems with `#print axioms`, standard axioms; join 285); `dag/viewer/amplituhedron.html`.
+
+The cell of `Gr(2, 4)` exchanges in two ways, the two terms of its Plücker relation, and the gluons' defect is that four copies do not choose the same way. When cells share what they exchange, the ways obey a binary code, and each set of disjoint codewords is a free move that costs the copies a factor in their chance to agree (`code_lose`). With the codes of the tiling as the rule: the `E₈` code on 8 cells has two disjoint words of weight 4, so the copies agree with chance at most `exp (−7 (m (1 − m))⁴)` (`e8_cells_lose`); the Golay code on 24 cells has a trio of octads, `exp (−(21/2)(m (1 − m))⁸)` (`golay_cells_lose`); glued at two legs, two octads of the trio miss the legs and survive, `exp (−7 (m (1 − m))⁸)` on 22 cells (`glued_cells_lose`).
+
+The amplituhedron page now has the three together: click the signs of 8 or 24 brackets and see the flip word, its unique codeword and the cell it re-signs to; pick a code and two legs and see the glued code's dimension fall by one; move the place of the cells and see the exact chance that four copies agree under each code against the proved bound.
+
+**What it says.** The tiling, the gluing and the defect are one arithmetic of `𝔽₂` on the amplituhedron: the codes that tile its signs are the rules under which glued cells keep their defects, one free move at a time.
+

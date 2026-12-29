@@ -3,7 +3,9 @@
 
 Tom 2026-12-28: "All four, BSD first". The amplituhedron's definition and what positivity gives; the polygon, whose form does not depend on how it is cut;
 the wavefunction whose residue is the amplitude; the cosmohedron, built here from the inequalities in the Lean; the associahedron's faces counted against
-an integral; and what is missing. The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
+an integral; and what is missing. Tom 2026-12-29: "add the tiling and the gluing to the amplituhedron viewer page", "you should be also able to link it
+to the defects on the amplitudedron": the binary code tiled by the Hamming and Golay codes, gluing two legs of a self-dual code, and the cell defect with
+those codes as the rule (Dec29/AmplituhedronCodes). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
 /usr/bin/python3; `--axioms` asks Lean again."""
 import notepage as N
 from dec25view import need
@@ -15,7 +17,17 @@ CITED = [('Dec25/PositiveGeometry/Amplituhedron', ['posData_moment', 'finrank_of
          ('Dec25/PositiveGeometry/PenroseLightCone', ['bracket_eq_interval', 'bracket_eq_zero_iff', 'amp_eq_interval']),
          ('Dec25/PositiveGeometry/Wavefunction', ['residue_tendsto', 'two_site']), ('Dec25/PositiveGeometry/Cosmohedron', ['cosmohedron_eq_convexHull', 'cosmohedron_faces']),
          ('Dec25/PositiveGeometry/AssociahedronHecke', ['faces_weight_eq_moment', 'tori_eq_moment', 'faces_weight_bounds']),
-         ('Dec27/SyntheticRR/BCFWFour', ['bcfw_eq']), ('Dec27/SyntheticRR/PositiveFour', ['canonical4_pos']), ('Dec25/AmplituhedronABL/PluckerRelation', ['grassmannPlucker']), ('Dec25/AmplituhedronABL/WhatItStates', ['exists_foundations_iff'])]
+         ('Dec27/SyntheticRR/BCFWFour', ['bcfw_eq']), ('Dec27/SyntheticRR/PositiveFour', ['canonical4_pos']), ('Dec25/AmplituhedronABL/PluckerRelation', ['grassmannPlucker']), ('Dec25/AmplituhedronABL/WhatItStates', ['exists_foundations_iff']),
+         ('Dec28/ArkaniHamed/FlipCount', ['flips_two', 'flips_four']),
+         ('Dec29/AmplituhedronCodes/FlipTiling', ['nflips_eq_wt', 'amplituhedron_word_two', 'card_ball', 'perfect_of_card', 'ham7_perfect', 'golay23_dist', 'golay23_perfect', 'eight_signs',
+                                                   'twentyfour_signs', 'resign_eight', 'resign_twentyfour', 'parity_flips', 'ones_ham7', 'ones_golay23', 'amplituhedron_leader_nine',
+                                                   'amplituhedron_leader_twentyfive', 'ham7_extend', 'golay23_extend']),
+         ('Dec12/OpenaiErh/ConstructionE8', ['constructionA_e8']),
+         ('Dec29/AmplituhedronCodes/NullGrassmannian', ['gauge_null_iff', 'golay_gauge', 'ham_gauge', 'det_eq_compl', 'golayA_det', 'abjm_vertex_null', 'vertex_angles']),
+         ('Dec29/AmplituhedronCodes/Glue', ['glue_selfOrth', 'finrank_le_inf_legs', 'finrank_glue_ge', 'glue_selfDual', 'finrank_glue', 'golay_glue']),
+         ('Dec26/GrassmannCluster/Seam', ['halves_D4', 'glue_root_counts']),
+         ('Dec28/CellDefect/Glue', ['four_words', 'disagree_cell', 'agree_glue']), ('Dec28/CellDefect/Shared', ['code_lose']),
+         ('Dec29/AmplituhedronCodes/Defects', ['e8_cells_lose', 'golay_cells_lose', 'glued_cells_lose'])]
 
 BODY = r'''
 <style>:root{--s3:#00b894} @media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s3:#00a888}} :root[data-theme="dark"]{--s3:#00a888} #poly,#cosmo{touch-action:none;cursor:grab;user-select:none}</style>
@@ -78,6 +90,36 @@ BODY = r'''
   between the two kinds of eigenvalue of a Hecke operator, which is how the project came to it. The two ingredients were known. We have not seen them joined before.</p>
   <div class="controls"><label for="aq">q</label> <input id="aq" type="range" min="0" max="13" step="0.5" value="5"> <span id="aqv" class="mono"></span></div>
   <div class="card" style="overflow-x:auto"><table class="n" id="asst"></table></div>
+</section>
+
+<section id="code-s">
+  <h2>The binary code, and the Hamming and Golay codes</h2>
+  <p class="lede">Arkani-Hamed, Thomas and Trnka described the amplituhedron "in binary": a point is read by the signs of one row of brackets, and it has exactly k changes of sign. On the tree's amplituhedron that is a theorem for m = 2 and m = 4 ({{flips_two}}, {{flips_four}}). Write each sign as 0 or 1 and mark where neighbours differ: that is the
+  <b>flip word</b>, and the number of flips is its weight ({{nflips_eq_wt}}), so a point's flip word has weight k ({{amplituhedron_word_two}}). For m = 1 their cells are exactly the flip words of weight k (arXiv:1704.05069, (7.1)).</p>
+  <p class="lede">The cells with few flips form a ball around the all-plus signs. A linear code whose balls fill the space with no overlap tiles it ({{perfect_of_card}}, {{card_ball}}). With 8 brackets the Hamming code does, 16 · 8 = 2⁷ ({{ham7_perfect}}); with 24 the Golay code, 4096 · 2048 = 2²³, its distance read off the tree's minimum weight ({{golay23_dist}}, {{golay23_perfect}}). So every row of signs is a cell with at most one flip (three for 24), re-signed by a word whose flips are a codeword, and that codeword is unique ({{eight_signs}}, {{resign_eight}}, {{twentyfour_signs}}, {{resign_twentyfour}}). Click the signs:</p>
+  <div class="controls"><button class="btn on" id="c8" type="button">8 brackets, Hamming</button><button class="btn" id="c24" type="button">24 brackets, Golay</button><button class="btn" id="crand" type="button">random signs</button><button class="btn" id="cpar" type="button">parity (−1)ᵃ</button></div>
+  <div class="card" id="signs" style="overflow-x:auto"></div>
+  <div class="card" id="tile"></div>
+  <p class="lede">The paper's parity, Z<sub>a</sub> ↦ (−1)<sup>a</sup> Z<sub>a</sub>, adds the all-ones word to the flip word, k ↦ N − k ({{parity_flips}}), and the all-ones word is in both codes ({{ones_ham7}}, {{ones_golay23}}), so parity maps the tiling to itself. Put the deleted coordinate back as a parity bit and these are the tree's codes of E₈ and of the Golay lattice ({{ham7_extend}}, {{golay23_extend}}; E₈ by Construction A, {{constructionA_e8}}). With 9 particles and k ≤ 1, or 25 and k ≤ 3, the amplituhedron's points sit at the centres of their tiles ({{amplituhedron_leader_nine}}, {{amplituhedron_leader_twentyfive}}).</p>
+  <p class="note">That every flip word of weight k is read by some point is not proved for m ≥ 2; the paper leaves it open.</p>
+</section>
+
+<section id="glue-s">
+  <h2>Gluing two legs</h2>
+  <p class="lede">The ABJM on-shell diagrams of Arkani-Hamed and his coauthors (arXiv:1212.5605, §13.2) live on the null Grassmannian: planes C with C · Cᵀ = 0. Over the field with two elements a null plane is a self-dual code, and the gauge (1 | R) is null exactly when R is orthogonal ({{gauge_null_iff}}). The tree's Golay generator is literally (1 | A) ({{golay_gauge}}), and the E₈ code is (1 | B) after one swap of coordinates ({{ham_gauge}}). A maximal minor of a null plane equals its complement over 𝔽₂ ({{det_eq_compl}}), which gives det A = 1 for free ({{golayA_det}}).</p>
+  <p class="lede">A diagram is glued by identifying two legs. Over 𝔽₂: keep the codewords with x<sub>A</sub> = x<sub>B</sub> and delete both coordinates. A self-dual code of length n + 2 becomes a self-dual code of length n, one dimension less ({{glue_selfDual}}, {{finrank_glue}}). Orthogonality survives because two equal coordinates add 2 x<sub>A</sub> y<sub>A</sub> = 0 ({{glue_selfOrth}}). The dimension is the content: the condition costs at most one ({{finrank_le_inf_legs}}), the deletion at most one more, and the two never both happen ({{finrank_glue_ge}}). The Golay code glues to a self-dual [22, 11] code ({{golay_glue}}). Pick a code and two legs:</p>
+  <div class="controls"><button class="btn on" id="g8" type="button">E₈ code, length 8</button><button class="btn" id="g24" type="button">Golay code, length 24</button> <label for="ga">leg A</label> <input id="ga" type="number" min="1" max="24" value="7" style="width:4em"> <label for="gb">leg B</label> <input id="gb" type="number" min="1" max="24" value="8" style="width:4em"></div>
+  <div class="card" id="gluef"></div>
+  <p class="note">The theorem is stated for the last two coordinates; any two are the same after relabelling. ABJM's vertex is null at every angle ({{abjm_vertex_null}}), but over 𝔽₂ it is the identity or the swap ({{vertex_angles}}), so gluing vertices over 𝔽₂ builds only codes {(x, Px)}, never E₈. The tree's own gluing of the amplituhedron is the other one in the same paper, cluster amalgamation: the seed of Gr(3, 8) is two of Gr(3, 6) and a seam, and E₈ is two D₄ and a glue ({{halves_D4}}, {{glue_root_counts}}).</p>
+</section>
+
+<section id="cdef-s">
+  <h2>The defect, with the codes as the rule</h2>
+  <p class="lede">A cell of Gr(2, 4) exchanges in two ways, the two terms of its Plücker relation, with weights x and 1 − x. Four copies of the exchange agree when they all choose the same way; the gluons' defect is that they do not ({{four_words}}, {{disagree_cell}}). Free cells multiply their chances to agree ({{agree_glue}}). When cells share what they exchange, their ways are bound by a linear rule over 𝔽₂, a code, and each set of disjoint codewords is a move that can be made by itself: the chance to agree falls by one factor for each ({{code_lose}}).</p>
+  <p class="lede">Take the codes of the tiling as the rule. The E₈ code on 8 cells has two disjoint words of weight 4, so four copies agree with chance at most exp(−7 (m(1 − m))⁴) ({{e8_cells_lose}}). The Golay code on 24 cells has a trio, three disjoint octads: at most exp(−(21/2)(m(1 − m))⁸) ({{golay_cells_lose}}). Glued at two legs, two octads of the trio miss the legs and survive: at most exp(−7 (m(1 − m))⁸) on the 22 cells ({{glued_cells_lose}}). Here every cell sits at the same place x, and m is its distance from the nearer end:</p>
+  <div class="controls"><label for="dx">place x</label> <input id="dx" type="range" min="0.02" max="0.98" step="0.01" value="0.3"> <span id="dxv" class="mono"></span></div>
+  <div class="card" style="overflow-x:auto"><table class="n" id="deft"></table></div>
+  <p class="note">The exact chance is the sum over the codewords of the fourth power of each word's weight, over the fourth power of the sum, computed here from the generators. The rule raises the chance to agree far above that of free cells, because it allows far fewer words; the free moves still keep it below the bound. The proved bounds use only the disjoint moves, so they are far from sharp, most of all for the octads away from the middle of the cell. That physical cells are bound by these codes is the rule supposed, not derived.</p>
 </section>
 
 <section id="open-s">
@@ -153,6 +195,53 @@ const FV = [1, 2, 3, 4, 5].map(n => fvec(n + 3)), mom = (q, n) => { let s = 0; f
 function drawAss(){ const q = +$('aq').value; $('aqv').textContent = q; let bad = 0; $('asst').innerHTML = '<tr><th>polygon</th><th>faces of dimension 0, 1, 2, …</th><th>sum of (q − 1)<sup>dim</sup></th><th>the integral</th></tr>' + FV.map((f, i) => { const n = i + 1, a = f.reduce((s, c, d) => s + c * (q - 1) ** d, 0), b = mom(q, n); if (Math.abs(a - b) > 1e-6 * (1 + Math.abs(a))) bad++; return `<tr><td>${n + 3} sides</td><td>${f.join(', ')}</td><td>${num(+a.toFixed(3))}</td><td>${num(+b.toFixed(3))}</td></tr>`; }).join(''); $('asst').dataset.bad = bad; }
 $('aq').addEventListener('input', drawAss);
 drawBrk(); drawPoly(); drawWave(); drawCos(); drawAss();
+
+// ---- codes (scripts/amplituhedronview.py): words as bit masks, coordinate j is bit j; generators copied from CodeLadder.lean (hamGen, golayGen)
+const HAMG = [[1,1,1,1,1,1,1,1],[0,1,0,1,0,1,0,1],[0,0,1,1,0,0,1,1],[0,0,0,0,1,1,1,1]];
+const GOLG = [[1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,1,1,0,0,0,1,1],[0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,1,0,0,1,0],[0,0,1,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,1,0,1,0,1,1],
+  [0,0,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,1,1,1,0,1,1,0],[0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,1,1,0,1,1,0,0,1],[0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,1,1,0,1,1,0,1],
+  [0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,0,0,1,1,0,1,1,1],[0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,1,0,1,1,1,1,0,0,0],[0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,1,0,1,1,1,1,0,0],
+  [0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,1,0,1,1,1,1,0],[0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,1,1,0,0,0,1,1,0,1],[0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,1,1,0,0,0,1,1,1]];
+const mask = r => r.reduce((m, b, j) => m | (b << j), 0), pc = x => { let c = 0; while (x){ x &= x - 1; c++; } return c; };
+const span = G => { const R = G.map(mask), W = []; for (let c = 0; c < 1 << R.length; c++){ let w = 0; R.forEach((r, i) => { if (c >> i & 1) w ^= r; }); W.push(w); } return W; };
+const E8W = span(HAMG), GOLW = span(GOLG);
+// the punctured codes: Hamming = E8 code less coordinate 0; Golay23 = Golay less coordinate 23
+const H7 = [...new Set(E8W.map(w => w >> 1))], G23 = [...new Set(GOLW.map(w => w & ((1 << 23) - 1)))];
+let CM = 8, SG = [0, 0, 1, 1, 1, 0, 0, 0];
+function flipOf(s){ let f = 0; for (let i = 0; i + 1 < s.length; i++) if (s[i] !== s[i + 1]) f |= 1 << i; return f; }
+function drawCode(){ $('c8').classList.toggle('on', CM === 8); $('c24').classList.toggle('on', CM === 24); const N = CM - 1, C = CM === 8 ? H7 : G23, t = CM === 8 ? 1 : 3, f = flipOf(SG);
+  let best = null, cnt = 0; for (const c of C){ const d = pc(f ^ c); if (d <= t){ cnt++; best = c; } }
+  const s0 = SG.slice(); { let e = 0; for (let i = 0; i < CM; i++){ if (i > 0 && (best >> (i - 1) & 1)) e ^= 1; s0[i] ^= e; } }
+  const sg = b => b ? '−' : '+', bits = (x, n) => Array.from({length: n}, (_, i) => x >> i & 1 ? '1' : '0').join('');
+  $('signs').innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:4px">${SG.map((b, i) => `<button class="btn${b ? '' : ' on'}" data-i="${i}" type="button" style="min-width:2.2em;padding:4px 6px">${sg(b)}</button>`).join('')}</div><p class="note" style="margin:8px 0 0">The signs of ${CM} brackets ⟨Y Z₀ Zⱼ⟩. Click one to turn it over.</p>`;
+  $('signs').querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { SG[+b.dataset.i] ^= 1; drawCode(); }));
+  $('tile').dataset.unique = cnt; $('tile').dataset.hok = HOK; $('tile').innerHTML = `<div class="kv"><span>flip word</span><b class="mono">${bits(f, N)}</b><span>flips k</span><b>${pc(f)}</b><span>the ${CM === 8 ? 'Hamming' : 'Golay'} word within ${t}</span><b class="mono">${bits(best, N)}</b><span>codewords within ${t}</span><b>${cnt}</b><span>the cell, re-signed</span><b class="mono">${s0.map(sg).join(' ')}</b><span>its flips</span><b>${pc(f ^ best)}</b></div>
+    <p class="note" style="margin:10px 0 0">${CM === 8 ? (HOK ? `All 128 flip words checked here: each has exactly one Hamming word within one flip (${H7.length} words, ${H7.length} · 8 = 128).` : 'The check over the 128 flip words failed.') : `The ${G23.length} Golay words are at distance at least ${GMIN} from each other, so the balls of radius 3 do not overlap, and ${G23.length} · 2048 = ${num(G23.length * 2048)} = 2²³ fills the space.`}</p>`; }
+const GMIN = Math.min(...G23.filter(w => w).map(pc)), HOK = (() => { for (let f = 0; f < 128; f++){ if (H7.filter(c => pc(f ^ c) <= 1).length !== 1) return false; } return true; })();
+$('c8').addEventListener('click', () => { CM = 8; SG = [0, 0, 1, 1, 1, 0, 0, 0]; drawCode(); }); $('c24').addEventListener('click', () => { CM = 24; SG = Array.from({length: 24}, (_, i) => i > 7 && i < 15 ? 1 : 0); drawCode(); });
+$('crand').addEventListener('click', () => { SG = SG.map(() => Math.random() < .5 ? 1 : 0); drawCode(); }); $('cpar').addEventListener('click', () => { SG = SG.map((b, i) => b ^ (i & 1)); drawCode(); });
+
+// ---- gluing: keep x_A = x_B, delete A and B; rank over F2 by elimination on masks
+function rank2(W){ const B = []; for (let w of W){ for (const b of B) w = Math.min(w, w ^ b); if (w) B.push(w); } return B.length; }
+let GC = 8;
+function drawGlue(){ $('g8').classList.toggle('on', GC === 8); $('g24').classList.toggle('on', GC === 24); const W = GC === 8 ? E8W : GOLW, n = GC; let A = Math.min(Math.max(1, +$('ga').value), n) - 1, B = Math.min(Math.max(1, +$('gb').value), n) - 1;
+  if (A === B){ $('gluef').innerHTML = '<p class="note">Pick two different legs.</p>'; return; }
+  const keep = W.filter(w => (w >> A & 1) === (w >> B & 1)), del = w => { let r = 0, k = 0; for (let j = 0; j < n; j++){ if (j === A || j === B) continue; if (w >> j & 1) r |= 1 << k; k++; } return r; };
+  const G = [...new Set(keep.map(del))], k0 = rank2(W), k1 = rank2(G), orth = G.every(u => G.every(v => pc(u & v) % 2 === 0)), legs = (1 << A) | (1 << B), inC = W.includes(legs);
+  const wd = {}; G.forEach(w => { const d = pc(w); wd[d] = (wd[d] || 0) + 1; });
+  $('gluef').dataset.v = [k0, k1, orth].join(); $('gluef').innerHTML = `<div class="kv"><span>the code</span><b>length ${n}, dimension ${k0}</b><span>words with x<sub>A</sub> = x<sub>B</sub></span><b>${keep.length} of ${W.length}</b><span>the glued code</span><b>length ${n - 2}, dimension ${k1}</b><span>self-orthogonal</span><b>${orth ? 'yes' : 'no'}</b><span>self-dual</span><b>${orth && 2 * k1 === n - 2 ? 'yes' : 'no'}</b><span>weights of the glued code</span><b>${Object.keys(wd).sort((a, b) => a - b).map(d => `${wd[d]} of weight ${d}`).join(', ')}</b></div>
+    <p class="note" style="margin:10px 0 0">${inC ? `e<sub>A</sub> + e<sub>B</sub> is a codeword, so every word already had x<sub>A</sub> = x<sub>B</sub>: the condition cost nothing and the deletion lost the one line of e<sub>A</sub> + e<sub>B</sub>.` : `e<sub>A</sub> + e<sub>B</sub> is not a codeword, so the condition halved the code and the deletion lost nothing.`}${Object.keys(wd).some(d => d % 4) ? ' The glued code is not doubly even: a word with x<sub>A</sub> = x<sub>B</sub> = 1 lost weight 2.' : ''}</p>`; }
+$('g8').addEventListener('click', () => { GC = 8; $('ga').value = 7; $('gb').value = 8; drawGlue(); }); $('g24').addEventListener('click', () => { GC = 24; $('ga').value = 23; $('gb').value = 24; drawGlue(); }); ['ga', 'gb'].forEach(i => $(i).addEventListener('input', drawGlue));
+
+// ---- the defect under a code: every cell at x; word x w = x^(n − wt) (1 − x)^wt (CellDefect.word, way); agree = Σ word⁴ / (Σ word)⁴
+const GLUED = (() => { const n = 24, A = 22, B = 23, keep = GOLW.filter(w => (w >> A & 1) === (w >> B & 1)); return [...new Set(keep.map(w => w & ((1 << 22) - 1)))]; })();
+const wdist = W => { const d = {}; W.forEach(w => { const k = pc(w); d[k] = (d[k] || 0) + 1; }); return d; };
+const DEFC = [['E₈ code', 8, wdist(E8W), t => Math.exp(-7 * t ** 4)], ['Golay code', 24, wdist(GOLW), t => Math.exp(-10.5 * t ** 8)], ['Golay code glued', 22, wdist(GLUED), t => Math.exp(-7 * t ** 8)]];
+function drawDef(){ const x = +$('dx').value, m = Math.min(x, 1 - x), t = m * (1 - m); $('dxv').textContent = x.toFixed(2);
+  const ag = (n, D) => { let a = 0, b = 0; for (const k in D){ const w = x ** (n - k) * (1 - x) ** k; a += D[k] * w ** 4; b += D[k] * w; } return a / b ** 4; };
+  let bad = 0; $('deft').innerHTML = '<tr><th>rule</th><th>cells</th><th>codewords</th><th>chance that four copies agree</th><th>proved bound</th><th>free cells, same places</th></tr>' + DEFC.map(([nm, n, D, bd]) => { const a = ag(n, D), b = bd(t), fr = (x ** 4 + (1 - x) ** 4) ** n; if (a > b + 1e-12) bad++; return `<tr><td>${nm}</td><td>${n}</td><td>${num(Object.values(D).reduce((s, c) => s + c, 0))}</td><td>${a.toExponential(3)}</td><td>${b > .99 ? '1 − ' + (1 - b).toExponential(2) : b.toFixed(4)}</td><td>${fr.toExponential(3)}</td></tr>`; }).join(''); $('deft').dataset.bad = bad; }
+$('dx').addEventListener('input', drawDef);
+drawCode(); drawGlue(); drawDef();
 '''
 
 
@@ -162,7 +251,7 @@ def main():
     need(ASS, '∑ F ∈ faces (n + 1), (q - 1) ^ F.dim = ∫ θ in (0 : ℝ)..π, rotEnergy q θ ^ n * haar θ')
     code = {'__TNN__': N.block(AMP, 'def TNN'), '__POS__': N.block(AMP, 'def PosData'), '__AMP__': N.block(AMP, 'def amplituhedron'), '__CUTS__': N.block(WAV, 'def cuts'), '__PSI__': N.block(WAV, 'def psi').split('\n  termination_by')[0],
             '__AMPL__': N.block(WAV, 'def amp '), '__COS__': N.block(COS, 'def cosmohedron')}
-    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('open-s', 'What is missing'),
+    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('open-s', 'What is missing'),
             ('thm-s', 'The theorems')], code)
 
 

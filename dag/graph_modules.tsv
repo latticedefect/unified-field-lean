@@ -9643,6 +9643,7 @@ Vendor.Whole.Dec28.WeilDischarge.WeilDischargeConsumers	731a11abbbf481c3e153f245
 Vendor.Whole.Dec28.WeilRoots.WeilRoots	fb168de0f071a8394407eeaac257290c76d52336	9
 Vendor.Whole.Dec29.ActionBound.BoxRun	21e128b8684e856f418d6dbc1852ba1fc176d17e	11
 Vendor.Whole.Dec29.ActionBound.Step	058e7d6b02d160a860576808d647e65be4f068c5	21
+Vendor.Whole.Dec29.AmplituhedronCodes.Defects	35698b9eb53d0ba31f32f8b70e0fd539e4c022fc	6
 Vendor.Whole.Dec29.AmplituhedronCodes.FlipTiling	0918de999d8f0558dbc804f2ac90a8ccb7c6516b	41
 Vendor.Whole.Dec29.AmplituhedronCodes.Glue	72b99f0d041b265fa3b7466d966b9b47193047d2	15
 Vendor.Whole.Dec29.AmplituhedronCodes.NullGrassmannian	bce2fed4d5d82482e0c3a35e64dc06f30f844942	20
@@ -9658,7 +9659,9 @@ Vendor.Whole.Dec29.DeuringCount.Descent	182f112fc348b57ed28e2382669e3709f43db24d
 Vendor.Whole.Dec29.DeuringCount.FixedLevelTwo	28dbb8c5957da0ba2ad73a729ce02856b046bcfb	1
 Vendor.Whole.Dec29.DeuringCount.FixedLift	5557377e3a5ea8c6a714a88bd06ba7de7ee16860	3
 Vendor.Whole.Dec29.DeuringCount.FixedTwoTorsion	8ef00c434511df65cdc902688b179ec652ea0159	2
+Vendor.Whole.Dec29.DeuringCount.Forms	d2124af24cbecd0d53dcd4fe484ba5916d7a202a	16
 Vendor.Whole.Dec29.DeuringCount.Halves	169e076a28182ee9a1ce3e922c2b4dc6a9c1f6b1	17
+Vendor.Whole.Dec29.DeuringCount.Homothety	1485d87cb21c3cf8915f4f302eb0581ee3d55980	5
 Vendor.Whole.Dec29.DeuringCount.Integral	21e74f564ad557cd84848ce8d53ac08137f776d7	6
 Vendor.Whole.Dec29.DeuringCount.KroneckerDegree	d76b314c19d2cb20aeed5fbad0ac5d95a249e343	3
 Vendor.Whole.Dec29.DeuringCount.Lattice	574e834d5428e058e7b80bfeb336aa3816ef85b0	3
@@ -9678,6 +9681,10 @@ Vendor.Whole.Dec29.EraKnot.EraKnot	21803f04a93962712add3c3506c993da4a640b94	30
 Vendor.Whole.Dec29.EraKnot.LogDelta	001a541000379f8da2034f9089226834a47c3ee1	21
 Vendor.Whole.Dec29.EraKnot.Words	aa471a2aa01b39277e09290978594ccee064afc1	21
 Vendor.Whole.Dec29.FormalConjectures.AbcProblems	18f0f20f49de8e3ec55df09375fe3bcd027307aa	19
+Vendor.Whole.Dec29.FormalConjectures.Hall	f56b886766034ffec3c7b356975433b32b0b2118	2
+Vendor.Whole.Dec29.FormalConjectures.Hooley	32b4e88842d24578bc0340cba68cc9ff3501ba07	1
+Vendor.Whole.Dec29.FormalConjectures.Millennium	954e26a65e61d8ffaf4270e3806e6eb2a320cb0c	5
+Vendor.Whole.Dec29.FormalConjectures.Mills	ec5be223f8f4e8093f7388382cfad52bc8897dbb	8
 Vendor.Whole.Dec29.GhysLink.Ghys	ca8c3cccc16d739521545dcf576ffdb7de1a920f	21
 Vendor.Whole.Dec29.GhysLink.Lattice	6ac0462d05b04f31ab6b534f98b79e34808438b8	31
 Vendor.Whole.Dec29.GhysLink.Paths	076a1a1f9d90c629a8f5c221b1b4a7aef64a9610	29

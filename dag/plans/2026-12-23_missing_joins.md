@@ -8798,3 +8798,31 @@ count that makes the on-shell diagram's `k` go down by one with each identified 
 **Triviality, and what it does not say.** `glue_selfOrth` is a one-line identity; the content is the dimension. The minor formula (4.47) for the
 row-space gluing is stated by hand above, not proved in Lean. Gluing does not keep a code doubly even: a word with `x_A = x_B = 1` loses weight 2.
 
+## 285. The cell defect with the codes of the tiling as the rule: E₈, Golay, and Golay glued; the tiling, gluing and defects on the amplituhedron page, 2026-12-29
+
+Tom: "add the tiling and the gluing to the amplituhedron viewer page", "you should be also able to link it to the defects on the amplitudedron".
+`Vendor/Whole/Dec29/AmplituhedronCodes/Defects.lean`, `RH.AmplituhedronCodes`, 6 theorems with `#print axioms` (`Axioms.lean`), standard, built under
+memguard; page `dag/viewer/amplituhedron.html` (`scripts/amplituhedronview.py`), sections "The binary code", "Gluing two legs", "The defect under a code".
+
+**What was there.** `RH.CellDefect` (Dec28): a cell of `Gr(2, 4)` exchanges in two ways, the two terms of its Plücker relation, weights `x` and `1 − x`;
+four copies agree with chance `agree`, the gluons' defect is that they do not (`four_words`, `disagree_cell`); free cells multiply (`agree_glue`); and
+**`code_lose`**: when the ways are bound by a binary linear code, each set of disjoint codewords of weight `k` is a free move and costs a factor
+`exp (−(7/2)(m (1 − m))ᵏ)`. It was applied to the lattice's `faceCode` (`shared_in_four_dims`). Joins 282 and 284: the tiling codes and the gluing.
+
+**In Lean.** `e8Moves` (the two halves of the cube, weight 4), `golayMoves` (a trio of octads `{0,1,2,3,4,7,10,12}`, `{5,6,8,9,14,18,19,20}`,
+`{11,13,15,16,17,21,22,23}`), `gluedMoves` (the two octads that miss the legs 22, 23); `e8Moves_mem`, `golayMoves_mem`, `gluedMoves_mem` (by the kernel).
+**`e8_cells_lose`**: 8 cells bound by the `E₈` code agree with chance at most `exp (−7 (m (1 − m))⁴)`. **`golay_cells_lose`**: 24 cells bound by the
+Golay code, at most `exp (−(21/2)(m (1 − m))⁸)`. **`glued_cells_lose`**: 22 cells bound by the glued Golay code, at most `exp (−7 (m (1 − m))⁸)`.
+
+**On the page.** The tiling: click the signs of 8 (24) brackets; the page shows the flip word, the unique codeword within 1 (3) flips, the re-signed cell, and
+checks all 128 flip words (for Golay: minimum distance 7 of the 4096 words and `4096 · 2048 = 2²³`). The gluing: pick the `E₈` or Golay code and two legs;
+the page computes the glued code's dimension, self-orthogonality, weights, and which of the two losses happened. The defect: every cell at one place `x`;
+the exact agreement from the codes' weight distributions against the proved bounds and against free cells.
+
+**What it teaches.** The codes that tile the amplituhedron's sign space, taken as the rule for what glued cells exchange, leave free moves, and each adds
+its defect; gluing two cells removes the move through the legs and keeps the rest. On the page the exact agreement under the `E₈` rule at `x = 0.3` is far
+below the bound: the bounds count only disjoint moves.
+
+**Triviality, and what it does not say.** `code_lose` applied three times; what is found is the disjoint codewords. That physical cells are bound by these
+codes is supposed, as `faceCode` is in `shared_in_four_dims`, not derived.
+
