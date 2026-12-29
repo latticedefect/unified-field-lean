@@ -10545,3 +10545,36 @@ Tom: "frozen mean decesne releatistically down", "Start it". `Vendor/Whole/Dec29
 **What it teaches.** A whole number is a frozen 2-adic reading and a periodic word is a rational one, its loop point; frozen and periodic is a cycle, the orbit comes back. An escape must carry infinite information in its word, never repeating a block of length `K` much past `log₂ y / K` turns at level `y`, while it rides within `0.383/x` of the light cone, a fixed event pushed along the cone by its rest-mass rapidities. That no whole number does this is the escape half, open.
 
 **Triviality, and what it does not say.** `prefix_rapidity` is the logarithm of `prefix_product`; `periodic_stretch_cycle` is `word_dvd` with a size bound; the rest are limits, pigeonhole, `cycle_long` and `escape_deficit`. No range moves. **Not here:** `NoDivergence`.
+
+## 346. One Langlands group for every wave: the primes carry the Hecke angles, the infinite place the energy; and Serre uniformity on the Frey curve, 2026-12-29
+
+Tom: "go for it.. don't they have langlands as well".
+`Vendor/Whole/Dec29/GLnGalois/{Serre, WaveParameter}.lean`, `RH.GLnGalois`, 5 theorems printed in `Axioms.lean`, all standard, no `sorry`. The
+source and the three hypotheses are join 342's.
+
+**Read before building.** The open list's "a group that contains the wave's angles" (`docs/record/open.md`, §2); join 342's `Statement.lean`
+(`Langlands`, `Params.Sources`: `cuspidal`, `exponents`; `HasSystem`, `HasExponents`) and `satoTateMoments_of_gln`; `satakeAngle`,
+`coneCoeff_eq_two_cos`; `freyAB_full` and Alpöge's `SerreUniformityQuestion` (`Dec13/AlpogeStatements/`); their
+`AbcConjecture/SerreUniformity/{Statement, Proof}/SerreUniformityQuestion.lean` and `ZilberPink/` folder.
+
+- **`one_group`**: one Langlands group `L` serves every wave of the billiard. Each wave is an irreducible unitary representation of `L` on
+  `ℂ²`. At almost every prime `p` its Frobenius elements have eigenvalues `e^{±iθ_p}`, `λ_p = 2√p cos θ_p`. At infinity its exponents are
+  `±i Im s`.
+- **`energy_at_infinity`**, no hypothesis: in such a representation the element `e^ζ` of the Weil group of `ℝ` has eigenvalues `e^{∓2itRe ζ}`.
+  It is `HasExponents` read at the exponents `±it`, a computation.
+- **`wave_langlands`**: the two together with `s(1 − s) = ¼ + t²`.
+- **`freyAB_full_of_gln`**: the tree's `freyAB_full` on `Alpoge.SerreUniformityQuestion.Statement`. Their statement file is the tree's copy word
+  for word, all ten definitions compared by script, and their proof file closes it from their abc of slope two. That proof is not among the
+  29 theorems their comparator checks.
+- **Zilber–Pink, compared, not joined.** Their `ShimuraZilberPink.ZilberPink` is Alpöge's `PureShimura.ZilberPink` up to renaming (24
+  definitions identical after renaming, `Sound` = `WellDefined`), but no theorem concluding it was found. Their `SiegelZilberPink.zilberPink`
+  (Siegel modular varieties) is concluded with no hypothesis (`Siegel/Assembly/Main.lean`), a special case of what the tree's
+  `ZilberPinkOfInput` needs. Not in the checked 29 either.
+
+**What it teaches.** One representation of one group holds both halves of a wave: its finite places carry the Hecke angles, its infinite
+place carries the energy, as a phase rotation at frequency `t` under the dilations of the Weil group of `ℝ`. The tree asked for a group
+containing the angles. This group contains the energy as well.
+
+**Triviality, and what it does not say.** `energy_at_infinity` is a definition read off. `one_group` assembles join 342's pieces plus the
+wave's roots (`wave_roots`). It does not identify the dilations with the tree's evolution in `log s` in Lean; that is a reading. All of it
+stays **open in the tree** until the outside cone is compiled or replaced.

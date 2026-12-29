@@ -90,6 +90,8 @@ large `η`.
   contains the wave's angles. Since 2026-12-29 both follow from constantterm/gln's theorem on Maass forms, taken as two
   named hypotheses (`RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`): the billiard's wave is proved to be that
   form (`isEigenform`) with the same completed `L`-function (`completed_eq`). Its 129,496 files are not compiled here.
+  The group that contains the angles is their Langlands group, on the same named hypotheses: each wave is a two-dimensional
+  representation of one group, angles at the primes and energy at infinity (`RH.GLnGalois.wave_langlands`).
 - **The symmetric square** (`SymSqEntire`), the first step of the first of those routes. It is exactly the vanishing
   of the Rankin–Selberg integral at the zeros of `ξ` (`symSqEntire_iff_rankinDivisible`). It is **proved**
   (2026-12-25, `RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`, `Vendor/Whole/Dec25/SymSqEntire/Shimura/`): the

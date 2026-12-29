@@ -2,6 +2,8 @@ import Vendor.Whole.Dec29.GLnGalois.SatoTate
 import Vendor.Whole.Dec29.GLnGalois.LevelTwo
 import Vendor.Whole.Dec29.GLnGalois.Rank16
 import Vendor.Whole.Dec29.GLnGalois.SymmetricPowers
+import Vendor.Whole.Dec29.GLnGalois.Serre
+import Vendor.Whole.Dec29.GLnGalois.WaveParameter
 
 /-! Axioms of the Galois joins with constantterm/gln: every line should show `propext`, `Classical.choice`, `Quot.sound` alone. The outside
 statements are hypotheses in the types, not axioms. -/
@@ -28,3 +30,8 @@ statements are hypotheses in the types, not axioms. -/
 #print axioms RH.GLnGalois.symmetricPower_zeros
 #print axioms RH.GLnGalois.wave_symmetricPower_zeros
 #print axioms RH.GLnGalois.delta_symmetricPower_zeros
+#print axioms RH.GLnGalois.freyAB_full_of_gln
+#print axioms RH.GLnGalois.wave_roots
+#print axioms RH.GLnGalois.one_group
+#print axioms RH.GLnGalois.energy_at_infinity
+#print axioms RH.GLnGalois.wave_langlands
