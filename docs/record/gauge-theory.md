@@ -36,6 +36,7 @@ Drawn on the site: [The Yang–Mills gap](https://latticedefect.github.io/unifie
 - [The rapidity of the step is the lattice spacing](#the-rapidity-of-the-step-is-the-lattice-spacing)
 - [What comes home turned has a mass](#what-comes-home-turned-has-a-mass)
 - [The gap as an index that changes only at a resonance](#the-gap-as-an-index-that-changes-only-at-a-resonance)
+- [From the passage, one compression and finitely many steps at one coupling](#from-the-passage-one-compression-and-finitely-many-steps-at-one-coupling)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
 
 ## Gauge theory
@@ -524,6 +525,27 @@ with rank one and never has a level exactly at the threshold ends with a gap (`h
 `contracts_of_path`). It is enough that a level at the threshold gains less from the coupling than the threshold does,
 the place vortex stretching has in the growth of enstrophy (`not_hasNeg_of_crossing`, `gap_of_stretch_bound`). These
 are finite-dimensional, and the inequality at a resonance is open for the transfer step.
+
+## From the passage, one compression and finitely many steps at one coupling
+
+The light layer (`Vendor/Whole/Dec29/YMLight/`, 2026-12-29) takes Alpöge and Sussman's renormalisation group and ym_gap's door as
+named statements and joins them to the chain. Their cube bound along a family whose spacing follows their running puts one box of
+bounded physical size on the family if their constant satisfies `K n⁴ < 1/1280`, and with the door that gives existence with a mass
+gap at SU(3) (`physicalBox_of_passageAlong`, `ym_mass_gap_su3`). Their constant is extensive, at least `log 2 + 2` per coarse block,
+because the last stage's fluctuation integral is bounded on both sides; keeping the vacuum part's `n⁻⁵` decay, the input becomes the
+fluctuation part of `log Z` at the passage settling faster than `n⁻⁴` (`cubeDefect_le_of_split`, `ym_mass_gap_su3_of_fluctuation`).
+
+For SU(2), from the passage coupling `P`, at most `4P + 8 log P + 118` Migdal–Kadanoff steps take any plaquette weight of curvature
+`P` to the flat end, where its box defect is below `1/100` (`descentSteps_le`, `descent_flat`). From the bare coupling the count
+grows like `4β` and outruns asymptotic freedom; from the passage it is fixed. The junction compares the true theory at the passage
+with such a weight. It holds exactly when the free energy of the true theory over the weight is superadditive in the period
+(`junction_identity`, `junction_iff`). A free energy per site cancels (`junction_of_perSite`), and a sandwich by per-site free
+energies leaves the volume as slack (`slack_of_sandwich`), so pointwise bounds on the blocked density cannot give it. Wilson's own
+weight at `P` has curvature `P`, and with it the junction is a compression of Wilson's theory by the passage block,
+`P_β(ℓs) ≤ P_P(s) + η` (`compression_of_slack`). What is left is that compression along the family and finitely many `Purer`
+comparisons at the one coupling `P`, which give the four-dimensional lattice's gap there (`uniformGap_at_passage`); together they
+give a gap in physical units (`physical_gap_of_compression`). The compression is matching between scales and does not see the
+group; the confinement is at one coupling. Both are open.
 
 ## Classical theorems first proved in Lean here
 
