@@ -6429,10 +6429,21 @@ and ym_gap's `PurityStep` fails with every constant (`not_purer_strong`, `not_pu
 and the step has the right sign. The repair stops the chain at the crossover with any end box (`chain_to`, `WilsonStop`, `physical_gap_of_stop`). The
 end input is then the box of one weight of influence below `1/4`; the tree has it below `1/14`.
 
+### 10.269 The 29th: ranks 4 and 8, the throat ladder as convolutions
+
+Tom: "Now do ranks 4 and 8". Join 260. `RH.ThroatNodes.hurwitz_moments`: `⟨e₀, Jʲ e₀⟩ = (1/π) ∫ tʲ |Γ(1 + it/2)|² dt`;
+`octavian_moments`: `⟨e₀, Jʲ e₀⟩ = (2/3π) ∫ tʲ |Γ(2 + it/2)|² dt`; with them `hurwitz_cut_gauss`, `octavian_cut_gauss`. The analytic input is one
+elementary integral, `∫ sech a · sech(B − a) da = 2B/sinh B` (`integral_sech_conv`), Mathlib's convolution theorems, Leibniz on the throats
+(`moment_mul`) and `(sech²)'' = 4 sech² − 6 sech⁴`. Standard axioms; both sides give `1, 2, 16, 272, 7936` and `1, 4, 56, 1504, 64256`.
+
+**What it says.** Up the ladder of number systems the throat squares and the measure convolves: Gaussian integers to Hurwitz
+quaternions is `g₂ ⋆ g₂ = 4π g₄`, and Hurwitz to octavians multiplies by `1 + t²/4`. At ranks 2, 4 and 8 the Kerr factor's Gamma measure,
+the tower, its Gauss nodes and the amplituhedron point are one object; rank 1 is left.
+
 
 ### 10.268 The 29th: the bridge, the entry, the collapse
 
-Tom: "try all 3". `Vendor/Whole/Dec29/YMLight/{Bridge, Entry, Collapse}.lean` (13 + 7 + 9 theorems, standard axioms; join 263).
+Tom: "try all 3". `Vendor/Whole/Dec29/YMLight/{Bridge, Entry, Collapse}.lean` (13 + 7 + 9 theorems, standard axioms; join 264).
 
 SameTable's box defect is PurityStep's for every plaquette weight (`defB_eq_defW`), proved by redoing the tree's time-slicing for weights. With
 it and `defB_renorm`, the end of the repaired descent is proved at the tree's own entry: the gap at `P` follows from the `Purer` steps alone, at
