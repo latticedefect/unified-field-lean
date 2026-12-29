@@ -6890,15 +6890,3 @@ data of the Keiper–Li door (`RH.FormalConjectures.xiZeroSet`); `ζ` has no rea
 
 **What it says.** Formal Conjectures' Weil criterion is the photon-free criterion that the thesis's knife proves, and their Li criterion, without
 multiplicity, is still a door, because the Keiper–Li door sees only where the zeros are, not how often they are counted.
-
-### 10.313 The 29th: the defect on the throat's lattice
-
-Tom: "add the throat lattice to the amplituhedron page how does the defect affect the geometry". Join 317. `RH.ThroatLattice.throat_rule`: the
-throat over a code's lattice is the throat over `ℤⁿ` times the chance that `n` free cells at the place `x = Qₑ/(Qₑ + Qₒ)` obey the code.
-`throat_e8_agree`, `throat_golay_agree`: four points of the throat share a coset of `2ℤⁿ` as often as four copies of the cells agree, so the
-`E₈` and Golay defect bounds hold on the lattice. Standard axioms. On `amplituhedron.html`, "The throat over a lattice": a slider for
-`s = e^{2a} + e^{2b}`, the place `x`, the lattice's share of the `ℤⁿ` throat and the chance of agreement for both codes. The page names 100
-theorems.
-
-**What it says.** The code's rule and the code's lattice are one cut, and the throat's width sets the cells' weights. A narrow throat makes
-them agree; a wide one makes them fair coins, `1/|C|³`.
