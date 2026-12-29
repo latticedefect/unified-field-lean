@@ -49,7 +49,7 @@ variable {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (
 attribute [local instance 10000] CategoryTheory.Abelian.toPreadditive
   Preadditive.preadditiveHasZeroMorphisms
 
-set_option maxHeartbeats 1600000 in  -- PORT: heartbeats (slower elaboration at our pin)
+set_option maxHeartbeats 4000000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- Let `K` be a bounded below complex with `f_*`-acyclic terms and `q : (g')^{-1} K ⟶ K'` a
 quasi-isomorphism onto a bounded below complex with `f'_*`-acyclic terms. If the base change map
 is invertible at `K`, then the morphism of complexes `g^{-1} f_* K ⟶ f'_* (g')^{-1} K ⟶ f'_* K'`
@@ -70,19 +70,15 @@ theorem isIso_Q_map_etaleAbelianBaseChange_comp_of_quasiIso
       ((NatTrans.mapHomologicalComplex (etaleAbelianBaseChange.{u, v} f g g' f' h)
           (ComplexShape.up ℤ)).app K ≫
         ((etaleAbelianDirectImage.{u, v} f').mapHomologicalComplex (ComplexShape.up ℤ)).map q)) :=
-  Stacks.Cohomology.DerivedBaseChangeResolution.isIso_Q_map_comp_of_isIso_derivedBaseChange
-    (etaleAbelianDirectImage.{u, v} f) (etaleAbelianInverseImage.{u, v} g)
-    (etaleAbelianInverseImage.{u, v} g') (etaleAbelianDirectImage.{u, v} f')
-    (etaleAbelianBaseChange.{u, v} f g g' f' h)
-    (etaleAbelianDerivedDirectImage.{u, v} f) (etaleAbelianDerivedDirectImage.{u, v} f')
-    (etaleAbelianDerivedDirectImageUnit.{u, v} f) (etaleAbelianDerivedDirectImageUnit.{u, v} f')
-    (etaleAbelianDerivedBaseChange.{u, v} f g g' f' h)
-    (etaleAbelianHomotopyBaseChange.{u, v} f g g' f' h) K K' q
-    (etaleAbelianHomotopyBaseChange_app_quotient_obj.{u, v} f g g' f' h K)
-    (etaleAbelianDerivedBaseChange_fac.{u, v} f g g' f' h _)
-    (isIso_etaleAbelianDerivedDirectImageUnit_app_of_plus_of_rightAcyclic.{u, v} f K hK hac)
-    (isIso_etaleAbelianDerivedDirectImageUnit_app_of_plus_of_rightAcyclic.{u, v} f' K' hK' hac')
-    hbc
+by -- PORT: tactic proof, below
+  -- PORT: the instantiation of the abstract lemma ran out of kernel budget on our pin; the
+  -- PORT: `Qh` form of the same statement is already proved in `AbelianBaseChangeResolution`
+  -- PORT: (`isIso_Qh_map_etaleAbelianHomotopyBaseChange_comp_of_quasiIso`), read here through `Q = quotient ⋙ Qh`
+  rw [DerivedCategory.isIso_Q_map_iff_quasiIso, ← HomologicalComplex.mem_quasiIso_iff, -- PORT: (same)
+    ← HomotopyCategory.quotient_map_mem_quasiIso_iff, ← DerivedCategory.isIso_Qh_map_iff, -- PORT: (same)
+    Functor.map_comp, ← etaleAbelianHomotopyBaseChange_app_quotient_obj] -- PORT: (same)
+  exact isIso_Qh_map_etaleAbelianHomotopyBaseChange_comp_of_quasiIso.{u, v} f g g' f' h -- PORT: (same)
+    K hK hac K' hK' hac' q hbc -- PORT: (same)
 
 end Abelian
 
