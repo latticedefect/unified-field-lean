@@ -24,7 +24,8 @@ CITED = [('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/CycleDiv
          ('Dec29/CollatzWindow/Window', ['K_le_two_m', 'knot_zero_iff', 'least_bracket', 'window_nonempty', 'least_lower_bound']),
          ('Dec29/CollatzWindow/Twist', ['twist_nontrivial_of_negative_charge', 'twist_trivial_charge_zero', 'noNontrivialCycle_iff_chargedTwist']),
          ('Dec29/CollatzWindow/Thermal', ['second_law_least', 'charge_lower', 'reversal_uncertainty']),
-         ('Dec29/CollatzWindow/Interference', ['five_pow_dvd_gap_charge', 'five_interference', 'witness_thirteen'])]
+         ('Dec29/CollatzWindow/Interference', ['five_pow_dvd_gap_charge', 'five_interference', 'witness_thirteen']),
+         ('Dec29/CollatzWindow/Escape', ['verified', 'escape_winds', 'cycle_below_critical', 'small_cycles'])]
 
 BODY = r'''
 <style>#word{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0} #word button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13px var(--sans);cursor:pointer} #word button.o{background:var(--s2);border-color:var(--s2);color:#fff} #word button.e{background:var(--s1);border-color:var(--s1);color:#fff}</style>
@@ -106,8 +107,8 @@ BODY = r'''
   <ul class="open">
     <li><b>The charged twist.</b> The first half is now exactly one statement: every pattern whose billiard path links the trefoil at least once has a nontrivial turn about the cusp, that is, does not close ({{noNontrivialCycle_iff_chargedTwist}}). The patterns that link it zero times or fewer are done: below zero none closes ({{twist_nontrivial_of_negative_charge}}), and at zero only 1 → 2 → 1 does ({{twist_trivial_charge_zero}}). One and two runs are done for every charge. At the prime 5 the charge decides how far the gap reaches into the tower of powers of 5 ({{five_pow_dvd_gap_charge}}), and the test there is a sum of fourth roots of unity ({{five_interference}}). About one charged pattern in five passes it, and charged three-run patterns pass at 5 and fail at another prime of the gap ({{witness_thirteen}}), so no single prime decides.</li>
     <li><b>A bound on loops that does not depend on the number of runs.</b> With one, together with a large finite search, the first half would follow.</li>
-    <li><b>Anything about escape.</b> On the second half the tree has only what holds for almost every number. Nothing excludes a single path that runs off to infinity. Terence Tao's theorem of 2019, that almost all paths come down almost as far as one likes, is much stronger than what is here, and it is not in the tree.</li>
-    <li><b>The finite checks.</b> Computers have verified the conjecture for every number up to more than 10²⁰. No such range is in the Lean.</li>
+    <li><b>Anything about escape.</b> On the second half the tree has what holds for almost every number, and one pointwise fact: a path that never reaches 1, read from its lowest number, winds round the cusp of the billiard at least 0.26154 times per step at every step ({{escape_winds}}), within 0.0004 of the critical rate 2/log₂3 − 1 that no loop reaches ({{cycle_below_critical}}). Nothing excludes a single path that holds that rate forever. Terence Tao's theorem of 2019, that almost all paths come down almost as far as one likes, is much stronger than what is here, and it is not in the tree.</li>
+    <li><b>The finite checks.</b> Computers have verified the conjecture for every number up to more than 10²⁰. In the Lean, the kernel checks every number up to 1199 ({{verified}}), and with the edge bound that rules out every loop with at most 74 odd steps, however many runs it has ({{small_cycles}}).</li>
   </ul>
 </section>
 

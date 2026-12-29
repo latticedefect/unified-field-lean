@@ -15625,6 +15625,7 @@ import Vendor.Whole.Dec29.CollatzWindow.Window
 import Vendor.Whole.Dec29.CollatzWindow.Twist
 import Vendor.Whole.Dec29.CollatzWindow.Thermal
 import Vendor.Whole.Dec29.CollatzWindow.Interference
+import Vendor.Whole.Dec29.CollatzWindow.Escape
 import Vendor.Whole.Dec29.DrumWalls.DrumWalls
 import Vendor.Whole.Dec29.DrumWalls.NodesBlock
 import Vendor.Whole.Dec29.DrumWalls.ShearTurns

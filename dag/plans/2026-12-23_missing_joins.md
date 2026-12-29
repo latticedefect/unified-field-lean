@@ -9492,3 +9492,20 @@ form `Σ ℓᵢᵐ` does not hold for it, though its strip (join 303) does. At r
 
 **What it does not say.** Only `x > 0`; the throat is even, and at `x = 0` the series would be the binomial series at `u = 1`, which is not used. The
 argument that moves the line is not formalized.
+
+## 309. The escape half, pointwise: an orbit that never reaches 1 winds round the cusp within 0.0004 of the critical rate forever; and no nontrivial cycle has at most 74 odd steps, 2026-12-29
+
+Tom: "Divergence half", "Turn to the escape half: a pointwise statement that no single orbit climbs into the cusp". `Vendor/Whole/Dec29/CollatzWindow/Escape.lean`, `RH.CollatzWindow`, 14 theorems and 3 definitions, 13 with `#print axioms` (`Axioms.lean`), within the standard three (the kernel check `checkUpTo_eq` uses none), built under memguard.
+
+**What was there.** `least_not_drops` and `density_not_drops` (138), the averaged statement, the Collatz form of Root I's `noEscape`; `NoDivergence` (132); `second_law_least` (300); `bword_turns_links` (270); `cycle_gap` (65); `three_pow_lt_two_pow`; `K_le_two_m`, `knot_zero_iff` (281); `pattern_point`, `twist_iff_closes` (294). No orbit check in the kernel before this.
+
+**In Lean.**
+- `reachesOne`, `reachesOne_spec`; **`checkUpTo_eq`**: every `n ≤ 1199` reaches 1 within 300 steps (the longest takes 115), by `decide +kernel`; **`verified`**; **`escape_avoids_small`**: an orbit that never reaches 1 never visits a number up to 1199.
+- **`escape_least`**, **`escape_second_law`**: such an orbit has a point `x ≥ 1200` no later point goes below, and read from it every prefix has `2^k x^{c_k} ≤ (3x + 1)^{c_k}`.
+- **`winding_of_second_law`**: `2c_k − k ≥ k (2 log 2/log (3 + 1/x) − 1)`. **`escape_winds`**: the billiard path of the first `k` steps from `x` links the trefoil `2c_k − k` times, and `2c_k − k ≥ k (2 log 2/log (3 + 1/1200) − 1)`, at least `0.26154 k`, at every `k`. **`divergent_winds`**: every unbounded orbit does.
+- **`cycle_below_critical`**: every cycle has `2m − K < K (2 log 2/log 3 − 1)`: below the critical rate `0.26186` per step.
+- **`smallGapCheck_eq`**: for `m ≤ 74`, `K ≤ 148`, `3^m < 2^K`: `m 2^K < 3601 (2^K − 3^m)` (kernel). **`small_cycles`**: with `cycle_gap` the least point of a cycle with at most 74 odd steps is below 1200, so it reaches 1: no nontrivial cycle has at most 74 odd steps, whatever its runs. **`chargedTwist_small`**: the charged twist below 75 odd steps.
+
+**What it teaches.** On the billiard an escaping orbit is a path that keeps winding round the cusp: read from its lowest point it links the trefoil at least `0.26154` times per step, at every prefix. The critical rate is `2/log₂ 3 − 1 = 0.26186`, which every cycle stays below; so an escape would have to hold its winding within `0.0004` of the critical rate forever. That almost no number does this is in the tree (`density_not_drops`); that no number does is the escape half of the conjecture, open. The same kernel check, against the edge, settles the cycle half below 75 odd steps.
+
+**Triviality, and what it does not say.** `checkUpTo_eq` and `smallGapCheck_eq` are evaluations; `escape_*` are `least_not_drops` and `second_law_least`; `winding_of_second_law` is their logarithm; `cycle_below_critical` is `3^m < 2^K`; `small_cycles` is the edge against the check. **Not here:** `NoDivergence`; any bound on an orbit's height by its start; the charged twist above 74 odd steps.

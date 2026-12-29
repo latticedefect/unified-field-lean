@@ -6781,3 +6781,11 @@ Fourteen theorems, standard axioms. On `kerr.html`, "Every rank": the first weig
 
 **What it says.** Each pole of the density is one level of the throat, weighted by its residue; the weights alternate, so the throat has the strip
 but not a positive spectrum.
+
+### 10.304 The 29th: the escape half, pointwise
+
+Tom: "Divergence half", "Turn to the escape half: a pointwise statement that no single orbit climbs into the cusp". `Vendor/Whole/Dec29/CollatzWindow/Escape.lean` (14 theorems, standard axioms or fewer; join 309).
+
+The kernel checks that every number up to 1199 reaches 1 (`checkUpTo_eq`), so an orbit that never reaches 1 lives above 1199 (`escape_avoids_small`). Read from its lowest point, its walk obeys the second law (`escape_second_law`), and on the billiard that is winding: the path links the trefoil at least `0.26154` times per step at every prefix (`escape_winds`), against a critical rate `2/log₂ 3 − 1 = 0.26186` that every cycle stays below (`cycle_below_critical`). The same check, against the edge, rules out every nontrivial cycle with at most 74 odd steps (`small_cycles`).
+
+**What it says.** An escape would be a billiard path holding its winding round the cusp within `0.0004` of the critical rate forever. The averaged statement that almost none do is proved; the pointwise one is the escape half, open.

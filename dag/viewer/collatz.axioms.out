@@ -23,6 +23,7 @@
 -- module Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean 86f8553763f893a1
 -- module Vendor/Whole/Dec29/CollatzKnot/Length.lean cc6ca64c3f2451ee
 -- module Vendor/Whole/Dec29/CollatzKnot/Minkowski.lean 4b1a774e75d10ef7
+-- module Vendor/Whole/Dec29/CollatzWindow/Escape.lean c060d58f5707126b
 -- module Vendor/Whole/Dec29/CollatzWindow/Interference.lean aac9bff6bf62c562
 -- module Vendor/Whole/Dec29/CollatzWindow/Thermal.lean 2801e6c855486c52
 -- module Vendor/Whole/Dec29/CollatzWindow/Twist.lean a050f033dc84c685
@@ -90,4 +91,8 @@
 'RH.CollatzWindow.five_pow_dvd_gap_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.five_interference' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzWindow.witness_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6592 MB, largest Lean process 7563 MB, 45 s compiling, done
+'RH.CollatzWindow.verified' depends on axioms: [propext, Quot.sound]
+'RH.CollatzWindow.escape_winds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.cycle_below_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.small_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 10929 MB, largest Lean process 8637 MB, 7 s compiling, done

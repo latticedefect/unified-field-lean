@@ -2,6 +2,7 @@ import Vendor.Whole.Dec29.CollatzWindow.Window
 import Vendor.Whole.Dec29.CollatzWindow.Twist
 import Vendor.Whole.Dec29.CollatzWindow.Thermal
 import Vendor.Whole.Dec29.CollatzWindow.Interference
+import Vendor.Whole.Dec29.CollatzWindow.Escape
 
 /-! The axioms of the cycle window against every other bound (`RH.CollatzWindow`). -/
 
@@ -62,3 +63,18 @@ import Vendor.Whole.Dec29.CollatzWindow.Interference
 #print axioms RH.CollatzWindow.five_interference
 #print axioms RH.CollatzWindow.witness_thirteen
 #print axioms RH.CollatzWindow.witness_fifteen
+
+-- the escape half, pointwise (Escape.lean)
+#print axioms RH.CollatzWindow.reachesOne_spec
+#print axioms RH.CollatzWindow.checkUpTo_eq
+#print axioms RH.CollatzWindow.verified
+#print axioms RH.CollatzWindow.escape_avoids_small
+#print axioms RH.CollatzWindow.escape_least
+#print axioms RH.CollatzWindow.escape_second_law
+#print axioms RH.CollatzWindow.winding_of_second_law
+#print axioms RH.CollatzWindow.escape_winds
+#print axioms RH.CollatzWindow.divergent_winds
+#print axioms RH.CollatzWindow.cycle_below_critical
+#print axioms RH.CollatzWindow.smallGapCheck_eq
+#print axioms RH.CollatzWindow.small_cycles
+#print axioms RH.CollatzWindow.chargedTwist_small
