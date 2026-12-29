@@ -24,11 +24,15 @@
 -- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
 -- module Vendor/Whole/Dec28/GhostField/GhostField.lean f958b0bb5091bdc1
 -- module Vendor/Whole/Dec28/LandenJoin/LandenJoin.lean e4e3a6632c5db1f6
--- module Vendor/Whole/Dec28/RadiationEntropy/ExactEnergy.lean de3e68d0cdfcc2a5
--- module Vendor/Whole/Dec28/RadiationEntropy/RadiationEntropy.lean 353b27a542578f03
--- module Vendor/Whole/Dec28/RadiationEntropy/SphereGas.lean cd3a28851fab1543
--- module Vendor/Whole/Dec28/RadiationEntropy/SphereModes.lean ccfa09bf76a86c84
--- module Vendor/Whole/Dec28/TwistedTime/GravitationalEntropy.lean fc428042b3e9e660
+-- module Vendor/Whole/Dec28/RadiationEntropy/ExactEnergy.lean e9298d8cd618526c
+-- module Vendor/Whole/Dec28/RadiationEntropy/LightHands.lean 87833467400e4751
+-- module Vendor/Whole/Dec28/RadiationEntropy/LightModes.lean 83bce0f3aa97d9bc
+-- module Vendor/Whole/Dec28/RadiationEntropy/ModeCounts.lean 80ac518be1dbf7a5
+-- module Vendor/Whole/Dec28/RadiationEntropy/RadiationEntropy.lean 1ee04934b5072a95
+-- module Vendor/Whole/Dec28/RadiationEntropy/SphereGas.lean a984dd6e22ab2338
+-- module Vendor/Whole/Dec28/RadiationEntropy/SphereModes.lean b09a8e26d1790c78
+-- module Vendor/Whole/Dec28/RadiationEntropy/WeylCount.lean c5b46048d06e6c02
+-- module Vendor/Whole/Dec28/TwistedTime/GravitationalEntropy.lean 1de4d2c65836de42
 -- module Vendor/Whole/Dec28/TwistedTime/Periods.lean 6d690ad2f358ab99
 -- module Vendor/Whole/Dec28/TwistedTime/RealTime.lean f14b6b163fa290ec
 -- module Vendor/Whole/Dec28/TwistedTime/TwistedTime.lean 2b923455b419d79e
@@ -138,6 +142,23 @@
 'RH.RadiationEntropy.entropy_flat_radiation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RadiationEntropy.turok_D' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RadiationEntropy.entropy_per_radiation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.conformal_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.light_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.light_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.curl_curl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.light_wave_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.light_count_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.light_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.hopf_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.hopf_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.hopf_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.weyl_iff_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.weyl_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.weyl_wave_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.fermion_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.weyl_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.gasEntropy_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RadiationEntropy.stefan_boltzmann_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.phi4_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GhostField.phi4_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -173,4 +194,4 @@
 'RH.WallLattice.parabolic_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseTiles.inflate_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 21241 MB, largest Lean process 6126 MB, 5 s compiling, done
+memguard: lowest available 19442 MB, largest Lean process 5989 MB, 3 s compiling, done

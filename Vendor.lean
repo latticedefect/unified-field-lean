@@ -15565,6 +15565,12 @@ import Vendor.Whole.Dec28.RadiationEntropy.SphereModes
 import Vendor.Whole.Dec28.RadiationEntropy.ExactEnergy
 import Vendor.Whole.Dec28.RadiationEntropy.Lemniscate
 import Vendor.Whole.Dec28.RadiationEntropy.RadiationEntropy
+import Vendor.Whole.Dec28.RadiationEntropy.SolidHarmonics
+import Vendor.Whole.Dec28.RadiationEntropy.LightModes
+import Vendor.Whole.Dec28.RadiationEntropy.LightHands
+import Vendor.Whole.Dec28.RadiationEntropy.WeylModes
+import Vendor.Whole.Dec28.RadiationEntropy.WeylCount
+import Vendor.Whole.Dec28.RadiationEntropy.ModeCounts
 import Vendor.Whole.Dec28.GhostField.GhostField
 import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
 import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin

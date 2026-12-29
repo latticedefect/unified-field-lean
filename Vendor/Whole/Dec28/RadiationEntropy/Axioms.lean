@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec28.RadiationEntropy.SphereModes
 import Vendor.Whole.Dec28.RadiationEntropy.ExactEnergy
 import Vendor.Whole.Dec28.RadiationEntropy.RadiationEntropy
+import Vendor.Whole.Dec28.RadiationEntropy.ModeCounts
 
 /-! The axioms of the radiation's entropy (`RH.RadiationEntropy`). -/
 
@@ -44,3 +45,32 @@ import Vendor.Whole.Dec28.RadiationEntropy.RadiationEntropy
 #print axioms RH.RadiationEntropy.turok_D
 #print axioms RH.RadiationEntropy.entropy_per_radiation
 #print axioms RH.RadiationEntropy.entropy_ratio_flat
+#print axioms RH.RadiationEntropy.har_dense
+#print axioms RH.RadiationEntropy.conformal_four
+#print axioms RH.RadiationEntropy.cylinder_metric
+#print axioms RH.RadiationEntropy.mem_lightModes_iff
+#print axioms RH.RadiationEntropy.light_scaling
+#print axioms RH.RadiationEntropy.light_count
+#print axioms RH.RadiationEntropy.curl_eps
+#print axioms RH.RadiationEntropy.curl_rsq
+#print axioms RH.RadiationEntropy.curl_curl
+#print axioms RH.RadiationEntropy.light_wave_iff
+#print axioms RH.RadiationEntropy.light_count_hand
+#print axioms RH.RadiationEntropy.light_complete
+#print axioms RH.RadiationEntropy.hopf_light
+#print axioms RH.RadiationEntropy.hopf_hand
+#print axioms RH.RadiationEntropy.hopf_circle
+#print axioms RH.RadiationEntropy.quat_clifford
+#print axioms RH.RadiationEntropy.bar_weyl
+#print axioms RH.RadiationEntropy.lapC_surj
+#print axioms RH.RadiationEntropy.dirac_rsq
+#print axioms RH.RadiationEntropy.weyl_iff_dirac
+#print axioms RH.RadiationEntropy.dirac_pos
+#print axioms RH.RadiationEntropy.dirac_neg
+#print axioms RH.RadiationEntropy.weyl_wave_iff
+#print axioms RH.RadiationEntropy.weyl_count
+#print axioms RH.RadiationEntropy.fermion_count
+#print axioms RH.RadiationEntropy.weyl_complete
+#print axioms RH.RadiationEntropy.gasEntropy_modes
+#print axioms RH.RadiationEntropy.gasEnergy_modes
+#print axioms RH.RadiationEntropy.stefan_boltzmann_modes

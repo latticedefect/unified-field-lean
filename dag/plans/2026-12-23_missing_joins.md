@@ -6997,7 +6997,7 @@ Tom: "Prove the radiation's entropy". `Vendor/Whole/Dec28/RadiationEntropy/` (`M
 
 **Whose it is.** The comparison of `S_g` with `S_r`, its figure, `Tr e^{−βH} = e^{S − βU}`, the adiabatic invariance and `D` are Turok and Boyle's (arXiv:2201.07279); the laws of radiation are Stefan's, Boltzmann's and Planck's; that such sums over modes are modular is known (Cardy 1991; Kutasov and Larsen 2001). The threshold and the exact constant are not in their paper.
 
-**Triviality, and what it does not say.** `adiabatic` is the scale invariance of the sums. The statements about the universe use the law for short waves (`lightEntropy`), which `stefan_boltzmann` proves to be the limit of the gas, not the gas at a finite temperature. **Check.** At `T√κ⁻¹ = 1/2, 1, 3` the sum over modes agrees with `scalar_exact` to `10⁻¹⁵`, light on the page likewise. **Not here:** the counts `2(n² − 1)` of light and `2(ν² − ¼)` of a Weyl fermion; interactions; `g` changing with temperature; that `S_g` counts states.
+**Triviality, and what it does not say.** `adiabatic` is the scale invariance of the sums. The statements about the universe use the law for short waves (`lightEntropy`), which `stefan_boltzmann` proves to be the limit of the gas, not the gas at a finite temperature. **Check.** At `T√κ⁻¹ = 1/2, 1, 3` the sum over modes agrees with `scalar_exact` to `10⁻¹⁵`, light on the page likewise. The counts `2(n² − 1)` of light and `2(ν² − ¼)` of a Weyl fermion are section 213. **Not here:** interactions; `g` changing with temperature; that `S_g` counts states.
 
 ## 212. The condensate is the neutral channel of Hartnoll and Yang's gas, a photon of each charge per pair, and it evaporates at s = 1, where the photon condenses at every prime, 2026-12-28
 
@@ -7017,3 +7017,17 @@ Tom: "tie the condensate to the photon condensing at s = 1". `Vendor/Whole/Dec28
 
 **Triviality, and what it does not say.** `gas_neutral`, `neutral_eq_photon`, `neutral_at_photon_point` are algebra; `neutral_is_bose` a geometric series; `photon_iff_neutral` is the tree's `photon_condenses` beside Euler's `Σ 1/p = ∞` through `summable_groundEnergy_iff`; the global statements are §210 at `σ = s − ½`. The photon's own product over all the primes, `ζ(s)ζ(s − 1)`, has its pole at `s = 2`; what coincides at `s = 1` is the photon at each prime and the neutral channels of all of them. In the tree's language (`RH.Condensation.Condensed`) the condensate is the empty state; Bose–Einstein condensation of a mode empties it.
 
+## 213. The modes of light and of a Weyl fermion on the three-sphere, counted from their field equations, 2026-12-28
+
+Tom: "Prove the mode counts for light and fermions". `Vendor/Whole/Dec28/RadiationEntropy/` (`SolidHarmonics`, `LightModes`, `LightHands`, `WeylModes`, `WeylCount`, `ModeCounts`), `RH.RadiationEntropy`, 29 more theorems in `Axioms.lean`, standard, built under memguard. Drawn as picture 6 of the Turok page.
+
+**What was there.** `SpherePacking.harmonicHomogeneousSubmodule`, `finrank_harmonicHomogeneousSubmodule`, `homogeneousLaplacian_surjective` and Fischer's inner product (the metric codes); `modes_count` (211); `RH.OneUnit.light_zero_point`, which takes `2(n² − 1)` as given; `RH.DiracTwistor.maxwell_iff` and the Dirac equation in flat and Kerr space-time. No count of the solutions on a sphere.
+
+**In Lean.**
+- Light: `conformal_four`, `cylinder_metric`, `lightModes l` (homogeneous solutions of Maxwell's equations with `x · V = 0`), `mem_lightModes_iff`, **`light_count`**; `curl_eps`, `curl_rsq`, **`curl_curl`**, `light_wave_iff`, **`light_count_hand`**, **`light_complete`**; `hopf_light`, `hopf_hand`, `hopf_circle`.
+- Spinors: `quat_clifford`, `bar_weyl`, `weyl_slashBar`, `lapC_surj`, `dirac_rsq`, `weyl_iff_dirac`, `dirac_pos`, `dirac_neg`, `weyl_wave_iff`, **`weyl_count`**, **`fermion_count`**, **`weyl_complete`**.
+- `har_dense` (on the sphere every polynomial is a sum of harmonics); **`gasEntropy_modes`**, `gasEnergy_modes`, `stefan_boltzmann_modes`.
+
+**What it teaches.** The three counts are one statement, that a first or second order operator is onto: `n² = P(l) − P(l − 2)` for the Laplacian, `4n² − (n − 1)² − (n + 1)² = 2n² − 2` for the divergence and the radial part, `2(P(l + 1) − P(l))` for Weyl's operator, `P` the number of homogeneous polynomials. The missing constants, `−2` for light and `−½` for a Weyl fermion, are what the gauge condition and the half-integer frequencies cost; they are the `E₂` beside the `E₄` in `light_exact`. The spinor's count is the statement that Weyl's operator is a square root of the Laplacian.
+
+**Triviality, and what it does not say.** The spaces are defined by the field equations and the ranks are theorems. The completeness is for polynomial fields on the sphere; that smooth fields are limits of them is not said. The counts are known physics. **Check.** Exact ranks modulo a prime for `l = 0, …, 4`: `0, 6, 16, 30, 48` and `2, 6, 12, 20, 30`. **Not here:** gravitons and the higher spins; that two circles of the lowest mode are linked, computed on the page.

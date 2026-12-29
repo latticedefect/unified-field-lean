@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.SmoothSeries
 Tom, 2026-12-28: "Prove the radiation's entropy".
 
 Space is a three-sphere of curvature `κ`. Radiation does not feel the size of the universe, so in conformal time its frequencies stay fixed: `n √κ`, with `g n² − c` modes for `n = 1, 2, …`, and for
-fermions `ν √κ`, with `f (ν² − ¼)` modes for `ν = ½, 3/2, …` (`SphereModes.lean`: `n²` is the number of harmonics and `n` their frequency for a conformally coupled scalar; `g = c = 2` is light).
+fermions `ν √κ`, with `f (ν² − ¼)` modes for `ν = ½, 3/2, …` (`SphereModes.lean`: `n²` is the number of harmonics and `n` their frequency for a conformally coupled scalar; `g = c = 2` is light, `f = 2` a Weyl fermion: `ModeCounts.lean`).
 
 * `gasEntropy g c f κ T`, `gasEnergy`, `gasLogZ`: the sums over the modes at the temperature `T`. **`gasEntropy_boltzmann`**: the entropy is the sum of `−p log p` over the Boltzmann weights of every
   mode. **`gas_trace`**: the trace of `e^{−H/T}`, the product of the partition functions, is `e^{S − U/T}`, the formula Turok and Boyle start from (arXiv:2201.07279, before eq. 2).

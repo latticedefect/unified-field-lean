@@ -87,15 +87,32 @@ UNI = r'''<section id="uni-s">
     ({{gas_first_law}}), it does not change with the size of the universe ({{adiabatic}}), and for hot light it is (2π²/45) g V T³, with g = 2 for light and ⅞ for each state of a fermion ({{stefan_boltzmann}}). <b>The energy is a modular
     form:</b> for one scalar field the sum over the notes is E₄, so the law T⁴ and the lowest energy ½ζ(−3) = 1/240 are one term seen from the two sides of y ↦ 1/y ({{cub_eq_E4}}, {{scalar_exact}}); for light it is {{light_exact}}.
     <b>The fate</b>, with that law for the entropy: a closed universe never turns back exactly when S⁴ &gt; (π⁴g/720) S<sub>Λ</sub>³ ({{never_turns_iff_radiation}}). The gravitational entropy rises strictly with the entropy of the light ({{entropy_lt_iff}}); for flat space
-    it is (180/(π⁴g))<sup>¼</sup> K(½) S S<sub>Λ</sub><sup>¼</sup> ({{entropy_flat_radiation}}), and Turok and Boyle's constant D comes out when the entropy density is rounded to ρ<sup>¾</sup> as they do ({{turok_D}}). <b>Not in Lean:</b> that light
-    has 2(n² − 1) modes at the note n, which is the textbook count and changes nothing for hot light; forces between the particles; and matter, which this universe does not contain.</p>
+    it is (180/(π⁴g))<sup>¼</sup> K(½) S S<sub>Λ</sub><sup>¼</sup> ({{entropy_flat_radiation}}), and Turok and Boyle's constant D comes out when the entropy density is rounded to ρ<sup>¾</sup> as they do ({{turok_D}}). <b>The numbers of modes</b>
+    are ranks of the solutions of the field equations ({{gasEntropy_modes}}; the next picture). <b>Not in Lean:</b> forces between the particles; and heavy matter, which this universe does not contain.</p>
+  </div>
+  <div class="fig" id="mode-f">
+    <h3>6. How light and matter can vibrate</h3>
+    <p class="lede say">On a sphere, how many ways are there to vibrate at each note? The field equations decide, and the answer is a count. The lowest note of light is a pattern of circles: follow the field from any point and you come back
+    after one turn, and any two of the circles are linked. This is Hopf's fibration. It comes in two hands, mirror images of each other, with three patterns for each. Light at every higher note also comes half left-handed, half right-handed.</p>
+    <div class="controls"><div class="ctl"><label for="hq">follow the field = <b id="hqv"></b></label><input id="hq" type="range" min="0" max="1" step="any" value="0.12"></div><button type="button" class="btn" id="hqb">let it flow</button>
+      <div class="ctl"><label for="hy">turn the picture</label><input id="hy" type="range" min="0" max="6.283" step="any" value="0.5"></div>
+      <div class="ctl"><label for="nq">note = <b id="nqv"></b></label><input id="nq" type="range" min="1" max="7.5" step="0.5" value="3"></div></div>
+    <div class="btns"><button type="button" class="btn on" id="hl">left-handed light</button><button type="button" class="btn" id="hr">right-handed light</button></div>
+    <div class="two"><div class="chart"><h4>The lowest note of light</h4><div class="cap">The sphere has three dimensions; here it is flattened into ordinary space. Each closed curve is one line of the field, and the dots move along it together. The straight line is a circle too: it closes at infinity</div><canvas id="hc" style="display:block;width:100%" role="img" aria-label="linked circles of the Hopf fibration"></canvas></div>
+      <div class="chart"><h4>The number of ways at each note</h4><div class="cap"><span class="sw" style="background:var(--muted)"></span>a field without direction &nbsp; <span class="sw" style="background:var(--s1)"></span><span class="sw" style="background:var(--s2)"></span>light, left and right &nbsp; <span class="sw" style="background:var(--s3)"></span>matter without mass, particle and antiparticle</div><div id="nc" class="pic"></div></div></div>
+    <div class="card" id="nf"></div>
+    <p class="src">In Lean: in four dimensions the size of space drops out of Maxwell's equations ({{conformal_four}}), so light on the sphere is a polynomial solution in flat four-space, and going out by a factor is time passing
+    ({{light_scaling}}). There are 2(n² − 1) of them at the note n ({{light_count}}), n² − 1 for each hand ({{light_count_hand}}); the curl of the curl is n² ({{curl_curl}}), so n is the frequency and no other ({{light_wave_iff}}). For
+    matter without mass Weyl's equation gives ν² − ¼ particles and as many antiparticles at the half-integer note ν ({{weyl_count}}, {{weyl_wave_iff}}). <b>And there is nothing else:</b> on the sphere every polynomial field is a sum of these
+    ({{light_complete}}, up to a gradient, which is no light; {{weyl_complete}}). The lowest light is x ↦ Mx with M antisymmetric ({{hopf_light}}, {{hopf_hand}}), and its lines are circles ({{hopf_circle}}). That two of the circles are linked
+    once is computed here, not proved.</p>
   </div>
 </section>
 '''
 
 REC = r'''
   <div class="fig" id="free-f">
-    <h3>6. Two kinds of bang</h3>
+    <h3>7. Two kinds of bang</h3>
     <p class="lede say">Hartnoll's universe and Turok's start in different ways. In Turok's, all three directions of space open together from a point. In an epoch of Hartnoll's billiard, one direction is stretched without limit
     as you go back to the bang while the other two close, and the bang is a line rather than a point. Turok's free-boundary condition separates them: a certain rate, one for each direction, has to die away at the bang.</p>
     <div class="controls"><div class="ctl"><label for="fu">the billiard's epoch u = <b id="fuv"></b></label><input id="fu" type="range" min="1" max="5" step="0.05" value="2"></div></div>
@@ -109,7 +126,7 @@ REC = r'''
   </div>
 
   <div class="fig" id="hole-f">
-    <h3>7. The black mirror</h3>
+    <h3>8. The black mirror</h3>
     <p class="lede say">Turok's black hole has no inside. Walk toward the horizon and space narrows to a throat; walk on and it opens again into a copy of the outside. The rate at which a clock there ticks, seen from far away, falls to
     zero at the throat and comes out with the opposite sign, just as the scale factor does at the bang.</p>
     <div class="controls"><div class="ctl"><label for="hs">distance from the throat σ = <b id="hsv"></b></label><input id="hs" type="range" min="0" max="7" step="any" value="4"></div><button type="button" class="btn" id="hsb">walk away</button></div>
@@ -120,7 +137,7 @@ REC = r'''
   </div>
 
   <div class="fig" id="ray-f">
-    <h3>8. Why 36 extra fields</h3>
+    <h3>9. Why 36 extra fields</h3>
     <p class="lede say">Every quantum field shakes even in empty space, and the shaking feeds back on gravity in three sums. Matter particles pull the first sum down, light and the other forces push it up, and with the known particles alone
     none of the three is zero. Turok's extra scalars are what is needed to cancel all three at once, and with 12 force fields the count is forced: 48 matter fields, three generations of 16, and 36 scalars.</p>
     <div class="controls"><div class="ctl"><label for="rh">matter fields n½ = <b id="rhv"></b></label><input id="rh" type="range" min="0" max="96" step="1" value="48"></div>
@@ -133,7 +150,7 @@ REC = r'''
   </div>
 
   <div class="fig" id="ghost-f">
-    <h3>9. What a ghost is for</h3>
+    <h3>10. What a ghost is for</h3>
     <p class="lede say">Add a second, faster term to gravity's equation and the force carrier splits in two: the graviton, and a heavy partner that enters with a minus sign, the ghost. At long distance only the graviton is felt. At short
     distance the two nearly cancel, and what is left falls so fast that the infinities of quantum gravity are tamed. The minus sign is the price, and Turok's hidden parity is his way of paying it.</p>
     <div class="controls"><div class="ctl"><label for="gm">ghost mass M = <b id="gmv"></b></label><input id="gm" type="range" min="0" max="1.5" step="any" value="0.6"></div></div>
@@ -142,7 +159,7 @@ REC = r'''
     <p class="src">In Lean: 1/(k²(k² + M²)) = (1/M²)(1/k² − 1/(k² + M²)) ({{ghost_pole}}). The parity and the Born rule that go with the minus sign are picture 9.</p>
   </div>
   <div class="fig" id="field-f">
-    <h3>10. Turok's field in one plane: φ⁴, Ward identity, Krein index, Born rule</h3>
+    <h3>11. Turok's field in one plane: φ⁴, Ward identity, Krein index, Born rule</h3>
     <p class="lede say">Behind the ghost there is an ordinary field with two components, Ω and Υ (upsilon), and a φ⁴ interaction, ½λ²Ω²Υ². Everything Turok uses can be read off the plane of those two components. Its upright direction, T, is a normal
     particle. Its sideways direction, X, is the ghost: moving that way counts as negative.</p>
     <div class="controls"><div class="ctl"><label for="fs">shift the field: φ ↦ φ + c, c = <b id="fsv"></b></label><input id="fs" type="range" min="-1.2" max="1.2" step="any" value="0.45"></div>
@@ -363,4 +380,27 @@ on(['rt', 'rx'], () => { const T = +$('rt').value, x = Math.pow(10, +$('rx').val
   $('rf').dataset.v = er.toExponential(1); $('rf').innerHTML = `<div class="kv"><span>left: entropy of this light</span><b>${S.toFixed(3)}</b><span>left: the law for hot light</span><b style="font-weight:400">${law.toFixed(3)} from its energy, so the sum over the notes is ${(100 * S / law).toFixed(1)}% of it</b>
     <span>right: its fate</span><b>${x < FATE ? 'falls back' : 'grows for ever'}</b><span>right: the border</span><b style="font-weight:400">${FATE.toFixed(4)} = (π⁴/360)^¼, Einstein’s static universe</b><span>right: its curvature</span><b style="font-weight:400">3κ/√(λr) = ${K.toFixed(3)}, fixed by the entropy of the light alone</b>
     <span>left: check</span><b style="font-weight:400">the energy added up note by note agrees with E₄ and E₂ within ${ten(er)}</b></div>`; });
+// ---- the lowest light: x ↦ Mx, M₀₁ = 1, M₂₃ = −s (hopf_hand, s = 1 left, −1 right). With x = (cos α e^{iu}, sin α e^{iv}) the line of the field is u = u₀ − t, v = s t (hopf_circle); drawn from the point x₃ = 1
+let HAND = 1; const hopf = (al, u, v) => { const d = 1 - Math.sin(al) * Math.sin(v); return [Math.cos(al) * Math.cos(u) / d, Math.cos(al) * Math.sin(u) / d, Math.sin(al) * Math.cos(v) / d]; }, hline = (al, u0, t) => hopf(al, u0 - t, HAND * t);
+const HLINES = [[0, 0, 'ink', 4.4], ...Array.from({length: 7}, (_, i) => [.5, 2 * Math.PI * i / 7, 's1', 3.6]), ...Array.from({length: 9}, (_, i) => [.98, 2 * Math.PI * (i + .5) / 9, 's2', 3]), [Math.PI / 2, 0, 'ink', 3]];
+function linking(a, b){ const N = 160, h = 2 * Math.PI / N, A = Array.from({length: N}, (_, i) => hline(a[0], a[1], i * h)), B = Array.from({length: N}, (_, i) => hline(b[0], b[1], (i + .5) * h)), D = P => P.map((p, i) => P[(i + 1) % N].map((x, k) => (x - P[(i + N - 1) % N][k]) / 2)); const dA = D(A), dB = D(B); let s = 0;
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++){ const r = A[i].map((x, k) => x - B[j][k]), n = Math.hypot(...r), p = dA[i], q = dB[j]; s += (r[0] * (p[1] * q[2] - p[2] * q[1]) + r[1] * (p[2] * q[0] - p[0] * q[2]) + r[2] * (p[0] * q[1] - p[1] * q[0])) / n ** 3; } return s / (4 * Math.PI); }
+let LINK = 0; const relink = () => { LINK = linking([.5, 0], [.98, 1]); };
+function drawHopf(){ const cv = $('hc'), W = 900, H = 720; cv.width = W; cv.height = H; const g = cv.getContext('2d'), st = getComputedStyle(document.documentElement), col = n => st.getPropertyValue('--' + n).trim(), yaw = +$('hy').value, tl = 1.05, c = Math.cos(yaw), s = Math.sin(yaw), ct = Math.cos(tl), sn = Math.sin(tl), t0 = 2 * Math.PI * +$('hq').value, k = 118;
+  $('hqv').textContent = Math.round(100 * +$('hq').value) + '% of a turn'; const V = p => { const x = c * p[0] - s * p[1], y = s * p[0] + c * p[1], z = p[2]; return [W / 2 + k * x, H / 2 - k * (y * ct + z * sn), y * sn - z * ct]; }, seg = [];
+  for (const [al, u0, cl, w] of HLINES){ const N = 150; let a = null; for (let i = 0; i <= N; i++){ const p = hline(al, u0, 2 * Math.PI * (i + .13) / N), q = Math.hypot(...p) > 4.2 ? null : V(p); if (a && q) seg.push([(a[2] + q[2]) / 2, a, q, cl, w]); a = q; } }
+  seg.sort((a, b) => b[0] - a[0]); g.lineCap = 'round'; const bg = col('panel') || '#fff', C = {ink: toRgb(col('ink')), s1: toRgb(col('s1')), s2: toRgb(col('s2'))}, B0 = toRgb(bg), mix = (c, t) => `rgb(${c.map((x, i) => Math.round(t * x + (1 - t) * B0[i])).join()})`;
+  for (const [z, a, b, cl, w] of seg){ const near = Math.max(0, Math.min(1, (3 - z) / 5)); g.globalAlpha = 1; g.lineCap = 'butt'; g.strokeStyle = bg; g.lineWidth = w * (.8 + near) + 6; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.lineCap = 'round'; g.strokeStyle = mix(C[cl], .4 + .6 * near); g.lineWidth = w * (.8 + near); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+  g.globalAlpha = 1; for (const [al, u0, cl] of HLINES){ const p = hline(al, u0, t0); if (Math.hypot(...p) > 4) continue; const q = V(p); g.fillStyle = mix(C[cl], 1); g.strokeStyle = bg; g.lineWidth = 3; g.beginPath(); g.arc(q[0], q[1], 9, 0, 7); g.fill(); g.stroke(); } }
+on(['nq'], () => { const q = +$('nq').value, half = q % 1 !== 0, W = 480, H = 380, L0 = 40, B = 330, X = z => L0 + (z - .72) / 7.05 * (W - L0 - 6), Y = v => B - v / 116 * (B - 14), fr = z => Number.isInteger(z) ? String(z) : Math.floor(z) + '½'; $('nqv').textContent = fr(q);
+  let b = [0, 25, 50, 75, 100].map(v => `<line x1="${L0}" y1="${Y(v)}" x2="${W - 6}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L0 - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join('');
+  const bar = (x, w, lo, hi, c, on, tip) => hi > lo ? `<rect x="${x.toFixed(1)}" y="${(Y(hi) + 1).toFixed(1)}" width="${w}" height="${Math.max(.8, Y(lo) - Y(hi) - 1.5).toFixed(1)}" rx="2" fill="${c}" opacity="${on ? 1 : .42}" data-tip="${tip}"/>` : '';
+  for (let n = 1; n <= 7; n++){ const on1 = q === n, l = n * n - 1, m = n * (n + 1), h = n + .5, on2 = q === h; b += bar(X(n) - 14, 12, 0, n * n, 'var(--muted)', on1, `note ${n}: ${n * n} ways without direction`) + bar(X(n) + 1, 12, 0, l, 'var(--s1)', on1, `note ${n}: ${l} left-handed`) + bar(X(n) + 1, 12, l, 2 * l, 'var(--s2)', on1, `note ${n}: ${l} right-handed`)
+      + bar(X(h) - 8, 15, 0, m, 'var(--s3)', on2, `note ${n}½: ${m} for the particle`) + bar(X(h) - 8, 15, m, 2 * m, 'var(--s3)', on2, `note ${n}½: ${m} for the antiparticle`) + `<text class="${on1 ? 'ink' : ''}" x="${X(n).toFixed(1)}" y="${B + 17}" text-anchor="middle">${n}</text>` + (on2 ? `<text class="ink" x="${X(h).toFixed(1)}" y="${B + 17}" text-anchor="middle">${n}½</text>` : ''); }
+  $('nc').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="numbers of modes at each note">${b}<line x1="${L0}" y1="${B}" x2="${W - 6}" y2="${B}" stroke="var(--ink)"/><text x="${(L0 + W) / 2}" y="${H - 8}" text-anchor="middle">the note, how fast it vibrates</text></svg>`;
+  $('nf').innerHTML = `<div class="kv"><span>at the note ${fr(q)}</span><b>${half ? `matter without mass: ${2 * (q * q - .25)} ways, ${q * q - .25} for the particle and ${q * q - .25} for the antiparticle` : `light: ${2 * (q * q - 1)} ways, ${q * q - 1} for each hand; a field without direction: ${q * q}`}</b>
+    <span>what is missing</span><b style="font-weight:400">light cannot sound the note 1, and matter cannot sound the note ½</b><span>high notes</span><b style="font-weight:400">light and matter both come close to twice the ways of a field without direction. In the heat a fermion counts ⅞, so all the known particles, when hot, count as 4 + 2·12 + ⅞·2·45 = 106.75</b>
+    <span>check</span><b style="font-weight:400">two of the circles drawn wind round each other ${LINK.toFixed(3).replace('-', '−')} times (computed); the mirror image gives the opposite sign</b></div>`; });
+const nudge = () => $('nq').dispatchEvent(new Event('input')), setHand = h => { HAND = h; $('hl').classList.toggle('on', h > 0); $('hr').classList.toggle('on', h < 0); relink(); nudge(); drawHopf(); };
+$('hl').addEventListener('click', () => setHand(1)); $('hr').addEventListener('click', () => setHand(-1)); ['hq', 'hy'].forEach(i => $(i).addEventListener('input', drawHopf)); setHand(1); player('hqb', 'hq', 9); onTheme(drawHopf);
 '''

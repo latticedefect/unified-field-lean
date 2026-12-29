@@ -13,8 +13,7 @@ A closed universe is a three-sphere, the unit sphere of four-space. Its harmonic
   `e^{−iωη}` times such a harmonic solves the conformal wave equation in conformal time exactly for `ω² = (l + 1)²` (`wave_solves_iff`): the frequencies are the whole numbers.
 * Every homogeneous polynomial is a sum of such eigenfunctions: that is the tree's `RH.RotorLeeYang.spectral`.
 
-This is `g = 1, c = 0` of `SphereGas.lean`. That light has `2(n² − 1)` modes at the frequency `n`, and a Weyl fermion `2(ν² − ¼)` at the half-integer `ν`, are the textbook counts and are not derived here;
-the entropy at high temperature does not depend on `c`.
+This is `g = 1, c = 0` of `SphereGas.lean`. The `2(n² − 1)` modes of light are `LightModes.lean`, the `2(ν² − ¼)` of a Weyl fermion `WeylCount.lean`, and `ModeCounts.lean` puts them into the gas.
 -/
 
 set_option autoImplicit false

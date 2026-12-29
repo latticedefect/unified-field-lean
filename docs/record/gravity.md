@@ -597,8 +597,25 @@ do, the constant is their `D = 2^{1/4} Γ(¼)²/(3^{3/4} π)` (`turok_D`, with `
 radiation entropy brings gravitational entropy at the rate `T · (loop of imaginary time)` (`entropy_per_radiation`).
 
 The names are in `RH.RadiationEntropy` (`Vendor/Whole/Dec28/RadiationEntropy/`). That sums over the modes of a sphere are modular is
-known in physics (Cardy 1991; Kutasov and Larsen 2001). Not here: that light has `2(n² − 1)` modes and a Weyl fermion `2(ν² − ¼)`,
-the textbook counts; forces between the particles; the changes of `g` as the universe cools.
+known in physics (Cardy 1991; Kutasov and Larsen 2001). Not here: forces between the particles; the changes of `g` as the
+universe cools.
+
+**The modes, counted from the field equations.** In four dimensions the scale of space drops out of Maxwell's equations
+(`conformal_four`), and flat four-space over the square of the distance is time and a sphere (`cylinder_metric`). So the vibrations of
+light on the three-sphere are the homogeneous polynomial solutions of Maxwell's equations in flat four-space with no component along the
+time, and degree `l` has the frequency `n = l + 1` (`light_scaling`). **There are `2(n² − 1)` of them** (`light_count`): the harmonic
+fields have rank `4n²`, their divergence is onto the harmonics one degree lower and their radial part onto those one degree higher. The
+curl of the sphere squares to `n²` (`curl_curl`, `light_wave_iff`), and a mirror exchanges its two signs, so each hand has `n² − 1`
+(`light_count_hand`). On the sphere every polynomial vector field is a sum of these modes, a gradient, which has no field, and a part along
+the time (`light_complete`). The lowest six, `n = 2`, are `x ↦ Mx` with `M` antisymmetric, three for each hand, and their lines are the
+circles of Hopf's fibration (`hopf_light`, `hopf_hand`, `hopf_circle`).
+
+For a massless spinor Weyl's equation in flat space is Dirac's on the sphere, with the logarithm of the distance as the time
+(`weyl_iff_dirac`). Weyl's operator takes the spinors of one degree onto those of the degree below, because the Laplacian is onto, so there
+are `(l + 1)(l + 2) = ν² − ¼` solutions at `ν = l + 3/2` and as many antiparticles at `−ν` (`weyl_count`, `weyl_wave_iff`), **`2(ν² − ¼)`
+together** (`fermion_count`), none at `ν = ½`, and no others (`weyl_complete`). So the gas above is the gas of the solutions of the field
+equations (`gasEntropy_modes`, `gasEnergy_modes`, `stefan_boltzmann_modes`). The counts are textbook physics; the proofs, with the
+completeness, are this project's.
 
 ## Turok's four-derivative field: its Ward identity, Krein index and Born rule
 

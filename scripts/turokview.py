@@ -33,6 +33,8 @@ BASE = [('Dec18/TurokCmHartnollMp/FriedmannBilliard', ['beta_pt', 'walls_pt', 'b
         ('Dec28/RadiationEntropy/SphereModes', ['modes_count', 'modes_frequency']), ('Dec28/RadiationEntropy/SphereGas', ['gasEntropy_boltzmann', 'gas_trace', 'gas_first_law']),
         ('Dec28/RadiationEntropy/ExactEnergy', ['cub_eq_E4', 'scalar_exact', 'light_exact']),
         ('Dec28/RadiationEntropy/RadiationEntropy', ['stefan_boltzmann', 'adiabatic', 'radEntropy_curv', 'entropy_lt_iff', 'total_lt_iff', 'never_turns_iff_radiation', 'entropy_flat_radiation', 'turok_D', 'entropy_per_radiation']),
+        ('Dec28/RadiationEntropy/LightModes', ['conformal_four', 'light_scaling', 'light_count']), ('Dec28/RadiationEntropy/LightHands', ['curl_curl', 'light_wave_iff', 'light_count_hand', 'light_complete', 'hopf_light', 'hopf_hand', 'hopf_circle']),
+        ('Dec28/RadiationEntropy/WeylCount', ['weyl_iff_dirac', 'weyl_count', 'weyl_wave_iff', 'fermion_count', 'weyl_complete']), ('Dec28/RadiationEntropy/ModeCounts', ['gasEntropy_modes', 'stefan_boltzmann_modes']),
         ('Dec28/GhostField/GhostField', ['phi4_is_square', 'complete_square', 'phi4_coupling', 'shift_is_boost', 'current_conserved', 'ward_quartic', 'ward_protects_square', 'krein_index',
                                          'born_total', 'born_ghost_even', 'born_weak', 'born_negative'])]
 FE, FB, SS, HT = (W + x for x in ('Dec14/FabricEntropy/FabricEntropy.lean', 'Dec18/TurokCmHartnollMp/FriedmannBilliard.lean', 'Dec18/TurokCmHartnollMp/SheetSwap.lean',
@@ -187,6 +189,8 @@ BODY_TAIL = r'''
     Sitter space never turns back ({{never_turns_of_deSitter_lt}}). The first law and that threshold are in neither of their two papers.</li>
     <li><b>The entropy of the light decides the fate of the universe.</b> A closed universe filled with radiation never turns back exactly when S<sup>4</sup> &gt; (π⁴g/720) S<sub>Λ</sub><sup>3</sup>, S the entropy of its radiation and S<sub>Λ</sub> de Sitter's
     ({{never_turns_iff_radiation}}): S alone fixes the shape ({{radEntropy_curv}}). And each unit of it brings gravitational entropy at the rate of the radiation's temperature times the loop of imaginary time ({{entropy_per_radiation}}).</li>
+    <li><b>The lowest light on a closed universe is Hopf's fibration.</b> Maxwell's equations on the three-sphere have 2(n² − 1) modes at the frequency n, half for each hand ({{light_count_hand}}); the six at n = 2 are the fields x ↦ Mx with M
+    antisymmetric, and their lines are linked circles ({{hopf_light}}, {{hopf_circle}}). The counts are textbook physics; here they are ranks computed from the field equations, with a proof that nothing is missing ({{light_complete}}, {{weyl_complete}}).</li>
     <li><b>The energy of the light is E₄.</b> On a closed universe the sum over the modes of a scalar field is the modular form E₄ at i√κ/(2πT) ({{cub_eq_E4}}, {{scalar_exact}}). That such sums are modular is known in physics (Cardy 1991; Kutasov and Larsen 2001); here it
     is proved, with the lowest energy ½ζ(−3) as the same constant term.</li>
     <li><b>The flat universe is the square torus.</b> The rotation to complex time is κ ↦ −κ, and on the flat wall it maps the universe to itself: the automorphism [i] of the square torus
