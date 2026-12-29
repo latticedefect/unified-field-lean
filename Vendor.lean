@@ -15653,3 +15653,9 @@ import Vendor.Whole.Dec29.WeilShtuka.Axioms.WeilShtuka
 import Vendor.Whole.Dec29.WeilShtuka.Axioms.EichlerHalfStep
 import Vendor.Whole.Dec29.WeilSums.CubicSums
 import Vendor.Whole.Dec29.WeilSums.Axioms.CubicSums
+import Vendor.Whole.Dec29.WeilHodge.PowerSums
+import Vendor.Whole.Dec29.WeilHodge.HodgeShape
+import Vendor.Whole.Dec29.WeilHodge.GluedFinite
+import Vendor.Whole.Dec29.WeilHodge.Axioms.PowerSums
+import Vendor.Whole.Dec29.WeilHodge.Axioms.HodgeShape
+import Vendor.Whole.Dec29.WeilHodge.Axioms.GluedFinite
