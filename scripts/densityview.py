@@ -35,7 +35,9 @@ CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenval
                                             'qDensity_class_one', 'class_trace', 'wave_trace', 'classEnergy_le', 'classEnergy_le_of_ne', 'class_specialQ', 'class_H1', 'class_H2', 'class_H3',
                                             'class_theorem_6_1', 'class_odd_partner', 'class_H2_fails', 'negClass_H2_fails']),
          ('Dec28/DensityFabric/DoublingDefect', ['integral_sq_poissonK', 'purity_eq', 'purity_eq_coth', 'hasSum_boseZ', 'bose_doubling', 'doublingDefect_bose_tendsto',
-                                                'log_purity_le', 'purity_hasProd', 'primonZ_eq', 'totalDefect_eq_doubling'])]
+                                                'log_purity_le', 'purity_hasProd', 'primonZ_eq', 'totalDefect_eq_doubling']),
+         ('Dec28/DensityFabric/BoxDefect', ['boxDefect_eq_exp', 'boseBox_defect', 'boseBox_defect_tanh', 'spectral_bose', 'bose_smallBox_iff', 'bose_box_rate_tendsto',
+                                           'box_primonBox', 'primonBox_purity', 'hasProd_tanh', 'primonBox_defect_prod', 'primonBox_purity_cube'])]
 DFB = W + 'Dec28/DensityFabric/DensityFabric.lean'
 CJ = W + 'Dec28/DensityFabric/ConnesJoin.lean'
 
@@ -158,6 +160,16 @@ BODY = r'''
   <p class="not">The purity does not depend on the wave: σ carries the defect, and the Satake angle carries the wave. Parseval for Poisson's kernel is proved here by dominated convergence. The rest is algebra and Euler's product.</p>
 </section>
 
+<section id="box-s">
+  <h2>The defect is the Yang–Mills box defect</h2>
+  <p class="lede">The tree's test for the Yang–Mills mass gap is one number on one box (<a href="yangmills.html">Yang–Mills page</a>): boxDefect = 1 − Z(2L<sub>0</sub>, 2L<sub>0</sub>, 2L<sub>0</sub>, 2L<sub>0</sub>)/Z(L<sub>0</sub>, 2L<sub>0</sub>, 2L<sub>0</sub>, 2L<sub>0</sub>)². If it is below 1/80 for one box, the transfer operator has a gap at every larger volume, at the rate −log(80u)/L<sub>0</sub> (RH.OneBox.uniformGap_of_box, transfer_hasRatio_of_box). That box defect is 1 − e<sup>−D</sup>, with D the doubling defect of the slice's transfer spectrum at the period L<sub>0</sub> ({{boxDefect_eq_exp}}). So it is the same functional as the densities' defect: 1 − Z(2t)/Z(t)², the weight off a pure state when the period is doubled.</p>
+  <p class="lede"><b>One prime.</b> The prime's Bose mode is a transfer spectrum in the tree's sense, eigenvalues p<sup>−k</sup> ({{spectral_bose}}). Its box defect at the period t is 2p<sup>−t</sup>/(1 + p<sup>−t</sup>) ({{boseBox_defect}}). At t = 2σ that is 1 − tanh(σ log p) = 1 − 1/purity, the box defect of the density at σ ({{boseBox_defect_tanh}}). The prime passes the one-box test exactly when p<sup>2σ</sup> &gt; 159 ({{bose_smallBox_iff}}). The rate the test returns tends to the mode's true gap, log p, as the period grows ({{bose_box_rate_tendsto}}): the criterion is sharp on the primes.</p>
+  <p class="lede"><b>All the primes.</b> The primon gas in a box, ζ(s·tabc) with tabc the volume (1 on an empty box), satisfies the tree's four box axioms for s &gt; 1 ({{box_primonBox}}). So the one-box theorems run on it with nothing to translate ({{primonBox_purity_cube}}). Its box defect at the side L<sub>0</sub> is 1 − ∏<sub>p</sub> tanh(σ log p) with σ = 4sL<sub>0</sub><sup>4</sup> ({{primonBox_purity}}, {{hasProd_tanh}}, {{primonBox_defect_prod}}): the densities of all the primes at σ.</p>
+  <div class="controls"><label>prime <select id="bp" class="btn"></select></label> <label for="bs">σ</label> <input id="bs" type="range" min="0.05" max="4" step="0.01" value="3"> <span id="bsv" class="mono"></span></div>
+  <div class="two"><div class="chart"><h4>The box defect of one prime and its one-box rate</h4><div class="cap">Solid: the box defect 1 − tanh(σ log p), on a log scale. Dashed: the test's line 1/80, crossed at p<sup>2σ</sup> = 159. Dotted, on the right scale: the rate −log(80u)/2σ where the test passes, rising to the gap log p</div><div id="bxc"></div><div class="key" id="bxk"></div></div><div class="card" id="bxf"></div></div>
+  <p class="not">The identities are algebra, a limit and Euler's product. The primon box is not Yang–Mills: its energies s·abc·log n grow with the slice, so its gap grows with the volume. What is shared is the functional and the criterion. In Yang–Mills the box defect at weak coupling is the open input. Here it is computed exactly, and the gap it certifies is log p for one prime.</p>
+</section>
+
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
@@ -258,7 +270,21 @@ function drawDef(){ const p = +$('fp').value, s = +$('fs').value, x = s * Math.l
   $('dff').dataset.err = Math.max(Math.abs(pur - Math.cosh(x) / Math.sinh(x)), Math.abs(bose - lcoth(x)), Math.abs(gs - lcoth(x)));
   $('dff').innerHTML = `<div class="kv"><span>∫ρ²/2π, the curve of conductor 37 at ${p}</span><b>${pur.toFixed(6)}</b><span>coth(σ log ${p})</span><b>${(Math.cosh(x) / Math.sinh(x)).toFixed(6)}</b><span>2 log Z_p(2σ) − log Z_p(4σ)</span><b>${bose.toFixed(6)}</b><span>GapSurvival's doubling defect, 60 quanta</span><b>${gs.toFixed(6)}</b><span>Σ over primes ≤ 5000 of log coth</span><b>${sp.toFixed(5)}</b><span>2 log ζ(2σ) − log ζ(4σ)</span><b>${s > .5 ? zf.toFixed(5) + (s < .9 ? ' (the primes past 5000 still count)' : '') : 'no value: σ ≤ ½'}</b><span>the gap 2π(1 − p^−σ)</span><b>${(T * (1 - r)).toFixed(4)}</b></div>`; }
 ['fp', 'fs'].forEach(i => $(i).addEventListener('input', drawDef));
-drawDen(); drawLeg(); drawOne(); drawCvs(); drawDef();
+
+// the Yang–Mills box defect (BoxDefect.lean): one prime's Bose mode at the period t = 2σ has box defect 2q/(1 + q), q = p^{−2σ}; the one-box test
+// asks u < 1/80; the tree's rate −log(80u)/L₀ with L₀ = 2σ tends to log p
+PR.filter(p => p < 100).forEach(p => $('bp').add(new Option(p, p))); $('bp').value = 3;
+function drawBox(){ const p = +$('bp').value, s = +$('bs').value, lp = Math.log(p), q = p ** (-2 * s), u = 2 * q / (1 + q), T = Math.tanh(s * lp); $('bsv').textContent = s.toFixed(2);
+  const D = [], R = [], ss = Math.log(159) / (2 * lp), y0 = -12, top = Math.max(1.2 * lp, 1);
+  for (let i = 0; i <= 300; i++){ const t = .05 + 3.95 * i / 300, qq = p ** (-2 * t), uu = 2 * qq / (1 + qq); D.push([t, Math.max(y0, Math.log10(uu))]); if (uu < 1 / 80) R.push([t, y0 + (-Math.log(80 * uu) / (2 * t)) / top * (-y0)]); }
+  plot($('bxc'), {aria: 'the box defect of one prime and its one-box rate', x: {min: 0, max: 4, label: 'σ'}, y: {min: y0, max: 0, label: 'log₁₀ box defect', ticks: [-12, -10, -8, -6, -4, -2, 0]}, series: [{pts: [[0, Math.log10(1 / 80)], [4, Math.log10(1 / 80)]], line: true, r: 0, dash: true, color: 'var(--open)'}, {pts: [[0, y0 + lp / top * (-y0)], [4, y0 + lp / top * (-y0)]], line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: R, line: true, r: 0, dash: true, color: 'var(--s3)'}, {pts: D, line: true, r: 0, color: 'var(--s1)'}, {pts: [[ss, Math.log10(1 / 80), `p^2σ = 159 at σ = ${ss.toFixed(3)}`], [4, y0 + lp / top * (-y0), `the gap log ${p} = ${lp.toFixed(3)}`]], r: 4, color: 'var(--muted)'}, {pts: [[s, Math.max(y0, Math.log10(u))]], r: 5, color: 'var(--s2)'}]});
+  $('bxk').innerHTML = [['s1', 'box defect 1 − tanh(σ log p)'], ['open', 'the line 1/80'], ['s3', 'the one-box rate (right scale, 0 to ' + top.toFixed(2) + ')']].map(([k, t]) => `<span><svg viewBox="0 0 12 12"><rect y="4" width="12" height="4" rx="2" fill="var(--${k})"/></svg>${t}</span>`).join('');
+  const Zb = b => 1 / (1 - p ** -b), ub = 1 - Zb(4 * s) / Zb(2 * s) ** 2, rate = u < 1 / 80 ? -Math.log(80 * u) / (2 * s) : NaN, sP = 1.05, sig = 4 * sP;
+  let prodT = 1; PR.forEach(r => { prodT *= Math.tanh(sig * Math.log(r)); }); const zr = zeta(16 * sP) / zeta(8 * sP) ** 2;
+  $('bxf').dataset.err = Math.max(Math.abs(ub - (1 - T)), Math.abs(ub - u), Math.abs(prodT - zr));
+  $('bxf').innerHTML = `<div class="kv"><span>1 − Z(4σ)/Z(2σ)² for the mode</span><b>${ub.toExponential(6)}</b><span>1 − tanh(σ log ${p})</span><b>${(1 - T).toExponential(6)}</b><span>the one-box test</span><b>${u < 1 / 80 ? 'passes: ' + p + '^2σ = ' + (p ** (2 * s)).toFixed(1) + ' > 159' : 'fails: ' + p + '^2σ = ' + (p ** (2 * s)).toFixed(2) + ' ≤ 159'}</b><span>its rate −log(80u)/2σ</span><b>${u < 1 / 80 ? rate.toFixed(5) : '—'}</b><span>the gap log ${p}</span><b>${lp.toFixed(5)}</b><span>primon box, s = 1.05, L₀ = 1: ζ(16s)/ζ(8s)²</span><b>${zr.toFixed(12)}</b><span>∏ over primes ≤ 5000 of tanh(4s log p)</span><b>${prodT.toFixed(12)}</b></div>`; }
+['bp', 'bs'].forEach(i => $(i).addEventListener('input', drawBox));
+drawDen(); drawLeg(); drawOne(); drawCvs(); drawDef(); drawBox();
 '''
 
 
@@ -271,7 +297,7 @@ def main():
     code['__CLS__'] = N.block(CJ, 'def classDensity')
     code['__QCL__'] = N.statement(CJ, 'theorem qDensity_class ')
     need(DFB, 'def pairZ (r : ℝ) (w : ℂ) : ℂ := 1 / (1 - 2 * (r : ℂ) * Complex.cosh w + (r : ℂ) ^ 2)', 'poissonK (Real.exp (-ε)) φ = Real.sinh ε / (Real.cosh ε - Real.cos φ)')
-    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('density', 'Density functionals', CITED, BODY, SCRIPT, [('dens-s', 'The density'), ('hk-s', 'Hohenberg and Kohn'), ('rank-s', 'The rank'), ('leg-s', 'Charge and potential'), ('one-s', 'One formula'), ('gibbs-s', 'The minimum principle'), ('ks-s', 'Kohn and Sham'), ('gs-s', 'The ground state'), ('cvs-s', 'Connes and van Suijlekom'), ('def-s', 'σ is the defect'), ('box-s', 'The Yang–Mills box'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':

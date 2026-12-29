@@ -6,6 +6,7 @@
 -- module Vendor/Whole/Dec24/DensityFunctional/RankJoins.lean 2d5a125ff87835c2
 -- module Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean 7136a813e5023b5a
 -- module Vendor/Whole/Dec28/DensityFabric/AllPrimes.lean bf4a50db6f399d05
+-- module Vendor/Whole/Dec28/DensityFabric/BoxDefect.lean 62f391374c59ae5a
 -- module Vendor/Whole/Dec28/DensityFabric/ConnesJoin.lean 4d66c0c1e5b2e1f6
 -- module Vendor/Whole/Dec28/DensityFabric/CriticalLine.lean 83e85bc4b56ae653
 -- module Vendor/Whole/Dec28/DensityFabric/DensityFabric.lean 4e97fa6fb0f620bc
@@ -127,4 +128,15 @@
 'RH.DensityFabric.purity_hasProd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.primonZ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFabric.totalDefect_eq_doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 18242 MB, largest Lean process 10323 MB, 8 s compiling, done
+'RH.DensityFabric.boxDefect_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.boseBox_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.boseBox_defect_tanh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.spectral_bose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.bose_smallBox_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.bose_box_rate_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.box_primonBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.primonBox_purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.hasProd_tanh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.primonBox_defect_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DensityFabric.primonBox_purity_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 17296 MB, largest Lean process 10321 MB, 11 s compiling, done
