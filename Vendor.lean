@@ -15767,6 +15767,8 @@ import Vendor.Whole.Dec29.DeuringCount.Axioms.PZReduction
 import Vendor.Whole.Dec29.DeuringCount.Axioms.PZTriangles
 import Vendor.Whole.Dec29.DeuringCount.Axioms.PZTree
 import Vendor.Whole.Dec29.DeuringCount.Axioms.PZCore
+import Vendor.Whole.Dec29.DeuringCount.Upper
+import Vendor.Whole.Dec29.DeuringCount.Axioms.Upper
 import Vendor.Whole.Dec29.WeilModel.Setup
 import Vendor.Whole.Dec29.WeilModel.ChartPoints
 import Vendor.Whole.Dec29.WeilModel.Affine
