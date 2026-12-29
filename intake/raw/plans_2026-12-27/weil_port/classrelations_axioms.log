@@ -1,0 +1,16 @@
+info: Vendor/Whole/Dec29/WeilES/Axioms/TraceClassSum.lean:3:0: 'RH.WeilES.lefschetzSum_eq_classSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/WeilES/Axioms/TraceClassSum.lean:4:0: 'RH.WeilES.classRelation_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/WeilES/Axioms/TraceClassSum.lean:5:0: 'RH.WeilES.classRelation_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/WeilES/Axioms/TraceClassSum.lean:6:0: 'RH.WeilES.classRelation_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/WeilES/Axioms/TraceClassSum.lean:7:0: 'RH.WeilES.towerOne_iff_eichlerSelberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (11067 jobs).
+memguard: lowest available 9331 MB, largest Lean process 6125 MB, 4 s compiling, done
+⚠ [8710/8842] Replayed Vendor.FLT.Definitions.Def_WeierstrassCurve_TorsionIntegral
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/ClassRelations.lean:3:0: 'RH.DeuringCount.lefschetzSum_eq_classSum_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/ClassRelations.lean:4:0: 'RH.DeuringCount.classSum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/ClassRelations.lean:5:0: 'RH.DeuringCount.classRelation_two_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/ClassRelations.lean:6:0: 'RH.DeuringCount.classRelation_four_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/ClassRelations.lean:7:0: 'RH.DeuringCount.classRelation_odd_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec29/DeuringCount/Axioms/ClassRelations.lean:8:0: 'RH.DeuringCount.towerOne_iff_eichlerSelberg_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (27253 jobs).
+memguard: lowest available 9293 MB, largest Lean process 11034 MB, 25 s compiling, done

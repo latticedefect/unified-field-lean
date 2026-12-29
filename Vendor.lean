@@ -15793,6 +15793,8 @@ import Vendor.Whole.Dec29.WeilES.Axioms.FourthMoment
 import Vendor.Whole.Dec29.WeilES.Axioms.TowerOne
 import Vendor.Whole.Dec29.WeilES.Axioms.EichlerShimura12
 import Vendor.Whole.Dec29.WeilES.Axioms.DeuringSelberg
+import Vendor.Whole.Dec29.WeilES.TraceClassSum
+import Vendor.Whole.Dec29.WeilES.Axioms.TraceClassSum
 import Vendor.Whole.Dec29.DeuringCount.Halves
 import Vendor.Whole.Dec29.DeuringCount.KroneckerDegree
 import Vendor.Whole.Dec29.DeuringCount.Classes
