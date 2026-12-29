@@ -11,9 +11,11 @@ place `v` to `ℓ · verOnPlaces(v)` and `verOnPlaces` is a chosen left inverse 
 (`frobeniusPullbackGeomLevelUnconditional_pushforward`) and
 `ModularCurve.eichlerShimura_special_fibre_geom_level_unconditional` (`F∘F − T∘F + ℓ = 0` on divisors) is `rw` and `abel`.
 The content of Eichler–Shimura there is the identification of that fibre with the reduction of the Hecke correspondence
-`T_ℓ`, which is Kronecker's congruence `Φ_ℓ(X, Y) ≡ (X^ℓ − Y)(X − Y^ℓ) mod ℓ`; the tree's `RH.MixedEichlerShimura`
-(`roots_kroneckerFibre_residue`, `heckeFibreGeomLevel_charLGeomPlaceOfPoint`, `placeCongruence_one`) takes it as the
-hypothesis `KroneckerCongruence ℓ data`. The weight-`k` form of the formal step is `congruence_relation_formal` below;
+`T_ℓ`, which is Kronecker's congruence `Φ_ℓ(X, Y) ≡ (X^ℓ − Y)(X − Y^ℓ) mod ℓ`. That is proved in the tree
+(`RH.KroneckerVanishing.modularCurve_kroneckerCongruence`, Dec18, discharged into `RH.MixedEichlerShimura` by
+`KroneckerDoors` and into 27 theorems by `RH.KroneckerFill`), and Eichler–Shimura on `J₀` is proved in the FLT tree
+(`ModularCurve_frobeniusQuadratic_JZero`, `Vendor/FLT/P2M/Sol`). So weight 2 is a theorem here; only this one wrapper is
+formal. The weight-`k` form of the formal step is `congruence_relation_formal` below;
 it carries no `τ`. In weight 12 the relation must be read on the parabolic `H¹` with `Sym¹⁰` coefficients, together with
 the Hecke eigenvalue `τ(p)` there.
 
