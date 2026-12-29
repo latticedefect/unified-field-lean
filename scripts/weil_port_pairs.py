@@ -37,14 +37,28 @@ def built(m):
     return os.path.exists(o) and os.path.getmtime(o) >= os.path.getmtime(path(m, SRC, '.lean'))
 
 
+
 def main():
-    log, held = sys.argv[1], [h for h in (sys.argv[2].split(',') if len(sys.argv) > 2 else []) if h]
+    log, held = sys.argv[1], [h for h in (sys.argv[2].split(',') if len(sys.argv) > 2 and sys.argv[2] != '--above' else []) if h]
     deps = cone('Weil.LeanEval.WeilConjectures')
     up = collections.defaultdict(set)
     for m, ds in deps.items():
         for d in ds:
             up[d].add(m)
     todo = {m for m in deps if not built(m)}
+    # 2026-12-29: `--above M` adds M and every module above it in the cone (after M changed, lake rebuilds them, but
+    # their own oleans are newer than their sources, so `built` does not see it).
+    if len(sys.argv) > 3 and sys.argv[2] == '--above':
+        root = sys.argv[3]
+        q, seen = [root], {root}
+        while q:
+            for y in up[q.pop()]:
+                if y not in seen:
+                    seen.add(y)
+                    q.append(y)
+        todo |= seen
+        held = []
+    above = len(sys.argv) > 3 and sys.argv[2] == '--above'
     out = {m for m in todo if any(h in m for h in held)}
     q = list(out)
     while q:
@@ -90,7 +104,7 @@ def main():
             head = r.stdout[:8000] + '\n[...]\n' if len(r.stdout) > 28000 else ''
             h.write(f'--- {" ".join(batch)}\n' + head + r.stdout[-20000:] + r.stderr[-4000:])
             for m in batch:
-                ok = built(m)
+                ok = built(m) and (r.returncode == 0 or not above)  # in --above mode the olean may predate a failed rebuild
                 done += ok
                 if not ok:
                     failed.add(m)

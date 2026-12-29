@@ -325,11 +325,11 @@ end Stalks
 section Twist
 
 attribute [local instance] neZero_pow_of_fact_prime neZero_natCast_pow
+attribute [local irreducible] Stacks.Kummer.twistNegOneModule  -- PORT: was 800000-heartbeat budgets on seven declarations: comparing Mathlib's stalk `(geometricSitePoint B X t).presheafFiber.obj P` with `finiteLevelStalk` / `etaleModuleStalkFunctor.obj` at `P = (twistNegOne fX hF).level n`, our pin's `isDefEq` reaches `P.obj A =?= P.obj A'` (`A`, `A'` differing only by `(geometricSitePoint B X t).fiber` vs `geometricPointFiber ..`), skips the argument comparison because `Functor.obj` is a projection, and unfolds `P` down through the internal Hom `𝓗om(μ_{ℓⁿ⁺¹}, Fₙ)`; only the two proofs marked below read that sheaf's sections
 
 variable {k : Type u} [Field k] (fX : X.1 ⟶ Spec (.of k)) [NeZero (ℓ : k)]
   {F : LAdicSheaf.{u, u + 1} B X ℓ} (hF : F.IsLisse) (t : GeometricPoint X.1)
 
-set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- **The level-`n` stalk of `F(-1)` is the stalk of `𝓗om(μ_{ℓⁿ⁺¹}, Fₙ)` on Mathlib's site.** -/
 def LAdicSheaf.twistNegOneStalkIso (n : ℕ) :
     finiteLevelStalk B X ℓ (LAdicSheaf.twistNegOne fX hF) t n ≅
@@ -338,11 +338,14 @@ def LAdicSheaf.twistNegOneStalkIso (n : ℕ) :
       (LAdicSheaf.strictTowerLevelTwistIso fX F n) ≪≫
     ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).app _).symm ≪≫
     (Scheme.pointSmallEtale t.hom).sheafFiber.mapIso
+      (X := ((SmallEtale.sheafEquiv B X.1 X.property  -- PORT: `X`, `Y` as the budgeted elaboration chose them, so the definition's value is unchanged
+        (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).inverse ⋙ (SmallEtale.sheafEquiv B X.1 X.property  -- PORT: (same)
+        (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).functor).obj (LAdicSheaf.twistNegOneLevel F n))  -- PORT: (same)
+      (Y := (𝟭 _).obj (LAdicSheaf.twistNegOneLevel F n))  -- PORT: (same)
       ((SmallEtale.sheafEquiv B X.1 X.property
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).counitIso.app
           (LAdicSheaf.twistNegOneLevel F n))
 
-set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- The germ formula for `Stacks.EtaleCohomology.LAdicSheaf.twistNegOneStalkIso`: the germ of a
 section `σ` of `𝓗om(μ_{ℓⁿ⁺¹}, Fₙ)` at a neighbourhood of the bounded site goes to its germ at the
 same neighbourhood of Mathlib's site. -/
@@ -546,6 +549,7 @@ theorem LAdicSheaf.twistTransitionFun_naturality (n : ℕ) {U V : X.1.Etale} (g 
   NatTrans.naturality_apply (LAdicSheaf.twistNegOneTransition fX F n).hom g.op z
 
 variable (F) in
+attribute [local semireducible] Stacks.Kummer.twistNegOneModule in  -- PORT: this proof reads sections of `𝓗om(μ, Fₙ)` as homomorphisms
 /-- **The transitions of the twist and of `F` on stalks are compatible with the pairings** with
 germs `e` and `e^ℓ` of roots of unity. -/
 theorem LAdicSheaf.fiberTransition_twistPairing (n : ℕ)
@@ -603,7 +607,6 @@ def LAdicSheaf.twistStalkMap (n : ℕ)
   ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X (ZMod (ℓ ^ (n + 1))) t).hom.app (F.level n))
     (LAdicSheaf.twistPairingGen fX t n ((LAdicSheaf.twistNegOneStalkIso fX hF t n).hom a))
 
-set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- The germ formula for `Stacks.EtaleCohomology.LAdicSheaf.twistStalkMap`: on the germ of a
 section `σ` it is the stalk comparison applied to the pairing with `eₙ` of the germ of `σ` on
 Mathlib's site. -/
@@ -630,7 +633,6 @@ def LAdicSheaf.twistSectionCast (n : ℕ) (U : SmallEtale B X.1 X.property)
     ToType ((LAdicSheaf.twistNegOneLevel F n).obj.obj
       (op ((SmallEtale.toEtaleSite B X.1 X.property).obj U))) := σ
 
-set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- The comparison commutes with the transitions, on germs. -/
 theorem LAdicSheaf.stalkTransition_twistStalkMap_germ (n : ℕ) (U : SmallEtale B X.1 X.property)
     (x : (geometricPointFiber B X.1 X.property t).obj U)
@@ -664,7 +666,6 @@ theorem LAdicSheaf.stalkTransition_twistStalkMap_germ (n : ℕ) (U : SmallEtale 
     ((congrArg _ (LAdicSheaf.twistNegOne_transition_app fX hF n U σ)).symm.trans
       (LAdicSheaf.stalkTransition_germ t (LAdicSheaf.twistNegOne fX hF) n U x σ).symm)
 
-set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- **The comparison commutes with the transitions.** -/
 theorem LAdicSheaf.stalkTransition_twistStalkMap (n : ℕ)
     (a : finiteLevelStalk B X ℓ (LAdicSheaf.twistNegOne fX hF) t (n + 1)) :
@@ -673,10 +674,13 @@ theorem LAdicSheaf.stalkTransition_twistStalkMap (n : ℕ)
         (LAdicSheaf.stalkTransition B X ℓ (LAdicSheaf.twistNegOne fX hF) t n a) := by
   have := Stacks.Kummer.preservesFilteredColimitsOfSize_forget_moduleCat.{u, u}
     (ZMod (ℓ ^ (n + 1 + 1)))
-  obtain ⟨U, x, σ, rfl⟩ := (geometricSitePoint B X t).toPresheafFiber_jointly_surjective
-    (P := ((LAdicSheaf.twistNegOne fX hF).level (n + 1)).obj) a
+  have germ : ∀ (G : LAdicSheaf.{u, u + 1} B X ℓ) (a : finiteLevelStalk B X ℓ G t (n + 1)),  -- PORT: the germ statement at a variable sheaf; at `twistNegOne fX hF` the stalk comparison (see the attribute above) costs ~100000 heartbeats
+      ∃ U x σ, LAdicSheaf.levelGerm t G (n + 1) U x σ = a := fun G a =>  -- PORT: (same)
+    (geometricSitePoint B X t).toPresheafFiber_jointly_surjective (P := (G.level (n + 1)).obj) a  -- PORT: (same)
+  obtain ⟨U, x, σ, rfl⟩ := germ (LAdicSheaf.twistNegOne fX hF) a  -- PORT: (same)
   exact LAdicSheaf.stalkTransition_twistStalkMap_germ fX hF t n U x σ
 
+attribute [local semireducible] Stacks.Kummer.twistNegOneModule in  -- PORT: this proof reads sections of `𝓗om(μ, Fₙ)` as homomorphisms
 /-- **The comparison of the level stalks is bijective.** -/
 theorem LAdicSheaf.bijective_twistStalkMap (n : ℕ) :
     Function.Bijective (LAdicSheaf.twistStalkMap fX hF t n) := by
@@ -712,7 +716,6 @@ theorem LAdicSheaf.twistStalkMap_smul (n : ℕ) (c : ℤ_[ℓ])
   show f ((PadicInt.toZModPow (n + 1) c) • a) = (PadicInt.toZModPow (n + 1) c) • f a
   rw [zmod_smul_eq_val_nsmul, zmod_smul_eq_val_nsmul, map_nsmul]
 
-set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- **The ℓ-adic stalks of `F(-1)` and `F` at `t` are isomorphic**, level by level by the
 comparison of the level stalks. -/
 def LAdicSheaf.twistStalkEquiv :
@@ -737,7 +740,6 @@ section Frobenius
 
 variable (x : X.1) [Finite (X.1.residueField x)]
 
-set_option maxHeartbeats 800000 in  -- PORT: heartbeats (slower elaboration at our pin)
 /-- **The geometric Frobenius on the level stalks of `F(-1)` is `#κ(x)` times that of `F`**, under
 the comparison of the level stalks. -/
 theorem LAdicSheaf.twistStalkMap_finiteLevelStalkEnd (n : ℕ)
