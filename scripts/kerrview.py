@@ -27,7 +27,8 @@ WHOLE = {**{'RH.JacobiThroat.' + t: JT + 'ThroatN.lean' for t in ['jacobiR', 'to
          'RH.JacobiThroat.jacobi_throat_gamma': JT + 'Spectral.lean', 'RH.JacobiThroat.jacobi_throat': JT + 'JacobiThroat.lean',
          **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/ThroatNodes.lean' for t in ['iteratedDeriv_throat', 'cut_tower_gauss', 'throat_point', 'throat_flips']},
          'RH.KerrPhase.rung_phase_gaussian_state': 'Vendor/Whole/Dec29/KerrPhase/GaussianPhase.lean',
-         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/GaussianMoments.lean' for t in ['norm_Gamma_half_sq', 'gaussian_moments', 'gaussian_cut_gauss']}}
+         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/GaussianMoments.lean' for t in ['norm_Gamma_half_sq', 'gaussian_moments', 'gaussian_cut_gauss']},
+         **{'RH.ThroatNodes.' + t: 'Vendor/Whole/Dec29/ThroatNodes/HigherMoments.lean' for t in ['integral_sech_conv', 'hurwitz_moments', 'octavian_moments', 'hurwitz_cut_gauss', 'octavian_cut_gauss']}}
 REC = 'compute/receipts/2026-10-31_kerr_235'
 
 
@@ -1066,6 +1067,7 @@ function renderTWFacts(){
     [`The limit is the Fourier transform of |Γ(n/4 + it/2)|²; ${ref('RH.BerryKeating.Plancherel.throat_spectral_gammaR')}, ${ref('RH.Thesis.Throat.throatN')}, ${wref('RH.JacobiThroat.jacobi_throat_gamma')}`],
     [`The tower's moments are the throat's derivatives, d<sup>j</sup>/du<sup>j</sup> (1/√cosh u)<sup>n</sup> at 0 = i<sup>j</sup>⟨e₀, J<sup>j</sup>e₀⟩; cut at N its eigenvalues are distinct and its weights positive, and they are the throat's Gauss nodes to degree 2N + 1 (at rank 2 the moments are the Euler numbers 1, 1, 5, 61); with them the throat is a positive point of the amplituhedron whose word reads exactly k flips; ${wref('RH.ThroatNodes.iteratedDeriv_throat')}, ${wref('RH.ThroatNodes.cut_tower_gauss')}, ${wref('RH.ThroatNodes.throat_point')}, ${wref('RH.ThroatNodes.throat_flips')}`],
     [`At rank 2 the moments are those of the measure itself: |Γ(½ + it/2)|² = π/cosh(πt/2), and ⟨e₀, J<sup>j</sup>e₀⟩ = (1/2π)∫ t<sup>j</sup>|Γ(½ + it/2)|² dt, so the rank-2 cut tower is the Gauss rule of that measure; ${wref('RH.ThroatNodes.norm_Gamma_half_sq')}, ${wref('RH.ThroatNodes.gaussian_moments')}, ${wref('RH.ThroatNodes.gaussian_cut_gauss')}`],
+    [`At ranks 4 and 8 the moments are those of |Γ(1 + it/2)|² = (πt/2)/sinh(πt/2) and |Γ(2 + it/2)|² = (1 + t²/4)|Γ(1 + it/2)|²: the rank-4 weight is the rank-2 weight convolved with itself (∫ sech a sech(B − a) da = 2B/sinh B), and the cut towers are the Gauss rules of those measures; ${wref('RH.ThroatNodes.integral_sech_conv')}, ${wref('RH.ThroatNodes.hurwitz_moments')}, ${wref('RH.ThroatNodes.octavian_moments')}, ${wref('RH.ThroatNodes.hurwitz_cut_gauss')}, ${wref('RH.ThroatNodes.octavian_cut_gauss')}`],
     [`At rank 2, run for a rung's touching rapidity y = ½ log(D − 1), the state keeps amplitude Ω₋ on the bottom level and has moved weight κ₋² off it: the horizon's twist and boost, as a state of the tower; ${wref('RH.KerrPhase.rung_phase_gaussian_state')}`],
   ].map(([t]) => `<div>${t}</div>`).join('');
   $('tw-note').innerHTML = `<b>The dilation.</b> The throat is the overlap of the Gaussian with its own dilation x ↦ e<sup>u</sup>x (${ref('RH.Thesis.Throat.throatN')}). Read classically
