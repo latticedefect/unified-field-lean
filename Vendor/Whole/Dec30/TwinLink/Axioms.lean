@@ -19,6 +19,8 @@ import Vendor.Whole.Dec30.TwinLink.CoxeterTwelve
 import Vendor.Whole.Dec30.TwinLink.TwelveChain
 import Vendor.Whole.Dec30.TwinLink.FifthOrbit
 import Vendor.Whole.Dec30.TwinLink.OrbitChain
+import Vendor.Whole.Dec30.TwinLink.FrameDecagons
+import Vendor.Whole.Dec30.TwinLink.FramesChain
 import Vendor.Whole.Dec30.TwinLink.Rungs
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
@@ -240,3 +242,10 @@ import Vendor.Whole.Dec30.TwinLink.Rungs
 #print axioms RH.TwinLink.orbit_stabiliser
 #print axioms RH.TwinLink.twelve_frames
 #print axioms RH.TwinLink.orbit_twin_chain
+#print axioms RH.TwinLink.negZeta_pow_plane
+#print axioms RH.TwinLink.unit_star_mul
+#print axioms RH.TwinLink.fiber_coset
+#print axioms RH.TwinLink.fiber_plane
+#print axioms RH.TwinLink.twelve_decagons
+#print axioms RH.TwinLink.rhomb_turns_on_decagon
+#print axioms RH.TwinLink.frames_twin_chain
