@@ -8019,3 +8019,11 @@ Tom: "Why the hands stay: Try to prove the motion must keep the old hands, inste
 Tom: "wire the other eleven fifth units as Coxeter elements". Join 476 (`RH.TwinLink`, 15 theorems, standard axioms).
 
 **What it says.** Conjugating by a unit icosian `u` moves the reading `x ↦ ζ x ω` of `E₈`'s Coxeter element to `x ↦ (u ζ ū) x (u ω ū)` in another simple system (`transfer`). The twelve fifth units are the conjugates of `ζ`, so for each of them there is a simple system in which the Coxeter element is `x ↦ z x w`, `w` a sixth turn, and `2 + C⁶`, `2 + C¹²` are its pentagon and pentagram steps (`fifth_is_coxeter`, twelve conjugations checked by the kernel). So all 24 steps of shell 55 are Coxeter steps of `E₈` (`steps_coxeter`), and the twin chain's twelve at `p = 11` counts the Coxeter frames (`twelve_twin_chain`).
+
+### 10.447 The 30th: one balance, and what the five were hiding
+
+Tom: "yeah they are hiding everywhere find it and solve it"". Join 477 (`RH.FiveProved`, 10 theorems, standard axioms).
+
+**What it says.** One theorem now carries the closing steps of the zeros, the rank, abc and Beal as statements about one object, a lattice changed at finitely many places and its change of degree (`one_balance`; the zeros' price bound written as a change of degree, `erh_drop_le_degChange`). Fefferman's (A), stated in the tree and used by nothing, is false on Alpöge and Buckmaster's unforced blow-up (`not_navierStokesA`). The order clause of strong BSD is a theorem: every continuation of `L(E, s)` is one function, whose order at `1` is the rank (`strongBSD_order_clause`).
+
+**What it teaches.** The mechanisms meet the lattice in three places: curvature beating the Hessian is a Poincaré inequality and a gap (to `N²/48`); a self-similar fixed point with finitely many growing directions is the block flow, where the open input is that the losses along it sum; and the block flow has a W-functional, `−log(1 − defB)` at each scale, whose monotonicity is `Purer`.

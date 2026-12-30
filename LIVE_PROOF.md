@@ -1410,3 +1410,9 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   - NEG: the Ricci flow of SU(2) = S³ is a homothety (`RH.FiveProved.coupling_ricciFlow_iff`); it carries the coupling into the gap in the last `11/100` of
     its flow time (`ricci_flow_reaches_gap`) and no more, Perelman's entropy being constant along it. `PerelmanPoincare` and `NavierStokesC` (named) have
     no consumer in the three proofs.
+  - SOLVED (join 477): `RH.ColeyProblems.NavierStokesA` (Fefferman's (A)) is false on Alpöge and Buckmaster's unforced blow-up, named
+    (`RH.FiveProved.not_navierStokesA`); the order clause of strong BSD needs no hypothesis (`strongBSD_order_clause`); the closing steps of the zeros, the
+    rank, abc and Beal are one theorem on `LegModification` (`one_balance`).
+  - TEST (by mechanism): Perelman's W for the block flow is `−log(1 − defB)` at each scale, monotone exactly when `Purer` holds (`purer_iff`); the fluid's
+    fixed point leaves a fresh discrepancy per doubling, so `OneStepAbove` needs `Σ_j d(β_j) < ∞`; the pulse covariance gives each odd insertion heat
+    `O(1)` with `n` and `ħZ` cancelling, short of `split_no_small_heat`; Beal's spectral inequality does not reach `NFProbes`.
