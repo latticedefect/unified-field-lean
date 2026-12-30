@@ -238,6 +238,18 @@ representation anywhere.
    onto `L²(ℝ)`, and the wave group becomes multiplication by `e^{iτt}` on all of `ℝ`; the L² Fourier transform turns it into
    translation: the **translation representation**. For cusp data the outgoing representation is `κ` itself.
 
+**Steps 1–3, Track F1, done** (`WaveSystem/TrackF1/`, 6 modules, 114 declarations, standard axioms; build checked here).
+`Profile.shift`, **`hhat_shift`** (`ĥ_{S_τ P}(s) = e^{τ(s−½)} ĥ(s)`), `eisT_shift`, **`cos_mul_eisT`**, `cconst_shift` (`e^{τ/2}`),
+**`kappa_shift`** (`κ_{S_τ P}(u) = κ_P(u + τ)`: translation in `log y`). `mulL`, `mulIso` (multiplication operators on `L²(μ)`),
+`continuousAt_of_ae`, `hasDerivAt_of_ae` (L²-valued continuity and derivatives by domination). **`halfWave : Hc ≃ₗᵢ Hc`**
+(`e^{iτt}` in the spectral variable), `halfWave_mul`, `halfWave_zero`, `continuous_halfWave`, **`halfWave_pi_ne`** (not the
+identity), `cosWave`, `sinWave`, **`dAlembert`**: `cos(τ√(Δ−¼))(Ψ_P − c_P) = ½(Ψ_{S_τ P} − c + Ψ_{S_{−τ} P} − c)`;
+`dAlembert_pseis` (on the series themselves the constant comes with `cosh(τ/2)`: the mode `Δ = 0` is `t = ±i/2`, where
+`cos(τt) = cosh(τ/2)` grows, so `H_c` is exactly where the evolution is unitary). `Aqc` (`Δ − ¼` on the dense family, `t²`
+spectrally), **`hasDerivAt_cosWave`**, **`hasDerivAt_sinWave`**, `hasDerivAt_wave`, `hasDerivAt_waveVel`, **`wave_equation`**
+(`u″ = −(Δ − ¼)u`), **`energy_conservation`** (frequency by frequency), `energy_norm`. Not done: `Δ − ¼` and `√(Δ − ¼)` as closed
+operators on all of `H_c`; `sinWave`/`halfWave` have no single-profile form (φ couples `t` and `−t`).
+
 **Tracks:** F1 (Opus, `WaveSystem/TrackF1/`): steps 1–3 (the shift, multiplication operators on `L²(ℝ₊)`, the half-wave group, the
 cosine and sine families, d'Alembert, the wave equation and energy for dense data). F2 (Opus, `WaveSystem/TrackF2/`): step 4 (the
 energy space in `G`-coordinates, the free wave group on `L²(ℝ)`, the L² Fourier transform intertwining modulation and translation,
