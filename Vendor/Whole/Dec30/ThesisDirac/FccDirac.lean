@@ -4,7 +4,7 @@ import Definitions.Def_RH_Lattice_ThermoPacking
 /-!
 # The hop between cells is Dirac's operator
 
-Tom, 2026-12-30: "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Fourth of ten files.
+Tom, 2026-12-30: "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Fourth of eleven files.
 
 **The thesis**, §10.3.1 and §10.3.2: Dirac's operator is not inside a cell, it is the hop between cells, on the face-centred cubic lattice with its 12 neighbours; Wilson's term removes the doubles.
 

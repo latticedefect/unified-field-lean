@@ -1,7 +1,7 @@
 import Vendor.Whole.Dec30.ThesisDirac.GoldenDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccField
-import Vendor.Whole.Dec30.ThesisDirac.CurvatureMass
+import Vendor.Whole.Dec30.ThesisDirac.HandsStay
 
 #print axioms RH.ThesisDirac.ofC_mul
 #print axioms RH.ThesisDirac.ofC_one
@@ -271,3 +271,43 @@ import Vendor.Whole.Dec30.ThesisDirac.CurvatureMass
 #print axioms RH.ThesisDirac.walked_kept
 #print axioms RH.ThesisDirac.walk_mass
 #print axioms RH.ThesisDirac.walk_slope
+#print axioms RH.ThesisDirac.Hands.eq
+#print axioms RH.ThesisDirac.hands_sq
+#print axioms RH.ThesisDirac.hands_Z
+#print axioms RH.ThesisDirac.massFor_spec
+#print axioms RH.ThesisDirac.massFor_Z
+#print axioms RH.ThesisDirac.massFor_neg
+#print axioms RH.ThesisDirac.energies_for
+#print axioms RH.ThesisDirac.massFor_zero_iff
+#print axioms RH.ThesisDirac.hands_forced
+#print axioms RH.ThesisDirac.tens_apply
+#print axioms RH.ThesisDirac.onHands_inj
+#print axioms RH.ThesisDirac.spin_sq
+#print axioms RH.ThesisDirac.step_gold
+#print axioms RH.ThesisDirac.asDirac_Z
+#print axioms RH.ThesisDirac.weights_keep_hands
+#print axioms RH.ThesisDirac.mass_old_hands
+#print axioms RH.ThesisDirac.hands_stay
+#print axioms RH.ThesisDirac.hop_add
+#print axioms RH.ThesisDirac.hop_smul
+#print axioms RH.ThesisDirac.asDirac_X
+#print axioms RH.ThesisDirac.hop_exchange
+#print axioms RH.ThesisDirac.lattice_gap
+#print axioms RH.ThesisDirac.cell_after_flow
+#print axioms RH.ThesisDirac.following_costs
+#print axioms RH.ThesisDirac.followed
+#print axioms RH.ThesisDirac.at_right_angle
+#print axioms RH.ThesisDirac.right_angle
+#print axioms RH.ThesisDirac.walk3_P
+#print axioms RH.ThesisDirac.adj3_iff
+#print axioms RH.ThesisDirac.reach3
+#print axioms RH.ThesisDirac.le_hop3
+#print axioms RH.ThesisDirac.hop3_one
+#print axioms RH.ThesisDirac.curvature3_of
+#print axioms RH.ThesisDirac.curvature3_46
+#print axioms RH.ThesisDirac.curvature3_47
+#print axioms RH.ThesisDirac.seen_entries
+#print axioms RH.ThesisDirac.perm_frob
+#print axioms RH.ThesisDirac.flowed3_plane
+#print axioms RH.ThesisDirac.flows_disagree
+#print axioms RH.ThesisDirac.agree_iff

@@ -3,7 +3,7 @@ import Vendor.Whole.Dec29.SpinSlip.SeaMixing
 /-!
 # The turn that takes a moving electron to the form at rest, and the rate of its proper time
 
-Tom, 2026-12-30: "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Second of ten files.
+Tom, 2026-12-30: "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Second of eleven files.
 
 **The thesis**, §10.3.2b: a photon has energy and no proper time; matter has a clock at rest, `dτ/dt = mc²/E`. There it is read off a wave packet. Here it is read off Dirac's operator.
 

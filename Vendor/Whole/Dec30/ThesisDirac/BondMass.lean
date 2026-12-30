@@ -3,7 +3,7 @@ import Vendor.Whole.Dec30.ThesisDirac.EvenWaves
 /-!
 # The mass as bond alternation: the golden plane is a chain of four cells, and its mass is the middle bond less the outer ones
 
-Tom, 2026-12-30: "Why colours differ: I look in the thesis and tree for what could weigh red, green and blue differently"; "so fucking prove it and figure it out". Ninth of ten files; the tenth, `CurvatureMass.lean`, has a source of the weights.
+Tom, 2026-12-30: "Why colours differ: I look in the thesis and tree for what could weigh red, green and blue differently"; "so fucking prove it and figure it out". Ninth of eleven files; the tenth, `CurvatureMass.lean`, has a source of the weights.
 
 **Where it was.** Thesis §5: Frobenius at 167 moves four cells, "forming a path `a – b – b′ – a′` whose middle edge joins a cell to its own conjugate", and "without that edge the eigenvalues are `±1`". In Lean that is `RH.ClosedLine.Surgery.golden_is_the_edge`, with `pinched_gold1`, `pinched_gold2`: `middle_gone` below for `a = 1`. Thesis §7.7.1b has a second colouring besides
 Appendix E's: 4, 7 red, 6, 8 blue, and the three that meet them green; and "no proper colouring of the core is invariant under the flip". The golden plane is `GoldenDirac.lean`, shares and even waves `ColourMass.lean`, `EvenWaves.lean`.
@@ -20,7 +20,7 @@ conjugate gets there. Every proper colouring can, since 7 and 8 have different c
 And a mass here is a turn. What commutes with the step at 2 is `a + bZ` on this plane (`hecke_plane`); by thesis §5 that is so for the steps at 3, 5, 7, 11, 13, of which those at 5 and 11 give both hands the same number. So no step without weights has other hands than `Z`. Weights on the step at 2 turn its hands by `ϑ`, and the mass is `r sin ϑ`.
 
 **Triviality check.** `mass_of_bonds` is a 2 by 2 block, read in the frame of the hands. `chain_energies` is `energies_of_parts`. That everything Frobenius keeps leaves the plane closed is that the plane is its eigenspace for `−1`. `own_hands` holds for every symmetric 2 by 2 matrix.
-**Put in:** that the motion keeps the hands `Z`, and that only the step at 2 is weighted. If the motion took over the hands of the weighted step there would be no mass at all (`own_hands`); and the step at 3 has bonds of its own.
+**Put in here:** that the motion keeps the hands `Z`. If it took over the hands of the weighted step there would be no mass at all (`own_hands`). `HandsStay.lean`: no weights on the bonds of the motion can turn its hands; what stays put in is that `γ⁵` is not matched again after the flow.
 **A reading:** that the golden pair is the electron's hands. The gap is at a momentum, `±(4a + c)/(2√5)` for the two spins, and at rest the two energies are apart already with equal bonds; so this is not the energy of an electron at rest.
 **A likeness:** a chain of four with equal bonds is Hückel's butadiene, with the energies `±φ`, `±1/φ`, and the golden plane has its second and its fourth orbital, the two that change sign under the mirror. That bonds which alternate open a gap is known for long chains (Peierls; Su, Schrieffer and Heeger 1979). There the electron moves along the chain, and here the chain is inside it. Butadiene's own gap is between its second and third orbital, so it is not this one.
 

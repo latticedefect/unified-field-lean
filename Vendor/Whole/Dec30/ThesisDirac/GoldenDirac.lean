@@ -6,7 +6,7 @@ import Vendor.Whole.Dec27.DefectClimb.QuarkPair
 /-!
 # The golden plane carries Dirac's matrices: what commutes with the step at 2 reads the hand and never exchanges the hands
 
-Tom, 2026-12-30: "dirac"; "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Third of ten files.
+Tom, 2026-12-30: "dirac"; "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Third of eleven files.
 
 **The thesis.** §10.3.3 makes Dirac's matrices from a chirality block times a spin block. §10.1.3 calls the golden pair `{1/φ, −φ}` the electron's chirality pair. §10.3.3 compares it with `γ⁵` after summing the cells over the three
 colours; there it is a projector of rank one and not `σ_z`, and the two "need an explicit map before their physical roles can be identified". Here the comparison is made on the plane itself, without that sum.

@@ -4,7 +4,7 @@ import Vendor.Whole.Dec29.RicciMirror.RicciMirror
 /-!
 # The mass from curvature: one step of the Ricci flow weighs the middle bond against the outer ones
 
-Tom, 2026-12-30: "so fucking prove it and figure it out". Last of ten files.
+Tom, 2026-12-30: "so fucking prove it and figure it out". Tenth of eleven files.
 
 **Where it was.** The Ricci flow of the thesis on the network at 167, Ollivier's curvature with the distances of the starting graph, is in Lean as `RH.ChemicalPotential.ollivier`, `ricciWalk`, and `RH.RicciMirror.flow`, `weight`, `ricci_mirror_167`: the flow keeps Frobenius. Thesis §4.6.7 has the curvatures of all 19 bonds (Theorem C), the swap (Proposition D), and where the flow ends:
 at one weighting, from every start it was tried from with the curvature taken anew at each step (Theorems F and G, computed), with the bond `7 – 8` dead. Tom's note of 2026-09-06 (`CHEMICAL_RICCI_OCCUPATION_MECHANISM`) has the golden block of the walk's tangent in its symmetric form, `|⟨−|Ṡ|+⟩|² = 5/81`, and reads it as the turning of the eigenstates.
@@ -20,7 +20,7 @@ New here: the curvatures of the golden chain in Lean, and that what the flow mak
 the slope of the electron's mass term over `√5`, the distance of the two golden values. The rate for the counts, `2/(3√5)`, is another, because they are not divided by their sums. And since the flow keeps Frobenius it puts nothing into the steps to the even waves: red against blue has to come from something that breaks the swap.
 
 **Triviality check.** The curvatures are transport problems on three cells each. That a flow by curvature gives a mass here needs only that the two curvatures differ. It is a mass for a motion that keeps the hands `Z`; for the hands of the weighted step there is none (`own_hands`).
-**Put in:** the flow, the size `h` of its step, that it weighs the step at 2 alone, and that the motion keeps the hands `Z`. **A reading:** that the golden pair is the electron's hands. The thesis reads the flow's parameter as a depth, not a time.
+**Put in:** the flow and the size `h` of its step. That the motion keeps the hands `Z`: `HandsStay.lean` shows that no weights can turn them, and what stays put in is that `γ⁵` is not matched to the step again after the flow. **A reading:** that the golden pair is the electron's hands. The thesis reads the flow's parameter as a depth, not a time.
 **On the scale:** `weight` is not normalised, and the thesis keeps the total weight. The curvatures do not notice, and neither does the ratio of two bonds, so the mass over an outer bond, `(c/a − 1)/√5`, is the same for both; the mass itself is not.
 **Computed, not proved** (thesis §4.6.7, and again here): followed on, the middle bond dies against the outer ones, so the mass goes to `a/√5` for the outer bond `a` (`middle_gone`); and an inequality put between two conjugate bonds dies out.
 
