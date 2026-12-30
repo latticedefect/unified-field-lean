@@ -492,6 +492,21 @@ Lefschetz sum over `y² = x³ + Ax + B` over `𝔽_p`, at every prime `p ≥ 5` 
 kernel check at `p ≤ 19`. The tower identity over every `𝔽_{pⁿ}` is then equivalent to the shape of `H¹_c` alone, the
 Eisenstein root and a rank-2 piece of determinant `p¹¹` (`towerLefschetz_iff_shape`).
 
+**Every level: `τ`'s tower over every `𝔽_{pⁿ}`.** At every prime `p ≥ 5` and every `n ≥ 1`, over the models `y² = x³ + Ax + B` over
+`𝔽_{pⁿ}`, `Σ h₁₀(a_{A,B}, pⁿ) = (pⁿ − 1)(−1 − γ₁ⁿ − γ₂ⁿ)` with `γ₁ + γ₂ = τ(p)`, `γ₁γ₂ = p¹¹` (`RH.TowerShape.towerLefschetz`,
+`towerShape`): Ihara's theorem, here from point counts and class numbers. Popa and Zagier's argument runs at every level `n`
+(`RH.EichlerSelbergLevel`): Kronecker–Hurwitz `Σ_{t² < 4n} H(4n − t²) = 2σ(n) − λ(n) + [n = □]/6` and Eichler–Selberg for `τ(n)` and in
+weights 4 and 6 (`classSum_zero_level`, `tau_level`, `classSum_two_level`, `classSum_four_level`), the cosets of the determinant-`n`
+matrices sorted by a Hermite normal form and tiled by the same tree. The Hurwitz relation `H(p²N) + (−N/p)H(N) + pH(N/p²) = (p + 1)H(N)`
+(`RH.HurwitzP2.hurwitzH_p2`, a double count of index-`p` sublattices) moves the class sums of the traces divisible by `p` two levels down,
+so the combination `O^{(10)} − 2q⁴O^{(2)} − q³O^{(4)}` of the sums over the traces prime to `p` is `4q⁴ + 2q³ − 2 − 2(τ(pⁿ) − p¹¹τ(pⁿ⁻²))`
+(`classIdentity`). On the curves: Deuring's upper bound for traces prime to `p` holds over every `𝔽_q` by the same lifting at the one
+place (`RH.DeuringQ.deuringUpperQ`); `p ∣ a` exactly when the Hasse invariant vanishes, the supersingular models are `q − 1` times the
+`d_p` supersingular `j`, and their traces have `a² ∈ {0, q, 4q}` (`RH.SupersingularQ`), where `h₁₀ = 2q⁴h₂ + q³h₄`
+(`symTrace_ten_split`); counting the `q² − q` models then makes Deuring's count exact (`exact_of_mass`). With the tower, Ramanujan for
+`τ` at `p` is exactly the square-root cancellation of the curve sums over the `𝔽_{pⁿ}` (`RH.TowerShape.ramanujan_iff_cancellation`), and
+the Weil side of Deligne's bound needs only the `Sym¹⁰` sheaf (`ramanujan_of_sym10Sheaf`).
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.
@@ -505,3 +520,4 @@ Mathlib at the version used here had none of these.
 - The Kronecker–Hurwitz class number relation `Σ_{t² < 4p} H(4p − t²) = 2p` at every prime `p ≥ 5` (`RH.DeuringCount.khPrime`), and
   Deuring's count of elliptic curves over `𝔽_p` by trace (`RH.DeuringCount.deuringCount_proved`).
 - The Eichler–Selberg trace formula for `τ` at every prime (`RH.EichlerSelberg.eichlerSelberg12`).
+- `τ`'s tower over every `𝔽_{pⁿ}` (Ihara), Eichler–Selberg for `τ(n)` and Kronecker–Hurwitz at every `n` (`RH.TowerShape.towerLefschetz`, `RH.EichlerSelbergLevel.tau_level`, `classSum_zero_level`), and the Hurwitz class number relation at `p²` (`RH.HurwitzP2.hurwitzH_p2`).

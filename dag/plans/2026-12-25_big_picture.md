@@ -7207,3 +7207,9 @@ lattice with roots. Checked before publishing: `τ(2), τ(3), τ(5), τ(7), τ(1
 `RH.GLnGalois.isEigenform_delta`, `deligneDelta_of_gln`, `deligneBound_of_gln`; Sato–Tate for `Δ` is labelled as not in the tree.
 
 **What it shows.** Each root carries one copy of `Δ`'s Galois representation: at every prime a rotation by `θ_p`, the same for all 23 lattices with roots.
+
+### 10.347 The 29th: `τ`'s tower over every `𝔽_{pⁿ}`
+
+Tom: "Prove TowerShape". `RH.TowerShape.towerLefschetz`, `towerShape` at every prime `p ≥ 5`, no hypothesis (join 360). Five folders: Popa–Zagier at every level `n` (Kronecker–Hurwitz and Eichler–Selberg for `τ(n)`), the Hurwitz relation at `p²`, Deuring's upper bound over `𝔽_q`, the supersingular curves over `𝔽_q`, and the assembly (the class identity, the curve side, exactness by counting). Brute force over `𝔽₂₅, 𝔽₄₉, 𝔽₁₂₅, 𝔽₁₂₁` before any Lean. Standard axioms.
+
+**What it says.** Ihara's theorem is point counts and class numbers: `H¹_c` of the `j`-line with `Sym¹⁰` coefficients is the Eisenstein root and `τ`'s pair. What is left of Deligne's bound from the Weil side is the size of those eigenvalues, the square-root cancellation of the curve sums (`ramanujan_iff_cancellation`).

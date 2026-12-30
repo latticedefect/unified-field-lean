@@ -10931,3 +10931,36 @@ series in degrees 8 and 12, whose spaces are spanned by `Δ` and `ΔE₄`. That 
 degree 12. Not vacuous: `aQ_values`; the thirteen class values agree with a direct count on shells 1 to 4; on the page, for every view tried, `X` and `Y` fitted on
 shells 1 and 2 predict shell 3's sixth moment to all digits shown. Not proved: that `X` is a fixed multiple of the fourth-moment departure, though on random
 views it is, with the multiple depending only on the number of dimensions kept.
+
+## 360. `τ`'s tower over every `𝔽_{pⁿ}`: TowerShape proved, by the tiling at every level, 2026-12-29
+
+Tom: "Prove TowerShape". Lean: `Vendor/Whole/Dec29/TowerShape/` (`ClassIdentity`, `CurveSide`, `Exact`, `Levels`, `Final`, `Proved`,
+`Corollaries`), `EichlerSelbergLevel/` (13 modules), `HurwitzP2/` (4), `DeuringQ/` (7), `SupersingularQ/` (5); standard axioms throughout
+(`intake/raw/plans_2026-12-27/weil_port/{towershape_*, eichlerselberglevel, hurwitzp2, deuringq, supersingularq}_axioms.log`). Route and
+brute-force checks before any Lean: `dag/plans/2026-12-29_towershape_route.md`.
+
+**In Lean.**
+- **`RH.TowerShape.towerLefschetz`**: `TowerLefschetz p` at every prime `p ≥ 5`: for every `n ≥ 1`,
+  `Σ_{(A, B) ∈ 𝔽_{pⁿ}², 4A³ + 27B² ≠ 0} h₁₀(a_{A,B}, pⁿ) = (pⁿ − 1)(−1 − γ₁ⁿ − γ₂ⁿ)`, `γ₁ + γ₂ = τ(p)`, `γ₁γ₂ = p¹¹`.
+  **`towerShape`**: `RH.WeilES.TowerShape p`. No hypothesis.
+- **Class numbers at every level** (`RH.EichlerSelbergLevel`, Popa–Zagier for every `n`): `tau_level`,
+  `τ(n) = −½ Σ_{t² < 4n} h₁₀(t, n) H(4n − t²) − ½λ₁₁(n) + [n = □]·11n⁵/12`; `classSum_two_level`, `classSum_four_level` (weights 4, 6);
+  `classSum_zero_level`, Kronecker–Hurwitz `Σ_{t² < 4n} H(4n − t²) = 2σ(n) − λ(n) + [n = □]/6` (the cosets of the determinant-`n` matrices by
+  a Hermite normal form, tiled by the `T⁺` tree at rational points); `tau_hecke`, `τ(m)τ(n) = Σ_{d ∣ (m,n)} d¹¹τ(mn/d²)`.
+- **The Hurwitz relation at `p²`** (`RH.HurwitzP2.hurwitzH_p2`): `H(p²N) + (−N/p)H(N) + pH(N/p²) = (p + 1)H(N)`, every odd prime, every
+  `N`, by a double count of index-`p` sublattices; with `orbit_sum` (`hurwitz12` an `SL₂(ℤ)`-orbit count).
+- **The class identity** (`classIdentity`): `O^{(10)} − 2q⁴O^{(2)} − q³O^{(4)} = 4q⁴ + 2q³ − 2 − 2(τ(pⁿ) − p¹¹τ(pⁿ⁻²))`, `O^{(w)}` the
+  class sums over the traces prime to `p`; the Hurwitz relation moves the traces divisible by `p` two levels down (`rec_four`).
+- **The curves over `𝔽_q`**: `RH.DeuringQ.deuringUpperQ` (Deuring's upper bound for `p ∤ t`, the `𝔽_p` lifting at the one place with the
+  `q`-power Frobenius); `RH.SupersingularQ` (`p ∣ a ⟺` Hasse invariant `0`; the supersingular models are `(q − 1)·d_p` for `n` even,
+  `(q − 1)·M_p` for `n` odd; `a² ∈ {0, q, 4q}`, from `σ^N = [c]` on the Tate module); `symTrace_ten_split`,
+  `h₁₀ − 2q⁴h₂ − q³h₄ = t²(t² − q)(t² − 4q)(t² − 2q)²`; `exact_of_mass` (Deuring exact by counting the `q² − q` models).
+- **Corollaries**: `ramanujan_iff_cancellation` (`|τ(p)| ≤ 2p^{11/2}` ⟺ the curve sums over the `𝔽_{pⁿ}` cancel to `O(p^{11n/2})`, no
+  hypothesis), `ramanujan_of_sym10Sheaf`, `sheafTowerAt_iff`, `tau_window`.
+
+**What it teaches.** The tiling that counts curves over `𝔽_p` counts them over every `𝔽_{pⁿ}`. At level `pⁿ` the same tree of `PSL₂(ℤ)`
+carries the class numbers, the Hurwitz relation moves the supersingular traces down two levels at a time, and Deuring's count is exact
+because the supersingular models are `q − 1` times the `d_p` supersingular `j` (Eichler–Deuring, `(p − 1)/12 + (1 − (−4/p))/4 + (1 − (−3/p))/3`,
+which here falls out of `H(4) = ½`, `H(3) = ⅓`). So `H¹_c` of the `j`-line with `Sym¹⁰` coefficients, the Eisenstein root and `τ`'s pair, is
+read off from point counts and class numbers, with no étale cohomology. Of Deligne's bound for `τ` from the Weil side only the size of the
+eigenvalues is left: `|τ(p)| ≤ 2p^{11/2}` is exactly the square-root cancellation of the curve sums.

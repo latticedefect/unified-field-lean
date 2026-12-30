@@ -43,6 +43,6 @@ Kronecker–Hurwitz and Eichler–Selberg in weights 4, 6, 12 at every `n ≤ 13
 |---|---|---|
 | Kronecker–Hurwitz and Eichler–Selberg (weights 4, 6, 12) at every level | `Vendor/Whole/Dec29/EichlerSelbergLevel/` | **proved** (`classSum_zero_level`, `classSum_two_level`, `classSum_four_level`, `tau_level`) |
 | Hurwitz relation at `p²` | `Vendor/Whole/Dec29/HurwitzP2/` | **proved** (`RH.HurwitzP2.hurwitzH_p2`) |
-| Deuring over `𝔽_q`, upper bound for `p ∤ t` | | next |
-| Hasse over `𝔽_q`, supersingular count, traces | | next |
-| assembly: class identity induction, the counting, `towerShape` | | last |
+| Deuring over `𝔽_q`, upper bound for `p ∤ t` | `Vendor/Whole/Dec29/DeuringQ/` | **proved** (`RH.DeuringQ.deuringUpperQ`) |
+| Hasse over `𝔽_q`, supersingular count, traces | `Vendor/Whole/Dec29/SupersingularQ/` | **proved** (`hss`, `ss_sum_even`, `ss_sum_odd`) |
+| assembly: class identity induction, the counting, `towerShape` | `Vendor/Whole/Dec29/TowerShape/` | **proved** (`RH.TowerShape.towerLefschetz`, `towerShape`) |
