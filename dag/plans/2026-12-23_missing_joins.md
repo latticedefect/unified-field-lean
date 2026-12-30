@@ -12295,3 +12295,17 @@ costed, and the one-handed field has no closed form. That the cheapest clog's tu
 the boost `tanh y` takes over and the twist `sech y` dies, and the twist adds up to `gd(∞) − gd(−∞) = π`. The rapidity per place is the pull, a
 boost that balances the twist's rotation `π/l`, and `l·m → π`: the pull gives the `π`. The walls cut off what the involution returns, `gd((mD)*)`,
 and cost about its square, `e^{−2mD}`. The clog is one orbit of the step between its two fixed points, the two rests.
+
+**The short sheet, computed the same evening, not proved** (Tom: "Test the short sheet"; the same cheapest clogs, forces converged). At each place
+of the long plane take the two lines round the short sheet and their commutator `C`, and write `−C = cos Φ + (axis) sin Φ`, so that `Φ = 0` where
+the lines anticommute (rest) and `Φ = π` where they commute.
+- **A second half turn.** `Φ` is `0` at the walls (`10⁻⁶`) and largest at the clog: `0.32`, `1.65`, `2.38` at `l = 2, 3, 4`, so `π − Φ` there is
+  `2.82`, `1.49`, `0.76`, about halving at each step in `l`. The short sheet goes from the anticommuting pair at rest toward commuting lines at the
+  core, 't Hooft's abelian core in the limit.
+- **Its tail is the pull's.** Across the clog, `tan(Φ/2)` falls per place by `e^{1.19}, e^{1.11}, e^{1.09}, e^{1.07}, e^{1.05}, e^{1.04}` at `l = 3`
+  (pull `0.962`) and `e^{1.23}, e^{0.94}, e^{0.87}, e^{0.85}, e^{0.84}, e^{0.82}, e^{0.81}, e^{0.80}` at `l = 4` (pull `0.748`), coming down to the pull
+  as a radial tail does. So `Φ ≈ 2 arctan(e^{−m r}·…)`, the form of `twist_left`, radial where the long turn is along a line.
+- **Where the price sits.** The long flux summed over the plane is `π` (`3.148`). At `l = 4` the action is `1.818` (01), `2.044` (23) and `1.40` in
+  each of the four mixed planes: the pairs `02·13` and `03·12` are one-handed to `10⁻³` and carry `2.80` each, the pair `01·23` carries `3.86`
+  and its two planes close from `0.655` apart at `l = 3` to `0.226` at `l = 4`. So `41%` of the price is the product of the two sheets' fluxes and
+  `59%` is in the planes that mix a short and a long direction, the short sheet's half turn carried across the long plane.
