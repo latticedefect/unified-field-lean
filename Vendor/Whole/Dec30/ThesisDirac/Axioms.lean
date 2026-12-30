@@ -592,9 +592,15 @@ import Vendor.Whole.Dec30.ThesisDirac.TwoFields
 #print axioms RH.ThesisDirac.loop_is_area
 #print axioms RH.ThesisDirac.one_number
 #print axioms RH.ThesisDirac.no_spin_iff
+#print axioms RH.ThesisDirac.curve_gains
 #print axioms RH.ThesisDirac.push_is_area
-#print axioms RH.ThesisDirac.rest_no_push
-#print axioms RH.ThesisDirac.fixed_mass_no_spin
+#print axioms RH.ThesisDirac.even_no_push
+#print axioms RH.ThesisDirac.shares_no_push
+#print axioms RH.ThesisDirac.one_load_no_spin
+#print axioms RH.ThesisDirac.flux_is_area
+#print axioms RH.ThesisDirac.one_number_slope
+#print axioms RH.ThesisDirac.line_phase
+#print axioms RH.ThesisDirac.one_number_unseen
 #print axioms RH.ThesisDirac.small_triangle
 #print axioms RH.ThesisDirac.area_is_vorticity
 #print axioms RH.ThesisDirac.vortex_line
