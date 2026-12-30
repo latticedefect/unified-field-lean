@@ -115,7 +115,14 @@ costs at a finite coupling on large blocks is open.
 twisted action lies between `2` and `π²` (`RH.Clog.clog_between`): a block never makes such a clog cheaper than one single site does (`point_le`,
 `unit_two`), and the steady flux in both sheets costs `2L⁴(1 − cos(π/L²)) < π²` (`both_price`). So its weight is at most `e^{−2β}` whatever the
 size (`clog_weight`). Computed, the least cost is `7.841`, `9.661`, `9.799` at the sides `2`, `3`, `4`, and on a long block the clog is a lump as
-wide as the short sides (`compute/crossed_flux.py`). That the cost tends to `π²`, and that such clogs make the gap, are open.
+wide as the short sides (`compute/crossed_flux.py`). That such clogs make the gap is open.
+
+**The clog's price is `π²`.** The least cost of two crossed units tends to `π²` as the block thickens (`RH.ClogLimit.clog_limit`), and for every
+`ε > 0`, from some size on, the partition function of the clog is at most `e^{−(π² − ε)β}` at every coupling (`clog_rate`). A cheapest field on a
+large block has its curl spread over the block (`calm`). Its charge, the signed sum of the twenty-four ways through a cell, is at most twice its
+cost (`charge_le`) and hardly changes when the links move (`drift`). Cut along a slice the field closes up to a turn that changes sign half way
+round; the charge is the flux through the layer where the turn has real part `0`, and that flux is an odd number of half turns (`odd_flux`). The
+size from which it holds is not known, and the blocks have four equal sides. On a few steps the clog is a few flips and costs less.
 
 **Clogs make the string.** On a closed block with any four sides, at every coupling, the share of the electric flux string is the mean of `(−1)`
 to the number of clogs on the sheet it sweeps (`RH.ClogString.string_is_parity`), a clog being a sign on all faces over one place. With the

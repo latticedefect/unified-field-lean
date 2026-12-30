@@ -10964,3 +10964,30 @@ because the supersingular models are `q − 1` times the `d_p` supersingular `j`
 which here falls out of `H(4) = ½`, `H(3) = ⅓`). So `H¹_c` of the `j`-line with `Sym¹⁰` coefficients, the Eisenstein root and `τ`'s pair, is
 read off from point counts and class numbers, with no étale cohomology. Of Deligne's bound for `τ` from the Weil side only the size of the
 eigenvalues is left: `|τ(p)| ≤ 2p^{11/2}` is exactly the square-root cancellation of the curve sums.
+
+## 361. The cheapest clog tends to π² as the block thickens, 2026-12-29
+
+Tom: "Reach π² / Try to prove the cheapest clog tends to π² as the block thickens"; and, while it was being proved, "at one point it won't be smooth anymore at bedrock".
+Lean: `Vendor/Whole/Dec29/FractalFabric/{Curl, Charge, Tame, Blocks, Least, Calm, Turn, Axis, Push, Straight, Odd, Phase, Tally, Cut, ClogLimit}.lean`, `RH.ClogLimit`, `#print axioms` on the main theorems, standard, no `sorry`; `lake build` of all fifteen. Not checked by a second reader.
+
+**What was there**, used by name. §324: on every block `(ℤ/L)⁴` the least cost of two crossed units lies between `2` and `π²` (`RH.Clog.clog_floor`, `clog_ceiling`), computed `7.841`, `9.661`, `9.799` at the sides `2`, `3`, `4`; the limit was open. `RH.TwinObjects.twistedZ_le` turns a floor of the cost into a bound of the partition function. Mathlib's `lintegral_prod_lintegral_pow_le` (Gagliardo, Nirenberg, Sobolev on the rows of a cube). A search of the tree found no charge of a lattice field to use, so `charge` is new here.
+
+**Proved.**
+- **`clog_low`**: for every `ε > 0` there is a size from which on, on every block, every `SU(2)` field with two crossed units costs at least `π² − ε`.
+- **`clog_limit`**: so the least cost tends to `π²` as `L → ∞`.
+- **`clog_rate`**: from that size on the partition function of the clog is at most `e^{−(π² − ε)β}`, at every coupling `β ≥ 0`.
+
+**How.**
+- *Calm.* Grouping links into blocks never makes the least cost rise above that of the finer block, up to `(1 + K/L)⁴` (`spread`), and the least cost is bounded. So from some size on it hardly rises, and a cheapest field cannot hold a fixed part of its cost in a cube smaller than one block. Half way between a cheapest field and its own neighbour one step on is again such a field, so the curl changes little at one step (`least_smooth`). The two together, with the inequality of the rows, bound the fourth powers of the curl by `C/L⁴` (`tame`, **`calm`**).
+- *A charge.* Twenty-four ways lead once in each direction; their signed sum, compared with the first way, is `charge`. It is at most twice the cost, with no error (**`charge_le`**), and when the links move it changes only by their speed against the square of the curl (**`drift`**): the terms with one curl cancel, because the six faces of a cube close.
+- *The turn.* Cut at a time, the field is a path of slices that closes up to a turn (`pth_loop`). The unit in the plane `2, 3` makes the turn change sign half way round (`pth_deck`), so its real part passes through `0` on a layer, and there the turn has an axis. The turn is pushed to `±1` off the layer and the slices are straightened onto the axis; the charge hardly changes (`loop_charge`).
+- *An odd number.* On the straight path the charge is the flux through the layer times the jump of the angle, `π` (`tally`). The unit in the plane `0, 1` makes that flux an odd number of half turns (**`odd_flux`**). So the charge is an odd multiple of `2π²`, up to terms that go to `0`, and the cost is at least `π²`.
+
+**What it teaches.** The clog has a price because a count is odd, and the count does not see how fine the fabric is. The two units cross once; that one crossing is the oddness. The even part of the flux drains (§321), the odd part cannot, and `π²` is what one odd half turn against one odd half turn costs when it is spread as thin as it can be. On a few steps the count is still odd but the price is not yet `π²`: a cheapest clog on the block of side `2` costs about `7.84`, a few flips. That is Tom's bedrock: the proof stays on the steps all the way, and "calm" is a statement about one step against the next, true only when there are many.
+
+**What it is not.**
+- The size `L₀(ε)` is not known: it comes from the fact that a bounded rising number cannot rise for ever. Nothing is proved about how fast the cost goes up.
+- Only blocks with four equal sides. The clogs of §336 sit on tiles `l × l × 5l × 5l` between walls at rest; the same limit there is not proved, so the `461` of that section stands.
+- It is a price for each clog, not how many there are. At weak coupling the clog's weight is `e^{−π²β}` up to factors that are not controlled here, and the gap needs those factors and the running of the coupling on large blocks. **Open.**
+
+**Triviality.** `leastClog` is the infimum over all `SU(2)` fields of the tree's `twistedAction crossed`; both bounds are for that number. The upper one was §324. The lower one is false for a single unit, whose least cost is `0` (§321), and it uses both units: one for the sign of the turn, one for the odd flux.
