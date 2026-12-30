@@ -1,0 +1,93 @@
+-- module Vendor/Whole/Dec24/EisensteinTorus/RhoLattice.lean ff6c4b3eb4213875
+-- module Vendor/Whole/Dec25/AbcStacking/TwistedNode.lean 50c5e11e2860541a
+-- module Vendor/Whole/Dec26/TwinNode/PentagonQuasi.lean 87442b44dea9abfa
+-- module Vendor/Whole/Dec26/TwinNode/TwinNode.lean 21d3347ff60080c2
+-- module Vendor/Whole/Dec30/MassRule/MassRule.lean 56476334a920a385
+-- module Vendor/Whole/Dec30/MassRule/TurnCost.lean 17bc76ff5b9dd2a2
+-- module Vendor/Whole/Dec30/MassRule/TurnHand.lean 345f24e9dec6090d
+-- module Vendor/Whole/Dec30/OpenEnd/At167.lean 4101fe4f0af8f8db
+-- module Vendor/Whole/Dec30/OpenEnd/Echo.lean b8ec5d1837086272
+-- module Vendor/Whole/Dec30/OpenEnd/EveryLevel.lean 3990c3d01afd46b8
+-- module Vendor/Whole/Dec30/OpenEnd/Pentagon.lean 16782b8ea3bbc35e
+-- module Vendor/Whole/Dec30/OpenEnd/Ray.lean 80c7bd3ad1074f51
+-- module Vendor/Whole/Dec30/OpenEnd/RayLight.lean 8e7a97c132c5b9e9
+-- module Vendor/Whole/Dec30/OpenEnd/Resonances167.lean 0966e225abd7b565
+-- module Vendor/Whole/Dec30/OpenEnd/Rounds.lean 6635fe12bc6fe931
+-- module Vendor/Whole/Dec30/OpenEnd/SerreExchange.lean db47f44f84a66077
+-- module Vendor/Whole/Dec30/OpenEnd/ShellJoins.lean 317dcf4e68ce8cfa
+-- module Vendor/Whole/Dec30/OpenEnd/Shells.lean 36d1053f1849b9e6
+-- module Vendor/Whole/Dec30/OpenEnd/Winding.lean 9527393d330be464
+'RH.OpenEnd.echo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.echo_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.closed_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.echo_ihara' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.photon_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.dark_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.rounds_are_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.closed_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ray_echo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ray_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ray_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ray_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.two_echoes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.serre_law_of_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.photon_is_vacuum_bound_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.At167.golden_dark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.At167.opened_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.EveryLevel.rounds_are_rungs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.EveryLevel.open_end_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Shells.phase_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Shells.phase_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Shells.off_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Shells.rounds_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Shells.shells_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ShellJoins.ihPow_eq_lucasV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ShellJoins.lucas_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ShellJoins.golden167_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ShellJoins.serre_shell_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.SerreExchange.shells_averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Resonances.open_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Resonances.secular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Resonances.green_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Resonances.echo_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Resonances.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Resonances.leaking167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Resonances.cusp_ramanujan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.rim_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.phase_on_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.plain_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.twisted_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.golden_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.P_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.to167_hop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.to167_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.mobius_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.mobius_hops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.tetra_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.wind_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.ssh_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.wind_two_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.ihara_winding_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.winding_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.halfway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.ramanujan_iff_no_halfway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.cusp_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.photon_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MassRule.mass_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MassRule.light_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MassRule.energy_momentum' depends on axioms: [propext, Quot.sound]
+'RH.TurnCost.pair_is_dirac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurnCost.mass_of_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurnCost.fair_turns_no_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurnHand.crystal_no_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurnHand.every_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurnHand.mass_is_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EisensteinTorus.hasSum_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinNode.tet_never_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinNode.tet_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinNode.gap_irrational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedNode.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedNode.sky_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedNode.two_skies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinNode.twelve_pentagons' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 11268 MB, largest Lean process 10130 MB, 14 s compiling, done
