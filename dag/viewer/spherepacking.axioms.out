@@ -1,0 +1,90 @@
+-- module Vendor/Whole/Dec14/LeechLattice/SP/CohnElkies/EqualityCaseVanishing.lean ccad209c0ec04e1b
+-- module Vendor/Whole/Dec14/LeechLattice/SP/CohnElkies/LPBound.lean cfd136147a485c5b
+-- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/MainTheorem.lean bb4b78877ca021cb
+-- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/Uniqueness/BS81/KissingUniqueness.lean f5a26148ba4b4344
+-- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/Uniqueness/BS81/LP/Thm13Certificate.lean d2f49287e02e61bf
+-- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/Uniqueness/BS81/Thm14/Design/FromSharpness.lean 08439f79696ce689
+-- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/Uniqueness/Rigidity/Classify/CE/Rigidity.lean efe386ba1df01d82
+-- module Vendor/Whole/Dec14/LeechLattice/SP/Dim8/MainTheorem.lean dcadd6c72d8b175e
+-- module Vendor/Whole/Dec24/PackingJoins/DesignsGegenbauer.lean e13c275d43fd8357
+-- module Vendor/Whole/Dec24/PackingJoins/KissingEight.lean 111af17894862ce4
+-- module Vendor/Whole/Dec24/PackingJoins/KissingTwentyFour.lean dcc4bcbf86a99c2f
+-- module Vendor/Whole/Dec24/PackingJoins/LeechOptimal.lean 9f850bf7141af068
+-- module Vendor/Whole/Dec24/PackingJoins/Viazovska.lean 2d520fe37c859e94
+-- module Vendor/Whole/Dec29/DimensionVelocity/LehmerDesigns.lean e97193d05105974a
+-- module Vendor/Whole/Dec30/HermiteJoin/Cold.lean bf9efeedd700ba12
+-- module Vendor/Whole/Dec30/HermiteJoin/E8Unique.lean 73d494fb2f4637d1
+-- module Vendor/Whole/Dec30/HermiteJoin/Hermite.lean bfe50d3f5472919a
+-- module Vendor/Whole/Dec30/HermiteJoin/MellinBridge.lean 673944ae9ac0503f
+-- module Vendor/Whole/Dec30/HermiteJoin/Throat.lean b0660ec082490408
+-- module Vendor/Whole/Dec30/HermiteJoin/Twin.lean 8a05d9a07b786959
+-- module Vendor/Whole/Dec30/LeechDesigns/Count.lean b7b2bd899bb239c0
+-- module Vendor/Whole/Dec30/LeechDesigns/Design.lean 8a0ce5966867036b
+-- module Vendor/Whole/Dec30/LeechDesigns/IsoTheta.lean f9ffec8e1626af39
+-- module Vendor/Whole/Dec30/LeechDesigns/Lehmer.lean 74a7f377400bf844
+-- module Vendor/Whole/Dec30/LeechDesigns/MinShell.lean fcba3e2eabafcf2e
+-- module Vendor/Whole/Dec30/LeechDesigns/Venkov.lean 5fbea3170a28acb4
+-- module Vendor/Whole/Nov17/LeechLock.lean c1c7fd552e3f752f
+'SPPort.LinearProgrammingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SPPort.SpherePacking.CohnElkies.tight_forces_of_sub_re_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SPPort.SpherePacking.Dim8.MainTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SPPort.SpherePacking.Dim24.SpherePackingConstant_eq_leech_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SPPort.SpherePacking.Dim24.Uniqueness.RigidityClassify.CE.leech_unique_optimal_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SPPort.SpherePacking.Dim24.Uniqueness.BS81.kissing_configuration_unique_24_bs81' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SPPort.SpherePacking.Dim24.Uniqueness.BS81.LP.isDelsarteDual24_f24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SPPort.SpherePacking.Dim24.Uniqueness.BS81.Thm14.design11_of_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.PackingJoins.spherePackingConstant_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PackingJoins.spherePackingConstant_twentyFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PackingJoins.kissingNumber_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PackingJoins.kissingNumber_twentyFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PackingJoins.isDesign_iff_isDesignDelsarte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PackingJoins.e8_isDesign_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.hermite_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.hermite_twentyFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.min_two_iff_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.optimal_centers_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.e8_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.e8_extremal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twin_extremal_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.e8_coldest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twin_gap_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twin_gap_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twin_extremal_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twinZ_leech_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.leech_coldest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.leech_throat_cold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twinZ_e8_eq_E4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.e8_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twinZ_e8_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twinZ_e8_mellin_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechLock.leech_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.exists_isoForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.leech_harmonic_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.leech_harmonic_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.minF_eq_leechShortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.re_sum_minF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.re_sum_shell_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.kiss_gegenbauerDesign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.minQ_isDesign_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.isIsoDesign_twelve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.heckeT_two_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.sub_eq_smul_deltaSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.d2_eq_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.lehmerDeltaSq_iff_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.d2_eq_coeffDeltaSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.lehmerDeltaSq_lt_fifty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechDesigns.not_isIsoDesign_twelve_lt_fifty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.lehmerTau_iff_no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 10443 MB, largest Lean process 3244 MB, 3 s compiling, done
