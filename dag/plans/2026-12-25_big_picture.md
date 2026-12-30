@@ -8329,3 +8329,11 @@ Tom: "it should be the navier stokes of stretching vortex", "Build the crossing 
 **What it says.** At fixed mass the second derivative of a Myers–Perry hole's free energy, with equal spins `b` in `n` planes and horizon `r`, is the stretching theorem's pencil `r²‖y‖² − ‖b P y‖²` after a change of variables, `P` the projection on the spin differences (`bend_eq_pencil`): the unstable directions are the size and the spin differences that the spin stretches past the horizon radius (`succ_le_unstable_iff`). The opening `b² = r²` is the resonance `T²v = w²v`, where the stretching `s b²‖v‖²` is above the threshold's growth (`stretch_at_resonance`), and the crossing theorem, the engine of the vortex and of the gap, gives the count, `1` up to the opening and `n` past it (`slow_by_crossing`, `fast_by_crossing`, `count_by_crossing`).
 
 **What it teaches.** The vortex, the transfer step and the hole carry one index that changes only at a resonance, and the sign of the stretching there decides it: below the threshold's growth nothing opens, the open input for the vortex and the gap; above it the whole kernel opens at once, the hole, where the sign is computed. The Ricci flow that would make the hole's directions grow is not in the tree.
+
+### 10.485 The 30th: the twist goes through the step
+
+Tom: "build the twisted bond-moving inequality". Join 516 (`RH.TwistBondMove`, 25 theorems, standard axioms).
+
+**What it says.** The box with the 't Hooft twist satisfies bond moving exactly as the plain box does (`hooft_big_le_small`), with no hypothesis, and the twisted ratio grows under the step exactly when the twisted box loses no more free energy than the plain one (`twRatio_step`).
+
+**What it teaches.** The heat inequality on the step is one comparison of two losses, `twLoss ≤ loss`: the heat does not see the twist.
