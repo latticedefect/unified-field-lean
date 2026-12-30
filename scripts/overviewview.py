@@ -418,7 +418,11 @@ __STANDS__
 
 <section id="new"><h2>Newest: 29 December</h2>
 <div class="card">
-  <p style="margin-top:0"><b>The Eichler–Selberg trace formula for <code>τ</code> holds at every prime</b>, by Popa and Zagier's Hecke element on
+  <p style="margin-top:0"><b><code>τ</code>'s tower over every <code>𝔽_{pⁿ}</code> is a theorem at every prime <code>p ≥ 5</code></b>, from point counts and class
+  numbers alone (<code>RH.TowerShape.towerLefschetz</code>), and with Weil II on the surface <code>4A³ + 27B² ≠ 0</code> it gives <b>Deligne's bound
+  <code>|τ(p)| ≤ 2p^{11/2}</code></b>, in two proved halves joined at the tower identity (<code>RH.RamanujanTau.deligneBound_of_towerLefschetz</code>);
+  each step is recomputed on <a href="tau.html">the τ page</a>.
+  <b>The Eichler–Selberg trace formula for <code>τ</code> holds at every prime</b>, by Popa and Zagier's Hecke element on
   <code>Δ</code>'s period polynomials, and with it <code>τ</code>'s first floor at every <code>p ≥ 5</code> (<code>RH.EichlerSelberg.eichlerSelberg12</code>,
   <code>towerOne</code>). <b>On the fractal fabric the SU(2) flux string is the parity of the clogs</b>, its cost growing with its area at every coupling
   (<code>RH.ClogString.string_is_parity</code>, <code>string_area</code>). <b>A qubit circuit has a price in the prices of the proof of the Riemann
@@ -437,7 +441,7 @@ __STANDS__
   <b>(11.2) is a theorem</b>: at every point of the amplituhedron the dual twistors flip exactly <code>k</code> times (<code>RH.AmplituhedronParity.consecutiveFlips</code>).
   <b>Lean's kernel checks that every number up to a million reaches 1</b>, so no nontrivial Collatz cycle has fewer than 2966 odd steps
   (<code>RH.CollatzWindow.verified_million</code>, <code>cycles_million</code>).</p>
-  <p style="margin-bottom:0"><a href="notebook.html">Each has a dated entry in the notebook</a> · <a href="dec28.html">27 and 28 December, drawn with their theorems</a></p>
+  <p style="margin-bottom:0"><a href="notebook.html">Each has a dated entry in the notebook</a> · <a href="dec28.html">27 and 28 December, drawn with their theorems</a> · <a href="tau.html">Ramanujan's τ, drawn with its theorems</a></p>
 </div></section>
 
 <section id="pages"><h2>Every page</h2>
