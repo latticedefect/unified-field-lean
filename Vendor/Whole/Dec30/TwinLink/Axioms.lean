@@ -23,6 +23,8 @@ import Vendor.Whole.Dec30.TwinLink.FrameDecagons
 import Vendor.Whole.Dec30.TwinLink.FramesChain
 import Vendor.Whole.Dec30.TwinLink.HurwitzFrames
 import Vendor.Whole.Dec30.TwinLink.SpinFrames
+import Vendor.Whole.Dec30.TwinLink.ThirteenPrime
+import Vendor.Whole.Dec30.TwinLink.ThirteenChain
 import Vendor.Whole.Dec30.TwinLink.Rungs
 import Vendor.Whole.Dec30.TwinLink.PairHole
 import Vendor.Whole.Dec30.TwinLink.PairJoins
@@ -303,3 +305,15 @@ import Vendor.Whole.Dec30.TwinLink.PairJoins
 #print axioms RH.TwinLink.vacuum_is_pair_hole
 #print axioms RH.TwinLink.three_holes_one_spin
 #print axioms RH.TwinLink.pair_joins_chain
+#print axioms RH.TwinLink.prime_of_coprime_thirty
+#print axioms RH.TwinLink.exponents_prime
+#print axioms RH.TwinLink.thirteen_prime
+#print axioms RH.TwinLink.twin_classes
+#print axioms RH.TwinLink.classes_twin
+#print axioms RH.TwinLink.twin_middle_turn
+#print axioms RH.TwinLink.middle_turn
+#print axioms RH.TwinLink.twin_powers
+#print axioms RH.TwinLink.coxE8_same
+#print axioms RH.TwinLink.twin_eigenvalues
+#print axioms RH.TwinLink.thirteen_hold
+#print axioms RH.TwinLink.thirteen_twin_chain
