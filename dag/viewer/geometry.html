@@ -945,7 +945,7 @@ function renderChainSide(){
     over 𝔽₂. Each group from E8 to A4 is what is left of E8 when you cut nodes off the end of the long arm: its roots are exactly E8's roots in the span of the remaining simple roots (checked in the generator,
     with |Φ| = n·h and |W| = Π(m + 1) from the exponents). The diagram stays a T with arms 2, 3, k: k = 5, 4, 3, 2, 1 for E8, E7, E6, D5, A4. A T<sub>2,3,k</sub> root system is finite exactly when
     1/2 + 1/3 + 1/k &gt; 1, the condition for the triangle (2,3,k) to tile the sphere: (2,3,5) icosahedral for E8, (2,3,4) octahedral for E7, (2,3,3) tetrahedral for E6. At k = 6 the triangle is flat
-    and T<sub>2,3,6</sub> is the affine Ẽ8; at k = 7 it is hyperbolic, Klein's (2,3,7), and T<sub>2,3,7</sub> is E10 (classical; the triangles are on the <a href="flow.html#tri-s">flow page</a>).
+    and T<sub>2,3,6</sub> is the affine Ẽ8; at k = 7 it is hyperbolic, Klein's (2,3,7), and T<sub>2,3,7</sub> is E10 (classical; the triangles are on the <a href="flow.html#three">flow page</a>).
     The morph keeps each root's identity: roots that stay glide from the bigger group's picture into the smaller one's, and the rest fade out.`; }
 function chStopWalk(){ CHWALK = false; clearTimeout(CHWT); $('chwalk').textContent = 'Walk the chain'; $('chwalk').classList.remove('on'); }
 $('chflip').addEventListener('click', () => { chStopWalk(); chStopFlip(); if (CHU < 1) return; chFlip(); });
