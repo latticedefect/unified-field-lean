@@ -7224,3 +7224,11 @@ cancels (`RH.SU3Floor.avg_bounds`). With `∫ |tr g|² = 1` (`trace_moment`, Sch
 
 **What it says.** One plaquette pulls a link by about `β/N`: the more colours, the less one plaquette decides, and the centre's phases cancel the pull at
 first order. The strip in the coupling for even `N` stays at `1/18`.
+
+### 10.349 The 29th: the pentagon in four, and Wick against magic
+
+Tom: "a regular pentagon can be partitioned into 4 congruent connected polygonal pieces", "its the same turn reflect turn reflect", "prove it in lean and wire it then chase alpha as the defect angle". Join 365, `Vendor/Whole/Dec29/PentagonFour/`, 28 theorems, standard axioms, over dtq1997's exact checker (Apache-2.0). `RH.PentagonFour.pentagon_four_connected`: one connected part of 493 convex polygons, and its places as it is, turned 144°, reflected, and both, cut the pentagon. `four_needs_another_motion`: no four symmetries of the pentagon do. The same two moves done twice close when the pivot is on the mirror and drift by `√5/4` here (`closes_iff`, `shift_length`). `five_defect`: the gap of five tetrahedra is five Wick angles less a quarter turn, `sin²` of half of it `1/3⁵`.
+
+**What it says.** A closing symmetry has an odd number of mirror pairs and cannot be halved; the pivot off the mirror opens it.
+
+**α, speculative.** As an angle that fails to close, α is the spin's gain on the orbit in each turn of an electron in a field: `α` radians at first order, `1/137.24` measured, zero at Dirac's `g = 2`. That is a place where α is a defect angle; its size is put in, and none of the tree's geometric defects has it.

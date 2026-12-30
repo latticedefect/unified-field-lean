@@ -417,6 +417,23 @@ under Ramanujan's bound with `1, 41, 7, 197` closed walks (`mass_modes`, `mass_t
 vacuum `0.0041667` (`shares`). To meet the measured value with the photon and the `1/240` kept, the mass modes' share would
 have to be `3.35·10⁻⁵` smaller, on `99.64 %` to `99.66 %` of the time (`measured_needs`); nothing derives that factor.
 
+## A regular pentagon in four connected congruent parts, and the five-fold gap
+
+A regular pentagon can be cut into four congruent connected parts, each a finite union of convex polygons: one part, the same turned by 144°, reflected, and
+turned and reflected (`RH.PentagonFour.pentagon_four_connected`; the part has 493 polygons in 171 regions that meet at points). The turn is not about the centre and
+cannot be. If a region is cut into `n` closed congruent parts by motions from a finite group that fixes one of its inner points, `n` divides the order of the
+group (`region_count`); the pentagon's group has order 10, so its own symmetries cut it only into 1, 2, 5 or 10 (`parts_dvd_ten`,
+`four_needs_another_motion`). Turning, reflecting, turning and reflecting again closes exactly when the pivot is on the mirror (`closes_iff`); here the pivot is
+`1/(4φ)` from the centre (`pivot_place`) and the four moves are a shift by `√5/4 = sin 36° sin 72°` (`shift_length`), which never closes (`never_closes`).
+
+The gap that five regular tetrahedra leave round an edge is five Wick angles of the step at 2 less a quarter turn, or ten magic angles less three half turns
+(`five_defect`; `defect_wick` for `n` tetrahedra). Its cosine is `241/243` and the square of the sine of half of it is `1/3⁵` (`cos_five_defect`,
+`sin_half_defect`), because `(1 + √−2)⁵ = 1 − 11√−2` (`magic_five`).
+
+The exact checker, its soundness and the first cut into four parts are dtq1997's (github.com/dtq1997/polygon-dissection, Apache-2.0); the connected cut here, its
+certificate, the count and the drift are this project's. A connected part was found first by github.com/cat-state/pent. Open: a part whose interior is
+connected. Lean: [PentagonFour](../../Vendor/Whole/Dec29/PentagonFour/).
+
 ## Objects the tree had written twice
 
 A scan found pairs of definitions in bodies of work that never cited each other, and proved them equal: the 't Hooft
