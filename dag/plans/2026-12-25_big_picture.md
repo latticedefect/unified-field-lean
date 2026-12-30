@@ -8231,3 +8231,9 @@ Tom: "Bring them in". Join 502 (`RH.PurerInputs`, 14 theorems, standard axioms).
 **What it says.** A single vacuum and the centre symmetry, added to reflection positivity, symmetry, extensivity and bond moving, still do not give `Purer` (`known_not_enough_with_vacuum_centre`). In the model `Purer` holds exactly when the step moves as much heat per site onto the flux sector as onto the vacuum (`purer_phases_iff`).
 
 **What it teaches.** The weak-coupling step needs a statement about the step itself, about where the heat goes; the one structural input not yet tried is 't Hooft's duality, which the counterexample breaks.
+
+### 10.472 The 30th: 143, 144, 147
+
+Tom: "144 is inbewtnr 143 and 147", "wire 143 144 147 into the twin chain". Join 503 (`RH.TwinLink`, 13 theorems, standard axioms).
+
+**What it says.** 143 is the pairs of spin-`11/2` states without the singlet (harmonics of degree 1 to 11, `harmonics_143`) and the twin product where the twin link reads the wave; 144 is the pairs of the twelve; 147 is the sites within three steps, the pairs of contacts plus three still patterns under every turn (`tet_147`, from `nodes_are_pairs`). Under the tetrahedral symmetry the characters differ by constants, `−1` and `+3`, so the three agree in every moving kind and hold 11, 12, 15 still patterns (`between_twin_chain`).
