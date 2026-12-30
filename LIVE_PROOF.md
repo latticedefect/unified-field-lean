@@ -1419,3 +1419,4 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   - COND (join 482, `RH.FiveProved.smallBox_ranges_with_szzEnds`): with Shen, Zhu and Zhu held at both slab ends (named, `ShenZhuZhuEnds`), the
     one-box inequality `SmallBox` itself holds for SU(3) to `3/16` and SU(N ≥ 4) to `N²/48`; the step from a forgetting rate to the box is proved for every
     `N` (`smallBox_of_forget`).
+  - REFORM (join 489, `RH.FiveProved.purer_iff_mono`): SameTable's `Purer` is the monotonicity of the block flow's W-functional `−log(1 − defB)`; along the flow it carries the coarse end's purity to the fine start (`defB_chain_le`). The sign is open.

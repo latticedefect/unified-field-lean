@@ -8113,3 +8113,11 @@ Tom: "Prove the golden zeta series over all ideals". Join 488 (`RH.GoldenLadder.
 **What it says.** `RH.GoldenLadder.lseries_zcoef`: `Σ_𝔫 σ(𝔫) N𝔫^{−s} = ζ_K(s) ζ_K(s − 1)` for `Re s > 2`, with `σ(𝔫) = Σ_{𝔡 ∣ 𝔫} N𝔡` the literal sum over the ideal divisors in the golden ring of integers (`RH.GoldenLadder.sigD`) and `ζ_K` Mathlib's `NumberField.dedekindZeta`; the coefficient of `m^{−s}` is `Σ_{d ∣ m} d c(d) c(m/d)` (`RH.GoldenLadder.zcoef_eq`). `RH.GoldenLadder.sigD_eq_sigK` makes `σ` the Euler product of join 484, every ideal has a totally positive generator (`RH.GoldenLadder.exists_tp_gen`), and `RH.GoldenLadder.lseries_icosian_ideals`: the icosians over all ideals, one totally positive generator each, have the series `120 ζ_K(s) ζ_K(s − 1)`. `RH.GoldenLadder.tendsto_zcoef_residue`: the pole at `s = 2` has residue `ζ_K(2) · 2 log φ/√5`.
 
 **What it teaches.** The icosian theta series over the golden field is the parallel weight 2 Eisenstein series in full, and over the field its Dirichlet series is two shifted golden zeta functions, simpler than the rational slice of join 473. Its growth is set by `log φ`, `√5` and `ζ_K(2)`: the residue is `4π⁴ log φ/375 ≈ 0.4999937`, not ½.
+
+### 10.457 The 30th: the block flow's W
+
+Tom: "okay just try". Join 489 (`RH.FiveProved`, 5 theorems, standard axioms).
+
+**What it says.** `−log(1 − defB)` is a W-functional for the block flow: one step adds the excess of the loss over the period (`blockW_step`), and the open step `Purer` is exactly its monotonicity (`purer_iff_mono`); along the flow it carries the coarse end's purity to the fine start (`defB_chain_le`).
+
+**What it teaches.** The gap at weak coupling is one sign: the loss of free energy of a step is superadditive in the period.
