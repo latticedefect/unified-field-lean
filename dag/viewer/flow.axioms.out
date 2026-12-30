@@ -1,0 +1,61 @@
+-- module Theorems/Thm_RH_FoldOrbits_eis_dirichlet.lean 94c3249b2cc3ce32
+-- module Theorems/Thm_RH_FoldOrbits_levelOne_funcEq.lean afd48926544eba55
+-- module Theorems/Thm_RH_FoldOrbits_rungM_copy_zero.lean bbed9bafea79f484
+-- module Theorems/Thm_RH_FoldOrbits_rungRefl_fixed_iff.lean 764d36fe9b32e710
+-- module Theorems/Thm_RH_PrimePath_copies_merge_iff.lean 1f16853317edbccc
+-- module Theorems/Thm_RH_PrimePath_copies_mirror.lean ad126caed03ce31e
+-- module Theorems/Thm_RH_PrimePath_second_copy_not_summable.lean c992472d33dc78d6
+-- module Theorems/Thm_RH_Thesis_RicciBrandt167_brandt167_annihilated.lean 5063b5899882184a
+-- module Theorems/Thm_RH_Thesis_RicciBrandt167_ricci_flow_gap_167.lean 1ce336ec1ed44200
+-- module Theorems/Thm_RH_Thesis_RicciBrandt167_ricci_flow_tendsto_167.lean a471c5257ba57bc6
+-- module Theorems/Thm_RH_TriangleFamily_klein_riemann_hurwitz.lean 92895c3e2464d8d5
+-- module Theorems/Thm_ellipticKernel_limit.lean 5cc11393d57eb4d5
+-- module Vendor/Whole/Dec13/BoostRotation/BoostRotation.lean 4db9b2ce4278205e
+-- module Vendor/Whole/Dec24/GravityLaw/BianchiNine.lean 19945ad9999398c3
+-- module Vendor/Whole/Dec24/GravityLaw/Root/Recollapse.lean aeaddca6561bf02e
+-- module Vendor/Whole/Dec24/InversionPath/HoleJoin.lean f67776050ab03d5e
+-- module Vendor/Whole/Dec24/PlaneJoins/AE3Star.lean 34b3f361e74c9ac7
+-- module Vendor/Whole/Dec24/PlaneJoins/TriangleStar.lean 8b4d13a3d005c718
+-- module Vendor/Whole/Dec25/HalphenFlow/ClosedUniverse.lean 96851eba40066753
+-- module Vendor/Whole/Dec25/HalphenFlow/UniverseLife.lean 8f62d5f023a78070
+-- module Vendor/Whole/Dec25/HalphenFlow/WholeLife.lean 2aabfe67821e6a05
+-- module Vendor/Whole/Dec25/PenroseSky/Sky.lean b8c72038f41ab88d
+-- module Vendor/Whole/Dec26/HalfTurns/HalfTurns.lean d0972544c5bdf9f1
+-- module Vendor/Whole/Dec29/DimensionVelocity/Ramanujan.lean 1ade2e32f646ac6c
+-- module Vendor/Whole/Dec29/LehmerMahler/Salem.lean 8431e043f8ec2faa
+-- module Vendor/Whole/Dec29/RicciMirror/RicciMirror.lean cfbad56a964cfd98
+-- module Vendor/Whole/Dec29/ThesisCh14/EveryLevel.lean ed38bafc8d14d012
+'RH.InversionPath.kerr_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfTurns.dual_eq_conj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfTurns.wOf_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfTurns.zeros_on_cardioid_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfTurns.frob_is_boosted_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfTurns.fricke_is_boosted_crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.card_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FoldOrbits.eis_dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FoldOrbits.rungRefl_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FoldOrbits.rungM_copy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FoldOrbits.levelOne_funcEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PenroseSky.ramanujan_iff_sky_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BoostRotation.vacuum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.RicciBrandt167.ricci_flow_tendsto_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.RicciBrandt167.ricci_flow_gap_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh14.graph_rh_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciMirror.ricci_mirror_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.RicciBrandt167.brandt167_annihilated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalphenFlow.aniso_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalphenFlow.universe_life' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalphenFlow.ricci_flow_whole_life' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.BianchiNine.table_of_bianchiNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.every_vacuum_approaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TriangleFamily.klein_riemann_hurwitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TriangleLattice.star_dimension' depends on axioms: [propext, Quot.sound]
+'RH.PlaneJoins.walls_eight_nine_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LehmerMahler.coxStar_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LehmerMahler.lehmerNumber_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PlaneJoins.coxAE3_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePath.copies_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePath.copies_merge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimePath.second_copy_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ellipticKernel_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 28496 MB, largest Lean process 10465 MB, 9 s compiling, done

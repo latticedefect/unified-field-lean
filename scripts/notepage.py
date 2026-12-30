@@ -86,6 +86,13 @@ def build(name, title, cited, body, script, anchors, code):
     viewer_nav.main()
 
 
+# the pages told as stories (physicsview.py, flowview.py, ...): prose at reading width, the pictures between its paragraphs, everything else in folds
+STORY = r'''<style>.story{max-width:760px;font-size:17px;line-height:1.65} .story p{margin:0 0 14px} .fig{margin:18px 0 26px} .fig .chart{margin:0} .cap2{font-size:14px;color:var(--muted);max-width:760px;margin:8px 0 0}
+.btn.sm{padding:3px 10px;font-size:13.5px} .btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)} .fig .controls{align-items:center;gap:8px 12px} details.card{margin-top:12px} details.card>summary{cursor:pointer;font-weight:600}
+@media (max-width:820px){.story{font-size:16px}}</style>
+'''
+
+
 CSS = r'''
 <style>
 :root{--s1:#257de0;--s2:#f47230}
