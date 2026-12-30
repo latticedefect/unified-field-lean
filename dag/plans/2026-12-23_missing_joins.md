@@ -13410,3 +13410,24 @@ Tom: "Prove the 144 theorem", "Full Lean proof that 0, 1 and 144 are the only sq
 **Triviality.** Nothing is assumed and `n` is not bounded. The mathematics is Cohn's of 1964; only moduli `L(2^s)` are used, where he has every even index prime to 3. `fib_rung_iff` is `odd_rung` with `square_fib_values`: the count is a square, and `∏ (p + 1) = 12` leaves the prime 11.
 
 **Not shown.** The odd rungs with `4 ∣ L(m)` (counts `21 y²`; computed to rung 29, only rung 3 is Fibonacci), the rungs with a repeated split prime, the even rungs. That space has three dimensions because its kissing number is 12 is a reading.
+
+## 451. Mass from colour: a share is how unevenly a colour lies on the two Frobenius pairs, because cells and hands are tilted by `θ₅`, 2026-12-30
+
+Tom: "Mass from colour: Prove each colour's share of Dirac's mass term and that the three cancel". Lean: `Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean` (`RH.ThesisDirac`); the folder has now `#print axioms` on 184 theorems (`Axioms.lean`), standard, no `sorry`, `lake build`. An independent reader attacked the file and the six theorems left over from join 448: no theorem failed, ten points in the headers did and are corrected; `seen_field`, `cells_tilted`, `hecke_mass`, `share_leaving`, `field_keeps_plane` and `pull_on_cells` were written after that and have not been read again. The page: `thesis10.html#from`.
+
+**What was there**, used by name: the golden plane with Dirac's matrices, `γ⁰ = X`, `γ⁵ = Z` (join 444); `hecke_plane`; `RH.SpinSlip.ham`.
+
+**In Lean.**
+- **`seen_landing`**: weight each step of `B₂(167)` by a field `u` at the cell where it lands; of the field the golden plane sees its sums over the cells 4, 6 and over the cells 7, 8, the two pairs that Frobenius swaps.
+- **`mass_of_field`**: the coefficient of `γ⁰` is the mean of `u` on the second pair less its mean on the first, over `2√5`. **`no_mass_iff`**, **`shares_cancel`** (fields that add up to a constant).
+- **`share_green`** `= −1/(2√5)`, **`share_red`** `= share_blue = 1/(4√5)`, **`three_cancel`**. **`colouring_no_mass`**: for any proper colouring with three colours no colour has a share exactly when 4, 7 have one colour and 6, 8 another.
+- **`cells_tilted`**, **`seen_field`**, **`hecke_mass`**: the frame of the cells is turned against the frame of the hands by `θ₅ = arctan 2`, so a field on the cells has a part along `X`; for every operator that commutes with the step, `a + bZ` on the plane, the share is `a` times that part. For the step `a = −½`.
+- **`seen_meanHop`**, **`pull_on_cells`**, **`electron_of_field`**: the field `−3t`, `2t` on the two pairs, at both ends of the step, is a constant and a mass term and nothing else, on the 15 cells themselves; with the motion beside it the energies are `−t ± √(5t²/4 + p²)`.
+
+**What it teaches.** That the three cancel is arithmetic, since the step has only a constant and the hand on the plane. What a share is made of is the tilt: cells and hands are two frames `θ₅` apart, the same `θ₅` that turns Dirac's matrices into the golden ones (`gold_eq`), so what sits on the cells cannot sit on the hands, and the misfit is a term that exchanges them.
+
+**Triviality.** `three_cancel` holds for any split of the step. Of the step only its half trace on the plane enters: `B + ½` would give no share at all, `3 − B` one `−7` times as large. The three numbers do not single out the thesis's colouring: of 816 (counted outside Lean) 496 have the pattern, 240 have `(−1, 0, 1)/(4√5)`, 80 none.
+
+**Not shown.** A reason for a field that differs between the pairs, so no size of a mass. The field of `electron_of_field` reverses the steps on one pair, and no positive field has its form. The Standard Model is not like this: there the coupling to the Higgs field joins the hands by itself and an even field gives the mass. The thesis looks for the mass in the steps between the odd plane and the even cells (§10.2.2), which this cut throws away; not looked at here.
+
+**Corrections to join 448.** "The golden energy exchanges the two signs of charge": `energy_exchanges_charge` says that `Z` takes the phase `det U` to its inverse. And as the plane of a phase the turns commute with the hop, not with the step at 2.

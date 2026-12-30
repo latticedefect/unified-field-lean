@@ -7855,3 +7855,11 @@ Tom, after a reading of the origin document section by section: "Prove the 144 t
 **What it says.** The only square Fibonacci numbers are 0, 1 and 144 (`fib_isSquare_iff`). On the golden ladder, among the odd rungs whose Lucas number is odd and squarefree, the count of 600-cells is a Fibonacci number only at rung 1, the units, and rung 5, shell 55 with its 144 (`fib_rung_iff`).
 
 **What it teaches.** The proof runs on 3, 7, 47, 2207: start at 3, square, subtract 2. Modulo each of them a Fibonacci number comes back after a shift with its sign changed, and `−1` is not a square. The document of January had 3, 7 and 47 for its colours, its blocked modes and its thermal depth, and 144 for its closure; the first three are what keeps the fourth alone.
+
+### 10.421 The 30th: mass from colour, and the tilt behind it
+
+Tom: "Mass from colour". Join 451 (`RH.ThesisDirac`, 184 theorems in the folder, standard axioms).
+
+**What it says.** Split by colour, each part of the flip has a share of Dirac's mass term, `−1/(2√5)` for green and `1/(4√5)` for red and for blue, and the three cancel (`three_cancel`). A share is the part of the second Frobenius pair that the colour covers less the part of the first, over `2√5`, and the same holds for any field on the fifteen cells (`mass_of_field`).
+
+**What it teaches.** The pairs are not the hands. The frame of the cells and the frame of the hands are `θ₅ = arctan 2` apart (`cells_tilted`), the golden Wick angle, `cos θ₅ = tanh (log φ)`. A field on the cells is therefore never a field on the hands, and the misfit is what exchanges them: a mass (`seen_field`). For every operator that commutes with the flip it enters with the operator's mean on the plane (`hecke_mass`). A field `−3t`, `2t` on the two pairs gives an electron of mass `(√5/2)|t|` on the plane (`electron_of_field`). What would make such a field is open, and the thesis looks for the mass in another place, between the golden plane and the even waves.
