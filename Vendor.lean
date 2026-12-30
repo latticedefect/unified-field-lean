@@ -16217,3 +16217,6 @@ import Vendor.Whole.Dec30.GoldenLadder.Icosians
 import Vendor.Whole.Dec30.GoldenLadder.GoldenPrime
 import Vendor.Whole.Dec30.GoldenLadder.PrimeCount
 import Vendor.Whole.Dec30.GoldenLadder.EverySplit
+import Vendor.Whole.Dec30.GoldenLadder.TwoCheck
+import Vendor.Whole.Dec30.GoldenLadder.InertTwo
+import Vendor.Whole.Dec30.GoldenLadder.RungNine

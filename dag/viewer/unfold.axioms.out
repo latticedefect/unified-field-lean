@@ -15,8 +15,10 @@
 -- module Vendor/Whole/Dec30/GoldenLadder/Counts.lean 77baeea075bf609f
 -- module Vendor/Whole/Dec30/GoldenLadder/E8Cover.lean b0064515cac95f2c
 -- module Vendor/Whole/Dec30/GoldenLadder/EverySplit.lean 1d66c6c267f5a2f7
+-- module Vendor/Whole/Dec30/GoldenLadder/InertTwo.lean 7486c2387828a04f
 -- module Vendor/Whole/Dec30/GoldenLadder/Lengths.lean 3b4e9cad699f5efe
 -- module Vendor/Whole/Dec30/GoldenLadder/PrimeCount.lean c60bd75d8adadab8
+-- module Vendor/Whole/Dec30/GoldenLadder/RungNine.lean 1f0ade36eda19d05
 -- module Vendor/Whole/Dec30/GoldenLadder/SplitCount.lean 62916d6149881a51
 'RH.DoublingLadder.flipJ_flipJ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DoublingLadder.dbl_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -60,3 +62,9 @@
 'RH.GoldenLadder.card_T' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.split_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.prime_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.count_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.count_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.count_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.rung_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.rung_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 10050 MB, largest Lean process 6584 MB, 17 s compiling, done

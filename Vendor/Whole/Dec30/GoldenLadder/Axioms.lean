@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec30.GoldenLadder.Counts
 import Vendor.Whole.Dec30.GoldenLadder.EverySplit
+import Vendor.Whole.Dec30.GoldenLadder.RungNine
 
 #print axioms RH.GoldenLadder.ladder_length
 #print axioms RH.GoldenLadder.ladder_length_odd
@@ -51,3 +52,27 @@ import Vendor.Whole.Dec30.GoldenLadder.EverySplit
 #print axioms RH.GoldenLadder.split_count
 #print axioms RH.GoldenLadder.lucas_odd_mod5
 #print axioms RH.GoldenLadder.prime_rung
+#print axioms RH.GoldenLadder.E8_mul_Cinv
+#print axioms RH.GoldenLadder.dualQ_eq
+#print axioms RH.GoldenLadder.chk_all
+#print axioms RH.GoldenLadder.icoE_add
+#print axioms RH.GoldenLadder.icoE_injective
+#print axioms RH.GoldenLadder.vecOf_add
+#print axioms RH.GoldenLadder.evI_iff_vec
+#print axioms RH.GoldenLadder.nrdZ_add_two
+#print axioms RH.GoldenLadder.vecOf_eq_bil
+#print axioms RH.GoldenLadder.evI_iff_evenQ
+#print axioms RH.GoldenLadder.kill
+#print axioms RH.GoldenLadder.factor_of_evI
+#print axioms RH.GoldenLadder.two_form
+#print axioms RH.GoldenLadder.count_two
+#print axioms RH.GoldenLadder.count_four
+#print axioms RH.GoldenLadder.right_unique
+#print axioms RH.GoldenLadder.count_mul
+#print axioms RH.GoldenLadder.norm_two_ncard
+#print axioms RH.GoldenLadder.norm_four_ncard
+#print axioms RH.GoldenLadder.split_two
+#print axioms RH.GoldenLadder.split_four
+#print axioms RH.GoldenLadder.rung_three
+#print axioms RH.GoldenLadder.rung_four_prime
+#print axioms RH.GoldenLadder.rung_nine

@@ -474,6 +474,17 @@ of norm `p` is one of norm `q̄` times one of norm `q`, uniquely up to the 120 u
 `p + 1` is the projective line over `F_p` and the square is the two primes above `p`. On the ladder, every odd rung whose Lucas number
 `L_m` is prime has `120 (L_m + 1)²` points in the window (`prime_rung`): rungs 5, 7, 11, 13, 17 (`L = 11, 29, 199, 521, 3571`).
 
+At the inert prime 2 the count is proved too (joins record 441). Modulo 2 the icosians fall into 256 classes, and the kernel checks
+that each nonzero class of reduced norm `0` modulo 2 is killed by exactly one of five steps `1 + u`, `u` a half-turn, and no other
+class by any (`RH.GoldenLadder.chk_all`, `kill`). The classes are read through the lattice coordinates of `E₈`, which are the
+pairings with the dual basis, the inverse of the Cartan matrix being integral (`vecOf_eq_bil`). So there are `600 = 120 · 5` icosians
+of squared length 2, one for each unit and each of the five points of the projective line over `𝔽₄` (`count_two`), and
+`2520 = 120 · 21` of squared length 4 (`count_four`), from the paths of length two that do not turn back, `5 · 4 = 20`, and `2`
+itself. Across a split prime the count multiplies (`count_mul`), so there are `600 (p + 1)²` and `2520 (p + 1)²` icosians of squared
+length `2p` and `4p` at every prime `p ≡ ±1 (mod 5)` (`split_two`, `split_four`). On the ladder this gives rung 3 (`L₃ = 4`,
+`120 · 21`, `rung_three`), every odd rung with `L_m = 4p` (`rung_four_prime`), and rung 9: shell 2584 in the window holds
+`120 · 21 · 20² = 1,008,000` points (`rung_nine`, `L₉ = 76 = 4 · 19`).
+
 ## A regular pentagon in four connected congruent parts, and the five-fold gap
 
 A regular pentagon can be cut into four congruent connected parts, each a finite union of convex polygons: one part, the same turned by 144°, reflected, and

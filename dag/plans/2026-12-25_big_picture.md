@@ -7803,3 +7803,11 @@ Tom: "Count norm-π icosians". Join 438 (`RH.TwinLink`, 18 theorems, standard ax
 Tom: "Close the E8 case". Join 439 (`RH.HermiteJoin.e8_extremal_iff`, 21 theorems, standard axioms).
 
 **What it says.** A lattice of `ℝ⁸` of covolume 1 whose nonzero vectors are all at least `√2` long is `E8`, up to isometry. The proof reads Viazovska's magic function backwards: at the optimum it vanishes on every lattice vector (the Cohn–Elkies equality case, which the port had written for every dimension and used only in dimension 24); past `√2` it vanishes only at even squared lengths, because its Laplace kernel is negative; so the lattice is even, and Mordell's theorem in the tree makes it `E8`. With join 430: `E8` is the unique extremal lattice in dimension 8 and Leech in dimension 24, the unique gap ceiling of the twin problem at `c = 4` and `c = 12`, and the unique cold minimum of the throat's Gaussian sum in each dimension.
+
+### 10.414 The 30th: rung 9 with the inert 2
+
+Tom: "Prove rung 9 with the inert 2". Join 441 (`RH.GoldenLadder`, three modules, 74 names in all, standard axioms, no `sorry`).
+
+**What it says.** Modulo 2 the icosians are 256 classes, and the kernel checks that every nonzero class of reduced norm `0 mod 2` is killed by exactly one of five steps `1 + u` (`chk_all`, `kill`). So `600 = 120 · 5` icosians of squared length 2 (`count_two`) and `2520 = 120 · 21` of squared length 4 (`count_four`). The count multiplies across a split prime (`count_mul`), which gives `2520 (p + 1)²` at squared length `4p` (`split_four`), rung 3 (`120 · 21`) and rung 9: shell 2584 of `E₈` in the window holds `120 · 21 · 20² = 1,008,000` points (`rung_nine`).
+
+**What it teaches.** At the inert 2 the residue field is `𝔽₄` and its projective line has 5 points; on norm 4 the count `1 + 4 + 16 = 21` is the paths on the 5-regular tree at 2 that go out twice without turning back, plus the one that turns back. Rung 9 is where the inert factor 21 meets the split factor `20²` of 19. Open: the even rungs (the ramified `√5`), the inert 3, and rungs with a repeated prime.
