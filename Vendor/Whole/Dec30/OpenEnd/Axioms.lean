@@ -5,6 +5,7 @@ import Vendor.Whole.Dec30.OpenEnd.RayLight
 import Vendor.Whole.Dec30.OpenEnd.At167
 import Vendor.Whole.Dec30.OpenEnd.EveryLevel
 import Vendor.Whole.Dec30.OpenEnd.Shells
+import Vendor.Whole.Dec30.OpenEnd.ShellJoins
 
 #print axioms RH.OpenEnd.lead_wave
 #print axioms RH.OpenEnd.P_mulVec
@@ -120,3 +121,12 @@ import Vendor.Whole.Dec30.OpenEnd.Shells
 #print axioms RH.OpenEnd.Shells.cusp_loops
 #print axioms RH.OpenEnd.Shells.every_level_loops
 #print axioms RH.OpenEnd.Shells.laplacian_symm
+#print axioms RH.OpenEnd.ShellJoins.ihPow_eq_lucasV
+#print axioms RH.OpenEnd.ShellJoins.lucas_rounds
+#print axioms RH.OpenEnd.ShellJoins.lucas_loops
+#print axioms RH.OpenEnd.ShellJoins.ihara_factor_pos
+#print axioms RH.OpenEnd.ShellJoins.angle_of
+#print axioms RH.OpenEnd.ShellJoins.golden167_loops
+#print axioms RH.OpenEnd.ShellJoins.char_diff
+#print axioms RH.OpenEnd.ShellJoins.serre_round_mean
+#print axioms RH.OpenEnd.ShellJoins.serre_shell_mean

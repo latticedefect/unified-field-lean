@@ -8211,3 +8211,9 @@ Tom: "update the viewer and notebook with the golden zeta series". No new Lean: 
 **The numbers.** `0.4999937` (the residue), `0.2499968` (the density), `29.99962` (the icosians per `X²`). They are near ½, ¼ and 30 and not equal to them (`π⁴ log φ = 46.8744`, against `375/8 = 46.875`), and they are recorded as values, not identities.
 
 **What it says for the picture.** The golden window's counts are set by three constants of `ℚ(√5)`: the regulator `log φ`, the discriminant 5 and the pentagon's `L(2, χ₅)`. Every shell, every ideal and every partial sum is fixed by them, and no cusp form (the "matter" of section 10.436) enters at level one. In the usual reading of an explicit formula, the fluctuations around `0.2499968 X²` come from the zeros of `ζ` and `L(·, χ₅)`, which the tree puts on their critical lines (`RH.Golden.goldenRH`); at `s = 1` the pole of `ζ_K(s)` meets the zero of `ζ_K(s − 1)` (`ζ_K(0) = 0`, classical and not in Lean), so no term in `X` appears. No error term is proved here; it is the next statement.
+
+### 10.469 The 30th: the shells wired to Lucas, the 167 golden pair and Serre's law
+
+Tom: "are you wiring this to eveyrthing else". Join 500 (`RH.OpenEnd.ShellJoins`, 9 theorems, standard axioms).
+
+**What it says.** Ihara's weights are Tom's Lucas sequences (`ihPow_eq_lucasV`); the Lucas numbers are the golden step's closed rounds at `q = −1` and their shells sum to `−log(1 − u − u²)` (`lucas_loops`); the 167 golden pair's shells sum to `−log det(1 − uT)` of its block, `1 + u + 3u² + 2u³ + 4u⁴` (`golden167_loops`); and Serre's law averages every closed round to `1 − q` or `0`, so the averaged shells are `((q − 1)/2) log(1 − u²)`, Ihara's factor (`serre_round_mean`, `serre_shell_mean`).
