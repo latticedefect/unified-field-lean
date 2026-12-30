@@ -8061,3 +8061,11 @@ Tom: "Prove the count at every totally positive ν, then E₈'s shells as golden
 **What it says.** `RH.GoldenLadder.count_tp`: the icosians of reduced norm `ν` number `120 σ_K(ν)` for every totally positive `ν ∈ ℤ[φ]`. Here `σ_K` is the golden divisor sum, built from Mathlib's factorization of ideals in `𝓞 K` (`RH.GoldenLadder.sigmaK`); the proof matches the Hecke recursion on icosians with the same local factor on ideals (`RH.GoldenLadder.sigK_mul_pow`), one prime at a time. `RH.GoldenLadder.e8_shell_golden`: `2 σ₃(n) = Σ_{b : n + bφ ≫ 0} σ_K(n + bφ)`, every shell of `E₈` (`RH.DLadder.rE8_eq_vendored`) a sum of golden divisor sums.
 
 **What it teaches.** The golden Hilbert Eisenstein series restricts to `E₄`: `E₈`'s divisor function `σ₃` is assembled from the golden field's, prime ideal by prime ideal. At `n = 2` the pieces are `second_shell`'s `1, 5, 6, 5, 1`.
+
+### 10.453 The 30th: the chain, wired and tested
+
+Tom: "wire it up adn test we got this". Join 485 (`RH.ThesisDirac`, 330 theorems in the folder, standard axioms).
+
+**What it says.** From the curvature of the bonds at 167 to the energies of the electron it is one theorem (`curvature_gap`): the network in every site of a finite lattice, one step `h` of its own Ricci flow, Dirac's hop between the sites with any weights that are the same both ways, and no energy on the golden plane is nearer than `2h/(3√5)` to the middle. Two waves on four sites round lie exactly there (`curvature_gap_reached`).
+
+**What it teaches.** The links hold together, and each is needed: leave the three bonds of the golden chain alike, in any of three ways, or match the hands again after the flow, and the gap closes. What stays open is not in the chain but at its two ends: why the hands are matched once only, and what one step of the flow is worth.

@@ -13945,3 +13945,24 @@ Tom: "Prove the count at every totally positive ν, then E₈'s shells as golden
 **What it teaches.** Every shell of `E₈` is a sum of golden divisor sums. The icosians of reduced norm `ν` number `120 σ_K(ν)` at every totally positive `ν`, so the theta series of the icosian ring over `ℚ(√5)` is the Hilbert Eisenstein series of parallel weight 2 coefficient by coefficient, and summing it over the slice of first coordinate `n` gives `E₈`'s `240 σ₃(n)`: the golden Eisenstein series restricts to `E₄`. At `n = 1` the slice is `1` and `φ²`, both units: `1 + 1 = 2σ₃(1)`; at `n = 2` it is the tree's `second_shell`, `1 + 5 + 6 + 5 + 1 = 18 = 2σ₃(2)`. The ordinary divisor function of `E₈` is assembled from the golden field's, prime ideal by prime ideal.
 
 **Triviality.** `σ_K` is defined from Mathlib's ideal factorization of `𝓞 K`, not from icosians; `count_tp` meets it with the icosian count through two independent recursions. `e8_shell_golden` combines that with `E₈`'s modular count `rE8_eq_vendored`, a statement about `σ₃` that no golden object enters.
+
+## 485. The chain in one statement: from the curvature of the network at 167 to a gap of the electron, reached exactly, 2026-12-30
+
+Tom: "wire it up adn test we got this". Lean: `Vendor/Whole/Dec30/ThesisDirac/CurvatureGap.lean` (`RH.ThesisDirac`); the folder has now `#print axioms` on 330 theorems (`Axioms.lean`), standard, no `sorry`, `lake build`. An independent reader who had not seen the work attacked it once, with the nine theorems of `HandsStay` and `BondMass` that nobody had read again: no theorem failed and no link was assumed; ten points of the prose are corrected, and `gap_reached_on_torus`, `curvature_gap_reached` and `others_stay` were proved to answer three of them and have not been read again. The page: `thesis10.html#chain`, with the test live in it.
+
+**What it joins**, by name: `RH.ChemicalPotential.ollivier` and `RH.RicciMirror.weight` through `curvature_middle`, `curvature_outer`, `first_step`, `flow_mass` (join 467); `chain_split`, `energies_of_parts` (joins 464, 467); Dirac's hop `linkHop` through `step_gold` (joins 448, 475).
+
+**In Lean.**
+- **`motion_is_hop`**, **`whole_plane`**, **`others_stay`**: the electron with the 15 cells of the network in every site; its golden plane hops by Dirac's hop on the face-centred lattice with a weight on every bond, nothing leaves the plane, and the other 13 waves do not hop.
+- **`gap_of_chain`**, **`flow_gap`**: on any finite lattice, for any weights that are the same both ways, every energy on the golden plane is at least `|c − a|/√5` from `−c/2`, with `a` on the outer bonds and `c` on the middle one, after any number of steps of the network's Ricci flow.
+- **`curvature_gap`**: after one step `h` the distance from `−½ + h/6` is at least `2h/(3√5)`. **`gap_reached_on_torus`**, **`curvature_gap_reached`**: on four sites round, with equal weights and the spacing `2√5/(5 + h)`, two waves lie exactly that far, one above and one below.
+
+**What it teaches.** The mass from curvature is not only a coefficient: it is the distance that the energies of a many-site electron keep, and the best one. The gap lies at the momentum `(5 + h)/(2√5)` and not at rest.
+
+**Tested outside Lean** (numpy; the matrix with all 15 cells in every site, curvatures from a separate transport solver; again by an independent reader with a matrix of their own). 960 by 960 with random weights: the bound holds, and the golden states have nothing of the other waves, to `10⁻¹⁵`. On the infinite lattice at the spacing `½` it is reached to six digits after 1 to 12 steps of the flow. The gap closes when it should: with the three bonds left alike (no flow; one curvature for all; curvature without its sign), and with the hands matched again after the flow. The two waves of `curvature_gap_reached` solve the equation to `10⁻¹⁶`.
+
+**Triviality.** `gap_of_chain` is `(E + c/2)²|φ|² = |H₀φ|² + m²|φ|²`, because the mass term anticommutes with a symmetric `H₀`; the content is the number.
+
+**Put in.** What join 475 lists, `γ⁵` matched to `Z` before the flow and not again after it first of all; and that the step at 2 is an energy of strength 1 beside the hop, that only the golden plane hops, one `h` for all sites, Ollivier's curvature without idleness (with the other usual choice the mass is `h/√5`), the counts weighed and not the walk. With Wilson's term the mass can be cancelled.
+
+**Not shown.** That none of the other 13 waves lies in the gap (none does for the `h` tried). What `h` is in the world.
