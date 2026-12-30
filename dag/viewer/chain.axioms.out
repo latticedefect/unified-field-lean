@@ -9,6 +9,7 @@
 -- module Vendor/Whole/Dec30/OpenEnd/Echo.lean b8ec5d1837086272
 -- module Vendor/Whole/Dec30/OpenEnd/EveryLevel.lean 3990c3d01afd46b8
 -- module Vendor/Whole/Dec30/OpenEnd/FractalInvariance.lean ca4c25cc7b12256f
+-- module Vendor/Whole/Dec30/OpenEnd/GoldenAngle.lean 8d9622db74c39433
 -- module Vendor/Whole/Dec30/OpenEnd/Pentagon.lean f44c818db9baab9f
 -- module Vendor/Whole/Dec30/OpenEnd/Ray.lean 80c7bd3ad1074f51
 -- module Vendor/Whole/Dec30/OpenEnd/RayLight.lean 8e7a97c132c5b9e9
@@ -87,6 +88,10 @@
 'RH.OpenEnd.Fractal.orbit' depends on axioms: [propext]
 'RH.OpenEnd.Fractal.order_68' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.Fractal.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.GoldenAngle.fib_div_phi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.GoldenAngle.golden_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.GoldenAngle.golden_angle_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.GoldenAngle.golden_angle_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.mass_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.light_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.energy_momentum' depends on axioms: [propext, Quot.sound]
@@ -104,4 +109,4 @@
 'RH.TwistedNode.sky_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwistedNode.two_skies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinNode.twelve_pentagons' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 21669 MB, largest Lean process 10129 MB, 34 s compiling, done
+memguard: lowest available 17511 MB, largest Lean process 5171 MB, 3 s compiling, done

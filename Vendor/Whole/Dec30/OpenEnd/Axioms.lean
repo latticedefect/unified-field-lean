@@ -11,6 +11,7 @@ import Vendor.Whole.Dec30.OpenEnd.Resonances167
 import Vendor.Whole.Dec30.OpenEnd.Pentagon
 import Vendor.Whole.Dec30.OpenEnd.Winding
 import Vendor.Whole.Dec30.OpenEnd.FractalInvariance
+import Vendor.Whole.Dec30.OpenEnd.GoldenAngle
 
 #print axioms RH.OpenEnd.lead_wave
 #print axioms RH.OpenEnd.P_mulVec
@@ -225,3 +226,16 @@ import Vendor.Whole.Dec30.OpenEnd.FractalInvariance
 #print axioms RH.OpenEnd.Fractal.orbit
 #print axioms RH.OpenEnd.Fractal.order_68
 #print axioms RH.OpenEnd.Fractal.modulus
+#print axioms RH.OpenEnd.GoldenAngle.fib_add_two_phi
+#print axioms RH.OpenEnd.GoldenAngle.goldenConj_sq_mul
+#print axioms RH.OpenEnd.GoldenAngle.fib_div_phi_sq
+#print axioms RH.OpenEnd.GoldenAngle.goldenConj_eq
+#print axioms RH.OpenEnd.GoldenAngle.fib_div_phi_sq_even
+#print axioms RH.OpenEnd.GoldenAngle.fib_div_phi_sq_odd
+#print axioms RH.OpenEnd.GoldenAngle.golden_angle
+#print axioms RH.OpenEnd.GoldenAngle.golden_angle_sqrt
+#print axioms RH.OpenEnd.GoldenAngle.golden_angle_sub
+#print axioms RH.OpenEnd.GoldenAngle.inv_goldenRatio_lt
+#print axioms RH.OpenEnd.GoldenAngle.golden_angle_bounds
+#print axioms RH.OpenEnd.GoldenAngle.golden_angle_floor
+#print axioms RH.OpenEnd.GoldenAngle.pell

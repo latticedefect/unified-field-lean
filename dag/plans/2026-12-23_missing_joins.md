@@ -14793,3 +14793,15 @@ Tom: "find the polynomial whose character is the Fricke sign". Lean: `Vendor/Who
 **Triviality.** `twin_frey_reduction` is ring identities; `frey_local_signs` is the Jacobi symbol's multiplicativity; `twin_frey_parity` adds `at_two`, `at_neg_two` and `J² = 1`; `twin_fricke_not_periodic` is the Chinese remainder theorem with one prime above `M`. The content is where the parity sits.
 
 **Not here.** The local root numbers of the Frey curve (classical), which would make `twin_frey_parity` a statement about its root number; the parity theorem for that family; `TwinParityZ`.
+
+## 534. The golden angle is `(5/2)(F₁₀ + φ⁻¹²)`: its 137.5 is `360 · 55/144`, the remainder the error of a Fibonacci convergent, and its floor the modulus of the fractal invariance, 2026-12-30
+
+Tom: "Golden-angle identity", "Prove F_n/φ² = F_{n−2} + φ⁻ⁿ and the golden angle's exact form in Lean" (`docs/DERIVATION_CHAIN_CLEAN.md` §0.2.2, §17.9C; `geometric-lepton-framework/PUBLICATION/07_derive_alpha.md`, line 1262). Lean: `Vendor/Whole/Dec30/OpenEnd/GoldenAngle.lean` (`RH.OpenEnd.GoldenAngle`, 13 theorems, `#print axioms` in `OpenEnd/Axioms.lean`, within the standard axioms).
+
+**What was there**, used by name. Mathlib's `Real.fib_succ_sub_goldenRatio_mul_fib` (`F(n + 1) − φ F(n) = ψⁿ`), `goldenRatio_add_goldenConj`, `goldenConj_mul_goldenRatio`, `inv_goldenRatio`; join 531's `RH.OpenEnd.Fractal.modulus` (`F₁₂ = 144`, `137 = F₁₂ − 7`, with Cohn's theorem).
+
+**What is here.** **`fib_add_two_phi`**: `F(n + 2) = φ² F(n) + ψⁿ`. **`fib_div_phi_sq`**: `F(n + 2)/φ² = F(n) + ψⁿ⁺²`; `fib_div_phi_sq_even`, `fib_div_phi_sq_odd`: `F(n)/φ² = F(n − 2) ± φ⁻ⁿ` for `n` even or odd. **`golden_angle`**: `360/φ² = (5/2)(F₁₀ + φ⁻¹²)`, `F₁₀ = 55`; `golden_angle_sqrt`: `= 540 − 180√5`; **`golden_angle_sub`**: `360/φ² − 275/2 = (5/2)φ⁻¹²`; `golden_angle_bounds`: `0 < (5/2)φ⁻¹² < 1/100`; **`golden_angle_floor`**: `⌊360/φ²⌋ = 137 = F₁₂ − 7`; `pell`: `161² − 5 · 72² = 1`, `2 · 72 = F₁₂`.
+
+**What it teaches.** The golden angle is half a degree above 137 because `360 = (5/2) F₁₂` and `F₁₂/φ²` is within `φ⁻¹²` of `F₁₀`: the 137.5 is `360 · 55/144`, the remainder `(5/2)φ⁻¹² = 0.0077640…` is the error of the Fibonacci convergent, and the floor 137 is `F₁₂ − 7`, the same modulus as the fractal invariance. Numerically (not proved, speculative as all α work is): against `α⁻¹ = 137.035999177` the golden angle misses `α⁻¹ + ½` by `0.028`, and the remainder is `1.064 α`. The chain's "golden angle = α⁻¹ + σ" is the integer 137 and the convergent `55/144`.
+
+**Triviality.** `fib_add_two_phi` is Binet's formula in Mathlib's form; `golden_angle` is it at `n = 10`; the bounds are numerics. The content is the exact form, which names where the golden angle's 137.5 comes from.

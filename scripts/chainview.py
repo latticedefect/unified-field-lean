@@ -30,6 +30,7 @@ CITED = [
     (O + 'Winding', ['wind_root', 'ssh_winding', 'wind_two_roots', 'ihara_winding_sigma', 'winding_duality', 'halfway', 'ramanujan_iff_no_halfway',
                      'cusp_winding', 'photon_walls', 'edge_root', 'zero_mode_eq', 'edge_summable_iff', 'bulk_edge']),
     (O + 'FractalInvariance', ['cof_spec', 'fractal_invariance', 'cof_sum', 'cof_values', 'orbit', 'order_68', 'modulus']),
+    (O + 'GoldenAngle', ['fib_div_phi_sq', 'golden_angle', 'golden_angle_sub', 'golden_angle_floor']),
     (MR + 'MassRule', ['mass_rule', 'light_iff', 'energy_momentum']),
     (MR + 'TurnCost', ['pair_is_dirac', 'mass_of_phase', 'fair_turns_no_mass']),
     (MR + 'TurnHand', ['crystal_no_mass', 'every_turn', 'mass_is_rate']),
@@ -87,6 +88,7 @@ BODY = N.STORY + r'''
 <section class="story" id="scale">
   <h2>144 and 137</h2>
   <p>The chain's fractal invariance, 144ⁿ ≡ 7ⁿ (mod 137), is the one fact 144 − 7 = 137. Take its recurrence c<sub>n+1</sub> = 144c<sub>n</sub> + 7ⁿ as the definition: then 137c<sub>n</sub> + 7ⁿ = 144ⁿ ({{cof_spec}}, {{fractal_invariance}}), and each cofactor is the sum of all products of n − 1 factors 144 and 7 ({{cof_sum}}): 1, 151, 21793 = 19 · 31 · 37, 3138535 ({{cof_values}}). Read modulo 137, the scale 144 has order 68 and reaches −1 at 34 ({{orbit}}, {{order_68}}): the orbit comes back reversed after half its period. The modulus is the square Fibonacci number less 7: 144 = F(12) is the only square past 1 among them ({{modulus}}). That 137 is α⁻¹ is a reading.</p>
+  <p>The chain reads the golden angle 360°/φ² = 137.5077…° as α⁻¹ + ½. It is exactly (5/2)(F₁₀ + φ⁻¹²) ({{golden_angle}}), because F(n + 2)/φ² = F(n) + ψⁿ⁺² ({{fib_div_phi_sq}}) and 360 = (5/2)F₁₂: its 137.5 is 360 · 55/144, the remainder (5/2)φ⁻¹² = 0.0077640… is the error of that Fibonacci convergent ({{golden_angle_sub}}), and its floor is 137 = F₁₂ − 7, the same modulus ({{golden_angle_floor}}). Against the measured α⁻¹ = 137.035999177 it misses α⁻¹ + ½ by 0.028; the α reading is speculative.</p>
 </section>
 
 <section class="story" id="had">

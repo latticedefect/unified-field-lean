@@ -8429,3 +8429,11 @@ Tom: "find the polynomial whose character is the Fricke sign". Join 532 (`RH.Twi
 **What it says.** Along quadratic twists of an elliptic curve the Fricke sign is a character of the twist parameter, `χ_d(−N)`, which OpenAI proved (`tame_sign`). For a twin pair the natural curve is its Frey curve `y² = x(x − n)(x + 2)`, whose bad primes are those of `n(n + 2)`, all multiplicative. There the twin parity `μ(n) μ(n + 2)` is the product of the curve's local signs `−a_p` times `χ₈(n) χ₈′(n + 2)` (`twin_frey_parity`). And no fixed character of any polynomial in `m` gives `μ(m² − 1)`, since that is not periodic (`no_polynomial_character`).
 
 **What it teaches.** The character Tom asked for exists in twist families, and it is the twist parameter. For the twin pair the sign left over is one minus per multiplicative prime of its Frey curve. That is the curve's root number, so the parity input over `ℤ` asks that the twin Frey curves' ranks be as often even as odd.
+
+### 10.498 The 30th: the golden angle's 137.5 is a Fibonacci ratio
+
+Tom: "Golden-angle identity". Join 534 (`RH.OpenEnd.GoldenAngle`, 13 theorems, within the standard axioms).
+
+**What it says.** `F(n + 2)/φ² = F(n) + ψⁿ⁺²` (`fib_div_phi_sq`), so the golden angle is `360/φ² = (5/2)(F₁₀ + φ⁻¹²)` (`golden_angle`): its 137.5 is `360 · 55/144`, the remainder `(5/2)φ⁻¹²` is the error of the Fibonacci convergent (`golden_angle_sub`), and its floor is `137 = F₁₂ − 7` (`golden_angle_floor`).
+
+**What it teaches.** The chain's "golden angle = α⁻¹ + σ" is the integer 137 and the convergent 55/144; against the measured α⁻¹ it misses by 0.028 (speculative reading, numbers only).
