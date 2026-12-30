@@ -25,6 +25,10 @@ integral itself.
 * **`halfway`**: for `λ² > 4q` the roots are real, of product `1/q` and unequal sizes; the circle `|u| = 1/√q` misses them and the
   winding there is `1`. **`ramanujan_iff_no_halfway`**: `λ² ≤ 4q` exactly when the winding never takes the value `1` on a circle
   that misses the roots. The integer cannot stop halfway exactly for a Ramanujan mode.
+* **`bulk_edge`**: the half-infinite SSH chain has a normalisable state of zero energy exactly when the bulk loop winds once.
+  The state is `aₙ = w₀ⁿ` on one sublattice, the bulk root to the power of the site (`edge_root`, `edge_zero_mode`), every zero
+  mode is it (`zero_mode_eq`), and it is normalisable exactly when `σ < ½` (`edge_summable_iff`): Hatsugai's correspondence for
+  this chain, the "edge states" of §17.3.3.
 * **`cusp_winding`**: every cusp mode of `B₂(167)` (`RH.OpenEnd.Resonances.cusp_ramanujan`) jumps `2 → 0` exactly at `σ = ½`.
   **`photon_walls`**: the photon, eigenvalue `3`, has `P = (1 − u)(1 − 2u)`, and its walls are `σ = 0` and `σ = 1`: winding `2`,
   then `1` across the strip, then `0`.
@@ -352,5 +356,102 @@ theorem photon_walls {σ : ℝ} (h0 : σ ≠ 0) (h1 : σ ≠ 1) :
     (show (1 : ℂ) + (1 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) from hs) (show (1 : ℂ) * (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) from hp)
     (by rw [n1]; exact ne 0 (by simpa using h0)) (by rw [n2]; exact ne (-1) (by simpa using h1)), n1, n2]
   simp only [lt, neg_zero, neg_neg]
+
+/-! ## 5. The edge of the SSH chain: bulk-edge correspondence -/
+
+/-- The half-infinite SSH chain `A₀ B₀ A₁ B₁ …` of §17.3: the hop inside a cell (`Aₙ–Bₙ`) is `σ`, the hop between cells
+(`Bₙ–Aₙ₊₁`) is `1 − σ`. Its Hamiltonian at an `A` site, from the amplitudes `b` on the `B` sites. -/
+def sshA (σ : ℝ) (b : ℕ → ℝ) : ℕ → ℝ
+  | 0 => σ * b 0
+  | n + 1 => σ * b (n + 1) + (1 - σ) * b n
+
+/-- The Hamiltonian at a `B` site, from the amplitudes `a` on the `A` sites. -/
+def sshB (σ : ℝ) (a : ℕ → ℝ) (n : ℕ) : ℝ := σ * a n + (1 - σ) * a (n + 1)
+
+/-- A state of zero energy: `Hψ = 0` at every site. -/
+def ZeroMode (σ : ℝ) (a b : ℕ → ℝ) : Prop := (∀ n, sshA σ b n = 0) ∧ ∀ n, sshB σ a n = 0
+
+/-- The edge state: `aₙ = w₀ⁿ` on the `A` sites, `w₀ = −σ/(1 − σ)`, and nothing on the `B` sites. -/
+def edge (σ : ℝ) (n : ℕ) : ℝ := (-σ / (1 - σ)) ^ n
+
+/-- **The edge state decays as the powers of the bulk loop's root** (`sshRoot`). -/
+theorem edge_root (σ : ℝ) (n : ℕ) : (edge σ n : ℂ) = sshRoot σ ^ n := by
+  rw [edge, sshRoot, Complex.ofReal_pow]
+
+/-- The edge state has zero energy. -/
+theorem edge_zero_mode {σ : ℝ} (h1 : σ < 1) : ZeroMode σ (edge σ) 0 := by
+  have hs : (1 : ℝ) - σ ≠ 0 := (sub_pos.2 h1).ne'
+  have hr : (1 - σ) * (-σ / (1 - σ)) = -σ := by field_simp
+  refine ⟨fun n => ?_, fun n => ?_⟩
+  · cases n <;> simp [sshA]
+  · unfold sshB edge
+    rw [pow_succ]
+    linear_combination (-σ / (1 - σ)) ^ n * hr
+
+/-- **Every zero mode is the edge state**: no amplitude on the `B` sites, and `aₙ = a₀ w₀ⁿ`. -/
+theorem zero_mode_eq {σ : ℝ} (h1 : σ < 1) {a b : ℕ → ℝ} (h : ZeroMode σ a b) :
+    (∀ n, b n = 0) ∧ ∀ n, a n = a 0 * edge σ n := by
+  have hs : (1 : ℝ) - σ ≠ 0 := (sub_pos.2 h1).ne'
+  refine ⟨fun n => ?_, fun n => ?_⟩
+  · by_cases hσ : σ = 0
+    · have k := h.1 (n + 1)
+      simp only [sshA, hσ, zero_mul, zero_add, sub_zero, one_mul] at k
+      exact k
+    · induction n with
+      | zero =>
+        have k := h.1 0
+        simp only [sshA] at k
+        exact (mul_eq_zero.1 k).resolve_left hσ
+      | succ n ih =>
+        have k := h.1 (n + 1)
+        simp only [sshA, ih, mul_zero, add_zero] at k
+        exact (mul_eq_zero.1 k).resolve_left hσ
+  · induction n with
+    | zero => simp [edge]
+    | succ n ih =>
+      have k := h.2 n
+      unfold sshB at k
+      have step : a (n + 1) = -σ / (1 - σ) * a n := by
+        field_simp
+        linear_combination k
+      rw [step, ih, edge, edge, pow_succ]
+      ring
+
+/-- **The edge state is normalisable exactly when `σ < ½`.** -/
+theorem edge_summable_iff {σ : ℝ} (h0 : 0 ≤ σ) (h1 : σ < 1) : Summable (fun n => edge σ n ^ 2) ↔ σ < 1 / 2 := by
+  have hp : 0 < (1 - σ) ^ 2 := pow_pos (sub_pos.2 h1) 2
+  have e : (fun n => edge σ n ^ 2) = fun n => ((-σ / (1 - σ)) ^ 2) ^ n := by
+    funext n
+    rw [edge, ← pow_mul, mul_comm, pow_mul]
+  rw [e, summable_geometric_iff_norm_lt_one, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), neg_div, neg_sq, div_pow,
+    div_lt_one hp]
+  constructor <;> intro h <;> nlinarith
+
+/-- **Bulk-edge correspondence for the SSH chain**: the half-infinite chain has a normalisable state of zero energy exactly when
+the bulk loop winds once. -/
+theorem bulk_edge {σ : ℝ} (h0 : 0 ≤ σ) (h1 : σ < 1) (hh : σ ≠ 1 / 2) :
+    (∃ a b : ℕ → ℝ, (a ≠ 0 ∨ b ≠ 0) ∧ ZeroMode σ a b ∧ Summable (fun n => a n ^ 2) ∧ Summable (fun n => b n ^ 2)) ↔
+      wind (sshLog σ) 1 = 1 := by
+  rw [ssh_winding h0 h1 hh]
+  constructor
+  · rintro ⟨a, b, hne, hz, ha, -⟩
+    obtain ⟨hb, hae⟩ := zero_mode_eq h1 hz
+    have ha0 : a 0 ≠ 0 := by
+      intro e
+      rcases hne with k | k
+      · exact k (funext fun n => by rw [hae n, e, zero_mul]; rfl)
+      · exact k (funext fun n => hb n)
+    have hs : Summable (fun n => edge σ n ^ 2) := by
+      refine (ha.mul_left ((a 0)⁻¹ ^ 2)).congr fun n => ?_
+      rw [hae n, mul_pow, ← mul_assoc, ← mul_pow, inv_mul_cancel₀ ha0, one_pow, one_mul]
+    rw [if_pos ((edge_summable_iff h0 h1).1 hs)]
+  · intro hw
+    have hlt : σ < 1 / 2 := by
+      by_contra hc
+      rw [if_neg hc] at hw
+      exact zero_ne_one hw
+    refine ⟨edge σ, 0, Or.inl fun e => ?_, edge_zero_mode h1, (edge_summable_iff h0 h1).2 hlt, by simpa using summable_zero⟩
+    have k := congrFun e 0
+    simp [edge] at k
 
 end RH.OpenEnd.Winding

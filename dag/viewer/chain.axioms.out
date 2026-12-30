@@ -8,7 +8,8 @@
 -- module Vendor/Whole/Dec30/OpenEnd/At167.lean 4101fe4f0af8f8db
 -- module Vendor/Whole/Dec30/OpenEnd/Echo.lean b8ec5d1837086272
 -- module Vendor/Whole/Dec30/OpenEnd/EveryLevel.lean 3990c3d01afd46b8
--- module Vendor/Whole/Dec30/OpenEnd/Pentagon.lean 16782b8ea3bbc35e
+-- module Vendor/Whole/Dec30/OpenEnd/FractalInvariance.lean ca4c25cc7b12256f
+-- module Vendor/Whole/Dec30/OpenEnd/Pentagon.lean f44c818db9baab9f
 -- module Vendor/Whole/Dec30/OpenEnd/Ray.lean 80c7bd3ad1074f51
 -- module Vendor/Whole/Dec30/OpenEnd/RayLight.lean 8e7a97c132c5b9e9
 -- module Vendor/Whole/Dec30/OpenEnd/Resonances167.lean 0966e225abd7b565
@@ -16,7 +17,7 @@
 -- module Vendor/Whole/Dec30/OpenEnd/SerreExchange.lean db47f44f84a66077
 -- module Vendor/Whole/Dec30/OpenEnd/ShellJoins.lean 317dcf4e68ce8cfa
 -- module Vendor/Whole/Dec30/OpenEnd/Shells.lean 36d1053f1849b9e6
--- module Vendor/Whole/Dec30/OpenEnd/Winding.lean 9527393d330be464
+-- module Vendor/Whole/Dec30/OpenEnd/Winding.lean 884069bc84f3eca1
 'RH.OpenEnd.echo' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.echo_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.closed_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -64,6 +65,8 @@
 'RH.OpenEnd.Pentagon.mobius_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.Pentagon.mobius_hops' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.Pentagon.tetra_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.lap_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Pentagon.breathing_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.Winding.wind_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.Winding.ssh_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.Winding.wind_two_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -73,6 +76,17 @@
 'RH.OpenEnd.Winding.ramanujan_iff_no_halfway' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.Winding.cusp_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.Winding.photon_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.edge_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.zero_mode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.edge_summable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Winding.bulk_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Fractal.cof_spec' depends on axioms: [propext]
+'RH.OpenEnd.Fractal.fractal_invariance' depends on axioms: [propext, Quot.sound]
+'RH.OpenEnd.Fractal.cof_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Fractal.cof_values' depends on axioms: [propext]
+'RH.OpenEnd.Fractal.orbit' depends on axioms: [propext]
+'RH.OpenEnd.Fractal.order_68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.Fractal.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.mass_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.light_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.energy_momentum' depends on axioms: [propext, Quot.sound]
@@ -90,4 +104,4 @@
 'RH.TwistedNode.sky_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwistedNode.two_skies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinNode.twelve_pentagons' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 11268 MB, largest Lean process 10130 MB, 14 s compiling, done
+memguard: lowest available 21669 MB, largest Lean process 10129 MB, 34 s compiling, done

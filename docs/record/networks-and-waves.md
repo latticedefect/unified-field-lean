@@ -434,6 +434,10 @@ to hop (`to167_hop`); the Möbius ring is the Fibonacci matrix on its golden pla
 circle past the bound (`ihara_winding_sigma`, `ramanujan_iff_no_halfway`); at 167 every cusp mode jumps at `σ = ½` (`cusp_winding`) and the photon at `σ = 0` and `1`
 (`photon_walls`). No map takes `ζ` to the loop. The chain's Dedekind–Weber, Dehn–Niven and twelve-vertex closure were already proved:
 `RH.EisensteinTorus.hasSum_lattice`, `RH.TwinNode.tet_irrational`, `RH.TwistedNode.sky_nodes`.
+The half-infinite SSH chain has a normalisable state of zero energy exactly when its bulk loop winds once, and that state is the loop's root raised to the site
+(`RH.OpenEnd.Winding.bulk_edge`, `edge_root`, `zero_mode_eq`): the chain's edge states, for its own toy. The pentagon's breathing modes are `0`, `3 − φ` and `2 + φ`
+(`RH.OpenEnd.Pentagon.breathing_modes`). The chain's fractal invariance `144ⁿ ≡ 7ⁿ (mod 137)` holds with its cofactors `137 cₙ + 7ⁿ = 144ⁿ`, each the complete
+homogeneous sum of the two numbers, and modulo 137 the scale 144 has order 68 and reaches `−1` at 34 (`RH.OpenEnd.Fractal.fractal_invariance`, `cof_sum`, `orbit`).
 
 **Lax and Phillips for the 167 network with a cusp** (Track J2, `RH.WaveSystem.TrackJ2`). A discrete-time Lax–Phillips structure holds the surface, sampled in time,
 and the graph alike (`surfaceZ_isEigenZ`). With one loop of the class `12` opened into Serre's ray, the compressed wave operator in the ray's translation

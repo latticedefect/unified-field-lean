@@ -26,9 +26,10 @@ CITED = [
     (O + 'SerreExchange', ['shells_averaged']),
     (O + 'Resonances167', ['open_green', 'secular', 'green_taylor', 'echo_green', 'weight_eq', 'leaking167', 'cusp_ramanujan']),
     (O + 'Pentagon', ['rim_det', 'phase_on_rim', 'plain_spectrum', 'twisted_spectrum', 'golden_planes', 'P_det', 'to167_hop', 'to167_photon',
-                      'mobius_eq', 'mobius_hops', 'tetra_gap']),
+                      'mobius_eq', 'mobius_hops', 'tetra_gap', 'lap_det', 'breathing_modes']),
     (O + 'Winding', ['wind_root', 'ssh_winding', 'wind_two_roots', 'ihara_winding_sigma', 'winding_duality', 'halfway', 'ramanujan_iff_no_halfway',
-                     'cusp_winding', 'photon_walls']),
+                     'cusp_winding', 'photon_walls', 'edge_root', 'zero_mode_eq', 'edge_summable_iff', 'bulk_edge']),
+    (O + 'FractalInvariance', ['cof_spec', 'fractal_invariance', 'cof_sum', 'cof_values', 'orbit', 'order_68', 'modulus']),
     (MR + 'MassRule', ['mass_rule', 'light_iff', 'energy_momentum']),
     (MR + 'TurnCost', ['pair_is_dirac', 'mass_of_phase', 'fair_turns_no_mass']),
     (MR + 'TurnHand', ['crystal_no_mass', 'every_turn', 'mass_is_rate']),
@@ -63,7 +64,7 @@ BODY = N.STORY + r'''
 <section class="story" id="pent">
   <h2>The pentagon and its Möbius ring</h2>
   <p>§3.0.9 of the chain couples five sites in a ring and finds the eigenvalues 2, φ − 1 and −φ; later it says a defect needs two turns, 720°, "like a Möbius strip". Put a seam ε in the ring: the hop across one edge is ε. For ε = ±1 the characteristic polynomial is the fifth closed round of the step less twice the seam, ihPow(1, x, 5) − 2ε ({{rim_det}}). So the shell phase 2cos(kπ/5) is an eigenvalue of the ring whose seam is (−1)ᵏ ({{phase_on_rim}}): the even shells live on the ring, with eigenvalues 2, φ − 1, −φ ({{plain_spectrum}}), and the odd shells on the Möbius ring, with −2, φ, 1 − φ ({{twisted_spectrum}}). The odd shells close only after two turns.</p>
-  <p>The ring is the photon and two copies of the golden block of the network at 167 ({{golden_planes}}, {{P_det}}), and a map into that network carries the ring's hop to the network's and kills the photon ({{to167_hop}}, {{to167_photon}}): Tom's pentagon is a local copy of the 167 golden pair. On an odd ring the twist is the sign of the hop ({{mobius_eq}}), and on its golden plane the Möbius ring is the Fibonacci matrix, so n + 1 hops are F<sub>n</sub>, F<sub>n+1</sub>, F<sub>n+2</sub> ({{mobius_hops}}), growing as φⁿ. That is a statement about hops; the chain's masses m<sub>n</sub> = m<sub>e</sub>φⁿ are not proved. Five regular tetrahedra round an edge leave a gap because 2cos of their angle, 2/3, exceeds the pentagon phase φ − 1 ({{tetra_gap}}).</p>
+  <p>The ring is the photon and two copies of the golden block of the network at 167 ({{golden_planes}}, {{P_det}}), and a map into that network carries the ring's hop to the network's and kills the photon ({{to167_hop}}, {{to167_photon}}): Tom's pentagon is a local copy of the 167 golden pair. On an odd ring the twist is the sign of the hop ({{mobius_eq}}), and on its golden plane the Möbius ring is the Fibonacci matrix, so n + 1 hops are F<sub>n</sub>, F<sub>n+1</sub>, F<sub>n+2</sub> ({{mobius_hops}}), growing as φⁿ. That is a statement about hops; the chain's masses m<sub>n</sub> = m<sub>e</sub>φⁿ are not proved. Five regular tetrahedra round an edge leave a gap because 2cos of their angle, 2/3, exceeds the pentagon phase φ − 1 ({{tetra_gap}}). The chain's breathing modes are the ring's Laplacian, 2 less each eigenvalue: 0, 3 − φ and 2 + φ ({{lap_det}}, {{breathing_modes}}).</p>
 </section>
 <div class="fig two"><div class="chart"><h4>The ten shell phases</h4><div class="cap">The points e<sup>ikπ/5</sup>; their shadows on the line are 2cos(kπ/5). Blue: even k, eigenvalues of the ring. Orange: odd k, of the Möbius ring</div><div id="c-ring"></div><div class="controls" style="margin:8px 0 0"><label>shell k = <b id="kv"></b> <input id="kk" type="range" min="0" max="9" value="2" aria-label="the shell"></label></div></div>
 <div><div class="chart"><h4>The ring with seam ε, and its eigenvalues</h4><div class="cap">Computed here by Jacobi's method. Dashed edge: the seam. Dots: the eigenvalues; rings: the shell phases of that parity</div><div id="c-rspec"></div><div class="controls" style="margin:8px 0 0"><button class="btn sm on" id="s1">ε = +1, the ring</button> <button class="btn sm" id="s2">ε = −1, the Möbius ring</button></div></div><div class="card" style="margin-top:12px"><div class="kv" id="rkv"></div></div></div></div>
@@ -76,11 +77,17 @@ BODY = N.STORY + r'''
 <section class="story" id="wind">
   <h2>The winding: an integer that cannot stop halfway</h2>
   <p>§17.3 of the chain takes the loop h(k) = σ + (1 − σ)e<sup>−ik</sup>: it winds once for σ &lt; ½ and not at all for σ &gt; ½ ({{ssh_winding}}, as a contour integral, {{wind_root}}). Tom's later paper takes the same count for the local factor of a Hecke mode, 1 − λu + qu², round the circle |u| = q<sup>−σ</sup>. The winding is the number of its roots inside ({{wind_two_roots}}). For a mode on Ramanujan's range, λ² ≤ 4q, both roots lie on |u| = 1/√q, so the winding is 2 below σ = ½ and 0 above ({{ihara_winding_sigma}}), with ν(σ) + ν(1 − σ) = 2 ({{winding_duality}}). Past the bound the roots are real and of different sizes, and on the critical circle the winding is 1 ({{halfway}}). So a mode is Ramanujan exactly when its winding never stops at 1 ({{ramanujan_iff_no_halfway}}). At 167 every cusp mode jumps at σ = ½ ({{cusp_winding}}), and the photon, λ = 3, has its walls at σ = 0 and σ = 1 ({{photon_walls}}).</p>
+  <p>The chain's edge states hold for its own toy exactly. On the half-infinite chain every state of zero energy is one state, the bulk loop's root raised to the site ({{edge_root}}, {{zero_mode_eq}}); it is normalisable exactly when σ &lt; ½ ({{edge_summable_iff}}), so an edge state exists exactly when the bulk winds once ({{bulk_edge}}).</p>
   <p>This is a statement about each local factor, Ramanujan's bound prime by prime. No map takes ζ to the loop, and the zeros of ζ do not follow from it.</p>
 </section>
 <div class="fig"><div class="controls"><label>λ = <b id="lv"></b> <input id="ll" type="range" min="-340" max="340" value="62" style="width:220px" aria-label="the eigenvalue"></label> <label>σ = <b id="gv"></b> <input id="gg" type="range" min="-50" max="150" value="30" style="width:220px" aria-label="sigma"></label> <span id="lb"></span></div>
 <div class="two"><div class="chart"><h4>The roots of 1 − λu + 2u² and the circle |u| = 2<sup>−σ</sup></h4><div class="cap">Orange: a root inside the circle. Dashed: the critical circle 1/√2</div><div id="c-u"></div></div>
 <div><div class="chart"><h4>The winding as σ runs</h4><div class="cap">The number of roots inside |u| = 2<sup>−σ</sup>; the dot is the present σ</div><div id="c-step"></div></div><div class="card" style="margin-top:12px"><div class="kv" id="wkv"></div></div></div></div></div>
+
+<section class="story" id="scale">
+  <h2>144 and 137</h2>
+  <p>The chain's fractal invariance, 144ⁿ ≡ 7ⁿ (mod 137), is the one fact 144 − 7 = 137. Take its recurrence c<sub>n+1</sub> = 144c<sub>n</sub> + 7ⁿ as the definition: then 137c<sub>n</sub> + 7ⁿ = 144ⁿ ({{cof_spec}}, {{fractal_invariance}}), and each cofactor is the sum of all products of n − 1 factors 144 and 7 ({{cof_sum}}): 1, 151, 21793 = 19 · 31 · 37, 3138535 ({{cof_values}}). Read modulo 137, the scale 144 has order 68 and reaches −1 at 34 ({{orbit}}, {{order_68}}): the orbit comes back reversed after half its period. The modulus is the square Fibonacci number less 7: 144 = F(12) is the only square past 1 among them ({{modulus}}). That 137 is α⁻¹ is a reading.</p>
+</section>
 
 <section class="story" id="had">
   <h2>Already in the tree</h2>
@@ -180,4 +187,4 @@ if __name__ == '__main__':
     code = {'__RIM__': N.block(PENT, 'def rim'), '__WIND__': N.block(WIND, 'def wind'), '__IH__': N.block(WIND, 'def iharaLog')}
     N.build('chain', 'The derivation chain, in Lean', CITED, BODY, SCRIPT.replace('__NET__', dump({k: net[k] for k in ('B', 'w', 'fr')})),
             [('chain', 'The chain'), ('echo', 'Echoes'), ('shells', 'Shells'), ('leak', 'Leaking at 167'), ('pent', 'The pentagon'), ('mass', 'Mass'),
-             ('wind', 'The winding'), ('had', 'Already proved'), ('open-s', 'What is proved')], code)
+             ('wind', 'The winding'), ('scale', '144 and 137'), ('had', 'Already proved'), ('open-s', 'What is proved')], code)

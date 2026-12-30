@@ -23,6 +23,9 @@ pentagon (`e₁ − e₄`, `e₃ − e₂`) carrying the level-167 golden compan
   closes only after two turns.
 * `plain_det`, `twisted_det`: `(x − 2)(x² + x − 1)²` and `(x + 2)(x² − x − 1)²`; `plain_spectrum`, `twisted_spectrum`: the
   eigenvalues are `{2, φ − 1, −φ}` and `{−2, φ, 1 − φ}`.
+* **`breathing_modes`**: the pentagon's Laplacian `2 − rim 1` has eigenvalues `0`, `3 − φ`, `2 + φ` (`lap_det`:
+  `det(x − L) = x (x² − 5x + 5)²`), the chain's breathing modes `μ₁ = 3 − φ`, `μ₂ = 2 + φ` (line 13297), on five sites rather
+  than its 89-node boundary.
 * **`golden_planes`**: over `ℤ`, `rim 1 · P = P · (2 ⊕ G ⊕ G)` with `G = goldBlock = [[0, −1], [−1, −1]]`
   (`RH.Connect.BrandtGolden.goldBlock`, the golden block of `B₂(167)`), and `det P = −5` (`P_det`): the pentagon is the photon
   and two copies of the 167 golden pair. `golden_plane` is Tom's plane.
@@ -133,6 +136,29 @@ theorem twisted_spectrum (x : ℝ) :
     congr 2
     linear_combination g
   rw [twisted_det, e, mul_eq_zero, pow_eq_zero_iff two_ne_zero, mul_eq_zero, sub_eq_zero, sub_eq_zero, add_eq_zero_iff_eq_neg]
+
+/-- The pentagon's graph Laplacian `L = D − A = 2 − rim 1`, its breathing operator. -/
+def lap : Matrix (Fin 5) (Fin 5) ℝ := (2 : ℝ) • (1 : Matrix (Fin 5) (Fin 5) ℝ) - rim 1
+
+theorem lap_sub (x : ℝ) : x • (1 : Matrix (Fin 5) (Fin 5) ℝ) - lap =
+    !![x - 2, 1, 0, 0, 1; 1, x - 2, 1, 0, 0; 0, 1, x - 2, 1, 0; 0, 0, 1, x - 2, 1; 1, 0, 0, 1, x - 2] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [lap, rim] <;> ring
+
+/-- `det(x − L) = x (x² − 5x + 5)²`. -/
+theorem lap_det (x : ℝ) : (x • (1 : Matrix (Fin 5) (Fin 5) ℝ) - lap).det = x * (x ^ 2 - 5 * x + 5) ^ 2 := by
+  rw [lap_sub]
+  exact (det_inst _).trans (RH.OpenEnd.PentagonDet.lapDet x)
+
+/-- **The pentagon's breathing modes are `0`, `3 − φ` and `2 + φ`** (the chain, line 13297: `μ₁ = 3 − φ`, `μ₂ = 2 + φ`): the
+Laplacian's eigenvalues are `2` less the ring's, the photon at `0` and each golden mode twice. -/
+theorem breathing_modes (x : ℝ) :
+    (x • (1 : Matrix (Fin 5) (Fin 5) ℝ) - lap).det = 0 ↔ x = 0 ∨ x = 3 - goldenRatio ∨ x = 2 + goldenRatio := by
+  have g := Real.goldenRatio_sq
+  have e : x * (x ^ 2 - 5 * x + 5) ^ 2 = x * ((x - (3 - goldenRatio)) * (x - (2 + goldenRatio))) ^ 2 := by
+    congr 2
+    linear_combination g
+  rw [lap_det, e, mul_eq_zero, pow_eq_zero_iff two_ne_zero, mul_eq_zero, sub_eq_zero, sub_eq_zero]
 
 /-! ## 2. The golden planes: two copies of the 167 golden block -/
 

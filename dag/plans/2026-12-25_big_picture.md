@@ -8414,6 +8414,14 @@ Tom: "prove the twist raises the mean action". Join 530 (25 theorems, standard a
 
 **What it teaches.** The two-dimensional proof needs SU(2)'s missing `n = 0` term and the theta transformation; in four dimensions the missing piece is a Ginibre inequality for SU(2), which is not known.
 
+### 10.496 The 30th: three more from the chain, the edge, the breathing modes and the scale
+
+Tom: "The quick three". Join 531 (20 theorems, all within the standard axioms).
+
+**What it says.** The half-infinite SSH chain has a normalisable state of zero energy exactly when its bulk loop winds once, and that state is the loop's root raised to the site (`bulk_edge`, `edge_root`). The pentagon's breathing modes are `0`, `3 − φ`, `2 + φ` (`breathing_modes`). The chain's fractal invariance holds with its recurrence and the cofactors as complete homogeneous sums (`fractal_invariance`, `cof_spec`, `cof_sum`), and the scale 144 has order 68 modulo 137, reaching `−1` at 34 (`orbit`, `order_68`).
+
+**What it teaches.** The edge state is where the bulk root sits; the scale's orbit comes back reversed halfway.
+
 ### 10.497 The 30th: the polynomial whose character is the Fricke sign
 
 Tom: "find the polynomial whose character is the Fricke sign". Join 532 (`RH.TwinPrime.fricke_character_chain`, standard axioms).

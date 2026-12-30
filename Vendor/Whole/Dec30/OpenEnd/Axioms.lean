@@ -10,6 +10,7 @@ import Vendor.Whole.Dec30.OpenEnd.SerreExchange
 import Vendor.Whole.Dec30.OpenEnd.Resonances167
 import Vendor.Whole.Dec30.OpenEnd.Pentagon
 import Vendor.Whole.Dec30.OpenEnd.Winding
+import Vendor.Whole.Dec30.OpenEnd.FractalInvariance
 
 #print axioms RH.OpenEnd.lead_wave
 #print axioms RH.OpenEnd.P_mulVec
@@ -204,3 +205,23 @@ import Vendor.Whole.Dec30.OpenEnd.Winding
 #print axioms RH.OpenEnd.Winding.ramanujan_iff_no_halfway
 #print axioms RH.OpenEnd.Winding.cusp_winding
 #print axioms RH.OpenEnd.Winding.photon_walls
+#print axioms RH.OpenEnd.Pentagon.lap_sub
+#print axioms RH.OpenEnd.Pentagon.lap_det
+#print axioms RH.OpenEnd.Pentagon.breathing_modes
+#print axioms RH.OpenEnd.PentagonDet.lapDet
+#print axioms RH.OpenEnd.Winding.edge_root
+#print axioms RH.OpenEnd.Winding.edge_zero_mode
+#print axioms RH.OpenEnd.Winding.zero_mode_eq
+#print axioms RH.OpenEnd.Winding.edge_summable_iff
+#print axioms RH.OpenEnd.Winding.bulk_edge
+#print axioms RH.OpenEnd.Fractal.cof_succ
+#print axioms RH.OpenEnd.Fractal.cof_spec
+#print axioms RH.OpenEnd.Fractal.fractal_invariance
+#print axioms RH.OpenEnd.Fractal.fractal_dvd
+#print axioms RH.OpenEnd.Fractal.cof_eq
+#print axioms RH.OpenEnd.Fractal.cof_sum
+#print axioms RH.OpenEnd.Fractal.cof_values
+#print axioms RH.OpenEnd.Fractal.twin_151
+#print axioms RH.OpenEnd.Fractal.orbit
+#print axioms RH.OpenEnd.Fractal.order_68
+#print axioms RH.OpenEnd.Fractal.modulus

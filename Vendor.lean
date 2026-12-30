@@ -16364,6 +16364,7 @@ import Vendor.Whole.Dec30.OpenEnd.Resonances167
 import Vendor.Whole.Dec30.OpenEnd.Pentagon
 import Vendor.Whole.Dec30.OpenEnd.PentagonDet
 import Vendor.Whole.Dec30.OpenEnd.Winding
+import Vendor.Whole.Dec30.OpenEnd.FractalInvariance
 import Vendor.Whole.Dec30.OpenEnd.Axioms
 import Vendor.Whole.Dec30.FiveProved.SmallBoxEnds
 import Vendor.Whole.Dec30.GoldenLadder.EveryElement
