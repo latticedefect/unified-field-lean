@@ -3,8 +3,11 @@
 -- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/Inequalities/BLeadingTerms.lean 600add25fb819a74
 -- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/Inequalities/Ineq2/Statement.lean 532b8035baccc26d
 -- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/Inequalities/VarphiNeg/Statement.lean 02a1c18cf6ecf696
+-- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/MagicFunction/A/Zeros/DoubleZeros.lean aff654c08635bc49
+-- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/MagicFunction/B/Zeros.lean 6202739eba23941f
 -- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/MagicFunction/F/Laplace/Equality/B.lean 2da20452014a3fb3
 -- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/MagicFunction/F/Sign/SignConditions.lean 483481a82c02aaa3
+-- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/MagicFunction/F/SpecialValues.lean 2344e9ebc4799875
 -- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/MagicFunction/F/Zero.lean 5eb5a79d9d9c4e1b
 -- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/MainTheorem.lean bb4b78877ca021cb
 -- module Vendor/Whole/Dec14/LeechLattice/SP/Dim24/ModularForms/Varphi.lean aefb299027eab73b
@@ -76,13 +79,18 @@
 -- module Vendor/Whole/Dec29/ThroatNodes/ConwayLeech.lean 325717c7ab051fa2
 -- module Vendor/Whole/Dec29/ThroatNodes/LatticeThroat24.lean ddbc8c2dfa9393d8
 -- module Vendor/Whole/Dec29/ThroatNodes/SiegelWeilThroat.lean 85fc642148afa040
--- module Vendor/Whole/Dec30/HermiteJoin/Cold.lean bf9efeedd700ba12
--- module Vendor/Whole/Dec30/HermiteJoin/E8Unique.lean 73d494fb2f4637d1
--- module Vendor/Whole/Dec30/HermiteJoin/Genus.lean f0a0f22e9e6de27f
+-- module Vendor/Whole/Dec30/EnergyLP/Energy.lean 4cdc16f098e19941
+-- module Vendor/Whole/Dec30/EnergyLP/Universal.lean 033dc141b874d005
+-- module Vendor/Whole/Dec30/HermiteJoin/Cold.lean f2059d85e8a2fd2a
+-- module Vendor/Whole/Dec30/HermiteJoin/E8Unique.lean 27837e8019053b4d
+-- module Vendor/Whole/Dec30/HermiteJoin/Genus.lean 560f3313f24aca56
 -- module Vendor/Whole/Dec30/HermiteJoin/Hermite.lean bfe50d3f5472919a
--- module Vendor/Whole/Dec30/HermiteJoin/MellinBridge.lean 673944ae9ac0503f
--- module Vendor/Whole/Dec30/HermiteJoin/Throat.lean b0660ec082490408
+-- module Vendor/Whole/Dec30/HermiteJoin/MellinBridge.lean aff73443f335d6e9
+-- module Vendor/Whole/Dec30/HermiteJoin/Throat.lean b572a158ae3cbf21
 -- module Vendor/Whole/Dec30/HermiteJoin/Twin.lean 8a05d9a07b786959
+-- module Vendor/Whole/Dec30/KissingSlope/DilationCharge.lean ebbc15691b2c7129
+-- module Vendor/Whole/Dec30/KissingSlope/EulerPoisson.lean 06578c440b9cf509
+-- module Vendor/Whole/Dec30/KissingSlope/Leech.lean 904cb7197b23c3f6
 -- module Vendor/Whole/Dec30/LeechDesigns/Count.lean b7b2bd899bb239c0
 -- module Vendor/Whole/Dec30/LeechDesigns/Design.lean 8a0ce5966867036b
 -- module Vendor/Whole/Dec30/LeechDesigns/IsoTheta.lean f9ffec8e1626af39
@@ -164,6 +172,48 @@
 'RH.LeechDesigns.brandt23_weight24_mod23' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HermiteJoin.leech_twinZ_le_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HermiteJoin.twinZ_eq_leech_iff_isometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyLP.energy_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyLP.pair_eq_of_energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyLP.latEnergy_eq_of_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyLP.riesz_eq_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyLP.leech_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyLP.leech_energy_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyLP.leech_energy_mixture_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyLP.leech_energy_riesz_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyLP.leech_epstein_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyLP.latEnergy_gauss_eq_twinZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyLP.twinZ_leech_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EnergyLP.twinZ_eq_leech_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.fourier_euler_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.euler_poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.covolume_eq_one_of_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.dilation_charge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.fourier_gaussianS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.quarter_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.e8_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.quarter_law_e8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.quarter_law_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.a_dilation_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.aRadial_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.slope_via_even_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.aRadial_slope_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.bRadial_slope_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.euler_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.fhatRadial_deriv_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.leech_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.slope_from_kissing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.kissing_from_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.phantom_eq_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.tau_two_relation_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.tau_two_from_magic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SPPort.SpherePacking.Dim24.fRadial_sqrtTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SPPort.SpherePacking.Dim24.fRadial_hasDerivAt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SPPort.g_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SPPort.fourier_g_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SPPort.fourier_g_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -298,4 +348,4 @@
 'RH.PlaneJoins.spin_vertex_myersPerry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ColourStack.hole_is_four_crystals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ColourStack.leech_sees_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6125 MB, largest Lean process 7203 MB, 66 s compiling, done
+memguard: lowest available 13921 MB, largest Lean process 10828 MB, 10 s compiling, done
