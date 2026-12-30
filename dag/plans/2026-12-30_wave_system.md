@@ -99,8 +99,8 @@ hits above, with files and statements; the agent sends its table of tree hits be
   `E* = Λ_ct/2 + Λ_r/2` with `Λ_r` entire (`eisStar_split`). 1b: `continuousOn_eisStar₂` (jointly off `0, ½, 1`),
   `differentiableOn_integral_eisStar` (including `½`). 1c: **`integral_eisStar_eq`**, `∫₀¹ E* dx = Λ(2s) y^s + Λ(2s − 1) y^{1−s}`
   at every `s ∉ {0, ½, 1}`; the two poles at `½` cancel in the sum. 1d: **`cusp_bound`**, `‖E* − Λ_ct/2‖ ≤ C √y e^{−2πy}` for
-  `y ≥ 1`, uniform in `x` and in vertical strips; `cusp_bound_eis` for `E − y^s − φ(s) y^{1−s}`. Not done: bounds on
-  `z`-derivatives of `E` in the cusp, joint continuity in `(z, s)` at `s = ½`.
+  `y ≥ 1`, uniform in `x` and in vertical strips; `cusp_bound_eis` for `E − y^s − φ(s) y^{1−s}`. Not done here: bounds on
+  `z`-derivatives of `E` in the cusp (C2's `py_Fs_le` gives the growth it needs); joint continuity at `s = ½` is in `HalfPoint`.
 * **Track C1, done: `E` is a Laplace eigenfunction** (`WaveSystem/TrackC1/`, 5 modules, 43 theorems, standard axioms; build
   checked here). The tree's open `hypLap_eisensteinE` (cut from `intake/raw/plans_2026-11-01/scattering/Scattering.lean:1046`,
   same statement) is proved without differentiating the lattice sum: a point-pair operator commutes with every motion, so it
@@ -108,8 +108,15 @@ hits above, with files and statements; the agent sends its table of tree hits be
   differentiating is smoothing by `D k` (`Lh_op`), tested on `y^s` this is `hsel (D k) s = −s(1−s) hsel k s` (`hsel_D`), and the
   shrinking kernels give some `k` with `hsel k s ≠ 0` (`exists_hsel_ne`, from `op_kap_tendsto`). General tool: `hypLap_of_opk`
   (any continuous point-pair eigenfunction is smooth with the eigenvalue of `y^s`). Continued: `lap1_eisStar`, `lap1_eisCont`
-  for `s ∉ {0, ½, 1}`, `lap1_eisCont_line` (eigenvalue `t² + ¼`, `t ≠ 0`). Open in L1: only `s = ½`, which needs joint continuity of
-  `Λ_ct(y, s)` there (route: `Λ = Λ₀ − 1/u − 1/(1 − u)`, and `(y^{1−s} − y^s)/(1 − 2s) = ∫₀¹ y^{s+τ(1−2s)} log y dτ`).
+  for `s ∉ {0, ½, 1}`, `lap1_eisCont_line` (eigenvalue `t² + ¼`, `t ≠ 0`). The point `s = ½`, left open here,
+  is closed in `WaveSystem/HalfPoint.lean` (below).
+* **L1 closed at `s = ½`** (`WaveSystem/HalfPoint.lean`, me, 10 theorems, standard axioms). With `Λ = Λ₀ − 1/u − 1/(1 − u)` the two
+  waves' poles at `½` combine into `(y^{1−s} − y^s)/(1 − 2s) = y^s ∫₀¹ log y · e^{τ(1−2s) log y} dτ` (`ctFill`, `ctFill_eq`),
+  continuous through `½` (`continuousAt_ctFill₂`); so `Λ_ct/2 = ctFill` at every `s ≠ 0, 1` (`ctPair_eq_ctFill`) and
+  **`continuousOn_eisStar_all`**: `E*` is jointly continuous on `ℍ × (ℂ \ {0, 1})`. Through C1's reduction:
+  **`lap1_eisStar_all`**, **`lap1_eisCont_all`** (`ΔE = s(1 − s)E` at every `s ≠ 0, 1`), **`lap1_eisStar_half`**
+  (`ΔE*(·, ½) = ¼ E*(·, ½)`, the bottom of the continuous spectrum), **`integral_eisStar_half`** (its constant term
+  `√y (log y + 2Λ₀(1) − 2)`, the degenerate wave where `y^s` and `y^{1−s}` coincide).
 * **L2b, Track C2, done: Maass–Selberg** (`WaveSystem/TrackC2/`, 11 modules, 142 theorems, standard axioms; build checked
   here). **`maassSelbergRealisation : ∀ T ≥ 1, RH.EisensteinRung.MaassSelbergRealisation T`**, realised in `L²(tile)` by
   `√2 · truncEis T s`, `truncEis` the class of `E(·, s) − 1_{y>T}(y^s + φ(s) y^{1−s})` (`inner_truncEis`:

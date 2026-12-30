@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec30.WaveSystem.EisensteinLine
 import Vendor.Whole.Dec30.WaveSystem.PhiBound
 import Vendor.Whole.Dec30.WaveSystem.Profile
+import Vendor.Whole.Dec30.WaveSystem.HalfPoint
 
 /-! `#print axioms` for layer 1a of the wave system and the bound on `φ` (2c) (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -15,3 +16,13 @@ import Vendor.Whole.Dec30.WaveSystem.Profile
 #print axioms RH.WaveSystem.norm_phi_le_of_im_pos
 #print axioms RH.WaveSystem.norm_phi_le
 #print axioms RH.WaveSystem.norm_phi_le_two_mul
+#print axioms RH.WaveSystem.gapFn_eq
+#print axioms RH.WaveSystem.ctFill_eq
+#print axioms RH.WaveSystem.continuousAt_ctFill₂
+#print axioms RH.WaveSystem.ctPair_eq_ctFill
+#print axioms RH.WaveSystem.continuousOn_eisStar_all
+#print axioms RH.WaveSystem.lap1_eisStar_all
+#print axioms RH.WaveSystem.lap1_eisCont_all
+#print axioms RH.WaveSystem.contDiffOn_eisStar_all
+#print axioms RH.WaveSystem.lap1_eisStar_half
+#print axioms RH.WaveSystem.integral_eisStar_half
