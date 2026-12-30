@@ -1,623 +1,219 @@
 #!/usr/bin/env python3
-"""scripts/levelsview.py — write dag/viewer/levels.html: the rung D moved from 2 to 36 in one motion, and what each piece of the
-record looks like on the way (Tom 2026-11-18: "model at different levels", "all the levels of e8 we use", "I think it actually
-transforms from D2 - D36 in one smooth motion and that creates the wick rotation and the swaps", "can we go down to D2, 2 sqrt2, 3,
-4", "golay code is a 12X12 matrix", "just focus on vissiulizing the math and the proof").
-
-One slider, D from 2 to 36. On it: the window level x = D − 1 of the live step and the record's measured bottom of the level form
-(receipt 2026-11-01_widen_budget); the zeros of the completed Epstein zeta of Z^D, Λ_D(s) = ∫₁^∞ (θ(iv)^D − 1)(v^(s−1) + v^(D/2−s−1)) dv
-− 1/s − 1/(D/2 − s), which is defined for every real D (computed in the browser, float64, Gauss–Legendre); the Lean copy lines of
-RH.DLadderMap and their mirror; the photon's Satake pair p^(±(D−2)/4) at weight k = D/2 and the cusp forms at their weights (a_p
-computed here exactly from q-products and point counts, checked against the LMFDB rows stored in
-intake/raw/plans_2026-11-18/d_motion/lmfdb/); RH for curves as a Hodge index on E × E; the Reed–Muller and Golay codes along the ladder
-and the jitterbug through the icosahedron; the Kerr touch angle ½ log(D − 1). Every status shown is read from dag/routes.jsonl (sealed)
-or dag/intake_graph.jsonl (intake). Pictures computed in the browser are pictures of the definitions, not receipts and not statuses.
-No library: HTML, CSS and JS inline (scripts/receiptlib.py). Run from the repo root with /usr/bin/python3 (standard library only)."""
-import html, json, os, re, sys
-
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import receiptlib as RL  # noqa: E402
-
-ROOT = RL.ROOT
-P = RL.P
-LMFDB = P('intake', 'raw', 'plans_2026-11-18', 'd_motion', 'lmfdb', 'lmfdb_2026-11-18.json')
-WIDEN = 'compute/receipts/2026-11-01_widen_budget/data/widen_budget.jsonl'
-NMAX = 200
-
-
-def primes(n):
-    s = [True] * (n + 1)
-    s[0] = s[1] = False
-    for i in range(2, int(n ** 0.5) + 1):
-        if s[i]:
-            s[i * i::i] = [False] * len(s[i * i::i])
-    return [i for i in range(n + 1) if s[i]]
-
-
-PR = primes(NMAX)
-
-
-# ---- weight-k cusp forms of level 1, exactly, from q-products -------------------------------------------------------------
-def mul(a, b, N=NMAX + 1):
-    c = [0] * N
-    for i, x in enumerate(a[:N]):
-        if x:
-            for j, y in enumerate(b[:N - i]):
-                c[i + j] += x * y
-    return c
-
-
-def sigma(k, n):
-    return sum(d ** k for d in range(1, n + 1) if n % d == 0)
-
-
-def eis(k, c):  # 1 + c Σ σ_{k−1}(n) qⁿ
-    return [1] + [c * sigma(k - 1, n) for n in range(1, NMAX + 1)]
-
-
-def delta():
-    e = [1] + [0] * NMAX           # ∏ (1 − qⁿ)^24 by repeated multiplication
-    for n in range(1, NMAX + 1):
-        f = [0] * (NMAX + 1)
-        f[0] = 1
-        f[n] = -1
-        for _ in range(24):
-            e = mul(e, f)
-    return [0] + e[:NMAX]          # times q
-
-
-def level_one_forms():
-    D = delta()
-    E4, E6 = eis(4, 240), eis(6, -504)
-    E8, E10 = mul(E4, E4), mul(E4, E6)
-    return {12: D, 16: mul(D, E4), 18: mul(D, E6), 20: mul(D, E8), 22: mul(D, E10)}
-
-
-# ---- elliptic curves, a_p = p + 1 − #E(F_p) --------------------------------------------------------------------------------
-CURVES = {'11.a': ('11.2.a.a', 11, [0, -1, 1, -10, -20]), '37.a': ('37.2.a.a', 37, [0, 0, 1, -1, 0]),
-          '389.a': ('389.2.a.a', 389, [0, 1, 1, -2, 0])}
-CM_CANDIDATES = [[0, 0, 0, -1, 0], [0, 0, 0, 4, 0], [0, 0, 0, 1, 0], [0, 0, 0, -4, 0]]
-
-
-def ap_curve(a, p):
-    a1, a2, a3, a4, a6 = a
-    n = 1
-    for x in range(p):
-        r = (x * x * x + a2 * x * x + a4 * x + a6) % p
-        for y in range(p):
-            if (y * y + a1 * x * y + a3 * y - r) % p == 0:
-                n += 1
-    return p + 1 - n
-
-
-def curve_data(L):
-    out, byl = {}, {f['label']: f for f in L['forms']}
-    for name, (lab, N, a) in CURVES.items():
-        ap = {p: ap_curve(a, p) for p in PR if N % p}
-        lm = byl[lab]
-        for p, v in zip(L['primes'], lm['ap']):
-            if N % p and ap[p] != v:
-                sys.exit(f'{name}: a_{p} = {ap[p]} here, {v} in LMFDB')
-        out[name] = {'label': lab, 'N': N, 'model': a, 'ap': ap, 'rank': lm['analytic_rank'], 'zeros': lm.get('zeros', []),
-                     'root': lm.get('root_number')}
-    for lab, N in (('32.2.a.a', 32), ('64.2.a.a', 64)):    # CM by ℚ(i): pick the model whose a_p are the LMFDB ones
-        lm = byl[lab]
-        for a in CM_CANDIDATES:
-            ap = {p: ap_curve(a, p) for p in PR if N % p}
-            if all(ap[p] == v for p, v in zip(L['primes'], lm['ap']) if N % p):
-                out[lab.split('.')[0] + '.a'] = {'label': lab, 'N': N, 'model': a, 'ap': ap, 'rank': lm['analytic_rank'], 'cm': True,
-                                                 'zeros': [], 'root': None}
-                break
-        else:
-            sys.exit(f'{lab}: no candidate model matches LMFDB')
-    return out
-
-
-def form_data(L):
-    F, out, byl = level_one_forms(), {}, {f['label']: f for f in L['forms']}
-    for k, q in F.items():
-        lab = f'1.{k}.a.a'
-        lm = byl[lab]
-        for p, v in zip(L['primes'], lm['ap']):
-            if q[p] != v:
-                sys.exit(f'{lab}: a_{p} = {q[p]} here, {v} in LMFDB')
-        out[k] = {'label': lab, 'ap': {p: q[p] for p in PR}, 'zeros': lm['zeros'], 'root': lm['root_number'],
-                  'ord': lm['order_of_vanishing']}
-    return out
-
-
-# ---- Lean ------------------------------------------------------------------------------------------------------------------
-def stmt(n):
-    Ld = RL.lean()
-    if n in Ld['R'] or n in Ld['I']:
-        return RL.stmt(n)
-    return f'<span class="mono">{html.escape(n)}</span> <span class="badge v-inc">not in the Lean data</span>'
-
-
-def concl(n):
-    Ld = RL.lean()
-    r = Ld['R'].get(n) or Ld['I'].get(n)
-    return ' '.join(r['concl'].split()) if r else None
-
-
-def lean_counts(prefix):
-    out = {}
-    for n, r in RL.lean()['R'].items():
-        m = re.fullmatch(rf'RH\.RHCurves\.{prefix}Count_(\d+)', n)
-        if m:
-            v = re.fullmatch(rf'RH\.RHCurves\.{prefix}Count (\d+) = (\d+)', ' '.join(r['concl'].split()))
-            if v:
-                out[int(v.group(1))] = int(v.group(2))
-    return dict(sorted(out.items()))
-
-
-def level_cap(r):
-    """c for a sealed statement that gives photon-free positivity at every level 1 < x ≤ c: the shape mathview reads
-    (`… → poleMoment g = 0 → 0 ≤ weilForm x g`), the same without the pole hypothesis (positivity on every window, which is
-    stronger), or `1 < x → x ≤ c → PFLevel x`. No other hypothesis is allowed."""
-    import mathview
-    if r['open']:
-        return None
-    c0 = mathview.level_bound(r)
-    if c0 is not None:
-        return c0
-    cc, hs = ' '.join(r['concl'].split()), [re.fullmatch(r'\((\S+) : (.*)\)', h) for h in r['hyps']]
-    if not all(hs):
-        return None
-    types = [h.group(2) for h in hs]
-    m = re.fullmatch(r'RH\.Thesis\.Transfer\.PFLevel (\w+)', cc) or re.fullmatch(r'0 ≤ RH\.Thesis\.weilForm (\w+) (\w+)', cc)
-    if not m:
-        return None
-    x = m.group(1)
-    facts = {f'1 < {x}'} | ({f'RH.Thesis.IsWindow {x} {m.group(2)}', 'ℝ → ℝ', f'RH.Thesis.poleMoment {m.group(2)} = 0'} if m.re.pattern.startswith('0') else set())
-    rest = [t for t in types if t not in facts and t != 'ℝ']
-    if f'1 < {x}' not in types or len(rest) != 1:
-        return None
-    mm = re.fullmatch(rf'{x} ≤ (.+)', rest[0])
-    return mathview.num(mm.group(1)) if mm else None
-
-
-def sealed_top():
-    best, names = None, []
-    for n, r in RL.lean()['R'].items():
-        c = level_cap(r)
-        if c is not None and (best is None or c > best):
-            best, names = c, [n]
-        elif c is not None and c == best:
-            names.append(n)
-    return best, sorted(names)
-
-
-TWO_SHEETS = 'intake/raw/plans_2026-11-18/hamming_hodge/scratch/two_sheets.out'
-
-
-def two_sheets():
-    """The record's quick test two_sheets.out, read as written: each code's weights and each sheet's theta coefficients."""
-    codes, sheets = {}, {}
-    for l in open(P(*TWO_SHEETS.split('/')), encoding='utf-8'):
-        m = re.match(r'^(extended QR code mod (\d+)|RM\(\d,\d\)|e8\+e8|d16\+): \[(\d+), (\d+)\], weights \{([^}]*)\}', l)
-        if m:
-            name = f'QR({m.group(2)}) ext' if m.group(2) else m.group(1)
-            codes[name] = {int(a): int(b) for a, b in re.findall(r'(\d+): (\d+)', m.group(5))}
-            continue
-        c = [x.strip() for x in l.strip().strip('|').split('|')]
-        if len(c) == 5 and c[1].isdigit():
-            parse = lambda s: {a: int(b) for a, b in re.findall(r'(\d+(?:\.\d+)?): (\d+)', s)}
-            sheets[c[0]] = {'n': int(c[1]), '0': parse(c[2]), 'A': parse(c[3]), 'B': parse(c[4])}
-    return {'codes': codes, 'sheets': sheets, 'path': TWO_SHEETS}
-
-
-FOLD = 'intake/raw/plans_2026-11-18/d_motion/scratch/jitterbug_fold.json'
-
-
-def fold():
-    """The quick test jitterbug_fold.json: keyframes of the joint-shut path past the octahedron, thinned for the page (the page puts the
-    joints back exactly with Newton steps between keyframes)."""
-    F = json.load(open(P(*FOLD.split('/')), encoding='utf-8'))
-    r = lambda fr, d: [[round(v, d) for v in tri] for tri in fr]
-    s2 = F['stage2']['frames']   # all keyframes: fewer made the motion kink between them
-    return {'path': FOLD, 'signs': F['signs'],
-            's1': {'free': F['stage1']['free'], 'frames': [r(fr, 6) for fr in F['stage1']['frames']], 'result': F['stage1']['result'],
-                   'residual': F['stage1']['residual'], 'kept': len(F['stage1']['frames'])},
-            's2': {'frames': [r(fr, 6) for fr in s2], 'result': F['stage2']['result'], 'residual': F['stage2']['residual'],
-                   'kept': len(s2), 'computed': len(F['stage2']['frames'])}}
-
-
-RICCI = 'intake/raw/plans_2026-11-18/d_motion/scratch/ricci_levels.json'
-
-
-def ricci():
-    """The quick test ricci_levels.json: the record's Ricci flow H = (3I − B)D (RH.Thesis.RicciClip, its gap proved at 167 only)
-    built at every prime level of FillM8. The page drives the jitterbug's last stages with the chosen level's two slowest modes."""
-    R = json.load(open(P(*RICCI.split('/')), encoding='utf-8'))
-    return {'path': RICCI, 'gap': R['gap'], 'dt': R['dt'], 'N': R['N'], 'allok': R['allok'],
-            'levels': [{k: L[k] for k in ('q', 'n', 'lam1', 'lam2', 'lammax', 'ram', 'dist', 'bound')} for L in R['levels']]}
-
-
-def widen():
-    rows, seen = [], set()
-    for l in open(P(*WIDEN.split('/')), encoding='utf-8'):
-        if not l.strip():
-            continue
-        r = json.loads(l)
-        if r.get('J') != 80 or r.get('comb') != '1' or r['n'] in seen:
-            continue
-        seen.add(r['n'])
-        rows.append({'n': r['n'], 'lam': float(r['lam_n']), 'nneg': r['nneg_n'], 'mu0': float(r['mu0_n'])})
-    return sorted(rows, key=lambda r: r['n'])
-
-
-BRANDT_DIR = 'intake/raw/plans_2026-11-18/brandt_primes'
-# The LMFDB forms that carry each join's T₂ block (same a₂ trace and Fricke eigenvalue at both ends; brandt_primes quick test).
-JOIN_FORMS = {(17, 113): ('17.2.a.a', '113.2.a.a'), (19, 37): ('19.2.a.a', '37.2.a.b'), (23, 67): ('23.2.a.a', '67.2.a.c'),
-              (23, 199): ('23.2.a.a', '199.2.a.a'), (31, 211): ('31.2.a.a', '211.2.a.a')}
-
-
-def brandt():
-    """The 58 prime levels of Definitions/Def_RH_Tower_FillM8.lean (parsed and re-checked by cuspview.levels, Fricke sectors by
-    brandtview.sectors), the record's monsterPrimes, the joins by exact division of the sector polynomials, and the LMFDB data of
-    the brandt_primes quick tests (a₂, a₃ of the join forms; Hecke traces by Fricke sign at six large prime levels)."""
-    import cuspview, brandtview
-    L, bad, _ = cuspview.levels()
-    if bad:
-        sys.exit(f'levelsview: Brandt levels failing the integer checks: {[b["q"] for b in bad]}')
-    m = re.search(r'def monsterPrimes : Finset ℕ := \{([\d,\s]+)\}', open(P('Definitions', 'Def_RH_Lattice_MassFormula.lean'), encoding='utf-8').read())
-    monster = sorted(int(x) for x in m.group(1).split(','))
-    gold = {'x² + x − 1': [1, 1, -1], 'x² − x − 1': [1, -1, -1]}
-    lv, secs = [], {}
-    for l in L:
-        sec = brandtview.sectors(l)
-        secs[l['q']] = sec
-        ev = list(sec[1]['roots'])
-        i3 = min(range(len(ev)), key=lambda i: abs(ev[i] - 3))
-        if abs(ev[i3] - 3) > 1e-8:
-            sys.exit(f'levelsview: no photon eigenvalue 3 at level {l["q"]}')
-        ev.pop(i3)
-        evp = brandtview.pdiv(sec[1]['poly'], [1, -3])   # the Fricke-even sector without the photon factor x − 3
-        blocks = [{'c': b['c'], 's': sg} for sg, p, rs in ((1, evp, ev), (-1, sec[-1]['poly'], sec[-1]['roots']))
-                  for b in brandtview.blocks_of(p, rs)]
-        cells = special_cells(l)
-        lv.append({'q': l['q'], 'genus': l['n'] - 1, 'cells': cells, 'even': [round(x, 9) for x in ev], 'odd': [round(x, 9) for x in sec[-1]['roots']],
-                   'blocks': blocks, 'cuspPoly': pmul_int(evp, sec[-1]['poly']),
-                   'fricke_trivial': all(l['fr'][i] == i for i in range(l['n'])), 'monster': l['q'] in monster,
-                   'evenPoly': sec[1]['poly'], 'oddPoly': sec[-1]['poly'],
-                   'golden': [f'{k} ({"Fricke-even" if sg == 1 else "Fricke-odd"})' for k, d in gold.items() for sg in (1, -1)
-                              if brandtview.pdiv(sec[sg]['poly'], d) is not None]})
-    qs = [l['q'] for l in L]
-    joins = [(a, b) for a in qs for b in qs if a < b and a != 13
-             and all(brandtview.pdiv(secs[b][sg]['poly'], secs[a][sg]['poly']) is not None for sg in (1, -1))]
-    if sorted(joins) != sorted(JOIN_FORMS):
-        sys.exit(f'levelsview: the joins {joins} differ from the five of LIVE_PROOF 2026-11-07')
-    cp = {l['q']: l['cuspPoly'] for l in lv}
-    unsigned = [[a, b] for a in qs for b in qs if a < b and a != 13 and brandtview.pdiv(cp[b], cp[a]) is not None]
-    F = json.load(open(P(*BRANDT_DIR.split('/'), 'lmfdb', 'lmfdb_2026-11-18.json'), encoding='utf-8'))
-    tr = {}
-    for line in open(P(*BRANDT_DIR.split('/'), 'lmfdb', 'traces_2026-11-18.txt'), encoding='utf-8'):
-        if line.startswith('#') or not line.strip():
-            continue
-        q, w, *kv = line.split()
-        tr.setdefault(q, {})[w] = [int(b) for a, b in sorted(((int(a), b) for a, b in (x.split(':') for x in kv)))]
-    for (a, b), (fa, fb) in JOIN_FORMS.items():   # the LMFDB a₂ at both ends must be the same, as the block says
-        if F['forms'][fa][3][0] != F['forms'][fb][3][0]:
-            sys.exit(f'levelsview: LMFDB a₂ differs on the join {a} → {b}')
-    G = json.load(open(P(*BRANDT_DIR.split('/'), 'lmfdb', 'golden_2026-11-18.json'), encoding='utf-8'))
-    E = json.load(open(P(*BRANDT_DIR.split('/'), 'lmfdb', 'electron197_2026-11-18.json'), encoding='utf-8'))
-    e = next(l for l in lv if l['q'] == 197)
-    if sorted(b['c'] for b in e['blocks'] if b['s'] == -1) != [[1, 0, -5, 1, 3, -1], [1, 2]] or \
-            [len(b['c']) - 1 for b in e['blocks'] if b['s'] == 1] != [10]:
-        sys.exit('levelsview: the T₂ blocks at 197 are not the electron line, the quintic and the degree-10 block')
-    for b in e['blocks']:   # each block is one LMFDB form: same dimension, a₂ trace, and Fricke sign (Brandt odd = LMFDB +1)
-        if not any(f[0] == len(b['c']) - 1 and f[3] == -b['c'][1] and f[1] == -b['s'] for f in E['forms'].values()):
-            sys.exit(f'levelsview: no LMFDB form at 197 matches the block {b}')
-    if e['cells'] is None or [k for k in ('ω', 'i', '√−7') if e['cells'][k] is not None] != ['ω']:
-        sys.exit('levelsview: level 197 does not have the ω cell alone')
-    return {'electron': {'q': 197, 'forms': E['forms'], 'curve': E['curve'], 'source': E['source']},'levels': lv, 'monster': monster, 'joins': [[a, b, *JOIN_FORMS[(a, b)]] for a, b in sorted(joins)], 'unsigned': unsigned,
-            'golden': {'same': G['same_reflection_as_23'], 'reflected': G['reflected'], 'meaning': G['meaning']},
-            'forms': F['forms'], 'formCols': F['forms_columns'], 'traces': tr, 'dir': BRANDT_DIR, 'lmfdbSource': F['source']}
-
-
-def special_cells(l):
-    """The CM cells of a level from its Lean data (masses m = 6/|Aut/±1|, loops = the diagonal of T₂): ω (mass 2), i (mass 3, one
-    loop), √−7 (two loops), √−2 (mass 6, one loop); None at q ≤ 13, where these j-invariants collide. Each is checked against the
-    congruence that makes its j supersingular (brandt_primes quick test colour_cells)."""
-    q, n, m, B = l['q'], l['n'], l['m'], l['B']
-    if q <= 13:
-        return None
-    one = lambda xs: xs[0] if len(xs) == 1 else (None if not xs else sys.exit(f'levelsview: two such cells at {q}'))
-    c = {'ω': one([i for i in range(n) if m[i] == 2]), 'i': one([i for i in range(n) if m[i] == 3]),
-         '√−7': one([i for i in range(n) if B[i][i] == 2]), '√−2': one([i for i in range(n) if B[i][i] == 1 and m[i] == 6])}
-    leg = lambda a: pow(a % q, (q - 1) // 2, q) == q - 1
-    if {k: v is not None for k, v in c.items()} != {'ω': q % 3 == 2, 'i': q % 4 == 3, '√−7': leg(-7), '√−2': leg(-2)}:
-        sys.exit(f'levelsview: the CM cells at {q} disagree with the congruences')
-    return c
-
-
-def pmul_int(a, b):
-    out = [0] * (len(a) + len(b) - 1)
-    for i, x in enumerate(a):
-        for j, y in enumerate(b):
-            out[i + j] += x * y
-    return out
-
-
-GROUPS = {
-    'brandt': ['RH.FillM8.tower_levels', 'RH.FillM8.ram23', 'RH.Thesis.Cert41.brandt_ihara_rh', 'RH.Thesis.Ramanujan167.brandt167_ramanujan',
-               'RH.Thesis.Ramanujan167.ihara_root_on_circle', 'RH.KerrModeMap.hecke_eq_cos', 'RH.KerrModeMap.omega_real_iff',
-               'RH.KerrModeMap.omega_photon', 'RH.Bootstrap.Kerr.rung_horizons', 'RH.Thesis.PackingMass.ogg_membership',
-               'RH.FillM8.Map23.map23_67', 'RH.FillM8.Deg501.map167_501', 'RH.Thesis.HeckeLOperator.heckeL_photon_zeta',
-               'RH.BrandtSeries.photon_hasSum', 'RH.BrandtSeries.rh_iff_eisEigen_zeros', 'RH.Paths.Scattering.rh_iff_zeta_two_mul',
-               'RH.TowerLimit.Wire.rh_of_brandtSystem_windowMap', 'RH.DoorCascade.rh_of_curveTowerLimit',
-               'RH.WiringPass.riemannHypothesis_of_brandt_hilbertPolya'],
-    'spine': ['RH.riemann_hypothesis', 'RH.Stitch.riemannHypothesis_of_widen_core', 'RH.Stitch.TransferStep.widen_core_ge_three',
-              'RH.ConnectLeeYang.widen_core_iff_riemannHypothesis', 'RH.Connections.Wire.widen_core_iff_weilHodgeIndex',
-              'RH.Stitch.B2.photonFree_le_two'],
-    'hodge': ['RH.Paths.WeilHodge.rh_iff_weilHodgeIndex', 'RH.HodgeRealisation.rh_iff_nonempty_hodgeRealisation',
-              'RH.HodgeRealisation.rank_obstruction_lattice', 'RH.Door1.riemannHypothesis_iff_noNegPlane', 'RH.E8Hodge.photonFree_iff_hodgeHyp', 'RH.Hodge.photonFree_of_index_le_one', 'RH.Hodge.photon_is_ample_class',
-              'RH.Hodge.hodge_index_theorem_surface', 'RH.WeilCS.castelnuovo_severi', 'RH.WeilCS.weil_bound',
-              'RH.E8Hodge.lattice_signature_1_9', 'RH.E8Hodge.lattice_photonFree'],
-    'curves': ['RH.RHCurves.klein_hasse_weil_counts', 'RH.RHCurves.bolza_hasse_weil', 'RH.Thesis.RHCurves.riemann_hypothesis_hec',
-               'RH.P2M.WeilConjectures.weil_conjectures_curves'],
-    'ladder': ['RH.DLadderMap.copies_merge_at_two', 'RH.DLadderMap.copies_centered_iff', 'RH.DLadderMap.mirror_copy',
-               'RH.FoldOrbits.re_rungRefl', 'RH.FoldOrbits.cuspReflection_eq_rungRefl', 'RH.DLadder.Low.grh_strip_of_d2_lines',
-               'RH.DLadder.Four.rh_strip_of_d4_lines', 'RH.DLadder.rh_strip_of_e8_lines', 'RH.DimensionCollapse.rh_iff_d4Lines',
-               'RH.DimensionCollapse.rh_iff_e8Lines'],
-    'forms': ['RH.DLadder.Low.two_squares_count', 'RH.DLadder.Four.jacobi_four_squares', 'RH.DLadder.rE8_eq', 'RH.DLadder.thetaE8MF_eq_E4',
-              'RH.LadderRing.discriminant_eq_thetaE8_cube_sub_E6_sq', 'RH.LadderRing.tau_values', 'RH.LadderRing.leech_values',
-              'Thermo47.leech_shells', 'RH.LeechLock.leech_identity', 'RH.LeechLock.Lambda_reflect', 'RH.LeechLock.riemannHypothesis_iff_lock',
-              'RH.LeechLock.riemannHypothesis_iff_leechLock'],
-    'codes': ['RH.CodeHodge.codeMat_mul_self', 'RH.CodeHodge.widenCore_of_code_cells', 'RH.CodeHodge.riemannHypothesis_of_code_cells',
-              'Thermo47.octahedron_card', 'Thermo47.D3_min_eq_cuboct', 'Thermo47.cuboct_card', 'Thermo47.ico_norm',
-              'RH.Connect.H4Fold.foldHom_range', 'RH.Connect.H4Fold.fold_image'],
-    'walk': ['RH.Thesis.RicciBrandt167.ricci_flow_gap_167', 'RH.Thesis.RicciBrandt167.ricci_flow_tendsto_167', 'RH.FillM8.BrandtCert.ramanujan_abs',
-             'RH.WalkAngle.gap_eq_angle', 'RH.WalkAngle.magic_angle', 'RH.FoldOrbits.threeAxes_equidistant', 'RH.FoldOrbits.threeAxes_merge_iff',
-             'RH.FoldOrbits.rungRefl_axes', 'RH.KerrComplexTime.foldKerr_horizons', 'RH.Connect.Octavians.fano_aut_card',
-             'RH.Connect.Octavians.product_on_lines'],
-    'kerr': ['RH.KerrComplexTime.ergo_touch', 'RH.KerrComplexTime.foldKerr_corner', 'RH.KerrComplexTime.foldKerr_horizons',
-             'RH.Bootstrap.Kerr.rung_horizons', 'RH.Bootstrap.Kerr.Ex_eq_kerr', 'RH.Thesis.Kerr.rsTheta_hasDerivAt',
-             'RH.HornWick.Wick.weilForm_wick', 'RH.HornWick.Wick.flipForm_nonneg', 'RH.Thesis.Kerr.gammaFactor_polar',
-             'RH.TriangleFamily.not_isHyperbolic_icosahedral', 'RH.TriangleFamily.isHyperbolic_klein',
-             'RH.TriangleFamily.isHyperbolic_bolza', 'RH.RHCurves.riemann_hurwitz'],
-}
-
-
-def card(key):
-    return '<div class="card leancard">' + ''.join(f'<div class="ctx">{stmt(n)}<div class="cc">{html.escape(concl(n) or "")[:260]}</div></div>'
-                                                   for n in GROUPS[key]) + '</div>'
-
-
-# ---- page ------------------------------------------------------------------------------------------------------------------
-STYLE = r'''
-<style>
-.dbar{position:sticky;top:var(--hdr,38px);z-index:4;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line);margin:0 0 18px}
-.dbar .row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.dbar input[type=range]{flex:1;min-width:220px;accent-color:var(--ink)}
-.dbar .dv{font:650 22px/1 var(--mono);min-width:150px}
-.stops{display:flex;flex-wrap:wrap;gap:4px}
-.stops button{font:12.5px var(--mono);padding:3px 8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;cursor:pointer}
-.stops button.on{background:var(--ink);color:var(--bg)}
-.now{font-size:13px;color:var(--muted);margin-top:6px}
-.now b{color:var(--ink)}
-.cv{display:block;width:100%;height:auto;border-radius:8px;background:var(--panel)}
-.leancard .ctx{margin:5px 0}
-.leancard .cc{font-family:var(--mono);font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
-table.lv td,table.lv th{font-size:12.5px;padding:5px 8px}
-table.lv tr.cur td{background:var(--live-bg)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13px}
-.kv b{font-family:var(--mono);font-weight:600}
-.mat{font:12px var(--mono);border-collapse:collapse}
-.mat td{border:1px solid var(--line);padding:2px 6px;text-align:right}
-.bits{display:grid;gap:1px;margin:6px 0}
-.bits i{display:block;aspect-ratio:1;background:var(--soft)}
-.bits i.b1{background:var(--ink)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 14px}
-@media (max-width:980px){.grid3{grid-template-columns:1fr}}
-.warn{color:var(--open)}
-.okc{color:var(--sealed)}
-</style>
-'''
-
-
-def main():
-    L = json.load(open(LMFDB, encoding='utf-8'))
-    forms, curves = form_data(L), curve_data(L)
-    top, topn = sealed_top()
-    W = widen()
-    idx = RL.index_rows().get('2026-11-01_widen_budget', {})
-    lz = {f['name']: f['zeros'] for f in L['lfunctions']}
-    blob = {
-        'forms': forms, 'curves': curves, 'primes': PR, 'zeta': lz['zeta'], 'chi4': lz['L(s, chi_4)'],
-        'klein': lean_counts('klein'), 'bolza': lean_counts('bolza'), 'widen': W, 'sealedTop': top,
-        'lmfdbSource': L['source'], 'twoSheets': two_sheets(), 'fold': fold(), 'ricci': ricci(),
-    }
-    B = blob['brandt'] = brandt()
-    stops = [['2', 2], ['2√2', 2 * 2 ** 0.5], ['3', 3], ['4', 4], ['5', 5], ['6', 6], ['8', 8], ['12', 12], ['16', 16], ['24', 24],
-             ['32', 32], ['36', 36]]
-    blob['stops'] = stops
-    top_txt = 'none' if top is None else f'every 1 &lt; x ≤ {top:g} (' + ', '.join(stmt(n) for n in topn) + ')'
-    body = STYLE + f'''
-<section id="top-s">
-  <h2>One motion: the rung D from 2 to 36</h2>
-  <p class="lede">The record uses the rung D in many places: the dimension of a lattice (Z², Z⁴, E8, E8², Leech), twice the weight of a
-  modular form (k = D/2), the length of a code (2, 4, 8, 16, 24, 32), the fold of a Kerr hole (r₊/r₋ = D − 1) and the reflection
-  w ↦ D/2 − w of RH.FoldOrbits.rungRefl. Here D is one number on one slider, moved continuously. Every panel below follows it. Where a
-  panel is a Lean statement it carries its status from Lean's output. Where it is a picture computed in the browser it says so. The question is whether the motion is smooth and produces the Wick rotation and the swaps. The panels show what happens to each
-  piece as D moves.</p>
+"""scripts/levelsview.py — write dag/viewer/levels.html: One motion, told as one story.
+
+Tom 2026-11-18: "I think it actually transforms from D2 - D36 in one smooth motion and that creates the wick rotation and the swaps"; 2026-12-29: "tell a story",
+"keep going". The number of squares D is a knob: the counts r_D(n) are polynomials in D, they multiply exactly at D = 1, 2, 4, 8, Riemann's mirror s ↦ D/2 − s stays at
+every setting, and the zeros of Λ_D leave the mirror line in pairs and come to Riemann's numbers at D = 2, 4 and 8. Until that day the page was a slider with all its
+instruments; they are kept, as they were, on dag/viewer/bench.html (scripts/benchview.py).
+
+Everything drawn is computed in the browser: r_D(n) from θ^D by the recurrence of a power of a series, Λ_D by Gauss–Legendre on the ray arg v = 1.05 (where nothing
+cancels, so the zeros are right to about nine digits up to height 30), the zeros off the line followed by Newton's method, and the number of all zeros by the turning of
+Λ_D round the box. The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py; `--axioms` rewrites dag/viewer/levels.axioms.out.
+Run from the repo root with /usr/bin/python3 (standard library only)."""
+import notepage as N
+
+T = 'Theorems/Thm_RH_'
+CITED = [
+    (T + 'DLadder_Low_two_squares_count', ['two_squares_count']), (T + 'DLadder_Four_jacobi_four_squares', ['jacobi_four_squares']), (T + 'DLadder_rE8_eq', ['rE8_eq']), ('Vendor/Nov01/Octavians', ['normSq_mul_vendored']),
+    (T + 'DLadder_Z2_inversion', ['Z2_inversion']), (T + 'DLadder_Z4_inversion', ['Z4_inversion']), (T + 'FoldOrbits_rungRefl_invol', ['rungRefl_invol']), (T + 'FoldOrbits_rungRefl_fixed_iff', ['rungRefl_fixed_iff']),
+    (T + 'DLadder_Low_ZZ2_eq_zeta', ['ZZ2_eq_zeta']), ('Dec24/FieldLines/GaussianLines', ['d2Lines']), (T + 'DLadder_Four_ZZ4_eq_zeta', ['ZZ4_eq_zeta']),
+    (T + 'DLadder_Four_mellin_P4reg_eq_zero_iff_zeta', ['mellin_P4reg_eq_zero_iff_zeta']), (T + 'DLadder_Four_re_eq_two_of_four_cpow', ['re_eq_two_of_four_cpow']), (T + 'DLadder_ZE8_eq_zeta', ['ZE8_eq_zeta']),
+    ('Nov07/KerrComplexTime', ['foldKerr_horizons', 'ergo_touch', 'foldKerr_corner']),
+    (T + 'DimensionCollapse_rh_iff_d4Lines', ['rh_iff_d4Lines']), (T + 'DimensionCollapse_rh_iff_e8Lines', ['rh_iff_e8Lines']), (T + 'riemann_hypothesis', ['riemann_hypothesis']),
+    ('Dec19/SelbergCounterexample/SelbergZerosFull', ['expanded']), ('Dec25/InputJoins/RestD2', ['epstein_sixteen']), ('Nov17/LeechLock', ['leech_identity'])]
+
+BODY = N.STORY + r'''
+<style>#bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center} #bar input{flex:1;min-width:180px} #bar .v{min-width:44px;display:inline-block}</style>
+<div id="bar"><span>the number of squares D = <b class="v" id="bd"></b></span><input id="kd" type="range" min="100" max="1000" step="1" value="400" aria-label="the number of squares D"><span id="stops"></span><button class="btn sm" id="play">play</button></div>
+<section class="story" id="knob">
+  <h2>Two and a half squares</h2>
+  <p>In how many ways is 5 a sum of two squares? It is 1 + 4 and 4 + 1, and each number can also be taken with a minus sign. That makes eight. With three squares there are 24 ways, and with four squares 48.</p>
+  <p>You would expect a table with a row for one square, a row for two, and nothing in between. But look at how the rows are made. With D squares there are 2D ways to make 1. There are 2D(D − 1) ways to make 2, and 4D(D − 1)(D − 2)/3 ways to make 3. For every number there is a formula like these, and a formula does not mind if D is not whole. Nobody can say what two and a half squares are. Their counts are there all the same, and they run smoothly from one row to the next.</p>
+  <p>So the number of squares is a knob, and you can turn it. In November Tom looked at everything this project knew about two, four, eight and twenty-four dimensions and wrote: “I think it actually transforms from D2 - D36 in one smooth motion and that creates the wick rotation and the swaps.” That is a guess about one motion. This page makes the motion and watches.</p>
 </section>
-<div class="dbar" id="dbar">
-  <div class="row"><div class="dv" id="dval">D = 2</div><input id="dsl" type="range" min="2" max="36" step="0.01" value="2" aria-label="rung D">
-    <button class="btn" id="play" type="button">Play 2 → 36</button></div>
-  <div class="row" style="margin-top:6px"><span style="font-size:12.5px;color:var(--muted)">stops:</span><div class="stops" id="stops"></div></div>
-  <div class="now" id="now"></div>
-</div>
+<div class="fig"><div class="chart"><h4 id="hbars"></h4><div class="cap">The number of ways to make 1, 2, 3, … Between whole settings a count need not be whole, and it can fall below zero</div><div id="c-bars"></div></div></div>
 
-<section id="tab-s">
-  <h2>The levels, side by side</h2>
-  <p class="lede">The stops of the motion and what sits at each one. The row of the nearest stop is highlighted. Lattice, code and form
-  facts are standard mathematics. The badges in the Lean cards further down say what is in Lean.</p>
-  <div class="tbl"><table class="lv" id="lvtab"></table></div>
+<section class="story" id="four">
+  <h2>One, two, four, eight</h2>
+  <p>Now ask the counts a question about multiplication. 6 is 2 times 3. Can you get the count for 6 from the counts for 2 and 3?</p>
+  <p>All of them contain the count for 1, so the fair test is this. Multiply the ways to make 6 by the ways to make 1, and the ways to make 2 by the ways to make 3. With four squares both are 768. With three squares they are 144 and 96, and it fails. Take one from the other for every D at once, and out comes</p>
+  <p style="text-align:center">8/45 · D³ (D − 1)(D − 2)(D − 4)(D − 8).</p>
+  <p>You can read the answer off it. Leave out D = 0, where nothing is counted. The test is passed at 1, 2, 4 and 8, and at no other setting of the knob, whole or not.</p>
+</section>
+<div class="fig two"><div class="chart"><h4>How far the counts are from multiplying</h4><div class="cap">The ways for 6 and 1, less the ways for 2 and 3, drawn compressed. It is zero at the rings</div><div id="c-miss"></div></div><div class="card"><div class="kv" id="mkv"></div><p class="note" id="msay" style="margin:12px 0 0"></p></div></div>
+<section class="story">
+  <p>At those four settings it is not only 2 and 3. Any two numbers without a common factor multiply. For two squares the count is four times a sum over the divisors ({{two_squares_count}}). For four squares Jacobi found in 1834 that it is eight times the sum of the divisors that 4 does not divide ({{jacobi_four_squares}}). So the count for a number is put together from its primes. At any other setting it is not.</p>
+  <p>1, 2, 4, 8 is an old list. Those are the dimensions in which you can multiply arrows so that lengths multiply too: the ordinary numbers, the complex numbers, Hamilton’s quaternions and the octonions. A sum of eight squares times a sum of eight squares is again a sum of eight squares ({{normSq_mul_vendored}}). In 1898 Adolf Hurwitz proved that there is no fifth.</p>
 </section>
 
-<section id="proof-s">
-  <h2>The proof at this level</h2>
-  <p class="lede"><span class="mono">RH.riemann_hypothesis</span> follows from <span class="mono">RH.Stitch.riemannHypothesis_of_widen_core</span>, whose input is <span class="mono">RH.Stitch.TransferStep.widen_core_ge_three</span>, closed on 13 December from the ported proof of the Riemann hypothesis. That input is the photon-free positivity of the Weil form one window
-  level up, at every level n ≥ 3. The rung D and the window level are tied by the Kerr fold, r₊/r₋ = D − 1: the touch angle ½ log(D − 1)
-  is the half-width of a window of level x = D − 1. Sealed in Lean on photon-free windows: {top_txt}. The curve is the record's measured
-  bottom λ(n) of the photon-free form (receipt <span class="mono">2026-11-01_widen_budget</span>, J = 80, dps 150,
-  verdict as recorded: <b>{html.escape(idx.get('v', '?'))}</b>). Its negative-direction count is 1 at every measured level: the photon is
-  the one negative direction, a Hodge index of 1.</p>
-  <div class="grid2"><div class="chart"><h4>λ(n), the bottom of the photon-free level form</h4><div class="cap">log scale; the dashed line is the current level x = D − 1</div><div id="c-lam"></div></div>
-    <div><div class="stats" id="proof-stats"></div>{card('spine')}</div></div>
+<section class="story" id="mirror">
+  <h2>The mirror does not care</h2>
+  <p>In 1859 Riemann studied the primes through a single function of a complex number s, made from a list of numbers. Do the same with a list of counts. Divide the ways to make n by n to the power s, add up over all n, and multiply by a fixed factor. Call the result Λ, with the D it was made from. For one square it is Riemann’s own function ζ, taken at 2s.</p>
+  <p>Riemann found that his function has a mirror, and it comes from heat. Add up e<sup>−πn²v</sup> over all whole numbers n. Put heat on a ring at one point, and this is how much is still at that point at the time v. The sum at 1/v is √v times the sum at v. Two squares give the second power of that sum ({{Z2_inversion}}), and four squares the fourth ({{Z4_inversion}}). And D squares give the power D. You may raise both sides to any power you like, whole or not.</p>
+  <p>So the mirror is there at every setting of the knob. It takes s to D/2 − s. Used twice, it does nothing ({{rungRefl_invol}}). The line in its middle, where the real part of s is D/4, is the only one that it leaves in place ({{rungRefl_fixed_iff}}). This is the swap in Tom’s sentence. The motion does not create it. It was there all along, and it slides as you turn.</p>
 </section>
 
-<section id="zero-s">
-  <h2>The zeros as D moves</h2>
-  <p class="lede">θ(iv)^D is defined for every real D, so Λ_D(s), the completed Epstein zeta of Z^D, moves continuously with D. It is
-  symmetric under s ↦ D/2 − s. That reflection is the swap, the record's w ↦ D − w in w = 2s (RH.DLadderMap.mirror_copy). On the centre line
-  Re s = D/4, Λ_D is real. At D = 2 it is 4ζ(s)L(s, χ₄), with every zero on Re s = ½. At D = 4 and 8 it factors through ζ(s)ζ(s − 1)
-  and ζ(s)ζ(s − 3), so ζ's zeros sit on the two copy lines Re s = ½ and D/2 − ½ (Lean's lines Re w = 1 and D − 1). Between them it is no
-  Euler product. The left map shows the zeros on the centre line for every D at once. The right map shows the whole strip at the current
-  D, coloured by the argument of Λ_D: a zero is where every colour meets. Both are computed here, in float64, from the integral above.</p>
-  <div class="grid2">
-    <div class="chart"><h4>Zeros on the centre line, D from 2 to 36</h4><div class="cap" id="cap-line"></div><canvas class="cv" id="c-line"></canvas>
-      <div class="legend"><span><i style="background:var(--ink)"></i>a zero of Λ_D(D/4 + it)</span><span><i style="background:var(--open)"></i>a pair joins or leaves the line here</span><span><i class="ln" style="color:var(--live)"></i>current D</span></div></div>
-    <div class="chart"><h4>The strip at D, coloured by arg Λ_D(s)</h4><div class="cap" id="cap-strip"></div><canvas class="cv" id="c-strip"></canvas>
-      <div class="controls" style="margin:8px 0 0"><button class="btn" id="swapb" type="button">Swap: s ↦ D/2 − s</button></div>
-      <div class="legend"><span><i class="ln" style="color:var(--ink)"></i>centre Re s = D/4</span><span><i class="ln" style="color:var(--accent)"></i>copy lines Re s = ½, D/2 − ½</span><span><i style="background:var(--panel);box-shadow:inset 0 0 0 2px var(--accent)"></i>ζ's zeros on the copy lines (LMFDB): zeros of Λ_D at D = 4 and 8 (at D = 2 on Re s = ½); dashed at every other D, where they are not</span></div></div>
-  </div>
-  <p class="note" id="zero-note"></p>
-  {card('ladder')}
+<section class="story" id="zeros">
+  <h2>Where the zeros go</h2>
+  <p>What matters about a function like this is where it is zero. Start with two squares. Here Λ is made of two functions, ζ and the one that belongs to the odd numbers, 1 − 1/3<sup>s</sup> + 1/5<sup>s</sup> − … ({{ZZ2_eq_zeta}}). Every zero lies on the line of the mirror, all the way up, and that is a theorem ({{d2Lines}}). Below the height 27 there are eleven. Three of them are Riemann’s, at 14.13, 21.02 and 25.01.</p>
+  <p>Now turn the knob. The zeros slide along the line. One zero cannot leave it alone, because the mirror would show a second one on the other side. It takes two. A little after 2.2 the first two run into each other and part, one to each side. More follow.</p>
+  <p>Then stop at 4. Three pairs are off the line, and look where they are: on the lines ½ and 1½, at the heights 14.13, 21.02 and 25.01. They are Riemann’s numbers again, and this time there are two copies of them. The function for four squares is ζ(s) times ζ(s − 1), and a factor that knows only the prime 2 ({{ZZ4_eq_zeta}}). The five zeros that stayed in the middle belong to that factor ({{mellin_P4reg_eq_zero_iff_zeta}}, {{re_eq_two_of_four_cpow}}).</p>
+  <p>Turn on. The pairs drift away from Riemann’s numbers, wander, and at 8 they are back, on the lines ½ and 3½.</p>
+</section>
+<div class="fig two"><div class="chart"><h4 id="hstrip"></h4><div class="cap">On the full line: zeros that keep to the mirror. Orange: zeros off it, with the way they came. Rings: Riemann’s numbers, on the line ½ and on its mirror image</div><div id="c-strip"></div></div><div><div class="card"><div class="kv" id="skv"></div><p class="note" id="ssay" style="margin:12px 0 0"></p></div>
+<div class="chart" style="margin-top:14px"><h4 id="hpath"></h4><div class="cap" id="cpath"></div><div id="c-path"></div><div class="controls" style="margin:8px 0 0" id="zbtn"></div></div></div></div>
+<section class="story">
+  <p>Follow the first of Riemann’s zeros by itself. It begins at ½ with the height 14.1347, slides down, turns off, swings out to the left, and comes back through the very point it started from. That is at 4. It goes round a second time and comes back again at 8. The other two take other ways round, and they are home at the same settings. Between 2 and 36 we found no other setting at which any of the three is at home.</p>
+  <p>Put that under the question about multiplication. They are two different questions. One is about counting with small whole numbers, the other about the zeros of a function high up in the plane. They have the same answers.</p>
+</section>
+<div class="fig"><div class="chart"><h4>Two questions, the same answers</h4><div class="cap">Above: how far the counts are from multiplying, as before. Below: how far each of Riemann’s first three zeros is from its place. At 1 the zeros are Riemann’s too, all at half their height</div><div id="c-both"></div></div></div>
+
+<section class="story" id="wick">
+  <h2>A turn by a right angle</h2>
+  <p>Look closely at how two zeros part. They come towards each other along the line, meet, and leave across it, at a right angle. Nothing jumps. Take the distance of either one from the point halfway between them, and square it. While they are on the line, count the square as positive, and when they are off it, as negative. The square runs smoothly through zero. Only its root has to turn, because the root of a negative number is i times a number.</p>
+  <p>Physicists know this turn. In 1954 Gian Carlo Wick replaced the time in a wave by i times the time. The wave stopped turning and began to grow or to fade. The same happens here. A zero s acts through the powers x<sup>s</sup>. On the line of the mirror its height makes the power turn, and nothing more. Off the line it also stretches, and of two partners one grows as the other shrinks. Turn or stretch: it is the choice that <a href="flow.html">two flips</a> had.</p>
+  <p>At 9.25 it happens in its purest form. The lowest zero has been sinking all the while. It reaches the height 0, meets its own reflection coming up from below, and both turn onto the axis of ordinary numbers. No height is left, so nothing turns any more. There is only stretch.</p>
+  <p>So the second half of the guess is right. The motion is smooth, and it makes the turn each time two zeros meet.</p>
+</section>
+<div class="fig two"><div class="chart"><h4>The first pair, near 2.27</h4><div class="cap">The square of the distance from the middle. Before the meeting it is measured along the line, after it (orange) across the line</div><div id="c-w1"></div></div><div class="chart"><h4>The lowest zero, near 9.25</h4><div class="cap">The square of its height. After the meeting, less the square of its distance from the middle</div><div id="c-w2"></div></div></div>
+
+<section class="story" id="hole">
+  <h2>Two lines, two horizons</h2>
+  <p>We have met these two lines before, in another book. A spinning black hole has two horizons. Give it the mass D/4 and the spin ½√(D − 1), and they lie at ½ and at D/2 − ½ ({{foldKerr_horizons}}). The mirror that exchanges them is the mirror of this page. For D = p + 1 it is <a href="physics.html">the hole of the prime p</a>.</p>
+  <p>So when the knob is at 4, Riemann’s zeros stand over the two horizons of the hole of 3. At 8 they stand over the horizons of the hole of 7. At 2 the two horizons are one, and the hole spins as fast as a hole can.</p>
+  <p>The hole has the turn too. Around it lie two surfaces, an outer and an inner one, where standing still would take the speed of light. They never touch at any real angle. Let the angle turn into an imaginary one, and they meet, on the line of the mirror ({{ergo_touch}}, {{foldKerr_corner}}).</p>
 </section>
 
-<section id="sat-s">
-  <h2>The photon and the cusp forms at weight k = D/2</h2>
-  <p class="lede">A Hecke eigenform of weight k has, at each prime p, a Satake pair α, β with α + β = a_p / p^((k−1)/2) and αβ = 1. The photon
-  is the Eisenstein part: a_p = 1 + p^(k−1), so its pair is p^(±(D−2)/4). It lies on the unit circle only at D = 2 and leaves it smoothly as
-  D grows. A cusp form has its pair on the unit circle (Deligne; for weight 2 it is Hasse's bound for the curve). That is RH for the
-  variety behind the form. Cusp forms of level 1 exist only at k = 12, 16, 18, 20, 22, …; the slider meets D = 24, 32, 36. At D = 4 the forms
-  are elliptic curves. a_p are computed here exactly (q-products for level 1, point counts for curves) and checked against LMFDB at p ≤ 23.</p>
-  <div class="grid2"><div class="chart"><h4>Satake pairs at p = 2, 3, 5, 7, 11, 13</h4><div class="cap" id="cap-sat"></div><canvas class="cv" id="c-sat"></canvas>
-    <div class="legend"><span><i style="background:var(--open)"></i>photon pair p^(±(D−2)/4) (radius compressed, labelled)</span><span><i style="background:var(--accent)"></i>cusp form pair e^(±iθ_p)</span></div></div>
-    <div><div class="card" id="sat-facts"></div>{card('forms')}</div></div>
+<section class="story" id="holds">
+  <h2>What holds the zeros?</h2>
+  <p>The mirror was there at every setting, and the zeros left the line all the same. So it is not the mirror that holds them. At 2, 4 and 8 the counts are put together from primes, and at 2, 4 and 8 the zeros keep to their lines. For four squares, that sentence is the Riemann hypothesis itself. Each follows from the other ({{rh_iff_d4Lines}}). It is the same for the best lattice in eight dimensions, E₈ ({{rh_iff_e8Lines}}). And it is proved ({{riemann_hypothesis}}).</p>
+  <p>It is tempting to stop here and say that the mirror and the primes together hold the zeros. Take one more step. In December 2026 <a href="https://hexagonmath.org/2612.03876v1">a paper by Adam Henriksson</a> described a function that has a mirror, and is also a product over the primes, with twenty-five factors for each prime, every one of size exactly one. You could not ask for better behaviour. And it has zeros off the line. The paper says that a machine wrote most of it and that nobody has reviewed it. But its proof is written in Lean, and we have compiled it here ({{expanded}}).</p>
+  <p>This takes nothing away from ζ. The function was built for the purpose. But it tells you what a proof has to do. It is not enough to know that ζ has a mirror and that it is a product over the primes. A proof has to use the primes themselves, the ones we have.</p>
 </section>
 
-<section id="hodge-s">
-  <h2>RH for curves is a Hodge index</h2>
-  <p class="lede">For an elliptic curve E over F_p, take the classes F₁ = E × pt, F₂ = pt × E, the diagonal Δ and the graph Γ of Frobenius
-  on the surface E × E. Their intersection numbers are F₁·F₂ = 1, Δ·F_i = 1, Γ·F₁ = p, Γ·F₂ = 1, Δ·Γ = #E(F_p) = p + 1 − a_p, and every class
-  squares to 0 (genus 1). H = F₁ + F₂ has H² = 2 &gt; 0, the photon. The Hodge index theorem says the form is negative on the classes
-  orthogonal to H. On Δ − H and Γ − F₁ − pF₂ that block is [[−2, −a_p], [−a_p, −2p]], negative definite exactly when a_p² &lt; 4p. So Hasse's
-  bound is photon-free negativity, the shape the live step asks of the Weil form with the sign turned over (RH.E8Hodge.photonFree_iff_hodgeHyp).
-  Computed here from the curves' a_p.</p>
-  <div class="controls"><div class="ctl"><label for="hcur">curve</label><select id="hcur" class="btn"></select></div>
-    <div class="ctl"><label for="hp">prime p = <b id="hpv"></b></label><input id="hp" type="range" min="0" max="40" step="1" value="3"></div></div>
-  <div class="grid3"><div class="chart"><h4>The Gram matrix on F₁, F₂, Δ, Γ</h4><div id="h-gram"></div><div class="cap" id="h-eig"></div></div>
-    <div class="chart"><h4>cos θ_p = a_p / 2√p over p &lt; 200</h4><div class="cap">inside ±1 at every p: the photon-free block is negative definite at every prime</div><div id="c-hasse"></div></div>
-    <div class="chart"><h4>The RH curves of the record: Klein and Bolza</h4><div class="cap">point counts N_p: Lean's sealed values beside a count made here; the Hasse–Weil margin 2g√p − |N_p − p − 1| ≥ 0</div><div id="h-kb"></div></div></div>
-  {card('hodge')}{card('curves')}
+<section class="story" id="rest">
+  <h2>The rest of the way</h2>
+  <p>After 8 the counts of squares never multiply again. The pairs that left the line drift back to it. The first arrives at 18.02, the next at 22.23 and 23.35, and at 24 every zero below the height 27 is on the line of the mirror. We have seen this happen in the computer. We do not know a reason.</p>
+</section>
+<div class="fig"><div class="chart"><h4>The zeros on the mirror line, from 1 to 36</h4><div class="cap">Across: the number of squares. Up: the height. A line that ends is a pair that leaves, and a line that begins is a pair that comes back</div><div id="c-map"></div></div></div>
+<section class="story">
+  <p>From 8 on there are better points to count than the ones with whole coordinates. In eight dimensions each point of the lattice E₈ has 240 neighbours. Its counts are what these pages call light, a sum over divisors and nothing else: 240 times the sum of the cubes of the divisors ({{rE8_eq}}). Its function is ζ(s) times ζ(s − 3), with nothing left over for the middle ({{ZE8_eq_zeta}}). In sixteen dimensions there are two such lattices, and both have the same function, ζ(s) times ζ(s − 7) ({{epstein_sixteen}}). In twenty-four there are twenty-four of them, and the best is Leech’s. There something enters that is not a sum over divisors, and we call it matter: ζ(s) times ζ(s − 11) is the function of the Leech lattice, times 691/65520, plus the function of Ramanujan’s τ ({{leech_identity}}). That is the story of <a href="codes.html">the codes</a>.</p>
 </section>
 
-<section id="code-s">
-  <h2>The codes along the ladder, and the jitterbug</h2>
-  <p class="lede">The record has a code at every even-unimodular level (quick test <span class="mono">hamming_hodge/scratch/two_sheets.py</span>).
-  At D = 8, the extended QR code mod 7 is Hamming = RM(1,3). At 16 there are e8 ⊕ e8 and d16⁺, two codes with one weight enumerator. At 24, the
-  extended QR code mod 23 is Golay. At 32, the extended QR code mod 31 is RM(2,5). Every one is doubly even and self-dual, and contains
-  the all-ones word. The swap x ↦ −1/x on P¹(F_p), which exchanges the cusps 0 and ∞, maps each QR code to itself. On each code sit two
-  lattices that share one sheet L₀ = {{y/√2 : y mod 2 ∈ C, Σy ≡ 0 mod 4}}. The second sheet is either A, giving Construction A, or Conway's odd
-  sheet B, on all-odd vectors with Σx ≡ 4 mod 8. At D = 8 both sheets give E8. At D = 24 the swap of sheets is the whole difference:
-  sheet A gives the Niemeier lattice A₁²⁴ with 48 roots, sheet B gives Leech with none. At 16 and 32 the odd sheet gives an odd lattice
-  (it is even only when D/8 is odd). This page builds every code, counts every sheet's first theta coefficients, and checks them
-  against the record's <span class="mono">two_sheets.out</span>. Separately, the record's code basis on the cube of m primes is RM(1, m),
-  the characters of RH.CodeHodge.codeMat, at D = 2^m. The jitterbug moves 12 points rigidly from the cuboctahedron (the D3 minimal vectors,
-  Thermo47.D3_min_eq_cuboct) through the icosahedron to the octahedron (Z³'s first shell, Thermo47.octahedron_card). At each moment the
-  page builds [I | J − A] from the pairs no farther apart than the rigid struts and tests whether it is the Golay code. Past the octahedron
-  the twist goes on: to the tetrahedron, to one triangle eight deep (a numerically found path), then from 3 to 5 the walk's Ricci flow at the
-  Brandt level chosen below takes the triangle to a line and the line to a dot, where the motion ends. The labels lose a dimension with
-  the shape (F₂³, F₂², F₂), and the code they carry steps down the ladder's RM(1, m) rows at D = 8, 4, 2.</p>
-  <div class="tbl"><table class="lv" id="sheettab"></table></div><p class="note" id="sheet-note"></p>
-  <div class="grid2"><div class="chart"><h4>RM(1, m): the cube characters of RH.CodeHodge at D = 2^m</h4><div class="tbl" style="margin:0"><table class="lv" id="codetab"></table></div><div class="bits" id="bits"></div><div class="cap" id="bits-cap"></div></div>
-    <div class="chart"><h4>The jitterbug</h4><div class="cap" id="cap-jit"></div><canvas class="cv" id="c-jit"></canvas>
-      <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="jx">twist: <b id="jxv"></b></label><input id="jx" type="range" min="0" max="5" step="0.001" value="0"></div>
-        <button class="btn" id="jplay" type="button">Jitter</button><button class="btn" id="jico" type="button">Stop at the icosahedron</button>
-        <button class="btn on" id="jm111" type="button">Miller {{111}}</button><button class="btn" id="jm100" type="button">Miller {{100}}</button>
-        <button class="btn on" id="jedge" type="button">Edges</button><button class="btn" id="jtrace" type="button">Trace</button>
-        <button class="btn" id="jsheet" type="button" title="the other root y₋ = x − y of x² − xy + y² = 1, twist 0 to 1">Other sheet</button></div>
-      <div class="legend"><span><i style="background:#e0453a"></i>red: the 4 points in the yz-plane</span><span><i style="background:#2f9e44"></i>green: zx-plane</span><span><i style="background:#3b6fe0"></i>blue: xy-plane</span><span>(a colouring by plane, not a Lean statement)</span><span>Trace: each of the 12 corners’ path from twist 0 to this frame, in its colour</span><span>Other sheet: gold, dashed, the swap (x, y) ↦ (x, x − y)</span><span>drag the picture to turn it in 3D</span></div>
-      <div class="card" id="jit-facts" style="margin:8px 0 0"></div></div></div>
-  {card('codes')}
-</section>
-
-<section id="kerr-s">
-  <h2>Kerr: the Wick angle and the swap</h2>
-  <p class="lede">The fold rung D is the Kerr hole with M = D/4 and a = √(D − 1)/2, so r₊ = (D − 1)/2, r₋ = ½ and r₊/r₋ = D − 1
-  (RH.Bootstrap.Kerr.rung_horizons at D = p + 1). The two ergosurfaces r = M ± √(M² − a² cos² θ) never meet at real angles. Continue θ past the pole
-  to imaginary angle iy, the Wick rotation of the polar angle: they meet at r = M when a cosh y = M, at y = ½ log(D − 1)
-  (RH.KerrComplexTime.ergo_touch). The swap r ↦ 2M − r exchanges them and fixes the meeting point. At D = 2 the hole is extremal
-  (a = M) and the touch is at y = 0, with no rotation needed. The angle then grows smoothly with D. The 3D loop and torus are on the geometry
-  page. Beside it, the (2, 3, n) triangles change sign of curvature at n = 6: the sphere (icosahedron, n = 5), the flat torus (n = 6), the
-  hyperbolic Klein (n = 7) and Bolza (n = 8) curves.</p>
-  <div class="grid2"><div class="chart"><h4>The ergosurfaces, real angle then imaginary angle</h4><div class="cap" id="cap-kerr"></div><div id="c-kerr"></div>
-      <div class="legend"><span><i style="background:var(--c1,var(--accent))"></i>outer ergosurface</span><span><i style="background:var(--open)"></i>inner ergosurface</span><span><i class="ln" style="color:var(--muted)"></i>r = M, fixed by the swap</span></div></div>
-    <div class="chart"><h4>The (2, 3, n) ladder: 1/2 + 1/3 + 1/n − 1</h4><div id="c-tri"></div><div class="cap">positive: sphere; zero: flat torus; negative: hyperbolic. Lean: (2,3,5) not hyperbolic, (2,3,7) and (2,3,8) hyperbolic; Riemann–Hurwitz gives genus 0, 3, 2 from orders 60, 168, 48.</div></div></div>
-  {card('kerr')}
-</section>
-
-<section id="brandt-s">
-  <h2>The primes through the Brandt towers: curves, Kerr modes, codes and ζ</h2>
-  <p class="lede">This page draws T₂ on the supersingular classes mod q at {len(B['levels'])} prime levels 11 ≤ q ≤ 293
-  (RH.FillM8.tower_levels; the integers are checked again here). Each level is the curve X₀(q) of genus g = classes − 1. Its cusp eigenvalues λ
-  give the curve's zeta over F₂, Z(t) = ∏(1 − λt + 2t²)/((1 − t)(1 − 2t)), so the point counts N_r are computed on this page. RH for the curve is |λ| ≤ 2√2, proved at every prime level (RH.PastExtremal.every_level_root); the certificates at these levels came first. Read through the sealed mode map (RH.KerrModeMap.hecke_eq_cos), λ = 2√2 cos(ω log 2)
-  makes each eigenvalue a Kerr mode ω. It is real exactly when RH holds for that mode (omega_real_iff). The photon λ = 3 is ρ = 1 with
-  ω = −i/2, the one mode off the circle (omega_photon). The level follows the slider: rung D = q + 1 is the Kerr fold r₊/r₋ = q
-  (RH.Bootstrap.Kerr.rung_horizons).</p>
-  <p class="lede">The codes: the levels whose Fricke involution fixes every class are exactly the record's monsterPrimes (Ogg's primes). Every
-  join between levels starts at one of them. The QR primes of the code ladder are 7, 23 and 31, at D = 8, 24 and 32. Level 7 has genus 0, the
-  Golay prime 23 carries the golden pair x² + x − 1, and 31 carries x² − x − 1. The joins agree at the prime 2 only: by LMFDB the forms at the
-  two ends already differ at a₃. As the level grows, the trace of the tower, tr T_n / g, goes to 1 at squares and to 0 elsewhere. For n a power of one prime that is a theorem along a sequence of prime levels (serreMoments_supersingular); for the other n it is computed here. The tower
-  traces out ζ(2s), the ζ(2s) of the sealed RH.Paths.Scattering.rh_iff_zeta_two_mul. The reflection, the Fricke involution that sets each
-  curve's root number, splits each non-square trace into two equal and opposite halves. The checks are quick tests, not receipts
-  (<span class="mono">{B['dir']}/</span>). The doors from the towers to RH are at the end of the Lean card. Each takes a hypothesis of RH strength.</p>
-  <div class="controls"><div class="ctl"><label for="bq">level q</label><select id="bq" class="btn"></select></div>
-    <button class="btn" type="button" data-bq="23">23, Golay</button><button class="btn" type="button" data-bq="31">31</button>
-    <button class="btn" type="button" data-bq="41">41</button><button class="btn" type="button" data-bq="167">167</button>
-    <button class="btn" type="button" data-bq="191">191</button><button class="btn" type="button" data-bq="197">197, electron</button><button class="btn" type="button" data-bq="199">199</button>
-    <button class="btn" type="button" data-bq="251">251, nearest the edge</button><span class="note" id="bq-follow" style="margin:0"></span></div>
-  <div class="grid3"><div class="chart"><h4>T₂ at level q as Kerr modes</h4><div class="cap" id="cap-bkerr"></div><div id="c-bkerr"></div>
-      <div class="legend"><span><i style="background:var(--accent)"></i>Fricke-even mode</span><span><i style="background:var(--open)"></i>Fricke-odd mode</span><span><i style="background:var(--live)"></i>photon, off the circle</span></div></div>
-    <div class="chart"><h4>The curve X₀(q) over F₂^r</h4><div id="b-curve"></div></div>
-    <div class="chart"><h4>The joins, and where they part</h4><div id="b-joins"></div></div></div>
-  <div class="grid2"><div class="chart"><h4>Every level at once: λ / 2√2</h4><div class="cap">Each column is one level. The dashed lines ±1 are RH for the curve; the photon is at 3 / 2√2 ≈ 1.061. Green marks below the axis are Ogg's primes, the levels where every join starts. Rings along the top mark the levels that share a T₂ block with the chosen level: green with the same reflection, orange reflected.</div><div id="c-ball"></div></div>
-    <div class="chart"><h4>The trace of the tower, and its reflection</h4><div class="cap" id="cap-btr"></div><div id="c-btr"></div>
-      <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="btq">level (LMFDB)</label><select id="btq" class="btn"></select></div></div>
-      <div class="legend"><span><i style="background:var(--accent)"></i>t(n) = tr T_n / g</span><span><i style="background:var(--live)"></i>n a square: ζ(2s) has coefficient 1</span><span><i style="background:var(--panel);box-shadow:inset 0 0 0 2px var(--open)"></i>the reflected trace tr(W T_n) / g</span></div></div></div>
-  {card('brandt')}
-  <h3>The walk's Ricci flow at every level</h3>
-  <p class="lede">The record's Ricci flow is x ↦ x − dt·H x with H = (3I − B)D, B the walk T₂ on the classes and D the Eichler weights
-  (RH.Thesis.RicciClip.flowMap). It fixes the photon 1/w and shrinks every cusp mode. For this flow, with its weights, Lean proves the rate 3 − 2√2 = (√2 − 1)² at level 167 only; without them, in the mass norm, the same gap is proved at every certified level (heckeClip_gap_cert)
-  (ricci_flow_gap_167, for dt ≤ 1/18). That number is the walk angle: on the 3-regular tree a backward step has probability cos² θ = 1/3, and
-  tan(θ − π/4) = (√2 − 1)² at θ = arccos(1/√3) (RH.WalkAngle.gap_eq_angle, magic_angle). The same H is built here at every level, and the
-  chosen level's two slowest modes drive the jitterbug past twist 3, above. A quick test (<span class="mono">{RICCI}</span> with its .py), not a
-  receipt and not a Lean statement for the other levels.</p>
-  <div class="grid2"><div class="chart"><h4>The two slowest cusp modes of H at each level</h4><div class="cap" id="cap-bricci"></div><div id="c-bricci"></div>
-      <div class="legend"><span><i style="background:var(--accent)"></i>λ₁, the slowest</span><span><i style="background:var(--open)"></i>λ₂, the next</span><span><i class="ln" style="color:var(--live)"></i>3 − 2√2, the rate proved at 167</span></div></div>
-    <div class="chart"><h4>The walk angle on the jitterbug</h4><div class="card" id="b-walk" style="margin:0"></div></div></div>
-  {card('walk')}
+<section class="story" id="open-s">
+  <h2>What is proved, and what is our way of speaking</h2>
+  <p class="not"><b>Proved</b> in Lean. The counts for two and for four squares, and for E₈. The product of two sums of eight squares. The mirror for two and four squares, and the line it leaves in place. The function for two squares and for four squares in terms of ζ. That every zero for two squares is on the line. That for four squares and for E₈ the statement about the lines is the Riemann hypothesis, and that the Riemann hypothesis holds. The horizons. The function with a mirror, a product and zeros off the line. In the Lean files the lines of the zeros have twice our numbers, 1 and 3 for four squares, because there s stands for 2s.</p>
+  <p class="not"><b>Computed</b> in this page. The counts between the whole numbers, the places of the zeros at every setting, the settings where two meet, and the way back after 8. The number of zeros in the picture is checked against the number that Λ must have there. Nothing above the height 30 was computed.</p>
+  <p class="not"><b>Known, and not in this library.</b> The mirror for every D, though it is one line: raise both sides to the power D. That all pairs without a common factor multiply at 1, 2, 4, 8 and only there. The count for eight squares. Hurwitz’s theorem of 1898.</p>
+  <p class="not"><b>Our way of speaking.</b> The knob. That a meeting of two zeros is Wick’s turn: it is the same change from a root to i times a root, and no physical time is meant. That Riemann’s zeros “stand over” horizons: the two formulas are the same, and we do not claim that a hole knows about ζ.</p>
+  <details class="card"><summary>The function at each stop</summary><div style="overflow-x:auto"><table class="n" id="stab"></table></div></details>
+  <details class="card"><summary>How the zeros were found</summary><p class="note" id="how"></p></details>
+  <details class="card"><summary>The workbench: the old slider with all its instruments</summary><p class="note">Until 29 December 2026 this page was one slider from 2 to 36 with many instruments on it: the jitterbug that folds twelve points down to a dot, the codes, light and matter as pairs of numbers, Hasse’s bound as a statement about areas, the hole at every setting, and 58 networks with their flow. They are all kept on <a href="bench.html">the workbench</a>.</p></details>
+  <details class="card"><summary>The theorems on this page</summary><table class="thm">__ROWS__</table></details>
 </section>
 '''
-    footer = (f'Generated by <span class="mono">scripts/levelsview.py</span>. Statuses: <span class="mono">dag/routes.jsonl</span> (sealed) and '
-              f'<span class="mono">dag/intake_graph.jsonl</span> (intake). λ(n): receipt <span class="mono">2026-11-01_widen_budget</span>. LMFDB: '
-              f'{html.escape(L["source"])} (<span class="mono">intake/raw/plans_2026-11-18/d_motion/lmfdb/</span>). The Epstein zeros, Satake pairs, '
-              f'Gram matrices, codes, jitterbug and Kerr curves are computed in the browser from their definitions: pictures, not receipts, not statuses. '
-              f'Brandt levels: <span class="mono">Definitions/Def_RH_Tower_FillM8.lean</span> through <span class="mono">scripts/cuspview.py</span> and '
-              f'<span class="mono">scripts/brandtview.py</span>; their LMFDB data and quick tests in <span class="mono">{B["dir"]}/</span>.')
-    out = RL.page('levels.html', 'One motion: D from 2 to 36', [('top-s', 'Motion'), ('tab-s', 'Levels'), ('proof-s', 'Proof'), ('zero-s', 'Zeros'),
-                                                                    ('sat-s', 'Photon'), ('hodge-s', 'Hodge'), ('code-s', 'Codes'), ('kerr-s', 'Kerr'),
-                                                                    ('brandt-s', 'Brandt')],
-                  body, footer, blob, open(P('scripts', 'levelsview.js'), encoding='utf-8').read())
-    with open(P('dag', 'viewer', 'levels.html'), 'w', encoding='utf-8') as f:
-        f.write(out)
-    print(f'levels.html: {len(PR)} primes, forms {sorted(forms)} and curves {sorted(curves)} checked against LMFDB; '
-          f'sealed level range top {top}; {len(W)} widen_budget levels; Klein {len(blob["klein"])} and Bolza {len(blob["bolza"])} Lean counts')
 
+SCRIPT = N.STORY_JS + r'''
+const GAM = [14.134725141734693, 21.022039638771554, 25.01085758014569], CHI = [6.0209489047, 10.2437703042, 12.9880980123, 16.3426071046, 18.2919931961, 21.450611344, 23.2783765205, 25.7287564251], TOP = 27;
+let DV = 4, ZK = 0;
+const say = v => num(v), big = v => { const a = Math.abs(v); return (v < -1e-9 ? '−' : '') + (Math.abs(a - Math.round(a)) < 1e-6 ? String(Math.round(a)) : a.toFixed(a < 10 ? 2 : a < 1000 ? 1 : 0)); };
+
+// ---- the counts: θ^D = Σ r_D(n) qⁿ, from n a_n = Σ_k (k(D + 1) − n) t_k a_{n−k}, with t_k = 2 at the squares
+function counts(D, n1 = 16){ const a = [1]; for (let n = 1; n <= n1; n++){ let s = 0; for (let m = 1; m * m <= n; m++) s += (m * m * (D + 1) - n) * 2 * a[n - m * m]; a.push(s / n); } return a; }
+const missOf = D => { const r = counts(D, 6); return r[6] * r[1] - r[2] * r[3]; }, missPoly = D => 8 / 45 * D ** 3 * (D - 1) * (D - 2) * (D - 4) * (D - 8);
+{ // the page's own check: counted one by one for two, three and four squares, and the formula at settings that are not whole
+  const by = d => { let c = {0: 1}; for (let i = 0; i < d; i++){ const e = {}; for (const k in c) for (let m = -4; m <= 4; m++) e[+k + m * m] = (e[+k + m * m] || 0) + c[k]; c = e; } return c; };
+  const ok = [2, 3, 4].every(d => { const b = by(d), r = counts(d); return r.every((v, n) => Math.abs(v - (b[n] || 0)) < 1e-9); }) && [.5, 1.5, 2.5, 5.3, 7.7, 9.1].every(D => Math.abs(missOf(D) - missPoly(D)) < 1e-6 * (1 + Math.abs(missPoly(D))));
+  $('c-bars').dataset.ok = ok; $('c-miss').dataset.ok = ok && [1, 2, 4, 8].every(D => Math.abs(missOf(D)) < 1e-6); }
+function drawBars(){ const r = counts(DV), W = 760, H = 230, x0 = 14, bw = (W - 28) / 16, hi = Math.max(...r.slice(1)), lo = Math.min(0, ...r.slice(1)), Y = v => 26 + (hi - v) / (hi - lo) * (H - 62); let s = `<line x1="${x0}" x2="${W - 14}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`;
+  for (let n = 1; n <= 16; n++){ const v = r[n], y = Y(Math.max(v, 0)), h = Math.abs(Y(v) - Y(0)); s += `<rect x="${x0 + (n - 1) * bw + 5}" y="${y}" width="${bw - 10}" height="${Math.max(h, .6)}" rx="2" fill="${v < -1e-9 ? 'var(--s2)' : 'var(--s1)'}" data-tip="${n} in ${big(v)} ways"/>` + txt(x0 + (n - .5) * bw, y - 5, big(v), 'text-anchor="middle"') + txt(x0 + (n - .5) * bw, H - 8, n, 'text-anchor="middle" font-weight="600"'); }
+  $('hbars').textContent = `Counting with ${say(DV)} ${DV === 1 ? 'square' : 'squares'}`; svg('c-bars', W, H, 'the number of ways to write n as a sum of D squares', s); }
+
+const sq = v => Math.asinh(v / 6);
+function missCurve(X, Y, d1){ let p = []; for (let D = 0; D <= d1 + 1e-9; D += .03) p.push([D, sq(missPoly(D))]); return `<path d="${line(p, X, Y)}" fill="none" stroke="var(--s1)" stroke-width="2"/>`; }
+function drawMiss(){ const W = 460, H = 300, X = D => 26 + D / 9.4 * (W - 44), Y = v => H / 2 - 8 - v / 8.6 * (H / 2 - 26); let s = `<line x1="20" x2="${W - 12}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)" stroke-width="1"/>` + missCurve(X, Y, 9.3);
+  [0, 1, 2, 4, 8].forEach(D => { s += `<circle cx="${X(D)}" cy="${Y(0)}" r="6" fill="var(--panel)" stroke="${D ? 'var(--ink)' : 'var(--muted)'}" stroke-width="2"/>`; }); for (let D = 0; D <= 9; D++) s += txt(X(D), H - 8, D, 'text-anchor="middle"' + ([1, 2, 4, 8].includes(D) ? ' font-weight="700"' : ''));
+  if (DV <= 9.3) s += `<line x1="${X(DV)}" x2="${X(DV)}" y1="14" y2="${H - 24}" stroke="var(--s2)" stroke-dasharray="4 4"/><circle cx="${X(DV)}" cy="${Y(sq(missPoly(DV)))}" r="5" fill="var(--s2)"/>`; svg('c-miss', W, H, 'the miss of multiplication as the number of squares moves', s);
+  const r = counts(DV, 6), a = r[6] * r[1], b = r[2] * r[3], m = Math.abs(a - b) < 1e-6; kv('mkv', [['number of squares', say(DV)], ['ways to make 1', big(r[1])], ['ways to make 2', big(r[2])], ['ways to make 3', big(r[3])], ['ways to make 6', big(r[6])], ['ways for 6 × ways for 1', big(a)], ['ways for 2 × ways for 3', big(b)], ['the difference', big(m ? 0 : a - b)]]);
+  $('msay').textContent = m ? 'They multiply.' : 'They do not multiply.'; }
+
+// ---- Λ_D on the ray v = r e^{iφ}: the integral from the ray's foot up, and its mirror image; everything carries e^{−φt}, which is left out, so nothing cancels
+const PH = 1.05, NODES = (() => { const x = [], w = [], n = 24; for (let i = 1; i <= n; i++){ let z = Math.cos(Math.PI * (i - .25) / (n + .5)), dp = 1; for (let it = 0; it < 100; it++){ let p0 = 1, p1 = z; for (let k = 2; k <= n; k++){ const p2 = ((2 * k - 1) * z * p1 - (k - 1) * p0) / k; p0 = p1; p1 = p2; } dp = n * (z * p1 - p0) / (z * z - 1); const dz = p1 / dp; z -= dz; if (Math.abs(dz) < 1e-15) break; } x.push(z); w.push(2 / ((1 - z * z) * dp * dp)); }
+  const R = []; [[1, 1.4], [1.4, 2], [2, 3], [3, 4.5], [4.5, 7], [7, 11], [11, 17], [17, 26]].forEach(([a, b]) => x.forEach((z, i) => { const r = (b - a) / 2 * z + (a + b) / 2; let re = 1, im = 0; for (let n = 1; n < 9; n++){ const e = 2 * Math.exp(-Math.PI * n * n * r * Math.cos(PH)), f = -Math.PI * n * n * r * Math.sin(PH); re += e * Math.cos(f); im += e * Math.sin(f); }
+    R.push([Math.log(r), (b - a) / 2 * w[i] / r, Math.log(re * re + im * im) / 2, Math.atan2(im, re)]); })); return R; })();
+const prep = D => NODES.map(([l, w, lr, th]) => { const m = Math.exp(D * lr); return [l, w * (m * Math.cos(D * th) - 1), w * m * Math.sin(D * th)]; });
+function lam(D, G, x, t){ // the value and the derivative at s = D/4 + x + it
+  const h = D / 4, P = h + x, Q = h - x; let A = 0, B = 0, C = 0, E = 0, A1 = 0, B1 = 0, C1 = 0, E1 = 0; for (const [l, gr, gi] of G){ const p = Math.exp(P * l), q = Math.exp(Q * l), c = Math.cos(t * l), s = Math.sin(t * l); let u = p * (gr * c - gi * s), v = p * (gr * s + gi * c); A += u; B += v; A1 += u * l; B1 += v * l; u = q * (gr * c - gi * s); v = -q * (gr * s + gi * c); C += u; E += v; C1 -= u * l; E1 -= v * l; }
+  const d1 = P * P + t * t, d2 = Q * Q + t * t, c1 = Math.cos(PH * P), s1 = Math.sin(PH * P), c2 = Math.cos(PH * Q), s2 = -Math.sin(PH * Q); A -= P / d1; B += t / d1; C -= Q / d2; E -= t / d2; A1 += (P * P - t * t) / d1 ** 2; B1 -= 2 * P * t / d1 ** 2; C1 -= (Q * Q - t * t) / d2 ** 2; E1 -= 2 * Q * t / d2 ** 2;
+  const a = A1 - PH * B, b = B1 + PH * A, c = C1 - PH * E, d = E1 + PH * C; return [A * c1 - B * s1 + C * c2 - E * s2, A * s1 + B * c1 + C * s2 + E * c2, a * c1 - b * s1 + c * c2 - d * s2, a * s1 + b * c1 + c * s2 + d * c2]; }
+function newton(D, G, x, t){ for (let k = 0; k < 50; k++){ const [a, b, c, d] = lam(D, G, x, t), m = c * c + d * d, dx = (a * c + b * d) / m, dt = (b * c - a * d) / m, q = Math.min(1, .2 / Math.hypot(dx, dt)); x -= q * dx; t -= q * dt; if (Math.hypot(dx, dt) < 1e-9) return [x, t]; } return null; }
+function online(D, T, dt = .05){ const G = prep(D), z = [], f = t => lam(D, G, 0, t)[0]; let a = .003, fa = f(a); for (let b = a + dt; a < T; b += dt){ const fb = f(b); if (fb > 0 !== fa > 0){ let l = a, h = b; for (let k = 0; k < 30; k++){ const m = (l + h) / 2; f(m) > 0 === fa > 0 ? l = m : h = m; } if (l < T) z.push((l + h) / 2); } a = b; fa = fb; } return z; }
+function allZeros(D, T, n = 500){ const G = prep(D), b = D / 4 + .6, e = .017; let tot = 0, p = null; const go = (x, t) => { const f = lam(D, G, x, t); if (p) tot += Math.atan2(f[1] * p[0] - f[0] * p[1], f[0] * p[0] + f[1] * p[1]); p = f; }, walk = f => { for (let i = 0; i <= n; i++) f(i / n); };
+  walk(u => go(-b + 2 * b * u, e)); walk(u => go(b, e + (T - e) * u)); walk(u => go(b - 2 * b * u, T)); walk(u => go(-b, T - (T - e) * u)); return Math.round(tot / 2 / Math.PI); }
+// a zero off the line, followed in steps of 0.01, or shorter ones where it moves fast, until it is on the line again
+function follow(D0, x, t, dir, end){ let q = newton(D0, prep(D0), x, t), D = D0, h = .01; const R = [[D0, ...q]]; while (dir * (end - D) > 1e-9){ const E = dir > 0 ? Math.min(D + h, end) : Math.max(D - h, end), n = newton(E, prep(E), ...q), far = n ? Math.hypot(n[0] - q[0], n[1] - q[1]) : 9; if (far > .03 || !n || n[0] > -1e-3){ if (h > 4e-4){ h /= 2; continue; } if (far > .2 || n[0] > -1e-3) break; } q = n; D = E; R.push([D, ...q]); h = Math.min(.01, h * 1.5); } return R; }
+const meet = (a, b) => { const u = a[1] ** 2, v = b[1] ** 2; return [b[0] + (b[0] - a[0]) * v / (u - v), 0, b[2]]; };
+const PAIRS = [[4, -.5, GAM[0]], [4, -.5, GAM[1]], [4, -.5, GAM[2]], [3, -.12, 22.2], [1.65, -.1, 21.15]].map(([D, x, t]) => { const lo = follow(D, x, t, -1, 1).reverse(), hi = follow(D, x, t, 1, 10); let R = lo.concat(hi.slice(1)); R.unshift(meet(R[1], R[0])); if (R.at(-1)[0] < 9.98) R.push(meet(R.at(-2), R.at(-1))); return R; });
+const at = (R, D) => { if (D < R[0][0] || D > R.at(-1)[0] + 1e-9) return null; let i = 1; while (i < R.length - 1 && R[i][0] < D) i++; const [a, b] = [R[i - 1], R[i]], u = (D - a[0]) / (b[0] - a[0]); return [a[1] + u * (b[1] - a[1]), a[2] + u * (b[2] - a[2])]; };
+// the lowest zero after it has reached height 0: its distance from the middle
+const REAL = (() => { const R = []; let x = null; for (let D = 10; D > 9.24; D -= .01){ const G = prep(D), f = y => lam(D, G, y, 1e-9)[0]; let l = .005, h = null; const fl = f(l); for (let y = .02; y < D / 4 - .02; y += .02) if (f(y) > 0 !== fl > 0){ h = y; l = y - .02; break; } if (h === null) break; for (let k = 0; k < 30; k++){ const m = (l + h) / 2; f(m) > 0 === fl > 0 ? l = m : h = m; } R.push([D, (l + h) / 2]); } return R.reverse(); })();
+const realAt = D => { if (!REAL.length || D < REAL[0][0]) return null; let b = REAL[0]; for (const r of REAL) if (Math.abs(r[0] - D) < Math.abs(b[0] - D)) b = r; return b[1]; };
+// Riemann's three from D = 2: along the line until they meet a neighbour, then off it
+const HOME = GAM.map((g, j) => { const R = [[2, 0, g]], D1 = PAIRS[j][0][0]; let t = g; const K = Math.ceil((D1 - 2) / .008); for (let k = 1; k < K; k++){ const D = D1 - (D1 - 2) * (1 - k / K) ** 2, n = newton(D, prep(D), 0, t); if (!n || Math.abs(n[1] - t) > .1 || Math.abs(n[0]) > 1e-6) break; t = n[1]; R.push([D, 0, t]); } return R.concat(PAIRS[j]); });
+const away = (j, r) => Math.hypot(r[0] / 4 + r[1] - .5, r[2] - GAM[j]);
+
+{ const near = (a, b, e = 1e-6) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < e), z2 = online(2, TOP), all2 = GAM.concat(CHI).sort((a, b) => a - b), okD = D => allZeros(D, TOP) === online(D, TOP).length + 2 * PAIRS.filter(R => at(R, D)).length;
+  $('c-strip').dataset.ok = near(z2, all2) && near(online(4, TOP), [1, 2, 3, 4, 5].map(k => 2 * Math.PI * k / Math.log(4))) && near(online(8, TOP), [0, 1, 2, 3].flatMap(k => [2 * Math.PI * k - Math.acos(.25), 2 * Math.PI * k + Math.acos(.25)]).map(v => v / Math.LN2).filter(v => v > 0 && v < TOP).sort((a, b) => a - b)) && [1, 1.6, 2.5, 3, 3.5, 5, 6.5, 9].every(okD);
+  $('c-path').dataset.ok = [4, 8].every(D => GAM.every((g, j) => { const q = at(PAIRS[j], D); return away(j, [D, ...q]) < 1e-6; })); }
+
+function drawStrip(){ const W = 520, H = 640, x0 = -.45, x1 = 5.1, X = s => 40 + (s - x0) / (x1 - x0) * (W - 52), Y = t => H - 36 - t / TOP * (H - 52), D = DV, z = online(D, TOP), off = PAIRS.map(R => at(R, D)), v = (s, st) => `<line x1="${X(s)}" x2="${X(s)}" y1="${Y(TOP)}" y2="${Y(0)}" ${st}/>`; let s = `<rect x="${X(0)}" y="${Y(TOP)}" width="${X(D / 2) - X(0)}" height="${Y(0) - Y(TOP)}" fill="var(--s1)" fill-opacity=".07"/>`;
+  s += `<line x1="${X(x0)}" x2="${X(x1)}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)"/>`; for (let k = 0; k <= 5; k++) s += txt(X(k), H - 18, k, 'text-anchor="middle"'); [0, 5, 10, 15, 20, 25].forEach(t => { s += txt(32, Y(t) + 4, t, 'text-anchor="end"'); }); s += txt(W - 12, H - 2, 'the real part of s', 'text-anchor="end"') + txt(44, 12, 'height');
+  s += v(.5, 'stroke="var(--s2)" stroke-dasharray="5 5"') + (D > 2.02 ? v(D / 2 - .5, 'stroke="var(--s2)" stroke-dasharray="5 5"') : '') + v(D / 4, 'stroke="var(--ink)" stroke-width="1.2"');
+  PAIRS.forEach(R => { const p = R.filter(r => r[0] <= D); if (p.length < 2 || !at(R, D)) return; for (const g of [1, -1]) s += `<path d="${line(p.map(r => [r[0] / 4 + g * r[1], r[2]]), X, Y)}" fill="none" stroke="var(--s2)" stroke-opacity=".45" stroke-width="1.6"/>`; });
+  GAM.forEach(g => { for (const c of D > 2.02 ? [.5, D / 2 - .5] : [.5]) s += `<circle cx="${X(c)}" cy="${Y(g)}" r="8" fill="none" stroke="var(--s2)" stroke-width="1.6"/>`; });
+  z.forEach(t => { s += `<circle cx="${X(D / 4)}" cy="${Y(t)}" r="4.4" fill="var(--ink)" data-tip="on the line, height ${t.toFixed(4)}"/>`; }); off.forEach(q => { if (q) for (const g of [1, -1]) s += `<circle cx="${X(D / 4 + g * q[0])}" cy="${Y(q[1])}" r="4.4" fill="var(--s2)" data-tip="${num(D / 4 + g * q[0], 4)}, height ${q[1].toFixed(4)}"/>`; });
+  const re = realAt(D); if (re !== null) for (const g of [1, -1]) s += `<circle cx="${X(D / 4 + g * re)}" cy="${Y(0)}" r="4.4" fill="var(--s2)" data-tip="${num(D / 4 + g * re, 4)}, height 0"/>`;
+  $('hstrip').textContent = `The zeros with ${say(D)} ${D === 1 ? 'square' : 'squares'}, up to the height 27`; svg('c-strip', W, H, 'the zeros of the function for D squares', s);
+  const n = off.filter(q => q).length, home = GAM.filter((g, j) => { const q = Math.abs(D - 2) < 1e-9 ? [0, g] : at(PAIRS[j], D); return q && away(j, [D, ...q]) < 1e-3; }).length; kv('skv', [['the mirror line', num(D / 4, 4)], ['zeros on it', z.length], ['pairs off it', n + (re !== null ? 1 : 0)], ['Riemann’s three in place', home === 3 ? 'all three' : home ? home : 'none']]);
+  $('ssay').textContent = D === 1 ? 'One square: ζ(2s). The heights are Riemann’s, divided by two.' : home === 3 ? (D === 2 ? 'All eleven are on one line. Three are Riemann’s.' : `The three pairs are Riemann’s numbers, on ½ and on ${num(D / 2 - .5)}.`) : re !== null ? 'The lowest zero has reached the axis and turned along it.' : n ? 'They have left, and they are not at home.' : 'Every zero is on the line of the mirror.'; }
+
+function drawPath(){ const R = HOME[ZK].filter(r => r[0] <= 8.6), xs = R.map(r => r[0] / 4 + r[1]), ts = R.map(r => r[2]), px = .06 * (Math.max(...xs) - Math.min(...xs)) + .02, pt = .08 * (Math.max(...ts) - Math.min(...ts)), a = Math.min(...xs) - px, b = Math.max(...xs) + px, c = Math.min(...ts) - pt, d = Math.max(...ts) + pt, W = 440, H = 330, X = s => 52 + (s - a) / (b - a) * (W - 66), Y = t => 14 + (d - t) / (d - c) * (H - 50); let s = `<line x1="${X(.5)}" x2="${X(.5)}" y1="${Y(d)}" y2="${Y(c)}" stroke="var(--s2)" stroke-dasharray="5 5"/>`;
+  s += `<path d="${line(R.map((r, i) => [xs[i], ts[i]]), X, Y)}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`; [[2.5, 6, 15], [3, -14, 5], [3.5, 4, -8], [5, -3, -8], [6, -2, 16], [7, 2, 16]].forEach(([D, ax, ay]) => { const r = R.reduce((p, q) => Math.abs(q[0] - D) < Math.abs(p[0] - D) ? q : p); s += `<circle cx="${X(r[0] / 4 + r[1])}" cy="${Y(r[2])}" r="2.6" fill="var(--ink)"/>` + txt(X(r[0] / 4 + r[1]) + ax, Y(r[2]) + ay, num(D)); });
+  s += `<circle cx="${X(.5)}" cy="${Y(GAM[ZK])}" r="8" fill="none" stroke="var(--s2)" stroke-width="2"/>` + txt(X(.5) + [13, -13, 14][ZK], Y(GAM[ZK]) + [-9, -9, 20][ZK], '2, 4, 8', 'font-weight="700"' + (ZK === 1 ? ' text-anchor="end"' : '')); [a + px, .5, b - px].forEach(v => { s += txt(X(v), H - 6, num(v), 'text-anchor="middle"'); }); [c + pt, GAM[ZK], d - pt].forEach(v => { s += txt(46, Y(v) + 4, v.toFixed(2), 'text-anchor="end"'); });
+  if (DV >= 2 && DV <= 8.6){ const r = R.reduce((p, q) => Math.abs(q[0] - DV) < Math.abs(p[0] - DV) ? q : p); s += `<circle cx="${X(r[0] / 4 + r[1])}" cy="${Y(r[2])}" r="5.5" fill="var(--s2)"/>`; } $('hpath').textContent = `The way of Riemann’s ${['first', 'second', 'third'][ZK]} zero`; $('cpath').textContent = `From 2 to 8.6. The small numbers are settings of the knob. The ring is ½, at the height ${GAM[ZK].toFixed(4)}`; svg('c-path', W, H, 'the path of a zero as the number of squares moves', s); }
+
+function drawBoth(){ const W = 760, H = 400, X = D => 40 + (D - .6) / 8.7 * (W - 56), Y1 = v => 92 - v / 9.6 * 82, col = ['var(--ink)', 'var(--s1)', 'var(--s2)'], Y2 = v => H - 34 - v / 1.05 * 170; let s = ''; [1, 2, 4, 8].forEach(D => { s += `<line x1="${X(D)}" x2="${X(D)}" y1="8" y2="${H - 30}" stroke="var(--line)" stroke-width="1.4"/>`; });
+  s += `<line x1="34" x2="${W - 12}" y1="${Y1(0)}" y2="${Y1(0)}" stroke="var(--muted)"/><line x1="34" x2="${W - 12}" y1="${Y2(0)}" y2="${Y2(0)}" stroke="var(--muted)"/>`; let p = []; for (let D = .6; D <= 9.3; D += .02) p.push([D, sq(missPoly(D))]); s += `<path d="${line(p, X, Y1)}" fill="none" stroke="var(--s1)" stroke-width="2"/>`;
+  HOME.forEach((R, j) => { s += `<path d="${line(R.filter(r => r[0] <= 9.3).map(r => [r[0], away(j, r)]), X, Y2)}" fill="none" stroke="${col[j]}" stroke-width="2"/>`; }); for (let D = 1; D <= 9; D++) s += txt(X(D), H - 12, D, 'text-anchor="middle"' + ([1, 2, 4, 8].includes(D) ? ' font-weight="700"' : '')); [0, .5, 1].forEach(v => { s += txt(30, Y2(v) + 4, v, 'text-anchor="end"'); });
+  [2, 4, 8].forEach(D => { s += `<circle cx="${X(D)}" cy="${Y1(0)}" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><circle cx="${X(D)}" cy="${Y2(0)}" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>`; }); s += `<circle cx="${X(1)}" cy="${Y1(0)}" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>`;
+  svg('c-both', W, H, 'the miss of multiplication above, the distances of three zeros from their places below', s); const dist = (j, D) => { const q = at(HOME[j], D); return away(j, [D, ...q]); }; $('c-both').dataset.ok = [0, 1, 2].every(j => [4, 8].every(D => dist(j, D) < 1e-6) && HOME[j].filter(r => r[0] > 4.02 && r[0] < 7.98 || r[0] > 8.02).every(r => away(j, r) > 1e-3)); }
+
+// ---- the square of the distance runs straight through zero
+function straight(id, P, D0, xl, tag){ const W = 440, H = 270, lo = Math.min(...P.map(p => p[1])), hi = Math.max(...P.map(p => p[1])), X = D => 48 + (D - xl[0]) / (xl[1] - xl[0]) * (W - 62), Y = v => 14 + (hi - v) / (hi - lo) * (H - 50); const up = P.filter(p => p[1] >= 0), dn = P.filter(p => p[1] < 0); let s = `<line x1="42" x2="${W - 10}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)"/>`;
+  s += `<path d="${line(up.concat([[D0, 0]]), X, Y)}" fill="none" stroke="var(--ink)" stroke-width="2.4"/><path d="${line([[D0, 0]].concat(dn), X, Y)}" fill="none" stroke="var(--s2)" stroke-width="2.4"/><circle cx="${X(D0)}" cy="${Y(0)}" r="5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>` + txt(X(D0) + 9, Y(0) - 9, D0.toFixed(2), 'font-weight="700"'); [xl[0], xl[1]].forEach((v, i) => { s += txt(X(v), H - 6, num(v), i ? 'text-anchor="end"' : ''); }); [lo, 0, hi].forEach(v => { s += txt(38, Y(v) + 4, num(v), 'text-anchor="end"'); });
+  svg(id, W, H, tag, s); const sl = (a, b) => (a[1] - b[1]) / (a[0] - b[0]), k1 = sl(up.at(-6), up.at(-1)), k2 = sl(dn[0], dn[5]); $(id).dataset.ok = k1 < 0 && Math.abs(k1 / k2 - 1) < .12; }
+{ const D0 = PAIRS[0][0][0], P = []; for (let D = 2; D < D0 - .012; D += .01){ const z = online(D, 14.3).filter(t => t > 12.6); if (z.length === 2) P.push([D, ((z[1] - z[0]) / 2) ** 2]); } PAIRS[0].slice(1).filter(r => r[0] <= 2.54).forEach(r => P.push([r[0], -(r[1] ** 2)])); straight('c-w1', P, D0, [2, 2.54], 'the square of half the distance between two zeros');
+  const Q = []; for (let D = 8.5; D < 9.243; D += .01){ const z = online(D, 2, .01); if (z.length) Q.push([D, z[0] ** 2]); } const R = REAL.map(r => [r[0], -(r[1] ** 2)]), a = R[0], b = R[4]; straight('c-w2', Q.concat(R), a[0] - a[1] * (b[0] - a[0]) / (b[1] - a[1]), [8.5, 10], 'the square of the height of the lowest zero'); }
+
+// ---- all the way to 36
+{ const W = 760, H = 420, X = D => 34 + (D - 1) / 35 * (W - 46), Y = t => H - 30 - t / TOP * (H - 44), rows = []; let D = 1; svg('c-map', W, H, 'computing', txt(W / 2, H / 2, 'computing …', 'text-anchor="middle"'));
+  const step = () => { const t0 = performance.now(); while (D <= 36.0001 && performance.now() - t0 < 30){ rows.push([D, online(D, TOP, .06)]); D += D < 4.5 ? .02 : .1; } if (D <= 36.0001){ setTimeout(step, 0); return; }
+    let s = ''; [1, 2, 4, 8, 16, 24, 32, 36].forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${Y(TOP)}" y2="${Y(0)}" stroke="var(--line)"/>` + txt(X(v), H - 12, v, 'text-anchor="middle"'); }); [0, 5, 10, 15, 20, 25].forEach(t => { s += txt(28, Y(t) + 4, t, 'text-anchor="end"'); }); s += `<line x1="${X(1)}" x2="${X(36)}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)"/>`;
+    let d = ''; for (let i = 0; i + 1 < rows.length; i++) for (const t of rows[i][1]){ const nearest = (v, L) => L.reduce((p, q) => p === null || Math.abs(q - v) < Math.abs(p - v) ? q : p, null), b = nearest(t, rows[i + 1][1]); if (b !== null && Math.abs(b - t) < .45 && nearest(b, rows[i][1]) === t) d += `M${X(rows[i][0]).toFixed(1)},${Y(t).toFixed(1)}L${X(rows[i + 1][0]).toFixed(1)},${Y(b).toFixed(1)}`; } s += `<path d="${d}" stroke="var(--ink)" stroke-width="1.8" fill="none"/>`;
+    svg('c-map', W, H, 'the zeros on the mirror line from one square to thirty-six', s); $('c-map').dataset.ok = online(24, TOP).length === allZeros(24, TOP) && online(20, TOP).length === allZeros(20, TOP) - 4; }; setTimeout(step, 60); }
+
+$('stab').innerHTML = '<tr><th>squares</th><th style="text-align:left">the function, without its fixed factor</th><th>the zeros of ζ are on</th><th>in the middle</th></tr>' + [['1', '2 ζ(2s)', '¼, at half their height', 'all'], ['2', '4 ζ(s) L(s, χ₄)', '½', 'all'], ['4', '8 (1 − 4<sup>1−s</sup>) ζ(s) ζ(s − 1)', '½ and 1½', 'height 2πk / log 4'], ['8', '16 (1 − 2<sup>1−s</sup> + 2<sup>4−2s</sup>) ζ(s) ζ(s − 3)', '½ and 3½', 'height (2πk ± arccos ¼) / log 2'], ['E₈', '240 · 2<sup>−s</sup> ζ(s) ζ(s − 3)', '½ and 3½', 'none']].map(r => `<tr><td>${r[0]}</td><td style="text-align:left">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+$('how').innerHTML = `Λ is an integral over the heat sum, and it falls off so fast with the height that a plain computation loses all its digits near 25. So the path of the integral is turned by an angle of 1.05 in the complex plane, which changes nothing in the value and saves the digits. Zeros on the line are changes of sign. Zeros off the line are followed in steps of 0.01 or less, each time with Newton’s method. At eight settings the page also walks once round the whole region and counts how often Λ turns, which is the number of zeros inside, and the numbers agree. The meetings below the height 27, as this page finds them: ` + PAIRS.map(R => `${R[0][0].toFixed(2)} (height ${R[0][2].toFixed(2)})`).join(', ') + '. The pair that leaves at ' + PAIRS[3][0][0].toFixed(2) + ' is back at ' + PAIRS[3].at(-1)[0].toFixed(2) + ', and the one that leaves at ' + PAIRS[4][0][0].toFixed(2) + ' at ' + PAIRS[4].at(-1)[0].toFixed(2) + '. Neither is one of Riemann’s.';
+
+// ---- the knob
+$('stops').innerHTML = [1, 2, 3, 4, 8].map(d => `<button class="btn sm" data-d="${d}">${d}</button>`).join(' '); $('zbtn').innerHTML = ['first', 'second', 'third'].map((w, i) => `<button class="btn sm" data-z="${i}">${w}</button>`).join(' ');
+let run = 0; const stop = () => { cancelAnimationFrame(run); run = 0; $('play').textContent = 'play'; };
+function draw(){ $('bd').textContent = say(DV); $('kd').value = Math.round(DV * 100); document.querySelectorAll('#stops button').forEach(b => b.classList.toggle('on', +b.dataset.d === DV)); document.querySelectorAll('#zbtn button').forEach(b => b.classList.toggle('on', +b.dataset.z === ZK)); drawBars(); drawMiss(); drawStrip(); drawPath(); }
+$('kd').addEventListener('input', () => { stop(); DV = +$('kd').value / 100; draw(); }); $('stops').addEventListener('click', e => { if (e.target.dataset.d){ stop(); DV = +e.target.dataset.d; draw(); } }); $('zbtn').addEventListener('click', e => { if (e.target.dataset.z){ ZK = +e.target.dataset.z; draw(); } });
+$('play').addEventListener('click', () => { if (run){ stop(); return; } $('play').textContent = 'stop'; if (DV > 9.4) DV = 2; let d = DV, last = performance.now(), hold = 0; const go = now => { const dt = Math.min(60, now - last); last = now; if (hold > 0) hold -= dt; else { const n = d + dt * 4.2e-4, s = [2, 4, 8].find(v => d < v && n >= v); d = s || n; if (s) hold = 1400; DV = Math.round(d * 100) / 100; draw(); } if (d < 9.6) run = requestAnimationFrame(go); else stop(); }; run = requestAnimationFrame(go); });
+draw(); drawBoth();
+'''
 
 if __name__ == '__main__':
-    main()
+    N.build('levels', 'One motion', CITED, BODY, SCRIPT,
+            [('knob', 'The knob'), ('four', '1, 2, 4, 8'), ('mirror', 'The mirror'), ('zeros', 'The zeros'), ('wick', 'The turn'), ('hole', 'Horizons'), ('holds', 'What holds them'), ('rest', 'To 36'), ('open-s', 'What is proved')], {})

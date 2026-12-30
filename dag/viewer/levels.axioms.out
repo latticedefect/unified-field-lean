@@ -1,0 +1,45 @@
+-- module Theorems/Thm_RH_DLadder_Four_ZZ4_eq_zeta.lean 81cb3c75cca0fe9a
+-- module Theorems/Thm_RH_DLadder_Four_jacobi_four_squares.lean bb1bafaf9796782b
+-- module Theorems/Thm_RH_DLadder_Four_mellin_P4reg_eq_zero_iff_zeta.lean b412b095e760a0fd
+-- module Theorems/Thm_RH_DLadder_Four_re_eq_two_of_four_cpow.lean 5adc1a985b5520a9
+-- module Theorems/Thm_RH_DLadder_Low_ZZ2_eq_zeta.lean fd1b1ad27c2e1d87
+-- module Theorems/Thm_RH_DLadder_Low_two_squares_count.lean 0d4b9da0a2cc73e7
+-- module Theorems/Thm_RH_DLadder_Z2_inversion.lean d84b7f3807ca14fc
+-- module Theorems/Thm_RH_DLadder_Z4_inversion.lean ebc08fe4580af076
+-- module Theorems/Thm_RH_DLadder_ZE8_eq_zeta.lean 0adfac5d5a12399e
+-- module Theorems/Thm_RH_DLadder_rE8_eq.lean 115c27ef0118ddef
+-- module Theorems/Thm_RH_DimensionCollapse_rh_iff_d4Lines.lean a2e404d30333d57e
+-- module Theorems/Thm_RH_DimensionCollapse_rh_iff_e8Lines.lean 173c6aede21a2f4b
+-- module Theorems/Thm_RH_FoldOrbits_rungRefl_fixed_iff.lean 764d36fe9b32e710
+-- module Theorems/Thm_RH_FoldOrbits_rungRefl_invol.lean e0e02625b3064b14
+-- module Theorems/Thm_RH_riemann_hypothesis.lean d1db6bbb977f96f5
+-- module Vendor/Nov01/Octavians.lean 5a772f2b70dfe48d
+-- module Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean e3dc04342241385d
+-- module Vendor/Whole/Dec24/FieldLines/GaussianLines.lean 3a9a37144f897bca
+-- module Vendor/Whole/Dec25/InputJoins/RestD2.lean 9eb9280096ea7478
+-- module Vendor/Whole/Nov07/KerrComplexTime.lean 456f52221b0cb2b8
+-- module Vendor/Whole/Nov17/LeechLock.lean c1c7fd552e3f752f
+'RH.DLadder.Low.two_squares_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DLadder.Four.jacobi_four_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DLadder.rE8_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.Octavians.Oct.normSq_mul_vendored' depends on axioms: [propext, Quot.sound]
+'RH.DLadder.Z2_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DLadder.Z4_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FoldOrbits.rungRefl_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FoldOrbits.rungRefl_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DLadder.Low.ZZ2_eq_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FieldLines.Gaussian.d2Lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DLadder.Four.ZZ4_eq_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DLadder.Four.mellin_P4reg_eq_zero_iff_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DLadder.Four.re_eq_two_of_four_cpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DLadder.ZE8_eq_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrComplexTime.foldKerr_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrComplexTime.ergo_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrComplexTime.foldKerr_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionCollapse.rh_iff_d4Lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionCollapse.rh_iff_e8Lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelbergZeros.Review.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InputJoins.Rest.epstein_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LeechLock.leech_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 20298 MB, largest Lean process 6913 MB, 5 s compiling, done

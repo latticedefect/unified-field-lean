@@ -1,4 +1,4 @@
-// scripts/levelsview.js — the script of dag/viewer/levels.html (inlined by scripts/levelsview.py; D is the page's data blob).
+// scripts/benchview.js — the script of dag/viewer/bench.html (inlined by scripts/benchview.py; D is the page's data blob).
 // Everything drawn here is computed in the browser from a definition: pictures, not receipts and not statuses.
 const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#888';
 const PHI = (1 + Math.sqrt(5)) / 2;
