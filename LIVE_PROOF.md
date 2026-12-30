@@ -1364,7 +1364,7 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   run on all 23,800 rows of that day). The summaries of this page and of `dag/STATE.md` were three days behind their own tables; fifteen folders had no row in STATE §5.
 
 - **YM, the 4D Dirac spinor sheet, worked out** (Tom: "have we connected the dirac spinor to any of this", "the dirac 4d spinor", "Yes, work it out"; on paper, no Lean).
-  NEGATIVE as a route to the gap. In the tree's chiral basis (`RH.DiracTwistor.dirac_iff`: the first two components one hand, the last two the other) the tensor bilinear
+  NEGATIVE only for the two models built here (spinors glued on sites, and on links), not for the Dirac spinor line. Tom, the same day: "there is somethig there", "chase this its there"; the line continues through the two hands: the tree's `RH.FractalFabric.charge` is the lattice `F ∧ F`, `charge_le` the inequality between the two hands, and the cheapest clog (`clog_limit`, cost `→ π²` with charge an odd multiple of `2π²`) a field of topological charge one half that becomes one-handed in the limit. In the tree's chiral basis (`RH.DiracTwistor.dirac_iff`: the first two components one hand, the last two the other) the tensor bilinear
   `ψ†σ_μνψ` is `η^a_μν n_L^a + η̄^a_μν n_R^a` ('t Hooft's symbols): the six plaquette planes split 3 + 3, the self-dual ones carry the Hopf rotor of the left hand and the
   anti-self-dual ones that of the right, and both phases drop out, as in `RH.DiracTwistor.hopf`. *Glued on sites* through it, the model is two O(3) models on `ℤ⁴`. In 2D
   each has the gap at every coupling (`RH.RotorGap.rotorGap2D`, `spinor_sheet_gap`); in four dimensions an O(3) model orders at weak coupling with massless spin waves
