@@ -1,3 +1,6 @@
+-- module Vendor/Whole/Dec29/GLnGalois/SatoTate.lean 95b6009e671dbd48
+-- module Vendor/Whole/Dec29/GLnWaves/Eigenform.lean 54d8d904b7b90616
+-- module Vendor/Whole/Dec29/GLnWaves/Join.lean 1ea02478fabe47e0
 -- module Vendor/Whole/Dec14/FabricEntropy/FabricEntropy.lean 2d7c79bc92e5e550
 -- module Vendor/Whole/Dec14/HeckeAngleLaw/HeckeAngleLaw.lean 026d6fe8cbd8c369
 -- module Vendor/Whole/Dec14/PrimonAverage/PrimonAverage.lean ac3f275a4b14bd08
@@ -213,3 +216,8 @@
 'RH.GravityLaw.GaussErgodic.gauss_kuzmin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.LadderBridge.hyG_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 memguard: lowest available 14009 MB, largest Lean process 5979 MB, 7 s compiling, done
+'RH.GLnWaves.isEigenform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnWaves.ramanujan_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnWaves.waveZerosOnLine_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.satoTate_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnWaves.completed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

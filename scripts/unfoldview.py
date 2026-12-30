@@ -178,8 +178,8 @@ table.cd th{{color:var(--muted);font-weight:600}}
   (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Ramanujan.lean">mean_departure</a>): −1/6 on the second shell and 1/9 on the third (ratio_two_three). τ(n) is Ramanujan's, the coefficients of
   Δ; σ₃(n) counts the shell, 240σ₃(n) vectors. The ratio is multiplicative (ratio_mul) and tends to zero (ratio_tendsto, from Hecke's bound), so the far shells
   look round from every side. At a prime p it is the decay per step of a Hecke step of degree p³ + 1, Δ's eigenvalue over E₄'s. Ramanujan's conjecture
-  for τ says exactly that every view of the shell p is round to within that step's time dilation (ramanujan_iff_view). Deligne proved the conjecture; that
-  proof is not in Lean here. Turn the view: the bars move, and their ratios do not.</p>
+  for τ says exactly that every view of the shell p is round to within that step's time dilation (ramanujan_iff_view). Deligne proved the conjecture, and
+  the bound is now proved here at every prime p ≥ 5, in two halves that wait only on one Lean environment: <a href="tau.html">the τ page</a>. Turn the view: the bars move, and their ratios do not.</p>
   <p class="lede">The sixth power is the next freedom, and it has two parts. On the shell of norm 2n its mean differs from round by
   τ(n)/(n⁴σ₃(n)) · X + a(n)/(n⁶σ₃(n)) · Y, two numbers per view (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Sixth.lean">mean_six</a>). a(n) are the
   coefficients of ΔE₄, the one cusp form of weight 16: 1, 216, −3348 (aQ_values), and a(n) = Σ τ(i)·|S_(n−i)|, Ramanujan's τ against E₈'s own shell counts, ΔE₄ =

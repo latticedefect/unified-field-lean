@@ -1,3 +1,16 @@
+-- module Vendor/Whole/Dec29/CentreDuality/Duality.lean 1ab736d2b3f02102
+-- module Vendor/Whole/Dec29/CentreDuality/SoftHard.lean 2d5f2b596d98c0c0
+-- module Vendor/Whole/Dec29/ColourMorph/HeldGap.lean c77013c3a0b5261c
+-- module Vendor/Whole/Dec29/ColourMorph/Lattice.lean 40736111039357ce
+-- module Vendor/Whole/Dec29/DiracHands/ClogHand.lean d6cbe2e76e8d11b9
+-- module Vendor/Whole/Dec29/DiracHands/RestClog.lean ff45e10735e1bf09
+-- module Vendor/Whole/Dec29/DiracHands/RestFar.lean 73951905d87fb84f
+-- module Vendor/Whole/Dec29/KerrClog/KerrClog.lean db302b829623d478
+-- module Vendor/Whole/Dec29/SU3Floor/Centre.lean afd34b4f01836576
+-- module Vendor/Whole/Dec29/SU3Floor/Floor.lean e59d71182a1bdf4d
+-- module Vendor/Whole/Dec29/SU3Floor/Odd.lean 42e3db15de63dfed
+-- module Vendor/Whole/Dec29/SU3Floor/Strip.lean f1548352cfc6d541
+-- module Vendor/Whole/Dec29/TwistedTorus/Gap.lean 17ae4d4c28c62116
 -- module Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean df07fea54268e6c5
 -- module Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean 9bd0f40ec81a9e3f
 -- module Vendor/Whole/Dec23/OneBox/BoxFlux.lean e7c30be11f3c3d43
@@ -250,3 +263,25 @@
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
 memguard: lowest available 13152 MB, largest Lean process 5969 MB, 3 s compiling, done
+'RH.SU3Floor.uniformGap_three_twentieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.uniformGap_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.trace_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.re_trace_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourMorph.gap_held' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourMorph.gap_held_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourMorph.morph_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTorus.twisted_torus_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CentreDuality.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CentreDuality.twisted_hard_le_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogLimit.cheapest_one_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.recede_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrClog.pull_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrClog.kturn_kerr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.smallBox_three_twentieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.smallBox_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.noZeros_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.noZeros_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourMorph.morph_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.exists_rest_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.restPrice_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.rest_area' depends on axioms: [propext, Classical.choice, Quot.sound]

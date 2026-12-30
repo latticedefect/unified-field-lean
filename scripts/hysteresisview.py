@@ -121,10 +121,9 @@ BODY = r'''
 </section>
 
 <section id="open-s">
-  <h2>What is missing</h2>
+  <h2>The band is empty, and what is missing</h2>
+  <p class="lede"><b>No eigenvalue sits in the band.</b> For the networks that is Ramanujan's bound, a theorem of the tree at every prime level ({{every_level_root}}). On the ladder it is the Riemann hypothesis, also a theorem. This page proves where the band is and what it does; those two proofs stand elsewhere in the tree.</p>
   <ul class="open">
-    <li><b>The bounds themselves.</b> That no eigenvalue sits in the band is Ramanujan's bound for the network, a theorem of the tree at every prime level ({{every_level_root}}), and the Riemann
-    hypothesis on the ladder. This page proves where the band is and what it does, not that it is empty.</li>
     <li><b>Motion.</b> The dynamics of the jump and the motion through the loop are not here, and neither are holes that are not spherical.</li>
     <li><b>The coupling on the rungs.</b> The quartic coupling B of the theory on S³ separates the transition (m = B/4) from the birth of the large holes (m = B/2), in HawkingPage's
     transition_windows. It is not put on the rungs.</li>

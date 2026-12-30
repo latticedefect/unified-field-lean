@@ -1,3 +1,4 @@
+-- module Vendor/Whole/Dec29/GLnWaves/Join.lean 1ea02478fabe47e0
 -- module Vendor/Whole/Dec23/ChemicalPotential/ChargedGas.lean 8d82829bbfbe19a2
 -- module Vendor/Whole/Dec24/DensityFunctional/EllipticPresentation.lean 76ec0156a9c209cd
 -- module Vendor/Whole/Dec24/DensityFunctional/HohenbergKohn.lean f476bafb9f7f1725
@@ -274,3 +275,4 @@
 'RH.StrongBSD.bsdQuotient_eq_of_den' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.StrongBSD.exists_densities' depends on axioms: [propext, Classical.choice, Quot.sound]
 memguard: lowest available 14756 MB, largest Lean process 14681 MB, 14 s compiling, done
+'RH.GLnWaves.ramanujan_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -948,7 +948,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   loops of 2 and 3, a loop of p wound k times weighing log p · p<sup>−k/2</sup> cos(kτ log p). A certificate for level 4 adds loops of 2 and 3
   beyond the level (8, 16, … and 9, 27, …) with any weights, and a multiple of the photon kernel, so that one explicit function of τ is
   nonnegative; the same certificate would give the widening step at n = 3 by itself, without the proof of the Riemann hypothesis that has since closed <span class="mono">widen_core_ge_three</span>.
-  Whether such weights exist is open, and no run has been made.</p>
+  Whether such weights exist was not tried, and nothing waits on it now that the Riemann hypothesis is proved.</p>
   <div class="card facts" id="wl-facts" style="margin-bottom:14px"></div>
   <div class="chart"><h4>The level-3 kernel, piece by piece</h4><div class="cap" id="wl-cap"></div><div id="c-wl"></div>
     <div class="legend"><span><span class="sw" style="background:var(--ink);height:3px"></span>E₃, the kernel</span><span><span class="sw" style="background:var(--muted)"></span>k(τ), the archimedean kernel</span><span><span class="sw" style="background:var(--c1)"></span>the Euler term of 2 (rung 3)</span><span><span class="sw" style="background:var(--c2)"></span>the Euler term of 3 (rung 4)</span><span><span class="chip" style="background:var(--div-neg);opacity:.35"></span>E₃ &lt; 0</span></div></div>
@@ -1009,7 +1009,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   at the reach of the windows below it, where their autocorrelation is zero. So the step from level n to n + 1 is a dilation by the ratio of two
   touch angles, log(n + 1)/log n, and RH is the statement that what is left after the stretch is never negative. As E8's shells: the touch equation
   (√p/2) cosh τ = (p + 1)/4 on rung p + 1 turns σ₃(p) = 1 + p³ into e<sup>3τ</sup> · 2cosh 3τ, a cubic in x = 2cosh τ, so the shell of E8 at a
-  prime p holds 240 times that many vectors. No door applies the shell statements; the step statements say RH again, with the step as the open input.</p>
+  prime p holds 240 times that many vectors. No door applies the shell statements; the step statements say RH again, and with RH proved the step holds at every level.</p>
   <div class="card facts" id="touch-facts" style="margin-bottom:14px"></div>
   <div class="card stick"><div class="controls">
     <div class="ctl"><label for="tsn">n = <b id="tsnv"></b>: the step from level n to n + 1, on rung n + 1</label><input id="tsn" type="range" min="2" max="40" step="1" value="7"></div>
@@ -1101,7 +1101,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   Δ = 4 log Z(n, w) − log Z(2n, 2w) joins four copies into the torus of twice the side; everything proportional to the area cancels in Δ.
   The Lean recursion: if Δ ≤ 2⁻¹⁰ at one box, doubling the box at most squares it (times 64), so it falls doubly exponentially, and the second
   eigenvalue stays below e<sup>−log 2 / n</sup> times the first at every doubled volume. That is a gap from one number at one box. Its inputs are
-  hypotheses there, and for Yang–Mills they are open. Below, the same quantities are computed exactly on a stand-in, the two-dimensional Ising
+  hypotheses there. For Yang–Mills in four dimensions the tree's own form of that one box is proved for SU(2) up to β = 11/25, for SU(3) up to 3/20 and for every SU(N) with N ≥ 4 up to 1/6, and is open at weak
+  coupling (<a href="yangmills.html">the Yang–Mills page</a>). Below, the same quantities are computed exactly on a stand-in, the two-dimensional Ising
   model on a torus above its critical temperature.</p>
   <div class="card facts" id="yt-facts" style="margin-bottom:14px"></div>
   <div class="card" style="margin-bottom:14px"><div class="controls">

@@ -1,0 +1,18 @@
+-- written by scripts/closed_by.py --check: `closed <statement> <the theorem that proves it>`, same type in Lean, standard axioms only
+closed RH.Door1.ghost_approx RH.SorryFill.Door1.ghost_approx
+closed RH.Door1.noNegPlane_step RH.SorryFill.Door1.noNegPlane_step
+closed RH.Door2.kreinRep_of_rh RH.SorryFill.Door2.kreinRep_of_rh
+closed RH.Door2.photonFree_two_three RH.SorryFill.Door2.photonFree_two_three
+closed RH.Door3.H_zero RH.SorryFill.Door3.H_zero
+closed RH.Door3.realRooted_near_zero RH.SorryFill.Door3.realRooted_near_zero
+closed RH.Door4.mertensSqrt_of_rh RH.PrimeErrors.mertensSqrt_of_thesisRH
+closed RH.Door4.rh_of_hankel_moment_posSemidef RH.SorryFill.Door4.rh_of_hankel_moment_posSemidef
+closed RH.Ghost.negExists_level RH.SorryFill.Ghost.negExists_level
+closed RH.Plans.Hammer.WidenCoreHammer.hole RH.SorryFill.WidenCoreHammer.hole
+closed RH.Plans.Hammer.WidenCoreHammer.hole_two RH.SorryFill.WidenCoreHammer.hole_two
+closed RiemannHypothesis.explicit_formula_windows_weighted RH.SorryFill.ExplicitFormula.explicit_formula_windows_weighted
+closed RiemannHypothesis.exists_window_weilForm_neg RH.SorryFill.Knife.exists_window_weilForm_neg
+closed RiemannHypothesis.exists_window_weilForm_neg_recentered RH.SorryFill.Knife.exists_window_weilForm_neg_recentered
+closed RiemannHypothesis.TowerLimitClosed.atomic_zero_side RH.SorryFill.TowerLimitClosed.atomic_zero_side
+closed YMClosure.LeeYangNSpinFull.ruelle_polydisc_bound RH.SorryFill.LeeYang.ruelle_polydisc_bound
+closed RH.Thesis.CC.Open.photonFree_lt_two RH.SorryFill.ConnesConsani.photonFree_lt_two

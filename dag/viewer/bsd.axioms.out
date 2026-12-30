@@ -1,3 +1,6 @@
+-- module Vendor/Whole/Dec29/StrongBSD/CasselsTate.lean 74a34776c350719d
+-- module Vendor/Whole/Dec29/StrongBSD/Curve.lean 067372da4f3bf5e8
+-- module Vendor/Whole/Dec29/StrongBSD/ShaDensities.lean dcd676b00c7648fb
 'RH.DensityFunctional.weakBSD_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DensityFunctional.order_curveL_eq_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BsdRank.order_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -27,3 +30,6 @@
 'RH.BsdRank.graphPositive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BsdRank.quotInf_balancedInf_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 memguard: lowest available 9989 MB, largest Lean process 12001 MB, 248 s compiling, done
+'RH.StrongBSD.sha_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.StrongBSD.sha_card_eq_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.StrongBSD.sha_from_lseries' depends on axioms: [propext, Classical.choice, Quot.sound]

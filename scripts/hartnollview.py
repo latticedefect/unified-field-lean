@@ -20,7 +20,8 @@ import spacedraw as D, hartnollfigs as F   # the drawing helpers; the pictures o
 from dec25view import need
 
 W = N.W
-CITED = [('Dec24/GravityLaw/BianchiNine/Walls', ['walls_betaOf', 'reflect_curvWall']), ('Dec24/GravityLaw/BianchiTwo/Bounce', ['bounce_law']), ('Dec24/GravityLaw/BianchiTwo', ['bkl_is_taub_transition']),
+CITED = [('Dec29/GLnWaves/Eigenform', ['isEigenform']), ('Dec29/GLnWaves/Join', ['completed_eq', 'ramanujan_of_gln', 'waveZerosOnLine_of_gln']), ('Dec29/GLnGalois/SatoTate', ['satoTate_of_gln']),
+         ('Dec24/GravityLaw/BianchiNine/Walls', ['walls_betaOf', 'reflect_curvWall']), ('Dec24/GravityLaw/BianchiTwo/Bounce', ['bounce_law']), ('Dec24/GravityLaw/BianchiTwo', ['bkl_is_taub_transition']),
          ('Dec24/GravityLaw/CoverJoins', ['coverOp_eq_heckeOp']), ('Dec24/GravityLaw/CoverSum', ['cover_count']), ('Dec24/GravityLaw/Root/Path', ['RootI']), ('Dec24/GravityLaw/BianchiNine', ['table_of_bianchiNine']), ('Dec24/GravityLaw/GaussErgodic', ['billiard_ergodic']),
          ('Dec21/BilliardBound/EnergyBound', ['energy_bound']), ('Dec21/BilliardBound/WaveDoor', ['wave_on_half_line']), ('Dec21/BilliardBound/Existence', ['exists_wave']),
          ('Dec21/BilliardBound/HeckeWave', ['exists_hecke_wave']), ('Dec21/BilliardBound/HeckeSymm', ['heckeOp_symm']), ('Dec24/GravityLaw/WeylLaw/OnTable', ['table_weyl_law']),
@@ -177,7 +178,7 @@ __STORY__
   <p class="lede">What would complete it, and where each piece goes: Ramanujan–Petersson and the zeros on the centre line extend the L-functions; Lindenstrauss's limit, with no-escape (proved), extends the
   classical billiard to quantum unique ergodicity; the continuum core extends the many points. Three inputs that were open on 24 December are proved: no escape, the edge of the strip, and the symmetric
   square entire.</p>
-  <p class="not">Four inputs stay open: Ramanujan–Petersson for the waves, the zeros of their L-functions on the centre line, Lindenstrauss's limit of the densities (the classical limit), and the continuum
+  <p class="not">Four inputs stay open in the tree: Ramanujan–Petersson for the waves, the zeros of their L-functions on the centre line, Lindenstrauss's limit of the densities (the classical limit), and the continuum
   past N points. The waves drawn here are not computed in Lean: their spectral parameters and coefficients are the LMFDB's rigorous ones (scripts/data/lmfdb_maass_level1_odd.json), and |a(p)| ≤ 2 at the
   primes below 100 is Ramanujan–Petersson as numbers, not a proof.</p>
 </section>
@@ -266,7 +267,8 @@ __STORY__
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>Root I with nothing left open.</b> Three of its four open inputs are about the waves: Ramanujan–Petersson for every odd Hecke wave; the zeros of their L-functions on the centre line;
+    <li><b>Root I with nothing left open.</b> Three of its four open inputs are about the waves. The first two, Ramanujan–Petersson for every odd Hecke wave and the zeros of their L-functions on the centre line, follow from one theorem on Maass forms in the repository constantterm/gln. The billiard's waves are proved to be its forms ({{isEigenform}}), with the same completed L-function
+    ({{completed_eq}}); the theorem itself is taken as two named hypotheses, since its 129,496 files are not compiled here ({{ramanujan_of_gln}}, {{waveZerosOnLine_of_gln}}). On the same source every wave obeys the Sato–Tate law ({{satoTate_of_gln}}). The third is
     Lindenstrauss's theorem that the densities tend to the area, which with Soundararajan's no-escape (proved) gives quantum unique ergodicity. The fourth is the continuum of points, below. And no single
     statement in the shape of OpenAI's JointExistence is written for the 45 clauses to prove.</li>
     <li><b>Past one point.</b> N coupled points have a unitary evolution that decouples at the singularity, for every finite N. The linear Gowdy lattice has no signal outside the light cone of the

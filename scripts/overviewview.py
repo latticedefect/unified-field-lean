@@ -234,7 +234,8 @@ def md(t):
 
     def link(m):
         u = m.group(2)
-        u = u[len(SITE):] if u.startswith(SITE) else u if u.startswith(('http', '#')) else '../../' + u
+        # a README anchor is a section of this page when it has one, and the README itself when it does not
+        u = {'#where-it-stands': '#stands', '#milestones': '#milestones'}.get(u, '../../README.md' + u) if u.startswith('#') else u[len(SITE):] if u.startswith(SITE) else u if u.startswith('http') else '../../' + u
         return f'<a href="{u}">{m.group(1)}</a>'
     return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, t)
 
@@ -418,30 +419,27 @@ __STANDS__
 
 <section id="new"><h2>Newest: 29 December</h2>
 <div class="card">
-  <p style="margin-top:0"><b><code>τ</code>'s tower over every <code>𝔽_{pⁿ}</code> is a theorem at every prime <code>p ≥ 5</code></b>, from point counts and class
-  numbers alone (<code>RH.TowerShape.towerLefschetz</code>), and with Weil II on the surface <code>4A³ + 27B² ≠ 0</code> it gives <b>Deligne's bound
-  <code>|τ(p)| ≤ 2p^{11/2}</code></b>, in two proved halves joined at the tower identity (<code>RH.RamanujanTau.deligneBound_of_towerLefschetz</code>);
-  each step is recomputed on <a href="tau.html">the τ page</a>.
-  <b>The Eichler–Selberg trace formula for <code>τ</code> holds at every prime</b>, by Popa and Zagier's Hecke element on
-  <code>Δ</code>'s period polynomials, and with it <code>τ</code>'s first floor at every <code>p ≥ 5</code> (<code>RH.EichlerSelberg.eichlerSelberg12</code>,
-  <code>towerOne</code>). <b>On the fractal fabric the SU(2) flux string is the parity of the clogs</b>, its cost growing with its area at every coupling
-  (<code>RH.ClogString.string_is_parity</code>, <code>string_area</code>). <b>A qubit circuit has a price in the prices of the proof of the Riemann
-  hypothesis</b>: one-qubit gates are free and <code>m</code> Bell pairs cost exactly <code>m</code> wires (<code>RH.CircuitPrice.Pairs.price_bells</code>).
-  <b>Over the even unimodular lattices of rank 24 the throat is smallest exactly at Leech</b> (<code>RH.ThroatNodes.lat_throat_minimal_iff_leech</code>).
-  <b>Deuring's count by trace is a theorem at every prime <code>p ≥ 5</code></b>: <code>(p − 1)/2 · H(4p − t²)</code> curves over <code>𝔽_p</code> have trace <code>t</code>,
-  the Kronecker–Hurwitz relation <code>Σ H(4p − t²) = 2p</code> follows, and from counting curves alone so does the Eichler–Selberg trace formula in weights 4 and 6
-  (<code>RH.DeuringCount.deuringCount_proved</code>, <code>lefschetzSum_eq_classSum_proved</code>).
-  <b>The SU(2) lattice gap holds up to <code>β = 11/25</code> in every volume</b> (<code>RH.PatchWide.uniformGap_wide</code>), and below <code>11/25</code> the boxes' partition functions have no
-  zeros near the real couplings (<code>RH.GapToStrip.noZeros_su2</code>); for every SU(N) there are none for <code>|Re β| &lt; 1/18</code> (<code>RH.GapStrip.noZeros_base</code>).
-  <b>Ghys's theorem for the billiard</b>: a closed orbit links the trefoil by its first era less its second plus its third (<code>RH.GhysLink.ghys</code>, <code>RH.EraKnot.era_knot</code>),
-  and a Collatz pattern is such an orbit.
-  <b>Formal Conjectures' Riemann hypothesis, GRH on the whole line, weak Birch and Swinnerton-Dyer, Hall, Hooley's hypothesis and Mills' theorem hold as they state them</b>,
-  and their Li and Weil criteria are doors that do not use the proof of the Riemann hypothesis (<code>RH.FormalConjectures.li_criterion_door</code>,
-  <code>weil_positivity_criterion_door</code>).
-  <b>(11.2) is a theorem</b>: at every point of the amplituhedron the dual twistors flip exactly <code>k</code> times (<code>RH.AmplituhedronParity.consecutiveFlips</code>).
-  <b>Lean's kernel checks that every number up to a million reaches 1</b>, so no nontrivial Collatz cycle has fewer than 2966 odd steps
-  (<code>RH.CollatzWindow.verified_million</code>, <code>cycles_million</code>).</p>
-  <p style="margin-bottom:0"><a href="notebook.html">Each has a dated entry in the notebook</a> · <a href="dec28.html">27 and 28 December, drawn with their theorems</a> · <a href="tau.html">Ramanujan's τ, drawn with its theorems</a></p>
+  <p style="margin-top:0"><b>Closed that day.</b> The full table, before and after, with pictures, is on <a href="dec29.html">the page for 29 December</a>.</p>
+  <ul>
+    <li><b>The mass gap on the four-dimensional lattice reaches further, in every volume</b>: SU(2) to <code>β = 11/25</code>, SU(3) to <code>3/20</code>, every SU(N) with <code>N ≥ 4</code> to <code>1/6</code>
+      (<code>RH.PatchWide.uniformGap_wide</code>, <code>RH.SU3Floor.uniformGap_three_twentieths</code>, <code>uniformGap_sixth</code>).</li>
+    <li><b><code>τ</code>'s tower over every <code>𝔽_{pⁿ}</code> is a theorem at every prime <code>p ≥ 5</code></b>, from point counts and class numbers alone (<code>RH.TowerShape.towerLefschetz</code>). With Weil II on the
+      surface <code>4A³ + 27B² ≠ 0</code> it gives <b>Deligne's bound <code>|τ(p)| ≤ 2p^{11/2}</code></b>, in two proved halves joined at the tower identity (<code>RH.RamanujanTau.deligneBound_of_towerLefschetz</code>).
+      On the way: Deuring's count of curves by trace, and Eichler–Selberg for <code>τ(n)</code> at every <code>n</code> (<code>RH.DeuringCount.deuringCount_proved</code>, <code>RH.EichlerSelbergLevel.tau_level</code>).
+      Each step is recomputed on <a href="tau.html">the τ page</a>.</li>
+    <li><b>The Riemann hypothesis and Lang–Weil for every smooth proper variety over a finite field</b>, from AxiomMath's Weil conjectures (<code>RH.WeilRH.riemannHypothesis</code>, <code>langWeil</code>).</li>
+    <li><b>'t Hooft's duality for SU(2)</b>, at every coupling: the electric flux is a trace (<code>RH.CentreDuality.duality</code>). <b>The cheapest clog costs <code>π²</code></b> as the block grows
+      (<code>RH.ClogLimit.clog_limit</code>), and the SU(2) flux string on the fabric is the parity of the clogs (<code>RH.ClogString.string_is_parity</code>).</li>
+    <li><b>A closed orbit of the billiard links the trefoil</b> by its first era less its second plus its third (<code>RH.GhysLink.ghys</code>), and a Collatz loop is such an orbit. The kernel checks that every number up to a
+      million reaches 1, so no nontrivial Collatz loop has fewer than 2966 odd steps (<code>RH.CollatzWindow.verified_million</code>, <code>cycles_million</code>).</li>
+    <li><b>Over the even unimodular lattices of rank 24 the throat is smallest exactly at Leech</b> (<code>RH.ThroatNodes.lat_throat_minimal_iff_leech</code>).
+      At every point of the amplituhedron the dual twistors flip exactly <code>k</code> times (<code>RH.AmplituhedronParity.consecutiveFlips</code>).</li>
+    <li><b>A qubit circuit has a price</b> in the prices of the proof of the Riemann hypothesis: one-qubit gates are free and <code>m</code> Bell pairs cost exactly <code>m</code> wires
+      (<code>RH.CircuitPrice.Pairs.price_bells</code>).</li>
+    <li><b>Formal Conjectures' Riemann hypothesis, GRH on the whole line, weak Birch and Swinnerton-Dyer, Hall, Hooley's hypothesis and Mills' theorem</b> hold as they state them, and their Li and Weil criteria are doors that
+      do not use the proof of the Riemann hypothesis (<code>RH.FormalConjectures.li_criterion_door</code>, <code>weil_positivity_criterion_door</code>).</li>
+  </ul>
+  <p style="margin-bottom:0"><a href="dec29.html">29 December, drawn with its theorems</a> · <a href="tau.html">τ, recomputed in your browser</a> · <a href="notebook.html">every pass, in the notebook</a> · <a href="dec28.html">27 and 28 December</a></p>
 </div></section>
 
 <section id="pages"><h2>Every page</h2>

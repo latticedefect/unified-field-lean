@@ -455,6 +455,9 @@ def main():
         pass
 
     by = {r['name']: r for r in R}
+    # a statement whose file still has `sorry` and which the tree proves under another name is shown as closed, with that theorem (Lean's check: scripts/closed_by.py)
+    import closed_by
+    CB = {a: b for a, b in closed_by.closed().items() if a in by and by[a]['open'] and b in by and not by[b]['open'] and not by[b]['reaches_open']}
     # intake theorems (dag/intake_graph.jsonl, written by scripts/intake_graph.py): proved in Lean from intake/, not frozen
     ipath = P('dag', 'intake_graph.jsonl')
     IG = sorted((x for x in read_jsonl(ipath) if x['name'] not in by), key=lambda x: x['name']) if os.path.exists(ipath) else []
@@ -477,9 +480,9 @@ def main():
         en, route = prose_of(y.get('statement', ''))
         nodes.append({
             'n': n, 'ns': g['namespace'], 'm': mod, 'f': tf, 's': sf,
-            'o': r['open'], 'd': r['door'], 'e': r['equiv'], 'l': r['live'],
+            'o': r['open'] and n not in CB, 'cb': [idx[CB[n]]] if n in CB else [], 'wo': closed_by.WHY_OPEN.get(n, ''), 'pr': ix(a for a in r['reaches_open'] if a in CB and a != n), 'd': r['door'], 'e': r['equiv'], 'l': r['live'],
             'h': r['hyps'], 'c': r['concl'],
-            'ro': ix(r['reaches_open']), 'ub': ix(r['used_by_doors']),
+            'ro': ix(a for a in r['reaches_open'] if a not in CB), 'ub': ix(r['used_by_doors']),
             'dp': ix(g['deps']), 'tw': ix(g['twins']), 'df': g['defs'],
             'ar': area_of(g['namespace'], mod), 'en': en, 'rt': route, 'ti': y.get('tier', ''), 'bp': y.get('blueprint', ''), 'src': y.get('source', ''),
             'sc': scope_of(n, r['hyps'], r['concl']),
@@ -501,7 +504,7 @@ def main():
         nodes.append({
             'n': x['name'], 'ns': x['namespace'], 'm': x['module'], 'f': x['source'], 's': '',
             'o': x['open'], 'd': x['door'], 'e': x['equiv'], 'l': False, 'h': x['hyps'], 'c': x['concl'],
-            'ro': ix(x['reaches_open']), 'ub': ix(ub_of.get(x['name'], [])),
+            'ro': ix(a for a in x['reaches_open'] if a not in CB), 'pr': ix(a for a in x['reaches_open'] if a in CB), 'ub': ix(ub_of.get(x['name'], [])),
             'dp': ix(x['deps'] + x['intake_deps']), 'tw': ix(x['twins']), 'df': [],
             'ar': area_of(x['namespace']), 'en': '', 'rt': '', 'ti': 'intake', 'bp': '', 'src': '',
             'it': 1, 'ax': x['axioms'], 'sc': scope_of(x['name'], x['hyps'], x['concl']),
@@ -510,7 +513,7 @@ def main():
     sealed_nodes = nodes[:len(by)]
     data = {'areas': AREAS + [OTHER], 'nodes': nodes, 'root': 'RH.riemann_hypothesis',
             'counts': {'statements': len(by), 'intake': len(IG), 'edges': sum(len(x['dp']) for x in nodes),
-                       'doors': sum(1 for x in sealed_nodes if x['d']), 'open': sum(1 for x in sealed_nodes if x['o']),
+                       'doors': sum(1 for x in sealed_nodes if x['d']), 'open': sum(1 for x in sealed_nodes if x['o']), 'closed_since': len(CB),
                        'intake_doors': sum(1 for x in IG if x['door'])}}
     for x in nodes:   # the page carries the area as an index into data.areas
         x['ar'] = data['areas'].index(x['ar'])
@@ -711,7 +714,7 @@ svg .nd .arbar{stroke:none}
 <script>
 'use strict';
 const D = JSON.parse(document.getElementById('data').textContent);
-const DEF = {s:'', o:false, d:false, e:false, l:false, h:null, c:'', ro:null, ub:null, dp:null, tw:null, df:null, en:'', rt:'', ti:'', bp:'', src:'', sc:''};
+const DEF = {s:'', cb:null, pr:null, wo:'', o:false, d:false, e:false, l:false, h:null, c:'', ro:null, ub:null, dp:null, tw:null, df:null, en:'', rt:'', ti:'', bp:'', src:'', sc:''};
 for (const x of D.nodes){                          // fields left out of the file: empty ones, the namespace and the path
   for (const k in DEF) if (x[k] === undefined) x[k] = DEF[k] === null ? [] : DEF[k];
   if (x.ns === undefined) x.ns = x.n.includes('.') ? x.n.slice(0, x.n.lastIndexOf('.')) : '';
@@ -809,7 +812,7 @@ function chip(i, opts){
 }
 function badges(x){
   let b = '';
-  b += x.o ? '<span class="badge b-open">open</span>' : x.it ? '<span class="badge b-intake">intake</span>' : '<span class="badge b-sealed">sealed</span>';
+  b += x.o ? '<span class="badge b-open">open</span>' : x.cb.length ? '<span class="badge b-sealed">closed</span>' : x.it ? '<span class="badge b-intake">intake</span>' : '<span class="badge b-sealed">sealed</span>';
   if (x.d) b += '<span class="badge b-door">door</span>';
   if (x.e) b += '<span class="badge b-equiv">≡ RH</span>';
   if (x.l) b += '<span class="badge b-live">live</span>';
@@ -833,7 +836,7 @@ function renderSide(){
     S.innerHTML = `<div class="sec">Details</div><p class="empty">Click any statement to see it here. Double-click (or ⌘/Ctrl-click) opens its own view.</p>
       <div class="sec">This build</div><p class="note">${D.counts.statements} frozen statements and ${D.counts.intake} intake theorems
       (${D.counts.intake_doors} intake doors), ${D.counts.edges} direct edges,
-      ${D.counts.doors} doors, ${D.counts.open} open. Status is read from Lean (<code>dag/routes.jsonl</code>, <code>dag/graph.jsonl</code>,
+      ${D.counts.doors} doors, ${D.counts.open} open; ${D.counts.closed_since} more were left open by an old file and are proved elsewhere in the tree. Status is read from Lean (<code>dag/routes.jsonl</code>, <code>dag/graph.jsonl</code>,
       <code>dag/intake_graph.jsonl</code>);
       the plain-English lines come from <code>dag/nodes.yaml</code> and carry no status.</p>` + legendHTML();
     return;
@@ -856,9 +859,10 @@ function renderSide(){
     if (x.en) h += `<div class="prose">${prose(x.en)}</div>`;
     if (x.rt) h += `<div class="note" style="margin-top:4px">Route note: ${prose(x.rt)}</div>`;
   }
-  h += `<div class="sec">Status (from Lean)</div><div class="prose">${x.o ? 'Open: its proof uses <code>sorry</code>.' : x.it ? `Intake: proved in Lean from <code>${esc(x.f)}</code>, compiled as a module, not frozen. Axioms: <code>${esc(x.ax.join(', '))}</code>.` : 'Sealed: its proof is closed.'}
+  h += `<div class="sec">Status (from Lean)</div><div class="prose">${x.o ? 'Open: its proof uses <code>sorry</code>.' + (x.wo ? ' ' + esc(x.wo) : '') : x.cb.length ? `Closed: Lean proves this statement, word for word and on the standard axioms, as ${chip(x.cb[0])}. This file still has the placeholder it was written with.` : x.it ? `Intake: proved in Lean from <code>${esc(x.f)}</code>, compiled as a module, not frozen. Axioms: <code>${esc(x.ax.join(', '))}</code>.` : 'Sealed: its proof is closed.'}
     ${x.l ? ' On the live path from <code>RH.riemann_hypothesis</code>.' : ''}
-    ${orc.length ? `<br>Its proof reaches ${orc.length} open statement${orc.length>1?'s':''}: ` + orc.map(j => chip(j)).join('') : ''}</div>`;
+    ${orc.length ? `<br>Its proof reaches ${orc.length} open statement${orc.length>1?'s':''}: ` + orc.map(j => chip(j)).join('') : ''}
+    ${x.pr.length ? `<br>Its proof as filed goes through ${x.pr.length} placeholder${x.pr.length>1?'s':''} proved since: ` + x.pr.map(j => chip(j)).join('') : ''}</div>`;
   h += `<div class="sec">Used by routes (${x.ub.length})</div>` + (x.ub.length ? x.ub.map(j => chip(j)).join('') : `<div class="empty">${x.d||x.e ? '—' : 'No route uses it (loose).'}</div>`);
   h += `<div class="sec">Direct dependencies (${deps.length})</div>` + (deps.length ? deps.map(j => chip(j) + (tw.has(j) ? '<span class="note"> via vendored copy</span>' : '')).join(' ') : '<div class="empty">None: uses no other frozen statement.</div>');
   h += `<div class="sec">Direct dependents (${rd.length})</div>` + (rd.length ? rd.map(j => chip(j)).join('') : '<div class="empty">No frozen statement uses it directly.</div>');

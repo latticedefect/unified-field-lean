@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New in Lean: 29 December</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>New in Lean: 29 December</h1>
+  <nav class="sec"><a href="#gap-s">The gap by colour</a><a href="#clog-s">The clog</a><a href="#klein-s">Klein’s quartic</a><a href="#field-s">Finite fields</a><a href="#lat-s">Lattices and knots</a><a href="#qubit-s">Qubits</a><a href="#named-s">On others’ theorems</a><a href="#open-s">Still open</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="tau.html">Ramanujan’s τ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The Kerr factor</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">Groups and geometry</a><a href="unfold.html">The doubling, the jitterbug, E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="levels.html">One motion: D from 2 to 36</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="loops.html">Loops: the determinant and its traces</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">The proof as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › By date</p><p><span class="vk vk-now">Current</span>What closed that day, before and after, with four pictures: the gap colour by colour, the turn of a clog, Klein’s quartic and a teleported qubit.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+
+<section>
+  <h2>What one day closed</h2>
+  <p class="lede">7,857 theorems went into the tree on 29 December 2026. One picture runs through them. At each step something is flipped, and what matters is what the flip costs. For a lattice of gluons the cost is a mass, for an L-function it is the distance of a zero from its line, and for a curve over a finite
+  field it is the size of a Frobenius root. That day the gluons' range grew, three counts of curves over finite fields became theorems, and Ramanujan's τ was reached from them.</p>
+  <div class="card" style="overflow-x:auto"><table class="n was"><tr><th>statement</th><th>on the 28th</th><th>now</th><th>Lean</th><th>drawn on</th></tr>
+    <tr><td>a mass gap for SU(2) in every volume</td><td>β ≤ 2/5</td><td>β ≤ 11/25</td><td><a class="mono" href="../../Vendor/Whole/Dec29/PatchWide/Gap.lean">uniformGap_wide</a></td><td><a href="yangmills.html#where-s">Yang–Mills</a></td></tr>
+    <tr><td>the same for SU(3)</td><td>β ≤ 1/14</td><td>β ≤ 3/20</td><td><a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Centre.lean">uniformGap_three_twentieths</a></td><td><a href="#gap-s">below</a></td></tr>
+    <tr><td>the same for SU(N), N ≥ 4</td><td>β ≤ 1/14</td><td>β ≤ 1/6</td><td><a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Centre.lean">uniformGap_sixth</a></td><td><a href="#gap-s">below</a></td></tr>
+    <tr><td>’t Hooft's duality for SU(2)</td><td>a hypothesis</td><td>proved, every β</td><td><a class="mono" href="../../Vendor/Whole/Dec29/CentreDuality/Duality.lean">duality</a></td><td><a href="amplituhedron.html">amplituhedron</a></td></tr>
+    <tr><td>Deuring's count of curves by trace</td><td>not in the tree</td><td>proved, every p ≥ 5</td><td><a class="mono" href="../../Vendor/Whole/Dec29/DeuringCount/DeuringClosed.lean">deuringCount_proved</a></td><td><a href="tau.html#count-s">τ</a></td></tr>
+    <tr><td>τ(n) from class numbers</td><td>not in the tree</td><td>proved, every n</td><td><a class="mono" href="../../Vendor/Whole/Dec29/EichlerSelbergLevel/TauLevel.lean">tau_level</a></td><td><a href="tau.html#es-s">τ</a></td></tr>
+    <tr><td>τ's tower over every 𝔽<sub>pⁿ</sub></td><td>a hypothesis</td><td>proved, every p ≥ 5</td><td><a class="mono" href="../../Vendor/Whole/Dec29/TowerShape/Proved.lean">towerLefschetz</a></td><td><a href="tau.html#tower-s">τ</a></td></tr>
+    <tr><td>Ramanujan's bound for τ, from the Weil side</td><td>two hypotheses</td><td>proved from the tower</td><td><a class="mono" href="../../Vendor/Whole/Dec29/RamanujanTau/Deligne.lean">ramanujan_tau_of_towerLefschetz</a></td><td><a href="tau.html#deligne-s">τ</a></td></tr>
+    <tr><td>the Riemann hypothesis for varieties over finite fields</td><td>curves, and the port of the Weil conjectures</td><td>every smooth proper one</td><td><a class="mono" href="../../Vendor/Whole/Dec29/WeilRH/WeilRH.lean">riemannHypothesis</a></td><td><a href="hodge.html">Hodge</a></td></tr>
+    <tr><td>the Jacobi tower converges to the throat</td><td>a statement</td><td>proved</td><td><a class="mono" href="../../Vendor/Whole/Dec29/JacobiThroat/JacobiThroat.lean">jacobi_throat</a></td><td><a href="kerr.html">the Kerr factor</a></td></tr>
+    <tr><td>the dual twistors flip exactly k times</td><td>a statement</td><td>proved</td><td><a class="mono" href="../../Vendor/Whole/Dec29/AmplituhedronParity/Consecutive.lean">consecutiveFlips</a></td><td><a href="amplituhedron.html">amplituhedron</a></td></tr>
+  </table></div>
+  <p class="not"><b>One bookkeeping step is left on τ.</b> The tower and the bound from it are both theorems, but they rest on two ports that define twenty of the same names, so Lean cannot load both and print the bound as one theorem. The <a href="tau.html#open-s">τ page</a> says what that takes. And the gap at weak coupling, which the Millennium problem needs, did not close.</p>
+</section>
+
+<section id="gap-s">
+  <h2>The gap, colour by colour</h2>
+  <p class="lede">On a lattice each link carries a matrix of SU(N), and six squares meet at it. When the coupling β is small the squares pull weakly, far links forget each other, and there is a mass. The range is set by how hard one square can pull. The old bound took the worst pull a matrix could give. The new one uses the centre of the group.</p>
+  <p class="lede"><b>The centre averages the pull.</b> Haar measure does not notice when a link is multiplied by an N-th root of unity. Turn the link through all N of them and the pulls add up to zero, so the first order cancels. What is left is second order, and there the mean of |tr U|² is exactly 1 for every N (<a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Centre.lean">trace_moment</a>). The gap then follows whenever 14β cosh(2β)√(1 + 36β²) &lt; N and 6β ≤ 1
+  (<a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Centre.lean">uniformGap_centre</a>): that is β ≤ 3/20 for SU(3) and β ≤ 1/6 from N = 4 on.</p>
+  <div class="controls"><label>colours N = <select id="cn" class="btn"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+  <div class="two"><div class="chart"><h4>Every trace of SU(N), and the centre</h4><div class="cap" id="trcap"></div><div id="tr"></div>
+      <div class="key"><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="3" fill="var(--s1)"/></svg>traces of matrices</span><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="var(--s2)"/></svg>the centre, N times a root of unity</span></div></div>
+    <div class="chart"><h4>The range of the gap in β</h4><div class="cap">The first part of each bar is the range on the 28th, the rest is new. The mark is where the centre's inequality alone would stop</div><div id="rng"></div></div></div>
+  <p class="lede">For SU(3) no trace has real part below −3/2, and the two other centre elements reach it (<a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Floor.lean">re_trace_ge</a>, <a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Floor.lean">plaq_centre</a>); for every odd N the floor is −N cos(π/N) (<a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Odd.lean">re_trace_ge_odd</a>). For even N the matrix −1 is in the group and the floor is all the way down, so there the floor gives nothing and only the averaging helps. SU(2) has its own proof, by the energy of two links (<a class="mono" href="../../Vendor/Whole/Dec29/PatchWide/Gap.lean">uniformGap_wide</a>).</p>
+  <p class="lede"><b>The gap is a strip.</b> Read the length of the box as a complex time. Then the gap at every volume is one strip beside the vacuum's pole that holds no other pole, exactly (<a class="mono" href="../../Vendor/Whole/Dec29/GapStrip/Time.lean">gap_iff_strip</a>). It is the same shape of statement as a zero-free strip for ζ.</p>
+  <p class="lede"><b>Weak coupling, where something was proved.</b> Hold one colour of SU(3) still and it becomes SU(2) at two thirds of the coupling (<a class="mono" href="../../Vendor/Whole/Dec29/ColourMorph/Lattice.lean">morph_end</a>); held hard enough it has a gap at every size up to β = 33/50 (<a class="mono" href="../../Vendor/Whole/Dec29/ColourMorph/HeldGap.lean">gap_held</a>), and SU(2) with a colour held has one at every β (<a class="mono" href="../../Vendor/Whole/Dec29/ColourMorph/HeldGap.lean">gap_held_two</a>). On a small torus with one unit of flux, SU(2) has a gap at every weak enough coupling, the same for every long side
+  (<a class="mono" href="../../Vendor/Whole/Dec29/TwistedTorus/Gap.lean">twisted_torus_gap</a>). Letting the colour go, and letting the small torus grow with β, are open.</p>
+</section>
+
+<section id="clog-s">
+  <h2>A clog is a turn, and its turn is a Kerr phase</h2>
+  <p class="lede">Send one unit of flux through a sheet of an SU(2) lattice and another through the sheet that crosses it. Neither can drain. What is left is a clog, and it is the thing that would make a string between quarks: the string's sign is the parity of the number of clogs (<a class="mono" href="../../Vendor/Whole/Dec29/FractalFabric/ClogString.lean">string_is_parity</a>). On blocks of growing size the cheapest one costs π² (<a class="mono" href="../../Vendor/Whole/Dec29/FractalFabric/ClogLimit.lean">clog_limit</a>). On a block of
+  any thickness clogs give the string a cost per unit of area at weak coupling (<a class="mono" href="../../Vendor/Whole/Dec29/FractalFabric/ThickClog.lean">thick_area</a>).</p>
+  <p class="lede"><b>Its shape.</b> Follow the matrix round one row of the lattice as you move away from the clog. It starts at rest, turns through half a circle, and comes to rest again. If each place multiplies tan(θ/2) by e<sup>m</sup> (<a class="mono" href="../../Vendor/Whole/Dec29/KerrClog/KerrClog.lean">kturn_step</a>), the turn is the only orbit of its law (<a class="mono" href="../../Vendor/Whole/Dec29/KerrClog/KerrClog.lean">flow_unique</a>), and it is the phase tanh y + i sech y that sits at both horizons of a spinning black hole, with rapidity
+  y = m d at distance d (<a class="mono" href="../../Vendor/Whole/Dec29/KerrClog/KerrClog.lean">kturn_kerr</a>; for every Kerr hole, <a class="mono" href="../../Vendor/Whole/Dec29/KerrPhase/KerrPhase.lean">complex_surface_gravity_rap</a>). The pull m balances the half turn shared over the l places of the sheet, cosh m − 1 = 1 − cos(π/l) (<a class="mono" href="../../Vendor/Whole/Dec29/KerrClog/KerrClog.lean">pull_balance</a>), and l·m tends to π (<a class="mono" href="../../Vendor/Whole/Dec29/KerrClog/KerrClog.lean">pull_tendsto</a>).</p>
+  <div class="controls"><label for="cl">sheet of side l = <b id="clv"></b></label> <input id="cl" type="range" min="2" max="16" step="1" value="2"> <label for="cd">walls D = <b id="cdv"></b> places away</label> <input id="cd" type="range" min="1" max="12" step="1" value="5"></div>
+  <div class="two"><div class="chart"><h4>The turn θ, place by place</h4><div class="cap">From rest to rest; the clog sits at the quarter turn</div><div id="turn"></div></div>
+    <div class="chart"><h4>The same turn as the phase of a Kerr hole</h4><div class="cap">Across, the boost tanh y. Up, the twist sech y</div><div id="phase"></div></div></div>
+  <div class="card" id="clogf" style="overflow-x:auto;margin-top:12px"></div>
+  <p class="lede" style="margin-top:12px"><b>One hand.</b> Dirac's spinor in four dimensions has a left and a right half, and they act on two kinds of plaquette plane. On large blocks the cheapest clog uses only one of them, up to any ε (<a class="mono" href="../../Vendor/Whole/Dec29/DiracHands/ClogHand.lean">cheapest_one_hand</a>). Moving the walls out lowers its price to a limit (<a class="mono" href="../../Vendor/Whole/Dec29/DiracHands/RestFar.lean">recede_tendsto</a>).</p>
+  <p class="not">The law, the phase and the pull are theorems. That the cheapest clog of the lattice turns exactly this way is computed and not proved, and so is the price of a clog between walls tending to π². The last columns of the table are those computations.</p>
+</section>
+
+<section id="klein-s">
+  <h2>Klein's quartic, and the colour group's own arithmetic</h2>
+  <p class="lede">SU(2) appears in the arithmetic of every elliptic curve: its Frobenius at p is a matrix of SU(2) up to scale. For SU(3) one needs something else. David Loeffler wrote down an automorphic form on a unitary group in three variables over ℚ(√−7), and the lattice behind it has a neighbour, the Jacobian of Klein's quartic x³y + y³z + z³x = 0. So the tree counted that curve.</p>
+  <p class="lede">If p is not 1 mod 7 the curve has exactly p + 1 points (<a class="mono" href="../../Vendor/Whole/Dec29/KleinCount/Count.lean">kleinCount_of_not_one</a>). If p is 1 mod 7, write 4p = s² + 7b²; then it has p + 1 + 3s (<a class="mono" href="../../Vendor/Whole/Dec29/KleinCount/JacobiSum.lean">kleinCount_jacobi</a>). The elliptic curve E with complex multiplication by (1 + √−7)/2 has p + 1 points at every prime that is 3, 5 or 6 mod 7 (<a class="mono" href="../../Vendor/Whole/Dec29/KleinCount/Inert.lean">aE_eq_zero_of_mod</a>), and Klein's curve is E three times over: the formula p + 1 − 3a<sub>p</sub>(E) follows from
+  Deuring's theorem for E alone, which is taken as a named hypothesis (<a class="mono" href="../../Vendor/Whole/Dec29/KleinCount/ThreeE.lean">kleinTraceIsThreeE_of_deuring</a>).</p>
+  <div class="two"><div class="chart"><h4>Points on Klein's quartic less p + 1, every prime below 200</h4><div class="cap">Dots: counted in this page. Rings: 3s from 4p = s² + 7b². The curves are Weil's bound, 6√p</div><div id="klein"></div></div>
+    <div class="card" id="kleinf" style="overflow-x:auto"></div></div>
+  <p class="lede" style="margin-top:12px"><b>What it is for.</b> Weight the primes by Wilson's weight, and Loeffler's Frobenius classes sample the law of one plaquette of the SU(3) lattice at every β (<a class="mono" href="../../Vendor/Whole/Dec29/LoefflerSU3/Wilson.lean">wilson_of_loeffler</a>). That rests on one statement which is open: that those classes are spread evenly over SU(3), the Sato–Tate law for the form.</p>
+</section>
+
+<section id="field-s">
+  <h2>Counting over finite fields</h2>
+  <p class="lede">AxiomMath's proof of the Weil conjectures finished compiling here late on the 28th. On the 29th it was used. For every smooth proper variety that stays in one piece, in every dimension, the zeros of its zeta function lie on their lines (<a class="mono" href="../../Vendor/Whole/Dec29/WeilRH/WeilRH.lean">riemannHypothesis</a>), and the number of points over each extension is what Lang and Weil said, with the Betti numbers as the constant (<a class="mono" href="../../Vendor/Whole/Dec29/WeilRH/WeilRH.lean">langWeil</a>).
+  For an elliptic curve the port's H¹ is the tree's own quadratic x² − ax + q (<a class="mono" href="../../Vendor/Whole/Dec29/WeilModel/WeilModel.lean">weil_H1_curveRoots</a>).</p>
+  <p class="lede"><b>τ, counted.</b> Sum a polynomial in the number of points over all the curves y² = x³ + Ax + B over a finite field, and Ramanujan's τ comes out (<a class="mono" href="../../Vendor/Whole/Dec29/TowerShape/Proved.lean">towerLefschetz</a>). Then Weil II on the surface 4A³ + 27B² ≠ 0 bounds it (<a class="mono" href="../../Vendor/Whole/Dec29/RamanujanTau/Deligne.lean">ramanujan_tau_of_towerLefschetz</a>). The <a href="tau.html">τ page</a> counts every curve in the browser.</p>
+  <p class="lede"><b>The networks carry modular forms.</b> At every prime level, each frequency of the step on the supersingular curves, other than the constant's, is a Frobenius trace of the Jacobian J₀(p) (<a class="mono" href="../../Vendor/Whole/Dec29/RHPhysics/BrandtFrobenius.lean">frobenius_trace_every_level</a>), and a Galois conjugate of a Hecke eigenvalue of a weight-two form of that level (<a class="mono" href="../../Vendor/Whole/Dec29/RHPhysics/BrandtHecke.lean">brandt_galois_every_level</a>).</p>
+</section>
+
+<section id="lat-s">
+  <h2>Lattices, throats and knots</h2>
+  <p class="lede"><b>The throat.</b> The state at the throat of the Kerr factor of ζ is the limit of a tower of finite matrices (<a class="mono" href="../../Vendor/Whole/Dec29/JacobiThroat/JacobiThroat.lean">jacobi_throat</a>). At rank n it dies at the rate n/2, which is exactly the width of the strip where its density has no pole (<a class="mono" href="../../Vendor/Whole/Dec29/ThroatNodes/ThroatGap.lean">gap_eq_strip</a>). Laid over the even unimodular lattices of rank 24 it is smallest at the Leech lattice and nowhere else (<a class="mono" href="../../Vendor/Whole/Dec29/ThroatNodes/ConwayLeech.lean">lat_throat_minimal_iff_leech</a>),
+  and over the code of E₈ it is the theta function of E₈ (<a class="mono" href="../../Vendor/Whole/Dec29/ThroatLattice/ThroatE8Theta.lean">throat_e8_theta</a>). Drawn on <a href="kerr.html">the Kerr factor</a>.</p>
+  <p class="lede"><b>E₈ from every side.</b> Look at a shell of E₈ from any four of its eight dimensions. Its fourth power departs from round by Ramanujan's τ, the sixth also by ΔE₄, and the eighth by all of τ, ΔE₄, ΔE₆ and ΔE₈ (<a class="mono" href="../../Vendor/Whole/Dec29/DimensionVelocity/Eighth.lean">velocity_eight</a>). Turn it yourself on <a href="unfold.html">the E₈ page</a>.</p>
+  <p class="lede"><b>Words of signs.</b> A point of the amplituhedron reads as a word of flips. Every word of 8 signs is one flip or none away from exactly one word of Hamming's code, and every word of 24 signs is at most three flips from exactly one word of Golay's (<a class="mono" href="../../Vendor/Whole/Dec29/AmplituhedronCodes/FlipTiling.lean">eight_signs</a>, <a class="mono" href="../../Vendor/Whole/Dec29/AmplituhedronCodes/FlipTiling.lean">twentyfour_signs</a>). Drawn on <a href="amplituhedron.html">the amplituhedron page</a>.</p>
+  <p class="lede"><b>Knots of the billiard.</b> Near a singularity a universe bounces, and an orbit that closes up is a knot in the three-sphere. It links the trefoil by its first era less its second plus its third (<a class="mono" href="../../Vendor/Whole/Dec29/GhysLink/Ghys.lean">ghys</a>), a number that can be read from its matrix alone, (a + d)/c − 12 s(d, c) − 3 (<a class="mono" href="../../Vendor/Whole/Dec29/DedekindSum/Formula.lean">ghys_dedekind</a>). A Collatz loop is such an orbit: with m odd steps out of K it links the trefoil
+  2m − K times (<a class="mono" href="../../Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean">collatz_cycle_link</a>), and K is never more than 2m (<a class="mono" href="../../Vendor/Whole/Dec29/CollatzWindow/Window.lean">K_le_two_m</a>). No loop other than 1 → 2 → 1 has fewer than 2966 odd steps (<a class="mono" href="../../Vendor/Whole/Dec29/CollatzWindow/Million.lean">cycles_million</a>). See <a href="hartnoll.html">Hartnoll and Yang</a> and <a href="collatz.html">the Collatz map</a>.</p>
+  <p class="lede"><b>Light that stands still.</b> On the spinning hole of a prime there is, at each latitude of the ergosphere, one direction in which light stands still. The latitude θ gives the number 2√q cos θ, and those are exactly the values Ramanujan's bound allows (<a class="mono" href="../../Vendor/Whole/Dec29/TrappedLight/TrappedWave.lean">frequency_is_light</a>, <a class="mono" href="../../Vendor/Whole/Dec29/TrappedLight/TrappedWave.lean">ray_for_each</a>).</p>
+  <p class="lede"><b>A pentagon in four.</b> A regular pentagon can be cut into four congruent pieces, each in one connected part, kernel-checked (<a class="mono" href="../../Vendor/Whole/Dec29/PentagonFour/ConnectedCut.lean">pentagon_four_connected</a>).</p>
+</section>
+
+<section id="qubit-s">
+  <h2>What a qubit circuit costs</h2>
+  <p class="lede">OpenAI's proof of the Riemann hypothesis charges prices to tensors, and a wire between two places has a price. A state of qubits is a tensor, so a circuit has a price too. A gate on one qubit is free (<a class="mono" href="../../Vendor/Whole/Dec29/CircuitPrice/Gates.lean">price_layer_le</a>). A gate on two costs at most a wire between their places (<a class="mono" href="../../Vendor/Whole/Dec29/CircuitPrice/Gates.lean">price_two_le</a>). Making a Bell pair costs exactly one wire (<a class="mono" href="../../Vendor/Whole/Dec29/CircuitPrice/Gates.lean">bell_attains</a>), and m Bell pairs cost exactly the sum
+  of their m wires (<a class="mono" href="../../Vendor/Whole/Dec29/CircuitPrice/Pairs.lean">price_bells</a>), whatever circuit makes them.</p>
+  <p class="lede"><b>Teleportation.</b> A qubit is moved to a far place with one Bell pair and four gates, along with whatever it is entangled with (<a class="mono" href="../../Vendor/Whole/Dec29/CircuitPrice/Teleport.lean">run_teleport</a>). Here the circuit runs on the eight amplitudes of three qubits: q holds the state, b and c share the pair. Read the last picture: whatever q and b show, c holds the state.</p>
+  <div class="controls"><label for="tq">the state of q: cos t |0⟩ + sin t |1⟩, t = <b id="tqv"></b></label> <input id="tq" type="range" min="-90" max="90" step="1" value="30"></div>
+  <div class="chart"><div id="tele"></div></div>
+  <p class="note">The amplitudes are the tree's: the Hadamard gate has entries ±1, so nothing is divided by √2 and states are read up to scale. The labels are q, b, c in that order.</p>
+</section>
+
+<section id="fc-s">
+  <h2>Named problems, in their own words</h2>
+  <p class="lede">Formal Conjectures is a public list of open problems written in Lean. The tree proves several exactly as they are stated there: the Riemann hypothesis for primitive Dirichlet L-functions on the whole plane (<a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/Millennium.lean">generalized_riemann_hypothesis</a>); Fermat–Catalan and Darmon–Granville, from abc (<a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/AbcProblems.lean">fermatCatalan</a>, <a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/AbcProblems.lean">darmonGranville</a>); and Mills' theorem, that some A &gt; 1 makes every ⌊A<sup>3ⁿ</sup>⌋ prime, with a least such A
+  (<a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/Mills.lean">mills_exists</a>, <a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/Mills.lean">mills_exists_least</a>). Li's criterion and Weil's are proved equivalent to the Riemann hypothesis without using its proof (<a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/CriterionDoors.lean">li_criterion_door</a>, <a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/CriterionDoors.lean">weil_positivity_criterion_door</a>).</p>
+</section>
+
+<section id="named-s">
+  <h2>Proved, on a theorem that is not compiled here</h2>
+  <p class="lede">Some proofs by others are too large to build on this machine. Their theorems enter by name, word for word, as hypotheses, and what is proved here is what follows.</p>
+  <ul class="open">
+    <li><b>constantterm/gln</b>, a Lean development of automorphic forms on GL<sub>n</sub> (129,496 files). The waves of the billiard near a singularity are its Maass forms, which is proved with no hypothesis (<a class="mono" href="../../Vendor/Whole/Dec29/GLnWaves/Eigenform.lean">isEigenform</a>). On its theorems those waves obey Ramanujan's bound (<a class="mono" href="../../Vendor/Whole/Dec29/GLnWaves/Join.lean">ramanujan_of_gln</a>), the zeros of their L-functions are on the line (<a class="mono" href="../../Vendor/Whole/Dec29/GLnWaves/Join.lean">waveZerosOnLine_of_gln</a>), and they follow the Sato–Tate law (<a class="mono" href="../../Vendor/Whole/Dec29/GLnGalois/SatoTate.lean">satoTate_of_gln</a>).
+      Weighted by Wilson's weight, their primes sample the law of one SU(2) link (<a class="mono" href="../../Vendor/Whole/Dec29/GLnGalois/LatticeParameter.lean">wilson_of_wave</a>). It also gives Deligne's representation of Δ at every ℓ (<a class="mono" href="../../Vendor/Whole/Dec29/GLnGalois/Representation.lean">deligneDelta_of_gln</a>).</li>
+    <li><b>OpenAI's strong Birch and Swinnerton-Dyer</b>, proved by them on 25 December. On it the L-function gives the order of the Tate–Shafarevich group (<a class="mono" href="../../Vendor/Whole/Dec29/StrongBSD/Curve.lean">sha_eq</a>), and with their Cassels–Tate pairing that order is a square (<a class="mono" href="../../Vendor/Whole/Dec29/StrongBSD/CasselsTate.lean">sha_card_eq_sq</a>). See <a href="bsd.html#open-s">the BSD page</a> and <a href="density.html#sbsd-s">density functionals</a>.</li>
+  </ul>
+</section>
+
+<section id="light-s">
+  <h2>Light, marked as speculative</h2>
+  <p class="not"><b>Speculative and exploratory.</b> The files on the strength of light prove mathematics about Dirac's matrices and lattices. Tying it to the measured 1/137 is a guess, and no theorem here gives that number.</p>
+  <p class="lede">Two of its theorems stand by themselves. For any matrix with a gap at zero, the energy of all its negative states in a weak field is second-order perturbation theory, summed over pairs of a full and an empty state (<a class="mono" href="../../Vendor/Whole/Dec29/SpinSlip/SeaEnergy.lean">second_order</a>). From it the one-loop running of the coupling follows from the whole of Dirac's sea (<a class="mono" href="../../Vendor/Whole/Dec29/SpinSlip/SeaRunning.lean">running_whole</a>). The files also prove what the sea cannot do: it fits every value of
+  the coupling at rest, so none follows from it (<a class="mono" href="../../Vendor/Whole/Dec29/SpinSlip/SeaValue.lean">no_value_follows</a>).</p>
+</section>
+
+<section id="open-s">
+  <h2>What is still open</h2>
+  <ul class="open">
+    <li><b>The gap at weak coupling.</b> For Wilson's theory in four dimensions, past 11/25 for SU(2), 3/20 for SU(3) and 1/6 for more colours, and with it the continuum. <a href="yangmills.html#open-s">The Yang–Mills page</a> has the forms it takes.</li>
+    <li><b>Ramanujan's bound for τ as one Lean theorem.</b> Both halves are proved; the names have to be told apart.</li>
+    <li><b>Sato–Tate on SU(3)</b> for Loeffler's form, and Deuring's theorem for the curve E in Lean.</li>
+    <li><b>The clog's price between far walls</b> tending to π², and that its turn is the Kerr phase.</li>
+    <li><b>The classical limit of the waves and the continuum of points</b>, the two inputs of <a href="hartnoll.html#open-s">quantum gravity at one point</a> that no other proof supplies.</li>
+  </ul>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>, or fewer. The words are the ones in the Lean files. The record of the day is in <a href="notebook.html">the notebook</a>.</p>
+  <div class="card"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/PatchWide/Gap.lean">uniformGap_wide</a></td><td>The mass gap of the four-dimensional SU(2) lattice theory, in every volume, for 0 ≤ β ≤ 11/25.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Centre.lean">uniformGap_three_twentieths</a></td><td>SU(3): the gap and the box for 0 ≤ β ≤ 3/20.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Centre.lean">uniformGap_sixth</a></td><td>Every SU(N) with N ≥ 4, even N included: the gap and the box for 0 ≤ β ≤ 1/6.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Centre.lean">uniformGap_centre</a></td><td>The mass gap of the four-dimensional SU(N) lattice theory, uniform in the volume, for N ≥ 2 and 6β ≤ 1 with 14 β cosh(2β) √(1 + 36β²) &lt; N.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Centre.lean">trace_moment</a></td><td>The second moment of the trace on SU(N): ∫ |tr g|² = 1, N ≥ 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Floor.lean">re_trace_ge</a></td><td>Re tr g ≥ −3/2 on SU(3). The characteristic polynomial has three roots, of modulus one (norm_root), with sum the trace and product the determinant 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Floor.lean">plaq_centre</a></td><td>The floor is reached at the centre: 1 − Re tr(ωI)/3 = 3/2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/SU3Floor/Odd.lean">re_trace_ge_odd</a></td><td>Re tr g ≥ −N cos(π/N) on SU(N), N odd.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/GapStrip/Time.lean">gap_iff_strip</a></td><td>The gap is the strip: the lattice theory has its gap in every volume exactly when one strip of positive width beside the vacuum&#x27;s pole is free of poles for every large side.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/ColourMorph/HeldGap.lean">gap_held</a></td><td>SU(3) with one colour held has a gap at every size for 0 ≤ β ≤ 33/50.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/ColourMorph/HeldGap.lean">gap_held_two</a></td><td>SU(2) with one colour held has a gap at every size and every coupling.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/ColourMorph/Lattice.lean">morph_end</a></td><td>It ends at SU(N), at the coupling β N/(N+1).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/TwistedTorus/Gap.lean">twisted_torus_gap</a></td><td>The SU(2) gap at weak coupling on a fixed twisted torus. One unit of &#x27;t Hooft flux through (ℤ/l)²: for β ≥ β₀(l) and every long side a ≥ 2L₀(l), the transfer operator has in each electric flux sector the ratio e^{−(log 2)/L₀}, whatever a and β, and on all states the ratio max (e^{−(log 2)/L₀}) (tanh (β l²)).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/CentreDuality/Duality.lean">duality</a></td><td>Tom&#x27;s duality (v2-10, thm:duality) for SU(2) on (ℤ/L)⁴: for every spatial twist m_s and electric flux k, ∑_{m_t} (−1)^{k·m_t} Z[m_s, m_t] ≥ 0, at every β ≥ 0 and every L ≥ 2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/CentreDuality/SoftHard.lean">twisted_hard_le_soft</a></td><td>For Wilson&#x27;s SU(2) on (ℤ/L)⁴ the hard twists weigh no more than the soft ones, on average, at every β ≥ 0 and L ≥ 2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/FractalFabric/ClogLimit.lean">clog_limit</a></td><td>The cheapest clog tends to π² as the block thickens.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/FractalFabric/ClogString.lean">string_is_parity</a></td><td>The string&#x27;s share is the mean of (−1) to the number of clogs.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/FractalFabric/ThickClog.lean">thick_area</a></td><td>The string costs in proportion to its area, at a price that does not grow with the thickness.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/DiracHands/ClogHand.lean">cheapest_one_hand</a></td><td>The cheapest clog has one hand, up to ε.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/DiracHands/RestFar.lean">recede_tendsto</a></td><td>The walls recede: round any place, as every wall moves out the price falls to the far price.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/KerrClog/KerrClog.lean">pull_balance</a></td><td>A boost against the half turn: cosh m − 1 = 1 − cos(π/l).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/KerrClog/KerrClog.lean">pull_tendsto</a></td><td>The pull gives π: l · m → π as the sheet grows.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/KerrClog/KerrClog.lean">cos_kturn</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/KerrClog/KerrClog.lean">kturn_kerr</a></td><td>It is the phase of a Kerr hole: the hole of mass cosh(m d) and spin 1 has rapidity m d, and its (κ + iΩ)·2r at both horizons is −cos θ + i sin θ, θ the turn.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/KerrClog/KerrClog.lean">kturn_step</a></td><td>The step: each place multiplies the half angle by e^{m}, the boost of rapidity m as a dilation.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/KerrClog/KerrClog.lean">flow_unique</a></td><td>One orbit: every turn in (0, π) that obeys the pull is the Kerr turn, centred somewhere.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/KerrClog/KerrClog.lean">twist_left</a></td><td>The twist the walls cut off: walls D places away leave 2 arctan(e^{−mD}).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/KerrPhase/KerrPhase.lean">complex_surface_gravity_rap</a></td><td>The complex surface gravity in the rapidity: at both horizons (κ + iΩ)·2r = tanh y + i sech y. The real part is the boost, the imaginary part the twist, and their squares add to one.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/TrappedLight/TrappedWave.lean">frequency_is_light</a></td><td>A Hecke frequency is a bit of light that stands still: on the hole of the step at q, at the latitude θ of its ergosurface, which is at or outside the horizon, the direction of standing still is null; and the Hecke value of that latitude is within Ramanujan&#x27;s bound.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/TrappedLight/TrappedWave.lean">ray_for_each</a></td><td>Every frequency within Ramanujan&#x27;s bound is a latitude, and no other is.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/TowerShape/Proved.lean">towerLefschetz</a></td><td>τ&#x27;s tower identity over every 𝔽_{pⁿ}, at every prime p ≥ 5.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/EichlerSelbergLevel/TauLevel.lean">tau_level</a></td><td>Eichler–Selberg for τ at every level n ≥ 1, with no hypothesis: τ(n) = −½ Σ_{t² &lt; 4n} h₁₀(t, n) H(4n − t²) − ½ Σ_{d ∣ n} min(d, n/d)¹¹ + [□]·11n⁵/12.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/DeuringCount/DeuringClosed.lean">deuringCount_proved</a></td><td>Deuring&#x27;s count by trace, at every prime p ≥ 5: the short Weierstrass models over 𝔽_p with trace t number (p − 1)/2 · H(4p − t²) for every t² &lt; 4p.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/KleinCount/Count.lean">kleinCount_of_not_one</a></td><td>The Klein quartic has p + 1 points over 𝔽_p whenever p ≢ 1 (mod 7): the Frobenius trace on H¹ is 0.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/KleinCount/JacobiSum.lean">kleinCount_jacobi</a></td><td>The Klein quartic at p ≡ 1 (mod 7): #X(𝔽_p) = p + 1 + 3s with 4p = s² + 7b², from the Jacobi sum J(χ⁴, χ).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/KleinCount/Inert.lean">aE_eq_zero_of_mod</a></td><td>a_p(E) = 0 at every prime p ≡ 3, 5, 6 (mod 7).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/KleinCount/ThreeE.lean">kleinTraceIsThreeE_of_deuring</a></td><td>Deuring for E gives the E³ statement: #X(𝔽_p) = p + 1 − 3 a_p(E) at every prime p ≡ 1 (mod 7).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/LoefflerSU3/Wilson.lean">wilson_of_loeffler</a></td><td>Loeffler&#x27;s Frobenius classes sample the one-plaquette law of SU(3) lattice gauge theory, on Sato–Tate for the form.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/RHPhysics/BrandtHecke.lean">brandt_galois_every_level</a></td><td>Every cusp eigenvalue of the Brandt step is a Galois conjugate of a weight-two Hecke eigenvalue, at every prime level (no hypothesis): for every prime p, every prime ℓ ∤ p, every eigenvalue μ of the supersingular Hecke matrix B(ℓ) on a vector of sum zero has the minimal polynomial over ℚ of an eigenvalue λ of T_ℓ on S₂(Γ₀(p)).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/RHPhysics/BrandtFrobenius.lean">frobenius_trace_every_level</a></td><td>Every cusp mode of the Brandt step is a Frobenius trace of J₀(p), at every prime level, with no hypothesis: frobenius_trace_flt with its FLT statements supplied by RH.FltInputs (as in RH.FltInputs.ramanujan_every_level).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/JacobiThroat/JacobiThroat.lean">jacobi_throat</a></td><td>jacobi_throat, the bridge file&#x27;s statement: the ground coefficient of the Jacobi tower tends to the throat coefficient ⟨ξ|U_u|ξ⟩.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/ThroatNodes/ThroatGap.lean">gap_eq_strip</a></td><td>The throat&#x27;s gap is the strip of its spectral density: at every rank n ≥ 1, the throat cosh(x)^{−n/2} dies at the rate n/2; it is the Fourier transform of |Γ(n/4 + it/2)|²; that density continues to G(z) = Γ(n/4 + iz/2)Γ(n/4 − iz/2), holomorphic on |Im z| &lt; n/2 and unbounded at z = i·n/2. Both numbers are n/2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/ThroatNodes/ConwayLeech.lean">lat_throat_minimal_iff_leech</a></td><td>The throat is minimal exactly at the Leech lattice: over an even unimodular lattice of ℝ²⁴ it equals the Leech throat, its minimum, exactly when the lattice is isometric to the Leech lattice; and then at every pair of dilations.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/ThroatLattice/ThroatE8Theta.lean">throat_e8_theta</a></td><td>The throat over the E₈ code is K⁸ times the theta function of E₈ at i(e^{2a} + e^{2b}), the four coloured crystals of RH.ColourStack at that time.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/DimensionVelocity/Eighth.lean">velocity_eight</a></td><td>The eighth power of the velocity of every view on every shell: against the round value it is τ(n)/n⁴ · X + a(n)/n⁶ · Y + b(n)/n⁷ · Z + c(n)/n⁸ · W, and X + Y + Z + W is the departure on the roots.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/AmplituhedronParity/Consecutive.lean">consecutiveFlips</a></td><td>(11.2) is a theorem. At every point Y = C · Z of the tree&#x27;s amplituhedron (C totally nonnegative of rank k, Z positive), wherever none of its terms is zero, the sequence ⟨Y Z₀ Z_{j+1} Z_{j+2} Z_{j+3}⟩, j = 0, …, n − 4, changes sign exactly k times.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/AmplituhedronCodes/FlipTiling.lean">eight_signs</a></td><td>Eight signs. Every word of 8 signs is, in its flips, a Hamming word plus at most one flip, and the Hamming word is unique.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/AmplituhedronCodes/FlipTiling.lean">twentyfour_signs</a></td><td>Twenty-four signs. Every word of 24 signs is, in its flips, a Golay word plus at most three flips, uniquely.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/GhysLink/Ghys.lean">ghys</a></td><td>Ghys&#x27;s theorem for a cycle of the billiard. Lay the three-sphere out in space from any point p that is on neither curve: Gauss&#x27;s linking number of the cycle and the trefoil is a₀ − a₁ + a₂ − … − a_{2m−1}, aᵢ the number of Kasner epochs in the i-th era.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/DedekindSum/Formula.lean">ghys_dedekind</a></td><td>The linking number of a cycle with the trefoil, from its matrix (a b; c d) alone: (a + d)/c − 12 s(d, c) − 3.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean">collatz_cycle_link</a></td><td>The orbit of a Collatz cycle links the trefoil 2m − K times.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/CollatzWindow/Window.lean">K_le_two_m</a></td><td>A cycle has at most twice as many steps as odd steps.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/CollatzWindow/Million.lean">cycles_million</a></td><td>No nontrivial cycle has at most 2965 odd steps.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/CircuitPrice/Gates.lean">price_layer_le</a></td><td>A layer of one-qubit gates whose entries are integral at v never raises a price. With every gate the Hadamard this is price_walsh_le (code_eq_layer).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/CircuitPrice/Gates.lean">price_two_le</a></td><td>A two-qubit gate whose terms are integral at v raises a price by at most the price of a wire with m letters between the sites of its two qubits.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/CircuitPrice/Gates.lean">bell_attains</a></td><td>The bound is attained. The circuit&#x27;s cost is one wire, W {σ j, σ k} · log 2, and the price of what it makes from the vacuum (price 0) is exactly that: the inequality price_le_cost is an equality here, for every price.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/CircuitPrice/Pairs.lean">price_bells</a></td><td>m Bell pairs cost exactly m one-bit wires, for every price.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/CircuitPrice/Teleport.lean">run_teleport</a></td><td>Teleportation: the unitary swap&#x27;s circuit moves any qubit q, with whatever it is entangled with, to c, using the Bell pair on b&#x27;, c.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/Mills.lean">mills_exists</a></td><td>Mills&#x27; theorem (Formal Conjectures&#x27; Mills.exists&#x27;): there is A &gt; 1 with ⌊A^{3^n}⌋ prime for every n ≥ 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/Mills.lean">mills_exists_least</a></td><td>Mills&#x27; constant exists (Formal Conjectures&#x27; Mills.exists_least): there is a least Mills number.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/AbcProblems.lean">fermatCatalan</a></td><td>The Fermat–Catalan conjecture, as Formal Conjectures states it: RH.AbcRow.fermat_catalan.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/AbcProblems.lean">darmonGranville</a></td><td>Darmon–Granville at every signature, as Formal Conjectures states it: RH.AbcRow.fermat_catalan_fixed. Their set also admits a = b = c, where the pairwise condition is empty; there a ≤ 2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/CriterionDoors.lean">li_criterion_door</a></td><td>Formal Conjectures&#x27; li_criterion as a door: neither direction uses the proof of RH.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/CriterionDoors.lean">weil_positivity_criterion_door</a></td><td>Formal Conjectures&#x27; weil_positivity_criterion as a door: neither direction uses the proof of RH.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/Millennium.lean">generalized_riemann_hypothesis</a></td><td>Formal Conjectures&#x27; GRH (GRH.generalized_riemann_hypothesis, in their words): for a primitive Dirichlet character χ, every zero of L(χ, s) that is not a trivial zero has real part ½.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/PentagonFour/ConnectedCut.lean">pentagon_four_connected</a></td><td>A regular pentagon can be cut into four congruent connected parts, each a finite union of convex polygons.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/StrongBSD/Curve.lean">sha_eq</a></td><td>|Ш| = L*(E, 1) · |E(ℚ)_tors|² / (Ω R ∏ c_p) at curveL.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/StrongBSD/CasselsTate.lean">sha_card_eq_sq</a></td><td>|Ш| = |L|² for a Lagrangian L of the Cassels–Tate pairing, with |Ш/L| = |L|: the electric and magnetic sectors.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/GLnWaves/Eigenform.lean">isEigenform</a></td><td>Every Hecke wave is an eigenform of level one in constantterm/gln&#x27;s sense, with eigenvalues λ_p/√p.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/GLnWaves/Join.lean">ramanujan_of_gln</a></td><td>Ramanujan&#x27;s bound for every wave of the billiard, on constantterm/gln&#x27;s theorem.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/GLnWaves/Join.lean">waveZerosOnLine_of_gln</a></td><td>WaveZerosOnLine, on constantterm/gln&#x27;s theorem.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/GLnGalois/SatoTate.lean">satoTate_of_gln</a></td><td>The Sato–Tate law for every wave of the billiard, on constantterm/gln&#x27;s theorems: the angles θ_p of λ_p = 2√p cos θ_p follow (2/π) sin²θ dθ, Haar measure on the conjugacy classes of SU(2).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/GLnGalois/LatticeParameter.lean">wilson_of_wave</a></td><td>On constantterm/gln&#x27;s theorems, every wave&#x27;s Frobenius elements sample Wilson&#x27;s one-link law.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/GLnGalois/Representation.lean">deligneDelta_of_gln</a></td><td>Deligne&#x27;s representation of Δ at every ℓ, on constantterm/gln&#x27;s theorems.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/SpinSlip/SeaEnergy.lean">second_order</a></td><td>The whole sea in a weak field, for any matrix W diag(e) W* + tB: its energy is that of the full states, the first order, and −t² times the sum over the pairs of a full and an empty state.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/SpinSlip/SeaRunning.lean">running_whole</a></td><td>The running of α from the energy of the whole of Dirac&#x27;s sea. For each cut P and each box n the energy of all the full states, for each volume and each t², goes down by drop P n as the field goes to nothing; as the box grows that goes to some answer P; and with the strength without the sea chosen so that the one at rest is a, the strength seen at the momentum 2m sinh(η/2) that the kick brings goes to invAlpha a η as the cut is taken away.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/SpinSlip/SeaValue.lean">no_value_follows</a></td><td>No value follows: there is no number that the value at rest has to be.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/WeilRH/WeilRH.lean">riemannHypothesis</a></td><td>The Riemann hypothesis for every smooth proper geometrically irreducible variety over a finite field. For X of dimension d over a field with q elements there are Weil multisets A i (Poincaré duality, Galois stability, integrality, the trace formula) such that every zero of every factor 1 − α q^{−s}, α ∈ A i, lies on Re s = i/2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/WeilRH/WeilRH.lean">langWeil</a></td><td>Lang–Weil for smooth proper varieties, from the Weil conjectures. For X of dimension d ≥ 1 over a field with q elements and every finite extension E of degree n, #X(E) = 1 + q^{dn} up to (Σ_{0&lt;i&lt;2d} #A i) · q^{(2d−1)n/2}.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/WeilModel/WeilModel.lean">weil_H1_curveRoots</a></td><td>The H¹ Frobenius roots of an elliptic curve over 𝔽_q are the roots of x² − a x + q. For every elliptic Weierstrass curve W over a finite field k, AxiomMath&#x27;s weil_conjectures gives the curve model W a system of Weil multisets, and in every one of them A 1 = curveRoots W. No hypothesis.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/RamanujanTau/Deligne.lean">ramanujan_tau_of_towerLefschetz</a></td><td>Ramanujan&#x27;s conjecture for τ at p ≥ 5 (Deligne) from the tower identity at p: |τ(p)| ≤ 2p^{11/2}. The tower identity is RH.TowerShape.towerLefschetz p h5 (proved, Vendor/Whole/Dec29/TowerShape/Proved.lean).</td></tr></table></div>
+</section>
+<style>table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(--muted)} table.was td:nth-child(3){font-weight:600} #tele svg{width:100%;height:auto} @media (max-width:820px){table.was{min-width:680px}}</style>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span></span><span><small>Next</small><a href="dec28.html">New in Lean: 27 and 28 December</a></span></nav>
+<footer>Generated by <span class="mono">scripts/dec29view.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/dec29.axioms.out</span>. The counts and the pictures are made in this page.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+// the page for 29 December (scripts/dec29view.py)
+const G = (el, w, h, aria, s) => { $(el).innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${s}</svg>`; };
+const g4 = v => String(+v.toPrecision(4));
+
+// ---- the traces of SU(N) and the range of the gap. The range on the centre's inequality: 14 β cosh 2β √(1 + 36β²) < N, 6β ≤ 1 (uniformGap_centre)
+const crit = n => { const f = b => 14 * b * Math.cosh(2 * b) * Math.sqrt(1 + 36 * b * b); let lo = 0, hi = 1 / 6; if (f(hi) < n) return hi; for (let i = 0; i < 60; i++){ const m = (lo + hi) / 2; f(m) < n ? lo = m : hi = m; } return lo; };
+const NOW = n => n === 2 ? 11 / 25 : n === 3 ? 3 / 20 : 1 / 6, WAS = n => n === 2 ? 2 / 5 : 1 / 14, LAB = n => n === 2 ? '11/25' : n === 3 ? '3/20' : '1/6';
+function drawTrace(){ const n = +$('cn').value, W = 460, H = 380, R = 158, cx = 236, cy = H / 2, X = x => cx + R * x / n, Y = y => cy - R * y / n;
+  let s = `<line x1="${X(-n) - 12}" x2="${X(n) + 12}" y1="${cy}" y2="${cy}" stroke="var(--line)"/><line x1="${cx}" x2="${cx}" y1="${Y(n) - 8}" y2="${Y(-n) + 8}" stroke="var(--line)"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-dasharray="3 4"/>`;
+  // phases a₁ … a_N with sum 0: a low-discrepancy walk through the torus, the same on every visit
+  const al = [.7548776662, .5698402910, .8191725134, .6710436067, .5497004779]; let lowest = n;
+  for (let k = 1; k <= 1500; k++){ let re = 0, im = 0, sum = 0; for (let j = 0; j < n - 1; j++){ const a = 2 * Math.PI * ((k * al[j]) % 1); sum += a; re += Math.cos(a); im += Math.sin(a); } re += Math.cos(sum); im -= Math.sin(sum); lowest = Math.min(lowest, re); s += `<circle cx="${X(re).toFixed(1)}" cy="${Y(im).toFixed(1)}" r="1.5" fill="var(--s1)" fill-opacity=".45"/>`; }
+  const fl = n % 2 ? -n * Math.cos(Math.PI / n) : -n;
+  s += `<line x1="${X(fl)}" x2="${X(fl)}" y1="26" y2="${H - 14}" stroke="var(--s2)" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${X(fl)}" y="18" text-anchor="${n % 2 ? 'middle' : 'start'}" font-size="12.5" fill="var(--ink)">floor ${n === 3 ? '−3/2' : g4(fl).replace('-', '−')}</text>`;
+  for (let k = 0; k < n; k++){ const a = 2 * Math.PI * k / n; s += `<circle cx="${X(n * Math.cos(a)).toFixed(1)}" cy="${Y(n * Math.sin(a)).toFixed(1)}" r="6" fill="var(--s2)" data-tip="centre element ${k}: trace ${n} e^(2πi·${k}/${n}), real part ${g4(n * Math.cos(a))}"/>`; }
+  G('tr', W, H, 'traces of SU(' + n + ') and its centre', s); $('tr').dataset.ok = lowest >= fl - 1e-9; $('trcap').textContent = `The ${n} centre elements add up to zero, so the first order of a pull averages away`;
+  const w2 = 460, rows = [2, 3, 4, 5, 6], h2 = 380, rh = 58, x = b => 66 + (w2 - 130) * b / .5; let t = '<g class="ax">';
+  for (const b of [0, .1, .2, .3, .4, .5]) t += `<line x1="${x(b)}" x2="${x(b)}" y1="20" y2="${20 + rows.length * rh}"/><text x="${x(b)}" y="${38 + rows.length * rh}" text-anchor="middle">${b}</text>`; t += `<text class="lab" x="${x(.25)}" y="${58 + rows.length * rh}" text-anchor="middle">β</text></g>`;
+  rows.forEach((m, i) => { const y = 20 + i * rh + rh / 2, c = crit(m), on = m === n; t += `<text x="58" y="${y + 4}" text-anchor="end" font-size="13" font-weight="${on ? 700 : 400}" fill="var(--ink)">SU(${m})</text>
+    <path d="M${x(0)},${y - 11}H${x(NOW(m)) - 4}q4,0 4,4v14q0,4 -4,4H${x(0)}Z" fill="var(--s1)" fill-opacity="${on ? 1 : .55}" data-tip="SU(${m}): proved for 0 ≤ β ≤ ${LAB(m)}"/><path d="M${x(0)},${y - 11}H${x(WAS(m))}v22H${x(0)}Z" fill="var(--panel,#fff)" fill-opacity=".45" data-tip="SU(${m}) on 28 December: β ≤ ${m === 2 ? '2/5' : '1/14'}"/>
+    <line x1="${x(c)}" x2="${x(c)}" y1="${y - 15}" y2="${y + 15}" stroke="var(--s2)" stroke-width="2.4" data-tip="the centre's inequality holds up to β = ${g4(c)}"/><text x="${x(NOW(m)) + 8}" y="${y + 4}" font-size="13" fill="var(--ink)">${LAB(m)}</text>`; });
+  G('rng', w2, h2, 'range of the gap by number of colours', t); $('rng').dataset.ok = crit(3) >= 3 / 20 && crit(4) >= 1 / 6; }
+$('cn').addEventListener('input', drawTrace);
+
+// ---- the clog: pull l = 2 arsinh(sin(π/2l)), kturn m d = π/2 + gd(m d), trace −tanh(m d), twist sech(m d)
+const pull = l => 2 * Math.asinh(Math.sin(Math.PI / (2 * l))), gd = x => 2 * Math.atan(Math.tanh(x / 2)), kturn = (m, d) => Math.PI / 2 + gd(m * d);
+function drawClog(){ const l = +$('cl').value, D = +$('cd').value, m = pull(l); $('clv').textContent = l; $('cdv').textContent = D;
+  const W = 460, H = 300, x = d => 44 + (W - 62) * (d + D) / (2 * D), y = t => H - 44 - (H - 68) * t / Math.PI; let s = '<g class="ax">';
+  [[0, '0'], [Math.PI / 2, 'π/2'], [Math.PI, 'π']].forEach(([v, q]) => s += `<line x1="44" x2="${W - 18}" y1="${y(v)}" y2="${y(v)}"/><text x="38" y="${y(v) + 4}" text-anchor="end">${q}</text>`);
+  const st = Math.max(1, Math.ceil(D / 6)); for (let d = -D; d <= D; d++) if (d % st === 0) s += `<text x="${x(d)}" y="${H - 26}" text-anchor="middle">${d}</text>`; s += `<text class="lab" x="${W / 2 + 10}" y="${H - 6}" text-anchor="middle">distance d from the clog, in places</text></g>`;
+  let p = ''; for (let i = 0; i <= 160; i++){ const d = -D + 2 * D * i / 160; p += (i ? 'L' : 'M') + x(d).toFixed(1) + ',' + y(kturn(m, d)).toFixed(1); } s += `<path d="${p}" fill="none" stroke="var(--s1)" stroke-width="2.4"/>`;
+  let ok = true; for (let d = -D; d <= D; d++){ s += `<circle cx="${x(d)}" cy="${y(kturn(m, d))}" r="${d ? 4 : 6}" fill="var(${d ? '--s1' : '--s2'})" data-tip="d = ${d}: θ = ${kturn(m, d).toFixed(4)}, tan(θ/2) = ${g4(Math.tan(kturn(m, d) / 2))}"/>`; if (d < D) ok = ok && Math.abs(Math.tan(kturn(m, d + 1) / 2) / Math.tan(kturn(m, d) / 2) / Math.exp(m) - 1) < 1e-6; }
+  G('turn', W, H, 'the turn of a clog from rest to rest', s); $('turn').dataset.ok = ok && Math.abs(Math.PI - kturn(m, D) - 2 * Math.atan(Math.exp(-m * D))) < 1e-9 && Math.abs(Math.cosh(m) - 1 - (1 - Math.cos(Math.PI / l))) < 1e-9;
+  const R = 190, cx = W / 2, cy = 236; let q = `<line x1="${cx - R - 14}" x2="${cx + R + 14}" y1="${cy}" y2="${cy}" stroke="var(--line)"/><path d="M${cx - R},${cy}A${R},${R} 0 0 1 ${cx + R},${cy}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+  for (let d = -D; d <= D; d++){ const u = m * d, a = Math.tanh(u), b = 1 / Math.cosh(u), X = cx + R * a, Y = cy - R * b; q += `<line x1="${cx}" y1="${cy}" x2="${X}" y2="${Y}" stroke="var(${d ? '--s1' : '--s2'})" stroke-opacity=".35"/><circle cx="${X}" cy="${Y}" r="${d ? 4 : 6}" fill="var(${d ? '--s1' : '--s2'})" data-tip="y = m d = ${u.toFixed(3)}: tanh y = ${a.toFixed(4)}, sech y = ${b.toFixed(4)}"/>`; }
+  q += `<text x="${cx - R}" y="${cy + 20}" text-anchor="middle" font-size="12.5" fill="var(--muted)">rest</text><text x="${cx + R}" y="${cy + 20}" text-anchor="middle" font-size="12.5" fill="var(--muted)">rest</text><text x="${cx}" y="${cy - R - 12}" text-anchor="middle" font-size="12.5" fill="var(--muted)">the clog: all twist, no boost</text>`;
+  G('phase', W, 270, 'the turn as a point on the unit half circle', q);
+  // computed, not proved: compute/thick_clog.py's method; the notebook's 10.380 and the gauge record
+  const C = {2: ['1.3170 to 1.3173', '6.67', '7.84'], 3: ['0.965 to 0.977', '9.07', '9.66'], 4: ['0.751 to 0.763', '9.47', '9.80']};
+  $('clogf').innerHTML = `<table class="n"><tr><th>side l</th><th>pull m</th><th>l·m</th><th>left over at the walls, π − θ(D)</th><th>computed step of the cheapest clog</th><th>computed price between walls</th><th>computed price on the closed block</th></tr>` + [...new Set([2, 3, 4, l])].sort((a, b) => a - b).map(k => { const c = C[k] || ['', '', ''], h = k === l; return `<tr${h ? ' style="font-weight:600"' : ''}><td>${k}</td><td>${pull(k).toFixed(4)}</td><td>${(k * pull(k)).toFixed(4)}</td><td>${(Math.PI - kturn(pull(k), D)).toExponential(2)}</td><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`; }).join('') + `<tr><td style="white-space:nowrap">l → ∞</td><td>0</td><td style="white-space:nowrap">π, proved</td><td></td><td></td><td>π², expected</td><td>π² = 9.8696, proved</td></tr></table>`; }
+$('cl').addEventListener('input', drawClog); $('cd').addEventListener('input', drawClog);
+
+// ---- Klein's quartic x³y + y³z + z³x = 0 over F_p: z = 0 gives two points, z = 1 is x³y + y³ + x = 0
+{ const P = []; for (let p = 2; p < 200; p++){ let ok = true; for (let d = 2; d * d <= p; d++) if (p % d === 0) ok = false; if (ok) P.push(p); }
+  const rows = P.map(p => { let c = 2; for (let x = 0; x < p; x++){ const x3 = x * x % p * x % p; for (let y = 0; y < p; y++) if ((x3 * y + y * y % p * y + x) % p === 0) c++; }
+    let s = 0; if (p % 7 === 1) for (let b = 0; 7 * b * b < 4 * p; b++){ const r = 4 * p - 7 * b * b, t = Math.round(Math.sqrt(r)); if (t * t === r) s = t % 7 === 5 ? t : -t; }   // the sign: s ≡ 5 mod 7, since the count is 3 mod 7
+    let a = null; if (p !== 2 && p !== 7){ const sq = new Uint8Array(p); for (let i = 1; i < p; i++) sq[i * i % p] = 1; a = 0; for (let x = 0; x < p; x++){ const r = ((x * x * x - 35 * x - 98) % p + p) % p; a -= r === 0 ? 0 : sq[r] ? 1 : -1; } }
+    return {p, c, d: c - p - 1, s, a}; });
+  const bad = rows.filter(r => r.d !== 3 * r.s).length, one = rows.filter(r => r.p % 7 === 1), W = 460, H = 330, x = p => 46 + (W - 60) * p / 200, y = v => H / 2 - 10 - (H / 2 - 30) * v / 88; let s = '<g class="ax">';
+  for (const v of [-80, -40, 0, 40, 80]) s += `<line x1="46" x2="${W - 14}" y1="${y(v)}" y2="${y(v)}"/><text x="40" y="${y(v) + 4}" text-anchor="end">${String(v).replace('-', '−')}</text>`; for (const v of [0, 50, 100, 150, 200]) s += `<text x="${x(v)}" y="${H - 26}" text-anchor="middle">${v}</text>`; s += `<text class="lab" x="${W / 2 + 14}" y="${H - 6}" text-anchor="middle">p</text></g>`;
+  for (const e of [1, -1]){ let q = ''; for (let p = 2; p <= 200; p += 2) q += (q ? 'L' : 'M') + x(p).toFixed(1) + ',' + y(e * 6 * Math.sqrt(p)).toFixed(1); s += `<path d="${q}" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/>`; }
+  rows.forEach(r => { if (r.p % 7 === 1) s += `<circle cx="${x(r.p)}" cy="${y(3 * r.s)}" r="8" fill="none" stroke="var(--s2)" stroke-width="2"/>`; s += `<circle cx="${x(r.p)}" cy="${y(r.d)}" r="3.6" fill="var(--s1)" data-tip="p = ${r.p}: ${r.c} points, p + 1 = ${r.p + 1}"/>`; });
+  G('klein', W, H, 'points of the Klein quartic less p + 1', s); $('klein').dataset.bad = bad + one.filter(r => r.d !== -3 * r.a).length;
+  $('kleinf').innerHTML = `<table class="n"><tr><th>p ≡ 1 mod 7</th><th>points, counted</th><th>4p = s² + 7b²</th><th>p + 1 + 3s</th><th>p + 1 − 3a<sub>p</sub>(E)</th></tr>` + one.map(r => `<tr><td>${r.p}</td><td>${r.c}</td><td>s = ${String(r.s).replace('-', '−')}</td><td>${r.p + 1 + 3 * r.s}</td><td>${r.p + 1 - 3 * r.a}</td></tr>`).join('') + `</table><p class="note" style="margin:10px 0 0">${rows.length} primes, ${bad === 0 ? 'and every count is the theorem’s' : bad + ' disagree'}. At the ${rows.length - one.length} others the count is p + 1. E is y² = x³ − 35x − 98.</p>`; }
+
+// ---- teleportation: teleIn, then cnot q b, hadamard q (entries ±1), cnot b c, cz q c (unitarySwap)
+function drawTele(){ const t = +$('tq').value * Math.PI / 180, psi = [Math.cos(t), Math.sin(t)]; $('tqv').textContent = $('tq').value + '°';
+  const Z = [0, 1, 2, 3, 4, 5, 6, 7], bits = z => [z >> 2 & 1, z >> 1 & 1, z & 1], at = (q, b, c) => q * 4 + b * 2 + c; let v = Z.map(z => { const [q, b, c] = bits(z); return b === c ? psi[q] : 0; });
+  const steps = [['start', 'q holds the state; b, c a Bell pair', v]];
+  v = Z.map(z => { const [q, b, c] = bits(z); return steps[0][2][at(q, b ^ q, c)]; }); steps.push(['1', 'NOT on b, controlled by q', v]);
+  v = Z.map(z => { const [q, b, c] = bits(z); return steps[1][2][at(0, b, c)] + (q ? -1 : 1) * steps[1][2][at(1, b, c)]; }); steps.push(['2', 'Hadamard on q', v]);
+  v = Z.map(z => { const [q, b, c] = bits(z); return steps[2][2][at(q, b, c ^ b)]; }); steps.push(['3', 'NOT on c, controlled by b', v]);
+  v = Z.map(z => { const [q, b, c] = bits(z); return (q && c ? -1 : 1) * steps[3][2][z]; }); steps.push(['4', 'sign on c, controlled by q', v]);
+  const nar = innerWidth < 640, per = nar ? 1 : 5, cw = nar ? 400 : 188, ch = 190, W = per * cw, H = Math.ceil(5 / per) * ch; let s = '';
+  steps.forEach(([n, lab, a], i) => { const ox = (i % per) * cw, oy = Math.floor(i / per) * ch, x = z => ox + 16 + (cw - 32) * (z + .5) / 8, y = u => oy + 98 - 50 * u; s += `<text x="${ox + 14}" y="${oy + 18}" font-size="12.5" font-weight="600" fill="var(--ink)">${n === 'start' ? 'start' : 'gate ' + n}</text><text x="${ox + 14}" y="${oy + 34}" font-size="11" fill="var(--muted)">${lab}</text><line x1="${ox + 14}" x2="${ox + cw - 14}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/>`;
+    Z.forEach(z => { const h = a[z], c = z & 1, w = (cw - 32) / 8 * .62; s += `<rect x="${(x(z) - w / 2).toFixed(1)}" y="${Math.min(y(0), y(h)).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1, Math.abs(y(h) - y(0))).toFixed(1)}" fill="var(${c ? '--s2' : '--s1'})" data-tip="|${bits(z).join('')}⟩: ${h.toFixed(3)}"/><text x="${x(z).toFixed(1)}" y="${oy + 172}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${bits(z).join('')}</text>`; }); });
+  G('tele', W, H, 'amplitudes of three qubits after each gate', s); $('tele').dataset.ok = Z.every(z => Math.abs(steps[4][2][z] - psi[z & 1]) < 1e-12); }
+$('tq').addEventListener('input', drawTele);
+drawTrace(); drawClog(); drawTele(); addEventListener('resize', drawTele);
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

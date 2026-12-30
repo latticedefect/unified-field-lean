@@ -13,7 +13,7 @@ from dec25view import need
 W = N.W
 DF = W + 'Dec24/DensityFunctional/'
 HK, RK, LG, CG = DF + 'HohenbergKohn.lean', DF + 'Rank.lean', DF + 'Legendre.lean', W + 'Dec23/ChemicalPotential/ChargedGas.lean'
-CITED = [('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenvalue_of_density', 'hohenberg_kohn', 'hohenberg_kohn_rp', 'wave_functional']),
+CITED = [('Dec29/GLnWaves/Join', ['ramanujan_of_gln']), ('Dec24/DensityFunctional/HohenbergKohn', ['density_moments', 'eigenvalue_of_density', 'hohenberg_kohn', 'hohenberg_kohn_rp', 'wave_functional']),
          ('Dec24/DensityFunctional/Rank', ['hasDerivAt_logL', 'rank_residue']), ('Dec24/DensityFunctional/RankJoins', ['wave_rank_residue', 'waveRank_spec']),
          ('Dec24/DensityFunctional/WeakBSDProof', ['rank_density_curve_unconditional']), ('Dec24/DensityFunctional/EllipticPresentation', ['exists_presentation']),
          ('Dec24/DensityFunctional/Legendre', ['exists_potential', 'meanCharge_strictMonoOn', 'free_isGreatest', 'grand_isGreatest', 'hasDerivAt_free', 'hasDerivAt_potentialOf', 'free_strictConvexOn', 'free_min', 'hyFactor_legendre']),
@@ -94,7 +94,7 @@ BODY = r'''
   <p class="lede">Take two waves of the kind studied by Hartnoll and Yang: odd Maass forms on the modular surface that are eigenfunctions of every Hecke operator. Suppose both satisfy Ramanujan's bound at every prime, and that at every prime they have the same density. Then they have the same eigenvalues and the same energy, and one is a multiple of the other
   ({{hohenberg_kohn}}).</p>
   <div class="card"><pre class="lean">__HK__</pre></div>
-  <p class="lede">Ramanujan's bound for these waves is a famous open conjecture. It enters as the two hypotheses c₁ and c₂. If the conjecture is true they can be dropped ({{hohenberg_kohn_rp}}).</p>
+  <p class="lede">Ramanujan's bound for these waves enters as the two hypotheses c₁ and c₂. With the bound they can be dropped ({{hohenberg_kohn_rp}}). The bound is not proved in the tree; it follows from constantterm/gln's theorem on Maass forms, taken as a named hypothesis ({{ramanujan_of_gln}}).</p>
   <p class="lede"><b>One functional.</b> In chemistry the second half of the theorem says that there is one functional of the density, the same for every molecule. Here the L-function of a wave is ζ(2σ) times the product over the primes of the densities at θ = 0, for σ &gt; 1 ({{wave_functional}}). The product takes a family of densities and nothing else. It is the same for every wave.</p>
 </section>
 
@@ -289,7 +289,7 @@ BODY = r'''
   <ul class="open">
     <li><b>A ground state that sees the wave.</b> The ground state of all the primes is at the critical line ({{ground_state_at_critical_line}}), but its energy is the same for every wave. Claim 12 in the <a href="notebook.html#claims">list of claims</a> asks for more: a ground state whose position locates the zeros of the wave's own L-function. In Connes and van Suijlekom's form the densities give a diagonal matrix whose only isolated even ground state is e<sub>0</sub> ({{class_theorem_6_1}}, {{class_H2_fails}}); a ground state that sees the wave needs a density without the symmetry n ↦ −n of the levels, or a sum over primes on one line in the variable log n. The interaction between primes beyond the first harmonics is not yet computed.</li>
     <li><b>Which densities occur.</b> The theorem says that at most one wave has given densities. It does not say which families of densities come from a wave.</li>
-    <li><b>Ramanujan's bound.</b> For the waves it is assumed. For elliptic curves it is Hasse's theorem.</li>
+    <li><b>Ramanujan's bound for the waves.</b> It is assumed here, and it follows from constantterm/gln's theorem on Maass forms, taken as a named hypothesis ({{ramanujan_of_gln}}). For elliptic curves it is Hasse's theorem, and proved.</li>
     <li><b>All primes together.</b> The Legendre transform is for one prime at a time. The product of the densities over all the primes is done at the centre ({{curve_density_product}}). At σ → 0 it is done on the full torus, by weak convergence to the Satake point ({{jointLaw_tendsto_dirac}}), but with no rate.</li>
   </ul>
 </section>

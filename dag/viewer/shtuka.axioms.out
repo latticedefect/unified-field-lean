@@ -1,3 +1,5 @@
+-- module Vendor/Whole/Dec29/GLnGalois/Rank16.lean 1459d755f8feda31
+-- module Vendor/Whole/Dec29/GLnGalois/Representation.lean 2dea5551d3b0b49d
 'RH.AbsoluteShtuka.LegModification.degChange_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AbsoluteShtuka.LegModification.balanced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AbsoluteShtuka.KneserData.kneser_shtuka' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -11,3 +13,5 @@
 'RH.ThetaEveryRank.photonGenus_not_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KerrCFT.frobenius_of_temps' depends on axioms: [propext, Classical.choice, Quot.sound]
 memguard: lowest available 20666 MB, largest Lean process 6669 MB, 25 s compiling, done
+'RH.GLnGalois.deligneDelta_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.rank16_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]

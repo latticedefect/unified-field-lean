@@ -1,0 +1,143 @@
+-- module Vendor/Whole/Dec29/AmplituhedronCodes/FlipTiling.lean 4ee7fddaae630fdc
+-- module Vendor/Whole/Dec29/AmplituhedronParity/Consecutive.lean 6b23c27aae2b7291
+-- module Vendor/Whole/Dec29/CentreDuality/Duality.lean 1ab736d2b3f02102
+-- module Vendor/Whole/Dec29/CentreDuality/SoftHard.lean 2d5f2b596d98c0c0
+-- module Vendor/Whole/Dec29/CircuitPrice/Gates.lean 7364d6924ca0519a
+-- module Vendor/Whole/Dec29/CircuitPrice/Pairs.lean 638a419a734e696a
+-- module Vendor/Whole/Dec29/CircuitPrice/Teleport.lean b03a663914829fd5
+-- module Vendor/Whole/Dec29/CollatzKnot/CollatzKnot.lean 86f8553763f893a1
+-- module Vendor/Whole/Dec29/CollatzWindow/Million.lean 19052993f10b45f8
+-- module Vendor/Whole/Dec29/CollatzWindow/Window.lean f94650a935f37bea
+-- module Vendor/Whole/Dec29/ColourMorph/HeldGap.lean c77013c3a0b5261c
+-- module Vendor/Whole/Dec29/ColourMorph/Lattice.lean 40736111039357ce
+-- module Vendor/Whole/Dec29/DedekindSum/Formula.lean 0bc77dacc93d43da
+-- module Vendor/Whole/Dec29/DeuringCount/DeuringClosed.lean cd81504ba129c918
+-- module Vendor/Whole/Dec29/DimensionVelocity/Eighth.lean 2f174630b3c4ed41
+-- module Vendor/Whole/Dec29/DiracHands/ClogHand.lean d6cbe2e76e8d11b9
+-- module Vendor/Whole/Dec29/DiracHands/RestFar.lean 73951905d87fb84f
+-- module Vendor/Whole/Dec29/EichlerSelbergLevel/TauLevel.lean ca0335c3d7c11fbc
+-- module Vendor/Whole/Dec29/FormalConjectures/AbcProblems.lean ec6a6c893837fd6f
+-- module Vendor/Whole/Dec29/FormalConjectures/CriterionDoors.lean aae0af28aa2ffb74
+-- module Vendor/Whole/Dec29/FormalConjectures/Millennium.lean f2b88e4cc88c15db
+-- module Vendor/Whole/Dec29/FormalConjectures/Mills.lean 028e21dd90bea825
+-- module Vendor/Whole/Dec29/FractalFabric/ClogLimit.lean 8e1c56c3476ef1a0
+-- module Vendor/Whole/Dec29/FractalFabric/ClogString.lean 2e757424d3e6bf74
+-- module Vendor/Whole/Dec29/FractalFabric/ThickClog.lean a3bf5a445e40fc00
+-- module Vendor/Whole/Dec29/GLnGalois/LatticeParameter.lean 903ed977f380580e
+-- module Vendor/Whole/Dec29/GLnGalois/Representation.lean 2dea5551d3b0b49d
+-- module Vendor/Whole/Dec29/GLnGalois/SatoTate.lean 95b6009e671dbd48
+-- module Vendor/Whole/Dec29/GLnWaves/Eigenform.lean 54d8d904b7b90616
+-- module Vendor/Whole/Dec29/GLnWaves/Join.lean 1ea02478fabe47e0
+-- module Vendor/Whole/Dec29/GapStrip/Time.lean 542f803ec7b07c30
+-- module Vendor/Whole/Dec29/GhysLink/Ghys.lean 0c068ca36e33e1f3
+-- module Vendor/Whole/Dec29/JacobiThroat/JacobiThroat.lean 3861faeedcea4239
+-- module Vendor/Whole/Dec29/KerrClog/KerrClog.lean db302b829623d478
+-- module Vendor/Whole/Dec29/KerrPhase/KerrPhase.lean 80a1688a2b1abad4
+-- module Vendor/Whole/Dec29/KleinCount/Count.lean dbfa930dd4f0539e
+-- module Vendor/Whole/Dec29/KleinCount/Inert.lean 6cdbd59535fbdb56
+-- module Vendor/Whole/Dec29/KleinCount/JacobiSum.lean d677d13e15c6c91a
+-- module Vendor/Whole/Dec29/KleinCount/ThreeE.lean 1bf1081642be939d
+-- module Vendor/Whole/Dec29/LoefflerSU3/Wilson.lean f7529764e127e9f4
+-- module Vendor/Whole/Dec29/PatchWide/Gap.lean 193bdac97260da71
+-- module Vendor/Whole/Dec29/PentagonFour/ConnectedCut.lean 6f1b5e7192b62de2
+-- module Vendor/Whole/Dec29/RHPhysics/BrandtFrobenius.lean 84788aa3b14a8d32
+-- module Vendor/Whole/Dec29/RHPhysics/BrandtHecke.lean 4118575b6b1e5ca4
+-- module Vendor/Whole/Dec29/SU3Floor/Centre.lean afd34b4f01836576
+-- module Vendor/Whole/Dec29/SU3Floor/Floor.lean e59d71182a1bdf4d
+-- module Vendor/Whole/Dec29/SU3Floor/Odd.lean 42e3db15de63dfed
+-- module Vendor/Whole/Dec29/SpinSlip/SeaEnergy.lean b6a80b3e2efc03df
+-- module Vendor/Whole/Dec29/SpinSlip/SeaRunning.lean 557d109b9d60dc77
+-- module Vendor/Whole/Dec29/SpinSlip/SeaValue.lean b03c97a4280bd8d4
+-- module Vendor/Whole/Dec29/StrongBSD/CasselsTate.lean 74a34776c350719d
+-- module Vendor/Whole/Dec29/StrongBSD/Curve.lean 067372da4f3bf5e8
+-- module Vendor/Whole/Dec29/ThroatLattice/ThroatE8Theta.lean 8a4bea19bb7abd5a
+-- module Vendor/Whole/Dec29/ThroatNodes/ConwayLeech.lean 325717c7ab051fa2
+-- module Vendor/Whole/Dec29/ThroatNodes/ThroatGap.lean b1039ffe8d69a04b
+-- module Vendor/Whole/Dec29/TowerShape/Proved.lean 7c1bf15cf9257505
+-- module Vendor/Whole/Dec29/TrappedLight/TrappedWave.lean a09de6c5557fac1b
+-- module Vendor/Whole/Dec29/TwistedTorus/Gap.lean 17ae4d4c28c62116
+'RH.PatchWide.uniformGap_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.uniformGap_three_twentieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.uniformGap_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.uniformGap_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.trace_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.re_trace_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.plaq_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.re_trace_ge_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GapStrip.gap_iff_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourMorph.gap_held' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourMorph.gap_held_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourMorph.morph_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTorus.twisted_torus_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CentreDuality.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CentreDuality.twisted_hard_le_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogLimit.clog_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogString.string_is_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.thick_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogLimit.cheapest_one_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.recede_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrClog.pull_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrClog.pull_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrClog.cos_kturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrClog.kturn_kerr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrClog.kturn_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrClog.flow_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrClog.twist_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrPhase.complex_surface_gravity_rap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TrappedLight.frequency_is_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TrappedLight.ray_for_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TowerShape.towerLefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerSelbergLevel.tau_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeuringCount.deuringCount_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KleinCount.kleinCount_of_not_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KleinCount.kleinCount_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KleinCount.aE_eq_zero_of_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KleinCount.kleinTraceIsThreeE_of_deuring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LoefflerSU3.LoefflerForm.wilson_of_loeffler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Physics.brandt_galois_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Physics.frobenius_trace_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JacobiThroat.jacobi_throat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatNodes.gap_eq_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatNodes.lat_throat_minimal_iff_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_e8_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.velocity_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronParity.consecutiveFlips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronCodes.eight_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronCodes.twentyfour_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GhysLink.ghys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DedekindSum.ghys_dedekind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzKnot.collatz_cycle_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.K_le_two_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CollatzWindow.cycles_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.price_layer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.price_two_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.bell_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.Pairs.price_bells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CircuitPrice.run_teleport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FormalConjectures.mills_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FormalConjectures.mills_exists_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FormalConjectures.fermatCatalan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FormalConjectures.darmonGranville' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FormalConjectures.li_criterion_door' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FormalConjectures.weil_positivity_criterion_door' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FormalConjectures.generalized_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PentagonFour.pentagon_four_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.StrongBSD.sha_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.StrongBSD.sha_card_eq_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnWaves.isEigenform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnWaves.ramanujan_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnWaves.waveZerosOnLine_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.satoTate_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.wilson_of_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.deligneDelta_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinSlip.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinSlip.running_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinSlip.no_value_follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 9614 MB, largest Lean process 8046 MB, 9 s compiling, done
+-- module Vendor/Whole/Dec29/RamanujanTau/Deligne.lean a8c0446351a8c0e1
+-- module Vendor/Whole/Dec29/WeilModel/WeilModel.lean 884df2c626f5b919
+-- module Vendor/Whole/Dec29/WeilRH/WeilRH.lean 926be317c9675612
+'RH.WeilRH.riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilRH.langWeil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilModel.weil_H1_curveRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RamanujanTau.ramanujan_tau_of_towerLefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]

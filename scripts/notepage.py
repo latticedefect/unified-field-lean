@@ -3,7 +3,7 @@
 The definitions are copied from the Lean files on every run, the cited theorems are found there by name, and each needs a line of standard axioms in
 dag/viewer/<page>.axioms.out, which `--axioms` rewrites (one Lean process under scripts/memguard.sh). A generator stops if the Lean no longer says what
 its page says. No library, no network."""
-import html, os, re, sys
+import html, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -25,6 +25,29 @@ def block(f, head):
 def statement(f, head):
     """The Lean text of one theorem without its proof."""
     return re.split(r'\s*:=(?: by)?(?=\s|$)', block(f, head))[0] if ':=' in block(f, head) else block(f, head)
+
+
+def axioms_sides(name, sides):
+    """`#print axioms` for a page whose theorems need two Lean environments (the Weil port and grh-compact define some of the same names): one run a side,
+    merged into dag/viewer/<name>.axioms.out. sides: [(tag, cited), ...]. Lines whose module has not changed are kept."""
+    out, parts = P('dag', 'viewer', f'{name}.axioms.out'), []
+    for tag, cited in sides:
+        T = []
+        for f, names in cited:
+            t = {x['s']: x for x in dec25view.theorems([W + f + '.lean'])}
+            lost = [n for n in names if n not in t]
+            if lost:
+                sys.exit(f'{name}: {f}.lean has no theorem {lost}')
+            T += [t[n] for n in names]
+        sf = P('dag', 'viewer', f'{name}.{tag}.axioms.out')
+        if not os.path.exists(sf) and os.path.exists(out):
+            shutil.copyfile(out, sf)
+        dec25view.run_axioms(T, [W + f + '.lean' for f, _ in cited], sf)
+        parts.append(sf)
+    with open(out, 'w', encoding='utf-8') as h:
+        h.write(''.join(open(sf, encoding='utf-8').read() for sf in parts))
+    for sf in parts:
+        os.remove(sf)
 
 
 def build(name, title, cited, body, script, anchors, code):

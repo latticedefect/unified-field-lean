@@ -17,6 +17,7 @@ CITED = [('Dec24/DensityFunctional/WeakBSDProof', ['weakBSD_rat', 'order_curveL_
          ('Dec25/CongruentNumbers/SixModEight', ['isCongruent_of_mod_eight']), ('Dec25/CongruentNumbers/Tunnell', ['isCongruent_iff_curveL_eq_zero', 'isCongruent_iff_tunnellCondition_of_vanishing']),
          ('Dec25/CongruentNumbers/Triangle', ['isCongruent_of_eq', 'not_isCongruent_one']), ('Dec25/CongruentNumbers/Genocchi', ['not_isCongruent_prime', 'not_isCongruent_two_mul_prime', 'not_isCongruent_mul_primes']),
          ('Dec25/CongruentNumbers/TunnellGenus', ['isCongruent_iff_tunnellCondition_of_genusRatio']),
+         ('Dec29/StrongBSD/Curve', ['sha_eq']), ('Dec29/StrongBSD/ShaDensities', ['sha_from_lseries']), ('Dec29/StrongBSD/CasselsTate', ['sha_card_eq_sq']),
          ('Dec20/BsdRank/FrobeniusGraphs', ['graphPositive_iff']), ('Dec20/BsdRank/QuotientShtuka', ['quotInf_balancedInf_iff'])]
 
 BODY = r'''
@@ -27,7 +28,7 @@ BODY = r'''
   <p class="lede">Take a cubic such as y² + y = x³ − x and look for solutions in fractions. Two solutions give a third: draw the line through them and see where else it meets the curve. Starting from a few points, one gets all the others this way. The number of points of infinite order that are needed is the rank of the curve.</p>
   <p class="lede">In the 1960s Birch and Swinnerton-Dyer counted solutions modulo primes instead, and saw that the counts seem to know the rank. In modern form: the counts make a function L(E, s), and the rank is the order to which it vanishes at s = 1. OpenAI proved this in Lean for every elliptic curve over ℚ. The tree has the whole
   proof, 14,697 modules, compiled here ({{weakBSD_rat}}), and builds on it.</p>
-  <p class="not"><b>This is the rank half.</b> The full conjecture also gives the first nonzero coefficient of L(E, s) at s = 1, in terms of the heights of the points, the Tate–Shafarevich group and other invariants of the curve. That half is not proved here.</p>
+  <p class="not"><b>This is the rank half.</b> The full conjecture also gives the first nonzero coefficient of L(E, s) at s = 1, in terms of the heights of the points, the Tate–Shafarevich group and other invariants of the curve. OpenAI proved that half too, in Lean, on 25 December 2026. Its sources are in this tree and its build here is deferred: 11,978 modules are left to compile. So on this page the rank half is compiled, and the second half is their theorem, quoted word for word.</p>
 </section>
 
 <section id="def-s">
@@ -83,7 +84,8 @@ BODY = r'''
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>The second half of the conjecture.</b> The leading coefficient, and with it the finiteness of the Tate–Shafarevich group, are not in the tree.</li>
+    <li><b>Building the second half here.</b> The leading coefficient and the finiteness of the Tate–Shafarevich group Ш are proved by OpenAI; what is missing is the compiled copy. Until then the theorems that use them take their statement as a named hypothesis. On it the L-function gives the order of Ш: the leading coefficient times the torsion squared, over the period, the regulator and the Tamagawa numbers ({{sha_eq}}).
+      Two curves with the same L-series have the same rank and the same order of Ш ({{sha_from_lseries}}), and with their Cassels–Tate pairing, also named, that order is a square ({{sha_card_eq_sq}}). The <a href="density.html#sbsd-s">density page</a> reads the same number off the primes.</li>
     <li><b>Other number fields.</b> The theorem is for curves over ℚ.</li>
     <li><b>A way to compute the rank.</b> The theorem says that two numbers agree. It gives no method for finding the points, and no bound on how large they are.</li>
     <li><b>Tunnell's test in full.</b> The missing hypothesis can be put as a formula for the central values of the curves y² = x³ − n²x ({{isCongruent_iff_tunnellCondition_of_genusRatio}}). It is known on paper, from Waldspurger's and Tunnell's work. It is not in Lean.</li>
