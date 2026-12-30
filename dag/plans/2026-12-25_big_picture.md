@@ -8307,3 +8307,11 @@ Tom: "update the viewer and notebook with the error term". This reads joins 493 
 Tom: "wire the Coxeter middles into the Kuznetsov phases". Join 512 (`RH.TwinLink`, 7 theorems, standard axioms).
 
 **What it says.** A twin pair's Kuznetsov phase turns by `−2π/K`. Its powers reach `e^{2πi/a}` exactly when `a ∣ K` (`root_mem_powers_iff`). Every twin middle is a multiple of 6, so the phase always reaches the sixth turn, the Coxeter element's right factor `ω`; at an identity middle (`30 ∣ K`) it also reaches the fifth turn `ζ` and the Coxeter turn, and at a pentagram middle neither (`phase_coxeter_middle`). On the ladder rung 7 reaches the Coxeter turn in one phase, rungs 5 and 13 reach only the hexagon (`rung_phase_coxeter`, `phase_coxeter_chain`).
+
+### 10.482 The 30th: the electron at 197 in curvature
+
+Tom: "Flow at 197". Join 513 (`RH.ThesisDirac`, 471 theorems in the folder, standard axioms).
+
+**What it says.** Tom's audit of 2 October has the first order: the flow turns the electron's line, with the slope `−2/45`. For one step it is now exact (`electron_bends`): for every size `h` below 1 the bare mass lies between `5 + 2h/45 − h²/50` and `5 + 2h/45` (`bare_mass_grows`). At rest the curvature changes how fast the electron turns and not how fast it shrinks (`clock_angle`, `electron_clock_slope`). And if the curvature changes from place to place, the electron leaks into the other waves unless the links carry it (`electron_leaks`); carried, it sees the curvature as a mass of the place and nothing else (`electron_carried`), and light sees nothing (`light_straight`).
+
+**What it teaches.** The question that stayed open at 167, why the hands should be matched only once, does not come up in the one operator, where the spinor stands beside the network. There the electron's line has to be matched again wherever the curvature changes, and that costs no mass. That the links do it is put in.

@@ -987,6 +987,11 @@ the D4 lattice (`oneWilson`). Only the wave that is the same at every place is t
 wave lies strictly between 0 and `6 = 2r`, where the lattice's extra waves begin (`window_through_flow`, `other_zeros`). At rest the time steps are the zeros of `det(1 − tB + 2t²)`
 (`rest_is_zeta`). These are two uses of the network and not one model.
 
+At 197, the electron's level in the thesis, one step `h` of the flow is exact as well. The curvatures of the roads there are `−2/3`, `−1/3`, `0` and `1/3` (`curvature_family`), the electron's line moves
+(`line_moves`), and its bare mass goes from 5 to a value between `5 + 2h/45 − h²/50` and `5 + 2h/45`, for every `0 < h < 1` (`eVal_spec`, `bare_mass_grows`). At rest its turn in a step of time speeds up at the
+rate `1/45` and its shrinking stays `1/√2` (`clock_angle`, `electron_clock_slope`). With a different step at every site the electron has to be carried by the links, or it leaves its line (`electron_leaks`); carried,
+it obeys Wilson's operator for one particle with a mass that depends on the site, and the wave that is the same at every place passes with no mass at all (`electron_carried`, `light_straight`).
+
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
 ## Classical theorems first proved in Lean here
