@@ -17,6 +17,7 @@
 -- module Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean e3dc04342241385d
 -- module Vendor/Whole/Dec24/FieldLines/GaussianLines.lean 3a9a37144f897bca
 -- module Vendor/Whole/Dec25/InputJoins/RestD2.lean 9eb9280096ea7478
+-- module Vendor/Whole/Dec30/HermiteJoin/MellinBridge.lean 673944ae9ac0503f
 -- module Vendor/Whole/Nov07/KerrComplexTime.lean 456f52221b0cb2b8
 -- module Vendor/Whole/Nov17/LeechLock.lean c1c7fd552e3f752f
 'RH.DLadder.Low.two_squares_count' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,4 +43,5 @@
 'SelbergZeros.Review.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.InputJoins.Rest.epstein_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LeechLock.leech_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 20298 MB, largest Lean process 6913 MB, 5 s compiling, done
+'RH.HermiteJoin.e8_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twinZ_e8_mellin_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]

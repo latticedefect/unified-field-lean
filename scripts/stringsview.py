@@ -17,7 +17,9 @@ CITED = [('Dec24/WittSixteen/Witt', ['wittRank16']), ('Dec24/NiemeierClasses/Nie
          ('Dec21/FrontierDeSitter/WallLattice', ['energies_are_walls', 'null_root', 'split_gram', 'split_span', 'fluxes_in_E8']), ('Dec24/PlaneJoins/TriangleStar', ['star_walls']),
          ('Dec24/PlaneJoins/WallPlane', ['balance_shear', 'e8_walls']), ('Dec21/FrontierDeSitter/ReferenceMinimum', ['exists_deSitter_minimum']),
          ('Dec21/FrontierDeSitter/HeckeWell', ['radial_eq_pot', 'energy_sign', 'exists_deSitter_iff', 'paper_window']), ('Dec21/FrontierDeSitter/ReferencePotential', ['casimir_zeta']),
-         ('Dec21/FrontierDeSitter/WallFlux', ['wall_period_eq_glue', 'flux_iff'])]
+         ('Dec21/FrontierDeSitter/WallFlux', ['wall_period_eq_glue', 'flux_iff']),
+         ('Dec30/HermiteJoin/Twin', ['twin_gap_four', 'twin_gap_twelve', 'twin_extremal_twelve', 'e8_twin', 'leech_twin', 'twinZ_leech_crossing']), ('Dec30/HermiteJoin/E8Unique', ['twin_extremal_four', 'e8_coldest']),
+         ('Dec30/HermiteJoin/Cold', ['leech_coldest']), ('Dec30/HermiteJoin/MellinBridge', ['twinZ_e8_crossing', 'twinZ_e8_eq_E4', 'e8_spectrum', 'twinZ_e8_mellin_zeta'])]
 
 BODY = r'''
 <style>#wtab td{white-space:nowrap}</style>
@@ -50,6 +52,17 @@ BODY = r'''
   <p class="lede">At rank 26 the same thing happens, and at rank 10 there is only E₈ to start from ({{three_rungs_plus_plane}}): E₈ with the plane is the lattice of the walls below. At 26 the Leech lattice, which has no vectors of squared length 2, becomes one with a lattice that has 48 of them ({{leech_one_lattice}}). A string vibrates in 8 or in 24 directions, and with two more that makes 10 and 26, the dimensions of the superstring and the bosonic string.</p>
   <p class="lede"><b>Our claim.</b> Every step from a lattice to its neighbour at a number p is a boost by p in an added plane ({{map_nbrIso}}). That much is proved. The project reads it as saying that a step of arithmetic is a string compactification. That is a claim, number 10 in the
   <a href="notebook.html#claims">list of claims</a>.</p>
+</section>
+
+<section id="first-s">
+  <h2>The largest first step</h2>
+  <p class="lede">Some theories of free waves are nothing but a lattice. Their charged states are its points, and a state at the distance r has the dimension Δ = r²/2. The first state above the vacuum is then the shortest step of the lattice. How high can it be? With one point to each unit of volume, and c free waves, the lattice has 2c directions. For c = 4 the first state is at Δ = 1 or below ({{twin_gap_four}}), and for c = 12 at Δ = 2 or below ({{twin_gap_twelve}}).
+  Only E₈ reaches the first bound ({{twin_extremal_four}}), with 240 states there ({{e8_twin}}), and only Leech the second ({{twin_extremal_twelve}}), with 196,560 ({{leech_twin}}). These are the densest packings of balls in 8 and 24 dimensions, read as physics.</p>
+  <p class="lede"><b>Cold and hot.</b> Sum e<sup>−2πβΔ</sup> over all states, with β one over the temperature. When it is cold only the vacuum and the first states count, so the theory with the highest first state has the smallest sum. In 8 directions that is E₈ and in 24 Leech, each below any other lattice of its size once it is cold enough ({{e8_coldest}}, {{leech_coldest}}). Hot and cold are mirror images: the sum at 1/β is β<sup>c</sup> times the sum at β
+  ({{twinZ_e8_crossing}}, {{twinZ_leech_crossing}}). For E₈ the sum is the Eisenstein series E₄ ({{twinZ_e8_eq_E4}}), with 240 σ₃(n) states at Δ = n ({{e8_spectrum}}). Weigh it by β<sup>w−1</sup>, add it up over all temperatures, and two zetas come out: π<sup>−w</sup> Γ(w) · 240 · 2<sup>−w</sup> ζ(w) ζ(w − 3) ({{twinZ_e8_mellin_zeta}}).</p>
+  <div class="controls"><label for="twc">free waves</label> <select id="twc" class="btn"><option value="4" selected>c = 4, 8 directions</option><option value="12">c = 12, 24 directions</option></select> <label for="twb">β = <b id="twbv"></b></label> <input id="twb" type="range" min="50" max="250" value="100"></div>
+  <div class="two"><div class="chart"><h4>All states but the vacuum, summed</h4><div class="cap">Up: the sum less 1, in powers of ten. When it is cold the slope is the first state</div><div id="twin"></div></div><div class="card" id="twinf" style="overflow-x:auto"></div></div>
+  <p class="not"><b>What this is not.</b> The theorems are about lattices of one point to each unit of volume, with the ordinary distance. The lattices of Narain’s theories, with left and right movers, are not defined in the Lean, and one lattice up to rotation does not fix one such theory. And a bound from above on the first state is the opposite of a mass gap, which asks for a bound from below.</p>
 </section>
 
 <section id="walls-s">
@@ -158,6 +171,16 @@ function drawReg(){ const q = +$('rat').value, f = x => x ** 6 * (1 - x + q * x 
   const pts = []; for (let i = 0; i <= 260; i++){ const x = 1.3 + i * .0045; pts.push([x, f(x)]); } const mark = x2 ? [[x2, f(x2), 'minimum']] : []; plot($('reg'), {aria: 'three cases of the potential', x: {min: 1.3, max: 2.4, label: 'x = ρ⁻³ (small space to the right)'}, y: {min: -.6, max: 1.6, label: 'x⁶(A − Bx + Cx²)'}, hlines: [{y: 0, label: '', color: 'var(--muted)'}], series: [{pts, line: true, r: 0, color: 'var(--s1)'}, {pts: mark, r: 5, color: 'var(--s2)'}]}); $('reg').dataset.kind = kind; }
 $('rat').addEventListener('input', drawReg);
 drawCircle(); drawVol(); drawReg();
+// ---- the sum over a lattice of free waves: θ₃(iβ)ⁿ for ℤⁿ, E₄(iβ) for E₈, E₄³ for three of them, E₄³ − 720 Δ for Leech, with q = e^(−2πβ)
+{ const sg = n => { let s = 0; for (let d = 1; d <= n; d++) if (n % d === 0) s += d ** 3; return s; }, th = b => { let s = 1; for (let n = 1; n < 12; n++) s += 2 * Math.exp(-Math.PI * b * n * n); return s; }, e4m = b => { let s = 0; for (let n = 1; n < 60; n++) s += 240 * sg(n) * Math.exp(-2 * Math.PI * b * n); return s; }, dl = b => { const q = Math.exp(-2 * Math.PI * b); let p = q; for (let n = 1; n < 60; n++) p *= (1 - q ** n) ** 24; return p; };
+  const N1 = [1]; { const M = 8, a = Array(M).fill(0); for (let n = 1; n < M; n++) a[n] = 240 * sg(n); a[0] = 1; const mul = (x, y) => { const r = Array(M).fill(0); x.forEach((u, i) => { for (let j = 0; i + j < M; j++) r[i + j] += u * y[j]; }); return r; }; let c = mul(a, mul(a, a)), t = Array(M).fill(0); t[1] = 1; for (let n = 1; n < M; n++) for (let k = 0; k < 24; k++) for (let i = M - 1; i >= n; i--) t[i] -= t[i - n]; N1.e8 = a; N1.e83 = c; N1.lee = c.map((x, i) => x - 720 * t[i]); }
+  const less1 = {4: [['ℤ⁸', b => th(b) ** 8 - 1, .5], ['E₈', e4m, 1]], 12: [['ℤ²⁴', b => th(b) ** 24 - 1, .5], ['three E₈', b => (1 + e4m(b)) ** 3 - 1, 1], ['Leech', b => { const x = e4m(b); return 3 * x + 3 * x * x + x ** 3 - 720 * dl(b); }, 2]]}, COL = {4: ['var(--muted)', 'var(--s2)'], 12: ['var(--muted)', 'var(--s1)', 'var(--s2)']};
+  const f4 = v => v > 1e4 || v < 1e-3 ? v.toExponential(2).replace('e-', ' · 10^−').replace('e+', ' · 10^').replace(/\^(\S+)/, '<sup>$1</sup>') : String(+v.toPrecision(4));
+  const draw = () => { const c = +$('twc').value, b = +$('twb').value / 100, L = less1[c], W = 460, H = 330, lo = c === 4 ? -6 : -10, hi = c === 4 ? 2 : 5, X = u => 50 + (u - .5) * (W - 110) / 2, Y = v => 18 + (hi - v) * (H - 62) / (hi - lo); $('twbv').textContent = b.toFixed(2); let s = '<g class="ax">'; for (let v = lo; v <= hi; v += c === 4 ? 2 : 3) s += `<line x1="50" x2="${W - 60}" y1="${Y(v)}" y2="${Y(v)}"/><text x="44" y="${Y(v) + 4}" text-anchor="end">${v === 0 ? '1' : '10'}${v === 0 ? '' : `<tspan dy="-5" font-size="9">${String(v).replace('-', '−')}</tspan>`}</text>`; [.5, 1, 1.5, 2, 2.5].forEach(u => s += `<text x="${X(u)}" y="${H - 26}" text-anchor="middle">${u}</text>`); s += `<text class="lab" x="${X(1.5)}" y="${H - 6}" text-anchor="middle">β, colder to the right</text></g><line x1="${X(b)}" x2="${X(b)}" y1="18" y2="${H - 44}" stroke="var(--line)" stroke-width="1.5"/>`;
+    L.forEach(([n, f], i) => { let p = ''; for (let k = 0; k <= 80; k++){ const u = .5 + 2 * k / 80; p += (k ? 'L' : 'M') + X(u).toFixed(1) + ',' + Y(Math.log10(f(u))).toFixed(1); } s += `<path d="${p}" fill="none" stroke="${COL[c][i]}" stroke-width="2.4"/><circle cx="${X(b)}" cy="${Y(Math.log10(f(b)))}" r="5" fill="${COL[c][i]}"/><text x="${W - 54}" y="${Y(Math.log10(f(2.5))) + 4}" font-size="12" fill="var(--ink)">${n}</text>`; }); $('twin').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="the sum over the states less the vacuum, by one over the temperature">${s}</svg>`;
+    const st = {'ℤ⁸': 16, 'E₈': 240, 'ℤ²⁴': 48, 'three E₈': 720, 'Leech': 196560}; $('twinf').innerHTML = `<table class="n"><tr><th>lattice</th><th>first state</th><th>how many</th><th>the sum less 1 at β</th></tr>${L.map(([n, f, d]) => `<tr><td>${n}</td><td>Δ = ${d === .5 ? '½' : d}</td><td>${num(st[n])}</td><td>${f4(f(b))}</td></tr>`).join('')}</table><p class="note" style="margin:12px 0 4px">States of ${c === 4 ? 'E₈' : 'Leech'} at Δ = 1, 2, 3, 4: ${(c === 4 ? N1.e8 : N1.lee).slice(1, 5).map(num).join(', ')}.</p>`;
+    const mir = L.every(([, f]) => Math.abs((1 + f(1 / 1.7)) / (1.7 ** c * (1 + f(1.7))) - 1) < 1e-9); $('twin').dataset.ok = mir && N1.lee[1] === 0 && N1.lee[2] === 196560 && N1.lee[3] === 16773120 && N1.e8[2] === 2160 && L.every(([n, f, d]) => Math.abs(f(2.5) / (st[n] * Math.exp(-2 * Math.PI * d * 2.5)) - 1) < .02); };
+  $('twc').addEventListener('input', draw); $('twb').addEventListener('input', draw); draw(); }
 '''
 
 
@@ -177,7 +200,7 @@ def main():
     first = lambda f, head: '\n'.join(N.block(f, head).split('\n')[:2])   # a map's statement and its formula, without the proofs that it is linear
     code = {'__FORMU__': N.block(R18, 'def formU '), '__SHE__': first(R18, 'def shearE'), '__SHF__': first(R18, 'def shearF'), '__BOOST__': first(R18, 'def boostU'), '__NBR__': N.block(R18, 'def nbrIso '),
             '__PAIR__': N.block(FD + 'WallLattice.lean', 'def pair '), '__MIN__': N.statement(FD + 'ReferenceMinimum.lean', 'theorem exists_deSitter_minimum')}
-    N.build('strings', 'Strings and M-theory', CITED, BODY, SCRIPT, [('het-s', 'Two heterotic strings'), ('circle-s', 'One lattice'), ('walls-s', 'Eleven dimensions'), ('vac-s', 'A positive minimum'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('strings', 'Strings and M-theory', CITED, BODY, SCRIPT, [('het-s', 'Two heterotic strings'), ('circle-s', 'One lattice'), ('first-s', 'The first step'), ('walls-s', 'Eleven dimensions'), ('vac-s', 'A positive minimum'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':

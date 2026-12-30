@@ -15,6 +15,10 @@
 -- module Vendor/Whole/Dec27/EichlerProof/D4D16.lean 91b47a0d37d4c53a
 -- module Vendor/Whole/Dec27/EichlerProof/D4E8E8.lean b04aeef1382cacd6
 -- module Vendor/Whole/Dec27/EichlerProof/D4Theta.lean 91acce1f26b70dc0
+-- module Vendor/Whole/Dec30/HermiteJoin/Cold.lean bf9efeedd700ba12
+-- module Vendor/Whole/Dec30/HermiteJoin/E8Unique.lean 73d494fb2f4637d1
+-- module Vendor/Whole/Dec30/HermiteJoin/MellinBridge.lean 673944ae9ac0503f
+-- module Vendor/Whole/Dec30/HermiteJoin/Twin.lean 8a05d9a07b786959
 'RH.WittSixteen.wittRank16' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.NiemeierClasses.niemeier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.D16Rung.d16_not_e8e8' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -44,4 +48,16 @@
 'RH.ReferenceWell.casimir_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallFlux.wall_period_eq_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallFlux.flux_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 32057 MB, largest Lean process 6603 MB, 17 s compiling, done
+'RH.HermiteJoin.twin_gap_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twin_gap_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twin_extremal_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.e8_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.leech_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twinZ_leech_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twin_extremal_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.e8_coldest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.leech_coldest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twinZ_e8_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twinZ_e8_eq_E4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.e8_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.twinZ_e8_mellin_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]

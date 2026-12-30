@@ -96,6 +96,9 @@
 -- module Vendor/Whole/Dec29/YMLight/WilsonChain.lean 9517973d567a3c76
 -- module Vendor/Whole/Dec29/YMLight/WilsonCompression.lean fa04e657222c50f6
 -- module Vendor/Whole/Dec29/ZeroFree/Coupling.lean d35e3b9908b577f4
+-- module Vendor/Whole/Dec30/SwapGrowth/BlockStep.lean 9a599474a5e65913
+-- module Vendor/Whole/Dec30/SwapGrowth/SwapGrowth.lean d76c2a93863a2559
+-- module Vendor/Whole/Dec30/SwapGrowth/Window.lean 4e82f6e6cb2d350b
 -- module Vendor/Whole/Nov17/YmGapNewer/CurrentMoment.lean 60a3d6aafaa980cb
 'RH.TransferOperator.transfer_spectrum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TransferOperator.transfer_hasRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -307,4 +310,13 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 20271 MB, largest Lean process 6520 MB, 5 s compiling, done
+'RH.SwapGrowth.long_doubling2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.full_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.window_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.thickness_decides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.sign_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.blocked_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.action_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.price_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.price_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.later_error' depends on axioms: [propext, Classical.choice, Quot.sound]

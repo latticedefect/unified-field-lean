@@ -10,7 +10,7 @@ seed". The page leads with one chain, and draws it from its definitions:
 Then three pictures that no other page has: de Bruijn's pull on the zeros of the flow H_t (HeatPull), the twin pairs of polynomials over F_q (TwinPrime), and the
 waves between twin primes against Kuznetsov's prediction, which is computed and not proved (TwinLink, WindowAverage; compute/pair_primes_2026-12-29).
 What has a page of its own is linked: one pattern for every step (cusp.html#one), the rhombs (penrose.html#til-s), the lattices (codes.html, kerr.html), the
-half-boost threshold (hysteresis.html#lad-s), and chapter 11's own story of the measurement and the qubit (thesis11.html, thesis11view.py).
+half-boost threshold (hysteresis.html#lad-s), Dirac's matrices on the golden plane (thesis10.html), the free theories on E₈ and Leech (strings.html#first-s), and chapter 11's own story of the measurement and the qubit (thesis11.html, thesis11view.py).
 
 The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with /usr/bin/python3."""
 import json, re, subprocess
@@ -26,8 +26,9 @@ CITED = [
     (D + 'MeasurementFrobenius/Uncertainty', ['anticomm_uncertainty', 'uncertainty_sum', 'definite_unbiased', 'golden_circle', 'golden_energy_unbiased']),
     (D + 'TwinLink/PentagramTurn', ['turn_traces_golden', 'square_doubles', 'turn_normSq', 'turns_eleven', 'eleven_from_vieta']),
     (D + 'TwinLink/ThinRhomb', ['thick_angles', 'thin_angles', 'inflated_area']), ('Dec27/SeedShell/ShellFiftyFive', ['norm_eleven_ncard', 'shell_fifty_five']),
-    (D + 'TwinLink/NormPi', ['norm_pentagon_ncard', 'norm_pentagram_ncard']), (D + 'TwinLink/TwinSquare', ['shell_is_twin_square', 'wave_twin_link', 'twin_phase']),
-    (D + 'TwinLink/OneChain', ['steps_are_vacuum', 'twin_chain_beam']), (D + 'GoldenLadder/EverySplit', ['split_count', 'prime_rung']),
+    (D + 'TwinLink/NormPi', ['norm_pentagon_ncard', 'norm_pentagram_ncard', 'norm_three_add_phi_ncard']), (D + 'TwinLink/TwinSquare', ['shell_is_twin_square', 'wave_twin_link', 'twin_phase']),
+    (D + 'TwinLink/OneChain', ['steps_are_vacuum', 'twin_chain_beam']), (D + 'GoldenLadder/EverySplit', ['split_count', 'prime_rung']), (D + 'GoldenLadder/InertTwo', ['count_two']), (D + 'GoldenLadder/RungNine', ['rung_nine']), (D + 'GoldenLadder/OddRungs', ['odd_rung']), (D + 'IcosianPrimes/InertCount', ['inert_count']), (D + 'IcosianPrimes/EveryPrime', ['every_prime']),
+    (D + 'ThesisDirac/GoldenDirac', ['gold_eq', 'hecke_on_hands', 'wave_masses']), (D + 'ThesisDirac/GoldenClock', ['colour_turns']), (D + 'ThesisDirac/FccDirac', ['hop_is_dirac']),
     (D + 'HeatPull/HeatPull', ['pair_heat', 'pair_zeros_off', 'pair_landed', 'the_pull', 'landed', 'no_margin', 'heat_pull']),
     (D + 'BrandtCommute/EveryLevel', ['ss_hecke_comm_every_level']), (D + 'BrandtCommute/CommonEigenform', ['common_cusp_eigenvector']), (D + 'BrandtCommute/HeckeField', ['hecke_field_every_level']),
     (D + 'BrandtCommute/EigenformEveryLevel', ['eigenform_every_level']), (D + 'BrandtCommute/LocalRH', ['local_rh_every_level']), (D + 'LatticeHP/LatticeHP', ['lattice_hilbert_polya']),
@@ -35,8 +36,8 @@ CITED = [
     (D + 'TwinPrime/CubicCharacter', ['nine_card_twin_cubic_one_exists']), (D + 'TwinPrime/TwinPrime', ['six_dvd_succ_of_twin']),
     (D + 'WindowAverage/CurvedPhase', ['window_curved_phase']), (D + 'WindowAverage/WickWindow', ['window_wick']), (D + 'WindowAverage/FrobeniusWindow', ['locked_vs_free']),
     (D + 'HermiteJoin/Hermite', ['hermite_eight', 'hermite_twentyFour', 'min_two_iff_leech', 'optimal_centers_lattice']), (D + 'HermiteJoin/E8Unique', ['e8_extremal_iff']),
-    (D + 'HermiteJoin/Throat', ['leech_throat_cold_iff']), (D + 'HalfBoost/HalfBoost', ['half_boost_threshold', 'twist_lt_iff', 'at_threshold']),
-    (D + 'OneRule/Rule', ['phi_frobenius']),
+    (D + 'HermiteJoin/MellinBridge', ['e8_spectrum', 'twinZ_e8_mellin_zeta']), (D + 'HermiteJoin/Throat', ['leech_throat_cold_iff']), (D + 'HalfBoost/HalfBoost', ['half_boost_threshold', 'twist_lt_iff', 'at_threshold']),
+    (D + 'OneRule/Rule', ['phi_frobenius']), (D + 'SwapGrowth/Window', ['long_doubling2', 'full_step2']), (D + 'SwapGrowth/BlockStep', ['price_rate']),
 ]
 LEVELS = (23, 37, 61, 89, 167)
 
@@ -75,6 +76,7 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
   <p>The step in two acts on it by a small table A, and A² + A = 1 ({{brandt_goldenR}}). Its two values are therefore 1/φ and −φ, with φ the golden ratio. The step in four does the same with the two values exchanged: T₄ = X T₂ X, where X is the exchange ({{T4_eq_conj}}). The step in eight is −√5 Z, and Z is the flip that tells the two values apart ({{T8_eq_Z}}). One angle serves them all, however far you go up ({{golden_resonance}}).</p>
   <p>Now Z and X are both flips, and they get in each other’s way: ZX = −XZ ({{Z_anticomm_X}}). That alone is enough for an uncertainty principle. In every real state ⟨Z⟩² + ⟨X⟩² is at most 1 ({{anticomm_uncertainty}}), so the two spreads together are never less than 1 ({{uncertainty_sum}}). Two flips that anticommute are like two directions at a right angle, and a state is a point no farther out than the circle. For the golden qubit it is always on the circle ({{golden_circle}}).</p>
   <p>Turn the state until the step in two has a certain value. Then the exchange is completely open ({{definite_unbiased}}, {{golden_energy_unbiased}}).</p>
+  <p>The same plane carries Dirac’s matrices for the electron, with Z in the place of γ⁵ and X in the place of γ⁰ ({{gold_eq}}). The steps read γ⁵ and never do more ({{hecke_on_hands}}). It takes the colours to turn one hand into the other ({{colour_turns}}). That is <a href="thesis10.html">a story of its own</a>.</p>
 </section>
 <div class="fig"><div class="controls"><label for="qa">the state, turned by <b id="qav"></b></label> <input id="qa" type="range" min="-900" max="900" value="100" style="flex:1;min-width:180px"> <button class="btn sm" id="qz">certain about Z</button> <button class="btn sm" id="qx">certain about X</button></div>
   <div class="two"><div class="chart"><h4>Every real state is on the circle</h4><div class="cap">Across: ⟨Z⟩. Up: ⟨X⟩. The bars are the two spreads, 1 − ⟨Z⟩² and 1 − ⟨X⟩²</div><div id="c-circ"></div></div><div class="chart"><h4>What the steps in 2, 4 and 8 read on it</h4><div class="cap">Rings: the two values each step can give. Dot: the mean</div><div id="c-read"></div></div></div></div>
@@ -83,6 +85,7 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
   <h3>The seed</h3>
   <p>The values 1/φ and −φ are the two solutions of x² + x = 1. The same pair stands somewhere else. Turn by a fifth of a circle, and by two fifths. Then 2 cos 72° = 1/φ and 2 cos 144° = −φ ({{turn_traces_golden}}). The first is the turn of a pentagon and the second the turn of a pentagram. Turn twice, and you go from the one to the other ({{square_doubles}}), as the step in four did.</p>
   <p>Now go two steps straight on and one more at that angle. The squared distance is 5 + 4 cos θ ({{turn_normSq}}). For the pentagon it is 3 + 2φ, for the pentagram 5 − 2φ, and the product is 11 ({{turns_eleven}}). Nothing is needed for this but x² + x = 1 ({{eleven_from_vieta}}). So 11 can be read off the qubit as well. It is the determinant of 5 + 2A.</p>
+  <p>There is a shorter way to it. Light’s number is 3, and 3 − A is what a step falls short of light. On the qubit its two values are 3 − 1/φ and 3 + φ, and they too multiply to 11 ({{wave_masses}}). The second is itself the squared length of 1440 icosians, which is 120 · 12 ({{norm_three_add_phi_ncard}}).</p>
 </section>
 <div class="fig"><div class="controls"><label for="sa">angle θ = <b id="sav"></b></label> <input id="sa" type="range" min="0" max="180" value="72" style="flex:1;min-width:180px"> <button class="btn sm" id="s72">72°</button> <button class="btn sm" id="s144">144°</button></div>
   <div class="two"><div class="chart"><h4>Two steps on, and one at the angle θ</h4><div class="cap" id="tilecap"></div><div id="c-step"></div></div><div class="chart"><h4>The squared distance, 5 + 4 cos θ</h4><div class="cap">The two rings multiply to 11</div><div id="c-len"></div></div></div></div>
@@ -93,7 +96,7 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
   <div class="chart"><h4>Twelve turns times twelve</h4><div class="cap">Rows: pentagon turns. Columns: pentagram turns. Click a cell, or the edge for a whole row or column</div><div id="c-grid"></div><p class="note" id="seedsay" style="margin:10px 0 0"></p></div></div>
 <section class="story">
   <p>Twelve is 11 + 1. That is also the number by which a step at 11 multiplies light ({{steps_are_vacuum}}). And 144 = 11 · 13 + 1 is the square that stands between the twin primes 11 and 13 ({{shell_is_twin_square}}). Of either step alone there are 120 · 12 ({{norm_pentagon_ncard}}, {{norm_pentagram_ncard}}). Until the 30th, 11 was the only prime with such a count. Now every prime p that ends in 1 or 9 has one, 120 (p + 1)² ({{split_count}}), and so
-  does every odd rung of the Fibonacci ladder whose number left is prime ({{prime_rung}}). Those are the primes at which Frobenius leaves φ alone. At the others, 2 and 5 aside, it trades φ for its partner 1 − φ ({{phi_frobenius}}).</p>
+  does every odd rung of the Fibonacci ladder whose number left is prime ({{prime_rung}}). A prime that ends in 3 or 7 does not break in two, and neither does 2. There the count is 120 (p² + 1) ({{inert_count}}, {{count_two}}). One rule covers every prime of the numbers a + bφ, also the one above 5: there are 120 for each way a step can go, and the number of ways is what light gets there ({{every_prime}}). With the prime 2 the ninth rung is done too, where the number left is 76 = 4 · 19: it has 1,008,000 points ({{rung_nine}}). And so is every odd rung whose number left has no odd prime twice ({{odd_rung}}). The primes that end in 1 or 9 are those at which Frobenius leaves φ alone. At the others, 2 and 5 aside, it trades φ for its partner 1 − φ ({{phi_frobenius}}).</p>
   <p class="not"><b>What is proved, and what is our reading.</b> Each sentence with a name beside it is a theorem, with the hypotheses of its Lean file. That the qubit at 167 and the two turns share their pair of numbers follows from two of them: both pairs solve one equation. No map from the network at 167 to the icosians is in the Lean, and the same equation turns up on other networks, already at 23. The table A is that of the fifteen places the Lean carries for 167, and it is not yet
   proved in Lean that this list is the list of curves. “Measurement”, “qubit” and “seed” are our words for a flip, a plane and a shell. That quantum fluctuation is this exchange is an idea, and no theorem here says so. Heisenberg’s own pair, place and momentum, needs infinitely many dimensions and is not here. Two golden qubits do reach the most that quantum mechanics allows in John Bell’s test, 2√2 ({{chsh_golden}}).</p>
 </section>
@@ -106,12 +109,17 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
     <tr><td>its numbers lie in one number field, each within Ramanujan’s bound</td><td>one prime at a time</td><td>proved, all primes together</td><td>{{hecke_field_every_level}}, {{eigenform_every_level}}</td><td><a href="cusp.html#one">the networks</a></td></tr>
     <tr><td>the measurement of the thesis’s chapter 11 is Frobenius, and changes nothing exactly at the Monster’s fifteen primes</td><td>not in the tree</td><td>proved</td><td>{{readout_trivial_iff_monster}}</td><td><a href="thesis11.html">chapter 11</a></td></tr>
     <tr><td>an uncertainty principle from two flips that anticommute</td><td>not in the tree</td><td>proved, for any such pair</td><td>{{anticomm_uncertainty}}</td><td><a href="#qubit-s">above</a></td></tr>
-    <tr><td>icosians of squared length p</td><td>counted at p = 11</td><td>120 (p + 1)², every p that ends in 1 or 9</td><td>{{split_count}}</td><td><a href="unfold.html">the shadows of E₈</a></td></tr>
+    <tr><td>icosians of squared length p</td><td>counted at p = 11</td><td>120 (p + 1)² or 120 (p² + 1), every p but 5</td><td>{{split_count}}, {{inert_count}}</td><td><a href="unfold.html">the shadows of E₈</a></td></tr>
+    <tr><td>the odd rungs of the ladder</td><td>rung 5</td><td>every one whose number left has no odd prime twice</td><td>{{odd_rung}}, {{rung_nine}}</td><td><a href="unfold.html">the shadows of E₈</a></td></tr>
+    <tr><td>Dirac’s matrices on the golden plane at 167, and his operator as a hop between twelve neighbours</td><td>the matrices alone</td><td>proved</td><td>{{gold_eq}}, {{hop_is_dirac}}</td><td><a href="thesis10.html">chapter 10</a></td></tr>
     <tr><td>the shortest step of any lattice with 8 or 24 directions</td><td>not in the tree</td><td>the best bounds, γ₈ ≤ 2 and γ₂₄ ≤ 4</td><td>{{hermite_eight}}, {{hermite_twentyFour}}</td><td><a href="codes.html#golay">the codes</a></td></tr>
     <tr><td>which lattices reach them</td><td>not in the tree</td><td>E₈ and Leech, and no others</td><td>{{e8_extremal_iff}}, {{min_two_iff_leech}}</td><td><a href="codes.html#golay">the codes</a></td></tr>
+    <tr><td>the free theory whose charges are the points of E₈</td><td>its lattice alone</td><td>240 σ₃(n) states at the level n, and its sum over all temperatures is ζ(w) ζ(w − 3), up to known factors</td><td>{{e8_spectrum}}, {{twinZ_e8_mellin_zeta}}</td><td><a href="strings.html#first-s">strings</a></td></tr>
     <tr><td>the throat is lowest at the Leech lattice</td><td>among 24 lattices</td><td>among all with one point to a unit of volume, for narrow bells</td><td>{{leech_throat_cold_iff}}</td><td><a href="kerr.html#grid">the throat</a></td></tr>
     <tr><td>the flow pulls the zeros to the line, and leaves no margin</td><td>in pieces</td><td>one statement</td><td>{{heat_pull}}</td><td><a href="#pull-s">below</a></td></tr>
     <tr><td>twin pairs of polynomials of degree 2 and 3</td><td>formulas found by computer</td><td>proved, degree 2 for odd q, degree 3 for q prime to 6</td><td>{{card_twin_quadratic_chi4}}, {{nine_card_twin_cubic_two}}</td><td><a href="#twin-s">below</a></td></tr>
+    <tr><td>clogs of flux in the SU(2) lattice, when a block doubles</td><td>one question for all four sides</td><td>the two long sides give a factor of four, proved; the thickness is what is left</td><td>{{long_doubling2}}, {{full_step2}}</td><td><a href="yangmills.html#open-s">Yang–Mills</a></td></tr>
+    <tr><td>how fast the price of a clog reaches π²</td><td>not known</td><td>within K/L<sup>1/4</sup> at the side L</td><td>{{price_rate}}</td><td><a href="yangmills.html#open-s">Yang–Mills</a></td></tr>
     <tr><td>where the hole takes over from the confined phase</td><td>one rung, read three ways</td><td>the rung where the boost of a Kerr hole passes ½</td><td>{{half_boost_threshold}}</td><td><a href="hysteresis.html#lad-s">hysteresis</a></td></tr>
   </table></div>
 </section>
@@ -169,6 +177,8 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
   <ul class="open">
     <li><b>Twin primes</b> among the whole numbers.</li>
     <li><b>The tie between two primes</b> as a theorem. It needs Kuznetsov’s formula in Lean.</li>
+    <li><b>The electron’s mass.</b> The thesis has two operators for it, and which one it is, and what fixes its size, is open. See <a href="thesis10.html#mass">chapter 10</a>.</li>
+    <li><b>The other rungs.</b> The even ones, and the odd ones whose number left has an odd prime twice. The first of those is rung 55.</li>
     <li><b>The list at 167.</b> That the fifteen places of the Lean’s table are the special curves, in one order that serves the step in two and the flip.</li>
     <li><b>The flow from another start.</b> De Bruijn’s pull is proved from t = 0 only.</li>
     <li><b>A packing in 8 directions</b> that is best must be a lattice packing. In Lean this step is there for 24 directions, and for 8 only among lattices.</li>

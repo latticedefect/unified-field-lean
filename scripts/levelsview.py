@@ -14,6 +14,7 @@ import notepage as N
 
 T = 'Theorems/Thm_RH_'
 CITED = [
+    ('Dec30/HermiteJoin/MellinBridge', ['e8_spectrum', 'twinZ_e8_mellin_zeta']),
     (T + 'DLadder_Low_two_squares_count', ['two_squares_count']), (T + 'DLadder_Four_jacobi_four_squares', ['jacobi_four_squares']), (T + 'DLadder_rE8_eq', ['rE8_eq']), ('Vendor/Nov01/Octavians', ['normSq_mul_vendored']),
     (T + 'DLadder_Z2_inversion', ['Z2_inversion']), (T + 'DLadder_Z4_inversion', ['Z4_inversion']), (T + 'FoldOrbits_rungRefl_invol', ['rungRefl_invol']), (T + 'FoldOrbits_rungRefl_fixed_iff', ['rungRefl_fixed_iff']),
     (T + 'DLadder_Low_ZZ2_eq_zeta', ['ZZ2_eq_zeta']), ('Dec24/FieldLines/GaussianLines', ['d2Lines']), (T + 'DLadder_Four_ZZ4_eq_zeta', ['ZZ4_eq_zeta']),
@@ -87,6 +88,7 @@ BODY = N.STORY + r'''
 <section class="story" id="holds">
   <h2>What holds the zeros?</h2>
   <p>The mirror was there at every setting, and the zeros left the line all the same. So it is not the mirror that holds them. At 2, 4 and 8 the counts are put together from primes, and at 2, 4 and 8 the zeros keep to their lines. For four squares, that sentence is the Riemann hypothesis itself. Each follows from the other ({{rh_iff_d4Lines}}). It is the same for the best lattice in eight dimensions, E₈ ({{rh_iff_e8Lines}}). And it is proved ({{riemann_hypothesis}}).</p>
+  <p>The count for E₈ has a second life in physics. Take a theory of free waves whose charges are the points of that lattice. At the level n it has 240 states for the sum of the cubes of the divisors of n ({{e8_spectrum}}). Heat it, add up what it does at every temperature with the right weight, and ζ(w) ζ(w − 3) comes out, with factors that are known ({{twinZ_e8_mellin_zeta}}). So the setting 8 of the knob is also a sum over all temperatures. There is more on <a href="strings.html#first-s">the page about strings</a>.</p>
   <p>It is tempting to stop here and say that the mirror and the primes together hold the zeros. Take one more step. In December 2026 <a href="https://hexagonmath.org/2612.03876v1">a paper by Adam Henriksson</a> described a function that has a mirror, and is also a product over the primes, with twenty-five factors for each prime, every one of size exactly one. You could not ask for better behaviour. And it has zeros off the line. The paper says that a machine wrote most of it and that nobody has reviewed it. But its proof is written in Lean, and we have compiled it here ({{expanded}}).</p>
   <p>This takes nothing away from ζ. The function was built for the purpose. But it tells you what a proof has to do. It is not enough to know that ζ has a mirror and that it is a product over the primes. A proof has to use the primes themselves, the ones we have.</p>
 </section>

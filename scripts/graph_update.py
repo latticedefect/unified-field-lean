@@ -16,7 +16,8 @@ Usage (repository root, after the day's modules are compiled):
   /usr/bin/python3 scripts/graph_update.py             read what changed, merge, write the two files and the ledger
   /usr/bin/python3 scripts/graph_update.py --check     read nothing: list the modules with theorems the map does not have, and the
                                                        folders since 23 December that dag/STATE.md never names; exit 1 if any
-  options: --all (read every module again), --only PREFIX (modules under this name), --jobs N (Lean processes at once, default 2)
+  options: --all (read every module again), --only PREFIX (modules under this name), --committed (leave out files git does not know,
+           which are another session's work in progress), --jobs N (Lean processes at once, default 2)
 Then: /usr/bin/python3 scripts/routes.py && /usr/bin/python3 scripts/viewer.py && /usr/bin/python3 scripts/viewer_nav.py
 Each Lean process runs inside scripts/memguard.sh. A run that is stopped keeps its finished batches (.lake/graph_part/)."""
 import argparse, collections, concurrent.futures as cf, glob, hashlib, json, os, re, shutil, subprocess, sys, time
@@ -182,10 +183,13 @@ def close(G):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true'); ap.add_argument('--all', action='store_true')
-    ap.add_argument('--only', default=''); ap.add_argument('--jobs', type=int, default=2)
+    ap.add_argument('--only', default=''); ap.add_argument('--jobs', type=int, default=2); ap.add_argument('--committed', action='store_true')
     a = ap.parse_args()
     mods, led = modules(), ledger()
     want = [m for m in mods if (a.all or led.get(m) != mods[m][0]) and (m + '.').startswith(a.only)]
+    if a.committed:
+        known_to_git = {f[:-5].replace('/', '.') for f in subprocess.run(['git', 'ls-files', '*.lean'], capture_output=True, text=True).stdout.split('\n')}
+        want = [m for m in want if m in known_to_git]
     un = [m for m in want if not mods[m][2]]
     todo = [m for m in want if mods[m][2]]
     if a.check:
