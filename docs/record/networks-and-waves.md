@@ -387,7 +387,8 @@ eigenvector, an even Hecke–Maaß wave with `EvenCoeffL2` and no escape of mass
 cusp vector the smoothing does not kill, an even wave exists (`exists_evenWave`).
 
 Open: the Laplacian as a self-adjoint operator on all of `H_c`; the completeness of the resonance vectors in what is left (not needed for the spectrum; with the Cauchy
-Gram matrix it would give a similarity to the lattice model, not a unitary equivalence); and, for the even sector, that a nonzero even cusp form exists (Selberg's theorem, through the
+Gram matrix it would give a similarity to the lattice model, not a unitary equivalence); and, for the even sector, that a nonzero even cusp form exists (the odd ones exist and are counted, `T²/24` up to `23 T^{5/3}`, by the tree's Weyl law on the table,
+`RH.GravityLaw.WeylLaw.table_weyl_law`; for the even ones it is Selberg's theorem, through the
 trace formula or Weyl's law), its one named input.
 
 ## The open end: echoes, Serre's ray and the 167 network opened at a loop

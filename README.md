@@ -92,7 +92,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    `C^{1 + rank}`, from OpenAI's abc and Alpöge's projects 05 and 10, and at most `C^{1 + r}` with `r` the order of `L(E, s)` at `s = 1`, with OpenAI's
    rank statement (`RH.FourRows.integralPoints_le_of_abc`, `RH.InputJoins.MordellWeilInput.integralPoints_le_order_bsd`).
    Strong BSD: `L(E, s)` has an entire continuation whose order at `1` is the rank and whose leading coefficient there is not zero, with no hypothesis
-   (`RH.FiveProved.strongBSD_order_clause`); the value of that coefficient, `Ω R |Ш| ∏ c_p / |E(ℚ)_tors|²`, is OpenAI's `strong_bsd`, whose source is now in the
+   (`RH.FiveProved.strongBSD_order_clause`); the value of that coefficient, `Ω R |Ш| ∏ c_p / |E(ℚ)_tors|²`, is proved: OpenAI's `strong_bsd`, accepted by the comparator, whose source is now in the
    tree (`Ports/OpenaiErh/OAI/NumberTheory/EllipticCurve/BSD/MinimalEquation.lean`) and is used here as the named statement `RH.StrongBSD.StrongBSD`.
 6. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
    and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
@@ -173,8 +173,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
 23. **The parity barrier of the twin prime problem is the parity of a rank.** Over `𝔽_q[t]` the parity input is a theorem in degree 2: for every `h ≠ 0` the monic
    quadratics have `Σ μ(f) μ(f + h) = −q`, two-point Chowla (`RH.TwinPrime.chowla_quadratic`). Over `ℚ`, `μ(n) μ(n + 2)` is exactly the product of the local signs
    at the nodes of the twin Frey curve `y² = x(x − n)(x + 2)`, one for each prime of `n(n + 2)` (`RH.FreyChain.twin_parity_nodes`), and the sign of that curve's
-   `L`-function is `(−1)^rank`, by OpenAI's modularity and weakBSD (`RH.FreyChain.twinFrey_sign`). With the classical local root numbers, a named statement checked
-   with PARI on 1,936 curves, `μ(n) μ(n + 2) = −(−2/n)(−1)^rank E_n(ℚ)`, so the parity input over `ℚ` is the statement that these ranks are even as often as odd
+   `L`-function is `(−1)^rank`, by OpenAI's modularity and weakBSD (`RH.FreyChain.twinFrey_sign`). With the local root numbers, whose sign at each node is the Atkin–Lehner relation
+   proved in OpenAI's modularity (`OAI.NumberTheory.RankCircuits.XL.DL.euler`, compiled here) and whose product over the level with the factor at 2 is a named
+   statement checked with PARI on 1,936 curves, `μ(n) μ(n + 2) = −(−2/n)(−1)^rank E_n(ℚ)`, so the parity input over `ℚ` is the statement that these ranks are even as often as odd
    (`RH.FreyChain.twin_parity_rank`, `twinParityZ_iff_ranks`). That average is open.
 
 ### Minor milestones

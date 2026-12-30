@@ -408,7 +408,7 @@ and function `g` on `ℤ/M` (`no_polynomial_character`, `fricke_character_chain`
 **The Frey chain** (join 542, `RH.FreyChain`). The twin Frey curve `E_n` is an elliptic curve over `ℚ` with `Δ = 64 n²(n + 2)²` and a node at every
 odd prime of `n(n + 2)` (`twinFrey_Δ`, `node_at`). The character in `twin_frey_parity` is identically `1` (`chi8_mul_chi8'`), so `μ(n) μ(n + 2)` is exactly the
 product of the local signs at the nodes (`twin_parity_nodes`). The sign of `L(E_n, s)` is `(−1)^rank E_n(ℚ)` with no hypothesis (`twinFrey_sign`, from
-`RH.DensityFunctional.exists_sign`). With the classical local root numbers (`TwinFreySign`, named; Deligne, Rohrlich; checked with PARI on 1,295 curves)
+`RH.DensityFunctional.exists_sign`). With the local root numbers (`TwinFreySign`: at each node `w_p = −a_p`, the Atkin–Lehner relation proved in OpenAI's modularity, `OAI.NumberTheory.RankCircuits.XL.DL.euler`, compiled in this tree; the product over the level and the factor at 2 named, checked with PARI on 1,295 curves)
 `μ(n) μ(n + 2) = −(−2/n)(−1)^rank E_n(ℚ)` (`twin_parity_rank`; PARI: 1,936 curves), and `TwinParityZ` holds exactly when these rank signs average to `0`
 (`twinParityZ_iff_ranks`): the parity input is the parity of the rank in the family `y² = x(x − n)(x + 2)`. Strong BSD reads the nodes as `I₂` fibres with
 `c_p = 2` (PARI, not Lean).

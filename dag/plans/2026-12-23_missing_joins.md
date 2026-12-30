@@ -15019,6 +15019,8 @@ Tom: "isn't the frey cureve like a big deal", "Build the Frey chain" (on "Lean: 
 
 **Triviality.** `twin_parity_nodes` drops a character that is identically `1` (a computation in `ZMod 8`); `twinFrey_sign` is `exists_sign` at `E_n`; the content is the join: the twin parity, the curve's nodes, its root number and its rank, one sign.
 
+**Addendum (Tom: "I still think you are underselling how far we are").** The sign at each node, `w_p = −a_p`, is not only classical: it is the Atkin–Lehner relation at a prime dividing the level once, which OpenAI's modularity proves, `OAI.NumberTheory.RankCircuits.XL.DL.euler` (the instance of `Sys.Euler` in `XL.Assembly`: the sign at exponent 1 is minus the Atkin–Lehner sign and the trace of Frobenius is `s(q + 1)`), compiled in this tree. Of `TwinFreySign` what is left named is the factorisation of the Fricke sign over the primes of the level and the eigenvalue at 2 (conductor exponent 5), the part PARI checks.
+
 ## 543. Chapter 5 on the actual network: the Φ₂-correspondence on the 15 supersingular j-invariants, the golden pair as the Frobenius-odd sector, every cusp eigenvalue in the band, and the Hagedorn margin as an operator inequality, 2026-12-30
 
 Tom: "anything else with chapter 5 conncetionsn with new or exxisting lean here". Lean: `Vendor/Whole/Dec30/ThesisCh5/Network.lean` (`RH.ThesisCh5`, 8 theorems, `#print axioms` in `ThesisCh5/NetworkAxioms.lean`, standard; built under memguard, 31 s, peak 5.9 GB; it does not import the Hagedorn chain; receipt `compute/sage/thesis_ch5/axioms.out`, now 33 lines).
