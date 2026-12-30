@@ -32,7 +32,7 @@ CITED = [
     (D + 'HeatPull/HeatPull', ['pair_heat', 'pair_zeros_off', 'pair_landed', 'the_pull', 'landed', 'no_margin', 'heat_pull']),
     ('Dec24/DeBruijnStrip/StripTheorem', ['deBruijnContraction']), (D + 'TwinPrime/QuarticCount', ['sixteen_card_twin_quartic']),
     (D + 'WaveSystem/TrackA/ConstantTerm', ['integral_eisStar_eq']), (D + 'WaveSystem/HalfPoint', ['lap1_eisStar_all', 'lap1_eisStar_half']), (D + 'WaveSystem/ContinuousSpectrum', ['continuous_spectrum']), (D + 'WaveSystem/TrackF1/WaveEq', ['wave_equation']), (D + 'WaveSystem/TrackF1/HalfWave', ['dAlembert']), (D + 'WaveSystem/TrackF1/Energy', ['energy_norm']), (D + 'WaveSystem/TrackF2/TransRep', ['transRep_wave']), (D + 'WaveSystem/TrackF2/Incoming', ['outRep_inData']), (D + 'OpenEnd/Ray', ['ray_zeta', 'rayPhi_unit']), (D + 'GoldenLadder/GoldenZetaIdeals', ['lseries_icosian_ideals']), (D + 'GoldenLadder/ZetaKTwo', ['dedekindZeta_two']), (D + 'WaveSystem/TrackC2/Realisation', ['maassSelbergRealisation']),
-    (D + 'FibSquares/FibSquares', ['fib_isSquare_iff']), (D + 'FibSquares/RungFive', ['fib_rung_iff']), (D + 'TwinLink/Rungs', ['wave_rung_link', 'rung_phase', 'middle_is_light_iff', 'rung_square', 'strip_card', 'square_is_strips', 'three_pairs', 'pair_in_band', 'rung_height', 'clock_turn']), (D + 'TwinLink/EveryPrimeTwin', ['twin_has_split']), (D + 'TwinLink/SixthShell', ['twin_square_fib_iff', 'rung_twin_square_iff']),
+    (D + 'FibSquares/FibSquares', ['fib_isSquare_iff']), (D + 'FibSquares/RungFive', ['fib_rung_iff']), (D + 'TwinLink/Rungs', ['wave_rung_link', 'rung_phase', 'middle_is_light_iff', 'rung_square', 'strip_card', 'square_is_strips', 'three_pairs', 'pair_in_band', 'rung_height', 'clock_turn']), (D + 'TwinLink/PairHole', ['pair_hole_horizons', 'pair_hole_strip', 'pair_extremal_iff', 'pair_inversion', 'phase_is_extremality', 'golay_twist_hole']), ('Dec18/TurokCmHartnollMp/CodeZeta', ['hamming_hole', 'golay_holes']), (D + 'TwinLink/EveryPrimeTwin', ['twin_has_split']), (D + 'TwinLink/SixthShell', ['twin_square_fib_iff', 'rung_twin_square_iff']),
     (D + 'ThesisDirac/ColourMass', ['mass_of_field', 'colouring_no_mass']), (D + 'ThesisDirac/CurvatureMass', ['curvature_middle', 'curvature_outer']), (D + 'ThesisDirac/CurvatureGap', ['curvature_gap', 'curvature_gap_reached']), (D + 'FiveProved/SmallBoxEnds', ['smallBox_ranges_with_szzEnds']), (D + 'FiveProved/PoincareGap', ['gap_ranges_with_szz']),
     (D + 'BrandtCommute/EveryLevel', ['ss_hecke_comm_every_level']), (D + 'BrandtCommute/CommonEigenform', ['common_cusp_eigenvector']), (D + 'BrandtCommute/HeckeField', ['hecke_field_every_level']),
     (D + 'BrandtCommute/EigenformEveryLevel', ['eigenform_every_level']), (D + 'BrandtCommute/LocalRH', ['local_rh_every_level']), (D + 'LatticeHP/LatticeHP', ['lattice_hilbert_polya']),
@@ -170,6 +170,10 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
 </section>
 <div class="fig two"><div class="chart"><h4>Each rung is the square below it and one strip more</h4><div class="cap">Rung r adds a strip of 2r − 1 cells, the numbers between its two primes. The whole square, r², is how far their product falls below the square of the middle</div><div id="c-rung"></div></div><div class="card" style="overflow-x:auto"><table class="n" id="rtab"></table></div></div>
 <section class="story">
+  <p><b>A pair is a black hole.</b> The tree reads a wave’s number λ at a prime q as a black hole of mass λ/4 and spin √q/2, whose two horizons are half the two roots of the prime’s factor z² − λz + q. Read a pair of primes the same way, with λ = p + q at the number pq. The hole has its horizons at p/2 and q/2, on the primes ({{pair_hole_horizons}}). They are r apart, the rung ({{pair_hole_strip}}), and they become one, an extremal hole, only when the two primes are one prime ({{pair_extremal_iff}}). Turning r into a²/r, with a the spin, swaps the two horizons and so the two primes ({{pair_inversion}}). That swap is the bit of the codes: in the field with eight elements it is the twist that turns three Hamming codes into Golay’s, and what it does to a code is a Kloosterman sum. Kuznetsov’s formula reads the pair through Kloosterman sums of the same swap, and its first term falls short of whole turns by 8π times the hole’s mass less its spin ({{phase_is_extremality}}): the two last columns of the table above. The codes are on the other side. Hamming’s hole and every hole of Golay’s zeta have no horizon at all ({{hamming_hole}}, {{golay_holes}}), and nor has any hole the Golay twist makes ({{golay_twist_hole}}). A pair of primes has two, and twins are the pairs nearest the edge.</p>
+</section>
+<div class="fig"><div class="card" style="overflow-x:auto"><h4>Two sides of the edge</h4><div class="cap">The hole of λ at q: mass λ/4, spin √q/2. Below the edge, λ² &lt; 4q, it has no horizon; past it, two. The Golay twist’s holes are computed here from the Kloosterman sums over 𝔽₈</div><table class="n" id="htab"></table></div></div>
+<section class="story">
   <p>Take many waves and average b(p) b(p + 2). If the two primes did not know of each other the average would be 0. It is not. Below are the 1092 odd waves of the LMFDB’s table, by the distance of the two primes, and beside them what Kuznetsov’s formula says, with no number left to choose. Twins are tied most.</p>
 </section>
 <div class="fig two"><div class="chart"><h4>How two primes at the distance h are tied</h4><div class="cap">Blue: the mean of b(p) b(p + h), with its error. Orange: Kuznetsov’s formula</div><div id="c-gap"></div></div><div class="chart"><h4>Twins only, by how far the wave turns between them</h4><div class="cap">Across: t log((p + 2)/p), t the wave’s frequency. The curve is drawn through the predictions</div><div id="c-turn"></div></div></div>
@@ -306,10 +310,16 @@ $('tq').innerHTML = QS.map(q => `<button class="btn sm">${q}</button>`).join(' '
 { const R = 5, S = 320, w = S / R; let s = ''; for (let i = 0; i < R; i++) for (let j = 0; j < R; j++){ const k = Math.max(i, j) + 1; s += `<rect x="${(i * w).toFixed(1)}" y="${(S - (j + 1) * w).toFixed(1)}" width="${(w - 2).toFixed(1)}" height="${(w - 2).toFixed(1)}" fill="${k % 2 ? 'var(--s1)' : 'var(--s2)'}" fill-opacity="${(.2 + .12 * k).toFixed(2)}" data-tip="rung ${k}: a strip of ${2 * k - 1}, a square of ${k * k}"/>`; }
   for (let k = 1; k <= R; k++) s += `<text class="lab" x="${((k - .5) * w).toFixed(1)}" y="${(S - (k - .5) * w + 5).toFixed(1)}" text-anchor="middle">${2 * k - 1}</text>`; svg('c-rung', S, S, 'the rungs as squares made of strips', s);
   const isP = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
-  const RP = [[11, 13], [163, 167], [23, 29], [89, 97], [139, 149]].map(([p, q]) => { const r = (q - p) / 2, m = (p + q) / 2, sh = 2 * m - 2 * Math.sqrt(p * q), lead = r * r / m; let next = isP(p) && isP(q); for (let n = p + 1; n < q; n++) next = next && !isP(n);
-    return { p, q, r, m, off: m * m - p * q, btw: q - p - 1, sh, lead, ok: next && m * m - p * q === r * r && q - p - 1 === 2 * r - 1 && lead <= sh + 1e-12 && sh <= lead + r ** 4 / (2 * m ** 3) + 1e-12 }; });
-  $('rtab').innerHTML = '<tr><th>p, q</th><th>rung r</th><th>middle m</th><th>m² − pq</th><th>numbers between</th><th>4π√(pq) short of whole turns</th><th>r²/m</th></tr>' + RP.map(x => `<tr><td style="white-space:nowrap">${x.p}, ${x.q}</td><td>${x.r}</td><td>${x.m}</td><td>${x.off}</td><td>${x.btw}</td><td>${x.sh.toFixed(5)}</td><td>${x.lead.toFixed(5)}</td></tr>`).join('');
-  $('c-rung').dataset.ok = RP.every(x => x.ok); }
+  const RP = [[11, 13], [163, 167], [23, 29], [89, 97], [139, 149]].map(([p, q]) => { const r = (q - p) / 2, m = (p + q) / 2, sh = 2 * m - 2 * Math.sqrt(p * q), lead = r * r / m, ext = 4 * ((p + q) / 4 - Math.sqrt(p * q) / 2); let next = isP(p) && isP(q); for (let n = p + 1; n < q; n++) next = next && !isP(n);
+    return { p, q, r, m, off: m * m - p * q, btw: q - p - 1, sh, lead, ext, ok: next && Math.abs(ext - sh) < 1e-9 && m * m - p * q === r * r && q - p - 1 === 2 * r - 1 && lead <= sh + 1e-12 && sh <= lead + r ** 4 / (2 * m ** 3) + 1e-12 }; });
+  $('rtab').innerHTML = '<tr><th>p, q</th><th>rung r</th><th>middle m</th><th>m² − pq</th><th>numbers between</th><th>4π√(pq) short of whole turns</th><th>r²/m</th><th>4 (M − a)</th></tr>' + RP.map(x => `<tr><td style="white-space:nowrap">${x.p}, ${x.q}</td><td>${x.r}</td><td>${x.m}</td><td>${x.off}</td><td>${x.btw}</td><td>${x.sh.toFixed(5)}</td><td>${x.lead.toFixed(5)}</td><td>${x.ext.toFixed(5)}</td></tr>`).join('');
+  $('c-rung').dataset.ok = RP.every(x => x.ok);
+  // the two sides of the edge: the codes' holes (Hamming's; the Golay twist's, λ = 1 − K(a) at q = 8, K the Kloosterman sum over 𝔽₈ = 𝔽₂[x]/(x³ + x + 1)) and the pairs' holes
+  const fm = (a, b) => { let r = 0; for (let i = 0; i < 3; i++) if (b >> i & 1) r ^= a << i; for (let i = 4; i >= 3; i--) if (r >> i & 1) r ^= 0b1011 << (i - 3); return r; }, tr = y => { const y2 = fm(y, y), y4 = fm(y2, y2); return (y ^ y2 ^ y4) & 1; }, finv = x => { for (let y = 1; y < 8; y++) if (fm(x, y) === 1) return y; return 0; };
+  const KL = [1, 2, 3, 4, 5, 6, 7].map(a => { let k = 0; for (let x = 0; x < 8; x++) k += tr(finv(x) ^ fm(a, x)) ? -1 : 1; return k; }), lams = [...new Set(KL.map(k => 1 - k))].sort((a, b) => a - b);
+  const HR = [{ n: 'Hamming’s code', q: 2, l: -2 }, ...lams.map(l => ({ n: `the Golay twist, K = ${1 - l}`, q: 8, l })), ...RP.map(x => ({ n: `the primes ${x.p} and ${x.q}`, q: x.p * x.q, l: x.p + x.q, h: [x.p / 2, x.q / 2] }))];
+  $('htab').innerHTML = '<tr><th>hole</th><th>q</th><th>λ</th><th>λ² − 4q</th><th>horizons</th></tr>' + HR.map(x => `<tr><td>${x.n}</td><td>${x.q}</td><td>${num(x.l, 0)}</td><td>${num(x.l * x.l - 4 * x.q, 0)}</td><td>${x.h ? x.h.join(', ') : 'none'}</td></tr>`).join('');
+  $('htab').dataset.ok = HR.every(x => x.h ? x.l * x.l - 4 * x.q === (2 * (x.h[1] - x.h[0])) ** 2 && x.h.every(r => Math.abs(r * r - x.l / 2 * r + x.q / 4) < 1e-6) : x.l * x.l < 4 * x.q) && lams.length === 3 && KL.every(k => (k - 1) ** 2 <= 32); }
 
 drawRho(); drawQubit(); drawStep(); drawSeed(); drawPull(); drawTwin(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawRho(); drawSeed(); });
 '''
@@ -330,6 +340,22 @@ def main():
         r, m, sh = (q - p) // 2, (p + q) // 2, (p + q) - 2 * (p * q) ** .5
         assert prime(p) and prime(q) and not any(prime(n) for n in range(p + 1, q)) and m * m - p * q == r * r and q - p - 1 == 2 * r - 1, (p, q)
         assert r * r / m <= sh + 1e-12 and sh <= r * r / m + r ** 4 / (2 * m ** 3) + 1e-12 and 2 * r <= m, (p, q, sh)
+        M, a = (p + q) / 4, (p * q) ** .5 / 2   # the pair's hole (PairHole): horizons p/2 and q/2, r apart; the phase is 4(M - a) turns
+        assert all(abs(x * x - 2 * M * x + a * a) < 1e-9 for x in (p / 2, q / 2)) and q / 2 - p / 2 == r and abs(4 * (M - a) - sh) < 1e-9, (p, q)
+    def fm(a, b):   # the product in 𝔽₈ = 𝔽₂[x]/(x³ + x + 1), as in the page's script
+        r = 0
+        for i in range(3):
+            if b >> i & 1:
+                r ^= a << i
+        for i in (4, 3):
+            if r >> i & 1:
+                r ^= 0b1011 << (i - 3)
+        return r
+    tr = lambda y: (y ^ fm(y, y) ^ fm(fm(y, y), fm(y, y))) & 1
+    finv = lambda x: next((y for y in range(1, 8) if fm(x, y) == 1), 0)
+    kl = [sum(-1 if tr(finv(x) ^ fm(a, x)) else 1 for x in range(8)) for a in range(1, 8)]
+    assert all((1 - k) ** 2 < 32 for k in kl) and sorted(set(1 - k for k in kl)) == [-3, 1, 5], kl   # golay_twist_hole: every twist hole is below the edge
+    need(W + D + 'TwinLink/PairHole.lean', 'kerrDelta ((p + q) / 4) (√(p * q) / 2) r = (r - p / 2) * (r - q / 2)', '4 * π * ((p + q) / 2) - 4 * π * √(p * q) = 8 * π * ((p + q) / 4 - √(p * q) / 2)')
     count = 0
     for f in subprocess.run(['git', '-C', N.ROOT, 'ls-files', W + 'Dec30/*.lean'], capture_output=True, text=True).stdout.split():
         count += len(re.findall(r'^(?:theorem|lemma) ', open(N.P(f), encoding='utf-8').read(), re.M))
