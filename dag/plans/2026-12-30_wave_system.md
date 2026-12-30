@@ -1,0 +1,134 @@
+# The Lax–Phillips wave system on the space of lattices (plan, 2026-12-30)
+
+Tom, 2026-12-30: "build the generator from the lattices alone", "Build the wave system", "Start the real one", "make a plan for
+this you lilkey need to dpeloy agents".
+
+**Goal.** Build Lax and Phillips's automorphic wave system on `SL₂(ℤ)\ℍ` (the space of 2-dimensional lattices) and prove
+`RH.Paths.Scattering.LaxPhillips.ModularSpectrum` for it: the compressed wave group's eigenvalues are exactly `s − ½` at the
+poles of `φ` in `0 < Re s < ½`. Then the tree's `rh_iff_LP_decay`, `rh_iff_LP_vertical` are statements about the modular surface,
+and the generator of `Vendor/Whole/Dec30/LatticeHP/LatticeGenerator.lean` is identified with Lax–Phillips's.
+
+## What the tree has (read 2026-12-30)
+
+* **The continuation of `E(z, s)` to every `s`**, by Riemann's theta method on the lattice:
+  `Vendor/Whole/Dec22/HartnollAdelic/EisensteinTheta.lean` — `latTheta_inv` (`Θ_z(1/t) = t Θ_z(t)`, Poisson),
+  `latTheta_sub_one_isBigO`, `eisStar` (`E* = Λ(2s) E`), `eisStar_eq` (`Re s > 1`), `differentiableAt_eisStar` (off `0, 1`),
+  `eisStar_one_sub` (`E*(z, 1 − s) = E*(z, s)`), `eisStar_residue_one`, `eisStar_residue_zero`, `eisensteinE_residue` (`3/π`).
+* **Scattering**: `Definitions/Def_RH_Triangle_Scattering.lean`, `Vendor/Nov01/Scattering.lean` — `eisensteinE` (the sum over
+  primitive lattice vectors), `phi = Λ(2s − 1)/Λ(2s)`, `eisensteinE_constantTerm` (`Re s > 1` only), `isPole_phi_iff`,
+  `rh_iff_resonances_quarter`, `norm_phi_of_re_eq_half`, `phi_mul_one_sub_iff`; the abstract `LaxPhillips` structure with `Z`,
+  `IsEigen`, and `ModularSpectrum` as a named property; `rh_iff_LP_decay`, `rh_iff_LP_vertical` from it.
+* **The odd sector, resolved**: `Vendor/Whole/Dec21/BilliardBound/` (393 theorems: the table as a fundamental domain
+  `isFundamentalDomain_tile`, a compact symmetric smoothing operator `Pop_compact` commuting with the Laplacian `Lh_comm`, the
+  energy bound and Selberg's `Re s = ½` for odd waves, `exists_wave`, `exists_hecke_wave`) and
+  `Vendor/Whole/Dec24/GravityLaw/WaveBasis/` (`exists_waveBasis_joint`: a Hilbert basis of `L²(tile)` of odd Hecke waves). The
+  odd sector has no continuous spectrum; `ζ` lives in the even sector, through `E`.
+* **Maass–Selberg** (`RH.EisensteinRung.msKernel`, `ms_line_nonneg`, `MaassSelbergRealisation` named), the Lax–Phillips margin
+  (`plans_2026-11-02/lp_margin/`, `Vendor/Nov02/LPMargin.lean`).
+* **Bessel**: `RH.Bessel.ArchBessel.besselKernel` (`= 2K_ν`), its Mellin transform, the Mellin characterization
+  `eq_mul_cpow_mul_besselKernel_of_…_mellin_eq_…`, Whittaker-ODE uniqueness; the Fourier coefficients `a_n(y)` of waves
+  (`Vendor/Whole/Dec22/HartnollAdelic/WaveCoeff.lean`).
+* **Today**: `LatticeGenerator.lean` (resonances = zeros/2, the generator, the model semigroup at rate `¼`).
+
+## What is missing
+
+The even sector of `L²(Γ\ℍ)` (constants, even cusp forms, the Eisenstein integral) and its spectral decomposition; the energy
+space and wave group; Lax–Phillips's translation representation at the cusp; the abstract Lax–Phillips theorem (eigenvalues of
+the compressed group = poles of the scattering function), which needs a Hardy/Paley–Wiener model Mathlib does not have.
+
+## Layers
+
+**L1. The Eisenstein series on the line and in the cusp.**
+* 1a (me, now) `eisCont z s = eisStar z s / Λ(2s)`: equal to the lattice sum for `Re s > 1`; holomorphic on `Re s = ½`, `s ≠ ½`
+  (`Λ(1 + 2it) ≠ 0`); `E(z, s) = φ(s) E(z, 1 − s)`; `|E(z, ½ + it)| = |E(z, ½ − it)|`.
+* 1b (Track A) joint continuity and local bounds of `eisStar` in `(z, s)` from the theta representation (`latC` continuous in
+  `z`; the bound on `Θ_z − 1` uniform on compacts), so that `s ↦ ∫₀¹ E(x + iy, s) dx` is holomorphic.
+* 1c (Track A) the constant term everywhere: `∫₀¹ E(x + iy, s) dx = y^s + φ(s) y^{1−s}` off the poles (identity theorem from
+  `eisensteinE_constantTerm`): the incoming and outgoing waves at the cusp, `φ` the reflection coefficient.
+* 1d (Track A) `E(z, s) − y^s − φ(s) y^{1−s} = O(y^{−N})` as `y → ∞`, uniformly for `s` in compacts off the poles.
+
+**L2. The even sector.**
+* 2a (Track C) `L²` of the even table (Neumann walls) and the Laplacian there, reusing `BilliardBound`'s fundamental domain and
+  smoothing operator; compactness on the cuspidal part (zero constant term above a height).
+* 2b (Track C) the Maass–Selberg relations for truncated Eisenstein series, from 1c–1d (proving `MaassSelbergRealisation` or its
+  truncated form).
+* 2c (Track C/D) the Eisenstein transform `f ↦ ⟨f, E(·, ½ + it)⟩` as an isometry from the continuous subspace onto `L²(ℝ₊)`, and
+  `L²_even = ℂ·1 ⊕ cusp ⊕ ∫ E`: Roelcke–Selberg for the even half. **The largest step.**
+
+**L3. The wave group** (Track D, after 2c): `u_tt = (Δ + ¼)u` on the continuous subspace is diagonal in the Eisenstein transform;
+energy space; unitary wave group.
+
+**L4. The abstract Lax–Phillips theorem** (Track B, independent, now): for a system with a translation representation in which
+scattering is multiplication by an inner function `S`, the compressed group's eigenvalues are the zeros of `S` in the half-plane.
+Needs a Paley–Wiener model on `L²(ℝ)` (functions supported on a half-line ↔ a Hardy space), built on Mathlib's Fourier transform.
+
+**L5. Assembly** (me): the Lax–Phillips system of the modular surface from L1–L4 (incoming and outgoing data at the cusp,
+translation representation = Eisenstein transform then Fourier in `log y`, scattering `φ(½ + iσ)`); `ModularSpectrum` as a
+theorem; joined to `LatticeGenerator.lean`.
+
+Dependencies: 1c needs 1b; 2b needs 1c, 1d; 2c needs 2a, 2b; L3 needs 2c; L5 needs all. L4 is independent.
+
+## Agents
+
+* **Wave 1, in parallel**: Track A (L1b–1d, Opus), Track B (L4, Opus), Survey S (Sonnet, read-only: what of `BilliardBound`,
+  `WaveBasis`, `HartnollAdelic`, `LimitsAreArea`, `EisensteinRung`, `LPMargin` transfers to the even sector, with a table of
+  names and statements). Me: 1a.
+* **Wave 2**: Track C (2a–2b, Opus), briefed from S's table.
+* **Wave 3**: 2c and L3 (Opus), then L5 (me).
+
+Rules for every agent: never Fable (`model` set to `opus` or `sonnet`); the brief opens with the CLAUDE.md search rule and the
+hits above, with files and statements; the agent sends its table of tree hits before any Lean; Lean goes in
+`Vendor/Whole/Dec30/WaveSystem/<Track>/`; one Lean build at a time per agent, at most two at once on the Mac, always
+`sh scripts/memguard.sh 1500 0 3600 sh scripts/lean_queue.sh <Module>`; no commits by agents (I commit through a private index).
+
+## Status (2026-12-30)
+
+* **L4, Track B, done in its exponential form** (`WaveSystem/TrackB/`, 7 modules, 99 theorems, standard axioms; build checked
+  here). `ExpSystem`: a unitary group, an incoming space, and profiles with `U(−t)e ≡ e^{conj(μ) t} e (mod Dm)` give a
+  `LaxPhillips` structure (`toLP`) whose every eigenvalue is a rate (`isEigen_imp`, no hypothesis); conversely each minimal
+  profile is an eigenvector (`isEigen_of_minimal`). Realised on `L²(ℝ)` by translations and the Laplace kernels
+  `1_{x≥0} e^{conj(μ) x}` (`HalfLine`), on `ℓ²(ι, L²(ℝ))` (`hsLP_isEigen_iff`), and for finitely many rates on one line
+  (`lineLP_isEigen_iff_of_finite`, from Dedekind independence). **`cuspLP_modularSpectrum`**: the cusp model (one channel
+  per resonance) satisfies `ModularSpectrum`, so `rh_iff_LP_vertical`, `rh_iff_LP_decay` hold of it with no hypothesis. A model:
+  the identification with the surface's wave group is L2c, L3, L5. Not done: the one-channel converse for infinitely many rates
+  (minimality = Blaschke condition) and the general inner-function theorem; missing from Mathlib: L² Fourier = integral Fourier
+  on L¹ ∩ L², Fourier intertwining translation and modulation, H²(ℂ₊) with Paley–Wiener, Fatou boundary values.
+* **L1b–1d, Track A, done** (`WaveSystem/TrackA/`, 8 modules, 78 theorems, standard axioms; build checked here). The
+  Poisson-summed lattice theta splits into the axis modes `mk = 0` (`ctTheta`, independent of `x`) and the off-axis modes
+  (`rTheta`, each of size `e^{−πy(tm² + k²/t)}`, `tm² + k²/t ≥ 2`); `ctPair` is a weak FE pair, `rPair` a strong one, so
+  `E* = Λ_ct/2 + Λ_r/2` with `Λ_r` entire (`eisStar_split`). 1b: `continuousOn_eisStar₂` (jointly off `0, ½, 1`),
+  `differentiableOn_integral_eisStar` (including `½`). 1c: **`integral_eisStar_eq`**, `∫₀¹ E* dx = Λ(2s) y^s + Λ(2s − 1) y^{1−s}`
+  at every `s ∉ {0, ½, 1}`; the two poles at `½` cancel in the sum. 1d: **`cusp_bound`**, `‖E* − Λ_ct/2‖ ≤ C √y e^{−2πy}` for
+  `y ≥ 1`, uniform in `x` and in vertical strips; `cusp_bound_eis` for `E − y^s − φ(s) y^{1−s}`. Not done: bounds on
+  `z`-derivatives of `E` in the cusp, joint continuity in `(z, s)` at `s = ½`.
+* **Track C1, done: `E` is a Laplace eigenfunction** (`WaveSystem/TrackC1/`, 5 modules, 43 theorems, standard axioms; build
+  checked here). The tree's open `hypLap_eisensteinE` (cut from `intake/raw/plans_2026-11-01/scattering/Scattering.lean:1046`,
+  same statement) is proved without differentiating the lattice sum: a point-pair operator commutes with every motion, so it
+  scales each `Im(γz)^s` by `hsel k s` (`opk_eisSummandS`, via `rowM`) and hence `E` (`opk_eisensteinE`); smoothing then
+  differentiating is smoothing by `D k` (`Lh_op`), tested on `y^s` this is `hsel (D k) s = −s(1−s) hsel k s` (`hsel_D`), and the
+  shrinking kernels give some `k` with `hsel k s ≠ 0` (`exists_hsel_ne`, from `op_kap_tendsto`). General tool: `hypLap_of_opk`
+  (any continuous point-pair eigenfunction is smooth with the eigenvalue of `y^s`). Continued: `lap1_eisStar`, `lap1_eisCont`
+  for `s ∉ {0, ½, 1}`, `lap1_eisCont_line` (eigenvalue `t² + ¼`, `t ≠ 0`). Open in L1: only `s = ½`, which needs joint continuity of
+  `Λ_ct(y, s)` there (route: `Λ = Λ₀ − 1/u − 1/(1 − u)`, and `(y^{1−s} − y^s)/(1 − 2s) = ∫₀¹ y^{s+τ(1−2s)} log y dτ`).
+* **L2b, Track C2, done: Maass–Selberg** (`WaveSystem/TrackC2/`, 11 modules, 142 theorems, standard axioms; build checked
+  here). **`maassSelbergRealisation : ∀ T ≥ 1, RH.EisensteinRung.MaassSelbergRealisation T`**, realised in `L²(tile)` by
+  `√2 · truncEis T s`, `truncEis` the class of `E(·, s) − 1_{y>T}(y^s + φ(s) y^{1−s})` (`inner_truncEis`:
+  `⟪Λ^T E_t, Λ^T E_s⟫_{tile} = ½ msKernel T s t`, the ½ the tile's share of the `SL₂(ℤ)` domain). So the tree's
+  `ms_line_nonneg_vendored` holds with no hypothesis (`RH.WaveSystem.TrackC2.ms_line_nonneg`, `T ≥ 1`). Route: `E*` is
+  invariant under `z + 1`, `−1/z`, `−z̄` (`eisStar_T`, `eisStar_S`, `eisStar_J`, by reindexing `ℤ²`), so its normal derivative
+  vanishes on the three walls (`px_zero`, `px_half`, `radial_zero`); Green's second identity on the table cut at `Y`
+  (`green2_trunc`, the round wall by the substitution `y = √(1 − x²)`, `arc_subst`) moves the bulk to the flux at the top; above
+  `T` only the constant terms survive, as a Wronskian (`ms_abstract`, `wr_ctE`); `wave_Es` checks every hypothesis for `E` from
+  Tracks A and C1, and `py_Fs_le` (derivative growth in the cusp) comes from writing `E* = hsel⁻¹ · op(Phi k) E*`. Also
+  L2a pieces: `extE`, `KopE`, `KopE_symm` (the even smoothing operator, self-adjoint), `wirtinger_half`
+  (`4π² ∫₀^{½}|f|² ≤ ∫₀^{½}|f′|²` for zero mean). Not done: the constant-term map on `L²` commuting with smoothing (step 2) and
+  the compactness of `KopE²` on the cuspidal even part (step 4); heights `0 < T < 1`.
+* **Next**: 2c (the Eisenstein transform, Roelcke–Selberg for the even half) and L3 (the wave group), then L5. Maass–Selberg
+  is the Gram identity 2c needs: it is the isometry of the Eisenstein transform on truncated packets.
+
+## Size and honest risk
+
+L1: one or two sessions. L4: several (Paley–Wiener from scratch). 2c is a classical theorem of real depth and is the risk: weeks.
+If it stalls, the fallback that still stands is the cusp reduction: L1c gives the cusp's reflection coefficient `φ`, and L4 gives
+the Lax–Phillips system on the cusp line with that scattering, whose eigenvalues are then the resonances; equality with the
+surface's own system is what 2c adds.
