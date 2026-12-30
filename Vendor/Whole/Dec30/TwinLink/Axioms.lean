@@ -3,6 +3,7 @@ import Vendor.Whole.Dec30.TwinLink.TwinTilt
 import Vendor.Whole.Dec30.TwinLink.PentagramTurn
 import Vendor.Whole.Dec30.TwinLink.ThinRhomb
 import Vendor.Whole.Dec30.TwinLink.OneChain
+import Vendor.Whole.Dec30.TwinLink.NormPi
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -82,3 +83,21 @@ import Vendor.Whole.Dec30.TwinLink.OneChain
 #print axioms RH.TwinLink.steps_are_vacuum
 #print axioms RH.TwinLink.twin_chain
 #print axioms RH.TwinLink.twin_chain_beam
+#print axioms RH.TwinLink.pairsA_card
+#print axioms RH.TwinLink.pairsB_card
+#print axioms RH.TwinLink.mem_pairsA
+#print axioms RH.TwinLink.mem_pairsB
+#print axioms RH.TwinLink.threeTwo_ne
+#print axioms RH.TwinLink.rd_eight_twenty
+#print axioms RH.TwinLink.norm_pentagon_prime
+#print axioms RH.TwinLink.norm_pentagram_prime
+#print axioms RH.TwinLink.cancel_unit
+#print axioms RH.TwinLink.stepB_nonempty
+#print axioms RH.TwinLink.pairsA_injOn
+#print axioms RH.TwinLink.pairsB_injOn
+#print axioms RH.TwinLink.norm_pentagon_ncard
+#print axioms RH.TwinLink.norm_pentagram_ncard
+#print axioms RH.TwinLink.three_add_phi
+#print axioms RH.TwinLink.norm_three_add_phi
+#print axioms RH.TwinLink.norm_three_add_phi_ncard
+#print axioms RH.TwinLink.vacuum_counts_icosians
