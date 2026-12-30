@@ -1002,6 +1002,11 @@ At 197, the electron's level in the thesis, one step `h` of the flow is exact as
 rate `1/45` and its shrinking stays `1/√2` (`clock_angle`, `electron_clock_slope`). With a different step at every site the electron has to be carried by the links, or it leaves its line (`electron_leaks`); carried,
 it obeys Wilson's operator for one particle with a mass that depends on the site, and the wave that is the same at every place passes with no mass at all (`electron_carried`, `light_straight`).
 
+What sets the step at a site is one action: the cost of the curvature, the relative entropy over `h`, and the energy of the matter there, which in the one operator is linear in the weights of the roads (`own_is_linear`, `shell_is_linear`).
+Its only least multiplies every road by `(1 − hκ) e^{−hm}`, with `m` the load of the matter on it (`site_equation`), and the flow stands still at its start exactly when `κ + m` is the same on all roads in use (`site_still`). Light loads no road (`light_no_load`), and any other wave, with its mass taken off, has less energy in the network that it loads (`matter_attracts`). At 197 the electron's wave alternates round one ring of ten places
+(`electron_ring`), so in its own field it stays on its line, with the one bare mass that solves `m = 3 + 6/(2 + e^{(9−m)t})` (`own_field`, `joint_mass`, `joint_field`). The strength of the load is not fixed, and nothing couples the networks of neighbouring sites, so this
+curvature does not reach beyond the matter.
+
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
 ## Classical theorems first proved in Lean here

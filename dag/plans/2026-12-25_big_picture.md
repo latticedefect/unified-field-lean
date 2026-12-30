@@ -8375,3 +8375,11 @@ Tom: "Zero dilation charge". Join 524 (`RH.KissingSlope`, `DilationCharge.lean`,
 Tom: "what if chiral?", "wire the chirality into the twin chain". Join 525 (`RH.TwinLink`, 5 theorems, standard axioms).
 
 **What it says.** The mirror swaps the pentagram middle `C¹²` with `C¹⁸`, the pentagram turn of the conjugate fifth unit (`mirror_turn`). At `C¹²` the lower twin splits in `ℤ[φ]` and the upper is inert, at `C¹⁸` the reverse, at the identity both split (`twin_hand`). Kuznetsov's weights and phases are the same on both hands (`kuznetsov_mirror_blind`). The golden ladder's twin rungs are on one hand only (`ladder_one_hand`).
+
+### 10.491 The 30th: what curves a site
+
+Tom: "What curves a site". Join 526 (`RH.ThesisDirac`, 510 theorems in the folder, standard axioms).
+
+**What it says.** Tom's September note has one step of the Ricci flow as the least of an action, and his October audit has the pull of a wave on the roads of its network. The energy of the electron in the one operator is linear in the roads, so the two go into one action, and its least is again a step (`site_equation`): curvature plus pull. At 197 the electron is a ring of ten places, plus and minus in turn (`electron_ring`). Its pull is the same all round, so it stays on its line in its own field and only its mass changes: exactly one fits, the root of `m = 3 + 6/(2 + e^{(9−m)t})` (`joint_mass`, `joint_field`).
+
+**What it teaches.** From one common network it is matter that first makes one site differ from another, and it makes its own site cheaper (`matter_attracts`). What is missing for a field like gravity is plain: a cost for two neighbouring networks to differ. Without it the curvature stays where the matter is.
