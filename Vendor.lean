@@ -16350,3 +16350,4 @@ import Vendor.Whole.Dec30.ThesisCh9.Blocked
 import Vendor.Whole.Dec30.ThesisCh9.AdsThermal
 import Vendor.Whole.Dec30.FiveProved.MKSpectral
 import Vendor.Whole.Dec30.FiveProved.PurerInputs
+import Vendor.Whole.Dec30.GoldenLadder.GoldenErrorTerm

@@ -545,6 +545,10 @@ The partial sums follow (joins record 493), with no Tauberian theorem because th
 `Σ_{𝔫 ≠ 0, N𝔫 ≤ X} σ(𝔫) ~ (2π⁴ log φ/375) X²` (`tendsto_sigma_partial`), from Mathlib's ideal count `#{N𝔫 ≤ x} ~ (2 log φ/√5) x` by
 Abel summation (`tendsto_fSum`) and Tannery's theorem over the cofactors (`tendsto_zcoef_partial`); the icosians over those ideals
 total `(16π⁴ log φ/25) X²` (`tendsto_icosian_partial`).
+With an error term (joins record 504): the golden ideal count is `(2 log φ/√5) N + O(√N)`, within `17 √N`
+(`ideal_count_error`), from `c = 1 ⋆ χ₅` and summation by parts, since the partial sums of `χ₅` stay in `[−1, 1]`; carried through
+the convolution, `Σ_{N𝔫 ≤ X} σ(𝔫) = (2π⁴ log φ/375) X² + O(X^{3/2})` (`sigma_partial_isBigO`), and the icosians over those ideals
+`(16π⁴ log φ/25) X² + O(X^{3/2})` (`icosian_partial_error`).
 
 That the 144 copies of the 600-cell on shell 55 are also the Fibonacci number `F(12)` happens once (joins record 449). The only square
 Fibonacci numbers are 0, 1 and 144 (`RH.FibSquares.fib_isSquare_iff`, Cohn's theorem of 1964, for every index). Its moduli are the

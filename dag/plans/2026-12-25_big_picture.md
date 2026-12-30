@@ -8202,7 +8202,7 @@ Tom: "update the viewer and notebook with the golden zeta series". No new Lean: 
 
 **The numbers.** `0.4999937` (the residue), `0.2499968` (the density), `29.99962` (the icosians per `X²`). They are near ½, ¼ and 30 and not equal to them (`π⁴ log φ = 46.8744`, against `375/8 = 46.875`), and they are recorded as values, not identities.
 
-**What it says for the picture.** The golden window's counts are set by three constants of `ℚ(√5)`: the regulator `log φ`, the discriminant 5 and the pentagon's `L(2, χ₅)`. Every shell, every ideal and every partial sum is fixed by them, and no cusp form (the "matter" of section 10.436) enters at level one. In the usual reading of an explicit formula, the fluctuations around `0.2499968 X²` come from the zeros of `ζ` and `L(·, χ₅)`, which the tree puts on their critical lines (`RH.Golden.goldenRH`); at `s = 1` the pole of `ζ_K(s)` meets the zero of `ζ_K(s − 1)` (`ζ_K(0) = 0`, classical and not in Lean), so no term in `X` appears. No error term is proved here; it is the next statement.
+**What it says for the picture.** The golden window's counts are set by three constants of `ℚ(√5)`: the regulator `log φ`, the discriminant 5 and the pentagon's `L(2, χ₅)`. Every shell, every ideal and every partial sum is fixed by them, and no cusp form (the "matter" of section 10.436) enters at level one. In the usual reading of an explicit formula, the fluctuations around `0.2499968 X²` come from the zeros of `ζ` and `L(·, χ₅)`, which the tree puts on their critical lines (`RH.Golden.goldenRH`); at `s = 1` the pole of `ζ_K(s)` meets the zero of `ζ_K(s − 1)` (`ζ_K(0) = 0`, classical and not in Lean), so no term in `X` appears. The error term `O(X^{3/2})` is proved in join 504.
 
 ### 10.468 The 30th: the flow stays reflection positive
 
@@ -8237,3 +8237,11 @@ Tom: "Bring them in". Join 502 (`RH.PurerInputs`, 14 theorems, standard axioms).
 Tom: "144 is inbewtnr 143 and 147", "wire 143 144 147 into the twin chain". Join 503 (`RH.TwinLink`, 13 theorems, standard axioms).
 
 **What it says.** 143 is the pairs of spin-`11/2` states without the singlet (harmonics of degree 1 to 11, `harmonics_143`) and the twin product where the twin link reads the wave; 144 is the pairs of the twelve; 147 is the sites within three steps, the pairs of contacts plus three still patterns under every turn (`tet_147`, from `nodes_are_pairs`). Under the tetrahedral symmetry the characters differ by constants, `−1` and `+3`, so the three agree in every moving kind and hold 11, 12, 15 still patterns (`between_twin_chain`).
+
+### 10.473 The 30th: the error term of the golden divisor sums
+
+Tom: "Prove an error term for the partial sums". Join 504 (`RH.GoldenLadder.GoldenErrorTerm`, 202 names in the folder, standard axioms).
+
+**What it says.** `RH.GoldenLadder.ideal_count_error`: `|#{𝔫 ≠ 0 : N𝔫 ≤ N} − (2 log φ/√5) N| ≤ 17 √N`, from `c = 1 ⋆ χ₅` and summation by parts (`RH.GoldenLadder.abel_chi`), since the partial sums of `χ₅` stay in `[−1, 1]` (`RH.GoldenLadder.chiS_eq`). Through partial summation (`RH.GoldenLadder.fSum_error`) and the convolution (`RH.GoldenLadder.zcoef_partial_error`), `RH.GoldenLadder.sigma_partial_isBigO`: `Σ_{N𝔫 ≤ X} σ(𝔫) = (2π⁴ log φ/375) X² + O(X^{3/2})`, and the icosians over those ideals `(16π⁴ log φ/25) X² + O(X^{3/2})` (`RH.GoldenLadder.icosian_partial_error`).
+
+**What it teaches.** The error comes from `χ₅` alone: the pentagon's character cancels in every block of five. The proved constants are crude; the measured errors (Python) stay below `0.57 √N` and `0.43 N^{3/2}` and keep falling.

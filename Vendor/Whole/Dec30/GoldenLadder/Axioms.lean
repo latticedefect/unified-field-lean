@@ -9,6 +9,7 @@ import Vendor.Whole.Dec30.GoldenLadder.EveryElement
 import Vendor.Whole.Dec30.GoldenLadder.GoldenZetaIdeals
 import Vendor.Whole.Dec30.GoldenLadder.ZetaKTwo
 import Vendor.Whole.Dec30.GoldenLadder.GoldenPartialSums
+import Vendor.Whole.Dec30.GoldenLadder.GoldenErrorTerm
 
 #print axioms RH.GoldenLadder.ladder_length
 #print axioms RH.GoldenLadder.ladder_length_odd
@@ -198,3 +199,17 @@ import Vendor.Whole.Dec30.GoldenLadder.GoldenPartialSums
 #print axioms RH.GoldenLadder.sum_idealsLe
 #print axioms RH.GoldenLadder.tendsto_sigma_partial
 #print axioms RH.GoldenLadder.tendsto_icosian_partial
+#print axioms RH.GoldenLadder.chi5_eq_chiR
+#print axioms RH.GoldenLadder.chiS_eq
+#print axioms RH.GoldenLadder.abel_chi
+#print axioms RH.GoldenLadder.c_eq_sum
+#print axioms RH.GoldenLadder.cSum_eq
+#print axioms RH.GoldenLadder.chiP_tendsto
+#print axioms RH.GoldenLadder.cSum_split
+#print axioms RH.GoldenLadder.ideal_count_error
+#print axioms RH.GoldenLadder.fSum_error
+#print axioms RH.GoldenLadder.tail_le
+#print axioms RH.GoldenLadder.zcoef_partial_error
+#print axioms RH.GoldenLadder.sigma_partial_error
+#print axioms RH.GoldenLadder.sigma_partial_isBigO
+#print axioms RH.GoldenLadder.icosian_partial_error
