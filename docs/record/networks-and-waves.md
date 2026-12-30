@@ -361,8 +361,15 @@ in what is left between them, because `φ(1 − ρ/2) = 0` cancels the pole of i
 (`surface_isEigen_of_pole`, `surface_modularSpectrum_mpr`), dying at exactly `e^{−τ/4}` (`surface_resonance_decay`), and if every eigenvalue has real part `−¼`,
 the Riemann hypothesis follows (`surface_vertical_imp_rh`).
 
-Open: that the system has no other eigenvalues, the completeness of these vectors in what is left (the other half of `ModularSpectrum`); and the Laplacian as a
-self-adjoint operator on all of `H_c`.
+And there are no others (`RH.WaveSystem.surface_modularSpectrum`, tracks H1 and H2). On what is left the compressed group is the truncated shift, so an eigenvector is an
+exponential `1_{u<0} e^{−μu}` with `Re μ < 0` (`TrackH1.isEigen_iff_orth`); it stays in what is left exactly when `φ` vanishes at its point (`TrackH2.orth_iff_phiT_eq_zero`); at
+`s = 1` the residue `3/π` survives, so the constant mode is never one (`TrackH2.inner_expL_scat_gT`); and a zero of `φ` right of the line is the reflection of a pole. So the
+eigenvalues are exactly `ρ/2 − ½` over the nontrivial zeros `ρ` of `ζ` (`surface_isEigen_iff_zeta`), there are infinitely many by Hardy's theorem
+(`TrackH1.exists_isEigen_hardy`), and the Riemann hypothesis is equivalent to all of them lying on `Re μ = −¼`, every mode dying like `e^{−τ/4}`
+(`surface_rh_iff_vertical`, `surface_rh_iff_decay`). The open statement `laxPhillips_modular_exists` of the scattering file of 1 November is now a theorem, word for word.
+
+Open: the Laplacian as a self-adjoint operator on all of `H_c`; the completeness of the resonance vectors in what is left (not needed for the spectrum); and the even cusp
+forms.
 
 ## The open end: echoes, Serre's ray and the 167 network opened at a loop
 
