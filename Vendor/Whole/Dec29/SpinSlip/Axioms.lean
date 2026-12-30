@@ -8,6 +8,7 @@ import Vendor.Whole.Dec29.SpinSlip.SeaValue
 import Vendor.Whole.Dec29.SpinSlip.Corner
 import Vendor.Whole.Dec29.SpinSlip.CellCorner
 import Vendor.Whole.Dec29.SpinSlip.GravityPull
+import Vendor.Whole.Dec29.SpinSlip.PullSource
 import Vendor.Whole.Dec29.SpinSlip.AllSeas
 
 /-! The axioms of the spin's slip and light's torus past `g = 2` (`RH.SpinSlip`). -/
@@ -168,3 +169,26 @@ import Vendor.Whole.Dec29.SpinSlip.AllSeas
 #print axioms RH.SpinSlip.mass_counts
 #print axioms RH.SpinSlip.masses_differ
 #print axioms RH.SpinSlip.seas_every
+#print axioms RH.SpinSlip.same_phase
+#print axioms RH.SpinSlip.strength_shrink
+#print axioms RH.SpinSlip.cost_shrink
+#print axioms RH.SpinSlip.dimension_pull
+#print axioms RH.SpinSlip.metric_weight
+#print axioms RH.SpinSlip.rest_in_dimension
+#print axioms RH.SpinSlip.dimension_for
+#print axioms RH.SpinSlip.whole_too_much
+#print axioms RH.SpinSlip.four_breaks
+#print axioms RH.SpinSlip.pull_on_rung
+#print axioms RH.SpinSlip.pull_signs
+#print axioms RH.SpinSlip.onset_pos
+#print axioms RH.SpinSlip.newton_eq
+#print axioms RH.SpinSlip.newton_limit
+#print axioms RH.SpinSlip.newton_of_lights
+#print axioms RH.SpinSlip.pullAt_eq
+#print axioms RH.SpinSlip.pullAt_cont
+#print axioms RH.SpinSlip.count_selects
+#print axioms RH.SpinSlip.pullAt_lift
+#print axioms RH.SpinSlip.soft_need
+#print axioms RH.SpinSlip.pull_of_lights
+#print axioms RH.SpinSlip.lights_needed
+#print axioms RH.SpinSlip.circle_shrinks

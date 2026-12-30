@@ -18,13 +18,13 @@ Tom, 2026-12-29: "I want to know all the 3": the three ideas for light's strengt
 * **`sharp_need`**: for a pull `f` that sets in at the scale `t₀`: `a = c t₀ + c/f`. The first is the seas' share up to that scale, the second is what `SeaValue.lean` called the strength without the sea.
 * **`any_pull`**: so every value above the seas' share comes from one strength of the pull, and only one.
 
-**In numbers, outside Lean.** From rest to Planck's scale the known particles take `1/α_Y` from `98.4`, at the mass of the Z, to `55.5`, at the rate `c = 41/12π = 1.088`. So the pull that is needed is `f = 1.088/55.5 = 0.0196`. The tree has no theorem that gives `f`.
-Eichhorn and Versteegen (arXiv:1709.07252, read in abstract only) estimate it, and get an upper bound on the charge about 35 parts in a hundred above the measured one.
+**In numbers, outside Lean.** From rest to Planck's scale the known particles take `1/α_Y` from `98.4`, at the mass of the Z, to `55.5`, at the rate `c = 41/12π = 1.088`. So the pull that is needed is `f = 1.088/55.5 = 0.0196`. What sets `f` is in `PullSource.lean`: it is `4 − D`, `D` the dimension light sees, and with the tree's gravity it comes to `1/6`, too hard.
+Eichhorn and Versteegen (arXiv:1709.07252) estimate it, and get an upper bound on the charge about 35 parts in a hundred above the measured one.
 
 **What it teaches.** This passes the test that the seas failed: there is a point of rest, and it needs no corner. But starts above `a` are not forbidden, there light only dies away at short distances; so the pull gives a bound on `α`, and a value only if light must not die. And the value is as good as `f`: `α` has become a question
 about gravity, how hard it pulls on light.
 
-**Put in:** that gravity's pull is in proportion to `1/α`; its strength `F`; the seas' rate `c`.
+**Put in:** that gravity's pull is in proportion to `1/α` (proved in `PullSource.lean`, `dimension_pull`, for a pull that is a lack of dimensions); its strength `F`; the seas' rate `c`.
 
 **Triviality check.** A linear equation of the first order. The content is that a pull which is absent at low energy and only bounded below at high energy still singles out one start.
 -/
