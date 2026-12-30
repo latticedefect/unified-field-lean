@@ -7883,3 +7883,9 @@ Tom: "can't we track the levels rungs to primes by the twin primes and the size 
 Tom: "wire the twin square into the sixth shell". Join 455 (`RH.TwinLink`, 6 theorems, standard axioms).
 
 **What it says.** `11 · 13 + 1 = 144` is the number of 600-cells on the fifth shell of the golden ladder (shell 55) and the index `F(12)` of the sixth. By Cohn's theorem it is the only twin square that is a Fibonacci number (`twin_square_fib_iff`), so the sixth rung is the only one whose shell is a twin square (`rung_twin_square_iff`). The sixth shell's length is `8 (2 + φ) φ⁶`, over the inert 2 and the ramified `2 + φ`, and its points are the icosians of squared length `2³ (2 + φ)` (`sixth_shell_count`); their number is not yet proved.
+
+### 10.426 The 30th: the sixth shell in the twin chain
+
+Tom: "wire the sixth shell into the twin chain". Join 456 (`RH.TwinLink`, 3 theorems, standard axioms).
+
+**What it says.** The twin link at `(11, 13)` reads every table wave one below the sixth shell's index, `b(11) b(13) = b(F(12) − 1)` (`wave_sixth_shell`), and no other twin pair reads it one below a Fibonacci number (`link_fib_iff`). In `twin_chain_sixth` the phase, the tilt and both shells at `(11, 13)` are written through `F(12)`: the twin chain there is the ladder's step from the fifth shell to the sixth.

@@ -13486,3 +13486,18 @@ Tom: "wire the twin square into the sixth shell". Lean: `Vendor/Whole/Dec30/Twin
 **What it teaches.** The twin square turns the ladder by one rung: on the fifth shell the count is the square `(11 + 1)²`, one factor for each prime above 11; read as a shell index it is the sixth rung. A square is Fibonacci only at 0, 1 and 144, so this happens for one twin pair and one rung. On the sixth shell the twins are gone: its length lives over 2 and `√5`, an inert prime and the ramified one, with no split prime, so its count is not a square.
 
 **Not here.** The count of the sixth shell itself: the icosians of squared length `2³ (2 + φ)`. By the Hecke recursion it is `120 (1 + 4 + 16 + 64)(1 + 5) = 61,200`; that needs the prime power `2³` at the inert 2 (from `count_four`'s `120 · 21` and a recursion) and multiplicativity across the ramified prime.
+
+## 456. The sixth shell in the twin chain: the twin link at `(11, 13)` reads the wave one below `F(12)`, 2026-12-30
+
+Tom: "wire the sixth shell into the twin chain". Lean: `Vendor/Whole/Dec30/TwinLink/SixthChain.lean` (`RH.TwinLink`, 3 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue).
+
+**What was there**, used by name: `wave_twin_link` (join 420), `twin_phase_eleven`, `twin_tilt_eleven` (joins 420, 429), `twin_is_vacuum_square`, `twin_square`, `twin_chain_every_prime` (join 452), `fib_twelve`, `twin_square_fib_iff`, `sixth_shell_length`, `sixth_shell_count` (join 455), `RH.SeedShell.shell_fifty_five`.
+
+**What is here.**
+- **`wave_sixth_shell`**: for every table wave, `b(11) b(13) = b(F(12) − 1)`: the twin link at `(11, 13)` reads the wave one below the sixth shell's index.
+- **`link_fib_iff`**: for twin primes `(p, p + 2)`, `(p + 1)² = F(n)` exactly when `n = 12` and `p = 11`: no other twin pair reads the wave one below a Fibonacci number.
+- **`twin_chain_sixth`**: for every table wave, the twin chain at the sixth shell: the link at `F(12) − 1`; the vacuum's square at 11 is `F(12)`; Kuznetsov's first term meets `(11, 13)` at `48π − π/6` to within `π/1728`, `12 = √F(12)`; the tilt moves it by at most `v/(π √143)`, `143 = F(12) − 1`; the fifth shell `F(10) = 55` holds `120 F(12)` points; the sixth shell, of length `8 (2 + φ) φ⁶`, as many as icosians of squared length `2³ (2 + φ)`; at every split lower twin the link reads `b` one below the icosian count over 120.
+
+**What it teaches.** Every quantity the twin chain attaches to `(11, 13)` is a function of one Fibonacci number: the wave is read at `F(12) − 1`, Kuznetsov's phase is set by `√F(12)`, the tilt by `√(F(12) − 1)`, the fifth shell holds `F(12)` copies of the 600-cell, and the next rung of the golden ladder sits at `F(12)`. The twin chain at `(11, 13)` is the step of the ladder from the fifth shell to the sixth, and no other twin pair is one.
+
+**Triviality.** `wave_sixth_shell` is `wave_twin_link` at 11 with `(11 + 1)² − 1 = F(12) − 1`; `link_fib_iff` is `twin_square_fib_iff`; `twin_chain_sixth` assembles. Not here, as in join 455: the sixth shell's count (the GoldenLadder session is proving the count at every norm).
