@@ -14,7 +14,7 @@ Tom, 2026-12-29: "prove the one-loop running so it's not put in".
 * **`mixing`**: the full states at `p` and the empty ones at `p'` overlap by `tr (free p' · sea p) = 1 − (m² + p·p')/(E E')`. `no_mixing`: at `p' = p` not at all.
 * **`two_level`**, **`lowering`**: a full state of energy `−E` and an empty one of energy `E'` that a field mixes by `v` push each other apart; the full one goes down by `v²/(E + E')` to the first order in `v²`.
 
-So a weak electric field with the wave vector `q` lowers the sea by a sum over the momenta of `mixing/(E + E')`: the sum of `SeaSum.lean`.
+So a weak electric field with the wave vector `q` lowers the sea by a sum over the momenta of `mixing/(E + E')`: the sum of `SeaSum.lean`. That the energy of the whole sea is that sum, and not only the energy of one pair, is `box_sea` in `SeaBox.lean`.
 
 **Triviality check.** `mixing` is a trace of Clifford matrices and `lowering` is a square root; both are in every book. They are proved so that nothing but Dirac's matrices and the filled sea goes into the running.
 -/

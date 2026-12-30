@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec29.SpinSlip.SeaSum
+import Vendor.Whole.Dec29.SpinSlip.SeaLimit
 import Vendor.Whole.Dec29.SpinSlip.Running
 
 /-!
@@ -19,13 +19,15 @@ the sum over all the pairs with rest energy up to `2√(m² + P²)`: the sea sin
 * **`rest_infinite`**: with the cut taken away `restShift` is infinite: the ultraviolet divergence.
 * **`any_bare`**: and it is the same for every kick: between two kicks the difference has a limit, and it is the running.
 * **`running_proved`**: hold the value at rest at `a`; then, with the cut taken away, `1/α` seen after the kick `η` is `invAlpha a η`. The loop is no longer put in. The mass has dropped out.
+* **`running_whole`**: the same from the energy of the whole sea in a box, the sum of all its negative energies, with nothing between them.
 * **`two_ends`**: the infrared and the ultraviolet side by side. At low frequencies the mean number of photons given off is infinite and the chance of light is `1`; at high ones the strength's shift is infinite and the running is finite.
 
 **What it teaches.** The sea's answer screens the charge, and it screens less at a short wavelength, so there the charge is seen stronger. In each divergence an infinite amount is spread over all kicks alike, and what can be measured is what is left when it
 is taken off.
 
-**Triviality check.** The result is in every book on quantum electrodynamics. What is proved is the whole way from Dirac's matrices: the trace, the three-dimensional integral with a sharp cut in the pairs' rest energy, its reduction by a boost, the closed form and the limit. **Put in**: that the energy of the
-sea in a weak field is the sum over pairs of the lowering to first order in `|v|²` (each term is `lowering`; that the sum of the pairs is the energy of the whole sea is second-order perturbation theory, not proved here), and the value at rest.
+**Triviality check.** The result is in every book on quantum electrodynamics. What is proved is the whole way from Dirac's matrices: the trace, the three-dimensional integral with a sharp cut in the pairs' rest energy, its reduction by a boost, the closed form and the limit. That the energy of the
+whole sea is the sum over the pairs is proved too (`SeaEnergy.lean`, `SeaBox.lean`, `SeaLimit.lean`). **Put in**: that every state of negative energy is full, and no other (Dirac's vacuum); that the strength seen is read from the field's own energy less the sea's; the order of the
+limits, the field to nothing in a box, the box to all of space, then the cut away; the value at rest.
 
 What is not here: the field's own quantum nature beyond one loop; the muon's, the tau's and the quarks' seas; a value for `α`, which this cannot give: the infinite part is exactly where a value at rest would have to come from.
 -/
@@ -234,6 +236,16 @@ theorem running_proved {m : ℝ} (hm : 0 < m) (a : ℝ) {η : ℝ} (hη : 0 < η
     filter_upwards [eventually_ge_atTop 0] with P hP
     have hq : 2 * m * sinh (η / 2) ≠ 0 := by have := sinh_pos_iff.2 hφ; positivity
     rw [seen_eq hm hP hq, restShift]; ring
+
+/-- **The running of `α` from the energy of the whole of Dirac's sea.** For each cut `P` and each box `n` the energy of all the full states, for each volume and each `t²`, goes down by `drop P n` as the field goes to nothing; as the box grows that goes to some `answer P`;
+and with the strength without the sea chosen so that the one at rest is `a`, the strength seen at the momentum `2m sinh(η/2)` that the kick brings goes to `invAlpha a η` as the cut is taken away. -/
+theorem running_whole {m : ℝ} (hm : 0 < m) (a : ℝ) {η : ℝ} (hη : 0 < η) {w : ℂ} (hw : ‖w‖ = 1) (hq : 0 < 2 * m * sinh (η / 2)) :
+    ∃ (drop : ℝ → ℕ → ℝ) (answer : ℝ → ℝ),
+      (∀ P n, Tendsto (fun t : ℝ => (seaEnergy (seaH_herm m (boxK hq m P n) (2 * m * sinh (η / 2)) w 0) - seaEnergy (seaH_herm m (boxK hq m P n) (2 * m * sinh (η / 2)) w t)) / t ^ 2 / boxVol (2 * m * sinh (η / 2)) n) (𝓝[≠] 0) (𝓝 (drop P n))) ∧
+      (∀ P, Tendsto (drop P) atTop (𝓝 (answer P))) ∧
+      Tendsto (fun P => 4 * π / (2 * m * sinh (η / 2)) ^ 2 * ((2 * m * sinh (η / 2)) ^ 2 * ((a - restShift m P) / (4 * π)) + answer P)) atTop (𝓝 (invAlpha a η)) := by
+  choose drop h1 h2 using fun P => whole_sea hm hq P hw
+  exact ⟨drop, fun P => seaSum m P (2 * m * sinh (η / 2)), h1, h2, (running_proved hm a hη).2⟩
 
 /-- **The infinite part is the same for every kick**: whatever the strength without the sea, between two kicks the difference has a limit, and it is the running. -/
 theorem any_bare {m : ℝ} (hm : 0 < m) (a b : ℝ) {η η' : ℝ} (hη : 0 < η) (hη' : 0 < η') :
