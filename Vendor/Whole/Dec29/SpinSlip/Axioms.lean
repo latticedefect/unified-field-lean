@@ -11,6 +11,9 @@ import Vendor.Whole.Dec29.SpinSlip.GravityPull
 import Vendor.Whole.Dec29.SpinSlip.PullSource
 import Vendor.Whole.Dec29.SpinSlip.PullSwap
 import Vendor.Whole.Dec29.SpinSlip.RayCount
+import Vendor.Whole.Dec29.SpinSlip.TwoSwings
+import Vendor.Whole.Dec29.SpinSlip.FocusPull
+import Vendor.Whole.Dec29.SpinSlip.RayMass
 import Vendor.Whole.Dec29.SpinSlip.AllSeas
 import Vendor.Whole.Dec29.SpinSlip.MassTip
 
@@ -234,3 +237,31 @@ import Vendor.Whole.Dec29.SpinSlip.MassTip
 #print axioms RH.SpinSlip.rays_on_ray
 #print axioms RH.SpinSlip.kappa_of_count
 #print axioms RH.SpinSlip.more_light_more_matter
+#print axioms RH.SpinSlip.photon_finite
+#print axioms RH.SpinSlip.graviton_finite
+#print axioms RH.SpinSlip.two_heard
+#print axioms RH.SpinSlip.one_mixture
+#print axioms RH.SpinSlip.square_count
+#print axioms RH.SpinSlip.alike_only_four
+#print axioms RH.SpinSlip.pull_is_excess
+#print axioms RH.SpinSlip.graviton_whole_turn
+#print axioms RH.SpinSlip.half_spin_silent
+#print axioms RH.SpinSlip.pull_quadratic
+#print axioms RH.SpinSlip.opening_is_area
+#print axioms RH.SpinSlip.beam_opens
+#print axioms RH.SpinSlip.pull_is_focusing
+#print axioms RH.SpinSlip.empty_two_or_four
+#print axioms RH.SpinSlip.focus_swaps
+#print axioms RH.SpinSlip.quarter_edge
+#print axioms RH.SpinSlip.trapped_on_line
+#print axioms RH.SpinSlip.beam_trapped
+#print axioms RH.SpinSlip.focus_count_free
+#print axioms RH.SpinSlip.two_rays
+#print axioms RH.SpinSlip.pair_sign
+#print axioms RH.SpinSlip.crystal_is_place
+#print axioms RH.SpinSlip.crystal_mass
+#print axioms RH.SpinSlip.mass_of_sides
+#print axioms RH.SpinSlip.side_velocity
+#print axioms RH.SpinSlip.light_is_one_sided
+#print axioms RH.SpinSlip.mass_swings
+#print axioms RH.SpinSlip.mass_pull
