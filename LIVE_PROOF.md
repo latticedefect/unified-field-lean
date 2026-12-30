@@ -1457,3 +1457,4 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
     one-box inequality `SmallBox` itself holds for SU(3) to `3/16` and SU(N ≥ 4) to `N²/48`; the step from a forgetting rate to the box is proved for every
     `N` (`smallBox_of_forget`).
   - REFORM (join 489, `RH.FiveProved.purer_iff_mono`): SameTable's `Purer` is the monotonicity of the block flow's W-functional `−log(1 − defB)`; along the flow it carries the coarse end's purity to the fine start (`defB_chain_le`). The sign is open.
+  - PROVED (join 499, `RH.MKSpectral.box_mkIter`, `twoWay_mkIter`, `purity_mkIter_mono`): every Migdal–Kadanoff iterate's box is a `Box`; at fixed spatial sides purity rises with the period. `Purer` still needs more than positivity (`known_not_enough`).

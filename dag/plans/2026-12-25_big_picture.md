@@ -8187,3 +8187,11 @@ Tom: "we have wilon everyehre", "are you not seeing how to bring this together i
 **What it says.** Three of Tom's notes on chapter 10 hold the pieces. His kernel in four dimensions is, at rest, the polynomial of the network's zeta function. `3 − B` is the network's own Wilson term. And between 0 and 6 that kernel has one chiral mode on a wall. Put the network where the bare mass is and it is one operator (`oneWilson`). Its time steps at rest are the zeros of the zeta function (`rest_is_zeta`), only light is massless on it (`only_light`), and both hold at every step of the network's Ricci flow as far as they speak of light (`light_through_flow`). The gap that the curvature makes stays with Wilson's term on, in every field of light and colour, if the term has the sign of the mass (`curvature_gap_in_every_field`), and can be lost if it has not (`curvature_gap_lost`).
 
 **What it teaches.** Light is massless because a Wilson term only sees differences. The Riemann hypothesis at 2 is a statement about time: before the flow all waves but light shrink alike, or grow alike. And the audit of 2 October is right that the golden pair is not the electron: at 197 there is a line and not a plane (`no_golden_at_197`), with the bare mass 5, the number of points of its curve over the field with two elements (`electron_points`).
+
+### 10.468 The 30th: the flow stays reflection positive
+
+Tom: "Build it". Join 499 (`RH.MKSpectral`, 15 theorems, standard axioms).
+
+**What it says.** Every Migdal–Kadanoff iterate of Wilson's weight has a box with the full spectral structure (`box_mkIter`, `twoWay_mkIter`), and at fixed spatial sides its purity only rises with the period (`purity_mkIter_mono`).
+
+**What it teaches.** Time never makes a box impure; only space does. What is left for the weak-coupling step is a comparison across the step, which positivity alone cannot give (`known_not_enough`).

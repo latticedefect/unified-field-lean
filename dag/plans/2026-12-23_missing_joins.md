@@ -14296,3 +14296,13 @@ Tom: "Wire Wilson in / Prove the gap with Wilson's term on, correct the page, an
 **Put in.** `r = 3`; the bare mass `−(3 − B)` with the factor 1; the note keeps `3 + μ` apart from a wave's `λ`; the sign of `r` for the gap. "Light" is the wave that is the same everywhere and has Dirac's spin here. The network is used in two ways, as the mass beside a spinor and as the pair of hands with an energy; these are not one model.
 
 **Not shown.** The count of chiral modes; links in four dimensions; the electron's charge on its line; the flow at 197, where the line moves (`e197_ricci_charge_transport_audit.md`).
+
+## 499. Every Migdal–Kadanoff iterate's box is a `Box`: the doubling machinery runs on the whole flow, 2026-12-30
+
+Tom: "Build it" (the spectral structure for the Migdal–Kadanoff iterates). Lean: `Vendor/Whole/Dec30/FiveProved/MKSpectral.lean` (`RH.MKSpectral`, 15 theorems printed, standard axioms; built by a builder agent, rebuilt and checked by the main session).
+
+**What was there**, used by name: `mkIter_nonneg` (reflection positivity along the whole flow, cube slices), `hasRoot_convW`, `transferW_nonneg`, `gram_form_nonneg`, `integrable_cpt`, `RH.YMLight.boxW_cube`, `partW_time`, `hasSum_eigenvalues`, `spectral_time` and `box_boxZ` (Wilson's template), `boxW_wilson`, `partW_relabel`, `box_twoWay`, `spectral_sq_succ_le`; and, found by formula, `known_not_enough` (`Dec29/TwoEnds/ManyVacua.lean`: reflection positivity, symmetry, extensivity and bond moving do not bound the fine defect by the coarse one).
+
+**What is here.** **`box_mkIter`**: `Box (boxW (mkIter k (wilson 2 hβ)))` for every `k`; **`twoWay_mkIter`**, `spectral_mkIter`, `spectral_cube_mkIter`; `siteKernelW_nonneg` (positivity on any slice, the Gram argument with `turn sh`), `partW_congr` (the box's permutation symmetry), `box_of_root`; `purity_cube_mkIter` (one box of defect `≤ 1/80` condenses every larger side); **`purity_mono`**, **`purity_mkIter_mono`**: at fixed spatial sides `z(2n)/z(n)² ≤ z(2m)/z(m)²` for `2 ≤ n ≤ m`.
+
+**What it teaches.** The whole flow from Wilson's weight stays among the theories whose transfer operator is positive in every direction, and at fixed spatial sides a longer period only purifies a box: impurity enters through the spatial sides, never through time. Not touched: the comparison `Purer` between a weight and its step, which by `known_not_enough` needs more than these structures (its own candidates: a single vacuum at each side, the centre symmetry).
