@@ -1,0 +1,39 @@
+-- module Vendor/Whole/Dec29/DeuringCount/DeuringClosed.lean cd81504ba129c918
+-- module Vendor/Whole/Dec29/DeuringCount/PZCore.lean ce3c2ba431886cf0
+-- module Vendor/Whole/Dec29/DeuringQ/DeuringUpperQ.lean a8d9a65aa0b2615a
+-- module Vendor/Whole/Dec29/EichlerSelberg/PeriodDataDelta.lean d66695b1652d68bd
+-- module Vendor/Whole/Dec29/EichlerSelberg/TowerOne.lean bc35346033e22abd
+-- module Vendor/Whole/Dec29/EichlerSelbergLevel/KHLevel.lean 642af666f6ff294d
+-- module Vendor/Whole/Dec29/EichlerSelbergLevel/TauLevel.lean ca0335c3d7c11fbc
+-- module Vendor/Whole/Dec29/HurwitzP2/Relation.lean 325886f72bbcdb93
+-- module Vendor/Whole/Dec29/SupersingularQ/Tower.lean 090413e98038a14b
+-- module Vendor/Whole/Dec29/SupersingularQ/Traces.lean a068dec57e560f96
+-- module Vendor/Whole/Dec29/TowerShape/ClassIdentity.lean aec4cbbc83e66d14
+-- module Vendor/Whole/Dec29/TowerShape/Corollaries.lean e0ffa33e93fe3ce0
+-- module Vendor/Whole/Dec29/TowerShape/CurveSide.lean 3705429ef807ec91
+-- module Vendor/Whole/Dec29/TowerShape/Exact.lean 7e1c4a6771dfa394
+-- module Vendor/Whole/Dec29/TowerShape/Proved.lean 7c1bf15cf9257505
+'RH.DeuringCount.deuringCount_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeuringCount.khPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerSelberg.eichlerSelberg12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerSelberg.towerOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerSelbergLevel.tau_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerSelbergLevel.classSum_zero_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HurwitzP2.hurwitzH_p2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TowerShape.classIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TowerShape.symTrace_ten_split' depends on axioms: [propext, Quot.sound]
+'RH.TowerShape.curve_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TowerShape.exact_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DeuringQ.deuringUpperQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SupersingularQ.hss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SupersingularQ.ss_sum_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SupersingularQ.trace_sq_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TowerShape.towerLefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TowerShape.towerShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TowerShape.ramanujan_iff_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RamanujanTau.ramanujan_tau_of_towerLefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RamanujanTau.deligneBound_of_towerLefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Sym10Weil.exists_sym10_hasDeligneConclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RamanujanTau.gamma_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SymPower.trace_symPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SymPower.charpoly_symPow' depends on axioms: [propext, Classical.choice, Quot.sound]
