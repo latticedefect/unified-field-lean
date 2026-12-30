@@ -8,6 +8,7 @@ import Vendor.Whole.Dec30.WaveSystem.Resonances
 import Vendor.Whole.Dec30.WaveSystem.ModularSpectrum
 import Vendor.Whole.Dec30.WaveSystem.Wired
 import Vendor.Whole.Dec30.WaveSystem.EvenCoeff
+import Vendor.Whole.Dec30.WaveSystem.EvenSector
 
 /-! `#print axioms` for layer 1a of the wave system and the bound on `φ` (2c) (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -76,3 +77,5 @@ import Vendor.Whole.Dec30.WaveSystem.EvenCoeff
 #print axioms RH.WaveSystem.EvenCoeff.psiE_ct_full
 #print axioms RH.WaveSystem.EvenCoeff.symWave_psiE
 #print axioms RH.WaveSystem.EvenCoeff.symWave_eigen
+#print axioms RH.WaveSystem.EvenSector.even_waves_of_selberg
+#print axioms RH.WaveSystem.EvenSector.even_sector
