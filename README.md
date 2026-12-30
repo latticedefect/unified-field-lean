@@ -4,14 +4,53 @@
 The biggest theorems in it were proved by others and are credited below. What is new here is the joins between them, and what follows from the joins.
 Everything called proved prints only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`.
 
-**See it in a browser:** [the overview](https://latticedefect.github.io/unified-field-lean/overview.html) ·
+**See it in a browser:** [**the notebook**](https://latticedefect.github.io/unified-field-lean/notebook.html) ·
+[the overview](https://latticedefect.github.io/unified-field-lean/overview.html) ·
 [the film](https://latticedefect.github.io/unified-field-lean/film.html) ·
 [the gallery](https://latticedefect.github.io/unified-field-lean/gallery.html) ·
-[the notebook](https://latticedefect.github.io/unified-field-lean/notebook.html) ·
 [what is new](https://latticedefect.github.io/unified-field-lean/dec28.html)
 
-**On this page:** [Milestones](#milestones) · [Proved, conditional, to compile](#proved-conditional-and-to-be-compiled) · [Where it stands](#where-it-stands) · [The idea](#the-idea) · [What is new here](#what-is-new-here) ·
+**On this page:** [The notebook and the pages](#the-notebook-and-the-pages) · [Milestones](#milestones) · [Proved, conditional, to compile](#proved-conditional-and-to-be-compiled) · [Where it stands](#where-it-stands) · [The idea](#the-idea) · [What is new here](#what-is-new-here) ·
 [What is open](#what-is-open) · [Check it yourself](#check-it-yourself) · [Where things are](#where-things-are) · [Built on](#built-on)
+
+## The notebook and the pages
+
+**[The notebook](https://latticedefect.github.io/unified-field-lean/notebook.html) is the running record**: every pass over the tree, section by section, beside the Lean statements it quotes, with live figures.
+Start at [the picture on one page](https://latticedefect.github.io/unified-field-lean/notebook.html#s1), [what we claim this implies](https://latticedefect.github.io/unified-field-lean/notebook.html#claims) or [what is open](https://latticedefect.github.io/unified-field-lean/notebook.html#open), or at one of its sections:
+
+- [10.335](https://latticedefect.github.io/unified-field-lean/notebook.html#s10-335): every view of every shell of E₈ is round plus Ramanujan’s `τ`
+- [10.347](https://latticedefect.github.io/unified-field-lean/notebook.html#s10-347): `τ`’s tower over every finite field
+- [10.351](https://latticedefect.github.io/unified-field-lean/notebook.html#s10-351): the centre duality of SU(2)
+- [10.326](https://latticedefect.github.io/unified-field-lean/notebook.html#s10-326): the throat over the Leech lattice
+
+**One page for each body of work**, all on one plan: the question, the statement in Lean, the pictures, what is missing, the theorems.
+
+| Page | Proved | Not proved, or not here |
+|---|---|---|
+| [**The Yang–Mills gap**](https://latticedefect.github.io/unified-field-lean/yangmills.html) | a mass gap on the four-dimensional lattice, the same in every large volume: SU(2) for `β ≤ 11/25`, every SU(N) for `β ≤ 1/14` | weak coupling and the continuum |
+| [**Quantum gravity: Root I and Root II**](https://latticedefect.github.io/unified-field-lean/roots.html) | Root I, gravity at one point of space, 45 clauses with no hypothesis | Root II, a whole circle of points at once |
+| [**The shtuka over ℚ**](https://latticedefect.github.io/unified-field-lean/shtuka.html) | the candidate definition is met, with nothing assumed, at ranks 2, 4 and 8 | one object at every rank; two inputs are left at rank 16 |
+| [**Birch and Swinnerton-Dyer**](https://latticedefect.github.io/unified-field-lean/bsd.html) | over ℚ the order of `L(E, s)` at `s = 1` is the rank (OpenAI’s proof, compiled here) | building OpenAI’s proof of the leading coefficient here; other number fields |
+| [**Density functionals**](https://latticedefect.github.io/unified-field-lean/density.html) | the densities at the primes determine a wave, and the rank of a curve is read off them | the size of their truncated product at the centre |
+| [**Hartnoll and Yang**](https://latticedefect.github.io/unified-field-lean/hartnoll.html) | the billiard at a singularity, its quantum waves and their evolution | Ramanujan’s bound and the zeros for those waves, the classical limit, the continuum of points |
+| [**Boyle and Turok**](https://latticedefect.github.io/unified-field-lean/turok.html) | the classical background of their universe, when its two sheets are twisted, and its entropy with a first law | that the entropy counts states; the quantum theory of its fields |
+| [**Penrose**](https://latticedefect.github.io/unified-field-lean/penrose.html) | theorems about eight of his ideas | that gravity collapses the wavefunction, and that our universe followed another |
+| [**Arkani-Hamed**](https://latticedefect.github.io/unified-field-lean/arkanihamed.html) | a point of the amplituhedron has exactly `k` sign flips wherever none of its brackets is zero | a link from the shapes to a theory of particles |
+| [**The amplituhedron**](https://latticedefect.github.io/unified-field-lean/amplituhedron.html) | the shapes, their dimensions and faces, and the wavefunction of every tree diagram | the form beyond polygons |
+| [**Hodge classes**](https://latticedefect.github.io/unified-field-lean/hodge.html) | on every power of one elliptic curve, in the exterior-algebra model, every rational Hodge class comes from divisors | other varieties |
+| [**Strings and M-theory**](https://latticedefect.github.io/unified-field-lean/strings.html) | theorems about the lattices and the potential that string theory uses | the strings themselves |
+| [**Hysteresis and condensation**](https://latticedefect.github.io/unified-field-lean/hysteresis.html) | the width of a black hole’s hysteresis loop is the spectral gap of a network | that no eigenvalue lies inside it, which this page does not prove |
+| [**The Collatz map**](https://latticedefect.github.io/unified-field-lean/collatz.html) | no second loop with one or two runs of odd steps, and almost every number falls | the conjecture, in both of its halves |
+
+**The whole site**, as its Pages menu lists it:
+
+| Section | Pages |
+|---|---|
+| **Start here** | [Overview](https://latticedefect.github.io/unified-field-lean/overview.html) · [The film](https://latticedefect.github.io/unified-field-lean/film.html) · [The gallery](https://latticedefect.github.io/unified-field-lean/gallery.html) · [Notebook](https://latticedefect.github.io/unified-field-lean/notebook.html) · [The state map](https://latticedefect.github.io/unified-field-lean/state.html) |
+| **Subjects** | [The Yang–Mills gap](https://latticedefect.github.io/unified-field-lean/yangmills.html) · [Quantum gravity: Root I and Root II](https://latticedefect.github.io/unified-field-lean/roots.html) · [The shtuka over ℚ](https://latticedefect.github.io/unified-field-lean/shtuka.html) · [Birch and Swinnerton-Dyer](https://latticedefect.github.io/unified-field-lean/bsd.html) · [Density functionals](https://latticedefect.github.io/unified-field-lean/density.html) · [Hartnoll and Yang](https://latticedefect.github.io/unified-field-lean/hartnoll.html) · [Boyle and Turok](https://latticedefect.github.io/unified-field-lean/turok.html) · [Penrose](https://latticedefect.github.io/unified-field-lean/penrose.html) · [Arkani-Hamed](https://latticedefect.github.io/unified-field-lean/arkanihamed.html) · [The amplituhedron](https://latticedefect.github.io/unified-field-lean/amplituhedron.html) · [Hodge classes](https://latticedefect.github.io/unified-field-lean/hodge.html) · [Strings and M-theory](https://latticedefect.github.io/unified-field-lean/strings.html) · [Hysteresis and condensation](https://latticedefect.github.io/unified-field-lean/hysteresis.html) · [The Collatz map](https://latticedefect.github.io/unified-field-lean/collatz.html) |
+| **Objects, drawn** | [The hole of a prime](https://latticedefect.github.io/unified-field-lean/physics.html) · [The Kerr factor](https://latticedefect.github.io/unified-field-lean/kerr.html) · [Flip, flow, triangles](https://latticedefect.github.io/unified-field-lean/flow.html) · [Holes, tori and ζ](https://latticedefect.github.io/unified-field-lean/torus.html) · [Groups and geometry](https://latticedefect.github.io/unified-field-lean/geometry.html) · [The doubling, the jitterbug, E₈](https://latticedefect.github.io/unified-field-lean/unfold.html) · [Codes: Hamming, Fano, Golay](https://latticedefect.github.io/unified-field-lean/codes.html) · [One motion: D from 2 to 36](https://latticedefect.github.io/unified-field-lean/levels.html) · [Light and matter on the networks](https://latticedefect.github.io/unified-field-lean/cusp.html) · [Which levels map into which](https://latticedefect.github.io/unified-field-lean/brandt.html) · [The tower](https://latticedefect.github.io/unified-field-lean/tower.html) · [Loops: the determinant and its traces](https://latticedefect.github.io/unified-field-lean/loops.html) · [The Frey curve over Spec ℤ](https://latticedefect.github.io/unified-field-lean/frey3d.html) |
+| **The Riemann hypothesis** | [The proof as mathematics](https://latticedefect.github.io/unified-field-lean/math.html) · [Zeros and the Weil form](https://latticedefect.github.io/unified-field-lean/zeros.html) · [Statement graph](https://latticedefect.github.io/unified-field-lean/graph.html#/live) · [Routes to the Riemann hypothesis](https://latticedefect.github.io/unified-field-lean/routes.html) · [What was open, and what is left](https://latticedefect.github.io/unified-field-lean/holes.html) · [The step, measured](https://latticedefect.github.io/unified-field-lean/step.html) |
+| **By date** | [27 and 28 December](https://latticedefect.github.io/unified-field-lean/dec28.html) · [25 December](https://latticedefect.github.io/unified-field-lean/dec25.html) · [13 December](https://latticedefect.github.io/unified-field-lean/dec13.html) · [20 and 21 November](https://latticedefect.github.io/unified-field-lean/new.html) · [8 to 17 November](https://latticedefect.github.io/unified-field-lean/results.html) · [Orbits and log 2, log 3, log 5](https://latticedefect.github.io/unified-field-lean/orbits.html) |
 
 ## Milestones
 
