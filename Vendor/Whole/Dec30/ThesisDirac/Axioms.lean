@@ -1,7 +1,7 @@
 import Vendor.Whole.Dec30.ThesisDirac.GoldenDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccField
-import Vendor.Whole.Dec30.ThesisDirac.EvenWaves
+import Vendor.Whole.Dec30.ThesisDirac.CurvatureMass
 
 #print axioms RH.ThesisDirac.ofC_mul
 #print axioms RH.ThesisDirac.ofC_one
@@ -227,3 +227,47 @@ import Vendor.Whole.Dec30.ThesisDirac.EvenWaves
 #print axioms RH.ThesisDirac.mass_where_hands_meet
 #print axioms RH.ThesisDirac.mass_from_even
 #print axioms RH.ThesisDirac.no_mass_curve
+#print axioms RH.ThesisDirac.seen_bond
+#print axioms RH.ThesisDirac.mass_of_bonds
+#print axioms RH.ThesisDirac.chain_split
+#print axioms RH.ThesisDirac.chain_energies
+#print axioms RH.ThesisDirac.chain_commutator
+#print axioms RH.ThesisDirac.symm_commutator
+#print axioms RH.ThesisDirac.kept_no_crossing
+#print axioms RH.ThesisDirac.odd_in_plane
+#print axioms RH.ThesisDirac.kept_frob
+#print axioms RH.ThesisDirac.kept_plane
+#print axioms RH.ThesisDirac.kept_mass
+#print axioms RH.ThesisDirac.kept_motion
+#print axioms RH.ThesisDirac.own_hands
+#print axioms RH.ThesisDirac.mass_is_angle
+#print axioms RH.ThesisDirac.same_hands_iff
+#print axioms RH.ThesisDirac.middle_gone
+#print axioms RH.ThesisDirac.core_share
+#print axioms RH.ThesisDirac.core_crossing
+#print axioms RH.ThesisDirac.core_mass
+#print axioms RH.ThesisDirac.no_kept_colouring
+#print axioms RH.ThesisDirac.W1_of_dual
+#print axioms RH.ThesisDirac.tab_eq
+#print axioms RH.ThesisDirac.walk2_P
+#print axioms RH.ThesisDirac.adj_iff
+#print axioms RH.ThesisDirac.reach
+#print axioms RH.ThesisDirac.le_hop
+#print axioms RH.ThesisDirac.hop_one
+#print axioms RH.ThesisDirac.hop_two
+#print axioms RH.ThesisDirac.curvature_of
+#print axioms RH.ThesisDirac.curvature_outer
+#print axioms RH.ThesisDirac.curvature_middle
+#print axioms RH.ThesisDirac.flowed_eq
+#print axioms RH.ThesisDirac.put_kept
+#print axioms RH.ThesisDirac.flow_mass
+#print axioms RH.ThesisDirac.first_step
+#print axioms RH.ThesisDirac.ricci_mass
+#print axioms RH.ThesisDirac.ricci_gap
+#print axioms RH.ThesisDirac.curvature_34
+#print axioms RH.ThesisDirac.curvature_45
+#print axioms RH.ThesisDirac.curvature_813
+#print axioms RH.ThesisDirac.total_kept
+#print axioms RH.ThesisDirac.walked_kept
+#print axioms RH.ThesisDirac.walk_mass
+#print axioms RH.ThesisDirac.walk_slope

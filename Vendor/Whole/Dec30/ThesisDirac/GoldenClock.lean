@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.UnitaryGroup
 # The colour clock turns the golden qubit; what commutes with the step at 2 cannot, and the step split by colour can
 
 Tom, 2026-12-30: "Prove the colour clock is a turn of the golden qubit and no Hecke operator"; then "should be a focus here from the thesis mechanism to the mateh we have
-here on dirac". First of eight files.
+here on dirac". First of ten files.
 
 **The thesis.** Chapter 10 has two objects on two-dimensional planes. §10.2.2: the step `B₂(167)` split by the colour of the cell it lands on, cut down to the Frobenius-odd plane, makes all 2 by 2 matrices;
 it is proposed as the weak force's algebra. §10.4.4: a link `U` in `U(3)` turns a plane by the angle of `det U`; the colour clock turns with it, the other way round.

@@ -3,7 +3,7 @@ import Vendor.Whole.Dec30.ThesisDirac.GoldenDirac
 /-!
 # Mass from colour: a colour has a share of the mass term by lying unevenly on the two Frobenius pairs
 
-Tom, 2026-12-30: "Mass from colour: Prove each colour's share of Dirac's mass term and that the three cancel". Seventh of eight files.
+Tom, 2026-12-30: "Mass from colour: Prove each colour's share of Dirac's mass term and that the three cancel". Seventh of ten files.
 
 **The thesis.** §10.2.2 splits the step `B₂(167)` by the colour of the cell it lands on and cuts the parts down to the Frobenius-odd plane, which its §10.1.3 calls the electron's chirality pair. It looks for the mass elsewhere: in what this cut throws away, the steps between the odd plane and the
 even cells ("the Yukawa-mass mixing"). This file is about what the cut keeps.
