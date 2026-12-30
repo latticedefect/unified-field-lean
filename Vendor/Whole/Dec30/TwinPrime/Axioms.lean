@@ -8,6 +8,7 @@ import Vendor.Whole.Dec30.TwinPrime.QuarticReduction
 import Vendor.Whole.Dec30.TwinPrime.QuarticNorm
 import Vendor.Whole.Dec30.TwinPrime.QuarticCount
 import Vendor.Whole.Dec30.TwinPrime.ParityInput
+import Vendor.Whole.Dec30.TwinPrime.FrickeCharacter
 
 /-! The axioms of `RH.TwinPrime`. -/
 
@@ -79,3 +80,10 @@ import Vendor.Whole.Dec30.TwinPrime.ParityInput
 #print axioms RH.TwinPrime.holes_moebius_trace
 #print axioms RH.TwinPrime.twin_parity_level
 #print axioms RH.TwinPrime.parity_input_chain
+#print axioms RH.TwinPrime.twin_frey_reduction
+#print axioms RH.TwinPrime.jacobi_finset_prod
+#print axioms RH.TwinPrime.frey_local_signs
+#print axioms RH.TwinPrime.twin_frey_parity
+#print axioms RH.TwinPrime.twin_fricke_not_periodic
+#print axioms RH.TwinPrime.no_polynomial_character
+#print axioms RH.TwinPrime.fricke_character_chain

@@ -8413,3 +8413,11 @@ Tom: "prove the twist raises the mean action". Join 530 (25 theorems, standard a
 **What it says.** On the 2D SU(2) torus the twisted ratio falls as the coupling weakens, at every area (`twistRatio_mono`); on the 4D Wilson box that monotonicity is exactly the twist raising the mean action (`twRatio_anti_iff`).
 
 **What it teaches.** The two-dimensional proof needs SU(2)'s missing `n = 0` term and the theta transformation; in four dimensions the missing piece is a Ginibre inequality for SU(2), which is not known.
+
+### 10.497 The 30th: the polynomial whose character is the Fricke sign
+
+Tom: "find the polynomial whose character is the Fricke sign". Join 532 (`RH.TwinPrime.fricke_character_chain`, standard axioms).
+
+**What it says.** Along quadratic twists of an elliptic curve the Fricke sign is a character of the twist parameter, `χ_d(−N)`, which OpenAI proved (`tame_sign`). For a twin pair the natural curve is its Frey curve `y² = x(x − n)(x + 2)`, whose bad primes are those of `n(n + 2)`, all multiplicative. There the twin parity `μ(n) μ(n + 2)` is the product of the curve's local signs `−a_p` times `χ₈(n) χ₈′(n + 2)` (`twin_frey_parity`). And no fixed character of any polynomial in `m` gives `μ(m² − 1)`, since that is not periodic (`no_polynomial_character`).
+
+**What it teaches.** The character Tom asked for exists in twist families, and it is the twist parameter. For the twin pair the sign left over is one minus per multiplicative prime of its Frey curve. That is the curve's root number, so the parity input over `ℤ` asks that the twin Frey curves' ranks be as often even as odd.
