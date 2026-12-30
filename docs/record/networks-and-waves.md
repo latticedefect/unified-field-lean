@@ -381,11 +381,14 @@ passes the constant term through and keeps the even cusp forms (`ct_op`, `KopE_m
 (`tail_cusp`, `PopC_compact`), so the even cusp part is the closed span of finite-dimensional eigenspaces of smooth even automorphic functions
 (`cusp_eigenspaces_dense`, `finiteDimensional_eigenspace_KopC`, `smooth_of_eigen`). Their Fourier coefficients are square-integrable beyond `y = 1`, so `EvenCoeffL2`,
 the field `NoEscape` named on 25 December, holds for them, and they are symmetric waves (`RH.WaveSystem.EvenCoeff.evenCoeffL2_eigen`, `evenCoeffL2_psiE`,
-`symWave_eigen`).
+`symWave_eigen`). The Laplacian and the Hecke operators of the even sector commute with
+the smoothing operator and with each other and keep the cusp part (`RH.WaveSystem.TrackK2.ct_heckeOp`, `HopE_mem_cusp`), so every nonzero eigenspace holds a joint
+eigenvector, an even Hecke–Maaß wave with `EvenCoeffL2` and no escape of mass, with no hypothesis (`exists_joint_in_eigenspace`, `evenWave_of_eigenvalue`); given one
+cusp vector the smoothing does not kill, an even wave exists (`exists_evenWave`).
 
 Open: the Laplacian as a self-adjoint operator on all of `H_c`; the completeness of the resonance vectors in what is left (not needed for the spectrum; with the Cauchy
-Gram matrix it would give a similarity to the lattice model, not a unitary equivalence); and, for the even cusp forms, that a nonzero one exists (a Weyl law or a trace
-formula) and their Laplace equation and Hecke relations.
+Gram matrix it would give a similarity to the lattice model, not a unitary equivalence); and, for the even sector, that a nonzero even cusp form exists (Selberg's theorem, through the
+trace formula or Weyl's law), its one named input.
 
 ## The open end: echoes, Serre's ray and the 167 network opened at a loop
 
@@ -465,7 +468,7 @@ Mathlib at the version used here had none of these.
 
 ## Thesis chapter 5: the Brandt Hamiltonian at the Hagedorn point (join 533, 2026-12-30)
 
-`Vendor/Whole/Dec30/ThesisCh5/Hagedorn.lean` (`RH.ThesisCh5`, 12 theorems, standard axioms). Chapter 5 reads `H = 3I − B₂(167)` as the Hessian of a free holonomy model on the isogeny quiver at its Hagedorn point. In the pencil variable `t = q^(−s)` the hopping at which a mode condenses is `1/(q^s + q^(1−s))`: the exponent object, inverted, invariant under `s ↦ 1 − s`. The photon (`s = 1`) condenses at `1/(q + 1)`; real hopping never passes `1/(2√q)` (`s = ½`), and the twisted sectors condense on the image of the critical line. At the photon's point every cusp mode keeps a Hessian of at least `(√q − 1)²/(q + 1)`, the exact infimum over the supersingular tower and the AdS window. Over Serre's law the free energy per twisted sector is `log(1 + qt²) + ((q − 1)/2) log(1 − t²)`, `log(3√3/4)` at the photon's point for `q = 2`.
+`Vendor/Whole/Dec30/ThesisCh5/Hagedorn.lean` (`RH.ThesisCh5`, 12 theorems, standard axioms). Chapter 5 reads `H = 3I − B₂(167)` as the Hessian of a free holonomy model on the isogeny quiver at its Hagedorn point. In the pencil variable `t = q^(−s)` the hopping at which a mode condenses is `1/(q^s + q^(1−s))`: the exponent object, inverted, invariant under `s ↦ 1 − s`. The photon (`s = 1`) condenses at `1/(q + 1)`; real hopping never passes `1/(2√q)` (`s = ½`), and the twisted sectors condense on the image of the critical line. At the photon's point every cusp mode keeps a Hessian of at least `(√q − 1)²/(q + 1)`, the exact infimum over the supersingular tower and the AdS window. Over Serre's law the free energy per twisted sector is `log(1 + qt²) + ((q − 1)/2) log(1 − t²)`, `log(3√3/4)` at the photon's point for `q = 2`. In Lean: `hop_exponent`, `hop_symm`, `hop_le`, `critical_hop`, `photon_first`, `photon_first_tower`.
 
 ## Thesis chapter 5: one quadratic, four readings (join 537, 2026-12-30)
 
@@ -479,5 +482,8 @@ Mathlib at the version used here had none of these.
 - The photon's hopping `1/(q + 1)` comes from the two black holes at `T_HP` (`ρ = 1` and `ρ = 1/q`).
 - In Ramanujan units the hopping is `sech(η_q + log ρ)`, the spinless bootstrap's band relation.
 - The stability margin `(√q − 1)²/(q + 1)` is `1 − a/M` for the Kerr hole of the rung (`M = (q + 1)/4`, `a = √q/2`): its distance from extremality.
+
+In Lean: `hop_eq_inv_hecke`, `offShell_slope_is_hessian`, `condenses_iff_horizon`, `no_condensation_below_edge`, `hop_edge_iff`, `photon_two_horizons`,
+`two_horizons_one_hopping`.
 
 **Open.** Which side of `u = 1/3` is hot is left open, as chapter 5 leaves it.
