@@ -1,0 +1,24 @@
+-- module Theorems/Thm_RH_LineCount_N₀_lt_N_of_offline.lean 90b3ba6781136e4b
+-- module Theorems/Thm_RH_LineCount_N₀_unbounded.lean 18f42324a35efd21
+-- module Theorems/Thm_RH_LineCount_riemannHypothesis_iff_count.lean 1f55b388dacfe0b1
+-- module Theorems/Thm_RH_Thesis_CC_cosTransform_Q.lean 8d53051811709173
+-- module Theorems/Thm_RH_Thesis_CC_exists_Qpre.lean fd563bebb4bc0c64
+-- module Theorems/Thm_RH_Thesis_PhotonFree_exists_photonFree_window_neg.lean f5e6612241e7f696
+-- module Theorems/Thm_RH_Thesis_PhotonFree_photonFree_iff_rh.lean 3b2f54707e70baae
+-- module Theorems/Thm_RH_riemann_hypothesis.lean d1db6bbb977f96f5
+-- module Vendor/P2M/Theorems/Thm_ConnesRZ_explicit_formula.lean 1e1c66cc760990fc
+-- module Vendor/Whole/Dec24/FieldWeilLevels/Levels.lean 4984a510f9c0f343
+-- module Vendor/Whole/Nov15/PhotonFreeDoor.lean 4cf47b54b414efa7
+'ConnesRZ.explicit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.CC.exists_Qpre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.CC.cosTransform_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FieldWeilLevels.weilForm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.PhotonFree.photonFree_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.PhotonFree.exists_photonFree_window_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneSided.neg_weilSB_le_of_photonFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneSided.riemannHypothesis_of_photonFreePos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LineCount.N₀_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LineCount.riemannHypothesis_iff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LineCount.N₀_lt_N_of_offline' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 22449 MB, largest Lean process 7209 MB, 5 s compiling, done

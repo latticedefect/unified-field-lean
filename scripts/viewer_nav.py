@@ -78,7 +78,7 @@ SECTIONS = [
     ]),
     ('rh', 'The Riemann hypothesis in this tree', 'Proved. OpenAI’s proof of the extended Riemann hypothesis is ported here and closes the project’s own reduction.', [
         ('math.html', 'The proof as mathematics', 'now', '<b>Proved:</b> RiemannHypothesis, with no open statement under it. The page follows the project’s own reduction down to the step that the ported proof closes.'),
-        ('zeros.html', 'Zeros and the Weil form', 'picture', 'One number computed from the primes and from the zeros, and what a zero off the line would do to it.'),
+        ('zeros.html', 'Zeros and the Weil form', 'picture', 'A number that cannot be negative. Told as a story: it is computed from the primes and from the zeros, and a single zero off the line would betray itself.'),
         ('graph.html#/live', 'Statement graph', 'now', f'Every theorem of the project, {STATEMENTS:,} of them, and what each one uses, as Lean printed them on 29 December 2026. The file is 37 MB.'),
         ('routes.html', 'Routes to the Riemann hypothesis', 'record', 'Record of November 2026: thirty ways the project tried to reach the Riemann hypothesis, each with the hypothesis it needed. ' + RH_CLOSED),
         ('holes.html', 'What was open, and what is left', 'record', 'Record of November 2026: the statements that were open around the proof. None is under the Riemann hypothesis now; the few left are side statements. ' + RH_CLOSED),
