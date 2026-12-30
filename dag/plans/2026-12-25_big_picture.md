@@ -8405,3 +8405,11 @@ Tom: "we don't have this?". Join 529 (`RH.KissingSlope`, `E8Slope.lean`, 23 theo
 **What it says.** On `E₈`, Viazovska's `g` and its transform vanish at every nonzero vector, only the 240 contacts carry dilation, and Euler–Poisson gives `240 · 4 g_u′(2) = −8`: `g_u′(2) = −1/120`, each contact `−1/30`, `240 · √2 · g′(√2) = −8` (`kissing_slope_eight`).
 
 **What it teaches.** The kissing law `N · r f′(r) = −d` holds in dimension 8 as in 24: the slope at the first zero is the dimension shared over the contacts, `−1/30 = B₄` per contact on `E₈`. The eigenfunctions split as in 24: `a_u′(2) = 36i/π`, `b_u′(2) = −πi`.
+
+### 10.495 The 30th: the twist raises the action, in two dimensions
+
+Tom: "prove the twist raises the mean action". Join 530 (25 theorems, standard axioms).
+
+**What it says.** On the 2D SU(2) torus the twisted ratio falls as the coupling weakens, at every area (`twistRatio_mono`); on the 4D Wilson box that monotonicity is exactly the twist raising the mean action (`twRatio_anti_iff`).
+
+**What it teaches.** The two-dimensional proof needs SU(2)'s missing `n = 0` term and the theta transformation; in four dimensions the missing piece is a Ginibre inequality for SU(2), which is not known.
