@@ -16163,6 +16163,8 @@ import Vendor.Whole.Dec30.TwinLink.PentagramTurn
 import Vendor.Whole.Dec30.TwinLink.ThinRhomb
 import Vendor.Whole.Dec30.TwinLink.OneChain
 import Vendor.Whole.Dec30.TwinLink.NormPi
+import Vendor.Whole.Dec30.IcosianPrimes.InertCount
+import Vendor.Whole.Dec30.IcosianPrimes.EveryPrime
 import Vendor.Whole.Dec30.TwinLink.Axioms
 import Vendor.Whole.Dec30.GoldenLadder.Lengths
 import Vendor.Whole.Dec30.GoldenLadder.SplitCount
