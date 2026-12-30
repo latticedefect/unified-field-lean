@@ -14409,3 +14409,20 @@ Tom: "wire the echo to the leaking resonances at 167". Lean: `Vendor/Whole/Dec30
 **What it teaches.** The leaking resonances are not fifteen free numbers but the roots of one Stieltjes function of the spectral measure at the opened cell; the measure's moments are the closed walks at that cell and its Taylor series is the Hecke diagonal there (classically the theta series of the maximal order of that class). The echo is the ratio of the secular function at the two mirror points. Read but not proved here: the photon's weight is the mass share, and a mode vanishing at `c` (the golden pair at a flip-fixed cell) has weight zero. Where the roots lie is now one question about one function; by computation they do not line up on one circle.
 
 **Triviality.** `open_green` is the matrix determinant lemma; `green_diag` the inverse of a diagonalised matrix; `green_hecke` the Hecke recursion telescoped; `echo_green` is `echo_ihara` with `closed_mirror`. Not here: where the roots of the secular equation lie; which index of `spec167` is the photon or the golden pair.
+
+## 508. The twin rungs of the golden ladder straddle the pentagram turn or the identity of E8's Coxeter element, never its reverse, 2026-12-30
+
+Tom: "seems like coxter for the win", "wire the twin rungs to their Coxeter middles". Lean: `Vendor/Whole/Dec30/TwinLink/{CoxeterMiddles, RungCoxeter}.lean` (`RH.TwinLink`, 11 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue).
+
+**What was there**, used by name. Join 461: `twin_rung_mod_eight` (twin rungs at `m ≡ 5, 7 mod 8`, from the Lucas numbers mod 3), `lucas_mod_three`, `lucas_twin_rungs` (rungs 5, 7, 13). Join 465: `twin_rung_middle` (`K = L_k L_{k+1}` or `5 F_k F_{k+1}`), `ladder_phases`, `rung_seven_coxeter`. `RH.GoldenLadder.lucas_add_two`. Join 497: `twin_middle_turn`, `middle_turn`. Join 472: `coxeter_twelve`. E8Fold: `coxE8_pow_thirty_vendored`. Join 436: `wave_twin_link`.
+
+**What is here.**
+- `coxE8_pow_mod`: `C^K = C^{K mod 30}`. `PentagramMiddle`, `ReverseMiddle`, `IdentityMiddle`: `C^K` is `C¹² = x ↦ ζ² x`, `C¹⁸ = x ↦ ζ³ x`, or `1`, with `pentagram_middle_of`, `reverse_middle_of`, `identity_middle_of`.
+- `lucas_period_five`, `lucas_mod_five`: the Lucas numbers have period 4 modulo 5, `2, 1, 3, 4`.
+- **`rung_middle_class`**: a twin rung has `m ≡ 5 (mod 8)` and `K ≡ 12 (mod 30)`, or `m ≡ 7 (mod 8)` and `K ≡ 0 (mod 30)`. **`rung_coxeter_middle`**: the pentagram turn in the first family, the identity in the second.
+- **`twin_middle_coxeter`**: every twin middle past 6 is a pentagram turn, its reverse, or the identity. **`rung_not_reverse`**: no twin rung is at the reverse.
+- **`rung_coxeter_chain`**: for every table wave, the twin link with the classification of twin rungs and twin middles; rungs 5, 7, 13 at `C¹²`, `1`, `C⁵²² = C¹²`; `12 = L₂ L₃`, `30 = 5 F₃ F₄`, `522 = L₆ L₇`; rung 7's phase at minus one Coxeter turn.
+
+**What it teaches.** The two families of twin rungs that join 461 found through the Lucas numbers modulo 3 are the two Coxeter middles. At `m ≡ 5 (mod 8)` the Lucas number is `1 mod 5`, the middle is `12 mod 30`, and the Coxeter power at the middle is the pentagram turn, the thin rhomb's 144° (rungs 5 and 13). At `m ≡ 7 (mod 8)` the Lucas number is `4 mod 5`, the middle is a multiple of 30, and the Coxeter power is the identity: a whole number of Coxeter cycles (rung 7, `K = 30`, exactly one). Join 465's product forms say it in Fibonacci terms: the factor 5 in `5 F_k F_{k+1}`, with the 6 every twin middle carries, closes the cycle. Twin pairs elsewhere also sit at the reverse pentagram turn `C¹⁸` (`(17, 19)`, `(107, 109)`); the golden ladder never does, because a Lucas number is `2 mod 5` only on rungs divisible by 4.
+
+**Triviality.** `rung_middle_class` is the Lucas periods modulo 3 and 5 with the parity of `p`; the middles are `C³⁰ = 1` and the readings of joins 472, 497. The identification of the ladder's two families with the pentagram turn and the identity, and the missing reverse class, are the content.

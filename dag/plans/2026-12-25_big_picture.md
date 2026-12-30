@@ -8259,3 +8259,9 @@ Tom: "Build the wave system", then each layer in turn, ending "Commit, attack �
 Tom: "wire the echo to the leaking resonances at 167". Join 506 (`RH.OpenEnd.Resonances`, 22 theorems, standard axioms).
 
 **What it says.** Opening the 167 network at a cell multiplies its closed determinant by `1 + (u − 2u²) G_c(u)`, where `G_c(u) = Σ_i U_ci²/(1 + 2u² − uλ_i)` is the Stieltjes transform of the spectral measure at that cell (`leaking167`, `weight_eq`); the measure's moments are the closed walks at `c` and its Taylor series is the Hecke diagonal there (`weights_moments`, `green_taylor`, `hecke167`); the echo is the ratio of this secular function at the mirror points (`echo_green`).
+
+### 10.476 The 30th: the twin rungs at their Coxeter middles
+
+Tom: "seems like coxter for the win", "wire the twin rungs to their Coxeter middles". Join 508 (`RH.TwinLink`, 11 theorems, standard axioms).
+
+**What it says.** A twin rung of the golden ladder at `m ≡ 5 (mod 8)` has its middle at `12 mod 30`, where E8's Coxeter element is the pentagram turn `x ↦ ζ² x`; at `m ≡ 7 (mod 8)` the middle is a multiple of 30, where the Coxeter element is the identity (`rung_middle_class`, `rung_coxeter_middle`). Twin pairs off the ladder can also sit at the reverse turn `C¹⁸`; the ladder never does (`rung_not_reverse`). Rungs 5, 7, 13 sit at `C¹²`, `1`, `C¹²` (`rung_coxeter_chain`).
