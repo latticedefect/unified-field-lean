@@ -35,11 +35,11 @@ the global object `ζ(s)ζ(s − 1)∏_f L(f, s)` has its zeros on `Re s = ½, 1
 `EigenformSource`, `EigenformRepresentation` and `RepresentationRamanujan` are hypotheses. The Brandt side reaches `J₀(p)` at every
 prime level with no hypothesis: `RH.Physics.frobenius_trace_every_level` (`BrandtFrobenius.lean`, on the FLT tree's toric part of
 `J₀(p)`, Eichler–Shimura and Weil polynomial) puts every cusp eigenvalue of the Brandt step at `ℓ` at `α + ᾱ` for a root `α` of the
-Weil polynomial of `X₀(p)` mod `ℓ`. The FLT tree also has the complex uniformization `J₀(N)(ℂ) ≅ S₂(Γ₀(N))^∨/Λ`, Hecke-equivariant
-(`ModularCurve.exists_heckeEquivariant_addEquiv_pic0_complex_quotient_periodLattice`, its inputs `periodLatticeHeckeStable` and
-`heckeInputsAlong_of_prime` proved). Not yet joined: those Frobenius roots to the eigenforms of `IsEigenform` here (base change of
-`T_ℓ` from `ℚ̄` to `ℂ`, the eigenvalues through the uniformization, FLT's `heckeTLin` against constantterm/gln's `hecke`, and the
-occurrence of every Brandt eigenvalue on `J₀(p)`).
+Weil polynomial of `X₀(p)` mod `ℓ`; and `RH.Physics.brandt_galois_every_level` (`BrandtHecke.lean`, on FLT's transfer of Hecke relations
+from `S₂(Γ₀(N))` to `J₀(N)` and the finiteness of the weight-two Hecke algebra) puts every such eigenvalue at a Galois conjugate of an
+eigenvalue of `T_ℓ` on `S₂(Γ₀(p))`. Not yet joined: a common eigenform of all `T_q` in that eigenspace read as `IsEigenform` here
+(FLT's `heckeT 2 q = √q · hecke`, the passage from `Γ₀(p)` to `Γ₁(p)`), and the Galois stability of the spectrum of `T_ℓ` on
+`S₂(Γ₀(p))`, which would remove the word "conjugate".
 -/
 
 set_option autoImplicit false

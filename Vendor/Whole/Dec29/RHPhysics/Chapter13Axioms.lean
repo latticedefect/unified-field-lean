@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec29.RHPhysics.Chapter13
 import Vendor.Whole.Dec29.RHPhysics.AdelicLift
 import Vendor.Whole.Dec29.RHPhysics.BrandtFrobenius
+import Vendor.Whole.Dec29.RHPhysics.BrandtHecke
 
 #print axioms RH.Physics.photon_spine
 #print axioms RH.Physics.photon_free_positivity
@@ -15,3 +16,10 @@ import Vendor.Whole.Dec29.RHPhysics.BrandtFrobenius
 #print axioms RH.Physics.eigen_frobenius_of_kill
 #print axioms RH.Physics.frobenius_trace_flt
 #print axioms RH.Physics.frobenius_trace_every_level
+#print axioms RH.Physics.heckeTLin_isIntegral
+#print axioms RH.Physics.heckeOperatorBar_aeval_eq_zero
+#print axioms RH.Physics.eigen_root_of_kill
+#print axioms RH.Physics.brandt_hecke_flt
+#print axioms RH.Physics.brandt_hecke_every_level
+#print axioms RH.Physics.galois_conjugate_of_minpoly_root
+#print axioms RH.Physics.brandt_galois_every_level
