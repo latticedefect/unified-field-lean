@@ -537,6 +537,10 @@ sum over the ideal divisors (`RH.GoldenLadder.sigD`), the coefficient of `m^{−
 totally positive generator per ideal, have the Dirichlet series `120 ζ_K(s) ζ_K(s − 1)` (`lseries_icosian_ideals`): the L-function of
 the parallel weight 2 Hilbert Eisenstein series of `ℚ(√5)`. Its pole at `s = 2` has the residue `ζ_K(2) · 2 log φ/√5`
 (`tendsto_zcoef_residue`, from the class number formula `RH.GoldenResidue.tendsto_residue`).
+In closed form (joins record 491): `χ₅(n) = (2/√5)(cos(2πn/5) − cos(4πn/5))` (`chi5_cos`, the Gauss sum `√5` with the pentagon's
+cosines), so `L(2, χ₅) = 4π²/(25√5)` from the Bernoulli series `Σ cos(2πnx)/n² = π² B₂(x)` (`LFunction_chi5_two`) and
+`ζ_K(2) = 2π⁴/(75√5)` (`dedekindZeta_two`). The residue of the golden series is `4π⁴ log φ/375` and that of the icosians over all
+ideals `32π⁴ log φ/25` (`tendsto_zcoef_residue_closed`, `tendsto_icosian_ideals_residue`).
 
 That the 144 copies of the 600-cell on shell 55 are also the Fibonacci number `F(12)` happens once (joins record 449). The only square
 Fibonacci numbers are 0, 1 and 144 (`RH.FibSquares.fib_isSquare_iff`, Cohn's theorem of 1964, for every index). Its moduli are the

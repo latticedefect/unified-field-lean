@@ -7,6 +7,7 @@ import Vendor.Whole.Dec30.GoldenLadder.DedekindWire
 import Vendor.Whole.Dec30.GoldenLadder.UnitarySquares
 import Vendor.Whole.Dec30.GoldenLadder.EveryElement
 import Vendor.Whole.Dec30.GoldenLadder.GoldenZetaIdeals
+import Vendor.Whole.Dec30.GoldenLadder.ZetaKTwo
 
 #print axioms RH.GoldenLadder.ladder_length
 #print axioms RH.GoldenLadder.ladder_length_odd
@@ -176,3 +177,11 @@ import Vendor.Whole.Dec30.GoldenLadder.GoldenZetaIdeals
 #print axioms RH.GoldenLadder.exists_tp_gen
 #print axioms RH.GoldenLadder.count_gen
 #print axioms RH.GoldenLadder.lseries_icosian_ideals
+#print axioms RH.GoldenLadder.cos_fifths
+#print axioms RH.GoldenLadder.chi5_cos
+#print axioms RH.GoldenLadder.hasSum_chi5_two
+#print axioms RH.GoldenLadder.LFunction_chi5_two
+#print axioms RH.GoldenLadder.dedekindZeta_two
+#print axioms RH.GoldenLadder.residue_closed
+#print axioms RH.GoldenLadder.tendsto_zcoef_residue_closed
+#print axioms RH.GoldenLadder.tendsto_icosian_ideals_residue

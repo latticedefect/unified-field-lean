@@ -28,6 +28,7 @@
 -- module Vendor/Whole/Dec30/GoldenLadder/RungNine.lean 1f0ade36eda19d05
 -- module Vendor/Whole/Dec30/GoldenLadder/SplitCount.lean 62916d6149881a51
 -- module Vendor/Whole/Dec30/GoldenLadder/UnitarySquares.lean 70c9997b22aa6eff
+-- module Vendor/Whole/Dec30/GoldenLadder/ZetaKTwo.lean af75d44bbafd714d
 -- module Vendor/Whole/Nov22/HeckeTouch/E8Touch.lean d1adad602d249abe
 'RH.DoublingLadder.flipJ_flipJ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DoublingLadder.dbl_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -91,9 +92,11 @@
 'RH.GoldenLadder.lseries_zcoef' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.lseries_icosian_ideals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.tendsto_zcoef_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.dedekindZeta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.tendsto_icosian_ideals_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.pd_ram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.count_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.odd_rung_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.even_rung_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.rung_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 9747 MB, largest Lean process 6606 MB, 5 s compiling, done
+memguard: lowest available 9467 MB, largest Lean process 6706 MB, 6 s compiling, done

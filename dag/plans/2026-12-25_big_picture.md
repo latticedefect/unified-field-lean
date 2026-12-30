@@ -8127,3 +8127,11 @@ Tom: "okay just try". Join 489 (`RH.FiveProved`, 5 theorems, standard axioms).
 Tom: "wire the frames into the spin states kind by kind". Join 490 (`RH.TwinLink`, 28 theorems, standard axioms).
 
 **What it says.** The 24 Hurwitz units carry any frame to any other in exactly two ways (`frames_torsor`). On them the spin-`11/2` character is `12, −12, 0` at `1, −1` and the rest (`spin_hurwitz`), so it is the frames' character up to the central sign, and on pairs the harmonics of degree `0, …, 11` have exactly the character of the pairs of frames (`spin_frames_kind_by_kind`): kind by kind for the jitterbug's tetrahedral symmetry. Under all 120 icosian units the two part, four invariant pairings against three (`icosahedral_mismatch`), as under the cube's moves (`3, 2, 2` against `2, 4, 1`). `spin_frames_chain` puts it in the twin chain.
+
+### 10.459 The 30th: ζ_K(2) in closed form
+
+Tom: "Prove ζ_K(2) = 2π⁴/(75√5) in Lean, so the residue is 4π⁴ log φ/375". Join 491 (`RH.GoldenLadder.ZetaKTwo`, 176 names in the folder, standard axioms).
+
+**What it says.** `RH.GoldenLadder.chi5_cos`: `χ₅(n) = (2/√5)(cos(2πn/5) − cos(4πn/5))`, the Gauss sum `√5` read backwards with the pentagon's cosines (`RH.GoldenDigamma.cos_two_pi_div_five_vendored`). Summed against `1/n²` with Mathlib's Bernoulli series, `RH.GoldenLadder.LFunction_chi5_two`: `L(2, χ₅) = 4π²/(25√5)`; with `ζ(2) = π²/6`, `RH.GoldenLadder.dedekindZeta_two`: `ζ_K(2) = 2π⁴/(75√5)`. So the golden series of join 488 has residue `4π⁴ log φ/375` at `s = 2` (`RH.GoldenLadder.tendsto_zcoef_residue_closed`), and the icosians over all ideals `32π⁴ log φ/25` (`RH.GoldenLadder.tendsto_icosian_ideals_residue`).
+
+**What it teaches.** The constant is the pentagon times the regulator: the two `√5`s, the Gauss sum's and the discriminant's, multiply to `5`. The values are `0.4999937` and `59.99924`: near ½ and 60, and not equal to them.
