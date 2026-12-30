@@ -2,7 +2,7 @@ import Vendor.Whole.Dec30.ThesisDirac.GoldenDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccField
 import Vendor.Whole.Dec30.ThesisDirac.CurvatureGap
-import Vendor.Whole.Dec30.ThesisDirac.ElectronLine
+import Vendor.Whole.Dec30.ThesisDirac.CarriedLine
 
 #print axioms RH.ThesisDirac.ofC_mul
 #print axioms RH.ThesisDirac.ofC_one
@@ -414,3 +414,64 @@ import Vendor.Whole.Dec30.ThesisDirac.ElectronLine
 #print axioms RH.ThesisDirac.curve_is_E197
 #print axioms RH.ThesisDirac.rest_level
 #print axioms RH.ThesisDirac.points_in_window
+#print axioms RH.ThesisDirac.adj_nearF
+#print axioms RH.ThesisDirac.way_within
+#print axioms RH.ThesisDirac.curvature_family
+#print axioms RH.ThesisDirac.flow_row
+#print axioms RH.ThesisDirac.far197_falls
+#print axioms RH.ThesisDirac.k_5_8
+#print axioms RH.ThesisDirac.k_5_9
+#print axioms RH.ThesisDirac.k_5_10
+#print axioms RH.ThesisDirac.k_6_4
+#print axioms RH.ThesisDirac.k_6_7
+#print axioms RH.ThesisDirac.k_6_8
+#print axioms RH.ThesisDirac.k_7_10
+#print axioms RH.ThesisDirac.k_7_14
+#print axioms RH.ThesisDirac.k_8_1
+#print axioms RH.ThesisDirac.k_9_2
+#print axioms RH.ThesisDirac.k_9_12
+#print axioms RH.ThesisDirac.k_10_3
+#print axioms RH.ThesisDirac.frob197_count
+#print axioms RH.ThesisDirac.oddPol_flat
+#print axioms RH.ThesisDirac.eBent_odd
+#print axioms RH.ThesisDirac.eBent_flat
+#print axioms RH.ThesisDirac.odd_row
+#print axioms RH.ThesisDirac.bent_line
+#print axioms RH.ThesisDirac.bent_value
+#print axioms RH.ThesisDirac.eVal_zero
+#print axioms RH.ThesisDirac.eVal_spec
+#print axioms RH.ThesisDirac.eLine_zero
+#print axioms RH.ThesisDirac.eLine_ne
+#print axioms RH.ThesisDirac.electron_bends
+#print axioms RH.ThesisDirac.electron_slope
+#print axioms RH.ThesisDirac.electron_starts
+#print axioms RH.ThesisDirac.line_moves
+#print axioms RH.ThesisDirac.clock_angle
+#print axioms RH.ThesisDirac.no_clock
+#print axioms RH.ThesisDirac.eTurn_zero
+#print axioms RH.ThesisDirac.electron_clock_slope
+#print axioms RH.ThesisDirac.electron_turns_more
+#print axioms RH.ThesisDirac.bent_electron_at_rest
+#print axioms RH.ThesisDirac.curved_flat
+#print axioms RH.ThesisDirac.outer_sum
+#print axioms RH.ThesisDirac.carried
+#print axioms RH.ThesisDirac.light_wave
+#print axioms RH.ThesisDirac.light_straight
+#print axioms RH.ThesisDirac.slash_sq
+#print axioms RH.ThesisDirac.hop_spin
+#print axioms RH.ThesisDirac.leak_iff
+#print axioms RH.ThesisDirac.electron_leaks
+#print axioms RH.ThesisDirac.exists_carry
+#print axioms RH.ThesisDirac.bent_electron
+#print axioms RH.ThesisDirac.phased_mul
+#print axioms RH.ThesisDirac.electron_carried
+#print axioms RH.ThesisDirac.bare_mass_grows
+#print axioms RH.ThesisDirac.poly_slope
+#print axioms RH.ThesisDirac.small_u
+#print axioms RH.ThesisDirac.oddPol_grows
+#print axioms RH.ThesisDirac.eVal_only
+#print axioms RH.ThesisDirac.b5_neg
+#print axioms RH.ThesisDirac.only_electron
+#print axioms RH.ThesisDirac.eLine_signs
+#print axioms RH.ThesisDirac.lines_differ
+#print axioms RH.ThesisDirac.phased_keeps
