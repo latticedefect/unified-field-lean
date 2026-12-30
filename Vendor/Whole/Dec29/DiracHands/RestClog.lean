@@ -16,9 +16,10 @@ the spot: a layer where it has real part `0`, through which the short sheet's fl
 * **`rest_area`**: the string costs in proportion to its area at the rate `restPrice l + ε`, for every `ε > 0`: the price of the cheapest clog
   at rest, in place of the `461` of one explicit field.
 
-**Not here.** The size of `restPrice l`: computed, `6.67`, `9.07`, `9.47` at `l = 2, 3, 4` (`compute/thick_clog.py`), on the way to `π²`;
-that it tends to `π²`, and that the cheapest field at rest has one hand in the limit, as the cheapest closed clog does
-(`RH.ClogLimit.cheapest_one_hand`), are not proved.
+**Not here.** The size of `restPrice l`: computed, `6.67`, `9.07`, `9.47` at `l = 2, 3, 4` (`compute/thick_clog.py`). With the walls a fixed
+`5l` apart it does not tend to `π²` but to a hair above it, the cost of the tail that the walls cut off (`RestFar.lean`: as the walls recede
+the price falls to `farPrice l`, and it is `farPrice l` whose limit should be `π²`). That limit, and that the cheapest field at rest has one
+hand in the limit, as the cheapest closed clog does (`RH.ClogLimit.cheapest_one_hand`), are not proved.
 -/
 
 set_option autoImplicit false
