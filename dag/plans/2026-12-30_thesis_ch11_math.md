@@ -398,6 +398,10 @@ fact, what it gives physically, what the tree proves, and what is still only a r
      (`half_boost_threshold`, `threshold_s`, `at_threshold`). The twist share falls past the threshold (`twist_lt_iff`), so it is
      boost, not spin, that keeps a mode off the line. Every cusp mode stays on the line (`cusp_one_well_167`); the chapter's muon
      and tau sit past the threshold only through its identification `x = m/m_e`.
+   - **The photon's 1/3** (join 457, `Vendor/Whole/Dec30/HotHole/HotHole.lean`). With `ε = M` and `p = −F` on the boundary,
+     `p/ε = tanh η · tanh(log ρ)` (`eos_eq_tanh_mul`): zero at the photon point, rising to `tanh η = 1/(d − 1)` as the hole
+     gets hot, with `p ∝ T^d` (`eos_hot`, `stefan_boltzmann`). The photon point's speed `tanh η` (`photon_speed`) is that limit
+     (`hot_hole_is_photon_speed`): light's equation of state, `1/3` in `AdS₅`, not a speed of heat.
 4. **Measuring is forgetting which Galois conjugate you are on.** The measurement is Frobenius `j ↦ j^p`, an involution of the
    supersingular curves. Its readout `ρ ↦ ½(ρ + σρσ)` averages each state with its Galois conjugate. That erases exactly the
    coherence between the curves over `𝔽_p` (with the even pair states) and the odd states. Under Čerednik–Drinfeld it is the

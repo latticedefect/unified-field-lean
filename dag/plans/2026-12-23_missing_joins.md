@@ -13501,3 +13501,27 @@ Tom: "wire the sixth shell into the twin chain". Lean: `Vendor/Whole/Dec30/TwinL
 **What it teaches.** Every quantity the twin chain attaches to `(11, 13)` is a function of one Fibonacci number: the wave is read at `F(12) − 1`, Kuznetsov's phase is set by `√F(12)`, the tilt by `√(F(12) − 1)`, the fifth shell holds `F(12)` copies of the 600-cell, and the next rung of the golden ladder sits at `F(12)`. The twin chain at `(11, 13)` is the step of the ladder from the fifth shell to the sixth, and no other twin pair is one.
 
 **Triviality.** `wave_sixth_shell` is `wave_twin_link` at 11 with `(11 + 1)² − 1 = F(12) − 1`; `link_fib_iff` is `twin_square_fib_iff`; `twin_chain_sixth` assembles. Not here, as in join 455: the sixth shell's count (the GoldenLadder session is proving the count at every norm).
+
+## 457. The hot hole's equation of state is the photon point's speed: `p/ε = tanh η · tanh(log ρ) → tanh η = 1/(d − 1)`, 2026-12-30
+
+Tom: "so the photon moving at 1/3 is the heat speed?", then "Derive it from the hole. Prove the large hole's p/ε tends to 1/(d − 1) when hot, and join it to tanh η". Lean: `Vendor/Whole/Dec30/HotHole/HotHole.lean` (`RH.HotHole`, 16 theorems and 3 definitions, `#print axioms` in `Axioms.lean`, all `[propext, Classical.choice, Quot.sound]`; `lake build`).
+
+**What was there**, used by name: `RH.HorizonHecke.heat`, `freeEnergy`, `degree`, `degree_pos`, `degree_four`; the units of `RH.HorizonFreeEnergy.offShell_mass_sub_heat_entropy` (`M ∝ (d − 1)(ρ^d + ρ^(d−2))`, `S ∝ 4πρ^(d−1)`), `rpow_eq_mul_sq`, `rpow_sub_one_eq`; `RH.BoostRotation.rapidity`, `tanh_rapidity`, `tanh_rapidity_two`; `RH.Hysteresis.large`; `RH.ConfinedPeak.moves`; `YangMills.SurfaceGravity.velocity`. No pressure, equation of state or sound speed was in the tree (searched every folder).
+
+**In Lean.** `mass d ρ = (d − 1)(ρ^d + ρ^(d−2))`, `pressure d ρ = −freeEnergy d ρ`, `eos = pressure/mass`.
+- `mass_sub_heat`: `M − heat · ρ^(d−1) = F`, so `ε + p = Ts` in one set of units.
+- **`eos_eq`**, **`eos_tanh`**: `p/ε = (ρ² − 1)/((d − 1)(ρ² + 1)) = tanh(log ρ)/(d − 1)`.
+- **`tanh_eta`**: `tanh η = 1/(d − 1)` for the vacuum's boost `η = ½ log q`, `q = d/(d − 2)`.
+- **`eos_eq_tanh_mul`**: `p/ε = tanh η · tanh(log ρ)`.
+- `eos_hawkingPage`, `eos_pos_iff`, `eos_lt`: `p = 0` at `ρ = 1`, positive exactly beyond, always below `1/(d − 1)`.
+- **`eos_tendsto`**, **`eos_hot`**: `p/ε → 1/(d − 1)` as the hole grows and as the temperature rises along the large hole.
+- **`stefan_boltzmann`**: `p/heat^d → d^(−d)`: the pressure grows as `T^d`, the reason `ε = (d − 1)p`.
+- `eos_s`: on the rung `ρ = q^(s−1)`, `p/ε = tanh η · tanh((s − 1) log q)`.
+- **`photon_speed`**: the photon point's rays `q^1`, `q^0` move at `tanh η` (from `moves`).
+- **`hot_hole_is_photon_speed`**, `hot_hole_ads5`: the hot hole's `p/ε` tends to the photon point's speed `tanh η = 1/(d − 1)`; in `AdS₅`, `1/3`.
+
+**What it teaches.** The photon point's `1/3` is not a speed of heat: it is light's equation of state, `p = ε/3` in `3 + 1` dimensions (sound and heat move at `1/√3`). The hole carries it in the vacuum's rapidity, `tanh η = (q − 1)/(q + 1) = 1/(d − 1)`, the conformal `p/ε` in every dimension. The hole's own `p/ε` is the product of the vacuum's velocity and the horizon's, `tanh η · tanh(log ρ)`: zero at the photon point itself, where the hole has no pressure, and rising to the conformal value only as the hole gets hot and its pressure grows as `T^d`. The match of the photon's speed with `1/(d − 1)` is therefore not a coincidence of numbers: both come from the power `d`, through `q = d/(d − 2)` on one side and `p ∝ T^d` on the other, and the theorem ties them.
+
+**Triviality.** `tanh_eta` is `(q − 1)/(q + 1) = 1/(d − 1)` (the note of `RH.JitterbugPhase.edge_dim`); `eos_eq` is a ratio of two closed forms. New: an equation of state from the tree's units at all, its factorisation into the two rapidities, the hot limit as the photon point's speed, and the `T^d` law. Reading `M` and `−F` as energy density and pressure on the boundary is standard for a large hole (`F = −pV`); for a hole near the AdS radius it is a definition.
+
+**Not shown.** The sound speed `1/√(d − 1)` as a propagation speed (no hydrodynamics on the boundary). The boundary field theory itself.

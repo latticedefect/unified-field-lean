@@ -25,7 +25,7 @@ CITED = [
     ('Dec14/HorizonHecke/HorizonHecke', ['hecke_cosh', 'hecke_eq_ramanujan_iff', 'horizon_iff_root', 'hecke_one', 'hecke_exchange', 'hawkingPage_is_vacuum_boost']),
     ('Theorems/Thm_RH_Thesis_Ramanujan167_ihara_root_on_circle', ['ihara_root_on_circle']),
     ('Dec28/Hysteresis/DoubleWell', ['single_well', 'double_well', 'band_eq', 'window_is_strip', 'isLocalMin_iff', 'hasDerivAt_large', 'large_photon', 'latent']),
-    ('Dec28/Hysteresis/Ladder', ['ladder_loop', 'cusp_one_well_167', 'photon_rung']), ('Dec30/ConfinedPeak/ConfinedPeak', ['moves']),
+    ('Dec28/Hysteresis/Ladder', ['ladder_loop', 'cusp_one_well_167', 'photon_rung']), ('Dec30/ConfinedPeak/ConfinedPeak', ['moves']), ('Dec30/HotHole/HotHole', ['hot_hole_is_photon_speed', 'stefan_boltzmann']),
     ('Dec30/HalfBoost/HalfBoost', ['half_boost_threshold', 'half_boost_closed', 'threshold_s', 'twist_lt_iff', 'boost_boltzmann', 'at_threshold'])]
 
 BODY = N.STORY + r'''
@@ -90,7 +90,7 @@ BODY = N.STORY + r'''
 <tr><td>muon, tau</td><td style="text-align:left">past the threshold, s = 7.69 and 11.76</td><td style="text-align:left">large holes of radius 103 and 1739, the stable phase ({{half_boost_threshold}})</td><td style="text-align:left">they cool only when the energy is carried away, by the neutrinos, down the cascade to the line</td></tr>
 </table></div></div>
 <section class="story">
-  <p>The photon is the one note of the network off the line: Ramanujan's bound keeps every other note on it. It sits on the boundary between falling back and not, where the two phases have the same free energy, and the jump there is of first order, with the hole's entropy term as its latent heat ({{latent}}). Two cautions. In the tree “photon” is the name of the constant state that every flip keeps, the eigenvalue q + 1; the match with the physical photon is as the conserved, massless mode. And the dictionary does not give it the speed of light: its boost share is ½, and the body of the two rays 2<sup>s</sup> and 2<sup>1−s</sup> moves at tanh((s − ½) log 2) ({{moves}}), which at s = 1 is 1/3.</p>
+  <p>The photon is the one note of the network off the line: Ramanujan's bound keeps every other note on it. It sits on the boundary between falling back and not, where the two phases have the same free energy, and the jump there is of first order, with the hole's entropy term as its latent heat ({{latent}}). Two cautions. In the tree “photon” is the name of the constant state that every flip keeps, the eigenvalue q + 1; the match with the physical photon is as the conserved, massless mode. And the dictionary does not give it the speed of light: its boost share is ½, and the body of the two rays 2<sup>s</sup> and 2<sup>1−s</sup> moves at tanh((s − ½) log 2) ({{moves}}), which at s = 1 is 1/3. That 1/3 is not a speed of heat. It is light's equation of state, pressure over energy: read on the boundary, the hole has p/ε = tanh η · tanh(log ρ), zero at the photon point and rising to tanh η = 1/(d − 1), which is 1/3 in five-dimensional anti-de Sitter space, as the hole gets hot and its pressure grows as T<sup>d</sup> ({{hot_hole_is_photon_speed}}, {{stefan_boltzmann}}). Heat itself moves at 1/√3.</p>
 </section>
 
 <section class="story" id="open-s">

@@ -7889,3 +7889,9 @@ Tom: "wire the twin square into the sixth shell". Join 455 (`RH.TwinLink`, 6 the
 Tom: "wire the sixth shell into the twin chain". Join 456 (`RH.TwinLink`, 3 theorems, standard axioms).
 
 **What it says.** The twin link at `(11, 13)` reads every table wave one below the sixth shell's index, `b(11) b(13) = b(F(12) − 1)` (`wave_sixth_shell`), and no other twin pair reads it one below a Fibonacci number (`link_fib_iff`). In `twin_chain_sixth` the phase, the tilt and both shells at `(11, 13)` are written through `F(12)`: the twin chain there is the ladder's step from the fifth shell to the sixth.
+
+### 10.427 The 30th: the photon's 1/3 is the hot hole's equation of state
+
+Tom: "so the photon moving at 1/3 is the heat speed?", "Derive it from the hole". Join 457 (`RH.HotHole.hot_hole_is_photon_speed`, `eos_eq_tanh_mul`, `stefan_boltzmann`; standard axioms).
+
+**What it says.** Read on the boundary, the AdS hole has energy density `M` and pressure `−F`, and its equation of state is `p/ε = tanh η · tanh(log ρ)`: the vacuum's velocity times the horizon's. It is zero at the photon point, where the hole has no pressure, and rises to `tanh η = 1/(d − 1)` as the hole gets hot and its pressure grows as `T^d`. So the photon point's `1/3` is light's `p/ε` in `3 + 1` dimensions, not a speed of heat (which is `1/√3`), and it is the hot hole's equation of state.

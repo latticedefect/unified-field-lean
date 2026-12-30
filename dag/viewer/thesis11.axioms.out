@@ -8,6 +8,7 @@
 -- module Vendor/Whole/Dec28/Hysteresis/Ladder.lean 1fccd1572bdbf424
 -- module Vendor/Whole/Dec30/ConfinedPeak/ConfinedPeak.lean 0b3e61cdf9a1c587
 -- module Vendor/Whole/Dec30/HalfBoost/HalfBoost.lean a7dc558c64dd1f0a
+-- module Vendor/Whole/Dec30/HotHole/HotHole.lean 273f3620f4feadf8
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/GoldenBell.lean 0a29b0b718237545
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/HeckeGalois.lean 3a124d6c6571243c
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/MeasurementFrobenius.lean 625773b532daaa01
@@ -59,10 +60,12 @@
 'RH.Hysteresis.cusp_one_well_167' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Hysteresis.photon_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ConfinedPeak.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HotHole.hot_hole_is_photon_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HotHole.stefan_boltzmann' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalfBoost.half_boost_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalfBoost.half_boost_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalfBoost.threshold_s' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalfBoost.twist_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalfBoost.boost_boltzmann' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalfBoost.at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 9054 MB, largest Lean process 7943 MB, 15 s compiling, done
+memguard: lowest available 7595 MB, largest Lean process 8040 MB, 10 s compiling, done
