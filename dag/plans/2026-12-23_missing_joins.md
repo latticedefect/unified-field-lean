@@ -11763,3 +11763,20 @@ The new things today are the joins and two theorems:
 - `throat_e8` with `crystals_are_E8`.
 - SymplecticCodes with `RH.WittSixteen` (`exists_lagrangian_two`) and `RH.PlaneJoins.card_nbSet_lagrangian`.
 - AmplituhedronParity and CodeSeam, still to search by their objects.
+
+## 384. Where the comparison of the two ends gets stuck: many equal vacua, 2026-12-29
+
+Tom: "maybe the proof path is trash"; "you're not thinking and using the material we have int he tree"; "90% of what we are doing is cnnecting two things called different name"; "you're not trying lean".
+
+**The step, under its names.** The 4D gap past `β = 11/25` waits on one comparison: a doubled box of the real lattice against a box after one Migdal–Kadanoff step. It is `RH.SameTable.Purer`, ym_gap's `CompressionAt`, and along a path `MoveBound`; `MagneticBound` and `LowestBound` ask the same of two other paths (`dag/YM_MAP.md` §8.9).
+
+**In Lean** (`Vendor/Whole/Dec29/TwoEnds/ManyVacua.lean`, `RH.TwoEnds`, standard axioms, no `sorry`, no hypothesis, not checked by a second reader):
+- `Known Zf Zc`: reflection positivity and the symmetry of the axes (`Box`), the volume bound (`Extensive`), and the bond-moving inequality on every box.
+- **`known_wilson`**: Wilson's SU(2) lattice and its Migdal–Kadanoff step have all of it, at every `β ≥ 0`.
+- **`known_not_enough`**: for every `m` some pair has all of it, with the coarse box of defect `0` everywhere and the fine one of defect `1 − 1/m` everywhere. The fine one is `m` equal vacua (`vac`).
+
+**What it teaches.** These facts cannot give `Purer`, not even a bound below `1`. What a proof must bring is the reason why SU(2) does not have several equal vacua at one coupling. That is the right thing to ask, because `SU(N)`, `N ≥ 5`, has such a coupling (simulations, from memory). Earlier attempts by inequalities between partition functions alone ended without a result, as this says they must when they use no more than these facts.
+
+**Not settled.** The simple vacuum at each finite side (`transfer_hasRatio`) and the centre symmetry are proved too and are not in `Known`; the example does not have the first. No gap follows, and the proved range is unchanged.
+
+**The test that goes with it** (Monte Carlo, `compute/bond_move.c`): on boxes up to `8⁴` the comparison holds with room while the box is nearly pure; a sign at every point of the path is not supported.

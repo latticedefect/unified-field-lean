@@ -793,6 +793,10 @@ with block `2^k` (`compression_of_chain`), and one chain from `2/5` gives the ga
 two-loop spacing, `a ∝ β^{51/121} e^{−(3π²/11)β}` for SU(2), no chain at a fixed rate up to `11 log 2/(3π²)` keeps the block bounded
 (`not_matched_oneLoop`), and a faster fixed rate compares boxes shrinking in correlation lengths. The fall must run with the coupling.
 
+**What the comparison still lacks.** Reflection positivity, the symmetry of the axes, the volume bound and the bond-moving inequality hold for Wilson's SU(2) lattice and its Migdal–Kadanoff
+step at every `β` (`RH.TwoEnds.known_wilson`). They do not compare the two: a pair with all of them can have a perfectly pure coarse box and a fine box of defect `1 − 1/m`, for any `m`
+(`known_not_enough`, in [ManyVacua](../../Vendor/Whole/Dec29/TwoEnds/ManyVacua.lean)). The example is `m` equal vacua. So a proof has to say why SU(2) has only one. The proved range stays `β ≤ 11/25`.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

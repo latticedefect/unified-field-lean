@@ -347,4 +347,8 @@ The own cost of this box is about 0.4 ± 0.3 at 2.2 and 2.5 at 2.3 (summed from 
 
 **What it says.** From nearly pure up to a cost of a few units, moving all the bonds makes the box much less pure, so the comparison of the two ends (`Purer`) has room there; it turns round only where the box is far from pure. That moving never helps at any point of the way is **not** supported: on the larger box the slope early in the path is zero or slightly negative, at two standard errors. So a proof should compare the two ends, or allow a loss as `MoveBound` does, and not ask for a sign at every point. Boxes as pure as the criterion asks (a cost near 1/900) are below what this test can see.
 
+**What Lean says about the two ends** (`RH.TwoEnds`, join 384). Reflection positivity with the symmetry of the axes (`Box`), the volume bound (`Extensive`) and the bond-moving inequality hold for Wilson's lattice (`known_wilson`) and is not enough for `Purer` (`known_not_enough`): several equal vacua have it all. A new argument has to use what forbids them.
+
+**How to work on it, learned the hard way.** Search by what a statement says and not by its name: the path of moved bonds was in the tree since 2026-12-25 as `BondPath`. Put the question to Lean before estimating by hand; the hand estimate for gauge-invariant functions was off by a factor of two.
+
 **Dropped the same day.** Raising `11/25` one plaquette at a time: by hand and Python its provable bounds end near `β = 0.5` and perfect ones near 0.7. All eight links at a site at once, for gauge-invariant functions, runs out by about 0.55 (Monte Carlo of a trial function, an upper bound on what that way can give).
