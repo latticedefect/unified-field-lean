@@ -5,7 +5,7 @@ import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 /-!
 # The hop with links becomes Dirac's equation in a field
 
-Tom, 2026-12-30: "Put U(3) links on the hop operator, so the electron meets light and colour". Last of six files.
+Tom, 2026-12-30: "Put U(3) links on the hop operator, so the electron meets light and colour". Sixth of seven files.
 
 * `cov`: the covariant derivative `∂ₖψ + iψAₖ`. `diracIn`: Dirac's energy with it, `γ⁰(m − i Σ γᵏ(∂ₖ + iAₖ))ψ`.
 * **`minimal_coupling`**: take a field `ψ` on space with a derivative at `x`, and links that are `1` at spacing `0` and leave it as `1 + i a v·A`. As the spacing goes to zero the sum over the 12 neighbours tends to Dirac's energy in the potential `A`. No derivative and no `A` stand in

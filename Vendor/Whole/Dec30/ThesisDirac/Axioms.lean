@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec30.ThesisDirac.GoldenDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccField
+import Vendor.Whole.Dec30.ThesisDirac.ColourMass
 
 #print axioms RH.ThesisDirac.ofC_mul
 #print axioms RH.ThesisDirac.ofC_one
@@ -159,3 +160,30 @@ import Vendor.Whole.Dec30.ThesisDirac.FccField
 #print axioms RH.ThesisDirac.quark_in_field
 #print axioms RH.ThesisDirac.potential_split
 #print axioms RH.ThesisDirac.electron_in_field
+#print axioms RH.ThesisDirac.plane_gram
+#print axioms RH.ThesisDirac.seen_of_plane
+#print axioms RH.ThesisDirac.plane_flip
+#print axioms RH.ThesisDirac.plane_field
+#print axioms RH.ThesisDirac.seen_landing
+#print axioms RH.ThesisDirac.seen_leaving
+#print axioms RH.ThesisDirac.weighted_split
+#print axioms RH.ThesisDirac.share_eq
+#print axioms RH.ThesisDirac.mass_of_field
+#print axioms RH.ThesisDirac.share_leaving
+#print axioms RH.ThesisDirac.no_mass_iff
+#print axioms RH.ThesisDirac.shares_cancel
+#print axioms RH.ThesisDirac.seen_field
+#print axioms RH.ThesisDirac.cells_tilted
+#print axioms RH.ThesisDirac.hecke_mass
+#print axioms RH.ThesisDirac.landing_green
+#print axioms RH.ThesisDirac.share_green
+#print axioms RH.ThesisDirac.share_red
+#print axioms RH.ThesisDirac.share_blue
+#print axioms RH.ThesisDirac.three_cancel
+#print axioms RH.ThesisDirac.colouring_no_mass
+#print axioms RH.ThesisDirac.field_on_hands
+#print axioms RH.ThesisDirac.seen_meanHop
+#print axioms RH.ThesisDirac.seen_pull
+#print axioms RH.ThesisDirac.field_keeps_plane
+#print axioms RH.ThesisDirac.pull_on_cells
+#print axioms RH.ThesisDirac.electron_of_field

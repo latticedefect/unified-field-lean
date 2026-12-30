@@ -6,7 +6,7 @@ import Vendor.Whole.Dec27.DefectClimb.QuarkPair
 /-!
 # The golden plane carries Dirac's matrices: what commutes with the step at 2 reads the hand and never exchanges the hands
 
-Tom, 2026-12-30: "dirac"; "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Third of six files.
+Tom, 2026-12-30: "dirac"; "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Third of seven files.
 
 **The thesis.** §10.3.3 makes Dirac's matrices from a chirality block times a spin block. §10.1.3 calls the golden pair `{1/φ, −φ}` the electron's chirality pair. §10.3.3 compares it with `γ⁵` after summing the cells over the three
 colours; there it is a projector of rank one and not `σ_z`, and the two "need an explicit map before their physical roles can be identified". Here the comparison is made on the plane itself, without that sum.
@@ -24,8 +24,8 @@ golden qubit; the angle `RH.PhaseIndependence.theta5 = arctan 2`, whose cosine i
 * **`turn_with_spin`**, **`turn_against_spin`**: the turn of `RestClock.lean` that takes a moving electron to the form at rest is a turn of this plane, by `−θ` for the spin along the motion and by `θ` for the spin against it.
 
 **What it teaches.** With the golden pair read as the two hands, the Hecke operators are the ones that keep the hands apart. The term of Dirac's energy that joins them is not among them. What does exchange the two waves is made by colour:
-the step at 2 split by the colour of the cell (`RH.ThesisDirac.colour_turns`), or a link's phase. And two readings of the thesis exclude each other: that the golden pair is the two hands of one electron, and that its
-mass squared is `3 − B₂`. Dirac's equation asks for one mass on both hands.
+the step at 2 split by the colour of the cell (`RH.ThesisDirac.colour_turns`), or a link's phase. And two readings that one could combine exclude each other: that the golden pair is the two hands of one
+electron (§10.1.3), and that its mass squared is `3 − B₂` (§10.3.2b, which gives each wave of the cells a mass of its own). Dirac's equation asks for one mass on both hands.
 
 **Triviality check.** Two sets of Dirac matrices are always related by a matrix (Pauli). Here it is a turn, but the angle depends on the order and the signs of the basis `gold1`, `gold2`, and any plane with a symmetric block that is not a multiple
 of one would give such a map at an angle of its own. `flip_reads_hand` is `A = (√5 Z − 1)/2`. `no_hecke_mass_term` is that what commutes and anticommutes with an involution is zero. `two_masses` is that the square of such a term has no `γ⁵` in it. The content is `hecke_on_hands`, about the 15 cells.

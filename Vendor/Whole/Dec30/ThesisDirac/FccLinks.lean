@@ -4,7 +4,7 @@ import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 /-!
 # The hop with links: light and colour act on the columns
 
-Tom, 2026-12-30: "Put U(3) links on the hop operator, so the electron meets light and colour". Fifth of six files.
+Tom, 2026-12-30: "Put U(3) links on the hop operator, so the electron meets light and colour". Fifth of seven files.
 
 **The thesis.** §10.4.4: an electron on a lattice with a phase on each link; the determinant of a colour link `U` in `U(3)` turns the golden axes from place to place, and the colour clock by `det U⁻¹`. And its audit of 2026-10-02
 (`04_substrate/review_checks_2026-10-02/elser_fcc_star_slice_audit.md`, "Conditional first gauge vertex") puts a chosen phase on each hop of this same lattice, with the same `Σ vᵢvⱼ = 8δᵢⱼ`, and finds that at zero momentum the part linear in the field is `e αⱼ`.
@@ -22,17 +22,18 @@ Tom, 2026-12-30: "Put U(3) links on the hop operator, so the electron meets ligh
   does not see the link.
 * **`clock_not_light`**: with the same Dirac matrices at every site, the clock's turn of the hands commutes with what the hop does to the spin only when it is `1` or `−1`. **`axes_return_iff`**: if the axes are turned along with the links, as the thesis does, they come back
   round a closed loop only when the loop's `det U` is `1` or `−1`.
-* `energy_reverses_phase`, **`energy_exchanges_charge`**: if the plane is read as the plane of a phase, with `XZ` for `i`, then `Z` takes the phase `det U` to `det U⁻¹`: it exchanges the two signs of charge.
+* `energy_reverses_phase`, **`energy_exchanges_charge`**: if the plane is read as the plane of a phase, with `XZ` for `i`, then `Z` takes the phase `det U` to `det U⁻¹`.
 
 **What it teaches.** On the columns, light and colour pass a hand by, except through Wilson's term, which has the links in it; that part goes away as the lattice gets fine (`minimal_coupling`). For the plane the thesis turns by `det U` there are two readings. As the electron's two hands, its axes can be
-carried from place to place, but round a loop with light in it they do not return, unless `det U = ±1`. As the plane of the electron's phase they do no harm, and then `Z` is no hand; it exchanges particle and antiparticle.
+carried from place to place, but round a loop with light in it they do not return, unless `det U = ±1`. As the plane of the electron's phase the turns commute with the hop, but not with the step at 2, and then `Z`
+is no hand: it reverses the phase.
 
 **Triviality check.** Gauge symmetry holds because the links act on the right and the spin on the left; it, `linkHop_symm` and `linkHop_hand` use of the 12 neighbours only that they come in opposite pairs. `light_and_colour` is a cube root. `neutral` is `det U · det U⁻¹ = 1`. All of it is classical lattice
 field theory, in Lean for this lattice. `clock_not_light` is about Dirac's matrices and a turn, and `energy_reverses_phase` holds for every symmetric matrix without trace in place of `Z`: the golden plane enters both only by the thesis's reading.
 **Put in:** that the electron's link is `det U⁻¹`. In the thesis that is the clock's law; its electron has a phase of its own. The charges that come out are `−1` for the electron and `+1/3` for every colour of quark. That is the anti-down's charge, or baryon less lepton number. It is neither of the
 two charges of the quarks, `2/3` and `−1/3`.
 
-What is not here: an energy of the links, so no light that moves; quantum mechanics of the links, where the number of hands is not kept (the anomaly); time as a lattice.
+What is not here: that the shortest loops of this lattice are triangles (they are); an energy of the links, so no light that moves; quantum mechanics of the links, where the number of hands is not kept (the anomaly); time as a lattice.
 -/
 
 set_option autoImplicit false
@@ -139,7 +140,7 @@ theorem carry_comm_iff (d : ℤ × ℤ × ℤ → X) (U : X → ℤ × ℤ × �
   · intro h ψ
     rw [e, e, h, add_comm (d w)]
 
-/-- **Round a triangle**: three hops that close bring the field back turned by the product of their links. The shortest loops of this lattice are triangles. -/
+/-- **Round a triangle**: three hops that close bring the field back turned by the product of their links. -/
 theorem round_triangle (d : ℤ × ℤ × ℤ → X) (U : X → ℤ × ℤ × ℤ → Matrix c c ℂ) {u v w : ℤ × ℤ × ℤ} (h : d u + d v + d w = 0) (ψ : X → Matrix (Fin 4) c ℂ) (x : X) :
     carry d U u (carry d U v (carry d U w ψ)) x = ψ x * (U x u * U (x + d u) v * U (x + d u + d v) w)ᵀ := by
   have e : x + d u + d v + d w = x := by rw [add_assoc, add_assoc, ← add_assoc (d u), h, add_zero]
@@ -256,11 +257,11 @@ theorem energy_reverses_phase (z : ℂ) : gZ * ofC z = ofC (star z) * gZ := by
   rw [gZ_eq, smul_mul_assoc, mul_smul_comm]; congr 1
   ext i j; fin_cases i <;> fin_cases j <;> simp [ofC, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-/-- So the energy takes the turn of a link to the turn by the inverse of `det U`, which is the electron's phase: it exchanges the two signs of charge. -/
+/-- So the energy takes the turn of a link to the turn by the inverse of `det U`, which is the electron's phase. -/
 theorem energy_exchanges_charge (U : Matrix.unitaryGroup (Fin 3) ℂ) : gZ * link U * gZ = ofC (star (U : Matrix (Fin 3) (Fin 3) ℂ).det) := by
   rw [link, energy_reverses_phase, Matrix.mul_assoc, Z_sq, Matrix.mul_one]
 
-/-- **Carried round a loop the axes come back only if `det U` is `1` or `−1`.** The thesis turns the golden axes along with the link from place to place (§10.4.4); with that every single hop fits. Round a closed loop with the link `U` it fits exactly then. -/
+/-- **Carried round a loop the axis `Z` comes back only if `det U` is `1` or `−1`.** The thesis turns the golden axes along with the link from place to place (§10.4.4); with that every single hop fits. Round a closed loop with the link `U` it fits exactly then. -/
 theorem axes_return_iff (U : Matrix.unitaryGroup (Fin 3) ℂ) : link U * gZ * (link U)ᵀ = gZ ↔
     (U : Matrix (Fin 3) (Fin 3) ℂ).det = 1 ∨ (U : Matrix (Fin 3) (Fin 3) ℂ).det = -1 := by
   set D := (U : Matrix (Fin 3) (Fin 3) ℂ).det with hD
