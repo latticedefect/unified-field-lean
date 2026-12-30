@@ -8053,3 +8053,11 @@ Tom: "SmallBox to N²/48". Join 482 (`RH.FiveProved`, 5 theorems, standard axiom
 **What it says.** With Shen, Zhu and Zhu's Bakry–Émery decay held at both ends of a slab (named, `ShenZhuZhuEnds`), the one-box inequality holds for SU(3) to `3/16` and SU(N) to `N²/48` (`smallBox_ranges_with_szzEnds`), past the tree's `3/20` and `1/6`; the step from a forgetting rate to the box is now proved for every `N` (`smallBox_of_forget`).
 
 **What it teaches.** The box is forgetting: the far end of a slab must forget the near end faster than the volume grows, and a volume-independent Poincaré inequality is that forgetting.
+
+### 10.452 The 30th: every shell of E₈ is a sum of golden divisor sums
+
+Tom: "Prove the count at every totally positive ν, then E₈'s shells as golden divisor sums". Join 484 (`RH.GoldenLadder.EveryElement`, 155 names in the folder, standard axioms).
+
+**What it says.** `RH.GoldenLadder.count_tp`: the icosians of reduced norm `ν` number `120 σ_K(ν)` for every totally positive `ν ∈ ℤ[φ]`. Here `σ_K` is the golden divisor sum, built from Mathlib's factorization of ideals in `𝓞 K` (`RH.GoldenLadder.sigmaK`); the proof matches the Hecke recursion on icosians with the same local factor on ideals (`RH.GoldenLadder.sigK_mul_pow`), one prime at a time. `RH.GoldenLadder.e8_shell_golden`: `2 σ₃(n) = Σ_{b : n + bφ ≫ 0} σ_K(n + bφ)`, every shell of `E₈` (`RH.DLadder.rE8_eq_vendored`) a sum of golden divisor sums.
+
+**What it teaches.** The golden Hilbert Eisenstein series restricts to `E₄`: `E₈`'s divisor function `σ₃` is assembled from the golden field's, prime ideal by prime ideal. At `n = 2` the pieces are `second_shell`'s `1, 5, 6, 5, 1`.

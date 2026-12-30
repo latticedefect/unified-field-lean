@@ -523,6 +523,13 @@ is `Σ #T(n) n^{−s} = 120 ζ_K(s − 1) Σ σ*₂(n) n^{−s}`, with Mathlib's
 `ζ(2s − 2)`), so for `Re s > 3` the icosian series is `120 ζ(s) ζ(s − 1) ζ(s − 2) L(s − 1, χ₅)/ζ(2s − 2)`
 (`lseries_icosians_euler_zeta`).
 
+The count holds at every totally positive `ν ∈ ℤ[φ]`, not only at `n` and `(2 + φ) n` (joins record 484): `#T(ν) = 120 σ_K(ν)`, where
+`σ_K(ν)` is the sum of the norms of the ideal divisors of `(ν)` in the golden ring of integers, built from Mathlib's ideal
+factorization (`RH.GoldenLadder.count_tp`, `sigmaK`). The proof peels off one prime of `ℤ[φ]` at a time: the icosians obey `hecke` and
+the ideals obey the same local factor (`sigK_mul_pow`). So every shell of `E₈` is a sum of golden divisor sums,
+`2 σ₃(n) = Σ_{b : n + bφ ≫ 0} σ_K(n + bφ)` (`e8_shell_golden`, with `RH.DLadder.rE8_eq_vendored`): `E₄` is the restriction of the golden
+Hilbert Eisenstein series. At `n = 2` the terms are the tree's `second_shell`, `1 + 5 + 6 + 5 + 1`.
+
 That the 144 copies of the 600-cell on shell 55 are also the Fibonacci number `F(12)` happens once (joins record 449). The only square
 Fibonacci numbers are 0, 1 and 144 (`RH.FibSquares.fib_isSquare_iff`, Cohn's theorem of 1964, for every index). Its moduli are the
 doubling orbit `3, 7, 47, 2207, …`, square and subtract 2: modulo each of them a Fibonacci number met again after a shift has its
