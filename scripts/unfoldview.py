@@ -5,7 +5,7 @@ Tom 2026-12-27: "Prove the whole ladder"; 2026-12-29: "okay what does it prove w
 One move, a flip and a doubling, builds the grids of dimension 2, 4, 8, 16 and 32. The one in 8 dimensions can only be seen as a shadow. The mean and the spread of what a
 shadow keeps are the same from every side; from the fourth power on they are not, and there every shell of E₈ departs from round by Ramanujan's τ(n)/(n⁴σ₃(n)). A shell would
 look round exactly if τ(n) were 0. The golden window lets one length through at every shell, and on the Fibonacci shells it counts copies of the 600-cell: 144 = 12 · 12 at shell 55, 900 = 30 · 30 at
-shell 377 (Tom 2026-12-30: "we can use the phi idnetitifes all the way up", "update the viewer and notebook with the golden ladder", "Prove the count at every split prime", "Prove rung 9 with the inert 2", "Prove the odd rungs with two split primes", "Prove the even rungs with the ramified √5"). Until 30 December 2026 the page was a set of instruments (the doubling, the jitterbug, E₈ to E₁₀, the drums); all are kept,
+shell 377 (Tom 2026-12-30: "we can use the phi idnetitifes all the way up", "update the viewer and notebook with the golden ladder", "Prove the count at every split prime", "Prove rung 9 with the inert 2", "Prove the odd rungs with two split primes", "Prove the even rungs with the ramified √5", "update the viewer and notebook with every rung and what does it tell us"). Until 30 December 2026 the page was a set of instruments (the doubling, the jitterbug, E₈ to E₁₀, the drums); all are kept,
 scripts/unfoldbenchview.py.
 
 Everything drawn is computed in the browser: the grids by the doubling itself, the first three shells of E₈ (240, 2160, 6720 steps) by counting, the golden view from a
@@ -25,7 +25,7 @@ CITED = [
     ('Dec30/GoldenLadder/E8Cover', ['e8_cover']), ('Dec30/GoldenLadder/PrimeCount', ['card_T']), ('Dec30/GoldenLadder/EverySplit', ['split_count', 'prime_rung']),
     ('Dec30/GoldenLadder/InertTwo', ['count_two', 'count_four']), ('Dec30/GoldenLadder/RungNine', ['count_mul', 'rung_three', 'rung_nine']),
     ('Dec30/GoldenLadder/OddRungs', ['split_of_dvd_lucas', 'odd_rung', 'rung_fifteen']),
-    ('Dec30/GoldenLadder/Hecke', ['hecke']), ('Dec30/GoldenLadder/PrimeData', ['pd_ram']),
+    ('Dec30/GoldenLadder/Hecke', ['hecke_one', 'hecke']), ('Nov22/HeckeTouch/E8Touch', ['one_class_photon_only']), ('Dec30/GoldenLadder/PrimeData', ['pd_ram']),
     ('Dec30/GoldenLadder/EveryNorm', ['count_nat', 'odd_rung_all', 'even_rung_all', 'rung_six'])]
 
 BODY = N.STORY + r'''
@@ -64,6 +64,16 @@ BODY = N.STORY + r'''
   <p>One rule finishes the ladder. Take a prime of the numbers a + bφ, of size q. Count the pairs of a turn and a step of that prime by their product. A product that is not the prime times a turn has one such step on its right, and one that is has all of them. So the counts at the powers of the prime grow as 1, 1 + q, 1 + q + q², and so on ({{hecke}}). This holds at every prime: those that break in two, those that stay whole, 2, and √5, which is a square up to a unit and enters like a prime of size 5 ({{pd_ram}}). So the turns of every length are counted by the divisors of the length ({{count_nat}}), and every rung is proved, odd ({{odd_rung_all}}) and even ({{even_rung_all}}). On the even rungs the number left is (2 + φ) times a Fibonacci number, √5 once times a unit. The sixth rung has 8 = 2³ there, and the window lets through 6 · 85 = 510 copies ({{rung_six}}).</p>
 </section>
 <div class="fig"><div class="two"><div class="card"><h4>The window on the first three shells</h4><div class="cap">Counted in this page from the golden view: in each shell, the steps whose lost part is shortest</div><div class="kv" id="wkv"></div></div><div class="chart" id="c-win"><h4>The rungs</h4><div class="cap">The length is φ<sup>2m+1</sup> − φ on every rung (proved). The copies of the 600-cell are proved on every rung: they are the divisor rule over the numbers a + bφ</div><div id="c-lad"></div></div></div></div>
+
+<section class="story" id="every">
+  <h2>What every rung says</h2>
+  <p>Every shell of the golden window is now counted, and the answer has one shape. Take the number left on the rung: the Lucas number on an odd rung, (2 + φ) times a Fibonacci number on an even one. Break it into primes of the numbers a + bφ. Each prime of size q, to the power e, gives a factor 1 + q + q² + ⋯ + q<sup>e</sup>, and the copies of the 600-cell are the product of these factors ({{count_nat}}, {{odd_rung_all}}, {{even_rung_all}}). The product is the sum of the sizes of all the divisors of the number. Nothing else comes in.</p>
+  <p>That is the count of a single tone. At a prime of size q the count goes up by the factor q + 1, the number of neighbours one step away, and the next power adds the next layer ({{hecke_one}}, {{hecke}}). In the language of this library the steps at a prime are a Hecke operator, and on the one class of turns its value is always q + 1: the photon's value at the touch, the vacuum, with no matter on top. The library had this as a statement about any family with only one class ({{one_class_photon_only}}). Here it is the count itself, at every prime. The golden window sees only the vacuum.</p>
+  <p>E₈'s own shells are already divisor sums, 240 times the sum of the cubes of the divisors of n. The window splits each shell by the golden numbers, and the pieces are still divisor sums, now over the numbers a + bφ. Splitting finer does not let anything new in.</p>
+  <p>The two kinds of rung are the two halves of one identity, L<sub>m</sub>² − 5 F<sub>m</sub>² = ±4. On an odd rung every odd prime of the number breaks in two ({{split_of_dvd_lucas}}), so an odd rung sees only primes that split, and 2. On an even rung the number carries √5, the one prime that is a square, an odd number of times (once, or three times on the tenth rung, where 5 divides the Fibonacci number), and the Fibonacci number brings in primes that stay whole: 3 on the fourth rung, 7 on the eighth, 13 on the fourteenth.</p>
+  <p>Put all the counts together and they make the golden field's zeta function twice over, ζ<sub>K</sub>(s) ζ<sub>K</sub>(s − 1), where ζ<sub>K</sub> = ζ · L(·, χ₅). That step is classical and is not written in this library. The library does have the Riemann hypothesis for both factors (RH.Golden.goldenRH). So the counts of the window grow smoothly from its two poles, and what is left over is set by the zeros of the two factors, on their critical lines.</p>
+</section>
+<div class="fig"><div class="chart" id="c-every"><h4>Every rung, prime by prime</h4><div class="cap">Worked out in this page: each prime of the number left, whether it splits, stays whole or is √5, and its factor; the copies are the product (proved for every rung)</div><div id="c-ev"></div></div></div>
 
 <section class="story" id="tau">
   <h2>What depends on where you stand</h2>
@@ -154,8 +164,22 @@ const stopT = loop('tt', d => { TF = ortho(TS(TF, d * .6)); drawDep(); }, 'keep 
     rows.push(`<tr${pr ? ' style="font-weight:600"' : ''}><td>${m}</td><td>${n.toLocaleString('en')}</td><td>${n.toLocaleString('en')} + ${b === 1 ? '' : b.toLocaleString('en')}φ${lenOk ? '' : ' ✗'}</td><td>${odd ? LU[m] : '(2 + φ) · ' + FB[m]}</td><td>${c.toLocaleString('en')}${odd && pairs[LU[m]] ? ` <span class="no">(${pairs[LU[m]]})</span>` : ''}</td><td class="no">${pr ? 'proved' : 'divisor rule'}</td></tr>`); }
   $('c-lad').innerHTML = `<table class="n"><tr><th>rung</th><th>shell</th><th>length let through</th><th>number left</th><th>copies of the 600-cell</th><th></th></tr>${rows.join('')}</table>`;
   $('c-win').dataset.ok = WN[0] === 120 && WN[1] === 120 && WN[2] === 720 && [1, 6, 21, 60, 144, 510, 900, 3000, 8400, 22464, 40000].every((c, i) => C[i] === c) && !$('c-lad').textContent.includes('✗'); }
+{ const FB = [0, 1], LU = [2, 1]; for (let i = 2; i < 30; i++){ FB.push(FB[i - 1] + FB[i - 2]); LU.push(LU[i - 1] + LU[i - 2]); }
+  const facs = n => { const f = new Map(); for (let d = 2; d * d <= n; d++) while (n % d === 0){ f.set(d, (f.get(d) || 0) + 1); n /= d; } if (n > 1) f.set(n, (f.get(n) || 0) + 1); return f; };
+  const geo = (q, e) => { let s = 0, t = 1; for (let i = 0; i <= e; i++){ s += t; t *= q; } return s; };
+  const sup = e => e > 1 ? `<sup>${e}</sup>` : '';
+  const parts = (N, r5) => { const f = facs(N), out = []; let c = 1;
+    if (r5 || f.has(5)){ const k = 2 * (f.get(5) || 0) + r5, v = geo(5, k); out.push(`√5${sup(k)}: ${v}`); c *= v; }
+    f.forEach((e, q) => { if (q === 5) return; const sp = q % 5 === 1 || q % 5 === 4, v = sp ? geo(q, e) ** 2 : geo(q * q, e); out.push(`${q}${sup(e)} ${sp ? 'splits' : 'stays whole'}: ${sp ? geo(q, e) + '²' : v}`); c *= v; });
+    return [out.length ? out.join('; ') : 'none', c]; };
+  const ref = (N, r5) => { const f = facs(N); let c = geo(5, 2 * (f.get(5) || 0) + r5); f.forEach((e, q) => { if (q !== 5) c *= (q % 5 === 1 || q % 5 === 4) ? geo(q, e) ** 2 : geo(q * q, e); }); return c; };
+  const rows = []; let ok = true;
+  for (let m = 1; m <= 20; m++){ const odd = m % 2 === 1, N = odd ? LU[m] : FB[m], r5 = odd ? 0 : 1, [t, c] = parts(N, r5); ok = ok && c === ref(N, r5);
+    rows.push(`<tr><td>${m}</td><td>${odd ? N.toLocaleString('en') : '(2 + φ) · ' + N.toLocaleString('en')}</td><td class="no">${t}</td><td>${c.toLocaleString('en')}</td><td>${(120 * c).toLocaleString('en')}</td></tr>`); }
+  $('c-ev').innerHTML = `<table class="n"><tr><th>rung</th><th>number left</th><th>its primes and their factors</th><th>copies</th><th>points</th></tr>${rows.join('')}</table>`;
+  $('c-every').dataset.ok = ok; }
 '''
 
 if __name__ == '__main__':
     N.build('unfold', 'The shadows of E₈', CITED, BODY, SCRIPT,
-            [('move', 'One move'), ('shadow', 'What a shadow keeps'), ('golden', 'The golden shadow'), ('ladder', 'The golden window'), ('tau', 'Where you stand'), ('round', 'Could it be round?'), ('open-s', 'What is proved')], {})
+            [('move', 'One move'), ('shadow', 'What a shadow keeps'), ('golden', 'The golden shadow'), ('ladder', 'The golden window'), ('every', 'What every rung says'), ('tau', 'Where you stand'), ('round', 'Could it be round?'), ('open-s', 'What is proved')], {})

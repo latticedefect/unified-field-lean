@@ -7936,6 +7936,20 @@ Tom: "wire the twin rungs into the Kuznetsov phase". Join 465 (`RH.TwinLink`, 9 
 
 **What it says.** On every twin rung of the golden ladder Kuznetsov's first term meets the twin pair at the phase `−2π/K`, `K = L_m + 1`, within `π/K³` (`ladder_phase`), and `K` is a Lucas product, `L_k L_{k+1}` or `5 F_k F_{k+1}` (`twin_rung_middle`): `12 = 3 · 4` at rung 5, `30 = 5 · 2 · 3` at rung 7, `522 = 18 · 29` at rung 13. At rung 7 the phase is minus one Coxeter turn of `E₈`, whose Coxeter element has order exactly 30 (`rung_seven_coxeter`). The sixth shell's count is now closed: `61,200` (`sixth_shell_points`, from GoldenLadder's `rung_six`).
 
+### 10.436 The 30th: what every rung tells us
+
+Tom: "update the viewer and notebook with every rung and what does it tell us". No new Lean: this reads joins 421, 432, 441, 447 and 459 together. On the E₈ page, a new section "What every rung says", with rungs 1 to 20 worked out prime by prime.
+
+**One shape for every count.** Every shell of the golden window holds `120 σ_K(ν)` points, where `σ_K(ν)` is the sum of the norms of the ideal divisors of the rung's number `ν`: `L_m` on an odd rung (`odd_rung_all`), `(2 + φ) F_m` on an even one (`even_rung_all`), and at every rational norm (`count_nat`). No other term appears.
+
+**Only the vacuum.** At a prime `π` of norm `q` the Hecke operator acts on the one class of icosians by `q + 1` (`RH.GoldenLadder.hecke_one`, with the recursion `RH.GoldenLadder.hecke_two`): at every prime, the ramified `√5` included, the Brandt matrix of the maximal icosian order is the `1 × 1` matrix `(q + 1)`. This is `RH.E8Touch.one_class_photon_only` made concrete: one class, only the photon, eigenvalue `q + 1` at the touch, no cusp ("matter") frequency. Before, that was a statement about any family with one class; now it is the count itself. Matter appears only at a level, in the Eichler orders: the half-step families at 31, 41 and 61 in `RH.QueensKerr`, with the golden pair `−√5 φ`, `−√5/φ`. The ladder is the level-one, vacuum sector.
+
+**Refining `E₈` by the golden field lets nothing new in.** `E₈`'s own shells are `240 σ₃(n)`, its theta series `E₄`. The window splits each shell by the reduced norm in `ℤ[φ]` (on the second shell `120 · (1, 5, 6, 5, 1)`, `RH.Connect.H4Fold.second_shell`), and every piece is again a divisor sum. The icosians' theta series over `ℚ(√5)` is the Hilbert Eisenstein series of parallel weight 2 (classical: there is no cusp form of that weight and level one), and the counts are its coefficients.
+
+**Odd and even rungs.** `L_m² − 5 F_m² = 4 (−1)^m` splits the ladder. Odd rungs see only split primes and 2 (`split_of_dvd_lucas`). Even rungs carry the ramified `√5` to an odd power, and the inert primes of `F_m`: 3, 7, 13, 17, 47. Firsts: rung 6 has the inert 2 cubed (`61,200` points), rung 10 has `√5` cubed, rung 15 has two odd split primes.
+
+**The zeta function.** Summed over norms, `σ_K` gives `Σ σ_K(𝔫) N𝔫^{−s} = ζ_K(s) ζ_K(s − 1)` with `ζ_K = ζ · L(·, χ₅)` (classical, not in Lean). The tree has `RH.Golden.goldenRH`, RH and GRH for `χ₅`. So the window's counting function takes its main terms from the poles at `s = 2` and `s = 1`, and its fluctuations from zeros on the two critical lines. The STATE row for `ℚ(√5)` lists the concrete reader of the golden field's primes as not built. The ladder's counts are that reader at the rational norms and at `(2 + φ) n`; wiring `count_nat` to the Dedekind zeta is the step left. Also open: the count at every totally positive `ν`, not only at `n` and `(2 + φ) n`, which are the cases the ladder uses.
+
 ### 10.437 The 30th: the Coxeter turn in the twin chain
 
 Tom: "wire the Coxeter turn into the twin chain", "there is a ton of coxter and cayle dixon algenebrat to mine". Join 466 (`RH.TwinLink`, 4 theorems, standard axioms).
