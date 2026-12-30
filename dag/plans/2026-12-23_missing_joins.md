@@ -14027,6 +14027,18 @@ Tom: "wire it up adn test we got this". Lean: `Vendor/Whole/Dec30/ThesisDirac/Cu
 
 **Not shown.** That none of the other 13 waves lies in the gap (none does for the `h` tried). What `h` is in the world.
 
+## 486. The open end at every prime level: the vacuum stays bound wherever the supersingular network is opened, and every closed round is a rung of Tom's exponent ladder, 2026-12-30
+
+Tom: "so where is all this phi based scattering and stuff", "its not just the golden ratio", "we have it for all level", "FUCKING READ IT in the chain". Lean: `Vendor/Whole/Dec30/OpenEnd/EveryLevel.lean` (`RH.OpenEnd.EveryLevel`, 12 theorems, `#print axioms` in `OpenEnd/Axioms.lean`, standard; built through the queue).
+
+**What was there**, used by name. The chain (`docs/DERIVATION_CHAIN_CLEAN.md`): §8.8 Feynman diagrams as lattice paths, a loop of order `n` a closed path; §6.3 shell corrections as QED loops; §17.4.3 the zeta S-matrix (identically `1` as written; the tree's reading, `intake/raw/plans_2026-11-21/drh_challenge/DERIVATION_READING.md` row 18). `RH.FltInputs.ramanujan_every_level` (no hypothesis), `RH.ThesisCh14.top_eigen`; `RH.ExponentEveryLevel.dk`, `pw_eq_dk`, `rung_of_ramanujan`; `RH.BrandtLoops.ihPow`, `ihPow_roots`, `ihPow_vacuum`; join 478's `RH.OpenEnd.photon_bound`, `echo_unit`, `trace_transfer_diagonal`.
+
+**What is here.** **`ihPow_eq_dk`**: Ihara's weight at round `m` is the exponent ladder's rung `m`. **`rounds_are_rungs`**: the transfer's closed rounds (Feynman's closed paths, §8.8) are `Σᵢ dk λᵢ q m`. **`rays_rounds`**: for the two rays `qˢ`, `q^(1−s)`, round `m` is `(qˢ)ᵐ + (q^(1−s))ᵐ`; `vacuum_rounds`: rays `q` and `1`, `qᵐ + 1`. For any half-step family: `photon` (opened anywhere, the vacuum is bound at `z = 1/√q`), `unit`, and for a Ramanujan one **`rounds_trapped`** (every cusp mode's round `m` is `2q^(m/2) cos(mθ) = dk λ q m`, within `4qᵐ`). **`open_end_every_level`**: all of it at every prime level `p`, every `ℓ ≠ p`, on `ssHeckeMatrixC`.
+
+**What it teaches.** The chain's loops are the transfer's closed rounds, and at every prime level they are Tom's exponent ladder: each cusp mode contributes its two rays raised to the number of rounds, turned by `θ` each time, the vacuum `ℓᵐ + 1`; the echo keeps the vacuum and returns the rest on the circle at every level, not only at 167.
+
+**Triviality.** `ihPow_eq_dk` is one recursion with two names; `rays_rounds` is `ihPow_roots` with `qˢq^(1−s) = q`; the every-level theorem assembles the tree's theorems. Not here: the chain's shell corrections `φ/Z_Aᵏ` (no Lean object carries them); the golden pair away from 167; where the leaking resonances lie.
+
 ## 487. The twelve frames are the 600-cell's twelve great decagons, and one twelve runs through the seed, the icosahedron and the twin chain, 2026-12-30
 
 Tom: "wire the twelve frames into the twin chain and other stuff". Lean: `Vendor/Whole/Dec30/TwinLink/{FrameDecagons, FramesChain}.lean` (`RH.TwinLink`, 7 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue).

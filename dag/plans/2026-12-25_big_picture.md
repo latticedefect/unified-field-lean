@@ -8094,6 +8094,12 @@ Tom: "wire it up adn test we got this". Join 485 (`RH.ThesisDirac`, 330 theorems
 
 **What it teaches.** The links hold together, and each is needed: leave the three bonds of the golden chain alike, in any of three ways, or match the hands again after the flow, and the gap closes. What stays open is not in the chain but at its two ends: why the hands are matched once only, and what one step of the flow is worth.
 
+### 10.454 The 30th: the open end at every prime level
+
+Tom: "we have it for all level". Join 486 (`RH.OpenEnd.EveryLevel`, 12 theorems, standard axioms).
+
+**What it says.** At every prime level, wherever the supersingular network is opened, the vacuum stays bound (`photon`, on `RH.FltInputs.ramanujan_every_level`), and the closed rounds of every cusp mode, the chain's loops as closed paths, are the rungs of Tom's exponent ladder, `2ℓ^(m/2) cos(mθ) = dk λ ℓ m`: the two rays raised to the number of rounds (`ihPow_eq_dk`, `rays_rounds`, `open_end_every_level`).
+
 ### 10.455 The 30th: the twelve frames and the 600-cell's decagons
 
 Tom: "wire the twelve frames into the twin chain and other stuff". Join 487 (`RH.TwinLink`, 7 theorems, standard axioms).

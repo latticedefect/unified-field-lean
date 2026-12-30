@@ -3,6 +3,7 @@ import Vendor.Whole.Dec30.OpenEnd.Rounds
 import Vendor.Whole.Dec30.OpenEnd.Ray
 import Vendor.Whole.Dec30.OpenEnd.RayLight
 import Vendor.Whole.Dec30.OpenEnd.At167
+import Vendor.Whole.Dec30.OpenEnd.EveryLevel
 
 #print axioms RH.OpenEnd.lead_wave
 #print axioms RH.OpenEnd.P_mulVec
@@ -94,3 +95,15 @@ import Vendor.Whole.Dec30.OpenEnd.At167
 #print axioms RH.OpenEnd.At167.real_entries
 #print axioms RH.OpenEnd.At167.unit
 #print axioms RH.OpenEnd.At167.opened_167
+#print axioms RH.OpenEnd.EveryLevel.ihPow_eq_dk
+#print axioms RH.OpenEnd.EveryLevel.rounds_are_rungs
+#print axioms RH.OpenEnd.EveryLevel.rays_rounds
+#print axioms RH.OpenEnd.EveryLevel.vacuum_rounds
+#print axioms RH.OpenEnd.EveryLevel.row_sum
+#print axioms RH.OpenEnd.EveryLevel.sq_t
+#print axioms RH.OpenEnd.EveryLevel.t_ne
+#print axioms RH.OpenEnd.EveryLevel.photon
+#print axioms RH.OpenEnd.EveryLevel.real_entries
+#print axioms RH.OpenEnd.EveryLevel.unit
+#print axioms RH.OpenEnd.EveryLevel.rounds_trapped
+#print axioms RH.OpenEnd.EveryLevel.open_end_every_level
