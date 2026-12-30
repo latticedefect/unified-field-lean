@@ -199,7 +199,9 @@ large `η`.
   `Re s = 0` only). The symmetric powers of `L(E, s)`, whose Riemann hypothesis OpenAI claimed on 19 December without
   Lean, are not stated; the tree has Langlands' argument that Ramanujan's bound is the trivial bound on every symmetric
   power (`RH.BilliardBound.ramanujan_iff_symTrivial`).
-- Four statements of transcendence (Schanuel's conjecture and three consequences) are here as statements only.
+- Schanuel's theorem is proved in OpenAI's Lean (`OAI.NumberTheory.Transcendence.schanuel`). That proof is not compiled here, so in this tree it is a
+  named statement (`RH.PhaseIndependence.OAISchanuel`), and three consequences follow from it (`RH.FourRows.schanuel_root`): logarithms of
+  algebraic numbers that are independent over ℚ are algebraically independent, and so are `e` and `π`, and `π` with the logarithms of the primes.
 - The coupling of light. The equation `β = 137 + Tr[B (β − B)⁻¹] + 1/240` at level 167 says the inverse coupling is a
   bare value plus the mean number of steps of walkers who pay the coupling at every step; it has one solution,
   `137.036032 < β < 137.036033`, which is not the measured `137.035999177(21)`, and every `β > 3` is the dressed value

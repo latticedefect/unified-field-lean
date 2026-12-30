@@ -32,6 +32,7 @@ Drawn on the site: [Quantum gravity: Root I and Root II, in 3D](https://latticed
 - [A horizon is one sign](#a-horizon-is-one-sign)
 - [Penrose, three times](#penrose-three-times)
 - [The bang's half-turn, and when it twists time](#the-bangs-half-turn-and-when-it-twists-time)
+- [A universe that torsion turns round](#a-universe-that-torsion-turns-round)
 - [Turok's four-derivative field: its Ward identity, Krein index and Born rule](#turoks-four-derivative-field-its-ward-identity-krein-index-and-born-rule)
 - [Coley's open problems, stated against the tree](#coleys-open-problems-stated-against-the-tree)
 - [A de Sitter vacuum, certified](#a-de-sitter-vacuum-certified)
@@ -71,6 +72,15 @@ equations, `log p` earlier in time, and the sum of a wave over them is the Hecke
 covers is the wave times its `L`-function (`coverOp_eq_heckeOp`, `wave_cover_sum` in
 [GravityLaw](../../Vendor/Whole/Dec24/GravityLaw/)). The whole chain from the vacuum equations to the Hecke waves is
 one theorem of 45 clauses (`RH.GravityLaw.Root.RootI`).
+
+With many points of space at once the operators act on the interacting theory too. Put the billiard at each place of a circle, let neighbouring places
+pull on each other by their distance, and fold the whole circle into the table by one common map. Then for every prime `p` the operator that moves every place
+by the same map of `T_p` is a bounded symmetric operator on the quantum states (`heckeU`, `heckeU_symm`); it commutes with the Hamiltonian at every
+strength of the coupling, for every number of places (`heckeU_commutes`), and with a unitary evolution of the quantised wave map, so its mean is conserved
+along it (`exists_hecke_gowdyFlow`, `hecke_conserved`). At the shapes of a space-time at the lattice points, `log p` later, it is the sum over the `p + 1`
+covers of degree `p` (`heckeDiag_sampled`), and for one place it is the tree's `T_p` (`heckeU_one`). When each of two or more places is folded by itself, the
+same operator commutes at no coupling, and the operator at one place only without coupling (`heckeAll_never_commutes`, `heckeOne_not_commutes`). The names are
+in [HeckeUnfolded](../../Vendor/Whole/Dec29/HeckeUnfolded/). The number of places is finite; the only bound there is `p + 1`.
 
 ## Waves on the modular table, and an answer to a question of Hartnoll and Yang
 
@@ -744,6 +754,21 @@ are `(l + 1)(l + 2) = ν² − ¼` solutions at `ν = l + 3/2` and as many antip
 together** (`fermion_count`), none at `ν = ½`, and no others (`weyl_complete`). So the gas above is the gas of the solutions of the field
 equations (`gasEntropy_modes`, `gasEnergy_modes`, `stefan_boltzmann_modes`). The counts are textbook physics; the proofs, with the
 completeness, are this project's.
+
+## A universe that torsion turns round
+
+A flat universe of dust with the term that spin adds in Einstein and Cartan's theory, `−S/a⁶`, need not reach zero size. It has the solution of volume
+`V = S/M + 6πG M t²`, and its whole history is one half turn of a cell of size `√Δ`, `Δ = 3S/(8πG M²)`: the density is `ρ* sin² x` and the rate
+`sin x cos x/√Δ`, with the angle falling from `π` to `0` (`density_eq_sin_sq`, `rate_eq_hubble`, `angle_atBot`, `angle_atTop`). The boost of the same plane is the
+universe that freezes (`RH.RapidityFreeze.frozen_friedmann`).
+
+**It solves Einstein's equations**, with shear or without: the metric `diag(−1, V^{2/3} e^{2βᵢ})` has `G = 8πG T` at every point, `T` a perfect fluid of
+density `M/V − S₀/V²` and pressure `−S₀/V²` (`sheared_einstein`). The shear is paid out of the torsion term, `S₀ = S + ∑ sᵢ²/(16πG)`, and the turn survives while
+something is left (`shear_takes`). Without shear the curvature is `9/Δ` at the turn and never more (`metric_scalar`, `abs_scalar_le`), and the turn meets Turok's
+free boundary condition; with shear it does not (`sheared_free_iff`).
+
+The torsion term is put in, not derived. With Popławski's coefficient and cold dust of mass `m` the cell is `Δ = 3/(32 m²)` (`cell_spinFluid`), but cold dust is
+not a good description of the turn unless the particles are well above Planck's mass. The names are in [TorsionBounce](../../Vendor/Whole/Dec29/TorsionBounce/).
 
 ## Turok's four-derivative field: its Ward identity, Krein index and Born rule
 

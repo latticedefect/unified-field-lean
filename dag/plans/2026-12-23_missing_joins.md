@@ -1954,7 +1954,7 @@ What it teaches: TouchHeat's open link asks for the generation step to act on a 
 ramified prime that operator is one element, the uniformiser, and its matrix factors as the lattice's own long-wave evolution
 over one touch followed by Penrose's crossover: the top of the bench chain (the vacuum's boost) times the centre of the band
 (trace `0`, Lehmer's place). So the first case of the link is a matrix identity between a limit of the linear lattice and the
-FLT tree's arithmetic. Not claimed: that the interacting lattice has a Hecke operator, or that the generation step is this
+FLT tree's arithmetic. Not claimed: that the interacting lattice has a Hecke operator (since 2026-12-29 the unfolded lattice has one, §416), or that the generation step is this
 product; the unramified primes, where the operator is a sum over `p + 1` covers.
 
 **And the pretrace formula twisted by Hecke operators (Tom: "Build it", "Twist pretrace_point by Hecke operators, aim at the ball bound; lift and
@@ -12622,35 +12622,53 @@ Tom: "we have the mcp on the machine"; "its works". Computed, not proved; no Lea
 
 **Open.** Both laws as theorems with their constants (`−3.2/√p` for the link, `∓0.025` for the tilt), and coefficients beyond `n = 1000`, which the LMFDB does not hold.
 
-## 413. The torsion bounce is the rotation row, and the Ricci flow keeps the mirror at every prime level, 2026-12-29
+## 413. The torsion bounce is the rotation row and solves Einstein's equations, and what the Ricci flow sheds is mirror-symmetric at every prime level, 2026-12-29
 
 Tom, reading `thesis_final` chapter 12: "are you sure we don't have it in before or just not provabale", then "Bounce and Ricci. Add those two as
-modules; leave the small ones out". `Vendor/Whole/Dec29/TorsionBounce/TorsionBounce.lean` (`RH.TorsionBounce`, 24 theorems) and
-`Vendor/Whole/Dec29/RicciMirror/RicciMirror.lean` (`RH.RicciMirror`, 22 theorems), standard axioms.
+modules; leave the small ones out"; on 12-30, "whare areyou tchecking torsion aod riciic mirror". `Vendor/Whole/Dec29/TorsionBounce/{TorsionBounce, Metric}.lean`
+(`RH.TorsionBounce`, 46 theorems) and `Vendor/Whole/Dec29/RicciMirror/RicciMirror.lean` (`RH.RicciMirror`, 30 theorems), standard axioms, no `sorry`.
+
+**The check, 12-30.** Two independent readers, one to each file, tried to refute the statements. The bounce: none of the 24 theorems was refuted, but the curvature was a
+formula with no metric behind it and the shear of `friedmann_shear` was not joined to that of the metric. `Metric.lean` closes both; it was written after that
+reading and has not been read again. The mirror: `ricci_mirror_supplied` had lost the clause that the counts are the Hecke matrix, so a uniform network with any
+permutation satisfied it. It is repaired, what is shed is added (`shed_perm`), and the reader checked that version: it holds, and it models receipt 123, but for
+an edge near the threshold, which the receipt reads in one direction only.
 
 **What was in the tree.** The bounce: `RH.RapidityFreeze` (`rhoStar`, `hubble`, `frozen_friedmann`, and `row_rotation`, an identity with no universe on
-it); `RH.FreeBoundary.SatisfiesFreeBoundary`; `RH.GravityLaw.Friedmann.Bounces`, which is Turok's curvature bounce with radiation and `Λ`, another one. The
-torsion bounce was in `intake/raw/plans_2026-11-16/turok_letter/claims_3.md`, `claims_6.md` and in the thesis's symbolic checks, not in Lean. The flow:
-`RH.ChemicalPotential.ricciWalk`, `ricciFlow`, `ollivier`; `RH.FltInputs.ramanujan_every_level`; `RH.PastExtremal.EntryMult.entry_eq_rootMult`;
-`RH.Connect.BrandtGolden.frob167`. No symmetry of the flow anywhere on disk.
+it); `RH.FreeBoundary.SatisfiesFreeBoundary`; `RH.GravityLaw.Friedmann.Bounces`, which is Turok's curvature bounce with radiation and `Λ`, another one. Its
+physics was in `intake/raw/plans_2026-11-16/turok_letter/claims_3.md`, checked symbolically and marked conditional: 3.34 the solution, 3.35 the free boundary,
+3.37 `R(0) = 24πG M²/S`, 3.40 the spin fluid, 3.41 `S_eff = S − Σ²/(3C)`; no Lean. The flow: `RH.ChemicalPotential.ricciWalk`, `ricciFlow`, `ollivier`;
+`RH.FltInputs.ramanujan_every_level`; `RH.PastExtremal.EntryMult.entry_eq_rootMult`. The mirror of the matrix at 167: `RH.CMCorners.mirror`,
+`RH.SheetSwap.frob_commutes`, `RH.SupersingularJ.frob_pow`, `brandt_eq_T2`; that the flow then keeps it, in prose only
+(`intake/raw/thesis_other/CHEMICAL_POTENTIAL_RICCI_RELATIONSHIP_2026-09-06.md`).
 
 **What is proved.**
 
-- **`friedmann_rotation`**, **`rate_eq_hubble`**, **`density_eq_sin_sq`**: the flat universe with dust `M/a³` and torsion `−S/a⁶` solves
-  `H² = (8πG/3) ρ (1 − ρ/ρ*)` at the cell `Δ = 3S/(8πG M²)`; its density is `ρ* sin² x` and its rate `sin x cos x/√Δ`, with `cot x = 3t/(2√Δ)`.
-  `angle_atBot`, `angle_atTop`: `x` falls from `π` to `0`.
-- **`scalar_zero`**, **`scalar_le`**: the scalar curvature is `9/Δ` at the turn and never more. **`cell_spinFluid`**: Popławski's fluid has `Δ = 3/(32 m²)`.
+- **`friedmann_rotation`**, **`rate_eq_hubble`**, **`density_eq_sin_sq`**: the flat universe with dust `M/a³` and torsion `−S/a⁶` has the solution
+  `V = S/M + 6πG M t²`, with `H² = (8πG/3) ρ (1 − ρ/ρ*)` at the cell `Δ = 3S/(8πG M²)`; its density is `ρ* sin² x` and its rate `sin x cos x/√Δ`, with
+  `cot x = 3t/(2√Δ)`. `angle_atBot`, `angle_atTop`: `x` falls from `π` to `0`. `static_solves`: the constant volume `S/M` solves the first-order equation too.
+- **`sheared_einstein`**: the metric `diag(−1, V^{2/3} e^{2βᵢ})` with shear rates `sᵢ/V`, `∑ βᵢ = 0`, solves `G_{μν} = 8πG T_{μν}` at every point, `T` the perfect
+  fluid at rest of density `M/V − S₀/V²` and pressure `−S₀/V²`. **`shear_takes`**: `S₀ = S + ∑ sᵢ²/(16πG)`: the shear is paid out of the torsion term, claim
+  3.41 as a theorem. `exists_shear`: every traceless `s` occurs.
+- **`metric_scalar`**, **`scalar_zero`**, **`abs_scalar_le`**: without shear the Ricci scalar of that metric is `9/Δ` at the turn and at most that in absolute
+  value. **`cell_spinFluid`**: with the coefficient of Popławski's spin term and cold dust of mass `m`, `Δ = 3/(32 m²)`.
 - **`sheared_free_iff`**: Turok's free boundary condition holds at the turn exactly when there is no shear.
 - **`ollivier_perm`**, **`ricciFlow_perm`**, **`cut_perm`**: a symmetry of a walk is a symmetry of its curvature, of every step of the flow, and of
-  every curvature cut. **`entry_mirror`**: `j ↦ j^p` keeps every Hecke matrix at level `p`. **`ricci_mirror_every_level`**, `ricci_mirror_supplied`: so the
-  flow keeps the mirror at every prime `p ≥ 5`, for every `ℓ ≠ p`; `ricci_mirror_167`.
+  every curvature cut. **`flow_eq_weight`**: the flow is that of the thesis's surgery, edge weights multiplied at each step by `1 − hκ`. **`shed_perm`**: at
+  every step and for every threshold, when one piece of what is left is larger than every other, the symmetry keeps it, so it keeps the set that is shed.
+- **`entry_mirror`**: `j ↦ j^p` keeps every Hecke matrix at level `p`. **`ricci_mirror_supplied`**: so at every prime `p ≥ 5` and every prime `ℓ ≠ p`, on the
+  network whose counts are the Hecke matrix of `ℓ`, the mirror keeps the flow, its cuts and what is shed. `ricci_mirror_167`, `shed_mirror_167`, `moved_167`.
 
 **What it teaches.** The boost freezes and the rotation bounces: the torsion universe is one half turn of the cell, and the cell is all that is left in its
-rate. For dust that cell is the particle's own Compton size, so the floor is Planck's only at about `0.31` Planck masses. And the thesis's count, "on all 76 prime
-levels below 400 it sheds only sheet-swap-invariant sets", is a fact about the equation: `Φ_ℓ` has integer coefficients.
+rate. With Popławski's coefficient and spin-½ dust of mass `m` the cell is `√(3/32) ≈ 0.31` of the particle's reduced Compton length, so it is the Planck length at
+about `0.31` Planck masses. And the thesis's count, "on all 76 prime levels below 400 it sheds only sheet-swap-invariant sets", which it left provisional at 16
+of them, follows at every `p ≥ 5` from the integer coefficients of `Φ_ℓ`, once one piece is larger than every other, as it is at all 76 levels in receipt 123
+(computed: it holds more than half of the cells).
 
-**Triviality, and what it does not say.** The torsion term is put in, not derived from the seven negative modes; dust only. The mirror theorem is empty where
-every supersingular `j` is in `𝔽_p`; at 167 it moves four cells. It does not say which cells are shed, nor that the stationary weights are kept.
+**Triviality, and what it does not say.** The torsion term is put in, not derived from the seven negative modes nor from the Einstein–Cartan action; dust only, and
+cold dust is not a good description of the turn unless its particles are well above Planck's mass (a hand estimate). The mirror theorem is empty where every
+supersingular `j` is in `𝔽_p`; at 167 it moves four cells. It does not say which cells are shed (that they have complex multiplication is computed), nor that the
+flow converges, nor what happens when two largest pieces have one size.
 
 **Left out on Tom's word**, checked in Lean outside the tree: the quartic bound, `T₄₇ = 7` on the golden pair, conjugation reversing the evolution, the
 fixed point's `−1/16`, no thermal weight a power of `φ` (from OpenAI's logarithm theorem), the Poisson ratio `¼` of springs along `E₈`'s roots.

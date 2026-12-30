@@ -7676,3 +7676,24 @@ about `1/L` (mean `|ring − 1|²` `0.52`, `0.31`, `0.21`). The abelian clog, ev
 
 **What it says.** The free ring is where the cheapest clog goes as the block grows, not where it is: holding the rings a little short of free is
 cheaper at every size.
+
+### 10.397 The 30th: one symmetry for the whole circle, and two things chapter 12 had
+
+Tom: "do we not have this", "Build it"; "Bounce and Ricci"; "whare areyou tchecking torsion aod riciic mirror". Joins 413 and 416.
+
+**The circle.** Put the billiard at each place of a circle and let neighbours pull on each other. `RH.HeckeUnfolded.heckeU_commutes`: when the whole circle is folded
+into the table by one map, every prime's Hecke operator commutes with the energy at every strength of the pull; `exists_hecke_gowdyFlow`: and with a unitary evolution of
+the quantised wave map, so its mean stays what it was while the places evolve together. `heckeDiag_sampled`: it is the sum over the `p + 1` covers of degree `p` of
+the space-time, read at the places. With two places or more, fold each by itself and the same operator commutes at no coupling, not even none (`heckeAll_never_commutes`). All of it comes
+from one identity over the cosets, `∑_k ∫ Θ(α_k z, z) = ∑_k ∫ Θ(z, α_k z)` (`coset_lintegral`).
+
+**The bounce.** `RH.TorsionBounce.sheared_einstein`: dust with a term `−S/a⁶` is an exact solution of Einstein's equations, with shear or without, and turns at a
+finite volume. Its history is one half turn of the plane whose boost is the frozen universe. The shear is paid out of the torsion term (`shear_takes`); the curvature is
+`9/Δ` at the turn and never more (`metric_scalar`, `abs_scalar_le`). The term is put in, not derived.
+
+**The mirror.** `RH.RicciMirror.ricci_mirror_supplied`: at every prime level `p ≥ 5`, what the Ricci flow sheds from the supersingular network is kept by
+`j ↦ j^p`, when one piece of what is left is larger than every other; the thesis had counted 76 levels, 16 of them provisional. The reason is one line: the edges are roots of a polynomial with integer coefficients.
+
+**What it says.** Three symmetries are put through something that could break them: a coupling, a shear, a surgery. The Hecke operator comes through because it moves the whole
+circle at once; the mirror because every weight and every cut is read from an equation it keeps. The turn of the universe comes through the shear while some torsion
+is left, but its free boundary does not. That is a reading of three theorems, not a fourth.

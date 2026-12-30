@@ -16,6 +16,7 @@ Drawn on the site: [Light and matter on the networks](https://latticedefect.gith
 - [The Hecke relation for the modular polynomials, and Serre's law for the supersingular networks](#the-hecke-relation-for-the-modular-polynomials-and-serres-law-for-the-supersingular-networks)
 - [Averaged over every flux, a network has no condensate and no metastable hole](#averaged-over-every-flux-a-network-has-no-condensate-and-no-metastable-hole)
 - [Supersingular curves from one polynomial](#supersingular-curves-from-one-polynomial)
+- [What the Ricci flow sheds is mirror-symmetric, at every prime level](#what-the-ricci-flow-sheds-is-mirror-symmetric-at-every-prime-level)
 - [The quaternions of norm ℓ and the covers of degree ℓ](#the-quaternions-of-norm-ℓ-and-the-covers-of-degree-ℓ)
 - [The Hurwitz walk on SU(2), and the forms of level 2 as theorems](#the-hurwitz-walk-on-su2-and-the-forms-of-level-2-as-theorems)
 - [Eichler's link at every weight: the sums of the gauge group over the lattice are a Hecke algebra](#eichlers-link-at-every-weight-the-sums-of-the-gauge-group-over-the-lattice-are-a-hecke-algebra)
@@ -217,6 +218,17 @@ roots are three fixed curves with complex multiplication. At every prime `q ≥ 
 with multiplicity, that are supersingular mod `q` is the coin formula `(1 − χ₋₈) + 2(1 − χ₋₇) + (1 − χ₋₄)`
 (`ssRootsTwo_eq_coins`, by Hasse invariants), and at each of the 58 certified levels the number of roots itself, half
 the coin formula, is the trace of the Brandt matrix `B₂` (`trace_eq_ssRoots_167` and its fellows).
+
+## What the Ricci flow sheds is mirror-symmetric, at every prime level
+
+Let Ollivier's Ricci flow run on the supersingular network of a prime level `p ≥ 5`. At each step the weight of every edge is multiplied by `1 − hκ`, `κ` its
+curvature at that moment; the edges whose weight is under a threshold are cut, and the cells outside the largest piece are shed. The map `j ↦ j^p` exchanges the
+two sheets of the network. It keeps the Hecke matrix of every prime `ℓ ≠ p`, because the edges are roots of a polynomial with integer coefficients (`entry_mirror`),
+and so it keeps every step of the flow, every cut, and the set of the cells that are shed, whenever one piece is larger than every other (`ricciFlow_perm`,
+`shed_perm`, `ricci_mirror_supplied`). The thesis had this as a computation at the 76 prime levels from 5 to 397, provisional at 16 of
+them; there one piece always holds more than half of the cells. Which cells are shed is not a theorem, and where
+every supersingular `j` lies in `𝔽_p` the map is the identity and nothing is said. The names are in
+[RicciMirror](../../Vendor/Whole/Dec29/RicciMirror/RicciMirror.lean).
 
 ## The quaternions of norm `ℓ` and the covers of degree `ℓ`
 

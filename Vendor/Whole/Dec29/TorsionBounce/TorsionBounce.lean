@@ -10,7 +10,7 @@ The chapter's flat universe has dust `M/a³` and a spin–torsion term `−S/a�
 
   `H² = (8πG/3) (M/V − S/V²)`,
 
-and its solution is `V = S/M + 6πG M t²` (`vol`). `RH.RapidityFreeze` has the table of cells of size `√Δ`: the boost `tanh`, which freezes
+and the solution that turns is `V = S/M + 6πG M t²` (`vol`; the constant volume `S/M` is another, `static_solves` in `Metric.lean`). `RH.RapidityFreeze` has the table of cells of size `√Δ`: the boost `tanh`, which freezes
 (`frozen_friedmann`), and the rotation `sin`, `H²Δ = y(1 − y)` (`row_rotation`), which was there as an identity with no universe on it. Here:
 
 * `cell`, **`rhoStar_cell`**: the torsion term is a cell size, `Δ = 3S/(8πG M²)`: its critical density `3/(8πGΔ)` is `M²/S`, the density at the turn.
@@ -20,19 +20,25 @@ and its solution is `V = S/M + 6πG M t²` (`vol`). `RH.RapidityFreeze` has the 
 * `angle`, **`density_eq_sin_sq`**, **`rate_eq_hubble`**: with `cot x = 3t/(2√Δ)` the density is `ρ* sin² x` and the rate is
   `RH.RapidityFreeze.hubble Δ (sin x) (cos x)`. `angle_zero`, `angle_strictAnti`, `angle_atBot`, `angle_atTop`: the angle falls from `π` to `0`
   and is `π/2` at the turn. The whole history is one half turn of the cell, the bounce its quarter turn.
-* `scalar`, **`scalar_zero`**, **`scalar_le`**: the scalar curvature `6(H' + 2H²)` is `9/Δ` at the turn and never more.
-* **`cell_spinFluid`**: for Popławski's fluid, `S = 8πG n²/32` and `M = m n`, the cell is `Δ = 3/(32 m²)`: Newton's constant and the number of
-  particles both drop out.
-* `friedmann_shear`: a shear `σ² = Σ²/V²` takes `Σ²/(8πG)` from `S`, so the turn survives while something is left.
+* `scalar`, **`scalar_zero`**, **`scalar_le`**: the scalar curvature `6(H' + 2H²)` is `9/Δ` at the turn and never more. It is a formula here; that it is the
+  Ricci scalar of the metric is `metric_scalar` in `Metric.lean`.
+* **`cell_spinFluid`**: with the coefficient of Popławski's spin term, `S = 8πG n²/32`, and cold dust `M = m n`, the cell is `Δ = 3/(32 m²)`: Newton's
+  constant and the number of particles both drop out.
+* `friedmann_shear`: a shear `σ² = Σ²/V²` takes `Σ²/(8πG)` from `S`, so the turn survives while something is left. `Metric.lean`
+  joins `Σ²` to the shear rates of the metric, `Σ² = ½ ∑ sᵢ²` (`shear_takes`), and proves Einstein's equations for it (`sheared_einstein`).
 * `sheared`, `sheared_freeQuantity`, **`sheared_free_iff`**: for the metric with that volume and shear rates `sᵢ/V`, Turok's free boundary condition
   (`RH.FreeBoundary.SatisfiesFreeBoundary`) at the turn holds exactly when every `sᵢ = 0`. `bounce_free`: the round bounce satisfies it.
 
 **What it teaches.** The tree's two ways out of a singularity are the boost and the rotation of one plane. A boost has no turn in it, and its universe
-freezes; a rotation has one, and its universe bounces. The torsion term does not add a scale to choose: it is the cell, and for dust it is the Compton
-size of the particle that carries the spin, `√Δ = √(3/32)/m`. So the floor is Planck's only for a particle of about `0.31` Planck masses.
+freezes; a rotation has one, and its universe bounces. The torsion term is the cell. `S` is free in general; with Popławski's coefficient and spin-½ dust of
+mass `m` the cell is `√Δ = √(3/32)/m`, about `0.31` of the particle's reduced Compton length, so it is the Planck length at about `0.31` Planck masses.
 
 **Not here.** The torsion term is put in, as in the chapter; nothing derives it from the seven negative modes of `B₂(167)`. Dust only: with radiation
-the torsion term is not `ρ²`, and the row is not this one. The equation is Friedmann's, not derived here from the Einstein–Cartan action.
+the torsion term is not `ρ²`, and the row is not this one. Popławski's own universe is closed, with an ultrarelativistic fluid; flat dust is the chapter's.
+The torsion term is a fluid in Einstein's equations here, not derived from the Einstein–Cartan action.
+
+**Where it was.** `intake/raw/plans_2026-11-16/turok_letter/claims_3.md`, rows 3.34 (the solution), 3.35 (the free boundary), 3.37 (`R(0) = 24πG M²/S`, which
+is `9/Δ`), 3.40 (the spin fluid) and 3.41 (`S_eff = S − Σ²/(3C)`), checked symbolically there; no Lean before this folder.
 -/
 
 set_option autoImplicit false
@@ -88,7 +94,7 @@ theorem rate_eq (hG : 0 < G) (hM : 0 < M) (hS : 0 < S) (t : ℝ) :
   rw [rate, (hasDerivAt_vol G M S t).deriv, vol_eq hG hM]
   field_simp; ring
 
-/-- **The solution**: `H² = (8πG/3) (M/V − S/V²)`, dust and a torsion term `−S/a⁶`. -/
+/-- **`vol` solves the torsion equation** `H² = (8πG/3) (M/V − S/V²)`, dust and a torsion term `−S/a⁶`. -/
 theorem friedmann_torsion (hG : 0 < G) (hM : 0 < M) (hS : 0 < S) (t : ℝ) :
     rate G M S t ^ 2 = 8 * π * G / 3 * (M / vol G M S t - S / vol G M S t ^ 2) := by
   have h1 := pi_pos
@@ -170,7 +176,7 @@ theorem angle_atTop (hΔ : 0 < Δ) : Tendsto (angle Δ) atTop (𝓝 0) := by
 
 /-! ## 3. The curvature -/
 
-/-- The scalar curvature `6(H' + 2H²)` of the flat universe. -/
+/-- The scalar curvature `6(H' + 2H²)` of the flat universe (the metric's own: `metric_scalar` in `Metric.lean`). -/
 def scalar (G M S t : ℝ) : ℝ := 6 * (deriv (rate G M S) t + 2 * rate G M S t ^ 2)
 
 theorem scalar_eq (hG : 0 < G) (hM : 0 < M) (hS : 0 < S) (t : ℝ) :
@@ -200,7 +206,7 @@ theorem scalar_le (hG : 0 < G) (hM : 0 < M) (hS : 0 < S) (t : ℝ) : scalar G M 
 
 /-! ## 4. The spin fluid, and shear -/
 
-/-- **Popławski's fluid**: with `S = 8πG n²/32` and dust of `n` particles of mass `m`, the cell is `3/(32 m²)`. -/
+/-- **The coefficient of Popławski's spin term**, `S = 8πG n²/32`, with cold dust of `n` particles of mass `m`: the cell is `3/(32 m²)`. -/
 theorem cell_spinFluid {m n : ℝ} (hG : 0 < G) (hm : 0 < m) (hn : 0 < n) : cell G (m * n) (8 * π * G * n ^ 2 / 32) = 3 / (32 * m ^ 2) := by
   have := pi_pos
   unfold cell; field_simp
