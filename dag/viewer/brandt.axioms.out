@@ -1,0 +1,24 @@
+-- module Theorems/Thm_RH_FillM8_Deg501_fib501.lean 929376706d6c635b
+-- module Theorems/Thm_RH_FillM8_Deg501_fr501.lean 222a53652e103436
+-- module Theorems/Thm_RH_FillM8_Deg501_hecke501.lean 879fac31d010d2ec
+-- module Theorems/Thm_RH_FillM8_Deg501_map167_501.lean c8d9dc421dbb0381
+-- module Theorems/Thm_RH_FillM8_Deg501_map167_835.lean bdc516fc403f5a84
+-- module Theorems/Thm_RH_FillM8_Map23_map23_67.lean f7db7f54004f2a14
+-- module Vendor/Whole/Dec14/OggShtuka/OggShtuka.lean a5ad45a7a2ba2ac8
+-- module Vendor/Whole/Dec24/OggTheorem/DeuringEichler.lean 31c644ac6531b577
+-- module Vendor/Whole/Nov07/Joins.lean f2d2482545293dc9
+'RH.FillM8.Map23.map23_67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BrandtJoins.join17_113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BrandtJoins.join19_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BrandtJoins.join31_211' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BrandtJoins.c17_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BrandtJoins.c19_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BrandtJoins.c31_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FillM8.Deg501.fib501' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FillM8.Deg501.hecke501' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FillM8.Deg501.fr501' depends on axioms: [propext]
+'RH.FillM8.Deg501.map167_501' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FillM8.Deg501.map167_835' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OggTheorem.oggCurves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OggShtuka.primeFactors_monsterOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 19199 MB, largest Lean process 9046 MB, 6 s compiling, done

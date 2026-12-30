@@ -69,7 +69,7 @@ SECTIONS = [
         ('codes.html', 'Codes: Hamming, Fano, Golay', 'picture', 'The codes under E₈ and the Leech lattice, word by word.'),
         ('levels.html', 'One motion: D from 2 to 36', 'picture', 'One dimension on one slider, and what every object does as it moves.'),
         ('cusp.html', 'Light and matter on the networks', 'picture', 'The special curves modulo a prime form a network, and its numbers turn up again when you count the points of a curve. Told as a story, with 58 networks built from one polynomial. The bound is a theorem at every prime.'),
-        ('brandt.html', 'Which levels map into which', 'picture', 'Exact joins between the networks at different prime levels.'),
+        ('brandt.html', 'Which levels map into which', 'picture', 'Five small networks seem to fit into bigger ones. Told as a story: one more step undoes all five, a real map goes from a prime to its multiples, and the primes whose flip moves nothing are the Monster’s.'),
         ('tower.html', 'The tower', 'picture', 'A wave of light crossing the levels of the icosian tower.'),
         ('loops.html', 'Loops: the determinant and its traces', 'picture', 'A determinant over the primes, expanded in loops.'),
         ('frey3d.html', 'The Frey curve over Spec ℤ', 'picture', 'The curve of a + b = c, one fibre for each prime, with its Frobenius checked against a published table.'),
