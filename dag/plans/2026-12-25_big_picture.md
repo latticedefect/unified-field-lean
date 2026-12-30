@@ -7548,3 +7548,12 @@ at `l = 2`.
 
 **What it says.** Read the reader's way, the clog is a boost orbit: its half turn is `∫ sech = π`, the twist of a Kerr phase over every rapidity,
 at a rapidity per place that the sheet's half turn sets. The four-dimensional field is still not written down.
+
+### 10.381 The 29th: the adelic lift from the Brandt step
+
+Tom: "why is this not already proven?", "Yes, do it here". Join 402, `RH.Physics.EigenformDictionary`, 5 theorems, standard axioms.
+
+Most of the dictionary was already there at levels 1 and 2 (`isEigenform_delta`, `isEigenform_levelTwo`). At every level, a common
+eigenvector of the commuting `T_q` inside a `T_ℓ` eigenspace is a gln eigenform (`isEigenform_of_eigenvalue`). Composed with joins 396 and
+399: every cusp mode of the level-`p` Brandt step is, up to Galois conjugation, the Hecke eigenvalue of a weight-two newform whose completed
+`L`-function is on the critical line (`brandt_adelic_every_level`). The thesis's open adelic lift runs from the Brandt operator, at every prime.

@@ -357,7 +357,7 @@ polynomial of `X₀(p)` mod `ℓ`, with `|α| = √ℓ` (`RH.Physics.frobenius_t
 (`RH.Physics.adelic_lift`, on constantterm/gln's named `EigenformSource`); its good Euler factor is the Bass pencil `1 − λu + pu²`. The photon
 factor `ζ(s)ζ(s − 1)` has its zeros on `½` and `3/2` (`photon_spine`). Join 396. Every cusp eigenvalue of that step is also a Galois conjugate of an eigenvalue of `T_ℓ` on the weight-two cusp forms of level `p`
 (`RH.Physics.brandt_galois_every_level`; the integer minimal polynomial of `T_ℓ` on the forms kills the Brandt matrix,
-`brandt_hecke_every_level`). Join 399.
+`brandt_hecke_every_level`). Join 399. At every prime level, every such eigenvalue is a Galois conjugate of the Hecke eigenvalue of a weight-two newform of level dividing `p` whose completed `L`-function has every zero on `Re s = ½` (`RH.Physics.brandt_adelic_every_level`, on constantterm/gln's `EigenformSource`). Join 402.
 
 ## Classical theorems first proved in Lean here
 

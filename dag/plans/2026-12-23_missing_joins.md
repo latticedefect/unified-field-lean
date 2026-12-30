@@ -12309,3 +12309,34 @@ the lines anticommute (rest) and `Φ = π` where they commute.
   each of the four mixed planes: the pairs `02·13` and `03·12` are one-handed to `10⁻³` and carry `2.80` each, the pair `01·23` carries `3.86`
   and its two planes close from `0.655` apart at `l = 3` to `0.226` at `l = 4`. So `41%` of the price is the product of the two sheets' fluxes and
   `59%` is in the planes that mix a short and a long direction, the short sheet's half turn carried across the long plane.
+
+## 402. The adelic lift from the Brandt step at every prime level: weight-two Hecke eigenvalues are gln eigenforms at every level, 2026-12-29
+
+Tom: "why is this not already proven?", "Yes, do it here". Lean: `Vendor/Whole/Dec29/RHPhysics/EigenformDictionary.lean`, `RH.Physics`, 5 theorems printed in
+`Chapter13Axioms.lean`, all within the standard three, no `sorry`; in `Vendor.lean`. Not checked by a second reader.
+
+**Read before building.** The dictionary was already proved at level 1 (`RH.GLnGalois.isEigenform_delta`) and level 2
+(`RH.GLnGalois.isEigenform_levelTwo`, with `exists_restrict` for `Γ₀ → Γ₁`, `heckeT_eq_smul`, `isUnit_lowerRight`), from normalised
+eigenforms (`RH.EichlerLink.IsNormalizedEigenformWt`, defined at every level). A session brief proposed before this search would have rebuilt
+it; it was withdrawn.
+
+**New.**
+- `exists_common_eigenvector`: a commuting family of endomorphisms of a finite-dimensional complex space has a common eigenvector in every
+  nonzero invariant subspace (induction on dimension; Mathlib has the simultaneous generalized eigenspaces, not this).
+- `hecke_eq_of_heckeT`: gln's `hecke` at `q` is FLT's `heckeT 2 q` over `√q`. `isUnit_lowerRight_level`: level `N`.
+- **`isEigenform_of_eigenvalue`**: every eigenvalue `λ` of `T_ℓ` on `S₂(Γ₀(N))`, `ℓ ∤ N`, is carried by a form that is a gln eigenform of level
+  `N` and trivial character with `b(ℓ) = λ/√ℓ`. No normalisation or `a₁ ≠ 0` is needed: gln's `IsEigenform` asks only for the eigen-equations
+  at `q ∤ N`.
+- **`brandt_adelic_every_level`** (on `EigenformSource`): for every prime `p` and prime `ℓ ∤ p`, every cusp eigenvalue `μ` of the supersingular
+  Hecke matrix `B(ℓ)` is a Galois conjugate of `λ = √ℓ·b(ℓ)`, `b` the eigenvalues of a normalised newform of level dividing `p` and trivial
+  character whose completed `L`-function has the four items of thesis §13.1.3 and every zero on `Re s = ½`. It composes
+  `brandt_galois_every_level` (join 399), `isEigenform_of_eigenvalue` and `adelic_lift` (join 396).
+
+**What it teaches.** Thesis chapter 13's adelic lift, which it left open, now runs from the Brandt operator itself at every prime level: each
+cusp mode of the level-`p` cavity is, up to Galois conjugation, the Hecke eigenvalue of a weight-two newform whose global `L`-function is on
+the critical line. Locally the mode is on the Ramanujan circle (Deligne, `ramanujan_every_level`), and globally its `L`-function is on the line
+(gln). Both come from one object.
+
+**Open.** The Galois stability of the spectrum of `T_ℓ` on `S₂(Γ₀(p))` (rationality of its characteristic polynomial); FLT has the algebraic
+structure it would come from (`exists_cuspForm_coeffMap_diffQExpBar_eq_qExpansion_of_mem_regularDifferentialsBar`). With it, "Galois
+conjugate" becomes "equal". `EigenformSource` stays a named hypothesis (constantterm/gln, not compiled here).
