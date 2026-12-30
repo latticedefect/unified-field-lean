@@ -14,6 +14,8 @@ Wilson's lattice of `SU(N+1)` at the coupling `β`, with the weight `e^{κ (Re U
 * **`defect_start`**, **`defect_end`**: so the box defect goes from that of `SU(N+1)` at `β` to that of `SU(N)` at `β N/(N+1)`.
 * **`small_held`**: for `SU(3)` and `0 ≤ β ≤ 33/50` there are a box and a `κ₀` such that the box has defect below `1/80` at every `κ ≥ κ₀`. It is the proved `SU(2)` box at `β ≤ 11/25`, carried over: `(2/3)(33/50) = 11/25`. For `SU(3)` itself, `κ = 0`, the tree has `3/20`.
 
+* **`small_held_two`**: for `SU(2)` the same at **every** `β`. It ends at `SU(1)`, which has nothing in it (`defect_one`). So the path in `κ` starts from a pure box at every coupling, weak ones included, and `κ₀` depends on `β`.
+
 **What it is not.** Not the gap of `SU(3)` past `3/20`. That is the end `κ = 0`, and nothing here says that the box stays small on the way there. Nor is `small_held` a gap at `κ ≥ κ₀` in every volume: the criterion from one box needs reflection positivity of the lattice with the held colour, which is not proved here.
 And the morph alone cannot forbid several equal vacua (`RH.TwoEnds.known_not_enough`): it joins every `SU(N)` to `SU(2)` in the same way, and `N ≥ 5` is known from simulations to have such a coupling (from memory).
 -/
@@ -127,9 +129,24 @@ theorem small_of_block {β : ℝ} (h : SmallBox N (β * (N / (N + 1)))) : ∃ L�
 theorem small_held {β : ℝ} (hβ : 0 ≤ β) (hβ2 : β ≤ 33 / 50) : ∃ L₀, 2 ≤ L₀ ∧ ∃ κ₀, ∀ κ, κ₀ ≤ κ → morphDefect 2 β κ L₀ < 1 / 80 :=
   small_of_block (RH.PatchWide.smallBox_wide (by positivity) (by push_cast; linarith))
 
+/-! ## All the way down: `SU(1)` -/
+
+/-- **`SU(1)` has nothing in it**: its box is pure at every coupling. -/
+theorem defect_one (β : ℝ) (L : ℕ) : boxDefect 1 β L = 0 := by
+  have h : ∀ t a b c, boxZ 1 β t a b c = 1 := fun t a b c => by
+    unfold boxZ siteZ
+    have e : ∀ U : (Fin t × Fin a × Fin b × Fin c) → Fin 4 → SUN 1, act4 (boxSh t a b c) U = 0 := fun U => by simp [act4, plaq_one_group]
+    simp [e]
+  unfold boxDefect; rw [h, h]; norm_num
+
+/-- **`SU(2)` with one colour held has a small box at every coupling.** -/
+theorem small_held_two (β : ℝ) : ∃ L₀, 2 ≤ L₀ ∧ ∃ κ₀, ∀ κ, κ₀ ≤ κ → morphDefect 1 β κ L₀ < 1 / 80 :=
+  small_of_block ⟨2, le_rfl, by rw [defect_one]; norm_num⟩
+
 end RH.ColourMorph
 
 end
 
 #print axioms RH.ColourMorph.morph_end
 #print axioms RH.ColourMorph.small_held
+#print axioms RH.ColourMorph.small_held_two

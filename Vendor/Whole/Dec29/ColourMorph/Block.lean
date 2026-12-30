@@ -174,6 +174,13 @@ theorem hold_eq_zero {g : SUN (N + 1)} (h : hold g = 0) : ∃ k : SUN N, colour 
   refine ⟨⟨A, mem_specialUnitaryGroup_iff.2 ⟨mem_unitaryGroup_iff.2 (inj ?_), by rw [← blk_det, eA]; exact h2⟩⟩, Subtype.ext eA⟩
   rw [blk_mul, ← blk_star, eA, blk_one]; exact mem_unitaryGroup_iff.1 h1
 
+/-- On `SU(1)` the plaquette function vanishes. -/
+theorem plaq_one_group (g : SUN 1) : plaq 1 g = 0 := by
+  have h := (Matrix.mem_specialUnitaryGroup_iff.1 g.2).2
+  rw [Matrix.det_fin_one] at h
+  unfold plaq
+  rw [Matrix.trace_fin_one, h]; simp
+
 end RH.ColourMorph
 
 end

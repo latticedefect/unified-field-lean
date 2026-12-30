@@ -12042,6 +12042,8 @@ Tom: "dude its fucking obvious that SU2 morphs to SU3"; "I don't know what your 
 - **`morph_start`**, `continuous_morphZ`, **`morph_end`**: with the weight `e^{κ (Re U_{last,last} − 1)}` on the links the lattice is `SU(N+1)` at `β` for `κ = 0`, moves continuously, and tends to `SU(N)` at `β N/(N+1)` as `κ → ∞`; every finite set of sites, every `β`.
 - **`small_held`**: so `SU(3)` with one colour held has a small box for `0 ≤ β ≤ 33/50`, at every `κ` from some `κ₀` on. That is the `SU(2)` box up to `11/25`, `(2/3)(33/50) = 11/25`. For `SU(3)` alone the tree has `3/20`.
 
-**What it teaches.** `SU(2)` and `SU(3)` are two ends of one path of lattices, and the end at `SU(2)` is proved four times further. This is a fourth path beside those of `dag/YM_MAP.md` §8.9, and its question is the same: does the box stay pure while the colour is let go.
+- **`small_held_two`**: for `SU(2)` with one colour held there is a small box at **every** `β`, from some `κ₀(β)` on, because that path ends at `SU(1)`, which has nothing in it (`defect_one`).
+
+**What it teaches.** `SU(2)` and `SU(3)` are two ends of one path of lattices, and the end at `SU(2)` is proved four times further. Held all the way down, the path starts from a pure box at every coupling, weak ones included; the other paths of §8.9 start with that only for the bonds (`MoveBound`) and the magnetic plaquettes. This is a fourth path beside those of `dag/YM_MAP.md` §8.9, and its question is the same: does the box stay pure while the colour is let go.
 
 **What it is not.** Not the gap of `SU(3)` past `3/20`: that is the end `κ = 0`. Not a gap in every volume at `κ ≥ κ₀`: that needs reflection positivity with the held colour, not proved here. And not an answer to §384: the same path joins every `SU(N)` to `SU(2)`, and `N ≥ 5` has a coupling with two phases (simulations, from memory), so on that path something can happen in between.

@@ -806,7 +806,8 @@ step at every `β` (`RH.TwoEnds.known_wilson`). They do not compare the two: a p
 
 **SU(3) and SU(2) are two ends of one path.** Hold one colour of the SU(N+1) lattice with a strength `κ`. At `κ = 0` it is SU(N+1) at `β`; it moves continuously, and as `κ → ∞` it becomes SU(N) at `β N/(N+1)`,
 on every finite lattice and at every `β` (`RH.ColourMorph.morph_start`, `continuous_morphZ`, `morph_end`, in [Lattice](../../Vendor/Whole/Dec29/ColourMorph/Lattice.lean)). So the proved SU(2) box carries over: SU(3)
-with one colour held hard enough has a small box for `β ≤ 33/50` (`small_held`). Letting the colour go again is the open part, so the gap of SU(3) itself stays at `3/20`.
+with one colour held hard enough has a small box for `β ≤ 33/50` (`small_held`). SU(2) with one colour held has one at every `β`
+(`small_held_two`), since that path ends at SU(1), which has nothing in it. Letting the colour go again is the open part, so the gaps themselves stay at `3/20` for SU(3) and `11/25` for SU(2).
 
 ## Classical theorems first proved in Lean here
 
