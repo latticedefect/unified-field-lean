@@ -6,6 +6,7 @@ import Vendor.Whole.Dec30.TwinLink.OneChain
 import Vendor.Whole.Dec30.TwinLink.NormPi
 import Vendor.Whole.Dec30.TwinLink.EveryPrimeTwin
 import Vendor.Whole.Dec30.TwinLink.SixthShell
+import Vendor.Whole.Dec30.TwinLink.SixthChain
 import Vendor.Whole.Dec30.TwinLink.Rungs
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
@@ -139,3 +140,6 @@ import Vendor.Whole.Dec30.TwinLink.Rungs
 #print axioms RH.TwinLink.sixth_shell_length
 #print axioms RH.TwinLink.sixth_shell_count
 #print axioms RH.TwinLink.twin_square_sixth_shell
+#print axioms RH.TwinLink.wave_sixth_shell
+#print axioms RH.TwinLink.link_fib_iff
+#print axioms RH.TwinLink.twin_chain_sixth
