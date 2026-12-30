@@ -496,6 +496,14 @@ rung but 55, where `11² ∣ L₅₅`. Rung 15 (`L₁₅ = 4 · 11 · 31`) has `
 stated the same way. The 600 icosians of squared length 2 were already in the tree as a count by reduced norm on the second shell
 of `E₈` (`RH.Connect.H4Fold.second_shell`, `120 · (1, 5, 6, 5, 1)`); `count_two` proves it again from the residues modulo 2.
 
+That the 144 copies of the 600-cell on shell 55 are also the Fibonacci number `F(12)` happens once (joins record 449). The only square
+Fibonacci numbers are 0, 1 and 144 (`RH.FibSquares.fib_isSquare_iff`, Cohn's theorem of 1964, for every index). Its moduli are the
+doubling orbit `3, 7, 47, 2207, …`, square and subtract 2: modulo each of them a Fibonacci number met again after a shift has its
+sign changed (`fib_flip`), and since each is `3` modulo `4`, `−1` is not a square there (`orbit_mod_four`, `no_square`). The count on an
+odd rung with `L_m` odd and squarefree is `120` times a square, so it is `120` times a Fibonacci number only at rung 1, the units, and
+rung 5 (`fib_rung_iff`); among the rungs with `L_m` prime, only at rung 5 (`fib_prime_rung_iff`). Rung 3, with `L₃ = 4`, has `21 = F(8)`
+copies. Lean: [FibSquares](../../Vendor/Whole/Dec30/FibSquares/).
+
 ## A regular pentagon in four connected congruent parts, and the five-fold gap
 
 A regular pentagon can be cut into four congruent connected parts, each a finite union of convex polygons: one part, the same turned by 144°, reflected, and

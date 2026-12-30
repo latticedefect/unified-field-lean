@@ -7847,3 +7847,11 @@ Tom: "Put U(3) links on the hop operator, so the electron meets light and colour
 **What it says.** Put a matrix of `U(3)` on every road of the lattice with twelve neighbours. As the cells get small the sum over the neighbours becomes Dirac's equation in a field, `∂ + iA` where there was a hop with a link (`minimal_coupling`, `potLink_back`). A quark meets the whole field; the electron, with one over the determinant for its link, meets the light in it, three times as much and with the other sign, and no colour (`quark_in_field`, `electron_in_field`). The thesis had the weak field at zero momentum since October.
 
 **What it teaches.** The hands of the electron are joined by its mass, and by Wilson's term as long as the cells are not small, not by light or colour (`links_keep_hands`). That leaves the golden plane two choices. As the electron's two hands it cannot have `3 − B₂` for the square of the electron's mass (`two_masses`), and a turn by light does not close on it round a loop (`axes_return_iff`). As the plane of the electron's phase it can be turned by light, and its energy exchanges particle and antiparticle (`energy_exchanges_charge`). Which of the two the thesis needs is open.
+
+### 10.420 The 30th: 144 stands alone
+
+Tom, after a reading of the origin document section by section: "Prove the 144 theorem". Join 449 (`RH.FibSquares`, standard axioms).
+
+**What it says.** The only square Fibonacci numbers are 0, 1 and 144 (`fib_isSquare_iff`). On the golden ladder, among the odd rungs whose Lucas number is odd and squarefree, the count of 600-cells is a Fibonacci number only at rung 1, the units, and rung 5, shell 55 with its 144 (`fib_rung_iff`).
+
+**What it teaches.** The proof runs on 3, 7, 47, 2207: start at 3, square, subtract 2. Modulo each of them a Fibonacci number comes back after a shift with its sign changed, and `−1` is not a square. The document of January had 3, 7 and 47 for its colours, its blocked modes and its thermal depth, and 144 for its closure; the first three are what keeps the fourth alone.

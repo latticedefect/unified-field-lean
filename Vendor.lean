@@ -16252,3 +16252,5 @@ import Vendor.Whole.Dec30.GoldenLadder.TwoCheck
 import Vendor.Whole.Dec30.GoldenLadder.InertTwo
 import Vendor.Whole.Dec30.GoldenLadder.RungNine
 import Vendor.Whole.Dec30.GoldenLadder.OddRungs
+import Vendor.Whole.Dec30.FibSquares.FibSquares
+import Vendor.Whole.Dec30.FibSquares.RungFive

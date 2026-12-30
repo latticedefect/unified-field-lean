@@ -13392,3 +13392,21 @@ Tom: "Put U(3) links on the hop operator, so the electron meets light and colour
 **Triviality.** `minimal_coupling` is the derivative of a product with `Σ_v v = 0` and `Σ_v vᵢvⱼ = 8δᵢⱼ`; for the cubic lattice it is Wilson's of 1974. `light_and_colour` is a cube root, `neutral` is `det U · det U⁻¹ = 1`. `clock_not_light` is about Dirac's matrices and a turn, and `energy_exchanges_charge` holds for any symmetric matrix without trace in place of `Z`: the golden plane enters both by the thesis's reading only.
 
 **Not shown.** That the electron's link is `det U⁻¹` (put in, from the thesis's law for its clock). The quarks' charges `2/3` and `−1/3`: every colour has `+1/3` here, the anti-down's charge, or baryon less lepton number. An energy of the links, so no light that moves. The limit is at a point, not of the operators or their spectra.
+
+## 449. The only square Fibonacci numbers are 0, 1 and 144, and on the golden ladder that closure is rung 5, 2026-12-30
+
+Tom: "Prove the 144 theorem", "Full Lean proof that 0, 1 and 144 are the only square Fibonacci numbers". Lean: `Vendor/Whole/Dec30/FibSquares/{FibSquares, RungFive, Axioms}.lean` (`RH.FibSquares`, 19 names printed in `Axioms.lean`, standard axioms, no `sorry`; built under `scripts/memguard.sh`; in `Vendor.lean`). Not checked by a second reader. It came out of a section-by-section reading of the origin document, whose argument for three dimensions (§1.4.3, §T.9b) cites the theorem (Cohn 1964).
+
+**What was there**, used by name: the doubling orbit `Thermo47.cheb 3` (`3, 7, 47, 2207`) and `cheb3_eq_lucas_vendored` (its members are `L(2), L(4), L(8), …`); `RH.GoldenLadder.odd_rung`, `split_of_dvd_lucas`, `lucas_sq_odd`, `rung_three`. The theorem itself was there for `n < 31` only (`Thermo47.fib_squares_upto`); a search of all the Lean on disk and of Mathlib found no full proof. From Mathlib: `Int.fib`, Cassini, the Jacobi symbol of `−1`.
+
+**Proved.**
+- **`fib_isSquare_iff`**: `F(n)` is a square exactly at `n = 0, 1, 2, 12`. **`square_fib_values`**: the values are `{0, 1, 144}`. **`square_closure`**: for `k ≥ 2`, `k²` is a Fibonacci number exactly when `k = 12`.
+- **`lucas_isSquare_iff`**: `L(n)` is a square exactly at `n = 1, 3`. **`lucas_two_mul_sq_iff`**: twice a square exactly at `n = 0, 6`.
+- The engine: `F(m + 2k) + F(m) = L(k) F(m + k)` for even `k` (`fib_step`, `lz_step`), so a shift by `2k` times an odd number changes the sign modulo `L(k)` (`fib_flip`, `lz_flip`); every member of the orbit is `3` modulo `4` (`orbit_mod_four`), so `−y²` is never a square there (`no_square`).
+- **`fib_rung_iff`**: on an odd rung of the golden ladder with `L(m)` odd and squarefree, the number of copies of the 600-cell is a Fibonacci number exactly at rungs 1 and 5. **`fib_prime_rung_iff`**: with `L(m)` prime, exactly at rung 5. `fib_rung_three`: rung 3 (`L = 4`) has `21 = F(8)` copies, so "odd" is needed.
+
+**What it teaches.** The origin document has 3, 7 and 47 as colour planes, blocked modes and thermal depth, and 144 as the closure. The first three are one orbit, and they are the moduli that prove the fourth is alone: a Fibonacci number met again after a shift comes back with its sign changed modulo `3, 7, 47, 2207, …`, and `−1` is not a square modulo any of them. The record of the seed shell calls `144 = F(12)` an accident of size; this says that on these rungs it happens once.
+
+**Triviality.** Nothing is assumed and `n` is not bounded. The mathematics is Cohn's of 1964; only moduli `L(2^s)` are used, where he has every even index prime to 3. `fib_rung_iff` is `odd_rung` with `square_fib_values`: the count is a square, and `∏ (p + 1) = 12` leaves the prime 11.
+
+**Not shown.** The odd rungs with `4 ∣ L(m)` (counts `21 y²`; computed to rung 29, only rung 3 is Fibonacci), the rungs with a repeated split prime, the even rungs. That space has three dimensions because its kissing number is 12 is a reading.
