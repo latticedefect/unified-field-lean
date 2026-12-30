@@ -319,3 +319,32 @@ Left, in order: a larger range of small `β` (`ym_gap` has `β < 0.0556` on Open
 and the statement that carries a ratio across: `ym_gap`'s `SliceRatio G β n r` (`.lake/ym_gap/YMGap/TimeDefectRoute.lean:116`) from
 `HasRatio (transfer (n+1) L β) r`, so that `UniformGap` gives `RatioBaseAt` (`dag/plans/2026-12-25_big_picture.md` §5, B2). No
 theorem takes `UniformGap` as an input yet.
+
+### 8.9 One open step under several names, and a test of it (2026-12-29)
+
+Tom: "90% of what we are doing is cnnecting two things called different name". Searched by what the statements say (a doubled box against a coarser one, or a gap carried along a path), not by name.
+
+**The same question along three paths.** Each carries a gap from a place where it is proved to Wilson's lattice, and each leaves open how much less energy the lowest excited state has than the vacuum.
+
+| open input | what is changed gradually | where the path starts | the theorem that uses it |
+|---|---|---|---|
+| `RH.MagneticPath.MagneticBound` | the coupling of the plaquettes inside a slice | a gap at every electric `β`, magnetic coupling up to `e^{−4β}/512` (`wilsonSplit_hasRatio`) | `uniformGap_of_magnetic` |
+| `MoveBound` (`Dec25/MagneticPath/BondPath.lean`) | the bonds, from the Migdal–Kadanoff lattice back to Wilson's | a gap at every `β` after `blockSteps` doublings | `one_doubling`, `doubled_gap` |
+| `RH.StateAction.LowestBound` | `β` | `β ≤ 2/5` in the statement, `11/25` in the tree | `gap_of_lowest` |
+
+Proved between the forms of the second: `moveRateAbove_iff`, `moveRateAbove_iff_rates`, `moveBoundAbove_iff_pathRate`. The two ends of the same path on boxes: `RH.SameTable.Purer`, which is ym_gap's `CompressionAt` with the Migdal–Kadanoff weight in place of a map of couplings. None is proved at a coupling where the gap is not already known.
+
+**The nearest one that is proved** is `RH.RotorGap.rotorGap2D`: two-dimensional rotors of three or more components, every `β`. The links of one direction, the others held, are rotors in one dimension less with a rotation on every bond (Durhuus and Fröhlich; ym_gap `PLAN.md`, D1). In four dimensions that is three dimensions, where rotors can order, and the theorem has no rotations on the bonds.
+
+**The test** (`compute/bond_move.c`, Monte Carlo, not a proof). The cost of a box when the bonds are moved by the share `s`; a positive slope means that moving makes the box less pure. Slopes `2M(a) − M(2a)`:
+
+| box doubled | `β` | `s = 0.2` | `0.4` | `0.7` | `1` | the whole move, `β ∫ ds` |
+|---|---|---|---|---|---|---|
+| `4 × 8³` to `8⁴` | 2.2 | −1.0 ± 0.8 | −0.9 ± 0.6 | 4.5 ± 0.8 | 11.3 ± 0.7 | about +6 |
+| `4 × 8³` to `8⁴` | 2.3 | −1.9 ± 0.9 | 0.1 ± 0.7 | 8.9 ± 0.9 | 5.9 ± 0.6 | about +7 |
+
+The own cost of this box is about 0.4 ± 0.3 at 2.2 and 2.5 at 2.3 (summed from `β = 2.0`), so it is starting to be impure there. On `2 × 4³` to `4⁴` the whole move costs about +6.5 at `β = 1.5`, where that box's own cost is about 0.1 and all four slopes measured (`s = 0.15, 0.4, 0.7, 1`) are positive; then +8.4 at 1.8 (own cost 1.3), +5.2 at 2.0 (5.9), −0.7 at 2.2 (12) and −4.0 at 2.5 (17).
+
+**What it says.** From nearly pure up to a cost of a few units, moving all the bonds makes the box much less pure, so the comparison of the two ends (`Purer`) has room there; it turns round only where the box is far from pure. That moving never helps at any point of the way is **not** supported: on the larger box the slope early in the path is zero or slightly negative, at two standard errors. So a proof should compare the two ends, or allow a loss as `MoveBound` does, and not ask for a sign at every point. Boxes as pure as the criterion asks (a cost near 1/900) are below what this test can see.
+
+**Dropped the same day.** Raising `11/25` one plaquette at a time: by hand and Python its provable bounds end near `β = 0.5` and perfect ones near 0.7. All eight links at a site at once, for gauge-invariant functions, runs out by about 0.55 (Monte Carlo of a trial function, an upper bound on what that way can give).
