@@ -11834,3 +11834,37 @@ What stands between it and `π²` is the same wiggle the closed clog has, held b
 **What it teaches, the three together.** The value at rest is the seas' share and the strength at the cut. The seas give the first and never the second. The other two do give the second: a corner gives a number outright, and it is the wrong one; gravity's pull gives a number once `f` is known, and `f` is not known. And because every charged mass is in `137.036` (`mass_counts`), no count that does not know the masses can be the reason for it: the number to explain is the one at the cut.
 
 **Triviality, and what is put in.** `least_waves` is the shortest vectors of the body-centred lattice. `one_value` is a linear equation. `mass_counts` is a difference of logarithms. Put in: for 1, the corner itself, one price for the four least waves, the electron's one unit, Planck's scale; for 2, the form and the strength of the pull; for 3, the masses, the charges, and that the seas' answers add.
+
+## 387. The rest connected: the throat over the E₈ code is the four crystals' theta function, and the stabilizer codes' Lagrangians are WittSixteen's totally singular subspaces, 2026-12-29
+
+Tom: "Connect the rest. Join throat_e8 to crystals_are_E8, SymplecticCodes to WittSixteen's Lagrangian, search the rest".
+`Vendor/Whole/Dec29/ThroatLattice/ThroatE8Theta.lean` (7 theorems) and `Vendor/Whole/Dec29/SymplecticCodes/WittJoin.lean` (4 theorems),
+standard axioms, in `Vendor.lean`; amplituhedron page §"One transform"; README milestones.
+
+**The throat and `E₈`.**
+- `RH.ThroatLattice.throat_e8` summed the throat over construction A of the Hamming code and found `Q₀⁸ + 14 Q₀⁴Q₁⁴ + Q₁⁸`.
+- The tree had `E₈`'s theta function in another model, doubled coordinates glued by the tetracode: `RH.ColourStack.crystals_are_E8`
+  (`fourSum y = θ_{E₈}(iy)`) and `crystals_axis` (`fourSum = M⁴ − M²a² + a⁴`, `M = θ₃(iy)²`, `a = θ₂(iy)²`, the mass and spin of a Kerr hole).
+- Jacobi's duplication was there too: `RH.HoleComplexTime.theta3_sq`, `theta2_sq`.
+- New: `theta3_axis`, `theta2_axis`, `cellO_eq` (the throat's halves are `θ₃`, `θ₂` at twice the width); `mass_cells`, `spin_cells`
+  (`M = E² + O²`, `a = 2EO`); **`fourSum_cells`** (`fourSum S = E⁸ + 14 E⁴O⁴ + O⁸`, the Hamming enumerator); **`throat_e8_theta`** (the throat over
+  the `E₈` code is `K⁸ θ_{E₈}(i(e^{2a} + e^{2b}))`).
+- The throat's width is the hole's time.
+
+**The stabilizer codes and WittSixteen.**
+- `RH.SymplecticCodes` had the symplectic form `ω` and Lagrangians `C × C` of self-dual codes.
+- `RH.WittSixteen.Lagr` had the quadratic form `qf U` and its polar form `bf U` over `𝔽₂`, with half-rank totally singular subspaces for an even
+  unimodular lattice (`exists_lagrangian_two`).
+- New: **`qf_hyp`**, **`bf_hyp`**: for the hyperbolic block matrix, `qf` is `x · z` and `bf` is `ω`. **`css_totally_singular`**: a self-orthogonal
+  code's CSS subspace is totally singular, not only isotropic. **`golay_totally_singular`**: the Golay Lagrangian of `𝔽₂⁴⁸` is a 24-dimensional
+  totally singular subspace, the object WittSixteen finds, here explicit.
+
+**The rest, searched by their objects.** Nothing in the tree duplicates AmplituhedronParity's own results (`two_rows`, `consecutiveFlips`, the
+dual-twistor identity (11.1)) or CodeSeam's. Both were already built on the tree by name: PositiveGeometry's `br4`, Dec28's `flips_four`,
+GrassmannCluster's `halves_D4`, LisiTriality's `tri`, OpenAI's `cA`.
+
+**What it teaches.**
+- The day's dualities are one transform, and the codes are one object read three ways.
+- The `E₈` code's throat is a theta function. Its width is a Kerr hole's complex time. Its halves are θ₃ and θ₂.
+- A self-dual code is a Lagrangian. It is also totally singular for the hyperbolic quadratic form, the even case that tells real Pauli operators
+  from `±i` ones.

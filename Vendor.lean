@@ -15716,6 +15716,7 @@ import Vendor.Whole.Dec29.ThroatLattice.ThroatDefect
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDuality
 import Vendor.Whole.Dec29.ThroatLattice.CodeDuality
 import Vendor.Whole.Dec29.ThroatLattice.CodeWalsh
+import Vendor.Whole.Dec29.ThroatLattice.ThroatE8Theta
 import Vendor.Whole.Dec29.ThroatLattice.TwoShadows
 import Vendor.Whole.Dec29.FabricDuality.Wegner
 import Vendor.Whole.Dec29.FabricDuality.Axioms
@@ -16034,6 +16035,7 @@ import Vendor.Whole.Dec29.SymplecticCodes.Steane
 import Vendor.Whole.Dec29.SymplecticCodes.Toric
 import Vendor.Whole.Dec29.SymplecticCodes.BigCell
 import Vendor.Whole.Dec29.SymplecticCodes.Axioms
+import Vendor.Whole.Dec29.SymplecticCodes.WittJoin
 import Vendor.Whole.Dec29.CircuitPrice.Gates
 import Vendor.Whole.Dec29.CircuitPrice.Pairs
 import Vendor.Whole.Dec29.CircuitPrice.Swap

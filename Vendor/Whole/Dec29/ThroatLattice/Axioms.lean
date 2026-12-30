@@ -1,3 +1,4 @@
+import Vendor.Whole.Dec29.ThroatLattice.ThroatE8Theta
 import Vendor.Whole.Dec29.ThroatLattice.ThroatLattice
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDefect
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDuality
@@ -43,3 +44,10 @@ import Vendor.Whole.Dec29.ThroatLattice.TwoShadows
 #print axioms RH.ThroatLattice.mulVec_eq_zero_iff_mem_perp
 #print axioms RH.ThroatLattice.dualSum_eq_perp
 #print axioms RH.ThroatLattice.sum_sg2_eq_walshOn
+#print axioms RH.ThroatLattice.theta3_axis
+#print axioms RH.ThroatLattice.theta2_axis
+#print axioms RH.ThroatLattice.cellO_eq
+#print axioms RH.ThroatLattice.mass_cells
+#print axioms RH.ThroatLattice.spin_cells
+#print axioms RH.ThroatLattice.fourSum_cells
+#print axioms RH.ThroatLattice.throat_e8_theta

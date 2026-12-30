@@ -1,3 +1,4 @@
+import Vendor.Whole.Dec29.SymplecticCodes.WittJoin
 import Vendor.Whole.Dec29.SymplecticCodes.Steane
 import Vendor.Whole.Dec29.SymplecticCodes.Toric
 import Vendor.Whole.Dec29.SymplecticCodes.BigCell
@@ -54,3 +55,7 @@ import Vendor.Whole.Dec29.SymplecticCodes.BigCell
 #print axioms RH.SymplecticCodes.eq_rowSpace_of_transverse
 #print axioms RH.SymplecticCodes.bigCellEquiv
 #print axioms RH.SymplecticCodes.card_bigCell
+#print axioms RH.SymplecticCodes.qf_hyp
+#print axioms RH.SymplecticCodes.bf_hyp
+#print axioms RH.SymplecticCodes.css_totally_singular
+#print axioms RH.SymplecticCodes.golay_totally_singular

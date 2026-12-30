@@ -7395,3 +7395,14 @@ Tom: "we have the corner please look serach"; "I want to know all the 3". Join 3
 **All the seas.** They bring the bound to `α ≤ 1/74` (`seas_bound`) and select nothing. But they show that every charged mass is in the number at rest (`mass_counts`).
 
 **What it says.** `137` is two things added: what the seas do, which the tree has, and light's strength at the cut. A corner can give the second and the cells' corner gives the wrong one. Gravity can give it, and then the question is how hard gravity pulls on light.
+
+### 10.367 The 29th: the rest connected
+
+Tom: "Connect the rest". Join 387.
+- `RH.ThroatLattice.throat_e8_theta`: the throat over the `E₈` code is `K⁸ θ_{E₈}(i(e^{2a} + e^{2b}))`. It is the four crystals of
+  `crystals_are_E8`, by Jacobi's duplication (`theta3_sq`, `theta2_sq`); the throat's width is a hole's time.
+- `RH.SymplecticCodes.golay_totally_singular`: the stabilizer codes' `ω` is WittSixteen's polar form, and the Golay Lagrangian is totally singular.
+- AmplituhedronParity and CodeSeam: no copies elsewhere; already built on the tree by name.
+
+On the amplituhedron page: §"One transform", the table of the day's results against the tree. README: the SU(2) duality and hard ≤ soft in
+milestone 2.

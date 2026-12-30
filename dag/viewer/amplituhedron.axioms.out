@@ -1,13 +1,17 @@
 -- module Vendor/Whole/Dec12/OpenaiErh/ConstructionE8.lean 5b0010925fe49e2e
+-- module Vendor/Whole/Dec24/WittSixteen/RankEight/Lagrangian.lean 118e85237c09ac5b
 -- module Vendor/Whole/Dec25/AbcStacking/ColourFlip.lean 410f6dfdc6e52996
+-- module Vendor/Whole/Dec25/AbcStacking/ColourHole.lean d9fb7122f2dbf33e
 -- module Vendor/Whole/Dec25/AmplituhedronABL/PluckerRelation.lean 168f6b51ad273faa
 -- module Vendor/Whole/Dec25/AmplituhedronABL/WhatItStates.lean ab3782b24f2ece46
+-- module Vendor/Whole/Dec25/HoleComplexTime/DoublingHole.lean 040f95eb5e73848b
 -- module Vendor/Whole/Dec25/PositiveGeometry/Amplituhedron.lean 447de1f9e90b42d9
 -- module Vendor/Whole/Dec25/PositiveGeometry/AssociahedronHecke.lean 59ca456d4c420b62
 -- module Vendor/Whole/Dec25/PositiveGeometry/Cosmohedron.lean 10a9553221b9473b
 -- module Vendor/Whole/Dec25/PositiveGeometry/PenroseLightCone.lean 692d77aa3f2224bb
 -- module Vendor/Whole/Dec25/PositiveGeometry/Wavefunction.lean f4ff14273eca135b
 -- module Vendor/Whole/Dec25/ToricCode/SheetHole.lean c1d8e5b19ac36810
+-- module Vendor/Whole/Dec25/ToricCode/WalshDual.lean b48fa6303dee0995
 -- module Vendor/Whole/Dec25/TwinObjects/ExchangeFails.lean 279b2d78657b82cc
 -- module Vendor/Whole/Dec25/TwinObjects/TwistForm.lean ee1c06cac9f6f864
 -- module Vendor/Whole/Dec25/YmChainJoins/FluxFourier.lean e8d99bdd2968d9c9
@@ -33,9 +37,12 @@
 -- module Vendor/Whole/Dec29/CentreDuality/SoftHard.lean 2d5f2b596d98c0c0
 -- module Vendor/Whole/Dec29/FabricDuality/Wegner.lean aa8698ba64b39a8f
 -- module Vendor/Whole/Dec29/FractalFabric/ClogLimit.lean 8e1c56c3476ef1a0
+-- module Vendor/Whole/Dec29/SymplecticCodes/WittJoin.lean 8e9c6fd21df5f509
 -- module Vendor/Whole/Dec29/ThroatLattice/CodeDuality.lean d7f042093fd03eff
+-- module Vendor/Whole/Dec29/ThroatLattice/CodeWalsh.lean 9e10dd79bfeafb10
 -- module Vendor/Whole/Dec29/ThroatLattice/ThroatDefect.lean 6e569933d98c57e1
 -- module Vendor/Whole/Dec29/ThroatLattice/ThroatDuality.lean c0435335cda6ad85
+-- module Vendor/Whole/Dec29/ThroatLattice/ThroatE8Theta.lean 8a4bea19bb7abd5a
 -- module Vendor/Whole/Dec29/ThroatLattice/ThroatLattice.lean 4ce193073fca9c19
 -- module Vendor/Whole/Dec29/ThroatLattice/TwoShadows.lean 6514c2b03141a248
 -- module Vendor/Whole/Dec29/ThroatNodes/LatticeLevels.lean 44efff3a7dbebb52
@@ -192,7 +199,18 @@
 'RH.CentreDuality.twisted_hard_le_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CentreDuality.witten' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CentreDuality.witten_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.sg2_dot_eq_codeOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.dualSum_eq_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ToricCode.walshOn_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.fourSum_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.throat_e8_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.crystals_are_E8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleComplexTime.theta3_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleComplexTime.theta2_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SymplecticCodes.bf_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SymplecticCodes.golay_totally_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WittSixteen.exists_lagrangian_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinObjects.twistedZ_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinObjects.soft_iff_free_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ClogLimit.clog_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7212 MB, largest Lean process 6552 MB, 16 s compiling, done
+memguard: lowest available 12473 MB, largest Lean process 8361 MB, 7 s compiling, done

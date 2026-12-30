@@ -13,7 +13,8 @@ MacWilliams for every code on the throat, and Wegner's duality of the fabric's �
 "Add a two-shadows section to the amplituhedron page": the seed's square and hexagonal shadows, one Fourier transform of ℤ/q (Dec29/ThroatLattice/TwoShadows). Tom 2026-12-29: "Draw the shadows.
 Picture the cubic seed casting its square and hexagonal shadows, coloured by the cells": the seed turned to look down (100) and (111), each shadow drawn exactly. Tom 2026-12-29: "Add a centre-duality section to the amplituhedron page":
 't Hooft's duality for SU(2), the 64 twist classes, electric flux as a trace (Dec29/CentreDuality). Tom 2026-12-29: "Hard ≤ soft":
-Z̄_hard ≤ Z̄_soft from the duality and S₄, and the cup square as the electric sector k = m̃_s (Dec29/CentreDuality/SoftHard). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
+Z̄_hard ≤ Z̄_soft from the duality and S₄, and the cup square as the electric sector k = m̃_s (Dec29/CentreDuality/SoftHard). Tom 2026-12-29: "search and connect": the
+dualities against the tree's earlier copies, with the joins CodeWalsh, ThroatE8Theta, WittJoin. The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py. Run from the repo root with
 /usr/bin/python3; `--axioms` asks Lean again."""
 import notepage as N
 from dec25view import need
@@ -58,6 +59,10 @@ CITED = [('Dec25/PositiveGeometry/Amplituhedron', ['posData_moment', 'finrank_of
          ('Dec25/YmChainJoins/FluxFourier', ['seamZ_eq_twistedZ', 'boxZ_eq_twistedZ', 'fluxZ_eq_fourier']), ('Dec25/ToricCode/SheetHole', ['twistedZ_eq_wordZ']),
          ('Dec25/TwinObjects/TwistForm', ['kappa_eq_q', 'hard_eq_seven_times_four']),
          ('Dec29/CentreDuality/SoftHard', ['zHard_le_zSoft', 'twisted_hard_le_soft', 'witten', 'witten_nonneg']),
+         ('Dec29/ThroatLattice/CodeWalsh', ['sg2_dot_eq_codeOn', 'dualSum_eq_perp']), ('Dec25/ToricCode/WalshDual', ['walshOn_indicator']),
+         ('Dec29/ThroatLattice/ThroatE8Theta', ['fourSum_cells', 'throat_e8_theta']), ('Dec25/AbcStacking/ColourHole', ['crystals_are_E8']),
+         ('Dec25/HoleComplexTime/DoublingHole', ['theta3_sq', 'theta2_sq']),
+         ('Dec29/SymplecticCodes/WittJoin', ['bf_hyp', 'golay_totally_singular']), ('Dec24/WittSixteen/RankEight/Lagrangian', ['exists_lagrangian_two']),
          ('Dec25/TwinObjects/ExchangeFails', ['twistedZ_symm', 'soft_iff_free_energy']), ('Dec29/FractalFabric/ClogLimit', ['clog_rate'])]
 
 BODY = r'''
@@ -218,6 +223,22 @@ BODY = r'''
   <div class="card" style="overflow-x:auto"><table class="n" id="part"></table></div>
   <div class="card" id="parf"></div>
   <p class="note">Ten vectors on the moment curve and a random C with every maximal minor positive. Row b gives the signs of ⟨Y Z₀ Z<sub>a</sub> Z<sub>b</sub> Z<sub>b+1</sub>⟩ for a = b + 2, …, 9; the last row gives the sequence ⟨Y Z₀ Z<sub>j+1</sub> Z<sub>j+2</sub> Z<sub>j+3</sub>⟩ under a = j + 3. The last button loads the point of {{row_coefficient_changes_sign}}: eight vectors, k = 1, Y = Z₁ + Z₆. There some brackets vanish (shown 0), so the step-by-step count is not defined, and the proof works at generic points nearby. The numbers are computed in this page; the theorem is the Lean.</p>
+</section>
+
+<section id="one-s">
+  <h2>One transform, and where the tree had it</h2>
+  <p class="lede">The dualities on this page are one transform seen in different places. It is the Fourier transform of ℤ/q. On ℤ/2 it is the Hadamard gate of OpenAI's tensor code. On the throat's cells it is the S law of θ₃, which is Villain's τ ↔ 1/τ. On codes it is MacWilliams, and on the fabric it is Wegner's duality. Searched by the objects themselves (formulas, types, numbers), nearly every result of these sections was already in the tree, derived another way. Where both sides compile together they are joined in Lean.</p>
+  <div class="card" style="overflow-x:auto"><table class="n">
+    <tr><th>on this page</th><th>already in the build, joined</th><th>in ym_gap (another Lean pin)</th></tr>
+    <tr><td>MacWilliams ({{macwilliams}})</td><td>the code transform of the toric code: its sign is the tensor character ({{sg2_dot_eq_codeOn}}), its dual code is the orthogonal code ({{dualSum_eq_perp}}), and the transform sends a code to it ({{walshOn_indicator}})</td><td><span class="mono">Z2Poisson.poisson</span>, <span class="mono">FlatCode</span></td></tr>
+    <tr><td>the throat over the E₈ code ({{throat_e8}})</td><td>the theta function of E₈, four coloured crystals ({{crystals_are_E8}}); with Jacobi's duplication ({{theta3_sq}}, {{theta2_sq}}) the crystals' sum is the Hamming enumerator of the two halves ({{fourSum_cells}}), so the throat is K⁸ θ<sub>E₈</sub>(i(e<sup>2a</sup> + e<sup>2b</sup>)) ({{throat_e8_theta}})</td><td>—</td></tr>
+    <tr><td>Kramers–Wannier on the cells ({{kramers_wannier}})</td><td>—</td><td><span class="mono">ZNDuality.villain_dual</span>, <span class="mono">WilsonVillain.villain_two_dual</span></td></tr>
+    <tr><td>Wegner on the fabric ({{wegner}}, {{self_dual_coupling}})</td><td>—</td><td>Yamaguchi's Theorem 2 on the ℤ/2 four-torus, <span class="mono">ZNDuality.duality_two_torus</span>, <span class="mono">wilson_two_selfDual</span>; <span class="mono">Z2Vacua</span></td></tr>
+    <tr><td>the two shadows' 1/(1 + √q) ({{potts_fixed}})</td><td>—</td><td>the self-dual weight w<sub>P</sub> = 1 + √N δ₀, <span class="mono">ZNDuality.F_wP</span>; <span class="mono">DiagonalBisector.selfDual_three</span></td></tr>
+    <tr><td>the seam and the box's electric flux of SU(2)</td><td>the tree's own, by a translation ({{seamZ_eq_twistedZ}}, {{fluxZ_eq_fourier}}); the copies are deleted</td><td>the duality at m<sub>s</sub> = 0, <span class="mono">JointFlux.joint_nonneg</span></td></tr>
+    <tr><td>the Golay code's Lagrangian of 𝔽₂⁴⁸</td><td>its symplectic form is the polar form of the hyperbolic quadratic form ({{bf_hyp}}), and the Lagrangian is totally singular ({{golay_totally_singular}}), the object WittSixteen finds for an even unimodular lattice ({{exists_lagrangian_two}})</td><td>—</td></tr>
+  </table></div>
+  <p class="note">Two results here are new: SU(2)'s duality with the magnetic twist in the slices ({{duality}}), and hard ≤ soft ({{twisted_hard_le_soft}}). Those in the ym_gap column are on another pin and are not in this build, so they are named, not linked.</p>
 </section>
 
 <section id="open-s">
@@ -503,7 +524,7 @@ def main():
     need(ASS, '∑ F ∈ faces (n + 1), (q - 1) ^ F.dim = ∫ θ in (0 : ℝ)..π, rotEnergy q θ ^ n * haar θ')
     code = {'__TNN__': N.block(AMP, 'def TNN'), '__POS__': N.block(AMP, 'def PosData'), '__AMP__': N.block(AMP, 'def amplituhedron'), '__CUTS__': N.block(WAV, 'def cuts'), '__PSI__': N.block(WAV, 'def psi').split('\n  termination_by')[0],
             '__AMPL__': N.block(WAV, 'def amp '), '__COS__': N.block(COS, 'def cosmohedron')}
-    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('thr-s', 'The throat over a lattice'), ('dual-s', 'The duality'), ('fab-s', 'The duality on the fabric'), ('cen-s', 'The duality of SU(2)'), ('sha-s', 'The two shadows'), ('par-s', 'Two parities'), ('open-s', 'What is missing'),
+    N.build('amplituhedron', 'The amplituhedron and its relatives', CITED, BODY, SCRIPT, [('def-s', 'The amplituhedron'), ('poly-s', 'A polygon'), ('wave-s', 'The wavefunction'), ('cos-s', 'The cosmohedron'), ('ass-s', 'Counting faces'), ('code-s', 'The binary code'), ('glue-s', 'Gluing two legs'), ('cdef-s', 'The defect under a code'), ('thr-s', 'The throat over a lattice'), ('dual-s', 'The duality'), ('fab-s', 'The duality on the fabric'), ('cen-s', 'The duality of SU(2)'), ('sha-s', 'The two shadows'), ('par-s', 'Two parities'), ('one-s', 'One transform'), ('open-s', 'What is missing'),
             ('thm-s', 'The theorems')], code)
 
 

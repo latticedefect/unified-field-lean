@@ -26,6 +26,9 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
    principle since Osterwalder and Seiler (1978); here one is checked by machine, uniform in the volume, with its constants. Weak coupling and the
    continuum, which the Millennium problem asks for, are open. In two dimensions the gap holds at every coupling (`RH.TwoDTransfer.uniformGap2D`). At
    weak coupling, on a fixed twisted torus with one unit of 't Hooft flux, SU(2) has one gap for every long side (`RH.TwistedTorus.twisted_torus_gap`).
+   On every torus `(ℤ/L)⁴`, `L ≥ 2`, at every `β ≥ 0`, SU(2)'s electric flux is a trace in the space of states twisted by the magnetic flux:
+   `∑_{m_t} (−1)^{k·m_t} Z[m_s, m_t] ≥ 0` for each of the 64 't Hooft twists, in every slicing (`RH.CentreDuality.duality`, `dualityAll`), and with it the
+   hard twists weigh no more than the soft ones on average (`RH.CentreDuality.twisted_hard_le_soft`).
    At strong coupling the lightest glueball weighs four links for every SU(N), and the confining string one quark link per unit of length, from both
    sides, with one `β₀` for every `N ≥ 3` (`RH.ClosedLine.FullStep.mass_four_links`, `RH.ColourClimb.string_two_sides`, `tension_all_N`). From every
    coupling the blocked SU(2) theory has a gap, an area law for the flux and an area law between two static charges (`RH.WeakCoupling.mk_uniformGapW`,
@@ -187,7 +190,8 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      `|Γ(n/4 + it/2)|²`, its gap is the strip `n/2`, and it is the sum of its residues (`RH.ThroatNodes.throatN_spectral_exp`, `gap_eq_strip`,
      `throat_is_residue_sum`); over the even unimodular lattices of rank 24 the throat is smallest exactly at Leech, the one rootless lattice by the
      tree's Niemeier theorem (`RH.ThroatNodes.leech_throat_lt_code`, `lat_throat_minimal_iff_leech`, `conway_leech`); the modular `S` law acts on the
-     throat's cells as the Hadamard transform, Kramers–Wannier duality (`RH.ThroatLattice.cell_hadamard`);
+     throat's cells as the Hadamard transform, Kramers–Wannier duality (`RH.ThroatLattice.cell_hadamard`, ym_gap's Villain `τ ↔ 1/τ`); over the `E₈`
+     code the throat is the theta function of `E₈`, the four coloured crystals at the time `e^{2a} + e^{2b}` (`RH.ThroatLattice.throat_e8_theta`);
    - the price of a qubit circuit, in the prices of the proof of the Riemann hypothesis: one-qubit gates are free, a two-qubit gate costs at most one
      wire, and `m` disjoint Bell pairs cost exactly `m` wires (`RH.CircuitPrice.price_layer_le`, `price_two_le`, `RH.CircuitPrice.Pairs.price_bells`);
    - OpenAI's and Alpöge's proofs charge the same price: the width of OpenAI's flat tensors is Alpöge's `w844658` (`RH.PictureJoins.width_eq_w844658`);
