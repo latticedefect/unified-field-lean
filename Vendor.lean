@@ -16196,6 +16196,8 @@ import Vendor.Whole.Dec30.BrandtCommute.EigenformEveryLevel
 import Vendor.Whole.Dec30.BrandtCommute.LocalRH
 import Vendor.Whole.Dec30.HeatPull.HeatPull
 import Vendor.Whole.Dec30.HeatPull.Axioms
+import Vendor.Whole.Dec30.LatticeHP.LatticeHP
+import Vendor.Whole.Dec30.LatticeHP.Axioms
 import Vendor.Whole.Dec30.BrandtCommute.Axioms
 import Vendor.Whole.Dec30.MeasurementFrobenius.Readout
 import Vendor.Whole.Dec30.MeasurementFrobenius.MeasurementFrobenius
