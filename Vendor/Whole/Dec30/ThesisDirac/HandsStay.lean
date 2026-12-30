@@ -27,7 +27,7 @@ difference between the two.
 **Put in, still:**
 that the electron moves by Dirac's hop, and that its `γ⁵` is matched to the golden plane's `Z` once, before the flow, and not again after it (another match would do for the turned hands as well, `gold_eq` has nothing against it);
 that the network sits inside every cell of the lattice, for which the tree has no reason;
-that the hop has no Wilson term: with one it does not keep the hands, without one it has further waves of energy zero (`zeros_of_hop`), and for weights that do not tend to 1 the term does not go away as the cells get small;
+that the hop has no Wilson term: with one it does not keep the hands, without one it has further waves of energy zero (`zeros_of_hop`), and for weights that do not tend to 1 the term does not go away as the cells get small (what the gap needs is less: a Wilson term of the sign of the mass leaves it, `WilsonGap.lean`);
 that a flow gives a bond a number: a link of light has a phase, and the turn that the thesis gives to it does move `Z` (`link_turns`), so that round a loop with light in it `Z` comes back only for `det U = ±1` (`axes_return_iff`).
 The energies of `lattice_gap` are real if the weight of a bond is the same both ways.
 
