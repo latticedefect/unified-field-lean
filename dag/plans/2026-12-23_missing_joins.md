@@ -14525,3 +14525,19 @@ Tom: "Flow at 197 / I follow the electron's line under the Ricci flow, from your
 **Put in.** Ollivier's curvature without idleness, with the distances of the starting graph; the walk, each row divided by its sum; `3 − λ` as the bare mass; the electron as this line; that the links carry it (they exist, and nothing here makes them); the steps at the sites and the phases, with no equation for either. That a mass of the place is gravity is a reading.
 
 **Not shown.** The flow after the first step; the counts at a fixed total, with the slope `−1/9`; what happens to the fifteen other waves on the links.
+
+## 514. Kuznetsov's second term against the Coxeter middles, and the terms at 3 and 5 that read them, 2026-12-30
+
+Tom: "wire the second Kuznetsov term against the middles". Lean: `Vendor/Whole/Dec30/TwinLink/KuznetsovTerms.lean` (`RH.TwinLink`, 11 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue).
+
+**What was there**, used by name. The Kloosterman sum `P2MW.S_WeilStepanov_weil_stepanov.Salt.Weil.kloosterman` (over the units of `ZMod c`, Mathlib's `ZMod.stdAddChar`; the WeilStepanov solution file). Join 436: `twin_phase` (the first term, `c = 1`, phase `−2π/K`), `wave_twin_link`. Join 512: `root_mem_powers_iff`. Join 508: `twin_middle_coxeter`, `rung_middle_class`, `IdentityMiddle`, `PentagramMiddle`, `ReverseMiddle`. Join 497: `twin_middle_turn`. Join 431: `cos_72`. Searched for the second term in the Lean: only the first term was there (`twin_phase`, `twin_first_term_tilt`); `compute/pair_primes_2026-12-29/` sums the Kloosterman terms numerically.
+
+**What is here.** Kuznetsov's Kloosterman side at `(p, p + 2)` is `Σ_c S(p, p + 2; c)/c · J(4π√(p(p + 2))/c)`.
+- **`kloost_two`**: the second term's weight is `S(p, p + 2; 2) = 1` at every twin pair. **`second_phase`**: its argument `2π√(K² − 1)` stands within `π/(2K³)` below `2πK − π/K`, phase `−π/K`, half the first term's. **`second_roots`**: against the Coxeter element's 30th roots and the fifth turn, its powers reach exactly what the first term's reach.
+- **`kloost_three`**: `S(p, p + 2; 3) = 2` when `3 ∣ K`.
+- **`kloost_five_identity`**: `S(p, p + 2; 5) = 1 + φ = φ²` at an identity middle. **`kloost_five_pentagram`**: `2(φ − 1) = 2/φ` at a pentagram middle or its reverse.
+- **`kuznetsov_terms_chain`**: for every table wave, the twin link with the terms at `c = 2, 3, 5` at every twin pair past `(5, 7)`; on the ladder rung 7 at `φ²`, rungs at `m ≡ 5 (mod 8)` (5, 13) at `2/φ`.
+
+**What it teaches.** The second Kuznetsov term carries no new information about the Coxeter middles: same-parity primes give it weight `+1`, and its phase `−π/K` is the square root of the first term's turn, which meets the Coxeter element's roots of unity exactly as the first does. The middle enters the Kuznetsov weights at the other primes of the Coxeter number `30 = 2 · 3 · 5`. At `c = 3` the weight is `2`, its largest value, because every twin middle carries the 3 of the hexagon. At `c = 5` the weight is a golden number fixed by the middle: `2 + (ζ + ζ̄) = 2 + 2 cos 72° = φ²` where the Coxeter power at the middle is the identity, and `2 (ζ + ζ̄) = 4 cos 72° = 2/φ` where it is a pentagram turn, with `ζ + ζ̄ = φ − 1` the value of E8's golden element on the icosians. So the first two terms carry the phase, and the term at 5 carries the middle, as the golden element's value: rung 7 (`K = 30`) weighs `φ²`, rungs 5 and 13 weigh `2/φ`.
+
+**Triviality.** The Kloosterman sums at `c = 2, 3, 5` are finite sums over the units evaluated term by term; `second_phase` halves `twin_phase`; `second_roots` is `root_mem_powers_iff` at `2K`. The content is the reading: the second term's phase sees the middles as the first does, and the middle enters the weights at `c = 5` as `φ²` against `2/φ`.

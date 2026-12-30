@@ -8315,3 +8315,9 @@ Tom: "Flow at 197". Join 513 (`RH.ThesisDirac`, 471 theorems in the folder, stan
 **What it says.** Tom's audit of 2 October has the first order: the flow turns the electron's line, with the slope `−2/45`. For one step it is now exact (`electron_bends`): for every size `h` below 1 the bare mass lies between `5 + 2h/45 − h²/50` and `5 + 2h/45` (`bare_mass_grows`). At rest the curvature changes how fast the electron turns and not how fast it shrinks (`clock_angle`, `electron_clock_slope`). And if the curvature changes from place to place, the electron leaks into the other waves unless the links carry it (`electron_leaks`); carried, it sees the curvature as a mass of the place and nothing else (`electron_carried`), and light sees nothing (`light_straight`).
 
 **What it teaches.** The question that stayed open at 167, why the hands should be matched only once, does not come up in the one operator, where the spinor stands beside the network. There the electron's line has to be matched again wherever the curvature changes, and that costs no mass. That the links do it is put in.
+
+### 10.483 The 30th: Kuznetsov's second term against the middles
+
+Tom: "wire the second Kuznetsov term against the middles". Join 514 (`RH.TwinLink`, 11 theorems, standard axioms).
+
+**What it says.** At a twin pair the second Kuznetsov term (`c = 2`) has weight `S(p, p + 2; 2) = 1` and phase `−π/K`, half the first term's (`kloost_two`, `second_phase`); its powers meet the Coxeter element's 30th roots exactly as the first term's do (`second_roots`). The middle shows at the other primes of 30: `S(·; 3) = 2` (`kloost_three`), and `S(·; 5) = φ²` at an identity middle, `2/φ` at a pentagram middle (`kloost_five_identity`, `kloost_five_pentagram`). On the ladder rung 7 weighs `φ²`, rungs 5 and 13 `2/φ` (`kuznetsov_terms_chain`).
