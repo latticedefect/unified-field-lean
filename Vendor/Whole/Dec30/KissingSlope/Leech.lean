@@ -188,37 +188,11 @@ theorem sqrt_two' : Real.sqrt (2 * ((1 : ℕ) : ℝ)) = Real.sqrt 2 := by norm_n
 
 /-! ## 3. Shell sums -/
 
-/-- A shell indicator summed over a lattice counts the shell. -/
+/-- A shell indicator summed over a lattice counts the shell (`tsum_shell_ncard`, with `r_L(m)`). -/
 theorem tsum_shell (L : Submodule ℤ ℝ²⁴) [DiscreteTopology L] (m : ℕ) (c : ℂ) :
     ∑' v : L, (if ‖(v : ℝ²⁴)‖ ^ 2 = 2 * m then c else 0) = (RH.PlaneJoins.rR L m : ℂ) * c := by
-  classical
-  set S : Set ℝ²⁴ := {v : ℝ²⁴ | v ∈ L ∧ ‖v‖ ^ 2 = (2 : ℝ) * m} with hS
-  have hfin : S.Finite := SPPort.SpherePacking.Dim24.Uniqueness.RigidityClassify.finite_thetaShell L m
-  set T : Set L := {v : L | ‖(v : ℝ²⁴)‖ ^ 2 = 2 * m} with hT
-  have himg : ((↑) : L → ℝ²⁴) '' T = S := by
-    ext y
-    constructor
-    · rintro ⟨v, hv, rfl⟩; exact ⟨v.2, hv⟩
-    · rintro ⟨hy, hy2⟩; exact ⟨⟨y, hy⟩, hy2, rfl⟩
-  have hTfin : T.Finite := Set.Finite.of_finite_image (himg ▸ hfin) Subtype.val_injective.injOn
-  have hout : ∀ v ∉ hTfin.toFinset, (if ‖(v : ℝ²⁴)‖ ^ 2 = 2 * m then c else 0) = 0 := fun v hv =>
-    if_neg fun h => hv ((Set.Finite.mem_toFinset hTfin).2 h)
-  have hin : ∀ v ∈ hTfin.toFinset, (if ‖(v : ℝ²⁴)‖ ^ 2 = 2 * m then c else 0) = c := fun v hv =>
-    if_pos ((Set.Finite.mem_toFinset hTfin).1 hv)
-  rw [tsum_eq_sum hout, Finset.sum_congr rfl hin, Finset.sum_const, nsmul_eq_mul]
-  congr 1
-  have hcard : hTfin.toFinset.card = RH.PlaneJoins.rR L m := by
-    rw [RH.PlaneJoins.rR, ← Set.ncard_eq_toFinset_card T hTfin]
-    show T.ncard = S.ncard
-    rw [← himg, Set.ncard_image_of_injective _ Subtype.val_injective]
-  exact_mod_cast hcard
-
-/-- The origin, summed over a lattice. -/
-theorem tsum_origin (L : Submodule ℤ ℝ²⁴) (c : ℂ) :
-    ∑' v : L, (if (v : ℝ²⁴) = 0 then c else 0) = c := by
-  classical
-  simp_rw [Submodule.coe_eq_zero]
-  exact tsum_ite_eq (0 : L) (fun _ => c)
+  rw [tsum_shell_ncard L (2 * m) c (SPPort.SpherePacking.Dim24.Uniqueness.RigidityClassify.finite_thetaShell L m)]
+  rfl
 
 theorem summable_shell (L : Submodule ℤ ℝ²⁴) [DiscreteTopology L] (m : ℕ) (c : ℂ) :
     Summable fun v : L => (if ‖(v : ℝ²⁴)‖ ^ 2 = 2 * m then c else 0) := by
@@ -230,13 +204,6 @@ theorem summable_shell (L : Submodule ℤ ℝ²⁴) [DiscreteTopology L] (m : �
   exact summable_of_ne_finset_zero (s := hTfin.toFinset) fun v hv => by
     rw [Set.Finite.mem_toFinset] at hv
     exact if_neg hv
-
-theorem summable_origin (L : Submodule ℤ ℝ²⁴) (c : ℂ) :
-    Summable fun v : L => (if (v : ℝ²⁴) = 0 then c else 0) := by
-  classical
-  exact summable_of_ne_finset_zero (s := {0}) fun v hv => by
-    rw [Finset.mem_singleton] at hv
-    rw [if_neg (by simpa using hv)]
 
 /-- A sum over the dual of a self-dual lattice is a sum over the lattice. -/
 theorem tsum_dual_eq (L : Submodule ℤ ℝ²⁴) (h : SPPort.SchwartzMap.dualLattice (d := 24) L = L) (g : ℝ²⁴ → ℂ) :

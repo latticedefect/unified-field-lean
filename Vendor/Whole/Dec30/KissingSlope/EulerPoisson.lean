@@ -125,4 +125,42 @@ theorem euler_poisson (Λ : Submodule ℤ (EuclideanSpace ℝ (Fin d))) [Discret
   rw [hP, tsum_congr hexp, tsum_neg]
   ring
 
+/-! ## Lattice sums of indicators, in every dimension -/
+
+/-- The origin, summed over a lattice. -/
+theorem tsum_origin (L : Submodule ℤ (EuclideanSpace ℝ (Fin d))) (c : ℂ) :
+    ∑' v : L, (if (v : EuclideanSpace ℝ (Fin d)) = 0 then c else 0) = c := by
+  classical
+  simp_rw [Submodule.coe_eq_zero]
+  exact tsum_ite_eq (0 : L) (fun _ => c)
+
+theorem summable_origin (L : Submodule ℤ (EuclideanSpace ℝ (Fin d))) (c : ℂ) :
+    Summable fun v : L => (if (v : EuclideanSpace ℝ (Fin d)) = 0 then c else 0) := by
+  classical
+  exact summable_of_ne_finset_zero (s := {0}) fun v hv => by
+    rw [Finset.mem_singleton] at hv
+    rw [if_neg (by simpa using hv)]
+
+/-- A finite shell `‖v‖² = a` of a lattice, summed: its number of vectors times the constant. -/
+theorem tsum_shell_ncard (L : Submodule ℤ (EuclideanSpace ℝ (Fin d))) (a : ℝ) (c : ℂ)
+    (hfin : {v : EuclideanSpace ℝ (Fin d) | v ∈ L ∧ ‖v‖ ^ 2 = a}.Finite) :
+    ∑' v : L, (if ‖(v : EuclideanSpace ℝ (Fin d))‖ ^ 2 = a then c else 0) =
+      ({v : EuclideanSpace ℝ (Fin d) | v ∈ L ∧ ‖v‖ ^ 2 = a}.ncard : ℂ) * c := by
+  classical
+  set T : Set L := {v : L | ‖(v : EuclideanSpace ℝ (Fin d))‖ ^ 2 = a} with hT
+  have himg : ((↑) : L → EuclideanSpace ℝ (Fin d)) '' T =
+      {v : EuclideanSpace ℝ (Fin d) | v ∈ L ∧ ‖v‖ ^ 2 = a} := by
+    ext y
+    constructor
+    · rintro ⟨v, hv, rfl⟩; exact ⟨v.2, hv⟩
+    · rintro ⟨hy, hy2⟩; exact ⟨⟨y, hy⟩, hy2, rfl⟩
+  have hTfin : T.Finite := Set.Finite.of_finite_image (himg ▸ hfin) Subtype.val_injective.injOn
+  have hout : ∀ v ∉ hTfin.toFinset, (if ‖(v : EuclideanSpace ℝ (Fin d))‖ ^ 2 = a then c else 0) = 0 := fun v hv =>
+    if_neg fun h => hv ((Set.Finite.mem_toFinset hTfin).2 h)
+  have hin : ∀ v ∈ hTfin.toFinset, (if ‖(v : EuclideanSpace ℝ (Fin d))‖ ^ 2 = a then c else 0) = c := fun v hv =>
+    if_pos ((Set.Finite.mem_toFinset hTfin).1 hv)
+  rw [tsum_eq_sum hout, Finset.sum_congr rfl hin, Finset.sum_const, nsmul_eq_mul]
+  congr 1
+  rw [← Set.ncard_eq_toFinset_card T hTfin, ← himg, Set.ncard_image_of_injective _ Subtype.val_injective]
+
 end RH.KissingSlope

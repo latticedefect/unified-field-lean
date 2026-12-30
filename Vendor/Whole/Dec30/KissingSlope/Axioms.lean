@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec30.KissingSlope.DilationCharge
+import Vendor.Whole.Dec30.KissingSlope.E8Slope
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/KissingSlope/` and the main statements of the four
 ported files (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
@@ -10,6 +10,9 @@ ported files (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 #print axioms RH.KissingSlope.lineDeriv_smulLeft_inner
 #print axioms RH.KissingSlope.fourier_euler_apply
 #print axioms RH.KissingSlope.euler_poisson
+#print axioms RH.KissingSlope.tsum_origin
+#print axioms RH.KissingSlope.summable_origin
+#print axioms RH.KissingSlope.tsum_shell_ncard
 #print axioms RH.KissingSlope.axisVec_eq
 #print axioms RH.KissingSlope.norm_axisVec
 #print axioms RH.KissingSlope.euler_radial
@@ -36,9 +39,7 @@ ported files (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 #print axioms RH.KissingSlope.sqrt_two_mul_two
 #print axioms RH.KissingSlope.sqrt_two'
 #print axioms RH.KissingSlope.tsum_shell
-#print axioms RH.KissingSlope.tsum_origin
 #print axioms RH.KissingSlope.summable_shell
-#print axioms RH.KissingSlope.summable_origin
 #print axioms RH.KissingSlope.tsum_dual_eq
 #print axioms RH.KissingSlope.fhatRadial_differentiableAt
 #print axioms RH.KissingSlope.fhatRadial_deriv_two
@@ -89,6 +90,29 @@ ported files (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 #print axioms RH.KissingSlope.slope_via_even_part
 #print axioms RH.KissingSlope.aRadial_slope_value
 #print axioms RH.KissingSlope.bRadial_slope_value
+#print axioms RH.KissingSlope.euler_origin
+#print axioms RH.KissingSlope.euler_eq_zero_of_isLocalExtr
+#print axioms RH.KissingSlope.euler_of_profile
+#print axioms RH.KissingSlope.g_e8_zero
+#print axioms RH.KissingSlope.fourier_g_origin
+#print axioms RH.KissingSlope.tsum_e8_shell
+#print axioms RH.KissingSlope.tsum_e8_g
+#print axioms RH.KissingSlope.tsum_e8_fourier_g
+#print axioms RH.KissingSlope.fourier_g_e8_zero
+#print axioms RH.KissingSlope.euler_g
+#print axioms RH.KissingSlope.e8_euler_term
+#print axioms RH.KissingSlope.e8_dual_term
+#print axioms RH.KissingSlope.e8_euler
+#print axioms RH.KissingSlope.gRadial_slope
+#print axioms RH.KissingSlope.euler_g_contact
+#print axioms RH.KissingSlope.kissing_slope_eight
+#print axioms RH.KissingSlope.fourier_g_apply
+#print axioms RH.KissingSlope.exists_e8_contact
+#print axioms RH.KissingSlope.fhatRadial8_slope
+#print axioms RH.KissingSlope.gRadial_deriv_split
+#print axioms RH.KissingSlope.fhatRadial8_deriv_split
+#print axioms RH.KissingSlope.aRadial8_slope_value
+#print axioms RH.KissingSlope.bRadial8_slope_value
 #print axioms SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul
 #print axioms SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt
 #print axioms SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul

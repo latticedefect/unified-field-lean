@@ -8397,3 +8397,11 @@ Tom: "go after the parity input over ℤ". Join 527 (`RH.TwinPrime.parity_input_
 Tom: "chirality to abc stacking". Join 528 (`RH.TwinLink`, 9 theorems, standard axioms).
 
 **What it says.** E8's Coxeter element is `C¹⁵ · C¹⁰ · C⁶`; its three-fold screw `C¹⁰ = x ↦ x ω⁴` is the `ABC` stack, with positions `1, C¹⁰, C²⁰` (`coxeter_three_factors`, `stack_readings`). Every twin pair stacks its lower twin at `C`, its middle at `A`, its upper twin at `B`, the `ABC` order of the time crystal's positively spinning hole (`twin_stack`, `twin_stack_hand`). The twin mirror keeps the stack and swaps the pentagram hand (`mirror_stack_pentagram`): the twin chain's chirality is pentagonal (`chiral_stack_chain`).
+
+### 10.494 The 30th: the E₈ slope
+
+Tom: "we don't have this?". Join 529 (`RH.KissingSlope`, `E8Slope.lean`, 23 theorems).
+
+**What it says.** On `E₈`, Viazovska's `g` and its transform vanish at every nonzero vector, only the 240 contacts carry dilation, and Euler–Poisson gives `240 · 4 g_u′(2) = −8`: `g_u′(2) = −1/120`, each contact `−1/30`, `240 · √2 · g′(√2) = −8` (`kissing_slope_eight`).
+
+**What it teaches.** The kissing law `N · r f′(r) = −d` holds in dimension 8 as in 24: the slope at the first zero is the dimension shared over the contacts, `−1/30 = B₄` per contact on `E₈`. The eigenfunctions split as in 24: `a_u′(2) = 36i/π`, `b_u′(2) = −πi`.
