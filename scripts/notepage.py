@@ -89,7 +89,14 @@ def build(name, title, cited, body, script, anchors, code):
 # the pages told as stories (physicsview.py, flowview.py, ...): prose at reading width, the pictures between its paragraphs, everything else in folds
 STORY = r'''<style>.story{max-width:760px;font-size:17px;line-height:1.65} .story p{margin:0 0 14px} .fig{margin:18px 0 26px} .fig .chart{margin:0} .cap2{font-size:14px;color:var(--muted);max-width:760px;margin:8px 0 0}
 .btn.sm{padding:3px 10px;font-size:13.5px} .btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)} .fig .controls{align-items:center;gap:8px 12px} details.card{margin-top:12px} details.card>summary{cursor:pointer;font-weight:600}
+#bar{position:sticky;top:46px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 20px;font-size:15px} #bar b{font-variant-numeric:tabular-nums}
 @media (max-width:820px){.story{font-size:16px}}</style>
+'''
+# what their pictures share: an SVG into an element, a number without trailing zeros, a label, a polyline, a colour of the page
+STORY_JS = r'''
+const svg = (id, w, h, aria, s) => { $(id).innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${s}</svg>`; }, num = (v, d = 2) => String(+v.toFixed(d)).replace('-', '−'), css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const txt = (x, y, t, o = '') => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="12" fill="var(--muted)" ${o}>${t}</text>`, line = (pts, sx, sy) => pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join('');
+const kv = (id, rows) => { $(id).innerHTML = rows.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join(''); };
 '''
 
 

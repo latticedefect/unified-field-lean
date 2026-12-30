@@ -7,66 +7,110 @@
 <style>
 :root{
   --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
-  --accent:#2a5bd7; --photon:#b7791f; --photon-bg:#fff7e3; --matter:#2a78d6; --band:rgba(194,65,12,.10); --edge:#b9bcc3;
-  --hi:#e34948; --mid:#f0efec; --lo:#2a78d6;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
-    --accent:#7aa2ff; --photon:#f2c35b; --photon-bg:#33290f; --matter:#3987e5; --band:rgba(255,155,106,.12); --edge:#4a4f57;
-    --hi:#e66767; --mid:#383835; --lo:#3987e5;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
   }
 }
 :root[data-theme="dark"]{
   --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
-  --accent:#7aa2ff; --photon:#f2c35b; --photon-bg:#33290f; --matter:#3987e5; --band:rgba(255,155,106,.12); --edge:#4a4f57;
-  --hi:#e66767; --mid:#383835; --lo:#3987e5;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:8px 16px;background:var(--panel);
-  border-bottom:1px solid var(--line)}
-header h1{font-size:16px;margin:0;white-space:nowrap}
-header nav{display:flex;gap:2px} header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
 header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
 header nav a:hover{background:var(--soft);text-decoration:none}
-header details{position:relative} header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;
-  border:1px solid var(--line);border-radius:6px;white-space:nowrap}
-header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);
-  border:1px solid var(--line);border-radius:8px;padding:6px;min-width:200px}
-main{max-width:1180px;margin:0 auto;padding:16px}
-section{margin:22px 0} h2{font-size:18px;margin:0 0 8px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
-.muted{color:var(--muted)} .mono{font-family:var(--mono);font-size:13px}
-.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start} .grow{flex:1;min-width:280px}
-button,select{font:13px var(--sans);padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--soft);
-  color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--accent)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
-.kv b{font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:14px} td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right}
-th:first-child,td:first-child{text-align:left}
-svg{display:block;width:100%;height:auto;touch-action:manipulation}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
-.note{font-size:13px;color:var(--muted)}
-</style>
-<style>
-.bx{cursor:pointer} .bx rect{fill:var(--panel);stroke:var(--line);stroke-width:1.2} .bx:hover rect{stroke:var(--accent);stroke-width:2}
-.bx text{fill:var(--ink);font:13px var(--sans)} .bx text.s{fill:var(--muted);font-size:11px}
-.bx.gauge rect{stroke:var(--matter)} .bx.hole rect{stroke:var(--photon)} .bx.zeta rect{stroke:var(--hi)}
-.ar{stroke:var(--muted);stroke-width:1.4;fill:none} .al{fill:var(--muted);font:11px var(--sans)}
-#tip{position:fixed;z-index:20;display:none;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:8px;
-  padding:8px 10px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.18);pointer-events:none}
-#tip code,.st code{font-family:var(--mono);font-size:12px}
-.ok{color:#2f7d4f} .bad{color:var(--hi)}
-.st td,.st th{text-align:left;vertical-align:top} .st td:first-child,.st td:last-child,.st th:last-child{white-space:nowrap}
-.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0;font-size:13px}
-input[type=range]{width:200px}
-.reading{border-left:3px solid var(--photon);padding-left:10px}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
 </style>
 <style id="vnav-css">
 .vnav{position:fixed;z-index:80}
@@ -98,473 +142,269 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
 <body>
 <header>
   <h1>Holes, tori and ζ</h1>
-  <nav class="sec"><a href="#chain">The chain</a><a href="#limit">Lattice to continuum</a><a href="#su3">SU(3)</a><a href="#bands">Holes as bands</a><a href="#torus">With rotation</a><a href="#table">The table</a><a href="#statements">Statements</a><a href="#open">Not proved</a></nav>
+  <nav class="sec"><a href="#glue">Glue the ends</a><a href="#shape">The shape</a><a href="#own">The hole’s own</a><a href="#fifths">Two primes</a><a href="#field">A field</a><a href="#three">Three colours</a><a href="#four">Four dimensions</a><a href="#open-s">What is proved</a></nav>
   <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="tau.html">Ramanujan’s τ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The Kerr factor</a><a href="flow.html">Flip, flow, triangles</a><a href="geometry.html">Groups and geometry</a><a href="unfold.html">The doubling, the jitterbug, E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="levels.html">One motion: D from 2 to 36</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="loops.html">Loops: the determinant and its traces</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">The proof as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
 </header>
-<div id="tip"></div>
 <main>
-<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Objects, drawn</p><p><span class="vk vk-picture">Pictures</span>From lattice gauge theory on a torus to ζ, and from a prime’s hole to a point of the modular table.</p></div>
-<section id="chain"><h2>The chain</h2>
-<div class="card">
-  <p style="margin-top:0">Two lines of 22 December, each kernel-checked on the standard axioms. <b>Top:</b> the SU(2) lattice gauge theory on a
-  torus, integrated over its links with Haar measure, has a continuum limit whose area transform is <span class="mono">Γ(s) ζ(2s)</span>; a
-  coupling matched to a Hecke operator of degree <span class="mono">q + 1</span> reaches the same limit as <span class="mono">q → 1</span>.
-  Top right, SU(3): its Casimir is the norm of the Eisenstein integers, and its torus gives the Dedekind zeta function of
-  <span class="mono">ℚ(√−3)</span>, with and without a unit of flux (<a href="#su3">below</a>).
-  <b>Bottom:</b> a prime's hole, its two horizons at radii <span class="mono">½</span> and <span class="mono">q/2</span>, placed in OpenAI's
-  geometry: by dilation it is a band, by dilation and rotation a torus, a point of Hartnoll–Yang's table. Hover a box for its Lean
-  statements; click it to list them.</p>
-  <svg id="flow" viewBox="0 0 1000 540"></svg>
-  <div class="legend"><span><i class="sw" style="background:var(--matter)"></i>gauge theory</span><span><i class="sw" style="background:var(--hi)"></i>ζ</span><span><i class="sw" style="background:var(--photon)"></i>holes</span></div>
-</div></section>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Objects, drawn</p><p><span class="vk vk-picture">Pictures</span>A hole’s two ends glued into a doughnut, told as a story. The miss of a curve is its twist, every prime gets a place on the table with three mirrors, and the field of gluons on a torus gives back Riemann’s zeta.</p></div>
 
-<section id="limit"><h2>The lattice becomes the continuum</h2>
-<div class="row">
-  <div class="card grow"><canvas id="convcv" style="width:100%;display:block"></canvas>
-    <div class="ctl"><label>lattice coupling β <input id="beta" type="range" min="0.7" max="3.6" step="0.01" value="1.5"></label><span class="mono" id="betaout"></span></div>
-    <div class="legend"><span><i class="sw" style="background:var(--ink)"></i>continuum Z(t) = Σ e^(−k(k+2)t)</span><span><i class="sw" style="background:var(--matter)"></i>lattice Σ W_k(β)^A, A = 2βt plaquettes</span></div></div>
-  <div class="card grow"><div class="kv" id="convkv"></div>
-    <p class="note">The spin-<i>k</i>/2 weight is <span class="mono">W_k(β) = I_{k+1}(β)/I_1(β)</span>, computed here by the Bessel recursion. Lean proves
-    <span class="mono">β(1 − W_k(β)) → k(k+2)/2</span> (<code>tendsto_weight</code>) and the limit of the lattice torus
-    (<code>tendsto_torus</code>). Each coupling is matched to one degree: <span class="mono">W_1(β) = 2√q/(q + 1)</span>
-    (<code>matched_weight</code>); as <span class="mono">β → ∞</span>, <span class="mono">q → 1</span> and <span class="mono">β (½ log q)² → 3</span>
-    (<code>tendsto_matchedCoupling_mul_sq</code>). A prime <i>p</i> sets an area: the square lattice matched to <span class="mono">p^(1/N)</span>
-    converges to the torus of area <span class="mono">(log p)²/24</span> (<code>tendsto_prime_torus</code>).</p></div>
-</div></section>
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+<style>.story{max-width:760px;font-size:17px;line-height:1.65} .story p{margin:0 0 14px} .fig{margin:18px 0 26px} .fig .chart{margin:0} .cap2{font-size:14px;color:var(--muted);max-width:760px;margin:8px 0 0}
+.btn.sm{padding:3px 10px;font-size:13.5px} .btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)} .fig .controls{align-items:center;gap:8px 12px} details.card{margin-top:12px} details.card>summary{cursor:pointer;font-weight:600}
+#bar{position:sticky;top:46px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 20px;font-size:15px} #bar b{font-variant-numeric:tabular-nums}
+@media (max-width:820px){.story{font-size:16px}}</style>
 
-<section id="su3"><h2>SU(3): the Eisenstein field</h2>
-<div class="row">
-  <div class="card grow"><canvas id="su3cv" style="width:100%;display:block;cursor:pointer"></canvas>
-    <div class="ctl"><label>norm N <input id="su3n" type="number" min="1" max="57" value="7" style="width:70px;font:13px var(--mono)"></label>
-      <span class="muted">click a point</span></div>
-    <div class="legend"><span><i class="sw" style="background:var(--photon-bg);border:1px solid var(--photon)"></i>sector m ≥ 1, n ≥ 0</span>
-      <span><i class="sw" style="background:var(--matter)"></i>3 ∤ N</span><span><i class="sw" style="background:var(--hi)"></i>3 ∣ N (λ divides)</span>
-      <span>dashed: the circle of norm N</span></div>
-    <p class="note">The points <span class="mono">m + nε</span> of <span class="mono">ℤ[ω]</span>, <span class="mono">ε = 1 + ω = e^(iπ/3)</span>, at their place in
-    the plane: <span class="mono">|m + nε|² = m² + mn + n²</span> (<code>norm_pt</code>). The six units are the powers of ε (<code>unit_eq_eps_pow</code>),
-    and multiplying by ε turns the plane by 60°, <span class="mono">(m, n) ↦ (−n, m + n)</span> (<code>pt_mul_eps</code>). So every nonzero point has
-    exactly one turn in the shaded sector (<code>exists_rot</code>, <code>rot_unique</code>), and every ideal is principal (<code>three_pid</code>): the
-    ideals of norm N are the sector's points on the circle of norm N (<code>card_ideals_eq</code>).</p></div>
-  <div class="card grow"><div class="kv" id="su3kv"></div><div class="kv" id="su3pt" style="margin-top:8px"></div>
-    <div style="overflow-x:auto;margin-top:8px"><table class="st" id="su3tab"></table></div>
-    <p class="note">Counts computed in the browser, an illustration of the Lean statements, not a receipt.</p></div>
-</div>
-<div class="row">
-  <div class="card grow"><h3 style="margin:0 0 6px;font-size:15px">The Casimir is a norm</h3>
-    <p class="note" style="margin-top:0">For SU(2) the spin-<i>k</i>/2 weight is <span class="mono">e^(−k(k+2)t)</span> and <span class="mono">k(k + 2) + 1 = (k + 1)²</span>: the norms of
-    <span class="mono">ℤ</span>, and the area transform is <span class="mono">Γ(s) ζ(2s)</span>. For SU(3) the irrep <span class="mono">(a, b)</span> has
-    <span class="mono">C₂ + 1 = (m² + mn + n²)/3</span>, <span class="mono">m = a + 1</span>, <span class="mono">n = b + 1</span> (<code>casimir_shift</code>): the
-    norms of the Eisenstein integers. The irreps are the sector's cone <span class="mono">m, n ≥ 1</span>; its edge
-    <span class="mono">n = 0</span> holds the squares <span class="mono">m²</span> and carries <span class="mono">ζ(2s)</span> (<code>tsum_sec_eq</code>). The sector
-    sums to the Dedekind zeta function of <span class="mono">ℚ(√−3)</span>, which is <span class="mono">ζ(s) L(s, χ₋₃)</span> by how each prime splits
-    (<code>dedekindZeta_eq_leta0</code>). So the SU(3) torus's area transform is
-    <span class="mono">Γ(s) 3^s (ζ(s) L(s, χ₋₃) − ζ(2s))</span> (<code>eisensteinCount</code>, <code>mellin_su3Torus_eq</code>), the record's photon-sector
-    <code>Leta0</code> less the edge.</p></div>
-  <div class="card grow"><h3 style="margin:0 0 6px;font-size:15px">The flux sees the prime 3</h3>
-    <p class="note" style="margin-top:0">The centre of SU(3) is <span class="mono">ℤ/3</span>. One unit of its flux weighs the irrep <span class="mono">(a, b)</span> by
-    <span class="mono">ω</span> to its triality <span class="mono">a + 2b</span>; an irrep and its conjugate together carry 2 when <span class="mono">3 ∣ N</span> and
-    −1 otherwise, a weight of 1 or <span class="mono">−½</span> each (<code>omega_pair</code>). 3 is the prime that ramifies in <span class="mono">ℚ(√−3)</span>: <span class="mono">λ = 1 + ε</span> has
-    norm 3, <span class="mono">(m + nε)λ = (m − n) + (m + 2n)ε</span>, and λ divides every point whose norm 3 divides (<code>exists_mul_lam</code>), so
-    the ideals of norm 3M are λ times those of norm M (<code>card_ideals_three_mul</code>). The flux transform is
-    <span class="mono">Γ(s) 3^s · ½[(3^(1−s) − 1) ζ(s) L(s, χ₋₃) + (1 − 3^(1−2s)) ζ(2s)]</span> (<code>twisted_eq</code>, <code>mellin_su3TorusTwisted_eq</code>).
-    For SU(2) the <span class="mono">ℤ/2</span> flux gave the factor <span class="mono">1 − 2^(1−2s)</span> at 2 (<code>mellin_ymTorusTwisted</code>): in both,
-    the flux of the centre <span class="mono">ℤ/N</span> acts at the prime N.</p></div>
-</div></section>
+<style>#donut{display:block;width:100%;max-width:520px;margin:0 auto}</style>
+<div id="bar">the prime <select id="pp" class="btn sm"></select> &nbsp; our curve’s miss <b id="bmiss"></b> &nbsp; the twist <b id="btw"></b></div>
 
-<section id="bands"><h2>Holes as bands: dilation</h2>
-<div class="row">
-  <div class="card grow"><svg id="bandsvg" viewBox="0 0 640 300"></svg>
-    <p class="note">Radii on a log scale. Each hole runs from its inner horizon <span class="mono">½</span> to its outer horizon <span class="mono">p/2</span>: a
-    fundamental band for the dilation <span class="mono">r ↦ p r</span>, of log-length <span class="mono">log p</span> (<code>holeBand_fundamental</code>). Gluing the
-    two horizons by the dilation closes it into a loop. The hole of 6 is the hole of 2 followed by the hole of 3 dilated by 2
-    (<code>stackBand_fundamental</code>).</p></div>
-  <div class="card grow"><h3 style="margin:0 0 6px;font-size:15px">Two primes do not fit on one line</h3>
-    <table id="cftab"></table>
-    <p class="note">Products <span class="mono">2^i 3^j</span> come as close to 1 as you like, so the dilations by 2 and 3 together carry every
-    radius into any interval: a band of every positive log-length covers modulo both (<code>short_band_two_primes</code>). One line
-    closes into a loop for one prime, never for two.</p></div>
-</div></section>
+<section class="story" id="glue">
+  <h2>Glue the ends</h2>
+  <p>The <a href="physics.html">hole of a prime</a> p has two horizons, one at ½ and one at p/2. Multiply every distance by p, and the inner one lands exactly on the outer one (<a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean">holeBand_horizons</a>, <a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean">holeBand_fundamental</a>). So glue them. Start at the inner horizon and walk outwards. When you come to the outer one, step through, and you are back at the inner one. The band has become a loop. It is log p long,
+  which is the fair way to measure a stretch.</p>
+  <p>There is a second loop, once round the axis. A loop of loops is a torus, the skin of a doughnut.</p>
+  <h2>With a twist</h2>
+  <p>That was light’s torus. Light’s two halves are p and 1, ordinary numbers, and a stretch by p turns nothing. The halves of a curve’s miss are different. They both have size √p, and they are turned by an angle θ that the miss decides: λ = 2√p cos θ. Glue with one of those. Stretch by √p and turn by θ, in one go (<a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">root_quadratic</a>). It is a torus still (<a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">one_hole_torus</a>), but whoever walks straight
+  out comes back a little further round. What was the miss of a curve is now the twist of a doughnut.</p>
+</section>
+<div class="fig"><div class="controls"><span id="kind"><button class="btn sm" data-k="light">light</button> <button class="btn sm on" data-k="matter">our curve</button></span> <button class="btn sm" id="walk">walk</button> <button class="btn sm" id="wagain">again</button></div>
+  <div class="two"><div class="chart"><h4 id="ann-h"></h4><div class="cap">Seen from above, distances drawn on a scale of stretches. Equal numbers are the same place</div><div id="c-ann"></div></div><div class="chart"><h4>The same walk on the doughnut</h4><div class="cap" id="don-cap"></div><canvas id="donut"></canvas></div></div>
+  <p class="cap2">Our curve is the one from the first page, y² + y = x³ − x² − 10x − 20.</p></div>
 
-<section id="torus"><h2>With rotation: a hole is a torus</h2>
-<div class="card">
-  <div class="ctl"><label>form <select id="form"><option value="delta">Ramanujan's Δ (q = p¹¹)</option><option value="e11">elliptic curve 11a (q = p)</option><option value="free">any angle</option></select></label>
-    <label>prime <input id="tprime" type="number" min="2" max="400" value="5" style="width:70px;font:13px var(--mono)"></label>
-    <label id="anglelab" style="display:none">θ/π <input id="angle" type="range" min="0" max="1" step="0.001" value="0.3"></label>
-    <span class="mono" id="torusout"></span></div>
-  <div class="row"><div class="grow"><canvas id="logcv" style="width:100%;display:block"></canvas>
-    <p class="note">The hole in log coordinates, <span class="mono">w = log(2r)</span>: across, the radius from the inner horizon (left) to the
-    outer (right); up, the angle. The photon's horizons are the two ends; matter's sit at the middle, turned by <span class="mono">±θ</span>.
-    Gluing by the root <span class="mono">α = √q e^(−iθ)</span> (dilate by √q, rotate by θ) and by a full turn
-    <span class="mono">2πi</span> makes the shaded cell a torus (<code>one_hole_torus</code>).</p></div>
-    <div class="grow"><canvas id="taucv" style="width:100%;display:block"></canvas>
-    <p class="note">Its shape <span class="mono">τ = θ/(2π) + i log q/(4π)</span> (<code>matter_shape</code>): the Satake angle is the twist. Dashed, the
-    photon's torus, untwisted and twice as tall (<code>photon_shape</code>). The same root comes from one complex rapidity:
-    <span class="mono">√q e^δ</span>, photon <span class="mono">δ</span> real, matter <span class="mono">δ = −iθ</span>, Wick-rotated (<code>root_quadratic</code>).</p></div></div>
-</div></section>
+<section class="story" id="shape">
+  <h2>The shape of a torus</h2>
+  <p>Cut the doughnut open and lay it flat. It is a parallelogram. One side is the full turn, and we call that length 1. The other side leans, and the point where it ends is the shape of the torus. For a curve’s miss it lies θ/2π to the side and (log p)/4π up (<a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">matter_shape</a>). So the twist is the lean. Light’s stands straight, and twice as high (<a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">photon_shape</a>).</p>
+  <p>Different parallelograms can give the same torus. Turn once more before you glue, and nothing has changed, though the point has moved by 1 (<a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">shape_turn</a>). Glue with the other half of the miss, and the point is mirrored (<a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">shape_swap</a>). Call the second loop the first, and it is flipped. Fold every shape by these moves as far as it will go. Everything lands on one table with three walls, and we have met it: it is
+  <a href="flow.html#three">the table with three mirrors</a>, on which an empty universe runs close to its beginning. So a curve has a place on that table at every prime where it stays smooth, for ours at every prime but 11.</p>
+</section>
+<div class="fig two"><div class="chart"><h4 id="par-h"></h4><div class="cap">Orange: the parallelogram as we glued it. Blue: the same torus, folded</div><div id="c-par"></div></div><div class="chart"><h4>Where the primes sit on the table</h4><div class="cap">Blue: our curve at the primes up to 97. Orange: Ramanujan’s Δ. Open: light, on the wall</div><div id="c-tab"></div><div class="kv" id="tabkv" style="margin-top:8px"></div></div></div>
 
-<section id="table"><h2>The table: where the holes sit</h2>
-<div class="row">
-  <div class="card grow"><canvas id="tablecv" style="width:100%;display:block;cursor:crosshair"></canvas>
-    <div class="ctl"><label>primes up to <input id="pmax" type="number" min="5" max="400" value="60" style="width:70px;font:13px var(--mono)"></label>
-    <label><input id="show11" type="checkbox"> 11a too</label><button id="clear">clear selection</button></div>
-    <div class="legend"><span><i class="sw" style="background:var(--matter)"></i>Δ at p</span><span><i class="sw" style="background:var(--photon)"></i>11a at p</span><span>click two holes for their distance; height on a log scale</span></div></div>
-  <div class="card grow"><div class="kv" id="tablekv"></div>
-    <p class="note">A full turn of the angle is <span class="mono">τ ↦ τ + 1</span>, the other root <span class="mono">τ ↦ −τ̄</span>
-    (<code>shape_turn</code>, <code>shape_swap</code>): moves of <span class="mono">PGL₂(ℤ)</span>, whose quotient of the upper half-plane is the table
-    <span class="mono">0 ≤ x ≤ ½, x² + y² ≥ 1</span> (<code>RH.BilliardBound.table</code>), where the Hecke wave lives. Two holes are at hyperbolic distance
-    <span class="mono">cosh d = 1 + (4(θ_a − θ_b)² + (log a − log b)²)/(2 log a log b)</span> on the half-plane (<code>cosh_dist_holes</code>); the table
-    distance, the least over the images of one hole, is computed here over matrices with entries up to 6. Two primes never share one torus
-    (<code>no_common_torus</code>).</p></div>
-</div></section>
+<section class="story" id="own">
+  <h2>The hole does this by itself</h2>
+  <p>The gluing was our doing. But a spinning hole has a torus of its own. Outside the horizons, time is time. Between them it has become a direction in space, one along which nothing changes, and the angle round the axis is another. The two span a torus at every point (<a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">kerr_interior_torus</a>). As you fall, its shape moves.</p>
+  <p>Follow it through the hole of a prime. At the outer horizon the shape is on the ground line, at the rate at which that horizon turns. At the inner horizon it is on the ground line again, at the rate of that one, and the second is exactly p times the first (<a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">inner_horizon_cover</a>). The prime is what lies between the two ends.</p>
+</section>
+<div class="fig"><div class="controls"><label for="fall">fall</label> <span class="muted">outer</span> <input id="fall" type="range" min="0" max="1000" value="430" style="width:260px"> <span class="muted">inner</span></div>
+  <div class="two"><div class="chart"><h4 id="own-h"></h4><div class="cap">The shape on the way in, 90°, 60° and 30° from the axis. Unit: the turning rate of the outer horizon</div><div id="c-own"></div></div><div class="chart"><h4>The torus you are passing</h4><div class="cap" id="ownt-cap"></div><div id="c-ownt"></div></div></div></div>
+<section class="story">
+  <p>Fold this path onto the table and it becomes a ball running and bouncing. A hole that does not spin never leaves the wall (<a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/HoleTable.lean">badSet_schwarzschild</a>). The hole of a prime, followed back out towards its outer horizon, closes in on a run that repeats itself for ever (<a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/HoleTable.lean">rung_closed_path</a>).</p>
+</section>
 
-<section id="statements"><h2>The statements</h2>
-<div class="card"><p class="note" style="margin-top:0" id="stnote"></p><div style="overflow-x:auto"><table class="st" id="sttab"></table></div></div></section>
+<section class="story" id="fifths">
+  <h2>Two primes</h2>
+  <p>One loop holds one prime. Can it hold two? Musicians know the answer. Go up twelve perfect fifths and you have multiplied by 3/2 twelve times. You are almost seven octaves up, and not quite: 3 to the 12th is 531441, and 2 to the 19th is 524288. Every piano is tuned to hide that. Go on, and you will come closer than this, and never home.</p>
+  <p>So on a loop where 2 is once round, 3 fills the whole loop. If you ask for a loop where both are once round, there is no length left for it (<a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean">short_band_two_primes</a>). Two primes never share a torus either, whatever their twists (<a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">no_common_torus</a>). Each has its own.</p>
+</section>
+<div class="fig two"><div class="chart"><h4 id="fif-h"></h4><div class="cap">Once round is a factor 2. Every step multiplies by 3</div><div id="c-fif"></div></div><div class="card"><div class="controls"><label for="fn">steps <b id="fnv"></b></label> <input id="fn" type="range" min="1" max="53" value="12" style="width:200px"></div><div class="kv" id="fifkv"></div></div></div>
 
-<section id="open"><h2>Not proved</h2>
-<div class="card"><ul style="margin:0;padding-left:18px">
-  <li>Four dimensions. The gauge theory here is two-dimensional, on a torus; nothing about the mass gap.</li>
-  <li>The SU(3) lattice. The SU(3) torus is defined by its heat-kernel sum over irreps; the lattice measure and its continuum limit are in Lean for SU(2), for SO(3) as the mean of its two flux sectors (<code>tendsto_latticeSO3</code>), and for U(1) as a sum over charges (<code>lattice_light</code>), and not for SU(3). SU(N) for N ≥ 4 is not done.</li>
-  <li>ζ from the prime tori alone. The area transform integrates over all areas, not over the areas <span class="mono">(log p)²/24</span>.</li>
-  <li>The angle between two primes' directions in OpenAI's Euclidean placement: products of holes do not see it (<code>width_product_holes</code>); one
-    bit shared by three horizons would fix it (<code>width_shared_bit</code>), and no arithmetic value of that cost is in the record.</li>
-  <li>That a hole's distance is the distance between torus shapes is a choice; the metric is then forced. The quotient to the table is computed on
-    this page, not in Lean.</li>
-  <li class="reading">Reading, not theorem: the torus is how a rotating black hole closes in imaginary time (Euclidean BTZ), the dilation period as
-    inverse temperature and the twist as angular potential. In the record: <code>RH.KerrComplexTime.rotation_periodic</code> (the Kerr boost is a
-    rotation of period 2π/κ in complex time), <code>RH.GoldenWick</code>.</li>
-</ul></div></section>
+<section class="story" id="field">
+  <h2>A field on a torus</h2>
+  <p>So far the torus was empty. Put something on it: the field of gluons, the particles that hold a proton together, with two colours to keep it simple. On a flat torus, with two dimensions and no more, it can be solved. Lay a grid on the torus, add up everything the field can do, and make the grid finer. A limit comes out that knows only the area t (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean">tendsto_torus</a>):</p>
+  <p style="text-align:center">Z(t) = 1 + e<sup>−3t</sup> + e<sup>−8t</sup> + e<sup>−15t</sup> + …</p>
+  <p>The numbers 3, 8, 15 are the squares 4, 9, 16 less one. Take that one out, and this is a sum over the squares, and such a sum has a flip of its own. It trades the area t with the area π²/t, the small torus with the large one (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean">area_duality</a>).</p>
+</section>
+<div class="fig two"><div class="chart"><h4>The grid becomes the torus</h4><div class="cap">Orange: the grid at this coupling. Line: the limit Z(t)</div><div id="c-conv"></div><div class="controls" style="margin-top:8px"><label for="beta">coupling β = <b id="betav"></b></label> <input id="beta" type="range" min="0.5" max="3" step="0.01" value="0.9" style="width:200px"></div></div>
+  <div class="chart"><h4>The flip of the area</h4><div class="cap">The sum over the squares, times the fourth root of t. Left and right of t = π it is the same</div><div id="c-dual"></div></div></div>
+<section class="story">
+  <p>Now weigh all the areas together. If you count them all alike, the sum over the squares gives 1 + 1/4 + 1/9 + 1/16 + …, which is π²/6. If you give the area t the weight t<sup>s−1</sup>, it gives Γ(s) ζ(2s) (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean">mellin_ymTorus</a>). That is Riemann’s zeta function. This very sum over the squares, with this very flip, is how he proved in 1859 that zeta has a mirror. We put in gluons and no primes, and out came the function of the primes.</p>
+  <p>So the Riemann hypothesis can be said about this field, without a word about numbers (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean">riemannHypothesis_iff_ymTorus</a>). And it is true of it (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean">ymTorus_zeros_on_line</a>). The zeros are on the line ¼ and not ½ only because zeta is read at 2s.</p>
+</section>
+
+<section class="story" id="three">
+  <h2>Three colours</h2>
+  <p>Real gluons have three colours. A state of theirs has two labels where the last one had a single label, and its energy plus one is a third of m² + mn + n² (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean">casimir_shift</a>). These are the squared distances between oranges on a tray: 1, 3, 4, 7, 9, 12, 13. The line of whole numbers has become the hexagonal lattice.</p>
+  <p>Weigh all the areas again, and out comes the zeta function of that lattice, less what sits on the edge of the picture (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean">mellin_su3Torus_eq</a>). It is Riemann’s zeta times one companion, which looks at each prime and asks what it leaves when you divide by three (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean">dedekindZeta_eq_leta0</a>).</p>
+</section>
+<div class="fig two"><div class="chart"><h4>The states of three colours</h4><div class="cap">Click a point. The bright sector holds one point of every six. Its inside is the states, its edge is plain zeta</div><div id="c-hex"></div></div><div class="card"><div class="kv" id="hexkv"></div><p class="note" style="margin:12px 0 0" id="hexnote"></p></div></div>
+
+<section class="story" id="four">
+  <h2>Four dimensions</h2>
+  <p>In two dimensions a gluon field has nowhere to go, and that is why it can be solved. We live in four, and there is no such formula there. Do gluons there have a mass, however weakly they pull on each other? <a href="yangmills.html">That is the open question, and it has its own page.</a></p>
+  <p>But the twist still helps. Take two colours in four dimensions, roll two of the directions up into a small torus, and glue it with a twist. Then the field has a gap however weak the coupling is, and it does not close as the third direction grows (<a class="mono" href="../../Vendor/Whole/Dec29/TwistedTorus/Gap.lean">twisted_torus_gap</a>). The small torus has a fixed number of grid points, so it shrinks to nothing as the coupling goes to zero. This is not yet a theorem
+  about our space. It does show what a twist can do.</p>
+</section>
+
+<section id="open-s">
+  <h2>What is proved, and what is our way of speaking</h2>
+  <p class="not"><b>Proved:</b> each step above that carries a name, with the words and hypotheses of its Lean file below. <b>Put in by hand:</b> the torus of three colours is defined by its sum over states. That a grid leads to it is proved for two colours, and for two colours up to sign (<a class="mono" href="../../Vendor/Whole/Dec24/TorusContinuum/SO3Lattice.lean">tendsto_latticeSO3</a>), and not for three. <b>Computed on this page:</b> the folding onto the table and the paths of the falling torus, from
+  the formulas in the Lean. <b>Our way of speaking:</b> that the glued band <i>is</i> the torus of the prime. The gluing is a choice. The torus between the horizons is not: it is in Kerr’s metric.</p>
+  <details class="card"><summary>More about the holes</summary>
+    <p class="note" style="margin-top:12px">Holes stack: the hole of 2, and then the hole of 3 stretched by 2, is the hole of 6 (<a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean">stackBand_fundamental</a>). Two shapes a and b, with twists θ and θ′, lie at the hyperbolic distance d with cosh d = 1 + (4(θ − θ′)² + (log a − log b)²)/(2 log a log b) (<a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">cosh_dist_holes</a>); the distance on the table, shown when you click a point, is the least one over the folds, taken here over whole-number matrices with
+    entries up to 6.</p>
+    <p class="note">The two horizons themselves are two points on the wall, at i r₊/a and i r₋/a, and the flip τ ↦ −1/τ trades them (<a class="mono" href="../../Vendor/Whole/Dec25/HoleComplexTime/TwoHorizons.lean">flip_swaps_horizons</a>). So on the table they are one point, and they give elliptic curves with the same j (<a class="mono" href="../../Vendor/Whole/Dec25/HoleComplexTime/TwoHorizons.lean">same_curve</a>).</p>
+    <p class="note">A reading, and not a theorem: seen in imaginary time a rotating hole closes up in this way, with the length of the loop as its inverse temperature and the twist as its rotation.</p></details>
+  <details class="card"><summary>More about the field</summary>
+    <p class="note" style="margin-top:12px">The grid can be tuned to a step with q + 1 neighbours, so that its first weight is 2√q/(q + 1), the edge over light (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean">matched_weight</a>). As q → 1 its coupling grows like 3/(½ log q)² (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean">tendsto_matchedCoupling_mul_sq</a>). An N by N grid tuned to the N-th root of p leads to the torus of area (log p)²/24, so every prime sets an area (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean">tendsto_prime_torus</a>).</p>
+    <p class="note">A twist can be put into these tori too, one unit of flux from the centre of the group. For two colours it multiplies the transform by 1 − 2<sup>1−2s</sup>, the factor at the prime 2 (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean">mellin_ymTorusTwisted</a>). For three colours the flux gives a state and its mirror image together the weight 2 or −1, as 3 divides the norm or not (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean">omega_pair</a>), and it acts at the prime 3 (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean">mellin_su3TorusTwisted_eq</a>). The points of the bright sector with norm N
+    are the ideals of norm N in the numbers m + nε, ε a sixth root of 1 (<a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean">card_ideals_eq</a>).</p></details>
+  <details class="card"><summary>The theorems on this page</summary><p class="note">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>, or fewer. The words are the ones in the Lean files.</p><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean">holeBand_horizons</a></td><td>The endpoints of holeBand q are the two horizons of the rung q + 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean">holeBand_fundamental</a></td><td>A hole is a band. The radii between the two horizons of the rung q + 1 form a fundamental band for q.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean">stackBand_fundamental</a></td><td>Holes stack. The hole of m followed by the hole of n dilated by m is a fundamental band for m n.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean">short_band_two_primes</a></td><td>No circle for two primes. One prime closes the line into a circle of length exactly log p (holeBand_fundamental); for two distinct primes, a band of every log-length ε &gt; 0, however small, already covers.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">root_quadratic</a></td><td>The Frobenius root of a hole: α = √q e^δ is a root of X² − 2√q cosh δ · X + q, for every complex rapidity δ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">one_hole_torus</a></td><td>One hole is a torus: when Re L ≠ 0 (the root is not on the unit circle), 2πi and L span a discrete subgroup.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">matter_shape</a></td><td>The twist is the Satake angle: the matter torus has shape θ/(2π) + i log q/(4π).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">photon_shape</a></td><td>The photon, root q, is untwisted and twice as tall: shape i log q/(2π).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">shape_turn</a></td><td>A full turn of the angle is the move τ ↦ τ + 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">shape_swap</a></td><td>The other root is the reflection τ ↦ −τ̄.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">cosh_dist_holes</a></td><td>The distance between two holes. In the hyperbolic metric of the upper half-plane, cosh d = 1 + (4(θ_a − θ_b)² + (log a − log b)²)/(2 log a log b).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean">no_common_torus</a></td><td>Two primes still need two tori: for distinct primes, the periods 2πi, L_p, L_q span no discrete subgroup of ℂ, since a discrete subgroup of the plane has rank at most two.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">kerr_interior_torus</a></td><td>Between the horizons the symmetry torus is spacelike, of shape x + i y: the Kerr metric on it is (area/y)((dφ + x dt)² + y² dt²).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean">inner_horizon_cover</a></td><td>The inner horizon of the hole of the prime p is the cover z ↦ p z of the outer: the boundary point −Ω₋ of the torus&#x27;s shape at the inner horizon is p times the boundary point −Ω₊ at the outer.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/HoleTable.lean">rung_closed_path</a></td><td>The hole of a prime falls onto a closed geodesic of the table. For the rung of a prime p and every |Z₀| &lt; (p − 1)/4: there is g in the group W of the table, different from 1, that maps the half circle |z| = Ω₊ to itself and moves each of its points by the same length ℓ &gt; 0; and as τ → ∞, |z|²/Ω₊² → 1, Im z → 0 and the hyperbolic distance from the shape to the half circle tends to 0.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/GravityLaw/HoleTable.lean">badSet_schwarzschild</a></td><td>The hole that does not rotate is never in a copy of the table: for a = 0 the shape stays on the wall Re z = 0.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/HoleComplexTime/TwoHorizons.lean">flip_swaps_horizons</a></td><td>The modular flip exchanges the two horizons.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/HoleComplexTime/TwoHorizons.lean">same_curve</a></td><td>The curves of the two horizons have the same j.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean">tendsto_torus</a></td><td>The continuum limit of the SU(2) lattice Yang–Mills torus. Along any lattices of sides m + 1, n + 1 whose coupling β → ∞ with (m + 1)(n + 1)/(2β) → t &gt; 0, the partition function on product Haar measure, divided by the one-plaquette Z_β per plaquette, converges to ymTorus t.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean">area_duality</a></td><td>Area duality: the continuum torus at area t is the torus at area π²/t, up to the factor √(π/t).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean">mellin_ymTorus</a></td><td>The area transform of the continuum Yang–Mills torus is Γ(s) ζ(2s), for Re s &gt; 1/2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean">mellin_ymTorusTwisted</a></td><td>The &#x27;t Hooft flux multiplies the area transform by the factor 1 − 2^{1−2s} at the prime 2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean">riemannHypothesis_iff_ymTorus</a></td><td>RH, stated on the gauge theory. RiemannHypothesis holds exactly when the area transform of the renormalised continuum SU(2) Yang–Mills torus vanishes in the strip 0 &lt; Re s &lt; 1/2 only on the line Re s = 1/4.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean">ymTorus_zeros_on_line</a></td><td>The zeros of the gauge theory&#x27;s area transform lie on one line.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean">matched_weight</a></td><td>At the matched coupling the fundamental Wilson weight is Ramanujan&#x27;s bound over the trivial eigenvalue.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean">tendsto_matchedCoupling_mul_sq</a></td><td>The rate of the matched coupling: matchedCoupling q · (½ log q)² → 3 as q → 1⁺.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean">tendsto_prime_torus</a></td><td>Every prime has a continuum torus, of area (log p)²/24. The (N + 1) × (N + 1) torus matched to the degree p^{1/(N + 1)}, so that N + 1 links in a row carry the degree p, converges to ymTorus ((log p)²/24).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean">casimir_shift</a></td><td>The Casimir is the Eisenstein norm: C₂(a, b) + 1 = N(a + 1, b + 1)/3.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean">omega_pair</a></td><td>An irrep and its conjugate together carry 2 w(N): ω^{a + 2b} + ω^{b + 2a} = 2 w(N(a + 1, b + 1)).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean">card_ideals_eq</a></td><td>Ideals of norm N are the points of the sector of norm N.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean">dedekindZeta_eq_leta0</a></td><td>ζ_{ℚ(ζ₃)} = ζ · L(χ₋₃), Re s &gt; 1: the record&#x27;s Leta0 is the Dedekind zeta function of the Eisenstein field.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean">mellin_su3Torus_eq</a></td><td>The area transform of the SU(3) Yang–Mills torus is Γ(s) 3^s (ζ(s) L(s, χ₋₃) − ζ(2s)) for Re s &gt; 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean">mellin_su3TorusTwisted_eq</a></td><td>The SU(3) torus with one unit of ℤ/3 flux: its area transform is Γ(s) 3^s · ½[(3^{1−s} − 1) ζ(s) L(s, χ₋₃) + (1 − 3^{1−2s}) ζ(2s)] for Re s &gt; 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/TorusContinuum/SO3Lattice.lean">tendsto_latticeSO3</a></td><td>The SO(3) lattice torus converges to Hartnoll–Yang&#x27;s SO(3) torus.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/TwistedTorus/Gap.lean">twisted_torus_gap</a></td><td>The SU(2) gap at weak coupling on a fixed twisted torus. One unit of &#x27;t Hooft flux through (ℤ/l)²: for β ≥ β₀(l) and every long side a ≥ 2L₀(l), the transfer operator has in each electric flux sector the ratio e^{−(log 2)/L₀}, whatever a and β, and on all states the ratio max (e^{−(log 2)/L₀}) (tanh (β l²)).</td></tr></table></details>
+</section>
+
 <nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="flow.html">Flip, flow, triangles</a></span><span><small>Next</small><a href="geometry.html">Groups and geometry</a></span></nav>
+<footer>Generated by <span class="mono">scripts/torusview.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/torus.axioms.out</span>. The counts and the pictures are made in this page.</footer>
 </main>
+<div id="tip"></div>
 <script>
-const DATA = {"thms":[{"n":"RH.YangMillsTheta.weight_eq","s":"weight_eq","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.weight_zero","s":"weight_zero","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.weight_pos","s":"weight_pos","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.weight_one","s":"weight_one","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.weight_le_pow","s":"weight_le_pow","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.weight_rec","s":"weight_rec","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"The Bessel recursion on the weights.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.gap_le_two","s":"gap_le_two","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"`x (1 − W_1(x)) ≤ 2`, from `W_2 ≤ W_1²`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.le_gap","s":"le_gap","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"`3 W_1/(1 + W_1) ≤ x (1 − W_1)`, from `W_1' ≥ 0`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.gap_antitone","s":"gap_antitone","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"`e^{2x} (x (1 − W_1(x)) − 3/2)` is decreasing: its derivative is `e^{2x} (1 − W_1)(x(1 − W_1) − 2)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_mR","s":"tendsto_mR","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_gap","s":"tendsto_gap","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"**The mass-gap rate of the fundamental weight**: `x (1 − W_1(x)) → 3/2`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_one_of_rate","s":"tendsto_one_of_rate","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_weight","s":"tendsto_weight","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"**The weak-coupling rate of every weight is its Casimir**: `x (1 − W_k(x)) → k(k + 2)/2`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_weight_pow","s":"tendsto_weight_pow","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"Each weight, raised to the area, converges to the heat-kernel weight of its Casimir.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_tsum_weight","s":"tendsto_tsum_weight","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"The limit may be taken inside the sum over representations, with any signs of modulus at most one.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_torus","s":"tendsto_torus","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"**The continuum limit of the SU(2) lattice Yang–Mills torus.** Along any lattices of sides `m + 1`, `n + 1` whose coupling `β → ∞` with `(m + 1)(n + 1)/(2β) → t > 0`, the partition function on product Haar measure, divided by the one-plaquette `Z_β` per plaquette, converges to `ymTorus t`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_torus_twisted","s":"tendsto_torus_twisted","m":"Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean","d":"**The continuum limit in the twisted sector.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.summable_casimir","s":"summable_casimir","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.shift","s":"shift","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.hasSum_heatTrace","s":"hasSum_heatTrace","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"`heatTrace t = Σ_{n ≥ 1} e^{−n² t}`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.hasSum_heatTraceTwisted","s":"hasSum_heatTraceTwisted","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"`heatTraceTwisted t = Σ_{n ≥ 1} (−1)^{n−1} e^{−n² t}`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.sq_cpow","s":"sq_cpow","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.summable_sq_rpow","s":"summable_sq_rpow","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.hasSum_zeta","s":"hasSum_zeta","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.mellin_ymTorus","s":"mellin_ymTorus","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"**The area transform of the continuum Yang–Mills torus is `Γ(s) ζ(2s)`**, for `Re s > 1/2`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.hasSum_eta","s":"hasSum_eta","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"`Σ_{n ≥ 1} (−1)^{n−1} n^{−s} = (1 − 2^{1−s}) ζ(s)`, for `Re s > 1`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.mellin_ymTorusTwisted","s":"mellin_ymTorusTwisted","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"**The 't Hooft flux multiplies the area transform by the factor `1 − 2^{1−2s}` at the prime 2.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.evenKernel_eq","s":"evenKernel_eq","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"`Σ_{n ∈ ℤ} e^{−π n² x} = 1 + 2 heatTrace (π x)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.area_duality","s":"area_duality","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"**Area duality**: the continuum torus at area `t` is the torus at area `π²/t`, up to the factor `√(π/t)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.hasMellin_cpow_Ioi","s":"hasMellin_cpow_Ioi","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"`∫_1^∞ x^{s−1−k} dx = 1/(k − s)` as a Mellin transform, for `Re s < k`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.mellin_strip","s":"mellin_strip","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"For a weak functional-equation pair, the Mellin transform of `f` with both its limit at `∞` and its divergence at `0` subtracted converges in the strip `0 < Re s < k` to `Λ`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.mellin_ymRenorm","s":"mellin_ymRenorm","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"**In the strip `0 < Re s < 1/2` the area transform of the renormalised torus is `Γ(s) ζ(2s)`.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.riemannHypothesis_iff_ymTorus","s":"riemannHypothesis_iff_ymTorus","m":"Vendor.Whole.Dec22.YangMillsTheta.AreaTransform","f":"Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean","d":"**RH, stated on the gauge theory.** `RiemannHypothesis` holds exactly when the area transform of the renormalised continuum SU(2) Yang–Mills torus vanishes in the strip `0 < Re s < 1/2` only on the line `Re s = 1/4`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_square","s":"tendsto_square","m":"Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta","f":"Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean","d":"**The square lattices converge to the continuum torus of area `t`.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.ymTorus_zeros_on_line","s":"ymTorus_zeros_on_line","m":"Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta","f":"Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean","d":"**The zeros of the gauge theory's area transform lie on one line.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.lattice_yangMills_zeta","s":"lattice_yangMills_zeta","m":"Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta","f":"Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean","d":"**SU(2) lattice Yang–Mills on the torus and `ζ`.** The square lattices have a limit `Z(t)` at every area `t > 0`; the area transform of `e^{−t} Z(t)` is `Γ(s) ζ(2s)` for `Re s > 1/2`, and with the divergence `√(π/t)/2` subtracted it is `Γ(s) ζ(2s)` for `0 < Re s < 1/2`, where it vanishes only on `Re s = 1/4`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.matchedCoupling_pos","s":"matchedCoupling_pos","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.matched_weight","s":"matched_weight","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"At the matched coupling the fundamental Wilson weight is Ramanujan's bound over the trivial eigenvalue.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.hecke_ratio_le_weight","s":"hecke_ratio_le_weight","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"**Ramanujan's bound is the fundamental Wilson weight**: a Hecke eigenvalue `|λ| ≤ 2√q` of degree `q + 1` decays per step at least as fast as the fundamental representation per plaquette at the matched coupling.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.mR_matched","s":"mR_matched","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_sinh_div","s":"tendsto_sinh_div","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_one_sub_sech","s":"tendsto_one_sub_sech","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"`(1 − sech u)/u² → 1/2`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.rapidity_pos'","s":"rapidity_pos'","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_rapidity","s":"tendsto_rapidity","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_matchedCoupling","s":"tendsto_matchedCoupling","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"**The matched coupling goes to weak coupling as the degree goes to 1.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_matchedCoupling_mul_sq","s":"tendsto_matchedCoupling_mul_sq","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"**The rate of the matched coupling**: `matchedCoupling q · (½ log q)² → 3` as `q → 1⁺`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_hecke_torus","s":"tendsto_hecke_torus","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"**The Hecke-matched gauge theory at `q → 1` is the continuum torus.** The lattice torus with `A = (m + 1)(n + 1)` plaquettes, at the coupling whose fundamental weight is `2√q/(q + 1)`, converges to `ymTorus t` when `q → 1⁺` and `A (½ log q)²/6 → t`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_prime_torus","s":"tendsto_prime_torus","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"**Every prime has a continuum torus, of area `(log p)²/24`.** The `(N + 1) × (N + 1)` torus matched to the degree `p^{1/(N + 1)}`, so that `N + 1` links in a row carry the degree `p`, converges to `ymTorus ((log p)²/24)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.tendsto_heckeSquare","s":"tendsto_heckeSquare","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"As `q → 1⁺` the Hecke-matched square lattices of area `t` converge to the continuum torus.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.YangMillsTheta.hecke_gauge_zeta","s":"hecke_gauge_zeta","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","f":"Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean","d":"**From Hecke's degree to `ζ`, through the gauge theory.** Match SU(2) lattice Yang–Mills on the torus to a Hecke operator of degree `q + 1` by `W_1 = 2√q/(q + 1)`. As `q → 1⁺` the partition function at area `t` has a limit `Z(t)`; the area transform of `e^{−t} Z(t)` is `Γ(s) ζ(2s)` for `Re s > 1/2`, and with `√(π/t)/2` subtracted for `0 < Re s < 1/2`, where it vanishes only on `Re s = 1/4`; and at every `p > 1`, `Z((log p)²/24)` is the limit of the lattices matched to `p^{1/(N + 1)}`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.casimir_shift","s":"casimir_shift","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"**The Casimir is the Eisenstein norm**: `C₂(a, b) + 1 = N(a + 1, b + 1)/3`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.eisNorm_comm","s":"eisNorm_comm","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext"]},{"n":"RH.SU3Torus.eisNorm_pos","s":"eisNorm_pos","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.mul_le_eisNorm","s":"mul_le_eisNorm","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.casimir_ge","s":"casimir_ge","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.summable_casimir","s":"summable_casimir","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.hasSum_shift","s":"hasSum_shift","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"`e^{−t} Z(t) = Σ_{m,n ≥ 1} e^{−N(m,n) t/3}`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.summable_eis","s":"summable_eis","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.cpow_ne_zero'","s":"cpow_ne_zero'","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.term_eq","s":"term_eq","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.mellin_su3Torus","s":"mellin_su3Torus","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"**The area transform of the SU(3) torus**: `∫ e^{−t} Z(t) t^{s−1} dt = Γ(s) 3^s Σ_{m,n ≥ 1} N(m, n)^{−s}`, `Re s > 1`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.omega_primitive","s":"omega_primitive","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.omega_cube","s":"omega_cube","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.omega_sum","s":"omega_sum","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.omega_pow_mod","s":"omega_pow_mod","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.three_dvd_eisNorm_iff","s":"three_dvd_eisNorm_iff","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"**`3 ∣ N` exactly at triality zero**: `3 ∣ N(a + 1, b + 1)` iff `a + 2b ≡ 0 mod 3`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.omega_pair","s":"omega_pair","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"An irrep and its conjugate together carry `2 w(N)`: `ω^{a + 2b} + ω^{b + 2a} = 2 w(N(a + 1, b + 1))`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.norm_omega","s":"norm_omega","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.norm_omega_pow","s":"norm_omega_pow","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.hasSum_shift_twisted","s":"hasSum_shift_twisted","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.mellin_su3TorusTwisted","s":"mellin_su3TorusTwisted","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"**The `ℤ/3` flux sees the prime 3.** With one unit of flux, the area transform of the SU(3) torus is `Γ(s) 3^s Σ_{m,n ≥ 1} w(N) N^{−s}`, `w(N) = 1` if `3 ∣ N` and `−½` otherwise.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.mellin_su3Torus_of_count","s":"mellin_su3Torus_of_count","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"**SU(3) and the Eisenstein field**: given the count, the area transform of the SU(3) torus is `Γ(s) 3^s (ζ(s) L(s, χ₋₃) − ζ(2s))`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.SU3Torus.su3_torus_eisenstein","s":"su3_torus_eisenstein","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","f":"Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean","d":"**SU(3) on the torus.** The Casimir is the Eisenstein norm; the area transform is `Γ(s) 3^s` times the Eisenstein lattice sum; with flux it weighs each norm by whether 3 divides it; with the Eisenstein count it is `Γ(s) 3^s (ζ(s) L(s, χ₋₃) − ζ(2s))`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.leta0_hasProd","s":"leta0_hasProd","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"The Euler product of `ζ(s) L(s, χ₋₃)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.eis_splitting","s":"eis_splitting","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The splitting in `ℚ(ζ₃)`**: over `p` there are `g` primes, each of norm `p^f`, with `(g, f) = (1, 1)` at `p = 3`, `(2, 1)` at `p ≡ 1 mod 3`, `(1, 2)` at `p ≡ 2 mod 3`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.chiNeg3_natCast_of_mod","s":"chiNeg3_natCast_of_mod","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.prod_primesOver_eq_eisLocal","s":"prod_primesOver_eq_eisLocal","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The local factor of `ζ_{ℚ(ζ₃)}` at `p` is that of `ζ(s) L(s, χ₋₃)`.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.dedekindZeta_hasProd_eisLocal","s":"dedekindZeta_hasProd_eisLocal","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The Euler product of `ζ_{ℚ(ζ₃)}`, regrouped by rational primes**, is that of `ζ(s) L(s, χ₋₃)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.dedekindZeta_eq_leta0","s":"dedekindZeta_eq_leta0","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**`ζ_{ℚ(ζ₃)} = ζ · L(χ₋₃)`**, `Re s > 1`: the record's `Leta0` is the Dedekind zeta function of the Eisenstein field.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.z_prim","s":"z_prim","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.z_sq","s":"z_sq","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.eps_sq","s":"eps_sq","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.eps_cube","s":"eps_cube","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.pt_mul_eps","s":"pt_mul_eps","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.bas_apply","s":"bas_apply","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.repr_elt","s":"repr_elt","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.norm_elt","s":"norm_elt","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The norm of `u + vζ₃`** is `u² − uv + v²`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.pt_eq_elt","s":"pt_eq_elt","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.norm_pt","s":"norm_pt","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The norm of `m + nε`** is `m² + mn + n²`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.exists_pt","s":"exists_pt","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.pt_inj","s":"pt_inj","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.pt_mul_eps_pow","s":"pt_mul_eps_pow","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.rot_iter","s":"rot_iter","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Quot.sound"]},{"n":"RH.EisensteinCount.exists_rot","s":"exists_rot","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**Every nonzero point has a rotation in the sector.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.rot_unique","s":"rot_unique","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The rotation in the sector is unique**: the six rotations of the sector are disjoint.","ax":["propext","Quot.sound"]},{"n":"RH.EisensteinCount.unit_eq_eps_pow","s":"unit_eq_eps_pow","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The units are the six powers of `ε`.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.eps_isUnit","s":"eps_isUnit","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.absNorm_span_pt","s":"absNorm_span_pt","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.card_ideals_eq","s":"card_ideals_eq","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**Ideals of norm `N` are the points of the sector of norm `N`.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.secNorm_pos","s":"secNorm_pos","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.le_secNorm","s":"le_secNorm","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.summable_sec","s":"summable_sec","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The sector sum converges** for `Re s > 1`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.fiber_finite","s":"fiber_finite","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.hasSum_fiber","s":"hasSum_fiber","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The fibre of norm `N`** sums to the `N`-th term of the Dedekind `L`-series.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.hasSum_sec_dedekindZeta","s":"hasSum_sec_dedekindZeta","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**`ζ_K` is the sector sum**: `ζ_{ℚ(ζ₃)}(s) = Σ_{m ≥ 1, n ≥ 0} (m² + mn + n²)^{−s}`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.shift_inj","s":"shift_inj","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.tsum_split","s":"tsum_split","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**A sum over the sector is its edge `n = 0` plus its cone `n ≥ 1`.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.summable_edge","s":"summable_edge","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.tsum_edge","s":"tsum_edge","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The edge `n = 0` carries `ζ(2s)`**: its norms are the squares `m²`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.tsum_sec_eq","s":"tsum_sec_eq","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The sector is the cone plus its edge**: `Σ_{m ≥ 1, n ≥ 0} = Σ_{m, n ≥ 1} + ζ(2s)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.eisSum_eq","s":"eisSum_eq","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The Eisenstein count**: `Σ_{m,n ≥ 1} (m² + mn + n²)^{−s} = ζ(s) L(s, χ₋₃) − ζ(2s)` for `Re s > 1`, with `ζ L(χ₋₃)` the Dedekind zeta function of any `ℚ(ζ₃)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.isCyclotomicExtension_three","s":"isCyclotomicExtension_three","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"Mathlib's `CyclotomicField 3 ℚ` is a `3`-rd cyclotomic extension of `ℚ`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.eisensteinCount","s":"eisensteinCount","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**`RH.SU3Torus.EisensteinCount` holds.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.mellin_su3Torus_eq","s":"mellin_su3Torus_eq","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The area transform of the SU(3) Yang–Mills torus** is `Γ(s) 3^s (ζ(s) L(s, χ₋₃) − ζ(2s))` for `Re s > 1`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.pt_mul_lam","s":"pt_mul_lam","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.norm_lam","s":"norm_lam","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.lam_ne_zero","s":"lam_ne_zero","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.absNorm_span_lam","s":"absNorm_span_lam","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.exists_mul_lam","s":"exists_mul_lam","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**`3 ∣ N(x)` makes `λ` divide `x`**: `N(m + nε) ≡ (m − n)² mod 3`, and `(m − n)/3` gives the quotient.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.card_ideals_three_mul","s":"card_ideals_three_mul","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**Ideals of norm `3M` are `(λ)` times the ideals of norm `M`.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.fluxWeight_eq","s":"fluxWeight_eq","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.hasSum_fiber_d3","s":"hasSum_fiber_d3","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.hasSum_term","s":"hasSum_term","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"The Dedekind `L`-series of `K` term by term.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.term_three_mul","s":"term_three_mul","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.hasSum_sec_d3","s":"hasSum_sec_d3","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The norms divisible by 3 sum to `3^{−s} ζ_K`**: they are the norms of `(λ) I`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.hasSum_edge_d3","s":"hasSum_edge_d3","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The edge's norms divisible by 3 sum to `3^{−2s} ζ(2s)`**: `3 ∣ m²` exactly when `3 ∣ m`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.tsum_cone_d3","s":"tsum_cone_d3","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The cone's norms divisible by 3** sum to `3^{−s} ζ L(χ₋₃) − 3^{−2s} ζ(2s)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.twisted_eq","s":"twisted_eq","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The flux closed form**: with one unit of `ℤ/3` flux the SU(3) lattice sum is `½[(3^{1−s} − 1) ζ(s) L(s, χ₋₃) + (1 − 3^{1−2s}) ζ(2s)]` for `Re s > 1`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.EisensteinCount.mellin_su3TorusTwisted_eq","s":"mellin_su3TorusTwisted_eq","m":"Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount","f":"Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean","d":"**The SU(3) torus with one unit of `ℤ/3` flux**: its area transform is `Γ(s) 3^s · ½[(3^{1−s} − 1) ζ(s) L(s, χ₋₃) + (1 − 3^{1−2s}) ζ(2s)]` for `Re s > 1`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.holeBand_horizons","s":"holeBand_horizons","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"The endpoints of `holeBand q` are the two horizons of the rung `q + 1`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.covers_Icc","s":"covers_Icc","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"`[a, a r]` meets every orbit of the dilation by `r`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.holeBand_fundamental","s":"holeBand_fundamental","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"**A hole is a band.** The radii between the two horizons of the rung `q + 1` form a fundamental band for `q`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.holeBand_logLength","s":"holeBand_logLength","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"The log-length of a hole is `log q`, the log of its horizon ratio.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.stackBand_fundamental","s":"stackBand_fundamental","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"**Holes stack.** The hole of `m` followed by the hole of `n` dilated by `m` is a fundamental band for `m n`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.stackBand_logLength","s":"stackBand_logLength","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.not_cyclic_two_primes","s":"not_cyclic_two_primes","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"For distinct primes, `log p` and `log q` generate a subgroup of `ℝ` that is not cyclic.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.dense_two_primes","s":"dense_two_primes","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"For distinct primes, `ℤ log p + ℤ log q` is dense in `ℝ`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.covers_two_primes","s":"covers_two_primes","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"**Two primes cannot share one line.** For distinct primes `p`, `q`, every `x > 0` is carried into any interval `(a, b)`, `0 < a < b`, by a product of powers of `p` and `q`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.band_covers_two_primes","s":"band_covers_two_primes","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"Every band covers the positive reals modulo the dilations by two distinct primes together.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.short_band_two_primes","s":"short_band_two_primes","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"**No circle for two primes.** One prime closes the line into a circle of length exactly `log p` (`holeBand_fundamental`); for two distinct primes, a band of every log-length `ε > 0`, however small, already covers.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.dist_self_add","s":"dist_self_add","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.width_product","s":"width_product","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"**Products do not see the angle.** Two segments from a common point `o`, along any `u` and `v`, have a Minkowski sum of mean width `‖u‖ + ‖v‖`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.width_product_holes","s":"width_product_holes","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"With lengths `log p` and `log q`, the product hole has mean width `log (p q)` in every direction.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.width_shared_bit","s":"width_shared_bit","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"**One shared bit sees the angle.** A bit shared by `o`, `o + u`, `o + v` costs `(‖u‖ + ‖v‖ + ‖u − v‖)/2`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.dist_of_shared_bit","s":"dist_of_shared_bit","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"The distance between the far ends is fixed by the cost of the shared bit, and conversely.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.shared_bit_bounds","s":"shared_bit_bounds","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"The shared bit costs between the longer segment and the sum of the two.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HolePlacement.place_holes","s":"place_holes","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","f":"Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean","d":"**The holes placed.** Each hole is OpenAI's band for its degree, with log-length the log of its horizon ratio; holes stack, so the hole of `m n` has log-length `log m + log n`; two distinct primes cannot be closed on one line, since a band of every positive log-length covers modulo both.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.root_quadratic","s":"root_quadratic","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"**The Frobenius root of a hole**: `α = √q e^δ` is a root of `X² − 2√q cosh δ · X + q`, for every complex rapidity `δ`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.photon_root","s":"photon_root","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"**The photon is a real rapidity**: at `δ = ½ log q` the root is `q` and the Hecke value `q + 1`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.matter_root","s":"matter_root","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"**Matter is the same rapidity, Wick-rotated**: at `δ = −iθ` the root is `√q e^{−iθ}` and the Hecke value `2√q cos θ`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.shape_re","s":"shape_re","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.shape_im","s":"shape_im","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.matterLog_re","s":"matterLog_re","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.matterLog_im","s":"matterLog_im","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.exp_matterLog","s":"exp_matterLog","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.matter_shape","s":"matter_shape","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"**The twist is the Satake angle**: the matter torus has shape `θ/(2π) + i log q/(4π)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.edge_shape","s":"edge_shape","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"The Ramanujan edge, `θ = 0`, is untwisted: shape `i log q/(4π)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.photon_shape","s":"photon_shape","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"The photon, root `q`, is untwisted and twice as tall: shape `i log q/(2π)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.shape_log_choice","s":"shape_log_choice","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"**Another logarithm of the same root moves the shape by an integer.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.shape_turn","s":"shape_turn","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"**A full turn of the angle is the move `τ ↦ τ + 1`.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.shape_swap","s":"shape_swap","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"**The other root is the reflection `τ ↦ −τ̄`.**","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.one_hole_torus","s":"one_hole_torus","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"**One hole is a torus**: when `Re L ≠ 0` (the root is not on the unit circle), `2πi` and `L` span a discrete subgroup.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.periods_independent","s":"periods_independent","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"The three periods of two distinct primes are independent over `ℤ`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.no_common_torus","s":"no_common_torus","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"**Two primes still need two tori**: for distinct primes, the periods `2πi`, `L_p`, `L_q` span no discrete subgroup of `ℂ`, since a discrete subgroup of the plane has rank at most two.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.cosh_dist_holes","s":"cosh_dist_holes","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"**The distance between two holes.** In the hyperbolic metric of the upper half-plane, `cosh d = 1 + (4(θ_a − θ_b)² + (log a − log b)²)/(2 log a log b)`.","ax":["propext","Classical.choice","Quot.sound"]},{"n":"RH.HoleRotation.rotate_holes","s":"rotate_holes","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","f":"Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean","d":"**The holes placed with rotation.** Every hole's root solves its quadratic at every complex rapidity; one hole is a torus whose twist is its angle, a full turn being `τ ↦ τ + 1` and the other root `τ ↦ −τ̄`; two distinct primes span no common torus.","ax":["propext","Classical.choice","Quot.sound"]}]};
+const D = {};
+
 const $ = id => document.getElementById(id);
-const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const code = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
-const TH = {}; DATA.thms.forEach(t => TH[t.n] = t);
-const STD = ['propext', 'Classical.choice', 'Quot.sound'];
-function stat(t) {
-  if (!t) return '<span class="muted">earlier module, on the statement graph</span>';
-  if (!t.ax) return '<span class="bad">no axiom line</span>';
-  return t.ax.every(a => STD.includes(a)) ? '<span class="ok">✓ standard axioms</span>' : '<span class="bad">' + esc(t.ax.join(', ')) + '</span>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
 }
-function canvas(id, ratio) {
-  const cv = $(id), W = cv.clientWidth, H = Math.round(W * ratio), d = window.devicePixelRatio || 1;
-  cv.width = W * d; cv.height = H * d; cv.style.height = H + 'px';
-  const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return [c, W, H];
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
 }
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
 
-/* ---------- the chain ---------- */
-const N = s => 'RH.YangMillsTheta.' + s, HP = s => 'RH.HolePlacement.' + s, HR = s => 'RH.HoleRotation.' + s;
-const BOX = [
-  {x: 10, y: 170, w: 180, h: 84, g: 'gauge', t: 'SU(2) lattice torus', s: ['Wilson weight, Haar measure', 'on every link'], L: ['RH.MigdalJoin.migdal_torus']},
-  {x: 215, y: 170, w: 170, h: 84, g: 'gauge', t: 'Σₖ Wₖ(β)^A', s: ['Migdal: spins k/2,', 'A plaquettes'], L: ['RH.MigdalJoin.migdal_torus', N('weight_eq'), N('weight_rec')]},
-  {x: 430, y: 170, w: 190, h: 84, g: 'gauge', t: 'Z(t) = Σ e^(−k(k+2)t)', s: ['the continuum torus', 'of area t'], L: [N('tendsto_weight'), N('tendsto_gap'), N('tendsto_torus'), N('tendsto_torus_twisted'), N('tendsto_square')]},
-  {x: 660, y: 170, w: 150, h: 84, g: 'zeta', t: 'Γ(s) ζ(2s)', s: ['its area transform;', 'flux: × (1 − 2^(1−2s))'], L: [N('mellin_ymTorus'), N('mellin_ymTorusTwisted'), N('area_duality'), N('mellin_ymRenorm')]},
-  {x: 840, y: 170, w: 150, h: 84, g: 'zeta', t: 'zeros on Re s = ¼', s: ['RH, stated on the', 'gauge theory'], L: [N('riemannHypothesis_iff_ymTorus'), N('ymTorus_zeros_on_line'), N('lattice_yangMills_zeta')]},
-  {x: 215, y: 30, w: 230, h: 76, g: 'gauge', t: 'Hecke degree q + 1', s: ['coupling with W₁ = 2√q/(q + 1)'], L: [N('matched_weight'), N('hecke_ratio_le_weight'), N('tendsto_matchedCoupling_mul_sq')]},
-  {x: 480, y: 30, w: 230, h: 76, g: 'gauge', t: 'a prime p', s: ['N × N lattice at degree p^(1/N)'], L: [N('tendsto_prime_torus'), N('hecke_gauge_zeta')]},
-  {x: 745, y: 30, w: 245, h: 92, g: 'zeta', t: 'SU(3): Γ(s)3^s(ζL(χ₋₃) − ζ(2s))', s: ['Casimir = Eisenstein norm / 3;', 'ideals of ℤ[ω] = sector points;', 'flux: ½[(3¹⁻ˢ−1)ζL + (1−3¹⁻²ˢ)ζ(2s)]'], L: ['RH.SU3Torus.casimir_shift', 'RH.SU3Torus.mellin_su3Torus', 'RH.SU3Torus.mellin_su3TorusTwisted', 'RH.EisensteinCount.card_ideals_eq', 'RH.EisensteinCount.eisensteinCount', 'RH.EisensteinCount.mellin_su3Torus_eq', 'RH.EisensteinCount.card_ideals_three_mul', 'RH.EisensteinCount.twisted_eq', 'RH.EisensteinCount.mellin_su3TorusTwisted_eq']},
-  {x: 10, y: 330, w: 200, h: 84, g: 'hole', t: 'the hole of q', s: ['horizons ½ and q/2', '(rung q + 1)'], L: [HP('holeBand_horizons'), HP('holeBand_logLength')]},
-  {x: 255, y: 330, w: 210, h: 84, g: 'hole', t: 'a band, a loop', s: ['dilation r ↦ q r,', 'length log q; holes stack'], L: [HP('holeBand_fundamental'), HP('stackBand_fundamental'), HP('stackBand_logLength'), HP('width_product_holes'), HP('width_shared_bit')]},
-  {x: 520, y: 330, w: 220, h: 84, g: 'hole', t: 'a torus', s: ['root √q e^δ, δ = −iθ;', 'τ = θ/2π + i log q/4π'], L: [HR('root_quadratic'), HR('photon_root'), HR('matter_root'), HR('one_hole_torus'), HR('matter_shape'), HR('photon_shape')]},
-  {x: 790, y: 330, w: 200, h: 84, g: 'hole', t: 'a point on the table', s: ['hyperbolic distance', 'between holes'], L: [HR('shape_turn'), HR('shape_swap'), HR('shape_log_choice'), HR('cosh_dist_holes')]},
-  {x: 255, y: 460, w: 210, h: 64, g: 'hole', t: 'two primes: dense', s: ['no loop carries both'], L: [HP('dense_two_primes'), HP('covers_two_primes'), HP('short_band_two_primes')]},
-  {x: 520, y: 460, w: 220, h: 64, g: 'hole', t: 'two primes: two tori', s: ['no common torus'], L: [HR('periods_independent'), HR('no_common_torus')]},
-];
-const ARR = [
-  [190, 212, 215, 212, ''], [385, 212, 430, 212, 'β → ∞'], [620, 212, 660, 212, ''], [810, 212, 840, 212, 'RH'],
-  [330, 106, 410, 205, 'q → 1'], [595, 106, 525, 170, '(log p)²/24'], [800, 106, 735, 170, 'SU(3)'],
-  [210, 372, 255, 372, 'dilate'], [465, 372, 520, 372, 'rotate'], [740, 372, 790, 372, ''],
-  [360, 414, 360, 460, ''], [630, 414, 630, 460, ''],
-];
-function drawFlow() {
-  let s = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + css('--muted') + '"/></marker></defs>';
-  s += '<text class="al" x="10" y="152">gauge theory to ζ</text><text class="al" x="10" y="312">holes placed in OpenAI\'s geometry</text>';
-  ARR.forEach(([x1, y1, x2, y2, l]) => {
-    s += `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)"/>`;
-    if (l) s += y1 === y2 ? `<text class="al" text-anchor="middle" x="${(x1 + x2) / 2}" y="${y1 - 8}">${esc(l)}</text>`
-      : `<text class="al" x="${(x1 + x2) / 2 + 8}" y="${(y1 + y2) / 2}">${esc(l)}</text>`;
-  });
-  BOX.forEach((b, i) => {
-    s += `<g class="bx ${b.g}" data-i="${i}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="9"/>`;
-    s += `<text x="${b.x + 10}" y="${b.y + 24}" style="font-weight:600">${esc(b.t)}</text>`;
-    b.s.forEach((line, k) => s += `<text class="s" x="${b.x + 10}" y="${b.y + 44 + 15 * k}">${esc(line)}</text>`);
-    s += '</g>';
-  });
-  $('flow').innerHTML = s;
-  const tip = $('tip');
-  $('flow').querySelectorAll('.bx').forEach(g => {
-    const b = BOX[+g.dataset.i];
-    g.addEventListener('mousemove', e => {
-      tip.innerHTML = '<b>' + esc(b.t) + '</b><br>' + b.L.map(n => '<code>' + esc(n) + '</code> ' + stat(TH[n])).join('<br>');
-      tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 440) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
-    });
-    g.addEventListener('mouseleave', () => tip.style.display = 'none');
-    g.addEventListener('click', () => { filterStatements(b.L); location.hash = '#statements'; });
-  });
-}
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
 
-/* ---------- lattice to continuum ---------- */
-function besselW(b, K) {   // W_k(b) = I_{k+1}(b)/I_1(b), k < K, by the downward recursion I_{n-1} = I_{n+1} + (2n/b) I_n
-  const n0 = K + 60 + Math.floor(6 * Math.sqrt(b)); let v = new Array(n0 + 2).fill(0); v[n0] = 1e-280;
-  for (let n = n0; n > 1; n--) { v[n - 1] = v[n + 1] + 2 * n / b * v[n]; if (v[n - 1] > 1e200) v = v.map(x => x * 1e-200); }
-  const out = []; for (let k = 0; k < K; k++) out.push(v[k + 1] / v[1]); return out;
-}
-const contZ = t => { let s = 0; for (let k = 0; k < 400; k++) { const e = Math.exp(-k * (k + 2) * t); s += e; if (e < 1e-16) break; } return s; };
-function drawConv() {
-  const [c, W, H] = canvas('convcv', 0.62), b = Math.pow(10, +$('beta').value), Wk = besselW(b, 200);
-  const t0 = 0.02, t1 = 1.2, X = t => 44 + (W - 60) * (t - t0) / (t1 - t0), Y = z => H - 30 - (H - 50) * (z - 1) / 5.6;
-  c.clearRect(0, 0, W, H); c.strokeStyle = css('--grid'); c.fillStyle = css('--muted'); c.font = '11px sans-serif'; c.lineWidth = 1;
-  for (let z = 1; z <= 6.5; z += 1) { c.beginPath(); c.moveTo(44, Y(z)); c.lineTo(W - 16, Y(z)); c.stroke(); c.fillText(z.toFixed(0), 24, Y(z) + 4); }
-  for (let t = 0.2; t <= 1.21; t += 0.2) { c.fillText(t.toFixed(1), X(t) - 8, H - 12); }
-  c.fillText('area t', W - 50, H - 12);
-  c.strokeStyle = css('--ink'); c.lineWidth = 2; c.beginPath();
-  for (let i = 0; i <= 300; i++) { const t = t0 + (t1 - t0) * i / 300, y = Y(Math.min(6.6, contZ(t))); i ? c.lineTo(X(t), y) : c.moveTo(X(t), y); } c.stroke();
-  c.strokeStyle = css('--matter'); c.lineWidth = 1.6; c.beginPath();
-  for (let i = 0; i <= 300; i++) {
-    const t = t0 + (t1 - t0) * i / 300, A = Math.max(1, Math.round(2 * b * t)); let z = 0;
-    for (const w of Wk) { const e = Math.pow(w, A); z += e; if (e < 1e-16) break; }
-    const y = Y(Math.min(6.6, z)); i ? c.lineTo(X(t), y) : c.moveTo(X(t), y);
-  } c.stroke();
-  const w1 = Wk[1], eta = Math.acosh(1 / w1), q = Math.exp(2 * eta);
-  $('betaout').textContent = 'β = ' + b.toFixed(b < 10 ? 2 : 0);
-  $('convkv').innerHTML = [['coupling β', b.toFixed(b < 10 ? 3 : 1)], ['W₁(β)', w1.toFixed(6)], ['β(1 − W₁)', (b * (1 - w1)).toFixed(5) + ' → 3/2'],
-    ['matched degree q', q.toFixed(6) + ' (W₁ = 2√q/(q + 1))'], ['β (½ log q)²', (b * eta * eta).toFixed(5) + ' → 3'],
-    ['Z(0.3): lattice / continuum', (() => { const A = Math.round(0.6 * b); let z = 0; for (const w of Wk) z += Math.pow(w, Math.max(1, A)); return z.toFixed(6) + ' / ' + contZ(0.3).toFixed(6); })()]]
-    .map(([k, v]) => '<b>' + k + '</b><span class="mono">' + v + '</span>').join('');
-}
 
-/* ---------- SU(3): the Eisenstein lattice ---------- */
-const eN = (m, n) => m * m + m * n + n * n;
-const chi3 = d => d % 3 === 0 ? 0 : (d % 3 === 1 ? 1 : -1);
-const rCount = N => { let c = 0; for (let d = 1; d <= N; d++) if (N % d === 0) c += chi3(d); return c; };
-const isSq = N => Math.round(Math.sqrt(N)) ** 2 === N;
-const inS = (m, n) => m >= 1 && n >= 0;
-function secPts(N) { const o = []; for (let m = 1; m * m <= N; m++) for (let n = 0; eN(m, n) <= N; n++) if (eN(m, n) === N) o.push([m, n]); return o; }
-const rot = ([x, y]) => [-y, x + y];
-let SU3SEL = [2, 1], SU3V = null;
-function drawSU3() {
-  const [c, W, H] = canvas('su3cv', 0.82), N0 = Math.max(1, Math.min(57, +$('su3n').value || 1)), R = 8;
-  const sc = Math.min(W, H) / (2 * R + 1.2), cx = W / 2, cy = H / 2;
-  const X = (m, n) => cx + sc * (m + n / 2), Y = (m, n) => cy - sc * n * 0.8660254;
-  SU3V = {X, Y, sc};
-  c.clearRect(0, 0, W, H);
-  const RR = sc * R * 1.04;
-  c.fillStyle = css('--photon-bg'); c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, RR, 0, -Math.PI / 3, true); c.closePath(); c.fill();
-  c.strokeStyle = css('--edge'); c.setLineDash([3, 4]); c.lineWidth = 1;
-  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + RR * Math.cos(a), cy - RR * Math.sin(a)); c.stroke(); }
-  c.strokeStyle = css('--hi'); c.beginPath(); c.arc(cx, cy, sc * Math.sqrt(N0), 0, 7); c.stroke(); c.setLineDash([]);
-  for (let m = -2 * R; m <= 2 * R; m++) for (let n = -2 * R; n <= 2 * R; n++) {
-    const N = eN(m, n); if (N === 0 || N > R * R) continue;
-    const sec = inS(m, n), edge = sec && n === 0, three = N % 3 === 0;
-    c.globalAlpha = sec ? 1 : 0.35; c.fillStyle = three ? css('--hi') : css('--matter');
-    c.beginPath(); c.arc(X(m, n), Y(m, n), sec ? 4.2 : 2.8, 0, 7); c.fill();
-    if (edge) { c.strokeStyle = css('--ink'); c.lineWidth = 1.2; c.strokeRect(X(m, n) - 6, Y(m, n) - 6, 12, 12); }
-    if (N === N0) { c.globalAlpha = 1; c.strokeStyle = css('--ink'); c.lineWidth = 1.6; c.beginPath(); c.arc(X(m, n), Y(m, n), 7, 0, 7); c.stroke(); }
-  }
-  c.globalAlpha = 1;
-  if (SU3SEL) { const [m, n] = SU3SEL; c.strokeStyle = css('--accent'); c.lineWidth = 2.2; c.beginPath(); c.arc(X(m, n), Y(m, n), 9, 0, 7); c.stroke(); }
-  c.fillStyle = css('--ink'); c.beginPath(); c.arc(cx, cy, 2, 0, 7); c.fill();
-  c.fillStyle = css('--muted'); c.font = '11px sans-serif';
-  c.fillText('edge n = 0: ζ(2s)', X(R - 2.6, 0), Y(0, 0) + 18);
-  c.fillText('cone m, n ≥ 1: the irreps', cx + sc * 1.4, cy - sc * 7.6);
-  // the count for N0
-  const sp = secPts(N0), cone = sp.filter(([m, n]) => n >= 1), r = rCount(N0), sp3 = secPts(3 * N0);
-  $('su3kv').innerHTML = [['norm N', N0], ['sector points (ideals of norm N)', sp.length + (sp.length ? ': ' + sp.map(([m, n]) => '(' + m + ', ' + n + ')').join(' ') : '')],
-    ['Σ_{d∣N} χ₋₃(d)', r + (r === sp.length ? ' ✓' : ' ✗')],
-    ['cone: irreps with C₂ + 1 = N/3', cone.length + (cone.length ? ': ' + cone.map(([m, n]) => '(' + (m - 1) + ', ' + (n - 1) + ')').join(' ') : '') + ' = Σχ − [N square] = ' + (r - (isSq(N0) ? 1 : 0))],
-    ['ideals of norm 3N', sp3.length + (sp3.length === sp.length ? ' = ideals of norm N ✓' : ' ✗')]]
-    .map(([k, v]) => '<b>' + k + '</b><span class="mono">' + v + '</span>').join('');
-  // the selected point
-  if (SU3SEL) {
-    const [m, n] = SU3SEL, N = eN(m, n); let v = [m, n], k = 0; while (!inS(...v) && k < 6) { v = rot(v); k++; }
-    const rows = [['point m + nε', '(' + m + ', ' + n + '), norm ' + N], ['turn into the sector', 'ε^' + k + ' → (' + v[0] + ', ' + v[1] + ')']];
-    if (inS(m, n) && n >= 1) { const a = m - 1, b = n - 1, t = (a + 2 * b) % 3;
-      rows.push(['SU(3) irrep (a, b)', '(' + a + ', ' + b + '), dimension ' + (a + 1) * (b + 1) * (a + b + 2) / 2]);
-      rows.push(['Casimir C₂ = N/3 − 1', ((N - 3) / 3).toFixed(4).replace(/\.?0+$/, '')]);
-      rows.push(['triality a + 2b mod 3; flux weight', t + '; ' + (N % 3 === 0 ? '1' : '−½')]); }
-    else if (inS(m, n)) rows.push(['on the edge', 'norm m² = ' + N + ', a term of ζ(2s)']);
-    if (N % 3 === 0) { const q = (m - n) / 3; rows.push(['3 ∣ N: λ divides it', '(' + m + ', ' + n + ') = λ·(' + (m - q) + ', ' + (-q) + ')']); }
-    $('su3pt').innerHTML = rows.map(([k, v]) => '<b>' + k + '</b><span class="mono">' + v + '</span>').join('');
-  }
-  const tr = ['<tr><th>N</th><th>ideals</th><th>Σχ₋₃</th><th>irreps (a, b)</th><th>flux weight</th></tr>'];
-  for (let N = 1; N <= 28; N++) { const p = secPts(N); if (!p.length) continue; const cn = p.filter(([m, n]) => n >= 1);
-    tr.push(`<tr${N === N0 ? ' style="background:var(--soft)"' : ''}><td class="mono">${N}</td><td class="mono">${p.length}</td><td class="mono">${rCount(N)}</td><td class="mono">${cn.map(([m, n]) => '(' + (m - 1) + ',' + (n - 1) + ')').join(' ') || '—'}</td><td class="mono">${cn.length ? (N % 3 === 0 ? '1' : '−½') : ''}</td></tr>`); }
-  $('su3tab').innerHTML = tr.join('');
-}
-$('su3cv').addEventListener('click', e => {
-  const r = $('su3cv').getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, {X, Y} = SU3V;
-  let best = null, bd = 12;
-  for (let m = -20; m <= 20; m++) for (let n = -20; n <= 20; n++) { const N = eN(m, n); if (!N || N > 64) continue;
-    const d = Math.hypot(X(m, n) - mx, Y(m, n) - my); if (d < bd) { bd = d; best = [m, n]; } }
-  if (best) { SU3SEL = best; $('su3n').value = eN(...best); drawSU3(); }
-});
-$('su3n').addEventListener('input', drawSU3);
+const svg = (id, w, h, aria, s) => { $(id).innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${s}</svg>`; }, num = (v, d = 2) => String(+v.toFixed(d)).replace('-', '−'), css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const txt = (x, y, t, o = '') => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="12" fill="var(--muted)" ${o}>${t}</text>`, line = (pts, sx, sy) => pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join('');
+const kv = (id, rows) => { $(id).innerHTML = rows.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join(''); };
 
-/* ---------- holes as bands ---------- */
-function drawBands() {
-  const L = r => 40 + 560 * (Math.log(r) - Math.log(0.5)) / (Math.log(4.2) - Math.log(0.5));
-  let s = `<line class="ar" x1="40" y1="250" x2="610" y2="250"/>`;
-  [0.5, 1, 1.5, 2.5, 3, 3.5].forEach(r => s += `<line class="ar" x1="${L(r)}" y1="246" x2="${L(r)}" y2="254"/><text class="al" x="${L(r) - 8}" y="270">${r === 0.5 ? '½' : r}</text>`);
-  s += `<text class="al" x="520" y="290">radius r (log scale)</text>`;
-  [[2, 30], [3, 62], [5, 94], [7, 126]].forEach(([p, y]) => {
-    s += `<rect x="${L(0.5)}" y="${y}" width="${L(p / 2) - L(0.5)}" height="20" rx="4" fill="${css('--photon-bg')}" stroke="${css('--photon')}"/>`;
-    s += `<text class="al" x="${L(0.5) + 8}" y="${y + 14}">hole of ${p}: ½ to ${p === 2 ? 1 : p + '/2'}, length log ${p}</text>`;
-  });
-  s += `<rect x="${L(0.5)}" y="170" width="${L(1) - L(0.5)}" height="20" rx="4" fill="${css('--photon-bg')}" stroke="${css('--photon')}"/>`;
-  s += `<rect x="${L(1)}" y="170" width="${L(3) - L(1)}" height="20" rx="4" fill="${css('--soft')}" stroke="${css('--matter')}"/>`;
-  s += `<text class="al" x="${L(0.5) + 4}" y="164">hole of 2</text><text class="al" x="${L(1) + 6}" y="164">hole of 3, dilated by 2</text><text class="al" x="${L(3) + 6}" y="184">= hole of 6</text>`;
-  s += `<line x1="${L(0.5)}" y1="20" x2="${L(0.5)}" y2="236" stroke="${css('--hi')}" stroke-dasharray="3 3"/><text class="al" x="${L(0.5) + 4}" y="226" style="fill:${css('--hi')}">every inner horizon: ½</text>`;
-  $('bandsvg').innerHTML = s;
-  // continued fraction of log 3 / log 2: the products 3^a / 2^b closest to 1
-  const x = Math.log(3) / Math.log(2); let a = [], y = x;
-  for (let i = 0; i < 9; i++) { const f = Math.floor(y); a.push(f); y = 1 / (y - f); }
-  let h1 = 1, h0 = 0, k1 = 0, k0 = 1, rows = ['<tr><th>3^a / 2^b</th><th>value</th><th>|log|</th></tr>'];
-  for (const ai of a) { const h = ai * h1 + h0, k = ai * k1 + k0; h0 = h1; h1 = h; k0 = k1; k1 = k; if (k < 2) continue;
-    const lg = k * Math.log(3) - h * Math.log(2); rows.push(`<tr><td class="mono">3^${k} / 2^${h}</td><td class="mono">${Math.exp(lg).toFixed(6)}</td><td class="mono">${Math.abs(lg).toExponential(2)}</td></tr>`); }
-  $('cftab').innerHTML = rows.join('');
-}
+// holes, tori and ζ, as a story (scripts/torusview.py)
+const PR = [2, 3, 5, 7, 13, 17, 19, 23], TAU = 2 * Math.PI, isP = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; }; let p = 5, kind = 'matter', S = 3.6;
+$('pp').innerHTML = PR.map(q => `<option${q === p ? ' selected' : ''}>${q}</option>`).join('');
+const AP = {}; const ap = q => { if (q in AP) return AP[q]; let c = 0; for (let x = 0; x < q; x++){ const f = (((x * x * x - x * x - 10 * x - 20) % q) + q) % q; for (let y = 0; y < q; y++) if ((y * y + y) % q === f) c++; } return AP[q] = q - c; };   // y² + y = x³ − x² − 10x − 20
+const TA = [0n, 1n]; { const s1 = [0n]; for (let m = 1; m <= 100; m++){ let v = 0n; for (let d = 1; d <= m; d++) if (m % d === 0) v += BigInt(d); s1.push(v); } for (let n = 2; n <= 100; n++){ let a = 0n; for (let m = 1; m < n; m++) a += s1[m] * TA[n - m]; TA.push(-24n * a / BigInt(n - 1)); } }
+const th = q => Math.acos(ap(q) / (2 * Math.sqrt(q))), thD = q => Math.acos(Number(TA[q]) / (2 * Math.pow(q, 5.5))), deg = a => num(a * 180 / Math.PI, 1) + '°';
 
-/* ---------- arithmetic: tau(p) of Delta, a_p of 11a ---------- */
-const NMAX = 401;
-const TAU = (() => {   // Delta = q prod (1 - q^n)^24, coefficients by BigInt
-  const P = new Array(NMAX).fill(0n); P[0] = 1n;
-  for (let n = 1; n < NMAX; n++) for (let r = 0; r < 24; r++) for (let k = NMAX - 1; k >= n; k--) P[k] -= P[k - n];
-  const t = new Array(NMAX + 1).fill(0n); for (let m = 1; m <= NMAX; m++) t[m] = P[m - 1]; return t;
-})();
-const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
-function a11(p) {   // y^2 + y = x^3 - x^2 - 10x - 20
-  if (p === 11) return 1;
-  let cnt = 0; for (let x = 0; x < p; x++) { const f = ((x * x % p * x - x * x - 10 * x - 20) % p + 3 * p * p) % p;
-    for (let y = 0; y < p; y++) if ((y * y + y) % p === f) cnt++; }
-  return p - cnt;
-}
-function hole(form, p, freeTh) {
-  if (form === 'delta') { const q = Math.pow(p, 11), c = Number(TAU[p]) / (2 * Math.pow(p, 5.5)); return {q, lq: 11 * Math.log(p), th: Math.acos(Math.max(-1, Math.min(1, c)))}; }
-  if (form === 'e11') { const c = a11(p) / (2 * Math.sqrt(p)); return {q: p, lq: Math.log(p), th: Math.acos(Math.max(-1, Math.min(1, c)))}; }
-  return {q: p, lq: Math.log(p), th: freeTh};
-}
-const shape = h => ({x: h.th / (2 * Math.PI), y: h.lq / (4 * Math.PI)});
+// ---------- the walk, from above and on the doughnut ----------
+const twist = () => kind === 'light' ? 0 : th(p), phi0 = .5;
+function drawAnn(){ const W = 460, H = 400, cx = W / 2, cy = H / 2, R0 = 62, R1 = 182, tw = twist(), at = (r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)]; let s = `<circle cx="${cx}" cy="${cy}" r="${R1}" fill="var(--s1)" fill-opacity=".1" stroke="var(--s1)" stroke-width="2.4"/><circle cx="${cx}" cy="${cy}" r="${R0}" fill="var(--panel)" stroke="var(--s1)" stroke-width="2.4"/>`;
+  const k = Math.floor(S), f = S - k; for (let i = 0; i <= k; i++){ const a = phi0 + i * tw, A = at(R0, a), B = at(R0 + (R1 - R0) * (i < k ? 1 : f), a), o = Math.max(.25, 1 - .12 * (k - i)); s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--s2)" stroke-width="2.6" stroke-opacity="${o}"/>`; const T = at(R0 - 13, a), U = at(R1 + 13, a);
+    if (tw > 0 ? i < 12 : i === 0){ if (i > 0) s += txt(T[0], T[1] + 4, i, 'text-anchor="middle" style="fill:var(--ink)"'); if (i < k || tw === 0) s += txt(U[0], U[1] + 4, tw > 0 ? i + 1 : '1', 'text-anchor="middle" style="fill:var(--ink)"'); if (tw === 0) s += txt(T[0], T[1] + 4, '1', 'text-anchor="middle" style="fill:var(--ink)"'); } }
+  const D = at(R0 + (R1 - R0) * f, phi0 + k * tw); s += `<circle cx="${D[0]}" cy="${D[1]}" r="8" fill="var(--s2)" stroke="var(--panel)" stroke-width="2"/>`; svg('c-ann', W, H, 'the band between the two horizons and the walk across it', s);
+  $('ann-h').textContent = kind === 'light' ? `Light’s torus at ${p}: stretch by ${p}, no turn` : `Our curve’s torus at ${p}: stretch by √${p}, turn by ${deg(tw)}`; $('don-cap').textContent = kind === 'light' ? 'Every trip ends where it began' : `Every trip ends ${deg(tw)} further round`; }
+function drawDonut(){ const cv = $('donut'), W = 460, H = 400, dpr = window.devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + '/' + H; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const R = 1, r = .43, k = 145, ca = Math.cos(.95), sa = Math.sin(.95), P = (U, V, e = 0) => { const q = R + (r + e) * Math.cos(V), x = q * Math.cos(U), y = q * Math.sin(U), z = (r + e) * Math.sin(V); return [W / 2 + k * x, H / 2 - k * (y * ca + z * sa), z * ca - y * sa]; }, nz = (U, V) => Math.sin(V) * ca - Math.cos(V) * Math.sin(U) * sa, hex = v => [1, 3, 5].map(i => parseInt(css(v).slice(i, i + 2), 16)), a = hex('--panel'), b = hex('--s1'), mix = u => `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * u)).join()})`, it = [];
+  const nu = 60, nv = 26; for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++){ const U = TAU * i / nu, V = TAU * j / nv, dU = TAU / nu, dV = TAU / nv, n = nz(U + dU / 2, V + dV / 2); if (n < -.05) continue; const q = [P(U, V), P(U + dU, V), P(U + dU, V + dV), P(U, V + dV)]; it.push([(q[0][2] + q[2][2]) / 2, () => { g.beginPath(); q.forEach((c, m) => m ? g.lineTo(c[0], c[1]) : g.moveTo(c[0], c[1])); g.closePath(); g.fillStyle = g.strokeStyle = mix(.16 + .42 * Math.max(0, n)); g.lineWidth = 1; g.fill(); g.stroke(); }]); }
+  const tw = twist(), V = s => phi0 + tw * s, n = 48, K = Math.ceil(S * n); for (let i = 0; i < K; i++){ const s0 = i / n, s1 = Math.min(S, (i + 1) / n), m = (s0 + s1) / 2; if (nz(TAU * m, V(m)) < 0) continue; const A = P(TAU * s0, V(s0), .012), B = P(TAU * s1, V(s1), .012), o = Math.max(.3, 1 - .1 * (S - m)); it.push([(A[2] + B[2]) / 2 + .06, () => { g.globalAlpha = o; g.strokeStyle = css('--s2'); g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke(); g.globalAlpha = 1; }]); }
+  { const A = P(0, V(0)), D = P(TAU * S, V(S), .02); const seam = []; for (let j = 0; j <= 40; j++) seam.push(TAU * j / 40); for (let j = 0; j < 40; j++){ if (nz(0, (seam[j] + seam[j + 1]) / 2) < 0) continue; const x = P(0, seam[j], .01), y = P(0, seam[j + 1], .01); it.push([(x[2] + y[2]) / 2 + .05, () => { g.strokeStyle = css('--ink'); g.lineWidth = 2; g.beginPath(); g.moveTo(x[0], x[1]); g.lineTo(y[0], y[1]); g.stroke(); }]); }
+    if (nz(TAU * S, V(S)) > -.1) it.push([D[2] + .1, () => { g.fillStyle = css('--s2'); g.strokeStyle = css('--panel'); g.lineWidth = 2; g.beginPath(); g.arc(D[0], D[1], 8, 0, TAU); g.fill(); g.stroke(); }]); }
+  it.sort((x, y) => x[0] - y[0]).forEach(x => x[1]()); }
+const drawWalk = () => { $('kind').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === kind)); drawAnn(); drawDonut(); }; let wr = 0; const wstop = () => { cancelAnimationFrame(wr); wr = 0; $('walk').textContent = 'walk'; };
+$('kind').querySelectorAll('button').forEach(b => b.onclick = () => { kind = b.dataset.k; drawWalk(); }); $('wagain').onclick = () => { wstop(); S = 0; drawWalk(); };
+$('walk').onclick = () => { if (wr) return wstop(); if (S >= 11.99) S = 0; $('walk').textContent = 'stop'; let t0 = 0; const go = t => { if (t0) S = Math.min(12, S + (t - t0) / 1500); t0 = t; drawWalk(); if (S < 12) wr = requestAnimationFrame(go); else wstop(); }; wr = requestAnimationFrame(go); };
 
-/* ---------- with rotation ---------- */
-function drawTorus() {
-  const form = $('form').value; $('anglelab').style.display = form === 'free' ? '' : 'none';
-  let p = Math.max(2, Math.min(400, Math.round(+$('tprime').value))); while (!isPrime(p)) p++; $('tprime').value = p;
-  const h = hole(form, p, Math.PI * +$('angle').value), sh = shape(h);
-  $('torusout').textContent = `θ/π = ${(h.th / Math.PI).toFixed(4)}   log q = ${h.lq.toFixed(4)}   τ = ${sh.x.toFixed(4)} + ${sh.y.toFixed(4)} i`;
-  // log coordinates: x = log(2r) in [0, log q], y = angle
-  { const [c, W, H] = canvas('logcv', 0.75), m = 30, sc = Math.min((W - 2 * m) / (h.lq * 1.0), (H - 2 * m) / (2 * Math.PI + 0.6));
-    const X = u => m + u * sc, Y = v => H / 2 - v * sc;
-    c.clearRect(0, 0, W, H);
-    c.strokeStyle = css('--grid'); c.lineWidth = 1; c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(h.lq), Y(0)); c.stroke();
-    c.beginPath(); c.moveTo(X(0), Y(-Math.PI)); c.lineTo(X(0), Y(Math.PI)); c.stroke();
-    const a = [h.lq / 2, -h.th];   // log alpha
-    c.fillStyle = css('--band'); c.strokeStyle = css('--photon'); c.lineWidth = 1.2; c.beginPath();
-    c.moveTo(X(0), Y(-Math.PI)); c.lineTo(X(a[0]), Y(-Math.PI + a[1])); c.lineTo(X(a[0]), Y(Math.PI + a[1])); c.lineTo(X(0), Y(Math.PI)); c.closePath(); c.fill(); c.stroke();
-    c.strokeStyle = css('--ink'); c.lineWidth = 1.6; c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(a[0]), Y(a[1])); c.stroke();
-    c.fillStyle = css('--photon'); [[0, 0], [h.lq, 0]].forEach(([u, v]) => { c.beginPath(); c.arc(X(u), Y(v), 5, 0, 7); c.fill(); });
-    c.fillStyle = css('--matter'); [[h.lq / 2, h.th], [h.lq / 2, -h.th]].forEach(([u, v]) => { c.beginPath(); c.arc(X(u), Y(v), 5, 0, 7); c.fill(); });
-    c.fillStyle = css('--muted'); c.font = '11px sans-serif';
-    c.fillText('inner horizon ½', X(0) + 6, Y(0) - 8); c.fillText('outer q/2', X(h.lq) - 54, Y(0) + 14);
-    c.fillText('log α', X(a[0] / 2) + 6, Y(a[1] / 2) + 16); c.fillText('2πi', X(0) + 4, Y(Math.PI) + 12);
-    c.fillText('matter ±θ', X(h.lq / 2) + 7, Y(h.th) - 4); }
-  // the shape in the tau plane
-  { const [c, W, H] = canvas('taucv', 0.75), yph = 2 * sh.y, top = Math.max(1.3, 1.15 * yph), m = 30;
-    const sc = Math.min((W - 2 * m) / 1.7, (H - 2 * m) / top), X = x => m + (x + 0.25) * sc, Y = y => H - m - y * sc;
-    c.clearRect(0, 0, W, H); c.strokeStyle = css('--grid'); c.lineWidth = 1;
-    c.beginPath(); c.moveTo(X(-0.25), Y(0)); c.lineTo(X(1.45), Y(0)); c.stroke(); c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(0), Y(top)); c.stroke();
-    c.setLineDash([5, 4]); c.strokeStyle = css('--photon'); c.strokeRect(X(0), Y(yph), sc, yph * sc); c.setLineDash([]);
-    c.fillStyle = css('--band'); c.strokeStyle = css('--matter'); c.lineWidth = 1.6; c.beginPath();
-    c.moveTo(X(0), Y(0)); c.lineTo(X(1), Y(0)); c.lineTo(X(1 + sh.x), Y(sh.y)); c.lineTo(X(sh.x), Y(sh.y)); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = css('--matter'); c.beginPath(); c.arc(X(sh.x), Y(sh.y), 5, 0, 7); c.fill();
-    c.fillStyle = css('--muted'); c.font = '11px sans-serif'; c.fillText('0', X(0) - 10, Y(0) + 12); c.fillText('1', X(1) - 3, Y(0) + 12);
-    c.fillText('τ', X(sh.x) + 7, Y(sh.y) - 5); c.fillText('twist θ/2π = ' + sh.x.toFixed(3), X(0) + 4, Y(0) - 6);
-    c.fillText('photon: i log q/2π', X(1) + 4, Y(yph) + 12); }
-}
+// ---------- the shape, and the table 0 ≤ x ≤ ½, x² + y² ≥ 1 ----------
+const shp = (t, lq) => [t / TAU, lq / (2 * TAU)], fold = ([x, y]) => { for (let i = 0; i < 300; i++){ x -= Math.round(x); const r = x * x + y * y; if (r < 1 - 1e-12){ x = -x / r; y /= r; } else break; } return [Math.abs(x), y]; }, inTab = ([x, y]) => x > -1e-9 && x < .5 + 1e-9 && x * x + y * y > 1 - 1e-9;
+function drawPar(){ const t = shp(th(p), Math.log(p)), W = 460, H = 330, k = 300, X = x => 60 + k * x, Y = y => H - 46 - k * y; let a = [1, 0], b = t.slice(), n = v => v[0] ** 2 + v[1] ** 2; for (let i = 0; i < 60; i++){ if (n(b) < n(a)) [a, b] = [b, a]; const m = Math.round((a[0] * b[0] + a[1] * b[1]) / n(a)); if (!m) break; b = [b[0] - m * a[0], b[1] - m * a[1]]; }
+  let s = ''; const M = Math.ceil(1.1 / t[1]); for (let j = -1; j <= M; j++) for (let i = -12; i < 12; i++){ const x = i + j * t[0], y = j * t[1]; if (x > -.17 && x < 1.31 && y > -.14 && y < .93) s += `<circle cx="${X(x)}" cy="${Y(y)}" r="3.4" fill="var(--muted)"/>`; }
+  const c = [.62, .46], j = Math.round((c[1] - (a[1] + b[1]) / 2) / t[1]), i = Math.round(c[0] - (a[0] + b[0]) / 2 - j * t[0]), o = [i + j * t[0], j * t[1]], poly = (o, a, b, col) => `<path d="M${X(o[0])},${Y(o[1])}L${X(o[0] + a[0])},${Y(o[1] + a[1])}L${X(o[0] + a[0] + b[0])},${Y(o[1] + a[1] + b[1])}L${X(o[0] + b[0])},${Y(o[1] + b[1])}Z" fill="var(${col})" fill-opacity=".28" stroke="var(${col})" stroke-width="2.4"/>`;
+  s = poly([0, 0], [1, 0], t, '--s2') + poly(o, a, b, '--s1') + s + txt(X(0), Y(0) + 24, '0', 'text-anchor="middle"') + txt(X(1), Y(0) + 24, 'one full turn', 'text-anchor="middle"'); svg('c-par', W, H, 'the flat torus and its parallelograms', s); const f = fold(t), g = Math.abs(a[0] * b[1] - a[1] * b[0]); $('par-h').textContent = `Our curve’s torus at ${p}, laid flat`;
+  const rb = n(a) <= n(b) ? [a, b] : [b, a], sh = [(rb[1][0] * rb[0][0] + rb[1][1] * rb[0][1]) / n(rb[0]), g / n(rb[0])]; $('c-par').dataset.ok = Math.abs(g - t[1]) < 1e-9 && inTab(f) && Math.abs(Math.abs(sh[0]) - f[0]) < 1e-9 && Math.abs(sh[1] - f[1]) < 1e-9; }
+const MT = []; for (let a = -6; a <= 6; a++) for (let b = -6; b <= 6; b++) for (let c = -6; c <= 6; c++) for (let d = -6; d <= 6; d++) if (a * d - b * c === 1) MT.push([a, b, c, d]);
+const hd = (z, w) => Math.acosh(1 + ((z[0] - w[0]) ** 2 + (z[1] - w[1]) ** 2) / (2 * z[1] * w[1])), tdist = (z, w) => { let m = hd(z, w); for (const [a, b, c, d] of MT) for (const u of [w, [-w[0], w[1]]]){ const D = (c * u[0] + d) ** 2 + (c * u[1]) ** 2; m = Math.min(m, hd(z, [((a * u[0] + b) * (c * u[0] + d) + a * c * u[1] * u[1]) / D, u[1] / D])); } return m; }; let pick = null;
+function drawTab(){ const W = 460, H = 400, Q = []; for (let q = 2; q < 100; q++) if (isP(q)){ if (q !== 11) Q.push({q, f: 'our curve', c: '--s1', z: fold(shp(th(q), Math.log(q)))}); Q.push({q, f: 'Δ', c: '--s2', z: fold(shp(thD(q), 11 * Math.log(q)))}); } const L = fold([0, Math.log(p) / TAU]), top = Math.max(4, L[1], ...Q.map(o => o.z[1])) * 1.12, X = x => 60 + x * 700, Y = y => H - 30 - (H - 46) * Math.log(y / .82) / Math.log(top / .82), here = Q.find(o => o.q === p && o.c === '--s1');
+  let d = `M${X(0)},${Y(top)}L${X(0)},${Y(1)}`; for (let i = 1; i <= 40; i++){ const x = i / 80; d += `L${X(x)},${Y(Math.sqrt(1 - x * x))}`; } d += `L${X(.5)},${Y(top)}`; let s = `<path d="${d}" fill="var(--s1)" fill-opacity=".08" stroke="var(--ink)" stroke-width="2"/>` + txt(X(0), H - 8, '0', 'text-anchor="middle"') + txt(X(.5), H - 8, '½', 'text-anchor="middle"'); [1, 2, 4, 8, 16, 32].filter(y => y < top).forEach(y => s += txt(X(0) - 10, Y(y) + 4, y, 'text-anchor="end"'));
+  Q.forEach((o, i) => { const on = o === here || (pick && pick.q === o.q && pick.f === o.f); s += `<g style="cursor:pointer" data-i="${i}" data-tip="${o.f} at ${o.q}: ${num(o.z[0], 4)} + ${num(o.z[1], 4)}i"><circle cx="${X(o.z[0])}" cy="${Y(o.z[1])}" r="${on ? 8 : 5}" fill="var(${o.c})" stroke="var(${on ? '--ink' : '--panel'})" stroke-width="${on ? 2 : 1}"/>${o.q < 30 || on ? txt(X(o.z[0]) + 9, Y(o.z[1]) + 4, o.q) : ''}</g>`; }); s += `<circle cx="${X(L[0])}" cy="${Y(L[1])}" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.4" data-tip="light at ${p}"/>`;
+  svg('c-tab', W, H, 'the table with the shapes of the primes', s); $('c-tab').querySelectorAll('[data-i]').forEach(e => e.addEventListener('click', () => { pick = Q[+e.dataset.i]; drawTab(); })); $('c-tab').dataset.ok = Q.every(o => inTab(o.z)) && Math.abs(Number(TA[2]) + 24) < 1e-9; kv('tabkv', [['our curve at ' + p, `${num(here.z[0], 3)} + ${num(here.z[1], 3)}i`], ['light at ' + p, `${num(L[1], 3)}i, on the wall`], [pick ? `from there to ${pick.f} at ${pick.q}` : 'click a point', pick ? num(tdist(here.z, pick.z), 3) : 'for its distance on the table']]); }
 
-/* ---------- the table ---------- */
-function reduce(z) {
-  let x = z.x, y = z.y;
-  for (let i = 0; i < 200; i++) { x -= Math.round(x); const r = x * x + y * y; if (r < 1 - 1e-12) { x = -x / r; y = y / r; } else break; }
-  return {x: Math.abs(x), y};
-}
-const hd = (a, b) => Math.acosh(1 + ((a.x - b.x) ** 2 + (a.y - b.y) ** 2) / (2 * a.y * b.y));
-const MATS = []; for (let a = -6; a <= 6; a++) for (let b = -6; b <= 6; b++) for (let c = -6; c <= 6; c++) for (let d = -6; d <= 6; d++) if (a * d - b * c === 1) MATS.push([a, b, c, d]);
-function act([a, b, c, d], z) { const den = (c * z.x + d) ** 2 + (c * z.y) ** 2; return {x: ((a * z.x + b) * (c * z.x + d) + a * c * z.y * z.y) / den, y: z.y / den}; }
-function tableDist(z0, w0) {
-  const z = reduce(z0), w = reduce(w0); let best = {d: hd(z, w), u: w};
-  for (const M of MATS) for (const v of [w, {x: -w.x, y: w.y}]) { const u = act(M, v), d = hd(z, u); if (d < best.d) best = {d, u}; }
-  return {z, ...best};
-}
-let PTS = [], SEL = [];
-function tablePoints() {
-  const pm = Math.max(5, Math.min(400, +$('pmax').value)); PTS = [];
-  for (let p = 2; p <= pm; p++) if (isPrime(p)) {
-    const h = hole('delta', p); PTS.push({p, f: 'Δ', h, raw: shape(h), z: reduce(shape(h))});
-    if ($('show11').checked && p !== 11) { const g = hole('e11', p); PTS.push({p, f: '11a', h: g, raw: shape(g), z: reduce(shape(g))}); }
-  }
-}
-let TV = null;
-function drawTable() {
-  const [c, W, H] = canvas('tablecv', 0.95), y0 = 0.75, y1 = Math.max(4, ...PTS.map(q => q.z.y)) * 1.15;
-  const X = x => 30 + (W - 50) * (x + 0.55) / 1.2, Y = y => H - 26 - (H - 46) * (Math.log(y) - Math.log(y0)) / (Math.log(y1) - Math.log(y0));
-  TV = {X, Y};
-  c.clearRect(0, 0, W, H);
-  // the table 0 <= x <= 1/2, x^2 + y^2 >= 1, and its mirror
-  c.fillStyle = css('--photon-bg'); c.beginPath(); c.moveTo(X(0), Y(1)); for (let i = 0; i <= 40; i++) { const x = 0.5 * i / 40; c.lineTo(X(x), Y(Math.sqrt(1 - x * x))); }
-  c.lineTo(X(0.5), Y(y1)); c.lineTo(X(0), Y(y1)); c.closePath(); c.fill();
-  c.strokeStyle = css('--edge'); c.lineWidth = 1; c.beginPath();
-  for (let i = 0; i <= 80; i++) { const x = -0.5 + i / 80, y = Math.sqrt(1 - x * x); i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)); } c.stroke();
-  [-0.5, 0, 0.5].forEach(x => { c.beginPath(); c.moveTo(X(x), Y(Math.sqrt(1 - x * x))); c.lineTo(X(x), Y(y1)); c.stroke(); });
-  c.fillStyle = css('--muted'); c.font = '11px sans-serif'; [1, 2, 4, 8, 16].forEach(y => { if (y < y1) c.fillText('y = ' + y, 2, Y(y) + 4); });
-  c.fillText('x = 0', X(0) - 14, H - 8); c.fillText('½', X(0.5) - 3, H - 8); c.fillText('−½', X(-0.5) - 6, H - 8);
-  if (SEL.length === 2) {
-    const r = tableDist(SEL[0].raw, SEL[1].raw); c.strokeStyle = css('--hi'); c.lineWidth = 2; c.beginPath();
-    if (Math.abs(r.z.x - r.u.x) < 1e-9) { c.moveTo(X(r.z.x), Y(r.z.y)); c.lineTo(X(r.u.x), Y(r.u.y)); }
-    else { const cx = (r.z.x ** 2 + r.z.y ** 2 - r.u.x ** 2 - r.u.y ** 2) / (2 * (r.z.x - r.u.x)), R = Math.hypot(r.z.x - cx, r.z.y);
-      const a0 = Math.atan2(r.z.y, r.z.x - cx), a1 = Math.atan2(r.u.y, r.u.x - cx);
-      for (let i = 0; i <= 80; i++) { const a = a0 + (a1 - a0) * i / 80, x = cx + R * Math.cos(a), y = R * Math.sin(a); i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)); } }
-    c.stroke();
-    const A = SEL[0], B = SEL[1], ch = 1 + (4 * (A.h.th - B.h.th) ** 2 + (A.h.lq - B.h.lq) ** 2) / (2 * A.h.lq * B.h.lq);
-    $('tablekv').innerHTML = [['holes', A.f + ' at ' + A.p + ', ' + B.f + ' at ' + B.p], ['table distance', r.d.toFixed(4)],
-      ['half-plane distance (cosh_dist_holes)', Math.acosh(ch).toFixed(4)], ['θ/π', (A.h.th / Math.PI).toFixed(4) + ', ' + (B.h.th / Math.PI).toFixed(4)]]
-      .map(([k, v]) => '<b>' + k + '</b><span class="mono">' + v + '</span>').join('');
-  } else $('tablekv').innerHTML = '<b>select</b><span>click two holes</span>';
-  PTS.forEach(q => { const on = SEL.includes(q); c.fillStyle = q.f === 'Δ' ? css('--matter') : css('--photon');
-    c.beginPath(); c.arc(X(q.z.x), Y(q.z.y), on ? 6 : 4, 0, 7); c.fill(); if (on) { c.strokeStyle = css('--ink'); c.stroke(); }
-    if (q.p < 30 || on) { c.fillStyle = css('--muted'); c.fillText(q.p, X(q.z.x) + 6, Y(q.z.y) + 4); } });
-}
-$('tablecv').addEventListener('click', e => {
-  const r = $('tablecv').getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-  let best = null, bd = 12; PTS.forEach(q => { const d = Math.hypot(TV.X(q.z.x) - mx, TV.Y(q.z.y) - my); if (d < bd) { bd = d; best = q; } });
-  if (!best) return; SEL = SEL.length === 2 ? [best] : SEL.concat([best]); drawTable();
-});
+// ---------- the hole's own torus: x = −ω, y = Σ√(−Δ)/(A sin θ), area √(−Δ) sin θ, M = (p + 1)/4, a = √p/2 ----------
+function own(r, t){ const M = (p + 1) / 4, a = Math.sqrt(p) / 2, D = Math.min(0, r * r - 2 * M * r + a * a), sg = r * r + (a * Math.cos(t)) ** 2, A = sg * (r * r + a * a) + 2 * M * r * (a * Math.sin(t)) ** 2, Om = a / ((p / 2) ** 2 + a * a); return {x: -2 * M * r * a / A / Om, y: sg * Math.sqrt(-D) / (A * Math.sin(t)) / Om, ar: Math.sqrt(-D) * Math.sin(t), Om}; }
+function drawOwn(){ const f = +$('fall').value / 1000, rad = u => (p + 1) / 4 + (p - 1) / 4 * Math.cos(Math.PI * u), W = 560, H = 360, k = (W - 60) / (p + .6), LT = [[90, '--s2'], [60, '--s1'], [30, '--muted']], paths = LT.map(([t]) => { const o = []; for (let i = 0; i <= 160; i++){ const z = own(rad(i / 160), t * Math.PI / 180); o.push([z.x, z.y]); } return o; }), my = Math.max(...paths.flat().map(z => z[1])), ky = Math.min(k, (H - 70) / my), X = x => W - 26 + k * x, Y = y => H - 36 - ky * y;
+  let s = `<line x1="0" x2="${W}" y1="${H - 36}" y2="${H - 36}" stroke="var(--muted)"/>`; paths.forEach((o, i) => s += `<path d="${line(o, X, Y)}" fill="none" stroke="var(${LT[i][1]})" stroke-width="2.4"/>`); LT.forEach(([t, c]) => { const z = own(rad(f), t * Math.PI / 180); s += `<circle cx="${X(z.x)}" cy="${Y(z.y)}" r="7" fill="var(${c})" stroke="var(--panel)" stroke-width="1.6" data-tip="${t}° from the axis"/>`; }); [[-1, '−1, outer'], [-p, `−${p}, inner`]].forEach(([x, t], i) => s += `<circle cx="${X(x)}" cy="${Y(0)}" r="4" fill="var(--ink)"/>` + txt(X(x) + (i ? -4 : 4), H - 14, t, `text-anchor="${i ? 'start' : 'end'}"`)); svg('c-own', W, H, 'the shape of the hole’s torus from the outer to the inner horizon', s);
+  $('own-h').textContent = `Falling through the hole of ${p}`; const e0 = own(rad(0), 1), e1 = own(rad(1), 1); $('c-own').dataset.ok = Math.abs(e0.x + 1) < 1e-9 && Math.abs(e1.x + p) < 1e-9 && e0.y < 1e-6 && e1.y < 1e-6;
+  const z = own(rad(f), Math.PI / 3), sc = Math.sqrt(z.ar / Math.max(z.y, 1e-9)), P = [[0, 0], [sc, 0], [sc + sc * z.x, sc * z.y], [sc * z.x, sc * z.y]]; let mx = 0; for (let i = 1; i < 40; i++){ const q = own(rad(i / 40), Math.PI / 3), g = Math.sqrt(q.ar / q.y); mx = Math.max(mx, g * (1 + Math.abs(q.x))); } const k2 = 440 / Math.min(mx, 6 * Math.sqrt(p)), ox = 440, W2 = 460, H2 = 320, X2 = x => ox - 60 + k2 * (x - sc), Y2 = y => H2 - 60 - k2 * y;
+  svg('c-ownt', W2, H2, 'the torus at this radius', `<path d="${line(P, X2, Y2)}Z" fill="var(--s1)" fill-opacity=".25" stroke="var(--s1)" stroke-width="2.4" stroke-linejoin="round"/>`); $('ownt-cap').textContent = `At radius ${num(rad(f))}, 60° from the axis, drawn to scale and flat. Its area is ${num(z.ar, 3)}` + (f < .004 || f > .996 ? ': it has closed up into a line' : ''); }
+$('fall').addEventListener('input', drawOwn);
 
-/* ---------- statements ---------- */
-function filterStatements(L) {
-  const rows = ['<tr><th>statement</th><th>what it says</th><th>status</th></tr>'];
-  const list = L ? L.map(n => TH[n] || {n, d: '', ax: null, f: ''}) : DATA.thms;
-  let mod = '';
-  list.forEach(t => {
-    if (!L && t.m !== mod) { mod = t.m; rows.push(`<tr><td colspan="3" class="muted" style="padding-top:12px"><a href="../../${esc(t.f)}">${esc(t.m)}</a></td></tr>`); }
-    rows.push(`<tr><td><code>${esc(t.n.replace(/^RH\.\w+\./, ''))}</code></td><td>${code(t.d || '')}</td><td>${TH[t.n] ? stat(t) : stat(null)}</td></tr>`);
-  });
-  $('sttab').innerHTML = rows.join('');
-  const ok = DATA.thms.filter(t => t.ax && t.ax.every(a => STD.includes(a))).length;
-  $('stnote').innerHTML = (L ? 'Showing the statements of one box. <a href="#statements" id="showall">Show all</a>. ' : '') +
-    `${DATA.thms.length} theorems in ${new Set(DATA.thms.map(t => t.m)).size} modules; ${ok} on the standard axioms, read from the axiom outputs.`;
-  const sa = $('showall'); if (sa) sa.onclick = e => { e.preventDefault(); filterStatements(null); };
-}
+// ---------- fifths ----------
+function drawFif(){ const n = +$('fn').value, l3 = Math.log2(3), W = 460, H = 380, cx = W / 2, cy = H / 2, R = 140, at = (k, r = R) => { const a = TAU * ((k * l3) % 1) - Math.PI / 2; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }; $('fnv').textContent = n; let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>`; for (let k = 0; k < n; k++){ const A = at(k), B = at(k + 1); s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--s1)" stroke-opacity="${n > 20 ? .16 : .3}"/>`; }
+  for (let k = n; k >= 0; k--){ const A = at(k), T = at(k, R + 18); s += `<circle cx="${A[0]}" cy="${A[1]}" r="${k === n || k === 0 ? 7 : 4.4}" fill="var(${k === 0 ? '--ink' : k === n ? '--s2' : '--s1'})"/>`; if (n <= 24 && (k < 12 || k === n) && k !== 12) s += txt(T[0], T[1] + 4, k, 'text-anchor="middle"'); } if (n === 12){ const T = at(12, R - 20); s += txt(T[0], T[1] + 4, '12', 'text-anchor="middle" style="fill:var(--s2)" font-weight="600"'); }
+  svg('c-fif', W, H, 'powers of 3 on a loop of length log 2', s); const m = Math.round(n * l3), off = 1200 * (n * l3 - m); let best = [1, 1e9]; for (let k = 1; k <= n; k++){ const o = Math.abs(k * l3 - Math.round(k * l3)); if (o < best[1] - 1e-12) best = [k, o]; } const big = (3n ** BigInt(n)).toString(), bg = (2n ** BigInt(m)).toString(), sh = x => x.length > 12 ? x.slice(0, 6) + '…, ' + x.length + ' digits' : x; $('fif-h').textContent = n === 1 ? 'One step' : `${n} steps`;
+  kv('fifkv', [[`3 to the ${n}`, sh(big)], [`the nearest power of 2, to the ${m}`, sh(bg)], ['the first over the second', (Number(3n ** BigInt(n) * 10n ** 12n / 2n ** BigInt(m)) / 1e12).toFixed(5)], ['how far from home', `${num(Math.abs(100 * (n * l3 - m)), 2)} % of the loop`], ['the closest so far', `step ${best[0]}, ${num(100 * best[1], 2)} %`]]); $('c-fif').dataset.ok = 3n ** 12n === 531441n && 2n ** 19n === 524288n && Math.abs(off) <= 600; }
+$('fn').addEventListener('input', drawFif);
 
-['form', 'tprime', 'angle'].forEach(id => $(id).addEventListener('input', drawTorus));
+// ---------- the field on the torus ----------
+function besselW(b, K){ const n0 = K + 60 + Math.floor(6 * Math.sqrt(b)); let v = Array(n0 + 2).fill(0); v[n0] = 1e-280; for (let n = n0; n > 1; n--){ v[n - 1] = v[n + 1] + 2 * n / b * v[n]; if (v[n - 1] > 1e200) v = v.map(x => x * 1e-200); } return Array.from({length: K}, (_, k) => v[k + 1] / v[1]); }   // I_{k+1}(β)/I_1(β)
+const Zc = t => { let s = 0; for (let k = 0; k < 400; k++){ const e = Math.exp(-k * (k + 2) * t); s += e; if (e < 1e-16) break; } return s; }, sq = t => { let s = 0; for (let n = 1; n < 400; n++){ const e = Math.exp(-n * n * t); s += e; if (e < 1e-17) break; } return s; };
+const axes = (X, Y, xs, ys, W, H, xf = num) => ys.map(y => `<line x1="40" x2="${W - 12}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--grid)"/>` + txt(34, Y(y) + 4, num(y, 1), 'text-anchor="end"')).join('') + xs.map(x => txt(X(x), H - 10, xf(x), 'text-anchor="middle"')).join('');
+function drawConv(){ const b = Math.pow(10, +$('beta').value), w = besselW(b, 200), W = 460, H = 280, X = t => 40 + (W - 52) * t / 1.2, Y = z => H - 30 - (H - 46) * (z - 1) / 4, cl = z => Math.min(5, z); $('betav').textContent = num(b, b < 20 ? 1 : 0); const L = [], G = []; for (let i = 1; i <= 240; i++){ const t = 1.2 * i / 240, A = Math.max(1, Math.round(2 * b * t)); L.push([t, cl(Zc(t))]); let z = 0; for (const x of w){ const e = Math.pow(x, A); z += e; if (e < 1e-16) break; } G.push([t, cl(z)]); }
+  svg('c-conv', W, H, 'the lattice torus and its limit', axes(X, Y, [0, .4, .8, 1.2], [1, 2, 3, 4, 5], W, H, x => num(x, 1)) + `<path d="${line(L, X, Y)}" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="${line(G, X, Y)}" fill="none" stroke="var(--s2)" stroke-width="2.4"/>` + txt(W - 12, 14, 'area t →', 'text-anchor="end"')); $('c-conv').dataset.ok = Math.abs(besselW(5000, 3)[1] * 5000 - 5000 + 1.5) < .01; }
 $('beta').addEventListener('input', drawConv);
-$('pmax').addEventListener('change', () => { tablePoints(); SEL = []; drawTable(); });
-$('show11').addEventListener('change', () => { tablePoints(); SEL = []; drawTable(); });
-$('clear').onclick = () => { SEL = []; drawTable(); };
-window.addEventListener('resize', () => { drawConv(); drawSU3(); drawTorus(); drawTable(); });
-drawFlow(); drawConv(); drawSU3(); drawBands(); drawTorus(); tablePoints();
-SEL = PTS.filter(q => q.f === 'Δ' && (q.p === 5 || q.p === 7)); drawTable(); filterStatements(null);
+{ const f = t => Math.pow(t, .25) * (1 + 2 * sq(t)), W = 460, H = 330, u = 1.35, X = v => 40 + (W - 52) * (v + u) / (2 * u), mn = f(Math.PI), mx = f(Math.PI * 10 ** u), Y = y => H - 30 - (H - 54) * (y - mn * .9) / (mx * 1.02 - mn * .9), L = []; for (let i = 0; i <= 200; i++){ const v = -u + 2 * u * i / 200; L.push([v, f(Math.PI * 10 ** v)]); } let ok = true; [.1, .5, 2, 7].forEach(t => ok = ok && Math.abs(f(t) - f(Math.PI ** 2 / t)) < 1e-9);
+  svg('c-dual', W, H, 'the sum over the squares against the area', `<line x1="${X(0)}" x2="${X(0)}" y1="18" y2="${H - 30}" stroke="var(--s2)" stroke-width="2" stroke-dasharray="6 4"/><path d="${line(L, X, Y)}" fill="none" stroke="var(--s1)" stroke-width="2.6"/>` + txt(X(0), 13, 'the mirror', 'text-anchor="middle"') + [[-1, 'π/10'], [0, 'π'], [1, '10π']].map(([v, t]) => txt(X(v), H - 10, t, 'text-anchor="middle"')).join('')); let I = 0; const h = .001; for (let v = -40; v < 6; v += h){ const t = Math.exp(v); I += (t < 1e-3 ? (Math.sqrt(Math.PI / t) - 1) / 2 : sq(t)) * t * h; } $('c-dual').dataset.ok = ok && Math.abs(I - Math.PI ** 2 / 6) < 2e-3; }   // ∫ Σ e^(−n²t) dt = π²/6
+
+// ---------- the hexagonal lattice ----------
+const eN = (m, n) => m * m + m * n + n * n, rot = ([x, y]) => [-y, x + y], inS = (m, n) => m >= 1 && n >= 0; let hs = [2, 1];
+function drawHex(){ const W = 460, H = 420, k = 25, X = (m, n) => W / 2 + k * (m + n / 2), Y = n => H / 2 - k * n * Math.sqrt(3) / 2, N0 = eN(...hs), R = 8.1 * k; let s = `<path d="M${W / 2},${H / 2}L${W / 2 + R},${H / 2}A${R},${R} 0 0 0 ${W / 2 + R / 2},${H / 2 - R * Math.sqrt(3) / 2}Z" fill="var(--s1)" fill-opacity=".1"/><circle cx="${W / 2}" cy="${H / 2}" r="${k * Math.sqrt(N0)}" fill="none" stroke="var(--s2)" stroke-dasharray="5 4"/>`;
+  for (let m = -10; m <= 10; m++) for (let n = -10; n <= 10; n++){ const N = eN(m, n); if (N > 64) continue; const sec = inS(m, n), st = sec && n > 0; s += `<circle style="cursor:pointer" data-m="${m}" data-n="${n}" data-tip="m = ${m}, n = ${n}: ${N}" cx="${X(m, n)}" cy="${Y(n)}" r="${N === 0 ? 2.5 : m === hs[0] && n === hs[1] ? 8 : 5.4}" fill="var(${N === N0 ? '--s2' : st ? '--s1' : N === 0 ? '--ink' : sec ? '--panel' : '--muted'})" ${sec && !st && N !== N0 ? 'stroke="var(--s1)" stroke-width="2"' : ''} fill-opacity="${sec || N === N0 || N === 0 ? 1 : .35}"/>`; }
+  svg('c-hex', W, H, 'the hexagonal lattice and the sector of the states', s); $('c-hex').querySelectorAll('[data-m]').forEach(c => c.addEventListener('click', () => { const v = [+c.dataset.m, +c.dataset.n]; if (eN(...v)){ hs = v; drawHex(); } }));
+  let v = hs, t = 0; while (!inS(...v) && t < 6){ v = rot(v); t++; } const [m, n] = v, pts = []; for (let a = 1; a * a <= N0; a++) for (let b = 0; eN(a, b) <= N0; b++) if (eN(a, b) === N0) pts.push([a, b]); let chi = 0; for (let d = 1; d <= N0; d++) if (N0 % d === 0) chi += d % 3 === 0 ? 0 : d % 3 === 1 ? 1 : -1;
+  kv('hexkv', [['m² + mn + n²', N0], ['turned into the sector', `m = ${m}, n = ${n}`], ...(n > 0 ? [['the state', `labels ${m - 1} and ${n - 1}`], ['its dimension', m * n * (m + n) / 2], ['its energy', `${N0}/3 − 1 = ${num(N0 / 3 - 1, 3)}`]] : [['on the edge', `the square of ${m}`]]), ['points of this distance in the sector', pts.length], ['counted from the divisors', chi]]);
+  $('hexnote').textContent = n > 0 ? (m === 2 && n === 2 ? 'This is the gluon itself: eight colours.' : m + n === 3 ? 'This is a quark: three colours.' : m === 1 && n === 1 ? 'This is the vacuum: energy 0.' : 'The last two numbers are always equal. One counts points, the other asks every divisor of the distance what it leaves when divided by three.') : 'The edge holds the squares, and its share is zeta alone.'; $('c-hex').dataset.ok = chi === pts.length; }
+
+function all(){ $('bmiss').textContent = num(ap(p)); $('btw').textContent = deg(th(p)); drawWalk(); drawPar(); drawTab(); drawOwn(); }
+$('pp').addEventListener('input', () => { p = +$('pp').value; all(); }); all(); drawFif(); drawConv(); drawHex(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawDonut);
+
 </script>
 <script id="vnav-js">
 // the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link

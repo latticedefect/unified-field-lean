@@ -1,0 +1,49 @@
+-- module Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean adbc66515abf5e88
+-- module Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean 2d4273e52a15e7ce
+-- module Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean dd8b4b364e4f915e
+-- module Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean efa1206ae599db96
+-- module Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean 7b07a91040693cea
+-- module Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean 7730f31089eed858
+-- module Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean 9bd0f40ec81a9e3f
+-- module Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean 496be11c844eb7e8
+-- module Vendor/Whole/Dec24/GravityLaw/HoleTable.lean 1874170d94d71495
+-- module Vendor/Whole/Dec24/GravityLaw/KerrTorus.lean db8188e9744974bd
+-- module Vendor/Whole/Dec24/TorusContinuum/SO3Lattice.lean 1d7a7fbfb8597367
+-- module Vendor/Whole/Dec25/HoleComplexTime/TwoHorizons.lean f8838a201b9296f2
+-- module Vendor/Whole/Dec29/TwistedTorus/Gap.lean 17ae4d4c28c62116
+'RH.HolePlacement.holeBand_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HolePlacement.holeBand_fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HolePlacement.stackBand_fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HolePlacement.short_band_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleRotation.root_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleRotation.one_hole_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleRotation.matter_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleRotation.photon_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleRotation.shape_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleRotation.shape_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleRotation.cosh_dist_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleRotation.no_common_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.KerrTorus.kerr_interior_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.KerrTorus.inner_horizon_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.HoleTable.rung_closed_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.HoleTable.badSet_schwarzschild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleComplexTime.flip_swaps_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleComplexTime.same_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YangMillsTheta.tendsto_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YangMillsTheta.area_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YangMillsTheta.mellin_ymTorus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YangMillsTheta.mellin_ymTorusTwisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YangMillsTheta.riemannHypothesis_iff_ymTorus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YangMillsTheta.ymTorus_zeros_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YangMillsTheta.matched_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YangMillsTheta.tendsto_matchedCoupling_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YangMillsTheta.tendsto_prime_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Torus.casimir_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Torus.omega_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EisensteinCount.card_ideals_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EisensteinCount.dedekindZeta_eq_leta0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EisensteinCount.mellin_su3Torus_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EisensteinCount.mellin_su3TorusTwisted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorusContinuum.tendsto_latticeSO3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTorus.twisted_torus_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 28356 MB, largest Lean process 10649 MB, 10 s compiling, done

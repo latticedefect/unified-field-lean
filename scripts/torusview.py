@@ -1,568 +1,199 @@
 #!/usr/bin/env python3
-"""scripts/torusview.py — write dag/viewer/torus.html: SU(2) lattice Yang–Mills on the torus and ζ, the Hecke-matched coupling,
-and the holes placed by dilation and by dilation with rotation (tori on Hartnoll–Yang's table).
+"""scripts/torusview.py — write dag/viewer/torus.html: Holes, tori and ζ, told as one story.
 
-The Lean is Vendor/Whole/Dec22/YangMillsTheta/ (RH.YangMillsTheta) and Vendor/Whole/Dec22/HolePlacement/ (RH.HolePlacement,
-RH.HoleRotation). The theorem list and each docstring are read from those files; each status is read from the axiom outputs
-intake/raw/plans_2026-12-22/{yang_mills_theta/axioms.out, hole_placement/axioms.out, hole_placement/axioms_rotation.out}.
-Numbers drawn on the page (Bessel ratios, τ(p) of Δ, a_p of 11a, shapes, table distances) are computed in the browser from the
-definitions: pictures, not receipts. No library. Run from the repo root with /usr/bin/python3."""
-import html, json, os, re
+Tom 2026-12-29: "we need to explain this stuff", "and tell a story", "keep going". The page before it (flowview.py) trades the two horizons of a hole; here
+they are glued. The band between them becomes a loop, with the turn a torus, and the miss of a curve is the torus's twist; every torus is a point of the table
+with three mirrors; the hole has such a torus of its own between its horizons, whose two ends differ by the factor p; two primes never share one. Then a field is
+put on a torus: the area transform of SU(2)'s is Riemann's ζ, that of SU(3)'s the zeta function of the hexagonal lattice, and in four dimensions a twist keeps a gap.
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-P = lambda *a: os.path.join(ROOT, *a)
+The Lean is Dec22/YangMillsTheta, Dec22/HolePlacement, Dec24/GravityLaw/{KerrTorus, HoleTable}, Dec25/HoleComplexTime, Dec29/TwistedTorus. The frame, the reading
+of the Lean and the check of the axioms are scripts/notepage.py; `--axioms` rewrites dag/viewer/torus.axioms.out. Run from the repo root with /usr/bin/python3."""
+import notepage as N
+from dec25view import need
 
-FILES = [
-    'Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean',
-    'Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean',
-    'Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean',
-    'Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean',
-    'Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean',
-    'Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean',
-    'Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean',
-    'Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean',
-]
-AXIOMS = [
-    'intake/raw/plans_2026-12-22/yang_mills_theta/axioms.out',
-    'intake/raw/plans_2026-12-22/hole_placement/axioms.out',
-    'intake/raw/plans_2026-12-22/hole_placement/axioms_rotation.out',
-]
+W, YM, HP = N.W, 'Dec22/YangMillsTheta/', 'Dec22/HolePlacement/'
+CITED = [
+    (HP + 'HolePlacement', ['holeBand_horizons', 'holeBand_fundamental', 'stackBand_fundamental', 'short_band_two_primes']),
+    (HP + 'HoleRotation', ['root_quadratic', 'one_hole_torus', 'matter_shape', 'photon_shape', 'shape_turn', 'shape_swap', 'cosh_dist_holes', 'no_common_torus']),
+    ('Dec24/GravityLaw/KerrTorus', ['kerr_interior_torus', 'inner_horizon_cover']), ('Dec24/GravityLaw/HoleTable', ['rung_closed_path', 'badSet_schwarzschild']),
+    ('Dec25/HoleComplexTime/TwoHorizons', ['flip_swaps_horizons', 'same_curve']),
+    (YM + 'ContinuumLimit', ['tendsto_torus']), (YM + 'AreaTransform', ['area_duality', 'mellin_ymTorus', 'mellin_ymTorusTwisted', 'riemannHypothesis_iff_ymTorus']), (YM + 'LatticeZeta', ['ymTorus_zeros_on_line']),
+    (YM + 'HeckeLimit', ['matched_weight', 'tendsto_matchedCoupling_mul_sq', 'tendsto_prime_torus']), (YM + 'SU3Torus', ['casimir_shift', 'omega_pair']),
+    (YM + 'EisensteinCount', ['card_ideals_eq', 'dedekindZeta_eq_leta0', 'mellin_su3Torus_eq', 'mellin_su3TorusTwisted_eq']), ('Dec24/TorusContinuum/SO3Lattice', ['tendsto_latticeSO3']),
+    ('Dec29/TwistedTorus/Gap', ['twisted_torus_gap'])]
 
-PAGES_NAV = ('<a href="overview.html">Overview</a><a href="graph.html#/live">Statement graph</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a>'
-             '<a href="kerr.html">Kerr</a><a href="holes.html">Holes</a><a href="loops.html">Loops</a><a href="tower.html">Tower</a>'
-             '<a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="math.html">RH as mathematics</a>'
-             '<a href="routes.html">Routes</a><a href="zeros.html">Zeros</a>')
+BODY = N.STORY + r'''
+<style>#donut{display:block;width:100%;max-width:520px;margin:0 auto}</style>
+<div id="bar">the prime <select id="pp" class="btn sm"></select> &nbsp; our curve’s miss <b id="bmiss"></b> &nbsp; the twist <b id="btw"></b></div>
 
+<section class="story" id="glue">
+  <h2>Glue the ends</h2>
+  <p>The <a href="physics.html">hole of a prime</a> p has two horizons, one at ½ and one at p/2. Multiply every distance by p, and the inner one lands exactly on the outer one ({{holeBand_horizons}}, {{holeBand_fundamental}}). So glue them. Start at the inner horizon and walk outwards. When you come to the outer one, step through, and you are back at the inner one. The band has become a loop. It is log p long,
+  which is the fair way to measure a stretch.</p>
+  <p>There is a second loop, once round the axis. A loop of loops is a torus, the skin of a doughnut.</p>
+  <h2>With a twist</h2>
+  <p>That was light’s torus. Light’s two halves are p and 1, ordinary numbers, and a stretch by p turns nothing. The halves of a curve’s miss are different. They both have size √p, and they are turned by an angle θ that the miss decides: λ = 2√p cos θ. Glue with one of those. Stretch by √p and turn by θ, in one go ({{root_quadratic}}). It is a torus still ({{one_hole_torus}}), but whoever walks straight
+  out comes back a little further round. What was the miss of a curve is now the twist of a doughnut.</p>
+</section>
+<div class="fig"><div class="controls"><span id="kind"><button class="btn sm" data-k="light">light</button> <button class="btn sm on" data-k="matter">our curve</button></span> <button class="btn sm" id="walk">walk</button> <button class="btn sm" id="wagain">again</button></div>
+  <div class="two"><div class="chart"><h4 id="ann-h"></h4><div class="cap">Seen from above, distances drawn on a scale of stretches. Equal numbers are the same place</div><div id="c-ann"></div></div><div class="chart"><h4>The same walk on the doughnut</h4><div class="cap" id="don-cap"></div><canvas id="donut"></canvas></div></div>
+  <p class="cap2">Our curve is the one from the first page, y² + y = x³ − x² − 10x − 20.</p></div>
 
-def theorems():
-    ax = {}
-    for f in AXIOMS:
-        for m in re.finditer(r"'(\S+)' depends on axioms: \[([^\]]*)\]", open(P(f), encoding='utf-8').read(), re.S):
-            ax[m.group(1)] = [a.strip() for a in m.group(2).replace('\n', ' ').split(',') if a.strip()]
-    out = []
-    for f in FILES:
-        s = open(P(f), encoding='utf-8').read()
-        ns = re.search(r'^namespace (\S+)', s, re.M).group(1)
-        mod = f[:-len('.lean')].replace('/', '.')
-        for m in re.finditer(r"^theorem ([A-Za-z_0-9']+)", s, re.M):
-            before = s[:m.start()].rstrip()
-            doc = ''
-            if before.endswith('-/') and '/--' in before:
-                k = before.rindex('/--')
-                if '-/' not in before[k:-2]:
-                    doc = re.sub(r'\s+', ' ', before[k + 3:-2].strip())
-            name = ns + '.' + m.group(1)
-            out.append({'n': name, 's': m.group(1), 'm': mod, 'f': f, 'd': doc, 'ax': ax.get(name)})
-    return out
+<section class="story" id="shape">
+  <h2>The shape of a torus</h2>
+  <p>Cut the doughnut open and lay it flat. It is a parallelogram. One side is the full turn, and we call that length 1. The other side leans, and the point where it ends is the shape of the torus. For a curve’s miss it lies θ/2π to the side and (log p)/4π up ({{matter_shape}}). So the twist is the lean. Light’s stands straight, and twice as high ({{photon_shape}}).</p>
+  <p>Different parallelograms can give the same torus. Turn once more before you glue, and nothing has changed, though the point has moved by 1 ({{shape_turn}}). Glue with the other half of the miss, and the point is mirrored ({{shape_swap}}). Call the second loop the first, and it is flipped. Fold every shape by these moves as far as it will go. Everything lands on one table with three walls, and we have met it: it is
+  <a href="flow.html#three">the table with three mirrors</a>, on which an empty universe runs close to its beginning. So a curve has a place on that table at every prime where it stays smooth, for ours at every prime but 11.</p>
+</section>
+<div class="fig two"><div class="chart"><h4 id="par-h"></h4><div class="cap">Orange: the parallelogram as we glued it. Blue: the same torus, folded</div><div id="c-par"></div></div><div class="chart"><h4>Where the primes sit on the table</h4><div class="cap">Blue: our curve at the primes up to 97. Orange: Ramanujan’s Δ. Open: light, on the wall</div><div id="c-tab"></div><div class="kv" id="tabkv" style="margin-top:8px"></div></div></div>
 
+<section class="story" id="own">
+  <h2>The hole does this by itself</h2>
+  <p>The gluing was our doing. But a spinning hole has a torus of its own. Outside the horizons, time is time. Between them it has become a direction in space, one along which nothing changes, and the angle round the axis is another. The two span a torus at every point ({{kerr_interior_torus}}). As you fall, its shape moves.</p>
+  <p>Follow it through the hole of a prime. At the outer horizon the shape is on the ground line, at the rate at which that horizon turns. At the inner horizon it is on the ground line again, at the rate of that one, and the second is exactly p times the first ({{inner_horizon_cover}}). The prime is what lies between the two ends.</p>
+</section>
+<div class="fig"><div class="controls"><label for="fall">fall</label> <span class="muted">outer</span> <input id="fall" type="range" min="0" max="1000" value="430" style="width:260px"> <span class="muted">inner</span></div>
+  <div class="two"><div class="chart"><h4 id="own-h"></h4><div class="cap">The shape on the way in, 90°, 60° and 30° from the axis. Unit: the turning rate of the outer horizon</div><div id="c-own"></div></div><div class="chart"><h4>The torus you are passing</h4><div class="cap" id="ownt-cap"></div><div id="c-ownt"></div></div></div></div>
+<section class="story">
+  <p>Fold this path onto the table and it becomes a ball running and bouncing. A hole that does not spin never leaves the wall ({{badSet_schwarzschild}}). The hole of a prime, followed back out towards its outer horizon, closes in on a run that repeats itself for ever ({{rung_closed_path}}).</p>
+</section>
 
-HTML = r"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Holes, tori and ζ</title>
-__CSS__
-<style>
-.bx{cursor:pointer} .bx rect{fill:var(--panel);stroke:var(--line);stroke-width:1.2} .bx:hover rect{stroke:var(--accent);stroke-width:2}
-.bx text{fill:var(--ink);font:13px var(--sans)} .bx text.s{fill:var(--muted);font-size:11px}
-.bx.gauge rect{stroke:var(--matter)} .bx.hole rect{stroke:var(--photon)} .bx.zeta rect{stroke:var(--hi)}
-.ar{stroke:var(--muted);stroke-width:1.4;fill:none} .al{fill:var(--muted);font:11px var(--sans)}
-#tip{position:fixed;z-index:20;display:none;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:8px;
-  padding:8px 10px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.18);pointer-events:none}
-#tip code,.st code{font-family:var(--mono);font-size:12px}
-.ok{color:#2f7d4f} .bad{color:var(--hi)}
-.st td,.st th{text-align:left;vertical-align:top} .st td:first-child,.st td:last-child,.st th:last-child{white-space:nowrap}
-.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0;font-size:13px}
-input[type=range]{width:200px}
-.reading{border-left:3px solid var(--photon);padding-left:10px}
-</style>
-</head>
-<body>
-<header>
-  <h1>Holes, tori and ζ</h1>
-  <nav class="sec"><a href="#chain">The chain</a><a href="#limit">Lattice to continuum</a><a href="#su3">SU(3)</a><a href="#bands">Holes as bands</a><a href="#torus">With rotation</a><a href="#table">The table</a><a href="#statements">Statements</a><a href="#open">Not proved</a></nav>
-  <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
-</header>
-<div id="tip"></div>
-<main>
-<section id="chain"><h2>The chain</h2>
-<div class="card">
-  <p style="margin-top:0">Two lines of 22 December, each kernel-checked on the standard axioms. <b>Top:</b> the SU(2) lattice gauge theory on a
-  torus, integrated over its links with Haar measure, has a continuum limit whose area transform is <span class="mono">Γ(s) ζ(2s)</span>; a
-  coupling matched to a Hecke operator of degree <span class="mono">q + 1</span> reaches the same limit as <span class="mono">q → 1</span>.
-  Top right, SU(3): its Casimir is the norm of the Eisenstein integers, and its torus gives the Dedekind zeta function of
-  <span class="mono">ℚ(√−3)</span>, with and without a unit of flux (<a href="#su3">below</a>).
-  <b>Bottom:</b> a prime's hole, its two horizons at radii <span class="mono">½</span> and <span class="mono">q/2</span>, placed in OpenAI's
-  geometry: by dilation it is a band, by dilation and rotation a torus, a point of Hartnoll–Yang's table. Hover a box for its Lean
-  statements; click it to list them.</p>
-  <svg id="flow" viewBox="0 0 1000 540"></svg>
-  <div class="legend"><span><i class="sw" style="background:var(--matter)"></i>gauge theory</span><span><i class="sw" style="background:var(--hi)"></i>ζ</span><span><i class="sw" style="background:var(--photon)"></i>holes</span></div>
-</div></section>
+<section class="story" id="fifths">
+  <h2>Two primes</h2>
+  <p>One loop holds one prime. Can it hold two? Musicians know the answer. Go up twelve perfect fifths and you have multiplied by 3/2 twelve times. You are almost seven octaves up, and not quite: 3 to the 12th is 531441, and 2 to the 19th is 524288. Every piano is tuned to hide that. Go on, and you will come closer than this, and never home.</p>
+  <p>So on a loop where 2 is once round, 3 fills the whole loop. If you ask for a loop where both are once round, there is no length left for it ({{short_band_two_primes}}). Two primes never share a torus either, whatever their twists ({{no_common_torus}}). Each has its own.</p>
+</section>
+<div class="fig two"><div class="chart"><h4 id="fif-h"></h4><div class="cap">Once round is a factor 2. Every step multiplies by 3</div><div id="c-fif"></div></div><div class="card"><div class="controls"><label for="fn">steps <b id="fnv"></b></label> <input id="fn" type="range" min="1" max="53" value="12" style="width:200px"></div><div class="kv" id="fifkv"></div></div></div>
 
-<section id="limit"><h2>The lattice becomes the continuum</h2>
-<div class="row">
-  <div class="card grow"><canvas id="convcv" style="width:100%;display:block"></canvas>
-    <div class="ctl"><label>lattice coupling β <input id="beta" type="range" min="0.7" max="3.6" step="0.01" value="1.5"></label><span class="mono" id="betaout"></span></div>
-    <div class="legend"><span><i class="sw" style="background:var(--ink)"></i>continuum Z(t) = Σ e^(−k(k+2)t)</span><span><i class="sw" style="background:var(--matter)"></i>lattice Σ W_k(β)^A, A = 2βt plaquettes</span></div></div>
-  <div class="card grow"><div class="kv" id="convkv"></div>
-    <p class="note">The spin-<i>k</i>/2 weight is <span class="mono">W_k(β) = I_{k+1}(β)/I_1(β)</span>, computed here by the Bessel recursion. Lean proves
-    <span class="mono">β(1 − W_k(β)) → k(k+2)/2</span> (<code>tendsto_weight</code>) and the limit of the lattice torus
-    (<code>tendsto_torus</code>). Each coupling is matched to one degree: <span class="mono">W_1(β) = 2√q/(q + 1)</span>
-    (<code>matched_weight</code>); as <span class="mono">β → ∞</span>, <span class="mono">q → 1</span> and <span class="mono">β (½ log q)² → 3</span>
-    (<code>tendsto_matchedCoupling_mul_sq</code>). A prime <i>p</i> sets an area: the square lattice matched to <span class="mono">p^(1/N)</span>
-    converges to the torus of area <span class="mono">(log p)²/24</span> (<code>tendsto_prime_torus</code>).</p></div>
-</div></section>
+<section class="story" id="field">
+  <h2>A field on a torus</h2>
+  <p>So far the torus was empty. Put something on it: the field of gluons, the particles that hold a proton together, with two colours to keep it simple. On a flat torus, with two dimensions and no more, it can be solved. Lay a grid on the torus, add up everything the field can do, and make the grid finer. A limit comes out that knows only the area t ({{tendsto_torus}}):</p>
+  <p style="text-align:center">Z(t) = 1 + e<sup>−3t</sup> + e<sup>−8t</sup> + e<sup>−15t</sup> + …</p>
+  <p>The numbers 3, 8, 15 are the squares 4, 9, 16 less one. Take that one out, and this is a sum over the squares, and such a sum has a flip of its own. It trades the area t with the area π²/t, the small torus with the large one ({{area_duality}}).</p>
+</section>
+<div class="fig two"><div class="chart"><h4>The grid becomes the torus</h4><div class="cap">Orange: the grid at this coupling. Line: the limit Z(t)</div><div id="c-conv"></div><div class="controls" style="margin-top:8px"><label for="beta">coupling β = <b id="betav"></b></label> <input id="beta" type="range" min="0.5" max="3" step="0.01" value="0.9" style="width:200px"></div></div>
+  <div class="chart"><h4>The flip of the area</h4><div class="cap">The sum over the squares, times the fourth root of t. Left and right of t = π it is the same</div><div id="c-dual"></div></div></div>
+<section class="story">
+  <p>Now weigh all the areas together. If you count them all alike, the sum over the squares gives 1 + 1/4 + 1/9 + 1/16 + …, which is π²/6. If you give the area t the weight t<sup>s−1</sup>, it gives Γ(s) ζ(2s) ({{mellin_ymTorus}}). That is Riemann’s zeta function. This very sum over the squares, with this very flip, is how he proved in 1859 that zeta has a mirror. We put in gluons and no primes, and out came the function of the primes.</p>
+  <p>So the Riemann hypothesis can be said about this field, without a word about numbers ({{riemannHypothesis_iff_ymTorus}}). And it is true of it ({{ymTorus_zeros_on_line}}). The zeros are on the line ¼ and not ½ only because zeta is read at 2s.</p>
+</section>
 
-<section id="su3"><h2>SU(3): the Eisenstein field</h2>
-<div class="row">
-  <div class="card grow"><canvas id="su3cv" style="width:100%;display:block;cursor:pointer"></canvas>
-    <div class="ctl"><label>norm N <input id="su3n" type="number" min="1" max="57" value="7" style="width:70px;font:13px var(--mono)"></label>
-      <span class="muted">click a point</span></div>
-    <div class="legend"><span><i class="sw" style="background:var(--photon-bg);border:1px solid var(--photon)"></i>sector m ≥ 1, n ≥ 0</span>
-      <span><i class="sw" style="background:var(--matter)"></i>3 ∤ N</span><span><i class="sw" style="background:var(--hi)"></i>3 ∣ N (λ divides)</span>
-      <span>dashed: the circle of norm N</span></div>
-    <p class="note">The points <span class="mono">m + nε</span> of <span class="mono">ℤ[ω]</span>, <span class="mono">ε = 1 + ω = e^(iπ/3)</span>, at their place in
-    the plane: <span class="mono">|m + nε|² = m² + mn + n²</span> (<code>norm_pt</code>). The six units are the powers of ε (<code>unit_eq_eps_pow</code>),
-    and multiplying by ε turns the plane by 60°, <span class="mono">(m, n) ↦ (−n, m + n)</span> (<code>pt_mul_eps</code>). So every nonzero point has
-    exactly one turn in the shaded sector (<code>exists_rot</code>, <code>rot_unique</code>), and every ideal is principal (<code>three_pid</code>): the
-    ideals of norm N are the sector's points on the circle of norm N (<code>card_ideals_eq</code>).</p></div>
-  <div class="card grow"><div class="kv" id="su3kv"></div><div class="kv" id="su3pt" style="margin-top:8px"></div>
-    <div style="overflow-x:auto;margin-top:8px"><table class="st" id="su3tab"></table></div>
-    <p class="note">Counts computed in the browser, an illustration of the Lean statements, not a receipt.</p></div>
-</div>
-<div class="row">
-  <div class="card grow"><h3 style="margin:0 0 6px;font-size:15px">The Casimir is a norm</h3>
-    <p class="note" style="margin-top:0">For SU(2) the spin-<i>k</i>/2 weight is <span class="mono">e^(−k(k+2)t)</span> and <span class="mono">k(k + 2) + 1 = (k + 1)²</span>: the norms of
-    <span class="mono">ℤ</span>, and the area transform is <span class="mono">Γ(s) ζ(2s)</span>. For SU(3) the irrep <span class="mono">(a, b)</span> has
-    <span class="mono">C₂ + 1 = (m² + mn + n²)/3</span>, <span class="mono">m = a + 1</span>, <span class="mono">n = b + 1</span> (<code>casimir_shift</code>): the
-    norms of the Eisenstein integers. The irreps are the sector's cone <span class="mono">m, n ≥ 1</span>; its edge
-    <span class="mono">n = 0</span> holds the squares <span class="mono">m²</span> and carries <span class="mono">ζ(2s)</span> (<code>tsum_sec_eq</code>). The sector
-    sums to the Dedekind zeta function of <span class="mono">ℚ(√−3)</span>, which is <span class="mono">ζ(s) L(s, χ₋₃)</span> by how each prime splits
-    (<code>dedekindZeta_eq_leta0</code>). So the SU(3) torus's area transform is
-    <span class="mono">Γ(s) 3^s (ζ(s) L(s, χ₋₃) − ζ(2s))</span> (<code>eisensteinCount</code>, <code>mellin_su3Torus_eq</code>), the record's photon-sector
-    <code>Leta0</code> less the edge.</p></div>
-  <div class="card grow"><h3 style="margin:0 0 6px;font-size:15px">The flux sees the prime 3</h3>
-    <p class="note" style="margin-top:0">The centre of SU(3) is <span class="mono">ℤ/3</span>. One unit of its flux weighs the irrep <span class="mono">(a, b)</span> by
-    <span class="mono">ω</span> to its triality <span class="mono">a + 2b</span>; an irrep and its conjugate together carry 2 when <span class="mono">3 ∣ N</span> and
-    −1 otherwise, a weight of 1 or <span class="mono">−½</span> each (<code>omega_pair</code>). 3 is the prime that ramifies in <span class="mono">ℚ(√−3)</span>: <span class="mono">λ = 1 + ε</span> has
-    norm 3, <span class="mono">(m + nε)λ = (m − n) + (m + 2n)ε</span>, and λ divides every point whose norm 3 divides (<code>exists_mul_lam</code>), so
-    the ideals of norm 3M are λ times those of norm M (<code>card_ideals_three_mul</code>). The flux transform is
-    <span class="mono">Γ(s) 3^s · ½[(3^(1−s) − 1) ζ(s) L(s, χ₋₃) + (1 − 3^(1−2s)) ζ(2s)]</span> (<code>twisted_eq</code>, <code>mellin_su3TorusTwisted_eq</code>).
-    For SU(2) the <span class="mono">ℤ/2</span> flux gave the factor <span class="mono">1 − 2^(1−2s)</span> at 2 (<code>mellin_ymTorusTwisted</code>): in both,
-    the flux of the centre <span class="mono">ℤ/N</span> acts at the prime N.</p></div>
-</div></section>
+<section class="story" id="three">
+  <h2>Three colours</h2>
+  <p>Real gluons have three colours. A state of theirs has two labels where the last one had a single label, and its energy plus one is a third of m² + mn + n² ({{casimir_shift}}). These are the squared distances between oranges on a tray: 1, 3, 4, 7, 9, 12, 13. The line of whole numbers has become the hexagonal lattice.</p>
+  <p>Weigh all the areas again, and out comes the zeta function of that lattice, less what sits on the edge of the picture ({{mellin_su3Torus_eq}}). It is Riemann’s zeta times one companion, which looks at each prime and asks what it leaves when you divide by three ({{dedekindZeta_eq_leta0}}).</p>
+</section>
+<div class="fig two"><div class="chart"><h4>The states of three colours</h4><div class="cap">Click a point. The bright sector holds one point of every six. Its inside is the states, its edge is plain zeta</div><div id="c-hex"></div></div><div class="card"><div class="kv" id="hexkv"></div><p class="note" style="margin:12px 0 0" id="hexnote"></p></div></div>
 
-<section id="bands"><h2>Holes as bands: dilation</h2>
-<div class="row">
-  <div class="card grow"><svg id="bandsvg" viewBox="0 0 640 300"></svg>
-    <p class="note">Radii on a log scale. Each hole runs from its inner horizon <span class="mono">½</span> to its outer horizon <span class="mono">p/2</span>: a
-    fundamental band for the dilation <span class="mono">r ↦ p r</span>, of log-length <span class="mono">log p</span> (<code>holeBand_fundamental</code>). Gluing the
-    two horizons by the dilation closes it into a loop. The hole of 6 is the hole of 2 followed by the hole of 3 dilated by 2
-    (<code>stackBand_fundamental</code>).</p></div>
-  <div class="card grow"><h3 style="margin:0 0 6px;font-size:15px">Two primes do not fit on one line</h3>
-    <table id="cftab"></table>
-    <p class="note">Products <span class="mono">2^i 3^j</span> come as close to 1 as you like, so the dilations by 2 and 3 together carry every
-    radius into any interval: a band of every positive log-length covers modulo both (<code>short_band_two_primes</code>). One line
-    closes into a loop for one prime, never for two.</p></div>
-</div></section>
+<section class="story" id="four">
+  <h2>Four dimensions</h2>
+  <p>In two dimensions a gluon field has nowhere to go, and that is why it can be solved. We live in four, and there is no such formula there. Do gluons there have a mass, however weakly they pull on each other? <a href="yangmills.html">That is the open question, and it has its own page.</a></p>
+  <p>But the twist still helps. Take two colours in four dimensions, roll two of the directions up into a small torus, and glue it with a twist. Then the field has a gap however weak the coupling is, and it does not close as the third direction grows ({{twisted_torus_gap}}). The small torus has a fixed number of grid points, so it shrinks to nothing as the coupling goes to zero. This is not yet a theorem
+  about our space. It does show what a twist can do.</p>
+</section>
 
-<section id="torus"><h2>With rotation: a hole is a torus</h2>
-<div class="card">
-  <div class="ctl"><label>form <select id="form"><option value="delta">Ramanujan's Δ (q = p¹¹)</option><option value="e11">elliptic curve 11a (q = p)</option><option value="free">any angle</option></select></label>
-    <label>prime <input id="tprime" type="number" min="2" max="400" value="5" style="width:70px;font:13px var(--mono)"></label>
-    <label id="anglelab" style="display:none">θ/π <input id="angle" type="range" min="0" max="1" step="0.001" value="0.3"></label>
-    <span class="mono" id="torusout"></span></div>
-  <div class="row"><div class="grow"><canvas id="logcv" style="width:100%;display:block"></canvas>
-    <p class="note">The hole in log coordinates, <span class="mono">w = log(2r)</span>: across, the radius from the inner horizon (left) to the
-    outer (right); up, the angle. The photon's horizons are the two ends; matter's sit at the middle, turned by <span class="mono">±θ</span>.
-    Gluing by the root <span class="mono">α = √q e^(−iθ)</span> (dilate by √q, rotate by θ) and by a full turn
-    <span class="mono">2πi</span> makes the shaded cell a torus (<code>one_hole_torus</code>).</p></div>
-    <div class="grow"><canvas id="taucv" style="width:100%;display:block"></canvas>
-    <p class="note">Its shape <span class="mono">τ = θ/(2π) + i log q/(4π)</span> (<code>matter_shape</code>): the Satake angle is the twist. Dashed, the
-    photon's torus, untwisted and twice as tall (<code>photon_shape</code>). The same root comes from one complex rapidity:
-    <span class="mono">√q e^δ</span>, photon <span class="mono">δ</span> real, matter <span class="mono">δ = −iθ</span>, Wick-rotated (<code>root_quadratic</code>).</p></div></div>
-</div></section>
+<section id="open-s">
+  <h2>What is proved, and what is our way of speaking</h2>
+  <p class="not"><b>Proved:</b> each step above that carries a name, with the words and hypotheses of its Lean file below. <b>Put in by hand:</b> the torus of three colours is defined by its sum over states. That a grid leads to it is proved for two colours, and for two colours up to sign ({{tendsto_latticeSO3}}), and not for three. <b>Computed on this page:</b> the folding onto the table and the paths of the falling torus, from
+  the formulas in the Lean. <b>Our way of speaking:</b> that the glued band <i>is</i> the torus of the prime. The gluing is a choice. The torus between the horizons is not: it is in Kerr’s metric.</p>
+  <details class="card"><summary>More about the holes</summary>
+    <p class="note" style="margin-top:12px">Holes stack: the hole of 2, and then the hole of 3 stretched by 2, is the hole of 6 ({{stackBand_fundamental}}). Two shapes a and b, with twists θ and θ′, lie at the hyperbolic distance d with cosh d = 1 + (4(θ − θ′)² + (log a − log b)²)/(2 log a log b) ({{cosh_dist_holes}}); the distance on the table, shown when you click a point, is the least one over the folds, taken here over whole-number matrices with
+    entries up to 6.</p>
+    <p class="note">The two horizons themselves are two points on the wall, at i r₊/a and i r₋/a, and the flip τ ↦ −1/τ trades them ({{flip_swaps_horizons}}). So on the table they are one point, and they give elliptic curves with the same j ({{same_curve}}).</p>
+    <p class="note">A reading, and not a theorem: seen in imaginary time a rotating hole closes up in this way, with the length of the loop as its inverse temperature and the twist as its rotation.</p></details>
+  <details class="card"><summary>More about the field</summary>
+    <p class="note" style="margin-top:12px">The grid can be tuned to a step with q + 1 neighbours, so that its first weight is 2√q/(q + 1), the edge over light ({{matched_weight}}). As q → 1 its coupling grows like 3/(½ log q)² ({{tendsto_matchedCoupling_mul_sq}}). An N by N grid tuned to the N-th root of p leads to the torus of area (log p)²/24, so every prime sets an area ({{tendsto_prime_torus}}).</p>
+    <p class="note">A twist can be put into these tori too, one unit of flux from the centre of the group. For two colours it multiplies the transform by 1 − 2<sup>1−2s</sup>, the factor at the prime 2 ({{mellin_ymTorusTwisted}}). For three colours the flux gives a state and its mirror image together the weight 2 or −1, as 3 divides the norm or not ({{omega_pair}}), and it acts at the prime 3 ({{mellin_su3TorusTwisted_eq}}). The points of the bright sector with norm N
+    are the ideals of norm N in the numbers m + nε, ε a sixth root of 1 ({{card_ideals_eq}}).</p></details>
+  <details class="card"><summary>The theorems on this page</summary><p class="note">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>, or fewer. The words are the ones in the Lean files.</p><table class="thm">__ROWS__</table></details>
+</section>
+'''
 
-<section id="table"><h2>The table: where the holes sit</h2>
-<div class="row">
-  <div class="card grow"><canvas id="tablecv" style="width:100%;display:block;cursor:crosshair"></canvas>
-    <div class="ctl"><label>primes up to <input id="pmax" type="number" min="5" max="400" value="60" style="width:70px;font:13px var(--mono)"></label>
-    <label><input id="show11" type="checkbox"> 11a too</label><button id="clear">clear selection</button></div>
-    <div class="legend"><span><i class="sw" style="background:var(--matter)"></i>Δ at p</span><span><i class="sw" style="background:var(--photon)"></i>11a at p</span><span>click two holes for their distance; height on a log scale</span></div></div>
-  <div class="card grow"><div class="kv" id="tablekv"></div>
-    <p class="note">A full turn of the angle is <span class="mono">τ ↦ τ + 1</span>, the other root <span class="mono">τ ↦ −τ̄</span>
-    (<code>shape_turn</code>, <code>shape_swap</code>): moves of <span class="mono">PGL₂(ℤ)</span>, whose quotient of the upper half-plane is the table
-    <span class="mono">0 ≤ x ≤ ½, x² + y² ≥ 1</span> (<code>RH.BilliardBound.table</code>), where the Hecke wave lives. Two holes are at hyperbolic distance
-    <span class="mono">cosh d = 1 + (4(θ_a − θ_b)² + (log a − log b)²)/(2 log a log b)</span> on the half-plane (<code>cosh_dist_holes</code>); the table
-    distance, the least over the images of one hole, is computed here over matrices with entries up to 6. Two primes never share one torus
-    (<code>no_common_torus</code>).</p></div>
-</div></section>
+SCRIPT = N.STORY_JS + r'''
+// holes, tori and ζ, as a story (scripts/torusview.py)
+const PR = [2, 3, 5, 7, 13, 17, 19, 23], TAU = 2 * Math.PI, isP = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; }; let p = 5, kind = 'matter', S = 3.6;
+$('pp').innerHTML = PR.map(q => `<option${q === p ? ' selected' : ''}>${q}</option>`).join('');
+const AP = {}; const ap = q => { if (q in AP) return AP[q]; let c = 0; for (let x = 0; x < q; x++){ const f = (((x * x * x - x * x - 10 * x - 20) % q) + q) % q; for (let y = 0; y < q; y++) if ((y * y + y) % q === f) c++; } return AP[q] = q - c; };   // y² + y = x³ − x² − 10x − 20
+const TA = [0n, 1n]; { const s1 = [0n]; for (let m = 1; m <= 100; m++){ let v = 0n; for (let d = 1; d <= m; d++) if (m % d === 0) v += BigInt(d); s1.push(v); } for (let n = 2; n <= 100; n++){ let a = 0n; for (let m = 1; m < n; m++) a += s1[m] * TA[n - m]; TA.push(-24n * a / BigInt(n - 1)); } }
+const th = q => Math.acos(ap(q) / (2 * Math.sqrt(q))), thD = q => Math.acos(Number(TA[q]) / (2 * Math.pow(q, 5.5))), deg = a => num(a * 180 / Math.PI, 1) + '°';
 
-<section id="statements"><h2>The statements</h2>
-<div class="card"><p class="note" style="margin-top:0" id="stnote"></p><div style="overflow-x:auto"><table class="st" id="sttab"></table></div></div></section>
+// ---------- the walk, from above and on the doughnut ----------
+const twist = () => kind === 'light' ? 0 : th(p), phi0 = .5;
+function drawAnn(){ const W = 460, H = 400, cx = W / 2, cy = H / 2, R0 = 62, R1 = 182, tw = twist(), at = (r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)]; let s = `<circle cx="${cx}" cy="${cy}" r="${R1}" fill="var(--s1)" fill-opacity=".1" stroke="var(--s1)" stroke-width="2.4"/><circle cx="${cx}" cy="${cy}" r="${R0}" fill="var(--panel)" stroke="var(--s1)" stroke-width="2.4"/>`;
+  const k = Math.floor(S), f = S - k; for (let i = 0; i <= k; i++){ const a = phi0 + i * tw, A = at(R0, a), B = at(R0 + (R1 - R0) * (i < k ? 1 : f), a), o = Math.max(.25, 1 - .12 * (k - i)); s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--s2)" stroke-width="2.6" stroke-opacity="${o}"/>`; const T = at(R0 - 13, a), U = at(R1 + 13, a);
+    if (tw > 0 ? i < 12 : i === 0){ if (i > 0) s += txt(T[0], T[1] + 4, i, 'text-anchor="middle" style="fill:var(--ink)"'); if (i < k || tw === 0) s += txt(U[0], U[1] + 4, tw > 0 ? i + 1 : '1', 'text-anchor="middle" style="fill:var(--ink)"'); if (tw === 0) s += txt(T[0], T[1] + 4, '1', 'text-anchor="middle" style="fill:var(--ink)"'); } }
+  const D = at(R0 + (R1 - R0) * f, phi0 + k * tw); s += `<circle cx="${D[0]}" cy="${D[1]}" r="8" fill="var(--s2)" stroke="var(--panel)" stroke-width="2"/>`; svg('c-ann', W, H, 'the band between the two horizons and the walk across it', s);
+  $('ann-h').textContent = kind === 'light' ? `Light’s torus at ${p}: stretch by ${p}, no turn` : `Our curve’s torus at ${p}: stretch by √${p}, turn by ${deg(tw)}`; $('don-cap').textContent = kind === 'light' ? 'Every trip ends where it began' : `Every trip ends ${deg(tw)} further round`; }
+function drawDonut(){ const cv = $('donut'), W = 460, H = 400, dpr = window.devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr; cv.style.aspectRatio = W + '/' + H; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const R = 1, r = .43, k = 145, ca = Math.cos(.95), sa = Math.sin(.95), P = (U, V, e = 0) => { const q = R + (r + e) * Math.cos(V), x = q * Math.cos(U), y = q * Math.sin(U), z = (r + e) * Math.sin(V); return [W / 2 + k * x, H / 2 - k * (y * ca + z * sa), z * ca - y * sa]; }, nz = (U, V) => Math.sin(V) * ca - Math.cos(V) * Math.sin(U) * sa, hex = v => [1, 3, 5].map(i => parseInt(css(v).slice(i, i + 2), 16)), a = hex('--panel'), b = hex('--s1'), mix = u => `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * u)).join()})`, it = [];
+  const nu = 60, nv = 26; for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++){ const U = TAU * i / nu, V = TAU * j / nv, dU = TAU / nu, dV = TAU / nv, n = nz(U + dU / 2, V + dV / 2); if (n < -.05) continue; const q = [P(U, V), P(U + dU, V), P(U + dU, V + dV), P(U, V + dV)]; it.push([(q[0][2] + q[2][2]) / 2, () => { g.beginPath(); q.forEach((c, m) => m ? g.lineTo(c[0], c[1]) : g.moveTo(c[0], c[1])); g.closePath(); g.fillStyle = g.strokeStyle = mix(.16 + .42 * Math.max(0, n)); g.lineWidth = 1; g.fill(); g.stroke(); }]); }
+  const tw = twist(), V = s => phi0 + tw * s, n = 48, K = Math.ceil(S * n); for (let i = 0; i < K; i++){ const s0 = i / n, s1 = Math.min(S, (i + 1) / n), m = (s0 + s1) / 2; if (nz(TAU * m, V(m)) < 0) continue; const A = P(TAU * s0, V(s0), .012), B = P(TAU * s1, V(s1), .012), o = Math.max(.3, 1 - .1 * (S - m)); it.push([(A[2] + B[2]) / 2 + .06, () => { g.globalAlpha = o; g.strokeStyle = css('--s2'); g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke(); g.globalAlpha = 1; }]); }
+  { const A = P(0, V(0)), D = P(TAU * S, V(S), .02); const seam = []; for (let j = 0; j <= 40; j++) seam.push(TAU * j / 40); for (let j = 0; j < 40; j++){ if (nz(0, (seam[j] + seam[j + 1]) / 2) < 0) continue; const x = P(0, seam[j], .01), y = P(0, seam[j + 1], .01); it.push([(x[2] + y[2]) / 2 + .05, () => { g.strokeStyle = css('--ink'); g.lineWidth = 2; g.beginPath(); g.moveTo(x[0], x[1]); g.lineTo(y[0], y[1]); g.stroke(); }]); }
+    if (nz(TAU * S, V(S)) > -.1) it.push([D[2] + .1, () => { g.fillStyle = css('--s2'); g.strokeStyle = css('--panel'); g.lineWidth = 2; g.beginPath(); g.arc(D[0], D[1], 8, 0, TAU); g.fill(); g.stroke(); }]); }
+  it.sort((x, y) => x[0] - y[0]).forEach(x => x[1]()); }
+const drawWalk = () => { $('kind').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === kind)); drawAnn(); drawDonut(); }; let wr = 0; const wstop = () => { cancelAnimationFrame(wr); wr = 0; $('walk').textContent = 'walk'; };
+$('kind').querySelectorAll('button').forEach(b => b.onclick = () => { kind = b.dataset.k; drawWalk(); }); $('wagain').onclick = () => { wstop(); S = 0; drawWalk(); };
+$('walk').onclick = () => { if (wr) return wstop(); if (S >= 11.99) S = 0; $('walk').textContent = 'stop'; let t0 = 0; const go = t => { if (t0) S = Math.min(12, S + (t - t0) / 1500); t0 = t; drawWalk(); if (S < 12) wr = requestAnimationFrame(go); else wstop(); }; wr = requestAnimationFrame(go); };
 
-<section id="open"><h2>Not proved</h2>
-<div class="card"><ul style="margin:0;padding-left:18px">
-  <li>Four dimensions. The gauge theory here is two-dimensional, on a torus; nothing about the mass gap.</li>
-  <li>The SU(3) lattice. The SU(3) torus is defined by its heat-kernel sum over irreps; the lattice measure and its continuum limit are in Lean for SU(2), for SO(3) as the mean of its two flux sectors (<code>tendsto_latticeSO3</code>), and for U(1) as a sum over charges (<code>lattice_light</code>), and not for SU(3). SU(N) for N ≥ 4 is not done.</li>
-  <li>ζ from the prime tori alone. The area transform integrates over all areas, not over the areas <span class="mono">(log p)²/24</span>.</li>
-  <li>The angle between two primes' directions in OpenAI's Euclidean placement: products of holes do not see it (<code>width_product_holes</code>); one
-    bit shared by three horizons would fix it (<code>width_shared_bit</code>), and no arithmetic value of that cost is in the record.</li>
-  <li>That a hole's distance is the distance between torus shapes is a choice; the metric is then forced. The quotient to the table is computed on
-    this page, not in Lean.</li>
-  <li class="reading">Reading, not theorem: the torus is how a rotating black hole closes in imaginary time (Euclidean BTZ), the dilation period as
-    inverse temperature and the twist as angular potential. In the record: <code>RH.KerrComplexTime.rotation_periodic</code> (the Kerr boost is a
-    rotation of period 2π/κ in complex time), <code>RH.GoldenWick</code>.</li>
-</ul></div></section>
-</main>
-<script>
-const DATA = __DATA__;
-const $ = id => document.getElementById(id);
-const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const code = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
-const TH = {}; DATA.thms.forEach(t => TH[t.n] = t);
-const STD = ['propext', 'Classical.choice', 'Quot.sound'];
-function stat(t) {
-  if (!t) return '<span class="muted">earlier module, on the statement graph</span>';
-  if (!t.ax) return '<span class="bad">no axiom line</span>';
-  return t.ax.every(a => STD.includes(a)) ? '<span class="ok">✓ standard axioms</span>' : '<span class="bad">' + esc(t.ax.join(', ')) + '</span>';
-}
-function canvas(id, ratio) {
-  const cv = $(id), W = cv.clientWidth, H = Math.round(W * ratio), d = window.devicePixelRatio || 1;
-  cv.width = W * d; cv.height = H * d; cv.style.height = H + 'px';
-  const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return [c, W, H];
-}
+// ---------- the shape, and the table 0 ≤ x ≤ ½, x² + y² ≥ 1 ----------
+const shp = (t, lq) => [t / TAU, lq / (2 * TAU)], fold = ([x, y]) => { for (let i = 0; i < 300; i++){ x -= Math.round(x); const r = x * x + y * y; if (r < 1 - 1e-12){ x = -x / r; y /= r; } else break; } return [Math.abs(x), y]; }, inTab = ([x, y]) => x > -1e-9 && x < .5 + 1e-9 && x * x + y * y > 1 - 1e-9;
+function drawPar(){ const t = shp(th(p), Math.log(p)), W = 460, H = 330, k = 300, X = x => 60 + k * x, Y = y => H - 46 - k * y; let a = [1, 0], b = t.slice(), n = v => v[0] ** 2 + v[1] ** 2; for (let i = 0; i < 60; i++){ if (n(b) < n(a)) [a, b] = [b, a]; const m = Math.round((a[0] * b[0] + a[1] * b[1]) / n(a)); if (!m) break; b = [b[0] - m * a[0], b[1] - m * a[1]]; }
+  let s = ''; const M = Math.ceil(1.1 / t[1]); for (let j = -1; j <= M; j++) for (let i = -12; i < 12; i++){ const x = i + j * t[0], y = j * t[1]; if (x > -.17 && x < 1.31 && y > -.14 && y < .93) s += `<circle cx="${X(x)}" cy="${Y(y)}" r="3.4" fill="var(--muted)"/>`; }
+  const c = [.62, .46], j = Math.round((c[1] - (a[1] + b[1]) / 2) / t[1]), i = Math.round(c[0] - (a[0] + b[0]) / 2 - j * t[0]), o = [i + j * t[0], j * t[1]], poly = (o, a, b, col) => `<path d="M${X(o[0])},${Y(o[1])}L${X(o[0] + a[0])},${Y(o[1] + a[1])}L${X(o[0] + a[0] + b[0])},${Y(o[1] + a[1] + b[1])}L${X(o[0] + b[0])},${Y(o[1] + b[1])}Z" fill="var(${col})" fill-opacity=".28" stroke="var(${col})" stroke-width="2.4"/>`;
+  s = poly([0, 0], [1, 0], t, '--s2') + poly(o, a, b, '--s1') + s + txt(X(0), Y(0) + 24, '0', 'text-anchor="middle"') + txt(X(1), Y(0) + 24, 'one full turn', 'text-anchor="middle"'); svg('c-par', W, H, 'the flat torus and its parallelograms', s); const f = fold(t), g = Math.abs(a[0] * b[1] - a[1] * b[0]); $('par-h').textContent = `Our curve’s torus at ${p}, laid flat`;
+  const rb = n(a) <= n(b) ? [a, b] : [b, a], sh = [(rb[1][0] * rb[0][0] + rb[1][1] * rb[0][1]) / n(rb[0]), g / n(rb[0])]; $('c-par').dataset.ok = Math.abs(g - t[1]) < 1e-9 && inTab(f) && Math.abs(Math.abs(sh[0]) - f[0]) < 1e-9 && Math.abs(sh[1] - f[1]) < 1e-9; }
+const MT = []; for (let a = -6; a <= 6; a++) for (let b = -6; b <= 6; b++) for (let c = -6; c <= 6; c++) for (let d = -6; d <= 6; d++) if (a * d - b * c === 1) MT.push([a, b, c, d]);
+const hd = (z, w) => Math.acosh(1 + ((z[0] - w[0]) ** 2 + (z[1] - w[1]) ** 2) / (2 * z[1] * w[1])), tdist = (z, w) => { let m = hd(z, w); for (const [a, b, c, d] of MT) for (const u of [w, [-w[0], w[1]]]){ const D = (c * u[0] + d) ** 2 + (c * u[1]) ** 2; m = Math.min(m, hd(z, [((a * u[0] + b) * (c * u[0] + d) + a * c * u[1] * u[1]) / D, u[1] / D])); } return m; }; let pick = null;
+function drawTab(){ const W = 460, H = 400, Q = []; for (let q = 2; q < 100; q++) if (isP(q)){ if (q !== 11) Q.push({q, f: 'our curve', c: '--s1', z: fold(shp(th(q), Math.log(q)))}); Q.push({q, f: 'Δ', c: '--s2', z: fold(shp(thD(q), 11 * Math.log(q)))}); } const L = fold([0, Math.log(p) / TAU]), top = Math.max(4, L[1], ...Q.map(o => o.z[1])) * 1.12, X = x => 60 + x * 700, Y = y => H - 30 - (H - 46) * Math.log(y / .82) / Math.log(top / .82), here = Q.find(o => o.q === p && o.c === '--s1');
+  let d = `M${X(0)},${Y(top)}L${X(0)},${Y(1)}`; for (let i = 1; i <= 40; i++){ const x = i / 80; d += `L${X(x)},${Y(Math.sqrt(1 - x * x))}`; } d += `L${X(.5)},${Y(top)}`; let s = `<path d="${d}" fill="var(--s1)" fill-opacity=".08" stroke="var(--ink)" stroke-width="2"/>` + txt(X(0), H - 8, '0', 'text-anchor="middle"') + txt(X(.5), H - 8, '½', 'text-anchor="middle"'); [1, 2, 4, 8, 16, 32].filter(y => y < top).forEach(y => s += txt(X(0) - 10, Y(y) + 4, y, 'text-anchor="end"'));
+  Q.forEach((o, i) => { const on = o === here || (pick && pick.q === o.q && pick.f === o.f); s += `<g style="cursor:pointer" data-i="${i}" data-tip="${o.f} at ${o.q}: ${num(o.z[0], 4)} + ${num(o.z[1], 4)}i"><circle cx="${X(o.z[0])}" cy="${Y(o.z[1])}" r="${on ? 8 : 5}" fill="var(${o.c})" stroke="var(${on ? '--ink' : '--panel'})" stroke-width="${on ? 2 : 1}"/>${o.q < 30 || on ? txt(X(o.z[0]) + 9, Y(o.z[1]) + 4, o.q) : ''}</g>`; }); s += `<circle cx="${X(L[0])}" cy="${Y(L[1])}" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.4" data-tip="light at ${p}"/>`;
+  svg('c-tab', W, H, 'the table with the shapes of the primes', s); $('c-tab').querySelectorAll('[data-i]').forEach(e => e.addEventListener('click', () => { pick = Q[+e.dataset.i]; drawTab(); })); $('c-tab').dataset.ok = Q.every(o => inTab(o.z)) && Math.abs(Number(TA[2]) + 24) < 1e-9; kv('tabkv', [['our curve at ' + p, `${num(here.z[0], 3)} + ${num(here.z[1], 3)}i`], ['light at ' + p, `${num(L[1], 3)}i, on the wall`], [pick ? `from there to ${pick.f} at ${pick.q}` : 'click a point', pick ? num(tdist(here.z, pick.z), 3) : 'for its distance on the table']]); }
 
-/* ---------- the chain ---------- */
-const N = s => 'RH.YangMillsTheta.' + s, HP = s => 'RH.HolePlacement.' + s, HR = s => 'RH.HoleRotation.' + s;
-const BOX = [
-  {x: 10, y: 170, w: 180, h: 84, g: 'gauge', t: 'SU(2) lattice torus', s: ['Wilson weight, Haar measure', 'on every link'], L: ['RH.MigdalJoin.migdal_torus']},
-  {x: 215, y: 170, w: 170, h: 84, g: 'gauge', t: 'Σₖ Wₖ(β)^A', s: ['Migdal: spins k/2,', 'A plaquettes'], L: ['RH.MigdalJoin.migdal_torus', N('weight_eq'), N('weight_rec')]},
-  {x: 430, y: 170, w: 190, h: 84, g: 'gauge', t: 'Z(t) = Σ e^(−k(k+2)t)', s: ['the continuum torus', 'of area t'], L: [N('tendsto_weight'), N('tendsto_gap'), N('tendsto_torus'), N('tendsto_torus_twisted'), N('tendsto_square')]},
-  {x: 660, y: 170, w: 150, h: 84, g: 'zeta', t: 'Γ(s) ζ(2s)', s: ['its area transform;', 'flux: × (1 − 2^(1−2s))'], L: [N('mellin_ymTorus'), N('mellin_ymTorusTwisted'), N('area_duality'), N('mellin_ymRenorm')]},
-  {x: 840, y: 170, w: 150, h: 84, g: 'zeta', t: 'zeros on Re s = ¼', s: ['RH, stated on the', 'gauge theory'], L: [N('riemannHypothesis_iff_ymTorus'), N('ymTorus_zeros_on_line'), N('lattice_yangMills_zeta')]},
-  {x: 215, y: 30, w: 230, h: 76, g: 'gauge', t: 'Hecke degree q + 1', s: ['coupling with W₁ = 2√q/(q + 1)'], L: [N('matched_weight'), N('hecke_ratio_le_weight'), N('tendsto_matchedCoupling_mul_sq')]},
-  {x: 480, y: 30, w: 230, h: 76, g: 'gauge', t: 'a prime p', s: ['N × N lattice at degree p^(1/N)'], L: [N('tendsto_prime_torus'), N('hecke_gauge_zeta')]},
-  {x: 745, y: 30, w: 245, h: 92, g: 'zeta', t: 'SU(3): Γ(s)3^s(ζL(χ₋₃) − ζ(2s))', s: ['Casimir = Eisenstein norm / 3;', 'ideals of ℤ[ω] = sector points;', 'flux: ½[(3¹⁻ˢ−1)ζL + (1−3¹⁻²ˢ)ζ(2s)]'], L: ['RH.SU3Torus.casimir_shift', 'RH.SU3Torus.mellin_su3Torus', 'RH.SU3Torus.mellin_su3TorusTwisted', 'RH.EisensteinCount.card_ideals_eq', 'RH.EisensteinCount.eisensteinCount', 'RH.EisensteinCount.mellin_su3Torus_eq', 'RH.EisensteinCount.card_ideals_three_mul', 'RH.EisensteinCount.twisted_eq', 'RH.EisensteinCount.mellin_su3TorusTwisted_eq']},
-  {x: 10, y: 330, w: 200, h: 84, g: 'hole', t: 'the hole of q', s: ['horizons ½ and q/2', '(rung q + 1)'], L: [HP('holeBand_horizons'), HP('holeBand_logLength')]},
-  {x: 255, y: 330, w: 210, h: 84, g: 'hole', t: 'a band, a loop', s: ['dilation r ↦ q r,', 'length log q; holes stack'], L: [HP('holeBand_fundamental'), HP('stackBand_fundamental'), HP('stackBand_logLength'), HP('width_product_holes'), HP('width_shared_bit')]},
-  {x: 520, y: 330, w: 220, h: 84, g: 'hole', t: 'a torus', s: ['root √q e^δ, δ = −iθ;', 'τ = θ/2π + i log q/4π'], L: [HR('root_quadratic'), HR('photon_root'), HR('matter_root'), HR('one_hole_torus'), HR('matter_shape'), HR('photon_shape')]},
-  {x: 790, y: 330, w: 200, h: 84, g: 'hole', t: 'a point on the table', s: ['hyperbolic distance', 'between holes'], L: [HR('shape_turn'), HR('shape_swap'), HR('shape_log_choice'), HR('cosh_dist_holes')]},
-  {x: 255, y: 460, w: 210, h: 64, g: 'hole', t: 'two primes: dense', s: ['no loop carries both'], L: [HP('dense_two_primes'), HP('covers_two_primes'), HP('short_band_two_primes')]},
-  {x: 520, y: 460, w: 220, h: 64, g: 'hole', t: 'two primes: two tori', s: ['no common torus'], L: [HR('periods_independent'), HR('no_common_torus')]},
-];
-const ARR = [
-  [190, 212, 215, 212, ''], [385, 212, 430, 212, 'β → ∞'], [620, 212, 660, 212, ''], [810, 212, 840, 212, 'RH'],
-  [330, 106, 410, 205, 'q → 1'], [595, 106, 525, 170, '(log p)²/24'], [800, 106, 735, 170, 'SU(3)'],
-  [210, 372, 255, 372, 'dilate'], [465, 372, 520, 372, 'rotate'], [740, 372, 790, 372, ''],
-  [360, 414, 360, 460, ''], [630, 414, 630, 460, ''],
-];
-function drawFlow() {
-  let s = '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + css('--muted') + '"/></marker></defs>';
-  s += '<text class="al" x="10" y="152">gauge theory to ζ</text><text class="al" x="10" y="312">holes placed in OpenAI\'s geometry</text>';
-  ARR.forEach(([x1, y1, x2, y2, l]) => {
-    s += `<line class="ar" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)"/>`;
-    if (l) s += y1 === y2 ? `<text class="al" text-anchor="middle" x="${(x1 + x2) / 2}" y="${y1 - 8}">${esc(l)}</text>`
-      : `<text class="al" x="${(x1 + x2) / 2 + 8}" y="${(y1 + y2) / 2}">${esc(l)}</text>`;
-  });
-  BOX.forEach((b, i) => {
-    s += `<g class="bx ${b.g}" data-i="${i}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="9"/>`;
-    s += `<text x="${b.x + 10}" y="${b.y + 24}" style="font-weight:600">${esc(b.t)}</text>`;
-    b.s.forEach((line, k) => s += `<text class="s" x="${b.x + 10}" y="${b.y + 44 + 15 * k}">${esc(line)}</text>`);
-    s += '</g>';
-  });
-  $('flow').innerHTML = s;
-  const tip = $('tip');
-  $('flow').querySelectorAll('.bx').forEach(g => {
-    const b = BOX[+g.dataset.i];
-    g.addEventListener('mousemove', e => {
-      tip.innerHTML = '<b>' + esc(b.t) + '</b><br>' + b.L.map(n => '<code>' + esc(n) + '</code> ' + stat(TH[n])).join('<br>');
-      tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 440) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
-    });
-    g.addEventListener('mouseleave', () => tip.style.display = 'none');
-    g.addEventListener('click', () => { filterStatements(b.L); location.hash = '#statements'; });
-  });
-}
+// ---------- the hole's own torus: x = −ω, y = Σ√(−Δ)/(A sin θ), area √(−Δ) sin θ, M = (p + 1)/4, a = √p/2 ----------
+function own(r, t){ const M = (p + 1) / 4, a = Math.sqrt(p) / 2, D = Math.min(0, r * r - 2 * M * r + a * a), sg = r * r + (a * Math.cos(t)) ** 2, A = sg * (r * r + a * a) + 2 * M * r * (a * Math.sin(t)) ** 2, Om = a / ((p / 2) ** 2 + a * a); return {x: -2 * M * r * a / A / Om, y: sg * Math.sqrt(-D) / (A * Math.sin(t)) / Om, ar: Math.sqrt(-D) * Math.sin(t), Om}; }
+function drawOwn(){ const f = +$('fall').value / 1000, rad = u => (p + 1) / 4 + (p - 1) / 4 * Math.cos(Math.PI * u), W = 560, H = 360, k = (W - 60) / (p + .6), LT = [[90, '--s2'], [60, '--s1'], [30, '--muted']], paths = LT.map(([t]) => { const o = []; for (let i = 0; i <= 160; i++){ const z = own(rad(i / 160), t * Math.PI / 180); o.push([z.x, z.y]); } return o; }), my = Math.max(...paths.flat().map(z => z[1])), ky = Math.min(k, (H - 70) / my), X = x => W - 26 + k * x, Y = y => H - 36 - ky * y;
+  let s = `<line x1="0" x2="${W}" y1="${H - 36}" y2="${H - 36}" stroke="var(--muted)"/>`; paths.forEach((o, i) => s += `<path d="${line(o, X, Y)}" fill="none" stroke="var(${LT[i][1]})" stroke-width="2.4"/>`); LT.forEach(([t, c]) => { const z = own(rad(f), t * Math.PI / 180); s += `<circle cx="${X(z.x)}" cy="${Y(z.y)}" r="7" fill="var(${c})" stroke="var(--panel)" stroke-width="1.6" data-tip="${t}° from the axis"/>`; }); [[-1, '−1, outer'], [-p, `−${p}, inner`]].forEach(([x, t], i) => s += `<circle cx="${X(x)}" cy="${Y(0)}" r="4" fill="var(--ink)"/>` + txt(X(x) + (i ? -4 : 4), H - 14, t, `text-anchor="${i ? 'start' : 'end'}"`)); svg('c-own', W, H, 'the shape of the hole’s torus from the outer to the inner horizon', s);
+  $('own-h').textContent = `Falling through the hole of ${p}`; const e0 = own(rad(0), 1), e1 = own(rad(1), 1); $('c-own').dataset.ok = Math.abs(e0.x + 1) < 1e-9 && Math.abs(e1.x + p) < 1e-9 && e0.y < 1e-6 && e1.y < 1e-6;
+  const z = own(rad(f), Math.PI / 3), sc = Math.sqrt(z.ar / Math.max(z.y, 1e-9)), P = [[0, 0], [sc, 0], [sc + sc * z.x, sc * z.y], [sc * z.x, sc * z.y]]; let mx = 0; for (let i = 1; i < 40; i++){ const q = own(rad(i / 40), Math.PI / 3), g = Math.sqrt(q.ar / q.y); mx = Math.max(mx, g * (1 + Math.abs(q.x))); } const k2 = 440 / Math.min(mx, 6 * Math.sqrt(p)), ox = 440, W2 = 460, H2 = 320, X2 = x => ox - 60 + k2 * (x - sc), Y2 = y => H2 - 60 - k2 * y;
+  svg('c-ownt', W2, H2, 'the torus at this radius', `<path d="${line(P, X2, Y2)}Z" fill="var(--s1)" fill-opacity=".25" stroke="var(--s1)" stroke-width="2.4" stroke-linejoin="round"/>`); $('ownt-cap').textContent = `At radius ${num(rad(f))}, 60° from the axis, drawn to scale and flat. Its area is ${num(z.ar, 3)}` + (f < .004 || f > .996 ? ': it has closed up into a line' : ''); }
+$('fall').addEventListener('input', drawOwn);
 
-/* ---------- lattice to continuum ---------- */
-function besselW(b, K) {   // W_k(b) = I_{k+1}(b)/I_1(b), k < K, by the downward recursion I_{n-1} = I_{n+1} + (2n/b) I_n
-  const n0 = K + 60 + Math.floor(6 * Math.sqrt(b)); let v = new Array(n0 + 2).fill(0); v[n0] = 1e-280;
-  for (let n = n0; n > 1; n--) { v[n - 1] = v[n + 1] + 2 * n / b * v[n]; if (v[n - 1] > 1e200) v = v.map(x => x * 1e-200); }
-  const out = []; for (let k = 0; k < K; k++) out.push(v[k + 1] / v[1]); return out;
-}
-const contZ = t => { let s = 0; for (let k = 0; k < 400; k++) { const e = Math.exp(-k * (k + 2) * t); s += e; if (e < 1e-16) break; } return s; };
-function drawConv() {
-  const [c, W, H] = canvas('convcv', 0.62), b = Math.pow(10, +$('beta').value), Wk = besselW(b, 200);
-  const t0 = 0.02, t1 = 1.2, X = t => 44 + (W - 60) * (t - t0) / (t1 - t0), Y = z => H - 30 - (H - 50) * (z - 1) / 5.6;
-  c.clearRect(0, 0, W, H); c.strokeStyle = css('--grid'); c.fillStyle = css('--muted'); c.font = '11px sans-serif'; c.lineWidth = 1;
-  for (let z = 1; z <= 6.5; z += 1) { c.beginPath(); c.moveTo(44, Y(z)); c.lineTo(W - 16, Y(z)); c.stroke(); c.fillText(z.toFixed(0), 24, Y(z) + 4); }
-  for (let t = 0.2; t <= 1.21; t += 0.2) { c.fillText(t.toFixed(1), X(t) - 8, H - 12); }
-  c.fillText('area t', W - 50, H - 12);
-  c.strokeStyle = css('--ink'); c.lineWidth = 2; c.beginPath();
-  for (let i = 0; i <= 300; i++) { const t = t0 + (t1 - t0) * i / 300, y = Y(Math.min(6.6, contZ(t))); i ? c.lineTo(X(t), y) : c.moveTo(X(t), y); } c.stroke();
-  c.strokeStyle = css('--matter'); c.lineWidth = 1.6; c.beginPath();
-  for (let i = 0; i <= 300; i++) {
-    const t = t0 + (t1 - t0) * i / 300, A = Math.max(1, Math.round(2 * b * t)); let z = 0;
-    for (const w of Wk) { const e = Math.pow(w, A); z += e; if (e < 1e-16) break; }
-    const y = Y(Math.min(6.6, z)); i ? c.lineTo(X(t), y) : c.moveTo(X(t), y);
-  } c.stroke();
-  const w1 = Wk[1], eta = Math.acosh(1 / w1), q = Math.exp(2 * eta);
-  $('betaout').textContent = 'β = ' + b.toFixed(b < 10 ? 2 : 0);
-  $('convkv').innerHTML = [['coupling β', b.toFixed(b < 10 ? 3 : 1)], ['W₁(β)', w1.toFixed(6)], ['β(1 − W₁)', (b * (1 - w1)).toFixed(5) + ' → 3/2'],
-    ['matched degree q', q.toFixed(6) + ' (W₁ = 2√q/(q + 1))'], ['β (½ log q)²', (b * eta * eta).toFixed(5) + ' → 3'],
-    ['Z(0.3): lattice / continuum', (() => { const A = Math.round(0.6 * b); let z = 0; for (const w of Wk) z += Math.pow(w, Math.max(1, A)); return z.toFixed(6) + ' / ' + contZ(0.3).toFixed(6); })()]]
-    .map(([k, v]) => '<b>' + k + '</b><span class="mono">' + v + '</span>').join('');
-}
+// ---------- fifths ----------
+function drawFif(){ const n = +$('fn').value, l3 = Math.log2(3), W = 460, H = 380, cx = W / 2, cy = H / 2, R = 140, at = (k, r = R) => { const a = TAU * ((k * l3) % 1) - Math.PI / 2; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }; $('fnv').textContent = n; let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>`; for (let k = 0; k < n; k++){ const A = at(k), B = at(k + 1); s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--s1)" stroke-opacity="${n > 20 ? .16 : .3}"/>`; }
+  for (let k = n; k >= 0; k--){ const A = at(k), T = at(k, R + 18); s += `<circle cx="${A[0]}" cy="${A[1]}" r="${k === n || k === 0 ? 7 : 4.4}" fill="var(${k === 0 ? '--ink' : k === n ? '--s2' : '--s1'})"/>`; if (n <= 24 && (k < 12 || k === n) && k !== 12) s += txt(T[0], T[1] + 4, k, 'text-anchor="middle"'); } if (n === 12){ const T = at(12, R - 20); s += txt(T[0], T[1] + 4, '12', 'text-anchor="middle" style="fill:var(--s2)" font-weight="600"'); }
+  svg('c-fif', W, H, 'powers of 3 on a loop of length log 2', s); const m = Math.round(n * l3), off = 1200 * (n * l3 - m); let best = [1, 1e9]; for (let k = 1; k <= n; k++){ const o = Math.abs(k * l3 - Math.round(k * l3)); if (o < best[1] - 1e-12) best = [k, o]; } const big = (3n ** BigInt(n)).toString(), bg = (2n ** BigInt(m)).toString(), sh = x => x.length > 12 ? x.slice(0, 6) + '…, ' + x.length + ' digits' : x; $('fif-h').textContent = n === 1 ? 'One step' : `${n} steps`;
+  kv('fifkv', [[`3 to the ${n}`, sh(big)], [`the nearest power of 2, to the ${m}`, sh(bg)], ['the first over the second', (Number(3n ** BigInt(n) * 10n ** 12n / 2n ** BigInt(m)) / 1e12).toFixed(5)], ['how far from home', `${num(Math.abs(100 * (n * l3 - m)), 2)} % of the loop`], ['the closest so far', `step ${best[0]}, ${num(100 * best[1], 2)} %`]]); $('c-fif').dataset.ok = 3n ** 12n === 531441n && 2n ** 19n === 524288n && Math.abs(off) <= 600; }
+$('fn').addEventListener('input', drawFif);
 
-/* ---------- SU(3): the Eisenstein lattice ---------- */
-const eN = (m, n) => m * m + m * n + n * n;
-const chi3 = d => d % 3 === 0 ? 0 : (d % 3 === 1 ? 1 : -1);
-const rCount = N => { let c = 0; for (let d = 1; d <= N; d++) if (N % d === 0) c += chi3(d); return c; };
-const isSq = N => Math.round(Math.sqrt(N)) ** 2 === N;
-const inS = (m, n) => m >= 1 && n >= 0;
-function secPts(N) { const o = []; for (let m = 1; m * m <= N; m++) for (let n = 0; eN(m, n) <= N; n++) if (eN(m, n) === N) o.push([m, n]); return o; }
-const rot = ([x, y]) => [-y, x + y];
-let SU3SEL = [2, 1], SU3V = null;
-function drawSU3() {
-  const [c, W, H] = canvas('su3cv', 0.82), N0 = Math.max(1, Math.min(57, +$('su3n').value || 1)), R = 8;
-  const sc = Math.min(W, H) / (2 * R + 1.2), cx = W / 2, cy = H / 2;
-  const X = (m, n) => cx + sc * (m + n / 2), Y = (m, n) => cy - sc * n * 0.8660254;
-  SU3V = {X, Y, sc};
-  c.clearRect(0, 0, W, H);
-  const RR = sc * R * 1.04;
-  c.fillStyle = css('--photon-bg'); c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, RR, 0, -Math.PI / 3, true); c.closePath(); c.fill();
-  c.strokeStyle = css('--edge'); c.setLineDash([3, 4]); c.lineWidth = 1;
-  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + RR * Math.cos(a), cy - RR * Math.sin(a)); c.stroke(); }
-  c.strokeStyle = css('--hi'); c.beginPath(); c.arc(cx, cy, sc * Math.sqrt(N0), 0, 7); c.stroke(); c.setLineDash([]);
-  for (let m = -2 * R; m <= 2 * R; m++) for (let n = -2 * R; n <= 2 * R; n++) {
-    const N = eN(m, n); if (N === 0 || N > R * R) continue;
-    const sec = inS(m, n), edge = sec && n === 0, three = N % 3 === 0;
-    c.globalAlpha = sec ? 1 : 0.35; c.fillStyle = three ? css('--hi') : css('--matter');
-    c.beginPath(); c.arc(X(m, n), Y(m, n), sec ? 4.2 : 2.8, 0, 7); c.fill();
-    if (edge) { c.strokeStyle = css('--ink'); c.lineWidth = 1.2; c.strokeRect(X(m, n) - 6, Y(m, n) - 6, 12, 12); }
-    if (N === N0) { c.globalAlpha = 1; c.strokeStyle = css('--ink'); c.lineWidth = 1.6; c.beginPath(); c.arc(X(m, n), Y(m, n), 7, 0, 7); c.stroke(); }
-  }
-  c.globalAlpha = 1;
-  if (SU3SEL) { const [m, n] = SU3SEL; c.strokeStyle = css('--accent'); c.lineWidth = 2.2; c.beginPath(); c.arc(X(m, n), Y(m, n), 9, 0, 7); c.stroke(); }
-  c.fillStyle = css('--ink'); c.beginPath(); c.arc(cx, cy, 2, 0, 7); c.fill();
-  c.fillStyle = css('--muted'); c.font = '11px sans-serif';
-  c.fillText('edge n = 0: ζ(2s)', X(R - 2.6, 0), Y(0, 0) + 18);
-  c.fillText('cone m, n ≥ 1: the irreps', cx + sc * 1.4, cy - sc * 7.6);
-  // the count for N0
-  const sp = secPts(N0), cone = sp.filter(([m, n]) => n >= 1), r = rCount(N0), sp3 = secPts(3 * N0);
-  $('su3kv').innerHTML = [['norm N', N0], ['sector points (ideals of norm N)', sp.length + (sp.length ? ': ' + sp.map(([m, n]) => '(' + m + ', ' + n + ')').join(' ') : '')],
-    ['Σ_{d∣N} χ₋₃(d)', r + (r === sp.length ? ' ✓' : ' ✗')],
-    ['cone: irreps with C₂ + 1 = N/3', cone.length + (cone.length ? ': ' + cone.map(([m, n]) => '(' + (m - 1) + ', ' + (n - 1) + ')').join(' ') : '') + ' = Σχ − [N square] = ' + (r - (isSq(N0) ? 1 : 0))],
-    ['ideals of norm 3N', sp3.length + (sp3.length === sp.length ? ' = ideals of norm N ✓' : ' ✗')]]
-    .map(([k, v]) => '<b>' + k + '</b><span class="mono">' + v + '</span>').join('');
-  // the selected point
-  if (SU3SEL) {
-    const [m, n] = SU3SEL, N = eN(m, n); let v = [m, n], k = 0; while (!inS(...v) && k < 6) { v = rot(v); k++; }
-    const rows = [['point m + nε', '(' + m + ', ' + n + '), norm ' + N], ['turn into the sector', 'ε^' + k + ' → (' + v[0] + ', ' + v[1] + ')']];
-    if (inS(m, n) && n >= 1) { const a = m - 1, b = n - 1, t = (a + 2 * b) % 3;
-      rows.push(['SU(3) irrep (a, b)', '(' + a + ', ' + b + '), dimension ' + (a + 1) * (b + 1) * (a + b + 2) / 2]);
-      rows.push(['Casimir C₂ = N/3 − 1', ((N - 3) / 3).toFixed(4).replace(/\.?0+$/, '')]);
-      rows.push(['triality a + 2b mod 3; flux weight', t + '; ' + (N % 3 === 0 ? '1' : '−½')]); }
-    else if (inS(m, n)) rows.push(['on the edge', 'norm m² = ' + N + ', a term of ζ(2s)']);
-    if (N % 3 === 0) { const q = (m - n) / 3; rows.push(['3 ∣ N: λ divides it', '(' + m + ', ' + n + ') = λ·(' + (m - q) + ', ' + (-q) + ')']); }
-    $('su3pt').innerHTML = rows.map(([k, v]) => '<b>' + k + '</b><span class="mono">' + v + '</span>').join('');
-  }
-  const tr = ['<tr><th>N</th><th>ideals</th><th>Σχ₋₃</th><th>irreps (a, b)</th><th>flux weight</th></tr>'];
-  for (let N = 1; N <= 28; N++) { const p = secPts(N); if (!p.length) continue; const cn = p.filter(([m, n]) => n >= 1);
-    tr.push(`<tr${N === N0 ? ' style="background:var(--soft)"' : ''}><td class="mono">${N}</td><td class="mono">${p.length}</td><td class="mono">${rCount(N)}</td><td class="mono">${cn.map(([m, n]) => '(' + (m - 1) + ',' + (n - 1) + ')').join(' ') || '—'}</td><td class="mono">${cn.length ? (N % 3 === 0 ? '1' : '−½') : ''}</td></tr>`); }
-  $('su3tab').innerHTML = tr.join('');
-}
-$('su3cv').addEventListener('click', e => {
-  const r = $('su3cv').getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, {X, Y} = SU3V;
-  let best = null, bd = 12;
-  for (let m = -20; m <= 20; m++) for (let n = -20; n <= 20; n++) { const N = eN(m, n); if (!N || N > 64) continue;
-    const d = Math.hypot(X(m, n) - mx, Y(m, n) - my); if (d < bd) { bd = d; best = [m, n]; } }
-  if (best) { SU3SEL = best; $('su3n').value = eN(...best); drawSU3(); }
-});
-$('su3n').addEventListener('input', drawSU3);
-
-/* ---------- holes as bands ---------- */
-function drawBands() {
-  const L = r => 40 + 560 * (Math.log(r) - Math.log(0.5)) / (Math.log(4.2) - Math.log(0.5));
-  let s = `<line class="ar" x1="40" y1="250" x2="610" y2="250"/>`;
-  [0.5, 1, 1.5, 2.5, 3, 3.5].forEach(r => s += `<line class="ar" x1="${L(r)}" y1="246" x2="${L(r)}" y2="254"/><text class="al" x="${L(r) - 8}" y="270">${r === 0.5 ? '½' : r}</text>`);
-  s += `<text class="al" x="520" y="290">radius r (log scale)</text>`;
-  [[2, 30], [3, 62], [5, 94], [7, 126]].forEach(([p, y]) => {
-    s += `<rect x="${L(0.5)}" y="${y}" width="${L(p / 2) - L(0.5)}" height="20" rx="4" fill="${css('--photon-bg')}" stroke="${css('--photon')}"/>`;
-    s += `<text class="al" x="${L(0.5) + 8}" y="${y + 14}">hole of ${p}: ½ to ${p === 2 ? 1 : p + '/2'}, length log ${p}</text>`;
-  });
-  s += `<rect x="${L(0.5)}" y="170" width="${L(1) - L(0.5)}" height="20" rx="4" fill="${css('--photon-bg')}" stroke="${css('--photon')}"/>`;
-  s += `<rect x="${L(1)}" y="170" width="${L(3) - L(1)}" height="20" rx="4" fill="${css('--soft')}" stroke="${css('--matter')}"/>`;
-  s += `<text class="al" x="${L(0.5) + 4}" y="164">hole of 2</text><text class="al" x="${L(1) + 6}" y="164">hole of 3, dilated by 2</text><text class="al" x="${L(3) + 6}" y="184">= hole of 6</text>`;
-  s += `<line x1="${L(0.5)}" y1="20" x2="${L(0.5)}" y2="236" stroke="${css('--hi')}" stroke-dasharray="3 3"/><text class="al" x="${L(0.5) + 4}" y="226" style="fill:${css('--hi')}">every inner horizon: ½</text>`;
-  $('bandsvg').innerHTML = s;
-  // continued fraction of log 3 / log 2: the products 3^a / 2^b closest to 1
-  const x = Math.log(3) / Math.log(2); let a = [], y = x;
-  for (let i = 0; i < 9; i++) { const f = Math.floor(y); a.push(f); y = 1 / (y - f); }
-  let h1 = 1, h0 = 0, k1 = 0, k0 = 1, rows = ['<tr><th>3^a / 2^b</th><th>value</th><th>|log|</th></tr>'];
-  for (const ai of a) { const h = ai * h1 + h0, k = ai * k1 + k0; h0 = h1; h1 = h; k0 = k1; k1 = k; if (k < 2) continue;
-    const lg = k * Math.log(3) - h * Math.log(2); rows.push(`<tr><td class="mono">3^${k} / 2^${h}</td><td class="mono">${Math.exp(lg).toFixed(6)}</td><td class="mono">${Math.abs(lg).toExponential(2)}</td></tr>`); }
-  $('cftab').innerHTML = rows.join('');
-}
-
-/* ---------- arithmetic: tau(p) of Delta, a_p of 11a ---------- */
-const NMAX = 401;
-const TAU = (() => {   // Delta = q prod (1 - q^n)^24, coefficients by BigInt
-  const P = new Array(NMAX).fill(0n); P[0] = 1n;
-  for (let n = 1; n < NMAX; n++) for (let r = 0; r < 24; r++) for (let k = NMAX - 1; k >= n; k--) P[k] -= P[k - n];
-  const t = new Array(NMAX + 1).fill(0n); for (let m = 1; m <= NMAX; m++) t[m] = P[m - 1]; return t;
-})();
-const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
-function a11(p) {   // y^2 + y = x^3 - x^2 - 10x - 20
-  if (p === 11) return 1;
-  let cnt = 0; for (let x = 0; x < p; x++) { const f = ((x * x % p * x - x * x - 10 * x - 20) % p + 3 * p * p) % p;
-    for (let y = 0; y < p; y++) if ((y * y + y) % p === f) cnt++; }
-  return p - cnt;
-}
-function hole(form, p, freeTh) {
-  if (form === 'delta') { const q = Math.pow(p, 11), c = Number(TAU[p]) / (2 * Math.pow(p, 5.5)); return {q, lq: 11 * Math.log(p), th: Math.acos(Math.max(-1, Math.min(1, c)))}; }
-  if (form === 'e11') { const c = a11(p) / (2 * Math.sqrt(p)); return {q: p, lq: Math.log(p), th: Math.acos(Math.max(-1, Math.min(1, c)))}; }
-  return {q: p, lq: Math.log(p), th: freeTh};
-}
-const shape = h => ({x: h.th / (2 * Math.PI), y: h.lq / (4 * Math.PI)});
-
-/* ---------- with rotation ---------- */
-function drawTorus() {
-  const form = $('form').value; $('anglelab').style.display = form === 'free' ? '' : 'none';
-  let p = Math.max(2, Math.min(400, Math.round(+$('tprime').value))); while (!isPrime(p)) p++; $('tprime').value = p;
-  const h = hole(form, p, Math.PI * +$('angle').value), sh = shape(h);
-  $('torusout').textContent = `θ/π = ${(h.th / Math.PI).toFixed(4)}   log q = ${h.lq.toFixed(4)}   τ = ${sh.x.toFixed(4)} + ${sh.y.toFixed(4)} i`;
-  // log coordinates: x = log(2r) in [0, log q], y = angle
-  { const [c, W, H] = canvas('logcv', 0.75), m = 30, sc = Math.min((W - 2 * m) / (h.lq * 1.0), (H - 2 * m) / (2 * Math.PI + 0.6));
-    const X = u => m + u * sc, Y = v => H / 2 - v * sc;
-    c.clearRect(0, 0, W, H);
-    c.strokeStyle = css('--grid'); c.lineWidth = 1; c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(h.lq), Y(0)); c.stroke();
-    c.beginPath(); c.moveTo(X(0), Y(-Math.PI)); c.lineTo(X(0), Y(Math.PI)); c.stroke();
-    const a = [h.lq / 2, -h.th];   // log alpha
-    c.fillStyle = css('--band'); c.strokeStyle = css('--photon'); c.lineWidth = 1.2; c.beginPath();
-    c.moveTo(X(0), Y(-Math.PI)); c.lineTo(X(a[0]), Y(-Math.PI + a[1])); c.lineTo(X(a[0]), Y(Math.PI + a[1])); c.lineTo(X(0), Y(Math.PI)); c.closePath(); c.fill(); c.stroke();
-    c.strokeStyle = css('--ink'); c.lineWidth = 1.6; c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(a[0]), Y(a[1])); c.stroke();
-    c.fillStyle = css('--photon'); [[0, 0], [h.lq, 0]].forEach(([u, v]) => { c.beginPath(); c.arc(X(u), Y(v), 5, 0, 7); c.fill(); });
-    c.fillStyle = css('--matter'); [[h.lq / 2, h.th], [h.lq / 2, -h.th]].forEach(([u, v]) => { c.beginPath(); c.arc(X(u), Y(v), 5, 0, 7); c.fill(); });
-    c.fillStyle = css('--muted'); c.font = '11px sans-serif';
-    c.fillText('inner horizon ½', X(0) + 6, Y(0) - 8); c.fillText('outer q/2', X(h.lq) - 54, Y(0) + 14);
-    c.fillText('log α', X(a[0] / 2) + 6, Y(a[1] / 2) + 16); c.fillText('2πi', X(0) + 4, Y(Math.PI) + 12);
-    c.fillText('matter ±θ', X(h.lq / 2) + 7, Y(h.th) - 4); }
-  // the shape in the tau plane
-  { const [c, W, H] = canvas('taucv', 0.75), yph = 2 * sh.y, top = Math.max(1.3, 1.15 * yph), m = 30;
-    const sc = Math.min((W - 2 * m) / 1.7, (H - 2 * m) / top), X = x => m + (x + 0.25) * sc, Y = y => H - m - y * sc;
-    c.clearRect(0, 0, W, H); c.strokeStyle = css('--grid'); c.lineWidth = 1;
-    c.beginPath(); c.moveTo(X(-0.25), Y(0)); c.lineTo(X(1.45), Y(0)); c.stroke(); c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(0), Y(top)); c.stroke();
-    c.setLineDash([5, 4]); c.strokeStyle = css('--photon'); c.strokeRect(X(0), Y(yph), sc, yph * sc); c.setLineDash([]);
-    c.fillStyle = css('--band'); c.strokeStyle = css('--matter'); c.lineWidth = 1.6; c.beginPath();
-    c.moveTo(X(0), Y(0)); c.lineTo(X(1), Y(0)); c.lineTo(X(1 + sh.x), Y(sh.y)); c.lineTo(X(sh.x), Y(sh.y)); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = css('--matter'); c.beginPath(); c.arc(X(sh.x), Y(sh.y), 5, 0, 7); c.fill();
-    c.fillStyle = css('--muted'); c.font = '11px sans-serif'; c.fillText('0', X(0) - 10, Y(0) + 12); c.fillText('1', X(1) - 3, Y(0) + 12);
-    c.fillText('τ', X(sh.x) + 7, Y(sh.y) - 5); c.fillText('twist θ/2π = ' + sh.x.toFixed(3), X(0) + 4, Y(0) - 6);
-    c.fillText('photon: i log q/2π', X(1) + 4, Y(yph) + 12); }
-}
-
-/* ---------- the table ---------- */
-function reduce(z) {
-  let x = z.x, y = z.y;
-  for (let i = 0; i < 200; i++) { x -= Math.round(x); const r = x * x + y * y; if (r < 1 - 1e-12) { x = -x / r; y = y / r; } else break; }
-  return {x: Math.abs(x), y};
-}
-const hd = (a, b) => Math.acosh(1 + ((a.x - b.x) ** 2 + (a.y - b.y) ** 2) / (2 * a.y * b.y));
-const MATS = []; for (let a = -6; a <= 6; a++) for (let b = -6; b <= 6; b++) for (let c = -6; c <= 6; c++) for (let d = -6; d <= 6; d++) if (a * d - b * c === 1) MATS.push([a, b, c, d]);
-function act([a, b, c, d], z) { const den = (c * z.x + d) ** 2 + (c * z.y) ** 2; return {x: ((a * z.x + b) * (c * z.x + d) + a * c * z.y * z.y) / den, y: z.y / den}; }
-function tableDist(z0, w0) {
-  const z = reduce(z0), w = reduce(w0); let best = {d: hd(z, w), u: w};
-  for (const M of MATS) for (const v of [w, {x: -w.x, y: w.y}]) { const u = act(M, v), d = hd(z, u); if (d < best.d) best = {d, u}; }
-  return {z, ...best};
-}
-let PTS = [], SEL = [];
-function tablePoints() {
-  const pm = Math.max(5, Math.min(400, +$('pmax').value)); PTS = [];
-  for (let p = 2; p <= pm; p++) if (isPrime(p)) {
-    const h = hole('delta', p); PTS.push({p, f: 'Δ', h, raw: shape(h), z: reduce(shape(h))});
-    if ($('show11').checked && p !== 11) { const g = hole('e11', p); PTS.push({p, f: '11a', h: g, raw: shape(g), z: reduce(shape(g))}); }
-  }
-}
-let TV = null;
-function drawTable() {
-  const [c, W, H] = canvas('tablecv', 0.95), y0 = 0.75, y1 = Math.max(4, ...PTS.map(q => q.z.y)) * 1.15;
-  const X = x => 30 + (W - 50) * (x + 0.55) / 1.2, Y = y => H - 26 - (H - 46) * (Math.log(y) - Math.log(y0)) / (Math.log(y1) - Math.log(y0));
-  TV = {X, Y};
-  c.clearRect(0, 0, W, H);
-  // the table 0 <= x <= 1/2, x^2 + y^2 >= 1, and its mirror
-  c.fillStyle = css('--photon-bg'); c.beginPath(); c.moveTo(X(0), Y(1)); for (let i = 0; i <= 40; i++) { const x = 0.5 * i / 40; c.lineTo(X(x), Y(Math.sqrt(1 - x * x))); }
-  c.lineTo(X(0.5), Y(y1)); c.lineTo(X(0), Y(y1)); c.closePath(); c.fill();
-  c.strokeStyle = css('--edge'); c.lineWidth = 1; c.beginPath();
-  for (let i = 0; i <= 80; i++) { const x = -0.5 + i / 80, y = Math.sqrt(1 - x * x); i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)); } c.stroke();
-  [-0.5, 0, 0.5].forEach(x => { c.beginPath(); c.moveTo(X(x), Y(Math.sqrt(1 - x * x))); c.lineTo(X(x), Y(y1)); c.stroke(); });
-  c.fillStyle = css('--muted'); c.font = '11px sans-serif'; [1, 2, 4, 8, 16].forEach(y => { if (y < y1) c.fillText('y = ' + y, 2, Y(y) + 4); });
-  c.fillText('x = 0', X(0) - 14, H - 8); c.fillText('½', X(0.5) - 3, H - 8); c.fillText('−½', X(-0.5) - 6, H - 8);
-  if (SEL.length === 2) {
-    const r = tableDist(SEL[0].raw, SEL[1].raw); c.strokeStyle = css('--hi'); c.lineWidth = 2; c.beginPath();
-    if (Math.abs(r.z.x - r.u.x) < 1e-9) { c.moveTo(X(r.z.x), Y(r.z.y)); c.lineTo(X(r.u.x), Y(r.u.y)); }
-    else { const cx = (r.z.x ** 2 + r.z.y ** 2 - r.u.x ** 2 - r.u.y ** 2) / (2 * (r.z.x - r.u.x)), R = Math.hypot(r.z.x - cx, r.z.y);
-      const a0 = Math.atan2(r.z.y, r.z.x - cx), a1 = Math.atan2(r.u.y, r.u.x - cx);
-      for (let i = 0; i <= 80; i++) { const a = a0 + (a1 - a0) * i / 80, x = cx + R * Math.cos(a), y = R * Math.sin(a); i ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)); } }
-    c.stroke();
-    const A = SEL[0], B = SEL[1], ch = 1 + (4 * (A.h.th - B.h.th) ** 2 + (A.h.lq - B.h.lq) ** 2) / (2 * A.h.lq * B.h.lq);
-    $('tablekv').innerHTML = [['holes', A.f + ' at ' + A.p + ', ' + B.f + ' at ' + B.p], ['table distance', r.d.toFixed(4)],
-      ['half-plane distance (cosh_dist_holes)', Math.acosh(ch).toFixed(4)], ['θ/π', (A.h.th / Math.PI).toFixed(4) + ', ' + (B.h.th / Math.PI).toFixed(4)]]
-      .map(([k, v]) => '<b>' + k + '</b><span class="mono">' + v + '</span>').join('');
-  } else $('tablekv').innerHTML = '<b>select</b><span>click two holes</span>';
-  PTS.forEach(q => { const on = SEL.includes(q); c.fillStyle = q.f === 'Δ' ? css('--matter') : css('--photon');
-    c.beginPath(); c.arc(X(q.z.x), Y(q.z.y), on ? 6 : 4, 0, 7); c.fill(); if (on) { c.strokeStyle = css('--ink'); c.stroke(); }
-    if (q.p < 30 || on) { c.fillStyle = css('--muted'); c.fillText(q.p, X(q.z.x) + 6, Y(q.z.y) + 4); } });
-}
-$('tablecv').addEventListener('click', e => {
-  const r = $('tablecv').getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-  let best = null, bd = 12; PTS.forEach(q => { const d = Math.hypot(TV.X(q.z.x) - mx, TV.Y(q.z.y) - my); if (d < bd) { bd = d; best = q; } });
-  if (!best) return; SEL = SEL.length === 2 ? [best] : SEL.concat([best]); drawTable();
-});
-
-/* ---------- statements ---------- */
-function filterStatements(L) {
-  const rows = ['<tr><th>statement</th><th>what it says</th><th>status</th></tr>'];
-  const list = L ? L.map(n => TH[n] || {n, d: '', ax: null, f: ''}) : DATA.thms;
-  let mod = '';
-  list.forEach(t => {
-    if (!L && t.m !== mod) { mod = t.m; rows.push(`<tr><td colspan="3" class="muted" style="padding-top:12px"><a href="../../${esc(t.f)}">${esc(t.m)}</a></td></tr>`); }
-    rows.push(`<tr><td><code>${esc(t.n.replace(/^RH\.\w+\./, ''))}</code></td><td>${code(t.d || '')}</td><td>${TH[t.n] ? stat(t) : stat(null)}</td></tr>`);
-  });
-  $('sttab').innerHTML = rows.join('');
-  const ok = DATA.thms.filter(t => t.ax && t.ax.every(a => STD.includes(a))).length;
-  $('stnote').innerHTML = (L ? 'Showing the statements of one box. <a href="#statements" id="showall">Show all</a>. ' : '') +
-    `${DATA.thms.length} theorems in ${new Set(DATA.thms.map(t => t.m)).size} modules; ${ok} on the standard axioms, read from the axiom outputs.`;
-  const sa = $('showall'); if (sa) sa.onclick = e => { e.preventDefault(); filterStatements(null); };
-}
-
-['form', 'tprime', 'angle'].forEach(id => $(id).addEventListener('input', drawTorus));
+// ---------- the field on the torus ----------
+function besselW(b, K){ const n0 = K + 60 + Math.floor(6 * Math.sqrt(b)); let v = Array(n0 + 2).fill(0); v[n0] = 1e-280; for (let n = n0; n > 1; n--){ v[n - 1] = v[n + 1] + 2 * n / b * v[n]; if (v[n - 1] > 1e200) v = v.map(x => x * 1e-200); } return Array.from({length: K}, (_, k) => v[k + 1] / v[1]); }   // I_{k+1}(β)/I_1(β)
+const Zc = t => { let s = 0; for (let k = 0; k < 400; k++){ const e = Math.exp(-k * (k + 2) * t); s += e; if (e < 1e-16) break; } return s; }, sq = t => { let s = 0; for (let n = 1; n < 400; n++){ const e = Math.exp(-n * n * t); s += e; if (e < 1e-17) break; } return s; };
+const axes = (X, Y, xs, ys, W, H, xf = num) => ys.map(y => `<line x1="40" x2="${W - 12}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--grid)"/>` + txt(34, Y(y) + 4, num(y, 1), 'text-anchor="end"')).join('') + xs.map(x => txt(X(x), H - 10, xf(x), 'text-anchor="middle"')).join('');
+function drawConv(){ const b = Math.pow(10, +$('beta').value), w = besselW(b, 200), W = 460, H = 280, X = t => 40 + (W - 52) * t / 1.2, Y = z => H - 30 - (H - 46) * (z - 1) / 4, cl = z => Math.min(5, z); $('betav').textContent = num(b, b < 20 ? 1 : 0); const L = [], G = []; for (let i = 1; i <= 240; i++){ const t = 1.2 * i / 240, A = Math.max(1, Math.round(2 * b * t)); L.push([t, cl(Zc(t))]); let z = 0; for (const x of w){ const e = Math.pow(x, A); z += e; if (e < 1e-16) break; } G.push([t, cl(z)]); }
+  svg('c-conv', W, H, 'the lattice torus and its limit', axes(X, Y, [0, .4, .8, 1.2], [1, 2, 3, 4, 5], W, H, x => num(x, 1)) + `<path d="${line(L, X, Y)}" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="${line(G, X, Y)}" fill="none" stroke="var(--s2)" stroke-width="2.4"/>` + txt(W - 12, 14, 'area t →', 'text-anchor="end"')); $('c-conv').dataset.ok = Math.abs(besselW(5000, 3)[1] * 5000 - 5000 + 1.5) < .01; }
 $('beta').addEventListener('input', drawConv);
-$('pmax').addEventListener('change', () => { tablePoints(); SEL = []; drawTable(); });
-$('show11').addEventListener('change', () => { tablePoints(); SEL = []; drawTable(); });
-$('clear').onclick = () => { SEL = []; drawTable(); };
-window.addEventListener('resize', () => { drawConv(); drawSU3(); drawTorus(); drawTable(); });
-drawFlow(); drawConv(); drawSU3(); drawBands(); drawTorus(); tablePoints();
-SEL = PTS.filter(q => q.f === 'Δ' && (q.p === 5 || q.p === 7)); drawTable(); filterStatements(null);
-</script>
-</body>
-</html>
-"""
+{ const f = t => Math.pow(t, .25) * (1 + 2 * sq(t)), W = 460, H = 330, u = 1.35, X = v => 40 + (W - 52) * (v + u) / (2 * u), mn = f(Math.PI), mx = f(Math.PI * 10 ** u), Y = y => H - 30 - (H - 54) * (y - mn * .9) / (mx * 1.02 - mn * .9), L = []; for (let i = 0; i <= 200; i++){ const v = -u + 2 * u * i / 200; L.push([v, f(Math.PI * 10 ** v)]); } let ok = true; [.1, .5, 2, 7].forEach(t => ok = ok && Math.abs(f(t) - f(Math.PI ** 2 / t)) < 1e-9);
+  svg('c-dual', W, H, 'the sum over the squares against the area', `<line x1="${X(0)}" x2="${X(0)}" y1="18" y2="${H - 30}" stroke="var(--s2)" stroke-width="2" stroke-dasharray="6 4"/><path d="${line(L, X, Y)}" fill="none" stroke="var(--s1)" stroke-width="2.6"/>` + txt(X(0), 13, 'the mirror', 'text-anchor="middle"') + [[-1, 'π/10'], [0, 'π'], [1, '10π']].map(([v, t]) => txt(X(v), H - 10, t, 'text-anchor="middle"')).join('')); let I = 0; const h = .001; for (let v = -40; v < 6; v += h){ const t = Math.exp(v); I += (t < 1e-3 ? (Math.sqrt(Math.PI / t) - 1) / 2 : sq(t)) * t * h; } $('c-dual').dataset.ok = ok && Math.abs(I - Math.PI ** 2 / 6) < 2e-3; }   // ∫ Σ e^(−n²t) dt = π²/6
+
+// ---------- the hexagonal lattice ----------
+const eN = (m, n) => m * m + m * n + n * n, rot = ([x, y]) => [-y, x + y], inS = (m, n) => m >= 1 && n >= 0; let hs = [2, 1];
+function drawHex(){ const W = 460, H = 420, k = 25, X = (m, n) => W / 2 + k * (m + n / 2), Y = n => H / 2 - k * n * Math.sqrt(3) / 2, N0 = eN(...hs), R = 8.1 * k; let s = `<path d="M${W / 2},${H / 2}L${W / 2 + R},${H / 2}A${R},${R} 0 0 0 ${W / 2 + R / 2},${H / 2 - R * Math.sqrt(3) / 2}Z" fill="var(--s1)" fill-opacity=".1"/><circle cx="${W / 2}" cy="${H / 2}" r="${k * Math.sqrt(N0)}" fill="none" stroke="var(--s2)" stroke-dasharray="5 4"/>`;
+  for (let m = -10; m <= 10; m++) for (let n = -10; n <= 10; n++){ const N = eN(m, n); if (N > 64) continue; const sec = inS(m, n), st = sec && n > 0; s += `<circle style="cursor:pointer" data-m="${m}" data-n="${n}" data-tip="m = ${m}, n = ${n}: ${N}" cx="${X(m, n)}" cy="${Y(n)}" r="${N === 0 ? 2.5 : m === hs[0] && n === hs[1] ? 8 : 5.4}" fill="var(${N === N0 ? '--s2' : st ? '--s1' : N === 0 ? '--ink' : sec ? '--panel' : '--muted'})" ${sec && !st && N !== N0 ? 'stroke="var(--s1)" stroke-width="2"' : ''} fill-opacity="${sec || N === N0 || N === 0 ? 1 : .35}"/>`; }
+  svg('c-hex', W, H, 'the hexagonal lattice and the sector of the states', s); $('c-hex').querySelectorAll('[data-m]').forEach(c => c.addEventListener('click', () => { const v = [+c.dataset.m, +c.dataset.n]; if (eN(...v)){ hs = v; drawHex(); } }));
+  let v = hs, t = 0; while (!inS(...v) && t < 6){ v = rot(v); t++; } const [m, n] = v, pts = []; for (let a = 1; a * a <= N0; a++) for (let b = 0; eN(a, b) <= N0; b++) if (eN(a, b) === N0) pts.push([a, b]); let chi = 0; for (let d = 1; d <= N0; d++) if (N0 % d === 0) chi += d % 3 === 0 ? 0 : d % 3 === 1 ? 1 : -1;
+  kv('hexkv', [['m² + mn + n²', N0], ['turned into the sector', `m = ${m}, n = ${n}`], ...(n > 0 ? [['the state', `labels ${m - 1} and ${n - 1}`], ['its dimension', m * n * (m + n) / 2], ['its energy', `${N0}/3 − 1 = ${num(N0 / 3 - 1, 3)}`]] : [['on the edge', `the square of ${m}`]]), ['points of this distance in the sector', pts.length], ['counted from the divisors', chi]]);
+  $('hexnote').textContent = n > 0 ? (m === 2 && n === 2 ? 'This is the gluon itself: eight colours.' : m + n === 3 ? 'This is a quark: three colours.' : m === 1 && n === 1 ? 'This is the vacuum: energy 0.' : 'The last two numbers are always equal. One counts points, the other asks every divisor of the distance what it leaves when divided by three.') : 'The edge holds the squares, and its share is zeta alone.'; $('c-hex').dataset.ok = chi === pts.length; }
+
+function all(){ $('bmiss').textContent = num(ap(p)); $('btw').textContent = deg(th(p)); drawWalk(); drawPar(); drawTab(); drawOwn(); }
+$('pp').addEventListener('input', () => { p = +$('pp').value; all(); }); all(); drawFif(); drawConv(); drawHex(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawDonut);
+'''
 
 
 def main():
-    css = open(P('scripts', 'towerview.py'), encoding='utf-8').read()
-    css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
-    thms = theorems()
-    blob = json.dumps({'thms': thms}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    out = P('dag', 'viewer', 'torus.html')
-    with open(out, 'w', encoding='utf-8') as f:
-        f.write(HTML.replace('__CSS__', css).replace('__NAV__', PAGES_NAV).replace('__DATA__', blob))
-    bad = [t['n'] for t in thms if not (t['ax'] is not None and set(t['ax']) <= {'propext', 'Classical.choice', 'Quot.sound'})]
-    print(f'torus: {len(thms)} theorems, {len(thms) - len(bad)} on the standard axioms; not: {bad or "none"}; '
-          f'wrote dag/viewer/torus.html ({os.path.getsize(out) // 1024} KB)')
+    need(W + 'Dec24/GravityLaw/KerrTorus.lean', 'def torusArea (M a r θ : ℝ) : ℝ := √(-kerrDelta M a r) * sin θ', 'def sig (a r θ : ℝ) : ℝ := r ^ 2 + a ^ 2 * cos θ ^ 2')
+    need(W + 'Dec21/BilliardBound/Table.lean', '0 < p.1 ∧ p.1 < 1 / 2 ∧ 0 < p.2 ∧ 1 < p.1 ^ 2 + p.2 ^ 2')
+    N.build('torus', 'Holes, tori and ζ', CITED, BODY, SCRIPT,
+            [('glue', 'Glue the ends'), ('shape', 'The shape'), ('own', 'The hole’s own'), ('fifths', 'Two primes'), ('field', 'A field'), ('three', 'Three colours'), ('four', 'Four dimensions'), ('open-s', 'What is proved')], {})
 
 
 if __name__ == '__main__':
