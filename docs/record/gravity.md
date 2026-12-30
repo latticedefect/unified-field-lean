@@ -940,6 +940,12 @@ plane has `((x + z)/2 − y)/(2√5)` of the mass term (`share_weigh`) and `x �
 have an equation of their own (`electron_equation`), and the way out and back adds to the mass term a multiple of `(x − z)²` that depends on the energy (`mass_both`). At `−½`,
 where the two chiralities meet when all weights are 1, the multiple is `−152525/(4809476 √5)` (`mass_where_hands_meet`). The two parts can cancel (`no_mass_curve`).
 
+The weights can come from the network itself. For any weights on its bonds the part along the mass term is the weight of the bond 7 – 8 less the mean of 4 – 8 and 6 – 7,
+over `√5` (`mass_of_bonds`). Ollivier's curvature of the first is `+1/3` and of the others `−1/3` (`curvature_middle`, `curvature_outer`), so one step `h` of the Ricci flow
+makes `2h/(3√5)`, half the gap on the 15 classes with the motion (`ricci_mass`, `ricci_gap`); for the walk the slope is `√5/9` (`walk_slope`). It is a mass for a motion that
+keeps the old chiralities; the weighted step has a pair of its own, and for those there is none (`mass_is_angle`, `own_hands`). The flow commutes with Frobenius, so it puts
+nothing into the steps to the even waves (`flow_mass`, `kept_no_crossing`).
+
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
 ## Classical theorems first proved in Lean here
