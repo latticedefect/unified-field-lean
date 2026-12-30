@@ -7727,3 +7727,9 @@ Tom: "prove this in lean" (the window averages). Join 422: `RH.WindowAverage`, 1
 Tom: "are we back to the wick rottaion, magic flu and the frobeius"; "you should try". Join 423: 9 theorems, standard axioms.
 
 **What it says.** The Gaussian window that regulates Kuznetsov's formula multiplies every Hecke frequency `p^σ` by `exp(ε² H² log² p/2)` (`window_hecke`): it damps trapped light (`ε = i`) and amplifies light that gets away (`ε = 1`) by the same factor rotated, the tree's Wick rotation of the clock (`window_wick`, `clock_rate`). For two primes it keeps the beam's slow turn `log(q/p)` and kills the fast one (`window_pair`). The magic angle did not enter, and the window acts on the beam's latitudes, not a cusp form's Frobenius angles.
+
+### 10.402 The 30th: the Frobenius latitudes in the window
+
+Tom: "wire the frobenius latitudes into the window". Join 424: 8 theorems, standard axioms.
+
+**What it says.** Under Ramanujan–Petersson each wave's Frobenius latitude at a prime is a beam's with its own clock, and a window over that clock damps it like the beam (`frobenius_window`). Across a family the window meets two kinds: the beam's latitudes, locked to the clock, which a wide window spreads uniformly (`λ(p²)` mean 1), and the waves', free, under Haar's law (`λ(p²)` mean 0) (`locked_vs_free`). The 1 at every prime makes `Σ λ(n²)/n` grow over the beam: why the even sector's plain count was unstable.

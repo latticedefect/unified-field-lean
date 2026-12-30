@@ -12913,3 +12913,20 @@ Tom: "are we back to the wick rottaion, magic flu and the frobeius"; "you should
 **What did not join.** The magic angle: no Wick angle of 2 and no `√2` enter the window. A cusp form's Frobenius latitudes: the window moves the spectral parameter, so it acts on the beam's latitudes `γ log p`, the Eisenstein series' Satake angles, not on a cusp form's.
 
 **Triviality.** `window_exp` is the Gaussian integral; the rest is bookkeeping of exponentials. The content is the join: damping and amplification are one factor, rotated by the clock.
+
+## 424. The Frobenius latitudes in the window: locked and free, and where they part, 2026-12-30
+
+Tom: "wire the frobenius latitudes into the window". Lean: `Vendor/Whole/Dec30/WindowAverage/FrobeniusWindow.lean`, `RH.WindowAverage`, 8 theorems, standard axioms. It goes on from join 423, which said the window acts on the beam's latitudes and not on a cusp form's; this wires the waves' in.
+
+**What was there**, used by name. `RH.TrappedLight.rp_iff_rays` (Ramanujan–Petersson is that every table wave's frequency at every prime is a trapped beam's: `λ_p = λ_p(½ + iγ)` for some local rate `γ`), `beam_latitude`, `ray_for_each`; `RH.HeckeAngleLaw.haar` (`(2/π) sin²θ`), PairPrimes' `cos_pow_haar`, `W2`, `W4`, `cos_haar`; `RH.PrimeLayer.satakeAngle`, `stMoment_two` (a wave's latitudes over the primes have the Sato–Tate second moment); `RH.GravityLaw.WaveRamanujan.RamanujanPetersson`; join 423's `dens`, `window_exp`, `window_trapped`.
+
+**In Lean.**
+- **`frobenius_window`**: under Ramanujan–Petersson, at every prime a table wave's Frobenius frequency is a trapped beam's, `λ_p = 2√p cos(γ log p)` with its own local rate `γ`, and a window of width `H` over that rate spreads the latitude by `H log p` and multiplies the frequency by `exp(−H² log² p/2)`.
+- **`window_locked_first`**, **`window_locked_second`**: for a latitude locked to the clock, `θ = (γ₀ + s) L`, the windowed means of `λ = 2 cos θ` and `λ(p²) = (2 cos θ)² − 1` are `2 cos(γ₀ L) e^(−H² L²/2)` and `1 + 2 cos(2 γ₀ L) e^(−2 H² L²)`.
+- **`wide_window_locked`**: as the window widens they go to `0` and `1`: a locked latitude becomes uniform on the circle.
+- **`haar_first`**, **`haar_second`**: for a free latitude, spread by Haar's law, both means are `0`.
+- **`locked_vs_free`**: in a wide window the two kinds agree on `λ` (mean `0`) and part at `λ(p²)`, by 1.
+
+**What it teaches.** A window of spectral parameters meets the Frobenius latitudes in two ways. The beam's latitude, the Eisenstein series', is locked to the clock (`θ = t log p`); the window spreads it evenly round the circle, and at every prime `λ(p²)` keeps the mean 1. A wave's latitude is free of the clock; across the waves of a window it is spread by Haar's law, and `λ(p²)` has mean 0. The weighting by `L(1, sym² u) = ζ(2) Σ λ(n²)/n` adds `λ(p²)/p` at every prime: over the waves it converges, over the beam it grows like `log log`, through every `λ(n²)` like `log`. That is why join 420's plain count was unstable in the even sector, where the beam lives, and stable in the odd, where it does not. Each wave's own latitude at a prime is a beam's (`rp_iff_rays`), and a window over its local rate damps it exactly as the window damps the beam (`frobenius_window`): a wave is a beam at each prime, with its own clock, and the family is what frees the clocks.
+
+**Not shown.** That the latitudes of the waves in a window, at a fixed prime, follow Haar's law across the family (vertical Sato–Tate for Maass forms; the tree has the law over the primes for one wave, `stMoment_two`). The even sector's comparison with the data, in progress.
