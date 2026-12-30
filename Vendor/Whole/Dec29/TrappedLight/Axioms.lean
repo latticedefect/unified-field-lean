@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec29.TrappedLight.TrappedWave
+import Vendor.Whole.Dec29.TrappedLight.TiePrimes
 
 /-! The axioms of trapped light and the Hecke waves (`RH.TrappedLight`). -/
 
@@ -21,3 +22,14 @@ import Vendor.Whole.Dec29.TrappedLight.TrappedWave
 #print axioms RH.TrappedLight.rp_iff_rays
 #print axioms RH.TrappedLight.no_single_ray
 #print axioms RH.TrappedLight.rh_iff_zeros_trapped
+#print axioms RH.TrappedLight.freeCoeff_mul
+#print axioms RH.TrappedLight.freeCoeff_pow
+#print axioms RH.TrappedLight.latitudes_free
+#print axioms RH.TrappedLight.wick_triangle
+#print axioms RH.TrappedLight.wick_is_doubled
+#print axioms RH.TrappedLight.beam_clock
+#print axioms RH.TrappedLight.clock_rate
+#print axioms RH.TrappedLight.cm_latitude
+#print axioms RH.TrappedLight.cm_latitudes_add
+#print axioms RH.TrappedLight.magic_is_latitude
+#print axioms RH.TrappedLight.sky_turns_haar
