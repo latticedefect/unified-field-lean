@@ -30,6 +30,7 @@ import Vendor.Whole.Dec30.TwinLink.BetweenChain
 import Vendor.Whole.Dec30.TwinLink.CoxeterMiddles
 import Vendor.Whole.Dec30.TwinLink.RungCoxeter
 import Vendor.Whole.Dec30.TwinLink.PhaseCoxeter
+import Vendor.Whole.Dec30.TwinLink.KuznetsovTerms
 import Vendor.Whole.Dec30.TwinLink.Rungs
 import Vendor.Whole.Dec30.TwinLink.PairHole
 import Vendor.Whole.Dec30.TwinLink.PairJoins
@@ -364,6 +365,17 @@ import Vendor.Whole.Dec30.TwinLink.LevelHoles
 #print axioms RH.TwinLink.phase_coxeter_middle
 #print axioms RH.TwinLink.rung_phase_coxeter
 #print axioms RH.TwinLink.phase_coxeter_chain
+#print axioms RH.TwinLink.std_val
+#print axioms RH.TwinLink.cast_of_mod
+#print axioms RH.TwinLink.units_five
+#print axioms RH.TwinLink.two_cos_fifth
+#print axioms RH.TwinLink.kloost_two
+#print axioms RH.TwinLink.kloost_three
+#print axioms RH.TwinLink.kloost_five_identity
+#print axioms RH.TwinLink.kloost_five_pentagram
+#print axioms RH.TwinLink.second_phase
+#print axioms RH.TwinLink.second_roots
+#print axioms RH.TwinLink.kuznetsov_terms_chain
 #print axioms RH.TwinLink.level_swap
 #print axioms RH.TwinLink.vacuum_is_rung_hole
 #print axioms RH.TwinLink.hole_touch
