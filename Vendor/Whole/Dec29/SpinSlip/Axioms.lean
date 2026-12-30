@@ -11,6 +11,7 @@ import Vendor.Whole.Dec29.SpinSlip.GravityPull
 import Vendor.Whole.Dec29.SpinSlip.PullSource
 import Vendor.Whole.Dec29.SpinSlip.PullSwap
 import Vendor.Whole.Dec29.SpinSlip.AllSeas
+import Vendor.Whole.Dec29.SpinSlip.MassTip
 
 /-! The axioms of the spin's slip and light's torus past `g = 2` (`RH.SpinSlip`). -/
 
@@ -205,3 +206,20 @@ import Vendor.Whole.Dec29.SpinSlip.AllSeas
 #print axioms RH.SpinSlip.swap_selects
 #print axioms RH.SpinSlip.ladder_swap
 #print axioms RH.SpinSlip.lights_relative
+#print axioms RH.SpinSlip.sheet_turns_mass
+#print axioms RH.SpinSlip.crossover_moves_mass
+#print axioms RH.SpinSlip.sea_blind
+#print axioms RH.SpinSlip.mass_legs
+#print axioms RH.SpinSlip.mass_fades
+#print axioms RH.SpinSlip.seaRate_eq
+#print axioms RH.SpinSlip.seaRate_deriv
+#print axioms RH.SpinSlip.seaRate_pos
+#print axioms RH.SpinSlip.seaRate_cont
+#print axioms RH.SpinSlip.seaRate_le
+#print axioms RH.SpinSlip.rate_forgets
+#print axioms RH.SpinSlip.lift_top
+#print axioms RH.SpinSlip.rest_limit
+#print axioms RH.SpinSlip.top_blind
+#print axioms RH.SpinSlip.mass_balance
+#print axioms RH.SpinSlip.balanced_ratio
+#print axioms RH.SpinSlip.any_ratio
