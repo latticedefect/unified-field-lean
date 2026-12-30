@@ -478,7 +478,8 @@ chance of giving off light is `1 − e^{−gL}`, which is `α` times a number fi
 fixed by the same light and by the speed `v = tanh(η/2)` of the electron in the frame where the kick only turns it round (`running_from_light`): the light is ten times the running at low speed and six times at the speed of
 light (`ratio_soft`, `ratio_hard`). That running is a theorem and not an input: Dirac's full sea, in a weak static
 field, mixes with the empty states by a trace of Dirac's matrices (`mixing`), and the sum over all pairs up to a cut, taken to each pair's rest frame (`seaSum_boost`, `seaSum_radial`), gives it as the cut is taken away, with the value at
-rest held (`running_proved`). The infinite part is the same for every kick (`rest_infinite`, `any_bare`). What is used without proof is second-order perturbation theory for the sea as a whole.
+rest held (`running_proved`). The infinite part is the same for every kick (`rest_infinite`, `any_bare`). That the energy of the whole sea, the sum of all its negative energies, is that sum over the pairs is proved as well: for any finite matrix with a gap (`second_order`), for Dirac's sea in
+a periodic box (`box_sea`), and as the box grows (`whole_sea`, `running_whole`). What is put in is that the filled sea is the vacuum, how the strength is read from the field's energy, the order of the limits, and the value at rest.
 
 With no averaging `Gr(3, 6)` has a crease at the cell at rest, which is selected (`rest_selected`), where three copies
 of light count six (`hard_six`). Two things in this tree fix a strength. The closed formula for the exchange between

@@ -11498,3 +11498,19 @@ and `TowerShape`'s closure reaches grh-compact through ten tree modules (the Deu
 others). Renaming the colliding declarations inside grh-compact touches 8 files and rebuilds 411 port modules and 1,541 tree modules; in
 AxiomWeil it would rebuild about 9,300 modules. Until one is done, `DeligneBound` is the composition of two theorems in two environments,
 joined at the statement `TowerLefschetz p` (a point count in `Vendor/Whole/Dec18/TurokCmHartnollMp/TowerCancellation.lean`).
+
+## 376. The energy of the whole of Dirac's sea is the sum over the pairs, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes.* Tom: "prove the perturbation theory step so it's not put in". Lean: `Vendor/Whole/Dec29/SpinSlip/SeaEnergy.lean`, `SeaBox.lean`, `SeaLimit.lean`, `running_whole` in `SeaRunning.lean`, `RH.SpinSlip`, 17 theorems, standard axioms.
+
+**What was there**, used by name. Join 373: `mixing`, `share`, `seaSum`, `seaSum_boost`, `running_proved`, with second-order perturbation theory for the sea as a whole put in; `ham`, `ham_sq`, `ham_ham_trace` from the tree's Dirac matrices. Mathlib's spectral theorem and `tendsto_tsum_div_pow_atTop_integral`.
+
+**In Lean.**
+- **Any filled sea.** `seaEnergy`: the sum of the negative eigenvalues. **`second_order`**: for `W diag(e) W* + tB`, no `e` zero, `seaEnergy(t) = seaEnergy(0) + t Σ_{e<0} B'_ii − t² S + o(t²)`, `S = ½ Σ |B'_ik|²/(|e_i| + |e_k|)` over `e_i e_k < 0`. No series: the projection `G` on the negative states commutes with the matrix, so `(e_i − e_k)G_ik = t(GB − BG)_ik` (`entry_eq`); that its energies are negative and the others' positive bounds how far a state strays (`stray_small`); `G² = G` gives the rest (`stray_two`).
+- **Dirac's.** Momenta `k ∓ q/2`, `k` in any finite set, may be shared, so the field can run along chains. **`cross_count`**: between two momenta the full and the empty states overlap by `2(1 − (m² + p·p')/(EE'))`. **`box_sea`**: the drop is `t² Σ_k 2 share(k)`, with no first order.
+- **The box.** `box_momenta`: the momenta are those of the periodic box `2πn, 2πn, 4πn/q`. `region_convex`: the pairs below the cut fill a convex region, so its edge has no volume. **`box_limit`**, **`whole_sea`**: for each volume the drop goes to `seaSum`.
+- **`running_whole`**: the running from the energy of all the full states.
+
+**What it teaches.** The full states push each other about in the field by as much as they feel the empty ones, and in the energy of the whole sea all of that drops out. Only a full state against an empty one is left: the sea answers a field only by what could make a pair.
+
+**Triviality, and what it does not say.** Rayleigh's and Schrödinger's second order, for a group of levels as Kato has it. New in the tree. Checked first by diagonalising a box of 732 states with 107 pairs: `29.53158` at `t = 0.01` against the sum `29.53103`. Still put in: the filled sea as the vacuum, how the strength is read, the field cut to pairs below `2√(m² + P²)`, the order of the limits (field, box, cut), and the value at rest.

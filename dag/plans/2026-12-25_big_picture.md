@@ -7306,3 +7306,9 @@ thick clog is the two-handed join to the walls; one-handed everywhere is what wo
 Tom: "Go after Sym¹⁰". `RH.RamanujanTau.ramanujan_tau_of_towerLefschetz`, `deligneBound_of_towerLefschetz` (AxiomWeil side) with `RH.TowerShape.towerLefschetz` (grh side): `|τ(p)| ≤ 2p^{11/2}` at every prime, both halves standard axioms, joined at `TowerLefschetz p` (join 375). The pieces: `Sym^k` of `GL₂` with its trace and charpoly, Weil II's hypothesis for the weight-0 `Sym¹⁰` with nothing assumed, `U ⊂ ℙ²`, and the comparison by independence of exponential sums.
 
 **What it says.** Of τ's eigenvalues only the one with the wrong size could hide, and the tower puts it in odd cohomology of a surface, where Weil II bounds it by `p^{13/2}`. The single Lean statement waits on a name clash between two ports (`reprMap` and others).
+
+### 10.358 The 29th: the whole sea answers only by pairs
+
+Tom: "prove the perturbation theory step so it's not put in". Join 376, `RH.SpinSlip.SeaEnergy`, `SeaBox`, `SeaLimit`, 17 theorems, standard axioms. The energy of a filled sea, the sum of all the negative eigenvalues, goes down in a weak field by the sum over the pairs of a full and an empty state, for any finite matrix with a gap (`second_order`). For Dirac's sea in a periodic box that is the sum of join 373 (`box_sea`), and for each volume it goes to the integral as the box grows (`whole_sea`). So the running of `α` stands on the energy of the whole sea (`running_whole`).
+
+**What it says.** What the full states do to one another drops out. The sea answers a field only by what could make a pair.
