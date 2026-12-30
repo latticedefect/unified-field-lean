@@ -7935,3 +7935,9 @@ Tom: "Look for the mass in §10.2.2's steps between the golden plane and the eve
 Tom: "wire the twin rungs into the Kuznetsov phase". Join 465 (`RH.TwinLink`, 9 theorems, standard axioms).
 
 **What it says.** On every twin rung of the golden ladder Kuznetsov's first term meets the twin pair at the phase `−2π/K`, `K = L_m + 1`, within `π/K³` (`ladder_phase`), and `K` is a Lucas product, `L_k L_{k+1}` or `5 F_k F_{k+1}` (`twin_rung_middle`): `12 = 3 · 4` at rung 5, `30 = 5 · 2 · 3` at rung 7, `522 = 18 · 29` at rung 13. At rung 7 the phase is minus one Coxeter turn of `E₈`, whose Coxeter element has order exactly 30 (`rung_seven_coxeter`). The sixth shell's count is now closed: `61,200` (`sixth_shell_points`, from GoldenLadder's `rung_six`).
+
+### 10.437 The 30th: the Coxeter turn in the twin chain
+
+Tom: "wire the Coxeter turn into the twin chain", "there is a ton of coxter and cayle dixon algenebrat to mine". Join 466 (`RH.TwinLink`, 4 theorems, standard axioms).
+
+**What it says.** `E₈`'s Coxeter element turns by `2π/30`; six turns make a pentagon turn, and the golden element `C⁶ + C⁻⁶` has eigenvalues `2 cos 72°` and `2 cos 144°`, each four times (`coxeter_golden`): the traces of shell 55's two steps, whose squared lengths multiply to 11 (`coxeter_steps`). The Cayley–Dickson ladder counts by the twin middle `K = p + 1`: `24 K` Hurwitz quaternions, `K² = p (p + 2) + 1` points on the rank-4 quadric, `240 (1 + p³)` vectors of `E₈` (`cayley_dickson_twin`). `coxeter_twin_chain` puts it with the twin link and rung 7's Coxeter phase.

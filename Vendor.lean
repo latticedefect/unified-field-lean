@@ -16179,6 +16179,8 @@ import Vendor.Whole.Dec30.TwinLink.SixthChain
 import Vendor.Whole.Dec30.TwinLink.TwinLadder
 import Vendor.Whole.Dec30.TwinLink.CoxeterThirty
 import Vendor.Whole.Dec30.TwinLink.LadderPhase
+import Vendor.Whole.Dec30.TwinLink.CoxeterGolden
+import Vendor.Whole.Dec30.TwinLink.CoxeterChain
 import Vendor.Whole.Dec30.TwinLink.Rungs
 import Vendor.Whole.Dec30.TwinLink.Axioms
 import Vendor.Whole.Dec30.GoldenLadder.Lengths
