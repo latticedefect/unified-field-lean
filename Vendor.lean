@@ -16160,3 +16160,10 @@ import Vendor.Whole.Dec30.GoldenLadder.Counts
 import Vendor.Whole.Dec30.GoldenLadder.Axioms
 import Vendor.Whole.Dec30.WindowAverage.CurvedPhase
 import Vendor.Whole.Dec30.WindowAverage.Axioms
+import Vendor.Whole.Dec30.ConfinedPeak.ConfinedPeak
+import Vendor.Whole.Dec30.ConfinedPeak.Axioms
+import Vendor.Whole.Dec30.OneRule.Rule
+import Vendor.Whole.Dec30.OneRule.FifthTurn
+import Vendor.Whole.Dec30.OneRule.GoldenPlane
+import Vendor.Whole.Dec30.OneRule.Picture
+import Vendor.Whole.Dec30.OneRule.Axioms
