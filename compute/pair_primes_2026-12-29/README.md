@@ -33,3 +33,16 @@ Tom: "we have the mcp on the machine", "its works". One `export_query` through t
 - **The fade is `1/√p`**, the same constant for both parities: at turn `< 0.5`, `√p C₁₁ = −3.24 ± 0.42, −3.34 ± 0.32, −3.26 ± 0.21` (odd) and `−3.40 ± 0.51, −3.46 ± 0.36, −3.02 ± 0.23` (even) for `p` in `[150, 350), [350, 600), [600, 1000]`.
 - Neighbours pooled: `C₁₁ = −0.031 ± 0.002` (odd), `−0.020` (even): weaker than on the first 60 because at larger `r` neighbouring primes are already past the negative stretch of the curve; 726 of the 1092 odd forms have a negative neighbour sum. No form carries its own clock one prime at a time (`0` of 1092, `0` of 1110).
 - **One prime: the tilt follows the swap's sign.** Mean `a(p)` is `−0.0266 ± 0.0023` for the odd forms (swap `Λ(1 − s) = −Λ(s)`) and `+0.0292 ± 0.0023` for the even (swap `+`), Sato–Tate giving `0`; binned by `p/r` the two are mirror images in every bin, bumps included (`∓0.049` at `p/r` in `[3, 4)`). The kind of effect reported as murmurations; not checked against that literature. The two-prime link has the same sign for both parities: the swap tilts one prime, the clock links two.
+
+## The odd waves' tilt and their forced central zero
+
+Tom: "Test the central-zero reading", "Check whether the odd tilt matches what the forced central zero gives in the explicit formula". `centralzero.py maass_odd.json maass_even.json` (the files of `lmfdb_export.py`); output `results_centralzero.txt`.
+
+An odd wave's swap is `Λ(w) = −Λ(2 − w)` (`HeckeWave.fe`), so `Λ` vanishes at the centre (`lambda_one`). Explicit formula: `Σ_γ h(γ) = (archimedean) − 2 Σ_n Λ(n) c(n) n^{−1/2} g(log n)`. Two predictions for the mean of `λ(p)`:
+- (N) the forced zero alone: it adds `h(0) = ∫ g`, the same as `E λ(p) = −1/√p` at every `p` (odd), `0` (even).
+- (K) the forced zero with the zeros around it (Katz–Sarnak `W_odd = 1 − sin 2πx/2πx + δ`, `W_even = 1 + sin 2πx/2πx`; Iwaniec–Luo–Sarnak): `E λ(p) = ∓1/(2√p)` for `p` above the conductor `C = (t/2π)²`, `0` below.
+
+Results:
+- (N) fails: `−0.075` (odd) and `0` (even) against `−0.0266 ± 0.0023` and `+0.0292 ± 0.0023`.
+- (K) has the sign, the mirror (odd = −even at every `p/C`) and the start at the conductor, and is short by about two here (`C` from 2.3 to 870): mean `λ(p)` `−0.011` against `−0.027`; log-scale average of the parity part of `√p λ(p)`: `0.39 ± 0.04` on `p/C ∈ [0.1, 1)` (K: 0), `0.75 ± 0.08` on `[1, 10)`, `0.62 ± 0.33` on `[10, 100)` (K: ½).
+- The tilt is not a step but peaks at `p = c² C`, i.e. `2π√p/c = t`: the parity part `(even − odd)/2` of `√p λ(p)` against `√(p/C)` is `+1.93 ± 0.12` just below 1, `+6.44 ± 0.31` just below 2 (a dip `−1.22 ± 0.28` before it), `+2.42 ± 0.62` just below 3, nothing just below 4 (`−0.87 ± 1.11`), and near 0 between. Kuznetsov's parity-split term `c` carries `K_{2it}(4π√p/c)`, which turns from oscillating to decaying at `4π√p/c = 2t` (`RH.TrappedLight.coefficient_edge` with the prime read at height `1/c`), weighted by the mean Kloosterman sum `μ(c)²/φ(c)` = 1, 1, ½, 0 for `c` = 1, 2, 3, 4. Positions and the null at 4 are the test; the heights are not computed (they need the harmonic weights `1/L(1, sym² u)`).
