@@ -16054,4 +16054,5 @@ import Vendor.Whole.Dec29.PentagonFour.ConnectedCut
 import Vendor.Whole.Dec29.PentagonFour.WickDefect
 import Vendor.Whole.Dec29.PentagonFour.Axioms
 import Vendor.Whole.Dec29.SpinSlip.SpinSlip
+import Vendor.Whole.Dec29.SpinSlip.EmitReturn
 import Vendor.Whole.Dec29.SpinSlip.Axioms

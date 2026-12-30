@@ -469,7 +469,10 @@ jitterbug turns by on `Gr(3, 6)`. Two cells overlap by a cosine, which is Wilson
 Past `g = 2`, where the real electron is, the torus alone is not enough, and what is missing is one term: for `2 ≤ g ≤ 6` the electron's partition function is light's torus with the
 same angle plus `2x sinh(s x/2π)`, `s = 2π(g/2 − 1)` the angle by which the spin gets ahead of the orbit in one round (`RH.SpinSlip.past_the_edge`, `after_round`, with the
 known frequencies of the momentum and the spin put in). The slip is minus twice light's angle (`slip_angle`), and the torus is the electron exactly when there is none
-(`torus_misses_iff`). *Speculative, exploratory:* with Schwinger's one-loop anomaly put in the slip is `α` radians (`slip_at_rest`, `electron_alpha`); its size is an input.
+(`torus_misses_iff`). *Speculative, exploratory:* with Schwinger's one-loop anomaly put in the slip is `α` radians (`slip_at_rest`, `electron_alpha`); its size is an input. A free electron gives off no light. One kicked to the
+rapidity `η` gives off, by its classical current, `(2α/π)(η coth η − 1)` photons for each e-fold of frequency (`kick_integral`, `given_eq`), and its one-loop anomaly is `(α/2π) η/sinh η`. With `α` divided out, `η coth η`,
+`η/sinh η` and `η` are the sides of a right triangle whose angle is the Wick turn of `η` (`law_measured`, `triangle`); for `η = ½ log q` its cosine is the contraction `2√q/(q + 1)` of the step at `q` (`share_step`). The law holds for
+every `α` and so gives no value of it.
 
 With no averaging `Gr(3, 6)` has a crease at the cell at rest, which is selected (`rest_selected`), where three copies
 of light count six (`hard_six`). Two things in this tree fix a strength. The closed formula for the exchange between

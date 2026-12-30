@@ -11270,3 +11270,19 @@ terms. Their positivity comes from the operator.
   `1_{q=0}`, in `intake/raw/plans_2026-12-18/seth_wilson_notes/ym_branch_a85548f47b/lean/src/YMCentre/Twist/`.
 - Its repair (`RepairedLock.lean`) asks for the six-dimensional positivity `DZ ≥ 0` (thm:loop). Nothing here gives that.
 - `SoftHardFarkas` (`Z̄_hard ≤ Z̄_soft` from thm:duality and `S₄`) is imported there but is not on disk.
+
+## 369. What a kicked electron gives off and takes back: a right triangle with the Wick angle, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes.* Tom: "alpha relates to the probbabilt of an electron absorbing or emitting a photon", "you don't nkow the electorn", "Prove it in Lean". Lean: `Vendor/Whole/Dec29/SpinSlip/EmitReturn.lean`, `RH.SpinSlip`, 15 theorems, standard axioms.
+
+**What was there**, used by name. `RH.RunningElectron.bend` (`η coth η − 1`, put in as the light a bent line gives off), `anomaly`, `wobble`, `run_and_wobble` (light's torus with the angles `0` and `π`), `sinh_ratio`; `WickAngle.gd`, `cos_gd`, `sin_gd`, `wickAngle_two`, `cos_wickAngle` (the contraction of the step at `q`).
+
+**In Lean.**
+- **Given off.** `kick η c` is minus the square of the current `u'/(u'·n) − u/(u·n)`. `kick_sideways`: `(sinh η/(cosh η − c sinh η))²(1 − c²)`. **`kick_integral`**: over `c` from `−1` to `1` it is `4 · bend η`, so the bend is derived from the current and no longer put in. `given_eq`, `given_pos`, `given_free`.
+- **The law.** `law`: `(η coth η)² − (η/sinh η)² = η²`; `law_measured` for the photons given off and the anomaly, at every `α ≠ 0`; **`tori_law`**: light's two tori over every area have squares that differ by `η²`.
+- **The triangle.** `triangle`: `back = out cos (gd η)`, `η = out sin (gd η)`. **`share_step`**: at `η = ½ log q` the share that comes back is `cos (wickAngle q) = 2√q/(q + 1)`; `share_two`: `2√2/3`, where the Wick angle is twice the magic angle less a right angle.
+- **The split.** `out_mono`, `back_anti`; `back_rest`, `given_rest`: with the kick going to nothing all comes back and nothing leaves.
+
+**What it teaches.** The kick alone fixes how light is split between leaving and coming back, and the split is the cosine that contracts the tree's step at `q`. `α` is the unit of both sides, so it drops out, and the law cannot select it.
+
+**Triviality, and what it does not say.** `law` is `cosh² − sinh² = 1`. The content is `kick_integral`, and that the bend, the anomaly and the step's contraction are parts of one triangle. The integral was compared with the closed form by quadrature at five kicks first. `given` is a mean number, not a chance: that takes the photons' Poisson law, which is not here. "Comes back" is a reading of the anomaly at the kick `η`.

@@ -7253,3 +7253,9 @@ for Wilson's `SU(2)` on `(ℤ/L)⁴`, `L ≥ 2`, every `β ≥ 0`, in every slic
 
 **What it says.** Magnetic flux twists the space of states and electric flux is a sector of it: positive. The six-dimensional positivity that
 Tom's lock needs is not implied, and is open.
+
+### 10.352 The 29th: emitted and taken back, a triangle with the Wick angle
+
+Tom: "alpha relates to the probbabilt of an electron absorbing or emitting a photon". Join 369, `RH.SpinSlip.EmitReturn`, 15 theorems, standard axioms. A free electron gives off nothing; one kicked to the rapidity `η` gives off `(2α/π)(η coth η − 1)` photons for each e-fold of frequency, now from its current (`kick_integral`, `given_eq`), and its anomaly is `(α/2π) η/sinh η`. With `α` divided out the two and the kick are the sides of a right triangle (`law_measured`, `triangle`), whose angle is the Wick turn of the kick. For the kick of the step at `q` the share that comes back is the step's contraction `2√q/(q + 1)` (`share_step`), `2√2/3` at `q = 2`.
+
+**What it says.** The split is the kick's; the size is `α`'s. A law that holds for every `α` does not give its value.
