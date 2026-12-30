@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec30.KissingSlope.Leech
+import Vendor.Whole.Dec30.KissingSlope.DilationCharge
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/KissingSlope/` and the main statements of the four
 ported files (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
@@ -62,6 +62,33 @@ ported files (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 #print axioms RH.KissingSlope.phantom_eq
 #print axioms RH.KissingSlope.tau_two_relation
 #print axioms RH.KissingSlope.tau_two_from_magic
+#print axioms RH.KissingSlope.euler_hasDerivAt
+#print axioms RH.KissingSlope.tsum_dual_self
+#print axioms RH.KissingSlope.covolume_eq_one_of_dual
+#print axioms RH.KissingSlope.dilation_charge_zero
+#print axioms RH.KissingSlope.I_im_pos
+#print axioms RH.KissingSlope.gaussianS_apply
+#print axioms RH.KissingSlope.gaussianS_apply_real
+#print axioms RH.KissingSlope.fourier_gaussianS
+#print axioms RH.KissingSlope.euler_gaussianS
+#print axioms RH.KissingSlope.quarter_law
+#print axioms RH.KissingSlope.quarter_law_leech
+#print axioms RH.KissingSlope.e8_dual
+#print axioms RH.KissingSlope.quarter_law_e8
+#print axioms RH.KissingSlope.fourier_a
+#print axioms RH.KissingSlope.radial_differentiableAt
+#print axioms RH.KissingSlope.euler_a
+#print axioms RH.KissingSlope.a_euler_term
+#print axioms RH.KissingSlope.a_term
+#print axioms RH.KissingSlope.a_dilation_charge
+#print axioms RH.KissingSlope.aRadial_slope
+#print axioms RH.KissingSlope.b_origin
+#print axioms RH.KissingSlope.c1_a_origin
+#print axioms RH.KissingSlope.fRadial_deriv_split
+#print axioms RH.KissingSlope.fhat_deriv_split
+#print axioms RH.KissingSlope.slope_via_even_part
+#print axioms RH.KissingSlope.aRadial_slope_value
+#print axioms RH.KissingSlope.bRadial_slope_value
 #print axioms SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul
 #print axioms SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt
 #print axioms SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul

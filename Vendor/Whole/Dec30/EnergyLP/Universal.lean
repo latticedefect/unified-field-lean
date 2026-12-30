@@ -35,8 +35,8 @@ proof is the scope's M3–M5: the kernel, the Fourier identity, the positivity).
 
 **What is not here.** Configurations that are not periodic (CKMRV's Thm. 1.4 is over all configurations; the LP bound
 for them is Cohn–de Courcy-Ireland's Prop. 2.2). Uniqueness for mixtures and inverse powers (it is proved for Gaussians).
-The analytically continued Epstein zeta function on `(0, 12)` (CKMRV Cor. 1.5). E8 (its self-duality in `ℝ⁸` is not in
-the port, which has it in `ℝ²⁴`). The converse half of the lattice equality case on the dual side.
+The analytically continued Epstein zeta function on `(0, 12)` (CKMRV Cor. 1.5). E8, which needs the dimension-8
+lemma (its self-duality in `ℝ⁸` is now `RH.KissingSlope.e8_dual`). The converse half of the lattice equality case on the dual side.
 
 **General form.** The lattice part is stated for any dimension: a lattice `Λ₀` on which a Schwartz `f` is LP-sharp for
 a potential `p > 0` (`Re f = p` on `Λ₀ ∖ 0`, `Re 𝓕f = 0` on `Λ₀* ∖ 0`) has energy `Re 𝓕f(0)/covol − Re f(0)`

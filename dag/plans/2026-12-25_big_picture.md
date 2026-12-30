@@ -8361,3 +8361,11 @@ Tom: "Join it". Join 519 (`RH.TwistJoin`, 30 theorems, standard axioms).
 **What it says.** At Wilson's weight the twisted box is the tree's twisted trace (`boxWTw_wilson`); bond moving lowers the no-flux sector with no hypothesis (`noFluxZ_big_le_small`); on the flux sector it is exactly `twLoss ≤ loss`, which is the tree's flux fraction not falling under blocking (`fluxFrac_step_iff`).
 
 **What it teaches.** The open input of the weak-coupling step is one statement about the centre flux: blocking must not make flux rarer.
+
+### 10.489 The 30th: compression and dilation balance at the self-dual point
+
+Tom: "Zero dilation charge". Join 524 (`RH.KissingSlope`, `DilationCharge.lean`, 27 theorems); the sphere-packing page has the write-up (sections "Every lattice" and "Dilation").
+
+**What it says.** On a self-dual lattice a function equal to its own Fourier transform has zero dilation charge (`dilation_charge_zero`). For the Gaussian: `Σ π‖v‖² e^{−π‖v‖²} = (d/4) Σ e^{−π‖v‖²}` (`quarter_law`; 2 on E₈, 6 on Leech). For the dimension-24 eigenfunction `a`: `a′(2) = −a(0)/32760` (`aRadial_slope`), and from it Math Inc's three slopes `f′(2) = −1/16380`, `a′(2) = −3456i/π`, `b′(2) = −8πi`, with a Lean check that their contour values are not used.
+
+**What it teaches.** The crossing law of the partition function and the slope of the magic function are one identity, the balance of compression and dilation at the self-dual scale, applied to two functions equal to their own transforms.
