@@ -14572,3 +14572,19 @@ Tom: "build the twisted bond-moving inequality". Lean: `Vendor/Whole/Dec30/FiveP
 **What it teaches.** The centre sign is central, so it moves through the bond moving untouched and the twisted step is exact, not an average: the twisted inequality needs no hypothesis. Each coarse box, twisted and plain, bounds its fine counterpart from above; two upper bounds do not bound their ratio. So the heat inequality on the step is now exactly `twLoss ≤ loss`: the box with the 't Hooft twist gives up no more free energy at the step than the plain box (TwistHeat's "the heat does not see the twist", on the box). Not proved.
 
 **Next join, not built.** `boxWTw (wilson 2 hβ) q hooft` against Wilson's twisted trace through `tw_eq_seamAt` (`FluxSwap.lean`), to bring this to `fluxZ`, `noFluxZ`.
+
+## 517. The twin link, all of it, as one theorem: twins are exactly the pairs whose vacuum weighs the square of the pair, 2026-12-30
+
+Tom: "so wrie it all toegther now lets go". Lean: `Vendor/Whole/Dec30/TwinLink/WholeChain.lean` (`RH.TwinLink`, 5 names added to `Axioms.lean`, all standard, no `sorry`; built under `scripts/memguard.sh`; commit f43e9ee3d).
+
+**What was there**, used by name: the folder's sixteen chains, built today by several sessions. `twin_chain` (436), `twin_chain_every_prime` (452), `twin_chain_sixth` (456), `between_twin_chain` (503), `ladder_twin_chain` (461), `ladder_phases` (465), `rung_coxeter_chain` (508), `coxeter_twin_chain` (466), `icosian_twin_chain` (470), `orbit_twin_chain`, `twelve_twin_chain` (472), `frames_twin_chain` (487, 490), `thirteen_twin_chain` (497), `phase_coxeter_chain` (512), `kuznetsov_terms_chain` (514); this session's `rung_chain` (453), `pair_hole_chain` (492), `pair_joins_chain` (495), `level_holes_chain`, `vacuum_is_rung_hole`, `level_sigma_touch`, `level_swap` (509).
+
+**The join** (new). **`vacuum_vs_pair`**: at the level `(m − r)(m + r)`, `M_vac = M_pair² − (r² − 1)/4`. **`twin_iff_vacuum_is_pair_sq`**: `ErgoHecke.mass (pq) = ((p + q)/4)²` exactly when `q = p + 2`. **`twin_level_holes`**: at a twin pair the pair's mass is `(p + 1)/2`, the vacuum's its square; twice the first is free light's value at `p` (`middle_is_vacuum`), four times the second the twin square (`twin_square`). **`eleven_thirteen_holes`**: at `(11, 13)` the masses are 6 and 36; `2 · 6` is the number of pentagon and of pentagram steps of shell 55 (`steps_are_vacuum`), and `120 · 4 · 36 = 17,280` icosians have squared length 11 (`shell_is_twin_square`).
+
+**The whole.** **`whole_chain`**: the conjunction of all twenty-four statements, each by name (`type_of%`), so it says exactly what they say together.
+
+**What it teaches.** The twin link has two halves that were built apart. One is the waves, Kuznetsov's phase and the holes; the other is the icosians, shell 55, the golden ladder and `E₈`'s Coxeter element. One identity joins them. A pair of primes and the vacuum are the two holes of their level, and the vacuum weighs the square of the pair less `(r² − 1)/4`. Only twins make the two equal, and then the square is the twin square: it counts the 600-cells of shell 55, and its root counts the steps. So the icosian half of the chain is what `M_vac = M_pair²` says about a pair, and it belongs to rung 1 alone; the rest holds at every rung.
+
+**Triviality.** `vacuum_vs_pair` is an identity and `twin_iff_vacuum_is_pair_sq` is `(q − p)² = 4`; `eleven_thirteen_holes` reads the tree's counts; `whole_chain` assembles. The content is the join and the one statement.
+
+**Open, as the modules record.** Ramanujan–Petersson for the table's waves (`twin_chain_beam`); Kuznetsov's formula (computed, `compute/pair_primes_2026-12-29/`); that `p + 2` is prime.

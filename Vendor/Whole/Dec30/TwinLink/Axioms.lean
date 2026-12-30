@@ -35,6 +35,7 @@ import Vendor.Whole.Dec30.TwinLink.Rungs
 import Vendor.Whole.Dec30.TwinLink.PairHole
 import Vendor.Whole.Dec30.TwinLink.PairJoins
 import Vendor.Whole.Dec30.TwinLink.LevelHoles
+import Vendor.Whole.Dec30.TwinLink.WholeChain
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -380,3 +381,8 @@ import Vendor.Whole.Dec30.TwinLink.LevelHoles
 #print axioms RH.TwinLink.vacuum_is_rung_hole
 #print axioms RH.TwinLink.hole_touch
 #print axioms RH.TwinLink.level_sigma_touch
+#print axioms RH.TwinLink.vacuum_vs_pair
+#print axioms RH.TwinLink.twin_iff_vacuum_is_pair_sq
+#print axioms RH.TwinLink.twin_level_holes
+#print axioms RH.TwinLink.eleven_thirteen_holes
+#print axioms RH.TwinLink.whole_chain

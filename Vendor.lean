@@ -16208,6 +16208,7 @@ import Vendor.Whole.Dec30.TwinLink.Rungs
 import Vendor.Whole.Dec30.TwinLink.PairHole
 import Vendor.Whole.Dec30.TwinLink.PairJoins
 import Vendor.Whole.Dec30.TwinLink.LevelHoles
+import Vendor.Whole.Dec30.TwinLink.WholeChain
 import Vendor.Whole.Dec30.TwinLink.Axioms
 import Vendor.Whole.Dec30.GoldenLadder.Lengths
 import Vendor.Whole.Dec30.GoldenLadder.SplitCount

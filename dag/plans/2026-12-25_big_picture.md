@@ -8337,3 +8337,11 @@ Tom: "build the twisted bond-moving inequality". Join 516 (`RH.TwistBondMove`, 2
 **What it says.** The box with the 't Hooft twist satisfies bond moving exactly as the plain box does (`hooft_big_le_small`), with no hypothesis, and the twisted ratio grows under the step exactly when the twisted box loses no more free energy than the plain one (`twRatio_step`).
 
 **What it teaches.** The heat inequality on the step is one comparison of two losses, `twLoss ≤ loss`: the heat does not see the twist.
+
+### 10.486 The 30th: the twin link, all of it
+
+Tom: "so wrie it all toegther now lets go". Join 517 (`RH.TwinLink.whole_chain`, every chain of the folder in one statement, standard axioms).
+
+**What it says.** At the level `pq` the pair of primes and the vacuum are the level's two holes. The vacuum weighs the square of the pair less `(r² − 1)/4` (`vacuum_vs_pair`), so the two are equal exactly for twins (`twin_iff_vacuum_is_pair_sq`). At 11 and 13 the pair weighs 6 and the vacuum 36. Twice 6 is the twelve steps of each kind on shell 55, and `120 · 4 · 36 = 17,280` is the number of its points (`eleven_thirteen_holes`). `whole_chain` puts the day's twenty-four chain statements into one theorem: the rung, the pair as a hole, the holes of a level, the twin link, the golden ladder, `E₈`'s Coxeter element and Kuznetsov's terms.
+
+**What it teaches.** The icosian half of the twin link is one equation about a pair, `M_vac = M_pair²`, and only twins satisfy it. Everything else in the chain holds at every rung.
