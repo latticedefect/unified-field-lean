@@ -7390,7 +7390,7 @@ Tom: "we have the corner please look serach"; "I want to know all the 3". Join 3
 
 **Phases meeting.** The corner was in the tree: the cell at rest (`rest_selected`). On that cell the unit of charge and the count six are given (`least_waves`, `hold_six`), so a corner selects one strength (`cell_corner`). The edge on the cells' lattice, marked as not known in December's file, is now computed: `βc = 0.4605 ± 0.0015`, `1/α = 139` bare, `79` from afar. Needed: `55.5` or `105`. It does not fit.
 
-**Gravity's pull.** It gives the running one point of rest, whatever the seas (`gravity_selects`), at the seas' share and `c/f` (`sharp_need`). The strength of the pull is not known here.
+**Gravity's pull.** It gives the running one point of rest, whatever the seas (`gravity_selects`), at the seas' share and `c/f` (`sharp_need`). What sets the strength of the pull is in 10.368.
 
 **All the seas.** They bring the bound to `α ≤ 1/74` (`seas_bound`) and select nothing. But they show that every charged mass is in the number at rest (`mass_counts`).
 
@@ -7406,3 +7406,9 @@ Tom: "Connect the rest". Join 387.
 
 On the amplituhedron page: §"One transform", the table of the day's results against the tree. README: the SU(2) duality and hard ≤ soft in
 milestone 2.
+
+### 10.368 The 29th: gravity's pull is a dimension, and a count
+
+Tom: "Search the tree's gravity for what sets how hard it pulls on light". Join 388, `RH.SpinSlip.PullSource`, 23 theorems, standard axioms. Light feels no scale in four dimensions and only there (`conformal_four`); in `D` dimensions `1/α` is pulled by `4 − D` (`dimension_pull`). On the ladder that same `4 − D` is the mass of the loop and the bend of the horizon (`pull_on_rung`), so the photon's rung is where nothing pulls. And in Boyle, Turok and Vaibhav's gravity, whose fixed ray the tree has, gravity's strength at short distances is `4π/n₁` (`newton_of_lights`), so the pull is `2/n₁` (`pull_of_lights`), `n₁` the number of kinds of light.
+
+**What it says.** The question about `α` has become: how much of four dimensions does light lack at the shortest distance? The Standard Model's twelve kinds say `1/6`. Nature says `1/51`. So this gravity bounds `α` and does not give it.

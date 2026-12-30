@@ -484,7 +484,9 @@ a periodic box (`box_sea`), and as the box grows (`whole_sea`, `running_whole`).
 every value there is a cut past which it has (`cut_needed`). What is missing is the strength at the cut, and three ways to it were tried. **Phases meeting:** on a bare
 lattice of light a corner leaves the unit of charge open (`same_corner`, `near_any`), but on the cells at rest the least waves are the three phases and their sum (`least_waves`), which hold the common phase six times as hard as one (`hold_six`),
 and there a corner selects one strength (`cell_corner`). Computed, not proved: that corner has `1/α = 139` bare and `79` from afar, where Planck's scale needs `55.5` for hypercharge or `105` for light, so it does not fit. **Gravity's pull:** a pull on
-`1/α` in proportion, bounded below from some scale on, leaves one start, and only one, from which light neither breaks nor dies (`gravity_selects`); it is the seas' share and `c/f` (`sharp_need`), and the strength `f` of the pull is not known here.
+`1/α` in proportion, bounded below from some scale on, leaves one start, and only one, from which light neither breaks nor dies (`gravity_selects`); it is the seas' share and `c/f` (`sharp_need`). The strength `f` of the pull is what light lacks of four dimensions: one field of light shrunk in `D` dimensions costs `s^(4−D)` as much
+(`cost_shrink`, `dimension_pull`), and on the ladder `4 − D` is the Polyakov loop's mass and the bend of the hole's horizon at its pole (`pull_on_rung`). In the gravity of Boyle, Turok and Vaibhav, whose fixed fields the tree has
+(`btv_fixed_ray`), gravity's strength at short distances is `4π/n₁` and, with one published number put in, the pull is `2/n₁`, `n₁` the number of kinds of light (`newton_of_lights`, `pull_of_lights`): `1/6` for twelve, where `0.0196` is needed, so it bounds `α` and does not give it.
 **All the seas:** with every charged particle the bound is sharper (`seas_bound`), and `1/α` at rest has every mass in it, `(2/3π) log(M/m)` for a change of one (`mass_counts`).
 
 With no averaging `Gr(3, 6)` has a crease at the cell at rest, which is selected (`rest_selected`), where three copies

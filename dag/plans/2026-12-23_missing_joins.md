@@ -11824,7 +11824,7 @@ What stands between it and `π²` is the same wiggle the closed clog has, held b
 **2. Gravity's pull.**
 - **`one_value`**, **`gravity_selects`**: with `u' = −c + F u`, any seas and any pull that is at least `f > 0` from some scale on, there is one start, and only one, from which light neither breaks nor dies. `three_fates` had this for a constant pull from the start. **`no_pull`**: without it every start breaks.
 - **`sharp_need`**: that start is `c t₀ + c/f`, the seas' share up to gravity's scale and `c/f`. So `c/f` is what join 379 called the strength without the sea. **`any_pull`**: each value has its own `f`.
-- In numbers: hypercharge at Planck's scale needs `f = 0.0196`. Nothing in the tree gives `f`. Above the value light dies away and is not forbidden, so what the pull gives by itself is a bound on `α`; Eichhorn and Versteegen (arXiv:1709.07252, abstract) find one about 35 parts in a hundred above the measured charge.
+- In numbers: hypercharge at Planck's scale needs `f = 0.0196`. What sets `f` was in the tree and is joined in 388. Above the value light dies away and is not forbidden, so what the pull gives by itself is a bound on `α`; Eichhorn and Versteegen (arXiv:1709.07252, abstract) find one about 35 parts in a hundred above the measured charge.
 
 **3. All the seas.**
 - **`seas_bound`**, **`seas_count`**: `α ≤ 1/74` with the leptons and a rough count of the quarks, the W left out; and at most `12` seas like the electron's fit under the measured value.
@@ -11868,3 +11868,23 @@ GrassmannCluster's `halves_D4`, LisiTriality's `tri`, OpenAI's `cA`.
 - The `E₈` code's throat is a theta function. Its width is a Kerr hole's complex time. Its halves are θ₃ and θ₂.
 - A self-dual code is a Lagrangian. It is also totally singular for the hyperbolic quadratic form, the even case that tells real Pauli operators
   from `±i` ones.
+
+## 388. What sets how hard gravity pulls on light: a lack of dimensions, and the number of kinds of light, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes. No value of `α` is derived.* Tom: "Gravity's pull", "Search the tree's gravity for what sets how hard it pulls on light". Lean: `Vendor/Whole/Dec29/SpinSlip/PullSource.lean`, `RH.SpinSlip`, 23 theorems, standard axioms. It goes on from join 386, which said that nothing in the tree gives the pull `f`. **The tree had both halves of it.**
+
+**What was there**, used by name. `RH.RadiationEntropy.conformal_four` (in four dimensions the scale of space drops out of Maxwell's equations). `RH.HawkingPage.polyakovMass_rung`, `√(D − 1)(4 − D)/2`. `RH.QueensKerr.horizonPoleCurvature_rung`, `4(D − 4)/((D − 1)D²)`. `RH.HartnollTurok.btv_fixed_ray`. `RH.DiracTwistor.taubNUT`. And in Tom's notes of 2026-05-31 (`RH_PICTURE_LOCKED`, 5b): gravity takes the dimension from four towards two at short distances.
+
+**In Lean.**
+- **`cost_shrink`**, **`dimension_pull`**: shrink one field of light by `s` with its phases kept (`same_phase`); in `D` dimensions it costs `s^(4−D)` as much. So `u' = (4 − D) u` for `u = 1/α`. `GravityPull.lean` had put in that the pull is in proportion; this proves it, and says what the pull is.
+- **`pull_on_rung`**, **`pull_signs`**: the loop's mass and the bend of the horizon at its pole are `4 − D` times positive factors. Light is pulled exactly on the rungs whose hole spins faster than `a/M = √3/2`.
+- **`newton_limit`**, **`newton_of_lights`**: `k²G → 12π/N` with `N = n½ − 4n₁ + n₀′`, and on the fixed ray `4π/n₁`.
+- **`count_selects`**, **`soft_need`**: that running leaves one point of rest, within `2^(±f/2)` of the value for a pull that sets in at once.
+- **`pull_of_lights`**: with the published `κ = 1/2π` the pull is `2/n₁`. `lights_needed`: `1/α` rests at `a` for `n₁ = 2a/c`.
+- `circle_shrinks`: light on a circle of space, in the tree's own vacuum, is pulled the wrong way.
+
+**In numbers, outside Lean.** Twelve kinds of light: the pull `0.167`, `3.83` dimensions, `1/α_Y = 6.5` at Planck's scale. Needed there: `55.5`, so the pull `0.0196`, `3.980` dimensions, or `102` kinds of light. Eight and a half times too hard. As a bound it holds: at the Z the charge is at most `1.41` times the measured one (Eichhorn and Versteegen: `1.35`, with other numbers for gravity).
+
+**What it teaches.** Gravity's pull is not a new number beside `α`. It is the dimension, and in this gravity the dimension is a count. That count is a whole number and the Standard Model's gives the wrong strength.
+
+**Put in, and what is weak.** Equation 13 of arXiv:2509.09346; `κ` from arXiv:1709.07252 eq. 4.6 with no cosmological constant, which is so on the ray. `κ` depends on the way of calculating and is zero in some (arXiv:2508.03563). The first paper has gravity as a background, the second as quantum. The ray needs 36 four-derivative scalars and no elementary Higgs field. That light sees a dimension that is not whole, and that the ladder's `D` is that dimension, are readings.
