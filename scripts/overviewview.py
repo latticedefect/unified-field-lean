@@ -258,29 +258,36 @@ def readme_section(title):
 
 
 def milestones():
-    """README.md's section "Milestones": a numbered list, its items' sub-points, and the paragraph after it."""
+    """README.md's section "Milestones": the major ones, a numbered list, and the minor ones, a list by subject; their items' sub-points; and the paragraph after them."""
     body = readme_section('Milestones').strip()
-    blocks = re.split(r'\n\s*\n', body)
-    items = []                                     # [text lines, [sub-points, each a list of lines]]
-    for line in blocks[0].split('\n'):
-        if re.match(r'^\d+\. ', line):
-            items.append([[line.split('. ', 1)[1]], []])
-        elif re.match(r'^   - ', line):
-            items[-1][1].append([line[5:]])
-        elif line.startswith('     ') and items and items[-1][1]:
-            items[-1][1][-1].append(line.strip())
-        elif line.startswith('   ') and items:
-            items[-1][0].append(line.strip())
-        else:
-            sys.exit(f'overview: README.md "Milestones": a line the list cannot hold: {line!r}')
-    out = ['<ol class="ms">']
-    for text, subs in items:
-        out.append('<li>' + md(' '.join(text)))
-        if subs:
-            out.append('<ul>' + ''.join('<li>' + md(' '.join(s)) + '</li>' for s in subs) + '</ul>')
-        out.append('</li>')
-    out.append('</ol>')
-    out += ['<p class="pr">' + md(' '.join(b.split())) + '</p>' for b in blocks[1:]]
+    out = []
+    for b in re.split(r'\n\s*\n', body):
+        if b.startswith('### '):
+            out.append(f'<h3>{md(b[4:].strip())}</h3>')
+            continue
+        if not re.match(r'^(\d+\. |- )', b):
+            out.append('<p class="pr">' + md(' '.join(b.split())) + '</p>')
+            continue
+        items = []                                     # [text lines, [sub-points, each a list of lines]]
+        for line in b.split('\n'):
+            if re.match(r'^(\d+\. |- )', line):
+                items.append([[line.split(' ', 1)[1]], []])
+            elif re.match(r'^   - ', line):
+                items[-1][1].append([line[5:]])
+            elif line.startswith('     ') and items and items[-1][1]:
+                items[-1][1][-1].append(line.strip())
+            elif line.startswith('  ') and items:
+                items[-1][0].append(line.strip())
+            else:
+                sys.exit(f'overview: README.md "Milestones": a line the list cannot hold: {line!r}')
+        tag = 'ol' if b[0].isdigit() else 'ul'
+        out.append(f'<{tag} class="ms">')
+        for text, subs in items:
+            out.append('<li>' + md(' '.join(text)))
+            if subs:
+                out.append('<ul>' + ''.join('<li>' + md(' '.join(s)) + '</li>' for s in subs) + '</ul>')
+            out.append('</li>')
+        out.append(f'</{tag}>')
     return ''.join(out)
 
 
@@ -392,8 +399,8 @@ table.stands tr:first-child th{border-top:0;font-size:12.5px;color:var(--muted);
 .pgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;margin:0 0 8px}
 a.pg{display:block;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px 12px;text-decoration:none} a.pg:hover,a.pg:focus-visible{border-color:var(--accent);text-decoration:none}
 a.pg b{font-weight:600} a.pg .vk{display:inline-block;margin-left:8px;padding:0 7px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:18px;vertical-align:1px} a.pg .ln2{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--muted)} a.pg .ln2 b{color:var(--ink)}
-ol.ms{max-width:940px;margin:0 0 12px;padding-left:24px} ol.ms>li{margin:0 0 12px} ol.ms ul{margin:6px 0 0;padding-left:18px} ol.ms ul li{margin:0 0 5px}
-ol.ms code{overflow-wrap:anywhere}
+.ms{max-width:940px;margin:0 0 12px;padding-left:24px} .ms>li{margin:0 0 12px} .ms ul{margin:6px 0 0;padding-left:18px} .ms ul li{margin:0 0 5px}
+.ms code{overflow-wrap:anywhere}
 details.more{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 14px} details.more>summary{cursor:pointer;font-weight:600}
 @media (max-width:700px){.pgs{grid-template-columns:minmax(0,1fr)}main table.stands,main table.stands tbody,main table.stands tr,main table.stands td{display:block;width:auto!important}main table.stands tr:first-child{display:none}
   main table.stands tr{padding:10px 12px;border-top:1px solid var(--line)}main table.stands tr:nth-child(2){border-top:0}main table.stands td{border:0;padding:2px 0;white-space:normal!important}main table.stands td:nth-child(2){color:var(--muted)}}
