@@ -2,6 +2,7 @@ import Vendor.Whole.Dec30.GoldenLadder.Counts
 import Vendor.Whole.Dec30.GoldenLadder.EverySplit
 import Vendor.Whole.Dec30.GoldenLadder.RungNine
 import Vendor.Whole.Dec30.GoldenLadder.OddRungs
+import Vendor.Whole.Dec30.GoldenLadder.EveryNorm
 
 #print axioms RH.GoldenLadder.ladder_length
 #print axioms RH.GoldenLadder.ladder_length_odd
@@ -92,3 +93,30 @@ import Vendor.Whole.Dec30.GoldenLadder.OddRungs
 #print axioms RH.GoldenLadder.rung_twentyfive
 #print axioms RH.GoldenLadder.rung_twentyseven
 #print axioms RH.GoldenLadder.rung_twentynine
+#print axioms RH.GoldenLadder.uniq_of_assoc
+#print axioms RH.GoldenLadder.fiber_card
+#print axioms RH.GoldenLadder.fiber_sum
+#print axioms RH.GoldenLadder.hecke_one
+#print axioms RH.GoldenLadder.hecke_two
+#print axioms RH.GoldenLadder.hecke
+#print axioms RH.GoldenLadder.pd_split
+#print axioms RH.GoldenLadder.pd_inert'
+#print axioms RH.GoldenLadder.pd_two
+#print axioms RH.GoldenLadder.gcd_cases_ram
+#print axioms RH.GoldenLadder.cover_ram
+#print axioms RH.GoldenLadder.pd_ram
+#print axioms RH.GoldenLadder.card_unit_scale
+#print axioms RH.GoldenLadder.count_ram_pow
+#print axioms RH.GoldenLadder.count_five_pow
+#print axioms RH.GoldenLadder.count_local
+#print axioms RH.GoldenLadder.count_nat
+#print axioms RH.GoldenLadder.count_nat_ncard
+#print axioms RH.GoldenLadder.count_ram_nat
+#print axioms RH.GoldenLadder.odd_rung_all
+#print axioms RH.GoldenLadder.even_rung_all
+#print axioms RH.GoldenLadder.rung_two
+#print axioms RH.GoldenLadder.rung_four
+#print axioms RH.GoldenLadder.rung_six
+#print axioms RH.GoldenLadder.rung_eight
+#print axioms RH.GoldenLadder.rung_ten
+#print axioms RH.GoldenLadder.rung_twelve

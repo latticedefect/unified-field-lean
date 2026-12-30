@@ -7895,6 +7895,14 @@ Tom: "wire the sixth shell into the twin chain". Join 456 (`RH.TwinLink`, 3 theo
 Tom: "so the photon moving at 1/3 is the heat speed?", "Derive it from the hole". Join 457 (`RH.HotHole.hot_hole_is_photon_speed`, `eos_eq_tanh_mul`, `stefan_boltzmann`; standard axioms).
 
 **What it says.** Read on the boundary, the AdS hole has energy density `M` and pressure `−F`, and its equation of state is `p/ε = tanh η · tanh(log ρ)`: the vacuum's velocity times the horizon's. It is zero at the photon point, where the hole has no pressure, and rises to `tanh η = 1/(d − 1)` as the hole gets hot and its pressure grows as `T^d`. So the photon point's `1/3` is light's `p/ε` in `3 + 1` dimensions, not a speed of heat (which is `1/√3`), and it is the hot hole's equation of state.
+### 10.429 The 30th: every norm, and every rung
+
+Tom: "Prove the even rungs with the ramified √5". Join 459 (`RH.GoldenLadder.{Hecke, PrimeData, EveryNorm}`, 116 names in the folder, standard axioms).
+
+**What it says.** At every prime `π` of `ℤ[φ]` the icosians obey Hecke's recursion, `#T(π^k μ) = (1 + q + ⋯ + q^k) #T(μ)` (`hecke`), from a count of pairs: an icosian not divisible by `π` has one right factor of norm `π` up to a unit, one divisible by `π` has all of them. The ramified `2 + φ` enters like any prime of norm 5 (`gcd_cases_ram`, `pd_ram`). So the icosians of squared length `n` number `120 ∏ f(p, e)` for every `n` (`count_nat`), and every rung is proved: odd (`odd_rung_all`, 55 included) and even (`even_rung_all`). Rung 6, `F₆ = 2³`, holds `120 · 6 · 85 = 61,200` points; rung 10, `F₁₀ = 5 · 11`, `120 · 156 · 144`.
+
+**What it teaches.** The golden window's shells are divisor sums over `ℤ[φ]` at every norm: the theta series has no cusp part. `n = 3` gives Eichler's 1200 icosians of norm 3, which the icosian Hecke operator at 3 had cited.
+
 
 ### 10.430 The 30th: Leech designs and `Δ²`
 

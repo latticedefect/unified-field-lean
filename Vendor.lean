@@ -16263,3 +16263,6 @@ import Vendor.Whole.Dec30.GoldenLadder.RungNine
 import Vendor.Whole.Dec30.GoldenLadder.OddRungs
 import Vendor.Whole.Dec30.FibSquares.FibSquares
 import Vendor.Whole.Dec30.FibSquares.RungFive
+import Vendor.Whole.Dec30.GoldenLadder.Hecke
+import Vendor.Whole.Dec30.GoldenLadder.PrimeData
+import Vendor.Whole.Dec30.GoldenLadder.EveryNorm
