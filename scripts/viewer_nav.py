@@ -58,7 +58,7 @@ SECTIONS = [
     ]),
     ('objects', 'Objects, drawn', 'The things the theorems are about, computed from their definitions.', [
         ('physics.html', 'The hole of a prime', 'picture', 'Each prime as a spinning black hole: its horizons, its temperature, and the band where the critical strip sits.'),
-        ('kerr.html', 'The Kerr factor', 'picture', 'The Gamma factor of ζ on the critical line, drawn as a spiral, and what its phase counts.'),
+        ('kerr.html', 'The Kerr factor', 'picture', 'The Gamma factor of ζ on the critical line and its throat: the throat at every rank, over the 24 lattices of rank 24 with Leech its minimum, Siegel–Weil, and the Galois side of Δ.'),
         ('flow.html', 'Flip, flow, triangles', 'picture', 'The swap of the two horizons acting on ζ and on the primes, the Ricci flow on a network, and the (2, 3, n) triangles.'),
         ('torus.html', 'Holes, tori and ζ', 'picture', 'From lattice gauge theory on a torus to ζ, and from a prime’s hole to a point of the modular table.'),
         ('geometry.html', 'Groups and geometry', 'picture', 'ℤ², ℤ⁴ and E₈ as spectra, and walks, throats and Wilson loops drawn from the Lean definitions.'),
