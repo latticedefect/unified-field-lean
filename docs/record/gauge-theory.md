@@ -540,7 +540,13 @@ period cancels from the defect (`sameTable_iff`, `purer_iff`). The flow from Wil
 `SU(2)` lattice at `β` follows from `K` inequalities between explicit finite-dimensional integrals, one per blocking
 step (`uniformGap_of_purer`, `uniformGap_of_heat`), and the box that condenses is the one at the temperature
 `1/2^{K+1}` of the crossover (`condenses_at_entry`). Open: those inequalities, which are ym_gap's `CompressionAt` for
-this weight; its `D_sandwich_sharp` shows two-sided bond-moving bounds cannot give them.
+this weight; its `D_sandwich_sharp` shows two-sided bond-moving bounds cannot give them. With the centre's signs the same holds on the box (join 516, `RH.TwistBondMove`). If the sixteen
+corner translates of a fine pattern of signs all block to one coarse pattern, the fine lattice is at most the coarse one with the blocked weight
+(`partS_le_of_coarse`), so a twisted big box is at most the twisted small box, `boxWTw ω q (dblT τ) (2t) (2a) (2b) (2c) ≤ boxWTw (mkStep ω) q τ t a b c`
+(`twisted_big_le_small`); the step maps a twist to itself only for no twist and for 't Hooft's twist at the place `(0, 0)` (`dblT_eq_self_iff`,
+`hooft_big_le_small`). Both bounds go the same way, so they do not bound the ratio of the twisted to the plain box: the big box's ratio is at least the small
+box's exactly when the twisted box gives up no more heat than the plain one, `twLoss ≤ loss` (`twRatio_step`, `twRatio_ge_iff`), and that reverse comparison
+on the flux sector is open.
 
 ## A twist on the wall of a block loses a fixed amount at each of the first `½ log₂ β` doublings, and light does not lose it
 
