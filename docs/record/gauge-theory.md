@@ -38,6 +38,7 @@ Drawn on the site: [The Yang–Mills gap](https://latticedefect.github.io/unifie
 - [What comes home turned has a mass](#what-comes-home-turned-has-a-mass)
 - [The gap as an index that changes only at a resonance](#the-gap-as-an-index-that-changes-only-at-a-resonance)
 - [From the passage, one compression and finitely many steps at one coupling](#from-the-passage-one-compression-and-finitely-many-steps-at-one-coupling)
+- [The Poincaré inequality of the gauge group, and the gap for SU(3) and SU(N) at strong coupling beyond the tree's range](#the-poincaré-inequality-of-the-gauge-group-and-the-gap-for-su3-and-sun-at-strong-coupling-beyond-the-trees-range)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
 
 ## The picture, from strong coupling to the continuum
@@ -833,6 +834,18 @@ with one colour held hard enough has a small box for `β ≤ 33/50` (`small_held
 (`small_held_two`), since that path ends at SU(1), which has nothing in it. With a colour held the lattice is still reflection positive
 (`heldKernel_nonneg`, `box_held`), so one box is enough, and there is a true gap at every size: SU(3) with a held colour for `β ≤ 33/50` (`gap_held`), SU(2) with a held colour at every `β` (`gap_held_two`, in
 [HeldGap](../../Vendor/Whole/Dec29/ColourMorph/HeldGap.lean)). Letting the colour go again is the open part, so the gaps themselves stay at `3/20` for SU(3) and `11/25` for SU(2).
+
+## The Poincaré inequality of the gauge group, and the gap for SU(3) and SU(N) at strong coupling beyond the tree's range
+
+Shen, Zhu and Zhu prove for SU(N) lattice Yang–Mills a Poincaré and a log-Sobolev inequality with constants independent of the volume, and
+exponential decay of correlations, whenever the Ricci curvature of the group beats the Hessian of the action: `β < N²/48` in the tree's
+normalisation (Comm. Math. Phys. 400 (2023), Assumption 1.1, Corollaries 4.4 and 4.11). Read on the tree's slab as the decay of the slab
+correlations `chainZ t f f / λ^t` and taken as a named statement (`RH.FiveProved.ShenZhuZhu`), it gives the volume-uniform gap of SU(3) for
+`β < 3/16` and of SU(N) for `β < N²/48` (`gap_su3_of_szz`, `gap_sun_of_szz`, through `uniformGap_of_slab`), past the tree's `3/20` and `1/6`
+(`szz_beyond`); for SU(2) its `1/12` is below `11/25` (`gap_ranges_with_szz`). Two steps beyond their paper are part of the named statement:
+the anisotropic torus, and the limit to the transfer operator's vacuum. On the group alone the Ricci flow is a homothety: from `β` it reaches
+the proved gap in the last `11/100` of its flow time before extinction at `β/4` (`ricci_flow_reaches_gap`), and carries no more than the
+coupling. Open: weak coupling, where the Hessian wins.
 
 ## Classical theorems first proved in Lean here
 

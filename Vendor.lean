@@ -16276,3 +16276,8 @@ import Vendor.Whole.Dec30.FibSquares.RungFive
 import Vendor.Whole.Dec30.GoldenLadder.Hecke
 import Vendor.Whole.Dec30.GoldenLadder.PrimeData
 import Vendor.Whole.Dec30.GoldenLadder.EveryNorm
+import Vendor.Whole.Dec30.FiveProved.Named
+import Vendor.Whole.Dec30.FiveProved.WilsonSphere
+import Vendor.Whole.Dec30.FiveProved.RootIFlow
+import Vendor.Whole.Dec30.FiveProved.PoincareGap
+import Vendor.Whole.Dec30.FiveProved.Axioms

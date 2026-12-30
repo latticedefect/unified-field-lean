@@ -1394,3 +1394,19 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   the walls cut off its tail. Moving the walls out never raises the price, and it falls to the far price (`priceB_mono`, `recede_tendsto`); the tail
   is pulled back at the rate `π/l` of the twisted sheet's lowest mode (computed: the tail at `5l` is worth `3·10⁻⁵`, `1·10⁻⁵` at `l = 2, 3`). Open:
   `farPrice l → π²`, its lower half on the tile's shape, its upper half the one-handed field at rest.
+
+### 2026-12-30
+
+- **The five proved results in the proofs** (Tom: "where not using hodge, beal, bsd, or naviar stokes, poincelari enough in the proof's", "they are all
+  proved", "if we don't have the full port just name and cite from the proof and see if it solves"; join 469, `Vendor/Whole/Dec30/FiveProved/`,
+  16 theorems, standard axioms).
+  - COND (`RH.FiveProved.gap_ranges_with_szz`): Shen, Zhu and Zhu's Poincaré and log-Sobolev inequalities (Comm. Math. Phys. 400 (2023), Assumption 1.1:
+    `β < N²/48` in the tree's normalisation), read on the slab and named (`ShenZhuZhu`), give the volume-uniform gap of SU(3) to `3/16` and of
+    SU(N ≥ 4) to `N²/48`, past `3/20` and `1/6`; SU(2) unchanged (`1/12 < 11/25`). Weak coupling untouched.
+  - FIX: Navier–Stokes is already in the proved range: `RH.PatchGap.patch_energy` and `sweep_contract` take Alpöge and Buckmaster's `stretch_mean_bound`
+    (averaged, then absorbed) and feed `RH.PatchWide.uniformGap_wide`; its stretching gate is the 4D open link as `MagneticBound` and `MoveBound`
+    (`RH.MagneticPath.ratio_of_path`, compact operators).
+  - FIX: `TowerLefschetz` is a theorem (`RH.TowerShape.towerLefschetz`, 2026-12-29); §4's Weil entry still lists it as left.
+  - NEG: the Ricci flow of SU(2) = S³ is a homothety (`RH.FiveProved.coupling_ricciFlow_iff`); it carries the coupling into the gap in the last `11/100` of
+    its flow time (`ricci_flow_reaches_gap`) and no more, Perelman's entropy being constant along it. `PerelmanPoincare` and `NavierStokesC` (named) have
+    no consumer in the three proofs.
