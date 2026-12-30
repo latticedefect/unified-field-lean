@@ -4,7 +4,7 @@ import Vendor.Whole.Dec29.RicciMirror.RicciMirror
 /-!
 # The mass from curvature: one step of the Ricci flow weighs the middle bond against the outer ones
 
-Tom, 2026-12-30: "so fucking prove it and figure it out". Tenth of eleven files.
+Tom, 2026-12-30: "so fucking prove it and figure it out". Tenth file of the folder.
 
 **Where it was.** The Ricci flow of the thesis on the network at 167, Ollivier's curvature with the distances of the starting graph, is in Lean as `RH.ChemicalPotential.ollivier`, `ricciWalk`, and `RH.RicciMirror.flow`, `weight`, `ricci_mirror_167`: the flow keeps Frobenius. Thesis §4.6.7 has the curvatures of all 19 bonds (Theorem C), the swap (Proposition D), and where the flow ends:
 at one weighting, from every start it was tried from with the curvature taken anew at each step (Theorems F and G, computed), with the bond `7 – 8` dead. Tom's note of 2026-09-06 (`CHEMICAL_RICCI_OCCUPATION_MECHANISM`) has the golden block of the walk's tangent in its symmetric form, `|⟨−|Ṡ|+⟩|² = 5/81`, and reads it as the turning of the eigenstates.

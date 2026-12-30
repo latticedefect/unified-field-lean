@@ -3,7 +3,7 @@ import Vendor.Whole.Dec30.ThesisDirac.EvenWaves
 /-!
 # The mass as bond alternation: the golden plane is a chain of four cells, and its mass is the middle bond less the outer ones
 
-Tom, 2026-12-30: "Why colours differ: I look in the thesis and tree for what could weigh red, green and blue differently"; "so fucking prove it and figure it out". Ninth of eleven files; the tenth, `CurvatureMass.lean`, has a source of the weights.
+Tom, 2026-12-30: "Why colours differ: I look in the thesis and tree for what could weigh red, green and blue differently"; "so fucking prove it and figure it out". Ninth file of the folder; the tenth, `CurvatureMass.lean`, has a source of the weights.
 
 **Where it was.** Thesis §5: Frobenius at 167 moves four cells, "forming a path `a – b – b′ – a′` whose middle edge joins a cell to its own conjugate", and "without that edge the eigenvalues are `±1`". In Lean that is `RH.ClosedLine.Surgery.golden_is_the_edge`, with `pinched_gold1`, `pinched_gold2`: `middle_gone` below for `a = 1`. Thesis §7.7.1b has a second colouring besides
 Appendix E's: 4, 7 red, 6, 8 blue, and the three that meet them green; and "no proper colouring of the core is invariant under the flip". The golden plane is `GoldenDirac.lean`, shares and even waves `ColourMass.lean`, `EvenWaves.lean`.
@@ -178,7 +178,7 @@ theorem kept_motion {w : Fin 15 → Fin 15 → ℝ} (h : Kept w) (p : ℝ) :
 theorem own_hands (a c : ℝ) : (chain a c + (c / 2) • 1) * (chain a c + (c / 2) • 1) = (a ^ 2 + (c / 2) ^ 2) • 1 := by
   rw [chain]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
-/-- **The mass as an angle.** Without its constant the weighted step is `r(cos ϑ Z + sin ϑ X)`, `r = √(a² + c²/4)`: `ϑ` is the angle from the hands `Z` to its own, and the part along `γ⁰` is `r sin ϑ`. -/
+/-- **The mass as an angle.** Without its constant the weighted step is `r(cos ϑ Z + sin ϑ X)`, `r = √(a² + c²/4)`: `ϑ` is the angle from the hands `Z` to its own (twice the angle by which the waves turn, `clock_turns_Z`), and the part along `γ⁰` is `r sin ϑ`. -/
 theorem mass_is_angle (a c : ℝ) : ∃ ϑ : ℝ, chain a c = (-(c / 2)) • 1 + Real.sqrt (a ^ 2 + (c / 2) ^ 2) • (Real.cos ϑ • gZ + Real.sin ϑ • gX) ∧
     (c - a) / Real.sqrt 5 = Real.sqrt (a ^ 2 + (c / 2) ^ 2) * Real.sin ϑ := by
   have s5 : (Real.sqrt 5)⁻¹ * (Real.sqrt 5)⁻¹ = 5⁻¹ := by rw [← mul_inv, Real.mul_self_sqrt (by norm_num)]

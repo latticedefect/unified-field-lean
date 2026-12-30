@@ -3,7 +3,7 @@ import Vendor.Whole.Dec30.ThesisDirac.ColourMass
 /-!
 # The thesis's place for the mass: the steps between the golden plane and the even waves
 
-Tom, 2026-12-30: "Look for the mass in §10.2.2's steps between the golden plane and the even waves"; "so prove it and right it up in the page please". Eighth of eleven files.
+Tom, 2026-12-30: "Look for the mass in §10.2.2's steps between the golden plane and the even waves"; "so prove it and right it up in the page please". Eighth file of the folder.
 
 **The thesis**, §10.2.2: cut the 15 cells into the 2 waves that are odd under Frobenius and the 13 that are even. The blocks between them, `26 + 26 = 52` numbers, "carry the cross-AL coupling — the Yukawa-mass mixing that connects the bosonic vacuum to the fermionic matter". Its caveat: of the step's three colour parts only the
 green one keeps the two planes; with red and blue the cut loses something, and what is lost is to be the mass mixing.

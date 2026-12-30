@@ -4,7 +4,7 @@ import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 /-!
 # The hop with links: light and colour act on the columns
 
-Tom, 2026-12-30: "Put U(3) links on the hop operator, so the electron meets light and colour". Fifth of eleven files.
+Tom, 2026-12-30: "Put U(3) links on the hop operator, so the electron meets light and colour". Fifth file of the folder.
 
 **The thesis.** §10.4.4: an electron on a lattice with a phase on each link; the determinant of a colour link `U` in `U(3)` turns the golden axes from place to place, and the colour clock by `det U⁻¹`. And its audit of 2026-10-02
 (`04_substrate/review_checks_2026-10-02/elser_fcc_star_slice_audit.md`, "Conditional first gauge vertex") puts a chosen phase on each hop of this same lattice, with the same `Σ vᵢvⱼ = 8δᵢⱼ`, and finds that at zero momentum the part linear in the field is `e αⱼ`.

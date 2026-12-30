@@ -1,7 +1,7 @@
 import Vendor.Whole.Dec30.ThesisDirac.GoldenDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccField
-import Vendor.Whole.Dec30.ThesisDirac.HandsStay
+import Vendor.Whole.Dec30.ThesisDirac.CurvatureGap
 
 #print axioms RH.ThesisDirac.ofC_mul
 #print axioms RH.ThesisDirac.ofC_one
@@ -311,3 +311,25 @@ import Vendor.Whole.Dec30.ThesisDirac.HandsStay
 #print axioms RH.ThesisDirac.flowed3_plane
 #print axioms RH.ThesisDirac.flows_disagree
 #print axioms RH.ThesisDirac.agree_iff
+#print axioms RH.ThesisDirac.planeC_gram
+#print axioms RH.ThesisDirac.tens_four
+#print axioms RH.ThesisDirac.motion_is_hop
+#print axioms RH.ThesisDirac.whole_plane
+#print axioms RH.ThesisDirac.spin_herm
+#print axioms RH.ThesisDirac.spin_back
+#print axioms RH.ThesisDirac.real_herm
+#print axioms RH.ThesisDirac.motion_symm
+#print axioms RH.ThesisDirac.trace_self
+#print axioms RH.ThesisDirac.pair2_self
+#print axioms RH.ThesisDirac.size2_nonneg
+#print axioms RH.ThesisDirac.size2_pos
+#print axioms RH.ThesisDirac.gap_of_chain
+#print axioms RH.ThesisDirac.flow_gap
+#print axioms RH.ThesisDirac.curvature_gap
+#print axioms RH.ThesisDirac.torus_neg
+#print axioms RH.ThesisDirac.site_next
+#print axioms RH.ThesisDirac.site_back
+#print axioms RH.ThesisDirac.wave_sum
+#print axioms RH.ThesisDirac.gap_reached_on_torus
+#print axioms RH.ThesisDirac.curvature_gap_reached
+#print axioms RH.ThesisDirac.others_stay

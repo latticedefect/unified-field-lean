@@ -4,7 +4,7 @@ import Vendor.Whole.Dec30.ThesisDirac.FccLinks
 /-!
 # Why the hands stay: a flow puts weights on bonds, and no weights turn the hands of the hop
 
-Tom, 2026-12-30: "Why the hands stay: Try to prove the motion must keep the old hands, instead of putting it in". Last of eleven files.
+Tom, 2026-12-30: "Why the hands stay: Try to prove the motion must keep the old hands, instead of putting it in". Eleventh file of the folder.
 
 **The question.** `CurvatureMass.lean` gives the electron a mass by weighing the bonds of the step at 2, and puts in that the motion keeps the old hands `Z` (`γ⁵`) while that happens. A motion that took over the hands of the weighted step would have no mass (`own_hands`).
 
@@ -16,7 +16,7 @@ cannot turn the hands of the motion. What is not proved, and stays put in, is th
 * `Hands M`: any pair of hands, a reflection of the plane. `massFor M C`: the mass that a step `C` has for them. **`massFor_spec`**: it is the part of `C` that anticommutes with `M`. **`energies_for`**: and it is half the gap, whatever the hands. **`massFor_zero_iff`**: it is zero exactly when `C` commutes with `M`.
 * **`step_gold`**: what one hop does on the golden plane is `Z` times the spin along the way. `weightedHop a w`: the hop on the face-centred cubic lattice with the weight `w` on every bond, without mass and Wilson's term.
 * **`weights_keep_hands`**: as long as one weight is not zero, the pairs of hands that this hop keeps are `Z` and `−Z`, and no others.
-* **`hands_stay`**: so one step of the Ricci flow in the network gives every pair of hands that the weighted hop keeps the mass `2h/(3√5)`. **`lattice_gap`**, `cell_after_flow`: and that is a gap on the whole lattice, for any weights between the cells: less its constant part the electron's operator squares to that of the massless one plus `m²`.
+* **`hands_stay`**: so one step of the Ricci flow in the network gives every pair of hands that the weighted hop keeps the mass `2h/(3√5)`. **`lattice_gap`**, `cell_after_flow`: on the whole lattice, for any weights between the cells, the electron's operator less its constant part squares to that of the massless one plus `m²`; that is a gap if a bond weighs the same both ways.
 * **`following_costs`**, `followed`, **`right_angle`**, `at_right_angle`: the energy is not the reason. With the lower level of each spin filled it is highest when the hands of the motion and of the step agree, and lowest when they are at a right angle.
 * **`curvature3_46`** `= ½`, **`curvature3_47`** `= 0`, `flowed3_plane`, **`flows_disagree`**, **`agree_iff`**: and there is no one step to follow. The flow of the step at 3, by its own curvature, turns its hands by another angle than those at 2, unless the sizes are `h` and `4h/(3 + h)`.
 
@@ -288,7 +288,7 @@ theorem asDirac_X : asDirac gX = gam 0 := by
   simp only [Matrix.mul_assoc]
   rw [h1, Matrix.mul_one, ← Matrix.mul_assoc, h1, Matrix.one_mul]
 
-/-- The mass term changes the sign of every hop, whatever its weight. -/
+/-- `γ⁰` anticommutes with the hop, whatever the weights. -/
 theorem hop_exchange (a : ℝ) (w : ℤ × ℤ × ℤ → ℤ × ℤ × ℤ → ℝ) (ψ : ℤ × ℤ × ℤ → Matrix (Fin 4) Unit ℂ) (x : ℤ × ℤ × ℤ) :
     weightedHop a w (fun y => gam 0 * ψ y) x = -(gam 0 * weightedHop a w ψ x) := by
   have g00 : gam 0 * gam 0 = 1 := by rw [gam_zero, tens_mul, ← toC_mul, Matrix.one_mul]; have : sx * sx = 1 := by ext i j; fin_cases i <;> fin_cases j <;> simp [sx, Matrix.mul_apply, Fin.sum_univ_two]
@@ -315,7 +315,7 @@ theorem hop_exchange (a : ℝ) (w : ℤ × ℤ × ℤ → ℤ × ℤ × ℤ → 
 def cellHop (a : ℝ) (w : ℤ × ℤ × ℤ → ℤ × ℤ × ℤ → ℝ) (b m : ℝ) (ψ : ℤ × ℤ × ℤ → Matrix (Fin 4) Unit ℂ) (x : ℤ × ℤ × ℤ) : Matrix (Fin 4) Unit ℂ :=
   weightedHop a w ψ x + (b : ℂ) • (g5 * ψ x) + (m : ℂ) • (gam 0 * ψ x)
 
-/-- **The mass is a gap on the whole lattice**, for any weights on the bonds between the cells: `H² = H₀² + m²`, where `H₀` is the same electron without the part along `γ⁰`. -/
+/-- **On the whole lattice** `H² = H₀² + m²`, for any weights on the bonds between the cells; `H₀` is the same electron without the part along `γ⁰`. If a bond weighs the same both ways `H₀` is symmetric, and then `m` is a gap (`gap_of_chain` in `CurvatureGap.lean`). -/
 theorem lattice_gap (a : ℝ) (w : ℤ × ℤ × ℤ → ℤ × ℤ × ℤ → ℝ) (b m : ℝ) (ψ : ℤ × ℤ × ℤ → Matrix (Fin 4) Unit ℂ) (x : ℤ × ℤ × ℤ) :
     cellHop a w b m (cellHop a w b m ψ) x = cellHop a w b 0 (cellHop a w b 0 ψ) x + ((m ^ 2 : ℝ) : ℂ) • ψ x := by
   have g00 : gam 0 * gam 0 = 1 := by rw [gam_zero, tens_mul, ← toC_mul, Matrix.one_mul]; have : sx * sx = 1 := by ext i j; fin_cases i <;> fin_cases j <;> simp [sx, Matrix.mul_apply, Fin.sum_univ_two]
@@ -335,7 +335,7 @@ theorem lattice_gap (a : ℝ) (w : ℤ × ℤ × ℤ → ℤ × ℤ × ℤ → �
   rw [split, anti, Matrix.mul_add, Matrix.mul_smul, ← Matrix.mul_assoc (gam 0) (gam 0), g00, Matrix.one_mul]
   push_cast; module
 
-/-- After one step of the Ricci flow in the cells the electron's step is a constant, a part of `γ⁵`, and `−2h/(3√5)` of `γ⁰`: the `m` of `lattice_gap`. -/
+/-- After one step of the Ricci flow in the cells the step on the golden plane is a constant, a part of `γ⁵`, and `−2h/(3√5)` of `γ⁰`: the `m` of `lattice_gap`. -/
 theorem cell_after_flow : asDirac (chain (put h0 h1 1 4 8) (put h0 h1 1 7 8)) = ((-(1 - h / 3) / 2 : ℝ) : ℂ) • 1 + (((5 + h) / (2 * Real.sqrt 5) : ℝ) : ℂ) • g5 + ((-(2 * h / (3 * Real.sqrt 5)) : ℝ) : ℂ) • gam 0 := by
   have h1' : clock4 tilt * clock4 (-tilt) = 1 := clock4_mul_neg tilt
   have hl : ∀ (x y z : ℝ), asDirac (x • 1 + y • gZ + z • gX) = (x : ℂ) • 1 + (y : ℂ) • asDirac gZ + (z : ℂ) • asDirac gX := fun x y z => by
@@ -380,7 +380,7 @@ theorem followed (p r : ℝ) : Real.sqrt ((p - r * Real.cos 0) ^ 2 + (r * Real.s
   rcases abs_cases p with ⟨a, _⟩ | ⟨a, _⟩ <;> rcases abs_cases r with ⟨b, _⟩ | ⟨b, _⟩ <;> rcases abs_cases (p - r) with ⟨c, _⟩ | ⟨c, _⟩ <;> rcases abs_cases (p + r) with ⟨d, _⟩ | ⟨d, _⟩ <;>
     rw [a, b, c, d] <;> first | (rw [max_eq_left (by linarith)]; linarith) | (rw [max_eq_right (by linarith)]; linarith)
 
-/-- A right angle has the lowest: twice `√(p² + r²)` below. -/
+/-- At a right angle the two levels lie together `2√(p² + r²)` below. -/
 theorem at_right_angle (p r : ℝ) : Real.sqrt ((p - r * Real.cos (Real.pi / 2)) ^ 2 + (r * Real.sin (Real.pi / 2)) ^ 2) + Real.sqrt ((p + r * Real.cos (Real.pi / 2)) ^ 2 + (r * Real.sin (Real.pi / 2)) ^ 2) = 2 * Real.sqrt (p ^ 2 + r ^ 2) := by
   rw [Real.cos_pi_div_two, Real.sin_pi_div_two, mul_zero, sub_zero, add_zero, mul_one]; ring
 
