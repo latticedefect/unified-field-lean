@@ -61,7 +61,8 @@ SECTIONS = [
     ]),
     ('objects', 'Objects, drawn', 'The things the theorems are about, computed from their definitions.', [
         ('physics.html', 'The hole of a prime', 'picture', 'Each prime as a spinning black hole: its horizons, its temperature, and the band where the critical strip sits.'),
-        ('kerr.html', 'The Kerr factor', 'picture', 'The Gamma factor of ζ on the critical line and its throat: the throat at every rank, over the 24 lattices of rank 24 with Leech its minimum, Siegel–Weil, and the Galois side of Δ.'),
+        ('kerr.html', 'The throat', 'picture', 'Stretch a bell curve and ask what is left of it. Told as a story: the answer is made of the factor that stands beside ζ on Riemann’s line, over the 24 grids of dimension 24 it is lowest for Leech, and in the plane it is what matter keeps in one step at a prime.'),
+        ('kerrbench.html', 'The throat’s workbench', 'picture', 'The Kerr factor Γ(¼ + it/2) with all its instruments: the spiral, the whole numbers as arrows, the throat at every rank, over the 24 lattices of rank 24, Siegel–Weil, and the Galois side of Δ.'),
         ('flow.html', 'Flip, flow, triangles', 'picture', 'The flip X ↦ p/X, told as a story. One is a mirror. Two are a turn or a stretch. On a network, what the flow leaves is light. Three make a table, and its star turns at E₈ and stretches at E₁₀.'),
         ('torus.html', 'Holes, tori and ζ', 'picture', 'A hole’s two ends glued into a doughnut, told as a story. The miss of a curve is its twist, every prime gets a place on the table with three mirrors, and the field of gluons on a torus gives back Riemann’s zeta.'),
         ('geometry.html', 'Groups and geometry', 'picture', 'ℤ², ℤ⁴ and E₈ as spectra, and walks, throats and Wilson loops drawn from the Lean definitions.'),
