@@ -7345,3 +7345,9 @@ The search Tom asked for, by the objects, found the same things under other name
   Kramers–Wannier over the 64 classes (`Z2Vacua`), and the `ℤ₃` self-dual weight (`DiagonalBisector.selfDual_three`).
 
 On the amplituhedron page: a paragraph in §"The duality of SU(2)".
+
+### 10.362 The 29th: phases meeting, a negative
+
+Tom: "Test whether light's lattice has a corner that singles out one strength". Join 381, `RH.SpinSlip.Corner`, 8 theorems, standard axioms. The lattice has a corner, measured outside the tree at `β = 1.0111`. But the partition function does not see which charge the weight looks at (`same_sum`), and the strength does, as `n²` (`stiffness`). So one corner has all the strengths `n² βc` (`same_corner`), and with the electron's own charge counted in the lattice's units they come near every number (`near_any`). In size it is `12.7`, against about `105` needed at Planck's energy.
+
+**What it says.** A corner fixes the strength of a unit of charge and leaves open what the unit is.

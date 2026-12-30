@@ -11669,3 +11669,23 @@ Not checked by a second reader.
 - At weak coupling `zHard_tendsto` sends `Z̄_hard → 0`, so the inequality is strict there.
 
 **What is open.** The six-dimensional positivity `DZ ≥ 0` that Tom's lock asks.
+
+## 381. A corner of light's lattice does not single out one strength, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes.* Tom: "Phases meeting", "Test whether light's lattice has a corner that singles out one strength; no value promised". Lean: `Vendor/Whole/Dec29/SpinSlip/Corner.lean`, `RH.SpinSlip`, 8 theorems, standard axioms. **The test is negative.**
+
+**What was there**, used by name. `RH.RunningElectron.Answers`, `smooth_selects_nothing` (`Dec26/ScratchAlpha/Selects.lean`), where a corner was named as one of the two things that can select a coupling. Join 379: the value at rest is the strength at a cut and the sea's share.
+
+**From outside, not proved here.** Four-dimensional compact U(1) with Wilson's weight has a transition at `β = 1.0111331(21)` with a jump of `0.026721(59)` in the mean plaquette (Arnold, Bunk, Lippert, Schilling, hep-lat/0210010), read as first order; Lang and Neuhaus had disputed the order (hep-lat/9311030). For sharper weights a first-order transition is claimed proved in the abstract of van Enter and Shlosman (cond-mat/0306362).
+
+**In Lean.**
+- **`same_sum`**: for any finite lattice and any `n ≠ 0`, `∫ e^{β Σ cos nθ_p} = ∫ e^{β Σ cos θ_p}`, because `θ ↦ nθ` keeps the measure of the links. `same_limit`: so the free energy without end is the same function.
+- **`stiffness`**, **`corner_strengths`**, **`same_corner`**: the strength `1/e²` is `n² β`, so one corner has the strengths `n² βc`, all different.
+- **`near_any`**: `4π(n/k)² βc` comes within any `ε` of any positive number.
+- **`finite_selects_nothing`**: a finite lattice is smooth and selects nothing.
+
+**In numbers, outside Lean.** At the corner `1/α = 4πβc = 12.7`, and about `5` seen from afar (`0.20 ± 0.015` for `α`, as quoted in hep-ph/9607278). About `105` is needed at Planck's energy: a factor `8`, or `21`. `n = 2, 3` give `51`, `114`. Light is far inside its free phase.
+
+**What it teaches.** A corner fixes the strength of one unit of charge, and does not say what one unit is. Bennett and Nielsen's `137 ± 9` rests on the number of copies of light, which stands in the place of `n/k`.
+
+**Triviality, and what it does not say.** `same_sum` is the invariance of Haar measure. It does not touch corners of other groups, or of light with matter, where the unit of charge is given by the matter: there a corner could select, and none of it is here.
