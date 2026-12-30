@@ -375,6 +375,14 @@ Monic `f` over `𝔽_q` with `f` and `f + 1` both irreducible, counted exactly. 
 (`RH.TwinPrime.Quartic.sixteen_card_twin_quartic`). The parity of the number of factors is a character of the discriminant (`RH.TwinPrime.pellet`), which has no
 counterpart known for whole numbers. Computed, not proved: the Jacobi sums' term is `a² − 2q` with `a` the trace of `y² = x³ + 16`.
 
+**The parity input** (join 527, `RH.TwinPrime`, `ParityInput.lean`). Over `𝔽_q[t]`, `q` odd, `μ(X² + bX + c) = χ(b² − 4c)` (`polyMoebius_quad`) and
+Jacobsthal's sum is `−1` at every nonzero shift (`jacobsthal_shift`), so for every `h ≠ 0` the `q²` monic quadratics have `Σ μ(f) μ(f + h) = −q`
+(`chowla_quadratic`): two-point Chowla in degree 2, the parity correlation `−1/q`. Over `ℤ`, for squarefree `N` and `d ∣ N`, `μ(N/d) = μ(N) μ(d)`
+(`moebius_fricke`): the Möbius vector of a level's holes is an eigenvector of Fricke's swap with eigenvalue `μ(N)` (`level_fricke_moebius`), its weighted
+trace is `(1 + μ(N)) Σ μ(d) d` (`holes_moebius_trace`), and for odd `n` the twin sign `μ(n) μ(n + 2)` is `μ((n + 1)² − 1)`, the sign at the twin level
+(`twin_parity_level`). `TwinParityZ`, `(1/x) Σ_{m<x} μ(m² − 1) → 0`, is stated, not assumed: it is the parity input itself. Computed, not Lean:
+`Σ_{m ≤ x} μ(m² − 1)` is `−31, −17, 95, −383, 109, −992` at `x = 10³, …, 10⁸`, below `√x` throughout.
+
 Open: degree 4 for `q ≡ 1 mod 4`; and twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`), of which only `6 ∣ p + 1` past `(3, 5)` is proved
 here (`six_dvd_succ_of_twin`).
 

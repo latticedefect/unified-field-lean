@@ -72,7 +72,9 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
    (`RH.HawkingRungs.zero_rest_hole`). It holds whether or not `½ + iγ` is a zero.
    And the zeros are exactly the tones of the space of lattices: the Lax–Phillips system of the modular surface, built from the
    waves entering and leaving its cusp, has the eigenvalues `ρ/2 − ½` and no others, so the Riemann hypothesis is that it rings
-   down at the one rate `e^{−τ/4}` (`RH.WaveSystem.surface_isEigen_iff_zeta`, `surface_rh_iff_vertical`). A pair of primes reads as
+   down at the one rate `e^{−τ/4}` (`RH.WaveSystem.surface_isEigen_iff_zeta`, `surface_rh_iff_vertical`). Its rate `−¼` is half the inner-horizon depth of
+   the photon rung's Kerr hole, `Re μ = (r₋ − M)/2` (`RH.WaveSystem.surface_spectrum_inner_depth`), and the 167 network opened into Serre's ray
+   has the same theorem, with its echo in place of the scattering function (`RH.WaveSystem.TrackJ2.modularSpectrum_167`). A pair of primes reads as
    a hole of the same kind with its horizons on the primes, past the edge, while the codes' holes sit on it (`RH.TwinLink.pair_hole_factor`,
    `golay_twist_hole`).
 

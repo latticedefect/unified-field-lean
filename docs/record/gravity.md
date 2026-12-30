@@ -366,7 +366,11 @@ prime level has the vacuum alone (`prime_level_one_hole`). Every whole number is
 `667 = 23 · 29`, `at_167`), and the four holes of the rank-8 genus are the level holes of `p⁶` (`e8_holes_are_level_holes`). The vacuum is the tree's rung
 hole of `D = N + 1`, with touch `½ log N` (`vacuum_is_rung_hole`); every hole's trace is `2√(de) cosh(½ log(e/d))` (`hole_touch`), so `2σ(N)` is `√N` times
 the sum of its holes' `cosh` of touch (`level_sigma_touch`); and the swap of a hole's two horizons is Frobenius on the pair and Fricke's involution of the
-level (`level_swap`).
+level (`level_swap`). At the level `(m − r)(m + r)` the vacuum's mass is the pair's mass squared less
+`(r² − 1)/4` (`vacuum_vs_pair`), so the vacuum weighs the square of the pair exactly at twin primes (`RH.TwinLink.twin_iff_vacuum_is_pair_sq`). At a twin
+pair the pair's mass is `(p + 1)/2`, twice it free light's value at `p`, and four times the vacuum's mass is the twin square `p(p + 2) + 1`
+(`twin_level_holes`); at `(11, 13)` the masses `6` and `36` count the twelve pentagon and twelve pentagram steps of shell 55 and the
+`17,280 = 120 · 4 · 36` icosians of squared length 11 (`eleven_thirteen_holes`). `whole_chain` states every chain of the folder together (join 517).
 
 **Every pair of primes, and not only twins** (join 453, `RH.TwinLink.rung_chain`). Primes `m ∓ h` stand `h²` below the square of their middle (`rung_square`), and
 for every table wave `b(m − h) b(m + h) = b(m² − h²)` (`wave_rung_link`). The first term of Kuznetsov's formula meets the pair within `πh⁴/m³` below the phase

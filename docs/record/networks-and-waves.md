@@ -368,8 +368,24 @@ eigenvalues are exactly `ρ/2 − ½` over the nontrivial zeros `ρ` of `ζ` (`s
 (`TrackH1.exists_isEigen_hardy`), and the Riemann hypothesis is equivalent to all of them lying on `Re μ = −¼`, every mode dying like `e^{−τ/4}`
 (`surface_rh_iff_vertical`, `surface_rh_iff_decay`). The open statement `laxPhillips_modular_exists` of the scattering file of 1 November is now a theorem, word for word.
 
-Open: the Laplacian as a self-adjoint operator on all of `H_c`; the completeness of the resonance vectors in what is left (not needed for the spectrum); and the even cusp
-forms.
+**The three roads to `ρ/2 − ½`, one operator** (`RH.WaveSystem`, `Wired.lean`). The lattice generator's resonances are exactly the surface's eigenvalues shifted by `½`,
+and each eigenvalue `μ` is an eigenmode `e^{μt}` of the lattice model's semigroup (`surface_isEigen_iff_res`, `surface_eigen_lattice_mode`, `lattice_mode_surface`), which
+closes that model's "not here". Every eigenvalue has `Re μ = (r₋ − M)/2` for the photon rung's Kerr hole, so the inner-horizon identity of `KerrComplexTime` is about an
+operator (`surface_spectrum_inner_depth`, `resonances_inner_horizon`). The resonance vectors have the Cauchy kernel `(1 − ρ/2 − ρ̄′/2)⁻¹` as Gram matrix and no two are
+orthogonal (`inner_resVec`, `inner_resVec_ne_zero`), while the lattice model's are: it has the right spectrum and the wrong geometry. The diagonal of the Maass–Selberg
+kernel is nonnegative at every height `T ≥ 1` outright (`msKernel_self_re_nonneg`).
+
+**Every wave dies, and the even cusp forms split** (Track J1, `EvenCoeff`). In the surface's Lax–Phillips space `‖Z(τ)x‖²` is the outgoing profile still beyond `−τ`, so
+it decreases to `0` and every eigenvalue has `Re μ < 0` from leakage alone (`RH.WaveSystem.TrackJ1.norm_Z_sq`, `tendsto_Z`, `isEigen_re_neg`). The point-pair smoothing
+passes the constant term through and keeps the even cusp forms (`ct_op`, `KopE_mem_cusp`); with Wirtinger's bound above `y = 1` its square is compact there
+(`tail_cusp`, `PopC_compact`), so the even cusp part is the closed span of finite-dimensional eigenspaces of smooth even automorphic functions
+(`cusp_eigenspaces_dense`, `finiteDimensional_eigenspace_KopC`, `smooth_of_eigen`). Their Fourier coefficients are square-integrable beyond `y = 1`, so `EvenCoeffL2`,
+the field `NoEscape` named on 25 December, holds for them, and they are symmetric waves (`RH.WaveSystem.EvenCoeff.evenCoeffL2_eigen`, `evenCoeffL2_psiE`,
+`symWave_eigen`).
+
+Open: the Laplacian as a self-adjoint operator on all of `H_c`; the completeness of the resonance vectors in what is left (not needed for the spectrum; with the Cauchy
+Gram matrix it would give a similarity to the lattice model, not a unitary equivalence); and, for the even cusp forms, that a nonzero one exists (a Weyl law or a trace
+formula) and their Laplace equation and Hecke relations.
 
 ## The open end: echoes, Serre's ray and the 167 network opened at a loop
 
@@ -418,6 +434,14 @@ to hop (`to167_hop`); the Möbius ring is the Fibonacci matrix on its golden pla
 circle past the bound (`ihara_winding_sigma`, `ramanujan_iff_no_halfway`); at 167 every cusp mode jumps at `σ = ½` (`cusp_winding`) and the photon at `σ = 0` and `1`
 (`photon_walls`). No map takes `ζ` to the loop. The chain's Dedekind–Weber, Dehn–Niven and twelve-vertex closure were already proved:
 `RH.EisensteinTorus.hasSum_lattice`, `RH.TwinNode.tet_irrational`, `RH.TwistedNode.sky_nodes`.
+
+**Lax and Phillips for the 167 network with a cusp** (Track J2, `RH.WaveSystem.TrackJ2`). A discrete-time Lax–Phillips structure holds the surface, sampled in time,
+and the graph alike (`surfaceZ_isEigenZ`). With one loop of the class `12` opened into Serre's ray, the compressed wave operator in the ray's translation
+representation is the truncated shift, and its eigenvalues are exactly the zeros of the network's echo `−D(z⁻¹)/D(z)` inside the disc (`modularSpectrum_167`,
+`echo_model`): the theorem of the modular surface, with the echo in place of `φ`. The photon at `z = 1/√2` is a pole and imposes one constraint,
+`Σ_j 2^{−j/2} g(−1 − j) = 0`, the discrete `∫ g e^{u/2} = 0` (`photon_pole_167`, `photon_constraint_167`, `photon_not_eigen_167`); the golden pair cancels out of the
+echo and is never an eigenvalue (`golden_points_167`, `golden_not_eigen_167`); every nonzero eigenvalue solves the secular equation (`secular_of_isEigenZ_167`); and
+the ray alone has none (`ray_no_eigen`). `dim K = 25` at the cell `12` is a Sage count, not a theorem.
 
 ## Classical theorems first proved in Lean here
 

@@ -546,7 +546,11 @@ corner translates of a fine pattern of signs all block to one coarse pattern, th
 (`twisted_big_le_small`); the step maps a twist to itself only for no twist and for 't Hooft's twist at the place `(0, 0)` (`dblT_eq_self_iff`,
 `hooft_big_le_small`). Both bounds go the same way, so they do not bound the ratio of the twisted to the plain box: the big box's ratio is at least the small
 box's exactly when the twisted box gives up no more heat than the plain one, `twLoss ≤ loss` (`twRatio_step`, `twRatio_ge_iff`), and that reverse comparison
-on the flux sector is open.
+on the flux sector is open. At Wilson's weight the twisted box is the tree's own twisted trace, on every box and for every plane
+through time, and `seamZ` on the cube (join 519, `RH.TwistJoin.boxWTw_wilson`, `boxWTw_wilson_cube`). Split into its sectors, bond moving lowers the no-flux
+sector from the big box to the small one with no hypothesis (`noFluxW_big_le_small`, `noFluxZ_big_le_small`), and on the flux sector the inequality is exactly
+the heat inequality: it holds iff the twisted box gives up no more than the plain box (`fluxW_big_le_small_iff`), iff the flux fraction of Wilson's theory at
+period `2L₀` is at most that of the blocked weight at `L₀` (`fluxFrac_step_iff`). Twists in several planes (FluxThree's eight sectors) are not joined.
 
 ## A twist on the wall of a block loses a fixed amount at each of the first `½ log₂ β` doublings, and light does not lose it
 
