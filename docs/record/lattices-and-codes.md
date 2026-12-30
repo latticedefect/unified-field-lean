@@ -521,7 +521,7 @@ is `Σ #T(n) n^{−s} = 120 ζ_K(s − 1) Σ σ*₂(n) n^{−s}`, with Mathlib's
 (`lseries_icosians`, `lseries_icosians_zeta`). The second factor is `ζ(s) ζ(s − 2)/ζ(2s − 2)` (`lseries_unitarySq`, joins record
 473: `n` on the squares convolved with `σ*₂` is `σ₂ = ζ ⋆ id²`, prime by prime the identity of the inert primes, and the squares give
 `ζ(2s − 2)`), so for `Re s > 3` the icosian series is `120 ζ(s) ζ(s − 1) ζ(s − 2) L(s − 1, χ₅)/ζ(2s − 2)`
-(`lseries_icosians_euler_zeta`).
+(`lseries_icosians_euler`, `lseries_icosians_euler_zeta`).
 
 The count holds at every totally positive `ν ∈ ℤ[φ]`, not only at `n` and `(2 + φ) n` (joins record 484): `#T(ν) = 120 σ_K(ν)`, where
 `σ_K(ν)` is the sum of the norms of the ideal divisors of `(ν)` in the golden ring of integers, built from Mathlib's ideal

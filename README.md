@@ -155,7 +155,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
 22. **The spectrum of the modular surface, its even part.** The square-integrable functions are the constants, those with no constant term, and one copy of `L²(ℝ₊)` on
    which the Laplacian is multiplication by `¼ + t²`, through the Eisenstein series on `Re s = ½` (`RH.WaveSystem.continuous_spectrum`; the Laplacian on a dense
    family). On that copy the wave equation `u″ = −(Δ − ¼)u` is solved by a unitary group that carries a profile along the cusp, and keeps its energy
-   (`RH.WaveSystem.TrackF1.wave_equation`, `dAlembert`, `energy_norm`). It is the continuous half of Roelcke and Selberg's theorem.
+   (`RH.WaveSystem.TrackF1.wave_equation`, `dAlembert`, `energy_norm`). In its energy space the group is a plain shift on a line, in one picture for what comes in along
+   the cusp and in another for what goes out, and what comes in goes out changed by the factor `φ(½ + it)`, `φ(s) = ξ(2s − 1)/ξ(2s)`, and by nothing else
+   (`RH.WaveSystem.TrackF2.transRep_wave`, `inRep_inData`, `outRep_inData`). It is the continuous half of Roelcke and Selberg's theorem, with Lax and Phillips' wave on it.
 
 ### Minor milestones
 
@@ -268,7 +270,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      `σ_K(ν) = ∏ (1 + N𝔭 + ⋯ + N𝔭^e)` over the prime ideals of `(ν)` in `K = ℚ(√5)`: `120 (Nπ + 1)` at a prime `π`. So every shell of `E₈` is a sum of golden divisor
      sums, `2σ₃(n) = Σ σ_K(n + bφ)` over the totally positive `n + bφ` (`RH.GoldenLadder.count_tp`, `e8_shell_golden`, `RH.IcosianPrimes.every_prime`). On the shell of
      squared length `2F_{2m}`, `m ≥ 1`, the vectors whose Galois conjugate, as an icosian, has squared length below `1/φ` are counted too: 17,280 at `m = 5`
-     (`odd_rung_all`, `even_rung_all`). At the whole numbers the counts have the Dirichlet series `120 ζ(s) ζ(s − 2) ζ_K(s − 1)/ζ(2s − 2)` (`lseries_icosians_euler`).
+     (`odd_rung_all`, `even_rung_all`). Over the ideals of `K` the counts have the Dirichlet series `120 ζ_K(s) ζ_K(s − 1)` (`lseries_icosian_ideals`).
    - `E₈`'s Coxeter element, which has order 30, is `x ↦ ζ x ω` on the icosians after a change of simple roots: a fifth turn `ζ` on the left and the Hurwitz sixth
      turn `ω` on the right (`RH.TwinLink.coxeter_is_turn`, `coxeter_thirty`). Every one of the twelve icosians that turn by 72° is such a `ζ` (`twelve_frames`).
    - Cohn's theorem of 1964: the only square Fibonacci numbers are 0, 1 and 144, at every index; the only square Lucas numbers are 1 and 4

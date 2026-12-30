@@ -345,7 +345,14 @@ Laplacian of the dense family is multiplication by `¼ + t²` (`RH.WaveSystem.co
 profile along the cusp, half of it up and half down, as d'Alembert's formula does on a string (`dAlembert`). For data in the dense family `u″ = −(Δ − ¼)u` (`wave_equation`), and
 the energy does not change (`energy_norm`). On the series themselves the constant part goes with `cosh(τ/2)` (`dAlembert_pseis`), so `H_c` is where the motion is unitary.
 
-Open: the Laplacian as a self-adjoint operator on all of `H_c`; and the group as a translation on the whole line, which is Lax and Phillips' form of it, with the scattering read there.
+**The same group as a shift.** On the energy space of that equation the group is translation on `L²(ℝ)` by exactly `τ` (`RH.WaveSystem.TrackF2.transRep_wave`), and the norm there is
+the conserved energy `Re⟪u₀, Δu₀⟫ − ¼‖u₀‖² + ‖v₀‖²` (`norm_sq_energyData`). There are two such pictures, each a translation. In the incoming one a wave that comes down the cusp is its
+own profile, reflected (`inRep_inData`), and in the outgoing one a wave that goes up is its own profile (`outRep_outData`), with the support where the data sits (`inRep_mem_Dm`,
+`outRep_mem_Dp`). What comes in goes out as `𝓕⁻¹ φ(½ + i·) 𝓕` of its profile (`outRep_inData`), and that operator commutes with every shift (`scat_transl`). The two pictures are
+defined with `φ` between them (`outRep_eq_scat`); that they are the right ones is what the two statements on the cusp's own waves say.
+
+Open: the Laplacian as a self-adjoint operator on all of `H_c`; the incoming and outgoing waves as closed spaces at right angles; and what is left between them, on which Lax and
+Phillips read the zeros of `ζ`.
 
 ## The open end: echoes, Serre's ray and the 167 network opened at a loop
 

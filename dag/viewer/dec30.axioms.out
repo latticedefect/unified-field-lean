@@ -12,6 +12,7 @@
 -- module Vendor/Whole/Dec30/GoldenLadder/EveryElement.lean c64a4f9243b00a87
 -- module Vendor/Whole/Dec30/GoldenLadder/EveryNorm.lean 1511fc71684b53e0
 -- module Vendor/Whole/Dec30/GoldenLadder/EverySplit.lean 1d66c6c267f5a2f7
+-- module Vendor/Whole/Dec30/GoldenLadder/GoldenZetaIdeals.lean 2687026ea2f52740
 -- module Vendor/Whole/Dec30/GoldenLadder/InertTwo.lean 7486c2387828a04f
 -- module Vendor/Whole/Dec30/GoldenLadder/RungNine.lean 1f0ade36eda19d05
 -- module Vendor/Whole/Dec30/GoldenLadder/UnitarySquares.lean 70c9997b22aa6eff
@@ -47,6 +48,7 @@
 -- module Vendor/Whole/Dec30/TwinLink/CoxeterThirty.lean d95177885a82fd04
 -- module Vendor/Whole/Dec30/TwinLink/EveryPrimeTwin.lean 61432dec1ba5c386
 -- module Vendor/Whole/Dec30/TwinLink/FifthOrbit.lean fc6a9b32ffa812ea
+-- module Vendor/Whole/Dec30/TwinLink/FrameDecagons.lean e2d8e29b40a04c35
 -- module Vendor/Whole/Dec30/TwinLink/NormPi.lean 02ec12f12994e492
 -- module Vendor/Whole/Dec30/TwinLink/OneChain.lean 3268394455d7ceaf
 -- module Vendor/Whole/Dec30/TwinLink/PentagramTurn.lean 37e2aec75b4fe239
@@ -69,6 +71,8 @@
 -- module Vendor/Whole/Dec30/WaveSystem/TrackF1/Energy.lean 711b8fa32e711f17
 -- module Vendor/Whole/Dec30/WaveSystem/TrackF1/HalfWave.lean ae94a0b6a9766a2e
 -- module Vendor/Whole/Dec30/WaveSystem/TrackF1/WaveEq.lean cd646c647ef511f2
+-- module Vendor/Whole/Dec30/WaveSystem/TrackF2/Incoming.lean db55afdb6cc0ac50
+-- module Vendor/Whole/Dec30/WaveSystem/TrackF2/TransRep.lean 9fef6d7927d5f174
 -- module Vendor/Whole/Dec30/WindowAverage/CurvedPhase.lean 1ce8746eb6409400
 -- module Vendor/Whole/Dec30/WindowAverage/FrobeniusWindow.lean d71fac46c3b4e446
 -- module Vendor/Whole/Dec30/WindowAverage/WickWindow.lean 72f9a3b6eedd10d4
@@ -212,4 +216,7 @@
 'RH.SwapGrowth.long_doubling2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.full_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.price_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 9568 MB, largest Lean process 10568 MB, 43 s compiling, done
+'RH.TwinLink.twelve_decagons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF2.transRep_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF2.outRep_inData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.lseries_icosian_ideals' depends on axioms: [propext, Classical.choice, Quot.sound]
