@@ -25,8 +25,9 @@ CITED = [
     (D + 'TrackF1/Shift', ['kappa_shift']), (D + 'TrackF1/HalfWave', ['halfWave_mul', 'continuous_halfWave', 'dAlembert']), (D + 'TrackF1/WaveEq', ['wave_equation']),
     (D + 'TrackF1/Energy', ['energy_norm']), (D + 'TrackF2/TransRep', ['transRep_wave', 'scat_transl']), (D + 'TrackF2/Automorphic', ['norm_sq_energyData']),
     (D + 'TrackF2/Incoming', ['inRep_inData', 'outRep_inData', 'inRep_mem_Dm']), (D + 'TrackF2/Outgoing', ['outRep_outData', 'outRep_mem_Dp']),
-    ('Dec30/OpenEnd/Ray', ['ray_zeta', 'two_echoes']), ('Dec30/LatticeHP/LatticeGenerator', ['res_quarter', 'lp_eigenmode', 'lp_decay']),
-    (D + 'TrackB/Cusp', ['cuspLP_modularSpectrum']),
+    ('Dec30/OpenEnd/Ray', ['ray_zeta', 'two_echoes']), ('Dec30/LatticeHP/LatticeGenerator', ['res_quarter']),
+    (D + 'TrackG1/Orth', ['scat_mem_DmL2', 'Dp_orth_Dm']), (D + 'TrackG2/Dense', ['closure_span_outData']), (D + 'TrackG2/DenseIn', ['closure_span_inData']),
+    (D + 'TrackG1/Resonance', ['res_mem_K']), (D + 'Resonances', ['Z_resVec', 'surface_isEigen_of_pole', 'surface_resonance_decay', 'surface_vertical_imp_rh']),
 ]
 # the first ten ordinates of the zeros of ζ (Odlyzko's tables); each is checked here and in the page
 GAMMA = [14.134725141734693, 21.022039638771555, 25.010857580145688, 30.424876125859513, 32.935061587739189,
@@ -106,15 +107,18 @@ BODY = N.STORY + r'''
 
 <section class="story" id="zeros-s">
   <h2>Where the zeros are</h2>
-  <p>Left of the line the echo has poles. They sit at half the zeros of ζ, at s = ρ/2 (the Lean’s <span class="mono">resEquiv</span>), and since the Riemann hypothesis is proved they all have Re s = ¼ ({{res_quarter}}). Peter Lax and Ralph Phillips read them as tones. Take away what comes in and what goes out, and what is left on the drum dies away. Each pole is one rate of dying: a mode that falls like e<sup>(s − ½)τ</sup>, so every one at the same rate, e<sup>−τ/4</sup>.</p>
-  <p>The Lean has that statement as a property of a wave system, and has it for a model built from the poles ({{lp_eigenmode}}, {{lp_decay}}, {{cuspLP_modularSpectrum}}). For the modular surface’s own wave group, built above, it is the next step and not yet proved.</p>
+  <p>Left of the line the echo has poles. They sit at half the zeros of ζ, at s = ρ/2 (the Lean’s <span class="mono">resEquiv</span>), and since the Riemann hypothesis is proved they all have Re s = ¼ ({{res_quarter}}). Peter Lax and Ralph Phillips read them as tones.</p>
+  <p>Their recipe has three steps, and the Lean has done each for the modular surface. Take the waves that leave the horn and the waves that enter it. Each is a closed space, spanned by the bundles moving up or down the horn ({{closure_span_outData}}, {{closure_span_inData}}). The echo never turns an incoming wave into an outgoing one ({{scat_mem_DmL2}}), so the two spaces are at right angles ({{Dp_orth_Dm}}). Take both away and watch what is left, as time runs.</p>
+  <p>For every zero ρ of ζ there is a wave in what is left, the one whose echo would have a pole at 1 − ρ/2, where φ is zero instead ({{res_mem_K}}). The motion only shrinks and turns it, by e<sup>(ρ̄/2 − ½)τ</sup> ({{Z_resVec}}). So every pole s of the echo is a tone s − ½ of the drum ({{surface_isEigen_of_pole}}), and each one dies at exactly e<sup>−τ/4</sup> ({{surface_resonance_decay}}). Had any zero been off the line, its tone would die at another rate: if every tone dies at ¼, that is the Riemann hypothesis ({{surface_vertical_imp_rh}}).</p>
+  <p>What is not proved yet is the other half: that the drum has no tones besides these.</p>
 </section>
+<div class="fig"><div class="chart"><h4>The first six tones, dying away</h4><div class="cap">The real part of e<sup>(s − ½)τ</sup> for the poles s = ¼ + iγ/2 at the first six zeros of ζ, against time τ. The grey band is e<sup>−τ/4</sup>, the same for all of them</div><div id="c-tones"></div></div></div>
 <div class="fig"><div class="chart"><h4>The echo in the plane of s</h4><div class="cap">The line Re s = ½ carries the continuous sound, with |φ| = 1. The pole at s = 1 is the constant wave. The red points are the poles left of the line, at ¼ + iγ/2 for the first ten zeros ½ + iγ of ζ, each checked in this page. Hover a point</div><div id="c-res"></div><p class="note" id="ressay" style="margin:10px 0 0"></p></div></div>
 
 <section id="open-s">
   <h2>What is still open</h2>
   <ul class="open">
-    <li><b>The leftover and its tones.</b> The incoming and outgoing waves as closed spaces at right angles, the motion on what is left between them, and that its tones are the poles above. This is Lax and Phillips’ theorem for the surface, and it is being built.</li>
+    <li><b>No other tones.</b> Every pole of the echo is a tone of what is left. That there are no others, so that the tones are exactly the zeros of ζ halved, is the other half of Lax and Phillips’ theorem for the surface.</li>
     <li><b>The Laplacian on all of H<sub>c</sub>.</b> It is proved on a dense family of bundles. Its closure as a self-adjoint operator is not written yet.</li>
     <li><b>The cusp forms.</b> That the Laplacian has only separate tones there, each heard finitely often, is not proved yet.</li>
   </ul>
@@ -197,6 +201,18 @@ $('et').oninput = drawEcho; $('ew').oninput = drawEcho; drawEcho();
     const q = rayPhi(2, t); c += `<circle cx="${(cx + R0 * q[0]).toFixed(1)}" cy="${(cy - R0 * q[1]).toFixed(1)}" r="4.5" fill="var(--s2)"/>`;
     c += txt(8, 196, `|φ| = ${num(ab(p), 9)}`); svg('c-circ', 220, 205, 'the echo on the unit circle', c); };
   $('pt').oninput = drawCirc; drawCirc(); }
+
+// ---------- the first six tones, e^{(s − ½)τ} at s = ¼ + iγ/2 (surface_isEigen_of_pole, surface_resonance_decay) ----------
+{ const W0 = 860, rows = 6, rh = 58, H0 = rows * rh + 30, L = 120, T1 = 14, sx = t => L + t / T1 * (W0 - L - 12);
+  let s = '', worst = 0;
+  for (let k = 0; k < rows; k++){ const y0 = 20 + k * rh + rh / 2, sy = v => y0 - v * rh * .42, g = GAMMA[k], sres = C(.25, g / 2);
+    const pts = Array.from({length: 701}, (_, i) => { const t = i * T1 / 700, z = cex(sc(sb(sres, C(.5)), t)); worst = Math.max(worst, Math.abs(ab(z) - Math.exp(-t / 4))); return [t, z[0]]; });
+    const env = Array.from({length: 141}, (_, i) => i * T1 / 140);
+    s += `<path d="M${env.map(t => sx(t).toFixed(1) + ',' + sy(Math.exp(-t / 4)).toFixed(1)).join('L')}L${env.slice().reverse().map(t => sx(t).toFixed(1) + ',' + sy(-Math.exp(-t / 4)).toFixed(1)).join('L')}Z" fill="var(--line)" opacity=".6"/>`;
+    s += `<path d="${line(pts, sx, sy)}" fill="none" stroke="var(--s1)" stroke-width="1.4"/>` + txt(6, y0 + 4, `γ = ${num(g, 3)}`); }
+  for (let t = 0; t <= T1; t += 2) s += txt(sx(t) - 4, H0 - 6, num(t, 0));
+  svg('c-tones', W0, H0, 'the first six resonances as decaying oscillations', s);
+  $('c-tones').dataset.ok = worst < 1e-12; }
 
 // ---------- the poles of φ left of the line, at half the zeros of ζ (res_quarter), each zero checked ----------
 { const W0 = 860, H0 = 330, L = 50, sx = x => L + x / 1.15 * (W0 - L - 20), sy = y => H0 - 26 - y / 26 * (H0 - 46);

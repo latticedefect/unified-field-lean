@@ -158,7 +158,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    family). On that copy the wave equation `u″ = −(Δ − ¼)u` is solved by a unitary group that carries a profile along the cusp, and keeps its energy
    (`RH.WaveSystem.TrackF1.wave_equation`, `dAlembert`, `energy_norm`). In its energy space the group is a plain shift on a line, in one picture for what comes in along
    the cusp and in another for what goes out, and what comes in goes out changed by the factor `φ(½ + it)`, `φ(s) = ξ(2s − 1)/ξ(2s)`, and by nothing else
-   (`RH.WaveSystem.TrackF2.transRep_wave`, `inRep_inData`, `outRep_inData`). It is the continuous half of Roelcke and Selberg's theorem, with Lax and Phillips' wave on it.
+   (`RH.WaveSystem.TrackF2.transRep_wave`, `inRep_inData`, `outRep_inData`). Built from the cusp waves alone, its Lax–Phillips system has every pole of `φ` left of
+   the line, half a zero of `ζ`, as an eigenvalue `s − ½` of its semigroup, dying at `e^{−τ/4}`; that it has no other eigenvalues is open
+   (`RH.WaveSystem.surface_modularSpectrum_mpr`, `surface_resonance_decay`). It is the continuous half of Roelcke and Selberg's theorem, with Lax and Phillips' wave on it.
 
 ### Minor milestones
 
@@ -256,6 +258,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - The 196560 shortest vectors of the Leech lattice are a spherical 11-design and not a 12-design (`RH.LeechDesigns.minQ_isDesign_iff`). On the shell
      `|v|² = 2m` the sums of `(a · v)¹²`, `a` isotropic, all vanish exactly when the coefficient of `q^m` in `Δ²` is zero (`isIsoDesign_twelve_iff`), and it
      is odd at every `m = 2k²` with `k` odd (`odd_d2Z_iff`).
+   - The linear-programming bound for energy (Cohn and Kumar): if `𝓕f ≥ 0` and `Re f(x) ≤ p(|x|)` off `0`, every periodic configuration of density `ρ` in `ℝ^d`
+     has energy per point at least `ρ 𝓕f(0) − f(0)` for the potential `p` (`RH.EnergyLP.energy_ge`).
    - The Klein quartic `x³y + y³z + z³x = 0` has `p + 1` points over `𝔽_p` at every prime `p ≢ 1 mod 7`, and `p + 1 + 3s` with `4p = s² + 7b²` at every
      prime `p ≡ 1 mod 7` (`RH.KleinCount.kleinCount_of_not_one`, `kleinCount_jacobi`).
    - A regular pentagon cut into four congruent connected parts: one part, the same turned by 144°, reflected, and both
@@ -263,6 +267,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      project's; that these motions cut the pentagon into four is dtq1997's, and a connected cut was found first at github.com/cat-state/pent.
    - Von Koch's theorem for every curve over `𝔽_q`: the least common multiple of the effective divisors of degree at most `n` has degree
      `Σ_{m ≤ n} (q^m + 1) + O(q^{n/2})` (`RH.FFAllCurves.lcmDegPlaces_bound`).
+   - The gap of the step at `ℓ` on the supersingular networks is at least `(√ℓ − 1)²` at every prime level, and that is its greatest lower bound over all levels
+     (`RH.ThesisCh9.gap_floor_isGLB`).
    - One eigenform for all primes: the supersingular networks' steps at any two primes `ℓ, ℓ' ≠ p` commute, at every prime level `p`; and when `X₀(p)`
      has genus at least one there is one vector of sum zero that is an eigenvector of all of them. Its eigenvalues `c_ℓ` are algebraic integers in one
      number field, real with `c_ℓ² ≤ 4ℓ`, so every zero of `1 − c_ℓ ℓ^{−s} + ℓ^{1−2s}` is on `Re s = ½` (`RH.BrandtCommute.ss_hecke_comm_every_level`,
@@ -272,9 +278,11 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      sums, `2σ₃(n) = Σ σ_K(n + bφ)` over the totally positive `n + bφ` (`RH.GoldenLadder.count_tp`, `e8_shell_golden`, `RH.IcosianPrimes.every_prime`). On the shell of
      squared length `2F_{2m}`, `m ≥ 1`, the vectors whose Galois conjugate, as an icosian, has squared length below `1/φ` are counted too: 17,280 at `m = 5`
      (`odd_rung_all`, `even_rung_all`). Over the ideals of `K` the counts have the Dirichlet series `120 ζ_K(s) ζ_K(s − 1)` (`lseries_icosian_ideals`).
-   - The zeta function of `ℚ(√5)` at 2 is `2π⁴/(75√5)`, and `L(2, χ₅) = 4π²/(25√5)` (`RH.GoldenLadder.dedekindZeta_two`, `LFunction_chi5_two`).
+   - The zeta function of `ℚ(√5)` at 2 is `2π⁴/(75√5)`, and `L(2, χ₅) = 4π²/(25√5)` (`RH.GoldenLadder.dedekindZeta_two`, `LFunction_chi5_two`). Over the ideals of
+     norm at most `X` the golden divisor sums add up to `(2π⁴ log φ/375) X²` asymptotically (`tendsto_sigma_partial`).
    - `E₈`'s Coxeter element, which has order 30, is `x ↦ ζ x ω` on the icosians after a change of simple roots: a fifth turn `ζ` on the left and the Hurwitz sixth
-     turn `ω` on the right (`RH.TwinLink.coxeter_is_turn`, `coxeter_thirty`). Every one of the twelve icosians that turn by 72° is such a `ζ` (`twelve_frames`).
+     turn `ω` on the right (`RH.TwinLink.coxeter_is_turn`, `coxeter_thirty`). Every one of the twelve icosians that turn by 72° is such a `ζ` (`twelve_frames`), and
+     every exponent of `E₈`, the `m < 30` prime to 30, is 1 or a prime (`exponents_prime`).
    - Cohn's theorem of 1964: the only square Fibonacci numbers are 0, 1 and 144, at every index; the only square Lucas numbers are 1 and 4
      (`RH.FibSquares.fib_isSquare_iff`, `lucas_isSquare_iff`).
    - Hecke angles at different primes are independent: for distinct primes `pⱼ` and integers `tⱼ` with `tⱼ² ≤ 4pⱼ^{mⱼ}` and `pⱼ^{mⱼ} ∤ tⱼ²`, the angles
@@ -380,7 +388,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - weights on the bonds from the shape of the network: Ollivier's curvature is `1/3` on the middle one of the three bonds that plane sees and `−1/3` on the outer
      two. After one step `h` of the Ricci flow, with the network in every site of a finite lattice and Dirac's hop between the sites, no energy on that plane is nearer
      to `−½ + h/6` than `2h/(3√5)`, for any weights that are the same both ways, and the bound is reached. That `γ⁵` is matched once, before the flow, is put in
-     (`RH.ThesisDirac.curvature_middle`, `curvature_outer`, `curvature_gap`, `curvature_gap_reached`);
+     (`RH.ThesisDirac.curvature_middle`, `curvature_outer`, `curvature_gap`, `curvature_gap_reached`). The gap stays with Wilson's term of the mass's sign and links in
+     any `U(n)`, at every spacing (`gap_in_every_field`);
    - on the rung `D = 4s > 2` of the fold ladder the boost share of the Kerr hole passes `½` exactly at `s = 1`, where the anti-de Sitter hole becomes the stable
      phase; and for `s ≥ ¼` the Polyakov loop's mass squared, `2√(4s − 1)(1 − s)`, is largest exactly at `s = ½` (`RH.HalfBoost.threshold_s`, `RH.ConfinedPeak.closed_form`, `peak`);
    - the pentagon's turn and the pentagram's: `|2 + e^{2πi/5}|² · |2 + e^{4πi/5}|² = 11`, and the icosians of squared length 11, one step of each kind and a unit,
@@ -413,6 +422,7 @@ the two tables of [Where it stands](#where-it-stands).
 | Tunnell's criterion for every squarefree `n` | the vanishing half of Tunnell's formula, which needs Waldspurger's formula (published, not in Lean) | `RH.CongruentNumber.TunnellVanishing` |
 | The Riemann hypothesis for `GL_n`, on OpenAI's pole theorem | the occurrence in cohomology: Harris–Taylor, Shin, Caraiani (published, not in Lean) | `RH.GLnPolarized.WeilRoots.InCohomology` |
 | Sato–Tate for the Hurwitz quaternion angles, and Deligne's bound for the forms of level 2 | the occurrence of the forms in cohomology, and nothing else: the Weil conjectures are discharged by AxiomMath's theorem (`RH.WeilWired.hurwitz_satoTate_of_occurrence`, `formsRamanujan_of_occurrence`) | `RH.HurwitzWeil.FormsInCohomology` |
+| Universal optimality of the Leech lattice among periodic configurations of density 1 in `ℝ²⁴`: least energy for every Gaussian, every mixture of them and every inverse power, and the least Epstein zeta function and partition function `Ẑ` among lattices of covolume 1 | Cohn, Kumar, Miller, Radchenko and Viazovska's Lemma 6.2 (published, not in Lean); the bound it feeds is proved here (`RH.EnergyLP.energy_ge`) | `RH.EnergyLP.CKMRVLemma62`, `RH.EnergyLP.leech_energy_le`, `RH.EnergyLP.twinZ_leech_le` |
 | Artin's primitive root conjecture | Hooley's argument of 1967; its hypothesis is proved here | `RH.FormalConjectures.hooleyHypothesis` |
 | One shtuka over ℚ at every rank | one input at rank 16, `CountCL`, which is the Hecke relation of one Siegel form, the Ikeda lift (`SchottkyEigen`); `DeligneDelta` is proved, in constantterm/gln (below) | `RH.GluedGenus.CountCL`, `RH.GLnGalois.rank16_of_gln`, `RH.EichlerProof.countCL_iff_schottkyEigen` |
 | The value of Mills' constant, `1.3063778838…` | an explicit constant in the square-root error of `θ` | `RH.PrimeErrors.theta_sharp` |

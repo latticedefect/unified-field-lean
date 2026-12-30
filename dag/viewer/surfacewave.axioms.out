@@ -5,6 +5,7 @@
 -- module Vendor/Whole/Dec30/WaveSystem/HalfPoint.lean c5c6b15aa044c40d
 -- module Vendor/Whole/Dec30/WaveSystem/PhiBound.lean 54f3bbe76d526b7c
 -- module Vendor/Whole/Dec30/WaveSystem/Plancherel.lean c810c30c6766bffd
+-- module Vendor/Whole/Dec30/WaveSystem/Resonances.lean 82d1a5b5e254345b
 -- module Vendor/Whole/Dec30/WaveSystem/TrackA/ConstantTerm.lean 9cfc9031d809341a
 -- module Vendor/Whole/Dec30/WaveSystem/TrackB/Cusp.lean 40ea61c6ba168c15
 -- module Vendor/Whole/Dec30/WaveSystem/TrackC2/Realisation.lean d141ba4ef9870137
@@ -21,6 +22,10 @@
 -- module Vendor/Whole/Dec30/WaveSystem/TrackF2/Incoming.lean db55afdb6cc0ac50
 -- module Vendor/Whole/Dec30/WaveSystem/TrackF2/Outgoing.lean 69503e306b74b764
 -- module Vendor/Whole/Dec30/WaveSystem/TrackF2/TransRep.lean 9fef6d7927d5f174
+-- module Vendor/Whole/Dec30/WaveSystem/TrackG1/Orth.lean fd835d48b7686b7c
+-- module Vendor/Whole/Dec30/WaveSystem/TrackG1/Resonance.lean c490235cb2510b90
+-- module Vendor/Whole/Dec30/WaveSystem/TrackG2/Dense.lean 351e35ba4e989519
+-- module Vendor/Whole/Dec30/WaveSystem/TrackG2/DenseIn.lean f72d71565ea2615e
 'RH.WaveSystem.TrackA.integral_eisStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.eisCont_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.lap1_eisStar_all' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -54,3 +59,12 @@
 'RH.LatticeGenerator.lp_eigenmode' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LatticeGenerator.lp_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackB.cuspLP_modularSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackG1.scat_mem_DmL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackG1.Dp_orth_Dm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackG2.closure_span_outData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackG2.closure_span_inData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackG1.res_mem_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.Z_resVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.surface_isEigen_of_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.surface_resonance_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.surface_vertical_imp_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
