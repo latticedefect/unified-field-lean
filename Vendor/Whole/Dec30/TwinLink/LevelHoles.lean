@@ -1,6 +1,8 @@
 import Vendor.Whole.Dec30.TwinLink.PairJoins
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlobalHoles
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
+import Vendor.Whole.Dec26.HalfTurns.HalfTurns
+import Vendor.Whole.Nov22.HeckeTouch.RungsTouch
 
 /-!
 # The holes of a level: every divisor pair of `N` is a hole of spin `√N/2`, and their traces add up to the vacuum of `N`
@@ -10,7 +12,8 @@ Tom, 2026-12-30, on the vacuum's mass `(23 · 29 + 1)/4 = 167`: "wire in to 167 
 A pair of primes `p, q` is a Hecke hole at the level `pq` (`pair_hole_chain`), and the vacuum's hole of the step at `N` is the pair hole of
 `(1, N)` (`vacuum_is_pair_hole`). Both are cases of one object: each divisor `d` of a level `N` gives the hole with horizons `d/2` and `N/(2d)`.
 
-**What was there**, used by name: `pair_hole_horizons`, `spin_le_mass` (`PairHole.lean`); `ErgoHecke.mass`; the holes of the rank-8 genus,
+**What was there**, used by name: `pair_hole_horizons`, `spin_le_mass` (`PairHole.lean`); `ErgoHecke.mass`; the rung hole and its touch, `RH.TouchStep.touch`, `touch_eq`, `ergospheres_touch` (Nov16) and `RH.RungsTouch.rung_horizon_gap`,
+`eisenstein_photon_at_touch` (Nov22); Fricke and Frobenius, `RH.HalfTurns.frickeM`, `frobM`, `sky_frickeM`, `sky_frobM` (Dec26); the holes of the rank-8 genus,
 `RH.GlobalHoles.pairTrace`, `pair_horizons`, `e8Neighbours_eq_pairs` (four holes at `q = p⁶`, horizons `p^k/2`, `p^{6−k}/2`, whose traces add up
 to the global trace `e8Neighbours p`); Mathlib's `ArithmeticFunction.sigma`, `sigma_one_apply`, `sigma_one_apply_prime_pow`,
 `isMultiplicative_sigma`, `Nat.sum_div_divisors`.
@@ -28,6 +31,17 @@ to the global trace `e8Neighbours p`); Mathlib's `ArithmeticFunction.sigma`, `si
   trace is `σ(p⁶) + p³`, the extremal centre counted as a full pair.
 * **`at_167`**: `4 · 167 − 1 = 23 · 29`; at the level 667 the vacuum has mass 167 and the pair `(23, 29)` mass 13, and `σ(667) = 720 =
   4 (167 + 13)`. The prime level 167 itself has the one hole of mass `42`. At `163 · 167` the pair's mass is `165/2`.
+* **`level_swap`**: the swap of a level hole's two horizons is Frobenius on the pair and Fricke's involution of the level. `RH.HalfTurns.frobM N`
+  takes the Frobenius root `d` to `N/d` and back (`sky_frobM`), and `RH.HalfTurns.frickeM N`, `τ ↦ −1/(Nτ)`, takes `i d/N` to `i (N/d)/N`
+  (`sky_frickeM`): the divisor pair `d ↔ N/d` that Fricke swaps on eta quotients `∏ η(dτ)^{r_d}`
+  (`intake/raw/thesis_rh/notes/hjo_solomon_brandt_map_2026-08-31.md`, §4.3(a)), read at `τ = 2ir/N` on the horizon `r`.
+* **The touch** (Tom: "isn't the math in there", "it should be you might not be searching"). The tree's rung hole `M = D/4`, `a = √(D − 1)/2`
+  (`RH.TouchStep.touch`, Nov16; `RH.RungsTouch`, Nov22) is the vacuum's hole of the level `D − 1`. **`vacuum_is_rung_hole`**: at the level `N`
+  the vacuum is the rung hole of `D = N + 1`, its touch `½ log N` (`RH.TouchStep.touch_eq`), its horizon gap `(N − 1)/2`, the rung of the pair
+  `(1, N)` (`RH.RungsTouch.rung_horizon_gap`). **`hole_touch`**: every hole's trace is `d + e = 2√(de) cosh(½ log(e/d))`, its touch
+  `½ log(e/d)` (`RH.TouchStep.ergospheres_touch` at every split). **`level_sigma_touch`**: so `2σ(N) = Σ_{d ∣ N} 2√N cosh(½ log((N/d)/d))`:
+  the level's eigenvalue is `√N` times the sum of its holes' `cosh` of touch. At `N = p^k` the vacuum term alone is Eisenstein's photon at the
+  touch, `RH.RungsTouch.eisenstein_photon_at_touch`.
 * **`level_holes_chain`** states them together.
 
 **What it teaches.** A level is a family of black holes, one for each way of splitting it into two divisors, all with the spin `√N/2`. The
@@ -138,6 +152,68 @@ theorem at_167 :
   have h := (semiprime_holes (p := 23) (q := 29) (by norm_num) (by norm_num) (by norm_num)).2.2.2
   refine ⟨by norm_num, by unfold ErgoHecke.mass; norm_num, by norm_num, h, by rw [h], by norm_num,
     (prime_level_one_hole (by norm_num)).2, by unfold ErgoHecke.mass; norm_num, by norm_num⟩
+
+/-! ## The swap of the horizons is Frobenius and Fricke -/
+
+/-- **The swap of a level hole's horizons is Frobenius and Fricke.** For `d ∣ N`, `N > 0`: the inversion `r ↦ a²/r`, `a = √N/2`, takes the horizon
+`d/2` to `(N/d)/2`; Frobenius on the pair, `RH.HalfTurns.frobM N` (`w ↦ N/w`), takes the root `d` to `N/d` and back; and Fricke's involution
+`RH.HalfTurns.frickeM N` (`τ ↦ −1/(Nτ)`) takes `i d/N` to `i (N/d)/N`, the point of the horizon `r` read at `τ = 2ir/N`. -/
+theorem level_swap {N d : ℕ} (hN : 0 < N) (hd : d ∣ N) :
+    (√(N : ℝ) / 2) ^ 2 / ((d : ℝ) / 2) = ((N / d : ℕ) : ℝ) / 2 ∧
+      RH.PenroseSky.sky (RH.HalfTurns.frobM (N : ℂ)) (d : ℂ) = ((N / d : ℕ) : ℂ) ∧
+      RH.PenroseSky.sky (RH.HalfTurns.frobM (N : ℂ)) ((N / d : ℕ) : ℂ) = (d : ℂ) ∧
+      RH.PenroseSky.sky (RH.HalfTurns.frickeM (N : ℂ)) (Complex.I * (d : ℂ) / (N : ℂ)) = Complex.I * ((N / d : ℕ) : ℂ) / (N : ℂ) := by
+  have hd0 : 0 < d := Nat.pos_of_dvd_of_pos hd hN
+  have he0 : 0 < N / d := Nat.div_pos (Nat.le_of_dvd hN hd) hd0
+  have hR : (d : ℝ) * ((N / d : ℕ) : ℝ) = N := by exact_mod_cast Nat.mul_div_cancel' hd
+  have hC : (d : ℂ) * ((N / d : ℕ) : ℂ) = N := by exact_mod_cast Nat.mul_div_cancel' hd
+  have hdR : (d : ℝ) ≠ 0 := by exact_mod_cast hd0.ne'
+  have hdC : (d : ℂ) ≠ 0 := by exact_mod_cast hd0.ne'
+  have heC : ((N / d : ℕ) : ℂ) ≠ 0 := by exact_mod_cast he0.ne'
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [div_pow, Real.sq_sqrt (Nat.cast_nonneg N), ← hR]; field_simp
+  · rw [RH.HalfTurns.sky_frobM, ← hC]; field_simp
+  · rw [RH.HalfTurns.sky_frobM, ← hC]; field_simp
+  · rw [RH.HalfTurns.sky_frickeM, ← hC]
+    field_simp
+    ring_nf
+    rw [Complex.I_sq]
+
+/-! ## The touch: the tree's rung holes -/
+
+/-- **The vacuum of a level is the tree's rung hole**: at the level `N > 1` the vacuum's hole (`ErgoHecke.mass`, `ErgoHecke.spin`) is the rung hole of
+`D = N + 1`, `M = D/4`, `a = √(D − 1)/2`; its touch is `½ log N` (`RH.TouchStep.touch_eq`) and its horizon gap `(N − 1)/2`, the rung of the pair
+`(1, N)` (`RH.RungsTouch.rung_horizon_gap`). -/
+theorem vacuum_is_rung_hole {N : ℝ} (hN : 1 < N) :
+    ErgoHecke.mass N = (N + 1) / 4 ∧ ErgoHecke.spin N = √((N + 1) - 1) / 2 ∧ RH.TouchStep.touch (N + 1) = Real.log N / 2 ∧
+      RH.KerrComplexTime.rp ((N + 1) / 4) (√((N + 1) - 1) / 2) - RH.KerrComplexTime.rm ((N + 1) / 4) (√((N + 1) - 1) / 2) = (N - 1) / 2 := by
+  refine ⟨rfl, by unfold ErgoHecke.spin; ring_nf, ?_, ?_⟩
+  · rw [RH.TouchStep.touch_eq (by linarith)]; ring_nf
+  · rw [RH.RungsTouch.rung_horizon_gap (by linarith)]; ring
+
+/-- **Every hole's trace is its touch**: for `d, e > 0`, `d + e = 2√(de) cosh(½ log(e/d))`: mass `= spin · cosh(touch)`, the touch
+`½ log(r₊/r₋)` of `RH.TouchStep.touch` read at every split. -/
+theorem hole_touch {d e : ℝ} (hd : 0 < d) (he : 0 < e) : d + e = 2 * √(d * e) * Real.cosh (Real.log (e / d) / 2) := by
+  have hsd : 0 < √d := Real.sqrt_pos.2 hd
+  have hse : 0 < √e := Real.sqrt_pos.2 he
+  have hd2 : √d ^ 2 = d := Real.sq_sqrt hd.le
+  have he2 : √e ^ 2 = e := Real.sq_sqrt he.le
+  rw [Real.cosh_eq, Real.exp_neg, exp_half_log (div_pos he hd), Real.sqrt_div he.le, Real.sqrt_mul hd.le]
+  field_simp
+  linarith [hd2, he2]
+
+/-- **The level's eigenvalue is the sum of its holes' touches**: `2σ(N) = Σ_{d ∣ N} 2√N cosh(½ log((N/d)/d))`. At `N = p^k` the vacuum
+term is Eisenstein's photon at the touch (`RH.RungsTouch.eisenstein_photon_at_touch`). -/
+theorem level_sigma_touch {N : ℕ} (hN : 0 < N) :
+    2 * (ArithmeticFunction.sigma 1 N : ℝ) =
+      ∑ d ∈ N.divisors, 2 * √(N : ℝ) * Real.cosh (Real.log (((N / d : ℕ) : ℝ) / (d : ℝ)) / 2) := by
+  rw [← level_holes_trace]
+  refine Finset.sum_congr rfl fun d hd => ?_
+  have hdv : d ∣ N := Nat.dvd_of_mem_divisors hd
+  have hd0 : 0 < d := Nat.pos_of_dvd_of_pos hdv hN
+  have he0 : 0 < N / d := Nat.div_pos (Nat.le_of_dvd hN hdv) hd0
+  have hR : (d : ℝ) * ((N / d : ℕ) : ℝ) = N := by exact_mod_cast Nat.mul_div_cancel' hdv
+  rw [hole_touch (by exact_mod_cast hd0) (by exact_mod_cast he0), hR]
 
 /-! ## The holes of a level, start to finish -/
 
