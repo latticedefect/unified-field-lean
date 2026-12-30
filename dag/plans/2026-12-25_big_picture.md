@@ -7477,3 +7477,14 @@ one-handed field at rest, the instanton on `T² × R²`. The rate `π/l` and the
 Tom: "Test whether the masses tip the two sides"; "should also use the sheet swap". Join 391, `RH.SpinSlip.MassTip`, `MassAeon`, 18 theorems, standard axioms. The tree had it that rest mass breaks the crossover between aeons (`dust_iff`). The sheet swap turns the mass into its negative, so in the universe the two sides are alike only without mass (`mass_breaks_swaps`). Light does not see that sign (`sea_blind`), and at short distances it does not see the mass (`top_blind`): the strength there has the number of charged seas in it and the pull, and no mass.
 
 **What it says.** Two sides made unequal by mass is right for the universe and wrong for `α` at the cut. If the part of `1/α` without the seas and the seas' part were alike, `203` to one would ask for a mass of `0.86 MeV`, near the electron's; that moves between `0.03` and `1.3 MeV` with the conventions, and fails with the particles' own masses, so it is noted and not claimed.
+
+### 10.373 The 29th: the eighth moment of every view, `ΔE₆` and `ΔE₈`
+
+Tom: "prove the eighth moment with weight 20". Join 392. `RH.DimensionVelocity.mean_eight`: on the shell of norm `2n` every view's mean eighth power of the
+velocity departs from round by `τ(n)/(n⁴σ₃(n))·X + a(n)/(n⁶σ₃(n))·Y + b(n)/(n⁷σ₃(n))·Z + c(n)/(n⁸σ₃(n))·W`, `a, b, c` the coefficients of `ΔE₄, ΔE₆, ΔE₈`.
+`classVal16_closedC`: every degree-16 shell sum is round plus `n⁴τ`, `n²a`, `n b`, `c`. The `ΔE₆` part needed a new direction: the harmonic theta series along every
+isotropic `u` is modular (`HarmTheta.thetaV`), and `u₁₄ = (1,1,1,1,1,i,2i,0)` sees degree 14 (`shell_harm_iso14`), where `(1, i, 0, …)` gives 0. Correction:
+weight 20 has one cusp form, `ΔE₈ = ΔE₄²`; weight 24 is the first with two. 476 theorems, standard axioms.
+
+**What it says.** Each harmonic degree enters scaled to the same size, so under Ramanujan every part of every moment decays as `n^{−3/2}`; Hecke gives `n^{−1}`
+with no hypothesis.

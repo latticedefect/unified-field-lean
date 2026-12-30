@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec29.DimensionVelocity.Shells
 import Vendor.Whole.Dec29.DimensionVelocity.Ramanujan
 import Vendor.Whole.Dec29.DimensionVelocity.Sixth
+import Vendor.Whole.Dec29.DimensionVelocity.Eighth
 
 /-! The axioms of the theorems of `RH.DimensionVelocity`. -/
 
@@ -84,3 +85,72 @@ import Vendor.Whole.Dec29.DimensionVelocity.Sixth
 #print axioms RH.DimensionVelocity.HarmTheta.aDE_eq
 #print axioms RH.DimensionVelocity.HarmTheta.aDE_two
 #print axioms RH.DimensionVelocity.HarmTheta.aDE_three
+#print axioms RH.DimensionVelocity.HarmTheta.shell_harm_sixteen
+#print axioms RH.DimensionVelocity.HarmTheta.cDE_eq
+#print axioms RH.DimensionVelocity.HarmTheta.cDE_one
+#print axioms RH.DimensionVelocity.HarmTheta.cDE_two
+#print axioms RH.DimensionVelocity.HarmTheta.cDE_three
+#print axioms RH.DimensionVelocity.HarmTheta.bDE_eq
+#print axioms RH.DimensionVelocity.HarmTheta.bDE_one
+#print axioms RH.DimensionVelocity.HarmTheta.bDE_two
+#print axioms RH.DimensionVelocity.HarmTheta.bDE_three
+#print axioms RH.DimensionVelocity.HarmTheta.shell_harm_fourteen
+#print axioms RH.DimensionVelocity.HarmTheta.thetaV
+#print axioms RH.DimensionVelocity.HarmTheta.harmSumV_S
+#print axioms RH.DimensionVelocity.HarmTheta.thetaV_coeff
+#print axioms RH.DimensionVelocity.HarmTheta.shell_harmV
+#print axioms RH.DimensionVelocity.HarmTheta.harmCoeffV_fourteen
+#print axioms RH.DimensionVelocity.HarmTheta.harmCoeffV_sixteen
+#print axioms RH.DimensionVelocity.HarmTheta.shell_harm_iso14
+#print axioms RH.DimensionVelocity.HarmTheta.shell_harm_iso8
+#print axioms RH.DimensionVelocity.msum_eq_classVal16
+#print axioms RH.DimensionVelocity.sum_peval16
+#print axioms RH.DimensionVelocity.coefsL_getD
+#print axioms RH.DimensionVelocity.relV1
+#print axioms RH.DimensionVelocity.relV2
+#print axioms RH.DimensionVelocity.relV3
+#print axioms RH.DimensionVelocity.relV4
+#print axioms RH.DimensionVelocity.relV5
+#print axioms RH.DimensionVelocity.relV6
+#print axioms RH.DimensionVelocity.relV7
+#print axioms RH.DimensionVelocity.relV8
+#print axioms RH.DimensionVelocity.relV9
+#print axioms RH.DimensionVelocity.relV10
+#print axioms RH.DimensionVelocity.relV11
+#print axioms RH.DimensionVelocity.relV12
+#print axioms RH.DimensionVelocity.relV13
+#print axioms RH.DimensionVelocity.relV14
+#print axioms RH.DimensionVelocity.relV15
+#print axioms RH.DimensionVelocity.relV16
+#print axioms RH.DimensionVelocity.relV17
+#print axioms RH.DimensionVelocity.relV18
+#print axioms RH.DimensionVelocity.relV19
+#print axioms RH.DimensionVelocity.relV20
+#print axioms RH.DimensionVelocity.relV21
+#print axioms RH.DimensionVelocity.relN16
+#print axioms RH.DimensionVelocity.relH4
+#print axioms RH.DimensionVelocity.relH8
+#print axioms RH.DimensionVelocity.relH12
+#print axioms RH.DimensionVelocity.RE16_coefs
+#print axioms RH.DimensionVelocity.IM16_coefs
+#print axioms RH.DimensionVelocity.pow_reim
+#print axioms RH.DimensionVelocity.reim_fourteen
+#print axioms RH.DimensionVelocity.F14_split
+#print axioms RH.DimensionVelocity.Q14_eval
+#print axioms RH.DimensionVelocity.sum_peval_filter
+#print axioms RH.DimensionVelocity.K14_coefs
+#print axioms RH.DimensionVelocity.relK14
+#print axioms RH.DimensionVelocity.sum_G14_zero
+#print axioms RH.DimensionVelocity.sum_Q14
+#print axioms RH.DimensionVelocity.sum_RE16
+#print axioms RH.DimensionVelocity.classVal16_closedC
+#print axioms RH.DimensionVelocity.bQ_eq
+#print axioms RH.DimensionVelocity.cQ_eq
+#print axioms RH.DimensionVelocity.bQ_values
+#print axioms RH.DimensionVelocity.cQ_values
+#print axioms RH.DimensionVelocity.bQ_conv
+#print axioms RH.DimensionVelocity.cQ_conv
+#print axioms RH.DimensionVelocity.msum16_closed
+#print axioms RH.DimensionVelocity.octic_shell
+#print axioms RH.DimensionVelocity.velocity_eight
+#print axioms RH.DimensionVelocity.mean_eight

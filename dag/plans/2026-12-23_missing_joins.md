@@ -10923,8 +10923,8 @@ packaged as a modular form only in degree 8 (`RH.E8Harmonic`); the degree-8 clas
 **What it teaches.** A view of `E₈` has one free number in its fourth moment and two in its sixth, and each free number is carried by a cusp form: `Δ` from the
 degree-8 harmonic part, `ΔE₄` from the degree-12 part. The two cusp forms are not independent of the lattice: `ΔE₄ = Δ·θ_{E₈}`, so the new coefficient is
 Ramanujan's `τ` smeared over `E₈`'s own shells. The moments of the views therefore climb the ladder of level-one cusp forms, `Δ`, then `ΔE₄`, and the
-lattice's theta series is the step between them. Weight 20 is the first with two cusp forms (`ΔE₈`, `ΔE₄²` span it, `Δ·θ_{E₈}²` among them), so the eighth moment
-should be the first whose new part splits.
+lattice's theta series is the step between them. (Corrected in join 392: weight 20 has one cusp form, `ΔE₈ = ΔE₄²`, and weight 24 is the first with
+two; the eighth moment's new parts are `ΔE₆` and `ΔE₈`, one each.)
 
 **Triviality, and what it does not say.** The class values are fixed by thirteen relations; the number theory enters through two modular forms, the harmonic theta
 series in degrees 8 and 12, whose spaces are spanned by `Δ` and `ΔE₄`. That degree-12 shell sums form a three-dimensional space is Venkov's theorem for `E₈` in
@@ -11980,3 +11980,51 @@ sheet is half a turn spread over its `l²` sites.
 **What it teaches.** The masses are what makes `137` out of the number at the cut, and not what makes that number. What tips the sides at the short end is a count or a pull, not a mass.
 
 **Triviality.** The swaps are one polynomial. `top_blind` is l'Hôpital's rule on the solution of `GravityPull.lean`.
+
+## 392. The eighth moment of every view of every shell of `E₈`: round, `τ`, `ΔE₄`, `ΔE₆` and `ΔE₈`, 2026-12-29
+
+Tom: "prove the eighth moment with weight 20 also how can we leverage this on the open statements". `Vendor/Whole/Dec29/DimensionVelocity/{HarmonicTheta16, HarmonicIso, Classes16, Rel16Pmul, Rel16Base, Rel16Coefs, Rel16TriA, Rel16TriB, Rel16TriC, Fourteen, FourteenK, Eighth}.lean`,
+`RH.DimensionVelocity`, 476 theorems, standard axioms. `HarmonicTheta16.lean` and `HarmonicIso.lean` were written by an agent from two briefs; their
+statements and axioms are checked.
+
+**Correction to join 359.** Join 359 said weight 20 is the first with two cusp forms. It is not: `E₈ = E₄²`, so `ΔE₈ = ΔE₄²`, and `S₂₀` is one-dimensional,
+as are `S₁₂, S₁₆, S₁₈, S₂₂`; `S₂₄` is the first of dimension two. The eighth moment's new parts are `ΔE₆` (weight 18) and `ΔE₈` (weight 20), one each.
+
+**What was in the tree.** Joins 345 and 359 (the fourth and sixth moments); `HarmTheta.thetaK` (the harmonic theta series along `(1, i, 0, …, 0)` in every
+degree); `RH.E8Harmonic` (Dec18: the Jacobi form of `E₈` and its `S` law `jacobiE8_S` for every `z`, which is what makes any isotropic direction work); the
+degree-12 machinery (`Classes12.lean`: `pmulL`, `peval_pmulL`, the block norms `SA0 … SA6`); `msum_mixed`, `msum_perm`, `sum_flip2`, `sum_e8ShellDbl_tri`,
+`two_mul_tri_explicit` (`RH.LisiTriality`); `RH.Doubling.E8`, `finrank_weight_eight`; Mathlib's `levelOne_weight_six_rank_one`, `CuspForm.discriminantEquiv`.
+
+**What is proved.**
+
+- **`HarmTheta.shell_harm_sixteen`**: `Σ_{S_n} (y₀ + iy₁)¹⁶ = 70287360 c(n)`, `c(n)` the coefficients of `ΔE₈ = Δ·E₈` (`deltaE8`, `cDE_eq`; `1, 456, 50652`).
+  **`shell_harm_fourteen`**: `Σ_{S_n} (y₀ + iy₁)¹⁴ = 0`, though `S₁₈ ≠ 0`: the root sum cancels.
+- **`HarmTheta.thetaV u hu k`**: for every `u ∈ ℂ⁸` with `Σuᵢ² = 0`, `Σ_{v ∈ E₈} (v·u)ᵏ q^{|v|²/2}` is a modular form of weight `k + 4`; in degrees 4, 8, 12, 14, 16
+  it is its root sum times `0, Δ, ΔE₄, ΔE₆, ΔE₈` (`harmCoeffV_four … sixteen`). **`shell_harm_iso14`**: along `u₁₄ = (1, 1, 1, 1, 1, i, 2i, 0)`,
+  `Σ_{S_n} (x·u₁₄)¹⁴ = −147603456000 b(n)`, `b(n)` the coefficients of `ΔE₆ = Δ·E₆` (`bDE_eq`; `1, −528, −4284`). Every isotropic direction with at most six
+  nonzero entries is blind in degree 14 (outside Lean, as a check); `u₁₄` is the first kind that sees it.
+- **`msum_eq_classVal16`**: a degree-16 monomial summed over a shell depends only on its class, one of twenty-seven (twenty-two even, five odd), read off one
+  number `Σₖ 9^{αₖ}` (`keyv`). The norm (`relN16`), `|y|^{16−d} Re(y₀ + iy₁)^d` for `d = 4, 8, 12, 16` (`relH4`, `relH8`, `relH12`, `RE16_coefs`) and
+  twenty-one triality relations (`relV1` … `relV21`; every list written out has at most 231 terms, a block of degree 16 being a product of two of degree 8):
+  rank 26. The missing direction is the twenty-seventh relation, `|y|² Re(x·u₁₄)¹⁴` (**`relK14`**, **`sum_Q14`**). Its polynomial is never expanded in eight
+  variables: `(x·u₁₄)¹⁴ = F₁₄(A, B) + iG₁₄(A, B)` (`pow_reim`), `F₁₄(p + y₄, B) = Σᵢ pⁱWᵢ(y₄, B)` (`F14_split`), each `pⁱ` split binomially over
+  `(y₀ + y₁)` and `(y₂ + y₃)` (`binomW0 … 14`); the mixed-parity monomials drop out (`sum_peval_filter`, 1716 of 19860 terms left), and `G₁₄` sums to zero under
+  `y₅, y₆ ↦ −y₅, −y₆` (`sum_G14_zero`). The class vectors are computed by the kernel, a product by folding over its factors (`coefsP_eq`) and a concatenation as
+  the sum of its pieces (`coefsL_append_eq`).
+- **`classVal16_closedC`**: every class value on the shell of norm `2n` is `A_c|S_n|n⁸ + B_c n⁴τ(n) + C_c n²a(n) + D_c n b(n) + E_c c(n)`. **`bQ_eq`**,
+  **`cQ_eq`**: `b(n)` and `c(n)` read off the lattice are the coefficients of `ΔE₆` and `ΔE₈`; `bQ_conv`, `cQ_conv`: `b = Σ τ(i)e₆(n − i)`, `c = Σ τ(i)e₈(n − i)`.
+- **`octic_shell`**: for every real `8 × 8` matrix `M`, `Σ_{S_n} (yᵀMy)⁸ = |S_n|n⁸R₈(M) + n⁴τ(n)T₈(M) + n²a(n)A₈(M) + n b(n)B₈(M) + c(n)C₈(M)`.
+  **`velocity_eight`**, **`mean_eight`**: every view's mean eighth power of the velocity on `S_n` differs from round by
+  `τ(n)/(n⁴σ₃(n))·X + a(n)/(n⁶σ₃(n))·Y + b(n)/(n⁷σ₃(n))·Z + c(n)/(n⁸σ₃(n))·W`, four numbers per view whose sum is the departure on the roots.
+
+**What it teaches.** The `2m`-th moment of a view is a sum over the harmonic degrees `d ≤ 2m` whose theta series are cusp forms, each times
+`|y|^{2m−d} = (8n)^{m−d/2}`. In the eighth moment the four parts are `n⁴τ`, `n²a`, `n b`, `c`. Under Ramanujan–Petersson the cusp form of degree `d` has
+coefficients of size `n^{(d+3)/2}`, so every part is of size `n^{19/2}`; divided by `n⁸σ₃(n)` each decays as `n^{−3/2}`, all four at the same rate. Hecke's
+bound gives `n^{−1}` for each with no hypothesis. The rate `n^{−3/2}` for every view and every moment is the Ramanujan bound for the level-one eigenforms of
+weights 12, 16, 18, 20, …; the tree has it as `eigenvalue_le_two` on constantterm/gln's two named theorems (`RH.GLnGalois`), applied so far to `Δ` only
+(`deligneBound_of_gln`). In degree 14 the lattice hides its invariant from the obvious direction and shows it only along a direction of support seven.
+
+**Triviality, and what it does not say.** The closed forms come from twenty-seven independent relations; the number theory enters through four harmonic theta
+series (degrees 8, 12, 14, 16), each fixed by its first coefficient, the root sum, because each of the four cusp spaces is one-dimensional. Not vacuous:
+`bQ_values`, `cQ_values`; on shells 1 to 7 all twenty-seven closed forms agree with a direct count (outside Lean); the class `(14, 2)` has no `τ` part and
+`(7, 3, 1⁶)` no `ΔE₆` part.

@@ -344,6 +344,10 @@ against one (`colour_time`).
 (`HarmTheta.shell_harm_twelve`; `1, 216, −3348`, `aQ_values`). Behind it every degree-12 sum over every shell is round plus `n²τ(n)` plus `a(n)`
 (`classVal12_closedC`), and `a(n) = Σ τ(i)|S_{n−i}|`: `ΔE₄ = Δ·θ_{E₈}` (`aQ_conv`).
 
+**The eighth power: `τ`, `ΔE₄`, `ΔE₆`, `ΔE₈`.** The eighth power has four free numbers per view. On the shell of norm `2n` its mean differs from round by
+`τ(n)/(n⁴σ₃(n))·X + a(n)/(n⁶σ₃(n))·Y + b(n)/(n⁷σ₃(n))·Z + c(n)/(n⁸σ₃(n))·W` (`RH.DimensionVelocity.mean_eight`), `b` and `c` the coefficients of `ΔE₆` and
+`ΔE₈`, the one cusp forms of weights 18 and 20 (`bQ_values`: `1, −528, −4284`; `cQ_values`: `1, 456, 50652`). Weight 20 has one cusp form, `ΔE₈ = ΔE₄²`; weight
+24 is the first with two. The `ΔE₆` part is invisible along `(1, i, 0, …)` and shows along `(1, 1, 1, 1, 1, i, 2i, 0)` (`HarmTheta.shell_harm_iso14`).
 Drawn, with the view turning, on [the page of E₈](https://latticedefect.github.io/unified-field-lean/unfold.html#dv-s).
 
 **Shell by shell, the first number a view can change is Ramanujan's `τ`.** The mean and the spread are fixed by the dimensions. The fourth power of the
