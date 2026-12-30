@@ -391,6 +391,11 @@ Open: where the leaking resonances at 167 lie (by computation their `Re s` does 
 golden step's closed round of length `k`, Ihara's weight at `λ = φ`, `q = 1` (`phase_rounds`), and the chain's own coefficients do not follow that phase law
 (`off_phase`). Summed over all closed rounds, `Σ_m ihPow q λ m · uᵐ/m = −log(1 − λu + qu²)` (`rounds_log`), so with `u = 1/12` and the phase law the shells
 together are `−log((145 − 12φ)/144)`, minus the log of one closed determinant of the golden step's transfer (`shells_golden`). No value of `α` is derived.
+Ihara's weight is Tom's Lucas `V`-sequence, `ihPow q λ m = lucasV λ q m` (`RH.OpenEnd.ShellJoins.ihPow_eq_lucasV`), so the Lucas numbers are the closed rounds of the
+step with `λ = 1`, `q = −1` (`lucas_rounds`) and their shells sum to `−log(1 − u − u²)`, minus the log of the Fibonacci denominator (`lucas_loops`). At 167 the golden pair's
+shells sum to `−log(1 + u + 3u² + 2u³ + 4u⁴)`, a rational factor of the network's closed determinant at `q = 2` (`golden167_loops`). Averaged over Serre's law every closed
+round of length `k + 2` is `1 − q` for even `k` and `0` for odd `k` (`serre_round_mean`), and the averages with the shells' weights sum to `((q − 1)/2) log(1 − u²)`, Ihara's
+factor for a `(q + 1)`-regular graph (`serre_shell_mean`); exchanging the average with the whole sum is not proved.
 
 ## Classical theorems first proved in Lean here
 
