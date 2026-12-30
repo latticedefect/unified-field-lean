@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The gauge group from the cell (thesis chapter 8)</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>The gauge group from the cell (thesis chapter 8)</h1>
+  <nav class="sec"><a href="#colour">Colour</a><a href="#time">The axis</a><a href="#profile">One profile</a><a href="#centre">The centre</a><a href="#round">Round to six</a><a href="#gen">One generation</a><a href="#hyper">Hypercharge</a><a href="#f4">F₄ and triality</a><a href="#whole">Every section</a><a href="#open-s">What is proved</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="surfacewave.html">The wave on the modular surface</a><a href="chain.html">The derivation chain, in Lean</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="tau.html">Ramanujan’s τ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="thesis9.html">The strong force, Yang–Mills and QED (thesis chapter 9)</a><a href="thesis10.html">The Standard Model Lagrangian (thesis chapter 10)</a><a href="thesis11.html">Quantum mechanics from the flip (thesis chapter 11)</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Subjects</p><p><span class="vk vk-now">Current</span>The whole chapter, section by section. <b>Proved:</b> every E₈ root has one profile, so 144 = 32 + 112 from each; the octavians carry a Hurwitz group on exactly the three Fano lines through e₇; one Standard Model generation with its charges in each weight of the outside SU(3), with SU(2) as the root e₃ + e₄; F₄ from the Hurwitz units, with ω = (1 + i + j + k)/2 as the triality of so(8). <b>Corrected:</b> the [111] projection is not hypercharge, and the outside SU(3) counts generations. <b>Reading:</b> e₇ as time.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+<style>.story{max-width:760px;font-size:17px;line-height:1.65} .story p{margin:0 0 14px} .fig{margin:18px 0 26px} .fig .chart{margin:0} .cap2{font-size:14px;color:var(--muted);max-width:760px;margin:8px 0 0}
+.btn.sm{padding:3px 10px;font-size:13.5px} .btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)} .fig .controls{align-items:center;gap:8px 12px} details.card{margin-top:12px} details.card>summary{cursor:pointer;font-weight:600}
+#bar{position:sticky;top:46px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 20px;font-size:15px} #bar b{font-variant-numeric:tabular-nums}
+@media (max-width:820px){.story{font-size:16px}}</style>
+
+<style>:root{--c1:#2a78d6;--c2:#e2711d;--c3:#2e9e6b;--c0:#8a8780;--mid:#f0efec} @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c1:#3987e5;--c2:#ef8a3c;--c3:#3fae7c;--c0:#9a978f;--mid:#383835}} :root[data-theme="dark"]{--c1:#3987e5;--c2:#ef8a3c;--c3:#3fae7c;--c0:#9a978f;--mid:#383835}
+.story sup,.story sub{line-height:0} table.whole td,table.whole th{text-align:left!important;font-family:inherit;vertical-align:top;line-height:1.5} table.whole td:first-child{white-space:nowrap} table.whole td:nth-child(2){min-width:180px}
+@media (max-width:820px){table.whole td:nth-child(2){min-width:0;width:26%} table.whole td:first-child{white-space:normal;width:15%}} #whole+.card{margin:6px 0 26px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:9px;margin-right:6px;white-space:nowrap} .t-p{background:color-mix(in srgb,var(--c3) 22%,transparent)} .t-c{background:color-mix(in srgb,var(--c2) 25%,transparent)} .t-n{background:color-mix(in srgb,var(--c1) 20%,transparent)} .t-r{background:var(--mid)} .t-o{border:1px solid var(--line)}
+svg .mv{transition:transform .9s cubic-bezier(.45,.05,.3,1)} .big{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}</style>
+<section class="story" id="ask">
+  <h2>The question</h2>
+  <p>The forces of the Standard Model come from three groups of symmetries: SU(3) for colour, SU(2) for the weak force, U(1) for hypercharge. Nobody knows why these three. Chapter 8 of the thesis says they come out of the geometry of one cell: colour is what is left of the octonions’ symmetry once one direction, the time axis [111], is held fixed; the particles are read off the 240 shortest vectors of the lattice E₈; and the matter sits in the group F₄.</p>
+  <p>The chapter is careful. It marks what is a theorem, what is a computation and what is an identification, and it lists what is missing: which direction is time, an actual SU(2) for the weak force, a real F₄, and whether its order-three colour permutation is the triality of so(8).</p>
+  <p>This page takes those gaps one by one, with the tree’s own Lean: the E₈ roots and their counts, the octonions of the thesis and the 240 octavians, and four new files. Three of the gaps close at the level of roots. One claim of the chapter has to be turned round. At the end there is <a href="#whole">a table with every section of the chapter</a> and where it stands.</p>
+</section>
+
+<section class="story" id="colour">
+  <h2>Colour from the octonions</h2>
+  <p>The octonions are numbers with one real and seven imaginary directions, e₁ to e₇. Their multiplication is recorded by the Fano plane: seven points and seven lines, three points on each line, and the three units on a line multiply as i, j and k do in the quaternions. The symmetries of the octonions form the group G₂, of dimension 14.</p>
+  <p>Hold one unit e fixed. What is left of G₂ is SU(3), of dimension 8. The reason it is SU(3) is that left multiplication by e squares to −1: e(ex) = −x for every octonion x (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">colour_complex_structure</a>). That makes the six directions at right angles to 1 and e into three complex planes (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">colour_preserves_plane</a>), and SU(3) is what turns three complex planes while keeping the octonion product. The proof needs only that octonions are alternative, x(xy) = (xx)y, which the tree has.</p>
+  <p>For e = e₇ the three planes are the three Fano lines through e₇: e₇ takes e₁ to −e₆, e₂ to e₅, and e₃ to e₄ (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">colour_frame</a>). Each point of the Fano plane lies on three lines and misses four (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">fano_three_four</a>). The chapter calls the three lines through e₇ the colour lines, and the four others the matter lines.</p>
+</section>
+
+<section class="story" id="time">
+  <h2>The axis the lattice picks</h2>
+  <p>Here is the chapter’s first gap. G₂ can carry any unit to any other, so holding one fixed selects nothing: every unit has its SU(3). The chapter says the choice of e₇ “must come from the additional cell/frame construction.”</p>
+  <p>The tree already has that construction. Inside the octonions sit the integral octonions, the octavians, and their 240 units are the 240 roots of E₈. They are not symmetric under all of G₂. Count the units on each of the seven quaternion lines. Three lines carry 24, a whole Hurwitz group; the other four carry only the 8 units ±1, ±i, ±j, ±k (<span class="mono">Omega_quaternion_lines_vendored</span>, in the tree since November).</p>
+  <p>The three lines with 24 are exactly the three lines through e₇, and e₇ is the only point that lies on all three (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">hurwitz_lines_meet_at_time</a>). Click the points below. Only one has three thick lines.</p>
+  <p>So the lattice picks the axis. The 24 Hurwitz units are also the symmetries of the supersingular elliptic curve in characteristic 2, the arithmetic object behind much of the thesis. The colour planes are where the octavians contain them; the matter lines are where they do not.</p>
+  <p class="not"><b>Our way of speaking.</b> That the time axis is the point the octavians single out, and colour the three planes through it, is an identification. What is proved is the incidence: which lines carry 24 and where they meet.</p>
+</section>
+<div class="fig"><div class="controls"><span class="muted">a point of the Fano plane:</span> <span id="fpick"></span></div>
+  <div class="two"><div class="chart"><h4>The seven quaternion lines</h4><div class="cap">Thick: a line carrying 24 unit octavians (a Hurwitz group). Thin: 8. Highlighted: the lines through the chosen point</div><div id="c-fano"></div></div>
+  <div class="chart"><h4>What the chosen point sees</h4><div class="cap">The three lines through it, with the units the octavians carry on each</div><div id="c-fanokv" class="kv" style="margin-top:14px"></div><p class="cap2" id="fsay"></p></div></div></div>
+
+<section class="story" id="profile">
+  <h2>One profile, and 144</h2>
+  <p>Chapter 8 reads a confinement cost off E₈. Take one root α and add (α·β)⁴ over all 240 roots β. The answer is 144. The two roots ±α give 2·2⁴ = 32, and the 112 roots at 60° and 120° give 1 each, so 144 = 32 + 112. The chapter calls the 112 the cost of confinement.</p>
+  <p>The Lean shows first what this number is. From every root the other roots sit at the same inner products, 2, 1, 0, −1, −2, with 1, 56, 126, 56, 1 of them (<a class="mono" href="../../Vendor/Dec12/Designs.lean">e8_inner_counts_vendored</a>). So anything built from inner products is the same for every root (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">row_sum</a>), and the fourth moment is 144 from every root (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">fourth_moment</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">confinement_split</a>). The chapter’s table of “interaction profiles”, every row of which sums to 144, and what it calls an equivalence principle, are this one fact.</p>
+  <p>The content is in how the 144 splits by sector. Pick a root below. A root that colour does not see splits 72 + 72 between the neutral roots and the rest. A coloured matter root splits 32 + 112: the 32 come from the colour-neutral roots and the 112 from the coloured ones. The six colour roots see no neutral root at all. So the chapter’s sentence, that a quark sees 32 and a hadron 144, has a precise form: it says which sector a root is in.</p>
+  <p class="not"><b>Numbers, not yet Lean.</b> The split by sector is counted in this page over all 240 roots. A first Lean version enumerated the roots in the kernel and needed 16 GB; it is to be redone on small sets.</p>
+</section>
+<div class="fig"><div class="controls"><span class="muted">a root:</span> <button class="btn sm" id="pk-n">neutral</button> <button class="btn sm" id="pk-m">matter</button> <button class="btn sm" id="pk-c">colour</button> <button class="btn sm" id="pk-a">any</button> <span class="mono" id="pkv"></span></div>
+  <div class="two"><div class="chart"><h4>The other roots, by inner product</h4><div class="cap">The same five bars from every root</div><div id="c-prof"></div></div><div class="chart"><h4>Where the 144 comes from</h4><div class="cap">The fourth moment split between the colour-neutral roots and the rest</div><div id="c-split"></div></div></div></div>
+
+<section class="story" id="centre">
+  <h2>Colour’s centre</h2>
+  <p>SU(3) has a centre: the three matrices 1, ω and ω² with ω³ = 1, which commute with everything. A quark feels them, a gluon does not; that is triality. G₂ has no centre at all (ym_gap’s <span class="mono">noCentreG2</span>). So, as the chapter’s addendum says, the centre appears only once the axis is chosen.</p>
+  <p>E₈ shows the same thing, and the picture below shows it. Take six roots that form the hexagon of SU(3) and look at all 240 roots from the plane of that hexagon. The roots at right angles to it, 72 of them, land in the middle: they are the roots of E₆, the colour-neutral sector, and they are exactly the roots with x₀ = x₁ = x₂ (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">neutral_iff_orth</a>). The hexagon itself is the 6 colour roots. The other 162 land on six points, 27 on each: the weights of a triplet and an anti-triplet. Colour them by triality: 0 on the 78 roots of the middle and the hexagon, 1 and 2 on the 81 + 81 outside.</p>
+  <p>E₈ has no centre, but inside it SU(3) × E₆ meets the triplets with triality, and E₈ contains (SU(3) × E₆)/ℤ₃. The 27 on each point is one copy of E₆’s 27, the representation the chapter reads as one generation of matter.</p>
+  <p class="not"><b>Numbers, not yet Lean.</b> 72 + 6 + 162, the 27 on each point and the triality classes are counted in the page.</p>
+</section>
+<div class="fig"><div class="two"><div class="chart"><h4>The 240 roots seen from the colour plane</h4><div class="cap">Size: how many roots land there. Grey: triality 0. Blue and orange: triality 1 and 2</div><div id="c-hex"></div></div>
+  <div class="chart"><h4>The counts</h4><div class="cap">Made in this page from the rule of the Lean’s e8RootsDbl</div><div id="c-hexkv" class="kv" style="margin-top:14px"></div></div></div></div>
+
+<section class="story" id="round">
+  <h2>Round to degree six</h2>
+  <p>E₈’s roots point in every direction alike, up to a point. The sum of (α·u)ᵏ over the roots, for a direction u of length 1, is the same for every u when k is 2, 4 or 6: 60, 36 and 30. This is Bannai and Sloane’s theorem that the roots are a spherical 7-design, in the tree as Delsarte’s test (<a class="mono" href="../../Vendor/Dec12/Designs.lean">e8_isDesignDelsarte_seven_vendored</a>). In degree eight it breaks: along a coordinate axis the sum is 57/2 (<a class="mono" href="../../Vendor/Dec12/Designs.lean">e8_moment_eight_e1_vendored</a>), along a root it is 39 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">moments_along_a_root</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">eighth_differs</a>).</p>
+  <p>Turn u from the axis to the root below. The three lower moments do not move. The eighth does. The chapter reads the 7 of the 7-design as its number 7. The defect in degree eight is, shell by shell, −3/2 times Ramanujan’s τ (<span class="mono">RH.E8Anisotropy</span>).</p>
+</section>
+<div class="fig"><div class="controls"><label for="th">angle from the axis e₀ towards the root e₀ + e₁: <b id="thv"></b></label> <input id="th" type="range" min="0" max="90" value="20" style="flex:1;min-width:180px"></div>
+  <div class="two"><div class="chart"><h4>Moments as the direction turns</h4><div class="cap">Across: the angle. Up: the sum of (α·u)ᵏ over the 240 roots</div><div id="c-mom"></div></div><div class="chart"><h4>At this angle</h4><div class="cap">The four sums</div><div id="c-momkv" class="kv" style="margin-top:14px"></div></div></div></div>
+
+<section class="story" id="gen">
+  <h2>One generation</h2>
+  <p>The chapter takes the weak force from an involution of the network at 167, a ℤ₂, and hypercharge from the projection on [111], and says that a full treatment of SU(2) × U(1) is open. A ℤ₂ cannot be SU(2): the weak force needs an SU(2) that acts on doublets.</p>
+  <p>The E₈ roots have one. In the tree’s coordinates put SU(2) on the root e₃ + e₄ (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">su2L_root</a>), colour on the coordinates 5, 6 and 7, and hypercharge Y = T₃R + (B − L)/2, the usual combination inside SO(10). Then the 16 roots of one point of the triplet above are one generation of the Standard Model, with a right-handed neutrino (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">gen16_roots</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">one_generation</a>). The quark doublet, three colours of it, has Y = 1/6; the up and down antiquarks have −2/3 and 1/3; the lepton doublet −1/2; the positron 1; the neutrino 0. Their charges are 2/3, −1/3, −2/3, 1/3, 0, −1, 1, 0 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">charges</a>). The twelve quarks are four colour triplets and the four leptons have no colour (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">colour</a>). The other 11 of the 27 are two Higgs doublets, a heavy quark and its anti-quark, and one singlet (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">exotics</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">singlet_root</a>).</p>
+  <p>Switch the generation below. The outside SU(3) carries the 16 to its other two points, with the same charges.</p>
+</section>
+<div class="fig"><div class="controls"><span class="muted">generation:</span> <button class="btn sm" id="g0">first</button> <button class="btn sm" id="g1">second</button> <button class="btn sm" id="g2">third</button> <label><input type="checkbox" id="g10" checked> the 10 and the 1</label></div>
+  <div class="two"><div class="chart"><h4>The 27 roots of one point, as particles</h4><div class="cap">Across: weak isospin T₃. Up: hypercharge Y. Dots: colours. Hollow: the 10 and the 1</div><div id="c-gen"></div></div><div class="chart"><h4>The roots behind them</h4><div class="cap">The eight coordinates, doubled, of each particle of the 16</div><div id="c-gentab" style="font-size:13px;margin-top:10px"></div></div></div></div>
+
+<section class="story" id="hyper">
+  <h2>Hypercharge is not [111]</h2>
+  <p>Two of the chapter’s readings turn round here.</p>
+  <p>The projection on [111] is a real charge, but it is not hypercharge. On the 27 of one point it is −1 on the 16, 2 on the 10 and −4 on the 1: the U(1) that E₆ has beside SO(10). Hypercharge lives inside SO(10), and with it the 16 has exactly the Standard Model’s charges.</p>
+  <p>And the outside SU(3), the hexagon of the picture above, counts generations, not colours. With colour inside SO(10) the twelve coloured states of the 16 are the quarks, and the outside triplet labels three copies of the generation. That is how the chapter’s own table in §8.3.4 already reads the coloured spinors, three times 16 plus its mirror. §8.3.1 calls the same SU(3) colour. Both cannot hold, and the charges choose generations.</p>
+  <p class="not"><b>What this does not decide.</b> The chapter’s colour in §8.1, SU(3) as the stabiliser of e₇, is a different SU(3), inside G₂. Whether it is the colour of coordinates 5 to 7 is not settled here.</p>
+</section>
+
+<section class="story" id="f4">
+  <h2>F₄, and colour’s three</h2>
+  <p>The chapter puts the matter in F₄ and its 26, but the tree had F₄ only as numbers. It has the 24 Hurwitz units. Take them, and the same units multiplied by 1 + i. Together they are 48 vectors in four dimensions, and they are the roots of F₄: every reflection in one of them carries the set into itself, with whole-number Cartan integers (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">f4_root_system</a>). The 24 long roots are the units times 1 + i, the roots of D₄ (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">d4_eq</a>); the 24 short ones are the Hurwitz units themselves (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">two_lengths</a>).</p>
+  <p>The 26 of F₄ has the 24 short roots as its weights, and zero twice. So the matter of §8.2.2 is, weight by weight, the Hurwitz group and two neutral states.</p>
+  <p>The short roots fall into three sets of 8: the units ±1, ±i, ±j, ±k, and the half-integer units with an even and with an odd number of minus signs (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">short_triplet</a>). For the D₄ = so(8) of the long roots these are its three eight-dimensional representations, the vector and the two spinors. Multiply everything on the left by the Hurwitz unit ω = (1 + i + j + k)/2. It keeps all lengths and angles, it keeps the long roots, and it carries the three 8s round in a cycle (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">f4_triality</a>); three times is −1 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">omega_cube</a>). That is the triality of so(8), the outer symmetry that permutes its three 8s.</p>
+  <p>The chapter asks whether its order-three colour permutation is this triality. At the level of roots the answer is that the triality is ω, an element of the Hurwitz group modulo its quaternion units, 2T/Q₈ = ℤ₃. The octavians carry 2T on the colour planes and only Q₈ on the matter lines. So the three exists exactly on the colour planes. Press the button.</p>
+  <p class="not"><b>Our way of speaking.</b> That this ℤ₃ is the chapter’s colour permutation, and that F₄ is the matter, are the chapter’s identifications. What is proved is the root system and the cycle.</p>
+</section>
+<div class="fig"><div class="controls"><button class="btn sm" id="om">multiply by ω</button> <button class="btn sm" id="om0">back</button> <span class="muted" id="omv"></span></div>
+  <div class="two"><div class="chart"><h4>The 48 roots of F₄</h4><div class="cap">On the plane where F₄’s Coxeter element turns by 30°. Grey: the long roots, D₄. Blue, orange, green: the three 8s of the short roots. The dots move with ω</div><div id="c-f4"></div></div>
+  <div class="chart"><h4>Where each 8 goes</h4><div class="cap">After the presses so far</div><div id="c-f4kv" class="kv" style="margin-top:14px"></div></div></div></div>
+
+<section class="story" id="whole">
+  <h2>Every section of the chapter</h2>
+  <p><span class="tag t-p">Proved</span> in Lean, on the standard axioms, for what the words in the row say. <span class="tag t-n">Numbers</span> counted exactly, not yet in Lean. <span class="tag t-c">Corrected</span> the chapter’s reading has to change. <span class="tag t-r">Reading</span> an identification. <span class="tag t-o">Not here</span> this page does not touch it.</p>
+</section>
+<div class="card" style="overflow-x:auto"><table class="n whole"><tr><th>Section</th><th>What it is about</th><th>Where it stands</th></tr>
+<tr><td>8.0</td><td>Why SU(3) × SU(2) × U(1)</td><td><span class="tag t-r">Reading</span> The chapter’s question; its own marks of theorem, computation and identification are kept.</td></tr>
+<tr><td>8.1.2–8.1.3</td><td>Colour as the stabiliser of an octonion unit; three complex planes</td><td><span class="tag t-p">Proved</span> e(ex) = −x for every unit, the planes it keeps and the frame at e₇ (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">colour_complex_structure</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">colour_frame</a>). That the stabiliser is SU(3) is ym_gap’s <span class="mono">stab_ell</span>, at the level of the Lie algebra.</td></tr>
+<tr><td>8.1.2</td><td>Which unit is time</td><td><span class="tag t-p">Proved</span> The octavians carry a Hurwitz group on exactly the three lines through e₇ (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">hurwitz_lines_meet_at_time</a>). <span class="tag t-r">Reading</span> that e₇ is time.</td></tr>
+<tr><td>8.1.4</td><td>Triality; the centre appears when the axis is pinned</td><td><span class="tag t-n">Numbers</span> triality 0 on 78 roots, 1 and 2 on 81 each, so E₈ ⊃ (SU(3) × E₆)/ℤ₃. G₂ has no centre: ym_gap’s <span class="mono">noCentreG2</span>.</td></tr>
+<tr><td>8.1.4b</td><td>The trace channel and the photon</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>8.1.5</td><td>The FCC shell, 8 + 3 + 1</td><td><span class="tag t-o">Not here</span> The chapter’s own negative result stands: the shell is not the adjoint of SU(3).</td></tr>
+<tr><td>8.1.6–8.1.7</td><td>Gell-Mann matrices, Casimirs, 2/3</td><td><span class="tag t-o">Not here</span> Integer facts of SU(3).</td></tr>
+<tr><td>8.1.8</td><td>Amplitudes, the metric bundle, Pati–Salam</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>8.1.9</td><td>Confinement cost 144 = 32 + 112</td><td><span class="tag t-p">Proved</span> from every root (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">confinement_split</a>). <span class="tag t-n">Numbers</span> for a coloured matter root the split is neutral 32 + coloured 112; neutral roots split 72 + 72.</td></tr>
+<tr><td>8.1.10</td><td>Strong CP from inversion</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>8.2.1–8.2.2</td><td>F₄ × G₂ ⊂ E₈; F₄ is matter</td><td><span class="tag t-p">Proved</span> the F₄ root system from the Hurwitz units (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">f4_root_system</a>). The branching rule 248 = (52, 1) + (1, 14) + (26, 7) as representations is still open.</td></tr>
+<tr><td>8.2.3</td><td>The Borcherds obstruction is 14</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>8.2.4</td><td>The magic square; C₃ as the triality of so(8)</td><td><span class="tag t-p">Proved</span> at the level of roots: ω = (1 + i + j + k)/2 cycles the three 8s and keeps D₄ (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">f4_triality</a>). <span class="tag t-r">Reading</span> that this is the colour permutation.</td></tr>
+<tr><td>8.3.1</td><td>240 = 72 + 6 + 162</td><td><span class="tag t-n">Numbers</span> with 27 on each weight of the triplet. <span class="tag t-p">Proved</span> the neutral roots are those orthogonal to the colour hexagon (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">neutral_iff_orth</a>). <span class="tag t-c">Corrected</span> the outside SU(3) counts generations.</td></tr>
+<tr><td>8.3.2</td><td>27 = 11 + 16 at weight three</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>8.3.3</td><td>72/72 is not a duality</td><td><span class="tag t-n">Numbers</span> the swap sends 60 of the 72 out, as the chapter says.</td></tr>
+<tr><td>8.3.4</td><td>SO(10), three generations, the colour embedding</td><td><span class="tag t-p">Proved</span> one Standard Model generation in each point of the outside triplet (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">one_generation</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">gen16_roots</a>); this settles the chapter’s colour-embedding question.</td></tr>
+<tr><td>8.3.5</td><td>Interaction tables; an equivalence principle</td><td><span class="tag t-p">Proved</span> one profile for every root (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">row_sum</a>); “every row sums to 144” is that. <span class="tag t-n">Numbers</span> the uniform 72 is E₆’s own fourth moment.</td></tr>
+<tr><td>8.3.6</td><td>Gram spectra of the sectors</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>8.3.7</td><td>Structure factor; the 7-design; the first anisotropy</td><td><span class="tag t-p">Proved</span> 60, 36, 30 in every root direction, and 39 against 57/2 in degree eight (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">moments_along_a_root</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">eighth_differs</a>).</td></tr>
+<tr><td>8.4</td><td>β₀ = 11</td><td><span class="tag t-o">Not here</span> An integer fact.</td></tr>
+<tr><td>8.5.1</td><td>Fano = Kerr = colour</td><td><span class="tag t-p">Proved</span> three lines through every point, four missing it (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">fano_three_four</a>). The Kerr side is not touched.</td></tr>
+<tr><td>8.5.2</td><td>The partition b = 3 + 4</td><td><span class="tag t-p">Proved</span> the 3 are the Hurwitz lines, the 4 the Q₈ lines (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">hurwitz_lines_meet_at_time</a>). <span class="tag t-r">Reading</span> gauge and matter.</td></tr>
+<tr><td>8.5.3</td><td>168 non-associative triples</td><td><span class="tag t-p">Proved</span> 42 and 168 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">assoc_counts</a>).</td></tr>
+<tr><td>8.5.3b</td><td>The Hamming code</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>8.5.4</td><td>SU(2)<sub>L</sub> and U(1)<sub>Y</sub></td><td><span class="tag t-p">Proved</span> SU(2) is the root e₃ + e₄ with doublets Q<sub>L</sub> and L, and the charges come out right (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">su2L_root</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">charges</a>). <span class="tag t-c">Corrected</span> the [111] projection is E₆’s extra U(1), not hypercharge.</td></tr>
+<tr><td>8.5.5</td><td>The Fano-prime Hecke comparison</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>8.6</td><td>The matter bridge to F₄(26)</td><td><span class="tag t-p">Proved</span> the F₄ the 26 belongs to; its weights are the Hurwitz units and zero twice. The map from the Hecke module is still open.</td></tr>
+<tr><td>8.9</td><td>Open problems</td><td>SU(2) × U(1) and C₃ as triality close at the level of roots; F₄ is half way; strong CP and the branching rule are untouched.</td></tr>
+</table></div>
+
+<section class="story" id="open-s">
+  <h2>What is proved, and what is our way of speaking</h2>
+  <p class="not"><b>Proved in Lean.</b> One profile for every E₈ root and 144 = 32 + 112 from each; the moments 60, 36, 30, 39 along a root against 57/2 along an axis; the neutral roots as those orthogonal to the colour hexagon. e(ex) = −x for every octonion unit and the frame at e₇; the octavians’ Hurwitz lines meet only at e₇; 42 and 168 triples. One Standard Model generation with its charges in each point of the outside triplet, the 10 and the 1, and SU(2) as the root e₃ + e₄. The F₄ root system from the Hurwitz units, the three 8s, and ω cycling them.</p>
+  <p class="not"><b>Counted in this page.</b> The 240 roots and their sectors, the splits of the 144, the 27 on each point, triality, the moments as the direction turns, the 48 roots of F₄ on their Coxeter plane.</p>
+  <p class="not"><b>Our way of speaking.</b> That e₇ is time. That the Hurwitz planes are colour and the Q₈ lines matter. That ω is the chapter’s colour permutation and F₄ the matter.</p>
+  <p class="not"><b>Not here.</b> Why these groups have the couplings they have; the masses; strong CP; the branching of E₈ under F₄ × G₂ as representations; the map from the Hecke module to F₄.</p>
+  <details class="card"><summary>The theorems on this page</summary><p class="note">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>, or fewer.</p><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">row_sum</a></td><td>Any function of the inner product, summed from one root, is the same for every root.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">fourth_moment</a></td><td>The fourth moment from every root is 144.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">confinement_split</a></td><td>The confinement split: 144 = 2 · 2⁴ + 112 · 1, the pair ±α and the 112 roots at 60° and 120°.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">moments_along_a_root</a></td><td>The moments along a root, normalised by |α|^k = 2^{k/2}: 60, 36, 30, 39 in degrees 2, 4, 6, 8.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">eighth_differs</a></td><td>The degree-eight moment differs between directions: along a root it is 39 (moments_along_a_root), along the first axis 57/2 (RH.GluedGenus.e8_moment_eight_e1_vendored). Through degree six the root-direction moments 60, 36, 30 are the sphere&#x27;s, the 7-design.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Roots.lean">neutral_iff_orth</a></td><td>The neutral roots are exactly the roots orthogonal to the colour A₂: the C₃-fixed roots and the E₆ roots are one set.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">oct_neg_one_mul</a></td><td>(−1) x = −x in the integral octonions.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">colour_complex_structure</a></td><td>Left multiplication by an imaginary unit is a complex structure: e(e x) = −x, from alternativity.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">colour_preserves_plane</a></td><td>J_{e₇} keeps the orthogonal complement of 1 and e₇.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">colour_frame</a></td><td>The colour frame: J_{e₇} pairs e₁ ↦ −e₆, e₂ ↦ e₅, e₃ ↦ e₄ (thesis indices eᵢ = eI (i − 1)).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">fano_three_four</a></td><td>Three lines through every point, four missing it.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">hurwitz_lines_meet_at_time</a></td><td>The Hurwitz lines meet at the time axis. The quaternion lines carrying 24 unit octavians are exactly the lines through e₇ (index 6), e₇ is the only point on all three, and the lines missing e₇ carry 8.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Octonion.lean">assoc_counts</a></td><td>42 associative, 168 non-associative ordered triples of distinct imaginary units.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">mem_odd</a></td><td>A vector of {±1}⁸ with coordinate sum ≡ 0 (mod 4) is an E8 root.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">mem_even</a></td><td>An integer vector with one 2 in place 0, one ±2 in a place of 3…7, zeros elsewhere is an E8 root.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">gen16_card</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">gen16_pm</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">gen16_roots</a></td><td>The 16 are E8 roots, in each of the three weights of the outside 3.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">one_generation</a></td><td>One Standard Model generation: the (4T₃, 12Y) of the 16.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">charges</a></td><td>The electric charges 12 Q = 3·(4T₃) + 12Y.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">colour</a></td><td>Colour: σ keeps the 16 and the charges; its fixed points are the four leptons.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">gen10_card</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">gen10_roots</a></td><td>The 10 are E8 roots (2, 0, 0; ±2eⱼ).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">exotics</a></td><td>The 10: two Higgs doublets (±2, ±6) and the vector-like D, D^c (0, ±4). The same formulas 4T₃ = x₃ + x₄, 12Y = 3(x₃ − x₄) − 2(x₅ + x₆ + x₇) in doubled coordinates.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">singlet_root</a></td><td>The singlet (0, −2, −2; 0) is an E8 root.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/Generations.lean">su2L_root</a></td><td>SU(2)_L is generated by the neutral root γ = e₃ + e₄: on the 16, ⟨x, γ⟩ = 2 · 4T₃ in doubled units.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">cards</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">d4_eq</a></td><td>The long roots are the Hurwitz units turned by 1 + i.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">f4_root_system</a></td><td>f4 is a root system: integer Cartan numbers and closure under every reflection.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">two_lengths</a></td><td>Two root lengths, ratio √2: short hurw (norm 4 doubled), long d4 (norm 8).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">short_triplet</a></td><td>The short roots are the three Q₈ cosets of 2T: 8_v, 8_s, 8_c.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">f4_triality</a></td><td>Triality: left multiplication by ω keeps the inner product, keeps f4 and d4, and cycles 8_v → 8_s → 8_c → 8_v.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh8/F4.lean">omega_cube</a></td><td>ω³ = −1 on the roots.</td></tr><tr><td><a class="mono" href="../../Vendor/Dec12/Designs.lean">e8_inner_counts_vendored</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Dec12/Designs.lean">e8_isDesignDelsarte_seven_vendored</a></td><td>The E8 roots pass Delsarte&#x27;s test up to degree 7.</td></tr><tr><td><a class="mono" href="../../Vendor/Dec12/Designs.lean">e8_moment_eight_e1_vendored</a></td><td>∑_{roots} x₁⁸ = 57/2: 28 roots ±e₁ ± eⱼ give 1 each, the 128 roots (±½)⁸ give 1/256 each.</td></tr></table></details>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="hysteresis.html">Hysteresis and condensation</a></span><span><small>Next</small><a href="thesis9.html">The strong force, Yang–Mills and QED (thesis chapter 9)</a></span></nav>
+<footer>Generated by <span class="mono">scripts/thesis8view.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/thesis8.axioms.out</span>. The counts and the pictures are made in this page.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const svg = (id, w, h, aria, s) => { $(id).innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${s}</svg>`; }, num = (v, d = 2) => String(+v.toFixed(d)).replace('-', '−'), css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const txt = (x, y, t, o = '') => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="12" fill="var(--muted)" ${o}>${t}</text>`, line = (pts, sx, sy) => pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join('');
+const kv = (id, rows) => { $(id).innerHTML = rows.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join(''); };
+
+// chapter 8 on the E8 roots, the octavians and F4 (scripts/thesis8view.py)
+const FANO = {"lines": [[0, 1, 2], [0, 3, 4], [0, 5, 6], [1, 3, 5], [1, 4, 6], [2, 3, 6], [2, 4, 5]], "count": [8, 8, 24, 8, 24, 24, 8]}, PF4 = [[0.6279630301995539, -0.6279630301995546, -2.78871605896371e-16, 0.4597008433809832], [0.6279630301995547, 0.6279630301995539, 0.45970084338098305, 1.058560508311092e-16]];
+const mod = (a, n) => ((a % n) + n) % n, dot = (x, y) => x.reduce((s, t, i) => s + t * y[i], 0);
+
+// ---------- the 240 roots, by the rule of RH.GluedGenus.e8RootsDbl: doubled coordinates all even or all odd, sum ≡ 0 mod 4, ∑ x² = 8 ----------
+const E8 = (() => { const R = []; for (let n = 0; n < 6561; n++){ let m = n; const v = []; for (let i = 0; i < 8; i++){ v.push([-2, 0, 2][m % 3]); m = Math.floor(m / 3); } if (dot(v, v) === 8 && mod(v.reduce((a, b) => a + b), 4) === 0) R.push(v); }
+  for (let n = 0; n < 256; n++){ const v = []; for (let i = 0; i < 8; i++) v.push(n >> i & 1 ? -1 : 1); if (mod(v.reduce((a, b) => a + b), 4) === 0) R.push(v); } return R; })();
+const isNeu = x => x[0] === x[1] && x[1] === x[2], isCol = x => x.slice(3).every(t => t === 0) && x[0] + x[1] + x[2] === 0, sector = x => isNeu(x) ? 'neutral' : isCol(x) ? 'colour' : 'matter';
+const A1 = [2, -2, 0, 0, 0, 0, 0, 0], A2 = [0, 2, -2, 0, 0, 0, 0, 0], tri = x => mod(dot(x, A1) / 4 + 2 * dot(x, A2) / 4, 3);
+
+// ---------- the Fano plane ----------
+const FP = (() => { const V = {5: [230, 40], 4: [40, 370], 3: [420, 370]}, mid = (a, b) => [(V[a][0] + V[b][0]) / 2, (V[a][1] + V[b][1]) / 2]; return {5: V[5], 4: V[4], 3: V[3], 0: mid(3, 4), 1: mid(3, 5), 2: mid(4, 5), 6: [230, (40 + 370 + 370) / 3]}; })();
+let FSEL = 6;
+function drawFano(){ const cx = FP[6][0], cy = FP[6][1], r = Math.hypot(FP[0][0] - cx, FP[0][1] - cy); let s = '';
+  FANO.lines.forEach((l, k) => { const on = l.includes(FSEL), w = FANO.count[k] === 24 ? 5 : 1.8, col = on ? 'var(--c1)' : 'var(--c0)', op = on ? 1 : .55, tip = `data-tip="line {e${l.map(i => i + 1).join(', e')}}: ${FANO.count[k]} unit octavians"`;
+    if (l.includes(0) && l.includes(1) && l.includes(2)) s += `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-opacity="${op}" ${tip}/>`;
+    else { const P = l.map(i => FP[i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]); s += `<line x1="${P[0][0]}" y1="${P[0][1]}" x2="${P[2][0]}" y2="${P[2][1]}" stroke="${col}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round" ${tip}/>`; } });
+  for (let i = 0; i < 7; i++){ const [x, y] = FP[i], sel = i === FSEL; s += `<g style="cursor:pointer" data-p="${i}" data-tip="e${i + 1}"><circle cx="${x}" cy="${y}" r="${sel ? 15 : 12}" fill="${sel ? 'var(--c1)' : 'var(--panel)'}" stroke="var(--ink)" stroke-width="1.6"/>${txt(x, y + 4.5, 'e' + (i + 1), `text-anchor="middle" style="fill:${sel ? 'var(--panel)' : 'var(--ink)'};font-weight:600"`)}</g>`; }
+  svg('c-fano', 460, 410, 'The Fano plane of the thesis cross product, with the unit octavians on each line', s);
+  $('c-fano').querySelectorAll('[data-p]').forEach(g => g.onclick = () => { FSEL = +g.dataset.p; drawFano(); });
+  const mine = FANO.lines.map((l, k) => [l, FANO.count[k]]).filter(([l]) => l.includes(FSEL)), thick = mine.filter(([, c]) => c === 24).length;
+  kv('c-fanokv', mine.map(([l, c]) => [`{e${l.map(i => i + 1).join(', e')}}`, c === 24 ? '24: a Hurwitz group' : '8: ±1, ±i, ±j, ±k']).concat([['lines with 24 through it', `${thick} of 3`]]));
+  $('fsay').textContent = thick === 3 ? 'e7 is the only point on all three Hurwitz lines: the axis the octavians pick.' : `e${FSEL + 1} lies on ${thick} Hurwitz line${thick === 1 ? '' : 's'}. Only e7 lies on all three.`;
+  $('fpick').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => `<button class="btn sm${i === FSEL ? ' on' : ''}" data-q="${i}">e${i + 1}</button>`).join(' ');
+  $('fpick').querySelectorAll('[data-q]').forEach(b => b.onclick = () => { FSEL = +b.dataset.q; drawFano(); });
+  $('c-fano').dataset.ok = FANO.lines.every((l, k) => (FANO.count[k] === 24) === l.includes(6)) && [0, 1, 2, 3, 4, 5].every(p => FANO.lines.filter((l, k) => FANO.count[k] === 24 && l.includes(p)).length < 3); }
+
+// ---------- the profile of a root and the split of its 144 ----------
+let PR = E8.find(isNeu);
+const pick = f => { const c = E8.filter(f); PR = c[Math.floor(Math.random() * c.length)]; drawProf(); };
+function drawProf(){ const x = PR, cnt = [2, 1, 0, -1, -2].map(v => E8.filter(y => dot(x, y) / 4 === v).length), W = 460, H = 300, mx = 130, bw = 62, X = i => 50 + i * 78, Y = c => H - 40 - c / mx * (H - 80);
+  let s = `<g class="ax"><line x1="40" x2="${W - 10}" y1="${H - 40}" y2="${H - 40}"/></g>`;
+  cnt.forEach((c, i) => { s += `<rect x="${X(i)}" y="${Y(c).toFixed(1)}" width="${bw}" height="${(H - 40 - Y(c)).toFixed(1)}" rx="3" fill="var(--c1)" fill-opacity="${i === 2 ? .45 : .85}" data-tip="${c} roots at inner product ${[2, 1, 0, -1, -2][i]}"/>` + txt(X(i) + bw / 2, Y(c) - 7, c, 'text-anchor="middle" style="fill:var(--ink);font-weight:600"') + txt(X(i) + bw / 2, H - 20, num([2, 1, 0, -1, -2][i]), 'text-anchor="middle"'); });
+  s += txt(W / 2, H - 4, 'inner product α·β', 'text-anchor="middle"'); svg('c-prof', W, H, 'Inner products from one root', s);
+  const f4 = (y) => (dot(x, y) / 4) ** 4, neu = E8.filter(isNeu).reduce((q, y) => q + f4(y), 0), all = E8.reduce((q, y) => q + f4(y), 0), rest = all - neu, H2 = 300, Wd = 400, sc = (Wd - 40) / 144;
+  let q = `<rect x="20" y="70" width="${(neu * sc).toFixed(1)}" height="64" fill="var(--c0)" data-tip="from the colour-neutral roots: ${neu}"/><rect x="${(20 + neu * sc).toFixed(1)}" y="70" width="${(rest * sc).toFixed(1)}" height="64" fill="var(--c2)" data-tip="from the other roots: ${rest}"/>`;
+  q += txt(20 + neu * sc / 2, 108, neu ? neu : '', 'text-anchor="middle" style="fill:var(--panel);font-weight:600;font-size:16px"') + txt(20 + neu * sc + rest * sc / 2, 108, rest, 'text-anchor="middle" style="fill:var(--panel);font-weight:600;font-size:16px"');
+  q += txt(20, 56, `this root is ${sector(x)}; its fourth moment is ${all}`, 'style="fill:var(--ink);font-size:14px"') + txt(20, 160, 'grey: from the 72 neutral roots', '') + txt(20, 178, 'orange: from the other 168', '');
+  [['neutral', '72 + 72'], ['matter', '32 + 112'], ['colour', '0 + 144']].forEach(([k, v], i) => { q += txt(20, 216 + 20 * i, `a ${k} root: ${v}`, `style="fill:${sector(x) === k ? 'var(--ink)' : 'var(--muted)'};font-weight:${sector(x) === k ? 600 : 400}"`); });
+  svg('c-split', Wd, H2, 'The fourth moment of the chosen root, split by sector', q); $('pkv').textContent = '(' + x.map(t => num(t / 2)).join(', ') + ')';
+  $('c-split').dataset.ok = all === 144 && cnt.join() === '1,56,126,56,1' && (sector(x) === 'neutral' ? neu === 72 : sector(x) === 'matter' ? neu === 32 : neu === 0); }
+$('pk-n').onclick = () => pick(isNeu); $('pk-m').onclick = () => pick(x => sector(x) === 'matter'); $('pk-c').onclick = () => pick(isCol); $('pk-a').onclick = () => pick(() => true);
+
+// ---------- the roots seen from the colour plane ----------
+function drawHex(){ const P = new Map(); E8.forEach(x => { const u = (x[0] - x[1]) / Math.SQRT2, v = (x[0] + x[1] - 2 * x[2]) / Math.sqrt(6), k = u.toFixed(4) + ',' + v.toFixed(4); if (!P.has(k)) P.set(k, {u, v, n: 0, t: tri(x), s: sector(x)}); P.get(k).n++; });
+  const W = 460, H = 420, sc = 62, cx = W / 2, cy = H / 2; let s = '';
+  for (const p of P.values()) if (p.s === 'colour') s += `<line x1="${cx}" y1="${cy}" x2="${(cx + sc * p.u).toFixed(1)}" y2="${(cy - sc * p.v).toFixed(1)}" stroke="var(--c0)" stroke-opacity=".35" stroke-dasharray="3 4"/>`;
+  for (const p of P.values()){ const r = 5 + 3.2 * Math.sqrt(p.n), col = p.t === 0 ? 'var(--c0)' : p.t === 1 ? 'var(--c1)' : 'var(--c2)'; s += `<circle cx="${(cx + sc * p.u).toFixed(1)}" cy="${(cy - sc * p.v).toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity=".85" stroke="var(--panel)" stroke-width="1.5" data-tip="${p.n} root${p.n > 1 ? 's' : ''}, ${p.s}, triality ${p.t}"/>` + txt(cx + sc * p.u, cy - sc * p.v + 4.5, p.n > 1 ? p.n : '', 'text-anchor="middle" style="fill:var(--panel);font-weight:600"'); }
+  svg('c-hex', W, H, 'The 240 roots of E8 projected on the plane of the colour hexagon', s);
+  const n = f => E8.filter(f).length, t1 = n(x => sector(x) === 'matter' && tri(x) === 1), t2 = n(x => sector(x) === 'matter' && tri(x) === 2);
+  kv('c-hexkv', [['roots', E8.length], ['neutral (middle), E₆', n(isNeu)], ['colour (hexagon)', n(isCol)], ['matter (six points)', n(x => sector(x) === 'matter')], ['on each matter point', [...P.values()].filter(p => p.s === 'matter').map(p => p.n).join(', ')], ['triality 1 · 2', `${t1} · ${t2}`], ['neutral split', `${n(x => isNeu(x) && x[0] === 0)} D₅ + ${n(x => isNeu(x) && x[0] !== 0)} spinors`]]);
+  $('c-hex').dataset.ok = E8.length === 240 && n(isNeu) === 72 && n(isCol) === 6 && t1 === 81 && t2 === 81 && [...P.values()].filter(p => p.s === 'matter').every(p => p.n === 27); }
+
+// ---------- moments as the direction turns ----------
+const MOM = th => { const c = Math.cos(th), s = Math.sin(th); return [2, 4, 6, 8].map(k => E8.reduce((q, x) => q + ((x[0] * c + x[1] * s) / 2) ** k, 0)); };
+const MCURVE = (() => { const out = []; for (let d = 0; d <= 90; d++) out.push([d, MOM(d * Math.PI / 180)]); return out; })();
+function drawMom(){ const d = +$('th').value, W = 460, H = 300, X = a => 50 + a / 90 * (W - 70), Y = v => H - 34 - (v - 24) / 18 * (H - 60); $('thv').textContent = d + '°';
+  let s = '<g class="ax">' + [24, 30, 36, 42].map(v => `<line x1="44" x2="${W - 16}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>` + txt(36, Y(v) + 4, v, 'text-anchor="end"')).join('') + '</g>';
+  [0, 1, 2, 3].forEach(k => { const col = k === 3 ? 'var(--c2)' : 'var(--c1)'; s += `<path d="${line(MCURVE.map(p => [p[0], p[1][k]]), X, Y)}" fill="none" stroke="${col}" stroke-width="${k === 3 ? 2.6 : 1.8}" stroke-opacity="${k === 3 ? 1 : .55 + .15 * k}"/>` + txt(W - 14, Y(MCURVE[90][1][k]) - 6, 'k = ' + (2 * k + 2), 'text-anchor="end"'); });
+  s += `<line x1="${X(45)}" x2="${X(45)}" y1="16" y2="${H - 34}" stroke="var(--c0)" stroke-dasharray="3 4"/>` + txt(X(45), 14, 'the root e₀ + e₁', 'text-anchor="middle"') + txt(X(0) + 4, 14, 'the axis e₀', '');
+  const m = MOM(d * Math.PI / 180); s += `<line x1="${X(d)}" x2="${X(d)}" y1="20" y2="${H - 34}" stroke="var(--ink)" stroke-opacity=".5"/>` + m.map((v, k) => `<circle cx="${X(d)}" cy="${Y(v).toFixed(1)}" r="4.5" fill="${k === 3 ? 'var(--c2)' : 'var(--c1)'}"/>`).join('');
+  [0, 30, 45, 60, 90].forEach(a => { s += txt(X(a), H - 14, a + '°', 'text-anchor="middle"'); }); svg('c-mom', W, H, 'The sums of (α·u)^k as u turns', s);
+  kv('c-momkv', m.map((v, k) => [`k = ${2 * k + 2}`, num(v, 4)]));
+  const at0 = MOM(0), at45 = MOM(Math.PI / 4); $('c-mom').dataset.ok = MCURVE.every(p => Math.abs(p[1][0] - 60) < 1e-9 && Math.abs(p[1][1] - 36) < 1e-9 && Math.abs(p[1][2] - 30) < 1e-9) && Math.abs(at0[3] - 28.5) < 1e-9 && Math.abs(at45[3] - 39) < 1e-9; }
+$('th').addEventListener('input', drawMom);
+
+// ---------- one generation: 4T3 = x3 + x4, 12Y = 3(x3 − x4) − 2(x5 + x6 + x7), as in Generations.lean ----------
+const PERM = [[0, 1, 2], [1, 0, 2], [1, 2, 0]], NAME = {'2,2': 'u_L', '-2,2': 'd_L', '0,-8': 'u^c', '0,4': 'd^c', '2,-6': 'ν', '-2,-6': 'e', '0,12': 'e^c', '0,0': 'ν^c'};
+let GEN = 0;
+function genRoots(g){ const pm = p => { const o = [0, 0, 0]; PERM[g].forEach((j, i) => { o[j] = p[i]; }); return o; }, has = (pre, rest) => E8.filter(x => x[0] === pre[0] && x[1] === pre[1] && x[2] === pre[2] && rest(x));
+  return {s16: has(pm([1, -1, -1]), x => x.slice(3).every(t => Math.abs(t) === 1)), s10: has(pm([2, 0, 0]), () => true), s1: has(pm([0, -2, -2]), () => true)}; }
+const t3 = x => x[3] + x[4], hy = x => 3 * (x[3] - x[4]) - 2 * (x[5] + x[6] + x[7]);
+function drawGen(){ const G = genRoots(GEN), W = 460, H = 380, X = t => 230 + t * 120, Y = y => 190 - y * 120, show = $('g10').checked; let s = '<g class="ax">' + [-1, -.5, 0, .5, 1].map(y => `<line x1="40" x2="${W - 20}" y1="${Y(y)}" y2="${Y(y)}"/>` + txt(34, Y(y) + 4, num(y), 'text-anchor="end"')).join('') + [-.5, 0, .5].map(t => txt(X(t), H - 8, 'T₃ = ' + num(t), 'text-anchor="middle"')).join('') + '</g>';
+  const cells = new Map(), add = (x, kind) => { const k = t3(x) + ',' + hy(x) + ',' + kind; if (!cells.has(k)) cells.set(k, {t: t3(x) / 4, y: hy(x) / 12, kind, xs: []}); cells.get(k).xs.push(x); };
+  G.s16.forEach(x => add(x, '16')); if (show){ G.s10.forEach(x => add(x, '10')); G.s1.forEach(x => add(x, '1')); }
+  for (const c of cells.values()){ const off = c.kind === '16' ? 0 : 26, cx = X(c.t) + off, cy = Y(c.y), n = c.xs.length, Q = c.t + c.y, nm = c.kind === '16' ? NAME[(c.t * 4) + ',' + (c.y * 12)] : c.kind === '1' ? 'singlet' : Math.abs(c.t) > 0 ? (c.y > 0 ? 'H_u' : 'H_d') : (c.y > 0 ? 'D^c' : 'D');
+    const tip = `data-tip="${nm}: T₃ = ${num(c.t)}, Y = ${num(c.y, 3)}, charge ${num(Q, 3)}${n === 3 ? ', three colours' : ''}"`;
+    if (n === 3) [0, 1, 2].forEach(j => { const a = -Math.PI / 2 + j * 2 * Math.PI / 3; s += `<circle cx="${(cx + 9 * Math.cos(a)).toFixed(1)}" cy="${(cy + 9 * Math.sin(a)).toFixed(1)}" r="6.5" fill="${c.kind === '16' ? ['var(--c2)', 'var(--c3)', 'var(--c1)'][j] : 'none'}" stroke="${c.kind === '16' ? 'var(--panel)' : 'var(--c0)'}" stroke-width="1.6" ${tip}/>`; });
+    else s += `<circle cx="${cx}" cy="${cy}" r="8" fill="${c.kind === '16' ? 'var(--ink)' : 'none'}" stroke="${c.kind === '16' ? 'var(--panel)' : 'var(--c0)'}" stroke-width="1.6" ${tip}/>`;
+    s += txt(cx + (n === 3 ? 18 : 13), cy + 4, nm.replace('^c', 'ᶜ').replace('_L', 'ʟ').replace('_u', 'ᵤ').replace('_d', 'ᵈ'), `style="fill:${c.kind === '16' ? 'var(--ink)' : 'var(--muted)'}"`); }
+  svg('c-gen', W, H, 'One generation of the Standard Model read off 27 roots of E8', s);
+  $('c-gentab').innerHTML = '<table class="n"><tr><th>particle</th><th>root (doubled)</th><th>T₃</th><th>Y</th><th>Q</th></tr>' + G.s16.slice().sort((a, b) => hy(b) - hy(a) || t3(b) - t3(a)).map(x => `<tr><td>${NAME[t3(x) + ',' + hy(x)]}</td><td class="mono">${x.join(' ')}</td><td>${num(t3(x) / 4)}</td><td>${num(hy(x) / 12, 3)}</td><td>${num(t3(x) / 4 + hy(x) / 12, 3)}</td></tr>`).join('') + '</table>';
+  [0, 1, 2].forEach(i => $('g' + i).classList.toggle('on', i === GEN));
+  const want = {'2,2': 3, '-2,2': 3, '0,-8': 3, '0,4': 3, '2,-6': 1, '-2,-6': 1, '0,12': 1, '0,0': 1}, got = {}; G.s16.forEach(x => { const k = t3(x) + ',' + hy(x); got[k] = (got[k] || 0) + 1; });
+  $('c-gen').dataset.ok = G.s16.length === 16 && G.s10.length === 10 && G.s1.length === 1 && Object.keys(want).every(k => got[k] === want[k]); }
+[0, 1, 2].forEach(i => $('g' + i).onclick = () => { GEN = i; drawGen(); }); $('g10').addEventListener('change', drawGen);
+
+// ---------- F4: the Hurwitz units and (1 + i) times them; ω = (1 + i + j + k)/2 on the left, dmul as in F4.lean ----------
+const dmul = (x, y) => [(x[0] * y[0] - x[1] * y[1] - x[2] * y[2] - x[3] * y[3]) / 2, (x[0] * y[1] + x[1] * y[0] + x[2] * y[3] - x[3] * y[2]) / 2, (x[0] * y[2] - x[1] * y[3] + x[2] * y[0] + x[3] * y[1]) / 2, (x[0] * y[3] + x[1] * y[2] - x[2] * y[1] + x[3] * y[0]) / 2];
+const F4R = (() => { const R = []; for (let n = 0; n < 625; n++){ let m = n; const v = []; for (let i = 0; i < 4; i++){ v.push(m % 5 - 2); m = Math.floor(m / 5); } const q = dot(v, v); if ((q === 4 || q === 8) && (v.every(t => Math.abs(t) === 1) || v.every(t => t % 2 === 0))) R.push(v); } return R; })();
+const cls = v => dot(v, v) === 8 ? 'd4' : v.every(t => t % 2 === 0) ? 'v' : v.reduce((a, b) => a * b, 1) === 1 ? 's' : 'c', OMG = [1, 1, 1, 1], CCOL = {d4: 'var(--c0)', v: 'var(--c1)', s: 'var(--c2)', c: 'var(--c3)'}, CNAME = {v: '8ᵥ: ±1, ±i, ±j, ±k', s: '8ₛ: even minus signs', c: '8꜀: odd minus signs'};
+let OM = 0;
+function drawF4(){ const W = 460, H = 440, cx = W / 2, cy = H / 2, sc = 160, P = v => [cx + sc * dot(PF4[0], v) / 2, cy - sc * dot(PF4[1], v) / 2], key = v => v.join(); let s = '';
+  [...new Set(F4R.map(v => Math.hypot(dot(PF4[0], v), dot(PF4[1], v)).toFixed(4)))].forEach(r => { s += `<circle cx="${cx}" cy="${cy}" r="${(sc * r / 2).toFixed(1)}" fill="none" stroke="var(--line)"/>`; });
+  F4R.forEach(v => { let w = v; for (let i = 0; i < OM; i++) w = dmul(OMG, w); const [x, y] = P(w), c = cls(v), lab = c === 'd4' ? 'a long root (D₄)' : CNAME[c];
+    s += `<g class="mv" style="transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)"><circle r="${c === 'd4' ? 5 : 7.5}" fill="${CCOL[c]}" fill-opacity="${c === 'd4' ? .55 : .92}" stroke="var(--panel)" stroke-width="1.4" data-tip="(${v.map(t => num(t / 2)).join(', ')}) — ${lab}; after ${OM} press${OM === 1 ? '' : 'es'} at (${w.map(t => num(t / 2)).join(', ')})"/></g>`; });
+  svg('c-f4', W, H, 'The 48 roots of F4 on a Coxeter plane, moved by left multiplication by omega', s);
+  const S = new Set(F4R.map(key)), img = (c, k) => { const A = F4R.filter(v => cls(v) === c).map(v => { let w = v; for (let i = 0; i < k; i++) w = dmul(OMG, w); return cls(w); }); return [...new Set(A)].join(); };
+  kv('c-f4kv', ['v', 's', 'c'].map(c => [CNAME[c].split(':')[0] + ' →', CNAME[img(c, OM)] ? CNAME[img(c, OM)].split(':')[0] : img(c, OM)]).concat([['long roots →', img('d4', OM) === 'd4' ? 'long roots' : img('d4', OM)], ['ω³', 'minus one']]));
+  $('omv').textContent = OM ? `ω applied ${OM} time${OM === 1 ? '' : 's'}` : '';
+  const cyc = img('v', 1) === 's' && img('s', 1) === 'c' && img('c', 1) === 'v' && img('d4', 1) === 'd4', root = F4R.every(a => F4R.every(b => { const k = 2 * dot(a, b) / dot(b, b); return Number.isInteger(k) && S.has(key(a.map((t, i) => t - k * b[i]))); }));
+  $('c-f4').dataset.ok = F4R.length === 48 && cyc && root && F4R.every(v => key(dmul(OMG, dmul(OMG, dmul(OMG, v)))) === key(v.map(t => -t))); }
+$('om').onclick = () => { OM++; drawF4(); }; $('om0').onclick = () => { OM = 0; drawF4(); };
+
+drawFano(); drawProf(); drawHex(); drawMom(); drawGen(); drawF4();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawFano(); drawProf(); drawHex(); drawMom(); drawGen(); drawF4(); });
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

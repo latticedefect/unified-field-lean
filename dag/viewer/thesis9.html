@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The strong force, Yang–Mills and QED (thesis chapter 9)</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>The strong force, Yang–Mills and QED (thesis chapter 9)</h1>
+  <nav class="sec"><a href="#floor">The gap floor</a><a href="#surface">One surface</a><a href="#tile">Tiling and AdS</a><a href="#root">What a prime certifies</a><a href="#block">The block</a><a href="#run">The running</a><a href="#ads">The AdS side</a><a href="#check">The arithmetic</a><a href="#whole">Every section</a><a href="#open-s">What is proved</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="surfacewave.html">The wave on the modular surface</a><a href="chain.html">The derivation chain, in Lean</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="tau.html">Ramanujan’s τ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="thesis8.html">The gauge group from the cell (thesis chapter 8)</a><a href="thesis10.html">The Standard Model Lagrangian (thesis chapter 10)</a><a href="thesis11.html">Quantum mechanics from the flip (thesis chapter 11)</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Subjects</p><p><span class="vk vk-now">Current</span>The whole chapter, section by section. <b>Proved:</b> Deligne’s floor (√q − 1)² is the exact infimum of the gaps over the supersingular tower and, over q + 1, the AdS black-hole window; the surface gap and the joint floor; tiling and AdS pick the primes 2 and 3; a prime certifies at most log cosh η<sub>q</sub> per lattice step, and on a block the root sits at q = 2, AdS₅; the AdS₅ thermal numbers. <b>Numbers:</b> against the large-N lattice the T⁻² tail is twice too big. <b>Open:</b> the gap of Yang–Mills at weak coupling, the way back from 11/25.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+<style>.story{max-width:760px;font-size:17px;line-height:1.65} .story p{margin:0 0 14px} .fig{margin:18px 0 26px} .fig .chart{margin:0} .cap2{font-size:14px;color:var(--muted);max-width:760px;margin:8px 0 0}
+.btn.sm{padding:3px 10px;font-size:13.5px} .btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)} .fig .controls{align-items:center;gap:8px 12px} details.card{margin-top:12px} details.card>summary{cursor:pointer;font-weight:600}
+#bar{position:sticky;top:46px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 20px;font-size:15px} #bar b{font-variant-numeric:tabular-nums}
+@media (max-width:820px){.story{font-size:16px}}</style>
+
+<style>:root{--c1:#2a78d6;--c2:#e2711d;--c3:#2e9e6b;--c0:#8a8780;--neg:#e34948;--mid:#f0efec} @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c1:#3987e5;--c2:#ef8a3c;--c3:#3fae7c;--c0:#9a978f;--neg:#e66767;--mid:#383835}} :root[data-theme="dark"]{--c1:#3987e5;--c2:#ef8a3c;--c3:#3fae7c;--c0:#9a978f;--neg:#e66767;--mid:#383835}
+.story sup,.story sub{line-height:0} table.whole td,table.whole th{text-align:left!important;font-family:inherit;vertical-align:top;line-height:1.5} table.whole td:first-child{white-space:nowrap} table.whole td:nth-child(2){min-width:180px}
+@media (max-width:820px){table.whole td:nth-child(2){min-width:0;width:26%} table.whole td:first-child{white-space:normal;width:15%}} #whole+.card{margin:6px 0 26px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:9px;margin-right:6px;white-space:nowrap} .t-p{background:color-mix(in srgb,var(--c3) 22%,transparent)} .t-c{background:color-mix(in srgb,var(--c2) 25%,transparent)} .t-n{background:color-mix(in srgb,var(--c1) 20%,transparent)} .t-r{background:var(--mid)} .t-o{border:1px solid var(--line)}</style>
+<section class="story" id="ask">
+  <h2>The question</h2>
+  <p>Chapter 9 of the thesis is about the strong force. Its first claim is the largest: that the mass gap of Yang–Mills theory, one of the Clay problems, is a theorem of Pierre Deligne’s from 1974. Deligne proved that the eigenvalues of the Hecke operators are at most 2√q in size. On the network of supersingular curves at a prime level, T<sub>q</sub> has one eigenvalue q + 1, the wave that is the same everywhere, and all the others inside [−2√q, 2√q]. So there is a gap, at least (√q − 1)², at every level. The chapter reads this gap as the mass gap.</p>
+  <p>The chapter then reads glueballs, the QCD scale, nuclear binding and the coefficients of QED’s perturbation series off the same networks. This page goes through it with the tree’s Lean: what the gap is exactly, what it can and cannot certify for Yang–Mills, where black holes come in, and what the arithmetic of §9.5 tests. At the end there is <a href="#whole">a table with every section of the chapter</a> and where it stands.</p>
+</section>
+
+<section class="story" id="floor">
+  <h2>The gap floor</h2>
+  <p>Deligne’s bound is a floor: every cusp value of T<sub>q</sub> has gap at least (√q − 1)² below q + 1, at every level (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">gap_ge</a>). Is it ever reached? At one level no, but along the tower of levels yes. Jean-Pierre Serre proved in 1997 that the eigenvalues spread out with a definite density, the q-Plancherel density drawn below, and that density reaches the edges ±2√q. So for every ε some level has a gap within ε of the floor (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">gap_floor_sharp</a>), and (√q − 1)² is the greatest lower bound of the gaps, not just a bound (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">gap_floor_isGLB</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">tower_gap</a>).</p>
+  <p>The chapter noticed, from a scan, that its smallest gaps sit just above the width of a window of black holes, 0.057 at q = 2 and 0.134 at q = 3. The Lean shows these are the same number exactly. Divide the floor by q + 1: (√q − 1)²/(q + 1) = 1 − 2√q/(q + 1). That is 1 − T<sub>min</sub>/T<sub>HP</sub>, the fraction of temperatures where an anti-de Sitter black hole exists but does not yet win, for the hole whose Hecke factor has degree q (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">floor_is_window</a>). Its boundary has dimension d = 2q/(q − 1): 4 at q = 2, 3 at q = 3.</p>
+  <p>The chapter’s “colour factor” Δ(T₃)/Δ(T₂) = 1.76 ≈ √3 is a ratio at level 167 only. The floors themselves have ratio (√3 − 1)²/(√2 − 1)², more than 3 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">floor_ratio_gt_three</a>).</p>
+</section>
+<div class="fig"><div class="controls"><span class="muted">the prime q:</span> <span id="qpick"></span></div>
+  <div class="two"><div class="chart"><h4>Where the eigenvalues lie</h4><div class="cap">The q-Plancherel density on [−2√q, 2√q], Serre’s law. Orange: the wave that is the same everywhere, at q + 1. The gap between is at least (√q − 1)²</div><div id="c-planch"></div></div>
+  <div class="chart"><h4>The floor and the window</h4><div class="cap">Computed in the page</div><div id="c-floorkv" class="kv" style="margin-top:14px"></div></div></div></div>
+
+<section class="story" id="surface">
+  <h2>Several primes on one surface</h2>
+  <p>§9.3.7 puts several Hecke operators on one network at once, with weights z<sub>q</sub>, on the surface Σ z<sub>q</sub>(q + 1) = 1 where the wave that is the same everywhere stands still. The cusp waves then see 1 − Σ z<sub>q</sub> a<sub>q</sub>. Is that a gap for all of them together?</p>
+  <p>It is, at every level, as an operator bound with no joint diagonalisation: 1 − Σ z<sub>q</sub>T<sub>q</sub> ≥ Σ z<sub>q</sub>(√q − 1)² on the cusp space (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/SurfaceGap.lean">surface_gap_every_level</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/SurfaceGap.lean">pair_le</a>). And the bound is the best one. Along the tower two different primes decouple: the normalised trace of T<sub>q</sub>T<sub>r</sub> goes to zero (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Joint.lean">pair_decouple</a>), the eigenvalues at q and r become independent, and somewhere both sit at their edges together (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Joint.lean">joint_ge</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Joint.lean">joint_floor_sharp</a>). The chapter’s equal traces at level 167, 22 = 22 and 16 = 16, are facts of that level, not a law.</p>
+  <p>Below, the joint density of the eigenvalues of T₂ and T₃ in the limit, and the point of the surface you choose. The floor is reached at the corner, where both are at their Ramanujan edges.</p>
+</section>
+<div class="fig"><div class="controls"><label for="zt">point on the surface, share of T₂: <b id="ztv"></b></label> <input id="zt" type="range" min="0" max="100" value="50" style="flex:1;min-width:180px"></div>
+  <div class="two"><div class="chart"><h4>The joint law of T₂ and T₃</h4><div class="cap">Across: the eigenvalue of T₂. Up: that of T₃. Shade: the product of the two Plancherel densities. Line: where 1 − z₂λ − z₃μ equals its floor</div><div id="c-joint"></div></div>
+  <div class="chart"><h4>On the surface</h4><div class="cap">3z₂ + 4z₃ = 1</div><div id="c-jointkv" class="kv" style="margin-top:14px"></div></div></div></div>
+
+<section class="story" id="tile">
+  <h2>Tiling and AdS pick the same primes</h2>
+  <p>The chapter assigns glueballs by the crystallographic restriction: a symmetry of a three-dimensional lattice can only turn by 1, 2, 3, 4 or 6 steps to the circle. The thesis’s Lean for it checked that a list does not contain 5. The theorem is here, from Niven’s theorem in Mathlib: 2cos(2π/n) is a whole number only for n = 1, 2, 3, 4, 6 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Tiling.lean">two_cos_int_iff</a>), so an integer matrix that turns by 2π/n has n among them (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Tiling.lean">crystallographic_restriction</a>).</p>
+  <p>§9.1.2c and the addendum of §9.3.7 read the primes two ways. The Hecke degree q is the square of the short diagonal of a regular polygon exactly when q = 4cos²(π/n) is whole (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Tiling.lean">chord_sq_int_iff</a>). It is the degree of an AdS horizon with a whole-number boundary dimension exactly when q(d − 2) = d. For a prime, both happen exactly at q = 2 and q = 3 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Tiling.lean">tiling_iff_ads</a>): the square and AdS₅ at 2, the hexagon and AdS₄ at 3. At q = 5 the half-edge √5 is longer than 2 and is the chord of no polygon. So the pentagon of the weak force, φ = 2cos(π/5), belongs to n = 5, not to q = 5, and q = 7, where the chapter puts gravity, has no horizon of whole dimension.</p>
+</section>
+<div class="fig"><div class="two"><div class="chart"><h4>Degree against dimension</h4><div class="cap">q = d/(d − 2). Dots: the primes. Ringed: a whole-number dimension</div><div id="c-qd"></div></div>
+  <div class="chart"><h4>The two polygons</h4><div class="cap">The square and the hexagon, with the chord √q of length √2 and √3</div><div id="c-poly"></div></div></div></div>
+
+<section class="story" id="root">
+  <h2>What a prime can certify</h2>
+  <p>The open link of the Yang–Mills chain is a gap of the four-dimensional transfer operator that does not close as the box grows (LIVE_PROOF §2, link 5). The tree reads such a gap as a <i>strict root</i>: one q at which every state above the vacuum has ratio below netRatio q = 2√q/(q + 1) (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">strictRoot_iff_ratio</a>). The supersingular tower has exactly this form, with one ratio for every level, and its ratio is exactly netRatio q (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">tower_ratio_isLUB</a>).</p>
+  <p>That number falls as q grows (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">netRatio_lt_of_lt</a>), so over the primes it is largest at q = 2, where it is 2√2/3 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">netRatio_prime_le</a>). A strict root at a prime therefore certifies a lattice mass of at least log cosh η<sub>q</sub> per step, 0.0589 at q = 2 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">prime_root_mass</a>). It cannot certify a gap that shrinks in lattice units, and that is what the continuum needs: there the roots go to q → 1 and the dimension of the matching horizon to infinity (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">root_q_tendsto_one</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">adsDim_tendsto</a>).</p>
+  <p class="not"><b>The chapter’s §9.1.2 corrected.</b> “The hard half reduces to Deligne” holds for one lattice step per Hecke step only at a fixed coupling. Deligne’s gap is proved and sharp; the lattice’s is the open link.</p>
+</section>
+<div class="fig"><div class="two"><div class="chart"><h4>The ratio a prime allows</h4><div class="cap">Across: q. Blue: netRatio q = 2√q/(q + 1). Orange: the lattice mass per step it certifies, log cosh η<sub>q</sub></div><div id="c-net"></div></div>
+  <div class="chart"><h4>At the primes</h4><div class="cap">The ratio, the mass per step and the horizon’s dimension</div><div id="c-netkv" class="kv" style="margin-top:14px"></div></div></div></div>
+
+<section class="story" id="block">
+  <h2>The root on a block</h2>
+  <p>q → 1 is forced only if one Hecke step is one step of the lattice. Let a Hecke step span b steps of time. If the transfer operator has the ratio e<sup>−δ</sup> in every large volume, its b-th power has e<sup>−bδ</sup> (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Blocked.lean">hasRatio_pow</a>), and as soon as bδ &gt; log(3/(2√2)) the block is a strict root at q = 2, AdS₅, in every large volume (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Blocked.lean">blocked_root_two</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Blocked.lean">exists_block_two</a>). The threshold is log cosh(½ log 2), the rapidity of the AdS₅ step (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">threshold_eq_logCosh</a>).</p>
+  <p>Read in physical units, with spacing a and physical gap m = δ/a, the block has to last log cosh(½ log 2)/m, 0.0589 correlation lengths (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">rootTwo_of_time</a>). That time stays bounded exactly when the physical gap stays positive (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">rootTime_bounded_iff</a>). So the root at q = 2 on a block of fixed physical time is the continuum gap, no more and no less: the physical dimension 4 and the prime 2 agree, and the open input is unchanged.</p>
+</section>
+<div class="fig"><div class="controls"><label for="dl">the gap per step δ = <b id="dlv"></b></label> <input id="dl" type="range" min="0" max="100" value="55" style="flex:1;min-width:180px"></div>
+  <div class="two"><div class="chart"><h4>The ratio of a block of b steps</h4><div class="cap">Across: b. Up: e<sup>−bδ</sup>. Dashed: 2√2/3, below which the block is a root at q = 2</div><div id="c-block"></div></div>
+  <div class="chart"><h4>The smallest block</h4><div class="cap">Its length in steps and in correlation lengths</div><div id="c-blockkv" class="kv" style="margin-top:14px"></div></div></div></div>
+
+<section class="story" id="run">
+  <h2>Against the running coupling</h2>
+  <p>The tree has its own running coupling. One block step of scale b toward the coarse lattice is the Ricci flow of the gauge group for the time (11/12π²) log b (Tom’s <span class="mono">YangMills.RicciFlow.hatBeta_coarse</span>); on SU(2) = S³ that flow lowers the coupling by the one-loop slope (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">flow_block</a>). The flow is a homothety: along the exact running the block that carries any coupling β to a fixed one has one physical size (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">running_block_fixed</a>), and from any β it lands at 11/25, where the gap is proved and a block of time steps is a root at q = 2 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">ricci_root_two</a>).</p>
+  <p>The Migdal–Kadanoff step loses against it. It lowers β by C/32 per doubling, less than the running’s 11C log 2/(24π²) (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">running_fewer_doublings</a>): 3% more doublings, and a block that outgrows every physical length (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">mk_block_unbounded</a>). If the blocked theory were the theory at 11/25 up to a bounded loss, the root would come back to every β at one physical time. That is the open input, RH.WeakCoupling.OneStepAbove, in one place for all three frames.</p>
+</section>
+<div class="fig"><div class="two"><div class="chart"><h4>The block in physical units</h4><div class="cap">Across: the coupling β of SU(2), from the edge 11/25. Up: log₂ of the block’s physical size over the running’s. Blue: the exact running, flat. Orange: Migdal–Kadanoff</div><div id="c-run"></div></div>
+  <div class="chart"><h4>Doublings to reach 11/25</h4><div class="cap">At the coupling marked</div><div class="controls" style="margin:6px 0"><input id="rb" type="range" min="60" max="1200" value="300" style="flex:1"></div><div id="c-runkv" class="kv"></div></div></div></div>
+
+<section class="story" id="ads">
+  <h2>The AdS side</h2>
+  <p>The gap floor is the window of an anti-de Sitter black hole, so the hole was set against deconfinement on the lattice. The tree has the hole in every boundary dimension d: temperature dρ + (d − 2)/ρ, free energy ρ<sup>d−2</sup>(1 − ρ²), energy (d − 1)(ρ<sup>d</sup> + ρ<sup>d−2</sup>). Its trace anomaly ε − (d − 1)p is 2(d − 1)ρ<sup>d−2</sup> (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">anomaly_eq</a>). At the Hawking–Page point the pressure vanishes and the anomaly is the latent heat (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">at_hawkingPage</a>); below it the hole that survives has negative pressure (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">supercooled_negative</a>).</p>
+  <p>Over T<sup>d</sup> the anomaly falls as T<sup>−2</sup> (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">anomaly_tail</a>); in units of the latent heat the coefficient is (2(d − 1)/d)<sup>d−2</sup>, 9/4 at d = 4 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">tail_over_latent</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">tail_over_latent_ads5</a>). At d = 4 the anomaly over T⁴ peaks at ρ² = 3/2 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">peak_ads5</a>), at T/T<sub>c</sub> = 8/(3√6) = 1.089 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">peak_temperature_ads5</a>), with height 2187/2048 of the latent heat (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">peak_over_latent_ads5</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">ads5_thermal</a>). The hole exists down to T<sub>min</sub>/T<sub>c</sub> = √(d(d − 2))/(d − 1), which at d = 4 is 2√2/3, the network’s ratio at q = 2.</p>
+  <p class="not"><b>Against the lattice: numbers, not Lean.</b> Large-N SU(N) gives the tail 1.13 [0.92, 1.40] against 9/4, the peak at 1.01 T<sub>c</sub> against 1.089, the height 0.94 against 1.068. The structure agrees (first order, p = 0 at T<sub>c</sub>, negative pressure supercooled, the T<sup>−2</sup> tail); the tail is about twice the lattice’s. A first try to fix the factor with a running dilaton (improved holographic QCD) matched the lattice, but its coupling does not run like Yang–Mills: its β-function is 11 to 249 times the two-loop one over 0.01 ≤ λ ≤ 3, and its two parameters were fitted to lattice data. That match tests nothing of ours.</p>
+</section>
+<div class="fig"><div class="controls"><label for="dd">boundary dimension d = <b id="ddv"></b></label> <input id="dd" type="range" min="3" max="8" value="4"></div>
+  <div class="two"><div class="chart"><h4>The trace anomaly over its latent heat</h4><div class="cap">Across: T/T<sub>c</sub>. Solid: the large hole. Dashed: supercooled, down to T<sub>min</sub>. Dotted: the tail. At d = 4, grey: the large-N lattice (numbers)</div><div id="c-anom"></div></div>
+  <div class="chart"><h4>Free energy against temperature</h4><div class="cap">Small holes, the supercooled branch and the large holes. The large hole wins where its free energy drops below zero, at T<sub>c</sub></div><div id="c-free"></div></div></div></div>
+
+<section class="story" id="check">
+  <h2>What the arithmetic of §9.5 tests</h2>
+  <p>§9.5.10b finds the FCC lattice empty at squared distance 28 and calls it the gauge gap. No point has x² + y² + z² = 4<sup>a</sup>(8b + 7) (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">not_sum_three_sq</a>), the easy half of Legendre’s three-square theorem, and an integer point of even norm has even coordinate sum (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">fcc_parity</a>), so the FCC shells at 28, 60, 92, 112, 124, 156 and 188 are empty (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">fcc_empty</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">fcc_shells</a>). The empty shell is Legendre’s, not a gauge gap. The degrees the section reads as dim E₇ or |PSL(2, 7)| are divisor sums σ₁(n) (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">sigma_degrees</a>).</p>
+  <p>§9.5.4 reads the leading coefficients 3360 and 10103940 of the four- and five-loop terms as carrying the first framework primes, and predicts 13 next. Both are n<sup>n</sup>(n + 1)⋯(2n − 1) over a power of two (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">c2_four</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">c2_six</a>), and the primes of that number are exactly the primes below 2n, for every n (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">primeFactors_window</a>). So 13 at n = 7 is forced (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">primes_seven</a>). §9.5.7 corrects the five-loop coefficient by 2/13; seventeen small fractions land in the same error window (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">fractions_within</a>).</p>
+</section>
+<div class="fig"><div class="chart"><h4>The FCC shells</h4><div class="cap">Across: the squared distance. Up: the number of lattice points. Red: an empty shell, of the form 4ᵃ(8b + 7)</div><div id="c-fcc"></div></div></div>
+
+<section class="story" id="whole">
+  <h2>Every section of the chapter</h2>
+  <p><span class="tag t-p">Proved</span> in Lean, on the standard axioms, for what the words in the row say. <span class="tag t-n">Numbers</span> computed or compared, not in Lean. <span class="tag t-c">Corrected</span> the chapter’s reading has to change. <span class="tag t-r">Reading</span> an identification. <span class="tag t-o">Not here</span> this page does not touch it.</p>
+</section>
+<div class="card" style="overflow-x:auto"><table class="n whole"><tr><th>Section</th><th>What it is about</th><th>Where it stands</th></tr>
+<tr><td>9.0</td><td>The question</td><td><span class="tag t-r">Reading</span> The Yang–Mills gap as Deligne’s.</td></tr>
+<tr><td>9.1.1</td><td>Existence of the gap, Deligne 1974</td><td><span class="tag t-p">Proved</span> the floor (√q − 1)² at every level and its sharpness along the tower (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">gap_ge</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">gap_floor_isGLB</a>); normalised it is the AdS window (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">floor_is_window</a>).</td></tr>
+<tr><td>9.1.2</td><td>The hard half reduces to Deligne</td><td><span class="tag t-c">Corrected</span> A prime certifies at most log cosh η<sub>q</sub> per lattice step (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">prime_root_mass</a>); on a block the root sits at q = 2, and a block of bounded physical time is the continuum gap itself (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Blocked.lean">blocked_root_two</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">rootTime_bounded_iff</a>). Link 5 is open.</td></tr>
+<tr><td>9.1.2b</td><td>One Deligne theorem, four outputs</td><td><span class="tag t-r">Reading</span></td></tr>
+<tr><td>9.1.2c</td><td>The weak force is the golden ramification</td><td><span class="tag t-c">Corrected</span> The pentagon’s φ is the chord of n = 5; at q = 5 the half-edge √5 is the chord of no polygon (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Tiling.lean">tiling_iff_ads</a>).</td></tr>
+<tr><td>9.1.2d</td><td>Gravity at q = 7</td><td><span class="tag t-c">Corrected</span> q = 7 has no AdS horizon of whole dimension (d = 7/3).</td></tr>
+<tr><td>9.1.3</td><td>What is proved</td><td>The floor and the window, proved; the gap of Yang–Mills, not.</td></tr>
+<tr><td>9.2.1–9.2.3</td><td>Glueballs 8, 11, 12, 7; the crystallographic restriction</td><td><span class="tag t-p">Proved</span> the restriction itself, from Niven (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Tiling.lean">crystallographic_restriction</a>). <span class="tag t-n">Numbers</span> the integers are assigned, not derived; against the lattice (Athenodorou–Teper 2021) the ratios are right to 5% and the exact 8 : 11 : 12 is excluded.</td></tr>
+<tr><td>9.2.4</td><td>The 7–11 harmonic cap</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>9.3.1–9.3.4</td><td>The QCD scale, α<sub>s</sub>, the β-function, Λ<sub>QCD</sub></td><td><span class="tag t-o">Not here</span> The tree’s running is the Ricci flow of the group (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">flow_block</a>).</td></tr>
+<tr><td>9.3.5–9.3.6</td><td>Nuclear binding, magic numbers</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>9.3.7</td><td>Four condensates on one surface; the colour factor √3</td><td><span class="tag t-p">Proved</span> the surface gap at every level and its sharpness (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/SurfaceGap.lean">surface_gap_every_level</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Joint.lean">joint_floor_sharp</a>). <span class="tag t-c">Corrected</span> the floors’ ratio is above 3 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">floor_ratio_gt_three</a>); 1.76 is a ratio at level 167.</td></tr>
+<tr><td>9.3.8</td><td>The four-force trace-squared table</td><td><span class="tag t-c">Corrected</span> pair traces of different primes vanish along the tower (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Joint.lean">pair_decouple</a>); the equal traces at 167 are facts of that level.</td></tr>
+<tr><td>9.4</td><td>The lepton–glueball duality</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>9.5.1–9.5.3</td><td>The QED engine, the loop hierarchy, C₃</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>9.5.4</td><td>Picard–Fuchs structure; the cross-loop primes</td><td><span class="tag t-c">Corrected</span> the primes of n<sup>n</sup>(n + 1)⋯(2n − 1) are the primes below 2n for every n (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">primeFactors_window</a>); 13 next is forced.</td></tr>
+<tr><td>9.5.5–9.5.6d</td><td>Polylogs, the C₃ dictionary, four loops</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>9.5.7</td><td>The C₅ correction 2/13</td><td><span class="tag t-c">Corrected</span> 17 small fractions land in the same window (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">fractions_within</a>).</td></tr>
+<tr><td>9.5.8–9.5.10</td><td>The denominator rule; bound states</td><td><span class="tag t-o">Not here</span></td></tr>
+<tr><td>9.5.10b</td><td>FCC shells; the empty shell at 28; composite degrees</td><td><span class="tag t-p">Proved</span> the empty shells are Legendre’s (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">not_sum_three_sq</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">fcc_empty</a>); the degrees are σ₁ (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">sigma_degrees</a>). <span class="tag t-c">Corrected</span> “gauge gap” and the Lie readings.</td></tr>
+<tr><td>9.6</td><td>The Osterwalder–Schrader axioms</td><td><span class="tag t-o">Not here</span> Existence of Yang–Mills is OpenAI’s submission, identified with the tree’s lattice in RH.OpenaiLawBridge.</td></tr>
+<tr><td>9.3.7 add.</td><td>Black-hole rungs at q = 2, 3</td><td><span class="tag t-p">Proved</span> the AdS₅ side: anomaly, latent heat, the 9/4 tail, the peak (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">ads5_thermal</a>). <span class="tag t-n">Numbers</span> against the lattice the tail is twice too big.</td></tr>
+<tr><td>9.9</td><td>Open problems</td><td>The gap of Yang–Mills at weak coupling stays open at one input: the way back from 11/25 at the running’s rate.</td></tr>
+</table></div>
+
+<section class="story" id="open-s">
+  <h2>What is proved, and what is our way of speaking</h2>
+  <p class="not"><b>Proved in Lean.</b> Deligne’s floor at every level and its sharpness along the tower; the floor over q + 1 as the AdS window; the surface gap and the joint floor; the restriction and the primes 2 and 3 where tiling and AdS meet; the root frame and the mass a prime certifies; the root at q = 2 on a block, in lattice and in physical units; the block against the Ricci-flow running and against Migdal–Kadanoff; the AdS₅ thermal numbers; the empty FCC shells, the divisor sums, the forced primes, the 17 fractions.</p>
+  <p class="not"><b>Computed in this page.</b> The Plancherel densities and their joint law, the floors and windows, the ratios and masses at the primes, the blocks, the doublings, the hole’s curves, the FCC shells.</p>
+  <p class="not"><b>Numbers, not Lean.</b> The thermal comparison with the large-N lattice; the large-d test (it fails: large d is only weak bare coupling); the improved holographic test and its correction.</p>
+  <p class="not"><b>Our way of speaking.</b> That Deligne’s gap is the mass gap; that the black-hole window is a physical window of Yang–Mills; which force sits at which prime.</p>
+  <p class="not"><b>Not here.</b> The gap of Yang–Mills at weak coupling; the QCD scale; the glueball masses; the QED coefficients themselves.</p>
+  <details class="card"><summary>The theorems on this page</summary><p class="note">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>, or fewer.</p><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">moments_supersingular</a></td><td>Serre&#x27;s moments on the supersingular networks themselves (vacuum left out, divided by 2√ℓ).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">gap_ge</a></td><td>The floor at every level: every cusp value of T_ℓ on the supersingular network has gap ≥ (√ℓ − 1)².</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">gap_floor_sharp</a></td><td>The floor is reached in the limit: for every ε &gt; 0 some level has a cusp value with gap below (√ℓ − 1)² + ε.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">gap_floor_isGLB</a></td><td>(√ℓ − 1)² is the greatest lower bound of the ℓ-gaps of the supersingular tower.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">floor_is_window</a></td><td>The normalised floor is the black-hole window: (√q − 1)²/(q + 1) = 1 − T_min/T_HP = 1 − sech η_q, for the AdS–Schwarzschild horizon whose Hecke factor has degree q.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">tower_gap</a></td><td>Chapter 9&#x27;s gap ladder, as one theorem at every prime ℓ: the floor holds at every level of the supersingular tower, it is the greatest lower bound there, and normalised it is the black-hole window 1 − T_min/T_HP.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/GapFloor.lean">floor_ratio_gt_three</a></td><td>The floors of the tower are not in the ratio √3: (√3 − 1)² &gt; 3 (√2 − 1)². Chapter 9&#x27;s 1.76 ≈ √3 is the ratio of the two gaps at level 167, not of the floors the tower approaches.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/SurfaceGap.lean">pair_le</a></td><td>One family on the cusp space: Σ m u (T u) ≤ 2√q Σ m u².</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/SurfaceGap.lean">surface_gap</a></td><td>The critical surface gap: for families with one set of masses m and the Ramanujan field, nonnegative couplings with Σ z_s (q_s + 1) = 1, every cusp vector u has ⟨u, (I − Σ z_s T_s) u⟩_m ≥ (Σ z_s (√q_s − 1)²) ‖u‖²_m.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/SurfaceGap.lean">surface_gap_every_level</a></td><td>At every prime level, on the supersingular counts: for every prime p, every finite set S of primes other than p and nonnegative couplings on the surface Σ z_ℓ (ℓ + 1) = 1, the Hecke steps of the FLT body (ramanujan_every_level) satisfy the critical-surface gap on every cusp vector of the masses 1/w(x).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Joint.lean">pair_decouple</a></td><td>Different primes decouple: Tr(T_q T_r)/h → 0 on the supersingular classes at the levels for q r.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Joint.lean">eig_mem</a></td><td>An eigenvector of the symmetrized step off the vacuum&#x27;s value is orthogonal to the vacuum (√mᵢ) and gives a network value.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Joint.lean">joint_ge</a></td><td>The joint floor holds: on the surface, any pair of cusp values of two Ramanujan families has 1 − z_q λ − z_r μ ≥ z_q(√q − 1)² + z_r(√r − 1)².</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Joint.lean">jointPlanch_prod</a></td><td>jointPlanch of a product is the product of the two laws&#x27; integrals.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Joint.lean">joint_floor_sharp</a></td><td>The joint floor is approached along the tower. On the supersingular classes at the levels for q r, with the two Ramanujan networks of the FLT body: for nonnegative couplings on the surface and every ε &gt; 0, some level carries a joint eigenvector of the two symmetrized steps, orthogonal to the vacuum, whose two values are network values with 1 − z_q λ − z_r μ &lt; z_q(√q − 1)² + z_r(√r − 1)² + ε.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Tiling.lean">two_cos_int_iff</a></td><td>Niven&#x27;s restriction on the rotation orders: 2cos(2π/n) is an integer exactly for n ∈ {1, 2, 3, 4, 6}.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Tiling.lean">crystallographic_restriction</a></td><td>The crystallographic restriction: if a lattice symmetry of rank 3 (an integer matrix in a lattice basis) is, in some real basis, the rotation by 2π/n, then n ∈ {1, 2, 3, 4, 6}.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Tiling.lean">chord_sq_int_iff</a></td><td>The squared chord of the regular n-gon 4cos²(π/n) = 2 + 2cos(2π/n) is an integer exactly at the crystallographic orders.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Tiling.lean">tiling_iff_ads</a></td><td>The two selections are one: for a prime q, the Hecke degree q is a squared lattice chord 4cos²(π/n) iff it is the Hecke degree d/(d − 2) of an AdS horizon with integer boundary dimension d, iff q ∈ {2, 3}.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">strictRoot_iff_ratio</a></td><td>The strict root is a ratio: with a positive vacuum and q &gt; 0, a step is a strict root at q exactly when every state above the vacuum has |l|/vac &lt; 2√q/(q + 1).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">tower_ratio_isLUB</a></td><td>The supersingular tower at ℓ has uniform ratio exactly netRatio ℓ: every value above the vacuum, at every level, has |l|/(ℓ + 1) ≤ netRatio ℓ, and netRatio ℓ is the least such bound.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">netRatio_lt_of_lt</a></td><td>netRatio is strictly decreasing for q ≥ 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">netRatio_prime_le</a></td><td>Over the primes the network ratio is at most 2√2/3, its value at 2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">prime_root_mass</a></td><td>A strict root at q ≥ 2 certifies a mass of at least log(3/(2√2)) per spacing: the operator has a vacuum of value lam &gt; 0, and every eigenvector orthogonal to it has eigenvalue |l| &lt; (2√2/3) lam.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">root_q_tendsto_one</a></td><td>Roots of a continuum family sit at q → 1: if steps S n are strict roots at q n ≥ 1 and have states whose ratios ρ n = |l n|/vac n tend to 1, then q n → 1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/RootFrame.lean">adsDim_tendsto</a></td><td>The AdS dimension of the horizon of Hecke degree q tends to infinity as q → 1⁺.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Blocked.lean">hasRatio_pow</a></td><td>Ratios multiply under powers for a symmetric operator.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Blocked.lean">strictRootAt_of_hasRatio</a></td><td>A ratio below netRatio q is a strict root at q.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Blocked.lean">blocked_root_two</a></td><td>The root at q = 2 on a block. If the 4D transfer operator has the volume-uniform gap e^{−δ}, every block of b time steps with b δ &gt; log(3/(2√2)) is a strict root at q = 2 (the AdS₅ degree), in every large volume.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Blocked.lean">exists_block_two</a></td><td>A gap gives a block length at which the root sits at q = 2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">threshold_pos</a></td><td>The q = 2 threshold is positive: 2√2 &lt; 3.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">threshold_eq_logCosh</a></td><td>The q = 2 threshold is the log cosh of the AdS₅ rapidity η₂ = ½ log 2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">rootTwo_of_time</a></td><td>The root at q = 2 in physical time. With spacing a and gap δ in lattice units, so physical gap m = δ/a, every block of b time steps whose physical length b a exceeds log(3/(2√2))/m is a strict root at q = 2 in every large volume.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">rootTime_bounded_iff</a></td><td>The q = 2 root time is bounded exactly when the physical gap is. Along any family with a positive physical gap at each member, the root time stays bounded iff the physical gap stays above a positive number.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">flow_block</a></td><td>The two Ricci flows of the tree are one clock. The flow of SU(2) = S³ (rate 4) run for ym_gap&#x27;s flowTime (log b) = 11/(12π²) · log b lowers the coupling by 11 · 8/(24π²) · log b, the one-loop running of SU(2) over a factor b of length.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">running_block_fixed</a></td><td>The running is a homothety: the block to a fixed coupling has a fixed physical size. Along the exact one-loop running β = bar + s log(1/a), the block b with β − s log b = β* has b a = e^{−(β* − bar)/s}, whatever β.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">ricci_root_two</a></td><td>The Ricci flow lands on the root at q = 2. From every β₀ the flow of SU(2) = S³ reaches the coupling 11/25 at flow time (β₀ − 11/25)/4, and there a block of time steps of the 4D transfer operator is a strict root at q = 2 in every large volume.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">mk_block_unbounded</a></td><td>The Migdal–Kadanoff block outgrows every physical length. Along a family with the running of OpenAI&#x27;s submission, any schedule that spends at least 32(β − β*)/C doublings between β and β* has a block a · 2^n that tends to infinity.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean">running_fewer_doublings</a></td><td>The running needs fewer doublings than the block step: (β − β*)/(s log 2) &lt; 32(β − β*)/C with s = 11C/(24π²).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">anomaly_eq</a></td><td>The trace anomaly of the hole: ε − (d − 1)p = 2(d − 1)ρ^{d−2}.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">at_hawkingPage</a></td><td>At Hawking–Page the pressure vanishes and the anomaly is the energy density, the latent heat.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">supercooled_negative</a></td><td>Supercooled, the pressure is negative: below the Hawking–Page radius the hole&#x27;s pressure is below the vacuum&#x27;s.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">heat_pos</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">anomaly_tail</a></td><td>The trace anomaly falls as T⁻² relative to T^d: anomaly/heat^{d−2} → 2(d − 1)/d^{d−2}.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">tail_over_latent</a></td><td>The tail over the latent heat: with T_c the temperature at Hawking–Page, the coefficient of the (T_c/T)² tail of anomaly/T^d, in units of latent/T_c^d, is (2(d − 1)/d)^{d−2}.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">tail_over_latent_ads5</a></td><td>At d = 4 the tail over the latent heat is 9/4.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">anomaly_ads5</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">heat_ads5</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">peak_ads5</a></td><td>The peak of the anomaly over T⁴ at d = 4: at most 81/16384, with equality exactly at ρ² = 3/2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">peak_temperature_ads5</a></td><td>The peak&#x27;s temperature: at ρ² = 3/2, T/T_c = heat/heat(1) = 8/(3√6).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">peak_over_latent_ads5</a></td><td>The peak height over the latent heat: (81/16384)/(6/6⁴) = 2187/2048.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean">ads5_thermal</a></td><td>The AdS₅ side of the thermal test, in one statement: zero pressure and anomaly equal to the latent heat at Hawking–Page; negative pressure supercooled; the (T_c/T)² tail at 9/4 of the latent heat; the peak at ρ² = 3/2, T/T_c = 8/(3√6), height 2187/2048 of the latent heat; sound speed 1/3 at Hawking–Page; spinodal T_min/T_HP = 2√2/3.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">not_sum_three_sq</a></td><td>The easy half of Legendre&#x27;s theorem: x² + y² + z² ≠ 4ᵃ(8b + 7).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">fcc_parity</a></td><td>An integer point of even norm has even coordinate sum: it is a point of the FCC lattice.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">fcc_empty</a></td><td>The empty FCC shells up to norm 200: 28, 60, 92, 112, 124, 156, 188 are 4ᵃ(8b + 7), so no integer point has them.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">fcc_shells</a></td><td>The first fifteen shells (norms 2, 4, …, 30).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">fcc_cumulative</a></td><td>248 points on the first twelve shells.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">sigma_degrees</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">c2_four</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">c2_six</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">primeFactors_window</a></td><td>The primes of nⁿ (n + 1) ⋯ (2n − 1) are exactly the primes below 2n.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">primes_seven</a></td><td>At n = 7 (ℙ¹³[7]) the primes are 2, 3, 5, 7, 11, 13: the &quot;prediction&quot; of 13 is the window.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisCh9/Checks.lean">fractions_within</a></td><td>Seventeen small fractions land in Volkov&#x27;s window, 2/13 among them.</td></tr></table></details>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="thesis8.html">The gauge group from the cell (thesis chapter 8)</a></span><span><small>Next</small><a href="thesis10.html">The Standard Model Lagrangian (thesis chapter 10)</a></span></nav>
+<footer>Generated by <span class="mono">scripts/thesis9view.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/thesis9.axioms.out</span>. The counts and the pictures are made in this page.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const svg = (id, w, h, aria, s) => { $(id).innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${s}</svg>`; }, num = (v, d = 2) => String(+v.toFixed(d)).replace('-', '−'), css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const txt = (x, y, t, o = '') => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="12" fill="var(--muted)" ${o}>${t}</text>`, line = (pts, sx, sy) => pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join('');
+const kv = (id, rows) => { $(id).innerHTML = rows.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join(''); };
+
+// chapter 9: the gap floor, the root frame, the block, the running, the AdS hole, the FCC shells (scripts/thesis9view.py)
+const PRIMES = [2, 3, 5, 7, 11, 13], net = q => 2 * Math.sqrt(q) / (q + 1), floorQ = q => (Math.sqrt(q) - 1) ** 2, dimQ = q => 2 * q / (q - 1);
+const planch = (q, x) => Math.abs(x) >= 2 * Math.sqrt(q) ? 0 : (q + 1) * Math.sqrt(4 * q - x * x) / (2 * Math.PI * ((q + 1) ** 2 - x * x));
+const frac = (v, d = 4) => num(v, d);
+
+// ---------- the Plancherel density and the floor ----------
+let QP = 2;
+function drawPlanch(){ const q = QP, e = 2 * Math.sqrt(q), W = 460, H = 300, lo = -e - .6, hi = q + 1 + .8, X = x => 30 + (x - lo) / (hi - lo) * (W - 50), pts = []; for (let i = 0; i <= 400; i++){ const x = -e + 2 * e * i / 400; pts.push([x, planch(q, x)]); } const top = Math.max(...pts.map(p => p[1])) * 1.12, Y = y => H - 40 - y / top * (H - 80);
+  let s = `<g class="ax"><line x1="24" x2="${W - 14}" y1="${H - 40}" y2="${H - 40}"/></g><path d="${line(pts, X, Y)}L${X(e)},${Y(0)}L${X(-e)},${Y(0)}Z" fill="var(--c1)" fill-opacity=".22" stroke="var(--c1)" stroke-width="2"/>`;
+  s += `<line x1="${X(q + 1)}" x2="${X(q + 1)}" y1="${Y(0)}" y2="34" stroke="var(--c2)" stroke-width="3"/>` + txt(X(q + 1), 26, 'q + 1 = ' + (q + 1), 'text-anchor="middle" style="fill:var(--c2);font-weight:600"');
+  s += `<path d="M${X(e)},${Y(0) + 14}H${X(q + 1)}" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ar)" marker-start="url(#ar)"/>` + txt((X(e) + X(q + 1)) / 2, Y(0) + 30, 'gap ≥ (√q − 1)² = ' + frac(floorQ(q), 3), 'text-anchor="middle" style="fill:var(--ink)"');
+  [-e, 0, e].forEach(x => { s += txt(X(x), Y(0) + 14, x === 0 ? '0' : (x < 0 ? '−' : '') + '2√' + q, 'text-anchor="middle"'); });
+  svg('c-planch', W, H, 'The q-Plancherel density and the trivial eigenvalue', '<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>' + s);
+  let mass = 0; for (let i = 0; i < 4000; i++){ const x = -e + 2 * e * (i + .5) / 4000; mass += planch(q, x) * 2 * e / 4000; }
+  kv('c-floorkv', [['q', q], ['band', `[−${frac(e, 3)}, ${frac(e, 3)}]`], ['floor (√q − 1)²', frac(floorQ(q))], ['floor/(q + 1)', frac(floorQ(q) / (q + 1))], ['1 − 2√q/(q + 1)', frac(1 - net(q))], ['T_min/T_HP = netRatio q', frac(net(q))], ['horizon’s dimension d = 2q/(q − 1)', frac(dimQ(q), 3)], ['mass of the density', frac(mass, 4)]]);
+  $('qpick').innerHTML = PRIMES.map(p => `<button class="btn sm${p === QP ? ' on' : ''}" data-q="${p}">${p}</button>`).join(' '); $('qpick').querySelectorAll('[data-q]').forEach(b => b.onclick = () => { QP = +b.dataset.q; drawPlanch(); });
+  $('c-planch').dataset.ok = Math.abs(mass - 1) < 2e-3 && PRIMES.every(p => Math.abs(floorQ(p) / (p + 1) - (1 - net(p))) < 1e-12); }
+
+// ---------- the joint law of T2 and T3 on the surface 3 z2 + 4 z3 = 1 ----------
+function drawJoint(){ const t = +$('zt').value / 100, z2 = t / 3, z3 = (1 - t) / 4, e2 = 2 * Math.SQRT2, e3 = 2 * Math.sqrt(3), W = 460, H = 380, X = l => 50 + (l + e2) / (2 * e2) * (W - 80), Y = m => H - 40 - (m + e3) / (2 * e3) * (H - 70); $('ztv').textContent = num(t);
+  const n = 46; let s = '', mx = 0; const G = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++){ const l = -e2 + (i + .5) * 2 * e2 / n, m = -e3 + (j + .5) * 2 * e3 / n, v = planch(2, l) * planch(3, m); G.push([l, m, v]); mx = Math.max(mx, v); }
+  G.forEach(([l, m, v]) => { s += `<rect x="${X(l - e2 / n).toFixed(1)}" y="${Y(m + e3 / n).toFixed(1)}" width="${(X(e2 / n) - X(-e2 / n) + .6).toFixed(1)}" height="${(Y(-e3 / n) - Y(e3 / n) + .6).toFixed(1)}" fill="var(--c1)" fill-opacity="${(.85 * Math.sqrt(v / mx)).toFixed(3)}"/>`; });
+  const fl = z2 * floorQ(2) + z3 * floorQ(3), c = 1 - fl; // z2 λ + z3 μ = c through the corner (e2, e3)
+  if (z3 > 1e-9){ const m0 = (c - z2 * -e2) / z3, m1 = (c - z2 * e2) / z3; s += `<line x1="${X(-e2)}" y1="${Y(m0)}" x2="${X(e2)}" y2="${Y(m1)}" stroke="var(--c2)" stroke-width="2.4"/>`; } else s += `<line x1="${X(e2)}" y1="${Y(-e3)}" x2="${X(e2)}" y2="${Y(e3)}" stroke="var(--c2)" stroke-width="2.4"/>`;
+  s += `<circle cx="${X(e2)}" cy="${Y(e3)}" r="6" fill="var(--c2)" stroke="var(--panel)" stroke-width="2" data-tip="both at their Ramanujan edges: 2√2 and 2√3"/>` + `<rect x="${X(-e2)}" y="${Y(e3)}" width="${X(e2) - X(-e2)}" height="${Y(-e3) - Y(e3)}" fill="none" stroke="var(--line)"/>`;
+  s += txt(X(0), H - 14, 'eigenvalue of T₂', 'text-anchor="middle"') + txt(16, Y(0), 'of T₃', 'text-anchor="middle" transform="rotate(-90 16 ' + Y(0).toFixed(1) + ')"');
+  svg('c-joint', W, H, 'The joint Plancherel law of T2 and T3 with the floor line', '<defs><clipPath id="jc"><rect x="' + X(-e2) + '" y="' + Y(e3) + '" width="' + (X(e2) - X(-e2)) + '" height="' + (Y(-e3) - Y(e3)) + '"/></clipPath></defs><g clip-path="url(#jc)">' + s + '</g>');
+  kv('c-jointkv', [['z₂ · z₃', `${num(z2, 4)} · ${num(z3, 4)}`], ['3z₂ + 4z₃', num(3 * z2 + 4 * z3, 6)], ['floor z₂(√2 − 1)² + z₃(√3 − 1)²', num(fl, 5)], ['1 − z₂·2√2 − z₃·2√3', num(1 - z2 * e2 - z3 * e3, 5)]]);
+  $('c-joint').dataset.ok = Math.abs((1 - z2 * e2 - z3 * e3) - fl) < 1e-12; }
+$('zt').addEventListener('input', drawJoint);
+
+// ---------- degree against dimension, and the two polygons ----------
+function drawQD(){ const W = 460, H = 320, X = d => 50 + (d - 2) / 6.5 * (W - 70), Y = q => H - 40 - (q - 1) / 13 * (H - 70); let s = '<g class="ax">' + [1, 3, 5, 7, 9, 11, 13].map(q => `<line x1="44" x2="${W - 16}" y1="${Y(q)}" y2="${Y(q)}"/>` + txt(38, Y(q) + 4, q, 'text-anchor="end"')).join('') + '</g>';
+  const pts = []; for (let i = 0; i <= 300; i++){ const d = 2.08 + 6.4 * i / 300; pts.push([d, d / (d - 2)]); } s += `<path d="${line(pts.filter(p => p[1] <= 14), X, Y)}" fill="none" stroke="var(--c1)" stroke-width="2.2"/>`;
+  PRIMES.forEach(q => { const d = dimQ(q), whole = Math.abs(d - Math.round(d)) < 1e-9; if (d > 8.5) return; s += `<circle cx="${X(d)}" cy="${Y(q)}" r="${whole ? 9 : 5}" fill="${whole ? 'none' : 'var(--c0)'}" stroke="${whole ? 'var(--c2)' : 'none'}" stroke-width="2.4" data-tip="q = ${q}: d = ${whole ? d : q * 2 + '/' + (q - 1)}"/>` + (whole ? `<circle cx="${X(d)}" cy="${Y(q)}" r="4" fill="var(--c2)"/>` : '') + txt(X(d) + 12, Y(q) - 6, `q = ${q}, d = ${whole ? d : 2 * q + '/' + (q - 1)}`, ''); });
+  [3, 4, 5, 6, 7, 8].forEach(d => { s += txt(X(d), H - 18, 'd = ' + d, 'text-anchor="middle"'); }); svg('c-qd', W, H, 'Hecke degree against boundary dimension', s);
+  const poly = (cx, cy, r, n, lab) => { const P = [...Array(n)].map((_, k) => [cx + r * Math.cos(Math.PI / 2 + 2 * Math.PI * k / n), cy - r * Math.sin(Math.PI / 2 + 2 * Math.PI * k / n)]); let q = `<polygon points="${P.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="var(--c1)" fill-opacity=".12" stroke="var(--c1)" stroke-width="2"/>`; q += `<line x1="${P[0][0].toFixed(1)}" y1="${P[0][1].toFixed(1)}" x2="${P[2][0].toFixed(1)}" y2="${P[2][1].toFixed(1)}" stroke="var(--c2)" stroke-width="3"/>`; return q + txt(cx, cy + r + 26, lab, 'text-anchor="middle" style="fill:var(--ink)"'); };
+  const side4 = 100 * Math.SQRT2, r6 = side4; svg('c-poly', 460, 320, 'The square and the hexagon with their short diagonals', poly(120, 140, 100, 4, 'n = 4: chord √2, q = 2, d = 4') + poly(340, 140, 80, 6, 'n = 6: chord √3, q = 3, d = 3'));
+  const chordSq = n => 4 * Math.cos(Math.PI / n) ** 2; $('c-qd').dataset.ok = Math.abs(chordSq(4) - 2) < 1e-12 && Math.abs(chordSq(6) - 3) < 1e-12 && PRIMES.filter(q => Number.isInteger(Math.round(dimQ(q) * 1e9) / 1e9)).join() === '2,3'; }
+
+// ---------- the ratio a prime allows ----------
+function drawNet(){ const W = 460, H = 320, X = q => 50 + (q - 1) / 13 * (W - 70), Y = v => H - 40 - v * (H - 70); let s = '<g class="ax">' + [0, .25, .5, .75, 1].map(v => `<line x1="44" x2="${W - 16}" y1="${Y(v)}" y2="${Y(v)}"/>` + txt(38, Y(v) + 4, num(v), 'text-anchor="end"')).join('') + '</g>';
+  const a = [], b = []; for (let i = 0; i <= 300; i++){ const q = 1 + 13 * i / 300; a.push([q, net(q)]); b.push([q, Math.min(1, -Math.log(net(q)))]); }
+  s += `<path d="${line(a, X, Y)}" fill="none" stroke="var(--c1)" stroke-width="2.4"/><path d="${line(b, X, Y)}" fill="none" stroke="var(--c2)" stroke-width="2.4"/>`;
+  PRIMES.forEach(q => { s += `<circle cx="${X(q)}" cy="${Y(net(q))}" r="5" fill="var(--c1)" data-tip="q = ${q}: ratio ${num(net(q), 4)}"/><circle cx="${X(q)}" cy="${Y(-Math.log(net(q)))}" r="5" fill="var(--c2)" data-tip="q = ${q}: mass per step ${num(-Math.log(net(q)), 4)}"/>` + txt(X(q), H - 20, q, 'text-anchor="middle"'); });
+  s += txt(X(1), H - 20, '1', 'text-anchor="middle"') + txt(X(1.3), Y(.97), 'q → 1: ratio → 1, mass → 0', ''); svg('c-net', W, H, 'netRatio and the lattice mass it certifies', s);
+  kv('c-netkv', PRIMES.slice(0, 4).map(q => [`q = ${q}`, `ratio ${num(net(q), 4)}, mass ${num(-Math.log(net(q)), 4)}, d = ${Number.isInteger(dimQ(q)) ? dimQ(q) : num(dimQ(q), 3)}`]));
+  $('c-net').dataset.ok = Math.abs(net(2) - 2 * Math.SQRT2 / 3) < 1e-12 && Math.abs(-Math.log(net(2)) - Math.log(Math.cosh(Math.log(2) / 2))) < 1e-12 && PRIMES.every((q, i) => i === 0 || net(q) < net(PRIMES[i - 1])); }
+
+// ---------- the block ----------
+const THR = Math.log(3 / (2 * Math.SQRT2));
+function drawBlock(){ const dl = 10 ** (-3 + 2.5 * +$('dl').value / 100), bstar = Math.floor(THR / dl) + 1, B = Math.max(12, Math.min(bstar * 2, 400)), W = 460, H = 300, X = b => 50 + b / B * (W - 70), Y = v => H - 40 - v * (H - 70); $('dlv').textContent = num(dl, 4);
+  let s = '<g class="ax">' + [0, .5, 1].map(v => `<line x1="44" x2="${W - 16}" y1="${Y(v)}" y2="${Y(v)}"/>` + txt(38, Y(v) + 4, num(v), 'text-anchor="end"')).join('') + '</g>';
+  const pts = []; for (let b = 0; b <= B; b++) pts.push([b, Math.exp(-b * dl)]); s += `<path d="${line(pts, X, Y)}" fill="none" stroke="var(--c1)" stroke-width="2.2"/><line x1="44" x2="${W - 16}" y1="${Y(net(2))}" y2="${Y(net(2))}" stroke="var(--c2)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  s += `<circle cx="${X(bstar)}" cy="${Y(Math.exp(-bstar * dl))}" r="6" fill="var(--c2)" stroke="var(--panel)" stroke-width="2" data-tip="b = ${bstar}"/>` + txt(W - 18, Y(net(2)) - 7, '2√2/3', 'text-anchor="end" style="fill:var(--c2)"');
+  [0, B / 2, B].forEach(b => { s += txt(X(b), H - 18, Math.round(b), 'text-anchor="middle"'); }); svg('c-block', W, H, 'The ratio of a block of b steps against the root line at q = 2', s);
+  kv('c-blockkv', [['smallest root block b', bstar], ['b·δ, in correlation lengths', num(bstar * dl, 4)], ['threshold log(3/(2√2))', num(THR, 5)], ['= log cosh(½ log 2)', num(Math.log(Math.cosh(Math.log(2) / 2)), 5)], ['ratio of the block', num(Math.exp(-bstar * dl), 5) + ' < ' + num(net(2), 5)]]);
+  $('c-block').dataset.ok = bstar * dl > THR && (bstar - 1) * dl <= THR && Math.abs(THR - Math.log(Math.cosh(Math.log(2) / 2))) < 1e-12; }
+$('dl').addEventListener('input', drawBlock);
+
+// ---------- the block against the running ----------
+const SL = 11 / (3 * Math.PI ** 2), EDGE = 11 / 25, nMK = b => 4 * (b - EDGE), nRun = b => (b - EDGE) / (SL * Math.log(2));
+function drawRun(){ const bm = +$('rb').value / 100, W = 460, H = 300, X = b => 50 + (b - EDGE) / (12 - EDGE) * (W - 70), Y = v => H - 40 - v / 1.5 * (H - 70); let s = '<g class="ax">' + [0, .5, 1, 1.5].map(v => `<line x1="44" x2="${W - 16}" y1="${Y(v)}" y2="${Y(v)}"/>` + txt(38, Y(v) + 4, num(v), 'text-anchor="end"')).join('') + '</g>';
+  const mk = [], rn = []; for (let i = 0; i <= 200; i++){ const b = EDGE + (12 - EDGE) * i / 200; mk.push([b, nMK(b) - nRun(b)]); rn.push([b, 0]); }
+  s += `<path d="${line(rn, X, Y)}" fill="none" stroke="var(--c1)" stroke-width="2.4"/><path d="${line(mk, X, Y)}" fill="none" stroke="var(--c2)" stroke-width="2.4"/>`;
+  s += `<line x1="${X(bm)}" x2="${X(bm)}" y1="20" y2="${H - 40}" stroke="var(--ink)" stroke-opacity=".4"/>` + [2, 4, 6, 8, 10, 12].map(b => txt(X(b), H - 18, b, 'text-anchor="middle"')).join('') + txt(X(EDGE), H - 18, '11/25', 'text-anchor="start"');
+  svg('c-run', W, H, 'The physical size of the block: running against Migdal-Kadanoff', s);
+  kv('c-runkv', [['β', num(bm, 2)], ['running: doublings', num(nRun(bm), 2)], ['Migdal–Kadanoff: doublings', num(nMK(bm), 2)], ['ratio', num(nMK(bm) / nRun(bm), 4) + ' = 44 log 2/(3π²)'], ['MK block over running block', '2^' + num(nMK(bm) - nRun(bm), 3)]]);
+  $('c-run').dataset.ok = Math.abs(nMK(5) / nRun(5) - 44 * Math.log(2) / (3 * Math.PI ** 2)) < 1e-12 && nMK(5) > nRun(5); }
+$('rb').addEventListener('input', drawRun);
+
+// ---------- the AdS hole: heat dρ + (d−2)/ρ, free energy ρ^{d−2}(1 − ρ²), anomaly 2(d − 1)ρ^{d−2} ----------
+const heat = (d, r) => d * r + (d - 2) / r, freeE = (d, r) => r ** (d - 2) * (1 - r * r), anom = (d, r) => 2 * (d - 1) * r ** (d - 2);
+function drawAds(){ const d = +$('dd').value, Tc = heat(d, 1), rmin = Math.sqrt((d - 2) / d), tmin = heat(d, rmin) / Tc, yv = r => (anom(d, r) / heat(d, r) ** d) / (anom(d, 1) / Tc ** d), tail = (2 * (d - 1) / d) ** (d - 2); $('ddv').textContent = d;
+  const W = 460, H = 320, X = t => 46 + (t - .85) / 2.15 * (W - 64), top = 2.6, Y = v => H - 40 - v / top * (H - 64); let s = '<g class="ax">' + [0, .5, 1, 1.5, 2, 2.5].map(v => `<line x1="40" x2="${W - 14}" y1="${Y(v)}" y2="${Y(v)}"/>` + txt(34, Y(v) + 4, num(v), 'text-anchor="end"')).join('') + '</g>';
+  const big = [], sup = [], tl = []; for (let i = 0; i <= 300; i++){ const r = 1 + 4 * i / 300, t = heat(d, r) / Tc; if (t <= 3) big.push([t, yv(r)]); } for (let i = 0; i <= 100; i++){ const r = rmin + (1 - rmin) * i / 100; sup.push([heat(d, r) / Tc, yv(r)]); } for (let i = 0; i <= 100; i++){ const t = 1.05 + 1.95 * i / 100; tl.push([t, tail / t ** 2]); }
+  if (d === 4){ let band = ''; const hiB = [], loB = []; for (let i = 0; i <= 60; i++){ const t = 1.1 + 1.9 * i / 60; hiB.push([t, 1.40 / t ** 2]); loB.push([t, .92 / t ** 2]); } band = `<path d="${line(hiB, X, Y)}L${loB.slice().reverse().map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('L')}Z" fill="var(--c0)" fill-opacity=".18"/>`; const lt = loB.map(p => [p[0], 1.13 / p[0] ** 2]); s += band + `<path d="${line(lt, X, Y)}" fill="none" stroke="var(--c0)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${X(1.01)}" cy="${Y(.94)}" r="6" fill="var(--c0)" data-tip="large-N lattice peak: 1.01 Tc, 0.94 (numbers)"/>`; }
+  s += `<path d="${line(tl, X, Y)}" fill="none" stroke="var(--c1)" stroke-width="1.6" stroke-dasharray="2 4"/><path d="${line(sup, X, Y)}" fill="none" stroke="var(--c1)" stroke-width="2.2" stroke-dasharray="7 4"/><path d="${line(big, X, Y)}" fill="none" stroke="var(--c1)" stroke-width="2.6"/>`;
+  const rp = Math.sqrt(1.5); if (d === 4) s += `<circle cx="${X(heat(4, rp) / Tc)}" cy="${Y(yv(rp))}" r="5.5" fill="var(--c2)" data-tip="peak: T/Tc = 8/(3√6), height 2187/2048"/>`;
+  s += `<line x1="${X(tmin)}" x2="${X(tmin)}" y1="${Y(0)}" y2="${Y(top)}" stroke="var(--c2)" stroke-dasharray="3 4"/>` + txt(X(tmin) + 4, Y(top) + 12, 'T_min', 'style="fill:var(--c2)"') + [1, 1.5, 2, 2.5, 3].map(t => txt(X(t), H - 18, num(t), 'text-anchor="middle"')).join('');
+  svg('c-anom', W, H, 'The trace anomaly of the AdS hole over its latent heat', s);
+  const fp = []; for (let i = 0; i <= 400; i++){ const r = .12 + 1.5 * i / 400; fp.push([heat(d, r) / Tc, freeE(d, r)]); } const Xf = t => 46 + (t - .85) / 2.15 * (W - 64), fl = Math.min(...fp.map(p => p[1])), fh = Math.max(...fp.map(p => p[1])), Yf = v => H - 40 - (v - fl) / (fh - fl) * (H - 64);
+  let q = `<line x1="40" x2="${W - 14}" y1="${Yf(0)}" y2="${Yf(0)}" stroke="var(--line)"/><path d="${line(fp.filter(p => p[0] <= 3), Xf, Yf)}" fill="none" stroke="var(--c1)" stroke-width="2.4"/>`;
+  q += `<circle cx="${Xf(1)}" cy="${Yf(0)}" r="6" fill="var(--c2)" data-tip="Hawking–Page: the large hole's free energy crosses zero"/>` + txt(Xf(1) + 8, Yf(0) - 8, 'T_c', 'style="fill:var(--c2)"') + `<circle cx="${Xf(tmin)}" cy="${Yf(freeE(d, rmin))}" r="5" fill="var(--c2)" data-tip="T_min: the smallest temperature of a hole"/>` + [1, 1.5, 2, 2.5, 3].map(t => txt(Xf(t), H - 18, num(t), 'text-anchor="middle"')).join('') + txt(Xf(2.2), Yf(fh) + 14, 'small holes', '') + txt(Xf(2.2), Yf(fl) - 4, 'large holes', '');
+  svg('c-free', W, H, 'Free energy of the AdS hole against temperature', q);
+  $('c-anom').dataset.ok = (d !== 4 || Math.abs(yv(rp) - 2187 / 2048) < 1e-9) && (d !== 4 || Math.abs(heat(4, rp) / Tc - 8 / (3 * Math.sqrt(6))) < 1e-12) && Math.abs(tmin - Math.sqrt(d * (d - 2)) / (d - 1)) < 1e-12 && (d !== 4 || Math.abs(tmin - net(2)) < 1e-12) && Math.abs(yv(400) * (heat(d, 400) / Tc) ** 2 - tail) < 1e-2; }
+$('dd').addEventListener('input', drawAds);
+
+// ---------- the FCC shells: points of Z^3 with even coordinate sum at squared distance N ----------
+function drawFcc(){ const C = []; for (let N = 2; N <= 64; N += 2){ let c = 0; const r = Math.floor(Math.sqrt(N)); for (let x = -r; x <= r; x++) for (let y = -r; y <= r; y++){ const z2 = N - x * x - y * y; if (z2 < 0) continue; const z = Math.round(Math.sqrt(z2)); if (z * z !== z2) continue; [z, -z].forEach((zz, k) => { if (k && zz === 0) return; if ((x + y + zz) % 2 === 0) c++; }); } C.push([N, c]); }
+  const isEmpty = N => { let n = N; while (n % 4 === 0) n /= 4; return n % 8 === 7; }, W = 940, H = 240, mx = Math.max(...C.map(p => p[1])), bw = (W - 80) / C.length, X = i => 60 + i * bw, Y = c => H - 34 - c / mx * (H - 60);
+  let s = ''; C.forEach(([N, c], i) => { const e = c === 0; s += e ? `<rect x="${(X(i) + 2).toFixed(1)}" y="${Y(mx * .08).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${(H - 34 - Y(mx * .08)).toFixed(1)}" fill="var(--neg)" fill-opacity=".85" data-tip="N = ${N}: empty, ${N} = 4^a(8b + 7)"/>` : `<rect x="${(X(i) + 2).toFixed(1)}" y="${Y(c).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${(H - 34 - Y(c)).toFixed(1)}" rx="2" fill="var(--c1)" data-tip="N = ${N}: ${c} points"/>`; s += txt(X(i) + bw / 2, H - 18, N, 'text-anchor="middle" font-size="10.5"'); });
+  svg('c-fcc', W, H, 'The FCC shells and the empty ones', s);
+  $('c-fcc').dataset.ok = C.slice(0, 15).map(p => p[1]).join() === '12,6,24,12,24,8,48,6,36,24,24,24,72,0,48' && C.every(([N, c]) => (c === 0) === isEmpty(N)); }
+
+drawPlanch(); drawJoint(); drawQD(); drawNet(); drawBlock(); drawRun(); drawAds(); drawFcc();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawPlanch(); drawJoint(); drawQD(); drawNet(); drawBlock(); drawRun(); drawAds(); drawFcc(); });
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>
