@@ -8353,3 +8353,11 @@ Tom: "All five — Pentagon, Dehn–Niven, hexagonal zeta, SSH winding and 12-ve
 **What it says.** The pentagon and its Möbius ring have one characteristic polynomial, the fifth closed round of the step less twice the seam (`rim_det`), so the shell phase `2cos(kπ/5)` lives on the ring with seam `(−1)ᵏ` (`phase_on_rim`). The ring is the photon and two copies of the 167 golden block (`golden_planes`, `to167_hop`), and the Möbius ring's hops are Fibonacci numbers (`mobius_hops`). The winding of the Ihara factor round `|u| = q^{−σ}` is `2` below `σ = ½` and `0` above exactly for a Ramanujan mode, and `1` at the critical circle past the bound (`ihara_winding_sigma`, `ramanujan_iff_no_halfway`); at 167 every cusp mode jumps at `σ = ½` (`cusp_winding`) and the photon at `0` and `1` (`photon_walls`). The hexagonal zeta, Dehn–Niven and the twelve-vertex closure were already proved (`RH.EisensteinTorus.hasSum_lattice`, `RH.TwinNode.tet_irrational`, `RH.TwistedNode.sky_nodes`).
 
 **What it teaches.** The chain's 720° is the seam: odd shells close after two turns. "An integer cannot jump halfway" is, for a local factor, the Ramanujan bound and nothing less.
+
+### 10.488 The 30th: the heat inequality is a flux fraction
+
+Tom: "Join it". Join 519 (`RH.TwistJoin`, 30 theorems, standard axioms).
+
+**What it says.** At Wilson's weight the twisted box is the tree's twisted trace (`boxWTw_wilson`); bond moving lowers the no-flux sector with no hypothesis (`noFluxZ_big_le_small`); on the flux sector it is exactly `twLoss ≤ loss`, which is the tree's flux fraction not falling under blocking (`fluxFrac_step_iff`).
+
+**What it teaches.** The open input of the weak-coupling step is one statement about the centre flux: blocking must not make flux rarer.
