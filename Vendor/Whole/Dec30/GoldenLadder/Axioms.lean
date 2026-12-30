@@ -8,6 +8,7 @@ import Vendor.Whole.Dec30.GoldenLadder.UnitarySquares
 import Vendor.Whole.Dec30.GoldenLadder.EveryElement
 import Vendor.Whole.Dec30.GoldenLadder.GoldenZetaIdeals
 import Vendor.Whole.Dec30.GoldenLadder.ZetaKTwo
+import Vendor.Whole.Dec30.GoldenLadder.GoldenPartialSums
 
 #print axioms RH.GoldenLadder.ladder_length
 #print axioms RH.GoldenLadder.ladder_length_odd
@@ -185,3 +186,15 @@ import Vendor.Whole.Dec30.GoldenLadder.ZetaKTwo
 #print axioms RH.GoldenLadder.residue_closed
 #print axioms RH.GoldenLadder.tendsto_zcoef_residue_closed
 #print axioms RH.GoldenLadder.tendsto_icosian_ideals_residue
+#print axioms RH.GoldenLadder.tendsto_cSum
+#print axioms RH.GoldenLadder.abel_sum
+#print axioms RH.GoldenLadder.cesaro_half
+#print axioms RH.GoldenLadder.tendsto_fSum
+#print axioms RH.GoldenLadder.sum_divisorsAntidiagonal_Icc
+#print axioms RH.GoldenLadder.partial_eq
+#print axioms RH.GoldenLadder.tsum_c_two
+#print axioms RH.GoldenLadder.tendsto_zcoef_partial
+#print axioms RH.GoldenLadder.mem_idealsLe
+#print axioms RH.GoldenLadder.sum_idealsLe
+#print axioms RH.GoldenLadder.tendsto_sigma_partial
+#print axioms RH.GoldenLadder.tendsto_icosian_partial

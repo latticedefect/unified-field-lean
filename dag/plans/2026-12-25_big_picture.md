@@ -8143,3 +8143,11 @@ Tom: "we are centering the wave between two primes have you seen the codes". Joi
 **What it says.** The tree's Hecke black hole for `λ = p + q` at the level `pq` has its two horizons at `p/2` and `q/2` (`pair_hole_horizons`). For a pair `m ∓ r` the horizons are `r` apart (`pair_hole_strip`), so 11 and 13, 163 and 167, 23 and 29 are holes with horizons 1, 2 and 3 apart. The inversion that swaps the horizons swaps the primes (`pair_inversion`); it is the code's bit and, over `𝔽₈`, the twist that turns three Hamming codes into Golay's, with a Kloosterman sum for its transform. Kuznetsov's first term falls short of whole turns by `8π(M − a)`, the hole's mass less its spin (`phase_is_extremality`).
 
 **What it teaches.** Centring a wave between two primes is centring it on a black hole whose horizons are the primes. The codes' holes have no real horizon: Hamming's, every Golay hole, and the Golay twist's (`golay_twist_hole`). Prime pairs have two, and the twins are the pairs nearest the edge between the two kinds.
+
+### 10.461 The 30th: the golden divisor sums up to X
+
+Tom: "Prove Σ_{N𝔫≤X} σ(𝔫) ~ (2π⁴ log φ/375)·X²; needs a Tauberian theorem first". Join 493 (`RH.GoldenLadder.GoldenPartialSums`, 188 names in the folder, standard axioms).
+
+**What it says.** `RH.GoldenLadder.tendsto_sigma_partial`: `Σ_{𝔫 ≠ 0, N𝔫 ≤ X} σ(𝔫)/X² → 2π⁴ log φ/375`, and `RH.GoldenLadder.tendsto_icosian_partial`: the icosians over those ideals, `16π⁴ log φ/25`. No Tauberian theorem is used: the series is a convolution, so the partial sums are `Σ_k c(k) F(⌊X/k⌋)`; Mathlib's ideal count with Abel summation gives `F(Y) ~ (log φ/√5) Y²` (`RH.GoldenLadder.tendsto_fSum`), and Tannery's theorem with the dominating series `Σ c(k)/k² = ζ_K(2)` (`RH.GoldenLadder.tsum_c_two`) gives the limit (`RH.GoldenLadder.tendsto_zcoef_partial`).
+
+**What it teaches.** The density is half the residue at `s = 2`: `log φ/√5` from the ideal count, `ζ_K(2)` from the cofactors. "Needs a Tauberian theorem" was wrong for this series; its convolution structure does the work.

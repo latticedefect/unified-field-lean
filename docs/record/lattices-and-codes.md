@@ -541,6 +541,10 @@ In closed form (joins record 491): `χ₅(n) = (2/√5)(cos(2πn/5) − cos(4πn
 cosines), so `L(2, χ₅) = 4π²/(25√5)` from the Bernoulli series `Σ cos(2πnx)/n² = π² B₂(x)` (`LFunction_chi5_two`) and
 `ζ_K(2) = 2π⁴/(75√5)` (`dedekindZeta_two`). The residue of the golden series is `4π⁴ log φ/375` and that of the icosians over all
 ideals `32π⁴ log φ/25` (`tendsto_zcoef_residue_closed`, `tendsto_icosian_ideals_residue`).
+The partial sums follow (joins record 493), with no Tauberian theorem because the series is a convolution:
+`Σ_{𝔫 ≠ 0, N𝔫 ≤ X} σ(𝔫) ~ (2π⁴ log φ/375) X²` (`tendsto_sigma_partial`), from Mathlib's ideal count `#{N𝔫 ≤ x} ~ (2 log φ/√5) x` by
+Abel summation (`tendsto_fSum`) and Tannery's theorem over the cofactors (`tendsto_zcoef_partial`); the icosians over those ideals
+total `(16π⁴ log φ/25) X²` (`tendsto_icosian_partial`).
 
 That the 144 copies of the 600-cell on shell 55 are also the Fibonacci number `F(12)` happens once (joins record 449). The only square
 Fibonacci numbers are 0, 1 and 144 (`RH.FibSquares.fib_isSquare_iff`, Cohn's theorem of 1964, for every index). Its moduli are the
