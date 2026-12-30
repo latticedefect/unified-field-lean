@@ -12439,3 +12439,21 @@ eigenvalue at every prime level, with no Galois ambiguity, and the thesis's adel
 
 **Open.** Full Galois stability of the spectrum of `T_ℓ` on `S₂(Γ₀(N))`: its closure under complex conjugation (Petersson self-adjointness, or
 the reflection on cusp forms commuting with `T_ℓ`). Multiplicities and the converse (forms to Brandt) remain open, as in join 402.
+
+## 406. Two primes, two turns of the sky: a wave's are as unlinked as two Haar links, a clock's are locked, 2026-12-29
+
+Tom: "Pairs of primes", "Test whether a wave's latitudes at two primes are as unlinked as two Haar links"; "yeah penrore stuff and clocks". Lean: `Vendor/Whole/Dec29/TrappedLight/PairPrimes.lean`, `RH.TrappedLight`, 21 theorems, standard axioms; numbers in `compute/pair_primes_2026-12-29/`. It goes on from join 403.
+
+**What was there**, used by name. `RH.HeckeAngleLaw.haar`; `RH.PrimeLayer.angleMean`, `SatoTateLaw`, `angle_summable`, `primeSum_tendsto_atTop`; `RH.PrimeDimensions.line_never_closes`; `TiePrimes.beam_clock`; `RH.DimensionVelocity.tauQ_hecke` (`τ` from `E₈`'s shells); `scripts/data/lmfdb_maass_level1_odd.json` (the table's first five odd waves, rigorous, `a(n)` for `n ≤ 100`).
+
+**In Lean.**
+- **`yardsticks`**: for two Haar turns `E cos(θ − θ′) = (8/3π)²`, between `0.7205` and `0.7206`, and `E (tr U tr U′)⁴ = 4`; for one turn taken twice `1` and `14`.
+- **`pairs_unlinked`**, `pairMean_eq`, `diagonal_share`: over all pairs of primes the pair mean is the product of the one-prime means. Unlinked for nothing, so a test must choose its pairs by a rule.
+- **`beam_neighbours`**, **`beam_offset`**: a beam locks neighbouring primes, and locks `p` to `2p + 1` by the fixed turn `γ log 2`.
+- **`logs_free`**, **`beams_unlinked`**: over the family of beams two primes are unlinked: `m log p + n log q ≠ 0`, and Weyl's criterion on two coordinates.
+
+**In numbers, outside Lean.** `τ` at 348,513 primes below `5·10⁶`: neighbours `cos(Δθ) = 0.7205`, `(tr tr′)⁴ = 3.97`, `C₁₁ = −0.0010 ± 0.0017`; `p, p + 2`, `p, p + 4`, `p, p + 6`, `p, 2p + 1`, ten apart: all within noise of the unlinked values. No clock: the best single rate fits to `0.021` against noise `0.044`. A beam at `γ = 9.5337`: locked on every rule (`0.9996` to `1.0000`, `64`). The five table waves, primes below 100: `cos(Δθ) = 0.758` over 120 pairs, not locked.
+
+**What it teaches.** On every rule tried a wave's two turns are as unlinked as two Haar links; a clock's are locked by `log p`. The independence of the logarithms of the primes unlinks the primes for the family of all clocks; a wave has no clock to undo it.
+
+**Triviality and what is open.** `pairs_unlinked` is a product of sums, which is its point. No theorem on rule-chosen pairs for any Hecke eigenform is known: it is of the kind of `Σ λ(p) λ(p + h)`.

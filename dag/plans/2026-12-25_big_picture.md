@@ -7581,3 +7581,9 @@ FLT's period lattice gives `T_ℓ` an integer characteristic polynomial of degre
 (`hecke_lattice_charpoly`), so the spectrum is Galois-stable up to complex conjugation (`galois_stable_up_to_conj`). The Brandt eigenvalues
 are real, so every cusp eigenvalue of the Brandt step is exactly a weight-two Hecke eigenvalue of level `p` (`brandt_hecke_exact_every_level`)
 and the adelic lift holds with `b(ℓ) = μ/√ℓ` (`brandt_adelic_exact`). Left: closure of the full `T_ℓ` spectrum under conjugation.
+
+### 10.385 The 29th: two primes, two turns of the sky
+
+Tom: "Pairs of primes"; "yeah penrore stuff and clocks". Join 406, `RH.TrappedLight.PairPrimes`, 21 theorems, standard axioms, and a computation. Over all pairs of primes a wave's latitudes are unlinked for nothing: the pair mean is the product of the one-prime means (`pairs_unlinked`). The real test is pairs chosen by a rule. The yardsticks are proved: two Haar turns of the sky give `cos(θ − θ′)` the mean `0.7205` and `(tr tr′)⁴` the mean `4`; one turn taken twice gives `1` and `14` (`yardsticks`).
+
+**What it says.** Ramanujan's `τ` at 348,513 primes: neighbours give `0.7205` and `3.97`, and twins, `p` and `2p + 1`, primes ten apart, all the same. A clock locks them (`beam_neighbours`, `beam_offset`; numerically `1.0000` and `64`). Over all clocks two primes are unlinked again (`beams_unlinked`), because the logarithms of the primes are independent (`logs_free`). So a wave's turns at two primes look like two random links, and nothing that relates two primes by a rule links them. Whether that is a theorem is open.

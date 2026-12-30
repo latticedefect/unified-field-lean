@@ -16133,4 +16133,5 @@ import Vendor.Whole.Dec29.SpinSlip.MassAeon
 import Vendor.Whole.Dec29.SpinSlip.Axioms
 import Vendor.Whole.Dec29.TrappedLight.TrappedWave
 import Vendor.Whole.Dec29.TrappedLight.TiePrimes
+import Vendor.Whole.Dec29.TrappedLight.PairPrimes
 import Vendor.Whole.Dec29.TrappedLight.Axioms

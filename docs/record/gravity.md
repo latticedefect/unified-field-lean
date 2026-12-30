@@ -312,7 +312,10 @@ ergosphere is Ramanujan and Petersson's conjecture (`rp_iff_rays`), which is ope
 What ties the latitudes from prime to prime: not Hecke's relations, which any choice obeys (`latitudes_free`). A beam is tied by a clock, its latitude at `p` a fixed
 multiple of the rapidity `½ log p` whose Gudermannian is the prime's Wick angle, the angle between Ramanujan's edge `2√q` and the vacuum `q + 1` (`beam_clock`,
 `wick_triangle`). A wave with complex multiplication is tied by its field: for `ℚ(√−2)` the latitudes are arguments of `a + b√−2`, they add, and the one at `3` is the
-magic angle (`cm_latitude`, `magic_is_latitude`). A wave of the table has neither; it is tied by the swap of its `L`-function and by Haar's statistics (`sky_turns_haar`).
+magic angle (`cm_latitude`, `magic_is_latitude`). A wave of the table has neither; it is tied by the swap of its `L`-function and by Haar's statistics (`sky_turns_haar`). On pairs of primes chosen by a rule, its turns of the sky are as unlinked as two Haar links: for Ramanujan's `τ` at 348,513 primes,
+neighbours, twins and `p, 2p + 1` all give the unlinked values (computed; the yardsticks are `RH.TrappedLight.yardsticks`), while a clock locks them
+(`beam_neighbours`, `beam_offset`). Over all pairs the unlinking comes for nothing (`pairs_unlinked`); over all clocks it comes from the independence of
+the logarithms of the primes (`beams_unlinked`).
 
 ## Mass is the turning of the charged part round the Higgs value
 
