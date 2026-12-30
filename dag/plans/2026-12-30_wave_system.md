@@ -315,6 +315,49 @@ incoming space (one more residue, killed by `ζ(ρ) = 0`): the resonance vectors
   has real part `−¼`, RH). **Open:** the `⇒` half (no other eigenvalues: completeness of the `e_ρ` in `K`, the model-space statement
   for `Θ`), hence `surface.ModularSpectrum`.
 
+**The ⇒ half (started 2026-12-30; Tom: "Commit, attack ⇒ half").** Every eigenvalue of `surface` is a resonance, without the
+model-space completeness:
+1. On `D₋ᗮ` (which `U(τ)`, `τ ≥ 0`, keeps) the projection onto `K` is `1 − P_{D₊}`, and `P_{D₊}` is multiplication by `1_{[0, ∞)}` in
+   the outgoing representation. So for `x ∈ K`, `outRep(Z(τ)x) = 1_{u<0} · transl τ (outRep x)`: `Z` is truncated translation.
+2. An eigenvector `Z(τ)x = e^{μτ}x` therefore has `f = outRep x` with `f(u − τ) = e^{μτ} f(u)` a.e. on `u < 0`: `f = C e^{−μu} 1_{u<0}`,
+   `Re μ < 0`, i.e. `f = C · resL s₀` with `s₀ = ½ − μ̄`, `Re s₀ > ½`.
+3. `x ∈ K` says `⟪resL s₀, scat g⟫ = 0` for every `g ∈ L²(−∞, 0] ∩ expLᗮ`. The contour with the residue at `s₀` kept gives
+   `⟪resL s₀, scat g⟫ = φ(s₀) ⟪resL s₀, g⟫` (G1's `res_orth_of` is the case `φ(s₀) = 0`); for `s₀ ≠ 1` some admissible `g` has
+   `⟪resL s₀, g⟫ ≠ 0`, so `φ(s₀) = 0`; `s₀ = 1` (`resL 1 = expL`) is excluded since `scat` does not keep `L²(−∞, 0] ∩ expLᗮ`
+   (the residue of `φ` at `1` is not zero).
+4. `φ(s₀) = 0`, `Re s₀ > ½` gives `Λ(2s₀ − 1) = 0`, so `½ < Re s₀ < 1`, and `s = 1 − s̄₀` is a pole of `φ` in `0 < Re s < ½` with
+   `μ = s − ½`.
+Then `surface.ModularSpectrum`, and the original open `laxPhillips_modular_exists` (`intake/.../Scattering.lean:1219`) with `H` the
+automorphic energy space. **Tracks:** H1 (Opus, `TrackH1/`): steps 1–2. H2 (Opus, `TrackH2/`): step 3 and the zero-to-pole
+translation of step 4. The assembly is mine.
+
+**H1 done** (`WaveSystem/TrackH1/`, 4 modules, 25 declarations, standard axioms; build checked here). `wave_sub_Z_mem_Dp`
+(`U(τ)x − Z(τ)x ∈ D₊` for `x ∈ K`, from the tree's `U_mem_Dm_orth_vendored`, `mem_Dp_of_vendored`); **`outRep_Z`**: on `K`, `Z(τ)` is
+the truncated right shift `1_{u<0} f(u − τ)` in the outgoing representation (Lax–Phillips' model operator);
+**`exists_const_of_shift`** (by Fubini, `Measure.ae_ae_comm`), **`re_neg_of_memLp`**; **`eigen_exp`**: an eigenvector has
+`outRep x = C · resL(½ − μ̄)`, `C ≠ 0`, `Re μ < 0`; `Z_of_outRep_eq` (the converse); **`isEigen_iff_orth`**: `surface.IsEigen μ ↔
+Re μ < 0 ∧ resL(½ − μ̄) ⊥ scat(L²(−∞, 0] ∩ expLᗮ)`; `expVec_eq_resVec`; **`exists_isEigen_hardy`**: for every `T` there is `t > T`
+with `surface.IsEigen (−¼ − it/2)` (Hardy's theorem, `RH.Hardy.hardy_zeta_vendored`): infinitely many eigenvalues, no hypothesis.
+The ⇒ half now rests on H2's step 3 alone.
+
+**H2 done** (`WaveSystem/TrackH2/`, 5 modules, 44 declarations, standard axioms; build checked here), for every `Re s₀ > ½`,
+`s₀ ≠ 1`: `res_line_eq_zero_gen`; **`inner_resL_scat_eq`**: `⟪resL s₀, scat g⟫ = φ(s₀) ⟪resL s₀, g⟫` for admissible `g` (on the Fourier
+side `resL s₀` is the half-plane kernel `1/(s̄₀ − ½ + it)`, so pairing evaluates at `s₀`); **`inner_resL_resL`**: the Gram matrix
+`(a + b̄ − 1)⁻¹` (the Szegő kernel of `Re s > ½`); `gT = resL 2 − ½ expL`, **`exists_g_ne`**, **`orth_iff_phiT_eq_zero`** (the `K` condition
+on an exponential is `φ(s₀) = 0`: the model-space picture for one exponential, without completeness); **`inner_expL_scat_gT`**:
+`⟪expL, scat gT⟫ = 3/(4π)` (the limit `s₀ → 1`: the zero of the pairing meets the pole of `φ`, the residue `3/π` survives), so
+`s₀ = 1` is never an eigenvalue; **`re_lt_one_of_phi_zero`**, **`pole_of_phi_zero`**, **`modular_of_orth`**.
+
+**L5 complete: `ModularSpectrum` for the surface** (me, `WaveSystem/ModularSpectrum.lean`, 6 theorems, standard axioms).
+**`surface_modularSpectrum : surface.ModularSpectrum`** (H1's `isEigen_iff_orth`, H2's `modular_of_orth`, and
+`surface_modularSpectrum_mpr`); **`surface_isEigen_iff_zeta`**: the eigenvalues are exactly `ρ/2 − ½`, `ρ` a nontrivial zero;
+**`laxPhillips_modular_exists`**: the second open declaration of the scattering file (`intake/.../Scattering.lean:1219`), word for
+word, with `H = En`, the energy space of the even continuous spectrum in spectral coordinates (via the unitary `eisHalf`), and `D±`
+the closed spans of the cusp waves; **`surface_rh_iff_vertical`**, **`surface_rh_iff_decay`** with no hypothesis;
+**`surface_spectrum_vertical`** (the tree's RH: every eigenvalue on `Re μ = −¼`). Both open declarations of the original
+scattering file (`hypLap_eisensteinE`, Track C1; `laxPhillips_modular_exists`, here) are now theorems. The goal stated at the top of
+this plan is met. Not needed and not done: completeness of the resonance vectors in `K`; the even cusp forms (2a step 4).
+
 ## Size and honest risk
 
 L1: one or two sessions. L4: several (Paley–Wiener from scratch). 2c is a classical theorem of real depth and is the risk: weeks.

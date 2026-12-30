@@ -5,6 +5,7 @@ import Vendor.Whole.Dec30.WaveSystem.HalfPoint
 import Vendor.Whole.Dec30.WaveSystem.Plancherel
 import Vendor.Whole.Dec30.WaveSystem.ContinuousSpectrum
 import Vendor.Whole.Dec30.WaveSystem.Resonances
+import Vendor.Whole.Dec30.WaveSystem.ModularSpectrum
 
 /-! `#print axioms` for layer 1a of the wave system and the bound on `φ` (2c) (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -48,3 +49,9 @@ import Vendor.Whole.Dec30.WaveSystem.Resonances
 #print axioms RH.WaveSystem.surface_modularSpectrum_mpr
 #print axioms RH.WaveSystem.surface_resonance_decay
 #print axioms RH.WaveSystem.surface_vertical_imp_rh
+#print axioms RH.WaveSystem.surface_modularSpectrum
+#print axioms RH.WaveSystem.surface_isEigen_iff_zeta
+#print axioms RH.WaveSystem.laxPhillips_modular_exists
+#print axioms RH.WaveSystem.surface_rh_iff_vertical
+#print axioms RH.WaveSystem.surface_rh_iff_decay
+#print axioms RH.WaveSystem.surface_spectrum_vertical
