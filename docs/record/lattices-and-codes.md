@@ -487,6 +487,15 @@ length `2p` and `4p` at every prime `p ≡ ±1 (mod 5)` (`split_two`, `split_fou
 `120 · 21`, `rung_three`), every odd rung with `L_m = 4p` (`rung_four_prime`), and rung 9: shell 2584 in the window holds
 `120 · 21 · 20² = 1,008,000` points (`rung_nine`, `L₉ = 76 = 4 · 19`).
 
+The odd rungs with more than one prime follow (joins record 447). Every odd prime of an odd-index Lucas number is `±1` modulo 5,
+because `L_m² = 5 F_m² − 4` makes 5 a square modulo it (`RH.GoldenLadder.split_of_dvd_lucas`, from the tree's
+`Thermo47.lucas_sq_sub_vendored` and reciprocity), so the odd rungs meet only split primes and the inert 2. Across distinct split
+primes the count multiplies (`count_squarefree`: `120 (1 + 4 + ⋯ + 4ᵃ) ∏ (p + 1)²` at `2ᵃ p₁ ⋯ p_k`), and every odd rung whose Lucas
+number is `2ᵃ n` with `a ≤ 2` and `n` odd and squarefree has that many points in the window (`odd_rung`). Below 80 this is every odd
+rung but 55, where `11² ∣ L₅₅`. Rung 15 (`L₁₅ = 4 · 11 · 31`) has `120 · 21 · 12² · 32²` points, and rungs 21, 23, 25, 27, 29 are
+stated the same way. The 600 icosians of squared length 2 were already in the tree as a count by reduced norm on the second shell
+of `E₈` (`RH.Connect.H4Fold.second_shell`, `120 · (1, 5, 6, 5, 1)`); `count_two` proves it again from the residues modulo 2.
+
 ## A regular pentagon in four connected congruent parts, and the five-fold gap
 
 A regular pentagon can be cut into four congruent connected parts, each a finite union of convex polygons: one part, the same turned by 144°, reflected, and

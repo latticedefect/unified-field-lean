@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec30.GoldenLadder.Counts
 import Vendor.Whole.Dec30.GoldenLadder.EverySplit
 import Vendor.Whole.Dec30.GoldenLadder.RungNine
+import Vendor.Whole.Dec30.GoldenLadder.OddRungs
 
 #print axioms RH.GoldenLadder.ladder_length
 #print axioms RH.GoldenLadder.ladder_length_odd
@@ -76,3 +77,18 @@ import Vendor.Whole.Dec30.GoldenLadder.RungNine
 #print axioms RH.GoldenLadder.rung_three
 #print axioms RH.GoldenLadder.rung_four_prime
 #print axioms RH.GoldenLadder.rung_nine
+#print axioms RH.GoldenLadder.lucas_eq_thermo
+#print axioms RH.GoldenLadder.lucas_sq_odd
+#print axioms RH.GoldenLadder.sq_mod_five
+#print axioms RH.GoldenLadder.split_of_dvd_lucas
+#print axioms RH.GoldenLadder.count_two_pow
+#print axioms RH.GoldenLadder.count_squarefree
+#print axioms RH.GoldenLadder.squarefree_ncard
+#print axioms RH.GoldenLadder.rung_of_factors
+#print axioms RH.GoldenLadder.odd_rung
+#print axioms RH.GoldenLadder.rung_fifteen
+#print axioms RH.GoldenLadder.rung_twentyone
+#print axioms RH.GoldenLadder.rung_twentythree
+#print axioms RH.GoldenLadder.rung_twentyfive
+#print axioms RH.GoldenLadder.rung_twentyseven
+#print axioms RH.GoldenLadder.rung_twentynine

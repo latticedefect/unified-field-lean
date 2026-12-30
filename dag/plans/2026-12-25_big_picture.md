@@ -7831,3 +7831,11 @@ Tom: "should be a focus here from the thesis mechanism to the mateh we have here
 Tom: "Every prime of ℤ[φ]". Join 446 (`RH.IcosianPrimes`, 24 axiom lines, standard).
 
 **What it says.** At every prime `π` of `ℤ[φ]` there are `120 (N π + 1)` icosians of reduced norm `π`, for any totally positive generator (`every_prime`): the split primes from GoldenLadder's `card_T`, the inert odd primes new here (`count_inert`, residue field `𝔽_ℓ[x]/(x² − x − 1)`, `ℓ` and `ℓ³` not norms), the inert 2 and the ramified `2 + φ` from the second shell of `E₈` (`count_two`, `count_ramified`). The `N π + 1` is the Hecke degree, the vacuum's value, at every prime of `ℚ(√5)`.
+
+### 10.418 The 30th: the odd rungs with two split primes
+
+Tom: "Prove the odd rungs with two split primes". Join 447 (`RH.GoldenLadder.OddRungs`, 89 names in the folder, standard axioms).
+
+**What it says.** Every odd prime of an odd-index Lucas number splits in `ℤ[φ]` (`split_of_dvd_lucas`: `L_m² = 5F_m² − 4` makes 5 a square modulo it). The count multiplies across distinct split primes, `120 (1 + ⋯ + 4ᵃ) ∏ (p + 1)²` at `2ᵃ ∏ p` (`count_squarefree`), so every odd rung with squarefree odd part is proved (`odd_rung`): below 80 all but rung 55. Rung 15, `L₁₅ = 4 · 11 · 31`, has `120 · 21 · 12² · 32²` points; rungs 21, 23, 25, 27, 29 likewise.
+
+**What it teaches.** The odd rungs of the golden ladder see only split primes and the inert 2, never an inert odd prime or `√5`, and their counts are divisor sums over `ℤ[φ]`. The 600 at norm 2 was already in the tree (`second_shell`, 18 November).

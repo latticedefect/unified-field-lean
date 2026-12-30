@@ -17,6 +17,7 @@
 -- module Vendor/Whole/Dec30/GoldenLadder/EverySplit.lean 1d66c6c267f5a2f7
 -- module Vendor/Whole/Dec30/GoldenLadder/InertTwo.lean 7486c2387828a04f
 -- module Vendor/Whole/Dec30/GoldenLadder/Lengths.lean 3b4e9cad699f5efe
+-- module Vendor/Whole/Dec30/GoldenLadder/OddRungs.lean 410135e8c8789b6a
 -- module Vendor/Whole/Dec30/GoldenLadder/PrimeCount.lean c60bd75d8adadab8
 -- module Vendor/Whole/Dec30/GoldenLadder/RungNine.lean 1f0ade36eda19d05
 -- module Vendor/Whole/Dec30/GoldenLadder/SplitCount.lean 62916d6149881a51
@@ -67,4 +68,7 @@
 'RH.GoldenLadder.count_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.rung_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.rung_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 10050 MB, largest Lean process 6584 MB, 17 s compiling, done
+'RH.GoldenLadder.split_of_dvd_lucas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.odd_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.rung_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 7262 MB, largest Lean process 6657 MB, 6 s compiling, done
