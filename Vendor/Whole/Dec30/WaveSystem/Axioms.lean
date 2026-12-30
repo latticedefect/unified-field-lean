@@ -7,6 +7,7 @@ import Vendor.Whole.Dec30.WaveSystem.ContinuousSpectrum
 import Vendor.Whole.Dec30.WaveSystem.Resonances
 import Vendor.Whole.Dec30.WaveSystem.ModularSpectrum
 import Vendor.Whole.Dec30.WaveSystem.Wired
+import Vendor.Whole.Dec30.WaveSystem.EvenCoeff
 
 /-! `#print axioms` for layer 1a of the wave system and the bound on `φ` (2c) (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -62,3 +63,14 @@ import Vendor.Whole.Dec30.WaveSystem.Wired
 #print axioms RH.WaveSystem.surface_spectrum_inner_depth
 #print axioms RH.WaveSystem.resonances_inner_horizon
 #print axioms RH.WaveSystem.msKernel_self_re_nonneg
+#print axioms RH.WaveSystem.EvenCoeff.integrable_coeff_sq_of
+#print axioms RH.WaveSystem.EvenCoeff.psiE_refl
+#print axioms RH.WaveSystem.EvenCoeff.dI_psiE_refl
+#print axioms RH.WaveSystem.EvenCoeff.integrableOn_strip_psiE
+#print axioms RH.WaveSystem.EvenCoeff.evenCoeffL2_psiE
+#print axioms RH.WaveSystem.EvenCoeff.evenCoeffL2_eigen
+#print axioms RH.WaveSystem.EvenCoeff.psiE_inv
+#print axioms RH.WaveSystem.EvenCoeff.psiE_negconj
+#print axioms RH.WaveSystem.EvenCoeff.psiE_ct_full
+#print axioms RH.WaveSystem.EvenCoeff.symWave_psiE
+#print axioms RH.WaveSystem.EvenCoeff.symWave_eigen
