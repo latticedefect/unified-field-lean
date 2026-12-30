@@ -15858,6 +15858,7 @@ import Vendor.Whole.Dec29.DiracHands.RestClog
 import Vendor.Whole.Dec29.DiracHands.RestFar
 import Vendor.Whole.Dec29.DiracHands.HandOver
 import Vendor.Whole.Dec29.DiracHands.HandJoin
+import Vendor.Whole.Dec29.DiracHands.HandBound
 import Vendor.Whole.Dec29.GapStrip.Cone
 import Vendor.Whole.Dec29.GapStrip.Strip
 import Vendor.Whole.Dec29.GapStrip.Lattice

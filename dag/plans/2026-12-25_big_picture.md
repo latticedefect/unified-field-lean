@@ -7606,3 +7606,11 @@ finite lattice, the commutator of the two short lines is within the total turn o
 
 **What it says.** One inequality carries the hand-over: the short ring can give up its flip only as the long faces crossed with it turn, and a
 ring set free costs the long plane a turn of at least `2`.
+
+### 10.388 The 29th: the cheapest clog's defect, bounded
+
+Tom: "bound the cheapest clog's one-hand defect". Join 409. `RH.HandJoin.handsS_le`: Bogomolny's inequality with signed faces,
+`σ · charge + defect ≤ energy/2`; `cheapest_defect`: the cheapest clog on the twisted torus with two crossed units has a hand whose defect is at most
+`2 · price − |charge| < 2π² − |charge|`.
+
+**What it says.** The defect the hand-over charges is what the price leaves above the charge; small exactly when the charge reaches `2π²`.

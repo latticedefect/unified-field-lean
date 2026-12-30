@@ -145,7 +145,9 @@ carried to the corner (`RH.ThickClog.stokes`), so at rest the lines anticommute 
 `2` in all (`ring_le_faces`, `free_ring_cost`); with one hand each face turns exactly as far as its crossed face (`RH.DiracHands.one_hand_turns`),
 so what the short ring gives up the long turn takes. The two frames are one in `RH.HandJoin.hand_over_one`: in an `SU(2)` field one-handed relative to its twist, the short lines depart from
 the flip only by the total turn of the long faces crossed with the sheet, so a ring set free costs the long plane a turn of at least `2`
-(`free_ring_long`); for any field the defect of one hand is charged (`hand_over_approx`).
+(`free_ring_long`); for any field the defect of one hand is charged (`hand_over_approx`). The defect it charges is bounded by Bogomolny's inequality in the same frame (`RH.HandJoin.handsS_le`): the cheapest clog on the twisted torus
+has a hand whose defect is at most twice its price less its charge, below `2π² − |charge|` (`cheapest_defect`); it is small exactly when the charge,
+read with the twist, reaches `2π²`.
 
 **From `L` to `2L`.** At a fixed side the weight of the clog falls like `e^{−e(L)β}`, `e(L)` the least cost there (`RH.ClogStep.count_rate`). As
 `e(L)` climbs to `π²`, there is no factor `λ > 0`, however small, by which the weight is kept at every doubling from some size and some

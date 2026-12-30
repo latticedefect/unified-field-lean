@@ -12517,3 +12517,25 @@ field with no defect at all may be flat only.
 **What it teaches.** The flip cannot leave the short ring except through the long plane: the ring's lines depart from the flip only by as much as
 the long faces crossed with the sheet turn, plus what the field lacks of one hand. Where the long plane rests the ring carries its flip; a ring set
 free is paid for by a turn of at least `2` in the long faces. The hand-over is one inequality, on one frame.
+
+## 409. The cheapest clog's defect of one hand, bounded by Bogomolny's inequality with signed faces, 2026-12-29
+
+Tom: "bound the cheapest clog's one-hand defect and thupdte the viewer". Lean: `Vendor/Whole/Dec29/DiracHands/HandBound.lean`, `RH.HandJoin`,
+13 theorems, standard axioms.
+
+**Proved, with no hypothesis.**
+- **Bogomolny's inequality in the frame of the hand-over** (an `SU(2)` field with signed faces on any finite lattice): **`handsS_le`**,
+  `σ · charge + defect ≤ energy/2` for `σ = ±1` (the proof of `RH.DiracHands.hands_le`, with signed curls); **`handS_min_le`**, the smaller defect
+  is at most `energy/2 − |charge|`; **`chargeS_le`**, `|charge| ≤ energy/2`; **`enS_far`**, the energy is the sum of `far(face, sign)²`.
+- **The cheapest clog** on the twisted torus `(ℤ/L)⁴` with two crossed units (`twC`, the bits of `RH.Clog.crossed` with nothing on the diagonal):
+  **`enS_twisted`**, the energy is four times the twisted action; **`exists_cheapest`**, a cheapest clog exists; **`cheapest_defect`**, it has a hand
+  whose defect relative to its twist is at most `2 · price − |charge|`, so below `2π² − |charge|` (`RH.Clog.clog_ceiling`).
+
+**What it is not.** A floor for the charge in this frame: the defect is bounded by what the price leaves above the charge, and it goes to nothing
+only if `|chargeS|` climbs to `2π²`. The tree has the floor `16π² − ε` for the charge of the cheapest field on the double read from a good cut
+(`RH.ClogLimit.cut_charge`), in the frame with no signs; carrying it here needs the signs of the double on the way round each cell, and is not
+done. The clog between walls at rest is not treated (its tile is not a torus).
+
+**What it teaches.** The defect of one hand is the room the price leaves above the charge. For the cheapest clog the price is below `π²`, so its
+defect is below `2π²` less its charge: making it small, which is what the hand-over needs, is the same as the charge's floor, the lower half of
+`price → π²`.
