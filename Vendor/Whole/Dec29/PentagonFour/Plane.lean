@@ -1,0 +1,288 @@
+-- VENDORED from github.com/dtq1997/polygon-dissection, Pentagon/Plane.lean at commit 8e810ecad860ca72449ed6d233bb2cb40adda761
+-- (2026-12-29), Apache License 2.0; the licence text is LICENSE-APACHE-dtq1997.txt in this folder. The proof is dtq1997's.
+-- Changed here: the `module` header and `public` import marks are removed and the imports renamed to this tree's paths;
+-- any repair for this tree's older Lean (4.33.1) is marked `-- pin` at its line.
+import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+import Mathlib.Analysis.Complex.Isometry
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Affine.Isometry
+import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.Convex.Topology
+import Mathlib.Analysis.Convex.Combination
+
+/-! Plane lemmas adapted from pentagon-in-four/Pentagon/Geometry.lean.
+Only general Euclidean geometry is needed by OddFour. Affine maps are determined
+on any set with nonempty interior. -/
+
+namespace Pentagon
+
+/-- The standard 2-dimensional real Euclidean plane `ℝ²` with `L²` Euclidean metric and topology. -/
+abbrev Plane := EuclideanSpace ℝ (Fin 2)
+
+@[ext]
+theorem Plane.ext {p q : Plane} (h0 : p 0 = q 0) (h1 : p 1 = q 1) : p = q := by
+  ext i
+  fin_cases i
+  · exact h0
+  · exact h1
+
+@[simp] theorem plane_vec_zero (x y : ℝ) : (!₂[x, y] : Plane) 0 = x := rfl
+@[simp] theorem plane_vec_one (x y : ℝ) : (!₂[x, y] : Plane) 1 = y := rfl
+@[simp] theorem vec2_zero (x y : ℝ) : (![x, y] : Fin 2 → ℝ) 0 = x := rfl
+@[simp] theorem vec2_one (x y : ℝ) : (![x, y] : Fin 2 → ℝ) 1 = y := rfl
+
+@[simp] theorem plane_zero_apply (i : Fin 2) : (0 : Plane) i = 0 := rfl
+@[simp] theorem plane_add_apply (p q : Plane) (i : Fin 2) : (p + q) i = p i + q i := rfl
+@[simp] theorem plane_sub_apply (p q : Plane) (i : Fin 2) : (p - q) i = p i - q i := rfl
+@[simp] theorem plane_neg_apply (p : Plane) (i : Fin 2) : (-p) i = -p i := rfl
+@[simp] theorem plane_smul_apply (c : ℝ) (p : Plane) (i : Fin 2) : (c • p) i = c * p i := rfl
+
+theorem plane_continuous_coord (i : Fin 2) : Continuous (fun p : Plane => p i) :=
+  (continuous_apply i).comp (PiLp.continuous_ofLp 2 (fun _ : Fin 2 => ℝ))
+
+theorem plane_norm_sq (p : Plane) : ‖p‖ ^ 2 = p 0 ^ 2 + p 1 ^ 2 := by
+  rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
+
+theorem plane_dist_sq (p q : Plane) : dist p q ^ 2 = (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 := by
+  rw [dist_eq_norm, plane_norm_sq]
+  rfl
+
+/-- Canonical `ℝ`-linear isometric equivalence `ℂ ≃ₗᵢ[ℝ] Plane` (`z ↦ (z.re, z.im)`). -/
+noncomputable def complexToPlane : ℂ ≃ₗᵢ[ℝ] Plane := Complex.orthonormalBasisOneI.repr
+
+@[simp] theorem complexToPlane_apply_zero (z : ℂ) : complexToPlane z 0 = z.re := rfl
+@[simp] theorem complexToPlane_apply_one (z : ℂ) : complexToPlane z 1 = z.im := rfl
+
+/-- Standard 2D determinant `(u₀ v₁ - u₁ v₀)` on `Plane`. -/
+def planeDet (u v : Plane) : ℝ :=
+  u 0 * v 1 - u 1 * v 0
+
+/-- Signed 2D orientation determinant `det(b - a, c - a)` on `Plane`. -/
+def planeSide (a b c : Plane) : ℝ :=
+  planeDet (b - a) (c - a)
+
+/-- With the first vector fixed, the determinant is linear. -/
+noncomputable def detForm (v : Plane) : Plane →ₗ[ℝ] ℝ :=
+  v 0 • (EuclideanSpace.proj 1).toLinearMap - v 1 • (EuclideanSpace.proj 0).toLinearMap
+
+theorem planeSide_eq (a b x : Plane) : planeSide a b x = detForm (b-a) x - detForm (b-a) a :=
+  map_sub (detForm (b-a)) x a
+
+/-- A level set containing an open set is the entire plane. -/
+theorem side_constant {a b : Plane} {c : ℝ} {s : Set Plane} (hs : IsOpen s) (hne : s.Nonempty)
+    (h : ∀ x ∈ s, planeSide a b x = c) (y : Plane) : planeSide a b y = c := by
+  let L := detForm (b-a)
+  have he : L.toAffineMap = AffineMap.const ℝ Plane (c + L a) := by
+    apply AffineMap.ext_on (hs.affineSpan_eq_top hne)
+    intro x hx
+    exact sub_eq_iff_eq_add.mp ((planeSide_eq a b x).symm.trans (h x hx))
+  rw [planeSide_eq,sub_eq_iff_eq_add]
+  exact DFunLike.congr_fun he y
+
+theorem continuous_planeSide (a b : Plane) : Continuous (fun x : Plane => planeSide a b x) := by
+  unfold planeSide planeDet
+  have hc0 := plane_continuous_coord 0
+  have hc1 := plane_continuous_coord 1
+  exact (continuous_const.mul (hc1.sub continuous_const)).sub
+    (continuous_const.mul (hc0.sub continuous_const))
+
+theorem planeSide_anticomm (a b x : Plane) :
+    planeSide b a x = -planeSide a b x := by
+  simp only [planeSide, planeDet, plane_sub_apply]
+  ring
+
+theorem planeSide_cycle (a b c : Plane) :
+    planeSide a b c = planeSide b c a := by
+  simp only [planeSide, planeDet, plane_sub_apply]
+  ring
+
+theorem planeSide_self_left (a b : Plane) : planeSide a b a = 0 := by
+  simp [planeSide, planeDet]
+
+theorem planeSide_self_right (a b : Plane) : planeSide a b b = 0 := by
+  simp only [planeSide, planeDet, plane_sub_apply]
+  ring
+
+/-- Transport complex multiplication and conjugation through the orthonormal basis. -/
+noncomputable def linearRotate (θ : ℝ) : Plane ≃ₗᵢ[ℝ] Plane :=
+  (complexToPlane.symm.trans (rotation (Circle.exp θ))).trans complexToPlane
+
+theorem linearRotate_complex (θ : ℝ) (z : ℂ) :
+    linearRotate θ (complexToPlane z) = complexToPlane (Complex.exp (θ * Complex.I) * z) := by
+  simp only [linearRotate, LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.symm_apply_apply,
+    rotation_apply, Circle.coe_exp]
+
+@[simp] theorem linearRotate_apply_zero (θ : ℝ) (p : Plane) :
+    linearRotate θ p 0 = Real.cos θ * p 0 - Real.sin θ * p 1 := by
+  obtain ⟨z,rfl⟩ := complexToPlane.surjective p
+  simp [linearRotate_complex, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+
+@[simp] theorem linearRotate_apply_one (θ : ℝ) (p : Plane) :
+    linearRotate θ p 1 = Real.sin θ * p 0 + Real.cos θ * p 1 := by
+  obtain ⟨z,rfl⟩ := complexToPlane.surjective p
+  simp [linearRotate_complex, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, add_comm]
+
+theorem linearRotate_add (θ₁ θ₂ : ℝ) (p : Plane) :
+    linearRotate θ₁ (linearRotate θ₂ p) = linearRotate (θ₁ + θ₂) p := by
+  obtain ⟨z,rfl⟩ := complexToPlane.surjective p
+  simp only [linearRotate_complex, Complex.ofReal_add, add_mul, Complex.exp_add, mul_assoc]
+
+noncomputable def reflectLinear : Plane ≃ₗᵢ[ℝ] Plane :=
+  (complexToPlane.symm.trans Complex.conjLIE).trans complexToPlane
+
+noncomputable def reflectAffine : Plane ≃ᵃⁱ[ℝ] Plane :=
+  reflectLinear.toAffineIsometryEquiv
+
+/-- Euclidean reflection isometry `(x, y) ↦ (x, -y)`. -/
+noncomputable def reflectIsometry : Plane ≃ᵢ Plane :=
+  reflectAffine.toIsometryEquiv
+
+open scoped ComplexConjugate in
+theorem reflectIsometry_complex (z : ℂ) :
+    reflectIsometry (complexToPlane z) = complexToPlane (conj z) := by
+  change complexToPlane (conj (complexToPlane.symm (complexToPlane z))) = _
+  rw [LinearIsometryEquiv.symm_apply_apply]
+
+@[simp] theorem reflectIsometry_apply_zero (p : Plane) : reflectIsometry p 0 = p 0 := by
+  obtain ⟨z,rfl⟩ := complexToPlane.surjective p
+  rw [reflectIsometry_complex]; rfl
+
+@[simp] theorem reflectIsometry_apply_one (p : Plane) : reflectIsometry p 1 = -p 1 := by
+  obtain ⟨z,rfl⟩ := complexToPlane.surjective p
+  rw [reflectIsometry_complex]; rfl
+
+theorem reflectIsometry_involutive (p : Plane) :
+    reflectIsometry (reflectIsometry p) = p := by
+  apply Plane.ext <;> simp
+
+/-- Closed convex polygon region in `Plane` spanned by a finite list of vertices. -/
+def closedPolygon (pts : List Plane) : Set Plane :=
+  convexHull ℝ {p | p ∈ pts}
+
+theorem isCompact_closedPolygon (pts : List Plane) : IsCompact (closedPolygon pts) := by
+  unfold closedPolygon
+  have hfin : ({p | p ∈ pts} : Set Plane).Finite := by
+    simp
+  exact hfin.isCompact_convexHull ℝ
+
+theorem isClosed_closedPolygon (pts : List Plane) : IsClosed (closedPolygon pts) :=
+  (isCompact_closedPolygon pts).isClosed
+
+theorem planeSide_affine_comb3 (A B p₀ p₁ p₂ : Plane) (c₀ c₁ c₂ : ℝ)
+    (hsum : c₀ + c₁ + c₂ = 1) :
+    planeSide A B (c₀ • p₀ + c₁ • p₁ + c₂ • p₂) =
+      c₀ * planeSide A B p₀ + c₁ * planeSide A B p₁ + c₂ * planeSide A B p₂ := by
+  simp only [planeSide_eq,map_add,map_smul,smul_eq_mul]
+  linear_combination detForm (B-A) A * hsum
+
+theorem planeSide_nonneg_on_convexHull {S : Set Plane} (A B : Plane)
+    (hS : ∀ p ∈ S, 0 ≤ planeSide A B p) :
+    ∀ x ∈ convexHull ℝ S, 0 ≤ planeSide A B x := by
+  have hconv : Convex ℝ {x : Plane | 0 ≤ planeSide A B x} := by
+    intro x hx y hy a b ha hb hab
+    change 0 ≤ planeSide A B x at hx
+    change 0 ≤ planeSide A B y at hy
+    change 0 ≤ planeSide A B (a • x + b • y)
+    have he := planeSide_affine_comb3 A B x y x a b 0 (by rwa [add_zero])
+    simp only [zero_smul,zero_mul,add_zero] at he
+    rw [he]
+    exact add_nonneg (mul_nonneg ha hx) (mul_nonneg hb hy)
+  exact fun _ hx => convexHull_min (fun p hp => hS p hp) hconv hx
+
+theorem cramer_weights_sum (p₀ p₁ p₂ x : Plane) :
+    planeSide p₁ p₂ x + planeSide p₂ p₀ x + planeSide p₀ p₁ x = planeSide p₀ p₁ p₂ := by
+  simp only [planeSide, planeDet, plane_sub_apply]
+  ring
+
+theorem cramer_weights_comb (p₀ p₁ p₂ x : Plane) :
+    planeSide p₁ p₂ x • p₀ + planeSide p₂ p₀ x • p₁ + planeSide p₀ p₁ x • p₂ =
+      planeSide p₀ p₁ p₂ • x := by
+  apply Plane.ext <;>
+    simp only [planeSide, planeDet, plane_sub_apply, plane_add_apply, plane_smul_apply] <;>
+    ring
+
+theorem mem_convexHull_of_nonneg_weights3 {S : Set Plane} {p₀ p₁ p₂ x : Plane}
+    (hp₀ : p₀ ∈ S) (hp₁ : p₁ ∈ S) (hp₂ : p₂ ∈ S)
+    {w₀ w₁ w₂ W : ℝ} (hw₀ : 0 ≤ w₀) (hw₁ : 0 ≤ w₁) (hw₂ : 0 ≤ w₂)
+    (hW : 0 < W) (hsum : w₀ + w₁ + w₂ = W)
+    (hcomb : w₀ • p₀ + w₁ • p₁ + w₂ • p₂ = W • x) :
+    x ∈ convexHull ℝ S := by
+  let w : Fin 3 → ℝ := ![w₀,w₁,w₂]
+  let p : Fin 3 → Plane := ![p₀,p₁,p₂]
+  have hw : ∑ i, w i = W := by simpa [w,Fin.sum_univ_succ,add_assoc] using hsum
+  have he : ∑ i, w i • p i = W • x := by simpa [w,p,Fin.sum_univ_succ,add_assoc] using hcomb
+  have hm := (convex_convexHull ℝ S).centerMass_mem (t := Finset.univ) (w := w) (z := p)
+    (by intro i _; fin_cases i <;> assumption) (hw.symm ▸ hW)
+    (by intro i _; apply subset_convexHull ℝ S; fin_cases i <;> assumption)
+  simpa only [Finset.centerMass,hw,he,inv_smul_smul₀ hW.ne'] using hm
+
+theorem mem_convexHull_of_triangle_sides {S : Set Plane} {p₀ p₁ p₂ x : Plane}
+    (hp₀ : p₀ ∈ S) (hp₁ : p₁ ∈ S) (hp₂ : p₂ ∈ S)
+    (hΔ : 0 < planeSide p₀ p₁ p₂)
+    (h0 : 0 ≤ planeSide p₁ p₂ x) (h1 : 0 ≤ planeSide p₂ p₀ x) (h2 : 0 ≤ planeSide p₀ p₁ x) :
+    x ∈ convexHull ℝ S :=
+  mem_convexHull_of_nonneg_weights3 hp₀ hp₁ hp₂ h0 h1 h2 hΔ
+    (cramer_weights_sum p₀ p₁ p₂ x) (cramer_weights_comb p₀ p₁ p₂ x)
+
+theorem nonempty_interior_of_triangle {S : Set Plane} {p₀ p₁ p₂ : Plane}
+    (hp₀ : p₀ ∈ S) (hp₁ : p₁ ∈ S) (hp₂ : p₂ ∈ S)
+    (hΔ : 0 < planeSide p₀ p₁ p₂) :
+    (interior (convexHull ℝ S)).Nonempty := by
+  let U : Set Plane :=
+    {x | 0 < planeSide p₁ p₂ x} ∩ ({x | 0 < planeSide p₂ p₀ x} ∩ {x | 0 < planeSide p₀ p₁ x})
+  have hU_open : IsOpen U :=
+    (isOpen_lt continuous_const (continuous_planeSide p₁ p₂)).inter
+      ((isOpen_lt continuous_const (continuous_planeSide p₂ p₀)).inter
+        (isOpen_lt continuous_const (continuous_planeSide p₀ p₁)))
+  have hU_sub : U ⊆ convexHull ℝ S := by
+    rintro x ⟨hx0, hx1, hx2⟩
+    exact mem_convexHull_of_triangle_sides hp₀ hp₁ hp₂ hΔ
+      ( le_of_lt hx0 ) ( le_of_lt hx1 ) ( le_of_lt hx2 )
+  let g : Plane := (1 / 3 : ℝ) • p₀ + (1 / 3 : ℝ) • p₁ + (1 / 3 : ℝ) • p₂
+  have hg : g ∈ U := by
+    have hg' (a b : Plane) := planeSide_affine_comb3 a b p₀ p₁ p₂ (1/3) (1/3) (1/3) (by norm_num)
+    have h₁ : 0 < planeSide p₁ p₂ p₀ := (planeSide_cycle _ _ _) ▸ hΔ
+    have h₂ : 0 < planeSide p₂ p₀ p₁ := (planeSide_cycle _ _ _) ▸ h₁
+    change 0 < planeSide p₁ p₂ g ∧ 0 < planeSide p₂ p₀ g ∧ 0 < planeSide p₀ p₁ g
+    simp only [g,hg',planeSide_self_left,planeSide_self_right,mul_zero,add_zero,zero_add]
+    exact ⟨mul_pos (by norm_num) h₁,mul_pos (by norm_num) h₂,mul_pos (by norm_num) hΔ⟩
+  exact ⟨g, mem_interior.mpr ⟨U, hU_sub, hU_open, hg⟩⟩
+
+/-- Every nonempty open set in `Plane` remains open and nonempty after removing one proper line. -/
+theorem open_inter_compl_line_nonempty {V : Set Plane} (hV : IsOpen V) (hne : V.Nonempty)
+    {A B : Plane} (hAB : A ≠ B) :
+    IsOpen (V ∩ {y : Plane | planeSide A B y ≠ 0}) ∧
+      (V ∩ {y : Plane | planeSide A B y ≠ 0}).Nonempty := by
+  have hopen_line : IsOpen {y : Plane | planeSide A B y ≠ 0} :=
+    isOpen_ne_fun (continuous_planeSide A B) continuous_const
+  refine ⟨hV.inter hopen_line, ?_⟩
+  by_contra h
+  have hz := side_constant (a := A) (b := B) (c := 0) hV hne fun x hx =>
+    not_not.mp fun he => h ⟨x,hx,he⟩
+  have perp (v : Plane) : planeDet (B-A) v = 0 := by
+    simpa only [planeSide,add_sub_cancel_left] using hz (A+v)
+  apply hAB
+  apply Plane.ext
+  · symm; simpa [planeDet,sub_eq_zero] using perp !₂[0,1]
+  · simpa [planeDet,sub_eq_zero] using perp !₂[1,0]
+
+/-- Every nonempty open set in `Plane` contains a point avoiding any finite list of proper lines. -/
+theorem exists_mem_open_avoiding_lines :
+    ∀ (lines : List (Plane × Plane)),
+      (∀ l ∈ lines, l.1 ≠ l.2) →
+      ∀ {U : Set Plane}, IsOpen U → U.Nonempty →
+      ∃ y ∈ U, ∀ l ∈ lines, planeSide l.1 l.2 y ≠ 0
+  | [], _, U, _, ⟨y, hy⟩ => ⟨y, hy, fun _ h => nomatch h⟩
+  | (A, B) :: rest, hproper, U, hU, hne => by
+      have hAB : A ≠ B := hproper (A, B) List.mem_cons_self
+      have hrest : ∀ l ∈ rest, l.1 ≠ l.2 :=
+        fun l hl => hproper l (List.mem_cons_of_mem _ hl)
+      obtain ⟨hU', hne'⟩ := open_inter_compl_line_nonempty hU hne hAB
+      obtain ⟨y, ⟨hyU, hyAB⟩, hyrest⟩ := exists_mem_open_avoiding_lines rest hrest hU' hne'
+      refine ⟨y, hyU, ?_⟩
+      intro l hl
+      rcases List.mem_cons.mp hl with rfl | hmem
+      · exact hyAB
+      · exact hyrest l hmem
+
+end Pentagon
