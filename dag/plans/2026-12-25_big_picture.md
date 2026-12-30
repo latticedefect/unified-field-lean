@@ -8290,6 +8290,18 @@ Tom: "Port and prove it". Join 511 (`RH.KissingSlope`, 59 theorems; four of Math
 
 **What it teaches.** The magic function's special values are fixed by Poisson summation over the genus: its slope at the contact shell is the kissing number, and its data at the missing root shell carry Ramanujan's `τ(2)`.
 
+### 10.480 The 30th: what the error term tells us
+
+Tom: "update the viewer and notebook with the error term". This reads joins 493 and 504 together, with one theorem added (`RH.GoldenLadder.tendsto_chiP_residue`, 203 names in the folder, standard axioms). On the E₈ page the proved and computed lists now carry the golden zeta series, its growth and its error, beside the error chart of join 504.
+
+**One chain, from the pentagon to `X^{3/2}`.** The partial sums of `χ₅` run `0, 1, 0, −1, 0` (`RH.GoldenLadder.chiS_eq`), so they never leave `[−1, 1]`. Summation by parts (`RH.GoldenLadder.abel_chi`) turns this into a rate for the ideal count, `|#{N𝔫 ≤ N} − (2 log φ/√5) N| ≤ 17 √N` (`RH.GoldenLadder.ideal_count_error`). Partial summation multiplies the error by `N` (`RH.GoldenLadder.fSum_error`), and the convolution over the cofactors adds the factor `Σ c(k)/k^{3/2}`, the golden zeta series at `3/2` (`RH.GoldenLadder.zcoef_partial_error`). So `Σ_{N𝔫 ≤ X} σ(𝔫) = (2π⁴ log φ/375) X² + O(X^{3/2})` (`RH.GoldenLadder.sigma_partial_isBigO`), and the icosians over those ideals `(16π⁴ log φ/25) X² + O(X^{3/2})` (`RH.GoldenLadder.icosian_partial_error`). No Tauberian theorem and no continuation of `ζ_K` enter: the whole error comes from `χ₅` cancelling in every block of five.
+
+**Dirichlet's value on the way.** The same split shows that `Σ_{k ≤ u} χ₅(k)/k` tends to `2 log φ/√5` (`RH.GoldenLadder.tendsto_chiP_residue`): `L(1, χ₅) = 2 log φ/√5`, the class number formula for `ℚ(√5)` in Dirichlet's form, as the limit of the partial sums. It was a step inside `ideal_count_error`; it is now a theorem of its own. With `RH.GoldenResidue.dedekindZeta_eq`, the residue `2 log φ/√5` of `ζ_K` at `1` and the value `L(1, χ₅)` are the same number, read from the ideals and from the character.
+
+**The proved and the measured.** The proved constants are 17 and `37 Σ c(k)/k^{3/2} ≈ 57`. Measured in Python (not Lean), the ideal count's error stays below `0.57 N^{1/3}` up to `N = 4 · 10⁵`, the largest value at `N = 1`, which fits the classical exponent `1/3` for lattice points in a quadratic field (not in Lean). The divisor sums' error stays below `2.9 X log X` up to `4 · 10⁵`, and swings between about `−4 X` and `+18 X` at the sampled points. So the true error is far below `X^{3/2}`; the tree proves `O(X^{3/2})` and no less.
+
+**What it says for the window.** Over all ideals the golden window's counts are `(16π⁴ log φ/25) X²` up to a fluctuation of lower order, and that fluctuation is the arithmetic of `χ₅` in the ideal count, not a cusp form: at level one the icosian theta series is Eisenstein (joins 484, 488). The next statements in this direction are the exponent `1/3` for the ideal count, and an explicit formula for the fluctuation from the zeros of `ζ` and `L(·, χ₅)`, which the tree puts on their critical lines (`RH.Golden.goldenRH`).
+
 ### 10.481 The 30th: the Coxeter middles in the Kuznetsov phases
 
 Tom: "wire the Coxeter middles into the Kuznetsov phases". Join 512 (`RH.TwinLink`, 7 theorems, standard axioms).

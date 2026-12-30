@@ -14369,7 +14369,7 @@ Tom: "Prove an error term for the partial sums". Lean: `Vendor/Whole/Dec30/Golde
 - `abel_inv`, **`abel_chi`**: `|Σ_{a < d ≤ b} χ₅(d) w(d)| ≤ 2 w(a)` for `w` decreasing and nonnegative from `a` on, by summation by parts.
 - `c_eq_sum`, `sum_dA_Icc`, **`cSum_eq`**: `#{N𝔫 ≤ N} = Σ_{k ≤ N} χ₅(k) ⌊N/k⌋`.
 - `chiP`, `chiP_cauchy`, **`chiP_tendsto`**: `Σ_{k ≤ u} χ₅(k)/k` converges, within `2/u` of its limit. `cSum_split`: `|#{N𝔫 ≤ N} − N Σ_{k ≤ √N} χ₅(k)/k| ≤ √N + 2N/⌊√N⌋` (split at `√N`: the short sum against `N/k`, the long one by parts).
-- **`ideal_count_error`**: **`|#{𝔫 ≠ 0 : N𝔫 ≤ N} − (2 log φ/√5) N| ≤ 17 √N`** for every `N`. The limit of `Σ χ₅(k)/k` is identified with `2 log φ/√5` through `tendsto_cSum`, so `L(1, χ₅) = 2 log φ/√5`, as the limit of the partial sums, is proved on the way.
+- **`ideal_count_error`**: **`|#{𝔫 ≠ 0 : N𝔫 ≤ N} − (2 log φ/√5) N| ≤ 17 √N`** for every `N`. The limit of `Σ χ₅(k)/k` is identified with `2 log φ/√5` through `tendsto_cSum`, so `L(1, χ₅) = 2 log φ/√5`, as the limit of the partial sums, is proved on the way; since section 10.480 it is a theorem of its own, `tendsto_chiP_residue` (203 names in the folder).
 - **`fSum_error`**: `|Σ_{d ≤ N} d c(d) − (log φ/√5) N²| ≤ 35 N √N` (with `residue_le_one`, `residue_nonneg`).
 - `tail_le`: `ζ_K(2) − Σ_{k ≤ N} c(k)/k² ≤ (Σ c(k)/k^{3/2})/√N`; **`zcoef_partial_error`**: `|Σ_{m ≤ N} Σ_{N𝔫 = m} σ(𝔫) − (2π⁴ log φ/375) N²| ≤ K N √N` with `K = 37 Σ c(k)/k^{3/2}`, the golden zeta series at `3/2` (about `1.533`), so `K ≈ 57`.
 - **`sigma_partial_error`**, **`sigma_partial_isBigO`**: `Σ_{𝔫 ≠ 0, N𝔫 ≤ X} σ(𝔫) − (2π⁴ log φ/375) X² = O(X^{3/2})` for real `X`; **`icosian_partial_error`**: `Σ_{N𝔫 ≤ X} #T(ν_𝔫) − (16π⁴ log φ/25) X² = O(X^{3/2})`.

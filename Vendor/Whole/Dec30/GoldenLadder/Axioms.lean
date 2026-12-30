@@ -206,6 +206,7 @@ import Vendor.Whole.Dec30.GoldenLadder.GoldenErrorTerm
 #print axioms RH.GoldenLadder.cSum_eq
 #print axioms RH.GoldenLadder.chiP_tendsto
 #print axioms RH.GoldenLadder.cSum_split
+#print axioms RH.GoldenLadder.tendsto_chiP_residue
 #print axioms RH.GoldenLadder.ideal_count_error
 #print axioms RH.GoldenLadder.fSum_error
 #print axioms RH.GoldenLadder.tail_le

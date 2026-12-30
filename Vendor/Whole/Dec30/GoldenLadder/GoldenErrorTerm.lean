@@ -16,7 +16,8 @@ proof of `sum_divisorsAntidiagonal_Icc` repeated for any coefficients), `Σ c(k)
 * `c_eq_sum`, `cSum_eq`: `#{N𝔫 ≤ N} = Σ_{k ≤ N} χ₅(k) ⌊N/k⌋`. `chiP`, `chiP_tendsto`: `Σ_{k ≤ u} χ₅(k)/k → A` within `2/u`.
 * `cSum_split`: `|#{N𝔫 ≤ N} − N Σ_{k ≤ √N} χ₅(k)/k| ≤ √N + 2N/⌊√N⌋`.
 * **`ideal_count_error`**: **`|#{𝔫 ≠ 0 : N𝔫 ≤ N} − (2 log φ/√5) N| ≤ 17 √N`** for every `N`: the golden ideal count with its rate
-  (the limit `A` is `2 log φ/√5` by `tendsto_cSum`; on the way, `L(1, χ₅) = 2 log φ/√5` as the limit of the partial sums).
+  (the limit of `Σ χ₅(k)/k` is `2 log φ/√5` by `tendsto_cSum`: **`tendsto_chiP_residue`**, `L(1, χ₅) = 2 log φ/√5` as the
+  limit of the partial sums).
 * **`fSum_error`**: `|Σ_{d ≤ N} d c(d) − (log φ/√5) N²| ≤ 35 N √N`.
 * **`zcoef_partial_error`**: `|Σ_{m ≤ N} Σ_{N𝔫 = m} σ(𝔫) − (2π⁴ log φ/375) N²| ≤ K N √N`, with `K = 37 Σ c(k)/k^{3/2}`.
 * **`sigma_partial_error`**, **`sigma_partial_isBigO`**: `Σ_{𝔫 ≠ 0, N𝔫 ≤ X} σ(𝔫) − (2π⁴ log φ/375) X² = O(X^{3/2})`;
@@ -313,13 +314,12 @@ theorem sqrt_bounds (N : ℕ) (hN : 1 ≤ N) :
   rw [div_le_iff₀ hu']
   nlinarith
 
-/-- **`|#{𝔫 ≠ 0 : N𝔫 ≤ N} − (2 log φ/√5) N| ≤ 17 √N`** for every `N`. -/
-theorem ideal_count_error (N : ℕ) :
-    |(cSum N : ℝ) - 2 * Real.log goldenRatio / √5 * N| ≤ 17 * √(N : ℝ) := by
-  obtain ⟨A, hA, hAb⟩ := chiP_tendsto
+/-- **`Σ_{k ≤ u} χ₅(k)/k → 2 log φ/√5`**: `L(1, χ₅) = 2 log φ/√5`, Dirichlet's class number formula for `ℚ(√5)`, as the limit of
+the partial sums, from the ideal count. -/
+theorem tendsto_chiP_residue : Tendsto chiP atTop (𝓝 (2 * Real.log goldenRatio / √5)) := by
+  obtain ⟨A, hA, -⟩ := chiP_tendsto
   have hsqrt : Tendsto Nat.sqrt atTop atTop :=
     tendsto_atTop_atTop.2 (fun b => ⟨b * b, fun n hn => Nat.le_sqrt.2 hn⟩)
-  -- the limit of the partial sums is the residue
   have hAR : A = 2 * Real.log goldenRatio / √5 := by
     have hE : Tendsto (fun N : ℕ => (cSum N : ℝ) / N - chiP (Nat.sqrt N)) atTop (𝓝 0) := by
       have h3 : Tendsto (fun N : ℕ => 3 / (Nat.sqrt N : ℝ)) atTop (𝓝 0) :=
@@ -346,6 +346,14 @@ theorem ideal_count_error (N : ℕ) :
       rw [zero_add] at this
       exact this.congr (fun n => by simp)
     exact tendsto_nhds_unique h1 tendsto_cSum
+  rw [← hAR]
+  exact hA
+
+/-- **`|#{𝔫 ≠ 0 : N𝔫 ≤ N} − (2 log φ/√5) N| ≤ 17 √N`** for every `N`. -/
+theorem ideal_count_error (N : ℕ) :
+    |(cSum N : ℝ) - 2 * Real.log goldenRatio / √5 * N| ≤ 17 * √(N : ℝ) := by
+  obtain ⟨A, hA, hAb⟩ := chiP_tendsto
+  have hAR : A = 2 * Real.log goldenRatio / √5 := tendsto_nhds_unique hA tendsto_chiP_residue
   rcases Nat.eq_zero_or_pos N with rfl | hN
   · simp [cSum]
   have hu1 : 1 ≤ Nat.sqrt N := Nat.sqrt_pos.2 hN

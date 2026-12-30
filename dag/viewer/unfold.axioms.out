@@ -18,7 +18,7 @@
 -- module Vendor/Whole/Dec30/GoldenLadder/EveryElement.lean c64a4f9243b00a87
 -- module Vendor/Whole/Dec30/GoldenLadder/EveryNorm.lean 1511fc71684b53e0
 -- module Vendor/Whole/Dec30/GoldenLadder/EverySplit.lean 1d66c6c267f5a2f7
--- module Vendor/Whole/Dec30/GoldenLadder/GoldenErrorTerm.lean 32f6eb0ea76f5ae4
+-- module Vendor/Whole/Dec30/GoldenLadder/GoldenErrorTerm.lean 8a7246dd4e63cc83
 -- module Vendor/Whole/Dec30/GoldenLadder/GoldenPartialSums.lean 56b12659d1ccca90
 -- module Vendor/Whole/Dec30/GoldenLadder/GoldenZetaIdeals.lean 2687026ea2f52740
 -- module Vendor/Whole/Dec30/GoldenLadder/Hecke.lean 77aa13a269dcc822
@@ -108,8 +108,10 @@
 'RH.GoldenLadder.ideal_count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.sigma_partial_isBigO' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.icosian_partial_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.tendsto_chiP_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.pd_ram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.count_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.odd_rung_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.even_rung_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.rung_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 6789 MB, largest Lean process 6640 MB, 18 s compiling, done
