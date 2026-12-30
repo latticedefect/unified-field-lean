@@ -4,6 +4,7 @@ import Vendor.Whole.Dec30.TwinLink.PentagramTurn
 import Vendor.Whole.Dec30.TwinLink.ThinRhomb
 import Vendor.Whole.Dec30.TwinLink.OneChain
 import Vendor.Whole.Dec30.TwinLink.NormPi
+import Vendor.Whole.Dec30.TwinLink.EveryPrimeTwin
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -101,3 +102,10 @@ import Vendor.Whole.Dec30.TwinLink.NormPi
 #print axioms RH.TwinLink.norm_three_add_phi
 #print axioms RH.TwinLink.norm_three_add_phi_ncard
 #print axioms RH.TwinLink.vacuum_counts_icosians
+#print axioms RH.TwinLink.vac
+#print axioms RH.TwinLink.vacuum_counts_every_prime
+#print axioms RH.TwinLink.twin_square_counts
+#print axioms RH.TwinLink.inert_twin
+#print axioms RH.TwinLink.twin_has_split
+#print axioms RH.TwinLink.twin_chain_every_prime
+#print axioms RH.TwinLink.twin_chain_primes
