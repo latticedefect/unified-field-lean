@@ -12457,3 +12457,33 @@ Tom: "Pairs of primes", "Test whether a wave's latitudes at two primes are as un
 **What it teaches.** On every rule tried a wave's two turns are as unlinked as two Haar links; a clock's are locked by `log p`. The independence of the logarithms of the primes unlinks the primes for the family of all clocks; a wave has no clock to undo it.
 
 **Triviality and what is open.** `pairs_unlinked` is a product of sums, which is its point. No theorem on rule-chosen pairs for any Hecke eigenform is known: it is of the kind of `Σ λ(p) λ(p + h)`.
+
+## 407. The hand-over: the short ring gives up its flip only through its faces, and with one hand each face is matched by a long one, 2026-12-29
+
+Tom: "have you read the clocks and stuff", "like read the storyboard on this", "yeah and you keep spinning in the slop", "prove the hand-over in
+Lean". Lean: `Vendor/Whole/Dec29/DiracHands/HandOver.lean`, `RH.ThickClog`, `RH.DiracHands`, 23 theorems, standard axioms.
+
+**The reading, from the storyboard.** IV.3 ("What a flip costs"): an arrow carried round a ring, turning half as fast as it travels, comes back
+upside down (`RH.FlipTemperature.flip_pow`), and the rate of flips is the temperature (`flipRate_eq_temp`). The short sheet of a clog is that ring:
+its two lines anticommute. IV.1 and III.11: each place of the long plane is one boost by the pull, and the clog's twist there is the rate of the
+moving clock, `sech y` (`BoostRotation.sech_rapidity_eq`, `RH.KerrClog`, join 401). At the walls the flip sits in the ring; at the clog the lines
+nearly commute (computed, join 401) and the flip has gone into the long turn. The clog is the hand-over of one flip from the short ring to the long
+row of clocks.
+
+**Proved, with no hypothesis.**
+- **The ring gives up its flip only through its faces.** On any field of the twisted `l × l` sheet: **`stokes`**, the commutator `W₁W₀W₁⁻¹W₀⁻¹` of
+  the two lines through the corner is the inverse of the product of all the faces, each carried to the corner (`strip_eq`: a strip of faces closes
+  a row against the next; `carry_succ`, `carry_eq`). **`flat_ring`**: if every face is its sign, the commutator is `−1`, the lines anticommute,
+  the flip is in the ring; **`wall_ring`**: so at the walls of the tile, `Flat (E0 l) (E1 l)`. **`ring_le_faces`**: in general the commutator is
+  within `Σ far(face, sign)` of `−1`. **`free_ring_cost`**: a ring whose lines commute has faces turning by at least `2` in all.
+- **With one hand every face is matched.** **`one_hand_turns`** (`RH.DiracHands`): if the defect of one hand is zero, `σ = ±1`, every face is
+  exactly as far from flat as its crossed face, `‖curl_ab(x)‖ = ‖curl_cd(x + a + b)‖` (from `face_of_hand`). So each face of the short sheet turns
+  exactly as far as the long face across the corner from it.
+
+**What it is not.** The two parts sit on two frames, the tile's sheet (`SU(2)`, `far`) and the unit quaternions of `RH.DiracHands` (`curl`), and
+the match is face by face, by norms, not one product along the long turn. That the cheapest clog between walls at rest is one-handed is not
+proved (for the closed clog it holds in the limit, `RH.ClogLimit.cheapest_one_hand`).
+
+**What it teaches.** The flip cannot leak out of the short ring: Stokes ties the lines' commutator to the faces of the sheet, so the ring frees its
+flip only by turning its own faces, by a total of at least `2` to free it entirely. With one hand those turns are not lost: each short face is
+matched by a long face that turns as far. So what the ring gives up, the long turn takes, and the clog is where it happens.

@@ -7587,3 +7587,13 @@ and the adelic lift holds with `b(ℓ) = μ/√ℓ` (`brandt_adelic_exact`). Lef
 Tom: "Pairs of primes"; "yeah penrore stuff and clocks". Join 406, `RH.TrappedLight.PairPrimes`, 21 theorems, standard axioms, and a computation. Over all pairs of primes a wave's latitudes are unlinked for nothing: the pair mean is the product of the one-prime means (`pairs_unlinked`). The real test is pairs chosen by a rule. The yardsticks are proved: two Haar turns of the sky give `cos(θ − θ′)` the mean `0.7205` and `(tr tr′)⁴` the mean `4`; one turn taken twice gives `1` and `14` (`yardsticks`).
 
 **What it says.** Ramanujan's `τ` at 348,513 primes: neighbours give `0.7205` and `3.97`, and twins, `p` and `2p + 1`, primes ten apart, all the same. A clock locks them (`beam_neighbours`, `beam_offset`; numerically `1.0000` and `64`). Over all clocks two primes are unlinked again (`beams_unlinked`), because the logarithms of the primes are independent (`logs_free`). So a wave's turns at two primes look like two random links, and nothing that relates two primes by a rule links them. Whether that is a theorem is open.
+
+### 10.386 The 29th: the hand-over
+
+Tom: "read the storyboard on this", "prove the hand-over in Lean". Join 407. `RH.ThickClog.stokes`: on any field of the twisted sheet, the
+commutator of its two lines is the inverse of its faces carried to the corner; at rest the lines anticommute (`flat_ring`, `wall_ring`), and in
+general the ring leaves its flip only by the turning of its faces (`ring_le_faces`), at least `2` to free it (`free_ring_cost`).
+`RH.DiracHands.one_hand_turns`: with one hand every face turns exactly as far as its crossed face.
+
+**What it says.** Read off the storyboard's flip ring and row of clocks, the clog hands one flip from the short ring to the long turn: the ring can
+give it up only through its faces, and with one hand each of those faces is matched by a long face that turns as far.
