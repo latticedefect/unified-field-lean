@@ -7751,3 +7751,9 @@ Tom: "wire the tilt into the frobenius window". Join 427: 7 theorems, standard a
 Tom: "Close the even sector"; "wire the tilt into the twin link". Joins 428 (computed) and 429 (`RH.TwinLink`, 7 theorems, standard axioms).
 
 **What it says.** With one window for the Kloosterman tail and the Eisenstein term, the kernels tilted by the diagonal's density and the link weighted as Kuznetsov weights it, the even waves' two-prime link fits too: `χ²` 13.4 on 13 bins (30.0 without the tilt; odd control 0.8), twins 0.8; the data confirm the Eisenstein share `2π/(t|ζ(1 + 2it)|²)` of the even weight. In the twin link the window touches the beam's twin turn only at order `1/K²` (`twin_turn_untilted`, `twin_turn_tilted`) and Kuznetsov's first term at order `1/K` (`twin_first_term_tilt`), the order of the twin phase itself.
+
+### 10.407 The 30th: the 144° turn in the twin link
+
+Tom: "Wire the 144°". Join 431 (`RH.TwinLink`, 23 theorems, standard axioms).
+
+**What it says.** The twelve pentagon steps `2 + ζ` and the twelve pentagram steps `2 + ζ²` of shell 55 are the steps by 72° and 144° (`steps_are_turns`): squared lengths `5 + 4 cos θ`, that is `3 + 2φ` and `5 − 2φ`. The two traces `φ − 1`, `−φ` are the roots of `X² + X − 1`, so the product is 11 by Vieta, and 11 = `Φ₅(−2)` is the norm of `2 + ζ₅` (`norm_two_add_fifth`, `turns_are_norm`). With `11 · 13 + 1 = 12²` the 144 is the twin square of `(11, 13)` (`pentagram_twin`).

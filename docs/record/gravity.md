@@ -340,7 +340,7 @@ Kuznetsov predicts that link too, twins first (join 420): a twin product is one 
 lower twin (`RH.TwinLink.twin_square`, `wave_twin_link`, `middle_is_vacuum`), so every twin pair meets Kuznetsov's first term at the same
 phase `−2π/K` (`twin_phase`); at `(11, 13)` that square is the 144 of shell 55 (`shell_is_twin_square`). The even waves fit Kuznetsov too once the Kloosterman tail and the Eisenstein term are regularised by one
 window, the kernels tilted by the diagonal's density (join 428: `χ²` 13.4 on 13 bins); in the twin link the window touches the beam's
-turn at order `1/K²` and Kuznetsov's first term at order `1/K` (join 429, `RH.TwinLink.twin_first_term_tilt`).
+turn at order `1/K²` and Kuznetsov's first term at order `1/K` (join 429, `RH.TwinLink.twin_first_term_tilt`). The 144 is the pentagon's: shell 55's twelve steps `2 + ζ` and twelve `2 + ζ²` are the steps by 72° and 144°, of squared lengths `3 + 2φ` and `5 − 2φ`, and their product 11 is `Φ₅(−2)`, the norm of `2 + ζ₅` (join 431, `RH.TwinLink.steps_are_turns`, `turns_are_norm`).
 
 ## Mass is the turning of the charged part round the Higgs value
 

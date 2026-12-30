@@ -13024,3 +13024,22 @@ Tom: "wire the tilt into the twin link". Lean: `Vendor/Whole/Dec30/TwinLink/Twin
 - **`twin_tilt_eleven`**: at `(11, 13)`, `log(13/11) ∈ [2/13, 2/11]` and the first term's tilt is at most `v/(π√143)`.
 
 **What it teaches.** The window and its tilt act on the twin link at two orders. On the beam's twin turn, at order `1/K²` (damping) and `1/(Kt)` (the clock): twins are the pairs the window touches least. On Kuznetsov's first term, at order `1/K`, the order of the twin phase `2π/K` itself: with `H = 3` the tilt can move it by up to `9/(π√(K² − 1))`, which at `(11, 13)` is `0.24` against `2π/12 = 0.52`. The tilt matters for the twins where Kuznetsov's first term lives, not where the beam does.
+
+## 431. The 144° turn in the twin link: the steps of shell 55 are the pentagon and pentagram turns, and 11 is Φ₅(−2), 2026-12-30
+
+Tom: "the 144 is twelve pentagram turns times twelve pentagon turns, and 120 units on top give 17,280 points", "don't we have 144 with penrose", "Wire the 144° / Prove |2+e^{i·144°}|² = 5−2φ and |2+e^{i·72°}|² = 3+2φ, product 11, from cos_144 and normA/normB". Lean: `Vendor/Whole/Dec30/TwinLink/PentagramTurn.lean` (`RH.TwinLink`, 23 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue).
+
+**What was there**, used by name: `RH.PentagonFour.cos_144` (the cut's turn, `cos 144° = −φ/2`), `RH.GoldenDigamma.cos_two_pi_div_five_phi_vendored` (`cos 72° = φ⁻¹/2`), `RH.SeedShell.fifths`, `stepA`, `stepB`, `normA`, `normB`, `eleven_splits`, the icosian coordinates (`R_re_vendored`, `R_mulRaw_vendored`, `R_twice_vendored`, `cv_add_vendored`, `units_normSq_one_vendored`), and `RH.TwinLink.shell_is_twin_square`.
+
+**What is here.**
+- `turn_normSq`, `quat_turn_normSq`: a step of two and a turn by `θ` land at `|2 + e^{iθ}|² = 5 + 4 cos θ`; for a unit quaternion `|2 + u|² = 5 + 4 Re u`, so only the angle of `u` counts.
+- `pentagon_step`, `pentagram_step`, `turns_eleven`: `|2 + e^{2πi/5}|² = 3 + 2φ`, `|2 + e^{4πi/5}|² = 5 − 2φ`, product 11.
+- `icosian_steps_are_turns` (by `normA`, `normB`): every pentagon step of shell 55 has the first squared length, every pentagram step the second.
+- `fifth_is_turn`, `square_doubles`, `fifths_square_even`, **`steps_are_turns`**: a fifth unit has real part `cos 72°`; squaring a unit quaternion doubles its angle; the squares of the twelve fifth units halve exactly (checked by the kernel); so `2 + ζ` and `2 + ζ²` are the steps by 72° and 144° as quaternions, and their squared lengths are the complex ones.
+- `turn_traces_golden`, `eleven_from_vieta`: `2 cos 72° = φ − 1` and `2 cos 144° = −φ` are the two roots of `X² + X − 1`; any two numbers with sum `−1` and product `−1` give `(5 + 2a)(5 + 2b) = 11`.
+- `norm_two_add_fifth`, `turns_are_norm`: `(2 + ζ)(2 + ζ²)(2 + ζ³)(2 + ζ⁴) = 11` for every fifth root of unity `ζ ≠ 1`, and at `e^{2πi/5}` the four factors pair (`ζ⁴ = ζ̄`, `ζ³ = ζ̄²`) into the two squared lengths.
+- **`pentagram_twin`**: the product is 11, the lower twin of `(11, 13)`, and shell 55 holds `120 (11 · 13 + 1)` icosians of squared length 11.
+
+**What it teaches.** The pentagram turn is the square of the pentagon turn: 144° is 72° doubled. A step of two and either turn has squared length `5 + 4 cos θ`, the two cosines are the golden pair `(φ − 1)/2`, `−φ/2`, roots of one quadratic, and Vieta makes the product of the two lengths 11 with no further input. That 11 is `Φ₅(−2)`, the norm of `2 + ζ₅` from `ℚ(ζ₅)`: 11 is the least prime `≡ 1 (mod 5)`, so it splits completely in the field of fifth roots of unity, and in its real subfield `ℚ(φ)` into `3 + 2φ` and `5 − 2φ`, the two turns. The icosian ring sees that split through its twelve fifth units, and shell 55's 144 counts the pairs (pentagon turn, pentagram turn): `144 = (11 + 1)² = 11 · 13 + 1`, the twin square. The pentagon picks the lower twin 11; that 13 = 11 + 2 is also prime does not come from the pentagon.
+
+**Triviality.** `turn_normSq` and `quat_turn_normSq` are the law of cosines, `eleven_from_vieta` a line of algebra, `norm_two_add_fifth` one division by `Φ₅` (quotient `5 + 3ζ + 4ζ³ + ζ⁵ + ζ⁶`). What is particular is that the icosian steps of shell 55 are exactly these turns (`steps_are_turns`), and that the product of their lengths is the cyclotomic norm.
