@@ -8217,3 +8217,9 @@ Tom: "Build it". Join 499 (`RH.MKSpectral`, 15 theorems, standard axioms).
 Tom: "are you wiring this to eveyrthing else". Join 500 (`RH.OpenEnd.ShellJoins`, 9 theorems, standard axioms).
 
 **What it says.** Ihara's weights are Tom's Lucas sequences (`ihPow_eq_lucasV`); the Lucas numbers are the golden step's closed rounds at `q = −1` and their shells sum to `−log(1 − u − u²)` (`lucas_loops`); the 167 golden pair's shells sum to `−log det(1 − uT)` of its block, `1 + u + 3u² + 2u³ + 4u⁴` (`golden167_loops`); and Serre's law averages every closed round to `1 − q` or `0`, so the averaged shells are `((q − 1)/2) log(1 − u²)`, Ihara's factor (`serre_round_mean`, `serre_shell_mean`).
+
+### 10.470 The 30th: Serre's law averages the logarithm of every Ihara factor
+
+Tom: "prove the integral sum exchange for Serre's law". Join 501 (`RH.OpenEnd.SerreExchange`, 9 theorems, standard axioms).
+
+**What it says.** The sum over all shells may be integrated term by term against Serre's law (`exchange`, by dominated convergence), and the result is closed: `∫₀^π −log(1 − 2√q cos θ · u + qu²) dμ_q = ((q − 1)/2) log(1 − u²)` (`shells_averaged`), the tree's own Ihara factor `(1 − u²)^((q−1)/2)`.

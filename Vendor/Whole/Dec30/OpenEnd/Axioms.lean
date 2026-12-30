@@ -6,6 +6,7 @@ import Vendor.Whole.Dec30.OpenEnd.At167
 import Vendor.Whole.Dec30.OpenEnd.EveryLevel
 import Vendor.Whole.Dec30.OpenEnd.Shells
 import Vendor.Whole.Dec30.OpenEnd.ShellJoins
+import Vendor.Whole.Dec30.OpenEnd.SerreExchange
 
 #print axioms RH.OpenEnd.lead_wave
 #print axioms RH.OpenEnd.P_mulVec
@@ -130,3 +131,12 @@ import Vendor.Whole.Dec30.OpenEnd.ShellJoins
 #print axioms RH.OpenEnd.ShellJoins.char_diff
 #print axioms RH.OpenEnd.ShellJoins.serre_round_mean
 #print axioms RH.OpenEnd.ShellJoins.serre_shell_mean
+#print axioms RH.OpenEnd.SerreExchange.plancherel_nonneg
+#print axioms RH.OpenEnd.SerreExchange.plancherel_cont
+#print axioms RH.OpenEnd.SerreExchange.term_cont
+#print axioms RH.OpenEnd.SerreExchange.norm_term_le
+#print axioms RH.OpenEnd.SerreExchange.exchange
+#print axioms RH.OpenEnd.SerreExchange.term_zero
+#print axioms RH.OpenEnd.SerreExchange.term_one
+#print axioms RH.OpenEnd.SerreExchange.term_add_two
+#print axioms RH.OpenEnd.SerreExchange.shells_averaged

@@ -14318,3 +14318,15 @@ Tom: "are you wiring this to eveyrthing else". Lean: `Vendor/Whole/Dec30/OpenEnd
 **What it teaches.** The chain's shells, Ihara's weights, Tom's Lucas sequences and the exponent ladder are one sequence. The Lucas numbers are the shells of the golden step at `q = −1`, summing to the logarithm of the Fibonacci denominator; at 167 the golden pair's shells are the logarithm of a rational determinant though `φ` is not rational; and Serre's law turns every shell into the tree's `1 − q`, so that, averaged over the latitudes, all the shells together are the `(1 − u²)^((q−1)/2)` per mode of Ihara's formula.
 
 **Triviality.** `ihPow_eq_lucasV` is one recursion; `lucas_loops` is two logarithmic series and `(1 − φu)(1 − ψu) = 1 − u − u²`; `golden167_loops` is `rounds_log` twice; `serre_round_mean` is two moments of Serre's law. Not here: the exchange of the integral over `μ_q` with the sum over all shells; `α`.
+
+## 501. Serre's law averages the logarithm of every Ihara factor: `∫₀^π −log(1 − 2√q cos θ · u + qu²) dμ_q(θ) = ((q − 1)/2) log(1 − u²)`, the integral–sum exchange of join 500 (speculative and exploratory as far as `α` goes), 2026-12-30
+
+Tom: "prove the integral sum exchange for Serre's law". Lean: `Vendor/Whole/Dec30/OpenEnd/SerreExchange.lean` (`RH.OpenEnd.SerreExchange`, 9 theorems, `#print axioms` in `OpenEnd/Axioms.lean`, standard; built through the queue).
+
+**What was there**, used by name. Join 494's `RH.OpenEnd.Shells.rounds_log`; join 500's `RH.OpenEnd.ShellJoins.serre_round_mean`, `serre_shell_mean`, `meanShell`; `RH.HeckeAngleLaw.plancherel`, `law`, `haar`, `letter_pos`, `continuous_law`, `abs_inv_lt_one`, `plancherel_moment_pow`; `RH.BoostRotation.su2Char_one`; `RH.BrandtLoops.ihPow_cos`; Mathlib's `intervalIntegral.hasSum_integral_of_dominated_convergence`, `hasSum_nat_add_iff`, `tsum_geometric_of_lt_one`.
+
+**What is here.** `term q u m θ` (round `m` at the latitude `θ` with weight `uᵐ/m` and Serre's density); `plancherel_nonneg`, `plancherel_cont`, `term_cont`; `norm_term_le` (`|term| ≤ 2(√q|u|)ᵐ μ_q(θ)`). **`exchange`**: `Σ_m ∫ term m = ∫ −log(1 − λu + qu²) dμ_q` for `√q|u| < 1` (dominated convergence, geometric bound). `term_zero`, `term_one` (the first moment of Serre's law is zero), `term_add_two` (Serre's mean of round `k + 2` with its weight). **`shells_averaged`**: `∫₀^π −log(1 − 2√q cos θ · u + qu²) dμ_q = ((q − 1)/2) log(1 − u²)` for `q > 1`, `√q|u| < 1`; checked in floating point at `(q, u) = (2, 0.3), (3, 0.2), (5, −0.4), (2, 0.65)` to fifteen digits.
+
+**What it teaches.** Averaged over the latitudes with Serre's weights, the logarithm of a mode's Ihara factor is exactly the tree's `((q − 1)/2) log(1 − u²)`, the `(1 − u²)^((q−1)/2)` per vertex in Ihara's formula. A network whose cusp modes follow Serre's law has, on average, the tree's closed determinant; what a particular network adds is the departure of its modes from that law. Join 500's open line (the exchange) is closed.
+
+**Triviality.** Dominated convergence with a geometric bound, then two moments of Serre's law summed: the classical Plancherel computation for the tree, assembled from the tree's own theorems.
