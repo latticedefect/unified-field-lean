@@ -7721,3 +7721,9 @@ Tom: "the pentagram reflection rotation and phi", "yeah but the 144", "and we ca
 Tom: "prove this in lean" (the window averages). Join 422: `RH.WindowAverage`, 12 theorems, standard axioms.
 
 **What it says.** Over a Gaussian window of spectral parameters a phase `exp(i(a s + b s²/2))` averages to `(1 − i b H²)^(−1/2) exp(−a²H²/(2(1 − i b H²)))` (`window_curved_phase`, from Mathlib's complex Gaussian integral): Kuznetsov's J kernel across a window. Dropping the bending leaves `exp(−a²H²/2)`, which the computation found too crude where the twins sit. The K kernel's average across its turning point is the Airy window `exp(σ⁶/12 + ασ²/2) Ai(α + σ⁴/4)`; its algebra is proved (`airy_cubic_completion`), its contour shift named (`AiryGaussianWindow`).
+
+### 10.401 The 30th: the window is a Wick rotation of the clock
+
+Tom: "are we back to the wick rottaion, magic flu and the frobeius"; "you should try". Join 423: 9 theorems, standard axioms.
+
+**What it says.** The Gaussian window that regulates Kuznetsov's formula multiplies every Hecke frequency `p^σ` by `exp(ε² H² log² p/2)` (`window_hecke`): it damps trapped light (`ε = i`) and amplifies light that gets away (`ε = 1`) by the same factor rotated, the tree's Wick rotation of the clock (`window_wick`, `clock_rate`). For two primes it keeps the beam's slow turn `log(q/p)` and kills the fast one (`window_pair`). The magic angle did not enter, and the window acts on the beam's latitudes, not a cusp form's Frobenius angles.

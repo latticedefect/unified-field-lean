@@ -12895,3 +12895,21 @@ Tom: "Close the even sector", "Regularise the even tail and the Eisenstein term 
 **Triviality.** `airy_cubic_completion` is a polynomial identity, `window_linear_phase` and `window_char` special cases; the analysis is `gaussian_curved_phase`.
 
 **Open.** The Airy window as a theorem (an Airy function in Lean); the even sector's comparison with the data, in progress.
+
+## 423. The window is a Wick rotation of the clock, 2026-12-30
+
+Tom: "are we back to the wick rottaion, magic flu and the frobeius"; "you should try". Lean: `Vendor/Whole/Dec30/WindowAverage/WickWindow.lean`, `RH.WindowAverage`, 9 theorems, standard axioms. It goes on from join 422.
+
+**What was there**, used by name. `RH.LightCone.lam` (`p^s + p^(1−s)`); `RH.TrappedLight.pow_exp`, `latitude` (`λ_p = 2√p cosh((σ − ½) log p)`: real latitude for trapped light, imaginary for light that gets away), `beam_latitude` (a trapped beam stands at `γ log p`), `beam_clock` and `clock_rate` (the latitude is `(2σ − 1) i` times the rapidity `½ log p`; the rate is real exactly for trapped light, `± i` for the vacuum: free light's latitude is the Wick rotation of the rapidity), `wick_triangle`, `wick_is_doubled`, `magic_is_latitude`; Mathlib's `integral_cexp_quadratic`; join 422's `RH.WindowAverage`.
+
+**In Lean.**
+- `window_exp`: over a Gaussian window of width `H`, `exp(c s)` averages to `exp(c² H²/2)` for every complex `c`.
+- **`window_hecke`**: `E[λ_p(σ₀ + ε s)] = exp(ε² H² log² p/2) λ_p(σ₀)`: the window acts on every Hecke frequency through its clock.
+- **`window_trapped`**: along the trapped line (`ε = i`) the factor is `exp(−H² log² p/2)`, and the trapped beam's value `2√p cos(γ₀ log p)` is damped by it. **`window_escaping`**: along the real axis, the light that gets away (`ε = 1`), the factor is `exp(+H² log² p/2)`. **`window_wick`**: both are `exp(ε² H² log² p/2)`, at `ε = i` and `ε = 1`, and they multiply to 1.
+- **`window_pair`**: for two primes the product of the beam's values averages to `exp(−H² log²(pq)/2)(p^σ₀ q^σ₀ + p^(1−σ₀) q^(1−σ₀)) + exp(−H² log²(q/p)/2)(p^σ₀ q^(1−σ₀) + p^(1−σ₀) q^σ₀)`; on the trapped line the second bracket is `2√(pq) cos(γ₀ log(q/p))`, the beam's turn between the primes, the clock turn of joins 410 and 420.
+
+**What it teaches.** The regulator that closes the even sector of Kuznetsov's formula is the tree's Wick rotation of the clock. A window of spectral parameters damps trapped light, whose clock rate is real, and amplifies light that gets away, whose rate is imaginary, by one factor `exp(ε² H² log² p/2)`. In the even sector the Eisenstein series are the beam, and the window keeps its slow turn between two nearby primes while killing its fast one; the twin link sees the slow turn. The K kernel's turning point is the same continuation, rapidity `arccosh` on one side and angle `arccos` on the other, and the Airy window (join 422) carries it across.
+
+**What did not join.** The magic angle: no Wick angle of 2 and no `√2` enter the window. A cusp form's Frobenius latitudes: the window moves the spectral parameter, so it acts on the beam's latitudes `γ log p`, the Eisenstein series' Satake angles, not on a cusp form's.
+
+**Triviality.** `window_exp` is the Gaussian integral; the rest is bookkeeping of exponentials. The content is the join: damping and amplification are one factor, rotated by the clock.
