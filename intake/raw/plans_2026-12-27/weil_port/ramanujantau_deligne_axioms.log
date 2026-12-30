@@ -1,0 +1,8 @@
+Vendor/Whole/Dec29/RamanujanTau/Axioms/Deligne.lean:5:0: 'RH.RamanujanTau.finsum_int_eq_sum_range_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/RamanujanTau/Axioms/Deligne.lean:6:0: 'RH.RamanujanTau.map_alternating_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/RamanujanTau/Axioms/Deligne.lean:7:0: 'RH.RamanujanTau.norm_le_of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/RamanujanTau/Axioms/Deligne.lean:8:0: 'RH.RamanujanTau.towerSum_eq_pow_mul_pointSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/RamanujanTau/Axioms/Deligne.lean:9:0: 'RH.RamanujanTau.exists_roots_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/RamanujanTau/Axioms/Deligne.lean:10:0: 'RH.RamanujanTau.nonempty_padic_two_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/RamanujanTau/Axioms/Deligne.lean:11:0: 'RH.RamanujanTau.ramanujan_tau_of_towerLefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/RamanujanTau/Axioms/Deligne.lean:12:0: 'RH.RamanujanTau.deligneBound_of_towerLefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]
