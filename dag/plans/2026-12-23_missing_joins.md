@@ -12340,3 +12340,20 @@ the critical line. Locally the mode is on the Ramanujan circle (Deligne, `ramanu
 **Open.** The Galois stability of the spectrum of `T_ℓ` on `S₂(Γ₀(p))` (rationality of its characteristic polynomial); FLT has the algebraic
 structure it would come from (`exists_cuspForm_coeffMap_diffQExpBar_eq_qExpansion_of_mem_regularDifferentialsBar`). With it, "Galois
 conjugate" becomes "equal". `EigenformSource` stays a named hypothesis (constantterm/gln, not compiled here).
+
+## 403. What ties a wave's latitudes from prime to prime: the magic against the Wick, 2026-12-29
+
+Tom: "Tie the primes", "Look for what links one wave's latitudes across primes; this is the open part"; "look at the magic vs the wick". Lean: `Vendor/Whole/Dec29/TrappedLight/TiePrimes.lean`, `RH.TrappedLight`, 11 theorems, standard axioms. It goes on from join 400.
+
+**What was there**, used by name. `RH.PrimeLayer.hecke_pow_eq_su2Char`; `RH.BilliardBound.HeckeWave.lambda`, `fe` (`Λ` entire, `Λ(w) = −Λ(2 − w)`); `no_global_character`; `WickAngle.wickAngle_eq_arctan`, `wickAngle_eq_arcsin`, `wickAngle_two`, `magicAngle`; `RH.PentagonFour.magic_arg`, `magic_five`; `RH.PrimeLayer.stMoment_two`; `RH.HeckeAngleLaw.integral_su2Char_haar`; `RH.GLnGalois.haar_of_wave`.
+
+**In Lean.**
+- **`latitudes_free`**: any latitudes, one at each prime, give coefficients with all of Hecke's relations. So nothing local ties two primes.
+- **`wick_triangle`**, **`wick_is_doubled`**: the Wick angle of `q` is the angle between Ramanujan's edge `2√q` and the vacuum `q + 1`, in the right triangle with the third side `q − 1`; and `2 arg(1 + √−q) − π/2`, `1 + √−q` having the norm `q + 1`.
+- **`beam_clock`**, **`clock_rate`**: a beam `y^σ` has at every prime the latitude `(2σ − 1)i · ½ log p`; `gd(½ log p)` is the prime's Wick angle. Real rate exactly for trapped light; `±i` for the vacuum, the Wick rotation.
+- **`cm_latitude`**, **`cm_latitudes_add`**, **`magic_is_latitude`**: the wave with complex multiplication by `ℚ(√−2)` has at `ℓ = a² + 2b²` the latitude `arg(a + b√−2)`; latitudes add. At `3` it is the magic angle, and the Wick angle of `2` is twice it less a right angle.
+- **`sky_turns_haar`**: under Ramanujan the mean over primes of `cos 2θ_p`, the cosine of the sky's turn, is `−½`, as under Haar's measure on `SU(2)`.
+
+**What it teaches.** Two kinds of tie exist. A clock, a character of `ℚ`, running on the Wick rapidities, is a beam. A field, a character of the ideals of an imaginary quadratic field, is a wave with complex multiplication; the magic angle is one of its latitudes. A wave of the table has no clock (`no_global_character`) and, at level one, no field. What ties its primes is the swap, `Λ(w) = −Λ(2 − w)`, and Haar's statistics: as the links of `SU(2)` gauge theory at `β = 0` are tied. No rule from one prime to the next is known, and this says where one would have to come from.
+
+**Triviality.** Each piece is short. The content is the comparison.

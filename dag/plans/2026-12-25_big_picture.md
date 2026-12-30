@@ -7557,3 +7557,9 @@ Most of the dictionary was already there at levels 1 and 2 (`isEigenform_delta`,
 eigenvector of the commuting `T_q` inside a `T_ℓ` eigenspace is a gln eigenform (`isEigenform_of_eigenvalue`). Composed with joins 396 and
 399: every cusp mode of the level-`p` Brandt step is, up to Galois conjugation, the Hecke eigenvalue of a weight-two newform whose completed
 `L`-function is on the critical line (`brandt_adelic_every_level`). The thesis's open adelic lift runs from the Brandt operator, at every prime.
+
+### 10.382 The 29th: the magic against the Wick
+
+Tom: "Tie the primes"; "look at the magic vs the wick". Join 403, `RH.TrappedLight.TiePrimes`, 11 theorems, standard axioms. Hecke's relations tie the powers of each prime and nothing across primes (`latitudes_free`). The Wick angle belongs to the prime: it is the angle between Ramanujan's edge `2√q` and the vacuum `q + 1` (`wick_triangle`). The magic angle belongs to a field: it is the latitude at 3 of the wave with complex multiplication by `ℚ(√−2)`, whose latitudes add like the arguments of `a + b√−2` (`cm_latitude`, `magic_is_latitude`).
+
+**What it says.** A beam is tied by a clock that runs on the Wick rapidities (`beam_clock`). A complex-multiplication wave is tied by its field. A wave of the table is tied by neither: only by the swap of its `L`-function and by Haar's statistics, its bits of light turning the sky as a random turn does (`sky_turns_haar`). Its primes are like the links of `SU(2)` gauge theory at infinite temperature.

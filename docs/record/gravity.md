@@ -309,6 +309,11 @@ away is in the band `2√p < λ < p + 1` (`between`); light that is focused past
 above it (`wave_trapped`, `coefficient_is_beam`, `coefficient_edge`). Its frequencies are never those of one beam (`no_single_ray`); that each is a ray on its prime's
 ergosphere is Ramanujan and Petersson's conjecture (`rp_iff_rays`), which is open for these waves. Lean: [TrappedLight](../../Vendor/Whole/Dec29/TrappedLight/).
 
+What ties the latitudes from prime to prime: not Hecke's relations, which any choice obeys (`latitudes_free`). A beam is tied by a clock, its latitude at `p` a fixed
+multiple of the rapidity `½ log p` whose Gudermannian is the prime's Wick angle, the angle between Ramanujan's edge `2√q` and the vacuum `q + 1` (`beam_clock`,
+`wick_triangle`). A wave with complex multiplication is tied by its field: for `ℚ(√−2)` the latitudes are arguments of `a + b√−2`, they add, and the one at `3` is the
+magic angle (`cm_latitude`, `magic_is_latitude`). A wave of the table has neither; it is tied by the swap of its `L`-function and by Haar's statistics (`sky_turns_haar`).
+
 ## Mass is the turning of the charged part round the Higgs value
 
 For SU(2) with a Higgs value at the angle `a` of the torus, the part of the field along the Higgs direction, the
