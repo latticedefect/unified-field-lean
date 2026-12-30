@@ -7636,3 +7636,9 @@ the spectral radius, of the Coxeter element of `E₁₀`. `En_lehmer`: on the wh
 Tom: "we have the mcp on the machine"; "its works". Join 412, computed: every level-one Maass form of the LMFDB's rigorous table, 1092 odd and 1110 even, in one export through the LMFDB connector.
 
 **What it says.** Join 410's link holds on all of them and for both parities: two nearby primes lean against each other as `−cos` of the angle the infinite place's clock turns between them, at about `3.2/√p`; waves of low and high `t` fall on one curve against that angle and on none against `h/p`. One prime at a time a different global datum shows: the odd waves, whose swap carries a minus sign and so a zero at the centre (`lambda_one`), have latitudes tilted below Sato–Tate, the even waves above, mirror images bin by bin. The swap tilts one prime; the clock links two.
+
+### 10.392 The 29th: the forced central zero, and where it tilts the primes
+
+Tom: "Test the central-zero reading". Join 414, computed, on the 2,202 LMFDB level-one waves.
+
+**What it says.** The odd waves' forced zero at the centre (`lambda_one`) is the source of their tilt, but not alone: one zero with nothing else moved would tilt every prime by `−1/√p`, three times too much, and leave the even waves untilted. With the zeros around it, as Katz and Sarnak's densities have them, the explicit formula gives the sign, the even waves' mirror and the start at the conductor `(t/2π)²`; the size here is about twice that. The tilt comes in peaks, at the primes where `2π√p/c = t` for `c = 1, 2, 3` and not `4`: Kuznetsov's turning points, the coefficient edge of `coefficient_edge` with the prime read at height `1/c`, weighted by the mean Kloosterman sum `μ(c)²/φ(c)`. The swap tilts a prime where it stands on the edge between focused and spreading light.

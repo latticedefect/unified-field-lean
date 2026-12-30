@@ -12621,3 +12621,24 @@ Tom: "we have the mcp on the machine"; "its works". Computed, not proved; no Lea
 **Reading, not shown.** The odd waves' swap forces `Λ(1) = 0` (`lambda_one`), a zero at the centre. A central zero pulls the prime sum negative in the explicit formula, the way rank pulls an elliptic curve's `a(p)` negative (Nagao's and Mestre's sums, the heuristic behind BSD's rank); the odd waves' tilt would be that pull and the even waves' its mirror. The kind of effect reported as murmurations; not checked against that literature or against Kuznetsov.
 
 **Open.** Both laws as theorems with their constants (`−3.2/√p` for the link, `∓0.025` for the tilt), and coefficients beyond `n = 1000`, which the LMFDB does not hold.
+
+## 414. The odd waves' tilt and their forced central zero: the explicit formula gives its sign, its mirror and where it starts; it comes in peaks at Kuznetsov's turning points, 2026-12-29
+
+Tom: "Test the central-zero reading", "Check whether the odd tilt matches what the forced central zero gives in the explicit formula". Computed, not proved; no Lean. It tests the reading of join 412, on its 2,202 waves: `compute/pair_primes_2026-12-29/centralzero.py`, `results_centralzero.txt`.
+
+**What was there**, used by name. `HeckeWave.fe`, `lambda_one`: an odd wave's swap is minus, so `Λ` vanishes at the centre. `RH.GLnWaves.Kind.shifts e 1 (.maass t)`: the archimedean factor `Γ_ℝ(s + e + ti) Γ_ℝ(s + e − ti)`, whose conductor at the centre is `C = (t/2π)²`. `RH.TrappedLight.coefficient_edge`: the `n`-th Fourier coefficient is focused below the height `√(¼ + γ²)/(2π|n|)` and spreads above it.
+
+**The two predictions.** Explicit formula: `Σ_γ h(γ) = (archimedean) − 2 Σ_n Λ(n) c(n) n^(−1/2) g(log n)`, `c(p) = λ(p)`.
+- (N) The forced zero alone, nothing else moved: it adds `h(0) = ∫ g` to the left, the same as a shift `E λ(p) = −1/√p` at every `p` for the odd waves, `0` for the even.
+- (K) The forced zero with the zeros around it: Katz–Sarnak's densities `W_odd = 1 − sin 2πx/2πx + δ`, `W_even = 1 + sin 2πx/2πx`, in the form Iwaniec, Luo and Sarnak prove. The mean prime term is `∓½ ∫_(|u|>1) φ̂`, so `E λ(p) = ∓1/(2√p)` above the conductor, `p > C`, and `0` below. Below it the zeros pushed off the forced one cancel it; above it half of it is left, and the even waves mirror it.
+
+**In numbers.**
+- (N) fails: it gives `−0.075` (odd) and `0` (even) for the mean of `λ(p)`; measured `−0.0266 ± 0.0023` and `+0.0292 ± 0.0023`.
+- (K) has the sign, the mirror (odd `= −` even at every `p/C`, to the noise) and the start at the conductor. Its size is short by about two at these conductors (`C` from `2.3` to `870`): mean `λ(p)` `−0.011` against `−0.027`; the log-scale average of the parity part of `√p λ(p)` is `0.39 ± 0.04` on `p/C ∈ [0.1, 1)` against `0`, `0.75 ± 0.08` on `[1, 10)` and `0.62 ± 0.33` on `[10, 100)` against `½`.
+- **Not a step: peaks at `p = c² C`.** The parity part `(even − odd)/2` of `√p λ(p)` against `√(p/C) = 2π√p/t`, in bins of `1/8`: `+1.93 ± 0.12` just below `1`, `+6.44 ± 0.31` just below `2` (a dip of `−1.22 ± 0.28` before it), `+2.42 ± 0.62` just below `3`, nothing just below `4` (`−0.87 ± 1.11`), near `0` between.
+
+**What it teaches.** The forced central zero is the source of the odd waves' tilt, and the explicit formula with the zeros around it gives its sign, its mirror in the even waves, and where it starts: at the conductor `(t/2π)²`, set by the infinite place's clock. At these conductors it comes not as a step but in peaks, at the primes where `2π√p/c = t` for `c = 1, 2, 3` and not `4`. That is the edge of `coefficient_edge` with the prime read at height `1/c`: the parity-split Kuznetsov formula's `c`-th term carries `K_(2it)(4π√p/c)`, which turns from oscillating to decaying exactly there, weighted by the mean over primes of the Kloosterman sum `S(1, −p; c)`, which is `μ(c)²/φ(c)`: `1, 1, ½, 0` for `c = 1, 2, 3, 4`. The swap acts on a prime where the prime, seen at height `1/c`, stands on the edge between focused and spreading light. The random-matrix step would be what these peaks average to as the conductor grows; not tested here.
+
+**Not shown.** The heights of the peaks: they need Kuznetsov's harmonic weights `1/L(1, sym² u)`, which the export does not carry. Why the size exceeds `½` here: lower-order terms at `log C` from `0.8` to `6.8`, or the natural weighting. Peaks beyond `c = 3` are within the noise.
+
+**Open.** Kuznetsov's prediction for the natural average, peak by peak, against these numbers; the peaks as a theorem.

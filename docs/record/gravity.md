@@ -320,7 +320,10 @@ clock at the infinite place turns between them, `t log(q/p)` with `t = Im s` (`R
 (computed on 60 rigorous LMFDB waves, `p ≤ 1000`; join 410). The infinite place is one more place of trapped light, and the finite latitudes feel it in
 pairs; as `p` grows the lean fades and the Haar independence is what is left. The same holds on all 2,202 level-one waves of the LMFDB, odd and even alike
 (join 412). One prime at a time a different global datum shows: the odd waves, whose swap carries a minus sign and forces a zero at the centre
-(`HeckeWave.fe`, `lambda_one`), have their latitudes tilted below Haar's, the even waves above, by the same amount.
+(`HeckeWave.fe`, `lambda_one`), have their latitudes tilted below Haar's, the even waves above, by the same amount. The tilt comes from that forced zero: with the zeros
+around it the explicit formula gives its sign, its mirror and its start at the conductor `(t/2π)²`; it comes in peaks, at the primes where
+`2π√p/c = t` for `c = 1, 2, 3` and none at `c = 4`, where a prime read at height `1/c` stands on the edge between focused and spreading light
+(`coefficient_edge`; join 414).
 
 ## Mass is the turning of the charged part round the Higgs value
 
