@@ -54,6 +54,62 @@ CITED = [
     (LD + 'Lehmer', ['isIsoDesign_twelve_iff', 'heckeT_two_eq', 'sub_eq_smul_deltaSq', 'd2_eq_eigen', 'lehmerDeltaSq_iff_eigen', 'd2_eq_coeffDeltaSq',
                      'lehmerDeltaSq_lt_fifty', 'not_isIsoDesign_twelve_lt_fifty']),
     ('Dec29/DimensionVelocity/LehmerDesigns', ['lehmerTau_iff_no_design']),
+    # dimension 8, inside
+    (SP + 'Dim8/MagicFunction/g/Basic', ['g_zero', 'fourier_g_zero', 'fourier_g_eq']),
+    (SP + 'ModularForms/PhiTransform', ['φ₀_S_transform']),
+    (SP + 'Dim8/MagicFunction/a/Eigenfunction/FourierPermutations', ['eig_a']), (SP + 'Dim8/MagicFunction/b/Eigenfunction/FourierPermutations', ['eig_b']),
+    (SP + 'Dim8/MagicFunction/a/SpecialValues', ['a_zero']),
+    (SP + 'Dim8/MagicFunction/g/CohnElkies/LaplaceA/LaplaceRepresentation', ['aRadial_eq_laplace_phi0_main']),
+    (SP + 'Dim8/MagicFunction/g/CohnElkies/AnotherIntegral/A/Representation', ['aRadial_eq_another_integral_main']),
+    (SP + 'Dim8/MagicFunction/g/CohnElkies/AnotherIntegral/B/AnotherIntegral', ['bRadial_eq_another_integral_main']),
+    (SP + 'Dim8/MagicFunction/g/CohnElkies/IneqA', ['A_neg']), (SP + 'Dim8/MagicFunction/g/CohnElkies/IneqB', ['B_pos']),
+    (SP + 'ModularForms/FG/Basic', ['MLDE_F', 'MLDE_G']),
+    (SP + 'ModularForms/FG/Inequalities', ['FmodG_antitone', 'FmodG_rightLimitAt_zero', 'FG_inequality_1', 'FG_inequality_2']),
+    (SP + 'Dim8/MagicFunction/g/CohnElkies/SignConditions', ['g_nonpos_of_norm_sq_ge_two', 'fourier_g_nonneg']),
+    (SP + 'Dim8/ScaledMagic', ['scaledMagic_ratio']), ('Dec24/PackingJoins/Viazovska', ['quotient_scaledMagicAdmissible', 'e8Lattice_norm_sqrt_two_ncard_eq_colour_states']),
+    (SP + 'ModularForms/Lv1Lv2Identities', ['E₄_eq_thetaE4', 'E₆_eq_thetaE6']),
+    # dimension 24, inside
+    (SP + 'Dim24/ModularForms/Varphi', ['varphi_S_transform']),
+    (SP + 'Dim24/MagicFunction/F/Zero', ['f_zero', 'fourier_f_zero']),
+    (SP + 'Dim24/MagicFunction/F/Laplace/Equality/B', ['f_eq_laplace_A']),
+    (SP + 'Dim24/Inequalities/VarphiNeg/Statement', ['varphi_imagAxis_neg']), (SP + 'Dim24/Inequalities/Ineq2/Statement', ['ineq2_imagAxis']),
+    (SP + 'Dim24/Inequalities/BLeadingTerms', ['B_leadingterms_bound']),
+    (SP + 'Dim24/MagicFunction/F/Sign/SignConditions', ['f_cohnElkies₁', 'f_cohnElkies₂']),
+    ('Dec24/PackingJoins/LeechOptimal', ['quotient_scaledFAdmissible', 'isometricToScaledLeech_of_density_eq']),
+    (SP + 'Dim24/Uniqueness/DistanceSpectrum/Reduction', ['optimal_periodic_has_leech_distance_spectrum_normalized']),
+    (SP + 'Dim24/Uniqueness/Rigidity/Classify/IsotropicBound', ['card_isotropic_sq_le']),
+    (SP + 'Dim24/Uniqueness/Rigidity/Classify/CE/LocalRigidity', ['contactSet_ncard_eq_196560_of_CE']),
+    (SP + 'Dim24/Uniqueness/Rigidity/Classify/Niemeier/RootlessCase/MinShell', ['minShell_ncard_eq_196560_of_even_unimodular_rootless']),
+    (SP + 'Dim24/Uniqueness/Rigidity/Classify/CE/GlobalRigidity', ['lattice_isometric_leech_of_contactSet_is_leech']),
+    # Bannai–Sloane
+    (SP + 'Dim24/Uniqueness/BS81/Thm14/DistanceDistribution/FromSharpness', ['dist_eq11_of_optimal']),
+    (SP + 'Dim24/Uniqueness/BS81/Thm14/CommonNeighbors44/Basic', ['commonNeighbors44']),
+    (SP + 'Dim24/Uniqueness/BS81/Thm15/Lemma19/ContainsD3', ['lattice_contains_D3']),
+    (SP + 'Dim24/Uniqueness/BS81/Thm15/Uniqueness', ['lemma20_contains_Dn_all', 'thm15_isometry_to_leechUnitCode']),
+    (SP + 'Dim24/Uniqueness/BS81/Thm15/Lemma21/Shell4/AuxLemmas', ['isExtendedBinaryGolayCode_codeFromLattice']),
+    (SP + 'Dim24/Uniqueness/BS81/CodingTheory/GolayUniqueness/Uniqueness', ['extendedBinaryGolay_unique']),
+    (SP + 'Dim24/Uniqueness/BS81/CodingTheory/WittDesignUniqueTheory/DesignUniqueness', ['steiner_S_5_8_24_unique_classical']),
+    (SP + 'Dim24/Uniqueness/BS81/Thm15/Lemma21/Shell4/LeechConstructionAFourD24', ['mem_LeechLattice_vecOfScaledStd_of_fourMul_of_sum_dvd8']),
+    # Niemeier, other ranks, throat
+    ('Dec24/NiemeierClasses/NiemeierReal', ['niemeierR_existsUnique']), ('Dec24/NiemeierClasses/NiemeierLeech', ['niemeier_class23']),
+    ('Dec24/PackingJoins/NiemeierOptimal', ['niemeier_optimal_iff', 'optimal_iff_rootless', 'density_lt_of_rooted']),
+    ('Dec24/PackingJoins/NiemeierKissing', ['niemeierPacking_contactNumber_le', 'kissingNumber_eq_shells']),
+    ('Dec24/PackingJoins/NiemeierTheta', ['thetaForm_eq', 'thetaForm_eq_leech_iff_optimal']),
+    ('Dec24/PackingJoins/NiemeierGlue', ['kissingNumber_eq_code', 'octads_add_four_tetrads', 'latA_not_optimal']),
+    ('Dec24/LeechIsometry/Shells', ['theta_leechT']), ('Dec26/GrassmannCluster/Leech', ['e8cube_leech']), ('Dec24/PlaneJoins/LeechPlane', ['leech_one_lattice']),
+    ('Dec24/WittSixteen/RankEight/ThetaN', ['dvd_eight_of_theta']), ('Dec24/WittEight/Mordell', ['mordellRank8']), ('Dec24/WittSixteen/Witt', ['wittRank16', 'massGap_691']),
+    ('Dec24/D16Rung/Rank18', ['e8e8_d16_rank18']), ('Dec24/ThetaEveryRank/Rank32', ['rootless32']),
+    ('Dec29/ThroatNodes/LatticeThroat24', ['lat_throat_minimal_iff_rootless']), ('Dec29/ThroatNodes/ConwayLeech', ['conway_leech', 'throat_minimal_iff_optimal']),
+    ('Dec29/ThroatNodes/SiegelWeilThroat', ['siegel_weil_theta', 'leech_lt_mass']),
+    # readings
+    ('Dec23/CubeGlue/Tetracode', ['e8_glue', 'centre_invisible']), ('Dec23/CubeGlue/TetracodeRoots', ['roots_states']),
+    ('Dec24/PackingJoins/ColourKissing', ['kissingNumber_eight_eq_colour_states', 'kissingNumber_eight_eq_gluing_counts']),
+    ('Dec21/FrontierDeSitter/WallLattice', ['split_gram', 'fluxes_in_E8']), ('Dec21/FrontierDeSitter/WallFlux', ['wall_period_eq_glue']),
+    ('Dec21/FrontierDeSitter/FluxQuaternion', ['flux_octavians']), ('Dec24/ColourLattice/Centre', ['clock_shift_centre']), ('Dec24/ColourLattice/Eisenstein', ['castQ_fluxOmega']),
+    ('Dec24/InversionPath/FourCorners', ['four_cubes_glue']),
+    ('Nov22/HeckeTouch/LatticeStates', ['state_horizons', 'state_kappa', 'state_entropy', 'state_temperature']),
+    ('Nov16/HawkingPage', ['rung_eight_is_E8']), ('Dec24/PlaneJoins/CascadeSpins', ['spin_vertex_myersPerry']),
+    ('Dec25/AbcStacking/ColourHole', ['hole_is_four_crystals']), ('Dec25/AbcStacking/ColourHand', ['leech_sees_hand']),
 ]
 
 LL = 'Vendor/Whole/Dec14/LeechLattice/LeechLattice.lean'
@@ -71,7 +127,13 @@ def data():
     T = [x.strip() for x in t.split(',')]
     assert len(T) == 50 and all(re.fullmatch(r'-?\d+', x) for x in T)
     a = re.search(r'\|\s*0\s*=>\s*(\d+)\s*/\s*(\d+)', src(GC)).group(1, 2)
-    return {'G': G, 'T': T, 'a0': [int(a[0]), int(a[1])]}
+    NR = []   # the root systems of the Niemeier classes 0 … 22 (RH.NiemeierClasses.RootSysK); class 23 is the rootless one
+    for k in range(23):
+        t = re.search(r'# The root system of the lattice of class (\d+): `\[(.*?)\]`', src(f'Vendor/Whole/Dec24/NiemeierClasses/RootSys{k}.lean')).group(1, 2)
+        assert int(t[0]) == k
+        NR.append([[c.strip()[0], int(c.strip()[1:].strip())] for c in t[1].split(',')])
+    NR.append([])
+    return {'G': G, 'T': T, 'a0': [int(a[0]), int(a[1])], 'N': NR}
 
 
 BODY = N.STORY + r'''
@@ -81,7 +143,28 @@ BODY = N.STORY + r'''
   <p>How densely can equal balls fill space? In three dimensions the answer is the greengrocer’s stack of oranges, Kepler’s guess of 1611, proved by Hales in 1998. In eight dimensions Maryna Viazovska proved in 2016 that the balls centred on the lattice E₈ are the densest, and within a week Cohn, Kumar, Miller, Radchenko and Viazovska proved the same for the Leech lattice in 24. Math Inc’s Lean proof of both theorems is ported into the tree, in <span class="mono">Vendor/Whole/Dec14/LeechLattice/SP</span>, and it compiles on our pin.</p>
   <p>Its shape is the one Cohn and Elkies found in 2003. A function on space whose values are at most 0 outside a ball of radius r, and whose Fourier transform is at least 0 everywhere, bounds the density of every packing with balls of radius r/2 ({{LinearProgrammingBound}}). The difficulty is to find a function for which the bound is reached. Viazovska built hers out of modular forms: Eisenstein series, Δ, and the theta functions of Jacobi. With that function the bound in dimension 8 is the density of E₈ ({{MainTheorem}}, {{spherePackingConstant_eight}}), and with its cousin in dimension 24 it is the density of Leech ({{SpherePackingConstant_eq_leech_density}}, {{spherePackingConstant_twentyFour}}).</p>
   <p>The port holds more than the two numbers. When the bound is reached, the function must vanish on every difference of two centres, and its transform must vanish on the dual lattice ({{tight_forces_of_sub_re_eq_zero}}, in every dimension). In dimension 24 that equality case, together with the theorem of Bannai and Sloane that the 196560 neighbours of a ball form one configuration only ({{kissing_configuration_unique_24_bs81}}), makes every periodic packing of the best density a scaled copy of Leech ({{leech_unique_optimal_periodic}}). The kissing numbers come with it: 240 in dimension 8 and 196560 in 24 ({{kissingNumber_eight}}, {{kissingNumber_twentyFour}}).</p>
-  <p class="not"><b>Whose work.</b> The theorems are Viazovska’s, Cohn–Kumar–Miller–Radchenko–Viazovska’s, Cohn–Elkies’s and Bannai–Sloane’s; the Lean of the port is Math Inc’s. What this page adds is the joins: the places where the port meets the rest of the tree, each a theorem of 30 December 2026 compiled against both.</p>
+  <p><b>Where it comes from.</b> The port is a copy of the Math Inc corpus as the thesis vendored it (<span class="mono">intake/raw/thesis_rh/lean_rh_final/SpherePacking</span>, 829 files, free of <span class="mono">sorry</span>). Of its files, 805 are in the port under their own names or with <span class="mono">Aux</span> renamed. The 24 others are helpers that Mathlib or the earlier copy <span class="mono">Vendor/Whole/Nov02/SpherePackingMathinc</span> supplies (E₂ and its transformation law among them), Klein’s j, and five files of dimension 24: the double zeros of the magic function at the Leech radii, the values of f at √2 and 2, and an empty biplane statement. None of them is needed for the theorems. The community project it grew from, Sphere-Packing-Lean of Hariharan, Viazovska and others, is in <span class="mono">intake/raw/plans_2026-11-02/sphere_packing/upstream</span>. The blueprint and the papers its files cite are not on disk.</p>
+  <p class="not"><b>Whose work.</b> The theorems are Viazovska’s, Cohn–Kumar–Miller–Radchenko–Viazovska’s, Cohn–Elkies’s and Bannai–Sloane’s; the Lean of the port is Math Inc’s. The tree’s part is the joins: the places where the port meets the rest of the tree (December 2026), and the readings, which are marked as readings.</p>
+</section>
+
+<section class="story" id="dim8">
+  <h2>Dimension 8 from the inside</h2>
+  <p>Viazovska’s function is g = (πi/8640)·a − (i/240π)·b, with g(0) = ĝ(0) = 1 ({{g_zero}}, {{fourier_g_zero}}). Both pieces are integrals in the upper half-plane against the Gaussian e<sup>πi‖x‖²z</sup>. For a the kernel is φ₀ = (E₂E₄ − E₆)²/Δ, a quasimodular form of weight 0 built from the Eisenstein series and Δ. For b it is ψ<sub>I</sub> = 128((H₃ + H₄)/H₂² + (H₄ − H₂)/H₃²), where H<sub>j</sub> = θ<sub>j</sub>⁴ are Jacobi’s theta functions to the fourth power. Six contour pieces each, from −1, 0 and 1 up to i and up the imaginary axis.</p>
+  <p>The reason it works: in dimension 8 the Fourier transform of e<sup>πi‖x‖²z</sup> is z<sup>−4</sup> e<sup>πi‖ξ‖²(−1/z)</sup>, so the transform is the modular map z ↦ −1/z acting on the kernel. The S-law of φ₀ ({{φ₀_S_transform}}) and the permutation laws of ψ<sub>I</sub>, ψ<sub>T</sub>, ψ<sub>S</sub> carry the six pieces into each other, so a is its own Fourier transform and b is minus its own ({{eig_a}}, {{eig_b}}); then ĝ = (πi/8640)a + (i/240π)b ({{fourier_g_eq}}), and a(0) = −8640i/π ({{a_zero}}).</p>
+  <p>For ‖x‖² = u &gt; 2 both pieces are sin²(πu/2) times a Laplace transform ({{aRadial_eq_laplace_phi0_main}}). Subtracting the first terms of the q-expansions continues this to every 0 &lt; u ≠ 2, with explicit poles ({{aRadial_eq_another_integral_main}}, {{bRadial_eq_another_integral_main}}). The factor sin² vanishes to second order at every even u. At u = 2 the pole 1/(u − 2) cancels one of the two orders in g, but the two poles cancel each other in ĝ: g has a simple zero at √2, ĝ a double one, and both have double zeros at √4, √6, √8, …. The picture computes g and ĝ from exactly these two formulas.</p>
+  <p>The signs reduce to two functions on the imaginary axis, A(t) &lt; 0 and B(t) &gt; 0 ({{A_neg}}, {{B_pos}}), and these to F ± (18/π²)G with F = (E₂E₄ − E₆)² and G = H₂³(2H₂² + 5H₂H₄ + 5H₄²). The port does not prove them by numerics. F and G satisfy second-order modular differential equations in the Serre derivative ({{MLDE_F}}, {{MLDE_G}}). Their Wronskian is positive, so F/G strictly decreases along the imaginary axis ({{FmodG_antitone}}), with limit 18/π² at 0 ({{FmodG_rightLimitAt_zero}}), and both inequalities follow ({{FG_inequality_1}}, {{FG_inequality_2}}). Then g ≤ 0 beyond √2 and ĝ ≥ 0 ({{g_nonpos_of_norm_sq_ge_two}}, {{fourier_g_nonneg}}). Scaled by √2 the quotient is 16 ({{scaledMagic_ratio}}, {{quotient_scaledMagicAdmissible}}), and the density is π⁴/384.</p>
+</section>
+<div class="fig"><div class="two"><div class="chart"><h4>Viazovska’s g (blue) and ĝ (orange) along a ray</h4><div class="cap">Computed from aRadial_eq_another_integral_main and bRadial_eq_another_integral_main: q-series for φ₀, φ₂′, φ₄′ and theta sums for ψ<sub>I</sub>, the S-law for the long tail</div><div id="c-magic"></div></div><div class="chart"><h4>The same past √2, magnified</h4><div class="cap">On a cube-root scale: g ≤ 0 with a simple zero at √2 and double zeros at 2, √6, √8; ĝ ≥ 0 with double zeros at all of them</div><div id="c-zoom"></div></div></div><div class="kv" id="mkv" style="max-width:640px;margin-top:10px"></div></div>
+<div class="fig"><div class="chart"><h4>F/G along the imaginary axis</h4><div class="cap">F = (E₂E₄ − E₆)², G = H₂³(2H₂² + 5H₂H₄ + 5H₄²) at z = it. It falls from 18/π² (dashed): that is B &gt; 0, the sign of ĝ. <span id="fgsay"></span></div><div id="c-fg"></div></div></div>
+<section class="story">
+  <p>Two pieces of this are waiting for joins. The differential equations of F and G live in the same Serre-derivative calculus as the tree’s HalphenFlow, which already uses the port’s theta identities; and E₆ = ½(H₂ + 2H₄)(2H₂ + H₄)(H₄ − H₂) ({{E₆_eq_thetaE6}}) sits next to the E₄ = H₂² + H₂H₄ + H₄² that HalphenFlow uses ({{E₄_eq_thetaE4}}), unused.</p>
+</section>
+
+<section class="story" id="dim24">
+  <h2>Dimension 24 from the inside</h2>
+  <p>The kernel is now φ, a quasimodular form of weight −8 and depth 2, a polynomial in E₂, E₄, E₆ divided by Δ² ({{varphi_S_transform}} is its S-law), and ψ<sub>I</sub>, a quotient of theta monomials by Δ² of weight −10. The pieces a and b are built as in dimension 8, and f = −(πi/113218560)·a − (i/262080π)·b, where 113218560 = 576 · 196560 and 262080 = 4 · 65520: the kissing number and the Leech constant of the theta series are in the normalisation. f(0) = 𝓕f(0) = 1 ({{f_zero}}, {{fourier_f_zero}}).</p>
+  <p>For ‖x‖ &gt; 2, f(x) = sin²(π‖x‖²/2) ∫ A(t) e<sup>−π‖x‖²t</sup> dt ({{f_eq_laplace_A}}). Here the inequalities are proved by exact computation. Three of them: φ(it) &lt; 0 ({{varphi_imagAxis_neg}}), φ − (432/π²)ψ<sub>S</sub> &gt; 0 ({{ineq2_imagAxis}}), and a lower bound for B at t ≥ 1 ({{B_leadingterms_bound}}). The numerators are expanded in q to 50 or 100 terms by integer arithmetic and matched to tables by the kernel’s <span class="mono">decide</span> (the table of Δ² that the Lehmer section uses is one of them); a rational polynomial certifies the truncation and a geometric bound the tail; t ≤ 1 is brought to t ≥ 1 by the S-law. So f ≤ 0 beyond 2 and 𝓕f ≥ 0 ({{f_cohnElkies₁}}, {{f_cohnElkies₂}}), the quotient is 2²⁴ ({{quotient_scaledFAdmissible}}), and the density is π¹²/12!.</p>
+  <p>Uniqueness takes two routes. The first is Cohn and Elkies’s. At the optimum f vanishes on every difference of centres, and its zeros beyond 2 are exactly √(2k), so every squared distance between centres is even ({{optimal_periodic_has_leech_distance_spectrum_normalized}}). The centres are then one coset of a single unimodular lattice: they make an isotropic subgroup of a discriminant group, and an isotropic subgroup has at most the square root of the group’s order ({{card_isotropic_sq_le}}). That lattice is even and has no roots, so its theta series is E₄³ − 720Δ and it has 196560 minimal vectors ({{minShell_ncard_eq_196560_of_even_unimodular_rootless}}, {{contactSet_ncard_eq_196560_of_CE}}); a lattice with Leech’s contact set is Leech ({{lattice_isometric_leech_of_contactSet_is_leech}}). In OpenAI’s packings too: one that reaches the constant is a scaled Leech packing ({{isometricToScaledLeech_of_density_eq}}).</p>
 </section>
 
 <section class="story" id="sharp">
@@ -89,9 +172,15 @@ BODY = N.STORY + r'''
   <p>The kissing number in 24 dimensions has a proof in one polynomial. Put the neighbours of a ball on the unit sphere. Two of them are at least 60° apart, so their inner product t is at most ½. Take</p>
   <p style="text-align:center" class="mono">f(t) = (t + 1)(t + ½)²(t + ¼)² t² (t − ¼)²(t − ½),</p>
   <p>the port’s <span class="mono">f24</span>. It is at most 0 on the interval from −1 to ½, and written in the Gegenbauer polynomials of the 23-sphere it has no negative coefficient ({{isDelsarteDual24_f24}}). Delsarte’s argument then bounds the number of points by f(1) divided by the constant coefficient a₀. Here f(1) = 2025/1024 and a₀ = 15/1490944, and the quotient is exactly 196560.</p>
-  <p>Since the bound is reached, every inequality in the argument is an equality. Every inner product between two neighbours is a root of f: −1, −½, −¼, 0, ¼ or ½. And the Gegenbauer sums of the configuration vanish in degrees 1 to 10, which makes it a spherical 11-design in the port’s sense ({{design11_of_optimal}}). The picture builds the 196560 minimal vectors of Leech from the Golay code, as the tree’s Lean defines them, and counts the inner products with one of them. Choose another: the counts do not change.</p>
+  <p>Since the bound is reached, every inequality in the argument is an equality. Every inner product between two neighbours is a root of f: −1, −½, −¼, 0, ¼ or ½, with the counts 1, 4600, 47104, 93150, 47104, 4600, 1 from any one point ({{dist_eq11_of_optimal}}). And the Gegenbauer sums of the configuration vanish in degrees 1 to 10, which makes it a spherical 11-design in the port’s sense ({{design11_of_optimal}}). The picture builds the 196560 minimal vectors of Leech from the Golay code, as the tree’s Lean defines them, and counts the inner products with one of them. Choose another: the counts do not change.</p>
 </section>
 <div class="fig"><div class="controls"><button class="btn sm" id="ynew">another vector</button> <span class="muted" id="ysay"></span></div><div class="two"><div class="chart"><h4>The polynomial f on the inner products that can occur</h4><div class="cap">On a fourth-root scale, so that the double roots show: f ≤ 0 from −1 to ½, and its roots are marked</div><div id="c-lp"></div></div><div class="chart"><h4>The inner products with one minimal vector</h4><div class="cap">t = ⟨x, y⟩/32 over the other 196559, in the tree’s integer model √8 Λ</div><div id="c-ip"></div></div></div><div class="kv" id="lpkv" style="max-width:520px;margin-top:10px"></div></div>
+
+<section class="story" id="bs">
+  <h2>The second route: Bannai–Sloane, and D₂₄ inside Leech</h2>
+  <p>Bannai and Sloane showed in 1981 that a configuration reaching 196560 is Leech’s, and the port proves it all. Two orthogonal points of the configuration have exactly 44 common neighbours ({{commonNeighbors44}}). The lattice spanned by twice the configuration has no vector of norm 2; with the 44 it contains a copy of D₃ ({{lattice_contains_D3}}), and by induction √2·Dₙ for every n up to 24 ({{lemma20_contains_Dn_all}}). In the frame of D₂₄ every minimal vector has one of three shapes, (±2⁸, 0¹⁶), (±4², 0²²) or (∓3, ±1²³), and counting gives 196560 ≤ 1104 + 2⁷ N₈ + 24·|C|. With at most 759 octads and at most 2¹² code words this is an equality, 1104 + 97152 + 98304, so the binary code read off the lattice is Golay’s ({{isExtendedBinaryGolayCode_codeFromLattice}}). Golay’s code is unique ({{extendedBinaryGolay_unique}}) because the Steiner system S(5, 8, 24) is ({{steiner_S_5_8_24_unique_classical}}), proved through S(3, 6, 22), a 2-(6, 3, 2) design and biplanes. Then 4·D₂₄ lies in Leech ({{mem_LeechLattice_vecOfScaledStd_of_fourMul_of_sum_dvd8}}), Construction A gives the rest, and the configuration is Leech’s ({{thm15_isometry_to_leechUnitCode}}, {{kissing_configuration_unique_24_bs81}}).</p>
+  <p>The 1104 in that count is 24 · 46, the number of roots of D₂₄. It comes back with the Niemeier lattices.</p>
+</section>
 
 <section class="story" id="lattice">
   <h2>Lattices fall out</h2>
@@ -100,10 +189,25 @@ BODY = N.STORY + r'''
   <p>Nobody asked for a lattice. The centres of a periodic packing at the best density in 24 dimensions are a moved, turned and scaled copy of Leech ({{optimal_centers_lattice}}).</p>
 </section>
 
+<section class="story" id="niemeier">
+  <h2>The 24 Niemeier lattices, and D₂₄</h2>
+  <p>Niemeier’s theorem is proved in the tree: every even unimodular lattice in ℝ²⁴ is isometric to exactly one of 24 ({{niemeierR_existsUnique}}). The port supplies the hardest class. A rootless one has 196560 minimal vectors, Bannai–Sloane make them Leech’s, and a lattice with Leech’s contact set is Leech ({{niemeier_class23}}). The other 23 are told apart by their root systems, which have one Coxeter number h each and 24h roots: from D₂₄ with h = 46 and 1104 roots down to A₁²⁴ with h = 2 and 48. The tree proves their glue codes unique, among them the hexacode and the ternary Golay code.</p>
+  <p>The packing sees only the roots. A lattice with roots has its shortest vectors at √2, so its packing has density 2⁻¹² of the optimum ({{density_lt_of_rooted}}) and at most 1104 contacts, the number for D₂₄ ({{niemeierPacking_contactNumber_le}}); only the rootless class is optimal ({{niemeier_optimal_iff}}, {{optimal_iff_rootless}}). The theta series of class i is Θ<sub>Λ</sub> + r<sub>i</sub>(1)·Δ, with r<sub>i</sub>(1) its number of roots ({{thetaForm_eq}}), and it equals Leech’s exactly when the packing is optimal ({{thetaForm_eq_leech_iff_optimal}}). Reading off q²: r(2) + 24·r(1) = 196560 in every class ({{kissingNumber_eq_shells}}). Every root costs 24 vectors of norm 4. For the lattices made from binary codes the count is a property of the code, 2256 + 1024A₄ + 256A₈ with A₈ + 4A₄ = 759 ({{kissingNumber_eq_code}}, {{octads_add_four_tetrads}}), and none of them is optimal ({{latA_not_optimal}}).</p>
+  <p>Leech is also three copies of E₈ glued ({{theta_leechT}}); with a hyperbolic plane added, E₈³ ⊕ U ≅ Λ ⊕ U ({{e8cube_leech}}), and Leech and N(A₁²⁴) become one lattice at rank 26 ({{leech_one_lattice}}).</p>
+</section>
+<div class="fig"><div class="chart"><h4>The 24 Niemeier lattices and their contacts</h4><div class="cap">Bar: the number of roots r(1) = 24h, which is the contact number of its packing; Leech has no roots and 196560 contacts. Hover for h and r(2) = 196560 − 24·r(1). Root systems read from the tree’s RootSys files; logarithmic scale</div><div id="c-nie"></div></div></div>
+
+<section class="story" id="ranks">
+  <h2>Ranks 8, 16 and 32</h2>
+  <p>The port’s theta machinery, copied by the tree to other ranks, classifies more. The rank of an even unimodular lattice is a multiple of 8, from (ST)³ = 1 acting on its theta series ({{dvd_eight_of_theta}}). In rank 8 there is only E₈ ({{mordellRank8}}). In rank 16 there are exactly two, E₈ ⊕ E₈ and D₁₆⁺ ({{wittRank16}}), and with a hyperbolic plane they are one lattice at rank 18 ({{e8e8_d16_rank18}}). In rank 32 a rootless one has the theta series of Barnes–Wall and 146880 minimal vectors ({{rootless32}}).</p>
+  <p>On the two lattices of rank 16, Kneser’s walk at a prime p has the gap 691·t(p), with eigenvector (405, −286) ({{massGap_691}}): a geometric classification turned into a Hecke eigenvalue, with 691 and Ramanujan’s τ.</p>
+</section>
+
 <section class="story" id="temp">
   <h2>A temperature</h2>
   <p>A lattice L gives a partition function. Put a state at every vector x with energy ½‖x‖², weight it by e<sup>−πβ‖x‖²</sup> and sum: Ẑ<sub>L</sub>(β). This is the spinless partition function of the twin bootstrap problem at c = rank/2, read with L as the lattice of charges, and for an even unimodular lattice it obeys the crossing law Ẑ(1/β) = β<sup>c</sup> Ẑ(β), the theta function’s inversion. (The reading fixes the lattice, not one theory: theories with isometric charge lattices share Ẑ.) The lowest excited state sits at Δ = ½ min ‖x‖². Ask how high it can be. The density bounds answer: Δ ≤ 1 at c = 4 and Δ ≤ 2 at c = 12 ({{twin_gap_four}}, {{twin_gap_twelve}}), and only E₈ and Leech reach the bound ({{twin_extremal_four}}, {{twin_extremal_twelve}}).</p>
   <p>The same sum says which lattice is coldest. At low temperature, large β, Ẑ<sub>L</sub> − 1 is ruled by the shortest vectors. Every lattice of covolume 1 in ℝ²⁴ other than Leech has, from some β on, a larger sum than Leech, and Leech is the only lattice of which that cannot be said ({{leech_coldest_iff}}); E₈ in ℝ⁸ the same ({{e8_coldest_iff}}). The tree’s throat, the Gaussian sum with the dilation e<sup>2a</sup> + e<sup>2b</sup>, is this same Ẑ, so at large dilation the Leech throat lies below every other ({{leech_throat_cold_iff}}).</p>
+  <p>Over the whole genus: summed over any even unimodular lattice in ℝ²⁴, the throat is minimal exactly when the lattice has no roots ({{lat_throat_minimal_iff_rootless}}), so exactly at Leech, which is exactly when the packing is optimal ({{conway_leech}}, {{throat_minimal_iff_optimal}}). The mass-weighted mean over the 24 lattices is the Eisenstein series ({{siegel_weil_theta}}), and Leech lies (65520/691)Δ below it ({{leech_lt_mass}}).</p>
   <p>Below, β<sup>c/2</sup> Ẑ(β) for E₈ (c = 4) and Leech (c = 12): the crossing law makes each curve symmetric about β = 1 ({{twinZ_e8_crossing}}, {{twinZ_leech_crossing}}). On the right, Ẑ − 1 at low temperature for Leech and for E₈³, the rank-24 lattice with roots: Leech lies below.</p>
 </section>
 <div class="fig two"><div class="chart"><h4>β<sup>c/2</sup> Ẑ(β), symmetric under β ↦ 1/β</h4><div class="cap">Blue: E₈, c = 4. Orange: Leech, c = 12. Logarithmic in both axes</div><div id="c-twin"></div></div><div class="chart"><h4>Ẑ(β) − 1 at low temperature</h4><div class="cap">Orange: Leech, first term 196560 e<sup>−4πβ</sup>. Grey: E₈³, first term 720 e<sup>−2πβ</sup>. Logarithmic in Ẑ − 1</div><div id="c-cold"></div></div></div>
@@ -132,6 +236,22 @@ BODY = N.STORY + r'''
 </section>
 <div class="fig"><div class="chart"><h4>The coefficients of the two eigenforms of weight 24, a(m)/m<sup>11.5</sup></h4><div class="cap">Blue: f₊. Orange: f₋. The grey bar between them is the coefficient of Δ². Shaded: m &lt; 50, where d₂(m) ≠ 0 is a theorem; beyond, computed here</div><div id="c-eigen"></div></div><div class="kv" id="ekv" style="max-width:640px;margin-top:10px"></div></div>
 
+<section class="story" id="readings">
+  <h2>Readings: colour, flux, holes</h2>
+  <p class="not"><b>What follows is reading.</b> Each paragraph names what is proved, then what the tree reads into it. The readings are the author’s, and the files mark them as readings or claims.</p>
+  <p><b>Colour flux.</b> E₈ is four copies of A₂ glued by the tetracode ({{e8_glue}}), and the glue is the part of the centre of SU(3)⁴ that cannot be seen ({{centre_invisible}}). Each root carries four colour charges. The roots whose charges are a nonzero word of the tetracode are, one for one, the choices of a colour state, one of 1, 3 or 3̄, in each slot ({{roots_states}}). So 240 = 4·6 + 8·27 ({{kissingNumber_eight_eq_colour_states}}; the thesis’s other two counts, D₄ + D₄ and A₄ + A₄, are {{kissingNumber_eight_eq_gluing_counts}}), and the 240 balls that touch one ball of the densest packing in dimension 8 are these states ({{e8Lattice_norm_sqrt_two_ncard_eq_colour_states}}). <i>Reading:</i> the contacts of the densest 8-dimensional packing are the states of four SU(3) fluxes. The picture sorts the 240 roots by their charges with the formula of the Lean.</p>
+</section>
+<div class="fig"><div class="controls"><span class="muted" id="colsay">click a word</span></div><div class="two"><div class="chart"><h4>The 240 roots of E₈ by their four colour charges</h4><div class="cap">The nine words of the tetracode, w₂ = w₀ + w₁, w₃ = w₀ + 2w₁ (mod 3). Grey: no flux. Red: 3. Blue: 3̄. The number is how many roots carry that word</div><div id="c-col"></div></div><div class="card"><div class="kv" id="colkv"></div></div></div></div>
+<section class="story">
+  <p><b>The walls of a de Sitter vacuum.</b> In the vacuum of De Luca, Silverstein and Torroba the lattice of walls is E₈ ⊕ U ({{split_gram}}), its four fluxes are roots of that E₈ ({{fluxes_in_E8}}), the fractional period −1/3 of the wall is the norm of the A₂ part of an E₈ root, modulo 1 ({{wall_period_eq_glue}}), and the fluxes are octavians ({{flux_octavians}}). The colour centre and the wall’s clock and shift share one cube root of unity ({{clock_shift_centre}}), and the vacuum’s flux is the Eisenstein unit ({{castQ_fluxOmega}}). <i>Reading:</i> real roots are fluxes and null roots branes (Brown, Ganor and Helfgott, credited in the file); that positive Λ is the critical line is a claim.</p>
+  <p><b>Four cubes.</b> Four SU(2) cube fluxes at a face obey the corner rule of four glued E₈ ({{four_cubes_glue}}). <i>Claim:</i> the tower of glued E₈ is Barnes–Wall and is the flux lattice of four-dimensional Yang–Mills; that the tower is Barnes–Wall is not proved.</p>
+  <p><b>The rungs as holes.</b> The rungs D = 8, 16 and 24, the ranks of E₈, of the two lattices of rank 16 and of the Niemeier lattices, read as Kerr holes with mass D/4 and spin √(D − 1)/2: inner horizon ½ and outer horizons 7/2, 15/2, 23/2 ({{state_horizons}}), surface gravities 3/28, 7/120, 11/276 ({{state_kappa}}), entropies 14π, 60π, 138π ({{state_entropy}}), Hawking–Page temperatures 9/2, 129/8, 2049/32 ({{state_temperature}}). Rung 8 is E₈’s Epstein zeta ({{rung_eight_is_E8}}), and the Myers–Perry holes in 8, 16, 24, 32 dimensions have 3, 7, 11, 15 planes of rotation ({{spin_vertex_myersPerry}}). <i>Reading:</i> the lattice is the hole. The theorems are identities of the rung’s quadratic, and the disclaimer of Rung 8 applies: no theorem relates the temperature of the partition function to a Hawking temperature.</p>
+  <p><b>Crystals and the hand of a universe.</b> For a spinning hole, M⁴ − M²a² + a⁴ is the theta series of E₈ at the hole’s own time and scale ({{hole_is_four_crystals}}); every even unimodular lattice of rank 24 weighs the handedness Im(F³)² by its roots, and Leech gives the least weight, 7/12 ({{leech_sees_hand}}). The files say themselves that they give no mechanism.</p>
+  <p><b>Rank 16 and strings.</b> The gap 691·t(p) is compared in the tree with the weak mixing angle, with no derivation, and the rank-18 equivalence of E₈ ⊕ E₈ and D₁₆⁺ is read as the two heterotic strings; both are marked as readings.</p>
+  <p><b>Leech as the vacuum.</b> <i>Claim:</i> the roots of a Niemeier lattice are massless charged states, so the 23 lattices with roots are vacua with gauge groups and Leech, with none, is the vacuum. What is proved is the packing side above: only the rootless class is optimal, and the throat is least there.</p>
+  <p><b>What the thesis read, and what is left.</b> The thesis’s Yang–Mills closure read E₈ in dimension 8 and Leech in 24 as a cascade, and its Lean stated those identifications as placeholders (<span class="mono">Prop := True</span>, with <span class="mono">sorry</span>). The port now proves what the placeholders named, and the cascade itself is a named hypothesis of the tree, not a theorem.</p>
+</section>
+
 <section id="open-s">
   <h2>What is proved, and what is not</h2>
   <p class="not"><b>Proved</b>, in Lean, on the three standard axioms: every statement above that carries a theorem’s name, with the hypotheses of its file.</p>
@@ -140,6 +260,8 @@ BODY = N.STORY + r'''
     <li><b>Isotropic and harmonic.</b> The shell statements are proved for the weights ℓ<sub>a</sub><sup>k</sup> with a isotropic. That these span the harmonic polynomials of degree k is classical but not in the tree, so for shells other than the minimal one the moment form of a design is not derived.</li>
     <li><b>Hecke at every prime.</b> f₊ and f₋ are eigenforms of T₂. That they are eigenforms of every T<sub>p</sub> needs T<sub>p</sub> T₂ = T₂ T<sub>p</sub>, which the tree does not prove; so the reading “a₊(p) = a₋(p) exactly when T<sub>p</sub> is scalar on the cusp forms of weight 24” is not stated.</li>
     <li><b>The Leech Mellin bridge</b>, the analogue of rung 8 for c = 12 in the temperature, is not built; the tree has the identity of L-functions instead.</li>
+    <li><b>The double zeros in dimension 24</b> at √(2k), k &gt; 2, and the values of f at √2 and 2 are in the original corpus but not in the port; the port proves the pieces they are made from.</li>
+    <li><b>The flux and hole readings</b> are readings; the theorems under them are what the page names.</li>
     <li><b>What the packing theorems cannot do.</b> The Cohn–Elkies bound is a ceiling on gaps: its dual says a light state must exist. Its tools are abelian, and U(1) passes every test it can pose, so it gives no input to the Yang–Mills mass gap.</li>
   </ul>
   <details class="card"><summary>The theorems on this page</summary><p class="note">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>, or fewer. The words are the ones in the Lean files.</p><table class="thm">__ROWS__</table></details>
@@ -222,7 +344,72 @@ function drawEigen(){ const M = 60, W = 940, H = 340, Xs = m => 46 + (m - .5) / 
   kv('ekv', [['a(2) of f₊, f₋', `540 ± 12√144169 = ${num(SP, 3)}, ${num(SM, 3)}`], ['d₂(2), d₂(3), d₂(4)', `${D2[2]}, ${D2[3]}, ${D2[4]}`], ['1728² d₂(m) against the port’s table, m < 50', tabOk ? 'all 50 agree' : 'disagree'], [`d₂(m) ≠ 0 for 2 ≤ m ≤ ${NN - 1}`, noZero ? 'yes (m ≥ 50 computed here, not a theorem)' : 'no']]);
   $('c-eigen').dataset.ok = tabOk && D2[2] === 1n && D2[3] === -48n && D2[4] === 1080n && G1.every((g, m) => g - G2[m] === 1728n * D2[m]) && G1[1] === 1n && G2[1] === 1n && 1032n * G1[4] + 696n * G2[4] === 1728n * 12080128n && 1032n * G1[2] + 696n * G2[2] === 0n && Math.abs((SP - SM) - 24 * R144) < 1e-9 && E43.every((e, n) => e - E62[n] === 1728n * TAU[n]); }
 
-drawLP(); drawTwin(); drawShell(); drawEigen();
+// ---------- dimension 8: Viazovska's g from the port's integral formulas ----------
+const QK = 60, sgD = k => { const s = Array(QK).fill(0); for (let d = 1; d < QK; d++) for (let m = d; m < QK; m += d) s[m] += d ** k; return s; }, dd1 = sgD(1), dd3 = sgD(3), dd5 = sgD(5);
+const sE2 = dd1.map((x, n) => n ? -24 * x : 1), sE4 = dd3.map((x, n) => n ? 240 * x : 1), sE6 = dd5.map((x, n) => n ? -504 * x : 1);
+const smul = (a, b) => { const r = Array(a.length).fill(0); for (let i = 0; i < a.length; i++) if (a[i]) for (let j = 0; i + j < a.length; j++) r[i + j] += a[i] * b[j]; return r; };
+const sinv = a => { const r = Array(a.length).fill(0); r[0] = 1 / a[0]; for (let n = 1; n < a.length; n++){ let s = 0; for (let k = 1; k <= n; k++) s += a[k] * r[n - k]; r[n] = -s / a[0]; } return r; };
+const sPr = Array(QK).fill(0); sPr[0] = 1; for (let n = 1; n < QK; n++) for (let r = 0; r < 24; r++) for (let i = QK - 1; i >= n; i--) sPr[i] -= sPr[i - n];   // ∏(1 − qⁿ)²⁴, Δ = q·∏
+const iPr = sinv(sPr), sX = smul(sE2, sE4).map((x, i) => x - sE6[i]);   // E₂E₄ − E₆ = 720q + …
+const F0 = smul(smul(sX, sX), iPr), F2 = smul(smul(sE4, sX), iPr), F4 = smul(smul(sE4, sE4), iPr);   // φ₀, φ₂′, φ₄′ = Σ F[k] q^(k−1)
+const evq = (S, q, from) => { let s = 0, p = from === 1 ? 1 : q ** (from - 1); for (let k = from; k < S.length; k++){ s += S[k] * p; p *= q; } return s; };
+const PI = Math.PI, PI2 = PI * PI;
+// the integrand of aRadial_eq_another_integral_main: t²φ₀(i/t) − (36/π²)e^{2πt} + (8640/π)t − 18144/π²; for t ≥ 1 through φ₀_S_transform at z = it
+const Ra = t => t >= 1 ? (q => t * t * evq(F0, q, 2) - 12 * t / PI * evq(F2, q, 2) + 36 / PI2 * evq(F4, q, 2))(Math.exp(-2 * PI * t))
+  : t * t * (t > 0 ? evq(F0, Math.exp(-2 * PI / t), 2) : 0) - 36 / PI2 * Math.exp(2 * PI * t) + 8640 / PI * t - 18144 / PI2;
+const RaS = t => (q => t * t * evq(F0, q, 2) - 12 * t / PI * evq(F2, q, 2) + 36 / PI2 * evq(F4, q, 2))(Math.exp(-2 * PI * t)), RaD = t => t * t * evq(F0, Math.exp(-2 * PI / t), 2) - 36 / PI2 * Math.exp(2 * PI * t) + 8640 / PI * t - 18144 / PI2;
+// theta functions at nome r: [H₂, H₃, H₄] = [θ₂⁴, θ₃⁴, θ₄⁴]
+const thH = r => { let a = 0, b = 1, c = 1; for (let n = 0; n < 60; n++){ const e = n ? r ** (n * (n + 1)) : 1; if (e < 1e-300) break; a += e; } for (let n = 1; n < 60; n++){ const e = r ** (n * n); if (e < 1e-300) break; b += 2 * e; c += (n % 2 ? -2 : 2) * e; } return [16 * r * a ** 4, b ** 4, c ** 4]; };
+const RM = 40, rpow = (a, e) => { let r = Array(RM).fill(0); r[0] = 1; for (let i = 0; i < e; i++) r = smul(r, a); return r; };
+const t3 = Array(RM).fill(0), t4 = Array(RM).fill(0), tA = Array(RM).fill(0); t3[0] = t4[0] = 1; for (let n = 1; n * n < RM; n++){ t3[n * n] += 2; t4[n * n] += n % 2 ? -2 : 2; } for (let n = 0; n * (n + 1) < RM; n++) tA[n * (n + 1)] += 1;
+const H3s = rpow(t3, 4), H4s = rpow(t4, 4), SSr = smul(H3s.map((x, i) => x + H4s[i]), sinv(rpow(tA, 8)));   // (H₃ + H₄)/A², H₂ = 16 r A: 2 + 32 r² + …
+// the integrand of bRadial_eq_another_integral_main: ψ_I(it) − 144 − e^{2πt}, ψ_I = 128((H₃ + H₄)/H₂² + (H₄ − H₂)/H₃²) (ψI_eq)
+const RbS = t => { const r = Math.exp(-PI * t), [h2, h3, h4] = thH(r); let s = 0, p = r * r; for (let k = 4; k < RM; k++){ s += SSr[k] * p; p *= r; } return s / 2 + 128 * (h4 - h2) / (h3 * h3) - 128; };
+const RbD = t => { const [g2, g3, g4] = thH(t > 0 ? Math.exp(-PI / t) : 0); return 128 * t * t * ((g3 + g2) / (g4 * g4) + (g2 - g4) / (g3 * g3)) - 144 - Math.exp(2 * PI * t); };   // H₂(it) = t⁻²H₄(i/t), H₃(it) = t⁻²H₃(i/t), H₄(it) = t⁻²H₂(i/t)
+const Rb = t => t >= 1 ? RbS(t) : RbD(t);
+const TN = 4000, TMAX = 8, TH = TMAX / TN, TG = [...Array(TN + 1)].map((_, i) => i * TH), RA = TG.map(Ra), RB = TG.map(Rb), SWt = TG.map((_, i) => i === 0 || i === TN ? 1 : i % 2 ? 4 : 2);
+const lap = (Rv, u) => { let s = 0; for (let i = 0; i <= TN; i++) s += SWt[i] * Rv[i] * Math.exp(-PI * u * TG[i]); return s * TH / 3; };
+const gPair = u => { const s = Math.sin(PI * u / 2) ** 2, Pa = 36 / (PI ** 3 * (u - 2)) - 8640 / (PI ** 3 * u * u) + 18144 / (PI ** 3 * u) + lap(RA, u), Pb = 144 / (PI * u) + 1 / (PI * (u - 2)) + lap(RB, u); return [-(PI / 2160) * s * Pa - s * Pb / (60 * PI), -(PI / 2160) * s * Pa + s * Pb / (60 * PI)]; };
+function drawMagic(){ const NR = 360, rs = [...Array(NR)].map((_, i) => .004 + 2.996 * i / (NR - 1)), G = rs.map(r => gPair(r * r)), W = 460, H = 300, X = r => 44 + r / 3 * (W - 60), lo = -.12, hi = 1.06, Y = v => 20 + (hi - v) / (hi - lo) * (H - 56);
+  const marks = [Math.SQRT2, 2, Math.sqrt(6), Math.sqrt(8)], ax = '<g class="ax">' + [0, .5, 1].map(v => `<line x1="44" x2="${W - 16}" y1="${Y(v)}" y2="${Y(v)}"/><text x="38" y="${Y(v) + 4}" text-anchor="end">${num(v)}</text>`).join('') + '</g>' + [0, 1, 2, 3].map(r => txt(X(r), H - 16, r, 'text-anchor="middle"')).join('') + marks.map(r => `<line x1="${X(r)}" x2="${X(r)}" y1="${Y(0) - 5}" y2="${Y(0) + 5}" stroke="var(--muted)"/>`).join('');
+  svg('c-magic', W, H, 'Viazovska magic function g and its Fourier transform along a ray', ax + `<path d="${line(rs.map((r, i) => [r, G[i][0]]), X, Y)}" fill="none" stroke="var(--s1)" stroke-width="2.2"/><path d="${line(rs.map((r, i) => [r, G[i][1]]), X, Y)}" fill="none" stroke="var(--s2)" stroke-width="2.2"/>` + txt(X(Math.SQRT2), Y(0) + 18, '√2', 'text-anchor="middle"'));
+  const cb = v => Math.sign(v) * Math.abs(v) ** (1 / 3), zi = rs.map((r, i) => i).filter(i => rs[i] >= 1.3), zm = Math.max(...zi.map(i => Math.max(Math.abs(G[i][0]), Math.abs(G[i][1])))) * 1.1, zc = cb(zm) * 1.05, Xz = r => 44 + (r - 1.3) / 1.7 * (W - 60), Yz = v => H / 2 - 8 - cb(v) / zc * (H / 2 - 30);
+  svg('c-zoom', W, H, 'the magic function past root two, magnified', `<g class="ax"><line x1="44" x2="${W - 16}" y1="${Yz(0)}" y2="${Yz(0)}"/></g>` + marks.map((r, k) => `<line x1="${Xz(r)}" x2="${Xz(r)}" y1="22" y2="${H - 40}" stroke="var(--muted)" stroke-dasharray="3 4"/>` + txt(Xz(r), H - 16, ['√2', '2', '√6', '√8'][k], 'text-anchor="middle"')).join('') + `<path d="${line(zi.map(i => [rs[i], G[i][0]]), Xz, Yz)}" fill="none" stroke="var(--s1)" stroke-width="2.2"/><path d="${line(zi.map(i => [rs[i], G[i][1]]), Xz, Yz)}" fill="none" stroke="var(--s2)" stroke-width="2.2"/>`);
+  const g0 = gPair(1e-6), cont = [Math.abs(RaS(1) - RaD(1)), Math.abs(RbS(1) - RbD(1))], below = rs.map((r, i) => i).filter(i => rs[i] < Math.SQRT2 - .02), after = rs.map((r, i) => i).filter(i => rs[i] > Math.SQRT2 + .02);
+  kv('mkv', [['g(0), ĝ(0)', `${num(g0[0], 6)}, ${num(g0[1], 6)}`], ['g at r = 1.3, 1.5', `${num(gPair(1.69)[0], 5)}, ${gPair(2.25)[0].toExponential(3)}`], ['the two branches at t = 1', `${cont[0].toExponential(1)}, ${cont[1].toExponential(1)}`], ['largest |g| past √2', zm.toExponential(2)]]);
+  $('c-magic').dataset.ok = Math.abs(g0[0] - 1) < 1e-4 && Math.abs(g0[1] - 1) < 1e-4 && below.every(i => G[i][0] > 0) && after.every(i => G[i][0] < 1e-9) && G.every(v => v[1] > -1e-9) && cont[0] < 1e-6 && cont[1] < 1e-6 && Math.abs(RA[TN]) < 1e-6 && Math.abs(RB[TN]) < 1e-6 && Math.abs(F2[1] - 720) < 1e-9 && Math.abs(F4[1] - 504) < 1e-9 && Math.abs(F0[2] - 518400) < 1e-6 && Math.abs(SSr[2] - 32) < 1e-9;
+  $('c-zoom').dataset.ok = [2, 6, 8].every(u => Math.abs(gPair(u + 1e-7)[0]) < 1e-9 && Math.abs(gPair(u + 1e-7)[1]) < 1e-9) && gPair(1.99)[0] > 0 && gPair(2.01)[0] < 0 && gPair(1.99)[1] > 0 && gPair(2.01)[1] > 0; }
+function drawFG(){ const W = 940, H = 280, t0 = .2, t1 = 2, X = t => 50 + (t - t0) / (t1 - t0) * (W - 66), lim = 18 / PI2, Y = v => 20 + (2 - v) / 2 * (H - 56);
+  const FG = t => { const q = Math.exp(-2 * PI * t); let e2 = 0, e4 = 0, e6 = 0, p = 1; for (let n = 0; n < QK; n++){ e2 += sE2[n] * p; e4 += sE4[n] * p; e6 += sE6[n] * p; p *= q; } const [h2, , h4] = thH(Math.exp(-PI * t)); return (e2 * e4 - e6) ** 2 / (h2 ** 3 * (2 * h2 * h2 + 5 * h2 * h4 + 5 * h4 * h4)); };
+  const ts = [...Array(300)].map((_, i) => t0 + (t1 - t0) * i / 299), v = ts.map(FG);
+  svg('c-fg', W, H, 'F over G along the imaginary axis', '<g class="ax">' + [0, .5, 1, 1.5, 2].map(y => `<line x1="50" x2="${W - 16}" y1="${Y(y)}" y2="${Y(y)}"/><text x="44" y="${Y(y) + 4}" text-anchor="end">${num(y)}</text>`).join('') + '</g>' + [.25, .5, 1, 1.5, 2].map(t => txt(X(t), H - 16, num(t), 'text-anchor="middle"')).join('') + txt(W - 8, H - 32, 't', 'text-anchor="end"') + `<line x1="50" x2="${W - 16}" y1="${Y(lim)}" y2="${Y(lim)}" stroke="var(--ink)" stroke-dasharray="6 4"/>` + txt(W - 20, Y(lim) - 6, '18/π²', 'text-anchor="end"') + `<path d="${line(ts.map((t, i) => [t, v[i]]), X, Y)}" fill="none" stroke="var(--s1)" stroke-width="2.4"/>`);
+  $('fgsay').innerHTML = `F/G(0.2i) is within ${(lim - v[0]).toExponential(0)} of 18/π²: near t = 0 the gap closes like e<sup>−2π/t</sup>.`;
+  $('c-fg').dataset.ok = v.every((x, i) => i === 0 || x <= v[i - 1] + 1e-12) && ts.every((t, i) => i === 0 || t < .4 || v[i] < v[i - 1]) && v.every(x => x > 0 && x <= lim + 1e-12) && lim - v[0] < 1e-6 && v[v.length - 1] < .1; }
+
+// ---------- the Niemeier lattices from their root systems ----------
+function drawNie(){ const cox = ([k, n]) => k === 'A' ? n + 1 : k === 'D' ? 2 * n - 2 : {6: 12, 7: 18, 8: 30}[n], nro = ([k, n]) => k === 'A' ? n * (n + 1) : k === 'D' ? 2 * n * (n - 1) : {6: 72, 7: 126, 8: 240}[n], sub = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[d]).join(''), sup = n => String(n).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+  const name = cs => { if (!cs.length) return 'Leech'; const g = []; cs.forEach(c => { const k = c[0] + sub(c[1]), last = g[g.length - 1]; if (last && last[0] === k) last[1]++; else g.push([k, 1]); }); return g.map(([k, m]) => k + (m > 1 ? sup(m) : '')).join(''); };
+  const rows = SPD.N.map((cs, i) => { const hs = [...new Set(cs.map(cox))], r1 = cs.reduce((s, c) => s + nro(c), 0), rank = cs.reduce((s, c) => s + c[1], 0); return {i, nm: name(cs), h: hs[0] || 0, ok: hs.length <= 1 && (!cs.length || rank === 24) && r1 === 24 * (hs[0] || 0), r1, r2: 196560 - 24 * r1, contacts: cs.length ? r1 : 196560}; });
+  const W = 940, H = 340, X = i => 56 + (i + .5) / 24 * (W - 70), L = Math.log10, top = L(250000), bot = L(30), Y = v => 24 + (top - L(v)) / (top - bot) * (H - 90);
+  let s = '<g class="ax">' + [100, 1000, 10000, 100000].map(v => `<line x1="56" x2="${W - 14}" y1="${Y(v)}" y2="${Y(v)}"/><text x="50" y="${Y(v) + 4}" text-anchor="end">10${sup(Math.round(L(v)))}</text>`).join('') + '</g>';
+  rows.forEach(r => { const leech = !r.r1; s += `<rect x="${X(r.i) - 13}" y="${Y(r.contacts)}" width="26" height="${Y(30) - Y(r.contacts)}" rx="3" fill="var(${leech ? '--s2' : '--s1'})" fill-opacity="${r.i === 0 ? 1 : .75}" data-tip="class ${r.i}, ${r.nm}: h = ${r.h || '—'}, roots ${r.r1}, contacts ${r.contacts}, r(2) = ${r.r2}${leech ? ', optimal' : ', density 2⁻¹² of optimal'}"/>` + `<text x="${X(r.i)}" y="${H - 52}" font-size="11" fill="var(--muted)" text-anchor="end" transform="rotate(-55 ${X(r.i)} ${H - 52})">${r.nm}</text>`; });
+  svg('c-nie', W, H, 'roots and norm-4 vectors of the 24 Niemeier lattices', s);
+  const rooted = rows.filter(r => r.r1), mx = Math.max(...rooted.map(r => r.contacts));
+  $('c-nie').dataset.ok = rows.length === 24 && rows.every(r => r.ok) && rooted.length === 23 && mx === 1104 && rows[0].contacts === 1104 && rows[0].nm === 'D₂₄' && rows[23].r1 === 0 && rows.every(r => r.r2 > 0) && rows[22].r1 === 48; }
+
+// ---------- the 240 roots of E₈ by their tetracode charges (RH.ColourGlue.slot_eq) ----------
+let colSel = '1011';
+function drawCol(){ const R = []; for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) for (const a of [2, -2]) for (const b of [2, -2]){ const v = Array(8).fill(0); v[i] = a; v[j] = b; R.push(v); } for (let m = 0; m < 256; m++){ if (pop(m) % 2) continue; R.push([...Array(8)].map((_, i) => m >> i & 1 ? -1 : 1)); }
+  const md3 = x => ((x % 3) + 3) % 3, charge = v => { const a = v[0] + v[1] + v[2], b = v[3] + v[4] + v[5]; return [md3(2 * a), md3(2 * b), md3(2 * (a + b)), md3(2 * a + b)].join(''); };
+  const by = {}; R.forEach(v => { const w = charge(v); (by[w] = by[w] || []).push(v); }); const words = []; for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) words.push([x, y, md3(x + y), md3(x + 2 * y)].join(''));
+  const W = 460, H = 330, hue = ['var(--muted)', 'var(--neg,#e34948)', 'var(--pos,#2a78d6)'], cell = (w, k) => { const cx = 30 + (k % 3) * 140, cy = 20 + Math.floor(k / 3) * 100, on = w === colSel; return `<g data-w="${w}" style="cursor:pointer"><rect x="${cx}" y="${cy}" width="128" height="88" rx="8" fill="var(--panel)" stroke="${on ? 'var(--ink)' : 'var(--line)'}" stroke-width="${on ? 2.5 : 1}"/>` + [...w].map((c, j) => `<circle cx="${cx + 22 + j * 28}" cy="${cy + 28}" r="10" fill="${hue[+c]}"/>`).join('') + `<text x="${cx + 64}" y="${cy + 72}" text-anchor="middle" font-size="20" font-weight="600" fill="var(--ink)">${(by[w] || []).length}</text></g>`; };
+  svg('c-col', W, H, 'the roots of E8 sorted by the tetracode word of their colour charges', words.map(cell).join('')); $('c-col').querySelectorAll('[data-w]').forEach(e => e.addEventListener('click', () => { colSel = e.dataset.w; drawCol(); }));
+  const sel = by[colSel] || [], dimOf = c => c === '0' ? 1 : 3, fl = c => ['1', '3', '3̄'][+c];
+  kv('colkv', [['the word', [...colSel].map(fl).join(' · ')], ['roots with it', sel.length], ['product of the flux dimensions', [...colSel].map(dimOf).reduce((a, b) => a * b, 1)], ['two of them (doubled coordinates)', sel.slice(0, 2).map(v => '(' + v.join(', ') + ')').join('  ')], ['all words', `${(by['0000'] || []).length} + 8 · 27 = ${R.length}`]]);
+  $('colsay').textContent = 'click a word';
+  $('c-col').dataset.ok = R.length === 240 && R.every(v => v.reduce((s, x) => s + x * x, 0) === 8) && Object.keys(by).every(w => words.includes(w)) && (by['0000'] || []).length === 24 && words.filter(w => w !== '0000').every(w => (by[w] || []).length === 27 && [...w].map(dimOf).reduce((a, b) => a * b, 1) === 27); }
+
+drawLP(); drawTwin(); drawShell(); drawEigen(); drawMagic(); drawFG(); drawNie(); drawCol();
 '''
 
 
@@ -232,9 +419,17 @@ def main():
          'Pi.single p.1.1 (if p.1.2.2.1 then 4 else -4) + Pi.single p.1.2.1 (if p.1.2.2.2 then 4 else -4)',
          'if (p.1.1 ᵥ* golayLeech) i = 0 then 0 else if p.1.2 i = 0 then 2 else -2')
     need('Vendor/Whole/Dec18/TurokCmHartnollMp/Weight24.lean', 'def aPlus : ℝ := 540 + 12 * √144169')
+    M8 = 'Vendor/Whole/Dec14/LeechLattice/SP/'
+    need(M8 + 'ModularForms/PhiTransform.lean', 'φ₀ (ModularGroup.S • z) = φ₀ z - (12 * Complex.I) / (π * z) * φ₂\' z\n                             - 36 / (π ^ 2 * z ^ 2) * φ₄\' z')
+    need(M8 + 'ModularForms/EisensteinBase.lean', 'def φ₀ (z : ℍ) := (((E₂ z) * (E₄ z) - (E₆ z)) ^ 2) / (Δ z)', "def φ₂' (z : ℍ) := (E₄ z) * ((E₂ z) * (E₄ z) - (E₆ z)) / (Δ z)", "def φ₄' (z : ℍ) := ((E₄ z) ^ 2) / (Δ z)")
+    need(M8 + 'Dim8/MagicFunction/b/Psi.lean', 'ψI = 128 • ((H₃_MF + H₄_MF) / (H₂_MF ^ 2) + (H₄_MF - H₂_MF) / H₃_MF ^ 2)')
+    need(M8 + 'Dim8/MagicFunction/g/Basic.lean', 'def g : 𝓢(ℝ⁸, ℂ) := ((π * I) / 8640) • a - (I / (240 * π)) • b')
+    need(M8 + 'Dim8/MagicFunction/g/CohnElkies/AnotherIntegral/A/Representation.lean', '((36 : ℂ) / (π ^ (3 : ℕ) * (u - 2)) -\n            (8640 : ℂ) / (π ^ (3 : ℕ) * u ^ (2 : ℕ)) +\n            (18144 : ℂ) / (π ^ (3 : ℕ) * u) +')
+    need(M8 + 'Dim8/MagicFunction/g/CohnElkies/AnotherIntegral/B/AnotherIntegral.lean', '(-4 * (Complex.I : ℂ)) *', '((144 : ℂ) / (π * u) + (1 : ℂ) / (π * (u - 2)) +')
+    need('Vendor/Whole/Dec23/CubeGlue/Tetracode.lean', 'slot 0 v = 2 * (v 0 + v 1 + v 2) ∧ slot 1 v = 2 * (v 3 + v 4 + v 5)\n    ∧ slot 2 v = 2 * (v 0 + v 1 + v 2 + v 3 + v 4 + v 5) ∧ slot 3 v = 2 * (v 0 + v 1 + v 2) + (v 3 + v 4 + v 5)', 'carrier := {w | w 2 = w 0 + w 1 ∧ w 3 = w 0 + 2 * w 1}')
     N.build('spherepacking', 'Sphere packing: the proof in the tree and its joins', CITED, BODY, SCRIPT.replace('__DATA__', json.dumps(data(), separators=(',', ':'))),
-            [('port', 'The proof'), ('sharp', '196560'), ('lattice', 'Lattices'), ('temp', 'A temperature'), ('rung', 'Rung 8'), ('designs', 'Designs'), ('delta', 'Δ² and Lehmer'),
-             ('open-s', 'What is proved')], {})
+            [('port', 'The proof'), ('dim8', 'Dimension 8'), ('dim24', 'Dimension 24'), ('sharp', '196560'), ('bs', 'Bannai–Sloane'), ('lattice', 'Lattices'), ('niemeier', 'Niemeier'),
+             ('ranks', 'Ranks 8, 16, 32'), ('temp', 'A temperature'), ('rung', 'Rung 8'), ('designs', 'Designs'), ('delta', 'Δ² and Lehmer'), ('readings', 'Readings'), ('open-s', 'What is proved')], {})
 
 
 if __name__ == '__main__':
