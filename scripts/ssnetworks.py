@@ -95,3 +95,37 @@ def checked(q):
     assert all(M[i][j] * w[j] == M[j][i] * w[i] for i in r for j in r)
     assert all(f[f[i]] == i and w[f[i]] == w[i] for i in r) and all(M[f[i]][f[j]] == M[i][j] for i in r for j in r)
     return {'q': q, 'j': [[a, b] for a, b in pl], 'd': d, 'B': M, 'w': w, 'fr': f}
+
+
+PHI3 = {(4, 0): 1, (0, 4): 1, (3, 3): -1, (3, 2): 2232, (2, 3): 2232, (3, 1): -1069956, (1, 3): -1069956, (3, 0): 36864000, (0, 3): 36864000, (2, 2): 2587918086,
+        (2, 1): 8900222976000, (1, 2): 8900222976000, (2, 0): 452984832000000, (0, 2): 452984832000000, (1, 1): -770845966336000000, (1, 0): 1855425871872000000000, (0, 1): 1855425871872000000000}
+
+
+def step3(q, places):
+    """The network at the step 3 on the same places: the multiplicities of the roots of Φ₃(j, Y). Every row must come to 4, so no root is elsewhere."""
+    d, mul = _field(q)
+    out = []
+    for j in places:
+        pw = [(1, 0)]
+        for _ in range(3):
+            pw.append(mul(pw[-1], j))
+        pw.append(mul(pw[-1], j))
+        c = [(0, 0)] * 5                                                              # coefficients in Y, constant term first
+        for (a, b), v in PHI3.items():
+            c[b] = ((c[b][0] + v * pw[a][0]) % q, (c[b][1] + v * pw[a][1]) % q)
+        c, row = c[::-1], []
+        for y in places:                                                              # divide out (Y − y) as often as it goes
+            m = 0
+            while len(c) > 1:
+                r, out_c = (0, 0), []
+                for x in c:
+                    r = mul(r, y)
+                    r = ((r[0] + x[0]) % q, (r[1] + x[1]) % q)
+                    out_c.append(r)
+                if out_c[-1] != (0, 0):
+                    break
+                c, m = out_c[:-1], m + 1
+            row.append(m)
+        assert sum(row) == 4, (q, j, row)
+        out.append(row)
+    return out
