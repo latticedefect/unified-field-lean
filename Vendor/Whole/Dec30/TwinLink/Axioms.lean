@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec30.TwinLink.TwinSquare
 import Vendor.Whole.Dec30.TwinLink.TwinTilt
+import Vendor.Whole.Dec30.TwinLink.PentagramTurn
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -21,3 +22,26 @@ import Vendor.Whole.Dec30.TwinLink.TwinTilt
 #print axioms RH.TwinLink.j_phase_rate
 #print axioms RH.TwinLink.twin_first_term_tilt
 #print axioms RH.TwinLink.twin_tilt_eleven
+#print axioms RH.TwinLink.turn_normSq
+#print axioms RH.TwinLink.two_add_re
+#print axioms RH.TwinLink.two_add_imI
+#print axioms RH.TwinLink.two_add_imJ
+#print axioms RH.TwinLink.two_add_imK
+#print axioms RH.TwinLink.quat_turn_normSq
+#print axioms RH.TwinLink.inv_phi
+#print axioms RH.TwinLink.cos_72
+#print axioms RH.TwinLink.pentagon_step
+#print axioms RH.TwinLink.pentagram_step
+#print axioms RH.TwinLink.turns_eleven
+#print axioms RH.TwinLink.icosian_steps_are_turns
+#print axioms RH.TwinLink.fifth_is_turn
+#print axioms RH.TwinLink.square_doubles
+#print axioms RH.TwinLink.fifths_square_even
+#print axioms RH.TwinLink.R_square
+#print axioms RH.TwinLink.R_addInt_two
+#print axioms RH.TwinLink.steps_are_turns
+#print axioms RH.TwinLink.turn_traces_golden
+#print axioms RH.TwinLink.eleven_from_vieta
+#print axioms RH.TwinLink.norm_two_add_fifth
+#print axioms RH.TwinLink.turns_are_norm
+#print axioms RH.TwinLink.pentagram_twin
