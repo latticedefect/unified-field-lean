@@ -73,7 +73,7 @@ SECTIONS = [
         ('brandt.html', 'Which levels map into which', 'picture', 'Five small networks seem to fit into bigger ones. Told as a story: one more step undoes all five, a real map goes from a prime to its multiples, and the primes whose flip moves nothing are the Monster’s.'),
         ('tower.html', 'The tower', 'picture', 'A city with ten roads at every crossing, laid out by an icosahedron. Told as a story: how many routes there are, how light spreads over them, and two ways to forget.'),
         ('towerbench.html', 'The tower’s workbench', 'picture', 'The instruments of November 2026: light on the lattice, the hole of 4 with the matter of each page on it, and the strands that the step at 3 empties.'),
-        ('loops.html', 'Loops: the determinant and its traces', 'picture', 'A determinant over the primes, expanded in loops.'),
+        ('loops.html', 'Loops', 'picture', 'What goes round and what sounds are one thing in two forms. Told as a story, four times: on a network, in the primes and the zeros of ζ, in a field, and on a table with three mirrors.'),
         ('frey3d.html', 'The Frey curve over Spec ℤ', 'picture', 'The curve of a + b = c, one fibre for each prime, with its Frobenius checked against a published table.'),
     ]),
     ('rh', 'The Riemann hypothesis in this tree', 'Proved. OpenAI’s proof of the extended Riemann hypothesis is ported here and closes the project’s own reduction.', [

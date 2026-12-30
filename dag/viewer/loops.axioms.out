@@ -1,0 +1,31 @@
+-- module Theorems/Thm_RH_IharaKM_cycle_expansion.lean 7ed74defccb165e3
+-- module Theorems/Thm_RH_IharaKM_extended_ihara.lean ca7e7052abab04ba
+-- module Theorems/Thm_RH_IharaKM_ihara_bass.lean cc3cc36417f3cb18
+-- module Theorems/Thm_RH_IharaKM_trace_W_pow.lean bf4e127268885e32
+-- module Theorems/Thm_RH_Sections_Ex_loops.lean e9d48934660af9e1
+-- module Theorems/Thm_RH_Sections_eulerDet_eq_det.lean d0ebecdc95e0f1c0
+-- module Theorems/Thm_RH_Sections_logDeriv_eulerDet.lean 7c32beff1d2713bc
+-- module Theorems/Thm_RH_Sections_trace_primeDiag_pow.lean 32f242dff98b99a2
+-- module Theorems/Thm_RH_Thesis_Ramanujan167_ihara_root_on_circle.lean c60be5793636887b
+-- module Theorems/Thm_RH_WalkCounts_det_of_walkCounts167.lean 1db7f6b67fa3b8a0
+-- module Theorems/Thm_RH_WalkCounts_elem167.lean db50caec83a4da57
+-- module Theorems/Thm_RH_WalkCounts_newton_esym.lean 772b5ef21c73e161
+-- module Vendor/P2M/Theorems/Thm_ConnesRZ_explicit_formula.lean 1e1c66cc760990fc
+-- module Vendor/Whole/Dec14/AlphaDigits/AlphaDigits.lean 5cd339528294883b
+-- module Vendor/Whole/Dec24/GravityLaw/ClassicalLimit/TraceAdm.lean 891750a7f407e77c
+'RH.AlphaDigits.sigma_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WalkCounts.newton_esym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WalkCounts.elem167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WalkCounts.det_of_walkCounts167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IharaKM.ihara_bass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IharaKM.cycle_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Ramanujan167.ihara_root_on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Sections.eulerDet_eq_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Sections.trace_primeDiag_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Sections.logDeriv_eulerDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Sections.Ex_loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConnesRZ.explicit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IharaKM.trace_W_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IharaKM.extended_ihara' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.odd_trace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 25325 MB, largest Lean process 5472 MB, 3 s compiling, done
