@@ -6,6 +6,7 @@ import Vendor.Whole.Dec30.FiveProved.Fluid
 import Vendor.Whole.Dec30.FiveProved.OneBalance
 import Vendor.Whole.Dec30.FiveProved.StrongBSDOrder
 import Vendor.Whole.Dec30.FiveProved.SmallBoxEnds
+import Vendor.Whole.Dec30.FiveProved.PerelmanW
 
 #print axioms RH.FiveProved.isForcedSolution_zero_iff
 #print axioms RH.FiveProved.roundThree_ne
@@ -38,3 +39,8 @@ import Vendor.Whole.Dec30.FiveProved.SmallBoxEnds
 #print axioms RH.FiveProved.smallBox_of_szzEnds
 #print axioms RH.FiveProved.smallBox_su3_of_szzEnds
 #print axioms RH.FiveProved.smallBox_ranges_with_szzEnds
+#print axioms RH.FiveProved.blockW_step
+#print axioms RH.FiveProved.purer_iff_mono
+#print axioms RH.FiveProved.purer_iff_excess
+#print axioms RH.FiveProved.blockW_chain_le
+#print axioms RH.FiveProved.defB_chain_le
