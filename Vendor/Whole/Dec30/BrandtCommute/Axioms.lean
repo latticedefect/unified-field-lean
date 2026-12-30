@@ -4,6 +4,7 @@ import Vendor.Whole.Dec30.BrandtCommute.AllPrimes
 import Vendor.Whole.Dec30.BrandtCommute.EveryLevel
 import Vendor.Whole.Dec30.BrandtCommute.CommonEigenform
 import Vendor.Whole.Dec30.BrandtCommute.HeckeField
+import Vendor.Whole.Dec30.BrandtCommute.EigenformEveryLevel
 
 /-! `#print axioms` for `Vendor/Whole/Dec30/BrandtCommute/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -24,3 +25,5 @@ import Vendor.Whole.Dec30.BrandtCommute.HeckeField
 #print axioms RH.BrandtCommute.eigVal_eq
 #print axioms RH.BrandtCommute.eigen_number_field
 #print axioms RH.BrandtCommute.hecke_field_every_level
+#print axioms RH.BrandtCommute.residue_isAlgebraic
+#print axioms RH.BrandtCommute.eigenform_every_level
