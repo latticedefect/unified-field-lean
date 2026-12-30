@@ -14460,3 +14460,15 @@ Tom, on the vacuum's mass `(23 · 29 + 1)/4 = 167`: "wire in to 167 hoels but ca
 **Triviality.** `level_hole` is `pair_hole_horizons` at `(d, N/d)`; `level_hole_between` is the mean inequality with `(d − 1)(N/d − 1) ≥ 0`; `level_holes_trace` is `Σ d + Σ N/d`; `semiprime_holes` is multiplicativity of `σ`; `e8_holes_are_level_holes` reads the tree's genus holes against `σ(p⁶)`. The content is the reading.
 
 **Not here.** Holes of a level for the cusp forms (their traces are the Hecke eigenvalues at `N`, not `σ(N)`); a meaning for 167 beyond `667 = 4 · 167 − 1`.
+
+## 510. 't Hooft's duality does not give `Purer` either: the defect hides in the sector every twist cancels, 2026-12-30
+
+Tom: "Try the duality". Lean: `Vendor/Whole/Dec30/FiveProved/PurerDuality.lean` (`RH.PurerDuality`, 27 theorems printed, standard axioms; built by a builder agent, rebuilt and checked by the main session).
+
+**What was there**, used by name: `tw_box_eq` (`Dec24/CentreFlux/FluxDuality.lean`, the twisted trace is the seam partition function, on the cube); `ze_eq_leaf`, `duality`, `dualityAll` (`Dec29/CentreDuality/Duality.lean`: for SU(2) on `(ℤ/L)⁴` every electric `Z_e` is nonnegative in every slicing); Seth's `YMCentre.Twist.Ze`, `Duality`, `DualityAll`, `dualityAll_of_symm`; `leaf_eq`, `twAt_pos` (FluxThree); `aKernel_nonneg`, `trZ_steps`; `PurerInputs` (`VacCentre`, `VacuumCentre`, `defZ`, `phases`, `not_spectral_twist`); `Known`, `Spectral`, `Box`, `Extensive`.
+
+**What is here.** `Duality Z T`: the twisted functions `T m = Σ χ_m(flux) λⁿ` positive and sums of powers in the sides transverse to the twisted plane (stronger than `tw_box_eq`, which is the cube identity); at every box the 64-twist family is exactly the tree's `DualityAll`. `duality_eight`: the model `p^V + 8q^V` (the confined vacuum, the same in every twisted torus; an octet in the eight electric sectors, the Higgs phase, killed by every twist) satisfies it; `not_duality_phases`: PurerInputs' model does not, so the input is a real constraint. **`known_not_enough_with_duality`**: a fine and a coarse theory with `Known`, `Box`, `Extensive`, `Duality`, `DualityAll`, one vacuum and the centre in both, every twist costing weight, coarse defect `0`, fine defect positive at every box; `not_enough_up_to_eight_ninths`; `defZ_twisted` (every twisted box pure); `purer_mphases_iff`: `Purer ⟺ p_c q_f¹⁶ ≤ q_c p_f¹⁶`.
+
+**What it teaches.** The box defect sits in the octet, the part of the spectrum every character cancels (`Σ_e χ_m(e) = 0`), so a statement about twisted functions cannot see it. Every structural input tried (positivity, symmetry, extensivity, bond moving, one vacuum, the centre, 't Hooft's duality) is a property of one theory; `Purer` is about the step: it must move as much heat per site onto the flux-carrying sector as onto the vacuum, `σ_c ≤ 2⁴σ_f`.
+
+**Not done.** The spectral `Duality` joined to Wilson's lattice at non-cubic sides (the tree's `twistedZ` is on `(ℤ/L)⁴` only).

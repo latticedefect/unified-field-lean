@@ -8273,3 +8273,11 @@ Tom: "wire in to 167 hoels but can't we do all of them?". Join 509 (`RH.TwinLink
 **What it says.** Every way of writing a level `N` as `d · (N/d)` is a black hole of spin `√N/2`, with its horizons at `d/2` and `(N/d)/2` (`level_hole`). All of them lie between the extremal hole and the vacuum, which is the split `1 · N` (`level_hole_between`), and their traces add up to the level's eigenvalue `σ(N)` (`level_holes_trace`). At a prime level the vacuum is the only hole. At `pq` there are two, the vacuum and the prime pair, and `σ(pq) = (1 + pq) + (p + q)` (`semiprime_holes`). The rank-8 genus's four holes are the level `p⁶` (`e8_holes_are_level_holes`).
 
 **What it teaches.** The 167 is one case of this. Every whole number `M` is the vacuum's mass at the level `4M − 1`, and `4 · 167 − 1 = 667 = 23 · 29` (`at_167`). That level has the vacuum, of mass 167, and the pair 23, 29, of mass 13. Together they make `σ(667) = 720`.
+
+### 10.478 The 30th: the duality cannot see the defect
+
+Tom: "Try the duality". Join 510 (`RH.PurerDuality`, 27 theorems, standard axioms).
+
+**What it says.** 't Hooft's duality, added to every earlier input, still does not give `Purer` (`known_not_enough_with_duality`): the witness is the confined vacuum and the Higgs octet, and every twisted box is pure (`defZ_twisted`).
+
+**What it teaches.** The defect lives where every twist cancels; no statement about one theory's twisted functions reaches it. What is left is one inequality about the step: heat onto the flux sector at least as much per site as onto the vacuum.

@@ -16356,3 +16356,4 @@ import Vendor.Whole.Dec30.ThesisCh9.BlockedRunning
 import Vendor.Whole.Dec30.FiveProved.MKSpectral
 import Vendor.Whole.Dec30.FiveProved.PurerInputs
 import Vendor.Whole.Dec30.GoldenLadder.GoldenErrorTerm
+import Vendor.Whole.Dec30.FiveProved.PurerDuality
