@@ -6,7 +6,7 @@ import Mathlib.LinearAlgebra.UnitaryGroup
 # The colour clock turns the golden qubit; what commutes with the step at 2 cannot, and the step split by colour can
 
 Tom, 2026-12-30: "Prove the colour clock is a turn of the golden qubit and no Hecke operator"; then "should be a focus here from the thesis mechanism to the mateh we have
-here on dirac". First of four files.
+here on dirac". First of six files.
 
 **The thesis.** Chapter 10 has two objects on two-dimensional planes. §10.2.2: the step `B₂(167)` split by the colour of the cell it lands on, cut down to the Frobenius-odd plane, makes all 2 by 2 matrices;
 it is proposed as the weak force's algebra. §10.4.4: a link `U` in `U(3)` turns a plane by the angle of `det U`; the colour clock turns with it, the other way round.
@@ -18,15 +18,14 @@ the whole kernel of `B² + B − 1` (`RH.OneRule.certificate`).
 * `XZ_eq_J`: the quarter turn is the product of the qubit's two observables. **`link_turns`**: a link turns the pair (energy `Z`, Galois swap `X`) by twice its angle. `clock_pi`: at half a round the states change sign and the
   pair has come round.
 * **`quarter_turn`**: a quarter turn takes `T₂` to `T₄`; the next one takes it back (`quarter_back`).
-* **`hecke_plane`**: a real matrix on the 15 cells that commutes with `B₂(167)` acts on the plane as `a + bZ`. **`no_hecke_clock`**: so if it acts there as a multiple of a turn, the turn is `1` or `−1`.
+* **`hecke_plane`**: a real matrix on the 15 cells that commutes with `B₂(167)` acts on the plane as `a + bZ`. **`no_hecke_clock`**: so if it acts there as a multiple of a turn, and not as zero, the turn is `1` or `−1`.
 * **`colour_turns`**: with `G` the steps that land on a green cell, `B − 2G + G(B − G)` acts on the plane as the clock's quarter turn.
 
-**What it teaches.** What commutes with the step at 2 reads the energy of the golden pair and cannot turn it. Split the same step by colour and it can: the two places in the thesis, the algebra made by colour and the clock
-of the links, meet in one matrix.
+**What it teaches.** What commutes with the step at 2 reads the energy of the golden pair and cannot turn it. Split the same step by colour and it can: the algebra that colour makes on the plane, §10.2.2, holds the turn that a link makes, §10.4.4.
 
 **Triviality check.** `clock_turns_Z` is a computation with 2 by 2 matrices, true of any such pair, and `XZ = J` is how `X` was defined (`N_eq`). The content is `hecke_plane` and `colour_turns`, which are about the 15 cells. For
 whole matrices `hecke_plane` is `RH.OneRule.golden_commutant`. "Hecke operator" here means: commutes with `B₂(167)`; that the Brandt matrices commute is `Vendor/Whole/Dec30/BrandtCommute`, on class sets, not matched here
-with this literal. `colour_turns` uses of the colouring only that the cells 4 and 6 are green and 7 and 8 are not; the graph has other colourings.
+with this literal. The step and its green part make all 2 by 2 matrices of the plane, so some combination had to be the quarter turn; `colour_turns` is one, written out. It uses of the colouring only that the cells 4 and 6 are green and 7 and 8 are not; the graph has other colourings.
 
 What is not here: a reason for the links to act on this plane at all. That is the thesis's assignment, and it is a definition here too.
 -/
@@ -160,10 +159,15 @@ theorem clock_turns_X (θ : ℝ) : clock θ * gX * clock (-θ) = Real.cos (2 * �
   fin_cases i <;> fin_cases j <;>
     simp [clock, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_two_mul, Real.sin_two_mul] <;> nlinarith [h]
 
-/-- **A link turns the energy and the Galois swap by twice its angle.** -/
+/-- **A link turns the energy towards the Galois swap by twice its angle.** -/
 theorem link_turns (U : Matrix.unitaryGroup (Fin 3) ℂ) : link U * gZ * (link U)ᵀ =
     Real.cos (2 * Complex.arg (U : Matrix (Fin 3) (Fin 3) ℂ).det) • gZ + Real.sin (2 * Complex.arg (U : Matrix (Fin 3) (Fin 3) ℂ).det) • gX := by
   rw [link_eq_clock, clock_transpose, clock_turns_Z]
+
+/-- And the Galois swap towards minus the energy. -/
+theorem link_turns_X (U : Matrix.unitaryGroup (Fin 3) ℂ) : link U * gX * (link U)ᵀ =
+    Real.cos (2 * Complex.arg (U : Matrix (Fin 3) (Fin 3) ℂ).det) • gX - Real.sin (2 * Complex.arg (U : Matrix (Fin 3) (Fin 3) ℂ).det) • gZ := by
+  rw [link_eq_clock, clock_transpose, clock_turns_X]
 
 /-! ## Read on the cells of `B₂(167)` -/
 

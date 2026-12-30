@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec30.ThesisDirac.GoldenDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccDirac
+import Vendor.Whole.Dec30.ThesisDirac.FccField
 
 #print axioms RH.ThesisDirac.ofC_mul
 #print axioms RH.ThesisDirac.ofC_one
@@ -23,6 +24,7 @@ import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 #print axioms RH.ThesisDirac.clock_turns_Z
 #print axioms RH.ThesisDirac.clock_turns_X
 #print axioms RH.ThesisDirac.link_turns
+#print axioms RH.ThesisDirac.link_turns_X
 #print axioms RH.ThesisDirac.flip_plane
 #print axioms RH.ThesisDirac.plane_inj
 #print axioms RH.ThesisDirac.gAr_eq_Z
@@ -82,6 +84,11 @@ import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 #print axioms RH.ThesisDirac.no_hecke_mass_term
 #print axioms RH.ThesisDirac.lap_on_hands
 #print axioms RH.ThesisDirac.wave_masses
+#print axioms RH.ThesisDirac.wave_values
+#print axioms RH.ThesisDirac.gold5_sq
+#print axioms RH.ThesisDirac.gold5_trace
+#print axioms RH.ThesisDirac.gold_alpha
+#print axioms RH.ThesisDirac.two_masses
 #print axioms RH.ThesisDirac.along_eq
 #print axioms RH.ThesisDirac.turn_with_spin
 #print axioms RH.ThesisDirac.turn_against_spin
@@ -110,3 +117,45 @@ import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 #print axioms RH.ThesisDirac.phase_sum_co
 #print axioms RH.ThesisDirac.hop_symbol
 #print axioms RH.ThesisDirac.hop_is_dirac
+#print axioms RH.ThesisDirac.linkHop_flat
+#print axioms RH.ThesisDirac.linkHop_gauge
+#print axioms RH.ThesisDirac.gam_time_herm
+#print axioms RH.ThesisDirac.alpha_eq
+#print axioms RH.ThesisDirac.sig_herm
+#print axioms RH.ThesisDirac.tens_adjoint
+#print axioms RH.ThesisDirac.alpha_herm
+#print axioms RH.ThesisDirac.step_adjoint
+#print axioms RH.ThesisDirac.linkHop_symm
+#print axioms RH.ThesisDirac.carry_comm_iff
+#print axioms RH.ThesisDirac.round_triangle
+#print axioms RH.ThesisDirac.g5_sq
+#print axioms RH.ThesisDirac.g5_time
+#print axioms RH.ThesisDirac.g5_space
+#print axioms RH.ThesisDirac.g5_step
+#print axioms RH.ThesisDirac.linkHop_hand
+#print axioms RH.ThesisDirac.links_keep_hands
+#print axioms RH.ThesisDirac.light_and_colour
+#print axioms RH.ThesisDirac.electron_blind
+#print axioms RH.ThesisDirac.electron_thrice
+#print axioms RH.ThesisDirac.neutral
+#print axioms RH.ThesisDirac.clock_not_light
+#print axioms RH.ThesisDirac.energy_reverses_phase
+#print axioms RH.ThesisDirac.energy_exchanges_charge
+#print axioms RH.ThesisDirac.axes_return_iff
+#print axioms RH.ThesisDirac.step_one
+#print axioms RH.ThesisDirac.step_scale
+#print axioms RH.ThesisDirac.co_sum
+#print axioms RH.ThesisDirac.co_tight
+#print axioms RH.ThesisDirac.step_dir
+#print axioms RH.ThesisDirac.step_total
+#print axioms RH.ThesisDirac.coupling_at
+#print axioms RH.ThesisDirac.minimal_coupling
+#print axioms RH.ThesisDirac.potLink_zero
+#print axioms RH.ThesisDirac.exp_deriv
+#print axioms RH.ThesisDirac.potLink_deriv
+#print axioms RH.ThesisDirac.pot_adjoint
+#print axioms RH.ThesisDirac.potLink_unitary
+#print axioms RH.ThesisDirac.potLink_back
+#print axioms RH.ThesisDirac.quark_in_field
+#print axioms RH.ThesisDirac.potential_split
+#print axioms RH.ThesisDirac.electron_in_field

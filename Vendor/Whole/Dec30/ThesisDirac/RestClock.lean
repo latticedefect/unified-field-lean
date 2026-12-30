@@ -3,15 +3,15 @@ import Vendor.Whole.Dec29.SpinSlip.SeaMixing
 /-!
 # The turn that takes a moving electron to the form at rest, and the rate of its proper time
 
-Tom, 2026-12-30: "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Second of four files.
+Tom, 2026-12-30: "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Second of six files.
 
 **The thesis**, §10.3.2b: a photon has energy and no proper time; matter has a clock at rest, `dτ/dt = mc²/E`. There it is read off a wave packet. Here it is read off Dirac's operator.
 
 **What the tree had**, used by name: Dirac's energy `RH.SpinSlip.ham m p = γ⁰(m + Σ pᵢγⁱ)` with `H² = m² + p²` (`ham_sq`), on the matrices `RH.DiracTwistor.gam`.
 
-* **`proper_time`**: in every state of energy `E`, `E⟨γ⁰⟩ = m⟨1⟩`. **`velocity`**: `E⟨γ⁰γⁱ⟩ = pᵢ⟨1⟩`. **`rate_and_speed`**: so `⟨γ⁰⟩² + Σ⟨γ⁰γⁱ⟩² = ⟨1⟩²`, and **`rate_is_proper_time`**: for `m ≥ 0`, `E > 0`, `⟨γ⁰⟩ = √(1 − v²) ⟨1⟩` with `v` the
+* **`proper_time`**: in every state of energy `E`, `E⟨γ⁰⟩ = m⟨1⟩`. **`velocity`**: `E⟨γ⁰γⁱ⟩ = pᵢ⟨1⟩`. **`rate_and_speed`**: so for `E ≠ 0`, `⟨γ⁰⟩² + Σ⟨γ⁰γⁱ⟩² = ⟨1⟩²`, and **`rate_is_proper_time`**: for `m ≥ 0`, `E > 0`, `⟨γ⁰⟩ = √(1 − v²) ⟨1⟩` with `v` the
   velocity: the rate of proper time.
-* `massless_no_clock`: an electron without mass, in a state of definite energy, has `⟨γ⁰⟩ = 0`.
+* `massless_no_clock`: an electron without mass, in a state of definite energy other than zero, has `⟨γ⁰⟩ = 0`.
 * **`turn_to_rest`**: with the momentum `k` along `n`, the turn with the generator `γ·n` by half the angle whose tangent is `k/m` takes `H` to `E γ⁰`, `E = √(m² + k²)` (Foldy and Wouthuysen's turn, 1950).
 * `exists_state`: there are states of energy `√(m² + p²)` at every mass and momentum.
 

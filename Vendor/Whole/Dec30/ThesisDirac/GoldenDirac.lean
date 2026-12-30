@@ -6,7 +6,7 @@ import Vendor.Whole.Dec27.DefectClimb.QuarkPair
 /-!
 # The golden plane carries Dirac's matrices: what commutes with the step at 2 reads the hand and never exchanges the hands
 
-Tom, 2026-12-30: "dirac"; "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Third of four files.
+Tom, 2026-12-30: "dirac"; "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Third of six files.
 
 **The thesis.** §10.3.3 makes Dirac's matrices from a chirality block times a spin block. §10.1.3 calls the golden pair `{1/φ, −φ}` the electron's chirality pair. §10.3.3 compares it with `γ⁵` after summing the cells over the three
 colours; there it is a projector of rank one and not `σ_z`, and the two "need an explicit map before their physical roles can be identified". Here the comparison is made on the plane itself, without that sum.
@@ -19,14 +19,16 @@ golden qubit; the angle `RH.PhaseIndependence.theta5 = arctan 2`, whose cosine i
   `tilt_never_closes`: no number of these turns comes round.
 * **`flip_reads_hand`**: on the golden plane `T₂ = (√5 γ⁵ − 1)/2`. **`four_is_mirror`**: `T₄ = γ⁰T₂γ⁰`, and `γ⁰` exchanges the hands (`mirror_hand`).
 * **`hecke_on_hands`**: whatever commutes with `B₂(167)` is `a + bγ⁵` there. **`no_hecke_mass_term`**: so if it anticommutes with `γ⁵`, as the term `mγ⁰` of Dirac's energy does, it is zero.
-* **`lap_on_hands`**: the thesis has another mass, `m² ∝ 3 − λ` (§10.3.2b). It is a Hecke operator, `7/2 − (√5/2)γ⁵`: it keeps the hands and gives them different values, `3 + φ` and `3 − φ⁻¹`, whose product is 11 (`wave_masses`).
+* **`lap_on_hands`**: the thesis sets a mass squared in proportion to `3 − λ` (§10.3.2b). That is `7/2 − (√5/2)γ⁵`: it gives the two hands different values, `3 − φ⁻¹` and `3 + φ` (`wave_values`), whose product is 11 (`wave_masses`).
+* **`two_masses`**: a mass term in Dirac's energy anticommutes with the three `γ⁰γᵏ`. No such matrix has `3 − B₂` for its square.
 * **`turn_with_spin`**, **`turn_against_spin`**: the turn of `RestClock.lean` that takes a moving electron to the form at rest is a turn of this plane, by `−θ` for the spin along the motion and by `θ` for the spin against it.
 
 **What it teaches.** With the golden pair read as the two hands, the Hecke operators are the ones that keep the hands apart. The term of Dirac's energy that joins them is not among them. What does exchange the two waves is made by colour:
-the step at 2 split by the colour of the cell (`RH.ThesisDirac.colour_turns`), or a link's phase. And the thesis's two uses of the word mass are two operators: `3 − B₂` keeps the hands, `mγ⁰` joins them.
+the step at 2 split by the colour of the cell (`RH.ThesisDirac.colour_turns`), or a link's phase. And two readings of the thesis exclude each other: that the golden pair is the two hands of one electron, and that its
+mass squared is `3 − B₂`. Dirac's equation asks for one mass on both hands.
 
 **Triviality check.** Two sets of Dirac matrices are always related by a matrix (Pauli). Here it is a turn, but the angle depends on the order and the signs of the basis `gold1`, `gold2`, and any plane with a symmetric block that is not a multiple
-of one would give such a map at an angle of its own. `flip_reads_hand` is `A = (√5 Z − 1)/2`. `no_hecke_mass_term` is that what commutes and anticommutes with an involution is zero. The content is `hecke_on_hands`, about the 15 cells.
+of one would give such a map at an angle of its own. `flip_reads_hand` is `A = (√5 Z − 1)/2`. `no_hecke_mass_term` is that what commutes and anticommutes with an involution is zero. `two_masses` is that the square of such a term has no `γ⁵` in it. The content is `hecke_on_hands`, about the 15 cells.
 **Readings, not theorems**: that the golden pair is the electron's two hands (`gold5` is defined as `Z`); that the plane's index is the thesis's chirality index (its block is on the cells 0 and 1, the golden vectors on 4, 6, 7 and 8); the spin
 factor, which is put in.
 
@@ -259,6 +261,67 @@ theorem wave_masses : (3 - Real.goldenRatio⁻¹) + (3 + Real.goldenRatio) = 7 �
   constructor
   · ring
   · linear_combination (-1 : ℝ) * Real.goldenRatio_sq
+
+/-- They are the values of `3 − B₂` on the two golden waves `(φ, −1)` and `(1, φ)`. -/
+theorem wave_values : ((3 : ℝ) • 1 - gAr) *ᵥ goldVec = (3 - Real.goldenRatio⁻¹) • goldVec ∧
+    ((3 : ℝ) • 1 - gAr) *ᵥ ![1, Real.goldenRatio] = (3 + Real.goldenRatio) • ![1, Real.goldenRatio] := by
+  constructor
+  · rw [Matrix.sub_mulVec, gAr_goldVec, Matrix.smul_mulVec, Matrix.one_mulVec, sub_smul]
+  · have h : gAr *ᵥ ![1, Real.goldenRatio] = -Real.goldenRatio • ![1, Real.goldenRatio] := by
+      rw [gAr_lit]; funext i
+      fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> nlinarith [Real.goldenRatio_sq]
+    rw [Matrix.sub_mulVec, h, Matrix.smul_mulVec, Matrix.one_mulVec, neg_smul, sub_neg_eq_add, add_smul]
+
+theorem gold5_sq : gold5 * gold5 = 1 := by
+  have : toC gZ * toC gZ = 1 := by rw [← toC_mul, Z_sq, toC_one]
+  rw [gold5, tens_mul, this, one_mul, tens_one]
+
+theorem gold5_trace : gold5.trace = 0 := by
+  have h : gZ 0 0 + gZ 1 1 = 0 := by rw [gZ_eq]; simp
+  have h' : (gZ 0 0 : ℂ) + gZ 1 1 = 0 := by exact_mod_cast h
+  simp only [gold5, tens, Matrix.trace, Matrix.diag_apply, Fin.sum_univ_four, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.kronecker_apply]
+  simp [finProdFinEquiv, Fin.divNat, Fin.modNat]
+  linear_combination 2 * h'
+
+theorem gold_alpha (k : Fin 3) : gold 0 * gold k.succ = -tens (toC gZ) (sig k) := by
+  have h : gX * (gZ * gX) = -gZ := by
+    have h1 : gZ * gX = -(gX * gZ) := eq_neg_of_add_eq_zero_left Z_anticomm_X
+    rw [h1, mul_neg, ← Matrix.mul_assoc, X_sq, Matrix.one_mul]
+  show tens (toC gX) 1 * tens (toC (gZ * gX)) (sig k) = _
+  rw [tens_mul, one_mul, ← toC_mul, h]; ext i j; simp [tens]
+
+/-- **The two masses exclude each other.** A mass term in Dirac's energy anticommutes with the three `γ⁰γᵏ` of the motion. No such matrix on the golden plane has the thesis's `3 − B₂` for its square. So with the golden pair as the
+two hands of one electron, its mass squared is not `3 − B₂`. -/
+theorem two_masses {M : Matrix (Fin 4) (Fin 4) ℂ} (hM : ∀ k : Fin 3, M * (gold 0 * gold k.succ) = -(gold 0 * gold k.succ * M)) :
+    M * M ≠ onHands ((3 : ℝ) • 1 - gAr) := by
+  intro h
+  have h3 : gold 0 * gold (0 : Fin 3).succ * (gold 0 * gold (1 : Fin 3).succ) * (gold 0 * gold (2 : Fin 3).succ) = -Complex.I • gold5 := by
+    have hs : sig 0 * sig 1 * sig 2 = Complex.I • 1 := by
+      ext i j; fin_cases i <;> fin_cases j <;> simp [sig, Matrix.mul_apply, Fin.sum_univ_two]
+    have hz : toC gZ * toC gZ * toC gZ = toC gZ := by rw [← toC_mul, Z_sq, toC_one, one_mul]
+    rw [gold_alpha, gold_alpha, gold_alpha, neg_mul_neg, tens_mul, mul_neg, tens_mul, hz, hs, gold5]
+    ext i j; simp [tens]; ring
+  have h5 : M * gold5 = -(gold5 * M) := by
+    have e : M * (-Complex.I • gold5) = -(-Complex.I • gold5 * M) := by
+      rw [← h3]
+      calc M * (gold 0 * gold (0 : Fin 3).succ * (gold 0 * gold (1 : Fin 3).succ) * (gold 0 * gold (2 : Fin 3).succ))
+          = M * (gold 0 * gold (0 : Fin 3).succ) * (gold 0 * gold (1 : Fin 3).succ) * (gold 0 * gold (2 : Fin 3).succ) := by simp only [Matrix.mul_assoc]
+        _ = -(gold 0 * gold (0 : Fin 3).succ * (gold 0 * gold (1 : Fin 3).succ) * (gold 0 * gold (2 : Fin 3).succ) * M) := by
+          rw [hM, neg_mul, Matrix.mul_assoc _ M, hM, mul_neg, neg_neg, Matrix.mul_assoc _ _ (gold 0 * gold (2 : Fin 3).succ), Matrix.mul_assoc _ M, hM]
+          simp only [mul_neg, Matrix.mul_assoc]
+    rw [Matrix.mul_smul, Matrix.smul_mul, ← smul_neg] at e
+    exact smul_right_injective _ (neg_ne_zero.2 Complex.I_ne_zero) e
+  have t0 : (M * M * gold5).trace = 0 := by
+    have : (M * M * gold5).trace = -(M * M * gold5).trace := by
+      calc (M * M * gold5).trace = -(M * (gold5 * M)).trace := by rw [Matrix.mul_assoc, h5, mul_neg, Matrix.trace_neg]
+        _ = -(M * M * gold5).trace := by rw [← Matrix.mul_assoc, Matrix.trace_mul_comm (M * gold5) M, ← Matrix.mul_assoc]
+    linear_combination (1 / 2 : ℂ) * this
+  rw [h, lap_on_hands, Matrix.sub_mul, Matrix.smul_mul, Matrix.smul_mul, Matrix.one_mul, gold5_sq, Matrix.trace_sub, Matrix.trace_smul, Matrix.trace_smul, gold5_trace, Matrix.trace_one,
+    Fintype.card_fin, smul_zero, zero_sub, smul_eq_mul] at t0
+  have hs : ((Real.sqrt 5 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by positivity : Real.sqrt 5 ≠ 0)
+  apply hs
+  push_cast at t0
+  linear_combination (-1 / 2 : ℂ) * t0
 
 /-! ## The turn to rest, on this plane -/
 

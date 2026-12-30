@@ -4,12 +4,12 @@ import Definitions.Def_RH_Lattice_ThermoPacking
 /-!
 # The hop between cells is Dirac's operator
 
-Tom, 2026-12-30: "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Fourth of four files.
+Tom, 2026-12-30: "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Fourth of six files.
 
 **The thesis**, §10.3.1 and §10.3.2: Dirac's operator is not inside a cell, it is the hop between cells, on the face-centred cubic lattice with its 12 neighbours; Wilson's term removes the doubles.
 
 **What the tree had**, used by name: Dirac's energy `RH.SpinSlip.ham`, its square and `energy`; the 12 neighbours `Thermo47.cuboct`. Wilson's operator for a quark with links is
-`RH.QuarkPair.dirac`, on the hypercubic lattice; on this one the search found none.
+`RH.QuarkPair.dirac`, on the hypercubic lattice. On this one the thesis has this Hamiltonian as a formula at each wave vector.
 
 * `hopOp`: a sum over the 12 neighbours and a term at rest, on any field. **`hop_is_dirac`**: on a plane wave it is the tree's `ham` at the momentum `K = (1/8a) Σ_v v sin(a k·v)` and the mass `m + W`,
   `W = (r/8a) Σ_v (1 − cos(a k·v))`. **`fcc_sq`**: so its square is `|K|² + (m + W)²`.
@@ -17,13 +17,14 @@ Tom, 2026-12-30: "should be a focus here from the thesis mechanism to the mateh 
 * `tight`: `Σ_v vᵢvⱼ = 8δᵢⱼ`; from it **`light_cone`**: as the lattice gets fine the energy goes to `√(m² + k²)`, alike in every direction.
 * **`massless_iff`**: for `r > 0` and `m = 0` the energy is zero exactly at `a k = π n` with the three whole numbers all even or all odd. **`one_massless_wave`**: on the face-centred lattice all these are one wave, the constant one. So there is one
   massless electron, of four components.
-* **`zeros_of_hop`**: wherever else the hop's momentum is zero, Wilson's term is `3r/2a` or `2r/a`. So no second electron stays light when the lattice gets fine. Both occur: `extra_point`, at `k = (π/2a)(1, 1, 1)`, and `extra_line`, on a whole
+* **`zeros_of_hop`**: wherever else the hop's momentum is zero, Wilson's term is `3r/2a` or `2r/a`. So for `r ≠ 0` those copies get heavy as the lattice gets fine. Both occur: `extra_point`, at `k = (π/2a)(1, 1, 1)`, and `extra_line`, on a whole
   line through `(π/a, 0, 0)`.
 
 **Triviality check.** `fcc_sq` is the tree's `ham_sq` at another momentum. The content is `hop_is_dirac`, `one_massless_wave` and `zeros_of_hop`. The time is continuous here and the matrices are put in; Wilson's `r` is any positive number,
 so the thesis's `r = 3` is allowed and not selected.
 
-What is not here: links on this lattice, so no light and no colour; the 15 cells of level 167, which are another graph.
+Links on this lattice, light and colour, are in `FccLinks.lean` and `FccField.lean`.
+What is not here: the 15 cells of level 167, which are another graph.
 -/
 
 set_option autoImplicit false
