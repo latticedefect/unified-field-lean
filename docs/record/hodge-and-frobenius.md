@@ -435,3 +435,14 @@ because its kernel is 7-torsion. An endomorphism that anticommutes with an injec
 the FLT tree's trace theorem then gives `#E(𝔽_p) = p + 1` (`natCard_cm7`, `aE_eq_zero`). This holds at every `p ≡ 3, 5, 6 (mod 7)`
 (`aE_eq_zero_of_mod`). So `#X(𝔽_p) = p + 1 − a_p(E)(1 + χ(p) + χ(p)²)` is proved at every prime `p ≢ 1 (mod 7)`, and the named statement
 `KleinTraceIsThreeE` at `p ≡ 1` is all that is left.
+
+**At `p ≡ 1 (mod 7)`, the Klein side is proved and `E` needs only Deuring.** With a character `χ` of order 7, the torus fibres give
+`#X(𝔽_p) = 3 + 7c₀`, where `c_k` counts the `x` with `χ(x)⁴χ(1 − x) = ζᵏ` (`RH.KleinCount.kleinCount_eq_good`). The Jacobi sum
+`J = J(χ⁴, χ) = Σ c_k ζᵏ` equals `J(χ, χ²) = Σ c_k ζ²ᵏ` (the substitution `x ↦ x/(x − 1)`). Since `Φ₇` has degree 6, this forces
+`c₁ = c₂ = c₄` and `c₃ = c₅ = c₆`. `J J̄ = p` then reads `4p = s² + 7b²`, and `#X(𝔽_p) = p + 1 + 3s` (`kleinCount_jacobi`), with no hypothesis.
+
+On the curve side, `E`'s 7-torsion point is `(−9 + 4c², 4√−7 (c² − 2))` with `c = ζ + ζ⁶`. It is rational over `𝔽_p`, so
+`a_p(E) ≡ 2 (mod 7)` (`aE_mod_seven_of_one`). A prime's representation `4p = s² + 7b²` is unique up to sign (`eq_or_eq_neg_of_four_mul`).
+
+So Deuring's theorem for `E` alone, `4p = a_p(E)² + 7b²` (`DeuringE`, named), gives `#X(𝔽_p) = p + 1 − 3 a_p(E)`
+(`kleinTraceIsThreeE_of_deuring`). The sign is fixed by the two order-7 congruences.

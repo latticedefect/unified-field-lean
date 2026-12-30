@@ -11514,3 +11514,60 @@ joined at the statement `TowerLefschetz p` (a point count in `Vendor/Whole/Dec18
 **What it teaches.** The full states push each other about in the field by as much as they feel the empty ones, and in the energy of the whole sea all of that drops out. Only a full state against an empty one is left: the sea answers a field only by what could make a pair.
 
 **Triviality, and what it does not say.** Rayleigh's and Schrödinger's second order, for a group of levels as Kato has it. New in the tree. Checked first by diagonalising a box of 732 states with 107 pairs: `29.53158` at `t = 0.01` against the sum `29.53103`. Still put in: the filled sea as the vacuum, how the strength is read, the field cut to pairs below `2√(m² + P²)`, the order of the limits (field, box, cut), and the value at rest.
+
+## 377. The `E³` statement at `p ≡ 1 (mod 7)` reduced to Deuring for `E` alone: the Klein side by Jacobi sums of order 7, `E` mod 7 by an explicit 7-torsion point, and uniqueness of `4p = s² + 7b²`, 2026-12-29
+
+Tom: "Build A, B, C", "Klein Jacobi side, E mod 7, uniqueness; Deuring for E stays named (~900 lines)".
+`Vendor/Whole/Dec29/KleinCount/{ModSeven, Unique, JacobiCount, JacobiSum, ThreeE}.lean`, `RH.KleinCount`, 27 theorems printed in
+`Axioms.lean` (61 in the folder), all within the standard three, no `sorry`; `lake build`; in `Vendor.lean`. Not checked by a second
+reader.
+
+**Read before building.**
+- Mathlib: `jacobiSum`, `jacobiSum_eq_sum_sdiff`, `jacobiSum_comm`, `jacobiSum_mul_jacobiSum_inv`, `MulChar.exists_mulChar_orderOf`,
+  `MulChar.{pow_apply', pow_apply_coe, inv_apply', inv_apply_eq_inv', ext}`, `IsPrimitiveRoot.{eq_pow_of_pow_eq_one, pow_inj,
+  geom_sum_eq_zero, card_nthRootsFinset}`, `cyclotomic_eq_minpoly_rat`, `minpoly.degree_le_of_ne_zero`.
+- The tree: `RH.OggShtuka.cm7_supersingular`'s identities for `2Q, 3Q, 6Q = −Q` (`seven_*`, `CMReductionSeven.lean`), and
+  `RH.KleinCount.{torus, line, mono, curve_eq_line, kleinCount_eq, chart_card, kleinCount_mod_seven, cm7Count_eq_natCard, aE,
+  KleinTraceIsThreeE}` (joins 366, 370).
+
+**A. Klein, with no hypothesis (`JacobiCount.lean`, `JacobiSum.lean`).**
+- `kleinCount_eq_good`: `#X(𝔽_p) = 3 + 7 · #{x ∉ {0, 1} : χ(x)⁴ χ(1 − x) = 1}` for `χ` of order 7. The torus points map by
+  `x = −y z⁻³` onto these `x`, and each fibre is `{(y₀b³, z₀b) : b⁷ = 1}` (`fiber_card`). Fibres are non-empty because `χ(a) = 1` makes
+  `a` a 7th power (`exists_pow_seven_eq`, through a generator of `𝔽_p^×`).
+- `jacobiSum_eq_inv`: `J(A, B) = A(−1) J(A, (AB)⁻¹)`, by `x ↦ x/(x − 1)`. Hence `J(χ⁴, χ) = J(χ, χ²)`.
+- `lin7`: `1, ζ, …, ζ⁵` are linearly independent over `ℚ`. With `c_k = #{x : χ(x)⁴χ(1 − x) = ζᵏ}`, `Σ c_k ζᵏ = Σ c_k ζ²ᵏ` forces
+  `c₁ = c₂ = c₄` and `c₃ = c₅ = c₆`.
+- `kleinCount_jacobi`: from `J · J(χ⁻⁴, χ⁻¹) = p`, `η + η' = −1`, `ηη' = 2` and `c₀ + 3c₁ + 3c₃ = p − 2`:
+  `#X(𝔽_p) = p + 1 + 3s` with `4p = s² + 7b²`, where `s = 2c₀ − c₁ − c₃` and `b = c₁ − c₃`. At 29, `s = −2` and `b = 4`.
+
+**B. `E` mod 7, with no hypothesis (`ModSeven.lean`).**
+- `kernel_t`, `kernel_y`: the kernel point of the tree's Vélu isogeny is `Q = (−9 + 4c², 4√−7 (c² − 2))`, with `c = ζ + ζ⁶` and
+  `√−7 = 2(ζ + ζ² + ζ⁴) + 1`. Both equations are one `linear_combination` modulo `Φ₇`.
+- `addOrderOf_seven`: `Q` has order 7, from the tree's `seven_*` identities, copied from `cm7_supersingular`.
+- `seven_dvd_card`, `aE_mod_seven_of_one`: for `p ≡ 1 (mod 7)`, `Q ∈ E(𝔽_p)`, so `7 ∣ #E(𝔽_p)` and `a_p(E) ≡ 2 (mod 7)`. This makes
+  `aE_mod_seven` (join 366) unconditional.
+
+**C. Uniqueness (`Unique.lean`).**
+- `eq_or_eq_neg_of_four_mul`: for an odd prime, `4p = s² + 7b² = s'² + 7b'²` gives `s' = ±s`. Parity reduces it to
+  `p = x² + 7y²`. `p` divides `(xx' + 7yy')(xx' − 7yy')`, and Brahmagupta's identity bounds the quotient.
+
+**Named, not proved.** `DeuringE`: `4p = a_p(E)² + 7b²` at every prime `p ≠ 2` split in `ℚ(√−7)` — Deuring's theorem that Frobenius
+lies in `ℤ[(1 + √−7)/2]`. It mentions only `E`. At stdout it holds at all 80 split primes below 1000.
+
+**Assembled (`ThreeE.lean`).** `kleinTraceIsThreeE_of_deuring : DeuringE → KleinTraceIsThreeE`. By uniqueness, `a_p(E) = ±s`. The
+two order-7 facts (`a_p(E) ≡ 2`, and `#X ≡ 3` giving `s ≡ 5`) exclude `+`. So `#X(𝔽_p) = p + 1 − 3 a_p(E)`.
+`kleinCount_formula_of_deuring` gives the trace formula at every prime.
+
+**What it teaches.**
+- **On the Klein side.** The trace of the curve that sits at the second point of Loeffler's genus is a Jacobi sum of order 7. Its
+  value lies in `ℤ[(1 + √−7)/2]` because the Galois orbits of the exponents are the quadratic residues `{1, 2, 4}` and the
+  non-residues `{3, 5, 6}`.
+- **On the curve side.** `E`'s 7-torsion point is defined over the same cyclotomic field.
+- **What is left.** What separates the proved count from `E³` is no longer a statement about both curves. It is the classical fact that
+  `E`'s own Frobenius has complex multiplication. The tree has that fact only at the inert primes (join 370).
+
+**Triviality.**
+- `kleinCount_jacobi` is an existence statement, but `s` is fixed by the count, `s = (#X − p − 1)/3`, and `4p − s²` must be 7 times a
+  square.
+- `DeuringE` does not mention the Klein quartic.
+- `kleinTraceIsThreeE_of_deuring` passes from a statement about `E` alone to one about both curves.

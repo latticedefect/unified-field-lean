@@ -15674,6 +15674,11 @@ import Vendor.Whole.Dec29.LoefflerSU3.Axioms
 import Vendor.Whole.Dec29.KleinCount.Count
 import Vendor.Whole.Dec29.KleinCount.ECubed
 import Vendor.Whole.Dec29.KleinCount.Inert
+import Vendor.Whole.Dec29.KleinCount.ModSeven
+import Vendor.Whole.Dec29.KleinCount.Unique
+import Vendor.Whole.Dec29.KleinCount.JacobiCount
+import Vendor.Whole.Dec29.KleinCount.JacobiSum
+import Vendor.Whole.Dec29.KleinCount.ThreeE
 import Vendor.Whole.Dec29.KleinCount.Axioms
 import Vendor.Whole.Dec29.JacobiThroat.JacobiThroat
 import Vendor.Whole.Dec29.JacobiThroat.Spectral

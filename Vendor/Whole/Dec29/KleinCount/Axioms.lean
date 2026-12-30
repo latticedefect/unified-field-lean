@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec29.KleinCount.Inert
+import Vendor.Whole.Dec29.KleinCount.ThreeE
 
 #print axioms RH.KleinCount.kleinF_one
 #print axioms RH.KleinCount.kleinCount_eq
@@ -33,3 +34,31 @@ import Vendor.Whole.Dec29.KleinCount.Inert
 #print axioms RH.KleinCount.not_isSquare_neg_seven
 #print axioms RH.KleinCount.aE_eq_zero_of_mod
 #print axioms RH.KleinCount.kleinCount_eq_three_aE_of_six
+#print axioms RH.KleinCount.addOrderOf_seven
+#print axioms RH.KleinCount.cyclo_seven
+#print axioms RH.KleinCount.kernel_t
+#print axioms RH.KleinCount.kernel_y
+#print axioms RH.KleinCount.seven_dvd_card
+#print axioms RH.KleinCount.aE_mod_seven_of_one
+#print axioms RH.KleinCount.even_of_four_mul
+#print axioms RH.KleinCount.sq_ne_seven
+#print axioms RH.KleinCount.eq_or_eq_neg_of_dvd
+#print axioms RH.KleinCount.eq_or_eq_neg_of_sq_add_seven
+#print axioms RH.KleinCount.eq_or_eq_neg_of_four_mul
+#print axioms RH.KleinCount.chi_pow_seven
+#print axioms RH.KleinCount.chi_ne_zero
+#print axioms RH.KleinCount.chi_neg_one
+#print axioms RH.KleinCount.chi_neg
+#print axioms RH.KleinCount.chi_inv
+#print axioms RH.KleinCount.exists_pow_seven_eq
+#print axioms RH.KleinCount.exists_primitive_seven
+#print axioms RH.KleinCount.card_seventh_roots
+#print axioms RH.KleinCount.fiber_card
+#print axioms RH.KleinCount.torus_card_eq
+#print axioms RH.KleinCount.kleinCount_eq_good
+#print axioms RH.KleinCount.mulChar_ne_zero
+#print axioms RH.KleinCount.jacobiSum_eq_inv
+#print axioms RH.KleinCount.lin7
+#print axioms RH.KleinCount.kleinCount_jacobi
+#print axioms RH.KleinCount.kleinTraceIsThreeE_of_deuring
+#print axioms RH.KleinCount.kleinCount_formula_of_deuring
