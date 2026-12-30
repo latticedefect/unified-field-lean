@@ -184,6 +184,17 @@ Eisenstein series on the line with `dt/2π`, nothing else. **Open in 2c:** the E
 continuous subspace onto `L²(ℝ₊, dt/π)` (extension from the span by continuity, linear in the profile, surjective by density of
 the `ĥ`), and `Δ` acting as `¼ + t²` there (needs D1's open `hypLap (pseis P) = pseis P.lap`; D2's `hhat_lap` is ready).
 
+**Δ = ¼ + t², Track E2, done** (`WaveSystem/TrackE2/`, 6 modules, 54 theorems, standard axioms; build checked here).
+`pseisS P z = ½ Σ_{(c,d)=1} h(Im z/|cz + d|²)`, the smooth pseudo-Eisenstein series, the cosets `W∞\W` labelled by bottom rows as
+the tree's `eisensteinE` is: no indicator, every point (walls included) sees every coset once; `pseisS_eq_pseis` (generic
+points), `pseisH_ae_pseisS`, `pseisS_smul` (W-invariant everywhere), `eventually_ht_lt`/`local_sum` (locally a finite sum),
+`C2_pseisS`. `lap1_h`: `Δ h(Im z) = (P.lap).h(Im z)`; **`lap_pseisS`**: `ΔΨ_P = Ψ_{P.lap}` at every point (term by term, Δ
+commuting with W, `lap1_W`, `lap1_sum`); `toLp_lap_pseisS`: the class of `ΔΨ_P` is `pseisH P.lap`. Transform side: **`eisT_lap`**
+(`eisT P.lap = (¼ + t²) eisT P`), `hhat_lap_one`, **`plancherel_lap`** (`⟪Ψ_g, ΔΨ_h⟫ = (1/8π) ∫ (¼ + t²) eisT_h conj eisT_g`),
+`inner_lap_symm`, **`inner_lap_ge_norm`** (`Re⟪Ψ_h, ΔΨ_h⟫ ≥ ¼ ‖Ψ_h − constant part‖²`: the spectral gap ¼ off the constants),
+`laplacian_eisenstein_transform` (all of it in one statement), `lap1_iterate_pseisS`, `eisT_iterate`. Not done: C^∞ (C² suffices);
+the closure of Δ from the span to the continuous subspace (with E1's isometry).
+
 **Tracks:** D1 (Opus, `WaveSystem/TrackD1/`): steps 1–3, the automorphic side. D2 (Opus, `WaveSystem/TrackD2/`): the transform's
 basics (holomorphy, decay, inversion, `hhat_lap`) first, then step 4. Step 5 is the assembly, after both.
 
