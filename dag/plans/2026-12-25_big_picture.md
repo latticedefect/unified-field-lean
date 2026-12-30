@@ -7614,3 +7614,9 @@ Tom: "bound the cheapest clog's one-hand defect". Join 409. `RH.HandJoin.handsS_
 `2 · price − |charge| < 2π² − |charge|`.
 
 **What it says.** The defect the hand-over charges is what the price leaves above the charge; small exactly when the charge reaches `2π²`.
+
+### 10.389 The 29th: the infinite place's clock links nearby primes
+
+Tom: "More table waves"; "Fetch more coefficients of your table's waves from LMFDB and rerun the pairs test on them". Join 410, computed, no Lean: 60 rigorous LMFDB table waves, `a(n)` for `n ≤ 1000` (`compute/pair_primes_2026-12-29/`).
+
+**What it says.** A table wave's latitudes at two nearby primes are linked: neighbours give `C₁₁ = −0.12` where a shuffle gives `0`, in 59 of the 60 waves. The link is set by the wave's clock at the infinite place, the trapped beam of rate `t = Im s` that `Kind.shifts (.maass t)` puts there: against the angle `t log(q/p)` that clock turns between the primes, waves of low and high `t` fall on one curve, about `−cos`, and against `h/p` they do not. It fades like `1/√p`, which is why `τ` at 348,513 primes (join 406) looked unlinked: its link sits below `p ≈ 3000`. The finite latitudes feel the infinite place in pairs, not one by one.

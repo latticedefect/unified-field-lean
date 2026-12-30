@@ -315,7 +315,10 @@ multiple of the rapidity `½ log p` whose Gudermannian is the prime's Wick angle
 magic angle (`cm_latitude`, `magic_is_latitude`). A wave of the table has neither; it is tied by the swap of its `L`-function and by Haar's statistics (`sky_turns_haar`). On pairs of primes chosen by a rule, its turns of the sky are as unlinked as two Haar links: for Ramanujan's `τ` at 348,513 primes,
 neighbours, twins and `p, 2p + 1` all give the unlinked values (computed; the yardsticks are `RH.TrappedLight.yardsticks`), while a clock locks them
 (`beam_neighbours`, `beam_offset`). Over all pairs the unlinking comes for nothing (`pairs_unlinked`); over all clocks it comes from the independence of
-the logarithms of the primes (`beams_unlinked`).
+the logarithms of the primes (`beams_unlinked`). At small primes the table's own waves are not quite unlinked: their turns at two nearby primes lean against each other as `−cos` of the angle the wave's
+clock at the infinite place turns between them, `t log(q/p)` with `t = Im s` (`RH.GLnWaves.isEigenform`, `Kind.shifts (.maass t)`), by about `3.5/√p`
+(computed on 60 rigorous LMFDB waves, `p ≤ 1000`; join 410). The infinite place is one more place of trapped light, and the finite latitudes feel it in
+pairs; as `p` grows the lean fades and the Haar independence is what is left.
 
 ## Mass is the turning of the charged part round the Higgs value
 

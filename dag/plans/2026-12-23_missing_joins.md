@@ -12539,3 +12539,23 @@ done. The clog between walls at rest is not treated (its tile is not a torus).
 **What it teaches.** The defect of one hand is the room the price leaves above the charge. For the cheapest clog the price is below `π²`, so its
 defect is below `2π²` less its charge: making it small, which is what the hand-over needs, is the same as the charge's floor, the lower half of
 `price → π²`.
+
+## 410. A table wave's latitudes at nearby primes lean against its own clock at the infinite place, 2026-12-29
+
+Tom: "More table waves", "Fetch more coefficients of your table's waves from LMFDB and rerun the pairs test on them"; "you're hitting it too freuqnecy"; "we have the mcp on the machine". Computed, not proved; no Lean. Numbers in `compute/pair_primes_2026-12-29/` (`tablewaves.py`, `clockturn.py`, `taufade.py`, `results_*.txt`). It goes on from join 406.
+
+**What was there**, used by name. `RH.GLnWaves.isEigenform`, `isMaassForm`, `eigenvalue_eq`: every table wave `HeckeWave ψ s λ` is a level-one Maass eigenform of eigenvalue `¼ + t²`, `t = Im s`, with `a_p = λ_p/√p`. `RH.GLnWaves.Kind.shifts 1 1 (.maass t)` is `{1 + ti, 1 − ti}`, and `shifts_prod`, `completed_eq` give the wave's archimedean factor `Γ_ℝ(u + 1 + ti) Γ_ℝ(u + 1 − ti)`: at the infinite place the wave is the trapped beam of `TrappedWave.wave_trapped`, a clock of rate `t` in `log n`, the clock of `beam_latitude` and `TiePrimes.beam_clock` with `γ = t`. `PairPrimes.yardsticks`, `pairs_unlinked`, `beams_unlinked`.
+
+**Data.** 60 odd level-one Maass forms from the LMFDB's rigorous table (`maass_rigor`, symmetry 1), `t` from `9.5337` to `45.7828`, `a(n)` for `n ≤ 1000` (168 primes), largest rigorous error `8.1·10⁻⁶⁷`, in one query of the LMFDB's public database copy (`mirror_maass.py`). Hecke's relations hold to `8.9·10⁻¹⁶`; `max |a(p)| = 1.9969`.
+
+**In numbers.**
+- Neighbouring primes: `C₁₁ = mean a(p)a(q) = −0.119 ± 0.010` against `+0.012` with each form's primes shuffled; `p, p + 2`: `−0.164 ± 0.022`; `p, p + 4`, `p, p + 6`: `−0.127`, `−0.122`; ten apart and `p, 2p + 1`: within noise of zero. 59 of the 60 forms have a negative sum over neighbours. Across forms (`a(p)` of one wave with `a(q)` of the next): `+0.027 ± 0.010`. The link is inside each wave.
+- **The link is set by the clock at the infinite place.** Split the forms at the median `t`. Binned by the clock's turn between the primes, `Δ = t log(q/p)`, the low-`t` and high-`t` halves agree (`χ² = 4.4` on 13 bins); binned by `h/p`, `t` left out, they disagree (`χ² = 26.0` on 11 bins). Against `Δ`: `−0.16` near `0`, zero near `1.5` to `2`, `+0.03` to `+0.05` at `2` to `4`, `−0.02` to `−0.04` at `4` to `8`, `+0.02` at `8` to `12`: about `−A cos Δ`.
+- **It fades like `1/√p`.** At `Δ < 0.5`, `√p C₁₁ = −5.4 ± 1.0`, `−3.4 ± 0.5`, `−4.0 ± 0.5`, `−3.0 ± 0.4` for `p` in `[2, 150)`, `[150, 350)`, `[350, 600)`, `[600, 1000]`.
+- `τ`, whose archimedean shifts are real (no imaginary clock): neighbours below `3000` are linked the same way (`C₁₁ = −0.31 ± 0.10` for `p` in `[300, 1000)`, `−0.13 ± 0.06` in `[1000, 3000)`); beyond, `√p C₁₁` is within about `±3` of `0` on every range to `5·10⁶`, so the pooled test of join 406 finds `τ` unlinked. No form's one-prime sequence carries a beam of its own rate (the clock detector: `0` of 60): the clock shows in pairs only.
+
+**What it teaches.** The latitudes at the finite primes are not free of the infinite place. Below `p ≈ 10³` a wave's turns at two nearby primes lean against each other as `−cos` of the angle its archimedean clock turns between them, by about `3.5/√p`. The infinite place is one more place of trapped light (`wave_trapped`), and the finite latitudes feel it in pairs, not one by one. As `p` grows the lean fades, and the Haar independence of join 406 is what is left.
+
+**Reading, not shown.** Where the archimedean factor's two `Γ_ℝ` meet, at height `±t` (`shifts_prod`), the analytic conductor of `L(½ + iτ, u)`, about `(1 + |τ − t|)(1 + |τ + t|)`, drops from `t²` to `t`. Fewer zeros stand there, so the prime sum at frequency `±t` is held down, and a hole at `±t` in the spectrum of the prime sequence is, carried back to `log p`, a `−cos(t log(q/p))` link. It would also say why `τ`'s link does not swing. Not checked against the Kuznetsov formula or the literature on Maass murmurations.
+
+**Open.** The law `C(p, q) ≈ −(c/√p) cos(t log(q/p))` as a theorem, and its constant; more forms and larger `p`. The next data comes through the LMFDB connector, not the website (which answers automated clients with a reCAPTCHA) and not a per-form loop.
