@@ -32,6 +32,8 @@ import Vendor.Whole.Dec30.TwinLink.RungCoxeter
 import Vendor.Whole.Dec30.TwinLink.PhaseCoxeter
 import Vendor.Whole.Dec30.TwinLink.KuznetsovTerms
 import Vendor.Whole.Dec30.TwinLink.ChiralChain
+import Vendor.Whole.Dec30.TwinLink.CoxeterStack
+import Vendor.Whole.Dec30.TwinLink.ChiralStack
 import Vendor.Whole.Dec30.TwinLink.Rungs
 import Vendor.Whole.Dec30.TwinLink.PairHole
 import Vendor.Whole.Dec30.TwinLink.PairJoins
@@ -392,3 +394,12 @@ import Vendor.Whole.Dec30.TwinLink.WholeChain
 #print axioms RH.TwinLink.kuznetsov_mirror_blind
 #print axioms RH.TwinLink.ladder_one_hand
 #print axioms RH.TwinLink.chiral_twin_chain
+#print axioms RH.TwinLink.coxeter_three_factors
+#print axioms RH.TwinLink.stack_readings
+#print axioms RH.TwinLink.layer_A_of
+#print axioms RH.TwinLink.layer_B_of
+#print axioms RH.TwinLink.layer_C_of
+#print axioms RH.TwinLink.twin_stack
+#print axioms RH.TwinLink.twin_stack_hand
+#print axioms RH.TwinLink.mirror_stack_pentagram
+#print axioms RH.TwinLink.chiral_stack_chain
