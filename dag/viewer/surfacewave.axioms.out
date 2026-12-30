@@ -3,6 +3,7 @@
 -- module Vendor/Whole/Dec30/WaveSystem/ContinuousSpectrum.lean 58703059ebfc7a1e
 -- module Vendor/Whole/Dec30/WaveSystem/EisensteinLine.lean aa8876c7facb115d
 -- module Vendor/Whole/Dec30/WaveSystem/HalfPoint.lean c5c6b15aa044c40d
+-- module Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean 415adb8eb3b60f7a
 -- module Vendor/Whole/Dec30/WaveSystem/PhiBound.lean 54f3bbe76d526b7c
 -- module Vendor/Whole/Dec30/WaveSystem/Plancherel.lean c810c30c6766bffd
 -- module Vendor/Whole/Dec30/WaveSystem/Resonances.lean 82d1a5b5e254345b
@@ -26,6 +27,10 @@
 -- module Vendor/Whole/Dec30/WaveSystem/TrackG1/Resonance.lean c490235cb2510b90
 -- module Vendor/Whole/Dec30/WaveSystem/TrackG2/Dense.lean 351e35ba4e989519
 -- module Vendor/Whole/Dec30/WaveSystem/TrackG2/DenseIn.lean f72d71565ea2615e
+-- module Vendor/Whole/Dec30/WaveSystem/TrackH1/Check.lean 7590cdf1ff42d5e6
+-- module Vendor/Whole/Dec30/WaveSystem/TrackH1/Eigen.lean f690029d104ceb95
+-- module Vendor/Whole/Dec30/WaveSystem/TrackH2/AtOne.lean 6d2640868af15663
+-- module Vendor/Whole/Dec30/WaveSystem/TrackH2/Gram.lean d0317101cc62c657
 'RH.WaveSystem.TrackA.integral_eisStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.eisCont_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.lap1_eisStar_all' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -68,3 +73,10 @@
 'RH.WaveSystem.surface_isEigen_of_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.surface_resonance_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.surface_vertical_imp_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackH1.isEigen_iff_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackH2.orth_iff_phiT_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackH2.inner_expL_scat_gT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackH1.exists_isEigen_hardy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.surface_modularSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.surface_isEigen_iff_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.surface_rh_iff_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -34,7 +34,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
 | [**Birch and Swinnerton-Dyer**](https://latticedefect.github.io/unified-field-lean/bsd.html) | over ℚ the order of `L(E, s)` at `s = 1` is the rank (OpenAI’s proof, compiled here) | building OpenAI’s proof of the leading coefficient here; other number fields |
 | [**Density functionals**](https://latticedefect.github.io/unified-field-lean/density.html) | the densities at the primes determine a wave, and the rank of a curve is read off them | the size of their truncated product at the centre |
 | [**Hartnoll and Yang**](https://latticedefect.github.io/unified-field-lean/hartnoll.html) | the billiard at a singularity, its quantum waves and their evolution | the classical limit, the continuum of points; Ramanujan’s bound and the zeros for those waves, which follow from constantterm/gln’s theorem, not compiled here |
-| [**The wave on the modular surface**](https://latticedefect.github.io/unified-field-lean/surfacewave.html) | the even sound of the space of lattices taken apart, the wave equation there, the wave group as a plain shift, and the echo `φ(½ + it)` between what comes in and what goes out | the zeros of `ζ` as the tones of what is left (Lax and Phillips) |
+| [**The wave on the modular surface**](https://latticedefect.github.io/unified-field-lean/surfacewave.html) | the even sound of the space of lattices taken apart, the wave equation there, the wave group as a plain shift, the echo `φ(½ + it)` between what comes in and what goes out, and Lax and Phillips' theorem: the tones of what is left are exactly the zeros of `ζ`, halved | the Laplacian as a self-adjoint operator on all of the continuous part; the even cusp forms |
 | [**A pair of primes as a black hole**](https://latticedefect.github.io/unified-field-lean/pairhole.html) | read as a Hecke hole, a pair of primes has its horizons on the primes, past Ramanujan's edge, swapped by the inversion that makes the codes; the codes' holes sit on the edge; Kuznetsov's phase is the hole's distance from extremal; five more readings of the pair | anything about which pairs are prime |
 | [**Boyle and Turok**](https://latticedefect.github.io/unified-field-lean/turok.html) | the classical background of their universe, when its two sheets are twisted, and its entropy with a first law | that the entropy counts states; the quantum theory of its fields |
 | [**Penrose**](https://latticedefect.github.io/unified-field-lean/penrose.html) | theorems about eight of his ideas | that gravity collapses the wavefunction, and that our universe followed another |
@@ -159,9 +159,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    family). On that copy the wave equation `u″ = −(Δ − ¼)u` is solved by a unitary group that carries a profile along the cusp, and keeps its energy
    (`RH.WaveSystem.TrackF1.wave_equation`, `dAlembert`, `energy_norm`). In its energy space the group is a plain shift on a line, in one picture for what comes in along
    the cusp and in another for what goes out, and what comes in goes out changed by the factor `φ(½ + it)`, `φ(s) = ξ(2s − 1)/ξ(2s)`, and by nothing else
-   (`RH.WaveSystem.TrackF2.transRep_wave`, `inRep_inData`, `outRep_inData`). Built from the cusp waves alone, its Lax–Phillips system has every pole of `φ` left of
-   the line, half a zero of `ζ`, as an eigenvalue `s − ½` of its semigroup, dying at `e^{−τ/4}`; that it has no other eigenvalues is open
-   (`RH.WaveSystem.surface_modularSpectrum_mpr`, `surface_resonance_decay`). It is the continuous half of Roelcke and Selberg's theorem, with Lax and Phillips' wave on it.
+   (`RH.WaveSystem.TrackF2.transRep_wave`, `inRep_inData`, `outRep_inData`). Built from the cusp waves alone, its Lax–Phillips system has as eigenvalues exactly
+   `ρ/2 − ½`, one for each nontrivial zero `ρ` of `ζ`, so the Riemann hypothesis is the statement that every mode dies at the one rate `e^{−τ/4}`
+   (`RH.WaveSystem.surface_isEigen_iff_zeta`, `surface_rh_iff_vertical`). It is the continuous half of Roelcke and Selberg's theorem, with Lax and Phillips' wave on it.
 
 ### Minor milestones
 

@@ -27,7 +27,9 @@ CITED = [
     (D + 'TrackF2/Incoming', ['inRep_inData', 'outRep_inData', 'inRep_mem_Dm']), (D + 'TrackF2/Outgoing', ['outRep_outData', 'outRep_mem_Dp']),
     ('Dec30/OpenEnd/Ray', ['ray_zeta', 'two_echoes']), ('Dec30/LatticeHP/LatticeGenerator', ['res_quarter']),
     (D + 'TrackG1/Orth', ['scat_mem_DmL2', 'Dp_orth_Dm']), (D + 'TrackG2/Dense', ['closure_span_outData']), (D + 'TrackG2/DenseIn', ['closure_span_inData']),
-    (D + 'TrackG1/Resonance', ['res_mem_K']), (D + 'Resonances', ['Z_resVec', 'surface_isEigen_of_pole', 'surface_resonance_decay', 'surface_vertical_imp_rh']),
+    (D + 'TrackG1/Resonance', ['res_mem_K']), (D + 'Resonances', ['Z_resVec', 'surface_isEigen_of_pole', 'surface_resonance_decay']),
+    (D + 'TrackH1/Eigen', ['isEigen_iff_orth']), (D + 'TrackH2/Gram', ['orth_iff_phiT_eq_zero']), (D + 'TrackH2/AtOne', ['inner_expL_scat_gT']), (D + 'TrackH1/Check', ['exists_isEigen_hardy']),
+    (D + 'ModularSpectrum', ['surface_modularSpectrum', 'surface_isEigen_iff_zeta', 'surface_rh_iff_vertical']),
 ]
 # the first ten ordinates of the zeros of ζ (Odlyzko's tables); each is checked here and in the page
 GAMMA = [14.134725141734693, 21.022039638771555, 25.010857580145688, 30.424876125859513, 32.935061587739189,
@@ -109,8 +111,8 @@ BODY = N.STORY + r'''
   <h2>Where the zeros are</h2>
   <p>Left of the line the echo has poles. They sit at half the zeros of ζ, at s = ρ/2 (the Lean’s <span class="mono">resEquiv</span>), and since the Riemann hypothesis is proved they all have Re s = ¼ ({{res_quarter}}). Peter Lax and Ralph Phillips read them as tones.</p>
   <p>Their recipe has three steps, and the Lean has done each for the modular surface. Take the waves that leave the horn and the waves that enter it. Each is a closed space, spanned by the bundles moving up or down the horn ({{closure_span_outData}}, {{closure_span_inData}}). The echo never turns an incoming wave into an outgoing one ({{scat_mem_DmL2}}), so the two spaces are at right angles ({{Dp_orth_Dm}}). Take both away and watch what is left, as time runs.</p>
-  <p>For every zero ρ of ζ there is a wave in what is left, the one whose echo would have a pole at 1 − ρ/2, where φ is zero instead ({{res_mem_K}}). The motion only shrinks and turns it, by e<sup>(ρ̄/2 − ½)τ</sup> ({{Z_resVec}}). So every pole s of the echo is a tone s − ½ of the drum ({{surface_isEigen_of_pole}}), and each one dies at exactly e<sup>−τ/4</sup> ({{surface_resonance_decay}}). Had any zero been off the line, its tone would die at another rate: if every tone dies at ¼, that is the Riemann hypothesis ({{surface_vertical_imp_rh}}).</p>
-  <p>What is not proved yet is the other half: that the drum has no tones besides these.</p>
+  <p>For every zero ρ of ζ there is a wave in what is left, the one whose echo would have a pole at 1 − ρ/2, where φ is zero instead ({{res_mem_K}}). The motion only shrinks and turns it, by e<sup>(ρ̄/2 − ½)τ</sup> ({{Z_resVec}}). So every pole s of the echo is a tone s − ½ of the drum ({{surface_isEigen_of_pole}}), and each one dies at exactly e<sup>−τ/4</sup> ({{surface_resonance_decay}}).</p>
+  <p>And the drum has no other tones. On what is left the motion is a shift cut off at one end, so a tone is a single exponential ({{isEigen_iff_orth}}), and it survives exactly where the echo is zero ({{orth_iff_phiT_eq_zero}}). At s = 1 the residue 3/π stays, so the constant wave is not one ({{inner_expL_scat_gT}}). The tones of the modular surface are exactly ρ/2 − ½, one for each zero ρ of ζ ({{surface_modularSpectrum}}, {{surface_isEigen_iff_zeta}}). By Hardy’s theorem there are infinitely many ({{exists_isEigen_hardy}}). And the Riemann hypothesis is the same statement as this: the space of lattices rings down at one rate, e<sup>−τ/4</sup> ({{surface_rh_iff_vertical}}). This is Lax and Phillips’ theorem, for the surface itself, in Lean.</p>
 </section>
 <div class="fig"><div class="chart"><h4>The first six tones, dying away</h4><div class="cap">The real part of e<sup>(s − ½)τ</sup> for the poles s = ¼ + iγ/2 at the first six zeros of ζ, against time τ. The grey band is e<sup>−τ/4</sup>, the same for all of them</div><div id="c-tones"></div></div></div>
 <div class="fig"><div class="chart"><h4>The echo in the plane of s</h4><div class="cap">The line Re s = ½ carries the continuous sound, with |φ| = 1. The pole at s = 1 is the constant wave. The red points are the poles left of the line, at ¼ + iγ/2 for the first ten zeros ½ + iγ of ζ, each checked in this page. Hover a point</div><div id="c-res"></div><p class="note" id="ressay" style="margin:10px 0 0"></p></div></div>
@@ -118,7 +120,6 @@ BODY = N.STORY + r'''
 <section id="open-s">
   <h2>What is still open</h2>
   <ul class="open">
-    <li><b>No other tones.</b> Every pole of the echo is a tone of what is left. That there are no others, so that the tones are exactly the zeros of ζ halved, is the other half of Lax and Phillips’ theorem for the surface.</li>
     <li><b>The Laplacian on all of H<sub>c</sub>.</b> It is proved on a dense family of bundles. Its closure as a self-adjoint operator is not written yet.</li>
     <li><b>The cusp forms.</b> That the Laplacian has only separate tones there, each heard finitely often, is not proved yet.</li>
   </ul>
