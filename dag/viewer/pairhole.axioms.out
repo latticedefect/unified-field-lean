@@ -1,5 +1,6 @@
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/CodeZeta.lean ad89215e73db9df1
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/HeckeHoles.lean 3f8d6a2d6bec46d6
+-- module Vendor/Whole/Dec24/InversionPath/ArithJoin.lean bf92e73d18a293e7
 -- module Vendor/Whole/Dec24/InversionPath/HoleJoin.lean f67776050ab03d5e
 -- module Vendor/Whole/Dec24/InversionPath/TwistJoin.lean bf343c5a78b1644c
 -- module Vendor/Whole/Dec30/TwinLink/CoxeterChain.lean cbda35879514dfa8
@@ -24,6 +25,7 @@
 -- module Vendor/Whole/Dec30/TwinPrime/Pellet.lean 2bb0198efec650bf
 -- module Vendor/Whole/Dec30/TwinPrime/QuadraticCount.lean 09f687a496040873
 -- module Vendor/Whole/Dec30/TwinPrime/QuarticCount.lean 0828836b14db1e1c
+-- module Vendor/Whole/Dec30/TwinPrime/TwinFrey.lean 8b0bc3298630bfad
 -- module Vendor/Whole/Dec30/TwinPrime/TwinPrime.lean 781819e6739619c4
 'RH.HeckeHoles.kerrDelta_hole_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HeckeHoles.hole_no_horizon_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -104,4 +106,11 @@
 'RH.TwinPrime.twin_frey_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinPrime.twin_fricke_not_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinPrime.no_polynomial_character' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8263 MB, largest Lean process 9453 MB, 57 s compiling, done
+'RH.TwinPrime.twinFrey_bad_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.twinFrey_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.two_fricke_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.twinFrey_good_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.twin_pair_past_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InversionPath.frey_is_sheet_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InversionPath.frey_hole_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 7301 MB, largest Lean process 4212 MB, 168 s compiling, done
