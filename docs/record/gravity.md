@@ -969,6 +969,12 @@ In one statement (`curvature_gap`): put the network at 167 in every site of a fi
 Dirac's hop with any weights that are the same both ways. No energy on that plane is nearer to `−½ + h/6` than `2h/(3√5)`, and on four sites round two waves lie exactly that
 far (`curvature_gap_reached`). The gap lies at the momentum `(5 + h)/(2√5)` and not at rest.
 
+The gap stays when Wilson's term is there, at every spacing and with links of any `U(n)` on the bonds, if the term has the sign of the mass (`curvature_gap_in_every_field`); with the
+other sign one spacing and one strength use it up exactly (`curvature_gap_lost`). In four dimensions the network's own Wilson term, `3 − B`, can be the bare mass of the 24-hop kernel on
+the D4 lattice (`oneWilson`). Only the wave that is the same at every place is then massless, and the Ricci flow of the network cannot give it a mass (`light_through_flow`); every other
+wave lies strictly between 0 and `6 = 2r`, where the lattice's extra waves begin (`window_through_flow`, `other_zeros`). At rest the time steps are the zeros of `det(1 − tB + 2t²)`
+(`rest_is_zeta`). These are two uses of the network and not one model.
+
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
 ## Classical theorems first proved in Lean here
