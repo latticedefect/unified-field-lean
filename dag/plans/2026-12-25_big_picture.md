@@ -7300,3 +7300,9 @@ half, has one hand's defect below any `ε` on large blocks. 13 theorems, standar
 
 **What it says.** The clog's price `π²` is the price of one hand: the cheapest clog is a self-dual fractional instanton in the limit. The 461 of the
 thick clog is the two-handed join to the walls; one-handed everywhere is what would bring the string to `π²`.
+
+### 10.357 The 29th: Deligne's bound for `τ`, in two environments
+
+Tom: "Go after Sym¹⁰". `RH.RamanujanTau.ramanujan_tau_of_towerLefschetz`, `deligneBound_of_towerLefschetz` (AxiomWeil side) with `RH.TowerShape.towerLefschetz` (grh side): `|τ(p)| ≤ 2p^{11/2}` at every prime, both halves standard axioms, joined at `TowerLefschetz p` (join 375). The pieces: `Sym^k` of `GL₂` with its trace and charpoly, Weil II's hypothesis for the weight-0 `Sym¹⁰` with nothing assumed, `U ⊂ ℙ²`, and the comparison by independence of exponential sums.
+
+**What it says.** Of τ's eigenvalues only the one with the wrong size could hide, and the tower puts it in odd cohomology of a surface, where Weil II bounds it by `p^{13/2}`. The single Lean statement waits on a name clash between two ports (`reprMap` and others).

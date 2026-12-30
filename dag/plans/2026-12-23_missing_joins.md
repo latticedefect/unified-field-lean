@@ -11467,3 +11467,34 @@ full curvature (`way_ok`), which costs `π²/(2l²)` for each place of the long 
 carries what its crossed face carries, turned by the way round the cell, and the defect of the other hand goes to zero. The two hands of the Dirac
 spinor are the two halves of the plaquette planes, and the clog lives in one of them. On the small twisted torus this is the semiclassical
 mechanism of confinement (fractional instantons, Tanizaki and Ünsal): a dilute gas of one-handed clogs at weight `e^{−π²β}`.
+
+## 375. Deligne's bound for `τ`: Weil II on the surface `{4A³ + 27B² ≠ 0}` and the tower, 2026-12-29
+
+Tom: "Go after Sym¹⁰". Lean: `Vendor/Whole/Dec29/SymPower/` (port-free, in `Vendor.lean`), `Sym10Weil/`, `RamanujanTau/` (`Comparison` port-free
+in `Vendor.lean`; `Deligne` on the AxiomWeil port); standard axioms (`intake/raw/plans_2026-12-27/weil_port/{sympower, sym10weil,
+ramanujantau_comparison, ramanujantau_deligne}_axioms.log`). Route: `dag/plans/2026-12-29_sym10_route.md`.
+
+**In Lean.**
+- **`RH.RamanujanTau.ramanujan_tau_of_towerLefschetz`**: `|τ(p)| ≤ 2p^{11/2}` at every prime `p ≥ 5` from `TowerLefschetz p`;
+  **`deligneBound_of_towerLefschetz`**: `RH.Rank16Holonomy.DeligneBound` (`p = 2, 3` from `deligne_two_three`). The hypothesis is
+  `RH.TowerShape.towerLefschetz` (join 360), proved.
+- **`RH.SymPower`**: `Sym^k` of `GL₂` over any commutative ring as a continuous representation; `trace_symPow` (`h_k(tr, det)`),
+  `charpoly_symPow` (`∏ (X − αⁱβ^{k−i})`), `sym10Weight0 = Sym¹⁰ ⊗ det⁻⁵`.
+- **`RH.Sym10Weil`**: Weil II's hypothesis for `ρ = Sym¹⁰ σ ⊗ det σ⁻⁵` with nothing assumed (`exists_sym10_hasDeligneConclusions`): the
+  Frobenius charpoly is `(X − 1)∏_{j ≤ 5}(X² − s_{2j}(a, q)/qʲ·X + 1)`, rational; unit eigenvalues by Hasse; the ℓ′-adic monodromy as
+  companions through `padicEquiv`. `compactU` (`U ⊂ 𝔸² ⊂ ℙ²`), `topologicalKrullDim_UBase_le`.
+- **`RH.RamanujanTau.gamma_bound`**: if `Σ_{i<5} (−1)ⁱ Σ_{z ∈ Mᵢ} zᴺ = −(pᴺ − 1)(1 + γ₁ᴺ + γ₂ᴺ)` with `‖z‖ ≤ p^{5+i/2}` on `Mᵢ`, then
+  `‖γ₁‖, ‖γ₂‖ ≤ p^{11/2}` (Dedekind's independence of characters).
+
+**The argument.** On `U` the trace formula for `ρ` writes `p^{−5N}·towerSum` as `Σ_{i ≤ 4} (−1)ⁱ Tr(Fᴺ | Hⁱ_c)` (`Hⁱ_c = 0` above `2 dim U`),
+Weil II puts the eigenvalues of `Hⁱ_c` at weight `≤ i`, and the tower writes `towerSum = −(pᴺ − 1)(1 + γ₁ᴺ + γ₂ᴺ)`. If `|γ₂| > p^{11/2}`
+the term `−(pγ₂)ᴺ` has a negative coefficient that no other base cancels, so it lies in an odd degree `i ≤ 3`: `|pγ₂| ≤ p^{13/2}`. No
+`j`-line, no `𝔾_m`-fibration, no vanishing of `H²_c`.
+
+**What is not closed.** The two halves cannot be loaded in one Lean environment: the AxiomWeil port and grh-compact's `Lib` define the
+same root-level names (`reprMap` in `Lib/Cohomology/Etale/Defs.lean` and `StacksFrontier/RingTheory/CompleteLocalRing/Noetherian/LeadingTerm.lean`,
+and at least `IsBalanced`, `IsDerivedComplete`, `baseChangeFunctor`, `cohFunctor`, `exteriorMap`, `fittingIdeal`, `eq_zero_of_forall_pow_dvd`),
+and `TowerShape`'s closure reaches grh-compact through ten tree modules (the Deuring files' `CMTorus` and `FrobeniusCount` imports, among
+others). Renaming the colliding declarations inside grh-compact touches 8 files and rebuilds 411 port modules and 1,541 tree modules; in
+AxiomWeil it would rebuild about 9,300 modules. Until one is done, `DeligneBound` is the composition of two theorems in two environments,
+joined at the statement `TowerLefschetz p` (a point count in `Vendor/Whole/Dec18/TurokCmHartnollMp/TowerCancellation.lean`).
