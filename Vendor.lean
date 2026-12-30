@@ -16225,6 +16225,12 @@ import Vendor.Whole.Dec30.GoldenLadder.Icosians
 import Vendor.Whole.Dec30.GoldenLadder.GoldenPrime
 import Vendor.Whole.Dec30.GoldenLadder.PrimeCount
 import Vendor.Whole.Dec30.GoldenLadder.EverySplit
+import Vendor.Whole.Dec30.SwapGrowth.SwapGrowth
+import Vendor.Whole.Dec30.SwapGrowth.SharpFlat
+import Vendor.Whole.Dec30.SwapGrowth.SharpLaplace
+import Vendor.Whole.Dec30.SwapGrowth.SharpBox
+import Vendor.Whole.Dec30.SwapGrowth.Window
+import Vendor.Whole.Dec30.SwapGrowth.BlockStep
 import Vendor.Whole.Dec30.GoldenLadder.TwoCheck
 import Vendor.Whole.Dec30.GoldenLadder.InertTwo
 import Vendor.Whole.Dec30.GoldenLadder.RungNine

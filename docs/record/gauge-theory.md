@@ -156,6 +156,20 @@ coupling on (`no_uniform_step`). A Monte Carlo from side `2` to side `4` has it 
 coupling, from about `L = 1.6 β^{1/4}` on (a reading of the computed prices). There it is **open**: the bounds here lose a power of `L`, and the
 one bound whose constant does not grow with `L`, the cube bound, is for the box with no flux.
 
+**One step of the grid.** Links taken two by two carry a field of a twist class on the side `2L` to a field of the same class on the side `L` (`RH.SwapGrowth.sign_kept`), and
+in the mean over the sixteen ways to lay the coarse grid the action never rises (`action_falls`). So the price of a clog does not fall when the block doubles, and it is at least
+`π² − K/L^{1/4}` with one `K` for every `L` (`price_mono`, `price_rate`): from `L` on all doublings together raise it by at most that (`later_error`). What the grid takes from
+the clogs at a doubling is bounded; what the fluctuations give them is not proved.
+
+**The long sides double for nothing.** On `M × M × l × l` with one unit of flux through the short square the number of clogs is multiplied by four, up to the fraction
+`e^{−r}` of itself, when both long sides double: for every thickness `l`, every `β ≥ K l¹² (1 + log l)¹⁴` with one `K`, and every
+`M ≥ 240 l (1 + log l)(βl² + r)` (`RH.SwapGrowth.long_doubling2`, on the boxes of `pass_window`). So clogs have a density `κ(l) > 0` on the long sheet (`density_close`), and when all four sides double their number is multiplied by
+`4 κ(2l)/κ(l)` (`full_step`). The growth asks only that `κ(2l) > κ(l)/4` (`thickness_decides`). By hand, light has exactly `1/4`, so the long directions do not tell it from
+gluons and colour can enter only in the thickness. That inequality is **open**; it can hold only once `l` is large for its coupling. By hand the
+place is `l ≈ 1.6 β^{1/4}`, where the turn of a face in a clog is as small as the turn every face makes by itself; the proved boxes reach a multiple of `β^{1/(12+δ)}` for every
+`δ > 0` (`window_power`). A Monte Carlo sees the gain on the far side of that place: with all four sides doubled the number of clogs grows from thickness `3` to `6` by a factor between `2.9` and `1.7` for `β` from `2.4` to
+`3.2`, and from `2` to `4` it stops growing near `β = 2.7` (`compute/tube_swaps.c`; long sides `8`, a measurement and not a proof).
+
 **Clogs make the string.** On a closed block with any four sides, at every coupling, the share of the electric flux string is the mean of `(−1)`
 to the number of clogs on the sheet it sweeps (`RH.ClogString.string_is_parity`), a clog being a sign on all faces over one place. With the
 links held the places are independent coins (`coins`), so the share is at most `tanh(β N₀N₁)` to the area `N₂N₃` of the sheet (`string_area`): the

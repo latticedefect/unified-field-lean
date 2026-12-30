@@ -13121,6 +13121,26 @@ Tom: "I think quantum fluctuations is just resonating across dimensions holonomy
 
 **Not shown.** That Hecke's recursion holds for the tree's `B(2^k)` built from the quaternion order (`RH.CMCorners` builds `B(4)`, `B(8)` and cites Hecke). `Δx Δp ≥ ħ/2` (`[x, p] = iħ` has no finite-dimensional solution). The complex states of the qubit (`Y = −iZX` gives the Bloch ball). That the resonance is quantum fluctuation (Tom's reading).
 
+## 435. Swaps grow fourfold when the two long sides double; what is left of the growth step is the thickness, 2026-12-30
+
+Tom: "if the swap is going on faster then the defect can fall back to the line... there you go mass. the pairs", "its literally like putting something into stable orbit", then "Attack the growth step: Try to prove swaps gain at each doubling once the box is large for its coupling".
+Lean: `Vendor/Whole/Dec30/SwapGrowth/SwapGrowth.lean`, `RH.SwapGrowth`, `#print axioms` on 11 statements, standard, no `sorry`, `lake build`. Not checked by a second reader.
+
+**What was there**, used by name. The clog as two crossed units and its count (`RH.Clog.crossed`, `RH.ClogStep.count`); that no step holds on the cube with one constant for every size (`no_uniform_step`, §364); the torus with one unit of flux through `l × l`, its two electric sectors and the doubling criterion (`RH.TwistedTorus.Zs`, `Zs_spec`, `Box2.scales`, `flux_ratio`, §244, §257); the explicit weak-coupling box (`box_explicit`, `wave_pure`, §262); `RH.ClogString.tanh_cost`. `RH.ColourClimb.charged_climbs` has the fourth power once the share is below `1/15`; here the share starts next to one half, where swaps are rare.
+
+**Proved.** `n(t, a) = ½ log (Z₊/Z₋)` on `t × a × l × l`, the `n` with `tanh n = Z(crossed)/Z(one unit)` (`swaps_eq_artanh`).
+- **`pass_both`**: one `K` such that for `l ≥ 1`, `β ≥ K l⁶⁶` both flux sectors pass, at a length below `128 l²`.
+- **`quadruple`**: from there `|n(2M, 2M) − 4 n(M, M)| ≤ 2^{−2^{j−i}}/26`, `M = 2ʲ`. `swaps_floor`: `n(t, a) ≥ ½ t e^{−2βl²}` at every coupling.
+- **`long_doubling`**, **`long_gain`**, with no hypothesis: for `β ≥ K l⁶⁶` and `M ≥ 512 l² (βl² + r)`, `n(2M, 2M) = (4 ± e^{−r}) n(M, M)`.
+- **`density_close`**, `density_pos`: `n(M, M) = κ(l) M²` up to `2^{−2^{j−i}}/78`, `κ(l) > 0`.
+- **`full_step`**, **`thickness_decides`**: with all four sides doubled the number is multiplied by `4 κ(2l)/κ(l)` in the limit of long sides; it gains exactly when `κ(2l) > κ(l)/4`.
+
+**What it teaches.** The two long directions give their factor four for nothing, and they give it to light as well. By hand, light's flux in a tube `l × l` costs `1/(2βl²)` for each unit of length, so its density falls by exactly four when the tube doubles and the whole step gives `1`. So the step does not ask that swaps get denser as the fabric thickens. It asks that they thin out by less than light does. Colour can enter only there. The expected factor `2^{11/3}` of the whole step (`RH.Clog.doubling`) is `4 · 2^{5/3}`: a density that rises.
+
+**What is open.** `κ(2l) > κ(l)/4`, once `l` is large for `β`. It should fail at a fixed `l` for large `β`, where the price of a swap rises with the thickness (the reason behind `no_uniform_step`; not proved for `κ`). By the computed prices it can start at about `l = 1.6 β^{1/4}`; the boxes that are known to pass stop at a multiple of `β^{1/66}`. Nothing here moves the range `β ≤ 11/25`.
+
+**Triviality.** That `log Tr Tᵗ` is linear for long `t` is what a lowest energy is. The content is one `K` for every `l` and `β`, both long sides at once, and an error that falls faster than a number of the order `e^{−π²β}`.
+
 ## 436. The twin link start to finish: from a table wave to the 144 of shell 55 and Penrose's rhombs, 2026-12-30
 
 Tom: "its a wave weaving between primes, twin primes", "the 144 is twelve pentagram turns times twelve pentagon turns, and 120 units on top give 17,280 points", "connect it all together". Lean: `Vendor/Whole/Dec30/TwinLink/OneChain.lean` (`RH.TwinLink`, 3 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue). It joins joins 410 to 433 of this run.
@@ -13194,6 +13214,28 @@ Tom: "Close the E8 case. Use the port's equality-case lemmas with the dim-8 magi
 
 **What it is not.** Lattices only: that every optimal periodic packing of `ℝ⁸` is a lattice packing is not proved here (the port has that step only in dimension 24, from the distance spectrum).
 
+## 440. The window of proved boxes from `β ≥ K l⁶⁶` to `β ≥ K l¹² (1 + log l)¹⁴`, 2026-12-30
+
+Tom: "Widen the window: Push the proved boxes from β^(1/66) up towards β^(1/4), where gain can start".
+Lean: `Vendor/Whole/Dec30/SwapGrowth/{SharpFlat, SharpLaplace, SharpBox, Window}.lean`, `RH.SwapGrowth`, `#print axioms` on 18 statements, standard, no `sorry`, `lake build`. Not checked by a second reader. It follows join 435.
+
+**What was there**, used by name. The tree gauge, the walk to the tree and the lattice of one site (`RH.TwistedTorus.integral_cut`, `zr`, `zk`, `wk`, `holLow`, `holAve`, `twice_far`), the expansion of the action (`FF_expand`, `fh_sq`), `box_near`, `small_far`, `det_purity`, all of §262. Its `66` is `2 · 33`: the length `64 l²`, and `33 = 4 + 24 + 5` for the walk, the cubic term and the dimension.
+
+**Proved.**
+- **`coercive2`**: `|u − 1|² ≤ C m² (S + G₁)` in place of `m⁴`. The faces of a walk are all different (`path_sum`), so Cauchy–Schwarz charges the root of their number.
+- **`gauss_tail`**: the tail of a Gaussian `q ≥ c|h|²` outside the ball `r` is at most `M e^{−acr²/4}` of it, `M` the number of linear functions that see the norm, by moving the centre (`exp_linear`). The older bound cost `(√(2C/c))ⁿ`.
+- **`laplace_abs`**: Laplace's method for `|f − q| ≤ θq + B|h|⁴/θ`, every `θ` in `(0, 1]`, with a `θ` for each shell. It asks for `β` above `n B/c²`, up to logarithms.
+- **`box_explicit2`**: the twisted box is its weak-coupling limit up to `11ε` for `β ≥ K m¹² (1 + log m)²` (was `K m³³`).
+- `wave_pure2`: the length `30 l (1 + log l)` is enough (was `64 l²`).
+- **`pass_window`**, `pass_later2`: both flux sectors pass for `β ≥ K l¹² (1 + log l)¹⁴`. **`window_power`**: for every `δ > 0`, all `l ≤ c β^{1/(12+δ)}`; `window_thirteenth`: `β ≥ K l¹³`.
+- **`long_doubling2`**, **`full_step2`**: join 435's fourfold gain of the long sides, and the factor `4 κ(2l)/κ(l)` of the whole step, in the whole window with no hypothesis.
+
+**What it teaches** (by hand). Of the `12`, four are the walk to the tree, four the absolute value of a cubic term that has mean zero, and four the volume. The first eight can be removed in principle. The last cannot: the second-order correction to the logarithm of a partition function is of the size `l⁴/β`, so a method that computes a partition function up to a small factor ends at `β^{1/4}`. The gain of the swaps begins at the same place, about `l = 1.6 β^{1/4}`. The turn of one face in a swap is `π/l²` and the turn every face makes by itself is about `1/√β`; they are equal at `l ≈ 1.8 β^{1/4}`. A swap starts to gain where it can no longer be told face by face from the noise.
+
+**What is open.** The stretch from `β^{1/12}` to `β^{1/4}`, and then the crossing. For the crossing one has to compare two partition functions in which the volume cancels, as `κ(2l)/κ(l)` is, and not compute each. Nothing here moves the range `β ≤ 11/25`.
+
+**Triviality.** Dyadic shells, moving the centre of a Gaussian and Cauchy–Schwarz are textbook. The content is that together they serve every box with one `K`.
+
 ## 441. Rung 9 with the inert 2: `600` icosians of norm 2, `2520` of norm 4, the count multiplicative across a split prime, and `120 · 21 · 20²` points on rung 9, 2026-12-30
 
 Tom: "Prove rung 9 with the inert 2". Lean: `Vendor/Whole/Dec30/GoldenLadder/{TwoCheck, InertTwo, RungNine}.lean` (`RH.GoldenLadder`, 24 more names in `Axioms.lean`, all 74 of the folder standard, no `sorry`; built under `scripts/memguard.sh`). Rung 9 is shell `F(18) = 2584` of `E₈` in the golden window; its Lucas number is `L₉ = 76 = 4 · 19`, so it needs the inert prime 2 twice beside the split prime 19 (join 432 had every split prime).
@@ -13225,6 +13267,31 @@ Tom: "link them" (the partition function's temperature and the Kerr and Myers–
 
 **What it is not.** No theorem here relates `β` to the rung's inverse temperature `betaRung 8` or to a Hawking temperature `κ/2π`: rung 8 is both the line `Re w = 2` of this Mellin variable and the fold Kerr hole of mass `8/4`, because both are defined as `D/4`. The reflection `w ↔ 4 − w` (`Λ8_functional`) is on the continuation and is cited. The same bridge for Leech is not built; the tree has no Leech Mellin–Epstein statement.
 
+## 443. The two boxes compared directly: the volume cancels, two ways across fail, and the gain is measured from `l = 3` to `6`, 2026-12-30
+
+Tom: "Compare the boxes: Work on the ratio κ(2l)/κ(l) directly, so the volume cancels; the window stays as is".
+**Status: NEGATIVE for two routes, and a Monte Carlo that supports the open inequality.** No Lean. It follows joins 435 and 440. The open input is still `κ(2l) > κ(l)/4` (`RH.SwapGrowth.thickness_decides`); the range `β ≤ 11/25` does not move.
+
+**The comparison.** Put `X(l, β) = log (κ(l)/κ(2l))`. Then `dX/dβ` is what one swap costs in action in the thick tube beyond the thin one, a difference of two local means in which the volume is gone. The step gains exactly when `X < log 4`. By hand, light has `κ = 1/(4βl²)` and so `X = log 4`, on the line and not on either side.
+
+**Route 1, OpenAI's renormalisation group as a black box: fails.** Read: `YM/RG/History.lean` (`Rep.eval`, `Rep.Lawful`, `History.partition_eq`, `Transfer`). Their blocking is exact and their density is `exp (v · sites − channels − additive) · gas`, so `v` does cancel between two sectors, and their simple groups include `SO(3)`, whose bundles are the flux sectors. But nothing in the interface records the sector of the fine field. A coarse field can show another sector than the fine one at a hot place, at a price `e^{−cβ}` with `c` a number of the coarse lattice, and a swap is `e^{−π²β}`: that error can be larger than what is asked. One would have to carry the sector as a label through their induction, which is work inside their proof.
+
+**Route 2, "thickening never raises the price of a swap" at every coupling: not so on small tubes.** It would give a gain of nearly four. From `l = 2` to `4` the extra price is about `+2.5` as soon as swaps are rare. It could hold only up to a lattice term that falls like `l⁻⁴`.
+
+**Measured** (`compute/tube_swaps.c`, SU(2), long sides `8`, heat bath with over-relaxation; `n = artanh(Z_crossed/Z_one)` by integrating the difference of the mean actions from a coupling where the ratio is 1 within the error; growth `4 n(2l)/n(l)`; errors on its logarithm `0.2` to `0.3`):
+
+| `β` | `2.4` | `2.6` | `2.8` | `3.0` | `3.2` |
+|---|---|---|---|---|---|
+| `l = 2 → 4` | | `1.9` | `0.8` | `0.5` | `0.3` |
+| `l = 3 → 6` | `2.9` | `2.5` | `2.2` | `2.0` | `1.7` |
+
+From `3` to `6` there is a gain at every coupling measured. From `2` to `4` it is lost near `β = 2.7`, where `1.6 β^{1/4} = 2.05` passes `2`. So the by-hand place where the gain starts is about right, and the inequality is seen to hold on the far side of it.
+Limits: one long side, `8`, which is not long against `6`; the count is taken as a density times the area; one run each.
+
+**What it teaches.** The inequality is a statement about a threshold on which light sits exactly. An argument that uses only positivity and convexity, which light has too, can give at best `X ≤ log 4` and never a gain. What has to be used is that the thin tube lets go of the flux at a smaller coupling than the thick one, which is the running.
+
+**What is open.** `X < log 4` for `l ≥ C β^{1/4}`. The way in that is left is one exact blocking step on the tree's own twisted box that keeps the sector, with the error of that step bounded against the swap itself.
+
 ## 444. The thesis's Dirac mechanism, on the tree's Dirac matrices: the step at 2 reads the hand, the step split by colour turns the clock, the hop is Dirac's operator, 2026-12-30
 
 Tom: "Prove the colour clock is a turn of the golden qubit and no Hecke operator", "dirac", "should be a focus here from the thesis mechanism to the mateh we have here on dirac". Source: thesis_final chapter 10, §10.1.3, §10.2.2, §10.3.1 to §10.3.3, §10.4.4. Lean: `Vendor/Whole/Dec30/ThesisDirac/{GoldenClock, RestClock, GoldenDirac, FccDirac}.lean` (`RH.ThesisDirac`), `#print axioms` on 109 theorems (`Axioms.lean`), standard, no `sorry`, `lake build`. An independent reader attacked the four files: no theorem failed, and sixteen of the readings in the headers did; they were corrected, and `hecke_plane`, `colour_turns`, `link_turns`, `rate_and_speed`, `zeros_of_hop`, `hop_parity` and `one_massless_wave` were added to close what the reader found missing. Those additions have not been read a second time.
@@ -13250,6 +13317,26 @@ Tom: "Prove the colour clock is a turn of the golden qubit and no Hecke operator
 **Triviality.** Two sets of Dirac matrices are always related by some matrix (Pauli), and the angle of this one depends on the order and signs of the basis. `flip_reads_hand` is `A = (√5 Z − 1)/2`; `XZ = J` is how `X` was defined; `no_hecke_mass_term` is that what commutes and anticommutes with an involution is zero; `proper_time`, `velocity` and `turn_to_rest` are in the books; `fcc_sq` is `ham_sq` at another momentum. The content is `hecke_plane`, `colour_turns`, `hop_is_dirac` and `zeros_of_hop`.
 
 **Not shown.** That the golden pair is the electron's two hands (a reading: `gold5` is defined as `Z`; the thesis's own chirality block is on the cells 0 and 1). That the links act on this plane (the thesis's assignment, a definition here). The spin factor, which is put in. A mass, or a reason for one. Links on the FCC lattice. The electron's own level, 197 in the thesis. `colour_turns` uses one colouring, and of it only that the cells 4 and 6 have a colour that 7 and 8 have not. The phrase "one power of 2 up is the swap" of join 434 is exact for `T₂` and `T₄`, which the swap exchanges; `T₈ = −√5 Z` is not the swap of `T₄`.
+
+## 445. One exact blocking step on the twisted box: the flux sector is kept, the action never rises, and the price of a swap moves by at most `K/L^{1/4}`, 2026-12-30
+
+Tom: "One blocking step: Build one exact blocking on our own twisted box that keeps the flux sector, then bound its error".
+Lean: `Vendor/Whole/Dec30/SwapGrowth/BlockStep.lean`, `RH.SwapGrowth`, `#print axioms` on 12 statements, standard, no `sorry`, `lake build`. Not checked by a second reader. It follows join 443.
+
+**What was there**, used by name. The clog, its price and its limit (`RH.Clog.line_link_le`, `cost_far`, `RH.ClogLimit.calm`, `cut_bound`, `clog_ceiling`), its weight (`RH.ClogStep.rare`, `count_rate`). December 25 has an exact blocking with signs for the **bond-moved** lattice (`decimation_sign`, `torusS_le_mkStep`), and its note that two bounds from above do not bound a ratio. `RH.ClogLimit.coarse` takes links together on fields with a deck, with a loss `(1 + K/L)⁴`. Not there: a blocking of Wilson's own lattice that keeps one twist class at both sizes, and a rate for the price.
+
+**Proved.** Links taken two by two, from the sites `2y − o`, `o` one of sixteen offsets in `{0, 1}⁴`.
+- **`sign_kept`**: the signs of the four fine faces in a coarse face add to the coarse sign, for every twist class and every offset. The same class `n` on the sides `2L` and `L`.
+- `blk_haar`, **`blocked_exact`**, `blocked_le`, `rare_blocked`: Haar measure goes to Haar measure; the blocked theory in the sector `n` is a measure of the same total mass `Z_n(2L)`, at most Haar measure; the weight of a swap is the ratio of two such masses.
+- **`action_falls`**: summed over the sixteen offsets the coarse action is at most sixteen times the fine one, in every sector and on every field. **`sector_le`**: `Z_n(2L) ≤ Z_n(L)` at every `β ≥ 0`.
+- **`price_mono`**: `e(L) ≤ e(2L)`. **`price_rate`**: `e(L) ≥ π² − K/L^{1/4}`, one `K` for every `L` (`clog_low` had no size and no rate). **`step_error`**: `0 ≤ e(2L) − e(L) ≤ K/L^{1/4}`; **`later_error`**: the same bound for all doublings from `L` on together.
+- **`step_exponent`**: at a fixed `L`, `−log (rare (2L)/rare L)/β → e(2L) − e(L)`.
+
+**What it teaches.** What the grid does to a swap has one sign, and a finite total. It makes the swap dearer at a doubling, never cheaper, and from the size `L` on all of it is at most `K/L^{1/4}`. `no_uniform_step` fails by this rise alone; from a power of `β` on the rise costs less than any fixed factor. So there is nothing on the side of the least action that stops the swaps from growing for the `≈ 3.9 β` doublings that are needed.
+
+**What it is not.** The error of the fluctuations is not bounded, and that is where the gain has to come from: `11/3` powers of two at each doubling, by the known running. `sector_le` is a bound from above in both sectors and says nothing about their ratio. `step_exponent` is at a fixed `L`. The open input `κ(2l) > κ(l)/4` and the range `β ≤ 11/25` do not move.
+
+**Triviality.** `action_falls` is Stokes on a square of four faces and Cauchy–Schwarz. The power `1/4` was inside the proof of `clog_low`. By computed prices the true rise is about `17/L⁴`.
 
 ## 446. `120 (N π + 1)` icosians of reduced norm `π`, at every prime `π` of `ℤ[φ]`, 2026-12-30
 
