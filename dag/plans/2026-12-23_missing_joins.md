@@ -12408,3 +12408,34 @@ a prime shell of `E₈` look rounder than every other shell does.
 **Triviality, and what it does not say.** The equivalence is a reformulation: it moves `LehmerTau` neither way. Not vacuous: the shells `1, 2, 3` are
 not 8-designs (`τ = 1, −24, 252`), consistent with `e8Shell_not_isDesign_eight`; the round constants `κ_k` and `sphereMoment` agree in every degree
 (`sphereMoment_eq`); and the one-variable rule is a genuine quadrature, exact through degree 11 (`moment1`).
+
+## 405. Hecke operators on the period lattice: Galois stability up to complex conjugation, and Jacquet–Langlands for the Brandt step exactly, 2026-12-29
+
+Tom: "prove the Galois stability of the T_ℓ spectrum", "okay finish up". Lean: `Vendor/Whole/Dec29/RHPhysics/HeckeLattice.lean`, `RH.Physics`, 9 theorems printed in
+`Chapter13Axioms.lean`, all within the standard three, no `sorry`; in `Vendor.lean`. Not checked by a second reader.
+
+**Read before building.** The FLT tree proves that the period lattice `Λ ⊂ S₂(Γ₀(N))^∨` has a `ℤ`-basis that is an `ℝ`-basis
+(`ModularCurve.exists_basis_periodLattice_linearIndependent_real_span_eq_top`) and that the dual Hecke operators preserve it
+(`ModularCurve.periodLatticeHeckeStable`). `periodLattice` was used nowhere else in the tree. Neither Mathlib nor FLT has Hecke
+self-adjointness for the Petersson product or the reflection `f ↦ conj f(−z̄)` on cusp forms.
+
+**New.**
+- **`hecke_lattice_charpoly`** (every level `N`, prime `ℓ ∤ N`): the characteristic polynomial `χ_ℓ ∈ ℤ[X]` of `T_ℓ` on `Λ` is monic, kills `T_ℓ` on
+  `S₂(Γ₀(N))`, and every complex root of it is an eigenvalue of `T_ℓ` or the complex conjugate of one (an eigenvector `w` of the integer
+  matrix gives `Σ wᵢeᵢ` and `Σ w̄ᵢeᵢ`, which cannot both vanish since the `eᵢ` are independent over `ℝ`). `hasEigenvalue_dualMap_iff`,
+  `dualMap_aeval`.
+- **`galois_stable_up_to_conj`**: every Galois conjugate of an eigenvalue is an eigenvalue or the complex conjugate of one.
+  `galois_stable_of_conj_closed`: full Galois stability once the spectrum is closed under complex conjugation.
+- `brandt_kill_flt`, **`brandt_kill_every_level`**: every integer relation of `T_ℓ` on the forms holds for the supersingular Hecke matrix
+  `B(ℓ)` on degree-zero vectors.
+- **`brandt_hecke_exact_every_level`** (no hypothesis): every cusp eigenvalue of `B(ℓ)` at prime level `p` **is** an eigenvalue of `T_ℓ` on
+  `S₂(Γ₀(p))`: it is real (`α + ᾱ`, join 396), so the conjugate alternative collapses. **`brandt_adelic_exact`** (on `EigenformSource`):
+  every such `μ` is `√ℓ·b(ℓ)` for a newform of level dividing `p` whose completed `L`-function has every zero on `Re s = ½`.
+
+**What it teaches.** The Hecke eigenvalues of weight two carry an integral structure from the geometry of `J₀(N)`: the lattice of periods
+gives them an integer characteristic polynomial of degree `2g`, the `S₂ ⊕ S̄₂` of Hodge theory. On the Brandt side the reality of the
+supersingular spectrum is exactly what that structure needs, so Jacquet–Langlands from the Brandt module into the forms holds eigenvalue by
+eigenvalue at every prime level, with no Galois ambiguity, and the thesis's adelic lift holds with `b(ℓ) = μ/√ℓ`.
+
+**Open.** Full Galois stability of the spectrum of `T_ℓ` on `S₂(Γ₀(N))`: its closure under complex conjugation (Petersson self-adjointness, or
+the reflection on cusp forms commuting with `T_ℓ`). Multiplicities and the converse (forms to Brandt) remain open, as in join 402.

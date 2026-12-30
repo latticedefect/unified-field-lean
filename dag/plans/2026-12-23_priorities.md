@@ -103,6 +103,8 @@ The counts are Lean folders / notes that name the idea.
      `L`-function is on the line (`brandt_adelic_every_level`). This replaces one half of the thesis's axiom
      `JacquetLanglandsB2.brandt_eq_newform_hecke`. Still open: the converse (forms to Brandt), multiplicities, composite level, and the Galois
      stability of the `T_ℓ` spectrum.
+     2026-12-29, later (join 405): exactly, not up to Galois conjugation (`brandt_hecke_exact_every_level`, `brandt_adelic_exact`), from
+     `T_ℓ`'s integer characteristic polynomial on FLT's period lattice (`hecke_lattice_charpoly`) and the reality of the Brandt spectrum.
 10. **Siegel–Weil and Eichler's commutation relation**, giving `CountCL`, then `CLSpectrum`, then the rank-16 holonomy (13/19). This
     is the `eichler_relation` folder.
 11. **Spectral theory of `SL(2, ℤ)\ℍ`** (trace formula 24/43, Eisenstein series 23/16):

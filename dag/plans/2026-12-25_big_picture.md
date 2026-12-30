@@ -7572,3 +7572,12 @@ of `E₈` is a spherical 8-design. Behind it: the degree-2, 4, 6, 10 classes (`C
 weight 14), power sums as sums over words, and a rational product rule with the round power sums (`Bsum_pow`). 149 theorems, standard axioms.
 
 **What it says.** A shell of `E₈` is a 7-design and no better, or an 11-design: `τ(n)` alone decides strengths 8 to 11.
+
+### 10.384 The 29th: the Hecke operators on the period lattice
+
+Tom: "prove the Galois stability of the T_ℓ spectrum", "okay finish up". Join 405, `RH.Physics.HeckeLattice`, 9 theorems, standard axioms.
+
+FLT's period lattice gives `T_ℓ` an integer characteristic polynomial of degree `2g` whose roots are the eigenvalues and their conjugates
+(`hecke_lattice_charpoly`), so the spectrum is Galois-stable up to complex conjugation (`galois_stable_up_to_conj`). The Brandt eigenvalues
+are real, so every cusp eigenvalue of the Brandt step is exactly a weight-two Hecke eigenvalue of level `p` (`brandt_hecke_exact_every_level`)
+and the adelic lift holds with `b(ℓ) = μ/√ℓ` (`brandt_adelic_exact`). Left: closure of the full `T_ℓ` spectrum under conjugation.
