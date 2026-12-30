@@ -7785,3 +7785,9 @@ Tom: "Prove the count at every split prime". Join 432 (`RH.GoldenLadder`, five m
 Tom: "connect it all together". Join 436 (`RH.TwinLink.twin_chain`, `twin_chain_beam`, `steps_are_vacuum`; standard axioms).
 
 **What it says.** For every table wave, with no hypothesis: it weaves between twin primes at one below the square of the vacuum `p + 1`; Kuznetsov's first term meets every twin pair at the phase `−2π/K`, which is why the LMFDB link matches Kuznetsov with no free parameter; the window that regularises the sum is the clock Wick-rotated and touches the twin turn at order `1/K²`, the first term at `1/K`; at `(11, 13)` the vacuum `12` is the number of pentagon steps and of pentagram steps of shell 55 and the twin square `144` their pairs; those steps are Penrose's two rhombs, unit edge plus diagonal, lengths multiplying to `11 = Φ₅(−2)`. The open input is Ramanujan–Petersson, used only to read each frequency as a beam.
+
+### 10.412 The 30th: the icosians over a prime above 11
+
+Tom: "Count norm-π icosians". Join 438 (`RH.TwinLink`, 18 theorems, standard axioms).
+
+**What it says.** Every icosian of squared length `3 + 2φ` is one pentagon step times one unit, every icosian of `5 − 2φ` one pentagram step times one unit: `120 · 12` each (`norm_pentagon_ncard`, `norm_pentagram_ncard`). Since `3 + φ = φ² (5 − 2φ)` there are 1440 of squared length `3 + φ`, so ym_gap's 1440 half-steps at that prime are all of them (`norm_three_add_phi_ncard`). The twelve is `N π + 1`, the Hecke degree and the vacuum's value at 11 (`vacuum_counts_icosians`): the twin link's middle at `(11, 13)`.

@@ -13137,3 +13137,19 @@ Tom: "its a wave weaving between primes, twin primes", "the 144 is twelve pentag
 **What it teaches.** One number does the work at both ends, `p + 1`. On the waves' side it is free light's Hecke value, the vacuum a twin product sits one below; on the icosians' side it is the number of steps over a prime of norm `p` in `ℤ[φ]`, twelve at 11, the icosahedron's vertices (the Hecke operator's degree there; ym_gap's `halfSteps_count` has `120 (N π + 1) = 1440` at `3 + φ`, and `5 − 2φ = φ⁻² (3 + φ)`). So the twin link at `(11, 13)` reads the wave at `b(12² − 1)`, one below the number of pairs of pentagon and pentagram turns that build shell 55, and those turns are Penrose's two rhombs, whose count rule is the golden crystal's stretch. The pentagon picks 11 (`11 ≡ 1 mod 5`); that 13 is prime is the twin coincidence, not the pentagon.
 
 **Triviality.** `twin_chain` assembles proved theorems; the new statement is `steps_are_vacuum`, the count of steps against the vacuum's value, and the order of the argument. The numbers in item 2 are computed, not Lean.
+
+## 438. The icosians over a prime above 11: exactly `120 · (11 + 1)`, and ym_gap's 1440 are all of them, 2026-12-30
+
+Tom: "Count norm-π icosians", "Prove every icosian of norm 3 + 2φ is a step times a unit: exactly 120 · 12, closing ym_gap's open count". Lean: `Vendor/Whole/Dec30/TwinLink/NormPi.lean` (`RH.TwinLink`, 18 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue).
+
+**What was there**, used by name: shell 55's `factor_A`, `factor_B`, `unit_of_norm_one`, `dies_A`, `dies_B`, the kernel's `apart_A`, `apart_B`, `normA`, `normB`, `step_mem`, `unit_mem`, `star_mem`, `phi_smul_mem`, `phi_inv_smul_mem`, `gold_injective`, `rd_twelve`, `norm_eleven_ncard`; `R_injective_phi_vendored`; `middle_is_vacuum`. ym_gap: `YMGap.IcosianOperators.halfStepsEleven`, the units times twelve representatives, halved: 1440 different icosians of reduced norm `3 + φ` (`halfSteps_norm`, `halfSteps_count`, `halfSteps_nodup`), with "it leaves open that they are all" (quoted in `ShellFiftyFive.lean`).
+
+**What is here.**
+- **`norm_pentagon_prime`**, `pairsA_injOn`, **`norm_pentagon_ncard`**: every icosian of squared length `3 + 2φ` is `(2 + ζ) u` for exactly one pentagon step and one unit; `120 · (11 + 1)` of them. Uniqueness goes through a pentagram step on the right, so the kernel's `apart_A` applies.
+- **`norm_pentagram_prime`**, `pairsB_injOn`, **`norm_pentagram_ncard`**: the same at `5 − 2φ` with the pentagram steps.
+- `three_add_phi`, `norm_three_add_phi`, **`norm_three_add_phi_ncard`**: `3 + φ = φ² (5 − 2φ)`, so the icosians of squared length `3 + φ` are `φ` times those of `5 − 2φ`: `1440`. ym_gap's 1440 half-steps have that norm and are all different, so they are all of them: its open count is closed. The passage from ym_gap's doubled `Ico` to our `Q8` (the same 120 units, `IcosianOperators.units_eq`) is read off, not compiled: the two environments do not share a build.
+- `vacuum_counts_icosians`: at `3 + 2φ`, `5 − 2φ` and `3 + φ` the count is `120 (11⁰ + 11¹)`, 120 times free light's value at 11, and the two primes' counts multiply to shell 55's `120 · 12 · 12`.
+
+**What it teaches.** `12 = N π + 1` is not a property of a list: it is the number of icosians of norm `π` up to units, the degree of the Hecke operator at `π` on the icosian ring (class number one), and the vacuum's eigenvalue there. The twin link's middle `K = 12` at `(11, 13)` is that degree, and shell 55's 144 is the product of the two degrees over 11. The Hecke operator ym_gap built at `3 + φ` (spin 6, `t = 11916 + 19152φ`) sums over all the icosians of its norm, not a sample.
+
+**Triviality.** The argument is shell 55's with one step instead of two; new is that the count at a single prime is complete, and with it the ym_gap count. Not here: `120 (N π + 1)` at every prime `π` of `ℤ[φ]` (the tree has the two primes above 11).
