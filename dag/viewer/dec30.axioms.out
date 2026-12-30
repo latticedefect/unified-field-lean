@@ -70,6 +70,7 @@
 -- module Vendor/Whole/Dec30/TwinPrime/TwinPrime.lean 781819e6739619c4
 -- module Vendor/Whole/Dec30/WaveSystem/ContinuousSpectrum.lean 58703059ebfc7a1e
 -- module Vendor/Whole/Dec30/WaveSystem/HalfPoint.lean c5c6b15aa044c40d
+-- module Vendor/Whole/Dec30/WaveSystem/Resonances.lean 82d1a5b5e254345b
 -- module Vendor/Whole/Dec30/WaveSystem/TrackA/ConstantTerm.lean 9cfc9031d809341a
 -- module Vendor/Whole/Dec30/WaveSystem/TrackC2/Realisation.lean d141ba4ef9870137
 -- module Vendor/Whole/Dec30/WaveSystem/TrackF1/Energy.lean 711b8fa32e711f17
@@ -240,4 +241,4 @@
 'RH.SwapGrowth.long_doubling2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.full_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.price_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8229 MB, largest Lean process 12529 MB, 26 s compiling, done
+'RH.WaveSystem.surface_resonance_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
