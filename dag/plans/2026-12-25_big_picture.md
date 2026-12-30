@@ -7325,3 +7325,9 @@ the first side at every prime level. Now it has the second in the form the chapt
 
 **What it says.** One moment cannot see the tree: the lower end tends to `ℓ + 1`, not `4ℓ`. The missing input for the full
 squeeze is the count of closed walks on the `(ℓ + 1)`-regular tree, the one place where the arithmetic tree must enter.
+
+### 10.360 The 29th: the value at rest does not follow
+
+Tom: "prove the value at rest so it's not put in". Join 379, `RH.SpinSlip.SeaValue`, 8 theorems, standard axioms. All that was proved of light with Dirac's sea holds from every value at rest (`every_value`), so none follows (`no_value_follows`). The value at rest is the strength without the sea plus the sea's share at any cut (`rest_is_bare_and_sea`). If the field without the sea has no negative energy, `1/α` is at least that share (`sea_bound`): about `11` for the electron alone at Planck's energy.
+
+**What it says.** What is missing is a reason for the strength at the cut. By the tree's own test it has to be a corner or a point of rest.

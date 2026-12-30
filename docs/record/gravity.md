@@ -479,7 +479,9 @@ fixed by the same light and by the speed `v = tanh(η/2)` of the electron in the
 light (`ratio_soft`, `ratio_hard`). That running is a theorem and not an input: Dirac's full sea, in a weak static
 field, mixes with the empty states by a trace of Dirac's matrices (`mixing`), and the sum over all pairs up to a cut, taken to each pair's rest frame (`seaSum_boost`, `seaSum_radial`), gives it as the cut is taken away, with the value at
 rest held (`running_proved`). The infinite part is the same for every kick (`rest_infinite`, `any_bare`). That the energy of the whole sea, the sum of all its negative energies, is that sum over the pairs is proved as well: for any finite matrix with a gap (`second_order`), for Dirac's sea in
-a periodic box (`box_sea`), and as the box grows (`whole_sea`, `running_whole`). What is put in is that the filled sea is the vacuum, how the strength is read from the field's energy, the order of the limits, and the value at rest.
+a periodic box (`box_sea`), and as the box grows (`whole_sea`, `running_whole`). What is put in is that the filled sea is the vacuum, how the strength is read from the field's energy, the order of the limits, and the value at rest. That value does not follow from these premises: all of this holds from every value at rest (`RH.SpinSlip.every_value`,
+`no_value_follows`). It is the strength without the sea plus the sea's share at any cut (`rest_is_bare_and_sea`, `restShift_closed`), so if the field without the sea has no negative energy `1/α` at rest is at least that share (`sea_bound`), and for
+every value there is a cut past which it has (`cut_needed`).
 
 With no averaging `Gr(3, 6)` has a crease at the cell at rest, which is selected (`rest_selected`), where three copies
 of light count six (`hard_six`). Two things in this tree fix a strength. The closed formula for the exchange between

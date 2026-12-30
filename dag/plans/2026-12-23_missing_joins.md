@@ -11600,3 +11600,20 @@ One moment pins the cusp norm to `[(ℓ + 1)(n − ℓ − 1)/(n − 1), 4ℓ]`,
 `4ℓ` as `n` grows (Alon–Boppana proper, the chapter's `d(q) + o(1)`) needs `tr(B^{2k}) ≥ n·` (closed walks of length `2k` on the
 `(ℓ + 1)`-regular tree), which `family_moment` takes at once; that count needs the tree, which these families do not carry.
 `hecke_norm_pinned_every_level` carries the integrality hypotheses of `ssHeckeMatrixC` and `Nonempty` of the supersingular places.
+
+## 379. The value of `α` at rest does not follow from the sea; a bound does, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes.* Tom: "prove the value at rest so it's not put in". Lean: `Vendor/Whole/Dec29/SpinSlip/SeaValue.lean`, `RH.SpinSlip`, 8 theorems, standard axioms.
+
+**What was there**, used by name. `running_proved`, `seen_rest`, `rest_infinite`, `core`, `restShift`; the tree's test of what can select a coupling, a corner or a point of rest (`smooth_selects_nothing`, `meeting_selects`, `three_fates`), read and not used in a proof.
+
+**In Lean.**
+- **`every_value`**, **`no_value_follows`**: all that was proved of light with Dirac's sea (`Stands`) holds from every number `a` at rest, with some strength without the sea. So no value can be proved from it.
+- **`rest_is_bare_and_sea`**: `a = b P + restShift m P` at every cut. `restShift_closed`, `restShift_mono`.
+- **`sea_bound`**: with `0 ≤ b P`, `restShift m P ≤ 1/α`. **`cut_needed`**: `b P < 0` past some cut, whatever `a` is. **`one_cut`**: with `b = 0`, one cut for each value.
+
+**In numbers, outside Lean.** The sea's share at Planck's energy: electron `10.8`, the three leptons `29.4`, with a rough count of the quarks `74` (the W left out, which answers the other way). With `b = 0` the electron alone would need a cut of `10²⁷⁷ GeV`.
+
+**What it teaches.** The question of the value at rest is the question of the strength at a cut. The sea carries one to the other and cannot answer either. It does say that `1/α` cannot be small if light goes on to high energies.
+
+**Triviality, and what it does not say.** `every_value` is `running_proved` for all `a`. It is a statement about these premises; others, with a corner or a point of rest at the cut, are not excluded. No value of `α` is derived.
