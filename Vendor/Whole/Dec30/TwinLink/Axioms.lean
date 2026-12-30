@@ -12,6 +12,7 @@ import Vendor.Whole.Dec30.TwinLink.CoxeterThirty
 import Vendor.Whole.Dec30.TwinLink.LadderPhase
 import Vendor.Whole.Dec30.TwinLink.CoxeterGolden
 import Vendor.Whole.Dec30.TwinLink.CoxeterChain
+import Vendor.Whole.Dec30.TwinLink.CoxeterIcosian
 import Vendor.Whole.Dec30.TwinLink.Rungs
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
@@ -168,3 +169,22 @@ import Vendor.Whole.Dec30.TwinLink.Rungs
 #print axioms RH.TwinLink.coxeter_steps
 #print axioms RH.TwinLink.cayley_dickson_twin
 #print axioms RH.TwinLink.coxeter_twin_chain
+#print axioms RH.TwinLink.zeta5_fifth
+#print axioms RH.TwinLink.omega6_hurwitz
+#print axioms RH.TwinLink.coxT_basis
+#print axioms RH.TwinLink.coxT_fold
+#print axioms RH.TwinLink.coxW_isometry
+#print axioms RH.TwinLink.coxW_inv
+#print axioms RH.TwinLink.coxW_conj
+#print axioms RH.TwinLink.coxeter_is_turn
+#print axioms RH.TwinLink.coxeter_pow_turn
+#print axioms RH.TwinLink.zeta5_pow_five
+#print axioms RH.TwinLink.omega6_pow_six
+#print axioms RH.TwinLink.coxeter_six
+#print axioms RH.TwinLink.coxeter_twentyfive
+#print axioms RH.TwinLink.zeta5_sq
+#print axioms RH.TwinLink.omega6_sq
+#print axioms RH.TwinLink.zeta5_pow_four
+#print axioms RH.TwinLink.omega6_pow_five
+#print axioms RH.TwinLink.coxeter_golden_turn
+#print axioms RH.TwinLink.coxeter_five
