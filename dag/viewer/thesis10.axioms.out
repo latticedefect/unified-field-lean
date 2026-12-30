@@ -8,17 +8,18 @@
 -- module Vendor/Whole/Dec28/GhostField/GhostField.lean f958b0bb5091bdc1
 -- module Vendor/Whole/Dec29/SpinSlip/SpinSlip.lean f3ff944726e2a696
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/HeckeGalois.lean 3a124d6c6571243c
--- module Vendor/Whole/Dec30/ThesisDirac/BondMass.lean 4ca5d78e6c8b4bb0
--- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean d405928673ef793e
--- module Vendor/Whole/Dec30/ThesisDirac/CurvatureMass.lean 823dd2b8dfeaf8a9
--- module Vendor/Whole/Dec30/ThesisDirac/EvenWaves.lean 3dd3d2ad2d253151
--- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean a11969bea87535e2
--- module Vendor/Whole/Dec30/ThesisDirac/FccField.lean b04fab78b184bd1f
--- module Vendor/Whole/Dec30/ThesisDirac/FccLinks.lean 92625d6da4e4a3fa
--- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean 14f4863d45c6753d
--- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean 0426d72dfab5fbf4
--- module Vendor/Whole/Dec30/ThesisDirac/HandsStay.lean 9d83dc86d19fef29
--- module Vendor/Whole/Dec30/ThesisDirac/RestClock.lean 9d976a4d7db30fe3
+-- module Vendor/Whole/Dec30/ThesisDirac/BondMass.lean 5a34091f07fe2a0d
+-- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean 6d26fc9d7111de77
+-- module Vendor/Whole/Dec30/ThesisDirac/CurvatureGap.lean 097b52dc6f2991ef
+-- module Vendor/Whole/Dec30/ThesisDirac/CurvatureMass.lean 47c0d9013782b09b
+-- module Vendor/Whole/Dec30/ThesisDirac/EvenWaves.lean e84b50bf9436e49f
+-- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 2124c47ba1f24787
+-- module Vendor/Whole/Dec30/ThesisDirac/FccField.lean 2427bc1164d21374
+-- module Vendor/Whole/Dec30/ThesisDirac/FccLinks.lean 4baf9485e3682c09
+-- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean c581b19830f328eb
+-- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean c92cfa3570c80d70
+-- module Vendor/Whole/Dec30/ThesisDirac/HandsStay.lean 04363d1140ca81ef
+-- module Vendor/Whole/Dec30/ThesisDirac/RestClock.lean 8b9ed66339724fb6
 -- module Vendor/Whole/Dec30/TwinLink/NormPi.lean 02ec12f12994e492
 -- module Vendor/Whole/Nov17/YmGapNewer/LinkHolonomy.lean 2b06f2f173809cd3
 'RH.ThesisDirac.gold_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -122,6 +123,12 @@
 'RH.ThesisDirac.curvature3_47' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.flows_disagree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.agree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.motion_is_hop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.whole_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.others_stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.flow_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.curvature_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.curvature_gap_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -161,4 +168,4 @@
 'RH.GhostField.phi4_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.T4_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.norm_three_add_phi_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8990 MB, largest Lean process 10399 MB, 15 s compiling, done
+memguard: lowest available 10021 MB, largest Lean process 10293 MB, 32 s compiling, done
