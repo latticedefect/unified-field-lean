@@ -29,6 +29,7 @@ import Vendor.Whole.Dec30.TwinLink.TetTurns
 import Vendor.Whole.Dec30.TwinLink.BetweenChain
 import Vendor.Whole.Dec30.TwinLink.CoxeterMiddles
 import Vendor.Whole.Dec30.TwinLink.RungCoxeter
+import Vendor.Whole.Dec30.TwinLink.PhaseCoxeter
 import Vendor.Whole.Dec30.TwinLink.Rungs
 import Vendor.Whole.Dec30.TwinLink.PairHole
 import Vendor.Whole.Dec30.TwinLink.PairJoins
@@ -356,3 +357,10 @@ import Vendor.Whole.Dec30.TwinLink.LevelHoles
 #print axioms RH.TwinLink.e8_holes_are_level_holes
 #print axioms RH.TwinLink.at_167
 #print axioms RH.TwinLink.level_holes_chain
+#print axioms RH.TwinLink.root_mem_powers_iff
+#print axioms RH.TwinLink.root_pow_div
+#print axioms RH.TwinLink.omega6_re
+#print axioms RH.TwinLink.zeta5_re
+#print axioms RH.TwinLink.phase_coxeter_middle
+#print axioms RH.TwinLink.rung_phase_coxeter
+#print axioms RH.TwinLink.phase_coxeter_chain
