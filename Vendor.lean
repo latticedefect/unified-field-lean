@@ -15692,6 +15692,10 @@ import Vendor.Whole.Dec29.ThesisCh14.Moments
 import Vendor.Whole.Dec29.ThesisCh14.WalkBound
 import Vendor.Whole.Dec29.RHPhysics.RHPhysics
 import Vendor.Whole.Dec29.RHPhysics.Axioms
+import Vendor.Whole.Dec29.RHPhysics.Chapter13
+import Vendor.Whole.Dec29.RHPhysics.AdelicLift
+import Vendor.Whole.Dec29.RHPhysics.BrandtFrobenius
+import Vendor.Whole.Dec29.RHPhysics.Chapter13Axioms
 import Vendor.Whole.Dec29.ThesisCh14.Axioms
 import Vendor.Whole.Dec29.ThroatNodes.ThroatNodes
 import Vendor.Whole.Dec29.ThroatNodes.GaussianMoments
