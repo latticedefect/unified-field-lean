@@ -27,6 +27,8 @@ import Vendor.Whole.Dec30.TwinLink.ThirteenPrime
 import Vendor.Whole.Dec30.TwinLink.ThirteenChain
 import Vendor.Whole.Dec30.TwinLink.TetTurns
 import Vendor.Whole.Dec30.TwinLink.BetweenChain
+import Vendor.Whole.Dec30.TwinLink.CoxeterMiddles
+import Vendor.Whole.Dec30.TwinLink.RungCoxeter
 import Vendor.Whole.Dec30.TwinLink.Rungs
 import Vendor.Whole.Dec30.TwinLink.PairHole
 import Vendor.Whole.Dec30.TwinLink.PairJoins
@@ -332,3 +334,14 @@ import Vendor.Whole.Dec30.TwinLink.PairJoins
 #print axioms RH.TwinLink.hurwitz_143_sum
 #print axioms RH.TwinLink.hurwitz_144_sum
 #print axioms RH.TwinLink.between_twin_chain
+#print axioms RH.TwinLink.coxE8_pow_mod
+#print axioms RH.TwinLink.pentagram_middle_of
+#print axioms RH.TwinLink.reverse_middle_of
+#print axioms RH.TwinLink.identity_middle_of
+#print axioms RH.TwinLink.lucas_period_five
+#print axioms RH.TwinLink.lucas_mod_five
+#print axioms RH.TwinLink.rung_middle_class
+#print axioms RH.TwinLink.rung_coxeter_middle
+#print axioms RH.TwinLink.twin_middle_coxeter
+#print axioms RH.TwinLink.rung_not_reverse
+#print axioms RH.TwinLink.rung_coxeter_chain
