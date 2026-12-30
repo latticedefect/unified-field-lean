@@ -331,8 +331,13 @@ Half of that form is the inner product of the two series on the surface (`RH.Wav
 `⟪Ψ_g, Ψ_h⟫ = ⟪Ψ_g, 1⟫⟪1, Ψ_h⟫/(π/6) + (1/2π) ∫ conj ⟪E_t, Ψ_g⟫ ⟪E_t, Ψ_h⟫ dt`, with `E_t` the Eisenstein series at `½ + it` (`RH.WaveSystem.plancherel_pseis_spectral`, `norm_sq_pseis`).
 And the even functions of `L²` are the closed span of these series plus the functions whose constant term vanishes at almost every height (`decomp_pseis`, `mem_cusp_iff`).
 
-Open: the extension of `Ψ ↦ ⟪E_t, Ψ⟫` to an isometry of that closed span, less the constants, onto the square-integrable functions of `t > 0`; the Laplacian there as
-multiplication by `¼ + t²`; and Lax and Phillips' wave group.
+The Laplacian acts on these series through the profile: `ΔΨ_P` is the series of the profile `k′ − k″`, `k` the profile in `log y`, at every point
+(`RH.WaveSystem.TrackE2.lap_pseisS`), and in the transform it is multiplication by `¼ + t²` (`eisCoeff_lap_pseisS`, `eisT_lap`), so
+`⟪Ψ_g, ΔΨ_h⟫ = (1/8π) ∫ (¼ + t²) eisT_h conj eisT_g dt` (`plancherel_lap`; all of it in `laplacian_eisenstein_transform`). It is symmetric on them (`inner_lap_symm`), and off the
+constants it is at least `¼` (`inner_lap_ge_norm`).
+
+Open: the extension of `Ψ ↦ ⟪E_t, Ψ⟫` to an isometry of that closed span, less the constants, onto the square-integrable functions of `t > 0`; the closure of the Laplacian from
+the span to that space; and Lax and Phillips' wave group.
 
 ## Classical theorems first proved in Lean here
 

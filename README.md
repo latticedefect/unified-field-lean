@@ -202,7 +202,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - The Eisenstein series of the modular surface, continued to the plane: `E(z, s) = φ(s) E(z, 1 − s)` wherever `Λ(2s)` and `Λ(2 − 2s)` are not zero;
      `Λ(2s)E` is an eigenfunction of the Laplacian with the value `s(1 − s)` at every `s ≠ 0, 1`; and the Maass–Selberg relation holds at every height `T ≥ 1`, for
      `s` and `t` with real part above `½` and positive imaginary part (`RH.WaveSystem.eisCont_functional`, `lap1_eisStar_all`, `maassSelbergRealisation`). Plancherel's
-     formula for the pseudo-Eisenstein series, on the constants and the critical line (`plancherel_pseis_spectral`); with the functions of no constant term they
+     formula for the pseudo-Eisenstein series, on the constants and the critical line, where the Laplacian is multiplication by `¼ + t²`
+     (`plancherel_pseis_spectral`, `RH.WaveSystem.TrackE2.laplacian_eisenstein_transform`); with the functions of no constant term they
      span the even part of `L²` (`decomp_pseis`).
    - Twin primes on the waves: with `p = m − h` and `q = m + h` prime, every odd Hecke wave has `b(p) b(q) = b(m² − h²)`, so a twin pair is read one below
      the square of the number between (`RH.TwinLink.wave_rung_link`, `wave_twin_link`).
@@ -249,7 +250,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      roots; in the sixth power the coefficients of `ΔE₄` join it, and in the eighth those of `ΔE₆` and `ΔE₈` too (`RH.DimensionVelocity.mean_departure`,
      `mean_six`, `mean_eight`). For `n ≥ 1`, shell `n` is a spherical 11-design exactly when `τ(n) = 0` (`e8Shell_isDesign_eleven_iff`).
    - The 196560 shortest vectors of the Leech lattice are a spherical 11-design and not a 12-design (`RH.LeechDesigns.minQ_isDesign_iff`). On the shell
-     `|v|² = 2m` the sums of `(a · v)¹²`, `a` isotropic, all vanish exactly when the coefficient of `q^m` in `Δ²` is zero (`isIsoDesign_twelve_iff`).
+     `|v|² = 2m` the sums of `(a · v)¹²`, `a` isotropic, all vanish exactly when the coefficient of `q^m` in `Δ²` is zero (`isIsoDesign_twelve_iff`), and it
+     is odd at every `m = 2k²` with `k` odd (`odd_d2Z_iff`).
    - The Klein quartic `x³y + y³z + z³x = 0` has `p + 1` points over `𝔽_p` at every prime `p ≢ 1 mod 7`, and `p + 1 + 3s` with `4p = s² + 7b²` at every
      prime `p ≡ 1 mod 7` (`RH.KleinCount.kleinCount_of_not_one`, `kleinCount_jacobi`).
    - A regular pentagon cut into four congruent connected parts: one part, the same turned by 144°, reflected, and both
@@ -264,7 +266,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - The icosians, the ring made by the 120 units of the 600-cell, have `120 (Nπ + 1)` elements of reduced norm `π` at every prime `π` of `ℤ[φ]`, and at every
      squared length `n ≥ 1` exactly `120` times a product over the primes of `n`. With it, on every shell of `E₈` of squared length `2F_{2m}`, `m ≥ 1`, the number of
      vectors whose Galois conjugate, as an icosian, has squared length below `1/φ`: 17,280 at `m = 5` (`RH.IcosianPrimes.every_prime`,
-     `RH.GoldenLadder.count_nat_ncard`, `odd_rung_all`, `even_rung_all`).
+     `RH.GoldenLadder.count_nat_ncard`, `odd_rung_all`, `even_rung_all`). The Dirichlet series of the counts has `ζ_K(s − 1)` as a factor, `ζ_K` the zeta function of
+     `K = ℚ(√5)` (`lseries_icosians`).
    - `E₈`'s Coxeter element, which has order 30, is `x ↦ ζ x ω` on the icosians after a change of simple roots: a fifth turn `ζ` on the left and the Hurwitz sixth
      turn `ω` on the right (`RH.TwinLink.coxeter_is_turn`, `coxeter_thirty`).
    - Cohn's theorem of 1964: the only square Fibonacci numbers are 0, 1 and 144, at every index; the only square Lucas numbers are 1 and 4
