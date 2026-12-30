@@ -31,7 +31,7 @@ CITED = [
     (D + 'ThesisDirac/GoldenDirac', ['gold_eq', 'hecke_on_hands', 'wave_masses']), (D + 'ThesisDirac/GoldenClock', ['colour_turns']), (D + 'ThesisDirac/FccDirac', ['hop_is_dirac']),
     (D + 'HeatPull/HeatPull', ['pair_heat', 'pair_zeros_off', 'pair_landed', 'the_pull', 'landed', 'no_margin', 'heat_pull']),
     ('Dec24/DeBruijnStrip/StripTheorem', ['deBruijnContraction']), (D + 'TwinPrime/QuarticCount', ['sixteen_card_twin_quartic']),
-    (D + 'WaveSystem/TrackA/ConstantTerm', ['integral_eisStar_eq']), (D + 'WaveSystem/HalfPoint', ['lap1_eisStar_all', 'lap1_eisStar_half']), (D + 'WaveSystem/TrackD2/LineForm', ['ipLine_eq']), (D + 'WaveSystem/TrackC2/Realisation', ['maassSelbergRealisation']),
+    (D + 'WaveSystem/TrackA/ConstantTerm', ['integral_eisStar_eq']), (D + 'WaveSystem/HalfPoint', ['lap1_eisStar_all', 'lap1_eisStar_half']), (D + 'WaveSystem/Plancherel', ['plancherel_pseis_spectral', 'decomp_pseis']), (D + 'WaveSystem/TrackC2/Realisation', ['maassSelbergRealisation']),
     (D + 'FibSquares/FibSquares', ['fib_isSquare_iff']), (D + 'FibSquares/RungFive', ['fib_rung_iff']), (D + 'TwinLink/Rungs', ['wave_rung_link', 'rung_phase', 'middle_is_light_iff']), (D + 'TwinLink/EveryPrimeTwin', ['twin_has_split']), (D + 'TwinLink/SixthShell', ['twin_square_fib_iff', 'rung_twin_square_iff']),
     (D + 'ThesisDirac/ColourMass', ['mass_of_field', 'colouring_no_mass']),
     (D + 'BrandtCommute/EveryLevel', ['ss_hecke_comm_every_level']), (D + 'BrandtCommute/CommonEigenform', ['common_cusp_eigenvector']), (D + 'BrandtCommute/HeckeField', ['hecke_field_every_level']),
@@ -193,7 +193,7 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
     <li><b>The tie between two primes</b> as a theorem. It needs Kuznetsov’s formula in Lean.</li>
     <li><b>The electron’s mass.</b> The thesis has two operators for it, and which one it is, and what fixes its size, is open. See <a href="thesis10.html#mass">chapter 10</a>.</li>
     <li><b>Δ² without a zero.</b> That no coefficient of Δ² from q² on is zero. Then on no shell of the Leech lattice would those sums of 12th powers all vanish. It is a question like Lehmer’s about τ.</li>
-    <li><b>Eisenstein’s waves as a basis.</b> A formula on the critical line for the product of two bundles of them is proved ({{ipLine_eq}}). That it is their product on the table itself is not.</li>
+    <li><b>Eisenstein’s waves as a basis.</b> The product of two bundles of them on the table is now a sum of two parts, one from the constant function and one from the critical line ({{plancherel_pseis_spectral}}). Every even function is a limit of such bundles plus one with no constant term ({{decomp_pseis}}). That every square-integrable function on the upper half of the critical line comes from one of these limits is not here yet.</li>
     <li><b>The list at 167.</b> That the fifteen places of the Lean’s table are the special curves, in one order that serves the step in two and the flip.</li>
     <li><b>A packing in 8 directions</b> that is best must be a lattice packing. In Lean this step is there for 24 directions, and for 8 only among lattices.</li>
     <li><b>The gap at weak coupling</b>, as before. <a href="yangmills.html#open-s">The Yang–Mills page</a> has the forms it takes.</li>

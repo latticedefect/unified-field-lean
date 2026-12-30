@@ -201,7 +201,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      (`RH.HeckeUnfolded.heckeU_commutes`).
    - The Eisenstein series of the modular surface, continued to the plane: `E(z, s) = φ(s) E(z, 1 − s)` wherever `Λ(2s)` and `Λ(2 − 2s)` are not zero;
      `Λ(2s)E` is an eigenfunction of the Laplacian with the value `s(1 − s)` at every `s ≠ 0, 1`; and the Maass–Selberg relation holds at every height `T ≥ 1`, for
-     `s` and `t` with real part above `½` and positive imaginary part (`RH.WaveSystem.eisCont_functional`, `lap1_eisStar_all`, `maassSelbergRealisation`).
+     `s` and `t` with real part above `½` and positive imaginary part (`RH.WaveSystem.eisCont_functional`, `lap1_eisStar_all`, `maassSelbergRealisation`). Plancherel's
+     formula for the pseudo-Eisenstein series, on the constants and the critical line (`plancherel_pseis_spectral`); with the functions of no constant term they
+     span the even part of `L²` (`decomp_pseis`).
    - Twin primes on the waves: with `p = m − h` and `q = m + h` prime, every odd Hecke wave has `b(p) b(q) = b(m² − h²)`, so a twin pair is read one below
      the square of the number between (`RH.TwinLink.wave_rung_link`, `wave_twin_link`).
 - **On OpenAI's strong Birch and Swinnerton-Dyer and their Cassels–Tate pairing**, both proved by OpenAI and stated here word for word. Each

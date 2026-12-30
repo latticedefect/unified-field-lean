@@ -327,7 +327,12 @@ real part above `½` and positive imaginary part (`RH.WaveSystem.TrackC2.inner_t
 `Re s = σ > 1` equals `(3/π) ĥ_h(1) conj ĥ_g(1)` plus `1/4π` times the integral of their transforms on the critical line (`RH.WaveSystem.TrackD2.ipLine_eq`), and for
 `g = h` it is real and not negative (`ipLine_self`).
 
-Open: that this form is the inner product on the surface; the completeness of the transform; and Lax and Phillips' wave group there.
+Half of that form is the inner product of the two series on the surface (`RH.WaveSystem.TrackD1.inner_pseis`), so Plancherel's formula holds for them:
+`⟪Ψ_g, Ψ_h⟫ = ⟪Ψ_g, 1⟫⟪1, Ψ_h⟫/(π/6) + (1/2π) ∫ conj ⟪E_t, Ψ_g⟫ ⟪E_t, Ψ_h⟫ dt`, with `E_t` the Eisenstein series at `½ + it` (`RH.WaveSystem.plancherel_pseis_spectral`, `norm_sq_pseis`).
+And the even functions of `L²` are the closed span of these series plus the functions whose constant term vanishes at almost every height (`decomp_pseis`, `mem_cusp_iff`).
+
+Open: the extension of `Ψ ↦ ⟪E_t, Ψ⟫` to an isometry of that closed span, less the constants, onto the square-integrable functions of `t > 0`; the Laplacian there as
+multiplication by `¼ + t²`; and Lax and Phillips' wave group.
 
 ## Classical theorems first proved in Lean here
 

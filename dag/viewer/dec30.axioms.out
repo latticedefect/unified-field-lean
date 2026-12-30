@@ -34,10 +34,10 @@
 -- module Vendor/Whole/Dec30/SwapGrowth/BlockStep.lean 9a599474a5e65913
 -- module Vendor/Whole/Dec30/SwapGrowth/SwapGrowth.lean d76c2a93863a2559
 -- module Vendor/Whole/Dec30/SwapGrowth/Window.lean 4e82f6e6cb2d350b
--- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean d72a666d0e6922c8
--- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean db70a40fd056ce12
--- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean 5474208d966e412a
--- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean 44cadcdfbb68d49c
+-- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean 84d9a461420afd34
+-- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 9db5c385972fb9fa
+-- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean acedfec62c5fb6de
+-- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean fcf867563e60f6bb
 -- module Vendor/Whole/Dec30/TwinLink/EveryPrimeTwin.lean 61432dec1ba5c386
 -- module Vendor/Whole/Dec30/TwinLink/NormPi.lean 02ec12f12994e492
 -- module Vendor/Whole/Dec30/TwinLink/OneChain.lean 3268394455d7ceaf
@@ -54,6 +54,7 @@
 -- module Vendor/Whole/Dec30/TwinPrime/QuarticCount.lean 0828836b14db1e1c
 -- module Vendor/Whole/Dec30/TwinPrime/TwinPrime.lean 781819e6739619c4
 -- module Vendor/Whole/Dec30/WaveSystem/HalfPoint.lean c5c6b15aa044c40d
+-- module Vendor/Whole/Dec30/WaveSystem/Plancherel.lean c810c30c6766bffd
 -- module Vendor/Whole/Dec30/WaveSystem/TrackA/ConstantTerm.lean 9cfc9031d809341a
 -- module Vendor/Whole/Dec30/WaveSystem/TrackC1/EveryS.lean f3809c846cfe8d39
 -- module Vendor/Whole/Dec30/WaveSystem/TrackC2/Realisation.lean d141ba4ef9870137
@@ -177,3 +178,5 @@
 'RH.HotHole.sound_speed_hot' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HotHole.soundSq_line' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HotHole.soundSq_pos_iff_well' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.plancherel_pseis_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.decomp_pseis' depends on axioms: [propext, Classical.choice, Quot.sound]
