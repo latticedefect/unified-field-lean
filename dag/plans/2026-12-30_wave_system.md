@@ -195,6 +195,24 @@ commuting with W, `lap1_W`, `lap1_sum`); `toLp_lap_pseisS`: the class of `ΔΨ_P
 `laplacian_eisenstein_transform` (all of it in one statement), `lap1_iterate_pseisS`, `eisT_iterate`. Not done: C^∞ (C² suffices);
 the closure of Δ from the span to the continuous subspace (with E1's isometry).
 
+**The isometry, Track E1, done** (`WaveSystem/TrackE1/`, 7 modules, 150 theorems, standard axioms; build checked here).
+`AddCommGroup`/`Module ℂ Profile`, everything linear in the profile (`pseisL : Profile →ₗ H`). **`oneH_mem_closure`**: the constants
+are limits of pseudo-Eisenstein series whose profiles are pushed down to `y → 0` (distance to the mean `≤ ∫‖k‖²e^{−u}`, which shrinks
+like `e^{−n}` with `ĥ(1)` fixed): the residue of `φ` at `1` is a limit of the continuous family. **`decomp_three`**:
+`L²(tile) = ℂ·1 ⊕ Hc ⊕ cusp`, pairwise orthogonal, `Hc = closure(span Ψ) ⊓ 1ᗮ`. **`eisTransform : Hc →ₗᵢ L²(ℝ)`**
+(`LinearMap.extendOfNorm` from `Ψ_P − c_P·1 ↦ (8π)^{−½} eisT P`, `denseRange_QcL`); **`range_eisTransform`**: onto
+`Sym = {F : F(−t) = φ(½ + it) F(t)}` (`eisT_neg`; density of `ĥ(½ + i·)` by the unitary L² Fourier transform and the fundamental
+lemma, `orth_range_AL`); `exists_eisTransform_ne_zero`. **`eisHalf : Hc ≃ₗᵢ L²(ℝ₊)`** (`symEquiv`: an element of `Sym` is free on
+`t > 0` and fixed on `t < 0` by `|φ| = 1`), `eisHalf_pseis_ae`: `↦ (4π)^{−½} eisT P`, i.e. `f ↦ π^{−½}⟪E_t, f⟫` unitary onto
+`L²(ℝ₊, dt)`: `L²(ℝ₊, dt/π)` in `⟪E_t, f⟫`.
+
+**2c complete (me, `WaveSystem/ContinuousSpectrum.lean`, 5 theorems, standard axioms).** `Qv_lap`: `Ψ_{P.lap}` has no constant part
+and is the class of `ΔΨ_P`; **`eisTransform_lap`**, **`eisHalf_lap`**: in the Eisenstein transform `Δ` is multiplication by
+`¼ + t²`; **`continuous_spectrum`**: `L²(tile) = ℂ·1 ⊕ Hc ⊕ cusp` and a unitary `U : Hc ≃ₗᵢ L²(ℝ₊)`, `(4π)^{−½} eisT` on the dense
+family, carrying `Δ` to `¼ + t²`. The even continuous spectrum of the space of lattices is one copy of `L²(ℝ₊)`, each eigenvalue in
+`[¼, ∞)` once. Open: `Δ` as a self-adjoint operator on all of `Hc` (closure from the dense family); cuspidal compactness (2a step 4);
+L3, L5.
+
 **Tracks:** D1 (Opus, `WaveSystem/TrackD1/`): steps 1–3, the automorphic side. D2 (Opus, `WaveSystem/TrackD2/`): the transform's
 basics (holomorphy, decay, inversion, `hhat_lap`) first, then step 4. Step 5 is the assembly, after both.
 

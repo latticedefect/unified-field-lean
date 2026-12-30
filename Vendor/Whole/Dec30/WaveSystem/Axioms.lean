@@ -3,6 +3,7 @@ import Vendor.Whole.Dec30.WaveSystem.PhiBound
 import Vendor.Whole.Dec30.WaveSystem.Profile
 import Vendor.Whole.Dec30.WaveSystem.HalfPoint
 import Vendor.Whole.Dec30.WaveSystem.Plancherel
+import Vendor.Whole.Dec30.WaveSystem.ContinuousSpectrum
 
 /-! `#print axioms` for layer 1a of the wave system and the bound on `φ` (2c) (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -33,3 +34,8 @@ import Vendor.Whole.Dec30.WaveSystem.Plancherel
 #print axioms RH.WaveSystem.norm_sq_pseis
 #print axioms RH.WaveSystem.mem_cusp_iff
 #print axioms RH.WaveSystem.decomp_pseis
+#print axioms RH.WaveSystem.cconst_lap
+#print axioms RH.WaveSystem.Qv_lap
+#print axioms RH.WaveSystem.eisTransform_lap
+#print axioms RH.WaveSystem.eisHalf_lap
+#print axioms RH.WaveSystem.continuous_spectrum
