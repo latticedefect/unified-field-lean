@@ -357,6 +357,10 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      Frobenius exchanges less its mean on the other, over `2√5`. For the thesis's three colours it is `−1/(2√5)`, `1/(4√5)` and `1/(4√5)`, which cancel; and
      a proper three-colouring gives every colour none exactly when the classes 4 and 7 share a colour and 6 and 8 share a colour
      (`RH.ThesisDirac.mass_of_field`, `three_cancel`, `colouring_no_mass`);
+   - the thesis looks for the electron's mass in the steps between that plane and the 13 waves that Frobenius leaves as they are. The step at 2 has none there;
+     with the weights `x, y, z` on the three colours it has `x − z`, and the way out and back gives a part along Dirac's mass term, at the energy `−½` where the
+     two chiralities meet exactly `−152525/(4809476 √5) (x − z)²`, beside `((x + z)/2 − y)/(2√5)` on the plane itself. What would make the weights differ is
+     open (`RH.ThesisDirac.step_no_crossing`, `electron_equation`, `mass_both`, `mass_where_hands_meet`, `no_mass_curve`);
    - on the rung `D = 4s > 2` of the fold ladder the boost share `1 − 1/(2s)` of the Kerr hole passes `½` exactly at `s = 1`, where the anti-de Sitter hole
      becomes the stable phase and the Polyakov loop's mass squared turns negative (`RH.HalfBoost.threshold_s`);
    - on the same rungs that mass squared is `2√(4s − 1)(1 − s)`: for `s ≥ ¼` it is largest exactly at `s = ½`, and the confined phase is a well exactly while

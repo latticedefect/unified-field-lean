@@ -922,6 +922,11 @@ Weight the step by a field on the 15 classes, and its part along the mass term i
 to any colour exactly when 4 and 7 share a colour and 6 and 8 do (`colouring_no_mass`). The cause is the angle `arctan 2` between the classes' frame and the
 chiralities' (`cells_tilted`).
 
+The step at 2 commutes with Frobenius, so it has nothing between that plane and the 13 even waves (`step_no_crossing`). With the weights `x, y, z` on the three colours the
+plane has `((x + z)/2 − y)/(2√5)` of the mass term (`share_weigh`) and `x − z` goes out to the even waves (`crossing_weigh`). With these removed exactly the two chiralities
+have an equation of their own (`electron_equation`), and the way out and back adds to the mass term a multiple of `(x − z)²` that depends on the energy (`mass_both`). At `−½`,
+where the two chiralities meet when all weights are 1, the multiple is `−152525/(4809476 √5)` (`mass_where_hands_meet`). The two parts can cancel (`no_mass_curve`).
+
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
 ## Classical theorems first proved in Lean here
