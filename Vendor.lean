@@ -16321,3 +16321,12 @@ import Vendor.Whole.Dec30.GoldenLadder.GoldenZetaIdeals
 import Vendor.Whole.Dec30.FiveProved.PerelmanW
 import Vendor.Whole.Dec30.GoldenLadder.ZetaKTwo
 import Vendor.Whole.Dec30.GoldenLadder.GoldenPartialSums
+import Vendor.Whole.Dec30.ThesisCh9.GapFloor
+import Vendor.Whole.Dec30.ThesisCh9.SurfaceGap
+import Vendor.Whole.Dec30.ThesisCh9.Tiling
+import Vendor.Whole.Dec30.ThesisCh9.Axioms
+import Vendor.Whole.Dec30.ThesisCh9.RootFrame
+import Vendor.Whole.Dec30.ThesisCh9.Checks
+import Vendor.Whole.Dec30.ThesisCh9.Joint
+import Vendor.Whole.Dec30.ThesisCh9.Blocked
+import Vendor.Whole.Dec30.ThesisCh9.AdsThermal

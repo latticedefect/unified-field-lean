@@ -1397,6 +1397,43 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
 
 ### 2026-12-30
 
+- **Thesis chapter 9 against the gap** (Tom: "review chapter 9", "prove it all in lean", "Test large-d hypothesis"; joins 474, 483, `Vendor/Whole/Dec30/ThesisCh9/`,
+  37 theorems, standard axioms).
+  - PROVED (`RH.ThesisCh9.tower_ratio_isLUB`, `prime_root_mass`, `root_q_tendsto_one`): in the strict-root reading of link 5 the supersingular tower's uniform
+    ratio is exactly `2√q/(q + 1) = T_min/T_HP`, so a prime certifies at most a lattice mass `log cosh η_q` (`0.0589` at `q = 2`; the span form was ym_gap's
+    `WickAngle.one_lt_heckeSpan`, 2026-11-23), and a continuum family's roots need `q → 1`, AdS dimension `2q/(q − 1) → ∞`.
+  - NEG, TEST (numbers, not Lean): **the weak-coupling lattice is not the AdS black hole at large `d`.** With the tree's map (one SU(2) link at `β` has ratio
+    `I₂(β)/I₁(β) = sech η`, `RH.PastExtremal.link_is_network`; `d = 2q/(q − 1)`, `RH.HorizonFreeEnergy` `coth_rapidity_degree`) large `d` is weak bare coupling:
+    `d = 2.16` at `β = 2.5`, `3` at `β = 10.9` (`q = 3`), `4` at `β = 26.0` (`q = 2`), growing like `√(β/3)`. The window holds the lattice only up to the
+    crossover: scalar glueball `a·m = 0.707` against the window's `0.679` at `β = 2.5` (inside), `0.344` against `0.620` at `β = 2.74` (outside; ym_gap's
+    numbers); at `β = 26`, where the window asks `0.0589`, two-loop running gives `≈ 6·10⁻²⁸`. The window predicts `a·m ≈ 3/(2β)`, asymptotic freedom `e^{−2.69β}`.
+    The `d` that would fit is `(d − 1)² = 1/(1 − e^{−2am}) ≈ ξ/(2a)`: `7.1` at `β = 4`, `83` at `β = 6`, `6·10⁴` at `β = 11`, i.e. `β ≈ 0.743 log(d − 1)`
+    for SU(2). Chosen that way the window is the correlation length rewritten and carries no input; to supply the gap, something on the AdS side would
+    have to force `1/g² ∝ log d`, and nothing in the tree does. Lesson, as for `MixCount` and `fixed_rate_unbounded`: the Hecke and horizon objects
+    carry the bare coupling (exact in 2D, `hecke_edge_squeeze`), not the running one; no fixed-`q` object, graph or hole, reaches the open link.
+  - FIX (Tom: "what are you missing"; `RH.ThesisCh9.blocked_root_two`, `exists_block_two`): the large-`d` reading came from one Hecke step per lattice
+    step. With a step spanning `b` time steps, a gap `e^{−δ}` makes every block with `bδ > log(3/(2√2))` a strict root at `q = 2` (AdS₅, `d = 4`) in every
+    large volume. The physical dimension and the prime agree; the continuum needs that block (`≈ 0.059 ξ/a`) to be a root in every volume, the growing box
+    of link 5, not `q → 1`. The right test of the AdS reading is thermal at `d = 4` (Hawking–Page against deconfinement, at large `N`, where both are first
+    order), not coupling against dimension, and not SU(2), whose deconfinement is second order.
+  - TEST (numbers, not Lean; Tom: "Run thermal test"): **AdS₅ Hawking–Page at `d = 4`, `q = 2`, against large-`N` lattice deconfinement.** From the tree's
+    closed forms (`RH.HorizonFreeEnergy`, `RH.HotHole`, `RH.HotHole` `SoundSpeed`: `T ∝ 4ρ + 2/ρ`, `p = ρ⁴ − ρ²`, `ε = 3(ρ⁴ + ρ²)`, `s = ρ³`) against
+    Lucini–Teper–Wenger's continuum latent heat `L_h^{1/4}/(N^{1/2}T_c) = 0.766(40)` (hep-lat/0502003, eq. 38) and Panero's large-`N` trace anomaly
+    (0907.3719, eq. 17, Table 4), everything in units of each side's own latent heat, so no normalisation enters.
+    - Pass, structure: first order at large `N`; `p(T_c) = 0` and `Δ(T_c⁺) = L` (lattice `0.94`); a supercooled plasma with negative pressure (`p = −F < 0`
+      below `T_HP`, as Cohen et al. 2006.14545 argue for large `N`); `Δ/T⁴ ∝ (T_c/T)²` above `T_c` (AdS: `ε − 3p = 6ρ²`, the S³ curvature; lattice: the
+      fuzzy-bag term); approach to conformality: `ε/3p = 1.110` against `1.086` at `3T_c`, `c_s² = 0.316` against `0.320`.
+    - Fail, near `T_c`: the `T²` coefficient over the latent heat is `9/4` in AdS₅ against `1.13 [0.92, 1.40]`; the trace-anomaly peak sits at
+      `8/(3√6) = 1.089 T_c` against `1.01 T_c` at large `N` (`1.1 T_c` is SU(3)'s); `c_s²` at `1.02 T_c` is `0.13` against `0.19`. The peak height over `L`,
+      `1.07` against `0.94`, is within the latent heat's error. Untested: the spinodal `T_min/T_c = 2√2/3 = 0.943` (no large-`N` number found).
+    - Reading: the tree's AdS objects belong to the thermal deconfinement transition at `d = 4`, where they are right in structure and off by a factor
+      near 2 in the `T²` term with no free parameter. They take the scale as input (`R ↔ 1/T_c`; ym_gap `PLAN.md`: "no dynamical scale"), so they do
+      not touch link 5's zero-temperature gap.
+    - PROVED, the AdS side (`Vendor/Whole/Dec30/ThesisCh9/AdsThermal.lean`, `RH.ThesisCh9.ads5_thermal`, 13 theorems on `RH.HotHole`'s definitions):
+      trace anomaly `ε − (d − 1)p = 2(d − 1)ρ^{d−2}` (`anomaly_eq`); `p = 0` and anomaly `=` latent heat at Hawking–Page (`at_hawkingPage`); negative
+      pressure supercooled (`supercooled_negative`); the `T⁻²` tail in every `d` (`anomaly_tail`) with coefficient `(2(d − 1)/d)^{d−2}` of the latent
+      heat, `9/4` at `d = 4` (`tail_over_latent`); the peak `81/16384` exactly at `ρ² = 3/2` (`peak_ads5`), at `T/T_c = 8/(3√6)`
+      (`peak_temperature_ads5`), height `2187/2048` of the latent heat (`peak_over_latent_ads5`).
 - **The five proved results in the proofs** (Tom: "where not using hodge, beal, bsd, or naviar stokes, poincelari enough in the proof's", "they are all
   proved", "if we don't have the full port just name and cite from the proof and see if it solves"; join 469, `Vendor/Whole/Dec30/FiveProved/`,
   16 theorems, standard axioms).

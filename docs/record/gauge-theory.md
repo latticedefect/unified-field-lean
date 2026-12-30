@@ -863,3 +863,17 @@ Mathlib at the version used here had none of these.
 - The Tomboulis–Yaffe inequality for every gauge group with a scalar centre element (`tomboulis_yaffe` in
   [KanazawaEndgame](../../Vendor/Whole/Nov17/YmGapNewer/KanazawaEndgame.lean)); the published closing step fails for the
   quaternion group, and the proof here stops one doubling earlier.
+
+## Where the Deligne gap of thesis chapter 9 can reach the lattice, and where it cannot
+
+2026-12-30, joins 474 and 483; `RH.ThesisCh9` (`Vendor/Whole/Dec30/ThesisCh9/`), 37 theorems, standard axioms.
+
+Thesis chapter 9 takes the Yang–Mills gap to be Deligne's floor `(√q − 1)²` on the supersingular Hecke graph. The tree reads the lattice gap as a strict root (`RH.PastExtremal.uniformGap_iff_root`): one `q > 1` at which every excited state of the transfer operator is strictly inside the band, which is to say its ratio to the vacuum is below `netRatio q = 2√q/(q + 1)`, the ratio of the two black-hole temperatures `T_min/T_HP` (`strictRoot_iff_ratio`).
+
+- The floor is exact over the supersingular tower at every prime (`tower_gap`, `gap_floor_isGLB`): its uniform ratio is `netRatio q` and nothing smaller (`tower_ratio_isLUB`). Normalised, the floor is the black-hole window `1 − T_min/T_HP` (`floor_is_window`). The chapter's scanned minima were the first terms of these limits.
+- A prime therefore certifies at most a lattice mass `log cosh η_q` per spacing: at `q = 2` about `0.059` (`prime_root_mass`). A continuum limit needs the mass in lattice units to go to zero, so its roots must sit at `q → 1`, and the AdS dimension of the horizon with that Hecke degree goes to infinity (`root_q_tendsto_one`, `adsDim_tendsto`). No supersingular network has degree between 1 and 2.
+- On the critical surface of several primes the gap is one operator bound at every level (`surface_gap_every_level`), the primes decouple (`pair_decouple`), and the joint floor is reached along the tower (`joint_floor_sharp`).
+
+What it means for the proof: one Hecke step per lattice step reaches only a gap of `log(3/(2√2))` per spacing. One Hecke step need not be one lattice step: a block of `b` time steps with `b δ > log(3/(2√2))` is a strict root at `q = 2`, the AdS₅ degree, boundary dimension `4`, in every large volume (`blocked_root_two`). So the physical dimension and the prime agree, and the continuum asks for that block, about `0.059` correlation lengths long, to be a root in every volume: the growing box of the open link. The reading of weak coupling as the black hole at large dimension was tested against the running and fails (LIVE_PROOF §5, 2026-12-30).
+
+Tested the same day against large-`N` lattice thermodynamics (numbers, LIVE_PROOF §5, 2026-12-30): the AdS₅ hole at `d = 4` has the structure of deconfinement (first order, zero pressure at `T_c`, negative pressure when supercooled, a trace anomaly falling as `(T_c/T)²`, conformality approached at the lattice's rate above `2T_c`), and misses near `T_c`: its `T²` term is twice the lattice's in units of the latent heat, and its trace anomaly peaks at `1.089 T_c` where the lattice's sits at `1.01 T_c`. It takes the scale as input, so it does not bear on the zero-temperature gap. The AdS numbers are theorems on the tree's closed forms (`RH.ThesisCh9.ads5_thermal`): the trace anomaly `2(d − 1)ρ^{d−2}`, the tail's `9/4`, the peak at `8/(3√6) T_c` with height `2187/2048` of the latent heat.
