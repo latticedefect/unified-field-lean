@@ -7752,6 +7752,14 @@ Tom: "Close the even sector"; "wire the tilt into the twin link". Joins 428 (com
 
 **What it says.** With one window for the Kloosterman tail and the Eisenstein term, the kernels tilted by the diagonal's density and the link weighted as Kuznetsov weights it, the even waves' two-prime link fits too: `χ²` 13.4 on 13 bins (30.0 without the tilt; odd control 0.8), twins 0.8; the data confirm the Eisenstein share `2π/(t|ζ(1 + 2it)|²)` of the even weight. In the twin link the window touches the beam's twin turn only at order `1/K²` (`twin_turn_untilted`, `twin_turn_tilted`) and Kuznetsov's first term at order `1/K` (`twin_first_term_tilt`), the order of the twin phase itself.
 
+### 10.406 The 30th: optimality forces a lattice
+
+Tom: "can we leverage the spehre packing proof more into our own we spent a shit ton of time porting it", "Build the Hermite join", "yeah it add a lot of meat and proof that its a lattice". Join 430 (`RH.HermiteJoin`, 43 theorems, standard axioms).
+
+**What it says.** Math Inc's two packing theorems are read as statements about every lattice, not only the packings: in `ℝ⁸` every lattice of covolume 1 has a nonzero vector with `‖v‖² ≤ 2`, in `ℝ²⁴` one with `‖v‖ ≤ 2`, and in `ℝ²⁴` length exactly 2 happens only for the Leech lattice (`hermite_eight_unimodular`, `hermite_twentyFour_unimodular`, `min_two_iff_leech`). The centres of every optimal periodic packing of `ℝ²⁴`, which in general could be several translates of a lattice, are one translate of a rotated, scaled Leech lattice (`optimal_centers_lattice`). Read in the bootstrap paper's twin problem, with the spectrum a charge lattice as for Narain theories, a theory with four or twelve `U(1)` currents has a primary at `Δ ≤ 1` or `Δ ≤ 2`; at `c = 12` only a charge lattice isometric to Leech is at the bound, with `196560` primaries there and the crossing equation `Ẑ(1/β) = β¹² Ẑ(β)` (`twin_extremal_twelve`, `leech_twin`, `twinZ_leech_crossing`). Read on the throat, which is the same Gaussian sum (`latThroat_eq_twinZ`), the Leech throat is the unique minimum over the lattices of covolume 1 at large dilation (`leech_throat_cold_iff`).
+
+**The picture.** The packing problem is the ground state of a partition function: as the temperature goes to zero the Gaussian sum sees only the shortest vectors, and the lattice with the longest shortest vector wins. That makes the packing proofs physics, a ceiling on the gap of a free lattice theory, reached by `E8` and, in dimension 24, only by Leech; and it says why they cannot prove a mass gap, which is a floor.
+
 ### 10.407 The 30th: the 144° turn in the twin link
 
 Tom: "Wire the 144°". Join 431 (`RH.TwinLink`, 23 theorems, standard axioms).

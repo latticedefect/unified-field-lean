@@ -131,6 +131,15 @@ dimensions 8 and 24, attained by the magic functions of Math Inc's proofs (`line
 tree's own counting step (`kissingNumber_eight_le`), and the 240 roots of `E8` are a spherical design of strength
 exactly 7 (`e8_isDesign_iff`).
 
+Optimality forces a lattice. Every lattice of `ℝ²⁴` of covolume 1 has a nonzero vector of length at most 2, and only the
+Leech lattice has none shorter (`RH.HermiteJoin.hermite_twentyFour_unimodular`, `min_two_iff_leech`); in `ℝ⁸` the bound
+is `√2` (`hermite_eight_unimodular`). With `E8` and Leech at the bounds, these are Hermite's constants `γ₈ = 2` and
+`γ₂₄ = 4`, from Math Inc's two proofs. The centres of every optimal periodic packing of `ℝ²⁴`, in general several translates
+of a lattice, are one translate of a rotated, scaled Leech lattice (`optimal_centers_lattice`). In the bootstrap paper's twin
+problem, read with the spectrum a charge lattice, a theory with four or twelve `U(1)` currents has a primary at `Δ ≤ 1` or
+`Δ ≤ 2`, and at `c = 12` only a charge lattice isometric to Leech is at the bound (`twin_gap_four`, `twin_extremal_twelve`); on the throat, which is the same Gaussian sum, the Leech throat is the unique
+minimum over the lattices of covolume 1 at large dilation (`latThroat_eq_twinZ`, `leech_throat_cold_iff`).
+
 ## Hecke's theorem at every rank
 
 For every even unimodular lattice of every rank, the rank is `8k` and the theta series is a modular form of weight
