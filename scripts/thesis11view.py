@@ -22,7 +22,8 @@ CITED = [
     (MF + 'GoldenBell', ['Z_anticomm_X', 'readout_of_minus', 'H_ker', 'chsh_golden']),
     (MF + 'Uncertainty', ['anticomm_uncertainty', 'uncertainty_sum', 'golden_circle', 'golden_energy_unbiased']),
     (MF + 'HeckeGalois', ['tower_goldenR', 'T4_eq_conj', 'T4_brandt', 'golden_resonance']), ('Dec13/BoostRotation/BoostRotation', ['heckePow_rotation']),
-    ('Dec14/HorizonHecke/HorizonHecke', ['hecke_cosh', 'hecke_eq_ramanujan_iff']),
+    ('Dec14/HorizonHecke/HorizonHecke', ['hecke_cosh', 'hecke_eq_ramanujan_iff', 'horizon_iff_root']),
+    ('Theorems/Thm_RH_Thesis_Ramanujan167_ihara_root_on_circle', ['ihara_root_on_circle']),
     ('Dec28/Hysteresis/DoubleWell', ['single_well', 'double_well', 'band_eq', 'window_is_strip', 'isLocalMin_iff', 'hasDerivAt_large']),
     ('Dec28/Hysteresis/Ladder', ['ladder_loop', 'cusp_one_well_167']),
     ('Dec30/HalfBoost/HalfBoost', ['half_boost_threshold', 'half_boost_closed', 'threshold_s', 'twist_lt_iff', 'boost_boltzmann', 'at_threshold'])]
@@ -70,11 +71,19 @@ BODY = N.STORY + r'''
 <div class="two"><div class="chart"><h4>The free energy of a hole of radius ρ</h4><div class="cap">Measured from empty space, at temperature λ, in AdS₅. Dots: empty space at ρ = 0 and the large hole</div><div id="c-well"></div></div>
 <div><div class="chart"><h4>The hole's phase, boost against twist</h4><div class="cap">κ<sub>−</sub> + iΩ<sub>−</sub> on the unit circle. Dashed: boost share ½</div><div id="c-phase"></div></div><div class="card" style="margin-top:12px"><p id="wst" style="margin:0 0 8px"></p><div class="kv" id="wkv"></div></div></div></div></div>
 
+<section class="story" id="cascade">
+  <h2>The cascade, and where cooling stops</h2>
+  <p>On this reading the decays of the charged leptons are a cascade of coolings, and the neutrinos carry the energy away each time. The tau, at 3477, slides along the branch of the stable hole to the muon at 207. The hole shrinks from radius 1739 to 103 and stays the stable phase the whole way: nothing changes but its size. The muon crosses everything. It passes λ = 3, where the wells are level, then the band, where the hole lies above empty space but is still a well, and then the edge 2√2, where the well disappears and the two horizons meet ({{hecke_eq_ramanujan_iff}}). That meeting is the only jump in the cascade, and it happens at Ramanujan's bound, not at the Hawking–Page point.</p>
+  <p>The horizons are the two roots of 1 − λρ + 2ρ² = 0 ({{horizon_iff_root}}). At the edge they are equal: the hole is extremal, and on the Kerr rung its surface gravity goes to zero. Below the edge, on the line, they do not separate again. They turn: they become a pair of complex conjugates, both of size 1/√2 ({{ihara_root_on_circle}}), at angles ±θ with cos θ = λ/(2√2). The electron, at λ = 1, is such a pair, turned by the angle θ with cos² θ = 1/8, which is chapter 11's number for it. So the electron is not the extremal hole itself. It is the extremal pair turned off the real axis: two horizons of the same size, a phase apart. It has no boost and no hole to shed, so there is nothing for it to cool by.</p>
+</section>
+<div class="fig two"><div class="chart"><h4>The two horizons as the hole cools</h4><div class="cap">The roots of 1 − λρ + 2ρ² = 0 in the complex plane. Circle: size 1/√2. On the real axis, the small and the large hole; on the circle, the line</div><div id="c-hor"></div><div class="controls" style="margin:8px 0 0"><label>λ = <b id="hv"></b> <input id="hh" type="range" min="0" max="450" value="100" aria-label="the temperature"></label> <span id="hb"></span></div></div>
+<div class="card"><div class="kv" id="hkv"></div></div></div>
+
 <section class="story" id="open-s">
   <h2>What is proved, and what is our way of speaking</h2>
   <p class="not"><b>Proved</b> in Lean. The symmetry of the hop at 167 and the travelling waves. Frobenius as an involution at every level prime to the characteristic, the readout as a projection that erases exactly the cross block, and its triviality exactly at the Monster's primes. The golden qubit, the Bell state as the only ground state of the matching energy, CHSH 2√2. The uncertainty principle for any two anticommuting involutions, and the circle for the golden qubit. The tower at 2 on the odd plane, T<sub>4</sub> = X T<sub>2</sub> X, the resonance in every dimension. The double well of the hole, the band, the loop with the gauge side, and the half-boost threshold. Every theorem named here has the standard axioms only.</p>
   <p class="not"><b>Computed</b> in this page. The network at 167, built again from the polynomial that joins curves related by a map of degree 2. Its notes and their split under Frobenius. The expectations of the qubit, the recursion at 2, the free energy curves.</p>
-  <p class="not"><b>Our way of speaking.</b> That the hop is the physical Hamiltonian and an isogeny the physical amplitude. That two curves compose by the tensor product. That quantum fluctuation is the resonance through dimensions. That the muon and tau are the notes 207 and 3477 off the line, and that a decay is the cooling branch, with the neutrinos as the sink. Every value above 3 lies past the threshold, so placing the heavy leptons there tests nothing by itself.</p>
+  <p class="not"><b>Our way of speaking.</b> That the hop is the physical Hamiltonian and an isogeny the physical amplitude. That two curves compose by the tensor product. That quantum fluctuation is the resonance through dimensions. That the muon and tau are the notes 207 and 3477 off the line, that a decay is the cooling branch with the neutrinos as the sink, and that the electron is the extremal pair of horizons turned on the circle. The line stops cooling; what keeps the electron from turning to a smaller λ along the circle is not in the picture, and in physics it is that no lighter charged particle exists. Every value above 3 lies past the threshold, so placing the heavy leptons there tests nothing by itself.</p>
   <p class="not"><b>Not here.</b> Which outcome a single measurement gives. Why amplitudes are complex numbers. The lifetimes of the muon and the tau, and the fifth power of the mass in their decay rates. The motion through the loop: the jump at the threshold is of first order, but its rate is not computed.</p>
   <details class="card"><summary>The theorems on this page</summary><table class="thm">__ROWS__</table></details>
 </section>
@@ -148,10 +157,25 @@ $('lb').innerHTML = [['electron', 1], ['edge 2√2', EDGE], ['band', 2.9], ['thr
 $('lb').addEventListener('click', e => { if (e.target.dataset.l){ stopCool(); LAM = +e.target.dataset.l; drawWell(); } });
 $('cool').addEventListener('click', () => { if (anim){ stopCool(); return; } $('cool').textContent = 'stop'; LAM = 206.768; let last = performance.now(); const go = t => { const dt = Math.min(60, t - last); last = t; LAM = Math.exp(Math.log(LAM) - dt * .00062); if (LAM <= 1){ LAM = 1; drawWell(); stopCool(); return; } drawWell(); anim = requestAnimationFrame(go); }; anim = requestAnimationFrame(go); });
 drawWell();
+// ---- the two horizons: roots of 2ρ² − λρ + 1 = 0
+let HL = 1; const ELEC = 1;
+function drawHor(){ $('hv').textContent = num(HL, 3); $('hh').value = Math.round(HL * 100); const d = HL * HL - 8, W = 440, H = 340, X = x => 40 + (x + .3) / 2.6 * (W - 60), Y = y => H / 2 - y / 2.6 * (W - 60), r0 = 1 / R2;
+  const roots = d >= 0 ? [[(HL - Math.sqrt(d)) / 4, 0], [(HL + Math.sqrt(d)) / 4, 0]] : [[HL / 4, Math.sqrt(-d) / 4], [HL / 4, -Math.sqrt(-d) / 4]];
+  let s = `<line x1="20" x2="${W - 10}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/><line x1="${X(0)}" x2="${X(0)}" y1="12" y2="${H - 12}" stroke="var(--line)"/><circle cx="${X(0)}" cy="${Y(0)}" r="${X(r0) - X(0)}" fill="none" stroke="var(--s1)" stroke-width="1.6"/>`;
+  const path = []; for (let l = 0; l <= 4.5; l += .01){ const e = l * l - 8; path.push(e >= 0 ? [(l + Math.sqrt(e)) / 4, 0] : [l / 4, Math.sqrt(-e) / 4]); } s += `<path d="${line(path, X, Y)}" fill="none" stroke="var(--muted)" stroke-dasharray="3 4"/>`;
+  roots.forEach(([x, y]) => { s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(y)}" stroke="var(--s2)" stroke-opacity=".5"/><circle cx="${X(x)}" cy="${Y(y)}" r="6.5" fill="var(--s2)"/>`; });
+  s += txt(X(r0) + 4, Y(0) + 16, '1/√2') + txt(X(2.2), Y(0) - 8, 'ρ', 'text-anchor="end"') + txt(X(1.75), Y(0) + 16, 'muon 103 →', 'text-anchor="middle"');
+  svg('c-hor', W, H, 'the two horizons of the hole in the complex plane as the temperature falls', s);
+  const m = Math.hypot(...roots[0]), th = d < 0 ? Math.acos(HL / (2 * R2)) : 0, st = d > 1e-12 ? (HL > 3 ? 'two real horizons, the large hole the stable phase' : 'two real horizons, in the band') : d >= -1e-12 ? 'the horizons meet: the extremal hole' : 'on the line: two horizons of size 1/√2, turned by ±θ';
+  kv('hkv', [['state', st], ['the horizons', roots.map(([x, y]) => num(x, 4) + (y ? (y > 0 ? ' + ' : ' − ') + num(Math.abs(y), 4) + 'i' : '')).join(',  ')], ['their sizes', roots.map(([x, y]) => num(Math.hypot(x, y), 4)).join(', ')], ['angle θ', num(th * 180 / Math.PI, 3) + '°'], ['cos² θ', num(Math.cos(th) ** 2, 5)]]);
+  const re = [ELEC / 4, Math.sqrt(8 - ELEC * ELEC) / 4]; $('c-hor').dataset.ok = Math.abs(re[0] ** 2 + re[1] ** 2 - .5) < 1e-12 && Math.abs((ELEC / (2 * R2)) ** 2 - 1 / 8) < 1e-12 && (d >= 0 || Math.abs(m * m - .5) < 1e-12); }
+$('hh').addEventListener('input', () => { HL = +$('hh').value / 100; drawHor(); });
+$('hb').innerHTML = [['electron', 1], ['edge 2√2', EDGE], ['threshold', 3], ['band', 2.9]].map(([t, v]) => `<button class="btn sm" data-h="${v}">${t}</button>`).join(' ');
+$('hb').addEventListener('click', e => { if (e.target.dataset.h){ HL = +e.target.dataset.h; drawHor(); } }); drawHor();
 '''
 
 if __name__ == '__main__':
     net = ssnetworks.checked(167)
     dump = lambda x: json.dumps(x, separators=(',', ':'))
     N.build('thesis11', 'Quantum mechanics from the flip (thesis chapter 11)', CITED, BODY, SCRIPT.replace('__NET__', dump({k: net[k] for k in ('B', 'w', 'fr')})),
-            [('flip', 'The flip'), ('measure', 'Measuring'), ('qubit', 'The golden qubit'), ('up', 'One dimension up'), ('back', 'Off the line and back'), ('open-s', 'What is proved')], {})
+            [('flip', 'The flip'), ('measure', 'Measuring'), ('qubit', 'The golden qubit'), ('up', 'One dimension up'), ('back', 'Off the line and back'), ('cascade', 'The cascade'), ('open-s', 'What is proved')], {})

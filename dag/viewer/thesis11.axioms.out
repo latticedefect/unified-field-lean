@@ -1,5 +1,6 @@
 -- module Theorems/Thm_RH_Connect_BrandtGolden_brandt_on_golden.lean 436c9b026d737427
 -- module Theorems/Thm_RH_Connect_BrandtGolden_frob_minus_space.lean d5cc0427e2b75907
+-- module Theorems/Thm_RH_Thesis_Ramanujan167_ihara_root_on_circle.lean c60be5793636887b
 -- module Vendor/Whole/Dec13/BoostRotation/BoostRotation.lean 4db9b2ce4278205e
 -- module Vendor/Whole/Dec14/HorizonHecke/HorizonHecke.lean 75ea6c4ff34382fc
 -- module Vendor/Whole/Dec24/OggTheorem/OggJoins.lean c9bf0e8a8def6df3
@@ -40,6 +41,8 @@
 'RH.BoostRotation.heckePow_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HorizonHecke.hecke_cosh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HorizonHecke.hecke_eq_ramanujan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HorizonHecke.horizon_iff_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Ramanujan167.ihara_root_on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Hysteresis.single_well' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Hysteresis.double_well' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Hysteresis.band_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -54,4 +57,4 @@
 'RH.HalfBoost.twist_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalfBoost.boost_boltzmann' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalfBoost.at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7357 MB, largest Lean process 8386 MB, 28 s compiling, done
+memguard: lowest available 7730 MB, largest Lean process 3288 MB, 3 s compiling, done
