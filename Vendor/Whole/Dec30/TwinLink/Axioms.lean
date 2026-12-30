@@ -2,6 +2,7 @@ import Vendor.Whole.Dec30.TwinLink.TwinSquare
 import Vendor.Whole.Dec30.TwinLink.TwinTilt
 import Vendor.Whole.Dec30.TwinLink.PentagramTurn
 import Vendor.Whole.Dec30.TwinLink.ThinRhomb
+import Vendor.Whole.Dec30.TwinLink.OneChain
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -78,3 +79,6 @@ import Vendor.Whole.Dec30.TwinLink.ThinRhomb
 #print axioms RH.TwinLink.thin_diagonal_is_unit
 #print axioms RH.TwinLink.thick_diagonal_is_unit
 #print axioms RH.TwinLink.thin_rhomb_144
+#print axioms RH.TwinLink.steps_are_vacuum
+#print axioms RH.TwinLink.twin_chain
+#print axioms RH.TwinLink.twin_chain_beam
