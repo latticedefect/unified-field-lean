@@ -7991,3 +7991,9 @@ Tom: "Wire count_nat to the golden Dedekind zeta". Join 468 (`RH.GoldenLadder.De
 Tom: "Parity theorem", after "are you THINKing". Join 471.
 
 **What it says.** The sphere-packing theorems are sign conditions on the imaginary axis, where `Δ` is positive; Lehmer's question lives in the `q`-coefficients, where no sign helps and congruences do. Mod 2: `τ(n)` is odd exactly at the odd squares (`tauZ_zmod_two`), so `d₂(m)`, the coefficients of `Δ²`, are odd exactly at `m = 2k²` with `k` odd (`odd_d2Z_iff`): no Leech shell `S_{2k²}` is a 12-design, and the two eigenforms of weight 24 differ there (`not_isIsoDesign_twelve_two_mul_sq`, `eigen_ne_two_mul_sq`). An infinite family with no hypothesis, of density zero; the congruence, `Δ² ≡ Δ(q²)` mod 2, is classical, and the proof in the tree is new.
+
+### 10.443 The 30th: the twin chain inside E8
+
+Tom: "wire the Coxeter icosian map into the twin chain". Join 472 (`RH.TwinLink`, 12 theorems, standard axioms).
+
+**What it says.** The two steps of shell 55 at the twin pair `(11, 13)`, `2 + ζ` and `2 + ζ²`, are lattice maps of `E₈` built from its Coxeter element: `2 + C⁶` and `2 + C¹²` (`coxeter_pentagon_step`, `coxeter_pentagram_step`). The lower twin is the matrix identity `(2 + C⁶)(2 + C¹²)(2 + C¹⁸)(2 + C²⁴) = 11` (`coxeter_eleven`), `Φ₅(−2)` at the Coxeter element's fifth turn, which in the golden element is `(5 + 2G)(3 − 2G) = 11` (`coxeter_step_pairs`). Applied to a unit, the step product lands in the set of `120 · (11 · 13 + 1)` icosians the twin square counts (`coxeter_lands_eleven`). `icosian_twin_chain` puts it with the twin link and rung 7's Coxeter phase.
