@@ -8289,3 +8289,9 @@ Tom: "Port and prove it". Join 511 (`RH.KissingSlope`, 59 theorems; four of Math
 **What it says.** Poisson summation for the dilation operator `x · ∇` (`euler_poisson`), applied to Viazovska's dimension-24 function, sees only the kissing shell: `196560 · 2 f′(2) = −24`, so `f′(2) = −1/16380` (`slope_from_kissing`), and from Math Inc's `f′(2)` the Leech lattice has `196560` minimal vectors (`kissing_from_slope`). On every even unimodular lattice with roots the same identities give `f(√2) = 𝓕f(√2)` and a relation among the data at `√2` with `τ(2)` as a symbol (`tau_two_relation_of`), from which Ramanujan's `τ(2) = −24` follows with Math Inc's values (`tau_two_from_magic`).
 
 **What it teaches.** The magic function's special values are fixed by Poisson summation over the genus: its slope at the contact shell is the kissing number, and its data at the missing root shell carry Ramanujan's `τ(2)`.
+
+### 10.481 The 30th: the Coxeter middles in the Kuznetsov phases
+
+Tom: "wire the Coxeter middles into the Kuznetsov phases". Join 512 (`RH.TwinLink`, 7 theorems, standard axioms).
+
+**What it says.** A twin pair's Kuznetsov phase turns by `−2π/K`. Its powers reach `e^{2πi/a}` exactly when `a ∣ K` (`root_mem_powers_iff`). Every twin middle is a multiple of 6, so the phase always reaches the sixth turn, the Coxeter element's right factor `ω`; at an identity middle (`30 ∣ K`) it also reaches the fifth turn `ζ` and the Coxeter turn, and at a pentagram middle neither (`phase_coxeter_middle`). On the ladder rung 7 reaches the Coxeter turn in one phase, rungs 5 and 13 reach only the hexagon (`rung_phase_coxeter`, `phase_coxeter_chain`).
