@@ -12310,6 +12310,18 @@ the lines anticommute (rest) and `Φ = π` where they commute.
   and its two planes close from `0.655` apart at `l = 3` to `0.226` at `l = 4`. So `41%` of the price is the product of the two sheets' fluxes and
   `59%` is in the planes that mix a short and a long direction, the short sheet's half turn carried across the long plane.
 
+**A trial clog from the two Kerr phases, computed, not proved** (Tom: "Build and cost it"). The short sheet is the tree's own path
+`E(τ, k)` of `RH.ThickClog.trial` (frame turn `τ`, curvature `k`), but with radial profiles `τ = (π/4)(1 + tanh(a_t(ρ − r_t)))` and
+`k = (π/2l²)(1 − tanh(a_k(ρ − r_k)))`, `ρ` the distance from the clog in units of `l`, in place of the square shells. The long field is abelian
+about the sheet's core axis, with flux on each plaquette equal to the sheet's curvature, scaled to a half turn, carried to the walls by a Dirac
+string on the clog's row. The four profile numbers are tuned to the least cost. Counted the same way, `RH.ThickClog.trial` costs `100.7`, `102.2`,
+`102.2` at `l = 2, 3, 4`. The new trial costs `10.9`, `15.3`, `18.2`, `21.4`, `23.0` at `l = 2, 3, 4, 6, 8`: five to six times less, but about
+twice `π²`, still growing with `l` though more slowly (the cheapest clog: `6.67`, `9.07`, `9.47`). At `l = 8` the 01 and 23 planes cost `3.1` and
+`4.9`, the mixed planes `3.8`, `2.0`, `5.6`, `3.6`: the excess is where the short sheet's frame turn meets long links that turn about one fixed
+axis. Taking the long flux equal to the sheet's curvature without the scaling costs a little more (`19.7`, `22.2`, `23.8`). The cheapest clog does not
+pay this: its long links follow the sheet's frame (at `l = 3` the axis of the short sheet's commutator at the clog and that of the long plaquette
+there agree to `0.95`).
+
 ## 402. The adelic lift from the Brandt step at every prime level: weight-two Hecke eigenvalues are gln eigenforms at every level, 2026-12-29
 
 Tom: "why is this not already proven?", "Yes, do it here". Lean: `Vendor/Whole/Dec29/RHPhysics/EigenformDictionary.lean`, `RH.Physics`, 5 theorems printed in
