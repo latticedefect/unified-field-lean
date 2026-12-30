@@ -796,6 +796,11 @@ flat end, as first stated, the steps are false. Stopped at the crossover with an
 `physical_gap_of_stop`), what is left is `Purer` above the line and the box of one weight of influence below `1/4`; the tree has
 that box below `1/14` (`defW_le_of_infl`).
 
+The step has the form of Perelman's W. With `W = −log(1 − defB)` one step is `W(fine) = excess + W(coarse)`, the excess being the loss of free energy that is not additive in
+the period (`RH.FiveProved.blockW_step`), so `Purer` holds exactly when `W` does not rise from the coarse box to the fine one, that is when the excess is not positive
+(`purer_iff_mono`, `purer_iff_excess`). Where it holds at every scale for `K` steps, the fine box of side `2^K L₀` is as pure as the coarse one after them (`defB_chain_le`). It
+is the same question in other words: the sign of the excess is open.
+
 Two of the pieces are now proved, and the third is located. SameTable's box defect is PurityStep's for every plaquette weight
 (`defB_eq_defW`, the time-slicing redone for weights). With the renormalisation invariance (`defB_renorm`), the end of the descent is
 proved at the tree's own entry: the gap at `P` follows from the steps alone, at most `4P + 8 log P + 36` of them, with the box
