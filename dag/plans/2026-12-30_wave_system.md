@@ -126,6 +126,32 @@ hits above, with files and statements; the agent sends its table of tree hits be
 * **Next**: 2c (the Eisenstein transform, Roelcke–Selberg for the even half) and L3 (the wave group), then L5. Maass–Selberg
   is the Gram identity 2c needs: it is the isometry of the Eisenstein transform on truncated packets.
 
+## 2c: the Eisenstein transform (started 2026-12-30)
+
+Tom, 2026-12-30: "Start 2c, the Eisenstein transform".
+
+**First input, proved (me):** `RH.WaveSystem.norm_phi_le` (`WaveSystem/PhiBound.lean`): `‖φ(s)‖ ≤ 1 + (2 Re s − 1)/|Im s|` for
+`Re s > ½`, `Im s ≠ 0`, from Maass–Selberg at height `1` (`(1 − |φ|²)/(2σ − 1) − Im φ/t = ‖Λ¹E(·, s)‖² ≥ 0`), and
+`norm_phi_le_two_mul` (`≤ 2σ₀` on `½ < Re s ≤ σ₀`, `|Im s| ≥ 1`). No bound on `1/ζ` is needed to move contours. Shared
+conventions in `WaveSystem/Profile.lean`: `Profile` (smooth compactly supported `k`, `h(y) = k(log y)`), `hhat P s = ∫ k(u)e^{−su}du`,
+`Profile.lap` (`k′ − k″`), `ipLine g h σ`, `eisT P t = ĥ(½ + it) + φ(½ − it) ĥ(½ − it)`.
+
+**The argument** (pseudo-Eisenstein series; Iwaniec, *Spectral Methods*, ch. 7):
+1. `Ψ_P(z) = Σ_{W∞\W} h(Im gz)` (the tree's `incEis`, complex-valued) is `W`-invariant, bounded, and vanishes on the tile above the
+   top of `supp h`, so it lies in `L²(tile)`. Unfolding: `∫_tile conj(F) Ψ_P = ½ ∫₀^∞ h(y) conj(ct F(y)) dy/y²`.
+2. Hence `⟪1, Ψ_P⟫ = ½ ĥ(1)`, `⟪E(·, ½ + it), Ψ_P⟫ = ½ eisT P t`, `(span Ψ)ᗮ` = the even functions with zero constant term, and
+   `ΔΨ_P = Ψ_{P.lap}` with `ĥ_{P.lap}(s) = s(1 − s) ĥ(s)`.
+3. For `σ > 1`: `Ψ_P = (1/2πi) ∫_{(σ)} ĥ(s) E(·, s) ds`, so `ct Ψ_h(y) = h(y) + (1/2π) ∫ φ(s) ĥ_h(s) y^{1−s} dt`, and
+   `⟪Ψ_g, Ψ_h⟫ = ½ ipLine g h σ`.
+4. `ĥ` decays like `C/(1 + t²)` in strips and `φ` is bounded there (1st input), so the line moves to `Re s = ½` past the one pole
+   `s = 1` (residue `3/π`): `ipLine g h σ = (3/π) ĥ_h(1) conj ĥ_g(1) + (1/4π) ∫ eisT_h(t) conj eisT_g(t) dt`.
+5. Plancherel: `⟪Ψ_g, Ψ_h⟫ = ⟪Ψ_g, 1⟫⟪1, Ψ_h⟫/vol(tile) + (1/2π) ∫ conj⟪E_t, Ψ_g⟫ ⟪E_t, Ψ_h⟫ dt`. The Eisenstein transform
+   `f ↦ (t ↦ ⟪E(·, ½ + it), f⟫)` extends from `span Ψ ⊖ ℂ·1` to an isometry of the continuous subspace into `L²(ℝ, dt/2π)`, and
+   `L²_even = ℂ·1 ⊕ L²_cont ⊕ L²_cusp`, with the Laplacian acting on `L²_cont` as multiplication by `¼ + t²`.
+
+**Tracks:** D1 (Opus, `WaveSystem/TrackD1/`): steps 1–3, the automorphic side. D2 (Opus, `WaveSystem/TrackD2/`): the transform's
+basics (holomorphy, decay, inversion, `hhat_lap`) first, then step 4. Step 5 is the assembly, after both.
+
 ## Size and honest risk
 
 L1: one or two sessions. L4: several (Paley–Wiener from scratch). 2c is a classical theorem of real depth and is the risk: weeks.
