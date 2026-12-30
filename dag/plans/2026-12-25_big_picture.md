@@ -8391,3 +8391,9 @@ Tom: "go after the parity input over ℤ". Join 527 (`RH.TwinPrime.parity_input_
 **What it says.** Over `𝔽_q[t]`, for every odd `q` and every shift `h ≠ 0`, the Möbius correlation over monic quadratics is exactly `Σ_f μ(f) μ(f + h) = −q` (`chowla_quadratic`). The reason is Pellet's formula, which writes `μ(f) = χ(b² − 4c)`, so the sum is a Jacobsthal sum. Over `ℤ`, `μ(N)` is the sign that Fricke's swap of the level's holes, `d ↔ N/d`, puts on their Möbius vector (`moebius_fricke`). The parity of a twin pair is that sign at its twin level `(n + 1)² − 1` (`twin_parity_level`), the level where every wave reads the pair. Numerically, `Σ_{m ≤ x} μ(m² − 1)` stays below `√x` up to `10⁸`.
 
 **What it teaches.** Parity is a sign in both worlds. Over the polynomials the sign is a character of a polynomial in `f`, and that is what makes it cancel. Over the integers it is the Fricke sign on the holes of `m² − 1`, and the one missing thing is a polynomial in `m` of which that sign is a character.
+
+### 10.493 The 30th: chirality and ABC stacking
+
+Tom: "chirality to abc stacking". Join 528 (`RH.TwinLink`, 9 theorems, standard axioms).
+
+**What it says.** E8's Coxeter element is `C¹⁵ · C¹⁰ · C⁶`; its three-fold screw `C¹⁰ = x ↦ x ω⁴` is the `ABC` stack, with positions `1, C¹⁰, C²⁰` (`coxeter_three_factors`, `stack_readings`). Every twin pair stacks its lower twin at `C`, its middle at `A`, its upper twin at `B`, the `ABC` order of the time crystal's positively spinning hole (`twin_stack`, `twin_stack_hand`). The twin mirror keeps the stack and swaps the pentagram hand (`mirror_stack_pentagram`): the twin chain's chirality is pentagonal (`chiral_stack_chain`).
