@@ -1,0 +1,36 @@
+-- module Theorems/Thm_RH_E8Hodge_lattice_signature_1_9.lean 265b5f2d4acc1fc2
+-- module Theorems/Thm_RH_Hodge_hodge_index_theorem_surface.lean bf6899c11cdd32cd
+-- module Theorems/Thm_RH_WeilCS_weil_bound.lean 06e60f1a75f7d0aa
+-- module Theorems/Thm_RH_riemann_hypothesis.lean d1db6bbb977f96f5
+-- module Vendor/Whole/Dec24/GravityLaw/Calculus/Curvature.lean b3951e11cc7fe496
+-- module Vendor/Whole/Dec24/GravityLaw/DeWittWave/Geometry.lean 0b24e6e2b5c84908
+-- module Vendor/Whole/Dec24/GravityLaw/DeWittWave/Polar.lean a58870b54339ce6b
+-- module Vendor/Whole/Dec24/PlaneJoins/TriangleStar.lean 8b4d13a3d005c718
+-- module Vendor/Whole/Dec25/YmChainJoins/KreinPencil.lean e18fec58df561473
+-- module Vendor/Whole/Dec27/HoleDirections/Count.lean 3d72b91b48a8d3c1
+-- module Vendor/Whole/Dec27/HoleDirections/TurnedPlanes.lean 7c2dc21c69518594
+-- module Vendor/Whole/Dec29/PatchWide/Gap.lean 193bdac97260da71
+-- module Vendor/Whole/Dec29/ThesisCh14/EveryLevel.lean ed38bafc8d14d012
+-- module Vendor/Whole/Nov07/WeilPositivity/HasseElliptic.lean a8686c3b88d6a8b6
+-- module Vendor/Whole/Nov17/HodgeCount/FarGhost.lean fbd8db1b5c23ebf1
+-- module Vendor/Whole/Nov21/HodgeKernel/HodgeKernel.lean 623a39765ab20bc6
+'RH.GravityLaw.Calculus.minkowski_isLorentzianAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.TriangleHodge.hodgeHyp_of_oneNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.E8Hodge.lattice_signature_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.DeWittWave.dewitt_isLorentzianAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.DeWittWave.pullback_dewitt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleDirections.size_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleDirections.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleDirections.kerr_opens_cold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleDirections.eight_opens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilCS.weil_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hodge.hodge_index_theorem_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilPos.frobeniusTrace_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HodgeKernel.H0_kernel_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Door1.riemannHypothesis_iff_noNegPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh14.graph_rh_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YmChainJoins.brandt_no_negPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YmChainJoins.uniformGap_iff_no_negPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PatchWide.uniformGap_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 21825 MB, largest Lean process 5376 MB, 3 s compiling, done
