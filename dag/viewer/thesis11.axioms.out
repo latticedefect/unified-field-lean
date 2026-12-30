@@ -1,0 +1,57 @@
+-- module Theorems/Thm_RH_Connect_BrandtGolden_brandt_on_golden.lean 436c9b026d737427
+-- module Theorems/Thm_RH_Connect_BrandtGolden_frob_minus_space.lean d5cc0427e2b75907
+-- module Vendor/Whole/Dec13/BoostRotation/BoostRotation.lean 4db9b2ce4278205e
+-- module Vendor/Whole/Dec14/HorizonHecke/HorizonHecke.lean 75ea6c4ff34382fc
+-- module Vendor/Whole/Dec24/OggTheorem/OggJoins.lean c9bf0e8a8def6df3
+-- module Vendor/Whole/Dec28/Hysteresis/DoubleWell.lean 5b4c6bc9a82649d1
+-- module Vendor/Whole/Dec28/Hysteresis/Ladder.lean 1fccd1572bdbf424
+-- module Vendor/Whole/Dec30/HalfBoost/HalfBoost.lean a7dc558c64dd1f0a
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/GoldenBell.lean 0a29b0b718237545
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/HeckeGalois.lean 3a124d6c6571243c
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/MeasurementFrobenius.lean 625773b532daaa01
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/Readout.lean 24e685f9bafeeeb3
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/Uncertainty.lean d6a7bd462f1f7a80
+-- module Vendor/Whole/Nov16/LightCone.lean 74fbe499712694cc
+-- module Vendor/Whole/Nov16/TurokLetter/TurokLetter167.lean 2b79e8f396746125
+'RH.TurokLetter.massForm167_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightCone.re_half_iff_confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.Tp_sq_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.readout_trivial_iff_monster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.decoheres_iff_not_monster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.decoheres_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.measurement_level_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.readout_eq_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.readout_eq_self_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OggTheorem.ogg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.BrandtGolden.frob_minus_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.BrandtGolden.brandt_on_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.Z_anticomm_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.readout_of_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.H_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.chsh_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.anticomm_uncertainty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.uncertainty_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.golden_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.golden_energy_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.tower_goldenR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.T4_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.T4_brandt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.golden_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BoostRotation.heckePow_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HorizonHecke.hecke_cosh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HorizonHecke.hecke_eq_ramanujan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hysteresis.single_well' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hysteresis.double_well' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hysteresis.band_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hysteresis.window_is_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hysteresis.isLocalMin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hysteresis.hasDerivAt_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hysteresis.ladder_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Hysteresis.cusp_one_well_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.half_boost_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.half_boost_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.threshold_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.twist_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.boost_boltzmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 7357 MB, largest Lean process 8386 MB, 28 s compiling, done
