@@ -8281,3 +8281,11 @@ Tom: "Try the duality". Join 510 (`RH.PurerDuality`, 27 theorems, standard axiom
 **What it says.** 't Hooft's duality, added to every earlier input, still does not give `Purer` (`known_not_enough_with_duality`): the witness is the confined vacuum and the Higgs octet, and every twisted box is pure (`defZ_twisted`).
 
 **What it teaches.** The defect lives where every twist cancels; no statement about one theory's twisted functions reaches it. What is left is one inequality about the step: heat onto the flux sector at least as much per site as onto the vacuum.
+
+### 10.479 The 30th: the slope of the magic function is the kissing number
+
+Tom: "Port and prove it". Join 511 (`RH.KissingSlope`, 59 theorems; four of Math Inc's files ported).
+
+**What it says.** Poisson summation for the dilation operator `x · ∇` (`euler_poisson`), applied to Viazovska's dimension-24 function, sees only the kissing shell: `196560 · 2 f′(2) = −24`, so `f′(2) = −1/16380` (`slope_from_kissing`), and from Math Inc's `f′(2)` the Leech lattice has `196560` minimal vectors (`kissing_from_slope`). On every even unimodular lattice with roots the same identities give `f(√2) = 𝓕f(√2)` and a relation among the data at `√2` with `τ(2)` as a symbol (`tau_two_relation_of`), from which Ramanujan's `τ(2) = −24` follows with Math Inc's values (`tau_two_from_magic`).
+
+**What it teaches.** The magic function's special values are fixed by Poisson summation over the genus: its slope at the contact shell is the kissing number, and its data at the missing root shell carry Ramanujan's `τ(2)`.
