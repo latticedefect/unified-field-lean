@@ -132,6 +132,9 @@ inequality between the two hands, and its remainder is the defect of one hand: `
 (`RH.ClogLimit.cheapest_one_hand`, through `cut_charge`): it is a self-dual fractional instanton of charge one half. The thick clog's core is
 't Hooft's self-dual field of constant curvature, and its `461` is the two-handed join to the walls; a field one-handed everywhere between walls at
 rest, the non-abelian instanton on `T² × R²`, would bring the string's price to `π²`.
+The string's rate is in fact the least price of a clog between walls at rest: such a cheapest clog exists by compactness
+(`RH.ThickClog.exists_rest_min`, as `RH.ClogLimit.exists_least` finds the closed one), and the area law holds at its price plus any `ε`
+(`rest_area`). That price is below `461` (`restPrice_lt`) and, computed, `6.67`, `9.07`, `9.47` at the thicknesses `2`, `3`, `4`.
 
 **From `L` to `2L`.** At a fixed side the weight of the clog falls like `e^{−e(L)β}`, `e(L)` the least cost there (`RH.ClogStep.count_rate`). As
 `e(L)` climbs to `π²`, there is no factor `λ > 0`, however small, by which the weight is kept at every doubling from some size and some

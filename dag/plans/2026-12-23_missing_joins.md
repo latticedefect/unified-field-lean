@@ -11780,3 +11780,31 @@ Tom: "maybe the proof path is trash"; "you're not thinking and using the materia
 **Not settled.** The simple vacuum at each finite side (`transfer_hasRatio`) and the centre symmetry are proved too and are not in `Known`; the example does not have the first. No gap follows, and the proved range is unchanged.
 
 **The test that goes with it** (Monte Carlo, `compute/bond_move.c`): on boxes up to `8⁴` the comparison holds with room while the box is nearly pure; a sign at every point of the path is not supported.
+
+## 385. The cheapest clog between walls at rest, found by compactness, and the string at its price, 2026-12-29
+
+Tom: "build the one-handed instanton between walls at rest", "the two handed is the reflection, its the glued", "its got to find a stable wiggle",
+"you're not thinking and reading on how this works". Lean: `Vendor/Whole/Dec29/DiracHands/RestClog.lean`, `RH.ThickClog`, 9 theorems, standard axioms.
+
+**How the tree's clog works, read for this.** `RH.ClogLimit` reads a clog as a path of slices that closes up to a turn `P`, the holonomy round time
+(`Turn`, `Cut.pth_loop`). The crossed unit makes `P` change sign half way round (`pth_deck`), so `P` passes through real part `0` on a layer; away
+from it `P` is pushed to `±1` (`Axis.rho`, `Push`); near it everything turns about one axis (`Straight`); the flux through the layer is odd
+(`Odd.odd_flux`) and the charge is that flux times the layer's angle (`Tally`): the wiggle that the odd flux holds steady, and `drift` bounds how
+fast the charge can move. The cheapest such field is found by compactness (`Least.exists_least`) and does not bunch up (`calm`). In a tile the same
+wiggle is the holonomy across the tile along `3` turning from `+1` to `−1` past the spot, through whose layer the short sheet's flux passes; near
+the layer the sheet turns about one axis, at the walls it is the anticommuting flat pair (`TileRest.sheet_rigid`), and the thick clog's frame turn
+`T(τ)` joins the two.
+
+**Proved, with no hypothesis.** **`exists_rest_min`**: among the fields of the tile whose seen links off the inside are the walls at rest
+(`restSet`, closed), one has least action with the clog: the stable configuration, found as `exists_least` finds the closed one.
+**`restPrice`**, `restPrice_attained`, `restPrice_le_trial`, `restPrice_lt`: its price, attained, at most the thick clog's action, `< 461`.
+**`rest_area`**: for every `ε > 0`, the string's share on the block `l, l, 5l·n, 5l·m` is at most `2 exp(−n m · m₀ e^{−(restPrice l + ε)β}/2)`
+at every `β ≥ β₀`: the area law at the price of the cheapest clog at rest, in place of the `461` of one explicit field (`RH.ThickClog.area_of_clog`).
+
+**What it is not.** The price is not computed in Lean: computed by `compute/thick_clog.py`, `6.67`, `9.07`, `9.47` at `l = 2, 3, 4`, on the way to
+`π²`. That it tends to `π²`, and that the cheapest field at rest has one hand in the limit as the closed one does (`RH.ClogLimit.cheapest_one_hand`),
+are open: the closed proof's calm and cut steps would have to be redone between walls. The reflection (Tom: "the two handed is the reflection, its
+the glued") is not used here.
+
+**What it teaches.** The string's rate is a variational number, the least price of one clog between walls at rest; the explicit field only bounds it.
+What stands between it and `π²` is the same wiggle the closed clog has, held between rigid walls.

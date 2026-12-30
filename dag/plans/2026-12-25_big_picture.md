@@ -7374,3 +7374,12 @@ Tom: "I keep telling you to search and connect". Join 383. Searched by the objec
 - In the build: the seam and the box's flux were FluxFourier's.
 
 New today are SU(2)'s duality with the magnetic twist and hard ≤ soft.
+
+### 10.365 The 29th: the cheapest clog at rest
+
+Tom: "build the one-handed instanton between walls at rest", "its got to find a stable wiggle". Join 385. `RH.ThickClog.exists_rest_min`: between walls at
+rest a cheapest clog exists, found by compactness as the closed one is (`RH.ClogLimit.exists_least`); `rest_area`: the string costs in proportion to its
+area at the rate `restPrice l + ε`, the price of that clog, at most the thick clog's `< 461` and computed `6.67`, `9.07`, `9.47` at `l = 2, 3, 4`.
+
+**What it says.** The stable wiggle is the holonomy across the tile turning from `+1` to `−1` past the clog, with the short sheet's flux through its layer;
+the string's rate is its least price, and whether that tends to `π²` with one hand is the next step.
