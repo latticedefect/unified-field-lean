@@ -7739,3 +7739,9 @@ Tom: "wire the frobenius latitudes into the window". Join 424: 8 theorems, stand
 Tom: "prove the r-tilt in lean". Join 426: 7 theorems, standard axioms.
 
 **What it says.** Kuznetsov's kernels are averaged over the window weighted by the spectral parameter; the diagonal and the Eisenstein term are not. For a Gaussian window `N(t, H²)` the weighted window has its centre at exactly `t + H²/t` (`tilt_centre`), averages `e^(zr)` to `(1 + H²z/t) e^(zt + H²z²/2)` (`tilt_average`), and differs from the Gaussian moved to `t + H²/t` by at most `(H²|z|/t)²` (`tilt_first_order`). The shift is largest at small `t`, where the even sector's small turns missed.
+
+### 10.404 The 30th: the tilt in the Frobenius window
+
+Tom: "wire the tilt into the frobenius window". Join 427: 7 theorems, standard axioms.
+
+**What it says.** The window tilted by the spectral parameter turns a locked latitude's clock forward by `H² log p/t` (`tilted_locked`, `tilt_turns_clock`) and leaves a free latitude's Haar means alone (`tilt_free`). Kuznetsov's identity tilts the waves and the kernels and leaves the beam untilted (`untilted_locked`): the tilt moves only the window the kernels see. A wide window still parts the two kinds at `λ(p²)` (`tilted_wide`, `locked_vs_free`).

@@ -12949,3 +12949,20 @@ Tom: "prove the r-tilt in lean". Lean: `Vendor/Whole/Dec30/WindowAverage/Tilt.le
 **What it teaches.** The diagonal and the Eisenstein term see the window as it is; the Kloosterman kernels see it weighted by the spectral parameter, which moves it up by `H²/t`. At `t = 20`, `H = 3` that is `0.45`. In the even sector, where the prediction is a difference of two terms near `0.85` divided by a weight near `0.5`, a shift of that size in the kernels moves the answer by about `0.04`: the size of the miss at small turns. The computation with the tilt is running.
 
 **Triviality.** The mean and the second moment are Mathlib's; `tilt_exp` is a derivative. The content is where the tilt goes: into the kernels and not the diagonal or the Eisenstein term.
+
+## 427. The tilt in the Frobenius window, 2026-12-30
+
+Tom: "wire the tilt into the frobenius window". Lean: `Vendor/Whole/Dec30/WindowAverage/TiltFrobenius.lean`, `RH.WindowAverage`, 7 theorems, standard axioms. It joins join 426 (the r-tilt) to join 424 (locked and free latitudes).
+
+**What was there**, used by name. Join 426's `tilt_exp`, `tilt_mass`; join 424's `haar_first`, `haar_second`, `locked_vs_free`; Mathlib's `gaussianReal`, `complexMGF_id_gaussianReal`, `integrableExpSet_id_gaussianReal`, `integrable_cexp_mul_of_re_mem_interior_integrableExpSet`, `integrable_pow_mul_cexp_of_re_mem_interior_integrableExpSet`, `Real.cos_bound`, `Real.sin_bound`, `Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero`.
+
+**In Lean** (window `N(t, v)`, `v = H²`; a locked latitude at the prime `p` has `θ = r L`, `L = log p`).
+- **`untilted_locked`**: over the untilted window the beam's frequency `2 cos(rL)` averages to `2 cos(tL) e^(−vL²/2)`. This is how Kuznetsov's Eisenstein term, which carries no `r`, sees the beam.
+- **`tilted_locked`**: over the window tilted by `r` it would average to `2 (cos(tL) − (vL/t) sin(tL)) e^(−vL²/2)`.
+- **`tilt_turns_clock`**: `|2 (cos θ − y sin θ) − 2 cos(θ + y)| ≤ 2y²` for `|y| ≤ 1`; with `θ = tL`, `y = vL/t`, the tilted average is the untilted one at the latitude `(t + v/t) L`, to second order. The tilt turns a locked latitude's clock forward by `H² log p/t`.
+- **`tilt_free`**: anything that does not depend on `r` has itself as its tilted average; a free latitude's law does not depend on `r`, so Haar's means `0` and `0` stand under the tilt.
+- **`tilted_wide`**: tilted or not, a wide window sends a locked latitude's mean to `0` (`v e^(−vL²/2) → 0`), so the parting at `λ(p²)` (`locked_vs_free`) holds either way.
+
+**What it teaches.** In Kuznetsov's identity the waves, counted with their own density, and the Kloosterman kernels see the window tilted; the beam, through the Eisenstein term, sees it untilted. On the waves' free latitudes the tilt changes nothing in Haar's means: it only moves the window the kernels see, from `t` to `t + H²/t` (join 426). On the beam's locked latitudes it would turn the clock by `H² log p/t`, which is why the beam must be taken untilted. The one tilt sorts the two kinds of Frobenius latitude a third time: free ones are tilted and do not notice it, locked ones would notice it and are not tilted.
+
+**Triviality.** `tilt_free` is linearity; the locked averages are the moment-generating function and its derivative at `± iL`; `tilt_turns_clock` is Taylor with Mathlib's bounds. The content is the bookkeeping of which side of the identity the tilt lands on.

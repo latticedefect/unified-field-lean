@@ -16169,6 +16169,7 @@ import Vendor.Whole.Dec30.WindowAverage.CurvedPhase
 import Vendor.Whole.Dec30.WindowAverage.WickWindow
 import Vendor.Whole.Dec30.WindowAverage.FrobeniusWindow
 import Vendor.Whole.Dec30.WindowAverage.Tilt
+import Vendor.Whole.Dec30.WindowAverage.TiltFrobenius
 import Vendor.Whole.Dec30.WindowAverage.Axioms
 import Vendor.Whole.Dec30.ConfinedPeak.ConfinedPeak
 import Vendor.Whole.Dec30.ConfinedPeak.ZeroTemperature
