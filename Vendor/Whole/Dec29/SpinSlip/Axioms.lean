@@ -9,6 +9,7 @@ import Vendor.Whole.Dec29.SpinSlip.Corner
 import Vendor.Whole.Dec29.SpinSlip.CellCorner
 import Vendor.Whole.Dec29.SpinSlip.GravityPull
 import Vendor.Whole.Dec29.SpinSlip.PullSource
+import Vendor.Whole.Dec29.SpinSlip.PullSwap
 import Vendor.Whole.Dec29.SpinSlip.AllSeas
 
 /-! The axioms of the spin's slip and light's torus past `g = 2` (`RH.SpinSlip`). -/
@@ -192,3 +193,15 @@ import Vendor.Whole.Dec29.SpinSlip.AllSeas
 #print axioms RH.SpinSlip.pull_of_lights
 #print axioms RH.SpinSlip.lights_needed
 #print axioms RH.SpinSlip.circle_shrinks
+#print axioms RH.SpinSlip.cost_legs
+#print axioms RH.SpinSlip.light_legs
+#print axioms RH.SpinSlip.pull_is_gravity
+#print axioms RH.SpinSlip.dual_inverts
+#print axioms RH.SpinSlip.only_relative
+#print axioms RH.SpinSlip.cost_is_space
+#print axioms RH.SpinSlip.sheets_relative
+#print axioms RH.SpinSlip.sheets_modulus
+#print axioms RH.SpinSlip.sheets_add
+#print axioms RH.SpinSlip.swap_selects
+#print axioms RH.SpinSlip.ladder_swap
+#print axioms RH.SpinSlip.lights_relative
