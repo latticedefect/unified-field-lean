@@ -1,7 +1,7 @@
 import Vendor.Whole.Dec30.ThesisDirac.GoldenDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccField
-import Vendor.Whole.Dec30.ThesisDirac.ColourMass
+import Vendor.Whole.Dec30.ThesisDirac.EvenWaves
 
 #print axioms RH.ThesisDirac.ofC_mul
 #print axioms RH.ThesisDirac.ofC_one
@@ -187,3 +187,43 @@ import Vendor.Whole.Dec30.ThesisDirac.ColourMass
 #print axioms RH.ThesisDirac.field_keeps_plane
 #print axioms RH.ThesisDirac.pull_on_cells
 #print axioms RH.ThesisDirac.electron_of_field
+#print axioms RH.ThesisDirac.frob_flip
+#print axioms RH.ThesisDirac.frob_plane
+#print axioms RH.ThesisDirac.crossing_add
+#print axioms RH.ThesisDirac.even_plane
+#print axioms RH.ThesisDirac.hecke_no_crossing
+#print axioms RH.ThesisDirac.step_no_crossing
+#print axioms RH.ThesisDirac.even_field
+#print axioms RH.ThesisDirac.crossing_landing
+#print axioms RH.ThesisDirac.flip_pair
+#print axioms RH.ThesisDirac.crossing_green
+#print axioms RH.ThesisDirac.green_frob
+#print axioms RH.ThesisDirac.crossing_red
+#print axioms RH.ThesisDirac.crossing_blue
+#print axioms RH.ThesisDirac.photon_share
+#print axioms RH.ThesisDirac.weigh_pairs
+#print axioms RH.ThesisDirac.crossing_weigh
+#print axioms RH.ThesisDirac.crossing_leaving
+#print axioms RH.ThesisDirac.crossing_mean
+#print axioms RH.ThesisDirac.share_mean
+#print axioms RH.ThesisDirac.share_weigh
+#print axioms RH.ThesisDirac.both_zero_iff
+#print axioms RH.ThesisDirac.electron_with_spin
+#print axioms RH.ThesisDirac.energies_of_parts
+#print axioms RH.ThesisDirac.gap_of_mass
+#print axioms RH.ThesisDirac.gap_reached
+#print axioms RH.ThesisDirac.symm_split
+#print axioms RH.ThesisDirac.integrate_out
+#print axioms RH.ThesisDirac.way_back
+#print axioms RH.ThesisDirac.hands_equation
+#print axioms RH.ThesisDirac.electron_equation
+#print axioms RH.ThesisDirac.detour_matrix
+#print axioms RH.ThesisDirac.mass_both
+#print axioms RH.ThesisDirac.mass_keeps_off
+#print axioms RH.ThesisDirac.hands_meet
+#print axioms RH.ThesisDirac.meetZ_mul
+#print axioms RH.ThesisDirac.meetR_mul
+#print axioms RH.ThesisDirac.pair78_meet
+#print axioms RH.ThesisDirac.mass_where_hands_meet
+#print axioms RH.ThesisDirac.mass_from_even
+#print axioms RH.ThesisDirac.no_mass_curve

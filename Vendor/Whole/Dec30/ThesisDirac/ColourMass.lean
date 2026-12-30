@@ -3,7 +3,7 @@ import Vendor.Whole.Dec30.ThesisDirac.GoldenDirac
 /-!
 # Mass from colour: a colour has a share of the mass term by lying unevenly on the two Frobenius pairs
 
-Tom, 2026-12-30: "Mass from colour: Prove each colour's share of Dirac's mass term and that the three cancel". Last of seven files.
+Tom, 2026-12-30: "Mass from colour: Prove each colour's share of Dirac's mass term and that the three cancel". Seventh of eight files.
 
 **The thesis.** §10.2.2 splits the step `B₂(167)` by the colour of the cell it lands on and cuts the parts down to the Frobenius-odd plane, which its §10.1.3 calls the electron's chirality pair. It looks for the mass elsewhere: in what this cut throws away, the steps between the odd plane and the
 even cells ("the Yukawa-mass mixing"). This file is about what the cut keeps.
@@ -17,9 +17,9 @@ even cells ("the Yukawa-mass mixing"). This file is about what the cut keeps.
 * **`share_green`** `= −1/(2√5)`, **`share_red`** `= share_blue = 1/(4√5)`, **`three_cancel`**. `landing_green`: the green part is the matrix `green` of `colour_turns`.
 * **`colouring_no_mass`**: for any three colours with no step between two different cells of one colour, no colour has a share exactly when 4 and 7 have one colour and 6 and 8 another.
 * **`seen_field`**, **`cells_tilted`**: why. The two pairs of cells are not the two hands. The frame of the cells is tilted against the frame of the hands by `θ₅ = arctan 2`, so the difference of a field between the pairs has a part along `X`. **`hecke_mass`**: for every operator that commutes with the step, `a + bZ` on the plane, the
-  field's part along `X` is multiplied by `a`, and `b` does not enter. For the step `a = −½`.
+  field's part along `X` is multiplied by `a`, and `b` does not enter. For the step `a = −½` (`gAr_eq_Z`).
 * **`field_on_hands`**: on the four components a field gives a constant, `γ⁵`, the mass term and `γ⁰γ⁵`, the clock's turn; the last is `√5` times as large as the mass term. **`seen_meanHop`**: with the field taken at both ends of the step the clock's part is gone.
-* **`electron_of_field`**: one field, up to its size, leaves a constant and the mass term only, `−3t` on the first pair and `2t` on the second. With the motion put beside it the energies are `−t ± √(5t²/4 + p²)`. `pull_on_cells`: that constant and mass are what the weighted step does on the 15 cells themselves.
+* **`electron_of_field`**: a field `−3t` on the first pair and `2t` on the second leaves a constant and the mass term only. By `seen_meanHop` its two means are the only ones that do, up to the size `t`. With the motion put beside it the energies are `−t ± √(5t²/4 + p²)`. `pull_on_cells`: that constant and mass are what the weighted step does on the golden plane among the 15 cells.
 
 **What it teaches.** The step has only a constant and the hand on the golden plane (`hecke_on_hands`), so what its colours have of the mass term must cancel; that part is arithmetic. What decides a share is the tilt. A field that sits on the cells cannot sit on the hands, because cells and hands are two frames `θ₅` apart, and what does not fit
 is a term that exchanges the hands. In the Standard Model too the electron has no mass by itself and gets it from a field, but in another way: there the coupling to the field joins the hands already, and any value of the field gives a mass. Here the field on the cells joins them only by its difference between the two pairs.
@@ -29,8 +29,8 @@ share at all, with `3 − B` it would be `−7` times as large. The sign of a sh
 **Readings, not theorems:** that the golden pair is the electron's hands. The three colours of the cells are a colouring of a network and are not the colours of a quark (`FccLinks.lean`), though the thesis uses one word for both. A share is the size of a mass only for the step with the field at both ends; a colour's one-sided part is not
 symmetric and has no energies.
 
-What is not here: a reason for a field that differs between the pairs, or for its size, so no value of a mass; a law for the field. The field of `electron_of_field` changes the sign of the steps on one pair, and no field with positive values has that form: any other leaves a `γ⁵`, and then the energies are not `√(m² + p²)`. The motion is put
-in. A field that differs within a pair, as red and blue do, also takes the golden waves out of the plane, and that part is not looked at. The thesis's electron at the level 197.
+What is not here: a reason for a field that differs between the pairs, or for its size, so no value of a mass; a law for the field. The field of `electron_of_field` changes the sign of the steps on one pair, and no field with positive values has that form: any other leaves a `γ⁵`, which moves the momentum at which the gap is reached and leaves the gap itself, twice the share (`energies_of_parts` in `EvenWaves.lean`). The motion is put
+in. A field that differs within a pair, as red and blue do, also takes the golden waves out of the plane; that part is `EvenWaves.lean`. The thesis's electron at the level 197.
 -/
 
 set_option autoImplicit false
@@ -282,7 +282,7 @@ theorem pull_on_cells (t : ℝ) : meanHop (pull t) * plane = plane * ((-t) • 1
       Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_add, Matrix.mul_smul]
   rw [hC, ← seen_of_plane hC, seen_pull]
 
-/-- **One field, up to its size, makes the plane's part exactly Dirac's**: a constant and a mass term. Put beside the motion with the momentum `p`, the energies are `−t ± √(5t²/4 + p²)`: the square is that, and the trace of what is squared is zero. -/
+/-- **A field that makes the plane's part exactly Dirac's**: a constant and a mass term. Put beside the motion with the momentum `p`, the energies are `−t ± √(5t²/4 + p²)`: the square is that, and the trace of what is squared is zero. -/
 theorem electron_of_field (t : ℝ) (p : Fin 3 → ℝ) :
     let H := gold 0 * ((p 0 : ℂ) • gold 1 + (p 1 : ℂ) • gold 2 + (p 2 : ℂ) • gold 3) + onHands (seen (meanHop (pull t)))
     (H + (t : ℂ) • 1) * (H + (t : ℂ) • 1) = (((Real.sqrt 5 / 2 * t) ^ 2 + dot p p : ℝ) : ℂ) • 1 ∧ (H + (t : ℂ) • 1).trace = 0 := by
