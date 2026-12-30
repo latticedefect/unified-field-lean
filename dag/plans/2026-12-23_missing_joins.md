@@ -13627,3 +13627,21 @@ Tom: "Look for the mass in §10.2.2's steps between the golden plane and the eve
 **Not shown.** Why the colours should weigh differently, so no mass in numbers. `mass_where_hands_meet` is for weights near 1: for others the hands meet at another energy, and the even waves make the weighted step. The motion acts on the hands only and is put in. `52 = dim F₄` counts the places of the two blocks; that the brackets of the three colours fill all of them is the thesis's computation, not in Lean.
 
 **Two drafts were wrong before this.** The first said that the way there and back leaves the electron without mass, because one of its two energies is zero at the momentum zero; that took the part along `γ⁵` for part of the mass. The second had the field at one end of the step on both legs, which is the block of neither the thesis's step nor the symmetric one, and left out that the plane's own part adds to it.
+
+## 465. The twin rungs in Kuznetsov's phase: `−2π/K`, `K = L_m + 1 = L_k L_{k+1}` or `5 F_k F_{k+1}`; rung 7 at one Coxeter turn of `E₈`, 2026-12-30
+
+Tom: "wire the twin rungs into the Kuznetsov phase". Lean: `Vendor/Whole/Dec30/TwinLink/{LadderPhase, CoxeterThirty}.lean` (`RH.TwinLink`, 9 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue).
+
+**What was there**, used by name: `twin_phase`, `twin_phase_eleven`, `twin_first_term_tilt` (joins 420, 429); `lucas_twin_rung`, `twin_rung_mod_eight`, `rungSet` (join 461); `RH.GoldenLadder.lucas_add_two`, `prime_rung`, and, landed during this pass, `rung_six` (the GoldenLadder session's count at every norm, join 459); Mathlib's `Real.coe_fib_eq`; E8's Coxeter element, `RH.Connect.E8Fold.coxE8_pow_thirty_vendored`, `c15_neg_vendored`, `c10_sum_vendored`, `c6_cyclotomic_vendored`, `goldE8_eq_vendored`, `goldE8_golden_vendored`.
+
+**What is here.**
+- `lucas_binet`, **`lucas_odd_add`**, **`lucas_odd_sub`**: `L_{2k+1} + (−1)^k = L_k L_{k+1}`, `L_{2k+1} − (−1)^k = 5 F_k F_{k+1}`.
+- **`twin_rung_middle`**: on a twin rung `m = 2k + 1` the twin middle `K = L_m + 1` is `L_k L_{k+1}` (`m ≡ 5 mod 8`) or `5 F_k F_{k+1}` (`m ≡ 7 mod 8`).
+- **`ladder_phase`**: there Kuznetsov's first term `4π√(L_m (L_m + 2))` lies within `π/K³` below `2π · 2K − 2π/K`, the phase `−2π/K`; the rung holds `120 K²` points; the tilt moves the term by at most `v/(π√(K² − 1))`.
+- **`ladder_phases`**: rung 5, `K = 12 = L₂ L₃`, phase `−2π/12` within `π/1728`; rung 7, `K = 30 = 5 F₃ F₄`, `−2π/30` within `π/27000`; rung 13, `K = 522 = L₆ L₇`, `−2π/522` within `π/522³`.
+- `CoxeterThirty`, **`coxeter_thirty`**: E8's Coxeter element has order exactly 30 (`C¹⁵ = −1`, `C¹⁰ ≠ 1`, `C⁶ ≠ 1`), and `G = C⁶ + C²⁴` has `G² + G − 1 = 0`. **`rung_seven_coxeter`**: the twin phase at rung 7, `(29, 31)`, is `−2π/30`, minus one Coxeter turn of `E₈`.
+- **`sixth_shell_points`**: the sixth shell has `120 · (6 · 85) = 61,200` points (`RH.GoldenLadder.rung_six`), so `61,200` icosians of squared length `2³ (2 + φ)`: SixthShell's open count, closed.
+
+**What it teaches.** On the golden ladder the twin phase is a Lucas product. Kuznetsov's first term turns by `−2π/K` at a twin pair with middle `K`; on a twin rung `K = L_m + 1`, and the doubling identities split it into two factors from the rungs below the middle, `L_k L_{k+1}` or `5 F_k F_{k+1}`, alternating with `m` modulo 8, the same residues that allow twin rungs at all. At rung 7 the middle is 30, the order of `E₈`'s Coxeter element, whose sixth power is the pentagon's fifth turn (`G² + G − 1 = 0` is the quadratic of the pentagon and pentagram traces, join 431). That 30 is the Coxeter number is a fact read beside the phase, not derived from it.
+
+**Triviality.** The identities are Binet; `ladder_phase` is `twin_phase` at `K = L_m + 1`; `coxeter_thirty` reads E8Fold's kernel identities. The Coxeter facts live in their own file so that the matrices are elaborated with `E8Fold.lean`'s instances (in the larger import cone the same statement timed out).

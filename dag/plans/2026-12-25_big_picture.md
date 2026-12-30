@@ -7929,3 +7929,9 @@ Tom: "Look for the mass in §10.2.2's steps between the golden plane and the eve
 **What it says.** The flip has no steps from the golden plane to the thirteen even waves (`step_no_crossing`); its colours have. Red goes out to one even vector, blue to the same with the other sign, green stays (`crossing_red`, `crossing_blue`, `green_frob`). Go there and back, and the hands are joined by a mass term, the square of red against blue (`mass_both`). Where the hands meet, at the energy `−½`, its coefficient is exactly `152525/(4809476√5)` (`mass_where_hands_meet`).
 
 **What it teaches.** Three weights have two differences. The plane alone has the one, green against the mean of the other two; the steps that the cut throws away have the other, red against blue (`both_zero_iff`). With 10.421 the mass is in this picture what the inequality of the colours leaves on the electron's hands: in proportion in the first place, as a square in the second, and the two can cancel (`no_mass_curve`). For weights near 1 the network fixes the two rates, `0.2236` and `−0.01418` of a step. It does not say why the colours should weigh differently, and that is what a mass in numbers waits for.
+
+### 10.435 The 30th: the twin rungs in Kuznetsov's phase
+
+Tom: "wire the twin rungs into the Kuznetsov phase". Join 465 (`RH.TwinLink`, 9 theorems, standard axioms).
+
+**What it says.** On every twin rung of the golden ladder Kuznetsov's first term meets the twin pair at the phase `−2π/K`, `K = L_m + 1`, within `π/K³` (`ladder_phase`), and `K` is a Lucas product, `L_k L_{k+1}` or `5 F_k F_{k+1}` (`twin_rung_middle`): `12 = 3 · 4` at rung 5, `30 = 5 · 2 · 3` at rung 7, `522 = 18 · 29` at rung 13. At rung 7 the phase is minus one Coxeter turn of `E₈`, whose Coxeter element has order exactly 30 (`rung_seven_coxeter`). The sixth shell's count is now closed: `61,200` (`sixth_shell_points`, from GoldenLadder's `rung_six`).
