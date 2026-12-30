@@ -1,16 +1,3 @@
--- module Vendor/Whole/Dec29/CentreDuality/Duality.lean 1ab736d2b3f02102
--- module Vendor/Whole/Dec29/CentreDuality/SoftHard.lean 2d5f2b596d98c0c0
--- module Vendor/Whole/Dec29/ColourMorph/HeldGap.lean c77013c3a0b5261c
--- module Vendor/Whole/Dec29/ColourMorph/Lattice.lean 40736111039357ce
--- module Vendor/Whole/Dec29/DiracHands/ClogHand.lean d6cbe2e76e8d11b9
--- module Vendor/Whole/Dec29/DiracHands/RestClog.lean ff45e10735e1bf09
--- module Vendor/Whole/Dec29/DiracHands/RestFar.lean 73951905d87fb84f
--- module Vendor/Whole/Dec29/KerrClog/KerrClog.lean db302b829623d478
--- module Vendor/Whole/Dec29/SU3Floor/Centre.lean afd34b4f01836576
--- module Vendor/Whole/Dec29/SU3Floor/Floor.lean e59d71182a1bdf4d
--- module Vendor/Whole/Dec29/SU3Floor/Odd.lean 42e3db15de63dfed
--- module Vendor/Whole/Dec29/SU3Floor/Strip.lean f1548352cfc6d541
--- module Vendor/Whole/Dec29/TwistedTorus/Gap.lean 17ae4d4c28c62116
 -- module Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean df07fea54268e6c5
 -- module Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean 9bd0f40ec81a9e3f
 -- module Vendor/Whole/Dec23/OneBox/BoxFlux.lean e7c30be11f3c3d43
@@ -48,6 +35,16 @@
 -- module Vendor/Whole/Dec28/FreeTurns/LightAndGluons.lean aefcd569aaf02bda
 -- module Vendor/Whole/Dec28/OneTorusChain/ChainSU3.lean 6232a46f89549d7c
 -- module Vendor/Whole/Dec28/OneTorusChain/Family.lean cc6b97cf2ecbdd85
+-- module Vendor/Whole/Dec29/CentreDuality/Duality.lean 1ab736d2b3f02102
+-- module Vendor/Whole/Dec29/CentreDuality/SoftHard.lean 2d5f2b596d98c0c0
+-- module Vendor/Whole/Dec29/ColourMorph/HeldGap.lean c77013c3a0b5261c
+-- module Vendor/Whole/Dec29/ColourMorph/Lattice.lean 40736111039357ce
+-- module Vendor/Whole/Dec29/DiracHands/ClogHand.lean d6cbe2e76e8d11b9
+-- module Vendor/Whole/Dec29/DiracHands/HandBound.lean 0a74cea836467970
+-- module Vendor/Whole/Dec29/DiracHands/HandJoin.lean 72fd4114ef430308
+-- module Vendor/Whole/Dec29/DiracHands/HandOver.lean 21f0c812dc30089e
+-- module Vendor/Whole/Dec29/DiracHands/RestClog.lean ff45e10735e1bf09
+-- module Vendor/Whole/Dec29/DiracHands/RestFar.lean 73951905d87fb84f
 -- module Vendor/Whole/Dec29/FractalFabric/Calm.lean 7707be0ca5787c81
 -- module Vendor/Whole/Dec29/FractalFabric/Cell.lean 1759a4e62d0000d4
 -- module Vendor/Whole/Dec29/FractalFabric/Charge.lean 472b3e504f234991
@@ -75,7 +72,13 @@
 -- module Vendor/Whole/Dec29/GapToStrip/Region.lean 66b974fdd922241d
 -- module Vendor/Whole/Dec29/GapToStrip/Strip.lean cbc6ace1be70b598
 -- module Vendor/Whole/Dec29/GapToStrip/Su2.lean c78fec02b03f8133
+-- module Vendor/Whole/Dec29/KerrClog/KerrClog.lean db302b829623d478
 -- module Vendor/Whole/Dec29/PatchWide/Gap.lean 193bdac97260da71
+-- module Vendor/Whole/Dec29/SU3Floor/Centre.lean afd34b4f01836576
+-- module Vendor/Whole/Dec29/SU3Floor/Floor.lean e59d71182a1bdf4d
+-- module Vendor/Whole/Dec29/SU3Floor/Odd.lean 42e3db15de63dfed
+-- module Vendor/Whole/Dec29/SU3Floor/Strip.lean f1548352cfc6d541
+-- module Vendor/Whole/Dec29/TwistedTorus/Gap.lean 17ae4d4c28c62116
 -- module Vendor/Whole/Dec29/YMLight/Bridge.lean 451a751a96baff9b
 -- module Vendor/Whole/Dec29/YMLight/Collapse.lean 9a58a4ba1373222f
 -- module Vendor/Whole/Dec29/YMLight/Descent.lean 88e22be50ca9e30e
@@ -156,6 +159,37 @@
 'RH.GapToStrip.strip_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchWide.uniformGap_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchWide.smallBox_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.uniformGap_three_twentieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.uniformGap_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.smallBox_three_twentieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.smallBox_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.trace_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.re_trace_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.noZeros_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Floor.noZeros_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistedTorus.twisted_torus_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CentreDuality.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CentreDuality.twisted_hard_le_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourMorph.morph_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourMorph.morph_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourMorph.gap_held' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourMorph.gap_held_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogLimit.cheapest_one_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.exists_rest_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.restPrice_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.rest_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.recede_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrClog.pull_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrClog.kturn_kerr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.stokes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.wall_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThickClog.ring_le_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracHands.one_hand_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HandJoin.hand_over_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HandJoin.hand_over_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HandJoin.free_ring_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HandJoin.handsS_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HandJoin.cheapest_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchGap.uniformGap_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchGap.plaquette_decay_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpectralWeight.uniformGap_fourteenth' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -262,26 +296,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 13152 MB, largest Lean process 5969 MB, 3 s compiling, done
-'RH.SU3Floor.uniformGap_three_twentieths' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SU3Floor.uniformGap_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SU3Floor.trace_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SU3Floor.re_trace_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ColourMorph.gap_held' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ColourMorph.gap_held_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ColourMorph.morph_end' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.TwistedTorus.twisted_torus_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CentreDuality.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CentreDuality.twisted_hard_le_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ClogLimit.cheapest_one_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThickClog.recede_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.KerrClog.pull_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.KerrClog.kturn_kerr' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SU3Floor.smallBox_three_twentieths' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SU3Floor.smallBox_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SU3Floor.noZeros_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SU3Floor.noZeros_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ColourMorph.morph_start' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThickClog.exists_rest_min' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThickClog.restPrice_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThickClog.rest_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 18173 MB, largest Lean process 6454 MB, 3 s compiling, done
