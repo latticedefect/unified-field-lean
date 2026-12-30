@@ -9,9 +9,11 @@
 -- module Vendor/Whole/Dec29/SpinSlip/SpinSlip.lean f3ff944726e2a696
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/HeckeGalois.lean 3a124d6c6571243c
 -- module Vendor/Whole/Dec30/ThesisDirac/BondMass.lean 5a34091f07fe2a0d
+-- module Vendor/Whole/Dec30/ThesisDirac/CarriedLine.lean c34bace15277cece
 -- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean 6d26fc9d7111de77
 -- module Vendor/Whole/Dec30/ThesisDirac/CurvatureGap.lean f09df8727d97e450
 -- module Vendor/Whole/Dec30/ThesisDirac/CurvatureMass.lean 47c0d9013782b09b
+-- module Vendor/Whole/Dec30/ThesisDirac/ElectronFlow.lean 481a1cf26ff281ef
 -- module Vendor/Whole/Dec30/ThesisDirac/ElectronLine.lean 04e602a6b4775415
 -- module Vendor/Whole/Dec30/ThesisDirac/EvenWaves.lean e84b50bf9436e49f
 -- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 2124c47ba1f24787
@@ -155,6 +157,25 @@
 'RH.ThesisDirac.points_in_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.electron_at_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.electron_turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.curvature_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.line_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.electron_bends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.eVal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.electron_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.electron_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.bare_mass_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.only_electron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.clock_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.no_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.electron_clock_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.bent_electron_at_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.carried' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.light_straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.leak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.electron_leaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.exists_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.phased_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.electron_carried' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -194,4 +215,4 @@
 'RH.GhostField.phi4_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.T4_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.norm_three_add_phi_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 11382 MB, largest Lean process 10364 MB, 9 s compiling, done
+memguard: lowest available 20527 MB, largest Lean process 10406 MB, 18 s compiling, done
