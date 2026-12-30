@@ -2,9 +2,27 @@
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/HeckeHoles.lean 3f8d6a2d6bec46d6
 -- module Vendor/Whole/Dec24/InversionPath/HoleJoin.lean f67776050ab03d5e
 -- module Vendor/Whole/Dec24/InversionPath/TwistJoin.lean bf343c5a78b1644c
+-- module Vendor/Whole/Dec30/TwinLink/CoxeterChain.lean cbda35879514dfa8
+-- module Vendor/Whole/Dec30/TwinLink/EveryPrimeTwin.lean 61432dec1ba5c386
+-- module Vendor/Whole/Dec30/TwinLink/FramesChain.lean abd4ce21871aa6a5
+-- module Vendor/Whole/Dec30/TwinLink/KuznetsovTerms.lean d343c00c910f2675
+-- module Vendor/Whole/Dec30/TwinLink/LadderPhase.lean 5c76e3153dd617ed
+-- module Vendor/Whole/Dec30/TwinLink/LevelHoles.lean eecedb424ad1ff34
+-- module Vendor/Whole/Dec30/TwinLink/OneChain.lean 3268394455d7ceaf
 -- module Vendor/Whole/Dec30/TwinLink/PairHole.lean 6a38425e0d6517be
 -- module Vendor/Whole/Dec30/TwinLink/PairJoins.lean 47b4bfeccbabbf55
+-- module Vendor/Whole/Dec30/TwinLink/PhaseCoxeter.lean 4a6cb1e135cccde6
 -- module Vendor/Whole/Dec30/TwinLink/Rungs.lean 5324c733de758548
+-- module Vendor/Whole/Dec30/TwinLink/SixthChain.lean 3dd8756c2e663af5
+-- module Vendor/Whole/Dec30/TwinLink/ThirteenChain.lean 83295a9824c44302
+-- module Vendor/Whole/Dec30/TwinLink/TwelveChain.lean d0df4ff31b55e81a
+-- module Vendor/Whole/Dec30/TwinLink/TwinLadder.lean 40c42a63badd471f
+-- module Vendor/Whole/Dec30/TwinLink/WholeChain.lean a44da25dbd234f05
+-- module Vendor/Whole/Dec30/TwinPrime/CubicTorus.lean 7b6fdd3ab8b37ef1
+-- module Vendor/Whole/Dec30/TwinPrime/Pellet.lean 2bb0198efec650bf
+-- module Vendor/Whole/Dec30/TwinPrime/QuadraticCount.lean 09f687a496040873
+-- module Vendor/Whole/Dec30/TwinPrime/QuarticCount.lean 0828836b14db1e1c
+-- module Vendor/Whole/Dec30/TwinPrime/TwinPrime.lean 781819e6739619c4
 'RH.HeckeHoles.kerrDelta_hole_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HeckeHoles.hole_no_horizon_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.pair_hole_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -38,3 +56,39 @@
 'RH.TwinLink.vacuum_is_pair_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.three_holes_one_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.pair_joins_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.rung_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.level_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.level_hole_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.level_holes_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.semiprime_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.vacuum_mass_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.e8_holes_are_level_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.at_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.vacuum_is_rung_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.hole_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.level_sigma_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.level_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.level_holes_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.vacuum_vs_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_iff_vacuum_is_pair_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_level_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.eleven_thirteen_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.whole_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.steps_are_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_chain_every_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_chain_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.ladder_twin_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.ladder_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.coxeter_twin_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twelve_twin_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.frames_twin_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.thirteen_twin_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.phase_coxeter_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.kuznetsov_terms_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.pellet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.card_twin_quadratic_chi4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.CubicTorus.nine_card_twin_cubic_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.Quartic.sixteen_card_twin_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.six_dvd_succ_of_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 11259 MB, largest Lean process 10755 MB, 18 s compiling, done

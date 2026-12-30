@@ -9,8 +9,11 @@ Four pictures, each computed in the page and checked there (data-ok): one pair's
 every hole's horizons divided by its spin, where tempered holes and the codes sit on the unit circle and prime pairs on the real axis, swapped by
 the inversion; the shortfall of Kuznetsov's first term from whole turns for every pair of neighbouring primes below 600, against the rung's
 bounds; and the pair's five other readings, with de Bruijn's launched pair landing on the line. The Golay code's five traces are computed here
-from its zeta polynomial (Durand–Kerner) and checked in the page by multiplying back. The frame, the reading of the Lean and the check of the
-axioms are scripts/notepage.py. Run from the repo root with /usr/bin/python3."""
+from its zeta polynomial (Durand–Kerner) and checked in the page by multiplying back. Then (Tom: "update the viewer please with the new results and the vissuliaations that show", "shouw the connections please"): a map of
+the whole twin chain near the top, each box a statement with its theorems (WholeChain.lean, joins 509, 517); the holes of a level, drawn as
+nested intervals on a log scale whose half-width is the touch (LevelHoles.lean); the vacuum against the square of the pair for every pair of
+neighbouring primes below 3,000 (WholeChain.lean); and the path to the twin prime conjecture, F_q[t] beside Z. The frame, the reading of the Lean
+and the check of the axioms are scripts/notepage.py. Run from the repo root with /usr/bin/python3."""
 import math
 import notepage as N
 from dec25view import need
@@ -25,6 +28,16 @@ CITED = [
     ('Dec24/InversionPath/HoleJoin', ['hole_is_inversion_character']), ('Dec24/InversionPath/TwistJoin', ['walshZ_inv8_eq_kloosterman', 'golay_twist_hasse']),
     (T + 'PairJoins', ['pair_is_pairSum', 'pair_off_line', 'pair_heat_at_level', 'rung_heat_at_level', 'pair_launch', 'beam_at_rung', 'rung_first_term_tilt',
                        'vacuum_is_pair_hole', 'three_holes_one_spin', 'pair_joins_chain']),
+    (T + 'Rungs', ['rung_chain']),
+    (T + 'LevelHoles', ['level_hole', 'level_hole_between', 'level_holes_trace', 'semiprime_holes', 'vacuum_mass_level', 'e8_holes_are_level_holes', 'at_167',
+                        'vacuum_is_rung_hole', 'hole_touch', 'level_sigma_touch', 'level_swap', 'level_holes_chain']),
+    (T + 'WholeChain', ['vacuum_vs_pair', 'twin_iff_vacuum_is_pair_sq', 'twin_level_holes', 'eleven_thirteen_holes', 'whole_chain']),
+    (T + 'OneChain', ['twin_chain', 'steps_are_vacuum']), (T + 'EveryPrimeTwin', ['twin_chain_every_prime']), (T + 'SixthChain', ['twin_chain_sixth']),
+    (T + 'TwinLadder', ['ladder_twin_chain']), (T + 'LadderPhase', ['ladder_phases']), (T + 'CoxeterChain', ['coxeter_twin_chain']),
+    (T + 'TwelveChain', ['twelve_twin_chain']), (T + 'FramesChain', ['frames_twin_chain']), (T + 'ThirteenChain', ['thirteen_twin_chain']),
+    (T + 'PhaseCoxeter', ['phase_coxeter_chain']), (T + 'KuznetsovTerms', ['kuznetsov_terms_chain']),
+    ('Dec30/TwinPrime/Pellet', ['pellet']), ('Dec30/TwinPrime/QuadraticCount', ['card_twin_quadratic_chi4']), ('Dec30/TwinPrime/CubicTorus', ['nine_card_twin_cubic_two']),
+    ('Dec30/TwinPrime/QuarticCount', ['sixteen_card_twin_quartic']), ('Dec30/TwinPrime/TwinPrime', ['six_dvd_succ_of_twin']),
 ]
 GOLAY_PZ = [13, 78, 260, 624, 1182, 1836, 2364, 2496, 2080, 1248, 416]   # RH.CodeZeta.pz, the coefficients of T⁰ … T¹⁰
 
@@ -69,13 +82,50 @@ def kloosterman_lambdas():
 
 
 BODY = N.STORY + r'''
-<style>#c-hole svg,#c-circle svg,#c-phase svg,#c-land svg,#c-mass svg{width:100%;height:auto;display:block} .pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+<style>#c-hole svg,#c-circle svg,#c-phase svg,#c-land svg,#c-mass svg,#c-level svg,#c-vac svg{width:100%;height:auto;display:block}
+.cmap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px 14px;align-items:stretch;margin:6px 0 4px}
+.cmap .c{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.92em;line-height:1.45}
+.cmap .m{border:2px solid var(--s1)} .cmap .k{display:block;font-weight:650;margin-bottom:3px} .cmap .e{border:0;padding:0} .cmap .ar{text-align:center;color:var(--muted);font-size:1.2em;line-height:1}
+.cmap .sd{border-style:dashed} .cmap .full{grid-column:1 / -1;border:2px solid var(--s2)} .cmap .op{color:var(--muted)}
+@media (max-width:820px){.cmap{grid-template-columns:minmax(0,1fr)} .cmap .e{display:none}}
+table.n.path td,table.n.path th{vertical-align:top;text-align:left !important} .path .miss{border:2px solid var(--s2);font-weight:600} .pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pick input{width:84px} .two3{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start} @media (max-width:820px){.two3{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="story" id="top-s">
   <h2>A pair of primes as a black hole</h2>
   <p>A rotating black hole has two numbers, its mass M and its spin a, and two horizons, at the radii where r² − 2Mr + a² is zero. The tree has a way to read a number as such a hole. A wave of the modular surface has a number λ at each prime q. Give the hole the mass λ/4 and the spin √q/2. Then its horizons are half the two roots of the prime’s factor z² − λz + q ({{kerrDelta_hole_eq_zero_iff}}). And it has no real horizon exactly when λ² &lt; 4q, which is Ramanujan’s bound ({{hole_no_horizon_iff}}).</p>
   <p>On 30 December the same reading was given to a pair of primes. This page shows what it says, and where it meets the codes.</p>
 </section>
+
+<section class="story" id="map-s">
+  <h2>The connections</h2>
+  <p>The twin link was built in pieces by several sessions on one day. Down the middle runs one chain, from a pair of primes to E₈; at the sides are what it meets. Each box is a statement in Lean, linked to its theorem. The whole is one theorem ({{whole_chain}}).</p>
+</section>
+<div class="fig"><div class="cmap">
+  <div class="c sd"><span class="k">Waves ⟶</span>Every odd wave of the modular surface ties two primes: b(p) b(q) = b(m² − r²) ({{wave_rung_link}}). Averaged over the LMFDB’s 2,202 waves the tie falls with the rung, as Kuznetsov’s formula predicts (computed, <a href="dec30.html#wave-s">drawn here</a>).</div>
+  <div class="c m"><span class="k">1. The rung</span>A pair is m ∓ r. It sits r² below the square of its middle, with 2r − 1 numbers between, and r² = 1 + 3 + ⋯ + (2r − 1) ({{rung_chain}}).</div>
+  <div class="c e"></div>
+  <div class="c e"></div><div class="ar">↓</div><div class="c e"></div>
+  <div class="c sd"><span class="k">The codes ⟷</span>The Hamming hole and every Golay hole lie inside the edge, with no real horizon ({{hamming_hole}}, {{golay_holes}}). So does every hole of the Golay twist, the inversion of 𝔽₈, whose transform is a Kloosterman sum ({{golay_twist_hole}}, {{walshZ_inv8_eq_kloosterman}}). <a href="#codes-s">↓</a></div>
+  <div class="c m"><span class="k">2. The pair is a hole</span>Its horizons are p/2 and q/2, r apart; it lies past Ramanujan’s edge, extremal only if p = q; Kuznetsov’s phase falls short of whole turns by 8π(M − a) ({{pair_hole_chain}}). <a href="#pair-s">↓</a></div>
+  <div class="c sd"><span class="k">⟵ Five more readings</span>The same pair is the heat route’s pair sum, a heat r²/pq, de Bruijn’s launched pair, a beam’s two latitudes, and a tilt of the window ({{pair_joins_chain}}). <a href="#five-s">↓</a></div>
+  <div class="c e"></div><div class="ar">↓</div><div class="c e"></div>
+  <div class="c sd"><span class="k">The swap ⟷</span>Swapping the two horizons is Frobenius on the pair and Fricke’s involution of the level, d ↔ N/d ({{level_swap}}); it is the reflection whose sign is the codes’ bit ({{pair_inversion}}, {{hole_is_inversion_character}}).</div>
+  <div class="c m"><span class="k">3. The holes of its level</span>Every split N = d · (N/d) is a hole of spin √N/2, between the extremal hole and the vacuum. Their traces add up to σ(N), each 2√N cosh of its touch; the vacuum is the tree’s rung hole ({{level_holes_chain}}, {{level_sigma_touch}}, {{vacuum_is_rung_hole}}). <a href="#level-s">↓</a></div>
+  <div class="c sd"><span class="k">⟵ E₈’s genus</span>The four holes the tree found in E₈’s global holonomy are the holes of the level p⁶ ({{e8_holes_are_level_holes}}).</div>
+  <div class="c e"></div><div class="ar">↓</div><div class="c e"></div>
+  <div class="c e"></div>
+  <div class="c m"><span class="k">4. Only twins: the vacuum weighs the pair squared</span>At the level pq the vacuum’s mass is the pair’s squared, less (r² − 1)/4 ({{vacuum_vs_pair}}); the two are equal exactly for twins ({{twin_iff_vacuum_is_pair_sq}}). <a href="#vac-s">↓</a></div>
+  <div class="c sd"><span class="k">⟵ 167</span>Every whole number M is the vacuum’s mass at the level 4M − 1; 167 is the vacuum’s mass at 667 = 23 · 29, whose pair weighs 13 ({{at_167}}).</div>
+  <div class="c e"></div><div class="ar">↓</div><div class="c e"></div>
+  <div class="c e"></div>
+  <div class="c m"><span class="k">5. The twin square counts icosians</span>For twins 4 M_vac = K², K = p + 1, and 2 M_pair = K. At 11 and 13: masses 6 and 36, twelve steps of each kind on shell 55, and 120 · 4 · 36 = 17,280 points ({{eleven_thirteen_holes}}). The count holds at every split lower twin ({{twin_chain_every_prime}}), and 144 is the sixth shell, F(12) ({{twin_chain_sixth}}).</div>
+  <div class="c sd"><span class="k">⟵ The golden ladder</span>Rungs 5, 7 and 13 carry the twin square, at Lucas numbers 11, 29, 521 ({{ladder_twin_chain}}); Kuznetsov’s phase there is −2π/(L_m + 1) ({{ladder_phases}}).</div>
+  <div class="c e"></div><div class="ar">↓</div><div class="c e"></div>
+  <div class="c e"></div>
+  <div class="c m"><span class="k">6. E₈</span>The steps of shell 55 are the Coxeter element’s steps ({{coxeter_twin_chain}}, {{twelve_twin_chain}}); the twelve frames are the seed’s ({{frames_twin_chain}}); 13 is an exponent of E₈, one Coxeter step past the pentagram turn ({{thirteen_twin_chain}}).</div>
+  <div class="c sd"><span class="k">⟵ Kuznetsov’s terms</span>The phase at a twin pair against its Coxeter middle, and the second term ({{phase_coxeter_chain}}, {{kuznetsov_terms_chain}}).</div>
+  <div class="c full"><span class="k">All of it is one theorem ({{whole_chain}}).</span><span class="op">Open: Ramanujan–Petersson for the waves, used only to read each frequency as a beam; Kuznetsov’s formula itself; and, for the twin prime conjecture, one input over ℤ that sees parity (<a href="#path-s">the path, below</a>).</span></div>
+</div></div>
 
 <section class="story" id="pair-s">
   <h2>The hole whose horizons are the primes</h2>
@@ -117,10 +167,39 @@ BODY = N.STORY + r'''
 <div class="fig"><div class="two3"><div class="chart"><h4>The launched pair lands</h4><div class="cap">The two zeros ±i√(y² − 2t) of de Bruijn’s pair for the chosen primes, drawn in units of y. They meet on the line at t = y²/2 and then move along it. Drag the time</div><div id="c-land"></div><div class="controls"><label for="lt">t / (y²/2) = <b id="ltv"></b></label> <input id="lt" type="range" min="0" max="200" value="40" style="flex:1"></div></div>
   <div class="chart"><h4>Three holes, one spin</h4><div class="cap">Their masses, on a log scale, for the chosen pair</div><div id="c-mass"></div><div class="card" style="margin-top:10px"><div class="kv" id="fkv"></div></div></div></div></div>
 
+<section class="story" id="level-s">
+  <h2>The holes of a level</h2>
+  <p>The pair’s hole and the vacuum’s are two of a family. Each way of writing a number N as d · (N/d) is a hole of spin √N/2, with its horizons at d/2 and (N/d)/2 ({{level_hole}}). All of them lie between the extremal hole and the vacuum, which is the split 1 · N ({{level_hole_between}}). Their traces add up to the level’s own number σ(N), the sum of its divisors ({{level_holes_trace}}). A prime level has one hole, the vacuum; a level pq has two, the vacuum and the pair, and σ(pq) = (1 + pq) + (p + q) ({{semiprime_holes}}).</p>
+  <p>On a log scale every hole is an interval centred on the spin. Its half-width is the hole’s touch, half the log of the ratio of its horizons, and its trace is 2√N times the hyperbolic cosine of the touch, so σ(N) is √N times the sum of those cosines ({{hole_touch}}, {{level_sigma_touch}}). The vacuum is the widest: it is the hole the tree had for the rung D = N + 1, touch ½ log N ({{vacuum_is_rung_hole}}). Swapping the two ends of an interval is Frobenius on the pair, and it is Fricke’s involution of the level ({{level_swap}}). The four holes of E₈’s genus are this picture at N = p⁶ ({{e8_holes_are_level_holes}}), and every whole number M is the vacuum’s mass at 4M − 1 ({{vacuum_mass_level}}).</p>
+</section>
+<div class="fig"><div class="controls pick"><span class="muted">level:</span> <span id="lbtn"></span> <label>or N = <input id="lin" type="number" min="2" max="1000000" value="143"></label> <span class="muted">(the chosen pair sets N = pq)</span></div>
+  <div class="two3"><div class="chart"><h4>Every hole of the level, on a log scale</h4><div class="cap">Each bar runs from one horizon to the other, d/2 to (N/d)/2, centred on the spin √N/2 (dashed). Its half-width is the touch. Top: the vacuum. The arc is the swap d ↔ N/d</div><div id="c-level"></div></div>
+  <div class="card"><div class="kv" id="lkv"></div></div></div></div>
+
+<section class="story" id="vac-s">
+  <h2>Only twins: the vacuum weighs the pair squared</h2>
+  <p>At the level pq there are those two holes, and their masses are tied: the vacuum’s is the pair’s squared, less (r² − 1)/4 ({{vacuum_vs_pair}}). So the vacuum weighs exactly the square of the pair when r = 1, and only then ({{twin_iff_vacuum_is_pair_sq}}). For twins twice the pair’s mass is K = p + 1, free light’s value at the lower twin, and four times the vacuum’s is the twin square K² ({{twin_level_holes}}). That square is what counts the icosians: at 11 and 13 the masses are 6 and 36, there are twelve steps of each kind on shell 55, and 120 · 4 · 36 = 17,280 points ({{eleven_thirteen_holes}}). So the icosian half of the twin chain is this one equality, and it belongs to twins alone.</p>
+</section>
+<div class="fig"><div class="chart"><h4>The square of the pair’s mass, less the vacuum’s, for every pair of neighbouring primes below 3,000</h4><div class="cap">Across: the number m between the two primes, on a log scale. Up: M_pair² − M_vac, on a square-root scale. Every pair lands on the line (r² − 1)/4 of its rung; orange, on zero, are the twins</div><div id="c-vac"></div><p class="note" id="vsay" style="margin:10px 0 0"></p></div></div>
+
+<section class="story" id="path-s">
+  <h2>The path to the twin prime conjecture</h2>
+  <p>Everything above is about a pair once one has it. Proving that there are infinitely many twins means counting them: Σ<sub>n ≤ x</sub> Λ(n) Λ(n + 2) ≫ x. Over the polynomials over a finite field this is a theorem, by Sawin and Shusterman (2022), with a short proof by Lichtman that the tree read on 13 December. Here are its steps, beside what they become over the whole numbers.</p>
+</section>
+<div class="fig"><div class="card" style="overflow-x:auto"><table class="n path">
+  <tr><th></th><th>over 𝔽_q[t]: a theorem</th><th>over ℤ</th></tr>
+  <tr><td><b>what is counted</b></td><td>Σ Λ(F) Λ(F + h) = 𝔖_q(h) qⁿ + O(q<sup>(1−c)n</sup>), for q large</td><td>Σ<sub>n ≤ x</sub> Λ(n) Λ(n + 2) ≫ x; Hardy and Littlewood predict about 2C₂x</td></tr>
+  <tr><td><b>primes in progressions past level ½</b></td><td>level 101/200 for each modulus, by comparing residue classes geometrically. Needs Deligne’s Weil II, which the tree does not have; the tree has the Weil conjectures for smooth proper varieties (<span class="mono">weil_conjectures</span>, Ports/AxiomWeil) and Lichtman’s pole argument (<span class="mono">RH.TwinGoldFqt.pole_argument</span>)</td><td>level ½ from the generalised Riemann hypothesis, which is proved in the tree (<span class="mono">New.grh</span>). Level 1 would give gaps of at most 12, not 2</td></tr>
+  <tr><td><b>parity: an odd or an even number of prime factors</b></td><td>Pellet: μ(f) = (−1)<sup>deg f</sup> χ(disc f), the sign of Frobenius on the roots of f. Proved here ({{pellet}})</td><td class="miss">No counterpart: μ(n) is a character of nothing, and no sieve sees it. This is the one missing input. It could be two-point Chowla, Σ λ(n) λ(n + 2) = o(x); a bilinear bound for Λ along n and n + 2; or an object over Spec ℤ on which μ(n) is a Frobenius sign, as Pellet’s discriminant is for polynomials</td></tr>
+  <tr><td><b>the main term</b></td><td>𝔖_q(h), elementary</td><td>2C₂, from primes in progressions to small moduli</td></tr>
+  <tr><td><b>in the tree now</b></td><td>the exact twin counts in degrees 2, 3 and 4 ({{card_twin_quadratic_chi4}}, {{nine_card_twin_cubic_two}}, {{sixteen_card_twin_quartic}})</td><td>the statement, stated and not assumed; every twin pair after 3, 5 sits around a multiple of 6 ({{six_dvd_succ_of_twin}})</td></tr>
+</table></div></div>
+
 <section id="open-s">
   <h2>What this does not say</h2>
   <ul class="open">
     <li><b>Which pairs are prime.</b> Every statement here holds for any two numbers p &lt; q; being prime enters only through the waves and Kuznetsov’s formula. Nothing here bears on whether there are infinitely many twins.</li>
+    <li><b>That there are infinitely many twins.</b> The one missing input is parity over ℤ (<a href="#path-s">the path</a>). Kuznetsov’s formula is not in the Lean either: the link’s agreement with the waves is computed.</li>
     <li><b>A hole in space.</b> The Lean proves identities about these numbers. Calling the Kerr hole of this mass and spin the pair’s hole is a reading.</li>
     <li><b>The 30 December page</b> has this in one paragraph, among <a href="dec30.html#wave-s">the waves between twin primes</a>; the codes have <a href="codes.html">a page of their own</a>.</li>
   </ul>
@@ -220,7 +299,39 @@ function drawLand(){ const [p, q] = PQ, Nn = p * q, y = .5 - Math.log(p) / Math.
   $('c-land').dataset.ok = land && solve && y > 0; }
 $('lt').oninput = drawLand;
 
-function choose(p){ if (!isP(p) || p < 3) return; PQ = [p, nextP(p)]; $('pin').value = p; document.querySelectorAll('#pbtn .btn').forEach(b => b.classList.toggle('on', +b.dataset.p === p)); drawHole(); drawCircle(); drawFive(); }
+// ---------- the holes of a level (level_hole, level_holes_trace, level_sigma_touch, level_swap, vacuum_is_rung_hole) ----------
+function drawLevel(N){ N = Math.max(2, Math.min(1e6, Math.floor(N))); $('lin').value = N; const ds = []; for (let d = 1; d * d <= N; d++) if (N % d === 0) ds.push(d);
+  const all = []; ds.forEach(d => { all.push(d); if (d * d !== N) all.push(N / d); }); const sig = all.reduce((a, d) => a + d, 0), tr = all.reduce((a, d) => a + d + N / d, 0), cz = all.reduce((a, d) => a + 2 * Math.sqrt(N) * Math.cosh(Math.log(N / d / d) / 2), 0);
+  const H = ds.slice(0, 14), rows = H.length, W0 = 560, H0 = 70 + rows * 26, L = 24, lo = Math.log(.5) - .25, hi = Math.log(N / 2) + .25, X = v => L + (Math.log(v) - lo) / (hi - lo) * (W0 - 2 * L - 60), sp = Math.sqrt(N) / 2;
+  let s = `<line x1="${X(sp).toFixed(1)}" x2="${X(sp).toFixed(1)}" y1="30" y2="${H0 - 18}" stroke="var(--muted)" stroke-dasharray="4 4"/>` + txt(X(sp) + 4, H0 - 6, 'spin √N/2 = ' + num(sp, 3));
+  const y0 = 46, yy = i => y0 + i * 26;
+  s += `<path d="M${X(.5).toFixed(1)},${y0 - 8} Q${X(sp).toFixed(1)},${y0 - 40} ${X(N / 2).toFixed(1)},${y0 - 8}" fill="none" stroke="var(--s2)" stroke-dasharray="3 3"/>` + txt(X(sp) - 70, 14, 'swap d ↔ N/d: Frobenius, Fricke', 'fill="var(--s2)"');
+  H.forEach((d, i) => { const e = N / d, c = i === 0 ? 'var(--s2)' : (H.length === 2 && i === 1 ? 'var(--s1)' : 'var(--ink)'); s += `<line x1="${X(d / 2).toFixed(1)}" x2="${X(e / 2).toFixed(1)}" y1="${yy(i)}" y2="${yy(i)}" stroke="${c}" stroke-width="3" opacity=".85"/>`;
+    s += `<circle cx="${X(d / 2).toFixed(1)}" cy="${yy(i)}" r="4" fill="${c}"/><circle cx="${X(e / 2).toFixed(1)}" cy="${yy(i)}" r="4" fill="${c}"/>` + txt(X(e / 2) + 8, yy(i) + 4, `${d} · ${e}: mass ${+((d + e) / 4).toFixed(2)}`); });
+  if (ds.length > 14) s += txt(L, H0 - 24, `… and ${ds.length - 14} more`);
+  svg('c-level', W0 + 120, H0, 'the holes of a level on a log scale', s);
+  const prime = ds.length === 1, semi = ds.length === 2 && isP(ds[1]) && isP(N / ds[1]) && ds[1] !== N / ds[1];
+  const rows2 = [['level N', N.toLocaleString('en-US')], ['holes', ds.length + (prime ? ' (a prime: the vacuum alone)' : semi ? ' (a pair of primes and the vacuum)' : '')], ['σ(N)', sig.toLocaleString('en-US')], ['Σ (d + N/d) over the divisors', tr.toLocaleString('en-US') + ' = 2σ(N)'], ['√N Σ cosh(touch)', num(cz / 2, 4)], ['vacuum: mass (N + 1)/4', num((N + 1) / 4, 2)], ['vacuum’s touch ½ log N', num(Math.log(N) / 2, 5)]];
+  if (semi){ const p1 = ds[1], q1 = N / p1, mp = (p1 + q1) / 4; rows2.push(['pair: mass (p + q)/4', num(mp, 2)], ['pair’s mass squared', num(mp * mp, 4)], ['twins (vacuum = pair²)?', q1 - p1 === 2 ? 'yes' : 'no, short by ' + num((((q1 - p1) / 2) ** 2 - 1) / 4, 4)]); }
+  kv('lkv', rows2);
+  $('c-level').dataset.ok = tr === 2 * sig && Math.abs(cz - 2 * sig) < 1e-6 * sig && ds.every(d => sp <= (d + N / d) / 4 + 1e-9 && (d + N / d) / 4 <= (N + 1) / 4 + 1e-9 && Math.abs((d / 2) * (N / d / 2) - sp * sp) < 1e-6 * sp * sp); }
+$('lbtn').innerHTML = [143, 667, 27221, 167, 64, 720].map(n => `<button class="btn sm" data-n="${n}">${n.toLocaleString('en-US')}</button>`).join(' ');
+document.querySelectorAll('#lbtn .btn').forEach(b => b.onclick = () => drawLevel(+b.dataset.n));
+$('lin').onchange = () => drawLevel(+$('lin').value);
+
+// ---------- the vacuum against the square of the pair (vacuum_vs_pair, twin_iff_vacuum_is_pair_sq) ----------
+{ const ALL = []; let p = 3; while (p < 3000){ const q = nextP(p); ALL.push([p, q]); p = q; }
+  const W0 = 860, H0 = 320, L = 52, m0 = 4, m1 = 3000, rmax = Math.max(...ALL.map(([p, q]) => (q - p) / 2)), ymax = (rmax * rmax - 1) / 4 * 1.05, sx = m => L + Math.log(m / m0) / Math.log(m1 / m0) * (W0 - L - 14), sy = v => 14 + (Math.sqrt(ymax) - Math.sqrt(Math.max(0, v))) / Math.sqrt(ymax) * (H0 - 44);
+  let s = '', ok = true, tw = 0;
+  for (let r = 1; r <= rmax; r++){ const v = (r * r - 1) / 4; s += `<line x1="${L}" x2="${W0 - 14}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" stroke="var(--line)"/>`; if (r <= 4 || r % 2 === 0) s += txt(6, sy(v) + 4, 'r = ' + r); }
+  [10, 100, 1000].forEach(m => s += txt(sx(m) - 10, H0 - 8, m.toLocaleString('en-US')));
+  ALL.forEach(([p, q]) => { const m = (p + q) / 2, r = (q - p) / 2, mp = (p + q) / 4, mv = (p * q + 1) / 4, d = mp * mp - mv; ok = ok && Math.abs(d - (r * r - 1) / 4) < 1e-6 && ((Math.abs(d) < 1e-9) === (r === 1)); if (r === 1) tw++;
+    s += `<circle cx="${sx(m).toFixed(1)}" cy="${sy(d).toFixed(1)}" r="${r === 1 ? 3.2 : 2.2}" fill="${r === 1 ? 'var(--s2)' : 'var(--muted)'}" opacity="${r === 1 ? 1 : .6}"/>`; });
+  svg('c-vac', W0, H0, 'the square of the pair against the vacuum', s);
+  $('vsay').textContent = `${ALL.length} pairs of neighbouring primes below 3,000; ${tw} of them twins, every one on zero; every other pair on (r² − 1)/4 of its own rung, to 10⁻⁶.`;
+  $('c-vac').dataset.ok = ok && tw > 0; }
+
+function choose(p){ if (!isP(p) || p < 3) return; PQ = [p, nextP(p)]; $('pin').value = p; document.querySelectorAll('#pbtn .btn').forEach(b => b.classList.toggle('on', +b.dataset.p === p)); drawHole(); drawCircle(); drawFive(); if (PQ[0] * PQ[1] <= 1e6) drawLevel(PQ[0] * PQ[1]); }
 $('pbtn').innerHTML = PAIRS.map(([p, q]) => `<button class="btn sm" data-p="${p}">${p}, ${q}</button>`).join(' ');
 document.querySelectorAll('#pbtn .btn').forEach(b => b.onclick = () => choose(+b.dataset.p));
 $('pin').onchange = () => { let p = Math.max(3, Math.floor(+$('pin').value)); while (!isP(p)) p++; choose(p); };
@@ -250,11 +361,23 @@ def main():
         sh = 4 * math.pi * m - 4 * math.pi * math.sqrt(p * q)
         assert 2 * r <= m and 2 * math.pi * r * r / m <= sh + 1e-12 and sh <= 2 * math.pi * r * r / m + math.pi * r ** 4 / m ** 3 + 1e-12, (p, q)
     assert len(ALL) == 108
+    need(W + T + 'LevelHoles.lean', '∑ d ∈ N.divisors, ((d : ℝ) + ((N / d : ℕ) : ℝ)) = 2 * (ArithmeticFunction.sigma 1 N : ℝ)', 'd + e = 2 * √(d * e) * Real.cosh (Real.log (e / d) / 2)')
+    need(W + T + 'WholeChain.lean', 'ErgoHecke.mass ((m - r) * (m + r)) = (((m - r) + (m + r)) / 4) ^ 2 - (r ^ 2 - 1) / 4', 'ErgoHecke.mass (p * q) = ((p + q) / 4) ^ 2 ↔ q = p + 2')
+    for lev in (143, 667, 27221, 167, 64, 720):   # the level picture's buttons: traces, touches, nesting
+        ds = [d for d in range(1, lev + 1) if lev % d == 0]
+        assert sum(d + lev // d for d in ds) == 2 * sum(ds) and abs(sum(2 * lev ** .5 * math.cosh(math.log(lev / d / d) / 2) for d in ds) - 2 * sum(ds)) < 1e-6 * sum(ds)
+        assert all(lev ** .5 / 2 <= (d + lev // d) / 4 + 1e-12 <= (lev + 1) / 4 + 2e-12 for d in ds), lev
+    V, p = [], 3
+    while p < 3000:   # the vacuum picture: every pair of neighbouring primes below 3,000 on (r^2 - 1)/4, zero exactly for twins
+        q = next(k for k in range(p + 1, 2 * p + 3) if prime(k)); V.append((p, q)); p = q
+    for p, q in V:
+        r, d = (q - p) / 2, ((p + q) / 4) ** 2 - (p * q + 1) / 4
+        assert abs(d - (r * r - 1) / 4) < 1e-6 and (abs(d) < 1e-9) == (r == 1), (p, q)
     golay_txt = ', '.join(f'{a:.4f}'.replace('-', '−') for a in A)
     N.build('pairhole', 'A pair of primes as a black hole', CITED, BODY.replace('__GOLAY_A__', golay_txt),
             SCRIPT.replace('__GOLAY_JS__', repr(A)).replace('__PZ__', repr(GOLAY_PZ)).replace('__KL__', repr(lam)),
-            [('top-s', 'The reading'), ('pair-s', 'The pair'), ('circle-s', 'The circle'), ('codes-s', 'The codes'), ('phase-s', 'The phase'),
-             ('five-s', 'Five readings'), ('open-s', 'Not said'), ('thm-s', 'The theorems')], {})
+            [('top-s', 'The reading'), ('map-s', 'Connections'), ('pair-s', 'The pair'), ('circle-s', 'The circle'), ('codes-s', 'The codes'), ('phase-s', 'The phase'),
+             ('five-s', 'Five readings'), ('level-s', 'The level'), ('vac-s', 'Only twins'), ('path-s', 'Twin primes'), ('open-s', 'Not said'), ('thm-s', 'The theorems')], {})
 
 
 if __name__ == '__main__':
