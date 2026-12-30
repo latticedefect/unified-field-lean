@@ -12070,3 +12070,52 @@ Tom: "dude its fucking obvious that SU2 morphs to SU3"; "I don't know what your 
 **What it teaches.** The question is not how many kinds of light there are but who shares gravity's two swings.
 
 **Triviality.** Addition of velocities, Archimedes, a count in linear algebra. That the two is the graviton's two is a reading, with no reason given.
+
+## 396. Thesis chapter 13: every cusp mode of the Brandt step is a Frobenius trace of J₀(p), at every prime level; the adelic lift on constantterm/gln; the photon spine, 2026-12-29
+
+Tom: "take the lesson you leaned and do chatper 13", "are you sure we should have all prime and L functions", "we should then.. or have the input to do it", "dude have you read our lean before you call it numemroulogy", "167 is the prime", "don't we have for all primes?", "okay do it if you think it's impactful". Lean: `Vendor/Whole/Dec29/RHPhysics/{BrandtFrobenius, AdelicLift, Chapter13}.lean`, `RH.Physics`, 13 theorems printed in `Chapter13Axioms.lean`, all within
+the standard three, no `sorry`; built in the queue inside memguard; in `Vendor.lean`. Not checked by a second reader.
+
+**Read before building.** Chapter 13 whole (`thesis_final/13_engagements_open_conclusions/chapter.md`), then the Lean on each section.
+- At 167 the tree proves the local half from the explicit matrix: `RH.Thesis.FLT167.fibrePoly_phiTwo_ssJ` (`brandt167` is the supersingular
+  2-isogeny graph over `𝔽₁₆₇²`), `RH.Thesis.Ramanujan167.brandt167_ramanujan` (`λ² ≤ 8`), `brandt167_ihara_rh` (`|u|² = ½`),
+  `RH.Thesis.RicciBrandt167.brandt167_annihilated` (`(B − 3)(B² + B − 1)Q₁₂(B) = 0`), `ricci_gap_eigen` (gap `3 − 2√2`), the Lee–Yang circle for
+  `(B + Bᵀ)/6` (`RH.Ruelle.Brandt167`, `ConnectRuelle.ising167_zeros_on_circle`), `RH.WalkCounts.elem167` (the e-list of §13.6.5),
+  `Hum167`/`BanachWiden` (167 inert in `ℚ(i)`, `ℚ(ω)`, `ℚ(√5)`, `ℚ(√−7)`), `FrobeniusTrace.frob2_167` (`T₄ = B² − 2`).
+- At every prime level: `RH.FltInputs.ramanujan_every_level`, `RH.ThesisCh14.graph_rh_every_level`.
+- The thesis's own Lean for §13.1.4–13.1.6, 13.1.10–13.1.13, 13.1.28–13.1.33 (`intake/raw/thesis_lean_framework/Framework/`) proves the integer
+  identities (`decide`, `native_decide`, `by sage`); `ExtremalityHalf` and `ResolventContraction` are general theorems.
+- The cusp L-functions: constantterm/gln's named statements `RH.GLnWaves.EigenformSource`, `RH.GLnGalois.EigenformRepresentation`,
+  `RepresentationRamanujan` cover holomorphic eigenforms of every weight and level. The draft's claim that the tree lacked RH for the level-167
+  newforms was wrong.
+- The FLT tree has the complex uniformization `ModularCurve.exists_heckeEquivariant_addEquiv_pic0_complex_quotient_periodLattice`
+  (`J₀(N)(ℂ) ≅ S₂(Γ₀(N))^∨/Λ`, Hecke-equivariant; inputs `periodLatticeHeckeStable`, `heckeInputsAlong_of_prime` proved).
+
+**New.**
+- **`frobenius_trace_every_level`** (no hypothesis) and `frobenius_trace_flt`: the chain behind `ramanujan_every_level` (Deuring, the toric part
+  of `J₀(p)`, Eichler–Shimura, the Weil polynomial `P` of `X₀(p)` mod `ℓ`) restated so that `P` is kept: every eigenvalue `μ` of the
+  supersingular Hecke matrix `B(ℓ)` on a vector of sum zero is `α + ᾱ` for a root `α` of `P`, `|α| = √ℓ`, `P(σ) = 0` on the `r`-power torsion
+  of `J₀(p)` for a Frobenius `σ` at `ℓ`. `eigen_frobenius_of_kill`: the step from `normPoly(P)(B) = 0` to the eigenvalues, for any integer matrix.
+- **`adelic_lift`** (on `EigenformSource`): every weight-two eigenform of level `N` with trivial character comes from a newform whose completed
+  `L`-function has the four items of §13.1.3 (all places; degree one at the ramified place, `euler_bad`; Gamma factors and conductor; entire with
+  functional equation) and every zero on `Re s = ½`; the good Euler factor is the Bass pencil `1 − λu + pu²` at `λ = √p·b_p`, `u = p^{−(s+½)}`
+  (`euler_good_pencil`). `adelic_lift_local`: every pencil root has `|u|² = 1/p`. `adelic_lift_symmetric`: every `Sym^m` at squarefree level,
+  167 included, on the line.
+- `photon_spine`: the zeros of `ζ(s − (k − 1))` in their strip on `Re s = k − ½`; at `k = 2`, the photon factor `ζ(s)ζ(s − 1)` of the level-`p`
+  cavity on `½` and `3/2`. `photon_free_positivity`.
+
+**What it teaches.** The Brandt operator at every prime level is a piece of `J₀(p)`: its cusp spectrum consists of Frobenius traces `α + ᾱ` with
+`|α| = √ℓ`, and the Ramanujan bound is a corollary of that identification. The four things the thesis said a finite determinant cannot supply
+for the adelic lift are exactly the fields of a completed `L`-function, and constantterm/gln's theorem puts its zeros on the line. In the
+arithmetic normalisation the global zeros of `ζ(s)ζ(s − 1)∏_f L(f, s)` lie on `Re s = ½, 1, 3/2` while the local roots lie on `Re s = 0, ½, 1`
+(the Ward pair and the cusp circle): each global line is its local line moved by `½`. The photon is the factor whose lines are RH itself.
+
+**Open, the one join left.** From `J₀(p)`'s Frobenius roots to the eigenforms of `IsEigenform`: base change of `T_ℓ` from `ℚ̄` to `ℂ`, the
+eigenvalues through the uniformization, FLT's `heckeTLin` against constantterm/gln's `hecke`, and the occurrence of every Brandt eigenvalue on
+`J₀(p)` (Grothendieck's toric part). Jacquet–Langlands at 167 against LMFDB's `167.2.a.a/b` stays a Sage comparison; `T₁₁ = 0` on the golden pair
+(`a₁₁(167.2.a.a) = 0`, checkable on `YangMills.Ramanujan167.brandt167q11`) is not built.
+
+**Triviality, and what it does not say.** `frobenius_trace_every_level` re-runs a proof already in the tree to keep its polynomial; the content
+is the FLT chain. `adelic_lift` is `EigenformSource` with the character made trivial and the Euler factors identified; its content is
+constantterm/gln's theorem, a hypothesis here. `photon_spine` is RH shifted by `k − 1`. Dropped from the first draft as restatements:
+`pencil_self_inversive`, `intertwiner_eq_zero`, `zero_momentum`, `cusp_momentum`, `photon_imaginary_momentum`, `cusp_mode_no_black_hole`.

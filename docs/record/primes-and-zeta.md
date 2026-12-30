@@ -349,6 +349,14 @@ de Bruijn–Newman constant exactly `0` (`de_bruijn_newman_critical`). The Hecke
 4√q sin²(θ/2)` (`dispersion`), and with Serre's equidistribution the floor `(√q − 1)²` is the exact infimum of the gaps
 (`gap_floor_exact`). Join 382.
 
+## Thesis chapter 13: the level-p cavity's L-function
+
+At every prime level `p` and prime `ℓ ≠ p`, every cusp eigenvalue of the supersingular Hecke step is `α + ᾱ` for a root `α` of the Weil
+polynomial of `X₀(p)` mod `ℓ`, with `|α| = √ℓ` (`RH.Physics.frobenius_trace_every_level`, no hypothesis). Every weight-two eigenform of level
+`N` has a completed `L`-function, with Euler product over every prime, Gamma factors, functional equation, and every zero on `Re s = ½`
+(`RH.Physics.adelic_lift`, on constantterm/gln's named `EigenformSource`); its good Euler factor is the Bass pencil `1 − λu + pu²`. The photon
+factor `ζ(s)ζ(s − 1)` has its zeros on `½` and `3/2` (`photon_spine`). Join 396.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

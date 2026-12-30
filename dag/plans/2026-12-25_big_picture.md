@@ -7494,3 +7494,13 @@ with no hypothesis.
 Tom: "What counts as light"; "we have lot of penrose ray stuff". Join 394, `RH.SpinSlip.RayCount`, 10 theorems, standard axioms. The two sides that the swap exchanges have a picture: they are the two patches of Penrose's sky into which one who moves sees the two halves of all light (`rays_two_sides`). The pull has one too: a ray in `D` dimensions swings `D − 2` ways, and what it lacks of two is the pull (`swings`, `pull_swings`). In the tree's gravity all kinds of light together lose two swings, whatever their number, and two is what a graviton has (`gravity_takes_two`).
 
 **What it says.** Who shares the two? Light alone gives `6.4` for `55.5`. All that goes along the rays, `96` kinds on the tree's fixed ray, gives `50.9`: the first count that comes near with nothing copied, and a miss. The `102` of 10.368 held the matter fixed; that is corrected here.
+
+### 10.375 The 29th: chapter 13, the Brandt step inside J₀(p)
+
+Tom: "don't we have for all primes?", "okay do it if you think it's impactful". Join 396, `RH.Physics` (`BrandtFrobenius`, `AdelicLift`, `Chapter13`), 13 theorems, standard axioms.
+
+Chapter 13 read whole, then the Lean on each section. At every prime level the Brandt step is a piece of `J₀(p)`: every cusp eigenvalue is a
+Frobenius trace `α + ᾱ`, `|α| = √ℓ` (`frobenius_trace_every_level`, the tree's FLT chain with its Weil polynomial kept). The cusp `L`-functions
+the thesis's adelic lift needs are on the line by constantterm/gln's theorem (`adelic_lift`, with the four items of §13.1.3 as the fields of
+`Complete`), and the photon factor `ζ(s)ζ(s − 1)` by RH (`photon_spine`). One join is left: `J₀(p)`'s Frobenius roots to gln's eigenforms,
+through FLT's proved uniformization `J₀(N)(ℂ) ≅ S₂(Γ₀(N))^∨/Λ`.
