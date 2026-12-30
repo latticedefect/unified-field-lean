@@ -108,17 +108,17 @@ BODY = N.STORY + r'''
   <p>The network has a flip of its own. It trades place 4 with 6, and 7 with 8, and leaves the others alone. Begin with opposite amounts at the traded places, and they stay opposite until they are gone: the flow cannot tell a place from its image.</p>
   <p>There is a second flow on these networks, one that changes the connections themselves and cuts the ones that are bent the most. For that one it is a theorem at every prime level from 5 on. Whatever it cuts, it cuts together with its mirror image ({{ricci_mirror_every_level}}).</p>
   <p>That second flow is the network’s version of a famous one. In 1982 Richard Hamilton let space itself flow, so that its curvature evens out as heat does, and twenty years later Grigori Perelman used his Ricci flow to settle Poincaré’s question about the sphere. Give it a closed universe that is alike at every point but has three unequal sides. The universe never gets less round
-  ({{aniso_antitone}}), and it does not last. It is gone before a time that you can read off its curvature at the start ({{universe_life}}).</p>
+  ({{aniso_antitone}}), and it does not last. If it is curved like a ball at the start, more than like a saddle, it is gone before a time that you can read off that curvature ({{universe_life}}).</p>
 </section>
 <div class="fig"><div class="controls"><label for="un">how unequal at the start: 1 to <b id="unv"></b></label> <input id="un" type="range" min="1" max="1.95" step="0.01" value="1.7" style="width:220px"></div>
   <div class="two"><div class="chart"><h4>The three sides under the Ricci flow</h4><div class="cap">Dashed: the time it cannot reach</div><div id="c-uni"></div></div><div class="chart"><h4>Its shape</h4><div class="cap">Each side against the average of the three</div><div id="c-shape"></div></div></div></div>
 <section class="story">
-  <p>There is more in it than smoothing. At every moment of its life the three sides are values of modular functions ({{ricci_flow_whole_life}}), read along the straight line above 0 in the half-plane. Those functions belong to a table, and the table has three mirrors.</p>
+  <p>There is more in it than smoothing. If the three sides differ, modular functions give them at every moment of its life ({{ricci_flow_whole_life}}), read along the straight line above 0 in the half-plane. Those functions belong to a table, and the table has three mirrors.</p>
 </section>
 
 <section class="story" id="three">
   <h2>Three mirrors</h2>
-  <p>Take the upright lines at 0 and at ½, and the half-circle of radius 1. The circle meets the first line at 90° and the second at 60°, and the two lines meet only at infinity. Let a ball run in the space between them. Close to its beginning, an empty closed universe that is alike at every point moves like that ball
+  <p>Take the upright lines at 0 and at ½, and the half-circle of radius 1. The circle meets the first line at 90° and the second at 60°, and the two lines meet only at infinity. Let a ball run in the space between them. The further back you follow an empty closed universe that is alike at every point, the more closely it moves like that ball
   ({{table_of_bianchiNine}}, {{every_vacuum_approaches}}). <a href="hartnoll.html">That story has its own page.</a></p>
   <p>Now bring the last corner in from infinity and give it the angle 180°/n. Reflect the table in its own walls, reflect the copies in theirs, and go on. What you get depends on n alone. With n = 5 the copies close up into a ball, 120 of them. With n = 6 they pave the plane. From n = 7 on there is too much room for a plane, and they fill the hyperbolic disk.</p>
 </section>

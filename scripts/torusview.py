@@ -3,7 +3,7 @@
 
 Tom 2026-12-29: "we need to explain this stuff", "and tell a story", "keep going". The page before it (flowview.py) trades the two horizons of a hole; here
 they are glued. The band between them becomes a loop, with the turn a torus, and the miss of a curve is the torus's twist; every torus is a point of the table
-with three mirrors; the hole has such a torus of its own between its horizons, whose two ends differ by the factor p; two primes never share one. Then a field is
+with three mirrors; between its horizons the hole has a flat sheet of its own, a torus once time is closed up, whose two ends differ by the factor p; two primes never share one. Then a field is
 put on a torus: the area transform of SU(2)'s is Riemann's ζ, that of SU(3)'s the zeta function of the hexagonal lattice, and in four dimensions a twist keeps a gap.
 
 The Lean is Dec22/YangMillsTheta, Dec22/HolePlacement, Dec24/GravityLaw/{KerrTorus, HoleTable}, Dec25/HoleComplexTime, Dec29/TwistedTorus. The frame, the reading
@@ -48,12 +48,13 @@ BODY = N.STORY + r'''
 <div class="fig two"><div class="chart"><h4 id="par-h"></h4><div class="cap">Orange: the parallelogram as we glued it. Blue: the same torus, folded</div><div id="c-par"></div></div><div class="chart"><h4>Where the primes sit on the table</h4><div class="cap">Blue: our curve at the primes up to 97. Orange: Ramanujan’s Δ. Open: light, on the wall</div><div id="c-tab"></div><div class="kv" id="tabkv" style="margin-top:8px"></div></div></div>
 
 <section class="story" id="own">
-  <h2>The hole does this by itself</h2>
-  <p>The gluing was our doing. But a spinning hole has a torus of its own. Outside the horizons, time is time. Between them it has become a direction in space, one along which nothing changes, and the angle round the axis is another. The two span a torus at every point ({{kerr_interior_torus}}). As you fall, its shape moves.</p>
-  <p>Follow it through the hole of a prime. At the outer horizon the shape is on the ground line, at the rate at which that horizon turns. At the inner horizon it is on the ground line again, at the rate of that one, and the second is exactly p times the first ({{inner_horizon_cover}}). The prime is what lies between the two ends.</p>
+  <h2>What the hole has of its own</h2>
+  <p>The gluing was our doing. But a spinning hole brings something of the kind with it. Outside the horizons, time is time. Between them it has become a direction in space. Nothing changes along it, and nothing changes along the angle round the axis, and at every point the two span a flat sheet. The angle closes up after a turn, 2π. Let time close up after 2π too, and the sheet is a torus, whose shape can be read off Kerr’s metric
+  ({{kerr_interior_torus}}). As you fall, the shape moves.</p>
+  <p>Follow it through the hole of a prime. At the outer horizon the shape is on the ground line, at the rate at which that horizon turns. At the inner horizon it is on the ground line again, at the rate of that one, and the second is exactly p times the first ({{inner_horizon_cover}}). Close time up after some other span, and both ends move in step. The prime is what lies between them.</p>
 </section>
 <div class="fig"><div class="controls"><label for="fall">fall</label> <span class="muted">outer</span> <input id="fall" type="range" min="0" max="1000" value="430" style="width:260px"> <span class="muted">inner</span></div>
-  <div class="two"><div class="chart"><h4 id="own-h"></h4><div class="cap">The shape on the way in, 90°, 60° and 30° from the axis. Unit: the turning rate of the outer horizon</div><div id="c-own"></div></div><div class="chart"><h4>The torus you are passing</h4><div class="cap" id="ownt-cap"></div><div id="c-ownt"></div></div></div></div>
+  <div class="two"><div class="chart"><h4 id="own-h"></h4><div class="cap">The shape on the way in, 90°, 60° and 30° from the axis. Unit: the turning rate of the outer horizon</div><div id="c-own"></div></div><div class="chart"><h4>The sheet you are passing</h4><div class="cap" id="ownt-cap"></div><div id="c-ownt"></div></div></div></div>
 <section class="story">
   <p>Fold this path onto the table and it becomes a ball running and bouncing. A hole that does not spin never leaves the wall ({{badSet_schwarzschild}}). The hole of a prime, followed back out towards its outer horizon, closes in on a run that repeats itself for ever ({{rung_closed_path}}).</p>
 </section>
@@ -69,19 +70,19 @@ BODY = N.STORY + r'''
   <h2>A field on a torus</h2>
   <p>So far the torus was empty. Put something on it: the field of gluons, the particles that hold a proton together, with two colours to keep it simple. On a flat torus, with two dimensions and no more, it can be solved. Lay a grid on the torus, add up everything the field can do, and make the grid finer. A limit comes out that knows only the area t ({{tendsto_torus}}):</p>
   <p style="text-align:center">Z(t) = 1 + e<sup>−3t</sup> + e<sup>−8t</sup> + e<sup>−15t</sup> + …</p>
-  <p>The numbers 3, 8, 15 are the squares 4, 9, 16 less one. Take that one out, and this is a sum over the squares, and such a sum has a flip of its own. It trades the area t with the area π²/t, the small torus with the large one ({{area_duality}}).</p>
+  <p>The numbers 3, 8, 15 are the squares 4, 9, 16 less one. Take that one out, and let 0 and the negative numbers join in, and this is the sum over all the squares. That sum has a flip of its own. Up to a factor √(π/t) it is the same for the area t and for the area π²/t, so the small torus and the large one change places ({{area_duality}}).</p>
 </section>
 <div class="fig two"><div class="chart"><h4>The grid becomes the torus</h4><div class="cap">Orange: the grid at this coupling. Line: the limit Z(t)</div><div id="c-conv"></div><div class="controls" style="margin-top:8px"><label for="beta">coupling β = <b id="betav"></b></label> <input id="beta" type="range" min="0.5" max="3" step="0.01" value="0.9" style="width:200px"></div></div>
   <div class="chart"><h4>The flip of the area</h4><div class="cap">The sum over the squares, times the fourth root of t. Left and right of t = π it is the same</div><div id="c-dual"></div></div></div>
 <section class="story">
   <p>Now weigh all the areas together. If you count them all alike, the sum over the squares gives 1 + 1/4 + 1/9 + 1/16 + …, which is π²/6. If you give the area t the weight t<sup>s−1</sup>, it gives Γ(s) ζ(2s) ({{mellin_ymTorus}}). That is Riemann’s zeta function. This very sum over the squares, with this very flip, is how he proved in 1859 that zeta has a mirror. We put in gluons and no primes, and out came the function of the primes.</p>
-  <p>So the Riemann hypothesis can be said about this field, without a word about numbers ({{riemannHypothesis_iff_ymTorus}}). And it is true of it ({{ymTorus_zeros_on_line}}). The zeros are on the line ¼ and not ½ only because zeta is read at 2s.</p>
+  <p>So the Riemann hypothesis can be said about this field, without a word about numbers. You only have to take off the part of the sum that grows without end as the area shrinks ({{riemannHypothesis_iff_ymTorus}}). And it is true of the field ({{ymTorus_zeros_on_line}}). The zeros are on the line ¼ and not ½ only because zeta is read at 2s.</p>
 </section>
 
 <section class="story" id="three">
   <h2>Three colours</h2>
   <p>Real gluons have three colours. A state of theirs has two labels where the last one had a single label, and its energy plus one is a third of m² + mn + n² ({{casimir_shift}}). These are the squared distances between oranges on a tray: 1, 3, 4, 7, 9, 12, 13. The line of whole numbers has become the hexagonal lattice.</p>
-  <p>Weigh all the areas again, and out comes the zeta function of that lattice, less what sits on the edge of the picture ({{mellin_su3Torus_eq}}). It is Riemann’s zeta times one companion, which looks at each prime and asks what it leaves when you divide by three ({{dedekindZeta_eq_leta0}}).</p>
+  <p>Weigh all the areas again, and out comes, up to a simple factor, the zeta function of that lattice, less what sits on the edge of the picture ({{mellin_su3Torus_eq}}). It is Riemann’s zeta times one companion, which looks at each prime and asks what it leaves when you divide by three ({{dedekindZeta_eq_leta0}}).</p>
 </section>
 <div class="fig two"><div class="chart"><h4>The states of three colours</h4><div class="cap">Click a point. The bright sector holds one point of every six. Its inside is the states, its edge is plain zeta</div><div id="c-hex"></div></div><div class="card"><div class="kv" id="hexkv"></div><p class="note" style="margin:12px 0 0" id="hexnote"></p></div></div>
 
@@ -95,7 +96,7 @@ BODY = N.STORY + r'''
 <section id="open-s">
   <h2>What is proved, and what is our way of speaking</h2>
   <p class="not"><b>Proved:</b> each step above that carries a name, with the words and hypotheses of its Lean file below. <b>Put in by hand:</b> the torus of three colours is defined by its sum over states. That a grid leads to it is proved for two colours, and for two colours up to sign ({{tendsto_latticeSO3}}), and not for three. <b>Computed on this page:</b> the folding onto the table and the paths of the falling torus, from
-  the formulas in the Lean. <b>Our way of speaking:</b> that the glued band <i>is</i> the torus of the prime. The gluing is a choice. The torus between the horizons is not: it is in Kerr’s metric.</p>
+  the formulas in the Lean. <b>Our way of speaking:</b> that the glued band <i>is</i> the torus of the prime. The gluing is a choice, and so is closing up time inside the hole. The sheet in the hole is not a choice, and neither is the factor p between its two ends: they are in Kerr’s metric.</p>
   <details class="card"><summary>More about the holes</summary>
     <p class="note" style="margin-top:12px">Holes stack: the hole of 2, and then the hole of 3 stretched by 2, is the hole of 6 ({{stackBand_fundamental}}). Two shapes a and b, with twists θ and θ′, lie at the hyperbolic distance d with cosh d = 1 + (4(θ − θ′)² + (log a − log b)²)/(2 log a log b) ({{cosh_dist_holes}}); the distance on the table, shown when you click a point, is the least one over the folds, taken here over whole-number matrices with
     entries up to 6.</p>
@@ -193,7 +194,7 @@ def main():
     need(W + 'Dec24/GravityLaw/KerrTorus.lean', 'def torusArea (M a r θ : ℝ) : ℝ := √(-kerrDelta M a r) * sin θ', 'def sig (a r θ : ℝ) : ℝ := r ^ 2 + a ^ 2 * cos θ ^ 2')
     need(W + 'Dec21/BilliardBound/Table.lean', '0 < p.1 ∧ p.1 < 1 / 2 ∧ 0 < p.2 ∧ 1 < p.1 ^ 2 + p.2 ^ 2')
     N.build('torus', 'Holes, tori and ζ', CITED, BODY, SCRIPT,
-            [('glue', 'Glue the ends'), ('shape', 'The shape'), ('own', 'The hole’s own'), ('fifths', 'Two primes'), ('field', 'A field'), ('three', 'Three colours'), ('four', 'Four dimensions'), ('open-s', 'What is proved')], {})
+            [('glue', 'Glue the ends'), ('shape', 'The shape'), ('own', 'In the hole'), ('fifths', 'Two primes'), ('field', 'A field'), ('three', 'Three colours'), ('four', 'Four dimensions'), ('open-s', 'What is proved')], {})
 
 
 if __name__ == '__main__':
