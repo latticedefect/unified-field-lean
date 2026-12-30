@@ -41,6 +41,7 @@
 -- module Vendor/Whole/Dec29/FractalFabric/Clog.lean 89e5fa4b310c7cc2
 -- module Vendor/Whole/Dec29/FractalFabric/ClogCost.lean 9c1d3d5f6cd50bd7
 -- module Vendor/Whole/Dec29/FractalFabric/ClogLimit.lean 8e1c56c3476ef1a0
+-- module Vendor/Whole/Dec29/FractalFabric/ClogStep.lean b5c816202297e03d
 -- module Vendor/Whole/Dec29/FractalFabric/ClogString.lean 2e757424d3e6bf74
 -- module Vendor/Whole/Dec29/FractalFabric/ClogStringGrid.lean 9603e0a62746c465
 -- module Vendor/Whole/Dec29/FractalFabric/Count.lean fdb22017d1c08dc8
@@ -134,6 +135,9 @@
 'RH.ClogLimit.odd_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ClogLimit.clog_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ClogLimit.clog_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogStep.count_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogStep.doubling_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ClogStep.no_uniform_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.noZeros_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.mix_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapToStrip.strip_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -245,4 +249,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 10299 MB, largest Lean process 5785 MB, 6 s compiling, done
+memguard: lowest available 13152 MB, largest Lean process 5969 MB, 3 s compiling, done

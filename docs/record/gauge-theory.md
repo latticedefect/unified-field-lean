@@ -124,6 +124,13 @@ cost (`charge_le`) and hardly changes when the links move (`drift`). Cut along a
 round; the charge is the flux through the layer where the turn has real part `0`, and that flux is an odd number of half turns (`odd_flux`). The
 size from which it holds is not known, and the blocks have four equal sides. On a few steps the clog is a few flips and costs less.
 
+**From `L` to `2L`.** At a fixed side the weight of the clog falls like `e^{−e(L)β}`, `e(L)` the least cost there (`RH.ClogStep.count_rate`). As
+`e(L)` climbs to `π²`, there is no factor `λ > 0`, however small, by which the weight is kept at every doubling from some size and some
+coupling on (`no_uniform_step`). A Monte Carlo from side `2` to side `4` has it grow by `e^{2.0}` at `β = 2.25` and fall from `β ≈ 3.3` on
+(`compute/clog_count.py`). So the growth that would make clogs common at every coupling can be asked only of blocks that are large for their
+coupling, from about `L = 1.6 β^{1/4}` on (a reading of the computed prices). There it is **open**: the bounds here lose a power of `L`, and the
+one bound whose constant does not grow with `L`, the cube bound, is for the box with no flux.
+
 **Clogs make the string.** On a closed block with any four sides, at every coupling, the share of the electric flux string is the mean of `(−1)`
 to the number of clogs on the sheet it sweeps (`RH.ClogString.string_is_parity`), a clog being a sign on all faces over one place. With the
 links held the places are independent coins (`coins`), so the share is at most `tanh(β N₀N₁)` to the area `N₂N₃` of the sheet (`string_area`): the

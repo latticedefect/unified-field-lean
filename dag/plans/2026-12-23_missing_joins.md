@@ -11103,3 +11103,37 @@ lattice gauge theory at every coupling is a ratio of two Dirichlet-type series i
 - The proof is a ratio of two limits, together with `∫ e^{−β plaq} > 0`. For `energy_of_loeffler` it adds the substitution
   `plaq g_p = 1 − Re(t_p/p)/3` and the cancellation of the split-prime sum, which is positive since 2 splits.
 - It moves no range. It says nothing about the gap, and `SatoTateSU3` is open.
+
+## 364. From L to 2L: no step with one constant for every size; where the clogs grow and where they fall, 2026-12-29
+
+Tom: "Count the clogs / Bound how many clogs a block holds at a given coupling, as it doubles", then "but I feel we aren't pushing on the proof man" and "sort of just doing your rabbit whole piece do you see a route".
+Lean: `Vendor/Whole/Dec29/FractalFabric/ClogStep.lean`, `RH.ClogStep`, `#print axioms` standard, no `sorry`, `lake build`. Not checked by a second reader. The counts are a Monte Carlo (`compute/clog_count.py`), not Lean.
+
+**The route it tests.** If the weight of a clog grows by a fixed factor each time the block doubles, clogs become common at some finite size however weak the coupling is, and from there one would hand over to the range where the gap is proved (below `11/25`). The factor should be `2^{11/3}` (`RH.Clog.doubling`, on the known running of the coupling).
+
+**Proved: as asked, the step is false.** `rare L β` is the partition function of two crossed units over that of no flux on `(ℤ/L)⁴`.
+- **`count_rate`**: at a fixed side `−log (rare L β)/β` tends to the least cost `e(L)`.
+- **`doubling_falls`**: from every side on there is a doubling `2^j L → 2^{j+1} L` at which, for every `λ > 0`, the weight at the double is below `λ` times the weight before, for all large `β`.
+- **`no_uniform_step`**: there are no `λ > 0`, `β₀`, `L₀` with `rare (2L) β ≥ λ · rare L β` for all `β ≥ β₀`, `L ≥ L₀`.
+
+The reason is §361: the price is below `π²` at every side and tends to `π²`, so it rises at infinitely many doublings, and at weak coupling any rise outweighs a fixed number of places.
+
+**Counted** (SU(2), side `2` to side `4`; `r` the weight of the crossed units against one unit):
+
+| `β` | `2.00` | `2.25` | `2.50` | `2.75` | `3.00` | `3.50` | `4.00` |
+|---|---|---|---|---|---|---|---|
+| change of `log r` at the doubling | `+1.65` | `+2.02` | `+1.52` | `+0.93` | `+0.47` | `−0.22` | `−0.80` |
+
+each `± 0.12` to `0.17`. The largest gain is below `(11/3) log 2 = 2.54`, as the rise of the price takes its part; past `β ≈ 3.3` the doubling loses. At `β = 2.00` the block of side `4` is already full: `r = 1` within the error.
+
+**The step in its right shape.** From the computed prices `e(L) ≈ π² − 18/L⁴`, so a doubling costs `17β/L⁴` and gains `(11/3) log 2`: the step can be asked only from about `L = 1.6 β^{1/4}` on. From there about `3.9 β` doublings make clogs common. This is a reading of computed numbers and of the known running, not Lean.
+
+**Where it breaks**, for the step in the right shape:
+- Estimates of volumes, and a bound by compactness, lose a factor `e^{C L⁴ log β}` at each size; the gain at a doubling is one number. They are good only where `L⁴ ≪ β`, which is just where the step fails.
+- The one bound in the record whose constant does not grow with `L` is Alpöge and Sussman's cube bound (`RH.CubeExcess.CubeBoundAt`). It is for the box with no flux. For the two boxes with flux nothing like it is in the tree or, as far as the tree's notes go, in theirs: the reading of §253 has their `Response/Flux/Anchor.lean` measure everything against the trivial connection, which a box with crossed units does not have. And it holds only while their running coupling is above its floor, where clogs are still rare; what follows from the floor down is not covered by any bound here.
+
+So this route is **open** at one place: a cube bound with flux, and its continuation below the floor. Nothing here moves the range `β < 11/25`.
+
+**What it teaches.** Clogs win by the number of places, and lose while the block is too small to hold one at its full price. The two meet at `L ≈ 1.6 β^{1/4}`, a length that does not come from the running of the coupling but from the grid. Everything proved so far on clogs at weak coupling sits below it.
+
+**Triviality.** `no_uniform_step` needs both `clog_limit` and `clog_ceiling`: with a price that reached `π²` at a finite size it could fail. It does not contradict `RunStep` (`RH.TwistedTorus`), which lowers the coupling at the doubling.
