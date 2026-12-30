@@ -7351,3 +7351,16 @@ On the amplituhedron page: a paragraph in §"The duality of SU(2)".
 Tom: "Test whether light's lattice has a corner that singles out one strength". Join 381, `RH.SpinSlip.Corner`, 8 theorems, standard axioms. The lattice has a corner, measured outside the tree at `β = 1.0111`. But the partition function does not see which charge the weight looks at (`same_sum`), and the strength does, as `n²` (`stiffness`). So one corner has all the strengths `n² βc` (`same_corner`), and with the electron's own charge counted in the lattice's units they come near every number (`near_any`). In size it is `12.7`, against about `105` needed at Planck's energy.
 
 **What it says.** A corner fixes the strength of a unit of charge and leaves open what the unit is.
+
+### 10.363 The 29th: RH proved, read as physics
+
+Tom: "I was looking at the RH from the physics. now RH is proved -> physics", "make that explicity in the lean so I can build on the transistion to physics". Join 382, `RH.Physics`, 16 theorems, standard axioms.
+
+The thesis went from physics to RH: confinement at the Hawking–Page point, resonances on the inner horizon, flips that pay their
+heat, a zero gas exactly critical under the de Bruijn–Newman flow, each shown equivalent to RH. The tree proves RH, so the arrow now
+runs the other way, and `RH.Physics` states all of them as theorems with no hypothesis, by physical name, to build on. Added: the
+Hecke step in momentum, `(q + 1) − 2√q cos θ = (√q − 1)² + 4√q sin²(θ/2)`, a rest mass plus a lattice kinetic term
+(`dispersion`). With Serre's equidistribution every momentum occurs, so the gap floor is exact and is the energy at rest
+(`gap_floor_exact`).
+
+**What it says.** The physical vacuum the thesis described is now a set of theorems, not a reading of an open problem.

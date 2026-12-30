@@ -11689,3 +11689,35 @@ Not checked by a second reader.
 **What it teaches.** A corner fixes the strength of one unit of charge, and does not say what one unit is. Bennett and Nielsen's `137 ± 9` rests on the number of copies of light, which stands in the place of `n/k`.
 
 **Triviality, and what it does not say.** `same_sum` is the invariance of Haar measure. It does not touch corners of other groups, or of light with matter, where the unit of charge is given by the matter: there a corner could select, and none of it is here.
+
+## 382. RH is proved: what it gives physics, in one module, 2026-12-29
+
+Tom: "I was looking at the RH from the physics. now RH is proved -> physics", "make that explicity in the lean so I can build on the transistion to physics". Lean: `Vendor/Whole/Dec29/RHPhysics/RHPhysics.lean`, `RH.Physics`, 16 theorems printed in `Axioms.lean`, all within
+the standard three, no `sorry`; `lake build`; in `Vendor.lean`. Not checked by a second reader.
+
+**Read before building.** The tie-out (`Vendor/Dec13/TieOut.lean`) states every equivalence of the record with RH, its other side
+under the hypothesis `RiemannHypothesis`; `Vendor/Whole/Dec24/TieOutFill/` reads all 185 off the proved roots, `RootFill` and
+`StripFills` the de Bruijn–Newman constant. What was missing was one place where the physics consequences stand by physical name,
+stated in full, for building on.
+
+**Stated, each with no hypothesis** (the record's equivalence with `RH.AlpogePortErh.riemann_hypothesis` put in):
+- The horizon: `hawking_page_confined`, `kerr_corner_temperature`, `resonances_at_inner_horizon` (every scattering pole in
+  `0 < Re s < ½` sits at the inner horizon `r₋` of the `D = 4` cell), `zero_horizons_coincide` (`|2^{−ρ}| = |2^{ρ−1}|` at every zero),
+  `kerr_zeros_in_gap` (the bootstrap window `[e^{−2 arsinh 1}, e^{2 arsinh 1}]`).
+- Flips and heat: `flips_below_one_loop`, `prime_flips_below_one_loop`, `heat_step_pays`, `helicity_nonneg`.
+- The gas and positivity: `lee_yang_approximants`, `de_bruijn_newman_critical` (`Λ = 0`; Rodgers–Tao's `Λ ≥ 0` is the Prove2me
+  theorem `DeBruijnNewman.debruijn_newman_constant_nonneg`), `weil_positive`.
+- The Hecke step in momentum: **`dispersion`**, unconditional: `(q + 1) − 2√q cos θ = (√q − 1)² + 4√q sin²(θ/2)`.
+  **`every_momentum`**, **`gap_floor_exact`** on the tree's `RH.PastExtremal.SerreMoments q`: every momentum is realised by a
+  cusp mode, and `(√q − 1)²` is the exact infimum of the gaps.
+
+**What it teaches.** The thesis read RH as a property of a physical vacuum: confinement at the Hawking–Page point, resonances
+sitting on the inner horizon, flips paying their heat, a gas exactly critical under the heat flow. Those readings were
+equivalences, so with RH proved they are all true at once, and they are one fact seen from several sides. The momentum form adds
+what a physical reading needs: the Hecke step is a massive lattice particle, energy = rest mass `(√q − 1)²` + kinetic term
+`4√q sin²(θ/2)`, and the gap is the energy at zero momentum.
+
+**Triviality, and what it does not say.** Each RH line is a composition of an equivalence already in the tree with the proved
+root; the content is in the equivalences and in the root, and the physical names are the record's readings. `dispersion` is
+`cos θ = 1 − 2 sin²(θ/2)`. `every_momentum` and `gap_floor_exact` rest on `SerreMoments`, Serre's theorem as the tree names it,
+not proved here. Nothing here bears on the 4D Yang–Mills gap.

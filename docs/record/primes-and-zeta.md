@@ -339,6 +339,16 @@ The gap of that step is also squeezed from the other side: every bound on its cu
 (`RH.ThesisCh14.hecke_norm_pinned_every_level`, the one-moment walk count), and at every moment `tr(B^{2k}) − (ℓ + 1)^{2k}` is at
 most `c^k (n − 1)` (`family_moment`). Join 378.
 
+## RH proved, read as physics
+
+The physics the thesis showed equivalent to RH is now true, and `RH.Physics` (`Vendor/Whole/Dec29/RHPhysics`) states it by name with no
+hypothesis: confinement at the Hawking–Page point (`hawking_page_confined`), every scattering resonance on the inner horizon
+(`resonances_at_inner_horizon`), the two horizons equal at every zero (`zero_horizons_coincide`), flips below the one-loop floor
+(`flips_below_one_loop`), the heat step paying its heat (`heat_step_pays`), Lee–Yang approximants (`lee_yang_approximants`), and the
+de Bruijn–Newman constant exactly `0` (`de_bruijn_newman_critical`). The Hecke step in momentum: `(q + 1) − 2√q cos θ = (√q − 1)² +
+4√q sin²(θ/2)` (`dispersion`), and with Serre's equidistribution the floor `(√q − 1)²` is the exact infimum of the gaps
+(`gap_floor_exact`). Join 382.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.
