@@ -15671,6 +15671,9 @@ import Vendor.Whole.Dec29.GLnGalois.Axioms
 import Vendor.Whole.Dec29.LoefflerSU3.Statement
 import Vendor.Whole.Dec29.LoefflerSU3.Wilson
 import Vendor.Whole.Dec29.LoefflerSU3.Axioms
+import Vendor.Whole.Dec29.KleinCount.Count
+import Vendor.Whole.Dec29.KleinCount.ECubed
+import Vendor.Whole.Dec29.KleinCount.Axioms
 import Vendor.Whole.Dec29.JacobiThroat.JacobiThroat
 import Vendor.Whole.Dec29.JacobiThroat.Spectral
 import Vendor.Whole.Dec29.JacobiThroat.ThroatN

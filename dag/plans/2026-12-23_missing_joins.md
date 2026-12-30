@@ -11155,3 +11155,52 @@ Tom: "what if 144 is just the rotation of the pentagon 144deg", "a regular penta
 **Speculative, exploratory: α as a defect angle (numbers, no Lean).** (1) One reading holds to first order. In a magnetic field the electron's spin gains on its orbit by `2π(g/2 − 1)` a turn; with Schwinger's `α/2π` (`RH.RunningElectron`, `wobble_at_rest`, put in there and not derived) that is `α` radians. It is minus twice the tree's `angle g = π(1 − g/2)`, light's vacuum angle, and Dirac's `g = 2` is the closing. Measured: `1/137.2437` for the electron, `1/136.506` for the muon; the difference from `1/137.036` is the higher orders. The slip is the same at first order for every charged lepton, so it does not measure the mass. (2) In free light on a 4D lattice the mean square of a plaquette's angle is `2πα(1 − 1/V)` (rank `3(V − 1)` of the plaquette map, checked at sides 2 and 3): `12.27°` in the root mean square. (3) No angle of the tree gives the number: by (2) the five-fold defect would be `1/381.2`, twelve degrees `1/143.2`; by (1) neither is near. (4) The 3 mod 4: a supersingular cell with a quarter turn exists exactly then, a defect of half a turn; with the third turn at `p ≡ 2 (mod 3)` the total is `7/6` of a turn at every `p ≡ 11 (mod 12)`, 167 among them. That is curvature from mod 4. It is not what makes a level golden: 13 of the 17 golden prime levels below 680 are 3 mod 4 (chance about 2 %, seen after looking), and 313, 457, 461, 677 are not. On primes not looked at before, 680 to 1000, there are three golden levels, 809, 887 and 997, and only 887 is 3 mod 4: the lean is not confirmed.
 
 **Triviality, and what it does not say.** `turn_reflect_twice` and `defect_wick` are short algebra; the content is the pivot, the product of sines, and which angle the defect is made of. `region_count` is orbit counting once a free orbit is found. The part is connected through points only: a part with connected interior is open. No value of α is derived.
+
+## 366. The Klein quartic over every `𝔽_p`: `p + 1` points off `p ≡ 1 (mod 7)`, `≡ 3 (mod 7)` points on it, and `3 a_p(E)` there as a named statement, 2026-12-29
+
+Tom: "Join the Klein quartic", "Tie the tree's Klein point counts to E³, the second point of Loeffler's genus".
+`Vendor/Whole/Dec29/KleinCount/{Count, ECubed}.lean`, `RH.KleinCount`, 24 theorems printed in `Axioms.lean`, all within the standard three, no
+`sorry`; `lake build`; in `Vendor.lean`. Not checked by a second reader.
+
+**Read before building.**
+- `RH.RHCurves.{kleinF, kleinCount, kleinCone}` (`Definitions/Def_RH_Triangle_PointCounts.lean`).
+- The kernel counts at `p ≤ 31` and `klein_hasse_weil_counts_vendored` (`Vendor/Nov02/PointCounts.lean`). Every count is `p + 1`
+  except at 29, which has 24.
+- `RH.OggShtuka.cm7`, `y² = x³ − 35x − 98`, with `j = −3375` and CM by `ℤ[(1+√−7)/2]`; it is 49a1 scaled by 3. Also `cm7_supersingular`
+  (`Dec23/DeuringBridge/CMReductionSeven.lean`).
+- `klein_riemann_hurwitz_vendored` and the `(2,3,7)` triangle group (`Vendor/Nov03/TriangleFamily.lean`).
+
+**Proved, with no hypothesis.**
+- `kleinCount_of_not_one`: `kleinCount p = p + 1` for every prime `p ≢ 1 (mod 7)`, the bad prime 7 included.
+  - Off the three coordinate points, a point is `[1 : y : z]` with `yz ≠ 0`.
+  - The monomial map `(y, z) ↦ (y z⁻³, y³ z⁻²)` of the torus has determinant 7. Its inverse is `(u, w) ↦ ((u⁻²w³)^k, (u⁻³w)^k)` with
+    `7k ≡ 1 (mod p − 1)` (`exists_pow_seven`, `mono_monoInv`).
+  - It carries the curve to the line `u + w + 1 = 0` (`curve_eq_line`), which has `p − 2` torus points (`torus_card`, `line_card`).
+- `kleinCount_mod_seven`: `kleinCount p ≡ 3 (mod 7)` for every prime `p ≡ 1 (mod 7)`. The 7th roots of unity act by
+  `[x : y : z] ↦ [ζx : ζ⁴y : ζ²z]` (`rot_mem`), freely on the torus points. The `p`-group fixed-point count then shows that 7 divides
+  their number (`seven_dvd_torus`).
+
+**Named, not proved.**
+- `KleinTraceIsThreeE`: `kleinCount p = p + 1 − 3 a_p(E)` for every prime `p ≡ 1 (mod 7)`, with `a_p(E) = p + 1 − #E(𝔽_p)` counted on `cm7`
+  (`cm7Count`, `aE`). It is the `p ≡ 1` case of `H¹(X) = H¹(E) ⊗ (1 ⊕ χ ⊕ χ²)` over `ℚ`, with `χ` a cubic character mod 7.
+- It is checked by the kernel at 29 (`a_29 = 2`, `check_29`) and 43 (`a_43 = −12`, `check_43`), and at stdout at every `p ≡ 1 (mod 7)`
+  below 400.
+- Proved on it: `kleinCount_formula`, which gives every prime as `p + 1 − [p ≡ 1 (mod 7)] · 3 a_p(E)`, and `aE_mod_seven`, which gives
+  `a_p(E) ≡ 2 (mod 7)` for `p ≡ 1 (mod 7)`.
+
+**What it teaches.** The tree's Klein counts are `E³` seen over `ℚ`. Over `ℚ̄` the curve's Jacobian is `E³` with Klein's polarisation, the
+second class of Loeffler's genus. Over `ℚ`, `H¹` is `H¹(E) ⊗ (1 ⊕ χ ⊕ χ²)`, so the trace vanishes:
+- at `p ≡ 2, 4`, by the cubic twist, even though `E` is ordinary there (`a_2(E) = 1`);
+- at `p ≡ 3, 5, 6`, where `E` is supersingular (`cm7_supersingular`);
+- at 7.
+
+Only at `p ≡ 1` do the three copies count alike, giving `3 a_p(E)`. Both proofs run on the order-7 symmetry. The torus map that untwists it
+has determinant 7, and is invertible exactly when `7 ∤ p − 1`. When `7 ∣ p − 1`, the symmetry itself is defined over `𝔽_p` and acts freely.
+That symmetry lies in the stabiliser `±PSL₂(𝔽₇)` of the genus's second point, and through `E³` its freeness becomes `a_p(E) ≡ 2 (mod 7)`,
+the congruence of `E`'s 7-isogeny.
+
+**Triviality.**
+- `kleinCount_of_not_one` is a statement about every prime outside one residue class. It is proved by an explicit bijection, not by
+  evaluation, and it agrees with the ten kernel counts.
+- `kleinCount_mod_seven` is an orbit count.
+- The named statement mentions both curves, and nothing proved here implies it.

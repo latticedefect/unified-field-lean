@@ -407,3 +407,23 @@ every fibre over every field is the plane cubic of genus one (`RH.WeilFamily.gen
 continuous `ρ : π₁(U) → GL₂(ℚ_ℓ)` (`exists_monodromy_rep_univ`). `τ`'s tower sum is the sum of `Sym¹⁰` traces on the port's `H¹`
 of its fibres (`towerSum_eq_sum_sym10_H1_univ_irred`). The shtuka, the rank-16 gap and `Δ`'s phases take these inputs one prime at a time
 (`RH.WeilShtuka`).
+
+## The Klein quartic is `E³` seen over `ℚ`: its trace vanishes off `p ≡ 1 (mod 7)`, and is `≡ 6 (mod 7)` on it
+
+The tree counts Klein's quartic `x³y + y³z + z³x = 0` by the kernel at `p ≤ 31` (`RH.RHCurves.kleinCount`). Every count there is `p + 1`
+except `24` at 29. The pattern is proved now for every prime, with no hypothesis.
+- **Off `p ≡ 1 (mod 7)`.** `kleinCount p = p + 1` (`RH.KleinCount.kleinCount_of_not_one`), and this includes the bad prime 7. Off the three
+  coordinate points, the torus map `(y, z) ↦ (y z⁻³, y³ z⁻²)` has determinant 7. It is invertible on `(𝔽_p^×)²` exactly when
+  `7 ∤ p − 1`, and it carries the curve to the line `u + w + 1 = 0`.
+- **On `p ≡ 1 (mod 7)`.** `kleinCount p ≡ 3 (mod 7)` (`kleinCount_mod_seven`). The order-7 symmetry `[ζx : ζ⁴y : ζ²z]` acts freely off
+  those points.
+
+Over `ℚ̄` the Jacobian is `E³`, with `E` the curve with CM by `ℤ[(1 + √−7)/2]` (the tree's `RH.OggShtuka.cm7`). Klein's polarisation on
+`E³` is the second lattice class of Loeffler's genus, and its stabiliser `±PSL₂(𝔽₇)` contains that symmetry. Over `ℚ`,
+`H¹ = H¹(E) ⊗ (1 ⊕ χ ⊕ χ²)`, with `χ` a cubic character mod 7. So the trace is:
+- zero at `p ≡ 2, 4` (the twist; `E` is ordinary there);
+- zero at `p ≡ 3, 5, 6` (`E` is supersingular, `cm7_supersingular`);
+- `3 a_p(E)` at `p ≡ 1`.
+
+The last case is a named statement (`KleinTraceIsThreeE`), checked by the kernel at 29 and 43. On it, the free action gives
+`a_p(E) ≡ 2 (mod 7)` (`aE_mod_seven`), the congruence of `E`'s 7-isogeny.
