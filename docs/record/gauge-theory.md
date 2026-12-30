@@ -806,6 +806,12 @@ and carries the doubling criterion (`RH.MKSpectral.box_mkIter`, `twoWay_mkIter`,
 purifies that weight's lattice at every larger side, and at fixed spatial sides a longer period only purifies a box (`purity_mkIter_mono`). These are statements
 about one weight at a time; the sign of the excess between two of them, above, is untouched.
 
+Adding the two proved facts the no-go left out, one vacuum at each side and the electric-flux sectors of the centre, does not give `Purer` either. A family with
+one vacuum phase and one flux phase, `Z = p^V + q^V`, has all of them and still breaks the inequality at every box, with the fine defect above any `d < 1/2`
+(`RH.PurerInputs.known_not_enough_with_vacuum_centre`, `not_enough_up_to_half`). Inside the family the inequality holds exactly when the step raises the flux phase's
+weight per coarse site at least as much as the vacuum's, `σ_c ≤ 2⁴ σ_f` with `σ = log(p/q)` (`purer_phases_iff`), and it is forced if the step loses nothing on the
+vacuum (`purer_of_cold_vacuum`). What is missing is an input about how the step moves weight between the sectors.
+
 Two of the pieces are now proved, and the third is located. SameTable's box defect is PurityStep's for every plaquette weight
 (`defB_eq_defW`, the time-slicing redone for weights). With the renormalisation invariance (`defB_renorm`), the end of the descent is
 proved at the tree's own entry: the gap at `P` follows from the steps alone, at most `4P + 8 log P + 36` of them, with the box
