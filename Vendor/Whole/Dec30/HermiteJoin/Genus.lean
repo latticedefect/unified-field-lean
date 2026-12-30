@@ -9,7 +9,8 @@ import Vendor.Whole.Dec29.ThroatNodes.ConwayLeech
 Tom, 2026-12-30: "Both small joins … Leech minimises Ẑ at every temperature in its genus". A gas of points with the
 heat-kernel interaction `e^{−πβ r²}` has energy per point `Ẑ_L(β) − 1` on a lattice `L` (`twinZ`). Universal optimality
 (Cohn–Kumar–Miller–Radchenko–Viazovska) says Leech minimises it at every `β` among all configurations of density 1 in
-`ℝ²⁴`; that theorem is not in the tree. Here is the part the tree has, at every temperature, among the even unimodular
+`ℝ²⁴`; in the tree it is `RH.EnergyLP` (`Vendor/Whole/Dec30/EnergyLP`), for periodic configurations, from CKMRV's Lemma 6.2 as a named
+statement. Here is the part the tree has with no input, at every temperature, among the even unimodular
 lattices of `ℝ²⁴` (the genus of Leech). It is the change of variables `β = e^{2a} + e^{2b}` of the throat theorems of
 `RH.ThroatNodes` (`lat_minus_leech`, `leech_throat_le`, `lat_throat_eq_leech_iff`, `lat_throat_minimal_iff_leech`, which
 hold at every `(a, b)`) into `Ẑ`, through `latThroat_eq_twinZ` (join 430); `RH.ColourStack.latHeat` is the same function
@@ -23,8 +24,9 @@ the inverse temperature of `Ẑ` (the Gaussian's parameter is `πβ` in the ener
 * **`leech_twinZ_lt_genus`**: strictly below every other lattice of the genus, at every temperature.
 
 What it does not say: anything about lattices outside the genus (`leech_coldest_iff` covers every lattice of covolume 1,
-but only at large `β`), or about configurations that are not lattices. That is universal optimality, whose engine is the
-Fourier interpolation theorem; neither is in the tree.
+but only at large `β`), or about configurations that are not lattices. That is universal optimality: `RH.EnergyLP`
+(`twinZ_leech_le`, `twinZ_eq_leech_iff`, `leech_energy_le`) has it from CKMRV's Lemma 6.2, a named statement whose proof
+(the Fourier interpolation kernel, the positivity) is not in the tree.
 
 **Used by name.** `RH.ThroatNodes.lat_minus_leech`, `lat_throat_minimal_iff_rootless`, `deltaR_pos`, `latS`, `latK`,
 `leechThroat_eq`, `conway_leech`; `RH.HermiteJoin.latThroat_eq_twinZ`, `latK_pow_pos`, `twinZ_eq_of_isometric`.

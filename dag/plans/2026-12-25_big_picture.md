@@ -8165,3 +8165,11 @@ Tom: "don't we have a bunch of pair stuff to do". Join 495 (`RH.TwinLink.pair_jo
 **What it says.** A pair of primes `p < q`, read at its level `pq`, is already five objects of the tree. It is the pair sum of a zero, `p + q`, outside Ramanujan's bound (`pair_off_line`), with heat `r²/pq` at the step `log(pq)` (`rung_heat_at_level`). It is de Bruijn's launched pair, which the flow brings to the line in time `y²/2` with `y = ½ − σ` (`pair_launch`). It is two latitudes of a beam, locked by the clock turn (`beam_at_rung`). The window's tilt of Kuznetsov's first term at it is at most `v/(π√(pq))`, at every rung now and not only for twins (`rung_first_term_tilt`). And its hole sits between the extremal hole and the vacuum's, all three of spin `√(pq)/2` (`three_holes_one_spin`).
 
 **What it teaches.** The rung `r` is the one number that moves all five: the heat `r²/pq`, the launch height, the clock turn, the distance from extremal and the place between the two holes. Twins are the smallest case of each.
+
+### 10.464 The 30th: universal optimality from one auxiliary function per temperature
+
+Tom: "M1 + M2". Join 496 (`RH.EnergyLP`, 46 theorems, standard axioms).
+
+**What it says.** The LP bound for the energy of periodic configurations and its equality case are proved (`energy_ge`, `pair_eq_of_energy_eq`). From CKMRV's Lemma 6.2 as a named statement: Leech has the least energy per point among periodic configurations of density 1 in `ℝ²⁴` for every Gaussian, Gaussian mixture and inverse power, and only Leech; `Ẑ_Leech(β) ≤ Ẑ_L(β)` for every lattice of covolume 1 at every temperature, equal only at Leech; the Epstein zeta function is least at Leech for every `s > 0`.
+
+**What it teaches.** Past the auxiliary functions, universal optimality is Poisson summation and the Cohn–Elkies rigidity already in the tree; temperature by temperature it is one inequality, and the Mellin transform carries it to every `s`.

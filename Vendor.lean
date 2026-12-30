@@ -16275,6 +16275,9 @@ import Vendor.Whole.Dec30.HermiteJoin.Genus
 import Vendor.Whole.Dec30.HermiteJoin.Axioms
 import Vendor.Whole.Dec30.LeechDesigns.Lehmer
 import Vendor.Whole.Dec30.LeechDesigns.Axioms
+import Vendor.Whole.Dec30.EnergyLP.Energy
+import Vendor.Whole.Dec30.EnergyLP.Universal
+import Vendor.Whole.Dec30.EnergyLP.Axioms
 import Vendor.Whole.Dec30.HalfBoost.HalfBoost
 import Vendor.Whole.Dec30.HotHole.HotHole
 import Vendor.Whole.Dec30.HotHole.SoundSpeed

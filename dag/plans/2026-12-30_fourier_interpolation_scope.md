@@ -3,6 +3,8 @@
 2026-12-30. Tom: "Plan interpolation / Scope Fourier interpolation in dimension 24 against the port: the road to
 universal optimality."
 
+**Status.** M1 and M2 are built (Tom: "M1 + M2"): `Vendor/Whole/Dec30/EnergyLP/`, join 496. Universal optimality of Leech is in the tree from the named statement `CKMRVLemma62`; M3–M5 are its proof.
+
 **Read for this scope.**
 - The tree's copy of the paper, `intake/raw/thesis_lean_framework/rh_proof/refs/ckmrv2019.md` (Cohn, Kumar, Miller,
   Radchenko, Viazovska, arXiv 1902.05438, Ann. of Math. 196 (2022)). Read in full: §6, §4.1 (the Ansatz and Thm 4.3),

@@ -30,7 +30,8 @@ says the Leech lattice wins that limit, uniquely.
 **What it does not say.** The comparison holds for each lattice at large enough `β`, and the threshold depends on the lattice:
 it is not uniform, since lattices near Leech need larger `β`. That Leech minimises `Ẑ` at every `β` among all periodic
 configurations of density 1 is universal optimality (Cohn, Kumar, Miller, Radchenko, Viazovska), which needs their Fourier
-interpolation formulas; those are not in the port.
+interpolation formulas. It is in the tree from their Lemma 6.2 as a named statement (`RH.EnergyLP.twinZ_leech_le`,
+`RH.EnergyLP.leech_energy_le`); the interpolation itself is not in the port.
 -/
 
 set_option autoImplicit false
