@@ -16185,4 +16185,7 @@ import Vendor.Whole.Dec30.BrandtCommute.Solution
 import Vendor.Whole.Dec30.BrandtCommute.Commute
 import Vendor.Whole.Dec30.BrandtCommute.FiniteCosets
 import Vendor.Whole.Dec30.BrandtCommute.AllPrimes
+import Vendor.Whole.Dec30.BrandtCommute.EveryLevel
+import Vendor.Whole.Dec30.BrandtCommute.CommonEigenform
+import Vendor.Whole.Dec30.BrandtCommute.HeckeField
 import Vendor.Whole.Dec30.BrandtCommute.Axioms
