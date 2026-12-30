@@ -10,6 +10,7 @@ import Vendor.Whole.Dec29.SpinSlip.CellCorner
 import Vendor.Whole.Dec29.SpinSlip.GravityPull
 import Vendor.Whole.Dec29.SpinSlip.PullSource
 import Vendor.Whole.Dec29.SpinSlip.PullSwap
+import Vendor.Whole.Dec29.SpinSlip.RayCount
 import Vendor.Whole.Dec29.SpinSlip.AllSeas
 import Vendor.Whole.Dec29.SpinSlip.MassTip
 
@@ -223,3 +224,13 @@ import Vendor.Whole.Dec29.SpinSlip.MassTip
 #print axioms RH.SpinSlip.mass_balance
 #print axioms RH.SpinSlip.balanced_ratio
 #print axioms RH.SpinSlip.any_ratio
+#print axioms RH.SpinSlip.ray_moves
+#print axioms RH.SpinSlip.patch_eq
+#print axioms RH.SpinSlip.rays_two_sides
+#print axioms RH.SpinSlip.swings
+#print axioms RH.SpinSlip.pull_swings
+#print axioms RH.SpinSlip.gravity_takes_two
+#print axioms RH.SpinSlip.shared_two
+#print axioms RH.SpinSlip.rays_on_ray
+#print axioms RH.SpinSlip.kappa_of_count
+#print axioms RH.SpinSlip.more_light_more_matter
