@@ -13470,3 +13470,19 @@ Tom: "can't we track the levels rungs to primes by the twin primes and the size 
 **Triviality.** `rung_square`, `square_is_strips`, `strip_is_height` and `rung_height` are identities. `rung_link` is one use of Hecke's recursion. `pair_in_band` is `between` at `σ = log p / log(pq)`. `pair_sinh` and `clock_turn` are identities of `sinh`. `rung_phase` is the one estimate; `middle_is_light_iff` is the one statement beyond algebra.
 
 **Not here.** The link as a theorem about the family mean (Kuznetsov is computed). Whether rung 1 has infinitely many pairs: `RH.TwinPrime.TwinPrimeStatement`, stated in the tree, not assumed.
+
+## 455. The twin square is the sixth shell: `11 · 13 + 1 = 144 = F(12)`, 2026-12-30
+
+Tom: "wire the twin square into the sixth shell". Lean: `Vendor/Whole/Dec30/TwinLink/SixthShell.lean` (`RH.TwinLink`, 6 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue).
+
+**What was there**, used by name: the golden ladder (GoldenLadder session, `Lengths.lean`): rung `m` reads the shell `vᵀE₈v = 2 F(2m)` through the golden window (`window_rung`), with length `(2 + φ) F_m φ^m` on the even rungs (`ladder_length_even'`) and as many points as icosians of squared length `(2 + φ) F_m` (`rung_count_even`); Cohn's theorem `RH.FibSquares.fib_isSquare_iff` (FibSquares session: the square Fibonacci numbers are `F(0), F(1), F(2), F(12)`); `RH.SeedShell.shell_fifty_five`; `twin_square`, `twin_is_vacuum_square`; `RH.IcosianPrimes.count_two`, `count_ramified` (join 446). RungFive (FibSquares) lists the even rungs as not covered.
+
+**What is here.**
+- `fib_twelve`: `F(12) = 144 = 11 · 13 + 1 = 12²`, `F(6) = 8`.
+- **`twin_square_fib_iff`**: for twin primes `(p, p + 2)`, `F(n) = p (p + 2) + 1` exactly when `n = 12` and `p = 11`: the only twin square that is a Fibonacci number is 144. **`rung_twin_square_iff`**: the only rung whose shell is a twin square is the sixth.
+- `sixth_shell_length`: `144 + ⌊144φ⌋φ = 144 + 232φ = 8 (2 + φ) φ⁶`. `sixth_shell_count`: the sixth shell's points are the icosians of squared length `2³ (2 + φ)`.
+- **`twin_square_sixth_shell`**: the twin square of `(11, 13)` is the vacuum's square at 11, the number `120 · (11 · 13 + 1)` of points on the fifth shell, and the index `F(12)` of the sixth, whose length `8 (2 + φ) φ⁶` lives over the inert 2 (`600` icosians) and the ramified `2 + φ` (`720`).
+
+**What it teaches.** The twin square turns the ladder by one rung: on the fifth shell the count is the square `(11 + 1)²`, one factor for each prime above 11; read as a shell index it is the sixth rung. A square is Fibonacci only at 0, 1 and 144, so this happens for one twin pair and one rung. On the sixth shell the twins are gone: its length lives over 2 and `√5`, an inert prime and the ramified one, with no split prime, so its count is not a square.
+
+**Not here.** The count of the sixth shell itself: the icosians of squared length `2³ (2 + φ)`. By the Hecke recursion it is `120 (1 + 4 + 16 + 64)(1 + 5) = 61,200`; that needs the prime power `2³` at the inert 2 (from `count_four`'s `120 · 21` and a recursion) and multiplicativity across the ramified prime.
