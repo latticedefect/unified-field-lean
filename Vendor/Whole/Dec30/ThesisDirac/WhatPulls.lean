@@ -1,23 +1,25 @@
-import Vendor.Whole.Dec30.ThesisDirac.SpaceField
+import Vendor.Whole.Dec30.ThesisDirac.NearSites
 
 /-!
-# Newton's potential, and what pulls on what
+# Newton's potential, and which wave makes which one lighter
 
-Twenty-second file of the folder. How the field of `SpaceField.lean` falls off, and whom it moves.
+Twenty-second file of the folder. How a field on the roads falls off in empty space when nothing pulls it back, and what it does to a wave.
 
-**Where it was.** Tom's chapter 11 (§11.6.6) derives `1/r` from the hops of the FCC lattice in the limit, says that reading it as gravity "additionally requires a source and coupling", and calls the test on 3,589 sites (receipt 06) "suggestive but not yet clean", its coefficient a quarter of the expected one. The source is `electron_and_space`.
+**Where it was.** Tom's chapter 11 §11.6.6 derives `1/r` from the hops of the FCC lattice in the limit, says that reading it as gravity "additionally requires a source and coupling", and calls the test on 3,589 sites (receipt 06) "suggestive but not yet clean", its coefficient a quarter of the expected one, with the volume of a cell still to be counted. In Lean the potential of a point mass is harmonic (`RH.GravityLaw.Linearised.laplacian_pointMass`). A source is `electron_and_space`.
 
 * **`newton`**: for small cells the 24 ways see `1/r` as a field without a source, off the middle.
-* **`pull_on`**: a weak field on the roads moves the energy of a wave by minus half the sum of the field times the load of the wave. If the field is the load of another wave, the two count alike in this.
-* **`like_attracts`**: in the field of its own kind every wave but light has less energy.
-* **`golden_repel`**: the two golden waves of the network at 167 push each other away: the energy of either grows in the field of the other, at first as `16t`.
-* **`full_set`**: one wave of every kind together pulls on nothing, but for the loops of the network.
+* **`pull_on`**: a weak field on the roads moves the energy of a wave, less its mass times its square, by minus half the sum of the field times the load of the wave. If the field is the load of another wave, the two count alike in this.
+* **`own_kind_lighter`**: in the field of its own kind that number falls, for every wave that loads some road.
+* **`golden_heavier`**: in the field of the other the same number grows for each of the two golden waves at 167, at first as `16t`. So each makes the other heavier.
+* **`full_set`**, **`full_loop`**: the load of one wave of every kind together is only what the loops of the network have. **`full_neutral`**: without loops they do nothing together to any wave.
 
-**What it teaches.** The field has the reach of gravity and not its evenness. It does not weigh, it tells kinds apart: like attracts like, some unlike waves repel, a full set is neutral, and light, which is the same at all places of the network, neither makes the field nor feels it (`light_no_load`, `light_straight`). So the network inside a cell cannot carry gravity alone. What every wave has, light as well, is its motion between the cells, and the 24 ways have the weight 1 here.
+**What it teaches.** This is no gravity, for two reasons. The sign depends on the two kinds of wave, and gravity has one sign for all. And light, which is the same at all places of the network, neither makes the field nor feels it (`light_no_load`, `light_straight`). So the network inside a cell, coupled in this way, does not carry gravity. What every wave has, light as well, is its motion between the cells, and the 24 ways have the weight 1 here.
 
-**Triviality check.** `like_attracts` is a sum of squares. `golden_repel` is one sum over the roads, `−32`, worked out over whole numbers.
-**Put in:** that the field of a wave is its load, with its mass taken off.
-**Tested outside Lean.** The field of one site at rest, on the endless lattice: `1/(24πr)` to one part in a thousand from two cells on. Receipt 06 again, the same 3,589 sites: `−C/r` and a constant from the edge at `R = 5.55` fit it, with `C` between `0.994` and `0.999` of `3/(4π)`; that is the coefficient for `a_nn² = 1/2` and a cell of the volume `1/4`, where the receipt compares with `3/(2π)` and leaves out the edge. All pairs of different massive waves: at 197, 55 attract and 65 repel; at 167, 53 and 38. The electron attracts 5 of the 15 others. The pull of a full set is zero on 22 of the 24 roads at 197 and on 15 of 19 at 167.
+**Triviality check.** `pull_on` is the first order of perturbation (Hellmann and Feynman), `own_kind_lighter` a sum of squares, `golden_heavier` one sum over the roads, `−32`, worked out over whole numbers. A field of this kind without a range, with the mass of a wave as its handle, is known: Nordström's gravity of 1913 with one kind of charge, a dilaton with several.
+**Put in:** that the field of a wave is its load with its mass taken off. With the mass left in the source the signs are others, and what one wave does to another is no longer what the other does to it; that some pairs make each other heavier stays. **Lighter and heavier** are said of the bare mass on one network. That a wave moves in space because of it is not shown.
+**The loops.** The networks at 167 and 197 have loops, three and one, and there the full set is not neutral: computed, what it does to a wave can be as large as what the wave does to itself.
+**Tested outside Lean.** The field of matter at one place that stands still, on the endless lattice with nothing pulling back: `1/(24πr)`, to one part in a hundred from two cells on and to two in a thousand from three on. Receipt 06 again, the same 3,589 sites: `−C/r` and a constant from the edge at `R = 5.55` fit it, with `C` at `0.994`, `0.997` and `0.999` of `3/(4π)` for `r` from 1 to 4, 1.5 to 4 and 2 to 4.5; that is the coefficient for `a_nn² = 1/2` and a cell of the volume `1/4`.
+All pairs of different massive waves: at 197, 55 make each other lighter and 65 heavier; at 167, 53 and 38. For the electron it is 5 and 10 of the 15 others. An independent reader found the same signs in the true change of the mass for all but one of the 240 ordered pairs at 197 in a weak field.
 
 What is not here: a field on the 24 ways; the rate `1/r` on the lattice as a theorem.
 -/
@@ -117,7 +119,7 @@ theorem excess_in_field (w : Walk ι) (f : ι → ℝ) (μ : ℝ) (g : ι → ι
 /-- The network with the field `tψ` on its roads. -/
 def inField (w : Walk ι) (ψ : ι → ι → ℝ) (hs : ∀ i j, ψ i j = ψ j i) (t : ℝ) : Walk ι := weighed w (fun i j => Real.exp (-(t * ψ i j))) (fun _ _ => Real.exp_pos _) fun i j => by rw [hs]
 
-/-- **How a weak field moves the energy of a wave**: by minus half the sum over the roads of the field times the load of the wave. If the field is the load of another wave, the two waves count alike in this. -/
+/-- **How a weak field moves the energy of a wave, less its mass times its square**: by minus half the sum over the roads of the field times the load of the wave. If the field is the load of another wave, the two waves count alike in this. -/
 theorem pull_on (w : Walk ι) (f : ι → ℝ) (μ : ℝ) (ψ : ι → ι → ℝ) (hs : ∀ i j, ψ i j = ψ j i) :
     HasDerivAt (fun t => ∑ i, (inField w ψ hs t).π i * (f i * (3 * f i - 3 * ∑ j, (inField w ψ hs t).P i j * f j)) - μ * ∑ i, (inField w ψ hs t).π i * f i ^ 2)
       (-(1 / 2) * ∑ i, ∑ j, w.π i * w.P i j * (ψ i j * (3 * (f i - f j) ^ 2 - μ * (f i ^ 2 + f j ^ 2)))) 0 := by
@@ -130,8 +132,8 @@ theorem pull_on (w : Walk ι) (f : ι → ℝ) (μ : ℝ) (ψ : ι → ι → �
   refine ((HasDerivAt.fun_sum fun i _ => HasDerivAt.fun_sum fun j _ => d i j).const_mul (1 / 2 : ℝ)).congr_deriv ?_
   simp only [Finset.sum_neg_distrib]; ring
 
-/-- **Like attracts like**: in the field of a wave of its own kind a wave has less energy, unless it loads no road. -/
-theorem like_attracts (w : Walk ι) (f : ι → ℝ) (μ : ℝ) (hne : ∃ i j, 0 < w.P i j ∧ 3 * (f i - f j) ^ 2 - μ * (f i ^ 2 + f j ^ 2) ≠ 0) :
+/-- **In the field of its own kind a wave gets lighter**, unless it loads no road. -/
+theorem own_kind_lighter (w : Walk ι) (f : ι → ℝ) (μ : ℝ) (hne : ∃ i j, 0 < w.P i j ∧ 3 * (f i - f j) ^ 2 - μ * (f i ^ 2 + f j ^ 2) ≠ 0) :
     -(1 / 2) * ∑ i, ∑ j, w.π i * w.P i j * ((3 * (f i - f j) ^ 2 - μ * (f i ^ 2 + f j ^ 2)) * (3 * (f i - f j) ^ 2 - μ * (f i ^ 2 + f j ^ 2))) < 0 := by
   obtain ⟨i₀, j₀, hP, hy⟩ := hne
   have n : ∀ i j, 0 ≤ w.π i * w.P i j * ((3 * (f i - f j) ^ 2 - μ * (f i ^ 2 + f j ^ 2)) * (3 * (f i - f j) ^ 2 - μ * (f i ^ 2 + f j ^ 2))) := fun i j => mul_nonneg (mul_nonneg (w.π_pos i).le (w.P_nonneg i j)) (mul_self_nonneg _)
@@ -139,7 +141,7 @@ theorem like_attracts (w : Walk ι) (f : ι → ℝ) (μ : ℝ) (hne : ∃ i j, 
     Finset.sum_pos' (fun i _ => Finset.sum_nonneg fun j _ => n i j) ⟨i₀, Finset.mem_univ _, Finset.sum_pos' (fun j _ => n i₀ j) ⟨j₀, Finset.mem_univ _, mul_pos (mul_pos (w.π_pos i₀) hP) (mul_self_pos.2 hy)⟩⟩
   linarith
 
-/-- **One wave of every kind together pulls on nothing**, but for the loops of the network: over a full set of waves the loads on a road between two places add up to what the loops at its two ends have. So the pull is a charge, which a full set has not, and no weight, which would add up. -/
+/-- **The load of one wave of every kind together**, on a road between two places: only what the loops at its two ends have. -/
 theorem full_set {k : Type*} [Fintype k] [DecidableEq ι] (w : Walk ι) (f : k → ι → ℝ) (μ : k → ℝ) (hf : ∀ n i, 3 * ∑ j, w.P i j * f n j = (3 - μ n) * f n i) (hc : ∀ i j, ∑ n, f n i * f n j = if i = j then (w.π i)⁻¹ else 0) {i j : ι} (hij : i ≠ j) :
     ∑ n, (3 * (f n i - f n j) ^ 2 - μ n * (f n i ^ 2 + f n j ^ 2)) = 3 * (w.P i i / w.π i + w.P j j / w.π j) := by
   have sq : ∀ i, ∑ n, f n i ^ 2 = (w.π i)⁻¹ := fun i => by have := hc i i; rw [if_pos rfl] at this; rw [← this]; exact Finset.sum_congr rfl fun n _ => sq _
@@ -154,6 +156,24 @@ theorem full_set {k : Type*} [Fintype k] [DecidableEq ι] (w : Walk ι) (f : k �
   have e : ∀ n, 3 * (f n i - f n j) ^ 2 - μ n * (f n i ^ 2 + f n j ^ 2) = 3 * f n i ^ 2 + 3 * f n j ^ 2 - 6 * (f n i * f n j) - μ n * f n i ^ 2 - μ n * f n j ^ 2 := fun n => by ring
   rw [Finset.sum_congr rfl fun n _ => e n, Finset.sum_sub_distrib, Finset.sum_sub_distrib, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum, sq, sq, hc, if_neg hij, m, m]
   ring
+
+/-- The same on a loop. -/
+theorem full_loop {k : Type*} [Fintype k] [DecidableEq ι] (w : Walk ι) (f : k → ι → ℝ) (μ : k → ℝ) (hf : ∀ n i, 3 * ∑ j, w.P i j * f n j = (3 - μ n) * f n i) (hc : ∀ i j, ∑ n, f n i * f n j = if i = j then (w.π i)⁻¹ else 0) (i : ι) :
+    ∑ n, (3 * (f n i - f n i) ^ 2 - μ n * (f n i ^ 2 + f n i ^ 2)) = -(6 * (1 - w.P i i) / w.π i) := by
+  have e : ∀ n, 3 * (f n i - f n i) ^ 2 - μ n * (f n i ^ 2 + f n i ^ 2) = 6 * ∑ j, w.P i j * (f n i * f n j) - 6 * (f n i * f n i) := fun n => by
+    have : ∑ j, w.P i j * (f n i * f n j) = f n i * ∑ j, w.P i j * f n j := by rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring
+    rw [this]; linear_combination (-(2 * f n i)) * hf n i
+  rw [Finset.sum_congr rfl fun n _ => e n, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum, Finset.sum_comm, hc, if_pos rfl]
+  rw [Finset.sum_congr rfl fun j _ => (Finset.mul_sum _ _ _).symm, Finset.sum_congr rfl fun j _ => by rw [hc i j]]
+  simp [div_eq_mul_inv]; ring
+
+/-- **On a network without loops one wave of every kind together does nothing to any wave**: the field that they make together is zero on every road in use. The networks at 167 and 197 have loops. -/
+theorem full_neutral {k : Type*} [Fintype k] [DecidableEq ι] (w : Walk ι) (h0 : ∀ i, w.P i i = 0) (f : k → ι → ℝ) (μ : k → ℝ) (hf : ∀ n i, 3 * ∑ j, w.P i j * f n j = (3 - μ n) * f n i) (hc : ∀ i j, ∑ n, f n i * f n j = if i = j then (w.π i)⁻¹ else 0) (g : ι → ι → ℝ) :
+    ∑ i, ∑ j, w.π i * w.P i j * ((∑ n, (3 * (f n i - f n j) ^ 2 - μ n * (f n i ^ 2 + f n j ^ 2))) * g i j) = 0 := by
+  refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => ?_
+  by_cases hij : i = j
+  · rw [hij, h0]; ring
+  · rw [full_set w f μ hf hc hij, h0, h0]; ring
 
 /-- The golden load as two whole numbers on every road: `A + Bx`, for `x² = x + 1`. -/
 def goldA (i j : Fin 15) : ℤ := 3 * ((gold1 i - gold1 j) ^ 2 + (gold2 i - gold2 j) ^ 2) - (3 * (gold1 i ^ 2 + gold1 j ^ 2 + gold2 i ^ 2 + gold2 j ^ 2) + (2 * (gold1 i * gold2 i + gold1 j * gold2 j) + (gold2 i ^ 2 + gold2 j ^ 2)))
@@ -187,8 +207,8 @@ theorem golden_overlap {x y : ℝ} (hx : x ^ 2 = x + 1) (hy : y ^ 2 = y + 1) :
     rw [walk2_road, goldLoad_eq hx, goldLoad_eq hy]; push_cast; ring
   simp only [e, Finset.sum_add_distrib, ← Finset.mul_sum, a', b', c']; ring
 
-/-- **The two golden waves push each other away.** Each has less energy in its own field, and more in the field of the other: in a weak field `t` of the other its energy, less its mass times its square, starts to grow as `16t`. -/
-theorem golden_repel {x y : ℝ} (hx : x ^ 2 = x + 1) (hy : y ^ 2 = y + 1) (hne : x ≠ y) :
+/-- **The two golden waves make each other heavier.** In a weak field `t` of the other the energy of either, less its mass times its square, starts to grow as `16t`; in the field of its own kind it falls. -/
+theorem golden_heavier {x y : ℝ} (hx : x ^ 2 = x + 1) (hy : y ^ 2 = y + 1) (hne : x ≠ y) :
     HasDerivAt (fun t => ∑ i, (inField walk2 (goldLoad y) (goldLoad_symm y) t).π i * (goldWave x i * (3 * goldWave x i - 3 * ∑ j, (inField walk2 (goldLoad y) (goldLoad_symm y) t).P i j * goldWave x j)) - (3 + x) * ∑ i, (inField walk2 (goldLoad y) (goldLoad_symm y) t).π i * goldWave x i ^ 2) 16 0 ∧
       ∃ e < 0, HasDerivAt (fun t => ∑ i, (inField walk2 (goldLoad x) (goldLoad_symm x) t).π i * (goldWave x i * (3 * goldWave x i - 3 * ∑ j, (inField walk2 (goldLoad x) (goldLoad_symm x) t).P i j * goldWave x j)) - (3 + x) * ∑ i, (inField walk2 (goldLoad x) (goldLoad_symm x) t).π i * goldWave x i ^ 2) e 0 := by
   have sum : x + y = 1 := by
@@ -199,7 +219,7 @@ theorem golden_repel {x y : ℝ} (hx : x ^ 2 = x + 1) (hy : y ^ 2 = y + 1) (hne 
   · have := golden_overlap hx hy
     simp only [goldLoad] at this ⊢
     rw [this, sum, prod]; norm_num
-  · refine like_attracts walk2 (goldWave x) (3 + x) ⟨7, 8, ?_, ?_⟩
+  · refine own_kind_lighter walk2 (goldWave x) (3 + x) ⟨7, 8, ?_, ?_⟩
     · rw [walk2_P, show tab 7 8 = 1 by decide +kernel]; norm_num
     · have w7 : goldWave x 7 = x := by norm_num [goldWave, show gold1 7 = 0 from rfl, show gold2 7 = 1 from rfl]
       have w8 : goldWave x 8 = -x := by norm_num [goldWave, show gold1 8 = 0 from rfl, show gold2 8 = -1 from rfl]

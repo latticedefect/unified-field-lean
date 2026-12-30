@@ -1,27 +1,30 @@
 import Vendor.Whole.Dec30.ThesisDirac.ElectronRing
+import Vendor.Whole.Dec23.ChemicalPotential.HawkingPotential
 
 /-!
 # Curvature that spreads: a cost for two neighbouring networks to differ
 
 Tom, 2026-12-30: "Let curvature spread / I add a cost between neighbouring sites, starting from chapter 12's gradient terms". Twentieth file of the folder. In `SiteEquation.lean` every site answers for itself, so the curvature stays where the matter is.
 
-**Where it was.** Tom's chapter 12 §12.2.1a (receipt 191) has the term: a free energy of fields `Φ_a`, among them the shares `p_r` of the phases with `Σ p_r = 1`, with gradient penalties `K_a|∇Φ_a|²/2`. The weights of the roads are such shares. The tree's action of a Ricci step measures the way from the old network by its relative entropy (`RH.ChemicalPotential.stepAction`). New here: the same entropy, taken to the networks of the neighbours, and what follows.
+**Where it was.** Tom's chapter 12 §12.2.1a (receipt 191) has the term: a free energy of fields `Φ_a`, among them the shares `p_r` of three phases with `Σ p_r = 1`, with gradient penalties `K_a|∇Φ_a|²/2`. The same section measures a change of road weights by `g_w(u, v) = Σ u_e v_e/w_e` (3 October). In Lean the action of a Ricci step measures the way from the old network by its relative entropy (`stepAction`),
+and its least is a Boltzmann law (`RH.ChemicalPotential.boltz_unique_min`, `lawStep_eq_boltz`). New here: the same entropy, taken to the networks of the neighbours, and what follows.
 
 * **`nearAction`**: the action of `SiteEquation.lean`, where of the entropy `1/h` to the site's own old network the share `K` goes to the old network of each neighbour (`near_shares`).
-* **`near_equation`**: its only least. If all networks are one law with a field on the roads, `e^{−ψ}` (`bentLaw`), the least is that law with the field `ψ + h(K Σ(ψ_neighbour − ψ) + m) − log(1 − hκ)`. So the field makes a step of the heat equation with matter and curvature as sources, exactly, however large the differences are.
-* **`near_rest`**: a site rests exactly if spread, matter and the cost of its curvature add up to one number on all roads in use: Poisson's equation on the lattice.
-* **`entropy_is_gradient`**: for small fields the entropy between two networks is half the variance of the difference, `t²/2 · Var(a − b)`. So the cost is chapter 12's gradient term, with the part taken off that all roads share and that no network can feel (`bent_eq_iff`).
-* **`gauss`**: what spreads into a finite region comes through its surface. **`closed_space`**: over a lattice closed on itself the sources of a field at rest add up to nothing. **`no_end`**: around matter that is nowhere negative the field at rest is not zero at infinitely many sites. **`reaches`**: it is positive at every site that can be reached from the matter over the 24 ways.
-* **`rest_below`**: under every field that is too strong there is a field at rest, also when the source grows with the field.
+* **`near_equation`**: its only least. If all networks are one law with a field on the roads, `e^{−ψ}` (`bentLaw`, the tree's `boltz`: `bent_boltz`), the least is that law with the field `ψ + h(K Σ(ψ_neighbour − ψ) + m) − log(1 − hκ)`. So the field makes a step of the heat equation with matter and curvature as sources, exactly, however large the differences are.
+* **`near_rest`**: a step changes nothing at a site exactly if spread, matter and the cost of its curvature add up to one number on all roads in use: Poisson's equation on the lattice.
+* **`entropy_is_gradient`**: for small fields the entropy between two networks is half the variance of the difference, `t²/2 · Var(a − b)`: chapter 12's gradient term in the metric `g_w` of its roads, `K_e = K/w_e`, with the part taken off that all roads share and that no network can feel (`bent_eq_iff`).
+* **`gauss`**: what spreads into a finite region comes through its surface. **`closed_space`**: over a lattice closed on itself the source of a field at rest adds up to nothing, so a source of one sign cannot rest there. **`no_end`**: around matter that is nowhere negative the field at rest is not zero at infinitely many sites. **`reaches`**: a field at rest that is nowhere negative is positive at every site that can be reached from the matter over the 24 ways.
+* **`rest_below`**: under every field that is too strong there is a field at rest, also when the source grows with the field, and when the field is pulled back. **`one_field`**: if it is pulled back, there is only one that is bounded.
 
-**What it teaches.** The term that was missing needs no new quantity. The entropy that already says how far a site may move in one step also says how far it may be from its neighbours, and then the logarithms of the weights obey a linear equation. Nothing holds the field back at a distance: it has no range of its own, because the entropy is to the old network and not to a fixed one.
+**What it teaches.** The term that was missing needs no new quantity. The entropy that already says how far a site may move in one step also says how far it may be from its neighbours, and then the logarithms of the weights obey a linear equation. How far a field reaches is up to the answer of the curvature. Without it nothing holds the field back. With it, computed, every field is held back.
 
-**Triviality check.** `near_equation` is `site_equation` once the entropies to several weighed laws are added up: each is the entropy to the common law and a mean of its field. `gauss` is a sum in which every way inside is counted once each way. The content is that the two together give a linear equation on the nose.
-**Put in:** the share `K`, one number, as `γ` before it; that the entropy is to the neighbours' old networks; that all networks have the same roads; the 24 ways of the one operator as the neighbours. For the shares to be positive `24hK` has to be less than 1; the theorem does not need it.
-**The curvature.** `near_equation` has it at its value in the old network. How it changes with the field is not worked out here, and it could give the field a range, or make it grow.
+**Triviality check.** `near_equation` is `site_equation`, and so `boltz_unique_min`, once the entropies to several weighed laws are added up: each is the entropy to the common law and a mean of its field. As a scheme it is known, a step of mirror descent with the entropy, over a network of neighbours. `gauss` is a sum in which every way inside is counted once each way. `rest_below` is the method of upper and lower solutions.
+**Put in:** the share `K`, one number, as `γ` before it; that the entropy is to the neighbours' old networks; that all networks have the same roads; the 24 ways of the one operator as the neighbours. For the shares to be positive `24hK` has to be less than 1; the theorem does not need it. Every site makes its own action least with the neighbours held at their old networks; this is no least of one action for all sites together.
+**"At rest" is at rest under the flow.** The steps `h` are steps of the flow. Time is one of the four directions of the lattice, so a field at rest may still change in time.
+**The answer of the curvature, computed, not in Lean.** Without matter the flow at 197 comes to rest, from every start that was tried in the same network: 23 of the 25 roads are left, each with Ollivier's curvature `−0.31425`. At 167 it is 15 of 22 with `−0.21761`, the end that chapter 4 §4.6.7 has. Around these networks the curvature answers every field with a pull back, at rates from `0.07` to `1.65` at 197 and from `0.13` to `1.78` at 167, on both sides of its kinks. So no field on the roads is without a range there; the longest is about `√(6K/0.077) = 9√K` cells at 197.
 **Tested outside Lean:** the least against 1,500 other laws on the roads at 197 with random fields, curvatures and matter; the entropy against half the variance.
 
-What is not here: how fast the field settles; waves of the field in time, since time is one of the four directions of the lattice here and the steps of the flow are another.
+What is not here: the answer of the curvature as a theorem; how fast the field settles; waves of the field in time.
 -/
 
 set_option autoImplicit false
@@ -41,6 +44,10 @@ variable {E : Type*} [Fintype E] {h K : ℝ} {κ m p : E → ℝ}
 
 /-- The law `p` with the road `e` weighed by `e^{−ψ e}`. The number `ψ e` is the field on the road. -/
 def bentLaw (p ψ : E → ℝ) (e : E) : ℝ := Real.exp (-ψ e) * p e / ∑ f, Real.exp (-ψ f) * p f
+
+/-- It is the tree's Boltzmann law of the cost `ψ` at the temperature 1. -/
+theorem bent_boltz (p ψ : E → ℝ) : bentLaw p ψ = boltz 1 ψ p := by
+  funext e; simp only [bentLaw, boltz, div_one, mul_comm (p _)]
 
 theorem bent_mass (hp : ∀ e, 0 ≤ p e) (hs : ∑ e, p e = 1) (ψ : E → ℝ) : 0 < ∑ f, Real.exp (-ψ f) * p f := by
   have n : ∀ f ∈ Finset.univ, 0 ≤ Real.exp (-ψ f) * p f := fun f _ => mul_nonneg (Real.exp_pos _).le (hp f)
@@ -130,7 +137,7 @@ theorem near_equation {V : Type*} (hh : 0 < h) (hk : ∀ e, 0 < 1 - h * κ e) (h
   rw [hc _ law, hc x hx]
   exact ⟨by linarith, ⟨fun h => eq.1 (by linarith), fun h => by rw [h]⟩⟩
 
-/-- **When a site with neighbours rests**: exactly if on all its roads in use the spread from the neighbours, the matter and the cost of the curvature add up to one number. This is Poisson's equation for the field of the roads, with matter and curvature as its sources. -/
+/-- **When a step changes nothing at a site with neighbours**: exactly if on all its roads in use the spread from the neighbours, the matter and the cost of the curvature add up to one number. This is Poisson's equation for the field of the roads, with matter and curvature as its sources. -/
 theorem near_rest {V : Type*} (hh : 0 < h) (hp : ∀ e, 0 ≤ p e) (hs : ∑ e, p e = 1) (S : Finset V) (ψ₀ : E → ℝ) (ψ : V → E → ℝ) :
     bentLaw p (fun e => ψ₀ e + h * (K * ∑ v ∈ S, (ψ v e - ψ₀ e) + m e) - Real.log (1 - h * κ e)) = bentLaw p ψ₀ ↔
       ∃ Λ : ℝ, ∀ e, p e ≠ 0 → K * ∑ v ∈ S, (ψ v e - ψ₀ e) + m e + stepCost h (κ e) = Λ := by
@@ -177,7 +184,7 @@ theorem logZ_second (hp : ∀ e, 0 ≤ p e) (hs : ∑ e, p e = 1) (a : E → ℝ
     have t0 : t ≠ 0 := ht
     rw [slope_def_field, bent_flat hs]; field_simp; ring
 
-/-- **The cost of two neighbouring networks to differ is a gradient term.** For small fields `t a`, `t b` on the roads the relative entropy is `t²/2` times the variance of `a − b`: the square of the difference, with the part taken off that is the same on all roads. This is `K|∇Φ|²/2` of Tom's chapter 12 §12.2.1a, there for the shares of the phases. -/
+/-- **The cost of two neighbouring networks to differ is a gradient term.** For small fields `t a`, `t b` on the roads the relative entropy is `t²/2` times the variance of `a − b`: the square of the difference, with the part taken off that is the same on all roads. This is the gradient term of Tom's chapter 12 §12.2.1a in the metric `Σ u_e v_e/w_e` that the same section has for the weights of roads. -/
 theorem entropy_is_gradient (hp : ∀ e, 0 ≤ p e) (hs : ∑ e, p e = 1) (a b : E → ℝ) :
     Tendsto (fun t : ℝ => relEnt (bentLaw p fun e => t * a e) (bentLaw p fun e => t * b e) / t ^ 2) (𝓝[≠] 0) (𝓝 ((∑ e, (a e - b e) ^ 2 * p e - (∑ e, (a e - b e) * p e) ^ 2) / 2)) := by
   have s := hasDerivAt_iff_tendsto_slope.1 (mean_slope hs a fun e => b e - a e)
@@ -244,7 +251,7 @@ theorem gauss [DecidableEq X] {d : (Fin 4 → ℤ) → X} (hd : ∀ v, d (-v) = 
     (Finset.sum_filter_add_sum_filter_not ways (fun v => x + d v ∈ Ω) _).symm
   rw [Finset.sum_congr rfl fun x _ => split x, Finset.sum_add_distrib, inside, zero_add]
 
-/-- **A closed space with matter in it cannot rest**: over a finite lattice closed on itself nothing is gained by spreading, so the source must add up to nothing. -/
+/-- **Over a closed space the source of a field at rest adds up to nothing**: on a finite lattice closed on itself nothing is gained by spreading. So a source of one sign cannot rest there. -/
 theorem closed_space [Fintype X] {d : (Fin 4 → ℤ) → X} (hd : ∀ v, d (-v) = -d v) {u ρ : X → ℝ} {K : ℝ} (h : ∀ x, K * spread d u x = -ρ x) : ∑ x, ρ x = 0 := by
   classical
   have g := gauss hd u Finset.univ
@@ -280,7 +287,7 @@ theorem no_end {d : (Fin 4 → ℤ) → X} (hd : ∀ v, d (-v) = -d v) {u ρ : X
     have : spread d u x₀ = 0 := Finset.sum_eq_zero fun v hv => by rw [un v hv, u0, sub_zero]
     have := h x₀; rw [‹spread d u x₀ = 0›, mul_zero] at this; linarith
 
-/-- **The field is there at every site that can be reached from the matter**, however far. -/
+/-- **A field that is nowhere negative is there at every site that can be reached from the matter**, however far. -/
 theorem reaches {d : (Fin 4 → ℤ) → X} (hd : ∀ v, d (-v) = -d v) {u ρ : X → ℝ} {K : ℝ} (hK : 0 < K) (h : ∀ x, K * spread d u x = -ρ x) (h0 : ∀ x, 0 ≤ ρ x) (hu : ∀ x, 0 ≤ u x) {x₀ x : X} (hx : 0 < ρ x₀)
     (path : Relation.ReflTransGen (fun a b => ∃ v ∈ ways, b = a + d v) x₀ x) : 0 < u x := by
   have zero : ∀ y, u y = 0 → ρ y = 0 ∧ ∀ v ∈ ways, u (y + d v) = 0 := fun y hy => by
@@ -300,29 +307,55 @@ theorem reaches {d : (Fin 4 → ℤ) → X} (hd : ∀ v, d (-v) = -d v) {u ρ : 
     have := (zero _ e.symm).2 (-v) (ways_neg v hv)
     rwa [hd, add_neg_cancel_right] at this
 
-/-- **A field at rest exists under every field that is too strong.** The source may depend on the field, if it does not fall with it. -/
-theorem rest_below {d : (Fin 4 → ℤ) → X} {K : ℝ} (hK : 0 < K) {F : X → ℝ → ℝ} (F0 : ∀ x, 0 ≤ F x 0) (mono : ∀ x, Monotone (F x)) {G : X → ℝ} (hG : ∀ x, 0 ≤ G x)
-    (above : ∀ x, K * spread d G x ≤ -F x (G x)) : ∃ u : X → ℝ, (∀ x, 0 ≤ u x ∧ u x ≤ G x) ∧ ∀ x, K * spread d u x = -F x (u x) := by
-  set T : (X → ℝ) → X → ℝ := fun u x => (∑ v ∈ ways, u (x + d v) + F x (u x) / K) / 24 with hT
-  have Tm : Monotone T := fun u w h x => by
-    have a : ∑ v ∈ ways, u (x + d v) ≤ ∑ v ∈ ways, w (x + d v) := Finset.sum_le_sum fun v _ => h _
-    have b : F x (u x) / K ≤ F x (w x) / K := div_le_div_of_nonneg_right (mono x (h x)) hK.le
-    simp only [hT]; linarith
-  have T0 : (0 : X → ℝ) ≤ T 0 := fun x => by simp only [hT, Pi.zero_apply, Finset.sum_const_zero, zero_add]; exact div_nonneg (div_nonneg (F0 x) hK.le) (by norm_num)
+/-- **A field at rest exists under every field that is too strong.** The source may depend on the field, if it does not fall with it, and the field may be pulled back in proportion to itself, `l`. -/
+theorem rest_below {d : (Fin 4 → ℤ) → X} {K l : ℝ} (hK : 0 < K) (hl : 0 ≤ l) {F : X → ℝ → ℝ} (F0 : ∀ x, 0 ≤ F x 0) (mono : ∀ x, Monotone (F x)) {G : X → ℝ} (hG : ∀ x, 0 ≤ G x)
+    (above : ∀ x, K * spread d G x - l * G x ≤ -F x (G x)) : ∃ u : X → ℝ, (∀ x, 0 ≤ u x ∧ u x ≤ G x) ∧ ∀ x, K * spread d u x - l * u x = -F x (u x) := by
+  have q : 0 < 24 * K + l := by linarith
+  set T : (X → ℝ) → X → ℝ := fun u x => (K * ∑ v ∈ ways, u (x + d v) + F x (u x)) / (24 * K + l) with hT
+  have Tm : Monotone T := fun u w h x => div_le_div_of_nonneg_right (add_le_add (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun v _ => h _) hK.le) (mono x (h x))) q.le
+  have T0 : (0 : X → ℝ) ≤ T 0 := fun x => by simp only [hT, Pi.zero_apply, Finset.sum_const_zero, mul_zero, zero_add]; exact div_nonneg (F0 x) q.le
   have TG : T G ≤ G := fun x => by
     have := above x
     rw [spread_mean] at this
-    have : F x (G x) / K ≤ 24 * G x - ∑ v ∈ ways, G (x + d v) := by rw [div_le_iff₀ hK]; nlinarith
-    simp only [hT]; linarith
+    simp only [hT]; rw [div_le_iff₀ q]; linarith
   have G0 : (0 : X → ℝ) ≤ G := hG
   haveI : Fact ((0 : X → ℝ) ≤ G) := ⟨G0⟩
   let Φ : Set.Icc (0 : X → ℝ) G →o Set.Icc (0 : X → ℝ) G := ⟨fun u => ⟨T u.1, T0.trans (Tm u.2.1), (Tm u.2.2).trans TG⟩, fun u w h => Tm h⟩
   refine ⟨(OrderHom.lfp Φ).1, fun x => ⟨(OrderHom.lfp Φ).2.1 x, (OrderHom.lfp Φ).2.2 x⟩, fun x => ?_⟩
   have e : T (OrderHom.lfp Φ).1 x = (OrderHom.lfp Φ).1 x := congrFun (congrArg Subtype.val Φ.map_lfp) x
   simp only [hT] at e
-  rw [spread_mean]
-  have : F x ((OrderHom.lfp Φ).1 x) = K * (F x ((OrderHom.lfp Φ).1 x) / K) := by field_simp
-  rw [this, ← mul_neg]; congr 1; linarith
+  rw [div_eq_iff q.ne'] at e
+  rw [spread_mean]; linarith
+
+/-- **With a pull back there is only one bounded field** for a source. -/
+theorem one_field {d : (Fin 4 → ℤ) → X} {K l M : ℝ} (hK : 0 < K) (hl : 0 < l) {ρ u w : X → ℝ} (hu : ∀ x, K * spread d u x - l * u x = -ρ x) (hw : ∀ x, K * spread d w x - l * w x = -ρ x) (bu : ∀ x, |u x| ≤ M) (bw : ∀ x, |w x| ≤ M) : u = w := by
+  have q : 0 < 24 * K + l := by linarith
+  set r := 24 * K / (24 * K + l) with hr
+  have r0 : 0 ≤ r := div_nonneg (by linarith) q.le
+  have r1 : r < 1 := by rw [hr, div_lt_one q]; linarith
+  have M0 : ∀ x : X, |u x - w x| ≤ 2 * M := fun x => (abs_sub _ _).trans (by linarith [bu x, bw x])
+  have step : ∀ x, (24 * K + l) * (u x - w x) = K * ∑ v ∈ ways, (u (x + d v) - w (x + d v)) := fun x => by
+    have a := hu x; have b := hw x
+    rw [spread_mean] at a b
+    rw [Finset.sum_sub_distrib]; linarith
+  have all : ∀ n : ℕ, ∀ x, |u x - w x| ≤ r ^ n * (2 * M) := fun n => by
+    induction n with
+    | zero => simpa using M0
+    | succ n ih =>
+      intro x
+      have c : (24 * K + l) * |u x - w x| ≤ K * (24 * (r ^ n * (2 * M))) := by
+        have e := congrArg abs (step x)
+        rw [abs_mul, abs_of_pos q, abs_mul, abs_of_pos hK] at e
+        rw [e]
+        refine mul_le_mul_of_nonneg_left ((Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_sum fun v _ => ih (x + d v)).trans (le_of_eq ?_))) hK.le
+        rw [Finset.sum_const, ways_card, nsmul_eq_mul]; norm_num
+      have : |u x - w x| ≤ K * (24 * (r ^ n * (2 * M))) / (24 * K + l) := by rw [le_div_iff₀ q]; linarith
+      refine this.trans (le_of_eq ?_)
+      rw [pow_succ, hr]; field_simp
+  funext x
+  have lim : Tendsto (fun n : ℕ => r ^ n * (2 * M)) atTop (𝓝 0) := by simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one r0 r1).mul_const (2 * M)
+  have := ge_of_tendsto' lim fun n => all n x
+  exact sub_eq_zero.1 (abs_nonpos_iff.1 this)
 
 end Lattice
 

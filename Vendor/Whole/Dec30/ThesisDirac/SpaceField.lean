@@ -6,16 +6,19 @@ import Vendor.Whole.Dec30.ThesisDirac.NearSites
 Twenty-first file of the folder. The equation of `NearSites.lean` with the electron of 197 as the matter.
 
 * **`field2`**, **`potNet`**: networks at 197 with a field of two numbers, `a` for the square of the difference of the electron's wave along a road and `b` for its squares at the ends. **`pot_wave`**: on each of them the electron's wave is a wave, exactly, with the bare mass `massPot (9a − b)`, where `massPot s = 3 + 6/(2 + e^s)`.
-* **`space_step`**: the least of the action of a site with its neighbours and the electron there is again such a network, and `a` and `b` make a step of the heat equation, with the density `|χ|²` and `μ|χ|²` as sources. So the whole field of the network, one number for every road, comes down to two numbers.
-* **`electron_and_space`**: all networks rest and the electron obeys the one operator, exactly if `−KΔa = γ|χ|²`, `−KΔb = γ m|χ|²` and Wilson's operator with the mass `m = massPot (9a − b)` of the place gives nothing on `χ`. `Δ` is the sum of the differences over the 24 ways.
-* **`field_exists`**, **`electron_field_exists`**: for every density that is bounded and stays within a ball of space there is such a field. It dies out far away, it is positive at every site that can be reached from the electron, and there the electron is lighter than alone.
+* **`space_step`**: if the networks of a site and its neighbours are of that kind, the least of the site's action with the electron there is again, and `a` and `b` make a step of the heat equation, with `|χ|²` and `μ|χ|²` as sources. So a field that starts with these two numbers stays with them.
+* **`electron_and_space`**: all networks rest under the flow and the electron obeys the one operator, exactly if `−KΔa = γ|χ|²`, `−KΔb = γ m|χ|²` and Wilson's operator with the mass `m = massPot (9a − b)` of the place gives nothing on `χ`. `Δ` is the sum of the differences over the 24 ways.
+* **`uniform_electron`**: such an electron with its field, not zero, the same at all places of space: from any two times on it can be continued both ways in time (`nextTime`).
+* **`field_exists`**, **`matter_field_exists`**: for every given density that is thin far away, at most of the order `r^{−5/2}` at all times, as every bounded density within a ball is (`ball_thin`), there is a field at rest. It is nowhere negative, dies out in space, and is positive at every site that can be reached from the matter; there the electron's bare mass is below 5.
+* **`field_range`**: if the curvature answers a field `u` with `−l u`, the field of matter within a ball falls off exponentially, by at least the factor `(1 + l/(48K))^{−1/2}` with every step along an axis.
 
-**What it teaches.** The curvature that the electron makes reaches the whole of space, and still the electron keeps its line everywhere: what it meets at every site is one number, a potential, that takes from its mass. At rest this is Poisson's equation with the electron as its source, so the potential falls as `1/r` (`WhatPulls.lean`).
+**What it teaches.** The curvature that matter of the electron's kind makes goes out into space, and the electron keeps its line wherever it meets it: what it meets at a site is one number, a potential, that takes from its bare mass. Whether that potential is long or short is decided by the answer of the network's curvature. Left out, it is Poisson's, and for matter that stands still `1/r` (`WhatPulls.lean`). Taken in, it has a range. By the numbers of `NearSites.lean` the second is the case at 197.
 
-**Triviality check.** `space_step` is linear because the load of the electron is of the kind `field2`. That a solution exists is not free: over two dimensions of space there is none that stays bounded below. The proof puts a dome `(2000 + r²)^{−1/4}` over it, which is too strong everywhere (`dome_spread`), and takes the least solution under it.
-**Put in:** what `NearSites.lean` and `SiteEquation.lean` list, among it the plus sign, the strengths `γ` and `K` and the mass taken off; no cost of the network's own curvature; links that are 1. In `electron_field_exists` the density is given, and that Wilson's operator with that mass has a solution with this density is not shown.
+**Triviality check.** `space_step` is linear because the load of the electron is of the kind `field2`. That a field exists is not free: for matter that stands still over two dimensions of space there is none that is bounded below, by Pólya's theorem on returning walks (not in Lean). The proof puts a dome `(2000 + r²)^{−1/4}` over it, which is too strong everywhere (`dome_spread`), and takes the least solution under it.
+**Put in:** what `NearSites.lean` and `SiteEquation.lean` list, among it the plus sign, the strengths `γ` and `K` and the mass taken off; links that are 1; in all but `field_range` the network's own curvature left out, and there its answer taken as one number `l`.
+**Given matter is not yet an electron.** No solution of the operator vanishes outside a ball at all times (an independent reader's argument, by `hop_spin`), and an electron at rest does not keep its density in the time of the lattice: it halves or doubles it with every step (`rest_circle`). In `uniform_electron` the potential `9a − b` is therefore concave in time and does not stay positive for ever. A single electron in one place, with its own field, is not here.
 
-What is not here: the two solved together; that the solution is the only one; the rate `1/r` as a theorem on the lattice.
+What is not here: that electron; that the bare mass, which sets how fast the phase turns, moves it in space; the rate `1/r` as a theorem on the lattice (the bound here is `r^{−1/2}`).
 -/
 
 set_option autoImplicit false
@@ -108,7 +111,7 @@ theorem space_step {h : ℝ} (hh : 0 < h) (K γ μ : ℝ) (χ : Fin 4 → ℂ) (
   rw [n] at g
   exact g
 
-/-- **When the networks rest.** The step changes nothing at a site exactly if both numbers solve Poisson's equation there. -/
+/-- **When the networks rest under the flow.** The step changes nothing at a site exactly if both numbers solve Poisson's equation there. -/
 theorem space_rest {h : ℝ} (hh : 0 < h) (a b s t : ℝ) : edgeLaw (potNet (a + h * s) (b + h * t)) = edgeLaw (potNet a b) ↔ s = 0 ∧ t = 0 := by
   rw [pot_law, pot_law, bent_eq_iff base197.1 base197.2]
   constructor
@@ -131,7 +134,7 @@ theorem space_rest {h : ℝ} (hh : 0 < h) (a b s t : ℝ) : edgeLaw (potNet (a +
   · rintro ⟨rfl, rfl⟩
     exact ⟨0, fun e _ => by rw [mul_zero, add_zero, add_zero, sub_self]⟩
 
-/-- **The electron and the space that it curves, in one system.** With the mass of the place taken off in the load: the networks of all sites rest under the action and the electron obeys the one operator, exactly if two numbers `a`, `b` at every site solve Poisson's equation with the electron's density as the source, and the electron obeys Wilson's operator with the mass `massPot (9a − b)` of the place. -/
+/-- **The electron and the networks of all sites, at rest under the flow.** With the mass of the place taken off in the load: the networks of all sites rest under the action and the electron obeys the one operator, exactly if two numbers `a`, `b` at every site solve Poisson's equation with the electron's density as the source, and the electron obeys Wilson's operator with the mass `massPot (9a − b)` of the place. -/
 theorem electron_and_space {h : ℝ} (hh : 0 < h) (K γ : ℝ) (χ : (Fin 4 → ℤ) → Fin 4 → ℂ) (a b : (Fin 4 → ℤ) → ℝ) :
     ((∀ x, edgeLaw (potNet (a x + h * (K * spread here a x + γ * much (χ x))) (b x + h * (K * spread here b x + γ * (massPot (9 * a x - b x) * much (χ x))))) = edgeLaw (potNet (a x) (b x))) ∧
         ∀ x, curvedWilson (fun y => potNet (a y) (b y)) (fun _ _ => 1) (fun y => Matrix.vecMulVec (χ y) fun i => (eWave i : ℂ)) x = 0) ↔
@@ -241,59 +244,191 @@ theorem dome_spread (x : Fin 4 → ℤ) : spread here dome x ≤ -(root4 (2000 +
   refine mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right ?_ (by positivity)) R.le
   nlinarith
 
-/-- **Around every matter there is a field at rest.** Let the source be of the order of a density `D` that is bounded and lies within a ball of space at all times, and let it not fall when the field grows. Then Poisson's equation has a solution that is not negative and dies out far away. -/
-theorem field_exists {K C R : ℝ} (hK : 0 < K) {F : (Fin 4 → ℤ) → ℝ → ℝ} (mono : ∀ x, Monotone (F x)) (F0 : ∀ x s, 0 ≤ F x s) (FC : ∀ x s, F x s ≤ C) (FR : ∀ x s, R < far2 x → F x s = 0) :
-    ∃ u : (Fin 4 → ℤ) → ℝ, (∃ c, ∀ x, 0 ≤ u x ∧ u x ≤ c * dome x) ∧ ∀ x, K * spread here u x = -F x (u x) := by
+/-- How thin a matter has to be far away: about as `r^{−5/2}`. -/
+def thin (x : Fin 4 → ℤ) : ℝ := root4 (2000 + far2 x) / (2 * (2000 + far2 x))
+
+theorem thin_pos (x : Fin 4 → ℤ) : 0 < thin x := by have := far2_nonneg x; exact div_pos (root4_pos (by linarith)) (by linarith)
+
+/-- Matter that is bounded and lies within a ball of space is thin enough. -/
+theorem ball_thin {C R : ℝ} (C0 : 0 ≤ C) {D : (Fin 4 → ℤ) → ℝ} (DC : ∀ x, D x ≤ C) (DR : ∀ x, R < far2 x → D x = 0) : ∃ c, 0 ≤ c ∧ ∀ x, D x ≤ c * thin x := by
   set R' := max R 0
   have R0 : 0 ≤ R' := le_max_right _ _
   have s0 : 0 < 2000 + R' := by linarith
   set δ := root4 (2000 + R') / (2 * (2000 + R')) with hδ
   have d0 : 0 < δ := div_pos (root4_pos s0) (by linarith)
-  have C0 : 0 ≤ C := (F0 0 0).trans (FC 0 0)
-  set c := C / (K * δ) with hc
-  have c0 : 0 ≤ c := div_nonneg C0 (mul_pos hK d0).le
-  have G0 : ∀ x, 0 ≤ c * dome x := fun x => mul_nonneg c0 (root4_pos (by linarith [far2_nonneg x])).le
-  have lin : ∀ x, spread here (fun y => c * dome y) x = c * spread here dome x := fun x => by
-    simp only [spread, Finset.mul_sum]; exact Finset.sum_congr rfl fun v _ => by ring
-  obtain ⟨u, h1, h2⟩ := rest_below (d := here) hK (F := F) (fun x => F0 x 0) mono (G := fun x => c * dome x) G0 fun x => by
-    have f0 := far2_nonneg x
-    have ds := dome_spread x
-    rw [lin]
-    have n : 0 ≤ root4 (2000 + far2 x) / (2 * (2000 + far2 x)) := div_nonneg (root4_pos (by linarith)).le (by linarith)
-    by_cases hx : R < far2 x
-    · rw [FR x _ hx, neg_zero]
-      have : spread here dome x ≤ 0 := by linarith
-      exact mul_nonpos_of_nonneg_of_nonpos hK.le (mul_nonpos_of_nonneg_of_nonpos c0 this)
-    · have le : 2000 + far2 x ≤ 2000 + R' := by linarith [le_max_left R 0, not_lt.1 hx]
-      have m : δ ≤ root4 (2000 + far2 x) / (2 * (2000 + far2 x)) := div_le_div₀ (root4_pos (by linarith)).le (root4_anti (by linarith) le) (by linarith) (by linarith)
-      have a : K * (c * spread here dome x) ≤ K * (c * -δ) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (by linarith) c0) hK.le
-      have b : K * (c * -δ) = -C := by rw [hc]; field_simp
-      linarith [FC x (c * dome x)]
-  exact ⟨u, ⟨c, h1⟩, h2⟩
+  refine ⟨C / δ, div_nonneg C0 d0.le, fun x => ?_⟩
+  have f0 := far2_nonneg x
+  by_cases hx : R < far2 x
+  · rw [DR x hx]; exact mul_nonneg (div_nonneg C0 d0.le) (thin_pos x).le
+  · have le : 2000 + far2 x ≤ 2000 + R' := by linarith [le_max_left R 0, not_lt.1 hx]
+    have m : δ ≤ thin x := div_le_div₀ (root4_pos (by linarith)).le (root4_anti (by linarith) le) (by linarith) (by linarith)
+    calc D x ≤ C := DC x
+      _ = C / δ * δ := by field_simp
+      _ ≤ C / δ * thin x := mul_le_mul_of_nonneg_left m (div_nonneg C0 d0.le)
 
-/-- **Every electron has its field.** For every density `D` that is bounded and lies within a ball at all times there are the two numbers of `electron_and_space`, with the mass that they make taken off. The potential `9a − b` is not negative, dies out far away, and is positive at every site that can be reached from the electron. So the electron is lighter there than it would be alone. -/
-theorem electron_field_exists {K γ C R : ℝ} (hK : 0 < K) (hγ : 0 < γ) {D : (Fin 4 → ℤ) → ℝ} (D0 : ∀ x, 0 ≤ D x) (DC : ∀ x, D x ≤ C) (DR : ∀ x, R < far2 x → D x = 0) :
+theorem spread_mul (c : ℝ) (u : (Fin 4 → ℤ) → ℝ) (x : Fin 4 → ℤ) : spread here (fun y => c * u y) x = c * spread here u x := by
+  simp only [spread, Finset.mul_sum]; exact Finset.sum_congr rfl fun v _ => by ring
+
+/-- **Around given matter there is a field at rest under the flow**, when nothing pulls it back. The source is at most of the order of a density that is thin far away, at all times of the lattice, and does not fall when the field grows. The field is nowhere negative and dies out in space. -/
+theorem field_exists {K C : ℝ} (hK : 0 < K) (C0 : 0 ≤ C) {F : (Fin 4 → ℤ) → ℝ → ℝ} (mono : ∀ x, Monotone (F x)) (F0 : ∀ x s, 0 ≤ F x s) (FC : ∀ x s, F x s ≤ C * thin x) :
+    ∃ u : (Fin 4 → ℤ) → ℝ, (∀ x, 0 ≤ u x ∧ u x ≤ C / K * dome x) ∧ ∀ x, K * spread here u x = -F x (u x) := by
+  have dp : ∀ x, 0 < dome x := fun x => root4_pos (by linarith [far2_nonneg x])
+  obtain ⟨u, h1, h2⟩ := rest_below (d := here) hK le_rfl (F := F) (fun x => F0 x 0) mono (G := fun x => C / K * dome x) (fun x => mul_nonneg (div_nonneg C0 hK.le) (dp x).le) fun x => by
+    rw [spread_mul, zero_mul, sub_zero, ← mul_assoc, mul_div_cancel₀ _ hK.ne']
+    have := mul_le_mul_of_nonneg_left (show spread here dome x ≤ -thin x from dome_spread x) C0
+    linarith [FC x (C / K * dome x)]
+  exact ⟨u, h1, fun x => by have := h2 x; rwa [zero_mul, sub_zero] at this⟩
+
+/-- **The field of given matter of the electron's kind.** For every density `D` that is thin far away there are the two numbers of `electron_and_space` with `D` in the place of `|χ|²` and the mass that they make taken off. The potential `9a − b` is nowhere negative and dies out in space; at every site that can be reached from the matter it is positive, and the bare mass of the place is below 5. -/
+theorem matter_field_exists {K γ C : ℝ} (hK : 0 < K) (hγ : 0 < γ) (C0 : 0 ≤ C) {D : (Fin 4 → ℤ) → ℝ} (D0 : ∀ x, 0 ≤ D x) (DC : ∀ x, D x ≤ C * thin x) :
     ∃ a b : (Fin 4 → ℤ) → ℝ, (∀ x, K * spread here a x = -(γ * D x)) ∧ (∀ x, K * spread here b x = -(γ * (massPot (9 * a x - b x) * D x))) ∧ (∃ c, ∀ x, 0 ≤ 9 * a x - b x ∧ 9 * a x - b x ≤ c * dome x) ∧
       ∀ x₀ x, 0 < D x₀ → Relation.ReflTransGen (fun y z => ∃ v ∈ ways, z = y + here v) x₀ x → 0 < 9 * a x - b x ∧ massPot (9 * a x - b x) < 5 := by
-  have C0 : 0 ≤ C := (D0 0).trans (DC 0)
   have up : ∀ s, massPot s < 6 := fun s => by
     have := Real.exp_pos s; unfold massPot
     have : 6 / (2 + Real.exp s) < 3 := by rw [div_lt_iff₀ (by positivity)]; linarith
     linarith
-  obtain ⟨a, -, ha⟩ := field_exists (C := γ * C) (R := R) hK (F := fun x _ => γ * D x) (fun x => monotone_const) (fun x _ => mul_nonneg hγ.le (D0 x)) (fun x _ => mul_le_mul_of_nonneg_left (DC x) hγ.le) (fun x _ hx => by rw [DR x hx, mul_zero])
-  obtain ⟨s, sb, hs⟩ := field_exists (C := γ * (6 * C)) (R := R) hK (F := fun x s => γ * ((9 - massPot s) * D x))
+  obtain ⟨a, -, ha⟩ := field_exists (C := γ * C) hK (mul_nonneg hγ.le C0) (F := fun x _ => γ * D x) (fun x => monotone_const) (fun x _ => mul_nonneg hγ.le (D0 x)) (fun x _ => by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (DC x) hγ.le)
+  obtain ⟨s, sb, hs⟩ := field_exists (C := γ * (6 * C)) hK (mul_nonneg hγ.le (by linarith)) (F := fun x s => γ * ((9 - massPot s) * D x))
     (fun x s t h => mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (by linarith [massPot_falls.antitone h]) (D0 x)) hγ.le)
     (fun x s => mul_nonneg hγ.le (mul_nonneg (by linarith [up s]) (D0 x)))
-    (fun x s => mul_le_mul_of_nonneg_left (mul_le_mul (by linarith [massPot_floor s]) (DC x) (D0 x) (by norm_num)) hγ.le) (fun x s hx => by rw [DR x hx, mul_zero, mul_zero])
+    (fun x s => by
+      rw [mul_assoc, mul_assoc]
+      exact mul_le_mul_of_nonneg_left (mul_le_mul (by linarith [massPot_floor s]) (DC x) (D0 x) (by norm_num)) hγ.le)
   have e : ∀ x, 9 * a x - (9 * a x + -1 * s x) = s x := fun x => by ring
-  refine ⟨a, fun x => 9 * a x + -1 * s x, ha, fun x => ?_, ?_, fun x₀ x h0 path => ?_⟩
+  refine ⟨a, fun x => 9 * a x + -1 * s x, ha, fun x => ?_, ⟨_, fun x => by rw [e]; exact sb x⟩, fun x₀ x h0 path => ?_⟩
   · rw [spread_lin here 9 (-1) a s x, e, mul_add, show K * (9 * spread here a x) = 9 * (K * spread here a x) by ring, show K * (-1 * spread here s x) = -(K * spread here s x) by ring, ha, hs]; ring
-  · obtain ⟨c, hc⟩ := sb; exact ⟨c, fun x => by rw [e]; exact hc x⟩
-  · obtain ⟨c, hc⟩ := sb
-    have p : 0 < s x := reaches (d := here) here_neg hK (ρ := fun y => γ * ((9 - massPot (s y)) * D y)) hs (fun y => mul_nonneg hγ.le (mul_nonneg (by linarith [up (s y)]) (D0 y))) (fun y => (hc y).1) (mul_pos hγ (mul_pos (by linarith [up (s x₀)]) h0)) path
+  · have p : 0 < s x := reaches (d := here) here_neg hK (ρ := fun y => γ * ((9 - massPot (s y)) * D y)) hs (fun y => mul_nonneg hγ.le (mul_nonneg (by linarith [up (s y)]) (D0 y))) (fun y => (sb y).1) (mul_pos hγ (mul_pos (by linarith [up (s x₀)]) h0)) path
     simp only [e]
     exact ⟨p, by have := massPot_falls p; rwa [massPot_zero] at this⟩
 
+/-! ## A field that is pulled back has a range -/
+
+/-- The way out, over the three axes of space. -/
+def out (x : Fin 4 → ℤ) : ℝ := |(x 1 : ℝ)| + |(x 2 : ℝ)| + |(x 3 : ℝ)|
+
+theorem out_step (x : Fin 4 → ℤ) {v : Fin 4 → ℤ} (hv : v ∈ ways) : out x - 2 ≤ out (x + v) := by
+  have b : ∀ v ∈ ways, |v 1| + |v 2| + |v 3| ≤ 2 := by decide +kernel
+  have b' : |(v 1 : ℝ)| + |(v 2 : ℝ)| + |(v 3 : ℝ)| ≤ 2 := by exact_mod_cast b v hv
+  have t : ∀ i, |(x i : ℝ)| - |(v i : ℝ)| ≤ |((x + v) i : ℝ)| := fun i => by
+    rw [Pi.add_apply]; push_cast
+    have := abs_sub_abs_le_abs_sub (x i : ℝ) (-(v i : ℝ)); rwa [abs_neg, sub_neg_eq_add] at this
+  unfold out; linarith [t 1, t 2, t 3]
+
+/-- **What is pulled back has a range.** Let the curvature answer a field `u` with `−l u`, `l > 0`. Then around every matter within a ball of space there is a field at rest under the flow that falls off exponentially, by at least the factor `(1 + l/(48K))^{−1/2}` with every step along an axis. -/
+theorem field_range {K l C R : ℝ} (hK : 0 < K) (hl : 0 < l) (C0 : 0 ≤ C) {F : (Fin 4 → ℤ) → ℝ → ℝ} (mono : ∀ x, Monotone (F x)) (F0 : ∀ x s, 0 ≤ F x s) (FC : ∀ x s, F x s ≤ C) (FR : ∀ x s, R < far2 x → F x s = 0) :
+    ∃ u : (Fin 4 → ℤ) → ℝ, (∃ c, ∀ x, 0 ≤ u x ∧ u x ≤ c * Real.exp (-(Real.log (1 + l / (48 * K)) / 2 * out x))) ∧ ∀ x, K * spread here u x - l * u x = -F x (u x) := by
+  set θ := Real.log (1 + l / (48 * K)) / 2 with hθ
+  have p1 : 0 < l / (48 * K) := by positivity
+  have θ0 : 0 < θ := div_pos (Real.log_pos (by linarith)) (by norm_num)
+  have e2 : Real.exp (θ * 2) = 1 + l / (48 * K) := by rw [hθ, div_mul_cancel₀ _ two_ne_zero, Real.exp_log (by linarith)]
+  set E : (Fin 4 → ℤ) → ℝ := fun x => Real.exp (-(θ * out x)) with hE
+  have Ep : ∀ x, 0 < E x := fun x => Real.exp_pos _
+  have sp : ∀ x, K * spread here E x ≤ l / 2 * E x := fun x => by
+    have one : ∀ v ∈ ways, E (x + here v) ≤ (1 + l / (48 * K)) * E x := fun v hv => by
+      rw [← e2, hE]; show Real.exp (-(θ * out (x + v))) ≤ Real.exp (θ * 2) * Real.exp (-(θ * out x))
+      rw [← Real.exp_add]; refine Real.exp_le_exp.2 ?_
+      have := mul_le_mul_of_nonneg_left (out_step x hv) θ0.le; linarith
+    have := Finset.sum_le_sum one
+    rw [Finset.sum_const, ways_card, nsmul_eq_mul] at this
+    rw [spread_mean]
+    have k : K * ((24 : ℕ) * ((1 + l / (48 * K)) * E x) - 24 * E x) = l / 2 * E x := by push_cast; field_simp; ring
+    rw [← k]; exact mul_le_mul_of_nonneg_left (by linarith) hK.le
+  set R' := max R 0
+  set c := 2 * C / (l * Real.exp (-(θ * (R' + 3)))) with hc
+  have q0 : 0 < l * Real.exp (-(θ * (R' + 3))) := mul_pos hl (Real.exp_pos _)
+  have c0 : 0 ≤ c := div_nonneg (by linarith) q0.le
+  obtain ⟨u, h1, h2⟩ := rest_below (d := here) hK hl.le (F := F) (fun x => F0 x 0) mono (G := fun x => c * E x) (fun x => mul_nonneg c0 (Ep x).le) fun x => by
+    rw [spread_mul]
+    have a : K * (c * spread here E x) - l * (c * E x) ≤ -(l / 2 * (c * E x)) := by nlinarith [mul_le_mul_of_nonneg_left (sp x) c0]
+    refine a.trans (neg_le_neg ?_)
+    by_cases hx : R < far2 x
+    · rw [FR x _ hx]; exact mul_nonneg (by linarith) (mul_nonneg c0 (Ep x).le)
+    · refine (FC x _).trans ?_
+      have o : out x ≤ R' + 3 := by
+        have t : ∀ y : ℝ, |y| ≤ y ^ 2 + 1 := fun y => by nlinarith [sq_nonneg (|y| - 1), sq_abs y, abs_nonneg y]
+        have := le_max_left R 0; have := not_lt.1 hx
+        unfold far2 at this; unfold out; linarith [t (x 1), t (x 2), t (x 3)]
+      have m : Real.exp (-(θ * (R' + 3))) ≤ E x := Real.exp_le_exp.2 (by have := mul_le_mul_of_nonneg_left o θ0.le; linarith)
+      calc C = l / 2 * (c * Real.exp (-(θ * (R' + 3)))) := by rw [hc]; have := (Real.exp_pos (-(θ * (R' + 3)))).ne'; field_simp
+        _ ≤ l / 2 * (c * E x) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left m c0) (by linarith)
+  exact ⟨u, ⟨c, h1⟩, h2⟩
+
 end Exists
+
+/-! ## The electron with its own field -/
+
+section Together
+
+/-- The spinor on which `γ⁰` is `−1`. -/
+def still : Fin 4 → ℂ := ![1, 0, -1, 0]
+
+theorem still_time : RH.QuarkPair.eg 0 *ᵥ still = -still := by
+  ext i; fin_cases i <;> simp [RH.QuarkPair.eg, RH.DiracTwistor.gam, still, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+
+theorem much_still (c : ℂ) : much (c • still) = 2 * ‖c‖ ^ 2 := by
+  simp [much, still, Fin.sum_univ_four]; ring
+
+theorem sum_time {M : Type*} [CommRing M] (g : ℤ → M) : ∑ v ∈ ways, g (v 0) = 6 * g 1 + 6 * g (-1) + 12 * g 0 := by
+  rw [ways_sum]; simp; ring
+
+theorem sum_slash (g : ℤ → ℂ) (e : Fin 4 → ℂ) : ∑ v ∈ ways, g (v 0) * ∑ μ, (v μ : ℂ) * e μ = 6 * (g 1 - g (-1)) * e 0 := by
+  rw [ways_sum]; simp [Fin.sum_univ_four]; ring
+
+theorem uniform_spread (f : ℤ → ℝ) (x : Fin 4 → ℤ) : spread here (fun y => f (y 0)) x = 6 * (f (x 0 + 1) + f (x 0 + -1) - 2 * f (x 0)) := by
+  have := sum_time fun k => f (x 0 + k) - f (x 0)
+  rw [spread]; refine (Eq.trans (Finset.sum_congr rfl fun v _ => rfl) this).trans ?_
+  rw [add_zero]; ring
+
+theorem uniform_line (m c : ℤ → ℂ) (x : Fin 4 → ℤ) : lineWilson (fun y => m (y 0)) (fun _ _ => 1) (fun y => c (y 0) • still) x = ((3 - m (x 0)) * c (x 0) - 2 * c (x 0 + 1) - c (x 0 + -1)) • still := by
+  ext i
+  have sl : ∀ v : Fin 4 → ℤ, (slash v *ᵥ still) i = ∑ μ, (v μ : ℂ) * (RH.QuarkPair.eg μ *ᵥ still) i := fun v => by
+    simp only [slash, Matrix.sum_mulVec, Matrix.smul_mulVec, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  have a := sum_time fun k => 3 * (c (x 0) * still i - c (x 0 + k) * still i)
+  have b := sum_slash (fun k => c (x 0 + k)) fun μ => (RH.QuarkPair.eg μ *ᵥ still) i
+  have t : (RH.QuarkPair.eg 0 *ᵥ still) i = -still i := congrFun still_time i
+  rw [t] at b
+  have whole : (∑ v ∈ ways, ((3 : ℂ) • (c (x 0) • still - (1 : ℂ) • c ((x + v) 0) • still) + slash v *ᵥ ((1 : ℂ) • c ((x + v) 0) • still))) i =
+      ∑ v ∈ ways, 3 * (c (x 0) * still i - c (x 0 + v 0) * still i) + ∑ v ∈ ways, c (x 0 + v 0) * ∑ μ, (v μ : ℂ) * (RH.QuarkPair.eg μ *ᵥ still) i := by
+    rw [Finset.sum_apply, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    rw [← sl, one_smul, Matrix.mulVec_smul]; simp [Pi.add_apply]
+  rw [lineWilson, Pi.sub_apply, Pi.smul_apply, whole, a, b, add_zero]
+  simp only [Pi.smul_apply, smul_eq_mul]; ring
+
+/-- One step in time of the electron and the two numbers of its field, all the same at every place of space, from two times to the next. It can be undone. -/
+def nextTime (K γ : ℝ) : Equiv.Perm (ℂ × ℂ × ℝ × ℝ × ℝ × ℝ) where
+  toFun := fun ⟨c, c', a, a', b, b'⟩ => (c', ((3 - (massPot (9 * a' - b') : ℂ)) * c' - c) / 2, a', 2 * a' - a - γ * (2 * ‖c'‖ ^ 2) / (6 * K), b', 2 * b' - b - γ * (massPot (9 * a' - b') * (2 * ‖c'‖ ^ 2)) / (6 * K))
+  invFun := fun ⟨c', c'', a', a'', b', b''⟩ => ((3 - (massPot (9 * a' - b') : ℂ)) * c' - 2 * c'', c', 2 * a' - a'' - γ * (2 * ‖c'‖ ^ 2) / (6 * K), a', 2 * b' - b'' - γ * (massPot (9 * a' - b') * (2 * ‖c'‖ ^ 2)) / (6 * K), b')
+  left_inv := by rintro ⟨c, c', a, a', b, b'⟩; simp only [Prod.mk.injEq]; refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> first | trivial | ring
+  right_inv := by rintro ⟨c, c', a, a', b, b'⟩; simp only [Prod.mk.injEq]; refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> first | trivial | ring
+
+/-- **The electron and its field solved together.** There is an electron that is not zero, the same at all places of space, with two numbers `a`, `b` that change in time only, such that all networks rest under the flow and the electron obeys the one operator on them. So `electron_and_space` speaks of something. -/
+theorem uniform_electron {h : ℝ} (hh : 0 < h) {K : ℝ} (hK : K ≠ 0) (γ : ℝ) : ∃ (χ : (Fin 4 → ℤ) → Fin 4 → ℂ) (a b : (Fin 4 → ℤ) → ℝ), χ ≠ 0 ∧
+    (∀ x, edgeLaw (potNet (a x + h * (K * spread here a x + γ * much (χ x))) (b x + h * (K * spread here b x + γ * (massPot (9 * a x - b x) * much (χ x))))) = edgeLaw (potNet (a x) (b x))) ∧
+      ∀ x, curvedWilson (fun y => potNet (a y) (b y)) (fun _ _ => 1) (fun y => Matrix.vecMulVec (χ y) fun i => (eWave i : ℂ)) x = 0 := by
+  set q : ℤ → ℂ × ℂ × ℝ × ℝ × ℝ × ℝ := fun n => (nextTime K γ ^ n) (1, 1, 0, 0, 0, 0) with hq
+  have nx : ∀ n, q (n + 1) = nextTime K γ (q n) := fun n => by simp only [hq]; rw [add_comm, _root_.zpow_one_add]; rfl
+  set c : ℤ → ℂ := fun n => (q n).1 with hc
+  set a : ℤ → ℝ := fun n => (q n).2.2.1 with ha
+  set b : ℤ → ℝ := fun n => (q n).2.2.2.2.1 with hb
+  have c1 : ∀ n, c (n + 1) = (q n).2.1 := fun n => by simp only [hc]; rw [nx]; rfl
+  have a1 : ∀ n, a (n + 1) = (q n).2.2.2.1 := fun n => by simp only [ha]; rw [nx]; rfl
+  have b1 : ∀ n, b (n + 1) = (q n).2.2.2.2.2 := fun n => by simp only [hb]; rw [nx]; rfl
+  have c2 : ∀ n, c (n + 1 + 1) = ((3 - (massPot (9 * a (n + 1) - b (n + 1)) : ℂ)) * c (n + 1) - c n) / 2 := fun n => by rw [c1 (n + 1), nx, c1, a1, b1]; rfl
+  have a2 : ∀ n, a (n + 1 + 1) = 2 * a (n + 1) - a n - γ * (2 * ‖c (n + 1)‖ ^ 2) / (6 * K) := fun n => by rw [a1 (n + 1), nx, c1, a1]; rfl
+  have b2 : ∀ n, b (n + 1 + 1) = 2 * b (n + 1) - b n - γ * (massPot (9 * a (n + 1) - b (n + 1)) * (2 * ‖c (n + 1)‖ ^ 2)) / (6 * K) := fun n => by rw [b1 (n + 1), nx, c1, a1, b1]; rfl
+  have back : ∀ n : ℤ, n + -1 + 1 = n := fun n => by ring
+  refine ⟨fun x => c (x 0) • still, fun x => a (x 0), fun x => b (x 0), fun h0 => ?_, (electron_and_space hh K γ _ _ _).2 ⟨fun x => ?_, fun x => ?_, fun x => ?_⟩⟩
+  · have := congrFun (congrFun h0 0) 0
+    simp [hc, hq, still] at this
+  · have e := a2 (x 0 + -1); rw [back] at e
+    rw [uniform_spread, e, much_still]; field_simp; ring
+  · have e := b2 (x 0 + -1); rw [back] at e
+    rw [uniform_spread, e, much_still]; field_simp; ring
+  · have e := c2 (x 0 + -1); rw [back] at e
+    have u := uniform_line (fun n => (massPot (9 * a n - b n) : ℂ)) c x
+    rw [u, e]; convert zero_smul ℂ still using 2; ring
+
+end Together
 
 end RH.ThesisDirac

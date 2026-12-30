@@ -2,6 +2,7 @@ import Vendor.Whole.Dec30.ThesisDirac.GoldenDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccField
 import Vendor.Whole.Dec30.ThesisDirac.CurvatureGap
+import Vendor.Whole.Dec30.ThesisDirac.SpaceField
 import Vendor.Whole.Dec30.ThesisDirac.WhatPulls
 
 #print axioms RH.ThesisDirac.ofC_mul
@@ -514,6 +515,7 @@ import Vendor.Whole.Dec30.ThesisDirac.WhatPulls
 #print axioms RH.ThesisDirac.self_is_least
 #print axioms RH.ThesisDirac.goldWave_value
 #print axioms RH.ThesisDirac.golden_makes_mass
+#print axioms RH.ThesisDirac.bent_boltz
 #print axioms RH.ThesisDirac.bent_mass
 #print axioms RH.ThesisDirac.bent_isLaw
 #print axioms RH.ThesisDirac.relEnt_bent
@@ -535,6 +537,7 @@ import Vendor.Whole.Dec30.ThesisDirac.WhatPulls
 #print axioms RH.ThesisDirac.no_end
 #print axioms RH.ThesisDirac.reaches
 #print axioms RH.ThesisDirac.rest_below
+#print axioms RH.ThesisDirac.one_field
 #print axioms RH.ThesisDirac.field2_symm
 #print axioms RH.ThesisDirac.massPot_at
 #print axioms RH.ThesisDirac.massPot_zero
@@ -558,15 +561,29 @@ import Vendor.Whole.Dec30.ThesisDirac.WhatPulls
 #print axioms RH.ThesisDirac.gain_small
 #print axioms RH.ThesisDirac.far2_nonneg
 #print axioms RH.ThesisDirac.dome_spread
+#print axioms RH.ThesisDirac.thin_pos
+#print axioms RH.ThesisDirac.ball_thin
+#print axioms RH.ThesisDirac.spread_mul
 #print axioms RH.ThesisDirac.field_exists
-#print axioms RH.ThesisDirac.electron_field_exists
+#print axioms RH.ThesisDirac.matter_field_exists
+#print axioms RH.ThesisDirac.out_step
+#print axioms RH.ThesisDirac.field_range
+#print axioms RH.ThesisDirac.still_time
+#print axioms RH.ThesisDirac.much_still
+#print axioms RH.ThesisDirac.sum_time
+#print axioms RH.ThesisDirac.sum_slash
+#print axioms RH.ThesisDirac.uniform_spread
+#print axioms RH.ThesisDirac.uniform_line
+#print axioms RH.ThesisDirac.uniform_electron
 #print axioms RH.ThesisDirac.newton
 #print axioms RH.ThesisDirac.excess_in_field
 #print axioms RH.ThesisDirac.pull_on
-#print axioms RH.ThesisDirac.like_attracts
+#print axioms RH.ThesisDirac.own_kind_lighter
 #print axioms RH.ThesisDirac.full_set
+#print axioms RH.ThesisDirac.full_loop
+#print axioms RH.ThesisDirac.full_neutral
 #print axioms RH.ThesisDirac.goldLoad_eq
 #print axioms RH.ThesisDirac.goldLoad_symm
 #print axioms RH.ThesisDirac.walk2_road
 #print axioms RH.ThesisDirac.golden_overlap
-#print axioms RH.ThesisDirac.golden_repel
+#print axioms RH.ThesisDirac.golden_heavier
