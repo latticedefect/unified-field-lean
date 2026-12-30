@@ -8135,3 +8135,11 @@ Tom: "Prove ζ_K(2) = 2π⁴/(75√5) in Lean, so the residue is 4π⁴ log φ/3
 **What it says.** `RH.GoldenLadder.chi5_cos`: `χ₅(n) = (2/√5)(cos(2πn/5) − cos(4πn/5))`, the Gauss sum `√5` read backwards with the pentagon's cosines (`RH.GoldenDigamma.cos_two_pi_div_five_vendored`). Summed against `1/n²` with Mathlib's Bernoulli series, `RH.GoldenLadder.LFunction_chi5_two`: `L(2, χ₅) = 4π²/(25√5)`; with `ζ(2) = π²/6`, `RH.GoldenLadder.dedekindZeta_two`: `ζ_K(2) = 2π⁴/(75√5)`. So the golden series of join 488 has residue `4π⁴ log φ/375` at `s = 2` (`RH.GoldenLadder.tendsto_zcoef_residue_closed`), and the icosians over all ideals `32π⁴ log φ/25` (`RH.GoldenLadder.tendsto_icosian_ideals_residue`).
 
 **What it teaches.** The constant is the pentagon times the regulator: the two `√5`s, the Gauss sum's and the discriminant's, multiply to `5`. The values are `0.4999937` and `59.99924`: near ½ and 60, and not equal to them.
+
+### 10.460 The 30th: a pair of primes is a black hole, and the codes are on the other side
+
+Tom: "we are centering the wave between two primes have you seen the codes". Join 492 (`RH.TwinLink.pair_hole_chain`, 12 theorems, standard axioms).
+
+**What it says.** The tree's Hecke black hole for `λ = p + q` at the level `pq` has its two horizons at `p/2` and `q/2` (`pair_hole_horizons`). For a pair `m ∓ r` the horizons are `r` apart (`pair_hole_strip`), so 11 and 13, 163 and 167, 23 and 29 are holes with horizons 1, 2 and 3 apart. The inversion that swaps the horizons swaps the primes (`pair_inversion`); it is the code's bit and, over `𝔽₈`, the twist that turns three Hamming codes into Golay's, with a Kloosterman sum for its transform. Kuznetsov's first term falls short of whole turns by `8π(M − a)`, the hole's mass less its spin (`phase_is_extremality`).
+
+**What it teaches.** Centring a wave between two primes is centring it on a black hole whose horizons are the primes. The codes' holes have no real horizon: Hamming's, every Golay hole, and the Golay twist's (`golay_twist_hole`). Prime pairs have two, and the twins are the pairs nearest the edge between the two kinds.

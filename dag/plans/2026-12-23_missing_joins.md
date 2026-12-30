@@ -14118,3 +14118,25 @@ Tom: "Prove ζ_K(2) closed form", "Prove ζ_K(2) = 2π⁴/(75√5) in Lean, so t
 **What it teaches.** The constant in front of the golden series is made of the pentagon and the regulator. `L(2, χ₅)` comes from the pentagon's two cosines, whose difference `√5/2` is half the Gauss sum; `log φ` comes from the unit `φ`. The `√5` of the Gauss sum and the `√5` of the discriminant in the class number formula multiply to `5`, so the residue `4π⁴ log φ/375` has no square root. Numerically it is `0.4999937`, and the icosians' `32π⁴ log φ/25` is `59.99924`; they are not ½ and 60 (`π⁴ log φ = 46.8744`, against `375/8 = 46.875`), and nothing here treats them as such.
 
 **Triviality.** `LFunction_chi5_two` evaluates Mathlib's `DirichletCharacter.LFunction` at `2` from the character's values, the two cosines and Mathlib's Bernoulli Fourier series; `dedekindZeta_two` evaluates Mathlib's `NumberField.dedekindZeta` through the tree's factorization `ζ_K = ζ · L(χ₅)`. The residues put these into join 488's limits.
+
+## 492. A pair of primes is a Hecke hole with its horizons on the primes; the codes are the holes on the other side of extremal, 2026-12-30
+
+Tom, on join 453: "you're not thinking about how this connect so thte other stuff", "reall comne on we are centering the wave between two primes have you seen the codes", "Write the Lean". Lean: `Vendor/Whole/Dec30/TwinLink/PairHole.lean` (`RH.TwinLink`, 12 names added to `Axioms.lean`, all standard, no `sorry`; built under `scripts/memguard.sh`; commit bc81a7841).
+
+**What was there**, used by name. The Hecke black holes `RH.HeckeHoles` (Dec18): the Frobenius pair of `λ` at `q` is the hole `M = λ/4`, `a = √q/2`, horizon function `kerrDelta` (`kerrDelta_hole_eq_zero_iff`, `hole_no_horizon_iff`). The inversion that swaps a hole's horizons is the bit of the code tensor (`RH.InversionPath.inversion_shift`, `hole_is_inversion_character`); in `𝔽₈` it twists three Hamming codes into Golay and its transform is a Kloosterman sum (`walshZ_inv8_eq_kloosterman`) within Hasse's bound (`golay_twist_hasse`). The codes' zetas are over-extremal holes at `q = 2` (`RH.CodeZeta.hamming_hole`, `golay_holes`). The rungs (join 453: `rung_phase`, `pair_as_exponent`, `pair_in_band`).
+
+**What is here.**
+- **The pair is a hole whose horizons are the primes.** `pair_hole_factor`, `pair_hole_horizons`: the Hecke hole of `λ = p + q` at the level `pq` has horizon function `(r − p/2)(r − q/2)`; its horizons are `p/2`, `q/2`, the halves of the Frobenius roots `p`, `q`. `pair_hole_strip`: for `p, q = m ∓ r` they are `r` apart and `M² − a² = r²/4`. `three_pair_holes`: Tom's `11, 13`, `163, 167`, `23, 29` have horizons 1, 2, 3 apart.
+- **Past the edge; extremal is one prime.** `pair_past_edge`: for `p ≠ q` a real horizon, `λ² − 4pq = (q − p)²`. `spin_le_mass`, `pair_extremal_iff`: the spin is at most the mass, equal exactly when `p = q`.
+- **Centring the wave is the hole's inversion.** `pair_inversion`: `r ↦ a²/r`, `a = √(pq)/2`, swaps `p/2` and `q/2` and fixes `a`.
+- **The phase is the distance from extremal.** `phase_is_extremality`: `4πm − 4π√(pq) = 8π(M − a) = 2π(√q − √p)²`. `phase_rung_extremality`: at the rung `r`, between `2πr²/m` and `2πr²/m + πr⁴/m³`.
+- **The codes are on the other side.** `golay_twist_hole`: every Walsh coefficient `W` of the Golay twist gives the hole `λ = 1 − W` at `q = 8` with no real horizon (Hasse's `(W − 1)² ≤ 32` is strict: 32 is not a square).
+- **`pair_hole_chain`**: all of it, with `hamming_hole`, `golay_holes` and `walshZ_inv8_eq_kloosterman`.
+
+Numbers (computed, beside the Lean): `8π(M − a)` is `0.5245` at `11, 13`, `0.1523` at `163, 167`, `2.1822` at `23, 29`, equal to `4πm − 4π√(pq)` to the last digit.
+
+**What it teaches.** Read at its level, a pair of primes is a black hole of the tree's kind with one horizon on each prime. The strip between the primes is the distance between the horizons, and swapping the two primes is the inversion that, over `𝔽₈`, turns three Hamming codes into Golay's. Kuznetsov's formula reads the pair through Kloosterman sums of the same inversion, `x ↦ pq·x̄` modulo `c`. Their phase `x + pq/x` is stationary at the inversion's fixed point `√(pq)` (classical, not Lean), and a wave centred at the middle `m` misses that point by the hole's distance from extremal. The codes and the tempered waves sit on the over-extremal side, with no real horizon; prime pairs sit on the under-extremal side, the rung measuring how far, and twins are the real holes nearest the edge.
+
+**Triviality.** `pair_hole_factor`, `pair_hole_strip`, `pair_inversion` and `phase_is_extremality` are identities. `spin_le_mass` and `pair_extremal_iff` are the mean inequality. `golay_twist_hole` is `golay_twist_hasse` through `hole_no_horizon_iff`, and `phase_rung_extremality` is `rung_phase`. The content is that the objects of `HeckeHoles`, `InversionPath` and `CodeZeta` are the pair's own.
+
+**Not here.** Kuznetsov's formula and its Kloosterman sums modulo `c`.

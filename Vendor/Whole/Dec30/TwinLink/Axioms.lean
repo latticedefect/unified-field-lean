@@ -24,6 +24,7 @@ import Vendor.Whole.Dec30.TwinLink.FramesChain
 import Vendor.Whole.Dec30.TwinLink.HurwitzFrames
 import Vendor.Whole.Dec30.TwinLink.SpinFrames
 import Vendor.Whole.Dec30.TwinLink.Rungs
+import Vendor.Whole.Dec30.TwinLink.PairHole
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -279,3 +280,15 @@ import Vendor.Whole.Dec30.TwinLink.Rungs
 #print axioms RH.TwinLink.spin_sq_unit
 #print axioms RH.TwinLink.icosahedral_mismatch
 #print axioms RH.TwinLink.spin_frames_chain
+#print axioms RH.TwinLink.pair_hole_factor
+#print axioms RH.TwinLink.pair_hole_horizons
+#print axioms RH.TwinLink.pair_hole_strip
+#print axioms RH.TwinLink.three_pair_holes
+#print axioms RH.TwinLink.pair_past_edge
+#print axioms RH.TwinLink.spin_le_mass
+#print axioms RH.TwinLink.pair_extremal_iff
+#print axioms RH.TwinLink.pair_inversion
+#print axioms RH.TwinLink.phase_is_extremality
+#print axioms RH.TwinLink.phase_rung_extremality
+#print axioms RH.TwinLink.golay_twist_hole
+#print axioms RH.TwinLink.pair_hole_chain

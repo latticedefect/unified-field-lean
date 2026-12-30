@@ -16193,6 +16193,7 @@ import Vendor.Whole.Dec30.TwinLink.FramesChain
 import Vendor.Whole.Dec30.TwinLink.HurwitzFrames
 import Vendor.Whole.Dec30.TwinLink.SpinFrames
 import Vendor.Whole.Dec30.TwinLink.Rungs
+import Vendor.Whole.Dec30.TwinLink.PairHole
 import Vendor.Whole.Dec30.TwinLink.Axioms
 import Vendor.Whole.Dec30.GoldenLadder.Lengths
 import Vendor.Whole.Dec30.GoldenLadder.SplitCount
