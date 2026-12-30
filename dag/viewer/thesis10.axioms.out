@@ -26,10 +26,13 @@
 -- module Vendor/Whole/Dec30/ThesisDirac/HandsStay.lean 90f96f0a91b76010
 -- module Vendor/Whole/Dec30/ThesisDirac/NearSites.lean 508cee01f824a274
 -- module Vendor/Whole/Dec30/ThesisDirac/OneWilson.lean 85c31ac231dc0a5b
+-- module Vendor/Whole/Dec30/ThesisDirac/OpenWays.lean e939498c962aa2fd
 -- module Vendor/Whole/Dec30/ThesisDirac/RestClock.lean 8b9ed66339724fb6
 -- module Vendor/Whole/Dec30/ThesisDirac/SiteEquation.lean f75998d11be7fecc
 -- module Vendor/Whole/Dec30/ThesisDirac/SpaceField.lean 6712d53757d4da11
 -- module Vendor/Whole/Dec30/ThesisDirac/TwoFields.lean a823edc4438e63b2
+-- module Vendor/Whole/Dec30/ThesisDirac/WayPhases.lean 2499775c3c78abac
+-- module Vendor/Whole/Dec30/ThesisDirac/WaysField.lean 6fa216c831cc48a4
 -- module Vendor/Whole/Dec30/ThesisDirac/WhatPulls.lean 595833a54a828dee
 -- module Vendor/Whole/Dec30/ThesisDirac/WilsonGap.lean f0e6ce69d2d1d1a8
 -- module Vendor/Whole/Dec30/TwinLink/NormPi.lean 02ec12f12994e492
@@ -241,6 +244,27 @@
 'RH.ThesisDirac.vortex_line' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.flux_is_area' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.one_number_unseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.open_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.open_is_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.loads_are_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.rest_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.load_is_stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.light_stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.light_loads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.quad_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.coframe_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.quad_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.cone_is_coframe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.ways_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.tensor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.flat_no_answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.hops_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.matter_and_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.einstein_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.phase_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.current_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.triangles_are_maxwell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.vortex_felt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ChemicalPotential.lawStep_unique_min' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ChemicalPotential.lawStep_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -282,4 +306,4 @@
 'RH.GhostField.phi4_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.T4_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.norm_three_add_phi_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7469 MB, largest Lean process 10366 MB, 18 s compiling, done
+memguard: lowest available 25960 MB, largest Lean process 10296 MB, 15 s compiling, done

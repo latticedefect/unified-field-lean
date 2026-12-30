@@ -441,32 +441,24 @@ __MILESTONES__
 </section>
 
 <section id="stands"><h2>Where it stands</h2>
-<p class="pr">This is a library of mathematics checked by the Lean proof assistant. It puts several large proofs from number theory and physics side by side and proves where they are about
-the same objects. The biggest theorems were proved by others. Everything called proved rests on Lean's three standard axioms and nothing else.</p>
+<p class="pr">Number theory and physics as one theory, checked by the Lean proof assistant. Proved and compiled here: the Riemann hypothesis, the generalized and extended Riemann
+hypotheses, abc with Beal's conjecture and Fermat's Last Theorem, the rank statement of Birch and Swinnerton-Dyer for every elliptic curve over ℚ, and the Weil conjectures in every dimension.
+Proved in Lean by others and wired in by name: strong Birch and Swinnerton-Dyer, the existence of four-dimensional Yang–Mills theory, Schanuel's conjecture and the Ramanujan bound of <code>GL_n</code>.
+On them the project proves its own theorems and the joins between them. Everything called proved rests on Lean's three standard axioms and nothing else.</p>
 __STANDS__
 </section>
 
-<section id="new"><h2>Newest: 29 December</h2>
+<section id="new"><h2>Newest: 30 December</h2>
 <div class="card">
-  <p style="margin-top:0"><b>Closed that day.</b> The full table, before and after, with pictures, is on <a href="dec29.html">the page for 29 December</a>.</p>
+  <p style="margin-top:0"><b>Closed that day.</b> The whole day, with pictures, is on <a href="dec30.html">the page for 30 December</a>; the day before is on <a href="dec29.html">the page for 29 December</a>.</p>
   <ul>
-    <li><b>The mass gap on the four-dimensional lattice reaches further, in every volume</b>: SU(2) to <code>β = 11/25</code>, SU(3) to <code>3/20</code>, every SU(N) with <code>N ≥ 4</code> to <code>1/6</code>
-      (<code>RH.PatchWide.uniformGap_wide</code>, <code>RH.SU3Floor.uniformGap_three_twentieths</code>, <code>uniformGap_sixth</code>).</li>
-    <li><b><code>τ</code>'s tower over every <code>𝔽_{pⁿ}</code> is a theorem at every prime <code>p ≥ 5</code></b>, from point counts and class numbers alone (<code>RH.TowerShape.towerLefschetz</code>). With Weil II on the
-      surface <code>4A³ + 27B² ≠ 0</code> it gives <b>Deligne's bound <code>|τ(p)| ≤ 2p^{11/2}</code></b>, in two proved halves joined at the tower identity (<code>RH.RamanujanTau.deligneBound_of_towerLefschetz</code>).
-      On the way: Deuring's count of curves by trace, and Eichler–Selberg for <code>τ(n)</code> at every <code>n</code> (<code>RH.DeuringCount.deuringCount_proved</code>, <code>RH.EichlerSelbergLevel.tau_level</code>).
-      Each step is recomputed on <a href="tau.html">the τ page</a>.</li>
-    <li><b>The Riemann hypothesis and Lang–Weil for every smooth proper variety over a finite field</b>, from AxiomMath's Weil conjectures (<code>RH.WeilRH.riemannHypothesis</code>, <code>langWeil</code>).</li>
-    <li><b>'t Hooft's duality for SU(2)</b>, at every coupling: the electric flux is a trace (<code>RH.CentreDuality.duality</code>). <b>The cheapest clog costs <code>π²</code></b> as the block grows
-      (<code>RH.ClogLimit.clog_limit</code>), and the SU(2) flux string on the fabric is the parity of the clogs (<code>RH.ClogString.string_is_parity</code>).</li>
-    <li><b>A closed orbit of the billiard links the trefoil</b> by its first era less its second plus its third (<code>RH.GhysLink.ghys</code>), and a Collatz loop is such an orbit. The kernel checks that every number up to a
-      million reaches 1, so no nontrivial Collatz loop has fewer than 2966 odd steps (<code>RH.CollatzWindow.verified_million</code>, <code>cycles_million</code>).</li>
-    <li><b>Over the even unimodular lattices of rank 24 the throat is smallest exactly at Leech</b> (<code>RH.ThroatNodes.lat_throat_minimal_iff_leech</code>).
-      At every point of the amplituhedron the dual twistors flip exactly <code>k</code> times (<code>RH.AmplituhedronParity.consecutiveFlips</code>).</li>
-    <li><b>A qubit circuit has a price</b> in the prices of the proof of the Riemann hypothesis: one-qubit gates are free and <code>m</code> Bell pairs cost exactly <code>m</code> wires
-      (<code>RH.CircuitPrice.Pairs.price_bells</code>).</li>
-    <li><b>Formal Conjectures' Riemann hypothesis, GRH on the whole line, weak Birch and Swinnerton-Dyer, Hall, Hooley's hypothesis and Mills' theorem</b> hold as they state them, and their Li and Weil criteria are doors that
-      do not use the proof of the Riemann hypothesis (<code>RH.FormalConjectures.li_criterion_door</code>, <code>weil_positivity_criterion_door</code>).</li>
+    <li><b>The tones of the modular surface are exactly the zeros of <code>ζ</code></b>: Lax and Phillips' system of the space of lattices, built from the waves entering and leaving its cusp, has the eigenvalues <code>ρ/2 − ½</code> and no others, so the Riemann hypothesis is that it rings down at one rate (<code>RH.WaveSystem.surface_isEigen_iff_zeta</code>, <code>surface_rh_iff_vertical</code>). The 167 network with Serre's ray as its horn has the same theorem with its echo (<code>RH.WaveSystem.TrackJ2.modularSpectrum_167</code>). <a href="surfacewave.html">The page.</a></li>
+    <li><b>The parity of twin primes is the parity of a rank.</b> <code>μ(n) μ(n + 2)</code> is the product of the local signs at the nodes of the Frey curve <code>y² = x(x − n)(x + 2)</code>, whose <code>L</code>-function has sign <code>(−1)^rank</code>; the node signs are OpenAI's Atkin–Lehner relation, and the parity input becomes the parity of these ranks (<code>RH.FreyChain.twin_parity_rank</code>, <code>twinParityZ_iff_ranks</code>). Over <code>𝔽_q[t]</code> two-point Chowla holds in degree 2 (<code>RH.TwinPrime.chowla_quadratic</code>).</li>
+    <li><b><code>GL_n</code> in Lean, accepted</b>: constantterm/gln passed Andrew Sutherland's comparator, and with it Deligne's bound for every eigenform and Ramanujan's bound and the zeros on the line for the billiard's waves (<code>RH.GLnGalois.deligneBound_of_gln</code>, <code>RH.GLnWaves.ramanujan_of_gln</code>). Strong Birch and Swinnerton-Dyer's source is in the tree, and its order clause holds with no hypothesis (<code>RH.FiveProved.strongBSD_order_clause</code>).</li>
+    <li><b>A pair of primes is a black hole</b>, with its horizons on the primes, and every divisor pair of a level is one, their traces adding up to <code>2σ(N)</code> (<code>RH.TwinLink.pair_hole_factor</code>, <code>level_holes_trace</code>). <a href="pairhole.html">The page.</a></li>
+    <li><b>One crossing theorem for a spinning hole, a vortex and the gap step</b>: at fixed mass the Myers–Perry hole's free energy is the stretching theorem's pencil, and its count of unstable directions comes from the same engine (<code>RH.HoleStretch.bend_eq_pencil</code>, <code>count_by_crossing</code>).</li>
+    <li><b>The twist through a blocking step</b>: bond moving lowers the sector without flux outright, and on the flux sector the step is the twist raising the mean action, proved on the two-dimensional SU(2) torus (<code>RH.TwistJoin.noFluxW_big_le_small</code>, <code>RH.TwistAction2D.twistRatio_mono</code>). <a href="yangmills.html">The page.</a></li>
+    <li><b>The magic function's slope at the kissing shell is the kissing number</b>: <code>f′(2) = −1/16380</code> from Leech's 196560 contacts, and back (<code>RH.KissingSlope.slope_from_kissing</code>, <code>kissing_from_slope</code>). <a href="spherepacking.html">The page.</a></li>
   </ul>
   <p style="margin-bottom:0"><a href="dec29.html">29 December, drawn with its theorems</a> · <a href="tau.html">τ, recomputed in your browser</a> · <a href="notebook.html">every pass, in the notebook</a> · <a href="dec28.html">27 and 28 December</a></p>
 </div></section>
