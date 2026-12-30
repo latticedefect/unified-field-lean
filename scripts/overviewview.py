@@ -388,7 +388,7 @@ code{font-family:var(--mono);font-size:12px} .ok{color:#2f7d4f} .bad{color:var(-
 h3{font-size:16px;font-weight:650;margin:26px 0 8px} p.pr{max-width:900px;margin:0 0 10px;color:var(--muted)}
 .tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 12px}
 table.stands{border-collapse:collapse;width:100%;font-size:14px} table.stands th,table.stands td{text-align:left;vertical-align:top;padding:8px 12px;border-top:1px solid var(--line)}
-table.stands tr:first-child th{border-top:0;font-size:12.5px;color:var(--muted);font-weight:600} table.stands td:first-child{width:54%} table.stands td:last-child{white-space:nowrap} table.stands code{overflow-wrap:anywhere}
+table.stands tr:first-child th{border-top:0;font-size:12.5px;color:var(--muted);font-weight:600} table.stands td:first-child{width:50%} table.stands td:nth-child(2){width:33%} table.stands code{overflow-wrap:anywhere}
 .pgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;margin:0 0 8px}
 a.pg{display:block;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px 12px;text-decoration:none} a.pg:hover,a.pg:focus-visible{border-color:var(--accent);text-decoration:none}
 a.pg b{font-weight:600} a.pg .vk{display:inline-block;margin-left:8px;padding:0 7px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:18px;vertical-align:1px} a.pg .ln2{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--muted)} a.pg .ln2 b{color:var(--ink)}
