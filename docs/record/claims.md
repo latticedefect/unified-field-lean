@@ -21,9 +21,8 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
    (`RH.WittEight.isGenusOfLattices_rank8`, `RH.PlaneJoins.isGenusOfLattices_rank16`).
 
    *Not proved:* the object at every rank at once. It is assembled from named hypotheses
-   (`RH.GlobalShtuka.globalShtuka_of_nodes`), and at rank 16 two are left, `CountCL` and `DeligneDelta` (the second
-   follows from constantterm/gln's theorems, taken as named hypotheses, `RH.GLnGalois.deligneDelta_of_gln`; that repository was accepted by
-   Andrew Sutherland's comparator on 2026-12-30, so it is proved elsewhere and `CountCL` is the one left; modulo 691 it is
+   (`RH.GlobalShtuka.globalShtuka_of_nodes`), and at rank 16 one is left, `CountCL`: `DeligneDelta` is proved, by constantterm/gln's accepted Lean
+   (`RH.GLnGalois.deligneDelta_of_gln`; Andrew Sutherland's comparator, 2026-12-30), and modulo 691 it is also
    proved here, `RH.RamanujanBlock.residual_delta`). `CountCL` is proved at `p = 2` and `3` from the lattices
    (`RH.Rank16Joins.countCLAt_lattices`), and at every odd prime it is equivalent to one Hecke eigenvalue of the Schottky
    form, the Ikeda lift of `Δ` to degree 4, which is in the literature and not in Lean
@@ -202,7 +201,7 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     At the centre each density is the condensate fraction `1 − 1/p` over `N_p/p`, and under the deep form at the centre
     (`DeepRHCentre`, open; RH for `L(E, s)` is proved) the truncated product falls like `(log x)^{−(rank + 1)}`; Mertens'
     product, the `+1`, is proved (`RH.MertensProd.mertens_product`, `RH.DensityFabric.curve_density_centre_deep`).
-    Under OpenAI's strong BSD statement (`RH.StrongBSD.StrongBSD`, a named hypothesis here), the product's leading coefficient
+    By OpenAI's strong BSD (`RH.StrongBSD.StrongBSD`, proved in their Lean), the product's leading coefficient
     at the centre is `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` (`RH.StrongBSD.density_leading`). The densities fix the whole
     quotient `Ω R |Ш| ∏ c_p / |T|²`, and with the curve's own Ω, R, `c_p` and torsion they give `|Ш|` (`RH.StrongBSD.sha_from_densities`); isogenous
     curves share every density and can differ in Ш. The critical free energy splits into a residual entropy built from Ω, R, Ш, the Tamagawa

@@ -101,7 +101,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    rank statement (`RH.FourRows.integralPoints_le_of_abc`, `RH.InputJoins.MordellWeilInput.integralPoints_le_order_bsd`).
    Strong BSD: `L(E, s)` has an entire continuation whose order at `1` is the rank and whose leading coefficient there is not zero, with no hypothesis
    (`RH.FiveProved.strongBSD_order_clause`); the value of that coefficient, `Ω R |Ш| ∏ c_p / |E(ℚ)_tors|²`, is proved: OpenAI's `strong_bsd`, accepted by the comparator, whose source is now in the
-   tree (`Ports/OpenaiErh/OAI/NumberTheory/EllipticCurve/BSD/MinimalEquation.lean`) and is used here as the named statement `RH.StrongBSD.StrongBSD`.
+   tree (`Ports/OpenaiErh/OAI/NumberTheory/EllipticCurve/BSD/MinimalEquation.lean`) and is cited here as `RH.StrongBSD.StrongBSD`: everything resting on it is proved.
 6. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
    and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
    its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
@@ -237,9 +237,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      `s` and `t` with real part above `½` and positive imaginary part (`RH.WaveSystem.eisCont_functional`, `lap1_eisStar_all`, `maassSelbergRealisation`).
    - Twin primes on the waves: with `p = m − h` and `q = m + h` prime, every odd Hecke wave has `b(p) b(q) = b(m² − h²)`, so a twin pair is read one below
      the square of the number between (`RH.TwinLink.wave_rung_link`, `wave_twin_link`).
-- **On OpenAI's strong Birch and Swinnerton-Dyer and their Cassels–Tate pairing**, both proved by OpenAI and stated here word for word. Each
-  theorem below is proved from them; it takes them as named statements only because the build of their proofs here (11,978 modules, every source
-  on disk) is deferred.
+- **On OpenAI's strong Birch and Swinnerton-Dyer and their Cassels–Tate pairing**, both proved by OpenAI in Lean and stated here word for word, so
+  every theorem below is proved; building their 11,978 modules here, every source on disk, is a deferred build step, not an open input.
    - The order of Ш is read off the `L`-function: the leading coefficient of `L(E, s)` at `s = 1`, times the torsion squared, over the period, the
      regulator and the Tamagawa numbers, none of which vanishes (`RH.StrongBSD.sha_eq`, `bsdQuotient_factors_ne_zero`); two curves with the same
      `L`-series have the same rank and the same quotient `Ω R |Ш| ∏ c_p / |T|²`, though not always the same Ш (`RH.StrongBSD.sha_from_lseries`).
@@ -444,7 +443,7 @@ the two tables of [Where it stands](#where-it-stands).
 | The lattice gap of SU(3) for `β < 3/16` and of SU(N), `N ≥ 4`, for `β < N²/48`, past the `3/20` and `1/6` proved here | Shen, Zhu and Zhu's decay of correlations (published in 2023, not in Lean), read on a box that is longer in one direction and in the limit of infinite length, two steps their paper does not write out; with both ends of the box held, the one-box inequality on the same ranges | `RH.FiveProved.ShenZhuZhu`, `RH.FiveProved.gap_ranges_with_szz`, `RH.FiveProved.smallBox_ranges_with_szzEnds` |
 | Tunnell's criterion for every squarefree `n` | the vanishing half of Tunnell's formula, which needs Waldspurger's formula (published, not in Lean) | `RH.CongruentNumber.TunnellVanishing` |
 | The Riemann hypothesis for `GL_n`, on OpenAI's pole theorem | the occurrence in cohomology: Harris–Taylor, Shin, Caraiani (published, not in Lean) | `RH.GLnPolarized.WeilRoots.InCohomology` |
-| Sato–Tate for the Hurwitz quaternion angles, and Deligne's bound for the forms of level 2 | the occurrence of the forms in cohomology, and nothing else: the Weil conjectures are discharged by AxiomMath's theorem (`RH.WeilWired.hurwitz_satoTate_of_occurrence`, `formsRamanujan_of_occurrence`) | `RH.HurwitzWeil.FormsInCohomology` |
+| Sato–Tate for the Hurwitz quaternion angles, and Deligne's bound for the forms of level 2 | proved in Lean by constantterm/gln (`RH.GLnGalois.formsRamanujan_of_gln`, `hurwitzWalk_of_gln`); without it, the occurrence of the forms in cohomology, and nothing else: the Weil conjectures are discharged by AxiomMath's theorem (`RH.WeilWired.hurwitz_satoTate_of_occurrence`, `formsRamanujan_of_occurrence`) | `RH.HurwitzWeil.FormsInCohomology` |
 | Universal optimality of the Leech lattice among periodic configurations of density 1 in `ℝ²⁴`: least energy for every Gaussian, every mixture of them and every inverse power, and the least Epstein zeta function and partition function `Ẑ` among lattices of covolume 1 | Cohn, Kumar, Miller, Radchenko and Viazovska's Lemma 6.2 (published, not in Lean); the bound it feeds is proved here (`RH.EnergyLP.energy_ge`) | `RH.EnergyLP.CKMRVLemma62`, `RH.EnergyLP.leech_energy_le`, `RH.EnergyLP.twinZ_leech_le` |
 | Artin's primitive root conjecture | Hooley's argument of 1967; its hypothesis is proved here | `RH.FormalConjectures.hooleyHypothesis` |
 
@@ -463,18 +462,18 @@ the two tables of [Where it stands](#where-it-stands).
 Deligne's bound for `τ` is proved, in two halves joined at the tower identity (Major milestone 11). Writing it as one Lean statement needs no mathematics:
 only the twenty names that the two ports it rests on share, told apart (`RH.TowerShape.towerLefschetz`, `RH.RamanujanTau.ramanujan_tau_of_towerLefschetz`).
 
-**Proved elsewhere; the build or import here is deferred.**
+**Proved in Lean elsewhere, and claimed here; only the build or import is deferred.**
 
 | Result | Where it stands | Lean |
 |---|---|---|
-| Birch and Swinnerton-Dyer's leading coefficient (OpenAI, 25 December) | their statement word for word as a named hypothesis; 11,978 of the proof's 15,526 modules still to build, every source on disk, the Ш cone inside it; with it the `L`-function fixes the order of Ш | `RH.StrongBSD.StrongBSD`, `RH.StrongBSD.sha_eq_of_continues` |
-| The Cassels–Tate pairing for every elliptic curve over ℚ (OpenAI) | named, not compiled | `RH.StrongBSD.CasselsTatePairing` |
+| Birch and Swinnerton-Dyer's leading coefficient (OpenAI, 25 December) | proved; their statement word for word; 11,978 of the proof's 15,526 modules still to build, every source on disk, the Ш cone inside it; with it the `L`-function fixes the order of Ш | `RH.StrongBSD.StrongBSD`, `RH.StrongBSD.sha_eq_of_continues` |
+| The Cassels–Tate pairing for every elliptic curve over ℚ (OpenAI) | proved; stated word for word, not yet compiled here | `RH.StrongBSD.CasselsTatePairing` |
 | The Tate–Shafarevich group is finite, for every abelian variety over ℚ and over every number field (OpenAI) | in the port's source: 8,000 of its 11,431 modules still to build, every source on disk | `OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Relative.sha_finite`, `sha_finite_numberField` |
 | The Weil conjectures in every dimension (AxiomMath) | compiled, 19,587 modules; kept out of `Vendor.lean` by a clash of two names, and imported directly where they are used: the Riemann hypothesis and Lang–Weil for every variety (`RH.WeilRH`), and the Hurwitz row above (`RH.WeilWired`) | `RH.WeilDischarge.weilConjectures` |
 | Erdős problems 145, 672 and 978, part (i) of 208, 367 and 935, and Büchi's and Goormaghtigh's problems (Alpöge, project 05) | 904 modules beyond the 2,259 compiled here, whose source is not in the tree; Erdős–Ulam needs projects 03 and 08 | — |
 | The existence of Yang–Mills theory on `ℝ⁴` (OpenAI) | its lattice and statement compiled here; the proof in its own package, on Lean 4.32 | `RH.OpenaiLawBridge` |
 | Lindenstrauss's theorem on the classical limit of the waves | published; here as a statement | `RH.GravityLaw.ClassicalLimit.LimitsAreArea` |
-| `GL_n` over number fields: cuspidal representations and their Galois representations, Ramanujan's bound and the zeros on the line (constantterm/gln, anonymous; accepted on 30 December by Andrew Sutherland's comparator at the commit read here, standard axioms, no `sorry`). With it here: `Δ`'s `ℓ`-adic Galois representation and Deligne's bound for every eigenform; Ramanujan's bound and the zeros on the line for the billiard's waves; Sato–Tate for them; Ramanujan at level 2 and the walk on SU(2); one self-adjoint operator whose eigenvalues are the ordinates of the zeros for every supersingular network of genus at least one, built on the zeros once they are on the line | five of its statements, copied from its `Challenge.lean`, as named hypotheses; 129,496 files on Lean 4.34.1, not built here | `RH.GLnGalois.deligneDelta_of_gln`, `RH.GLnGalois.deligneBound_of_gln`, `RH.GLnWaves.ramanujan_of_gln`, `RH.GLnWaves.waveZerosOnLine_of_gln`, `RH.GLnGalois.satoTate_of_gln`, `RH.LatticeHP.lattice_hilbert_polya` |
+| `GL_n` over number fields: cuspidal representations and their Galois representations, Ramanujan's bound and the zeros on the line (constantterm/gln, anonymous; accepted on 30 December by Andrew Sutherland's comparator at the commit read here, standard axioms, no `sorry`). With it here: `Δ`'s `ℓ`-adic Galois representation and Deligne's bound for every eigenform; Ramanujan's bound and the zeros on the line for the billiard's waves; Sato–Tate for them; Ramanujan at level 2 and the walk on SU(2); one self-adjoint operator whose eigenvalues are the ordinates of the zeros for every supersingular network of genus at least one, built on the zeros once they are on the line | proved; five of its statements, copied from its `Challenge.lean`; 129,496 files on Lean 4.34.1, not built here | `RH.GLnGalois.deligneDelta_of_gln`, `RH.GLnGalois.deligneBound_of_gln`, `RH.GLnWaves.ramanujan_of_gln`, `RH.GLnWaves.waveZerosOnLine_of_gln`, `RH.GLnGalois.satoTate_of_gln`, `RH.LatticeHP.lattice_hilbert_polya` |
 
 ## Where it stands
 

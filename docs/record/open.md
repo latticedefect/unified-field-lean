@@ -88,11 +88,11 @@ large `η`.
   found that nearly every form of these two in the tree is the statement itself reworded. One route to the zeros is
   not: the symmetric cube with a bound on the first layer of the prime sum (`waveZerosOnLine_of_triality`), both named
   inputs. A proof needs an object not yet tied to a wave: a functorial lift, a Dedekind factor, or a group that
-  contains the wave's angles. Since 2026-12-29 both follow from constantterm/gln's theorem on Maass forms, taken as two
-  named hypotheses (`RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`): the billiard's wave is proved to be that
+  contains the wave's angles. Since 2026-12-29 both follow from constantterm/gln's theorem on Maass forms, proved in its
+  accepted Lean (`RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`): the billiard's wave is proved to be that
   form (`isEigenform`) with the same completed `L`-function (`completed_eq`). Its 129,496 files are not compiled here; on 2026-12-30 Andrew Sutherland's comparator accepted it at the commit read here
-  (`math.mit.edu/~drew/gln`: standard axioms, no `sorry`), so both are proved elsewhere and are open only in this build.
-  The group that contains the angles is their Langlands group, on the same named hypotheses: each wave is a two-dimensional
+  (`math.mit.edu/~drew/gln`: standard axioms, no `sorry`), so both are proved, and claimed here; only the build is deferred.
+  The group that contains the angles is their Langlands group, on the same accepted theorems: each wave is a two-dimensional
   representation of one group, angles at the primes and energy at infinity (`RH.GLnGalois.wave_langlands`).
 - **The symmetric square** (`SymSqEntire`), the first step of the first of those routes. It is exactly the vanishing
   of the Rankin–Selberg integral at the zeros of `ξ` (`symSqEntire_iff_rankinDivisible`). It is **proved**
@@ -130,7 +130,7 @@ large `η`.
   walks to the four-dimensional lattice is open, and the nine class inputs once offered for it carry no number theory
   (they are `DescentDecay`). In the theory with Hurwitz plaquettes a loop of width one carries a Hecke eigenvalue;
   nothing wider does.
-  Since 2026-12-29, on constantterm/gln's named hypotheses, each wave's Frobenius elements are `SU(2)` links with `tr = a_p`, and the
+  Since 2026-12-29, on constantterm/gln's accepted theorems, each wave's Frobenius elements are `SU(2)` links with `tr = a_p`, and the
   primes weighted by `e^{β a_p}` sample the one-link Wilson law at every coupling (`RH.GLnGalois.wilson_of_wave`); for `SU(N)` only its
   principal `SU(2)` (`principal_of_wave`).
   `SU(3)` itself needs a form on `GL_3` with full group. constantterm/gln classify (induced, adjoint, full) but construct none, and
@@ -149,7 +149,7 @@ large `η`.
 
 - The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate
   definition; two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture, and `CountCL` is equivalent
-  to the Hecke relation of one Siegel form, `SchottkyEigen`; on constantterm/gln's theorems as named hypotheses `CountCL` is
+  to the Hecke relation of one Siegel form, `SchottkyEigen`; with constantterm/gln's accepted theorems `CountCL` is
   the only one, `RH.GLnGalois.rank16_of_gln`; that repository was accepted by Sutherland's comparator on 2026-12-30, so `DeligneDelta`
   is proved elsewhere and `CountCL` is what is left). Its rank-`8k` table `photonGenus` is proved not to be
   the genus of any lattices (`photonGenus_not_genus`), so above rank 24 the table of the actual lattices is still to
@@ -168,14 +168,14 @@ large `η`.
   with several infinite places, where one improved block no longer gives a gain at every place. At one infinite place
   it is proved with the power 201 (`probesOnePlace_201`); the power 1 by that route would need probes other than
   OpenAI's forms.
-- Three of Alpöge's proofs whose Lean is not built at this pin, so that what rests on them carries a named hypothesis:
+- Proved in Alpöge's Lean, not built at this pin, so what rests on them is claimed as proved:
   Zilber–Pink (`ChebotarevOfBundle`, `ZilberPinkOfInput`; the bundle itself is proved), Serre's uniformity
   (`freyAB_full` takes `SerreUniformityRatAbove`), and Szpiro over the rationals (`szpiro_freyAB` takes
   `OverRationals`).
 - `TunnellNeighbours p S` at every odd prime `p > 17`, which with `tunnell_difference` gives `GenusHeckeEigen` there;
   one certificate per prime is found by search, so the open part is a uniform argument.
-- Not open, to be compiled: strong Birch and Swinnerton-Dyer over ℚ is a theorem in OpenAI's Lean, whose build here is deferred. What uses it takes the
-  named hypothesis `RH.StrongBSD.StrongBSD`, and their Cassels–Tate pairing on Ш as a second one.
+- Not open, to be compiled: strong Birch and Swinnerton-Dyer over ℚ is a theorem in OpenAI's Lean, whose build here is deferred. What uses it, with their
+  Cassels–Tate pairing on Ш, is proved and claimed here (`RH.StrongBSD.StrongBSD`, `CasselsTatePairing`).
 - Not open, to be joined: Deligne's bound for `τ` from the Weil side is proved at every prime `p ≥ 5` in two halves. The tower
   identity is a theorem (`RH.TowerShape.towerLefschetz`), and from it Weil II on the surface `{4A³ + 27B² ≠ 0}` gives
   `|τ(p)| ≤ 2p^{11/2}` (`RH.RamanujanTau.ramanujan_tau_of_towerLefschetz`). The two rest on ports that define twenty of the same

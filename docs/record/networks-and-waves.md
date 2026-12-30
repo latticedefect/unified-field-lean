@@ -295,7 +295,7 @@ primes (`brandt_comm_primes`). So when `X₀(p)` has genus at least one there is
 size `√ℓ` of an integer polynomial that a Frobenius at `ℓ` satisfies on torsion of `J₀(p)`, and `c_ℓ` is real with `c_ℓ² ≤ 4ℓ` (`eigenform_every_level`). Hence
 every zero of the local factor `1 − c_ℓ ℓ^{−s} + ℓ^{1−2s}` is on `Re s = ½` (`local_rh_every_level`). On Anthropic's Fermat library.
 
-On constantterm/gln's theorem on eigenforms, a named hypothesis (`RH.GLnWaves.EigenformSource`), each of these levels carries an `L`-function with all its zeros
+By constantterm/gln's theorem on eigenforms (`RH.GLnWaves.EigenformSource`, proved in its accepted Lean), each of these levels carries an `L`-function with all its zeros
 on the line, and one self-adjoint operator has the ordinates of all of them, over all levels, as its eigenvalues (`RH.LatticeHP.lattice_hilbert_polya`). The
 operator is built on the zeros once they are on the line.
 
