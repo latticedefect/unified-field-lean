@@ -2,6 +2,7 @@ import Vendor.Whole.Dec30.WindowAverage.CurvedPhase
 import Vendor.Whole.Dec30.WindowAverage.WickWindow
 import Vendor.Whole.Dec30.WindowAverage.FrobeniusWindow
 import Vendor.Whole.Dec30.WindowAverage.Tilt
+import Vendor.Whole.Dec30.WindowAverage.TiltFrobenius
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/WindowAverage/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -41,3 +42,10 @@ import Vendor.Whole.Dec30.WindowAverage.Tilt
 #print axioms RH.WindowAverage.tilt_average
 #print axioms RH.WindowAverage.shifted_centre
 #print axioms RH.WindowAverage.tilt_first_order
+#print axioms RH.WindowAverage.mem_interior_gauss
+#print axioms RH.WindowAverage.two_cos_cexp
+#print axioms RH.WindowAverage.untilted_locked
+#print axioms RH.WindowAverage.tilted_locked
+#print axioms RH.WindowAverage.tilt_turns_clock
+#print axioms RH.WindowAverage.tilt_free
+#print axioms RH.WindowAverage.tilted_wide
