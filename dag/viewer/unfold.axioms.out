@@ -3,10 +3,13 @@
 -- module Vendor/Whole/Dec27/DoublingLadder/Ladder.lean a91029222f9183c6
 -- module Vendor/Whole/Dec27/DoublingLadder/Shells.lean 99ed1076dd23358e
 -- module Vendor/Whole/Dec27/DoublingLadder/Step.lean 5c6c6612d7770b51
+-- module Vendor/Whole/Dec29/DimensionVelocity/DeligneMoments.lean 6161f21d02e97a6c
+-- module Vendor/Whole/Dec29/DimensionVelocity/Eighth.lean 2f174630b3c4ed41
 -- module Vendor/Whole/Dec29/DimensionVelocity/LehmerDesigns.lean e97193d05105974a
 -- module Vendor/Whole/Dec29/DimensionVelocity/Ramanujan.lean 1ade2e32f646ac6c
 -- module Vendor/Whole/Dec29/DimensionVelocity/Rungs.lean 695a97a47db3cfa3
 -- module Vendor/Whole/Dec29/DimensionVelocity/Shells.lean e1223705baea5b0e
+-- module Vendor/Whole/Dec29/DimensionVelocity/Sixth.lean 6f8992620c164c28
 -- module Vendor/Whole/Dec29/DimensionVelocity/Spread.lean fa6700c612207554
 'RH.DoublingLadder.flipJ_flipJ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DoublingLadder.dbl_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -18,16 +21,21 @@
 'RH.DimensionVelocity.golden_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.triality_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.triality_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.hexagon_round4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.hurwitz_round4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connect.E8Fold.golden_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SheetSwap.seven_swaps_exps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.doppler_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.doppler_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.doppler_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.DimensionVelocity.unit_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.typical_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.mean_departure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.ratio_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.ramanujan_iff_view' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.e8Shell_isDesign_eleven_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.lehmerTau_iff_no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 19974 MB, largest Lean process 10466 MB, 9 s compiling, done
+'RH.DimensionVelocity.mean_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.mean_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.mean_eight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 11397 MB, largest Lean process 6466 MB, 5 s compiling, done
