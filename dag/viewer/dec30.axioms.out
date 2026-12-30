@@ -5,6 +5,8 @@
 -- module Vendor/Whole/Dec30/BrandtCommute/EveryLevel.lean 5e3e9acc652235cf
 -- module Vendor/Whole/Dec30/BrandtCommute/HeckeField.lean 02160563e22c1b09
 -- module Vendor/Whole/Dec30/BrandtCommute/LocalRH.lean 32948db64ead3bbb
+-- module Vendor/Whole/Dec30/FibSquares/FibSquares.lean 3f5b54a693efd6a7
+-- module Vendor/Whole/Dec30/FibSquares/RungFive.lean f1fdf6982a811c73
 -- module Vendor/Whole/Dec30/GoldenLadder/EverySplit.lean 1d66c6c267f5a2f7
 -- module Vendor/Whole/Dec30/GoldenLadder/InertTwo.lean 7486c2387828a04f
 -- module Vendor/Whole/Dec30/GoldenLadder/OddRungs.lean 410135e8c8789b6a
@@ -27,12 +29,16 @@
 -- module Vendor/Whole/Dec30/SwapGrowth/BlockStep.lean 9a599474a5e65913
 -- module Vendor/Whole/Dec30/SwapGrowth/SwapGrowth.lean d76c2a93863a2559
 -- module Vendor/Whole/Dec30/SwapGrowth/Window.lean 4e82f6e6cb2d350b
+-- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean 61f99df4be12f66e
 -- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 974f2b9711c2c7a7
 -- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean 0d20dc322cacac51
 -- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean febb709e28c94367
+-- module Vendor/Whole/Dec30/TwinLink/EveryPrimeTwin.lean 61432dec1ba5c386
 -- module Vendor/Whole/Dec30/TwinLink/NormPi.lean 02ec12f12994e492
 -- module Vendor/Whole/Dec30/TwinLink/OneChain.lean 3268394455d7ceaf
 -- module Vendor/Whole/Dec30/TwinLink/PentagramTurn.lean 37e2aec75b4fe239
+-- module Vendor/Whole/Dec30/TwinLink/Rungs.lean 5324c733de758548
+-- module Vendor/Whole/Dec30/TwinLink/SixthShell.lean 41216ec18d7c0435
 -- module Vendor/Whole/Dec30/TwinLink/ThinRhomb.lean 2e684620ee02d93c
 -- module Vendor/Whole/Dec30/TwinLink/TwinSquare.lean 3cf4a441c36a4c00
 -- module Vendor/Whole/Dec30/TwinPrime/CubicCharacter.lean c82a33f9fe2221a4
@@ -136,3 +142,13 @@
 'RH.WaveSystem.TrackA.integral_eisStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackC1.lap1_eisCont' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackC2.maassSelbergRealisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FibSquares.fib_isSquare_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FibSquares.fib_rung_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.wave_rung_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.rung_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.middle_is_light_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_has_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.mass_of_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.colouring_no_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_square_fib_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.rung_twin_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

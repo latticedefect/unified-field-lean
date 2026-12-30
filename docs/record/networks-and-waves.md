@@ -319,7 +319,7 @@ Built from the sum over the lattice and continued to the plane. `E(z, s) = φ(s)
 `E* = Λ(2s)E` is `Λ(2s) y^s + Λ(2s − 1) y^{1−s}` (`RH.WaveSystem.TrackA.integral_eisStar_eq`). In the cusp the rest is at most `C √y e^{−2πy}`, uniformly in `x`
 and in vertical strips of `s` (`cusp_bound`). The truncated series have the Maass–Selberg kernel as their inner products at every height `T ≥ 1`, for `s`, `t` with
 real part above `½` and positive imaginary part (`RH.WaveSystem.TrackC2.inner_truncEis`), so the Maass–Selberg inequality on the line holds with no hypothesis
-(`ms_line_nonneg`).
+(`ms_line_nonneg`), and the scattering function obeys `|φ(s)| ≤ 1 + (2 Re s − 1)/|Im s|` for `Re s > ½`, `Im s ≠ 0` (`RH.WaveSystem.norm_phi_le`).
 
 Open: the point `s = ½`, the Eisenstein transform, and Lax and Phillips' wave group on this surface.
 

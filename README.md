@@ -126,7 +126,13 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      `−y²(∂ₓ² + ∂ᵧ²)E = s(1 − s)E`, and the constant term of `Λ(2s)E` is `Λ(2s) y^s + Λ(2s − 1) y^{1−s}`, at every `s ∉ {0, ½, 1}`; and the Maass–Selberg
      relation for the truncated series, at every height `T ≥ 1`, for `s` and `t` with real part above `½` and positive imaginary part
      (`RH.WaveSystem.eisCont_functional`, `RH.WaveSystem.TrackC1.lap1_eisCont`, `RH.WaveSystem.TrackA.integral_eisStar_eq`,
-     `RH.WaveSystem.TrackC2.inner_truncEis`, `maassSelbergRealisation`).
+     `RH.WaveSystem.TrackC2.inner_truncEis`, `maassSelbergRealisation`). From that relation, `|φ(s)| ≤ 1 + (2 Re s − 1)/|Im s|` for `Re s > ½` and
+     `Im s ≠ 0`, with nothing assumed about `1/ζ` near its edge (`RH.WaveSystem.norm_phi_le`).
+   - Pairs of primes on the waves. Primes `p = m − h` and `q = m + h` stand `h²` below the square of their middle, and every odd Hecke wave's normalised
+     coefficients satisfy `b(p) b(q) = b(m² − h²)`. The phase `4π√(pq)` of the first term of Kuznetsov's formula lies within `πh⁴/m³` below
+     `4πm − 2πh²/m` when `2h ≤ m`, and the turn between the two is `log(q/p) = 2 arsinh(h/√(pq))`. The middle is a value `p^σ + p^{1−σ}` with
+     `0 ≤ σ ≤ 1` exactly for twins (`RH.TwinLink.wave_rung_link`, `rung_phase`, `clock_turn`, `middle_is_light_iff`). How strongly the waves tie such a pair on
+     average is computed on the LMFDB's waves and not proved.
 5. **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
    (`RH.DensityFunctional.sign_eq_neg_one_pow_rank`); `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite (`curveL_one_ne_zero_iff_finite`); Szpiro's and
    Hall's conjectures and Lang's lower bound for the height, from abc and Alpöge's implications (`RH.FourRows.szpiro_of_abc`, `hall_of_abc`,
@@ -221,6 +227,13 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      `p ≡ ±2 mod 5` (`RH.GoldenLadder.split_count`, `RH.IcosianPrimes.inert_count`). In `E₈`, for `m` odd and the Lucas number `L_m = 2^a n` with `a ≤ 2`
      and `n` odd and squarefree, the shell of squared length `2F_{2m}` has `120 (1 + ⋯ + 4^a) ∏_{p ∣ n} (p + 1)²` vectors whose Galois conjugate, as an
      icosian, has squared length below `1/φ` (`RH.GoldenLadder.odd_rung`): 17,280 at `m = 5`.
+     At `p ≡ ±1 mod 5` the count `120 (p + 1)²` is `120 (p (p + 2) + 1)`, so for a twin pair it is `120` times the square between the two, and every twin pair
+     after `(5, 7)` has a member that is `±1 mod 5` (`RH.TwinLink.twin_square_counts`, `twin_has_split`).
+   - Cohn's theorem of 1964: the only square Fibonacci numbers are 0, 1 and 144, at every index; the only square Lucas numbers are 1 and 4, and the only
+     ones that are twice a square are 2 and 18 (`RH.FibSquares.fib_isSquare_iff`, `lucas_isSquare_iff`, `lucas_two_mul_sq_iff`). So for `m` odd and `L_m` odd
+     and squarefree, the count above divided by 120 is a Fibonacci number only at `m = 1` and at `m = 5`, where it is 144 (`fib_rung_iff`).
+     For twin primes `p (p + 2) + 1` is a Fibonacci number only at `(11, 13)`, so `144 = F(12)` is at once the count on that rung and the shell of the next
+     one, and no other twin pair does this (`RH.TwinLink.twin_square_fib_iff`, `rung_twin_square_iff`).
    - Hermite's bounds in dimensions 8 and 24, and who reaches them: every lattice in `ℝ⁸` has a vector `v ≠ 0` with `|v|⁸ ≤ 16 · covol`, every lattice in
      `ℝ²⁴` one with `|v|²⁴ ≤ 2²⁴ · covol`; at covolume 1 every nonzero vector has length at least `√2` only in `E₈`, and at least `2` only in the Leech
      lattice, up to isometry. The centres of every periodic packing of the best density in `ℝ²⁴` are one translate of a rotated, scaled Leech lattice. On
@@ -338,8 +351,22 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - on the golden plane of the 15-class network at 167, where the step at 2 has the eigenvalues `1/φ` and `−φ`, the plane times a spin carries Dirac's
      matrices; every real matrix that commutes with the step acts there as `a + bγ⁵`, so none joins the two chiralities, and the same step split by a
      colouring of the classes is a quarter turn that does (`RH.ThesisDirac.gold_eq`, `hecke_on_hands`, `colour_turns`);
+   - weighted by a field on the 15 classes, the step at 2 has on that plane a part along Dirac's mass term: the field's mean on one pair of classes that
+     Frobenius exchanges less its mean on the other, over `2√5`. For the thesis's three colours it is `−1/(2√5)`, `1/(4√5)` and `1/(4√5)`, which cancel; and
+     a proper three-colouring gives every colour none exactly when the classes 4 and 7 share a colour and 6 and 8 share a colour
+     (`RH.ThesisDirac.mass_of_field`, `three_cancel`, `colouring_no_mass`);
    - on the rung `D = 4s > 2` of the fold ladder the boost share `1 − 1/(2s)` of the Kerr hole passes `½` exactly at `s = 1`, where the anti-de Sitter hole
      becomes the stable phase and the Polyakov loop's mass squared turns negative (`RH.HalfBoost.threshold_s`);
+   - on the same rungs that mass squared is `2√(4s − 1)(1 − s)`: for `s ≥ ¼` it is largest exactly at `s = ½`, and the confined phase is a well exactly while
+     `s < 1` (`RH.ConfinedPeak.closed_form`, `peak`, `confined_until`);
+   - the pentagon's turn, the pentagram's turn and 11: `|2 + e^{2πi/5}|² = 3 + 2φ`, `|2 + e^{4πi/5}|² = 5 − 2φ`, and the product is 11. Each step is a unit
+     edge and then a diagonal of Penrose's thick or thin rhomb. The icosians of squared length 11, a pentagon step times a pentagram step times a unit, number
+     `120 · 12 · 12 = 17,280`; and the areas of the two rhombs are an eigenvector of the tiling's count rule, so inflation is a stretch by `φ`
+     (`RH.TwinLink.turns_eleven`, `thin_rhomb_144`, `inflated_area`, `RH.SeedShell.norm_eleven_ncard`);
+   - free theories whose charges form a lattice of covolume 1, with `Δ = |x|²/2`: for `c = 4` some charged state has `Δ ≤ 1`, and all have `Δ ≥ 1` exactly for
+     `E₈`; for `c = 12` some has `Δ ≤ 2`, and all have `Δ ≥ 2` exactly for Leech, both up to isometry. The one on `E₈` has `240 σ₃(n)` states at `Δ = n`, and
+     its partition function less 1 has the Mellin transform `π^{−w} Γ(w) · 240 · 2^{−w} ζ(w) ζ(w − 3)` in the inverse temperature, for `Re w > 4`
+     (`RH.HermiteJoin.twin_gap_four`, `twin_extremal_four`, `twin_gap_twelve`, `twin_extremal_twelve`, `e8_spectrum`, `twinZ_e8_mellin_zeta`);
    - the price of a qubit circuit, in the prices of the proof of the Riemann hypothesis: one-qubit gates are free, a two-qubit gate costs at most one
      wire, and `m` disjoint Bell pairs cost exactly `m` wires (`RH.CircuitPrice.price_layer_le`, `price_two_le`, `RH.CircuitPrice.Pairs.price_bells`);
    - OpenAI's and Alpöge's proofs charge the same price: the width of OpenAI's flat tensors is Alpöge's `w844658` (`RH.PictureJoins.width_eq_w844658`);
@@ -376,6 +403,7 @@ the two tables of [Where it stands](#where-it-stands).
 | Tunnell's criterion for every squarefree `n` | the vanishing half of Tunnell's formula, which needs Waldspurger's formula (published, not in Lean) | `RH.CongruentNumber.TunnellVanishing` |
 | The Riemann hypothesis for `GL_n`, on OpenAI's pole theorem | the occurrence in cohomology: Harris–Taylor, Shin, Caraiani (published, not in Lean) | `RH.GLnPolarized.WeilRoots.InCohomology` |
 | Sato–Tate for the Hurwitz quaternion angles, and Deligne's bound for the forms of level 2 | the occurrence of the forms in cohomology, and nothing else: the Weil conjectures are discharged by AxiomMath's theorem (`RH.WeilWired.hurwitz_satoTate_of_occurrence`, `formsRamanujan_of_occurrence`) | `RH.HurwitzWeil.FormsInCohomology` |
+| One self-adjoint operator whose eigenvalues are the ordinates of the zeros of an `L`-function for every supersingular network of genus at least one, over all prime levels together | constantterm/gln's theorem on eigenforms, a named hypothesis; the operator is built on the zeros once they are on the line, not from the networks alone | `RH.LatticeHP.lattice_hilbert_polya`, on `RH.GLnWaves.EigenformSource` |
 | Artin's primitive root conjecture | Hooley's argument of 1967; its hypothesis is proved here | `RH.FormalConjectures.hooleyHypothesis` |
 | One shtuka over ℚ at every rank | two inputs at rank 16 | `RH.GluedGenus.CountCL`, `RH.Rank16Holonomy.DeligneDelta` |
 | The value of Mills' constant, `1.3063778838…` | an explicit constant in the square-root error of `θ` | `RH.PrimeErrors.theta_sharp` |
@@ -446,6 +474,7 @@ whose continuum correlations reconstruct to a Wightman theory that is not free (
 | The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four | `RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`, `RH.NiemeierClasses.niemeier` | [record](docs/record/lattices-and-codes.md) |
 | One eigenform for all primes: at every prime level where `X₀(p)` has genus at least one, one vector is an eigenvector of every step of the supersingular network, with eigenvalues in one number field, `c_ℓ² ≤ 4ℓ`, and every zero of its local factors on `Re s = ½` | `RH.BrandtCommute.eigenform_every_level`, `RH.BrandtCommute.local_rh_every_level` | [page](https://latticedefect.github.io/unified-field-lean/cusp.html#one) · [record](docs/record/networks-and-waves.md) |
 | `120 (Nπ + 1)` icosians of reduced norm `π` at every prime `π` of `ℤ[φ]`, and with it the odd rungs of the golden ladder in `E₈` | `RH.IcosianPrimes.every_prime`, `RH.GoldenLadder.odd_rung` | [page](https://latticedefect.github.io/unified-field-lean/dec30.html#seed-s) · [record](docs/record/lattices-and-codes.md) |
+| The only square Fibonacci numbers are 0, 1 and 144 (Cohn's theorem of 1964), and on the golden ladder's odd rungs with a squarefree odd Lucas number the count is `120` times a Fibonacci number only at rungs 1 and 5 | `RH.FibSquares.fib_isSquare_iff`, `RH.FibSquares.fib_rung_iff` | [page](https://latticedefect.github.io/unified-field-lean/dec30.html#seed-s) · [record](docs/record/lattices-and-codes.md) |
 | Hermite's bounds in dimensions 8 and 24, reached only by `E₈` and by the Leech lattice | `RH.HermiteJoin.e8_extremal_iff`, `RH.HermiteJoin.min_two_iff_leech` | on Math Inc's packing proofs · [page](https://latticedefect.github.io/unified-field-lean/codes.html#golay) · [record](docs/record/lattices-and-codes.md) |
 | Dirac's operator as a hop between the 12 neighbours of the face-centred cubic lattice, with one massless electron, gauge symmetry on the links, and his equation in a field as the lattice gets fine | `RH.ThesisDirac.hop_is_dirac`, `RH.ThesisDirac.minimal_coupling` | [page](https://latticedefect.github.io/unified-field-lean/thesis10.html) · [record](docs/record/gravity.md) |
 | A candidate definition of a shtuka over ℚ, met with nothing assumed at ranks 2, 4 and 8 | `RH.CdBalance.AbsShtukaInf`, `RH.HurwitzShtuka.doubling_run` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html) · [record](docs/record/the-step.md) |

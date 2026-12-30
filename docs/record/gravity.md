@@ -346,6 +346,14 @@ turn at order `1/K²` and Kuznetsov's first term at order `1/K` (join 429, `RH.T
 
 **The twin link, start to finish** (join 436, `RH.TwinLink.twin_chain`). A table wave is trapped light; between two primes it weaves by Hecke's relation, and between twin primes it is read one below a square, `b(p) b(p + 2) = b((p + 1)² − 1)`, where `p + 1` is the vacuum at the lower twin. Kuznetsov's formula, the trace formula that trades the waves for Kloosterman sums and Bessel kernels, meets every twin pair with middle `K` at one phase, `−2π/K`, so the link survives the average; on the LMFDB's 2,202 waves it predicts the tilt and the link with no free parameter. The window that makes its sums converge is the clock Wick-rotated: it damps a beam at `log p` by `exp(−H² log² p/2)`, the twin turn at order `1/K²`, and, tilted by the waves' own density, Kuznetsov's first term at order `1/K`. At `(11, 13)` the vacuum `K = 12` is also the number of steps of shell 55 over each prime above 11 in `ℤ[φ]`: twelve pentagon turns `2 + ζ` and twelve pentagram turns `2 + ζ²`, one for each vertex of the icosahedron (`steps_are_vacuum`), and the twin square `12² = 11 · 13 + 1` counts their pairs, `120 · 144` icosians with the units. Those two turns are Penrose's thick and thin rhombs; each step is a unit edge plus a rhomb diagonal (`φ`, `1/φ`), their squared lengths multiply to `11 = Φ₅(−2)`, and the tiles' count rule is the golden crystal's stretch by `φ`. One number, `p + 1`, is the vacuum's Hecke value on the waves' side and the count of steps on the icosians' side. The one open input is Ramanujan–Petersson for these waves, used only to read each frequency as a beam (`twin_chain_beam`). The twelve is a count, not a list: every icosian over a prime above 11 is one step times one unit, `120 · (11 + 1)` of them, the Hecke degree `N π + 1`; ym_gap's 1440 half-steps at `3 + φ` are all of them (join 438, `RH.TwinLink.norm_pentagon_ncard`, `norm_three_add_phi_ncard`). At every prime `π` of `ℤ[φ]` the count is `120 (N π + 1)`, inert primes included, `120 (ℓ² + 1)` (join 446, `RH.IcosianPrimes.every_prime`). With it the twin chain holds at every split lower twin, not only at 11: the icosians of squared length `p` number `120 (p (p + 2) + 1)`, 120 times the square of the twin middle, so the wave's twin link reads `b` one below that count over 120 (join 452, `RH.TwinLink.twin_chain_every_prime`). The same twin square is the index of the sixth shell of the golden ladder, `F(12) = 144`, and by Cohn's theorem the only twin square that is a Fibonacci number (join 455, `RH.TwinLink.twin_square_fib_iff`).
 
+**Every pair of primes, and not only twins** (join 453, `RH.TwinLink.rung_chain`). Primes `m ∓ h` stand `h²` below the square of their middle (`rung_square`), and
+for every table wave `b(m − h) b(m + h) = b(m² − h²)` (`wave_rung_link`). The first term of Kuznetsov's formula meets the pair within `πh⁴/m³` below the phase
+`4πm − 2πh²/m`, for `2h ≤ m` (`rung_phase`), and the clock turns by `2 arsinh(h/√(pq))` between the two (`clock_turn`). As an exponent of the level `pq` the pair lies
+over Ramanujan's bound by `4h²` and under the vacuum by `(p − 1)(q − 1)` (`pair_in_band`, `rung_height`, `strip_is_height`). The middle is a value of light at the lower
+prime exactly for twins (`middle_is_light_iff`). Computed on 1,092 odd waves, not proved: the tie is `−0.062`, `−0.044`, `−0.021` at `h = 1, 2, 3`, and Kuznetsov's
+formula gives `−0.060`, `−0.042`, `−0.022`. At a twin pair whose lower member is `±1 mod 5` the icosians over it number `120 (p (p + 2) + 1)`
+(`twin_square_counts`), and every twin pair after `(5, 7)` has such a member (`twin_has_split`).
+
 ## Mass is the turning of the charged part round the Higgs value
 
 For SU(2) with a Higgs value at the angle `a` of the torus, the part of the field along the Higgs direction, the
@@ -416,6 +424,13 @@ pure step in time, and a fault line costs a bounded amount exactly when its colo
 the code's distance is the gap of the coloured states: 3 for the tetracode, 6 for the ternary Golay code, and the
 tetracode repairs every single fault (`gap_is_distance`, `golay_gap`, `tetracode_perfect`; Conway and Sloane's
 construction, read with colours).
+
+A path of any number of coloured steps up has mass squared 4 for each pair of steps with different colours (`RH.MassRule.mass_rule`, joins
+record 454; three steps were `interval_counts`). So a path that keeps one colour is light (`light_iff`), and one with as many red as green as
+blue steps is a body at rest whose mass is all of its energy (`rest_iff`, `mass_eq_iff`): `3 · interval = 4 (height² − N)`, with `N` the
+hexagonal norm of the place in the layer (`energy_momentum`). It is the invariant mass of light in three directions. The speed of light is
+chosen so that a coloured step is light-like, and the length of the path is free, so no particle's mass follows. Lean:
+[MassRule](../../Vendor/Whole/Dec30/MassRule/).
 
 At a hole's complex time `y` the flip `y ↦ 1/y` acts on the three colour shares of a layer by the Fourier transform of
 `ℤ/3`: cold freezes colour out, heat makes the colours alike, and the corner `i` is the balance, a colour carrying
@@ -901,6 +916,11 @@ Wilson's `r > 0`, every wave of energy zero is the constant one (`one_massless_w
 The golden plane of the network at 167, times a spin, carries the same Dirac matrices (`gold_eq`). Every real matrix that commutes with the step at 2 is `a + bγ⁵`
 there (`hecke_on_hands`), so none of them is Dirac's mass term (`no_hecke_mass_term`); the step split by a colouring of the classes is a quarter turn that joins the
 two chiralities (`colour_turns`).
+
+Weight the step by a field on the 15 classes, and its part along the mass term is the field's mean on one Frobenius pair less its mean on the other, over `2√5`
+(`mass_of_field`). The three colours of the thesis have the shares `−1/(2√5)`, `1/(4√5)`, `1/(4√5)`, and they cancel (`three_cancel`); a proper three-colouring gives none
+to any colour exactly when 4 and 7 share a colour and 6 and 8 do (`colouring_no_mass`). The cause is the angle `arctan 2` between the classes' frame and the
+chiralities' (`cells_tilted`).
 
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
