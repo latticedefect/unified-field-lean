@@ -143,7 +143,9 @@ and `1·10⁻⁵` at `l = 2, 3`. The cheapest clog's turn across the tile is a K
 hole (`kturn_kerr`), the one orbit of `θ′ = m sin θ` (`flow_unique`), and its twist adds up to `π`; `l·m → π` (`pull_tendsto`). The flip cannot leak out of the short ring: on any field of the twisted sheet the commutator of its two lines is the inverse of its faces
 carried to the corner (`RH.ThickClog.stokes`), so at rest the lines anticommute and the ring frees its flip only by turning its faces, by at least
 `2` in all (`ring_le_faces`, `free_ring_cost`); with one hand each face turns exactly as far as its crossed face (`RH.DiracHands.one_hand_turns`),
-so what the short ring gives up the long turn takes.
+so what the short ring gives up the long turn takes. The two frames are one in `RH.HandJoin.hand_over_one`: in an `SU(2)` field one-handed relative to its twist, the short lines depart from
+the flip only by the total turn of the long faces crossed with the sheet, so a ring set free costs the long plane a turn of at least `2`
+(`free_ring_long`); for any field the defect of one hand is charged (`hand_over_approx`).
 
 **From `L` to `2L`.** At a fixed side the weight of the clog falls like `e^{−e(L)β}`, `e(L)` the least cost there (`RH.ClogStep.count_rate`). As
 `e(L)` climbs to `π²`, there is no factor `λ > 0`, however small, by which the weight is kept at every doubling from some size and some

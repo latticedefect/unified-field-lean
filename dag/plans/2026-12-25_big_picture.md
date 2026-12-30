@@ -7597,3 +7597,12 @@ general the ring leaves its flip only by the turning of its faces (`ring_le_face
 
 **What it says.** Read off the storyboard's flip ring and row of clocks, the clog hands one flip from the short ring to the long turn: the ring can
 give it up only through its faces, and with one hand each of those faces is matched by a long face that turns as far.
+
+### 10.387 The 29th: the hand-over in one frame
+
+Tom: "join the two frames into one theorem". Join 408. `RH.HandJoin.hand_over_one`: in an `SU(2)` field one-handed relative to its twist, on any
+finite lattice, the commutator of the two short lines is within the total turn of the crossed long faces of the flip the sheet's twist gives;
+`free_ring_long`, `ring_rests`; `hand_over_approx`: for every field, with `l² √(8 · defect)` added.
+
+**What it says.** One inequality carries the hand-over: the short ring can give up its flip only as the long faces crossed with it turn, and a
+ring set free costs the long plane a turn of at least `2`.

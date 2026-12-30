@@ -12487,3 +12487,33 @@ proved (for the closed clog it holds in the limit, `RH.ClogLimit.cheapest_one_ha
 **What it teaches.** The flip cannot leak out of the short ring: Stokes ties the lines' commutator to the faces of the sheet, so the ring frees its
 flip only by turning its own faces, by a total of at least `2` to free it entirely. With one hand those turns are not lost: each short face is
 matched by a long face that turns as far. So what the ring gives up, the long turn takes, and the clog is where it happens.
+
+## 408. The hand-over in one frame: the short ring departs from its flip only by the turn of the long faces crossed with it, 2026-12-29
+
+Tom: "prove the hand-over in Lean", then "join the two frames into one theorem". Lean: `Vendor/Whole/Dec29/DiracHands/HandJoin.lean`,
+`RH.HandJoin`, 19 theorems, standard axioms.
+
+**The frame.** An `SU(2)` field `V` on any finite lattice `A` with steps `e`, its faces signed by a twist `tw` (the bit of each face, as the
+tile's `bit` and the twisted torus's `twBit`). Join 407 had the hand-over on two frames, the tile's sheet (`RH.ThickClog.stokes`) and the unit
+quaternions of `RH.DiracHands` (`one_hand_turns`). Here both are on this one.
+
+**Proved, with no hypothesis.**
+- **`handS`**: the defect of one hand with every face measured against its sign, the faces read as unit quaternions through `RH.ClogLimit.qt`.
+  **`handS_zero_twist`**: with no twist it is `RH.DiracHands.hand` of the field read as unit quaternions. **`norm_curlS`**: the signed curl of a face is
+  its distance from its sign, `far(face, sign)`, the tile's measure. **`matchS`**: with no defect every face is as far from its sign as its crossed
+  face.
+- **`sface_sheet`**: the short sheet through a place, its steps `e 0`, `e 1` closing after `l` steps, is the tile's sheet, with the field's faces.
+  **`ring_le_facesB`**: Stokes with any signs.
+- **`hand_over_one`**, the one theorem: in a field one-handed relative to its twist, at every place the commutator of the two short lines is within
+  `Σ far(long face, its sign)` of the flip the sheet's twist gives, the sum over the long faces across the corner from each face of the sheet.
+  **`free_ring_long`**: if the lines commute and the sheet carries one twist, those long faces turn by at least `2` in all. **`ring_rests`**: if they all
+  rest at their signs, the ring carries its whole flip.
+- **`hand_over_approx`**: the same for every field, the defect charged, within `Σ far(long face, sign) + l² √(8 · defect)` (`term_le`).
+
+**What it is not.** How small the defect of one hand relative to the twist is for the cheapest clog between walls at rest: `hand_over_approx` charges
+it, it is not bounded here. The closed clog has one hand in the limit in `RH.DiracHands.hand` on the double (`RH.ClogLimit.cheapest_one_hand`); a
+field with no defect at all may be flat only.
+
+**What it teaches.** The flip cannot leave the short ring except through the long plane: the ring's lines depart from the flip only by as much as
+the long faces crossed with the sheet turn, plus what the field lacks of one hand. Where the long plane rests the ring carries its flip; a ring set
+free is paid for by a turn of at least `2` in the long faces. The hand-over is one inequality, on one frame.
