@@ -7488,3 +7488,9 @@ weight 20 has one cusp form, `ΔE₈ = ΔE₄²`; weight 24 is the first with tw
 
 **What it says.** Each harmonic degree enters scaled to the same size, so under Ramanujan every part of every moment decays as `n^{−3/2}`; Hecke gives `n^{−1}`
 with no hypothesis.
+
+### 10.374 The 29th: light by its rays
+
+Tom: "What counts as light"; "we have lot of penrose ray stuff". Join 394, `RH.SpinSlip.RayCount`, 10 theorems, standard axioms. The two sides that the swap exchanges have a picture: they are the two patches of Penrose's sky into which one who moves sees the two halves of all light (`rays_two_sides`). The pull has one too: a ray in `D` dimensions swings `D − 2` ways, and what it lacks of two is the pull (`swings`, `pull_swings`). In the tree's gravity all kinds of light together lose two swings, whatever their number, and two is what a graviton has (`gravity_takes_two`).
+
+**What it says.** Who shares the two? Light alone gives `6.4` for `55.5`. All that goes along the rays, `96` kinds on the tree's fixed ray, gives `50.9`: the first count that comes near with nothing copied, and a miss. The `102` of 10.368 held the matter fixed; that is corrected here.

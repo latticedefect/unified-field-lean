@@ -12047,3 +12047,26 @@ Tom: "dude its fucking obvious that SU2 morphs to SU3"; "I don't know what your 
 **What it teaches.** `SU(2)` and `SU(3)` are two ends of one path of lattices, and the end at `SU(2)` is proved four times further. Held all the way down, the path starts from a pure box at every coupling, weak ones included; the other paths of §8.9 start with that only for the bonds (`MoveBound`) and the magnetic plaquettes. This is a fourth path beside those of `dag/YM_MAP.md` §8.9, and its question is the same: does the box stay pure while the colour is let go.
 
 **What it is not.** Not the gap of `SU(3)` past `3/20`: that is the end `κ = 0`. Not a gap in every volume at `κ ≥ κ₀`: that needs reflection positivity with the held colour, not proved here. And not an answer to §384: the same path joins every `SU(N)` to `SU(2)`, and `N ≥ 5` has a coupling with two phases (simulations, from memory), so on that path something can happen in between.
+
+## 394. What counts as light, by its rays: the two sides are patches of Penrose's sky, and gravity takes two swings, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes. No value of `α` is derived.* Tom: "What counts as light", "Recount the kinds of light using the tree's own cells and codes; 102 are needed, not 12"; "you should read the reader and get some more idea's"; "we have lot of penrose ray stuff". Lean: `Vendor/Whole/Dec29/SpinSlip/RayCount.lean`, `RH.SpinSlip`, 10 theorems, standard axioms. It goes on from joins 388, 389 and 391.
+
+**What was there**, used by name. Penrose's sky: `RH.PenroseSky.boost_sky`, `direction`. `RH.DimensionVelocity.velocity_eq_tanh`. `RH.GravityLaw.Linearised.finrank_photon`, `finrank_graviton`, both two, the graviton's swings the photon's squared. `RH.DiracTwistor.every_spin`: functions on the rays give the massless fields of every spin. `RH.HartnollTurok.btv_fixed_ray`.
+
+**In Lean.**
+- **`ray_moves`**, **`patch_eq`**, **`rays_two_sides`**: an observer with the velocity `(D − D')/(D + D')` sees the half of all rays that was ahead crowded into `D'/(D + D')` of the sky, and the half that was behind spread over `D/(D + D')`. So the two sides of join 389 are what the two halves of light look like to one who moves.
+- **`swings`**, **`pull_swings`**: a ray in `D` dimensions has `D − 2` ways to swing, so the pull is `2 − (D − 2)`.
+- **`gravity_takes_two`**: `n` kinds of light pulled by `2/n` lose two swings together, whatever `n`: as many as a graviton has.
+- **`shared_two`**, **`rays_on_ray`**, **`kappa_of_count`**: if `K` kinds share the two, the sides are `2K − 1` to one. On the fixed ray all that is massless makes `8 n₁` kinds, half bosons and half fermions.
+- **`more_light_more_matter`**: `N` times the light with its matter stays on the ray and gives `N²` times the strength.
+
+**In numbers, outside Lean** (hypercharge at Planck's scale, needed `55.5`): light alone, 12 kinds, `6.4`; three copies with the matter as it is `19`; all massless on the ray, 96, **`50.9`**; three copies each with its matter `57.3`; `D₄`'s 28 `15`; `E₈`'s 248 `132`.
+
+**Why none is a result.** `96` is eight parts in a hundred short, four `e`-folds of the scale. Three copies fit within three in a hundred, but the cell at rest counts six (`copies_six`), which gives `115`, and forty-eight unseen Weyl fermions would be needed for each new copy. Luck alone would put about one of ten such counts within ten in a hundred. And `96` needs `κ = 1/16π` where the paper has `1/2π`.
+
+**A correction.** The `102` kinds of join 388 (`lights_needed`) hold the matter fixed. On the ray more light brings more matter, and then about `35` would do.
+
+**What it teaches.** The question is not how many kinds of light there are but who shares gravity's two swings.
+
+**Triviality.** Addition of velocities, Archimedes, a count in linear algebra. That the two is the graviton's two is a reading, with no reason given.
