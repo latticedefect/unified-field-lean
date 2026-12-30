@@ -13743,3 +13743,21 @@ Tom: "Wire count_nat to the golden Dedekind zeta". Lean: `Vendor/Whole/Dec30/Gol
 **What it teaches.** The icosian count at a rational norm is the golden field's ideal count, weighted by the norm and convolved with the unitary squares: `#T(n)/120 = Σ_{d ∣ n} d c(d) σ*₂(n/d)`. In Dirichlet series the golden Dedekind zeta enters shifted by one, `ζ_K(s − 1)`, the shift being the weight `N 𝔞` in `Σ_{𝔞 ∣ (n)} N 𝔞`; the factor `Σ σ*₂(n) n^{−s}` is `ζ(s) ζ(s − 2)/ζ(2s − 2)` (classical, not in Lean), so the series is `120 ζ(s) ζ(s − 2) ζ(s − 1) L(s − 1, χ₅)/ζ(2s − 2)`. The golden ladder's counts are read off the zeta function whose RH the tree has (`RH.Golden.goldenRH`), at the line `Re s = 3/2` of `ζ_K(s − 1)`.
 
 **Triviality.** Two definitions of the same numbers meet: `normCount` from the Hecke recursion on icosians (join 459), `c` from Mathlib's ideals of `𝓞 K` (`RH.GoldenResidue`); neither is defined from the other, and the identity is proved prime by prime against the tree's `c_split`, `c_inert`, `c_ram`. The Dirichlet series is Mathlib's `LSeries` and `NumberField.dedekindZeta`, not a new definition.
+
+## 471. `d₂(m)` is odd exactly at `m = 2k²`, `k` odd: the Lehmer-type statement for `Δ²` on an infinite set, and no Leech shell `S_{2k²}` is a 12-design, 2026-12-30
+
+Tom: "Parity theorem", after "certs is one thing but are you THINKing". Lean: `Vendor/Whole/Dec30/LeechDesigns/Lehmer.lean`, §5, `RH.LeechDesigns`, standard axioms (`Axioms.lean`). Builds on join 460.
+
+**The argument.** The packing theorems are sign conditions on the imaginary axis, where `Δ(it) > 0`: `Θ_L − Θ_Leech = r_L(1)·Δ` decides the optimal packing, the coldest partition function and the lowest throat, and Viazovska's `A < 0`, `B > 0` are positivity on the same axis. Designs and Lehmer's question live in the `q`-coefficients, `τ(n)` of `Δ` and `d₂(m)` of `Δ²`, where a statement is about one coefficient and no sign helps. There the tool is congruence, as the tree used it for `τ(p) ≠ 0` (`RH.LehmerClasses`).
+
+**What was there**, used by name. `RH.RamanujanBlock.tauZ`, `tau_eq_tauZ` (`τ(n)` is an integer); `RH.LehmerClasses.tauZ_mod128` (`128 ∣ n⁷(τ(n) − σ₁₁(n))`), `tauZ_zero`; `RH.HeckeTau.hecke_eigen` at `p = 2`; `RH.DimensionVelocity.HarmTheta.heckeTau_eq_leech`, `heckeTau_two`; join 460's `d2`, `d2_eq`, `isIsoDesign_twelve_iff`, `d2_eq_zero_iff_eigen`; Mathlib's `Finset.sum_involution`.
+
+**In Lean.**
+- **`sum_zmod_two_involution`**: a sum in `ZMod 2` over a set with an involution that fixes the summand is the sum over the fixed points. **`card_divisors_zmod_two`**: the number of divisors of `n` is odd exactly when `n` is a square (`d ↦ n/d`).
+- **`tauZ_zmod_two`**: `τ(n)` is odd exactly when `n` is an odd square. For odd `n`, `τ(n) ≡ σ₁₁(n)` mod 2 and `σ₁₁(n)` counts the divisors mod 2; for even `n`, `τ(2m) = −24τ(m) − 2¹¹τ(m/2)` is even.
+- **`d2Z_zmod_two`**, **`d2Z_zmod_two_eq`** (`d₂(m) ≡ τ(m/2)`, Frobenius), **`odd_d2Z_iff`**: in `d₂(m) = Σ τ(i)τ(m − i)` the swap `i ↦ m − i` pairs the terms and leaves `τ(m/2)²`, so `d₂(m)` is odd exactly when `m = 2k²` with `k` odd.
+- **`d2_two_mul_sq_ne_zero`**, **`not_isIsoDesign_twelve_two_mul_sq`**, **`eigen_ne_two_mul_sq`**: `d₂(2k²) ≠ 0`, no shell `S_{2k²}` of `Λ` is an isotropic 12-design, and the two eigenforms of weight 24 differ at every `q^{2k²}`, for every odd `k`.
+
+**What it teaches.** Positivity proves the packings; arithmetic is what reaches the designs. The first congruence already gives an infinite family of Leech shells that are not 12-designs, with no hypothesis, where before the Lean stopped at `m < 50`. The congruence is classical: squaring is Frobenius in characteristic 2, so `Δ² ≡ Δ(q²)` and `d₂(m) ≡ τ(m/2)` mod 2 (**`d2Z_zmod_two_eq`**). What is new here is its proof in the tree and its reading through the Leech shells and the two eigenforms.
+
+**What it is not.** New mathematics: the congruence is classical. And the family has density zero (about `√(X/8)` values up to `X`); it says nothing where `d₂(m)` is even, which is most `m`. The congruences mod 23 and 691 are the next step: below 3000 only 9% and 0.13% of the `m` have `23 ∣ d₂(m)` and `691 ∣ d₂(m)`. Like Lehmer for `τ`, congruences alone will not cover every `m`; `LehmerDeltaSq` stays a named statement.

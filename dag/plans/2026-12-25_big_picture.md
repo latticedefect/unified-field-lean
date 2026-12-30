@@ -7985,3 +7985,9 @@ Tom: "Wire count_nat to the golden Dedekind zeta". Join 468 (`RH.GoldenLadder.De
 **What it says.** The local factors of `RH.GoldenLadder.count_nat` are the golden field's ideal counts `c(pʲ)` (`RH.GoldenResidue.c_split`, `c_inert`, `c_ram`), weighted by `pʲ` and convolved with the unitary squares `σ*₂` (`RH.GoldenLadder.locFac_eq`). So `#T(n) = 120 Σ_{d ∣ n} d c(d) σ*₂(n/d)` (`RH.GoldenLadder.count_nat_dedekind`). For `Re s > 4` the Dirichlet series of the counts is `120 ζ_K(s − 1) Σ σ*₂(n) n^{−s}`, with `ζ_K` Mathlib's Dedekind zeta of `ℚ(√5)` (`RH.GoldenLadder.lseries_icosians`), and `ζ_K(s − 1) = ζ(s − 1) L(s − 1, χ₅)` (`RH.GoldenLadder.lseries_icosians_zeta`, by `RH.GoldenResidue.dedekindZeta_eq`).
 
 **What it teaches.** The ladder's counts are read off the golden zeta function shifted by one, `ζ_K(s − 1)`: the shift is the norm weight in `Σ_{𝔞 ∣ (n)} N 𝔞`. With the classical `Σ σ*₂(n) n^{−s} = ζ(s) ζ(s − 2)/ζ(2s − 2)`, the whole series is `120 ζ(s) ζ(s − 2) ζ(s − 1) L(s − 1, χ₅)/ζ(2s − 2)`, every factor a zeta or `L`-function whose zeros the tree places on the line (`RH.Golden.goldenRH`).
+
+### 10.442 The 30th: positivity and parity
+
+Tom: "Parity theorem", after "are you THINKing". Join 471.
+
+**What it says.** The sphere-packing theorems are sign conditions on the imaginary axis, where `Δ` is positive; Lehmer's question lives in the `q`-coefficients, where no sign helps and congruences do. Mod 2: `τ(n)` is odd exactly at the odd squares (`tauZ_zmod_two`), so `d₂(m)`, the coefficients of `Δ²`, are odd exactly at `m = 2k²` with `k` odd (`odd_d2Z_iff`): no Leech shell `S_{2k²}` is a 12-design, and the two eigenforms of weight 24 differ there (`not_isIsoDesign_twelve_two_mul_sq`, `eigen_ne_two_mul_sq`). An infinite family with no hypothesis, of density zero; the congruence, `Δ² ≡ Δ(q²)` mod 2, is classical, and the proof in the tree is new.

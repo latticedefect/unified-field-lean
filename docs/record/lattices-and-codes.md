@@ -147,7 +147,7 @@ and Mordell's theorem makes it `E8`. The free-boson theory on `E8` is solved: it
 degree 12 its sums are a constant times `d₂(m)`, the coefficients of `Δ²`, so a shell is an isotropic 12-design exactly when
 `d₂(m) = 0` (`isIsoDesign_twelve_iff`; degrees 13, 14 and 15 vanish on every shell, `leech_isoForm_eq_zero`), as an `E8` shell is an 8-design exactly when `τ(n) = 0`. `Δ²` is the difference of
 the two `T₂`-eigenforms of weight 24 over `ℚ(√144169)`, divided by `24√144169` (`heckeT_two_eq`, `sub_eq_smul_deltaSq`), so the Lehmer-type statement for `Δ²` is that
-they share no coefficient past `q¹` (`lehmerDeltaSq_iff_eigen`, and at one shell `isIsoDesign_twelve_iff_eigen`); it holds for `2 ≤ m < 50` (`lehmerDeltaSq_lt_fifty`).
+they share no coefficient past `q¹` (`lehmerDeltaSq_iff_eigen`, and at one shell `isIsoDesign_twelve_iff_eigen`); it holds for `2 ≤ m < 50` (`lehmerDeltaSq_lt_fifty`). And on an infinite set by parity: `τ(n)` is odd exactly at the odd squares, so `d₂(m)` is odd exactly at `m = 2k²` with `k` odd (`tauZ_zmod_two`, `odd_d2Z_iff`), and no Leech shell `S_{2k²}`, `k` odd, is a 12-design (`not_isIsoDesign_twelve_two_mul_sq`): the classical congruence `Δ² ≡ Δ(q²)` mod 2, now proved here, on a set of density zero. The packing theorems are sign conditions on the imaginary axis, where `Δ` is positive; the designs and Lehmer's question are statements about single `q`-coefficients, which congruences reach and positivity does not.
 
 ## Hecke's theorem at every rank
 

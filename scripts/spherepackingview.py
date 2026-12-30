@@ -54,6 +54,7 @@ CITED = [
     (LD + 'Lehmer', ['isIsoDesign_twelve_iff', 'heckeT_two_eq', 'sub_eq_smul_deltaSq', 'd2_eq_eigen', 'lehmerDeltaSq_iff_eigen', 'd2_eq_coeffDeltaSq',
                      'lehmerDeltaSq_lt_fifty', 'not_isIsoDesign_twelve_lt_fifty']),
     ('Dec29/DimensionVelocity/LehmerDesigns', ['lehmerTau_iff_no_design']),
+    (LD + 'Lehmer', ['tauZ_zmod_two', 'odd_d2Z_iff', 'd2_two_mul_sq_ne_zero', 'not_isIsoDesign_twelve_two_mul_sq']),
     # dimension 8, inside
     (SP + 'Dim8/MagicFunction/g/Basic', ['g_zero', 'fourier_g_zero', 'fourier_g_eq']),
     (SP + 'ModularForms/PhiTransform', ['φ₀_S_transform']),
@@ -138,6 +139,12 @@ def data():
 
 BODY = N.STORY + r'''
 <style>.story sup{line-height:0} .ok-k{font-variant-numeric:tabular-nums}</style>
+<section class="story" id="point">
+  <h2>What it comes to</h2>
+  <p>On the imaginary axis z = it every object on this page is a partition function at inverse temperature t, and there Δ(it) = e<sup>−2πt</sup>∏(1 − e<sup>−2πnt</sup>)²⁴ is positive. The packing theorems are sign conditions on that axis. For each of the 24 even unimodular lattices of rank 24, Θ<sub>L</sub> − Θ<sub>Leech</sub> = r<sub>L</sub>(1)·Δ ({{thetaForm_eq}}): one number, the count of roots, times a positive function decides the optimal packing, the coldest partition function and the lowest throat ({{throat_minimal_iff_optimal}}). Viazovska’s signs are positivity of A and B on the same axis ({{A_neg}}, {{B_pos}}). Her zeros at the lattice radii come from the other direction: the second difference along z ↦ z ± 1 is −4 sin²(πu/2), which vanishes at every even u ({{aRadial_eq_another_integral_main}}).</p>
+  <p>Designs and Lehmer’s question live in that other direction, in the q-coefficients: τ(n) of Δ, d₂(m) of Δ². There a statement is about one coefficient, and no sign helps. A shell of E₈ is an 8-design exactly when τ(n) = 0 ({{lehmerTau_iff_no_design}}), and a shell of Leech a 12-design exactly when d₂(m) = 0 ({{isIsoDesign_twelve_iff}}). The tool on that side is congruence, as the tree used it for τ(p) ≠ 0. Mod 2: τ(n) is odd exactly at the odd squares ({{tauZ_zmod_two}}), so d₂(m) is odd exactly at m = 2k² with k odd ({{odd_d2Z_iff}}), and no Leech shell S<sub>2k²</sub>, k odd, is a 12-design ({{not_isIsoDesign_twelve_two_mul_sq}}): an infinite family with no hypothesis, though of density zero, and the congruence behind it, Δ² ≡ Δ(q²) mod 2, is classical. So positivity proves the packings, and arithmetic is what reaches the designs.</p>
+</section>
+
 <section class="story" id="port">
   <h2>The proof that is in the tree</h2>
   <p>How densely can equal balls fill space? In three dimensions the answer is the greengrocer’s stack of oranges, Kepler’s guess of 1611, proved by Hales in 1998. In eight dimensions Maryna Viazovska proved in 2016 that the balls centred on the lattice E₈ are the densest, and within a week Cohn, Kumar, Miller, Radchenko and Viazovska proved the same for the Leech lattice in 24. Math Inc’s Lean proof of both theorems is ported into the tree, in <span class="mono">Vendor/Whole/Dec14/LeechLattice/SP</span>, and it compiles on our pin.</p>
@@ -232,9 +239,9 @@ BODY = N.STORY + r'''
   <h2>Δ² and Lehmer’s question</h2>
   <p>So a shell S<sub>m</sub> of Leech kills every harmonic weight ℓ<sub>a</sub><sup>12</sup> exactly when d₂(m) = 0 ({{isIsoDesign_twelve_iff}}). This is the rank-24 form of a statement the tree has at rank 8: a shell of E₈ is an 8-design exactly when Ramanujan’s τ(n) = 0 ({{lehmerTau_iff_no_design}}), so Lehmer’s conjecture, τ(n) ≠ 0, says that no shell of E₈ is an 8-design. In both ranks the cusp form that measures the failure of the design is the one the lattice is forced into by its lack of short vectors: Δ at weight 4 + 8, Δ² at weight 12 + 12.</p>
   <p>At weight 24 the cusp forms make a space of dimension 2, spanned by two Hecke eigenforms f₊ and f₋ with a(2) = 540 ± 12√144169. The tree had them, characterised by the Hecke relation at 2; the join shows that each is an eigenform of the tree’s Hecke operator at 2 ({{heckeT_two_eq}}), and that their difference is a multiple of Δ²: f₊ − f₋ = 24√144169 · Δ² ({{sub_eq_smul_deltaSq}}, {{d2_eq_eigen}}). So a Leech shell is a 12-design exactly where the two eigenforms have the same coefficient, and the Lehmer-type statement for Δ², d₂(m) ≠ 0 for m ≥ 2, says that the two conjugate eigenforms of weight 24 share no coefficient past q ({{lehmerDeltaSq_iff_eigen}}).</p>
-  <p>For m below 50 it is proved. Mathlib’s Δ is identified with the port’s coefficient sequence, so d₂(m) is the port’s coefficient of Δ² ({{d2_eq_coeffDeltaSq}}), and the port’s table, checked by the Lean kernel, has no zero from m = 2 to 49 ({{lehmerDeltaSq_lt_fifty}}). No shell S₂, …, S₄₉ of Leech is a 12-design ({{not_isIsoDesign_twelve_lt_fifty}}). The picture draws both eigenforms’ coefficients, divided by m<sup>11.5</sup>; the gap between them at m is 24√144169 |d₂(m)|/m<sup>11.5</sup>, and it never closes.</p>
+  <p>For m below 50 it is proved. Mathlib’s Δ is identified with the port’s coefficient sequence, so d₂(m) is the port’s coefficient of Δ² ({{d2_eq_coeffDeltaSq}}), and the port’s table, checked by the Lean kernel, has no zero from m = 2 to 49 ({{lehmerDeltaSq_lt_fifty}}). No shell S₂, …, S₄₉ of Leech is a 12-design ({{not_isIsoDesign_twelve_lt_fifty}}). And for infinitely many m beyond: τ(n) is odd exactly when n is an odd square, the swap i ↦ m − i pairs the terms of Σ τ(i)τ(m − i) and leaves τ(m/2)², so d₂(m) is odd exactly when m = 2k² with k odd, and an odd number is not 0 ({{odd_d2Z_iff}}, {{d2_two_mul_sq_ne_zero}}). This is the classical congruence Δ² ≡ Δ(q²) mod 2, squaring being Frobenius in characteristic 2, now proved in the tree and read through the Leech shells; the set of such m is infinite but has density zero. The picture draws both eigenforms’ coefficients, divided by m<sup>11.5</sup>; the gap between them at m is 24√144169 |d₂(m)|/m<sup>11.5</sup>. It does not close for m &lt; 50 or at any m = 2k² with k odd, and elsewhere it is computed, not proved.</p>
 </section>
-<div class="fig"><div class="chart"><h4>The coefficients of the two eigenforms of weight 24, a(m)/m<sup>11.5</sup></h4><div class="cap">Blue: f₊. Orange: f₋. The grey bar between them is the coefficient of Δ². Shaded: m &lt; 50, where d₂(m) ≠ 0 is a theorem; beyond, computed here</div><div id="c-eigen"></div></div><div class="kv" id="ekv" style="max-width:640px;margin-top:10px"></div></div>
+<div class="fig"><div class="chart"><h4>The coefficients of the two eigenforms of weight 24, a(m)/m<sup>11.5</sup></h4><div class="cap">Blue: f₊. Orange: f₋. The grey bar between them is the coefficient of Δ². Shaded: m &lt; 50, where d₂(m) ≠ 0 is a theorem, as it is at m = 50 and 2k² generally (k odd); the rest beyond 50 is computed here</div><div id="c-eigen"></div></div><div class="kv" id="ekv" style="max-width:640px;margin-top:10px"></div></div>
 
 <section class="story" id="readings">
   <h2>Readings: colour, flux, holes</h2>
@@ -256,7 +263,7 @@ BODY = N.STORY + r'''
   <h2>What is proved, and what is not</h2>
   <p class="not"><b>Proved</b>, in Lean, on the three standard axioms: every statement above that carries a theorem’s name, with the hypotheses of its file.</p>
   <ul class="open">
-    <li><b>Lehmer for Δ²</b> past m = 49 is a named statement, <span class="mono">LehmerDeltaSq</span>, not a theorem.</li>
+    <li><b>Lehmer for Δ²</b> is a named statement, <span class="mono">LehmerDeltaSq</span>, proved for m &lt; 50 and for every m = 2k² with k odd; for the other m, where d₂(m) is even, the parity says nothing, and the congruences mod 23 and 691 are the next step.</li>
     <li><b>Isotropic and harmonic.</b> The shell statements are proved for the weights ℓ<sub>a</sub><sup>k</sup> with a isotropic. That these span the harmonic polynomials of degree k is classical but not in the tree, so for shells other than the minimal one the moment form of a design is not derived.</li>
     <li><b>Hecke at every prime.</b> f₊ and f₋ are eigenforms of T₂. That they are eigenforms of every T<sub>p</sub> needs T<sub>p</sub> T₂ = T₂ T<sub>p</sub>, which the tree does not prove; so the reading “a₊(p) = a₋(p) exactly when T<sub>p</sub> is scalar on the cusp forms of weight 24” is not stated.</li>
     <li><b>The Leech Mellin bridge</b>, the analogue of rung 8 for c = 12 in the temperature, is not built; the tree has the identity of L-functions instead.</li>
@@ -428,7 +435,7 @@ def main():
     need(M8 + 'Dim8/MagicFunction/g/CohnElkies/AnotherIntegral/B/AnotherIntegral.lean', '(-4 * (Complex.I : ℂ)) *', '((144 : ℂ) / (π * u) + (1 : ℂ) / (π * (u - 2)) +')
     need('Vendor/Whole/Dec23/CubeGlue/Tetracode.lean', 'slot 0 v = 2 * (v 0 + v 1 + v 2) ∧ slot 1 v = 2 * (v 3 + v 4 + v 5)\n    ∧ slot 2 v = 2 * (v 0 + v 1 + v 2 + v 3 + v 4 + v 5) ∧ slot 3 v = 2 * (v 0 + v 1 + v 2) + (v 3 + v 4 + v 5)', 'carrier := {w | w 2 = w 0 + w 1 ∧ w 3 = w 0 + 2 * w 1}')
     N.build('spherepacking', 'Sphere packing: the proof in the tree and its joins', CITED, BODY, SCRIPT.replace('__DATA__', json.dumps(data(), separators=(',', ':'))),
-            [('port', 'The proof'), ('dim8', 'Dimension 8'), ('dim24', 'Dimension 24'), ('sharp', '196560'), ('bs', 'Bannai–Sloane'), ('lattice', 'Lattices'), ('niemeier', 'Niemeier'),
+            [('point', 'The point'), ('port', 'The proof'), ('dim8', 'Dimension 8'), ('dim24', 'Dimension 24'), ('sharp', '196560'), ('bs', 'Bannai–Sloane'), ('lattice', 'Lattices'), ('niemeier', 'Niemeier'),
              ('ranks', 'Ranks 8, 16, 32'), ('temp', 'A temperature'), ('rung', 'Rung 8'), ('designs', 'Designs'), ('delta', 'Δ² and Lehmer'), ('readings', 'Readings'), ('open-s', 'What is proved')], {})
 
 

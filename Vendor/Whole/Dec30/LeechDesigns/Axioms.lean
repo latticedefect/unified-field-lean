@@ -117,3 +117,15 @@ import Vendor.Whole.Dec30.LeechDesigns.Lehmer
 #print axioms RH.LeechDesigns.not_isIsoDesign_twelve_lt_fifty
 #print axioms RH.LeechDesigns.heckeT_two_eq
 #print axioms RH.LeechDesigns.eigen_ne_lt_fifty
+#print axioms RH.LeechDesigns.heckeTau_eq_tauZ
+#print axioms RH.LeechDesigns.sum_zmod_two_involution
+#print axioms RH.LeechDesigns.card_divisors_zmod_two
+#print axioms RH.LeechDesigns.sigma_eleven_zmod_two
+#print axioms RH.LeechDesigns.tauZ_zmod_two
+#print axioms RH.LeechDesigns.d2_eq_d2Z
+#print axioms RH.LeechDesigns.d2Z_zmod_two
+#print axioms RH.LeechDesigns.d2Z_zmod_two_eq
+#print axioms RH.LeechDesigns.odd_d2Z_iff
+#print axioms RH.LeechDesigns.d2_two_mul_sq_ne_zero
+#print axioms RH.LeechDesigns.not_isIsoDesign_twelve_two_mul_sq
+#print axioms RH.LeechDesigns.eigen_ne_two_mul_sq

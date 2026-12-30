@@ -3,9 +3,11 @@ import Vendor.Whole.Dec30.LeechDesigns.Design
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Weight24
 import Vendor.Nov03.LadderRing
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Inequalities.AppendixA.BLeadingNumLowerBound.DeltaHatSqTable
+import Vendor.Whole.Dec18.TurokCmHartnollMp.RamanujanBlock
+import Vendor.Whole.Dec24.LehmerClasses.TauTwoAdic
 
 /-!
-# Leech designs and `Δ²`: a shell of `Λ` kills the isotropic weights of degree 12 exactly when `[q^m] Δ² = 0`, that is, when the two normalised `T₂`-eigenforms of weight 24 agree at `q^m`; no shell `S_2, …, S_49` does
+# Leech designs and `Δ²`: a shell of `Λ` kills the isotropic weights of degree 12 exactly when `[q^m] Δ² = 0`, that is, when the two normalised `T₂`-eigenforms of weight 24 agree at `q^m`; no shell `S_2, …, S_49` does, and no shell `S_{2k²}`, `k` odd
 
 Tom, 2026-12-30: "Leech designs and Δ²: 196560 minimal vectors as an 11-design, then the Lehmer-type statement for Δ²".
 The last of six modules (`IsoTheta`, `Venkov`, `MinShell`, `Count`, `Design`, `Lehmer`).
@@ -36,6 +38,8 @@ The last of six modules (`IsoTheta`, `Venkov`, `MinShell`, `Count`, `Design`, `L
 | `RH.LadderRing.qExpansion_discriminant_coeff_vendored`, `cube4`, `sq6`, `e4c`, `e6c`, `cauchy`, `sig` | `Nov03/LadderRing.lean`, `Definitions/Def_RH_Triangle_LadderRing.lean` | `[qⁿ] Δ = ((E₄³)_n − (E₆²)_n)/1728` for every `n`, in `σ₃`, `σ₅` | `Lehmer` §4 |
 | `SPPort…AppendixA.coeffDelta`, `coeffDeltaSq`, `coeffE4`, `coeffE6`, `coeffE4Sq`, `coeffE4Cube`, `coeffE6Sq`, `conv`, `coeffDeltaSq_eq_table`, `deltaHatSqCoeffsZ_table` | `Dec14/LeechLattice/SP/Dim24/Inequalities/AppendixA/{EisensteinSeriesBounds, QSeries, BLeadingNumLowerBound/{QSeriesHelpers, PhiDeltaQSeries/Identities, DeltaHatSqTable}}.lean` | the port's `Δ²` coefficients, and their table for `n < 50` by kernel `decide` | `Lehmer` §4 |
 | `RH.HeckeTau.tau` | `Dec18/TurokCmHartnollMp/HeckeTau.lean` | `τ(n) = [qⁿ] Δ` | `Venkov`, `Lehmer` §4 |
+| `RH.RamanujanBlock.tauZ`, `tau_eq_tauZ`; `RH.DimensionVelocity.HarmTheta.heckeTau_eq_leech`, `heckeTau_two` | `Dec18/TurokCmHartnollMp/RamanujanBlock.lean`; `Dec29/DimensionVelocity/HarmonicTheta.lean` | `τ(n)` is the integer `tauZ n`; `τ(2) = −24` | `Lehmer` §5 |
+| `RH.LehmerClasses.tauZ_mod128`, `tauZ_zero`; `RH.HeckeTau.hecke_eigen` | `Dec24/LehmerClasses/TauTwoAdic.lean`; `Dec18/TurokCmHartnollMp/HeckeTau.lean` | `128 ∣ n⁷(τ(n) − σ₁₁(n))`; `τ(pn) + p¹¹τ(n/p) = τ(p)τ(n)` | `Lehmer` §5 (τ mod 2) |
 | `RH.HeckeTau.heckeT`, `heckeMF`, `heckeMF_coeff`, `heckeCoeff` | `Dec18/TurokCmHartnollMp/HeckeTau.lean` | `T_p` on level-one forms of every weight `k ≥ 1`, with coefficients `a(pm) + p^{k−1} a(m/p)` | `Lehmer` §3 (`heckeT_two_eq`) |
 | `RH.SixteenEuler.IsHecke`, `isHecke_of_rank_one` | `Dec24/SixteenEuler/HeckeEigen.lean` | the tree's normalised Hecke eigenform (`T_p f = a(p) f` at every `p`); automatic when `dim S_k = 1` | not used: `dim S₂₄ = 2`, and `IsHecke` at every `p` needs `T_p T₂ = T₂ T_p`, not proved in the tree |
 | `RH.PhaseIndependence.LehmerTau`; `RH.LehmerClasses` | `Dec13/PhaseIndependence/DeltaAngles.lean`; `Dec24/LehmerClasses/` | Lehmer's `τ(p) ≠ 0` as a named statement, and its proofs below `396156469247999` | the statement `LehmerDeltaSq` mirrors; about `τ`, not `Δ²` |
@@ -75,8 +79,16 @@ spherical 12-design" needs only that `Re ℓ_{a₀}¹²` is a real harmonic; for
   every `n`), so `d₂(m)` is the port's `coeffDeltaSq m` (**`d2_eq_coeffDeltaSq`**), and its table gives
   **`lehmerDeltaSq_lt_fifty`**: `d₂(m) ≠ 0` for `2 ≤ m < 50`. No shell `S_2, …, S_49` of `Λ` is an isotropic 12-design
   (**`not_isIsoDesign_twelve_lt_fifty`**), and the two eigenforms differ at every `q^m`, `2 ≤ m < 50` (**`eigen_ne_lt_fifty`**).
+* **Parity (§5).** `τ(n)` is odd exactly when `n` is an odd square (**`tauZ_zmod_two`**: for odd `n` from the tree's
+  `τ(n) ≡ σ₁₁(n)` mod 2, `σ₁₁(n)` odd exactly for squares; for even `n` from the Hecke relation at 2). In
+  `d₂(m) = Σ τ(i)τ(m − i)` the swap `i ↦ m − i` pairs the terms and leaves `τ(m/2)²`, so **`odd_d2Z_iff`**: `d₂(m)` is odd
+  exactly when `m = 2k²` with `k` odd; in other words Frobenius mod 2, `Δ² ≡ Δ(q²)`, so `d₂(m) ≡ τ(m/2)`
+  (**`d2Z_zmod_two_eq`**), a classical congruence formalized here. Hence **`d2_two_mul_sq_ne_zero`**: the Lehmer-type
+  statement holds at every `m = 2k²`, `k` odd, an infinite set of density zero (about `√(X/8)` values up to `X`); no shell `S_{2k²}` of `Λ` is an isotropic 12-design
+  (**`not_isIsoDesign_twelve_two_mul_sq`**), and the two eigenforms differ at every such `q^m` (**`eigen_ne_two_mul_sq`**).
 
-What it does not say: whether any `d₂(m)`, `m ≥ 50`, vanishes (`LehmerDeltaSq` is stated, not proved); the moment form for
+What it does not say: whether `d₂(m)` vanishes for some `m ≥ 50` not of the form `2k²` with `k` odd (`LehmerDeltaSq` is
+stated, not proved; the even values of `d₂` are where the parity says nothing); the moment form for
 shells other than `S_2`; anything about degree `≥ 16`. The forms are eigenforms of `T₂` (`heckeT_two_eq`); that they are
 eigenforms of every `T_p` (`RH.SixteenEuler.IsHecke`) needs `T_p T₂ = T₂ T_p`, which the tree does not prove, so the reading
 "`a₊(p) = a₋(p)` exactly when `T_p` is scalar on `S₂₄`" is not stated here.
@@ -358,5 +370,202 @@ theorem eigen_ne_lt_fifty {f g : CuspForm 𝒮ℒ 24} (hf1 : (qExpansion 1 f).co
   lehmerDeltaSq_lt_fifty m h2 h50 ((d2_eq_zero_iff_eigen hf1 hg1 hf2 hg2 m).2 h)
 
 end Table
+
+
+/-! ## 5. The parity of `d₂`: `d₂(m)` is odd exactly at `m = 2k²`, `k` odd -/
+
+section Parity
+
+open RH.RamanujanBlock (tauZ)
+open scoped ArithmeticFunction.sigma
+
+/-- The analytic `τ` of `HeckeTau` is the integer `RH.RamanujanBlock.tauZ`. -/
+theorem heckeTau_eq_tauZ (n : ℕ) : RH.HeckeTau.tau n = (tauZ n : ℂ) := by
+  rw [RH.DimensionVelocity.HarmTheta.heckeTau_eq_leech, RH.RamanujanBlock.tau_eq_tauZ]
+
+/-- A sum in `ZMod 2` over a set with an involution under which the summand is invariant is the sum over the fixed
+points: the other terms cancel in pairs. -/
+theorem sum_zmod_two_involution {s : Finset ℕ} {f : ℕ → ZMod 2} {g : ℕ → ℕ} (hg : ∀ a ∈ s, g a ∈ s)
+    (hgg : ∀ a ∈ s, g (g a) = a) (hf : ∀ a ∈ s, f (g a) = f a) :
+    ∑ a ∈ s, f a = ∑ a ∈ s.filter (fun a => g a = a), f a := by
+  classical
+  rw [← Finset.sum_filter_add_sum_filter_not s (fun a => g a = a)]
+  have h0 : ∑ a ∈ s.filter (fun a => ¬ g a = a), f a = 0 := by
+    refine Finset.sum_involution (fun a _ => g a) ?_ ?_ ?_ ?_
+    · intro a ha
+      rw [Finset.mem_filter] at ha
+      rw [hf a ha.1, ← two_mul, show (2 : ZMod 2) = 0 by decide, zero_mul]
+    · intro a ha _
+      exact (Finset.mem_filter.1 ha).2
+    · intro a ha
+      rw [Finset.mem_filter] at ha ⊢
+      refine ⟨hg a ha.1, fun h => ha.2 ?_⟩
+      rw [hgg a ha.1] at h
+      exact h.symm
+    · intro a ha
+      exact hgg a (Finset.mem_filter.1 ha).1
+  rw [h0, add_zero]
+
+/-- **The number of divisors is odd exactly for squares**, in `ZMod 2`: `d ↦ n/d` pairs the divisors, with `√n` alone. -/
+theorem card_divisors_zmod_two {n : ℕ} (hn : n ≠ 0) :
+    ((n.divisors.card : ℕ) : ZMod 2) = if IsSquare n then 1 else 0 := by
+  classical
+  have h := sum_zmod_two_involution (s := n.divisors) (f := fun _ => (1 : ZMod 2)) (g := fun d => n / d)
+    (fun d hd => Nat.mem_divisors.2 ⟨Nat.div_dvd_of_dvd (Nat.dvd_of_mem_divisors hd), hn⟩)
+    (fun d hd => Nat.div_div_self (Nat.dvd_of_mem_divisors hd) hn) (fun _ _ => rfl)
+  rw [Finset.card_eq_sum_ones, Nat.cast_sum, Nat.cast_one, h, Finset.sum_const, nsmul_eq_mul, mul_one]
+  have hfix : ∀ d ∈ n.divisors, (n / d = d ↔ d * d = n) := by
+    intro d hd
+    have hdv := Nat.dvd_of_mem_divisors hd
+    have hd0 : 0 < d := Nat.pos_of_mem_divisors hd
+    constructor
+    · intro h; nth_rewrite 1 [← h]; exact Nat.div_mul_cancel hdv
+    · intro h; rw [← h, Nat.mul_div_cancel _ hd0]
+  split_ifs with hsq
+  · obtain ⟨r, hr⟩ := hsq
+    have hfil : n.divisors.filter (fun d => n / d = d) = {r} := by
+      ext d
+      simp only [Finset.mem_filter, Finset.mem_singleton]
+      constructor
+      · rintro ⟨hd, h⟩
+        have := (hfix d hd).1 h
+        exact Nat.mul_self_inj.1 (this.trans hr)
+      · rintro rfl
+        have hd : d ∈ n.divisors := Nat.mem_divisors.2 ⟨⟨d, hr⟩, hn⟩
+        exact ⟨hd, (hfix d hd).2 hr.symm⟩
+    rw [hfil, Finset.card_singleton, Nat.cast_one]
+  · have hfil : n.divisors.filter (fun d => n / d = d) = ∅ := by
+      ext d
+      simp only [Finset.mem_filter, Finset.notMem_empty, iff_false, not_and]
+      intro hd h
+      exact hsq ⟨d, ((hfix d hd).1 h).symm⟩
+    rw [hfil, Finset.card_empty, Nat.cast_zero]
+
+/-- `σ₁₁(n)` of an odd `n` is odd exactly when `n` is a square. -/
+theorem sigma_eleven_zmod_two {n : ℕ} (hn : Odd n) :
+    ((σ 11 n : ℕ) : ZMod 2) = if IsSquare n then 1 else 0 := by
+  rw [← card_divisors_zmod_two (Nat.pos_of_ne_zero (fun h => by simp [h] at hn)).ne', ArithmeticFunction.sigma_apply,
+    Nat.cast_sum, Finset.card_eq_sum_ones, Nat.cast_sum]
+  refine Finset.sum_congr rfl fun d hd => ?_
+  have hdo : Odd d := hn.of_dvd_nat (Nat.dvd_of_mem_divisors hd)
+  rw [Nat.cast_pow, (ZMod.natCast_eq_one_iff_odd).2 hdo, one_pow, Nat.cast_one]
+
+/-- **`τ(n)` is odd exactly when `n` is an odd square.** For odd `n`, `τ(n) ≡ σ₁₁(n) (mod 2)` from the tree's
+`RH.LehmerClasses.tauZ_mod128`; for even `n` the Hecke relation at 2 gives `τ(2m) = −24 τ(m) − 2¹¹ τ(m/2)` (the second term
+only when `2 ∣ m`). -/
+theorem tauZ_zmod_two (n : ℕ) : ((tauZ n : ℤ) : ZMod 2) = if Odd n ∧ IsSquare n then 1 else 0 := by
+  rcases Nat.even_or_odd n with he | ho
+  · rw [if_neg (fun h => (Nat.not_even_iff_odd.2 h.1) he)]
+    obtain ⟨m, rfl⟩ := he
+    rcases Nat.eq_zero_or_pos m with rfl | hm
+    · simp [RH.LehmerClasses.tauZ_zero]
+    · have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+      have h := RH.HeckeTau.hecke_eigen 2 m
+      have h2 : RH.HeckeTau.tau 2 = -24 := RH.DimensionVelocity.HarmTheta.heckeTau_two
+      rw [h2] at h
+      simp only [heckeTau_eq_tauZ] at h
+      have key : (2 : ℤ) ∣ tauZ (2 * m) := by
+        split_ifs at h with hd
+        · have e : ((tauZ (2 * m) : ℤ) : ℂ) = ((-24 * tauZ m - 2 ^ 11 * tauZ (m / 2) : ℤ) : ℂ) := by
+            push_cast at h ⊢; linear_combination h
+          rw [Int.cast_inj.1 e]
+          exact ⟨-12 * tauZ m - 2 ^ 10 * tauZ (m / 2), by ring⟩
+        · have e : ((tauZ (2 * m) : ℤ) : ℂ) = ((-24 * tauZ m : ℤ) : ℂ) := by
+            push_cast at h ⊢; linear_combination h
+          rw [Int.cast_inj.1 e]
+          exact ⟨-12 * tauZ m, by ring⟩
+      rw [show m + m = 2 * m by ring]
+      exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).2 key
+  · have h := RH.LehmerClasses.tauZ_mod128 n
+    have h2 : ((((n : ℤ) ^ 7 * (tauZ n - σ 11 n) : ℤ)) : ZMod 2) = 0 :=
+      (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).2 (dvd_trans ⟨64, by norm_num⟩ h)
+    push_cast at h2
+    rw [(ZMod.natCast_eq_one_iff_odd).2 ho, one_pow, one_mul, sub_eq_zero] at h2
+    rw [h2, sigma_eleven_zmod_two ho]
+    simp only [ho, true_and]
+
+/-- `d₂(m)` as an integer, `Σ_{i ≤ m} τ(i) τ(m − i)`. -/
+def d2Z (m : ℕ) : ℤ := ∑ i ∈ Finset.range (m + 1), tauZ i * tauZ (m - i)
+
+theorem d2_eq_d2Z (m : ℕ) : d2 m = (d2Z m : ℂ) := by
+  rw [d2_eq, d2Z]
+  push_cast
+  simp only [heckeTau_eq_tauZ]
+
+/-- **`d₂(m) mod 2`**: in `Σ τ(i) τ(m − i)` the swap `i ↦ m − i` pairs the terms, leaving `τ(m/2)²` when `m` is even. -/
+theorem d2Z_zmod_two (m : ℕ) :
+    ((d2Z m : ℤ) : ZMod 2) = if Even m ∧ Odd (m / 2) ∧ IsSquare (m / 2) then 1 else 0 := by
+  classical
+  rw [d2Z, Int.cast_sum]
+  simp only [Int.cast_mul]
+  rw [sum_zmod_two_involution (g := fun i => m - i)
+    (fun i hi => Finset.mem_range.2 (by have := Finset.mem_range.1 hi; omega))
+    (fun i hi => by have := Finset.mem_range.1 hi; omega)
+    (fun i hi => by have := Finset.mem_range.1 hi; rw [Nat.sub_sub_self (by omega), mul_comm])]
+  rcases Nat.even_or_odd m with he | ho
+  · have hfil : (Finset.range (m + 1)).filter (fun i => m - i = i) = {m / 2} := by
+      ext i
+      simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_singleton]
+      obtain ⟨j, rfl⟩ := he
+      omega
+    rw [hfil, Finset.sum_singleton, show m - m / 2 = m / 2 by obtain ⟨j, rfl⟩ := he; omega, tauZ_zmod_two]
+    simp only [he, true_and]
+    split_ifs <;> simp
+  · have hfil : (Finset.range (m + 1)).filter (fun i => m - i = i) = ∅ := by
+      ext i
+      simp only [Finset.mem_filter, Finset.mem_range, Finset.notMem_empty, iff_false, not_and]
+      obtain ⟨j, rfl⟩ := ho
+      omega
+    rw [hfil, Finset.sum_empty, if_neg (fun h => (Nat.not_even_iff_odd.2 ho) h.1)]
+
+/-- **Frobenius mod 2: `Δ² ≡ Δ(q²)`**, that is `d₂(m) ≡ τ(m/2)` for even `m` and `d₂(m) ≡ 0` for odd `m`. -/
+theorem d2Z_zmod_two_eq (m : ℕ) : ((d2Z m : ℤ) : ZMod 2) = if Even m then ((tauZ (m / 2) : ℤ) : ZMod 2) else 0 := by
+  rw [d2Z_zmod_two, tauZ_zmod_two]
+  by_cases he : Even m <;> simp [he]
+
+/-- **`d₂(m)` is odd exactly when `m = 2k²` with `k` odd.** -/
+theorem odd_d2Z_iff (m : ℕ) : Odd (d2Z m) ↔ ∃ k, Odd k ∧ m = 2 * k ^ 2 := by
+  rw [← ZMod.intCast_eq_one_iff_odd, d2Z_zmod_two]
+  constructor
+  · intro h
+    split_ifs at h with hc
+    · obtain ⟨he, hodd, r, hr⟩ := hc
+      have hro : Odd r := by
+        rcases Nat.even_or_odd r with hre | hro
+        · exact absurd (hr ▸ hodd) (Nat.not_odd_iff_even.2 (hre.mul_right r))
+        · exact hro
+      refine ⟨r, hro, ?_⟩
+      obtain ⟨j, rfl⟩ := he
+      have : j + j = 2 * ((j + j) / 2) := by omega
+      rw [this, hr, sq]
+    · exact absurd h (by decide)
+  · rintro ⟨k, hk, rfl⟩
+    have hm : 2 * k ^ 2 / 2 = k ^ 2 := by omega
+    rw [if_pos ⟨⟨k ^ 2, by ring⟩, by rw [hm]; exact hk.pow, by rw [hm]; exact ⟨k, sq k⟩⟩]
+
+/-- **`d₂(2k²) ≠ 0` for every odd `k`**: the Lehmer-type statement for `Δ²` holds on an infinite set, of density zero
+(about `√(X/8)` values up to `X`). -/
+theorem d2_two_mul_sq_ne_zero {k : ℕ} (hk : Odd k) : d2 (2 * k ^ 2) ≠ 0 := by
+  rw [d2_eq_d2Z, Int.cast_ne_zero]
+  intro h
+  have ho := (odd_d2Z_iff _).2 ⟨k, hk, rfl⟩
+  rw [h] at ho
+  exact (Int.not_odd_iff_even.2 ⟨0, rfl⟩) ho
+
+/-- **No shell `S_{2k²}`, `k` odd, of the Leech lattice is an isotropic 12-design.** -/
+theorem not_isIsoDesign_twelve_two_mul_sq {k : ℕ} (hk : Odd k) : ¬ IsIsoDesign 12 (2 * k ^ 2) := by
+  rw [isIsoDesign_twelve_iff]
+  exact d2_two_mul_sq_ne_zero hk
+
+open UpperHalfPlane in
+open scoped MatrixGroups ModularForm in
+/-- **The two eigenforms of weight 24 differ at every `q^{2k²}`, `k` odd.** -/
+theorem eigen_ne_two_mul_sq {f g : CuspForm 𝒮ℒ 24} (hf1 : (qExpansion 1 f).coeff 1 = 1)
+    (hg1 : (qExpansion 1 g).coeff 1 = 1) (hf2 : (qExpansion 1 f).coeff 2 = RH.Weight24.aPlus)
+    (hg2 : (qExpansion 1 g).coeff 2 = RH.Weight24.aMinus) {k : ℕ} (hk : Odd k) :
+    (qExpansion 1 f).coeff (2 * k ^ 2) ≠ (qExpansion 1 g).coeff (2 * k ^ 2) := fun h =>
+  d2_two_mul_sq_ne_zero hk ((d2_eq_zero_iff_eigen hf1 hg1 hf2 hg2 _).2 h)
+
+end Parity
 
 end RH.LeechDesigns
