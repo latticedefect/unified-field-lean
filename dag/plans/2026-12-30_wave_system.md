@@ -274,6 +274,47 @@ cosine and sine families, d'Alembert, the wave equation and energy for dense dat
 energy space in `G`-coordinates, the free wave group on `L²(ℝ)`, the L² Fourier transform intertwining modulation and translation,
 the translation representation). L5 then needs `D±`, `K = (D₊ ⊕ D₋)ᗮ` and the scattering operator `𝓕⁻¹ φ(½ + i·) 𝓕`.
 
+## L5: the Lax–Phillips system of the surface (started 2026-12-30)
+
+Tom, 2026-12-30: "Commit, start L5 / Commit F2, then build D±, K and the Lax–Phillips system of the surface".
+
+**The choice of D±.** In F2's representations: `D₊ = outRep⁻¹(L²[0, ∞))`, `D₋ = inRep⁻¹({g ∈ L²(−∞, 0] : ∫ g(u) e^{u/2} du = 0})`.
+Orthogonality is `⟨f, 𝓕⁻¹ φ(½ + i·) 𝓕 g⟩ = 0` for `f` on `[0, ∞)`, `g` on `(−∞, 0]`: push the contour into the half-plane where both
+Fourier transforms continue (`Re s > ½`, where `φ` is holomorphic but for `s = 1`) and let it go to infinity; the one obstruction is
+the pole of `φ` at `s = 1` (the constant mode, residue `3/π`), whose residue is proportional to `∫ g e^{u/2}`, so `D₋` carries that
+one constraint. In Hardy terms the constraint is the Blaschke factor of LPMargin's `Θ(w) = φ(½ + w)(w − ½)/(w + ½)`: `D₋ ↔ Θ·H²₋`,
+`K ≅ H²₋ ⊖ Θ H²₋` (the model space), whose eigenvalues are `s − ½` at the poles of `φ` in `0 < Re s < ½`: `ModularSpectrum`.
+Inputs for the contour: `phiT` holomorphic on `Re s ≥ ½` off `1` (D2), `norm_phi_le` for `|Im s| ≥ 1`, and for `Re s ≥ 3/2` the bound
+from `P2MW.S_Zeta23_WeilEF_zeta_logDeriv_partial_fraction.norm_riemannZeta_le_of_two_le_re` / `_ge_` (`‖ζ‖ ∈ [2 − π²/6, π²/6]` on
+`Re ≥ 2`) and the Gamma ratio by the Beta integral; Fourier transforms of functions of compact support on a half-line decay
+exponentially in the half-plane.
+
+**Tracks.** G1 (Opus, `WaveSystem/TrackG1/`): `scat_orth` (the orthogonality above, by density to compactly supported smooth `f`, `g`
+and the contour); stretch: for a nontrivial zero `ρ`, the exponential of the resonance is orthogonal to `scat` of the constrained
+incoming space (one more residue, killed by `ζ(ρ) = 0`): the resonance vectors lie in `K`. G2 (Opus, `WaveSystem/TrackG2/`): `Dp`,
+`Dm` as closed subspaces of `En`, invariance, `surfaceLP : RH.Paths.Scattering.LaxPhillips En` (orthogonality from G1's
+`scat_orth`), `K`, `Z`, the tree's `Z_add`, `norm_Z_le`, `eigen_re_nonpos` for it, and density of the actual cusp data in `D±`.
+
+**L5 status (2026-12-30).**
+* **G1 done** (`WaveSystem/TrackG1/`, 10 modules, 122 declarations, standard axioms; build checked here). **`scat_mem_DmL2`**: `scat`
+  maps `L²(−∞, 0] ∩ expLᗮ` into `L²(−∞, 0]` (scattering keeps incoming data incoming), hence **`scat_orth`** and `Dp_orth_Dm`;
+  `exists_nontrivial`. Proof: both slots reduced to test functions by the fundamental lemma, the contour pushed to `Re s = +∞`
+  (D2's `contour` by name; `norm_phi_le_far`: `‖φ‖ ≤ C` on `Re s ≥ 3/2` by the Beta and ζ bounds; one-sided supports decay like
+  `e^{−εσ}`, `norm_hhat_le_of_ge`), the one residue at `s = 1` killed by the constraint. Resonances: `contour_gen`, `resL`
+  (`1_{u<0} e^{(s̄₀ − ½)u}`), `Rf_symm_resL`, `res_orth_of`, **`phiT_one_sub_half`** (`φ(1 − ρ/2) = 0` at a nontrivial zero),
+  **`res_orth`**, **`res_mem_K`**, **`shift_resL`**, `neg_resA_one_sub_half`.
+* **G2 done** (`WaveSystem/TrackG2/`, 7 modules, 104 declarations, standard axioms). `Dp`, `Dm` (closed, invariant),
+  **`surface : LaxPhillips En`** (no hypothesis: `scatOrth` from G1), `surface_mem_K_iff`, the tree's `Z_add`, `norm_Z_le`,
+  `eigen_re_nonpos` for it; **`closure_span_outData`**, **`closure_span_inData`** (`D±` are the closed spans of the cusp waves leaving
+  and entering, by du Bois-Reymond, `dbr`, with one constraint for `D₋`); **`inData_mem_Dm_iff`** (the constraint is `ĥ_P(1) = 0`, the
+  mean of the profile); `Dp_ne_bot`, `Dm_ne_bot`.
+* **The join (me, `WaveSystem/Resonances.lean`, 8 theorems, standard axioms).** `resVec_mem_K`; **`Z_resVec`**: `Z(τ) e_ρ =
+  e^{conj(ρ/2 − ½)τ} e_ρ` (`U(τ)e_ρ − e^{−aτ}e_ρ ∈ D₊ ⊥ K`); **`surface_isEigen_of_pole`**, **`surface_modularSpectrum_mpr`**: every pole
+  `s` of `φ` in `0 < Re s < ½` gives the eigenvalue `s − ½` of the surface's semigroup, the `⇐` half of `ModularSpectrum`;
+  **`surface_resonance_decay`** (each decays at exactly `e^{−τ/4}`, the tree's RH); **`surface_vertical_imp_rh`** (if every eigenvalue
+  has real part `−¼`, RH). **Open:** the `⇒` half (no other eigenvalues: completeness of the `e_ρ` in `K`, the model-space statement
+  for `Θ`), hence `surface.ModularSpectrum`.
+
 ## Size and honest risk
 
 L1: one or two sessions. L4: several (Paley–Wiener from scratch). 2c is a classical theorem of real depth and is the risk: weeks.
