@@ -99,12 +99,27 @@
 -- module Vendor/Whole/Dec30/FiveProved/MKSpectral.lean a1818b879885e947
 -- module Vendor/Whole/Dec30/FiveProved/PerelmanW.lean e8aef11f1f4b91ae
 -- module Vendor/Whole/Dec30/FiveProved/PoincareGap.lean b1691d3e0d6d748c
+-- module Vendor/Whole/Dec30/FiveProved/PurerDuality.lean 5a883a70bf172baf
 -- module Vendor/Whole/Dec30/FiveProved/PurerInputs.lean 1e18b6190b230253
 -- module Vendor/Whole/Dec30/FiveProved/SmallBoxEnds.lean b4a2264344a8b7ff
+-- module Vendor/Whole/Dec30/FiveProved/TwistAction.lean f3faef66e3eedc4a
+-- module Vendor/Whole/Dec30/FiveProved/TwistAction2D.lean 8cce81c589034519
+-- module Vendor/Whole/Dec30/FiveProved/TwistBondMove.lean 2980c4dc3ac253ae
+-- module Vendor/Whole/Dec30/FiveProved/TwistJoin.lean 1e287b43072301aa
 -- module Vendor/Whole/Dec30/SwapGrowth/BlockStep.lean 9a599474a5e65913
 -- module Vendor/Whole/Dec30/SwapGrowth/SwapGrowth.lean d76c2a93863a2559
 -- module Vendor/Whole/Dec30/SwapGrowth/Window.lean 4e82f6e6cb2d350b
 -- module Vendor/Whole/Nov17/YmGapNewer/CurrentMoment.lean 60a3d6aafaa980cb
+'RH.SwapGrowth.long_doubling2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.full_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.window_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.thickness_decides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.sign_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.blocked_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.action_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.price_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.price_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SwapGrowth.later_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TransferOperator.transfer_spectrum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TransferOperator.transfer_hasRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenaiLawBridge.wilsonAction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -170,6 +185,28 @@
 'RH.GapToStrip.strip_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchWide.uniformGap_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchWide.smallBox_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.uniformGap_of_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.gap_ranges_with_szz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.szz_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.smallBox_of_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.smallBox_ranges_with_szzEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.blockW_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.purer_iff_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.defB_chain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PurerInputs.known_not_enough_with_vacuum_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PurerInputs.purer_phases_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PurerDuality.known_not_enough_with_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PurerDuality.defZ_twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistBondMove.twisted_big_le_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistBondMove.hooft_big_le_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistJoin.boxWTw_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistJoin.noFluxW_big_le_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistJoin.fluxW_big_le_small_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistAction.hasDerivAt_log_twR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistAction.twRatio_anti_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistAction2D.twistRatio_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MKSpectral.box_mkIter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MKSpectral.purity_mkIter_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SU3Floor.uniformGap_three_twentieths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SU3Floor.uniformGap_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SU3Floor.smallBox_three_twentieths' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -315,25 +352,3 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SwapGrowth.long_doubling2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SwapGrowth.full_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SwapGrowth.window_power' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SwapGrowth.thickness_decides' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SwapGrowth.sign_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SwapGrowth.blocked_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SwapGrowth.action_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SwapGrowth.price_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SwapGrowth.price_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SwapGrowth.later_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FiveProved.uniformGap_of_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FiveProved.gap_ranges_with_szz' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FiveProved.szz_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FiveProved.smallBox_of_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FiveProved.smallBox_ranges_with_szzEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FiveProved.blockW_step' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FiveProved.purer_iff_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FiveProved.defB_chain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.PurerInputs.known_not_enough_with_vacuum_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.PurerInputs.purer_phases_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.MKSpectral.box_mkIter' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.MKSpectral.purity_mkIter_mono' depends on axioms: [propext, Classical.choice, Quot.sound]

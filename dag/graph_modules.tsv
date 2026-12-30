@@ -10198,6 +10198,8 @@ Vendor.Whole.Dec30.FiveProved.PurerInputs	4dd0898d925694a618339dc0a19851437b3fb4
 Vendor.Whole.Dec30.FiveProved.RootIFlow	2a7f6f49fd0195f9c718d9fcd8c73ff31a9c99a3	1
 Vendor.Whole.Dec30.FiveProved.SmallBoxEnds	6ad6021909dd7e7edbacbf6abffb00b4d0a7dbf2	5
 Vendor.Whole.Dec30.FiveProved.StrongBSDOrder	75aafd7d2c78512393960d7de896795b7798948b	5
+Vendor.Whole.Dec30.FiveProved.TwistAction	1ee369c6a987f477c7b59bc62f60092a351ac949	14
+Vendor.Whole.Dec30.FiveProved.TwistAction2D	8a6db060806c3d7e5d1e93ef7cc6ffb6d67102d2	43
 Vendor.Whole.Dec30.FiveProved.TwistBondMove	5cf11392e8d1214766b6bc3ef05a06db4f35f32c	25
 Vendor.Whole.Dec30.FiveProved.TwistJoin	32c907b576fcbe3d9a96d10cd833dac9927073a5	30
 Vendor.Whole.Dec30.FiveProved.WilsonSphere	2c095a305e8b4cee9c652fcb53f3781823410162	9
@@ -10239,6 +10241,8 @@ Vendor.Whole.Dec30.HotHole.HotHole	c6b0dcfa7d6a01e115c8fbb14ddfa1ba84faa204	17
 Vendor.Whole.Dec30.HotHole.SoundSpeed	693508b039f2298cf2350629409ccbe7539e9007	17
 Vendor.Whole.Dec30.IcosianPrimes.EveryPrime	b2b2e10460016553106b22eb67e4d264a4282bd2	6
 Vendor.Whole.Dec30.IcosianPrimes.InertCount	44af20422f308b7b545c279d9fd7eea9773b7d8c	53
+Vendor.Whole.Dec30.KissingSlope.DilationCharge	3edeaa5ec683e88d6e8f615fec74cb4cae3fb0c3	27
+Vendor.Whole.Dec30.KissingSlope.E8Slope	4ea8f4114bc46eb56a94bc0003b456564a0be4d8	23
 Vendor.Whole.Dec30.KissingSlope.EulerPoisson	2ea75a537be0d4db8ddd95b36763798bc4bdca2e	10
 Vendor.Whole.Dec30.KissingSlope.Leech	08cd36c3a445ef40de9fe6ccc41c00ef5487fc84	52
 Vendor.Whole.Dec30.LatticeHP.LatticeGenerator	ba4b8b6dc1b2ab57a91dca071bfcbe8492b4cd6d	9
@@ -10265,8 +10269,8 @@ Vendor.Whole.Dec30.OneRule.Rule	522ee1400fa1954017fb29873cebadf7893b2cbf	14
 Vendor.Whole.Dec30.OpenEnd.At167	22cb3a3e3db5f288e8e100f14e1f21453381fc02	20
 Vendor.Whole.Dec30.OpenEnd.Echo	a1ecb656ce5d0a5aea556b02f5f6532edb42daa1	26
 Vendor.Whole.Dec30.OpenEnd.EveryLevel	8696b1f76c4b41970f23b72e82b3767441490bff	12
-Vendor.Whole.Dec30.OpenEnd.Pentagon	320e9520b4e3d57157d6da5528fee8929a272693	21
-Vendor.Whole.Dec30.OpenEnd.PentagonDet	9a2a5df3da09edb9169fb2c0dfeee48231de982b	2
+Vendor.Whole.Dec30.OpenEnd.Pentagon	f3308453650ff2d6b130f93e6ee25c2d97ac7cac	24
+Vendor.Whole.Dec30.OpenEnd.PentagonDet	b33068b0808a86b6d639028dbb0c3b78248a102e	3
 Vendor.Whole.Dec30.OpenEnd.Ray	75f3dae3e177c78874bd139913704843deca79ce	23
 Vendor.Whole.Dec30.OpenEnd.RayLight	571880b6c71307d51479023d0a9f60b972e1f9d0	8
 Vendor.Whole.Dec30.OpenEnd.Resonances167	14543324830a87ece5f82c7c65d9965889cec375	22
@@ -10274,7 +10278,7 @@ Vendor.Whole.Dec30.OpenEnd.Rounds	c109cbf0a18ba2096c25cd2a36707d8abfa72193	13
 Vendor.Whole.Dec30.OpenEnd.SerreExchange	5e31706d72c255852c220c3837e5e76fd623dfbb	9
 Vendor.Whole.Dec30.OpenEnd.ShellJoins	8a64d378e3e09b24be7142e79e526401d1375309	9
 Vendor.Whole.Dec30.OpenEnd.Shells	843c6716b124db91580a8891aef773dbc8a7da05	12
-Vendor.Whole.Dec30.OpenEnd.Winding	6f389e94c95925098c957365a79babb8fc421fef	16
+Vendor.Whole.Dec30.OpenEnd.Winding	f84443f284b5c56cde7da418027c34f98f9f5260	21
 Vendor.Whole.Dec30.SwapGrowth.BlockStep	c6d701c9d6aab898dca79ff1ef492a8c8865714c	26
 Vendor.Whole.Dec30.SwapGrowth.SharpBox	1f969ce3b3495ec88ab4c4417226bed61457bd7f	11
 Vendor.Whole.Dec30.SwapGrowth.SharpFlat	3474808e4e416f4628ae4a8298fb323f3ec2d0cd	14
@@ -10309,9 +10313,12 @@ Vendor.Whole.Dec30.ThesisDirac.FccLinks	e58aa363cbb6df66d4df68abced5156dcb9c1970
 Vendor.Whole.Dec30.ThesisDirac.GoldenClock	8114490677364e8f58285c73f70eecdec503c8f7	37
 Vendor.Whole.Dec30.ThesisDirac.GoldenDirac	e77c4551469e197cedd83e43b5a5cbcd9c1e29f4	37
 Vendor.Whole.Dec30.ThesisDirac.HandsStay	04bf7f5465d8d2342aef08000aaeb03b65c587a1	43
+Vendor.Whole.Dec30.ThesisDirac.NearSites	b1282114ec793dc113ddcfd701458b7bed51a058	21
 Vendor.Whole.Dec30.ThesisDirac.OneWilson	89b606da62d72342209348ddaee36b93a8e38a7f	43
 Vendor.Whole.Dec30.ThesisDirac.RestClock	59073b425b550e2b81a9b86ff2932da1ef603a5b	16
 Vendor.Whole.Dec30.ThesisDirac.SiteEquation	15bd524329109c68cf21102b9ec7ac21ba45054c	19
+Vendor.Whole.Dec30.ThesisDirac.SpaceField	b75bc3fef7fff774f1c709e9277f9d0d8fe8641b	25
+Vendor.Whole.Dec30.ThesisDirac.WhatPulls	85b58d0b299bdaf6e0ca91c846933bf53f15229d	10
 Vendor.Whole.Dec30.ThesisDirac.WilsonGap	516b32735034dde4695af035661cb1ec2411d112	22
 Vendor.Whole.Dec30.TwinLink.BetweenChain	3cd78c2686eeacafff4ef0840cdd4ff742e1cdf3	7
 Vendor.Whole.Dec30.TwinLink.ChiralChain	c60bd445e4d7270860d5d1ffccf606eb76bbc04d	5
@@ -10357,6 +10364,7 @@ Vendor.Whole.Dec30.TwinLink.WholeChain	b6b8b3a291f142d8d2ec7d01d3e30669a48f8a74	
 Vendor.Whole.Dec30.TwinPrime.CubicCharacter	4cb8291019bd6bebb6aad9b3190f34d8ed354f34	34
 Vendor.Whole.Dec30.TwinPrime.CubicReduction	4a148828def404dff3268d0bc7b5bd300e7dd322	36
 Vendor.Whole.Dec30.TwinPrime.CubicTorus	70d16813a637aec1b5f73c7cc8571dc531652bc2	51
+Vendor.Whole.Dec30.TwinPrime.FrickeCharacter	ac3cc2c8da1405430335b181ba7ad210687fca11	7
 Vendor.Whole.Dec30.TwinPrime.ParityInput	3ae9c9a2cc23755e243164b6bc4a97fc4ae45d10	8
 Vendor.Whole.Dec30.TwinPrime.Pellet	07c4676f691869b53016582eb057fe80e91821c3	15
 Vendor.Whole.Dec30.TwinPrime.QuadraticCount	301ea2d2b049bc68f62a5cbf0798b7931c0bc2d3	5
