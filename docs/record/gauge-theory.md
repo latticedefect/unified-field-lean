@@ -810,7 +810,12 @@ Adding the two proved facts the no-go left out, one vacuum at each side and the 
 one vacuum phase and one flux phase, `Z = p^V + q^V`, has all of them and still breaks the inequality at every box, with the fine defect above any `d < 1/2`
 (`RH.PurerInputs.known_not_enough_with_vacuum_centre`, `not_enough_up_to_half`). Inside the family the inequality holds exactly when the step raises the flux phase's
 weight per coarse site at least as much as the vacuum's, `σ_c ≤ 2⁴ σ_f` with `σ = log(p/q)` (`purer_phases_iff`), and it is forced if the step loses nothing on the
-vacuum (`purer_of_cold_vacuum`). What is missing is an input about how the step moves weight between the sectors.
+vacuum (`purer_of_cold_vacuum`). What is missing is an input about how the step moves weight between the sectors. 't Hooft's duality does not supply it either (join 510, `RH.PurerDuality`). With the duality in both forms, spectral at every
+slice and the tree's own 64-twist predicate `YMCentre.Twist.DualityAll` at every box, a vacuum with an octet in the eight electric flux sectors,
+`p^V + 8q^V`, still breaks the inequality at every box, with the fine defect above any `d < 8/9` (`duality_eight`, `dualityAll_eightSpec`,
+`known_not_enough_with_duality`, `not_enough_up_to_eight_ninths`). The witness is 't Hooft's dual pair, the confined vacuum and a Higgs octet; the octet
+cancels in every twisted function, so every twisted box is pure and the duality cannot see the defect (`defZ_twisted`). Inside the family the criterion is
+again `p_c q_f¹⁶ ≤ q_c p_f¹⁶` (`purer_mphases_iff`), and the duality is a real constraint: the flux phase of `phases` fails it (`not_duality_phases`).
 
 Two of the pieces are now proved, and the third is located. SameTable's box defect is PurityStep's for every plaquette weight
 (`defB_eq_defW`, the time-slicing redone for weights). With the renormalisation invariance (`defB_renorm`), the end of the descent is
