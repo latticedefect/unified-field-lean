@@ -466,6 +466,11 @@ jitterbug turns by on `Gr(3, 6)`. Two cells overlap by a cosine, which is Wilson
 (`glue_is_wilson`), a ring of cells is light's torus (`ring_is_light`), and the cell's turn by a third is triality
 (`turn_is_triality`).
 
+Past `g = 2`, where the real electron is, the torus alone is not enough, and what is missing is one term: for `2 ≤ g ≤ 6` the electron's partition function is light's torus with the
+same angle plus `2x sinh(s x/2π)`, `s = 2π(g/2 − 1)` the angle by which the spin gets ahead of the orbit in one round (`RH.SpinSlip.past_the_edge`, `after_round`, with the
+known frequencies of the momentum and the spin put in). The slip is minus twice light's angle (`slip_angle`), and the torus is the electron exactly when there is none
+(`torus_misses_iff`). *Speculative, exploratory:* with Schwinger's one-loop anomaly put in the slip is `α` radians (`slip_at_rest`, `electron_alpha`); its size is an input.
+
 With no averaging `Gr(3, 6)` has a crease at the cell at rest, which is selected (`rest_selected`), where three copies
 of light count six (`hard_six`). Two things in this tree fix a strength. The closed formula for the exchange between
 neighbouring classes does: its limit is `115830/691²` (`RH.ExchangeCoupling`). A prime does too: for each `q` there is

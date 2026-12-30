@@ -11204,3 +11204,19 @@ the congruence of `E`'s 7-isogeny.
   evaluation, and it agrees with the ten kernel counts.
 - `kleinCount_mod_seven` is an orbit count.
 - The named statement mentions both curves, and nothing proved here implies it.
+
+## 367. Past `g = 2` the electron is light's torus plus its slip, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes.* Tom: "chase alpha as the defect angle", "Spin slip in Lean / Join the electron's slip to the tree's light angle; α's size stays an input". Lean: `Vendor/Whole/Dec29/SpinSlip/SpinSlip.lean`, `RH.SpinSlip`, 16 theorems, standard axioms.
+
+**What was there**, used by name. `RH.RunningElectron.partition` (the levels `2n + 1 ∓ g/2`), `light`, `angle g = π(1 − g/2)`, `electron_is_light` for `|g| ≤ 2`, `run_and_wobble`; `anomaly`, `wobble_at_rest`, `wobble`. `LightTorus.lean` named "the levels past `g = 2`" as missing; the real electron, `g = 2.0023`, is there.
+
+**In Lean.**
+- **`past_the_edge`**, `2 ≤ g ≤ 6`: `x cosh(gx/2)/sinh x = (x/π)² ∫ e^{−(x/π)²A} light(angle g, A) dA + 2x sinh(slip g · x/2π)`, `slip g = 2π(g/2 − 1)`. **`torus_misses_iff`**: at any one temperature the torus is the electron exactly when `slip g = 0`; `slip_read` gives the slip back.
+- **Why the name.** `after_round`: with the momentum turning at `ω/γ` and the spin at `ω(1/γ + g/2 − 1)` (put in), after the time of a round the momentum has closed and the spin is ahead by `γ · slip g`; `closes_iff` for `n` rounds. `pair_phase`: in the time of an orbit the level `n + 1` up gains the phase `slip g` on the level `n` down; `pairs_iff`: they are one level exactly at `g = 2`.
+- **The join.** `slip_angle`: `slip g = −2 · angle g`.
+- **`α` put in.** `slip_at_rest`: with the one-loop anomaly the slip is `α` radians; `electron_alpha`: the electron is light's torus with the angle `−α/2`, plus `2x sinh(αx/2π)`; `whole_turn`: a whole turn more in a round at `γα = 2π` (440 MeV); `anomaly_is_light`.
+
+**What it teaches.** Up to `g = 2` the electron is light with an angle. Past it the lowest level is below zero, the torus has only its absolute value, and what is left over is that level against its mirror image. So what in the electron is not light is its slip, and at one loop the slip is `α`.
+
+**Triviality, and what it does not say.** The torus does not see the sign of its angle, so past the edge it is the electron with the magnet `4 − g` (`mirror_electrons`); the rest is `cosh A − cosh B`. `slip_angle` compares two definitions; `slip_at_rest` is `α/2π` times `2π`. The two sides of `past_the_edge` were compared by quadrature at six values of `g` before the proof. The slip is the same at one loop for every charged lepton, so it does not measure the mass, and nothing here gives the size of `α`: measured, the electron's slip is `1/137.24`.

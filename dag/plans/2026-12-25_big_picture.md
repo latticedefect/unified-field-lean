@@ -7232,3 +7232,9 @@ Tom: "a regular pentagon can be partitioned into 4 congruent connected polygonal
 **What it says.** A closing symmetry has an odd number of mirror pairs and cannot be halved; the pivot off the mirror opens it.
 
 **α, speculative.** As an angle that fails to close, α is the spin's gain on the orbit in each turn of an electron in a field: `α` radians at first order, `1/137.24` measured, zero at Dirac's `g = 2`. That is a place where α is a defect angle; its size is put in, and none of the tree's geometric defects has it.
+
+### 10.350 The 29th: what in the electron is not light is its slip
+
+Tom: "Join the electron's slip to the tree's light angle; α's size stays an input". Join 367, `RH.SpinSlip`, 16 theorems, standard axioms. For `|g| ≤ 2` the electron in a field was light's torus with an angle (`electron_is_light`). `past_the_edge`: for `2 ≤ g ≤ 6` it is that torus plus `2x sinh(slip · x/2π)`, where `slip = 2π(g/2 − 1)` is what the spin gains on the orbit in a round (`after_round`), minus twice light's angle (`slip_angle`). The torus is the electron exactly when nothing slips (`torus_misses_iff`).
+
+**`α`, speculative.** With Schwinger's `α/2π` put in, the slip is `α` radians (`slip_at_rest`). It says where `α` is a defect angle, not why it has its size.
