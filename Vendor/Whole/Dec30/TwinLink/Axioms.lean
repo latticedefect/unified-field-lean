@@ -8,6 +8,8 @@ import Vendor.Whole.Dec30.TwinLink.EveryPrimeTwin
 import Vendor.Whole.Dec30.TwinLink.SixthShell
 import Vendor.Whole.Dec30.TwinLink.SixthChain
 import Vendor.Whole.Dec30.TwinLink.TwinLadder
+import Vendor.Whole.Dec30.TwinLink.CoxeterThirty
+import Vendor.Whole.Dec30.TwinLink.LadderPhase
 import Vendor.Whole.Dec30.TwinLink.Rungs
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
@@ -151,3 +153,12 @@ import Vendor.Whole.Dec30.TwinLink.Rungs
 #print axioms RH.TwinLink.twin_rung_mod_eight
 #print axioms RH.TwinLink.lucas_twin_rungs
 #print axioms RH.TwinLink.ladder_twin_chain
+#print axioms RH.TwinLink.coxeter_thirty
+#print axioms RH.TwinLink.lucas_binet
+#print axioms RH.TwinLink.lucas_odd_add
+#print axioms RH.TwinLink.lucas_odd_sub
+#print axioms RH.TwinLink.twin_rung_middle
+#print axioms RH.TwinLink.ladder_phase
+#print axioms RH.TwinLink.ladder_phases
+#print axioms RH.TwinLink.rung_seven_coxeter
+#print axioms RH.TwinLink.sixth_shell_points
