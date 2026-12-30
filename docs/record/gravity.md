@@ -318,7 +318,9 @@ neighbours, twins and `p, 2p + 1` all give the unlinked values (computed; the ya
 the logarithms of the primes (`beams_unlinked`). At small primes the table's own waves are not quite unlinked: their turns at two nearby primes lean against each other as `−cos` of the angle the wave's
 clock at the infinite place turns between them, `t log(q/p)` with `t = Im s` (`RH.GLnWaves.isEigenform`, `Kind.shifts (.maass t)`), by about `3.5/√p`
 (computed on 60 rigorous LMFDB waves, `p ≤ 1000`; join 410). The infinite place is one more place of trapped light, and the finite latitudes feel it in
-pairs; as `p` grows the lean fades and the Haar independence is what is left.
+pairs; as `p` grows the lean fades and the Haar independence is what is left. The same holds on all 2,202 level-one waves of the LMFDB, odd and even alike
+(join 412). One prime at a time a different global datum shows: the odd waves, whose swap carries a minus sign and forces a zero at the centre
+(`HeckeWave.fe`, `lambda_one`), have their latitudes tilted below Haar's, the even waves above, by the same amount.
 
 ## Mass is the turning of the charged part round the Higgs value
 

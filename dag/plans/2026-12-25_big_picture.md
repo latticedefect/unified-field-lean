@@ -7630,3 +7630,9 @@ the spectral radius, of the Coxeter element of `E₁₀`. `En_lehmer`: on the wh
 `LehmerConjecture` is stated and not proved; `lehmer_sharp` says `λ` is the best one could ask. 56 theorems, standard axioms.
 
 **What it says.** `E₈` turns, `E₉` shears, `E₁₀` stretches, and its stretch `λ` is the least on the line from `E₁₀` on.
+
+### 10.391 The 29th: all the table's waves: the swap tilts one prime, the clock links two
+
+Tom: "we have the mcp on the machine"; "its works". Join 412, computed: every level-one Maass form of the LMFDB's rigorous table, 1092 odd and 1110 even, in one export through the LMFDB connector.
+
+**What it says.** Join 410's link holds on all of them and for both parities: two nearby primes lean against each other as `−cos` of the angle the infinite place's clock turns between them, at about `3.2/√p`; waves of low and high `t` fall on one curve against that angle and on none against `h/p`. One prime at a time a different global datum shows: the odd waves, whose swap carries a minus sign and so a zero at the centre (`lambda_one`), have latitudes tilted below Sato–Tate, the even waves above, mirror images bin by bin. The swap tilts one prime; the clock links two.

@@ -12601,3 +12601,23 @@ any Coxeter group (the affine `E₉` has infinite order and radius 1); `En_lehme
 **Triviality, and what it does not say.** `LehmerConjecture` stays open here. Not vacuous: `M(L) = λ` is computed from the factorization, not assumed,
 and agrees with `coxStar_eigenvalue` (`1.17 < λ < 1.18`); the bound `En_lehmer` is strict for `n > 10` in the numbers (`M(E₁₁) ≈ 1.2304`, `M(E₁₂) ≈ 1.2612`, rising towards the plastic number `1.3247`), though only `≤`
 is proved.
+
+## 412. On all 2,202 level-one waves of the LMFDB the clock link holds, and one prime's tilt follows the swap's sign, 2026-12-29
+
+Tom: "we have the mcp on the machine"; "its works". Computed, not proved; no Lean. It goes on from join 410. Numbers in `compute/pair_primes_2026-12-29/` (`lmfdb_export.py`, which carries the export's SQL; `clockturn.py`, `tablewaves.py`, `paritybias.py`; `results_*_odd.txt`, `results_*_even.txt`, `results_paritybias.txt`).
+
+**What was there**, used by name. Join 410 and its names (`RH.GLnWaves.isEigenform`, `Kind.shifts 1 1 (.maass t)`, `TrappedWave.wave_trapped`). `HeckeWave.fe` (`Vendor/Whole/Dec22/HartnollAdelic/WaveLambda.lean`): an odd wave's swap carries a minus sign, `Λ(w) = −Λ(2 − w)`, and so `lambda_one`: `Λ(1) = 0`, a zero forced at the centre. `Kind.shifts e 1 (.maass t)` with `e = 0` for the even forms.
+
+**Data.** One `export_query` through the LMFDB connector, five connector calls in all, one download (45.9 MB): every level-one weight-zero form of the rigorous table, 1092 odd (`t` from `9.5337` to `177.9845`) and 1110 even (`13.7798` to `184.9240`), `a(n)` for `n ≤ 1000` (the LMFDB holds no more), largest error `1.5·10⁻⁶⁶`, Hecke's relations to `1.8·10⁻¹⁵`. The first 60 odd forms are join 410's, identical.
+
+**In numbers.**
+- **The clock link holds on all of them, for both parities.** Low-`t` and high-`t` halves against the clock turn `t log(q/p)`: `χ² = 12.6` (odd), `21.2` (even) on 12 bins; against `h/p`: `322.3`, `339.5` on 11. The same `−cos` curve for both: about `−0.13` at `0.25` to `0.5`, zero near `1.5` to `2`, `+0.04` to `+0.06` at `2` to `4`, `−0.01` to `−0.03` at `4` to `8`, positive at `8` to `12`.
+- **The fade is `1/√p` with one constant.** At turn `< 0.5`, `√p C₁₁ = −3.24 ± 0.42`, `−3.34 ± 0.32`, `−3.26 ± 0.21` (odd) and `−3.40 ± 0.51`, `−3.46 ± 0.36`, `−3.02 ± 0.23` (even) for `p` in `[150, 350)`, `[350, 600)`, `[600, 1000]`: `C₁₁ ≈ −3.2/√p` at small turn.
+- Neighbours pooled: `−0.031 ± 0.002` (odd), `−0.020` (even), weaker than join 410's `−0.119` because at larger `t` neighbouring primes have already turned past the negative stretch of the curve; 726 of the 1092 odd forms have a negative neighbour sum. No form carries its own clock one prime at a time (`0` of 1092, `0` of 1110).
+- **One prime: the tilt follows the swap's sign.** Mean `a(p)` is `−0.0266 ± 0.0023` for the odd forms and `+0.0292 ± 0.0023` for the even, where Sato–Tate gives `0`; binned by `p/r` the two are mirror images in every bin, bumps included (`−0.049` and `+0.049` at `p/r` in `[3, 4)`).
+
+**What it teaches.** Two pieces of global data reach the finite primes, by different routes. The swap's sign tilts each prime's latitude: the odd waves, whose swap is `Λ(w) = −Λ(2 − w)`, lean below Sato–Tate and the even ones above, by the same amount. The infinite place's clock links two primes, the same for both parities, `−cos(t log(q/p))` at about `3.2/√p`. Both fade as `p` grows, and Haar's independence (join 406) is what is left.
+
+**Reading, not shown.** The odd waves' swap forces `Λ(1) = 0` (`lambda_one`), a zero at the centre. A central zero pulls the prime sum negative in the explicit formula, the way rank pulls an elliptic curve's `a(p)` negative (Nagao's and Mestre's sums, the heuristic behind BSD's rank); the odd waves' tilt would be that pull and the even waves' its mirror. The kind of effect reported as murmurations; not checked against that literature or against Kuznetsov.
+
+**Open.** Both laws as theorems with their constants (`−3.2/√p` for the link, `∓0.025` for the tilt), and coefficients beyond `n = 1000`, which the LMFDB does not hold.
