@@ -8,12 +8,13 @@
 -- module Vendor/Whole/Dec28/GhostField/GhostField.lean f958b0bb5091bdc1
 -- module Vendor/Whole/Dec29/SpinSlip/SpinSlip.lean f3ff944726e2a696
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/HeckeGalois.lean 3a124d6c6571243c
--- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 974f2b9711c2c7a7
--- module Vendor/Whole/Dec30/ThesisDirac/FccField.lean b92f60b498675e7f
--- module Vendor/Whole/Dec30/ThesisDirac/FccLinks.lean 63d7b78d4a9ec001
--- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean 0d20dc322cacac51
--- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean febb709e28c94367
--- module Vendor/Whole/Dec30/ThesisDirac/RestClock.lean ee686a9544f7b095
+-- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean 61f99df4be12f66e
+-- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 97ac8ba417caf545
+-- module Vendor/Whole/Dec30/ThesisDirac/FccField.lean 695845defec0f529
+-- module Vendor/Whole/Dec30/ThesisDirac/FccLinks.lean 22d9f0126b6aacbb
+-- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean f0dc7eefd4f0495b
+-- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean ddd678921a6cee33
+-- module Vendor/Whole/Dec30/ThesisDirac/RestClock.lean c6ca899d4aa121f4
 -- module Vendor/Whole/Dec30/TwinLink/NormPi.lean 02ec12f12994e492
 -- module Vendor/Whole/Nov17/YmGapNewer/LinkHolonomy.lean 2b06f2f173809cd3
 'RH.ThesisDirac.gold_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -57,6 +58,21 @@
 'RH.ThesisDirac.zeros_of_hop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.extra_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.extra_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.seen_landing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.mass_of_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.no_mass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.shares_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.share_green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.share_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.share_blue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.three_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.colouring_no_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.seen_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.cells_tilted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.hecke_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.seen_meanHop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.pull_on_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.electron_of_field' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -96,4 +112,4 @@
 'RH.GhostField.phi4_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.T4_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.norm_three_add_phi_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 11931 MB, largest Lean process 5590 MB, 3 s compiling, done
+memguard: lowest available 7488 MB, largest Lean process 5775 MB, 6 s compiling, done
