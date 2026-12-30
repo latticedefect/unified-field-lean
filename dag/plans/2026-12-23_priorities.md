@@ -94,6 +94,15 @@ The counts are Lean folders / notes that name the idea.
      (`RH.OggShtuka.cmEpoch_supersingular`, item 7), and at the split primes (`RH.OggShtuka.deuring_criterion_8000`,
      item 7). The split direction for `D = −7` too (2026-12-28, item 7). Still open here:
      Eichler–Shimura and Jacquet–Langlands at level `N`.
+   - 2026-12-29 (`Vendor/Whole/Dec29/RHPhysics/`, joins 396, 399, 402), Jacquet–Langlands at every prime level `p`, Brandt to forms, with no
+     hypothesis: every cusp eigenvalue of the supersingular Hecke matrix `B(ℓ)` is `α + ᾱ` for a root of the Weil polynomial of `X₀(p)` mod
+     `ℓ` (`RH.Physics.frobenius_trace_every_level`), and `minpoly ℤ (T_ℓ | S₂(Γ₀(p)))` kills `B(ℓ)` on degree-zero vectors, so each such
+     eigenvalue is a Galois conjugate of an eigenvalue of `T_ℓ` on `S₂(Γ₀(p))` (`brandt_hecke_every_level`, `brandt_galois_every_level`, on
+     FLT's `freeAlgebra_lift_heckeOperatorBar_eq_zero_of_lift_cuspForm_eq_zero` and `moduleFinite_heckeAlgebra_two`). Every such eigenvalue is
+     carried by an eigenform in constantterm/gln's sense (`isEigenform_of_eigenvalue`), so on `EigenformSource` its newform's completed
+     `L`-function is on the line (`brandt_adelic_every_level`). This replaces one half of the thesis's axiom
+     `JacquetLanglandsB2.brandt_eq_newform_hecke`. Still open: the converse (forms to Brandt), multiplicities, composite level, and the Galois
+     stability of the `T_ℓ` spectrum.
 10. **Siegel–Weil and Eichler's commutation relation**, giving `CountCL`, then `CLSpectrum`, then the rank-16 holonomy (13/19). This
     is the `eichler_relation` folder.
 11. **Spectral theory of `SL(2, ℤ)\ℍ`** (trace formula 24/43, Eisenstein series 23/16):
