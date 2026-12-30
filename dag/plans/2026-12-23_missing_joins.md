@@ -14461,6 +14461,8 @@ Tom, on the vacuum's mass `(23 · 29 + 1)/4 = 167`: "wire in to 167 hoels but ca
 
 **Not here.** Holes of a level for the cusp forms (their traces are the Hecke eigenvalues at `N`, not `σ(N)`); a meaning for 167 beyond `667 = 4 · 167 − 1`.
 
+**Wired to the tree's rung holes and to Fricke** (Tom: "can we do this for all levels", "isn't the math in there", "it should be you might not be searching"; commit 7df7140bf, 4 more names, standard). All of disk searched by the object: no level-`N` statement was there, but its pieces were. **`vacuum_is_rung_hole`**: the vacuum of the level `N` is the tree's rung hole `M = D/4`, `a = √(D − 1)/2` at `D = N + 1` (`RH.TouchStep.touch`, Nov16), touch `½ log N` (`touch_eq`), horizon gap `(N − 1)/2`, the rung of the pair `(1, N)` (`RH.RungsTouch.rung_horizon_gap`, Nov22). **`hole_touch`**: every hole's trace is `d + e = 2√(de) cosh(½ log(e/d))`. **`level_sigma_touch`**: `2σ(N) = Σ_{d ∣ N} 2√N cosh(½ log((N/d)/d))`; at a prime power the vacuum term is Eisenstein's photon at the touch (`RH.RungsTouch.eisenstein_photon_at_touch`). **`level_swap`**: the inversion of the horizons is Frobenius on the pair (`RH.HalfTurns.frobM`, `d ↦ N/d`) and Fricke's involution of the level (`RH.HalfTurns.frickeM`, `i d/N ↦ i (N/d)/N`), the divisor swap `d ↔ N/d` that Fricke makes on eta quotients (`intake/raw/thesis_rh/notes/hjo_solomon_brandt_map_2026-08-31.md`, §4.3(a)).
+
 ## 510. 't Hooft's duality does not give `Purer` either: the defect hides in the sector every twist cancels, 2026-12-30
 
 Tom: "Try the duality". Lean: `Vendor/Whole/Dec30/FiveProved/PurerDuality.lean` (`RH.PurerDuality`, 27 theorems printed, standard axioms; built by a builder agent, rebuilt and checked by the main session).

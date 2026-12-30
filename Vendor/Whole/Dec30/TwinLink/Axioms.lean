@@ -364,3 +364,7 @@ import Vendor.Whole.Dec30.TwinLink.LevelHoles
 #print axioms RH.TwinLink.phase_coxeter_middle
 #print axioms RH.TwinLink.rung_phase_coxeter
 #print axioms RH.TwinLink.phase_coxeter_chain
+#print axioms RH.TwinLink.level_swap
+#print axioms RH.TwinLink.vacuum_is_rung_hole
+#print axioms RH.TwinLink.hole_touch
+#print axioms RH.TwinLink.level_sigma_touch
