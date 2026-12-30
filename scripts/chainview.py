@@ -31,6 +31,8 @@ CITED = [
                      'cusp_winding', 'photon_walls', 'edge_root', 'zero_mode_eq', 'edge_summable_iff', 'bulk_edge']),
     (O + 'FractalInvariance', ['cof_spec', 'fractal_invariance', 'cof_sum', 'cof_values', 'orbit', 'order_68', 'modulus']),
     (O + 'GoldenAngle', ['fib_div_phi_sq', 'golden_angle', 'golden_angle_sub', 'golden_angle_floor']),
+    (O + 'WindingFamily', ['mass_hop', 'eigen_sq_le', 'vacuum_walls', 'mode_walls']),
+    (O + 'WindingEveryLevel', ['every_level_walls']),
     (MR + 'MassRule', ['mass_rule', 'light_iff', 'energy_momentum']),
     (MR + 'TurnCost', ['pair_is_dirac', 'mass_of_phase', 'fair_turns_no_mass']),
     (MR + 'TurnHand', ['crystal_no_mass', 'every_turn', 'mass_is_rate']),
@@ -78,6 +80,7 @@ BODY = N.STORY + r'''
 <section class="story" id="wind">
   <h2>The winding: an integer that cannot stop halfway</h2>
   <p>§17.3 of the chain takes the loop h(k) = σ + (1 − σ)e<sup>−ik</sup>: it winds once for σ &lt; ½ and not at all for σ &gt; ½ ({{ssh_winding}}, as a contour integral, {{wind_root}}). Tom's later paper takes the same count for the local factor of a Hecke mode, 1 − λu + qu², round the circle |u| = q<sup>−σ</sup>. The winding is the number of its roots inside ({{wind_two_roots}}). For a mode on Ramanujan's range, λ² ≤ 4q, both roots lie on |u| = 1/√q, so the winding is 2 below σ = ½ and 0 above ({{ihara_winding_sigma}}), with ν(σ) + ν(1 − σ) = 2 ({{winding_duality}}). Past the bound the roots are real and of different sizes, and on the critical circle the winding is 1 ({{halfway}}). So a mode is Ramanujan exactly when its winding never stops at 1 ({{ramanujan_iff_no_halfway}}). At 167 every cusp mode jumps at σ = ½ ({{cusp_winding}}), and the photon, λ = 3, has its walls at σ = 0 and σ = 1 ({{photon_walls}}).</p>
+  <p>The same holds at every prime level. For a half-step family, Ward's q + 1 and Eichler's balance make the step self-adjoint for the masses ({{mass_hop}}), so the tree's quadratic-form Ramanujan bound gives λ² ≤ 4q for every eigenvalue but the vacuum's ({{eigen_sq_le}}); the vacuum's factor (1 − u)(1 − qu) has its walls at σ = 0 and 1 ({{vacuum_walls}}), and every mode of the family has its walls at 0, ½ or 1 ({{mode_walls}}). With the tree's Ramanujan bound for the supersingular Hecke family at every prime level and every ℓ ≠ p, this is unconditional ({{every_level_walls}}).</p>
   <p>The chain's edge states hold for its own toy exactly. On the half-infinite chain every state of zero energy is one state, the bulk loop's root raised to the site ({{edge_root}}, {{zero_mode_eq}}); it is normalisable exactly when σ &lt; ½ ({{edge_summable_iff}}), so an edge state exists exactly when the bulk winds once ({{bulk_edge}}).</p>
   <p>This is a statement about each local factor, Ramanujan's bound prime by prime. No map takes ζ to the loop, and the zeros of ζ do not follow from it.</p>
 </section>

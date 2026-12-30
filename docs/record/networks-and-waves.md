@@ -441,6 +441,9 @@ homogeneous sum of the two numbers, and modulo 137 the scale 144 has order 68 an
 The golden angle is `360/φ² = (5/2)(F₁₀ + φ⁻¹²) = 540 − 180√5` (`RH.OpenEnd.GoldenAngle.golden_angle`), from `F(n + 2)/φ² = F(n) + ψⁿ⁺²` (`fib_div_phi_sq`):
 its 137.5 is `360 · 55/144`, the remainder `(5/2)φ⁻¹²` is the error of the Fibonacci convergent, and its floor is `137 = F₁₂ − 7` (`golden_angle_floor`). The chain's
 reading of it as `α⁻¹ + ½` is speculative and misses the measured value by 0.028.
+At every prime level `p` and for every prime `ℓ ≠ p`, every eigenvalue of the supersingular Hecke family is the vacuum's `ℓ + 1`, whose Ihara factor winds `2, 1, 0`
+round `|u| = ℓ^{−σ}` with walls at `σ = 0` and `1`, or its factor winds `2` below `σ = ½` and `0` above (`RH.OpenEnd.WindingEveryLevel.every_level_walls`, from
+`RH.FltInputs.ramanujan_every_level` through `RH.OpenEnd.WindingFamily.mode_walls`): the walls are at `0`, `½`, `1` and nowhere else.
 
 **Lax and Phillips for the 167 network with a cusp** (Track J2, `RH.WaveSystem.TrackJ2`). A discrete-time Lax–Phillips structure holds the surface, sampled in time,
 and the graph alike (`surfaceZ_isEigenZ`). With one loop of the class `12` opened into Serre's ray, the compressed wave operator in the ray's translation

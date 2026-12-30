@@ -8445,3 +8445,11 @@ Tom: "Let curvature spread". Join 535 (`RH.ThesisDirac`, 582 theorems in the fol
 **What it says.** Chapter 12 has a cost `K|∇Φ|²/2` for a field that changes from place to place. The action of the Ricci step has an entropy to the old network. Give a share of it to the neighbours' networks: for small differences that is chapter 12's term, and the logarithms of the weights obey the heat equation exactly (`near_equation`). For the electron of 197 the field is two numbers at a site, with its density as the source, and the electron keeps its line and loses bare mass (`electron_and_space`, `uniform_electron`). If nothing pulls the field back it is Newton's `1/r` in empty space (`newton`), and chapter 11's own lattice shows it once the edge and the volume of a cell are counted. But the network's curvature does pull it back: the flow at 197 ends in one network with the curvature `−0.314` on all roads, and every field around it dies out (computed), so it has a range (`field_range`).
 
 **What it teaches.** It is no gravity. It has a range, the two golden waves make each other heavier while like makes like lighter (`golden_heavier`, `own_kind_lighter`), and light is left out. What light and matter share is the motion from cell to cell, so the next thing to weigh is the 24 ways.
+
+### 10.500 The 30th: the walls at every prime level
+
+Tom: "Every level". Join 536 (7 theorems, standard axioms, the FLT inputs underneath).
+
+**What it says.** At every prime level `p` and for every prime `ℓ ≠ p`, every eigenvalue of the supersingular Hecke family is the vacuum's `ℓ + 1`, whose Ihara factor winds `2, 1, 0` round `|u| = ℓ^{−σ}` with walls at `σ = 0, 1`, or its factor winds `2` below `σ = ½` and `0` above (`every_level_walls`, from `RH.FltInputs.ramanujan_every_level` and `mode_walls`).
+
+**What it teaches.** The strip's anatomy at 167 holds at every level: walls at its edges for the vacuum, a jump by two at the critical line for every other mode.

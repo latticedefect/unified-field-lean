@@ -19,6 +19,8 @@
 -- module Vendor/Whole/Dec30/OpenEnd/ShellJoins.lean 317dcf4e68ce8cfa
 -- module Vendor/Whole/Dec30/OpenEnd/Shells.lean 36d1053f1849b9e6
 -- module Vendor/Whole/Dec30/OpenEnd/Winding.lean 884069bc84f3eca1
+-- module Vendor/Whole/Dec30/OpenEnd/WindingEveryLevel.lean 03b5708ba5f0f804
+-- module Vendor/Whole/Dec30/OpenEnd/WindingFamily.lean 4631c23cf5f06007
 'RH.OpenEnd.echo' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.echo_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.closed_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -92,6 +94,11 @@
 'RH.OpenEnd.GoldenAngle.golden_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.GoldenAngle.golden_angle_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.GoldenAngle.golden_angle_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.WindingFamily.mass_hop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.WindingFamily.eigen_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.WindingFamily.vacuum_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.WindingFamily.mode_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.WindingEveryLevel.every_level_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.mass_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.light_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.energy_momentum' depends on axioms: [propext, Quot.sound]
@@ -109,4 +116,4 @@
 'RH.TwistedNode.sky_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwistedNode.two_skies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinNode.twelve_pentagons' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 17511 MB, largest Lean process 5171 MB, 3 s compiling, done
+memguard: lowest available 8008 MB, largest Lean process 7797 MB, 46 s compiling, done

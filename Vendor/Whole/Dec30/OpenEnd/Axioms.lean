@@ -12,6 +12,8 @@ import Vendor.Whole.Dec30.OpenEnd.Pentagon
 import Vendor.Whole.Dec30.OpenEnd.Winding
 import Vendor.Whole.Dec30.OpenEnd.FractalInvariance
 import Vendor.Whole.Dec30.OpenEnd.GoldenAngle
+import Vendor.Whole.Dec30.OpenEnd.WindingFamily
+import Vendor.Whole.Dec30.OpenEnd.WindingEveryLevel
 
 #print axioms RH.OpenEnd.lead_wave
 #print axioms RH.OpenEnd.P_mulVec
@@ -239,3 +241,10 @@ import Vendor.Whole.Dec30.OpenEnd.GoldenAngle
 #print axioms RH.OpenEnd.GoldenAngle.golden_angle_bounds
 #print axioms RH.OpenEnd.GoldenAngle.golden_angle_floor
 #print axioms RH.OpenEnd.GoldenAngle.pell
+#print axioms RH.OpenEnd.WindingFamily.mass_hop
+#print axioms RH.OpenEnd.WindingFamily.perp_of_eigen
+#print axioms RH.OpenEnd.WindingFamily.eigen_sq_le
+#print axioms RH.OpenEnd.WindingFamily.vacuum_walls
+#print axioms RH.OpenEnd.WindingFamily.mode_walls
+#print axioms RH.OpenEnd.WindingFamily.no_halfway
+#print axioms RH.OpenEnd.WindingEveryLevel.every_level_walls
