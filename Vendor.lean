@@ -15756,6 +15756,8 @@ import Vendor.Whole.Dec29.DimensionVelocity.DeligneMoments
 import Vendor.Whole.Dec29.DimensionVelocity.ClassesLow
 import Vendor.Whole.Dec29.DimensionVelocity.Classes10
 import Vendor.Whole.Dec29.DimensionVelocity.LehmerDesigns
+import Vendor.Whole.Dec29.LehmerMahler.Salem
+import Vendor.Whole.Dec29.LehmerMahler.Family
 import Vendor.Whole.Dec29.DimensionVelocity.Axioms
 import Vendor.Whole.Dec29.StrongBSD.Statement
 import Vendor.Whole.Dec29.StrongBSD.DensityLeading

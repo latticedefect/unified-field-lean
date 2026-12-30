@@ -354,6 +354,17 @@ is a quarter turn, and the boost `τ(p)²/(4p¹¹) − 1` never takes its least 
 finite real rapidity `u` (`deligne_lehmer_iff_rapidity`). The file calls these Lehmer's statement in other words; the
 placement is new.
 
+## Lehmer's number is the stretch of `E₁₀`
+
+Lehmer's 1933 question, a different statement from the `τ` one above: is there a gap between 1 and the Mahler measures of integer polynomials, with
+`λ = 1.17628…` the least above 1? Lehmer's polynomial `L(x) = x¹⁰ + x⁹ − x⁷ − x⁶ − x⁵ − x⁴ − x³ + x + 1` is `x⁵ T(x + 1/x)` with
+`T(y) = y⁵ + y⁴ − 5y³ − 5y² + 4y + 3`; four roots of `T` lie in `(−2, 2)` and one near `2.0264`, so `L` is five quadratics `x² − yx + 1`, four with
+roots on the unit circle, and `M(L) = λ`, `1.17628 < λ < 1.17629` (`RH.LehmerMahler.lehmer_factor`, `mahler_lehmer`, `lehmerNumber_bounds`). `L` is
+the characteristic polynomial of the Coxeter element of `E₁₀` (`coxStar_charpoly`), so `λ` is its Mahler measure and spectral radius
+(`coxStar_mahler`, `coxStar_spectral`). Along the family `(x − 1)E_n = x^{n−2}(x³ − x − 1) + x³ + x² − 1`, `E₈ = Φ₃₀` turns and every `E_n` with
+`n ≥ 10` has measure at least `λ` (`En_lehmer`). The conjecture itself is the named statement `LehmerConjecture`, not proved; `lehmer_sharp`: no
+uniform bound can exceed `λ`. Join 411.
+
 ## The curve of discriminant −7 carries `(1 + √−7)/2`
 
 `y² = x³ − 35x − 98` has a 2-isogeny to itself: its kernel is `(t, 0)` with `t² + 7t + 14 = 0`, and scaling by

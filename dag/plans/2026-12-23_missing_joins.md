@@ -12559,3 +12559,45 @@ Tom: "More table waves", "Fetch more coefficients of your table's waves from LMF
 **Reading, not shown.** Where the archimedean factor's two `Γ_ℝ` meet, at height `±t` (`shifts_prod`), the analytic conductor of `L(½ + iτ, u)`, about `(1 + |τ − t|)(1 + |τ + t|)`, drops from `t²` to `t`. Fewer zeros stand there, so the prime sum at frequency `±t` is held down, and a hole at `±t` in the spectrum of the prime sequence is, carried back to `log p`, a `−cos(t log(q/p))` link. It would also say why `τ`'s link does not swing. Not checked against the Kuznetsov formula or the literature on Maass murmurations.
 
 **Open.** The law `C(p, q) ≈ −(c/√p) cos(t log(q/p))` as a theorem, and its constant; more forms and larger `p`. The next data comes through the LMFDB connector, not the website (which answers automated clients with a reCAPTCHA) and not a per-form loop.
+
+## 411. Lehmer's number is the Mahler measure of `E₁₀`'s Coxeter element; Lehmer's bound on the `E_n` family, 2026-12-29
+
+Tom: "Mahler measure / Lehmer's 1933 question, smallest Salem number; start from TriangleStar's E10 Coxeter element".
+`Vendor/Whole/Dec29/LehmerMahler/{Salem, Family}.lean`, `RH.LehmerMahler`, 56 theorems, standard axioms. This is Lehmer's 1933 question on the
+Mahler measure, not Lehmer's `τ` conjecture of join 404.
+
+**What was in the tree.** `TriangleStar` (`RH.PlaneJoins`, Dec24): the star `T(2, 3, 7)` Gram matrix `starG`, its reflections `starRefl`, the
+Coxeter element `coxStar` of `E₁₀`, `coxStar_charpoly : coxStar.charpoly = lehmerPoly` (also for the second ordering, `coxStar'_charpoly`),
+`coxStar_eigenvalue` (a real root in `(1.17, 1.18)`), `coxStar_infinite_order`; the `E₈` sub-element of order 30 (`coxSub_orderOf`) and the affine
+`E₉` element of infinite order (`coxAff_infinite_order`). Its docstring said that `1.17628…` being the smallest Salem number is not there. Mathlib:
+`Polynomial.mahlerMeasure`, `mahlerMeasure_eq_leadingCoeff_mul_prod_roots`, `mahlerMeasure_mul`, `mahlerMeasure_X_sub_C`, Kronecker
+(`pow_eq_one_of_mahlerMeasure_eq_one`). No Mahler measure or Salem number elsewhere on disk (Lean, notes; the one `Salem` hit, `CollatzKnot/Length`,
+is Salem 1943 on Minkowski's `?`).
+
+**What is proved.**
+
+- **`T_factor`**, **`lehmer_factor`**: the trace polynomial `T(y) = y⁵ + y⁴ − 5y³ − 5y² + 4y + 3` has five real roots, in `(2.0264179, 2.026418)`,
+  `(0.91, 0.92)`, `(−0.59, −0.58)`, `(−1.47, −1.46)`, `(−1.89, −1.88)` (intermediate values), so it splits over `ℂ`; `L(x) = x⁵ T(x + 1/x)`
+  (`eval_lehmer`), hence `L = ∏ (x² − yᵢ x + 1)`.
+- **`mahler_quad_in`**, **`quad_in_root`**: for `|y| < 2` the quadratic `x² − yx + 1` has both roots on the unit circle and measure 1;
+  **`mahler_quad_out`**: for `y > 2` its measure is `(y + √(y² − 4))/2`.
+- **`mahler_lehmer`**: `M(L) = λ := (y₀ + √(y₀² − 4))/2`; **`lehmerNumber_bounds`**: `1.17628 < λ < 1.17629`. **`lehmer_roots`**: every root of `L` has
+  `|μ| = 1` or is `λ` or `λ⁻¹`; **`lehmer_root_norm_le`**: `λ` is the only root of largest modulus. So `L` is a Salem polynomial and `λ` a Salem number.
+- **`coxStar_mahler`**, **`coxStar_spectral`**: the Mahler measure of the Coxeter element of `E₁₀` is `λ`, and `λ` is its spectral radius, attained only
+  at the real eigenvalue.
+- **`En_mul`**, **`En_two`**, **`En_four`**: the `E_n` family `(x − 1)E_n(x) = x^{n−2}(x³ − x − 1) + x³ + x² − 1`; `E₈ = Φ₃₀` (the order-30 element),
+  `E₁₀ = L`. **`root_le_mahler`**: a root `r` of a nonzero integer polynomial gives `max(1, |r|) ≤ M(p)`. **`En_lehmer`**: for every `n ≥ 10`,
+  `λ ≤ M(E_n)`: `E_n(λ) ≤ 0 < E_n(2)` (from `L(λ) = 0` and `λ³ − λ − 1 < 0`), so `E_n` has a real root in `[λ, 2)`. Equality at `n = 10`
+  (`En_four_mahler`).
+- **`lehmer_sharp`**: any `c` with `1 < M(p) ⇒ c ≤ M(p)` for every `p ∈ ℤ[x]` has `c ≤ λ`. **`LehmerConjecture`** (`1 < M(p) ⇒ λ ≤ M(p)`) is the named
+  statement; it is not proved.
+
+**What it teaches.** The `E_n` diagrams are one family read through the trace: `E₈`'s Coxeter element turns (order 30, all roots of unity,
+measure 1), `E₉`'s shears (unipotent part, measure 1, `coxAff_turns`), and `E₁₀`, the first hyperbolic one, stretches by `λ`, the least stretch in the family
+from `E₁₀` on. Lehmer's number is the dilatation of the step from the affine `E₉` to the hyperbolic `E₁₀`: the same star `T(2, 3, 7)` whose form turns
+Lorentzian at 7 (`star_lorentzian`). In the literature (McMullen 2002, not in the tree) `λ` is the least spectral radius above 1 of a Coxeter element in
+any Coxeter group (the affine `E₉` has infinite order and radius 1); `En_lehmer` is that statement on the `E_n` line. The full conjecture asks the same of every integer polynomial.
+
+**Triviality, and what it does not say.** `LehmerConjecture` stays open here. Not vacuous: `M(L) = λ` is computed from the factorization, not assumed,
+and agrees with `coxStar_eigenvalue` (`1.17 < λ < 1.18`); the bound `En_lehmer` is strict for `n > 10` in the numbers (`M(E₁₁) ≈ 1.2304`, `M(E₁₂) ≈ 1.2612`, rising towards the plastic number `1.3247`), though only `≤`
+is proved.

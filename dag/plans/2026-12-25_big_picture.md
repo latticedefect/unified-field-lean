@@ -7620,3 +7620,13 @@ Tom: "bound the cheapest clog's one-hand defect". Join 409. `RH.HandJoin.handsS_
 Tom: "More table waves"; "Fetch more coefficients of your table's waves from LMFDB and rerun the pairs test on them". Join 410, computed, no Lean: 60 rigorous LMFDB table waves, `a(n)` for `n ≤ 1000` (`compute/pair_primes_2026-12-29/`).
 
 **What it says.** A table wave's latitudes at two nearby primes are linked: neighbours give `C₁₁ = −0.12` where a shuffle gives `0`, in 59 of the 60 waves. The link is set by the wave's clock at the infinite place, the trapped beam of rate `t = Im s` that `Kind.shifts (.maass t)` puts there: against the angle `t log(q/p)` that clock turns between the primes, waves of low and high `t` fall on one curve, about `−cos`, and against `h/p` they do not. It fades like `1/√p`, which is why `τ` at 348,513 primes (join 406) looked unlinked: its link sits below `p ≈ 3000`. The finite latitudes feel the infinite place in pairs, not one by one.
+
+### 10.390 The 29th: Lehmer's number from `E₁₀`
+
+Tom: "Mahler measure / Lehmer's 1933 question, smallest Salem number; start from TriangleStar's E10 Coxeter element". Join 411.
+`RH.LehmerMahler.mahler_lehmer`: Lehmer's polynomial factors as five `x² − yᵢx + 1` over the roots of its trace polynomial, four inside `(−2, 2)`, so its
+Mahler measure is `λ` with `1.17628 < λ < 1.17629`, and it is a Salem polynomial (`lehmer_roots`). `coxStar_mahler`: that is the Mahler measure, and
+the spectral radius, of the Coxeter element of `E₁₀`. `En_lehmer`: on the whole family `E_n`, `n ≥ 10`, the Mahler measure is at least `λ`.
+`LehmerConjecture` is stated and not proved; `lehmer_sharp` says `λ` is the best one could ask. 56 theorems, standard axioms.
+
+**What it says.** `E₈` turns, `E₉` shears, `E₁₀` stretches, and its stretch `λ` is the least on the line from `E₁₀` on.
