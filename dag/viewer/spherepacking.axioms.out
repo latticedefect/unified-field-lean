@@ -88,11 +88,12 @@
 -- module Vendor/Whole/Dec30/HermiteJoin/MellinBridge.lean aff73443f335d6e9
 -- module Vendor/Whole/Dec30/HermiteJoin/Throat.lean b572a158ae3cbf21
 -- module Vendor/Whole/Dec30/HermiteJoin/Twin.lean 8a05d9a07b786959
--- module Vendor/Whole/Dec30/KissingSlope/DilationCharge.lean caa04aa1ac79a80b
--- module Vendor/Whole/Dec30/KissingSlope/E8Slope.lean c2aba6a3a9db71fe
+-- module Vendor/Whole/Dec30/KissingSlope/DilationCharge.lean 10b6dc9730811f66
+-- module Vendor/Whole/Dec30/KissingSlope/E8Slope.lean c9d2a8870a618db2
 -- module Vendor/Whole/Dec30/KissingSlope/EulerPoisson.lean e010dbcc93f0371f
--- module Vendor/Whole/Dec30/KissingSlope/KissingLaw.lean c1a18d69e01a8b37
--- module Vendor/Whole/Dec30/KissingSlope/Leech.lean d7be472344677ca3
+-- module Vendor/Whole/Dec30/KissingSlope/KissingLaw.lean 1632c047782b2274
+-- module Vendor/Whole/Dec30/KissingSlope/Leech.lean 2f99710452acc7fd
+-- module Vendor/Whole/Dec30/KissingSlope/LeechShells.lean 5687a327609babbf
 -- module Vendor/Whole/Dec30/LeechDesigns/Count.lean b7b2bd899bb239c0
 -- module Vendor/Whole/Dec30/LeechDesigns/Design.lean 8a0ce5966867036b
 -- module Vendor/Whole/Dec30/LeechDesigns/IsoTheta.lean f9ffec8e1626af39
@@ -210,8 +211,10 @@
 'RH.KissingSlope.tau_two_from_magic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.euler_eq_zero_of_isLocalExtr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.tight_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.tight_euler_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.kissing_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.kissing_law_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.leech_shell_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.fourier_g_e8_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.e8_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.gRadial_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -361,4 +364,4 @@
 'RH.PlaneJoins.spin_vertex_myersPerry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ColourStack.hole_is_four_crystals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ColourStack.leech_sees_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7727 MB, largest Lean process 6729 MB, 136 s compiling, done
+memguard: lowest available 7836 MB, largest Lean process 9846 MB, 73 s compiling, done
