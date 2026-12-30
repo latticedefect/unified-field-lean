@@ -21,7 +21,8 @@ P = N.P
 FM, DG, MP = 'Theorems/Thm_RH_FillM8_', 'Theorems/Thm_RH_FillM8_Deg501_', 'Theorems/Thm_RH_FillM8_Map23_'
 CITED = [(MP + 'map23_67', ['map23_67']), ('Nov07/Joins', ['join17_113', 'join19_37', 'join31_211', 'c17_poly', 'c19_poly', 'c31_poly']),
          (DG + 'fib501', ['fib501']), (DG + 'hecke501', ['hecke501']), (DG + 'fr501', ['fr501']), (DG + 'map167_501', ['map167_501']), (DG + 'map167_835', ['map167_835']),
-         ('Dec24/OggTheorem/DeuringEichler', ['oggCurves']), ('Dec14/OggShtuka/OggShtuka', ['primeFactors_monsterOrder'])]
+         ('Dec24/OggTheorem/DeuringEichler', ['oggCurves']), ('Dec14/OggShtuka/OggShtuka', ['primeFactors_monsterOrder']),
+         ('Dec30/MeasurementFrobenius/MeasurementFrobenius', ['readout_trivial_iff_monster'])]
 
 
 # ---------- exact polynomials (integer coefficient lists, leading coefficient first) ----------
@@ -187,6 +188,7 @@ BODY = N.STORY + r'''
   <p>Andrew Ogg knew this list when he heard Jacques Tits lecture in Paris in 1975. Tits wrote on the board how many elements a certain group would have, the largest of the exceptional finite groups, if it existed. It was later built, and it is called the Monster:</p>
   <p style="text-align:center">2<sup>46</sup> · 3<sup>20</sup> · 5<sup>9</sup> · 7<sup>6</sup> · 11<sup>2</sup> · 13<sup>3</sup> · 17 · 19 · 23 · 29 · 31 · 41 · 47 · 59 · 71</p>
   <p>The same fifteen primes ({{primeFactors_monsterOrder}}). Ogg offered a bottle of Jack Daniel’s to whoever could explain it. The study of such coincidences came to be known as moonshine. Richard Borcherds proved its main conjecture in 1992, and John Duncan and Ken Ono came back to Ogg’s own question in a paper that they called The Jack Daniels Problem.</p>
+  <p>The flip is also the measurement of chapter 11. Ask of each place whether it is an ordinary one or one of a pair of twins, and whether a state is even or odd under the swap of the twins: that is reading the flip out. A state that mixes the even part with the odd part loses that mixture when it is read, and keeps everything else. At Ogg’s fifteen primes there are no twins, so reading the flip out changes nothing at all; at every other prime it erases something. That is proved on the supersingular curves themselves, from Ogg’s theorem ({{readout_trivial_iff_monster}}). On the curves the flip is Frobenius, and on the side of the quaternions it is a shift by an element whose square is the prime, up to a unit.</p>
   <p>Some coincidences dissolve when you take one more step. Some turn out to be the first sight of something. You have to take the step to find out.</p>
 </section>
 

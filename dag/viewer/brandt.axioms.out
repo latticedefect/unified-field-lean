@@ -22,3 +22,5 @@
 'RH.OggTheorem.oggCurves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OggShtuka.primeFactors_monsterOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
 memguard: lowest available 19199 MB, largest Lean process 9046 MB, 6 s compiling, done
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/MeasurementFrobenius.lean e58f3821562b8909
+'RH.MeasurementFrobenius.readout_trivial_iff_monster' depends on axioms: [propext, Classical.choice, Quot.sound]
