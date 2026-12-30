@@ -2,6 +2,7 @@ import Vendor.Whole.Dec29.RHPhysics.Chapter13
 import Vendor.Whole.Dec29.RHPhysics.AdelicLift
 import Vendor.Whole.Dec29.RHPhysics.BrandtFrobenius
 import Vendor.Whole.Dec29.RHPhysics.BrandtHecke
+import Vendor.Whole.Dec29.RHPhysics.EigenformDictionary
 
 #print axioms RH.Physics.photon_spine
 #print axioms RH.Physics.photon_free_positivity
@@ -23,3 +24,8 @@ import Vendor.Whole.Dec29.RHPhysics.BrandtHecke
 #print axioms RH.Physics.brandt_hecke_every_level
 #print axioms RH.Physics.galois_conjugate_of_minpoly_root
 #print axioms RH.Physics.brandt_galois_every_level
+#print axioms RH.Physics.exists_common_eigenvector
+#print axioms RH.Physics.isUnit_lowerRight_level
+#print axioms RH.Physics.hecke_eq_of_heckeT
+#print axioms RH.Physics.isEigenform_of_eigenvalue
+#print axioms RH.Physics.brandt_adelic_every_level
