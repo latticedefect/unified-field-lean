@@ -8039,3 +8039,9 @@ Tom: "get it into lean and see how it connects", "we have seeres wired up to ray
 Tom: "Prove 12 = 120/10. Show ζ's centraliser among the 120 unit icosians has 10 elements, giving 12 frames". Join 479 (`RH.TwinLink`, 19 theorems, standard axioms).
 
 **What it says.** Ten unit icosians commute with the fifth unit `ζ`: the powers of `−ζ`, the turn by 36° about its axis (`centraliser_ncard`, `centraliser_cyclic`). Its conjugates are exactly the twelve fifth units, each reached by ten units (`orbit_eq`, `orbit_ncard`, `fiber_ncard`), so `120 = 12 · 10` (`orbit_stabiliser`). Every conjugate is a Coxeter frame of `E₈` with its two steps (`twelve_frames`). The twin chain's `11 + 1` at the lower twin 11 is this index (`orbit_twin_chain`).
+
+### 10.450 The 30th: the genus at every temperature, and the golden prime 23
+
+Tom: "Both small joins". Joins 480, 481.
+
+**What it says.** Among the even unimodular lattices of `ℝ²⁴`, Leech has the least heat-kernel energy at every temperature, and only Leech (`leech_twinZ_le_genus`, `twinZ_eq_leech_iff_isometric`); beyond the genus this is universal optimality, not in the tree. Mod 23, the coefficients of `Δ²` are Wilton squared, `η(z)²η(23z)²`, the `λ`-part of the tree's golden newform of level 23 (`d2Z_mod23`, `d2Z_golden_lt_fifty`), and the weight-24 Hecke polynomial at 2 becomes `z² + z − 1` (`hecke_two_poly_golden_mod23`).

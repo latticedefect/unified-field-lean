@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec30.HermiteJoin.Throat
 import Vendor.Whole.Dec30.HermiteJoin.E8Unique
 import Vendor.Whole.Dec30.HermiteJoin.MellinBridge
+import Vendor.Whole.Dec30.HermiteJoin.Genus
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/HermiteJoin/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -83,3 +84,9 @@ import Vendor.Whole.Dec30.HermiteJoin.MellinBridge
 #print axioms RH.HermiteJoin.twinZ_e8_hasMellin
 #print axioms RH.HermiteJoin.twinZ_e8_mellin_rung
 #print axioms RH.HermiteJoin.twinZ_e8_mellin_zeta
+#print axioms RH.HermiteJoin.latS_half_log
+#print axioms RH.HermiteJoin.twinZ_sub_leech
+#print axioms RH.HermiteJoin.leech_twinZ_le_genus
+#print axioms RH.HermiteJoin.twinZ_eq_leech_iff_rootless
+#print axioms RH.HermiteJoin.twinZ_eq_leech_iff_isometric
+#print axioms RH.HermiteJoin.leech_twinZ_lt_genus

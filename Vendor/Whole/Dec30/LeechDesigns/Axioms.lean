@@ -129,3 +129,10 @@ import Vendor.Whole.Dec30.LeechDesigns.Lehmer
 #print axioms RH.LeechDesigns.d2_two_mul_sq_ne_zero
 #print axioms RH.LeechDesigns.not_isIsoDesign_twelve_two_mul_sq
 #print axioms RH.LeechDesigns.eigen_ne_two_mul_sq
+#print axioms RH.LeechDesigns.tauZ_sub_a23
+#print axioms RH.LeechDesigns.d2Z_mod23
+#print axioms RH.LeechDesigns.d2Z_mul_eq_table
+#print axioms RH.LeechDesigns.d2Z_golden_lt_fifty
+#print axioms RH.LeechDesigns.hecke_two_poly_golden_mod23
+#print axioms RH.LeechDesigns.disc_golden_mod23
+#print axioms RH.LeechDesigns.brandt23_weight24_mod23

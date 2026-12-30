@@ -5,6 +5,9 @@ import Vendor.Nov03.LadderRing
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Inequalities.AppendixA.BLeadingNumLowerBound.DeltaHatSqTable
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RamanujanBlock
 import Vendor.Whole.Dec24.LehmerClasses.TauTwoAdic
+import Vendor.Whole.Dec24.LehmerClasses.TauTwentyThree
+import Vendor.Whole.Nov07.Euler23
+import Vendor.Whole.Nov07.MonsterFlip
 
 /-!
 # Leech designs and `Δ²`: a shell of `Λ` kills the isotropic weights of degree 12 exactly when `[q^m] Δ² = 0`, that is, when the two normalised `T₂`-eigenforms of weight 24 agree at `q^m`; no shell `S_2, …, S_49` does, and no shell `S_{2k²}`, `k` odd
@@ -39,6 +42,10 @@ The last of six modules (`IsoTheta`, `Venkov`, `MinShell`, `Count`, `Design`, `L
 | `SPPort…AppendixA.coeffDelta`, `coeffDeltaSq`, `coeffE4`, `coeffE6`, `coeffE4Sq`, `coeffE4Cube`, `coeffE6Sq`, `conv`, `coeffDeltaSq_eq_table`, `deltaHatSqCoeffsZ_table` | `Dec14/LeechLattice/SP/Dim24/Inequalities/AppendixA/{EisensteinSeriesBounds, QSeries, BLeadingNumLowerBound/{QSeriesHelpers, PhiDeltaQSeries/Identities, DeltaHatSqTable}}.lean` | the port's `Δ²` coefficients, and their table for `n < 50` by kernel `decide` | `Lehmer` §4 |
 | `RH.HeckeTau.tau` | `Dec18/TurokCmHartnollMp/HeckeTau.lean` | `τ(n) = [qⁿ] Δ` | `Venkov`, `Lehmer` §4 |
 | `RH.RamanujanBlock.tauZ`, `tau_eq_tauZ`; `RH.DimensionVelocity.HarmTheta.heckeTau_eq_leech`, `heckeTau_two` | `Dec18/TurokCmHartnollMp/RamanujanBlock.lean`; `Dec29/DimensionVelocity/HarmonicTheta.lean` | `τ(n)` is the integer `tauZ n`; `τ(2) = −24` | `Lehmer` §5 |
+| `RH.LehmerClasses.tau_mod23`, `a23`, `etaEta23`, `tau_eq_tauZ` | `Dec24/LehmerClasses/TauTwentyThree.lean`, `TauCongruences.lean` | Wilton: `τ(n) ≡ a₂₃(n) (mod 23)`, `a₂₃` the coefficients of `η(z)η(23z)` | `Lehmer` §6 |
+| `RH.Euler23.a`, `goldenLit`, `golden_table`, `golden_first` | `Nov07/Euler23.lean` | a table `aₙ = xₙ + yₙλ`, `n ≤ 100`, from the binary theta counts, `4f = (θ_P² − θ_C²) + λ(θ_P − θ_C)²`; that it is the newform 23.2.a.a is classical, not in Lean | `Lehmer` §6 (`yₘ`) |
+| `RH.MonsterFlip.brandt23`, `brandt23_golden` (p = 23) | `Nov07/MonsterFlip.lean` | at the Leech prime 23, `B₂² + B₂ − 1` kills the cusp part of the Brandt module | `Lehmer` §6 (`brandt23_weight24_mod23`) |
+| `RH.LehmerClasses.HeckeEtaTheta23` (open); `RH.Gross23.eta_identity`; `.lake/ym_gap` `Wilton23.etaEta_classGroup`, `Level23`, `ThetaBrandt23.B3_charpoly` | `Dec24/LehmerClasses/TauTwentyThree.lean`; `Nov07/Gross23.lean`; `.lake/ym_gap/YMGap/` | Hecke's identity `θ_P − θ_C = 2ηη₂₃` (named, open; kernel-checked to `q⁶⁰`, and to `n ≤ 30` in ym_gap); `B₂(23)` charpoly `(x − 3)(x² + x − 1)`; `(B₃ − 4)(B₃² − 5) = 0` | not used: the bridge from `Gross23`'s list to `a23` is not built |
 | `RH.LehmerClasses.tauZ_mod128`, `tauZ_zero`; `RH.HeckeTau.hecke_eigen` | `Dec24/LehmerClasses/TauTwoAdic.lean`; `Dec18/TurokCmHartnollMp/HeckeTau.lean` | `128 ∣ n⁷(τ(n) − σ₁₁(n))`; `τ(pn) + p¹¹τ(n/p) = τ(p)τ(n)` | `Lehmer` §5 (τ mod 2) |
 | `RH.HeckeTau.heckeT`, `heckeMF`, `heckeMF_coeff`, `heckeCoeff` | `Dec18/TurokCmHartnollMp/HeckeTau.lean` | `T_p` on level-one forms of every weight `k ≥ 1`, with coefficients `a(pm) + p^{k−1} a(m/p)` | `Lehmer` §3 (`heckeT_two_eq`) |
 | `RH.SixteenEuler.IsHecke`, `isHecke_of_rank_one` | `Dec24/SixteenEuler/HeckeEigen.lean` | the tree's normalised Hecke eigenform (`T_p f = a(p) f` at every `p`); automatic when `dim S_k = 1` | not used: `dim S₂₄ = 2`, and `IsHecke` at every `p` needs `T_p T₂ = T₂ T_p`, not proved in the tree |
@@ -86,6 +93,17 @@ spherical 12-design" needs only that `Re ℓ_{a₀}¹²` is a real harmonic; for
   (**`d2Z_zmod_two_eq`**), a classical congruence formalized here. Hence **`d2_two_mul_sq_ne_zero`**: the Lehmer-type
   statement holds at every `m = 2k²`, `k` odd, an infinite set of density zero (about `√(X/8)` values up to `X`); no shell `S_{2k²}` of `Λ` is an isotropic 12-design
   (**`not_isIsoDesign_twelve_two_mul_sq`**), and the two eigenforms differ at every such `q^m` (**`eigen_ne_two_mul_sq`**).
+* **The golden newform of level 23 (§6).** Wilton squared: `d₂(m) ≡ [qᵐ] η(z)²η(23z)² (mod 23)` for every `m`
+  (**`d2Z_mod23`**, from `RH.LehmerClasses.tau_mod23`). Classically that form is the `λ`-part of the golden newform of
+  level 23 (`4f = (θ_P² − θ_C²) + λ(θ_P − θ_C)²`, `λ² + λ − 1 = 0`, `RH.Euler23`), by Hecke's identity
+  `θ_P − θ_C = 2η(z)η(23z)`, which is open in the tree (`HeckeEtaTheta23`) and checked to `q⁶⁰` (`RH.Gross23.eta_identity`).
+  Independently of that, **`d2Z_golden_lt_fifty`**: `d₂(m) ≡ yₘ (mod 23)` for `m < 50`, `aₘ = xₘ + yₘλ`, a kernel check of the
+  port's table against `Euler23`'s. **`brandt23_weight24_mod23`**: the Brandt matrix `B₂(23)` on the three supersingular
+  curves at 23 (`RH.MonsterFlip.brandt23`) is annihilated, mod 23, by the polynomial of `T₂` on the weight-24 forms,
+  `(X − (1 + 2²³))(X² − 1080X − 20468736)` (an instance of Serre's congruence between weight `p + 1` at level 1 and the
+  supersingular module at `p`); mod 23 that polynomial is `(X − 3)(X² + X − 1)` (**`hecke_two_poly_golden_mod23`**), and
+  `144169 ≡ 5`, `24 ≡ 1` (**`disc_golden_mod23`**). §6 gives no new `d₂(m) ≠ 0`: the coefficients of `η(z)²η(23z)²` are known
+  in the tree only through tables, and `23 ∣ d₂(23)` (`y₂₃ = 0`).
 
 What it does not say: whether `d₂(m)` vanishes for some `m ≥ 50` not of the form `2k²` with `k` odd (`LehmerDeltaSq` is
 stated, not proved; the even values of `d₂` are where the parity says nothing); the moment form for
@@ -567,5 +585,81 @@ theorem eigen_ne_two_mul_sq {f g : CuspForm 𝒮ℒ 24} (hf1 : (qExpansion 1 f).
   d2_two_mul_sq_ne_zero hk ((d2_eq_zero_iff_eigen hf1 hg1 hf2 hg2 _).2 h)
 
 end Parity
+
+
+/-! ## 6. `d₂` mod 23: Wilton squared, and the golden newform of level 23 -/
+
+section Golden23
+
+open RH.RamanujanBlock (tauZ)
+
+/-- **Wilton's congruence for the integer `τ`**: `τ(n) ≡ a₂₃(n) (mod 23)` for every `n`, with `a₂₃` the coefficients of
+`η(z) η(23z)` (`RH.LehmerClasses.tau_mod23`, and `τ(0) = a₂₃(0) = 0`). -/
+theorem tauZ_sub_a23 (n : ℕ) : (23 : ℤ) ∣ tauZ n - RH.LehmerClasses.a23 n := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp [RH.LehmerClasses.tauZ_zero, RH.LehmerClasses.a23, RH.LehmerClasses.etaEta23, RH.LehmerClasses.eulerProd]
+  · have h := RH.LehmerClasses.tau_mod23 hn
+    rwa [RH.LehmerClasses.tau_eq_tauZ hn] at h
+
+/-- The coefficients of `η(z)² η(23z)²`: `Σ_{i ≤ m} a₂₃(i) a₂₃(m − i)`, Wilton squared. -/
+def d2W (m : ℕ) : ℤ := ∑ i ∈ Finset.range (m + 1), RH.LehmerClasses.a23 i * RH.LehmerClasses.a23 (m - i)
+
+/-- **`d₂(m) ≡ [qᵐ] η(z)² η(23z)² (mod 23)`** for every `m`. -/
+theorem d2Z_mod23 (m : ℕ) : (23 : ℤ) ∣ d2Z m - d2W m := by
+  rw [d2Z, d2W, ← Finset.sum_sub_distrib]
+  refine Finset.dvd_sum fun i _ => ?_
+  have e : tauZ i * tauZ (m - i) - RH.LehmerClasses.a23 i * RH.LehmerClasses.a23 (m - i) =
+      (tauZ i - RH.LehmerClasses.a23 i) * tauZ (m - i) +
+        RH.LehmerClasses.a23 i * (tauZ (m - i) - RH.LehmerClasses.a23 (m - i)) := by ring
+  rw [e]
+  exact dvd_add (dvd_mul_of_dvd_left (tauZ_sub_a23 i) _) (dvd_mul_of_dvd_right (tauZ_sub_a23 (m - i)) _)
+
+/-- `d₂(m)` as an integer, from the port's table: `1728² d₂(m) = table[m]` for `m < 50`. -/
+theorem d2Z_mul_eq_table (m : ℕ) (hm : m < 50) :
+    d2Z m * 1728 ^ 2 = SPPort.SpherePacking.Dim24.AppendixA.deltaHatSqCoeffsZ_table.getD m 0 := by
+  have h := d2_table m hm
+  rw [d2_eq_d2Z] at h
+  have e : ((d2Z m * 1728 ^ 2 : ℤ) : ℂ) =
+      ((SPPort.SpherePacking.Dim24.AppendixA.deltaHatSqCoeffsZ_table.getD m 0 : ℤ) : ℂ) := by
+    push_cast
+    rw [h]
+    field_simp
+    norm_num
+  exact_mod_cast e
+
+/-- **`d₂(m)` is, mod 23, the `λ`-coordinate of the golden newform of level 23**, for `m < 50`: with
+`aₘ = xₘ + yₘ λ` (`λ² + λ − 1 = 0`) the coefficients of `RH.Euler23`, `23 ∣ d₂(m) − yₘ`. A kernel check of the two
+tables, independent of `d2Z_mod23` (classically the `λ`-part `¼ (θ_P − θ_C)²` is `η(z)² η(23z)²`, by Hecke's identity,
+open in the tree). -/
+theorem d2Z_golden_lt_fifty (m : ℕ) (hm : m < 50) : (23 : ℤ) ∣ d2Z m - (RH.Euler23.a m).2 := by
+  have key : ∀ m ∈ Finset.range 50, (23 : ℤ) ∣
+      SPPort.SpherePacking.Dim24.AppendixA.deltaHatSqCoeffsZ_table.getD m 0 / 1728 ^ 2 - (RH.Euler23.a m).2 := by
+    decide +kernel
+  have e : d2Z m = SPPort.SpherePacking.Dim24.AppendixA.deltaHatSqCoeffsZ_table.getD m 0 / 1728 ^ 2 := by
+    rw [← d2Z_mul_eq_table m hm, Int.mul_ediv_cancel _ (by norm_num)]
+  rw [e]
+  exact key m (Finset.mem_range.2 hm)
+
+/-- **The Hecke polynomial at 2 of `S₂₄` is the golden polynomial mod 23**: `z² − 1080z − 20468736 = z² + z − 1` in
+`ZMod 23` (irreducible there: `5` is not a square mod 23, so its roots, `540 ± 12√144169` and `(−1 ± √5)/2`, live in
+`𝔽₅₂₉`). -/
+theorem hecke_two_poly_golden_mod23 (z : ZMod 23) : z ^ 2 - 1080 * z - 20468736 = z ^ 2 + z - 1 := by
+  have h1 : (1080 : ZMod 23) = -1 := by decide
+  have h2 : (20468736 : ZMod 23) = 1 := by decide
+  rw [h1, h2]
+  ring
+
+/-- The weight-24 Hecke field reduces to the golden field: `144169 ≡ 5`, and `24 ≡ 1`, mod 23. -/
+theorem disc_golden_mod23 : (144169 : ZMod 23) = 5 ∧ (24 : ZMod 23) = 1 := by decide
+
+/-- **`T₂` on the weight-24 forms and the Brandt matrix `B₂(23)` agree mod 23**: `B₂(23)` (`RH.MonsterFlip.brandt23`,
+golden by `brandt23_golden`) is annihilated, over `ZMod 23`, by `(X − (1 + 2²³))(X² − 1080X − 20468736)`, the polynomial of
+`T₂` on `M₂₄ = ℂE₂₄ ⊕ S₂₄` (`σ₂₃(2) = 1 + 2²³`, and the Hecke polynomial of `RH.Weight24.hecke_two_iff`). -/
+theorem brandt23_weight24_mod23 :
+    let B : Matrix (Fin 3) (Fin 3) (ZMod 23) := RH.MonsterFlip.brandt23.map (Int.castRingHom (ZMod 23))
+    (B - (1 + 2 ^ 23 : ZMod 23) • 1) * (B * B - (1080 : ZMod 23) • B - (20468736 : ZMod 23) • 1) = 0 := by
+  decide +kernel
+
+end Golden23
 
 end RH.LeechDesigns

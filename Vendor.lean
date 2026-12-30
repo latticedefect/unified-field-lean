@@ -16260,6 +16260,7 @@ import Vendor.Whole.Dec30.HermiteJoin.Cold
 import Vendor.Whole.Dec30.HermiteJoin.Throat
 import Vendor.Whole.Dec30.HermiteJoin.E8Unique
 import Vendor.Whole.Dec30.HermiteJoin.MellinBridge
+import Vendor.Whole.Dec30.HermiteJoin.Genus
 import Vendor.Whole.Dec30.HermiteJoin.Axioms
 import Vendor.Whole.Dec30.LeechDesigns.Lehmer
 import Vendor.Whole.Dec30.LeechDesigns.Axioms
