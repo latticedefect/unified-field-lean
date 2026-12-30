@@ -8151,3 +8151,9 @@ Tom: "Prove Σ_{N𝔫≤X} σ(𝔫) ~ (2π⁴ log φ/375)·X²; needs a Tauberia
 **What it says.** `RH.GoldenLadder.tendsto_sigma_partial`: `Σ_{𝔫 ≠ 0, N𝔫 ≤ X} σ(𝔫)/X² → 2π⁴ log φ/375`, and `RH.GoldenLadder.tendsto_icosian_partial`: the icosians over those ideals, `16π⁴ log φ/25`. No Tauberian theorem is used: the series is a convolution, so the partial sums are `Σ_k c(k) F(⌊X/k⌋)`; Mathlib's ideal count with Abel summation gives `F(Y) ~ (log φ/√5) Y²` (`RH.GoldenLadder.tendsto_fSum`), and Tannery's theorem with the dominating series `Σ c(k)/k² = ζ_K(2)` (`RH.GoldenLadder.tsum_c_two`) gives the limit (`RH.GoldenLadder.tendsto_zcoef_partial`).
 
 **What it teaches.** The density is half the residue at `s = 2`: `log φ/√5` from the ideal count, `ζ_K(2)` from the cofactors. "Needs a Tauberian theorem" was wrong for this series; its convolution structure does the work.
+
+### 10.462 The 30th: the chain's shell corrections in Lean (speculative as far as `α` goes)
+
+Tom: "put the shell corrections φ/Z_A^k into lean". Join 494 (`RH.OpenEnd.Shells`, 12 theorems, standard axioms).
+
+**What it says.** The chain's shell phase `2cos(kπ/5)` is the golden step's closed round (`phase_rounds`), but its coefficients `−(9/8)φ`, `+(9/8)φ`, `+φ²` do not follow that phase (`off_phase`). Summed over all shells at `u = 1/Z_A`, the phase law gives `−log((145 − 12φ)/144)`, minus the log of the golden step's closed determinant (`shells_golden`), and at every prime level each cusp mode's shells sum to `−log(1 − λu + ℓu²)` (`every_level_loops`).
