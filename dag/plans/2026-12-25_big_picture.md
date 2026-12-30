@@ -7863,3 +7863,9 @@ Tom: "Mass from colour". Join 451 (`RH.ThesisDirac`, 184 theorems in the folder,
 **What it says.** Split by colour, each part of the flip has a share of Dirac's mass term, `−1/(2√5)` for green and `1/(4√5)` for red and for blue, and the three cancel (`three_cancel`). A share is the part of the second Frobenius pair that the colour covers less the part of the first, over `2√5`, and the same holds for any field on the fifteen cells (`mass_of_field`).
 
 **What it teaches.** The pairs are not the hands. The frame of the cells and the frame of the hands are `θ₅ = arctan 2` apart (`cells_tilted`), the golden Wick angle, `cos θ₅ = tanh (log φ)`. A field on the cells is therefore never a field on the hands, and the misfit is what exchanges them: a mass (`seen_field`). For every operator that commutes with the flip it enters with the operator's mean on the plane (`hecke_mass`). A field `−3t`, `2t` on the two pairs gives an electron of mass `(√5/2)|t|` on the plane (`electron_of_field`). What would make such a field is open, and the thesis looks for the mass in another place, between the golden plane and the even waves.
+
+### 10.422 The 30th: the twin chain at every prime
+
+Tom: "wire every_prime into the twin chain". Join 452 (`RH.TwinLink`, 7 theorems, standard axioms).
+
+**What it says.** The icosians over every prime of `ℤ[φ]` number 120 times free light's value at its norm (`vacuum_counts_every_prime`). For every twin pair with a split lower twin `p`, the icosians of squared length `p` number `120 (p (p + 2) + 1)`, 120 times the square of the twin middle (`twin_square_counts`): the wave's twin link reads `b` one below that count over 120 (`twin_chain_every_prime`). At an inert lower twin the count is `120 (p² + 1)` instead (`inert_twin`). Shell 55 at `(11, 13)` is the first case, not a special one.

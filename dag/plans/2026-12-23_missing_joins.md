@@ -13431,3 +13431,20 @@ Tom: "Mass from colour: Prove each colour's share of Dirac's mass term and that 
 **Not shown.** A reason for a field that differs between the pairs, so no size of a mass. The field of `electron_of_field` reverses the steps on one pair, and no positive field has its form. The Standard Model is not like this: there the coupling to the Higgs field joins the hands by itself and an even field gives the mass. The thesis looks for the mass in the steps between the odd plane and the even cells (§10.2.2), which this cut throws away; not looked at here.
 
 **Corrections to join 448.** "The golden energy exchanges the two signs of charge": `energy_exchanges_charge` says that `Z` takes the phase `det U` to its inverse. And as the plane of a phase the turns commute with the hop, not with the step at 2.
+
+## 452. The twin chain at every prime: the vacuum counts the icosians, the twin square counts those of every split lower twin, 2026-12-30
+
+Tom: "wire every_prime into the twin chain". Lean: `Vendor/Whole/Dec30/TwinLink/EveryPrimeTwin.lean` (`RH.TwinLink`, 7 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue).
+
+**What was there**, used by name: `twin_chain` (join 436), `wave_twin_link`, `middle_is_vacuum`, `twin_square`, `twin_is_vacuum_square`; `RH.IcosianPrimes.every_prime` and `inert_count` (join 446); `RH.GoldenLadder.split_count` (`120 (p + 1)²` icosians of squared length `p` at every split `p`) and `card_T`.
+
+**What is here.**
+- **`vacuum_counts_every_prime`**: at every prime `π` of `ℤ[φ]` and every totally positive generator, `120 (N⁰ + N¹)` icosians of reduced norm `π`, `N = N π`: 120 times free light's value at the norm.
+- **`twin_square_counts`**: for every twin pair `(p, p + 2)` whose lower twin splits (`p ≡ ±1 (mod 5)`), `120 (p (p + 2) + 1)` icosians of squared length `p`, 120 times the square of the twin middle. Shell 55's `120 · 144` (`shell_is_twin_square`) is the case 11; `(29, 31)` gives `120 · 900`, `(41, 43)` `120 · 1764`, `(59, 61)` `120 · 3600`.
+- `inert_twin`: at an inert lower twin the count is `120 (p² + 1)`, never `120 (p + 1)²`. `twin_has_split`: every twin pair beyond `(5, 7)` has a split twin (the lower when `p ≡ ±1`, the upper when `p ≡ 2 (mod 5)`).
+- **`twin_chain_every_prime`**: for every table wave and every twin pair with a split lower twin, `b(p) b(p + 2) = b(K² − 1)`, `K = p + 1` the vacuum at `p`; each prime above `p` carries `120 K` icosians, `p` itself `120 K² = 120 ((K² − 1) + 1)`.
+- **`twin_chain_primes`**: `twin_chain` with all of this, for every table wave.
+
+**What it teaches.** The middle of a twin pair is the Hecke degree at the lower twin. On the waves' side it is the vacuum a twin product sits one below, `p (p + 2) = K² − 1`; on the icosians' side, when `p` splits into two primes of norm `p`, each carries `K` steps up to units and their products are the `K²` icosians of squared length `p`. So the wave's twin link reads `b` one below the number of icosians of the lower twin divided by the 120 units, at every split lower twin. At an inert lower twin the one prime above it has norm `p²`, the steps number `p² + 1`, and the square does not appear: the twin square is a split phenomenon. What made `12` look special at `(11, 13)` is that 11 is the least split prime.
+
+**Triviality.** Each theorem is a rewriting of `every_prime`, `split_count` and the twin square; the content is the identification of the twin middle with the Hecke degree, at every prime instead of at 11.
