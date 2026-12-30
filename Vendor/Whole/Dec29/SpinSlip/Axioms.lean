@@ -1,5 +1,7 @@
 import Vendor.Whole.Dec29.SpinSlip.SpinSlip
 import Vendor.Whole.Dec29.SpinSlip.EmitReturn
+import Vendor.Whole.Dec29.SpinSlip.PhotonCount
+import Vendor.Whole.Dec29.SpinSlip.Running
 
 /-! The axioms of the spin's slip and light's torus past `g = 2` (`RH.SpinSlip`). -/
 
@@ -34,3 +36,24 @@ import Vendor.Whole.Dec29.SpinSlip.EmitReturn
 #print axioms RH.SpinSlip.out_mono
 #print axioms RH.SpinSlip.back_rest
 #print axioms RH.SpinSlip.given_rest
+#print axioms RH.SpinSlip.emit_absorb
+#print axioms RH.SpinSlip.driven_unique
+#print axioms RH.SpinSlip.glow_driven
+#print axioms RH.SpinSlip.photon_law
+#print axioms RH.SpinSlip.driven_to
+#print axioms RH.SpinSlip.counts_add
+#print axioms RH.SpinSlip.many_modes
+#print axioms RH.SpinSlip.cells_sum
+#print axioms RH.SpinSlip.kick_law
+#print axioms RH.SpinSlip.chance_is
+#print axioms RH.SpinSlip.chance_mem
+#print axioms RH.SpinSlip.chance_free
+#print axioms RH.SpinSlip.chance_le
+#print axioms RH.SpinSlip.chance_first
+#print axioms RH.SpinSlip.never_dark
+#print axioms RH.SpinSlip.half_frame
+#print axioms RH.SpinSlip.bend_speed
+#print axioms RH.SpinSlip.running_from_light
+#print axioms RH.SpinSlip.ratio_given
+#print axioms RH.SpinSlip.ratio_hard
+#print axioms RH.SpinSlip.ratio_soft

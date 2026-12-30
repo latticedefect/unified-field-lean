@@ -28,7 +28,7 @@ law holds for every `α` and can select none.
 **Triviality check.** `law` is `cosh² − sinh² = 1`, and `triangle` is the same in the Gudermannian. The content is `kick_integral`, which gets the bend from the current instead of putting it in, and that the tree's three objects, the
 bend, the anomaly and the step's contraction, are the three parts of one triangle. The current of a kicked charge and the count of photons from it are classical and put in.
 
-What is not here: why the count of photons is Poisson's, which would turn the mean number into the chance `e^{−given}` of none; recoil, and more than one loop; a value for `α`.
+The count of photons is Poisson's, which turns the mean number into a chance: `PhotonCount.lean`, beside this file. What is not here: recoil, and more than one loop; a value for `α`.
 -/
 
 set_option autoImplicit false
