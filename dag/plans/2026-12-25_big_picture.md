@@ -8383,3 +8383,11 @@ Tom: "What curves a site". Join 526 (`RH.ThesisDirac`, 510 theorems in the folde
 **What it says.** Tom's September note has one step of the Ricci flow as the least of an action, and his October audit has the pull of a wave on the roads of its network. The energy of the electron in the one operator is linear in the roads, so the two go into one action, and its least is again a step (`site_equation`): curvature plus pull. At 197 the electron is a ring of ten places, plus and minus in turn (`electron_ring`). Its pull is the same all round, so it stays on its line in its own field and only its mass changes: exactly one fits, the root of `m = 3 + 6/(2 + e^{(9−m)t})` (`joint_mass`, `joint_field`).
 
 **What it teaches.** From one common network it is matter that first makes one site differ from another, and it makes its own site cheaper (`matter_attracts`). What is missing for a field like gravity is plain: a cost for two neighbouring networks to differ. Without it the curvature stays where the matter is.
+
+### 10.492 The 30th: the parity input
+
+Tom: "go after the parity input over ℤ". Join 527 (`RH.TwinPrime.parity_input_chain`, standard axioms).
+
+**What it says.** Over `𝔽_q[t]`, for every odd `q` and every shift `h ≠ 0`, the Möbius correlation over monic quadratics is exactly `Σ_f μ(f) μ(f + h) = −q` (`chowla_quadratic`). The reason is Pellet's formula, which writes `μ(f) = χ(b² − 4c)`, so the sum is a Jacobsthal sum. Over `ℤ`, `μ(N)` is the sign that Fricke's swap of the level's holes, `d ↔ N/d`, puts on their Möbius vector (`moebius_fricke`). The parity of a twin pair is that sign at its twin level `(n + 1)² − 1` (`twin_parity_level`), the level where every wave reads the pair. Numerically, `Σ_{m ≤ x} μ(m² − 1)` stays below `√x` up to `10⁸`.
+
+**What it teaches.** Parity is a sign in both worlds. Over the polynomials the sign is a character of a polynomial in `f`, and that is what makes it cancel. Over the integers it is the Fricke sign on the holes of `m² − 1`, and the one missing thing is a polynomial in `m` of which that sign is a character.

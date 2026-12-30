@@ -7,6 +7,7 @@ import Vendor.Whole.Dec30.TwinPrime.CubicCharacter
 import Vendor.Whole.Dec30.TwinPrime.QuarticReduction
 import Vendor.Whole.Dec30.TwinPrime.QuarticNorm
 import Vendor.Whole.Dec30.TwinPrime.QuarticCount
+import Vendor.Whole.Dec30.TwinPrime.ParityInput
 
 /-! The axioms of `RH.TwinPrime`. -/
 
@@ -70,3 +71,11 @@ import Vendor.Whole.Dec30.TwinPrime.QuarticCount
 #print axioms RH.TwinPrime.Quartic.four_card_normPairs
 #print axioms RH.TwinPrime.Quartic.four_card_normPairs_value
 #print axioms RH.TwinPrime.Quartic.sixteen_card_twin_quartic
+#print axioms RH.TwinPrime.jacobsthal_shift
+#print axioms RH.TwinPrime.polyMoebius_quad
+#print axioms RH.TwinPrime.chowla_quadratic
+#print axioms RH.TwinPrime.moebius_fricke
+#print axioms RH.TwinPrime.level_fricke_moebius
+#print axioms RH.TwinPrime.holes_moebius_trace
+#print axioms RH.TwinPrime.twin_parity_level
+#print axioms RH.TwinPrime.parity_input_chain
