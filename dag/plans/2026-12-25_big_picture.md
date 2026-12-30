@@ -7745,3 +7745,9 @@ Tom: "prove the r-tilt in lean". Join 426: 7 theorems, standard axioms.
 Tom: "wire the tilt into the frobenius window". Join 427: 7 theorems, standard axioms.
 
 **What it says.** The window tilted by the spectral parameter turns a locked latitude's clock forward by `H² log p/t` (`tilted_locked`, `tilt_turns_clock`) and leaves a free latitude's Haar means alone (`tilt_free`). Kuznetsov's identity tilts the waves and the kernels and leaves the beam untilted (`untilted_locked`): the tilt moves only the window the kernels see. A wide window still parts the two kinds at `λ(p²)` (`tilted_wide`, `locked_vs_free`).
+
+### 10.405 The 30th: the even sector closed, and the tilt in the twin link
+
+Tom: "Close the even sector"; "wire the tilt into the twin link". Joins 428 (computed) and 429 (`RH.TwinLink`, 7 theorems, standard axioms).
+
+**What it says.** With one window for the Kloosterman tail and the Eisenstein term, the kernels tilted by the diagonal's density and the link weighted as Kuznetsov weights it, the even waves' two-prime link fits too: `χ²` 13.4 on 13 bins (30.0 without the tilt; odd control 0.8), twins 0.8; the data confirm the Eisenstein share `2π/(t|ζ(1 + 2it)|²)` of the even weight. In the twin link the window touches the beam's twin turn only at order `1/K²` (`twin_turn_untilted`, `twin_turn_tilted`) and Kuznetsov's first term at order `1/K` (`twin_first_term_tilt`), the order of the twin phase itself.

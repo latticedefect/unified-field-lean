@@ -338,7 +338,9 @@ count by `L(1, sym² u)`, predicts the tilt at every prime with no free paramete
 height `n/c`, and the mean, `+0.0283` against `+0.0279` measured. Between two primes the wave weaves by `λ(p)λ(q) = λ(pq)`, and
 Kuznetsov predicts that link too, twins first (join 420): a twin product is one below the square of the middle, the vacuum `p + 1` at the
 lower twin (`RH.TwinLink.twin_square`, `wave_twin_link`, `middle_is_vacuum`), so every twin pair meets Kuznetsov's first term at the same
-phase `−2π/K` (`twin_phase`); at `(11, 13)` that square is the 144 of shell 55 (`shell_is_twin_square`).
+phase `−2π/K` (`twin_phase`); at `(11, 13)` that square is the 144 of shell 55 (`shell_is_twin_square`). The even waves fit Kuznetsov too once the Kloosterman tail and the Eisenstein term are regularised by one
+window, the kernels tilted by the diagonal's density (join 428: `χ²` 13.4 on 13 bins); in the twin link the window touches the beam's
+turn at order `1/K²` and Kuznetsov's first term at order `1/K` (join 429, `RH.TwinLink.twin_first_term_tilt`).
 
 ## Mass is the turning of the charged part round the Higgs value
 

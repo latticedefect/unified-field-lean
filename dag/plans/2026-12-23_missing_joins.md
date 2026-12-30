@@ -12966,3 +12966,39 @@ Tom: "wire the tilt into the frobenius window". Lean: `Vendor/Whole/Dec30/Window
 **What it teaches.** In Kuznetsov's identity the waves, counted with their own density, and the Kloosterman kernels see the window tilted; the beam, through the Eisenstein term, sees it untilted. On the waves' free latitudes the tilt changes nothing in Haar's means: it only moves the window the kernels see, from `t` to `t + H²/t` (join 426). On the beam's locked latitudes it would turn the clock by `H² log p/t`, which is why the beam must be taken untilted. The one tilt sorts the two kinds of Frobenius latitude a third time: free ones are tilted and do not notice it, locked ones would notice it and are not tilted.
 
 **Triviality.** `tilt_free` is linearity; the locked averages are the moment-generating function and its derivative at `± iL`; `tilt_turns_clock` is Taylor with Mathlib's bounds. The content is the bookkeeping of which side of the identity the tilt lands on.
+
+## 428. The even sector closed: one window for the tail and the Eisenstein term, tilted by the diagonal's density, 2026-12-30
+
+Tom: "Close the even sector", "Regularise the even tail and the Eisenstein term together with a smooth window", "we have the esisentstate and we know what gets clipped", "prove the r-tilt in lean". Computed, no free parameter; no new Lean (the windows are joins 422 to 427). `compute/pair_primes_2026-12-29/evenwindow.py`, `results_evenwindow.txt`, `results_evenwindow_tilt.txt`. It closes what join 420 left open.
+
+**The method.**
+- A Gaussian window of width `H` about each wave's `t`, the same for the Kloosterman tail and the Eisenstein term. Each Kloosterman term averaged exactly enough to keep its turning point: J by its curved Liouville–Green phase (`RH.WindowAverage.window_curved_phase`), K by the Airy window (`AiryGaussianWindow`, its algebra `airy_cubic_completion`); checked against numerical window averages to 0.003 (odd) and 0.005 (even, the sums carried to `8c*`). The first-order damping `exp(−H²ψ′²/2)` failed its control (odd `χ²` 86 to 295; off by 0.14 at `t = 50`, `H = 3`).
+- The Eisenstein term `(2π/t)⟨τ_ir(p)τ_ir(q)/|ζ(1 + 2ir)|²⟩` over the same window; its fast part damped by `e^(−H² log²(pq)/2)` (`window_pair`). Each sector divided by its own total weight, `1 + Kl_H(1)` (odd) and `1 + Kl_H(1) − (2π/t)⟨|ζ|^(−2)⟩` (even): at small `t` the Eisenstein share alone can pass 1, and `Kl_H(1)` carries the correction to Weyl's law that keeps the even weight positive.
+- The constant checked on the data: the even/odd ratio of the harmonic weights `1/L(1, sym² u)` (Euler product over `p ≤ 1000`) is `1 − (2π/t)⟨|ζ(1 + 2it)|^(−2)⟩`: 0.567 against 0.581 on `t ∈ [20, 30)`, 0.738 against 0.744 on `[30, 45)`, 0.844 against 0.826 on `[45, 60)`, 0.930 against 0.932 on `[125, 150)` (with `π/t` it would be 0.790, 0.872, 0.913, 0.966). The even waves give up the Eisenstein series' share of the weight, with the right constant. (Two bins, `[100, 125)` and `[150, 185)`, jump; the odd sum falls there, which points at gaps in the LMFDB table.)
+- Like with like: the link weighted by `1/L(1, sym² u)`, as Kuznetsov weights it, and smoothed in `t` by the same window. The plain count of join 418 is not used: in the even sector it multiplies the Eisenstein term by `Σ τ(n²)/n`, which grows (join 424, `locked_vs_free`).
+- The kernels averaged over the window tilted by `r`, centre `t + H²/t` (join 426, `tilt_centre`, `tilt_first_order`); the diagonal and the Eisenstein term untilted (join 427).
+
+**In numbers** (`H = 3`; at `H = 1.5` the even weight falls to 0.07 at the first even wave, `t = 13.78`, and the ratio is ill-conditioned).
+- Odd (control): smoothed `χ² = 0.8` on 13 clock-turn bins; weighted raw `2.2`; twins `0.2`.
+- Even, kernels untilted: smoothed `χ² = 30.0`, twins `1.3`; the four smallest-turn bins missed (below a quarter turn `−0.136 ± 0.017` against `−0.075`).
+- **Even, kernels tilted: smoothed `χ² = 13.4` on 13 bins, twins `0.8`.** Below a quarter turn `−0.136 ± 0.017` against `−0.092` (2.7σ, the worst); `0.25` to `0.5` `−0.113 ± 0.008` against `−0.098`; `1` to `1.5` `−0.034 ± 0.005` against `−0.033`; from turn 1.5 on every bin within about one standard error.
+
+**What it teaches.** The even waves' two-prime link is Kuznetsov's formula too, once the continuous spectrum is handled whole: the Kloosterman tail and the Eisenstein term are two halves of one windowed identity, and the kernels see the window weighted by the spectral parameter. With both sectors closed, the twin link and the weave between primes are Kuznetsov's for every level-one wave of the LMFDB.
+
+**Not shown.** `H = 1.5` at the bottom of the even spectrum. The Airy window as a theorem.
+
+## 429. The tilt in the twin link, 2026-12-30
+
+Tom: "wire the tilt into the twin link". Lean: `Vendor/Whole/Dec30/TwinLink/TwinTilt.lean`, `RH.TwinLink`, 7 theorems, standard axioms. It joins join 420 (the twin link) to joins 426 and 427 (the r-tilt).
+
+**What was there**, used by name. `RH.TwinLink.twin_link`, `twin_phase`; `RH.WindowAverage.untilted_locked`, `tilted_locked`, `tilt_turns_clock`, `tilt_centre`, `window_pair`; Mathlib's `Real.log_le_sub_one_of_pos`, `Real.hasDerivAt_arsinh`, `Real.arsinh_le_arsinh`, `Real.arsinh_sinh`, `Real.self_le_sinh_iff`.
+
+**In Lean.**
+- **`twin_log_bounds`**: the beam's turn between the twins, `L_K = log((K + 1)/(K − 1))`, lies in `[2/(K + 1), 2/(K − 1)]`.
+- **`twin_turn_untilted`**: over the window `N(t, v)` the beam's twin turn `2 cos(r L_K)` averages to `2 cos(t L_K) e^(−v L_K²/2)`, damped by at most `exp(−2v/(K − 1)²)`.
+- **`twin_turn_tilted`**: tilted, its clock turns by `y = v L_K/t`, `0 ≤ y ≤ 2v/((K − 1)t)`, and the tilted turn is the untilted one at `t L_K + y` to within `2y²`.
+- **`j_phase_rate`**: `d/da [√(x² + a²) − a arsinh(a/x)] = −arsinh(a/x)`: the J kernel's Liouville–Green phase moves at the rate of a rapidity (join 423's Wick rotation). `arsinh_le_self`.
+- **`twin_first_term_tilt`**: at the twins, Kuznetsov's first term is J at `x = 4π√(K² − 1)` (phase `−2π/K`, `twin_phase`); the tilt moves its phase, to first order, by `−arsinh(2t/x) · 2v/t`, at most `v/(π√(K² − 1))` in size.
+- **`twin_tilt_eleven`**: at `(11, 13)`, `log(13/11) ∈ [2/13, 2/11]` and the first term's tilt is at most `v/(π√143)`.
+
+**What it teaches.** The window and its tilt act on the twin link at two orders. On the beam's twin turn, at order `1/K²` (damping) and `1/(Kt)` (the clock): twins are the pairs the window touches least. On Kuznetsov's first term, at order `1/K`, the order of the twin phase `2π/K` itself: with `H = 3` the tilt can move it by up to `9/(π√(K² − 1))`, which at `(11, 13)` is `0.24` against `2π/12 = 0.52`. The tilt matters for the twins where Kuznetsov's first term lives, not where the beam does.
