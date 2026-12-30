@@ -77,6 +77,11 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    (`RH.FractalFabric.cell_exact`, `forgets_all`, `area_law`). Light may be turned by any angle, the gluons of SU(2) only by a half turn
    (`RH.FreeTurns.light_free`, `su2_free_iff`). On the fabric the SU(2) flux string is the parity of the clogs, and its cost grows with its area at
    every coupling (`RH.ClogString.string_is_parity`, `string_area`).
+   **No zeros near the real couplings.** The partition function of Wilson's lattice theory has no zeros in a strip round the real couplings: for every
+   `B < 1/18` one width serves `|Re β| ≤ B` for every SU(N) and every volume (`RH.GapStrip.strip_sites`), and for SU(2) and every `B < 11/25` there is a
+   width for `−1/20 ≤ Re β ≤ B` in every large box `a × (2a)³` and `(2a)⁴` (`RH.GapToStrip.noZeros_su2`).
+   **Crossed flux.** Two crossed units of SU(2) flux on `(ℤ/L)⁴`, with action `1 − ½ Re tr` at each face, cost a least action between `2` and `π²` for
+   every `L`, and it tends to `π²` as `L → ∞` (`RH.Clog.clog_between`, `RH.ClogLimit.clog_limit`).
 3. **Two-dimensional rotors: a mass gap at every coupling, and Lee–Yang.**
    - Rotors with three or more components on the torus `(ℤ/L)²`, coupled between neighbours by `β`, at zero field: for every `β ≥ 0` the two-point
      function decays like `A e^{−μ d}`, with `A` and `μ` the same for every `L` (`RH.RotorGap.rotorGap2D`, from the box criterion at every coupling,
@@ -107,6 +112,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    `lang_of_abc`). The zeta function of every elliptic curve over ℚ, built from its point counts, has its zeros on `Re s = ½` and `3/2` and its poles on
    `Re s = 1`, of order `rank + 1` at `s = 1`, and one more simple pole at `s = 2`, which the statement as Baez gives it leaves out
    (`RH.CurveZeta.zeros_on_lines`, `pole_one`, `pole_two`).
+   One constant `C` bounds the integral points of every curve `y² = x³ + Ax + B` with no prime `p` such that `p⁴ ∣ A` and `p⁶ ∣ B`: at most
+   `C^{1 + rank}`, from OpenAI's abc and Alpöge's projects 05 and 10, and at most `C^{1 + r}` with `r` the order of `L(E, s)` at `s = 1`, with OpenAI's
+   rank statement (`RH.FourRows.integralPoints_le_of_abc`, `RH.InputJoins.MordellWeilInput.integralPoints_le_order_bsd`).
 6. **On OpenAI's strong Birch and Swinnerton-Dyer and their Cassels–Tate pairing**, both proved by OpenAI and stated here word for word. Each
    theorem below is proved from them; it takes them as named statements only because the build of their proofs here (11,978 modules, every source
    on disk) is deferred.
@@ -154,6 +162,24 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      `cycles_million`).
    - Ghys's theorem for the cosmological billiard: a closed orbit, as a knot in the three-sphere, links the trefoil by the alternating sum of its eras'
      lengths, the Rademacher function of its matrix (`RH.GhysLink.ghys`, `RH.DedekindSum.ghys_dedekind`).
+   - An explicit lower bound for a linear form in two logarithms: `|b₁ log 2 − b₂ log 3| ≥ exp(−3·10⁶ L⁴)` with `L = max(41, ⌈log max(b₁, b₂)⌉)`, for
+     all `b₁, b₂ ≥ 1`, by Laurent's interpolation determinants (`RH.TwoLogs.twoLog_lower`).
+   - The Collatz conjecture is exactly two statements: no cycle but `1 → 2 → 1`, and no divergent orbit (`RH.Collatz.collatz_iff`). Every cycle of `K`
+     steps, `m` of them odd, other than `1 → 2 → 1` gone round once, has `2^K − 3^m ≥ 7` (`RH.CollatzTable.nontrivial_cycle_gap_ge_seven`).
+   - Deuring's criterion for the discriminants `−7` and `−28`, in both directions: over an algebraically closed field of characteristic `p ≠ 2, 7`, an
+     elliptic curve with `j = −3375` or `j = 16581375` has no point of order `p` exactly when `−7` is not a square mod `p`
+     (`RH.OggShtuka.deuring_criterion_neg3375`, `deuring_criterion_16581375`).
+   - For every prime `p ≡ 7 mod 8`, an even unimodular lattice of rank `p + 1`, from the extended quadratic residue code
+     (`RH.PrimeLadder.qr_evenUnimodular`).
+   - How far the shells of `E₈` are from round is Ramanujan's `τ`. For every orthogonal projection of `ℝ⁸`, take each vector's squared length kept, less
+     that lost, over the whole. Its mean fourth power on shell `n` differs from the sphere's by `τ(n)/(n⁴σ₃(n))` times the same difference on the 240
+     roots; in the sixth power the coefficients of `ΔE₄` join it, and in the eighth those of `ΔE₆` and `ΔE₈` too (`RH.DimensionVelocity.mean_departure`,
+     `mean_six`, `mean_eight`). For `n ≥ 1`, shell `n` is a spherical 11-design exactly when `τ(n) = 0` (`e8Shell_isDesign_eleven_iff`).
+   - The Klein quartic `x³y + y³z + z³x = 0` has `p + 1` points over `𝔽_p` at every prime `p ≢ 1 mod 7`, and `p + 1 + 3s` with `4p = s² + 7b²` at every
+     prime `p ≡ 1 mod 7` (`RH.KleinCount.kleinCount_of_not_one`, `kleinCount_jacobi`).
+   - A regular pentagon cut into four congruent connected parts: one part, the same turned by 144°, reflected, and both
+     (`RH.PentagonFour.pentagon_four_connected`). The part is a union of 493 convex polygons, in 171 regions that meet only at points. The cut is this
+     project's; that these motions cut the pentagon into four is dtq1997's, and a connected cut was found first at github.com/cat-state/pent.
 8. **Classical theorems in the kernel, physics.**
    - The Kerr metric solves Einstein's vacuum equations (`RH.GravityLaw.KerrVacuum.kerr_isVacuum`); Hawking's radiation from it, with neither of its
      two relations assumed (`RH.GravityLaw.Bogoliubov.hawking_metric`); the first law of its horizon, every quantity taken from the metric
@@ -190,6 +216,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      `flips_four`, `RH.AmplituhedronParity.consecutiveFlips`).
    - The Tomboulis–Yaffe inequality for every gauge group with a scalar centre element (`YangMills.KanazawaEndgame.tomboulis_yaffe`); the published
      closing step fails for the quaternion group, and the proof here stops one doubling earlier.
+   - Boyle and Turok's elliptic moduli of 2021 and 2022 for one universe of radiation, curvature and dark energy are one Landen step apart, and their
+     Legendre curves are 2-isogenous (`RH.LandenJoin.universe_landen`).
 9. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
    and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
    its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
