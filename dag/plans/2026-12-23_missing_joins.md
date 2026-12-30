@@ -14984,3 +14984,25 @@ Tom, on the two numbers of the electron's field (join 535): "two feilds is like 
 **Computed, not in Lean.** Still matter in lumps, largest `|∇a × ∇b|` over largest `|∇a||∇b|`, at the spacings 1, ½, ¼, both pulled back at 0.1: one round lump 0.005, 0.001, 0.0003 (nothing in the limit); two like lumps 0.005, 0.002, 0.002; two unlike ones 0.008, 0.005, 0.004. With the rates 0.07 and 1.65 two like lumps have 0.06.
 
 **Not shown.** A flow; the strength of the phase; how the curvature at 197 mixes the two numbers.
+
+## 542. The twin parity is the parity of the rank of the twin Frey curve `y² = x(x − n)(x + 2)`, 2026-12-30
+
+Tom: "isn't the frey cureve like a big deal", "Build the Frey chain" (on "Lean: twin parity as the Frey curve's root number, then rank parity via weakBSD"), "we have strong bsd now btw". Lean: `Vendor/Whole/Dec30/FreyChain/{TwinFrey, Chain}.lean` (`RH.FreyChain`, 15 theorems, 13 printed in `Axioms.lean`, standard; `lake build`).
+
+**What was there**, used by name. `RH.TwinPrime.twin_frey_parity`, `frey_local_signs`, `twin_frey_reduction` (`FrickeCharacter.lean`); `twin_parity_level`, `TwinParityZ` (`ParityInput.lean`); `RH.DensityFunctional.exists_sign`, `sign_eq_neg_one_pow_rank` (`WeakBSDApplied.lean`: the sign of the functional equation is `(−1)^rank` for every elliptic curve over `ℚ`, from OpenAI's modularity and weakBSD), `curveL`; Mathlib's `WeierstrassCurve`, `jacobiSym`, `ZMod.χ₈`, `ZMod.χ₈'`, `ArithmeticFunction.moebius_eq_zero_of_not_squarefree`. OpenAI's `strong_bsd` (source in `Ports/OpenaiErh/OAI/NumberTheory/EllipticCurve/BSD/MinimalEquation.lean`, not compiled here), the named statement `RH.StrongBSD.StrongBSD`.
+
+**What is here.**
+- `twinFrey k`: `y² = x(x − n)(x + 2)`, `n = 2k + 1`, an elliptic curve over `ℚ` (`twinFrey_equation`, **`twinFrey_Δ`** `= 64 n²(n + 2)²`, `twinFrey_c₄ = 16(n² + 2n + 4)`). **`node_at`**: an odd prime of `n(n + 2)` divides `Δ` and not `c₄`: a node.
+- **`twinFrey_sign`**: `L(E_n, s)` has a completion with sign `±1` equal to `(−1)^rank E_n(ℚ)`, no hypothesis.
+- **`chi8_mul_chi8'`**: `χ₈(n) χ₈′(n + 2) = 1` for odd `n`. **`twin_parity_nodes`**: `μ(n) μ(n + 2)` is exactly the product of the local signs at the odd nodes, `−(2/p)` at `p ∣ n` and `−(−2/p)` at `p ∣ n + 2`.
+- **`TwinFreySign`**, a named statement: the classical local root numbers, `w = w_∞ w₂ ∏ w_p = −(−2/n) ∏_{p∣n} (−(2/p)) ∏_{p∣n+2} (−(−2/p))` for `n(n + 2)` squarefree. **`twinFrey_rank_parity`**: with it, `(−1)^rank E_n(ℚ)` is that product.
+- **`twin_parity_rank`**: with it, `μ(n) μ(n + 2) = −(−2/n)(−1)^rank E_n(ℚ)`.
+- `freyRankSign`, **`moebius_eq_freyRankSign`**: `μ(m² − 1)` is the rank sign at `n = m − 1` for every `m`. **`twinParityZ_iff_ranks`**: the parity input `TwinParityZ` holds exactly when the signs `−(−2/n)(−1)^rank E_n(ℚ)` average to `0`. `frey_chain`.
+
+**Checked numerically, not Lean (PARI).** `ellrootno(E_n) · ∏_{p∣n}(−(2/p)) ∏_{p∣n+2}(−(−2/p)) = −(−2/n)` on all 1,295 odd `n ≤ 4001` with `n(n + 2)` squarefree, and no modulus below 8 fits; `μ(n) μ(n + 2) = −(−2/n) ellrootno(E_n)` on all 1,936 such `n ≤ 6001`; conductor exponent `1` and Tamagawa number `c_p = 2` at every odd bad prime, exponent `5` at `2`, for all such `n ≤ 2001`.
+
+**What it teaches.** The sieve's parity barrier is the parity of a rank. Every prime of `n(n + 2)` is a node of the twin Frey curve, each node gives one local sign, and the signs multiply to the twin parity exactly; with the factors at `2` and infinity they make the sign of the functional equation of `L(E_n, s)`, which modularity and weakBSD make `(−1)^rank E_n(ℚ)`. So the missing input of the twin prime problem is that the ranks of `y² = x(x − n)(x + 2)` are even as often as odd, once the sign mod 8 is taken out. Strong BSD reads the same nodes in the leading coefficient: each is an `I₂` fibre with `c_p = 2`, so the odd part of `∏ c_p` is `2^{ω(n(n+2))}` and the twin parity is the parity of its exponent.
+
+**What it is not.** `TwinFreySign` (Deligne's local constants, Rohrlich's `w_p = −a_p` at the nodes, `w₂ = (−2/n)`) is classical and named here, not proved in Lean; the average is `TwinParityZ` rewritten, not proved. From memory, not in the tree: Tao's logarithmically averaged two-point Chowla (2016) is the logarithmic average of these signs tending to `0`.
+
+**Triviality.** `twin_parity_nodes` drops a character that is identically `1` (a computation in `ZMod 8`); `twinFrey_sign` is `exists_sign` at `E_n`; the content is the join: the twin parity, the curve's nodes, its root number and its rank, one sign.

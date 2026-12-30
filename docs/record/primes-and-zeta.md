@@ -405,6 +405,14 @@ local multiplicative signs times a character mod 8 (`twin_frey_parity`; checked 
 twin level: `m ↦ μ(m² − 1)` is periodic for no `M > 0` (`twin_fricke_not_periodic`), so it is `g(D(m) mod M)` for no integer polynomial `D`, modulus `M`
 and function `g` on `ℤ/M` (`no_polynomial_character`, `fricke_character_chain`).
 
+**The Frey chain** (join 542, `RH.FreyChain`). The twin Frey curve `E_n` is an elliptic curve over `ℚ` with `Δ = 64 n²(n + 2)²` and a node at every
+odd prime of `n(n + 2)` (`twinFrey_Δ`, `node_at`). The character in `twin_frey_parity` is identically `1` (`chi8_mul_chi8'`), so `μ(n) μ(n + 2)` is exactly the
+product of the local signs at the nodes (`twin_parity_nodes`). The sign of `L(E_n, s)` is `(−1)^rank E_n(ℚ)` with no hypothesis (`twinFrey_sign`, from
+`RH.DensityFunctional.exists_sign`). With the classical local root numbers (`TwinFreySign`, named; Deligne, Rohrlich; checked with PARI on 1,295 curves)
+`μ(n) μ(n + 2) = −(−2/n)(−1)^rank E_n(ℚ)` (`twin_parity_rank`; PARI: 1,936 curves), and `TwinParityZ` holds exactly when these rank signs average to `0`
+(`twinParityZ_iff_ranks`): the parity input is the parity of the rank in the family `y² = x(x − n)(x + 2)`. Strong BSD reads the nodes as `I₂` fibres with
+`c_p = 2` (PARI, not Lean).
+
 Open: degree 4 for `q ≡ 1 mod 4`; and twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`), of which only `6 ∣ p + 1` past `(3, 5)` is proved
 here (`six_dvd_succ_of_twin`).
 

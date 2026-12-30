@@ -8477,3 +8477,11 @@ Tom: "two feilds is like naviar stokes spin". Join 540 (`RH.ThesisDirac`, 598 th
 **What it says.** The electron's field is two numbers at a site. One number has slopes and nothing round a loop; two have an area, and in smooth fields that is the vorticity `∇a × ∇b` (`loop_is_area`, `small_triangle`), of the form of chapter 12's source of new vortices (`push_is_area`). While the same load is taken off everywhere and the curvature answers both numbers alike, they are one (`one_load_no_spin`). Unlike matter parts them, and unlike answers of the curvature part them more (computed).
 
 **What it teaches.** What a potential cannot do, turn a wave round a loop, two of them can. The place for it is the phase on the links between the cells (`flux_is_area`), which are 1 so far, the same ways that carry no weight yet.
+
+### 10.505 The 30th: the twin parity is the parity of a rank
+
+Tom: "isn't the frey cureve like a big deal", "Build the Frey chain". Join 542 (`RH.FreyChain`, 15 theorems, standard axioms).
+
+**What it says.** The twin Frey curve `y² = x(x − n)(x + 2)` has a node at every prime of `n(n + 2)` (`node_at`), and the twin parity `μ(n) μ(n + 2)` is exactly the product of the local signs at those nodes (`twin_parity_nodes`). The sign of `L(E_n, s)` is `(−1)^rank E_n(ℚ)` with no hypothesis (`twinFrey_sign`: OpenAI's modularity and weakBSD). With the classical local root numbers, a named statement checked on 1,295 curves, `μ(n) μ(n + 2) = −(−2/n)(−1)^rank E_n(ℚ)` (`twin_parity_rank`), and the parity input `TwinParityZ` is the statement that these rank signs average to `0` (`twinParityZ_iff_ranks`).
+
+**What it teaches.** The parity barrier of the twin prime problem is the parity of the Mordell–Weil rank in one family of elliptic curves. Strong BSD reads the same nodes as `I₂` fibres with Tamagawa number 2, so the twin parity is the parity of the exponent of the odd Tamagawa product.

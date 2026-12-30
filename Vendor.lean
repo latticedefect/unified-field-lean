@@ -16157,6 +16157,9 @@ import Vendor.Whole.Dec29.HeckeUnfolded.Flow
 import Vendor.Whole.Dec30.TwinPrime.TwinPrime
 import Vendor.Whole.Dec30.TwinPrime.Pellet
 import Vendor.Whole.Dec30.TwinPrime.QuadraticCount
+import Vendor.Whole.Dec30.FreyChain.TwinFrey
+import Vendor.Whole.Dec30.FreyChain.Chain
+import Vendor.Whole.Dec30.FreyChain.Axioms
 import Vendor.Whole.Dec30.TwinPrime.ParityInput
 import Vendor.Whole.Dec30.TwinPrime.FrickeCharacter
 import Vendor.Whole.Dec30.TwinPrime.CubicReduction
