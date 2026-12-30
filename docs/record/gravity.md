@@ -836,7 +836,7 @@ the other inclusion (`p13_iff`). The Penrose inequality on the Kerr family, `8π
 overspinning at first order, real-axis mode stability, the Newtonian limit to first order (`no_overspin`,
 `kerr_mode_stability`, `newtonian_limit`). Coley's M2 is the tree's `JointExistenceWithGap`, and OpenAI's existence
 theorem gives Simon's BS14(B) (`bs14B_of_jointExistence`, OpenAI's proof entering as a hypothesis because it is not
-compiled in this build). Navier–Stokes (A), the N-body problems, P versus NP and Y117 are stated without proof; cosmic
+compiled in this build). Navier–Stokes (A), the N-body problems, P versus NP and Y117 are stated without proof ((A) is false if Alpöge and Buckmaster's unforced blow-up holds, a named statement here, whose numerical certificate was not public when the tree last read it: `RH.FiveProved.not_navierStokesA`); cosmic
 censorship needs Cauchy developments the tree does not have.
 
 Searched again problem by problem with the DAG as map: Kerr's one metric now gives its Kretschmann invariant, its Weyl

@@ -847,6 +847,10 @@ the anisotropic torus, and the limit to the transfer operator's vacuum. On the g
 the proved gap in the last `11/100` of its flow time before extinction at `β/4` (`ricci_flow_reaches_gap`), and carries no more than the
 coupling. Open: weak coupling, where the Hessian wins.
 
+With both end slices of the slab held, the same condition gives a rate at which the first slice is forgotten at the far end (`RH.FiveProved.ShenZhuZhuEnds`, a named statement:
+holding links only removes terms of the Hessian). From any such rate that beats the cube of the side the one-box inequality follows, for every `N` (`smallBox_of_forget`). So
+`SmallBox` holds for SU(3) below `3/16` and for SU(N), `N ≥ 4`, below `N²/48` (`smallBox_ranges_with_szzEnds`), and the gap on the same ranges by a second route.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.
