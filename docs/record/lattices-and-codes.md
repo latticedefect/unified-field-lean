@@ -518,7 +518,10 @@ The counts are wired to the golden field's Dedekind zeta function (joins record 
 `count_nat` are `Σ_{j ≤ i} p^j c(p^j) σ*₂(p^{i−j})`, where `σ*₂` sums the squares of the unitary divisors (`locFac_eq`). So
 `#T(n) = 120 Σ_{d ∣ n} d c(d) σ*₂(n/d)` (`RH.GoldenLadder.count_nat_dedekind`), and for `Re s > 4` the Dirichlet series of the counts
 is `Σ #T(n) n^{−s} = 120 ζ_K(s − 1) Σ σ*₂(n) n^{−s}`, with Mathlib's `NumberField.dedekindZeta` of the golden field
-(`lseries_icosians`, `lseries_icosians_zeta`). The second factor is `ζ(s) ζ(s − 2)/ζ(2s − 2)` (classical, not in Lean).
+(`lseries_icosians`, `lseries_icosians_zeta`). The second factor is `ζ(s) ζ(s − 2)/ζ(2s − 2)` (`lseries_unitarySq`, joins record
+473: `n` on the squares convolved with `σ*₂` is `σ₂ = ζ ⋆ id²`, prime by prime the identity of the inert primes, and the squares give
+`ζ(2s − 2)`), so for `Re s > 3` the icosian series is `120 ζ(s) ζ(s − 1) ζ(s − 2) L(s − 1, χ₅)/ζ(2s − 2)`
+(`lseries_icosians_euler_zeta`).
 
 That the 144 copies of the 600-cell on shell 55 are also the Fibonacci number `F(12)` happens once (joins record 449). The only square
 Fibonacci numbers are 0, 1 and 144 (`RH.FibSquares.fib_isSquare_iff`, Cohn's theorem of 1964, for every index). Its moduli are the

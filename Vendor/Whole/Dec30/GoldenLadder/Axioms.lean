@@ -4,6 +4,7 @@ import Vendor.Whole.Dec30.GoldenLadder.RungNine
 import Vendor.Whole.Dec30.GoldenLadder.OddRungs
 import Vendor.Whole.Dec30.GoldenLadder.EveryNorm
 import Vendor.Whole.Dec30.GoldenLadder.DedekindWire
+import Vendor.Whole.Dec30.GoldenLadder.UnitarySquares
 
 #print axioms RH.GoldenLadder.ladder_length
 #print axioms RH.GoldenLadder.ladder_length_odd
@@ -134,3 +135,14 @@ import Vendor.Whole.Dec30.GoldenLadder.DedekindWire
 #print axioms RH.GoldenLadder.lseries_normCount
 #print axioms RH.GoldenLadder.lseries_icosians
 #print axioms RH.GoldenLadder.lseries_icosians_zeta
+#print axioms RH.GoldenLadder.sqN_sq
+#print axioms RH.GoldenLadder.exists_sq_of_sqN_ne
+#print axioms RH.GoldenLadder.q_usq_eq
+#print axioms RH.GoldenLadder.lseries_sqN
+#print axioms RH.GoldenLadder.lseries_sigma2
+#print axioms RH.GoldenLadder.usq_le_sigma
+#print axioms RH.GoldenLadder.usq_summable3
+#print axioms RH.GoldenLadder.lseries_unitarySq
+#print axioms RH.GoldenLadder.lseries_normCount3
+#print axioms RH.GoldenLadder.lseries_icosians_euler
+#print axioms RH.GoldenLadder.lseries_icosians_euler_zeta
