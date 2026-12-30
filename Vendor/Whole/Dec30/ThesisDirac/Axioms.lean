@@ -4,7 +4,7 @@ import Vendor.Whole.Dec30.ThesisDirac.FccField
 import Vendor.Whole.Dec30.ThesisDirac.CurvatureGap
 import Vendor.Whole.Dec30.ThesisDirac.SpaceField
 import Vendor.Whole.Dec30.ThesisDirac.WhatPulls
-import Vendor.Whole.Dec30.ThesisDirac.TwoFields
+import Vendor.Whole.Dec30.ThesisDirac.WayPhases
 
 #print axioms RH.ThesisDirac.ofC_mul
 #print axioms RH.ThesisDirac.ofC_one
@@ -604,3 +604,48 @@ import Vendor.Whole.Dec30.ThesisDirac.TwoFields
 #print axioms RH.ThesisDirac.small_triangle
 #print axioms RH.ThesisDirac.area_is_vorticity
 #print axioms RH.ThesisDirac.vortex_line
+#print axioms RH.ThesisDirac.open_flat
+#print axioms RH.ThesisDirac.open_is_linear
+#print axioms RH.ThesisDirac.loads_are_mass
+#print axioms RH.ThesisDirac.dot_phase
+#print axioms RH.ThesisDirac.slash_neg
+#print axioms RH.ThesisDirac.still_slash
+#print axioms RH.ThesisDirac.still_still
+#print axioms RH.ThesisDirac.rest_load
+#print axioms RH.ThesisDirac.kdot_add
+#print axioms RH.ThesisDirac.kdot_neg
+#print axioms RH.ThesisDirac.slash_dot
+#print axioms RH.ThesisDirac.load_is_stress
+#print axioms RH.ThesisDirac.eg_kslash
+#print axioms RH.ThesisDirac.light_stress
+#print axioms RH.ThesisDirac.ways_two
+#print axioms RH.ThesisDirac.light_loads
+#print axioms RH.ThesisDirac.ways_four
+#print axioms RH.ThesisDirac.ways_pair
+#print axioms RH.ThesisDirac.coframe_one
+#print axioms RH.ThesisDirac.quad_moment
+#print axioms RH.ThesisDirac.coframe_slope
+#print axioms RH.ThesisDirac.quad_inj
+#print axioms RH.ThesisDirac.quad_norm
+#print axioms RH.ThesisDirac.cone_is_coframe
+#print axioms RH.ThesisDirac.evenLaw_law
+#print axioms RH.ThesisDirac.ways_step
+#print axioms RH.ThesisDirac.tensor_iff
+#print axioms RH.ThesisDirac.onward_add
+#print axioms RH.ThesisDirac.onward_ways
+#print axioms RH.ThesisDirac.onward_self
+#print axioms RH.ThesisDirac.hops_len
+#print axioms RH.ThesisDirac.flat_row
+#print axioms RH.ThesisDirac.flat_no_answer
+#print axioms RH.ThesisDirac.coframe_grows
+#print axioms RH.ThesisDirac.matter_and_light
+#print axioms RH.ThesisDirac.einstein_factor
+#print axioms RH.ThesisDirac.mean_load
+#print axioms RH.ThesisDirac.open_sent
+#print axioms RH.ThesisDirac.phase_load
+#print axioms RH.ThesisDirac.current_kept
+#print axioms RH.ThesisDirac.corners_card
+#print axioms RH.ThesisDirac.corners_even
+#print axioms RH.ThesisDirac.triangles_are_maxwell
+#print axioms RH.ThesisDirac.flux_stays
+#print axioms RH.ThesisDirac.vortex_felt
