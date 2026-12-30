@@ -7642,3 +7642,13 @@ Tom: "we have the mcp on the machine"; "its works". Join 412, computed: every le
 Tom: "Test the central-zero reading". Join 414, computed, on the 2,202 LMFDB level-one waves.
 
 **What it says.** The odd waves' forced zero at the centre (`lambda_one`) is the source of their tilt, but not alone: one zero with nothing else moved would tilt every prime by `−1/√p`, three times too much, and leave the even waves untilted. With the zeros around it, as Katz and Sarnak's densities have them, the explicit formula gives the sign, the even waves' mirror and the start at the conductor `(t/2π)²`; the size here is about twice that. The tilt comes in peaks, at the primes where `2π√p/c = t` for `c = 1, 2, 3` and not `4`: Kuznetsov's turning points, the coefficient edge of `coefficient_edge` with the prime read at height `1/c`, weighted by the mean Kloosterman sum `μ(c)²/φ(c)`. The swap tilts a prime where it stands on the edge between focused and spreading light.
+
+### 10.393 The 29th: the charge floor, in the signed frame
+
+Tom: "carry the charge floor into the signed frame". Join 415. `RH.HandJoin.lift_charge`: the double's charge is `16 · chargeT`, each term of
+the way weighted by the twist it picks up; `cut_half`: the charge read from a cut is half the double's; `low_eq`: the least cost on the double is
+`64 ·` the least price; `charge_floor`: every cheapest clog on a large enough block has `|chargeT| ≥ 2π² − ε` and a hand whose defect is at most
+`ε`.
+
+**What it says.** A way round a cell picks up the twist where it crosses a twisted sheet out of order; counted so, the cheapest clog's charge
+climbs to `2π²`, twice its price, and its defect of one hand goes to nothing on the twisted torus itself.

@@ -147,7 +147,7 @@ so what the short ring gives up the long turn takes. The two frames are one in `
 the flip only by the total turn of the long faces crossed with the sheet, so a ring set free costs the long plane a turn of at least `2`
 (`free_ring_long`); for any field the defect of one hand is charged (`hand_over_approx`). The defect it charges is bounded by Bogomolny's inequality in the same frame (`RH.HandJoin.handsS_le`): the cheapest clog on the twisted torus
 has a hand whose defect is at most twice its price less its charge, below `2π² − |charge|` (`cheapest_defect`); it is small exactly when the charge,
-read with the twist, reaches `2π²`.
+read with the twist, reaches `2π²`. Read with the twist that each way picks up where it crosses a twisted sheet out of order (`RH.HandJoin.chargeT`, the charge of the double divided by `16`, `lift_charge`), it does: every cheapest clog on a large enough block has `|chargeT| ≥ 2π² − ε` and a hand whose defect, with the same weights, is at most `ε` (`charge_floor`, through `cut_half`: the charge read from a cut is half the double's, and `low_eq`: the least cost on the double is `64 ·` the least price). The hand-over is stated without those weights and is not yet carried to them.
 
 **From `L` to `2L`.** At a fixed side the weight of the clog falls like `e^{−e(L)β}`, `e(L)` the least cost there (`RH.ClogStep.count_rate`). As
 `e(L)` climbs to `π²`, there is no factor `λ > 0`, however small, by which the weight is kept at every doubling from some size and some

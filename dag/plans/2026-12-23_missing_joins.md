@@ -12534,7 +12534,7 @@ Tom: "bound the cheapest clog's one-hand defect and thupdte the viewer". Lean: `
 **What it is not.** A floor for the charge in this frame: the defect is bounded by what the price leaves above the charge, and it goes to nothing
 only if `|chargeS|` climbs to `2π²`. The tree has the floor `16π² − ε` for the charge of the cheapest field on the double read from a good cut
 (`RH.ClogLimit.cut_charge`), in the frame with no signs; carrying it here needs the signs of the double on the way round each cell, and is not
-done. The clog between walls at rest is not treated (its tile is not a torus).
+done here (done in §415, for the charge with the ways' twists, `chargeT`). The clog between walls at rest is not treated (its tile is not a torus).
 
 **What it teaches.** The defect of one hand is the room the price leaves above the charge. For the cheapest clog the price is below `π²`, so its
 defect is below `2π²` less its charge: making it small, which is what the hand-over needs, is the same as the charge's floor, the lower half of
@@ -12642,3 +12642,38 @@ Tom: "Test the central-zero reading", "Check whether the odd tilt matches what t
 **Not shown.** The heights of the peaks: they need Kuznetsov's harmonic weights `1/L(1, sym² u)`, which the export does not carry. Why the size exceeds `½` here: lower-order terms at `log C` from `0.8` to `6.8`, or the natural weighting. Peaks beyond `c = 3` are within the noise.
 
 **Open.** Kuznetsov's prediction for the natural average, peak by peak, against these numbers; the peaks as a theorem.
+
+## 415. The charge floor carried into the signed frame: the cheapest clog's charge, read with the ways' twists, climbs to `2π²` and its defect of one hand goes to nothing, 2026-12-29
+
+Tom: "carry the charge floor into the signed frame". Lean: `Vendor/Whole/Dec29/DiracHands/HandLift.lean` (22 theorems) and `HandFloor.lean`
+(23 theorems), `RH.HandJoin`, standard axioms.
+
+**Proved, with no hypothesis.**
+- **The double in the signed frame** (`HandLift`). On the double of the block the faces carry no signs and the twist sits in the signs of a few
+  links (`RH.ClogLimit.lift`, `lsg`). A way round a cell in the order `(a, b, c, d)` passes the twisted face of the short sheet on the other side
+  from the first way `(0, 1, 2, 3)` when `1` comes before `0`, and of the long sheet when `3` comes before `2`; `eps` is the product of those signs
+  (**`path_lsg`**, a 256-case check, and **`sign_eps`**). A face and a way of the double are the signed face and the way below up to the signs of
+  their links (`lift_curl`, `lift_way`), so **`lift_charge`**: `charge(lift u) = 16 · chargeT u`; **`lift_hand`**: `hand(lift u) = 16 · handT u`;
+  **`lift_enS`**: `en(lift u) = 16 · enS u`; here `chargeT` and `handT` weight each term of the way by `eps`, and Bogomolny's inequality holds for
+  them (**`handsT_le`**).
+- **The cut is half the double** (`HandFloor`). **`charge_gauge`**: the charge does not see a change of gauge (a way through all four directions
+  ends where the first way does, `RH.ClogLimit.total`). The double is periodic with period `L` in time; the field read slice by slice from a cut
+  (`RH.ClogLimit.fld`, `pth`, `bak`) is the double on the circle of `L` times in the gauge of the links of time (**`fld_gauge`**), so
+  **`cut_half`**: its charge is half the double's.
+- **Every crossed field on the double comes from the block.** **`descend`**: a field with two crossed units at `0, 0` is `lift u`
+  (`RH.SharedLink.su2` is the inverse of `qt`; two fields with the same deck that agree on one block agree, `crossed_eq`); moving the units to
+  `0, 0` keeps the cost (`crossed_sh`, `en_sh`), so **`low_eq`**: `low L = 64 · leastClog L`.
+- **`charge_floor`**: for every `ε > 0`, on every block from some size on, every cheapest clog `u` has `|chargeT u| ≥ 2π² − ε` and
+  `min(handT 1 u, handT (−1) u) ≤ ε`. Its lift costs the least on the double (`low_eq`), so it is calm (`RH.ClogLimit.calm`) and its cut has
+  charge at least `16π² − 8ε` (`cut_charge`); that charge is `8 · chargeT u` (`cut_half`, `lift_charge`); against the price `< π²`
+  (`clog_ceiling`), `handsT_le` leaves the defect at most `ε`.
+
+**What it is not.** The defect that goes to nothing is `handT`, each term weighted by the twist its way picks up. The hand-over of join 408
+(`hand_over_one`, `hand_over_approx`) and the bound of join 409 (`chargeS`, `handS`) weight the terms without `eps`; the two agree on the terms
+whose way crosses no twisted sheet out of order, and carrying the hand-over to `handT` is not done. The clog between walls at rest (its tile is not
+a torus) is not treated.
+
+**What it teaches.** The twist of the torus is not only on the faces: a way round a cell picks it up too, wherever it crosses a twisted sheet out
+of order, and the charge that reaches `2π²` is the one that counts it. Counted so, the cheapest clog's price (`π²` in the limit,
+`RH.ClogLimit.clog_limit`) and half its charge meet, and the room between them, the defect of one hand, closes: the cheapest clog is one-handed on
+the twisted torus itself, not only on the double read from a cut.
