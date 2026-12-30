@@ -16195,6 +16195,8 @@ import Vendor.Whole.Dec30.BrandtCommute.Axioms
 import Vendor.Whole.Dec30.MeasurementFrobenius.Readout
 import Vendor.Whole.Dec30.MeasurementFrobenius.MeasurementFrobenius
 import Vendor.Whole.Dec30.MeasurementFrobenius.GoldenBell
+import Vendor.Whole.Dec30.MeasurementFrobenius.HeckeGalois
+import Vendor.Whole.Dec30.MeasurementFrobenius.Uncertainty
 import Vendor.Whole.Dec30.MeasurementFrobenius.Axioms
 import Vendor.Whole.Dec30.HermiteJoin.Hermite
 import Vendor.Whole.Dec30.HermiteJoin.Twin

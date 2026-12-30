@@ -406,6 +406,19 @@ fact, what it gives physically, what the tree proves, and what is still only a r
    appears as Hecke at `pᵏ` on a matter mode.
    - **Proved:** `frob_minus_space`, `brandt_on_golden`; `heckePow_rotation`; the Pauli pair and `readout_of_minus` in
      `Vendor/Whole/Dec30/MeasurementFrobenius/GoldenBell.lean`.
+   - **One dimension up is the swap** (join 434, `HeckeGalois.lean`). The odd plane carries the whole Hecke tower at 2
+     (`tower_goldenR`): `T_{2^k}` acts there by Hecke's recursion in `A`. Then `T₄ = A² − 2 = −1 − A = X A X` (`T4_eq_conj`,
+     `T4_brandt` on `B₂(167)` itself), and `T₈ = −√5 Z` (`T8_eq_Z`). On the golden eigenvector `A v = φ⁻¹ v`, with
+     `φ⁻¹ = 2√2 cos θ`, `T_{2^k} v = √2ᵏ χ_k(θ) v`, where `χ_k` is the `SU(2)` character of dimension `k + 1`
+     (`golden_resonance`). One angle is read in every dimension, and the step from spin ½ to spin 1 is the qubit's own Pauli
+     `X`. Reading it as quantum fluctuation is Tom's interpretation; the theorems are the statement about the tower.
+   - **Uncertainty, geometrically** (join 434, `Uncertainty.lean`). Two symmetric involutions that anticommute behave like
+     perpendicular unit vectors: `(aZ + bX)² = a² + b²`. So for every unit state `⟨Z⟩² + ⟨X⟩² ≤ 1`
+     (`anticomm_uncertainty`), `ΔZ² + ΔX² ≥ 1` (`uncertainty_sum`), and `ΔZ² ΔX² ≥ ⟨Z⟩²⟨X⟩²` (`uncertainty_product`). A
+     definite `Z` forces `⟨X⟩ = 0` (`definite_unbiased`). On the golden qubit every real state lies exactly on the circle
+     (`golden_circle`), and the eigenvector of definite flip energy is blind to the swap (`golden_energy_unbiased`). Since the
+     swap is what one power of 2 up does, a definite energy at `T₂` says nothing about the conjugate reading at `T₄`.
+     Not here: `Δx Δp ≥ ħ/2`, since `[x, p] = iħ` has no finite-dimensional solution.
 7. **Entanglement is forced by matching.** On two golden qubits, the energy that penalises a mismatch of both channels,
    `2 − Z⊗Z − X⊗X`, has the Bell state as its only ground state. That state gives CHSH `2√2`, Tsirelson's maximum. Bell pairs and
    teleportation also run as circuits on the tree's priced tensors.
