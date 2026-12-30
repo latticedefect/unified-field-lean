@@ -507,7 +507,7 @@ unit, and if `x = π x'` every step of norm `π` divides it. That gives Hecke's 
 `#T(π^k μ) = (1 + q + ⋯ + q^k) #T(μ)` for `π ∤ μ` (`RH.GoldenLadder.hecke`). Its two inputs, a right factor whenever `π` divides the
 norm and its uniqueness, hold above every split prime, at every inert odd prime (`RH.IcosianPrimes`, `inert_count`, join 446), at 2 (the residues
 modulo 2) and at the ramified `2 + φ`, by a gcd argument at the double root 3 of `x² = x + 1` modulo 5 (`gcd_cases_ram`, `pd_ram`). So
-the icosians of squared length `n` number `120 ∏ f(p, e)` for every `n` (`count_nat`), with `f = (1 + ⋯ + p^e)²` at a split prime,
+the icosians of squared length `n` number `120 ∏ f(p, e)` for every `n` (`count_nat`, `count_nat_ncard`), with `f = (1 + ⋯ + p^e)²` at a split prime,
 `1 + p² + ⋯ + p^{2e}` at an inert one, 2 included, and `1 + 5 + ⋯ + 5^{2e}` at 5, and at `(2 + φ) n` the factor at 5 runs to
 `5^{2e+1}` (`count_ram_nat`). Every odd rung (`odd_rung_all`, rung 55 included) and every even rung (`even_rung_all`) of the ladder is a
 divisor sum over `ℤ[φ]`; the even rungs to 12 hold `120 · 6`, `120 · 60`, `120 · 510`, `120 · 3000`, `120 · 22464` and `120 · 186186`

@@ -183,6 +183,9 @@ entire continuation in their sense (`curveL_continues`), so under `StrongBSD E`,
 centre, has leading coefficient `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` (`density_leading`). The curve gives the BSD quotient and the
 photon gives `2`. OpenAI's proof (15,523 modules, of which the SAC and pole ports' 3,442 are built) is not compiled here.
 
+The order clause needs no hypothesis: every entire continuation of `L(E, s)` is `curveL E`, so its order at `1` is the rank and its leading coefficient there is not zero, for every
+elliptic curve over ℚ (`RH.FiveProved.continues_eq_curveL`, `strongBSD_order_clause`). What strong BSD adds is the value of that coefficient.
+
 **Ш from the densities** (`ShaDensities`, `ResidualEntropy`, `TopologicalOrder` in `Vendor/Whole/Dec29/StrongBSD/`, standard axioms).
 The order of `L(E, s)` at `1` is exactly the rank, so its leading coefficient is nonzero (`leading_ne_zero`). With strong BSD every
 factor of `Ω R |Ш| ∏ c_p / |T|²` is then nonzero: the real period, the regulator (the Néron–Tate pairing is nondegenerate on every basis),
@@ -441,6 +444,11 @@ The Frey curve of `a + b = c` is the quotient of a two-sheeted universe by the s
 at a prime dividing `abc` it collapses to a node on which `P ↦ −P` is `u ↦ u⁻¹` (`frey_switch`, `uOf_neg`); Szpiro's
 inequality is the bound on how far its shtuka is from balanced (`frey_szpiro_legs`); and every cold price of OpenAI's
 proofs gives one of Alpöge's (`toFlat`); that the two are one engine is claim 6, not proved.
+
+The closing steps of the zeros, the rank, abc and Beal are stated on one object, a lattice changed at finitely many places, in one theorem (`RH.FiveProved.one_balance`). Its
+change of degree is the sum of the local changes and is zero exactly when every place balances. The total price drop in OpenAI's proof for the zeros is at most minus the change
+of degree of the quotient modification at `|Z|` (`erh_drop_le_degChange`, new here); the other clauses are theorems of the tree put beside it. They are not one inequality: abc and
+Beal are the two sides of Szpiro's line on the Frey modification, and the zeros' bound is on another one.
 
 ## The Monster
 

@@ -97,6 +97,7 @@
 -- module Vendor/Whole/Dec29/YMLight/WilsonCompression.lean fa04e657222c50f6
 -- module Vendor/Whole/Dec29/ZeroFree/Coupling.lean d35e3b9908b577f4
 -- module Vendor/Whole/Dec30/FiveProved/PoincareGap.lean b1691d3e0d6d748c
+-- module Vendor/Whole/Dec30/FiveProved/SmallBoxEnds.lean b4a2264344a8b7ff
 -- module Vendor/Whole/Dec30/SwapGrowth/BlockStep.lean 9a599474a5e65913
 -- module Vendor/Whole/Dec30/SwapGrowth/SwapGrowth.lean d76c2a93863a2559
 -- module Vendor/Whole/Dec30/SwapGrowth/Window.lean 4e82f6e6cb2d350b
@@ -324,3 +325,5 @@
 'RH.FiveProved.uniformGap_of_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FiveProved.gap_ranges_with_szz' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FiveProved.szz_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.smallBox_of_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.smallBox_ranges_with_szzEnds' depends on axioms: [propext, Classical.choice, Quot.sound]

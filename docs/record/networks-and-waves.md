@@ -336,8 +336,16 @@ The Laplacian acts on these series through the profile: `ΔΨ_P` is the series o
 `⟪Ψ_g, ΔΨ_h⟫ = (1/8π) ∫ (¼ + t²) eisT_h conj eisT_g dt` (`plancherel_lap`; all of it in `laplacian_eisenstein_transform`). It is symmetric on them (`inner_lap_symm`), and off the
 constants it is at least `¼` (`inner_lap_ge_norm`).
 
-Open: the extension of `Ψ ↦ ⟪E_t, Ψ⟫` to an isometry of that closed span, less the constants, onto the square-integrable functions of `t > 0`; the closure of the Laplacian from
-the span to that space; and Lax and Phillips' wave group.
+**The even continuous spectrum, diagonalised.** The constants are limits of pseudo-Eisenstein series (`RH.WaveSystem.TrackE1.oneH_mem_closure`), so the even functions of `L²` are
+the constants, a space `H_c`, and the functions of no constant term, at right angles to each other (`TrackE1.decomp_three`). The transform extends to all of `H_c`: onto the
+functions on the line with `F(−t) = φ(½ + it) F(t)` (`TrackE1.range_eisTransform`), which are free for `t > 0`. So `H_c` is one copy of `L²(ℝ₊)` (`TrackE1.eisHalf`), and on it the
+Laplacian of the dense family is multiplication by `¼ + t²` (`RH.WaveSystem.continuous_spectrum`): each value from `¼` up once. The zeros of `ζ` enter only as the phase `φ(½ + it)`.
+
+**The wave group there.** Multiplication by `e^{iτt}` is a strongly continuous unitary group on `H_c` (`RH.WaveSystem.TrackF1.halfWave`, `continuous_halfWave`). Its even part carries a
+profile along the cusp, half of it up and half down, as d'Alembert's formula does on a string (`dAlembert`). For data in the dense family `u″ = −(Δ − ¼)u` (`wave_equation`), and
+the energy does not change (`energy_norm`). On the series themselves the constant part goes with `cosh(τ/2)` (`dAlembert_pseis`), so `H_c` is where the motion is unitary.
+
+Open: the Laplacian as a self-adjoint operator on all of `H_c`; and the group as a translation on the whole line, which is Lax and Phillips' form of it, with the scattering read there.
 
 ## The open end: echoes, Serre's ray and the 167 network opened at a loop
 

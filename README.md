@@ -152,6 +152,10 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    the Penrose inequality on the Kerr family, `8πM² ≤ A ≤ 16πM²` (`RH.ColeyProblems.penrose_kerr`); Christodoulou's irreducible mass
    (`RH.PenroseProcess.christodoulou`); no overspinning of an extremal Kerr hole by scalar waves at first order, and the Newtonian limit of Einstein's
    equations to first order (`RH.ColeyProblems.no_overspin`, `newtonian_limit`).
+22. **The spectrum of the modular surface, its even part.** The square-integrable functions are the constants, those with no constant term, and one copy of `L²(ℝ₊)` on
+   which the Laplacian is multiplication by `¼ + t²`, through the Eisenstein series on `Re s = ½` (`RH.WaveSystem.continuous_spectrum`; the Laplacian on a dense
+   family). On that copy the wave equation `u″ = −(Δ − ¼)u` is solved by a unitary group that carries a profile along the cusp, and keeps its energy
+   (`RH.WaveSystem.TrackF1.wave_equation`, `dAlembert`, `energy_norm`). It is the continuous half of Roelcke and Selberg's theorem.
 
 ### Minor milestones
 
@@ -201,10 +205,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      (`RH.HeckeUnfolded.heckeU_commutes`).
    - The Eisenstein series of the modular surface, continued to the plane: `E(z, s) = φ(s) E(z, 1 − s)` wherever `Λ(2s)` and `Λ(2 − 2s)` are not zero;
      `Λ(2s)E` is an eigenfunction of the Laplacian with the value `s(1 − s)` at every `s ≠ 0, 1`; and the Maass–Selberg relation holds at every height `T ≥ 1`, for
-     `s` and `t` with real part above `½` and positive imaginary part (`RH.WaveSystem.eisCont_functional`, `lap1_eisStar_all`, `maassSelbergRealisation`). Plancherel's
-     formula for the pseudo-Eisenstein series, on the constants and the critical line, where the Laplacian is multiplication by `¼ + t²`
-     (`plancherel_pseis_spectral`, `RH.WaveSystem.TrackE2.laplacian_eisenstein_transform`); with the functions of no constant term they
-     span the even part of `L²` (`decomp_pseis`).
+     `s` and `t` with real part above `½` and positive imaginary part (`RH.WaveSystem.eisCont_functional`, `lap1_eisStar_all`, `maassSelbergRealisation`).
    - Twin primes on the waves: with `p = m − h` and `q = m + h` prime, every odd Hecke wave has `b(p) b(q) = b(m² − h²)`, so a twin pair is read one below
      the square of the number between (`RH.TwinLink.wave_rung_link`, `wave_twin_link`).
 - **On OpenAI's strong Birch and Swinnerton-Dyer and their Cassels–Tate pairing**, both proved by OpenAI and stated here word for word. Each
@@ -263,13 +264,13 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      has genus at least one there is one vector of sum zero that is an eigenvector of all of them. Its eigenvalues `c_ℓ` are algebraic integers in one
      number field, real with `c_ℓ² ≤ 4ℓ`, so every zero of `1 − c_ℓ ℓ^{−s} + ℓ^{1−2s}` is on `Re s = ½` (`RH.BrandtCommute.ss_hecke_comm_every_level`,
      `eigenform_every_level`, `local_rh_every_level`). On Anthropic's Fermat library.
-   - The icosians, the ring made by the 120 units of the 600-cell, have `120 (Nπ + 1)` elements of reduced norm `π` at every prime `π` of `ℤ[φ]`, and at every
-     squared length `n ≥ 1` exactly `120` times a product over the primes of `n`. With it, on every shell of `E₈` of squared length `2F_{2m}`, `m ≥ 1`, the number of
-     vectors whose Galois conjugate, as an icosian, has squared length below `1/φ`: 17,280 at `m = 5` (`RH.IcosianPrimes.every_prime`,
-     `RH.GoldenLadder.count_nat_ncard`, `odd_rung_all`, `even_rung_all`). The Dirichlet series of the counts has `ζ_K(s − 1)` as a factor, `ζ_K` the zeta function of
-     `K = ℚ(√5)` (`lseries_icosians`).
+   - The icosians, the ring made by the 120 units of the 600-cell, have `120 σ_K(ν)` elements of reduced norm `ν` at every totally positive `ν` of `ℤ[φ]`, with
+     `σ_K(ν) = ∏ (1 + N𝔭 + ⋯ + N𝔭^e)` over the prime ideals of `(ν)` in `K = ℚ(√5)`: `120 (Nπ + 1)` at a prime `π`. So every shell of `E₈` is a sum of golden divisor
+     sums, `2σ₃(n) = Σ σ_K(n + bφ)` over the totally positive `n + bφ` (`RH.GoldenLadder.count_tp`, `e8_shell_golden`, `RH.IcosianPrimes.every_prime`). On the shell of
+     squared length `2F_{2m}`, `m ≥ 1`, the vectors whose Galois conjugate, as an icosian, has squared length below `1/φ` are counted too: 17,280 at `m = 5`
+     (`odd_rung_all`, `even_rung_all`). At the whole numbers the counts have the Dirichlet series `120 ζ(s) ζ(s − 2) ζ_K(s − 1)/ζ(2s − 2)` (`lseries_icosians_euler`).
    - `E₈`'s Coxeter element, which has order 30, is `x ↦ ζ x ω` on the icosians after a change of simple roots: a fifth turn `ζ` on the left and the Hurwitz sixth
-     turn `ω` on the right (`RH.TwinLink.coxeter_is_turn`, `coxeter_thirty`).
+     turn `ω` on the right (`RH.TwinLink.coxeter_is_turn`, `coxeter_thirty`). Every one of the twelve icosians that turn by 72° is such a `ζ` (`twelve_frames`).
    - Cohn's theorem of 1964: the only square Fibonacci numbers are 0, 1 and 144, at every index; the only square Lucas numbers are 1 and 4
      (`RH.FibSquares.fib_isSquare_iff`, `lucas_isSquare_iff`).
    - Hecke angles at different primes are independent: for distinct primes `pⱼ` and integers `tⱼ` with `tⱼ² ≤ 4pⱼ^{mⱼ}` and `pⱼ^{mⱼ} ∤ tⱼ²`, the angles
@@ -341,6 +342,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - heat, entropy, the gap and the area law are one inequality: Gibbs's inequality for the quantised lattice at every number of points, with the
      partition function the gap is read from, and the lattice's first law, the flip being the energy (`RH.GravityLaw.RootIILimit.flipEntropy_le`,
      `thermZ_eq`, `gowdy_first_law`);
+   - Serre's ray of `GL₂(𝔽_q[t])`: a wave sent down it comes back with the factor `ξ(2s − 1)/ξ(2s)` of the function field `𝔽_q(t)`, of size one on `Re s = ½`, as an
+     Eisenstein series on the modular surface comes back with `φ(s)` (`RH.OpenEnd.ray_zeta`, `rayPhi_unit`, `two_echoes`);
    - the walk between `E₈ ⊕ E₈` and `D₁₆⁺` has one vacuum and a gap at every prime (`RH.D16Rung.massGap_lattices_every_prime`); at every rank `8k`
      and every prime, the numerator of Siegel's mass divides the cusp determinant of every balanced shtuka (`RH.ShtukaMassLaw.shtuka_mass_law`); three
      copies of `E₈` glued by the fivefold turn give an even unimodular rootless lattice of rank 24, isometric to Turyn's Leech lattice
@@ -371,8 +374,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      two chiralities meet exactly `−152525/(4809476 √5) (x − z)²`, beside `((x + z)/2 − y)/(2√5)` on the plane itself. What would make the weights differ is
      open (`RH.ThesisDirac.step_no_crossing`, `electron_equation`, `mass_both`, `mass_where_hands_meet`, `no_mass_curve`);
    - weights on the bonds from the shape of the network: Ollivier's curvature is `1/3` on the middle one of the three bonds that plane sees and `−1/3` on the outer
-     two, so one step `h` of the Ricci flow gives the plane a part `−2h/(3√5)` along Dirac's mass term. It is a mass for a motion that keeps the old chiralities
-     (`RH.ThesisDirac.curvature_middle`, `curvature_outer`, `ricci_mass`, `own_hands`);
+     two. After one step `h` of the Ricci flow, with the network in every site of a finite lattice and Dirac's hop between the sites, no energy on that plane is nearer
+     to `−½ + h/6` than `2h/(3√5)`, for any weights that are the same both ways, and the bound is reached. That `γ⁵` is matched once, before the flow, is put in
+     (`RH.ThesisDirac.curvature_middle`, `curvature_outer`, `curvature_gap`, `curvature_gap_reached`);
    - on the rung `D = 4s > 2` of the fold ladder the boost share of the Kerr hole passes `½` exactly at `s = 1`, where the anti-de Sitter hole becomes the stable
      phase; and for `s ≥ ¼` the Polyakov loop's mass squared, `2√(4s − 1)(1 − s)`, is largest exactly at `s = ½` (`RH.HalfBoost.threshold_s`, `RH.ConfinedPeak.closed_form`, `peak`);
    - the pentagon's turn and the pentagram's: `|2 + e^{2πi/5}|² · |2 + e^{4πi/5}|² = 11`, and the icosians of squared length 11, one step of each kind and a unit,
@@ -398,7 +402,7 @@ the two tables of [Where it stands](#where-it-stands).
 | Result | What it still needs | Lean |
 |---|---|---|
 | The Yang–Mills gap in the continuum, which the Millennium problem asks for | no zeros of the boxes' partition functions past `β = 11/25` and the rate of the box past it, equivalently one box at large `β`; with ym_gap's door, existence with a mass gap at SU(3) | `RH.ZeroFree.NoZeros`, `RH.ZeroFree.RunBound`, `RH.OneBox.SmallBox` |
-| The lattice gap of SU(3) for `β < 3/16` and of SU(N), `N ≥ 4`, for `β < N²/48`, past the `3/20` and `1/6` proved here | Shen, Zhu and Zhu's decay of correlations (published in 2023, not in Lean), read on a box that is longer in one direction and in the limit of infinite length, two steps their paper does not write out | `RH.FiveProved.ShenZhuZhu`, `RH.FiveProved.gap_ranges_with_szz` |
+| The lattice gap of SU(3) for `β < 3/16` and of SU(N), `N ≥ 4`, for `β < N²/48`, past the `3/20` and `1/6` proved here | Shen, Zhu and Zhu's decay of correlations (published in 2023, not in Lean), read on a box that is longer in one direction and in the limit of infinite length, two steps their paper does not write out; with both ends of the box held, the one-box inequality on the same ranges | `RH.FiveProved.ShenZhuZhu`, `RH.FiveProved.gap_ranges_with_szz`, `RH.FiveProved.smallBox_ranges_with_szzEnds` |
 | Root I's waves and its many points | Ramanujan's bound for the waves and their zeros on the line (both on constantterm/gln's theorem, as named hypotheses: `RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`), Lindenstrauss's limits (published), the continuum of points | `RH.GravityLaw.Root.RootIInputs`: `RamanujanPetersson`, `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` |
 | Quantum gravity on a whole circle, Root II | a statement, repaired twice, not known to be satisfiable | `RH.GravityLaw.Root.RootII`, `RH.GravityLaw.RootIILimit.RootIIRen` |
 | Deligne's bound for `τ` as one Lean statement | no mathematics: both halves are proved, and the two ports they rest on define twenty of the same names, which have to be told apart | `RH.TowerShape.towerLefschetz`, `RH.RamanujanTau.ramanujan_tau_of_towerLefschetz` |
@@ -475,7 +479,7 @@ whose continuum correlations reconstruct to a Wightman theory that is not free (
 | `τ`'s tower over every `𝔽_{pⁿ}` (Ihara): `Σ_{(A,B) ∈ 𝔽_{pⁿ}²} h₁₀(a_{A,B}, pⁿ) = (pⁿ − 1)(−1 − γ₁ⁿ − γ₂ⁿ)`, `γ₁ + γ₂ = τ(p)`, `γ₁γ₂ = p¹¹`, at every prime `p ≥ 5`, from point counts and class numbers; with Eichler–Selberg for `τ(n)` and Kronecker–Hurwitz at every `n` | `RH.TowerShape.towerLefschetz`, `RH.TowerShape.towerShape`, `RH.EichlerSelbergLevel.tau_level` | [record](docs/record/arithmetic.md) |
 | The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four | `RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`, `RH.NiemeierClasses.niemeier` | [record](docs/record/lattices-and-codes.md) |
 | One eigenform for all primes: at every prime level where `X₀(p)` has genus at least one, one vector is an eigenvector of every step of the supersingular network, with eigenvalues in one number field, `c_ℓ² ≤ 4ℓ`, and every zero of its local factors on `Re s = ½` | `RH.BrandtCommute.eigenform_every_level`, `RH.BrandtCommute.local_rh_every_level` | [page](https://latticedefect.github.io/unified-field-lean/cusp.html#one) · [record](docs/record/networks-and-waves.md) |
-| `120 (Nπ + 1)` icosians of reduced norm `π` at every prime `π` of `ℤ[φ]`, the count at every natural squared length, and with it every rung of the golden ladder in `E₈` | `RH.IcosianPrimes.every_prime`, `RH.GoldenLadder.count_nat_ncard`, `RH.GoldenLadder.odd_rung_all`, `RH.GoldenLadder.even_rung_all` | [page](https://latticedefect.github.io/unified-field-lean/dec30.html#seed-s) · [record](docs/record/lattices-and-codes.md) |
+| `120 σ_K(ν)` icosians of reduced norm `ν` at every totally positive `ν` of `ℤ[φ]`, every shell of `E₈` as a sum of golden divisor sums, and every rung of the golden ladder | `RH.GoldenLadder.count_tp`, `RH.GoldenLadder.e8_shell_golden`, `RH.GoldenLadder.odd_rung_all`, `RH.GoldenLadder.even_rung_all` | [page](https://latticedefect.github.io/unified-field-lean/dec30.html#seed-s) · [record](docs/record/lattices-and-codes.md) |
 | The only square Fibonacci numbers are 0, 1 and 144 (Cohn's theorem of 1964), and on the golden ladder's odd rungs with a squarefree odd Lucas number the count is `120` times a Fibonacci number only at rungs 1 and 5 | `RH.FibSquares.fib_isSquare_iff`, `RH.FibSquares.fib_rung_iff` | [page](https://latticedefect.github.io/unified-field-lean/dec30.html#seed-s) · [record](docs/record/lattices-and-codes.md) |
 | Hermite's bounds in dimensions 8 and 24, reached only by `E₈` and by the Leech lattice | `RH.HermiteJoin.e8_extremal_iff`, `RH.HermiteJoin.min_two_iff_leech` | on Math Inc's packing proofs · [page](https://latticedefect.github.io/unified-field-lean/codes.html#golay) · [record](docs/record/lattices-and-codes.md) |
 | Dirac's operator as a hop between the 12 neighbours of the face-centred cubic lattice, with one massless electron, gauge symmetry on the links, and his equation in a field as the lattice gets fine | `RH.ThesisDirac.hop_is_dirac`, `RH.ThesisDirac.minimal_coupling` | [page](https://latticedefect.github.io/unified-field-lean/thesis10.html) · [record](docs/record/gravity.md) |
