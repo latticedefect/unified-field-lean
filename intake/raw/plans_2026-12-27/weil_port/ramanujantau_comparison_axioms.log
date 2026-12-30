@@ -1,0 +1,3 @@
+Vendor/Whole/Dec29/RamanujanTau/Axioms/Comparison.lean:3:0: 'RH.RamanujanTau.exp_coeff_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/RamanujanTau/Axioms/Comparison.lean:4:0: 'RH.RamanujanTau.gamma_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/RamanujanTau/Axioms/Comparison.lean:5:0: 'RH.RamanujanTau.tau_bound_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
