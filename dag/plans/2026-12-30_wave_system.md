@@ -216,6 +216,33 @@ L3, L5.
 **Tracks:** D1 (Opus, `WaveSystem/TrackD1/`): steps 1–3, the automorphic side. D2 (Opus, `WaveSystem/TrackD2/`): the transform's
 basics (holomorphy, decay, inversion, `hhat_lap`) first, then step 4. Step 5 is the assembly, after both.
 
+## L3: the wave group on the continuous part (started 2026-12-30)
+
+Tom, 2026-12-30: "Commit, start L3 / Commit E1 and the join, then build the wave group on the continuous part".
+
+**What the tree has.** `LPMargin.lean` (paper setup): in the cusp `u = y^{½} v(log y, t)` turns `u_tt = −(Δ − ¼)u` into `v_tt = v_rr`,
+the wave group is translation in `r = log y`, `D±` are data supported high / low in the cusp and outgoing / incoming, the inner
+function is `Θ(w) = φ(½ + w)(w − ½)/(w + ½)`. `Evolution/Diagonal.lean` (`flow`, `gen`, `hasDerivAt_flow`): unitary groups for
+discrete spectrum only. TrackB `transl` (translation on `L²(ℝ)`). No automorphic wave group, energy space or translation
+representation anywhere.
+
+**The argument.**
+1. The profile shift `(S_τ k)(u) = e^{−τ/2} k(u + τ)` has `ĥ_{S_τ P}(s) = e^{τ(s−½)} ĥ_P(s)`: on the line `e^{±iτt} ĥ(½ ± it)`, and in
+   `κ = k e^{−u/2}` (`= y^{−½} h`) it is pure translation `κ ↦ κ(· + τ)`: the cusp is a free wave line in `log y`.
+2. On `H_c ≅ L²(ℝ₊)` (`eisHalf`) the functions of `√(Δ − ¼)` are multiplications. The half-wave group `e^{iτ√(Δ−¼)}` is
+   multiplication by `e^{iτt}`; `cos(τ√(Δ−¼))` and `sin(τ√(Δ−¼))/√(Δ−¼)` by `cos τt`, `sin τt / t`. Since
+   `cos(τt) eisT_P = ½(eisT_{S_τ P} + eisT_{S_{−τ} P})`, **d'Alembert**: `cos(τ√(Δ−¼)) Ψ_P = ½(Ψ_{S_τ P} + Ψ_{S_{−τ} P})` (mean-free parts).
+3. The wave equation `u'' = −(Δ − ¼)u` holds for dense data, `(Δ − ¼)` on the dense family being `Ψ_{P.lap} − ¼Ψ_P ↔ t²`; energy
+   `‖√(Δ−¼) u‖² + ‖u′‖²` is conserved.
+4. Energy space in spectral coordinates: `G(t) = t û(t) − i v̂(t)`, `G(−t) = t û(t) + i v̂(t)` for `t > 0` (`û = eisHalf u`): unitary
+   onto `L²(ℝ)`, and the wave group becomes multiplication by `e^{iτt}` on all of `ℝ`; the L² Fourier transform turns it into
+   translation: the **translation representation**. For cusp data the outgoing representation is `κ` itself.
+
+**Tracks:** F1 (Opus, `WaveSystem/TrackF1/`): steps 1–3 (the shift, multiplication operators on `L²(ℝ₊)`, the half-wave group, the
+cosine and sine families, d'Alembert, the wave equation and energy for dense data). F2 (Opus, `WaveSystem/TrackF2/`): step 4 (the
+energy space in `G`-coordinates, the free wave group on `L²(ℝ)`, the L² Fourier transform intertwining modulation and translation,
+the translation representation). L5 then needs `D±`, `K = (D₊ ⊕ D₋)ᗮ` and the scattering operator `𝓕⁻¹ φ(½ + i·) 𝓕`.
+
 ## Size and honest risk
 
 L1: one or two sessions. L4: several (Paley–Wiener from scratch). 2c is a classical theorem of real depth and is the risk: weeks.
