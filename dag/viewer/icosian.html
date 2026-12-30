@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The icosians and ABC stacking</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>The icosians and ABC stacking</h1>
+  <nav class="sec"><a href="#def-s">The definitions</a><a href="#screw-s">The screw</a><a href="#frames-s">Along (1, 1, 1)</a><a href="#twin-s">Twin pairs</a><a href="#open-s">What is missing</a><a href="#thm-s">The theorems</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="surfacewave.html">The wave on the modular surface</a><a href="chain.html">The derivation chain, in Lean</a><a href="pairhole.html">A pair of primes as a black hole</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="tau.html">Ramanujan’s τ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="thesis5.html">The Brandt Hamiltonian (thesis chapter 5)</a><a href="thesis8.html">The gauge group from the cell (thesis chapter 8)</a><a href="thesis9.html">The strong force, Yang–Mills and QED (thesis chapter 9)</a><a href="thesis10.html">The Standard Model Lagrangian (thesis chapter 10)</a><a href="thesis11.html">Quantum mechanics from the flip (thesis chapter 11)</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="spherepacking.html">Sphere packing: the proof in the tree and its joins</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Subjects</p><p><span class="vk vk-now">Current</span><b>Proved:</b> E₈’s three-fold screw C¹⁰ makes E₈ an Eisenstein lattice, (1 − C¹⁰)(1 − C²⁰) = 3 and |det(1 − C¹⁰)| = 81, and is the colour lattice’s ζ₃; its unit ω = ½(1 + i + j + k) turns about (1, 1, 1), and along that axis the close packing stacks B A C and the twelve frames of the icosians stack B C B C with one twist, E₆ = ±256√5·h at the two golden stages; every twin pair stacks C, A, B on the screw. <b>Open:</b> whether the 81 points of E₈/(1 − C¹⁰)E₈ carry the tetracode.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+
+<style>:root{--c0:#257de0;--c1:#d9480f;--c2:#2b8a3e;--c3:#8e44ad}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--c0:#4c9be8;--c1:#f0763a;--c2:#51cf66;--c3:#c08ce0}}
+:root[data-theme="dark"]{--c0:#4c9be8;--c1:#f0763a;--c2:#51cf66;--c3:#c08ce0}
+.chips{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13.5px} .chips span{border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-variant-numeric:tabular-nums}</style>
+<section>
+  <h2>One axis for the twin chain and the icosians</h2>
+  <p class="lede">Close-packed balls stack in layers, and seen from above each layer sits in one of three positions, A, B or C, a third of a turn apart. The order of the layers, ABC or ACB, is a hand. E₈ is built from the 120 icosians, the unit quaternions of the icosahedron, and its Coxeter
+  element C, of order 30, is the map x ↦ ζ x ω of the icosians (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/CoxeterIcosian.lean">coxeter_is_turn</a>). Its tenth power C¹⁰ has order 3, and the tree already used it as the three positions of a stack: every twin pair p, p + 1, p + 2 sits in the positions C, A, B (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ChiralStack.lean">twin_stack</a>).</p>
+  <p class="lede">This page proves what that screw is and where it points. C¹⁰ is multiplication by a cube root of unity: (1 − C¹⁰)(1 − C²⁰) = 3 (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ScrewStack.lean">screw_norm</a>), so E₈ is a lattice over the Eisenstein integers, and C²⁰ is right multiplication by the colour lattice's own ζ₃ (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/IcosianStack.lean">screw_zeta3</a>). The unit that carries it,
+  ω = ½(1 + i + j + k), turns space a third of a turn about (1, 1, 1) (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ScrewStack.lean">omega_axis</a>). Along that same axis the twelve frames of the icosians, the vertices of the icosahedron, stack in four layers, B C B C, all turned by one twist (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/FrameStack.lean">golden_stack</a>, <a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/FrameStack.lean">frames_stack</a>).</p>
+  <p class="not"><b>Not proved here:</b> that E₈/(1 − C¹⁰)E₈, a space of 81 = 3⁴ points, carries the tetracode that glues four colour crystals into E₈. Only its size is proved. Nothing on this page is a claim about physics.</p>
+</section>
+
+<section id="def-s">
+  <h2>The definitions</h2>
+  <p class="lede">E₈ is written in the basis of its eight simple roots. C is the Coxeter element in that basis, and the Cartan matrix gives the lengths and angles. The jitterbug's stage t is the twelve contacts of the close packing with some coordinates multiplied by t; t = 1 is the cuboctahedron, t = φ is
+  the icosahedron (<a class="mono" href="../../Vendor/Whole/Dec27/SeedShell/SpinTwelve.lean">stretch_stage</a>, <a class="mono" href="../../Vendor/Whole/Dec27/SeedShell/Seed.lean">vertex_contact</a>). Seen along (1, 1, 1), a point (x, y, z) has a height x + y + z and a place in the plane, its stacking factor F = x + ωy + ω²z, from the AbcStacking folder. The cube of F is (−E₆/512, −(3√3/2)·h) (<a class="mono" href="../../Vendor/Whole/Dec25/AbcStacking/Stacking.lean">factor_cube</a>): the sign of E₆ says
+  which position, B or C, the point is over, and the hand h says how far it is turned off it.</p>
+  <div class="two"><div class="card"><pre class="lean">def coxE8 : Matrix (Fin 8) (Fin 8) ℤ := !![0, 1, 0, 0, 0, 0, 0, -1; 0, 0, 1, 0, 0, 0, 0, -1; 1, 1, 0, 0, 0, 0, 0, -1;
+  0, 1, 1, 0, 0, 0, 0, -1; 0, 0, 0, 1, 0, 0, 0, -1; 0, 0, 0, 0, 1, 0, 0, -1; 0, 0, 0, 0, 0, 1, 0, -1;
+  0, 0, 0, 0, 0, 0, 1, -1]</pre><pre class="lean">def cartanE8 : Matrix (Fin 8) (Fin 8) ℤ := !![2, 0, -1, 0, 0, 0, 0, 0; 0, 2, 0, -1, 0, 0, 0, 0; -1, 0, 2, -1, 0, 0, 0, 0;
+  0, -1, -1, 2, -1, 0, 0, 0; 0, 0, 0, -1, 2, -1, 0, 0; 0, 0, 0, 0, -1, 2, -1, 0; 0, 0, 0, 0, 0, -1, 2, -1;
+  0, 0, 0, 0, 0, 0, -1, 2]</pre><pre class="lean">def stretch (t : ℝ) (c : Fin 3 → ℤ) : Jitterbug.V3 := fun i =&gt; if c (i + 2) = 0 then (c i : ℝ) else c i * t</pre></div>
+    <div class="card"><pre class="lean">def factor (p q r : ℝ) : ℂ := p + om * q + om ^ 2 * r</pre><pre class="lean">def hand (p q r : ℝ) : ℝ := (p - q) * (q - r) * (r - p)</pre><pre class="lean">def e6 (p q r : ℝ) : ℝ := 256 * ((p + q - 2 * r) * (q + r - 2 * p) * (r + p - 2 * q))
+def delta (p q r : ℝ) : ℝ := (32 * ((p - q) * (q - r) * (r - p))) ^ 2</pre>
+      <dl class="f" style="margin-top:12px"><dt>coxE8, cartanE8</dt><dd>E8Fold's matrices; C³⁰ = 1 and C¹⁰ + C²⁰ = −1 are proved there by the kernel</dd><dt>stretch t c</dt><dd>the contact c, a vector of 0 and ±1 with two non-zero entries, with the entry after each non-zero one multiplied by t</dd>
+      <dt>factor, hand, e6</dt><dd>the stacking factor F, the hand h and E₆'s cubic of three numbers, here the three coordinates of a point</dd></dl></div></div>
+  <div class="card"><pre class="lean">theorem screw_norm : (1 - Cox ^ 10) * (1 - Cox ^ 20) = 3 ∧ (1 - Cox ^ 20) * (1 - Cox ^ 10) = 3</pre><pre class="lean">theorem screw_det : ((1 - Cox ^ 10).det).natAbs = 81</pre><pre class="lean">theorem omega_axis :
+    R φ omega6 = ⟨1 / 2, 1 / 2, 1 / 2, 1 / 2⟩ ∧
+    ∀ q : Quaternion ℝ, q.re = 0 → R φ omega6 * q * star (R φ omega6) = ⟨0, q.imK, q.imI, q.imJ⟩</pre></div>
+  <p class="note">All of these are copied from the Lean files each time this page is made.</p>
+</section>
+
+<section id="screw-s">
+  <h2>The screw in the Coxeter planes</h2>
+  <p class="lede">The 240 roots of E₈ are found here from the Cartan matrix, by reflecting the simple roots until nothing new appears. E₈ splits into four planes on which C turns by 2π·e/30, for e = 1, 7, 11, 13. In each plane C¹⁰ turns by e thirds of a turn, which is never a whole number of turns since 3 divides none of the e:
+  so C¹⁰ fixes no vector (<a class="mono" href="../../Vendor/Nov01/E8Fold.lean">c10_no_fixed_vendored</a>), and it cuts the roots into 80 triangles, r, C¹⁰r, C²⁰r, each adding to zero (<a class="mono" href="../../Vendor/Nov01/E8Fold.lean">c10_roots_orbits_vendored</a>). The first plane is the familiar picture of E₈, eight rings of thirty.</p>
+  <div class="controls"><span>plane</span> <button class="btn sm on" data-e="1" type="button">e = 1</button><button class="btn sm" data-e="7" type="button">e = 7</button><button class="btn sm" data-e="11" type="button">e = 11</button><button class="btn sm" data-e="13" type="button">e = 13</button>
+    <label for="tri">triangle</label> <input id="tri" type="range" min="0" max="79" step="1" value="0"> <span id="triv" class="mono"></span></div>
+  <div class="two"><div class="chart"><h4>The 240 roots, and one triangle r, C¹⁰r, C²⁰r</h4><div class="cap">Each root is placed by the one linear function that C turns by e steps of 12°</div><div id="plane"></div></div>
+    <div class="card"><div class="kv" id="screwkv"></div></div></div>
+  <p class="lede">The checks on the right are computed in this page from the two matrices. The third and fourth are the theorems of this join: (1 − C¹⁰)(1 − C²⁰) = 3 (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ScrewStack.lean">screw_norm</a>) and |det(1 − C¹⁰)| = 81 (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ScrewStack.lean">screw_det</a>). On the icosians 1 − C¹⁰ is x ↦ x(1 + ω), and |1 + ω|² = 3 (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ScrewStack.lean">screw_icosian</a>); ω² is the
+  Eisenstein unit ½(−1 + i + j + k) (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ScrewStack.lean">omega_sq_value</a>). The screw is the stack's three positions 1, C¹⁰, C²⁰ (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/CoxeterStack.lean">coxeter_three_factors</a>, <a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/CoxeterStack.lean">stack_readings</a>).</p>
+</section>
+
+<section id="frames-s">
+  <h2>The twelve frames along (1, 1, 1)</h2>
+  <p class="lede">Move the slider through the jitterbug. At t = 1, the close packing, the twelve contacts are three, six and three along the axis (<a class="mono" href="../../Vendor/Whole/Dec25/AbcStacking/ColourStack.lean">twelve_neighbours</a>): three over B, a hexagon over A, three over C (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/FrameStack.lean">cubocta_stack</a>). Past t = 1 the hexagon splits into its two triangles, one going up and one going
+  down. At t = φ the twelve are the icosahedron, the axes of the twelve frames: four layers of three at heights φ², 1/φ, −1/φ, −φ², alternately over B and C, and every one of the twelve has E₆ = 256√5·h (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/FrameStack.lean">golden_stack</a>). At t = 1/φ the other triangle goes up and every one has E₆ = −256√5·h
+  (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/FrameStack.lean">mirror_stack</a>).</p>
+  <div class="controls"><button class="btn sm" id="tinv" type="button">t = 1/φ</button><button class="btn sm" id="tone" type="button">t = 1</button><button class="btn sm on" id="tphi" type="button">t = φ</button>
+    <label for="tt">t</label> <input id="tt" type="range" min="0.3" max="2" step="0.001" value="1.618034"> <span id="ttv" class="mono"></span></div>
+  <div class="two"><div class="chart"><h4>Heights along (1, 1, 1)</h4><div class="cap">Each line is three of the twelve points; the hexagon splits at t = 1</div><div id="side"></div></div>
+    <div class="chart"><h4>Seen from above: the stacking factor F</h4><div class="cap">Dashed: the B directions (E₆ &gt; 0) and the C directions (E₆ &lt; 0); dotted: the hexagon's A directions</div><div id="top"></div></div></div>
+  <div class="card" style="overflow-x:auto"><table class="n" id="layers"></table></div>
+  <p class="lede" style="margin-top:12px">The last column is the content. At the close packing it is not defined: the triangles have no hand, the hexagon has no E₆. At each golden stage it is the same number for all twelve points, √5 at φ and −√5 at 1/φ. So the cube of F lands on one line for all twelve (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/FrameStack.lean">twist_factor</a>): the icosahedron
+  is the close packing with its middle layer split and every point turned by one angle, and the two golden stages turn it opposite ways. That is the twist of <a class="mono" href="../../Vendor/Whole/Dec27/SeedShell/SpinTwelve.lean">golden_neighbours</a>, which picks the fifth neighbour of each vertex one way at φ and the other way at 1/φ, seen as a stacking.</p>
+</section>
+
+<section id="twin-s">
+  <h2>Twin pairs on the screw</h2>
+  <p class="lede">C¹⁰ᵐ is 1, C¹⁰ or C²⁰ as m is 0, 1 or 2 modulo 3, the positions A, B, C. A twin pair past (3, 5) has its middle divisible by 3, so the lower twin is at C, the middle at A and the upper twin at B, every time (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ChiralStack.lean">twin_stack</a>). In the icosians these positions are right multiplication by
+  1, ω⁴ and ω², the Eisenstein units of the screw, and <a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/IcosianStack.lean">icosian_stack_chain</a> puts the whole chain together for every table wave: the twin link, this stack, the screw's Eisenstein facts, its ζ₃, its axis, and the frames along it.</p>
+  <div class="card"><div class="chips" id="twins"></div></div>
+  <p class="lede" style="margin-top:12px">The three positions are also the three colours: in the close packing the colour of a point is minus its layer modulo 3 (<a class="mono" href="../../Vendor/Whole/Dec25/AbcStacking/ColourStack.lean">colour_eq_height</a>). The hand of the twin chain is elsewhere, in the pentagon factor C⁶ of the Coxeter element, where twin pairs come in both hands.
+  See <a href="pairhole.html">A pair of primes as a black hole</a> for the rest of the twin chain.</p>
+</section>
+
+<section id="open-s">
+  <h2>What is missing</h2>
+  <ul class="open">
+    <li><b>The tetracode.</b> E₈/(1 − C¹⁰)E₈ has 81 points, as many as 𝔽₃⁴, the space where the tetracode lives, and the tetracode glues four colour crystals into E₈ (<span class="mono">RH.ColourStack.word_steps</span>). That the quotient carries it is not proved.</li>
+    <li><b>Frames per layer.</b> The counts three, three, three, three are proved on the contacts. For the frames they follow through the bijection of <a class="mono" href="../../Vendor/Whole/Dec27/SeedShell/Seed.lean">vertex_contact</a>, which is not written out as a count.</li>
+    <li><b>The rank over ℤ[ω].</b> That E₈ is free of rank 4 over the Eisenstein integers is the structure theorem over a principal ideal domain applied to what is proved here (no torsion, C¹⁰ + C²⁰ = −1). It is not a Lean statement here.</li>
+    <li><b>No second reader.</b> Lean has checked the proofs. Nobody outside the project has checked that the definitions say what they should.</li>
+  </ul>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files. The record is join 547 in <span class="mono">dag/plans/2026-12-23_missing_joins.md</span>.</p>
+  <div class="card"><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ScrewStack.lean">screw_norm</a></td><td>The screw&#x27;s norm is 3: (1 − C¹⁰)(1 − C²⁰) = 3 = (1 − C²⁰)(1 − C¹⁰).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ScrewStack.lean">screw_det</a></td><td>|det(1 − C¹⁰)| = 81 = 3⁴.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ScrewStack.lean">screw_icosian</a></td><td>On the icosians 1 − C¹⁰ is x ↦ x (1 + ω), ω⁴ = −ω, and |1 + ω|² = 3.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ScrewStack.lean">omega_axis</a></td><td>ω = ½(1 + i + j + k) turns the pure quaternions about (1, 1, 1): ω (x i + y j + z k) ω̄ = z i + x j + y k.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ScrewStack.lean">omega_sq_value</a></td><td>ω² = ½(−1 + i + j + k), the root of X² + X + 1 that the Bianchi order calls ζ₃.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/FrameStack.lean">cubocta_stack</a></td><td>The close packing along (1, 1, 1): B, A, C. Three contacts at height 2 over B, the hexagon of six at height 0 over A, its two triangles of hand ±2, three at height −2 over C.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/FrameStack.lean">golden_stack</a></td><td>The icosahedron along (1, 1, 1): B C B C, one twist. At the golden stage the twelve are three each at the heights φ², φ⁻¹, −φ⁻¹, −φ², the hexagon&#x27;s h = −2 triangle going up, and every one has E₆ = 256 √5 h.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/FrameStack.lean">mirror_stack</a></td><td>The other golden stage, the other hand. At φ⁻¹ the heights are φ, φ⁻², −φ⁻², −φ, the h = +2 triangle goes up, and every one has E₆ = −256 √5 h.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/FrameStack.lean">twist_factor</a></td><td>The twelve stacking factors cube onto one line, and the two golden stages give mirror lines.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/FrameStack.lean">frames_stack</a></td><td>The twelve frames&#x27; axes lie in the four layers, with one twist.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/IcosianStack.lean">screw_zeta3</a></td><td>The screw is the colour lattice&#x27;s ζ₃: C²⁰ = x ↦ x ζ₃, C¹⁰ = x ↦ x ζ₃², with ζ₃ = eisEmbed (z K).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/IcosianStack.lean">icosian_stack_chain</a></td><td>The icosians and ABC stacking. For every table wave: the twin link; every twin pair stacks C, A, B on the screw C¹⁰; the screw makes E8 Eisenstein ((1 − C¹⁰)(1 − C²⁰) = 3, index 81, no fixed vector, x ↦ x(1 + ω) of norm 3); it is the colour lattice&#x27;s ζ₃; its unit turns about (1, 1, 1); along that axis the twelve frames stack in four layers with one twist, E₆ = 256 √5 h, and the mirror stage twists the other way.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/CoxeterStack.lean">coxeter_three_factors</a></td><td>C = C¹⁵ · C¹⁰ · C⁶: the half turn, the three-fold screw and the pentagon turn; C¹⁵ = −1, the screw has order 3, and C¹⁰ + C²⁰ = −1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/CoxeterStack.lean">stack_readings</a></td><td>The screw is on the Hurwitz side: C¹⁰ = x ↦ x ω⁴, C²⁰ = x ↦ x ω², C¹⁵ = x ↦ x ω³ = −x; ω² has order 3.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/ChiralStack.lean">twin_stack</a></td><td>Every twin pair stacks C, A, B: the lower twin in position C, the middle in A, the upper in B, in the Coxeter screw and in the time crystal&#x27;s layers.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/CoxeterIcosian.lean">coxeter_is_turn</a></td><td>E8&#x27;s Coxeter element is x ↦ ζ x ω on the icosians, in the simple system W: for every lattice vector v, ico (W (coxE8 v)) = ζ · ico (W v) · ω.</td></tr><tr><td><a class="mono" href="../../Vendor/Nov01/E8Fold.lean">c10_no_fixed_vendored</a></td><td>No fixed vectors for C¹⁰ (from C¹⁰ + C²⁰ = −1: 2v = −v).</td></tr><tr><td><a class="mono" href="../../Vendor/Nov01/E8Fold.lean">c10_roots_orbits_vendored</a></td><td>Triangular (order 3): every C¹⁰-orbit has 3 distinct elements; there are 80 triangles.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/SeedShell/Seed.lean">vertex_contact</a></td><td>A vertex of the seed is a contact of the close packing, stretched to the golden stage, and only one.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/SeedShell/SpinTwelve.lean">stretch_stage</a></td><td>The stage t of the jitterbug is the twelve contacts, stretched.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/SeedShell/SpinTwelve.lean">golden_neighbours</a></td><td>The seed&#x27;s five neighbours are the cube&#x27;s four and one across a square, chosen by the twist, and the two golden stages choose oppositely.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/AbcStacking/ColourStack.lean">twelve_neighbours</a></td><td>Six steps stay in the layer, without colour; three go up and three go down.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/AbcStacking/ColourStack.lean">colour_eq_height</a></td><td>The colour is minus the number of the layer, modulo three.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/AbcStacking/Stacking.lean">factor_cube</a></td><td>The cube of the structure factor: its real part is E₆ and its imaginary part the handedness.</td></tr></table></div>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="pairhole.html">A pair of primes as a black hole</a></span><span><small>Next</small><a href="turok.html">Boyle and Turok</a></span></nav>
+<footer>Generated by <span class="mono">scripts/icosianview.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/icosian.axioms.out</span>. The counts and the pictures are made in this page.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+// the icosians and ABC stacking (scripts/icosianview.py)
+const IC = {cox: [[0, 1, 0, 0, 0, 0, 0, -1], [0, 0, 1, 0, 0, 0, 0, -1], [1, 1, 0, 0, 0, 0, 0, -1], [0, 1, 1, 0, 0, 0, 0, -1], [0, 0, 0, 1, 0, 0, 0, -1], [0, 0, 0, 0, 1, 0, 0, -1], [0, 0, 0, 0, 0, 1, 0, -1], [0, 0, 0, 0, 0, 0, 1, -1]], cart: [[2, 0, -1, 0, 0, 0, 0, 0], [0, 2, 0, -1, 0, 0, 0, 0], [-1, 0, 2, -1, 0, 0, 0, 0], [0, -1, -1, 2, -1, 0, 0, 0], [0, 0, 0, -1, 2, -1, 0, 0], [0, 0, 0, 0, -1, 2, -1, 0], [0, 0, 0, 0, 0, -1, 2, -1], [0, 0, 0, 0, 0, 0, -1, 2]]};
+const icMul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, a, k) => s + a * B[k][j], 0)));
+const icId = n => Array.from({length: n}, (_, i) => Array.from({length: n}, (_, j) => +(i === j)));
+const icMv = (A, v) => A.map(r => r.reduce((s, a, k) => s + a * v[k], 0));
+const icEq = (A, B) => A.every((r, i) => r.every((a, j) => a === B[i][j]));
+const icAdd = (A, B, b = 1) => A.map((r, i) => r.map((a, j) => a + b * B[i][j]));
+const icNum = (v, d = 3) => String(+v.toFixed(d)).replace('-', '−');
+function icDet(M0){ const M = M0.map(r => r.slice()), n = M.length; let sign = 1, prev = 1;
+  for (let k = 0; k < n - 1; k++){ if (M[k][k] === 0){ let s = k + 1; while (s < n && M[s][k] === 0) s++; if (s === n) return 0; [M[k], M[s]] = [M[s], M[k]]; sign = -sign; }
+    for (let i = k + 1; i < n; i++){ for (let j = k + 1; j < n; j++) M[i][j] = (M[i][j] * M[k][k] - M[i][k] * M[k][j]) / prev; M[i][k] = 0; } prev = M[k][k]; }
+  return sign * M[n - 1][n - 1]; }
+// C^k for k < 30, the roots, the triangles of C¹⁰
+const IC_POW = [icId(8)]; for (let k = 1; k <= 30; k++) IC_POW.push(icMul(IC_POW[k - 1], IC.cox));
+const IC_ROOTS = (() => { const key = v => v.join(','), seen = new Map(), Q = [];
+  for (let i = 0; i < 8; i++){ const e = Array(8).fill(0); e[i] = 1; seen.set(key(e), e); Q.push(e); }
+  while (Q.length){ const v = Q.pop(), Cv = icMv(IC.cart, v); for (let j = 0; j < 8; j++){ const w = v.slice(); w[j] -= Cv[j]; const k = key(w); if (!seen.has(k)){ seen.set(k, w); Q.push(w); } } }
+  return [...seen.values()]; })();
+const IC_TRI = (() => { const key = v => v.join(','), done = new Set(), T = [];
+  for (const r of IC_ROOTS){ if (done.has(key(r))) continue; const a = icMv(IC_POW[10], r), b = icMv(IC_POW[20], r); [r, a, b].forEach(v => done.add(key(v))); T.push([r, a, b]); }
+  return T; })();
+function icChecks(){ const I = icId(8), c10 = IC_POW[10], c20 = IC_POW[20], one = icAdd(I, c10, -1), two = icAdd(I, c20, -1), three = I.map(r => r.map(a => 3 * a));
+  const closed = IC_TRI.every(([r, a, b]) => r.every((x, i) => x + a[i] + b[i] === 0)), d = icDet(one);
+  const rows = [['roots found from the Cartan matrix', IC_ROOTS.length], ['C³⁰ = 1', icEq(IC_POW[30], I) ? 'yes' : 'NO'], ['C¹⁰ + C²⁰ = −1', icEq(icAdd(c10, c20), I.map(r => r.map(a => -a))) ? 'yes' : 'NO'],
+    ['(1 − C¹⁰)(1 − C²⁰) = 3', icEq(icMul(one, two), three) ? 'yes' : 'NO'], ['det(1 − C¹⁰)', d], ['triangles r, C¹⁰r, C²⁰r', IC_TRI.length], ['each adds to zero', closed ? 'yes, all ' + IC_TRI.length : 'NO']];
+  $('screwkv').innerHTML = rows.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('');
+  $('screwkv').dataset.bad = (IC_ROOTS.length !== 240) + (IC_TRI.length !== 80) + !closed + (Math.abs(d) !== 81); }
+let IC_E = 1;
+function icPlane(){ const w = [1, 2, 3, 5, 7, 11, 13, 17], wk = IC_POW.slice(0, 30).map(M => M[0].map((_, j) => w.reduce((s, a, i) => s + a * M[i][j], 0)));
+  const z = r => { let x = 0, y = 0; for (let k = 0; k < 30; k++){ const ang = -2 * Math.PI * IC_E * k / 30, d = wk[k].reduce((s, b, j) => s + b * r[j], 0); x += d * Math.cos(ang); y += d * Math.sin(ang); } return [x, y]; };
+  const P = IC_ROOTS.map(z), R = Math.max(...P.map(p => Math.hypot(p[0], p[1]))) * 1.06, S = 440, X = x => S / 2 + x / R * S / 2, Y = y => S / 2 - y / R * S / 2, n = +$('tri').value, T = IC_TRI[n].map(z);
+  let g = `<circle cx="${S / 2}" cy="${S / 2}" r="2" fill="var(--muted)"/>`;
+  P.forEach(p => { g += `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.6" fill="var(--muted)" fill-opacity=".55"/>`; });
+  g += `<path d="M${T.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('L')}Z" fill="var(--c0)" fill-opacity=".12" stroke="var(--c0)" stroke-width="1.6"/>`;
+  T.forEach((p, i) => { g += `<line x1="${S / 2}" y1="${S / 2}" x2="${X(p[0]).toFixed(1)}" y2="${Y(p[1]).toFixed(1)}" stroke="var(--c${i})" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="6" fill="var(--c${i})" data-tip="${['r', 'C¹⁰r', 'C²⁰r'][i]} = (${IC_TRI[n][i].join(', ')})"/>`; });
+  $('plane').innerHTML = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="E8 roots in a Coxeter plane">${g}</svg>`; $('triv').textContent = (n + 1) + ' of ' + IC_TRI.length; }
+document.querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', () => { IC_E = +b.dataset.e; document.querySelectorAll('[data-e]').forEach(x => x.classList.toggle('on', x === b)); icPlane(); }));
+$('tri').addEventListener('input', icPlane);
+
+// the jitterbug along (1, 1, 1): stretch, the height, the hand, E₆ and the stacking factor, as in the Lean
+const PHI = (1 + Math.sqrt(5)) / 2;
+const IC_C = (() => { const r = []; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) for (const c of [-1, 0, 1]) if (a * a + b * b + c * c === 2) r.push([a, b, c]); return r; })();
+const icStretch = (t, c) => [0, 1, 2].map(i => c[(i + 2) % 3] === 0 ? c[i] : c[i] * t);
+const icHt = v => v[0] + v[1] + v[2], icHand = v => (v[0] - v[1]) * (v[1] - v[2]) * (v[2] - v[0]), icE6 = v => 256 * (v[0] + v[1] - 2 * v[2]) * (v[1] + v[2] - 2 * v[0]) * (v[2] + v[0] - 2 * v[1]);
+const icF = v => [v[0] - (v[1] + v[2]) / 2, Math.sqrt(3) / 2 * (v[1] - v[2])];
+// the four classes of contacts: top (height 1 in the crystal), the hexagon's hand −2 and hand +2 triangles, bottom
+const icClass = c => { const s = c[0] + c[1] + c[2]; return s === 2 ? 0 : s === -2 ? 3 : icHand(c) === -2 ? 1 : 2; };
+const IC_NAMES = ['top three (B)', 'hexagon, hand −2', 'hexagon, hand +2', 'bottom three (C)'];
+function icFrames(){ const t = +$('tt').value; $('ttv').textContent = icNum(t, 4); ['tinv', 'tone', 'tphi'].forEach((id, i) => $(id).classList.toggle('on', Math.abs(t - [1 / PHI, 1, PHI][i]) < 2e-3));
+  const S = 440, H = 300, tx = u => 40 + (u - .3) / 1.7 * (S - 60), hy = h => H / 2 - h / 3.4 * (H / 2 - 16);
+  let g = `<line x1="40" y1="${hy(0)}" x2="${S - 20}" y2="${hy(0)}" stroke="var(--line)"/>` + [-3, -2, -1, 1, 2, 3].map(h => `<text x="34" y="${hy(h) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${String(h).replace('-', '−')}</text>`).join('');
+  [[1 / PHI, '1/φ'], [1, '1'], [PHI, 'φ']].forEach(([u, l]) => { g += `<line x1="${tx(u)}" y1="10" x2="${tx(u)}" y2="${H - 18}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${tx(u)}" y="${H - 4}" text-anchor="middle" font-size="12" fill="var(--muted)">t = ${l}</text>`; });
+  for (let k = 0; k < 4; k++){ const c = IC_C.find(c => icClass(c) === k), pts = []; for (let u = .3; u <= 2.0001; u += .01) pts.push([u, icHt(icStretch(u, c))]);
+    g += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + tx(p[0]).toFixed(1) + ',' + hy(p[1]).toFixed(1)).join('')}" fill="none" stroke="var(--c${k})" stroke-width="2"/>`; }
+  g += `<line x1="${tx(t)}" y1="10" x2="${tx(t)}" y2="${H - 18}" stroke="var(--ink)" stroke-width="1.2"/>`;
+  IC_C.forEach(c => { const k = icClass(c); g += `<circle cx="${tx(t).toFixed(1)}" cy="${hy(icHt(icStretch(t, c))).toFixed(1)}" r="5" fill="var(--c${k})" data-tip="${IC_NAMES[k]}: height ${icNum(icHt(icStretch(t, c)))}"/>`; });
+  $('side').innerHTML = `<svg viewBox="0 0 ${S} ${H}" role="img" aria-label="heights along 1 1 1">${g}</svg>`;
+  // the view from above
+  const Rr = 3.1, X = x => S / 2 + x / Rr * S / 2, Y = y => S / 2 - y / Rr * S / 2; let h2 = '';
+  for (let a = 0; a < 12; a++){ const ang = Math.PI * a / 6, kind = a % 2 ? 'A' : (a / 2) % 2 ? 'B' : 'C';
+    h2 += `<line x1="${S / 2}" y1="${S / 2}" x2="${X(Rr * Math.cos(ang)).toFixed(1)}" y2="${Y(Rr * Math.sin(ang)).toFixed(1)}" stroke="${kind === 'A' ? 'var(--line)' : kind === 'B' ? 'var(--c0)' : 'var(--c3)'}" stroke-width="1" stroke-dasharray="${kind === 'A' ? '1 4' : '5 4'}" stroke-opacity="${kind === 'A' ? 1 : .55}"/>`;
+    if (kind !== 'A') h2 += `<text x="${X(.93 * Rr * Math.cos(ang)).toFixed(1)}" y="${(Y(.93 * Rr * Math.sin(ang)) + 4).toFixed(1)}" text-anchor="middle" font-size="12" fill="var(--muted)">${kind}</text>`; }
+  IC_C.forEach(c => { const v = icStretch(t, c), f = icF(v), k = icClass(c); h2 += `<circle cx="${X(f[0]).toFixed(1)}" cy="${Y(f[1]).toFixed(1)}" r="6" fill="var(--c${k})" stroke="var(--panel)" data-tip="${IC_NAMES[k]}: (${v.map(x => icNum(x)).join(', ')})"/>`; });
+  $('top').innerHTML = `<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="the twelve points seen along 1 1 1">${h2}</svg>`;
+  let rows = '<tr><th>layer</th><th>points</th><th>height</th><th>hand h</th><th>E₆</th><th>E₆ / (256 h)</th></tr>', bad = 0;
+  for (let k = 0; k < 4; k++){ const cs = IC_C.filter(c => icClass(c) === k), v = icStretch(t, cs[0]), h = icHand(v), e = icE6(v), same = cs.every(c => Math.abs(icHt(icStretch(t, c)) - icHt(v)) < 1e-9 && Math.abs(icHand(icStretch(t, c)) - h) < 1e-9);
+    if (!same) bad++; rows += `<tr><td><span style="color:var(--c${k})">●</span> ${IC_NAMES[k]}</td><td>${cs.length}</td><td>${icNum(icHt(v))}</td><td>${icNum(h)}</td><td>${icNum(e, 1)}</td><td>${Math.abs(h) < 1e-9 ? '<span class="no">no hand</span>' : icNum(e / (256 * h), 4)}</td></tr>`; }
+  $('layers').innerHTML = rows; $('layers').dataset.bad = bad + (IC_C.length !== 12); }
+$('tt').addEventListener('input', icFrames);
+[['tinv', 1 / PHI], ['tone', 1], ['tphi', PHI]].forEach(([id, u]) => $(id).addEventListener('click', () => { $('tt').value = u; icFrames(); }));
+
+// twin pairs on the screw
+(() => { const pr = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; }, pos = m => 'ABC'[m % 3]; let s = '';
+  for (let p = 5; p < 400; p++) if (pr(p) && pr(p + 2)) s += `<span>${p}, ${p + 1}, ${p + 2}: ${pos(p)} ${pos(p + 1)} ${pos(p + 2)}</span>`;
+  $('twins').innerHTML = s; })();
+icChecks(); icPlane(); icFrames();
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

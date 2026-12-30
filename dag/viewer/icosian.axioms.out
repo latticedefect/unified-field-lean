@@ -1,0 +1,36 @@
+-- module Vendor/Nov01/E8Fold.lean a10a20aefef9b469
+-- module Vendor/Whole/Dec25/AbcStacking/ColourStack.lean 2607f2ef87575218
+-- module Vendor/Whole/Dec25/AbcStacking/Stacking.lean 988f2468be6e6d7c
+-- module Vendor/Whole/Dec27/SeedShell/Seed.lean 1744ae23ab681c70
+-- module Vendor/Whole/Dec27/SeedShell/SpinTwelve.lean a5b5e8b744c19577
+-- module Vendor/Whole/Dec30/TwinLink/ChiralStack.lean 389cd41d606af4a5
+-- module Vendor/Whole/Dec30/TwinLink/CoxeterIcosian.lean dd44e66a17c82a11
+-- module Vendor/Whole/Dec30/TwinLink/CoxeterStack.lean a60330b1d882e1f2
+-- module Vendor/Whole/Dec30/TwinLink/FrameStack.lean 60d1267c6e8ae427
+-- module Vendor/Whole/Dec30/TwinLink/IcosianStack.lean 0bdc2c94a77c1961
+-- module Vendor/Whole/Dec30/TwinLink/ScrewStack.lean 7076c641574fc261
+'RH.TwinLink.screw_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.screw_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.screw_icosian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.omega_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.omega_sq_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.cubocta_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.golden_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.mirror_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twist_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.frames_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.screw_zeta3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.icosian_stack_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.coxeter_three_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.stack_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.coxeter_is_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.E8Fold.c10_no_fixed_vendored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.E8Fold.c10_roots_orbits_vendored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SeedShell.vertex_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SeedShell.stretch_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SeedShell.golden_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.twelve_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourStack.colour_eq_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcStacking.factor_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 18530 MB, largest Lean process 10619 MB, 10 s compiling, done
