@@ -533,6 +533,11 @@ not proved).
   a form that depends on the time with no basis of eigenvectors). Propositions, not proved: `UnfoldedLimitClause`, `DecouplesU`.
 - The covers of the symmetry torus act on the family of quantised theories: a cover of degree `N` multiplies `ħ` and the circle by
   `N` (`CoverPlanck.flow_cover`, `classicalLimit_cover`); a cover of a cover of a space-time is a cover (`CoverCompose.lean`).
+- The Hecke operators act on the interacting lattice (2026-12-29, `RH.HeckeUnfolded`, `Vendor/Whole/Dec29/HeckeUnfolded/`): on the unfolded lattice the
+  diagonal `T_p`, the same map at every point, commutes with `hamU N ε` at every coupling (`heckeU_commutes`) and with a unitary evolution of the Gowdy wave
+  map (`exists_hecke_gowdyFlow`); at the shapes of a space-time at the lattice points `log p` later it is the sum over the `p + 1` covers of degree `p`
+  (`heckeDiag_sampled`). On the table lattice, for two or more points, the diagonal `T_p` is a symmetry at no coupling (`heckeAll_never_commutes`) and `T_p` at
+  one point only at coupling zero (`heckeOne_not_commutes`). Finitely many points; no open input is discharged.
 
 | link | statement | status | Lean |
 |---|---|---|---|

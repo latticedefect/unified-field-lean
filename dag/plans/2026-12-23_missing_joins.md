@@ -12622,6 +12622,39 @@ Tom: "we have the mcp on the machine"; "its works". Computed, not proved; no Lea
 
 **Open.** Both laws as theorems with their constants (`−3.2/√p` for the link, `∓0.025` for the tilt), and coefficients beyond `n = 1000`, which the LMFDB does not hold.
 
+## 413. The torsion bounce is the rotation row, and the Ricci flow keeps the mirror at every prime level, 2026-12-29
+
+Tom, reading `thesis_final` chapter 12: "are you sure we don't have it in before or just not provabale", then "Bounce and Ricci. Add those two as
+modules; leave the small ones out". `Vendor/Whole/Dec29/TorsionBounce/TorsionBounce.lean` (`RH.TorsionBounce`, 24 theorems) and
+`Vendor/Whole/Dec29/RicciMirror/RicciMirror.lean` (`RH.RicciMirror`, 22 theorems), standard axioms.
+
+**What was in the tree.** The bounce: `RH.RapidityFreeze` (`rhoStar`, `hubble`, `frozen_friedmann`, and `row_rotation`, an identity with no universe on
+it); `RH.FreeBoundary.SatisfiesFreeBoundary`; `RH.GravityLaw.Friedmann.Bounces`, which is Turok's curvature bounce with radiation and `Λ`, another one. The
+torsion bounce was in `intake/raw/plans_2026-11-16/turok_letter/claims_3.md`, `claims_6.md` and in the thesis's symbolic checks, not in Lean. The flow:
+`RH.ChemicalPotential.ricciWalk`, `ricciFlow`, `ollivier`; `RH.FltInputs.ramanujan_every_level`; `RH.PastExtremal.EntryMult.entry_eq_rootMult`;
+`RH.Connect.BrandtGolden.frob167`. No symmetry of the flow anywhere on disk.
+
+**What is proved.**
+
+- **`friedmann_rotation`**, **`rate_eq_hubble`**, **`density_eq_sin_sq`**: the flat universe with dust `M/a³` and torsion `−S/a⁶` solves
+  `H² = (8πG/3) ρ (1 − ρ/ρ*)` at the cell `Δ = 3S/(8πG M²)`; its density is `ρ* sin² x` and its rate `sin x cos x/√Δ`, with `cot x = 3t/(2√Δ)`.
+  `angle_atBot`, `angle_atTop`: `x` falls from `π` to `0`.
+- **`scalar_zero`**, **`scalar_le`**: the scalar curvature is `9/Δ` at the turn and never more. **`cell_spinFluid`**: Popławski's fluid has `Δ = 3/(32 m²)`.
+- **`sheared_free_iff`**: Turok's free boundary condition holds at the turn exactly when there is no shear.
+- **`ollivier_perm`**, **`ricciFlow_perm`**, **`cut_perm`**: a symmetry of a walk is a symmetry of its curvature, of every step of the flow, and of
+  every curvature cut. **`entry_mirror`**: `j ↦ j^p` keeps every Hecke matrix at level `p`. **`ricci_mirror_every_level`**, `ricci_mirror_supplied`: so the
+  flow keeps the mirror at every prime `p ≥ 5`, for every `ℓ ≠ p`; `ricci_mirror_167`.
+
+**What it teaches.** The boost freezes and the rotation bounces: the torsion universe is one half turn of the cell, and the cell is all that is left in its
+rate. For dust that cell is the particle's own Compton size, so the floor is Planck's only at about `0.31` Planck masses. And the thesis's count, "on all 76 prime
+levels below 400 it sheds only sheet-swap-invariant sets", is a fact about the equation: `Φ_ℓ` has integer coefficients.
+
+**Triviality, and what it does not say.** The torsion term is put in, not derived from the seven negative modes; dust only. The mirror theorem is empty where
+every supersingular `j` is in `𝔽_p`; at 167 it moves four cells. It does not say which cells are shed, nor that the stationary weights are kept.
+
+**Left out on Tom's word**, checked in Lean outside the tree: the quartic bound, `T₄₇ = 7` on the golden pair, conjugation reversing the evolution, the
+fixed point's `−1/16`, no thermal weight a power of `φ` (from OpenAI's logarithm theorem), the Poisson ratio `¼` of springs along `E₈`'s roots.
+
 ## 414. The odd waves' tilt and their forced central zero: the explicit formula gives its sign, its mirror and where it starts; it comes in peaks at Kuznetsov's turning points, 2026-12-29
 
 Tom: "Test the central-zero reading", "Check whether the odd tilt matches what the forced central zero gives in the explicit formula". Computed, not proved; no Lean. It tests the reading of join 412, on its 2,202 waves: `compute/pair_primes_2026-12-29/centralzero.py`, `results_centralzero.txt`.
@@ -12677,6 +12710,27 @@ a torus) is not treated.
 of order, and the charge that reaches `2π²` is the one that counts it. Counted so, the cheapest clog's price (`π²` in the limit,
 `RH.ClogLimit.clog_limit`) and half its charge meet, and the room between them, the defect of one hand, closes: the cheapest clog is one-handed on
 the twisted torus itself, not only on the double read from a cut.
+
+## 416. The Hecke operators act on the interacting lattice: on the unfolded lattice the diagonal `T_p` commutes with the Hamiltonian at every coupling, and with an evolution, 2026-12-29
+
+Tom: "do we not have this", "Build it". Lean: `Vendor/Whole/Dec29/HeckeUnfolded/{Cosets, Core, Operator, Flow}.lean`, `RH.HeckeUnfolded`, 74 theorems, standard axioms, no `sorry`. A second reader checked the first version of the statements: the Lean held, the prose was too strong in five places, corrected here; `heckeDiag_covers`, `heckeDiag_sampled` and `heckeU_one` were added after that reading and are not checked by a second reader.
+
+**What was there**, used by name.
+- `RH.GravityLaw.ManyPoints.hamH_heckeDiag`, `heckeDiag_odd`: the same map of `T_p` applied to every point commutes with the coupled differential expression and keeps the sign rule.
+- `RH.GravityLaw.UnfoldedLattice`: the states `HU N` of the lattice folded by one common relabelling, `hamU`, `hamU_core`, `unfolded_degree`. No file joined the two, and `LongWaveFricke`, `TouchHeat`, `HeatHecke` and `dag/STATE.md` say that a Hecke operator of the interacting lattice is not claimed.
+- One point: `RH.BilliardBound.{hnf_exists, hnf_unique, cmat_act}` (the cosets), `Hop`, `norm_Hop_le`, `heckeOp_symm`, `Hop_symm` (bounded and symmetric on the table), `RH.GravityLaw.HoleLattice.{gowdyPt_deg, cover_hecke}` (the covers).
+
+**Proved**, for every number of points and every prime.
+- **`coset_lintegral`**: `∑_k ∫ Θ(α_k z, z) = ∑_k ∫ Θ(z, α_k z)` over the gauge, for measurable `Θ ≥ 0` that keeps its value under relabellings of equal sign. It gives the bound (`Θ = f(w)`), the symmetry (`Θ = |F(w) + c K(z)|²`, polarised) and the bound in the energy norm.
+- `isCoreU_hecke`: `T_p` keeps the core. **`heckeU`**, `norm_heckeU_le` (`≤ p + 1`), `heckeU_ae` (on every state it is `heckeDiag p`), **`heckeU_symm`**.
+- **`heckeU_commutes`**: `T_p` carries the domain of the self-adjoint `hamU N ε` to itself and commutes with it there, at every `ε ≥ 0`.
+- **`exists_hecke_gowdyFlow`** (`ħ Z > 0`, `L > 0`): the quantised Gowdy wave map on the unfolded lattice has a unitary evolution, one for all primes, with which every `T_p` commutes at all times; `hecke_conserved`: `⟪T_p⟫` is a constant of the motion of it. `hecke_cover_flow` (no renormalisation, `Z = 1`): read `log d` later it is an evolution of the theory `(dL, dħ)` of the `d`-fold cover, for every degree `d`.
+- **`heckeDiag_covers`**, **`heckeDiag_sampled`**: `T_p G` at the shapes of a Gowdy space-time at the lattice points at `τ + log p` is the sum of `G` over the shapes of its `p + 1` covers of degree `p` at the lattice points of the circle `pL` at `τ`, for any `G` and any number of points at once.
+- Not trivial: **`heckeU_not_scalar`** (no multiple of the identity, for any number of points). The right operator: **`heckeU_one`** (for one point it is the tree's `T_p` on the states of the table), `heckeU_wave` (a Hecke wave has its `λ_p`).
+
+**What it teaches.** On the unfolded lattice the diagonal `T_p` commutes with the Hamiltonian at every coupling. On the table lattice, for two or more points, the diagonal `T_p` commutes at no coupling, zero included (`heckeAll_never_commutes`); `T_p` at one point commutes at zero coupling (`heckeOne_commutes_zero`) and is broken by any positive one (`heckeOne_not_commutes`). So with the points folded together there is one Hecke symmetry for the whole circle at every coupling, where the points folded apart have one each, and only without coupling.
+
+**What it is not.** The commuting evolution is the one the tree constructs; uniqueness among all unitary families with `IsUnfoldedFlow` is not in the tree. In `hecke_cover_flow` the degree and the prime are not tied: every `T_q` commutes with the evolution on every cover; what ties `T_p` to degree `p` is `heckeDiag_covers`. `HoleCover.lean` asks for an operator between the theories of the table lattice that acts on the wave of each point; this is its analogue on the unfolded lattice with the same cover at every point, not that operator. That `T_p` and `T_q` commute with each other on several points is not proved here, nor a joint spectrum with `hamU`; for two or more points the unfolded lattice has no lowest state at coupling `0` (`no_ground_state`). No bound like Ramanujan's: only `p + 1`. The number of points is finite, so no open input of Root I or Root II is discharged.
 
 ## 417. The hand-over carried to the defect with the ways' twists: for the cheapest clog it holds on average over the places, with an error that goes to nothing, 2026-12-29
 
