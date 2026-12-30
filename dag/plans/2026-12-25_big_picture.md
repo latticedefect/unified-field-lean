@@ -7519,3 +7519,13 @@ Tom: "Wire the bound". Join 398. `ΔE₄`, `ΔE₆`, `ΔE₈` are eigenforms in 
 `σ₀(n)/(n√n)` times a constant of round (`mean_departure_le`, `mean_six_le`, `mean_eight_le`). 35 theorems, standard axioms.
 
 **What it says.** Four harmonic degrees, four cusp forms, one rate: `n^{−3/2}` is Ramanujan's bound for the level-one eigenforms, Hecke's gives `n^{−1}`.
+
+### 10.378 The 29th: the Brandt step obeys the weight-two Hecke algebra
+
+Tom: "Yes, start it". Join 399, `RH.Physics.BrandtHecke`, 7 theorems, standard axioms.
+
+At every prime level the minimal polynomial over `ℤ` of `T_ℓ` on the weight-two cusp forms of level `p` kills the Brandt matrix on the
+supersingular lattice (`brandt_hecke_every_level`): FLT carries every Hecke relation from the forms to `J₀(p)`, and the tree's toric step
+carries it from `J₀(p)` to the Brandt module. So every cusp eigenvalue of the Brandt step is a Galois conjugate of a weight-two Hecke
+eigenvalue (`brandt_galois_every_level`): Jacquet–Langlands one way, without a trace formula. Left: the common eigenform read as gln's
+`IsEigenform`, then the global lift applies.

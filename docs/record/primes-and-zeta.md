@@ -355,7 +355,9 @@ At every prime level `p` and prime `ℓ ≠ p`, every cusp eigenvalue of the sup
 polynomial of `X₀(p)` mod `ℓ`, with `|α| = √ℓ` (`RH.Physics.frobenius_trace_every_level`, no hypothesis). Every weight-two eigenform of level
 `N` has a completed `L`-function, with Euler product over every prime, Gamma factors, functional equation, and every zero on `Re s = ½`
 (`RH.Physics.adelic_lift`, on constantterm/gln's named `EigenformSource`); its good Euler factor is the Bass pencil `1 − λu + pu²`. The photon
-factor `ζ(s)ζ(s − 1)` has its zeros on `½` and `3/2` (`photon_spine`). Join 396.
+factor `ζ(s)ζ(s − 1)` has its zeros on `½` and `3/2` (`photon_spine`). Join 396. Every cusp eigenvalue of that step is also a Galois conjugate of an eigenvalue of `T_ℓ` on the weight-two cusp forms of level `p`
+(`RH.Physics.brandt_galois_every_level`; the integer minimal polynomial of `T_ℓ` on the forms kills the Brandt matrix,
+`brandt_hecke_every_level`). Join 399.
 
 ## Classical theorems first proved in Lean here
 

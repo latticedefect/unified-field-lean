@@ -12199,3 +12199,39 @@ rate: the degree-`d` part is `n^{m − d/2}` times a coefficient of size `n^{(d+
 **Triviality, and what it does not say.** The eigenform instances carry no hypothesis. The bounds hold on constantterm/gln's two theorems as named
 statements (`RH.GLnGalois`, the same two that give `deligneBound_of_gln`); they are not compiled here. Not vacuous: `|a(2)| = 216 ≤ 2·2^{15/2} ≈ 362`,
 `|b(2)| = 528 ≤ 2·2^{17/2} ≈ 724`, `|c(2)| = 456 ≤ 2·2^{19/2} ≈ 1448`; with Hecke's bound alone the same moments decay only as `n^{−1}`.
+
+## 399. The Brandt step obeys the weight-two Hecke algebra at every prime level: every cusp eigenvalue is a Galois conjugate of a Hecke eigenvalue of `S₂(Γ₀(p))`, 2026-12-29
+
+Tom: "Yes, start it" (the join from the Brandt step to the weight-two forms, after join 396). Lean: `Vendor/Whole/Dec29/RHPhysics/BrandtHecke.lean`, `RH.Physics`, 7 theorems
+printed in `Chapter13Axioms.lean`, all within the standard three, no `sorry`; in `Vendor.lean`. Not checked by a second reader.
+
+**Read before building.** The FLT tree, searched for every piece of the passage from `J₀(p)` to the forms:
+- `ModularCurve.freeAlgebra_lift_heckeOperatorBar_eq_zero_of_lift_cuspForm_eq_zero`: every integer relation among the Hecke operators on
+  `S₂(Γ₀(N))` holds among `heckeOperatorBar` on `J₀(N)` over `ℚ̄`. No hypothesis.
+- `CuspForm.moduleFinite_heckeAlgebra_two`: the weight-two Hecke algebra is a finite `ℤ`-module. `CuspForm.finiteDimensional_Gamma0`.
+- `exists_injective_heckeEquivariant_addMonoidHom_jZero_pic0_complex` (base change `ℚ̄ → ℂ`, injective, onto torsion, Hecke-equivariant) and
+  `exists_heckeEquivariant_addEquiv_pic0_complex_quotient_periodLattice` (`J₀(N)(ℂ) ≅ S₂^∨/Λ`); not needed for this step.
+- `cuspHeckeRep`, `dualHeckeRep` (`Def_ModularCurve_PeriodLattice`), `CuspForm.heckeTLin` with `heckeT k p f = heckeU k p f + f ∣[k] heckeDiagMatrix p`.
+
+**New.**
+- **`brandt_hecke_every_level`** (no hypothesis; `brandt_hecke_flt` with the toric part as hypothesis): for every prime `p` and prime `ℓ ∤ p`,
+  `minpoly ℤ (T_ℓ on S₂(Γ₀(p)))` kills the supersingular Hecke matrix `B(ℓ)` on every degree-zero vector, so every cusp eigenvalue of `B(ℓ)`
+  is a root of it. The integer polynomial goes from the forms to `J₀(p)` by FLT's transfer, and from `J₀(p)` to the supersingular lattice by
+  the toric step of the tree's Ramanujan chain. No Frobenius, Eichler–Shimura or Weil input is used.
+- **`galois_conjugate_of_minpoly_root`**: for an endomorphism of a finite-dimensional complex space integral over `ℤ`, every root of
+  `minpoly ℤ` has the rational minimal polynomial of an eigenvalue (each irreducible rational factor meets the spectrum, else it is invertible at
+  `T` and the cofactor, integral by Gauss's lemma, kills `T` in smaller degree).
+- **`brandt_galois_every_level`**: every cusp eigenvalue of `B(ℓ)` is a Galois conjugate of an eigenvalue of `T_ℓ` on `S₂(Γ₀(p))`.
+
+**What it teaches.** The cusp sector of the Brandt step at every prime level is a module over the weight-two Hecke algebra of level `p`:
+whatever integer relation `T_ℓ` satisfies on the forms, the Brandt matrix satisfies on the supersingular lattice. That is the Jacquet–Langlands
+inclusion, Brandt side into forms side, at every prime level, without the trace formula; with join 396 the same eigenvalues are Frobenius
+traces of `J₀(p)`.
+
+**Open.** (i) A common eigenform of all `T_q` (`q ∤ p`) in the `T_ℓ`-eigenspace (the operators commute, `CuspForm.heckeTLin_comm`). (ii) Reading it
+as constantterm/gln's `IsEigenform (.hol 1) 1`: FLT's `heckeT 2 q = √q · hecke` and the passage from `Γ₀(p)` to `Γ₁(p)`; then `adelic_lift`
+applies. (iii) The Galois stability of the spectrum of `T_ℓ` on `S₂(Γ₀(p))` (rationality of its characteristic polynomial), which removes
+"conjugate".
+
+**Triviality.** `brandt_hecke_flt` re-uses the toric step of the tree's chain with a new polynomial; its content is FLT's two theorems.
+`galois_conjugate_of_minpoly_root` is a general fact of linear algebra, proved here.
