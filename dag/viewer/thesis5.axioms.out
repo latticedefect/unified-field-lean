@@ -1,0 +1,73 @@
+-- module Vendor/Nov01/RicciBrandt/BrandtMatrix167.lean 2d8941fbf3741684
+-- module Vendor/Whole/Dec30/ThesisCh5/Hagedorn.lean 522b6db9c7e40b85
+-- module Vendor/Whole/Dec30/ThesisCh5/Readings.lean ab6b834afe65b155
+-- module Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/HagedornGibbsBias.lean 218e3e726bd4210c
+-- module Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/SpinlessBootstrap.lean 79aec3a1559c1c33
+'RH.Thesis.Framework.Brandt.b167_photon_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Brandt.b167_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Brandt.b167_sq_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Brandt.b167_cube_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Brandt.b167_four_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Brandt.b167_five_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Brandt.b167_six_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Brandt.b167_chiral_1728' depends on axioms: [propext, Quot.sound]
+'RH.Thesis.Framework.Brandt.b167_chiral_0' depends on axioms: [propext, Quot.sound]
+'RH.Thesis.Framework.Brandt.b167_not_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Brandt.nb6_is_144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Brandt.b3_167_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.Framework.Brandt.b3_167_sq_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.pencil_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.hop_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.hop_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.hop_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.hop_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.hop_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.critical_hop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.photon_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.photon_first_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.pencil_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.cusp_free_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.hagedorn_free_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.hop_eq_inv_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.rung_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.offShell_slope_is_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.condenses_iff_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.no_condensation_below_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.hop_edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.photon_two_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.two_horizons_one_hopping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.hop_sech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.hop_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.margin_is_kerr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.hop_ads5_on_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.one_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.quartic_closed_form' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.hyper_quartic_closed_form' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.bartholdi_ihara_end' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.bartholdi_golden' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.golden_hagedorn_quartic' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.backtrack_eisenstein_factor' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.b_line_degree_three' depends on axioms: [propext]
+'Framework.Substrate.HagedornGibbsBias.ordered_saddle' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.ordered_radial_eisenstein' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.hp_landau_derivative' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.hp_perfect_square' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.plancherel_is_haar_times_adjoint_letter' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.golden_pair_swap' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.HagedornGibbsBias.wilson_temporal_transfer_is_horizon_equation' depends on axioms: [propext]
+'Framework.Substrate.HagedornGibbsBias.wilson_transfer_invariant_form' depends on axioms: [propext, Quot.sound]
+'Framework.Substrate.SpinlessBootstrap.frobenius_odd_hop' depends on axioms: [propext]
+'Framework.Substrate.SpinlessBootstrap.frobenius_odd_eigenvectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Framework.Substrate.SpinlessBootstrap.no_conjugate_edge_no_phi' does not depend on any axioms
+'Framework.Substrate.SpinlessBootstrap.two_pair_odd_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Framework.Substrate.SpinlessBootstrap.golden_hecke_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Framework.Substrate.SpinlessBootstrap.band_relation_is_hecke' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Framework.Substrate.SpinlessBootstrap.deligne_gap_is_extremality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Framework.Substrate.SpinlessBootstrap.photon_past_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 7972 MB, largest Lean process 2776 MB, 4 s compiling, done

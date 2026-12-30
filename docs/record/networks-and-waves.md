@@ -460,3 +460,22 @@ Mathlib at the version used here had none of these.
 - A radial bound state above the band exists on a regular tree exactly when the defect exceeds `(q − 1)/√q`
   (`RH.TreeTrapping.bound_state_iff`).
 - Ramanujan's bound for the supersingular Hecke family at every prime level (`RH.FltInputs.ramanujan_every_level`).
+
+## Thesis chapter 5: the Brandt Hamiltonian at the Hagedorn point (join 533, 2026-12-30)
+
+`Vendor/Whole/Dec30/ThesisCh5/Hagedorn.lean` (`RH.ThesisCh5`, 12 theorems, standard axioms). Chapter 5 reads `H = 3I − B₂(167)` as the Hessian of a free holonomy model on the isogeny quiver at its Hagedorn point. In the pencil variable `t = q^(−s)` the hopping at which a mode condenses is `1/(q^s + q^(1−s))`: the exponent object, inverted, invariant under `s ↦ 1 − s`. The photon (`s = 1`) condenses at `1/(q + 1)`; real hopping never passes `1/(2√q)` (`s = ½`), and the twisted sectors condense on the image of the critical line. At the photon's point every cusp mode keeps a Hessian of at least `(√q − 1)²/(q + 1)`, the exact infimum over the supersingular tower and the AdS window. Over Serre's law the free energy per twisted sector is `log(1 + qt²) + ((q − 1)/2) log(1 − t²)`, `log(3√3/4)` at the photon's point for `q = 2`.
+
+## Thesis chapter 5: one quadratic, four readings (join 537, 2026-12-30)
+
+`Vendor/Whole/Dec30/ThesisCh5/Readings.lean` (`RH.ThesisCh5`, 13 theorems, standard axioms).
+
+**The identification.** The hopping at which a mode condenses in the holonomy model is the inverse temperature, in Hecke units, of the AdS black hole whose horizon equation has degree `q`: `hop q ρ = 1/hecke(2q/(q − 1), ρ)`. The tree's `RH.HorizonFreeEnergy.inv_hecke` already stated this at `q = degree d`.
+
+**Consequences.**
+- The holonomy Hessian of a mode of eigenvalue `a` is, up to a positive factor, the slope of the black hole's off-shell free energy at temperature `a`. A mode condenses exactly at a horizon.
+- For a cusp mode, Deligne's bound is three statements at once: the Hessian stays positive at real hopping, the off-shell free energy is monotone, and the mode's temperature is below `T_min`.
+- The photon's hopping `1/(q + 1)` comes from the two black holes at `T_HP` (`ρ = 1` and `ρ = 1/q`).
+- In Ramanujan units the hopping is `sech(η_q + log ρ)`, the spinless bootstrap's band relation.
+- The stability margin `(√q − 1)²/(q + 1)` is `1 − a/M` for the Kerr hole of the rung (`M = (q + 1)/4`, `a = √q/2`): its distance from extremality.
+
+**Open.** Which side of `u = 1/3` is hot is left open, as chapter 5 leaves it.

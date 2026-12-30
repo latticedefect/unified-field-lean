@@ -16395,6 +16395,9 @@ import Vendor.Whole.Dec30.ThesisCh8.Octonion
 import Vendor.Whole.Dec30.ThesisCh8.Generations
 import Vendor.Whole.Dec30.ThesisCh8.F4
 import Vendor.Whole.Dec30.ThesisCh8.Axioms
+import Vendor.Whole.Dec30.ThesisCh5.Hagedorn
+import Vendor.Whole.Dec30.ThesisCh5.Readings
+import Vendor.Whole.Dec30.ThesisCh5.Axioms
 import Vendor.Whole.Dec30.FiveProved.MKSpectral
 import Vendor.Whole.Dec30.FiveProved.PurerInputs
 import Vendor.Whole.Dec30.GoldenLadder.GoldenErrorTerm
