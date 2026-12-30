@@ -43,8 +43,9 @@ Three instances. Proved on the network of curves: every half-step family with th
 supersingular curves of every prime level `p` with the step at every prime `ℓ ≠ p`, no hypothesis left (`brandt_root`,
 `every_level_root`). Root I's `RamanujanPetersson` is the root on the odd Hecke waves, vacuum the constant of value
 `p + 1` (`rp_iff_root`). The volume-uniform gap of the 4D `SU(N)` lattice is the strict root at one `q` in every large
-volume (`uniformGap_iff_root`), proved for `SU(2)` up to `β = 2/5` and every `SU(N)` up to `β = 1/14`
-(`root_two_fifths`, `root_fourteenth`). The two open instances restate the tree's `rp_iff_band` and
+volume (`uniformGap_iff_root`), proved in this form for `SU(2)` up to `β = 2/5` and every `SU(N)` up to `β = 1/14`
+(`root_two_fifths`, `root_fourteenth`), and through the same equivalence as far as the gap is known since 29 December: `11/25` for `SU(2)`, `3/20` for
+`SU(3)`, `1/6` for `N ≥ 4`. The two open instances restate the tree's `rp_iff_band` and
 `uniformGap_iff_past`; what is new is that they are one statement with a proved case, uniform over the primes on one
 side and over the volumes on the other. Not covered: `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` and Root II.
 

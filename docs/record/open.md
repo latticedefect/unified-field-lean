@@ -20,8 +20,8 @@ Each item is a named Lean statement that is not a theorem, or what is left aroun
   the classical limit, and the continuum of points on a circle (`ContinuumCore`). The escape of mass is a theorem (`noEscape`), and so is the
   symmetric square (`symSqEntire`).
 - **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap uniform in the volume for SU(2) up to
-  `β = 11/25` and for every SU(N) up to `β = 1/14` (`RH.PatchWide.uniformGap_wide`,
-  `RH.SpectralWeight.uniformGap_fourteenth`), a gap and an area law for the blocked theory from every coupling
+  `β = 11/25`, for SU(3) up to `3/20` and for every SU(N) with `N ≥ 4` up to `1/6` (`RH.PatchWide.uniformGap_wide`,
+  `RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth`), a gap and an area law for the blocked theory from every coupling
   (`mk_uniformGapW`, `blocked_flux_area`), and a gap at every coupling in two dimensions. Open: the gap at weak coupling,
   where OpenAI's theory lives.
 - **Quantum gravity for the whole metric.** A Lean statement (`RH.GravityLaw.Root.RootII`), not yet proved. Proved:
@@ -44,7 +44,7 @@ in [LIVE_PROOF.md](../../LIVE_PROOF.md) and in the record of the joins,
 variable the scale is the rapidity `η = ½ log q` of the step: the continuum is `η → 0`, and the gap is proved for
 large `η`.
 
-- **Yang–Mills at weak coupling.** The gap is proved for SU(2) up to `β = 11/25` and for every SU(N) up to `β = 1/14`.
+- **Yang–Mills at weak coupling.** The gap is proved for SU(2) up to `β = 11/25`, for SU(3) up to `3/20` and for every SU(N) with `N ≥ 4` up to `1/6`.
   Beyond that it is one of three equivalent-looking statements, none proved: one box whose side grows with `β`
   (`RH.OneBox.SmallBox`; the side is at least `(β/(80(2 log β + 58)))^{1/4}`), one doubling of scale along the block
   flow (`OneStepAbove`), or the finite-size correction to the free energy on a torus of side at most `exp(cβ)`
@@ -171,12 +171,12 @@ large `η`.
   `OverRationals`).
 - `TunnellNeighbours p S` at every odd prime `p > 17`, which with `tunnell_difference` gives `GenusHeckeEigen` there;
   one certificate per prime is found by search, so the open part is a uniform argument.
-- Strong Birch and Swinnerton-Dyer over ℚ, a theorem in OpenAI's Lean, whose cone is not built here: what uses it takes the
+- Not open, to be compiled: strong Birch and Swinnerton-Dyer over ℚ is a theorem in OpenAI's Lean, whose build here is deferred. What uses it takes the
   named hypothesis `RH.StrongBSD.StrongBSD`, and their Cassels–Tate pairing on Ш as a second one.
-- Deligne's bound for `τ` from the Weil side. The Weil conjectures are compiled, and the size half comes from Weil II with no
-  hypothesis on sizes (`RH.TauWeilII.h1cRoots_weight`). Two inputs are left at each prime `p ≥ 5`: the occurrence of the tenth
-  symmetric power in the cohomology of a variety (`RH.WeilDischarge.Sym10Occurs`) and the tower identity
-  (`RH.TowerCancellation.TowerLefschetz`).
+- Not open, to be joined: Deligne's bound for `τ` from the Weil side is proved at every prime `p ≥ 5` in two halves. The tower
+  identity is a theorem (`RH.TowerShape.towerLefschetz`), and from it Weil II on the surface `{4A³ + 27B² ≠ 0}` gives
+  `|τ(p)| ≤ 2p^{11/2}` (`RH.RamanujanTau.ramanujan_tau_of_towerLefschetz`). The two rest on ports that define twenty of the same
+  names, so Lean cannot load both and print one theorem until the names are told apart.
 - The special-value formula behind Tunnell's criterion (`GenusRatioFormula`): the central values of the twists of
   `y² = x³ − x` as squares of the difference between two ternary lattices. With it, congruent numbers are decided by a
   finite count.

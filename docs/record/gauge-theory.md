@@ -207,9 +207,9 @@ any reciprocal Hecke gluing have their zeros on the imaginary axis (`RH.RotorLee
 (`RH.CMTorus.HodgeLocus.corner_weights_aut`).
 
 In four dimensions the Wilson lattice has a transfer operator whose trace powers are the partition function, a gap at
-every volume, and a gap uniform in the volume for SU(2) up to `β = 11/25` and for every SU(N) up to `β = 1/14`
+every volume, and a gap uniform in the volume for SU(2) up to `β = 11/25`, for SU(3) up to `3/20` and for every SU(N) with `N ≥ 4` up to `1/6`
 (`RH.TransferOperator.transfer_spectrum`, `transfer_hasRatio`, `RH.PatchWide.uniformGap_wide`,
-`RH.SpectralWeight.uniformGap_fourteenth`); and the gap at any coupling follows from one inequality between partition
+`RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth`); and the gap at any coupling follows from one inequality between partition
 functions on one finite box (`RH.OneBox.uniformGap_of_box`), the same criterion that closes the rotors. The shtuka's
 own step has a gap in that same definition at every prime level
 (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`).
@@ -240,7 +240,7 @@ criterion holds for every SU(N) and every plaquette weight.
 For SU(3) the influences reach further. A plaquette of three colours never turns to `−1`: the farthest it goes, in the trace, is the
 centre `ωI`, where `Re tr/3 = −1/2` (`RH.SU3Floor.re_trace_ge`, reached at `plaq_centre`). So Wilson's weight has the floor `e^{−3β/2}`
 there, not `e^{−2β}`, the influence of a plaquette is `tanh(3β/4)`, and the gap and the one box hold for SU(3) up to `β = 2/21`
-(`uniformGap_su3`, `smallBox_su3`), where they held to `1/14`. For even `N` the centre contains `−1` and `1/14` stands.
+(`uniformGap_su3`, `smallBox_su3`), where they held to `1/14`. For even `N` the centre contains `−1` and the floor gives nothing; there the averaging over the centre, below, does the work.
 The same holds for every odd `N`: the trace of SU(N) is at least `−N cos(π/N)`, reached at the centre element at angle `π − π/N`
 (`RH.SU3Floor.re_trace_ge_odd`, `plaq_centre_odd`), so the spread of the weight is `1 + cos(π/N)` and the gap holds for
 `(1 + cos(π/N)) β ≤ 1/7` (`uniformGap_odd`), the strip for `9 (1 + cos(π/N)) |Re β| < 1` (`noZeros_odd`). At SU(5), where
