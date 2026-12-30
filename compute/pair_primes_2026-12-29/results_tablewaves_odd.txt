@@ -1,0 +1,11 @@
+1092 forms, r from 9.5337 to 177.9845; a(n) for n <= 1000; 168 primes; largest rigorous error 1.5e-66
+Hecke: max |a(mn) - a(m)a(n)| (coprime) 1.8e-15; max |a(p^2) - a(p)^2 + 1|, |a(p^3) - a(p)a(p^2) + a(p)| 1.3e-15; max |a(p)| 1.9993 (Ramanujan: 2)
+one prime, pooled: <chi1> -0.0266 <chi2> -0.0471 <chi4> -0.0017  (+-0.0023); <cos(dtheta)> over independent pairs (Haar) 0.7205
+neighbours p_i, p_i+1  pairs 182364  C11 -0.0307 (ctrl +0.0042)  C22 -0.0016 (ctrl +0.0108)  +-0.0023   cos(dtheta) 0.7269 (ctrl 0.7350)   m4 3.37 (ctrl 3.55)
+p_i, p_i+10            pairs 172536  C11 -0.0025 (ctrl +0.0034)  C22 -0.0011 (ctrl +0.0072)  +-0.0024   cos(dtheta) 0.7346 (ctrl 0.7355)   m4 3.37 (ctrl 3.49)
+p, p+2                 pairs  38220  C11 -0.0624 (ctrl +0.0016)  C22 +0.0014 (ctrl +0.0028)  +-0.0051   cos(dtheta) 0.7189 (ctrl 0.7347)   m4 3.39 (ctrl 3.47)
+p, p+4                 pairs  44772  C11 -0.0440 (ctrl -0.0012)  C22 -0.0021 (ctrl +0.0044)  +-0.0047   cos(dtheta) 0.7239 (ctrl 0.7336)   m4 3.36 (ctrl 3.47)
+p, p+6                 pairs  80808  C11 -0.0212 (ctrl -0.0016)  C22 -0.0037 (ctrl +0.0028)  +-0.0035   cos(dtheta) 0.7308 (ctrl 0.7351)   m4 3.29 (ctrl 3.40)
+p, 2p+1                pairs  27300  C11 -0.0142 (ctrl -0.0024)  C22 -0.0068 (ctrl +0.0078)  +-0.0061   cos(dtheta) 0.7269 (ctrl 0.7306)   m4 3.50 (ctrl 3.65)
+clock detector over g in (0, 60]: the best single beam per form fits to |<chi1 . 2cos(g log p)>| between 0.095 and 0.234; a beam on its own clock gives 2, noise for 168 primes about 0.19
+forms whose best clock is within 0.5 of their own r: 0 of 1092 []
