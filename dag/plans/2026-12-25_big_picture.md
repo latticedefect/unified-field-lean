@@ -8121,3 +8121,9 @@ Tom: "okay just try". Join 489 (`RH.FiveProved`, 5 theorems, standard axioms).
 **What it says.** `−log(1 − defB)` is a W-functional for the block flow: one step adds the excess of the loss over the period (`blockW_step`), and the open step `Purer` is exactly its monotonicity (`purer_iff_mono`); along the flow it carries the coarse end's purity to the fine start (`defB_chain_le`).
 
 **What it teaches.** The gap at weak coupling is one sign: the loss of free energy of a step is superadditive in the period.
+
+### 10.458 The 30th: the frames and the spin states, kind by kind
+
+Tom: "wire the frames into the spin states kind by kind". Join 490 (`RH.TwinLink`, 28 theorems, standard axioms).
+
+**What it says.** The 24 Hurwitz units carry any frame to any other in exactly two ways (`frames_torsor`). On them the spin-`11/2` character is `12, −12, 0` at `1, −1` and the rest (`spin_hurwitz`), so it is the frames' character up to the central sign, and on pairs the harmonics of degree `0, …, 11` have exactly the character of the pairs of frames (`spin_frames_kind_by_kind`): kind by kind for the jitterbug's tetrahedral symmetry. Under all 120 icosian units the two part, four invariant pairings against three (`icosahedral_mismatch`), as under the cube's moves (`3, 2, 2` against `2, 4, 1`). `spin_frames_chain` puts it in the twin chain.
