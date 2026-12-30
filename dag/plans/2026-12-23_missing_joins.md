@@ -12670,10 +12670,34 @@ Tom: "carry the charge floor into the signed frame". Lean: `Vendor/Whole/Dec29/D
 
 **What it is not.** The defect that goes to nothing is `handT`, each term weighted by the twist its way picks up. The hand-over of join 408
 (`hand_over_one`, `hand_over_approx`) and the bound of join 409 (`chargeS`, `handS`) weight the terms without `eps`; the two agree on the terms
-whose way crosses no twisted sheet out of order, and carrying the hand-over to `handT` is not done. The clog between walls at rest (its tile is not
+whose way crosses no twisted sheet out of order, and the hand-over is carried to `handT` in §417. The clog between walls at rest (its tile is not
 a torus) is not treated.
 
 **What it teaches.** The twist of the torus is not only on the faces: a way round a cell picks it up too, wherever it crosses a twisted sheet out
 of order, and the charge that reaches `2π²` is the one that counts it. Counted so, the cheapest clog's price (`π²` in the limit,
 `RH.ClogLimit.clog_limit`) and half its charge meet, and the room between them, the defect of one hand, closes: the cheapest clog is one-handed on
 the twisted torus itself, not only on the double read from a cut.
+
+## 417. The hand-over carried to the defect with the ways' twists: for the cheapest clog it holds on average over the places, with an error that goes to nothing, 2026-12-29
+
+Tom: "Carry it over". Lean: `Vendor/Whole/Dec29/DiracHands/HandCarry.lean`, `RH.HandJoin`, 8 theorems, standard axioms.
+
+**Proved, with no hypothesis.**
+- **The hand-over needs only the first way's term, and the first way picks up no twist** (**`eps_first`**: in the order `(0, 1, 2, 3)` neither `1`
+  comes before `0` nor `3` before `2`). So the hand-over of §408 holds with `handT` (§415) as it stands. **`hand_over_terms`**: at every place the
+  commutator of the two short lines is within `Σ (far(long face, its sign) + ‖mis‖)` of the sheet's flip, `mis` being how far a face of the
+  sheet is from its long face carried round the corner; **`sum_mis_sq`**: on the twisted torus `Σ ‖mis‖² ≤ 8 · handT`.
+- **`sheet_twist`**: every short sheet of the twisted torus with two crossed units carries one twist, so its flip is `cs 1`.
+- **`hand_over_mean`**: summed over the `L⁴` places, `Σ_x far(rim x, cs 1) ≤ L² · Σ_y far(long face y, its sign) + L⁴ √(8 · handT)`. Each face
+  lies in `L²` of the sheets through the places, and by Cauchy–Schwarz `Σ ‖mis‖ ≤ L² √(8 · handT)`. On average over the places the error is
+  `√(8 · handT)`; sheet by sheet (`hand_over_approx`) it is `L² √(8 · defect)`, which the floor's `ε` does not beat.
+- **`cheapest_hand_over`** (with `charge_floor`, §415): for every `ε > 0`, on every block from some size on, every cheapest clog has a hand `σ`
+  with `handT σ ≤ ε` and the hand-over on average with error `√(8ε)`. **`cheapest_free_ring`**: if its short lines commute at every place, the
+  long faces turn by at least `(2 − √(8ε)) L²` in all, `2 − √(8ε)` for each of the `L²` short sheets.
+
+**What it is not.** Sheet by sheet the error stays `L² √(8ε)`: the statement for the cheapest clog is on average over the places, not at each
+one. Whether the cheapest clog's short rings are free is not decided; `cheapest_free_ring` says what a free ring costs.
+
+**What it teaches.** The flip that leaves the short ring goes into the long plane, and for the cheapest clog this is now a statement about the
+clog itself on the twisted torus: the hand it settles into (§415) is the one the hand-over uses, because the way that matches a face of the short
+sheet with its long face is the first way, which crosses no twisted sheet out of order.

@@ -7652,3 +7652,12 @@ the way weighted by the twist it picks up; `cut_half`: the charge read from a cu
 
 **What it says.** A way round a cell picks up the twist where it crosses a twisted sheet out of order; counted so, the cheapest clog's charge
 climbs to `2π²`, twice its price, and its defect of one hand goes to nothing on the twisted torus itself.
+
+### 10.394 The 29th: the hand-over, carried to the cheapest clog
+
+Tom: "Carry it over". Join 417. `RH.HandJoin.eps_first`: the first way picks up no twist, so the hand-over holds with the ways' twists;
+`hand_over_mean`: summed over the places, the short rings' distance from the flip is at most `L²` times the long faces' total turn plus
+`L⁴ √(8 · defect)`; `cheapest_hand_over`: for the cheapest clog on a large enough block, with error `√(8ε)` on average.
+
+**What it says.** For the cheapest clog the flip that leaves a short ring is found, on average, in the long faces crossed with it; a free ring
+costs the long plane a turn of at least `2 − √(8ε)` per sheet.
