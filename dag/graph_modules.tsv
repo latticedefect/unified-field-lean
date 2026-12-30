@@ -10172,6 +10172,11 @@ Vendor.Whole.Dec29.ZeroFree.Continue	79bc144965c34a8bff590931278d580685f2239f	6
 Vendor.Whole.Dec29.ZeroFree.Coupling	6d9a701f033c2fa1c7dd7fbb35a412910bc8580a	14
 Vendor.Whole.Dec29.ZeroFree.EllipseStep	fde176b9c5f68ee407dcc67446e8bf4da566d5fa	10
 Vendor.Whole.Dec29.ZeroFree.Scaling	358553b077e427fee7a6f218d7cd4ae625d218dd	6
+Vendor.Whole.Dec30.GoldenLadder.Counts	be421adce40bb268a874db5cacfc3d50c3c5a6ef	4
+Vendor.Whole.Dec30.GoldenLadder.Lengths	3cdda5a1fad5532a0d79e1de5520a38fa1b04f42	12
+Vendor.Whole.Dec30.GoldenLadder.SplitCount	0529881d718772006692a0fcdf44f46a2983f9b8	56
+Vendor.Whole.Dec30.GoldenLadder.Steps19	0df91c7cf6d8efb88faa5e4ab24a7dea048bfaa8	15
+Vendor.Whole.Dec30.GoldenLadder.Steps29	3ba9a48b04be97cf6f1fea06c13aff8ebbee751d	15
 Vendor.Whole.Nov01.ArgumentPrinciple	bb73fbcd7f2bf6a59fbfa7a91c1f0009ca2d3687	33
 Vendor.Whole.Nov01.BCGNS	8fefa4eb0a3d3600d279234c573bc92f86c397a0	2
 Vendor.Whole.Nov01.BCPartition	34f2f6df62f420672987fcb6424b89b7ebfa30a0	13

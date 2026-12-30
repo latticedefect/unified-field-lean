@@ -3,6 +3,7 @@
 -- module Vendor/Whole/Dec27/DoublingLadder/Ladder.lean a91029222f9183c6
 -- module Vendor/Whole/Dec27/DoublingLadder/Shells.lean 99ed1076dd23358e
 -- module Vendor/Whole/Dec27/DoublingLadder/Step.lean 5c6c6612d7770b51
+-- module Vendor/Whole/Dec27/SeedShell/ShellFiftyFive.lean 5df2923e25e8d56c
 -- module Vendor/Whole/Dec29/DimensionVelocity/DeligneMoments.lean 6161f21d02e97a6c
 -- module Vendor/Whole/Dec29/DimensionVelocity/Eighth.lean 2f174630b3c4ed41
 -- module Vendor/Whole/Dec29/DimensionVelocity/LehmerDesigns.lean e97193d05105974a
@@ -11,6 +12,9 @@
 -- module Vendor/Whole/Dec29/DimensionVelocity/Shells.lean e1223705baea5b0e
 -- module Vendor/Whole/Dec29/DimensionVelocity/Sixth.lean 6f8992620c164c28
 -- module Vendor/Whole/Dec29/DimensionVelocity/Spread.lean fa6700c612207554
+-- module Vendor/Whole/Dec30/GoldenLadder/Counts.lean 77baeea075bf609f
+-- module Vendor/Whole/Dec30/GoldenLadder/Lengths.lean 3b4e9cad699f5efe
+-- module Vendor/Whole/Dec30/GoldenLadder/SplitCount.lean 62916d6149881a51
 'RH.DoublingLadder.flipJ_flipJ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DoublingLadder.dbl_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DoublingLadder.doubling_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -38,4 +42,15 @@
 'RH.DimensionVelocity.mean_six' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.mean_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.mean_eight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 11397 MB, largest Lean process 6466 MB, 5 s compiling, done
+'RH.SeedShell.norm_eleven_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SeedShell.shell_fifty_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.window_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.ladder_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.window_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.rung_count_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.SplitPrime.norm_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.dies_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.norm_twentynine_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.norm_nineteen_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.shell_377' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 11557 MB, largest Lean process 6687 MB, 4 s compiling, done
