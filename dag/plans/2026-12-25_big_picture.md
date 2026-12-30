@@ -7839,3 +7839,11 @@ Tom: "Prove the odd rungs with two split primes". Join 447 (`RH.GoldenLadder.Odd
 **What it says.** Every odd prime of an odd-index Lucas number splits in `ℤ[φ]` (`split_of_dvd_lucas`: `L_m² = 5F_m² − 4` makes 5 a square modulo it). The count multiplies across distinct split primes, `120 (1 + ⋯ + 4ᵃ) ∏ (p + 1)²` at `2ᵃ ∏ p` (`count_squarefree`), so every odd rung with squarefree odd part is proved (`odd_rung`): below 80 all but rung 55. Rung 15, `L₁₅ = 4 · 11 · 31`, has `120 · 21 · 12² · 32²` points; rungs 21, 23, 25, 27, 29 likewise.
 
 **What it teaches.** The odd rungs of the golden ladder see only split primes and the inert 2, never an inert odd prime or `√5`, and their counts are divisor sums over `ℤ[φ]`. The 600 at norm 2 was already in the tree (`second_shell`, 18 November).
+
+### 10.419 The 30th: light and colour on the hop, and the chapter's two choices
+
+Tom: "Put U(3) links on the hop operator, so the electron meets light and colour". Join 448 (`RH.ThesisDirac`, 157 theorems in the folder, standard axioms; the page is `thesis10.html`).
+
+**What it says.** Put a matrix of `U(3)` on every road of the lattice with twelve neighbours. As the cells get small the sum over the neighbours becomes Dirac's equation in a field, `∂ + iA` where there was a hop with a link (`minimal_coupling`, `potLink_back`). A quark meets the whole field; the electron, with one over the determinant for its link, meets the light in it, three times as much and with the other sign, and no colour (`quark_in_field`, `electron_in_field`). The thesis had the weak field at zero momentum since October.
+
+**What it teaches.** The hands of the electron are joined by its mass, and by Wilson's term as long as the cells are not small, not by light or colour (`links_keep_hands`). That leaves the golden plane two choices. As the electron's two hands it cannot have `3 − B₂` for the square of the electron's mass (`two_masses`), and a turn by light does not close on it round a loop (`axes_return_iff`). As the plane of the electron's phase it can be turned by light, and its energy exchanges particle and antiparticle (`energy_exchanges_charge`). Which of the two the thesis needs is open.
