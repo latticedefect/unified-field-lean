@@ -1,0 +1,31 @@
+== Ramanujan's Delta (the tree's E8 shells, tauQ_hecke): latitudes of tau(p), p < 5000000
+Delta one prime                    primes  348513  <chi1> +0.0006 <chi2> -0.0008 <chi4> -0.0001  (+-0.0017)
+Delta neighbours p_i, p_i+1        pairs  348512  C11 -0.0010 C22 -0.0011 C12 -0.0019 (+-0.0017)  cos(dtheta) 0.7205  m4 3.972
+Delta p_i, p_i+10                  pairs  348503  C11 -0.0044 C22 +0.0015 C12 -0.0003 (+-0.0017)  cos(dtheta) 0.7197  m4 4.003
+Delta p, p+2                       pairs   32463  C11 -0.0073 C22 -0.0092 C12 +0.0082 (+-0.0056)  cos(dtheta) 0.7177  m4 3.969
+Delta p, p+4                       pairs   32308  C11 -0.0000 C22 -0.0069 C12 -0.0041 (+-0.0056)  cos(dtheta) 0.7209  m4 3.891
+Delta p, p+6                       pairs   64481  C11 -0.0029 C22 +0.0010 C12 -0.0006 (+-0.0039)  cos(dtheta) 0.7204  m4 3.984
+Delta p, 2p+1                      pairs   16870  C11 +0.0130 C22 +0.0002 C12 -0.0095 (+-0.0077)  cos(dtheta) 0.7225  m4 4.099
+Delta shuffled (control)           pairs  348513  C11 -0.0001 C22 -0.0022 C12 +0.0014 (+-0.0017)  cos(dtheta) 0.7206  m4 3.964
+Delta, p < 30000                   best clock g 59.82: <chi1 . 2cos(g log p)> -0.0213   (a beam on its own clock: 2.0; no clock: ~0.044)
+== A beam on the clock g = 9.5337 (the first table wave's r), same primes
+beam one prime                     primes  348513  <chi1> +0.0927 <chi2> +0.9116 <chi4> +0.8774  (+-0.0017)
+beam neighbours p_i, p_i+1         pairs  348512  C11 +1.9115 C22 +2.7887 C12 +0.2496 (+-0.0017)  cos(dtheta) 1.0000  m4 64.216
+beam p_i, p_i+10                   pairs  348503  C11 +1.9106 C22 +2.7869 C12 +0.2496 (+-0.0017)  cos(dtheta) 0.9996  m4 64.183
+beam p, p+2                        pairs   32463  C11 +1.9190 C22 +2.8062 C12 +0.2582 (+-0.0056)  cos(dtheta) 0.9999  m4 64.661
+beam p, p+4                        pairs   32308  C11 +1.9194 C22 +2.8086 C12 +0.2212 (+-0.0056)  cos(dtheta) 0.9998  m4 64.797
+beam p, p+6                        pairs   64481  C11 +1.9213 C22 +2.8128 C12 +0.2309 (+-0.0039)  cos(dtheta) 0.9999  m4 64.888
+beam p, 2p+1                       pairs   16870  C11 +1.7983 C22 +2.4176 C12 +0.2115 (+-0.0077)  cos(dtheta) 0.9508  m4 57.580
+beam shuffled (control)            pairs  348513  C11 +0.0079 C22 +0.8288 C12 +0.0890 (+-0.0017)  cos(dtheta) 0.4328  m4 31.498
+== The table's own waves: LMFDB odd level-one Maass forms, rigorous, primes < 100
+wave r=9.534 neighbours            pairs      24  C11 -0.2806 C22 +0.0279 C12 +0.1637 (+-0.2041)  cos(dtheta) 0.7469  m4 0.629
+wave r=9.534                       best clock g 27.45: <chi1 . 2cos(g log p)> -0.3170   (a beam on its own clock: 2.0; no clock: ~0.500)
+wave r=12.173 neighbours           pairs      24  C11 -0.2028 C22 -0.0521 C12 +0.0646 (+-0.2041)  cos(dtheta) 0.7580  m4 0.346
+wave r=12.173                      best clock g 22.09: <chi1 . 2cos(g log p)> -0.3028   (a beam on its own clock: 2.0; no clock: ~0.500)
+wave r=14.359 neighbours           pairs      24  C11 -0.2029 C22 -0.0179 C12 +0.2501 (+-0.2041)  cos(dtheta) 0.7281  m4 1.452
+wave r=14.359                      best clock g 37.30: <chi1 . 2cos(g log p)> +0.3418   (a beam on its own clock: 2.0; no clock: ~0.500)
+wave r=16.138 neighbours           pairs      24  C11 +0.1372 C22 +0.2391 C12 -0.1663 (+-0.2041)  cos(dtheta) 0.8523  m4 1.866
+wave r=16.138                      best clock g 4.16: <chi1 . 2cos(g log p)> -0.3099   (a beam on its own clock: 2.0; no clock: ~0.500)
+wave r=16.644 neighbours           pairs      24  C11 -0.3391 C22 +0.1585 C12 -0.0044 (+-0.2041)  cos(dtheta) 0.7062  m4 1.763
+wave r=16.644                      best clock g 36.21: <chi1 . 2cos(g log p)> -0.3188   (a beam on its own clock: 2.0; no clock: ~0.500)
+five waves pooled, neighbours      pairs     120  C11 -0.1776 C22 +0.0711 C12 +0.0616 (+-0.0913)  cos(dtheta) 0.7583  m4 1.211
