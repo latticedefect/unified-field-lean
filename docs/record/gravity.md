@@ -905,6 +905,16 @@ On the rung `D = 4s > 2` of the fold ladder stand a Kerr hole, an anti-de Sitter
 (`threshold_s`, `half_boost_closed`). In the gauge theory's single-letter Boltzmann factor `y` the share is `2y/(1 + y²)`, and `½` is Hagedorn's `y = 2 − √3`
 (`boost_boltzmann`, `half_boost_hagedorn`). Not here: any motion through the threshold.
 
+The anti-de Sitter hole's equation of state, for `d > 2`: with the mass and the pressure in the units of the tree's free energy, `p/ε = tanh(log ρ)/(d − 1)` at the
+horizon radius `ρ` (`RH.HotHole.eos_tanh`), so it is zero at Hawking and Page's point (`eos_hawkingPage`) and tends to `1/(d − 1)` as the large hole gets hot (`eos_hot`),
+with `p` growing like the `d`-th power of the temperature (`stefan_boltzmann`). The limit is `tanh(½ log q)`, `q = d/(d − 2)`, the speed of the two rays at `s = 1`
+(`tanh_eta`, `photon_speed`); in `AdS₅` it is `1/3` (`hot_hole_ads5`).
+
+Sound on that hole, with `c² = dp/dε` along it: `c² = tanh η · tanh(η + log ρ)`, `η = ½ log q` (`soundSq_tanh`). On the rung of spectral parameter `s` it is the speed of
+the two rays at `s = 1` times their speed at `s` (`soundSq_s`). So `c = 1/(d − 1)` at `ρ = 1` (`sound_speed_photon`), `c → 1/√(d − 1)` hot (`sound_speed_hot`), `c² = 0` at
+`s = ½`, where the two horizons meet (`soundSq_edge`, `soundSq_line`), and `c² > 0` exactly where the hole is a minimum of its free energy (`soundSq_pos_iff_well`). That sound
+propagates on the boundary at this speed needs hydrodynamics, which is not here.
+
 ## Dirac's operator as a hop, with light and colour on the links
 
 On the face-centred cubic lattice, on a plane wave, a sum over the 12 nearest neighbours with one 4 × 4 matrix to a hop is Dirac's energy at the lattice's
