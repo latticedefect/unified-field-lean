@@ -2,7 +2,7 @@ import Vendor.Whole.Dec30.ThesisDirac.GoldenDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccField
 import Vendor.Whole.Dec30.ThesisDirac.CurvatureGap
-import Vendor.Whole.Dec30.ThesisDirac.CarriedLine
+import Vendor.Whole.Dec30.ThesisDirac.ElectronRing
 
 #print axioms RH.ThesisDirac.ofC_mul
 #print axioms RH.ThesisDirac.ofC_one
@@ -475,3 +475,33 @@ import Vendor.Whole.Dec30.ThesisDirac.CarriedLine
 #print axioms RH.ThesisDirac.eLine_signs
 #print axioms RH.ThesisDirac.lines_differ
 #print axioms RH.ThesisDirac.phased_keeps
+#print axioms RH.ThesisDirac.joined_step
+#print axioms RH.ThesisDirac.joined_pos
+#print axioms RH.ThesisDirac.joined_cost
+#print axioms RH.ThesisDirac.siteAction_joined
+#print axioms RH.ThesisDirac.siteLaw_joined
+#print axioms RH.ThesisDirac.site_equation
+#print axioms RH.ThesisDirac.site_balance
+#print axioms RH.ThesisDirac.joined_tendsto
+#print axioms RH.ThesisDirac.site_flow
+#print axioms RH.ThesisDirac.load_symm
+#print axioms RH.ThesisDirac.own_is_linear
+#print axioms RH.ThesisDirac.light_no_load
+#print axioms RH.ThesisDirac.load_total
+#print axioms RH.ThesisDirac.weighed_road
+#print axioms RH.ThesisDirac.weighed_is_step
+#print axioms RH.ThesisDirac.matter_attracts
+#print axioms RH.ThesisDirac.electron_ring
+#print axioms RH.ThesisDirac.ring_place
+#print axioms RH.ThesisDirac.ring_wave
+#print axioms RH.ThesisDirac.eLoad_symm
+#print axioms RH.ThesisDirac.own_field
+#print axioms RH.ThesisDirac.massIn_zero
+#print axioms RH.ThesisDirac.massIn_falls
+#print axioms RH.ThesisDirac.massIn_floor
+#print axioms RH.ThesisDirac.massIn_slope
+#print axioms RH.ThesisDirac.load_electron
+#print axioms RH.ThesisDirac.self_field
+#print axioms RH.ThesisDirac.self_is_least
+#print axioms RH.ThesisDirac.goldWave_value
+#print axioms RH.ThesisDirac.golden_makes_mass
