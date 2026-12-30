@@ -414,9 +414,6 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - the price of a qubit circuit, in the prices of the proof of the Riemann hypothesis: one-qubit gates are free, a two-qubit gate costs at most one
      wire, and `m` disjoint Bell pairs cost exactly `m` wires (`RH.CircuitPrice.price_layer_le`, `price_two_le`, `RH.CircuitPrice.Pairs.price_bells`);
    - OpenAI's and Alpöge's proofs charge the same price: the width of OpenAI's flat tensors is Alpöge's `w844658` (`RH.PictureJoins.width_eq_w844658`);
-   - the parity input of the twin prime problem is the parity of a rank: `μ(n) μ(n + 2)` is the product of the local signs at the nodes of the twin Frey
-     curve `y² = x(x − n)(x + 2)`, whose `L`-function has sign `(−1)^rank`, and with the classical local root numbers `μ(n) μ(n + 2) = −(−2/n)(−1)^rank`
-     (`RH.FreyChain.twin_parity_nodes`, `twinFrey_sign`, `twin_parity_rank`, `twinParityZ_iff_ranks`);
    - the opening of a Myers–Perry hole is a vortex resonance: at fixed mass its free energy curves like the stretching theorem's pencil `r²‖y‖² − ‖b P y‖²`,
      the spin stretching the spin differences against the horizon radius, and the crossing theorem of the vortex and the gap gives its count of unstable
      directions, `1` up to `b² = r²` and `n` past it (`RH.HoleStretch.bend_eq_pencil`, `count_by_crossing`);
