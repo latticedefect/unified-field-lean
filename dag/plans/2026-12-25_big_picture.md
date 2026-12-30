@@ -7955,3 +7955,11 @@ Tom: "update the viewer and notebook with every rung and what does it tell us". 
 Tom: "wire the Coxeter turn into the twin chain", "there is a ton of coxter and cayle dixon algenebrat to mine". Join 466 (`RH.TwinLink`, 4 theorems, standard axioms).
 
 **What it says.** `E₈`'s Coxeter element turns by `2π/30`; six turns make a pentagon turn, and the golden element `C⁶ + C⁻⁶` has eigenvalues `2 cos 72°` and `2 cos 144°`, each four times (`coxeter_golden`): the traces of shell 55's two steps, whose squared lengths multiply to 11 (`coxeter_steps`). The Cayley–Dickson ladder counts by the twin middle `K = p + 1`: `24 K` Hurwitz quaternions, `K² = p (p + 2) + 1` points on the rank-4 quadric, `240 (1 + p³)` vectors of `E₈` (`cayley_dickson_twin`). `coxeter_twin_chain` puts it with the twin link and rung 7's Coxeter phase.
+
+### 10.438 The 30th: curvature weighs the bonds, and that is a mass
+
+Tom: "Why colours differ". Join 467 (`RH.ThesisDirac`, 268 theorems in the folder, standard axioms).
+
+**What it says.** The four places that Frobenius moves are a chain, `4 – 8 – 7 – 6`, and the mass on the golden plane is the weight of its middle bond less that of the outer ones, over `√5` (`mass_of_bonds`). The middle bond is in a triangle, curvature `+1/3`; the outer ones have `−1/3` (`curvature_middle`, `curvature_outer`). The thesis's Ricci flow thins the first and strengthens the others, and one step of the size `h` gives the electron the mass `2h/(3√5)` (`ricci_mass`, `ricci_gap`).
+
+**What it teaches.** The network does weigh its own bonds, by its shape. Tom's note of 6 September had the number, `√5/9` between the two golden states; it is the rate at which Dirac's mass term begins in the walk (`walk_slope`). What the network does by itself cannot tell a cell from its conjugate, so it puts nothing into the steps to the even waves of 10.434; a choice of colours does. And a mass here is a turn, of the hands of the step the flow has weighted against those of the steps without weights (`mass_is_angle`); that the motion keeps the old ones is put in. Thesis §4.6.7 has the end of the flow, one network from every start, and there the mass is an outer bond over `√5` (`middle_gone`).
