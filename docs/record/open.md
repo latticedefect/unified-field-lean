@@ -90,7 +90,8 @@ large `η`.
   inputs. A proof needs an object not yet tied to a wave: a functorial lift, a Dedekind factor, or a group that
   contains the wave's angles. Since 2026-12-29 both follow from constantterm/gln's theorem on Maass forms, taken as two
   named hypotheses (`RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`): the billiard's wave is proved to be that
-  form (`isEigenform`) with the same completed `L`-function (`completed_eq`). Its 129,496 files are not compiled here.
+  form (`isEigenform`) with the same completed `L`-function (`completed_eq`). Its 129,496 files are not compiled here; on 2026-12-30 Andrew Sutherland's comparator accepted it at the commit read here
+  (`math.mit.edu/~drew/gln`: standard axioms, no `sorry`), so both are proved elsewhere and are open only in this build.
   The group that contains the angles is their Langlands group, on the same named hypotheses: each wave is a two-dimensional
   representation of one group, angles at the primes and energy at infinity (`RH.GLnGalois.wave_langlands`).
 - **The symmetric square** (`SymSqEntire`), the first step of the first of those routes. It is exactly the vanishing
@@ -149,7 +150,8 @@ large `η`.
 - The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate
   definition; two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture, and `CountCL` is equivalent
   to the Hecke relation of one Siegel form, `SchottkyEigen`; on constantterm/gln's theorems as named hypotheses `CountCL` is
-  the only one, `RH.GLnGalois.rank16_of_gln`). Its rank-`8k` table `photonGenus` is proved not to be
+  the only one, `RH.GLnGalois.rank16_of_gln`; that repository was accepted by Sutherland's comparator on 2026-12-30, so `DeligneDelta`
+  is proved elsewhere and `CountCL` is what is left). Its rank-`8k` table `photonGenus` is proved not to be
   the genus of any lattices (`photonGenus_not_genus`), so above rank 24 the table of the actual lattices is still to
   be built.
 - That the rank-`8·4ⁿ` tower is the Barnes–Wall tower.

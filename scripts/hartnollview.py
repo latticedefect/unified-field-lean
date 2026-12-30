@@ -276,7 +276,7 @@ __STORY__
   <h2>What is missing</h2>
   <ul class="open">
     <li><b>Root I with nothing left open.</b> Three of its four open inputs are about the waves. The first two, Ramanujan–Petersson for every odd Hecke wave and the zeros of their L-functions on the centre line, follow from one theorem on Maass forms in the repository constantterm/gln. The billiard's waves are proved to be its forms ({{isEigenform}}), with the same completed L-function
-    ({{completed_eq}}); the theorem itself is taken as two named hypotheses, since its 129,496 files are not compiled here ({{ramanujan_of_gln}}, {{waveZerosOnLine_of_gln}}). On the same source every wave obeys the Sato–Tate law ({{satoTate_of_gln}}). The third is
+    ({{completed_eq}}); the theorem itself is taken as two named hypotheses, since its 129,496 files are not compiled here ({{ramanujan_of_gln}}, {{waveZerosOnLine_of_gln}}). On 30 December Andrew Sutherland’s comparator accepted that repository, at the commit read here, on the standard axioms: so both are proved, outside this build. On the same source every wave obeys the Sato–Tate law ({{satoTate_of_gln}}). The third is
     Lindenstrauss's theorem that the densities tend to the area, which with Soundararajan's no-escape (proved) gives quantum unique ergodicity. The fourth is the continuum of points, below. And no single
     statement in the shape of OpenAI's JointExistence is written for the 45 clauses to prove.</li>
     <li><b>Past one point.</b> N coupled points have a unitary evolution that decouples at the singularity, for every finite N. The linear Gowdy lattice has no signal outside the light cone of the

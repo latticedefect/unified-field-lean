@@ -22,8 +22,13 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
 
    *Not proved:* the object at every rank at once. It is assembled from named hypotheses
    (`RH.GlobalShtuka.globalShtuka_of_nodes`), and at rank 16 two are left, `CountCL` and `DeligneDelta` (the second
-   follows from constantterm/gln's theorems, taken as named hypotheses: `RH.GLnGalois.deligneDelta_of_gln`). The table
-   used at rank `8k`, `photonGenus`, is not the genus of any lattices (`RH.ThetaEveryRank.photonGenus_not_genus`).
+   follows from constantterm/gln's theorems, taken as named hypotheses, `RH.GLnGalois.deligneDelta_of_gln`; that repository was accepted by
+   Andrew Sutherland's comparator on 2026-12-30, so it is proved elsewhere and `CountCL` is the one left; modulo 691 it is
+   proved here, `RH.RamanujanBlock.residual_delta`). `CountCL` is proved at `p = 2` and `3` from the lattices
+   (`RH.Rank16Joins.countCLAt_lattices`), and at every odd prime it is equivalent to one Hecke eigenvalue of the Schottky
+   form, the Ikeda lift of `Δ` to degree 4, which is in the literature and not in Lean
+   (`RH.EichlerProof.countCL_iff_schottkyEigen`). The table used at rank `8k`, `photonGenus`, is not the genus of any
+   lattices (`RH.ThetaEveryRank.photonGenus_not_genus`).
 
    *Claim:* the shtuka over ℚ exists at every rank, and its Frobenius equation is the Langlands correspondence there.
 
@@ -76,9 +81,13 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
 6. **The two prices and the product formula.**
 
    *Proved:* every cold price of OpenAI's gives a price of Alpöge's, and on the tensor the two proofs share both
-   charge the same width (`RH.PictureJoins.toFlat_val_shared_eq_w844658`, `RH.PictureJoins.width_eq_w844658`).
+   charge the same width (`RH.PictureJoins.toFlat_val_shared_eq_w844658`, `RH.PictureJoins.width_eq_w844658`). The
+   closing steps of OpenAI's proofs of the zeros, the rank, abc and Beal are stated on one object, a lattice changed at
+   finitely many places, in one theorem (`RH.FiveProved.one_balance`).
 
-   *Not proved:* that the two prices are one structure, or that their two product formulas are one statement.
+   *Not proved:* that the two prices are one structure, or that their two product formulas are one statement. The five
+   closing steps of `one_balance` are not one inequality: abc and Beal are the two sides of Szpiro's line on the Frey
+   change, and the zeros' bound is on another change.
 
    *Claim:* one product formula. The balanced shtuka is the case of equality, and the Riemann hypothesis, abc, Beal
    and the rank statement are one statement, conservation of the shtuka's degree over all places.
