@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""scripts/surfacewaveview.py — write dag/viewer/surfacewave.html: the wave on the modular surface.
+
+Tom 2026-12-30: "and you taking the big ones and filling pages or what", then "Push, then the page: build the page for the surface's wave".
+Major milestone 22 of README.md. The wave system of 30 December (Vendor/Whole/Dec30/WaveSystem/, plan dag/plans/2026-12-30_wave_system.md):
+the even part of L² on the space of lattices taken apart (constants, no constant term, one copy of L²(ℝ₊) on which Δ is ¼ + t²), the wave
+equation there, the wave group as a plain shift with the factor φ(½ + it) between what comes in and what goes out, and what is left for
+Lax and Phillips (the zeros of ζ as rates of decay, not in Lean for the surface itself).
+
+Three pictures, each computed in the page and checked there (data-ok): the echo of a wave packet (scat = 𝓕⁻¹ φ(½ + i·) 𝓕, by a discrete
+Fourier sum, with ‖scat g‖ = ‖g‖); the phase of φ(½ + it) beside that of Serre's ray over 𝔽₂, both −1 at t = 0; the poles of φ left of the
+line at half the first ten zeros of ζ, each zero checked to |ζ(½ + iγ)| < 10⁻⁶. ζ is computed by Euler–Maclaurin and log Γ by Stirling's
+series, in the page and again here at generation. The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py.
+Run from the repo root with /usr/bin/python3."""
+import cmath, math
+import notepage as N
+from dec25view import need
+
+W, D = N.W, 'Dec30/WaveSystem/'
+CITED = [
+    (D + 'TrackA/ConstantTerm', ['integral_eisStar_eq']), (D + 'EisensteinLine', ['eisCont_functional']), (D + 'HalfPoint', ['lap1_eisStar_all']),
+    (D + 'PhiBound', ['norm_phi_le']), (D + 'TrackD2/PhiStrip', ['norm_phiT_line', 'phi_mul_sub_pole']), (D + 'TrackC2/Realisation', ['maassSelbergRealisation']),
+    (D + 'Plancherel', ['plancherel_pseis_spectral']), (D + 'TrackE1/Constants', ['oneH_mem_closure']), (D + 'TrackE1/Decomp', ['decomp_three']),
+    (D + 'TrackE1/Range', ['range_eisTransform']), (D + 'ContinuousSpectrum', ['continuous_spectrum']), (D + 'TrackE2/Transform', ['inner_lap_ge_norm']),
+    (D + 'TrackF1/Shift', ['kappa_shift']), (D + 'TrackF1/HalfWave', ['halfWave_mul', 'continuous_halfWave', 'dAlembert']), (D + 'TrackF1/WaveEq', ['wave_equation']),
+    (D + 'TrackF1/Energy', ['energy_norm']), (D + 'TrackF2/TransRep', ['transRep_wave', 'scat_transl']), (D + 'TrackF2/Automorphic', ['norm_sq_energyData']),
+    (D + 'TrackF2/Incoming', ['inRep_inData', 'outRep_inData', 'inRep_mem_Dm']), (D + 'TrackF2/Outgoing', ['outRep_outData', 'outRep_mem_Dp']),
+    ('Dec30/OpenEnd/Ray', ['ray_zeta', 'two_echoes']), ('Dec30/LatticeHP/LatticeGenerator', ['res_quarter', 'lp_eigenmode', 'lp_decay']),
+    (D + 'TrackB/Cusp', ['cuspLP_modularSpectrum']),
+]
+# the first ten ordinates of the zeros of ζ (Odlyzko's tables); each is checked here and in the page
+GAMMA = [14.134725141734693, 21.022039638771555, 25.010857580145688, 30.424876125859513, 32.935061587739189,
+         37.586178158825671, 40.918719012147495, 43.327073280914999, 48.005150881167159, 49.773832477672302]
+B2K = [1 / 6, -1 / 30, 1 / 42, -1 / 30, 5 / 66, -691 / 2730, 7 / 6, -3617 / 510, 43867 / 798, -174611 / 330]
+
+
+def zeta(s, n=40):
+    """Riemann's ζ by Euler–Maclaurin with n terms and ten Bernoulli corrections; good to about 1e-10 for |Im s| ≤ 120, Re s > -1."""
+    z = sum(k ** -s for k in range(1, n)) + n ** (1 - s) / (s - 1) + n ** -s / 2
+    poch, npow, fact = s, n ** (-s - 1), 2.0
+    for k, b in enumerate(B2K, 1):
+        z += b / fact * poch * npow
+        poch *= (s + 2 * k - 1) * (s + 2 * k)
+        npow /= n * n
+        fact *= (2 * k + 1) * (2 * k + 2)
+    return z
+
+
+def loggamma(z):
+    """log Γ(z) for Re z > 0, continuous in z: Stirling's series at z + 8, then the recurrence with principal logarithms."""
+    w = z + 8
+    r = (w - .5) * cmath.log(w) - w + .5 * math.log(2 * math.pi) + sum(b / ((2 * k) * (2 * k - 1) * w ** (2 * k - 1)) for k, b in enumerate(B2K[:6], 1))
+    return r - sum(cmath.log(z + k) for k in range(8))
+
+
+def phi_half(t):
+    """φ(½ + it) = ξ(2it)/ξ(1 + 2it) = conj Λ(1 + 2it)/Λ(1 + 2it), Λ(w) = π^{-w/2} Γ(w/2) ζ(w)."""
+    w = 1 + 2j * t
+    lam = cmath.exp(-w / 2 * math.log(math.pi) + loggamma(w / 2)) * zeta(w)
+    return lam.conjugate() / lam
+
+
+BODY = N.STORY + r'''
+<style>#c-echo svg,#c-phase svg,#c-res svg{width:100%;height:auto;display:block} .two3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start} @media (max-width:820px){.two3{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="story" id="top-s">
+  <h2>The wave on the modular surface</h2>
+  <p>Take every lattice in the plane, and call two of them the same when one is the other turned and scaled. What is left is a surface, the modular surface. It looks like a drum with one horn that goes up for ever, the cusp. Its sound, the waves the drum can carry, is where the zeros of ζ live.</p>
+  <p>On 30 December the Lean proved the half of that sound that comes in from the horn. This page tells it. The pieces are named as they go. The whole list is at the end.</p>
+  <h3>The wave that comes in from the cusp</h3>
+  <p>Far up the horn, at height y, a wave of the drum is a mix of two simple ones: y<sup>s</sup> going down and y<sup>1−s</sup> coming back. Eisenstein’s series is the wave that is sent in as y<sup>s</sup>. It comes back as φ(s) y<sup>1−s</sup>, and nothing else is seen far up ({{integral_eisStar_eq}}). The number φ(s) is the echo. It is ξ(2s − 1)/ξ(2s), made of Riemann’s ζ with its Gamma factor ({{eisCont_functional}}).</p>
+  <p>The series is a wave of the drum at every s but 0 and 1: the Laplacian multiplies it by s(1 − s) ({{lap1_eisStar_all}}). On the line Re s = ½ that number is ¼ + t², and there the echo has size one. Nothing is lost, the wave is only turned ({{norm_phiT_line}}). Right of the line the echo is bounded, by an inequality of Hans Maass and Atle Selberg ({{norm_phi_le}}, {{maassSelbergRealisation}}). At s = 1 it has one pole, with residue 3/π ({{phi_mul_sub_pole}}): that is the constant wave, which does not move at all.</p>
+</section>
+
+<section class="story" id="pieces-s">
+  <h2>Three pieces</h2>
+  <p>Every wave on the surface that is even under its mirror is the sum of three, at right angles to each other ({{decomp_three}}). The constants. The waves with no part that goes up the horn, the cusp forms. And everything else, a space we call H<sub>c</sub>, made from bundles of Eisenstein’s waves.</p>
+  <p>Even the constants are limits of such bundles, pushed further and further up the horn ({{oneH_mem_closure}}). The bundles have a Plancherel formula: their size is a part from the constants plus an integral over the line Re s = ½ ({{plancherel_pseis_spectral}}). So H<sub>c</sub> is one copy of the square-integrable functions of a pitch t &gt; 0 ({{continuous_spectrum}}). On it the Laplacian only multiplies, by ¼ + t², and so it is never below ¼ there ({{inner_lap_ge_norm}}). Every pitch from ¼ up is heard once.</p>
+  <p>The way through the transform is exact. It goes onto the functions on the line with F(−t) = φ(½ + it) F(t) ({{range_eisTransform}}). The zeros of ζ enter H<sub>c</sub> only as this phase, φ on the line.</p>
+</section>
+
+<section class="story" id="wave-s">
+  <h2>The wave equation</h2>
+  <p>On H<sub>c</sub> the wave equation u″ = −(Δ − ¼)u is solved, and the energy does not change ({{wave_equation}}, {{energy_norm}}). The solutions form a group of motions, unitary and continuous in time ({{halfWave_mul}}, {{continuous_halfWave}}).</p>
+  <p>Up the horn the motion is the simplest there is. A bundle is given by a profile in log y. Moving it in time is moving the profile along the horn ({{kappa_shift}}), and the even part of the motion sends half of it up and half down, as Jean d’Alembert found for a string ({{dAlembert}}).</p>
+</section>
+
+<section class="story" id="shift-s">
+  <h2>A plain shift, and the echo</h2>
+  <p>On its energy, the group is a shift on a line: the wave slides by exactly τ in the time τ ({{transRep_wave}}), and the length on that line is the energy ({{norm_sq_energyData}}). There are two such lines. On the first, a wave sent down the horn is its own profile, turned round ({{inRep_inData}}). On the second, a wave that goes up the horn is its own profile ({{outRep_outData}}). Data that starts high up stays on its half of each line ({{inRep_mem_Dm}}, {{outRep_mem_Dp}}).</p>
+  <p>The same wave on the two lines differs by one thing. What comes in goes out as 𝓕<sup>−1</sup> φ(½ + i·) 𝓕 of its profile: Fourier transform it, multiply by the echo at each pitch, transform back ({{outRep_inData}}). That operation commutes with every shift ({{scat_transl}}). The picture does it to a short pulse.</p>
+</section>
+<div class="fig"><div class="controls"><label for="et">time: <b id="etv"></b></label> <input id="et" type="range" min="-60" max="60" value="0" style="flex:1;min-width:200px"> <label for="ew">pulse width: <b id="ewv"></b></label> <input id="ew" type="range" min="15" max="80" value="35" style="width:140px"></div>
+  <div class="chart"><h4>One pulse, on the incoming line and on the outgoing line</h4><div class="cap">Above: the pulse as it is sent down the horn. Below: the same wave as it comes back up, after the echo φ(½ + it) has turned each of its pitches. Blue is the real part, the grey band its size, each panel drawn to its own height. Both slide with time; the energy is the same</div><div id="c-echo"></div></div>
+  <div class="card" style="margin-top:12px"><div class="kv" id="ekv"></div></div></div>
+<section class="story">
+  <p>The pulse comes back with the same energy and another shape: a long slow tail on one side, small ripples on the other. Each pitch t is moved along the line by how fast the echo turns there, the slope of its phase, which the next picture draws. On the line every pitch keeps its size, so the energy is the same before and after: the picture checks it to nine digits.</p>
+</section>
+
+<section class="story" id="phase-s">
+  <h2>The echo’s phase</h2>
+  <p>On the line, φ(½ + it) is a point on the unit circle. At t = 0 it is −1. As t grows it turns, faster and faster, and the Gamma factor sets the speed. ζ on the line Re s = 1 adds a ripple.</p>
+  <p>Over a finite field 𝔽<sub>q</sub> the same picture is small enough to hold in the hand. Serre’s ray is the cusp of the tree of 𝔽<sub>q</sub>((1/t)). A wave sent down it comes back with ξ<sub>q</sub>(2s − 1)/ξ<sub>q</sub>(2s), the zeta function of 𝔽<sub>q</sub>(t) in the same place as ζ ({{ray_zeta}}). It too has size one on the line and inverts under s ↦ 1 − s, exactly as φ does ({{two_echoes}}). But its zeta function has no zeros, and its echo repeats itself every π/log q in t. The modular surface’s never repeats.</p>
+</section>
+<div class="fig two3"><div class="chart"><h4>The phase of the echo, unwound</h4><div class="cap">Blue: the modular surface, θ(t) with φ(½ + it) = e<sup>iθ</sup>. Orange: Serre’s ray over 𝔽₂. Both start at π, the echo −1</div><div id="c-phase"></div></div>
+  <div class="chart"><h4>The echo at one pitch</h4><div class="cap">φ(½ + it) on the unit circle; drag t</div><div id="c-circ"></div><div class="controls"><label for="pt">t = <b id="ptv"></b></label> <input id="pt" type="range" min="0" max="300" value="0" style="flex:1"></div></div></div>
+
+<section class="story" id="zeros-s">
+  <h2>Where the zeros are</h2>
+  <p>Left of the line the echo has poles. They sit at half the zeros of ζ, at s = ρ/2 (the Lean’s <span class="mono">resEquiv</span>), and since the Riemann hypothesis is proved they all have Re s = ¼ ({{res_quarter}}). Peter Lax and Ralph Phillips read them as tones. Take away what comes in and what goes out, and what is left on the drum dies away. Each pole is one rate of dying: a mode that falls like e<sup>(s − ½)τ</sup>, so every one at the same rate, e<sup>−τ/4</sup>.</p>
+  <p>The Lean has that statement as a property of a wave system, and has it for a model built from the poles ({{lp_eigenmode}}, {{lp_decay}}, {{cuspLP_modularSpectrum}}). For the modular surface’s own wave group, built above, it is the next step and not yet proved.</p>
+</section>
+<div class="fig"><div class="chart"><h4>The echo in the plane of s</h4><div class="cap">The line Re s = ½ carries the continuous sound, with |φ| = 1. The pole at s = 1 is the constant wave. The red points are the poles left of the line, at ¼ + iγ/2 for the first ten zeros ½ + iγ of ζ, each checked in this page. Hover a point</div><div id="c-res"></div><p class="note" id="ressay" style="margin:10px 0 0"></p></div></div>
+
+<section id="open-s">
+  <h2>What is still open</h2>
+  <ul class="open">
+    <li><b>The leftover and its tones.</b> The incoming and outgoing waves as closed spaces at right angles, the motion on what is left between them, and that its tones are the poles above. This is Lax and Phillips’ theorem for the surface, and it is being built.</li>
+    <li><b>The Laplacian on all of H<sub>c</sub>.</b> It is proved on a dense family of bundles. Its closure as a self-adjoint operator is not written yet.</li>
+    <li><b>The cusp forms.</b> That the Laplacian has only separate tones there, each heard finitely often, is not proved yet.</li>
+  </ul>
+</section>
+
+<section id="thm-s">
+  <h2>The theorems on this page</h2>
+  <p class="lede">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>. The words are the ones in the Lean files. The plan with every step is <a href="../../dag/plans/2026-12-30_wave_system.md">the wave system’s plan</a>, and the record is <a href="../../docs/record/networks-and-waves.md">networks and waves</a>.</p>
+  <div class="card"><table class="thm">__ROWS__</table></div>
+</section>
+'''
+
+SCRIPT = N.STORY_JS + r'''
+// the page of the surface's wave (scripts/surfacewaveview.py)
+const PI = Math.PI, GAMMA = __GAMMA__, B2K = [1 / 6, -1 / 30, 1 / 42, -1 / 30, 5 / 66, -691 / 2730, 7 / 6, -3617 / 510, 43867 / 798, -174611 / 330];
+const C = (a, b = 0) => [a, b], ad = (x, y) => [x[0] + y[0], x[1] + y[1]], sb = (x, y) => [x[0] - y[0], x[1] - y[1]], ml = (x, y) => [x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0]];
+const dv = (x, y) => { const d = y[0] * y[0] + y[1] * y[1]; return [(x[0] * y[0] + x[1] * y[1]) / d, (x[1] * y[0] - x[0] * y[1]) / d]; }, sc = (x, k) => [x[0] * k, x[1] * k];
+const cex = x => { const e = Math.exp(x[0]); return [e * Math.cos(x[1]), e * Math.sin(x[1])]; }, clg = x => [Math.log(Math.hypot(x[0], x[1])), Math.atan2(x[1], x[0])], ab = x => Math.hypot(x[0], x[1]), cj = x => [x[0], -x[1]];
+const npow = (n, s) => cex(sc(s, -Math.log(n)));            // n^{-s}
+function zeta(s, n = 40){ let z = C(0); for (let k = 1; k < n; k++) z = ad(z, npow(k, s));
+  z = ad(z, dv(npow(n, sb(s, C(1))), sb(s, C(1)))); z = ad(z, sc(npow(n, s), .5));
+  let poch = s, np = npow(n, ad(s, C(1))), fact = 2; B2K.forEach((b, i) => { const k = i + 1; z = ad(z, sc(ml(poch, np), b / fact)); poch = ml(poch, ml(ad(s, C(2 * k - 1)), ad(s, C(2 * k)))); np = sc(np, 1 / (n * n)); fact *= (2 * k + 1) * (2 * k + 2); }); return z; }
+function lgam(z){ const w = ad(z, C(8)); let r = sb(ml(sb(w, C(.5)), clg(w)), w); r = ad(r, C(.5 * Math.log(2 * PI)));
+  for (let k = 1; k <= 6; k++){ let wp = C(1); for (let j = 0; j < 2 * k - 1; j++) wp = ml(wp, w); r = ad(r, sc(dv(C(1), wp), B2K[k - 1] / ((2 * k) * (2 * k - 1)))); }
+  for (let k = 0; k < 8; k++) r = sb(r, clg(ad(z, C(k)))); return r; }
+// φ(½ + it) = conj Λ(1 + 2it)/Λ(1 + 2it) = e^{iθ}, θ = 2t log π − 2 Im log Γ(½ + it) − 2 arg ζ(1 + 2it); arg ζ unwound along t from t → 0+, where it is −π/2
+const argZ = (() => { let last = -PI / 2, tl = 0; return t => { if (t < tl) { last = -PI / 2; tl = 0; } const a = Math.atan2(...(z => [z[1], z[0]])(zeta(C(1, 2 * t)))); let d = a - last; d -= 2 * PI * Math.round(d / (2 * PI)); last += d; tl = t; return last; }; })();
+function thetaAt(ts){ return ts.map(t => t === 0 ? PI : 2 * t * Math.log(PI) - 2 * lgam(C(.5, t))[1] - 2 * argZ(t)); }   // ts increasing from 0
+const phiHalf = t => { if (Math.abs(t) < 1e-12) return C(-1); const w = C(1, 2 * Math.abs(t)), lam = ml(cex(ad(sc(w, -.5 * Math.log(PI)), lgam(sc(w, .5)))), zeta(w)), p = dv(cj(lam), lam); return t > 0 ? p : cj(p); };
+// Serre's ray over 𝔽_q: (q − z²)/(1 − q z²), z = q^{−it}; its phase unwound, π at t = 0
+const rayPhi = (q, t) => { const z2 = cex(C(0, -2 * t * Math.log(q))); return dv(sb(C(q), z2), sb(C(1), sc(z2, q))); };
+
+// ---------- the echo of a pulse: scat = 𝓕⁻¹ φ(½ + i·) 𝓕 on a grid, one discrete Fourier sum each way (outRep_inData, scat_transl) ----------
+const NG = 768, UL = 24, du = 2 * UL / NG, UG = Array.from({length: NG}, (_, n) => -UL + n * du), TG = Array.from({length: NG}, (_, k) => 2 * PI * (k - NG / 2) / (NG * du));
+const PHG = TG.map(t => phiHalf(t)), CSc = new Float64Array(NG * NG), CSs = new Float64Array(NG * NG);
+for (let k = 0; k < NG; k++) for (let n = 0; n < NG; n++){ const a = TG[k] * UG[n]; CSc[k * NG + n] = Math.cos(a); CSs[k * NG + n] = Math.sin(a); }
+let ECHO = null;
+function echo(w){ const g = UG.map(u => Math.exp(-(u * u) / (2 * w * w))), c0 = du / Math.sqrt(2 * PI), dt = 2 * PI / (NG * du), c1 = dt / Math.sqrt(2 * PI);
+  const Gr = new Float64Array(NG), Gi = new Float64Array(NG), Hr = new Float64Array(NG), Hi = new Float64Array(NG);
+  for (let k = 0; k < NG; k++){ let a = 0, b = 0; for (let n = 0; n < NG; n++){ a += g[n] * CSc[k * NG + n]; b += g[n] * CSs[k * NG + n]; } Gr[k] = a * c0; Gi[k] = b * c0;   // G(t) = (2π)^{-½} ∫ g e^{iut} du
+    const [pr, pi] = PHG[k]; Hr[k] = pr * Gr[k] - pi * Gi[k]; Hi[k] = pr * Gi[k] + pi * Gr[k]; }
+  const out = UG.map((u, n) => { let a = 0, b = 0; for (let k = 0; k < NG; k++){ const c = CSc[k * NG + n], si = CSs[k * NG + n]; a += Hr[k] * c + Hi[k] * si; b += Hi[k] * c - Hr[k] * si; } return [a * c1, b * c1]; });   // (2π)^{-½} ∫ φG e^{-iut} dt
+  let e0 = 0, e1 = 0, eG = 0; for (let n = 0; n < NG; n++){ e0 += g[n] * g[n] * du; e1 += (out[n][0] ** 2 + out[n][1] ** 2) * du; eG += (Gr[n] ** 2 + Gi[n] ** 2) * dt; }
+  return {g, out, e0, e1, eG, m: Math.max(...out.map(ab))}; }
+function drawEcho(){ const tau = +$('et').value / 10, w = +$('ew').value / 100; $('etv').textContent = num(tau, 1); $('ewv').textContent = num(w, 2);
+  if (!ECHO || ECHO.w !== w){ ECHO = echo(w); ECHO.w = w; }
+  const W0 = 860, H0 = 300, L = 54, R = 12, X0 = -10, X1 = 14, sx = u => L + (u - X0) / (X1 - X0) * (W0 - L - R), sy0 = v => 70 - v * 55, sy1 = v => 220 - v / ECHO.m * 55;
+  const pick = (arr, f) => UG.map((u, n) => [u + tau, f(arr[n])]).filter(p => p[0] >= X0 && p[0] <= X1);
+  let s = `<line x1="${L}" x2="${W0 - R}" y1="70" y2="70" stroke="var(--line)"/><line x1="${L}" x2="${W0 - R}" y1="220" y2="220" stroke="var(--line)"/>`;
+  s += txt(4, 74, 'in') + txt(4, 224, 'out');
+  s += txt(W0 - 150, 276, 'position on the line');
+  for (let u = -10; u <= 14; u += 2) s += `<line x1="${sx(u).toFixed(1)}" x2="${sx(u).toFixed(1)}" y1="282" y2="287" stroke="var(--muted)"/>` + txt(sx(u) - 6, 299, num(u, 0));
+  const band = (pts, sy) => 'M' + pts.map(p => sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join('L') + 'L' + pts.slice().reverse().map(p => sx(p[0]).toFixed(1) + ',' + sy(-p[1]).toFixed(1)).join('L') + 'Z';
+  const gi = pick(ECHO.g, x => x), oa = pick(ECHO.out, x => ab(x)), or = pick(ECHO.out, x => x[0]);
+  s += `<path d="${band(gi, sy0)}" fill="var(--line)" opacity=".7"/><path d="${line(gi, sx, sy0)}" fill="none" stroke="var(--s1)" stroke-width="1.8"/>`;
+  s += `<path d="${band(oa, sy1)}" fill="var(--line)" opacity=".7"/><path d="${line(or, sx, sy1)}" fill="none" stroke="var(--s1)" stroke-width="1.5"/>`;
+  svg('c-echo', W0, H0, 'a pulse before and after the echo', s);
+  kv('ekv', [['energy of the pulse in', num(ECHO.e0, 9)], ['energy of what goes out', num(ECHO.e1, 9)], ['energy in the pitches, ∫|𝓕g|²', num(ECHO.eG, 9)], ['tallest point, in and out', `1 and ${num(ECHO.m, 3)}`], ['pitches used', `|t| ≤ ${num(TG[NG - 1], 1)}, ${NG} of them`]]);
+  $('c-echo').dataset.ok = Math.abs(ECHO.e0 - ECHO.e1) < 1e-9 * ECHO.e0 && Math.abs(ECHO.e0 - ECHO.eG) < 1e-9 * ECHO.e0 && PHG.every(p => Math.abs(ab(p) - 1) < 1e-9); }
+$('et').oninput = drawEcho; $('ew').oninput = drawEcho; drawEcho();
+
+// ---------- the phase of the echo, unwound, beside Serre's ray over 𝔽₂ (two_echoes, ray_zeta) ----------
+{ const T1 = 30, ts = Array.from({length: 601}, (_, i) => i * T1 / 600), th = thetaAt(ts);
+  let last = PI; const thq = ts.map(t => { const p = rayPhi(2, t), a = Math.atan2(p[1], p[0]); let d = a - last; d -= 2 * PI * Math.round(d / (2 * PI)); last += d; return last; });
+  const lo = Math.min(...th, ...thq) - 4, hi = Math.max(...th, ...thq) + 6, W0 = 560, H0 = 300, L = 46, sx = t => L + t / T1 * (W0 - L - 10), sy = v => 12 + (hi - v) / (hi - lo) * (H0 - 40);
+  let s = '';
+  for (let v = Math.ceil(lo / 20) * 20; v <= hi; v += 20) s += `<line x1="${L}" x2="${W0 - 10}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" stroke="var(--line)"/>` + txt(4, sy(v) + 4, num(v, 0));
+  for (let t = 0; t <= T1; t += 5) s += txt(sx(t) - 5, H0 - 8, num(t, 0));
+  s += `<path d="${line(ts.map((t, i) => [t, thq[i]]), sx, sy)}" fill="none" stroke="var(--s2)" stroke-width="1.8"/><path d="${line(ts.map((t, i) => [t, th[i]]), sx, sy)}" fill="none" stroke="var(--s1)" stroke-width="2"/>`;
+  s += txt(sx(T1) - 140, sy(thq[600]) + 22, 'Serre’s ray over 𝔽₂', 'fill="var(--s2)"') + txt(sx(T1) - 140, sy(th[600]) - 10, 'the modular surface', 'fill="var(--s1)"');
+  svg('c-phase', W0, H0, 'the phase of the echo against t', s);
+  const per = PI / Math.log(2), rep = ts.filter(t => t + per <= T1).every(t => { const a = rayPhi(2, t), b = rayPhi(2, t + per); return ab(sb(a, b)) < 1e-9; });
+  const p0 = phiHalf(1e-5), q0 = rayPhi(2, 0), z2 = zeta(C(2)), unit = ts.every(t => Math.abs(ab(phiHalf(t)) - 1) < 1e-9 && Math.abs(ab(rayPhi(2, t)) - 1) < 1e-12);
+  const agree = ts.every((t, i) => i === 0 || ab(sb(phiHalf(t), cex(C(0, th[i])))) < 1e-7);
+  $('c-phase').dataset.ok = ab(sb(p0, C(-1))) < 1e-3 && ab(sb(q0, C(-1))) < 1e-12 && Math.abs(z2[0] - PI * PI / 6) < 1e-10 && unit && rep && agree;
+  const drawCirc = () => { const t = +$('pt').value / 10, p = phiHalf(t), R0 = 80, cx = 110, cy = 100; $('ptv').textContent = num(t, 1);
+    let c = `<circle cx="${cx}" cy="${cy}" r="${R0}" fill="none" stroke="var(--line)"/><line x1="${cx - R0 - 8}" x2="${cx + R0 + 8}" y1="${cy}" y2="${cy}" stroke="var(--line)"/><line x1="${cx}" x2="${cx}" y1="${cy - R0 - 8}" y2="${cy + R0 + 8}" stroke="var(--line)"/>`;
+    c += txt(cx - R0 - 22, cy + 4, '−1') + txt(cx + R0 + 4, cy + 4, '1');
+    c += `<line x1="${cx}" y1="${cy}" x2="${(cx + R0 * p[0]).toFixed(1)}" y2="${(cy - R0 * p[1]).toFixed(1)}" stroke="var(--s1)" stroke-width="1.5"/><circle cx="${(cx + R0 * p[0]).toFixed(1)}" cy="${(cy - R0 * p[1]).toFixed(1)}" r="6" fill="var(--s1)"/>`;
+    const q = rayPhi(2, t); c += `<circle cx="${(cx + R0 * q[0]).toFixed(1)}" cy="${(cy - R0 * q[1]).toFixed(1)}" r="4.5" fill="var(--s2)"/>`;
+    c += txt(8, 196, `|φ| = ${num(ab(p), 9)}`); svg('c-circ', 220, 205, 'the echo on the unit circle', c); };
+  $('pt').oninput = drawCirc; drawCirc(); }
+
+// ---------- the poles of φ left of the line, at half the zeros of ζ (res_quarter), each zero checked ----------
+{ const W0 = 860, H0 = 330, L = 50, sx = x => L + x / 1.15 * (W0 - L - 20), sy = y => H0 - 26 - y / 26 * (H0 - 46);
+  const chk = GAMMA.map(g => ab(zeta(C(.5, g))));
+  let s = `<line x1="${sx(0)}" x2="${sx(1.15)}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--muted)"/><line x1="${sx(0)}" x2="${sx(0)}" y1="${sy(0)}" y2="${sy(26)}" stroke="var(--muted)"/>`;
+  [0, .25, .5, 1].forEach(x => s += txt(sx(x) - 8, H0 - 8, x === .25 ? '¼' : x === .5 ? '½' : num(x, 0)));
+  for (let y = 5; y <= 25; y += 5) s += txt(18, sy(y) + 4, num(y, 0));
+  s += `<line x1="${sx(.5)}" x2="${sx(.5)}" y1="${sy(0)}" y2="${sy(26)}" stroke="var(--s1)" stroke-width="3" opacity=".6"/>` + txt(sx(.5) + 6, sy(25), 'Re s = ½: the continuous sound, |φ| = 1', 'fill="var(--s1)"');
+  s += `<line x1="${sx(.25)}" x2="${sx(.25)}" y1="${sy(0)}" y2="${sy(26)}" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+  s += `<circle cx="${sx(1)}" cy="${sy(0)}" r="6" fill="none" stroke="var(--ink)" stroke-width="2"/>` + txt(sx(1) - 120, sy(0) - 12, 's = 1: the constant wave, residue 3/π');
+  GAMMA.forEach((g, i) => s += `<circle class="rz" data-i="${i}" cx="${sx(.25)}" cy="${sy(g / 2).toFixed(1)}" r="6" fill="var(--neg,#e34948)"/>`);
+  svg('c-res', W0, H0, 'the poles of the echo at half the zeros of zeta', s);
+  document.querySelectorAll('#c-res .rz').forEach(el => el.onmouseenter = () => { const i = +el.dataset.i; $('ressay').textContent = `s = ¼ + ${num(GAMMA[i] / 2, 6)}i, half of the zero ½ + ${num(GAMMA[i], 6)}i of ζ; there |ζ| = ${chk[i].toExponential(1)} in this page`; });
+  $('ressay').textContent = `The largest |ζ(½ + iγ)| over the ten points, computed here: ${Math.max(...chk).toExponential(1)}.`;
+  $('c-res').dataset.ok = chk.every(x => x < 1e-6); }
+'''
+
+
+def main():
+    need(W + D + 'ContinuousSpectrum.lean', '((1 / 4 + t ^ 2 : ℝ) : ℂ) * U (TrackE1.QcL P) t')
+    need(W + D + 'TrackF2/TransRep.lean', 'transRep (wave τ x) = transl τ (transRep x)', 'outRep x = scat (inRep x)')
+    need(W + D + 'TrackF2/Incoming.lean', 'outRep (inData P) = scat (I • (kapRS (velP P)).toLp 2 volume)')
+    need(W + D + 'TrackD2/PhiStrip.lean', '‖phiT (1 / 2 + t * I)‖ = 1')
+    need(W + 'Dec30/OpenEnd/Ray.lean', 'rayPhi q s = q * zetaFq q (2 * s - 1) / zetaFq q (2 * s)')
+    need(W + 'Dec30/LatticeHP/LatticeGenerator.lean', 'r.1.re = 1 / 4', 'Complex.exp ((r.1 - 1 / 2) * t)')
+    # the numbers the page draws, checked here apart from its script
+    assert abs(zeta(2) - math.pi ** 2 / 6) < 1e-10 and abs(zeta(4) - math.pi ** 4 / 90) < 1e-10
+    for g in GAMMA:
+        assert abs(zeta(.5 + 1j * g)) < 1e-6, g
+    assert abs(phi_half(1e-5) + 1) < 1e-3 and all(abs(abs(phi_half(t)) - 1) < 1e-9 for t in (.3, 1, 7.5, 20, 60))
+    q = 2
+    ray = lambda t: (q - q ** (-2j * t)) / (1 - q * q ** (-2j * t))
+    assert abs(ray(0) + 1) < 1e-12 and abs(ray(3.1) - ray(3.1 + math.pi / math.log(q))) < 1e-12 and abs(abs(ray(1.7)) - 1) < 1e-12
+    N.build('surfacewave', 'The wave on the modular surface', CITED, BODY, SCRIPT.replace('__GAMMA__', repr(GAMMA)),
+            [('top-s', 'The echo'), ('pieces-s', 'Three pieces'), ('wave-s', 'The wave'), ('shift-s', 'A shift'), ('phase-s', 'The phase'),
+             ('zeros-s', 'The zeros'), ('open-s', 'Still open'), ('thm-s', 'The theorems')], {})
+
+
+if __name__ == '__main__':
+    main()

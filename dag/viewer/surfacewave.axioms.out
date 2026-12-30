@@ -1,0 +1,56 @@
+-- module Vendor/Whole/Dec30/LatticeHP/LatticeGenerator.lean 4502d59fa7d0cbcf
+-- module Vendor/Whole/Dec30/OpenEnd/Ray.lean 80c7bd3ad1074f51
+-- module Vendor/Whole/Dec30/WaveSystem/ContinuousSpectrum.lean 58703059ebfc7a1e
+-- module Vendor/Whole/Dec30/WaveSystem/EisensteinLine.lean aa8876c7facb115d
+-- module Vendor/Whole/Dec30/WaveSystem/HalfPoint.lean c5c6b15aa044c40d
+-- module Vendor/Whole/Dec30/WaveSystem/PhiBound.lean 54f3bbe76d526b7c
+-- module Vendor/Whole/Dec30/WaveSystem/Plancherel.lean c810c30c6766bffd
+-- module Vendor/Whole/Dec30/WaveSystem/TrackA/ConstantTerm.lean 9cfc9031d809341a
+-- module Vendor/Whole/Dec30/WaveSystem/TrackB/Cusp.lean 40ea61c6ba168c15
+-- module Vendor/Whole/Dec30/WaveSystem/TrackC2/Realisation.lean d141ba4ef9870137
+-- module Vendor/Whole/Dec30/WaveSystem/TrackD2/PhiStrip.lean 40a5f9abb7fb0efb
+-- module Vendor/Whole/Dec30/WaveSystem/TrackE1/Constants.lean 0241db537078afc5
+-- module Vendor/Whole/Dec30/WaveSystem/TrackE1/Decomp.lean 57e88b538878a5e7
+-- module Vendor/Whole/Dec30/WaveSystem/TrackE1/Range.lean 444629f750575293
+-- module Vendor/Whole/Dec30/WaveSystem/TrackE2/Transform.lean a4ceb6fdeb40908e
+-- module Vendor/Whole/Dec30/WaveSystem/TrackF1/Energy.lean 711b8fa32e711f17
+-- module Vendor/Whole/Dec30/WaveSystem/TrackF1/HalfWave.lean ae94a0b6a9766a2e
+-- module Vendor/Whole/Dec30/WaveSystem/TrackF1/Shift.lean 1ac2e2b8f143ef9e
+-- module Vendor/Whole/Dec30/WaveSystem/TrackF1/WaveEq.lean cd646c647ef511f2
+-- module Vendor/Whole/Dec30/WaveSystem/TrackF2/Automorphic.lean 050c1d5a3cb1181d
+-- module Vendor/Whole/Dec30/WaveSystem/TrackF2/Incoming.lean db55afdb6cc0ac50
+-- module Vendor/Whole/Dec30/WaveSystem/TrackF2/Outgoing.lean 69503e306b74b764
+-- module Vendor/Whole/Dec30/WaveSystem/TrackF2/TransRep.lean 9fef6d7927d5f174
+'RH.WaveSystem.TrackA.integral_eisStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.eisCont_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.lap1_eisStar_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.norm_phi_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackD2.norm_phiT_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackD2.phi_mul_sub_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackC2.maassSelbergRealisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.plancherel_pseis_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackE1.oneH_mem_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackE1.decomp_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackE1.range_eisTransform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.continuous_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackE2.inner_lap_ge_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF1.kappa_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF1.halfWave_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF1.continuous_halfWave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF1.dAlembert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF1.wave_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF1.energy_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF2.transRep_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF2.scat_transl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF2.norm_sq_energyData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF2.inRep_inData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF2.outRep_inData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF2.inRep_mem_Dm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF2.outRep_outData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackF2.outRep_mem_Dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ray_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.two_echoes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LatticeGenerator.res_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LatticeGenerator.lp_eigenmode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LatticeGenerator.lp_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackB.cuspLP_modularSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
