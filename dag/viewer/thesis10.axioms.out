@@ -8,16 +8,17 @@
 -- module Vendor/Whole/Dec28/GhostField/GhostField.lean f958b0bb5091bdc1
 -- module Vendor/Whole/Dec29/SpinSlip/SpinSlip.lean f3ff944726e2a696
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/HeckeGalois.lean 3a124d6c6571243c
--- module Vendor/Whole/Dec30/ThesisDirac/BondMass.lean e3ee9d78b4389aa2
--- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean 84d9a461420afd34
--- module Vendor/Whole/Dec30/ThesisDirac/CurvatureMass.lean 0f69ffb95a14ba40
--- module Vendor/Whole/Dec30/ThesisDirac/EvenWaves.lean a55673225ca09e95
--- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 9db5c385972fb9fa
--- module Vendor/Whole/Dec30/ThesisDirac/FccField.lean 63e01b4ad377671b
--- module Vendor/Whole/Dec30/ThesisDirac/FccLinks.lean f36ac33eb26a5279
--- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean acedfec62c5fb6de
--- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean fcf867563e60f6bb
--- module Vendor/Whole/Dec30/ThesisDirac/RestClock.lean d1ec080108445cbb
+-- module Vendor/Whole/Dec30/ThesisDirac/BondMass.lean 4ca5d78e6c8b4bb0
+-- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean d405928673ef793e
+-- module Vendor/Whole/Dec30/ThesisDirac/CurvatureMass.lean 823dd2b8dfeaf8a9
+-- module Vendor/Whole/Dec30/ThesisDirac/EvenWaves.lean 3dd3d2ad2d253151
+-- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean a11969bea87535e2
+-- module Vendor/Whole/Dec30/ThesisDirac/FccField.lean b04fab78b184bd1f
+-- module Vendor/Whole/Dec30/ThesisDirac/FccLinks.lean 92625d6da4e4a3fa
+-- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean 14f4863d45c6753d
+-- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean 0426d72dfab5fbf4
+-- module Vendor/Whole/Dec30/ThesisDirac/HandsStay.lean 9d83dc86d19fef29
+-- module Vendor/Whole/Dec30/ThesisDirac/RestClock.lean 9d976a4d7db30fe3
 -- module Vendor/Whole/Dec30/TwinLink/NormPi.lean 02ec12f12994e492
 -- module Vendor/Whole/Nov17/YmGapNewer/LinkHolonomy.lean 2b06f2f173809cd3
 'RH.ThesisDirac.gold_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -109,6 +110,18 @@
 'RH.ThesisDirac.ricci_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.ricci_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.walk_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.energies_for' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.massFor_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.step_gold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.weights_keep_hands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.hands_stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.lattice_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.following_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.right_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.curvature3_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.curvature3_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.flows_disagree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.agree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -148,4 +161,4 @@
 'RH.GhostField.phi4_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.T4_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.norm_three_add_phi_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 16462 MB, largest Lean process 10386 MB, 10 s compiling, done
+memguard: lowest available 8990 MB, largest Lean process 10399 MB, 15 s compiling, done
