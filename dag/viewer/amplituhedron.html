@@ -307,6 +307,9 @@ input[type=range]{accent-color:var(--s1)}
 <section id="sha-s">
   <h2>The two shadows of the seed</h2>
   <p class="lede">This shape is a shadow. The cubic seed's shadows along (100) and (111) are the square and the hexagonal lattices. Their shells factor over primes, and the seed's do not (<a class="mono" href="../../Vendor/Whole/Dec26/TwinNode/SeedShells.lean">cube_breaks</a>, <a class="mono" href="../../Vendor/Whole/Dec26/TwinNode/SeedShells.lean">square_keeps</a>, <a class="mono" href="../../Vendor/Whole/Dec26/TwinNode/SeedShells.lean">hex_keeps</a>). Each shadow carries its own cells. On the square they have two colours: a coordinate even or odd, the throat's cells above. On the hexagon they have three: the colours of an A₂ layer.</p>
+  <div class="controls"><button class="btn on" id="sv1" type="button">look down (100)</button><button class="btn" id="sv3" type="button">look down (111)</button><button class="btn" id="sv0" type="button">a generic direction</button></div>
+  <div class="two"><div class="chart"><div id="seedc" style="touch-action:none;cursor:grab;user-select:none"></div><div class="cap" id="seedcap">The cubic seed, 5 × 5 × 5 points, coloured by the cells of the shadow it casts. It turns to the direction chosen; drag to turn it yourself.</div></div><div class="chart"><div id="shadc"></div><div class="cap" id="shadcap"></div></div></div>
+  <div class="card" style="overflow-x:auto"><table class="n" id="shellt"></table></div>
   <p class="lede">On both, the modular flip t ↦ 1/t is the Fourier transform of ℤ/q, with q the number of colours (<a class="mono" href="../../Vendor/Whole/Dec29/ThroatLattice/TwoShadows.lean">fourier_two</a>, <a class="mono" href="../../Vendor/Whole/Dec29/ThroatLattice/TwoShadows.lean">fourier_three</a>, <a class="mono" href="../../Vendor/Whole/Dec29/ThroatLattice/TwoShadows.lean">two_shadows</a>). On the hexagon this was proved first, from Poisson summation along and across the rows of a layer (<a class="mono" href="../../Vendor/Whole/Dec25/AbcStacking/ColourFlip.lean">flip_zero</a>, <a class="mono" href="../../Vendor/Whole/Dec25/AbcStacking/ColourFlip.lean">flip_one</a>). So the odds r of a colour against none go to (1 − r)/(1 + (q − 1)r): (1 − r)/(1 + r) on the square (<a class="mono" href="../../Vendor/Whole/Dec29/ThroatLattice/ThroatDuality.lean">kramers_wannier</a>) and (1 − r)/(1 + 2r) on the hexagon (<a class="mono" href="../../Vendor/Whole/Dec25/AbcStacking/ColourFlip.lean">ratio_flip</a>). For every q > 1, the odds that equal their image are exactly 1/(1 + √q) (<a class="mono" href="../../Vendor/Whole/Dec29/ThroatLattice/TwoShadows.lean">potts_fixed</a>): √2 − 1 on the square (<a class="mono" href="../../Vendor/Whole/Dec29/ThroatLattice/ThroatDuality.lean">self_dual_odds</a>) and (√3 − 1)/2 on the hexagon (<a class="mono" href="../../Vendor/Whole/Dec25/AbcStacking/ColourFlip.lean">balanced_share</a>). 1 + √q is the self-dual point of the q-state Potts model, Ising at q = 2, so the two shadows are the Potts family at q = 2 and 3. Each shadow also brings its own arithmetic: the prime gases in its shells, and the codes the flip does not see, E₈'s and Golay's on the square and the tetracode and the ternary Golay code on the hexagon.</p>
   <div class="controls"><label for="st">width t</label> <input id="st" type="range" min="-2" max="2" step="0.01" value="-0.4"> <span id="stv" class="mono"></span></div>
   <div class="two"><div class="chart"><div id="shac"></div><div class="key"><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s1)"/></svg>square, q = 2: (1 − r)/(1 + r)</span><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s2)"/></svg>hexagon, q = 3: (1 − r)/(1 + 2r)</span></div><div class="cap">Horizontal: the odds at t. Vertical: at 1/t. The dashed diagonal meets each curve at 1/(1 + √q); the large dots are the two shadows' odds at the chosen width</div></div><div class="card" id="shaf"></div></div>
@@ -598,7 +601,50 @@ function drawSha(){ const lt = +$('st').value, t = Math.exp(lt); $('stv').textCo
   $('shaf').dataset.ok = ok; $('shaf').innerHTML = `<div class="kv"><span>width t, and 1/t</span><b class="mono">${f(t)}, ${f(1 / t)}</b><span>square: odds at t, at 1/t</span><b class="mono">${f(r2)}, ${f(r2d)}</b><span>square: (1 − r)/(1 + r)</span><b>${f(m2)}</b><span>hexagon: odds at t, at 1/t</span><b class="mono">${f(r3)}, ${f(r3d)}</b><span>hexagon: (1 − r)/(1 + 2r)</span><b>${f(m3)}</b><span>fixed points 1/(1 + √q)</span><b class="mono">${f(fp2)}, ${f(fp3)}</b><span>both flips, and a colour equal to its anticolour</span><b>${ok ? 'hold here' : 'no'}</b></div>`;
 }
 $('st').addEventListener('input', drawSha);
-drawCode(); drawGlue(); drawDef(); drawThr(); drawDual(); drawFab(); drawSha(); drawPar();
+// ---- the seed and its shadows (SeedShells): ℤ³ looked at down (100) is the square lattice, down (111) the triangular; the colours are constant on each line of sight
+const SEEDP = []; for (let x = -2; x <= 2; x++) for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) SEEDP.push([x, y, z]);
+const nrm3 = v => { const l = Math.hypot(v[0], v[1], v[2]); return v.map(c => c / l); }, dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const SVIEWS = {1: {v: [1, 0, 0], e: [0, 1, 0]}, 3: {v: nrm3([1, 1, 1]), e: nrm3([1, -1, 0])}, 0: {v: nrm3([0.86, 0.38, 0.34]), e: nrm3([-0.4, 0.92, 0])}};
+const SCOL = ['var(--s1)', 'var(--s2)', 'var(--s3)'];
+let SV = {v: SVIEWS[0].v.slice(), e: SVIEWS[0].e.slice()}, SMODE = 1, STGT = 1;
+const cell3 = (p, m) => m === 3 ? ((p[0] + p[1] + p[2]) % 3 + 3) % 3 : ((p[1] + p[2]) % 2 + 2) % 2;
+const frame = st => { const v = nrm3(st.v); let e = st.e.map((c, i) => c - dot3(st.e, v) * v[i]); e = nrm3(e); return [v, e, cross3(v, e)]; };
+function drawSeed(){ const [v, e1, e2] = frame(SV), W = 330, H = 330, c = 165, k = 34, m = STGT === 0 ? SMODE : STGT;
+  const pts = SEEDP.map(p => ({p, X: c + k * dot3(p, e1), Y: c - k * dot3(p, e2), d: dot3(p, v)})).sort((a, b) => a.d - b.d);
+  const edges = []; const C = [-2.4, 2.4]; for (const a of C) for (const b of C){ edges.push([[-2.4, a, b], [2.4, a, b]], [[a, -2.4, b], [a, 2.4, b]], [[a, b, -2.4], [a, b, 2.4]]); }
+  const P2 = q => [c + k * dot3(q, e1), c - k * dot3(q, e2)];
+  $('seedc').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="the cubic seed">${edges.map(([a, b]) => { const [x1, y1] = P2(a), [x2, y2] = P2(b); return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" opacity=".18"/>`; }).join('')}${pts.map(q => `<circle cx="${q.X.toFixed(1)}" cy="${q.Y.toFixed(1)}" r="${(5.2 + 0.55 * q.d).toFixed(2)}" fill="${SCOL[cell3(q.p, m)]}" stroke="var(--panel)" stroke-width="1" opacity="${(0.55 + 0.11 * (q.d + 3.5)).toFixed(2)}"/>`).join('')}</svg>`;
+}
+function drawShadow(){ const W = 330, H = 330, c = 165, k = 34; let dots = [], cap = '';
+  if (STGT === 1){ for (let y = -4; y <= 4; y++) for (let z = -4; z <= 4; z++) dots.push({X: c + k * y, Y: c - k * z, col: ((y + z) % 2 + 2) % 2, inSeed: Math.abs(y) <= 2 && Math.abs(z) <= 2});
+    cap = 'Looking down (100): the square lattice. Two colours, the parity of y + z, the same all along each line of sight; in one dimension they are the throat\'s even and odd cells. The brighter points are the shadow of the 5 × 5 × 5 block.'; }
+  else if (STGT === 3){ const e1 = nrm3([1, -1, 0]), e2 = nrm3([1, 1, -2]), seen = new Set(SEEDP.map(p => { const h = ((p[0] + p[1] + p[2]) % 3 + 3) % 3, t = (p[0] + p[1] + p[2] - h) / 3; return [p[0] - t, p[1] - t, p[2] - t].join(); }));
+    for (let h = 0; h < 3; h++) for (let x = -7; x <= 7; x++) for (let y = -7; y <= 7; y++){ const p = [x, y, h - x - y], X = dot3(p, e1), Y = dot3(p, e2); if (Math.hypot(X, Y) <= 4.6) dots.push({X: c + k * X, Y: c - k * Y, col: h, inSeed: seen.has(p.join())}); }
+    cap = 'Looking down (111): the triangular lattice. Three colours, the (111) layer x + y + z mod 3, the same all along each line of sight: the colours of an A₂ layer, three cosets. The brighter points are the shadow of the block.'; }
+  else { const [v, e1, e2] = frame(SVIEWS[0]); dots = SEEDP.map(p => ({X: c + k * dot3(p, e1), Y: c - k * dot3(p, e2), col: cell3(p, SMODE), inSeed: true}));
+    cap = 'A generic direction: the 125 points fall on 125 different places. Grown, the shadow fills the plane; it is a lattice only down a lattice direction.'; }
+  $('shadc').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="the shadow">${dots.map(d => `<circle cx="${d.X.toFixed(1)}" cy="${d.Y.toFixed(1)}" r="${STGT === 0 ? 4 : 7}" fill="${SCOL[d.col]}" opacity="${d.inSeed ? 1 : 0.28}"/>`).join('')}</svg>`;
+  $('shadcap').textContent = cap;
+  ['sv1', 'sv3', 'sv0'].forEach((id, i) => $(id).classList.toggle('on', STGT === [1, 3, 0][i]));
+}
+function turnSeed(t){ STGT = t; if (t !== 0) SMODE = t; const a = {v: SV.v.slice(), e: SV.e.slice()}, b = SVIEWS[t], t0 = performance.now();
+  const step = now => { const u = Math.min(1, (now - t0) / 900), w = u * u * (3 - 2 * u); SV = {v: a.v.map((x, i) => x + (b.v[i] - x) * w), e: a.e.map((x, i) => x + (b.e[i] - x) * w)}; drawSeed(); if (u < 1) requestAnimationFrame(step); };
+  drawShadow(); requestAnimationFrame(step); }
+$('sv1').addEventListener('click', () => turnSeed(1)); $('sv3').addEventListener('click', () => turnSeed(3)); $('sv0').addEventListener('click', () => turnSeed(0));
+{ let drag = null; const el = $('seedc');
+  el.addEventListener('pointerdown', ev => { drag = [ev.clientX, ev.clientY]; el.setPointerCapture(ev.pointerId); });
+  el.addEventListener('pointerup', () => { drag = null; }); el.addEventListener('pointercancel', () => { drag = null; });
+  el.addEventListener('pointermove', ev => { if (!drag) return; const dx = (ev.clientX - drag[0]) * 0.01, dy = (ev.clientY - drag[1]) * 0.01; drag = [ev.clientX, ev.clientY];
+    const [v, e1, e2] = frame(SV), rot = (x, ax, an) => { const cs = Math.cos(an), sn = Math.sin(an), d = dot3(x, ax), cr = cross3(ax, x); return x.map((xi, i) => xi * cs + cr[i] * sn + ax[i] * d * (1 - cs)); };
+    let nv = rot(rot(v, e2, -dx), e1, dy), ne = rot(rot(e1, e2, -dx), e1, dy); SV = {v: nv, e: ne}; if (STGT !== 0){ STGT = 0; drawShadow(); } drawSeed(); }); }
+{ const cnt = (dim, n, f) => { let r = 0, N = Math.ceil(Math.sqrt(n)) + 1; if (dim === 3){ for (let x = -N; x <= N; x++) for (let y = -N; y <= N; y++) for (let z = -N; z <= N; z++) if (x * x + y * y + z * z === n) r++; }
+    else for (let a = -N - 2; a <= N + 2; a++) for (let b = -N - 2; b <= N + 2; b++) if (f(a, b) === n) r++; return r; };
+  const cube = [1, 2, 3, 6].map(n => cnt(3, n)), sq = [1, 2, 5, 10].map(n => cnt(2, n, (a, b) => a * a + b * b)), hx = [1, 3, 4, 12].map(n => cnt(2, n, (a, b) => a * a + a * b + b * b));
+  const row = (nm, ns, r, pr, thm) => { const L = r[3] * r[0], R = r[1] * r[2]; return `<tr><td>${nm}</td><td class="mono">${ns.map((n, i) => `r(${n}) = ${r[i]}`).join(', ')}</td><td class="mono">r(${ns[3]}) r(${ns[0]}) = ${L}, r(${ns[1]}) r(${ns[2]}) = ${R}</td><td>${L === R ? 'factors over primes' : 'does not factor'}</td><td>${thm}</td></tr>`; };
+  $('shellt').innerHTML = '<tr><th>lattice</th><th>shells</th><th>the product at ' + '6 = 2·3, 10 = 2·5, 12 = 3·4' + '</th><th></th><th>in the Lean</th></tr>' + row('the seed ℤ³', [1, 2, 3, 6], cube, 0, '<a class="mono" href="../../Vendor/Whole/Dec26/TwinNode/SeedShells.lean">cube_breaks</a>') + row('square shadow, down (100)', [1, 2, 5, 10], sq, 0, '<a class="mono" href="../../Vendor/Whole/Dec26/TwinNode/SeedShells.lean">square_keeps</a>') + row('hexagonal shadow, down (111)', [1, 3, 4, 12], hx, 0, '<a class="mono" href="../../Vendor/Whole/Dec26/TwinNode/SeedShells.lean">hex_keeps</a>');
+  $('shellt').dataset.v = [cube, sq, hx].map(r => r.join(' ')).join(' | '); }
+drawCode(); drawGlue(); drawDef(); drawThr(); drawDual(); drawFab(); drawSeed(); setTimeout(() => turnSeed(1), 700); drawSha(); drawPar();
 
 </script>
 <script id="vnav-js">

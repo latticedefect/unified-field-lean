@@ -7166,6 +7166,12 @@ On the amplituhedron page, section "The two shadows" (Tom: "Add a two-shadows se
 maps `(1 − r)/(1 + r)` and `(1 − r)/(1 + 2r)` with their fixed points on the diagonal. A slider sets a width `t`; the square's odds `Qₒ/Qₑ` and the
 hexagon's `share₁/share₀` at `t` and `1/t` land on their curves. 131 theorems named.
 
+The shadows drawn (Tom: "Draw the shadows. Picture the cubic seed casting its square and hexagonal shadows, coloured by the cells"). A block of
+5 × 5 × 5 points of the seed turns to look down `(100)` or `(111)`. Beside it is the exact shadow: the square lattice in two colours, `y + z` mod 2,
+and the triangular lattice in three, the `(111)` layer `x + y + z` mod 3. Both colourings are constant along each line of sight. Down `(111)` the
+cube is a hexagon of three-coloured points. Below, the shell counts from `cube_breaks`, `square_keeps` and `hex_keeps`, recounted in the page:
+the seed's product at `6 = 2 · 3` breaks (`144 ≠ 96`), and the shadows' at `10 = 2 · 5` and `12 = 3 · 4` hold.
+
 ### 10.342 The 29th: three speculative plays on Collatz
 
 Tom: "make a few speculative lean plays". `Vendor/Whole/Dec29/CollatzWindow/Plays.lean` (5 theorems, standard axioms; join 355). Three named guesses, none proved: the gap's prime filters outrun the patterns (`FiltersOutrun` gives `2^K − 3^m ≤ K · C(K, m)` on any cycle, which fails on every allowed charge for `2966 ≤ m < 3200` at stdout); every frozen start falls off the light cone (`FrozenDips` gives the conjecture); the amplituhedron's parity keeps closing words closing (`parity_play`).
