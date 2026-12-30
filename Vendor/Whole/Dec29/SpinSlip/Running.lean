@@ -3,7 +3,7 @@ import Vendor.Whole.Dec29.SpinSlip.PhotonCount
 /-!
 # The running of `α` is fixed by the light a kick gives off and by one speed
 
-**Status: speculative and exploratory** as far as `α` goes (Tom, 2026-12-29, on all the `α` work). The theorems are proved mathematics; the loop that makes `α` run and the value of `α` at rest are put in.
+**Status: speculative and exploratory** as far as `α` goes (Tom, 2026-12-29, on all the `α` work). The theorems are proved mathematics; the value of `α` at rest is put in. The loop that makes `α` run is taken here as the tree has it; it is proved from Dirac's matrices in `SeaRunning.lean`.
 
 Tom, 2026-12-29: "you're get a hint from the running of alpha", "and likely a relativisitic component will pop up".
 
@@ -21,7 +21,7 @@ pure: they do not see `α`, so the running is no more a source for its value tha
 **Triviality check.** `bend_speed` is the double angle of the hyperbolic cotangent, and `running_from_light` is `loop_eq` with the rapidity taken out by it. The two limits are of one-loop functions put in; `10` is `(1/3)/(1/30)` and `6` is `1/∫ x(1 − x)`.
 A caution on the physics: the coupling that runs with the kick is that of the light that delivers it. Soft light is given off with the strength at rest, so the running `α` is not put into `given` here.
 
-What is not here: a reason for the value at rest; the loop from the tree's own Dirac operator; the muon's, the tau's and the quarks' loops.
+What is not here: a reason for the value at rest; the muon's, the tau's and the quarks' loops.
 -/
 
 set_option autoImplicit false
