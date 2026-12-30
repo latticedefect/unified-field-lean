@@ -14223,3 +14223,24 @@ Tom: "put the shell corrections φ/Z_A^k into lean". Lean: `Vendor/Whole/Dec30/O
 **What it teaches.** The chain's loop expansion as shells weighted `1/Z_Aᵏ` is the generating function of closed rounds at `u = 1/Z_A`, and summed over all orders it is the logarithm of one determinant, the `det(1 − uT)` of Wilson's loops, the Kazakov–Migdal vacuum and the echo. The phase the chain names is exactly the golden step's closed rounds; its listed coefficients are a separate choice that does not follow it.
 
 **Triviality.** `phase_rounds` is `ihPow_cos` at `q = 1`; `rounds_log` is the series of `−log(1 − z)` at `z = √q u e^(iθ)`, real parts; `laplacian_symm` is a transpose. Not here: the chain's full `α⁻¹` with shells (no complete formula in the chain; its checker `verify_dc_particle_formulas.py` says so), the `g − 2` and muon numbers, and any step from a finite symmetric matrix to the zeros of `ζ`.
+
+## 495. The tree's other pairs are the pair of primes: the pair sum, the heat, de Bruijn's launched pair, the beam, the window and the vacuum's hole, 2026-12-30
+
+Tom, after join 492: "don't we have a bunch of pair stuff to do". Lean: `Vendor/Whole/Dec30/TwinLink/PairJoins.lean` (`RH.TwinLink`, 10 names added to `Axioms.lean`, all standard, no `sorry`; built under `scripts/memguard.sh`; commit 4ee356cb8).
+
+**What was there**, used by name. `RH.HeatRamanujan.pairSum`, `pairSum_sq_le_iff` (Nov19); the heat `sinh²((Re ρ − ½) log q)` of `RH.HeatStep` and `RH.BoundGivesHeat.pairWithin_iff`; de Bruijn's launched pair `RH.HeatPull.pair`, `pair_zeros_off`, `pair_landed` (Dec30); the beam's lock `RH.TrappedLight.beam_neighbours` (Dec29, `PairPrimes.lean`); the window's tilt `twin_first_term_tilt` (join 429, rung 1 only); the vacuum's hole `ErgoHecke.mass`, `spin` (Nov17). Searched over all of disk by `pair`, `twin`, `heckePair`, `pairSum`, `PairWithin`, `colPair`, `pairLog`; the rest (MetricCodes' complex pairs, DeuringEichler's column pairs, HeckeDimension's pair logs) are other objects.
+
+**What is here**, for `1 < p < q` at `σ = log p / log(pq)`.
+- **The pair sum.** `pair_is_pairSum`: `pairSum (pq) σ = p + q`; `pair_off_line`: outside Ramanujan's bound, `σ ≠ ½`.
+- **The heat.** `pair_heat_at_level`: `sinh²((σ − ½) log(pq)) = (q − p)²/(4pq)`; `rung_heat_at_level`: `r²/pq` at the rung `r`.
+- **De Bruijn's launched pair.** `pair_launch`: the exponents are `½ ∓ y`, `y = ½ − σ > 0`; in `HeatPull`'s coordinate they are the zeros `±iy` of `pair 0 y 0`, on the line from `t = y²/2`.
+- **The beam.** `beam_at_rung`: a beam's latitudes at `p ≤ q` differ in cosine by at most `|γ| · 2 arsinh((q − p)/(2√(pq)))`, the clock turn, and by `|γ|(q − p)/p`.
+- **The window.** `rung_first_term_tilt`: at a pair of level `N` the tilt is at most `v/(π√N)`, `twin_first_term_tilt` read at `K = √(N + 1)`.
+- **The vacuum.** `vacuum_is_pair_hole`: the hole of the step at `N` is the pair hole of `(1, N)`, horizons `1/2`, `N/2`. `three_holes_one_spin`: at the level `pq` the extremal hole, the pair's and the vacuum's share the spin `√(pq)/2`, the pair's mass strictly between.
+- **`pair_joins_chain`**: all of it at once.
+
+**What it teaches.** The pair of primes was already in the tree five times under other names, and the rung moves all five. As the pair sum of a zero, it is a zero off the line with heat `r²/pq` at its own level. As de Bruijn's launched pair, it would land on the line in time `y²/2`. As a beam's two latitudes, they are locked by the clock turn `2 arsinh(r/√(pq))`. The window's tilt of Kuznetsov's first term at the pair is bounded by its level alone. As a hole, it sits between the extremal hole and the vacuum, which share its spin.
+
+**Triviality.** Each statement is a named theorem of the tree read at the pair: `pair_as_exponent`, `pairSum_sq_le_iff`, `pair_sinh`, `pair_zeros_off` and `pair_landed`, Lipschitz with `clock_turn`, `twin_first_term_tilt` at `K = √(N + 1)`, `pair_in_band` divided by 4. The content is that they are one object.
+
+**Not here.** Kuznetsov's formula; the even-sector link (computed, `compute/pair_primes_2026-12-29/`, join 428).

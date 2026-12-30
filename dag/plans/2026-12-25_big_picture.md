@@ -8157,3 +8157,11 @@ Tom: "Prove Σ_{N𝔫≤X} σ(𝔫) ~ (2π⁴ log φ/375)·X²; needs a Tauberia
 Tom: "put the shell corrections φ/Z_A^k into lean". Join 494 (`RH.OpenEnd.Shells`, 12 theorems, standard axioms).
 
 **What it says.** The chain's shell phase `2cos(kπ/5)` is the golden step's closed round (`phase_rounds`), but its coefficients `−(9/8)φ`, `+(9/8)φ`, `+φ²` do not follow that phase (`off_phase`). Summed over all shells at `u = 1/Z_A`, the phase law gives `−log((145 − 12φ)/144)`, minus the log of the golden step's closed determinant (`shells_golden`), and at every prime level each cusp mode's shells sum to `−log(1 − λu + ℓu²)` (`every_level_loops`).
+
+### 10.463 The 30th: the tree's other pairs
+
+Tom: "don't we have a bunch of pair stuff to do". Join 495 (`RH.TwinLink.pair_joins_chain`, 10 theorems, standard axioms).
+
+**What it says.** A pair of primes `p < q`, read at its level `pq`, is already five objects of the tree. It is the pair sum of a zero, `p + q`, outside Ramanujan's bound (`pair_off_line`), with heat `r²/pq` at the step `log(pq)` (`rung_heat_at_level`). It is de Bruijn's launched pair, which the flow brings to the line in time `y²/2` with `y = ½ − σ` (`pair_launch`). It is two latitudes of a beam, locked by the clock turn (`beam_at_rung`). The window's tilt of Kuznetsov's first term at it is at most `v/(π√(pq))`, at every rung now and not only for twins (`rung_first_term_tilt`). And its hole sits between the extremal hole and the vacuum's, all three of spin `√(pq)/2` (`three_holes_one_spin`).
+
+**What it teaches.** The rung `r` is the one number that moves all five: the heat `r²/pq`, the launch height, the clock turn, the distance from extremal and the place between the two holes. Twins are the smallest case of each.
