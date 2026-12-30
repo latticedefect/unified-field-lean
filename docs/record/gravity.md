@@ -476,7 +476,9 @@ every `α` and so gives no value of it. The photons are counted by Poisson's law
 photons has exactly one state (`driven_unique`), and in a window of `L` e-folds the chance of `N` photons is `e^{−gL}(gL)^N/N!` with `g` the number above, however the light is cut into modes (`photon_law`, `kick_law`). So the
 chance of giving off light is `1 − e^{−gL}`, which is `α` times a number fixed by the kick to first order (`chance_first`) and goes to 1 as the window opens to all low frequencies (`never_dark`). The one-loop running of `α` is
 fixed by the same light and by the speed `v = tanh(η/2)` of the electron in the frame where the kick only turns it round (`running_from_light`): the light is ten times the running at low speed and six times at the speed of
-light (`ratio_soft`, `ratio_hard`).
+light (`ratio_soft`, `ratio_hard`). That running is a theorem and not an input: Dirac's full sea, in a weak static
+field, mixes with the empty states by a trace of Dirac's matrices (`mixing`), and the sum over all pairs up to a cut, taken to each pair's rest frame (`seaSum_boost`, `seaSum_radial`), gives it as the cut is taken away, with the value at
+rest held (`running_proved`). The infinite part is the same for every kick (`rest_infinite`, `any_bare`). What is used without proof is second-order perturbation theory for the sea as a whole.
 
 With no averaging `Gr(3, 6)` has a crease at the cell at rest, which is selected (`rest_selected`), where three copies
 of light count six (`hard_six`). Two things in this tree fix a strength. The closed formula for the exchange between

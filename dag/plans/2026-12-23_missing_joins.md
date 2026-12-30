@@ -11408,3 +11408,19 @@ the circle, so no bound on the cusp eigenvalues could have reached `ζ`. The 240
 equivalence in the tree with a proved root. `graph_rh_every_level` carries the two integrality hypotheses under which
 `ssHeckeMatrixC` is defined; nothing in the tree discharges them. Nothing here bears on Yang–Mills: the Hecke gap is the gap of a
 finite arithmetic operator, as the chapter itself says in §14.4.3.
+
+## 373. The one-loop running of `α` from Dirac's sea, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes.* Tom: "prove the one-loop running so it's not put in", "electronc accelrated give off light, UV/IR divergence is". Lean: `Vendor/Whole/Dec29/SpinSlip/SeaMixing.lean`, `SeaBoost.lean`, `SeaSum.lean`, `SeaRunning.lean`, `RH.SpinSlip`, 23 theorems, standard axioms.
+
+**What was there**, used by name. `RH.DiracTwistor.gam` (Dirac's matrices); `RH.RunningElectron.invAlpha`, `loop_eq`, where `loop`, the vacuum polarisation, was put in; `half_frame`: in the frame where the kick only turns the electron round light brings it the momentum `2m sinh(η/2)` and no energy, so a static field is enough; `never_dark`, `given_pos`.
+
+**In Lean.**
+- **The mixing.** `ham_ham`: `H(p)H(p') + H(p')H(p) = 2(m² + p·p')`. **`mixing`**: `tr(free p' · sea p) = 1 − (m² + p·p')/(EE')`. `two_level`, **`lowering`**: `v²/(E + E')`.
+- **The sum.** `seaSum m P q`: twice `∫ d³p/(2π)³` of the mixing over `E₁ + E₂`, over the pairs with rest energy up to `2√(m² + P²)`. `boost_deriv`, **`boost_mixing`**: with `p₃ = k√(1 + q²/4e²)` the two energies drop out but for `e`. **`line_sum`**, `seaSum_boost`: line by line along the field (Tonelli). `share_alike`, **`seaSum_radial`**: one integral over the size of the momentum.
+- **The running.** `cut_running`: the difference between rest and `q = 2m sinh φ`, in closed form for every cut, in the speed `β` that the pair's electron has in the pair's rest frame; `swing_loop`: at `β = 1` it is `6 loop φ`. **`running_proved`**: `invAlpha a η`.
+- **The infinite parts.** **`rest_infinite`**: the shift at rest is infinite. **`any_bare`**: between two kicks it drops out, whatever the strength without the sea. **`two_ends`**: in the infrared the mean number of photons is infinite and the chance of light is 1; in the ultraviolet the shift is infinite and the running finite.
+
+**What it teaches.** `α` runs because the sea screens a charge, and screens less at a short wavelength. The boost is why the answer is simple: each pair is counted in its own rest frame, and there the wave vector is in one place only, `q² + 4E²`. The infinite part does not see the kick; it is where a value at rest would have to come from, and it says nothing about it.
+
+**Triviality, and what it does not say.** The result is Uehling's and Serber's (1935). New in the tree is the way from the matrices to the closed form with nothing between them put in but second-order perturbation theory for the whole sea (each of its terms is `lowering`) and the value at rest. Before the proof the three-dimensional sum was compared with the one integral at three wave vectors, and the limit with `loop` at three kicks.

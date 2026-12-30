@@ -16062,4 +16062,8 @@ import Vendor.Whole.Dec29.SpinSlip.SpinSlip
 import Vendor.Whole.Dec29.SpinSlip.EmitReturn
 import Vendor.Whole.Dec29.SpinSlip.PhotonCount
 import Vendor.Whole.Dec29.SpinSlip.Running
+import Vendor.Whole.Dec29.SpinSlip.SeaMixing
+import Vendor.Whole.Dec29.SpinSlip.SeaBoost
+import Vendor.Whole.Dec29.SpinSlip.SeaSum
+import Vendor.Whole.Dec29.SpinSlip.SeaRunning
 import Vendor.Whole.Dec29.SpinSlip.Axioms
