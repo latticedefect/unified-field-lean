@@ -15680,6 +15680,10 @@ import Vendor.Whole.Dec29.JacobiThroat.Spectral
 import Vendor.Whole.Dec29.JacobiThroat.ThroatN
 import Vendor.Whole.Dec29.KerrPhase.KerrPhase
 import Vendor.Whole.Dec29.KerrPhase.GaussianPhase
+import Vendor.Whole.Dec29.ThesisCh14.EveryLevel
+import Vendor.Whole.Dec29.ThesisCh14.Bridge240
+import Vendor.Whole.Dec29.ThesisCh14.WeilTarget
+import Vendor.Whole.Dec29.ThesisCh14.Axioms
 import Vendor.Whole.Dec29.ThroatNodes.ThroatNodes
 import Vendor.Whole.Dec29.ThroatNodes.GaussianMoments
 import Vendor.Whole.Dec29.ThroatNodes.HigherMoments
