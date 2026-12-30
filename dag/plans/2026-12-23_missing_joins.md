@@ -12257,7 +12257,7 @@ Tom: "Trapped light", "Join trapped light on Re = ½ to the tree's Hecke waves";
 
 **What is not here.** `∂_t` on the ergosurface is a direction of light; only at the poles is it a path of light. No field on the hole is made from a wave. The zeros of `√y K_{iγ}(2πn y)` near the real axis.
 
-## 399. The clog's turn is a Kerr phase: the pull, the step, one orbit, and the tail the walls cut, 2026-12-29
+## 401. The clog's turn is a Kerr phase: the pull, the step, one orbit, and the tail the walls cut, 2026-12-29
 
 Tom: "its the word contraction the pull back, you start making mass and gravity is going to pull you back likely what gives us pi", "okay
 buddy you're still stuck in the old way and not really getting it do yu want to read the reader to get some ideas", "there is a reader server
