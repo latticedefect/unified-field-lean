@@ -4,6 +4,7 @@ import Vendor.Whole.Dec30.ThesisDirac.FccField
 import Vendor.Whole.Dec30.ThesisDirac.CurvatureGap
 import Vendor.Whole.Dec30.ThesisDirac.SpaceField
 import Vendor.Whole.Dec30.ThesisDirac.WhatPulls
+import Vendor.Whole.Dec30.ThesisDirac.TwoFields
 
 #print axioms RH.ThesisDirac.ofC_mul
 #print axioms RH.ThesisDirac.ofC_one
@@ -587,3 +588,13 @@ import Vendor.Whole.Dec30.ThesisDirac.WhatPulls
 #print axioms RH.ThesisDirac.walk2_road
 #print axioms RH.ThesisDirac.golden_overlap
 #print axioms RH.ThesisDirac.golden_heavier
+#print axioms RH.ThesisDirac.triangle_is_area
+#print axioms RH.ThesisDirac.loop_is_area
+#print axioms RH.ThesisDirac.one_number
+#print axioms RH.ThesisDirac.no_spin_iff
+#print axioms RH.ThesisDirac.push_is_area
+#print axioms RH.ThesisDirac.rest_no_push
+#print axioms RH.ThesisDirac.fixed_mass_no_spin
+#print axioms RH.ThesisDirac.small_triangle
+#print axioms RH.ThesisDirac.area_is_vorticity
+#print axioms RH.ThesisDirac.vortex_line
