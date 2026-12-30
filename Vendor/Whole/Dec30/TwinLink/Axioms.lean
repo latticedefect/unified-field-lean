@@ -21,6 +21,8 @@ import Vendor.Whole.Dec30.TwinLink.FifthOrbit
 import Vendor.Whole.Dec30.TwinLink.OrbitChain
 import Vendor.Whole.Dec30.TwinLink.FrameDecagons
 import Vendor.Whole.Dec30.TwinLink.FramesChain
+import Vendor.Whole.Dec30.TwinLink.HurwitzFrames
+import Vendor.Whole.Dec30.TwinLink.SpinFrames
 import Vendor.Whole.Dec30.TwinLink.Rungs
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
@@ -249,3 +251,31 @@ import Vendor.Whole.Dec30.TwinLink.Rungs
 #print axioms RH.TwinLink.twelve_decagons
 #print axioms RH.TwinLink.rhomb_turns_on_decagon
 #print axioms RH.TwinLink.frames_twin_chain
+#print axioms RH.TwinLink.hurwitz_length
+#print axioms RH.TwinLink.hurwitz_mul
+#print axioms RH.TwinLink.hurwitz_x0
+#print axioms RH.TwinLink.torsor_raw
+#print axioms RH.TwinLink.fix_hurwitz_raw
+#print axioms RH.TwinLink.units_x0
+#print axioms RH.TwinLink.chiA_sum
+#print axioms RH.TwinLink.chiB_sum
+#print axioms RH.TwinLink.ncard_list_filter
+#print axioms RH.TwinLink.conj_raw_iff'
+#print axioms RH.TwinLink.fixedFrames_ncard
+#print axioms RH.TwinLink.fixed_frames_hurwitz
+#print axioms RH.TwinLink.frames_torsor
+#print axioms RH.TwinLink.halfReTr_qu
+#print axioms RH.TwinLink.qu_rt_unit
+#print axioms RH.TwinLink.chiK_rt
+#print axioms RH.TwinLink.U11_neg
+#print axioms RH.TwinLink.U11_one
+#print axioms RH.TwinLink.U11_zero
+#print axioms RH.TwinLink.U11_half
+#print axioms RH.TwinLink.U11_gold
+#print axioms RH.TwinLink.U11_gold_inv
+#print axioms RH.TwinLink.spin_hurwitz
+#print axioms RH.TwinLink.spin_frames_kind_by_kind
+#print axioms RH.TwinLink.sum_lin
+#print axioms RH.TwinLink.spin_sq_unit
+#print axioms RH.TwinLink.icosahedral_mismatch
+#print axioms RH.TwinLink.spin_frames_chain
