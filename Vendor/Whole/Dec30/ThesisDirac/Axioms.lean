@@ -4,7 +4,8 @@ import Vendor.Whole.Dec30.ThesisDirac.FccField
 import Vendor.Whole.Dec30.ThesisDirac.CurvatureGap
 import Vendor.Whole.Dec30.ThesisDirac.SpaceField
 import Vendor.Whole.Dec30.ThesisDirac.WhatPulls
-import Vendor.Whole.Dec30.ThesisDirac.WayPhases
+import Vendor.Whole.Dec30.ThesisDirac.WaysRicci
+import Vendor.Whole.Dec30.ThesisDirac.WaysEinstein
 
 #print axioms RH.ThesisDirac.ofC_mul
 #print axioms RH.ThesisDirac.ofC_one
@@ -665,3 +666,57 @@ import Vendor.Whole.Dec30.ThesisDirac.WayPhases
 #print axioms RH.ThesisDirac.triangles_are_maxwell
 #print axioms RH.ThesisDirac.flux_stays
 #print axioms RH.ThesisDirac.vortex_felt
+#print axioms RH.ThesisDirac.way_counts
+#print axioms RH.ThesisDirac.corners_ways
+#print axioms RH.ThesisDirac.weights_of_metric
+#print axioms RH.ThesisDirac.spoke_even
+#print axioms RH.ThesisDirac.rim_even
+#print axioms RH.ThesisDirac.wayCurv_blind
+#print axioms RH.ThesisDirac.wayCurv_add
+#print axioms RH.ThesisDirac.wayCurv_free
+#print axioms RH.ThesisDirac.spoke_turned
+#print axioms RH.ThesisDirac.rim_turned
+#print axioms RH.ThesisDirac.wayCurv_kept
+#print axioms RH.ThesisDirac.ricOf_neg
+#print axioms RH.ThesisDirac.ricTwo_neg
+#print axioms RH.ThesisDirac.side_0
+#print axioms RH.ThesisDirac.moment_0
+#print axioms RH.ThesisDirac.side_1
+#print axioms RH.ThesisDirac.moment_1
+#print axioms RH.ThesisDirac.side_2
+#print axioms RH.ThesisDirac.moment_2
+#print axioms RH.ThesisDirac.side_3
+#print axioms RH.ThesisDirac.moment_3
+#print axioms RH.ThesisDirac.side_4
+#print axioms RH.ThesisDirac.moment_4
+#print axioms RH.ThesisDirac.side_5
+#print axioms RH.ThesisDirac.moment_5
+#print axioms RH.ThesisDirac.side_6
+#print axioms RH.ThesisDirac.moment_6
+#print axioms RH.ThesisDirac.side_7
+#print axioms RH.ThesisDirac.moment_7
+#print axioms RH.ThesisDirac.side_8
+#print axioms RH.ThesisDirac.moment_8
+#print axioms RH.ThesisDirac.side_9
+#print axioms RH.ThesisDirac.moment_9
+#print axioms RH.ThesisDirac.side_10
+#print axioms RH.ThesisDirac.moment_10
+#print axioms RH.ThesisDirac.side_11
+#print axioms RH.ThesisDirac.moment_11
+#print axioms RH.ThesisDirac.half_ways
+#print axioms RH.ThesisDirac.side_neg
+#print axioms RH.ThesisDirac.ricOf_all
+#print axioms RH.ThesisDirac.corners_gram
+#print axioms RH.ThesisDirac.gram_comm
+#print axioms RH.ThesisDirac.rim_sum
+#print axioms RH.ThesisDirac.spoke_sum
+#print axioms RH.ThesisDirac.way_moment
+#print axioms RH.ThesisDirac.ricTwo_trace
+#print axioms RH.ThesisDirac.wayCurv_is_ricci
+#print axioms RH.ThesisDirac.own_number
+#print axioms RH.ThesisDirac.momentum_kept
+#print axioms RH.ThesisDirac.covDiv_smul
+#print axioms RH.ThesisDirac.ricci_of_rest
+#print axioms RH.ThesisDirac.number_moves
+#print axioms RH.ThesisDirac.ways_give_einstein
+#print axioms RH.ThesisDirac.one_number_too_much
