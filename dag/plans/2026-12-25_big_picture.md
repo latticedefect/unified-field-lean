@@ -7261,3 +7261,9 @@ On the amplituhedron page, §"The duality of SU(2)": the 64 twist classes in a g
 Tom: "alpha relates to the probbabilt of an electron absorbing or emitting a photon". Join 369, `RH.SpinSlip.EmitReturn`, 15 theorems, standard axioms. A free electron gives off nothing; one kicked to the rapidity `η` gives off `(2α/π)(η coth η − 1)` photons for each e-fold of frequency, now from its current (`kick_integral`, `given_eq`), and its anomaly is `(α/2π) η/sinh η`. With `α` divided out the two and the kick are the sides of a right triangle (`law_measured`, `triangle`), whose angle is the Wick turn of the kick. For the kick of the step at `q` the share that comes back is the step's contraction `2√q/(q + 1)` (`share_step`), `2√2/3` at `q = 2`.
 
 **What it says.** The split is the kick's; the size is `α`'s. A law that holds for every `α` does not give its value.
+
+### 10.353 The 29th: the chance of light, and the running
+
+Tom: "prove the poisson part so it's an actual probability", "you're get a hint from the running of alpha", "and likely a relativisitic component will pop up". Join 371, `RH.SpinSlip.PhotonCount`, `Running`, 21 theorems, standard axioms. The photons a kicked electron gives off are counted by Poisson's law, from the equation of a driven mode of light, whose state is unique (`driven_unique`, `photon_law`, `kick_law`). So the chance of light in a window of `L` e-folds is `1 − e^{−gL}`, `g = (2α/π)(η coth η − 1)`: `α` times the kick's number to first order (`chance_first`), and certain as the window opens (`never_dark`).
+
+**The running.** How far `1/α` has run is fixed by that light and by `v = tanh(η/2)`, the speed in the frame where the electron only turns round (`running_from_light`). The light is ten times the running at low speed and six times at the speed of light (`ratio_soft`, `ratio_hard`). Neither number sees `α`.

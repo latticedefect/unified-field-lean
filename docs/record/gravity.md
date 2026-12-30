@@ -472,7 +472,11 @@ known frequencies of the momentum and the spin put in). The slip is minus twice 
 (`torus_misses_iff`). *Speculative, exploratory:* with Schwinger's one-loop anomaly put in the slip is `α` radians (`slip_at_rest`, `electron_alpha`); its size is an input. A free electron gives off no light. One kicked to the
 rapidity `η` gives off, by its classical current, `(2α/π)(η coth η − 1)` photons for each e-fold of frequency (`kick_integral`, `given_eq`), and its one-loop anomaly is `(α/2π) η/sinh η`. With `α` divided out, `η coth η`,
 `η/sinh η` and `η` are the sides of a right triangle whose angle is the Wick turn of `η` (`law_measured`, `triangle`); for `η = ½ log q` its cosine is the contraction `2√q/(q + 1)` of the step at `q` (`share_step`). The law holds for
-every `α` and so gives no value of it.
+every `α` and so gives no value of it. The photons are counted by Poisson's law: a mode of light driven by the charge's current from no
+photons has exactly one state (`driven_unique`), and in a window of `L` e-folds the chance of `N` photons is `e^{−gL}(gL)^N/N!` with `g` the number above, however the light is cut into modes (`photon_law`, `kick_law`). So the
+chance of giving off light is `1 − e^{−gL}`, which is `α` times a number fixed by the kick to first order (`chance_first`) and goes to 1 as the window opens to all low frequencies (`never_dark`). The one-loop running of `α` is
+fixed by the same light and by the speed `v = tanh(η/2)` of the electron in the frame where the kick only turns it round (`running_from_light`): the light is ten times the running at low speed and six times at the speed of
+light (`ratio_soft`, `ratio_hard`).
 
 With no averaging `Gr(3, 6)` has a crease at the cell at rest, which is selected (`rest_selected`), where three copies
 of light count six (`hard_six`). Two things in this tree fix a strength. The closed formula for the exchange between

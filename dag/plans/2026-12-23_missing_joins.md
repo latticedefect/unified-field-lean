@@ -11331,3 +11331,18 @@ at all 56 inert primes below 600, and `a_p(E) ≠ 0` at the split primes `11, 23
 - `natCard_cm7` holds at every inert prime; it is proved through the Tate module, not by evaluation.
 - Its hypothesis is used: at split primes `a_p(E) ≠ 0`.
 - `trace_eq_zero_of_anticomm` is general linear algebra. `cm7_exists_anticomm` restates what the tree's proof already built.
+
+## 371. The light a kick gives off is a probability, and the running of `α` is that light and one speed, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes.* Tom: "prove the poisson part so it's an actual probability", "you're get a hint from the running of alpha", "and likely a relativisitic component will pop up". Lean: `Vendor/Whole/Dec29/SpinSlip/PhotonCount.lean`, `Running.lean`, `RH.SpinSlip`, 21 theorems, standard axioms.
+
+**What was there**, used by name. `given α η = (2α/π)(η coth η − 1)` from the current of the kicked charge (`kick`, `kick_sideways`, `given_eq`, `given_pos`), with the Poisson law named as missing; `invAlpha`, `loop_eq`, `loop_cont`, `loop_linear` (one loop, put in), `RH.RunningElectron.kick`, `cosh_ratio`, `sinh_ratio`, `sinh_third`; Mathlib's `poissonMeasure` and `sum_pow_eq_sum_piAntidiag`.
+
+**In Lean.**
+- **One mode.** `step`: `i ψ_n' = j √n ψ_{n−1} + j̄ √(n+1) ψ_{n+1}`. `emit_absorb`: from `n` photons it adds one with weight `n + 1` and takes one with weight `n`. **`driven_unique`**: from no photons and with total probability 1 there is one solution only, for every continuous drive; what leaves the first states has to pass every later step, and `Σ 1/(n + 1)` diverges. **`photon_law`**: Poisson, mean `|∫ j|²`.
+- **The kick.** `many_modes`, `cells_sum`, **`kick_law`**: for any cutting of the directions and of a window of `L` e-folds, `N` photons have the chance `e^{−gL}(gL)^N/N!`. `chance_is`, `chance_mem`, `chance_free`, `chance_le`, **`chance_first`** (`chance/α → (2/π)(η coth η − 1)L`), **`never_dark`**.
+- **The running.** `half_frame`: the running takes half the kick because in the frame where the electron only turns round it goes from `−η/2` to `η/2`. `bend_speed`: there, with `v = tanh(η/2)`, the light is `(η/2)(v + 1/v) − 1`. **`running_from_light`**. **`ratio_soft`** 10, **`ratio_hard`** 6.
+
+**What it teaches.** `α` is a chance: for one kick and one window the chance of light is `α` times a number fixed by the kick, as long as that is small, and `1 − e^{−gL}` in general. The running and the light are one function of the kick in two frames, and what stands between them is the relativistic `1 + v²`.
+
+**Triviality, and what it does not say.** Coherent states are Glauber's, the soft photons Bloch and Nordsieck's. New here is the uniqueness for the unbounded ladder with a moving drive, that the cutting drops out, and the relation of running and light. The relation and the two limits were compared by quadrature at eight kicks first. They do not contain `α`, so they give no value of it. Soft light is given off with the strength at rest: the running `α` belongs to the light that delivers the kick and is not put into `given`.
