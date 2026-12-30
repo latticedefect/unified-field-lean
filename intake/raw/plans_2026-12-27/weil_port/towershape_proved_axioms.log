@@ -1,0 +1,2 @@
+Vendor/Whole/Dec29/TowerShape/Axioms/Proved.lean:3:0: 'RH.TowerShape.towerLefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Proved.lean:4:0: 'RH.TowerShape.towerShape' depends on axioms: [propext, Classical.choice, Quot.sound]
