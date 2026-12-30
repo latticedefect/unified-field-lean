@@ -252,6 +252,10 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      (`wave_sixth_shell`, `link_fib_iff`).
      Where `m` is odd and `L_m = p` is the lower of two twin primes, that count is `120 (p (p + 2) + 1)` and `m ≡ 5` or `7 mod 8`; `m = 5, 7, 13` are such
      rungs, with the twins `(11, 13)`, `(29, 31)` and `(521, 523)` (`RH.TwinLink.lucas_twin_rung`, `twin_rung_mod_eight`, `lucas_twin_rungs`).
+     There the number between the twins, `K = L_m + 1` with `m = 2k + 1`, is `L_k L_{k+1}` when `m ≡ 5 mod 8` and `5 F_k F_{k+1}` when `m ≡ 7 mod 8`, and
+     the phase `4π√(K² − 1)` of Kuznetsov's first term lies, up to whole turns, within `π/K³` below `−2π/K`; at `m = 7`, `K = 30`, which is also the order of
+     `E₈`'s Coxeter element (`twin_rung_middle`, `ladder_phase`, `rung_seven_coxeter`). On the sixth shell the same window holds 61,200 vectors
+     (`sixth_shell_points`).
    - Hermite's bounds in dimensions 8 and 24, and who reaches them: every lattice in `ℝ⁸` has a vector `v ≠ 0` with `|v|⁸ ≤ 16 · covol`, every lattice in
      `ℝ²⁴` one with `|v|²⁴ ≤ 2²⁴ · covol`; at covolume 1 every nonzero vector has length at least `√2` only in `E₈`, and at least `2` only in the Leech
      lattice, up to isometry. The centres of every periodic packing of the best density in `ℝ²⁴` are one translate of a rotated, scaled Leech lattice. On
