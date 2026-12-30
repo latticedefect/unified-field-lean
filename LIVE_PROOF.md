@@ -1371,5 +1371,5 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   (Fröhlich, Simon and Spencer's infrared bound, 1976; not in the tree), so there is no gap. The 2D gap came from the dimension, where the sigma model's coupling has no
   dimension and runs. *Glued on links*, a Dirac spinor with unit hands is `(U_L, U_R) ∈ SU(2) × SU(2) = Spin(4)`, the bilinear is Wilson's plaquette in each hand, and the
   model is two SU(2) Wilson theories; the mass term `Re tr(U_L U_R†)` joins the hands and at large mass leaves one SU(2) theory at `2β`: the same open link. *As matter*
-  (`RH.DefectClimb.QuarkPair`, Wilson's lattice Dirac operator on the tree's links) it screens, and in the chiral limit gives massless pions: it is the matter test of
+  (`RH.QuarkPair`, `Vendor/Whole/Dec27/DefectClimb/QuarkPair.lean`, Wilson's lattice Dirac operator on the tree's links) it screens, and in the chiral limit gives massless pions: it is the matter test of
   `dag/YM_MAP.md`, not a route. What carries over from 2D is the analogy itself: the 2D O(3) model is the counterpart of 4D Yang–Mills, not of a 4D spin model.
