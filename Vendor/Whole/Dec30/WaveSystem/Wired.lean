@@ -3,6 +3,7 @@ import Vendor.Whole.Dec30.WaveSystem.TrackC2.Realisation
 import Vendor.Whole.Dec30.LatticeHP.LatticeGenerator
 import Vendor.Whole.Nov07.KerrComplexTime
 import Vendor.Nov07.EisensteinRung
+import Vendor.Whole.Dec30.WaveSystem.TrackH2.Gram
 
 /-!
 # The wave system wired to the tree's waiting statements
@@ -39,6 +40,9 @@ left as "not here". This module feeds them into those statements by name. Every 
 * **`surface_spectrum_inner_depth`**: every eigenvalue of the surface's system has `Re μ = (r₋ − M)/2` for the photon rung's Kerr
   hole (`M = 1`, `a = √3/2`). KerrComplexTime's numerical identity `lp_rate_inner_depth` is now about an actual operator.
 * `resonances_inner_horizon`: every modular resonance has `Re 2s = r₋` (the door `rh_iff_resonances_inner_horizon`, with RH).
+* **`inner_resVec`**, **`inner_resVec_ne_zero`**: the surface's resonance vectors have Gram matrix
+  `⟪e_ρ, e_ρ'⟫ = (1 − ρ/2 − ρ̄'/2)⁻¹`, the Cauchy kernel of the half plane (H2's `inner_resL_resL` carried through the unitary
+  `outRep`), and it never vanishes: no two of them are orthogonal.
 * **`msKernel_self_re_nonneg`**: on the region `Re s > ½`, `Im s > 0`, the diagonal of the Maass–Selberg kernel has nonnegative
   real part at every height `T ≥ 1`. It holds outright now, because the kernel is `‖Λ^T E(·, s)‖²`.
 
@@ -54,8 +58,11 @@ exists, neither needs its own hypothesis.
 
 ## What is not here
 
-* Unitary equivalence of `lpSemigroup` with the surface's `Z(t)` on `K`. Only the point spectra are matched. Equivalence would
-  need completeness of the resonance vectors in `K`, which is open.
+* Unitary equivalence of `lpSemigroup` with the surface's `Z(t)` on `K`: it is **false** as soon as `ζ` has two nontrivial zeros.
+  `lpSemigroup` is normal, so its eigenvectors for distinct eigenvalues are orthogonal. The surface's are never orthogonal
+  (`inner_resVec_ne_zero`), so `Z(t)` on `K` is not normal. The lattice model has the right spectrum and the wrong geometry. The
+  surface's resonance vectors are the reproducing kernels of a model space, with the Cauchy kernel as Gram matrix (LPMargin's
+  `Θ`). What remains open is their completeness in `K`, which would give a similarity, not a unitary equivalence.
 * The physics of the Kerr line, beyond the identity of the two numbers.
 -/
 
@@ -68,6 +75,7 @@ namespace RH.WaveSystem
 open Complex
 open RH.WaveSystem.TrackG2 (surface)
 open RH.Paths.Scattering (phi IsPole)
+open scoped ComplexConjugate InnerProductSpace
 
 /-! ## 1. The lattice generator's model and the surface's system have one spectrum -/
 
@@ -115,5 +123,25 @@ theorem resonances_inner_horizon :
 theorem msKernel_self_re_nonneg {T : ℝ} (hT : 1 ≤ T) {s : ℂ} (hs : 1 / 2 < s.re) (hs' : 0 < s.im) :
     0 ≤ (RH.EisensteinRung.msKernel T s s).re :=
   RH.EisensteinRung.msKernel_self_re_nonneg_vendored (TrackC2.maassSelbergRealisation T hT) hs hs'
+
+/-! ## 4. The geometry of the resonance vectors -/
+
+/-- **The Gram matrix of the surface's resonance vectors is the Cauchy kernel of the half plane**:
+`⟪e_ρ, e_ρ'⟫ = (1 − ρ/2 − ρ̄'/2)⁻¹`. -/
+theorem inner_resVec {ρ ρ' : ℂ} (h1 : ρ.re < 1) (h1' : ρ'.re < 1) :
+    ⟪resVec h1, resVec h1'⟫_ℂ = (1 - ρ / 2 - conj ρ' / 2)⁻¹ := by
+  have h2 : (starRingEnd ℂ) (2 : ℂ) = 2 := map_ofNat _ 2
+  rw [resVec, resVec, LinearIsometryEquiv.inner_map_map, TrackH2.inner_resL_resL]
+  congr 1
+  simp only [map_sub, map_div₀, map_one, h2]
+  ring
+
+/-- **No two resonance vectors are orthogonal**, so the surface's compressed wave group is not normal on `K`. -/
+theorem inner_resVec_ne_zero {ρ ρ' : ℂ} (h1 : ρ.re < 1) (h1' : ρ'.re < 1) : ⟪resVec h1, resVec h1'⟫_ℂ ≠ 0 := by
+  rw [inner_resVec]
+  refine inv_ne_zero fun h => ?_
+  have hre := congrArg Complex.re h
+  simp only [Complex.sub_re, Complex.one_re, Complex.div_ofNat_re, Complex.conj_re, Complex.zero_re] at hre
+  linarith
 
 end RH.WaveSystem

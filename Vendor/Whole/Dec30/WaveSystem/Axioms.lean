@@ -63,6 +63,8 @@ import Vendor.Whole.Dec30.WaveSystem.EvenCoeff
 #print axioms RH.WaveSystem.surface_spectrum_inner_depth
 #print axioms RH.WaveSystem.resonances_inner_horizon
 #print axioms RH.WaveSystem.msKernel_self_re_nonneg
+#print axioms RH.WaveSystem.inner_resVec
+#print axioms RH.WaveSystem.inner_resVec_ne_zero
 #print axioms RH.WaveSystem.EvenCoeff.integrable_coeff_sq_of
 #print axioms RH.WaveSystem.EvenCoeff.psiE_refl
 #print axioms RH.WaveSystem.EvenCoeff.dI_psiE_refl
