@@ -12,6 +12,7 @@ import dec25view, receiptlib as RL, viewer_nav   # the theorem parser and the ax
 
 STD = {'propext', 'Classical.choice', 'Quot.sound'}
 W = 'Vendor/Whole/'
+path_of = lambda f: (f if f.startswith(('Vendor/', 'Theorems/')) else W + f) + '.lean'   # a cited file: under Vendor/Whole unless its whole path is given
 
 
 def block(f, head):
@@ -34,7 +35,7 @@ def axioms_sides(name, sides):
     for tag, cited in sides:
         T = []
         for f, names in cited:
-            t = {x['s']: x for x in dec25view.theorems([W + f + '.lean'])}
+            t = {x['s']: x for x in dec25view.theorems([path_of(f)])}
             lost = [n for n in names if n not in t]
             if lost:
                 sys.exit(f'{name}: {f}.lean has no theorem {lost}')
@@ -42,7 +43,7 @@ def axioms_sides(name, sides):
         sf = P('dag', 'viewer', f'{name}.{tag}.axioms.out')
         if not os.path.exists(sf) and os.path.exists(out):
             shutil.copyfile(out, sf)
-        dec25view.run_axioms(T, [W + f + '.lean' for f, _ in cited], sf)
+        dec25view.run_axioms(T, [path_of(f) for f, _ in cited], sf)
         parts.append(sf)
     with open(out, 'w', encoding='utf-8') as h:
         h.write(''.join(open(sf, encoding='utf-8').read() for sf in parts))
@@ -55,13 +56,13 @@ def build(name, title, cited, body, script, anchors, code):
     out, axf = P('dag', 'viewer', name + '.html'), P('dag', 'viewer', name + '.axioms.out')
     T = []
     for f, names in cited:
-        t = {x['s']: x for x in dec25view.theorems([W + f + '.lean'])}
+        t = {x['s']: x for x in dec25view.theorems([path_of(f)])}
         for n in names:
             if n not in t:
                 sys.exit(f'{name}: {f}.lean has no theorem {n}')
             T.append(t[n])
     if '--axioms' in sys.argv:
-        dec25view.run_axioms(T, [W + f + '.lean' for f, _ in cited], axf)
+        dec25view.run_axioms(T, [path_of(f) for f, _ in cited], axf)
     ax = dec25view.read_axioms(axf)
     for t in T:
         if t['n'] not in ax or not set(ax[t['n']]) <= STD:

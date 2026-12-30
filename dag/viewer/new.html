@@ -199,29 +199,29 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
           <span class="mono">ExponentEveryLevel.out</span>; not on the intake map).</li>
       </ul></div>
   </div>
-  <div class="card"><div class="ctx"><a class="mono" href="index.html#/node/RH.PrimeDimensions.log_primes_independent">RH.PrimeDimensions.log_primes_independent</a> <span class="badge b-sealed">sealed</span><pre class="cc">(S : Finset ℕ)
+  <div class="card"><div class="ctx"><a class="mono" href="graph.html#/node/RH.PrimeDimensions.log_primes_independent">RH.PrimeDimensions.log_primes_independent</a> <span class="badge b-sealed">sealed</span><pre class="cc">(S : Finset ℕ)
 (hS : ∀ p ∈ S, Nat.Prime p)
 (c : ℕ → ℤ)
 (h : ∑ p ∈ S, ↑(c p) * Real.log ↑p = 0)
 (p : ℕ)
 (_ : p ∈ S)
-⊢ c p = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.PrimeDimensions.line_never_closes">RH.PrimeDimensions.line_never_closes</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hp : Nat.Prime p)
+⊢ c p = 0</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.PrimeDimensions.line_never_closes">RH.PrimeDimensions.line_never_closes</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hp : Nat.Prime p)
 (hq : Nat.Prime q)
 (hpq : p ≠ q)
 (hm : t * Real.log ↑p = 2 * Real.pi * ↑m)
 (hn : t * Real.log ↑q = 2 * Real.pi * ↑n)
-⊢ t = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.KerrModeMap.hecke_eq_cos">RH.KerrModeMap.hecke_eq_cos</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hℓ : 0 &lt; ℓ)
+⊢ t = 0</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.KerrModeMap.hecke_eq_cos">RH.KerrModeMap.hecke_eq_cos</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hℓ : 0 &lt; ℓ)
 (ρ : ℂ)
-⊢ ↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ) = 2 * ↑√ℓ * Complex.cos (RH.KerrModeMap.omega ρ * ↑(Real.log ℓ))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ExponentLadder.pw_double_norm">RH.ExponentLadder.pw_double_norm</a> <span class="badge b-sealed">sealed</span><pre class="cc">(a : F)
+⊢ ↑ℓ ^ ρ + ↑ℓ ^ (1 - ρ) = 2 * ↑√ℓ * Complex.cos (RH.KerrModeMap.omega ρ * ↑(Real.log ℓ))</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ExponentLadder.pw_double_norm">RH.ExponentLadder.pw_double_norm</a> <span class="badge b-sealed">sealed</span><pre class="cc">(a : F)
 (b : F)
 (r : F)
 (hr : r ^ 2 = a * b)
 (hr0 : r ≠ 0)
 (k : ℕ)
-⊢ RH.ExponentLadder.pw a b (2 * k) / r ^ (2 * k) = (RH.ExponentLadder.pw a b k / r ^ k) ^ 2 - 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ExponentDeficit.deficit_eq">RH.ExponentDeficit.deficit_eq</a> <span class="badge b-sealed">sealed</span><pre class="cc">(a : R)
+⊢ RH.ExponentLadder.pw a b (2 * k) / r ^ (2 * k) = (RH.ExponentLadder.pw a b k / r ^ k) ^ 2 - 2</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ExponentDeficit.deficit_eq">RH.ExponentDeficit.deficit_eq</a> <span class="badge b-sealed">sealed</span><pre class="cc">(a : R)
 (b : R)
 (x : ℕ)
-⊢ 4 * (a * b) ^ x - RH.ExponentLadder.pw a b x ^ 2 = 2 * (a * b) ^ x - RH.ExponentLadder.pw a b (2 * x)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hconv_iff_coin_pays">RH.HconvCore.hconv_iff_coin_pays</a> <span class="badge b-intake">intake</span><pre class="cc">(hq : Nat.Prime q)
+⊢ 4 * (a * b) ^ x - RH.ExponentLadder.pw a b x ^ 2 = 2 * (a * b) ^ x - RH.ExponentLadder.pw a b (2 * x)</pre></div><div class="ctx"><a class="mono" href="graph.html#/search/hconv_iff_coin_pays">RH.HconvCore.hconv_iff_coin_pays</a> <span class="badge b-intake">intake</span><pre class="cc">(hq : Nat.Prime q)
 ⊢ RH.HconvCore.DeficitLimit q ↔ ∀ (T : ℝ), 0 ≤ T → (RH.CoinDoor.Owed T).encard ≤ (RH.CoinDoor.Paid T).encard</pre></div></div>
 </section>
 <section id="phi">
@@ -242,17 +242,17 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
   <div class="chart"><h4>The φ ladder: rung against scale</h4><div class="cap">m = (2β − 1) log x / (2 log φ); green, rung 0;
     orange, the photon; purple, a pair off the line at the β of the slider; each step to the right squares the scale and doubles m</div>
     <canvas id="lad"></canvas><p class="note" id="lad-stats"></p></div>
-  <div class="card"><div class="ctx"><a class="mono" href="index.html#/node/RH.ChessboardRungs.pairLadder_of_onRung">RH.ChessboardRungs.pairLadder_of_onRung</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hx : 0 &lt; x)
+  <div class="card"><div class="ctx"><a class="mono" href="graph.html#/node/RH.ChessboardRungs.pairLadder_of_onRung">RH.ChessboardRungs.pairLadder_of_onRung</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hx : 0 &lt; x)
 (h : RH.ChessboardRungs.OnRung β x m)
-⊢ RH.ChessboardRungs.pairLadder β x = Real.goldenRatio ^ (2 * m) + Real.goldenRatio ^ (-(2 * m))</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ChessboardRungs.onRung_zero_iff">RH.ChessboardRungs.onRung_zero_iff</a> <span class="badge b-sealed">sealed</span><pre class="cc">(β : ℝ)
+⊢ RH.ChessboardRungs.pairLadder β x = Real.goldenRatio ^ (2 * m) + Real.goldenRatio ^ (-(2 * m))</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ChessboardRungs.onRung_zero_iff">RH.ChessboardRungs.onRung_zero_iff</a> <span class="badge b-sealed">sealed</span><pre class="cc">(β : ℝ)
 (hx : 1 &lt; x)
-⊢ RH.ChessboardRungs.OnRung β x 0 ↔ β = 1 / 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ChessboardRungs.onRung_double">RH.ChessboardRungs.onRung_double</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hx : 0 &lt; x)
+⊢ RH.ChessboardRungs.OnRung β x 0 ↔ β = 1 / 2</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ChessboardRungs.onRung_double">RH.ChessboardRungs.onRung_double</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hx : 0 &lt; x)
 (h : RH.ChessboardRungs.OnRung β x m)
-⊢ RH.ChessboardRungs.OnRung β (x ^ 2) (2 * m)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ChessboardRungs.rungs">RH.ChessboardRungs.rungs</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hx : 0 &lt; x)
+⊢ RH.ChessboardRungs.OnRung β (x ^ 2) (2 * m)</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ChessboardRungs.rungs">RH.ChessboardRungs.rungs</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hx : 0 &lt; x)
 (h : RH.ChessboardRungs.OnRung β x 3)
 ⊢ RH.ChessboardRungs.OnRung β (x ^ 2) 6 ∧
   RH.ChessboardRungs.OnRung β (x ^ 4) 12 ∧
-    RH.ChessboardRungs.OnRung β (x ^ 8) 24 ∧ RH.ChessboardRungs.OnRung β (x ^ 16) 48</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ChessboardRungs.pairLadder_eq_two_iff">RH.ChessboardRungs.pairLadder_eq_two_iff</a> <span class="badge b-sealed">sealed</span><pre class="cc">(β : ℝ)
+    RH.ChessboardRungs.OnRung β (x ^ 8) 24 ∧ RH.ChessboardRungs.OnRung β (x ^ 16) 48</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ChessboardRungs.pairLadder_eq_two_iff">RH.ChessboardRungs.pairLadder_eq_two_iff</a> <span class="badge b-sealed">sealed</span><pre class="cc">(β : ℝ)
 (hx : 1 &lt; x)
 ⊢ RH.ChessboardRungs.pairLadder β x = 2 ↔ β = 1 / 2</pre></div></div>
 </section>
@@ -270,11 +270,11 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
   𝔭ⁿ⁺¹ over ℤ[φ] included (their bound of Ramanujan, Blasius's for Hilbert modular forms over ℚ(√5), is an input). The pages' mass
   grows as N𝔭ⁿ, proved from the degeneracy maps. The door's input is still a convergence to ζ's deficit, as strong as RH and no
   stronger (<span class="mono">tower_input_iff_rh</span>): a different tower changes which pages carry the limit, not what the limit must be.</p>
-  <div class="card"><div class="ctx"><a class="mono" href="index.html#/node/RH.TowerDoors.familyPencil_nonneg">RH.TowerDoors.familyPencil_nonneg</a> <span class="badge b-sealed">sealed</span><pre class="cc">(F : YangMills.HalfStepFamily ι)
+  <div class="card"><div class="ctx"><a class="mono" href="graph.html#/node/RH.TowerDoors.familyPencil_nonneg">RH.TowerDoors.familyPencil_nonneg</a> <span class="badge b-sealed">sealed</span><pre class="cc">(F : YangMills.HalfStepFamily ι)
 (hram : F.Ramanujan)
 (u : ι → ℝ)
 (hu : ∑ i, F.mass i * u i = 0)
-⊢ 0 ≤ RH.TowerDoors.familyPencil F u</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.TowerDoors.riemannHypothesis_of_tower">RH.TowerDoors.riemannHypothesis_of_tower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+⊢ 0 ≤ RH.TowerDoors.familyPencil F u</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.TowerDoors.riemannHypothesis_of_tower">RH.TowerDoors.riemannHypothesis_of_tower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
 (T : RH.TowerDoors.Tower q)
 (Φ : (n : ℕ) → ℝ → (ℝ → ℝ) → T.ι n → ℝ)
 (hcusp : ∀ (n : ℕ) (y : ℝ) (v : ℝ → ℝ),
@@ -286,7 +286,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
         RH.Thesis.poleMoment v = 0 →
           Filter.Tendsto (fun n =&gt; RH.TowerDoors.familyPencil (T.page n) (Φ n y v)) Filter.atTop
             (nhds (RH.BrandtLatch.zetaDeficit q y v)))
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/search/tower_input_iff_rh">RH.TowerDoors.tower_input_iff_rh</a> <span class="badge b-intake">intake</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/search/tower_input_iff_rh">RH.TowerDoors.tower_input_iff_rh</a> <span class="badge b-intake">intake</span><pre class="cc">(hq : Nat.Prime q)
 (_ : ∃ T Φ,
   (∀ (n : ℕ) (y : ℝ) (v : ℝ → ℝ),
       1 &lt; y → RH.Thesis.IsWindow y v → RH.Thesis.poleMoment v = 0 → ∑ i, (T.page n).mass i * Φ n y v i = 0) ∧
@@ -297,9 +297,9 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
             RH.Thesis.poleMoment v = 0 →
               Filter.Tendsto (fun n =&gt; RH.TowerDoors.familyPencil (T.page n) (Φ n y v)) Filter.atTop
                 (nhds (RH.BrandtLatch.zetaDeficit q y v)))
-⊢ RH.HconvCore.DeficitLimit q ∧ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.TowerDoors.IcosianIwasawa.totalMass_eq">RH.TowerDoors.IcosianIwasawa.totalMass_eq</a> <span class="badge b-sealed">sealed</span><pre class="cc">(T : RH.TowerDoors.IcosianIwasawa q)
+⊢ RH.HconvCore.DeficitLimit q ∧ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.TowerDoors.IcosianIwasawa.totalMass_eq">RH.TowerDoors.IcosianIwasawa.totalMass_eq</a> <span class="badge b-sealed">sealed</span><pre class="cc">(T : RH.TowerDoors.IcosianIwasawa q)
 (n : ℕ)
-⊢ T.totalMass n = ↑T.normP ^ n * T.totalMass 0</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.TowerDoors.riemannHypothesis_of_icosian_tower">RH.TowerDoors.riemannHypothesis_of_icosian_tower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+⊢ T.totalMass n = ↑T.normP ^ n * T.totalMass 0</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.TowerDoors.riemannHypothesis_of_icosian_tower">RH.TowerDoors.riemannHypothesis_of_icosian_tower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
 (T : RH.TowerDoors.IcosianIwasawa q)
 (Φ : (n : ℕ) → ℝ → (ℝ → ℝ) → T.ι n → ℝ)
 (hcusp : ∀ (n : ℕ) (y : ℝ) (v : ℝ → ℝ),
@@ -335,33 +335,33 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
   </div>
   <div class="tbl"><table><thead><tr><th>date</th><th>folder</th><th>module</th><th>theorems</th><th>no sorryAx</th><th>sorryAx</th>
     <th>doors</th><th>every level</th><th>finite</th><th>sealed statements used</th></tr></thead><tbody><tr><td>2026-11-20</td><td class="mono">chessboard_rungs</td><td class="mono">ChessboardRungs</td><td>26</td><td>26</td><td></td><td></td><td></td><td></td><td>0</td></tr><tr><td>2026-11-20</td><td class="mono">chessboard_rungs</td><td class="mono">ThermalChessboard</td><td>21</td><td>21</td><td></td><td>2</td><td></td><td></td><td>6</td></tr><tr><td>2026-11-20</td><td class="mono">coin_latch</td><td class="mono">CoinLatch</td><td>4</td><td>4</td><td></td><td></td><td>4</td><td></td><td>46</td></tr><tr><td>2026-11-20</td><td class="mono">coin_latch</td><td class="mono">CoinPays</td><td>2</td><td>0</td><td>2</td><td></td><td>1</td><td></td><td>7</td></tr><tr><td>2026-11-20</td><td class="mono">cyclic_code</td><td class="mono">CyclicCode</td><td>40</td><td>40</td><td></td><td></td><td>2</td><td></td><td>0</td></tr><tr><td>2026-11-20</td><td class="mono">family_door</td><td class="mono">FamilyDoor</td><td>54</td><td>54</td><td></td><td>1</td><td>1</td><td></td><td>13</td></tr><tr><td>2026-11-20</td><td class="mono">family_upper</td><td class="mono">FamilyUpper</td><td>7</td><td>7</td><td></td><td></td><td></td><td></td><td>5</td></tr><tr><td>2026-11-20</td><td class="mono">gz_auxiliary</td><td class="mono">GzAuxiliary</td><td>16</td><td>16</td><td></td><td>1</td><td>4</td><td></td><td>10</td></tr><tr><td>2026-11-20</td><td class="mono">letters_characters</td><td class="mono">LettersCharacters</td><td>35</td><td>35</td><td></td><td></td><td>2</td><td></td><td>0</td></tr><tr><td>2026-11-20</td><td class="mono">level_join</td><td class="mono">FirstRung</td><td>28</td><td>28</td><td></td><td></td><td></td><td></td><td>6</td></tr><tr><td>2026-11-20</td><td class="mono">level_join</td><td class="mono">HeckeTwoTrace</td><td>245</td><td>245</td><td></td><td>1</td><td>3</td><td>232</td><td>10</td></tr><tr><td>2026-11-20</td><td class="mono">level_join</td><td class="mono">LatchClose</td><td>22</td><td>22</td><td></td><td>4</td><td>10</td><td></td><td>46</td></tr><tr><td>2026-11-20</td><td class="mono">real_zeros</td><td class="mono">UpperLandau</td><td>5</td><td>5</td><td></td><td>1</td><td></td><td></td><td>9</td></tr><tr><td>2026-11-20</td><td class="mono">stepanov_windows</td><td class="mono">StepanovWindows</td><td>8</td><td>8</td><td></td><td>1</td><td></td><td></td><td>10</td></tr><tr><td>2026-11-21</td><td class="mono">archimedes_ladder</td><td class="mono">ArchimedesLadder</td><td>6</td><td>6</td><td></td><td></td><td></td><td></td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">closed_polynomial</td><td class="mono">ClosedCerts</td><td>521</td><td>521</td><td></td><td></td><td></td><td>521</td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">closed_polynomial</td><td class="mono">ClosedPolynomial</td><td>42</td><td>39</td><td>3</td><td></td><td>17</td><td>4</td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">closed_polynomial</td><td class="mono">ExponentDeficit</td><td>6</td><td>6</td><td></td><td></td><td></td><td>1</td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">closed_polynomial</td><td class="mono">ExponentLadder</td><td>17</td><td>17</td><td></td><td></td><td></td><td>4</td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">closed_polynomial</td><td class="mono">ExponentLevels</td><td>118</td><td>118</td><td></td><td></td><td>2</td><td>116</td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">drh_challenge</td><td class="mono">ClockSum</td><td>14</td><td>14</td><td></td><td></td><td></td><td></td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">drh_challenge</td><td class="mono">DRHDoors</td><td>23</td><td>23</td><td></td><td>1</td><td>3</td><td></td><td>2</td></tr><tr><td>2026-11-21</td><td class="mono">fifths_circle</td><td class="mono">FifthsCircle</td><td>7</td><td>7</td><td></td><td></td><td></td><td></td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">hconv</td><td class="mono">HconvCore</td><td>6</td><td>6</td><td></td><td>1</td><td>3</td><td></td><td>48</td></tr><tr><td>2026-11-21</td><td class="mono">hconv</td><td class="mono">HconvIwasawa</td><td>25</td><td>25</td><td></td><td>2</td><td></td><td></td><td>2</td></tr><tr><td>2026-11-21</td><td class="mono">hconv</td><td class="mono">HconvLevels</td><td>16</td><td>16</td><td></td><td>2</td><td>2</td><td></td><td>43</td></tr><tr><td>2026-11-21</td><td class="mono">hodge_kernel</td><td class="mono">HodgeKernel</td><td>68</td><td>68</td><td></td><td>3</td><td></td><td></td><td>25</td></tr><tr><td>2026-11-21</td><td class="mono">kerr_doubling</td><td class="mono">KerrDoubling</td><td>8</td><td>8</td><td></td><td></td><td></td><td></td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">kerr_factor</td><td class="mono">KerrFactor</td><td>5</td><td>5</td><td></td><td></td><td></td><td></td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">letter_codes</td><td class="mono">LetterCodes</td><td>9</td><td>9</td><td></td><td></td><td></td><td></td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">level_pencil</td><td class="mono">LevelPencil</td><td>13</td><td>13</td><td></td><td></td><td>4</td><td></td><td>0</td></tr><tr><td>2026-11-21</td><td class="mono">mode_clock</td><td class="mono">ModeClock</td><td>27</td><td>27</td><td></td><td></td><td></td><td></td><td>1</td></tr><tr><td>2026-11-21</td><td class="mono">spiral_time</td><td class="mono">SpiralTime</td><td>15</td><td>15</td><td></td><td>2</td><td></td><td></td><td>4</td></tr><tr><td>2026-11-21</td><td class="mono">tower_doors</td><td class="mono">TowerDoors</td><td>16</td><td>16</td><td></td><td>2</td><td>3</td><td></td><td>41</td></tr></tbody></table></div>
-  <p class="note">On sorryAx (the open nodes these modules name):</p><ul class="note"><li><a class="mono" href="index.html#/node/RH.CoinPays.coin_pays">RH.CoinPays.coin_pays</a> <span class="badge b-sealed">sealed</span></li><li><a class="mono" href="index.html#/node/RH.CoinPays.ramanujanAt">RH.CoinPays.ramanujanAt</a> <span class="badge b-sealed">sealed</span></li><li><a class="mono" href="index.html#/search/hasse_3375">RH.ClosedPolynomial.hasse_3375</a> <span class="badge b-intake">intake</span><span class="badge b-open">sorryAx</span></li><li><a class="mono" href="index.html#/search/hasse_8000">RH.ClosedPolynomial.hasse_8000</a> <span class="badge b-intake">intake</span><span class="badge b-open">sorryAx</span></li><li><a class="mono" href="index.html#/search/ssRootsTwo_eq_coins">RH.ClosedPolynomial.ssRootsTwo_eq_coins</a> <span class="badge b-intake">intake</span><span class="badge b-open">sorryAx</span></li></ul>
+  <p class="note">On sorryAx (the open nodes these modules name):</p><ul class="note"><li><a class="mono" href="graph.html#/node/RH.CoinPays.coin_pays">RH.CoinPays.coin_pays</a> <span class="badge b-sealed">sealed</span></li><li><a class="mono" href="graph.html#/node/RH.CoinPays.ramanujanAt">RH.CoinPays.ramanujanAt</a> <span class="badge b-sealed">sealed</span></li><li><a class="mono" href="graph.html#/node/RH.ClosedPolynomial.hasse_3375">RH.ClosedPolynomial.hasse_3375</a> <span class="badge b-sealed">sealed</span></li><li><a class="mono" href="graph.html#/node/RH.ClosedPolynomial.hasse_8000">RH.ClosedPolynomial.hasse_8000</a> <span class="badge b-sealed">sealed</span></li><li><a class="mono" href="graph.html#/node/RH.ClosedPolynomial.ssRootsTwo_eq_coins">RH.ClosedPolynomial.ssRootsTwo_eq_coins</a> <span class="badge b-sealed">sealed</span></li></ul>
   <p class="note">Files of these dates not on the intake map (they need build paths the map's script does not supply):</p><ul class="note"><li><span class="mono">intake/raw/plans_2026-11-21/closed_polynomial/ExponentEveryLevel.lean</span>: 6 axiom lines in <span class="mono">ExponentEveryLevel.out</span>, 0 with sorryAx</li><li><span class="mono">intake/raw/plans_2026-11-20/level_join/FamilyJoin.lean</span>: 6 axiom lines in <span class="mono">FamilyJoin.out</span>, 0 with sorryAx</li><li><span class="mono">intake/raw/plans_2026-11-20/alpo_skeleton/Skeleton.lean</span>: no recorded output file read here</li><li><span class="mono">intake/raw/plans_2026-11-20/alpo_skeleton/Core.lean</span>: no recorded output file read here</li><li><span class="mono">intake/raw/plans_2026-11-20/alpo_formalism/ChebyshevAverage.lean</span>: no recorded output file read here</li><li><span class="mono">intake/raw/plans_2026-11-20/alpo_formalism/FamilyW3.lean</span>: no recorded output file read here</li></ul>
 </section>
 <section id="doors-s">
   <h2>Doors and equivalences</h2>
   <p class="lede">Every theorem of these modules that Lean marks as a door to RH or an equivalence with it, with its hypotheses
   and conclusion as Lean prints them.</p>
-  <div class="card"><div class="ctx"><a class="mono" href="index.html#/door/RH.DRHDoors.riemannHypothesis_of_deepRHZeta">RH.DRHDoors.riemannHypothesis_of_deepRHZeta</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(h : RH.DRHDoors.DeepRHZeta)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.FamilyDoor.riemannZeta_ne_zero_of_rh">RH.FamilyDoor.riemannZeta_ne_zero_of_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(h : RiemannHypothesis)
+  <div class="card"><div class="ctx"><a class="mono" href="graph.html#/door/RH.DRHDoors.riemannHypothesis_of_deepRHZeta">RH.DRHDoors.riemannHypothesis_of_deepRHZeta</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(h : RH.DRHDoors.DeepRHZeta)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.FamilyDoor.riemannZeta_ne_zero_of_rh">RH.FamilyDoor.riemannZeta_ne_zero_of_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(h : RiemannHypothesis)
 (hs : 1 / 2 &lt; s.re)
 (hs1 : s ≠ 1)
-⊢ riemannZeta s ≠ 0</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.GzAuxiliary.riemannHypothesis_of_gzAux">RH.GzAuxiliary.riemannHypothesis_of_gzAux</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(h : ∀ (ε : ℝ), 0 &lt; ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → Nonempty (RH.GzAuxiliary.GzAux x (C * x ^ (1 / 2 + ε))))
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HconvCore.hconv_iff_rh">RH.HconvCore.hconv_iff_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-equiv">⟺ RH</span><pre class="cc">(hq : Nat.Prime q)
-⊢ RH.HconvCore.DeficitLimit q ↔ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HconvCore.intertwining_hconv_rh">RH.HconvCore.intertwining_hconv_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(N : ℕ → ℝ → (ℝ → ℝ) → ℝ)
+⊢ riemannZeta s ≠ 0</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.GzAuxiliary.riemannHypothesis_of_gzAux">RH.GzAuxiliary.riemannHypothesis_of_gzAux</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(h : ∀ (ε : ℝ), 0 &lt; ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → Nonempty (RH.GzAuxiliary.GzAux x (C * x ^ (1 / 2 + ε))))
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.HconvCore.hconv_iff_rh">RH.HconvCore.hconv_iff_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-equiv">⟺ RH</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RH.HconvCore.DeficitLimit q ↔ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.HconvCore.intertwining_hconv_rh">RH.HconvCore.intertwining_hconv_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(N : ℕ → ℝ → (ℝ → ℝ) → ℝ)
 (hN : ∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ), 0 ≤ N k y v)
 (hconv : ∀ (y : ℝ) (v : ℝ → ℝ),
   1 &lt; y → RH.Thesis.IsWindow y v → Filter.Tendsto (fun k =&gt; N k y v) Filter.atTop (nhds (RH.Thesis.weilForm y v)))
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HconvLevels.riemannHypothesis_of_gram">RH.HconvLevels.riemannHypothesis_of_gram</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(T : RH.TowerDoors.Tower q)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.HconvLevels.riemannHypothesis_of_gram">RH.HconvLevels.riemannHypothesis_of_gram</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(T : RH.TowerDoors.Tower q)
 (Φ : (n : ℕ) → ℝ → (ℝ → ℝ) → T.ι n → ℝ)
 (gram : ∀ (y : ℝ) (v : ℝ → ℝ),
   1 &lt; y →
     RH.Thesis.IsWindow y v →
       Filter.Tendsto (fun n =&gt; ∑ i, (T.page n).mass i * Φ n y v i ^ 2) Filter.atTop (nhds (RH.Thesis.weilForm y v)))
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HconvLevels.riemannHypothesis_of_realisation">RH.HconvLevels.riemannHypothesis_of_realisation</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.HconvLevels.riemannHypothesis_of_realisation">RH.HconvLevels.riemannHypothesis_of_realisation</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
 (T : RH.TowerDoors.Tower q)
 (R : RH.HconvLevels.Realisation T)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HconvLevels.tower_door_says_nothing">RH.HconvLevels.tower_door_says_nothing</a> <span class="badge b-sealed">sealed</span><span class="badge b-equiv">⟺ RH</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.HconvLevels.tower_door_says_nothing">RH.HconvLevels.tower_door_says_nothing</a> <span class="badge b-sealed">sealed</span><span class="badge b-equiv">⟺ RH</span><pre class="cc">(hq : Nat.Prime q)
 (T : RH.TowerDoors.Tower q)
 (hpos : ∀ (n : ℕ), ∃ u, ∑ i, (T.page n).mass i * u i = 0 ∧ 0 &lt; RH.TowerDoors.familyPencil (T.page n) u)
 ⊢ (∃ Φ,
@@ -374,19 +374,19 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
               RH.Thesis.poleMoment v = 0 →
                 Filter.Tendsto (fun n =&gt; RH.TowerDoors.familyPencil (T.page n) (Φ n y v)) Filter.atTop
                   (nhds (RH.BrandtLatch.zetaDeficit q y v))) ↔
-  RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HodgeKernel.riemannHypothesis_of_hodgeIndex">RH.HodgeKernel.riemannHypothesis_of_hodgeIndex</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : RH.HodgeKernel.HodgeIndex)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HodgeKernel.riemannHypothesis_of_relPositive">RH.HodgeKernel.riemannHypothesis_of_relPositive</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : RH.HodgeKernel.RelPositive)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HodgeKernel.riemannHypothesis_of_stability">RH.HodgeKernel.riemannHypothesis_of_stability</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(h : RH.Thesis.StabilityHypothesis)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.IwasawaHconv.riemannHypothesis_of_below">RH.IwasawaHconv.riemannHypothesis_of_below</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(T : RH.TowerDoors.IcosianIwasawa q)
+  RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.HodgeKernel.riemannHypothesis_of_hodgeIndex">RH.HodgeKernel.riemannHypothesis_of_hodgeIndex</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : RH.HodgeKernel.HodgeIndex)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.HodgeKernel.riemannHypothesis_of_relPositive">RH.HodgeKernel.riemannHypothesis_of_relPositive</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : RH.HodgeKernel.RelPositive)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.HodgeKernel.riemannHypothesis_of_stability">RH.HodgeKernel.riemannHypothesis_of_stability</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(h : RH.Thesis.StabilityHypothesis)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.IwasawaHconv.riemannHypothesis_of_below">RH.IwasawaHconv.riemannHypothesis_of_below</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(T : RH.TowerDoors.IcosianIwasawa q)
 (Φ : (n : ℕ) → ℝ → (ℝ → ℝ) → T.ι n → ℝ)
 (below : ∀ (y : ℝ) (v : ℝ → ℝ),
   1 &lt; y → RH.Thesis.IsWindow y v → ∀ (n : ℕ), RH.IwasawaHconv.ngram T n (Φ n y v) ≤ RH.Thesis.weilForm y v)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.IwasawaHconv.riemannHypothesis_of_iwasawa">RH.IwasawaHconv.riemannHypothesis_of_iwasawa</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(T : RH.TowerDoors.IcosianIwasawa q)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.IwasawaHconv.riemannHypothesis_of_iwasawa">RH.IwasawaHconv.riemannHypothesis_of_iwasawa</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(T : RH.TowerDoors.IcosianIwasawa q)
 (R : RH.IwasawaHconv.IwasawaRealisation T)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.LatchClose.riemannHypothesis_of_deficit_approx">RH.LatchClose.riemannHypothesis_of_deficit_approx</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.LatchClose.riemannHypothesis_of_deficit_approx">RH.LatchClose.riemannHypothesis_of_deficit_approx</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
 (h : ∀ (y : ℝ) (v : ℝ → ℝ),
   RH.LatchClose.Side q y v → ∀ (ε : ℝ), 0 &lt; ε → ∃ d, 0 ≤ d ∧ d ≤ RH.BrandtLatch.zetaDeficit q y v + ε)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.LatchClose.riemannHypothesis_of_deficit_lower">RH.LatchClose.riemannHypothesis_of_deficit_lower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.LatchClose.riemannHypothesis_of_deficit_lower">RH.LatchClose.riemannHypothesis_of_deficit_lower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
 (D : ℝ → (ℝ → ℝ) → ℝ)
 (hD : ∀ (y : ℝ) (v : ℝ → ℝ),
   1 &lt; y →
@@ -396,7 +396,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
     RH.Thesis.IsWindow y v →
       RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) →
         RH.Thesis.poleMoment v = 0 → D y v ≤ RH.BrandtLatch.zetaDeficit q y v)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.LatchClose.riemannHypothesis_of_phi4_lower">RH.LatchClose.riemannHypothesis_of_phi4_lower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.LatchClose.riemannHypothesis_of_phi4_lower">RH.LatchClose.riemannHypothesis_of_phi4_lower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
 (s : ℝ → (ℝ → ℝ) → ℕ → Finset ι)
 (w : ℝ → (ℝ → ℝ) → ℕ → ι → ℝ)
 (bl : ℝ → (ℝ → ℝ) → ℕ → ι → RH.LatchClose.BrandtLevel)
@@ -417,7 +417,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
         ∃ N,
           RH.LatchClose.phi4LevelSum (s y v N) (w y v N) (bl y v N) (xw y v N) (Γ y v) ≤
             RH.BrandtLatch.zetaDeficit q y v + ε)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.LatchClose.riemannHypothesis_of_phi4_lower_single">RH.LatchClose.riemannHypothesis_of_phi4_lower_single</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.LatchClose.riemannHypothesis_of_phi4_lower_single">RH.LatchClose.riemannHypothesis_of_phi4_lower_single</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
 (s : ℝ → (ℝ → ℝ) → Finset ι)
 (w : ℝ → (ℝ → ℝ) → ι → ℝ)
 (bl : ℝ → (ℝ → ℝ) → ι → RH.LatchClose.BrandtLevel)
@@ -433,7 +433,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
 (hlow : ∀ (y : ℝ) (v : ℝ → ℝ),
   RH.LatchClose.Side q y v →
     RH.LatchClose.phi4LevelSum (s y v) (w y v) (bl y v) (xw y v) (Γ y v) ≤ RH.BrandtLatch.zetaDeficit q y v)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.LevelJoin.HeckeTwo.riemannHypothesis_of_levelRiesz">RH.LevelJoin.HeckeTwo.riemannHypothesis_of_levelRiesz</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(σ : ℝ)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.LevelJoin.HeckeTwo.riemannHypothesis_of_levelRiesz">RH.LevelJoin.HeckeTwo.riemannHypothesis_of_levelRiesz</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(σ : ℝ)
 (hσ : σ = 1 ∨ σ = -1)
 (hbound : ∀ (ε : ℝ),
   0 &lt; ε →
@@ -454,9 +454,9 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
                   x * Real.log x +
                 (1 + Real.eulerMascheroniConstant) * x) ≤
             C * x ^ (1 / 2 + ε))
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.ModeClock.rh_iff_zeros_clocks">RH.ModeClock.rh_iff_zeros_clocks</a> <span class="badge b-sealed">sealed</span><span class="badge b-equiv">⟺ RH</span><pre class="cc">RiemannHypothesis ↔ ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → ∃ T, T ≠ 0 ∧ Function.Periodic (RH.ModeClock.flow ρ) T</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.SpiralTime.halfStepTransport_iff_rh">RH.SpiralTime.halfStepTransport_iff_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-equiv">⟺ RH</span><pre class="cc">RH.SpiralTime.HalfStepTransport ↔ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.SpiralTime.riemannHypothesis_of_halfStepTransport">RH.SpiralTime.riemannHypothesis_of_halfStepTransport</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(h : RH.SpiralTime.HalfStepTransport)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.SpiralTime.riemannHypothesis_of_spiralTransport">RH.SpiralTime.riemannHypothesis_of_spiralTransport</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(h : RH.SpiralTime.SpiralTransport)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.SpiralTime.spiralTransport_iff_rh">RH.SpiralTime.spiralTransport_iff_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-equiv">⟺ RH</span><pre class="cc">RH.SpiralTime.SpiralTransport ↔ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.StepanovWindows.riemannHypothesis_of_stepanov_windows">RH.StepanovWindows.riemannHypothesis_of_stepanov_windows</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(C : ℝ)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.ModeClock.rh_iff_zeros_clocks">RH.ModeClock.rh_iff_zeros_clocks</a> <span class="badge b-sealed">sealed</span><span class="badge b-equiv">⟺ RH</span><pre class="cc">RiemannHypothesis ↔ ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → ∃ T, T ≠ 0 ∧ Function.Periodic (RH.ModeClock.flow ρ) T</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.SpiralTime.halfStepTransport_iff_rh">RH.SpiralTime.halfStepTransport_iff_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-equiv">⟺ RH</span><pre class="cc">RH.SpiralTime.HalfStepTransport ↔ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.SpiralTime.riemannHypothesis_of_halfStepTransport">RH.SpiralTime.riemannHypothesis_of_halfStepTransport</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(h : RH.SpiralTime.HalfStepTransport)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.SpiralTime.riemannHypothesis_of_spiralTransport">RH.SpiralTime.riemannHypothesis_of_spiralTransport</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(h : RH.SpiralTime.SpiralTransport)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.SpiralTime.spiralTransport_iff_rh">RH.SpiralTime.spiralTransport_iff_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-equiv">⟺ RH</span><pre class="cc">RH.SpiralTime.SpiralTransport ↔ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.StepanovWindows.riemannHypothesis_of_stepanov_windows">RH.StepanovWindows.riemannHypothesis_of_stepanov_windows</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(C : ℝ)
 (ε₁ : ℝ)
 (hC : 0 ≤ C)
 (hε₁ : 0 &lt; ε₁)
@@ -469,9 +469,9 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
             ∃ n nT nT2 m b k aE Err,
               RH.StepanovWindows.SizeWindows C ε x n nT nT2 m b k aE Err ∧
                 ↑nT * ↑m * b * (↑nT2 / ↑n / 2) * (RH.GzDoor.Gz x - 4 * x ^ (1 / 2 + ε)) ≤ Err + 2 * ↑nT * ↑m * b / x)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.ThermalChessboard.riemannHypothesis_of_rungs">RH.ThermalChessboard.riemannHypothesis_of_rungs</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : ∀ (k : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (3 * 2 ^ (k + 1)) g → 0 ≤ RH.Thesis.weilForm (3 * 2 ^ (k + 1)) g)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.ThermalChessboard.riemannHypothesis_of_splitCarry">RH.ThermalChessboard.riemannHypothesis_of_splitCarry</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : ∀ (k : ℕ), RH.ThermalChessboard.SplitCarryAt (3 * 2 ^ k))
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.TowerDoors.riemannHypothesis_of_icosian_tower">RH.TowerDoors.riemannHypothesis_of_icosian_tower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.ThermalChessboard.riemannHypothesis_of_rungs">RH.ThermalChessboard.riemannHypothesis_of_rungs</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : ∀ (k : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (3 * 2 ^ (k + 1)) g → 0 ≤ RH.Thesis.weilForm (3 * 2 ^ (k + 1)) g)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.ThermalChessboard.riemannHypothesis_of_splitCarry">RH.ThermalChessboard.riemannHypothesis_of_splitCarry</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : ∀ (k : ℕ), RH.ThermalChessboard.SplitCarryAt (3 * 2 ^ k))
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.TowerDoors.riemannHypothesis_of_icosian_tower">RH.TowerDoors.riemannHypothesis_of_icosian_tower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
 (T : RH.TowerDoors.IcosianIwasawa q)
 (Φ : (n : ℕ) → ℝ → (ℝ → ℝ) → T.ι n → ℝ)
 (hcusp : ∀ (n : ℕ) (y : ℝ) (v : ℝ → ℝ),
@@ -483,7 +483,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
         RH.Thesis.poleMoment v = 0 →
           Filter.Tendsto (fun n =&gt; RH.TowerDoors.familyPencil (T.page n) (Φ n y v)) Filter.atTop
             (nhds (RH.BrandtLatch.zetaDeficit q y v)))
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.TowerDoors.riemannHypothesis_of_tower">RH.TowerDoors.riemannHypothesis_of_tower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.TowerDoors.riemannHypothesis_of_tower">RH.TowerDoors.riemannHypothesis_of_tower</a> <span class="badge b-intake">intake</span><span class="badge b-door">door</span><pre class="cc">(hq : Nat.Prime q)
 (T : RH.TowerDoors.Tower q)
 (Φ : (n : ℕ) → ℝ → (ℝ → ℝ) → T.ι n → ℝ)
 (hcusp : ∀ (n : ℕ) (y : ℝ) (v : ℝ → ℝ),
@@ -495,23 +495,23 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
         RH.Thesis.poleMoment v = 0 →
           Filter.Tendsto (fun n =&gt; RH.TowerDoors.familyPencil (T.page n) (Φ n y v)) Filter.atTop
             (nhds (RH.BrandtLatch.zetaDeficit q y v)))
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.UpperLandau.riemannHypothesis_of_Gz_upper">RH.UpperLandau.riemannHypothesis_of_Gz_upper</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(hbound : ∀ (ε : ℝ), 0 &lt; ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → RH.GzDoor.Gz x ≤ C * x ^ (1 / 2 + ε))
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.UpperLandau.riemannHypothesis_of_Gz_upper">RH.UpperLandau.riemannHypothesis_of_Gz_upper</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(hbound : ∀ (ε : ℝ), 0 &lt; ε → ∃ C X0, ∀ (x : ℝ), X0 ≤ x → RH.GzDoor.Gz x ≤ C * x ^ (1 / 2 + ε))
 ⊢ RiemannHypothesis</pre></div></div>
 </section>
-<section id="exp"><h2>The exponent form</h2><p class="lede">An eigenvalue of T_p is a + b with ab = p; the rung x carries aˣ + bˣ, and the ladder doubles by t ↦ t² − 2.</p><div class="card"><div class="ctx"><a class="mono" href="index.html#/node/RH.ExponentLadder.pw_double_norm">RH.ExponentLadder.pw_double_norm</a> <span class="badge b-sealed">sealed</span><pre class="cc">(a : F)
+<section id="exp"><h2>The exponent form</h2><p class="lede">An eigenvalue of T_p is a + b with ab = p; the rung x carries aˣ + bˣ, and the ladder doubles by t ↦ t² − 2.</p><div class="card"><div class="ctx"><a class="mono" href="graph.html#/node/RH.ExponentLadder.pw_double_norm">RH.ExponentLadder.pw_double_norm</a> <span class="badge b-sealed">sealed</span><pre class="cc">(a : F)
 (b : F)
 (r : F)
 (hr : r ^ 2 = a * b)
 (hr0 : r ≠ 0)
 (k : ℕ)
-⊢ RH.ExponentLadder.pw a b (2 * k) / r ^ (2 * k) = (RH.ExponentLadder.pw a b k / r ^ k) ^ 2 - 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ExponentLadder.hk_sub_pw_three">RH.ExponentLadder.hk_sub_pw_three</a> <span class="badge b-sealed">sealed</span><pre class="cc">(a : R)
+⊢ RH.ExponentLadder.pw a b (2 * k) / r ^ (2 * k) = (RH.ExponentLadder.pw a b k / r ^ k) ^ 2 - 2</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ExponentLadder.hk_sub_pw_three">RH.ExponentLadder.hk_sub_pw_three</a> <span class="badge b-sealed">sealed</span><pre class="cc">(a : R)
 (b : R)
-⊢ RH.ExponentLadder.hk a b 3 - RH.ExponentLadder.pw a b 3 = a * b * (a + b)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ExponentLadder.point_counts_167">RH.ExponentLadder.point_counts_167</a> <span class="badge b-sealed">sealed</span><pre class="cc">2 * (2 + 1) - RH.LevelJoin.HeckeTwo.trB RH.FillM8.c167 = 2 ∧
+⊢ RH.ExponentLadder.hk a b 3 - RH.ExponentLadder.pw a b 3 = a * b * (a + b)</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ExponentLadder.point_counts_167">RH.ExponentLadder.point_counts_167</a> <span class="badge b-sealed">sealed</span><pre class="cc">2 * (2 + 1) - RH.LevelJoin.HeckeTwo.trB RH.FillM8.c167 = 2 ∧
   2 * (4 + 1) - (RH.LevelJoin.HeckeTwo.trBSq RH.FillM8.c167 - 4 * 15) = 20 ∧
-    2 * (8 + 1) - (RH.ExponentLadder.trCube RH.FillM8.c167 - 6 * RH.LevelJoin.HeckeTwo.trB RH.FillM8.c167) = 8</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ExponentDeficit.deficit_eq">RH.ExponentDeficit.deficit_eq</a> <span class="badge b-sealed">sealed</span><pre class="cc">(a : R)
+    2 * (8 + 1) - (RH.ExponentLadder.trCube RH.FillM8.c167 - 6 * RH.LevelJoin.HeckeTwo.trB RH.FillM8.c167) = 8</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ExponentDeficit.deficit_eq">RH.ExponentDeficit.deficit_eq</a> <span class="badge b-sealed">sealed</span><pre class="cc">(a : R)
 (b : R)
 (x : ℕ)
-⊢ 4 * (a * b) ^ x - RH.ExponentLadder.pw a b x ^ 2 = 2 * (a * b) ^ x - RH.ExponentLadder.pw a b (2 * x)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ExponentDeficit.sum_deficit_eq_points">RH.ExponentDeficit.sum_deficit_eq_points</a> <span class="badge b-sealed">sealed</span><pre class="cc">(s : Finset ι)
+⊢ 4 * (a * b) ^ x - RH.ExponentLadder.pw a b x ^ 2 = 2 * (a * b) ^ x - RH.ExponentLadder.pw a b (2 * x)</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ExponentDeficit.sum_deficit_eq_points">RH.ExponentDeficit.sum_deficit_eq_points</a> <span class="badge b-sealed">sealed</span><pre class="cc">(s : Finset ι)
 (a : ι → R)
 (b : ι → R)
 (P : R)
@@ -519,39 +519,39 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
 (h : ∀ i ∈ s, a i * b i = P)
 (N : R)
 (hN : N = P ^ (2 * x) + 1 - ∑ i ∈ s, RH.ExponentLadder.pw (a i) (b i) (2 * x))
-⊢ ∑ i ∈ s, (4 * P ^ x - RH.ExponentLadder.pw (a i) (b i) x ^ 2) = N - (P ^ (2 * x) + 1 - 2 * ↑s.card * P ^ x)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ExponentDeficit.deficitTrace_eq_points">RH.ExponentDeficit.deficitTrace_eq_points</a> <span class="badge b-sealed">sealed</span><pre class="cc">(c : RH.FillM8.BrandtCert n)
-⊢ RH.ExponentDeficit.deficitTrace c = RH.ExponentLevels.pointsF4 c - RH.ExponentDeficit.weilLowerF4 (↑n - 1)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ExponentDeficit.deficit_167">RH.ExponentDeficit.deficit_167</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.ExponentDeficit.deficitTrace RH.FillM8.c167 = 71 ∧
-  RH.ExponentLevels.pointsF4 RH.FillM8.c167 = 20 ∧ RH.ExponentDeficit.weilLowerF4 (15 - 1) = -51</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ExponentLevels.pointsF2_eq">RH.ExponentLevels.pointsF2_eq</a> <span class="badge b-sealed">sealed</span><pre class="cc">(c : RH.FillM8.BrandtCert n)
+⊢ ∑ i ∈ s, (4 * P ^ x - RH.ExponentLadder.pw (a i) (b i) x ^ 2) = N - (P ^ (2 * x) + 1 - 2 * ↑s.card * P ^ x)</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ExponentDeficit.deficitTrace_eq_points">RH.ExponentDeficit.deficitTrace_eq_points</a> <span class="badge b-sealed">sealed</span><pre class="cc">(c : RH.FillM8.BrandtCert n)
+⊢ RH.ExponentDeficit.deficitTrace c = RH.ExponentLevels.pointsF4 c - RH.ExponentDeficit.weilLowerF4 (↑n - 1)</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ExponentDeficit.deficit_167">RH.ExponentDeficit.deficit_167</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.ExponentDeficit.deficitTrace RH.FillM8.c167 = 71 ∧
+  RH.ExponentLevels.pointsF4 RH.FillM8.c167 = 20 ∧ RH.ExponentDeficit.weilLowerF4 (15 - 1) = -51</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ExponentLevels.pointsF2_eq">RH.ExponentLevels.pointsF2_eq</a> <span class="badge b-sealed">sealed</span><pre class="cc">(c : RH.FillM8.BrandtCert n)
 (q : ℕ)
 (h : 2 * RH.LevelJoin.HeckeTwo.trB c = RH.LevelJoin.HeckeTwo.traceTwoZ q)
 ⊢ 2 * RH.ExponentLevels.pointsF2 c =
-  8 + RH.LevelJoin.HeckeTwo.chi8mZ q + 2 * RH.LevelJoin.HeckeTwo.chi7mZ q + RH.LevelJoin.HeckeTwo.chi4Z q</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ExponentLevels.pointsF4_eq">RH.ExponentLevels.pointsF4_eq</a> <span class="badge b-sealed">sealed</span><pre class="cc">(c : RH.FillM8.BrandtCert n)
+  8 + RH.LevelJoin.HeckeTwo.chi8mZ q + 2 * RH.LevelJoin.HeckeTwo.chi7mZ q + RH.LevelJoin.HeckeTwo.chi4Z q</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ExponentLevels.pointsF4_eq">RH.ExponentLevels.pointsF4_eq</a> <span class="badge b-sealed">sealed</span><pre class="cc">(c : RH.FillM8.BrandtCert n)
 (q : ℕ)
 (h : 12 * RH.LevelJoin.HeckeTwo.trBSq c = RH.LevelJoin.HeckeTwo.traceSqZ q n)
 ⊢ 12 * RH.ExponentLevels.pointsF4 c =
   120 + 24 * ↑n - (↑q - 1) - 9 * (1 - RH.LevelJoin.HeckeTwo.chi4Z q) - 24 * (1 - RH.LevelJoin.HeckeTwo.chi15mZ q) -
       16 * (1 - RH.LevelJoin.HeckeTwo.chi3Z q) -
-    12 * (1 - RH.LevelJoin.HeckeTwo.chi7mZ q)</pre></div></div></section><section id="closed"><h2>The closed polynomial</h2><p class="lede">The diagonal of the modular polynomial at each rung, and its supersingular roots as the coins of the level.</p><div class="card"><div class="ctx"><a class="mono" href="index.html#/search/phi2_diag">RH.ClosedPolynomial.phi2_diag</a> <span class="badge b-intake">intake</span><pre class="cc">(x : R)
-⊢ RH.ClosedPolynomial.phi2 x x = -((x - 8000) * (x - 1728) * (x + 3375) ^ 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/phi4_diag">RH.ClosedPolynomial.phi4_diag</a> <span class="badge b-intake">intake</span><pre class="cc">(x : R)
-⊢ RH.ClosedPolynomial.phi4 x x = 2 * RH.ClosedPolynomial.phi4diag x</pre></div><div class="ctx"><a class="mono" href="index.html#/search/phi4_of_phi2">RH.ClosedPolynomial.phi4_of_phi2</a> <span class="badge b-intake">intake</span><pre class="cc">(x : R)
+    12 * (1 - RH.LevelJoin.HeckeTwo.chi7mZ q)</pre></div></div></section><section id="closed"><h2>The closed polynomial</h2><p class="lede">The diagonal of the modular polynomial at each rung, and its supersingular roots as the coins of the level.</p><div class="card"><div class="ctx"><a class="mono" href="graph.html#/node/RH.ClosedPolynomial.phi2_diag">RH.ClosedPolynomial.phi2_diag</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : R)
+⊢ RH.ClosedPolynomial.phi2 x x = -((x - 8000) * (x - 1728) * (x + 3375) ^ 2)</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ClosedPolynomial.phi4_diag">RH.ClosedPolynomial.phi4_diag</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : R)
+⊢ RH.ClosedPolynomial.phi4 x x = 2 * RH.ClosedPolynomial.phi4diag x</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ClosedPolynomial.phi4_of_phi2">RH.ClosedPolynomial.phi4_of_phi2</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : R)
 (y : R)
 (z : R)
 (h1 : RH.ClosedPolynomial.phi2 x z = 0)
 (h2 : RH.ClosedPolynomial.phi2 z y = 0)
-⊢ RH.ClosedPolynomial.phi4 x y * (x - y) ^ 3 = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hasse_1728">RH.ClosedPolynomial.hasse_1728</a> <span class="badge b-intake">intake</span><pre class="cc">(q : ℕ)
+⊢ RH.ClosedPolynomial.phi4 x y * (x - y) ^ 3 = 0</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ClosedPolynomial.hasse_1728">RH.ClosedPolynomial.hasse_1728</a> <span class="badge b-sealed">sealed</span><pre class="cc">(q : ℕ)
 (hq : 5 ≤ q)
-⊢ RH.ClosedPolynomial.hasse q (RH.ClosedPolynomial.f1728 q) = 0 ↔ RH.LevelJoin.HeckeTwo.chi4Z q = -1</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hasse_8000">RH.ClosedPolynomial.hasse_8000</a> <span class="badge b-intake">intake</span><span class="badge b-open">sorryAx</span><pre class="cc">(q : ℕ)
+⊢ RH.ClosedPolynomial.hasse q (RH.ClosedPolynomial.f1728 q) = 0 ↔ RH.LevelJoin.HeckeTwo.chi4Z q = -1</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ClosedPolynomial.hasse_8000">RH.ClosedPolynomial.hasse_8000</a> <span class="badge b-sealed">sealed</span><pre class="cc">(q : ℕ)
 (hq : 5 ≤ q)
-⊢ RH.ClosedPolynomial.hasse q (RH.ClosedPolynomial.f8000 q) = 0 ↔ RH.LevelJoin.HeckeTwo.chi8mZ q = -1</pre></div><div class="ctx"><a class="mono" href="index.html#/search/ssRootsTwo_eq_coins">RH.ClosedPolynomial.ssRootsTwo_eq_coins</a> <span class="badge b-intake">intake</span><span class="badge b-open">sorryAx</span><pre class="cc">(q : ℕ)
+⊢ RH.ClosedPolynomial.hasse q (RH.ClosedPolynomial.f8000 q) = 0 ↔ RH.LevelJoin.HeckeTwo.chi8mZ q = -1</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ClosedPolynomial.ssRootsTwo_eq_coins">RH.ClosedPolynomial.ssRootsTwo_eq_coins</a> <span class="badge b-sealed">sealed</span><pre class="cc">(q : ℕ)
 (hq : 5 ≤ q)
 (h7 : q ≠ 7)
-⊢ 2 * RH.ClosedPolynomial.ssRootsTwo q = RH.LevelJoin.HeckeTwo.traceTwoZ q</pre></div><div class="ctx"><a class="mono" href="index.html#/search/traceSqZ_ssCount">RH.ClosedPolynomial.traceSqZ_ssCount</a> <span class="badge b-intake">intake</span><pre class="cc">(p : ℕ)
+⊢ 2 * RH.ClosedPolynomial.ssRootsTwo q = RH.LevelJoin.HeckeTwo.traceTwoZ q</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ClosedPolynomial.traceSqZ_ssCount">RH.ClosedPolynomial.traceSqZ_ssCount</a> <span class="badge b-sealed">sealed</span><pre class="cc">(p : ℕ)
 (hp : Nat.Prime p)
 ⊢ RH.LevelJoin.HeckeTwo.traceSqZ p (RH.FillM8.ssCount p) =
-  6 * RH.ClosedPolynomial.traceFourZ p + 36 * ↑(RH.FillM8.ssCount p)</pre></div><div class="ctx"><a class="mono" href="index.html#/search/trace_eq_ssRoots_167">RH.ClosedPolynomial.trace_eq_ssRoots_167</a> <span class="badge b-intake">intake</span><pre class="cc">RH.LevelJoin.HeckeTwo.trB RH.FillM8.c167 = RH.ClosedPolynomial.ssRootsTwo 167</pre></div><div class="ctx"><a class="mono" href="index.html#/search/traceEight_167">RH.ClosedPolynomial.traceEight_167</a> <span class="badge b-intake">intake</span><pre class="cc">RH.ClosedPolynomial.trBCube RH.FillM8.c167 - 5 * RH.LevelJoin.HeckeTwo.trB RH.FillM8.c167 =
-  RH.ClosedPolynomial.traceEightZ 167</pre></div></div></section><section id="pencil"><h2>The levels&#x27; pencils</h2><p class="lede">The cusp trace of the pencil 8 − T₂² at each prime level as a count of coins, and its sum over the levels.</p><div class="card"><div class="ctx"><a class="mono" href="index.html#/node/RH.LevelJoin.HeckeTwo.pencilTrace_167">RH.LevelJoin.HeckeTwo.pencilTrace_167</a> <span class="badge b-sealed">sealed</span><pre class="cc">12 * RH.LevelJoin.HeckeTwo.pencilZ RH.FillM8.c167 = RH.LevelJoin.HeckeTwo.pencilRHSZ 167</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.LevelPencil.pencilRHSZ_nonneg">RH.LevelPencil.pencilRHSZ_nonneg</a> <span class="badge b-sealed">sealed</span><pre class="cc">(q : ℕ)
+  6 * RH.ClosedPolynomial.traceFourZ p + 36 * ↑(RH.FillM8.ssCount p)</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ClosedPolynomial.trace_eq_ssRoots_167">RH.ClosedPolynomial.trace_eq_ssRoots_167</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.LevelJoin.HeckeTwo.trB RH.FillM8.c167 = RH.ClosedPolynomial.ssRootsTwo 167</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ClosedPolynomial.traceEight_167">RH.ClosedPolynomial.traceEight_167</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.ClosedPolynomial.trBCube RH.FillM8.c167 - 5 * RH.LevelJoin.HeckeTwo.trB RH.FillM8.c167 =
+  RH.ClosedPolynomial.traceEightZ 167</pre></div></div></section><section id="pencil"><h2>The levels&#x27; pencils</h2><p class="lede">The cusp trace of the pencil 8 − T₂² at each prime level as a count of coins, and its sum over the levels.</p><div class="card"><div class="ctx"><a class="mono" href="graph.html#/node/RH.LevelJoin.HeckeTwo.pencilTrace_167">RH.LevelJoin.HeckeTwo.pencilTrace_167</a> <span class="badge b-sealed">sealed</span><pre class="cc">12 * RH.LevelJoin.HeckeTwo.pencilZ RH.FillM8.c167 = RH.LevelJoin.HeckeTwo.pencilRHSZ 167</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.LevelPencil.pencilRHSZ_nonneg">RH.LevelPencil.pencilRHSZ_nonneg</a> <span class="badge b-sealed">sealed</span><pre class="cc">(q : ℕ)
 (hq : 2 ≤ q)
-⊢ 0 ≤ RH.LevelJoin.HeckeTwo.pencilRHSZ q</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.LevelPencil.levelSum_pencil_gz">RH.LevelPencil.levelSum_pencil_gz</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : ℝ)
+⊢ 0 ≤ RH.LevelJoin.HeckeTwo.pencilRHSZ q</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.LevelPencil.levelSum_pencil_gz">RH.LevelPencil.levelSum_pencil_gz</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : ℝ)
 ⊢ RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelPencil.pencilR =
   (5 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) fun p =&gt; ↑p - 1) -
             7 *
@@ -560,7 +560,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
           9 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi4R -
         8 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi3R +
       24 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelPencil.chi15R +
-    12 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi7m</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.LevelPencil.gz_le_of_pencils">RH.LevelPencil.gz_le_of_pencils</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : ℝ)
+    12 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi7m</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.LevelPencil.gz_le_of_pencils">RH.LevelPencil.gz_le_of_pencils</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : ℝ)
 ⊢ 7 * RH.GzDoor.Gz x ≤
   (5 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) fun p =&gt; ↑p - 1) -
                 9 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi4R -
@@ -569,7 +569,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
           12 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi7m +
         7 * RH.LevelJoin.HeckeTwo.powersRiesz x -
       7 * (x * Real.log x) +
-    7 * ((1 + Real.eulerMascheroniConstant) * x)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.LevelJoin.HeckeTwo.Gz_eq_levels">RH.LevelJoin.HeckeTwo.Gz_eq_levels</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : ℝ)
+    7 * ((1 + Real.eulerMascheroniConstant) * x)</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.LevelJoin.HeckeTwo.Gz_eq_levels">RH.LevelJoin.HeckeTwo.Gz_eq_levels</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : ℝ)
 ⊢ RH.GzDoor.Gz x =
   12 / 7 *
           (RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.dimSubMass +
@@ -577,7 +577,7 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
             1 / 3 * RH.LevelJoin.HeckeTwo.levelSum x (RH.LevelJoin.HeckeTwo.rieszW x) RH.LevelJoin.HeckeTwo.chi3R) +
         RH.LevelJoin.HeckeTwo.powersRiesz x -
       x * Real.log x +
-    (1 + Real.eulerMascheroniConstant) * x</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.LevelJoin.HeckeTwo.riemannHypothesis_of_levelRiesz">RH.LevelJoin.HeckeTwo.riemannHypothesis_of_levelRiesz</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(σ : ℝ)
+    (1 + Real.eulerMascheroniConstant) * x</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.LevelJoin.HeckeTwo.riemannHypothesis_of_levelRiesz">RH.LevelJoin.HeckeTwo.riemannHypothesis_of_levelRiesz</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(σ : ℝ)
 (hσ : σ = 1 ∨ σ = -1)
 (hbound : ∀ (ε : ℝ),
   0 &lt; ε →
@@ -598,64 +598,64 @@ details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--s
                   x * Real.log x +
                 (1 + Real.eulerMascheroniConstant) * x) ≤
             C * x ^ (1 / 2 + ε))
-⊢ RiemannHypothesis</pre></div></div></section><section id="hconv"><h2>The convergence the deficit doors ask for</h2><p class="lede">What hconv is, where it holds, and which maps cannot supply it.</p><div class="card"><div class="ctx"><a class="mono" href="index.html#/search/hconv_iff_ramanujanAt">RH.HconvCore.hconv_iff_ramanujanAt</a> <span class="badge b-intake">intake</span><pre class="cc">(q : ℕ)
-⊢ RH.HconvCore.DeficitLimit q ↔ RH.BoundGivesHeat.RamanujanAt q</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HconvCore.hconv_iff_rh">RH.HconvCore.hconv_iff_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-equiv">⟺ RH</span><pre class="cc">(hq : Nat.Prime q)
-⊢ RH.HconvCore.DeficitLimit q ↔ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hconv_iff_coin_pays">RH.HconvCore.hconv_iff_coin_pays</a> <span class="badge b-intake">intake</span><pre class="cc">(hq : Nat.Prime q)
-⊢ RH.HconvCore.DeficitLimit q ↔ ∀ (T : ℝ), 0 ≤ T → (RH.CoinDoor.Owed T).encard ≤ (RH.CoinDoor.Paid T).encard</pre></div><div class="ctx"><a class="mono" href="index.html#/search/hconv_two_of_lt_five">RH.HconvCore.hconv_two_of_lt_five</a> <span class="badge b-intake">intake</span><pre class="cc">∃ D,
+⊢ RiemannHypothesis</pre></div></div></section><section id="hconv"><h2>The convergence the deficit doors ask for</h2><p class="lede">What hconv is, where it holds, and which maps cannot supply it.</p><div class="card"><div class="ctx"><a class="mono" href="graph.html#/search/hconv_iff_ramanujanAt">RH.HconvCore.hconv_iff_ramanujanAt</a> <span class="badge b-intake">intake</span><pre class="cc">(q : ℕ)
+⊢ RH.HconvCore.DeficitLimit q ↔ RH.BoundGivesHeat.RamanujanAt q</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.HconvCore.hconv_iff_rh">RH.HconvCore.hconv_iff_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-equiv">⟺ RH</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RH.HconvCore.DeficitLimit q ↔ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/search/hconv_iff_coin_pays">RH.HconvCore.hconv_iff_coin_pays</a> <span class="badge b-intake">intake</span><pre class="cc">(hq : Nat.Prime q)
+⊢ RH.HconvCore.DeficitLimit q ↔ ∀ (T : ℝ), 0 ≤ T → (RH.CoinDoor.Owed T).encard ≤ (RH.CoinDoor.Paid T).encard</pre></div><div class="ctx"><a class="mono" href="graph.html#/search/hconv_two_of_lt_five">RH.HconvCore.hconv_two_of_lt_five</a> <span class="badge b-intake">intake</span><pre class="cc">∃ D,
   (∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ), y &lt; 5 → RH.LatchClose.Side 2 y v → 0 ≤ D k y v) ∧
     ∀ (y : ℝ) (v : ℝ → ℝ),
       y &lt; 5 →
         RH.LatchClose.Side 2 y v →
-          Filter.Tendsto (fun k =&gt; D k y v) Filter.atTop (nhds (RH.BrandtLatch.zetaDeficit 2 y v))</pre></div><div class="ctx"><a class="mono" href="index.html#/search/pointValue_not_hconv">RH.HconvCore.pointValue_not_hconv</a> <span class="badge b-intake">intake</span><pre class="cc">(D : ℕ → ℝ → (ℝ → ℝ) → ℝ)
+          Filter.Tendsto (fun k =&gt; D k y v) Filter.atTop (nhds (RH.BrandtLatch.zetaDeficit 2 y v))</pre></div><div class="ctx"><a class="mono" href="graph.html#/search/pointValue_not_hconv">RH.HconvCore.pointValue_not_hconv</a> <span class="badge b-intake">intake</span><pre class="cc">(D : ℕ → ℝ → (ℝ → ℝ) → ℝ)
 (hfac : ∀ (k : ℕ) (y : ℝ) (v v&#x27; : ℝ → ℝ), (∀ (m : ℕ), 2 ≤ m → v (Real.log ↑m) = v&#x27; (Real.log ↑m)) → D k y v = D k y v&#x27;)
 (h0 : ∀ (k : ℕ) (y : ℝ), (D k y fun x =&gt; 0) = 0)
 (hy4 : 4 &lt; y)
 (hy5 : y &lt; 5)
 (h : RH.LatchClose.Side 2 y v)
 (hconv : Filter.Tendsto (fun k =&gt; D k y v) Filter.atTop (nhds (RH.BrandtLatch.zetaDeficit 2 y v)))
-⊢ ∫ (w : ℝ), v w ^ 2 = 0</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HconvCore.intertwining_hconv_rh">RH.HconvCore.intertwining_hconv_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(N : ℕ → ℝ → (ℝ → ℝ) → ℝ)
+⊢ ∫ (w : ℝ), v w ^ 2 = 0</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.HconvCore.intertwining_hconv_rh">RH.HconvCore.intertwining_hconv_rh</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(N : ℕ → ℝ → (ℝ → ℝ) → ℝ)
 (hN : ∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ), 0 ≤ N k y v)
 (hconv : ∀ (y : ℝ) (v : ℝ → ℝ),
   1 &lt; y → RH.Thesis.IsWindow y v → Filter.Tendsto (fun k =&gt; N k y v) Filter.atTop (nhds (RH.Thesis.weilForm y v)))
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/search/zetaDeficit_two_ge">RH.LatchClose.FirstRung.zetaDeficit_two_ge</a> <span class="badge b-intake">intake</span><pre class="cc">(hy4 : 4 &lt; y)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/search/zetaDeficit_two_ge">RH.LatchClose.FirstRung.zetaDeficit_two_ge</a> <span class="badge b-intake">intake</span><pre class="cc">(hy4 : 4 &lt; y)
 (hy5 : y &lt; 5)
 (h : RH.LatchClose.Side 2 y v)
-⊢ 1 / 2 * ∫ (w : ℝ), v w ^ 2 ≤ RH.BrandtLatch.zetaDeficit 2 y v</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.LatchClose.FirstRung.ramanujanAt_two_of_lt_five">RH.LatchClose.FirstRung.ramanujanAt_two_of_lt_five</a> <span class="badge b-sealed">sealed</span><pre class="cc">(y : ℝ)
+⊢ 1 / 2 * ∫ (w : ℝ), v w ^ 2 ≤ RH.BrandtLatch.zetaDeficit 2 y v</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.LatchClose.FirstRung.ramanujanAt_two_of_lt_five">RH.LatchClose.FirstRung.ramanujanAt_two_of_lt_five</a> <span class="badge b-sealed">sealed</span><pre class="cc">(y : ℝ)
 (_ : 1 &lt; y)
 (_ : y &lt; 5)
 (v : ℝ → ℝ)
 (_ : RH.Thesis.IsWindow y v)
 (_ : RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW 2 v))
 (_ : RH.Thesis.poleMoment v = 0)
-⊢ RH.Thesis.weilForm y (RH.NaturalHodge.heckeW 2 v) ≤ 4 * ↑2 * RH.Thesis.weilForm y v</pre></div></div></section><section id="hodge"><h2>The kernel of ξ removed</h2><p class="lede">The Weil form as the pole-free form with the kernel of ξ taken out, and its two open inputs.</p><div class="card"><div class="ctx"><a class="mono" href="index.html#/node/RH.HodgeKernel.H0_kernel_self">RH.HodgeKernel.H0_kernel_self</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.HodgeKernel.H0 RH.Connections.NullWindow.xiKernel RH.Connections.NullWindow.xiKernel = -(1 / 2)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.HodgeKernel.weilForm_eq_H0">RH.HodgeKernel.weilForm_eq_H0</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hx : 1 &lt; x)
+⊢ RH.Thesis.weilForm y (RH.NaturalHodge.heckeW 2 v) ≤ 4 * ↑2 * RH.Thesis.weilForm y v</pre></div></div></section><section id="hodge"><h2>The kernel of ξ removed</h2><p class="lede">The Weil form as the pole-free form with the kernel of ξ taken out, and its two open inputs.</p><div class="card"><div class="ctx"><a class="mono" href="graph.html#/node/RH.HodgeKernel.H0_kernel_self">RH.HodgeKernel.H0_kernel_self</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.HodgeKernel.H0 RH.Connections.NullWindow.xiKernel RH.Connections.NullWindow.xiKernel = -(1 / 2)</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.HodgeKernel.weilForm_eq_H0">RH.HodgeKernel.weilForm_eq_H0</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hx : 1 &lt; x)
 (hg : RH.Thesis.IsWindow x g)
-⊢ RH.Thesis.weilForm x g = RH.HodgeKernel.H0 g g + 2 * RH.HodgeKernel.H0 RH.Connections.NullWindow.xiKernel g ^ 2</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.HodgeKernel.hodgeIndex_iff_stability">RH.HodgeKernel.hodgeIndex_iff_stability</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.HodgeKernel.HodgeIndex ↔ RH.Thesis.StabilityHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HodgeKernel.riemannHypothesis_of_hodgeIndex">RH.HodgeKernel.riemannHypothesis_of_hodgeIndex</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : RH.HodgeKernel.HodgeIndex)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.HodgeKernel.riemannHypothesis_of_relPositive">RH.HodgeKernel.riemannHypothesis_of_relPositive</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : RH.HodgeKernel.RelPositive)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.HodgeKernel.gram_mulVec_eq_poleVec_iff">RH.HodgeKernel.gram_mulVec_eq_poleVec_iff</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hy : 1 &lt; y)
+⊢ RH.Thesis.weilForm x g = RH.HodgeKernel.H0 g g + 2 * RH.HodgeKernel.H0 RH.Connections.NullWindow.xiKernel g ^ 2</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.HodgeKernel.hodgeIndex_iff_stability">RH.HodgeKernel.hodgeIndex_iff_stability</a> <span class="badge b-sealed">sealed</span><pre class="cc">RH.HodgeKernel.HodgeIndex ↔ RH.Thesis.StabilityHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.HodgeKernel.riemannHypothesis_of_hodgeIndex">RH.HodgeKernel.riemannHypothesis_of_hodgeIndex</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : RH.HodgeKernel.HodgeIndex)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.HodgeKernel.riemannHypothesis_of_relPositive">RH.HodgeKernel.riemannHypothesis_of_relPositive</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : RH.HodgeKernel.RelPositive)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.HodgeKernel.gram_mulVec_eq_poleVec_iff">RH.HodgeKernel.gram_mulVec_eq_poleVec_iff</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hy : 1 &lt; y)
 (hyx : y ≤ x)
 (hφ : ∀ (i : ι), RH.Thesis.IsWindow y (φ i))
 (x₀ : ι → ℝ)
 ⊢ (RH.ConnectWeil.gram x φ).mulVec x₀ = RH.ConnectWeil.poleVec φ ↔
-  ∀ (i : ι), ∑ j, x₀ j * RH.HodgeKernel.H0 (φ i) (φ j) + RH.HodgeKernel.H0 RH.Connections.NullWindow.xiKernel (φ i) = 0</pre></div></div></section><section id="rungs"><h2>Rungs, chessboard, heat</h2><p class="lede">The chessboard estimate and the rung doubling on our objects, and what thermal positivity does not give.</p><div class="card"><div class="ctx"><a class="mono" href="index.html#/node/RH.ChessboardRungs.chessboard">RH.ChessboardRungs.chessboard</a> <span class="badge b-sealed">sealed</span><pre class="cc">(walls : List (RH.ChessboardRungs.Wall W))
+  ∀ (i : ι), ∑ j, x₀ j * RH.HodgeKernel.H0 (φ i) (φ j) + RH.HodgeKernel.H0 RH.Connections.NullWindow.xiKernel (φ i) = 0</pre></div></div></section><section id="rungs"><h2>Rungs, chessboard, heat</h2><p class="lede">The chessboard estimate and the rung doubling on our objects, and what thermal positivity does not give.</p><div class="card"><div class="ctx"><a class="mono" href="graph.html#/node/RH.ChessboardRungs.chessboard">RH.ChessboardRungs.chessboard</a> <span class="badge b-sealed">sealed</span><pre class="cc">(walls : List (RH.ChessboardRungs.Wall W))
 (z : (W → Bool) → ℝ)
 (hz : ∀ (B : W → Bool), 0 ≤ z B)
 (hc : 0 &lt; c)
 (hS : ∀ h ∈ walls, ∀ (B : W → Bool), z B ^ 2 ≤ z (B ∘ h.foldP) * z (B ∘ h.foldM))
 (e : W)
 (hreach : ∀ (w : W), RH.ChessboardRungs.comp walls w = e)
-(h0 : (z fun x =&gt; false) ≤ 1)
-(h1 : (z fun x =&gt; true) ≤ c)
+(h0 : (z fun x =&gt; Bool.false) ≤ 1)
+(h1 : (z fun x =&gt; Bool.true) ≤ c)
 (B : W → Bool)
-⊢ z B ^ Fintype.card W ≤ c ^ RH.ChessboardRungs.count B</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ChessboardRungs.onRung_iterate">RH.ChessboardRungs.onRung_iterate</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hx : 0 &lt; x)
+⊢ z B ^ Fintype.card W ≤ c ^ RH.ChessboardRungs.count B</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ChessboardRungs.onRung_iterate">RH.ChessboardRungs.onRung_iterate</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hx : 0 &lt; x)
 (h : RH.ChessboardRungs.OnRung β x m)
 (j : ℕ)
-⊢ RH.ChessboardRungs.OnRung β (x ^ 2 ^ j) (2 ^ j * m)</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ThermalChessboard.thermal_not_reflectionPositive">RH.ThermalChessboard.thermal_not_reflectionPositive</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hh : 0 &lt; h)
+⊢ RH.ChessboardRungs.OnRung β (x ^ 2 ^ j) (2 ^ j * m)</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ThermalChessboard.thermal_not_reflectionPositive">RH.ThermalChessboard.thermal_not_reflectionPositive</a> <span class="badge b-sealed">sealed</span><pre class="cc">(hh : 0 &lt; h)
 (hab : a ≠ b)
 ⊢ ∃ c₀ c₁,
   RH.Counting.A.thermal h (2 * a) * c₀ ^ 2 + 2 * RH.Counting.A.thermal h (a + b) * c₀ * c₁ +
       RH.Counting.A.thermal h (2 * b) * c₁ ^ 2 &lt;
-    0</pre></div><div class="ctx"><a class="mono" href="index.html#/door/RH.ThermalChessboard.riemannHypothesis_of_rungs">RH.ThermalChessboard.riemannHypothesis_of_rungs</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : ∀ (k : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (3 * 2 ^ (k + 1)) g → 0 ≤ RH.Thesis.weilForm (3 * 2 ^ (k + 1)) g)
-⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="index.html#/node/RH.ThermalChessboard.weilForm_double">RH.ThermalChessboard.weilForm_double</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : ℝ)
+    0</pre></div><div class="ctx"><a class="mono" href="graph.html#/door/RH.ThermalChessboard.riemannHypothesis_of_rungs">RH.ThermalChessboard.riemannHypothesis_of_rungs</a> <span class="badge b-sealed">sealed</span><span class="badge b-door">door</span><pre class="cc">(H : ∀ (k : ℕ) (g : ℝ → ℝ), RH.Thesis.IsWindow (3 * 2 ^ (k + 1)) g → 0 ≤ RH.Thesis.weilForm (3 * 2 ^ (k + 1)) g)
+⊢ RiemannHypothesis</pre></div><div class="ctx"><a class="mono" href="graph.html#/node/RH.ThermalChessboard.weilForm_double">RH.ThermalChessboard.weilForm_double</a> <span class="badge b-sealed">sealed</span><pre class="cc">(x : ℝ)
 (g : ℝ → ℝ)
 ⊢ RH.Thesis.weilForm (2 * x) g = RH.Thesis.weilForm x g - 2 * (RH.Thesis.primeComb (2 * x) g - RH.Thesis.primeComb x g)</pre></div></div></section>
 

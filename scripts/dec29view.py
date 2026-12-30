@@ -57,13 +57,13 @@ BODY = r'''
     <tr><td>the same for SU(3)</td><td>β ≤ 1/14</td><td>β ≤ 3/20</td><td>{{uniformGap_three_twentieths}}</td><td><a href="#gap-s">below</a></td></tr>
     <tr><td>the same for SU(N), N ≥ 4</td><td>β ≤ 1/14</td><td>β ≤ 1/6</td><td>{{uniformGap_sixth}}</td><td><a href="#gap-s">below</a></td></tr>
     <tr><td>’t Hooft's duality for SU(2)</td><td>a hypothesis</td><td>proved, every β</td><td>{{duality}}</td><td><a href="amplituhedron.html">amplituhedron</a></td></tr>
-    <tr><td>Deuring's count of curves by trace</td><td>not in the tree</td><td>proved, every p ≥ 5</td><td>{{deuringCount_proved}}</td><td><a href="tau.html#count-s">τ</a></td></tr>
-    <tr><td>τ(n) from class numbers</td><td>not in the tree</td><td>proved, every n</td><td>{{tau_level}}</td><td><a href="tau.html#es-s">τ</a></td></tr>
+    <tr><td>Deuring's count of curves by trace</td><td>checked at the primes 5 to 19</td><td>proved, every p ≥ 5</td><td>{{deuringCount_proved}}</td><td><a href="tau.html#count-s">τ</a></td></tr>
+    <tr><td>τ(n) from class numbers</td><td>checked at the primes 5 to 19</td><td>proved, every n</td><td>{{tau_level}}</td><td><a href="tau.html#es-s">τ</a></td></tr>
     <tr><td>τ's tower over every 𝔽<sub>pⁿ</sub></td><td>a hypothesis</td><td>proved, every p ≥ 5</td><td>{{towerLefschetz}}</td><td><a href="tau.html#tower-s">τ</a></td></tr>
     <tr><td>Ramanujan's bound for τ, from the Weil side</td><td>two hypotheses</td><td>proved from the tower</td><td>{{ramanujan_tau_of_towerLefschetz}}</td><td><a href="tau.html#deligne-s">τ</a></td></tr>
     <tr><td>the Riemann hypothesis for varieties over finite fields</td><td>curves, and the port of the Weil conjectures</td><td>every smooth proper one</td><td>{{riemannHypothesis}}</td><td><a href="hodge.html">Hodge</a></td></tr>
     <tr><td>the Jacobi tower converges to the throat</td><td>a statement</td><td>proved</td><td>{{jacobi_throat}}</td><td><a href="kerr.html">the Kerr factor</a></td></tr>
-    <tr><td>the dual twistors flip exactly k times</td><td>a statement</td><td>proved</td><td>{{consecutiveFlips}}</td><td><a href="amplituhedron.html">amplituhedron</a></td></tr>
+    <tr><td>the brackets ⟨Y Z₀ Z<sub>j</sub> Z<sub>j+1</sub> Z<sub>j+2</sub>⟩ flip exactly k times</td><td>not in the tree</td><td>proved, where none is zero</td><td>{{consecutiveFlips}}</td><td><a href="amplituhedron.html">amplituhedron</a></td></tr>
   </table></div>
   <p class="not"><b>One bookkeeping step is left on τ.</b> The tower and the bound from it are both theorems, but they rest on two ports that define twenty of the same names, so Lean cannot load both and print the bound as one theorem. The <a href="tau.html#open-s">τ page</a> says what that takes. And the gap at weak coupling, which the Millennium problem needs, did not close.</p>
 </section>
@@ -76,16 +76,16 @@ BODY = r'''
   <div class="controls"><label>colours N = <select id="cn" class="btn"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
   <div class="two"><div class="chart"><h4>Every trace of SU(N), and the centre</h4><div class="cap" id="trcap"></div><div id="tr"></div>
       <div class="key"><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="3" fill="var(--s1)"/></svg>traces of matrices</span><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="var(--s2)"/></svg>the centre, N times a root of unity</span></div></div>
-    <div class="chart"><h4>The range of the gap in β</h4><div class="cap">The first part of each bar is the range on the 28th, the rest is new. The mark is where the centre's inequality alone would stop</div><div id="rng"></div></div></div>
+    <div class="chart"><h4>The range of the gap in β</h4><div class="cap">The first part of each bar is the range on the 28th, the rest is new. The mark is where the centre's theorem alone would stop</div><div id="rng"></div></div></div>
   <p class="lede">For SU(3) no trace has real part below −3/2, and the two other centre elements reach it ({{re_trace_ge}}, {{plaq_centre}}); for every odd N the floor is −N cos(π/N) ({{re_trace_ge_odd}}). For even N the matrix −1 is in the group and the floor is all the way down, so there the floor gives nothing and only the averaging helps. SU(2) has its own proof, by the energy of two links ({{uniformGap_wide}}).</p>
   <p class="lede"><b>The gap is a strip.</b> Read the length of the box as a complex time. Then the gap at every volume is one strip beside the vacuum's pole that holds no other pole, exactly ({{gap_iff_strip}}). It is the same shape of statement as a zero-free strip for ζ.</p>
-  <p class="lede"><b>Weak coupling, where something was proved.</b> Hold one colour of SU(3) still and it becomes SU(2) at two thirds of the coupling ({{morph_end}}); held hard enough it has a gap at every size up to β = 33/50 ({{gap_held}}), and SU(2) with a colour held has one at every β ({{gap_held_two}}). On a small torus with one unit of flux, SU(2) has a gap at every weak enough coupling, the same for every long side
+  <p class="lede"><b>Weak coupling, where something was proved.</b> Hold one colour of SU(3) still and it becomes SU(2) at two thirds of the coupling ({{morph_end}}); held hard enough it has a gap at every size up to β = 33/50 ({{gap_held}}), and SU(2) with a colour held has one at every β ({{gap_held_two}}). On a small torus with one unit of flux, SU(2) has a gap at every weak enough coupling, the same for every long enough side
   ({{twisted_torus_gap}}). Letting the colour go, and letting the small torus grow with β, are open.</p>
 </section>
 
 <section id="clog-s">
   <h2>A clog is a turn, and its turn is a Kerr phase</h2>
-  <p class="lede">Send one unit of flux through a sheet of an SU(2) lattice and another through the sheet that crosses it. Neither can drain. What is left is a clog, and it is the thing that would make a string between quarks: the string's sign is the parity of the number of clogs ({{string_is_parity}}). On blocks of growing size the cheapest one costs π² ({{clog_limit}}). On a block of
+  <p class="lede">Send one unit of flux through a sheet of an SU(2) lattice and another through the sheet that crosses it. Neither can drain. What is left is a clog, and it is the thing that would make a string between quarks: the string's sign is the parity of the number of clogs ({{string_is_parity}}). As the block grows the cheapest one's cost tends to π² ({{clog_limit}}). On a block of
   any thickness clogs give the string a cost per unit of area at weak coupling ({{thick_area}}).</p>
   <p class="lede"><b>Its shape.</b> Follow the matrix round one row of the lattice as you move away from the clog. It starts at rest, turns through half a circle, and comes to rest again. If each place multiplies tan(θ/2) by e<sup>m</sup> ({{kturn_step}}), the turn is the only orbit of its law ({{flow_unique}}), and it is the phase tanh y + i sech y that sits at both horizons of a spinning black hole, with rapidity
   y = m d at distance d ({{kturn_kerr}}; for every Kerr hole, {{complex_surface_gravity_rap}}). The pull m balances the half turn shared over the l places of the sheet, cosh m − 1 = 1 − cos(π/l) ({{pull_balance}}), and l·m tends to π ({{pull_tendsto}}).</p>
@@ -94,17 +94,17 @@ BODY = r'''
     <div class="chart"><h4>The same turn as the phase of a Kerr hole</h4><div class="cap">Across, the boost tanh y. Up, the twist sech y</div><div id="phase"></div></div></div>
   <div class="card" id="clogf" style="overflow-x:auto;margin-top:12px"></div>
   <p class="lede" style="margin-top:12px"><b>One hand.</b> Dirac's spinor in four dimensions has a left and a right half, and they act on two kinds of plaquette plane. On large blocks the cheapest clog uses only one of them, up to any ε ({{cheapest_one_hand}}). Moving the walls out lowers its price to a limit ({{recede_tendsto}}).</p>
-  <p class="not">The law, the phase and the pull are theorems. That the cheapest clog of the lattice turns exactly this way is computed and not proved, and so is the price of a clog between walls tending to π². The last columns of the table are those computations.</p>
+  <p class="not">The law, the phase and the pull are theorems. The phase is proved for the side y &gt; 0; the other side is its mirror. That the cheapest clog of the lattice turns this way is computed and not proved; the last columns of the table are those computations. With the walls a fixed 5l places away its price settles a little above π². That it tends to π² as the walls recede is expected, and neither computed nor proved.</p>
 </section>
 
 <section id="klein-s">
   <h2>Klein's quartic, and the colour group's own arithmetic</h2>
   <p class="lede">SU(2) appears in the arithmetic of every elliptic curve: its Frobenius at p is a matrix of SU(2) up to scale. For SU(3) one needs something else. David Loeffler wrote down an automorphic form on a unitary group in three variables over ℚ(√−7), and the lattice behind it has a neighbour, the Jacobian of Klein's quartic x³y + y³z + z³x = 0. So the tree counted that curve.</p>
-  <p class="lede">If p is not 1 mod 7 the curve has exactly p + 1 points ({{kleinCount_of_not_one}}). If p is 1 mod 7, write 4p = s² + 7b²; then it has p + 1 + 3s ({{kleinCount_jacobi}}). The elliptic curve E with complex multiplication by (1 + √−7)/2 has p + 1 points at every prime that is 3, 5 or 6 mod 7 ({{aE_eq_zero_of_mod}}), and Klein's curve is E three times over: the formula p + 1 − 3a<sub>p</sub>(E) follows from
-  Deuring's theorem for E alone, which is taken as a named hypothesis ({{kleinTraceIsThreeE_of_deuring}}).</p>
+  <p class="lede">If p is not 1 mod 7 the curve has exactly p + 1 points ({{kleinCount_of_not_one}}). If p is 1 mod 7, write 4p = s² + 7b², with the sign of s chosen so that s is 5 mod 7; then it has p + 1 + 3s ({{kleinCount_jacobi}}). The elliptic curve E with complex multiplication by (1 + √−7)/2 has p + 1 points at every prime that is 3, 5 or 6 mod 7 ({{aE_eq_zero_of_mod}}), and where p is 1 mod 7 Klein's curve is E three times over: there the count is p + 1 − 3a<sub>p</sub>(E), which follows from
+  Deuring's theorem for E alone, taken as a named hypothesis ({{kleinTraceIsThreeE_of_deuring}}).</p>
   <div class="two"><div class="chart"><h4>Points on Klein's quartic less p + 1, every prime below 200</h4><div class="cap">Dots: counted in this page. Rings: 3s from 4p = s² + 7b². The curves are Weil's bound, 6√p</div><div id="klein"></div></div>
     <div class="card" id="kleinf" style="overflow-x:auto"></div></div>
-  <p class="lede" style="margin-top:12px"><b>What it is for.</b> Weight the primes by Wilson's weight, and Loeffler's Frobenius classes sample the law of one plaquette of the SU(3) lattice at every β ({{wilson_of_loeffler}}). That rests on one statement which is open: that those classes are spread evenly over SU(3), the Sato–Tate law for the form.</p>
+  <p class="lede" style="margin-top:12px"><b>What it is for.</b> Weight the primes by Wilson's weight, and Loeffler's Frobenius classes sample the law of one plaquette of the SU(3) lattice at every β ({{wilson_of_loeffler}}). That rests on two things. The form's data are taken from Loeffler's paper as a named hypothesis: that its classes lie in SU(3), which is Ramanujan's bound for it, and its value at 2. And one statement is open: that the classes are spread evenly over SU(3), the Sato–Tate law for the form.</p>
 </section>
 
 <section id="field-s">
@@ -117,11 +117,11 @@ BODY = r'''
 
 <section id="lat-s">
   <h2>Lattices, throats and knots</h2>
-  <p class="lede"><b>The throat.</b> The state at the throat of the Kerr factor of ζ is the limit of a tower of finite matrices ({{jacobi_throat}}). At rank n it dies at the rate n/2, which is exactly the width of the strip where its density has no pole ({{gap_eq_strip}}). Laid over the even unimodular lattices of rank 24 it is smallest at the Leech lattice and nowhere else ({{lat_throat_minimal_iff_leech}}),
+  <p class="lede"><b>The throat.</b> The state at the throat of the Kerr factor of ζ is the limit of a tower of finite matrices ({{jacobi_throat}}). At rank n it dies at the rate n/2, and its density has no pole within n/2 of the real line and has one at that distance ({{gap_eq_strip}}). Laid over the even unimodular lattices of rank 24 it is smallest at the Leech lattice and nowhere else ({{lat_throat_minimal_iff_leech}}),
   and over the code of E₈ it is the theta function of E₈ ({{throat_e8_theta}}). Drawn on <a href="kerr.html">the Kerr factor</a>.</p>
   <p class="lede"><b>E₈ from every side.</b> Look at a shell of E₈ from any four of its eight dimensions. Its fourth power departs from round by Ramanujan's τ, the sixth also by ΔE₄, and the eighth by all of τ, ΔE₄, ΔE₆ and ΔE₈ ({{velocity_eight}}). Turn it yourself on <a href="unfold.html">the E₈ page</a>.</p>
   <p class="lede"><b>Words of signs.</b> A point of the amplituhedron reads as a word of flips. Every word of 8 signs is one flip or none away from exactly one word of Hamming's code, and every word of 24 signs is at most three flips from exactly one word of Golay's ({{eight_signs}}, {{twentyfour_signs}}). Drawn on <a href="amplituhedron.html">the amplituhedron page</a>.</p>
-  <p class="lede"><b>Knots of the billiard.</b> Near a singularity a universe bounces, and an orbit that closes up is a knot in the three-sphere. It links the trefoil by its first era less its second plus its third ({{ghys}}), a number that can be read from its matrix alone, (a + d)/c − 12 s(d, c) − 3 ({{ghys_dedekind}}). A Collatz loop is such an orbit: with m odd steps out of K it links the trefoil
+  <p class="lede"><b>Knots of the billiard.</b> Near a singularity a universe bounces, and an orbit that closes up is a knot in the three-sphere. It links the trefoil by its first era less its second plus its third, and so on over an even number of eras ({{ghys}}), a number that can be read from its matrix alone, (a + d)/c − 12 s(d, c) − 3 ({{ghys_dedekind}}). A Collatz loop is such an orbit: with m odd steps out of K it links the trefoil
   2m − K times ({{collatz_cycle_link}}), and K is never more than 2m ({{K_le_two_m}}). No loop other than 1 → 2 → 1 has fewer than 2966 odd steps ({{cycles_million}}). See <a href="hartnoll.html">Hartnoll and Yang</a> and <a href="collatz.html">the Collatz map</a>.</p>
   <p class="lede"><b>Light that stands still.</b> On the spinning hole of a prime there is, at each latitude of the ergosphere, one direction in which light stands still. The latitude θ gives the number 2√q cos θ, and those are exactly the values Ramanujan's bound allows ({{frequency_is_light}}, {{ray_for_each}}).</p>
   <p class="lede"><b>A pentagon in four.</b> A regular pentagon can be cut into four congruent pieces, each in one connected part, kernel-checked ({{pentagon_four_connected}}).</p>
@@ -129,7 +129,7 @@ BODY = r'''
 
 <section id="qubit-s">
   <h2>What a qubit circuit costs</h2>
-  <p class="lede">OpenAI's proof of the Riemann hypothesis charges prices to tensors, and a wire between two places has a price. A state of qubits is a tensor, so a circuit has a price too. A gate on one qubit is free ({{price_layer_le}}). A gate on two costs at most a wire between their places ({{price_two_le}}). Making a Bell pair costs exactly one wire ({{bell_attains}}), and m Bell pairs cost exactly the sum
+  <p class="lede">OpenAI's proof of the Riemann hypothesis charges prices to tensors, and a wire between two places has a price. A state of qubits is a tensor, so a circuit has a price too. A gate on one qubit is free, if its entries are integers where the price is taken ({{price_layer_le}}). A gate on two costs at most a wire between their places ({{price_two_le}}). Making a Bell pair costs exactly one wire ({{bell_attains}}), and m Bell pairs cost exactly the sum
   of their m wires ({{price_bells}}), whatever circuit makes them.</p>
   <p class="lede"><b>Teleportation.</b> A qubit is moved to a far place with one Bell pair and four gates, along with whatever it is entangled with ({{run_teleport}}). Here the circuit runs on the eight amplitudes of three qubits: q holds the state, b and c share the pair. Read the last picture: whatever q and b show, c holds the state.</p>
   <div class="controls"><label for="tq">the state of q: cos t |0⟩ + sin t |1⟩, t = <b id="tqv"></b></label> <input id="tq" type="range" min="-90" max="90" step="1" value="30"></div>
@@ -165,7 +165,7 @@ BODY = r'''
   <ul class="open">
     <li><b>The gap at weak coupling.</b> For Wilson's theory in four dimensions, past 11/25 for SU(2), 3/20 for SU(3) and 1/6 for more colours, and with it the continuum. <a href="yangmills.html#open-s">The Yang–Mills page</a> has the forms it takes.</li>
     <li><b>Ramanujan's bound for τ as one Lean theorem.</b> Both halves are proved; the names have to be told apart.</li>
-    <li><b>Sato–Tate on SU(3)</b> for Loeffler's form, and Deuring's theorem for the curve E in Lean.</li>
+    <li><b>Sato–Tate on SU(3)</b> for Loeffler's form, that form itself in Lean, and Deuring's theorem for the curve E.</li>
     <li><b>The clog's price between far walls</b> tending to π², and that its turn is the Kerr phase.</li>
     <li><b>The classical limit of the waves and the continuum of points</b>, the two inputs of <a href="hartnoll.html#open-s">quantum gravity at one point</a> that no other proof supplies.</li>
   </ul>
@@ -194,13 +194,13 @@ function drawTrace(){ const n = +$('cn').value, W = 460, H = 380, R = 158, cx = 
   for (let k = 1; k <= 1500; k++){ let re = 0, im = 0, sum = 0; for (let j = 0; j < n - 1; j++){ const a = 2 * Math.PI * ((k * al[j]) % 1); sum += a; re += Math.cos(a); im += Math.sin(a); } re += Math.cos(sum); im -= Math.sin(sum); lowest = Math.min(lowest, re); s += `<circle cx="${X(re).toFixed(1)}" cy="${Y(im).toFixed(1)}" r="1.5" fill="var(--s1)" fill-opacity=".45"/>`; }
   const fl = n % 2 ? -n * Math.cos(Math.PI / n) : -n;
   s += `<line x1="${X(fl)}" x2="${X(fl)}" y1="26" y2="${H - 14}" stroke="var(--s2)" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${X(fl)}" y="18" text-anchor="${n % 2 ? 'middle' : 'start'}" font-size="12.5" fill="var(--ink)">floor ${n === 3 ? '−3/2' : g4(fl).replace('-', '−')}</text>`;
-  for (let k = 0; k < n; k++){ const a = 2 * Math.PI * k / n; s += `<circle cx="${X(n * Math.cos(a)).toFixed(1)}" cy="${Y(n * Math.sin(a)).toFixed(1)}" r="6" fill="var(--s2)" data-tip="centre element ${k}: trace ${n} e^(2πi·${k}/${n}), real part ${g4(n * Math.cos(a))}"/>`; }
+  for (let k = 0; k < n; k++){ const a = 2 * Math.PI * k / n; s += `<circle cx="${X(n * Math.cos(a)).toFixed(1)}" cy="${Y(n * Math.sin(a)).toFixed(1)}" r="6" fill="var(--s2)" data-tip="centre element ${k}: trace ${n} e^(2πi·${k}/${n}), real part ${g4(Math.abs(n * Math.cos(a)) < 1e-12 ? 0 : n * Math.cos(a))}"/>`; }
   G('tr', W, H, 'traces of SU(' + n + ') and its centre', s); $('tr').dataset.ok = lowest >= fl - 1e-9; $('trcap').textContent = `The ${n} centre elements add up to zero, so the first order of a pull averages away`;
   const w2 = 460, rows = [2, 3, 4, 5, 6], h2 = 380, rh = 58, x = b => 66 + (w2 - 130) * b / .5; let t = '<g class="ax">';
   for (const b of [0, .1, .2, .3, .4, .5]) t += `<line x1="${x(b)}" x2="${x(b)}" y1="20" y2="${20 + rows.length * rh}"/><text x="${x(b)}" y="${38 + rows.length * rh}" text-anchor="middle">${b}</text>`; t += `<text class="lab" x="${x(.25)}" y="${58 + rows.length * rh}" text-anchor="middle">β</text></g>`;
   rows.forEach((m, i) => { const y = 20 + i * rh + rh / 2, c = crit(m), on = m === n; t += `<text x="58" y="${y + 4}" text-anchor="end" font-size="13" font-weight="${on ? 700 : 400}" fill="var(--ink)">SU(${m})</text>
     <path d="M${x(0)},${y - 11}H${x(NOW(m)) - 4}q4,0 4,4v14q0,4 -4,4H${x(0)}Z" fill="var(--s1)" fill-opacity="${on ? 1 : .55}" data-tip="SU(${m}): proved for 0 ≤ β ≤ ${LAB(m)}"/><path d="M${x(0)},${y - 11}H${x(WAS(m))}v22H${x(0)}Z" fill="var(--panel,#fff)" fill-opacity=".45" data-tip="SU(${m}) on 28 December: β ≤ ${m === 2 ? '2/5' : '1/14'}"/>
-    <line x1="${x(c)}" x2="${x(c)}" y1="${y - 15}" y2="${y + 15}" stroke="var(--s2)" stroke-width="2.4" data-tip="the centre's inequality holds up to β = ${g4(c)}"/><text x="${x(NOW(m)) + 8}" y="${y + 4}" font-size="13" fill="var(--ink)">${LAB(m)}</text>`; });
+    <line x1="${x(c)}" x2="${x(c)}" y1="${y - 15}" y2="${y + 15}" stroke="var(--s2)" stroke-width="2.4" data-tip="the theorem's two conditions hold up to β = ${g4(c)}"/><text x="${x(NOW(m)) + 8}" y="${y + 4}" font-size="13" fill="var(--ink)">${LAB(m)}</text>`; });
   G('rng', w2, h2, 'range of the gap by number of colours', t); $('rng').dataset.ok = crit(3) >= 3 / 20 && crit(4) >= 1 / 6; }
 $('cn').addEventListener('input', drawTrace);
 
@@ -218,8 +218,8 @@ function drawClog(){ const l = +$('cl').value, D = +$('cd').value, m = pull(l); 
   q += `<text x="${cx - R}" y="${cy + 20}" text-anchor="middle" font-size="12.5" fill="var(--muted)">rest</text><text x="${cx + R}" y="${cy + 20}" text-anchor="middle" font-size="12.5" fill="var(--muted)">rest</text><text x="${cx}" y="${cy - R - 12}" text-anchor="middle" font-size="12.5" fill="var(--muted)">the clog: all twist, no boost</text>`;
   G('phase', W, 270, 'the turn as a point on the unit half circle', q);
   // computed, not proved: compute/thick_clog.py's method; the notebook's 10.380 and the gauge record
-  const C = {2: ['1.3170 to 1.3173', '6.67', '7.84'], 3: ['0.965 to 0.977', '9.07', '9.66'], 4: ['0.751 to 0.763', '9.47', '9.80']};
-  $('clogf').innerHTML = `<table class="n"><tr><th>side l</th><th>pull m</th><th>l·m</th><th>left over at the walls, π − θ(D)</th><th>computed step of the cheapest clog</th><th>computed price between walls</th><th>computed price on the closed block</th></tr>` + [...new Set([2, 3, 4, l])].sort((a, b) => a - b).map(k => { const c = C[k] || ['', '', ''], h = k === l; return `<tr${h ? ' style="font-weight:600"' : ''}><td>${k}</td><td>${pull(k).toFixed(4)}</td><td>${(k * pull(k)).toFixed(4)}</td><td>${(Math.PI - kturn(pull(k), D)).toExponential(2)}</td><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`; }).join('') + `<tr><td style="white-space:nowrap">l → ∞</td><td>0</td><td style="white-space:nowrap">π, proved</td><td></td><td></td><td>π², expected</td><td>π² = 9.8696, proved</td></tr></table>`; }
+  const C = {2: ['1.3169 to 1.3173', '6.67', '7.84'], 3: ['0.965 to 0.977', '9.07', '9.66'], 4: ['0.751 to 0.780', '9.47', '9.80']};
+  $('clogf').innerHTML = `<table class="n"><tr><th>side l</th><th>pull m</th><th>l·m</th><th>left over at the walls, π − θ(D)</th><th>computed step of the cheapest clog</th><th>computed price, walls 5l away</th><th>computed price on the closed block</th></tr>` + [...new Set([2, 3, 4, l])].sort((a, b) => a - b).map(k => { const c = C[k] || ['', '', ''], h = k === l; return `<tr${h ? ' style="font-weight:600"' : ''}><td>${k}</td><td>${pull(k).toFixed(4)}</td><td>${(k * pull(k)).toFixed(4)}</td><td>${(Math.PI - kturn(pull(k), D)).toExponential(2)}</td><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td></tr>`; }).join('') + `<tr><td style="white-space:nowrap">l → ∞</td><td>0</td><td style="white-space:nowrap">π, proved</td><td></td><td></td><td>a little above π², expected</td><td>π² = 9.8696, proved</td></tr></table>`; }
 $('cl').addEventListener('input', drawClog); $('cd').addEventListener('input', drawClog);
 
 // ---- Klein's quartic x³y + y³z + z³x = 0 over F_p: z = 0 gives two points, z = 1 is x³y + y³ + x = 0

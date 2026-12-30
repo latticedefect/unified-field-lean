@@ -120,7 +120,9 @@ def budget():
 
 
 def main():
-    R = {r['name']: r for r in read_jsonl(P('dag', 'routes.jsonl'))}
+    sys.path.insert(0, P('scripts'))
+    import closed_by   # statements an old file left as `sorry` and the tree has proved since
+    R = closed_by.apply({r['name']: r for r in read_jsonl(P('dag', 'routes.jsonl'))})
     G = {g['name']: g for g in read_jsonl(P('dag', 'graph.jsonl'))}
     rev = collections.defaultdict(set)
     for n, g in G.items():

@@ -51,7 +51,7 @@ PAPERS = [
         ('§5', '“The Amplituhedron As Binary Code”: seen through one of its points, the shape is a row of signs', ['block_flips_two', 'block_word', 'block_word4'], 'obj', 'at zeros of L-functions, where each flip marks a root, for m = 2 and m = 4'),
         ('§5', 'the same code at a point made from a measure', ['throat_point', 'throat_flips'], 'obj', 'the point of the throat’s Gamma measure |Γ(n/4 + it/2)|², from the Gauss nodes of its tower'),
         ('p. 26', 'one loop is an m = 2 tree shape', ['oneLoop_line'], 'same', 'at k = 0')],
-     'This is where the two bodies of work touch most directly. That every point of the shape has the right flips is now a theorem on both sides. The paper leaves the converse open, and it is not in the tree either.'),
+     'This is where the two bodies of work touch most directly. That every point of the shape has the right flips, wherever none of its brackets is zero, is now a theorem on both sides. The paper left the converse open; for m = 2 it has since been proved (Parisi, Sherman-Bennett and Williams, 2021), and it is not in the tree.'),
     ('Cosmological Polytopes and the Wavefunction of the Universe', 'with Benincasa and Postnikov, 2017', '1709.02813', [
         ('(2.41)', 'cut every edge, add, divide by the energy', ['residue_tendsto'], 'same', 'the tree takes this as the definition'),
         ('(2.16), §3.3', 'the amplitude is the residue at zero energy', ['residue_tendsto'], 'same', 'for tree diagrams, when no nested piece has energy zero'),
@@ -131,12 +131,12 @@ BODY = r'''
   <h2>The amplituhedron as binary code, on the zeros</h2>
   <p class="lede">“The Amplituhedron As Binary Code” is the title of section 5 of the paper of 2017. Look at the shape through one of its points and everything else falls on a line: what is left is a row of signs, a word in two letters, with a one wherever the sign flips. Where no sign is missing, the word has k ones.</p>
   <p class="lede">The tree has points of this shape made from zeros of L-functions. Take some zeros in order, weigh each by how strongly a window sees it, and the sums of the weights times powers of the heights are a point Y ({{block_mem_amplituhedron}}). The weights are never negative because the zeros are on the critical line. So the word of
-  the zeros has exactly k ones too, wherever no term of the row is zero ({{block_flips_two}}; for m = 4, {{block_flips_four}}).</p>
+  the zeros has exactly k ones too, for a window that sees at least k of the zeros and wherever no term of the row is zero ({{block_flips_two}}; for m = 4, {{block_flips_four}}).</p>
   <p class="lede">Here the ones can be read, when the window sees every zero that was taken. Slide the second point along the line and the row of signs becomes one polynomial, at right angles to all the lower powers ({{linePoly_orth}}). It has k + 1 roots, all real and all different: the first zero, and k others. Between any two of them there is a zero of the L-functions ({{block_roots}}).
   <b>A one in the word marks a gap between neighbouring zeros that holds a root, and a nought a gap that does not</b> ({{block_word}}), as long as no zero after the first is itself a root.</p>
   <p class="lede">And the roots are enough. Give the k + 1 of them the right positive weights, throw all the zeros away, and the point Y is the same ({{block_same_point}}).</p>
   <p class="lede">The same holds in the physical case, m = 4, where the shape is seen through three of its points. Now <span class="mono">x ↦ ⟨Y Z₀ Z₁ Z₂ Z(x)⟩</span> vanishes at the first three zeros and at k more roots. These are again real and different, all after the fourth zero, with a zero between any two
-  ({{radau4_roots}}, {{block_roots4}}), and <b>a one in the word of ⟨Y Z₀ Z₁ Z₂ Zⱼ⟩ marks a gap that holds one of them</b> ({{block_word4}}). With five zeros and k = 1 the condition on the later zeros always holds ({{word_met4}}). The k + 3 roots
+  ({{radau4_roots}}, {{block_roots4}}), and <b>a one in the word of ⟨Y Z₀ Z₁ Z₂ Zⱼ⟩ marks a gap that holds one of them</b> ({{block_word4}}). With five zeros and k = 1 the condition on the later zeros always holds, because the one free root lies strictly between the last two zeros ({{word_met4}} shows an example). The k + 3 roots
   give back Y here too, in the figure, but the weight at the second zero is sometimes negative, and none of that is in Lean.</p>
   <div class="controls"><label for="wn">zeros of ζ</label> <input id="wn" type="range" min="4" max="10" value="9"> <span id="wnv" class="mono"></span> <label for="wk">k</label> <input id="wk" type="range" min="0" max="5" value="3"> <span id="wkv" class="mono"></span> <button class="btn" id="wm2" type="button">m = 2</button> <button class="btn" id="wm4" type="button">m = 4</button> <button class="btn" id="wr" type="button">other weights</button></div>
   <div class="card" id="wordp" style="overflow-x:auto"></div>
@@ -149,7 +149,7 @@ BODY = r'''
   <h2>The throat is a point of the shape</h2>
   <p class="lede">The points above are made from zeros. Here is one made from a measure, the throat of the Kerr factor. The tree has a Jacobi tower, the
   three-term recurrence b<sub>m</sub> = √(m(m − 1 + n/2)) of rank n, whose evolution converges to the throat (1/√cosh u)<sup>n</sup>. Its moments ⟨e₀, Jʲ e₀⟩ are the
-  throat's derivatives at zero, read off the tower's coherent state with no integral ({{iteratedDeriv_throat}}). Cut at level N, the tower has N + 1
+  throat's derivatives at zero up to powers of i, read off the tower's coherent state with no integral ({{iteratedDeriv_throat}}). Cut at level N, the tower has N + 1
   distinct eigenvalues with positive weights, and they reproduce every moment up to 2N + 1: they are the throat's Gauss nodes ({{cut_tower_gauss}}).</p>
   <p class="lede">Use those nodes and weights as above, in place of the zeros and the window's weights. The point Y = C · Z then has the throat's moments as its
   entries, a Hankel matrix that is the same for every cut deep enough ({{throat_point}}). Its row of signs along the moment curve through the nodes has exactly
@@ -158,7 +158,7 @@ BODY = r'''
   {{allrank_moments}}). <b>So the Gamma measure of the Kerr factor is a positive point of the amplituhedron, and its binary code reads k.</b></p>
   <p class="lede">The code is a code. Read the flips as a word over F₂: on the amplituhedron page that word space is tiled by the Hamming code at 8 brackets and by the
   Golay code at 24, and every point with few flips reads a coset leader. The throat's point is such a point. With the 9 Gauss nodes of the tower cut at
-  level 8 and k ≤ 1, the only Hamming word within one flip of its word is 0 ({{throat_leader_nine}}); with 25 nodes and k ≤ 3, the only Golay word within
+  level 8 and k ≤ 1, and wherever no bracket is zero, the only Hamming word within one flip of its word is 0 ({{throat_leader_nine}}); with 25 nodes and k ≤ 3, the only Golay word within
   three flips is 0 ({{throat_leader_twentyfive}}). The node counts are where the codes tile, at every rank; they are not the ranks.</p>
   <div class="controls"><label for="tn">rank n</label> <select id="tn"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>8</option><option>16</option><option>24</option></select>
     <label for="tk">k</label> <input id="tk" type="range" min="0" max="4" value="2"> <span id="tkv" class="mono"></span>
@@ -189,14 +189,14 @@ BODY = r'''
   the constant ½ after its pole, the second has none ({{half_split}}, {{full_odd}}).</p>
   <div class="controls"><label for="tp">prime</label> <select id="tp"><option>2</option><option>3</option><option>5</option><option>7</option><option>11</option><option>13</option></select> <label for="tt">angle</label> <input id="tt" type="range" min="0" max="3.14" step="0.01" value="1.1"> <span id="ttv" class="mono"></span></div>
   <div class="two"><div class="chart"><div id="pole"></div><div class="key"><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s1)"/></svg>half of time</span><span><svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" fill="var(--s2)"/></svg>all of time, halved</span></div><div class="cap">What is left when the pole 1/E is taken away</div></div><div class="card" id="timet"></div></div>
-  <p class="lede">The factors 1 − p<sup>−2σ</sup> multiply, over all the primes, to 1/ζ(2σ) ({{minima_hasProd}}). This is an analogy with his statement and not a case of it: his diagrams have many sites and continuous time.</p>
+  <p class="lede">The factors 1 − p<sup>−2σ</sup> multiply, over all the primes, to 1/ζ(2σ) for σ &gt; ½ ({{minima_hasProd}}). This is an analogy with his statement and not a case of it: his diagrams have many sites and continuous time.</p>
 </section>
 
 <section id="u-s">
   <h2>Every cubic diagram is a point of the string's space</h2>
   <p class="lede">The tree amplitudes of string theory are integrals over a space of n points on a line. He and his co-authors describe it by one variable u for each diagonal of a polygon, with one equation each: u plus the product of the u's of all the diagonals that cross it is 1. For the pentagon the equation is one
   relation among areas ({{pentagon_u}}).</p>
-  <p class="lede">Cut the polygon into triangles, which is a cubic diagram. Conway and Coxeter's rule then fills in a whole number for every diagonal ({{frieze_rule}}), and these are exactly the whole points of the positive Grassmannian ({{exists_unique_tri}}). They put a rational point inside the string's space: each u is 1 less one over
+  <p class="lede">Cut the polygon into triangles, which is a cubic diagram. Conway and Coxeter's rule then fills in a whole number for every diagonal ({{frieze_rule}}), and these are exactly the whole points of the positive Grassmannian whose side minors are all 1 ({{exists_unique_tri}}). They put a rational point inside the string's space: each u is 1 less one over
   a product of two of the numbers. For the regular pentagon all five u's are equal, and equal to 1/φ ({{golden_u}}).</p>
   <div class="controls"><label for="un">sides</label> <input id="un" type="range" min="5" max="8" value="6"> <span id="unv" class="mono"></span> <button class="btn" id="ut" type="button">another triangulation</button> <button class="btn" id="ur" type="button">regular polygon</button></div>
   <div class="two"><div class="chart"><div id="upoly"></div><div class="cap">The cuts of the triangulation are in blue</div></div><div class="card" id="utab" style="overflow-x:auto"></div></div>
@@ -219,7 +219,7 @@ BODY = r'''
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>The converse of the count.</b> That neighbouring areas above zero and k flips put a point in the amplituhedron. The paper of 2017 leaves it open, and it is not in the tree.</li>
+    <li><b>The converse of the count.</b> That neighbouring areas above zero and k flips put a point in the amplituhedron. The paper of 2017 leaves it open. For m = 2 it has since been proved by Parisi, Sherman-Bennett and Williams (<a href="https://arxiv.org/abs/2104.08254">arXiv:2104.08254</a>). It is not in the tree.</li>
     <li><b>The walls.</b> The count is for points where none of the areas in the row is zero. For m = 4 there is the count and no chain of lenses. On the zeros: whether a later zero is ever one of the roots.</li>
     <li><b>Time from the polytope.</b> For one tree diagram: the integral over the dual cone equals the wavefunction the tree defines. It is a finite statement, and the letter of November gives the argument.</li>
     <li><b>The wavefunction from the cosmohedron.</b> The recipe with two poles for each face, for every polygon. Our list had asked for the wavefunction as the cosmohedron's own form, and the authors say it is not.</li>

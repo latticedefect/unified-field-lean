@@ -271,9 +271,9 @@ table.cd th{color:var(--muted);font-weight:600}
   the shell of E₈ of norm 2n its mean differs from the round value by τ(n)/(n⁴σ₃(n)) times the difference on the roots, for every view at once
   (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Ramanujan.lean">mean_departure</a>): −1/6 on the second shell and 1/9 on the third (ratio_two_three). τ(n) is Ramanujan's, the coefficients of
   Δ; σ₃(n) counts the shell, 240σ₃(n) vectors. The ratio is multiplicative (ratio_mul) and tends to zero (ratio_tendsto, from Hecke's bound), so the far shells
-  look round from every side. At a prime p it is the decay per step of a Hecke step of degree p³ + 1, Δ's eigenvalue over E₄'s. Ramanujan's conjecture
+  look round from every side. At a prime p it is the decay per step of a Hecke step of degree p³ + 1, Δ's eigenvalue, divided by p⁴, over E₄'s. Ramanujan's conjecture
   for τ says exactly that every view of the shell p is round to within that step's time dilation (ramanujan_iff_view). Deligne proved the conjecture, and
-  the bound is now proved here at every prime p ≥ 5, in two halves that wait only on one Lean environment: <a href="tau.html">the τ page</a>. Turn the view: the bars move, and their ratios do not.</p>
+  the bound is now proved here at every prime, in two halves that wait only on one Lean environment: <a href="tau.html">the τ page</a>. Turn the view: the bars move, and their ratios do not.</p>
   <p class="lede">The sixth power is the next freedom, and it has two parts. On the shell of norm 2n its mean differs from round by
   τ(n)/(n⁴σ₃(n)) · X + a(n)/(n⁶σ₃(n)) · Y, two numbers per view (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Sixth.lean">mean_six</a>). a(n) are the
   coefficients of ΔE₄, the one cusp form of weight 16: 1, 216, −3348 (aQ_values), and a(n) = Σ τ(i)·|S_(n−i)|, Ramanujan's τ against E₈'s own shell counts, ΔE₄ =
@@ -289,7 +289,7 @@ table.cd th{color:var(--muted);font-weight:600}
   <div class="chart" style="max-width:640px"><div id="dvunit"></div></div>
   <p class="note">This velocity is between dimensions. It is not a motion in space-time, and a boost does not change how many dimensions there are. The spread needs vectors that
   are spread like a sphere up to fourth powers, as the roots, the 24 units and the hexagon are; choose ±eᵢ to see it fail (cubic_velocity). Why the three
-  numbers are also those of ℤ², D₄ and E₈ is not proved: the theorem says only that 8/n is whole. 49 theorems, standard axioms.</p>
+  numbers are also those of ℤ², D₄ and E₈ is not proved: the theorem says only that 8/n is whole. The eighth power of the velocity has four parts, τ, ΔE₄, ΔE₆ and ΔE₈ (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Eighth.lean">velocity_eight</a>); that is proved, and not drawn here.</p>
 </section>
 <section id="sph-s">
   <h2>4. The spheres and their kissing points</h2>
@@ -329,10 +329,10 @@ table.cd th{color:var(--muted);font-weight:600}
   The cube's 48 moves sort the patterns into ten kinds, with dimensions 5, 3, 2, 2, 16, 8, 27, 21, 30, 30 (<a href="../../Vendor/Whole/Dec29/DrumWalls/DrumWalls.lean">finrank_kinds</a>),
   and every pattern is the sum of its ten parts (parts_sum). Five kinds are pinned in every one of their patterns (pinned_kinds): 3 + 2 + 2 + 8 + 21 = 36
   dimensions (thirty_six). Each of the other five has patterns that reach the wall (reach_kinds).</p>
-  <p class="lede">Being pinned does not single out seven. What does is pinned <b>and standing</b>: a one-fold kind is exactly the patterns that every move sends to
+  <p class="lede">Being pinned does not single out seven. What does is a whole kind that is pinned <b>and one-fold</b>: a one-fold kind is exactly the patterns that every move sends to
   themselves or to minus themselves (standing_iff), and the three signed ones are 3 + 2 + 2 = 7 of the 36 (seven_standing), the seven of
-  <span class="mono">ringing_seven</span>. The other 29 pinned dimensions are carried into each other by the moves, so they do not keep their nodes in place: none of them is a standing wave of any sign (not_standing); the
-  five standing waves without a sign reach the wall.
+  <span class="mono">ringing_seven</span>. The other 29 pinned dimensions are carried into each other by the moves; they keep the nodes at the walls and not their other nodes: none of them is a standing wave of any sign (not_standing); the
+  five standing dimensions without a sign belong to a kind that reaches the wall. Pattern by pattern the count is ten: three of those five are zero at both walls too.
   Proved in Lean, 132 theorems with the next three paragraphs', standard axioms, and 10 for the light and mass split below. Below, everything is computed in your browser from the same definitions: the moves, the characters, the dimensions by
   the trace, the walls by the sums of the characters of the moves from one contact to another.</p>
   <p class="lede"><b>Why nodes block, and what they do not explain.</b> The coupling is the exchange with the neighbours (Tom's rule of 13 December,
@@ -341,7 +341,7 @@ table.cd th{color:var(--muted);font-weight:600}
   (<a href="../../Vendor/Whole/Dec29/DrumWalls/NodesBlock.lean">nodes_block</a>), so a standing wave pinned at the walls carries no share of the coupling (standing_blocked).
   But neither do the 29 pinned dimensions that are not standing waves: by nodes, 36 dimensions carry no share and 108 do (nodes_count), not 137. The seven of 144 − 7
   is not the nodes' seven. The patterns that every turn of the cube leaves in place, the turns the two shears make, are 5 + 2 = 7: the five with no sign and the two
-  handed ones (turns_fix_seven, turns_fix_dim). If light is the turning, those are the seven that take no part in it, and five of them reach the walls (turns_fix_reach).
+  handed ones (turns_fix_seven, turns_fix_dim). If light is the turning, those are the seven that take no part in it, and the five without a sign belong to a kind that reaches the walls (turns_fix_reach); two of its five dimensions do.
   That is the seven of the note of 12 September 2026, not the seven of <span class="mono">ringing_seven</span>.</p>
   <p class="lede"><b>The billiard's shears turn the cell, and the geometry changes.</b> Read modulo 4, a matrix of determinant one permutes the six points of the line
   over ℤ/4, and those are the cube's six faces, so every matrix of the billiard turns the cube, products to products (<a href="../../Vendor/Whole/Dec29/DrumWalls/ShearTurns.lean">turnOf_mul</a>),
@@ -350,7 +350,7 @@ table.cd th{color:var(--muted);font-weight:600}
   at φ to the icosahedron at 1/φ. A cycle of the billiard comes back to its own stage when its linking number with the trefoil is even, and goes to 1/t when it is odd
   (cycle_parity, cycle_stage). Only the cuboctahedron, t = 1, is its own reciprocal: there the shears are the cube's 24 turns, the patterns both leave in place are
   the seven of the paragraph above (shears_fix_seven, shears_fix_dim), and every cycle leaves them in place (cycle_fixes).</p>
-  <p class="lede"><b>Up the shells.</b> The shears turn the whole close packing and keep every cuboctahedron, so every shell (<a href="../../Vendor/Whole/Dec29/DrumWalls/ShellShears.lean">shell_move</a>):
+  <p class="lede"><b>Up the shells.</b> The shears turn the whole close packing and keep every cuboctahedron, so every shell (<a href="../../Vendor/Whole/Dec29/DrumWalls/ShellShears.lean">shell_move</a>, for the shells 0 to 3):
   the shells of 12, 42 and 92 sites, and the 13, 55 and 147 sites within one, two and three steps (shells_count, the tree's origin_shells). On the shells they leave 1, 3 and
   5 patterns in place, and on their pairs 7, 76 and 355 (shells_fixed); on the sites within one, two and three steps 2, 5 and 10 (balls_fixed). So they move
   147 − 10 = 137 patterns on the 147 sites, and 144 − 7 = 137 on the 144 pairs of contacts, and these are the same motion: for every turn of the cube the sites it keeps
@@ -371,7 +371,7 @@ table.cd th{color:var(--muted);font-weight:600}
   <div class="grid2"><div class="chart"><h4>The pattern of that kind made from one ripple, read from the contact it came in at</h4><div id="dwpic"></div></div>
     <div class="chart"><div class="card" id="dwfacts"></div><h4 style="margin-top:10px">The ten kinds</h4><div id="dwtab"></div></div></div>
   <div class="chart" style="max-width:420px"><h4>144 squares, one for each dimension: <span style="color:var(--open)">pinned and standing</span>,
-    <span style="color:var(--live)">pinned, carried by the moves</span>, <span style="color:var(--accent)">standing, reaching the wall</span>, the rest grey</h4><div id="dwgrid"></div></div>
+    <span style="color:var(--live)">pinned, carried by the moves</span>, <span style="color:var(--accent)">standing, in the kind that reaches the wall</span>, the rest grey</h4><div id="dwgrid"></div></div>
 </section>
 <section id="lean-s">
   <h2>The record</h2>

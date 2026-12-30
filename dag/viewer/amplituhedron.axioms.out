@@ -214,3 +214,4 @@
 'RH.TwinObjects.soft_iff_free_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ClogLimit.clog_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 memguard: lowest available 12473 MB, largest Lean process 8361 MB, 7 s compiling, done
+'RH.TwinObjects.hard_per_point' depends on axioms: [propext, Classical.choice, Quot.sound]

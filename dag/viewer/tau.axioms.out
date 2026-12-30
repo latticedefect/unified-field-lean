@@ -37,3 +37,4 @@
 'RH.RamanujanTau.gamma_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SymPower.trace_symPow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SymPower.charpoly_symPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SupersingularQ.ss_sum_odd' depends on axioms: [propext, Classical.choice, Quot.sound]

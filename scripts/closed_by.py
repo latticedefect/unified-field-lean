@@ -56,6 +56,15 @@ def closed():
     return {a: b for a, b in CLOSED_BY.items() if f'closed {a} {b}\n' in s}
 
 
+def apply(R):
+    """routes.jsonl as {name: row}, with the confirmed statements no longer open and no longer among what a proof reaches."""
+    c = closed()
+    for n, r in R.items():
+        r['open'] = r['open'] and n not in c
+        r['reaches_open'] = [x for x in r['reaches_open'] if x not in c]
+    return R
+
+
 def check():
     src = ''.join(f'import {m}\n' for m in modules())
     src += ''.join(f'example : type_of% @{a} := @{b}\n#print axioms {b}\n' for a, b in CLOSED_BY.items())

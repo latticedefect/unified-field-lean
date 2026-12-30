@@ -23,7 +23,7 @@ CITED_GRH = [('Dec29/DeuringCount/DeuringClosed', ['deuringCount_proved']), ('De
              ('Dec29/EichlerSelbergLevel/TauLevel', ['tau_level']), ('Dec29/EichlerSelbergLevel/KHLevel', ['classSum_zero_level']),
              ('Dec29/HurwitzP2/Relation', ['hurwitzH_p2']), ('Dec29/TowerShape/ClassIdentity', ['classIdentity']),
              ('Dec29/TowerShape/CurveSide', ['symTrace_ten_split', 'curve_side']), ('Dec29/TowerShape/Exact', ['exact_of_mass']),
-             ('Dec29/DeuringQ/DeuringUpperQ', ['deuringUpperQ']), ('Dec29/SupersingularQ/Tower', ['hss', 'ss_sum_even']),
+             ('Dec29/DeuringQ/DeuringUpperQ', ['deuringUpperQ']), ('Dec29/SupersingularQ/Tower', ['hss', 'ss_sum_even', 'ss_sum_odd']),
              ('Dec29/SupersingularQ/Traces', ['trace_sq_of_even']), ('Dec29/TowerShape/Proved', ['towerLefschetz', 'towerShape']),
              ('Dec29/TowerShape/Corollaries', ['ramanujan_iff_cancellation'])]
 CITED_WEIL = [('Dec29/RamanujanTau/Deligne', ['ramanujan_tau_of_towerLefschetz', 'deligneBound_of_towerLefschetz']),
@@ -36,7 +36,7 @@ BODY = r'''
   <p class="lede">Expand Δ = q ∏ (1 − qⁿ)²⁴ = q − 24q² + 252q³ − 1472q⁴ + … and call the coefficient of qⁿ τ(n). Ramanujan conjectured in 1916 that |τ(p)| ≤ 2p<sup>11/2</sup> at every prime p.
   Deligne proved it in 1974, after building the cohomology that makes it a Riemann hypothesis. This page follows another road through the same country: count the elliptic curves
   y² = x³ + Ax + B over the field with q elements, weight each by a polynomial in its number of points, and τ appears.</p>
-  <p class="lede">Three counts are proved here with no hypothesis. Deuring's count of curves by trace over 𝔽<sub>p</sub>; the Eichler–Selberg trace formula for τ(n) at every n, through the tiling of
+  <p class="lede">Three counts are proved here with no hypothesis. Deuring's count of curves by trace over 𝔽<sub>p</sub>, for p ≥ 5; the Eichler–Selberg trace formula for τ(n) at every n, through the tiling of
   Popa and Zagier; and τ's tower: the weighted count over every 𝔽<sub>pⁿ</sub> is −(pⁿ − 1)(1 + γ₁ⁿ + γ₂ⁿ), with γ₁ + γ₂ = τ(p) and γ₁γ₂ = p¹¹ ({{towerLefschetz}}). Weil II, in AxiomMath's
   Lean, then gives Ramanujan's bound from the tower ({{ramanujan_tau_of_towerLefschetz}}).</p>
   <p class="not"><b>Deligne's bound is proved in two halves.</b> The tower and the bound from it are both theorems with only the standard axioms, but they live on ports that define twenty of the same
@@ -47,7 +47,7 @@ BODY = r'''
   <h2>Counting curves by trace</h2>
   <p class="lede">Over 𝔽<sub>p</sub> a curve y² = x³ + Ax + B has p + 1 − t points, and Hasse's bound says t² ≤ 4p. Deuring found how many curves have each trace t: the Hurwitz class number
   H(4p − t²), which counts the binary quadratic forms of discriminant t² − 4p, weighted by their symmetries. In models, (p − 1)/2 · H(4p − t²) pairs (A, B) have trace t
-  ({{deuringCount_proved}}). Summed over t the class numbers give 2p, the Kronecker–Hurwitz relation ({{khPrime}}), which Popa and Zagier read as a tiling of the hyperbolic plane by triangles.</p>
+  ({{deuringCount_proved}}). Summed over t the class numbers give 2p, the Kronecker–Hurwitz relation ({{khPrime}}), which Popa and Zagier read as a tiling of the Euclidean plane by semi-infinite triangles, one for each element of PSL₂(ℤ). Both are proved at every prime p ≥ 5.</p>
   <div class="two"><div class="card"><pre class="lean">__DC__</pre></div>
     <div class="card"><dl class="f"><dt>modelsWithTrace p t</dt><dd>the pairs (A, B) ∈ 𝔽<sub>p</sub>² with 4A³ + 27B² ≠ 0 whose curve has trace t</dd><dt>hurwitzH D</dt><dd>the reduced forms (a, b, c) of discriminant −D, weighted 1, or ½ for a(x² + y²), or ⅓ for a(x² + xy + y²)</dd><dt>hasseRange p</dt><dd>the integers t with t² &lt; 4p</dd></dl></div></div>
   <div class="controls"><label>p = <select id="dp" class="btn"><option>5</option><option>7</option><option>11</option><option selected>13</option><option>17</option><option>19</option><option>23</option><option>29</option><option>31</option><option>37</option><option>41</option></select></label></div>
@@ -78,14 +78,14 @@ BODY = r'''
   <p class="lede" style="margin-top:12px"><b>How it is proved.</b> Split the curves by their trace. If p does not divide t the curve is ordinary and Deuring's count holds over 𝔽<sub>q</sub> too: the lifting
   argument gives (q − 1)/2 · H(4q − t²) as an upper bound ({{deuringUpperQ}}), and counting all q² − q models makes it exact ({{exact_of_mass}}). If p divides t the curve is supersingular, its trace
   has t² ∈ {0, q, 4q} ({{hss}}, {{trace_sq_of_even}}), and there h₁₀ = 2q⁴h₂ + q³h₄ ({{symTrace_ten_split}}), so the supersingular curves are fixed by the weights 4 and 6, which count to −(q − 1)
-  with no cusp form ({{curve_side}}). The supersingular models number q − 1 times the supersingular j-invariants ({{ss_sum_even}}). What is left is an identity of class numbers alone; the
+  with no cusp form ({{curve_side}}). For even n the supersingular models number q − 1 times the supersingular j-invariants ({{ss_sum_even}}); for odd n only the curves of trace 0 over 𝔽<sub>p</sub> count ({{ss_sum_odd}}). What is left is an identity of class numbers alone; the
   Hurwitz relation H(p²N) + (−N/p)H(N) + pH(N/p²) = (p + 1)H(N) ({{hurwitzH_p2}}) moves it down two levels at a time, and Eichler–Selberg at the levels pᵏ closes it ({{classIdentity}}).</p>
 </section>
 
 <section id="deligne-s">
   <h2>Deligne's bound</h2>
-  <p class="lede">The tower makes Ramanujan's bound a statement about the sizes of γ₁ and γ₂: |τ(p)| ≤ 2p<sup>11/2</sup> exactly when the tower sums cancel down to the order of p<sup>11n/2</sup>
-  ({{ramanujan_iff_cancellation}}). The sizes come from Weil II, applied on the surface U = {4A³ + 27B² ≠ 0} itself.</p>
+  <p class="lede">The tower makes Ramanujan's bound a statement about the sizes of γ₁ and γ₂: |τ(p)| ≤ 2p<sup>11/2</sup> exactly when the tower sums, divided by pⁿ − 1 and with the 1 taken off, are of order p<sup>11n/2</sup>
+  ({{ramanujan_iff_cancellation}}, p ≥ 5). The sizes come from Weil II, applied on the surface U = {4A³ + 27B² ≠ 0} itself.</p>
   <div class="two"><div class="chart"><h4>τ(p) / 2p<sup>11/2</sup>, every prime below 300</h4><div class="cap">Computed here from the product for Δ. Every point lies between the lines</div><div id="dscat"></div></div>
     <div class="card"><table class="n" id="degs"></table><p class="note" style="margin:8px 0 0">The sign is the sign of degree i in the trace formula; the bound is Weil II's, for the eigenvalues of Frobenius on Hⁱ<sub>c</sub>.</p></div></div>
   <p class="lede" style="margin-top:12px"><b>The argument.</b> On U the monodromy of the universal curve is a representation of the fundamental group in GL₂(ℚ<sub>ℓ</sub>), whose Frobenius at a point has the curve's trace and its field size as
@@ -102,7 +102,7 @@ BODY = r'''
   <ul class="open">
     <li><b>One environment.</b> The bound is proved from the tower identity on the AxiomWeil port, and the tower identity is proved on files that reach grh-compact and the FLT tree. Those define twenty of
       the same root-level names (<span class="mono">reprMap</span>, <span class="mono">Module.depth</span>, the monoidal structure on sheaves of modules, and others), and Lean refuses to load two modules that define one
-      name. Renaming them on the grh-compact and FLT side would rebuild about 2,500 modules; until then the two theorems are joined at the statement <span class="mono">TowerLefschetz p</span>.</li>
+      name. Renaming them on the grh-compact and FLT side would rebuild about 2,000 modules; until then the two theorems are joined at the statement <span class="mono">TowerLefschetz p</span>.</li>
     <li><b>Weil II is AxiomMath's.</b> The weight bound for compactly supported cohomology is their Lean, compiled here with no hypothesis left; the tree supplies its inputs for Sym¹⁰ on U, not its proof.</li>
     <li><b>p = 2 and 3.</b> The tower is stated at p ≥ 5. At p = 2 and 3 the bound is checked from the values of τ.</li>
     <li><b>No second reader.</b> Lean has checked the proofs. Nobody outside the project has checked that the definitions say what they should.</li>
@@ -171,7 +171,7 @@ $('tq').addEventListener('input', drawTower);
 function drawDeligne(){ const Wd = 470, Hd = 260, X = p => 34 + (Wd - 44) * p / N, Y = v => Hd / 2 - (Hd / 2 - 18) * v; let g = [-1, 1].map(v => `<line x1="34" y1="${Y(v)}" x2="${Wd - 6}" y2="${Y(v)}" stroke="var(--s2)" stroke-dasharray="4 3"/>`).join('') + `<line x1="34" y1="${Y(0)}" x2="${Wd - 6}" y2="${Y(0)}" stroke="var(--line)"/>` + [-1, 0, 1].map(v => `<text x="28" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`).join('');
   let worst = 0; for (let p = 2; p < N; p++){ if (!isPrime(p)) continue; const v = Number(tau(p)) / (2 * Math.pow(p, 5.5)); worst = Math.max(worst, Math.abs(v)); g += `<circle cx="${X(p).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3" fill="var(--s1)" data-tip="p = ${p}: ${v.toFixed(3)}"/>`; }
   $('dscat').innerHTML = `<svg viewBox="0 0 ${Wd} ${Hd}" role="img" aria-label="normalised tau">${g}</svg>`; $('dscat').dataset.worst = worst;
-  $('degs').innerHTML = `<tr><th>degree i</th><th>sign</th><th>Weil II: |z| ≤</th><th>tower terms that may sit here</th></tr>` + [0, 1, 2, 3, 4].map(i => `<tr><td>${i}</td><td>${i % 2 ? '−' : '+'}</td><td>p<sup>${(10 + i) / 2}</sup></td><td class="no">${i % 2 ? (i === 3 ? 'pγ₁, pγ₂ if |γ| ≤ p<sup>11/2</sup>' : 'p, pγ for small γ') : '1, γ₁, γ₂'}</td></tr>`).join(''); }
+  $('degs').innerHTML = `<tr><th>degree i</th><th>sign</th><th>Weil II: |z| ≤</th><th>tower terms that may sit here</th></tr>` + [0, 1, 2, 3, 4].map(i => `<tr><td>${i}</td><td>${i % 2 ? '−' : '+'}</td><td>p<sup>${(10 + i) / 2}</sup></td><td class="no">${i % 2 ? (i === 3 ? 'p, and pγ₁, pγ₂ if |γ| ≤ p<sup>11/2</sup>' : 'p, and pγ if γ is small') : '1, and γ₁, γ₂ where |γ| is within the bound'}</td></tr>`).join(''); }
 drawDeuring(); drawES(); drawTower(); drawDeligne();
 '''
 

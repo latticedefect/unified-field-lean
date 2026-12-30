@@ -6,7 +6,7 @@ comes from dag/routes.jsonl; the sealed base-case range on the ladder is read of
 shape `1 < x → x ≤ c → IsWindow x g → poleMoment g = 0 → 0 ≤ weilForm x g`. The window explorer computes one test window's
 Weil form in the browser (float64): an illustration of the definitions, not a receipt and not a status.
 No library: HTML, CSS and JS inline. Run from the repo root with /usr/bin/python3 (standard library only)."""
-import json, os, re
+import sys, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -114,7 +114,9 @@ def receipt():
 
 
 def main():
-    R = {r['name']: r for r in read_jsonl(P('dag', 'routes.jsonl'))}
+    sys.path.insert(0, P('scripts'))
+    import closed_by   # statements an old file left as `sorry` and the tree has proved since
+    R = closed_by.apply({r['name']: r for r in read_jsonl(P('dag', 'routes.jsonl'))})
     def pack(n):
         r = R.get(n)
         if r is None:

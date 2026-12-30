@@ -113,7 +113,7 @@ LOCATE = {
                                                                                      'kappa_sq_add_omega_sq', 'rotation_periodic', 'foldKerr_kappa', 'boost_mul']},
     **{'YangMills.SurfaceGravity.' + t: ['Vendor/Whole/Nov17/YmGapNewer/SurfaceGravity.lean'] for t in ['boost_lightcone', 'boost_flip', 'boost_shell']},
     'RH.LightCone.re_half_iff_confined': ['Vendor/Whole/Nov16/LightCone.lean'],
-    **{'RH.KerrPhase.' + t: ['Vendor/Whole/Dec29/KerrPhase/KerrPhase.lean'] for t in ['complex_surface_gravity_rap', 'flip_dilation', 'foldKerr_kappa_tanh',
+    **{'RH.KerrPhase.' + t: ['Vendor/Whole/Dec29/KerrPhase/KerrPhase.lean'] for t in ['complex_surface_gravity_rap', 'flip_dilation', 'spin_div_mass', 'foldKerr_kappa_tanh',
                                                                                   'foldKerr_omega_sech', 'betaRung_half_eq_conjRap', 'innerPhase_eq_gd_beta',
                                                                                   'partner_phase', 'conjRap_conjRap', 'tanh_conjRap']},
     'RH.QueensKerr.ergoRad_spec': [QK + 'StaticLimit.lean'],
@@ -869,8 +869,8 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   <h2>The rungs in higher dimensions: the Myers–Perry partners, in 3D</h2>
   <p class="lede">Each even rung D has a partner: the rotating black hole in D + 2 spacetime dimensions that turns in D/2 planes at once, all with the same spin
   a = √(D − 1)/2 and with its horizon at r = ½, ζ's line. Its spin is the largest a hole with that horizon can have, so it is extremal and cold. Through the D/2 spin
-  planes, whichever direction you slice in, the hole looks the same: the same three-dimensional picture, whatever the dimension. That is what is drawn. Its horizon
-  is the same surface in every dimension, and it is the four-dimensional rung's own inner horizon, metric for metric. What changes as D grows is
+  planes, whichever direction you slice in, the hole looks the same. That slice is what is drawn. For a given radius and spin the horizon
+  is the same surface in every even dimension, and the partner's is the four-dimensional rung's own inner horizon, metric for metric. As D grows the spin grows with it, so the horizon widens, and so does
   the ergosurface, the boundary inside which nothing can stand still: it bulges further out at the equator and stays pinned to the horizon at the poles, and the hole
   turns more slowly. At D = 6 the partner is the eight-dimensional cell, three planes. Press <b>Climb the dimensions</b>.
   The twist is drawn below as the light cones themselves: the rotation tips every light cone forward, until at the ergosurface its back edge stands still and at
@@ -885,7 +885,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   </div></div>
   <div class="grid2">
     <div class="chart"><h4>The hole in D + 2 dimensions, sliced through its spin planes</h4><div class="cap" id="mp3-cap"></div><div class="cvwrap" id="w-mp3a" style="cursor:grab"><canvas class="pc" id="c-mp3a"></canvas></div>
-      <div class="legend"><span><span class="sw" style="background:var(--c1)"></span>horizon r = R = ½ (the rung's inner horizon)</span><span><span class="sw" style="background:var(--muted)"></span>ergosurface</span>
+      <div class="legend"><span><span class="sw" style="background:var(--c1)"></span>horizon r = R = ½ (at spin 1, the rung's inner horizon)</span><span><span class="sw" style="background:var(--muted)"></span>ergosurface</span>
         <span><span class="sw" style="background:var(--ink)"></span>r = 0, radius a</span><span>both turn at Ω = a/(R² + a²): drag to turn the view</span></div></div>
     <div class="chart"><h4>Its D/2 spin planes</h4><div class="cap" id="mp3b-cap"></div><div class="cvwrap" id="w-mp3b" style="cursor:grab"><canvas class="pc" id="c-mp3b"></canvas></div>
       <div class="legend"><span>one ring per plane, each carrying a point turning at Ω; in D + 2 dimensions the planes are at right angles to one another, which three dimensions cannot show, so they are spread at equal angles</span></div></div>
@@ -2107,25 +2107,25 @@ function renderMPFacts(){
   $('mp3-facts').innerHTML = [
     `<div>${lref('RH.QueensKerr.partner_planes')}, ${lref('RH.QueensKerr.partner_extremal')}: the partner of the rung D = 2k + 2 lives in 2k + 4 dimensions with k + 1 spin planes, and spin √(D − 1)/2 is extremal for horizon ½.</div>`,
     `<div>${lref('RH.QueensKerr.myersPerry_slice')}: through the spin planes, in any direction, the metric is the one slice; ${lref('RH.QueensKerr.mpSlice_kerr')}: for k = 0 it is Kerr.</div>`,
-    `<div>${lref('RH.QueensKerr.mpHor_eq')}: the horizon is the same surface in every even dimension, total curvature 4π (${lref('RH.QueensKerr.mpHor_totalCurvature')}); ${lref('RH.QueensKerr.partner_horizon')}: it is the rung's inner horizon.</div>`,
+    `<div>${lref('RH.QueensKerr.mpHor_eq')}: for the same R and a the horizon is the same surface in every even dimension, total curvature 4π (${lref('RH.QueensKerr.mpHor_totalCurvature')}); ${lref('RH.QueensKerr.partner_horizon')}: it is the rung's inner horizon.</div>`,
     `<div>${lref('RH.QueensKerr.partner_omega')}, ${lref('RH.QueensKerr.partner_cold')}, ${lref('RH.QueensKerr.partner_mass')}: it turns at the rung's Ω₋, its κ is 0, its mass parameter 2(D/4)<sup>D/2</sup>.</div>`,
     `<div>${lref('RH.QueensKerr.mpErgo_totalCurvature')}, ${lref('RH.QueensKerr.mpErgo_totalCurvature_extremal')}, ${lref('RH.QueensKerr.partner_pole')}: the ergosurface has total curvature 4πκ/√(κ² + Ω²), 0 at the extremal, and curvature −((D − 1)/D)/R² at the pole.</div>`,
     `<div>${lref('RH.QueensKerr.cell_rung')}, ${lref('RH.QueensKerr.cell_mass')}, ${lref('RH.QueensKerr.cell_horizon')}, ${lref('RH.QueensKerr.cell_ergo')}: at D = 6 the partner is the eight-dimensional cell, mass 216 r₀⁵.</div>`,
     `<div>${lref('RH.KerrComplexTime.complex_surface_gravity')}, ${lref('RH.KerrComplexTime.omega_div_kappa')}: at both horizons (κ + iΩ)·2r = (√(M² − a²) + ia)/M, of modulus one, so the two horizons lie on one ray; ${lref('RH.KerrComplexTime.foldKerr_phase')}: for the rung D at r₋ = ½ it is the pure phase ((√(D − 1) + i)/√D)².</div>`,
-    `<div>${lref('YangMills.SurfaceGravity.boost_lightcone')}, ${lref('YangMills.SurfaceGravity.boost_shell')}, ${lref('YangMills.SurfaceGravity.boost_flip')}: the horizons are the light-cone components a e<sup>±y</sup> of a boost of rapidity y, a/M = 1/cosh y, and the flip r ↦ 2M − r is the boost reversed.</div>`].join('');
+    `<div>${lref('YangMills.SurfaceGravity.boost_lightcone')}, ${lref('YangMills.SurfaceGravity.boost_shell')}, ${lref('YangMills.SurfaceGravity.boost_flip')}: the horizons are the light-cone components a e<sup>±y</sup> of a boost of rapidity y, with a/M = 1/cosh y (${lref('RH.KerrPhase.spin_div_mass')}), and the flip r ↦ 2M − r is the boost reversed.</div>`].join('');
   $('mp3-twist').innerHTML = `<b>The twist.</b> On the left, the light cone at points of the equatorial plane, from the slice metric ${lref('RH.QueensKerr.myersPerry_slice')}: light leaving a dot is, a moment dt later, inside the drawn oval (drawn with r as the radius, each oval magnified to the same size, which moves no dot across an edge), centred ω dt ahead with
-    ω = −g<sub>tφ</sub>/g<sub>φφ</sub> = μra/(B<sup>k+1</sup>Σ + μra² sin²θ), and with half-widths set by g<sub>tφ</sub>² − g<sub>tt</sub>g<sub>φφ</sub> = sin²θ (B<sup>k+1</sup> − μr)/B<sup>k</sup> (computed here from mpSlice, B = r² + a², Σ = r² + a² cos²θ).
+    ω = g<sub>tφ</sub>/g<sub>φφ</sub> (mpSlice carries the phase reversed, as mpSlice_kerr says) = μra/(B<sup>k+1</sup>Σ + μra² sin²θ), and with half-widths set by g<sub>tφ</sub>² − g<sub>tt</sub>g<sub>φφ</sub> = sin²θ (B<sup>k+1</sup> − μr)/B<sup>k</sup> (computed here from mpSlice, B = r² + a², Σ = r² + a² cos²θ).
     Outside the ergosurface the dot is inside its oval, so a body can hold still. On the ergosurface g<sub>tt</sub> = 0 (${lref('RH.QueensKerr.mpSlice_dt_iff')}) and the oval's back edge passes through the dot. Inside, the oval has left the dot: everything turns.
     At the horizon B<sup>k+1</sup> = μr, the oval shrinks to a point, and ω = a/(r² + a²) = Ω: light there can only turn with the hole. The twist is the tipping of the light cones, the same in every dimension, with Ω falling as D grows.
-    <br><b>Boost and twist are one phase.</b> At a horizon of a Kerr hole, time translation is the boost (u, v) ↦ (e<sup>−κt</sup>u, e<sup>κt</sup>v) of the light-cone coordinates (${lref('RH.KerrComplexTime.boost_mul')}), and the turning is Ω.
+    <br><b>Boost and twist are one phase.</b> At a horizon of a Kerr hole, time translation is the boost (u, v) ↦ (e<sup>−κt</sup>u, e<sup>κt</sup>v) of the light-cone coordinates, which keeps uv (${lref('RH.KerrComplexTime.boost_mul')}), and the turning is Ω.
     By ${lref('RH.KerrComplexTime.complex_surface_gravity')} the two make one number, (κ + iΩ)·2r = (√(M² − a²) + ia)/M, of modulus one, with the same angle at both horizons (${lref('RH.KerrComplexTime.omega_div_kappa')}).
-    With the horizons as light-cone components a e<sup>±y</sup> (${lref('YangMills.SurfaceGravity.boost_lightcone')}) and a/M = 1/cosh y (${lref('YangMills.SurfaceGravity.boost_shell')}), the angle θ has cos θ = tanh y and sin θ = sech y, that is θ = 90° − gd(y): the boost's rapidity, turned into an angle.
+    With the horizons as light-cone components a e<sup>±y</sup> (${lref('YangMills.SurfaceGravity.boost_lightcone')}) and a/M = 1/cosh y (${lref('RH.KerrPhase.spin_div_mass')}), the angle θ has cos θ = tanh y and sin θ = sech y, that is θ = 90° − gd(y): the boost's rapidity, turned into an angle.
     For the rung D, y = ½ log(D − 1) (${lref('RH.KerrComplexTime.foldKerr_touch')}), so κ₋ = tanh y = (D − 2)/D and Ω₋ = sech y = 2√(D − 1)/D (${lref('RH.KerrPhase.foldKerr_kappa_tanh')}, ${lref('RH.KerrPhase.foldKerr_omega_sech')}; for every hole, (κ + iΩ)·2r = tanh y + i sech y, ${lref('RH.KerrPhase.complex_surface_gravity_rap')}).
     <br><b>The involution.</b> The flip r ↦ 2M − r reverses the rapidity (${lref('YangMills.SurfaceGravity.boost_flip')}): on the right it slides along the ray from one horizon to the other, a dilation by e<sup>∓2y</sup>, and leaves the angle alone (${lref('RH.KerrPhase.flip_dilation')}).
     A second involution, y ↦ y* = −log tanh(y/2) (${lref('RH.KerrPhase.conjRap_conjRap')}), reflects the angle θ ↦ 90° − θ and swaps tanh and sech (${lref('RH.KerrPhase.tanh_conjRap')}); it carries the rung's touching
     rapidity to half its inverse temperature (${lref('RH.KerrPhase.betaRung_half_eq_conjRap')}), so θ<sub>D</sub> = gd(β<sub>D</sub>/2) (${lref('RH.KerrPhase.innerPhase_eq_gd_beta')}) and the Hawking–Page reading κ₋ = sech(β/2), Ω₋ = tanh(β/2) is the touching reading seen through it. In complex time the boost is itself a rotation (${lref('RH.KerrComplexTime.rotation_periodic')}).
     The partner keeps Ω₋ = sech y and has κ = 0 (${lref('RH.QueensKerr.partner_omega')}, ${lref('RH.QueensKerr.partner_cold')}, ${lref('RH.KerrPhase.partner_phase')}): up two dimensions the boost goes and the twist stays, and the hole is extremal, one horizon, where the flip has nothing left to exchange.
-    It is the split of the Hecke light cone: u = p<sup>s − ½</sup> has boost (σ − ½) log p and twist t log p, and Re s = ½ is exactly no boost (${lref('RH.LightCone.re_half_iff_confined')}).
+    It is the split of the Hecke light cone: u = p<sup>s − ½</sup> has boost (σ − ½) log p and twist t log p, and Re s = ½ is no boost, which is exactly when p<sup>s</sup> + p<sup>1−s</sup> is real and within the light cone (${lref('RH.LightCone.re_half_iff_confined')}).
     There the functional equation s ↦ 1 − s acts as t ↦ −t, which reverses only the twist: <b>Reverse the twist</b> does that to every picture here, the cones tip the other way and κ + iΩ goes to κ − iΩ.`; }
 function mpLoop(now){ if (!document.hidden){ drawMPA(now); drawMPB(now); drawMPC(); drawMPD(now); } requestAnimationFrame(mpLoop); }
 $('mp3rev').addEventListener('click', () => { MPREV = -MPREV; renderMP(); });
