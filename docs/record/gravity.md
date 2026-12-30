@@ -358,6 +358,16 @@ over-extremal, and the twins are the real holes nearest the edge. The tree had t
 (`pair_launch`); and at the level `pq` the extremal hole, the pair's hole and the vacuum's hole share one spin `√(pq)/2`, the pair's mass strictly between
 the other two (`three_holes_one_spin`).
 
+**The holes of a level** (join 509, `RH.TwinLink`, `LevelHoles.lean`). The pair and the vacuum are two cases of one family: for every divisor `d` of a level
+`N` the hole of mass `(d + N/d)/4` and spin `√N/2` has its horizons at `d/2` and `(N/d)/2` (`level_hole`), between the extremal hole and the vacuum, which is
+the outermost, the split `1 · N` (`level_hole_between`). Their traces add up to the level's vacuum eigenvalue, `Σ_{d ∣ N} (d + N/d) = 2σ(N)`
+(`level_holes_trace`); at `N = pq` the only holes are the vacuum and the prime pair, which split `σ(pq) = (1 + pq) + (p + q)` (`semiprime_holes`), and a
+prime level has the vacuum alone (`prime_level_one_hole`). Every whole number is the vacuum's mass at the level `4M − 1` (`vacuum_mass_level`; 167 at
+`667 = 23 · 29`, `at_167`), and the four holes of the rank-8 genus are the level holes of `p⁶` (`e8_holes_are_level_holes`). The vacuum is the tree's rung
+hole of `D = N + 1`, with touch `½ log N` (`vacuum_is_rung_hole`); every hole's trace is `2√(de) cosh(½ log(e/d))` (`hole_touch`), so `2σ(N)` is `√N` times
+the sum of its holes' `cosh` of touch (`level_sigma_touch`); and the swap of a hole's two horizons is Frobenius on the pair and Fricke's involution of the
+level (`level_swap`).
+
 **Every pair of primes, and not only twins** (join 453, `RH.TwinLink.rung_chain`). Primes `m ∓ h` stand `h²` below the square of their middle (`rung_square`), and
 for every table wave `b(m − h) b(m + h) = b(m² − h²)` (`wave_rung_link`). The first term of Kuznetsov's formula meets the pair within `πh⁴/m³` below the phase
 `4πm − 2πh²/m`, for `2h ≤ m` (`rung_phase`), and the clock turns by `2 arsinh(h/√(pq))` between the two (`clock_turn`). As an exponent of the level `pq` the pair lies
