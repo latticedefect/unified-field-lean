@@ -237,7 +237,13 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - OpenAI's and Alpöge's proofs charge the same price: the width of OpenAI's flat tensors is Alpöge's `w844658` (`RH.PictureJoins.width_eq_w844658`);
    - Wilson loops of the four-dimensional lattice are bounded by a power of the share of a hole's energy the Penrose process can mine, at every coupling,
      for every gauge group whose centre contains `−1` (`RH.PenroseProcess.wilson_le_mined'`).
-10. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
+10. **abc over the imaginary quadratic fields, by a second proof.** For every `ε > 0` there is one `A` such that
+   `ht x ≤ (1 + ε) logarithmicRadical x + A (1 + log |disc F|)^201` for every imaginary quadratic field `F` and every `x ≠ 0, 1` in it
+   (`RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`), and the same over every field with one infinite place (`relativeAbc_onePlace_201`). OpenAI's
+   method for ℚ is rebuilt here over the integers of the field, with no hypothesis, independently of Alpöge's proof. Szpiro's inequality for the Frey
+   curve of every coprime `A + B = C` has an explicit constant: `log |Δ| ≤ (6 + ε) Σ_{p ∣ ABC} log p + log K` with `K = 16 · cutoff(ε/6)⁶`, from
+   OpenAI's effective abc (`RH.AbcEffective.frey_szpiro_legs_effective`).
+11. **Conditional theorems made unconditional.** Primes in every arithmetic progression with square-root error and one constant for every modulus
    (`RH.PrimesInAP.psiAP_bound_uniform`); the same in every number field, `|ψ_K(x) − x| ≤ C √x log² x` (`RH.NFExplicit.psiBoundK_all`); square-root cancellation in the Frobenius traces of every elliptic curve over ℚ
    (`RH.CurveExplicit.curve_trace_sum_bound`); Mills' theorem, with Mills' constant (`RH.FormalConjectures.mills_exists`, `mills_exists_least`); and
    Formal Conjectures' Fermat–Catalan, Darmon–Granville, Beal, Erdős 393 and Erdős 977 for factorials, word for word as they state them
@@ -317,6 +323,7 @@ with everything else, and the lattice used below is proved to be the same one (`
 | Quantum gravity at one point of space: from Einstein's equations to a complete set of Hecke waves, 45 clauses, no hypothesis | `RH.GravityLaw.Root.RootI` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) · [record](docs/record/gravity.md) |
 | Hawking's radiation from the Kerr metric, with neither of its two relations assumed | `RH.GravityLaw.Bogoliubov.hawking_metric` | [record](docs/record/gravity.md) |
 | Every squarefree `n ≡ 5, 6, 7 mod 8` is the area of a right triangle with rational sides | `RH.CongruentNumber.isCongruent_of_mod_eight` | [page](https://latticedefect.github.io/unified-field-lean/bsd.html) · [record](docs/record/arithmetic.md) |
+| abc over every imaginary quadratic field by OpenAI's method, with `(1 + log \|disc F\|)^201` | `RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`, `RH.NumberFieldAbc.probesOnePlace_201` | this project, on OpenAI's abc proof carried over the field's integers · [record](docs/record/arithmetic.md) |
 | Primes in every arithmetic progression, with square-root error and one constant for every modulus | `RH.PrimesInAP.psiAP_bound_uniform` | [record](docs/record/primes-and-zeta.md) |
 | Deuring's count of elliptic curves over `𝔽_p` by trace, `(p − 1)/2 · H(4p − t²)` models of trace `t`, and the Kronecker–Hurwitz relation `Σ H(4p − t²) = 2p`, at every prime `p ≥ 5` | `RH.DeuringCount.deuringCount_proved`, `RH.DeuringCount.khPrime` | [record](docs/record/arithmetic.md) |
 | The Eichler–Selberg trace formula on `S₄` and `S₆` at every prime, `Σ (t² − p) H(4p − t²) = Σ h₄(t, p) H(4p − t²) = −2`, from counting curves | `RH.DeuringCount.classRelation_two_proved`, `RH.DeuringCount.classRelation_four_proved` | [record](docs/record/arithmetic.md) |
