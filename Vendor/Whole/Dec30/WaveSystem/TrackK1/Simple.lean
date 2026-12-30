@@ -44,7 +44,7 @@ def Rpoly : ℂ[X] := Rk (C (F.q : ℂ)) (fun i => C (spec F i : ℂ)) (fun i =>
 
 theorem eval_Rpoly (u : ℂ) :
     eval u (Rpoly F c) = Rk (F.q : ℂ) (fun i => (spec F i : ℂ)) (fun i => (wt F c i : ℂ)) (vac F c) u := by
-  simp only [Rpoly, Rk, Ak, Ck, Qk, eval_prod, eval_finset_sum, eval_add, eval_sub, eval_mul, eval_C, eval_X,
+  simp only [Rpoly, Rk, Ak, Ck, Qk, eval_prod, eval_finsetSum, eval_add, eval_sub, eval_mul, eval_C, eval_X,
     eval_pow, eval_one]
 
 /-- **The vacuum's factor splits off the opened determinant as polynomials.** -/

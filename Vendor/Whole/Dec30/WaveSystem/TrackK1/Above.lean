@@ -14,8 +14,8 @@ import Vendor.Whole.Dec30.WaveSystem.TrackK1.Count
   `Q_α(x₂)Q_β(x₁) − Q_α(x₁)Q_β(x₂) = −(α − β)(x₂ − x₁)(1 − q x₁x₂)` for two Ihara factors with the same `q`.
 * **`G_lt`**: `G = (1 − u)/u + w_{i₀} + Σ_{i≠i₀} w_i Q_{i₀}/Q_i` is strictly decreasing there.
 * **`above_unique`**: at most one zero of `f`; **`above_exists`**: one if `f(1/√q) > 0`; **`above_none`**: none if `f(1/√q) < 0`.
-* **`zero_cases`**: every real zero of `f` inside the circle is the vacuum `u = 1/q`, or lies below the band (`u < 0`), or
-  between the band and the vacuum (`1 < qu`).
+* **`zero_cases`**: every real zero of `f` is the vacuum `u = 1/q`, or lies below the band (`u < 0`), or beyond the vacuum
+  (`1 < qu`; inside the circle that is between the band and the vacuum).
 
 **What it teaches.** On this side the secular function itself is not monotone (the vacuum's term rises while the cusp terms fall);
 dividing by the vacuum's factor makes it so. The vacuum's own factor `(1 − u)(1 − qu)` is the clock against which every cusp
@@ -146,7 +146,7 @@ theorem above_none (h : d.f (1 / √d.q) < 0) : ¬ ∃ x, 1 < d.q * x ∧ d.q * 
   have := d.above_unique hay (d.in_disc (by linarith [hy.1]) hy.2) ha h1 (by rw [d.f_eq, hRy, mul_zero]) hf
   linarith [hy.1]
 
-/-- **Every real zero inside the circle is the vacuum, below the band, or between the band and the vacuum.** -/
+/-- **Every real zero is the vacuum, below the band, or beyond the vacuum.** -/
 theorem zero_cases {x : ℝ} (hf : d.f x = 0) : x = 1 / d.q ∨ x < 0 ∨ 1 < d.q * x := by
   rcases lt_or_ge x 0 with h | h
   · exact Or.inr (Or.inl h)
