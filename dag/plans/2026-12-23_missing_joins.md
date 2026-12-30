@@ -13448,3 +13448,25 @@ Tom: "wire every_prime into the twin chain". Lean: `Vendor/Whole/Dec30/TwinLink/
 **What it teaches.** The middle of a twin pair is the Hecke degree at the lower twin. On the waves' side it is the vacuum a twin product sits one below, `p (p + 2) = K² − 1`; on the icosians' side, when `p` splits into two primes of norm `p`, each carries `K` steps up to units and their products are the `K²` icosians of squared length `p`. So the wave's twin link reads `b` one below the number of icosians of the lower twin divided by the 120 units, at every split lower twin. At an inert lower twin the one prime above it has norm `p²`, the steps number `p² + 1`, and the square does not appear: the twin square is a split phenomenon. What made `12` look special at `(11, 13)` is that 11 is the least split prime.
 
 **Triviality.** Each theorem is a rewriting of `every_prime`, `split_count` and the twin square; the content is the identification of the twin middle with the Hecke degree, at every prime instead of at 11.
+
+## 453. The rungs of the prime pairs: the twin link at every gap, the strip as the height over Ramanujan's bound, and only the twins' middle on the vacuum, 2026-12-30
+
+Tom: "can't we track the levels rungs to primes by the twin primes and the size of the strip? e.g. 11-13 = 1, 163-167 = 4", "23-29 = 5", "Write the Lean". Lean: `Vendor/Whole/Dec30/TwinLink/Rungs.lean` (`RH.TwinLink`, 22 names added to `Axioms.lean`, all standard, no `sorry`; built under `scripts/memguard.sh`; commit 3c33bf255).
+
+**What was there**, used by name. Rung 1: `twin_square`, `twin_link`, `twin_phase` (join 436). `RH.BilliardBound.HeckeRec.coprime_prime`, `HeckeWave.lambda`. `RH.TrappedLight.between` and `free_is_vacuum` (trapped light, 12-29). The link measured by gap: `compute/pair_primes_2026-12-29/` (`linkkuznetsov.py`; joins 418, 420, 428). All of disk searched for a gap-4 or general-gap statement in Lean: none (the hits were PNT+'s long gaps and ym_gap names).
+
+**What is here.**
+- **The rung.** A pair is `p, q = m ∓ h`. `rung_square`: `(m − h)(m + h) + h² = m²`. `strip_card`: `2h − 1` numbers lie strictly between. `square_is_strips`, `rung_adds_strip`: `h² = 1 + 3 + ⋯ + (2h − 1)`. `three_pairs`: `11, 13` is rung 1 (`12² − 1`, strip 1), `163, 167` rung 2 (`165² − 4`, strip 3), `23, 29` rung 3 (`26² − 9`, strip 5, `9 = 4 + 5`). Tom's three numbers are the two measures of one rung: 4 is `h²`, 5 is the strip, and at the twins both are 1.
+- **The link.** `rung_link`, `wave_rung_link`: `b(m − h) b(m + h) = b(m² − h²)` for every Hecke system and every table wave; `twin_link` is `h = 1`.
+- **The strip is the height.** `pair_as_exponent`: the pair is the exponent pair `l^σ, l^{1−σ}` of the level `l = pq` at `σ = log p / log(pq)`. `pair_in_band`: `σ ∈ (0, ½)` and `2√(pq) < p + q < pq + 1` (`between`). `strip_is_height`, `rung_height`: `4h²` over Ramanujan's bound, `(p − 1)(q − 1)` under the vacuum. `pair_sinh`, `rung_sinh`: `sinh(½ log(q/p)) = h/√(pq)`. `clock_turn`: `log(q/p) = 2 arsinh(h/√(pq))`.
+- **The phase.** `rung_phase`: for `2h ≤ K`, `4π√(K² − h²)` lies within `πh⁴/K³` below `4πK − 2πh²/K`. `rung_one` gives `twin_phase` back; `rung_phase_163`: `660π − 8π/165`; `rung_phase_23`: `104π − 9π/13`.
+- **`middle_is_light_iff`**: on `0 ≤ σ ≤ 1`, light at `p` takes the value `p + h` (`h ≥ 1`) exactly when `h = 1`.
+- **`rung_chain`**: all of it, every table wave, no hypothesis.
+
+**Computed, not Lean** (join 428's run): the link by rung, twins `−0.0624 ± 0.0049` (Kuznetsov `−0.0604`), cousins `−0.0440 ± 0.0045` (`−0.0424`), sexy pairs `−0.0212 ± 0.0033` (`−0.0224`). The measured curve is a function of the clock turn `r log(q/p)`, which `clock_turn` writes as `2r arsinh(h/√(pq))`: the rung against the level.
+
+**What it teaches.** A pair of primes, read at its level `pq`, is light in the band between Ramanujan's bound and the vacuum, and its height over the bound is `4h²`: the strip of its rung. The twins are the pairs nearest the line at their level. The wave's link, Kuznetsov's phase and the heat all see the pair through `h²` against `pq`, and the link weakens rung by rung as the data show. Only at rung 1 is the middle also free light's value `p + 1` at the lower prime. That is what lets the twin link meet the icosian count `120 (N π + 1)` over the lower twin (`steps_are_vacuum`, joins 446, 452). The higher rungs keep the square and the phase, not the vacuum.
+
+**Triviality.** `rung_square`, `square_is_strips`, `strip_is_height` and `rung_height` are identities. `rung_link` is one use of Hecke's recursion. `pair_in_band` is `between` at `σ = log p / log(pq)`. `pair_sinh` and `clock_turn` are identities of `sinh`. `rung_phase` is the one estimate; `middle_is_light_iff` is the one statement beyond algebra.
+
+**Not here.** The link as a theorem about the family mean (Kuznetsov is computed). Whether rung 1 has infinitely many pairs: `RH.TwinPrime.TwinPrimeStatement`, stated in the tree, not assumed.

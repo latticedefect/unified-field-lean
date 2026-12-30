@@ -7869,3 +7869,11 @@ Tom: "Mass from colour". Join 451 (`RH.ThesisDirac`, 184 theorems in the folder,
 Tom: "wire every_prime into the twin chain". Join 452 (`RH.TwinLink`, 7 theorems, standard axioms).
 
 **What it says.** The icosians over every prime of `ℤ[φ]` number 120 times free light's value at its norm (`vacuum_counts_every_prime`). For every twin pair with a split lower twin `p`, the icosians of squared length `p` number `120 (p (p + 2) + 1)`, 120 times the square of the twin middle (`twin_square_counts`): the wave's twin link reads `b` one below that count over 120 (`twin_chain_every_prime`). At an inert lower twin the count is `120 (p² + 1)` instead (`inert_twin`). Shell 55 at `(11, 13)` is the first case, not a special one.
+
+### 10.423 The 30th: the rungs of the prime pairs
+
+Tom: "can't we track the levels rungs to primes by the twin primes and the size of the strip? e.g. 11-13 = 1, 163-167 = 4", "23-29 = 5". Join 453 (`RH.TwinLink.rung_chain`, 22 theorems, standard axioms).
+
+**What it says.** A pair of primes is a middle and a rung, `p, q = m ∓ h`. It stands `h²` below the square of its middle, and `h²` is the sum of the strips of the rungs up to it. `11, 13` stand 1 below `12²`; `163, 167` stand 4 below `165²`; `23, 29` stand `9 = 4 + 5` below `26²`, with five numbers between them. Every table wave reads the pair at `m² − h²` (`wave_rung_link`). Taken as the two roots of the level `pq`, the pair is light in the band between Ramanujan's bound and the vacuum, `4h²` over the bound (`pair_in_band`, `rung_height`). Its heat `sinh(½ log(q/p))` is `h/√(pq)`, so the clock turn that sets the measured link is `2 arsinh(h/√(pq))` (`clock_turn`). Kuznetsov's first term meets the pair at the phase `−2πh²/m` (`rung_phase`).
+
+**What it teaches.** The twins are the pairs nearest the critical line at their level, and the measured link weakens rung by rung: twins `−0.062`, cousins `−0.044`, sexy pairs `−0.021`, each matching Kuznetsov. Only rung 1 also has its middle on the vacuum, free light's `p + 1` at the lower prime (`middle_is_light_iff`). That is what lets the twin link meet the icosian count over the lower twin (10.422). The higher rungs keep the square and the phase, not the vacuum.

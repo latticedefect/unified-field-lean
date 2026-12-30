@@ -5,6 +5,7 @@ import Vendor.Whole.Dec30.TwinLink.ThinRhomb
 import Vendor.Whole.Dec30.TwinLink.OneChain
 import Vendor.Whole.Dec30.TwinLink.NormPi
 import Vendor.Whole.Dec30.TwinLink.EveryPrimeTwin
+import Vendor.Whole.Dec30.TwinLink.Rungs
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -109,3 +110,25 @@ import Vendor.Whole.Dec30.TwinLink.EveryPrimeTwin
 #print axioms RH.TwinLink.twin_has_split
 #print axioms RH.TwinLink.twin_chain_every_prime
 #print axioms RH.TwinLink.twin_chain_primes
+#print axioms RH.TwinLink.rung_square
+#print axioms RH.TwinLink.rung_product
+#print axioms RH.TwinLink.strip_card
+#print axioms RH.TwinLink.square_is_strips
+#print axioms RH.TwinLink.rung_adds_strip
+#print axioms RH.TwinLink.three_pairs
+#print axioms RH.TwinLink.rung_link
+#print axioms RH.TwinLink.wave_rung_link
+#print axioms RH.TwinLink.pair_as_exponent
+#print axioms RH.TwinLink.pair_in_band
+#print axioms RH.TwinLink.strip_is_height
+#print axioms RH.TwinLink.rung_height
+#print axioms RH.TwinLink.exp_half_log
+#print axioms RH.TwinLink.pair_sinh
+#print axioms RH.TwinLink.rung_sinh
+#print axioms RH.TwinLink.clock_turn
+#print axioms RH.TwinLink.rung_phase
+#print axioms RH.TwinLink.rung_one
+#print axioms RH.TwinLink.rung_phase_163
+#print axioms RH.TwinLink.rung_phase_23
+#print axioms RH.TwinLink.middle_is_light_iff
+#print axioms RH.TwinLink.rung_chain
