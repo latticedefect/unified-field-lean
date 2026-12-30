@@ -7504,3 +7504,9 @@ Frobenius trace `α + ᾱ`, `|α| = √ℓ` (`frobenius_trace_every_level`, the 
 the thesis's adelic lift needs are on the line by constantterm/gln's theorem (`adelic_lift`, with the four items of §13.1.3 as the fields of
 `Complete`), and the photon factor `ζ(s)ζ(s − 1)` by RH (`photon_spine`). One join is left: `J₀(p)`'s Frobenius roots to gln's eigenforms,
 through FLT's proved uniformization `J₀(N)(ℂ) ≅ S₂(Γ₀(N))^∨/Λ`.
+
+### 10.376 The 29th: gravity's two ears, focusing, and mass from two rays
+
+Tom: "all thre if you can". Join 397, `RH.SpinSlip`, `TwoSwings`, `FocusPull`, `RayMass`, 28 theorems, standard axioms. **Why two:** a graviton has two swings, so however many kinds of light there are only two of their swings can turn into it (`two_heard`); and light squared swings as light does in four dimensions only (`alike_only_four`). **Focusing:** a bundle of light that opens as `s^σ` is focused by `2σ(1 − σ)/s²` (`beam_opens`). With no focusing light sees four dimensions or two. Past an edge the exponent is on `Re σ = ½`, and the light is trapped, brought to a focus for ever (`beam_trapped`). **Mass:** two rays that both go on in time are a mass (`pair_sign`); one from each side of light is a body whose velocity is the relative difference of the sides (`side_velocity`).
+
+**What it says.** One picture: free light is on the axis, trapped light on the line, and a mass is light from both sides. The pull comes out ten times too strong by either reason, so why gravity is so weak on light is open. A correction goes with it: light sent back in time (`light_into_mass`, of the 26th) is a push and not a mass.

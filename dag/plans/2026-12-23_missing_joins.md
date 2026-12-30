@@ -12134,3 +12134,31 @@ eigenvalues through the uniformization, FLT's `heckeTLin` against constantterm/g
 is the FLT chain. `adelic_lift` is `EigenformSource` with the character made trivial and the Euler factors identified; its content is
 constantterm/gln's theorem, a hypothesis here. `photon_spine` is RH shifted by `k − 1`. Dropped from the first draft as restatements:
 `pencil_self_inversive`, `intertwiner_eq_zero`, `zero_momentum`, `cusp_momentum`, `photon_imaginary_momentum`, `cusp_mode_no_black_hole`.
+
+## 397. The three ray ideas: gravity's two ears, the pull as focusing, and mass from two rays, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes. No value of `α` is derived.* Tom: "all thre if you can". Lean: `Vendor/Whole/Dec29/SpinSlip/TwoSwings.lean`, `FocusPull.lean`, `RayMass.lean`, `RH.SpinSlip`, 28 theorems, standard axioms. It goes on from join 394.
+
+**What was there**, used by name. `finrank_photon`, `finrank_graviton`, `exists_helicity_basis` (`Dec24/GravityLaw/Linearised/`). `RH.PenroseFocusing.penrose_focusing`; `RH.SelbergHalf.lap`, `lap_real_iff`. `RH.PenroseSky.light`, `event_det`; `RH.TwinNode.light_into_mass`; `RH.ColourStack.step_null`, `baryon_mass`.
+
+**1. Why two.**
+- **`two_heard`**: let the swings of `n` kinds of light turn into gravity by any linear law. At least `2n − 2` of the `2n` do not, because a graviton has only two. **`one_mixture`**: a field that stands still picks one mixture of the kinds.
+- **`alike_only_four`**: gravity is light squared, `w(w + 1)/2 − 1` swings, and that is `w` only for `w = 2`. **`pull_is_excess`**: `(D − 2) − D(D − 3)/2 = (D − 1)/2 · (4 − D)`.
+- **`half_spin_silent`**: what changes sign under a whole turn does not turn into gravity by itself. So the reason gives the two swings to light alone, and the count `96` of join 394, which had come near, has no reason left.
+
+**2. The pull is focusing.**
+- **`beam_opens`**: a bundle of light whose width goes as `s^σ` is focused by `2σ(1 − σ)/s²`, and `σ(1 − σ)` is the eigenvalue of the wave `y^σ`. **`pull_is_focusing`**: `R s² = p(2 − p)/2`. `focus_swaps`: `σ ↦ 1 − σ`.
+- **`empty_two_or_four`**: where nothing focuses, light sees four dimensions or two.
+- **`trapped_on_line`**, **`beam_trapped`**: focused past `R s² = ½` the exponent lies on `Re σ = ½`, and the bundle comes to a focus again and again, at scales in the ratio `e^(π/γ)`: trapped light. `quarter_edge`: the edge is three dimensions.
+- `focus_count_free`: the number of lights drops out.
+
+**3. Mass from light.**
+- **`two_rays`**, **`pair_sign`**: two rays have the determinant `ab |w − w'|²`; a mass when both go the same way in time.
+- **A correction.** `light_into_mass` (`Dec26/TwinNode/TrappedLight.lean`) calls light with its return backwards in time massive. Its interval `−4` is space-like by the tree's own `step_null` (**`crystal_is_place`**). The mass is in `ColourStack.lean`: steps of light that all go up, `12` for three (**`crystal_mass`**).
+- **`mass_of_sides`**, **`side_velocity`**: a ray ahead with the energy `D` and one behind with `D'` are a body with the mass squared `4DD'` and the velocity `(D − D')/(D + D')`. `light_is_one_sided`. `mass_swings`: it swings one way more than light.
+
+**In numbers, outside Lean** (needed: the pull `0.0196`, `1/α_Y = 55.5`): with light alone sharing, `6.4`, or `7.7` with `pull_quadratic`; by focusing with light at a horizon's temperature the pull `0.197` and `5.4`. **Neither fits, and both are about ten times too strong.**
+
+**What it teaches.** The two sides of light are the two rays of a mass, and their relative difference is its velocity. Between free light and trapped light there is an edge, and the exponents past it lie on the line `½`. What makes the pull weak is not found: the reasons found here make it stronger than what they replace.
+
+**Triviality.** Ranks, Euler's equation, `(x + y)² − (x − y)² = 4xy`. No zero of `ζ` is involved in `beam_trapped`.
