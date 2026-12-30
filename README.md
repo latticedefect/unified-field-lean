@@ -15,7 +15,7 @@
 - **`GL_n`'s Galois representations and Ramanujan bound, Schanuel's conjecture and the breakdown of Navier–Stokes**, proved in Lean and wired in.
 
 Every one prints only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. Whose proof each one is: [Where it stands](README.md#where-it-stands)
-and [Built on](README.md#built-on). The project's own theorems and the joins between them: [Milestones](#milestones).
+and [Built on](README.md#built-on). The project's own theorems and the joins between them: [Milestones](README.md#milestones).
 
 **See it in a browser:** [**the notebook**](https://latticedefect.github.io/unified-field-lean/notebook.html) ·
 [the overview](https://latticedefect.github.io/unified-field-lean/overview.html) ·
