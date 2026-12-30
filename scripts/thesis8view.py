@@ -126,7 +126,7 @@ svg .mv{transition:transform .9s cubic-bezier(.45,.05,.3,1)} .big{font-size:22px
   <p>Turn u from the axis to the root below. The three lower moments do not move. The eighth does. The chapter reads the 7 of the 7-design as its number 7. The defect in degree eight is, shell by shell, −3/2 times Ramanujan’s τ (<span class="mono">RH.E8Anisotropy</span>).</p>
 </section>
 <div class="fig"><div class="controls"><label for="th">angle from the axis e₀ towards the root e₀ + e₁: <b id="thv"></b></label> <input id="th" type="range" min="0" max="90" value="20" style="flex:1;min-width:180px"></div>
-  <div class="two"><div class="chart"><h4>Moments as the direction turns</h4><div class="cap">Across: the angle. Up: the sum of (α·u)ᵏ over the 240 roots</div><div id="c-mom"></div></div><div class="chart"><h4>At this angle</h4><div class="cap">The four sums</div><div id="c-momkv" class="kv" style="margin-top:14px"></div></div></div></div>
+  <div class="two"><div class="chart"><h4>Moments as the direction turns</h4><div class="cap">Across: the angle. Up: the sum of (α·u)ᵏ over the 240 roots, over the round sphere’s value</div><div id="c-mom"></div></div><div class="chart"><h4>At this angle</h4><div class="cap">The four sums</div><div id="c-momkv" class="kv" style="margin-top:14px"></div></div></div></div>
 
 <section class="story" id="gen">
   <h2>One generation</h2>
@@ -260,11 +260,13 @@ function drawHex(){ const P = new Map(); E8.forEach(x => { const u = (x[0] - x[1
 // ---------- moments as the direction turns ----------
 const MOM = th => { const c = Math.cos(th), s = Math.sin(th); return [2, 4, 6, 8].map(k => E8.reduce((q, x) => q + ((x[0] * c + x[1] * s) / 2) ** k, 0)); };
 const MCURVE = (() => { const out = []; for (let d = 0; d <= 90; d++) out.push([d, MOM(d * Math.PI / 180)]); return out; })();
-function drawMom(){ const d = +$('th').value, W = 460, H = 300, X = a => 50 + a / 90 * (W - 70), Y = v => H - 34 - (v - 24) / 18 * (H - 60); $('thv').textContent = d + '°';
-  let s = '<g class="ax">' + [24, 30, 36, 42].map(v => `<line x1="44" x2="${W - 16}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>` + txt(36, Y(v) + 4, v, 'text-anchor="end"')).join('') + '</g>';
-  [0, 1, 2, 3].forEach(k => { const col = k === 3 ? 'var(--c2)' : 'var(--c1)'; s += `<path d="${line(MCURVE.map(p => [p[0], p[1][k]]), X, Y)}" fill="none" stroke="${col}" stroke-width="${k === 3 ? 2.6 : 1.8}" stroke-opacity="${k === 3 ? 1 : .55 + .15 * k}"/>` + txt(W - 14, Y(MCURVE[90][1][k]) - 6, 'k = ' + (2 * k + 2), 'text-anchor="end"'); });
+const SPH = [60, 36, 30, 30];   // the round sphere's sums: 240 · (k − 1)!!/(8 · 10 ⋯ (6 + k)) · 2^{k/2}
+function drawMom(){ const d = +$('th').value, W = 460, H = 300, X = a => 50 + a / 90 * (W - 70), Y = v => H - 34 - (v - .9) / .45 * (H - 60); $('thv').textContent = d + '°';
+  let s = '<g class="ax">' + [.9, 1, 1.1, 1.2, 1.3].map(v => `<line x1="44" x2="${W - 16}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/>` + txt(36, Y(v) + 4, num(v), 'text-anchor="end"')).join('') + '</g>';
+  [0, 1, 2, 3].forEach(k => { const col = k === 3 ? 'var(--c2)' : 'var(--c1)'; s += `<path d="${line(MCURVE.map(p => [p[0], p[1][k] / SPH[k]]), X, Y)}" fill="none" stroke="${col}" stroke-width="${k === 3 ? 2.6 : 2.2}"/>`; });
+  s += txt(W - 16, Y(1) + 16, 'k = 2, 4, 6: exactly the sphere’s', 'text-anchor="end" style="fill:var(--c1)"') + txt(X(45) + 8, Y(1.3) + 4, 'k = 8', 'style="fill:var(--c2)"');
   s += `<line x1="${X(45)}" x2="${X(45)}" y1="16" y2="${H - 34}" stroke="var(--c0)" stroke-dasharray="3 4"/>` + txt(X(45), 14, 'the root e₀ + e₁', 'text-anchor="middle"') + txt(X(0) + 4, 14, 'the axis e₀', '');
-  const m = MOM(d * Math.PI / 180); s += `<line x1="${X(d)}" x2="${X(d)}" y1="20" y2="${H - 34}" stroke="var(--ink)" stroke-opacity=".5"/>` + m.map((v, k) => `<circle cx="${X(d)}" cy="${Y(v).toFixed(1)}" r="4.5" fill="${k === 3 ? 'var(--c2)' : 'var(--c1)'}"/>`).join('');
+  const m = MOM(d * Math.PI / 180); s += `<line x1="${X(d)}" x2="${X(d)}" y1="20" y2="${H - 34}" stroke="var(--ink)" stroke-opacity=".5"/>` + m.map((v, k) => `<circle cx="${X(d)}" cy="${Y(v / SPH[k]).toFixed(1)}" r="4.5" fill="${k === 3 ? 'var(--c2)' : 'var(--c1)'}"/>`).join('');
   [0, 30, 45, 60, 90].forEach(a => { s += txt(X(a), H - 14, a + '°', 'text-anchor="middle"'); }); svg('c-mom', W, H, 'The sums of (α·u)^k as u turns', s);
   kv('c-momkv', m.map((v, k) => [`k = ${2 * k + 2}`, num(v, 4)]));
   const at0 = MOM(0), at45 = MOM(Math.PI / 4); $('c-mom').dataset.ok = MCURVE.every(p => Math.abs(p[1][0] - 60) < 1e-9 && Math.abs(p[1][1] - 36) < 1e-9 && Math.abs(p[1][2] - 30) < 1e-9) && Math.abs(at0[3] - 28.5) < 1e-9 && Math.abs(at45[3] - 39) < 1e-9; }
@@ -276,16 +278,17 @@ let GEN = 0;
 function genRoots(g){ const pm = p => { const o = [0, 0, 0]; PERM[g].forEach((j, i) => { o[j] = p[i]; }); return o; }, has = (pre, rest) => E8.filter(x => x[0] === pre[0] && x[1] === pre[1] && x[2] === pre[2] && rest(x));
   return {s16: has(pm([1, -1, -1]), x => x.slice(3).every(t => Math.abs(t) === 1)), s10: has(pm([2, 0, 0]), () => true), s1: has(pm([0, -2, -2]), () => true)}; }
 const t3 = x => x[3] + x[4], hy = x => 3 * (x[3] - x[4]) - 2 * (x[5] + x[6] + x[7]);
-function drawGen(){ const G = genRoots(GEN), W = 460, H = 380, X = t => 230 + t * 120, Y = y => 190 - y * 120, show = $('g10').checked; let s = '<g class="ax">' + [-1, -.5, 0, .5, 1].map(y => `<line x1="40" x2="${W - 20}" y1="${Y(y)}" y2="${Y(y)}"/>` + txt(34, Y(y) + 4, num(y), 'text-anchor="end"')).join('') + [-.5, 0, .5].map(t => txt(X(t), H - 8, 'T₃ = ' + num(t), 'text-anchor="middle"')).join('') + '</g>';
+function drawGen(){ const G = genRoots(GEN), W = 460, H = 380, X = t => 236 + t * 300, Y = y => 196 - y * 140, show = $('g10').checked; let s = '<g class="ax">' + [-1, -.5, 0, .5, 1].map(y => `<line x1="40" x2="${W - 20}" y1="${Y(y)}" y2="${Y(y)}"/>` + txt(34, Y(y) + 4, num(y), 'text-anchor="end"')).join('') + [-.5, 0, .5].map(t => txt(X(t), H - 8, 'T₃ = ' + num(t), 'text-anchor="middle"')).join('') + '</g>';
   const cells = new Map(), add = (x, kind) => { const k = t3(x) + ',' + hy(x) + ',' + kind; if (!cells.has(k)) cells.set(k, {t: t3(x) / 4, y: hy(x) / 12, kind, xs: []}); cells.get(k).xs.push(x); };
   G.s16.forEach(x => add(x, '16')); if (show){ G.s10.forEach(x => add(x, '10')); G.s1.forEach(x => add(x, '1')); }
-  for (const c of cells.values()){ const off = c.kind === '16' ? 0 : 26, cx = X(c.t) + off, cy = Y(c.y), n = c.xs.length, Q = c.t + c.y, nm = c.kind === '16' ? NAME[(c.t * 4) + ',' + (c.y * 12)] : c.kind === '1' ? 'singlet' : Math.abs(c.t) > 0 ? (c.y > 0 ? 'H_u' : 'H_d') : (c.y > 0 ? 'D^c' : 'D');
+  for (const c of cells.values()){ const off = c.kind === '16' ? -16 : 22, cx = X(c.t) + off, cy = Y(c.y), n = c.xs.length, Q = c.t + c.y, nm = c.kind === '16' ? NAME[(c.t * 4) + ',' + (c.y * 12)] : c.kind === '1' ? 'singlet' : Math.abs(c.t) > 0 ? (c.y > 0 ? 'H_u' : 'H_d') : (c.y > 0 ? 'D^c' : 'D');
     const tip = `data-tip="${nm}: T₃ = ${num(c.t)}, Y = ${num(c.y, 3)}, charge ${num(Q, 3)}${n === 3 ? ', three colours' : ''}"`;
     if (n === 3) [0, 1, 2].forEach(j => { const a = -Math.PI / 2 + j * 2 * Math.PI / 3; s += `<circle cx="${(cx + 9 * Math.cos(a)).toFixed(1)}" cy="${(cy + 9 * Math.sin(a)).toFixed(1)}" r="6.5" fill="${c.kind === '16' ? ['var(--c2)', 'var(--c3)', 'var(--c1)'][j] : 'none'}" stroke="${c.kind === '16' ? 'var(--panel)' : 'var(--c0)'}" stroke-width="1.6" ${tip}/>`; });
     else s += `<circle cx="${cx}" cy="${cy}" r="8" fill="${c.kind === '16' ? 'var(--ink)' : 'none'}" stroke="${c.kind === '16' ? 'var(--panel)' : 'var(--c0)'}" stroke-width="1.6" ${tip}/>`;
-    s += txt(cx + (n === 3 ? 18 : 13), cy + 4, nm.replace('^c', 'ᶜ').replace('_L', 'ʟ').replace('_u', 'ᵤ').replace('_d', 'ᵈ'), `style="fill:${c.kind === '16' ? 'var(--ink)' : 'var(--muted)'}"`); }
+    const lab = nm.replace(/\^c$/, '<tspan font-size="9" dy="-5">c</tspan>').replace(/_(\w)$/, '<tspan font-size="9" dy="4">$1</tspan>');
+    s += c.kind === '16' ? txt(cx - (n === 3 ? 19 : 13), cy + 4, lab, 'text-anchor="end" style="fill:var(--ink)"') : txt(cx + (n === 3 ? 19 : 13), cy + 4, lab, 'style="fill:var(--muted)"'); }
   svg('c-gen', W, H, 'One generation of the Standard Model read off 27 roots of E8', s);
-  $('c-gentab').innerHTML = '<table class="n"><tr><th>particle</th><th>root (doubled)</th><th>T₃</th><th>Y</th><th>Q</th></tr>' + G.s16.slice().sort((a, b) => hy(b) - hy(a) || t3(b) - t3(a)).map(x => `<tr><td>${NAME[t3(x) + ',' + hy(x)]}</td><td class="mono">${x.join(' ')}</td><td>${num(t3(x) / 4)}</td><td>${num(hy(x) / 12, 3)}</td><td>${num(t3(x) / 4 + hy(x) / 12, 3)}</td></tr>`).join('') + '</table>';
+  $('c-gentab').innerHTML = '<table class="n"><tr><th>particle</th><th>root (doubled)</th><th>T₃</th><th>Y</th><th>Q</th></tr>' + G.s16.slice().sort((a, b) => hy(b) - hy(a) || t3(b) - t3(a)).map(x => `<tr><td>${NAME[t3(x) + ',' + hy(x)].replace(/\^c$/, '<sup>c</sup>').replace(/_(\w)$/, '<sub>$1</sub>')}</td><td class="mono">${x.join(' ')}</td><td>${num(t3(x) / 4)}</td><td>${num(hy(x) / 12, 3)}</td><td>${num(t3(x) / 4 + hy(x) / 12, 3)}</td></tr>`).join('') + '</table>';
   [0, 1, 2].forEach(i => $('g' + i).classList.toggle('on', i === GEN));
   const want = {'2,2': 3, '-2,2': 3, '0,-8': 3, '0,4': 3, '2,-6': 1, '-2,-6': 1, '0,12': 1, '0,0': 1}, got = {}; G.s16.forEach(x => { const k = t3(x) + ',' + hy(x); got[k] = (got[k] || 0) + 1; });
   $('c-gen').dataset.ok = G.s16.length === 16 && G.s10.length === 10 && G.s1.length === 1 && Object.keys(want).every(k => got[k] === want[k]); }
@@ -296,6 +299,7 @@ const dmul = (x, y) => [(x[0] * y[0] - x[1] * y[1] - x[2] * y[2] - x[3] * y[3]) 
 const F4R = (() => { const R = []; for (let n = 0; n < 625; n++){ let m = n; const v = []; for (let i = 0; i < 4; i++){ v.push(m % 5 - 2); m = Math.floor(m / 5); } const q = dot(v, v); if ((q === 4 || q === 8) && (v.every(t => Math.abs(t) === 1) || v.every(t => t % 2 === 0))) R.push(v); } return R; })();
 const cls = v => dot(v, v) === 8 ? 'd4' : v.every(t => t % 2 === 0) ? 'v' : v.reduce((a, b) => a * b, 1) === 1 ? 's' : 'c', OMG = [1, 1, 1, 1], CCOL = {d4: 'var(--c0)', v: 'var(--c1)', s: 'var(--c2)', c: 'var(--c3)'}, CNAME = {v: '8ᵥ: ±1, ±i, ±j, ±k', s: '8ₛ: even minus signs', c: '8꜀: odd minus signs'};
 let OM = 0;
+function placeF4(){ const W = 460, H = 440, cx = W / 2, cy = H / 2, sc = 160; $('c-f4').querySelectorAll('g.mv').forEach((g, i) => { let w = F4R[i]; for (let k = 0; k < OM; k++) w = dmul(OMG, w); g.style.transform = `translate(${(cx + sc * dot(PF4[0], w) / 2).toFixed(1)}px,${(cy - sc * dot(PF4[1], w) / 2).toFixed(1)}px)`; }); }
 function drawF4(){ const W = 460, H = 440, cx = W / 2, cy = H / 2, sc = 160, P = v => [cx + sc * dot(PF4[0], v) / 2, cy - sc * dot(PF4[1], v) / 2], key = v => v.join(); let s = '';
   [...new Set(F4R.map(v => Math.hypot(dot(PF4[0], v), dot(PF4[1], v)).toFixed(4)))].forEach(r => { s += `<circle cx="${cx}" cy="${cy}" r="${(sc * r / 2).toFixed(1)}" fill="none" stroke="var(--line)"/>`; });
   F4R.forEach(v => { let w = v; for (let i = 0; i < OM; i++) w = dmul(OMG, w); const [x, y] = P(w), c = cls(v), lab = c === 'd4' ? 'a long root (D₄)' : CNAME[c];
@@ -306,7 +310,9 @@ function drawF4(){ const W = 460, H = 440, cx = W / 2, cy = H / 2, sc = 160, P =
   $('omv').textContent = OM ? `ω applied ${OM} time${OM === 1 ? '' : 's'}` : '';
   const cyc = img('v', 1) === 's' && img('s', 1) === 'c' && img('c', 1) === 'v' && img('d4', 1) === 'd4', root = F4R.every(a => F4R.every(b => { const k = 2 * dot(a, b) / dot(b, b); return Number.isInteger(k) && S.has(key(a.map((t, i) => t - k * b[i]))); }));
   $('c-f4').dataset.ok = F4R.length === 48 && cyc && root && F4R.every(v => key(dmul(OMG, dmul(OMG, dmul(OMG, v)))) === key(v.map(t => -t))); }
-$('om').onclick = () => { OM++; drawF4(); }; $('om0').onclick = () => { OM = 0; drawF4(); };
+function stepF4(){ placeF4(); const img = (c, k) => [...new Set(F4R.filter(v => cls(v) === c).map(v => { let w = v; for (let i = 0; i < k; i++) w = dmul(OMG, w); return cls(w); }))].join();
+  kv('c-f4kv', ['v', 's', 'c'].map(c => [CNAME[c].split(':')[0] + ' →', CNAME[img(c, OM)] ? CNAME[img(c, OM)].split(':')[0] : img(c, OM)]).concat([['long roots →', img('d4', OM) === 'd4' ? 'long roots' : img('d4', OM)], ['ω³', 'minus one']])); $('omv').textContent = OM ? `ω applied ${OM} time${OM === 1 ? '' : 's'}` : ''; }
+$('om').onclick = () => { OM++; stepF4(); }; $('om0').onclick = () => { OM = 0; stepF4(); };
 
 drawFano(); drawProf(); drawHex(); drawMom(); drawGen(); drawF4();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawFano(); drawProf(); drawHex(); drawMom(); drawGen(); drawF4(); });
