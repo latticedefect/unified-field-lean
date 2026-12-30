@@ -462,6 +462,16 @@ with 5, 3 and 2 rotations fixing a step, was computed, not proved here. The coun
 is not prime, as at the lower twins 11 and 29 (joins record 420). `golden_ladder` states the lengths at every rung, the counts at 11,
 19 and 29, and the shells 55 and 377 together. Lean: [GoldenLadder](../../Vendor/Whole/Dec30/GoldenLadder/).
 
+The finite data are no longer needed: at every prime `p ≡ ±1 (mod 5)` there are `120 (p + 1)²` icosians of squared length `p`
+(`RH.GoldenLadder.split_count`, joins record 432). The icosians are Euclidean, because `E₈` leaves no point of `ℝ⁸` more than squared
+distance `3/2` from the lattice (`e8_cover`) and the fold turns that into a remainder of norm below 1 (`amgm`, `exists_divide`), so any
+two have a right gcd (`bezout`). Thue's pigeonhole gives a totally positive `q ∈ ℤ[φ]` of norm `p` (`exists_prime_elem`). Modulo `q`
+the icosians are the 2×2 matrices over `ZMod p`, an icosian of norm `q` is a matrix of rank one, and each of the `p + 1` lines of
+`F_p²` is the kernel of exactly 120 of them, one orbit of the units (`card_A`), so `120 (p + 1)` have norm `q` (`card_T`). Each icosian
+of norm `p` is one of norm `q̄` times one of norm `q`, uniquely up to the 120 units, which squares the count (`count_split`). The
+`p + 1` is the projective line over `F_p` and the square is the two primes above `p`. On the ladder, every odd rung whose Lucas number
+`L_m` is prime has `120 (L_m + 1)²` points in the window (`prime_rung`): rungs 5, 7, 11, 13, 17 (`L = 11, 29, 199, 521, 3571`).
+
 ## A regular pentagon in four connected congruent parts, and the five-fold gap
 
 A regular pentagon can be cut into four congruent connected parts, each a finite union of convex polygons: one part, the same turned by 144°, reflected, and

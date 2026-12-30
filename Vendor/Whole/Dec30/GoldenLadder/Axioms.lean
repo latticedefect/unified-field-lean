@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec30.GoldenLadder.Counts
+import Vendor.Whole.Dec30.GoldenLadder.EverySplit
 
 #print axioms RH.GoldenLadder.ladder_length
 #print axioms RH.GoldenLadder.ladder_length_odd
@@ -27,3 +28,26 @@ import Vendor.Whole.Dec30.GoldenLadder.Counts
 #print axioms RH.GoldenLadder.norm_nineteen_ncard
 #print axioms RH.GoldenLadder.shell_377
 #print axioms RH.GoldenLadder.golden_ladder
+#print axioms RH.GoldenLadder.exists_toSRE
+#print axioms RH.GoldenLadder.shell_finite
+#print axioms RH.GoldenLadder.e8_cover
+#print axioms RH.GoldenLadder.topQ_norm
+#print axioms RH.GoldenLadder.amgm
+#print axioms RH.GoldenLadder.exists_near
+#print axioms RH.GoldenLadder.exists_divide
+#print axioms RH.GoldenLadder.bezout
+#print axioms RH.GoldenLadder.exists_root
+#print axioms RH.GoldenLadder.exists_prime_elem
+#print axioms RH.GoldenLadder.zdiv
+#print axioms RH.GoldenLadder.tot_pos_unit
+#print axioms RH.GoldenLadder.gcd_cases
+#print axioms RH.GoldenLadder.exists_norm_q
+#print axioms RH.GoldenLadder.cover
+#print axioms RH.GoldenLadder.assoc_or_coprime
+#print axioms RH.GoldenLadder.card_Tn_one
+#print axioms RH.GoldenLadder.card_A
+#print axioms RH.GoldenLadder.card_T
+#print axioms RH.GoldenLadder.count_split
+#print axioms RH.GoldenLadder.split_count
+#print axioms RH.GoldenLadder.lucas_odd_mod5
+#print axioms RH.GoldenLadder.prime_rung

@@ -7771,3 +7771,11 @@ Tom: "Wire the 144°". Join 431 (`RH.TwinLink`, 23 theorems, standard axioms).
 Tom: "wire the penrose thin rhomb into the 144". Join 433 (`RH.TwinLink`, 32 theorems, standard axioms).
 
 **What it says.** The thin rhomb is spanned by `1` and `ζ²`, so its 144° is the pentagram turn of shell 55, and the thick rhomb's 72° the pentagon turn. Shell 55's steps are a unit edge plus a rhomb diagonal, `2 + ζ^k = 1 + (1 + ζ^k)`, with squared lengths `1 + 2φ^{∓2}`, product 11 (`thin_rhomb_144`); the diagonals on its fifth units are `φ^{∓1}` times unit icosians (`thin_diagonal_is_unit`). The tile areas `sin 72°`, `sin 36°` are a left eigenvector of the tiles' count rule with eigenvalue `φ²` (`area_inflates`): the inflation is a stretch by `φ`.
+
+### 10.409 The 30th: the count at every split prime
+
+Tom: "Prove the count at every split prime". Join 432 (`RH.GoldenLadder`, five modules, 50 names in all, standard axioms, no `sorry`).
+
+**What it says.** At every prime `p ≡ ±1 (mod 5)` there are `120 (p + 1)²` icosians of squared length `p` (`split_count`), with no list of steps to check. The icosians are Euclidean because `E₈` leaves no point of `ℝ⁸` more than squared distance `3/2` away (`e8_cover`, `exists_divide`, `bezout`). A totally positive prime `q` of `ℤ[φ]` lies over `p` (`exists_prime_elem`); modulo `q` the icosians are the 2×2 matrices over `ZMod p`, an icosian of norm `q` has a line of `F_p²` as kernel, and each of the `p + 1` lines takes one orbit of the 120 units (`card_T`). Factoring `p = q̄ q` squares it (`count_split`). On the ladder, every odd rung with `L_m` prime has `120 (L_m + 1)²` window points (`prime_rung`): rungs 5, 7, 11, 13, 17.
+
+**What it teaches.** `p + 1` is the projective line over `F_p`, and the square is the two apart primes above `p`. Class number one is Euclid, and Euclid is the covering radius of `E₈`. The counts at 11, 19 and 29 were one theorem all along. Open: rung 9, where the inert 2 enters (`L_9 = 4 · 19`), and the even rungs.
