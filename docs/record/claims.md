@@ -179,8 +179,9 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     (`DeepRHCentre`, open; RH for `L(E, s)` is proved) the truncated product falls like `(log x)^{−(rank + 1)}`; Mertens'
     product, the `+1`, is proved (`RH.MertensProd.mertens_product`, `RH.DensityFabric.curve_density_centre_deep`).
     Under OpenAI's strong BSD statement (`RH.StrongBSD.StrongBSD`, a named hypothesis here), the product's leading coefficient
-    at the centre is `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` (`RH.StrongBSD.density_leading`). The densities fix `|Ш|`
-    (`RH.StrongBSD.sha_from_densities`). The critical free energy splits into a residual entropy built from Ω, R, Ш, the Tamagawa
+    at the centre is `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` (`RH.StrongBSD.density_leading`). The densities fix the whole
+    quotient `Ω R |Ш| ∏ c_p / |T|²`, and with the curve's own Ω, R, `c_p` and torsion they give `|Ш|` (`RH.StrongBSD.sha_from_densities`); isogenous
+    curves share every density and can differ in Ш. The critical free energy splits into a residual entropy built from Ω, R, Ш, the Tamagawa
     numbers and the torsion (`residual_entropy`). Ш is the ground-state degeneracy of an arithmetic BF theory (`sha_topological`).
     With the Cassels–Tate pairing, `|Ш| = |L|²` for a Lagrangian `L`, the toric code's `|e| · |m|` (`RH.StrongBSD.sha_card_eq_sq`),
     and in the strong form `Ш ≃ M × M` (OpenAI's `Double.alternating`, ported; `RH.StrongBSD.sha_double`).

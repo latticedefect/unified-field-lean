@@ -389,7 +389,8 @@ goes back (`c, c`) and on the pair that goes straight through (`c, −c`). The c
 kinds of dimensions `5, 3, 2, 2, 16, 8, 27, 21, 30, 30`, and every pattern is the sum of its ten parts
 (`RH.DrumWalls.finrank_kinds`, `parts_sum`). Five kinds are pinned in every pattern (`pinned_kinds`), together 36
 dimensions (`thirty_six`); each of the other five reaches the wall (`reach_kinds`). Being pinned does not single out
-seven. Pinned and standing does: a one-fold kind is exactly the standing waves of its sign (`standing_iff`), and the
+seven. A whole kind that is pinned and one-fold does (pattern by pattern, pinned and standing is ten: three of the five
+dimensions with no sign vanish at the walls too): a one-fold kind is exactly the standing waves of its sign (`standing_iff`), and the
 three signed ones are `3 + 2 + 2 = 7` of the 36 (`seven_standing`), the seven of `ringing_seven`; none of the other 29 is a
 standing wave of any sign (`not_standing`). The 144 are the pairs Frobenius counts at 11 (`frobenius_pairs`). Lean:
 [DrumWalls](../../Vendor/Whole/Dec29/DrumWalls/).
@@ -399,8 +400,8 @@ standing wave of any sign (`not_standing`). The 144 are the pairs Frobenius coun
 treats the windows alike up to the cube's moves reads zero on every pinned pattern (`RH.DrumWalls.nodes_block`): a
 standing wave pinned at the walls carries no share (`standing_blocked`). So do the 29 pinned dimensions that are not
 standing waves: by nodes 36 carry no share and 108 do (`nodes_count`), not 137. The patterns every turn of the cube leaves
-in place are `5 + 2 = 7`, the five with no sign and the two handed ones (`turns_fix_seven`, `turns_fix_dim`); five of them
-reach the walls (`turns_fix_reach`). That is the seven of the note of 2026-09-12, not the seven of `ringing_seven`: the
+in place are `5 + 2 = 7`, the five with no sign and the two handed ones (`turns_fix_seven`, `turns_fix_dim`); the five
+belong to a kind that reaches the walls (`turns_fix_reach`), two of its dimensions do. That is the seven of the note of 2026-09-12, not the seven of `ringing_seven`: the
 two readings of `144 − 7` use different sevens.
 
 **The billiard's shears turn the cell.** Read modulo 4, a matrix of determinant one permutes the six points of the line

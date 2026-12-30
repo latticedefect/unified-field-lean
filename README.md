@@ -112,8 +112,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    on disk) is deferred.
    - The order of Ш is read off the `L`-function: the leading coefficient of `L(E, s)` at `s = 1`, times the torsion squared, over the period, the
      regulator and the Tamagawa numbers, none of which vanishes (`RH.StrongBSD.sha_eq`, `bsdQuotient_factors_ne_zero`); two curves with the same
-     `L`-series have the same rank and the same order of Ш (`RH.StrongBSD.sha_from_lseries`).
-   - The densities at the primes fix Ш: their product has the leading coefficient `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` at the centre
+     `L`-series have the same rank and the same quotient `Ω R |Ш| ∏ c_p / |T|²`, though not always the same Ш (`RH.StrongBSD.sha_from_lseries`).
+   - The densities at the primes fix that quotient: their product has the leading coefficient `2 · Ω R |Ш| ∏ c_p / (|T|² G(1))` at the centre
      (`RH.StrongBSD.density_leading`, `leading_curveL`).
    - Ш is a double, `Ш ≅ M × M`, and its order a square `|e| · |m|`, the two sectors of a toric code, from the alternating perfect pairing
      (`RH.StrongBSD.sha_double`, `sha_card_eq_sq`, `sector_sizes`).
