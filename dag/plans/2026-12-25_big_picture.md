@@ -8013,3 +8013,9 @@ Tom: "Why the hands stay: Try to prove the motion must keep the old hands, inste
 **What it says.** The electron moves by a hop between cells, and its hands are in Dirac's matrices. A flow only makes bonds stronger or weaker, and whatever it does to the bonds between the cells, the hop keeps the old hands and no others (`weights_keep_hands`). So the hands of the step inside the cell turn and those of the motion do not, and the mass is a gap on the whole lattice (`lattice_gap`).
 
 **What it teaches.** Half of the assumption is gone: the flow cannot turn the hands of the motion. The other half has now one name. Dirac's `γ⁵` is matched to the golden `Z` once, and not again after the flow; a second match would take the mass away, and nothing here forbids it. The energy does not decide it (`following_costs`, `right_angle`).
+
+### 10.446 The 30th: all twelve fifth units are Coxeter elements
+
+Tom: "wire the other eleven fifth units as Coxeter elements". Join 476 (`RH.TwinLink`, 15 theorems, standard axioms).
+
+**What it says.** Conjugating by a unit icosian `u` moves the reading `x ↦ ζ x ω` of `E₈`'s Coxeter element to `x ↦ (u ζ ū) x (u ω ū)` in another simple system (`transfer`). The twelve fifth units are the conjugates of `ζ`, so for each of them there is a simple system in which the Coxeter element is `x ↦ z x w`, `w` a sixth turn, and `2 + C⁶`, `2 + C¹²` are its pentagon and pentagram steps (`fifth_is_coxeter`, twelve conjugations checked by the kernel). So all 24 steps of shell 55 are Coxeter steps of `E₈` (`steps_coxeter`), and the twin chain's twelve at `p = 11` counts the Coxeter frames (`twelve_twin_chain`).
