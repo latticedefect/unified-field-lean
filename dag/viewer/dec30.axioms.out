@@ -63,6 +63,7 @@
 -- module Vendor/Whole/Dec30/TwinLink/TwelveChain.lean d0df4ff31b55e81a
 -- module Vendor/Whole/Dec30/TwinLink/TwinLadder.lean 40c42a63badd471f
 -- module Vendor/Whole/Dec30/TwinLink/TwinSquare.lean 3cf4a441c36a4c00
+-- module Vendor/Whole/Dec30/TwinLink/WholeChain.lean a44da25dbd234f05
 -- module Vendor/Whole/Dec30/TwinPrime/CubicCharacter.lean c82a33f9fe2221a4
 -- module Vendor/Whole/Dec30/TwinPrime/CubicTorus.lean 7b6fdd3ab8b37ef1
 -- module Vendor/Whole/Dec30/TwinPrime/Pellet.lean 2bb0198efec650bf
@@ -204,6 +205,10 @@
 'RH.TwinLink.level_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.vacuum_is_rung_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.level_sigma_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.vacuum_vs_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_iff_vacuum_is_pair_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.eleven_thirteen_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.whole_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.twin_has_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.twin_square_fib_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.rung_twin_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -254,4 +259,4 @@
 'RH.SwapGrowth.long_doubling2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.full_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.price_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 16540 MB, largest Lean process 10663 MB, 19 s compiling, done
+memguard: lowest available 7704 MB, largest Lean process 10466 MB, 32 s compiling, done
