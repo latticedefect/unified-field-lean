@@ -7537,3 +7537,14 @@ Tom: "Join trapped light on Re = ½ to the tree's Hecke waves"; "the heck freque
 Put beside it the bundle of light of 10.376. Its width is a wave: an eigenfunction of the Laplacian and of every Hecke operator (`beam_is_wave`, `beam_hecke`). Free light has the vacuum's `p + 1`. Light that is focused and gets away is in the band. Trapped light is within Ramanujan's bound at every prime, and stands on the ergosphere of `p` at the latitude `γ log p` (`beam_latitude`).
 
 **What it says.** Every Hecke wave of the table is trapped light, and each of its Fourier coefficients is a bundle of light with its own height where it stops being focused (`wave_trapped`, `coefficient_is_beam`). But it is not one beam: no one clock `γ log p` gives its latitudes (`no_single_ray`). Ramanujan and Petersson's conjecture is that at every prime there is a latitude at all (`rp_iff_rays`).
+
+### 10.378 The 29th: the clog's turn is a Kerr phase
+
+Tom: "you're still stuck in the old way", "read the reader", "Build it". Join 399. `RH.KerrClog`: the pull `m = 2 arsinh(sin(π/2l))` balances the
+half turn's rotation (`pull_balance`) and `l·m → π` (`pull_tendsto`); the turn `π/2 + gd(m d)` is a Kerr hole's phase (`kturn_kerr`), each place
+multiplies `tan(θ/2)` by `e^{m}` (`kturn_step`), and it is the one orbit of `θ' = m sin θ` (`flow_unique`), at rest only in the limit; walls `D`
+places off leave `2 arctan(e^{−mD})` (`twist_left`). Computed: the cheapest clog's turn is this, the steps in `y` equal to the pull to four digits
+at `l = 2`.
+
+**What it says.** Read the reader's way, the clog is a boost orbit: its half turn is `∫ sech = π`, the twist of a Kerr phase over every rapidity,
+at a rapidity per place that the sheet's half turn sets. The four-dimensional field is still not written down.

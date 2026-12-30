@@ -138,7 +138,9 @@ The string's rate is in fact the least price of a clog between walls at rest: su
 With the walls a fixed `5l` apart that price tends to a hair above `π²`, not to `π²`: the one-handed field comes back to rest only in the limit,
 pulled back by the twisted sheet at the rate `π/l`, and the walls cut off its tail. As the walls recede the price falls to the far price
 (`RH.ThickClog.recede_tendsto`, `priceB_mono`), and it is the far price whose limit should be `π²`; computed, the tail at `5l` is worth `3·10⁻⁵`
-and `1·10⁻⁵` at `l = 2, 3`.
+and `1·10⁻⁵` at `l = 2, 3`. The cheapest clog's turn across the tile is a Kerr phase (`RH.KerrClog`): read as `cos θ = tanh y`, `y` steps by the pull
+`m = 2 arsinh(sin(π/2l))` from row to row (computed, to four digits at `l = 2`); the turn `π/2 + gd(m d)` is the phase `tanh y + i sech y` of a Kerr
+hole (`kturn_kerr`), the one orbit of `θ′ = m sin θ` (`flow_unique`), and its twist adds up to `π`; `l·m → π` (`pull_tendsto`).
 
 **From `L` to `2L`.** At a fixed side the weight of the clog falls like `e^{−e(L)β}`, `e(L)` the least cost there (`RH.ClogStep.count_rate`). As
 `e(L)` climbs to `π²`, there is no factor `λ > 0`, however small, by which the weight is kept at every doubling from some size and some

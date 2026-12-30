@@ -12256,3 +12256,42 @@ Tom: "Trapped light", "Join trapped light on Re = ½ to the tree's Hecke waves";
 **Triviality.** `trapped_iff`, `rh_iff_zeros_trapped` and `rp_iff_rays` are restatements and no progress on the bounds. The content is that Raychaudhuri's equation, the equation of a wave's Fourier coefficient and the latitude of Kerr's ergosurface carry the same numbers, each with the tree's own definition.
 
 **What is not here.** `∂_t` on the ergosurface is a direction of light; only at the poles is it a path of light. No field on the hole is made from a wave. The zeros of `√y K_{iγ}(2πn y)` near the real axis.
+
+## 399. The clog's turn is a Kerr phase: the pull, the step, one orbit, and the tail the walls cut, 2026-12-29
+
+Tom: "its the word contraction the pull back, you start making mass and gravity is going to pull you back likely what gives us pi", "okay
+buddy you're still stuck in the old way and not really getting it do yu want to read the reader to get some ideas", "there is a reader server
+with pages", "what we serve on github", "Build it". Lean: `Vendor/Whole/Dec29/KerrClog/KerrClog.lean`, `RH.KerrClog`, 27 theorems, standard axioms.
+
+**From the reader.** The site's overview, the Yang–Mills page, the Kerr factor and the hole of a prime. `RH.KerrPhase.complex_surface_gravity_rap`
+makes the surface gravity and the turning at a Kerr horizon one number on the unit circle, `tanh y + i sech y`; `gd_conjRap` reflects its angle;
+`WickAngle.wickAngle` reads a step's rapidity as a turn.
+
+**Computed first, not proved** (the cheapest clog between walls at rest, `compute/thick_clog.py`'s method, rest added round the tile, forces
+converged to `10⁻¹⁶`, `10⁻¹¹`, `10⁻⁵` at `l = 2, 3, 4`). Take the holonomy of each row along `3` from wall to wall, unwrapped at the clog's row by
+the centre's sign, and write its trace as `cos θ = tanh y`. Then `y` steps from row to row by `1.31730, 1.31698, 1.31693, 1.31687` at `l = 2`,
+against `2 arsinh(sin(π/4)) = 1.31696`; by `0.977, 0.971, 0.967, 0.965` at `l = 3`, against `0.96242`; by `0.763, 0.760, 0.756, 0.751` at `l = 4`,
+against `0.74777`; at `l = 4` the clog's own row steps by `0.78`. `cos θ` runs from `−1` at one wall to `+1` at the other. So the cheapest clog's
+turn is `π/2 + gd(m d)`, `m` the pull, to four digits at `l = 2` and approaching it at `l = 3, 4`.
+
+**Proved, with no hypothesis.**
+- **The pull** `m = 2 arsinh(sin(π/2l))`. `pull_balance`: `cosh m − 1 = 1 − cos(π/l)`, a boost against the rotation by `π/l`, the twist's half
+  turn shared over the `l` sites of the sheet. `tail_quadratic`: `e^{m}` is a root of `X² − λX + 1` with `λ = 4 − 2 cos(π/l) > 2`, outside the
+  band, so the tail is real and dies. `pull_lt`: `m < π/l`. **`pull_tendsto`**: `l·m → π`.
+- **The turn** `kturn m d = π/2 + gd(m d)`. `cos_kturn`, `sin_kturn`: trace `−tanh(m d)`, twist `sech(m d)`. **`kturn_kerr`**: it is the phase
+  `(κ + iΩ)·2r` of the Kerr hole of mass `cosh(m d)` and spin `1`, whose rapidity is `m d`, at both horizons. `kturn_wick`: at `n` places it is the
+  Wick angle of the `n`-th power of one step `q = e^{2m}`.
+- **The step.** **`tan_half_kturn`**: `tan(θ/2) = e^{m d}`; `kturn_step`: each place multiplies it by `e^{m}`.
+- **One orbit.** `kturn_deriv`: `θ' = m sin θ`. **`flow_unique`**: every turn in `(0, π)` that obeys it is the Kerr turn, centred somewhere.
+  `kturn_mem`, `kturn_tendsto_top`, `kturn_tendsto_bot`: strictly between the two rests, reaching them only in the limit. `total_turn`,
+  `total_turn_tendsto`, `half_turn_centre`: the rows' turns add up to a half turn, the centre `R π = cs 1`.
+- **The walls.** **`twist_left`**: `π − θ(D) = 2 arctan(e^{−mD})`; `twist_left_le`: at most `2e^{−mD}`; `twist_left_kerr`: it is `gd((mD)*)`,
+  the angle of the conjugate rapidity.
+
+**What it is not.** The clog's field: only its turn is the Kerr phase. The short sheet is not described, no field with this turn is built or
+costed, and the one-handed field has no closed form. That the cheapest clog's turn is `kturn (pull l)` is computed. Not price → `π²`.
+
+**What it teaches.** The clog's half turn is a Kerr phase run through every rapidity. At the clog it is pure twist, the corner `i`; going out,
+the boost `tanh y` takes over and the twist `sech y` dies, and the twist adds up to `gd(∞) − gd(−∞) = π`. The rapidity per place is the pull, a
+boost that balances the twist's rotation `π/l`, and `l·m → π`: the pull gives the `π`. The walls cut off what the involution returns, `gd((mD)*)`,
+and cost about its square, `e^{−2mD}`. The clog is one orbit of the step between its two fixed points, the two rests.
