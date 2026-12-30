@@ -306,7 +306,7 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   <h2>Five lattices, one move</h2>
   <p class="lede">The lattices in 2, 4, 8, 16 and 32 dimensions are one lattice doubled four times: flip it, turn a copy into the new directions, and fill in between ({{doubling_ladder}}). Shortest arrows at each floor:</p>
   <div class="tiles"><div><b>4</b><span>dimension 2, ℤ²</span></div><div><b>24</b><span>dimension 4, D₄</span></div><div><b>240</b><span>dimension 8, E₈</span></div><div><b>4,320</b><span>dimension 16, BW₁₆</span></div><div><b>146,880</b><span>dimension 32, BW₃₂</span></div></div>
-  <p class="lede"><a href="unfold.html">Watch it move</a>. At 64 the description needs a third digit ({{step_stops}}).</p>
+  <p class="lede"><a href="unfoldbench.html#one-s">Watch it move</a>. At 64 the description needs a third digit ({{step_stops}}).</p>
 </section>
 
 <section id="collatz">

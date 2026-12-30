@@ -2577,7 +2577,7 @@ $('spplay').addEventListener('click', () => { if (SPRUN){ cancelAnimationFrame(S
 // r_E±(θ) = M ± √(M² − a²cos²θ); at θ = iy, cos θ = cosh y, and both reach r = M at y* = arcosh(M/a) = ½ log(r₊/r₋). Drawn in (Re ρ, Im ρ, z), ρ = √(r² + a²) sin θ, z = r cos θ.
 const EGV = {yaw: 0.85, pitch: 0.3}; let EGD = 8, EGU = 0, EGRUN = 0;
 const EGW = {T: 0, run: 0, R: null};   // the two walkers on the unrolled loop: T legs travelled, the animation frame, their routes in pixels
-function placeWalkers(){ if (!EGW.R) return; const NL = EGW.R.A.length, T = EGW.T % NL, j = Math.floor(T), fr = T - j;
+function placeWalkers(){ if (!EGW.R) return; const NL = EGW.R.A.length, T = ((EGW.T % NL) + NL) % NL, j = Math.floor(T), fr = T - j;   // a first frame can come a moment before the click's own time
   for (const w of ['A', 'B']){ const L = EGW.R[w][j], q = L[Math.round(fr * (L.length - 1))], c = $('egw' + w), t = $('egw' + w + 't'); if (!c) continue;
     c.setAttribute('cx', q[0]); c.setAttribute('cy', q[1]); t.setAttribute('x', q[0] + 10); t.setAttribute('y', q[1] + 4); } }
 function ergoCurves(D, u){ const k = kerrOf(D), M = k.M, a = k.a, ys = Math.acosh(M / a), fl = r => (1 - u) * r + u * (2 * M - r), out = [[], []];
@@ -2674,7 +2674,7 @@ function drawErgoTorus(E){ const M = E.k.M, {g, W} = setupCanvas('w-etor', 'c-et
   $('etor-cap').textContent = `A schematic. Across the tube is r, with the outer ergosphere on the outside, the inner on the inside and r = M on the top and bottom circles; up the tube is the angle, real and then imaginary; round the axis is the Kerr angle φ. The flip turns the tube inside out about the two fixed circles. Raising D lengthens the imaginary part, so the torus grows taller. The cycle passes a pole ${2 * EGK} times. Each passage, out along one surface's bridge and back along the other's, covers the imaginary angle log(D − 1) = ${lg.toFixed(4)}, the full width of a window of level D − 1; over the whole cycle that is ${(2 * EGK * lg).toFixed(4)}.`; }
 $('egk').addEventListener('input', e => { EGK = +e.target.value; renderErgo(); });
 $('egwalk').addEventListener('click', () => { if (EGW.run){ cancelAnimationFrame(EGW.run); EGW.run = 0; $('egwalk').textContent = 'Walk'; return; } $('egwalk').textContent = 'Stop'; const t0 = performance.now(), T0 = EGW.T;
-  const step = now => { EGW.T = T0 + (now - t0) / 1400; placeWalkers(); EGW.run = requestAnimationFrame(step); }; EGW.run = requestAnimationFrame(step); });
+  const step = now => { EGW.T = T0 + Math.max(0, now - t0) / 1400; placeWalkers(); EGW.run = requestAnimationFrame(step); }; EGW.run = requestAnimationFrame(step); });
 $('egdplay').addEventListener('click', () => { if (EGDRUN){ cancelAnimationFrame(EGDRUN); EGDRUN = 0; $('egdplay').textContent = 'Play the dimension'; return; } $('egdplay').textContent = 'Stop'; const t0 = performance.now();
   const step = now => { const s = ((now - t0) / 9000) % 2, e = 0.5 - 0.5 * Math.cos(Math.PI * s); EGD = Math.round((2.2 + 29.8 * e * e) * 10) / 10; $('egd').value = EGD; renderErgo(); EGDRUN = requestAnimationFrame(step); }; EGDRUN = requestAnimationFrame(step); });
 { const wrap = $('w-etor'); let drag = null;

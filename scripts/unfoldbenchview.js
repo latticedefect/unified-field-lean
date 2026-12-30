@@ -1,4 +1,4 @@
-// scripts/unfoldview.js — the script of dag/viewer/unfold.html (inlined by scripts/unfoldview.py; D is the page's data blob).
+// scripts/unfoldbenchview.js — the script of dag/viewer/unfoldbench.html (inlined by scripts/unfoldbenchview.py; D is the page's data blob).
 // Derived only: every panel is computed here from its definition; where a picture needs a choice, the panel says which.
 const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#888';
 const PHI = (1 + Math.sqrt(5)) / 2, R3 = Math.sqrt(3), DEG = Math.PI / 180, GAP = 3 - 2 * Math.SQRT2;

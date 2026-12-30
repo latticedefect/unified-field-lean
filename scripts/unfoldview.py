@@ -1,341 +1,127 @@
 #!/usr/bin/env python3
-"""scripts/unfoldview.py — write dag/viewer/unfold.html: the derived pieces only (Tom 2026-11-18: "I just don't think its done geometrically
-and mathetmically I think you're just showing me what you think I want to see", "Yes, derived only", "no the swap is part of the motiion of
-th ejittbug", "and e8 the roots should follow it", "and the swp of the roots of the e series", "no it goes by [sevens] if you look at the e8
-diagrams and sheet swaps", "and where is my torus").
+"""scripts/unfoldview.py — write dag/viewer/unfold.html: The shadows of E₈, told as one story.
 
-Each panel is one construction computed in the browser from its definition. Where a picture needs a choice (a projection, an embedding),
-the panel says which.
-  0. The doubling (Tom 2026-11-19: "do you not see the other e8 pages its doubling", "doing the wick swap and doubling everytime", "HOW THE FUCK
-     IS D - 0 dimenison zero not a pixel"; 2026-12-27, chosen over the version that turned E₈ at every D): a point at 0, then 1, 2, 4, 8, 16, 32, each
-     shape only in its own dimension. L₂ₙ = {(u, w) : u, w ∈ Lₙ, u − w ∈ J Lₙ} with J² = 2: the flipped shape stays, a copy swings a quarter turn
-     into the new directions, the unflipped one opens out to 45°. 2, 4, 24, 240, 4320, 146880 shortest vectors, each tested on the page against the
-     tree's own lattices (RH.CodeDescent.lam, RH.PlaneJoins.bw16, RH.BW32Clifford.bwD); the step is RH.DoublingLadder.doubling_ladder. The film's words (explainer II.2, V.5) are used for the step.
-  1. The jitterbug's full turn: x = cos t + sin t/√3, y = 2 sin t/√3 runs once round x² − xy + y² = 1 (the Eisenstein norm). The motion is
-     rigid at every t, passes the 6 units (cuboctahedron, octahedron), and crosses between the two roots y± of y² − xy + (x² − 1) = 0 where
-     they meet (t = 30°, 210°). The swap (x, y) ↦ (x, x − y) is t ↦ 60° − t.
-  2. The swap of roots in three quadratics: the jitterbug's (y), the E-series fold rung's (r² − (D/2) r + (D − 1)/4, roots ½ and
-     (D − 1)/2, RH.FoldOrbits.rungRefl_axes, rungM_eq_eisL), and E₈'s golden one (λ² + λ − 1, roots 1/φ, −φ, swapped by sigma).
-  3. E₈: the Coxeter element W, its exponents in the two golden sheets (parExp, perpExp; ×7 swaps them, RH.SheetSwap.seven_swaps_exps),
-     the ring pictures in the planes of exponents 1 and 7, W stepping the roots (12° and 84°), and each W-orbit as a (1, 7) curve on a torus.
-     Then E₈ seen from some of its dimensions (Tom 2026-12-29: "see if relativistic dimensios make sense.. the projection is he relative difference in
-     the dimensions", "Yes, prove them", "Yes, draw it"): each root as a length kept and a length hidden, its velocity, the mean and the spread
-     (RH.DimensionVelocity, Vendor/Whole/Dec29/DimensionVelocity/), computed in scripts/dimvel.js from the definitions.
-     From E₈ to E₁₀ (Tom 2026-12-29: "Mahler measure / Lehmer's 1933 question, smallest Salem number; start from TriangleStar's E10 Coxeter
-     element"): the roots of the Coxeter polynomials Eₙ against the unit circle and their Mahler measures (RH.LehmerMahler,
-     Vendor/Whole/Dec29/LehmerMahler/), computed in scripts/salem.js from (x − 1)Eₙ = x^(n−2)(x³ − x − 1) + x³ + x² − 1.
-  4. The spheres S¹, S², S³, S⁷ with their kissing points and Hopf fibres.
-  5. The Cayley–Dickson units of C, H, O.
-  6. The record's Ricci flow on a Brandt level (Definitions/Def_RH_Tower_FillM8.lean through scripts/cuspview.py).
-  7. Drums and walls (Tom 2026-12-29: "or windows drums walls to transmit", "Prove the 36"): the 144 pair patterns of the cuboctahedron's twelve contacts
-     in ten kinds, the 36 pinned at the walls, the 7 standing waves among them (RH.DrumWalls, Vendor/Whole/Dec29/DrumWalls/DrumWalls.lean), computed in
-     scripts/drumwalls.js from the definitions.
-Statuses on the Lean card come from dag/routes.jsonl (sealed) and dag/intake_graph.jsonl (intake). Standard library only."""
-import json, os, sys
+Tom 2026-12-27: "Prove the whole ladder"; 2026-12-29: "okay what does it prove wire?", "Lehmer as designs", "tell a story", "keep going with the rest of the older pages".
+One move, a flip and a doubling, builds the grids of dimension 2, 4, 8, 16 and 32. The one in 8 dimensions can only be seen as a shadow. The mean and the spread of what a
+shadow keeps are the same from every side; from the fourth power on they are not, and there every shell of E₈ departs from round by Ramanujan's τ(n)/(n⁴σ₃(n)). A shell would
+look round exactly if τ(n) were 0. Until 30 December 2026 the page was a set of instruments (the doubling, the jitterbug, E₈ to E₁₀, the drums); all are kept,
+scripts/unfoldbenchview.py.
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import receiptlib as RL  # noqa: E402
+Everything drawn is computed in the browser: the grids by the doubling itself, the first three shells of E₈ (240, 2160, 6720 steps) by counting, the golden view from a
+Coxeter element of the 240, the round values from the moments of the sphere. The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py; `--axioms`
+rewrites dag/viewer/unfold.axioms.out. Run from the repo root with /usr/bin/python3 (standard library only)."""
+import notepage as N
 
-P = RL.P
-D_MOTION = 'intake/raw/plans_2026-11-18/d_motion'
-RICCI = f'{D_MOTION}/scratch/ricci_levels.json'
-NAMES = ['Thermo47.eunits_card', 'Thermo47.D3_min_eq_cuboct', 'Thermo47.octahedron_card', 'RH.FoldOrbits.rungRefl_axes',
-         'RH.FoldOrbits.threeAxes_merge_iff', 'RH.EisensteinPoint.rungM_eq_eisL', 'RH.KerrComplexTime.foldKerr_horizons',
-         'RH.SheetSwap.exps_disjoint', 'RH.SheetSwap.exps_are_units', 'RH.SheetSwap.seven_swaps_exps', 'RH.SheetSwap.sheets_goldE8',
-         'RH.Connect.E8Fold.golden_split', 'RH.Connect.E8Fold.two_shells', 'RH.Connect.E8Fold.c5_roots_orbits', 'RH.Connect.E8Fold.c6_roots_orbits',
-         'RH.Connect.E8Fold.c10_roots_orbits', 'RH.Connect.E8Fold.c15_roots_orbits', 'RH.HopfE8.e8_roots_eq', 'RH.HopfE8.fibres_spec',
-         'RH.Connect.Octavians.product_on_lines', 'RH.Thesis.RicciBrandt167.ricci_flow_gap_167',
-         'RH.PlaneJoins.coxSub_orderOf', 'RH.PlaneJoins.coxAff_infinite_order', 'RH.PlaneJoins.coxStar_charpoly', 'RH.LehmerMahler.lehmer_factor',
-         'RH.LehmerMahler.mahler_lehmer', 'RH.LehmerMahler.lehmerNumber_bounds', 'RH.LehmerMahler.lehmer_roots', 'RH.LehmerMahler.coxStar_mahler',
-         'RH.LehmerMahler.En_lehmer', 'RH.LehmerMahler.lehmer_sharp', 'RH.DimensionVelocity.mean_eight_le', 'RH.DimensionVelocity.e8Shell_isDesign_eleven_iff',
-         'RH.DimensionVelocity.lehmerTau_iff_no_design']
+V, F = 'Dec29/DimensionVelocity/', 'Theorems/Thm_RH_Connect_E8Fold_'
+CITED = [
+    ('Dec27/DoublingLadder/Step', ['flipJ_flipJ']), ('Dec27/DoublingLadder/Shells', ['dbl_shell']), ('Dec27/DoublingLadder/Ladder', ['doubling_ladder']),
+    (V + 'Spread', ['mean_velocity']), (V + 'Shells', ['e8_mean_spread', 'e8_half', 'cubic_velocity', 'golden_velocity', 'triality_velocity', 'triality_counts']),
+    (F + 'golden_split', ['golden_split']), ('Theorems/Thm_RH_SheetSwap_seven_swaps_exps', ['seven_swaps_exps']), (V + 'Rungs', ['doppler_two', 'doppler_four', 'doppler_eight', 'unit_even']),
+    (V + 'Ramanujan', ['mean_departure', 'ratio_two_three', 'ratio_tendsto', 'ramanujan_iff_view']), (V + 'LehmerDesigns', ['e8Shell_isDesign_eleven_iff', 'lehmerTau_iff_no_design'])]
 
+BODY = N.STORY + r'''
+<section class="story" id="move">
+  <h2>One move</h2>
+  <p>Take a sheet of squared paper. From any corner there are four shortest steps, right, left, up and down.</p>
+  <p>Here is a way to make something new from it. The flip turns a step (a, b) into (a + b, a − b). It is a mirror that also makes everything longer, by √2, and if you do it twice, every step has simply become twice as long ({{flipJ_flipJ}}). Now take two steps u and w of the paper and write them one after the other. That is one step in twice as many directions. But do not allow every pair. The difference of the two must be a flipped step.</p>
+  <p>The result is a grid in four directions, and it has 24 shortest steps. Do the same again. Now there are eight directions and 240 shortest steps, and this grid is called E₈. Once more, and there are 4320 in 16 directions, and then 146,880 in 32. All of this is one theorem ({{doubling_ladder}}). In each new grid some of the shortest steps are flipped old ones, on one side or on the other. All the rest are pairs ({{dbl_shell}}).</p>
+</section>
+<div class="fig"><div class="controls"><span class="muted">directions:</span> <span id="mb"></span> <button class="btn sm" id="mt">turn it</button></div><div class="two"><div class="chart"><h4 id="hgrid"></h4><div class="cap">A shadow of the shortest steps. Blue and orange: flipped old steps. Grey: pairs</div><div id="c-grid"></div></div><div class="card"><div class="kv" id="mkv"></div></div></div></div>
 
-def main():
-    cwd = os.getcwd()
-    os.chdir(RL.ROOT)
-    import cuspview  # noqa: E402
-    L, bad, _ = cuspview.levels()
-    os.chdir(cwd)
-    R = {r['q']: r for r in json.load(open(P(*RICCI.split('/')), encoding='utf-8'))['levels']}
-    blob = {'levels': [{'q': l['q'], 'n': l['n'], 'B': l['B'], 'm': l['m'], 'lam1': R[l['q']]['lam1'] if l['q'] in R else None} for l in L]}
-    card = '<div class="card leancard">' + ''.join(f'<div class="ctx">{RL.stmt(n)}</div>' for n in NAMES) + '</div>'
-    body = f'''
-<style>
-.cv3{{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:grab;touch-action:none}}
-.kv{{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13px}}
-.kv span{{color:var(--muted)}}
-.kv b{{font-family:var(--mono);font-weight:600}}
-.leancard .ctx{{margin:5px 0}}
-table.cd{{border-collapse:collapse;font:12px var(--mono);margin:6px 0}}
-table.cd td,table.cd th{{border:1px solid var(--line);padding:2px 6px;text-align:center}}
-table.cd th{{color:var(--muted);font-weight:600}}
-.grid3q{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}
-.onegrid{{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:start}}
-.ostrip{{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:10px 0}}
-.ostrip button{{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;min-width:0}}
-.ostrip canvas{{width:100%;max-width:92px;height:auto}}
-.ostrip span{{font-size:12px;opacity:.75}}
-@media (max-width:620px){{.ostrip{{grid-template-columns:repeat(4,1fr)}}}}
-@media (max-width:820px){{.onegrid{{grid-template-columns:1fr}}}}
-#dv-s{{--dvk:#2a5bd7;--dvh:#c2410c}}
-@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]) #dv-s{{--dvk:#5f8df5;--dvh:#e8743f}}}}
-:root[data-theme="dark"] #dv-s{{--dvk:#5f8df5;--dvh:#e8743f}}
-#dv-s .btns{{display:flex;flex-wrap:wrap;gap:6px}}
-#dv-s .legend i{{border-radius:50%}}
-#dv-s .kv b{{overflow-wrap:anywhere}}
-#lehmer-s .kv b{{overflow-wrap:anywhere}}
-.not{{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}}
-</style>
-<section id="intro-s">
-  <h2>Only what is derived</h2>
-  <p class="lede">The first section builds the shapes by doubling, from a point to dimension 32. The panels after it are the pieces, each computed
-  here from its definition. Where a picture needs a choice (a projection to the screen, or how a torus sits in space) the panel says which.
-  Links are made only where they are equalities. The jitterbug's two roots at the icosahedron are E₈'s golden pair. Its swap from icosahedron
-  to great icosahedron is E₈'s sheet swap on a vertex figure. Both are σ: √5 ↦ −√5. The earlier staged animation, and the readings it
-  carried, are listed in
-  <span class="mono">{D_MOTION}/NOTES.md</span>.</p>
+<section class="story" id="shadow">
+  <h2>What a shadow keeps</h2>
+  <p>Nobody can look at eight directions. All we ever see of E₈ is a shadow. Choose some directions that you want to keep, and let the others go. They need not be the ones you started with. You can stand anywhere.</p>
+  <p>Each step then keeps a part of its length and loses the rest. The squares of the two parts add up to the square of the whole. So give each step a balance, what it keeps less what it loses, over the whole, all in squares. The balance is 1 if nothing is lost, and −1 if nothing is left.</p>
+  <p>Now do this for all 240, from any side you like. If you keep A directions and lose B, the mean of the balances is (A − B)/(A + B) ({{mean_velocity}}). You may have expected that. But their spread is always the same as well ({{e8_mean_spread}}). Turn the view. Every dot moves, and two numbers stand still. If you keep four of the eight, a typical balance is 1/√5, no matter where you stand ({{e8_half}}).</p>
+  <p>Not every grid is so even. In the simple grid of cubes in four directions, keep two of the axes, and each short step is either all kept or all lost ({{cubic_velocity}}).</p>
 </section>
-<section id="one-s">
-  <h2>The doubling: from a point to dimension 32</h2>
-  <p class="lede">Start with a point. Each step adds one bit and doubles the dimension: 1, 2, 4, 8, 16, 32. Every shape is drawn only in its own
-  dimension, as the shortest arrows of its lattice. One move makes each shape from the one before, a flip and then a quarter turn.</p>
-  <p class="lede"><b>The flip.</b> J takes a pair of coordinates (a, b) to (a + b, a − b): copy across, and change one sign. Done twice it only
-  doubles, J² = 2, so it is a reflection grown by √2, and the shape goes back and forth between two positions.
-  <b>The quarter turn.</b> The <span style="color:#3b6fe0">flipped shape stays</span> in the old directions, and a
-  <span style="color:#f58231">copy of it swings</span> a quarter turn into the new ones. Halfway between, at 45°, the
-  <span style="color:#2f9e44">unflipped shape opens out</span>: each old arrow u meets the 2n arrows w that differ from it by the flipped lattice.
-  Nothing else is as short. From dimension 2 on, k arrows in dimension n become k + k + 2n·k in dimension 2n.</p>
-  <div class="controls"><div class="ctl"><label for="oD">dimension <b id="oDv"></b></label><input id="oD" type="range" min="0" max="6" step="0.002" value="4"></div>
-    <button class="btn" id="oprev" type="button">◀ step</button><button class="btn" id="oplay" type="button">Play 0 → 32</button><button class="btn" id="onext" type="button">step ▶</button></div>
-  <div class="ostrip" id="ostrip"></div>
-  <div class="onegrid"><div class="chart"><canvas class="cv3" id="o8"></canvas></div><div class="card" id="ofacts"></div></div>
-  <p class="lede" style="font-size:13px">The film tells the same step in <a href="film.html#2-2">A code is a stencil</a> and comes back down it, 240, 24, 4, 2, in
-  <a href="film.html#5-5">Codes inside E eight</a>. In symbols L₂ₙ = {{(u, w) : u, w ∈ Lₙ, u − w ∈ J Lₙ}}, the Barnes–Wall construction. That
-  each step gives the tree's next lattice, from ℤ² to dimension 32, is one theorem in Lean (<a href="../../Vendor/Whole/Dec27/DoublingLadder/Ladder.lean">doubling_ladder</a>), with
-  the flip, the counts, the list of the shortest arrows (<a href="../../Vendor/Whole/Dec27/DoublingLadder/Shells.lean">dbl_shell</a>) and each arrow's 2n partners, a full frame at right
-  angles. This page makes the same arrows and tests every one against the tree's definitions. No theorem links J to the flip of the hole's
-  horizons. 24 is not a doubling, so the Leech lattice is not on this
-  ladder. Choices in the picture: the plane it is seen in (24-fold from dimension 8 on; drag for a third direction), the size on screen, and the path between
-  two dimensions, which is a true rotation of the larger space but only its two ends are lattices.</p>
+<div class="fig"><div class="controls"><label>keep <b id="kv0"></b> of 8</label> <input id="kk" type="range" min="1" max="7" value="4" aria-label="how many directions are kept"> <span id="vb"></span> <button class="btn sm" id="vt">keep turning</button></div><div class="two"><div class="chart"><h4 id="hview"></h4><div class="cap">The 240 steps along the first two of the kept directions. Blue: more kept than lost. Orange: more lost than kept</div><div id="c-view"></div></div><div><div class="chart"><h4>How many steps have which balance</h4><div class="cap">From −1, all lost, to 1, all kept. Line: the mean</div><div id="c-hist"></div></div><div class="card" style="margin-top:14px"><div class="kv" id="skv"></div></div></div></div></div>
+
+<section class="story" id="golden">
+  <h2>The golden shadow</h2>
+  <p>The spread is the same from every side, but it can be made up in different ways. From one side, 24 of the steps are all kept or all lost, and the other 216 have a balance of ⅓ or −⅓ ({{triality_velocity}}, {{triality_counts}}).</p>
+  <p>And there is a side from which no step is out of the ordinary. Each one of the 240 has exactly the typical balance, 1/√5 or −1/√5 ({{golden_velocity}}). What is kept and what is lost are then as φ² to 1, where φ is the golden ratio ({{doppler_eight}}). In this view the eight directions fall into two fours, and nothing tells them apart but the sign of √5 ({{golden_split}}). What you see is one half. What you lose is the same picture with its rings exchanged.</p>
+  <p>The ratio φ² is a special kind of number. It is as good as a whole number, and so is one divided by it. Keep half of two directions, and the typical ratio is (1 + √2)². Keep half of four, and it is 2 + √3. These are of the same kind ({{doppler_two}}, {{doppler_four}}). In no other even number of directions is it so ({{unit_even}}).</p>
 </section>
-<section id="jit-s">
-  <h2>1. The jitterbug's full turn, and its two roots</h2>
-  <p class="lede">Twelve points (0, ±x, ±y) and their cyclic shifts. The 8 triangles (0, e₂x, e₃y), (e₁y, 0, e₃x), (e₁x, e₂y, 0) have sides
-  √(2(x² − xy + y²)), rigid with sides √2 exactly on the curve x² − xy + y² = 1 (the Eisenstein norm, RH.Lattice.ThermoPacking.enorm).
-  With x = cos t + sin t/√3, y = 2 sin t/√3 the curve is run once round, so the motion is rigid for every t. It passes the 6 integer points
-  (Thermo47.eunits_card): the cuboctahedron at t = 60° and 240° (D₃'s minimal vectors) and the octahedron at 0°, 120°, 180°, 300° (Z³'s first
-  shell). Fuller's jitterbug is the arc from 60° to 120°. Over each x the curve gives the two roots y± of y² − xy + (x² − 1) = 0. The motion
-  crosses from one root to the other where they meet, at t = 30° and 210° (4 − 3x² = 0). The swap (x, y) ↦ (x, x − y) exchanges the roots;
-  on the turn it is t ↦ 60° − t. With tetrahedral symmetry the whole jitterbug comes from the corner P of one triangle, and it is rigid with every
-  joint shut exactly when P lies on both cylinders of radius √(2/3) around (1, 1, 1) and (1, −1, −1). They meet in two ellipses: the twist
-  above, and P = (cos u, sin u/√3, −sin u/√3), which passes the doubled tetrahedron (u = 60°) and four doubled faces of the octahedron
-  (u = 0°). The two ellipses meet where every triangle passes through the centre (twist 150° and 330°). Choose the other ellipse there to
-  go on to the tetrahedron. No other tetrahedrally symmetric rigid motion exists, so nothing symmetric goes below the tetrahedron.</p>
-  <div class="grid2"><div class="chart"><canvas class="cv3" id="j3"></canvas>
-      <div class="controls" style="margin:8px 0 0"><div class="ctl"><label for="jt">t = <b id="jtv"></b></label><input id="jt" type="range" min="0" max="360" step="0.05" value="60"></div>
-        <div class="ctl"><label for="jbr">ellipse</label><select id="jbr" class="btn"><option value="twist">the twist, x² − xy + y² = 1</option><option value="tet">the tetrahedral one, p² + 3s² = 1</option></select></div>
-        <button class="btn" id="jplay" type="button">Turn</button><button class="btn" id="jsw" type="button">Show the swap partner</button></div>
-      <div class="controls" id="jstops" style="margin:4px 0 0"></div></div>
-    <div class="chart"><h4>The curve and its two roots</h4><div id="jcurve"></div><div class="card" id="jfacts" style="margin:8px 0 0"></div></div></div>
+<div class="fig"><div class="controls"><span class="muted">light up a ring:</span> <span id="rb"></span></div><div class="two"><div class="chart"><h4>What you see</h4><div class="cap">The 240 steps lie on eight rings of thirty. Blue: more kept than lost</div><div id="c-kept"></div></div><div class="chart"><h4>What you lose</h4><div class="cap">The same steps in the other half. The rings have changed places</div><div id="c-lost"></div></div></div></div>
+
+<section class="story" id="tau">
+  <h2>What depends on where you stand</h2>
+  <p>So is there anything in a shadow that tells you where you stand? There is, but you must look closely. Take the fourth power of each balance, and then the mean. If E₈ were perfectly round, like a sphere, this mean would be a certain number. It is not quite that, and now the difference does change as you turn.</p>
+  <p>E₈ goes on beyond its 240 shortest steps. The next shell has 2160 steps, the third has 6720. Each of them has a difference of its own. Turn the view and watch all three. They move together, as if they were tied. Whatever the first one does, the second does −1/6 of it, and the third 1/9 ({{ratio_two_three}}).</p>
 </section>
-<section id="quad-s">
-  <h2>2. The swap of the roots, three times</h2>
-  <p class="lede">Three quadratics, each with two roots whose sum is fixed, so each root goes to the other by the same reflection. The
-  jitterbug's at the current x of panel 1. The fold rung's, whose roots are the two axes ½ and (D − 1)/2 of the Eisenstein L-function of
-  the E-series (RH.EisensteinPoint.rungM_eq_eisL; RH.FoldOrbits.rungRefl_axes; they meet only at D = 2, threeAxes_merge_iff; they are the
-  Kerr horizons r₋ and r₊, foldKerr_horizons). And E₈'s golden one, whose roots are the eigenvalues of the two sheets (panel 3).</p>
-  <div class="controls"><div class="ctl"><label for="qd">D = <b id="qdv"></b></label><input id="qd" type="range" min="1" max="36" step="0.01" value="8"></div></div>
-  <div class="grid3q" id="quads"></div>
+<div class="fig"><div class="controls"><button class="btn sm" id="tt">keep turning</button> <button class="btn sm" id="tj">jump to another side</button> <label>keep <b id="tv0"></b> of 8</label> <input id="tk" type="range" min="1" max="7" value="4" aria-label="how many directions are kept"></div><div class="two"><div class="chart"><h4>How far from round, in the fourth power</h4><div class="cap">The first three shells, from where you stand now</div><div id="c-dep"></div></div><div class="card"><div class="kv" id="tkv"></div></div></div></div>
+<section class="story">
+  <p>In the shell number n the factor is τ(n)/(n<sup>4</sup>σ<sub>3</sub>(n)) ({{mean_departure}}). Here σ<sub>3</sub>(n) is the sum of the cubes of the divisors of n, and τ(n) is the number of Ramanujan, 1, −24, 252, −1472, 4830. So whatever the fourth power can see that a sphere would not show, in any shell and from any side, is one number that depends on you, times this factor.</p>
+  <p>Far out the factor goes to zero, and the shells look round from everywhere ({{ratio_tendsto}}). How fast they do so was a famous question. Ramanujan’s conjecture about the size of τ says that every view of every shell with a prime number is round up to a certain small amount ({{ramanujan_iff_view}}). There is more about it on <a href="tau.html">the page about τ</a>.</p>
 </section>
-<section id="e8-s">
-  <h2>3. E₈: the two sheets, the swap by sevens, and the torus</h2>
-  <p class="lede">W is a Coxeter element of the 240 roots (the product of the 8 simple reflections for a generic direction). It has order 30,
-  and its eigenvalues are e^(2πik/30) for the exponents k = 1, 7, 11, 13, 17, 19, 23, 29. G = W⁶ + W²⁴ has eigenvalues 1/φ and −φ (golden_split).
-  The exponents with G = 1/φ are parExp = {{1, 11, 19, 29}} and those with −φ are perpExp = {{7, 13, 17, 23}} (exps_disjoint, exps_are_units).
-  Multiplication by 7 mod 30 sends each set onto the other (seven_swaps_exps): the sheet swap goes by sevens. On the plane of exponent 1
-  (the Coxeter plane) W turns by 12°; on the plane of exponent 7 it turns by 84°. Each root's W-orbit, read in both planes at once, lies on
-  a torus and winds (1, 7).</p>
-  <div class="controls"><div class="ctl"><label for="wk">steps of W: k = <b id="wkv"></b></label><input id="wk" type="range" min="0" max="30" step="0.01" value="0"></div>
-    <button class="btn" id="wfollow" type="button">Follow the jitterbug's turn</button>
-    <div class="ctl"><label for="wring">orbit on the torus</label><select id="wring" class="btn"><option value="all">all 8 rings</option></select></div></div>
-  <div class="grid2"><div class="chart"><h4>Plane of exponent 1 (sheet 1/φ)</h4><div id="e8u"></div></div><div class="chart"><h4>Plane of exponent 7 (sheet −φ)</h4><div id="e8w"></div></div></div>
-  <div class="grid2"><div class="chart"><h4>The torus: angle in plane 1 around, angle in plane 7 through</h4><canvas class="cv3" id="tor"></canvas></div><div class="card" id="e8facts"></div></div>
+<div class="fig"><div class="chart"><h4>The factor of each shell</h4><div class="cap">Across: the number of the shell. The first shell has 1 and does not fit into the picture</div><div id="c-fac"></div></div></div>
+
+<section class="story" id="round">
+  <h2>Could a shell be round?</h2>
+  <p>If τ(n) were zero for some n, nothing would be left of the difference in that shell. It would look round in the fourth power from every side. And that is not all. It would then be as good as a sphere for every polynomial up to the degree 11. The other way round is true as well. A shell that is so round has τ(n) = 0 ({{e8Shell_isDesign_eleven_iff}}).</p>
+  <p>In 1947 Derrick Lehmer asked whether τ(n) is ever zero. Nobody has found such an n. It is a question about whole numbers. But now you can also see it as a question about shadows. Is there a shell of E₈ that looks round from every side ({{lehmerTau_iff_no_design}})?</p>
 </section>
-<section id="lehmer-s">
-  <h2>From E₈ to E₁₀: the turn becomes a stretch</h2>
-  <p class="lede">The E-series diagram has arms of 1, 2 and n − 4 nodes. Multiply its n reflections and you get its Coxeter element; call its characteristic polynomial
-  Eₙ. Then (x − 1)Eₙ(x) = x<sup>n−2</sup>(x³ − x − 1) + x³ + x² − 1 for every n (<a href="../../Vendor/Whole/Dec29/LehmerMahler/Family.lean">En_mul</a>). Up to E₈ every root is a root of unity and the element turns:
-  for E₈ it is the W of order 30 above, and E₈(x) is the cyclotomic Φ₃₀ (En_two, coxSub_orderOf). E₉ is the affine diagram. Its roots are still on the circle, with 1 counted
-  twice, but the element no longer turns. It shears, and has infinite order (coxAff_infinite_order). E₁₀ is the star T(2, 3, 7), the first whose form is Lorentzian
-  (star_lorentzian). Its Coxeter element has Lehmer's polynomial as characteristic polynomial (coxStar_charpoly, in <a href="../../Vendor/Whole/Dec24/PlaneJoins/TriangleStar.lean">TriangleStar</a>).
-  Eight of its roots are on the circle and two are off it, λ and 1/λ (<a href="../../Vendor/Whole/Dec29/LehmerMahler/Salem.lean">lehmer_roots</a>): it stretches one direction by λ and shrinks another by as much.</p>
-  <p class="lede">The Mahler measure of a polynomial is the product of max(1, |x|) over its roots: how much it stretches in all. It is 1 exactly for products of cyclotomic
-  polynomials (Kronecker). Lehmer's polynomial splits into five quadratics x² − yx + 1, one for each root y of y⁵ + y⁴ − 5y³ − 5y² + 4y + 3, and only one of those
-  roots is outside (−2, 2) (lehmer_factor). So M(E₁₀) = λ with 1.17628 &lt; λ &lt; 1.17629 (mahler_lehmer, lehmerNumber_bounds, coxStar_mahler), and λ is also the spectral radius of the
-  Coxeter element. Along the family, no Eₙ from E₁₀ on has a smaller measure (<a href="../../Vendor/Whole/Dec29/LehmerMahler/Family.lean">En_lehmer</a>), because each has a real root between λ and 2.</p>
-  <p class="not"><b>Lehmer's question is not answered here.</b> In 1933 Lehmer asked whether any integer polynomial has Mahler measure strictly between 1 and λ. That is the named
-  statement LehmerConjecture, and it is not proved. What is proved: λ is attained, by E₁₀; the Eₙ family respects the bound; and no bound for all polynomials can exceed λ (lehmer_sharp).
-  McMullen (2002) proved that λ is the least spectral radius above 1 of a Coxeter element in any Coxeter group. That theorem is not in the tree.</p>
-  <div class="controls"><div class="ctl"><label for="lmn">the diagram Eₙ: n = <b id="lmnv"></b></label><input id="lmn" type="range" min="3" max="30" step="1" value="10"></div>
-    <div class="btns" style="display:flex;flex-wrap:wrap;gap:6px"><button class="btn" data-lm="8" type="button">E₈: turns</button><button class="btn" data-lm="9" type="button">E₉: shears</button><button class="btn" data-lm="10" type="button">E₁₀: stretches</button></div></div>
-  <div class="grid2"><div class="chart"><h4>The roots of Eₙ and the unit circle</h4><div class="note" id="lmrcap" style="margin:2px 0 6px"></div><div id="lmroots"></div>
-      <div class="legend"><span><i style="background:var(--accent)"></i>on the circle</span><span><i style="background:var(--open)"></i>off it: λₙ and 1/λₙ</span></div></div>
-    <div class="chart"><h4>The Mahler measure along the family</h4><div class="note" style="margin:2px 0 6px">1 up to E₉; λ at E₁₀; then rising. Every value computed here; only E₁₀ and the bound by λ are proved</div><div id="lmmeas"></div>
-      <div class="card" id="lmfacts" style="margin:10px 0 0"></div></div></div>
-  <p class="note">The roots are found in your browser from the coefficients, so for n ≠ 10 the picture is a computation, not a theorem. The measures rise towards
-  the real root of x³ = x + 1, 1.3247…, where (x − 1)Eₙ(x)/x<sup>n−2</sup> tends for |x| &gt; 1; that limit is not proved here.</p>
-</section>
-<section id="dv-s">
-  <h2>E₈ seen from some of its dimensions</h2>
-  <p class="lede">Look at the 240 roots along some of their eight dimensions and lose the others. Every root keeps part of its length and hides the rest.
-  Call (kept − hidden) / whole, in length², its <b>velocity</b>: +1 when nothing is hidden, −1 when nothing is kept.</p>
-  <p class="lede">The mean velocity is the relative difference of the dimensions, (A − B)/(A + B) for A kept and B hidden
-  (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Spread.lean">mean_velocity</a>), and the variance is (1 − v²)·2/(n + 2) (spread). Turn the view: the roots move, and the mean and the
-  spread stay where they are. With four dimensions kept, the typical speed is 1/√5 from every side, and its rapidity is log φ
-  (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Shells.lean">e8_half</a>). In the golden fold every root has exactly that speed (golden_velocity). In the triality projection none has:
-  24 are at ±1 and 216 at ±⅓ (triality_velocity, triality_counts). Six signed colours against two signed times give ½, the same as three
-  dimensions against one (colour_time).</p>
-  <div class="controls"><div class="ctl"><label for="dvset">vectors</label><select id="dvset" class="btn"><option value="e8" selected>240 roots of E₈, n = 8</option><option value="hur">24 Hurwitz units, n = 4</option><option value="hex">hexagon, n = 2</option><option value="cub">±eᵢ of ℤ⁴, where it fails</option></select></div>
-    <div class="ctl"><label for="dvk">dimensions kept: <b id="dvkv"></b></label><input id="dvk" type="range" min="1" max="7" step="1" value="4"></div></div>
-  <div class="controls btns"><button class="btn" data-dv="golden" type="button">Golden fold</button><button class="btn" data-dv="tri" type="button">Triality</button><button class="btn" data-dv="col" type="button">Six colours</button><button class="btn" data-dv="axes" type="button">Coordinate axes</button><button class="btn" data-dv="rnd" type="button">A view at random</button><button class="btn" id="dvplay" type="button">Keep turning</button></div>
-  <div class="grid2"><div class="chart"><h4>What each one keeps, and what it hides</h4><div id="dvarc"></div>
-      <div class="legend"><span><i style="background:var(--dvk)"></i>mostly kept</span><span><i style="background:var(--dvh)"></i>mostly hidden</span><span><i style="background:var(--muted)"></i>half and half</span></div></div>
-    <div class="chart"><h4>How many at each velocity</h4><div id="dvhist"></div></div></div>
-  <div class="card" id="dvfacts"></div>
-  <details class="wr"><summary>The velocities as a table</summary><div class="tbl"><table id="dvtab"></table></div></details>
-  <div id="dvshellbox">
-  <h3 style="font-size:16px;margin:22px 0 4px">Shell by shell: the first number a view can change is Ramanujan's τ</h3>
-  <p class="lede">The mean and the spread are fixed by the dimensions. The fourth power of the velocity is the first statistic a view can change. On
-  the shell of E₈ of norm 2n its mean differs from the round value by τ(n)/(n⁴σ₃(n)) times the difference on the roots, for every view at once
-  (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Ramanujan.lean">mean_departure</a>): −1/6 on the second shell and 1/9 on the third (ratio_two_three). τ(n) is Ramanujan's, the coefficients of
-  Δ; σ₃(n) counts the shell, 240σ₃(n) vectors. The ratio is multiplicative (ratio_mul) and tends to zero (ratio_tendsto, from Hecke's bound), so the far shells
-  look round from every side. At a prime p it is the decay per step of a Hecke step of degree p³ + 1, Δ's eigenvalue, divided by p⁴, over E₄'s. Ramanujan's conjecture
-  for τ says exactly that every view of the shell p is round to within that step's time dilation (ramanujan_iff_view). Deligne proved the conjecture, and
-  the bound is now proved here at every prime, in two halves that wait only on one Lean environment: <a href="tau.html">the τ page</a>. Turn the view: the bars move, and their ratios do not.</p>
-  <p class="lede">The sixth power is the next freedom, and it has two parts. On the shell of norm 2n its mean differs from round by
-  τ(n)/(n⁴σ₃(n)) · X + a(n)/(n⁶σ₃(n)) · Y, two numbers per view (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Sixth.lean">mean_six</a>). a(n) are the
-  coefficients of ΔE₄, the one cusp form of weight 16: 1, 216, −3348 (aQ_values), and a(n) = Σ τ(i)·|S_(n−i)|, Ramanujan's τ against E₈'s own shell counts, ΔE₄ =
-  Δ·θ_E₈ (aQ_conv). Behind it, every sum of degree 12 over every shell is round plus n²τ(n) plus a(n) (classVal12_closedC). Below the chart the page fits X and Y
-  on the first two shells and predicts the third.</p>
-  <p class="lede">Every one of these departures is small, and how small is Deligne's bound. Δ, ΔE₄, ΔE₆ and ΔE₈ each span their weight, so each is a Hecke eigenform, and on the
-  shell of norm 2n the departure of the fourth, sixth and eighth powers is at most d(n)/n<sup>3/2</sup> times a constant of the view, d(n) the number of divisors of n
-  (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/DeligneMoments.lean">mean_departure_le</a>, mean_six_le, mean_eight_le). And the first freedom decides the next three: the shell is a
-  spherical 8-design exactly when τ(n) = 0, and then it is an 11-design (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/LehmerDesigns.lean">e8Shell_isDesign_eleven_iff</a>). Lehmer's τ conjecture,
-  τ(p) ≠ 0 at every prime, says that no prime shell of E₈ is a spherical 8-design (lehmerTau_iff_no_design). It is not proved, and it holds at every prime below 3.96 × 10¹⁴.
-  It is a different question from Lehmer's question on the Mahler measure above.</p>
-  <div class="chart" style="max-width:640px"><div id="dvshell"></div><p class="note" id="dvshellnote"></p>
-    <div class="legend"><span><i style="background:var(--dvk)"></i>above round</span><span><i style="background:var(--dvh)"></i>below round</span><span><i class="ln" style="color:var(--ink)"></i>τ(n)/(n⁴σ₃(n)) × the roots' bar</span></div></div>
-  </div>
-  <h3 style="font-size:16px;margin:22px 0 4px">Half kept: a unit only in dimensions 2, 4 and 8</h3>
-  <p class="lede">With half of n dimensions kept the typical speed is √(2/(n + 2)). Its Doppler factor (1 + v)/(1 − v) and the inverse of that factor add up to
-  2 + 8/n (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Rungs.lean">doppler_add_inv</a>). For even n that is a whole number only at 2, 4 and 8, and there the factor is a unit: (1 + √2)²,
-  2 + √3 and φ² (typical_unit). On the doubling ladder above, the units stop at E₈ (ladder_unit).</p>
-  <div class="chart" style="max-width:640px"><div id="dvunit"></div></div>
-  <p class="note">This velocity is between dimensions. It is not a motion in space-time, and a boost does not change how many dimensions there are. The spread needs vectors that
-  are spread like a sphere up to fourth powers, as the roots, the 24 units and the hexagon are; choose ±eᵢ to see it fail (cubic_velocity). Why the three
-  numbers are also those of ℤ², D₄ and E₈ is not proved: the theorem says only that 8/n is whole. The eighth power of the velocity has four parts, τ, ΔE₄, ΔE₆ and ΔE₈ (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/Eighth.lean">velocity_eight</a>); that is proved, and not drawn here.</p>
-</section>
-<section id="sph-s">
-  <h2>4. The spheres and their kissing points</h2>
-  <p class="lede">The most points one radius apart on each unit sphere, and the Hopf fibrations they carry. S¹: the 6 Eisenstein units.
-  S²: the 12 cuboctahedron vertices. S³: the 24 Hurwitz units, a group. S⁷: the 240 roots of E₈ as pairs of Hurwitz quaternions (a, b) of
-  total norm 2 (intake HopfE8.e8_roots_eq). Hopf maps: z ↦ z², q ↦ q i q̄, (a, b) ↦ (N(a) − N(b), 2ab̄) (HopfE8.fibres_spec).</p>
-  <div class="controls"><div class="ctl"><label for="ssel">sphere</label><select id="ssel" class="btn"><option value="1">S¹</option><option value="2">S²</option><option value="3" selected>S³</option><option value="7">S⁷</option></select></div>
-    <button class="btn on" id="sfib" type="button">Hopf fibres</button></div>
-  <div class="grid2"><div class="chart"><canvas class="cv3" id="s3d"></canvas></div><div class="card" id="sfacts"></div></div>
-</section>
-<section id="cd-s">
-  <h2>5. The units of C, H and O</h2>
-  <p class="lede">Doubling, (a, b)(c, d) = (ac − d̄b, da + bc̄), builds C, H, O from the reals. With basis e_a for a in F₂^m, the product of two
-  basis units is ± the unit at a ⊕ b. So the imaginary units are the nonzero vectors of F₂^m: 1 for C, 3 for H, 7 for O. In O the units on a
-  line {{a, b, a ⊕ b}} span, with 1, a copy of H (RH.Connect.Octavians.product_on_lines).</p>
-  <div class="controls"><div class="ctl"><label for="cdm">algebra</label><select id="cdm" class="btn"><option value="1">C</option><option value="2">H</option><option value="3" selected>O</option></select></div></div>
-  <div class="grid2"><div class="chart"><div id="cdtab"></div></div><div class="chart"><h4>The lines {{a, b, a ⊕ b}}</h4><div id="fano"></div><div class="card" id="cdfacts" style="margin:8px 0 0"></div></div></div>
-</section>
-<section id="flow-s">
-  <h2>6. The Ricci flow on a Brandt level</h2>
-  <p class="lede">The record's flow is x ↦ x − dt·H x with H = (3I − B)D: B is T₂ on the level's supersingular classes and D = diag(w) holds
-  the Eichler weights (RH.Thesis.RicciClip). It fixes the photon 1/w and shrinks every other direction. Lean proves the rate 3 − 2√2 at level
-  167 (ricci_flow_gap_167). Here H is built from the level's Lean data, its eigenvalues are computed (Jacobi), and the flow is run from a
-  fixed start; the distance to the photon line is drawn against the bound (1 − dt(3 − 2√2))^N |x|.</p>
-  <div class="controls"><div class="ctl"><label for="flev">level q</label><select id="flev" class="btn"></select></div></div>
-  <div class="grid2"><div class="chart"><h4>The spectrum of H</h4><div id="fspec"></div></div><div class="chart"><h4>Distance to the photon line</h4><div id="fdist"></div></div></div>
-  <div class="card" id="ffacts"></div>
-</section>
-<section id="dw-s">
-  <h2>7. Drums and walls: 144 pairs, 36 pinned, 7 standing</h2>
-  <p class="lede"><b>Speculative and exploratory.</b> Tom, 29 December 2026: &quot;I don't know i don't think we know what the fuck we are doing here and all the alpah work should be marked speculative explortoryr&quot;. Every theorem named in this panel is proved
-  in Lean, as mathematics about the cube's turns, the close packing and the level-167 network. What it is taken to mean for α, for light or for the electromagnetic force is
-  a guess, not a result, and none of it reaches the measured 137.035999.</p>
-  <p class="lede">At the cuboctahedron, the jitterbug's resting cell, a ripple comes in at one of the twelve contacts and goes out at one: 12 × 12 = 144 ways, the
-  same 144 that Frobenius at 11 counts in the icosians (<a href="../../Vendor/Whole/Dec29/DrumWalls/DrumWalls.lean">frobenius_pairs</a>). Going back out where it came in
-  is bouncing off the wall; going out at the opposite contact is going straight through. A pattern is <b>pinned</b> when it is zero on both.
-  The cube's 48 moves sort the patterns into ten kinds, with dimensions 5, 3, 2, 2, 16, 8, 27, 21, 30, 30 (<a href="../../Vendor/Whole/Dec29/DrumWalls/DrumWalls.lean">finrank_kinds</a>),
-  and every pattern is the sum of its ten parts (parts_sum). Five kinds are pinned in every one of their patterns (pinned_kinds): 3 + 2 + 2 + 8 + 21 = 36
-  dimensions (thirty_six). Each of the other five has patterns that reach the wall (reach_kinds).</p>
-  <p class="lede">Being pinned does not single out seven. What does is a whole kind that is pinned <b>and one-fold</b>: a one-fold kind is exactly the patterns that every move sends to
-  themselves or to minus themselves (standing_iff), and the three signed ones are 3 + 2 + 2 = 7 of the 36 (seven_standing), the seven of
-  <span class="mono">ringing_seven</span>. The other 29 pinned dimensions are carried into each other by the moves; they keep the nodes at the walls and not their other nodes: none of them is a standing wave of any sign (not_standing); the
-  five standing dimensions without a sign belong to a kind that reaches the wall. Pattern by pattern the count is ten: three of those five are zero at both walls too.
-  Proved in Lean, 132 theorems with the next three paragraphs', standard axioms, and 10 for the light and mass split below. Below, everything is computed in your browser from the same definitions: the moves, the characters, the dimensions by
-  the trace, the walls by the sums of the characters of the moves from one contact to another.</p>
-  <p class="lede"><b>Why nodes block, and what they do not explain.</b> The coupling is the exchange with the neighbours (Tom's rule of 13 December,
-  <span class="mono">RH.ExchangeCoupling</span>), and a cell exchanges through its twelve contacts, its windows. Take any rule that reads off a pattern what each window
-  hands on, linear and the same at every window up to the cube's moves. Every such rule reads zero on every pinned pattern
-  (<a href="../../Vendor/Whole/Dec29/DrumWalls/NodesBlock.lean">nodes_block</a>), so a standing wave pinned at the walls carries no share of the coupling (standing_blocked).
-  But neither do the 29 pinned dimensions that are not standing waves: by nodes, 36 dimensions carry no share and 108 do (nodes_count), not 137. The seven of 144 − 7
-  is not the nodes' seven. The patterns that every turn of the cube leaves in place, the turns the two shears make, are 5 + 2 = 7: the five with no sign and the two
-  handed ones (turns_fix_seven, turns_fix_dim). If light is the turning, those are the seven that take no part in it, and the five without a sign belong to a kind that reaches the walls (turns_fix_reach); two of its five dimensions do.
-  That is the seven of the note of 12 September 2026, not the seven of <span class="mono">ringing_seven</span>.</p>
-  <p class="lede"><b>The billiard's shears turn the cell, and the geometry changes.</b> Read modulo 4, a matrix of determinant one permutes the six points of the line
-  over ℤ/4, and those are the cube's six faces, so every matrix of the billiard turns the cube, products to products (<a href="../../Vendor/Whole/Dec29/DrumWalls/ShearTurns.lean">turnOf_mul</a>),
-  and every one of the 24 turns is a product of the two shears (onto_turns). The shear (1 1; 0 1) is the quarter turn about x, (1 0; 1 1) the quarter turn about y
-  (shears_turn). Each shear carries the jitterbug's cell at the stage t onto the cell at the stage 1/t, t times larger, contact to contact (shear_flips): the icosahedron
-  at φ to the icosahedron at 1/φ. A cycle of the billiard comes back to its own stage when its linking number with the trefoil is even, and goes to 1/t when it is odd
-  (cycle_parity, cycle_stage). Only the cuboctahedron, t = 1, is its own reciprocal: there the shears are the cube's 24 turns, the patterns both leave in place are
-  the seven of the paragraph above (shears_fix_seven, shears_fix_dim), and every cycle leaves them in place (cycle_fixes).</p>
-  <p class="lede"><b>Up the shells.</b> The shears turn the whole close packing and keep every cuboctahedron, so every shell (<a href="../../Vendor/Whole/Dec29/DrumWalls/ShellShears.lean">shell_move</a>, for the shells 0 to 3):
-  the shells of 12, 42 and 92 sites, and the 13, 55 and 147 sites within one, two and three steps (shells_count, the tree's origin_shells). On the shells they leave 1, 3 and
-  5 patterns in place, and on their pairs 7, 76 and 355 (shells_fixed); on the sites within one, two and three steps 2, 5 and 10 (balls_fixed). So they move
-  147 − 10 = 137 patterns on the 147 sites, and 144 − 7 = 137 on the 144 pairs of contacts, and these are the same motion: for every turn of the cube the sites it keeps
-  among the 147 are the pairs of contacts it keeps, plus three (nodes_are_pairs), so the five kinds of the turns have 10, 5, 24, 51, 57 dimensions on the sites and
-  7, 5, 24, 51, 57 on the pairs (same_kinds, moved_137). That is the origin document's 147 nodes, 10 forbidden and 137 windows, with 147 = 144 + 3 and 10 = 7 + 3, out of
-  the shears; the three extra are three still patterns, and the split of the 10 is 1 + 1 + 3 + 5 by shell, not the document's 7 blocked and 3 colour modes. It needs the
-  turns alone: the move through the centre keeps one site and no pair. Further out nothing is 137.</p>
-  <div class="chart" style="max-width:640px"><h4>Up the shells: computed here from the cuboctahedra and the 24 turns</h4><div id="dwshells"></div></div>
-  <p class="lede"><b>Light and mass in the 0.036.</b> The tree's equation at level 167, 1/α = 137 + 1/240 + Σ λ/(β − λ) over the fifteen values of B₂(167), splits by
-  value. Exactly one value is the photon's, 3 (<a href="../../Vendor/Whole/Dec29/LightMass/LightMass.lean">photon_unique</a>, from the uniqueness of the vacuum at 167); the other
-  fourteen are the mass modes, each under Ramanujan's bound 2√2, with 1, 41, 7, 197 closed walks of one to four steps (mass_modes, mass_traces). So
-  1/α = 137 + 3/(β − 3) + (the mass modes' term) + 1/240 (split, coupling_split), and at the coupling the photon hands on 0.0223820, the mass modes 0.009483 to 0.009484,
-  the vacuum 0.0041667 (shares). It misses the measured value: to meet it with the photon's share and the 1/240 kept, the mass modes' share would have to be 3.35·10⁻⁵
-  smaller, switched on 99.64 % to 99.66 % of the time (measured_needs). That factor would be a duty cycle on matter; nothing here derives it.</p>
-  <div class="chart" style="max-width:640px"><h4>Light and mass: computed here from B₂(167) itself</h4><div id="dwlight"></div></div>
-  <div class="controls"><div class="ctl"><label for="dwk">kind</label><select id="dwk" class="btn"></select></div>
-    <div class="ctl"><label for="dwb">ripple out at</label><select id="dwb" class="btn"></select></div></div>
-  <div class="grid2"><div class="chart"><h4>The pattern of that kind made from one ripple, read from the contact it came in at</h4><div id="dwpic"></div></div>
-    <div class="chart"><div class="card" id="dwfacts"></div><h4 style="margin-top:10px">The ten kinds</h4><div id="dwtab"></div></div></div>
-  <div class="chart" style="max-width:420px"><h4>144 squares, one for each dimension: <span style="color:var(--open)">pinned and standing</span>,
-    <span style="color:var(--live)">pinned, carried by the moves</span>, <span style="color:var(--accent)">standing, in the kind that reaches the wall</span>, the rest grey</h4><div id="dwgrid"></div></div>
-</section>
-<section id="lean-s">
-  <h2>The record</h2>
-  <p class="lede">The statements the panels stand on.</p>
-  {card}
+
+<section class="story" id="open-s">
+  <h2>What is proved, and what is our way of speaking</h2>
+  <p class="not"><b>Proved</b> in Lean. The doubling, from two directions to 32, with all the counts. The mean and the spread of the balance, for every shadow of E₈. The golden view, and the one with 24 and 216. The ratios in 2, 4 and 8 directions, and that there are no others. The factor of every shell, for every view, and that it goes to zero. That a shell is round up to the degree 11 exactly when τ(n) = 0.</p>
+  <p class="not"><b>Computed</b> in this page. The grids, made by the doubling. The first three shells, by counting. The pictures and the numbers beside them. For each view the page works out all the balances again and compares.</p>
+  <p class="not"><b>Known, and not all of it in this library.</b> The bound of Ramanujan’s conjecture was proved by Pierre Deligne. In this library it stands in two halves, as <a href="tau.html">the page about τ</a> explains. For which n one knows that τ(n) is not zero is a long story, and it is not told here.</p>
+  <p class="not"><b>Our way of speaking.</b> Shadow, for a projection at right angles. The balance is called velocity in the Lean files, because such differences combine as speeds do. “Round” means that the mean of a power is the same as on a sphere. “As good as a whole number” stands for an algebraic integer, a root of an equation with whole coefficients that begins with 1, as φ² is a root of x² − 3x + 1 = 0.</p>
+  <details class="card"><summary>The formulas</summary><p class="note">The double of a grid L: all (u, w) with u and w in L and u − w = Jx for some x in L, where J takes (a, b) to (a + b, a − b) on neighbouring pairs of coordinates. The balance of a step y in a view with the projection P: (|Py|² − |y − Py|²)/|y|². Its mean over the 240 is v = (A − B)/8, its variance (1 − v²)/5. The golden view: P = ½ + √5/10 + (√5/5)(W⁶ + W²⁴), with W the product of the mirrors of eight simple steps, which has order 30. The rings are drawn in the planes on which W turns by 12° and by 84°, seven times as much, and multiplying by seven exchanges the two halves ({{seven_swaps_exps}}). The round value of the fourth power is the mean of (2X − 1)⁴ for the share X of a random direction. The typical ratio in D directions with half of them kept is (1 + t)/(1 − t) with t = √(2/(D + 2)).</p></details>
+  <details class="card"><summary>The workbench</summary><p class="note">The instruments that stood here before are on <a href="unfoldbench.html">a page of their own</a>: <a href="unfoldbench.html#one-s">the doubling as a motion</a>, <a href="unfoldbench.html#jit-s">the jitterbug</a>, <a href="unfoldbench.html#e8-s">E₈ on a torus</a>, <a href="unfoldbench.html#lehmer-s">from E₈ to E₁₀</a>, <a href="unfoldbench.html#dv-s">the views up to the eighth power</a>, <a href="unfoldbench.html#sph-s">spheres and their kissing points</a>, <a href="unfoldbench.html#flow-s">the Ricci flow</a>, and <a href="unfoldbench.html#dw-s">the drums</a>, which are speculative and exploratory.</p></details>
+  <details class="card"><summary>The theorems on this page</summary><table class="thm">__ROWS__</table></details>
 </section>
 '''
-    footer = ('Generated by <span class="mono">scripts/unfoldview.py</span> with <span class="mono">scripts/unfoldview.js</span>, <span class="mono">scripts/dimvel.js</span>, <span class="mono">scripts/salem.js</span> and <span class="mono">scripts/drumwalls.js</span>. Brandt levels: '
-              '<span class="mono">Definitions/Def_RH_Tower_FillM8.lean</span> through <span class="mono">scripts/cuspview.py</span>. Everything else is computed '
-              'in the browser from its definition. Statuses: <span class="mono">dag/routes.jsonl</span> and <span class="mono">dag/intake_graph.jsonl</span>.')
-    out = RL.page('unfold.html', 'Derived: the jitterbug, the swaps, E₈', [('one-s', 'The doubling'), ('jit-s', 'Jitterbug'), ('quad-s', 'Swaps'), ('e8-s', 'E₈ and torus'), ('lehmer-s', 'E₈ to E₁₀'), ('dv-s', 'E₈ from some dimensions'),
-                                                                             ('sph-s', 'Spheres'), ('cd-s', 'C H O'), ('flow-s', 'Flow'), ('dw-s', 'Drums (exploratory)'), ('lean-s', 'Record')],
-                  body, footer, blob, '\n'.join(open(P('scripts', j), encoding='utf-8').read() for j in ('unfoldview.js', 'dimvel.js', 'salem.js', 'drumwalls.js')))
-    with open(P('dag', 'viewer', 'unfold.html'), 'w', encoding='utf-8') as f:
-        f.write(out)
-    print(f'unfold.html: {len(blob["levels"])} Brandt levels (rejected {len(bad)}), {len(NAMES)} statements; {len(out) // 1024} KB')
 
+SCRIPT = N.STORY_JS + r'''
+const TAU = 2 * Math.PI, P1 = 'var(--s1)', M1 = 'var(--s2)', dotv = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }, gauss = () => Math.sqrt(-2 * Math.log(Math.random() + 1e-15)) * Math.cos(TAU * Math.random()), f3 = v => Math.abs(v) < 5e-4 ? '0' : v.toFixed(3).replace('-', '−');
+const ortho = L => { const F = []; for (const v0 of L){ let v = v0.slice(); for (let r = 0; r < 2; r++) F.forEach(f => { const d = dotv(f, v); v = v.map((x, i) => x - d * f[i]); }); const n = Math.sqrt(dotv(v, v)); if (n > 1e-9) F.push(v.map(x => x / n)); } return F; }, randFrame = (n, k) => ortho(Array.from({length: k}, () => Array.from({length: n}, gauss)));
+// a small turn: every vector of the frame moves by the same rotation, made of turns in planes of a fixed random frame
+const spinner = n => { const B = randFrame(n, n), W = Array.from({length: n >> 1}, (_, i) => .35 + .3 * Math.sqrt(i + 1.7) % 1); return (F, dt) => F.map(f => { let c = B.map(b => dotv(b, f)); for (let i = 0; i < n >> 1; i++){ const a = W[i] * dt, x = c[2 * i], y = c[2 * i + 1]; c[2 * i] = Math.cos(a) * x - Math.sin(a) * y; c[2 * i + 1] = Math.sin(a) * x + Math.cos(a) * y; } return f.map((_, j) => c.reduce((s, x, i) => s + x * B[i][j], 0)); }); };
+const loop = (btn, step, on, off) => { let raf = 0, last = 0; const stop = () => { cancelAnimationFrame(raf); raf = 0; $(btn).textContent = on; $(btn).classList.remove('on'); }; $(btn).addEventListener('click', () => { if (raf) return stop(); $(btn).textContent = off; $(btn).classList.add('on'); last = performance.now(); const go = now => { const d = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now; step(d); raf = requestAnimationFrame(go); }; raf = requestAnimationFrame(go); }); return stop; };
+
+// ---- one: the grids by doubling. A step is [vector, kind]: 0 and 1 a flipped step on the first or the second side, 2 a pair
+const flip = v => { const o = v.slice(); for (let i = 0; i < v.length; i += 2){ o[i] = v[i] + v[i + 1]; o[i + 1] = v[i] - v[i + 1]; } return o; }, isIn = [null, () => true]; const half = v => { const h = flip(v).map(x => x / 2); return h.every(Number.isInteger) ? h : null; };
+const LAD = [{n: 2, v: [[1, 0], [-1, 0], [0, 1], [0, -1]].map(v => [v, 2])}]; for (let m = 1; m < 4; m++){ const inL = isIn[m], n = 1 << m, old = LAD[m - 1].v.map(q => q[0]), z = Array(n).fill(0), N2 = []; isIn.push(v => { const u = v.slice(0, n), w = v.slice(n), h = half(u.map((x, i) => x - w[i])); return inL(u) && inL(w) && h !== null && inL(h); }); old.forEach(x => { N2.push([[...flip(x), ...z], 0], [[...z, ...flip(x)], 1]); }); old.forEach(u => old.forEach(w => { const h = half(u.map((x, i) => x - w[i])); if (h && inL(h)) N2.push([[...u, ...w], 2]); })); LAD.push({n: 2 * n, v: N2}); }
+let GI = 1; const GF = LAD.map((L, m) => { const ph = [Math.PI / 2, Math.PI / 4, Math.PI / 8, 3 * Math.PI / 8]; let re = [1], im = [0]; for (let j = 0; j <= m; j++){ const c = Math.cos(ph[j]), s = Math.sin(ph[j]), r = [], i2 = []; for (let k = 0; k < re.length; k++){ r.push(re[k]); i2.push(im[k]); } for (let k = 0; k < re.length; k++){ r.push(re[k] * c - im[k] * s); i2.push(re[k] * s + im[k] * c); } re = r; im = i2; } return ortho([re, im]); }), GS = LAD.map(L => spinner(L.n));
+function drawGrid(){ const L = LAD[GI], F = GF[GI], W = 460, H = 400, R = 180 / Math.sqrt(dotv(L.v[0][0], L.v[0][0])), pts = L.v.map(([v, k]) => [dotv(F[0], v), dotv(F[1], v), k]), mx = Math.max(...pts.map(p => Math.hypot(p[0], p[1]))), sc = Math.min(R * 1.5, 185 / mx), rad = L.n === 16 ? 2 : L.n === 8 ? 3.6 : 6; let s = `<circle cx="${W / 2}" cy="${H / 2}" r="3" fill="var(--ink)"/>`; if (L.n <= 4) pts.forEach(p => { s += `<line x1="${W / 2}" y1="${H / 2}" x2="${W / 2 + sc * p[0]}" y2="${H / 2 - sc * p[1]}" stroke="${GI ? [P1, M1, 'var(--muted)'][p[2]] : 'var(--muted)'}" stroke-width="1.6" stroke-opacity=".75"/>`; }); [2, 0, 1].forEach(k => pts.forEach(p => { if (p[2] === k) s += `<circle cx="${(W / 2 + sc * p[0]).toFixed(1)}" cy="${(H / 2 - sc * p[1]).toFixed(1)}" r="${k < 2 ? rad * 1.25 : rad}" fill="${GI ? [P1, M1, 'var(--muted)'][k] : 'var(--ink)'}" fill-opacity="${L.n === 16 && k === 2 ? .45 : .9}"/>`; })); svg('c-grid', W, H, 'a shadow of the shortest steps of the grid', s);
+  const c = L.v.length, o = GI ? LAD[GI - 1] : null; $('hgrid').textContent = `${c} shortest steps in ${L.n} directions` + (L.n === 8 ? ': E₈' : ''); kv('mkv', o ? [['flipped old steps', `${2 * o.v.length} = 2 · ${o.v.length}`], ['pairs', `${c - 2 * o.v.length} = ${o.v.length} · ${2 * o.n}`], ['together', c], ['length of the shortest', num(Math.sqrt(dotv(L.v[0][0], L.v[0][0])), 3)], ['next', L.n === 16 ? '146,880 in 32 directions' : `${LAD[GI + 1].v.length} in ${2 * L.n} directions`]] : [['the start', 'squared paper'], ['next', '24 in 4 directions']]); }
+{ const want = [4, 24, 240, 4320]; $('c-grid').dataset.ok = LAD.every((L, m) => { const l = dotv(L.v[0][0], L.v[0][0]); return L.v.length === want[m] && new Set(L.v.map(q => q[0].join())).size === want[m] && L.v.every(q => dotv(q[0], q[0]) === l) && l === 2 ** m; }) && LAD[2].v.slice(0, 40).every(q => isIn[3](q[0])); }
+$('mb').innerHTML = LAD.map((L, i) => `<button class="btn sm${i === GI ? ' on' : ''}" data-g="${i}">${L.n}</button>`).join(' '); $('mb').addEventListener('click', e => { if (e.target.dataset.g){ GI = +e.target.dataset.g; [...$('mb').children].forEach((b, i) => b.classList.toggle('on', i === GI)); drawGrid(); } }); loop('mt', d => { GF[GI] = ortho(GS[GI](GF[GI], d * .7)); drawGrid(); }, 'turn it', 'stop'); drawGrid();
+
+// ---- E8 in doubled coordinates: all y with entries of one parity, sum divisible by 4, |y|² = 8n
+const shell = n => { const o = [], y = Array(8), go = (i, l, p, s) => { if (i === 8){ if (l === 0 && ((s % 4) + 4) % 4 === 0) o.push(y.slice()); return; } const m = Math.floor(Math.sqrt(l)); for (let v = -m; v <= m; v++) if (Math.abs(v) % 2 === p){ y[i] = v; go(i + 1, l - v * v, p, s + v); } }; go(0, 8 * n, 0, 0); go(0, 8 * n, 1, 0); return o; }, SH = [1, 2, 3].map(shell), R8 = SH[0];
+const bal = (F, y) => { let k = 0; for (const f of F){ const d = dotv(f, y); k += d * d; } return 2 * k / dotv(y, y) - 1; }, rnd4 = A => { const E = k => { let p = 1; for (let i = 0; i < k; i++) p *= (A / 2 + i) / (4 + i); return p; }; return 16 * E(4) - 32 * E(3) + 24 * E(2) - 8 * E(1) + 1; };
+// the Coxeter element of the 240: the product of the mirrors of the eight simple steps of a generic direction
+const GEN = [1, .317, .0913, .0271, .00813, .00231, .0007, -3.1], POS = R8.filter(r => dotv(r, GEN) > 0), PSET = new Set(POS.map(r => r.join())), SIMPLE = POS.filter(r => !POS.some(a => a !== r && PSET.has(r.map((x, i) => x - a[i]).join()))), cox = v => SIMPLE.reduce((u, r) => { const c = dotv(u, r) / 4; return u.map((x, i) => x - c * r[i]); }, v), pw = (k, v) => { for (let i = 0; i < k; i++) v = cox(v); return v; }, S5 = Math.sqrt(5);
+const gproj = v => { const a = pw(6, v), b = pw(24, v); return v.map((x, i) => (.5 + S5 / 10) * x + S5 / 5 * (a[i] + b[i])); }, EYE = [...Array(8)].map((_, i) => [...Array(8)].map((_, j) => +(i === j))), plane = k => { let c = Array(8).fill(0), s = Array(8).fill(0), v = [1, 0, 0, 0, 0, 0, 0, 0]; for (let j = 0; j < 30; j++){ c = c.map((x, i) => x + Math.cos(TAU * k * j / 30) * v[i]); s = s.map((x, i) => x + Math.sin(TAU * k * j / 30) * v[i]); v = cox(v); } return ortho([c, s]); }, PL1 = plane(1), PL7 = plane(7), GOLD = ortho([...PL1, ...EYE.map(gproj)]).slice(0, 4);
+// the view of triality: a kept four in which 24 steps are whole or gone and 216 have ⅓: the times and the whites of RH.ColourTime
+const TRI = (B => ortho([[1, .42, .31, -.23], [-.37, 1, .19, .55], [.2, -.3, 1, .1], [.1, .2, -.1, 1]].map(c => B[0].map((_, i) => c.reduce((s, x, j) => s + x * B[j][i], 0)))))(ortho([[-2, 0, 0, -2, 0, 0, 0, 0], [0, 0, 0, 0, 0, -2, 2, 0], [2, 0, 4, -2, 0, 0, 0, 0], [0, 0, 0, 0, 0, 2, 2, -4]]));   // the kept four, seen from a plane in which no two rows of steps fall together
+
+// ---- two: any shadow
+let KK = 4, VIEW = 'any', VF = randFrame(8, 4), VS = spinner(8); const VN = [['any', 'any side'], ['golden', 'the golden side'], ['tri', 'the side with 24']];
+function drawView(){ $('kv0').textContent = KK; $('kk').value = KK; $('vb').innerHTML = VN.map(([k, t]) => `<button class="btn sm${k === VIEW ? ' on' : ''}" data-v="${k}">${t}</button>`).join(' '); const F = VF, B = R8.map(y => bal(F, y)), W = 460, H = 400, sc = 185 / Math.sqrt(8), m = B.reduce((s, b) => s + b, 0) / 240, vr = B.reduce((s, b) => s + (b - m) ** 2, 0) / 240, v = (KK - 4) / 4; let s = `<circle cx="${W / 2}" cy="${H / 2}" r="185" fill="none" stroke="var(--line)"/>`; $('hview').textContent = VIEW === 'golden' ? 'The golden side' : VIEW === 'tri' ? 'The side with 24' : 'From some side or other'; const g2 = F[1] || Array(8).fill(0); R8.map((y, i) => [W / 2 + sc * dotv(F[0], y), H / 2 - sc * dotv(g2, y), B[i]]).sort((a, b) => a[2] - b[2]).forEach(p => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.2" fill="${Math.abs(p[2]) < 1e-9 ? 'var(--muted)' : p[2] > 0 ? P1 : M1}" fill-opacity="${(.35 + .6 * Math.min(1, Math.abs(p[2]) * 1.4)).toFixed(2)}"/>`; }); svg('c-view', W, H, 'the 240 steps of E8 in a shadow', s);
+  const nb = 30, C = Array(nb).fill(0); B.forEach(b => { C[Math.min(nb - 1, Math.max(0, Math.floor((b + 1) / 2 * nb + 1e-7)))]++; }); const mx = Math.max(24, ...C), h = 190, X = b => 14 + (b + 1) / 2 * (W - 28), Y = c => h - 26 - c / mx * (h - 44); let t = `<line x1="14" x2="${W - 14}" y1="${h - 26}" y2="${h - 26}" stroke="var(--line)"/>`; C.forEach((c, i) => { if (c) t += `<rect x="${X(-1 + 2 * i / nb) + 1}" y="${Y(c)}" width="${(W - 28) / nb - 2}" height="${h - 26 - Y(c)}" rx="2" fill="${-1 + 2 * (i + .5) / nb < 0 ? M1 : P1}"/>` + (c > 11 && C.filter(Boolean).length < 9 ? txt(X(-1 + 2 * (i + .5) / nb), Y(c) - 5, c, 'text-anchor="middle"') : ''); }); t += `<line x1="${X(m)}" x2="${X(m)}" y1="10" y2="${h - 26}" stroke="var(--ink)" stroke-dasharray="4 4"/>` + [-1, -.5, 0, .5, 1].map(b => txt(X(b), h - 8, num(b), 'text-anchor="middle"')).join(''); svg('c-hist', W, h, 'how many steps have which balance', t);
+  kv('skv', [['the mean', `${f3(m)} <span class="muted" style="font-weight:400">by the rule ${f3(v)}</span>`], ['the spread', `${f3(Math.sqrt(vr))} <span class="muted" style="font-weight:400">by the rule ${f3(Math.sqrt((1 - v * v) / 5))}</span>`], ['the largest and the smallest', `${f3(Math.max(...B))} and ${f3(Math.min(...B))}`]]); }
+{ let ok = SIMPLE.length === 8 && R8.every(r => pw(30, r).every((x, i) => Math.abs(x - r[i]) < 1e-9)); for (let A = 1; A < 8; A++){ const F = randFrame(8, A), B = R8.map(y => bal(F, y)), m = B.reduce((s, b) => s + b, 0) / 240, v = (A - 4) / 4; ok = ok && Math.abs(m - v) < 1e-9 && Math.abs(B.reduce((s, b) => s + (b - m) ** 2, 0) / 240 - (1 - v * v) / 5) < 1e-9; } const G = R8.map(y => bal(GOLD, y)), T = R8.map(y => bal(TRI, y)), n = (L, v) => L.filter(b => Math.abs(b - v) < 1e-9).length; ok = ok && n(G, 1 / S5) === 120 && n(G, -1 / S5) === 120 && n(T, 1) === 12 && n(T, -1) === 12 && n(T, 1 / 3) === 108 && n(T, -1 / 3) === 108; $('c-view').dataset.ok = ok; }
+const stopV = loop('vt', d => { VIEW = 'any'; VF = ortho(VS(VF, d * .6)); drawView(); }, 'keep turning', 'stop'); $('kk').addEventListener('input', () => { KK = +$('kk').value; VIEW = 'any'; VF = randFrame(8, KK); drawView(); }); $('vb').addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; stopV(); VIEW = v; if (v !== 'any') KK = 4; VF = v === 'golden' ? GOLD : v === 'tri' ? TRI : randFrame(8, KK); drawView(); }); drawView();
+
+// ---- three: the golden view in the planes of W turning by 12° and by 84°
+const RAD1 = R8.map(y => Math.hypot(dotv(PL1[0], y), dotv(PL1[1], y))), RAD7 = R8.map(y => Math.hypot(dotv(PL7[0], y), dotv(PL7[1], y))), RINGS = [...new Set(RAD1.map(r => r.toFixed(6)))].map(Number).sort((a, b) => b - a), ringOf = RAD1.map(r => RINGS.findIndex(q => Math.abs(q - r) < 1e-5)), GB = R8.map(y => bal(GOLD, y)); let RG = 0;
+function drawRings(){ const W = 460, H = 420, one = (id, PL, lab) => { const mx = Math.max(...R8.map(y => Math.hypot(dotv(PL[0], y), dotv(PL[1], y)))), sc = 196 / mx, at = R8.map(y => [W / 2 + sc * dotv(PL[0], y), H / 2 - sc * dotv(PL[1], y)]); let s = ''; const near = []; R8.forEach((y, i) => { if (ringOf[i] !== RG) return; near.push(i); }); const r = sc * Math.hypot(dotv(PL[0], R8[near[0]]), dotv(PL[1], R8[near[0]])); s += `<circle cx="${W / 2}" cy="${H / 2}" r="${r}" fill="none" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.4"/>`; R8.forEach((y, i) => { const on = ringOf[i] === RG; s += `<circle cx="${at[i][0].toFixed(1)}" cy="${at[i][1].toFixed(1)}" r="${on ? 6.5 : 3.6}" fill="${GB[i] > 0 ? P1 : M1}" fill-opacity="${on ? 1 : .55}" ${on ? 'stroke="var(--ink)" stroke-width="1.6"' : ''}/>`; }); svg(id, W, H, lab, s); }; one('c-kept', PL1, 'the kept half of the golden view'); one('c-lost', PL7, 'the lost half of the golden view'); $('rb').innerHTML = RINGS.map((_, i) => `<button class="btn sm${i === RG ? ' on' : ''}" data-r="${i}">${i + 1}</button>`).join(' '); }
+$('c-kept').dataset.ok = RINGS.length === 8 && RINGS.every((_, i) => ringOf.filter(r => r === i).length === 30) && RINGS.every((q, i) => { const j = ringOf.indexOf(i); return RINGS.some(p => Math.abs(p - RAD7[j]) < 1e-5); }) && new Set(RINGS.map((_, i) => RAD7[ringOf.indexOf(i)].toFixed(5))).size === 8; $('rb').addEventListener('click', e => { if (e.target.dataset.r){ RG = +e.target.dataset.r; drawRings(); } }); drawRings();
+
+// ---- four: the fourth power on three shells
+let TK = 4, TF = randFrame(8, 4), TS = spinner(8), TOP = .004; const HALF = SH.map(S => S.filter(y => { const f = y.find(x => x !== 0); return f > 0; })), dep = (F, i) => { let s = 0; for (const y of HALF[i]) s += bal(F, y) ** 4; return s / HALF[i].length - rnd4(F.length); };
+function drawDep(){ $('tv0').textContent = TK; const D = [0, 1, 2].map(i => dep(TF, i)), W = 460, H = 300, m = Math.max(...D.map(Math.abs)); TOP = Math.max(TOP, m * 1.08); const Y = v => 145 - v / TOP * 115; let s = `<line x1="20" x2="${W - 20}" y1="145" y2="145" stroke="var(--ink)" stroke-opacity=".5"/>`; D.forEach((d, i) => { const x = 90 + i * 140, y = Y(d); s += `<rect x="${x - 34}" y="${Math.min(145, y)}" width="68" height="${Math.max(1.5, Math.abs(y - 145))}" rx="3" fill="${d > 0 ? P1 : M1}"/>` + txt(x, H - 26, ['240 steps', '2160 steps', '6720 steps'][i], 'text-anchor="middle"') + txt(x, H - 8, ['first shell', 'second', 'third'][i], 'text-anchor="middle" font-weight="600"'); }); svg('c-dep', W, H, 'the departure from round on three shells', s); const f5 = v => v.toFixed(5).replace('-', '−'); kv('tkv', [['a sphere would give', rnd4(TK).toFixed(5)], ['the first shell is off by', f5(D[0])], ['the second by', f5(D[1])], ['the third by', f5(D[2])], ['second over first', `${f5(D[1] / D[0])} <span class="muted" style="font-weight:400">−1/6 = −0.16667</span>`], ['third over first', `${f5(D[2] / D[0])} <span class="muted" style="font-weight:400">1/9 = 0.11111</span>`]]); }
+const TAUN = (() => { const M = 60, c = Array(M + 1).fill(0); c[0] = 1; for (let n = 1; n <= M; n++) for (let r = 0; r < 24; r++) for (let k = M; k >= n; k--) c[k] -= c[k - n]; return m => c[m - 1]; })(), sig3 = n => { let t = 0; for (let d = 1; d <= n; d++) if (n % d === 0) t += d ** 3; return t; }, fac = n => TAUN(n) / (n ** 4 * sig3(n));
+{ let ok = SH.every((S, i) => S.length === 240 * sig3(i + 1)) && [1, -24, 252, -1472, 4830].every((t, i) => TAUN(i + 1) === t); for (const A of [2, 4, 5]){ const F = randFrame(8, A), d = [0, 1, 2].map(i => dep(F, i)); ok = ok && Math.abs(d[1] + d[0] / 6) < 1e-10 && Math.abs(d[2] - d[0] / 9) < 1e-10; } $('c-dep').dataset.ok = ok && Math.abs(fac(2) + 1 / 6) < 1e-12 && Math.abs(fac(3) - 1 / 9) < 1e-12; }
+const stopT = loop('tt', d => { TF = ortho(TS(TF, d * .6)); drawDep(); }, 'keep turning', 'stop'); $('tj').addEventListener('click', () => { stopT(); TF = randFrame(8, TK); drawDep(); }); $('tk').addEventListener('input', () => { TK = +$('tk').value; TF = randFrame(8, TK); TOP = .004; drawDep(); }); drawDep();
+{ const W = 760, H = 240, M = 40, X = n => 30 + (n - 1.4) / (M - .8) * (W - 44), t = .175, Y = v => 112 - v / t * 92; let s = `<line x1="30" x2="${W - 14}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)" stroke-opacity=".5"/>` + [-.1, .1].map(v => `<line x1="30" x2="${W - 14}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>` + txt(26, Y(v) + 4, num(v), 'text-anchor="end"')).join(''); for (let n = 2; n <= M; n++){ const v = fac(n); s += `<rect x="${X(n) - 6}" y="${Math.min(Y(0), Y(v))}" width="12" height="${Math.max(1, Math.abs(Y(v) - Y(0)))}" rx="2" fill="${v > 0 ? P1 : M1}" data-tip="shell ${n}: τ = ${String(TAUN(n)).replace('-', '−')}, factor ${v.toFixed(5).replace('-', '−')}"/>`; if (n < 6 || n % 5 === 0) s += txt(X(n), H - 8, n, 'text-anchor="middle"'); } s += txt(X(2) + 12, Y(-1 / 6) + 2, '−1/6') + txt(X(3) + 12, Y(1 / 9) + 4, '1/9'); svg('c-fac', W, H, 'the factor of each shell of E8', s); $('c-fac').dataset.ok = [...Array(60)].every((_, i) => TAUN(i + 1) !== 0) && Math.abs(fac(6) - fac(2) * fac(3)) < 1e-15; }
+'''
 
 if __name__ == '__main__':
-    main()
-    import viewer_nav  # the one Pages menu, on this page as on the others
-    viewer_nav.main()
+    N.build('unfold', 'The shadows of E₈', CITED, BODY, SCRIPT,
+            [('move', 'One move'), ('shadow', 'What a shadow keeps'), ('golden', 'The golden shadow'), ('tau', 'Where you stand'), ('round', 'Could it be round?'), ('open-s', 'What is proved')], {})
