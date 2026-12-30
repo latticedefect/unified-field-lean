@@ -16156,6 +16156,14 @@ import Vendor.Whole.Dec30.TwinPrime.QuadraticCount
 import Vendor.Whole.Dec30.TwinPrime.CubicReduction
 import Vendor.Whole.Dec30.TwinPrime.CubicTorus
 import Vendor.Whole.Dec30.TwinPrime.CubicCharacter
+import Vendor.Whole.Dec30.TwinPrime.QuarticReduction
+import Vendor.Whole.Dec30.TwinPrime.QuarticNorm
+import Vendor.Whole.Dec30.TwinPrime.QuarticChar
+import Vendor.Whole.Dec30.TwinPrime.QuarticParam
+import Vendor.Whole.Dec30.TwinPrime.QuarticSums
+import Vendor.Whole.Dec30.TwinPrime.QuarticMain
+import Vendor.Whole.Dec30.TwinPrime.QuarticM3
+import Vendor.Whole.Dec30.TwinPrime.QuarticCount
 import Vendor.Whole.Dec30.TwinPrime.Axioms
 import Vendor.Whole.Dec30.TwinLink.TwinSquare
 import Vendor.Whole.Dec30.TwinLink.TwinTilt

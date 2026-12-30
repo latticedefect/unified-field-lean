@@ -4,6 +4,9 @@ import Vendor.Whole.Dec30.TwinPrime.QuadraticCount
 import Vendor.Whole.Dec30.TwinPrime.CubicReduction
 import Vendor.Whole.Dec30.TwinPrime.CubicTorus
 import Vendor.Whole.Dec30.TwinPrime.CubicCharacter
+import Vendor.Whole.Dec30.TwinPrime.QuarticReduction
+import Vendor.Whole.Dec30.TwinPrime.QuarticNorm
+import Vendor.Whole.Dec30.TwinPrime.QuarticCount
 
 /-! The axioms of `RH.TwinPrime`. -/
 
@@ -44,3 +47,26 @@ import Vendor.Whole.Dec30.TwinPrime.CubicCharacter
 #print axioms RH.TwinPrime.CubicChar.nine_card_twin_cubic_one
 #print axioms RH.TwinPrime.CubicChar.exists_cubic_char
 #print axioms RH.TwinPrime.CubicChar.nine_card_twin_cubic_one_exists
+#print axioms RH.TwinPrime.Quartic.card_twin_quartic
+#print axioms RH.TwinPrime.Quartic.map_depQuartic_nmQ
+#print axioms RH.TwinPrime.Quartic.irreducible_of_rootless
+#print axioms RH.TwinPrime.Quartic.no_root_K
+#print axioms RH.TwinPrime.Quartic.exists_norm_rep
+#print axioms RH.TwinPrime.Quartic.card_norm_reps
+#print axioms RH.TwinPrime.Quartic.four_card_depTwinQ
+#print axioms RH.TwinPrime.Quartic.χK_e
+#print axioms RH.TwinPrime.Quartic.rootless_iff_disc
+#print axioms RH.TwinPrime.Quartic.sum_V
+#print axioms RH.TwinPrime.Quartic.four_pow
+#print axioms RH.TwinPrime.Quartic.sumA₁
+#print axioms RH.TwinPrime.Quartic.sumA₂
+#print axioms RH.TwinPrime.Quartic.sumA₃
+#print axioms RH.TwinPrime.Quartic.sum_K1
+#print axioms RH.TwinPrime.Quartic.sumM₁
+#print axioms RH.TwinPrime.Quartic.sumM₂
+#print axioms RH.TwinPrime.Quartic.line_sum
+#print axioms RH.TwinPrime.Quartic.plane_sum
+#print axioms RH.TwinPrime.Quartic.sumM₃
+#print axioms RH.TwinPrime.Quartic.four_card_normPairs
+#print axioms RH.TwinPrime.Quartic.four_card_normPairs_value
+#print axioms RH.TwinPrime.Quartic.sixteen_card_twin_quartic
