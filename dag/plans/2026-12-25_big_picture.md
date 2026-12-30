@@ -7765,3 +7765,9 @@ Tom: "can we leverage the spehre packing proof more into our own we spent a shit
 Tom: "Wire the 144°". Join 431 (`RH.TwinLink`, 23 theorems, standard axioms).
 
 **What it says.** The twelve pentagon steps `2 + ζ` and the twelve pentagram steps `2 + ζ²` of shell 55 are the steps by 72° and 144° (`steps_are_turns`): squared lengths `5 + 4 cos θ`, that is `3 + 2φ` and `5 − 2φ`. The two traces `φ − 1`, `−φ` are the roots of `X² + X − 1`, so the product is 11 by Vieta, and 11 = `Φ₅(−2)` is the norm of `2 + ζ₅` (`norm_two_add_fifth`, `turns_are_norm`). With `11 · 13 + 1 = 12²` the 144 is the twin square of `(11, 13)` (`pentagram_twin`).
+
+### 10.408 The 30th: Penrose's thin rhomb in the 144
+
+Tom: "wire the penrose thin rhomb into the 144". Join 433 (`RH.TwinLink`, 32 theorems, standard axioms).
+
+**What it says.** The thin rhomb is spanned by `1` and `ζ²`, so its 144° is the pentagram turn of shell 55, and the thick rhomb's 72° the pentagon turn. Shell 55's steps are a unit edge plus a rhomb diagonal, `2 + ζ^k = 1 + (1 + ζ^k)`, with squared lengths `1 + 2φ^{∓2}`, product 11 (`thin_rhomb_144`); the diagonals on its fifth units are `φ^{∓1}` times unit icosians (`thin_diagonal_is_unit`). The tile areas `sin 72°`, `sin 36°` are a left eigenvector of the tiles' count rule with eigenvalue `φ²` (`area_inflates`): the inflation is a stretch by `φ`.
