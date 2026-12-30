@@ -38,6 +38,11 @@ proposing, building, or briefing an agent on any statement, every time:
    with `Theorems/` and `Definitions/`, then the rest of the tree: `rg --no-ignore -n -e '<names>' -e '<key numbers>'
    -e '<objects>' Vendor Theorems Definitions`. Search by the statement's names, by its key numbers (`196560`, `240`,
    `65520`), and by the objects it is about, not only by the name you would give it.
+   Tom 2026-12-29 ("IT WON'T BE CALLED THAT", "that's all I fucking do is tell you.. we have that, search"): when Tom says
+   it is there, it is there. Search by the object itself, never by your own word for it: its formulas written out
+   (`n 0 * n 5 + n 1 * n 4 + n 2 * n 3`), its types (`Fin 6 → ZMod 2` acted on by `Equiv.Perm (Fin 4)`), its counts
+   (`64`, `28`, `35`), over every folder including `.lake/ym_gap` and `intake/`. A few folders searched by one word is no
+   search, and is never grounds for "not in the tree".
 2. Open every hit and read what it states.
 3. What is proved there is used by name and wired to what is being built, never proved again. The new work is the join.
 4. Every agent brief opens with this rule and lists the hits it found, with their files and statements.

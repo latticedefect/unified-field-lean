@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec29.CentreDuality.Duality
+import Vendor.Whole.Dec25.ToricCode.SheetHole
 import Vendor.Whole.Dec29.ThroatLattice.CodeDuality
 
 /-!
@@ -18,9 +19,10 @@ plane `x₁ = 0` is the weight of odd wrapped flux through `(0, 1)`. Here are al
   `(−1)^{m_s · (spatial flux)}`. **`flux_sector_nonneg`**: with `RH.CentreDuality.duality` these signed sums are `≥ 0`, for
   every `m_s`, `e`, `L ≥ 2`, `β > 0`. In the expansion nothing makes them so: `fluxAmp` has no sign and `m_s` signs the
   terms. Their positivity is the transfer operator's.
-* `twistedZ_zero`, **`twistedZ_seam`**: the class `0` is Wilson's partition function, and the class of the plane `(01)`
-  is `RH.CentreFlux.seamZ`, whose seam stands at `x₀ = −1` where Seth's sheet stands at `x₀ = 0`. **`fluxZ_twisted`**:
-  the electric flux of the box `L⁴` is `(1 − Z[(01)]/Z[0])/2`.
+* With one plane the tree had it already, for every `β`, by a translation of the lattice and not by the expansion:
+  `RH.YmChainJoins.seamZ_eq_twistedZ` (the seam of `RH.CentreFlux` is the class `(01)`), `boxZ_eq_twistedZ` (the class
+  `0` is the box) and `fluxZ_eq_fourier` (the box's electric flux is `(Z[0] − Z[(01)])/2`, the transform over
+  `{0, (01)}`). The expansion starts from `RH.ToricCode.twistedZ_eq_wordZ`.
 -/
 
 set_option autoImplicit false
@@ -75,10 +77,6 @@ theorem chiK_cs (m : ℕ) (b : ZMod 2) (g : SUN 2) : chiK m (cs b * g) = sg2 (b 
   · rw [cs_zero, one_mul, zero_mul]; simp [sg2]
   · rw [cs_one, chiK_negOne_mul, one_mul, sg2_natCast]
 
-theorem halfReTr_cs (b : ZMod 2) (P : SUN 2) : halfReTr (cs b * P) = (-1 : ℝ) ^ b.val * (rtr P / 2) := by
-  rw [← mul_div_assoc, ← rtr_cs_mul]
-  rfl
-
 /-- The sheet of `n` paired with a word on the faces is `n` paired with the word's wrapped flux. -/
 theorem sheet_dot (n : Tw) (c : Face L → ZMod 2) :
     ∑ p : Face L, twBit n p.1 p.2.1.1 p.2.1.2 * c p = n ⬝ᵥ fun i => wrap (pairOf i) c := by
@@ -95,26 +93,6 @@ theorem sheet_dot (n : Tw) (c : Face L → ZMod 2) :
   unfold twBit
   split_ifs <;> simp
 
-theorem twisted_weight (n : Tw) (β : ℝ) (U : LatticeConfig 2 L) :
-    Real.exp (-(β * twistedAction n U)) =
-      Real.exp (-β) ^ Fintype.card (Face L) * ∏ p : Face L, plaqWeight β (cs (twBit n p.1 p.2.1.1 p.2.1.2) * hol U p) := by
-  have h1 : twistedAction n U = ∑ p : Face L, (1 - halfReTr (cs (twBit n p.1 p.2.1.1 p.2.1.2) * hol U p)) := by
-    unfold twistedAction sgnAction
-    rw [Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun x _ => ?_
-    have h2 := Finset.sum_subtype (F := inferInstance) (Finset.univ.filter fun p : Fin 4 × Fin 4 => p.1 < p.2)
-      (p := fun p => p.1 < p.2) (by simp)
-      fun p => 1 - halfReTr (cs (twBit n x p.1 p.2) * plaquetteHolonomy U x p.1 p.2)
-    rw [Finset.sum_filter, Fintype.sum_prod_type] at h2
-    refine Eq.trans ?_ h2
-    simp only [Finset.sum_filter]
-    exact Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun ν _ => by rw [halfReTr_cs]
-  unfold plaqWeight
-  rw [h1, ← Real.exp_sum, ← Real.exp_nat_mul, ← Real.exp_add]
-  congr 1
-  rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum]
-  ring
-
 /-! ## The expansion of the twisted partition functions -/
 
 /-- **The twisted partition function of the class `n` is the flux sum signed by `(−1)^{n · w(k)}`.** -/
@@ -123,9 +101,8 @@ theorem twisted_flux (n : Tw) {β : ℝ} (hβ : 0 < β) :
   have h := RH.CentreFlux.flux_sum_gen (L := L) hβ (fun (p : Face L) (U : LatticeConfig 2 L) => cs (twBit n p.1 p.2.1.1 p.2.1.2) * hol U p)
     fun p => continuous_const.mul (continuous_face p)
   have hZ : twistedZ L β n = Real.exp (-β) ^ Fintype.card (Face L) *
-      ∫ U, ∏ p, plaqWeight β (cs (twBit n p.1 p.2.1.1 p.2.1.2) * hol U p) ∂latticeHaar 2 L := by
-    rw [twistedZ, ← integral_const_mul]
-    exact integral_congr_ae (ae_of_all _ fun U => twisted_weight n β U)
+      ∫ U, ∏ p, plaqWeight β (cs (twBit n p.1 p.2.1.1 p.2.1.2) * hol U p) ∂latticeHaar 2 L :=
+    RH.ToricCode.twistedZ_eq_wordZ n β
   have hne : Zβ β ^ Fintype.card (Face L) ≠ 0 := pow_ne_zero _ (Zβ_pos β).ne'
   have hne' : Real.exp (-β) ^ Fintype.card (Face L) ≠ 0 := pow_ne_zero _ (Real.exp_pos _).ne'
   have h' := h.div_const (Zβ β ^ Fintype.card (Face L))
@@ -143,14 +120,6 @@ theorem twisted_flux (n : Tw) {β : ℝ} (hβ : 0 < β) :
     exact Finset.prod_congr rfl fun p _ => by rw [aW_eq_kappa]; ring
   rw [e1, e2, fw]
   field_simp
-
-/-- The class `0` is Wilson's partition function. -/
-theorem twistedZ_zero {β : ℝ} (hβ : 0 < β) : twistedZ L β 0 = wilsonPartitionFunction 2 L β := by
-  have h1 := twisted_flux (L := L) 0 hβ
-  simp only [zero_dotProduct, sg2, if_true, one_mul] at h1
-  have h2 := h1.unique (flux_sum (L := L) hβ)
-  rw [← cZ] at h2
-  exact (div_left_inj' (cZ_pos β).ne').1 h2
 
 /-! ## The 64 sectors -/
 
@@ -240,52 +209,6 @@ theorem flux_sector_nonneg (hL : 2 ≤ L) {β : ℝ} (hβ : 0 < β) (ms e : Fin 
     0 ≤ ∑' k : Face L → ℕ, if tPart (wrapTw k) = e then sg2 (ms ⬝ᵥ sPart (wrapTw k)) * fw β k else 0 := by
   rw [(ze_flux ms e hβ).tsum_eq]
   exact div_nonneg (duality L hL hβ.le ms e) (mul_nonneg (by norm_num) (cZ_pos β).le)
-
-/-! ## One plane: the seam and the electric flux of the box -/
-
-theorem sg2_eq_ite (a : ZMod 2) : sg2 a = if a = 1 then -1 else 1 := by
-  rcases YMCentre.Twist.zmod2_cases a with rfl | rfl <;> simp [sg2]
-
-/-- **The class of the plane `(01)` is the partition function with the seam of `RH.CentreFlux`**, although the seam
-stands one step of time before Seth's sheet. -/
-theorem twistedZ_seam {β : ℝ} (hβ : 0 < β) :
-    twistedZ L β (Pi.single 0 1) = RH.CentreFlux.seamZ 2 L RH.OneBox.negOne β := by
-  have h1 := twisted_flux (L := L) (Pi.single 0 1) hβ
-  have h2 := RH.CentreFlux.twisted_flux_sum (L := L) hβ
-  have h3 : HasSum (fun k : Face L → ℕ => sg2 (Pi.single 0 1 ⬝ᵥ wrapTw k) * fw β k)
-      (RH.CentreFlux.seamZ 2 L RH.OneBox.negOne β / cZ L β) := by
-    refine h2.congr_fun fun k => ?_
-    rw [single_dotProduct, one_mul, fw]
-    by_cases hk : fluxAmp k = 0
-    · simp [hk]
-    · have hw : wrapTw k 0 = wrap RH.CentreFlux.q01 (fun p => (k p : ZMod 2)) := rfl
-      rw [RH.CentreFlux.seamSign_eq hk, sg2_eq_ite, hw]
-      split_ifs <;> ring
-  exact (div_left_inj' (cZ_pos β).ne').1 (h1.unique h3)
-
-/-- **The electric flux of the box `L⁴` through the plane `x₁ = 0` in Seth's twisted partition functions.** -/
-theorem fluxZ_twisted {β : ℝ} (hβ : 0 < β) :
-    RH.OneBox.fluxZ 2 RH.OneBox.negOne_central RH.OneBox.negOne_sq β L L L L / RH.OneBox.boxZ 2 β L L L L =
-      (1 - twistedZ L β (Pi.single 0 1) / twistedZ L β 0) / 2 := by
-  rw [RH.CentreFlux.fluxZ_eq_oddWrap L hβ]
-  have hodd : HasSum (fun k : Face L → ℕ => if wrap ⟨(0, 1), by decide⟩ (fun p => (k p : ZMod 2)) = 1 then
-      (∏ p, ((k p : ℝ) + 1) * kappa β (k p)) * fluxAmp k else 0)
-      ((twistedZ L β 0 / cZ L β - twistedZ L β (Pi.single 0 1) / cZ L β) / 2) := by
-    refine (((twisted_flux (L := L) 0 hβ).sub (twisted_flux (L := L) (Pi.single 0 1) hβ)).div_const 2).congr_fun
-      fun k => ?_
-    rw [zero_dotProduct, single_dotProduct, one_mul, sg2_eq_ite (wrapTw k 0), fw]
-    show _ = (sg2 0 * _ - (if wrap (pairOf 0) (fun p => (k p : ZMod 2)) = 1 then -1 else 1) * _) / 2
-    rw [pairOf_zero]
-    split_ifs <;> simp [sg2]
-  have htot := twisted_flux (L := L) 0 hβ
-  simp only [zero_dotProduct, sg2, if_true, one_mul] at htot
-  have htot' : HasSum (fun k : Face L → ℕ => (∏ p, ((k p : ℝ) + 1) * kappa β (k p)) * fluxAmp k)
-      (twistedZ L β 0 / cZ L β) := htot
-  rw [hodd.tsum_eq, htot'.tsum_eq]
-  have h0 : 0 < twistedZ L β 0 := by
-    rw [twistedZ_zero hβ, ← RH.OneBox.boxZ_wilson]
-    exact siteZ_pos _ β
-  field_simp [(cZ_pos (L := L) β).ne', h0.ne']
 
 end RH.CentreDuality
 

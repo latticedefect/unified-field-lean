@@ -31,6 +31,15 @@ Seth's `twBit` (`twAt_cm`). `RH.OneBox.Twist3.leaf_eq` writes each sector as the
 which is the sum in `Z_e` (`leaf_eq_twisted`). `Twist3.spectral_leaf` with `aKernel_symm`, `aKernel_nonneg`: the sector is a
 sum of powers of eigenvalues `≥ 0`, hence `≥ 0` from the period `2` on.
 
+The same objects elsewhere in the tree, derived other ways:
+* `RH.ToricCode.twistedZ_eq_wordZ` writes `twistedZ` as `wordZ`, the face-by-face form; `twistedZ_eq_sigZ` here writes it
+  as `sigZ`, the form the transfer kernel speaks.
+* ym_gap has the positivity at `m_s = 0` on its own lattice, for any centre `ℤ/q`: `YangMills.JointFlux.joint_nonneg` (every
+  joint sector of three commuting twists of a positive kernel is `≥ 0`), with `SectorFourier.joint_fourier` and
+  `SectorTorus.brickSectorZ_xtwist` (a joint sector is the transform of the time-twisted tori). It is on another pin and
+  not in the build; the magnetic twist `m_s ≠ 0` is not there.
+* With one plane: `RH.YmChainJoins.fluxZ_eq_fourier`.
+
 Test for triviality: `Z_e` is a signed sum of eight positive integrals; for `k ≠ 0` four of its signs are `−1`, and
 nothing in its definition makes it nonnegative. The content is that it is the trace of `T^L` on one joint eigenspace of
 three commuting flips, of a positive operator (the twisted kernel is positive because the spatial twist enters only

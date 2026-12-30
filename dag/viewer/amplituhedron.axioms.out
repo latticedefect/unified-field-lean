@@ -7,7 +7,10 @@
 -- module Vendor/Whole/Dec25/PositiveGeometry/Cosmohedron.lean 10a9553221b9473b
 -- module Vendor/Whole/Dec25/PositiveGeometry/PenroseLightCone.lean 692d77aa3f2224bb
 -- module Vendor/Whole/Dec25/PositiveGeometry/Wavefunction.lean f4ff14273eca135b
+-- module Vendor/Whole/Dec25/ToricCode/SheetHole.lean c1d8e5b19ac36810
 -- module Vendor/Whole/Dec25/TwinObjects/ExchangeFails.lean 279b2d78657b82cc
+-- module Vendor/Whole/Dec25/TwinObjects/TwistForm.lean ee1c06cac9f6f864
+-- module Vendor/Whole/Dec25/YmChainJoins/FluxFourier.lean e8d99bdd2968d9c9
 -- module Vendor/Whole/Dec26/GrassmannCluster/Seam.lean 3c4a3aecba5232ac
 -- module Vendor/Whole/Dec26/TwinNode/SeedShells.lean d827aef0b51d85bf
 -- module Vendor/Whole/Dec27/SyntheticRR/BCFWFour.lean 0a66ec4c79e3704f
@@ -25,8 +28,9 @@
 -- module Vendor/Whole/Dec29/AmplituhedronParity/ParityW.lean f032062ed15ce060
 -- module Vendor/Whole/Dec29/AmplituhedronParity/Resign.lean b3ff9c600c69d2da
 -- module Vendor/Whole/Dec29/AmplituhedronParity/TwoRows.lean 878e7a533db32fb9
--- module Vendor/Whole/Dec29/CentreDuality/Duality.lean bcc12c78d6a31208
--- module Vendor/Whole/Dec29/CentreDuality/SixTwists.lean ec8137b21b251ed1
+-- module Vendor/Whole/Dec29/CentreDuality/Duality.lean 1ab736d2b3f02102
+-- module Vendor/Whole/Dec29/CentreDuality/SixTwists.lean 6fdfeecc7ecf87a1
+-- module Vendor/Whole/Dec29/CentreDuality/SoftHard.lean 2d5f2b596d98c0c0
 -- module Vendor/Whole/Dec29/FabricDuality/Wegner.lean aa8698ba64b39a8f
 -- module Vendor/Whole/Dec29/FractalFabric/ClogLimit.lean 8e1c56c3476ef1a0
 -- module Vendor/Whole/Dec29/ThroatLattice/CodeDuality.lean d7f042093fd03eff
@@ -175,13 +179,20 @@
 'RH.CentreDuality.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CentreDuality.dualityAll' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CentreDuality.twisted_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CentreDuality.twistedZ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CentreDuality.sector_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CentreDuality.ze_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CentreDuality.flux_sector_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CentreDuality.twistedZ_seam' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.CentreDuality.fluxZ_twisted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YmChainJoins.seamZ_eq_twistedZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YmChainJoins.boxZ_eq_twistedZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YmChainJoins.fluxZ_eq_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ToricCode.twistedZ_eq_wordZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinObjects.kappa_eq_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinObjects.hard_eq_seven_times_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CentreDuality.zHard_le_zSoft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CentreDuality.twisted_hard_le_soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CentreDuality.witten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CentreDuality.witten_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinObjects.twistedZ_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinObjects.soft_iff_free_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ClogLimit.clog_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 9080 MB, largest Lean process 6000 MB, 5 s compiling, done
+memguard: lowest available 7212 MB, largest Lean process 6552 MB, 16 s compiling, done

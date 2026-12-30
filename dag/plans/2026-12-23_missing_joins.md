@@ -11617,3 +11617,55 @@ One moment pins the cusp norm to `[(ℓ + 1)(n − ℓ − 1)/(n − 1), 4ℓ]`,
 **What it teaches.** The question of the value at rest is the question of the strength at a cut. The sea carries one to the other and cannot answer either. It does say that `1/α` cannot be small if light goes on to high energies.
 
 **Triviality, and what it does not say.** `every_value` is `running_proved` for all `a`. It is a statement about these premises; others, with a corner or a point of rest at the cut, are not excluded. No value of `α` is derived.
+
+## 380. Hard twists weigh no more than soft ones, on average: `Z̄_hard ≤ Z̄_soft` for the SU(2) torus, and the cup square as an electric flux, 2026-12-29
+
+Tom: "Hard ≤ soft. Prove Z̄_hard ≤ Z̄_soft for the real SU(2) torus from dualityAll and S₄".
+`Vendor/Whole/Dec29/CentreDuality/SoftHard.lean`, `RH.CentreDuality`, 10 theorems printed in `Axioms.lean` beside the 11 of join 368
+(SixTwists rewired, below), all within the standard three, no `sorry`; `lake build` under `scripts/memguard.sh`; in `Vendor.lean`.
+Not checked by a second reader.
+
+**Found on the search, by the objects** (the cup-square formula, `Fin 6 → ZMod 2` under `Equiv.Perm (Fin 4)`, the counts 28, 35,
+36, the twisted partition function), all of disk with `.lake/ym_gap` and intake:
+- `RH.TwinObjects.kappa_eq_q`, `kappa_act`, `card_hard`, `card_soft`, `hard_eq_seven_times_four`, `label`
+  (`Dec25/TwinObjects/TwistForm.lean`): the cup square is ym_gap's 't Hooft form `κ`; 36 soft, 28 hard, four hard over each point of
+  the coarse plaquette's Fano plane.
+- `RH.TwinObjects.twistedZ_symm`, `twistedZ_pos`, `soft_iff_free_energy`, `zHard_tendsto` (`ExchangeFails.lean`).
+- `RH.ToricCode.exists_act_single` (`SheetHole.lean`): permutations of the axes decided over `Equiv.Perm (Fin 4)`, the method used
+  here for the orbits.
+- `RH.ToricCode.twistedZ_eq_wordZ` (`SheetHole.lean`) and `RH.YmChainJoins.seamZ_eq_twistedZ`, `boxZ_eq_twistedZ`, `fluxZ_eq_fourier`
+  (`Dec25/YmChainJoins/FluxFourier.lean`). These already had what join 368's SixTwists proved again as `twisted_weight`,
+  `twistedZ_zero`, `twistedZ_seam`, `fluxZ_twisted`, theirs at every `β`. SixTwists now starts from `twistedZ_eq_wordZ`, and the four
+  are deleted; the page cites FluxFourier's.
+- ym_gap, another pin, not in the build: `YangMills.JointFlux.joint_nonneg` with `SectorFourier.joint_fourier` and
+  `SectorTorus.brickSectorZ_xtwist`. This is the positivity of join 368 at `m_s = 0` on ym_gap's lattice, for any centre `ℤ/q`.
+- ym_gap again, same day's earlier joins: `Z2Poisson.poisson` is MacWilliams over `ℤ/2` for any matrix (join 344's
+  `RH.ThroatLattice.macwilliams`). `Z2Vacua.Zs_lower`, `Zs_upper` and `SectorCycles.sum_twisted` are Kramers–Wannier on the `ℤ/2`
+  torus over the 64 classes (join 344's `RH.FabricDuality.wegner`). `DiagonalBisector.selfDual_three` is the `ℤ₃` self-dual weight at
+  `K = (2/3) log(1 + √3)` (join 353's `potts_fixed` at `q = 3`). Joins 344 and 353 did not name them.
+- Not found anywhere: the orbits of `S₄` on the 64 classes, and `Z̄_hard ≤ Z̄_soft`. Seth's `SoftHardFarkas` is imported in his branch
+  and is not on disk.
+
+**Proved, with no hypothesis.**
+- `exists_act_orbRep`, `orbit_value`: the eleven orbits (the graphs on four vertices), each class carried to its representative by a
+  relabelling, decided; with `S4Symm`, `Z` is constant on them.
+- `fiber_zero`, `sum_cw_eq_cc`, `cert_nonneg`: eight of the 64 sums `Z_e[m_s, k] ≥ 0`, multipliers
+  `469, 126, 56, 21, 56, 392, 21, 119`, add up orbit by orbit to `112 ∑_soft Z − 140 ∑_hard Z`.
+- **`zHard_le_zSoft`**: `S4Symm Z`, `Duality Z`, `Z[0] > 0` give `Z̄_hard ≤ Z̄_soft`; nothing else is assumed. **`twisted_hard_le_soft`**:
+  the `SU(2)` torus, `L ≥ 2`, `β ≥ 0`.
+- `q_tw`: for fixed spatial twist the cup square is a character of the temporal one, `q(m_t, m_s) = m̃_s · m_t`, `m̃_s` read through
+  the complementary axes. **`witten`**: `∑_n (−1)^{q(n)} Z[n] = ∑_{m_s} Z_e[m_s, m̃_s]`; **`witten_nonneg`**: `≥ 0` on the torus.
+
+**What it teaches.**
+- The certificate came from the linear programme on the eleven orbit values: under the duality the maximum of `Z̄_hard − Z̄_soft` is
+  exactly `0`, attained where every class weighs the same.
+- The weight goes through the rows `k = m̃_s`, the sectors `witten` names: there the sign `(−1)^{k·m_t}` is the cup square itself.
+- Physics reading, not proved here: `(−1)^q` is what a 2π turn of `θ` puts on a class, and selecting `k = m̃_s` is the electric flux
+  shifted by the magnetic flux, Witten's effect.
+
+**Triviality.**
+- At `β = 0` every `Z[n] = 1` and `Z̄_hard = Z̄_soft = 1`, so the bound is attained.
+- Without `S₄` it fails: in one slicing the row `m_s = 0` is all soft, and the duality alone moves nothing across orbits.
+- At weak coupling `zHard_tendsto` sends `Z̄_hard → 0`, so the inequality is strict there.
+
+**What is open.** The six-dimensional positivity `DZ ≥ 0` that Tom's lock asks.

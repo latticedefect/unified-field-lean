@@ -15718,6 +15718,7 @@ import Vendor.Whole.Dec29.FabricDuality.Wegner
 import Vendor.Whole.Dec29.FabricDuality.Axioms
 import Vendor.Whole.Dec29.CentreDuality.Duality
 import Vendor.Whole.Dec29.CentreDuality.SixTwists
+import Vendor.Whole.Dec29.CentreDuality.SoftHard
 import Vendor.Whole.Dec29.CentreDuality.Axioms
 import Vendor.Whole.Dec29.ThroatLattice.Axioms
 import Vendor.Whole.Dec29.DimensionVelocity.Spread

@@ -7331,3 +7331,17 @@ squeeze is the count of closed walks on the `(ℓ + 1)`-regular tree, the one pl
 Tom: "prove the value at rest so it's not put in". Join 379, `RH.SpinSlip.SeaValue`, 8 theorems, standard axioms. All that was proved of light with Dirac's sea holds from every value at rest (`every_value`), so none follows (`no_value_follows`). The value at rest is the strength without the sea plus the sea's share at any cut (`rest_is_bare_and_sea`). If the field without the sea has no negative energy, `1/α` is at least that share (`sea_bound`): about `11` for the electron alone at Planck's energy.
 
 **What it says.** What is missing is a reason for the strength at the cut. By the tree's own test it has to be a corner or a point of rest.
+
+### 10.361 The 29th: hard ≤ soft, and the cup square as an electric flux
+
+Tom: "Hard ≤ soft. Prove Z̄_hard ≤ Z̄_soft for the real SU(2) torus from dualityAll and S₄". Join 380, `RH.CentreDuality.zHard_le_zSoft`,
+`twisted_hard_le_soft`, `witten`, `witten_nonneg`, standard axioms. Eight of the duality's 64 sums give `Z̄_hard ≤ Z̄_soft` over the
+eleven `S₄` orbits. The cup square, read in a row of fixed magnetic twist, is the electric flux `m̃_s`, so the sum of all 64 twists with
+the sign `(−1)^q` is a sum of electric sectors and is `≥ 0`.
+
+The search Tom asked for, by the objects, found the same things under other names:
+- FluxFourier already had three of SixTwists' theorems; they are deleted.
+- ym_gap has the `m_s = 0` duality on its lattice (`JointFlux.joint_nonneg`), MacWilliams over `ℤ/2` (`Z2Poisson.poisson`),
+  Kramers–Wannier over the 64 classes (`Z2Vacua`), and the `ℤ₃` self-dual weight (`DiagonalBisector.selfDual_three`).
+
+On the amplituhedron page: a paragraph in §"The duality of SU(2)".
