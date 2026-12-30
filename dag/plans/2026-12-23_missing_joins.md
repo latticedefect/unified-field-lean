@@ -11050,3 +11050,56 @@ proved here instead of ported.
 variance `1/N²` (`|tr g|²` averages to `1`), and the centre removes the first-order pull of the neighbours exactly, because the `N` centre phases add to
 nothing. So one plaquette moves a link by about `β/N`, not `β`: the more colours, the less one plaquette decides. The centre that carries 't Hooft flux is
 the same symmetry that makes strong coupling stronger for larger `N`.
+
+## 363. Loeffler's primes sample the one-plaquette law of SU(3) lattice gauge theory, on a named Sato–Tate statement, 2026-12-29
+
+Tom: "Wire the SU(3) Wilson law", "Like wilson_of_wave, on a named Sato–Tate statement for this form; conditional".
+`Vendor/Whole/Dec29/LoefflerSU3/{Statement, Wilson}.lean`, `RH.LoefflerSU3`, 14 theorems printed in `Axioms.lean`, all standard, no `sorry`;
+`lake build`; in `Vendor.lean`. Not checked by a second reader.
+
+**Read before building.**
+- `RH.GLnGalois.{tiltedMean_tendsto, wilson_of_satoTate, wilson_of_wave, principal_of_wave}` (`Dec29/GLnGalois/LatticeParameter.lean`).
+- `StatementsV3.sunHaar` (the Haar probability on SU(N)) and `trace_conj_SUN`.
+- `RH.TransferOperator.{plaq, continuous_plaq, plaq_conj}`, and `RH.HurwitzGauge.{PlaqWeight, wilson}`.
+- `RH.SU3Floor.{wilson3, uniformGap_su3, uniformGap_three_twentieths}`.
+- Not in the tree: a Weyl integration formula for SU(3). Mathlib has none, as `Dec14/HeckeGauge` notes. So the law is stated on the group,
+  not on the torus.
+
+**Named, not proved.**
+- `SatoTateSU3 C`: for every continuous class function `F` on SU(3), `Σ_{p ∈ S} F(g_p) p^{−σ} / Σ_{p ∈ S} p^{−σ} → ∫ F d(sunHaar 3)` as
+  `σ → 1⁺`. For Loeffler's form this is the Sato–Tate conjecture with group SU(3), which is open.
+- `LoefflerForm` (arXiv:0801.3176 §4.7). Its fields:
+  - the primes split in `ℚ(√−7)`;
+  - the eigenvalues `t_p = t_{p,1}`;
+  - classes `g_p ∈ SU(3)` with `tr g_p = t_p/p`;
+  - `t_2 = (−7 + √−259)/8`.
+
+  Classes in SU(3) amount to Ramanujan for the form plus its trivial central character. The second is Loeffler §2.2 in weight (3,3,0); he
+  checks the first at 2. The structure is inhabited, because a class with that trace exists: its roots lie on the unit circle, checked at
+  stdout in §356. Inhabitation is not shown in Lean.
+
+**Proved.**
+- `wilson_of_satoTate3`, `wilson_of_loeffler`: on `SatoTateSU3`, the prime average of `F(g_p)`, weighted by Wilson's
+  `e^{−β(1 − Re tr g_p/3)} p^{−σ}`, tends to `wilsonLaw3 β F = ∫ F e^{−β plaq} dU / ∫ e^{−β plaq} dU`. This holds for every continuous class
+  function and every `β ≥ 0`. The weight is `RH.HurwitzGauge.wilson 3`, the one whose four-dimensional theory has the uniform gap for
+  `β ≤ 3/20` (join 362).
+- `energy_of_loeffler`: the plaquette energy `⟨1 − Re tr U/3⟩_β` is the limit, over the split primes, of
+  `Σ_p (1 − Re(t_p/p)/3) e^{−β(1 − Re(t_p/p)/3)} p^{−σ} / Σ_p e^{−β(1 − Re(t_p/p)/3)} p^{−σ}`. Only Loeffler's Hecke eigenvalues enter
+  (`plaq_eq`, `primeSum_pos`).
+- At 2, from Loeffler's value alone, without Sato–Tate:
+  - `tr g_2 = (−7 + √−259)/16` (`trace_two`);
+  - `tr g_2⁻¹ = (−7 − √−259)/16`, Loeffler's `t_{2,2}/2` (`trace_inv_two`);
+  - `Im tr g_2 = √259/16 ≠ 0` (`trace_two_im`). So `g_2` is not conjugate to its inverse (`not_conj_inv_two`), and it lies in no `SO(3)` and
+    no principal SU(2);
+  - `plaq g_2 = 55/48` (`plaq_two`).
+
+**What it teaches.** For SU(2), the primes of a wave sample the one-link law. For SU(3) the waves reach only the principal SU(2). The law of
+SU(3) itself comes from a form whose group is SU(3), on the rank-3 genus that contains the Jacobian of Klein's quartic. At Loeffler's classes
+the SU(3) lattice weight is `e^{−β(1 − Re(t_p/p)/3)}`, a function of one Hecke eigenvalue. So, on Sato–Tate, the plaquette energy of SU(3)
+lattice gauge theory at every coupling is a ratio of two Dirichlet-type series in Loeffler's `t_p`.
+
+**Triviality.**
+- `SatoTateSU3` does not mention Wilson's weight, and `LoefflerForm` does not mention Haar measure.
+- The proof is a ratio of two limits, together with `∫ e^{−β plaq} > 0`. For `energy_of_loeffler` it adds the substitution
+  `plaq g_p = 1 − Re(t_p/p)/3` and the cancellation of the split-prime sum, which is positive since 2 splits.
+- It moves no range. It says nothing about the gap, and `SatoTateSU3` is open.

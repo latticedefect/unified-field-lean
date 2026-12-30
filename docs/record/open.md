@@ -134,7 +134,9 @@ large `η`.
   `SU(3)` itself needs a form on `GL_3` with full group. constantterm/gln classify (induced, adjoint, full) but construct none, and
   Feit's rank-12 genus over `ℤ[ω]` has only pieces of dimension 1, 2 and 4. Loeffler's weight-`(3,3)` form on the rank-3 genus over
   `ℚ(√−7)` is full. That genus has two classes, `O_E³` and the Jacobian of Klein's quartic, and the form's normalised Frobenius classes
-  lie in `SU(3)` (joins record §356). Open: their equidistribution (Sato–Tate) on `SU(3)`.
+  lie in `SU(3)` (joins record §356). Open: their equidistribution (Sato–Tate) on `SU(3)`. Stated as a named hypothesis, it makes
+  the classes sample the one-plaquette law of the `SU(3)` lattice theory, and the plaquette energy becomes a limit of the form's Hecke
+  eigenvalues (`RH.LoefflerSU3.wilson_of_loeffler`, `energy_of_loeffler`, join 363).
 - **Yang–Mills on a dynamical metric**: the statement in which the two targets are one. Untouched.
 - **The heat of the lattice and the thermodynamics of the holes.** Joined since 2026-12-25 by Gibbs's inequality on
   the lattice itself (`flipEntropy_le`). Open: that the evolved state is thermal, and any statement uniform in the

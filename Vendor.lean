@@ -15668,6 +15668,9 @@ import Vendor.Whole.Dec29.GLnGalois.Serre
 import Vendor.Whole.Dec29.GLnGalois.WaveParameter
 import Vendor.Whole.Dec29.GLnGalois.LatticeParameter
 import Vendor.Whole.Dec29.GLnGalois.Axioms
+import Vendor.Whole.Dec29.LoefflerSU3.Statement
+import Vendor.Whole.Dec29.LoefflerSU3.Wilson
+import Vendor.Whole.Dec29.LoefflerSU3.Axioms
 import Vendor.Whole.Dec29.JacobiThroat.JacobiThroat
 import Vendor.Whole.Dec29.JacobiThroat.Spectral
 import Vendor.Whole.Dec29.JacobiThroat.ThroatN

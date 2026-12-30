@@ -377,8 +377,11 @@ principal `SU(2)` (`principal_of_wave`). It rests on three named statements of t
 On the definite unitary group `U3` over `ℚ(√−7)` at level one there are two lattice classes: `O_E³`, and the lattice of the Jacobian of
 Klein's quartic, whose stabiliser `±PSL2(𝔽7)` holds the curve's 168 symmetries. Loeffler's weight-`(3,3)` eigenform there is neither
 induced nor self-dual up to a twist. Its normalised Frobenius class at a prime above 2 is an element of `SU(3)` with trace `(−7 + √−259)/16`,
-and every such class has determinant 1 (joins record §356). That these classes sample Haar measure on `SU(3)`, which would give the `SU(3)`
-one-link law in the same way, is not proved.
+and every such class has determinant 1 (joins record §356). That these classes sample Haar measure on `SU(3)`
+is not proved. Stated as a named hypothesis, it makes them sample the one-plaquette law of the tree's `SU(3)` lattice theory, the weight
+whose gap is proved for `β ≤ 3/20`. The plaquette energy `⟨1 − Re tr U/3⟩_β` is then the limit, over the split primes, of
+`Σ_p (1 − Re(t_p/p)/3) e^{−β(1 − Re(t_p/p)/3)} p^{−σ} / Σ_p e^{−β(1 − Re(t_p/p)/3)} p^{−σ}`, with `t_p` the form's Hecke eigenvalues
+(`RH.LoefflerSU3.wilson_of_loeffler`, `energy_of_loeffler`).
 
 ## A gauge theory in four dimensions whose plaquette weight is a Hecke step, with a mass gap
 
