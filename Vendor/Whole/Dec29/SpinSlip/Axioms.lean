@@ -6,6 +6,9 @@ import Vendor.Whole.Dec29.SpinSlip.SeaRunning
 import Vendor.Whole.Dec29.SpinSlip.SeaLimit
 import Vendor.Whole.Dec29.SpinSlip.SeaValue
 import Vendor.Whole.Dec29.SpinSlip.Corner
+import Vendor.Whole.Dec29.SpinSlip.CellCorner
+import Vendor.Whole.Dec29.SpinSlip.GravityPull
+import Vendor.Whole.Dec29.SpinSlip.AllSeas
 
 /-! The axioms of the spin's slip and light's torus past `g = 2` (`RH.SpinSlip`). -/
 
@@ -117,3 +120,51 @@ import Vendor.Whole.Dec29.SpinSlip.Corner
 #print axioms RH.SpinSlip.corner_strengths
 #print axioms RH.SpinSlip.same_corner
 #print axioms RH.SpinSlip.near_any
+#print axioms RH.SpinSlip.lay_eq
+#print axioms RH.SpinSlip.least_lay
+#print axioms RH.SpinSlip.least_wave
+#print axioms RH.SpinSlip.three_odd
+#print axioms RH.SpinSlip.least_waves
+#print axioms RH.SpinSlip.pair_whole
+#print axioms RH.SpinSlip.glued_eq
+#print axioms RH.SpinSlip.hold_eq
+#print axioms RH.SpinSlip.hold_length
+#print axioms RH.SpinSlip.hold_six
+#print axioms RH.SpinSlip.cos_small
+#print axioms RH.SpinSlip.glued_small
+#print axioms RH.SpinSlip.cell_strength
+#print axioms RH.SpinSlip.gluedSum_cont
+#print axioms RH.SpinSlip.glued_finite
+#print axioms RH.SpinSlip.corner_selects
+#print axioms RH.SpinSlip.cell_corner
+#print axioms RH.SpinSlip.cell_sparse
+#print axioms RH.SpinSlip.lift_deriv
+#print axioms RH.SpinSlip.lift_cont
+#print axioms RH.SpinSlip.want_cont
+#print axioms RH.SpinSlip.need_deriv
+#print axioms RH.SpinSlip.need_cont
+#print axioms RH.SpinSlip.need_zero
+#print axioms RH.SpinSlip.need_strict
+#print axioms RH.SpinSlip.held_law
+#print axioms RH.SpinSlip.held_only
+#print axioms RH.SpinSlip.fates
+#print axioms RH.SpinSlip.need_falls
+#print axioms RH.SpinSlip.need_finite
+#print axioms RH.SpinSlip.one_value
+#print axioms RH.SpinSlip.gravity_selects
+#print axioms RH.SpinSlip.no_pull
+#print axioms RH.SpinSlip.sharp_need
+#print axioms RH.SpinSlip.any_pull
+#print axioms RH.SpinSlip.seas_rest
+#print axioms RH.SpinSlip.seas_run
+#print axioms RH.SpinSlip.share_scale
+#print axioms RH.SpinSlip.lighter_more
+#print axioms RH.SpinSlip.share_pos
+#print axioms RH.SpinSlip.restIs_iff
+#print axioms RH.SpinSlip.seas_bound
+#print axioms RH.SpinSlip.more_seas
+#print axioms RH.SpinSlip.seas_count
+#print axioms RH.SpinSlip.arsinh_log
+#print axioms RH.SpinSlip.mass_counts
+#print axioms RH.SpinSlip.masses_differ
+#print axioms RH.SpinSlip.seas_every

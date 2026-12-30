@@ -1,0 +1,237 @@
+# job, lattice size, then: coupling b, E mean cosine, chi its spread, 1/e2_far and 1/alpha_far the strength seen from afar (glued: the common phase)
+## batch 3: jobs (name lat glue L b warm-up measured start [seed; else 3])
+d4glue 1 1 4 0.36 500 1500 0
+d4glueH 1 1 4 0.36 500 1500 1
+d4glue 1 1 4 0.38 500 1500 0
+d4glueH 1 1 4 0.38 500 1500 1
+d4glue 1 1 4 0.40 500 1500 0
+d4glueH 1 1 4 0.40 500 1500 1
+d4glue 1 1 4 0.42 500 1500 0
+d4glueH 1 1 4 0.42 500 1500 1
+d4glue 1 1 4 0.44 500 1500 0
+d4glueH 1 1 4 0.44 500 1500 1
+d4glue 1 1 4 0.46 500 1500 0
+d4glueH 1 1 4 0.46 500 1500 1
+d4glue 1 1 4 0.48 500 1500 0
+d4glueH 1 1 4 0.48 500 1500 1
+d4glue 1 1 4 0.50 500 1500 0
+d4glueH 1 1 4 0.50 500 1500 1
+d4glue 1 1 4 0.54 500 1500 0
+d4glueH 1 1 4 0.54 500 1500 1
+d4one 1 0 6 0.58 600 2400 0
+d4one 1 0 6 0.59 600 2400 0
+d4one 1 0 6 0.595 600 2400 0
+d4one 1 0 6 0.60 600 2400 0
+d4one 1 0 6 0.605 600 2400 0
+d4one 1 0 6 0.61 600 2400 0
+d4one 1 0 6 0.615 600 2400 0
+d4one 1 0 6 0.62 600 2400 0
+d4one 1 0 6 0.64 600 2400 0
+hypglue 0 1 6 0.62 800 1500 2
+hypglue 0 1 6 0.64 800 1500 2
+hypglue 0 1 6 0.65 800 1500 2
+hypglue 0 1 6 0.66 800 1500 2
+hypglue 0 1 6 0.67 800 1500 2
+hypglue 0 1 6 0.68 800 1500 2
+hypglue 0 1 6 0.70 800 1500 2
+hyp1 0 0 8 0.995 1000 3000 0
+hyp1 0 0 8 1.0 1000 3000 0
+hyp1 0 0 8 1.005 1000 3000 0
+hyp1 0 0 8 1.0075 1000 3000 0
+hyp1 0 0 8 1.01 1000 3000 0
+hyp1 0 0 8 1.015 1000 3000 0
+hyp1 0 0 8 1.03 1000 3000 0
+## results
+d4glue L4 0.36000 E 0.20738 chi 3.28 1/e2_far 0.0386 1/alpha_far 0.49
+d4glue L4 0.38000 E 0.22468 chi 3.49 1/e2_far 0.0079 1/alpha_far 0.10
+d4glue L4 0.40000 E 0.24274 chi 3.83 1/e2_far -0.0030 1/alpha_far -0.04
+d4glue L4 0.42000 E 0.26467 chi 4.61 1/e2_far -0.1078 1/alpha_far -1.35
+d4glue L4 0.44000 E 0.57636 chi 14.93 1/e2_far 5.2250 1/alpha_far 65.66
+d4glue L4 0.46000 E 0.62120 chi 7.58 1/e2_far 6.2774 1/alpha_far 78.88
+d4glue L4 0.48000 E 0.65238 chi 5.17 1/e2_far 7.0471 1/alpha_far 88.56
+d4glue L4 0.50000 E 0.67370 chi 4.23 1/e2_far 7.6961 1/alpha_far 96.71
+d4glue L4 0.54000 E 0.70984 chi 2.95 1/e2_far 8.8909 1/alpha_far 111.73
+d4glueH L4 0.36000 E 0.20749 chi 2.97 1/e2_far 0.0674 1/alpha_far 0.85
+d4glueH L4 0.38000 E 0.22386 chi 3.48 1/e2_far -0.0220 1/alpha_far -0.28
+d4glueH L4 0.40000 E 0.24235 chi 3.93 1/e2_far -0.0602 1/alpha_far -0.76
+d4glueH L4 0.42000 E 0.26331 chi 4.86 1/e2_far 0.0070 1/alpha_far 0.09
+d4glueH L4 0.44000 E 0.28808 chi 4.76 1/e2_far -0.0888 1/alpha_far -1.12
+d4glueH L4 0.46000 E 0.32339 chi 10.30 1/e2_far 0.0135 1/alpha_far 0.17
+d4glueH L4 0.48000 E 0.65194 chi 5.27 1/e2_far 7.0306 1/alpha_far 88.35
+d4glueH L4 0.50000 E 0.67550 chi 4.00 1/e2_far 7.7105 1/alpha_far 96.89
+d4glueH L4 0.54000 E 0.70405 chi 3.10 1/e2_far -47.2025 1/alpha_far -593.16
+d4one L6 0.58000 E 0.41232 chi 1.94 1/e2_far -0.0067 1/alpha_far -0.08
+d4one L6 0.59000 E 0.43172 chi 2.24 1/e2_far -0.0289 1/alpha_far -0.36
+d4one L6 0.59500 E 0.44550 chi 2.72 1/e2_far -0.0132 1/alpha_far -0.17
+d4one L6 0.60000 E 0.46144 chi 2.27 1/e2_far -0.0076 1/alpha_far -0.10
+d4one L6 0.60500 E 0.47667 chi 7.04 1/e2_far 0.0075 1/alpha_far 0.09
+d4one L6 0.61000 E 0.55375 chi 27.12 1/e2_far 0.3255 1/alpha_far 4.09
+d4one L6 0.61500 E 0.59238 chi 3.37 1/e2_far 0.5299 1/alpha_far 6.66
+d4one L6 0.62000 E 0.60566 chi 1.85 1/e2_far 0.5931 1/alpha_far 7.45
+d4one L6 0.64000 E 0.63723 chi 1.29 1/e2_far 0.7050 1/alpha_far 8.86
+hyp1 L8 0.99500 E 0.57223 chi 1.70 1/e2_far 0.0251 1/alpha_far 0.32
+hyp1 L8 1.00000 E 0.58379 chi 2.78 1/e2_far 0.0008 1/alpha_far 0.01
+hyp1 L8 1.00500 E 0.59625 chi 3.15 1/e2_far -0.0002 1/alpha_far -0.00
+hyp1 L8 1.00750 E 0.61519 chi 8.03 1/e2_far 0.0644 1/alpha_far 0.81
+hyp1 L8 1.01000 E 0.65512 chi 1.49 1/e2_far 0.4706 1/alpha_far 5.91
+hyp1 L8 1.01500 E 0.66299 chi 0.94 1/e2_far 0.5011 1/alpha_far 6.30
+hyp1 L8 1.03000 E 0.67637 chi 0.75 1/e2_far 0.5646 1/alpha_far 7.10
+hypglue L6 0.62000 E 0.33615 chi 2.82 1/e2_far 0.0533 1/alpha_far 0.67
+hypglue L6 0.64000 E 0.35049 chi 3.27 1/e2_far -0.1153 1/alpha_far -1.45
+hypglue L6 0.65000 E 0.35800 chi 3.38 1/e2_far -0.0233 1/alpha_far -0.29
+hypglue L6 0.66000 E 0.36569 chi 2.89 1/e2_far 0.0251 1/alpha_far 0.32
+hypglue L6 0.67000 E 0.37322 chi 3.31 1/e2_far -0.0112 1/alpha_far -0.14
+hypglue L6 0.68000 E 0.38294 chi 3.53 1/e2_far -0.0024 1/alpha_far -0.03
+hypglue L6 0.70000 E 0.39992 chi 4.00 1/e2_far 0.0091 1/alpha_far 0.11
+## batch 4: jobs (name lat glue L b warm-up measured start [seed; else 5])
+A_d4glue_half 1 1 6 0.440 1200 1200 2
+A_d4glue_half 1 1 6 0.445 1200 1200 2
+A_d4glue_half 1 1 6 0.450 1200 1200 2
+A_d4glue_half 1 1 6 0.455 1200 1200 2
+A_d4glue_half 1 1 6 0.460 1200 1200 2
+A_d4glue_half 1 1 6 0.465 1200 1200 2
+B_d4glue_cold 1 1 6 0.435 500 2000 0
+B_d4glue_cold 1 1 6 0.440 500 2000 0
+B_d4glue_cold 1 1 6 0.445 500 2000 0
+B_d4glue_cold 1 1 6 0.450 500 2000 0
+B_d4glue_cold 1 1 6 0.455 500 2000 0
+B_d4glue_cold 1 1 6 0.460 500 2000 0
+C_hypglue_half 0 1 6 0.70 1500 1500 2
+C_hypglue_half 0 1 6 0.72 1500 1500 2
+C_hypglue_half 0 1 6 0.74 1500 1500 2
+C_hypglue_half 0 1 6 0.76 1500 1500 2
+C_hypglue_half 0 1 6 0.78 1500 1500 2
+D_hypglue_cold 0 1 6 0.72 500 3000 0
+D_hypglue_cold 0 1 6 0.74 500 3000 0
+D_hypglue_cold 0 1 6 0.76 500 3000 0
+D_hypglue_cold 0 1 6 0.78 500 3000 0
+## results
+A_d4glue_half L6 0.44000 E 0.28921 chi 5.65 1/e2_far 0.0259 1/alpha_far 0.33
+A_d4glue_half L6 0.44500 E 0.29642 chi 5.33 1/e2_far -0.0697 1/alpha_far -0.88
+A_d4glue_half L6 0.45000 E 0.30423 chi 6.83 1/e2_far 0.0703 1/alpha_far 0.88
+A_d4glue_half L6 0.45500 E 0.31222 chi 6.34 1/e2_far 0.0244 1/alpha_far 0.31
+A_d4glue_half L6 0.46000 E 0.32121 chi 7.92 1/e2_far 0.1050 1/alpha_far 1.32
+A_d4glue_half L6 0.46500 E 0.62960 chi 6.35 1/e2_far 6.4538 1/alpha_far 81.10
+B_d4glue_cold L6 0.43500 E 0.28232 chi 5.42 1/e2_far 0.0752 1/alpha_far 0.94
+B_d4glue_cold L6 0.44000 E 0.56515 chi 28.73 1/e2_far 4.9488 1/alpha_far 62.19
+B_d4glue_cold L6 0.44500 E 0.58761 chi 12.20 1/e2_far 5.4632 1/alpha_far 68.65
+B_d4glue_cold L6 0.45000 E 0.60127 chi 8.57 1/e2_far 5.7971 1/alpha_far 72.85
+B_d4glue_cold L6 0.45500 E 0.61245 chi 8.72 1/e2_far 6.0433 1/alpha_far 75.94
+B_d4glue_cold L6 0.46000 E 0.62092 chi 8.44 1/e2_far 6.2500 1/alpha_far 78.54
+C_hypglue_half L6 0.70000 E 0.40085 chi 3.86 1/e2_far -0.0077 1/alpha_far -0.10
+C_hypglue_half L6 0.72000 E 0.42417 chi 6.09 1/e2_far 0.0702 1/alpha_far 0.88
+C_hypglue_half L6 0.74000 E 0.67283 chi 2.75 1/e2_far 5.4565 1/alpha_far 68.57
+C_hypglue_half L6 0.76000 E 0.68888 chi 2.48 1/e2_far 5.8185 1/alpha_far 73.12
+C_hypglue_half L6 0.78000 E 0.70314 chi 2.54 1/e2_far 6.1898 1/alpha_far 77.78
+D_hypglue_cold L6 0.72000 E 0.65585 chi 4.59 1/e2_far 5.0351 1/alpha_far 63.27
+D_hypglue_cold L6 0.74000 E 0.67430 chi 3.32 1/e2_far 5.4723 1/alpha_far 68.77
+D_hypglue_cold L6 0.76000 E 0.68953 chi 2.53 1/e2_far 5.8479 1/alpha_far 73.49
+D_hypglue_cold L6 0.78000 E 0.70169 chi 2.50 1/e2_far 6.1589 1/alpha_far 77.40
+## batch 5: jobs (name lat glue L b warm-up measured start [seed; else 5])
+E_d4glue_half_s11 1 1 6 0.456 1500 500 2 11
+E_d4glue_half_s11 1 1 6 0.459 1500 500 2 11
+E_d4glue_half_s11 1 1 6 0.462 1500 500 2 11
+E_d4glue_half_s11 1 1 6 0.465 1500 500 2 11
+E_d4glue_half_s11 1 1 6 0.468 1500 500 2 11
+E_d4glue_half_s12 1 1 6 0.456 1500 500 2 12
+E_d4glue_half_s12 1 1 6 0.459 1500 500 2 12
+E_d4glue_half_s12 1 1 6 0.462 1500 500 2 12
+E_d4glue_half_s12 1 1 6 0.465 1500 500 2 12
+E_d4glue_half_s12 1 1 6 0.468 1500 500 2 12
+E_d4glue_half_s13 1 1 6 0.456 1500 500 2 13
+E_d4glue_half_s13 1 1 6 0.459 1500 500 2 13
+E_d4glue_half_s13 1 1 6 0.462 1500 500 2 13
+E_d4glue_half_s13 1 1 6 0.465 1500 500 2 13
+E_d4glue_half_s13 1 1 6 0.468 1500 500 2 13
+F_d4glue_half_L8 1 1 8 0.458 1300 300 2 21
+F_d4glue_half_L8 1 1 8 0.462 1300 300 2 21
+F_d4glue_half_L8 1 1 8 0.466 1300 300 2 21
+F_d4glue_half_L8 1 1 8 0.470 1300 300 2 21
+G_d4glue_cold_L8 1 1 8 0.462 300 900 0 22
+G_d4glue_cold_L8 1 1 8 0.466 300 900 0 22
+H_hypglue_half_L8 0 1 8 0.725 1800 700 2 23
+H_hypglue_half_L8 0 1 8 0.73 1800 700 2 23
+H_hypglue_half_L8 0 1 8 0.735 1800 700 2 23
+I_d4one_cold_L8 1 0 8 0.609 800 2200 0 24
+I_d4one_cold_L8 1 0 8 0.612 800 2200 0 24
+I_d4one_cold_L8 1 0 8 0.616 800 2200 0 24
+J_d4one_half_L8 1 0 8 0.603 1500 1000 2 25
+J_d4one_half_L8 1 0 8 0.606 1500 1000 2 25
+J_d4one_half_L8 1 0 8 0.609 1500 1000 2 25
+J_d4one_half_L8 1 0 8 0.612 1500 1000 2 25
+## results
+E_d4glue_half_s11 L6 0.45600 E 0.31557 chi 4.79 1/e2_far -0.1816 1/alpha_far -2.28
+E_d4glue_half_s11 L6 0.45900 E 0.31982 chi 6.63 1/e2_far 0.0281 1/alpha_far 0.35
+E_d4glue_half_s11 L6 0.46200 E 0.32703 chi 6.29 1/e2_far -0.0688 1/alpha_far -0.86
+E_d4glue_half_s11 L6 0.46500 E 0.63006 chi 5.94 1/e2_far 6.4579 1/alpha_far 81.15
+E_d4glue_half_s11 L6 0.46800 E 0.63457 chi 6.11 1/e2_far 6.6153 1/alpha_far 83.13
+E_d4glue_half_s12 L6 0.45600 E 0.31576 chi 8.72 1/e2_far 0.0459 1/alpha_far 0.58
+E_d4glue_half_s12 L6 0.45900 E 0.32067 chi 9.05 1/e2_far 0.1123 1/alpha_far 1.41
+E_d4glue_half_s12 L6 0.46200 E 0.32833 chi 9.31 1/e2_far 0.0947 1/alpha_far 1.19
+E_d4glue_half_s12 L6 0.46500 E 0.62940 chi 5.61 1/e2_far 6.4662 1/alpha_far 81.26
+E_d4glue_half_s12 L6 0.46800 E 0.63450 chi 6.18 1/e2_far 6.5957 1/alpha_far 82.88
+E_d4glue_half_s13 L6 0.45600 E 0.31445 chi 6.84 1/e2_far -0.0810 1/alpha_far -1.02
+E_d4glue_half_s13 L6 0.45900 E 0.31930 chi 6.53 1/e2_far -0.0300 1/alpha_far -0.38
+E_d4glue_half_s13 L6 0.46200 E 0.32747 chi 9.11 1/e2_far 0.1192 1/alpha_far 1.50
+E_d4glue_half_s13 L6 0.46500 E 0.62654 chi 5.94 1/e2_far -23.4016 1/alpha_far -294.07
+E_d4glue_half_s13 L6 0.46800 E 0.63483 chi 5.68 1/e2_far 6.5611 1/alpha_far 82.45
+F_d4glue_half_L8 L8 0.45800 E 0.31673 chi 4.60 1/e2_far -0.0191 1/alpha_far -0.24
+F_d4glue_half_L8 L8 0.46200 E 0.59426 chi 398.34 1/e2_far -4.0089 1/alpha_far -50.38
+F_d4glue_half_L8 L8 0.46600 E 0.63101 chi 6.86 1/e2_far 6.5093 1/alpha_far 81.80
+F_d4glue_half_L8 L8 0.47000 E 0.63652 chi 5.16 1/e2_far 6.6240 1/alpha_far 83.24
+G_d4glue_cold_L8 L8 0.46200 E 0.62478 chi 5.42 1/e2_far 6.3501 1/alpha_far 79.80
+G_d4glue_cold_L8 L8 0.46600 E 0.63149 chi 5.30 1/e2_far 6.4949 1/alpha_far 81.62
+H_hypglue_half_L8 L8 0.72500 E 0.43005 chi 6.06 1/e2_far -0.3114 1/alpha_far -3.91
+H_hypglue_half_L8 L8 0.73000 E 0.43673 chi 5.90 1/e2_far 0.0971 1/alpha_far 1.22
+H_hypglue_half_L8 L8 0.73500 E 0.66825 chi 3.87 1/e2_far 5.3034 1/alpha_far 66.64
+I_d4one_cold_L8 L8 0.60900 E 0.49718 chi 8.90 1/e2_far 0.0049 1/alpha_far 0.06
+I_d4one_cold_L8 L8 0.61200 E 0.58250 chi 3.60 1/e2_far 0.4903 1/alpha_far 6.16
+I_d4one_cold_L8 L8 0.61600 E 0.59548 chi 2.30 1/e2_far 0.5574 1/alpha_far 7.00
+J_d4one_half_L8 L8 0.60300 E 0.46775 chi 2.75 1/e2_far -0.0161 1/alpha_far -0.20
+J_d4one_half_L8 L8 0.60600 E 0.48529 chi 6.95 1/e2_far -0.0011 1/alpha_far -0.01
+J_d4one_half_L8 L8 0.60900 E 0.49726 chi 6.69 1/e2_far -0.0001 1/alpha_far -0.00
+J_d4one_half_L8 L8 0.61200 E 0.51487 chi 7.24 1/e2_far -0.0103 1/alpha_far -0.13
+## batch 6: jobs (name lat glue L b warm-up measured start [seed; else 5])
+K_d4glue_half_L8_s31 1 1 8 0.456 1700 200 2 31
+K_d4glue_half_L8_s31 1 1 8 0.459 1700 200 2 31
+K_d4glue_half_L8_s31 1 1 8 0.462 1700 200 2 31
+K_d4glue_half_L8_s32 1 1 8 0.456 1700 200 2 32
+K_d4glue_half_L8_s32 1 1 8 0.459 1700 200 2 32
+K_d4glue_half_L8_s32 1 1 8 0.462 1700 200 2 32
+K_d4glue_half_L8_s33 1 1 8 0.456 1700 200 2 33
+K_d4glue_half_L8_s33 1 1 8 0.459 1700 200 2 33
+K_d4glue_half_L8_s33 1 1 8 0.462 1700 200 2 33
+L_d4glue_cold_L8 1 1 8 0.461 300 1300 0 34
+L_d4glue_cold_L8 1 1 8 0.459 300 1300 0 35
+## results
+K_d4glue_half_L8_s31 L8 0.45600 E 0.31242 chi 4.70 1/e2_far 0.0233 1/alpha_far 0.29
+K_d4glue_half_L8_s31 L8 0.45900 E 0.31981 chi 5.68 1/e2_far 0.0106 1/alpha_far 0.13
+K_d4glue_half_L8_s31 L8 0.46200 E 0.53778 chi 20.03 1/e2_far 3.1042 1/alpha_far 39.01
+K_d4glue_half_L8_s32 L8 0.45600 E 0.31385 chi 4.52 1/e2_far 0.1198 1/alpha_far 1.51
+K_d4glue_half_L8_s32 L8 0.45900 E 0.32097 chi 5.24 1/e2_far -0.2556 1/alpha_far -3.21
+K_d4glue_half_L8_s32 L8 0.46200 E 0.50710 chi 29.39 1/e2_far 1.4473 1/alpha_far 18.19
+K_d4glue_half_L8_s33 L8 0.45600 E 0.31500 chi 4.97 1/e2_far 0.1194 1/alpha_far 1.50
+K_d4glue_half_L8_s33 L8 0.45900 E 0.31943 chi 5.30 1/e2_far 0.1562 1/alpha_far 1.96
+K_d4glue_half_L8_s33 L8 0.46200 E 0.59571 chi 64.68 1/e2_far 0.5219 1/alpha_far 6.56
+L_d4glue_cold_L8 L8 0.45900 E 0.61949 chi 6.78 1/e2_far 6.2166 1/alpha_far 78.12
+L_d4glue_cold_L8 L8 0.46100 E 0.62322 chi 4.74 1/e2_far 6.2847 1/alpha_far 78.98
+## batch 7: jobs (name lat glue L b warm-up measured start [seed; else 5])
+M_d4glue_half_L8_s41 1 1 8 0.459 3000 300 2 41
+M_d4glue_half_L8_s41 1 1 8 0.4605 3000 300 2 41
+M_d4glue_half_L8_s41 1 1 8 0.462 3000 300 2 41
+M_d4glue_half_L8_s42 1 1 8 0.459 3000 300 2 42
+M_d4glue_half_L8_s42 1 1 8 0.4605 3000 300 2 42
+M_d4glue_half_L8_s42 1 1 8 0.462 3000 300 2 42
+M_d4glue_half_L8_s43 1 1 8 0.459 3000 300 2 43
+M_d4glue_half_L8_s43 1 1 8 0.4605 3000 300 2 43
+M_d4glue_half_L8_s43 1 1 8 0.462 3000 300 2 43
+## results
+M_d4glue_half_L8_s41 L8 0.45900 E 0.32041 chi 8.62 1/e2_far 0.0614 1/alpha_far 0.77
+M_d4glue_half_L8_s41 L8 0.46050 E 0.32372 chi 9.29 1/e2_far -0.0302 1/alpha_far -0.38
+M_d4glue_half_L8_s41 L8 0.46200 E 0.62519 chi 4.15 1/e2_far -23.1880 1/alpha_far -291.39
+M_d4glue_half_L8_s42 L8 0.45900 E 0.31946 chi 9.21 1/e2_far -0.2181 1/alpha_far -2.74
+M_d4glue_half_L8_s42 L8 0.46050 E 0.32244 chi 4.09 1/e2_far 0.1928 1/alpha_far 2.42
+M_d4glue_half_L8_s42 L8 0.46200 E 0.62465 chi 5.05 1/e2_far 6.3251 1/alpha_far 79.48
+M_d4glue_half_L8_s43 L8 0.45900 E 0.32059 chi 8.73 1/e2_far 0.1507 1/alpha_far 1.89
+M_d4glue_half_L8_s43 L8 0.46050 E 0.44127 chi 42.62 1/e2_far 1.1593 1/alpha_far 14.57
+M_d4glue_half_L8_s43 L8 0.46200 E 0.62465 chi 7.78 1/e2_far 6.3106 1/alpha_far 79.30

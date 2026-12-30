@@ -4,7 +4,10 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle
 import Vendor.Whole.Dec26.ScratchAlpha.Selects
 
 /-!
-# A corner of light's lattice selects a strength only for each unit of charge
+# A corner of a bare lattice of light selects a strength only for each unit of charge
+
+**Read with `CellCorner.lean`, which corrects what was first concluded here.** This file is about light alone on any lattice. The tree has a corner of its own, the cell at rest (`rest_selected`, `hard_six`, `Dec26/JitterbugPhase/ThreeCopies.lean`), which was not looked at when this was written; Tom, 2026-12-29: "we have the corner please look serach". On the
+tree's cells the unit of charge and the count of the copies are given, the freedom of `near_any` is not there, and a corner selects one strength (`cell_corner`).
 
 **Status: speculative and exploratory** as far as `α` goes (Tom, 2026-12-29, on all the `α` work). The theorems are proved mathematics.
 
@@ -21,7 +24,7 @@ Tom, 2026-12-29: "Phases meeting", "Test whether light's lattice has a corner th
 * **`corner_strengths`**: so one corner `βc` gives the strengths `n² βc`, all of them different.
 * **`near_any`**: and if the electron has `k` units of the lattice's charge, `1/α` at the corner is `4π (n/k)² βc`; with whole `n` and `k` that comes as near to any positive number as one likes.
 
-**What it teaches.** The corner fixes the strength of one unit of charge. It does not say which charge is one unit, and that is the same question again.
+**What it teaches.** On a bare lattice the corner fixes the strength of one unit of charge, and does not say which charge is one unit. That has to come from what the lattice is made of, and the tree's cells do give it (`least_waves` in `CellCorner.lean`).
 
 **In numbers, outside Lean.** With `n = k = 1` the corner has `1/α = 4π · 1.0111 = 12.7` for the lattice's own strength, and about `5` as it is seen from afar (`α = 0.20 ± 0.015`, measured on the lattice, as Bennett and Nielsen quote it). What is needed at Planck's energy is about `105` (`Selects.lean`: one loop, the known particles). Light is far inside its free phase, not at the corner. `n = 2` gives `51`, `n = 3` gives `114`.
 Bennett and Nielsen (arXiv:hep-ph/9607278) get near `137` with several copies of light and other groups; the number of copies is what replaces `n/k` there.
