@@ -364,4 +364,3 @@
 'RH.PlaneJoins.spin_vertex_myersPerry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ColourStack.hole_is_four_crystals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ColourStack.leech_sees_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7836 MB, largest Lean process 9846 MB, 73 s compiling, done
