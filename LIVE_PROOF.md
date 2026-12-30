@@ -1362,3 +1362,14 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   about 56,800 theorems were not on it, and it had no edge into the ports, so `RH.generalized_riemann_hypothesis` was drawn as resting on nothing. The full
   generator walked Mathlib once for every door, so nobody ran it. `scripts/graph_update.py` reads only what is new and takes reachability from the edges (the same answer as the full
   run on all 23,800 rows of that day). The summaries of this page and of `dag/STATE.md` were three days behind their own tables; fifteen folders had no row in STATE §5.
+
+- **YM, the 4D Dirac spinor sheet, worked out** (Tom: "have we connected the dirac spinor to any of this", "the dirac 4d spinor", "Yes, work it out"; on paper, no Lean).
+  NEGATIVE as a route to the gap. In the tree's chiral basis (`RH.DiracTwistor.dirac_iff`: the first two components one hand, the last two the other) the tensor bilinear
+  `ψ†σ_μνψ` is `η^a_μν n_L^a + η̄^a_μν n_R^a` ('t Hooft's symbols): the six plaquette planes split 3 + 3, the self-dual ones carry the Hopf rotor of the left hand and the
+  anti-self-dual ones that of the right, and both phases drop out, as in `RH.DiracTwistor.hopf`. *Glued on sites* through it, the model is two O(3) models on `ℤ⁴`. In 2D
+  each has the gap at every coupling (`RH.RotorGap.rotorGap2D`, `spinor_sheet_gap`); in four dimensions an O(3) model orders at weak coupling with massless spin waves
+  (Fröhlich, Simon and Spencer's infrared bound, 1976; not in the tree), so there is no gap. The 2D gap came from the dimension, where the sigma model's coupling has no
+  dimension and runs. *Glued on links*, a Dirac spinor with unit hands is `(U_L, U_R) ∈ SU(2) × SU(2) = Spin(4)`, the bilinear is Wilson's plaquette in each hand, and the
+  model is two SU(2) Wilson theories; the mass term `Re tr(U_L U_R†)` joins the hands and at large mass leaves one SU(2) theory at `2β`: the same open link. *As matter*
+  (`RH.DefectClimb.QuarkPair`, Wilson's lattice Dirac operator on the tree's links) it screens, and in the chiral limit gives massless pions: it is the matter test of
+  `dag/YM_MAP.md`, not a route. What carries over from 2D is the analogy itself: the 2D O(3) model is the counterpart of 4D Yang–Mills, not of a 4D spin model.
