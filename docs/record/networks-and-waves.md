@@ -321,7 +321,13 @@ and in vertical strips of `s` (`cusp_bound`). The truncated series have the Maas
 real part above `½` and positive imaginary part (`RH.WaveSystem.TrackC2.inner_truncEis`), so the Maass–Selberg inequality on the line holds with no hypothesis
 (`ms_line_nonneg`), and the scattering function obeys `|φ(s)| ≤ 1 + (2 Re s − 1)/|Im s|` for `Re s > ½`, `Im s ≠ 0` (`RH.WaveSystem.norm_phi_le`).
 
-Open: the point `s = ½`, the Eisenstein transform, and Lax and Phillips' wave group on this surface.
+`E*` is continuous in `z` and `s` together off `s = 0, 1`, so the equation holds for it at every `s ≠ 0, 1` (`RH.WaveSystem.continuousOn_eisStar_all`,
+`lap1_eisStar_all`). At the centre `ΔE*(·, ½) = ¼ E*(·, ½)`, and the constant term is `√y (log y + 2Λ₀(1) − 2)`, where the two waves `y^s` and `y^{1−s}` become one
+(`lap1_eisStar_half`, `integral_eisStar_half`). For profiles `g`, `h`, smooth with compact support in `log y`, the contour form of their pseudo-Eisenstein series on
+`Re s = σ > 1` equals `(3/π) ĥ_h(1) conj ĥ_g(1)` plus `1/4π` times the integral of their transforms on the critical line (`RH.WaveSystem.TrackD2.ipLine_eq`), and for
+`g = h` it is real and not negative (`ipLine_self`).
+
+Open: that this form is the inner product on the surface; the completeness of the transform; and Lax and Phillips' wave group there.
 
 ## Classical theorems first proved in Lean here
 
