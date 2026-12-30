@@ -946,6 +946,10 @@ makes `2h/(3√5)`, half the gap on the 15 classes with the motion (`ricci_mass`
 keeps the old chiralities; the weighted step has a pair of its own, and for those there is none (`mass_is_angle`, `own_hands`). The flow commutes with Frobenius, so it puts
 nothing into the steps to the even waves (`flow_mass`, `kept_no_crossing`).
 
+Can the flow turn the chiralities of the motion as well? Not by weights: whatever weights it puts on the bonds between the cells of the face-centred lattice, the massless hop
+without Wilson's term keeps the old pair and no other (`weights_keep_hands`), and the mass is a gap on the whole lattice, `H² = H₀² + m²` (`lattice_gap`). What stays put in
+is that `γ⁵` is matched to the golden `Z` before the flow and not again after it; a second match would take the mass away.
+
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
 ## Classical theorems first proved in Lean here
