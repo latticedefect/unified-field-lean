@@ -8517,3 +8517,11 @@ Tom: "two spinning fibers vortex and ricci flow". Join 546 (`RH.FibreGinibre`, 2
 **What it says.** Split SU(2) into its two linked Hopf circles: a plaquette conditioned on the base is an abelian system with two negative couplings, frustrated on its own (`re_trace_plaq`, `no_ferro_shift`); no twist, base average or Ricci flow repairs it.
 
 **What it teaches.** The obstruction to Ginibre for SU(2) is the centre itself, `j² = −1`, reached by going twice along the other fibre: the twist and the frustration are one element.
+
+### 10.509 The 30th: the icosians and ABC stacking
+
+Tom: "what about icosin and the abc", "prove it". Join 547 (`RH.TwinLink`, 28 theorems, standard axioms).
+
+**What it says.** E8's three-fold screw is Eisenstein: `(1 − C¹⁰)(1 − C²⁰) = 3`, `|det(1 − C¹⁰)| = 81`, and `C²⁰` is right multiplication by the colour lattice's `ζ₃` (`screw_norm`, `screw_det`, `screw_zeta3`). Its unit `ω = ½(1 + i + j + k)` turns the pure quaternions about `(1, 1, 1)` (`omega_axis`). Along that axis the close packing stacks `B A C`, and the icosahedron, the twelve frames, stacks `B C B C` at heights `±φ², ±φ⁻¹` with every vertex at `E₆ = 256 √5 h`; the other golden stage has `E₆ = −256 √5 h` (`cubocta_stack`, `golden_stack`, `mirror_stack`, `frames_stack`, `icosian_stack_chain`).
+
+**What it teaches.** The twin chain's stacking and the icosians' stacking are one axis, the axis of `ω`; the icosahedron's stacking is a twist, and its hand is the sign of `√5`.

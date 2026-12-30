@@ -15090,3 +15090,27 @@ Tom: "we should have that naviar stokes two spinning fibers vortex and ricci flo
 **What it teaches.** Conditioning SU(2) on the Hopf base leaves an abelian system, as the pointer said, but every plaquette is frustrated on its own, and the frustrating sign is `j² = −1`: the centre, the element the twist inserts. The ℤ₂ glass of the other decomposition and this sign are one object: the centre reached by squaring a point of the linked fibre, the same non-commutativity as the curvature bracket in `four_point`. The Ricci flow of S³ only rescales the radii and cannot remove it.
 
 **Left.** The SU(2) Ginibre inequality; U(1) Ginibre in Lean for the aligned sector (not in any folder).
+
+## 547. The icosians and ABC stacking: E8's three-fold screw is Eisenstein, its unit points along `(1, 1, 1)`, and the twelve frames stack `B C B C` there with one twist, 2026-12-30
+
+Tom: "what about icosin and the abc", "prove it". Lean: `Vendor/Whole/Dec30/TwinLink/{ScrewStack, FrameStack, IcosianStack}.lean` (`RH.TwinLink`, 28 theorems, 12 with `#print axioms` in `Axioms.lean`, standard axioms, no `sorry`).
+
+**What was there**, used by name. E8Fold: `coxE8_pow_thirty_vendored`, `c10_sum_vendored`, `c10_no_fixed_vendored`. Join 528: `stack_readings` (`C¹⁰ = x ↦ x ω⁴`), `twin_stack`, `LayerA`, `LayerB`, `LayerC`. Join 470: `omega6_sq`, `ico_eq_foldHom`, `R` and its four coordinates. Dec27 `SeedShell`: `stretch`, `vertex_contact`, `gold`, `gold_cm`, `axisOf`, `fifths`. Dec25: `RH.ColourStack.steps`, `height`, `twelve_neighbours` (the contacts `3 + 6 + 3` along `(1, 1, 1)`); `RH.AbcStacking.hand`, `factor`, `factor_cube` (`F³ = ⟨−E₆/512, −(3√3/2) h⟩`), `RH.HalphenFlow.e6`. Dec24: `RH.ColourLattice.eisEmbed`, `eisEmbed_z` (`ζ₃ ↦ ½(−1 + i + j + k)`).
+
+**What is here.**
+- **`screw_norm`**, **`screw_det`**: `(1 − C¹⁰)(1 − C²⁰) = 3` in both orders and `|det(1 − C¹⁰)| = 81 = 3⁴`, through `eis_norm` (any ring, `x + y = −1`, `xy = yx = 1`) and `eis_det` (any `8 × 8` integer matrix with `M³⁰ = 1`, `M¹⁰ + M²⁰ = −1`). With `c10_no_fixed_vendored`, E8 is a `ℤ[ω]`-module without torsion, of rank 4.
+- **`screw_icosian`**: on the icosians `1 − C¹⁰ = x ↦ x(1 + ω)`, `ω⁴ = −ω`, `|1 + ω|² = 3`.
+- **`omega_axis`**: `ω = ½(1 + i + j + k)`, and for a pure quaternion `q`, `ω q ω̄ = q_k i + q_i j + q_j k`: the third of a turn about `(1, 1, 1)`. `omega_sq_value`: `ω² = ½(−1 + i + j + k)`.
+- **`screw_zeta3`**: `C²⁰ = x ↦ x ζ₃` and `C¹⁰ = x ↦ x ζ₃²`, with `ζ₃ = eisEmbed (z K)` for every `K = ℚ(ζ₃)`.
+- **`cubocta_stack`**: the close packing along `(1, 1, 1)`: three contacts at height `2` with `E₆ = 512` (`B`), the hexagon at `0` with `E₆ = 0` (`A`), its two triangles of hand `±2`, three at `−2` with `E₆ = −512` (`C`); the triangles carry no hand.
+- **`golden_stack`**: at `t = φ` the twelve are three each at heights `φ², φ⁻¹, −φ⁻¹, −φ²` (hands `1, −φ³, φ³, −1`), the hexagon's `h = −2` triangle going up; `E₆` alternates `+ − + −` down the axis (`B C B C`), and every vertex has `E₆ = 256 √5 h`.
+- **`mirror_stack`**: at `t = φ⁻¹` the heights are `φ, φ⁻², −φ⁻², −φ`, the `h = +2` triangle goes up, and every vertex has `E₆ = −256 √5 h`.
+- **`twist_factor`**: the stacking factors of all twelve cube onto one line, `F³ = h (−√5 − 3√3 i)/2` at `φ` and `F³ = h (√5 − 3√3 i)/2` at `φ⁻¹`, mirror images.
+- **`frames_stack`**: the twelve frames' axes `axisOf z` lie in the four layers, with `E₆ = 256 √5 h`.
+- **`icosian_stack_chain`**: for every table wave, the twin link, the twin stack on the screw, the screw's Eisenstein facts, its `ζ₃`, its axis, and the frames' stacking with both hands.
+
+**What it teaches.** One unit, `ω = ½(1 + i + j + k)`, does two jobs. Multiplying on the right by its powers is E8's three-fold screw: a complex structure that makes E8 a rank-4 Eisenstein lattice whose prime `1 − ω` has index `3⁴`, in whose positions every twin pair stacks `C, A, B`, and which is the colour lattice's own `ζ₃`. Conjugating by it is the rotation about `(1, 1, 1)`, the axis along which the twelve frames stack. The close packing stacks `B A C`; at the golden stage the middle layer `A` splits into the hexagon's two triangles, which take the two positions, giving `B C B C`, with all twelve vertices turned off their positions by one angle. The hand of that twist is the sign in front of `√5`, and the two golden stages `φ` and `−1/φ` choose it oppositely: the jitterbug's two icosahedra are the two hands, the twist of `golden_neighbours` seen as a stacking.
+
+**Triviality.** `screw_norm` is `1 − (C¹⁰ + C²⁰) + C³⁰ = 3`; `screw_det` takes determinants of it with `det C = ±1`. The frame values are a kernel table over the twelve contacts in `ℤ[φ]`, with `φ² = φ + 1`. The content is the reading: the twin chain's screw, the colour group's `ζ₃` and the frames' stacking axis are one quaternion, and `E₆ : h` is one ratio, `±√5`, over all twelve vertices at each golden stage and none at the close packing.
+
+**Not here.** That `E8/(1 − C¹⁰)E8 ≅ 𝔽₃⁴` carries the tetracode of `RH.ColourStack.word_steps`; only its order, `81`, is proved. The count of frames per layer through the bijection of `vertex_contact` (the counts are proved on the contacts).
