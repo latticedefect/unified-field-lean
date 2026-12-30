@@ -7418,3 +7418,45 @@ Tom: "Search the tree's gravity for what sets how hard it pulls on light". Join 
 Tom: "so it the swap"; "its all relative man don't get stuck on 4". Join 389, `RH.SpinSlip.PullSwap`, 12 theorems, standard axioms. The pull on a field is its legs less its dual's (`cost_legs`). For each dimension that is the relative difference the tree has had since the thesis, `(x − y)/(x + y)`, which is the gravity at a hole's horizon (`pull_is_gravity`). The swap exchanges the two counts: it reverses the pull, inverts `1/α` (`dual_inverts`), and is the exchange of the two horizons and of the two sheets (`ladder_swap`, `sheets_modulus`).
 
 **What it says.** Light is balanced where it is like its own dual, and `α` measures how far it is from there: one ratio, `203` to one in nature, `23` to one with twelve kinds of light. The swap says that there are two sides. It does not say how unequal they are.
+
+### 10.370 The 29th: the colour group's own arithmetic, on Klein's curve
+
+Tom asked, in order: "try both", "Wire the SU(3) Wilson law", "Join the Klein quartic", "Prove a_p(E)=0 inert", "Build A, B, C". Joins 356,
+363, 366, 370 and 377. The Lean is `RH.LoefflerSU3` (14 theorems) and `RH.KleinCount` (61 theorems), all with standard axioms and no
+`sorry`.
+
+The waves of the billiard put an `SU(2)` link at each prime. Every power or product of those links stays inside `SU(2) × ⋯ × SU(2)`, and
+since `su(3)` is simple, no gluing of them makes `SU(3)`. Neither of the two sources that were candidates gives it either. Feit's rank-12
+genus over `ℤ[ω]` has only pieces of dimension 1, 2 and 4. constantterm/gln's Steinberg forms are statements about every form, and none is
+built.
+
+`SU(3)` has a form of its own, computed by Loeffler on the definite unitary group `U(3)` over `ℚ(√−7)`. Its genus has two points: `O_E³`,
+and the lattice of the Jacobian of Klein's quartic, whose stabiliser `±PSL₂(𝔽₇)` holds the curve's 168 symmetries (356). The weight-`(3,3)`
+eigenform there has its Frobenius classes in `SU(3)` at every split prime. At 2 the trace is `(−7 + √−259)/16`, so that class is not
+conjugate to its inverse; this is in Lean. By the argument of join 356, which is not in Lean, the form is neither induced nor an adjoint
+lift.
+
+Assume a named Sato–Tate statement for this form. Weight its classes by the tree's own `SU(3)` plaquette weight `e^{−β(1 − Re tr U/3)}`,
+the weight whose four-dimensional gap is proved for `β ≤ 3/20`. Then the classes sample the one-plaquette law of `SU(3)` lattice gauge
+theory, and the plaquette energy at every coupling is a ratio of two series in the form's Hecke eigenvalues (363).
+
+The tree had already counted the genus's second point, Klein's quartic, at `p ≤ 31`. Its count is now known at every prime:
+- off `p ≡ 1 (mod 7)` it is `p + 1`, by a torus map of determinant 7;
+- on that class it is `≡ 3 (mod 7)`, because the order-7 symmetry acts freely (366).
+
+Over `ℚ̄` the curve's Jacobian is `E³`, where `E` is the tree's curve with CM by `ℤ[(1 + √−7)/2]`. At the primes inert in `ℚ(√−7)`, `E`
+has `p + 1` points. This is the tree's supersingularity read through the Tate module: there the endomorphism that witnessed it turns
+Frobenius into its negative, so the trace is 0 (370).
+
+At `p ≡ 1 (mod 7)`:
+- the Klein count is a Jacobi sum of order 7, `#X = p + 1 + 3s` with `4p = s² + 7b²`;
+- `E`'s 7-torsion point is defined over `ℚ(ζ₇)`, so `a_p(E) ≡ 2 (mod 7)`;
+- `4p = s² + 7b²` fixes `s` up to sign.
+
+Together these make the `E³` formula follow from Deuring's theorem for `E` alone (377).
+
+**What it says.** The colour group's arithmetic lives on the most symmetric curve of genus 3. Klein's quartic is the second point of the
+`U(3)` genus that carries the `SU(3)` form. Its count is `E³` seen over `ℚ`. The number 7 fixes the sign of every trace: it is the
+determinant of the torus map, the order of the symmetry, and the cyclotomic field over which `E`'s 7-torsion point is defined. Two
+statements are named and open: Sato–Tate on `SU(3)` for Loeffler's form, and Deuring's theorem for `E` at the split primes. No range of
+the gap moved.
