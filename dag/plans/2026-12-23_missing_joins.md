@@ -13520,7 +13520,7 @@ Tom: "so the photon moving at 1/3 is the heat speed?", then "Derive it from the 
 - **`photon_speed`**: the photon point's rays `q^1`, `q^0` move at `tanh η` (from `moves`).
 - **`hot_hole_is_photon_speed`**, `hot_hole_ads5`: the hot hole's `p/ε` tends to the photon point's speed `tanh η = 1/(d − 1)`; in `AdS₅`, `1/3`.
 
-**What it teaches.** The photon point's `1/3` is not a speed of heat: it is light's equation of state, `p = ε/3` in `3 + 1` dimensions (sound and heat move at `1/√3`). The hole carries it in the vacuum's rapidity, `tanh η = (q − 1)/(q + 1) = 1/(d − 1)`, the conformal `p/ε` in every dimension. The hole's own `p/ε` is the product of the vacuum's velocity and the horizon's, `tanh η · tanh(log ρ)`: zero at the photon point itself, where the hole has no pressure, and rising to the conformal value only as the hole gets hot and its pressure grows as `T^d`. The match of the photon's speed with `1/(d − 1)` is therefore not a coincidence of numbers: both come from the power `d`, through `q = d/(d − 2)` on one side and `p ∝ T^d` on the other, and the theorem ties them.
+**What it teaches.** The photon point's `1/3` is light's equation of state, `p = ε/3` in `3 + 1` dimensions, which the hole reaches hot; it is also the hole's sound speed at the photon point itself (join 463; hot, sound and heat move at the relativistic `1/√3`). (Corrected 2026-12-30: this entry first said "not a speed of heat".) The hole carries it in the vacuum's rapidity, `tanh η = (q − 1)/(q + 1) = 1/(d − 1)`, the conformal `p/ε` in every dimension. The hole's own `p/ε` is the product of the vacuum's velocity and the horizon's, `tanh η · tanh(log ρ)`: zero at the photon point itself, where the hole has no pressure, and rising to the conformal value only as the hole gets hot and its pressure grows as `T^d`. The match of the photon's speed with `1/(d − 1)` is therefore not a coincidence of numbers: both come from the power `d`, through `q = d/(d − 2)` on one side and `p ∝ T^d` on the other, and the theorem ties them.
 
 **Triviality.** `tanh_eta` is `(q − 1)/(q + 1) = 1/(d − 1)` (the note of `RH.JitterbugPhase.edge_dim`); `eos_eq` is a ratio of two closed forms. New: an equation of state from the tree's units at all, its factorisation into the two rapidities, the hot limit as the photon point's speed, and the `T^d` law. Reading `M` and `−F` as energy density and pressure on the boundary is standard for a large hole (`F = −pV`); for a hole near the AdS radius it is a definition.
 
@@ -13577,3 +13577,27 @@ Tom: "wire the twin chain into the golden ladder". Lean: `Vendor/Whole/Dec30/Twi
 **What it teaches.** The twin chain is a property of rungs, not of shell 55. A rung counts the icosians of one norm; on an odd rung with a prime Lucas number the count is a square, `(L_m + 1)²`, one factor for each prime above `L_m`; and `(p + 1)²` is a twin square exactly when `p + 2` is prime. So the ladder carries the twin link at every rung whose Lucas number is a lower twin, at positions forced modulo 8 by the Lucas numbers modulo 3. Only rung 5 steps to another rung through its twin square, because a square is Fibonacci only at 144.
 
 **Triviality.** `lucas_twin_rung` is `prime_rung` with `twin_square`; `twin_rung_mod_eight` is the period of the Lucas numbers mod 3; the instances are computations. Not here: whether there are infinitely many twin rungs. Finitely many twin primes would make them finite; the twin prime conjecture alone would not make them infinite, since it needs Lucas primes `L_m` with `L_m + 2` prime.
+
+## 463. The hole's sound speed: `c_s² = tanh η · tanh(η + log ρ)`, the photon point's speed times the body's; `1/(d − 1)` at the photon point, `0` on the line, `1/√(d − 1)` hot, 2026-12-30
+
+Tom: "so heat moves at 1/√3, the sound speed", "those 1/√3 those are the relativistic ones", then "prove the sound speed in lean and fix the page". Lean: `Vendor/Whole/Dec30/HotHole/SoundSpeed.lean` (`RH.HotHole`, 15 theorems and 1 definition, `#print axioms` in `Axioms.lean` beside join 457's, 31 lines, all `[propext, Classical.choice, Quot.sound]`; `lake build`).
+
+**What was there**, used by name: join 457's `mass`, `pressure`, `tanh_log`, `tanh_eta`; `RH.HorizonFreeEnergy.rpow_eq_mul_sq`; `RH.BoostRotation.rapidity`; `RH.ConfinedPeak.moves`; `RH.Hysteresis.isLocalMin_iff`; Mathlib's `Real.hasDerivAt_rpow_const`.
+
+**In Lean.** `soundSq d ρ = deriv (pressure d) ρ / deriv (mass d) ρ`, the square of the sound speed `dp/dε` along the hole.
+- `hasDerivAt_pressure`, `hasDerivAt_mass`; **`soundSq_eq`**: `c_s² = (dρ² − (d − 2))/((d − 1)(dρ² + (d − 2)))`.
+- `tanh_eta_add_log`, **`soundSq_tanh`**: `c_s² = tanh η · tanh(η + log ρ)` (join 457: `p/ε = tanh η · tanh(log ρ)`).
+- **`soundSq_s`**: on the rung `s`, `c_s² = v(1) · v(s)`, the speeds of the photon point's rays and of the body's (`moves`).
+- `soundSq_photon`, **`sound_speed_photon`**: at `ρ = 1`, `c_s = tanh η = 1/(d − 1)`.
+- `soundSq_edge`, `soundSq_line`: `c_s² = 0` at the Ramanujan edge `ρ = 1/√q`, which is `s = ½`.
+- **`soundSq_pos_iff_well`**: `c_s² > 0` exactly when the hole is a well of its free energy.
+- **`soundSq_tendsto`**, `sound_speed_hot`: hot, `c_s² → 1/(d − 1)`, `c_s → 1/√(d − 1)`.
+- **`sound_speed`**, **`sound_speed_ads5`**: in one statement; in `AdS₅`, `c_s = 1/3` at the photon point, `→ 1/√3` hot.
+
+**What it teaches.** The photon point's `1/3` is a speed of heat: it is the sound speed of the hole at the photon point. Sound is the square root of two speeds multiplied, the photon point's and the body's; at `s = 1` they are equal and `c_s = tanh η`. On the line the body is at rest and nothing propagates; below it `c_s² < 0`, the small hole with no well; hot, `c_s` rises to the relativistic `1/√(d − 1)`, `1/√3` in `3 + 1` dimensions, where `p/ε` reaches `tanh η`. So the number `tanh η = 1/(d − 1)` is at once the photon point's speed, the hole's sound speed there, and the hot equation of state.
+
+**Correction.** Join 457, notebook 10.427, the chapter 11 file and the chapter 11 page said the `1/3` was "not a speed of heat". That was wrong at the photon point; corrected in all four.
+
+**Triviality.** `soundSq_eq` is a quotient of derivatives of closed forms. Particular: the factorisation as `v(1) · v(s)`, which makes it exactly `tanh η` at `s = 1`, `0` at `s = ½`, positive exactly on the wells. `dp/dε` is the thermodynamic sound speed of the boundary plasma for a large hole (no chemical potential).
+
+**Not shown.** Propagation of sound on the boundary (hydrodynamics), damping.

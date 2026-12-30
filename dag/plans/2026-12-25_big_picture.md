@@ -7894,7 +7894,7 @@ Tom: "wire the sixth shell into the twin chain". Join 456 (`RH.TwinLink`, 3 theo
 
 Tom: "so the photon moving at 1/3 is the heat speed?", "Derive it from the hole". Join 457 (`RH.HotHole.hot_hole_is_photon_speed`, `eos_eq_tanh_mul`, `stefan_boltzmann`; standard axioms).
 
-**What it says.** Read on the boundary, the AdS hole has energy density `M` and pressure `−F`, and its equation of state is `p/ε = tanh η · tanh(log ρ)`: the vacuum's velocity times the horizon's. It is zero at the photon point, where the hole has no pressure, and rises to `tanh η = 1/(d − 1)` as the hole gets hot and its pressure grows as `T^d`. So the photon point's `1/3` is light's `p/ε` in `3 + 1` dimensions, not a speed of heat (which is `1/√3`), and it is the hot hole's equation of state.
+**What it says.** Read on the boundary, the AdS hole has energy density `M` and pressure `−F`, and its equation of state is `p/ε = tanh η · tanh(log ρ)`: the vacuum's velocity times the horizon's. It is zero at the photon point, where the hole has no pressure, and rises to `tanh η = 1/(d − 1)` as the hole gets hot and its pressure grows as `T^d`. So the photon point's `1/3` is light's `p/ε` in `3 + 1` dimensions and the hot hole's equation of state; it is also the hole's sound speed at the photon point (section 10.433; corrected from "not a speed of heat"). Hot, sound moves at the relativistic `1/√3`.
 ### 10.429 The 30th: every norm, and every rung
 
 Tom: "Prove the even rungs with the ramified √5". Join 459 (`RH.GoldenLadder.{Hecke, PrimeData, EveryNorm}`, 116 names in the folder, standard axioms).
@@ -7915,3 +7915,9 @@ Tom: "Leech designs and Δ²". Join 460 (`RH.LeechDesigns`, 113 theorems, standa
 Tom: "wire the twin chain into the golden ladder". Join 461 (`RH.TwinLink`, 7 theorems, standard axioms).
 
 **What it says.** Every odd rung of the golden ladder whose Lucas number is a lower twin carries 120 times the twin square as its count, and the twin link reads every table wave one below that count over 120 (`lucas_twin_rung`, `twin_chain_on_rung`). Such rungs sit at `m ≡ 5, 7 (mod 8)` (`twin_rung_mod_eight`): rung 5 with `(11, 13)`, rung 7 with `(29, 31)`, rung 13 with `(521, 523)` (`lucas_twin_rungs`). Shell 55 is the first twin rung, and the only one whose twin square is another rung.
+
+### 10.433 The 30th: the hole's sound speed, and a correction
+
+Tom: "so heat moves at 1/√3, the sound speed", "prove the sound speed in lean and fix the page". Join 463 (`RH.HotHole.sound_speed`, `soundSq_s`, `sound_speed_ads5`; standard axioms).
+
+**What it says.** Along the hole the square of the sound speed is `c_s² = tanh η · tanh(η + log ρ)`, the photon point's speed times the body's speed at `s`. It is `0` on the line, where the horizons meet; exactly `tanh η = 1/(d − 1)` squared at the photon point, so there the sound speed is the photon point's own `1/3` (in `AdS₅`); positive exactly where the hole is a well; and hot it tends to the relativistic `1/√(d − 1)`, `1/√3`. Section 10.427 called the photon's `1/3` "not a speed of heat"; at the photon point it is one.

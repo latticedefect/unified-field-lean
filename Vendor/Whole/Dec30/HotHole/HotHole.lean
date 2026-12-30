@@ -25,8 +25,9 @@ the boundary per unit volume, the energy density is `ε = M` and the pressure `p
 * **`hot_hole_is_photon_speed`**: the hot hole's `p/ε` tends to the photon point's speed `tanh η = 1/(d − 1)`; in `AdS₅`, `1/3`
   (`hot_hole_ads5`).
 
-**What it teaches.** The `1/3` of the photon point is not a speed of heat. It is the equation of state of light: a gas of radiation
-in `3 + 1` dimensions has pressure a third of its energy (sound and heat move at `1/√3`). The hole carries that number in its rapidity:
+**What it teaches.** The `1/3` of the photon point is the equation of state of light: a gas of radiation in `3 + 1` dimensions has
+pressure a third of its energy (hot, sound and heat move at the relativistic `1/√3`). It is also the hole's sound speed at the photon
+point itself (`SoundSpeed.lean`). The hole carries that number in its rapidity:
 `tanh η = (q − 1)/(q + 1)` with `q = d/(d − 2)` is `1/(d − 1)`, the conformal `p/ε` in every dimension, and the hole's own `p/ε` is
 `tanh η · tanh(log ρ)`. At the photon point itself (`ρ = 1`) the hole has no pressure; the conformal value is reached only as the
 hole gets hot and its pressure grows as `T^d`. So the photon's speed in the two-ray dictionary is the equation of state of the
