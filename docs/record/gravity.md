@@ -1019,10 +1019,11 @@ other heavier (`golden_heavier`), and light neither makes the field nor feels it
 `TwoFields.lean`): round a closed way `a db` adds up to the area that the way cuts out in the plane of the two numbers, and the links turn a wave by that area
 (`loop_is_area`, `flux_is_area`); if the points `(a, b)` lie on one straight line there is nothing round any way and the phases are not felt (`no_spin_iff`,
 `one_number_unseen`); shares at rest drive nothing (`shares_no_push`); and if the curvature answers both numbers with the same pull back, with one load taken off
-wherever there is matter, the two numbers are one (`one_load_no_spin`). The ways between the cells carry the stress tensor: their load is the stress of the matter on them,
-their weights are a metric that light feels, and flat space does not pull the field back (`RH.ThesisDirac.load_is_stress`, `light_loads`, `coframe_slope`,
-`flat_no_answer`); round triangles their phases obey Maxwell's equations and keep the current (`triangles_are_maxwell`, `current_kept`), and with matter and light
-together the step carries Einstein's factor (`matter_and_light`, `einstein_factor`).
+wherever there is matter, the two numbers are one (`one_load_no_spin`). The ways between the cells are another matter (`RH.ThesisDirac`, `OpenWays.lean`, `WaysField.lean`, `WayPhases.lean`). For a long wave their load is its stress tensor, `v·T·v/6` for a way and its reverse (`load_is_stress`), exactly `v₀² m/6` for
+the electron at rest (`rest_load`), and a wave without mass loads them too (`light_loads`). Their weights are a coframe in which every long wave moves (`cone_is_coframe`), with half its divergence where they change (`ways_curved`), and carry all ten
+numbers of a metric (`quad_inj`), each with its Poisson equation and room for one constant (`tensor_rest`). Any weights that are the same at all sites have the curvature zero (`flat_no_answer`). It is not Einstein's equation: near a body light is
+slowed by `2/3` or `4/3` of the pull on matter, by the way the law is taken (`matter_and_light`), and should be by 2; no positive cost that sets no direction apart gives more than `4/3` (`cost_positive`, `light_share`). Of the phases it is shown that
+what hops is kept at every site (`current_kept`) and that the triangles of hops have Maxwell's energy (`triangles_are_maxwell`); Maxwell's equation for them is not solved.
 
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 

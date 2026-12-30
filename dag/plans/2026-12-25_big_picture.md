@@ -8525,3 +8525,11 @@ Tom: "what about icosin and the abc", "prove it". Join 547 (`RH.TwinLink`, 28 th
 **What it says.** E8's three-fold screw is Eisenstein: `(1 − C¹⁰)(1 − C²⁰) = 3`, `|det(1 − C¹⁰)| = 81`, and `C²⁰` is right multiplication by the colour lattice's `ζ₃` (`screw_norm`, `screw_det`, `screw_zeta3`). Its unit `ω = ½(1 + i + j + k)` turns the pure quaternions about `(1, 1, 1)` (`omega_axis`). Along that axis the close packing stacks `B A C`, and the icosahedron, the twelve frames, stacks `B C B C` at heights `±φ², ±φ⁻¹` with every vertex at `E₆ = 256 √5 h`; the other golden stage has `E₆ = −256 √5 h` (`cubocta_stack`, `golden_stack`, `mirror_stack`, `frames_stack`, `icosian_stack_chain`).
 
 **What it teaches.** The twin chain's stacking and the icosians' stacking are one axis, the axis of `ω`; the icosahedron's stacking is a twist, and its hand is the sign of `√5`.
+
+### 10.510 The 30th: the ways between the cells
+
+Tom: "Open the links". Join 548 (`RH.ThesisDirac`, 659 theorems in the folder, standard axioms).
+
+**What it says.** Give the 24 ways weights and phases. What a long wave loads on a way is its stress tensor in that direction, exactly `v₀² m/6` for the electron at rest (`rest_load`, `load_is_stress`), and light has one (`light_loads`). What the weights do to a wave is a metric, with the spinor's part in it (`cone_is_coframe`, `ways_curved`). Weights that are the same everywhere are flat space, and the curvature is zero (`flat_no_answer`).
+
+**What it teaches.** Between the cells there is a field that all make and all feel, which there was not inside. It is not Einstein's: light has 2/3 or 4/3 of the pull on matter and should have 2, and no positive cost gives more than 4/3 (`light_share`). Einstein's cost is not positive, and his freedom of coordinates makes up for it. So the next question is what gives the ways that freedom.

@@ -15114,3 +15114,28 @@ Tom: "what about icosin and the abc", "prove it". Lean: `Vendor/Whole/Dec30/Twin
 **Triviality.** `screw_norm` is `1 − (C¹⁰ + C²⁰) + C³⁰ = 3`; `screw_det` takes determinants of it with `det C = ±1`. The frame values are a kernel table over the twelve contacts in `ℤ[φ]`, with `φ² = φ + 1`. The content is the reading: the twin chain's screw, the colour group's `ζ₃` and the frames' stacking axis are one quaternion, and `E₆ : h` is one ratio, `±√5`, over all twelve vertices at each golden stage and none at the close packing.
 
 **Not here.** That `E8/(1 − C¹⁰)E8 ≅ 𝔽₃⁴` carries the tetracode of `RH.ColourStack.word_steps`; only its order, `81`, is proved. The count of frames per layer through the bijection of `vertex_contact` (the counts are proved on the contacts).
+
+## 548. The ways between the cells: their load is the stress tensor, their weights are a metric that light feels, and why no positive cost bends light enough, 2026-12-30
+
+Tom: "Open the links / I give the 24 ways weights and phases from the same action, so light and the vortex act". Lean: `Vendor/Whole/Dec30/ThesisDirac/{OpenWays, WaysField, WayPhases}.lean` (`RH.ThesisDirac`); the folder has now `#print axioms` on 659 theorems (`Axioms.lean`), standard, no `sorry`, `lake build`. An independent reader found no theorem wrong and three readings wrong, now taken back: that the field on the ways has no range (the curvature answers a slope in the first order), that the entropy counts the trace with Einstein's sign turned round (two different variables were compared), and that the vortex is felt round any three sites (they have to be joined by ways). In their place stand `light_share`, `tensor_rest`, `ways_curved`, `rest_weighed`. The page: `thesis10.html#ways`.
+
+**What it joins.** Tom's notes in `new-physics`: `D4_LIGHT_FIELD_AND_RICCI_VACUUM_SOURCE.md` and `H4_VARIATIONAL_METRIC_AND_SPINOR_CARRIER.md` (4 October: the tight frame of the ways, the light combinations, the coframe law `F = 1 − h/2`), `d4_triangle_maxwell_wick_audit.md` (2 October: Maxwell from the triangles, `4·I₆`), chapter 12 §12.2.1a (a map from a source to the weights of edges is wanted, there for the `q = 7` channel). In Lean by name: `near_equation` (join 535), `ollivier`, `W1`, `IsPlan`, `turnBy`, `flux_is_area` (join 540), `still`; beside it `RH.GravityLaw.Linearised`.
+
+**In Lean.**
+- **`open_is_linear`**, **`ways_step`**: the energy of the motion is linear in the weights of the ways, and the action of the network, taken for the whole of space, makes a step of the heat equation for them.
+- **`rest_load`**: the electron at rest loads the ways that go in time, a pair of them by `v₀² m/6`, exactly. **`load_is_stress`**: for long plane waves the load is `v·T·v/6`, `T` the stress tensor; `link_load` for any fields. **`light_load`**, **`light_loads`**: a wave without mass has one, and loads the ways.
+- **`cone_is_coframe`**, **`rest_weighed`**, **`ways_curved`**, **`quad_inj`**, **`coframe_slope`**: the weights are a coframe in which every long wave moves, at rest the mass becomes `m/E₀₀`, weights that change from place to place give `γ(E∂ + ½∂E)`, and their logarithms carry all ten numbers of a metric.
+- **`tensor_rest`**, **`closed_rest`**: at rest each number obeys Poisson's equation with that of the stress tensor, with a constant `Λ/2` on the diagonal; bodies at rest alone cannot rest in a closed space.
+- **`flat_no_answer`**: for any weights that are the same at all sites, times a factor for each site, Ollivier's curvature is zero on every way.
+- **`matter_and_light`**, **`cost_positive`**, **`light_share`**: near a body light is slowed by `2/3` of the pull on matter with one law for all of space and `4/3` with one law at every site. A cost `2 h·h − c (tr h)²` is positive exactly for `c < 1/2`, and then light has less than `4/3`; Einstein's `c = 1` gives 2.
+- **`phase_load`**, **`current_kept`**, **`triangles_are_maxwell`**, **`vortex_felt`**: the energy changes with the phase by what hops, which is kept at every site; the triangles of hops give Maxwell's energy evenly; the vortex of the electron's two numbers is felt as phases on the ways.
+
+**What it teaches.** The network inside a cell makes a field whose sign depends on the kinds and leaves light out. The ways between the cells make a field that every wave makes and feels, light too, with the stress tensor as its source and a metric as what it is. That is not Einstein's gravity yet, and no choice of a positive cost can make it so: his cost is not positive, and his freedom of coordinates makes up for it. That freedom is what the ways lack.
+
+**Triviality.** `load_is_stress` is a first order, `ways_step` is `near_equation`. What carries it is `ways_four`: the 24 ways take a tensor of the second order in and give it back (known: a spherical 5-design; in the tree `Round4`).
+
+**Put in.** `K`, the strength of the load, and its sign, which goes with the choice of `ψ̄` in `rest_sign`; one real weight for a link; the energy of the phases (Tom's triangles, not the entropy); `a db` as the phase. Real weights take the load of bodies at rest, since momentum is imaginary in the time of the lattice.
+
+**Computed, not in Lean.** Weights grown by `0.01 v₀²` lower the energy of a light body at rest by `0.01`. On the slope of a wave the curvature of the ways answers in the first order of the slope and with one sign, on the crest with `k²`: no linear law.
+
+**Not shown.** Einstein's equation; a freedom of coordinates on the ways; whether a body has a long-ranged field at rest once the curvature is counted; that the photon on the ways feels their weights; Maxwell's equation for the ways solved.
