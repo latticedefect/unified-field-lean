@@ -14852,3 +14852,25 @@ Tom: "connect them.. they are the same thing it proves the math". Lean: `Vendor/
 **What it teaches.** The Leech slope (join 511) and the `E₈` slope (join 529) are one theorem, and what it needs of a magic function is only what makes the Cohn–Elkies bound tight: the two signs, realness and `covol · f(0) = 𝓕f(0)`. The vanishing of `f` on the lattice and of `𝓕f` on the dual, the double zeros at every shell beyond the first, and the slope at the first shell are all consequences; the slope is `−d · f(0)` shared over the `N` minimal vectors, `−1/30 = B₄` per contact on `E₈` and `−1/8190` on Leech. In particular Leech's `f′(2) = −1/16380` uses none of Math Inc's computed zeros of `a` and `b`. On a self-dual lattice with `𝓕𝓕f = f` the identity is zero dilation charge for `f + 𝓕f` (join 524), the theorem of the `d/4` law; both are Euler–Poisson at the self-dual point.
 
 **What it is not.** On a lattice with roots the bound is not tight (`f(√2) ≠ 0`), so the law does not apply; the `τ(2)` relation of join 511 is Euler–Poisson there with the root shell kept. The law is stated for lattices, not for periodic packings.
+
+## 540. Two fields make a vortex and one cannot: the electron's two numbers and chapter 12's source of vorticity, 2026-12-30
+
+Tom, on the two numbers of the electron's field (join 535): "two feilds is like naviar stokes spin". Lean: `Vendor/Whole/Dec30/ThesisDirac/TwoFields.lean` (`RH.ThesisDirac`); the folder has now `#print axioms` on 598 theorems (`Axioms.lean`), standard, no `sorry`, `lake build`. An independent reader found no theorem wrong and corrected the readings: what keeps the two numbers one is the same load wherever there is matter and one rate of pull back, not one mass of the electron; two like lumps turn as well, which a coarse grid had hidden; on the lattice a curved relation of the two also gains. The page: `thesis10.html#spread`.
+
+**What it joins.** Tom's chapter 12 §12.2.1a and `OPENAI_NAVIER_STOKES_THESIS_RELATION_2026-09-08.md` (the force `Σ ζ_a ∇Φ_a` and the new vorticity `Σ ∇ζ_a × ∇Φ_a`) with the two numbers `a`, `b` of `electron_and_space` (join 535) and `one_field`. The stretching of a vortex is `RH.VortexJoins` and `RH.HoleStretch`.
+
+**In Lean.**
+- **`loop_is_area`**: `½(a + a')(b' − b)` adds up, round a closed way, to the area that the way cuts out in the plane of the two numbers. **`no_spin_iff`**, `one_number`: it is zero round every three sites exactly if all points `(a, b)` lie on one straight line; `curve_gains`: a curved `b = f(a)` gains on the lattice and not in smooth fields. **`small_triangle`**: for small triangles the area is the vorticity `∇a × ∇b`.
+- **`push_is_area`**: chapter 12's force drives round a closed way the areas in the planes `(ζ, Φ)`. **`shares_no_push`**: shares that all have the same `ζ` at a site, chapter 12's rest for the phases, drive nothing.
+- **`one_load_no_spin`**: if both numbers are bounded and pulled back at one rate, and the same is taken off wherever there is matter, `b = μa` and nothing turns.
+- **`flux_is_area`**, **`one_number_unseen`**: as phases on the links `a db` turns a wave round three sites by the area; with one number only, the operator is the one without it, seen in another phase at every site.
+
+**What it teaches.** One number has slopes, two have an area. The electron's two numbers part when what is taken off differs between places that hold matter, or when the curvature answers them at different rates, and by computation the second is the stronger. On the links a turning of the two would be a magnetic field for the electron, with the area as its flux.
+
+**Triviality.** The area of a polygon, `one_field` and linearity. The content is where the electron's two numbers stand with it.
+
+**Put in.** That `a db` is a flow, or the phase of a link: `electron_and_space` has links 1. One rate of pull back for both. No velocity, pressure or viscosity is here, and `a`, `b` are not carried along by a flow. It is not the spin ½.
+
+**Computed, not in Lean.** Still matter in lumps, largest `|∇a × ∇b|` over largest `|∇a||∇b|`, at the spacings 1, ½, ¼, both pulled back at 0.1: one round lump 0.005, 0.001, 0.0003 (nothing in the limit); two like lumps 0.005, 0.002, 0.002; two unlike ones 0.008, 0.005, 0.004. With the rates 0.07 and 1.65 two like lumps have 0.06.
+
+**Not shown.** A flow; the strength of the phase; how the curvature at 197 mixes the two numbers.

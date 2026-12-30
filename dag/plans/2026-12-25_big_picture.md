@@ -8461,3 +8461,11 @@ Tom: "connect them.. they are the same thing it proves the math". Join 538 (`RH.
 **What it says.** On every lattice where the Cohn–Elkies bound is tight for `f`, `f` vanishes on the lattice and `𝓕f` on the dual (`tight_vanish`), and the minimal vectors carry all the dilation, `Σ_{‖v‖² = m} (Ef)(v) = −d · f(0)` (`kissing_law`). `leech_euler` (`196560 · 2 f′(2) = −24`) and `e8_euler` (`240 · 4 g_u′(2) = −8`) are its instances; the Leech one uses no zero of `f`, `𝓕f`, `a` or `b`.
 
 **What it teaches.** The magic function's zeros and its slope at the kissing radius follow from the signs and tightness alone; the kissing number is `−d · f(0)` divided by the slope.
+
+### 10.503 The 30th: two fields can turn
+
+Tom: "two feilds is like naviar stokes spin". Join 540 (`RH.ThesisDirac`, 598 theorems in the folder, standard axioms).
+
+**What it says.** The electron's field is two numbers at a site. One number has slopes and nothing round a loop; two have an area, and in smooth fields that is the vorticity `∇a × ∇b` (`loop_is_area`, `small_triangle`), of the form of chapter 12's source of new vortices (`push_is_area`). While the same load is taken off everywhere and the curvature answers both numbers alike, they are one (`one_load_no_spin`). Unlike matter parts them, and unlike answers of the curvature part them more (computed).
+
+**What it teaches.** What a potential cannot do, turn a wave round a loop, two of them can. The place for it is the phase on the links between the cells (`flux_is_area`), which are 1 so far, the same ways that carry no weight yet.
