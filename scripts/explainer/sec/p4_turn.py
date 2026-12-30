@@ -41,11 +41,13 @@ Claims (T = theorem of the tree, C = classical, N = computed here; all paths und
   :397 rp_iff_sky_turns; the voice says "inside the edge"
 - time on the circle comes back -> T Dec25/HoleComplexTime/ComplexTime.lean heat_shift_iff. That this is warmth is the next chapter
 New in Part IV.
+27 December: the spiral is also named as the motion of the claimed collapse of water (Part I, whose picture it is: `p1_fluids.arms_rgb`; a claim, said on screen, drawn from its reported symmetry only).
 """
 from engine import cue as word_at
 from kit import *
 import matplotlib.patheffects as pe
 import p4_join as J
+from sec.p1_fluids import arms_rgb
 
 TITLE = 'Zoom and turn'
 BEATS = [
@@ -56,7 +58,7 @@ BEATS = [
     ("Here's why. Put a lamp at the point behind you, and let every star cast a shadow on a flat floor. The ball's outline is a circle, and it casts a "
      "circle. Speeding up only shrinks the floor, and a shrunken circle is still a circle.", 0.5),
     ("So on the floor, the motion is a single complex number. Push its real part, and the sky zooms. Push its imaginary part, and it turns. Push both, and every "
-     "star runs along a spiral.", 0.5),
+     "star runs along a spiral. The claimed collapse of water moves like that too: smaller at every beat, and turned.", 0.7),
     ("Then a quarter turn of that number makes a turn out of a zoom. What would that do to time? Take a rocket that never stops pushing. Its path through space "
      "and time is a hyperbola. Tip its time a quarter turn, into the imaginary direction, and the path closes into a circle. That's the Wick rotation.", 0.6),
     ("You can also match them, speed by speed. A straight line from the far side meets the path once, and the circle once. The faster the rocket, the wider the "
@@ -341,10 +343,14 @@ KX, KY, KR = 2.9, 5.0, 1.55
 SPI = math.acos(0.75)                                         # the direction of the spiral: the lines close up into twelve arms
 
 
+def back_(B):
+    return B.s(5) - 0.5
+
+
 def knob(t, B):
     """The number: (size, direction)."""
     re, im, bo, qu = cue(B, 4, 'Push its real'), cue(B, 4, 'Push its imaginary'), cue(B, 4, 'Push both'), cue(B, 5, 'a quarter turn')
-    back = B.s(5) - 0.5
+    back = back_(B)
     size = at(t, re, 0.6) - at(t, im - 0.3, 0.3) + at(t, im + 0.1, 0.5) - at(t, bo - 0.35, 0.3) + at(t, bo, 0.6)
     d = 0.0 if t < im - 0.05 else (math.pi / 2 if t < bo - 0.1 else lerp(SPI, 0.0, at(t, back, 0.9)) if t < qu else math.pi / 2 * at(t, qu, 1.9))
     return size, d
@@ -400,6 +406,17 @@ def plan(fig, t, B):
     lc = LineCollection(seg, colors=[(*rgb(mix(GOLD, BLUE, d / (math.pi / 2))), 0.42 * la)], linewidths=1.7, zorder=2)
     lc.set_clip_path(clip)
     ax.add_collection(lc)
+    # the claimed collapse of water, a zoom and a turn at once, in place of the stars for its sentence
+    cw = cue(B, 4, 'The claimed') - 0.3
+    wa = at(t, cw, 0.6) * (1 - at(t, back_(B) - 0.1, 0.6))
+    if wa > 0:
+        g = np.linspace(-FR, FR, 620)
+        X, Y = np.meshgrid(g, g)
+        im = arms_rgb(X, Y, 2.0 ** (-0.85 * max(0.0, t - cw)), r0=0.9 * FR, px=2 * FR / 620)
+        w = np.clip((FR * 0.985 - np.hypot(X, Y)) / 0.18, 0, 1)[..., None]
+        ax.imshow(np.concatenate([im, w * wa * a], axis=2), extent=(FX - FR, FX + FR, FY - FR, FY + FR), origin='lower', zorder=5.5, interpolation='bilinear')
+        lab(ax, KX, 1.95, 'water: claimed', wa * a, YELLOW, 26)
+        lab(ax, KX, 1.42, 'drawn from its symmetry only', wa * a, GREY, 20)
     # the stars on the floor
     r, ph, m = dust()
     Z = phase(t, B)

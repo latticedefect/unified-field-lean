@@ -51,7 +51,7 @@ Claims:
   lattice state is a hole
 - cold exactly when the squares add to one half; with all spins equal (the bars; unequal spins are not covered by mpIrr_extremal): 1/sqrt(2), 1/2, 1/sqrt(6) of the mass is locked in 4, 6, 8 dimensions
   -> MyersPerryProcess.lean planes_share, mpIrr_extremal, cell_numbers
-Changed from the last cut: (26 December) confinement at strong coupling for any number of colours, end of beat 6. Before that: the higher-dimensional hole is shown before its pages, spinning in one plane, then two, then three, and each plane lifts
+Changed from the last cut: (27 December) beat 6 says what strong coupling is, twists loosely held; beat 7 says plaquette in words, the twist round one square. (26 December) confinement at strong coupling for any number of colours, end of beat 6. Before that: the higher-dimensional hole is shown before its pages, spinning in one plane, then two, then three, and each plane lifts
 off it to become its page; the area meter is gone (nothing said what it was); the squares on the legs of the triangle are the discs of the two
 horizons, carried over; the sheet grows while the share dies; every picture is timed on its word.
 """
@@ -74,9 +74,9 @@ BEATS = [
      "corner round its circle. At the top, the cold edge, the cut falls at exactly one half.", 0.3),
     ("Now take a sheet of the lattice, for the strong force's simplest cousin. It too has two levels, with flux and without, and they make the "
      "same triangle. Its rectangular loops are held below a power of the spin's share, and the power grows with the loop's area.", 0.2),
-    ("So quarks there stay confined if that share dies away exponentially with the sheet's area. Where the coupling is strong, that's proved, "
-     "and confinement holds for any number of colours. Where it's weak, it's open.", 0.4),
-    "This hole turns in one plane. Read a turn by the angle in the corner as one plaquette, one square of the lattice.",
+    ("So quarks there stay confined if that share dies away exponentially with the sheet's area. Where the twists are loosely held, which "
+     "is called strong coupling, that's proved, and confinement holds for any number of colours. Where they're held tight, it's open.", 0.4),
+    "This hole turns in one plane. Read its spin as an angle, and it's something we know: the twist round one square of the grid.",
     ("Add two dimensions, and a hole can turn in a second plane, at its own speed. Add two more: a third. Each plane reads as one more square, "
      "glued on along a shared edge.", 0.2),
     ("The squared shadows of the turns add up, and what stands above one half is the heat.", 0.8),
@@ -389,7 +389,7 @@ def torus_shares():
 
 def sheet_side(t, B):
     """The side of the sheet as beat 6 grows it, two squares at a time (the bound is proved for even sides)."""
-    c0, c1 = cue(B, 6, 'if that share'), cue(B, 6, "Where it's weak")
+    c0, c1 = cue(B, 6, 'if that share'), cue(B, 6, "Where they're held")
     return 4 + 2 * sum(ease((t - lerp(c0, c1, k / 4)) / 1.1) for k in range(4))
 
 
@@ -414,7 +414,7 @@ def tri_state(t, B):
 
 def land(B):
     """When the turn by the triangle's angle lands on its page."""
-    return cue(B, 7, 'one plaquette') - 0.1
+    return cue(B, 7, 'the twist round') - 0.1
 
 
 def act_triangle(ax, t, B):
@@ -482,7 +482,7 @@ def act_triangle(ax, t, B):
         txt(ax, x0 + D, y0 - 1.15, 'shares of the mass squared', at(t, c_out) * a5, size=20, color=GREY, ha='right')
     # the angle in the corner, for the plaquette
     if t > s7 - 0.2:
-        k = at(t, cue(B, 7, 'Read a turn') - 0.3) * al
+        k = at(t, cue(B, 7, 'Read its spin') - 0.3) * al
         g0, g1 = rot, rot + flip * psi
         wedge(ax, O[0], O[1], 0.24 * D + 0.35, min(g0, g1), max(g0, g1), k)
 
@@ -669,10 +669,12 @@ def act_sheet(ax, t, B):
     txt(ax, 4.4, 1.05, 'shares computed on the two-dimensional lattice', at(t, c_same) * al, size=20, color=GREY, ha='center')
     if t > s6:
         c_col = cue(B, 6, 'any number')
-        txt(ax, 9.7, 2.32, 'strong coupling: proved', at(t, cue(B, 6, "that's proved") - 0.6) * al, size=28, color=GREEN)
+        txt(ax, 9.7, 2.32, 'strong coupling: proved', at(t, cue(B, 6, "that's proved") - 0.4) * al, size=28, color=GREEN)
         txt(ax, 9.7, 1.77, 'for any number of colours', at(t, c_col - 0.1) * al, size=24, color=GREEN)
-        txt(ax, 9.7, 1.05, 'weak coupling: open', at(t, cue(B, 6, "Where it's weak") + 0.1) * al, size=28, color=RED)
+        txt(ax, 9.7, 1.05, 'held tight: open', at(t, cue(B, 6, "Where they're held") + 0.1) * al, size=28, color=RED)
         colour_ring(ax, 8.75, 2.02, 0.50, t - c_col + 0.3, al)
+        txt(ax, 0.7, 8.25, 'loosely held:', at(t, cue(B, 6, 'loosely held') - 0.1) * al, size=26, color=WHITE)
+        txt(ax, 3.22, 8.25, 'strong coupling', at(t, cue(B, 6, 'strong coupling') - 0.1) * al, size=26, color=GREEN)
 
 
 # --------------------------------------------------------------------------------------------- the hole that spins in more planes

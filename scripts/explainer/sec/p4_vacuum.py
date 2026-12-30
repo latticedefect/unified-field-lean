@@ -34,6 +34,7 @@ Claims:
 - two kinds, swapped by u -> 1 - u, which for them is the conjugate -> FluxQuantumNumbers.lean:55 swap_sector, :58 quantum_numbers; the paper's own four fluxes
   are all of one kind -> FluxQuaternion.lean:313 reference_fluxes, FluxQuantumNumbers.lean:51 parity_sector
 Not said: colour (FluxColour.lean: an assignment, and V.9's subject); that the small table is three of the big one's walls (it is a slice: AE3Star.lean:89).
+27 December: "quaternion" is said in plain words, a number with one real part and three imaginary ones; three breaths.
 """
 import itertools
 from engine import cue as word_at
@@ -47,19 +48,20 @@ BEATS = [
     ("M-theory has seven more directions, curled up too small to see. Their size is a ball on a curve: where it rests is how big they are, and its height is the energy "
      "of empty space."),
     ("Three things push first: a twist in the curled space, a flux threaded through it, and sheets of negative tension. The sheets' share is twist times flux, so what's "
-     "left is a square, on the gap between the two. And the gap can always close. Energy: exactly zero."),
+     "left is a square, on the gap between the two. And the gap can always close. Energy: exactly zero.", 0.6),
     ("The rest is far smaller, and again it comes in three: a field on a wall, one more flux, and between them the trembling of empty space, less two more fluxes. It's our quadratic "
      "again, but now the middle one is free."),
     ("More trembling, and the curve cuts the line twice. The ball rests below zero, and a universe like that falls back in the end.", 0.2),
     ("Less, and the crossings meet, at one half. Then they leave the line, up and down the mirror, and lift the well clear. The ball rests above zero: a universe that can "
-     "stretch for ever, as ours seems to."),
+     "stretch forever, as ours seems to.", 0.7),
     ("But the window is narrow. A little higher up the mirror, and the well opens. The ball rolls out, and the curled directions unwind.", 0.4),
     ("Does anything really sit there? This December, Bruno De Luca, Eva Silverstein and Gonzalo Torroba wrote down a curve with eleven knobs. The project has certified its "
-     "well. Fence in a point: on every wall, in all eleven directions, the energy is higher than at the centre. So a lowest point is inside."),
+     "well. Fence in a point: on every wall, in all eleven directions, the energy is higher than at the centre. So a lowest point is inside.", 0.6),
     ("It's above zero, by a number with thirty-four zeros after the point: tiny, and still far more than ours. One caution: that's their reference function. That M-theory "
      "really does this rests on their assumptions."),
     ("Near a Big Bang, the twist and each flux become a wall for a ball in ten directions. They all lie in one lattice we know: E eight, and the added plane of the step."),
-    ("The curled space is folded, and eight fluxes survive. All eight are shortest vectors of that E eight. As quaternions, every one has real part one half. Turn, and they're the "
+    ("The curled space is folded, and eight fluxes survive. All eight are shortest vectors of that E eight. Write each as a number with one real part and "
+     "three imaginary ones, and every real part is one half. Turn, and they're the "
      "corners of a cube, standing in the mirror. Two kinds, and our flip swaps them. Theirs are all of one."),
     ("So the mirror at one half is where the energy of nothing turns positive. Turok asks what else could sit behind a mirror.", 0.2),
 ]
@@ -545,7 +547,7 @@ def cube_pts(open_, yaw, swap):
 def part_e8(fig, t, B):
     c_near, c_walls, c_lat, c_e8, c_plane = (cue(B, 9, f) for f in ('Near a Big', 'become a wall', 'They all lie', 'E eight', 'and the added'))
     c_fold, c_eight, c_among, c_quat, c_half, c_turn, c_kinds, c_flip = (cue(B, 10, f) for f in (
-        'The curled', 'eight fluxes', 'All eight', 'As quaternions', 'real part', 'Turn', 'Two kinds', 'our flip'))
+        'The curled', 'eight fluxes', 'All eight', 'Write each', 'every real part', 'Turn', 'Two kinds', 'our flip'))
     c_so, c_theirs = cue(B, 11, 'So the mirror'), cue(B, 10, 'Theirs')
     a = by(t, c_near, 0.7)
     if a <= 0:

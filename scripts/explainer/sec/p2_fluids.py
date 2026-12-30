@@ -25,6 +25,7 @@ Claims:
 - the picture of beat 7 is that flow: three lengths, their volume kept, the shell's own growth at the crossing larger than the length's (0.30 against
   0.03 in the logarithm) -> computed
 - Neither statement says anything about solutions of Navier-Stokes; the join with the rest is by method, and the proof does not end on the balance
+Changed 2026-12-27 (script edit): room to breathe after beats 1, 4, 5 and 7.
 Refined 2026-12-26: every motion is timed on its word; "claimed" stays on screen from the first picture of the claim to the last; one thing at a time and
 half the labels; the counted directions are drawn on the ball; the threshold turns into the four balances the next section opens on.
 Changed from the last cut: it drew a curve in a tube with no reason why a proof could follow a collapse, and took the profile for a steady one. The
@@ -41,18 +42,18 @@ BEATS = [
     "How could anyone prove that a flow becomes infinite? A computer can follow the claimed collapse for a while. But soon the heart of the "
     "whirl is smaller than one square of its grid.",
     ("So zoom in, exactly as fast as the flow collapses. On that camera nothing runs away. Two sets of waves turn against each other, and after "
-     "one beat, every arm stands where its neighbour stood.", 0.5),
+     "one beat, every arm stands where its neighbour stood.", 0.8),
     "So the claimed collapse becomes one short loop of film. A computer can find a loop, and a proof can hold on to it.",
     "The computed loop is only almost right. So they bound every error, and claim that an exact loop lies close by, inside a thin tube. The file "
     "behind that step is not public yet.",
-    "Then a real flow has to fall in step. Most wobbles die away, a few grow. Start a little high and you drift off above, a little low and you "
-    "drift off below. So somewhere in between is a start that stays.",
+    ("Then a real flow has to fall in step. Most wobbles die away, a few grow. Start a little high and you drift off above, a little low and you "
+     "drift off below. So somewhere in between is a start that stays.", 0.8),
     ("The danger is that stretching feeds the wobbles. Here it feeds them, there it starves them. So they average it first, over one beat and all the "
-     "way round. What is left, they claim, is small enough for friction to absorb.", 0.3),
+     "way round. What is left, they claim, is small enough for friction to absorb.", 0.7),
     "That idea has travelled. In the project's gauge theory, the four links of a square tug with no fixed sign. Averaged first, they gave a gap on "
     "the lattice over more than three times the range it had before.",
-    "One counting argument serves both worlds. Stretch a ball of water inside a growing shell, and count the directions that poke out. That count "
-    "changes only when a direction meets the shell. If the shell grows faster there, the count never rises.",
+    ("One counting argument serves both worlds. Stretch a ball of water inside a growing shell, and count the directions that poke out. That count "
+     "changes only when a direction meets the shell. If the shell grows faster there, the count never rises.", 0.7),
     ("Count energy levels instead. A count that stays at one, on every finer grid, is the Yang–Mills gap. Whether the levels always pass that test is "
      "open. So fluids join this story by method. The other proofs share more: the way they end.", 0.0,
      "Count energy levels instead. A count that stays at one, on every finer grid, is the Yang Mills gap. Whether the levels always pass that test is "

@@ -65,6 +65,15 @@ theorem euler_hasDerivAt (g : 𝓢(ℝᵈ, ℂ)) (x : ℝᵈ) :
 theorem euler_origin (h : 𝓢(ℝᵈ, ℂ)) : euler h 0 = 0 := by
   rw [euler_apply, map_zero]
 
+/-- The dilation operator respects linear relations: `c g = h + k` pointwise gives `c Eg = Eh + Ek`. -/
+theorem euler_lin (g h k : 𝓢(ℝᵈ, ℂ)) (c : ℂ) (hlin : ∀ x, c * g x = h x + k x) (x : ℝᵈ) :
+    c * euler g x = euler h x + euler k x := by
+  have h1 := (euler_hasDerivAt g x).const_mul c
+  have h2 := (euler_hasDerivAt h x).add (euler_hasDerivAt k x)
+  have hfun : (fun t : ℝ => c * g (t • x)) = fun t => h (t • x) + k (t • x) := funext fun t => hlin _
+  rw [hfun] at h1
+  exact h1.unique h2
+
 /-- **No dilation at a one-signed zero**: if `h` is real-valued and `t ↦ h(t v)` has a local extremum at `t = 1`, then
 `(E h)(v) = 0`. -/
 theorem euler_eq_zero_of_isLocalExtr (h : 𝓢(ℝᵈ, ℂ)) (hreal : ∀ x, ((h x).re : ℂ) = h x)
@@ -181,6 +190,33 @@ theorem tight_vanish (Λ : Submodule ℤ ℝᵈ) [DiscreteTopology Λ] [IsZLatti
     have hre : (𝓕 f w).re = 0 := by simpa [hDF, h0] using hz
     rw [← hFreal w, hre, Complex.ofReal_zero]
 
+/-- **No dilation off the first shell**: where the bound is tight, `Ef = 0` at every vector of `Λ` beyond the norm `m`
+and `E𝓕f = 0` at every nonzero vector of `Λ*` (one-signed zeros, `euler_eq_zero_of_isLocalExtr`). -/
+theorem tight_euler_vanish (Λ : Submodule ℤ ℝᵈ) [DiscreteTopology Λ] [IsZLattice ℝ Λ] (f : 𝓢(ℝᵈ, ℂ))
+    (hreal : ∀ x, ((f x).re : ℂ) = f x) (hFreal : ∀ x, ((𝓕 f x).re : ℂ) = 𝓕 f x)
+    {m : ℝ} (hmin : ∀ v ∈ Λ, v ≠ 0 → m ≤ ‖v‖ ^ 2)
+    (hneg : ∀ x : ℝᵈ, m ≤ ‖x‖ ^ 2 → (f x).re ≤ 0) (hpos : ∀ x, 0 ≤ (𝓕 f x).re)
+    (htight : (ZLattice.covolume Λ : ℂ) * f 0 = 𝓕 f 0) :
+    (∀ v ∈ Λ, v ≠ 0 → m < ‖v‖ ^ 2 → euler f v = 0) ∧
+      (∀ w ∈ SPPort.SchwartzMap.dualLattice (d := d) Λ, w ≠ 0 → euler (𝓕 f) w = 0) := by
+  obtain ⟨hf0, hF0⟩ := tight_vanish Λ f hreal hFreal hmin hneg hpos htight
+  refine ⟨fun v hv h0 hgt => ?_, fun w hw h0 => ?_⟩
+  · apply euler_eq_zero_of_isLocalExtr f hreal
+    refine Or.inr ?_
+    have hopen : {t : ℝ | m < t ^ 2 * ‖v‖ ^ 2} ∈ 𝓝 (1 : ℝ) :=
+      IsOpen.mem_nhds (isOpen_lt continuous_const (by fun_prop)) (by simpa using hgt)
+    filter_upwards [hopen] with t ht
+    show (f (t • v)).re ≤ (f ((1 : ℝ) • v)).re
+    rw [one_smul, hf0 v hv h0, Complex.zero_re]
+    apply hneg
+    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+    exact ht.le
+  · apply euler_eq_zero_of_isLocalExtr _ hFreal
+    refine Or.inl (Filter.Eventually.of_forall fun t => ?_)
+    show (𝓕 f ((1 : ℝ) • w)).re ≤ (𝓕 f (t • w)).re
+    rw [one_smul, hF0 w hw h0, Complex.zero_re]
+    exact hpos _
+
 /-! ## 3. The kissing law -/
 
 /-- **The kissing law**: on a lattice where the Cohn–Elkies bound is tight for `f`, the vectors of norm `m` carry all
@@ -192,6 +228,7 @@ theorem kissing_law (Λ : Submodule ℤ ℝᵈ) [DiscreteTopology Λ] [IsZLattic
     (htight : (ZLattice.covolume Λ : ℂ) * f 0 = 𝓕 f 0) :
     ∑' v : Λ, (if ‖(v : ℝᵈ)‖ ^ 2 = m then euler f v else 0) = -(d : ℂ) * f 0 := by
   obtain ⟨hf0, hF0⟩ := tight_vanish Λ f hreal hFreal hmin hneg hpos htight
+  obtain ⟨hEf, hEF⟩ := tight_euler_vanish Λ f hreal hFreal hmin hneg hpos htight
   have hP := euler_poisson Λ f
   have hdual : ∀ w : SPPort.SchwartzMap.dualLattice (d := d) Λ, (d : ℂ) * 𝓕 f w + euler (𝓕 f) w =
       if (w : ℝᵈ) = 0 then (d : ℂ) * 𝓕 f 0 else 0 := by
@@ -199,11 +236,7 @@ theorem kissing_law (Λ : Submodule ℤ ℝᵈ) [DiscreteTopology Λ] [IsZLattic
     by_cases h0 : (w : ℝᵈ) = 0
     · rw [if_pos h0, h0, euler_origin, add_zero]
     rw [if_neg h0, hF0 w w.2 h0, mul_zero, zero_add]
-    apply euler_eq_zero_of_isLocalExtr _ hFreal
-    refine Or.inl (Filter.Eventually.of_forall fun t => ?_)
-    show (𝓕 f ((1 : ℝ) • (w : ℝᵈ))).re ≤ (𝓕 f (t • (w : ℝᵈ))).re
-    rw [one_smul, hF0 w w.2 h0, Complex.zero_re]
-    exact hpos _
+    exact hEF w w.2 h0
   have hlat : ∀ v : Λ, euler f v = if ‖(v : ℝᵈ)‖ ^ 2 = m then euler f v else 0 := by
     intro v
     by_cases hs : ‖(v : ℝᵈ)‖ ^ 2 = m
@@ -211,17 +244,7 @@ theorem kissing_law (Λ : Submodule ℤ ℝᵈ) [DiscreteTopology Λ] [IsZLattic
     rw [if_neg hs]
     by_cases h0 : (v : ℝᵈ) = 0
     · rw [h0, euler_origin]
-    have hgt : m < ‖(v : ℝᵈ)‖ ^ 2 := lt_of_le_of_ne (hmin v v.2 h0) (Ne.symm hs)
-    apply euler_eq_zero_of_isLocalExtr f hreal
-    refine Or.inr ?_
-    have hopen : {t : ℝ | m < t ^ 2 * ‖(v : ℝᵈ)‖ ^ 2} ∈ 𝓝 (1 : ℝ) :=
-      IsOpen.mem_nhds (isOpen_lt continuous_const (by fun_prop)) (by simpa using hgt)
-    filter_upwards [hopen] with t ht
-    show (f (t • (v : ℝᵈ))).re ≤ (f ((1 : ℝ) • (v : ℝᵈ))).re
-    rw [one_smul, hf0 v v.2 h0, Complex.zero_re]
-    apply hneg
-    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
-    exact ht.le
+    exact hEf v v.2 h0 (lt_of_le_of_ne (hmin v v.2 h0) (Ne.symm hs))
   rw [tsum_congr hlat, tsum_congr hdual, tsum_origin, ← htight] at hP
   have hc0 : (ZLattice.covolume Λ : ℂ) ≠ 0 := by exact_mod_cast (ZLattice.covolume_pos Λ _).ne'
   have hcc : (ZLattice.covolume Λ : ℂ)⁻¹ * (ZLattice.covolume Λ : ℂ) = 1 := inv_mul_cancel₀ hc0

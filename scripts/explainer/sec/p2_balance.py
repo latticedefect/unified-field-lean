@@ -17,6 +17,7 @@ Claims:
   a balloon (a prime underneath) counts minus log p
 - the red number is a schematic drawing: no particular proof's number; the dashed beads are the ones its other arm would need and has no room for
 - the word at the end, 10010110, is a word of the extended Hamming code (every face of the cube even) -> checked in p2_code, which starts from it
+Changed 27 December (script edit): room to breathe after beats 5, 6 and 8.
 Changed from the last cut: the bars that happened to add to zero are replaced by the beads themselves, landing on both arms; the use
 in a proof (a number too divisible and too small) is shown instead of asserted.
 """
@@ -30,10 +31,10 @@ BEATS = [
     ("Its ordinary size is all of those beads in one heap. Multiplying numbers just piles up their weights.", 0.4),
     "But there's another way to measure a number, one for each prime. The prime five sees only fives. And it reads them backwards: the more fives in a number, the smaller it counts.",
     "Backwards means they go on the other arm. So every prime gets its own peg, and takes its own beads.",
-    ("Now look at the two sides. They're the same beads. One side is a heap, the other is sorted. That's the whole reason it's level.", 0.5),
-    "Change the number however you like, and the new bead lands on both sides at once. You can't touch one prime without something else giving.",
+    ("Now look at the two sides. They're the same beads. One side is a heap, the other is sorted. That's the whole reason it's level.", 0.9),
+    ("Change the number however you like, and the new bead lands on both sides at once. You can't touch one prime without something else giving.", 0.8),
     "Here's how a proof uses that. Suppose something impossible existed, and out of it you could build a whole number, not zero, that's divisible by far too much, and yet is small.",
-    ("Small means there's no room for the beads it needs. One arm is loaded, the other can't answer, and the beam can't level. So there was no such number, and the impossible thing never existed.", 0.2),
+    ("Small means there's no room for the beads it needs. One arm is loaded, the other can't answer, and the beam can't level. So there was no such number, and the impossible thing never existed.", 0.8),
     "All the craft is in building that number. It starts with a code.",
 ]
 
@@ -200,7 +201,7 @@ def draw(fig, t, B):
     pegs = {p: f * (1 - B.q(9, 0, 0.8)) for p, f in pegs.items()}
     bump = lambda f, d=1.5: math.sin(math.pi * min(1, max(0, (t - cue(B, 5, f) + 0.15) / d))) if B.on(5) and not B.on(6) else 0.0
     draw_beam(ax, theta, a_beam, pegs, red, captions=B.q(2, 0, 0.8) * (1 - B.q(9, 0, 0.8)), trays=at(t, B.s(0) + 1.2, 1.2),
-              lit=(bump('the other is sorted'), bump("That's the whole", 2.6), bump('One side is a heap')))
+              lit=(bump('the other is sorted'), max(bump("That's the whole", 2.6), math.sin(math.pi * min(1, max(0, (t - t_gone - 1.3) / 2.2)))), bump('One side is a heap')))
     (xl, yl), (xr, yr) = arms(theta)
 
     # the fraction, whole and then broken into beads

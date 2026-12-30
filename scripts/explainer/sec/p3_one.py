@@ -1,6 +1,6 @@
 """One dial: six of the pictures of this part, all computed from the same number, change at the same moment; then one dial for every prime,
-tied together by the balance; then what is open; and the tree of the opening, read backwards: one trunk. Its light gathers into the ball of the sky,
-where Part IV begins.
+tied together by the balance; then what is open; then the answer so far, over the six pictures again, and the hand-over: the last of them, the sky, grows
+into the ball where Part IV begins.
 
 It opens on the last picture of p3_euler: the line of the zeros rolls up into the circle of the roots (x = q^s takes the line at one half to the
 circle of radius root q), and the other five pictures come up beside it.
@@ -32,19 +32,21 @@ Claims:
   point it is a theorem, Root/Path.lean:70 RootI); the law of the steps above rank 8, as one object at every rank (Dec15/GlobalShtuka/GlobalShtuka.lean:540, :644
   RungNodes: the steps themselves and their balance are proved at every rank 8k, `rungInf_balancedInf`; what is asked is the count of steps between all the lattices of a
   rank and its Frobenius equation; dag/STATE.md, "above rank 8"; rank 8 itself has no hypothesis); the claimed blowup of Navier–Stokes, unreviewed -> open
-- the last picture is p4_join's `sky`, which p4_turn opens on; that the light of the tree becomes its stars is a change of picture, not a claim
+- "behind every face the same motion": the dial's number, over root q, is the trace of a zoom of the sky outside the edge and of a turn inside it -> Sky.lean:373, :280, above; the
+  other five pictures are drawn from that number and do not themselves turn (past the edge there is no hole left to mine). "One object, with six faces" is the
+  project's picture, as said in beat 5
+- the three pictures that run past in beat 8 are a few seconds of p3_kerr, p3_billiard and p3_ricci
+- the last picture is p4_join's `sky`, which p4_turn opens on; the flat field of stars of the sixth picture becoming the ball is a change of picture, not a claim
 - the five windows: gravity's is a sheet of small billiard tables, one lit (a point of space, proved), the others joined to it by dotted threads -> schematic; the wave and the settings of its dials, prime after prime, are Hejhal's numbers of p3_billiard, on the edge's circle at every
   prime up to 97 (always: open); the turning figure is E8's 240 shortest vectors in its Coxeter plane; the two levels and the swirl -> schematic
-- the tree of animal body plans is a drawing, with the creatures of p1_burst; that all animals share an ancestor -> schematic drawing; classical
-Changed from the last cut: (26 December) a fifth open question, gravity at every point; "the law of the steps" for "the object" beyond eight dimensions; the ending hands over
-to Part IV. Before that: three words around a circle are replaced by the demonstration itself, one dial driving six computed pictures.
+Changed from the last cut: (27 December) the tree has gone to the film's last chapter, p5_tree; beats 7 to 9 hand over to Parts IV and V instead. (26 December) a fifth open question, gravity at every point; "the law of the steps" for "the object" beyond eight dimensions. Before that: three words around a circle are replaced by the demonstration itself, one dial driving six computed pictures.
 """
 from engine import TAIL, cue as word_at, Beats
 from kit import *
 import p4_join as J
 import sec.p3_euler as euler
 from sec.p3_billiard import half_tile
-from sec.p1_burst import branches, draw_creature, TCOL, TIPS
+import clips
 
 TITLE = 'One mechanism?'
 BEATS = [
@@ -61,9 +63,10 @@ BEATS = [
     ("And the open questions sit where the picture says to look. Is every note of the billiard inside the edge? Does the gap survive at the "
      "strength of the real world? Can gravity be made quantum at every point of space at once? What is the law of the steps beyond eight dimensions? "
      "And will the claim about fluids stand?", 0.6),
-    ("When life exploded, half a billion years ago, it looked like a dozen separate beginnings. It was one tree.", 0.8),
-    ("This explosion may have a trunk too. And this is only the outline.", 0.5),
-    ("Next, that turning sky, up close.", 1.8),
+    ("So that's the answer so far. One object, with six faces, and one of them for every prime. And behind every face the same motion: a zoom, and past the "
+     "edge, a turn.", 0.9),
+    ("But this is only the outline. We went by black holes, universes and empty space very fast. The next two parts go back, and go inside.", 0.4),
+    ("First, that turning sky, up close.", 1.8),
 ]
 Q = 5.0
 SQ = math.sqrt(Q)
@@ -73,6 +76,7 @@ A5 = -2.0                                                      # the curve's own
 
 def prepare(work):
     euler.prepare(work)
+    clips.ensure(work, list(BACK.values()))
     assert dict(curve_dials()[:8])[5] == A5
 
 
@@ -89,8 +93,9 @@ def lam_at(t, B):
     s2, s7 = B.s(2), B.s(7)
     if t < s2 + 1.0:
         return 6.4 + 0.25 * math.sin(0.9 * t)
-    if t >= s7:
-        return 3.2 + 1.2 * math.sin(0.9 * (t - s7))
+    if t >= s7:                                              # once more through the dial: outside the edge, at it, inside
+        g = lambda f: cue(B, 7, f)
+        return keyed(t, [(s7, 7.6), (g('a zoom') + 0.3, 6.3), (g('the edge') + 0.1, EDGE), (g('the edge') + 0.35, EDGE), (g('a turn') + 0.5, 2.2), (g('a turn') + 6.0, 1.2)])
     v0 = 6.4 + 0.25 * math.sin(0.9 * (s2 + 1.0))
     c = lambda f: cue(B, 3, f)
     return keyed(t, [(s2 + 1.0, v0), (cue(B, 2, 'None of') + 0.4, 7.8), (B.e(2) - 1.4, 5.4), (B.s(3) + 0.4, 5.9), (c('The roots') + 0.45, EDGE),
@@ -554,90 +559,76 @@ def windows(ax, t, B):
     ax.set_ylim(0, 9)
 
 
-# ------------------------------------------------------------------------------------------------------------ the tree
+# ------------------------------------------------------------------------------------------------- the answer so far, and on
 
-ROOT = (8.0, 2.52)
-NM = ('Riemann', 'abc', 'Beal', 'ranks', 'Poincaré', 'Yang–Mills', 'fluids', None)        # the questions of the opening, Poincaré's among them
+BACK = {1: ('p3_kerr', 3, 7.0, 9.4, 22), 2: ('p3_billiard', 1, 2.2, 6.4, 34), 3: ('p3_ricci', 3, 5.0, 9.6, 36)}      # what went by: a few seconds of three sections
+PASS = {1: 'black holes', 2: 'universes', 3: 'empty space'}
 
 
-def tree(ax, t, B):
-    """The dials and the windows shrink to dots, the dots are the tips of the tree of the opening; it grows downward, from the tips to one root. At the end
-    its light runs back down into the dial, and the dial opens into the sky."""
-    if t < B.s(7) - 0.1:
+def six_again(fig, ax, t, B):
+    """Beats 7 to 9: the six pictures open out of the beam again and run through the dial once more, a zoom, then a turn. Then they are outlines; three of the
+    things that went by run past in them; and the last one, the sky, grows into the ball of p4_join, which p4_turn opens on."""
+    if t < B.s(7):
         return
-    tk, to, tr, tn, ts = cue(B, 7, 'half a'), cue(B, 7, 'It was one'), cue(B, 8, 'a trunk'), B.s(9), cue(B, 9, 'that turning')
-    fall = at(t, tn - 0.75, 1.25)                             # the light gathers: every branch draws back into the root
-    x0, y0 = ROOT
-    T = [(x0 + 1.02 * x, y0 + 1.02 * y) for _, x, y, _ in TIPS]
-    src = [(8 + s, 7.15) for s in ROW_S] + [(x, WY) for x in WX]
-    names = at(t, tr - 0.3, 0.8)
-    for k, (sx, sy) in enumerate(src):                       # fourteen lights on their way to the eight tips
-        i = (3 * k) % 8
-        u = at(t, B.s(7) + 0.1 + 0.05 * k, 1.5)
-        f = at(t, B.s(7) - 0.1, 0.4) * (1 - at(t, tk + 0.3 + 0.03 * k, 0.6))
-        glowdot(ax, lerp(sx, T[i][0], u), lerp(sy, T[i][1], u) + 0.9 * math.sin(math.pi * u) * (1 if k % 2 else -0.4), mix(YELLOW, TCOL[i], u), f, ms=13, r=3)
-    grow = at(t, to - 0.2, 1.7)                              # from every tip a little of its branch, and at last the rest of the way down
-    stub = at(t, tk + 0.4, 1.2)
-    for bx, by, st, i, trunk in branches():
-        X, Y = x0 + 1.02 * bx, y0 + 1.02 * by
-        if trunk:
-            q = 0.22 * stub + 0.78 * grow
-            X, Y = X[::-1], Y[::-1]
-        else:
-            q = at(t, to + 0.5 + 0.9 * (1 - st), 0.9) * (1 - ease(2.2 * fall))
-        if q <= 0 or fall >= 1:
+    c_one, c_beh, c_zoom, c_past, c_turn = (cue(B, 7, f) for f in ('and one of them', 'And behind', 'a zoom', 'and past', 'a turn'))
+    c_out, c_two, c_in, ts = cue(B, 8, 'only the outline'), cue(B, 8, 'The next two'), cue(B, 8, 'and go inside'), cue(B, 9, 'that turning')
+    gather = 1 - at(t, B.s(7) + 0.1, 1.5)
+    outline = at(t, c_out - 0.1, 0.6)
+    leave = at(t, c_in - 0.1, 0.8)
+    lam, ph = lam_at(t, B), sky_phase(t, B)
+    near = math.exp(-((lam - EDGE) / 0.25) ** 2) * (1 - outline)
+    for i, (name, f) in enumerate(PANELS):
+        out = leave if i != 5 else at(t, c_in + 0.15, 0.8)
+        a = (1 - gather) ** 0.6 * (1 - out)
+        if a <= 0.01:
             continue
-        x, y = partial(X, Y, q)
-        if fall > 0 and trunk:
-            x, y = partial(x[::-1], y[::-1], 1 - fall)
-            glowdot(ax, x[-1], y[-1], mix(TCOL[i], WHITE, 0.6), min(1.0, 5 * fall), ms=11, r=3, zorder=5)
-        ax.plot(x, y, color=TCOL[i], lw=3.2 if trunk else 1.3, alpha=0.88 if trunk else 0.42, solid_capstyle='round', zorder=2)
-    for i, (kind, x, y, r) in enumerate(TIPS):               # the creatures of the opening
-        q = ease((t - tk - 0.12 * i) / 1.3)
-        fade = 1 - names
-        if q > 0 and fade > 0:
-            draw_creature(ax, kind, x0 + 1.12 * x, y0 + 1.10 * y + 0.22, 0.9 * r, q, TCOL[i], fade, spin=0.14 * math.sin(1.6 * t + i))
-    if t < B.s(8) - 0.2:
-        return
-    # the trunk is the dial; light runs up from it, and where it arrives there is a proof
-    col = at(t, tr - 0.2, 1.0)
-    run = (t - tr - 0.25) / 1.05
-    for bx, by, st, i, trunk in branches():
-        if not trunk or run <= 0 or fall > 0.3:
-            continue
-        for n in range(8 if fall < 0.02 else 0):
-            g = run - 0.10 * ((3 * i) % 8) - 1.0 * n
-            if 0 < g < 1.15:
-                X, Y = partial(x0 + 1.02 * bx, y0 + 1.02 * by, min(1.0, g))
-                tail = max(0, len(X) - 9)
-                glow(ax, X[tail:], Y[tail:], mix(TCOL[i], WHITE, 0.5), 1 - ease((g - 0.95) / 0.2), lw=5, r=2, zorder=4)
-        if NM[i]:
-            q = at(t, tr + 0.25 + 1.05 * (0.10 * ((3 * i) % 8) + 0.85), 0.4) * (1 - at(t, tn - 0.95, 0.4))
-            tx, ty = T[i]
-            ha = 'right' if i == 0 else 'left' if i in (5, 6) else 'center'
-            dx = {'right': -0.18, 'left': 0.18, 'center': 0.0}[ha]
-            ax.text(tx + dx, ty + (0.0 if ha != 'center' else 0.36), NM[i], color=RED if NM[i] == 'fluids' else WHITE, fontsize=24, ha=ha, va='center', alpha=q)
-    # the dial opens into the ball of the sky: p4_turn starts from this picture, at rest
+        seen = 1 - 0.80 * outline * (1 - at(t, c_two - 0.1, 0.6) * (i == 5))
+        run = at(t, cue(B, 8, PASS[i]) - 0.15, 0.35) if i in PASS else 0.0
+        r = rect(i, gather)
+        if seen * (1 - run) > 0.01:
+            px = cam(fig, 0, 0, 2.95, rect=r, zorder=1)
+            q = a * seen * (1 - run)
+            f(px, lam, q, t, ph) if f is p_sky else f(px, lam, q, t)
+        if gather < 0.3:
+            ax.text(16 * (r[0] + r[2] / 2), 9 * r[1] - 0.08, name, color=WHITE, fontsize=22, ha='center', va='top', alpha=a * (1 - 3 * gather) * (1 - 0.6 * outline) * (1 - ease(2 * run)))
+            if run > 0.5:
+                ax.text(16 * (r[0] + r[2] / 2), 9 * r[1] - 0.08, PASS[i], color=WHITE, fontsize=22, ha='center', va='top', alpha=a * ease(2 * run - 1))
+        cx, cy = 16 * (r[0] + r[2] / 2), 9 * (r[1] + r[3] / 2)
+        if run > 0:
+            clips.tile(ax, clips.clip(*BACK[i]), t, cx, cy, 4.25, a * run)
+        fr = max(0.9 * near, 0.85 * outline) * a
+        if fr > 0.02:
+            ax.add_patch(mp.FancyBboxPatch((16 * r[0], 9 * r[1]), 16 * r[2], 9 * r[3], boxstyle='round,pad=0,rounding_size=0.15', fill=False, ec=YELLOW, lw=2.4, alpha=fr, zorder=4))
+    # one of them for every prime: the dials again, in a row under the pictures
+    row = at(t, c_one - 0.2, 0.7) * (1 - at(t, c_beh - 0.35, 0.5))
+    if row > 0:
+        u = np.linspace(0, 2 * math.pi, 80)
+        for i, (p, ap) in enumerate(curve_dials()[:9]):
+            q = row * at(t, c_one - 0.2 + 0.09 * i, 0.4)
+            x, y, R = 1.75 + 1.5 * i, 1.28, 0.50
+            ax.plot(x + R * np.cos(u), y + R * np.sin(u), color=YELLOW, lw=2.2, alpha=q)
+            ang = math.acos(ap / (2 * math.sqrt(p))) + 0.0
+            for sg, c in ((1, GOLD), (-1, BLUE)):
+                glowdot(ax, x + R * math.cos(ang), y + sg * R * math.sin(ang), c, q, ms=9, r=2)
+            ax.text(x, y, str(p), color=WHITE, fontsize=22, ha='center', va='center', alpha=q)
+        ax.text(15.1, 1.28, r'$\cdots$', color=WHITE, fontsize=28, ha='center', va='center', alpha=row)
+    # and the one dial: outside the edge a zoom, inside it a turn
+    d = at(t, c_beh - 0.1, 0.7) * (1 - at(t, c_out - 0.4, 0.5))
+    if d > 0:
+        ax.plot([DX(0), DX(8.4)], [RAIL] * 2, color=GREY, lw=3.4, alpha=d, solid_capstyle='round', zorder=3)
+        ax.plot([DX(0), DX(EDGE)], [RAIL] * 2, color=YELLOW, lw=5.5, alpha=0.85 * d, solid_capstyle='round', zorder=3)
+        ax.plot([DX(EDGE)] * 2, [RAIL - 0.27, RAIL + 0.27], color=YELLOW, lw=3.4, alpha=d, zorder=3)
+        ax.text(DX(6.6), RAIL + 0.68, 'a zoom', color=GOLD, fontsize=28, ha='center', va='center', alpha=d * at(t, c_zoom - 0.1, 0.4), zorder=8)
+        ax.text(DX(1.9), RAIL + 0.68, 'a turn', color=YELLOW, fontsize=28, ha='center', va='center', alpha=d * at(t, c_turn - 0.1, 0.4), zorder=8)
+        glowdot(ax, DX(lam), RAIL, WHITE, d, ms=17 + 8 * near, r=4, zorder=7)
+    # the sky of the last picture closes into a ball, and comes up close
     end = B.e(9) + TAIL - 0.6
-    w = at(t, ts - 0.25, 1.7)
-    if w > 0:
-        slow = 1 - min(1.0, (t - ts + 0.25) / (end - ts + 0.25))
-        J.sky(ax, turn=-2.4 * slow * slow, a=at(t, ts - 0.25, 0.7), cx=lerp(x0, J.CX, w), cy=lerp(1.62, J.CY, w), R=lerp(0.95, 3.3, w), zorder=8 if t < end else 2)
-        rim = 1 - at(t, ts + 0.55, 0.9)
-        u = np.linspace(0, 2 * math.pi, 160)
-        glow(ax, lerp(x0, J.CX, w) + lerp(0.95, 3.3, w) * np.cos(u), lerp(1.62, J.CY, w) + lerp(0.95, 3.3, w) * np.sin(u), YELLOW, rim, lw=3, r=3, zorder=12)
-    col *= 1 - at(t, ts - 0.25, 0.5)
-    if col > 0:
-        R, yc = 0.95 * lerp(0.2, 1.0, at(t, tr - 0.2, 1.0)), 1.62
-        u = np.linspace(0, 2 * math.pi, 90)
-        beatn = math.exp(-3.0 * ((run % 1.0) if run > 0 else 1.0)) if fall < 0.02 else 1.2 * math.exp(-((t - tn - 0.4) / 0.3) ** 2)
-        ax.add_patch(mp.Circle((x0, yc), R, color=BG, alpha=col, zorder=6))
-        glow(ax, x0 + R * np.cos(u), yc + R * np.sin(u), YELLOW, col, lw=3 + 2.5 * beatn, r=3, zorder=7)
-        ang = math.acos(max(-1, min(1, lam_at(t, B) / EDGE)))
-        for sg, c in ((1, GOLD), (-1, BLUE)):
-            glowdot(ax, x0 + R * math.cos(ang), yc + sg * R * math.sin(ang), c, col, ms=14, r=3, zorder=8)
-        ax.plot([x0, x0], [yc - R, yc + R], color=YELLOW, lw=1.2, alpha=0.5 * col, zorder=7)
-        ax.text(x0, yc, '½', color=WHITE, fontsize=28, ha='center', va='center', alpha=col, zorder=9)
+    s_ = at(t, c_in, 0.9)
+    if s_ > 0:
+        r = rect(5)
+        w = at(t, ts - 0.25, 1.7)
+        slow = 1 - min(1.0, (t - c_in) / (end - c_in))
+        J.sky(ax, turn=-3.4 * slow * slow, a=s_, cx=lerp(16 * (r[0] + r[2] / 2), J.CX, w), cy=lerp(9 * (r[1] + r[3] / 2), J.CY, w), R=lerp(1.18, 3.3, w), zorder=8 if t < end else 2)
 
 
 def draw(fig, t, B):
@@ -648,4 +639,4 @@ def draw(fig, t, B):
     txt(ax, 8, 1.35, 'one proof, or many?', at(t, 1.7, 0.7) * (1 - at(t, B.e(1) - 0.7, 0.6)), size=32, color=YELLOW, ha='center')
     beam(ax, t, B)
     windows(ax, t, B)
-    tree(ax, t, B)
+    six_again(fig, ax, t, B)

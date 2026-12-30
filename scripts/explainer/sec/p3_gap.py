@@ -71,7 +71,7 @@ Claims:
 - the first sweep drawn moves the pattern one slice back and leaves it fainter (`sweep_deep`, `sweep_contract`); the second is the case of sides
   that share nothing -> schematic drawing
 - how much the glow fades from slice to slice -> schematic drawing (the proved share is tiny: 0.001/576)
-Changed from the last cut: (26 December) the flat grids, the rough coarsening and the three worlds with one picture are new (beats 10 and 11); the range for any number of colours is on the ruler.
+Changed from the last cut: (27 December) beat 1 names the state that no step changes "light", for the rest of the film; until there and in p3_ladder the word is only used of rays. (26 December) the flat grids, the rough coarsening and the three worlds with one picture are new (beats 10 and 11); the range for any number of colours is on the ruler.
 Before that: Poincare's inequality (beats 3 and 4) is new. Before that: the ring of dots with an invented rate is replaced by a real network with its computed patterns; the table of four
 rows ("proved", "open") by the proof itself. The vacuum energy beat is dropped (it belongs to the universe, not to the gap), and the boost and
 the ranks 18 and 26 are left to p3_ladder.
@@ -88,8 +88,8 @@ TITLE = 'How fast does a step forget?'
 BEATS = [
     ("Every step mixes things up a little. How fast does it forget? Here's a real network. Each ball is a curve, and each line is one step at "
      "the prime five.", 0.2),
-    ("Put all the light on one ball, and let every step share it out. One state never changes: the even glow. Everything else is a pattern of "
-     "too much and too little, and it dies.", 0.6),
+    ("Put a glow on one ball, and let every step share it out. One state never changes: the even one, every ball alike. We'll call that state light. "
+     "Everything else is a pattern of too much and too little, and it dies.", 0.7),
     ("The two roots say why. The even state has roots five and one. Every other pattern's roots are mirror images on the circle, so their sum "
      "falls short. That shortfall is the gap.", 0.6),
     ("There's a way to say it without roots, and it goes back to Henri Poincaré. Paint the balls however you like. Every line is "
@@ -284,7 +284,7 @@ def network(ax, t, a, cx, cy, sc, val, kind='light', size=0.058, flow=0.0, src=N
     return P
 
 
-PATTERN_START = 7                                                 # the ball that gets all the light
+PATTERN_START = 7                                                 # the ball that gets all the glow
 
 
 def bars(ax, t, a, B, steps, x0=10.2, y0=1.9, w=5.0, h=5.2):
@@ -847,8 +847,10 @@ def draw(fig, t, B):
             if sg < 1:
                 if even > 0.5:
                     network(ax, t, a * (1 - sg), cx, cy, sc, np.full(n, 1.0) * even, 'even')
-                    txt(top, 12.6, 4.9, 'the even glow', even, size=34, color=GREEN, ha='center')
-                    txt(top, 12.6, 4.2, 'every step leaves it alone', even, size=24, color=GREY, ha='center')
+                    named = cue(B, 1, 'that state light')                  # the word for it, here and from here on
+                    txt(top, 12.6, 5.1, 'every ball alike', even * at(t, cue(B, 1, 'every ball') - 0.2, 0.5) * (1 - at(t, named - 0.1, 0.35)), size=34, color=GREEN, ha='center')
+                    txt(top, 12.6, 5.1, 'light', even * at(t, named + 0.25, 0.5), size=54, color=GREEN, ha='center')
+                    txt(top, 12.6, 4.15, 'the state no step changes', even, size=24, color=GREY, ha='center')
                 else:
                     network(ax, t, a * (1 - sg), cx, cy, sc, v * B.q(1, 0.6, 0.8) + (1 - B.q(1, 0.6, 0.8)) * 0.3, 'light',
                             flow=min(1.0, fl) if fl < 1 and t > go else 0.0, src=pre)

@@ -48,6 +48,7 @@ Claims:
 - the answer blows up on these walls: that the poles of the planar tree amplitude lie on them is known (Hodges, arXiv 0905.1473; Arkani-Hamed and Trnka) and not in the
   project; proved here is only that such a wall is a light ray -> `bracket_eq_zero_iff`
 - "Penrose had wanted to start from that": rays first, points after -> twistor theory, 1967, the next chapter
+27 December: the triangle's "light" is called its glow, because light here is a ray.
 """
 import collections, itertools, random
 from engine import cue as word_at
@@ -63,14 +64,14 @@ BEATS = [
     ("Five equal lenses can do it too: let their focal length be the golden ratio squared, the number Penrose's tiles multiply by.", 0.2),
     ("Now two rays at once. Their heights at the corners make five arrows, each further round than the last. That's what positive means here. And "
      "the five cuts are the whole-number points of that space, the positive Grassmannian, with neighbours spanning one square.", 0.2),
-    "Something else doesn't care. Give a triangle a light of its own. At each side it burns without limit, and just beyond, it's "
+    "Something else doesn't care. Give a triangle a glow of its own. At each side it burns without limit, and just beyond, it's "
     "negative.",
     ("Put the next triangle beside it. At the wall between them, one runs to plus infinity and the other to minus infinity, at the same rate. "
      "Add them, and the wall goes out.", 0.3),
-    ("Add the third, and only the outside burns. Now cut it any way you like: the light stays the same. The inner walls were never part of the "
+    ("Add the third, and only the outside burns. Now cut it any way you like: the glow stays the same. The inner walls were never part of the "
      "answer. Only the shape is.", 0.5),
     "That is the idea of the amplituhedron, by Nima Arkani-Hamed and Jaroslav Trnka: one shape, its outer walls, and no diagrams to add. That "
-    "its light is how gluons scatter is their proposal. Proved here: the polygon, and that inside the shape, for any number of particles, no wall "
+    "its glow is how gluons scatter is their proposal. Proved here: the polygon, and that inside the shape, for any number of particles, no wall "
     "changes sign.",
     ("And it builds up. The five cuts, one flip apart, close into a ring. Give each arrow three numbers instead of two, and the cuts become "
      "charts. Six arrows: fifty, in the pattern D four. Seven: eight hundred and thirty-three, E six. Eight: twenty-five thousand and eighty, E eight. "
@@ -467,7 +468,7 @@ def light(ax, t, B):
     c_give, c_burn, c_neg = (cue(B, 4, f) for f in ('Give a triangle', 'it burns', 'just beyond'))
     c_next, c_wall, c_plus, c_minus, c_rate, c_add, c_out = (cue(B, 5, f) for f in (
         'Put the next', 'At the wall', 'plus infinity', 'the other to minus', 'at the same rate', 'Add them', 'the wall goes'))
-    c_third, c_any, c_same, c_inner, c_only = (cue(B, 6, f) for f in ('Add the third', 'Now cut it', 'the light stays', 'The inner walls', 'Only the shape'))
+    c_third, c_any, c_same, c_inner, c_only = (cue(B, 6, f) for f in ('Add the third', 'Now cut it', 'the glow stays', 'The inner walls', 'Only the shape'))
     back = ease((t - B.e(5) + 0.4) / 1.2)
     gone = by(t, B.s(7), 0.8)
     cen = complex(lerp(5.35, 8.0, back), lerp(4.5, 4.45, back))
@@ -642,7 +643,7 @@ def solid(ax, t, B):
     if t < B.s(7) or t > B.s(8) + 0.9:
         return
     c_one, c_walls, c_no, c_prop, c_prov, c_poly, c_in, c_sign = (cue(B, 7, f) for f in (
-        'one shape', 'its outer walls', 'and no diagrams', 'That its light', 'Proved here', 'the polygon', 'and that inside', 'no wall changes'))
+        'one shape', 'its outer walls', 'and no diagrams', 'That its glow', 'Proved here', 'the polygon', 'and that inside', 'no wall changes'))
     out = 1 - by(t, B.s(8) - 0.3, 0.8)
     grow = ease((t - B.s(7) + 0.05) / 2.6)
     P5 = np.array([corner(j, complex(8.0, 4.45), 3.1) for j in range(5)])

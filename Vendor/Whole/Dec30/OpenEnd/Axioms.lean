@@ -14,6 +14,8 @@ import Vendor.Whole.Dec30.OpenEnd.FractalInvariance
 import Vendor.Whole.Dec30.OpenEnd.GoldenAngle
 import Vendor.Whole.Dec30.OpenEnd.WindingFamily
 import Vendor.Whole.Dec30.OpenEnd.WindingEveryLevel
+import Vendor.Whole.Dec30.OpenEnd.ResonanceLocation
+import Vendor.Whole.Dec30.OpenEnd.ResonanceEveryLevel
 
 #print axioms RH.OpenEnd.lead_wave
 #print axioms RH.OpenEnd.P_mulVec
@@ -248,3 +250,25 @@ import Vendor.Whole.Dec30.OpenEnd.WindingEveryLevel
 #print axioms RH.OpenEnd.WindingFamily.mode_walls
 #print axioms RH.OpenEnd.WindingFamily.no_halfway
 #print axioms RH.OpenEnd.WindingEveryLevel.every_level_walls
+#print axioms RH.OpenEnd.ResonanceLocation.form_add
+#print axioms RH.OpenEnd.ResonanceLocation.form_sub
+#print axioms RH.OpenEnd.ResonanceLocation.form_smul
+#print axioms RH.OpenEnd.ResonanceLocation.form_zero
+#print axioms RH.OpenEnd.ResonanceLocation.form_P
+#print axioms RH.OpenEnd.ResonanceLocation.form_B_real
+#print axioms RH.OpenEnd.ResonanceLocation.null_quadratic
+#print axioms RH.OpenEnd.ResonanceLocation.form_self
+#print axioms RH.OpenEnd.ResonanceLocation.resonance_outside
+#print axioms RH.OpenEnd.ResonanceLocation.resonance_left_of_line
+#print axioms RH.OpenEnd.ResonanceLocation.brandt_same
+#print axioms RH.OpenEnd.ResonanceLocation.balance_167
+#print axioms RH.OpenEnd.ResonanceLocation.resonance_167
+#print axioms RH.OpenEnd.ResonanceEveryLevel.stepC_real
+#print axioms RH.OpenEnd.ResonanceEveryLevel.stepC_balance
+#print axioms RH.OpenEnd.ResonanceEveryLevel.family_resonance
+#print axioms RH.OpenEnd.ResonanceEveryLevel.sq_pos
+#print axioms RH.OpenEnd.ResonanceEveryLevel.sq_sq
+#print axioms RH.OpenEnd.ResonanceEveryLevel.symm_herm
+#print axioms RH.OpenEnd.ResonanceEveryLevel.family_diag
+#print axioms RH.OpenEnd.ResonanceEveryLevel.family_secular
+#print axioms RH.OpenEnd.ResonanceEveryLevel.every_level_resonances

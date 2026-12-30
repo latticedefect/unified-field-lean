@@ -33,6 +33,7 @@ CITED = [
     (O + 'GoldenAngle', ['fib_div_phi_sq', 'golden_angle', 'golden_angle_sub', 'golden_angle_floor']),
     (O + 'WindingFamily', ['mass_hop', 'eigen_sq_le', 'vacuum_walls', 'mode_walls']),
     (O + 'WindingEveryLevel', ['every_level_walls']),
+    (O + 'ResonanceLocation', ['null_quadratic', 'resonance_outside', 'resonance_left_of_line', 'resonance_167']),
     (MR + 'MassRule', ['mass_rule', 'light_iff', 'energy_momentum']),
     (MR + 'TurnCost', ['pair_is_dirac', 'mass_of_phase', 'fair_turns_no_mass']),
     (MR + 'TurnHand', ['crystal_no_mass', 'every_turn', 'mass_is_rate']),
@@ -62,6 +63,7 @@ BODY = N.STORY + r'''
 <section class="story" id="leak">
   <h2>Leaking at 167</h2>
   <p>Opening a cell multiplies the closed determinant by 1 + (u − qu²)G<sub>c</sub>(u), where G<sub>c</sub> is the network's Green function at that cell ({{open_green}}, {{secular}}); its Taylor coefficients are the Hecke operators' diagonal entries there ({{green_taylor}}), and the echo is its ratio at the two mirror points ({{echo_green}}). At 167, G<sub>c</sub> is the Stieltjes transform of a probability measure with weight U<sub>ci</sub>² on mode i ({{weight_eq}}), every pole but the photon's on Ramanujan's range ({{cusp_ramanujan}}, {{leaking167}}).</p>
+  <p>Where those resonances lie follows from the opened matrix read on its own null vector ψ: its weight N, its weight M at the opened cell and ⟨ψ, Bψ⟩ satisfy a real quadratic in u ({{null_quadratic}}), so a non-real resonance has q|u|²(N − M) = N. It lies on or outside the critical circle, on it exactly when its mode is dark at the cell ({{resonance_outside}}); in u = q<sup>−s</sup>, Re s ≤ ½ ({{resonance_left_of_line}}), at every cell of the 167 network ({{resonance_167}}). Opening a cell pushes every mode that touches it off the critical line, always to the same side, each to its own radius; the golden pair, dark at a flip-fixed cell, stays on the line.</p>
 </section>
 
 <section class="story" id="pent">
@@ -105,7 +107,7 @@ BODY = N.STORY + r'''
   <p class="not"><b>Computed</b> in this page: the eigenvalues of the two rings, the network at 167 and its notes, the roots of each note's local factor and its winding, counted and integrated.</p>
   <p class="not"><b>Readings.</b> That the networks are physical space and their modes particles; the photon's weight as the mass share; the chain's mass ladder φⁿ; every value of α (speculative); the spin-½ reading of the Möbius ring.</p>
   <p class="not"><b>Not so.</b> The chain's own shell coefficients break its phase law ({{off_phase}}); its gap of the five tetrahedra, 7π/72, is 17.5°, while the gap is 7.356°; and its steps from these toys to the zeros of ζ do not follow (the tree's reading, <span class="mono">intake/raw/plans_2026-11-21/drh_challenge/DERIVATION_READING.md</span>).</p>
-  <p class="not"><b>Open.</b> Where the roots of the secular equation at 167 lie (by computation they do not line up on one circle); several open cells at once.</p>
+  <p class="not"><b>Open.</b> The real resonances of an opened network, which the null-vector argument does not place; several open cells at once.</p>
   <details class="card"><summary>The two definitions behind the pentagon and the winding</summary><pre class="lean">__RIM__</pre><pre class="lean">__WIND__</pre><pre class="lean">__IH__</pre></details>
   <details class="card"><summary>The theorems on this page</summary><table class="thm">__ROWS__</table></details>
 </section>

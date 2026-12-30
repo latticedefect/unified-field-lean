@@ -1,10 +1,10 @@
-"""One minus sign: the light cone, the table of overlaps, Weil's form, and the close of the film.
+"""One minus sign: the light cone, the table of overlaps, Weil's form, and the last turn of time.
 
 The idea: a form with exactly one minus has a rule (whatever is square to an arrow that counts minus counts plus), and that one rule is the light cone, Hodge's
 theorem on a curve times itself, and the Riemann hypothesis for the waves that the primes weigh. One picture carries it all the way: the cone y^2 = (1 + c) x^2 +
 (1 - c) z^2 with its floor. While both numbers are positive it stands; when one goes negative a second direction counts minus, and the cone falls over. The viewer
 should come away knowing why "never a second minus" is what holds the roots on their circle, what is proved about it and what is open. Then the minus is turned
-into a plus, the cone closes into the sky, and the film ends where Part IV began.
+into a plus, and the cone closes into the sky on which the last chapter opens.
 
 Claims (T = theorem of the tree, C = classical, N = computed here):
 - steps in space count plus, in time minus, light nothing; what is square to an arrow inside the cone lies outside it -> C (reversed Cauchy-Schwarz); T
@@ -29,19 +29,16 @@ Claims (T = theorem of the tree, C = classical, N = computed here):
   Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralSeat.lean:203 ghost_is_photon (minus on the even state, not minus on anything square to it). Theorems/Thm_RH_PencilGaps_pencilGram_card_negEigen_le_one.lean
   and Thm_RH_KreinLanger_kernel_card_negEigen_le_one.lean say it for any vectors, but take that bound as a field of their tower. Drawn: the tables at p = 23, 47, 71 for steps at two,
   computed with Sage: -1 once, all others between 1.7 and 8
-- for the billiard's notes: a finite sum of chances at every storey of spin is the same as Ramanujan's bound -> T Vendor/Whole/Dec26/RootInputs/BornIsRamanujan.lean rp_iff_symPowBorn, and
+- for the billiard's notes: a finite sum of chances for every spin (every symmetric power) is the same as Ramanujan's bound -> T Vendor/Whole/Dec26/RootInputs/BornIsRamanujan.lean rp_iff_symPowBorn, and
   Dec25/ColeyProblems/RamanujanBianchi.lean SymPowBorn (the squares |A(n)|^2, weighed by n to a power beyond one, add up): an equivalence, no progress on it; the bound itself is open.
-  Drawn at the prime two: storey k has the k + 1 numbers r^(k - 2j) at the angles (k - 2j) theta, and a finite sum keeps them inside the circle of radius root 2; theta from the
+  Drawn at the prime two: the floor of spin k/2 has the k + 1 numbers r^(k - 2j) at the angles (k - 2j) theta, and a finite sum keeps them inside the circle of radius root 2; theta from the
   first odd note's computed value -1.0683 at two; the size r = 1.12 off the circle is made up ("suppose"). The note's own is on the circle, as far as computed
-- the ladder of holes, d = 8, 16, 24, 32; a finite rung sees at most (its dimension less one) independent waves; the ladder cannot stop; with the bridge, the Riemann hypothesis
-  once more -> T Vendor/Whole/Nov05/DimCascade.lean:87 rung_rank_bound, :96 cascade_continues, :77 rh_of_dimCascade. The bridge from waves to rungs is a hypothesis there; of the
-  rungs only the one at 32 is built (Vendor/Nov02/CascadeBridge.lean level167). That a rung sees a wave at its true length is part of that hypothesis (U_weil). How many arrows a rung holds in the picture -> schematic drawing, said on screen
 - the last turn: x^2 + z^2 + s y^2 = w^2 with s from -1 to 1 -> computed; that time turned imaginary changes the sign -> C (Wick)
-- zoom and turn, and the edge between them as the mirror at one half -> Part III, IV.1 (T Vendor/Whole/Dec25/PenroseSky/Sky.lean boost_sky, ramanujan_iff_sky_turns); the tree
-  is the one of Part I and Part III -> schematic drawing. The dials are the settings of y^2 = x^3 - x at the primes 3 to 29, counted here
-- "why it turns up in both, nobody knows yet" -> open; "one motion" is the project's reading (README claim 6)
+Changed 27 December (the film read as one script): the ladder of cones is cut with its picture; the last two beats, the tree and the stars, are now the chapter
+p5_tree; this one ends on the sky at rest; "a storey of spin" is "every spin there is", in the voice and on the labels; the rule of beat 1 and the one bar of beat 2
+have a pause after them, and beat 2 is split for it.
 """
-from engine import cue as word_at
+from engine import cue as word_at, TAIL
 from kit import *
 import p4_join as J
 
@@ -49,9 +46,10 @@ TITLE = 'One minus sign'
 BEATS = [
     ("One minus sign. A step through space counts plus, a step through time counts minus, and light is where they cancel. What can one minus do?", 0.2),
     ("It brings a rule. Take any arrow inside the cone, and the floor that's square to it. Tip the arrow, and the floor tips to meet it, but it can never get "
-     "in. One arrow counts minus, its whole floor counts plus.", 0.4),
+     "in. One arrow counts minus, its whole floor counts plus.", 0.9),
     ("You can see that without the cone. Take any arrows, and write down every pair's overlap: the Gram table again, and its index. Add as many arrows as you "
-     "like. At most one bar ever hangs down, never a second. And on the floor every squared length is a fair chance, as Born's rule needs.", 0.3),
+     "like. At most one bar ever hangs down, never a second.", 0.8),
+    ("And on the floor every squared length is a fair chance, as Born's rule needs.", 0.7),
     ("André Weil's curves obey it. Multiply a curve by itself, and count how curves on that surface cross. The one odd direction is the rows and columns together. "
      "Drop two curves onto its floor, a step at one prime and standing still, and the shape of that floor is our quadratic. The floor can never change sign, so the "
      "two roots can't leave the circle.", 0.4,
@@ -62,14 +60,9 @@ BEATS = [
      "down: the one whose tones are zeta itself. The Riemann hypothesis says it's the only one.", 0.3),
     ("A zero off the line would be a ghost: a second bar drops, and the cone falls over. Every prime has a finite table of its own, and there it's proved: never "
      "more than one. For all the waves at once it's Riemann's hypothesis, and that's proved too.", 0.3),
-    ("For the billiard's notes, ask that the chances add up to something finite, at every storey of spin, and you've asked for exactly Ramanujan's bound. That one's "
-     "still open.", 0.4),
-    ("The project also hopes for a ladder of black holes, each rung with a cone of its own: one time, and room for only so many waves, so it could never stop. "
-     "If every wave can be seen on some rung, at its true length, the rule follows again. That bridge is assumed. Nobody has built it.", 0.3),
-    ("Now turn time one last time. The minus becomes a plus, the cone closes, and every direction is alike. A sky.", 0.5),
-    ("We set out from a tree with many branches. Climb down them, and again and again there's one motion: a zoom, and a turn, and between them a mirror at one "
-     "half.", 0.6),
-    ("The same motion moves the stars, and sets a dial at every prime. Why it turns up in both, nobody knows yet.", 3.2),
+    ("For the billiard's notes, ask that the chances add up to something finite, for every spin there is, and you've asked for exactly Ramanujan's bound. That one's "
+     "still open.", 0.5),
+    ("Now turn time one last time. The minus becomes a plus, the cone closes, and every direction is alike. A sky.", 1.2),
 ]
 PLUS, MINUS = TEAL, GOLD
 
@@ -162,19 +155,6 @@ def prepare(work):
 @lru_cache(maxsize=1)
 def D():
     return dict(np.load(data_path(workdir(), 'p5_positive.npz')))
-
-
-@lru_cache(maxsize=None)
-def curve_dials():
-    """For y^2 = x^3 - x: (p, a_p), a_p = p less its points off infinity."""
-    out = []
-    for p in (3, 5, 7, 11, 13, 17, 19, 23, 29):
-        sq = np.zeros(p, int)
-        for y in range(p):
-            sq[y * y % p] += 1
-        out.append((p, p - int(sum(sq[(x ** 3 - x) % p] for x in range(p)))))
-    assert dict(out)[5] == -2 and all(a * a < 4 * p for p, a in out)
-    return out
 
 
 # --------------------------------------------------------------------------------------------------------------------------- the cone and its floor
@@ -354,12 +334,13 @@ ETA = np.diag([1.0, -1.0, 1.0])
 
 
 def table_scene(fig, t, B):
-    """Beat 2: arrows in the cone, their table, and the table's own numbers."""
-    a = float(t >= B.s(2) + 1.0) * (1 - at(t, B.s(3) - 0.2, 0.8))          # the cone has just arrived here
+    """Beats 2 and 3: arrows in the cone, their table, and the table's own numbers."""
+    a = float(t >= B.s(2) + 1.0) * (1 - at(t, B.s(4) - 0.2, 0.8))          # the cone has just arrived here
     if a <= 0:
         return
     ax = cam(fig)
-    tk, tw, ti, tm, to, tn, tf, tb = (cue(B, 2, f) for f in ('Take any', 'and write', 'and its index', 'Add as many', 'At most one bar', 'never a second', 'And on the floor', "as Born's"))
+    tk, tw, ti, tm, to, tn = (cue(B, 2, f) for f in ('Take any', 'and write', 'and its index', 'Add as many', 'At most one bar', 'never a second'))
+    tf, tb = cue(B, 3, 'on the floor'), cue(B, 3, "as Born's")
     fl = at(t, tf - 0.2, 0.8)
     out = at(t, B.s(2) + 1.2, 0.9) * (1 - at(t, tf - 0.5, 0.8))       # without the cone: only the arrows stay
     S = lorentz(ax, a * (1 - 0.80 * out), 3.7, J.CY, 0.80, disc=(3.1 * np.array([1.0, 0, 0]), 3.1 * np.array([0, 0, 1.0])), disc_a=(0.25 + 0.75 * fl) * (1 - out) ** 0.5)
@@ -412,13 +393,13 @@ def floor_axes():
 
 
 def weil_scene(fig, t, B):
-    """Beat 3: rows and columns, a step and standing still, on a curve times itself; the floor they span, and the roots on their circle."""
-    s, e = B.s(3), B.s(4)
+    """Beat 4: rows and columns, a step and standing still, on a curve times itself; the floor they span, and the roots on their circle."""
+    s, e = B.s(4), B.s(5)
     a = at(t, s - 0.1, 0.8) * (1 - at(t, e - 0.2, 0.7))
     if a <= 0:
         return
     ax = cam(fig)
-    tm, tc, to, tr, tf, ts, tz, tq, tn, tl = (cue(B, 3, f) for f in ('Multiply', 'and count', 'The one odd', 'the rows', 'Drop two', 'a step at', 'and standing', 'and the shape',
+    tm, tc, to, tr, tf, ts, tz, tq, tn, tl = (cue(B, 4, f) for f in ('Multiply', 'and count', 'The one odd', 'the rows', 'Drop two', 'a step at', 'and standing', 'and the shape',
                                                                      'The floor can', "can't leave"))
     c0 = -2 / (2 * math.sqrt(5))
     c = c0 + (0.97 - c0) * at(t, tq + 0.5, 1.7) + 0.21 * at(t, tn - 0.05, 0.6) - (1.18 - c0) * at(t, tl - 0.55, 0.9)
@@ -528,14 +509,14 @@ def mixing(t):
 
 
 def waves_scene(fig, t, B):
-    """Beats 4 and 5: the arrows are waves; their table; the one that hangs down; and what a zero off the line would do."""
-    s4, s5, s6 = B.s(4), B.s(5), B.s(6)
+    """Beats 5 and 6: the arrows are waves; their table; the one that hangs down; and what a zero off the line would do."""
+    s4, s5, s6 = B.s(5), B.s(6), B.s(7)
     a = at(t, s4 - 0.1, 0.8) * (1 - at(t, s6 - 0.2, 0.7))
     if a <= 0:
         return
     ax = cam(fig)
-    tw, tt, tl, to, tz, tr = (cue(B, 4, f) for f in ('the arrows are', 'Their table', 'slid by', 'One wave', 'the one whose', 'The Riemann'))
-    tg, tb, tc, tf, tm, ta, tp = (cue(B, 5, f) for f in ('would be', 'a second bar', 'and the cone', 'Every prime', "and there it's", 'For all the', "and that's proved"))
+    tw, tt, tl, to, tz, tr = (cue(B, 5, f) for f in ('the arrows are', 'Their table', 'slid by', 'One wave', 'the one whose', 'The Riemann'))
+    tg, tb, tc, tf, tm, ta, tp = (cue(B, 6, f) for f in ('would be', 'a second bar', 'and the cone', 'Every prime', "and there it's", 'For all the', "and that's proved"))
     fall = at(t, tb - 0.1, 0.9) - at(t, tf + 0.2, 0.9)
     l2 = 1 - 1.75 * at(t, tb + 0.15, 1.1) + 1.75 * at(t, tf + 0.2, 0.9)
     bad = l2 < 0
@@ -610,15 +591,15 @@ def waves_scene(fig, t, B):
         label(ax, 13.6, 1.75, 'all waves: proved', tb_ * at(t, tp - 0.2, 0.4), GREEN, 28)
 
 
-# ------------------------------------------------------------------------------------------------------------------------------- the storeys
+# ------------------------------------------------------------------------------------------------------------------------------- every spin
 
 def storeys_scene(fig, t, B):
-    """Beat 6: at the prime two, the numbers of every storey of spin; a leak too small to see on the first floor breaks the wall higher up."""
-    a = at(t, B.s(6) - 0.1, 0.8) * (1 - at(t, B.s(7) - 0.2, 0.7))
+    """Beat 7: at the prime two, the numbers of one spin after another, stacked; a leak too small to see at the bottom breaks the wall higher up."""
+    a = at(t, B.s(7) - 0.1, 0.8) * (1 - at(t, B.s(8) - 0.2, 0.7))
     if a <= 0:
         return
     ax = cam(fig)
-    tf, te, tx, to = (cue(B, 6, f) for f in ('ask that', 'at every', 'exactly', "That one's"))
+    tf, te, tx, to = (cue(B, 7, f) for f in ('ask that', 'for every', 'exactly', "That one's"))
     th = math.acos(-1.06833337 / 2)
     r = lerp(1.12, 1.0, at(t, tx - 0.5, 1.4))
     n = 9
@@ -626,11 +607,11 @@ def storeys_scene(fig, t, B):
     f = np.linspace(0, 2 * math.pi, 90)
     wall = math.sqrt(2) * R
     Y = lambda k: 1.35 + 0.78 * k
-    turn = 0.35 * (t - B.s(6))
+    turn = 0.35 * (t - B.s(7))
     for x in (-wall, wall):
         ax.plot([cx + x] * 2, [Y(0) - 0.2, Y(n - 1) + 0.35], color=WHITE, lw=2.4, ls=(0, (5, 4)), alpha=0.8 * a, zorder=2)
     for k in range(n):
-        g = at(t, B.s(6) + 0.1 + (te + 0.3 - B.s(6)) * k / 8, 0.5)
+        g = at(t, B.s(7) + 0.1 + (te + 0.3 - B.s(7)) * k / 8, 0.5)
         if g <= 0:
             continue
         ax.plot(cx + wall * np.cos(f), Y(k) + sq * wall * np.sin(f), color=GREY, lw=1.2, alpha=0.5 * a * g, zorder=2)
@@ -641,7 +622,7 @@ def storeys_scene(fig, t, B):
             out = abs(z) > math.sqrt(2) + 1e-9
             col = RED if out else GOLD if m > 0 else BLUE if m < 0 else WHITE
             glowdot(ax, cx + R * z.real, Y(k) + sq * R * z.imag, col, a * g, ms=13 if out else 10, r=3 if out else 2, zorder=6 + 0.1 * (z.imag < 0))
-    v = a * at(t, te + 0.1, 0.6)                             # the top storey from above
+    v = a * at(t, te + 0.1, 0.6)                             # the highest spin drawn, from above
     if v > 0:
         X, Y0, k1 = 12.6, 4.6, 0.60
         ax.plot(X + k1 * R * np.cos(f), Y0 + k1 * R * np.sin(f), color=YELLOW, lw=2.6, alpha=v, zorder=3)
@@ -651,74 +632,18 @@ def storeys_scene(fig, t, B):
             z = r ** m * np.exp(1j * (m * th + turn))
             out = abs(z) > math.sqrt(2) + 1e-9
             glowdot(ax, X + k1 * R * z.real, Y0 + k1 * R * z.imag, RED if out else GOLD if m > 0 else BLUE if m < 0 else WHITE, v, ms=13 if out else 10, r=3 if out else 2, zorder=6)
-        label(ax, X, Y0 - 2.75, 'the top storey, from above', v * (1 - at(t, to - 0.3, 0.3)), GREY, 22)
+        label(ax, X, Y0 - 2.75, 'the highest, from above', v * (1 - at(t, to - 0.3, 0.3)), GREY, 22)
     leak = at(t, te + 0.2, 0.5) * (1 - at(t, tx - 0.6, 0.5))
     label(ax, 12.6, 7.95, 'suppose a small leak', a * leak, RED, 26)
-    label(ax, 12.6, 7.95, 'on the circle, at every storey', a * at(t, tx + 0.3, 0.5), YELLOW, 26)
-    label(ax, 3.5, Y(0), 'ground floor', a, GREY, 22, ha='right')
+    label(ax, 12.6, 7.95, 'on the circle, for every spin', a * at(t, tx + 0.3, 0.5), YELLOW, 26)
+    label(ax, 3.5, Y(0), 'no spin', a, GREY, 22, ha='right')
     label(ax, 3.5, Y(n - 1), 'more spin', a * at(t, te + 0.4, 0.5), GREY, 22, ha='right')
     arrow(ax, 2.9, Y(0) + 0.5, 2.9, Y(n - 1) - 0.5, a * at(t, te - 0.2, 0.6), GREY, lw=2.2, head=16)
     label(ax, 12.6, 2.1, 'for every note: open', a * at(t, to - 0.1, 0.5), RED, 30)
     label(ax, 15.4, 0.98, 'the prime two', a, GREY, 22, ha='right')
 
 
-# ------------------------------------------------------------------------------------------------------------------------------- the ladder
-
-RX, RY, SLOTS = (3.4, 6.9, 10.4, 13.9), (2.75, 3.8, 4.85, 5.9), (2, 3, 4, 5)
-
-
-def ladder_scene(fig, t, B):
-    """Beat 7: a hole and a cone on every rung, a few places for waves in each, and the bridge the waves would have to cross."""
-    a = at(t, B.s(7) - 0.3, 0.7) * (1 - at(t, B.s(8) - 0.2, 0.7))
-    if a <= 0:
-        return
-    ax = cam(fig)
-    te, to, tr, tn, ti, tb, tl = (cue(B, 7, f) for f in ('each rung', 'one time', 'and room', 'so it could', 'If every', 'That bridge', 'Nobody'))
-    un = at(t, tb - 0.1, 0.7)
-    q = 0
-    for k in range(4):
-        g = at(t, B.s(7) - 0.3 + 0.35 * k, 0.7)
-        if g <= 0:
-            continue
-        x, y = RX[k], RY[k]
-        ax.plot([x - 1.45, x + 1.45], [y - 1.45] * 2, color=GREY, lw=4, alpha=a * g, solid_capstyle='round', zorder=2)
-        if k < 3:
-            ax.plot([x + 1.45, RX[k + 1] - 1.45], [y - 1.45, RY[k + 1] - 1.45], color=GREY, lw=2, alpha=0.6 * a * g, zorder=2)
-        label(ax, x, y - 1.88, '8 dimensions' if k == 0 else str(8 * (k + 1)), a * g, WHITE, 26)
-        c = at(t, te - 0.1 + 0.18 * k, 0.6)
-        ax.add_patch(mp.Circle((x, y), 0.42, fc='#000000', ec=GOLD, lw=3.2, alpha=a * g * (1 - 0.75 * c), zorder=3))
-        for j in range(3):
-            f = np.linspace(0, 1.1, 20) + 2.2 * t + 2 * math.pi * j / 3
-            ax.plot(x + 0.62 * np.cos(f), y + 0.62 * np.sin(f), color=PURPLE, lw=2.4, alpha=0.8 * a * g * (1 - c), zorder=3)
-        S = lorentz(ax, a * g * c, x, y, 0.36, yaw=0.35 + 0.2 * t, zorder=4, apex=False)
-        shot(ax, S, (0, 3.0, 0), a * at(t, to - 0.1 + 0.1 * k, 0.5), MINUS, lw=3.4, head=15, zorder=6)
-        for j in range(SLOTS[k]):
-            f = 2 * math.pi * j / SLOTS[k]
-            shot(ax, S, 3.6 * np.array([math.cos(f), 0.0, math.sin(f)]), a * at(t, tr - 0.1 + 0.08 * q, 0.4), PLUS, lw=2.8, head=13, zorder=6)
-            q += 1
-    up = at(t, tn - 0.1, 0.6)                                # it goes on
-    for j in range(3):
-        glowdot(ax, 15.45, 6.65 + 0.5 * j, GREY, a * up * (0.5 + 0.5 * math.sin(4 * t - 1.2 * j)), ms=8, r=2)
-    U, W = unit_waves(), D()['w']                            # waves on their way over a bridge that is not there
-    b = a * at(t, ti - 0.1, 0.6)
-    if b > 0:
-        for k in range(4):
-            p0, p1 = np.array([1.3, 7.7]), np.array([RX[k], RY[k] + 1.45])
-            u = np.linspace(0, 1, 60)
-            mid = np.array([lerp(p0[0], p1[0], 0.6), 8.15])
-            P = ((1 - u) ** 2)[:, None] * p0 + (2 * u * (1 - u))[:, None] * mid + (u ** 2)[:, None] * p1
-            ax.plot(P[:, 0], P[:, 1], color=mix(GREY, RED, un), lw=2.8, ls=(-10 * t, (4, 4)), alpha=b, zorder=5)
-            for j in range(2):
-                f = (0.16 * (t - ti) + 0.13 * k + 0.5 * j) % 1.0
-                f = f * lerp(1.0, 0.55, un)                  # and none arrives
-                i = int(f * 59)
-                curve_at(ax, P[i, 0], P[i, 1], 0.85, 0.5, U[1 + (k + j) % 5], b * math.sin(math.pi * min(1.0, f / lerp(1.0, 0.55, un))) ** 0.6, WHITE, lw=2.2, zorder=7)
-        label(ax, 1.3, 8.2, 'waves', b, WHITE, 24)
-    label(ax, 15.4, 0.98, 'schematic', a, GREY, 20, ha='right')
-    label(ax, 5.4, 6.55, 'the bridge: assumed, not built', a * un, RED, 28, bbox=dict(boxstyle='round,pad=0.2', fc=BG, ec='none', alpha=0.85 * a * un), zorder=13)
-
-
-# ----------------------------------------------------------------------------------------------------------------------- the turn, and the close
+# ----------------------------------------------------------------------------------------------------------------------- the turn
 
 def quadric(ax, a, s, w, cx=J.CX, cy=J.CY, yaw=0.35, pitch=0.30, col=GREEN, al=0.30):
     """The surface x^2 + z^2 + s y^2 = w^2: the cone at s = -1, w = 0; a ball at s = 1."""
@@ -742,9 +667,13 @@ def quadric(ax, a, s, w, cx=J.CX, cy=J.CY, yaw=0.35, pitch=0.30, col=GREEN, al=0
 def turn_scene(fig, t, B):
     """Beat 8: the sign goes from minus to plus, and the cone closes into the ball of the sky."""
     a = at(t, B.s(8) - 0.2, 0.7)
-    if a <= 0 or t > B.s(9) + 0.2:
+    if a <= 0:
         return
     ax = cam(fig)
+    end = B.e(8) + TAIL - 0.7                                # from here on exactly the shared picture
+    if t >= end:
+        J.sky(ax)
+        return
     tn, tm, tc, ts = (cue(B, 8, f) for f in ('Now turn', 'The minus', 'the cone closes', 'A sky'))
     x = ease((t - tm + 0.2) / (tc + 1.1 - tm))
     s = -1 + 2 * x
@@ -752,7 +681,8 @@ def turn_scene(fig, t, B):
     sky = at(t, ts - 0.7, 1.1)
     quadric(ax, a * (1 - sky), s, w, yaw=0.35 + 0.25 * (t - B.s(8)), pitch=lerp(0.30, 0.42, x), al=lerp(0.30, 0.20, x))
     glowdot(ax, J.CX, J.CY, WHITE, a * (1 - at(t, tm, 0.8)), ms=9, zorder=6)
-    J.sky(ax, a=a * sky, turn=0.10 * (t - ts))
+    slow = 1 - min(1.0, max(0.0, (t - ts + 0.7) / (end - ts + 0.7)))
+    J.sky(ax, a=a * sky, turn=-0.9 * slow * slow)               # it comes to rest
     # the sign itself
     g = a * at(t, tn, 0.6) * (1 - at(t, ts - 0.8, 0.6))
     X, Y, r = 13.2, 4.4, 0.95
@@ -767,125 +697,6 @@ def turn_scene(fig, t, B):
     label(ax, X, Y - 1.55, 'time', g, GREY, 26)
 
 
-def last_scene(fig, t, B):
-    """Beats 9 and 10: the tree, the motion at its root, and the stars."""
-    s9 = B.s(9)
-    if t < s9 - 0.15:
-        return
-    from sec.p1_burst import branches, TCOL
-    ax = cam(fig)
-    tr, tc, tg, tz, tu, tm = (cue(B, 9, f) for f in ('from a tree', 'Climb down', "there's one", 'a zoom', 'and a turn', 'and between'))
-    ts, td, ty, tn = (cue(B, 10, f) for f in ('the stars', 'and sets', 'Why it', 'nobody knows'))
-    s10 = B.s(10)
-    dn, bk = at(t, s9 + 0.1, 1.2), at(t, tg - 0.3, 1.3)
-    R = lerp(lerp(3.3, 0.95, dn), 3.3, bk)
-    cy = lerp(lerp(J.CY, 1.62, dn), J.CY, bk)
-    out = at(t, s10 - 0.3, 3.0)                              # at last we are inside it
-    # the tree
-    ta = 1 - at(t, tg - 0.3, 1.1)
-    if ta > 0:
-        grow = at(t, tr - 0.4, 1.6)
-        x0, y0 = 8.0, 2.52
-        for bx, by, st, i, trunk in branches():
-            q = grow if trunk else at(t, tr + 0.2 + 0.9 * st, 0.9)
-            if q <= 0:
-                continue
-            x, y = partial(x0 + 1.02 * bx, y0 + 1.02 * by, q)
-            ax.plot(x, y, color=TCOL[i], lw=3.2 if trunk else 1.3, alpha=ta * (0.88 if trunk else 0.42), solid_capstyle='round', zorder=1.5)
-            if trunk:                                        # light comes down every branch
-                g = (t - tc + 0.1 - 0.05 * ((3 * i) % 8)) / 1.7
-                if 0 < g < 1.05:
-                    X, Y = partial(x0 + 1.02 * bx[::-1], y0 + 1.02 * by[::-1], min(1.0, g))
-                    glow(ax, X[-9:], Y[-9:], mix(TCOL[i], WHITE, 0.5), ta * (1 - ease((g - 0.9) / 0.15)), lw=5, r=2, zorder=1.8)
-    # the ball: on one side of the mirror it zooms, on the other it turns
-    if out < 1:
-        w = 0.9 * max(0.0, t - tu)
-        half = at(t, tm - 0.2, 0.7) * (1 - at(t, s10 - 0.5, 0.6))
-        a = 1 - at(t, s10 + 0.2, 1.2)
-        ball(ax, t, w, 0.9 * (tm - 0.2 - tu), a, cy, R * (1 + 1.2 * out), half, tz, tm)
-    # the night
-    if t > s10 - 0.4:
-        night(ax, t, at(t, s10 + 0.1, 1.4), s10)
-        for k, (p, ap) in enumerate(curve_dials()):          # a dial at every prime, low in the sky
-            g = at(t, td - 0.1 + 0.13 * k, 0.5) * (1 - at(t, ty + 0.9, 1.6))
-            if g <= 0:
-                continue
-            x = 1.6 + 1.6 * k
-            y = 1.75 + 0.30 * math.sin(math.pi * k / 8)
-            f = np.linspace(0, 2 * math.pi, 70)
-            ax.add_patch(mp.Circle((x, y), 0.52, fc=BG, ec='none', alpha=0.8 * g, zorder=8))
-            glow(ax, x + 0.52 * np.cos(f), y + 0.52 * np.sin(f), YELLOW, g, lw=2.2, r=1, zorder=8.5)
-            th = math.acos(ap / (2 * math.sqrt(p))) * at(t, td + 0.1 + 0.13 * k, 0.9)
-            for sg, c in ((1, GOLD), (-1, BLUE)):
-                glowdot(ax, x + 0.52 * math.cos(th), y + sg * 0.52 * math.sin(th), c, g, ms=9, r=2, zorder=9)
-            label(ax, x, y, str(p), g, WHITE, 22)
-        label(ax, 8.0, 3.05, 'one curve, counted', at(t, td + 0.5, 0.6) * (1 - at(t, ty + 0.9, 1.6)), GREY, 22, bbox=dict(boxstyle='round,pad=0.2', fc=BG, ec='none', alpha=0.7 * at(t, td + 0.5, 0.6) * (1 - at(t, ty + 0.9, 1.6))))
-
-
-def ball(ax, t, w, w0, a, cy, R, half, tz, tm):
-    """The sky as a ball. One motion after the other; then both, either side of the mirror."""
-    if a <= 0:
-        return
-    if half <= 0.02:
-        J.sky(ax, zoom=0.9 * math.sin(min(math.pi, 2.1 * max(0.0, t - tz))), turn=w, a=a, cy=cy, R=R)
-        return
-    th, ph, m = J.stars()
-    cx = J.CX
-    ax.add_patch(mp.Circle((cx, cy), R, fc='#0f1522', ec=DIM, lw=1.8, alpha=a, zorder=2))
-    u = t - tm + 0.2
-    lt = np.log(np.tan(th / 2))                              # zooming for ever: the stars run toward the pole and come in again at the other
-    span = 7.0
-    zz = (lt + 3.5 - 0.55 * u) % span - 3.5
-    for side in (-1, 1):
-        if side < 0:
-            T, P_ = 2 * np.arctan(np.exp(zz)), ph + w0
-            T0, P0 = 2 * np.arctan(np.exp(zz + 0.24)), P_
-            col = GOLD
-        else:
-            T, P_ = th, ph + w
-            T0, P0 = th, P_ - 0.32
-            col = YELLOW
-        x, y, d = J.on_sky(T, P_, cx, cy, R)
-        x0, y0, _ = J.on_sky(T0, P0, cx, cy, R)
-        ok = (side * (x - cx) > 0.06) & (side * (x0 - cx) > 0.06) & (d > 0)
-        c = np.column_stack([np.tile(rgb(col), (ok.sum(), 1)), 0.75 * a * half * np.ones(ok.sum())])
-        ax.add_collection(LineCollection(np.stack([np.column_stack([x0, y0]), np.column_stack([x, y])], 1)[ok], colors=c, linewidths=2.0, zorder=3, capstyle='round'))
-        ok = (side * (x - cx) > 0.06) & (d > 0)
-        ax.scatter(x[ok], y[ok], s=4 + 46 * m[ok], color=WHITE, alpha=0.95 * a, lw=0, zorder=3.5)
-        ok = (side * (x - cx) > 0.06) & (d <= 0)
-        ax.scatter(x[ok], y[ok], s=4 + 46 * m[ok], color=WHITE, alpha=0.22 * a * (1 - half), lw=0, zorder=2.5)
-    glow(ax, [cx, cx], [cy - (R + 0.45) * half, cy + (R + 0.45) * half], YELLOW, a * half, lw=3.4, r=3, zorder=6)
-    label(ax, cx - R - 1.0, cy, 'zoom', a * half, GOLD, 30)
-    label(ax, cx + R + 1.0, cy, 'turn', a * half, YELLOW, 30)
-    label(ax, cx + 0.42, cy + R + 0.40, '½', a * half, WHITE, 36)
-
-
-@lru_cache(maxsize=1)
-def night_stars(n=900):
-    g = np.random.default_rng(26)
-    r = 11.0 * np.sqrt(g.uniform(0.0, 1, n))
-    return r, g.uniform(0, 2 * math.pi, n), g.uniform(0.15, 1.0, n) ** 3
-
-
-def night(ax, t, a, t0):
-    """The stars turning about the pole, each with the arc it has just run."""
-    if a <= 0:
-        return
-    r, f, m = night_stars()
-    cx, cy = 8.0, 5.3
-    tail = 0.05 + 0.030 * max(0.0, t - t0)                   # the longer we look, the longer the arcs
-    f = f + 0.055 * (t - t0)
-    k = 12
-    u = np.linspace(0, 1, k)[None]
-    ang = f[:, None] - tail * (1 - u)
-    X, Y = cx + r[:, None] * np.cos(ang), cy + r[:, None] * np.sin(ang)
-    ok = (X[:, -1] > -0.5) & (X[:, -1] < 16.5) & (Y[:, -1] > -0.5) & (Y[:, -1] < 9.5)
-    ax.add_collection(LineCollection(np.stack([X, Y], -1)[ok], colors=np.column_stack([np.tile(rgb('#cfd8ea'), (ok.sum(), 1)), a * (0.10 + 0.40 * m[ok])]), linewidths=0.8 + 1.6 * m[ok],
-                                     zorder=1, capstyle='round'))
-    ax.scatter(X[ok, -1], Y[ok, -1], s=2 + 34 * m[ok], c=np.column_stack([np.ones((ok.sum(), 3)), a * (0.35 + 0.65 * m[ok])]), lw=0, zorder=2)
-    ax.plot([cx], [cy], 'o', ms=5, color=GOLD, alpha=a, mec='none', zorder=3)
-
-
 def draw(fig, t, B):
     fig.patch.set_facecolor(BG)
     rule_scene(fig, t, B)
@@ -893,8 +704,6 @@ def draw(fig, t, B):
     weil_scene(fig, t, B)
     waves_scene(fig, t, B)
     storeys_scene(fig, t, B)
-    ladder_scene(fig, t, B)
     turn_scene(fig, t, B)
-    last_scene(fig, t, B)
     ax = cam(fig, zorder=9)
     heading(ax, TITLE, at(t, 1.6, 0.8) * (1 - at(t, B.e(0) - 0.6, 0.6)))

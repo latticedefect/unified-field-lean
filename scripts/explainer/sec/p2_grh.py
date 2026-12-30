@@ -57,6 +57,7 @@ Claims of the picture:
   step drawn: the square grid turned by (3 + 4i)/5 shares with itself the sublattice (2 + i), one point in five, a line of the grid mod 5 -> computed.
 Changed from the last cut: the chain, the sphere, the saddle and the two red walls were symbols with nothing moving them. Now each wall is what
 one road does, the ceiling moves by the computed surplus, and the reason one link loses is on screen: a factorial against one kind of prime.
+Changed 27 December (script edit): room to breathe; "it's proved" ends beat 8, and the bound on the race is beat 9 (the step is now beat 10).
 Brought up to date 26 December: which proof came first; the bound on the race that opens the section, at the end of beat 8.
 Refined: the last section's lattice squares up into the grid; one prime too many is tried and springs back; a line runs up the two columns as
 they cancel; every timing hangs on a word.
@@ -72,10 +73,10 @@ BEATS = [
     "Of these three proofs, this one came first, in November. Take the square grid. Some primes are the squared length of an arrow in it. The others never are. Do the two kinds stay level?",
     ("That race has zeros of its own. Put a pair off their line, and the primes no arrow reaches run up a surplus, again and again, "
      "far beyond the square root.", 0.3),
-    "The proof turns that surplus into something impossible. On a grid of whole numbers, two arrows that don't line up always span "
-    "at least one tile.",
+    ("The proof turns that surplus into something impossible. On a grid of whole numbers, two arrows that don't line up always span "
+    "at least one tile.", 0.6),
     ("If a prime divides every entry, divide it out: the patch shrinks, and stays on the grid. So primes push a volume down, and "
-     "whole numbers hold it up.", 0.3),
+     "whole numbers hold it up.", 0.7),
     ("The proof does this in a vast number of dimensions, and reaches one lattice by two roads: one through round spaces, one through "
      "a saddle that unbends, link by link, until it's round.", 0.3),
     ("Look at one link of the round road. The numbers in it grow like a factorial, where every prime has its share. What divides "
@@ -84,8 +85,9 @@ BEATS = [
      "count, and every one lowers the ceiling on the volume.", 0.3),
     ("The saddle road gives the floor. With every zero on its line, there's room between the two. With a stray pair, the ceiling "
      "falls through.", 0.8),
-    "No lattice fits in there, so there's no stray pair, however you sort the primes by remainder. That's the generalised Riemann "
-    "hypothesis, and it's proved. So in the race we began with, neither kind ever leads by much more than the square root.",
+    ("No lattice fits in there, so there's no stray pair, however you sort the primes by remainder. That's the generalised Riemann "
+     "hypothesis, and it's proved.", 0.8),
+    ("So in the race we began with, neither kind ever leads by much more than the square root.", 0.5),
     "From link to link, the lattice moves by at most a single step at any one prime. Keep that step in mind: part three is about it. "
     "Next, the same weighing, done with flags.",
 ]
@@ -728,10 +730,10 @@ def wheel():
 
 def scene_wheel(ax, t, B):
     """End of beat 8: the primes sorted by remainder, by several moduli in turn; every allowed spoke fills evenly."""
-    e = cue(B, 8, 'So in the race') + 0.1
+    e = B.s(9) + 0.1
     t_how, t_gen, t_pr = [cue(B, 8, w) - 0.15 for w in ('however you', "That's the gen", "it's proved")]
     a = at(t, t_how, 0.6) * (1 - ease((t - e + 0.1) / 0.6))
-    s_ = max(a, at(t, t_how, 0.6) * (1 - ease((t - B.e(8) + 0.1) / 0.6)))      # the line stays for the race
+    s_ = max(a, at(t, t_how, 0.6) * (1 - ease((t - B.e(9) + 0.1) / 0.6)))      # the line stays for the race
     if s_ <= 0:
         return
     p = wheel()
@@ -763,8 +765,8 @@ def scene_wheel(ax, t, B):
 
 
 def scene_even(ax, t, B):
-    """End of beat 8: the race of beat 1 again, every zero on the line: it goes on and stays in the corridor (computed from the zeros)."""
-    t0, e = cue(B, 8, 'So in the race') - 0.1, B.e(8)
+    """Beat 9: the race of beat 1 again, every zero on the line: it goes on and stays in the corridor (computed from the zeros)."""
+    t0, e = B.s(9) - 0.1, B.e(9)
     a = at(t, t0 + 0.2, 0.6) * (1 - ease((t - e + 0.1) / 0.6))
     if a <= 0:
         return
@@ -777,24 +779,24 @@ def scene_even(ax, t, B):
     pos = SL + (SR - SL) * (lx - lx[0]) / span
     n = max(2, int(ease((t - t0 - 0.2) / 1.5) * len(pos)))
     for sg in (1, -1):
-        glow(ax, [SL, SR], [MID + sg * 1.25] * 2, YELLOW, a * (0.6 + 0.4 * at(t, cue(B, 8, 'the square root') - 0.2, 0.5)), lw=2.4, r=2)
+        glow(ax, [SL, SR], [MID + sg * 1.25] * 2, YELLOW, a * (0.6 + 0.4 * at(t, cue(B, 9, 'the square root') - 0.2, 0.5)), lw=2.4, r=2)
     ax.fill_between([SL, SR], MID - 1.25, MID + 1.25, color=YELLOW, alpha=0.09 * a, lw=0, zorder=1)
     ax.plot(pos[:n], (MID + 1.25 / 0.16 * v)[:n], color=GOLD, lw=1.8, alpha=a, zorder=5)
     txt(ax, SL + 0.1, MID + 1.67, 'more of the blue', a, size=24, color=BLUE, zorder=8)
     txt(ax, SL + 0.1, MID - 1.67, 'more of the gold', a, size=24, color=GOLD, zorder=8)
-    q = a * at(t, cue(B, 8, 'by much more') - 0.1, 0.5)
+    q = a * at(t, cue(B, 9, 'by much more') - 0.1, 0.5)
     txt(ax, SR, 7.35, 'proved: the square root,', q, size=28, color=GREEN, ha='right')
     txt(ax, SR, 6.80, 'up to a slowly growing factor', q, size=26, color=GREEN, ha='right')
 
 
 def scene_step(ax, t, B):
-    """Beat 9: one step, the square grid turned onto the fifth of its points it keeps; the kept points are a line mod 5."""
-    s, e = B.s(9), B.e(9)
+    """Beat 10: one step, the square grid turned onto the fifth of its points it keeps; the kept points are a line mod 5."""
+    s, e = B.s(10), B.e(10)
     L = e - s
     a = ease((t - s - 0.1) / 0.6)
     if a <= 0:
         return
-    t_1, t_2, t_fl = cue(B, 9, 'moves by') - 0.1, cue(B, 9, 'Keep that') + 0.1, cue(B, 9, 'done with flags') - 0.5
+    t_1, t_2, t_fl = cue(B, 10, 'moves by') - 0.1, cue(B, 10, 'Keep that') + 0.1, cue(B, 10, 'done with flags') - 0.5
     cx, cy, u = 8.0, 4.0, keyed(t, [(s, 0.95), (s + 0.4 * L, 0.74)])
     n = 14
     g = np.arange(-n, n + 1)
@@ -871,8 +873,8 @@ def draw(fig, t, B):
         scene_link(ax, t, B)
     if B.s(6) < t < B.e(8):
         scene_room(ax, t, B)
-    if B.s(8) < t < B.e(8) + 0.6:
+    if B.s(8) < t < B.e(9) + 0.6:
         scene_wheel(ax, t, B)
         scene_even(ax, t, B)
-    if B.on(9):
+    if B.on(10):
         scene_step(ax, t, B)

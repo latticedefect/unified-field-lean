@@ -60,7 +60,7 @@ BEATS = [
     ("Inside E eight, two halves like that, at right angles, hold forty-eight of the points. The rest is glue, one piece from each half. It comes in three "
      "packets, eight by eight, and a third of a turn carries each to the next.", 0.7),
     ("E eight is also four flat planes, on the corners of a square. The rule: any two match, up to an even step, and all four add up to something even. "
-     "Four E eights, by the same rule, make the next lattice. And so on, for ever.", 0.1),
+     "Four E eights, by the same rule, make the next lattice. And so on, forever.", 0.1),
     ("Myers and Perry's black hole is put together from planes too. Start with time and one line of space. Add a plane to turn in: the ordinary spinning "
      "hole, four dimensions. Another: six. A third: eight.", 0.2),
     ("Now count the steps out of E eight at a prime, the same way. One plane has two rays of light: two steps. Add a plane: every count is multiplied by "

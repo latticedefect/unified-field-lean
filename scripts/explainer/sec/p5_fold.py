@@ -61,7 +61,7 @@ BEATS = [
      "the line, and after the first there is none.", 0.2),
     ("Now stretch the grid along the line, and squeeze it across. At one moment, it's the same grid again. And every long step has become two "
      "long and a short, every short step one of each.", 0.6),
-    "Roll the grid up, and the line winds round a doughnut for ever. Einstein's equations have a black hole in six dimensions whose horizon "
+    "Roll the grid up, and the line winds round a doughnut forever. Einstein's equations have a black hole in six dimensions whose horizon "
     "turns just so, at two rates in golden proportion: never the same twice, and alike at every golden scale of time.",
     ("One dimension up, the same rule makes Penrose's tiles. Every thick one splits into two thick and a thin, every thin one into one of each. "
      "A patch that, slid over and over, made the whole pattern, would need whole numbers of both in golden proportion, and there are none.", 0.3),

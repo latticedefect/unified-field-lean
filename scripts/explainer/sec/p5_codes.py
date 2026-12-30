@@ -30,6 +30,7 @@ Claims:
 - 'colour' is a remainder modulo three in a crystal (the centre of the colour group has the same three classes); no statement about quarks -> ColourFlip.lean, ColourStack.lean "What is not here"
 Changed after an independent check: the words sort the 240 shortest, not every point; the reason for the flip (the mirror grid) is shown, not asserted.
 - eight rings of thirty, and one step of a thirtieth of a turn takes the 240 to themselves -> .lake/ym_gap/YMGap/PetrieRings.lean:366 eight_rings, :422 root_orbit; checked in `prepare`
+27 December: Hamming's code is called back as the stencil of Part II (p2_code).
 """
 import itertools
 from engine import cue as word_at
@@ -38,7 +39,7 @@ import p4_join as J
 
 TITLE = 'Codes inside E eight'
 BEATS = [
-    ("Sixteen patterns are left. Nothing, everything, the six faces, six slanted slices, and two pyramids. That's Hamming's code.", 0.3),
+    ("Sixteen patterns are left. Nothing, everything, the six faces, six slanted slices, and two pyramids. That's Hamming's code, the stencil of part two.", 0.5),
     ("Let each corner hold any whole number, odd where the pattern is marked and even everywhere else, and you have E eight, with its two hundred and forty shortest arrows.", 0.4),
     ("The cube was three bits. Take them away one at a time, and two hundred and forty drops to twenty-four, to four, to two. Keep one ruler throughout, "
      "and only three bits give each point exactly one unit of room. That's what a grid needs, to be its own mirror.", 0.4),

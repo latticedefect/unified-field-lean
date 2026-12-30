@@ -42,6 +42,7 @@ Claims (T = theorem of the tree, C = classical, N = computed here, D = the drawi
   held dust -> C, so the voice says "like" and the screen says the difference
 Not used: the product of the two entropies is fixed by the spin alone (ThermoFlip.lean two_horizons_product); true, and p4_sheets shows the same fact on its own pair.
 Changed from the last cut: the section is new.
+27 December: beat 5 says what the ladder is (the holes of the steps, one to a rung) before it is climbed; three breaths.
 """
 from engine import cue as word_at
 from kit import *
@@ -53,22 +54,22 @@ BEATS = [
     ("Watch one flip. Carry an arrow round the ring, turning half as fast as it travels, the way waves of matter do. After one lap it's back, upside "
      "down. After two, it's right again.", 0.3),
     ("Make the ring short, and flips come often. Make it long, and they're rare. And a short ring is a hot one: its length is one over the temperature. "
-     "So the temperature is the rate of flips.", 0.3),
+     "So the temperature is the rate of flips.", 0.7),
     ("There's another flip, one that trades two things. Shut a black hole in a box, at a fixed temperature, and two sizes balance: a small one, on top "
      "of a hill, and a large one, down in a valley. The flip trades them, and the climb between is what it costs.", 0.3),
     ("The slope of that landscape is our quadratic. It crosses the line under each of the two holes, and the pocket between the crossings is the cost.", 0.3),
     ("Cool the box, and the pocket shrinks. At the coldest a hole can be, hill and valley meet, the two holes are one, and the flip is free. But even "
      "that hole is warm.", 0.3),
-    ("For true cold, climb down our ladder. Every rung has its spinning hole. On the rung of seven, the outer horizon stands seven times as far out as "
+    ("For true cold, take the spinning holes of our steps, and stand them on a ladder, one to a rung. On the rung of seven, the outer horizon stands seven times as far out as "
      "the inner. And the inside, by the same rule, is seven times as hot: seven flips in there, for each one out here.", 0.3),
     ("How hot is a hole, for its mass? That's the space between its horizons. Lay the inner one's area on the outer's. What it covers is the spin's "
-     "share. The rim it leaves bare is the heat's. Together they always make one.", 0.3),
+     "share. The rim it leaves bare is the heat's. Together they always make one.", 0.7),
     ("And it keeps books, like any warm thing. Throw something in, and the hole gains mass. Part of that goes into its spin. The rest is heat, and the "
      "growing area accounts for all of it. The project proves this for each small step, from the metric alone.", 0.3),
     ("Now go down. Five to one. Three. Two. The inner horizon never moves: it stands at one half. The outer one closes in on it, and the bare rim gets "
      "thinner.", 0.3),
     ("At the bottom, at one to one, there's no rim left. Both horizons stand at one half, and the hole is perfectly cold. Its ring never closes, so "
-     "nothing comes back flipped. And trading two things that are the same costs nothing.", 0.3),
+     "nothing comes back flipped. And trading two things that are the same costs nothing.", 0.7),
     ("A universe can sit on that cold rung too: one like Einstein's first, that stands still.", 0.9),
 ]
 
@@ -505,16 +506,16 @@ def ladder(fig, t, B):
     x = np.linspace(-6, 6, 700)
     yc = y + kk * (x * x - w * w / 4)
     top = lerp(4.6, 8.25, go)
-    pic = 1 - 0.72 * at(t, c(5, 'Every rung') + 0.6, 0.8) * (1 - at(t, c(9, 'there\'s no rim') - 0.2, 1.0))      # bright at both ends of the climb
+    pic = 1 - 0.72 * at(t, c(5, 'stand them') + 0.6, 0.8) * (1 - at(t, c(9, 'there\'s no rim') - 0.2, 1.0))      # bright at both ends of the climb
     m = (yc < min(top, y + 5.0))
     glow(ax, mid + x[m], yc[m], WHITE, pic * (1 - quiet), lw=3.0, zorder=3)
     ax.plot([lerp(1.6, XB, go), lerp(14.0, XB + max(w, 0), go)], [y, y], color=GREY, lw=2.0, alpha=0.8 * (1 - go), zorder=2)
     ln = at(t, c(9, "there's no rim") - 0.1, 1.2)
     ax.plot([XB - 6.0 * ln, XB + 6.0 * ln], [Y2, Y2], color=GREY, lw=2.0, alpha=0.8 * ln, zorder=2)
     # the ladder: rails and rungs
-    la = at(t, c(5, 'climb down') - 0.2, 0.9) * (1 - end) * (1 - quiet)
+    la = at(t, c(5, 'on a ladder') - 0.2, 0.9) * (1 - end) * (1 - quiet)
     if la > 0:
-        g = at(t, c(5, 'climb down') - 0.1, 1.5)
+        g = at(t, c(5, 'on a ladder') - 0.1, 1.5)
         dd = 8 - 6 * g
         ax.plot([XB, XB], [yd(8) + 0.45, yd(dd)], color=BLUE, lw=5, alpha=0.75 * la, zorder=2.6, solid_capstyle='round')
         ax.plot([xr(3.5) + 0.45 * SX * 0.5 / 0.8, xr((dd - 1) / 2)], [yd(8) + 0.45, yd(dd)], color=GOLD, lw=5, alpha=0.75 * la, zorder=2.6, solid_capstyle='round')
@@ -568,9 +569,9 @@ def ladder(fig, t, B):
     lab(ax, xr(3.5) + 0.35, yd(8) + 0.75, 'outer', at(t, c(5, 'the outer') - 0.1, 0.5) * (1 - at(t, B.s(6) - 0.2, 0.5)), GOLD, 24)
     # left: the hole itself, then its two areas
     s6 = c(6, 'Lay the inner')
-    ga = at(t, c(5, 'Every rung') - 0.1, 0.9) * (1 - at(t, s6 - 0.35, 0.7))
+    ga = at(t, c(5, 'stand them') - 0.1, 0.9) * (1 - at(t, s6 - 0.35, 0.7))
     globe(ax, q, t, ga)
-    lab(ax, 0.6, 8.35, 'drawn by distance from the centre', ga * at(t, c(5, 'Every rung') + 0.8, 0.6), GREY, 20, ha='left')
+    lab(ax, 0.6, 8.35, 'drawn by distance from the centre', ga * at(t, c(5, 'stand them') + 0.8, 0.6), GREY, 20, ha='left')
     ta = ga * at(t, c(5, 'seven times as hot') - 0.2, 0.5)
     tracks(ax, t, c(5, 'seven flips') - 0.15, ta)
     lab(ax, 0.62, 2.55, 'flips', ta * at(t, c(5, 'seven flips') - 0.2, 0.4), WHITE, 24, ha='left')

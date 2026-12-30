@@ -59,6 +59,7 @@ Claims (T = theorem of the tree, C = classical, N = computed here; paths under V
 - "well known": Hawking 1977; "and so is its tie to the flow": arXiv 0906.4558 -> C; "which the project proves" -> T nutFlow_flow with quad_taubNUT
 - once round, a half-step comes back with its sign turned -> T Nov08/FlipTemperature.lean:38 flip_pow; one flip a period, so the rate of flips is the temperature -> T :46 flipRate_eq_temp
 New in Part IV.
+27 December: beat 7 says what the circle is for before it builds the three-sphere; "the flow that rounds space off" is the Ricci flow of Part III, called back by what it does.
 """
 from engine import cue as word_at
 from kit import *
@@ -81,8 +82,8 @@ BEATS = [
      "hot, a long one cold. The project proves it, for a free field at the horizon of a spinning hole, with the circle's length read off the metric.", 0.4),
     ("Spin adds a second repeat: the turning, in real time. Light on its way out does both at once. Neither repeat alone brings it back, but a single period does, in complex time. "
      "Without spin it points straight up: heat. Spin swings it over, and at full spin it lies flat: the hole is cold.", 0.4),
-    ("Now stand a circle over every point of a sphere, tied so that any two are linked. Together they fill a closed universe, the three-sphere.", 0.9),
-    ("Start with short circles over a sphere as large as you like, and let it run by the Ricci flow. The sphere shrinks fast. The circles curve only through their twist, so they shrink "
+    ("Such a circle can also build a world. Stand one over every point of a sphere, tied so that any two are linked. Together they fill a closed universe, the three-sphere.", 0.9),
+    ("Start with short circles over a sphere as large as you like, and let it run by the flow that rounds space off. The sphere shrinks fast. The circles curve only through their twist, so they shrink "
      "far more slowly, until near the end the two keep step, and it's round as it goes.", 0.5),
     ("Lay the moments side by side, and they make one empty world of four dimensions: a hole at rest, with as much twist as mass, in imaginary time. The flow begins far away, and "
      "ends at the centre.", 0.4),
@@ -684,7 +685,7 @@ def hopf(fig, t, B):
         ball_of(ax, bx, by, 1.0, size, 0.1, R3, a, [], [], hoops=0)
         first = (1, 33)
         order = list(first) + [i for i in range(len(F)) if i not in first]         # two linked circles first, then all of them
-        t1, t2, t3 = c('stand a circle') - 0.1, c('tied so') - 0.3, c('Together') - 0.4
+        t1, t2, t3 = c('Stand one') - 0.1, c('tied so') - 0.3, c('Together') - 0.4
         S = Scene3(R3, lerp(10.35, 8.0, fly), lerp(4.5, 4.4, fly), 1.0)
         for m, i in enumerate(order):
             b, P, col = F[i]

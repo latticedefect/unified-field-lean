@@ -42,7 +42,7 @@ BEATS = [
     "Here's that spiral. After every turn, the light is further from the edge by the same factor: the same picture, only larger. Now draw it on a cone, and "
     "bring your eye to the tip.",
     ("From there, larger and farther look alike. Every turn lands on the one before, and the spiral closes into a ring. Put steps on it, and you climb "
-     "for ever, and arrive where you began.", 1.2),
+     "forever, and arrive where you began.", 1.2),
     "That's the staircase Roger Penrose published with his father Lionel, in nineteen fifty-eight. So what is wrong with it? Take a simpler one, just three "
     "beams. Every corner is fine.",
     ("It's no trick of the pencil, either. These are three solid beams, cut to fit, seen from the one place where they seem to close. Step aside, and there's the gap.", 0.6),
@@ -670,7 +670,7 @@ SX, SY, SS = 8.0, 4.65, 1.16
 
 
 def act_steps(ax, t, B):
-    c_put, c_climb, c_ever, c_that, c_simple = cue(B, 1, 'Put steps'), cue(B, 1, 'you climb'), cue(B, 1, 'for ever'), B.s(2), cue(B, 2, 'Take a')
+    c_put, c_climb, c_ever, c_that, c_simple = cue(B, 1, 'Put steps'), cue(B, 1, 'you climb'), cue(B, 1, 'forever'), B.s(2), cue(B, 2, 'Take a')
     out = ease((t - c_simple + 0.1) / 0.8)
     Q = stairs(ax, 0, 0, 1.0, 0)
     m = len(Q)

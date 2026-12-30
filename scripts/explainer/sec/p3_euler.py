@@ -68,8 +68,8 @@ Claims:
   -> Dec26/CurveExplicit/CurvePrimeSum.lean:240 curve_trace_sum_bound. A curve's miss is p3_quadratic's
 - drawn (`even_sums`, computed): (psi_K(x) - x)/sqrt x for the square grid's numbers and (psi(x; 4, a) - x/2)/sqrt x for a = 1, 3, x from 20 to a million on a log
   scale, walls at two square roots and at one; for y^2 + y = x^3 - x the sum over p up to 60000 over x, walls at 3, and the same sum with |a_p| (138 at the end). That
-  they stay between those walls for ever is not claimed; the theorems have log squared more. The curve's sum is drawn with the sign of p1_bsd: up is over, more points than one an hour
-Changed from the last cut: (26 December) the never-at-the-far-end clause of beat 6 and beat 10 are new; the beam leaves at the end and the line of zeros stays for p3_one.
+  they stay between those walls forever is not claimed; the theorems have log squared more. The curve's sum is drawn with the sign of p1_bsd: up is over, more points than one an hour
+Changed from the last cut: (27 December) a breath after beats 2, 3 and 8. (26 December) the never-at-the-far-end clause of beat 6 and beat 10 are new; the beam leaves at the end and the line of zeros stays for p3_one.
 """
 import itertools
 from kit import *
@@ -81,9 +81,9 @@ BEATS = [
     ("Look for grids inside a grid. Three are twice as sparse, four are three times as sparse. Lay one of each together, and the points they "
      "share make a grid again, six times as sparse.", 0.1),
     ("Every pair gives another, all twelve there are, once each. Walk along a line that's in neither, and each mix turns up once before they "
-     "meet. And gold remembers its pair: three blue steps, or two pink, always land on gold. Different primes are strangers.", 0.1),
+     "meet. And gold remembers its pair: three blue steps, or two pink, always land on gold. Different primes are strangers.", 0.7),
     ("So count every grid, the sparse ones for less. Put the twos along one edge and the threes along another, and the sum is an "
-     "area. Bring in the fives, and it's a box: one side for each prime, multiplied. That's Euler's product.", 0.0),
+     "area. Bring in the fives, and it's a box: one side for each prime, multiplied. That's Euler's product.", 0.8),
     ("What's one side made of? One prime, again and again, and there the roads do meet: go down by two, twice, and three of the nine end on "
      "the same grid. Take back the extra ones, and the tower adds up to one over our quadratic.", 0.1),
     ("So a side blows up at the first of the two roots, and its formula at both. For the prime five, they're the horizons of the very hole we "
@@ -93,7 +93,7 @@ BEATS = [
     ("So where does it break? Take a single row of points, with one grid inside it for each whole number. Add them up: that's Riemann's zeta "
      "function. No one prime breaks it: there are just too many. So peel them in layers: every prime once, twice, three times.", 0.1),
     ("Now let the sparse ones count for more. At one, the first layer gives out: double the digits, and it climbs almost the same step again, "
-     "forever. The second counts each prime twice, so half the exponent does the same: it gives out at exactly one half.", 0.0),
+     "forever. The second counts each prime twice, so half the exponent does the same: it gives out at exactly one half.", 0.8),
     ("From the other side, the flip shows the same, and one half is the seam. Right of it, only the first layer could hide a zero. The product "
      "can't say: it stopped at one. The flip gets across, but only to say a zero has a twin. What settles it is the balance: a zero off the "
      "line would tip it.", 0.9),

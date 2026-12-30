@@ -37,7 +37,7 @@ Claims (T = theorem of the tree, C = classical, S = the same shape only):
   in it the universes never come back: what closes after two steps is the path on the curve, not the history of the world
 - One unit gap and one unit lens make every move of the modular group -> T Lens.lean:144 unit_bench; the tiling -> C
 - The two horizons are the points i r+/a, i r-/a -> T HoleComplexTime/TwoHorizons.lean:72 flip_swaps_horizons
-Changed from the last cut: the bundle is the one the section before ends on; one gauge shows the runaway in place of an unlabelled clock; the dial is
+Changed from the last cut: (27 December) a breath after the lines that carry the chapter; words and pictures as they were. Before that: the bundle is the one the section before ends on; one gauge shows the runaway in place of an unlabelled clock; the dial is
 on screen when it is turned; the untwisted point falls into the focus first, then the twisted one passes over it, then the roots leave the line; the
 torus is shown unrolled beside itself; the circles round the root, which nothing explained, are gone.
 """
@@ -52,14 +52,14 @@ BEATS = [
     "bend the rays further in, so they meet even sooner.",
     "It is a loop like the whirl's. The faster the rays close in, the faster the closing grows. A drop of water follows the same law, with pressure "
     "in place of matter. But pressure can push either way, and that is part of why water is harder.",
-    "Near a black hole, light cones tip, until light aimed outward stands still. It stands in two places, the two horizons: the roots of our "
-    "quadratic. Turn the dial. They meet at the edge, and leave the line. Now no outward light can rest: all of it runs away.",
-    "What saves a bundle is twist. Let the rays turn a little as they go, and they slide past one another: a narrow waist, and the bundle opens again.",
+    ("Near a black hole, light cones tip, until light aimed outward stands still. It stands in two places, the two horizons: the roots of our "
+     "quadratic. Turn the dial. They meet at the edge, and leave the line. Now no outward light can rest: all of it runs away.", 0.6),
+    ("What saves a bundle is twist. Let the rays turn a little as they go, and they slide past one another: a narrow waist, and the bundle opens again.", 0.8),
     "Twist is a second direction. An untwisted bundle is a point sliding along a line, straight into the focus. Twist lifts it off the line, and it "
     "passes over. The two lost roots left the line the same way.",
     "Now let zoom and turn go together. Watch light creep away from the edge of a spinning hole. After every full turn the picture is the same, only "
     "larger: a staircase that never ends. The claimed collapse of water has that shape too, smaller at every step, with its arms moved on.",
-    "Cut out one step, and glue its two rims, since they carry the same picture. You get a torus, and zooming forever is just going round it.",
+    ("Cut out one step, and glue its two rims, since they carry the same picture. You get a torus, and zooming forever is just going round it.", 0.7),
     "When the hole's pull and spin are equal, that torus is a square, rolled up. The history of a flat universe of light and vacuum energy runs round "
     "the same square torus. By light's own clock, from the Big Bang to infinite size is half a turn. In Penrose's idea the other half is the next "
     "universe. On this torus, two steps bring you back to the start.",

@@ -25,7 +25,8 @@ Claims (T = theorem of the tree, C = classical, N = computed here; all paths und
 - strangers, for a curve: for distinct primes with p not dividing the curve's number, the angles and pi are independent over the rationals
   -> T Dec13/PhaseIndependence/AngleValuation.lean:220 heckeAngles_linearIndependent. The step that does it, :128 heckeAngles_mult_indep: at the
   prime p the two roots of p have different p-adic sizes (:62 norm_sq_le_of_norm_eq), at every other prime both are units (:44 norm_eq_one_of_add_mul).
-  So on the scales of p only p's own hand weighs; the blocks are the turns of each hand (2, 3, 1: an example). "One of them carries it all": the two roots multiply to
+  So on the scales of p only p's own hand weighs, and the others' trips, laid against it, cancel nothing; the blocks are the trips of each hand (2, 3, 1:
+  an example). "One of them carries it all": the two roots multiply to
   p, and when p does not divide the curve's number one of them is a unit at p -> :62 with :96 satake_mul. Which one is a choice; drawn: the gold one
 - the curve is y^2 + y = x^3 - x, the one of p3_quadratic; its numbers at 5, 7, 11 are -2, -1, -5 -> N (PARI). For p > 3 the condition fails only when the number is
   0, a hand at a quarter turn, as at 17, 19 and 257; at 2 and 3 this curve's hands are at 135 and 150 degrees, simple fractions of a turn as well -> N.
@@ -47,6 +48,8 @@ Claims (T = theorem of the tree, C = classical, N = computed here; all paths und
   the notes only turn it exactly when Ramanujan's bound holds -> :397 rp_iff_sky_turns; open
 Changed from the brief: the first moment of a note is proved too (waveEdge), not only the second; independence of the angles is proved for whole numbers only,
 so for the curve and not for the wave; at the primes 2 and 3 our curve's hands are not strangers to pi, so the picture weighs 5, 7 and 11.
+Changed 27 December: beat 4 starts from the curve, gives the reason once, on one large set of scales (seven and eleven follow quickly), and ends on the wave, whose
+wall of clocks comes back; a breath after the gap and after the heat.
 The last sentence does not say Penrose was the first: that a moving observer's sky takes circles to circles is in Plummer (1910) already -> C.
 """
 from engine import cue as word_at
@@ -60,12 +63,12 @@ BEATS = [
     ("Go round again, and each hand can go on, or back. So two trips end in three places, three trips in four. Count each place once, add up their shadows "
      "on the middle line, and that's the wave's number for that trip. A spinning particle turns in just this way.", 0.7),
     ("The even state has no hand. Its beads fly apart along the line, and with every trip they leave the wave further behind. That no note ever beats the even "
-     "state is proved, at every prime. That's the gap again.", 0.4),
+     "state is proved, at every prime. That's the gap again.", 0.9),
     ("Now set every prime going, like a wall of clocks. A loop is as long as the logarithm of its prime, so every hand keeps a pace of its own.", 1.0),
-    ("Stop the clocks, and count trips. Could some mixture of turns ever come out even? For our wave, nobody knows. For a curve, it can't. An even mixture would "
-     "weigh nothing, on the scales of any prime. But five's two roots multiply to five, and one of them carries it all. So on the scales of five, only five's "
-     "own hand weighs anything, and it can't have turned at all. Nor can seven's, nor eleven's. Leave out the primes whose hand rests at a simple fraction of "
-     "a turn, and a curve's angles are strangers. That's proved.", 0.5),
+    ("Stop the clocks, and count trips. Could some mixture of turns, at different primes, ever come out even? For a curve, never. Five's two roots multiply to "
+     "five, and one of them carries all of it. So on the scales of five, only five's own hand weighs anything, and nothing can cancel it. The same goes for "
+     "seven, and for eleven. Leave out the primes whose hand rests at a simple fraction of a turn, and a curve's angles are strangers. That's proved. For our "
+     "wave, nobody knows.", 0.6),
     ("And yet the crowd has a shape. Drop our wave's hands into bins, nearly ten thousand primes of them. Few pairs come close to meeting. Most stand wide "
      "open.", 0.6),
     ("Why that shape? Let the gap between the hands point any way in space. It sweeps out a sphere, and a wider gap has more room. So if every prime "
@@ -73,7 +76,7 @@ BEATS = [
     ("And that's what we see. A curve's hands do the same, and if it has no extra symmetry that's a theorem, by Richard Taylor and others. For our wave, if "
      "every hand is on the circle, the project has the average and the spread. The full shape is open.", 0.6),
     ("Now read the hands as the two horizons of a lost hole. When they touch, it's cold. The wider they stand, the more heat. The shape of the crowd is "
-     "that heat, squared.", 0.8),
+     "that heat, squared.", 0.9),
     ("So one prime is one turn of the sky. The even state zooms it. Our wave only turns it, if all its hands are on the circle, and that's still open. One "
      "man saw how much that sky can tell us: Roger Penrose.", 0.4),
 ]
@@ -451,7 +454,8 @@ def even_state(ax, t, B):
 COLS, ROWS = 7, 3
 WALLP = [int(p) for p in primes_upto(73)]                       # the first 21 primes
 TRIO = {5: 3.0, 7: 8.0, 11: 13.0}
-TURNS = {5: 2, 7: -3, 11: 1}                                    # the mixture on trial: so many turns of each hand
+TURNS = {5: 2, 7: 3, 11: 1}                                     # the mixture on trial: so many trips of each hand
+OWN = {5: GOLD, 7: TEAL, 11: PURPLE}
 
 
 def spot(k):
@@ -463,130 +467,146 @@ def clock_time(t, B):
     return 0.95 * max(0.0, min(t, cue(B, 4, 'the clocks') + 0.1) - cue(B, 3, 'set every') - 0.35)
 
 
-def scales(ax, x, y, name, a, tip):
-    """A beam on its pivot. Returns the place of its left pan."""
-    if a <= 0:
-        return
-    al, L = 0.20 * tip, 1.55
-    ax.add_patch(mp.Polygon([(x - 0.26, y - 0.62), (x + 0.26, y - 0.62), (x, y)], closed=True, color=GREY, alpha=a, zorder=5))
-    dx, dy = L * math.cos(al), L * math.sin(al)
-    ax.plot([x - dx, x + dx], [y - dy, y + dy], color=WHITE, lw=3.4, alpha=a, zorder=6, solid_capstyle='round')
-    lab(ax, x, y - 0.98, name, a, WHITE, 24)
-    return x - 0.8 * dx, y - 0.8 * dy
+def trio(t, B):
+    """Where the three clocks of the mixture stand: in the middle while it is made, higher up once the scales are there. Height, radius."""
+    u = at(t, cue(B, 4, "Five's two") - 0.65, 0.7)
+    return lerp(4.8, 6.35, u), lerp(1.55, 1.2, u)
 
 
 def clocks(ax, t, B):
+    """Beat 3: every clock runs. Beat 4: they stop, and count whole trips; three of them make a mixture, which one set of scales judges, prime by prime."""
     a = at(t, B.s(3) - 0.05, 0.7) * (1 - at(t, B.s(5) + 0.1, 0.7))
     if a <= 0:
         return
     d = D()
     T = clock_time(t, B)
-    c0 = cue(B, 4, 'For a curve') - 0.2
-    c_mix, c_weigh, c_back = cue(B, 4, 'An even') - 0.9, cue(B, 4, 'weigh nothing') - 0.3, cue(B, 4, 'Leave out') - 0.2
-    one = at(t, cue(B, 4, 'count trips') - 0.1, 1.1)                       # every runner comes home, every hand stands where one trip puts it
-    away = 1 - at(t, c_back + 0.1, 0.8)
-    pick = at(t, c0, 1.1)
+    c_count, c_mix, c_curve, c_two, c_off, c_leave, c_str, c_proved, c_wave, c_nob = (cue(B, 4, f) for f in (
+        'count trips', 'Could some', 'For a curve', "Five's two", 'So on the', 'Leave out', "a curve's angles", "That's proved", 'For our wave', 'nobody'))
+    one = at(t, c_count - 0.1, 1.0)                                       # every runner comes home, every hand stands where one trip puts it
+    ret = at(t, c_wave - 0.35, 0.9)                                       # at the end the wall is back, with the wave's hands
+    pick = at(t, c_mix + 0.1, 1.1) * (1 - ret)
+    mixed, curve, back = at(t, c_mix + 0.9, 2.1), at(t, c_curve - 0.1, 0.8), at(t, c_leave - 0.1, 0.9)
+    trips = sum(at(t, c_str - 0.2 + 0.7 * n, 0.6) for n in range(4))          # the strangers count on, all together, and never line up
     zoom = at(t, B.s(3) - 0.05, 1.5)                                    # the little circle left of the line opens into the clock of seven
-    out = {5: at(t, cue(B, 4, "and it can't have") + 0.2, 0.6), 7: at(t, cue(B, 4, "Nor can seven's") + 0.25, 0.6), 11: at(t, cue(B, 4, "nor eleven's") + 0.25, 0.6)}
+    aside = at(t, c_two - 0.2, 0.5) * (1 - at(t, c_off - 0.1, 0.4))           # five alone, while its roots are weighed
     for k, p in enumerate(WALLP):
         th = float(d['note'][d['Pn'] == p][0])
         x, y = spot(k)
         r = 0.74
         al = a * (stagger(at(t, B.s(3) + 0.1, 1.6), abs(k - 3), 18, 0.5) if p != 7 else 1.0)
         ang, run = th / math.log(p) * T, T / math.log(p)
-        ang, run = lerp(th + (ang - th + math.pi) % (2 * math.pi) - math.pi, th, one) if one > 0 else ang, lerp(run, math.ceil(run), one)
-        c_some = cue(B, 4, 'Could some') + 0.1                               # then a mixture: each clock makes trips of its own number, always whole ones
-        more_ = sum(at(t, c_some + 0.13 * ((5 * k) % 7) + 0.95 * n, 0.75) for n in range((2 * k) % 3 + 1)) if one >= 1 and p not in TRIO else 0.0
-        ang, run = ang + th * more_, run + more_
+        if one > 0:
+            ang, run = lerp(th + (ang - th + math.pi) % (2 * math.pi) - math.pi, th, one), lerp(run, math.ceil(run), one)
         big = p in TRIO
         if p == 7:
             x, y, r = lerp(3.7, x, zoom), lerp(4.5, y, zoom), lerp(0.1, r, zoom)
-        if big:
-            x, y, r = lerp(x, TRIO[p], pick), lerp(y, 6.05, pick), lerp(r, 1.3, pick)
-            tc = float(d['curve'][d['P'] == p][0])                       # the curve's own hand: its angle, then its share of the mixture
-            m = at(t, c_mix + 0.1, 2.0) * away
-            c_end = cue(B, 4, "a curve's angles") - 0.2                         # at the end they count trips again, all together, and never line up
-            more = sum(at(t, c_end + 0.7 * n, 0.6) for n in range(12))
-            ang = lerp(ang, tc * lerp(1.0, TURNS[p] * (1 - out[p]), m) + tc * more, pick)
-            run = lerp(run - math.floor(run) if run % 1 else 1.0, lerp(1.0, abs(TURNS[p]) * (1 - out[p]), m) + more, pick)
-        else:
+        on = 0.0
+        if big and t > c_mix:
+            Y3, R3 = trio(t, B)
+            x, y, r = lerp(x, TRIO[p], pick), lerp(y, Y3, pick), lerp(r, R3, pick)
+            tc, n = float(d['curve'][d['P'] == p][0]), TURNS[p]
+            ang = lerp(th * lerp(1, n, mixed), tc * lerp(n, 1, back), curve) + tc * trips
+            run = lerp(1, n, mixed) + (1 - n) * back + trips
+            if ret > 0:
+                ang, run = lerp(th + (ang - th + math.pi) % (2 * math.pi) - math.pi, th, ret), 1.0
+            al *= 1 - 0.72 * aside * (p != 5)
+            on = pick
+        elif not big:
             al *= 1 - pick
-        face(ax, x, y, r, al, lw=lerp(1.8, 2.6, pick * big), halo=False)
-        loop(ax, x, y, r, run, al * (1 - pick * big * at(t, c_mix + 1.6, 0.6) * away), lw=1.4, ms=6)
-        hands(ax, x, y, r, ang, al, lw=lerp(2.4, 3.2, pick * big), ms=lerp(7, 11, pick * big), r=1)
+        if ret >= 1:                                                      # nobody knows: they count on, each its own number of trips
+            more = sum(at(t, c_nob - 0.2 + 0.12 * ((5 * k) % 7) + 0.8 * n, 0.65) for n in range(3))
+            ang, run = ang + th * more, 1.0 + more
+        face(ax, x, y, r, al, lw=lerp(1.8, 2.6, on), halo=False)
+        loop(ax, x, y, r, run, al, lw=1.4, ms=6)
+        hands(ax, x, y, r, ang, al, lw=lerp(2.4, 3.2, on), ms=lerp(7, 11, on), r=1)
         lab(ax, x, y - 1.17 * r - 0.24, str(p), al * zoom, GREY, 22)
-    dont = a * at(t, cue(B, 4, 'nobody') - 0.2, 0.4) * (1 - at(t, c0, 0.5))
-    if dont > 0:
-        ax.text(8, 4.7, 'not known', fontsize=44, color=RED, alpha=dont, ha='center', va='center', zorder=22, bbox=dict(boxstyle='round,pad=0.5', fc=BG, ec=RED, lw=2, alpha=0.93 * dont))
-    curve_badge(ax, 0.95, 8.2, 0.58, a * at(t, c0 + 0.2, 0.7))
-    lab(ax, 1.75, 8.25, 'a curve', a * at(t, c0 + 0.2, 0.7), CURVE, 26, ha='left')
-    keep = a * at(t, c_mix + 0.3, 0.4) * away
-    if keep > 0:
-        blocks(ax, t, B, keep, out, c_weigh)
-    pr = a * at(t, cue(B, 4, "That's proved") - 0.1, 0.5) * (1 - at(t, B.s(5) - 0.1, 0.5))
-    lab(ax, 8, 3.0, 'strangers: proved', pr, GREEN, 32)
-    ex = a * at(t, cue(B, 4, 'the primes whose') - 0.1, 0.5) * (1 - at(t, cue(B, 4, "a curve's angles") + 0.1, 0.5))
-    if ex > 0:                                                            # the exceptions: a hand at a quarter turn, as at 17 and 19
+    cb = a * at(t, c_curve - 0.1, 0.5) * (1 - ret)
+    curve_badge(ax, 0.95, 8.2, 0.58, cb)
+    lab(ax, 1.75, 8.25, 'a curve', cb, CURVE, 26, ha='left')
+    if c_mix < t < c_leave + 1.0:
+        weighing(ax, t, B, a, aside)
+    lab(ax, 8, 2.9, 'strangers: proved', a * at(t, c_proved - 0.1, 0.4) * (1 - ret), GREEN, 32)
+    c_ex = cue(B, 4, 'the primes whose')
+    ex = a * at(t, c_ex - 0.1, 0.5) * (1 - at(t, c_str - 0.1, 0.5))
+    if ex > 0:                                                            # the exceptions: a hand at a quarter turn, home after four trips
         for x, p in ((5.6, 17), (8.0, 19), (10.4, 257)):
             face(ax, x, 2.75, 0.72, ex, lw=2.0, halo=False)
-            n = (t - cue(B, 4, 'the primes whose')) / 0.75                     # four trips and it is home
+            n = (t - c_ex) / 0.75
             n = max(0, math.floor(n)) + ease((n % 1.0) / 0.6) if n > 0 else 0.0
             hands(ax, x, 2.75, 0.72, n * float(d['curve'][d['P'] == p][0]), ex, lw=2.6, ms=8, r=1)
             lab(ax, x, 1.72, str(p), ex, GREY, 22)
+    dont = a * at(t, c_nob - 0.15, 0.4)
+    if dont > 0:
+        ax.text(8, 4.66, 'not known', fontsize=44, color=RED, alpha=dont, ha='center', va='center', zorder=22, bbox=dict(boxstyle='round,pad=0.5', fc=BG, ec=RED, lw=2, alpha=0.93 * dont))
 
 
-def blocks(ax, t, B, a, out, cw):
-    """Each hand's turns as blocks; on a prime's scales only its own have weight."""
-    order = [5, 7, 11]
-    cols = {5: GOLD, 7: TEAL, 11: PURPLE}
-    start = {5: cue(B, 4, 'So on the scales') + 0.1, 7: cue(B, 4, "Nor can seven's") - 1.1, 11: cue(B, 4, "nor eleven's") - 0.95}
-    box = lambda x, y, c, al, full=True: ax.add_patch(mp.FancyBboxPatch((x, y), 0.34, 0.28, boxstyle='round,pad=0.02', fc=c if full else 'none', ec='none' if full else c,
-                                                                       lw=2.0, ls='-' if full else (0, (2, 2)), alpha=al, zorder=8))
-    home = lambda p, j: (TRIO[p] + 1.6, 5.35 + 0.46 * j)
-    for p in order:                                                         # the blocks beside each dial: how many turns of its hand
-        for j in range(abs(TURNS[p])):                                       # they come one by one, as the hand makes its turns
-            box(*home(p, j), cols[p], 0.95 * a * (1 - out[p]) * at(t, cue(B, 4, 'An even') - 0.4 + 1.3 * (j + 1) / abs(TURNS[p]), 0.35))
-        lab(ax, TRIO[p] + 1.78, 5.05, 'turns', a * (1 - out[p]) * (p == 5) * (1 - at(t, cw, 0.5)), GREY, 22)
-    lv = a * at(t, cw, 0.6)
-    for p in order:
-        x, y = TRIO[p], 2.05
-        drop = at(t, start[p] + 0.3, 0.7)
-        tip = at(t, start[p] + 0.95, 0.4) * (1 - out[p]) * (0.6 + 0.2 * abs(TURNS[p]))
-        settle = 0.35 * math.exp(-1.1 * max(0.0, t - cw)) * math.sin(4.2 * (t - cw) + p) * (t > cw)      # the empty beam comes to rest
-        c_two, c_one, c_off = cue(B, 4, "five's two roots") - 0.1, cue(B, 4, 'one of them') - 0.05, cue(B, 4, 'So on the scales') - 0.25
-        own = at(t, c_one + 0.55, 0.45) * (1 - at(t, c_off + 0.2, 0.4)) if p == 5 else 0.0
-        pan = scales(ax, x, y, f'scales of {p}', lv, tip + settle + 0.8 * own)
-        if pan is None:
-            continue
-        if p == 5:                                                          # why five's hand weighs here: of its two roots one carries the whole five
-            f = lv * at(t, c_two, 0.4) * (1 - at(t, c_off, 0.4))
-            if f > 0:
-                u, w = at(t, c_two + 0.1, 0.8), at(t, c_one - 0.05, 0.6)
-                al = 0.20 * 0.8 * own
-                spots = {}
-                for sg, col in ((-1, GOLD), (1, BLUE)):                    # the two beads come down from the dial, one to each side of the beam
-                    tc = 2 * math.acos(-1 / math.sqrt(5)) * (1 if sg < 0 else -1)
-                    X0, Y0 = TRIO[5] + 1.3 * math.cos(tc), 6.05 + 1.3 * math.sin(tc)
-                    X1, Y1 = x + sg * 1.1 * math.cos(al), y + 0.24 + sg * 1.1 * math.sin(al)
-                    spots[sg] = (lerp(X0, X1, u), lerp(Y0, Y1, u))
-                    glowdot(ax, *spots[sg], col, f, ms=14, r=2, zorder=9)
-                bx, by = lerp(x, spots[-1][0], w), lerp(y + 0.95, spots[-1][1] + 0.42, w) + 0.25 * math.sin(math.pi * w)
-                ax.add_patch(mp.FancyBboxPatch((bx - 0.2, by - 0.17), 0.4, 0.34, boxstyle='round,pad=0.03', fc=WHITE, ec='none', alpha=0.95 * f * at(t, c_two + 0.6, 0.4), zorder=10))
-                ax.text(bx, by, '5', fontsize=22, color=BG, alpha=f * at(t, c_two + 0.6, 0.4), ha='center', va='center', zorder=11)
-        g = 0
-        for q in order:
-            for j in range(abs(TURNS[q])):
-                X0, Y0 = home(q, j)
-                if q == p:
-                    X1, Y1 = pan[0] - 0.62 + 0.44 * j, pan[1] + 0.12 + 0.05 * (1 - j) * tip
-                    if drop > 0:
-                        box(lerp(X0, X1, drop), lerp(Y0, Y1, drop), cols[q], 0.95 * lv * (1 - out[p]))
-                else:                                                       # the others weigh nothing here: hollow, they float over the beam
-                    X1, Y1 = x - 1.25 + 0.5 * g, y + 0.86 + 0.07 * math.sin(2.3 * t + 1.7 * g)
-                    if drop > 0:
-                        box(lerp(X0, X1, drop), lerp(Y0, Y1, drop), cols[q], 0.8 * lv * (1 - out[p]), full=False)
-                    g += 1
-        lab(ax, x, y + 1.5, 'no weight here', lv * drop * (p == 5) * (1 - out[5]), GREY, 22)
+def block(ax, x, y, color, a, text='', full=True):
+    """One trip of a hand, as a block; on its own prime's scales it carries that prime."""
+    if a <= 0:
+        return
+    ax.add_patch(mp.FancyBboxPatch((x - 0.21, y - 0.18), 0.42, 0.36, boxstyle='round,pad=0.02', fc=color if full else BG, ec='none' if full else color, lw=2.0,
+                                   ls='-' if full else (0, (2, 2)), alpha=min(1, a), zorder=9))
+    if text:
+        ax.text(x, y - 0.01, text, fontsize=22, color=BG, alpha=min(1, a), ha='center', va='center', zorder=10)
+
+
+def weighing(ax, t, B, a, aside):
+    """One set of scales. First why five's hand weighs on it at all: of its two roots one carries the whole five. Then the mixture: five's trips weigh, the
+    others' are laid against them and count for nothing. Then the same for seven, and for eleven."""
+    c_mix, c_two, c_one, c_off, c_cancel, c_seven, c_eleven, c_leave = (cue(B, 4, f) for f in (
+        'Could some', "Five's two", 'one of them', 'So on the', 'nothing can', 'The same goes', 'for eleven', 'Leave out'))
+    Y3, R3 = trio(t, B)
+    home = lambda p, j: (TRIO[p] + 1.17 * R3 + 0.32, Y3 - 0.6 + 0.5 * j)
+    gone = 1 - at(t, c_leave - 0.1, 0.5)
+    for p in TRIO:                                                          # the mixture: each hand's trips, counted beside its dial
+        for j in range(TURNS[p]):
+            block(ax, *home(p, j), OWN[p], a * gone * (1 - 0.72 * aside * (p != 5)) * at(t, c_mix + 0.9 + 1.9 * (j + 1) / TURNS[p], 0.3))
+    lab(ax, home(5, 0)[0] + 0.05, Y3 - 1.05, 'trips', a * at(t, c_mix + 1.5, 0.4) * (1 - at(t, c_two - 0.2, 0.4)), GREY, 22)
+    lv = a * at(t, c_two - 0.35, 0.6) * gone
+    if lv <= 0:
+        return
+    X, Y, L = 8.0, 2.45, 3.4
+    # which prime's scales they are, and how far the blocks have come down
+    turns = [(5, c_off + 0.15, 0.75), (7, c_seven - 0.2, 0.4), (11, c_eleven + 0.12, 0.4)]
+    now = 0
+    for i, (p, t0, _) in enumerate(turns):
+        if t >= t0 - 0.2 and i > 0:
+            now = i
+    p, t0, d0 = turns[now]
+    drop = at(t, t0, d0)
+    off = 1 - at(t, turns[now + 1][1] - 0.42, 0.22) if now < 2 else 1.0
+    root = at(t, c_two - 0.1, 0.4) * (1 - at(t, c_off - 0.15, 0.35))              # the two roots of five
+    load = at(t, c_one + 0.5, 0.45) * (1 - at(t, c_off - 0.1, 0.35))
+    tip = load + at(t, t0 + d0 - 0.05, 0.35) * off
+    al = 0.13 * tip + 0.05 * math.exp(-1.5 * max(0.0, t - c_two)) * math.sin(5 * (t - c_two)) * (t > c_two)
+    on_beam = lambda e: (X + e * math.cos(al), Y + e * math.sin(al))
+    ax.add_patch(mp.Polygon([(X - 0.42, Y - 0.85), (X + 0.42, Y - 0.85), (X, Y)], closed=True, color=GREY, alpha=lv, zorder=5))
+    (x0, y0), (x1, y1) = on_beam(-L), on_beam(L)
+    ax.plot([x0, x1], [y0, y1], color=WHITE, lw=4.2, alpha=lv, zorder=6, solid_capstyle='round')
+    lab(ax, X, Y - 1.2, f'the scales of {p}', lv * min(1.0, abs(t - (t0 - 0.2)) / 0.2 if now else 1.0), WHITE, 26)
+    if root > 0:
+        d, w = at(t, c_two, 0.9), at(t, c_one - 0.05, 0.6)
+        tc = TURNS[5] * float(D()['curve'][D()['P'] == 5][0])
+        spots = {}
+        for sg, col in ((-1, GOLD), (1, BLUE)):                            # its two beads come down from the dial, one to each side
+            q = tc if sg < 0 else -tc
+            e = on_beam(2.6 * sg)
+            spots[sg] = (lerp(TRIO[5] + R3 * math.cos(q), e[0], d), lerp(Y3 + R3 * math.sin(q), e[1] + 0.26, d))
+            glowdot(ax, *spots[sg], col, lv * root, ms=17, r=2, zorder=9)
+        bx, by = lerp(X, spots[-1][0], w), lerp(Y + 1.05, spots[-1][1] + 0.5, w) + 0.35 * math.sin(math.pi * w)
+        block(ax, bx, by, WHITE, lv * root * at(t, c_two + 0.6, 0.4), '5')
+    if drop > 0:
+        for j in range(TURNS[p]):                                           # its own trips on the left: each one carries the prime
+            e = on_beam(-2.6 + 0.52 * j)
+            q = home(p, j)
+            block(ax, lerp(q[0], e[0], drop), lerp(q[1], e[1] + 0.24, drop), OWN[p], lv * off, str(p))
+        rest = [(q, j) for q in TRIO if q != p for j in range(TURNS[q])]
+        for i, (q, j) in enumerate(rest):                                    # all the others on the right: no weight, so nothing moves
+            e = on_beam(2.3 + 0.52 * (i - (len(rest) - 1) / 2))
+            h = home(q, j)
+            hop = 0.16 * abs(math.sin(5.2 * (t - c_cancel) + 0.9 * i)) * at(t, c_off + 1.3, 0.3) * (1 - at(t, c_seven - 0.5, 0.3))
+            block(ax, lerp(h[0], e[0], drop), lerp(h[1], e[1] + 0.24, drop) + hop, OWN[q], lv * off, full=False)
+        lab(ax, 11.95, 3.85, 'no weight here', lv * off * at(t, c_off + 1.0, 0.4) * (now == 0), WHITE, 24)
 
 
 # ============================================================================================================== beats 5 to 7: the crowd

@@ -13411,6 +13411,37 @@ Tom: "Prove the 144 theorem", "Full Lean proof that 0, 1 and 144 are the only sq
 
 **Not shown.** The odd rungs with `4 ∣ L(m)` (counts `21 y²`; computed to rung 29, only rung 3 is Fibonacci), the rungs with a repeated split prime, the even rungs. That space has three dimensions because its kissing number is 12 is a reading.
 
+## 450. The jitter around a swap against the jitter around the vacuum: the volume cancels, `11/6` is left, and one doubling is worth `2^{11/3}`, 2026-12-30
+
+Tom: "Attack fluctuations: Compare the jitter around a swap with the jitter around the vacuum in one step".
+Lean: `Vendor/Whole/Dec30/SwapGrowth/Jitter.lean`, `RH.SwapGrowth`, `#print axioms` on 10 statements, standard, no `sorry`, `lake build`. Not checked by a second reader. The test on the lattice is `compute/swap_jitter.py`, floating point. It follows join 445 (`BlockStep`).
+
+**What was there**, used by name. Landau's levels of a charge in one plane and their limits (`RH.OffSheet.landau`, `back_limit`), `11/6` from each constant word in one plane for a small turn (`RH.FluxWords.steady_takes`), `4 − 1/3` on the cell (`RH.CellDefect.glue_parts`), the steady swap (`RH.Clog.both`), its price `π²` (`RH.ClogLimit.clog_limit`), and `RH.Clog.doubling`, which has `2^{11/3}` from the known running of the coupling. The running itself was already computed from the lattice's fluctuations, for the twist on the walls of a block, on 2026-12-25 (`LIVE_PROOF.md` §2: `0.283`, `0.279`, `0.270` a doubling, limit `0.2575`; times `π²/log 2` that is `4.03`, `3.97`, `3.84`, limit `3.67` powers of 2). Not there in Lean: the closed swap in two planes against the vacuum on the same cube, as a sum over levels.
+
+**Proved**, from the list of levels. In units of `2π/L²` a ghost has the level `2(n + m + 1)`, the four components of a gluon `2(n + m + 1) ∓ 2`, each twice; the vacuum has `2π|k|²`, `k ∈ ℤ⁴`; `x = 2πs/L²`, `s` the proper time.
+- **`swap_heat`**: the swap's levels, gluons less ghosts, add up to `2 + 1/(2 sinh² x)`. **`net_levels`**: two levels at zero, and `2M` at each `2M`.
+- `vac_heat`: the vacuum's to `2θ(x)⁴ = 1/(2x²)` up to `e^{−π/2x}`, by Poisson's sum.
+- **`volume_cancels`**: the difference tends to `11/6 = 2 − 1/6`. **`screening_zeta`**: `11/6 = 2 + 2ζ(−1)`.
+- **`jitter_gain`**: when the side doubles the jitter multiplies the weight of a swap by a factor that tends to `2^{11/3}` as the grid gets fine, wherever the upper cut is put.
+- **`gain_is_running`**: `2^{11/3} = e^{π² δ}`, `δ = 11 log 2/(3π²)`: the price of a swap times the fall of the coupling at a doubling. (As first written this entry said the running came out of the jitter here for the first time. It had, five days before, for the wall twist.)
+
+**Tested on the grid**, where the count of levels could have failed. Wilson's action, the steady swap, the determinants in the background gauge against the vacuum's, **with the two lowest levels of the swap left out**. The background is steady and the form gauge invariant to `10⁻¹⁵`; the two planes do not mix, checked against the whole lattice at the sides 3 and 4 to `10⁻¹³`.
+
+| `L → 2L` | `4 → 8` | `6 → 12` | `8 → 16` | `12 → 24` | `16 → 32` | limit |
+|---|---|---|---|---|---|---|
+| gain of the jitter | `24.1` | `15.8` | `14.1` | `13.3` | `13.0` | `12.70` |
+| power of 2 | `4.592` | `3.984` | `3.823` | `3.731` | `3.702` | `3.667` |
+
+The power is `11/3 + 9/L²`. On the grid the jitter favours the swap by more than in the limit at every side computed. (A first fit on the sides 4 to 7 with a free power gave `3.4`; those sides are too short.)
+
+**What it teaches.** Colour enters in one place. A colour that does not go round in the flux has the levels of the vacuum and gives nothing; light has no other. A colour that goes round has, by its spin, two complex levels at zero, worth `2⁴`, and all its other levels together take back `2^{1/3}`.
+
+**Corrected the same day** (Tom: "why don't you read what you are doing"). (a) Those two levels are not the swap being moved about. The steady swap lies in one colour, so moving it moves that colour only; the two are in the other colours and change its shape. (b) On the grid they are not at zero. They lie below it, at `−π²/L⁴`: times `L⁴` they are `−9.01`, `−9.38`, `−9.65`, `−9.75`, `−9.84`, `−9.86` at `L = 3, 4, 6, 8, 16, 32`. The script had printed this and the entry left it out. So the steady swap is a saddle, the cheapest swap lies lower (`9.661` against `9.770` at `L = 3`), and the determinants above are not the jitter around the cheapest swap.
+
+**What it is not.** Not the growth step. (i) It is the leading order at weak coupling. (ii) That the levels are these is Landau's and is cited, not proved in Lean; the grid's determinants agree. (iii) It is the steady swap on a cube, a saddle there, not the cheapest swap in a tube, on which `κ(l)` is built. (iv) It would not give the gap. Swaps that become common give the half of the one-box test that asks for confined flux (`φ < 1/320`, `smallBox_of_sectors`); the gap of the states without flux is the other half, and nothing in joins 435 to 450 on swaps touches it. No theorem leads from `κ(2l) > κ(l)/4` to `SmallBox`. The open input `κ(2l) > κ(l)/4` and the range `β ≤ 11/25` do not move.
+
+**What is open, with its room.** At one doubling the jitter gives `(11/3) log 2 = 2.54` in the exponent, the grid takes at most `Kβ/L^{1/4}` (`step_error`). So on a cube with `L ≥ (Kβ)⁴` the step would hold if everything beyond the leading order changed the logarithm of the ratio by less than `2.5` at a doubling. That is the step said again with the leading order taken out, not a new handle on it.
+
 ## 451. Mass from colour: a share is how unevenly a colour lies on the two Frobenius pairs, because cells and hands are tilted by `θ₅`, 2026-12-30
 
 Tom: "Mass from colour: Prove each colour's share of Dirac's mass term and that the three cancel". Lean: `Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean` (`RH.ThesisDirac`); the folder has now `#print axioms` on 184 theorems (`Axioms.lean`), standard, no `sorry`, `lake build`. An independent reader attacked the file and the six theorems left over from join 448: no theorem failed, ten points in the headers did and are corrected; `seen_field`, `cells_tilted`, `hecke_mass`, `share_leaving`, `field_keeps_plane` and `pull_on_cells` were written after that and have not been read again. The page: `thesis10.html#from`.
@@ -13545,6 +13576,7 @@ Tom: "so the photon moving at 1/3 is the heat speed?", then "Derive it from the 
 **Triviality.** `tanh_eta` is `(q − 1)/(q + 1) = 1/(d − 1)` (the note of `RH.JitterbugPhase.edge_dim`); `eos_eq` is a ratio of two closed forms. New: an equation of state from the tree's units at all, its factorisation into the two rapidities, the hot limit as the photon point's speed, and the `T^d` law. Reading `M` and `−F` as energy density and pressure on the boundary is standard for a large hole (`F = −pV`); for a hole near the AdS radius it is a definition.
 
 **Not shown.** The sound speed `1/√(d − 1)` as a propagation speed (no hydrodynamics on the boundary). The boundary field theory itself.
+
 ## 458. Coloured light that pays for its turns: the mass is the phase of one round through the three colours, 2026-12-30
 
 Tom: "Give each turn a cost. Sum over all paths with a weight per turn, and see what mass comes out". Lean: `Vendor/Whole/Dec30/MassRule/TurnCost.lean` (`RH.TurnCost`, 38 theorems printed in `Axioms.lean`, standard axioms, no `sorry`; built under `scripts/memguard.sh`; in `Vendor.lean`). Not checked by a second reader. Computed first in plain Python: the sum over all 2,187 paths of seven steps against the matrix power, and the energies against the formulas below.
@@ -13579,7 +13611,6 @@ Tom: "Prove the even rungs with the ramified √5". Lean: `Vendor/Whole/Dec30/Go
 **What it teaches.** At every prime of `ℤ[φ]` the icosians obey the Hecke recursion of the tree of `PGL₂` over the completion: the ramified `√5` behaves as a prime of norm 5 like any other, because the icosian algebra is ramified only at the two real places (classical, not in Lean), so it splits at `√5` too. So the number of icosians of a norm is 120 times the sum of the norms of its ideal divisors, the theta series of `E₈` read through the golden fold is Eisenstein at every norm, and every shell of the golden ladder is a divisor sum: odd rungs over `L_m`, even rungs over `(2 + φ) F_m`. With `n = 3` it gives `1200 = 120 · 10` icosians of norm 3, the count `RH.QueensKerr` cites from Eichler for its ten neighbours at 3; with rung 6 it gives 61,200, the count `RH.TwinLink.sixth_shell_count` (join 455) left open.
 
 **Triviality.** `hecke` is a count of pairs, not the formula put in: the local factor comes out of the recursion and `#T(π) = 120 (q + 1)`. `count_nat` is over every natural number, and the rung theorems are counts of lattice vectors of `E₈` reached through `rung_count_odd`, `rung_count_even`.
-
 
 ## 460. Leech designs and `Δ²`: the minimal vectors are an 11-design and not a 12-design; a shell kills the isotropic weights of degree 12 exactly when `[q^m] Δ² = 0`, when the two eigenforms of weight 24 agree at `q^m`; none of `S_2, …, S_49` does, 2026-12-30
 
@@ -13744,6 +13775,22 @@ Tom: "Why colours differ: I look in the thesis and tree for what could weigh red
 
 **Not shown.** What one step is worth in the world, so no mass of the electron in numbers. That the flow ends at `middle_gone`. **Put in, and it decides:** only the step at 2 is weighted, and the motion keeps the old hands; if it took over the hands of the weighted step there would be no mass (`own_hands`). The gap is at a momentum, not at rest. A different mass from that of joins 458 and 462, which is a rate of rotation of the three colours.
 
+## 468. The icosian counts and the golden Dedekind zeta: `#T(n) = 120 Σ_{d ∣ n} d c(d) σ*₂(n/d)` and `Σ #T(n) n^{−s} = 120 ζ_K(s − 1) Σ σ*₂(n) n^{−s}`, 2026-12-30
+
+Tom: "Wire count_nat to the golden Dedekind zeta". Lean: `Vendor/Whole/Dec30/GoldenLadder/DedekindWire.lean` (`RH.GoldenLadder`, 13 more names in `Axioms.lean`, all 129 of the folder standard, no `sorry`; built under `scripts/memguard.sh`).
+
+**What was there**, used by name: the golden field `K = QuadraticAlgebra ℚ 1 1` and its ideal count `c(n) = #{I : N I = n}`, the coefficients of Mathlib's `NumberField.dedekindZeta K`, with `c_split` (`k + 1`), `c_inert` (`[k even]`), `c_ram` (`1`), `c_mul`, `c_one`, `cAF_eq` (`c = 1 ⋆ χ₅`), `five_of_double_root`, `no_root_two` and `dedekindZeta_eq` (`ζ_K = ζ · L(χ₅)` for `Re s > 1`), all in `RH.GoldenResidue` (`Vendor/Whole/Nov08/GoldenResidue.lean`, 8 November); `RH.IcosianPrimes.no_root_mod`; `count_nat`, `locFac`, `normCount` (join 459); Mathlib's `LSeries_convolution'`, `LSeriesSummable.convolution`, `LSeriesSummable_of_le_const_mul_rpow`.
+
+**What is here.**
+- `unitarySq n = ∏_{p^e ∥ n} (1 + p^{2e})`, the sum `σ*₂` of the squares of the unitary divisors.
+- `ram_local`, `split_local`, `inert_local`: at each kind of prime, `locFac p i = Σ_{j ≤ i} p^j c(p^j) + Σ_{j < i} p^j c(p^j) p^{2(i − j)}`, by closed forms times `(q − 1)`, `(q − 1)²` or `(q² − 1)`; **`locFac_eq`**: `locFac p i = Σ_{j ≤ i} p^j c(p^j) σ*₂(p^{i−j})` at every prime, matched to the tree's ideal counts through `c_ram`, `c_split`, `c_inert`.
+- **`normCount_eq_conv`**: `normAF = shiftAF * usqAF` as arithmetic functions, `∏ f(p, e) = (n c(n)) ⋆ σ*₂`, from multiplicativity (`normAF_mult`, `shiftAF_mult`, `usqAF_mult`) and the prime powers. **`count_nat_dedekind`**: `#T(n) = 120 Σ_{d ∣ n} d c(d) σ*₂(n/d)` for every `n ≠ 0`.
+- **`lseries_normCount`**, **`lseries_icosians`**: for `Re s > 4`, `Σ_n #T(n) n^{−s} = 120 · NumberField.dedekindZeta K (s − 1) · Σ_n σ*₂(n) n^{−s}` (`LSeries_shift`: `n c(n)` gives `ζ_K(s − 1)`; `c_summable` from `cAF_eq`; `usq_summable` from `unitarySq_le`, `σ*₂(n) ≤ n³`). **`lseries_icosians_zeta`**: the same with `ζ_K(s − 1) = ζ(s − 1) L(s − 1, χ₅)`.
+
+**What it teaches.** The icosian count at a rational norm is the golden field's ideal count, weighted by the norm and convolved with the unitary squares: `#T(n)/120 = Σ_{d ∣ n} d c(d) σ*₂(n/d)`. In Dirichlet series the golden Dedekind zeta enters shifted by one, `ζ_K(s − 1)`, the shift being the weight `N 𝔞` in `Σ_{𝔞 ∣ (n)} N 𝔞`; the factor `Σ σ*₂(n) n^{−s}` is `ζ(s) ζ(s − 2)/ζ(2s − 2)` (classical, not in Lean), so the series is `120 ζ(s) ζ(s − 2) ζ(s − 1) L(s − 1, χ₅)/ζ(2s − 2)`. The golden ladder's counts are read off the zeta function whose RH the tree has (`RH.Golden.goldenRH`), at the line `Re s = 3/2` of `ζ_K(s − 1)`.
+
+**Triviality.** Two definitions of the same numbers meet: `normCount` from the Hecke recursion on icosians (join 459), `c` from Mathlib's ideals of `𝓞 K` (`RH.GoldenResidue`); neither is defined from the other, and the identity is proved prime by prime against the tree's `c_split`, `c_inert`, `c_ram`. The Dirichlet series is Mathlib's `LSeries` and `NumberField.dedekindZeta`, not a new definition.
+
 ## 469. The five proved results in the live proofs: the Poincaré inequality gives the gap for SU(3) to `3/16` and SU(N) to `N²/48`; the Ricci flow of `S³` carries the coupling into the gap; Navier–Stokes was already inside the proved range, 2026-12-30
 
 Tom: "where not using hodge, beal, bsd, or naviar stokes, poincelari enough in the proof's find out where we haven't applied it", "they are all proved we're not using them enough in the unified field theory they should be showing up more", "all of them but keep lookng that's very obvious", "if we don't have the full port just name and cite from the proof and see if it solves". Lean: `Vendor/Whole/Dec30/FiveProved/{Named, WilsonSphere, RootIFlow, PoincareGap}.lean` (`RH.FiveProved`, 16 theorems and 6 definitions, `#print axioms` in `Axioms.lean`, standard; built through the queue).
@@ -13787,22 +13834,6 @@ Tom: "Coxeter = fifth unit map / Prove E8's Coxeter element is x ↦ ζ x ω on 
 **What it teaches.** The Coxeter element of `E₈` is a two-sided quaternion multiplication: a fifth unit (real part `cos 72°`) on the left, the Hurwitz unit (real part `cos 60°`) on the right. Read as turns (the reading, not a separate theorem), `x ↦ ζ x ω` turns by `±72° ± 60°` at the place `φ` and by `±144° ± 60°` at `ψ`: `12°, 132°, 228°, 348°` and `84°, 204°, 276°, 156°`, the exponents `1, 11, 19, 29` and `7, 17, 23, 13` times `2π/30`, and `30 = 5 · 6` is the order of the pair. E8Fold's splitting `C = C²⁵ · C⁶` is the two sides: `C⁶` is the left factor, the pentagon turn of shell 55's steps `2 + ζ`; `C²⁵` is the right factor, the sixth turn of the Hurwitz order. The golden element is then no new object: `goldE8 = C⁶ + C²⁴` is `ζ + ζ̄ = 2 cos 72° = 1/φ` acting by scalars, so the `ℤ[φ]` that E8Arithmetic makes act on `E₈` is the icosians' own `ℤ[φ]`, and its eigenvalues `1/φ`, `−φ` (join 466) are `φ − 1` at the places `φ` and `ψ`. `C⁵ + C²⁵ = 1` is `ω + ω̄ = 2 cos 60° = 1`. Join 466 read the Coxeter turn and the fifth units together through their traces; here they are one map.
 
 **Triviality.** `coxT_basis`, `coxW_isometry`, `coxW_conj` are finite checks by the kernel; `coxT` and `coxW` were computed (the conjugators form one coset of the Coxeter element's centraliser, 30 of them; any one serves). The content is that `coxE8` is conjugate, inside the isometries of `E₈`, to a two-sided multiplication by units of these two kinds, and the identities of E8Fold become identities of `ζ` and `ω`.
-
-## 468. The icosian counts and the golden Dedekind zeta: `#T(n) = 120 Σ_{d ∣ n} d c(d) σ*₂(n/d)` and `Σ #T(n) n^{−s} = 120 ζ_K(s − 1) Σ σ*₂(n) n^{−s}`, 2026-12-30
-
-Tom: "Wire count_nat to the golden Dedekind zeta". Lean: `Vendor/Whole/Dec30/GoldenLadder/DedekindWire.lean` (`RH.GoldenLadder`, 13 more names in `Axioms.lean`, all 129 of the folder standard, no `sorry`; built under `scripts/memguard.sh`).
-
-**What was there**, used by name: the golden field `K = QuadraticAlgebra ℚ 1 1` and its ideal count `c(n) = #{I : N I = n}`, the coefficients of Mathlib's `NumberField.dedekindZeta K`, with `c_split` (`k + 1`), `c_inert` (`[k even]`), `c_ram` (`1`), `c_mul`, `c_one`, `cAF_eq` (`c = 1 ⋆ χ₅`), `five_of_double_root`, `no_root_two` and `dedekindZeta_eq` (`ζ_K = ζ · L(χ₅)` for `Re s > 1`), all in `RH.GoldenResidue` (`Vendor/Whole/Nov08/GoldenResidue.lean`, 8 November); `RH.IcosianPrimes.no_root_mod`; `count_nat`, `locFac`, `normCount` (join 459); Mathlib's `LSeries_convolution'`, `LSeriesSummable.convolution`, `LSeriesSummable_of_le_const_mul_rpow`.
-
-**What is here.**
-- `unitarySq n = ∏_{p^e ∥ n} (1 + p^{2e})`, the sum `σ*₂` of the squares of the unitary divisors.
-- `ram_local`, `split_local`, `inert_local`: at each kind of prime, `locFac p i = Σ_{j ≤ i} p^j c(p^j) + Σ_{j < i} p^j c(p^j) p^{2(i − j)}`, by closed forms times `(q − 1)`, `(q − 1)²` or `(q² − 1)`; **`locFac_eq`**: `locFac p i = Σ_{j ≤ i} p^j c(p^j) σ*₂(p^{i−j})` at every prime, matched to the tree's ideal counts through `c_ram`, `c_split`, `c_inert`.
-- **`normCount_eq_conv`**: `normAF = shiftAF * usqAF` as arithmetic functions, `∏ f(p, e) = (n c(n)) ⋆ σ*₂`, from multiplicativity (`normAF_mult`, `shiftAF_mult`, `usqAF_mult`) and the prime powers. **`count_nat_dedekind`**: `#T(n) = 120 Σ_{d ∣ n} d c(d) σ*₂(n/d)` for every `n ≠ 0`.
-- **`lseries_normCount`**, **`lseries_icosians`**: for `Re s > 4`, `Σ_n #T(n) n^{−s} = 120 · NumberField.dedekindZeta K (s − 1) · Σ_n σ*₂(n) n^{−s}` (`LSeries_shift`: `n c(n)` gives `ζ_K(s − 1)`; `c_summable` from `cAF_eq`; `usq_summable` from `unitarySq_le`, `σ*₂(n) ≤ n³`). **`lseries_icosians_zeta`**: the same with `ζ_K(s − 1) = ζ(s − 1) L(s − 1, χ₅)`.
-
-**What it teaches.** The icosian count at a rational norm is the golden field's ideal count, weighted by the norm and convolved with the unitary squares: `#T(n)/120 = Σ_{d ∣ n} d c(d) σ*₂(n/d)`. In Dirichlet series the golden Dedekind zeta enters shifted by one, `ζ_K(s − 1)`, the shift being the weight `N 𝔞` in `Σ_{𝔞 ∣ (n)} N 𝔞`; the factor `Σ σ*₂(n) n^{−s}` is `ζ(s) ζ(s − 2)/ζ(2s − 2)` (classical, not in Lean), so the series is `120 ζ(s) ζ(s − 2) ζ(s − 1) L(s − 1, χ₅)/ζ(2s − 2)`. The golden ladder's counts are read off the zeta function whose RH the tree has (`RH.Golden.goldenRH`), at the line `Re s = 3/2` of `ζ_K(s − 1)`.
-
-**Triviality.** Two definitions of the same numbers meet: `normCount` from the Hecke recursion on icosians (join 459), `c` from Mathlib's ideals of `𝓞 K` (`RH.GoldenResidue`); neither is defined from the other, and the identity is proved prime by prime against the tree's `c_split`, `c_inert`, `c_ram`. The Dirichlet series is Mathlib's `LSeries` and `NumberField.dedekindZeta`, not a new definition.
 
 ## 471. `d₂(m)` is odd exactly at `m = 2k²`, `k` odd: the Lehmer-type statement for `Δ²` on an infinite set, and no Leech shell `S_{2k²}` is a 12-design, 2026-12-30
 
@@ -13856,7 +13887,6 @@ Tom: "Prove the unitary squares series is ζ(s)ζ(s−2)/ζ(2s−2)". Lean: `Ven
 **What it teaches.** `σ₂ = ζ ⋆ id²` counts every divisor of `n` by its square; dividing by `ζ(2s − 2)` removes, prime by prime, the divisors that share a prime with their cofactor, and what is left is the unitary part. The prime-power identity is the same one that counts the inert primes of `ℤ[φ]` (`1 + p² + ⋯ + p^{2i}` from even and odd steps), so the unitary squares and the inert factor are one computation. With it the icosian counts at the rational norms have a Dirichlet series that is a ratio of `ζ` at `s`, `s − 1`, `s − 2`, `2s − 2` and of `L(·, χ₅)` at `s − 1`: no other function enters, and every one of them has its zeros on the line in the tree (`RH.riemann_hypothesis`, `RH.Golden.goldenRH`). The series converges exactly from `Re s > 3`, set by `ζ(s − 2)`.
 
 **Triviality.** `q_usq_eq` is proved prime by prime from the inert identity, not from the target; the three `L`-series (`ζ(2s − 2)` by reindexing, `ζ(s) ζ(s − 2)` by convolution, the unitary squares) are Mathlib's `LSeries` and `riemannZeta`.
-
 ## 474. Thesis chapter 9: the gap floor is the exact infimum over the supersingular tower, the condensates share one surface gap at every level, and tiling and AdS select the same two primes, 2026-12-30
 
 Tom: "review chapter 9 in the thesis final please comprehensively", then "find the insights, hypothesis make the join", "try and prove from the lean the fundamental math the results". `Vendor/Whole/Dec30/ThesisCh9/{GapFloor, SurfaceGap, Tiling}.lean`, `RH.ThesisCh9`, 14 theorems with `#print axioms` (`Axioms.lean`, output `compute/sage/thesis_ch9/axioms.out`), standard axioms, no `sorry`.
@@ -14794,6 +14824,20 @@ Tom: "find the polynomial whose character is the Fricke sign". Lean: `Vendor/Who
 
 **Not here.** The local root numbers of the Frey curve (classical), which would make `twin_frey_parity` a statement about its root number; the parity theorem for that family; `TwinParityZ`.
 
+## 533. The Brandt Hamiltonian at the Hagedorn point: the hopping is the exponent object inverted, the photon condenses first by the tower's exact margin, and the free energy per twisted sector in closed form, 2026-12-30
+
+Tom: "Start chapter 5", "more so the hamiltonian and energy physics we can build on", "we're trying to check if the math makes sense and build off mathematical physics ledges". Lean: `Vendor/Whole/Dec30/ThesisCh5/Hagedorn.lean` (`RH.ThesisCh5`, 12 theorems, `#print axioms` in `ThesisCh5/Axioms.lean`, standard; built under memguard; receipt `compute/sage/thesis_ch5/axioms.out`).
+
+**What was there**, used by name. `RH.OpenEnd.SerreExchange.shells_averaged` (join 501: Serre's law averages every Ihara factor to `((q − 1)/2) log(1 − t²)`), `RH.HeckeAngleLaw.plancherel_mass`, `plancherel_cont`; `RH.ThesisCh9.gap_ge`, `gap_floor_isGLB`, `floor_is_window` (join 474). Beside it, not re-proved: the thesis's own `Framework/Substrate/HagedornGibbsBias.lean` (`quartic_closed_form`, `ordered_saddle`, `hp_landau_derivative`, `hp_gap_floor_is_window`, `plancherel_is_haar_times_adjoint_letter`), `RH.HeckeAngleLaw` (Serre's law as an SU(2) model with one adjoint letter), `RH.HorizonHecke`.
+
+**Chapter 5's energy physics, checked.** §5.5 sets `H = 3I − B₂(167)`, gap `0.360673` above Deligne's `3 − 2√2`; reads it (§5.5.1) as the Wilson fermion's Laplacian through `I − uB = (1 − 3u)I + uH`, critical hopping `1/3`; and (§5.5.5, items of 2026-11-16) as the Hessian of the free holonomy model on the isogeny quiver at its Hagedorn point `z = 1/3`, with item (x) reading Ramanujan as "no twisted sector condenses before the photon". The chapter's arithmetic and its stated tiers are correct; it marks the holonomy model as a transplant and the order of the transition as the sign of a quartic coefficient eigenvalues do not fix.
+
+**What is here.** `hop q t = t/(1 + qt²)`; **`pencil_split`**: `(1 + qt²)(1 − a·hop) = 1 − at + qt²`. **`hop_exponent`**: `hop q (q^{−s}) = 1/(q^s + q^{1−s})`; `hop_symm`: invariant under `t ↦ 1/(qt)`. **`hop_le`**, `hop_edge`: real hopping `≤ 1/(2√q)`, reached at `s = ½`; **`critical_hop`**: on `t = e^{iθ}/√q` the hopping is `1/(2√q cos θ)`. `hop_photon`: `s = 1` gives `1/(q + 1)`. **`photon_first`**, **`photon_first_tower`**: at `1/(q + 1)` the cusp Hessians are `≥ (√q − 1)²/(q + 1)`, the greatest lower bound over the supersingular tower. **`cusp_free_energy`**: `∫ −log(1 − hop·2√q cos θ) dμ_q = log(1 + qt²) + ((q − 1)/2) log(1 − t²)` for `√q|t| < 1`; **`hagedorn_free_energy`**: `log(1 + 1/q) + ((q − 1)/2) log(1 − 1/q²)` at the photon's point (`log(3√3/4) = 0.2616` at `q = 2`, checked numerically to ten digits).
+
+**What it teaches.** The Hagedorn point of a mode with Hecke eigenvalue `ℓ^ρ + ℓ^{1−ρ}` is the hopping `1/(ℓ^ρ + ℓ^{1−ρ})`: Tom's exponent object, inverted. The photon is `ρ = 1`; every twisted sector is on `ρ = ½ + iγ` (Deligne), beyond the largest real hopping `1/(2√ℓ)`, the image of `ρ = ½`. So the network's Riemann hypothesis is the statement that thermal hopping meets only the photon's condensation, and the chapter's "uniformly in the level" is exact: the margin `(√ℓ − 1)²/(ℓ + 1)` is never crossed and is approached along the tower; it is the AdS window `1 − T_min/T_HP`, and the ratio of the two condensation points is the root frame's `netRatio ℓ`. The free energy per twisted sector, Hartnoll–Yang's averaged gas carried to the linear kernel, is finite at the photon's Hagedorn point.
+
+**Triviality.** The hopping identities are algebra; `critical_hop` is Euler's formula; the tower statement is `gap_ge` and `gap_floor_isGLB` divided by `ℓ + 1`; the free energy is `shells_averaged` plus a constant against a probability law. Not here: the order of the transition, the special curves, any thermal state of an extremal cell.
+
 ## 534. The golden angle is `(5/2)(F₁₀ + φ⁻¹²)`: its 137.5 is `360 · 55/144`, the remainder the error of a Fibonacci convergent, and its floor the modulus of the fractal invariance, 2026-12-30
 
 Tom: "Golden-angle identity", "Prove F_n/φ² = F_{n−2} + φ⁻ⁿ and the golden angle's exact form in Lean" (`docs/DERIVATION_CHAIN_CLEAN.md` §0.2.2, §17.9C; `geometric-lepton-framework/PUBLICATION/07_derive_alpha.md`, line 1262). Lean: `Vendor/Whole/Dec30/OpenEnd/GoldenAngle.lean` (`RH.OpenEnd.GoldenAngle`, 13 theorems, `#print axioms` in `OpenEnd/Axioms.lean`, within the standard axioms).
@@ -14841,6 +14885,60 @@ Tom: "Every level", "Wire the winding to ramanujan_every_level: walls only at 0,
 
 **Triviality.** `mass_hop` is the self-adjointness of the step; `eigen_sq_le` reads the bound on an eigenvector; the walls are join 518's. Not here: the whole family's determinant as a product over its modes, and any statement about the zeros of `ζ`.
 
+## 537. One quadratic: the holonomy hopping is the AdS black hole's inverse temperature, a mode condenses exactly at a horizon, and the margin is the Kerr hole's distance from extremality, 2026-12-30
+
+Tom: "read the chapter I want you to under the theory", then "Wire join 534 / Link hop and photon_first to the tree's horizon and band theorems" (numbered 537 here; 534 to 536 were taken by other sessions meanwhile). Lean: `Vendor/Whole/Dec30/ThesisCh5/Readings.lean` (`RH.ThesisCh5`, 13 theorems: `hop_eq_inv_hecke`, `rung_dimension`, `offShell_slope_is_hessian`, `condenses_iff_horizon`, `no_condensation_below_edge`, `hop_edge_iff`, `photon_two_horizons`, `two_horizons_one_hopping`, `hop_sech`, `hop_band`, `margin_is_kerr`, `hop_ads5_on_shell`, `one_quadratic`; `#print axioms` in `ThesisCh5/Axioms.lean`, standard; built under memguard, 44 s, peak 9.2 GB; receipt `compute/sage/thesis_ch5/axioms.out`, now 25 lines).
+
+**What was there**, used by name. These are used by name:
+- `RH.HorizonFreeEnergy`: `inv_hecke`, `hasDerivAt_offShell`, `deriv_offShell_eq_zero_iff`, `offShell_monotoneOn`, `offShell_photon_eq_zero_iff`.
+- `RH.HorizonHecke`: `hecke_one`, `hecke_exchange`, `hecke_spectral`, `hecke_cosh`, `ramanujan_le_hecke`, `hecke_eq_ramanujan_iff`, `degree_mul`, `degree_pos`.
+- `RH.ThesisCh9`: `adsDim`, `two_lt_adsDim`, `degree_adsDim`.
+- `Framework.Substrate.SpinlessBootstrap`: `band_relation_is_hecke`, `deligne_gap_is_extremality`.
+- `Framework.Substrate.HagedornGibbsBias`: `hp_degree_dimension`, `hp_hopping_is_inverse_temperature`.
+- Join 533: `hop`, `pencil_split`, `hop_exponent`, `hop_le`, `hop_photon`.
+
+**Same object.** `inv_hecke` states `1/hecke d ρ = ρ/(1 + qρ²)` at `q = degree d`, which is join 533's `hop`. Every rung `q > 1` is the degree of `d = 2q/(q − 1)` (`degree_adsDim`), so `hop q ρ = 1/hecke (adsDim q) ρ`. Through that identity, join 533's algebraic identities are the December horizon theorems stated at general `q`:
+
+| join 533 | December horizon theorem |
+|---|---|
+| `hop_le` | `ramanujan_le_hecke` |
+| `hop_edge` | `hecke_min` |
+| `hop_photon` | `hecke_one` with `hecke_exchange` |
+| `hop_symm` | `hecke_exchange` |
+| `hop_exponent` | `hecke_spectral` |
+| `pencil_split` | `mode_factor` |
+
+They are recorded here so they are not proved a third time.
+
+**What is here.**
+- **`hop_eq_inv_hecke`**: the hopping is the inverse Hecke temperature of the black hole of radius `ρ`, at every rung. `rung_dimension` gives `(q − 1)(d − 2) = 2`.
+- **`offShell_slope_is_hessian`**: at temperature `a`, the slope of the off-shell free energy is `ρ^(d−3)(1 + qρ²)(1 − a·hop q ρ)`.
+- **`condenses_iff_horizon`**: the holonomy Hessian of the mode `a` vanishes exactly when `ρ` is a horizon of temperature `a`, exactly when the free energy is stationary there.
+- **`no_condensation_below_edge`**: for `a < 2√q` the Hessian is positive at every real `ρ` and the off-shell free energy is monotone.
+- **`hop_edge_iff`**: the largest real hopping `1/(2√q)` is reached only at `ρ = 1/√q`, where `T_min` is.
+- **`photon_two_horizons`**: the photon's `1/(q + 1)` comes from both `ρ = 1` and `ρ = 1/q`, the two black holes at `T_HP`; its off-shell free energy vanishes only at `ρ = 1`.
+- **`two_horizons_one_hopping`**: at every `s`, the horizons `q^(s−1)` and `q^(−s)` give one hopping.
+- **`hop_sech`** and **`hop_band`**: `2√q·hop q ρ = sech(η_q + log ρ)`, and `sech((s − ½) log q)` at `ρ = q^(−s)`. This is the spinless bootstrap's band relation.
+- **`margin_is_kerr`**: with `M = (q + 1)/4` and `a = √q/2`, the photon's hopping is `1/(4M)` and the margin `(√q − 1)²/(q + 1)` is `1 − a/M`.
+- **`hop_ads5_on_shell`**: at `q = 2`, `hp_hopping_is_inverse_temperature` is `hop 2 t · λ = 1`.
+- **`one_quadratic`** collects these into one statement.
+
+**What it teaches.**
+- A mode condensing in the holonomy model and an AdS black hole forming are one event. The holonomy Hessian of the mode `a` is, up to a positive factor, the slope of the off-shell free energy at temperature `a`.
+- Deligne's bound for a cusp mode is therefore three statements at once:
+  - its Hessian is positive at real hopping;
+  - its off-shell free energy is monotone;
+  - its temperature is below `T_min`.
+- The photon's Hagedorn point is the Hawking–Page point with its two horizons.
+- In Ramanujan units the hopping is a hyperbolic secant of the rapidity. The edge is `sech 0 = 1`; the photon is `sech η_q = 2√q/(q + 1)`, the root frame's `netRatio`. The margin `1 − sech η_q` is `1 − a/M` for the Kerr hole of the rung: the gap is the hole's distance from extremality.
+
+**Triviality.** `hop_eq_inv_hecke` is `inv_hecke` with `degree_adsDim`. `offShell_slope_is_hessian` is `hasDerivAt_offShell` with `pencil_split`. The rest are short compositions, with one sign argument in `no_condensation_below_edge`. The content is the identification, which makes each side's theorems the other's.
+
+**Not here.**
+- Which side of `u = 1/3` is hot. Chapter 5 records that the fugacity reading and the thermal-circle reading of the hopping are opposite, and this join fixes neither.
+- The black-hole formulas themselves: they are inputs.
+- An integer dimension for `q` other than 2 or 3.
+
 ## 538. One kissing law: on every lattice where the Cohn–Elkies bound is tight, the minimal vectors carry all the dilation, `N · r f′(r) = −d · f(0)`; Leech and `E₈` are its instances, 2026-12-30
 
 Tom: "connect them.. they are the same thing it proves the math". Lean: `Vendor/Whole/Dec30/KissingSlope/KissingLaw.lean`, `RH.KissingSlope`, 9 theorems; `leech_euler` (`Leech.lean`) and `e8_euler` (`E8Slope.lean`) are now proved from it; standard axioms (the folder's `Axioms.lean`, 125 prints), no `sorry`. One independent reader: no error; its findings taken: the vanishing of f on the lattice is derived, not assumed (tight_vanish, from Poisson and the signs), so the law holds on every lattice where the bound is tight, with no self-duality, no FFf = f and no finiteness hypothesis (shell_finite); leech_euler itself is now the law's instance (its old term lemmas, which used Math Inc's double zeros, are removed).
@@ -14852,6 +14950,18 @@ Tom: "connect them.. they are the same thing it proves the math". Lean: `Vendor/
 **What it teaches.** The Leech slope (join 511) and the `E₈` slope (join 529) are one theorem, and what it needs of a magic function is only what makes the Cohn–Elkies bound tight: the two signs, realness and `covol · f(0) = 𝓕f(0)`. The vanishing of `f` on the lattice and of `𝓕f` on the dual, the double zeros at every shell beyond the first, and the slope at the first shell are all consequences; the slope is `−d · f(0)` shared over the `N` minimal vectors, `−1/30 = B₄` per contact on `E₈` and `−1/8190` on Leech. In particular Leech's `f′(2) = −1/16380` uses none of Math Inc's computed zeros of `a` and `b`. On a self-dual lattice with `𝓕𝓕f = f` the identity is zero dilation charge for `f + 𝓕f` (join 524), the theorem of the `d/4` law; both are Euler–Poisson at the self-dual point.
 
 **What it is not.** On a lattice with roots the bound is not tight (`f(√2) ≠ 0`), so the law does not apply; the `τ(2)` relation of join 511 is Euler–Poisson there with the root shell kept. The law is stated for lattices, not for periodic packings.
+
+## 539. Opening a cell pushes every leaking resonance off the critical line to `Re s < ½`: each non-real resonance sits at `|u|² = N/(q(N − M))`, set by how much of its mode lies at the opened cell, and only modes dark there stay on the line, 2026-12-30
+
+Tom: "okay next step" (the open line of join 506: where the leaking resonances at 167 lie). Lean: `Vendor/Whole/Dec30/OpenEnd/ResonanceLocation.lean` (`RH.OpenEnd.ResonanceLocation`, 13 theorems, `#print axioms` in `OpenEnd/Axioms.lean`, standard).
+
+**What was there**, used by name. `RH.OpenEnd.Dop` (the opened determinant `det((1 + qu²) − uB + (u − qu²)P_c)`) and `RH.OpenEnd.P`; join 506's `RH.OpenEnd.Resonances.leaking167`; `RH.OpenEnd.At167.B` and `golden_dark`; the balance `RH.TurokLetter.massForm167_symm` (`diag(mass167) · B₂(167)` symmetric) with `RH.Connect.BrandtGolden.mass167`.
+
+**What is here.** `form` (`⟨ψ, φ⟩ = Σ mᵢ ψ̄ᵢ φᵢ`) with its linearity and `form_P`; **`form_B_real`** (`⟨ψ, Bψ⟩` is real for a real step balanced for the masses); **`null_quadratic`** (a null vector of the opened matrix gives `(1 + qu²)N − uβ + (u − qu²)M = 0`); **`resonance_outside`** (every non-real zero of `D_op` has a null vector with `q|u|²(N − M) = N`, so `q|u|² ≥ 1`, with equality exactly when the null vector vanishes at the opened cell); **`resonance_left_of_line`** (in `u = q^{−s}`, `q > 1`: `Re s ≤ ½`, `= ½` exactly for a mode dark at the cell); `brandt_same` (the tree's two copies of `B₂(167)` are one matrix), `balance_167`; **`resonance_167`** (at 167, opened at any cell, every non-real resonance `u = 2^{−s}` has `Re s ≤ ½`, on the line only for a mode dark there).
+
+**What it teaches.** Opening a cell is a loss, and the loss has a side. Every mode that touches the opened cell leaves the critical line, and always for the same side, `Re s < ½`, `|u| > 1/√q`; its radius `|u|² = N/(q(N − M))` is set by how much of the mode lies at the cell. The closed modes sit on the circle because `M = 0`; the golden pair is dark at a flip-fixed cell (`golden_dark`) and stays there. The numerics of join 506, that the resonances do not line up on one circle, are each mode's own weight at the cell.
+
+**Triviality.** `null_quadratic` is the opened matrix read on its own null vector; `resonance_outside` is the product of the two roots of a real quadratic. Not here: the real resonances (`u` real), which this does not place; several open cells; any statement about `ζ`.
 
 ## 540. Two fields make a vortex and one cannot: the electron's two numbers and chapter 12's source of vorticity, 2026-12-30
 

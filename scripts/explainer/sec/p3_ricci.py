@@ -1,8 +1,8 @@
-"""The Ricci flow: the billiard's universe under the other law. One push, read as a change of speed, makes the shape bounce for ever; read as a
+"""The Ricci flow: the billiard's universe under the other law. One push, read as a change of speed, makes the shape bounce forever; read as a
 speed, it makes the shape round and ends it in a finite time.
 
 The viewer should come away knowing why the flow rounds and ends things (nothing can overshoot, and curvature feeds itself by light's focusing
-law), what that has to do with the light cone (outside it the flow closes down onto the cone, inside it opens for ever), why it answers
+law), what that has to do with the light cone (outside it the flow closes down onto the cone, inside it opens forever), why it answers
 Poincare's question, and that the notch of the Yang-Mills section is this flow on the group's own three-sphere.
 
 Claims (T = theorem of the tree, C = classical, N = computed here; HF = Vendor/Whole/Dec25/HalphenFlow, PF = Vendor/Whole/Dec25/PenroseFocusing,
@@ -42,6 +42,12 @@ VJ = Vendor/Whole/Dec25/VortexJoins):
   and not claimed by the project
 - when every loop can be pulled shut the flow with surgery is gone in a finite time, and what goes is spheres -> C (Perelman 2003; Colding and
   Minicozzi). A piece that is all neck and cap need not get round first, so the voice says "a sphere as it goes", of its kind, not of its shape
+- one dimension up loops are not enough: a sphere times a sphere is closed, four-dimensional, lets every loop be pulled shut, and is no sphere; if every sphere in it can be
+  pulled shut as well, it has the shape (the homotopy type) of the four-sphere -> C (Hurewicz, Whitehead). The loop and the sphere that close on screen, and the ball in the dashed
+  ring that stands for the space in question -> schematic, said on screen. "A machine-checked claim says no, for smooth spaces": a smooth closed four-dimensional space with the
+  homotopy type of the four-sphere that is not smoothly the four-sphere; OpenAI, 4 December 2026, and a second Lean proof by Levent Alpöge, 7 December; both checked by Andrew
+  Sutherland (math.mit.edu/~drew/exotic4sphere, 8 December 2026) -> claimed: the written papers have no outside review yet (arXiv:2612.09805); nothing of it is in the tree (moved here from
+  p1_burst). As a space without its smoothness it is a sphere (Freedman, 1982): hence "for smooth spaces"
 - the dumbbell: the Ricci flow of a three-dimensional space ds^2 + psi^2 (round two-sphere), pinch included -> N (`neck_flow`; on the round sphere it
   gives the exact radius to 2e-4 and the end at 0.2494, exact 0.25). The cut is made by hand, with a round cap: a stand-in for Perelman's
 - loops on surfaces stand in for loops in three-dimensional spaces -> schematic, said on screen
@@ -67,7 +73,8 @@ VJ = Vendor/Whole/Dec25/VortexJoins):
 - the grid of the point iy is the rectangle 1 by y -> C
 Not used: the unevenness is the scale squared times E4 (HF/UniverseCurve.lean:66 theta_invariants), which counts E8's points
 (Vendor/Nov02/CascadeBridge.lean:848 thetaE8MF_eq_E4_vendored); true, checked, and it needs a picture of its own.
-Changed from the last cut: the section is new.
+Changed from the last cut: (27 December) the claim one dimension up comes here from p1_burst, at the end of beat 6; beat 7 goes back to three dimensions in words. The section was new
+on 26 December.
 """
 from engine import cue as word_at
 from kit import *
@@ -89,8 +96,9 @@ BEATS = [
     ("A sphere closes instead. Poincaré asked: if a closed space of three dimensions lets every loop be pulled shut, must it be a sphere? On a "
      "doughnut, some loops catch.", 0.6),
     ("Richard Hamilton's idea was to let the space flow until it's round. A neck may pinch first. Grigori Perelman showed how to cut there and go "
-     "on. If every loop pulls shut, every piece is gone in a finite time, and each one is a sphere as it goes. So it was a sphere all along.", 0.6),
-    ("A sphere like that is also inside the simplest Yang–Mills theory: it's all the twists one side of the grid can have, and the tighter they're "
+     "on. If every loop pulls shut, every piece is gone in a finite time, and each one is a sphere as it goes. So it was a sphere all along. "
+     "One dimension up, with spheres pulled shut as well as loops, a machine-checked claim says no, for smooth spaces.", 0.7),
+    ("Back in three dimensions, that sphere is also inside the simplest Yang–Mills theory: it's all the twists one side of the grid can have, and the tighter they're "
      "held, the bigger it is. Step back to a coarser grid, and it shrinks, nearly as this flow shrinks a sphere. That was the notch. The existence "
      "proof follows it only part of the way down. Whether there's a gap is decided further on, and that's open.", 0.8),
     ("The two laws even meet. Turn Einstein's time imaginary, into one more direction of space, and his equations contain the flow: the shrinking "
@@ -808,10 +816,32 @@ def poincare(fig, t, B):
         S2 = Scene3(R, cx, cy, sc)
         lathe(S2, z, r, col)
         S2.draw(ax, a * back)
+    # one dimension up: the same question, asked of loops and of spheres; the answer is a claim
+    tu, tl_, tn_ = word(B, 6, 'One dimension'), word(B, 6, 'with spheres'), word(B, 6, 'claim says no')
+    up = ease((s6 - tu + 0.15) / 0.6) * (1 - ease((s6 - (B.e(6) - B.s(6)) + 0.75) / 0.6))
+    if up > 0:
+        w = np.linspace(0, 2 * math.pi, 161)
+        gs, gl = ease((s6 - tl_ - 0.1) / 1.4), ease((s6 - word(B, 6, 'as well as loops') + 0.1) / 1.3)
+        r_ = 1.15 * (1 - gl) * (1 + 0.10 * np.sin(3 * w + 2 * t))
+        if gl < 0.985:
+            glow(ax, 2.7 + 1.1 * r_ * np.cos(w), cy + r_ * np.sin(w), GOLD, a * up, lw=4.6, r=2)
+        glowdot(ax, 2.7, cy, GOLD, a * up * ease((gl - 0.80) / 0.15), ms=12)
+        if gs < 0.985:
+            Sb = Scene3(rot3(0.4 + 0.3 * t, 0.35), 13.3, cy, 1.0)
+            Sb.ball((0, 0, 0), 1.15 * (1 - gs), GOLD, n=16)
+            Sb.draw(ax, 0.9 * a * up)
+        glowdot(ax, 13.3, cy, GOLD, a * up * ease((gs - 0.80) / 0.15), ms=12)
+        no = ease((s6 - tn_ + 0.1) / 0.5)
+        ax.plot(8 + 2.62 * np.cos(w + 0.2 * t), cy + 2.62 * np.sin(w + 0.2 * t), color=mix(WHITE, RED, no), lw=2.8, ls=(0, (5, 4)), alpha=0.9 * a * up, zorder=8)
+        lab(ax, 8.0, 7.9, 'one dimension up', a * up, WHITE, 26)
+        lab(ax, 2.7, 2.75, 'every loop closes', a * up * ease((s6 - word(B, 6, 'as well as loops') + 0.1) / 0.5), GOLD, 24)
+        lab(ax, 13.3, 2.75, 'every sphere too', a * up * ease((s6 - tl_ + 0.1) / 0.5), GOLD, 24)
+        lab(ax, 8.0, 1.45, 'so, a sphere? For smooth spaces, claimed: no', a * up * no, RED, 26)
+        lab(ax, 15.4, 8.45, 'schematic', a * up, GREY, 20, ha='right')
     lab(ax, 15.4, 1.05, 'a computed flow, cut and capped by hand; each circle stands for a sphere',
         ease((s6 - 0.5) / 0.8) * (1 - ease((s6 - tw + 0.4) / 0.5)) * a,
         GREY, 20, ha='right')
-    lab(ax, 8.0, 7.9, "Poincaré's conjecture, proved by Perelman, 2002–2003", ease((s6 - word(B, 6, 'and go on') + 0.1) / 0.7) * a, GREEN, 24)
+    lab(ax, 8.0, 7.9, "Poincaré's conjecture, proved by Perelman, 2002–2003", ease((s6 - word(B, 6, 'and go on') + 0.1) / 0.7) * (1 - ease((s6 - tu + 0.6) / 0.45)) * a, GREEN, 24)
     # beat 5: loops
     la = a * (1 - ease((s6 + 0.5) / 0.8))
     if la <= 0:

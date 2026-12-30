@@ -358,6 +358,24 @@ the closed spans of the cusp waves; **`surface_rh_iff_vertical`**, **`surface_rh
 scattering file (`hypLap_eisensteinE`, Track C1; `laxPhillips_modular_exists`, here) are now theorems. The goal stated at the top of
 this plan is met. Not needed and not done: completeness of the resonance vectors in `K`; the even cusp forms (2a step 4).
 
+## After L5: chasing Lax–Phillips further (2026-12-30)
+
+Tom: "shouldnl't we chase lax philips more", "and big mathemtical phyiscs open theories", then "Deploy the cusp forms and the graph
+with a cusp".
+
+* **J1 (Opus, `WaveSystem/TrackJ1/`): the waves die, and the even cusp forms.** Every `x ∈ K` has `Z(t)x → 0` (from H1's `outRep_Z`:
+  `‖Z(t)x‖² = ∫_{v < −t} |outRep x|²`). The cuspidal part: the constant term commutes with the smoothing operator (C2's step 2),
+  the tail bound from `wirtinger_half` and `gradE_sq`, and compactness of `KopE²` on `cusp` by the `Pop_near` skeleton; so the cusp
+  part splits into finite-dimensional Laplace eigenspaces, the standing waves of the full Lax–Phillips system.
+* **J2 (Opus, `WaveSystem/TrackJ2/`): the graph with a cusp.** The 167 network (`OpenEnd/At167`, `Resonances167`) with Serre's ray
+  attached at a cell, the discrete twin of the surface: the ray is the continuum, the echo `S = −D(z⁻¹)/D(z)` (`echo`, `echo_unit`) is
+  `φ`, the vacuum's bound state `D(1/√2) = 0` (`At167.photon`) is the pole of `φ` at `s = 1`, the closed modes the cell cannot see
+  (the golden pair, `ramanujan_two`) are the cusp forms. Target: the Lax–Phillips theorem there, the eigenvalues of the compressed
+  discrete wave group are exactly the network's resonances (the roots of the secular equation, `secular`), with the vacuum's pole
+  removed by one constraint as on the surface.
+* **Physics, in chat first:** black-hole ringdown (quasinormal modes as Lax–Phillips resonances; LIVE_PROOF A4 has Kerr scattering on
+  the real axis only, and the near-region Casimir `−s(1−s)`); Yang–Mills: whether a curvature gap separates SU(N) from U(1).
+
 ## Size and honest risk
 
 L1: one or two sessions. L4: several (Paley–Wiener from scratch). 2c is a classical theorem of real depth and is the risk: weeks.

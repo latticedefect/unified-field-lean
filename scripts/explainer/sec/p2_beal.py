@@ -45,6 +45,7 @@ Claims:
 - signatures with a cube: the hexagonal grid (`c6`, `c3`) and descents (Fifth, TwoCubes, Edwards, Mordell, Klein), then finite checks -> Main.lean:31
 - the sample of beat 7: all coprime a > b >= 1, a <= 1000, odd primes only (the constant already pays for the prime two) -> `prepare`
 - 17 = 122 and 8 = 022 in base three, 103 = 10211 and 22 = 00211: the last digits agree as far as the power of three in a - b -> computed
+Changed 2026-12-27 (script edit): room to breathe after beats 2, 4, 7 and 8.
 Refined 2026-12-26: every motion is timed on its word; the flags are planted as flags (prime on the beads, one bead of depth for each copy); the point is
 walked out and its steps counted; the slack of the wall is spoken; the seesaw tips and tips back with the size of the sum.
 Changed from the last cut: "every place of a cleverly chosen number system", "tilts must balance", "one flag tilts too far" -> the flags are
@@ -65,15 +66,15 @@ BEATS = [
     "Suppose Beal fails. Three powers, all above the square, share no prime, and two of them add up to the third. What breaks?",
     "Write it as a difference, and start with plain fourth powers. It splits into factors. Now plot the two numbers as one point. "
     "The first factor says how far it is from this line, the second, from that one.",
-    ("Look through a single prime. It sees only remainders, so the plane wraps up into a doughnut. And there, the point lies exactly on the line.", 0.6),
+    ("Look through a single prime. It sees only remainders, so the plane wraps up into a doughnut. And there, the point lies exactly on the line.", 0.8),
     ("That is a flag: this prime, this line, and a depth, one step for every copy of the prime. Another prime can pin the same point to another line.", 0.2),
-    "You can choose two of the lines as you like. But in a plane, every other line is a sum of those two. And adding scrambles primes.",
+    ("You can choose two of the lines as you like. But in a plane, every other line is a sum of those two. And adding scrambles primes.", 0.8),
     "For other exponents, divide the two smaller powers and take a fourth root, in a number system big enough to hold it. "
     "The fourth roots of one play the part of the lines: the axes and the diagonals of a square grid.",
     "Now sort the primes. Every prime in the sum pins our root to one of those lines. Primes in the other two would charge a fee for taking a root. "
     "But each of them is there at least four times, so the root comes free.",
-    "Here is the wall the proof builds. Whatever the point, all its flags together, counting only repeats, go no deeper than about two lines' worth.",
-    ("A counterexample brings all four lines. Of each one, the proof can count a little more than half. And four of those are more than two.", 0.2),
+    ("Here is the wall the proof builds. Whatever the point, all its flags together, counting only repeats, go no deeper than about two lines' worth.", 0.7),
+    ("A counterexample brings all four lines. Of each one, the proof can count a little more than half. And four of those are more than two.", 0.9),
     "There's some slack, worth less and less as the numbers grow. So past a certain size none can exist, and below it a computer has checked them all, but for "
     "three fourth powers, which Fermat did by hand. "
     "Cubes mostly go the same way, on a hexagonal grid, with some classical help.",

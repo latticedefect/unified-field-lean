@@ -7903,6 +7903,7 @@ Tom: "wire the sixth shell into the twin chain". Join 456 (`RH.TwinLink`, 3 theo
 Tom: "so the photon moving at 1/3 is the heat speed?", "Derive it from the hole". Join 457 (`RH.HotHole.hot_hole_is_photon_speed`, `eos_eq_tanh_mul`, `stefan_boltzmann`; standard axioms).
 
 **What it says.** Read on the boundary, the AdS hole has energy density `M` and pressure `−F`, and its equation of state is `p/ε = tanh η · tanh(log ρ)`: the vacuum's velocity times the horizon's. It is zero at the photon point, where the hole has no pressure, and rises to `tanh η = 1/(d − 1)` as the hole gets hot and its pressure grows as `T^d`. So the photon point's `1/3` is light's `p/ε` in `3 + 1` dimensions and the hot hole's equation of state; it is also the hole's sound speed at the photon point (section 10.433; corrected from "not a speed of heat"). Hot, sound moves at the relativistic `1/√3`.
+
 ### 10.428 The 30th: a turn costs nothing until it has a hand
 
 Tom: "Give each turn a cost. Sum over all paths with a weight per turn, and see what mass comes out", and, of the origin document, "there is so much stuff in the dereivtive chain clean that could be applied with the alean to make it make sense". Join 458 (`RH.TurnCost`, 38 theorems, standard axioms).
@@ -7918,7 +7919,6 @@ Tom: "Prove the even rungs with the ramified √5". Join 459 (`RH.GoldenLadder.{
 **What it says.** At every prime `π` of `ℤ[φ]` the icosians obey Hecke's recursion, `#T(π^k μ) = (1 + q + ⋯ + q^k) #T(μ)` (`hecke`), from a count of pairs: an icosian not divisible by `π` has one right factor of norm `π` up to a unit, one divisible by `π` has all of them. The ramified `2 + φ` enters like any prime of norm 5 (`gcd_cases_ram`, `pd_ram`). So the icosians of squared length `n` number `120 ∏ f(p, e)` for every `n` (`count_nat`), and every rung is proved: odd (`odd_rung_all`, 55 included) and even (`even_rung_all`). Rung 6, `F₆ = 2³`, holds `120 · 6 · 85 = 61,200` points; rung 10, `F₁₀ = 5 · 11`, `120 · 156 · 144`.
 
 **What it teaches.** The golden window's shells are divisor sums over `ℤ[φ]` at every norm: the theta series has no cusp part. `n = 3` gives Eichler's 1200 icosians of norm 3, which the icosian Hecke operator at 3 had cited.
-
 
 ### 10.430 The 30th: Leech designs and `Δ²`
 
@@ -7988,6 +7988,14 @@ Tom: "Why colours differ". Join 467 (`RH.ThesisDirac`, 268 theorems in the folde
 
 **What it teaches.** The network does weigh its own bonds, by its shape. Tom's note of 6 September had the number, `√5/9` between the two golden states; it is the rate at which Dirac's mass term begins in the walk (`walk_slope`). What the network does by itself cannot tell a cell from its conjugate, so it puts nothing into the steps to the even waves of 10.434; a choice of colours does. And a mass here is a turn, of the hands of the step the flow has weighted against those of the steps without weights (`mass_is_angle`); that the motion keeps the old ones is put in. Thesis §4.6.7 has the end of the flow, one network from every start, and there the mass is an outer bond over `√5` (`middle_gone`).
 
+### 10.439 The 30th: the icosian counts and the golden Dedekind zeta
+
+Tom: "Wire count_nat to the golden Dedekind zeta". Join 468 (`RH.GoldenLadder.DedekindWire`, 129 names in the folder, standard axioms).
+
+**What it says.** The local factors of `RH.GoldenLadder.count_nat` are the golden field's ideal counts `c(pʲ)` (`RH.GoldenResidue.c_split`, `c_inert`, `c_ram`), weighted by `pʲ` and convolved with the unitary squares `σ*₂` (`RH.GoldenLadder.locFac_eq`). So `#T(n) = 120 Σ_{d ∣ n} d c(d) σ*₂(n/d)` (`RH.GoldenLadder.count_nat_dedekind`). For `Re s > 4` the Dirichlet series of the counts is `120 ζ_K(s − 1) Σ σ*₂(n) n^{−s}`, with `ζ_K` Mathlib's Dedekind zeta of `ℚ(√5)` (`RH.GoldenLadder.lseries_icosians`), and `ζ_K(s − 1) = ζ(s − 1) L(s − 1, χ₅)` (`RH.GoldenLadder.lseries_icosians_zeta`, by `RH.GoldenResidue.dedekindZeta_eq`).
+
+**What it teaches.** The ladder's counts are read off the golden zeta function shifted by one, `ζ_K(s − 1)`: the shift is the norm weight in `Σ_{𝔞 ∣ (n)} N 𝔞`. With the classical `Σ σ*₂(n) n^{−s} = ζ(s) ζ(s − 2)/ζ(2s − 2)`, the whole series is `120 ζ(s) ζ(s − 2) ζ(s − 1) L(s − 1, χ₅)/ζ(2s − 2)`, every factor a zeta or `L`-function whose zeros the tree places on the line (`RH.Golden.goldenRH`).
+
 ### 10.440 The 30th: where the five proved results enter the proofs
 
 Tom: "they are all proved we're not using them enough in the unified field theory they should be showing up more". Join 469 (`RH.FiveProved`, 16 theorems, standard axioms).
@@ -8001,14 +8009,6 @@ Tom: "they are all proved we're not using them enough in the unified field theor
 Tom: "Coxeter = fifth unit map / Prove E8's Coxeter element is x ↦ ζ x ω on the icosians under the fold (fifth unit × sixth turn)". Join 470 (`RH.TwinLink`, 19 theorems, standard axioms).
 
 **What it says.** Through the fold, `E₈` is the icosian ring. In one simple system of `E₈` (`coxW`), the Coxeter element is `x ↦ ζ x ω` (`coxeter_is_turn`): `ζ = ((φ − 1)/2, 0, ½, φ/2)` is one of the twelve fifth units, `ω = (1 + i + j + k)/2` the Hurwitz sixth turn. Six Coxeter turns are `x ↦ ζ x` and twenty-five are `x ↦ x ω` (`coxeter_six`, `coxeter_twentyfive`), so E8Fold's `C = C²⁵ · C⁶` is right times left. The golden element `C⁶ + C²⁴` is multiplication by `ζ + ζ̄ = 1/φ` (`coxeter_golden_turn`), and `C⁵ + C²⁵ = 1` is `ω + ω̄ = 1` (`coxeter_five`). The pentagon of shell 55 and the hexagon of the Hurwitz order are the two sides of one turn of `E₈`.
-
-### 10.439 The 30th: the icosian counts and the golden Dedekind zeta
-
-Tom: "Wire count_nat to the golden Dedekind zeta". Join 468 (`RH.GoldenLadder.DedekindWire`, 129 names in the folder, standard axioms).
-
-**What it says.** The local factors of `RH.GoldenLadder.count_nat` are the golden field's ideal counts `c(pʲ)` (`RH.GoldenResidue.c_split`, `c_inert`, `c_ram`), weighted by `pʲ` and convolved with the unitary squares `σ*₂` (`RH.GoldenLadder.locFac_eq`). So `#T(n) = 120 Σ_{d ∣ n} d c(d) σ*₂(n/d)` (`RH.GoldenLadder.count_nat_dedekind`). For `Re s > 4` the Dirichlet series of the counts is `120 ζ_K(s − 1) Σ σ*₂(n) n^{−s}`, with `ζ_K` Mathlib's Dedekind zeta of `ℚ(√5)` (`RH.GoldenLadder.lseries_icosians`), and `ζ_K(s − 1) = ζ(s − 1) L(s − 1, χ₅)` (`RH.GoldenLadder.lseries_icosians_zeta`, by `RH.GoldenResidue.dedekindZeta_eq`).
-
-**What it teaches.** The ladder's counts are read off the golden zeta function shifted by one, `ζ_K(s − 1)`: the shift is the norm weight in `Σ_{𝔞 ∣ (n)} N 𝔞`. With the classical `Σ σ*₂(n) n^{−s} = ζ(s) ζ(s − 2)/ζ(2s − 2)`, the whole series is `120 ζ(s) ζ(s − 2) ζ(s − 1) L(s − 1, χ₅)/ζ(2s − 2)`, every factor a zeta or `L`-function whose zeros the tree places on the line (`RH.Golden.goldenRH`).
 
 ### 10.442 The 30th: positivity and parity
 
@@ -8461,6 +8461,14 @@ Tom: "connect them.. they are the same thing it proves the math". Join 538 (`RH.
 **What it says.** On every lattice where the Cohn–Elkies bound is tight for `f`, `f` vanishes on the lattice and `𝓕f` on the dual (`tight_vanish`), and the minimal vectors carry all the dilation, `Σ_{‖v‖² = m} (Ef)(v) = −d · f(0)` (`kissing_law`). `leech_euler` (`196560 · 2 f′(2) = −24`) and `e8_euler` (`240 · 4 g_u′(2) = −8`) are its instances; the Leech one uses no zero of `f`, `𝓕f`, `a` or `b`.
 
 **What it teaches.** The magic function's zeros and its slope at the kissing radius follow from the signs and tightness alone; the kissing number is `−d · f(0)` divided by the slope.
+
+### 10.502 The 30th: where the leaking resonances lie
+
+Tom: "okay next step". Join 539 (`RH.OpenEnd.ResonanceLocation`, 13 theorems, standard axioms).
+
+**What it says.** For any real network balanced for positive masses, opened at a cell, every non-real resonance has `q|u|²(N − M) = N` for a null vector with `N = Σ mᵢ|ψᵢ|²`, `M = m_c|ψ_c|²` (`resonance_outside`): in `u = q^{−s}` it has `Re s ≤ ½`, with `Re s = ½` exactly when the mode is dark at the cell (`resonance_left_of_line`). At 167 this holds at every cell (`resonance_167`).
+
+**What it teaches.** The opened cell's weight pushes each mode off the line, always to `Re s < ½`; only dark modes stay.
 
 ### 10.503 The 30th: two fields can turn
 

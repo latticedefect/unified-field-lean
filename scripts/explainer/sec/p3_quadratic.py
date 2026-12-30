@@ -25,6 +25,7 @@ Claims:
 - the bound is Ramanujan's; it is a theorem for curves, and is not known for every wave -> hasse_bound; open: RamanujanPetersson
   (dag/plans/2026-12-25_big_picture.md 10.12)
 - the horizon of a spinning hole obeys the same quadratic -> next section (Theorems/Thm_RH_ErgoTemp_ergo_outside_iff_ramanujan.lean)
+Changed from the last cut: (27 December) a breath after the lines that carry the chapter; words and pictures as they were.
 Refined (2026-12-26): every picture is timed on its word; the empty box p3_object leaves is filled by the count (6 - 8 = -2) and moves into the
 quadratic; the 25 places are tried one by one; the two sides come off the rectangle and lie down as the fence; the picture tips as the roots part;
 the turned lattice is drawn, not said; the pair a bigger miss would tear apart is shown and taken back. Voice: "always" became "whatever the
@@ -40,14 +41,14 @@ TITLE = 'One quadratic, and its edge'
 BEATS = [
     "Where does a step's number come from? From counting. Take a curve, and look for its points in a tiny world of numbers that wraps around after five.",
     "You'd expect about as many points as the prime. The count misses by a little, and that miss is the number.",
-    "Put it in the middle of a quadratic, with the prime at the end. Whatever the number, the two roots multiply to the prime. So picture a rectangle with that area, whose sides are the roots.",
+    ("Put it in the middle of a quadratic, with the prime at the end. Whatever the number, the two roots multiply to the prime. So picture a rectangle with that area, whose sides are the roots.", 0.6),
     "The middle number is the two sides added up: the fence for half the way round. Turn it down like a dial, and the rectangle has to get squarer.",
     "The square is as tight as it gets. There, the two roots collide. Give it any less fence, and it can't hold the area.",
     ("But look at what's missing. It's a square too, and its side is how far the roots step off the real line: one up, one down. Turn the picture, and there's a ring we were seeing edge-on.", 1.2),
-    "Two squares that always add up to the prime. That's Pythagoras, with a long side that never changes. So the roots are stuck on a circle.",
+    ("Two squares that always add up to the prime. That's Pythagoras, with a long side that never changes. So the roots are stuck on a circle.", 0.8),
     "Set the dial to our curve's number, and the root lands on a grid point. It's another corner of the gold square, and it makes the same turned lattice.",
     ("Now do it at every prime, and shrink all the circles to one size. A bigger miss would tear a pair apart, one inside, one outside. For curves that never happens. It's a theorem.", 0.6),
-    "Measure lengths as powers of the prime. The two powers always add to one, so swapping the roots is a flip about one half. The circle is that mirror.",
+    ("Measure lengths as powers of the prime. The two powers always add to one, so swapping the roots is a flip about one half. The circle is that mirror.", 0.8),
     "That edge is Ramanujan's bound. Much of what follows is another way of looking at this one picture, starting with a black hole.",
 ]
 

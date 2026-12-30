@@ -23,14 +23,24 @@ Claims:
 - that is the equation of the sharp point left when four dimensions are folded up by the icosians; round it is Poincare's sphere -> classical (Klein, Du Val, Brieskorn), Milnor.lean says so
 - smooth it: eight bubbles in E8's pattern -> the pattern (Milnor lattice, by Sebastiani and Thom's formula) is E8 and is the icosians' own lattice: milnor_E8, milnor_icosian; that the smoothing is
   that bouquet of spheres is classical (Milnor, Brieskorn). The drawing of the bubbles is schematic, and says so
-- the icosians are written in the golden ratio and stay positive on every floor -> Vendor/Whole/Nov21/IcosianTower/IcosianTower.lean: icosian_definite; the floors are the real parts of the cuts into 5, 25, 125
-- two, doubling its angle, meets every new point of the floor before it is home, for every floor -> IcosianTower.lean: two_order, two_inert; "two never splits" is its classical reading (cyclotomic
-  reciprocity, not in Lean, as the file says)
-- a pattern's hand stays on the circle on every floor, at every odd prime -> Vendor/Whole/Dec25/IcosianEveryLevel/IcosianEveryLevel.lean: tower_every_level (the eigenvalues of the steps at two between the
-  supersingular curves at the ground floor, off the even state, carried up; the file has no networks on the upper floors: IcosianTower.lean, "What is not here"); the hands are
-  schematic: they start at a real pattern and slide; one floor up is five times the angle: IcosianTower.lean: dk_cos, towerRung_succ, towerRung_sq_le
+- a tower with more numbers on every floor: floor n is the real part of the cut into 5^(n+1) -> Vendor/Whole/Nov21/IcosianTower/IcosianTower.lean: layer; that it has 2 * 5^n
+  dimensions (2, 10, 50: the new shadows drawn on each floor) is classical, not in the file. The icosians stay positive on every floor: icosian_definite
+- "higher up, a prime can split; seven does": seven is whole on the ground (7, taken again and again, meets all four new points of 5) and falls into five on the next floor (it is home after four of
+  the twenty new points of 25: five loops, all drawn) -> computed in `sevens`, and by Sage's factorisation; that loops are pieces is cyclotomic reciprocity, classical
+- two, doubling its angle, meets every new point of the floor before it is home, for every floor -> IcosianTower.lean: two_order, two_inert (this walk is what is proved); "never splits" is its classical
+  reading by the same reciprocity, as the file says. The floors drawn above the third have no points: they stand for "every"
+- the network: the 26 supersingular curves in characteristic 313 at the places p3_gap gave them, now with the steps at two -> computed in `prepare` (Sage, BrandtModule(313)). The pattern is a true one, its
+  number the golden ratio (an eigenvalue of that matrix, computed); each step multiplies it by phi / 3
+- a pattern fades because its hand is on a circle: off the even state the step at two is at most 2 sqrt 2 < 3, at every odd prime -> Vendor/Whole/Dec23/FltInputs/EveryLevel.lean: ramanujan_every_level
+- carried up, the hand is on its circle on every floor -> Vendor/Whole/Dec25/IcosianEveryLevel/IcosianEveryLevel.lean: tower_every_level; the angle is taken 2, 10, 50 times: IcosianTower.lean: dk_cos,
+  towerRung_zero, towerRung_succ. The hands are drawn at exactly these angles. "One hand to a floor" because there is one piece of two there: classical, as above. There are NO networks on the upper floors in
+  the file ("What is not here"), and neither the voice nor the picture has any: what goes up is the pattern's number, not the pattern
+- it falls short of light on every floor: light's number carried up the same way is N + 1 with N = 2^(2 * 5^n), the pattern's is at most 2 sqrt N (tower_every_level), and N + 1 - 2 sqrt N = (sqrt N - 1)^2 > 0.
+  Light's larger root is drawn on each floor's own scale, 2, 32 and 2^25 circles out: only the first fits on the page
+Changed after the check of 26 December: the places where the copies meet, the bead's place on the line, the scope of the tower. Changed 27 December (script edit): beats 8 and 9, the tower, are new; pauses after beats
+4, 7, 8 and 9; "a flat page" for "a flat floor", since a floor is now a storey of the tower.
 """
-import itertools
+import itertools, os
 from kit import *
 from engine import cue as word_at
 from p4_join import pentagon, rose, e8_roots, CX, CY
@@ -45,18 +55,18 @@ BEATS = [
     "and twenty icosians.",
     "Turns multiply, and never leave the list. A fifth about a face, then a third about its corner, the same way round, is a half about an edge.",
     ("Now multiply the rose by a well-chosen icosian that's home in five on one side, by one that's home in three on the other, and change its sign. In this shadow, that's "
-     "a fifth of a turn, a third, and a half: once round, and a thirtieth over. One notch: the rose was a multiplication all along.", 0.0),
-    "That thirtieth also closes the solid. Cut the ball along its mirrors. Each little triangle has corners of a half, a third and a fifth of a half-turn. On a flat floor "
+     "a fifth of a turn, a third, and a half: once round, and a thirtieth over. One notch: the rose was a multiplication all along.", 0.8),
+    "That thirtieth also closes the solid. Cut the ball along its mirrors. Each little triangle has corners of a half, a third and a fifth of a half-turn. On a flat page "
     "they'd make exactly one. These run a thirtieth over, and that bends the faces round.",
     "Put a point on the ball, with a copy for each of the sixty turns, and slide it. At the middle of an edge they meet in twos, at the corners in threes, at the middle "
     "of a face in fives. All the way it's one equation with one number changing, so the three are tied. Klein found how: a square, a cube and a fifth power that cancel.",
-    "That's the equation of a sharp point: what's left of four dimensions when places that agree up to the icosians count as one. Take every place at one small distance "
-    "from the point, and you have Poincaré's sphere, the room with twelve walls. Smooth the point, and out come eight bubbles, touching in E eight's pattern.",
-    "The icosians are written in the golden ratio, and that comes from a circle cut in five. Cut each piece in five again, and again, and they climb with you. On every "
-    "floor the prime two walks, doubling its angle, and it meets every new point before it comes home. That's proved for every floor. In the language of primes, two never "
-    "splits.",
-    "Take the networks of curves, one for each odd prime, and step at two: a pattern's hand stays on its circle. One floor up, two's walk is five times longer, so the "
-    "pattern's angle is five times bigger, and still on the circle. So the limit on how slowly that pattern can fade holds on every floor.",
+    ("That's the equation of a sharp point: what's left of four dimensions when places that agree up to the icosians count as one. Take every place at one small distance "
+     "from the point, and you have Poincaré's sphere, the room with twelve walls. Smooth the point, and out come eight bubbles, touching in E eight's pattern.", 0.8),
+    ("The icosians are written in the golden ratio, and that comes from a circle cut in five. Cut each piece in five again, and again, and you climb a tower, with more "
+     "numbers on every floor. Higher up, a prime can split. Seven does: make an angle seven times bigger, again and again, and it's home too soon. The prime two never "
+     "does. Doubling its angle, it meets every new point before it comes home. That's proved, for every floor.", 0.6),
+    ("So take a network of curves from part three, and step at two. A pattern fades there, because its hand is on a circle. Carry that hand up. Two never splits, so it's "
+     "one hand to a floor, and on every floor it stays on its circle. What falls short of light down here falls short all the way up.", 0.6),
     "Back to the ground. One face, five corners. How many ways are there to cut it into triangles?",
 ]
 
@@ -837,104 +847,197 @@ def doubling(N):
     return np.array(out)
 
 
+@lru_cache(maxsize=1)
+def sevens(N=25):
+    """The walk of seven on the circle cut into 25, 1, 7, 24, 18 and home, and its four other loops: five loops for the twenty new points. On the ground, cut into 5, it meets
+    all four new points: seven is whole there, and in five pieces one floor up."""
+    ground = [pow(7, k, 5) for k in range(4)]
+    assert sorted(ground) == [1, 2, 3, 4]
+    loops, left = [], [k for k in range(N) if k % 5]
+    while left:
+        x = loop = [left[0]]
+        while loop[-1] * 7 % N != loop[0]:
+            loop.append(loop[-1] * 7 % N)
+        loops.append(np.array(x))
+        left = [k for k in left if k not in loop]
+    assert [len(x) for x in loops] == [4] * 5 and loops[0].tolist() == [1, 7, 24, 18]
+    return loops
+
+
 def ring_at(k, m, N):
     """The point m of N on the floor k: home (m = 0) at the back, which is up on the page when seen from above."""
     th = math.pi / 2 + 2 * math.pi * np.asarray(m, float) / N
     return np.stack([np.cos(th), np.full_like(th, k * FH), -np.sin(th)], -1)
 
 
-def tower_view(t, B):
+def prepare(work):
+    """The network of p3_gap, the 26 supersingular curves in characteristic 313 at their places there, now with the steps at two; and one of its patterns."""
+    path = data_path(work, 'p5_icosian.npz')
+    if os.path.exists(path):
+        return
+    from sage.all import BrandtModule
+    from sec.p3_gap import spread, PRIME
+    M = BrandtModule(PRIME)
+    T5, T2 = (np.array([[int(x) for x in r] for r in M.hecke_matrix(q).rows()], float) for q in (5, 2))
+    assert (T2 == T2.T).all() and (T2.sum(1) == 3).all()
+    ev, Q = np.linalg.eigh(T2)
+    k = int(np.argmin(np.abs(ev - PHI)))
+    assert abs(ev[k] - PHI) < 1e-9                                       # this pattern's number is the golden ratio itself
+    np.savez(path, T=T2, X=spread(T5), v=Q[:, k] / np.abs(Q[:, k]).max(), lam=ev[k])
+
+
+@lru_cache(maxsize=1)
+def curves():
+    return dict(np.load(data_path(workdir(), 'p5_icosian.npz')))
+
+
+def network(ax, t, a, cx, cy, sc, val, size=0.058):
+    """p3_gap's network, drawn as there: gold where the pattern has too much, blue where too little; the lines are the steps at two."""
+    if a <= 0:
+        return
+    D = curves()
+    T, X = D['T'], D['X']
+    S = Scene3(rot3(0.5 + 0.13 * t, 0.28 + 0.06 * math.sin(0.4 * t)), cx, cy, sc, persp=0.18)
+    P = S.project(X)
+    i, j = np.nonzero(np.triu(T, 1))
+    z = (P[i, 2] + P[j, 2]) / 2
+    col = np.column_stack([np.tile(rgb('#8fa3c4'), (len(i), 1)), (0.38 + 0.34 * np.clip(0.5 + z / 1.4, 0, 1)) * a])
+    ax.add_collection(LineCollection(np.stack([P[i, :2], P[j, :2]], axis=1), colors=col, linewidths=1.2 + 1.3 * T[i, j], zorder=1.5))
+    for k in np.argsort(P[:, 2]):
+        m = min(1.0, abs(float(val[k])))
+        gc = GOLD if val[k] > 0 else BLUE
+        f = 1.0 / (1.0 - 0.18 * P[k, 2])
+        for h in (3, 2, 1):
+            ax.plot([P[k, 0]], [P[k, 1]], 'o', ms=2 * size * sc * f * 72 * (1 + 0.55 * h), color=gc, alpha=0.12 * m * a, mec='none', zorder=1.8)
+        S.ball(X[k], size, mix('#1a2436', gc, m ** 0.8), n=13, spec=0.30, ambient=0.45)
+    S.draw(ax, a, zorder=3)
+
+
+def marks(t, B):
+    """When the voice says what, beats 8 to 10."""
+    return {k: cue(B, i, f) for k, i, f in (
+        ('gold', 8, 'golden'), ('five', 8, 'cut in five'), ('cut', 8, 'Cut each'), ('again', 8, 'and again'), ('climb', 8, 'climb a tower'), ('more', 8, 'more numbers'), ('higher', 8, 'Higher up'),
+        ('seven', 8, 'make an angle'), ('soon', 8, "it's home too"), ('two', 8, 'The prime two'), ('double', 8, 'Doubling'), ('home', 8, 'comes home'), ('proved', 8, "That's proved"),
+        ('net', 9, 'a network'), ('step', 9, 'step at two'), ('fades', 9, 'A pattern'), ('hand', 9, 'its hand'), ('carry', 9, 'Carry'), ('onehand', 9, 'one hand to'), ('stays', 9, 'it stays on'),
+        ('short', 9, 'What falls'), ('here', 9, 'down here'), ('all', 9, 'all the way'), ('one', 10, 'One face'))}
+
+
+def tower_view(t, B, c):
     """yaw, pitch, the floor in the middle, its place on the page, scale."""
     t8, t9, t10 = B.s(8), B.s(9), B.s(10)
-    c5, c25, c125, let, meets, proved = (cue(B, 8, x) for x in ('cut in five', 'Cut each', 'and again', 'the prime two', 'it meets', "That's proved"))
-    one = cue(B, 10, 'One face')
-    keys = [(t8 - 0.2, (0.0, math.pi / 2, 0.0, CX, CY, 3.1)), (c5 + 0.6, (0.0, math.pi / 2, 0.0, CX, CY, 3.1)), (c125 + 0.6, (0.0, 0.62, 1.0, CX, CY + 0.2, 2.0)),
-            (let + 0.4, (0.10, 0.72, 0.6, CX, CY + 0.2, 2.6)), (meets + 0.5, (0.25, 0.86, 2.0, CX, CY + 0.35, 3.3)), (proved + 0.4, (0.35, 0.90, 2.0, CX, CY + 0.35, 3.3)),
-            (t9 + 0.6, (0.35, 0.62, 1.0, 6.2, CY + 0.15, 2.02)), (t10 - 0.2, (0.60, 0.62, 1.0, 6.2, CY + 0.15, 2.02)), (one + 0.2, (0.0, math.pi / 2, 0.0, CX, CY, 3.1))]
-    return keyed(t, keys)
+    face = (0.0, math.pi / 2, 0.0, CX, CY, 3.1)
+    return keyed(t, [(c['cut'] - 0.1, face), (c['climb'] + 0.2, (0.80, 0.50, 1.0, CX, CY + 0.15, 2.0)), (c['higher'] - 0.1, (1.30, 0.50, 1.0, CX, CY + 0.15, 2.0)),
+                     (c['higher'] + 1.0, (1.45, 1.05, 1.0, 5.6, CY + 0.05, 3.1)), (c['home'] + 0.5, (1.25, 1.05, 1.0, 5.6, CY + 0.05, 3.1)), (c['proved'] + 1.0, (0.75, 0.55, 1.15, CX, CY, 1.72)),
+                     (t9 - 0.1, (0.62, 0.55, 1.15, CX, CY, 1.72)), (t9 + 1.1, (0.0, 0.50, 1.0, 11.85, CY + 0.35, 1.62)), (t10 - 0.1, (0.10, 0.50, 1.0, 11.85, CY + 0.35, 1.62)), (c['one'] + 0.2, face)])
+
+
+def walk(ax, P, W, s, col, a, lw, ms, zorder, lead=True):
+    """s steps of the walk W over the points P (page places); the points met light up."""
+    if a <= 0 or s <= 0:
+        return
+    n = int(min(s, len(W)))
+    met = W[:min(len(W), n + 1)]
+    ax.plot(P[met, 0], P[met, 1], 'o', ms=ms, color=col, mec='none', alpha=a, zorder=zorder + 1)
+    path = P[np.append(W, W[0])[:n + 1]]
+    if s < len(W):
+        nx = P[np.append(W, W[0])[n + 1]]
+        z = path[-1] + (nx - path[-1]) * (s - n)
+        path = np.concatenate([path, z[None]])
+        if lead:
+            glowdot(ax, z[0], z[1], WHITE, a, ms=12, zorder=zorder + 3)
+    ax.plot(path[:, 0], path[:, 1], color=col, lw=lw, alpha=0.75 * a, zorder=zorder, solid_joinstyle='round')
 
 
 def tower(ax, t, B):
-    """Beats 8 to 10: the floors, the walk of two, the hands, and back to the ground."""
+    """Beat 8: a tower, more numbers on every floor; seven comes apart one floor up, two never does. Beat 9: a pattern's hand, carried up it. Beat 10: back to the ground."""
     t8, t9, t10 = B.s(8), B.s(9), B.s(10)
     if t < t8 - 0.2:
         return
-    yaw, pitch, mid, px, py, sc = tower_view(t, B)
+    c = marks(t, B)
+    yaw, pitch, mid, px, py, sc = tower_view(t, B, c)
     R = rot3(yaw, pitch)
-    c = np.array([0, mid * FH, 0]) @ R.T
-    place = lambda P: ((np.asarray(P) @ R.T) - c)[..., :2] * sc + np.array([px, py])
-    c5, c25, c125, let, meets, home, proved = (cue(B, 8, x) for x in ('cut in five', 'Cut each', 'and again', 'the prime two', 'it meets', 'comes home', "That's proved"))
-    one = cue(B, 10, 'One face')
-    up = (by(t, t8 - 0.1, 0.7), by(t, c25 + 0.2, 0.7), by(t, c125, 0.7))
-    walk_t = ((let + 0.3, let + 2.6), (let + 0.3, let + 3.4), (let + 0.3, home + 0.6))
-    hands = by(t, t9 + 0.2, 0.7) * (1 - by(t, t10 - 0.1, 0.5))
+    off = np.array([0, mid * FH, 0]) @ R.T
+    place = lambda P: ((np.asarray(P, float) @ R.T) - off)[..., :2] * sc + np.array([px, py])
+    one = c['one']
+    build = (by(t, t8 - 0.1, 0.7), by(t, c['cut'] + 0.15, 0.9), by(t, c['again'] + 0.15, 0.9))     # each floor rises out of the one below
     leave = by(t, t10 + 0.1, 0.9)
+    close_up = by(t, c['higher'], 0.8) * (1 - by(t, c['proved'] - 0.1, 0.7))
+    solid_ = by(t, c['climb'] - 0.3, 0.8) * (1 - leave)                   # it is a building: plates and pillars
+    numbers = by(t, c['more'] - 0.1, 0.3) * (1 - by(t, c['higher'] + 0.1, 0.5))
+    beat9 = by(t, t9, 0.8)
     q = np.linspace(0, 1, 241)
+    end = 1 - by(t, one + 0.1, 0.8)
+    if t < t10 + 1.0 and t > c['climb'] - 0.4:
+        for k in (1, 2):                                                  # five pillars
+            if build[k] > 0:
+                A, D = place(ring_at(k - 1, np.arange(5), 5)), place(ring_at(k - 1, np.arange(5), 5) + np.array([0, FH * build[k], 0]))
+                ax.add_collection(LineCollection(np.stack([A, D], 1), colors=PALE, linewidths=2.4, alpha=0.34 * solid_ * (1 - 0.75 * close_up) * (1 - 0.5 * beat9), zorder=2 + k))
     for k, N in enumerate(FLOORS):
-        a = up[k] * (1.0 if k == 0 else 1 - leave)
+        focus = 1.0 if k == 1 else 1 - 0.88 * close_up
+        a = build[k] * focus * (1.0 if k == 0 else 1 - leave)
         if a <= 0:
             continue
-        C = place(ring_at(k, q, 1))
-        ax.plot(C[:, 0], C[:, 1], color=YELLOW, lw=2.6 if hands > 0 else 1.9, alpha=a * lerp(0.6, 1.0, hands) * (1 if t < one else 1 - by(t, one + 0.1, 0.8)), zorder=3 + k)
-        if k > 0 and hands < 1:                                           # the points of the floor below are still here: threads
-            M5 = np.arange(0, N, 5)
-            X, Y = place(ring_at(k, M5, N)), place(ring_at(k - 1, M5 / 5, N // 5))
-            ax.add_collection(LineCollection(np.stack([X, Y], 1), colors=DIM, linewidths=1.0, alpha=0.55 * a * (1 - hands), zorder=2 + k))
-        W = doubling(N)
-        t0, t1 = walk_t[k]
-        s = len(W) * min(1.0, max(0.0, (t - t0) / (t1 - t0)))
-        P = place(ring_at(k, np.arange(N), N))
+        lift = np.array([0, -FH * (1 - build[k]) if k else 0.0, 0])
+        at = lambda Z: place(Z + lift)
+        C = at(ring_at(k, q, 1))
+        ax.fill(C[:, 0], C[:, 1], color='#1b2a44', alpha=0.45 * a * solid_, lw=0, zorder=2.5 + k)
+        bright = by(t, c['stays'] - 0.1 + 0.15 * k, 0.4) * (1 - by(t, c['short'] + 0.3, 0.8)) if t > t9 else 0.0
+        ax.plot(C[:, 0], C[:, 1], color=YELLOW, lw=lerp(1.9, 2.6, beat9) + 1.6 * bright, alpha=a * lerp(0.6, 1.0, beat9) * (1 if t < one else end), zorder=3 + k)
+        P = at(ring_at(k, np.arange(N), N))
         old = np.arange(N) % 5 == 0
-        ms = {5: 13, 25: 9, 125: 5}[N]
-        dim = 1 - 0.75 * hands
-        end = 1 - (by(t, one + 0.1, 0.8) if k == 0 else 0)
-        ax.plot(P[old, 0], P[old, 1], 'o', ms=ms * 0.8, color=GREY, mec='none', alpha=0.8 * a * dim * end, zorder=5 + k)
-        ax.plot(P[~old, 0], P[~old, 1], 'o', ms=ms * 0.8, color=mix(BG, PALE, 0.55), mec='none', alpha=0.9 * a * dim * end, zorder=5 + k)
-        if s > 0:
-            n = int(s)
-            met = W[:min(len(W), n + 1)]
-            ax.plot(P[met, 0], P[met, 1], 'o', ms=ms * 1.15, color=GOLD, mec='none', alpha=a * dim * end, zorder=6 + k)
-            path = np.concatenate([P[W[:min(len(W), n + 1)]], P[[1]] if n >= len(W) else np.zeros((0, 2))])
-            if 0 < s < len(W):
-                nx = P[W[n + 1]] if n + 1 < len(W) else P[1]
-                z = P[W[n]] + (nx - P[W[n]]) * (s - n)
-                path = np.concatenate([path, z[None]])
-                glowdot(ax, z[0], z[1], WHITE, a, ms=11, zorder=9 + k)
-            ax.plot(path[:, 0], path[:, 1], color=GOLD, lw={5: 2.6, 25: 1.7, 125: 1.0}[N], alpha=0.75 * a * dim * (1 - hands) * end, zorder=4 + k)
-        tw = cue(B, 9, "two's walk")                                       # the walk again, both floors at one pace: four steps, then twenty
-        w = by(t, tw - 0.1, 0.3) * (1 - by(t, tw + 2.0, 0.5))
-        if k < 2 and w > 0:
-            z = P[np.append(W, 1)]
-            s = min(float(len(W)), max(0.0, (t - tw) * 20 / 1.9))
-            n = int(s)
-            z = np.concatenate([z[:n + 1], [z[n] + (z[min(n + 1, len(W))] - z[n]) * (s - n)]])
-            ax.plot(z[:, 0], z[:, 1], color=WHITE, lw=2.0, alpha=0.75 * w, zorder=7 + k)
-            glowdot(ax, z[-1, 0], z[-1, 1], WHITE, w, ms=9, zorder=10 + k)
-        if hands > 0:                                                     # the pattern's two roots: one hand and its mirror image, five times the angle on each floor
-            base = 2 * TH0 - 0.09 * (t - t9)
-            th = base * 5 ** k
-            for sg, col in ((1, GOLD), (-1, BLUE)):
-                d = np.array([math.cos(sg * th), 0, -math.sin(sg * th)]) + np.array([0, k * FH, 0])
-                z = place(np.stack([[0, k * FH, 0], d]))
-                ax.plot(z[:, 0], z[:, 1], color=col, lw=3.4, alpha=hands * a, solid_capstyle='round', zorder=8 + k)
-                glowdot(ax, z[1, 0], z[1, 1], col, hands * a, ms=12, zorder=9 + k)
-    gold = cue(B, 8, 'golden')
-    g = by(t, gold - 0.5, 0.6) * (1 - by(t, c25 - 0.3, 0.5))
+        ms = {5: 13, 25: 9, 125: 5}[N] * (sc / 3.1) ** 0.5
+        low = 1 - 0.8 * beat9 * (1 - leave)
+        ax.plot(P[old, 0], P[old, 1], 'o', ms=ms * 0.85, color=GREY, mec='none', alpha=0.8 * a * low * end, zorder=5 + k)
+        ax.plot(P[~old, 0], P[~old, 1], 'o', ms=ms * 0.85, color=mix(BG, PALE, 0.6), mec='none', alpha=0.95 * a * low * end, zorder=5 + k)
+        if numbers > 0:                                                   # the numbers of a floor: the shadows of its points on the line through home
+            m = np.array([j for j in range(1, N // 2 + 1) if j % 5])
+            u = ease((t - c['more'] - 0.12 * k) / 0.9)
+            ax.plot(*at(np.array([[0, k * FH, -1.0], [0, k * FH, 1.0]])).T, color=GREY, lw=1.6, alpha=0.8 * a * numbers, zorder=4.5 + k)
+            Z = ring_at(k, m, N)
+            F = Z.copy()
+            F[:, 0] *= 1 - u
+            Q0, Q1 = at(Z), at(F)
+            ax.add_collection(LineCollection(np.stack([Q0, Q1], 1), colors=GOLD, linewidths=0.8, alpha=0.35 * a * numbers * (1 - 0.6 * u), zorder=4.6 + k))
+            ax.plot(Q1[:, 0], Q1[:, 1], 'o', ms=max(3.6, ms * 0.7), color=GOLD, mec='none', alpha=a * numbers * u, zorder=6 + k)
+        lines = 1 - by(t, t9 - 0.1, 0.7)
+        if k == 1:                                                        # seven, home after four; the rest falls into four more loops
+            g = 1 - by(t, c['double'] - 0.55, 0.5)
+            loops = sevens()
+            walk(ax, P, loops[0], 4 * min(1.0, max(0.0, (t - c['seven'] - 0.1) / max(0.6, c['soon'] - c['seven'] - 0.2))), PINK, a * g, 3.0, ms * 1.3, 6)
+            for n, (L, col) in enumerate(zip(loops[1:], (PURPLE, TEAL, '#6f8fd6', '#c98a5e'))):
+                walk(ax, P, L, 4 * ease((t - c['soon'] - 0.05 - 0.22 * n) / 0.5), col, a * g, 2.4, ms * 1.2, 5.6, lead=False)
+        if t > c['two']:                                                  # two: first on this floor, then on all of them
+            W = doubling(N)
+            t0, t1 = (c['double'] - 0.1, c['home'] + 0.35) if k == 1 else (c['proved'] - 0.1, c['proved'] + 1.5)
+            walk(ax, P, W, len(W) * max(0.0, (t - t0) / (t1 - t0)), GOLD, a * low * end * (lines if t < t10 else 0.0), {5: 2.6, 25: 2.0, 125: 0.9}[N], ms * 1.2, 6 + k)
+    more = by(t, c['proved'] + 0.5, 1.2) * (1 - by(t, t9 - 0.1, 0.7))
+    for k in range(3, 8):                                                 # and the floors go on
+        g = ease(more * 3 - 0.35 * (k - 3)) * 0.75 ** (k - 2)
+        if g > 0:
+            C = place(ring_at(k, q, 1))
+            ax.plot(C[:, 0], C[:, 1], color=YELLOW, lw=1.6, alpha=0.5 * g, zorder=3 + k)
+            A, D = place(ring_at(k - 1, np.arange(5), 5)), place(ring_at(k, np.arange(5), 5))
+            ax.add_collection(LineCollection(np.stack([A, D], 1), colors=PALE, linewidths=2.0, alpha=0.25 * g, zorder=2 + k))
+    said = 1 - by(t, c['proved'] - 0.15, 0.4)
+    back = lerp(1.0, 0.6, by(t, c['double'] - 0.3, 0.5))
+    for y, name, col, say, t0, t1 in ((6.9, 'seven', PINK, 'in five pieces', c['seven'] - 0.5, c['soon'] + 0.4), (4.2, 'two', GOLD, 'in one piece', c['two'] + 0.1, c['home'] + 0.3)):
+        dim = back if name == 'seven' else 1.0
+        txt(ax, 10.6, y, name, by(t, t0, 0.4) * said * dim, size=36, color=col)
+        txt(ax, 10.6, y - 0.85, say, by(t, t1, 0.4) * said * dim, size=30, color=WHITE)
+    g = by(t, c['gold'] - 0.5, 0.6) * (1 - by(t, c['cut'] - 0.1, 0.5))
     if g > 0:                                                             # five cuts, and the golden pair in them: the diagonal over the side
         P = place(ring_at(0, np.arange(6), 5))
         for k in range(5):
-            h = ease((t - c5 + 0.5 - 0.12 * k) / 0.5)
+            h = ease((t - c['five'] + 0.5 - 0.12 * k) / 0.5)
             ax.plot([px, lerp(px, P[k, 0], h)], [py, lerp(py, P[k, 1], h)], color=PALE, lw=1.8, alpha=0.55 * g * min(1, 3 * h), zorder=3)
-        h = ease((t - gold + 0.4) / 0.7)
+        h = ease((t - c['gold'] + 0.4) / 0.7)
         ax.plot([P[2, 0], lerp(P[2, 0], P[3, 0], h)], [P[2, 1], lerp(P[2, 1], P[3, 1], h)], color=WHITE, lw=4, alpha=g, zorder=4, solid_capstyle='round')
-        h = ease((t - gold) / 0.9)
+        h = ease((t - c['gold']) / 0.9)
         ax.plot([P[1, 0], lerp(P[1, 0], P[4, 0], h)], [P[1, 1], lerp(P[1, 1], P[4, 1], h)], color=GOLD, lw=4, alpha=g * min(1, 5 * h), zorder=4, solid_capstyle='round')
-        txt(ax, px, P[1, 1] + 0.42, r'$\varphi$', by(t, gold + 0.5, 0.4) * g, size=34, color=GOLD, ha='center')
-        txt(ax, px, P[2, 1] + 0.42, r'$1$', by(t, gold + 0.3, 0.4) * g, size=30, ha='center')
-    five = by(t, cue(B, 9, 'five times bigger') - 0.6, 0.5) * hands
-    txt(ax, 15.3, 1.0, 'schematic', hands, size=22, color=GREY, ha='right')
-    txt(ax, 9.6, place(np.array([0, 0.5 * FH, 0]))[1], 'five times the angle', five, size=28, color=WHITE)
-    txt(ax, 9.6, place(np.array([0, 1.5 * FH, 0]))[1], 'five times again', by(t, cue(B, 9, 'still on') - 0.2, 0.5) * hands, size=28, color=WHITE)
+        txt(ax, px, P[1, 1] + 0.42, r'$\varphi$', by(t, c['gold'] + 0.5, 0.4) * g, size=34, color=GOLD, ha='center')
+        txt(ax, px, P[2, 1] + 0.42, r'$1$', by(t, c['gold'] + 0.3, 0.4) * g, size=30, ha='center')
+    if t > t9 - 0.1:
+        carried(ax, t, B, c, place)
     if t > one - 0.1:                                                     # five corners, joined
         g = by(t, one, 0.9)
         if t < one + 1.3:
@@ -944,17 +1047,81 @@ def tower(ax, t, B):
                 ax.plot([P[k, 0], lerp(P[k, 0], P[k + 1, 0], h)], [P[k, 1], lerp(P[k, 1], P[k + 1, 1], h)], color=GOLD, lw=3.2, alpha=min(1, 3 * h), zorder=6, solid_capstyle='round')
         P = pentagon(ax, by(t, one + 0.8, 0.4))
         ways = cue(B, 10, 'How many ways')                                # two of the ways, as the question is asked; then the bare pentagon
-        for n, c in enumerate((0, 1, 3)):
+        for n, k in enumerate((0, 1, 3)):
             dt = (B.e(10) - 0.05 - ways) / 3                              # all gone a second before the cut
             t0 = ways + dt * n
             h, g = ease((t - t0) / (0.45 * dt)), 1 - by(t, t0 + 0.78 * dt, 0.22 * dt)
-            for q in (2, 3):
+            for r in (2, 3):
                 if h > 0 and g > 0:
-                    i, j = P[c], P[(c + q) % 5]
+                    i, j = P[k], P[(k + r) % 5]
                     ax.plot([i[0], lerp(i[0], j[0], h)], [i[1], lerp(i[1], j[1], h)], color=BLUE, lw=3.0, alpha=0.95 * g, zorder=2.8, solid_capstyle='round')
 
 
-TH0 = math.acos(-PHI / (2 * 2 ** 0.5))                                   # where the hands start: at the prime 23 the step at two has the eigenvalue -phi (classical); then they slide
+NETX, NETY, NETS = 3.35, 4.75, 2.45                                       # the network, beat 9
+DIALX, DIALY, DIALR = 7.45, 4.75, 1.22                                    # its pattern's circle
+
+
+def carried(ax, t, B, c, place):
+    """Beat 9: a pattern on the network fades as it steps at two; its hand, carried up. The hand's angle on the network is th, cos th = phi / (2 sqrt 2); on the ground floor 2 th,
+    then 10 th, then 50 th (towerRung: the power 2 * 5^n). Light's own two roots are drawn on the same scale, circle = 1: 2^(+-1/2), then 2^(+-1), 2^(+-5), 2^(+-25)."""
+    out = 1 - by(t, B.s(10) - 0.1, 0.6)
+    D = curves()
+    s = stepping(t - c['step'] - 0.4, 0.62, 0.7, 7)
+    n = int(s)
+    v = faded(n) + (faded(n + 1) - faded(n)) * (s - n)
+    network(ax, t, by(t, c['net'] - 0.4, 0.8) * out, NETX, NETY, NETS, v)
+    th = math.acos(float(D['lam']) / 8 ** 0.5)
+    a = by(t, c['hand'] - 0.4, 0.5) * out
+    q = np.linspace(0, 2 * math.pi, 200)
+    glow(ax, DIALX + DIALR * np.cos(q), DIALY + DIALR * np.sin(q), YELLOW, a, lw=2.6, r=2, zorder=3)
+    ax.plot([DIALX - DIALR - 0.2, DIALX + 2 ** 0.5 * DIALR + 0.35], [DIALY, DIALY], color=DIM, lw=1.6, alpha=a, zorder=2)
+    turned = th * ease((t - c['hand'] + 0.2) / 0.7)
+    for sg, col in ((1, GOLD), (-1, BLUE)):
+        x, y = DIALX + DIALR * math.cos(turned), DIALY + sg * DIALR * math.sin(turned)
+        ax.plot([DIALX, x], [DIALY, y], color=col, lw=3.4, alpha=a, solid_capstyle='round', zorder=5)
+        glowdot(ax, x, y, col, a, ms=11, r=2, zorder=6)
+    # the same hand on the three floors: it is carried from the one below, its angle twice, then five times, then five times as large
+    ang = [th, 2 * th, 10 * th, 50 * th]
+    go = [(c['carry'] + 0.1, 1.0), (c['onehand'] - 0.1, 1.0), (c['onehand'] + 0.7, 1.1)]
+    flat = lambda w: np.array([DIALX, DIALY]) + DIALR * np.array([math.cos(w), math.sin(w)])
+    on = lambda k, w: place(np.array([math.cos(w), k * FH, -math.sin(w)]))
+    mid_of = lambda k: np.array([DIALX, DIALY]) if k < 0 else place(np.array([0, k * FH, 0]))
+    for k, (t0, d) in enumerate(go):
+        g = (t - t0) / d
+        if g <= 0:
+            continue
+        u, w = ease(g), lerp(ang[k], ang[k + 1], ease(g))
+        for sg, col in ((1, GOLD), (-1, BLUE)):
+            low = flat(sg * w) if k == 0 else on(k - 1, sg * w)
+            tip_, mid_ = lerp(low, on(k, sg * w), u), lerp(mid_of(k - 1), mid_of(k), u)
+            ax.plot([mid_[0], tip_[0]], [mid_[1], tip_[1]], color=col, lw=3.4, alpha=out, solid_capstyle='round', zorder=8 + k)
+            glowdot(ax, tip_[0], tip_[1], col, out, ms=11, r=2, zorder=9 + k)
+    # light: its larger root always outside the circle, further on every floor
+    g = by(t, c['short'] + 0.2, 0.6) * out
+    if g > 0:
+        for r in (2 ** 0.5, 2 ** -0.5):
+            glowdot(ax, DIALX + DIALR * r, DIALY, GREEN, g, ms=12, r=2, zorder=6)
+        txt(ax, DIALX + DIALR * 2 ** 0.5 + 0.1, DIALY + 0.52, 'light', g, size=28, color=GREEN, ha='center')
+    for k in range(3):
+        g = ease((t - c['all'] + 0.35 - 0.22 * k) / 0.7) * out
+        if g > 0:
+            r = 2.0 ** (5 ** k)
+            A, Z = place(np.array([0.0, k * FH, 0])), place(np.array([min(r, 3.2) * g, k * FH, 0]))
+            ax.plot([A[0], Z[0]], [A[1], Z[1]], color=GREEN, lw=3.0, alpha=0.85 * out, zorder=7.5 + k, solid_capstyle='round')
+            if r < 3.2:
+                glowdot(ax, Z[0], Z[1], GREEN, g, ms=12, r=2, zorder=8 + k)
+    txt(ax, 0.7, 0.98, 'proved at every odd prime, on every floor', by(t, c['short'] + 0.4, 0.6) * out, size=22, color=GREEN)
+
+
+@lru_cache(maxsize=None)
+def faded(n):
+    """The pattern after n steps at two, by the network's own matrix."""
+    D = curves()
+    if n == 0:
+        return D['v']
+    v = D['T'] @ faded(n - 1) / 3
+    assert np.abs(v - D['v'] * (D['lam'] / 3) ** n).max() < 1e-9
+    return v
 
 
 def draw(fig, t, B):

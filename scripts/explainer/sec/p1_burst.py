@@ -21,12 +21,6 @@ Claims:
   leanprover-community.github.io/blog/posts/riemann-hypothesis
 - Navier–Stokes blowup, Alpöge and Buckmaster, 20 November 2026 -> claimed; "a file that isn't public": the certificate whose hash the paper gives is not in
   the repository (README of github.com/tristanbuckmaster/navier-stokes, read again 26 December 2026; Vendor/Whole/Dec25/HiggsTorus/HiggsTorus.lean:47)
-- one dimension up loops are not enough: a sphere times a sphere is closed, four-dimensional, lets every loop be pulled shut, and is no sphere; if every sphere in it can be
-  pulled shut as well, it has the shape (the homotopy type) of the four-sphere -> classical (Hurewicz, Whitehead). The loop and the sphere that close on screen ->
-  schematic drawing. "For smooth spaces, a machine-checked claim says no": a smooth closed four-dimensional space with the homotopy type of the four-sphere that is not
-  smoothly the four-sphere; OpenAI, 4 December 2026, and a second Lean proof by Levent Alpöge, 7 December; both checked by Andrew Sutherland
-  (math.mit.edu/~drew/exotic4sphere, 8 December 2026) -> claimed: the written papers have no outside review yet (arXiv:2612.09805; Nature, by way of
-  thenextweb.com); nothing of it is in the tree. The ring on the line stands at 4 December
 - five parts: what the results say, how they were proved, how they are connected, then two parts that go deeper (Turok, Hartnoll and Connes in the fourth, Penrose in
   the fifth) -> the plan of the film; the well with four floors is a drawing of "deeper"
 - abc: Alpöge and collaborators 7 December, OpenAI 12 December 2026 -> intake/raw/plans_2026-12-14/abc_port/NOTES.md; en.wikipedia.org/wiki/Abc_conjecture
@@ -36,7 +30,8 @@ Claims:
 Changed from the last cut: Fermat's last theorem no longer falls this year (it fell in 1994); each question is a line from the year it was
 asked to the day it fell, to scale; the claimed one is drawn as claimed; the burst is shown by a true zoom from two centuries to eight weeks.
 Poincaré (26 December, Tom: "you missed the poinclair in the intro"): his line, 1904 to 2003, his question and Perelman's flow, and his place in the middle of the ring.
-Brought up to date 26 December: the fluid claim's missing file; the smooth question one dimension up; the five parts and their guides.
+Brought up to date 26 December: the fluid claim's missing file; the five parts and their guides.
+Changed 27 December (script edit): the claim one dimension up has moved to p3_ricci; the time is the flow's, which runs to the end of beat 4.
 Refined 26 December: opens on the burst; Fermat's line is gone (nobody said what it was, and it was older than "the oldest of them").
 """
 import os
@@ -49,9 +44,8 @@ BEATS = [
     "For about three billion years before that, it had stayed small and simple: single cells, dividing. Then, in what was geologically an instant, most of the body plans we still see today appeared together. It's called the Cambrian explosion.",
     ("Mathematics has just had one.", 1.6),
     ("Here are some of its most famous questions, each a line from the year it was asked. They sat open for decades. The oldest of them, about the prime numbers, waited more than a century and a half.", 0.4),
-    "Only one had ever fallen. In nineteen oh four, Henri Poincaré asked: if a closed space of three dimensions lets every loop be pulled "
-    "shut, must it be a sphere? Almost a century later, Grigori Perelman proved it must, with a flow that rounds space off. Keep that flow in mind. "
-    "One dimension up, ask it of spheres as well as loops. Then, for smooth spaces, a machine-checked claim says no.",
+    ("Only one had ever fallen. In nineteen oh four, Henri Poincaré asked: if a closed space of three dimensions lets every loop be pulled "
+     "shut, must it be a sphere? Almost a century later, Grigori Perelman proved it must, with a flow that rounds space off. Keep that flow in mind.", 0.9),
     ("Now look closely at the end of the line, at this autumn.", 0.4),
     ("In about eight weeks, one after another, the rest gave way.", 1.4),
     "Nearly all came with a proof written out in full, so a computer could check every step. The claim about fluids still rests on a file that isn't public.",
@@ -435,8 +429,7 @@ def poincare(fig, ax, t, B, X, a, ring, end, deep):
     asked, done, dy, col = PO
     y = BASE + 0.24 + dy * 1.22
     c_only, c_04, c_if, c_loop, c_shut, c_must = (cue(B, 4, w) for w in ('Only one', 'In nineteen', 'if a closed', 'lets every', 'pulled', 'must it'))
-    c_cent, c_per, c_flow, c_keep, c_up, c_smooth, c_claim = (cue(B, 4, w) for w in ('Almost a', 'Grigori', 'proved it', 'Keep that', 'One dimension', 'for smooth',
-                                                                                     'a machine-checked'))
+    c_cent, c_per, c_flow, c_keep = (cue(B, 4, w) for w in ('Almost a', 'Grigori', 'proved it', 'Keep that'))
     s3, open_ = B.s(3), cue(B, 3, 'They sat')
     sweep = float(np.interp(t, [s3 - 0.2, s3 + 0.9, cue(B, 3, 'each a line'), cue(B, 3, 'asked') + 0.3, open_ + 1.7], [1825, 1861, 1955, 2000, 2026.8]))
     if sweep < asked:
@@ -447,7 +440,7 @@ def poincare(fig, ax, t, B, X, a, ring, end, deep):
     old = at(t, cue(B, 3, 'The oldest') - 0.1, 0.6) * (1 - at(t, c_only - 0.2, 0.5))
     la = a * (1 - 0.7 * old) * (1 - ring)
     x0_, x1_ = X(asked), X(min(sweep, done))
-    land = c_keep + 0.10                                               # the space has shrunk to a point, and the point is the end of the line
+    land = B.e(4) - 1.30                                               # when the voice is done the space has shrunk to a point, and the point is the end of the line
     if la > 0 and x1_ > -0.5:
         ax.plot([max(-0.2, x0_), x1_], [y, y], color=mix(DIM, col, 0.55 + 0.45 * here), lw=5 + 2 * here, alpha=la, solid_capstyle='butt')
         ax.plot([x0_], [y], 'o', color=col, ms=10, alpha=la)
@@ -461,31 +454,7 @@ def poincare(fig, ax, t, B, X, a, ring, end, deep):
         q = min(1.0, max(0.0, (t - c_cent + 0.1) / (c_per - c_cent + 0.3)))      # the years it waited
         if q > 0:
             glowdot(ax, lerp(x0_, X(done), q), y, WHITE, here * (q < 1), ms=12)
-        ax.text(X(done) + 0.36, y, 'Perelman, 2003', color=YELLOW, fontsize=23, ha='left', va='center', alpha=la * here * at(t, c_per - 0.1, 0.5) * (1 - at(t, c_up - 0.35, 0.4)))
-        q = at(t, c_up + 0.15, 1.1) * here                             # one dimension up: the line goes on to this December, and stops at a claim
-        if q > 0:
-            x4 = X(_day(12, 4))
-            ax.plot([X(done), lerp(X(done), x4, q)], [y, y], color=RED, lw=4, ls=(0, (2.2, 1.6)), alpha=la * q, zorder=3)
-            r4 = at(t, c_up + 1.0, 0.4) * here
-            ax.add_patch(mp.Circle((x4, y), 0.155, fc=BG, ec=RED, lw=3, alpha=la * r4, zorder=6))
-            both = at(t, cue(B, 4, 'ask it') - 0.3, 0.5) * (1 - at(t, c_claim - 0.2, 0.5)) * here
-            if both > 0:                                               # what is asked one dimension up: every loop, and every sphere, can be pulled shut
-                cx_ = cam(fig, zorder=4)
-                gs, gl = ease((t - cue(B, 4, 'spheres as') - 0.15) / 1.3), ease((t - cue(B, 4, 'loops. Then') - 0.05) / 1.1)
-                w = np.linspace(0, 2 * math.pi, 161)
-                r_ = 1.25 * (1 - gl) * (1 + 0.10 * np.sin(3 * w + 2 * t))
-                if gl < 0.985:
-                    glow(cx_, 4.9 + 1.15 * r_ * np.cos(w), 3.55 + r_ * np.sin(w), GOLD, both, lw=5, r=2)
-                glowdot(cx_, 4.9, 3.55, GOLD, both * ease((gl - 0.80) / 0.15), ms=11)
-                if gs < 0.985:
-                    Sb = Scene3(rot3(0.4 + 0.3 * t, 0.35), 11.1, 3.55, 1.0)
-                    Sb.ball((0, 0, 0), 1.25 * (1 - gs), GOLD, n=16)
-                    Sb.draw(cx_, 0.9 * both)
-                glowdot(cx_, 11.1, 3.55, GOLD, both * ease((gs - 0.80) / 0.15), ms=11)
-                txt(cx_, 4.9, 1.65, 'every loop closes', both, size=26, color=WHITE, ha='center')
-                txt(cx_, 11.1, 1.65, 'every sphere too', both, size=26, color=WHITE, ha='center')
-            txt(ax, 14.95, y + 0.34, 'one dimension up, smooth', la * here * at(t, c_smooth - 0.1, 0.5), size=23, color=WHITE, ha='right')
-            txt(ax, x4, y - 0.36, 'claimed: no', la * here * at(t, c_claim - 0.1, 0.5), size=24, color=RED, ha='center')
+        ax.text(X(done) + 0.36, y, 'Perelman, 2003', color=YELLOW, fontsize=23, ha='left', va='center', alpha=la * here * at(t, c_per - 0.1, 0.5))
         ax.text(x0_ + 0.25, y - 0.42, '1904', color=GREY, fontsize=22, ha='center', va='center', alpha=la * here * at(t, c_04 - 0.1, 0.5))
     for i, (_, y_asked, _, dy_, col_, _) in enumerate(QS):                 # a light runs along each of the others to today, and finds no end
         u = (t - c_only - 0.10 * i) / 2.1
@@ -538,7 +507,7 @@ def poincare(fig, ax, t, B, X, a, ring, end, deep):
                 bx.text(cx + 1.42 * sc + 0.35, cy + 0.9, '?', color=WHITE, fontsize=44, ha='left', va='center', alpha=m)
         else:
             glowdot(bx, cx, cy, WHITE, 1 - ease((t - land) / 0.4), ms=12, r=3)
-        note = at(t, c_if + 0.4, 0.6) * (1 - at(t, c_keep - 0.8, 0.5)) * ball
+        note = at(t, c_if + 0.4, 0.6) * (1 - at(t, c_keep - 0.2, 0.5)) * ball
         bx.text(8.0, 6.62, 'a surface standing in for a space of three dimensions', color=GREY, fontsize=20, ha='center', va='center', alpha=note)
     if ring > 0:                                                           # among the others it stands in the middle: it is answered, and it comes back
         px, py = lerp(-0.6, 8.0, ring), lerp(y, 4.55, ring)
@@ -546,7 +515,7 @@ def poincare(fig, ax, t, B, X, a, ring, end, deep):
         glowdot(ax, px, py, YELLOW, da, ms=15, r=4)
         ax.text(px, py - 0.55, 'Poincaré', color=WHITE, fontsize=25, ha='center', va='center', alpha=da * ease((ring - 0.55) / 0.45), zorder=7)
         ax.text(px, py - 1.0, '2003', color=GREY, fontsize=22, ha='center', va='center', alpha=da * ease((ring - 0.55) / 0.45), zorder=7)
-    return here * (lerp(0.45, 0.97, at(t, c_him + 0.6, 1.4) * ball) + 0.03 * at(t, c_up - 0.3, 0.6) * ball)
+    return here * lerp(0.45, 0.97, at(t, c_him + 0.6, 1.4) * ball)
 
 
 def draw(fig, t, B):
@@ -554,9 +523,7 @@ def draw(fig, t, B):
         deep_time(fig, t, B)
         return
     c0, c1 = cue(B, 7, 'The claim') - 0.4, B.s(8) + 0.2                       # closer, while the unchecked one is read
-    p0 = cue(B, 4, 'One dimension') - 0.2                                     # and closer while the one line goes on
-    ax = cam(fig, *keyed(t, [(p0, (8.0, 4.5, 9.0)), (p0 + 1.4, (10.3, 6.95, 5.6)), (B.e(4) - 0.35, (10.35, 7.0, 5.5)), (B.s(5) + 0.75, (8.0, 4.5, 9.0)),
-                             (c0, (8.0, 4.5, 9.0)), (c0 + 2.6, (7.0, 4.75, 7.4)), (c1, (6.85, 4.75, 7.1)), (c1 + 1.6, (8.0, 4.5, 9.0))]), zorder=1)
+    ax = cam(fig, *keyed(t, [(c0, (8.0, 4.5, 9.0)), (c0 + 2.6, (7.0, 4.75, 7.4)), (c1, (6.85, 4.75, 7.1)), (c1 + 1.6, (8.0, 4.5, 9.0))]), zorder=1)
     u = ease((t - cue(B, 5, 'look') + 0.1) / (B.e(5) - cue(B, 5, 'look')))
     y0, y1 = window(u)
     X = lambda y: 0.5 + 15.0 * (y - y0) / (y1 - y0)

@@ -24,6 +24,8 @@ HC = Vendor/Whole/Dec25/HoleComplexTime, HT = Vendor/Whole/Dec26/HalfTurns/HalfT
   -> T AC/Crossover.lean:105 epoch_equation; the Bang is a point of it -> :142
   epochPoint_bang; "through the Bang, then flip" is the chord rule, and lands on (-1/a, a'/a^2) -> T :164 epochPoint_crossover, which is the same moment
   of the next aeon, one aeon later by light's clock -> N
+- "the line through two of its points finds a third": two points on the egg and the one they find on the branch, in the look of p1_bsd's chord -> C; the three
+  first coordinates add up to the slope squared less 2K -> checked on the curve
 - the Bang added twice is nothing -> T :205 bang_add_bang, :221 two_crossovers
 - over the complex numbers the curve is a torus -> C; the two pieces drawn are its real points, two loops on it. These two real loops are the world's own (this aeon and the next) and the mirror's (the egg). Penrose's half-turn is half the
   loop; Turok's is half the loop and half the way across -> T :197 epochPoint_sheet, with bang + scri the third point, HT:205 bang_add_scri; places of
@@ -42,7 +44,8 @@ HC = Vendor/Whole/Dec25/HoleComplexTime, HT = Vendor/Whole/Dec26/HalfTurns/HalfT
 - just inside the shell, outside the outer horizon, energies can be negative, and there Penrose's process works -> T Vendor/Whole/Dec24/PenroseProcess/PenroseProcess.lean:312
   kerr_dt_ergoregion, :397 split_neg_iff
 Not used: rational moments and the L-function (curveL_one_eq_zero_iff_infinite, flat_epochs): true, and a picture of its own.
-Changed: the section is new.
+Changed: the section is new. 27 December: the chord rule is called back to part one, whose chord returns for a moment before the Bang's own; a breath after the
+circle and after "the same number", which now stands in a beat of its own.
 """
 from engine import TAIL, cue as word_at
 from kit import *
@@ -60,16 +63,18 @@ BEATS = [
     ("Penrose's rule: the next world's size is minus one over this one's. On the sky, that's a half-turn. Endless comes down to nothing, and the climb "
      "begins again.", 0.6),
     ("The mirror that Boyle and Turok put behind the Bang is a half-turn too, about the upright axis. Do both, and you get the third: one over the size.", 0.6),
-    ("But a world is more than its size. It's also how fast it grows. Plot the two together, and it runs along a curve. Redraw it a little, and it has a "
-     "chord rule. The Bang is a point on it. Draw the line from now through the Bang, flip, and you're at the same moment of the next aeon.", 0.6),
+    ("But a world is more than its size. It's also how fast it grows. Plot the two together, and it runs along a curve. Redraw it a little, and it has the "
+     "chord rule from part one: the line through two of its points finds a third. The Bang is a point on it. Draw the line from now through the Bang, flip, and "
+     "you're at the same moment of the next aeon.", 0.6),
     ("Add the Bang twice, and you're home. Let the numbers be complex, and the curve is a torus. What we drew is two loops on it. Penrose's half-turn slides along "
      "one loop. Turok's crosses to the other, the mirror world.", 0.6),
     ("Now draw how fast the world runs round the sky, as a distance from the middle. Turn the outline half way round, and it's the same: the next aeon obeys "
      "the same law. Add one grain of dust, and it isn't. So all mass has to fade, and nobody knows that it does.", 0.4),
     ("By light's own clock an aeon is finite, and at size one it's half over. How long is it? Gauss knew a way. Average the longest reach and the shortest, two "
-     "ways, over and over. The outline rounds off, its total time never changes, and soon it's a circle.", 0.4),
+     "ways, over and over. The outline rounds off, its total time never changes, and soon it's a circle.", 0.9),
     ("And that outline measures something else. Turn it on its side, and it's how high the shell round a spinning black hole stands, above midway between its "
-     "horizons. Add up an aeon by light's clock, or one over that height from pole to pole, and it's the same number. Not the same place.", 0.4),
+     "horizons. Add up an aeon by light's clock, or one over that height from pole to pole, and it's the same number.", 0.8),
+    ("Not the same place.", 0.3),
     ("But just inside that shell, Penrose found he could take energy out of a black hole.", 0.5),
 ]
 
@@ -467,16 +472,42 @@ def cubic(a_, sg=1.0):
 CPH = np.concatenate([-np.linspace(1, 0, 260) ** 0.8, np.linspace(0, 1, 260)[1:] ** 0.8]) * (math.pi - 0.02)      # the angle from the foot, left to right
 
 
+def part_one(ax, t, B, a, PX, PY):
+    """The chord rule as part one drew it (sec/p1_bsd.py, chord_step): two gold points in white rings, the white line through them, and the third point it finds."""
+    c_two, c_third = cue(B, 6, 'the line through') - 0.15, cue(B, 6, 'finds a third') - 0.05
+    if t < c_two - 0.3 or a <= 0:
+        return
+    f = lambda x: x * (x - (2 - K)) * (x + 2 + K)
+    xa, xb = -3.0, -0.5
+    ya, yb = -math.sqrt(f(xa)), math.sqrt(f(xb))
+    m = (yb - ya) / (xb - xa)
+    x3 = m * m - 2 * K - xa - xb                                                    # the three roots add up to m^2 - 2K
+    y3 = ya + m * (x3 - xa)
+    lo, hi = xa - 0.7, x3 + 0.7
+    u = ease((t - c_two - 0.1) / (c_third - c_two))
+    X = np.array([lerp(xa, lo, u), lerp(xb, hi, u)])
+    glow(ax, PX(X), PY(ya + m * (X - xa)), WHITE, 0.9 * a * (u > 0), lw=2.6, r=2, zorder=6)
+    for x, y in ((xa, ya), (xb, yb)):
+        g = a * at(t, c_two - 0.3, 0.4)
+        glowdot(ax, PX(x), PY(y), GOLD, g, ms=14, zorder=8)
+        ax.plot([PX(x)], [PY(y)], 'o', ms=22, mfc='none', mec=WHITE, mew=2.4, alpha=g, zorder=9)
+    glowdot(ax, PX(x3), PY(y3), WHITE, a * at(t, c_third, 0.25), ms=14, zorder=8)
+    w = (t - c_third) / 0.9
+    if 0 < w < 1:
+        ax.add_patch(mp.Circle((PX(x3), PY(y3)), 0.15 + 0.7 * w, fill=False, ec=WHITE, lw=3 * (1 - w), alpha=a * (1 - w), zorder=9))
+
+
 def loops(ax, t, B):
     """The circle of sizes opens at the top into the plot of speed against size; that is redrawn as the cubic; that is rolled up into the torus."""
-    c_plot, c_run, c_chord, c_bang, c_line, c_flip, c_same = (cue(B, 6, f) for f in ('Plot the two', 'Redraw it', 'it has a', 'The Bang is', 'Draw the line', 'flip', "you're at the same"))
+    c_plot, c_run, c_chord, c_bang, c_line, c_flip, c_same = (cue(B, 6, f) for f in ('Plot the two', 'Redraw it', 'chord rule', 'The Bang is', 'Draw the line', 'flip', "you're at the same"))
     c_twice, c_home, c_roll, c_pen, c_tur, c_mir = (cue(B, 7, f) for f in ('twice', "you're home", 'Let the numbers', "Penrose's half", "Turok's crosses", 'the mirror'))
     a = at(t, c_plot - 0.35, 0.3) * (1 - at(t, B.s(8) + 0.1, 0.8))
     if a <= 0:
         return
-    near = at(t, c_bang - 0.6, 1.4) * (1 - at(t, c_home + 0.3, 1.0))                # the camera goes in for the chord, and out again for the two loops
+    near = at(t, c_bang - 0.15, 1.3) * (1 - at(t, c_home + 0.3, 1.0))                # the camera goes in for the chord, and out again for the two loops
     PX = lambda X: lerp(6.0 + 1.25 * X, 3.2 + 1.8 * X, near)
     PY = lambda Y: 4.5 + lerp(0.36, 0.20, near) * Y
+    old = at(t, c_chord - 0.2, 0.6) * (1 - at(t, c_bang - 0.35, 0.5))                 # for a moment it is part one's curve, in part one's colour
     u1, u2, u3 = at(t, c_plot - 0.1, 1.4), at(t, c_run + 0.1, 1.5), at(t, c_roll + 0.35, 1.7)
     s_ = np.tan(CPH / 2)
     # the four homes of the world's own loop
@@ -499,14 +530,17 @@ def loops(ax, t, B):
         tx, ty, tz = on_torus(np.interp(CPH, *lap()), 0.0, t, B)
         kx, ky, kz = on_torus(np.interp(CPH, *lap()) + 0.5, 0.5, t, B)
         x, y, ex, ey = lerp(x, tx, u3), lerp(y, ty, u3), lerp(ex, kx, u3), lerp(ey, ky, u3)
+    if u3 == 0 and u2 > 0:                                                    # what is far outside the picture stays out of it while the curve is redrawn
+        x = np.where(np.abs(s_) < 2.4, x, np.nan)
     if u3 < 1:
         sel = CPH >= 0
         frame = lambda x, y: (np.where((x > -1) & (x < 17) & (y > -1) & (y < 10), x, np.nan), y)
         fx, fy = frame(x, y)
-        glow(ax, fx[sel], fy[sel], THIS, a, lw=3.6 - 0.6 * near, r=3 - int(2 * near), zorder=5)
+        glow(ax, fx[sel], fy[sel], mix(THIS, BLUE, old), a, lw=3.6 - 0.6 * near, r=3 - int(2 * near), zorder=5)
         glow(ax, fx[~sel], fy[~sel], NEXT, a, lw=3.6 - 0.6 * near, r=3 - int(2 * near), zorder=5)
         gx, gy = frame(ex, ey)
-        glow(ax, gx, gy, OTHER, a * at(t, c_run + 1.1, 0.8), lw=3.2, zorder=4.5)
+        glow(ax, gx, gy, mix(OTHER, BLUE, old), a * at(t, c_run + 1.4, 0.5), lw=3.2 + 0.4 * old, zorder=4.5)
+    part_one(ax, t, B, a * (1 - at(t, c_bang - 0.35, 0.4)), PX, PY)
     # the axes of the first plot
     g = a * u1 * (1 - u2)
     if g > 0:
@@ -527,7 +561,7 @@ def loops(ax, t, B):
     if run_ > 0:
         p, n = pg(P), pg(N)
         m = (n[0], 9.0 - n[1])                                             # the third point of the line, before the flip
-        glowdot(ax, *p, THIS, run_, ms=15, zorder=10)
+        glowdot(ax, *p, THIS, run_ * at(t, c_bang + 0.5, 0.5), ms=15, zorder=10)
         lab(ax, p[0] - 0.1, p[1] + 0.55, 'now', run_ * at(t, c_line - 0.1, 0.4), THIS, 28)
         l = at(t, c_line + 0.2, 1.3)
         if l > 0:
@@ -672,11 +706,10 @@ def outline(ax, t, B):
         'how fast', 'as a distance', 'Turn the outline', "it's the same", 'the next aeon', 'Add one grain', "and it isn't", 'So all mass', 'nobody knows'))
     c_fin, c_one, c_long, c_avg, c_over, c_round, c_never, c_circ = (cue(B, 9, f) for f in (
         "By light's", 'at size one', 'How long', 'Average the', 'over and over', 'The outline', 'its total', "soon it's"))
-    c_seen, c_shell, c_side, c_add, c_or, c_same2, c_not = (cue(B, 10, f) for f in ('And that outline', 'how high', 'Turn it on', 'Add up', 'or one over', "it's the same", 'Not the same'))
+    c_seen = cue(B, 10, 'And that outline')
     if t < B.s(8) - 0.1 or t > c_seen + 1.6:
         return
     a = at(t, B.s(8), 0.9)
-    shell = at(t, c_side - 0.1, 1.6)                                               # from the outline to the shell of the hole
     ba = a * (1 - at(t, c_seen + 0.1, 0.9))
     ball(ax, ba, view=np.eye(3) @ rot3(lerp(-0.30, 0.0, a), lerp(0.22, 0.0, a)), grid=0.0, dots=0.35)
     q = np.linspace(0, 2 * math.pi, 361)
@@ -794,8 +827,9 @@ def stand(th, r_):
 
 
 def the_hole(ax, t, B, end):
-    c_that, c_side, c_high, c_hole, c_mid, c_add, c_or, c_same, c_not = (cue(B, 10, f) for f in (
-        'And that outline', 'Turn it on', 'how high', 'spinning black', 'above midway', 'Add up', 'or one over', "it's the same", 'Not the same'))
+    c_that, c_side, c_high, c_hole, c_mid, c_add, c_or, c_same = (cue(B, 10, f) for f in (
+        'And that outline', 'Turn it on', 'how high', 'spinning black', 'above midway', 'Add up', 'or one over', "it's the same"))
+    c_not = cue(B, 11, 'Not the same')
     if t < c_that - 0.1:
         return
     if t > end - 0.65:
@@ -811,7 +845,7 @@ def the_hole(ax, t, B, end):
     bx, by = stand(th, 1.0)
     x, y = lerp(x, X, up), lerp(y, Y, up)
     bx, by = lerp(CX, bx, up), lerp(CY, by, up)
-    line = (1 - at(t, B.s(11) - 0.2, 0.8)) * at(t, c_that - 0.1, 0.4)
+    line = (1 - at(t, B.s(12) - 0.2, 0.8)) * at(t, c_that - 0.1, 0.4)
     h = at(t, c_hole - 0.2, 1.0)
     if h > 0:
         hole(ax, t - end, a=h * lerp(0.30, 1.0, at(t, c_mid + 1.2, 0.9)))
@@ -824,13 +858,13 @@ def the_hole(ax, t, B, end):
     lab(ax, 0.8, 1.65, 'dashed: midway\nbetween the horizons', ln * (1 - at(t, c_same - 0.35, 0.3)), WHITE, 24, ha='left')
     lab(ax, 0.8, 7.7, "white: the shell's height", line * at(t, c_high - 0.1, 0.4) * (1 - at(t, c_same - 0.35, 0.3)), WHITE, 24, ha='left')
     # just inside the shell, and outside the outer horizon: where the energy is
-    ins = at(t, cue(B, 11, 'just inside') - 0.1, 0.5) * (1 - at(t, end - 1.7, 0.9))
+    ins = at(t, cue(B, 12, 'just inside') - 0.1, 0.5) * (1 - at(t, end - 1.7, 0.9))
     if ins > 0:
         X, Y = shell_line(q)
         hx, hy = stand(q, 1 + math.sqrt(1 - SPIN ** 2))
-        ax.fill(np.concatenate([X, hx[::-1]]), np.concatenate([Y, hy[::-1]]), color='#c79be0', alpha=(0.42 + 0.14 * math.sin(4 * (t - B.s(11)))) * ins, lw=0, zorder=9)
+        ax.fill(np.concatenate([X, hx[::-1]]), np.concatenate([Y, hy[::-1]]), color='#c79be0', alpha=(0.42 + 0.14 * math.sin(4 * (t - B.s(12)))) * ins, lw=0, zorder=9)
     # two sums side by side: the aeon by light's clock, and one over the height of the shell, from pole to pole
-    g = at(t, c_add - 0.3, 0.6) * (1 - at(t, B.s(11) - 0.1, 0.7))
+    g = at(t, c_add - 0.3, 0.6) * (1 - at(t, B.s(12) - 0.1, 0.7))
     if g > 0:
         t1, t2 = c_same - 0.1, c_same - 0.1
         e = np.clip((t - c_add - 0.1) / (t1 - c_add - 0.1), 0, 1)

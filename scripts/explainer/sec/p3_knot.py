@@ -45,7 +45,7 @@ Claims:
 - the average is over the semicircle law (Sato-Tate, the tree's `haar`), not over a list of actual states, and the voice and the screen say so; that
   actual states stay inside the band is Ramanujan's bound, the next section's subject
 - the smallest of those distances is (sqrt q - 1)^2, the gap -> `AssociahedronHecke.lean:436 faces_weight_bounds` (`LadderGap.gap_le_rotEnergy`)
-Changed from the last cut: (26 December) beat 10 says the match is proved, and whose rule for the links it takes. Before that: every picture is timed on its word, the grids stand where the section before leaves them, each point's share is seen flying into
+Changed from the last cut: (27 December) beat 11 in plainer words, the same claim; that it is proved is in the claims above, and the law is named on screen. (26 December) beat 10 says the match is proved, and whose rule for the links it takes. Before that: every picture is timed on its word, the grids stand where the section before leaves them, each point's share is seen flying into
 the sum, each rung's diagram lights up as it is named, and the eye closes in on the gap at the end. Before that: "turning the lattice once goes round the knot" is now two statements, a full shear goes once around the knot, half a turn goes
 along its whole length; the pages are lit surfaces with the knot as edge, not point clouds; the knots change by cutting, twisting and gluing, not by a cut in
 the film; the E8 diagram is read off eight real loops; the Euler-product sentence is gone (it had no picture).
@@ -75,9 +75,9 @@ BEATS = [
      "surface, and still some can't be pulled shut.", 0.4),
     ("Now draw which loop links which. It's known that the same grid sits inside the Grassmannian, where physicists compute how particles "
      "scatter, and the project proves the match, at every rung there is.", 0.4),
-    ("This shape has a corner for every way six particles, kept in order, can branch. The project shows that its corners, edges, faces and inside, "
-     "each given its weight, add up to an average of cubed distances: from the one state that every step leaves alone to all the rest, if those are "
-     "spread in the standard way. The smallest distance is the gap.", 0.6),
+    ("This shape has a corner for every way six particles, kept in order, can branch. Give its corners, edges, faces and inside their weights, and they add "
+     "up to an average: how far the one state that no step changes stands from all the rest, cubed, if the rest are spread in the usual way. The nearest "
+     "of them is the gap.", 0.6),
 ]
 
 BGC = rgb(BG)
@@ -1334,8 +1334,8 @@ def scattering(ax, t, B):
     P, E, F, tris, cells, walk = associahedron()
     parts, th, run = moments()
     c_pro, c_sum, c_avg, c_one, c_all, c_law, c_small, c_gap = (cue(B, 11, f) - B.s(11) for f in (
-        'The project', 'add up', 'an average', 'from the one', 'to all the rest', 'if those', 'The smallest', 'the gap'))
-    c_k = [cue(B, 11, f) - B.s(11) - 0.15 for f in ('corners, edges', 'edges, faces', 'faces and', 'inside, each')]
+        'Give its', 'add up', 'an average', 'the one state', 'from all the rest', 'if the rest', 'The nearest', 'the gap'))
+    c_k = [cue(B, 11, f) - B.s(11) - 0.15 for f in ('corners, edges', 'edges, faces', 'faces and', 'inside their')]
     gone = B.q(11, c_law - 0.2, 0.5)
     away = B.q(11, c_law, 0.9)                               # the last sentences: only the distances stay
     aside = B.q(11, c_pro, 1.0)
@@ -1412,7 +1412,7 @@ def scattering(ax, t, B):
         cc = mix(WHITE, YELLOW, col)
         glowdot(ax, xs(lam), yb, cc, g, ms=10)
         ax.annotate('', (xs(lam), yy), (xs(6), yy), arrowprops=dict(arrowstyle='<->', color=cc, lw=2.6 + 1.4 * col, alpha=g, shrinkA=0, shrinkB=0))
-        txt(ax, xs(6), yb + 1.35 * hh + 0.35, 'left alone', g, size=24, color=GREEN, ha='center')
+        txt(ax, xs(6), yb + 1.35 * hh + 0.35, 'never changes', g, size=24, color=GREEN, ha='center')
         spread = B.q(11, c_law + 0.3, 1.6)                                # the rest, spread by the law the average is taken over
         for i in range(27):
             v = edge * (2 * (i + 0.5) / 27 - 1)
@@ -1428,7 +1428,7 @@ def scattering(ax, t, B):
         xm = (xs(lam) + xs(6)) / 2
         txt(ax, min(xm, 14.4), yy - 0.42, 'distance, cubed', g * (1 - gone), size=24, color=cc, ha='center')
         txt(ax, xm, yy - 0.5, 'the gap', col, size=38, color=YELLOW, ha='center')
-        near = ease((u - c_gap + 0.5) / 4.5)
+        near = 0.6005 * ease((u - c_gap + 0.5) / (B.e(11) - B.s(11) + 1.05 - c_gap))      # it comes to rest where p3_gap's `hill` stands
         if near > 0:
             h_ = 9 * lerp(1.0, 0.52, near)
             mx, my = lerp(8.0, xm - 0.6, near), lerp(4.5, yb + 0.9, near)

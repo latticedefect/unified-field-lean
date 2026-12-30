@@ -222,28 +222,50 @@ theorem radial_differentiableAt (g : 𝓢(ℝ²⁴, ℂ)) (r : ℝ) : Differenti
 theorem euler_a (x : ℝ²⁴) : euler a x = (‖x‖ : ℂ) * deriv aRadial ‖x‖ :=
   euler_radial a a_radial x
 
-/-- `E a` on the Leech lattice: `2 a′(2)` on the contact shell, `0` elsewhere. -/
+/-- `2c₁ ≠ 0`. -/
+theorem c1_two_ne_zero : (2 * (-((Real.pi : ℂ) * Complex.I) / (113218560 : ℂ))) ≠ 0 := by
+  have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  exact mul_ne_zero two_ne_zero (div_ne_zero (neg_ne_zero.2 (mul_ne_zero hπ Complex.I_ne_zero)) (by norm_num))
+
+/-- **The even part**: `f + 𝓕f = 2c₁ a` (`f = c₁ a − c₂ b`, `𝓕f = c₁ a + c₂ b`). -/
+theorem two_c1_a (x : ℝ²⁴) : 2 * (-((Real.pi : ℂ) * Complex.I) / (113218560 : ℂ)) * a x = f x + 𝓕 f x := by
+  rw [fhat_apply]
+  simp only [f, sub_apply, smul_apply, smul_eq_mul]
+  ring
+
+/-- `E a` on the Leech lattice: `2 a′(2)` on the contact shell, `0` elsewhere. Beyond the contact shell
+`2c₁ Ea = Ef + E𝓕f = 0` (`euler_lin`, `leech_euler_vanish`): no zero of `a` computed from the modular forms is used. -/
 theorem a_euler_term (v : ℝ²⁴) (hv : v ∈ LeechLattice) :
     euler a v = if ‖v‖ ^ 2 = 2 * (2 : ℕ) then 2 * deriv aRadial 2 else 0 := by
-  rw [euler_a]
   by_cases h0 : v = 0
-  · subst h0; simp
+  · subst h0
+    rw [euler_a]
+    simp
   · obtain ⟨k, hk, hk'⟩ := RH.EnergyLP.leech_norm_sq hv h0
     rcases Nat.lt_or_ge 2 k with h3 | h2
-    · rw [if_neg (shell_ne hk' (by omega)), norm_eq_sqrt hk',
-        (ZerosAux.aRadial_hasDerivAt_zero_of_two_lt k h3).deriv, mul_zero]
+    · rw [if_neg (shell_ne hk' (by omega))]
+      have hgt : 2 * ((2 : ℕ) : ℝ) < ‖v‖ ^ 2 := by
+        rw [hk']
+        have : (2 : ℝ) < k := by exact_mod_cast h3
+        push_cast; linarith
+      have hE := euler_lin a f (𝓕 f) _ two_c1_a v
+      rw [leech_euler_vanish.1 v hv h0 hgt,
+        leech_euler_vanish.2 v (by rw [RH.EnergyLP.leech_dual]; exact hv) h0, add_zero] at hE
+      exact (mul_eq_zero.1 hE).resolve_left c1_two_ne_zero
     · have hk2 : k = 2 := le_antisymm h2 hk
       subst hk2
       have hn : ‖v‖ = 2 := by rw [norm_eq_sqrt hk', sqrt_two_mul_two]
-      rw [if_pos hk', hn]
+      rw [euler_a, if_pos hk', hn]
       push_cast; ring
 
-/-- `a` on the Leech lattice: `a(0)` at the origin, `0` elsewhere. -/
+/-- `a` on the Leech lattice: `a(0)` at the origin, `0` elsewhere (`2c₁ a = f + 𝓕f`, `leech_vanish`). -/
 theorem a_term (v : ℝ²⁴) (hv : v ∈ LeechLattice) : a v = if v = 0 then a 0 else 0 := by
   by_cases h0 : v = 0
   · subst h0; simp
-  · obtain ⟨k, hk, hk'⟩ := RH.EnergyLP.leech_norm_sq hv h0
-    rw [if_neg h0, ZerosAux.a_zero_of_norm_sq_eq_two_mul k hk v hk']
+  · rw [if_neg h0]
+    have h := two_c1_a v
+    rw [leech_vanish.1 v hv h0, leech_vanish.2 v (by rw [RH.EnergyLP.leech_dual]; exact hv) h0, add_zero] at h
+    exact (mul_eq_zero.1 h).resolve_left c1_two_ne_zero
 
 /-- **The even eigenfunction's dilation charge on Leech is zero**: `N · 2 a′(2) + 12 a(0) = 0`, `N = r_Λ(2)`. -/
 theorem a_dilation_charge : (RH.PlaneJoins.rR LeechLattice 2 : ℂ) * (2 * deriv aRadial 2) + 12 * a 0 = 0 := by
@@ -260,9 +282,10 @@ theorem aRadial_slope : deriv aRadial 2 = -(a 0) / 32760 := by
   push_cast at h
   linear_combination h / 393120
 
-/-- `b(0) = 0` (`b` vanishes at every radius `√(2k)`, the origin included). -/
-theorem b_origin : b 0 = 0 :=
-  b_zero_of_norm_sq_eq_two_mul 0 0 (by simp)
+/-- `b(0) = 0` (the port's special value `bRadial_zero`). -/
+theorem b_origin : b 0 = 0 := by
+  have h : b (axisVec 0) = 0 := bRadial_zero
+  rwa [axisVec_eq, zero_smul] at h
 
 /-- `c₁ a(0) = 1`, from `f(0) = 1` and `b(0) = 0`. -/
 theorem c1_a_origin : (-((Real.pi : ℂ) * Complex.I) / (113218560 : ℂ)) * a 0 = 1 := by
@@ -378,6 +401,28 @@ elab "#assert_not_uses " thm:ident " [" bad:ident,* "]" : command => do
 /-- error: RH.KissingSlope.kissing_from_slope uses SPPort.SpherePacking.Dim24.fRadial_hasDerivAt_two -/
 #guard_msgs in
 #assert_not_uses kissing_from_slope [SPPort.SpherePacking.Dim24.fRadial_hasDerivAt_two]
+
+-- a's identity, the double zero of `𝓕f` at `2` and the `τ(2)` relation use no zero of `a` or `b` computed from the modular
+-- forms: the zeros come from the kissing law (`leech_vanish`, `leech_euler_vanish`, `leech_shell_exists`).
+#assert_not_uses a_dilation_charge [SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul,
+  SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul,
+  SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt,
+  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt]
+
+#assert_not_uses aRadial_slope [SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul,
+  SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul,
+  SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt,
+  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt]
+
+#assert_not_uses fhatRadial_deriv_two [SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul,
+  SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul,
+  SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt,
+  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt]
+
+#assert_not_uses tau_two_relation_of [SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul,
+  SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul,
+  SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt,
+  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt]
 
 -- The Leech instance of the kissing law (`leech_euler`, `KissingLaw.lean`) uses no zero of `f`, `𝓕f`, `a` or `b`, single
 -- or double, and not Math Inc's slopes at `2`: `kissing_law` derives the zeros from the signs and tightness.

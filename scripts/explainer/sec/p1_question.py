@@ -17,6 +17,7 @@ Claims:
   in p1_burst; the sixth, the fluid, rests on a certificate that is not public -> README of github.com/tristanbuckmaster/navier-stokes, read 26 December 2026
 Changed from the last cut: the ring of six icons with threads and a question mark asserted a link and showed nothing; now the six moving
 pictures themselves come back, and the shared shape is drawn out of them.
+Changed 27 December (script edit): six are counted, so six are named.
 Refined 26 December: timed on the words; six places to a row, large enough to read on a phone; the row being spoken of is the one that is lit;
 starts on the six frames the section before ends on.
 """
@@ -26,7 +27,7 @@ import clips
 
 TITLE = 'The question'
 BEATS = [
-    ("So here they are: the primes, sums of powers, points on curves, the strong force, and water.", 0.6),
+    ("So here they are: the primes, sums, sums of powers, points on curves, the strong force, and water.", 0.6),
     ("Six questions from corners of mathematics that hardly ever speak to each other, and six answers within a few weeks: five checked by machine, one "
      "still missing a file. Is that a coincidence?", 0.4),
     ("Look at how each one is asked. The primes come in one at a time. A sum of powers is taken apart prime by prime. A curve's points are "
@@ -40,7 +41,7 @@ CLIPS = [(('p1_riemann', 4, 1.0, 6.0, 40), 'primes', BLUE), (('p1_abc', 2, 4.0, 
          (('p1_abc', 4, 3.0, 5.6, 24), 'primes', GOLD), (('p1_bsd', 2, 1.0, 6.0, 40), 'primes', GREEN),
          (('p1_yangmills', 2, 1.0, 6.0, 40), 'squares', PURPLE), (('p1_fluids', 7, 9.0, 16.0, 40), 'parcels', RED)]
 P = [2, 3, 5, 7, 11, 13]
-NAMES = ['the primes', 'sums of', 'powers', 'points on', 'the strong', 'and water']                  # beat 0: the words that call each picture up
+NAMES = ['the primes', 'sums,', 'sums of', 'points on', 'the strong', 'and water']                  # beat 0: the words that call each picture up
 ROWS = ['The primes', 'A sum of', 'taken apart', "A curve's", 'The force', 'and a flow']                # beat 2: the words that open each row
 
 

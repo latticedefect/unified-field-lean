@@ -20,6 +20,10 @@ Claims (T = theorem of the tree, C = classical, P = the authors' paper, N = comp
   over the zeros g > 0: the hum, less the zeros, is the loops. The hum is the pole and infinity's own place (T KnotsPrimes.lean:163 levy_density_hasSum). The minus: Connes reads the
   zeros as missing notes, an absorption spectrum -> P. Both sides are computed: with 100 zeros the bumps are 4.4 to 13.3 high, and the two sides differ by at most 0.009 (at the
   left end; 0.002 beyond u = 0.5) -> N
+- "here it is again, as sound": it is part one's formula (sec/p1_riemann.py, beat 2: psi(x) = x - sum of x^rho / rho - log 2 pi - (1/2) log(1 - 1/x^2)), differentiated in u = log x and divided by
+  sqrt x -> C. The step of psi at n = p^k, height log p, becomes the echo at log n of weight log p / sqrt n; the wave of a zero becomes the pure note e^(i g u); the ramp becomes e^(u/2), which is the
+  hum up to the tail e^(-5u/2) / (1 - e^(-2u)) -> N (checked). So the two pictures lie on each other after two changes, both said on screen: the ruler goes from numbers to their logarithms, and each step is divided by
+  the root of its number (and all by one common scale). The staircase and its hundred waves are drawn with part one's own functions, over 1 to 48, 0.55 high for its 0.40, and higher in the frame
 - the other way: the loops shorter than U, tapered, heard at the pitch t (with the hum's share), are the sum over the zeros of a peak at each, about 9 / U wide; U runs from 1.05 to 4.1 -> T the
   same formula, N. Scaled to the frame's width
 - the hum and the echoes shorter than some length, their table, its lowest state, and that its silences sit on zeta's zeros: A. Connes, C. Consani, H. Moscovici, Zeta Spectral Triples,
@@ -50,7 +54,9 @@ Claims (T = theorem of the tree, C = classical, P = the authors' paper, N = comp
 - the double cover by the golden field: over p, not 5, it comes back as chi_5(p) = 1 or -1 -> T KnotsPrimes.lean:279 chi5_monodromy, :203 fix_card_units, :497 card_components_mul_orderOf. The loops over
   p are the primes over p: two if x^2 = x + 1 has two roots modulo p, one, twice as long, if it has none, and one for p = 5 -> T Nov08/GoldenResidue.lean:820 maximal_split, :834 P_ne, :752
   maximal_inert, :788 maximal_ram, :802 c_ram. Modulo 11 the roots are 4 and 8, modulo 2 there is none -> N. One full turn of the pair stands for 1 and a half turn for -1: the turning
-  itself is the drawing's, and the two loops are not to scale (log 11 is 3.46 times log 2)
+  itself is the drawing's, and side by side the two loops are not to scale (log 11 is 3.46 times log 2). The words name eleven and two only; five, where the rule has one double root, neither splits nor stays whole
+Changed for the script edit, 27 December: beat 4 looks back to the staircase of part one and drops its steps onto the echoes; beat 10 says the rule first, then takes eleven and two one at a time, and only then
+side by side; a breath after beats 0, 2 and 7; "forever" in one word.
 New in Part IV. It opens and closes on the mirror.
 """
 from engine import cue as word_at
@@ -61,38 +67,38 @@ import p4_join as J
 TITLE = 'Primes are loops'
 BEATS = [
     ("Of loops, says Alain Connes, one for every prime. To hear why, strike one. The pulse runs round both ways, and comes home: an echo every "
-     "lap. But the same sound is a stack of pure notes, the waves that fit the loop. One sound, heard two ways.", 0.2,
+     "lap. But the same sound is a stack of pure notes, the waves that fit the loop. One sound, heard two ways.", 0.8,
      "Of loops, says Alain Conn, one for every prime. To hear why, strike one. The pulse runs round both ways, and comes home: an echo every "
      "lap. But the same sound is a stack of pure notes, the waves that fit the loop. One sound, heard two ways."),
     ("So which loop is a prime? Take a ruler, cut into halves, and halves again, without end. Zoom in, and at exactly twice the "
      "size, it's the same ruler. You're home.", 0.1),
     ("Cut by threes, and nothing short of three brings it home. In the space that Connes and Caterina Consani study, that's a prime: a closed loop, as long "
-     "as its logarithm.", 0.2,
+     "as its logarithm.", 0.8,
      "Cut by threes, and nothing short of three brings it home. In the space that Conn and Caterina Consani study, that's a prime: a closed loop, as long "
      "as its logarithm."),
     ("Set a runner on every loop, all at one speed, and mark each time one gets home. Two. Three. Two again. Five. Every extra lap counts for less.", 0.2),
-    ("And the notes? Take a smooth hum, and take out one note for each of Riemann's zeros. Ten. A hundred: the same echoes. "
-     "That's Weil's formula: the hum, less the sum over the zeros, is the sum over the loops.", 0.2,
-     "And the notes? Take a smooth hum, and take out one note for each of Riemann's zeros. Ten. A hundred: the same echoes. "
-     "That's Vay's formula: the hum, less the sum over the zeros, is the sum over the loops."),
+    ("And the notes? In part one, the waves of Riemann's zeros added up to the steps of the primes. Here it is again, as sound. Take a smooth hum, and take "
+     "out one note for each zero. Ten. A hundred: the same echoes. That's Weil's formula: the hum, less the sum over the zeros, is the sum over the loops.", 0.2,
+     "And the notes? In part one, the waves of Riemann's zeros added up to the steps of the primes. Here it is again, as sound. Take a smooth hum, and take "
+     "out one note for each zero. Ten. A hundred: the same echoes. That's Vay's formula: the hum, less the sum over the zeros, is the sum over the loops."),
     ("Add up the loops instead, and the sound swells at the zeros. A few give only a blur.", 0.2),
     ("So Connes, Consani and Henri Moscovici listen differently. Keep the hum, and only the echoes up to some length. One table of numbers then tells how "
      "loud any sound that short will be. Ask for the quietest.", 0.0,
      "So Conn, Consani and Henri Moscovici listen differently. Keep the hum, and only the echoes up to some length. One table of numbers then tells how "
      "loud any sound that short will be. Ask for the quietest."),
     ("Loud means striking the zeros' notes, so the quietest sound tries to fall silent at each. With one echo in the table, its first silence is right "
-     "to a few parts in a million. With three more, to twenty digits.", 0.2),
+     "to a few parts in a million. With three more, to twenty digits.", 0.8),
     ("Its silences all sit on the line. A pair that strayed could be divided out, leaving two sounds whose loudness, above the quietest, adds up to "
      "nothing. Neither can be below it, so both are just as quiet. But if the quietest stands alone, as it does here, and sounds the same backwards, "
-     "that can't be: a theorem, by Connes and Walter van Suijlekom. Whether the match goes on for ever is open.", 0.2,
+     "that can't be: a theorem, by Connes and Walter van Suijlekom. Whether the match goes on forever is open.", 0.2,
      "Its silences all sit on the line. A pair that strayed could be divided out, leaving two sounds whose loudness, above the quietest, adds up to "
      "nothing. Neither can be below it, so both are just as quiet. But if the quietest stands alone, as it does here, and sounds the same backwards, "
-     "that can't be: a theorem, by Conn and Walter van Soylekom. Whether the match goes on for ever is open."),
+     "that can't be: a theorem, by Conn and Walter van Soylekom. Whether the match goes on forever is open."),
     ("An older dream is named after Hilbert and Pólya: one operator, with the zeros for its tones, so evenly balanced that they'd have to lie on the "
      "line. Richard Laugesen's new equation has exactly those tones. The balance is what's missing.", 0.2),
-    ("Lay two strands along every loop but five's, by the golden ratio's rule: its square is itself plus one. Count in "
-     "elevens, and two numbers obey it: round eleven, they close up as two loops. Count in twos, and none does: round two, they change places: "
-     "one loop, twice as long. That's how a prime splits, or doesn't.", 0.0),
+    ("A loop can say more. Take the golden ratio's rule: a number whose square is itself plus one. Count in elevens, and two numbers obey it. So lay two strands "
+     "along eleven's loop, and they close up as two. Count in twos, and none does. Round two's loop the strands change places, and only a second lap brings them "
+     "home. That's how a prime splits, or doesn't.", 0.5),
     ("One loop for each prime. And as you go round, something turns.", 1.4),
 ]
 
@@ -413,12 +419,12 @@ class Track:
 def window(t, B):
     """How long a sound may be: log 2.99 (one echo fits), then up to log 6.99 (four do)."""
     LL = D()['LL']
-    return keyed(t, [(cue(B, 7, 'With three more') - 0.1, LL[0]), (B.e(7) - 0.5, LL[-1])])
+    return keyed(t, [(cue(B, 7, 'With three more') - 0.1, LL[0]), (cue(B, 7, 'twenty') + 0.8, LL[-1])])
 
 
 def track_at(t, B):
     s4, s5, s6 = B.s(4), B.s(5), B.s(6)
-    y0, sy = keyed(t, [(s4 - 0.1, (1.55, 0.135)), (s4 + 1.1, (2.35, 0.32)), (s6 - 0.2, (2.35, 0.32)), (s6 + 1.0, (1.55, 0.135))])
+    y0, sy = keyed(t, [(cue(B, 4, 'Take a') - 0.15, (1.55, 0.135)), (cue(B, 4, 'Take a') + 1.0, (2.35, 0.32)), (s6 - 0.2, (2.35, 0.32)), (s6 + 1.0, (1.55, 0.135))])
     blur, op = cue(B, 5, 'A few'), cue(B, 8, 'Whether the match')
     um = keyed(t, [(s5 + 0.2, 2.72), (cue(B, 5, 'Add up') + 1.2, 4.2), (blur - 0.1, 4.2), (blur + 1.3, 2.72), (op, 2.72), (B.e(8), 4.6)])
     return Track(y0, sy, um)
@@ -740,6 +746,105 @@ def scene_loops(ax, t, B):
 
 # --------------------------------------------------------------------------------------------------- beats 4 and 5: the two lists
 
+# the staircase of part one (sec/p1_riemann.py, beat 2), and how it turns into the echoes
+
+SMID, SK = 6.95, 0.55
+
+
+@lru_cache(maxsize=1)
+def staircase():
+    """Part one's staircase over 1 .. 48, less its ramp, in part one's own code: the curve, its steps (n, log p, foot), and the sum of n waves on a grid."""
+    from sec.p1_riemann import stairs, wave
+    X, Y, S = stairs(48)
+    px, py = [], []
+    for i in range(len(X) - 1):
+        q = np.linspace(X[i], X[i + 1], 14 if X[i + 1] > X[i] else 2)
+        px.append(q), py.append(np.linspace(Y[i], Y[i + 1], len(q)) - q)
+    px, py = np.concatenate(px), np.concatenate(py)
+    m = px >= 1
+    xs = np.linspace(1.15, 48, 1500)
+    lx = np.log(xs)
+    W = np.stack([wave(lx, 0.5, g) for g in D()['zeros']]) * np.sqrt(xs)
+    rest = -(math.log(2 * math.pi) + 0.5 * np.log1p(-xs ** -2.0))
+    return px[m], py[m], [(n, w, h - w - n) for n, w, h in S], xs, rest, W
+
+
+def waves_in(t, B):
+    """How many of the zeros' waves lie on the staircase."""
+    a = cue(B, 4, 'the waves of')
+    return float(np.interp(t, [a, a + 0.5, cue(B, 4, 'added up') + 0.7], [0, 1, 100])) if t < cue(B, 4, 'Take a') else 0.0
+
+
+def landing(t, B, n):
+    """When the step at n lets go: one after another, on "Here it is again, as sound"."""
+    return cue(B, 4, 'Here it is') + 0.42 + 0.085 * [q[0] for q in powers(13)].index(n)
+
+
+def scene_steps(ax, t, B):
+    """Part one's picture, and the same thing as sound. On a logarithmic ruler the step at n = p^k stands where the echo stands; its height is log p, and over sqrt(n) it is the
+    echo's loudness. The ramp, treated the same way, is the hum (but for a small tail), and each zero's wave is one pure note."""
+    s4 = B.s(4)
+    here, take = cue(B, 4, 'Here it is'), cue(B, 4, 'Take a')
+    a = at(t, s4 + 0.65, 0.6)
+    if a <= 0 or t > take + 1.05:
+        return
+    px, py, S, xs, rest, W = staircase()
+    T = track_at(t, B)
+    m = at(t, here - 1.15, 1.25)                                             # the ruler is stretched
+    P = lambda x: (1 - m) * (4.7 + 10.65 * (np.asarray(x, float) - 1) / 47) + m * T.X(np.log(x))
+    # the ramp of part one, laid flat; it comes down as the hum
+    f = at(t, take - 0.1, 0.9)
+    u = np.linspace(0.3, 2.72, 200)
+    x0, x1 = lerp(np.linspace(4.7, 15.35, 200), T.X(u), m), T.X(u)
+    y = lerp(np.full(200, SMID), T.y0 + T.sy * hum(u), f)
+    ax.plot(lerp(x0, x1, f), y, color=mix(YELLOW, GREY, f), lw=2.2, alpha=a * (1 - at(t, take + 0.8, 0.25)), zorder=3)
+    lab(ax, 4.75, T.y0 + 1.08, 'the hum', a * at(t, take + 0.5, 0.4) * (1 - at(t, take + 0.8, 0.25)), GREY, 25, ha='left')
+    # the staircase, blue; the waves of the zeros, gold
+    st = a * (1 - at(t, here + 0.35, 0.8))
+    if st > 0:
+        X = P(px)
+        q = X <= 15.36
+        glow(ax, X[q], SMID + SK * py[q], ECHO, st, lw=2.6, r=2, zorder=4)
+        n = waves_in(t, B)
+        g = a * (1 - at(t, here - 0.35, 0.6))
+        tx = a * (1 - at(t, here - 0.85, 0.35))
+        if n > 0 and g > 0:
+            y = SMID + SK * (rest + np.clip(n - np.arange(100), 0, 1) @ W)
+            X = P(xs)
+            q = X <= 15.36
+            glow(ax, X[q], np.where(np.abs(y[q] - SMID) < 3.4, y[q], np.nan), NOTE, g * ease(n), lw=2.0, r=2, zorder=6)
+            lab(ax, 15.3, 8.35, ('%d wave' if round(n) < 2 else '%d waves') % max(1, round(n)), tx * ease(n), NOTE, 28, ha='right')
+        lab(ax, 4.75, 8.35, 'part one', tx, GREY, 24, ha='left')
+        lab(ax, 15.3, 4.0, 'the primes', at(t, cue(B, 4, 'the steps of') - 0.1, 0.4) * (1 - at(t, here - 0.9, 0.4)), ECHO, 26, ha='right')
+    lab(ax, 10.0, 8.35, 'a ruler of logarithms; each step divided by the root of its number', a * at(t, here - 0.5, 0.4) * (1 - at(t, take - 0.2, 0.4)), GREY, 23)
+    # the steps: named, then dropped on their echoes
+    hot = at(t, cue(B, 4, 'the steps of') - 0.1, 0.35)
+    for n, w, foot in S:
+        x = float(P(n))
+        if x > 15.36 or hot <= 0:
+            continue
+        l = math.log(n)
+        if l > 2.72:
+            ax.plot([x, x], [SMID + SK * foot, SMID + SK * (foot + w)], color=WHITE, lw=3.2, alpha=hot * st, zorder=7)
+            continue
+        f = at(t, landing(t, B, n), 0.62)
+        gone = 1 - at(t, landing(t, B, n) + 0.62, 0.35)
+        if gone <= 0:
+            continue
+        wid, base = lerp(0.0016, EPS, f), lerp(SMID + SK * foot, T.y0, f)
+        h = lerp(SK * w, T.sy * w / math.sqrt(n) * float(bell(0.0)), f)
+        v = np.linspace(-0.09, 0.09, 61) if f > 0 else np.zeros(2)
+        yy = base + h * np.exp(-0.5 * (v / wid) ** 2) if f > 0 else np.array([base, base + h])
+        X = x + (float(T.X(1.0)) - 4.7) * v
+        c = mix(WHITE, ECHO, at(t, landing(t, B, n) + 0.45, 0.4))
+        if f > 0:
+            k = np.abs(v) < 4 * wid
+            ax.fill_between(X, base, yy, color=c, alpha=0.35 * hot * gone, lw=0, zorder=7)
+            glow(ax, X[k], yy[k], c, hot * gone, lw=3.0, r=2, zorder=8)
+        else:
+            ax.plot(X, yy, color=c, lw=3.2, alpha=hot * a, zorder=7)
+
+
 def scene_lists(ax, t, B):
     s4, s5, s6 = B.s(4), B.s(5), B.s(6)
     a = at(t, s4 - 0.15, 0.15) * (1 - at(t, B.e(8) - 0.3, 0.5))
@@ -759,7 +864,13 @@ def scene_lists(ax, t, B):
     uu = T.grid()
     cutting = at(t, addu - 0.5, 0.5)
     allin = echoes(uu)
-    if cutting < 1:
+    back = at(t, s4 + 0.5, 0.6)
+    if back > 0 and t < landing(t, B, 13) + 0.9:
+        T.curve(ax, uu, allin, ECHO, a * (1 - 0.86 * back), fill=0.30)
+        lit = sum(at(t, landing(t, B, n) + 0.55, 0.12) * w * bell(uu - l) for n, p, k, l, w in powers(13))
+        if np.max(lit) > 0:
+            T.curve(ax, uu, lit, ECHO, a, fill=0.30)
+    elif cutting < 1:
         T.curve(ax, uu, allin, ECHO, a * (1 - cutting), fill=0.30)
     if cutting > 0:
         T.curve(ax, uu, allin, ECHO, a * cutting * 0.16, fill=0.3, lw=1.6)
@@ -783,11 +894,12 @@ def scene_lists(ax, t, B):
         for k in range(TEN):
             on = ease(n - k)
             on *= 1 - at(t, s6, 0.8)
+            on = max(on, ease(waves_in(t, B) - k) * (1 - at(t, cue(B, 4, 'Here it is') - 0.2, 0.6)))
             ru = math.exp(-((t - cue(B, 4, 'the sum over the zeros') - 0.1 * k) / 0.25) ** 2)
             glowdot(ax, XM, float(GY(zs[k])), mix(WHITE, NOTE, on), zin, ms=9 + 3 * on + 8 * ru, r=2, zorder=8)
         lab(ax, XM, 8.48, "Riemann's zeros", zin, WHITE, 25)
         ga = a * (1 - at(t, s5 - 0.1, 0.7))
-        hs = at(t, cue(B, 4, 'a smooth hum') - 0.2, 0.7) * ga
+        hs = at(t, cue(B, 4, 'Take a') + 0.75, 0.25) * ga                       # until then it is still part one's ramp, on its way down
         ug = T.grid(0.3)
         base = hum(ug)
         if hs > 0:
@@ -979,7 +1091,7 @@ def scene_table(ax, t, B):
             lab(ax, 4.85 + 0.235 * q, y, c, da * at(t, one + 0.5 + 0.07 * q, 0.2), GOLD if on else DIM, sz if on else sz - 3)
     if t > op - 0.2:
         f = at(t, op + 0.6, 0.5) * a
-        lab(ax, 10.0, 7.2, 'does the match go on for ever?', f, WHITE, 29)
+        lab(ax, 10.0, 7.2, 'does the match go on forever?', f, WHITE, 29)
         lab(ax, 10.0, 6.45, 'open', a * at(t, cue(B, 8, 'open.') - 0.1, 0.4), RED, 34)
         lab(ax, 10.0, 5.6, "Riemann's own zeros: on the line, proved by another road", f, GREY, 24)
 
@@ -1135,66 +1247,95 @@ def strand(half, ph0, n, R=1.62, w=0.36):
     return np.column_stack([(R + w * np.cos(s)) * np.cos(q), w * np.sin(s), (R + w * np.cos(s)) * np.sin(q)])
 
 
+def cover(ax, cx, cy, sc, a, half, core, grow, w, see, sway, bare=None):
+    """One loop and its pair of strands: `core` the bare loop, `grow` how far round the strands are laid, a runner after w laps; `bare`: a runner on the bare loop."""
+    if a <= 0.01:
+        return
+    g, b = np.array(rgb(GOLD)), np.array(rgb(BLUE))
+    turn = rot3(-math.pi / 2, 0).T
+    S = Scene3(rot3(sway, 0.80), cx, cy, sc)
+    q = np.linspace(0, 2 * math.pi, 120)
+    if core > 0:
+        S.tube(np.column_stack([1.62 * np.cos(q), 0 * q, 1.62 * np.sin(q)]), 0.02 + 0.07 * core, ECHO, sides=8)
+    if grow > 0:
+        n = 160
+        q = np.linspace(0, 2 * math.pi * grow, n)
+        for st in (0, 1):
+            if half == 2:
+                col = np.tile(g if st == 0 else b, (n, 1))
+            else:                                                           # one strand, two laps: its colour runs on from lap to lap
+                f = 0.5 - 0.5 * np.cos(math.pi * (q / (2 * math.pi) + st))
+                col = g[None] * (1 - f[:, None]) + b[None] * f[:, None]
+            S.tube(strand(half, st * math.pi, q) @ turn, 0.085, GOLD, closed=False, colors=col, sides=8)
+    if bare is not None and core > 0.02:
+        q = 2 * math.pi * bare
+        S.ball((np.array([[1.62 * math.cos(q), 0.0, 1.62 * math.sin(q)]]) @ turn)[0], 0.17 * core, WHITE)
+    if see > 0:
+        S.ball((strand(half, 0.0, np.array([2 * math.pi * w])) @ turn)[0], 0.20 * see, WHITE)
+    S.draw(ax, a=a)
+    if see > 0:
+        H = S.project(strand(half, 0.0, np.array([0.0])) @ turn)[0]
+        ax.plot([H[0]], [H[1]], 'o', ms=16.5 * sc, mfc='none', mec=WHITE, mew=2.2, alpha=0.8 * a * see, zorder=9)
+
+
+def residues(ax, p, cx, y, gap, scan, a, size):
+    """Counting in p: the numbers 0 .. p - 1, those whose square is themselves plus one lit."""
+    if a <= 0:
+        return
+    for k in range(p):
+        ok = (k * k - k - 1) % p == 0
+        seen, fl = ease(scan - k + 0.5), math.exp(-((scan - k - 0.5) / 0.6) ** 2)
+        lab(ax, cx + (k - (p - 1) / 2) * gap, y, str(k), a, mix(mix(GREY, (GOLD if k == 4 else BLUE) if ok else DIM, seen), WHITE, 0.6 * fl), size + (10 * seen if ok else 4 * fl))
+
+
 def scene_cover(ax, t, B):
     s10, s11 = B.s(10), B.s(11)
     a = at(t, s10 - 0.2, 0.6) * (1 - at(t, s11 - 0.3, 0.6))
     if a <= 0:
         return
-    c11, two, e11, t11, c2, e2, one, spl = (cue(B, 10, f) for f in ('Count in elevens', 'two numbers', 'round eleven', 'two loops', 'Count in twos', 'round two', 'one loop, twice', "That's how"))
-    yaw, pitch = 0.12 * math.sin(0.45 * (t - s10)), 0.80
-    g, b = np.array(rgb(GOLD)), np.array(rgb(BLUE))
-    turn = rot3(-math.pi / 2, 0).T
-    n = 150
-    # the rule: its square is itself plus one
-    ru = a * at(t, cue(B, 10, 'by the golden') - 0.1, 0.5)
-    sq, it, pl = (at(t, cue(B, 10, f) - 0.1, 0.4) for f in ('its square', 'is itself', 'plus one'))
-    formula(ax, 8.0, 8.35, [(r'$x^2$', mix(DIM, GOLD, sq)), (r'$=$', WHITE), (r'$x$', mix(DIM, GOLD, it)), (r'$+\,1$', mix(DIM, GOLD, pl))], ru, size=34, gap=0.12)
-    for cx, half, p, t0, cnt in ((4.4, 2, 11, e11, c11), (11.6, 1, 2, e2, c2)):
-        S = Scene3(rot3(yaw, pitch), cx, 5.70, 1.47)
-        grow = at(t, s10 + 0.5 + (0.0 if p == 11 else 0.15), 1.6)
-        core = 1 - at(t, s10 + 0.4, 1.2)
-        q = np.linspace(0, 2 * math.pi, 100)
-        if core > 0:
-            S.tube(np.column_stack([1.62 * np.cos(q), 0 * q, 1.62 * np.sin(q)]), 0.02 + 0.07 * core, ECHO, sides=8)
-        if grow > 0:
-            q = np.linspace(0, 2 * math.pi * grow, n)
-            for st in (0, 1):
-                P = strand(half, st * math.pi, q) @ turn
-                if half == 2:
-                    col = np.tile(g if st == 0 else b, (n, 1))
-                else:                                                       # one strand, two laps: its colour runs on from lap to lap
-                    f = 0.5 - 0.5 * np.cos(math.pi * (q / (2 * math.pi) + st))
-                    col = g[None] * (1 - f[:, None]) + b[None] * f[:, None]
-                S.tube(P, 0.085, GOLD, closed=False, colors=col, sides=8)
-        # a runner: one lap brings it home over eleven; over two it is then on the other strand, and home after the second
-        see = at(t, t0 - 0.2, 0.4)
-        if see > 0:
-            lap = lambda u0, d: min(1.0, max(0.0, (t - u0) / d))
-            w = lap(t0 + 0.1, 1.6) if p == 11 else lap(t0 + 0.1, 1.2) + lap(one, 1.3)
-            S.ball((strand(half, 0.0, np.array([2 * math.pi * w])) @ turn)[0], 0.20 * see, WHITE)
-        S.draw(ax, a=a)
-        if see > 0:
-            H = S.project(strand(half, 0.0, np.array([0.0])) @ turn)[0]
-            ax.plot([H[0]], [H[1]], 'o', ms=24, mfc='none', mec=WHITE, mew=2.0, alpha=a * see * 0.8, zorder=9)
-        # count round p: which numbers obey the rule?
-        ca = a * at(t, cnt - 0.2, 0.5)
-        lab(ax, cx, 2.80, str(p), ca * (1 - at(t, spl - 0.1, 0.4)), WHITE, 34)
-        lab(ax, cx, 2.80, '11 splits' if p == 11 else "2 doesn't", a * at(t, spl + 0.1, 0.4), WHITE, 32)
-        scan = (t - cnt - 0.35) / (0.11 if p == 11 else 0.45)
-        for k in range(p):
-            ok = (k * k - k - 1) % p == 0
-            x = cx + (k - (p - 1) / 2) * 0.46
-            seen = ease(scan - k + 0.5)
-            fl = math.exp(-((scan - k - 0.5) / 0.6) ** 2)
-            col = mix(GREY, (GOLD if k == 4 else BLUE) if ok else DIM, seen)
-            lab(ax, x, 2.06, str(k), ca, mix(col, WHITE, 0.6 * fl), 24 + (8 * seen if ok else 3 * fl))
-        if p == 11:
-            f = ca * at(t, two + 0.1, 0.4) * (1 - at(t, t11 - 0.3, 0.3))
-            formula(ax, cx, 1.35, [(r'$4^2=16\to 5=4+1$', GOLD), (r'$8^2=64\to 9=8+1$', BLUE)], f, size=22, gap=0.45)
-        else:
-            lab(ax, cx, 1.35, 'none', ca * at(t, cue(B, 10, 'none does') - 0.1, 0.3) * (1 - at(t, one - 0.4, 0.3)), RED, 27)
-        lab(ax, cx, 1.35, 'two loops' if p == 11 else 'one loop, twice as long', a * at(t, (t11 if p == 11 else one) - 0.1, 0.4), WHITE, 27)
-    lab(ax, 15.4, 0.92, 'not to scale', a, GREY, 20, ha='right')
+    rule, c11, two, lay, close, as2, c2, none, r2, chg, sec, home, spl = (cue(B, 10, f) for f in (
+        'the golden', 'Count in elevens', 'two numbers', 'So lay', 'they close', 'as two', 'Count in twos', 'none does', "Round two's", 'change places', 'only a second', 'home', "That's how"))
+    sway = 0.12 * math.sin(0.45 * (t - s10))
+    lap = lambda u0, d: min(1.0, max(0.0, (t - u0) / d))
+    both = at(t, spl - 0.35, 0.9)
+    # the rule, first
+    ru = a * at(t, rule - 0.1, 0.5) * (1 - at(t, spl - 0.8, 0.4))
+    sq, it, pl = (at(t, cue(B, 10, f) - 0.1, 0.4) for f in ('square is', 'itself', 'plus one'))
+    up = at(t, c11 - 0.75, 0.8)                                             # said inside the loop, then kept in the corner
+    formula(ax, lerp(8.0, 2.35, up), lerp(5.95, 7.75, up), [(r'$x^2$', mix(DIM, GOLD, sq)), (r'$=$', WHITE), (r'$x$', mix(DIM, GOLD, it)), (r'$+\,1$', mix(DIM, GOLD, pl))], ru, size=lerp(56, 40, up), gap=0.12)
+    # eleven: large and alone, then away, and back on the left at the end
+    out = at(t, c2 - 0.45, 0.6)
+    x11, a11 = (lerp(8.0, 5.6, out), a * (1 - out)) if t < spl - 0.5 else (lerp(2.4, 4.4, both), a * both)
+    y_, s_ = (5.85, 1.85) if t < spl - 0.5 else (5.70, 1.47)
+    grow = at(t, lay + 0.1, 1.9)
+    cover(ax, x11, y_, s_, a11, 2, 1 - at(t, lay + 0.1, 1.4), grow, lap(close - 0.15, 1.45), at(t, close - 0.45, 0.3), sway, bare=0.36 * (t - s10))
+    ca = a * at(t, c11 - 0.2, 0.5) * (1 - out)
+    lab(ax, 2.9, 2.1, '11', ca, WHITE, 44)
+    residues(ax, 11, 8.3, 2.1, 0.74, (t - c11 - 0.3) / 0.115, ca, 28)
+    f = ca * at(t, two + 0.1, 0.4)
+    formula(ax, 13.65, 6.5, [(r'$4^2=16\to 5=4+1$', GOLD)], f, size=25)
+    formula(ax, 13.65, 5.75, [(r'$8^2=64\to 9=8+1$', BLUE)], ca * at(t, two + 0.45, 0.4), size=25)
+    lab(ax, 8.3, 1.25, 'two loops', a * at(t, as2 - 0.1, 0.4) * (1 - out), WHITE, 29)
+    # two: alone in its place, then to the right
+    come = at(t, c2 - 0.2, 0.7)
+    a2 = a * come
+    if a2 > 0:
+        w = lap(chg - 1.0, 1.3) + lap(sec + 0.05, home - sec + 0.1)
+        g2 = at(t, r2 - 0.35, 1.35)
+        cover(ax, lerp(lerp(10.4, 8.0, come), 11.6, both), lerp(5.85, 5.70, both), lerp(1.85, 1.47, both), a2, 1, 1 - at(t, r2 - 0.35, 1.0), g2, w, at(t, chg - 1.35, 0.3), sway, bare=0.62 * (t - c2))
+        cb = a2 * at(t, c2 + 0.12, 0.4) * (1 - at(t, spl - 0.45, 0.5))
+        lab(ax, 6.3, 2.1, '2', cb, WHITE, 44)
+        residues(ax, 2, 8.3, 2.1, 0.9, (t - c2 - 0.35) / 0.4, cb, 32)
+        lab(ax, 10.4, 2.1, 'none', cb * at(t, none - 0.1, 0.3), RED, 29)
+        lab(ax, 8.3, 1.25, 'on the other strand', cb * at(t, chg + 0.25, 0.3) * (1 - at(t, home - 0.5, 0.3)), WHITE, 29)
+        lab(ax, 8.3, 1.25, 'one loop, twice as long', cb * at(t, home - 0.1, 0.4), WHITE, 29)
+    # both
+    e = a * at(t, spl + 0.25, 0.4)
+    lab(ax, 4.4, 2.75, '11 splits', e, WHITE, 33)
+    lab(ax, 11.6, 2.75, "2 doesn't", a * at(t, cue(B, 10, "or doesn't") - 0.1, 0.3), WHITE, 33)
+    lab(ax, 4.4, 1.95, 'two loops', e, GREY, 27)
+    lab(ax, 11.6, 1.95, 'one loop, twice as long', a * at(t, spl + 0.25, 0.4), GREY, 27)
+    lab(ax, 15.4, 0.92, 'not to scale', a * both, GREY, 20, ha='right')
 
 
 # --------------------------------------------------------------------------------------------------- beat 11: the loops close into the mirror
@@ -1229,6 +1370,7 @@ def draw(fig, t, B):
     scene_ruler(ax, t, B)
     scene_loops(ax, t, B)
     scene_lists(ax, t, B)
+    scene_steps(ax, t, B)
     scene_table(ax, t, B)
     scene_proof(ax, t, B)
     scene_tune(ax, t, B)

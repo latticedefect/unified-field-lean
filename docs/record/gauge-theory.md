@@ -162,6 +162,14 @@ in the mean over the sixteen ways to lay the coarse grid the action never rises 
 `π² − K/L^{1/4}` with one `K` for every `L` (`price_mono`, `price_rate`): from `L` on all doublings together raise it by at most that (`later_error`). What the grid takes from
 the clogs at a doubling is bounded; what the fluctuations give them is not proved.
 
+**What the jitter gives.** Around the steady clog on a cube the two colours that go round in the flux have Landau's levels, and gluons less ghosts add up to `2 + 1/(2 sinh² x)`
+(`RH.SwapGrowth.swap_heat`; the list of levels is cited). Against the vacuum on the same cube the two volumes cancel and `11/6 = 2 + 2ζ(−1)` is left (`volume_cancels`,
+`screening_zeta`), so to leading order one doubling multiplies the weight of a clog by `2^{11/3}` (`jitter_gain`): two levels at zero worth `2⁴`, less the screening `2^{1/3}`. That is
+the price `π²` times the fall of the coupling (`gain_is_running`), as was computed before for the twist on the walls of a block (`LIVE_PROOF.md` §2). On Wilson's lattice the determinants give the power `11/3 + 9/L²`
+(`compute/swap_jitter.py`). The two lowest levels are left out there: on the grid they lie at
+`−π²/L⁴`, so the steady clog is a saddle and the cheapest one lies lower. A colour that does not go round, and so light, gains nothing. Beyond the leading order nothing is proved.
+Clogs that become common would give confined flux, one half of the one-box test (`smallBox_of_sectors`); the gap of the states without flux is the other half.
+
 **The long sides double for nothing.** On `M × M × l × l` with one unit of flux through the short square the number of clogs is multiplied by four, up to the fraction
 `e^{−r}` of itself, when both long sides double: for every thickness `l`, every `β ≥ K l¹² (1 + log l)¹⁴` with one `K`, and every
 `M ≥ 240 l (1 + log l)(βl² + r)` (`RH.SwapGrowth.long_doubling2`, on the boxes of `pass_window`). So clogs have a density `κ(l) > 0` on the long sheet (`density_close`), and when all four sides double their number is multiplied by

@@ -31,6 +31,9 @@ Claims:
 - the count of copies on screen, 2^((sqrt 2 - 1) N) rounded up, is a lower bound for EXACT sums over the rationals; it follows from the price
   laws (crossing 2 sqrt 2 N, each fake at most 2N, J copies add at most width times log J with width 2: Alpöge's `w375358`,
   M11015.lean) -> derived here, labelled "exact sums"; the theorem's own d is not named, and also covers approximate sums
+- what "fair" says in beat 9 is the law for sums, `IsPrice.sup` with `IsPrice.mono` (Separation.lean:29: a sum of a few things costs at most the dearest); a price
+  in the sense of the proof also adds up over tables set side by side (`IsPrice.mul`), which is not said. The three tables on screen really add up to the fourth
+  (computed); their bars are schematic
 - if thick copies of x are sums of few fakes made from y, no fair price charges x more than y -> `IsPrice.mono` (Transcendence/Tensor/Tropical/
   Separation.lean:29, with `Tx`, Trajectory.lean:146); if they are not, some fair price charges x more -> `Stable.compare` (Trajectory.lean:277), read
   backwards; for one exact fake that would be false (Separation.lean:431 weak_separate gives no strict inequality);
@@ -47,6 +50,7 @@ Claims:
 Changed from the last cut: "at the prime two it costs one small notch per bit" was wrong (the price can only DROP there, by at most one bit
 per point, `price_walsh_two_adic`); that line is gone. The node-and-legs diagram is replaced by a table that turns into a wire; the
 code is shown as the product of its tiles, and free; the crossing and its cuts are new.
+Changed 27 December (script edit): what a fair price is, said before it is used, with a picture of its own: a few tables, their sum, and a bar that stops at the dearest.
 Refined: the sentence about fair prices is split in two steps; beads run along the strands to show what a cut lets through; the count of fakes
 keeps growing to the end; every timing hangs on a word.
 """
@@ -68,8 +72,8 @@ BEATS = [
     ("Could you fake that with wires along the sides? Slice the square. The crossing sends everything through, whichever way you cut. "
      "But give each corner no more strands than the crossing had, and it must share them out, so what one cut gains, the other loses.", 0.9),
     "Add up many fakes and you can repair the damage. But as the wires thicken, the number you need explodes. These proofs grow out of that theorem.",
-    ("If a few fakes add up to a thing, no fair price charges it more than the dearest of them. And whenever a few won't do, some fair price "
-     "does charge it more. So some fair price charges more for the crossing than for any of its fakes.", 0.3),
+    ("So put prices on tables. A price is fair if, whenever a few tables add up to a thing, it charges the thing no more than the dearest of them. "
+     "And whenever a few won't do, some fair price does charge it more. So some fair price charges more for the crossing than for any of its fakes.", 0.7),
     ("On a tree, the diagonals would share the trunk with two of the sides, and cost no more. So the trunk has to open into a sheet, "
      "and out comes a price whose distances are those of the flat plane.", 1.0),
 ]
@@ -621,13 +625,64 @@ FAKE2 = mix(PURPLE, WHITE, 0.45)
 SQ_H, SQ_C = 1.5, np.array([3.4, 4.4])
 
 
+TAB = [np.array(m) for m in (                                              # three tables and what they add up to: every lit place of the sum comes from one of them
+    [[1, 0, 0, 1], [0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]], [[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1]])]
+PRICE = (1.35, 2.45, 0.85)                                                 # schematic; the second is the dearest
+
+
+def draw_fair(ax, t, B):
+    """The first half of beat 9: a few tables add up to a thing, and a fair price never charges the thing more than the dearest of them."""
+    t_put, t_few, t_add, t_thing, t_dear, t_out = [cue(B, 9, w) - 0.1 for w in ('put prices', 'a few tables', 'add up to', 'it charges', 'the dearest', 'And whenever')]
+    a = at(t, t_put - 0.3, 0.6) * (1 - at(t, t_out - 0.2, 0.5))
+    if a <= 0:
+        return
+    xs, y0, c = (7.35, 9.45, 11.55, 14.25), 1.75, 0.38
+    cols = (BLUE, PINK, GREEN)
+    go = ease((t - t_add + 0.1) / 1.2)                                     # copies of the three slide together into the sum
+    for k, (x, M, p) in enumerate(zip(xs, TAB, PRICE)):
+        f = at(t, t_put - 0.1 + 0.25 * k, 0.5) * a
+        hot = math.sin(math.pi * min(1, max(0, (t - t_few - 0.12 * k) / 0.8)))
+        for moving in (False, True):
+            if moving and not 0 < go <= 1:
+                continue
+            X = lerp(x, xs[3], go) if moving else x
+            for i in range(4):
+                for j in range(4):
+                    on = M[i][j]
+                    if moving and not on:
+                        continue
+                    ax.add_patch(mp.Rectangle((X + (j - 2) * c, 6.15 + (1 - i) * c), 0.90 * c, 0.90 * c, fc=cols[k] if on else '#232b3b', ec='none', alpha=f, zorder=5 if moving else 4))
+        h = p * at(t, t_put + 0.3 + 0.25 * k, 0.7)
+        dear = at(t, t_dear, 0.4) * (k == 1)
+        ax.add_patch(mp.Rectangle((x - 0.42, y0), 0.84, h, fc=mix(TEAL, YELLOW, dear), ec=WHITE if hot > 0.05 else 'none', lw=3 * hot, alpha=0.9 * f, zorder=4))
+        if k < 2:
+            txt(ax, (x + xs[k + 1]) / 2, 6.34, '+', f, size=34, color=GREY, ha='center', slide=0)
+    q = a * at(t, t_add, 0.6)
+    txt(ax, (xs[2] + xs[3]) / 2 + 0.02, 6.34, '=', q, size=34, color=GREY, ha='center', slide=0)
+    for i in range(4):
+        for j in range(4):
+            ax.add_patch(mp.Rectangle((xs[3] + (j - 2) * c, 6.15 + (1 - i) * c), 0.90 * c, 0.90 * c, fc='#232b3b', ec='none', alpha=q, zorder=3.5))
+    ax.plot([6.6, 15.2], [y0, y0], color=GREY, lw=2, alpha=a)
+    txt(ax, 6.6, y0 - 0.42, 'prices', a, size=24, color=TEAL, slide=0)
+    txt(ax, 15.2, y0 - 0.42, 'schematic', a, size=20, color=GREY, ha='right', slide=0)
+    # the thing's own bar pushes up against the dearest, and may not pass
+    u = t - t_thing
+    if u > 0:
+        h = PRICE[1] * min(1.0, ease(u / 1.1)) * (1 - 0.16 * abs(math.sin(2.2 * max(0.0, u - 1.1))))
+        ax.add_patch(mp.Rectangle((xs[3] - 0.42, y0), 0.84, h, fc=TEAL, ec='none', alpha=0.9 * a, zorder=4))
+        m = at(t, t_thing + 0.3, 0.6)
+        ax.plot([xs[1] - 0.42, lerp(xs[1], 15.1, m)], [y0 + PRICE[1] + 0.03] * 2, color=YELLOW, lw=2.6, ls=(0, (4, 3)), alpha=a * m, zorder=6)
+    txt(ax, 11.6, y0 + PRICE[1] + 0.42, 'no more than the dearest', a * at(t, t_dear, 0.4), size=26, color=YELLOW, ha='center', slide=0)
+
+
 def draw_square(ax, t, B):
     """Beat 9: if every fair price took the crossing for a fake, one could be swapped for the other; none can, so a price tells them apart."""
     a = B.q(9, 0.0, 0.8) * (1 - B.q(10, -0.2, 0.7))
     if a <= 0:
         return
     t_ask, t_more, t_so = cue(B, 9, 'And whenever') - 0.1, cue(B, 9, 'some fair price does') - 0.1, cue(B, 9, 'So some') - 0.1
-    t_f = cue(B, 9, 'If a few') - 0.1
+    t_f = t_ask + 0.45
+    draw_fair(ax, t, B)
     h, C = SQ_H, SQ_C
     V = CORNER * h + C
     st = Stage(cx=C[0], cy=C[1], sc=h)
@@ -636,11 +691,12 @@ def draw_square(ax, t, B):
     p = 3 + 2.2 * math.sin(0.9 * (t - B.s(9)))                             # which fake does not matter: the strip is always N thick
     x0, yc, yf = 6.8, 5.75, 3.05
     s, d = 2 * h, 2 * h * math.sqrt(2)
-    fly = ease((t - t_f) / 1.3)
+    fly = ease((t - t_f) / 1.2)
+    here = at(t, B.s(9) + 0.3, 1.0)                                        # on the square the fake lies ready beside the crossing
     # the fake: top and bottom make a strip p thick, left and right a strip N - p thick; together always N thick and two sides long
     for (i, j), slot, top in (((0, 1), 0, True), ((3, 2), 1, True), ((0, 3), 0, False), ((1, 2), 1, False)):
         w = (p if top else N - p) * g
-        ribbon(ax, V[i], V[j], w, a * fly, color=FAKE if top else FAKE2, al=0.85)
+        ribbon(ax, V[i], V[j], w, a * here, color=FAKE if top else FAKE2, al=0.85)
         yy = yf + N * g / 2 - w / 2 if top else yf - N * g / 2 + w / 2
         P0, P1_ = np.array([x0 + slot * s, yy]), np.array([x0 + (slot + 1) * s, yy])
         q0, q1 = lerp(V[i], P0, fly), lerp(V[j], P1_, fly)
@@ -648,7 +704,7 @@ def draw_square(ax, t, B):
     ax.plot([x0 + s] * 2, [yf - N * g / 2, yf + N * g / 2], color=BG, lw=2.5, alpha=a * fly, zorder=5)
     txt(ax, x0, yf - 0.85, 'the fake', a * fly, size=26, color=FAKE, slide=0)
     # the crossing: two diagonals
-    fd = ease((t - B.s(9) - 0.2) / 1.4)
+    fd = ease((t - t_ask + 0.05) / 1.2)
     d = lerp(s, d, at(t, t_more + 0.2, 1.2))                             # the same length as the fake, until a price tells them apart
     for (i, j), slot, col in (((0, 2), 0, GOLD), ((1, 3), 1, YELLOW)):
         ribbon(ax, V[i], V[j], N * g, a, color=col, al=0.55 + 0.35 * math.sin(math.pi * min(1, max(0, (t - t_so) / 1.6))), zorder=1.5)
@@ -656,10 +712,8 @@ def draw_square(ax, t, B):
         ribbon(ax, lerp(V[i], P0, fd), lerp(V[j], P1_, fd), N * g * 0.98, a * ease(3 * fd), color=col, al=0.95, zorder=4)
     txt(ax, x0, yc + 0.85, 'the crossing', a * fd, size=26, color=GOLD, slide=0)
     m = at(t, t_more + 1.0, 0.6) * a
-    q = at(t, t_ask, 0.5) * (1 - at(t, t_more, 0.4)) * a
-    e = at(t, t_f + 1.2, 0.4) * (1 - at(t, t_ask - 0.1, 0.3)) * a
-    txt(ax, x0 + s, (yc + yf) / 2, 'if a few fakes are enough: never more', e, size=26, color=WHITE, ha='center', slide=0)
-    txt(ax, x0 + s, (yc + yf) / 2, 'and if it takes too many?', q, size=26, color=WHITE, ha='center', slide=0)
+    q = at(t, t_ask + 0.9, 0.4) * (1 - at(t, t_more + 0.2, 0.4)) * a
+    txt(ax, x0 + s, (yc + yf) / 2, 'a few fakes won\'t do', q, size=26, color=WHITE, ha='center', slide=0)
     if m > 0:
         for x in (x0 + 2 * s, x0 + 2 * d):
             ax.plot([x, x], [yf - 0.55, yc + 0.5], color=WHITE, lw=1.8, ls=(0, (4, 3)), alpha=m, zorder=6)

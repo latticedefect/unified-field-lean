@@ -1,5 +1,6 @@
 import Mathlib
 import Vendor.Whole.Dec30.KissingSlope.KissingLaw
+import Vendor.Whole.Dec30.KissingSlope.LeechShells
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.F.SpecialValues
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.A.Zeros.DoubleZeros
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.B.Zeros
@@ -139,33 +140,6 @@ theorem fhat_eq_fhatRadial (x : ℝ²⁴) : 𝓕 f x = fhatRadial ‖x‖ := by
   rw [fhatRadial_eq_fourier]
   exact fhat_radial _ _ (by rw [norm_axisVec, abs_norm])
 
-/-- `f` and `𝓕 f` vanish at the Leech radii `√(2k)`, `k ≥ 2`. -/
-theorem f_zero_shell {k : ℕ} (hk : 2 ≤ k) {x : ℝ²⁴} (hx : ‖x‖ ^ 2 = 2 * k) : f x = 0 := by
-  simp [f, ZerosAux.a_zero_of_norm_sq_eq_two_mul k hk x hx, b_zero_of_norm_sq_eq_two_mul k x hx]
-
-theorem fhat_zero_shell {k : ℕ} (hk : 2 ≤ k) {x : ℝ²⁴} (hx : ‖x‖ ^ 2 = 2 * k) : 𝓕 f x = 0 := by
-  rw [fhat_apply, ZerosAux.a_zero_of_norm_sq_eq_two_mul k hk x hx, b_zero_of_norm_sq_eq_two_mul k x hx]
-  ring
-
-/-- Double zeros of `f` and `𝓕 f` beyond the kissing shell. -/
-theorem fRadial_deriv_zero {k : ℕ} (hk : 2 < k) : deriv fRadial (Real.sqrt (2 * k)) = 0 := by
-  have h := ((ZerosAux.aRadial_hasDerivAt_zero_of_two_lt k hk).const_mul
-    (-((Real.pi : ℂ) * Complex.I) / (113218560 : ℂ))).sub
-    ((bRadial_hasDerivAt_zero_of_two_lt k hk).const_mul (Complex.I / ((262080 : ℂ) * (Real.pi : ℂ))))
-  simp only [mul_zero, sub_zero] at h
-  rw [show fRadial = fun r => (-((Real.pi : ℂ) * Complex.I) / (113218560 : ℂ)) * aRadial r -
-    (Complex.I / ((262080 : ℂ) * (Real.pi : ℂ))) * bRadial r from funext fRadial_eq]
-  exact h.deriv
-
-theorem fhatRadial_deriv_zero {k : ℕ} (hk : 2 < k) : deriv fhatRadial (Real.sqrt (2 * k)) = 0 := by
-  have h := ((ZerosAux.aRadial_hasDerivAt_zero_of_two_lt k hk).const_mul
-    (-((Real.pi : ℂ) * Complex.I) / (113218560 : ℂ))).add
-    ((bRadial_hasDerivAt_zero_of_two_lt k hk).const_mul (Complex.I / ((262080 : ℂ) * (Real.pi : ℂ))))
-  simp only [mul_zero, add_zero] at h
-  rw [show fhatRadial = fun r => (-((Real.pi : ℂ) * Complex.I) / (113218560 : ℂ)) * aRadial r +
-    (Complex.I / ((262080 : ℂ) * (Real.pi : ℂ))) * bRadial r from funext fhatRadial_eq]
-  exact h.deriv
-
 theorem euler_f (x : ℝ²⁴) : euler f x = (‖x‖ : ℂ) * deriv fRadial ‖x‖ :=
   euler_radial f f_radial x
 
@@ -185,6 +159,92 @@ theorem sqrt_two_mul_two : Real.sqrt (2 * ((2 : ℕ) : ℝ)) = 2 := by
   rw [show (2 : ℝ) * ((2 : ℕ) : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
 
 theorem sqrt_two' : Real.sqrt (2 * ((1 : ℕ) : ℝ)) = Real.sqrt 2 := by norm_num
+
+/-! ### The Cohn–Elkies bound is tight on Leech: the law's hypotheses, and the zeros it gives -/
+
+theorem leech_fhat_real (x : ℝ²⁴) : ((𝓕 f x).re : ℂ) = 𝓕 f x := by
+  rw [fourier_eq_FT]; exact f_real_fourier x
+
+theorem leech_fhat_nonneg (x : ℝ²⁴) : 0 ≤ (𝓕 f x).re := by
+  rw [fourier_eq_FT]; exact f_cohnElkies₂ x
+
+/-- Nonzero Leech vectors have norm at least `4`. -/
+theorem leech_min_norm : ∀ v ∈ LeechLattice, v ≠ 0 → 2 * ((2 : ℕ) : ℝ) ≤ ‖v‖ ^ 2 := by
+  intro v hv h0
+  obtain ⟨k, hk, hk'⟩ := RH.EnergyLP.leech_norm_sq hv h0
+  rw [hk']
+  have : (2 : ℝ) ≤ k := by exact_mod_cast hk
+  push_cast; linarith
+
+/-- `f ≤ 0` from norm `4` on (`f_cohnElkies₁`). -/
+theorem f_nonpos_beyond : ∀ x : ℝ²⁴, 2 * ((2 : ℕ) : ℝ) ≤ ‖x‖ ^ 2 → (f x).re ≤ 0 := by
+  intro x hx
+  apply f_cohnElkies₁
+  push_cast at hx
+  nlinarith [norm_nonneg x]
+
+/-- The bound is tight on Leech: `covol · f(0) = 𝓕f(0)` (both `1`). -/
+theorem leech_tight : (ZLattice.covolume LeechLattice : ℂ) * f 0 = 𝓕 f 0 := by
+  rw [leech_covolume, f_zero, fhat_zero]
+  simp
+
+/-- `f = 0` on `Λ ∖ 0` and `𝓕f = 0` on `Λ* ∖ 0`, from `tight_vanish`. -/
+theorem leech_vanish : (∀ v ∈ LeechLattice, v ≠ 0 → f v = 0) ∧
+    (∀ w ∈ SPPort.SchwartzMap.dualLattice (d := 24) LeechLattice, w ≠ 0 → 𝓕 f w = 0) :=
+  tight_vanish LeechLattice f f_real leech_fhat_real leech_min_norm f_nonpos_beyond leech_fhat_nonneg leech_tight
+
+/-- `Ef = 0` at Leech vectors beyond norm `4`, `E𝓕f = 0` at nonzero dual vectors, from `tight_euler_vanish`. -/
+theorem leech_euler_vanish : (∀ v ∈ LeechLattice, v ≠ 0 → 2 * ((2 : ℕ) : ℝ) < ‖v‖ ^ 2 → euler f v = 0) ∧
+    (∀ w ∈ SPPort.SchwartzMap.dualLattice (d := 24) LeechLattice, w ≠ 0 → euler (𝓕 f) w = 0) :=
+  tight_euler_vanish LeechLattice f f_real leech_fhat_real leech_min_norm f_nonpos_beyond leech_fhat_nonneg
+    leech_tight
+
+theorem ne_zero_of_norm_sq {v : ℝ²⁴} {k : ℕ} (hk : 2 ≤ k) (hv : ‖v‖ ^ 2 = 2 * k) : v ≠ 0 := by
+  intro h
+  rw [h, norm_zero] at hv
+  have : (2 : ℝ) ≤ k := by exact_mod_cast hk
+  nlinarith
+
+/-- **`f` and `𝓕f` vanish at every point of the radius `√(2k)`, `k ≥ 2`**: the kissing law's zeros at the Leech vectors
+(`leech_vanish`), moved by radiality to the whole sphere through a Leech vector of that norm (`leech_shell_exists`).
+No zero computed from the modular forms is used. -/
+theorem f_zero_shell {k : ℕ} (hk : 2 ≤ k) {x : ℝ²⁴} (hx : ‖x‖ ^ 2 = 2 * k) : f x = 0 := by
+  obtain ⟨v, hv, hv2⟩ := leech_shell_exists hk
+  rw [f_radial x v (by rw [norm_eq_sqrt hx, norm_eq_sqrt hv2])]
+  exact leech_vanish.1 v hv (ne_zero_of_norm_sq hk hv2)
+
+theorem fhat_zero_shell {k : ℕ} (hk : 2 ≤ k) {x : ℝ²⁴} (hx : ‖x‖ ^ 2 = 2 * k) : 𝓕 f x = 0 := by
+  obtain ⟨v, hv, hv2⟩ := leech_shell_exists hk
+  rw [fhat_radial x v (by rw [norm_eq_sqrt hx, norm_eq_sqrt hv2])]
+  exact leech_vanish.2 v (by rw [RH.EnergyLP.leech_dual]; exact hv) (ne_zero_of_norm_sq hk hv2)
+
+/-- **Double zeros of `f` and `𝓕f` beyond the kissing shell**, from `leech_euler_vanish` at a Leech vector of the
+radius. -/
+theorem fRadial_deriv_zero {k : ℕ} (hk : 2 < k) : deriv fRadial (Real.sqrt (2 * k)) = 0 := by
+  obtain ⟨v, hv, hv2⟩ := leech_shell_exists hk.le
+  have hgt : 2 * ((2 : ℕ) : ℝ) < ‖v‖ ^ 2 := by
+    rw [hv2]
+    have : (2 : ℝ) < k := by exact_mod_cast hk
+    push_cast; linarith
+  have hE := leech_euler_vanish.1 v hv (ne_zero_of_norm_sq hk.le hv2) hgt
+  rw [euler_f, norm_eq_sqrt hv2] at hE
+  have hs : (Real.sqrt (2 * k) : ℂ) ≠ 0 := by
+    have : (0 : ℝ) < 2 * k := by
+      have : (2 : ℝ) < k := by exact_mod_cast hk
+      linarith
+    exact_mod_cast (Real.sqrt_pos.2 this).ne'
+  exact (mul_eq_zero.1 hE).resolve_left hs
+
+theorem fhatRadial_deriv_zero {k : ℕ} (hk : 2 < k) : deriv fhatRadial (Real.sqrt (2 * k)) = 0 := by
+  obtain ⟨v, hv, hv2⟩ := leech_shell_exists hk.le
+  have hE := leech_euler_vanish.2 v (by rw [RH.EnergyLP.leech_dual]; exact hv) (ne_zero_of_norm_sq hk.le hv2)
+  rw [euler_fhat, norm_eq_sqrt hv2] at hE
+  have hs : (Real.sqrt (2 * k) : ℂ) ≠ 0 := by
+    have : (0 : ℝ) < 2 * k := by
+      have : (2 : ℝ) < k := by exact_mod_cast hk
+      linarith
+    exact_mod_cast (Real.sqrt_pos.2 this).ne'
+  exact (mul_eq_zero.1 hE).resolve_left hs
 
 /-! ## 3. Shell sums -/
 
@@ -246,23 +306,8 @@ is the Leech instance of `kissing_law` (`KissingLaw.lean`): it uses the signs of
 `f(0) = 𝓕f(0) = 1` and the norms of Leech, and no zero of `f` or `𝓕f` (those `kissing_law` derives; the check
 `#assert_not_uses leech_euler` is in `DilationCharge.lean`). -/
 theorem leech_euler : (RH.PlaneJoins.rR LeechLattice 2 : ℂ) * (2 * deriv fRadial 2) = -24 := by
-  have hFreal : ∀ x, ((𝓕 f x).re : ℂ) = 𝓕 f x := fun x => by rw [fourier_eq_FT]; exact f_real_fourier x
-  have hpos : ∀ x, 0 ≤ (𝓕 f x).re := fun x => by rw [fourier_eq_FT]; exact f_cohnElkies₂ x
-  have hmin : ∀ v ∈ LeechLattice, v ≠ 0 → 2 * ((2 : ℕ) : ℝ) ≤ ‖v‖ ^ 2 := by
-    intro v hv h0
-    obtain ⟨k, hk, hk'⟩ := RH.EnergyLP.leech_norm_sq hv h0
-    rw [hk']
-    have : (2 : ℝ) ≤ k := by exact_mod_cast hk
-    push_cast; linarith
-  have hneg : ∀ x : ℝ²⁴, 2 * ((2 : ℕ) : ℝ) ≤ ‖x‖ ^ 2 → (f x).re ≤ 0 := by
-    intro x hx
-    apply f_cohnElkies₁
-    push_cast at hx
-    nlinarith [norm_nonneg x]
-  have htight : (ZLattice.covolume LeechLattice : ℂ) * f 0 = 𝓕 f 0 := by
-    rw [leech_covolume, f_zero, fhat_zero]
-    simp
-  have h := kissing_law LeechLattice f f_real hFreal (m := 2 * ((2 : ℕ) : ℝ)) hmin hneg hpos htight
+  have h := kissing_law LeechLattice f f_real leech_fhat_real leech_min_norm f_nonpos_beyond leech_fhat_nonneg
+    leech_tight
   have hshell : ∀ v : LeechLattice, (if ‖(v : ℝ²⁴)‖ ^ 2 = 2 * ((2 : ℕ) : ℝ) then euler f v else 0) =
       (if ‖(v : ℝ²⁴)‖ ^ 2 = 2 * ((2 : ℕ) : ℝ) then 2 * deriv fRadial 2 else 0) := by
     intro v

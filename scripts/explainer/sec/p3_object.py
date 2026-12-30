@@ -26,6 +26,7 @@ Claims:
 - a step at a prime: from a grid down to a sublattice of index p and up again into another grid -> the pair (inf, turned grid) of GaussianShtuka.lean,
   down_eq, up_eq; drawn as the old points draining away and the new ones coming out of the gold
 - the growing circle and its hand: distance squared runs from 0 to 5, then back to 3; the points lit are the grid points on it -> computed
+Changed from the last cut: (27 December) a breath after the lines that carry the chapter; words and pictures as they were.
 Refined (2026-12-26): every picture is timed on its word; the section opens on the lattice and the seesaw p2_endings leaves; "a step" is now said and
 shown (down to the gold points alone, then up into the new grid); why the two grids share points is now said (the turn sets the new grid's purple
 points on the old grid's gold ones); three new points hop at once; light runs along the strip of places and only the grid over five answers; the
@@ -42,15 +43,15 @@ TITLE = 'A lattice changed at one prime'
 BEATS = [
     "So what can change at a single prime, and still balance? Start with the simplest lattice there is: the square grid.",
     "Its points are numbers you can multiply. Multiply them all by one point, and the whole grid turns, stretches, and lands on some of its own points: the gold ones.",
-    "Look inside one gold square: five points of the old grid. So keeping only the gold costs exactly a factor of five.",
+    ("Look inside one gold square: five points of the old grid. So keeping only the gold costs exactly a factor of five.", 0.6),
     "Multiply by that point's mirror image instead, and you get a mirror-image copy, just as sparse, leaning the other way.",
     "Now pick up the whole grid, and turn it until its purple points land on the gold ones. Both copies are the same size, so a pure turn does it.",
-    "So the gold points belong to both grids, and no others do. That's one step at the prime five: down to gold, then up into the "
-    "new grid, a factor of five each way. The seesaw is level.",
+    ("So the gold points belong to both grids, and no others do. That's one step at the prime five: down to gold, then up into the "
+     "new grid, a factor of five each way. The seesaw is level.", 0.8),
     "And only the prime five can tell the two apart. Take any new point, repeat the hop out to it five times, and you're standing on gold.",
     "Not every prime can do this. We needed a grid point whose distance, squared, is five. For three, the circle slips between the points, so there's no such turn.",
     "With more room, the exceptions go away. In four dimensions, the tightest lattice takes the same step at every prime except two. In eight, its big sister takes it at every prime.",
-    ("Over function fields this object is called a shtuka, and it drives the Langlands program. Over the ordinary numbers there's no agreed definition. This is the project's candidate, and for these three lattices it needs no assumptions.", 0.0,
+    ("Over function fields this object is called a shtuka, and it drives the Langlands program. Over the ordinary numbers there's no agreed definition. This is the project's candidate, and for these three lattices it needs no assumptions.", 0.7,
      "Over function fields this object is called a shtooka, and it drives the Langlands program. Over the ordinary numbers there's no agreed definition. This is the project's candidate, and for these three lattices it needs no assumptions."),
     "And every step comes with a number. Follow the number, and you end up in physics.",
 ]

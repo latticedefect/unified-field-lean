@@ -32,6 +32,7 @@ Claims:
   E8Arithmetic.lean: golden_of_cyclotomic_five_vendored
 - the eight angles fall into two fours, 1, 11, 19, 29 and 7, 13, 17, 23 -> exponent_split, exponent_classes, eigen_split
 - height is log(1 + |sum|), so that the climb fits on the page -> drawing choice, said on screen
+Changed 27 December (script edit): a breath after "they're full" and after the Wick rotation.
 """
 from matplotlib.artist import Artist
 from matplotlib.transforms import IdentityTransform
@@ -44,9 +45,9 @@ BEATS = [
     "But watch one point. It has moved one place along its ring, and thirty steps bring it home. They all do that, on all eight rings.",
     ("And this is only one flat shadow. Eight dimensions have room for four. The same step turns the first by one notch in thirty, and the others by seven, by eleven, "
      "by thirteen.", 0.3),
-    "Why those? Go round a circle of thirty in strides of seven, and you touch every point before you're home. In strides of five, you miss most of them. The strides that "
-    "miss nothing are these four, forwards and backwards. That's eight. And the step is made of whole numbers, so if it has one of them, it has them all. Eight directions, and "
-    "they're full.",
+    ("Why those? Go round a circle of thirty in strides of seven, and you touch every point before you're home. In strides of five, you miss most of them. The strides that "
+     "miss nothing are these four, forwards and backwards. That's eight. And the step is made of whole numbers, so if it has one of them, it has them all. Eight directions, and "
+     "they're full.", 0.8),
     "Sort the points of a cut circle by how many steps each one needs to come home. The halfway point needs two. The triangle's other corners need three, the pentagon's five. "
     "And eight need all thirty. These families are called cyclotomic, from the Greek for cutting a circle, and every cut is made of them.",
     "Now go back to a prime, and stack up its steps: every lattice five steps down, all at once. What a state picks up is a chain of arrows, each one the last, multiplied by "
@@ -56,8 +57,8 @@ BEATS = [
     "So try every number in the plane, and let the height be how far the chain gets. It's one landscape, and two roads cross on it.",
     "Take the straight one, out along the real line to the right. Every arrow points the same way, so it climbs, and it never touches the ground. The primes stand along this road. "
     "It's the state that every step leaves alone: light.",
-    "Go back to the crossing, and turn. The ring road falls. It touches the ground wherever the chain closes, at every point of the cut but home, and nowhere else. Every other state, "
-    "as long as it stays inside the edge, lives here. Call that matter. And that corner, from one road to the other, is the Wick rotation, inside one function.",
+    ("Go back to the crossing, and turn. The ring road falls. It touches the ground wherever the chain closes, at every point of the cut but home, and nowhere else. Every other state, "
+     "as long as it stays inside the edge, lives here. Call that matter. And that corner, from one road to the other, is the Wick rotation, inside one function.", 0.8),
     "With thirty arrows, there are twenty-nine wells. The eight that need all thirty are E eight's angles.",
     "Now take six of its steps at once, and one notch becomes a fifth of a turn. Add its shadow to its mirror's, and you get one over the golden ratio. Four of the eight land "
     "there. The other four land on two fifths, and give minus the golden ratio.",

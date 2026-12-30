@@ -36,6 +36,7 @@ Claims:
 The box is drawn in three dimensions; the lattice of the theorems has four, and the line is there a sheet of its own. Said on screen, as is that far more squares
 are drawn than notice at the coupling of the chart (a share of 0.085 drawn, 0.02/576 meant); the weak box and the weak chart agree (0.75).
 Changed after an independent check: 'free to move' is kept apart from 'free to have'; the hole and the even rule say two colours; bounds are called bounds.
+27 December: strong and weak coupling are said as twists held loosely and tightly (Part II's word); the two terms stay on screen.
 """
 from engine import cue as word_at
 from kit import *
@@ -45,19 +46,19 @@ TITLE = 'Gluing flux'
 BEATS = [
     ("Put a turn on every side of a grid, and go round one square. What doesn't close is the flux.", 0.3),
     ("Glue on a second square. The side they share is walked once each way, so it cancels, and only the rim counts. Fold six into a box, and "
-     "there's no rim left. Whatever flux goes in must come out.", 0.2),
+     "there's no rim left. Whatever flux goes in must come out.", 0.6),
     ("So a line of flux can't end. But flip the sign of one side, and the line bends round it, for free: added up over all fields, nothing has changed. "
      "So it can wander anywhere.", 0.3),
     ("Take two charges, made together, pulled apart, and brought back. With two colours, every line inside their loop flips its sign. "
      "Suppose a line costs nothing even to have. Then there are almost as many minuses as pluses, every step apart costs the same again, and the pair never comes free.", 0.1),
-    ("So does a line cost anything? Only if some square notices it. When the coupling is strong, few do, and it slips between them. "
+    ("So does a line cost anything? Only if some square notices it. When the twists are loosely held, few do, and it slips between them. "
      "To catch it takes a full sheet, right across the whole grid. One tear, and it's through.", 0.1),
     ("The line could come down anywhere, so the sheet needs a square above every tile of the floor. Crumple it as you like: "
-     "its shadow still covers the floor. No sheet is smaller than the flat one.", 0.1),
+     "its shadow still covers the floor. No sheet is smaller than the flat one.", 0.7),
     ("There are many more crumpled ones. But each extra square allows at most a fixed number of times more choices, and each has its price. "
      "When price beats choice, all the sheets together weigh less than a bound that shrinks with every tile of the floor.", 0.3),
-    ("So the line goes unnoticed, and the charges stay together. On a grid, where the coupling is strong, that's proved, for any number of colours. "
-     "Weaken it, and more squares notice, until nearly all do. The count wins long before that, and this argument goes silent. That case is open.", 0.2),
+    ("So the line goes unnoticed, and the charges stay together. On a grid, with the twists held loosely, that's proved, for any number of colours. "
+     "Hold them tighter, and more squares notice, until nearly all do. The count wins long before that, and this argument goes silent. That case is open.", 0.2),
     ("Stay with two colours. Weigh the grid without the line, and with it, and read half the sum and half the difference as a hole's two horizons. "
      "What the sheets notice is twice the spin's share, the part Penrose could mine. If the inner horizon closes fast enough as the floor grows, the charges are confined.", 0.2),
     ("One more rule for two colours. In four dimensions, four boxes meet at every square, each with a whole number of units. "
@@ -876,7 +877,7 @@ def act_sheet(fig, t, B):
         return
     ax = cam(fig)
     V = big(t, B)
-    tf, ts, tw = cue(B, 4, 'When the coupling') - 0.1, cue(B, 4, 'it slips') - 0.2, cue(B, 4, 'To catch it') - 0.1
+    tf, ts, tw = cue(B, 4, 'When the twists') - 0.1, cue(B, 4, 'it slips') - 0.2, cue(B, 4, 'To catch it') - 0.1
     tall, tgap, thr = cue(B, 4, 'a full sheet') - 0.1, cue(B, 4, 'One tear') - 0.1, cue(B, 4, "it's through") - 0.35
     any_, tile, cr = cue(B, 5, 'come down anywhere') - 0.4, cue(B, 5, 'a square above') - 0.2, cue(B, 5, 'Crumple it') - 0.1
     sh, no = cue(B, 5, 'its shadow') - 0.1, cue(B, 5, 'No sheet') - 0.1
@@ -1023,7 +1024,7 @@ def act_count(fig, t, B):
     tc, tp, tb = cue(B, 6, 'But each extra') - 0.2, cue(B, 6, 'each has its price') - 0.2, cue(B, 6, 'When price') - 0.1
     tsum, tadd = cue(B, 6, 'all the sheets') - 0.1, cue(B, 6, 'weigh less') - 0.1
     tl, tq = cue(B, 7, 'So the line') - 0.1, cue(B, 7, 'the charges stay') - 0.1
-    tpr, tw, tn = cue(B, 7, "that's proved") - 0.2, cue(B, 7, 'Weaken it') - 0.1, cue(B, 7, 'nearly all') - 0.1
+    tpr, tw, tn = cue(B, 7, "that's proved") - 0.2, cue(B, 7, 'Hold them tighter') - 0.1, cue(B, 7, 'nearly all') - 0.1
     tcw, top = cue(B, 7, 'The count wins') - 0.1, cue(B, 7, 'That case') - 0.1
     small = 1 - at(t, tl - 0.4, 0.7)
     if small > 0:                                                # many sheets, each a real one

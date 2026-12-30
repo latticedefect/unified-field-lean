@@ -41,6 +41,7 @@ Claims:
 - the table is a slice of a bigger one, with ten directions -> Dec24/PlaneJoins/AE3Star.lean:89 ae3_in_star (its three mirrors are mirrors of the ten-dimensional
   one: two of the ten walls and E8's highest root), Dec22/HartnollAdelic/AE3Walls.lean:37 pair_eq_pairD; that the big one is M-theory's: Damour and Henneaux,
   cited in WallLattice.lean. The parallel sheets are a schematic drawing
+27 December: "light" is the state no step changes, as it is named in Part III (p3_gap); breaths after the fillings, the handful of primes and the area.
 """
 import cmath
 from engine import cue as word_at
@@ -53,20 +54,20 @@ BEATS = [
     ("A gas, made of primes. Take our wave, the lowest note of the table: one quantum state of a universe, at one point of space. Sean Hartnoll and Ming Yang found particles "
      "in it: a pair for each prime, with opposite charges, and the prime's logarithm for their energy."),
     ("Take one of each pair, and stack a few. Energies add, so the primes multiply: two, two and three make twelve. Every filling is a whole number, and every whole number is "
-     "one filling."),
+     "one filling.", 0.6),
     ("Let heavy fillings count for less, and add them up: that's Riemann's zeta function. Now count both of each pair, turned opposite ways by the wave's own angle, and you get "
      "the wave's own function."),
-    ("Now give a particle a price, and turn it down. At one point, they pile in without end. That's the even state, the light of this story. Turn the price the "
+    ("Now give a particle a price, and turn it down. At one point, they pile in without end. That's light, the state that no step changes. Turn the price the "
      "imaginary way, and it's only an angle. Each one arrives turned, and the pile curls up."),
     ("Our wave always falls short of light: that's proved, at every prime. That it only ever turns is Ramanujan's bound: true wherever we've looked, and open."),
     ("So each prime holds one hand of the wave, and its mirror image. What single thing do they all belong to? Hartnoll and Yang asked just that. The first guess is a clock: one "
      "thread, wound past the primes at a steady rate."),
     ("Wind it faster, and it meets the hands at two and three. Faster still, the first four. You can match as many as you like, as closely as you like. So no handful of "
-     "primes will settle it."),
+     "primes will settle it.", 0.6),
     ("Ask them all. Turn along with the clock, and add one arrow for each prime. The two sums set out together. Then the clock's arrows keep leaning one way, and "
-     "it runs off, slowly, for ever. The wave's sum stays home.", 0.3),
+     "it runs off, slowly, forever. The wave's sum stays home.", 0.3),
     ("It can't follow. The wave's function is an area: how steeply the wave leaves its wall, all the way along. It fades up the neck, and the table's mirror swaps the wall's two "
-     "ends, so it fades at both. A clock's would blow up. So no clock will do: the project proves it, for every odd note."),
+     "ends, so it fades at both. A clock's would blow up. So no clock will do: the project proves it, for every odd note.", 0.7),
     ("What the hands belong to is the wave. Start with nothing but its pitch. Put in the hand at two. At three. At five, and seven. And on, through all the primes. And the whole "
      "pattern grows back.", 0.3),
     ("One wave, on one table. And the table is only a slice of a bigger one, with ten directions. It belongs to M-theory.", 0.3),
@@ -350,7 +351,7 @@ def part_price(fig, t, B):
         return
     ax = cam(fig, 8, 4.5, 9, zorder=2)
     d = G()
-    c_end, c_light, c_img, c_turned = (cue(B, 3, f) for f in ('they pile in', 'even state', 'Turn the price', 'Each one arrives'))
+    c_end, c_light, c_img, c_turned = (cue(B, 3, f) for f in ('they pile in', "That's light", 'Turn the price', 'Each one arrives'))
     c_short, c_proved, c_ram, c_open = (cue(B, 4, f) for f in ('falls short', "that's proved", 'only ever turns', 'and open'))
     # the scale of energy slides over and becomes the line of angles
     q = by(t, cue(B, 3, 'Now give') + 0.1, 1.3)
@@ -389,7 +390,7 @@ def part_price(fig, t, B):
                 break
             e = w[k] + (w[k + 1] - w[k]) * v
             arrow(ax, w[k].real, w[k].imag, e.real, e.imag, f, WHITE if k == 0 else mix(YELLOW, GREEN, m), lw=5.0 if L > 0.3 else 3.0, head=min(24, 5 + 19 * L), zorder=6)
-        if m > 0.93 and th == 0:                                             # more of them, for ever: they keep running in
+        if m > 0.93 and th == 0:                                             # more of them, forever: they keep running in
             for j in range(5):
                 xr = 8.6 + (3.2 * (t - c_end) + 1.9 * j) % 9.5
                 glowdot(ax, xr, 3.9, WHITE, f * by(t, c_end + 0.5) * min(1.0, (xr - 8.6) / 0.6), ms=9, r=2, zorder=9)

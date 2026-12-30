@@ -62,19 +62,19 @@ BEATS = [
     ("Add curvature of a ball's kind, and the curve dips. Under the line no speed will do, so there are two universes now. One bursts out, slows, and "
      "falls back. The other falls in from far away, and bounces.", 0.2),
     ("Their turning points are partners. As one grows, the other shrinks: multiplied, they never change. So let them trade places. Small for large, "
-     "light for dark energy, and the law reads the same.", 0.2),
+     "light for dark energy, and the law reads the same.", 0.6),
     ("Take some of that curvature away, and the curve lifts off the line. Nothing can stop this universe. Ours, if dark energy stays as it is, is one of "
      "these, as far as anyone can measure.", 0.2),
     ("So run it back. By an ordinary clock, it starts at the foot of a cliff. But light keeps its own time, and that ticks faster the smaller the world "
      "is. By light's clock the cliff is a straight line, and it runs right through zero.", 0.2),
     ("Below zero, the size is negative. Einstein's equations only see its square, so they carry on. Latham Boyle and Neil Turok propose we take this "
-     "seriously: a second sheet, our mirror image, on the far side of the Bang.", 0.2),
+     "seriously: a second sheet, our mirror image, on the far side of the Bang.", 0.7),
     ("Put every size on a ball: nothing at the bottom, infinity on top. The history is one circle: up our side, and down the other. To change sheets is "
      "half a turn. To trade small for large is another. And a third brings you home: Penrose's step to the next universe.", 0.2),
     ("Now let light's clock run in imaginary time too. The size repeats that way as well. So the whole history lives on a torus: real time round the "
      "ring, imaginary time round the tube.", 0.2),
     ("And there's heat in it. Circle the point at infinity. Light's clock comes back to where it was. The ordinary clock doesn't: it has moved by an "
-     "imaginary step, the same on every lap. So its imaginary time is a ring, and even empty, endless space is warm.", 0.2),
+     "imaginary step, the same on every lap. So its imaginary time is a ring, and even empty, endless space is warm.", 0.7),
     ("Unroll the torus. To change sheets is to slide, half way across and half way up. So glue the sheets together. Our grid of Bangs gets a new point "
      "in the middle of every cell, where the mirror's Bangs were. That's one step at the prime two.", 0.2),
     ("What's left, when a size and its mirror are the same? The size, squared: the line we began on. And our side has no crossings on the line. They "

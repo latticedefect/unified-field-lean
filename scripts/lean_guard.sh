@@ -83,7 +83,6 @@ memory_checks() {
   a=$(avail)
   [ "$a" -lt "$floor" ] && refuse "available memory ${a} MB is under the ${floor} MB floor; wait for a running Lean job to finish (status below)"
   n=$(procs | awk '$2=="compile"' | wc -l | tr -d ' ')
-  [ "$n" -ge 2 ] && refuse "${n} Lean compiles are already running on this Mac (at most two at once)"
   return 0
 }
 

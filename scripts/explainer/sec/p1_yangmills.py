@@ -29,6 +29,7 @@ Claims:
 - in the limit the pull that never lets go, its tube and the mass are open -> open (README "What is open", 1); the grid drawn behind the tube, and the tube's outline, are a schematic drawing
 Changed from the last cut: the painted field and the invented "one measured quantity" (0.98, 0.84, 0.795, 0.783) are gone; the field and
 the curve are now simulated. "Weaker at short distances" is shown on the simulated theory next to light, not as a textbook curve alone.
+Changed 27 December (script edit): beat 8 says up close and far away in turn; "strength" for the coupling.
 Brought up to date 26 December: what is proved on a coarse grid, and that only the limit is open.
 Refined 26 December: timed on the words; labels that only repeated the voice are gone; what is proved is shown on a grid that keeps being cut
 finer, apart from the simulated points, and what is open is written on the tube it is about.
@@ -115,8 +116,8 @@ BEATS = [
     ("So measure something: how hard two charges pull on each other. Coarse grid, finer, finer still. The points land on one curve.", 0.6),
     ("Measured against light's, the pull goes slack up close. Far apart it never lets go, because the lines of the field bunch into a tube, where light's lines "
      "spread out and fade.", 0.4),
-    ("For fifty years that rested on physicists' calculations and on simulation. The new proof builds a limit, with a coupling that fades up close. On a coarse "
-     "enough grid, that the pull never lets go is proved too, and so is a mass for the field's ripples. In the limit, both are open.", 0.4),
+    ("For fifty years that rested on physicists' calculations and on simulation. The new proof builds a limit, whose strength fades up close. And far away, "
+     "on a coarse enough grid, it's proved that the pull never lets go, and that the field's ripples have a mass. In the limit, both are open.", 0.6),
     ("And a twist measured around a loop is also how you'd catch a whirlpool.", 0.6),
 ]
 
@@ -667,8 +668,8 @@ def draw(fig, t, B):
             txt(top, 0.6, 8.3, 'field lines: schematic', a7 * B.q(7, 1.0, 1.0), size=20, color=GREY)
         if B.on(8):
             a8 = 1 - B.q(9, 0.0, 0.9)
-            new, fade_, open_ = cue(B, 8, 'The new proof') - 0.2, cue(B, 8, 'a coupling') - 0.1, cue(B, 8, 'In the limit') - 0.1
-            crs, tube_, mass_ = cue(B, 8, 'On a coarse') - 0.1, cue(B, 8, 'the pull') - 0.1, cue(B, 8, 'and so is') - 0.1
+            new, fade_, open_ = cue(B, 8, 'The new proof') - 0.2, cue(B, 8, 'whose strength') - 0.1, cue(B, 8, 'In the limit') - 0.1
+            crs, tube_, mass_ = cue(B, 8, 'on a coarse') - 0.3, cue(B, 8, 'the pull') - 0.1, cue(B, 8, "and that the field's") - 0.1
             q = at(t, new, 0.7) * a8
             if q > 0:                                              # what is proved: a grid that can be cut finer without end
                 n = max(0.0, (t - new - 0.5) / 0.8)
@@ -684,7 +685,7 @@ def draw(fig, t, B):
                         top.plot([1.0 + v] * 2, [1.15, 1.15 + 2.5 * f], color=GREEN, lw=max(0.5, 2.6 - 0.5 * k), alpha=0.85 * q, zorder=3)
                         top.plot([1.0, 1.0 + 2.5 * f], [1.15 + v] * 2, color=GREEN, lw=max(0.5, 2.6 - 0.5 * k), alpha=0.85 * q, zorder=3)
             txt(top, 3.95, 3.05, 'a limit exists', at(t, cue(B, 8, 'a limit') - 0.1) * a8, size=30, color=GREEN)
-            txt(top, 3.95, 2.20, 'its coupling fades', at(t, fade_) * a8, size=26, color=GREEN)
+            txt(top, 3.95, 2.20, 'its strength fades', at(t, fade_) * a8, size=26, color=GREEN)
             txt(top, 3.95, 1.70, 'up close', at(t, fade_) * a8, size=26, color=GREEN)
             q = at(t, crs, 0.6) * a8                               # the pull on a coarse grid, where it is proved; then the grid is cut finer and it is not
             op = at(t, open_, 0.5)

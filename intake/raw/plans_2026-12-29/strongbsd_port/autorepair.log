@@ -1,0 +1,38 @@
+LOOK OAI.NumberTheory.EllipticCurve.NeronTate.Basic: error: Ports/OpenaiErh/OAI/NumberTheory/EllipticCurve/NeronTate/Basic.lean:23:44: Invalid field `naiveHeight`: The environment does not contain `WeierstrassCurve.Affine.Point.naiveHeight`, so it is not possible to project the field `naiveHe
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.GS.Lie
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Cubic.CubicChart
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.SmoothIntegral
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Cubic.Good
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.GS.LieBC
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.SmoothIntegral: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/SmoothIntegral.lean:86:9: unsolved goals
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.GS.LieBC: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/GS/LieBC.lean:78:64: Application type mismatch: The argument
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.FiniteFree
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.GS.Table
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.GS.TorsionScheme
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Intersection.Normalization
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Intersection.Standard
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Intersection.Normalization: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/Intersection/Normalization.lean:60:19: unsolved goals
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Intersection.Standard: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/Intersection/Standard.lean:254:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.FrameGrid.Side
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Gauge
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.FrameGrid.Side: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/FrameGrid/Side.lean:211:36: unsolved goals
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Gauge: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/Gauge.lean:170:22: Unknown constant `TensorProduct.inductionOn`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.LinearFunctor
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.ModuleTop
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.ModuleTop: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/ModuleTop.lean:54:10: Unknown constant `IsModuleTopology.isTopologicalAddGroup`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.ProperTopology
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.ProductTopology
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.ProductTopology: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/ProductTopology.lean:347:32: Invalid field `secondCountableTopology`: The environment does not contain `IsOpenQuotientMap.secondCountableTopology`, so it is not possible
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Joint
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Neron.Impl.FormalImpl
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Neron.Graph
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Neron.GraphOpen
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Biext.BiextSmooth
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Neron.Smoothen.Parameters
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Neron.Closed
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Neron.Smoothen.Parameters: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/Neron/Smoothen/Parameters.lean:139:57: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Neron.Glue
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Neron.Closed: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/Neron/Closed.lean:159:20: Unknown constant `Ideal.IsIntegral.under_lt_under`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.CT.Shadow
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.CT.Shadow: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/CT/Shadow.lean:52:9: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Sch.Affine

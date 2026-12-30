@@ -47,7 +47,7 @@ Claims:
 - SU(2), the simplest gauge group: four fluxes at a face of the 4D lattice cancel unless their sum is even; the three even patterns drawn do not
   cancel (their integrals are 1, 2, 1) -> FourCorners.lean:837 four_flux_even, :881 four_cubes_glue
 - it repeats: rank 8 x 4^n, shortest squared length at least 2^(n+1) -> FourCorners.lean:821 e8_tower_min
-Changed from the last cut: "26: Leech" is wrong and gone. Leech has rank 24; 26 is Leech plus the plane, where it is one lattice with its rooted
+Changed from the last cut: (27 December) the two labels "light" on the plane read "a light ray", since p3_gap has just given the word to a state. Before that: "26: Leech" is wrong and gone. Leech has rank 24; 26 is Leech plus the plane, where it is one lattice with its rooted
 neighbours. Rank 10 is E8 plus the plane and was missing, and so was rank 32. The corner rule is stated with both of its conditions. The boost picture had three dots on hyperbolas and no lattice.
 """
 import itertools
@@ -427,8 +427,8 @@ def boost_scene(fig, t, B):
             f = (0.42 * t + m / 4) % 1.0 * 2 - 1
             sg = 1 if m < 4 else -1
             glowdot(ax, c[0] + sg * q * f, c[1] + q * f, YELLOW, 0.9 * a * (1 - move) * at(t, B.s(2) + 0.8, 0.6) * min(1.0, 5 * (1 - abs(f))), ms=7, r=2, zorder=7)
-        ax.text(c[0] + q + 0.1, c[1] + q + 0.15, 'light', color=YELLOW, fontsize=24, alpha=k, ha='left')
-        ax.text(c[0] + q + 0.1, c[1] - q - 0.35, 'light', color=YELLOW, fontsize=24, alpha=k, ha='left')
+        ax.text(c[0] + q + 0.1, c[1] + q + 0.15, 'a light ray', color=YELLOW, fontsize=24, alpha=k, ha='left')
+        ax.text(c[0] + q + 0.1, c[1] - q - 0.35, 'a light ray', color=YELLOW, fontsize=24, alpha=k, ha='left')
     hy = at(t, th - 1.4, 0.9) * a * (1 - 0.75 * move)
     if hy > 0:
         x = np.exp(np.linspace(-2.6, 2.6, 160))
