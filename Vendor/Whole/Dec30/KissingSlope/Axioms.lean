@@ -108,7 +108,6 @@ ported files (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 #print axioms RH.KissingSlope.a_term
 #print axioms RH.KissingSlope.a_dilation_charge
 #print axioms RH.KissingSlope.aRadial_slope
-#print axioms RH.KissingSlope.b_origin
 #print axioms RH.KissingSlope.c1_a_origin
 #print axioms RH.KissingSlope.fRadial_deriv_split
 #print axioms RH.KissingSlope.fhat_deriv_split

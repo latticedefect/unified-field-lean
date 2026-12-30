@@ -2,6 +2,8 @@ import Mathlib
 import Vendor.Whole.Dec30.KissingSlope.KissingLaw
 import Vendor.Whole.Dec30.KissingSlope.LeechShells
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.F.SpecialValues
+-- `DoubleZeros` for `ZerosAux.a_apply` (`a` as a radial profile) only; `B.Zeros` so that `DilationCharge.lean` can name
+-- the port's zero lemmas in its `#assert_not_uses` checks. No zero lemma is used.
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.A.Zeros.DoubleZeros
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.B.Zeros
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.F.Sign.SignConditions
@@ -16,9 +18,14 @@ import Vendor.Whole.Dec24.NiemeierClasses.ClassA4_6
 Tom, 2026-12-30: "Port the 4 unported files, prove Euler–Poisson, derive f′(2) and the τ(2) relation".
 
 The dimension-24 auxiliary function `f` of Cohn–Kumar–Miller–Radchenko–Viazovska (Math Inc's Lean, ported) is radial,
-with `f(0) = 𝓕f(0) = 1` and `𝓕f ≥ 0` (`f_cohnElkies₂`); at the Leech radii `√(2k)`, `k ≥ 2`, both `f` and `𝓕f`
-vanish, and the zeros are double for `k ≥ 3` (the ported `DoubleZeros.lean`, `B/Zeros.lean`). The zero of `𝓕f` at the
-kissing radius `2` is double too, because `𝓕f ≥ 0` there (**`fhatRadial_deriv_two`**). Poisson summation for the
+with `f(0) = 𝓕f(0) = 1` and `𝓕f ≥ 0` (`f_cohnElkies₂`). The Cohn–Elkies bound is tight on Leech (`leech_tight`), so
+the kissing law (`KissingLaw.lean`) gives `f = 0` and `𝓕f = 0` at every nonzero Leech vector and double zeros beyond
+the kissing shell (**`leech_vanish`**, **`leech_euler_vanish`**); since Leech has a vector of every norm `2k ≥ 4`
+(`leech_shell_exists`), they hold at every point of the radii `√(2k)`, `k ≥ 2` (**`f_zero_shell`**, **`fhat_zero_shell`**,
+**`fRadial_deriv_zero`**, **`fhatRadial_deriv_zero`**). None of the port's zero lemmas for `a` and `b`
+(`DoubleZeros.lean`, `B/Zeros.lean`, `BProfileZeros.lean`) is used; `DilationCharge.lean` checks this by
+`#assert_not_uses`. The zero of `𝓕f` at the kissing radius `2` is double too, because `𝓕f ≥ 0` there
+(**`fhatRadial_deriv_two`**). Poisson summation for the
 dilation operator (`RH.KissingSlope.euler_poisson`) over the Leech lattice then sees one shell only: `(E f)(v) =
 ‖v‖ f′(‖v‖)` (**`euler_radial`**) vanishes off the kissing shell, and `d·𝓕f + E𝓕f` vanishes off the origin, so
 
@@ -26,7 +33,7 @@ dilation operator (`RH.KissingSlope.euler_poisson`) over the Leech lattice then 
 
 * **`slope_from_kissing`**: with `N = 196560` (`RH.ThroatNodes.leech_shells`, a Golay count), `f′(2) = −1/16380`. This is
   the value Math Inc computed from the modular forms (`fRadial_hasDerivAt_two`), here forced by the minimal vectors, the
-  zero pattern and the sign of `𝓕f`, without the derivatives `a′(2)`, `b′(2)`.
+  signs of `f` and `𝓕f` and `f(0) = 𝓕f(0) = 1` (the kissing law), without the derivatives `a′(2)`, `b′(2)`.
 * **`kissing_from_slope`**: conversely, from Math Inc's `f′(2) = −1/16380`, the Leech lattice has `196560` minimal
   vectors: the magic function measures them through its slope.
 

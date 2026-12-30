@@ -8493,3 +8493,11 @@ Tom: "isn't the frey cureve like a big deal", "Build the Frey chain". Join 542 (
 **What it says.** The twin Frey curve `y² = x(x − n)(x + 2)` has a node at every prime of `n(n + 2)` (`node_at`), and the twin parity `μ(n) μ(n + 2)` is exactly the product of the local signs at those nodes (`twin_parity_nodes`). The sign of `L(E_n, s)` is `(−1)^rank E_n(ℚ)` with no hypothesis (`twinFrey_sign`: OpenAI's modularity and weakBSD). With the classical local root numbers, a named statement checked on 1,295 curves, `μ(n) μ(n + 2) = −(−2/n)(−1)^rank E_n(ℚ)` (`twin_parity_rank`), and the parity input `TwinParityZ` is the statement that these rank signs average to `0` (`twinParityZ_iff_ranks`).
 
 **What it teaches.** The parity barrier of the twin prime problem is the parity of the Mordell–Weil rank in one family of elliptic curves. Strong BSD reads the same nodes as `I₂` fibres with Tamagawa number 2, so the twin parity is the parity of the exponent of the odd Tamagawa product.
+
+### 10.507 The 30th: the zero pattern from the packing
+
+Tom: "Both". Join 545 (`LeechShells.lean`; `Leech.lean`, `DilationCharge.lean` rebased).
+
+**What it says.** Leech has a vector of every norm `2k ≥ 4` (`leech_shell_exists`). With the kissing law's zeros at the Leech vectors, `f` and `𝓕f` vanish on every sphere `‖x‖² = 2k ≥ 4` with double zeros beyond the first, and so does `a` (`f + 𝓕f = 2c₁a`); `a`'s identity and the `τ(2)` relation no longer use Math Inc's zeros of `a` and `b`.
+
+**What it teaches.** The magic function's zero pattern is the packing's tightness read on every sphere the lattice meets.

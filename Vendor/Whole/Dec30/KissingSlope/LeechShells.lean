@@ -1,6 +1,7 @@
 import Mathlib.NumberTheory.SumFourSquares
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.LeechLattice.Defs
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Uniqueness.BS81.Thm15.Lemma21.Shell4.LeechConstructionAFourD24
+import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Uniqueness.BS81.Thm15.Lemma21.Shell4.LeechConstructionALiftParity
 
 /-!
 # The Leech lattice has a vector of every norm `2k`, `k ≥ 2`
@@ -45,16 +46,13 @@ theorem norm_sq_vecOfScaledStd (z : Fin 24 → ℤ) :
 /-- The octad generator row `(2⁸, 0¹⁶)`. -/
 def octadRow : Fin 24 → ℤ := ![2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
+/-- The octad row is in Leech: the port's `mem_LeechLattice_vecOfScaledStd_row 7`. -/
 theorem octadRow_mem : Shell4IsometryLeechConstructionA.vecOfScaledStd octadRow ∈ LeechLattice := by
-  have h : leechGeneratorRows 7 ∈ LeechLattice := Submodule.subset_span ⟨7, rfl⟩
-  have hrow : leechGeneratorMatrixInt 7 = octadRow := by
+  have hrow : Shell4IsometryLeechConstructionA.rowInt 7 = octadRow := by
     funext j
     fin_cases j <;> rfl
-  have he : leechGeneratorRows 7 = Shell4IsometryLeechConstructionA.vecOfScaledStd octadRow := by
-    simp only [leechGeneratorRows, leechGeneratorRowsUnscaled, Shell4IsometryLeechConstructionA.vecOfScaledStd,
-      Shell4IsometryLeechD24.vecOfScaledStd, Shell4IsometryLeechD24.vecOfInt, hrow]
-  rw [← he]
-  exact h
+  rw [← hrow]
+  exact SetLike.mem_coe.1 (Shell4IsometryLeechConstructionA.mem_LeechLattice_vecOfScaledStd_row 7)
 
 /-- `4·(a, a, b, b, c, c, d, d, 0¹⁶)`. -/
 def evenVec (a b c d : ℤ) : Fin 24 → ℤ :=

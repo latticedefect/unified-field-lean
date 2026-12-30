@@ -33,10 +33,12 @@ Equivalently `s^{d/2} Σ_Λ g(s v)` is unchanged by `s ↦ 1/s`, so its slope at
   of the flowed Gaussian is stationary at unit scale.
 * **`a_dilation_charge`**: for the `+1` eigenfunction `a` of Cohn–Kumar–Miller–Radchenko–Viazovska in dimension 24
   (`𝓕a = a`, Math Inc's `eig_a`) on the Leech lattice, only the origin and the contact shell survive:
-  `N · 2 a′(2) + 12 a(0) = 0`, `N = r_Λ(2)`. With `N = 196560`, **`aRadial_slope`**: `a′(2) = −a(0)/32760`.
+  `N · 2 a′(2) + 12 a(0) = 0`, `N = r_Λ(2)`. With `N = 196560`, **`aRadial_slope`**: `a′(2) = −a(0)/32760`. `a`'s zeros
+  and zero slopes on Leech come from the kissing law through `f + 𝓕f = 2c₁ a` (**`two_c1_a`**, `a_term`,
+  `a_euler_term`).
 * **`slope_via_even_part`**: the slope of the auxiliary function `f = c₁ a − c₂ b` from the even half and the sign of
-  `𝓕f`: `(𝓕f)′(2) = 0` (from `𝓕f ≥ 0`) gives `f′(2) = 2 c₁ a′(2)`, and `c₁ a(0) = 1` (from `f(0) = 1`, `b(0) = 0`)
-  gives `f′(2) = −1/16380`.
+  `𝓕f`: `(𝓕f)′(2) = 0` (from `𝓕f ≥ 0`) gives `f′(2) = 2 c₁ a′(2)`, and `c₁ a(0) = 1` (from `f(0) = 𝓕f(0) = 1` and
+  `f + 𝓕f = 2c₁ a`) gives `f′(2) = −1/16380`.
 * **`aRadial_slope_value`**, **`bRadial_slope_value`**: Math Inc's two slopes, `a′(2) = −3456 i/π` and `b′(2) = −8π i`
   (their `aRadial_hasDerivAt_two`, `bRadial_hasDerivAt_two`, computed from contour integrals), follow from `N = 196560`,
   `f(0) = 1` and `𝓕f ≥ 0`.
@@ -45,7 +47,11 @@ Equivalently `s^{d/2} Σ_Λ g(s v)` is unchanged by `s ↦ 1/s`, so its slope at
 `slope_via_even_part`, `aRadial_slope_value` and `bRadial_slope_value` and finds none of Math Inc's derivative values at
 `2` (`aRadial_hasDerivAt_two`, `aProfile_hasDerivAt_two`, `bRadial_hasDerivAt_two`, `bProfile_hasDerivAt_two`,
 `fRadial_hasDerivAt_two`, `fhatRadial_hasDerivAt_two`); a `#guard_msgs` test shows the check does see such a use in
-`RH.KissingSlope.kissing_from_slope`.
+`RH.KissingSlope.kissing_from_slope`. Further checks: `a_dilation_charge`, `aRadial_slope`, `fhatRadial_deriv_two`,
+`tau_two_relation_of` and `leech_euler` use none of the port's zero lemmas for `a` and `b`, neither the wrappers
+(`a_zero_of_norm_sq_eq_two_mul`, `b_zero_of_norm_sq_eq_two_mul`, the double-zero lemmas) nor the profile-level ones
+(`aProfile_four`, `aRadial_two`, `bRadial_two`, `bProfile_two`, `bProfile_four`, `bProfile_eq_zero_of`,
+`bProfile_two_mul_nat`, the profile double zeros).
 
 For `𝓕g = −g` the same step gives only `d · Σ_Λ g = 0`, which is plain Poisson summation; the odd eigenfunction `b`
 enters the slope through the sign of `𝓕f`, not through a dilation identity of its own.
@@ -282,16 +288,11 @@ theorem aRadial_slope : deriv aRadial 2 = -(a 0) / 32760 := by
   push_cast at h
   linear_combination h / 393120
 
-/-- `b(0) = 0` (the port's special value `bRadial_zero`). -/
-theorem b_origin : b 0 = 0 := by
-  have h : b (axisVec 0) = 0 := bRadial_zero
-  rwa [axisVec_eq, zero_smul] at h
-
-/-- `c₁ a(0) = 1`, from `f(0) = 1` and `b(0) = 0`. -/
+/-- `c₁ a(0) = 1`, from `f + 𝓕f = 2c₁ a` at `0` and `f(0) = 𝓕f(0) = 1`. -/
 theorem c1_a_origin : (-((Real.pi : ℂ) * Complex.I) / (113218560 : ℂ)) * a 0 = 1 := by
-  have h := f_zero
-  simp only [f, sub_apply, smul_apply, smul_eq_mul, b_origin, mul_zero, sub_zero] at h
-  exact h
+  have h := two_c1_a 0
+  rw [f_zero, fhat_zero] at h
+  linear_combination h / 2
 
 /-- `f′(2) = c₁ a′(2) − c₂ b′(2)`. -/
 theorem fRadial_deriv_split : deriv fRadial 2 = (-((Real.pi : ℂ) * Complex.I) / (113218560 : ℂ)) * deriv aRadial 2 -
@@ -402,27 +403,56 @@ elab "#assert_not_uses " thm:ident " [" bad:ident,* "]" : command => do
 #guard_msgs in
 #assert_not_uses kissing_from_slope [SPPort.SpherePacking.Dim24.fRadial_hasDerivAt_two]
 
--- a's identity, the double zero of `𝓕f` at `2` and the `τ(2)` relation use no zero of `a` or `b` computed from the modular
--- forms: the zeros come from the kissing law (`leech_vanish`, `leech_euler_vanish`, `leech_shell_exists`).
+-- a's identity, the double zero of `𝓕f` at `2` and the `τ(2)` relation use none of the port's zero lemmas for `a` and `b`,
+-- wrappers or profile-level: the zeros come from the kissing law (`leech_vanish`, `leech_euler_vanish`,
+-- `leech_shell_exists`).
 #assert_not_uses a_dilation_charge [SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul,
   SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul,
   SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt,
-  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt]
+  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt,
+  SPPort.SpherePacking.Dim24.ZerosAux.aProfile_four, SPPort.SpherePacking.Dim24.aProfile_four,
+  SPPort.SpherePacking.Dim24.aRadial_two, SPPort.SpherePacking.Dim24.bRadial_two,
+  SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_two, SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_four,
+  SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_eq_zero_of,
+  SPPort.SpherePacking.Dim24.ZerosAuxB.bProfile_two_mul_nat,
+  SPPort.SpherePacking.Dim24.ZerosAux.aProfile_hasDerivAt_zero_two_mul_nat_of_two_lt,
+  SPPort.SpherePacking.Dim24.ZerosAuxB.bProfile_hasDerivAt_zero_two_mul_nat_of_two_lt]
 
 #assert_not_uses aRadial_slope [SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul,
   SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul,
   SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt,
-  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt]
+  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt,
+  SPPort.SpherePacking.Dim24.ZerosAux.aProfile_four, SPPort.SpherePacking.Dim24.aProfile_four,
+  SPPort.SpherePacking.Dim24.aRadial_two, SPPort.SpherePacking.Dim24.bRadial_two,
+  SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_two, SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_four,
+  SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_eq_zero_of,
+  SPPort.SpherePacking.Dim24.ZerosAuxB.bProfile_two_mul_nat,
+  SPPort.SpherePacking.Dim24.ZerosAux.aProfile_hasDerivAt_zero_two_mul_nat_of_two_lt,
+  SPPort.SpherePacking.Dim24.ZerosAuxB.bProfile_hasDerivAt_zero_two_mul_nat_of_two_lt]
 
 #assert_not_uses fhatRadial_deriv_two [SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul,
   SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul,
   SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt,
-  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt]
+  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt,
+  SPPort.SpherePacking.Dim24.ZerosAux.aProfile_four, SPPort.SpherePacking.Dim24.aProfile_four,
+  SPPort.SpherePacking.Dim24.aRadial_two, SPPort.SpherePacking.Dim24.bRadial_two,
+  SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_two, SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_four,
+  SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_eq_zero_of,
+  SPPort.SpherePacking.Dim24.ZerosAuxB.bProfile_two_mul_nat,
+  SPPort.SpherePacking.Dim24.ZerosAux.aProfile_hasDerivAt_zero_two_mul_nat_of_two_lt,
+  SPPort.SpherePacking.Dim24.ZerosAuxB.bProfile_hasDerivAt_zero_two_mul_nat_of_two_lt]
 
 #assert_not_uses tau_two_relation_of [SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul,
   SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul,
   SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt,
-  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt]
+  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt,
+  SPPort.SpherePacking.Dim24.ZerosAux.aProfile_four, SPPort.SpherePacking.Dim24.aProfile_four,
+  SPPort.SpherePacking.Dim24.aRadial_two, SPPort.SpherePacking.Dim24.bRadial_two,
+  SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_two, SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_four,
+  SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_eq_zero_of,
+  SPPort.SpherePacking.Dim24.ZerosAuxB.bProfile_two_mul_nat,
+  SPPort.SpherePacking.Dim24.ZerosAux.aProfile_hasDerivAt_zero_two_mul_nat_of_two_lt,
+  SPPort.SpherePacking.Dim24.ZerosAuxB.bProfile_hasDerivAt_zero_two_mul_nat_of_two_lt]
 
 -- The Leech instance of the kissing law (`leech_euler`, `KissingLaw.lean`) uses no zero of `f`, `𝓕f`, `a` or `b`, single
 -- or double, and not Math Inc's slopes at `2`: `kissing_law` derives the zeros from the signs and tightness.
@@ -431,6 +461,13 @@ elab "#assert_not_uses " thm:ident " [" bad:ident,* "]" : command => do
   SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul, SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul,
   SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt,
   SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt,
-  SPPort.SpherePacking.Dim24.fRadial_hasDerivAt_two, SPPort.SpherePacking.Dim24.fhatRadial_hasDerivAt_two]
+  SPPort.SpherePacking.Dim24.fRadial_hasDerivAt_two, SPPort.SpherePacking.Dim24.fhatRadial_hasDerivAt_two,
+  SPPort.SpherePacking.Dim24.ZerosAux.aProfile_four, SPPort.SpherePacking.Dim24.aProfile_four,
+  SPPort.SpherePacking.Dim24.aRadial_two, SPPort.SpherePacking.Dim24.bRadial_two,
+  SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_two, SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_four,
+  SPPort.SpherePacking.Dim24.SpecialValuesAux.bProfile_eq_zero_of,
+  SPPort.SpherePacking.Dim24.ZerosAuxB.bProfile_two_mul_nat,
+  SPPort.SpherePacking.Dim24.ZerosAux.aProfile_hasDerivAt_zero_two_mul_nat_of_two_lt,
+  SPPort.SpherePacking.Dim24.ZerosAuxB.bProfile_hasDerivAt_zero_two_mul_nat_of_two_lt]
 
 end RH.KissingSlope
