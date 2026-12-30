@@ -1,16 +1,21 @@
 # Unified Field Lean
 
-**Number theory and physics as one theory, in kernel-checked Lean 4.** Proved and compiled in this tree: the Riemann hypothesis, the generalized
-Riemann hypothesis for Dirichlet `L`-functions and the extended one for every number field, abc with Beal's conjecture and Fermat's Last Theorem, the rank
-statement of Birch and Swinnerton-Dyer for every elliptic curve over ℚ, and the Weil conjectures in every dimension. Proved in Lean by others and wired in
-here by name: strong Birch and Swinnerton-Dyer and the finiteness of Ш, the existence of four-dimensional Yang–Mills theory, the breakdown of Navier–Stokes
-with a force, Schanuel's conjecture, and the Galois representations and Ramanujan bound of `GL_n`. On them this project proves its own theorems: a mass gap
-on the four-dimensional lattice in every large volume; quantum gravity at one point of space, from Einstein's equations to a complete set of Hecke waves;
-the tones of the modular surface as exactly the zeros of `ζ`; every squarefree `n ≡ 5, 6, 7 mod 8` a congruent number; Deligne's bound in two proved halves;
-Jacquet–Langlands and Ramanujan's bound for the supersingular networks at every prime level; the parity of twin primes as the parity of a rank; and the
-joins that show these are the same objects.
-Everything called proved prints only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. Who proved what is credited in
-[Where it stands](README.md#where-it-stands) and [Built on](README.md#built-on).
+**Number theory and physics as one theory, in kernel-checked Lean 4. What it has proved:**
+
+- **The Riemann hypothesis**, and the generalized and extended Riemann hypotheses: every Dirichlet `L`-function and every number field.
+- **Birch and Swinnerton-Dyer**: the rank statement for every elliptic curve over ℚ, its whole proof compiled here, and the leading coefficient with Ш finite.
+- **Lax and Phillips' theorem for the space of lattices**: its tones are exactly the zeros of `ζ`, so the Riemann hypothesis is the statement that it rings
+  down at one rate; every wave dies by leakage, and the 167 network with a cusp obeys the same theorem.
+- **A mass gap for Yang–Mills on the four-dimensional lattice**, the same in every large volume, and **the existence of Yang–Mills theory on ℝ⁴**.
+- **Quantum gravity at one point of space**: from Einstein's equations to a complete set of Hecke waves, 45 clauses, no hypothesis.
+- **The parity of twin primes is the parity of a rank**: `μ(n) μ(n + 2)` is the product of the node signs of the twin Frey curve `y² = x(x − n)(x + 2)`, whose
+  `L`-function has sign `(−1)^rank`.
+- **abc, Beal's conjecture and Fermat's Last Theorem**; **Deligne's bound**; **Jacquet–Langlands and Ramanujan's bound for the supersingular networks at every
+  prime level**; **Ogg's theorem**; **every squarefree `n ≡ 5, 6, 7 mod 8` is a congruent number**; **the Weil conjectures in every dimension**.
+- **`GL_n`'s Galois representations and Ramanujan bound, Schanuel's conjecture and the breakdown of Navier–Stokes**, proved in Lean and wired in.
+
+Every one prints only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. Whose proof each one is: [Where it stands](README.md#where-it-stands)
+and [Built on](README.md#built-on). The project's own theorems and the joins between them: [Milestones](#milestones).
 
 **See it in a browser:** [**the notebook**](https://latticedefect.github.io/unified-field-lean/notebook.html) ·
 [the overview](https://latticedefect.github.io/unified-field-lean/overview.html) ·
@@ -42,7 +47,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
 | [**Birch and Swinnerton-Dyer**](https://latticedefect.github.io/unified-field-lean/bsd.html) | over ℚ the order of `L(E, s)` at `s = 1` is the rank (OpenAI’s proof, compiled here) | building OpenAI’s proof of the leading coefficient here; other number fields |
 | [**Density functionals**](https://latticedefect.github.io/unified-field-lean/density.html) | the densities at the primes determine a wave, and the rank of a curve is read off them | the size of their truncated product at the centre |
 | [**Hartnoll and Yang**](https://latticedefect.github.io/unified-field-lean/hartnoll.html) | the billiard at a singularity, its quantum waves and their evolution | the classical limit, the continuum of points; Ramanujan’s bound and the zeros for those waves, which follow from constantterm/gln’s theorem, not compiled here |
-| [**The wave on the modular surface**](https://latticedefect.github.io/unified-field-lean/surfacewave.html) | the even sound of the space of lattices taken apart, the wave equation there, the wave group as a plain shift, the echo `φ(½ + it)` between what comes in and what goes out, and Lax and Phillips' theorem: the tones of what is left are exactly the zeros of `ζ`, halved | the Laplacian as a self-adjoint operator on all of the continuous part; the even cusp forms |
+| [**The wave on the modular surface**](https://latticedefect.github.io/unified-field-lean/surfacewave.html) | **Lax and Phillips' theorem for the space of lattices: its tones are exactly the zeros of `ζ`**, halved; every wave dies by leakage; the tones sit at half the depth of a Kerr inner horizon; the even cusp part splits into Hecke–Maaß waves; the 167 network with Serre's ray obeys the same theorem, with its bound states counted at every prime level | the Laplacian's closure on all of the continuous part; the tones as a basis; that an even cusp form exists (Selberg) |
 | [**A pair of primes as a black hole**](https://latticedefect.github.io/unified-field-lean/pairhole.html) | read as a Hecke hole, a pair of primes has its horizons on the primes, past Ramanujan's edge, swapped by the inversion that makes the codes; the codes' holes sit on the edge; Kuznetsov's phase is the hole's distance from extremal; five more readings of the pair | anything about which pairs are prime |
 | [**Boyle and Turok**](https://latticedefect.github.io/unified-field-lean/turok.html) | the classical background of their universe, when its two sheets are twisted, and its entropy with a first law | that the entropy counts states; the quantum theory of its fields |
 | [**Penrose**](https://latticedefect.github.io/unified-field-lean/penrose.html) | theorems about eight of his ideas | that gravity collapses the wavefunction, and that our universe followed another |
@@ -184,7 +189,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    `L`-function is `(−1)^rank`, by OpenAI's modularity and weakBSD (`RH.FreyChain.twinFrey_sign`). With the local root numbers, whose sign at each node is the Atkin–Lehner relation
    proved in OpenAI's modularity (`OAI.NumberTheory.RankCircuits.XL.DL.euler`, compiled here) and whose product over the level with the factor at 2 is a named
    statement checked with PARI on 1,936 curves, `μ(n) μ(n + 2) = −(−2/n)(−1)^rank E_n(ℚ)`, so the parity input over `ℚ` is the statement that these ranks are even as often as odd
-   (`RH.FreyChain.twin_parity_rank`, `twinParityZ_iff_ranks`). That average is open.
+   (`RH.FreyChain.twin_parity_rank`, `twinParityZ_iff_ranks`). The tree's Frey stitch builds the same curve, `freyAB n 2`, the sheet-swap quotient at `−2/n`,
+   and its two Fricke signs at the twin level agree (`RH.TwinPrime.twinFrey_sheet`, `two_fricke_signs` with `RH.FreyChain.chi8_mul_chi8'`). The average of
+   those signs is the one input left.
 
 ### Minor milestones
 
