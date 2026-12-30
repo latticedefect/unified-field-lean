@@ -72,3 +72,17 @@ Odd waves (the table's), plain count, `κ = 3`:
 - Twins alone by the clock turn: `χ² = 2.0` on 13 bins (harmonic alone `17.1`: at `0.5–0.75` the plain count gives `−0.095` against `−0.097`, harmonic `−0.060`).
 
 Even waves: the twins agree (`−0.0539 ± 0.0048` against `−0.0555`, `χ² = 7.9` on 13 bins at `κ = 3`) and so do the large turns in the harmonic count (`+0.0474` against `+0.0428` at `2–3`), but the pooled small turns do not converge (`κ = 2` and `3` differ) and the plain count with the Eisenstein term is unstable (`χ²` 105.6 to 5207). In the even sector the clipped tail, `S(1, M; c) + S(1, −M; c)`, meets the continuous spectrum at `r = t`; it and the Eisenstein term have to be regularised together. Not done.
+
+## The even sector closed: one window for the tail and the Eisenstein term, tilted by the diagonal's density
+
+Tom: "Close the even sector", "Regularise the even tail and the Eisenstein term together with a smooth window"; "prove the r-tilt in lean". `uv run --with scipy --with numpy --with mpmath python -I evenwindow.py maass_odd.json maass_even.json 1 1.5,3` (about 18 minutes); outputs `results_evenwindow.txt` (untilted kernels) and `results_evenwindow_tilt.txt` (kernels over the window tilted by `r`). Lean for the windows: `Vendor/Whole/Dec30/WindowAverage/` (joins 422 to 427).
+
+- Kuznetsov with a Gaussian window of width `H` about each wave's `t`. Each Kloosterman term is averaged exactly enough to keep its turning point: J by its curved Liouville–Green phase (`window_curved_phase`), K by the Airy window `E[Ai(α + sZ)] = exp(s⁶/12 + αs²/2) Ai(α + s⁴/4)` (`AiryGaussianWindow`); against numerical window averages within 0.003 (odd) and 0.005 (even, sums to `8c*`). A first-order damping `exp(−H²ψ′²/2)` failed its control (odd `χ²` 86 to 295).
+- The Eisenstein term `(2π/t)⟨τ_ir(p)τ_ir(q)/|ζ(1 + 2ir)|²⟩` over the same window (its fast part is damped by `e^{−H² log²(pq)/2}`); each sector divided by its own total weight `1 + Kl_H(1) [− (2π/t)⟨|ζ|⁻²⟩]`. The constant is checked on the data: the even/odd ratio of the harmonic weights `1/L(1, sym² u)` is `1 − (2π/t)⟨|ζ(1 + 2it)|⁻²⟩` (0.567 against 0.581 on `t ∈ [20, 30)`, 0.738 against 0.744 on `[30, 45)`, 0.930 against 0.932 on `[125, 150)`).
+- Compared like with like: the measured link weighted by `1/L(1, sym² u)` (Euler product over `p ≤ 1000`), and smoothed by the same window.
+- The kernels are averaged over the window tilted by `r` (the diagonal's density), centre `t + H²/t` (`tilt_centre`, `tilt_first_order`); the diagonal and the Eisenstein term are not tilted.
+
+Results at `H = 3` (at `H = 1.5` the even sector's weight falls to 0.07 at its first wave, `t = 13.78`, and the ratio is ill-conditioned):
+- Odd (control): smoothed `χ² = 0.8` on 13 bins; weighted raw `2.2`; twins `0.2`.
+- Even, untilted kernels: smoothed `χ² = 30.0` on 13 bins, twins `1.3`; the four smallest-turn bins missed (below a quarter turn `−0.136 ± 0.017` against `−0.075`).
+- **Even, tilted kernels: smoothed `χ² = 13.4` on 13 bins, twins `0.8`**; below a quarter turn `−0.136 ± 0.017` against `−0.092`, at `0.25–0.5` `−0.113 ± 0.008` against `−0.098`, at `1–1.5` `−0.034` against `−0.033`; from turn 1.5 on every bin within about one standard error.
