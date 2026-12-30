@@ -11957,3 +11957,26 @@ at the rate `restPrice l + ε` on tiles of side `5l` (`rest_area`), since `TileB
 walls `d` places off cost about `e^{−2πd/l}`. The pull is the rigidity of the twisted sheet, and it is what makes the one-handed clog an object of
 size `l`: it cannot spread, because the sheet pulls every departure back at the rate `π/l`, and it cannot shrink, because the flux through the
 sheet is half a turn spread over its `l²` sites.
+
+## 391. Do the masses tip the two sides? In the universe yes, in light's strength at the cut no, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes. No value of `α` is derived.* Tom: "Mass", "Test whether the masses tip the two sides, since every charged mass is already in α"; "should also use the sheet swap". Lean: `Vendor/Whole/Dec29/SpinSlip/MassTip.lean` and `MassAeon.lean`, `RH.SpinSlip`, 18 theorems, standard axioms. It goes on from join 389.
+
+**What was there**, used by name. `RH.AeonCurve.dust_iff`: rest mass breaks the crossover to the next aeon. The sheet swap, `einstein_neg_iff`, `epochPoint_sheet`. `restShift`, `mass_counts`; `held`, `need_finite`; `cost_legs`.
+
+**1. The swaps of the universe.** With rest mass `μ` the right side of Friedmann's equation is `a⁴ − K a² + μ a + 1`.
+- **`sheet_turns_mass`**: the sheet swap `a ↦ −a` takes `μ` to `−μ`. `crossover_moves_mass`: `a ↦ 1/a` takes `μ a` to `μ a³`. **`mass_breaks_swaps`**: all three swaps, with `−1/a` from `dust_iff`, hold exactly for `μ = 0`.
+- **`sea_blind`**: light's sea sees `m²`, so the other sheet has the same `α`.
+
+**2. Light at the cut.**
+- **`mass_legs`**, **`mass_fades`**: shrunk by `s` a mass costs `s^(pull − 2)`; beside the field it goes as `s⁻²`.
+- **`rate_forgets`**, **`rest_limit`**, **`top_blind`**: the one strength that neither breaks nor dies goes to the seas' last rate over the last pull, `(2/3π) Σ w / f`. No mass is in it.
+
+**3. A second pair of sides**: what `1/α` has without the seas, and what the seas add.
+- **`mass_balance`**, **`balanced_ratio`**: with one mass for all the seas the two are alike exactly for `m = M e^(−1/f)`, and then the first pair stands as `N log(M/m) − 1`. **`any_ratio`**: each ratio has one mass.
+
+**In numbers, outside Lean, and why the near hit is not a result.** `203` to one needs `m = 0.86 MeV`; the electron's `0.511` gives `205`. But (a) it asks that all the seas go down to the electron's mass; with the particles' own masses the parts of hypercharge are `55.5` and `47.9`, and the ratio would be `175`; (b) the mass found is `0.034 MeV` with the reduced Planck mass and `1.3 MeV` with two loops; (c) for light itself the parts are `105` and `32`; (d) nothing here says that the two parts should be alike.
+
+**What it teaches.** The masses are what makes `137` out of the number at the cut, and not what makes that number. What tips the sides at the short end is a count or a pull, not a mass.
+
+**Triviality.** The swaps are one polynomial. `top_blind` is l'Hôpital's rule on the solution of `GravityPull.lean`.

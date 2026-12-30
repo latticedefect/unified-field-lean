@@ -7471,3 +7471,9 @@ place the price falls to the far price `farPrice l`, at most `restPrice l < 461`
 **What it says.** With the walls a fixed `5l` apart the price does not tend to `π²` but to a hair above it: a one-handed field reaches rest only
 in the limit, as `one_value`'s start does. `π²` is the far price's limit, open in both halves: the closed lower bound on the tile's shape, and the
 one-handed field at rest, the instanton on `T² × R²`. The rate `π/l` and the price `π²` come from the same half turn of the centre.
+
+### 10.372 The 29th: mass tips the sheets and not light
+
+Tom: "Test whether the masses tip the two sides"; "should also use the sheet swap". Join 391, `RH.SpinSlip.MassTip`, `MassAeon`, 18 theorems, standard axioms. The tree had it that rest mass breaks the crossover between aeons (`dust_iff`). The sheet swap turns the mass into its negative, so in the universe the two sides are alike only without mass (`mass_breaks_swaps`). Light does not see that sign (`sea_blind`), and at short distances it does not see the mass (`top_blind`): the strength there has the number of charged seas in it and the pull, and no mass.
+
+**What it says.** Two sides made unequal by mass is right for the universe and wrong for `α` at the cut. If the part of `1/α` without the seas and the seas' part were alike, `203` to one would ask for a mass of `0.86 MeV`, near the electron's; that moves between `0.03` and `1.3 MeV` with the conventions, and fails with the particles' own masses, so it is noted and not claimed.
