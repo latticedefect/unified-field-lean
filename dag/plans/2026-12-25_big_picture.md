@@ -8188,14 +8188,6 @@ Tom: "we have wilon everyehre", "are you not seeing how to bring this together i
 
 **What it teaches.** Light is massless because a Wilson term only sees differences. The Riemann hypothesis at 2 is a statement about time: before the flow all waves but light shrink alike, or grow alike. And the audit of 2 October is right that the golden pair is not the electron: at 197 there is a line and not a plane (`no_golden_at_197`), with the bare mass 5, the number of points of its curve over the field with two elements (`electron_points`).
 
-### 10.468 The 30th: the flow stays reflection positive
-
-Tom: "Build it". Join 499 (`RH.MKSpectral`, 15 theorems, standard axioms).
-
-**What it says.** Every Migdal–Kadanoff iterate of Wilson's weight has a box with the full spectral structure (`box_mkIter`, `twoWay_mkIter`), and at fixed spatial sides its purity only rises with the period (`purity_mkIter_mono`).
-
-**What it teaches.** Time never makes a box impure; only space does. What is left for the weak-coupling step is a comparison across the step, which positivity alone cannot give (`known_not_enough`).
-
 ### 10.467 The 30th: what the golden zeta series tells us
 
 Tom: "update the viewer and notebook with the golden zeta series". No new Lean: this reads joins 468, 473, 484, 488, 491 and 493 together. On the E₈ page, a new section "The golden zeta series", with the first ideals and the partial sums worked out in the page and checked against the proved limit.
@@ -8211,6 +8203,14 @@ Tom: "update the viewer and notebook with the golden zeta series". No new Lean: 
 **The numbers.** `0.4999937` (the residue), `0.2499968` (the density), `29.99962` (the icosians per `X²`). They are near ½, ¼ and 30 and not equal to them (`π⁴ log φ = 46.8744`, against `375/8 = 46.875`), and they are recorded as values, not identities.
 
 **What it says for the picture.** The golden window's counts are set by three constants of `ℚ(√5)`: the regulator `log φ`, the discriminant 5 and the pentagon's `L(2, χ₅)`. Every shell, every ideal and every partial sum is fixed by them, and no cusp form (the "matter" of section 10.436) enters at level one. In the usual reading of an explicit formula, the fluctuations around `0.2499968 X²` come from the zeros of `ζ` and `L(·, χ₅)`, which the tree puts on their critical lines (`RH.Golden.goldenRH`); at `s = 1` the pole of `ζ_K(s)` meets the zero of `ζ_K(s − 1)` (`ζ_K(0) = 0`, classical and not in Lean), so no term in `X` appears. No error term is proved here; it is the next statement.
+
+### 10.468 The 30th: the flow stays reflection positive
+
+Tom: "Build it". Join 499 (`RH.MKSpectral`, 15 theorems, standard axioms).
+
+**What it says.** Every Migdal–Kadanoff iterate of Wilson's weight has a box with the full spectral structure (`box_mkIter`, `twoWay_mkIter`), and at fixed spatial sides its purity only rises with the period (`purity_mkIter_mono`).
+
+**What it teaches.** Time never makes a box impure; only space does. What is left for the weak-coupling step is a comparison across the step, which positivity alone cannot give (`known_not_enough`).
 
 ### 10.469 The 30th: the shells wired to Lucas, the 167 golden pair and Serre's law
 
