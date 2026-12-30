@@ -1,0 +1,31 @@
+import Vendor.Whole.Dec29.SymPower.Joins
+
+#print axioms RH.SymPower.symPow
+#print axioms RH.SymPower.symPow_map
+#print axioms RH.SymPower.symPow_apply_eq_coeff
+#print axioms RH.SymPower.symPowGL
+#print axioms RH.SymPower.continuous_symPow
+#print axioms RH.SymPower.continuous_symPowGL
+#print axioms RH.SymPower.symTraceR_add_mul
+#print axioms RH.SymPower.exists_triangular
+#print axioms RH.SymPower.charpoly_smul_symPow_of_roots
+#print axioms RH.SymPower.trace_symPow_of_roots
+#print axioms RH.SymPower.trace_symPow
+#print axioms RH.SymPower.trace_symPowGL
+#print axioms RH.SymPower.charpoly_symPow
+#print axioms RH.SymPower.charpoly_twist
+#print axioms RH.SymPower.trace_twist
+#print axioms RH.SymPower.trace_symPow_ten_fib
+#print axioms RH.SymPower.twistSymPowGL
+#print axioms RH.SymPower.coe_twistSymPowGL_field
+#print axioms RH.SymPower.trace_twistSymPowGL
+#print axioms RH.SymPower.charpoly_twistSymPowGL
+#print axioms RH.SymPower.continuous_twistSymPowGL
+#print axioms RH.SymPower.symTraceR_intCast
+#print axioms RH.SymPower.trace_symPow_int
+#print axioms RH.SymPower.toMatrix_actLT
+#print axioms RH.SymPower.actLT_mul_all
+#print axioms RH.SymPower.trace_actLT_all
+#print axioms RH.SymPower.continuous_sym10Weight0
+#print axioms RH.SymPower.charpoly_sym10Weight0
+#print axioms RH.SymPower.trace_sym10Weight0
