@@ -1434,6 +1434,34 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
       pressure supercooled (`supercooled_negative`); the `T⁻²` tail in every `d` (`anomaly_tail`) with coefficient `(2(d − 1)/d)^{d−2}` of the latent
       heat, `9/4` at `d = 4` (`tail_over_latent`); the peak `81/16384` exactly at `ρ² = 3/2` (`peak_ads5`), at `T/T_c = 8/(3√6)`
       (`peak_temperature_ads5`), height `2187/2048` of the latent heat (`peak_over_latent_ads5`).
+  - TEST (numbers, not Lean; Tom: "run the running horizon test"): **a fitted confining horizon matches the lattice; it is not the Yang–Mills running (FIX below).** The
+    Einstein–dilaton black holes of improved holographic Yang–Mills (Gürsoy, Kiritsis, Mazzanti, Nitti, 0903.2859: `V(λ) = 12{1 + V₀λ +
+    V₁λ^{4/3}[log(1 + V₂λ^{4/3} + V₃λ²)]^{1/2}}`, `V₀ = 8β₀/9`, `V₂` from `β₁/β₀² = 51/121`, their fit `V₁ = 14`, `V₃ = 170`), solved here in their
+    scalar variables `X = Φ′/3A′`, `Y = f′/4fA′` (eqs. A.11–A.12, rederived) from each horizon to `λ₀ = 0.01` (converged against `0.008`); `T`, `s` from
+    `∫dΦ/3X`, `∫X dΦ`; `F = ∫ s dT` from the small holes. Boundary flat: the scale comes from the running, not from a sphere. Against the same
+    large-`N` data, in units of each side's latent heat: `L/(N²T_c⁴) = 0.338` (lattice `0.344`); `T²` tail `1.21` (lattice `1.13 [0.92, 1.40]`, fixed-`q`
+    AdS₅ `9/4`); peak at `1.03 T_c` (lattice `1.01`, AdS₅ `1.089`); peak height `1.02` (lattice `0.94`); `c_s² = 0.20, 0.29, 0.32` at `1.1, 1.5, 3 T_c`
+    (lattice `0.22, 0.28, 0.32`); `ε/3p = 1.078` at `3T_c` (lattice `1.086`). Scan of the fitted pair, `V₁ ∈ {7, 14, 28}`, `V₃ ∈ {50, 170, 500}`: the tail
+    stays in `[1.00, 1.38]` in all nine; the curves depend almost only on the latent heat (`(14, 170)` and `(28, 500)` agree to three digits), so given
+    `L` the rest follows.
+  - FIX (same day): **that coupling does not run like Yang–Mills.** `V₂ = 5.3·10⁻⁹`, so inside the logarithm `V₃λ²` beats `V₂λ^{4/3}` for every
+    `λ ≳ 10⁻¹⁶`: the two-loop coefficient is reproduced only below that. Above `λ ≈ 2·10⁻³` the term `V₁√V₃ λ^{7/3}` exceeds the one-loop `V₀λ` (tenfold at
+    `λ = 0.01`); below it the one-loop term leads, so the caveat first written here named the wrong loop. The model's β-function `3λX₀` is `23, 94, 249,
+    116, 35, 11` times the two-loop one at `λ = 0.01, 0.03, 0.1, 0.3, 1, 3`. What matches the lattice is a confining dilaton potential whose two
+    parameters GKMN fitted to lattice data, and once the latent heat is given the rest follows: the test checks the solver and the universality of such
+    potentials, it tests no statement of ours, and no arithmetic enters it. The tree's own running is `YangMills.RicciFlow.hatBeta_coarse` (one block
+    step toward the coarse lattice is the Ricci flow of the group for the time `11/(12π²)·log b`) and `RH.YmChainJoins.drop_lt_running`,
+    `blocked_length_unbounded` (a Migdal–Kadanoff step of scale two drops `C/32`, below the running's `11C log 2/(24π²)`, ratio `0.971`, so the blocked
+    length outgrows every physical length). `RH.ThesisCh9.blocked_root_two` asks a block `b > log(3/(2√2))/δ` with `δ` the gap in lattice units; that
+    block is a bounded physical time `b·a` exactly when `δ/a` stays above a positive number, which is link 5 again. The running is the open input of the
+    gap, not a correction to the thermal factor 2.
+  - PROVED (Lean, Tom: "Join Blocked to the running"; join 507, `Vendor/Whole/Dec30/ThesisCh9/BlockedRunning.lean`, 9 theorems, standard
+    axioms): **the root at `q = 2` in physical units.** A block of physical time `b a > log cosh(½ log 2)/m` is a strict root at `q = 2`
+    (`RH.ThesisCh9.rootTwo_of_time`), and the root time is bounded exactly when the physical gap is (`rootTime_bounded_iff`). Under the exact
+    running, the Ricci flow of `S³` (`flow_block`: the same clock as ym_gap's `hatBeta_coarse`), the block from any `β` to `11/25` has one
+    physical size (`running_block_fixed`) and lands on the proved root (`ricci_root_two`); the Migdal–Kadanoff block, `3%` more doublings,
+    outgrows every physical length (`mk_block_unbounded`, `running_fewer_doublings`). Link 5 has not moved: all three put the open input at the
+    way back from `11/25` at the running's rate (`RH.WeakCoupling.OneStepAbove`).
 - **The five proved results in the proofs** (Tom: "where not using hodge, beal, bsd, or naviar stokes, poincelari enough in the proof's", "they are all
   proved", "if we don't have the full port just name and cite from the proof and see if it solves"; join 469, `Vendor/Whole/Dec30/FiveProved/`,
   16 theorems, standard axioms).

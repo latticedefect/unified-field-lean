@@ -6,6 +6,7 @@ import Vendor.Whole.Dec30.ThesisCh9.Checks
 import Vendor.Whole.Dec30.ThesisCh9.Joint
 import Vendor.Whole.Dec30.ThesisCh9.Blocked
 import Vendor.Whole.Dec30.ThesisCh9.AdsThermal
+import Vendor.Whole.Dec30.ThesisCh9.BlockedRunning
 
 #print axioms RH.ThesisCh9.moments_supersingular
 #print axioms RH.ThesisCh9.gap_ge
@@ -61,3 +62,12 @@ import Vendor.Whole.Dec30.ThesisCh9.AdsThermal
 #print axioms RH.ThesisCh9.peak_temperature_ads5
 #print axioms RH.ThesisCh9.peak_over_latent_ads5
 #print axioms RH.ThesisCh9.ads5_thermal
+#print axioms RH.ThesisCh9.threshold_pos
+#print axioms RH.ThesisCh9.threshold_eq_logCosh
+#print axioms RH.ThesisCh9.rootTwo_of_time
+#print axioms RH.ThesisCh9.rootTime_bounded_iff
+#print axioms RH.ThesisCh9.flow_block
+#print axioms RH.ThesisCh9.running_block_fixed
+#print axioms RH.ThesisCh9.ricci_root_two
+#print axioms RH.ThesisCh9.mk_block_unbounded
+#print axioms RH.ThesisCh9.running_fewer_doublings
