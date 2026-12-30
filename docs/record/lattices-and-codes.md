@@ -429,6 +429,30 @@ under Ramanujan's bound with `1, 41, 7, 197` closed walks (`mass_modes`, `mass_t
 vacuum `0.0041667` (`shares`). To meet the measured value with the photon and the `1/240` kept, the mass modes' share would
 have to be `3.35·10⁻⁵` smaller, on `99.64 %` to `99.66 %` of the time (`measured_needs`); nothing derives that factor.
 
+## The golden ladder: every Fibonacci shell of `E₈`, and the counts at 19 and 29
+
+The golden window reads every shell of `E₈` by one rule. A vector of norm `2n` has squared length less than `1/φ` in the space across
+exactly when its squared length here is `n + ⌊nφ⌋ φ` (`RH.GoldenLadder.window_shell`; at 55 alone this was `window_fifty_five`). At the
+Fibonacci shells `n = F(2m)` that length is `φ^(2m+1) − φ` for every `m` (`ladder_length`, `window_rung`). Up to a unit it is the
+Lucas number `L_m` on the odd rungs and `(2 + φ) F_m` on the even ones (`ladder_length_odd`, `ladder_length_even'`), so counting the
+shell is counting the icosians of one norm (`scale_count`, `rung_count_odd`, `rung_count_even`).
+
+The count at 11 is now one case of a theorem for every rational prime `p` that splits in `ℤ[φ]`, `p = q_A q_B`. Given the finite data at
+`p` (two lists of steps that cover the null lines modulo their prime, with no two of one kind agreeing there), every icosian of
+squared length `p` is a step of each kind times a unit, in one way only, and there are `120 · |S_A| · |S_B|` of them
+(`RH.GoldenLadder.SplitPrime.norm_split`, `point_inj`, `norm_ncard`). Modulo either prime the icosians are quaternions over `ZMod p`,
+and a step of the other kind has a unit norm there, so it cancels (`dies_cancel`). The null cover is checked on three charts, so
+`p³ + p² + p` cases (`null_of_chart`). At 29 the steps are `2 + φu` and `2 + φ⁻¹u` for the thirty half-turns `u`. At 19 they are
+`2 + φ⁻¹u` and `2 + φv`, for the twenty third-turns of each sense. The kernel checks every case (`split29`, `split19`).
+
+So there are `120 · 30 · 30` icosians of squared length 29 and `120 · 20 · 20` of squared length 19 (`norm_twentynine_ncard`,
+`norm_nineteen_ncard`). Shell 377 of `E₈` in the window, the seventh rung (`377 = F(14)`, `L_7 = 29`), has `120 · 30 · 30` points
+(`shell_377`), as shell 55 has `120 · 12 · 12`. The two kinds of step are the turns of the icosahedron: about its 12 vertices at 11
+(fifth-turns), its 20 faces at 19 (third-turns) and its 30 edges at 29 (half-turns). That the 120 units move each kind as one orbit,
+with 5, 3 and 2 rotations fixing a step, was computed, not proved here. The count `(p + 1)²` needs no twin: it holds at 19, where 21
+is not prime, as at the lower twins 11 and 29 (joins record 420). `golden_ladder` states the lengths at every rung, the counts at 11,
+19 and 29, and the shells 55 and 377 together. Lean: [GoldenLadder](../../Vendor/Whole/Dec30/GoldenLadder/).
+
 ## A regular pentagon in four connected congruent parts, and the five-fold gap
 
 A regular pentagon can be cut into four congruent connected parts, each a finite union of convex polygons: one part, the same turned by 144°, reflected, and

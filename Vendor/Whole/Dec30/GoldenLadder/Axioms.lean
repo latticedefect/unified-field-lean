@@ -1,0 +1,29 @@
+import Vendor.Whole.Dec30.GoldenLadder.Counts
+
+#print axioms RH.GoldenLadder.ladder_length
+#print axioms RH.GoldenLadder.ladder_length_odd
+#print axioms RH.GoldenLadder.ladder_length_even
+#print axioms RH.GoldenLadder.ladder_length_even'
+#print axioms RH.GoldenLadder.window_shell
+#print axioms RH.GoldenLadder.window_rung
+#print axioms RH.GoldenLadder.scale_count
+#print axioms RH.GoldenLadder.rung_count_odd
+#print axioms RH.GoldenLadder.rung_count_even
+#print axioms RH.GoldenLadder.null_of_chart
+#print axioms RH.GoldenLadder.dies_cancel
+#print axioms RH.GoldenLadder.factorP
+#print axioms RH.GoldenLadder.SplitPrime.norm_split
+#print axioms RH.GoldenLadder.SplitPrime.point_inj
+#print axioms RH.GoldenLadder.SplitPrime.norm_ncard
+#print axioms RH.GoldenLadder.split29
+#print axioms RH.GoldenLadder.split19
+#print axioms RH.GoldenLadder.null29A_one
+#print axioms RH.GoldenLadder.null29B_one
+#print axioms RH.GoldenLadder.apart29A
+#print axioms RH.GoldenLadder.null19A_one
+#print axioms RH.GoldenLadder.null19B_one
+#print axioms RH.GoldenLadder.apart19A
+#print axioms RH.GoldenLadder.norm_twentynine_ncard
+#print axioms RH.GoldenLadder.norm_nineteen_ncard
+#print axioms RH.GoldenLadder.shell_377
+#print axioms RH.GoldenLadder.golden_ladder
