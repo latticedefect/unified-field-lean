@@ -16332,6 +16332,7 @@ import Vendor.Whole.Dec30.OpenEnd.EveryLevel
 import Vendor.Whole.Dec30.OpenEnd.Shells
 import Vendor.Whole.Dec30.OpenEnd.ShellJoins
 import Vendor.Whole.Dec30.OpenEnd.SerreExchange
+import Vendor.Whole.Dec30.OpenEnd.Resonances167
 import Vendor.Whole.Dec30.OpenEnd.Axioms
 import Vendor.Whole.Dec30.FiveProved.SmallBoxEnds
 import Vendor.Whole.Dec30.GoldenLadder.EveryElement

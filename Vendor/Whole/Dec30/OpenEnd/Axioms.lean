@@ -7,6 +7,7 @@ import Vendor.Whole.Dec30.OpenEnd.EveryLevel
 import Vendor.Whole.Dec30.OpenEnd.Shells
 import Vendor.Whole.Dec30.OpenEnd.ShellJoins
 import Vendor.Whole.Dec30.OpenEnd.SerreExchange
+import Vendor.Whole.Dec30.OpenEnd.Resonances167
 
 #print axioms RH.OpenEnd.lead_wave
 #print axioms RH.OpenEnd.P_mulVec
@@ -140,3 +141,25 @@ import Vendor.Whole.Dec30.OpenEnd.SerreExchange
 #print axioms RH.OpenEnd.SerreExchange.term_one
 #print axioms RH.OpenEnd.SerreExchange.term_add_two
 #print axioms RH.OpenEnd.SerreExchange.shells_averaged
+#print axioms RH.OpenEnd.Resonances.add_P_eq_updateRow
+#print axioms RH.OpenEnd.Resonances.det_open_add
+#print axioms RH.OpenEnd.Resonances.open_green
+#print axioms RH.OpenEnd.Resonances.green_diag
+#print axioms RH.OpenEnd.Resonances.diag_entry
+#print axioms RH.OpenEnd.Resonances.green_entry
+#print axioms RH.OpenEnd.Resonances.weights_sum
+#print axioms RH.OpenEnd.Resonances.weights_moments
+#print axioms RH.OpenEnd.Resonances.secular
+#print axioms RH.OpenEnd.Resonances.resonance_secular
+#print axioms RH.OpenEnd.Resonances.green_hecke
+#print axioms RH.OpenEnd.Resonances.green_taylor
+#print axioms RH.OpenEnd.Resonances.Pc_eq
+#print axioms RH.OpenEnd.Resonances.echo_green
+#print axioms RH.OpenEnd.Resonances.brandt_eq
+#print axioms RH.OpenEnd.Resonances.QC_mul_PC
+#print axioms RH.OpenEnd.Resonances.B_diag
+#print axioms RH.OpenEnd.Resonances.weight_eq
+#print axioms RH.OpenEnd.Resonances.weight_nonneg
+#print axioms RH.OpenEnd.Resonances.cusp_ramanujan
+#print axioms RH.OpenEnd.Resonances.leaking167
+#print axioms RH.OpenEnd.Resonances.hecke167
