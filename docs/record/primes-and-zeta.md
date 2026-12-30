@@ -323,6 +323,18 @@ torus (`short_band_two_primes`, `no_common_torus`). Glued with its rotation, a h
 `τ = θ/2π + i·log q/4π`, the Satake angle as the twist, and two holes are at a hyperbolic distance given by their
 angles and their primes (`one_hole_torus`, `matter_shape`, `cosh_dist_holes`).
 
+## Thesis chapter 14, read against the tree
+
+The thesis's number-theory chapter (`thesis_final/14_number_theory`, read whole on 2026-12-29) proved graph-RH and a finite gap at
+level 167 from Deligne and Jacquet–Langlands taken as axioms, and named Weil positivity of the complete explicit formula as the
+open global step. Both are theorems now. Graph-RH and the gap hold at every prime level, from FLT's inputs and with neither axiom:
+every eigenvalue of the supersingular Hecke step at `ℓ` on a vector of mass zero has `λ² ≤ 4ℓ`, Ihara roots on `|u|² = 1/ℓ`, and
+lies at least `(√ℓ − 1)²` below the top `ℓ + 1` (`RH.ThesisCh14.graph_rh_every_level`). The complete Weil distribution is of
+positive type (`weil_positive`), the thesis's windowed form is nonnegative on every window (`window_positive`), and `ζ` and
+`L(χ₅)` are both zero-free right of the line (`golden_both`). The chapter's 240 bridge `Θ_Λ E₄ = Θ_BW + 240 E₄Δ` (`bridge240`) is a
+difference of root counts: every even unimodular `L ⊂ ℝ³²` with `N` roots has `Θ_L = Θ_Λ E₄ + (N − 240) E₄Δ`
+(`theta32_leech`). Join 372.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

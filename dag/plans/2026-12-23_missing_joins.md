@@ -11346,3 +11346,65 @@ at all 56 inert primes below 600, and `a_p(E) ≠ 0` at the split primes `11, 23
 **What it teaches.** `α` is a chance: for one kick and one window the chance of light is `α` times a number fixed by the kick, as long as that is small, and `1 − e^{−gL}` in general. The running and the light are one function of the kick in two frames, and what stands between them is the relativistic `1 + v²`.
 
 **Triviality, and what it does not say.** Coherent states are Glauber's, the soft photons Bloch and Nordsieck's. New here is the uniqueness for the unbounded ladder with a moving drive, that the cutting drops out, and the relation of running and light. The relation and the two limits were compared by quadrature at eight kicks first. They do not contain `α`, so they give no value of it. Soft light is given off with the strength at rest: the running `α` belongs to the light that delivers the kick and is not put into `given`.
+
+## 372. Thesis chapter 14 against the tree: its local half holds at every prime level without its two axioms, its 240 is a root count, and the global step it left open is a theorem, 2026-12-29
+
+Tom: "lets read just the thesis final chapter number theory in sections and see if they start to wire into our lean now". Read whole, in order: `latticedefect/new-physics` `thesis_final/14_number_theory/chapter.md` (1,467 lines, last
+changed 2026-11-18, `bcfab5f05`), and its Lean `intake/raw/thesis_lean_framework/Framework/NumberTheory/{DeligneRamanujan,
+JacquetLanglandsB2, ConcreteRamanujan167}` and `Framework/Riemann/{GraphRH, ExtremalityHalf}`. Lean:
+`Vendor/Whole/Dec29/ThesisCh14/{EveryLevel, Bridge240, WeilTarget}.lean`, `RH.ThesisCh14`, 14 theorems printed in `Axioms.lean`,
+all within the standard three, no `sorry`; `lake build`; in `Vendor.lean`. Not checked by a second reader.
+
+**Section by section, what the tree already had.**
+- §14.1. The thesis's Lean takes Deligne at weight 2 as the axiom `eichler_shimura` and Jacquet–Langlands as the axiom
+  `brandt_eq_newform_hecke`. On the Brandt side the tree needs neither: `RH.FltInputs.ramanujan_every_level` is the Ramanujan form
+  of the supersingular Hecke step at every prime level, from FLT's inputs. Weil 1952 with Connes 1999 §VIII is
+  `RH.P2M.ConnesRZFrontier.weilPositive_iff_mathlib_RH`.
+- §14.2, `B₂(167)`. Traces `4, 50, 34` (`b167_trace`, `b167_sq_trace`, `b167_cube_trace`), `det = −27` from the walk counts
+  (`RH.WalkCounts.det_of_walkCounts167`), `12h = p + 13` at `p ≡ 11 (mod 12)` (`RH.CMCorners`), and `(B − 3)(B² + B − 1) Q₁₂(B) = 0`
+  with the thesis's `Q₁₂` (`Vendor/Nov01/RicciBrandt/Ricci167.lean`). Not in Lean: the Galois group `S₁₂` of `Q₁₂`.
+- §14.3. At 167 from the kernel certificate, with no Deligne: `RH.EsTower.L167_ramanujan_abs_vendored` and the circle
+  `RH.EsTower.ihara_root_on_circle_vendored`; the same at 41 and 83 (`Cert41`, `Cert83`). The chapter's warning that `B₂(167)` is
+  weighted and not symmetric is met by the masses, for which the tree's step is self-adjoint (`HalfStepFamily.balance`).
+- §14.4. The floor `(√q − 1)²` (`YMGap.ClassCount.gap_eq_sq`, `WickAngle.gap_eq`, `LetterFlip.gap_is_extremality`); the
+  Hawking–Page window of the 11-16 addendum (`HagedornGibbsBias.hp_gap_floor_is_window`); the letter through the potential
+  (`LetterFlip.letter_through_potential`) and `KineticSlice.heat_form_le`; the plaquette counts (`PlaquetteCount.card_meeting_le`);
+  the identity `x₁* = 2K*/π` (`BisectorWick.case_two`: `m₂ = 4K*` and `sinh(m₂/2) = 1`, against the bootstrap's
+  `xStar = arsinh 1/π`; join 325 for Kramers–Wannier on the throat). The addendum's finding that flux states close the gap of all
+  sectors in a small box is what join 368 (`CentreDuality`) writes as traces.
+- §14.5. The chain is superseded: RH is `RH.AlpogePortErh.riemann_hypothesis`. (D): `RH.ThetaEveryRank.rootless32`,
+  `second_shell32` (146880). (H): `ζ_{ℚ(√5)} = ζ · L(χ₅)` (`GoldenResidue`) and `RH.FieldLines.Golden.goldenRH_openai`.
+- §14.5.2. `RH.CascadeBridge.photon_carries_zeta`, `RH.Thesis.HeckeLOperator.heckeL_photon_zeta`, `sigmaRestricted_eq_zeta`,
+  `photon_carries_zeta_order` (`Dec28/DensityFabric/PhotonRank`).
+- §14.6. `b167_six_trace = 1844`; the `144 − 7` reading of `α` is speculative (joins 365, 367, 369) and was not taken further.
+- §14.7. `Σ = (k − 1)/2(k − 1) = 1/2` is true by construction; the tree keeps the spin count as `PlaquetteCell.mpSpinCount`. The
+  extremality with content is `LetterFlip.gap_is_extremality`.
+- §14.10. `ConnesVSQuad.qWeil_lower`, `ConnesQuadProp41`. The repaired archimedean diagonal `+2𝓘(L)` and its minima are
+  numerical. §14.10.5 (`N(60) = 13`, `7/8 = b/rank E₈`) is numerology by the chapter's own mark.
+
+**Proved here.**
+- `eigen_sq_le`, `ihara_on_circle`, `gap_ge`, `top_eigen`: for any half-step family with the Ramanujan form, an eigenvalue on a
+  vector of mass zero has `λ² ≤ 4q`, its Ihara roots lie on `‖u‖² = 1/q`, and it lies at least `(√q − 1)²` below the top `q + 1`
+  that the constant vector carries. **`graph_rh_every_level`**: all four at every prime `p` and every prime `ℓ ≠ p`, on
+  `ssHeckeMatrixC p κ 1 ℓ` with the masses `1/placeWidthChar`.
+- `thetaLeech_apply`; **`bridge240`** (Thm. 14.8.1): `Θ_Λ E₄ = Θ_BW + 240 E₄Δ`; `theta32_leech`: `Θ_L = Θ_Λ E₄ + (N − 240) E₄Δ`
+  for every even unimodular `L ⊂ ℝ³²` with `N` roots; `bridge240_lattices`, `rootless_bridge`, `roots240_product`: the same with
+  `Θ_M Θ_E` for `M ⊂ ℝ²⁴` rootless and `E ⊂ ℝ⁸`.
+- **`weil_positive`** (step 8 of §14.5): `0 ≤ Re W(g ∗ g̃)` on every test function. **`window_positive`** (open problem 14.9(4)):
+  `0 ≤ RH.Thesis.weilForm x g` on every window. **`golden_both`** (§14.5.1 (H)).
+
+**What it teaches.** The chapter split its subject in two: a local half it proved at one level from two axioms (graph-RH, the
+gap), and a global half it could only name (Weil positivity, the Eisenstein sector). In the tree both halves are theorems, by
+different roads. The local half holds at every prime level from FLT's inputs, so 167 is one instance and nothing in §14.3–§14.4 is
+special to it. The global half came from the ERH port, not from the Brandt module, and the step the chapter aimed at, positivity
+of the complete Weil distribution, follows from RH through the Connes–Weil equivalence. That bears out the chapter's own
+diagnosis: the finite operator carries `ζ` only on its constant mode (`photon_carries_zeta`), whose pencil roots `1, 1/ℓ` lie off
+the circle, so no bound on the cusp eigenvalues could have reached `ζ`. The 240 of §14.8 is a difference of root counts,
+`N(Λ₂₄ ⊕ E₈) − N(BW₃₂)`, on the one line through `Θ_BW` that every rank-32 theta series lies on.
+
+**Triviality, and what it does not say.** `eigen_sq_le` is the Ramanujan form at an eigenvector; the content is
+`ramanujan_every_level`. `bridge240` is a ring identity once the closed forms are known; the content is `theta32`,
+`thetaBW_eq_oneCusp` and `thetaLeech_eq_oneCusp`. `weil_positive`, `window_positive` and `golden_both` are compositions of an
+equivalence in the tree with a proved root. `graph_rh_every_level` carries the two integrality hypotheses under which
+`ssHeckeMatrixC` is defined; nothing in the tree discharges them. Nothing here bears on Yang–Mills: the Hecke gap is the gap of a
+finite arithmetic operator, as the chapter itself says in §14.4.3.

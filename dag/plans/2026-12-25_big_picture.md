@@ -7267,3 +7267,19 @@ Tom: "alpha relates to the probbabilt of an electron absorbing or emitting a pho
 Tom: "prove the poisson part so it's an actual probability", "you're get a hint from the running of alpha", "and likely a relativisitic component will pop up". Join 371, `RH.SpinSlip.PhotonCount`, `Running`, 21 theorems, standard axioms. The photons a kicked electron gives off are counted by Poisson's law, from the equation of a driven mode of light, whose state is unique (`driven_unique`, `photon_law`, `kick_law`). So the chance of light in a window of `L` e-folds is `1 − e^{−gL}`, `g = (2α/π)(η coth η − 1)`: `α` times the kick's number to first order (`chance_first`), and certain as the window opens (`never_dark`).
 
 **The running.** How far `1/α` has run is fixed by that light and by `v = tanh(η/2)`, the speed in the frame where the electron only turns round (`running_from_light`). The light is ten times the running at low speed and six times at the speed of light (`ratio_soft`, `ratio_hard`). Neither number sees `α`.
+
+### 10.354 The 29th: thesis chapter 14, read against the tree
+
+Tom: "lets read just the thesis final chapter number theory in sections and see if they start to wire into our lean now". Join 372, `RH.ThesisCh14`, 14 theorems, standard axioms.
+
+The thesis's number-theory chapter drew one line. Below it were graph-RH and a finite gap at level 167, proved from Deligne and
+Jacquet–Langlands taken as axioms. Above it was Weil positivity of the whole explicit formula, which needs the Eisenstein sector,
+where no Deligne-type bound exists. Today both sides are theorems, and neither proves the other. The local side holds at every
+prime level, from FLT's inputs and with neither axiom (`graph_rh_every_level`). Every cusp eigenvalue of the supersingular Hecke
+step at `ℓ` lies in `[−2√ℓ, 2√ℓ]`, its Ihara roots sit on `|u| = 1/√ℓ`, and the gap to the top `ℓ + 1` is at least `(√ℓ − 1)²`.
+The global side is RH from the ERH port, and the step the chapter aimed at follows from it: the complete Weil distribution is of
+positive type (`weil_positive`), and so is the thesis's own windowed form on every window (`window_positive`).
+
+**What it says.** The chapter was right that the Brandt module could not reach `ζ`: `ζ` lives only in its constant mode, whose
+roots `1, 1/ℓ` are off the circle. RH came another way, and the chapter's reduction (positivity ⇔ RH) now runs forward. Its 240
+bridge (`bridge240`) is the difference of two root counts, on the one line through `Θ_BW` that every rank-32 theta series lies on.
