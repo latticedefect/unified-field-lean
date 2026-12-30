@@ -12028,3 +12028,20 @@ weights 12, 16, 18, 20, …; the tree has it as `eigenvalue_le_two` on constantt
 series (degrees 8, 12, 14, 16), each fixed by its first coefficient, the root sum, because each of the four cusp spaces is one-dimensional. Not vacuous:
 `bQ_values`, `cQ_values`; on shells 1 to 7 all twenty-seven closed forms agree with a direct count (outside Lean); the class `(14, 2)` has no `τ` part and
 `(7, 3, 1⁶)` no `ΔE₆` part.
+
+## 393. The SU(3) lattice morphs into the SU(2) lattice when one colour is held, 2026-12-29
+
+Tom: "dude its fucking obvious that SU2 morphs to SU3"; "I don't know what your problem is in not figuring that out".
+
+**What was there.** Searched over all of disk by the object (a block in a bigger group, both groups in one statement, `3 = 2 + 1`, a gap or a box at two values of `N`): no block embedding of the gauge groups and nothing that carries a box from one `N` to the next. Near it: one dictionary for every `N` (`RH.HeckeCoupling`), the principal `SU(2)` inside `SU(N)` that the waves reach (`principal_of_wave`), the polygon rule of §86, which §87 found to fail for spin 2 and is not used here.
+
+**In Lean** (`Vendor/Whole/Dec29/ColourMorph/{Block, Held, Lattice}.lean`, `RH.ColourMorph`, standard axioms, no `sorry`, no hypothesis, not checked by a second reader), for every `N`:
+- `colour : SU(N) → SU(N+1)`, `g ↦ g ⊕ 1`; **`plaq_colour`**: the plaquette function on it is `N/(N+1)` of `SU(N)`'s.
+- **`hold_eq_zero`**: holding the last colour leaves `SU(N)` and nothing else.
+- **`tendsto_held`**: on any compact group, a weight that is largest exactly on a subgroup, and blind to it, gathers on its Haar measure.
+- **`morph_start`**, `continuous_morphZ`, **`morph_end`**: with the weight `e^{κ (Re U_{last,last} − 1)}` on the links the lattice is `SU(N+1)` at `β` for `κ = 0`, moves continuously, and tends to `SU(N)` at `β N/(N+1)` as `κ → ∞`; every finite set of sites, every `β`.
+- **`small_held`**: so `SU(3)` with one colour held has a small box for `0 ≤ β ≤ 33/50`, at every `κ` from some `κ₀` on. That is the `SU(2)` box up to `11/25`, `(2/3)(33/50) = 11/25`. For `SU(3)` alone the tree has `3/20`.
+
+**What it teaches.** `SU(2)` and `SU(3)` are two ends of one path of lattices, and the end at `SU(2)` is proved four times further. This is a fourth path beside those of `dag/YM_MAP.md` §8.9, and its question is the same: does the box stay pure while the colour is let go.
+
+**What it is not.** Not the gap of `SU(3)` past `3/20`: that is the end `κ = 0`. Not a gap in every volume at `κ ≥ κ₀`: that needs reflection positivity with the held colour, not proved here. And not an answer to §384: the same path joins every `SU(N)` to `SU(2)`, and `N ≥ 5` has a coupling with two phases (simulations, from memory), so on that path something can happen in between.

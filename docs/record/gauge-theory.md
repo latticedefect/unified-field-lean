@@ -804,6 +804,10 @@ two-loop spacing, `a ∝ β^{51/121} e^{−(3π²/11)β}` for SU(2), no chain at
 step at every `β` (`RH.TwoEnds.known_wilson`). They do not compare the two: a pair with all of them can have a perfectly pure coarse box and a fine box of defect `1 − 1/m`, for any `m`
 (`known_not_enough`, in [ManyVacua](../../Vendor/Whole/Dec29/TwoEnds/ManyVacua.lean)). The example is `m` equal vacua. So a proof has to say why SU(2) has only one. The proved range stays `β ≤ 11/25`.
 
+**SU(3) and SU(2) are two ends of one path.** Hold one colour of the SU(N+1) lattice with a strength `κ`. At `κ = 0` it is SU(N+1) at `β`; it moves continuously, and as `κ → ∞` it becomes SU(N) at `β N/(N+1)`,
+on every finite lattice and at every `β` (`RH.ColourMorph.morph_start`, `continuous_morphZ`, `morph_end`, in [Lattice](../../Vendor/Whole/Dec29/ColourMorph/Lattice.lean)). So the proved SU(2) box carries over: SU(3)
+with one colour held hard enough has a small box for `β ≤ 33/50` (`small_held`). Letting the colour go again is the open part, so the gap of SU(3) itself stays at `3/20`.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

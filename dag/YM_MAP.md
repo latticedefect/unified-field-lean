@@ -332,6 +332,8 @@ Tom: "90% of what we are doing is cnnecting two things called different name". S
 | `MoveBound` (`Dec25/MagneticPath/BondPath.lean`) | the bonds, from the Migdal–Kadanoff lattice back to Wilson's | a gap at every `β` after `blockSteps` doublings | `one_doubling`, `doubled_gap` |
 | `RH.StateAction.LowestBound` | `β` | `β ≤ 2/5` in the statement, `11/25` in the tree | `gap_of_lowest` |
 
+**A fourth path, from one group to the next** (join 393): the strength `κ` with which one colour of `SU(N+1)` is held. It starts at `SU(N+1)` at `β` and ends at `SU(N)` at `β N/(N+1)` (`RH.ColourMorph.morph_start`, `morph_end`), and the `SU(2)` box is proved there: `SU(3)` with a held colour up to `β = 33/50` (`small_held`), against `3/20` for `SU(3)`. Open: the way back to `κ = 0`.
+
 Proved between the forms of the second: `moveRateAbove_iff`, `moveRateAbove_iff_rates`, `moveBoundAbove_iff_pathRate`. The two ends of the same path on boxes: `RH.SameTable.Purer`, which is ym_gap's `CompressionAt` with the Migdal–Kadanoff weight in place of a map of couplings. None is proved at a coupling where the gap is not already known.
 
 **The nearest one that is proved** is `RH.RotorGap.rotorGap2D`: two-dimensional rotors of three or more components, every `β`. The links of one direction, the others held, are rotors in one dimension less with a rotation on every bond (Durhuus and Fröhlich; ym_gap `PLAN.md`, D1). In four dimensions that is three dimensions, where rotors can order, and the theorem has no rotations on the bonds.

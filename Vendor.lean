@@ -15816,6 +15816,9 @@ import Vendor.Whole.Dec29.TwistedTorus.RunChain
 import Vendor.Whole.Dec29.TwistedTorus.FirstStep
 import Vendor.Whole.Dec29.TwistedTorus.Running
 import Vendor.Whole.Dec29.TwoEnds.ManyVacua
+import Vendor.Whole.Dec29.ColourMorph.Block
+import Vendor.Whole.Dec29.ColourMorph.Held
+import Vendor.Whole.Dec29.ColourMorph.Lattice
 import Vendor.Whole.Dec29.ActionBound.BoxRun
 import Vendor.Whole.Dec29.ActionBound.Step
 import Vendor.Whole.Dec29.StateAction.Kernel
