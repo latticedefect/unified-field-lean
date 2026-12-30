@@ -7697,3 +7697,9 @@ finite volume. Its history is one half turn of the plane whose boost is the froz
 **What it says.** Three symmetries are put through something that could break them: a coupling, a shear, a surgery. The Hecke operator comes through because it moves the whole
 circle at once; the mirror because every weight and every cut is read from an equation it keeps. The turn of the universe comes through the shear while some torsion
 is left, but its free boundary does not. That is a reading of three theorems, not a fourth.
+
+### 10.398 The 30th: the twin link and the 144
+
+Tom: "this is twin primes"; "its a wave weaving between primes, twin primes"; "wire the 144 into the twin link". Join 420: `RH.TwinLink`, 11 theorems, standard axioms, and a computation.
+
+**What it says.** The wave weaves between the primes by `λ(p)λ(q) = λ(pq)`, and Kuznetsov's formula predicts the table waves' two-prime link at every clock turn and every gap with no free parameter (`χ²` 1.9 on 13 bins; twins `−0.062` against `−0.060`). Twins are where the link is tightest: `p (p + 2) = K² − 1`, one below the square of the middle (`twin_square`, `wave_twin_link`), so Kuznetsov's first term meets them all at the phase `−2π/K` (`twin_phase`). The middle is the vacuum `p + 1` at the lower twin (`middle_is_vacuum`). At `(11, 13)` its square is the 144 of shell 55, twelve pentagon turns times twelve pentagram turns, and with the 120 units the 17,280 points (`shell_is_twin_square`).

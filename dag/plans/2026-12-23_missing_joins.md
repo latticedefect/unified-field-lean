@@ -12828,3 +12828,29 @@ which are abelian (from memory), and the tree has neither that nor its lattice f
 **What it teaches.** The cheapest clog does not free its rings: it keeps the two lines of each sheet from commuting by about `1/L`, and that
 saves action against the abelian clog, which frees them all. The free ring of the hand-over is a limit, not a property of the cheapest clog at a
 given size; on the smallest blocks the hand-over is all or nothing, in one plane.
+
+## 420. The twin link: Kuznetsov predicts the table waves' two-prime link, twins first, and in Lean the twin link is the wave one below the square of the vacuum, the 144 at (11, 13), 2026-12-30
+
+Tom: "Two-prime link", "Predict the −cos link between nearby primes from Kuznetsov with m = p, n = q, and compare"; "this is twin primes"; "its a wave weaving between primes, twin primes"; "Finish the twins"; "we have the esisentstate and we know what gets clipped"; "the 144 is twelve pentagram turns times twelve pentagon turns, and 120 units on top give 17,280 points"; "wire the 144 into the twin link". Lean: `Vendor/Whole/Dec30/TwinLink/TwinSquare.lean`, `RH.TwinLink`, 11 theorems, standard axioms; numbers in `compute/pair_primes_2026-12-29/linkkuznetsov.py`, `results_linkkuznetsov.txt`. It goes on from joins 410 and 418.
+
+**What was there**, used by name. `RH.BilliardBound.HeckeRec.coprime_prime` and `HeckeWave.lambda` (every table wave's Hecke system, `b p = λ_p/√p`); `RH.TrappedLight.free_is_vacuum` (free light has `p + 1`); `RH.SeedShell.norm_eleven_ncard` (`120 · (12 · 12)` icosians of squared length 11: a fifth turn `2 + ζ` and a two-fifths turn `2 + ξ²` for each of the icosahedron's twelve vertices, and a unit; `shell_fifty_five`, the 17,280 points of shell 55); `RH.GLnWaves.isEigenform`, `Kind.shifts`, `RH.TrappedLight.coefficient_edge`; `docs/DERIVATION_CHAIN_CLEAN.md`, "the twin prime engine" (`(5, 7)` around 6, `(11, 13)` around 12). In another session, untracked at the time, `RH.TwinPrime` (`six_dvd_succ_of_twin`: past `(3, 5)` the middle is `6k`, so every twin product is `36k² − 1`); not imported.
+
+**In Lean.**
+- **`twin_square`**, `twin_product`: `p (p + 2) + 1 = (p + 1)²`.
+- **`twin_link`**, **`wave_twin_link`**: for any Hecke system, and so for every table wave, `b(p) b(p + 2) = b((p + 1)² − 1)`: the twin link is the wave at one below a square.
+- **`middle_is_vacuum`**, `twin_is_vacuum_square`: the middle `K = p + 1` is free light's value at the lower twin, and the twin product plus one is its square.
+- **`shell_is_twin_square`**, `twelve_is_vacuum`: at the twins `(11, 13)` the icosians of squared length 11 number `120 · (11 · 13 + 1)`; the 12 is the vacuum at 11.
+- **`twin_phase`**, **`twin_phase_eleven`**: `4π√(K² − 1)` lies within `π/K³` below `4πK − 2π/K`, so Kuznetsov's first term `J_(2it)(4π√(pq))` meets every twin pair with middle `K` at the phase `−2π/K`; at `(11, 13)` minus a twelfth of a turn, to within `π/1728`.
+
+**In numbers** (no free parameter). For `p ≠ q`, `λ(p)λ(q) = λ(pq)`: the link is the family mean of `λ(pq)`. Kuznetsov split by parity; the Eisenstein series are even, so the odd sector, the table's waves, has none: `E_odd[λ(M)] = Σ_c [S(1, M; c) B − S(1, −M; c) A]/c`, `B = −2π Im J_(2it)(x)/sinh(πt)`, `A = 4 cosh(πt) K_(2it)(x)`, `x = 4π√M/c`, each `M` summed past its turning point `c* = 2π√M/t` (`κ = 2, 3`; past it both kernels are `√(4π/t) sin(2t log(2c/c*) − 2t + π/4)` and the clipped tail cancels over the waves), reweighted to the plain count by `L(1, sym² u)` (`n ≤ 3`).
+- Odd waves, all gaps by the clock turn: `χ² = 1.9` on 13 bins (harmonic alone `7.9`); below a quarter turn `−0.146 ± 0.013` against `−0.153`; at `2` to `3` `+0.0402 ± 0.0029` against `+0.0396`; past 16 `−0.0108 ± 0.0012` against `−0.0105`.
+- The fade at turn `< 0.5`: `√p C₁₁ = −5.35, −3.24, −3.34, −3.26` against `−5.46, −3.48, −3.23, −3.25`.
+- By gap: twins `−0.0624 ± 0.0049` against `−0.0604`; cousins `−0.0440 ± 0.0045` against `−0.0424`; sexy `−0.0212 ± 0.0033` against `−0.0224`; `h = 8` to `30` all within about one standard error.
+- Twins alone by the clock turn: `χ² = 2.0` on 13 bins; harmonic alone `17.1` (at `0.5` to `0.75`: plain count `−0.095`, measured `−0.097`, harmonic `−0.060`).
+- Even waves: the twins agree (`−0.0539 ± 0.0048` against `−0.0555`; `χ² = 7.9` on 13 bins), and so do the large turns in the harmonic count; the pooled small turns do not converge.
+
+**What it teaches.** The wave weaves between the primes by one identity, `λ(p)λ(q) = λ(pq)`, and the family mean of `λ` at `pq` is Kuznetsov's sum: Kloosterman sums carried by the infinite place's kernels. Twin primes are where it is tightest. Their product sits one below the square of the middle, so Kuznetsov's first term meets every twin pair at the same phase `−2π/K` and the link does not average out; and the middle is the vacuum `p + 1` at the lower twin. At `(11, 13)` that square is the 144 of shell 55: twelve pentagon turns times twelve pentagram turns, one factor of the vacuum for each golden prime above 11, with 120 units on top. The twin link, the vacuum and the shell count are one number, `K² = pq + 1`.
+
+**Not shown.** The even sector's small turns: its clipped tail, `S(1, M; c) + S(1, −M; c)`, meets the continuous spectrum at `r = t`, and it and the Eisenstein term have to be regularised together. The general count `120 (ℓ + 1)²` of icosians of squared length `ℓ` for `ℓ` split in `ℤ[φ]` (the tree has `ℓ = 11`, and `1440 = 120 · 12` at the prime `3 + φ`).
+
+**Open.** The two-prime link as a theorem; the even sector; the general shell count.

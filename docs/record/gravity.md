@@ -335,7 +335,10 @@ around it the explicit formula gives its sign, its mirror and its start at the c
 `2π√p/c = t` for `c = 1, 2, 3` and none at `c = 4`, where a prime read at height `1/c` stands on the edge between focused and spreading light
 (`coefficient_edge`; join 414). Kuznetsov's formula, its weights turned into a plain
 count by `L(1, sym² u)`, predicts the tilt at every prime with no free parameter (join 418): the peaks, the sub-peaks where the prime is read at
-height `n/c`, and the mean, `+0.0283` against `+0.0279` measured.
+height `n/c`, and the mean, `+0.0283` against `+0.0279` measured. Between two primes the wave weaves by `λ(p)λ(q) = λ(pq)`, and
+Kuznetsov predicts that link too, twins first (join 420): a twin product is one below the square of the middle, the vacuum `p + 1` at the
+lower twin (`RH.TwinLink.twin_square`, `wave_twin_link`, `middle_is_vacuum`), so every twin pair meets Kuznetsov's first term at the same
+phase `−2π/K` (`twin_phase`); at `(11, 13)` that square is the 144 of shell 55 (`shell_is_twin_square`).
 
 ## Mass is the turning of the charged part round the Higgs value
 
