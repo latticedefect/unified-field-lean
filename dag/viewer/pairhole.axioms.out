@@ -1,0 +1,40 @@
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/CodeZeta.lean ad89215e73db9df1
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/HeckeHoles.lean 3f8d6a2d6bec46d6
+-- module Vendor/Whole/Dec24/InversionPath/HoleJoin.lean f67776050ab03d5e
+-- module Vendor/Whole/Dec24/InversionPath/TwistJoin.lean bf343c5a78b1644c
+-- module Vendor/Whole/Dec30/TwinLink/PairHole.lean 6a38425e0d6517be
+-- module Vendor/Whole/Dec30/TwinLink/PairJoins.lean 47b4bfeccbabbf55
+-- module Vendor/Whole/Dec30/TwinLink/Rungs.lean 5324c733de758548
+'RH.HeckeHoles.kerrDelta_hole_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeHoles.hole_no_horizon_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_hole_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_hole_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_hole_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.three_pair_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_past_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.spin_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_extremal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.phase_is_extremality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.phase_rung_extremality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.golay_twist_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_hole_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_as_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.rung_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.wave_rung_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeZeta.hamming_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeZeta.golay_holes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeZeta.golay_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InversionPath.hole_is_inversion_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InversionPath.walshZ_inv8_eq_kloosterman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InversionPath.golay_twist_hasse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_is_pairSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_off_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_heat_at_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.rung_heat_at_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.beam_at_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.rung_first_term_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.vacuum_is_pair_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.three_holes_one_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.pair_joins_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
