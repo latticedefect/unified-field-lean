@@ -7238,3 +7238,18 @@ Tom: "a regular pentagon can be partitioned into 4 congruent connected polygonal
 Tom: "Join the electron's slip to the tree's light angle; α's size stays an input". Join 367, `RH.SpinSlip`, 16 theorems, standard axioms. For `|g| ≤ 2` the electron in a field was light's torus with an angle (`electron_is_light`). `past_the_edge`: for `2 ≤ g ≤ 6` it is that torus plus `2x sinh(slip · x/2π)`, where `slip = 2π(g/2 − 1)` is what the spin gains on the orbit in a round (`after_round`), minus twice light's angle (`slip_angle`). The torus is the electron exactly when nothing slips (`torus_misses_iff`).
 
 **`α`, speculative.** With Schwinger's `α/2π` put in, the slip is `α` radians (`slip_at_rest`). It says where `α` is a defect angle, not why it has its size.
+
+### 10.351 The 29th: SU(2) centre duality
+
+Tom: "SU(2) centre duality". Join 368, `Vendor/Whole/Dec29/CentreDuality/`, 14 theorems, standard axioms. Tom's thm:duality (v2-10) is proved
+for Wilson's `SU(2)` on `(ℤ/L)⁴`, `L ≥ 2`, every `β ≥ 0`, in every slicing (`RH.CentreDuality.duality`, `dualityAll`). It had stood in Seth's
+`YMCentre.Twist` only as a hypothesis.
+- `ze_eq_leaf`: `∑_{m_t} (−1)^{k·m_t} Z[m_s, m_t]` is eight times the electric sector `k` of the transfer operator whose slices carry the
+  magnetic twist `m_s`.
+- `twisted_flux`, `sector_flux`: the 64 twisted partition functions are the `ℤ₂⁶` Fourier transform of the magnetic classes of the
+  character expansion's patterns.
+- `flux_sector_nonneg`: the signed flux sums of `Z_e` are `≥ 0`.
+- `fluxZ_twisted`: the box's electric flux is `(1 − Z[(01)]/Z[0])/2`.
+
+**What it says.** Magnetic flux twists the space of states and electric flux is a sector of it: positive. The six-dimensional positivity that
+Tom's lock needs is not implied, and is open.

@@ -11220,3 +11220,53 @@ the congruence of `E`'s 7-isogeny.
 **What it teaches.** Up to `g = 2` the electron is light with an angle. Past it the lowest level is below zero, the torus has only its absolute value, and what is left over is that level against its mirror image. So what in the electron is not light is its slip, and at one loop the slip is `α`.
 
 **Triviality, and what it does not say.** The torus does not see the sign of its angle, so past the edge it is the electron with the magnet `4 − g` (`mirror_electrons`); the rest is `cosh A − cosh B`. `slip_angle` compares two definitions; `slip_at_rest` is `α/2π` times `2π`. The two sides of `past_the_edge` were compared by quadrature at six values of `g` before the proof. The slip is the same at one loop for every charged lepton, so it does not measure the mass, and nothing here gives the size of `α`: measured, the electron's slip is `1/137.24`.
+
+## 368. 't Hooft's duality for SU(2) on `(ℤ/L)⁴`: every electric flux of every twisted torus is a trace, and the six twists are the Fourier transform of the wrapped flux, 2026-12-29
+
+Tom: "SU(2) centre duality" (the option "extend the tree's three-plane flux Fourier transform to all six twists for SU(2)").
+`Vendor/Whole/Dec29/CentreDuality/{Duality, SixTwists}.lean`, `RH.CentreDuality`, 14 theorems printed in `Axioms.lean`, all within the
+standard three, no `sorry`; `lake build` under `scripts/memguard.sh`; in `Vendor.lean`. Not checked by a second reader.
+
+**Read before building.**
+- Tom's preprint thm:duality (v2-10:253-259), `Z_e[m_s, k] = ∑_{m_t} (−1)^{k·m_t} Z[m_s, m_t] = 8 Tr_{H_{m_s}}[P_k T^L] ≥ 0`, carried in Seth's
+  `YMCentre.Twist` only as the hypotheses `Duality`, `DualityAll` (`Dec18/SethWilsonNotes/Seth/YMCentre/Twist/Basic.lean`), with the twisted
+  partition function `YMCentre.Twist.ElectricRP.twistedZ` (`TemporalSheet.lean`).
+- The transfer kernel with a twisted slice, `RH.TwistedTorus.aKernel` with `sAct3`: symmetric, positive, positive operator; `tw_steps`, its
+  twisted trace is `RH.ToricCode.sigZ` with signs in the slices and on the last step (`Dec29/TwistedTorus/Slice.lean`).
+- `RH.ToricCode.sigZ_congr` (relabelling sites and axes, `Dec25/ToricCode/FluxSwap.lean`); `RH.OneBox.Twist3.leaf_eq`, `spectral_leaf`
+  (`Dec23/OneBox/FluxThree.lean`); `RH.TwinObjects.twistedZ_symm` (`S4Symm`, `Dec25/TwinObjects/ExchangeFails.lean`).
+- `RH.CentreFlux.flux_sum_gen`, `twisted_flux_sum`, `seamSign_eq`, `fluxZ_eq_oddWrap` (`Dec24/CentreFlux/FluxDuality.lean`);
+  `RH.CubeGlue.wrap`, `flux_sum`; `RH.ThroatLattice.sum_sg2`, `sg2_sum` (`Dec29/ThroatLattice/CodeDuality.lean`).
+
+**Proved, with no hypothesis.**
+- `twistedZ_eq_sigZ`: Seth's `twistedZ L β n` is `sigZ` with the sheet's faces multiplied by `−1`.
+- `twAt_cm`: the twisted trace of the kernel with the spatial twist `m_s`, with the flips `m_t` through the planes `x_i = 0`, is
+  `twistedZ (tw m_t m_s)`. The time faces of the twist stand one step before Seth's sheet; `sigZ_congr` with `(t, x) ↦ (t + 1, x)` moves them.
+- `ze_eq_leaf`: `Z_e[m_s, k] = 8 · leaf`, the sector of signs `(−1)^{k_i}` of the three flips. `ze_nonneg`, **`duality`**:
+  `YMCentre.Twist.Duality (twistedZ L β)` for every `L ≥ 2`, `β ≥ 0`. **`dualityAll`**: with `twistedZ_symm`, in every slicing.
+- `twisted_flux`: for each of the 64 classes, `twistedZ L β n / c = ∑_k (−1)^{n·w(k)} weight(k)`, `w(k) ∈ ℤ₂⁶` the wrapped flux of the pattern
+  (`wrapTw`). `sector_flux`: the weight of the patterns with wrapped flux `w` is `2^{−6} ∑_n (−1)^{n·w} Z[n] / c`.
+- `ze_flux`: `Z_e[m_s, e] / 8c` is the weight of the patterns with temporal flux `e`, each signed by `(−1)^{m_s · (spatial flux)}`.
+  **`flux_sector_nonneg`**: these signed sums are `≥ 0`.
+- `twistedZ_zero`: the class `0` is Wilson's partition function. `twistedZ_seam`: the class `(01)` is `RH.CentreFlux.seamZ`.
+  `fluxZ_twisted`: `fluxZ / boxZ = (1 − Z[(01)]/Z[0])/2` on `L⁴`.
+
+**What it teaches.** The electric flux through the three time-space planes is a trace over a sector of the Hilbert space that the magnetic
+flux `m_s` twists. The magnetic twist enters the transfer kernel only as `e^{−β/2 · S₃}` on each side, so the kernel stays positive and every
+sector of the three commuting flips stays a sum of powers of eigenvalues `≥ 0`. In the character expansion the same numbers are the magnetic
+classes of the patterns, `faceCode / cubes = ℤ₂⁶`, read by the Fourier transform of `ℤ₂⁶`. That is the transform that gives MacWilliams on
+the throat (`sum_sg2`) and Wegner on the fabric (join 344). Electric flux `e` is the temporal wrapped flux; a spatial twist is a sign on the
+spatial wrapped flux. The expansion alone does not show that the signed sums are nonnegative: `fluxAmp` has no sign, and `m_s` signs the
+terms. Their positivity comes from the operator.
+
+**Triviality.**
+- For `k ≠ 0`, `Z_e` has four signs `−1` among eight positive integrals. `ze_eq_leaf` is an identity with a trace on one joint eigenspace,
+  and the positivity is the operator's.
+- `twistedZ` is not constant in `n`: `twistedZ_seam` with `fluxZ_twisted` gives `Z[(01)] = Z[0](1 − 2 fluxZ/boxZ)`, and the flux sector of the
+  box is not zero.
+
+**What is open.**
+- thm:lock as worded is false for spectra that satisfy only `DualityAll` and `S4Symm`. Seth's `LockCounterexample.lean` gives the witness
+  `1_{q=0}`, in `intake/raw/plans_2026-12-18/seth_wilson_notes/ym_branch_a85548f47b/lean/src/YMCentre/Twist/`.
+- Its repair (`RepairedLock.lean`) asks for the six-dimensional positivity `DZ ≥ 0` (thm:loop). Nothing here gives that.
+- `SoftHardFarkas` (`Z̄_hard ≤ Z̄_soft` from thm:duality and `S₄`) is imported there but is not on disk.
