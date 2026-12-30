@@ -5,6 +5,7 @@ import Vendor.Whole.Dec29.SpinSlip.Running
 import Vendor.Whole.Dec29.SpinSlip.SeaRunning
 import Vendor.Whole.Dec29.SpinSlip.SeaLimit
 import Vendor.Whole.Dec29.SpinSlip.SeaValue
+import Vendor.Whole.Dec29.SpinSlip.Corner
 
 /-! The axioms of the spin's slip and light's torus past `g = 2` (`RH.SpinSlip`). -/
 
@@ -108,3 +109,11 @@ import Vendor.Whole.Dec29.SpinSlip.SeaValue
 #print axioms RH.SpinSlip.sea_bound
 #print axioms RH.SpinSlip.cut_needed
 #print axioms RH.SpinSlip.one_cut
+#print axioms RH.SpinSlip.same_sum
+#print axioms RH.SpinSlip.finite_smooth
+#print axioms RH.SpinSlip.finite_selects_nothing
+#print axioms RH.SpinSlip.same_limit
+#print axioms RH.SpinSlip.stiffness
+#print axioms RH.SpinSlip.corner_strengths
+#print axioms RH.SpinSlip.same_corner
+#print axioms RH.SpinSlip.near_any
