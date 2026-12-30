@@ -22,10 +22,10 @@ CITED = [
     (MF + 'GoldenBell', ['Z_anticomm_X', 'readout_of_minus', 'H_ker', 'chsh_golden']),
     (MF + 'Uncertainty', ['anticomm_uncertainty', 'uncertainty_sum', 'golden_circle', 'golden_energy_unbiased']),
     (MF + 'HeckeGalois', ['tower_goldenR', 'T4_eq_conj', 'T4_brandt', 'golden_resonance']), ('Dec13/BoostRotation/BoostRotation', ['heckePow_rotation']),
-    ('Dec14/HorizonHecke/HorizonHecke', ['hecke_cosh', 'hecke_eq_ramanujan_iff', 'horizon_iff_root']),
+    ('Dec14/HorizonHecke/HorizonHecke', ['hecke_cosh', 'hecke_eq_ramanujan_iff', 'horizon_iff_root', 'hecke_one', 'hecke_exchange', 'hawkingPage_is_vacuum_boost']),
     ('Theorems/Thm_RH_Thesis_Ramanujan167_ihara_root_on_circle', ['ihara_root_on_circle']),
-    ('Dec28/Hysteresis/DoubleWell', ['single_well', 'double_well', 'band_eq', 'window_is_strip', 'isLocalMin_iff', 'hasDerivAt_large']),
-    ('Dec28/Hysteresis/Ladder', ['ladder_loop', 'cusp_one_well_167']),
+    ('Dec28/Hysteresis/DoubleWell', ['single_well', 'double_well', 'band_eq', 'window_is_strip', 'isLocalMin_iff', 'hasDerivAt_large', 'large_photon', 'latent']),
+    ('Dec28/Hysteresis/Ladder', ['ladder_loop', 'cusp_one_well_167', 'photon_rung']), ('Dec30/ConfinedPeak/ConfinedPeak', ['moves']),
     ('Dec30/HalfBoost/HalfBoost', ['half_boost_threshold', 'half_boost_closed', 'threshold_s', 'twist_lt_iff', 'boost_boltzmann', 'at_threshold'])]
 
 BODY = N.STORY + r'''
@@ -78,6 +78,20 @@ BODY = N.STORY + r'''
 </section>
 <div class="fig two"><div class="chart"><h4>The two horizons as the hole cools</h4><div class="cap">The roots of 1 − λρ + 2ρ² = 0 in the complex plane. Circle: size 1/√2. On the real axis, the small and the large hole; on the circle, the line</div><div id="c-hor"></div><div class="controls" style="margin:8px 0 0"><label>λ = <b id="hv"></b> <input id="hh" type="range" min="0" max="450" value="100" aria-label="the temperature"></label> <span id="hb"></span></div></div>
 <div class="card"><div class="kv" id="hkv"></div></div></div>
+
+<section class="story" id="three">
+  <h2>Three places: the electron, the photon, the heavy leptons</h2>
+  <p>Put together, the reading has three places, and each has its own theorems.</p>
+</section>
+<div class="fig card"><div style="overflow-x:auto"><table class="n" id="three-t" style="text-align:left">
+<tr><th style="text-align:left"></th><th style="text-align:left">where</th><th style="text-align:left">what it is</th><th style="text-align:left">why it stays or goes</th></tr>
+<tr><td>electron</td><td style="text-align:left">on the line, λ = 1</td><td style="text-align:left">the extremal pair of horizons turned by θ, cos² θ = 1/8, both of size 1/√2 ({{ihara_root_on_circle}}); at rest, no boost</td><td style="text-align:left">one well, nothing to shed ({{single_well}}); what stops it turning to a smaller λ is not in the picture</td></tr>
+<tr><td>photon</td><td style="text-align:left">at the threshold, λ = q + 1 = 3, s = 1</td><td style="text-align:left">the hole whose horizon is the AdS radius, ρ = 1, with its partner at ½ ({{hecke_one}}, {{large_photon}}, {{hecke_exchange}}); the vacuum's own boost ({{hawkingPage_is_vacuum_boost}})</td><td style="text-align:left">free energy 0, level with empty space, and the Polyakov loop massless ({{photon_rung}}); boost share ½ ({{at_threshold}})</td></tr>
+<tr><td>muon, tau</td><td style="text-align:left">past the threshold, s = 7.69 and 11.76</td><td style="text-align:left">large holes of radius 103 and 1739, the stable phase ({{half_boost_threshold}})</td><td style="text-align:left">they cool only when the energy is carried away, by the neutrinos, down the cascade to the line</td></tr>
+</table></div></div>
+<section class="story">
+  <p>The photon is the one note of the network off the line: Ramanujan's bound keeps every other note on it. It sits on the boundary between falling back and not, where the two phases have the same free energy, and the jump there is of first order, with the hole's entropy term as its latent heat ({{latent}}). Two cautions. In the tree “photon” is the name of the constant state that every flip keeps, the eigenvalue q + 1; the match with the physical photon is as the conserved, massless mode. And the dictionary does not give it the speed of light: its boost share is ½, and the body of the two rays 2<sup>s</sup> and 2<sup>1−s</sup> moves at tanh((s − ½) log 2) ({{moves}}), which at s = 1 is 1/3.</p>
+</section>
 
 <section class="story" id="open-s">
   <h2>What is proved, and what is our way of speaking</h2>
@@ -178,4 +192,4 @@ if __name__ == '__main__':
     net = ssnetworks.checked(167)
     dump = lambda x: json.dumps(x, separators=(',', ':'))
     N.build('thesis11', 'Quantum mechanics from the flip (thesis chapter 11)', CITED, BODY, SCRIPT.replace('__NET__', dump({k: net[k] for k in ('B', 'w', 'fr')})),
-            [('flip', 'The flip'), ('measure', 'Measuring'), ('qubit', 'The golden qubit'), ('up', 'One dimension up'), ('back', 'Off the line and back'), ('cascade', 'The cascade'), ('open-s', 'What is proved')], {})
+            [('flip', 'The flip'), ('measure', 'Measuring'), ('qubit', 'The golden qubit'), ('up', 'One dimension up'), ('back', 'Off the line and back'), ('cascade', 'The cascade'), ('three', 'Three places'), ('open-s', 'What is proved')], {})
