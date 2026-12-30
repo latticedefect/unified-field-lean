@@ -13,6 +13,7 @@
 -- module Vendor/Whole/Dec29/DimensionVelocity/Sixth.lean 6f8992620c164c28
 -- module Vendor/Whole/Dec29/DimensionVelocity/Spread.lean fa6700c612207554
 -- module Vendor/Whole/Dec30/GoldenLadder/Counts.lean 77baeea075bf609f
+-- module Vendor/Whole/Dec30/GoldenLadder/DedekindWire.lean 7d4fdc89b30e4e95
 -- module Vendor/Whole/Dec30/GoldenLadder/E8Cover.lean b0064515cac95f2c
 -- module Vendor/Whole/Dec30/GoldenLadder/EveryNorm.lean 1511fc71684b53e0
 -- module Vendor/Whole/Dec30/GoldenLadder/EverySplit.lean 1d66c6c267f5a2f7
@@ -78,9 +79,11 @@
 'RH.GoldenLadder.hecke_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.E8Touch.one_class_photon_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.count_nat_dedekind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.lseries_icosians' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.pd_ram' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.count_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.odd_rung_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.even_rung_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.rung_six' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7947 MB, largest Lean process 6689 MB, 4 s compiling, done
+memguard: lowest available 14447 MB, largest Lean process 6645 MB, 16 s compiling, done

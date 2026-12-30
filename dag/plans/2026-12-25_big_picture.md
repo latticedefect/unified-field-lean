@@ -7977,3 +7977,11 @@ Tom: "they are all proved we're not using them enough in the unified field theor
 Tom: "Coxeter = fifth unit map / Prove E8's Coxeter element is x ↦ ζ x ω on the icosians under the fold (fifth unit × sixth turn)". Join 470 (`RH.TwinLink`, 19 theorems, standard axioms).
 
 **What it says.** Through the fold, `E₈` is the icosian ring. In one simple system of `E₈` (`coxW`), the Coxeter element is `x ↦ ζ x ω` (`coxeter_is_turn`): `ζ = ((φ − 1)/2, 0, ½, φ/2)` is one of the twelve fifth units, `ω = (1 + i + j + k)/2` the Hurwitz sixth turn. Six Coxeter turns are `x ↦ ζ x` and twenty-five are `x ↦ x ω` (`coxeter_six`, `coxeter_twentyfive`), so E8Fold's `C = C²⁵ · C⁶` is right times left. The golden element `C⁶ + C²⁴` is multiplication by `ζ + ζ̄ = 1/φ` (`coxeter_golden_turn`), and `C⁵ + C²⁵ = 1` is `ω + ω̄ = 1` (`coxeter_five`). The pentagon of shell 55 and the hexagon of the Hurwitz order are the two sides of one turn of `E₈`.
+
+### 10.439 The 30th: the icosian counts and the golden Dedekind zeta
+
+Tom: "Wire count_nat to the golden Dedekind zeta". Join 468 (`RH.GoldenLadder.DedekindWire`, 129 names in the folder, standard axioms).
+
+**What it says.** The local factors of `RH.GoldenLadder.count_nat` are the golden field's ideal counts `c(pʲ)` (`RH.GoldenResidue.c_split`, `c_inert`, `c_ram`), weighted by `pʲ` and convolved with the unitary squares `σ*₂` (`RH.GoldenLadder.locFac_eq`). So `#T(n) = 120 Σ_{d ∣ n} d c(d) σ*₂(n/d)` (`RH.GoldenLadder.count_nat_dedekind`). For `Re s > 4` the Dirichlet series of the counts is `120 ζ_K(s − 1) Σ σ*₂(n) n^{−s}`, with `ζ_K` Mathlib's Dedekind zeta of `ℚ(√5)` (`RH.GoldenLadder.lseries_icosians`), and `ζ_K(s − 1) = ζ(s − 1) L(s − 1, χ₅)` (`RH.GoldenLadder.lseries_icosians_zeta`, by `RH.GoldenResidue.dedekindZeta_eq`).
+
+**What it teaches.** The ladder's counts are read off the golden zeta function shifted by one, `ζ_K(s − 1)`: the shift is the norm weight in `Σ_{𝔞 ∣ (n)} N 𝔞`. With the classical `Σ σ*₂(n) n^{−s} = ζ(s) ζ(s − 2)/ζ(2s − 2)`, the whole series is `120 ζ(s) ζ(s − 2) ζ(s − 1) L(s − 1, χ₅)/ζ(2s − 2)`, every factor a zeta or `L`-function whose zeros the tree places on the line (`RH.Golden.goldenRH`).

@@ -513,6 +513,13 @@ the icosians of squared length `n` number `120 ∏ f(p, e)` for every `n` (`coun
 divisor sum over `ℤ[φ]`; the even rungs to 12 hold `120 · 6`, `120 · 60`, `120 · 510`, `120 · 3000`, `120 · 22464` and `120 · 186186`
 points (`rung_two` … `rung_twelve`).
 
+The counts are wired to the golden field's Dedekind zeta function (joins record 468). Its coefficients are the ideal counts
+`c(n)` of `ℚ(√5)` (`RH.GoldenResidue.c`, with `ζ_K = ζ · L(χ₅)`, `dedekindZeta_eq`), and prime by prime the local factors of
+`count_nat` are `Σ_{j ≤ i} p^j c(p^j) σ*₂(p^{i−j})`, where `σ*₂` sums the squares of the unitary divisors (`locFac_eq`). So
+`#T(n) = 120 Σ_{d ∣ n} d c(d) σ*₂(n/d)` (`RH.GoldenLadder.count_nat_dedekind`), and for `Re s > 4` the Dirichlet series of the counts
+is `Σ #T(n) n^{−s} = 120 ζ_K(s − 1) Σ σ*₂(n) n^{−s}`, with Mathlib's `NumberField.dedekindZeta` of the golden field
+(`lseries_icosians`, `lseries_icosians_zeta`). The second factor is `ζ(s) ζ(s − 2)/ζ(2s − 2)` (classical, not in Lean).
+
 That the 144 copies of the 600-cell on shell 55 are also the Fibonacci number `F(12)` happens once (joins record 449). The only square
 Fibonacci numbers are 0, 1 and 144 (`RH.FibSquares.fib_isSquare_iff`, Cohn's theorem of 1964, for every index). Its moduli are the
 doubling orbit `3, 7, 47, 2207, …`, square and subtract 2: modulo each of them a Fibonacci number met again after a shift has its
