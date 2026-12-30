@@ -234,6 +234,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      and squarefree, the count above divided by 120 is a Fibonacci number only at `m = 1` and at `m = 5`, where it is 144 (`fib_rung_iff`).
      For twin primes `p (p + 2) + 1` is a Fibonacci number only at `(11, 13)`, so `144 = F(12)` is at once the count on that rung and the shell of the next
      one, and no other twin pair does this (`RH.TwinLink.twin_square_fib_iff`, `rung_twin_square_iff`).
+     On the waves, `b(11) b(13) = b(F(12) − 1)` for every odd Hecke wave, one below that shell, and no other twin pair is read one below a Fibonacci number
+     (`wave_sixth_shell`, `link_fib_iff`).
    - Hermite's bounds in dimensions 8 and 24, and who reaches them: every lattice in `ℝ⁸` has a vector `v ≠ 0` with `|v|⁸ ≤ 16 · covol`, every lattice in
      `ℝ²⁴` one with `|v|²⁴ ≤ 2²⁴ · covol`; at covolume 1 every nonzero vector has length at least `√2` only in `E₈`, and at least `2` only in the Leech
      lattice, up to isometry. The centres of every periodic packing of the best density in `ℝ²⁴` are one translate of a rotated, scaled Leech lattice. On
