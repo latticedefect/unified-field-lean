@@ -24,9 +24,12 @@
 -- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean c581b19830f328eb
 -- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean c92cfa3570c80d70
 -- module Vendor/Whole/Dec30/ThesisDirac/HandsStay.lean 90f96f0a91b76010
+-- module Vendor/Whole/Dec30/ThesisDirac/NearSites.lean 508cee01f824a274
 -- module Vendor/Whole/Dec30/ThesisDirac/OneWilson.lean 85c31ac231dc0a5b
 -- module Vendor/Whole/Dec30/ThesisDirac/RestClock.lean 8b9ed66339724fb6
 -- module Vendor/Whole/Dec30/ThesisDirac/SiteEquation.lean f75998d11be7fecc
+-- module Vendor/Whole/Dec30/ThesisDirac/SpaceField.lean 6712d53757d4da11
+-- module Vendor/Whole/Dec30/ThesisDirac/WhatPulls.lean 595833a54a828dee
 -- module Vendor/Whole/Dec30/ThesisDirac/WilsonGap.lean f0e6ce69d2d1d1a8
 -- module Vendor/Whole/Dec30/TwinLink/NormPi.lean 02ec12f12994e492
 -- module Vendor/Whole/Nov17/YmGapNewer/LinkHolonomy.lean 2b06f2f173809cd3
@@ -200,6 +203,32 @@
 'RH.ThesisDirac.joint_field' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.self_is_least' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.golden_makes_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.near_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.near_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.entropy_is_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.closed_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.no_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.rest_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.one_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.pot_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.massPot_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.space_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.space_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.electron_and_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.dome_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.field_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.matter_field_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.field_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.uniform_electron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.pull_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.own_kind_lighter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.golden_heavier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.full_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.full_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.full_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ChemicalPotential.lawStep_unique_min' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ChemicalPotential.lawStep_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -241,4 +270,4 @@
 'RH.GhostField.phi4_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.T4_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.norm_three_add_phi_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7442 MB, largest Lean process 10365 MB, 25 s compiling, done
+memguard: lowest available 7852 MB, largest Lean process 9239 MB, 50 s compiling, done
