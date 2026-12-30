@@ -11424,3 +11424,46 @@ finite arithmetic operator, as the chapter itself says in §14.4.3.
 **What it teaches.** `α` runs because the sea screens a charge, and screens less at a short wavelength. The boost is why the answer is simple: each pair is counted in its own rest frame, and there the wave vector is in one place only, `q² + 4E²`. The infinite part does not see the kick; it is where a value at rest would have to come from, and it says nothing about it.
 
 **Triviality, and what it does not say.** The result is Uehling's and Serber's (1935). New in the tree is the way from the matrices to the closed form with nothing between them put in but second-order perturbation theory for the whole sea (each of its terms is `lowering`) and the value at rest. Before the proof the three-dimensional sum was compared with the one integral at three wave vectors, and the limit with `loop` at three kicks.
+
+## 374. The two hands of the Dirac spinor and the clog: the charge bound with its remainder, and the cheapest clog has one hand, 2026-12-29
+
+Tom: "have we connected the dirac spinor to any of this", "the dirac 4d spinor", "chase this its there", "Yes, one-handed".
+Lean: `Vendor/Whole/Dec29/DiracHands/{Hands, ClogHand}.lean`, `RH.DiracHands` and `RH.ClogLimit.{cut_charge, cheapest_one_hand}`, 13 theorems, `#print axioms` standard, no `sorry`; `lake build` of both. Not checked by a second reader.
+
+**The join.** The 4D Dirac spinor is two Weyl spinors, one for each factor of `Spin(4) = SU(2) × SU(2)`; those factors act on the self-dual and
+anti-self-dual plaquette planes, three each ('t Hooft's symbols). The topological charge is `‖F⁺‖² − ‖F⁻‖²` and the action `‖F⁺‖² + ‖F⁻‖²`. The
+tree's `RH.FractalFabric` charge (`RH.ClogLimit.charge`, the signed sum of the twenty-four ways through a cell, `cross_curl`: products of the curls
+of crossed faces) is the lattice `F ∧ F`, and `charge_le` (`|charge| ≤ en/2`) is the inequality between the two hands. The clog, two crossed units
+of 't Hooft flux, has charge an odd multiple of `2π² = vol(S³)` (`odd_flux`), topological charge one half, and its least cost tends to `π²`
+(`clog_limit`): it meets the bound in the limit.
+
+**Proved, with no hypothesis.**
+- **`term_eq`**: for a unit quaternion `w` and `t = ±1`, `(‖p‖² + ‖q‖²)/2 − t Re(w⁻¹ p q) = ‖p − t w q*‖²/2`.
+- **`hands_le`**: for every field of unit quaternions on every finite lattice and `σ = ±1`, `σ · charge + hand σ ≤ en/2`, where `hand σ` is
+  `Σ_x ¼ Σ |lc| ‖curl_ab(x) − σ lc · way(x) · curl_cd(x + a + b)*‖²/2`: `charge_le` with its remainder. `hand_min_le`: the smaller defect is at
+  most `en/2 − |charge|`. `one_hand_of_eq`: meeting the bound leaves one defect zero.
+- **`face_of_hand`**: with no defect, every face's curl is its crossed face's carried round the corner, `curl_ab(x) = σ lc · way(x) ·
+  curl_cd(x + a + b)*`; near the identity (`way ≈ 1`, a curl a pure quaternion, `q* = −q`) that is `F_ab = −σ ε_abcd F_cd`, one hand.
+- **`cut_charge`**: the steps of `RH.ClogLimit.cut_bound` with the charge as the conclusion: a calm field with two crossed units, read slice by
+  slice from a good cut, has unit links, costs half the field, and has `|charge| ≥ 16π² − (bigK/4) Λ`.
+- **`cheapest_one_hand`**: for every `ε > 0`, on every block from some size on, the cheapest field with two crossed units on the double of the
+  block (cost at most `64π²`), read from a good cut, has `min(hand₊, hand₋) ≤ ε`. **The cheapest clog is one-handed in the limit.**
+
+**What it says about the trial clog.** The core of `RH.ThickClog.trial` (`TilePays.lean`) is 't Hooft's twisted self-dual field: in the central
+`l × l` square the 23-flux is spread at `π/l²` a face (`al3`) and the short sheet has curvature `π/l²` on every face (`sheetE_face`, `kap l 0`),
+abelian (`E_zero`), equal areas, cost `π²`. Its excess (computed near `102`, bound `461`) is the join to the flat twisted walls, where the field
+has curvature in the short sheet and none in the long one: two hands. A longer join does not help: the frame of the short sheet can turn only at
+full curvature (`way_ok`), which costs `π²/(2l²)` for each place of the long plane, so a join of length `R` costs at least about `2π²(R/l + R²/l²)`.
+
+**What it is not.**
+- Not the gap. The string's price at weak coupling is still bounded with `461` (`RH.ThickClog.thick_cost`); bringing it to `π²` needs a field that
+  is one-handed everywhere between walls at rest, the self-dual fractional instanton on `T² × R²`, non-abelian and with no closed form (found
+  numerically by González-Arroyo and Montero; computed here `6.67`, `9.07`, `9.47` at `l = 2, 3, 4`).
+- No spinor field is put on the lattice: the Dirac spinor enters through its group's two hands. Its zero mode on the clog (the index theorem) is
+  not in the tree.
+- `cheapest_one_hand` is for the clog on the double of a block of four equal sides, read in the temporal gauge of a good cut.
+
+**What it teaches.** The price `π²` that the fabric charges for a clog is the price of one hand. The clog's field becomes self-dual: each face
+carries what its crossed face carries, turned by the way round the cell, and the defect of the other hand goes to zero. The two hands of the Dirac
+spinor are the two halves of the plaquette planes, and the clog lives in one of them. On the small twisted torus this is the semiclassical
+mechanism of confinement (fractional instantons, Tanizaki and Ünsal): a dilute gas of one-handed clogs at weight `e^{−π²β}`.

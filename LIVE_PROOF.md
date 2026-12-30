@@ -1373,3 +1373,10 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   model is two SU(2) Wilson theories; the mass term `Re tr(U_L U_R†)` joins the hands and at large mass leaves one SU(2) theory at `2β`: the same open link. *As matter*
   (`RH.QuarkPair`, `Vendor/Whole/Dec27/DefectClimb/QuarkPair.lean`, Wilson's lattice Dirac operator on the tree's links) it screens, and in the chiral limit gives massless pions: it is the matter test of
   `dag/YM_MAP.md`, not a route. What carries over from 2D is the analogy itself: the 2D O(3) model is the counterpart of 4D Yang–Mills, not of a 4D spin model.
+
+- **YM, the two hands and the clog** (Tom: "the dirac 4d spinor", "chase this its there", "Yes, one-handed"; `Vendor/Whole/Dec29/DiracHands/`,
+  13 theorems, standard axioms). The Dirac spinor's line, continued: `charge_le` is the inequality between the two hands of `Spin(4)`, and its
+  remainder is the defect of one hand (`RH.DiracHands.hands_le`, `face_of_hand`: no defect is lattice self-duality). The cheapest clog has one
+  hand's defect below any `ε` on large blocks (`RH.ClogLimit.cheapest_one_hand`, with `cut_charge`). The long join of the thick clog to the walls
+  was tried on paper and fails: the short sheet's frame turns only at full curvature, `π²/(2l²)` a place, so a longer join costs more; the string's
+  price reaches `π²` only with a field one-handed everywhere between walls at rest. Open: that field, and the index theorem on the clog.

@@ -7289,3 +7289,14 @@ bridge (`bridge240`) is the difference of two root counts, on the one line throu
 Tom: "prove the one-loop running so it's not put in". Join 373, `RH.SpinSlip.Sea*`, 23 theorems, standard axioms. A static field mixes the full states of Dirac's sea with the empty ones; `mixing` is a trace of the tree's Dirac matrices. The sum over all pairs, seen from each pair's rest frame (`boost_mixing`, `seaSum_boost`), is one integral, and with the value at rest held and the cut taken away it gives the tree's `invAlpha a η` (`running_proved`). `loop`, put in since 26 December, is a theorem now.
 
 **The two divergences.** The ultraviolet part is infinite and the same for every kick (`rest_infinite`, `any_bare`), so it goes into the value at rest and tells nothing of it. In the infrared the mean number of photons is infinite and the chance of light is 1 (`two_ends`).
+
+### 10.356 The 29th: the clog has one hand
+
+Tom: "the dirac 4d spinor", "chase this its there", "Yes, one-handed". Join 374. The Dirac 4-spinor is two Weyl hands of `Spin(4) = SU(2) × SU(2)`,
+acting on the self-dual and anti-self-dual plaquette planes. `RH.DiracHands.hands_le`: for every field of unit quaternions, `σ · charge + hand σ ≤ en/2`,
+`RH.ClogLimit.charge_le` with its remainder, the defect of one hand; `face_of_hand`: no defect means each face carries its crossed face's curl round the
+corner, `F_ab = −σ ε_abcd F_cd` near the identity. `RH.ClogLimit.cheapest_one_hand`: the cheapest clog, whose cost tends to `π²` against charge one
+half, has one hand's defect below any `ε` on large blocks. 13 theorems, standard axioms.
+
+**What it says.** The clog's price `π²` is the price of one hand: the cheapest clog is a self-dual fractional instanton in the limit. The 461 of the
+thick clog is the two-handed join to the walls; one-handed everywhere is what would bring the string to `π²`.

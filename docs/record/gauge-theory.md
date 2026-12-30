@@ -124,6 +124,15 @@ cost (`charge_le`) and hardly changes when the links move (`drift`). Cut along a
 round; the charge is the flux through the layer where the turn has real part `0`, and that flux is an odd number of half turns (`odd_flux`). The
 size from which it holds is not known, and the blocks have four equal sides. On a few steps the clog is a few flips and costs less.
 
+**The clog has one hand.** The 4D Dirac spinor is two Weyl spinors, one for each factor of `Spin(4) = SU(2) × SU(2)`, and those factors act on the
+self-dual and anti-self-dual plaquette planes, three each. The charge is `‖F⁺‖² − ‖F⁻‖²` and the cost `‖F⁺‖² + ‖F⁻‖²`, so `charge_le` is the
+inequality between the two hands, and its remainder is the defect of one hand: `σ · charge + hand σ ≤ en/2` for every unit field
+(`RH.DiracHands.hands_le`), and with no defect each face carries its crossed face's curl round the corner, `F_ab = −σ ε_abcd F_cd` near the identity
+(`face_of_hand`). The cheapest clog meets the bound in the limit, so on large blocks one of its hands has a defect below any `ε`
+(`RH.ClogLimit.cheapest_one_hand`, through `cut_charge`): it is a self-dual fractional instanton of charge one half. The thick clog's core is
+'t Hooft's self-dual field of constant curvature, and its `461` is the two-handed join to the walls; a field one-handed everywhere between walls at
+rest, the non-abelian instanton on `T² × R²`, would bring the string's price to `π²`.
+
 **From `L` to `2L`.** At a fixed side the weight of the clog falls like `e^{−e(L)β}`, `e(L)` the least cost there (`RH.ClogStep.count_rate`). As
 `e(L)` climbs to `π²`, there is no factor `λ > 0`, however small, by which the weight is kept at every doubling from some size and some
 coupling on (`no_uniform_step`). A Monte Carlo from side `2` to side `4` has it grow by `e^{2.0}` at `β = 2.25` and fall from `β ≈ 3.3` on
