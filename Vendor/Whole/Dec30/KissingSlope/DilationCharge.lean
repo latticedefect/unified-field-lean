@@ -66,15 +66,6 @@ section General
 
 variable {d : ℕ}
 
-/-- The dilation operator is the derivative of the dilation flow at unit scale. -/
-theorem euler_hasDerivAt (g : 𝓢(EuclideanSpace ℝ (Fin d), ℂ)) (x : EuclideanSpace ℝ (Fin d)) :
-    HasDerivAt (fun t : ℝ => g (t • x)) (euler g x) 1 := by
-  rw [euler_apply]
-  have hl : HasDerivAt (fun t : ℝ => t • x) x 1 := by
-    simpa using (hasDerivAt_id (1 : ℝ)).smul_const x
-  have h := (g.differentiableAt (x := (1 : ℝ) • x)).hasFDerivAt.comp_hasDerivAt (1 : ℝ) hl
-  simpa using! h
-
 /-- A sum over the dual of a self-dual lattice is a sum over the lattice. -/
 theorem tsum_dual_self (Λ : Submodule ℤ (EuclideanSpace ℝ (Fin d)))
     (h : SPPort.SchwartzMap.dualLattice (d := d) Λ = Λ) (g : EuclideanSpace ℝ (Fin d) → ℂ) :
@@ -387,5 +378,14 @@ elab "#assert_not_uses " thm:ident " [" bad:ident,* "]" : command => do
 /-- error: RH.KissingSlope.kissing_from_slope uses SPPort.SpherePacking.Dim24.fRadial_hasDerivAt_two -/
 #guard_msgs in
 #assert_not_uses kissing_from_slope [SPPort.SpherePacking.Dim24.fRadial_hasDerivAt_two]
+
+-- The Leech instance of the kissing law (`leech_euler`, `KissingLaw.lean`) uses no zero of `f`, `𝓕f`, `a` or `b`, single
+-- or double, and not Math Inc's slopes at `2`: `kissing_law` derives the zeros from the signs and tightness.
+#assert_not_uses leech_euler [RH.KissingSlope.fRadial_deriv_zero, RH.KissingSlope.fhatRadial_deriv_zero,
+  RH.KissingSlope.fhatRadial_deriv_two, RH.KissingSlope.fhat_zero_shell, RH.KissingSlope.f_zero_shell,
+  SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul, SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul,
+  SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt,
+  SPPort.SpherePacking.Dim24.bRadial_hasDerivAt_zero_of_two_lt,
+  SPPort.SpherePacking.Dim24.fRadial_hasDerivAt_two, SPPort.SpherePacking.Dim24.fhatRadial_hasDerivAt_two]
 
 end RH.KissingSlope

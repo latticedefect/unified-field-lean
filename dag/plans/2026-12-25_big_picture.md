@@ -8453,3 +8453,11 @@ Tom: "Every level". Join 536 (7 theorems, standard axioms, the FLT inputs undern
 **What it says.** At every prime level `p` and for every prime `ℓ ≠ p`, every eigenvalue of the supersingular Hecke family is the vacuum's `ℓ + 1`, whose Ihara factor winds `2, 1, 0` round `|u| = ℓ^{−σ}` with walls at `σ = 0, 1`, or its factor winds `2` below `σ = ½` and `0` above (`every_level_walls`, from `RH.FltInputs.ramanujan_every_level` and `mode_walls`).
 
 **What it teaches.** The strip's anatomy at 167 holds at every level: walls at its edges for the vacuum, a jump by two at the critical line for every other mode.
+
+### 10.501 The 30th: one kissing law
+
+Tom: "connect them.. they are the same thing it proves the math". Join 538 (`RH.KissingSlope`, `KissingLaw.lean`, 9 theorems).
+
+**What it says.** On every lattice where the Cohn–Elkies bound is tight for `f`, `f` vanishes on the lattice and `𝓕f` on the dual (`tight_vanish`), and the minimal vectors carry all the dilation, `Σ_{‖v‖² = m} (Ef)(v) = −d · f(0)` (`kissing_law`). `leech_euler` (`196560 · 2 f′(2) = −24`) and `e8_euler` (`240 · 4 g_u′(2) = −8`) are its instances; the Leech one uses no zero of `f`, `𝓕f`, `a` or `b`.
+
+**What it teaches.** The magic function's zeros and its slope at the kissing radius follow from the signs and tightness alone; the kissing number is `−d · f(0)` divided by the slope.

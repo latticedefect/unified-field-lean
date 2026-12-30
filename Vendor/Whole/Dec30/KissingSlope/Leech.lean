@@ -1,5 +1,5 @@
 import Mathlib
-import Vendor.Whole.Dec30.KissingSlope.EulerPoisson
+import Vendor.Whole.Dec30.KissingSlope.KissingLaw
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.F.SpecialValues
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.A.Zeros.DoubleZeros
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.B.Zeros
@@ -241,49 +241,41 @@ theorem fhatRadial_deriv_two : deriv fhatRadial 2 = 0 := by
 
 /-! ## 5. The Leech lattice: the slope and the minimal vectors -/
 
-/-- The dilation identity on Leech: `d·𝓕f + E𝓕f` is `24` at the origin and `0` elsewhere. -/
-theorem leech_dual_term (m : ℝ²⁴) (hm : m ∈ LeechLattice) :
-    (24 : ℂ) * 𝓕 f m + euler (𝓕 f) m = if m = 0 then 24 else 0 := by
-  by_cases h0 : m = 0
-  · subst h0
-    rw [if_pos rfl, euler_fhat, norm_zero, Complex.ofReal_zero, zero_mul, add_zero, fhat_zero, mul_one]
-  · rw [if_neg h0]
-    obtain ⟨k, hk, hk'⟩ := RH.EnergyLP.leech_norm_sq hm h0
-    rw [fhat_zero_shell hk hk', euler_fhat, norm_eq_sqrt hk']
-    rcases Nat.lt_or_ge 2 k with h3 | h2
-    · rw [fhatRadial_deriv_zero h3]; ring
-    · have hk2 : k = 2 := le_antisymm h2 hk
-      subst hk2
-      rw [sqrt_two_mul_two, fhatRadial_deriv_two]
-      ring
-
-/-- The dilation identity on Leech: `E f` is `2 f′(2)` on the kissing shell and `0` elsewhere. -/
-theorem leech_euler_term (v : ℝ²⁴) (hv : v ∈ LeechLattice) :
-    euler f v = if ‖v‖ ^ 2 = 2 * (2 : ℕ) then 2 * deriv fRadial 2 else 0 := by
-  rw [euler_f]
-  by_cases h0 : v = 0
-  · subst h0; simp
-  · obtain ⟨k, hk, hk'⟩ := RH.EnergyLP.leech_norm_sq hv h0
-    rcases Nat.lt_or_ge 2 k with h3 | h2
-    · rw [if_neg (shell_ne hk' (by omega)), norm_eq_sqrt hk', fRadial_deriv_zero h3, mul_zero]
-    · have hk2 : k = 2 := le_antisymm h2 hk
-      subst hk2
-      have hn : ‖v‖ = 2 := by rw [norm_eq_sqrt hk', sqrt_two_mul_two]
-      rw [if_pos hk', hn]
-      push_cast; ring
-
-/-- **The dilation identity on the Leech lattice**: `N · 2 f′(2) = −24`, `N = r_Λ(2)` the number of minimal vectors. -/
+/-- **The dilation identity on the Leech lattice**: `N · 2 f′(2) = −24`, `N = r_Λ(2)` the number of minimal vectors. It
+is the Leech instance of `kissing_law` (`KissingLaw.lean`): it uses the signs of `f` and `𝓕f`, their realness,
+`f(0) = 𝓕f(0) = 1` and the norms of Leech, and no zero of `f` or `𝓕f` (those `kissing_law` derives; the check
+`#assert_not_uses leech_euler` is in `DilationCharge.lean`). -/
 theorem leech_euler : (RH.PlaneJoins.rR LeechLattice 2 : ℂ) * (2 * deriv fRadial 2) = -24 := by
-  have hP := euler_poisson LeechLattice f
-  simp only [Nat.cast_ofNat] at hP
-  rw [tsum_congr fun v : LeechLattice => leech_euler_term v v.2, tsum_shell, leech_covolume,
-    tsum_dual_eq LeechLattice RH.EnergyLP.leech_dual (fun x => (24 : ℂ) * 𝓕 f x + euler (𝓕 f) x)] at hP
-  rw [hP, tsum_congr fun m : LeechLattice => leech_dual_term m m.2, tsum_origin]
-  push_cast
-  ring
+  have hFreal : ∀ x, ((𝓕 f x).re : ℂ) = 𝓕 f x := fun x => by rw [fourier_eq_FT]; exact f_real_fourier x
+  have hpos : ∀ x, 0 ≤ (𝓕 f x).re := fun x => by rw [fourier_eq_FT]; exact f_cohnElkies₂ x
+  have hmin : ∀ v ∈ LeechLattice, v ≠ 0 → 2 * ((2 : ℕ) : ℝ) ≤ ‖v‖ ^ 2 := by
+    intro v hv h0
+    obtain ⟨k, hk, hk'⟩ := RH.EnergyLP.leech_norm_sq hv h0
+    rw [hk']
+    have : (2 : ℝ) ≤ k := by exact_mod_cast hk
+    push_cast; linarith
+  have hneg : ∀ x : ℝ²⁴, 2 * ((2 : ℕ) : ℝ) ≤ ‖x‖ ^ 2 → (f x).re ≤ 0 := by
+    intro x hx
+    apply f_cohnElkies₁
+    push_cast at hx
+    nlinarith [norm_nonneg x]
+  have htight : (ZLattice.covolume LeechLattice : ℂ) * f 0 = 𝓕 f 0 := by
+    rw [leech_covolume, f_zero, fhat_zero]
+    simp
+  have h := kissing_law LeechLattice f f_real hFreal (m := 2 * ((2 : ℕ) : ℝ)) hmin hneg hpos htight
+  have hshell : ∀ v : LeechLattice, (if ‖(v : ℝ²⁴)‖ ^ 2 = 2 * ((2 : ℕ) : ℝ) then euler f v else 0) =
+      (if ‖(v : ℝ²⁴)‖ ^ 2 = 2 * ((2 : ℕ) : ℝ) then 2 * deriv fRadial 2 else 0) := by
+    intro v
+    by_cases hs : ‖(v : ℝ²⁴)‖ ^ 2 = 2 * ((2 : ℕ) : ℝ)
+    · rw [if_pos hs, if_pos hs, euler_f, show ‖(v : ℝ²⁴)‖ = 2 by rw [norm_eq_sqrt hs, sqrt_two_mul_two]]
+      push_cast; ring
+    · rw [if_neg hs, if_neg hs]
+  rw [tsum_congr hshell, tsum_shell, f_zero] at h
+  push_cast at h
+  linear_combination h
 
 /-- **The slope from the minimal vectors**: `f′(2) = −1/16380`, forced by the `196560` minimal vectors of the Leech
-lattice, the zero pattern of `f` and `𝓕f`, and `𝓕f ≥ 0` (not by Math Inc's `a′(2)`, `b′(2)`). -/
+lattice, the signs of `f` and `𝓕f` and `f(0) = 𝓕f(0) = 1` (`kissing_law`; not by Math Inc's `a′(2)`, `b′(2)`). -/
 theorem slope_from_kissing : deriv fRadial 2 = -1 / 16380 := by
   have h := leech_euler
   rw [show RH.PlaneJoins.rR LeechLattice 2 = 196560 from RH.ThroatNodes.leech_shells.2.2] at h
