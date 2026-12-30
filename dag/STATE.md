@@ -1210,7 +1210,7 @@ that does not close as the volume grows, and its transport along their levels. T
 - **The modular surface's Maass and scattering side sees `ζ` on `Re s = 1`, not on the line.** The zeros are the resonances at `ρ/2`
   (sealed `RH.Paths.Scattering.isPole_phi_iff`, `rh_iff_resonances_quarter`; `RH.Hammer.ResonanceStrip.zeta_resonance_strip`: squeezing
   the spectrum toward `½` cannot see RH); the Maass–Selberg kernel's prime weight sits on `Re s = 1` (sealed
-  `RH.EisensteinRung.ms_line_nonneg`, with `MaassSelbergRealisation` a named input); the cusp forms do not carry `ζ`
+  `RH.EisensteinRung.ms_line_nonneg`, with `MaassSelbergRealisation` a named input, proved on 12-30 at every height `T ≥ 1` by the truncated Eisenstein series, `RH.WaveSystem.TrackC2.maassSelbergRealisation`, join 505; and the surface's own Lax–Phillips system has the zeros as its eigenvalues, `RH.WaveSystem.surface_modularSpectrum`); the cusp forms do not carry `ζ`
   (`2026-11-03_horn_dissolve`: the Maass spectrum by Hejhal, the zeros entering through the continuous spectrum's winding;
   `2026-11-04_horn_levinson`); the Lax–Phillips margin is indefinite whether RH holds or not (`plans_2026-11-02/lp_margin/`). None of
   it is built for the Bianchi groups (`PSL₂(ℤ[i])`, the paper `literature/papers/declerck2025wdwbianchi.md`); what exists there is
