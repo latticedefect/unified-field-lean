@@ -16373,6 +16373,11 @@ import Vendor.Whole.Dec30.ThesisCh9.Joint
 import Vendor.Whole.Dec30.ThesisCh9.Blocked
 import Vendor.Whole.Dec30.ThesisCh9.AdsThermal
 import Vendor.Whole.Dec30.ThesisCh9.BlockedRunning
+import Vendor.Whole.Dec30.ThesisCh8.Roots
+import Vendor.Whole.Dec30.ThesisCh8.Octonion
+import Vendor.Whole.Dec30.ThesisCh8.Generations
+import Vendor.Whole.Dec30.ThesisCh8.F4
+import Vendor.Whole.Dec30.ThesisCh8.Axioms
 import Vendor.Whole.Dec30.FiveProved.MKSpectral
 import Vendor.Whole.Dec30.FiveProved.PurerInputs
 import Vendor.Whole.Dec30.GoldenLadder.GoldenErrorTerm

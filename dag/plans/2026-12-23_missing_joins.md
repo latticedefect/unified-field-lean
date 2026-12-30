@@ -14613,6 +14613,46 @@ Tom: "Join it". Lean: `Vendor/Whole/Dec30/FiveProved/TwistJoin.lean` (`RH.TwistJ
 
 **Not joined.** FluxThree's eight sectors (twists in two or three planes at once); the three planes inside one time slice.
 
+## 520. Thesis chapter 8 on the tree's `E8` roots: one profile for every root, the split `144 = 32 + 112`, isotropy to degree six, and the neutral 72 as the colour centraliser, 2026-12-30
+
+Tom: "lets move onto chapter 8 of the thesis final", "so lets mine the physics and close gaps". Lean: `Vendor/Whole/Dec30/ThesisCh8/Roots.lean` (`RH.ThesisCh8`, 6 theorems; `#print axioms` in `ThesisCh8/Axioms.lean`, standard).
+
+**What was there**, used by name. `RH.GluedGenus.e8RootsDbl`, `e8_inner_values_vendored`, `e8_inner_counts_vendored`, `sum_comp_of_mem_vendored`, `e8_moment_eight_e1_vendored` (`Vendor/Dec12/Designs.lean`). The thesis's `E8ColorDecomposition.lean`, `RootSectorDecomposition.lean` state integer sums only.
+
+**What is here.** **`row_sum`**: any function of the inner product summed from one root is the same for every root. **`fourth_moment`**, **`confinement_split`**: `144 = 2·2⁴ + 112·1` from every root. `moments_along_a_root`: `60, 36, 30, 39`; **`eighth_differs`**: `39 ≠ 57/2` (the axis value). **`neutral_iff_orth`**: the roots with `x₀ = x₁ = x₂` are exactly those orthogonal to the colour `A₂`.
+
+**What it teaches.** Table II of §8.3.5 ("every row sums to 144", the "equivalence principle") is `E8`'s inner-product distribution, not a coupling. The `C₃`-fixed 72 of §8.3.3–8.3.4 and the `E₆` 72 of §8.3.1 are one set. By enumeration of the 240 roots (numbers, not yet Lean): the neutral 72 split `72 + 72`, every matter root `32 + 112`, the six colour roots see no neutral root; 27 matter roots on each weight of `3 ⊕ 3̄`; triality `0` on the 78 adjoint roots and `±1` on 81 each, so `E8 ⊃ (SU(3) × E₆)/ℤ₃`: the centre appears with the chosen plane, as for `G₂ ⊃ SU(3)` (ym_gap `stab_ell`, `noCentreG2`).
+
+**Triviality.** `row_sum` is the tree's counts summed. A first version decided the sector counts by kernel enumeration of `e8RootsDbl` and peaked at 16 GB; they are to be redone on small explicit sets.
+
+## 521. The integral octonions pick out the time axis: the three Hurwitz lines meet at `e₇`, and colour's complex structure is alternativity, 2026-12-30
+
+Tom: "physics might close map gaps be a bit speculative a lot of things are here maybe just not identified". Lean: `Vendor/Whole/Dec30/ThesisCh8/Octonion.lean` (7 theorems).
+
+**What was there.** `RH.Connect.Octavians.Oct`, `Oct.alternative_left_vendored`, `eI_sq_vendored`, `fanoLines`, `Omega`, `OnLine`, **`Omega_quaternion_lines_vendored`** (three quaternion lines carry 24 octavians, `2T`; four carry 8, `Q₈`).
+
+**What is here.** **`colour_complex_structure`**: `e(ex) = −x` for every imaginary unit. `colour_preserves_plane`, `colour_frame` (`e₁ ↦ −e₆, e₂ ↦ e₅, e₃ ↦ e₄`). `fano_three_four`. **`hurwitz_lines_meet_at_time`**: the 24-lines are exactly the lines through `e₇`, `e₇` is the only point on all three, the other lines carry 8. `assoc_counts`: 42 and 168.
+
+**What it teaches.** §8.1.2's gap (the stabiliser theorem selects no direction) closes on the lattice: `G₂` is transitive on units, the octavians are not, and they single out `e₇` as the meeting point of the three planes where they contain the Hurwitz order, whose units are the automorphisms of the supersingular curve in characteristic 2. *Identification (speculative):* time is that axis, colour the three Hurwitz planes, matter the four `Q₈` lines; §8.5.2's `3 + 4` is arithmetic.
+
+## 522. `SU(2)_L × U(1)_Y` on the `E8` roots: one Standard Model generation in each weight of the outside `SU(3)`, 2026-12-30
+
+Tom: "keep going, close the F4 and SU(2) gaps". Lean: `Vendor/Whole/Dec30/ThesisCh8/Generations.lean` (13 theorems).
+
+**What is here.** `gen16` (the 16 roots `(1, −1, −1; y)`), **`gen16_roots`** (roots, in all three weights of the outside `3`). **`one_generation`**: `(4T₃, 12Y)` with `4T₃ = x₃ + x₄`, `12Y = 3(x₃ − x₄) − 2(x₅ + x₆ + x₇)` are those of `Q_L, u^c, d^c, L, e^c, ν^c`; `charges`: `Q = 2/3, −1/3, −2/3, 1/3, 0, −1, 1, 0`; **`colour`**: twelve quarks in four triplets, four leptons singlets. `gen10_roots`, **`exotics`**: the 10 is two Higgs doublets and `D, D^c`; `singlet_root`. **`su2L_root`**: `SU(2)_L` is the neutral root `e₃ + e₄`.
+
+**What it teaches.** `open:su2-u1-full-treatment` closes at root level: `SU(2)_L` is an honest `A₁` with `Q_L` and `L` as doublets (Witten's condition), its Weyl `ℤ₂` the place for an Atkin–Lehner involution (*speculative*). The `[111]` projection is not hypercharge: it is the `U(1)` of `E₆ ⊃ SO(10) × U(1)` (charges `−1, 2, −4` on `16, 10, 1`). The outside `A₂` counts generations, as §8.3.4's `3 × (16 ⊕ 16̄)` reads; §8.3.1's colour reading of it and §8.3.4's generation reading cannot both hold, and the charges choose generations.
+
+## 523. `F₄` from the Hurwitz units, and the colour `C₃` as `so(8)` triality, `2T/Q₈`, 2026-12-30
+
+Tom: "keep going, close the F4 and SU(2) gaps". Lean: `Vendor/Whole/Dec30/ThesisCh8/F4.lean` (7 theorems).
+
+**What was there.** Hurwitz units (`RH.TwinLink.hurwitz`; the octavian 24-lines, join 521); no `F₄` root system (the thesis's `F4AsMatter.lean`, `F4Web.lean` state integers).
+
+**What is here.** `hurw`, `d4`, `f4`, `cards` (24, 24, 48). **`d4_eq`**: `d4 = (1 + i)·hurw`. **`f4_root_system`**: integer Cartan numbers and closure under reflections; `two_lengths`. **`short_triplet`**: short roots = `Q₈ ∪ ωQ₈ ∪ ω²Q₈` = `8_v ∪ 8_s ∪ 8_c`. **`f4_triality`**: left multiplication by `ω` keeps the inner product, `f4` and `d4`, and cycles `8_v → 8_s → 8_c`; `omega_cube`: `ω³ = −1`.
+
+**What it teaches.** `F₄`'s short roots are the supersingular units at 2; the weights of its `26` are those 24 and `0` twice, so "`F₄(26)`" has a root-level object, and what remains of `open:orbit-b-F4-bridge-all-primes` is the map from the Hecke module. `open:c3-as-so8-triality` closes at root level: triality of `D₄ = so(8)` is `2T/Q₈ ≅ ℤ₃`, present on the colour planes (where the octavians carry `2T`) and absent on the matter lines (only `Q₈`).
+
 ## 524. Zero dilation charge on a self-dual lattice: the `d/4` law, and Math Inc's three slopes at the kissing radius from the minimal vectors, 2026-12-30
 
 Tom: "Zero dilation charge / Prove it for Fourier-even functions on self-dual lattices, with the d/4 law and a's identity". Lean: `Vendor/Whole/Dec30/KissingSlope/DilationCharge.lean`, `RH.KissingSlope`, 27 theorems, standard axioms (the folder's `Axioms.lean`, 98 prints), no `sorry`; one independent reader (no error; its fixes applied: the dimension-24 attribution, the covolume hypothesis dropped, the crossing equations named, a Lean dependency check, the E8 line of `EnergyLP/Universal.lean`). The write-up is on the sphere-packing page (sections "Every lattice" and "Dilation").
