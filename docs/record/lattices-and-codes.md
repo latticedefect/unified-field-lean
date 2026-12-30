@@ -142,7 +142,12 @@ minimum over the lattices of covolume 1 at large dilation (`latThroat_eq_twinZ`,
 magic function vanishes on every lattice vector, past `√2` it vanishes only at even squared lengths, so the lattice is even,
 and Mordell's theorem makes it `E8`. The free-boson theory on `E8` is solved: its partition function is `E₄(iβ)` with `240 σ₃(n)` states at
 `Δ = n`, and its Mellin transform in the temperature is the ladder's rung 8, `ζ(w) ζ(w − 3)` (`RH.HermiteJoin.twinZ_e8_eq_E4`,
-`e8_spectrum`, `twinZ_e8_mellin_zeta`, through the tree's `RH.E8Absorption` bridge).
+`e8_spectrum`, `twinZ_e8_mellin_zeta`, through the tree's `RH.E8Absorption` bridge). The Lehmer question has the same shape at rank 24. The 196560 minimal vectors of Leech are a spherical 11-design and not a
+12-design (`RH.LeechDesigns.minQ_isDesign_iff`); every Leech shell kills the isotropic weights of degree `≤ 11`, and in
+degree 12 its sums are a constant times `d₂(m)`, the coefficients of `Δ²`, so a shell is an isotropic 12-design exactly when
+`d₂(m) = 0` (`isIsoDesign_twelve_iff`), as an `E8` shell is an 8-design exactly when `τ(n) = 0`. `Δ²` is the difference of
+the two `T₂`-eigenforms of weight 24 over `ℚ(√144169)`, divided by `24√144169` (`heckeT_two_eq`, `sub_eq_smul_deltaSq`), so the Lehmer-type statement for `Δ²` is that
+they share no coefficient past `q¹` (`lehmerDeltaSq_iff_eigen`); it holds for `2 ≤ m < 50` (`lehmerDeltaSq_lt_fifty`).
 
 ## Hecke's theorem at every rank
 

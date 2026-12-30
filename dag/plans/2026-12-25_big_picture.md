@@ -7895,3 +7895,9 @@ Tom: "wire the sixth shell into the twin chain". Join 456 (`RH.TwinLink`, 3 theo
 Tom: "so the photon moving at 1/3 is the heat speed?", "Derive it from the hole". Join 457 (`RH.HotHole.hot_hole_is_photon_speed`, `eos_eq_tanh_mul`, `stefan_boltzmann`; standard axioms).
 
 **What it says.** Read on the boundary, the AdS hole has energy density `M` and pressure `−F`, and its equation of state is `p/ε = tanh η · tanh(log ρ)`: the vacuum's velocity times the horizon's. It is zero at the photon point, where the hole has no pressure, and rises to `tanh η = 1/(d − 1)` as the hole gets hot and its pressure grows as `T^d`. So the photon point's `1/3` is light's `p/ε` in `3 + 1` dimensions, not a speed of heat (which is `1/√3`), and it is the hot hole's equation of state.
+
+### 10.430 The 30th: Leech designs and `Δ²`
+
+Tom: "Leech designs and Δ²". Join 460 (`RH.LeechDesigns`, 113 theorems, standard axioms).
+
+**What it says.** The 196560 minimal vectors of Leech are a spherical 11-design and not a 12-design (`minQ_isDesign_iff`, in the tree's moment form). Every Leech shell kills the isotropic weights of degree `≤ 11`, and in degree 12 its sums are a fixed constant times `d₂(m)`, the coefficients of `Δ²` (`leech_harmonic_twelve`). So a shell is an isotropic 12-design exactly when `d₂(m) = 0`, as an `E8` shell is an 8-design exactly when `τ(n) = 0`. At weight 24 `Δ²` is the difference of the two `T₂`-eigenforms over `ℚ(√144169)`, divided by `24√144169` (`heckeT_two_eq`, `sub_eq_smul_deltaSq`), so the Lehmer-type statement for `Δ²` says the two conjugate eigenforms share no coefficient past `q¹` (`lehmerDeltaSq_iff_eigen`). It holds for `2 ≤ m < 50` (`lehmerDeltaSq_lt_fifty`, from Mathlib's `Δ` identified with the port's kernel table).
