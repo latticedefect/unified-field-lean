@@ -16235,6 +16235,7 @@ import Vendor.Whole.Dec30.ThesisDirac.FccDirac
 import Vendor.Whole.Dec30.ThesisDirac.FccLinks
 import Vendor.Whole.Dec30.ThesisDirac.FccField
 import Vendor.Whole.Dec30.ThesisDirac.ColourMass
+import Vendor.Whole.Dec30.ThesisDirac.EvenWaves
 import Vendor.Whole.Dec30.ThesisDirac.Axioms
 import Vendor.Whole.Dec30.HermiteJoin.Hermite
 import Vendor.Whole.Dec30.HermiteJoin.Twin

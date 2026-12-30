@@ -7921,3 +7921,11 @@ Tom: "wire the twin chain into the golden ladder". Join 461 (`RH.TwinLink`, 7 th
 Tom: "so heat moves at 1/√3, the sound speed", "prove the sound speed in lean and fix the page". Join 463 (`RH.HotHole.sound_speed`, `soundSq_s`, `sound_speed_ads5`; standard axioms).
 
 **What it says.** Along the hole the square of the sound speed is `c_s² = tanh η · tanh(η + log ρ)`, the photon point's speed times the body's speed at `s`. It is `0` on the line, where the horizons meet; exactly `tanh η = 1/(d − 1)` squared at the photon point, so there the sound speed is the photon point's own `1/3` (in `AdS₅`); positive exactly where the hole is a well; and hot it tends to the relativistic `1/√(d − 1)`, `1/√3`. Section 10.427 called the photon's `1/3` "not a speed of heat"; at the photon point it is one.
+
+### 10.434 The 30th: the place where the thesis looked for the mass
+
+Tom: "Look for the mass in §10.2.2's steps between the golden plane and the even waves". Join 464 (`RH.ThesisDirac`, 224 theorems in the folder, standard axioms).
+
+**What it says.** The flip has no steps from the golden plane to the thirteen even waves (`step_no_crossing`); its colours have. Red goes out to one even vector, blue to the same with the other sign, green stays (`crossing_red`, `crossing_blue`, `green_frob`). Go there and back, and the hands are joined by a mass term, the square of red against blue (`mass_both`). Where the hands meet, at the energy `−½`, its coefficient is exactly `152525/(4809476√5)` (`mass_where_hands_meet`).
+
+**What it teaches.** Three weights have two differences. The plane alone has the one, green against the mean of the other two; the steps that the cut throws away have the other, red against blue (`both_zero_iff`). With 10.421 the mass is in this picture what the inequality of the colours leaves on the electron's hands: in proportion in the first place, as a square in the second, and the two can cancel (`no_mass_curve`). For weights near 1 the network fixes the two rates, `0.2236` and `−0.01418` of a step. It does not say why the colours should weigh differently, and that is what a mass in numbers waits for.

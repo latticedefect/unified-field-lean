@@ -13601,3 +13601,29 @@ Tom: "so heat moves at 1/√3, the sound speed", "those 1/√3 those are the rel
 **Triviality.** `soundSq_eq` is a quotient of derivatives of closed forms. Particular: the factorisation as `v(1) · v(s)`, which makes it exactly `tanh η` at `s = 1`, `0` at `s = ½`, positive exactly on the wells. `dp/dε` is the thermodynamic sound speed of the boundary plasma for a large hole (no chemical potential).
 
 **Not shown.** Propagation of sound on the boundary (hydrodynamics), damping.
+
+## 464. The thesis's place for the mass: the steps between the golden plane and the even waves carry red against blue, and give the electron a mass term, 2026-12-30
+
+Tom: "Look for the mass in §10.2.2's steps between the golden plane and the even waves"; "so prove it and right it up in the page please". Lean: `Vendor/Whole/Dec30/ThesisDirac/EvenWaves.lean` (`RH.ThesisDirac`); the folder has now `#print axioms` on 224 theorems (`Axioms.lean`), standard, no `sorry`, `lake build`. An independent reader attacked the file twice: no theorem failed either time, but the first reading broke the operator the file was about and most of its header. The file was rebuilt on it, and `electron_equation` and `mass_keeps_off` were proved to answer the second; those two, `detour_matrix` and `symm_split` have not been read again. The page: `thesis10.html#even`.
+
+**The thesis**, §10.2.2: `gl(15)` cut by Frobenius is `169 + 26 + 26 + 4`; the blocks `26 + 26` "carry the cross-AL coupling — the Yukawa-mass mixing", and of the three colour parts of the step only the green one keeps the two planes.
+
+**What was there**, used by name: the golden plane with Dirac's matrices (join 444), steps weighted by a field and the shares of the three colours (join 451), `frob167`, `mass167`, `keeps_plane`.
+
+**In Lean.**
+- **`step_no_crossing`**, `hecke_no_crossing`: the step has nothing in that block, nor has anything that commutes with it. **`crossing_landing`**: a step weighted by a field has the differences of the field within the two Frobenius pairs. **`green_frob`**: green keeps both planes, the thesis's caveat. **`crossing_red`**, **`crossing_blue`**: red a block of rank one, from the second golden vector to the even vector with `½` on the cells 4, 6, 7, 8 and `1` on 13; blue its negative.
+- **`share_weigh`**, **`crossing_weigh`**, **`both_zero_iff`**: with the weights `x, y, z` on red, green, blue the plane has `((x + z)/2 − y)/(2√5)` of `γ⁰` and `x − z` goes out of it; there is no `γ⁰` on the plane and no step out of it only if `x = y = z`.
+- **`energies_of_parts`**, `gap_of_mass`, `gap_reached`: with a constant `a`, a part `b` of `γ⁵` and a part `m` of `γ⁰` the energies obey `(E − a)² = (p − b)² + m²`, so `|m|` is half the narrowest gap.
+- **`way_back`**, **`electron_equation`**: the step with the weights at both ends on the 15 cells, with the motion on the golden plane, takes the plane to the even waves and back by one block and its transpose; with the even waves removed (`integrate_out`, exact) the hands have an equation of their own with the way there and back added.
+- **`detour_matrix`**, **`mass_both`**, **`mass_keeps_off`**: the coefficient of `γ⁰`, both ways together, at any energy that is no eigenvalue of `B₂`: `((x + z)/2 − y)/(2√5) + (x − z)² (r(1 + E − E²) + 2E)/(32√5)`, `r(E) = (e₇ + e₈)·(E − B₂)⁻¹(e₇ + e₈)`; no energy of the equation on the hands is nearer to its constant part than this, taken at that energy.
+- **`hands_meet`**, **`mass_where_hands_meet`**, **`mass_from_even`**, **`no_mass_curve`**: with all weights 1 the hands meet at `E = −½`; there the coefficient is `(((x + z)/2 − y)/2 − c (x − z)²)/√5` with `c = 152525/4809476` exactly; with green at the mean of the other two all of it comes by the even waves; the two parts cancel on the curve `(x + z)/2 − y = 2c (x − z)²`.
+
+**What it teaches.** The thesis's cut separates the two differences there are between three weights. What it keeps has green against the mean of red and blue; what it throws away has red against blue. Both join the hands, the first in proportion, the second as a square. So the place the thesis named does carry a mass term, and for weights near 1 its size is fixed by the network: `−0.01418 (x − z)²` in units of the step, against `0.2236` for each unit of the first.
+
+**Triviality.** That a path out of the plane and back joins the hands is no surprise, because cells and hands are `θ₅` apart (`cells_tilted`). `integrate_out` is a Schur complement. `energies_of_parts` holds for any two matrices of trace zero that anticommute and square to one. That green stays and only `x − z` goes out is the colouring; what is about the network is the number `c`.
+
+**Checked outside Lean** (numpy, and on the page): the 15 cells with every step weighted and the motion on the golden plane. With the weights `1.05, 1, 0.95` half the narrowest gap is `0.000142`, the theorem gives `0.000142` in size; with `1.5, 1, 0.5` it is `0.0126` against `0.0142`. The theorem is right up to the second order in the differences of the weights from 1.
+
+**Not shown.** Why the colours should weigh differently, so no mass in numbers. `mass_where_hands_meet` is for weights near 1: for others the hands meet at another energy, and the even waves make the weighted step. The motion acts on the hands only and is put in. `52 = dim F₄` counts the places of the two blocks; that the brackets of the three colours fill all of them is the thesis's computation, not in Lean.
+
+**Two drafts were wrong before this.** The first said that the way there and back leaves the electron without mass, because one of its two energies is zero at the momentum zero; that took the part along `γ⁵` for part of the mass. The second had the field at one end of the step on both legs, which is the block of neither the thesis's step nor the symmetric one, and left out that the plane's own part adds to it.
