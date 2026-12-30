@@ -568,10 +568,10 @@ what we think it means, each kept apart from what is proved under it.
 1. **The coupling has to run with the scale.** The Yang–Mills gap at weak coupling comes down to one inequality on one box whose side grows with `β`
    (`RH.OneBox.SmallBox`). The quantised metric is open at the same place: its renormalisation has to run to zero as the points are refined, no faster
    than `1/n²` (`core_window`).
-2. **The waves.** Ramanujan's bound, the zeros on their line, Lindenstrauss's theorem for the classical limit, and the continuum of points
-   (`RootIInputs`, four fields).
+2. **The waves.** Lindenstrauss's theorem for the classical limit (published) and the continuum of points (`RootIInputs`). Ramanujan's bound and the zeros
+   on their line are proved in constantterm/gln, which Andrew Sutherland's comparator accepted on 30 December (`RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`).
 3. **A Hecke object in Wilson's theory.** The walks of the shtuka have their gap from Ramanujan's bound. The step from the walks to the lattice is open.
-4. **The object above rank 8**, as one object over all primes and infinity.
+4. **The object above rank 8**, as one object over all primes and infinity. At rank 16 one input is left, `CountCL`, the Hecke relation of the Ikeda lift.
 5. **One structure under the two sets of proofs.** OpenAI's and Alpöge's proofs both price tensors. Every cold price of the first gives a price of the
    second (`RH.PictureJoins.toFlat`). The way back is open.
 
