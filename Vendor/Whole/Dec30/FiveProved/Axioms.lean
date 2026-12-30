@@ -5,6 +5,7 @@ import Vendor.Whole.Dec30.FiveProved.PoincareGap
 import Vendor.Whole.Dec30.FiveProved.Fluid
 import Vendor.Whole.Dec30.FiveProved.OneBalance
 import Vendor.Whole.Dec30.FiveProved.StrongBSDOrder
+import Vendor.Whole.Dec30.FiveProved.SmallBoxEnds
 
 #print axioms RH.FiveProved.isForcedSolution_zero_iff
 #print axioms RH.FiveProved.roundThree_ne
@@ -32,3 +33,8 @@ import Vendor.Whole.Dec30.FiveProved.StrongBSDOrder
 #print axioms RH.FiveProved.order_of_continues'
 #print axioms RH.FiveProved.leading_ne_zero_of_continues'
 #print axioms RH.FiveProved.strongBSD_order_clause
+#print axioms RH.FiveProved.tendsto_poly_exp
+#print axioms RH.FiveProved.smallBox_of_forget
+#print axioms RH.FiveProved.smallBox_of_szzEnds
+#print axioms RH.FiveProved.smallBox_su3_of_szzEnds
+#print axioms RH.FiveProved.smallBox_ranges_with_szzEnds
