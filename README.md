@@ -90,6 +90,16 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
      Eichler–Selberg for `τ` at every prime, from the periods of `Δ`, with `τ`'s first floor, the `Sym¹⁰` Lefschetz sum over the curves over `𝔽_p`,
      equal to `(p − 1)(−1 − τ(p))` at every `p ≥ 5` (`RH.DeuringCount.deuringCount_proved`, `khPrime`, `classRelation_two_proved`,
      `classRelation_four_proved`, `RH.EichlerSelberg.eichlerSelberg12`, `RH.EichlerSelberg.towerOne`).
+   - `τ`'s tower over every `𝔽_{pⁿ}` (Ihara's theorem): `Σ_{(A,B) ∈ 𝔽_{pⁿ}²} h₁₀(a_{A,B}, pⁿ) = (pⁿ − 1)(−1 − γ₁ⁿ − γ₂ⁿ)` with
+     `γ₁ + γ₂ = τ(p)`, `γ₁γ₂ = p¹¹`, at every prime `p ≥ 5`, from point counts and class numbers alone: Popa and Zagier's tiling at every level
+     gives Kronecker–Hurwitz and Eichler–Selberg for `τ(n)` at every `n`, the Hurwitz relation `H(p²N) + (−N/p)H(N) + pH(N/p²) = (p + 1)H(N)`
+     moves the supersingular traces down two levels, and Deuring's count is exact over every `𝔽_q` (`RH.TowerShape.towerLefschetz`, `towerShape`,
+     `RH.EichlerSelbergLevel.tau_level`, `classSum_zero_level`, `RH.HurwitzP2.hurwitzH_p2`).
+   - Deligne's bound `|τ(p)| ≤ 2p^{11/2}` at every prime, in two proved halves joined at the tower identity: Weil II on the surface
+     `{4A³ + 27B² ≠ 0}` for the weight-0 `Sym¹⁰` of the universal curve's monodromy puts the one eigenvalue that could break the bound in odd
+     cohomology, where it is at most `p^{13/2}` (`RH.RamanujanTau.deligneBound_of_towerLefschetz`, on AxiomMath's Weil II), and the tower is the
+     theorem above. The two halves cannot yet share one Lean environment: the AxiomWeil port and the grh-compact and FLT files define twenty of
+     the same names.
    - The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`,
      `RH.NiemeierClasses.niemeier`); the Leech lattice's 196560 shortest vectors in their three shapes (`RH.LeechLattice.leechMin_ncard`); Reed–Muller
      duality and minimum weight for every `r` and `m`, and Turyn's construction of the Golay code (`RH.CodeDescent.rm_dual`, `rm_minWeight`,
