@@ -12,7 +12,7 @@ import collections, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mathview import GLOSS  # noqa: E402  (one line of plain mathematics per open statement)
+from mathbenchview import GLOSS  # noqa: E402  (one line of plain mathematics per open statement)
 
 BUDGET = 'compute/receipts/2026-11-01_widen_budget'
 ROOT_NAME = 'RH.riemann_hypothesis'

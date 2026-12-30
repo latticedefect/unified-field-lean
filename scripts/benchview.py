@@ -156,7 +156,7 @@ def level_cap(r):
     """c for a sealed statement that gives photon-free positivity at every level 1 < x ≤ c: the shape mathview reads
     (`… → poleMoment g = 0 → 0 ≤ weilForm x g`), the same without the pole hypothesis (positivity on every window, which is
     stronger), or `1 < x → x ≤ c → PFLevel x`. No other hypothesis is allowed."""
-    import mathview
+    import mathbenchview as mathview
     if r['open']:
         return None
     c0 = mathview.level_bound(r)

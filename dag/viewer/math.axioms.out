@@ -1,0 +1,40 @@
+-- module Theorems/Thm_RH_DimensionCollapse_rh_iff_d4Lines.lean a2e404d30333d57e
+-- module Theorems/Thm_RH_LineCount_riemannHypothesis_iff_count.lean 1f55b388dacfe0b1
+-- module Theorems/Thm_RH_Stitch_TransferStep_widen_core_ge_three.lean 83f415385210453d
+-- module Theorems/Thm_RH_Stitch_TransferStep_widen_core_two.lean 430afb63fd13051a
+-- module Theorems/Thm_RH_Stitch_riemannHypothesis_of_widen_core.lean 30831c13c19efbb1
+-- module Theorems/Thm_RH_Thesis_PhotonFree_photonFree_iff_rh.lean 3b2f54707e70baae
+-- module Theorems/Thm_RH_generalized_riemann_hypothesis.lean 7b60cf7237ae0ef7
+-- module Theorems/Thm_RH_riemann_hypothesis.lean d1db6bbb977f96f5
+-- module Vendor/Whole/Dec12/OpenaiErh/ERHNodes.lean e30ed4748072f459
+-- module Vendor/Whole/Dec12/OpenaiErh/ERHUnder.lean 2d583353ae2be863
+-- module Vendor/Whole/Dec12/OpenaiErh/OneSitePrice.lean feb6ddf018a8e048
+-- module Vendor/Whole/Dec24/AlpogePortErh/PortErh.lean 123cedf4b9dbd3c3
+-- module Vendor/Whole/Dec24/JensenHyperbolic/Polya.lean 84e66ffe058ef36e
+-- module Vendor/Whole/Dec24/PrimeErrors/MertensSqrt.lean 9cab1c5e71754f1f
+-- module Vendor/Whole/Dec24/RankCircuitsRH/VonKochConverse.lean 925e3784aef20fde
+-- module Vendor/Whole/Dec25/PictureJoins/PlaneWidth.lean c41a3b29ea34a582
+-- module Vendor/Whole/Nov07/KerrComplexTime.lean 456f52221b0cb2b8
+'RH.OpenAIERH.Tensor.total_drop_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RankCircuitsRH.psiBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.primeTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.hasDigitPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.arithmeticBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.gainLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Under.criticalLine_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.dedekindZeta_criticalLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AlpogePortErh.erh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.generalized_riemann_hypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PictureJoins.width_eq_w844658' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PictureJoins.w830936_shared_eq_label_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Stitch.riemannHypothesis_of_widen_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Stitch.TransferStep.widen_core_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Stitch.TransferStep.widen_core_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimeErrors.mertensSqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.JensenHyperbolic.jensen_hyperbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrComplexTime.rh_iff_resonances_inner_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LineCount.riemannHypothesis_iff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionCollapse.rh_iff_d4Lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.PhotonFree.photonFree_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 21643 MB, largest Lean process 7671 MB, 4 s compiling, done
