@@ -11571,3 +11571,32 @@ two order-7 facts (`a_p(E) ≡ 2`, and `#X ≡ 3` giving `s ≡ 5`) exclude `+`.
   square.
 - `DeuringE` does not mention the Klein quartic.
 - `kleinTraceIsThreeE_of_deuring` passes from a statement about `E` alone to one about both curves.
+
+## 378. The walk side of the Hecke gap, at every prime level and every moment, 2026-12-29
+
+Tom: "that is the whole fucking reason I asked you to read the chapter to get ideas for us to close gaps". From thesis chapter 14 §14.4 (addendum of 2026-11-16): the Hecke gap is pinned between Deligne's bound below and the
+positivity of walk counts above. Lean: `Vendor/Whole/Dec29/ThesisCh14/{Moments, WalkBound}.lean`, `RH.ThesisCh14`, 15 theorems
+printed in `Axioms.lean`, all within the standard three, no `sorry`; `lake build`; in `Vendor.lean`. Not checked by a second reader.
+
+**Read before building.** `RH.FltInputs.ramanujan_every_level`, `YangMills.HalfStepFamily.{Ramanujan, ward, balance, mass_pos}`,
+`RH.ThesisCh14.graph_rh_every_level` (join 372). The tree had no Alon–Boppana or walk-count lower bound (`rg -i 'alon|boppana'`).
+
+**Proved.**
+- `hs_identity`, `proj_identity`: for a matrix self-adjoint for positive masses with row sums `r`, the cusp norms of the projected
+  basis vectors `eᵢ − (mᵢ/M)·1`, weighted by `1/mᵢ`, sum to `tr(A²) − r²`, and their norms to `n − 1`. **`moment_le`**: a cusp
+  bound `c` forces `tr(A²) − r² ≤ c (n − 1)`.
+- `pow_balance`, `pow_row`, `mass_zero_mulVec`, `cuspBound_pow`, **`moment_le_pow`**: `tr(A^{2k}) − r^{2k} ≤ c^k (n − 1)` at every `k`.
+- `trace_sq_ge`: with natural-number entries an edge forces its reverse, so `tr(A²) ≥ n r`. **`walk_bound`**: `r (n − r) ≤ c (n − 1)`.
+- **`hecke_norm_pinned`**, **`hecke_norm_pinned_every_level`**: on the supersingular Hecke step at every prime `p` and prime
+  `ℓ ≠ p`, `4ℓ` is a cusp bound and every cusp bound is at least `(ℓ + 1)(n − ℓ − 1)/(n − 1)`.
+
+**What it teaches.** The gap of the Hecke step is squeezed by two positivities of different kinds. From below, Deligne's
+Frobenius circle puts every cusp eigenvalue within `2√ℓ`. From above, the walks: a graph whose edges come in pairs has at least
+`n(ℓ + 1)` closed walks of length two, and the trace sees them all, so the cusp space cannot be small. The same identity holds at
+every moment, so any count of closed walks becomes a lower bound on the cusp norm.
+
+**Triviality, and what it does not say.** `moment_le` is the Hilbert–Schmidt norm on the mass-zero space in the standard basis.
+One moment pins the cusp norm to `[(ℓ + 1)(n − ℓ − 1)/(n − 1), 4ℓ]`, whose lower end tends to `ℓ + 1`, not to `4ℓ`. Closing to
+`4ℓ` as `n` grows (Alon–Boppana proper, the chapter's `d(q) + o(1)`) needs `tr(B^{2k}) ≥ n·` (closed walks of length `2k` on the
+`(ℓ + 1)`-regular tree), which `family_moment` takes at once; that count needs the tree, which these families do not carry.
+`hecke_norm_pinned_every_level` carries the integrality hypotheses of `ssHeckeMatrixC` and `Nonempty` of the supersingular places.

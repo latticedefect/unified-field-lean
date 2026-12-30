@@ -335,6 +335,10 @@ positive type (`weil_positive`), the thesis's windowed form is nonnegative on ev
 difference of root counts: every even unimodular `L ⊂ ℝ³²` with `N` roots has `Θ_L = Θ_Λ E₄ + (N − 240) E₄Δ`
 (`theta32_leech`). Join 372.
 
+The gap of that step is also squeezed from the other side: every bound on its cusp norm is at least `(ℓ + 1)(n − ℓ − 1)/(n − 1)`
+(`RH.ThesisCh14.hecke_norm_pinned_every_level`, the one-moment walk count), and at every moment `tr(B^{2k}) − (ℓ + 1)^{2k}` is at
+most `c^k (n − 1)` (`family_moment`). Join 378.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

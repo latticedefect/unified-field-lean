@@ -7312,3 +7312,16 @@ Tom: "Go after Sym¹⁰". `RH.RamanujanTau.ramanujan_tau_of_towerLefschetz`, `de
 Tom: "prove the perturbation theory step so it's not put in". Join 376, `RH.SpinSlip.SeaEnergy`, `SeaBox`, `SeaLimit`, 17 theorems, standard axioms. The energy of a filled sea, the sum of all the negative eigenvalues, goes down in a weak field by the sum over the pairs of a full and an empty state, for any finite matrix with a gap (`second_order`). For Dirac's sea in a periodic box that is the sum of join 373 (`box_sea`), and for each volume it goes to the integral as the box grows (`whole_sea`). So the running of `α` stands on the energy of the whole sea (`running_whole`).
 
 **What it says.** What the full states do to one another drops out. The sea answers a field only by what could make a pair.
+
+### 10.359 The 29th: the Hecke gap, squeezed from the walk side
+
+Tom: "that is the whole fucking reason I asked you to read the chapter to get ideas for us to close gaps". Join 378, `RH.ThesisCh14.{Moments, WalkBound}`, 15 theorems, standard axioms.
+
+The thesis's chapter 14 said the Hecke gap is pinned: Deligne from below, the positivity of walk counts from above. The tree had
+the first side at every prime level. Now it has the second in the form the chapter computed. On the supersingular Hecke step at
+`ℓ`, every bound on the cusp norm is at least `(ℓ + 1)(n − ℓ − 1)/(n − 1)`, because a graph whose edges come in pairs has at least
+`n(ℓ + 1)` closed walks of length two (`hecke_norm_pinned_every_level`). The same identity holds at every moment
+(`family_moment`), so a count of longer closed walks would tighten it.
+
+**What it says.** One moment cannot see the tree: the lower end tends to `ℓ + 1`, not `4ℓ`. The missing input for the full
+squeeze is the count of closed walks on the `(ℓ + 1)`-regular tree, the one place where the arithmetic tree must enter.
