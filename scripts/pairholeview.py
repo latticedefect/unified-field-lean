@@ -38,6 +38,7 @@ CITED = [
     (T + 'PhaseCoxeter', ['phase_coxeter_chain']), (T + 'KuznetsovTerms', ['kuznetsov_terms_chain']),
     ('Dec30/TwinPrime/Pellet', ['pellet']), ('Dec30/TwinPrime/QuadraticCount', ['card_twin_quadratic_chi4']), ('Dec30/TwinPrime/CubicTorus', ['nine_card_twin_cubic_two']),
     ('Dec30/TwinPrime/QuarticCount', ['sixteen_card_twin_quartic']), ('Dec30/TwinPrime/TwinPrime', ['six_dvd_succ_of_twin']),
+    ('Dec30/TwinPrime/ParityInput', ['polyMoebius_quad', 'chowla_quadratic', 'moebius_fricke', 'holes_moebius_trace', 'twin_parity_level', 'parity_input_chain']),
 ]
 GOLAY_PZ = [13, 78, 260, 624, 1182, 1836, 2364, 2496, 2080, 1248, 416]   # RH.CodeZeta.pz, the coefficients of T⁰ … T¹⁰
 
@@ -82,7 +83,7 @@ def kloosterman_lambdas():
 
 
 BODY = N.STORY + r'''
-<style>#c-hole svg,#c-circle svg,#c-phase svg,#c-land svg,#c-mass svg,#c-level svg,#c-vac svg{width:100%;height:auto;display:block}
+<style>#c-hole svg,#c-circle svg,#c-phase svg,#c-land svg,#c-mass svg,#c-level svg,#c-vac svg,#c-par svg{width:100%;height:auto;display:block}
 .cmap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px 14px;align-items:stretch;margin:6px 0 4px}
 .cmap .c{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.92em;line-height:1.45}
 .cmap .m{border:2px solid var(--s1)} .cmap .k{display:block;font-weight:650;margin-bottom:3px} .cmap .e{border:0;padding:0} .cmap .ar{text-align:center;color:var(--muted);font-size:1.2em;line-height:1}
@@ -190,10 +191,11 @@ table.n.path td,table.n.path th{vertical-align:top;text-align:left !important} .
   <tr><th></th><th>over 𝔽_q[t]: a theorem</th><th>over ℤ</th></tr>
   <tr><td><b>what is counted</b></td><td>Σ Λ(F) Λ(F + h) = 𝔖_q(h) qⁿ + O(q<sup>(1−c)n</sup>), for q large</td><td>Σ<sub>n ≤ x</sub> Λ(n) Λ(n + 2) ≫ x; Hardy and Littlewood predict about 2C₂x</td></tr>
   <tr><td><b>primes in progressions past level ½</b></td><td>level 101/200 for each modulus, by comparing residue classes geometrically. Needs Deligne’s Weil II, which the tree does not have; the tree has the Weil conjectures for smooth proper varieties (<span class="mono">weil_conjectures</span>, Ports/AxiomWeil) and Lichtman’s pole argument (<span class="mono">RH.TwinGoldFqt.pole_argument</span>)</td><td>level ½ from the generalised Riemann hypothesis, which is proved in the tree (<span class="mono">New.grh</span>). Level 1 would give gaps of at most 12, not 2</td></tr>
-  <tr><td><b>parity: an odd or an even number of prime factors</b></td><td>Pellet: μ(f) = (−1)<sup>deg f</sup> χ(disc f), the sign of Frobenius on the roots of f. Proved here ({{pellet}})</td><td class="miss">No counterpart: μ(n) is a character of nothing, and no sieve sees it. This is the one missing input. It could be two-point Chowla, Σ λ(n) λ(n + 2) = o(x); a bilinear bound for Λ along n and n + 2; or an object over Spec ℤ on which μ(n) is a Frobenius sign, as Pellet’s discriminant is for polynomials</td></tr>
+  <tr><td><b>parity: an odd or an even number of prime factors</b></td><td>Pellet: μ(f) = (−1)<sup>deg f</sup> χ(disc f), the sign of Frobenius on the roots of f. Proved here ({{pellet}}). And the parity correlation itself, in degree 2: for every shift h ≠ 0, Σ μ(f) μ(f + h) = −q over the q² monic quadratics, exactly ({{chowla_quadratic}}, from μ(f) = χ(b² − 4c), {{polyMoebius_quad}})</td><td class="miss">No counterpart: μ(n) is a character of nothing, and no sieve sees it. This is the one missing input. It could be two-point Chowla, Σ λ(n) λ(n + 2) = o(x); a bilinear bound for Λ along n and n + 2; or an object over Spec ℤ on which μ(n) is a Frobenius sign, as Pellet’s discriminant is for polynomials. Parity is a sign here too: μ(N) is the eigenvalue of Fricke’s swap d ↔ N/d on the Möbius vector of the level’s holes ({{moebius_fricke}}, {{holes_moebius_trace}}), and a twin pair’s parity is that sign at its twin level, μ(n) μ(n + 2) = μ((n + 1)² − 1) ({{twin_parity_level}}). What is missing is a polynomial in m of which the sign at m² − 1 is a character</td></tr>
   <tr><td><b>the main term</b></td><td>𝔖_q(h), elementary</td><td>2C₂, from primes in progressions to small moduli</td></tr>
   <tr><td><b>in the tree now</b></td><td>the exact twin counts in degrees 2, 3 and 4 ({{card_twin_quadratic_chi4}}, {{nine_card_twin_cubic_two}}, {{sixteen_card_twin_quartic}})</td><td>the statement, stated and not assumed; every twin pair after 3, 5 sits around a multiple of 6 ({{six_dvd_succ_of_twin}})</td></tr>
 </table></div></div>
+<div class="fig"><div class="chart"><h4>The parity of the twin levels: S(x) = Σ<sub>m ≤ x</sub> μ(m² − 1), against ±√x</h4><div class="cap">Computed in this page from a sieve of μ. For odd m the level m² − 1 is divisible by 4, so only even m count, and there μ(m² − 1) = μ(m − 1) μ(m + 1). The parity input over ℤ is that S(x)/x → 0; the picture shows S(x) inside ±√x, which no theorem gives</div><div id="c-par"></div><p class="note" id="psay" style="margin:10px 0 0"></p></div></div>
 
 <section id="open-s">
   <h2>What this does not say</h2>
@@ -331,6 +333,22 @@ $('lin').onchange = () => drawLevel(+$('lin').value);
   $('vsay').textContent = `${ALL.length} pairs of neighbouring primes below 3,000; ${tw} of them twins, every one on zero; every other pair on (r² − 1)/4 of its own rung, to 10⁻⁶.`;
   $('c-vac').dataset.ok = ok && tw > 0; }
 
+// ---------- the parity of the twin levels (twin_parity_level): S(x) = Σ μ(m² − 1) against ±√x ----------
+{ const X = 2000002, mu = new Int8Array(X).fill(1), comp = new Uint8Array(X); mu[0] = 0;
+  for (let p = 2; p < X; p++){ if (comp[p]) continue; for (let k = p; k < X; k += p){ if (k > p) comp[k] = 1; mu[k] = -mu[k]; } const pp = p * p; if (pp < X) for (let k = pp; k < X; k += pp) mu[k] = 0; }
+  const W0 = 860, H0 = 300, L = 56, x1 = 2e6, pts = [], env = []; let S = 0, mx = 0, ok = true;
+  for (let m = 2; m <= x1; m++){ if (m % 2 === 0) S += mu[m - 1] * mu[m + 1]; else ok = ok && true; if (m % 2000 === 0){ pts.push([m, S]); env.push([m, Math.sqrt(m)]); mx = Math.max(mx, Math.abs(S) / Math.sqrt(m)); } }
+  const ym = 2 * Math.sqrt(x1), sx = m => L + m / x1 * (W0 - L - 14), sy = v => 14 + (ym - v) / (2 * ym) * (H0 - 44);
+  let s = `<line x1="${L}" x2="${W0 - 14}" y1="${sy(0).toFixed(1)}" y2="${sy(0).toFixed(1)}" stroke="var(--muted)"/>`;
+  [-1000, 1000].forEach(v => s += txt(6, sy(v) + 4, num(v, 0)) + `<line x1="${L}" x2="${W0 - 14}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" stroke="var(--line)"/>`);
+  [5e5, 1e6, 1.5e6, 2e6].forEach(m => s += txt(sx(m) - 24, H0 - 8, m.toLocaleString('en-US')));
+  s += `<path d="${line(env, sx, sy)}" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/><path d="${line(env.map(([m, v]) => [m, -v]), sx, sy)}" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/>`;
+  s += `<path d="${line(pts, sx, sy)}" fill="none" stroke="var(--s1)" stroke-width="1.6"/>` + txt(sx(x1) - 40, sy(Math.sqrt(x1)) - 6, '√x') + txt(sx(x1) - 46, sy(-Math.sqrt(x1)) + 16, '−√x');
+  svg('c-par', W0, H0, 'the partial sums of the Moebius function at the twin levels', s);
+  const at = k => pts.find(([m]) => m === k)[1];
+  $('psay').textContent = `S(10⁴) = ${at(10000)}, S(10⁵) = ${at(100000)}, S(10⁶) = ${at(1000000)}, S(2·10⁶) = ${at(2000000)}; the largest |S(x)|/√x on the picture is ${num(mx, 3)}. The generator found S(10⁷) = 109 and S(10⁸) = −992.`;
+  $('c-par').dataset.ok = at(10000) === -17 && at(100000) === 95 && at(1000000) === -383 && mx < 1.5; }
+
 function choose(p){ if (!isP(p) || p < 3) return; PQ = [p, nextP(p)]; $('pin').value = p; document.querySelectorAll('#pbtn .btn').forEach(b => b.classList.toggle('on', +b.dataset.p === p)); drawHole(); drawCircle(); drawFive(); if (PQ[0] * PQ[1] <= 1e6) drawLevel(PQ[0] * PQ[1]); }
 $('pbtn').innerHTML = PAIRS.map(([p, q]) => `<button class="btn sm" data-p="${p}">${p}, ${q}</button>`).join(' ');
 document.querySelectorAll('#pbtn .btn').forEach(b => b.onclick = () => choose(+b.dataset.p));
@@ -373,6 +391,7 @@ def main():
     for p, q in V:
         r, d = (q - p) / 2, ((p + q) / 4) ** 2 - (p * q + 1) / 4
         assert abs(d - (r * r - 1) / 4) < 1e-6 and (abs(d) < 1e-9) == (r == 1), (p, q)
+    need(W + 'Dec30/TwinPrime/ParityInput.lean', '∑ bc : F × F, polyMoebius (X ^ 2 + C bc.1 * X + C bc.2 : F[X]) *', 'ArithmeticFunction.moebius ((n + 1) ^ 2 - 1)')
     golay_txt = ', '.join(f'{a:.4f}'.replace('-', '−') for a in A)
     N.build('pairhole', 'A pair of primes as a black hole', CITED, BODY.replace('__GOLAY_A__', golay_txt),
             SCRIPT.replace('__GOLAY_JS__', repr(A)).replace('__PZ__', repr(GOLAY_PZ)).replace('__KL__', repr(lam)),

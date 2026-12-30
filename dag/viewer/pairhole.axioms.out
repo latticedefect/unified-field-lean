@@ -19,6 +19,7 @@
 -- module Vendor/Whole/Dec30/TwinLink/TwinLadder.lean 40c42a63badd471f
 -- module Vendor/Whole/Dec30/TwinLink/WholeChain.lean a44da25dbd234f05
 -- module Vendor/Whole/Dec30/TwinPrime/CubicTorus.lean 7b6fdd3ab8b37ef1
+-- module Vendor/Whole/Dec30/TwinPrime/ParityInput.lean 489f4751ca9b6000
 -- module Vendor/Whole/Dec30/TwinPrime/Pellet.lean 2bb0198efec650bf
 -- module Vendor/Whole/Dec30/TwinPrime/QuadraticCount.lean 09f687a496040873
 -- module Vendor/Whole/Dec30/TwinPrime/QuarticCount.lean 0828836b14db1e1c
@@ -91,4 +92,10 @@
 'RH.TwinPrime.CubicTorus.nine_card_twin_cubic_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinPrime.Quartic.sixteen_card_twin_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinPrime.six_dvd_succ_of_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 11259 MB, largest Lean process 10755 MB, 18 s compiling, done
+'RH.TwinPrime.polyMoebius_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.chowla_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.moebius_fricke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.holes_moebius_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.twin_parity_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.parity_input_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 7049 MB, largest Lean process 10440 MB, 14 s compiling, done
