@@ -25,6 +25,8 @@ import Vendor.Whole.Dec30.TwinLink.HurwitzFrames
 import Vendor.Whole.Dec30.TwinLink.SpinFrames
 import Vendor.Whole.Dec30.TwinLink.ThirteenPrime
 import Vendor.Whole.Dec30.TwinLink.ThirteenChain
+import Vendor.Whole.Dec30.TwinLink.TetTurns
+import Vendor.Whole.Dec30.TwinLink.BetweenChain
 import Vendor.Whole.Dec30.TwinLink.Rungs
 import Vendor.Whole.Dec30.TwinLink.PairHole
 import Vendor.Whole.Dec30.TwinLink.PairJoins
@@ -317,3 +319,16 @@ import Vendor.Whole.Dec30.TwinLink.PairJoins
 #print axioms RH.TwinLink.twin_eigenvalues
 #print axioms RH.TwinLink.thirteen_hold
 #print axioms RH.TwinLink.thirteen_twin_chain
+#print axioms RH.TwinLink.tet_card
+#print axioms RH.TwinLink.tet_rot
+#print axioms RH.TwinLink.tet_free
+#print axioms RH.TwinLink.tet_147
+#print axioms RH.TwinLink.tet_sums
+#print axioms RH.TwinLink.hurwitz_sums
+#print axioms RH.TwinLink.harmonics_143
+#print axioms RH.TwinLink.harmonics_143_int
+#print axioms RH.TwinLink.harmonics_144_int
+#print axioms RH.TwinLink.list_sum_cast
+#print axioms RH.TwinLink.hurwitz_143_sum
+#print axioms RH.TwinLink.hurwitz_144_sum
+#print axioms RH.TwinLink.between_twin_chain
