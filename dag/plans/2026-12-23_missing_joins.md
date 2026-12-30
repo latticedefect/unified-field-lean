@@ -12755,3 +12755,27 @@ one. Whether the cheapest clog's short rings are free is not decided; `cheapest_
 **What it teaches.** The flip that leaves the short ring goes into the long plane, and for the cheapest clog this is now a statement about the
 clog itself on the twisted torus: the hand it settles into (§415) is the one the hand-over uses, because the way that matches a face of the short
 sheet with its long face is the first way, which crosses no twisted sheet out of order.
+
+## 418. Kuznetsov's formula predicts the parity part of λ(p) at every prime, peak by peak, once its weights are turned into a plain count, 2026-12-29
+
+Tom: "Kuznetsov peak heights", "Compute Kuznetsov's prediction peak by peak and compare with the measured heights". Computed, no free parameter; no Lean. It goes on from join 414. `compute/pair_primes_2026-12-29/kuznetsov.py`, `results_kuznetsov.txt`.
+
+**What was there**, used by name. Joins 410, 412, 414. `RH.GLnWaves.isEigenform` (the table waves are level-one Maass eigenforms), `Kind.shifts e 1 (.maass t)`; `RH.TrappedLight.coefficient_edge`; `HeckeWave.fe`, `lambda_one`.
+
+**The prediction.**
+- Kuznetsov's formula with opposite signs (Iwaniec–Kowalski, Theorem 16.3), with `ν_j(−p) = ε_j ν_j(p)`, divided by its diagonal: the parity part `(even − odd)/2` of the harmonic mean of `λ(m)` at spectral parameter `t` is `F(m, t) = Σ_c S(1, −m; c)/c · 4 cosh(πt) K_(2it)(4π√m/c)`. Its `c`-th term turns at `2π√m/c = t`. For `p ≫ (t/2π)²` it averages to `1/(2√p)`, Katz–Sarnak's half zero: the forced zero of join 414 is the large-`p` limit of this sum.
+- The data count each wave once; Kuznetsov weights wave `j` by `|ν_j(1)|²`, proportional to `1/L(1, sym² u_j)`. Multiplying back by `L(1, sym² u) = ζ(2) Σ_n λ(n²)/n` turns the plain mean into `Σ_n (1/n)` times the harmonic mean of `λ(p) λ(n²) = λ(pn²)`: the `n`-th term reads the prime at height `n/c` and puts peaks at `√(p/C) = c/n`.
+- `K_(2it)` by Dunster's uniform Airy term (against mpmath: `1.4·10⁻³` at `t = 9.53`, `3·10⁻⁵` at `t = 120`); cut at `c ≤ 60` and `n ≤ 20` (cutting at `30` and `10` moves nothing beyond the noise).
+
+**In numbers** (the parity part of `√p λ(p)` over the 2,202 waves, 37 bins of `√(p/C)` in eighths):
+- Natural Kuznetsov: `χ² = 7.6` on 37 bins. Harmonic Kuznetsov alone: `151.7`.
+- Peaks (summed over `[c − ¼, c + ⅛)`), measured against predicted: `c = 1`: `2.83 ± 0.20` / `2.69`; `c = 2`: `7.75 ± 0.54` / `7.40`; `c = 3`: `4.75 ± 1.06` / `4.83`; `c = 4`: `−1.96 ± 1.83` / `−2.19` (no peak: its mean Kloosterman weight is `0`, and the value is its neighbours' tails). Harmonic alone gave the ratios `0.68, 0.90, 0.73, 0.70`.
+- The reweighting's sub-peaks at `√(p/C) = 1/3, 1/2, 2/3`: below the first peak `+0.98 ± 0.19` against `+1.07` (harmonic `−0.09`); at `½`, `+0.311 ± 0.069` against `+0.324`.
+- The `c = 1` peak at every `t`: `+1.98 ± 0.31` / `2.06` (`t < 40`), `+1.37 ± 0.18` / `1.12`, `+1.40 ± 0.16` / `1.28`, `+1.40 ± 0.10` / `1.31` (`t ≥ 120`).
+- The plain mean of the parity part of `λ(p)`: `+0.0279` against `+0.0283` (Katz–Sarnak's step: `+0.0108`). Log-scale averages of `√p λ(p)` on `p/C ∈ [0.1, 1)`, `[1, 10)`, `[10, 100)`: `0.387, 0.750, 0.618` against `0.384, 0.763, 0.580`.
+
+**What it teaches.** Nothing of the one-prime tilt is left over at the precision of 2,202 waves: every peak and sub-peak is Kuznetsov's formula. The tilt is the parity-split Kloosterman sum `S(1, −p; c)` carried by the infinite place's kernel `K_(2it)`, switched on where the prime, read at height `n/c`, reaches the edge of `coefficient_edge`, `2πn√p/c = t`. The heights `1/c` are Kloosterman's; the heights `n/c` come from counting each wave once instead of by `1/L(1, sym² u)`. The odd waves' forced central zero is the same sum seen from far off: its large-`p` average is the half zero. The swap's sign, the infinite place's clock and the primes meet in one identity.
+
+**Not shown.** The `χ²` is well below the number of bins: the error bars treat the waves as independent draws, which overstates the scatter of a family average. Left out: the Eisenstein term (it oscillates like `cos(t log p)` and averages out over a bin's waves) and the parity-common means of `λ(n²)` in the reweighting's denominator (the data's parity-common mean of `λ(p)` is `0.0013 ± 0.0016`).
+
+**Open.** The same for the two-prime link of joins 410 and 412, from Kuznetsov with `m = p`, `n = q` (conductor dropping at `±t` is the reading to test); a theorem in Lean.

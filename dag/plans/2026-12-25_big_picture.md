@@ -7661,3 +7661,9 @@ Tom: "Carry it over". Join 417. `RH.HandJoin.eps_first`: the first way picks up 
 
 **What it says.** For the cheapest clog the flip that leaves a short ring is found, on average, in the long faces crossed with it; a free ring
 costs the long plane a turn of at least `2 − √(8ε)` per sheet.
+
+### 10.395 The 29th: Kuznetsov, peak by peak
+
+Tom: "Kuznetsov peak heights". Join 418, computed, no free parameter, on the 2,202 LMFDB level-one waves.
+
+**What it says.** Kuznetsov's formula predicts the one-prime tilt at every prime once its weights, `1/L(1, sym² u)`, are turned into a plain count: `χ²` 7.6 on 37 bins, the four peaks at 1.05, 1.05, 0.98 and 0.90 of the prediction, the sub-peaks at `√(p/C) = c/n` that the plain count adds, and the mean, `+0.0283` against `+0.0279`. The tilt is the Kloosterman sum `S(1, −p; c)` carried by the infinite place's `K_(2it)`, on where the prime read at height `n/c` reaches the coefficient edge; the odd waves' forced zero is its large-`p` average. Nothing is left over.

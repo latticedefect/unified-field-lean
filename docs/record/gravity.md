@@ -323,7 +323,9 @@ pairs; as `p` grows the lean fades and the Haar independence is what is left. Th
 (`HeckeWave.fe`, `lambda_one`), have their latitudes tilted below Haar's, the even waves above, by the same amount. The tilt comes from that forced zero: with the zeros
 around it the explicit formula gives its sign, its mirror and its start at the conductor `(t/2π)²`; it comes in peaks, at the primes where
 `2π√p/c = t` for `c = 1, 2, 3` and none at `c = 4`, where a prime read at height `1/c` stands on the edge between focused and spreading light
-(`coefficient_edge`; join 414).
+(`coefficient_edge`; join 414). Kuznetsov's formula, its weights turned into a plain
+count by `L(1, sym² u)`, predicts the tilt at every prime with no free parameter (join 418): the peaks, the sub-peaks where the prime is read at
+height `n/c`, and the mean, `+0.0283` against `+0.0279` measured.
 
 ## Mass is the turning of the charged part round the Higgs value
 
