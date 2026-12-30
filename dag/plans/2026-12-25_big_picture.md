@@ -7412,3 +7412,9 @@ milestone 2.
 Tom: "Search the tree's gravity for what sets how hard it pulls on light". Join 388, `RH.SpinSlip.PullSource`, 23 theorems, standard axioms. Light feels no scale in four dimensions and only there (`conformal_four`); in `D` dimensions `1/α` is pulled by `4 − D` (`dimension_pull`). On the ladder that same `4 − D` is the mass of the loop and the bend of the horizon (`pull_on_rung`), so the photon's rung is where nothing pulls. And in Boyle, Turok and Vaibhav's gravity, whose fixed ray the tree has, gravity's strength at short distances is `4π/n₁` (`newton_of_lights`), so the pull is `2/n₁` (`pull_of_lights`), `n₁` the number of kinds of light.
 
 **What it says.** The question about `α` has become: how much of four dimensions does light lack at the shortest distance? The Standard Model's twelve kinds say `1/6`. Nature says `1/51`. So this gravity bounds `α` and does not give it.
+
+### 10.369 The 29th: the pull is the swap, and it is relative
+
+Tom: "so it the swap"; "its all relative man don't get stuck on 4". Join 389, `RH.SpinSlip.PullSwap`, 12 theorems, standard axioms. The pull on a field is its legs less its dual's (`cost_legs`). For each dimension that is the relative difference the tree has had since the thesis, `(x − y)/(x + y)`, which is the gravity at a hole's horizon (`pull_is_gravity`). The swap exchanges the two counts: it reverses the pull, inverts `1/α` (`dual_inverts`), and is the exchange of the two horizons and of the two sheets (`ladder_swap`, `sheets_modulus`).
+
+**What it says.** Light is balanced where it is like its own dual, and `α` measures how far it is from there: one ratio, `203` to one in nature, `23` to one with twelve kinds of light. The swap says that there are two sides. It does not say how unequal they are.

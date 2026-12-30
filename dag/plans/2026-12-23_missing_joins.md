@@ -11888,3 +11888,23 @@ GrassmannCluster's `halves_D4`, LisiTriality's `tri`, OpenAI's `cA`.
 **What it teaches.** Gravity's pull is not a new number beside `α`. It is the dimension, and in this gravity the dimension is a count. That count is a whole number and the Standard Model's gives the wrong strength.
 
 **Put in, and what is weak.** Equation 13 of arXiv:2509.09346; `κ` from arXiv:1709.07252 eq. 4.6 with no cosmological constant, which is so on the ray. `κ` depends on the way of calculating and is zero in some (arXiv:2508.03563). The first paper has gravity as a background, the second as quantum. The ray needs 36 four-derivative scalars and no elementary Higgs field. That light sees a dimension that is not whole, and that the ladder's `D` is that dimension, are readings.
+
+## 389. Gravity's pull on light is the swap, and it is relative, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes. No value of `α` is derived.* Tom: "so it the swap"; "its all relative man don't get stuck on 4". Lean: `Vendor/Whole/Dec29/SpinSlip/PullSwap.lean`, `RH.SpinSlip`, 12 theorems, standard axioms. It goes on from join 388, where the pull was `4 − D`.
+
+**What was there**, used by name. The relative difference `velocity x y = (x − y)/(x + y)`, which is `2κ₊r₊` (`YangMills.SurfaceGravity.velocity_eq_kappaOut`), its rapidity and its Doppler factor (`RH.DimensionVelocity.velocity_eq_tanh`, `doppler_velocity`). The swap `D ↦ 4 − D`: `rungTemp_reflect` (the small hole for the large), `rungDefinite_reflect` (the functional equation), `RH.HartnollTurok.cay_swap` (the two sheets).
+
+**In Lean.**
+- **`cost_legs`**: a field whose strength has `k` legs, shrunk by `s` with its phases kept, costs `s^(k − (D − k))` as much, for every quadratic cost. So the pull is the field's legs less its dual's. For light `2 − (D − 2)`: the four was two and two.
+- **`pull_is_gravity`**: for each dimension it is the relative difference of the two counts, and so the surface gravity `2κ₊r₊` of the hole with those two roots. No pull, a cold hole, and a field with as many legs as its dual are one condition.
+- **`dual_inverts`**: going to the dual reverses the pull and takes `1/α` to `α`: electric for magnetic, and the tree's one inversion `u ↦ 1/u`.
+- **`sheets_relative`**, **`sheets_modulus`**: the strengths on the two sides have the ratio `D/D'`, the Doppler factor of the relative difference and Boyle and Turok's `m`. The sum of the two sides is not in it.
+- **`swap_selects`**: by itself the swap selects only `D = D'`.
+- **`lights_relative`**: in the tree's gravity the ratio is `2n − 1`.
+
+**In numbers, outside Lean.** Twelve kinds of light: `23` to one. Hypercharge at Planck's scale: `203` to one.
+
+**What it teaches.** The number to explain is a ratio between two sides that the swap exchanges. A symmetry under the swap would make it one, so what `α` measures here is how far light is from that symmetry.
+
+**Triviality.** A change of variables, and formulas of the tree put side by side. No hole with the roots `k` and `D − k` is claimed to be there. The second exchange of the ladder, `D − 2 ↦ 2/(D − 2)` (`kap_dual`), is another map.
