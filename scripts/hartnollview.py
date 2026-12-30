@@ -20,7 +20,7 @@ import spacedraw as D, hartnollfigs as F   # the drawing helpers; the pictures o
 from dec25view import need
 
 W = N.W
-CITED = [('Dec29/GLnWaves/Eigenform', ['isEigenform']), ('Dec29/GLnWaves/Join', ['completed_eq', 'ramanujan_of_gln', 'waveZerosOnLine_of_gln']), ('Dec29/GLnGalois/SatoTate', ['satoTate_of_gln']),
+CITED = [('Dec30/TwinLink/TwinSquare', ['wave_twin_link', 'twin_phase']), ('Dec30/WindowAverage/WickWindow', ['window_wick']), ('Dec29/GLnWaves/Eigenform', ['isEigenform']), ('Dec29/GLnWaves/Join', ['completed_eq', 'ramanujan_of_gln', 'waveZerosOnLine_of_gln']), ('Dec29/GLnGalois/SatoTate', ['satoTate_of_gln']),
          ('Dec24/GravityLaw/BianchiNine/Walls', ['walls_betaOf', 'reflect_curvWall']), ('Dec24/GravityLaw/BianchiTwo/Bounce', ['bounce_law']), ('Dec24/GravityLaw/BianchiTwo', ['bkl_is_taub_transition']),
          ('Dec24/GravityLaw/CoverJoins', ['coverOp_eq_heckeOp']), ('Dec24/GravityLaw/CoverSum', ['cover_count']), ('Dec24/GravityLaw/Root/Path', ['RootI']), ('Dec24/GravityLaw/BianchiNine', ['table_of_bianchiNine']), ('Dec24/GravityLaw/GaussErgodic', ['billiard_ergodic']),
          ('Dec21/BilliardBound/EnergyBound', ['energy_bound']), ('Dec21/BilliardBound/WaveDoor', ['wave_on_half_line']), ('Dec21/BilliardBound/Existence', ['exists_wave']),
@@ -181,6 +181,8 @@ __STORY__
   Hecke operator that moves every point by the same map commutes with the energy at no strength of the pull ({{heckeAll_never_commutes}}); the one that moves a single point is broken by any pull at all ({{heckeOne_not_commutes}}).
   Fold the whole circle back together, by one common map, and the operator that moves every point commutes with the energy at every strength of the pull ({{heckeU_commutes}}). It commutes with a unitary evolution of the quantised
   wave map too ({{exists_hecke_gowdyFlow}}), so its mean never changes along it ({{hecke_conserved}}). Read on a space-time at those places, it is the sum over the p + 1 covers of degree p ({{heckeDiag_sampled}}).</p>
+  <p class="lede"><b>Between twin primes</b> (30 December, after the 45). A wave's numbers multiply, and the product of twin primes p and p + 2 is one below the square of the number between them. So each wave ties the twins together at that place, b(p) b(p + 2) = b((p + 1)² − 1) with b(p) = λ<sub>p</sub>/√p ({{wave_twin_link}}). Averaged over the 1092 odd waves of the LMFDB at level one the tie is
+  −0.062 ± 0.005, and Kuznetsov's formula, with nothing left to choose, gives −0.060. That comparison is computed, not proved. In Lean are the angle at which the formula's first term meets a twin pair ({{twin_phase}}) and the window of frequencies it is averaged over, which is a Wick rotation of the wave's clock ({{window_wick}}). It is drawn on <a href="dec30.html#wave-s">the page for 30 December</a>.</p>
   <p class="lede">What would complete Root I, and where each piece goes: Ramanujan–Petersson and the zeros on the centre line extend the L-functions; Lindenstrauss's limit, with no-escape (proved), extends the
   classical billiard to quantum unique ergodicity; the continuum core extends the many points. Three inputs that were open on 24 December are proved: no escape, the edge of the strip, and the symmetric
   square entire.</p>

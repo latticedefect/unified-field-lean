@@ -14,6 +14,8 @@
 -- module Vendor/Whole/Dec25/TwinObjects/GolayZeta.lean 199914ab8d04f66a
 -- module Vendor/Whole/Dec29/AmplituhedronCodes/FlipTiling.lean 4ee7fddaae630fdc
 -- module Vendor/Whole/Dec29/SymplecticCodes/Steane.lean b4c5533eb7de7c0d
+-- module Vendor/Whole/Dec30/HermiteJoin/E8Unique.lean bb224c5762d1949f
+-- module Vendor/Whole/Dec30/HermiteJoin/Hermite.lean bfe50d3f5472919a
 -- module Vendor/Whole/Nov18/TwoSheets.lean 2365db4e2758fc58
 'RH.CodeDescent.ham_steiner' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CodeDescent.golay_steiner' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -39,10 +41,14 @@
 'RH.TwinObjects.hamming_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinObjects.golay_points' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinObjects.golay_not_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.hermite_eight_unimodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.hermite_twentyFour_unimodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.min_two_iff_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.optimal_centers_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.e8_extremal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SymplecticCodes.steane_one_qubit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SymplecticCodes.steane_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SymplecticCodes.steane_distance_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connect.Octavians.fano_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connect.Octavians.fano_aut_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Connect.Octavians.product_on_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 19594 MB, largest Lean process 7009 MB, 6 s compiling, done

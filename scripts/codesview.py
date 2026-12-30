@@ -19,6 +19,7 @@ CITED = [
     ('Dec24/PackingJoins/KissingTwentyFour', ['kissingNumber_twentyFour']), ('Dec24/PackingJoins/LeechOptimal', ['spherePackingConstant_twentyFour']),
     ('Dec25/ShellTwoAdic/TetradTau', ['rA_ham3_sub_golay', 'wEnum_ham3_sub_golay']),
     ('Dec18/TurokCmHartnollMp/CodeZeta', ['hamming_duursma', 'hamming_functional', 'hamming_rh', 'golay_duursma', 'golay_rh']), ('Dec25/TwinObjects/GolayZeta', ['hamming_points', 'hamming_curve', 'golay_points', 'golay_not_curve']),
+    ('Dec30/HermiteJoin/Hermite', ['hermite_eight_unimodular', 'hermite_twentyFour_unimodular', 'min_two_iff_leech', 'optimal_centers_lattice']), ('Dec30/HermiteJoin/E8Unique', ['e8_extremal_iff']),
     ('Dec29/SymplecticCodes/Steane', ['steane_one_qubit', 'steane_distance', 'steane_distance_attained']),
     (OC + 'fano_pairs', ['fano_pairs']), (OC + 'fano_aut_card', ['fano_aut_card']), (OC + 'product_on_lines', ['product_on_lines'])]
 
@@ -49,6 +50,8 @@ BODY = N.STORY + r'''
 <section class="story">
   <p>In 1979 and 1980 the two Voyager probes used this code to send the colour pictures of Jupiter and Saturn home.</p>
   <p>It makes a crystal too. The recipe is a little cleverer than before, and what comes out is the Leech lattice, with 24 directions. A ball there touches 1104 + 97152 + 98304 others, which is 196560. Again no arrangement has more ({{kissingNumber_twentyFour}}) and none is denser ({{spherePackingConstant_twentyFour}}).</p>
+  <p>The two crystals are alone at the top. Take any lattice at all, with one point to each unit of volume. With eight directions it has a step no longer than √2 ({{hermite_eight_unimodular}}), and with 24 directions one no longer than 2 ({{hermite_twentyFour_unimodular}}). Only E₈ keeps all its steps as long as that, and only Leech ({{e8_extremal_iff}}, {{min_two_iff_leech}}). And if balls in 24 directions are packed in a repeating pattern as densely as can be, their centres sit on Leech’s lattice, shifted, turned and
+  scaled ({{optimal_centers_lattice}}). Nobody asked for a lattice there. It comes out by itself.</p>
 </section>
 
 <section class="story" id="tau">
@@ -75,7 +78,7 @@ BODY = N.STORY + r'''
 
 <section id="open-s">
   <h2>What is proved, and what is our way of speaking</h2>
-  <p class="not"><b>Proved:</b> each step above that carries a name, with the words and hypotheses of its Lean file below. The packing theorems are the work of Viazovska, and in 24 dimensions of Cohn, Kumar, Miller, Radchenko and Viazovska; the Lean that is used here for them is Math Inc’s. <b>Computed on this page:</b> the rows, the counts, the zeros and the picture of the 240. <b>Our way of speaking:</b> light and matter, for the two parts
+  <p class="not"><b>Proved:</b> each step above that carries a name, with the words and hypotheses of its Lean file below. The packing theorems are the work of Viazovska, and in 24 dimensions of Cohn, Kumar, Miller, Radchenko and Viazovska; the Lean that is used here for them is Math Inc’s, and so is the uniqueness of the best pattern in 24 dimensions. What the two bounds say about all lattices was added in this library. <b>Computed on this page:</b> the rows, the counts, the zeros and the picture of the 240. <b>Our way of speaking:</b> light and matter, for the two parts
   into which such a count falls.</p>
   <details class="card"><summary>The lines, and the octonions</summary><p class="note" style="margin-top:12px">Fano’s seven lines are also a table of multiplication. Name seven units after the points. The product of two of them is, up to sign, the third on their line ({{product_on_lines}}). These are the octonions. Of the 5040 ways to rename seven points, 168 keep the lines ({{fano_aut_card}}), so there are 5040/168 = 30 different Fano planes on the same seven points.</p></details>
   <details class="card"><summary>The difference, as a polynomial</summary><p class="note" style="margin-top:12px">Count the rows of a code by their ones, with x for a zero and y for a one. Three Hammings make (x⁸ + 14x⁴y⁴ + y⁸)³ and Golay makes x²⁴ + 759x¹⁶y⁸ + 2576x¹²y¹² + 759x⁸y¹⁶ + y²⁴. The difference is 42 x⁴y⁴(x⁴ − y⁴)⁴ ({{wEnum_ham3_sub_golay}}). Golay’s own zeta polynomial has eleven coefficients, from 13 to 416 over 12597 ({{golay_duursma}}). Without the place ∞ his code has 23 digits and still 4096 rows

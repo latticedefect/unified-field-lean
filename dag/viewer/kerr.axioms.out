@@ -22,6 +22,7 @@
 -- module Vendor/Whole/Dec29/ThroatNodes/ThroatGap.lean b1039ffe8d69a04b
 -- module Vendor/Whole/Dec29/ThroatNodes/ThroatLadder.lean 601f8c72d10abcd3
 -- module Vendor/Whole/Dec29/ThroatNodes/ThroatResidues.lean 7a4f767b4ab051c3
+-- module Vendor/Whole/Dec30/HermiteJoin/Throat.lean 281cdc63a64ff1e9
 'RH.Thesis.Throat.throat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Thesis.Throat.throatN_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.throatN_spectral_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -48,9 +49,9 @@
 'RH.ThroatNodes.mass_throat_eisenstein' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.mass_minus_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.shell_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.leech_throat_cold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TensorPhysics.frobenius_pair_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GapSurvival.normalised_gap_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KerrPhase.complex_surface_gravity_rap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KerrPhase.foldKerr_omega_sech' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KerrPhase.rung_phase_gaussian_state' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 11569 MB, largest Lean process 5680 MB, 3 s compiling, done

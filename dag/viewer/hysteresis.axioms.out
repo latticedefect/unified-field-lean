@@ -4,6 +4,7 @@
 -- module Vendor/Whole/Dec28/Hysteresis/FluxAverage.lean 5b815cd3c3dfe87c
 -- module Vendor/Whole/Dec28/Hysteresis/HeilmannLieb.lean f32280708747b1db
 -- module Vendor/Whole/Dec28/Hysteresis/Ladder.lean 1fccd1572bdbf424
+-- module Vendor/Whole/Dec30/HalfBoost/HalfBoost.lean a7dc558c64dd1f0a
 'RH.PastExtremal.every_level_root' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Hysteresis.single_well' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Hysteresis.double_well' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -53,4 +54,11 @@
 'RH.FluxAverage.no_condensate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FluxAverage.brandt167_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FluxAverage.brandt167_no_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 29162 MB, largest Lean process 10326 MB, 37 s compiling, done
+'RH.HalfBoost.boost_sq_add_twist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.boost_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.half_boost_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.half_boost_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.twist_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.boost_boltzmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.half_boost_hagedorn' depends on axioms: [propext, Classical.choice, Quot.sound]

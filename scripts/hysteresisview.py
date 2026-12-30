@@ -24,7 +24,8 @@ CITED = [('Dec27/PastExtremal/Root', ['every_level_root']), ('Dec28/Hysteresis/D
                                     'rate_eq_band_ratio', 'hagedorn_bose']),
          ('Dec28/Hysteresis/FluxAverage', ['mu_erase', 'mu_neg', 'sum_noninvolution', 'prod_flip_involution', 'flux_average']),
          ('Dec28/Hysteresis/HeilmannLieb', ['halfPlane', 'real_roots', 'bound', 'root_bound', 'no_hole', 'pos_above_edge', 'band_free', 'no_condensate', 'brandt167_deg',
-                                            'brandt167_no_hole'])]
+                                            'brandt167_no_hole']),
+         ('Dec30/HalfBoost/HalfBoost', ['boost_sq_add_twist_sq', 'boost_s', 'half_boost_threshold', 'half_boost_closed', 'twist_lt_iff', 'at_threshold', 'boost_boltzmann', 'half_boost_hagedorn'])]
 
 BODY = r'''
 <section>
@@ -79,6 +80,9 @@ BODY = r'''
   the two wells are level and the Polyakov loop is massless ({{photon_rung}}).</p>
   <p class="lede">The Kerr ladder of HawkingRungs reads rung D as the hole of radius (D − 2)/2. There the rung is a well exactly when D &gt; 2 + √2, and metastable exactly when also D &lt; 4 ({{kerr_ladder}}).
   At level 167 every cusp eigenvalue of B₂(167) and B₃(167) leaves one well in AdS₅ and AdS₄ ({{cusp_one_well_167}}), by the kernel-checked bounds of GapSurvival.</p>
+  <p class="lede"><b>The threshold is one half.</b> The fold ladder also has a spinning hole on rung D, of mass D/4. Measure the pull and the turning at its horizon against the horizon's size, and they are the two sides of a right triangle with hypotenuse 1 ({{boost_sq_add_twist_sq}}). The pull is
+  κ = 1 − 2/D ({{boost_s}}). It passes ½ exactly at D = 4, where the hole in AdS₅ becomes the stable phase and the Polyakov loop's mass squared turns negative ({{half_boost_threshold}}). From that rung on the confined well is gone ({{half_boost_closed}}), so past it nothing is left to fall back to. The turning falls below √3/2 there ({{twist_lt_iff}}).
+  On the gauge side κ = 2y/(1 + y²), with y the Boltzmann factor of one letter ({{boost_boltzmann}}), and κ = ½ is Hagedorn's value y = 2 − √3 ({{half_boost_hagedorn}}, {{at_threshold}}).</p>
   <div class="controls"><div class="ctl"><label for="rd">rung D = <b id="rdv"></b></label><input id="rd" type="range" min="2.02" max="5" step="0.01" value="3"></div></div>
   <div class="two"><div class="chart"><h4>The mass of the Polyakov loop on the rungs</h4><div class="cap">m = √(D − 1)(4 − D)/2; the confined well is there while m &gt; 0</div><div id="lad"></div></div><div class="card" id="ladf"></div></div>
 </section>
@@ -184,7 +188,7 @@ on(['rd'], () => { const D = +$('rd').value, m = x => Math.sqrt(x - 1) * (4 - x)
   plot($('lad'), {w: 620, h: 280, x: {min: 2, max: 5, label: 'rung D', ticks: [2, 2.5, 3, 3.5, 4, 4.5, 5]}, y: {min: -1.2, max: 1.2, label: 'm'}, aria: 'the mass of the Polyakov loop on the rungs',
     series: [{pts: [[4, -1.2], [4, 1.2]], line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: [[2 + Math.SQRT2, -1.2], [2 + Math.SQRT2, 1.2]], line: true, r: 0, dash: true, color: 'var(--muted)'}, {pts: P, line: true, r: 0, color: 'var(--s1)'}, {pts: [[D, m(D), `D = ${D.toFixed(2)}: m = ${m(D).toFixed(4)}`]], r: 6, color: 'var(--s2)'}], hlines: [{y: 0, label: '', color: 'var(--line)'}]});
   const l = 2 ** (D / 4) + 2 ** (1 - D / 4), r = 2 ** (D / 4 - 1), f = F(4, l, r), r2 = (D - 2) / 2;
-  $('ladf').dataset.v = [f > 0, m(D) > 0].join(); $('ladf').innerHTML = `<div class="kv"><span>σ = D/4</span><b>${(D / 4).toFixed(3)}</b><span>rung temperature</span><b>λ = ${l.toFixed(4)}</b><span>its hole in AdS₅</span><b>ρ = ${r.toFixed(4)}, F = ${f.toPrecision(3)}: ${Math.abs(D - 4) < 0.006 ? 'level with thermal AdS' : f > 0 ? 'metastable' : 'the stable phase'}</b><span>the confined well</span><b>${m(D) > 1e-9 ? 'there, m = ' + m(D).toFixed(4) : Math.abs(D - 4) < 0.006 ? 'massless loop' : 'gone, m &lt; 0'}</b><span>both wells</span><b>${D < 4 ? 'yes: inside the loop' : 'no'}</b><span>Bose factor 1/m</span><b>${D < 4 ? (1 / m(D)).toFixed(3) : 'none'}</b><span>Kerr ladder, r = ${r2.toFixed(3)}</span><b>${D > 2 + Math.SQRT2 ? (D < 4 ? 'a well, metastable' : 'a well') : 'a barrier, below 2 + √2'}</b></div>
+  $('ladf').dataset.v = [f > 0, m(D) > 0].join(); $('ladf').innerHTML = `<div class="kv"><span>σ = D/4</span><b>${(D / 4).toFixed(3)}</b><span>rung temperature</span><b>λ = ${l.toFixed(4)}</b><span>its hole in AdS₅</span><b>ρ = ${r.toFixed(4)}, F = ${f.toPrecision(3)}: ${Math.abs(D - 4) < 0.006 ? 'level with thermal AdS' : f > 0 ? 'metastable' : 'the stable phase'}</b><span>the confined well</span><b>${m(D) > 1e-9 ? 'there, m = ' + m(D).toFixed(4) : Math.abs(D - 4) < 0.006 ? 'massless loop' : 'gone, m &lt; 0'}</b><span>the spinning hole, pull and turning</span><b>κ = ${(1 - 2 / D).toFixed(4)}, Ω = ${(2 * Math.sqrt(D - 1) / D).toFixed(4)}</b><span>both wells</span><b>${D < 4 ? 'yes: inside the loop' : 'no'}</b><span>Bose factor 1/m</span><b>${D < 4 ? (1 / m(D)).toFixed(3) : 'none'}</b><span>Kerr ladder, r = ${r2.toFixed(3)}</span><b>${D > 2 + Math.SQRT2 ? (D < 4 ? 'a well, metastable' : 'a well') : 'a barrier, below 2 + √2'}</b></div>
     <p class="note" style="margin:10px 0 0">Dashed: D = 4, the pole, where the hole's two wells are level and the confined well dies; and D = 2 + √2, where the Kerr rungs turn from barriers into wells.</p>`; });
 
 // ---- the network condensing: (h − 1)(2√q/(q + 1))^(2n)

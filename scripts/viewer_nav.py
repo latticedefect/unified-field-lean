@@ -73,7 +73,7 @@ SECTIONS = [
         ('codes.html', 'Codes: Hamming, Fano, Golay', 'picture', 'From Hamming’s weekend at Bell Labs to E₈, from Golay’s code to the Leech lattice. Told as a story, with the difference between two codes that is Ramanujan’s τ, and the zeta function that a code has.'),
         ('levels.html', 'One motion', 'picture', 'The number of squares is a knob. Told as a story: the zeros leave Riemann’s line as it turns, and come home at two, four and eight, where the counts are made of primes.'),
         ('bench.html', 'The workbench of One motion', 'picture', 'The old slider from 2 to 36 with all its instruments: the jitterbug, the codes, light and matter as pairs, areas on a curve times itself, the hole, and the networks.'),
-        ('cusp.html', 'Light and matter on the networks', 'picture', 'The special curves modulo a prime form a network, and its numbers turn up again when you count the points of a curve. Told as a story, with 58 networks built from one polynomial. The bound is a theorem at every prime.'),
+        ('cusp.html', 'Light and matter on the networks', 'picture', 'The special curves modulo a prime form a network, and its numbers turn up again when you count the points of a curve. Told as a story, with 58 networks built from one polynomial. The bound is a theorem at every prime, and one pattern of matter serves every step at once.'),
         ('brandt.html', 'Which levels map into which', 'picture', 'Five small networks seem to fit into bigger ones. Told as a story: one more step undoes all five, a real map goes from a prime to its multiples, and the primes whose flip moves nothing are the Monster’s.'),
         ('tower.html', 'The tower', 'picture', 'A city with ten roads at every crossing, laid out by an icosahedron. Told as a story: how many routes there are, how light spreads over them, and two ways to forget.'),
         ('towerbench.html', 'The tower’s workbench', 'picture', 'The instruments of November 2026: light on the lattice, the hole of 4 with the matter of each page on it, and the strands that the step at 3 empties.'),
@@ -91,6 +91,7 @@ SECTIONS = [
         ('step.html', 'The step, measured', 'record', 'Record of 13 to 15 November 2026: computations on the step from one level to the next. ' + RH_CLOSED),
     ]),
     ('dates', 'By date', 'What was added, and when.', [
+        ('dec30.html', 'New in Lean: 30 December', 'now', 'One chain, from Frobenius to a shell of E₈: a flip that is a measurement, the golden qubit at 167 and its uncertainty principle, and the 17,280 points of the seed. Then the pull on Riemann’s zeros, twins among polynomials, and waves between twin primes, which are computed and not proved.'),
         ('dec29.html', 'New in Lean: 29 December', 'now', 'What closed that day, before and after, with four pictures: the gap colour by colour, the turn of a clog, Klein’s quartic and a teleported qubit.'),
         ('dec28.html', 'New in Lean: 27 and 28 December', 'record', 'Record of 27 and 28 December 2026. Since then the Weil conjectures, an input there, are compiled here; the gap ranges are wider; and the bound for τ is proved in two halves. The page for 29 December has them.'),
         ('dec25.html', 'New in Lean: 25 December', 'record', 'Record of 25 and 26 December 2026. The Yang–Mills page and the pages by subject carry what came after.'),

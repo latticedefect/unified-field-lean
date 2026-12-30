@@ -1,0 +1,101 @@
+-- module Vendor/Whole/Dec27/SeedShell/ShellFiftyFive.lean 5df2923e25e8d56c
+-- module Vendor/Whole/Dec30/BrandtCommute/CommonEigenform.lean 1c803a46c1366e5c
+-- module Vendor/Whole/Dec30/BrandtCommute/EigenformEveryLevel.lean ea18c98a9ae6eaea
+-- module Vendor/Whole/Dec30/BrandtCommute/EveryLevel.lean 5e3e9acc652235cf
+-- module Vendor/Whole/Dec30/BrandtCommute/HeckeField.lean 02160563e22c1b09
+-- module Vendor/Whole/Dec30/BrandtCommute/LocalRH.lean 32948db64ead3bbb
+-- module Vendor/Whole/Dec30/GoldenLadder/EverySplit.lean 1d66c6c267f5a2f7
+-- module Vendor/Whole/Dec30/HalfBoost/HalfBoost.lean a7dc558c64dd1f0a
+-- module Vendor/Whole/Dec30/HeatPull/HeatPull.lean a220f70a9478954a
+-- module Vendor/Whole/Dec30/HermiteJoin/E8Unique.lean bb224c5762d1949f
+-- module Vendor/Whole/Dec30/HermiteJoin/Hermite.lean bfe50d3f5472919a
+-- module Vendor/Whole/Dec30/HermiteJoin/Throat.lean 281cdc63a64ff1e9
+-- module Vendor/Whole/Dec30/LatticeHP/LatticeHP.lean 6231e99a78bc3bcf
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/GoldenBell.lean 0a29b0b718237545
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/HeckeGalois.lean 3a124d6c6571243c
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/MeasurementFrobenius.lean 625773b532daaa01
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/Readout.lean 24e685f9bafeeeb3
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/Uncertainty.lean d6a7bd462f1f7a80
+-- module Vendor/Whole/Dec30/OneRule/Rule.lean 0bd3686f483200e5
+-- module Vendor/Whole/Dec30/TwinLink/NormPi.lean 02ec12f12994e492
+-- module Vendor/Whole/Dec30/TwinLink/OneChain.lean 3268394455d7ceaf
+-- module Vendor/Whole/Dec30/TwinLink/PentagramTurn.lean 37e2aec75b4fe239
+-- module Vendor/Whole/Dec30/TwinLink/ThinRhomb.lean 2e684620ee02d93c
+-- module Vendor/Whole/Dec30/TwinLink/TwinSquare.lean 3cf4a441c36a4c00
+-- module Vendor/Whole/Dec30/TwinPrime/CubicCharacter.lean c82a33f9fe2221a4
+-- module Vendor/Whole/Dec30/TwinPrime/CubicTorus.lean 7b6fdd3ab8b37ef1
+-- module Vendor/Whole/Dec30/TwinPrime/Pellet.lean 2bb0198efec650bf
+-- module Vendor/Whole/Dec30/TwinPrime/QuadraticCount.lean 09f687a496040873
+-- module Vendor/Whole/Dec30/TwinPrime/TwinPrime.lean 781819e6739619c4
+-- module Vendor/Whole/Dec30/WindowAverage/CurvedPhase.lean 1ce8746eb6409400
+-- module Vendor/Whole/Dec30/WindowAverage/FrobeniusWindow.lean d71fac46c3b4e446
+-- module Vendor/Whole/Dec30/WindowAverage/WickWindow.lean 72f9a3b6eedd10d4
+'RH.MeasurementFrobenius.frobPlace_frobPlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.measurement_level_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.readout_trivial_iff_monster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.decoheres_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.readout_eq_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.monitor_monitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.readout_of_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.Z_anticomm_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.chsh_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.brandt_goldenR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.T4_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.T8_eq_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.golden_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.anticomm_uncertainty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.uncertainty_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.definite_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.golden_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.golden_energy_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.turn_traces_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.square_doubles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.turn_normSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.turns_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.eleven_from_vieta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.thick_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.thin_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.inflated_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SeedShell.norm_eleven_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SeedShell.shell_fifty_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.norm_pentagon_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.norm_pentagram_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.shell_is_twin_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.wave_twin_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.steps_are_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_chain_beam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.split_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.prime_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeatPull.pair_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeatPull.pair_zeros_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeatPull.pair_landed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeatPull.the_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeatPull.landed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeatPull.no_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeatPull.heat_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BrandtCommute.ss_hecke_comm_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BrandtCommute.common_cusp_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BrandtCommute.hecke_field_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BrandtCommute.eigenform_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BrandtCommute.local_rh_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LatticeHP.lattice_hilbert_polya' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.pellet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.card_twin_quadratic_chi4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.CubicTorus.nine_card_twin_cubic_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.CubicChar.nine_card_twin_cubic_one_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.six_dvd_succ_of_twin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WindowAverage.window_curved_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WindowAverage.window_wick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WindowAverage.locked_vs_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.hermite_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.hermite_twentyFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.min_two_iff_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.optimal_centers_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.e8_extremal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HermiteJoin.leech_throat_cold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.half_boost_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.twist_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfBoost.at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OneRule.phi_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 8282 MB, largest Lean process 12968 MB, 26 s compiling, done

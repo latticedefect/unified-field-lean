@@ -1,3 +1,16 @@
+-- module Vendor/Whole/Dec24/PenroseProcess/PenroseProcess.lean 3b83ae04774da0c8
+-- module Vendor/Whole/Dec25/AeonCurve/Crossover.lean b2cc941ee02328fe
+-- module Vendor/Whole/Dec25/AeonCurve/Epochs.lean fc1715e3884390a7
+-- module Vendor/Whole/Dec25/AeonCurve/Length.lean 630350aab461ea2f
+-- module Vendor/Whole/Dec25/PenroseCollapse/Collapse.lean d8fddde366b39d53
+-- module Vendor/Whole/Dec25/PenroseFigures/ImpossibleStaircase.lean 134921cb641b8f4c
+-- module Vendor/Whole/Dec25/PenroseFocusing/Focusing.lean c55e4a6e60351697
+-- module Vendor/Whole/Dec25/PenroseSky/Sky.lean b8c72038f41ab88d
+-- module Vendor/Whole/Dec25/PenroseTiles/PenroseTiles.lean 594a0339a45a9e71
+-- module Vendor/Whole/Dec25/PenroseTwistor/KerrTwistor.lean 84aa15edafea940c
+-- module Vendor/Whole/Dec25/PositiveGeometry/PenroseLightCone.lean 692d77aa3f2224bb
+-- module Vendor/Whole/Dec30/TwinLink/PentagramTurn.lean 37e2aec75b4fe239
+-- module Vendor/Whole/Dec30/TwinLink/ThinRhomb.lean 2e684620ee02d93c
 'RH.PenroseFocusing.penrose_focusing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseFocusing.twist_never_focuses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseFocusing.odd_always_focuses' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -37,4 +50,10 @@
 'RH.PenroseTwistor.complex_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PenroseTwistor.kerr_dt_eq_re' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PositiveGeometry.share_ray_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 10562 MB, largest Lean process 15210 MB, 132 s compiling, done
+'RH.TwinLink.thick_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.thin_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.areas_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.inflated_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.diagonals_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.thin_rhomb_144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.turns_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]

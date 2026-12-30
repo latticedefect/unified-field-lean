@@ -18,7 +18,8 @@ CITED = [('Dec25/PenroseFocusing/Focusing', ['penrose_focusing', 'twist_never_fo
          ('Dec25/PenroseTiles/PenroseTiles', ['inflate_eigen', 'no_periodic', 'loop_penrose']),
          ('Dec25/AeonCurve/Epochs', ['crossover_universe', 'dust_iff']), ('Dec25/AeonCurve/Length', ['aeon_length']), ('Dec25/AeonCurve/Crossover', ['epochPoint_crossover']),
          ('Dec25/PenroseCollapse/Collapse', ['two_places', 'energy_pos', 'energy_triangle', 'below_rest_energy']),
-         ('Dec25/PenroseTwistor/KerrTwistor', ['kerr_theorem', 'complex_distance', 'kerr_dt_eq_re']), ('Dec25/PositiveGeometry/PenroseLightCone', ['share_ray_iff'])]
+         ('Dec25/PenroseTwistor/KerrTwistor', ['kerr_theorem', 'complex_distance', 'kerr_dt_eq_re']), ('Dec25/PositiveGeometry/PenroseLightCone', ['share_ray_iff']),
+         ('Dec30/TwinLink/ThinRhomb', ['thick_angles', 'thin_angles', 'areas_ratio', 'inflated_area', 'diagonals_unit', 'thin_rhomb_144']), ('Dec30/TwinLink/PentagramTurn', ['turns_eleven'])]
 
 BODY = r'''
 <style>#tile svg{border-radius:8px}</style>
@@ -72,7 +73,9 @@ BODY = r'''
   ({{no_periodic}}).</p>
   <div class="controls"><label for="tn">cut again</label> <input id="tn" type="range" min="0" max="6" step="1" value="4"> <span id="tnv" class="mono"></span></div>
   <div class="two"><div class="chart"><div id="tile"></div></div><div class="card" id="tilef"></div></div>
-  <p class="lede">The Lean is about the counts. The tiling as a set of shapes in the plane is not in the tree. His spin networks are there through the number they give to a closed line: 2j + 1 up to a sign, for a line of spin j ({{loop_penrose}}).</p>
+  <p class="lede">The Lean began with the counts. Now it has the two shapes as well. The thick rhomb has the angles 72° and 108° ({{thick_angles}}), the thin one 144° and 36° ({{thin_angles}}). Their areas are as φ to 1 ({{areas_ratio}}), and a patch of any tiles grows in area by φ² at each step, so the counts are those of a true enlargement by φ ({{inflated_area}}). The tiling as a set of shapes in the plane is still not in the tree.</p>
+  <p class="lede"><b>The rhombs and E₈.</b> Take the diagonal that starts at the 72° corner of the thick rhomb, and the one that starts at the 144° corner of the thin. Their lengths are φ and 1/φ, and multiply to 1 ({{diagonals_unit}}). Now go one step along a side first, and then along the diagonal. The squared lengths are 1 + 2φ² and 1 + 2/φ², and they multiply to 11 ({{turns_eleven}}). In four dimensions there are twelve such steps of each kind, and they build the 17,280 points of a shell of E₈ ({{thin_rhomb_144}}). That shell is drawn on <a href="dec30.html#seed-s">the page for 30 December</a>.</p>
+  <p class="lede">His spin networks are there through the number they give to a closed line: 2j + 1 up to a sign, for a line of spin j ({{loop_penrose}}).</p>
 </section>
 
 <section id="ccc-s">

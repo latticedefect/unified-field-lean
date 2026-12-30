@@ -60,4 +60,3 @@
 'RH.GoldenLadder.card_T' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.split_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.prime_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 23357 MB, largest Lean process 6430 MB, 4 s compiling, done

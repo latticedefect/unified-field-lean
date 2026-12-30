@@ -78,6 +78,8 @@
 -- module Vendor/Whole/Dec29/GhysLink/View.lean b0fea5c9d54a0839
 -- module Vendor/Whole/Dec29/HeckeUnfolded/Flow.lean c47c17893fce5519
 -- module Vendor/Whole/Dec29/HeckeUnfolded/Operator.lean 9f0ce3dfdbacd0b2
+-- module Vendor/Whole/Dec30/TwinLink/TwinSquare.lean 3cf4a441c36a4c00
+-- module Vendor/Whole/Dec30/WindowAverage/WickWindow.lean 72f9a3b6eedd10d4
 -- module Vendor/Whole/Nov07/KerrComplexTime.lean 456f52221b0cb2b8
 -- module Vendor/Whole/Nov16/LightCone.lean 74fbe499712694cc
 -- module Vendor/Whole/Nov17/YmGapNewer/LadderBridge.lean 6403bb9664d802a0
@@ -231,4 +233,6 @@
 'RH.BilliardBound.whittaker_ode_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.gauss_kuzmin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.LadderBridge.hyG_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 19789 MB, largest Lean process 7662 MB, 5 s compiling, done
+'RH.TwinLink.wave_twin_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.twin_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WindowAverage.window_wick' depends on axioms: [propext, Classical.choice, Quot.sound]
