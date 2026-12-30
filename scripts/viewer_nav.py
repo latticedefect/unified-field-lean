@@ -77,6 +77,7 @@ SECTIONS = [
         ('tower.html', 'The tower', 'picture', 'A city with ten roads at every crossing, laid out by an icosahedron. Told as a story: how many routes there are, how light spreads over them, and two ways to forget.'),
         ('towerbench.html', 'The tower’s workbench', 'picture', 'The instruments of November 2026: light on the lattice, the hole of 4 with the matter of each page on it, and the strands that the step at 3 empties.'),
         ('loops.html', 'Loops', 'picture', 'What goes round and what sounds are one thing in two forms. Told as a story, four times: on a network, in the primes and the zeros of ζ, in a field, and on a table with three mirrors.'),
+        ('frey.html', 'a + b = c', 'picture', 'Add two numbers and ask only which primes occur. Told as a story: a curve that remembers the sum, two scales for its primes, and why no sum of higher powers without a common factor exists. Fermat’s theorem is its smallest case.'),
         ('frey3d.html', 'The Frey curve over Spec ℤ', 'picture', 'The curve of a + b = c, one fibre for each prime, with its Frobenius checked against a published table.'),
     ]),
     ('rh', 'The Riemann hypothesis in this tree', 'Proved. OpenAI’s proof of the extended Riemann hypothesis is ported here and closes the project’s own reduction.', [

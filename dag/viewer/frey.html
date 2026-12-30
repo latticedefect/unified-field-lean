@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a + b = c</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>a + b = c</h1>
+  <nav class="sec"><a href="#add">Add two numbers</a><a href="#curve">Frey’s curve</a><a href="#weigh">Two scales</a><a href="#powers">Powers</a><a href="#beal">The banker’s question</a><a href="#open-s">What is proved</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="tau.html">Ramanujan’s τ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Objects, drawn</p><p><span class="vk vk-picture">Pictures</span>Add two numbers and ask only which primes occur. Told as a story: a curve that remembers the sum, two scales for its primes, and why no sum of higher powers without a common factor exists. Fermat’s theorem is its smallest case.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+<style>.story{max-width:760px;font-size:17px;line-height:1.65} .story p{margin:0 0 14px} .fig{margin:18px 0 26px} .fig .chart{margin:0} .cap2{font-size:14px;color:var(--muted);max-width:760px;margin:8px 0 0}
+.btn.sm{padding:3px 10px;font-size:13.5px} .btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)} .fig .controls{align-items:center;gap:8px 12px} details.card{margin-top:12px} details.card>summary{cursor:pointer;font-weight:600}
+#bar{position:sticky;top:46px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 20px;font-size:15px} #bar b{font-variant-numeric:tabular-nums}
+@media (max-width:820px){.story{font-size:16px}}</style>
+
+<section class="story" id="add">
+  <h2>Add two numbers</h2>
+  <p>Take two whole numbers that have no factor in common, and add them. 4 + 5 = 9. Now write down the primes that occur in the three numbers, each of them once. Here they are 2, 5 and 3. Multiply them, and you get 30. That is called the radical. It is larger than 9, and that is nothing special. It is nearly always so.</p>
+  <p>But look at 1 + 8 = 9. There the only primes are 2 and 3, and the radical is 6. For this to happen, some primes must occur in the numbers many times over. That is easy to arrange for two of them. The third one is what the addition gives you, and you have no say in it.</p>
+  <p>Leave out 1 + 1 = 2. Then among all sums up to 1000 there are 152,095 without a common factor. In 31 of them the radical is smaller than the sum. In 1985 Joseph Oesterlé and David Masser came to the conjecture that c can never be much larger than the radical. Take any power of the radical that is a little more than the first, say the power 1.01. Then c is less than this, times some constant that is the same for all sums. This is the abc conjecture. In 2026 it was proved by OpenAI, and the proof is part of this library (<a class="mono" href="../../Vendor/Whole/Dec14/AbcRow/AbcWire.lean">conjecture</a>).</p>
+  <p>Even the constant is written down there (<a class="mono" href="../../Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean">explicit_abc</a>). For the square of the radical it is 3 to the power 2 to the power 2 to the power 3 · 2<sup>9,600,000</sup> (<a class="mono" href="../../Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean">cutoff_one</a>). Nobody will ever write that number out. With the square, the 152,095 sums above need no constant at all.</p>
+  <p>You can ask the same question with more numbers than the whole ones and their fractions. Allow the square root of −1 in your sums, or of any other negative whole number. Each choice gives a field of numbers of its own. This project has carried OpenAI’s method over to all of these fields, and abc holds in every one of them, with one constant for all and a term that grows with the field (<a class="mono" href="../../Vendor/Whole/Dec25/NumberFieldAbc/OnePlaceProbes.lean">relativeAbc_imagQuadratic_201</a>). Levent Alpöge has another proof, and his is for every field of numbers (<a class="mono" href="../../Vendor/Whole/Dec25/AlpogeP05Bridge/LogMax.lean">uniformImpl</a>).</p>
+</section>
+<div class="fig"><div class="controls"><span class="muted">your own sum:</span> <input id="ia" type="number" min="1" max="999999" value="1" aria-label="a"> + <input id="ib" type="number" min="1" max="999999" value="8" aria-label="b"> <span id="tb"></span></div><div class="two"><div class="chart"><h4>All sums up to 1000</h4><div class="cap">Across: c. Up: which power of the radical is c. For each c only its best sum is drawn. Orange: the radical is smaller than c. Click on a dot</div><div id="c-all"></div></div><div class="card"><div class="kv" id="akv"></div></div></div></div>
+
+<section class="story" id="curve">
+  <h2>A curve that remembers</h2>
+  <p>In 1984 Gerhard Frey had an idea that changed the subject. He took a curve, y² = x(x − a)(x + b), which Yves Hellegouarch had studied before him. It meets the axis in three points, at −b, at 0 and at a. The gaps between them are b and a, and from the first to the last it is a + b, which is c. So the whole sum sits in the gaps between three points.</p>
+  <p>Now look at the curve modulo a prime p. If p divides none of the three numbers, the three points stay apart, and the curve is smooth (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeTateCurves.lean">frey_isElliptic_iff</a>). Then it is one of the curves of <a href="physics.html">the hole of a prime</a>, and the number of its solutions is never off by more than 2√p (<a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeTateCurves.lean">frey_band</a>). But if p divides a, b or c, one of the gaps is gone. Two of the three points have become one, and there the curve breaks. The primes of the radical are the places where this curve breaks.</p>
+  <p>How badly it breaks is in one number too, its discriminant. It is 16 a²b²c² (<a class="mono" href="../../Vendor/Whole/Dec14/FreyStitch/FreyStitch.lean">freyAB_Δ</a>).</p>
+</section>
+<div class="fig"><div class="controls"><span class="muted">modulo</span> <span id="pb"></span></div><div class="two"><div class="chart"><h4 id="hreal"></h4><div class="cap">The three points on the axis, and the gaps between them</div><div id="c-real"></div></div><div class="chart"><h4 id="hmod"></h4><div class="cap">Dots: the solutions. Rings: the three points −b, 0 and a. Orange: two of them have fallen together</div><div id="c-mod"></div></div></div></div>
+
+<section class="story" id="weigh">
+  <h2>Weigh the primes twice</h2>
+  <p>Give each prime p the weight log p, and put the primes of a sum on two scales. On the first, every prime counts as often as it occurs in the discriminant. Together that is the logarithm of the discriminant (<a class="mono" href="../../Vendor/Whole/Dec14/AbsoluteShtuka/AbsoluteShtuka.lean">freyMod_product_formula</a>). On the second scale every prime counts once, and that is the logarithm of the radical.</p>
+  <p>In 1981 Lucien Szpiro conjectured for all elliptic curves that the first scale can never show much more than six times the second. There the primes at which a curve breaks worst count twice on the second scale. For every elliptic curve over the rational numbers this is now a theorem. It follows from OpenAI’s abc by a proof of Levent Alpöge (<a class="mono" href="../../Vendor/Whole/Dec24/FourRows/FourRows.lean">szpiro_minimal_of_abc</a>). For the curves of Frey it is enough to count every prime once (<a class="mono" href="../../Vendor/Whole/Dec14/AbsoluteShtuka/AbsoluteShtuka.lean">frey_szpiro_legs</a>), and for them this project has written down the constant too (<a class="mono" href="../../Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean">frey_szpiro_legs_effective</a>).</p>
+  <p>Now put another number of the curve on the first scale, the cube of the one that is called c₄. Then Szpiro’s inequality for the curves of Frey and the abc conjecture say the same (<a class="mono" href="../../Vendor/Whole/Dec14/FreyStitch/FreyStitch.lean">abc_iff_freySzpiro</a>). It is abc, said by a curve.</p>
+</section>
+<div class="fig"><div class="chart"><h4 id="hscale"></h4><div class="cap">Above: every prime as often as it occurs in the discriminant. Below: every prime six times</div><div id="c-scale"></div></div></div>
+
+<section class="story" id="powers">
+  <h2>What if they are all powers?</h2>
+  <p>Suppose somebody comes with a sum in which all three numbers are perfect powers, third powers or higher ones. Then every prime occurs in them at least three times. In the discriminant, where everything is squared, it occurs at least six times. So such a sum stands on Szpiro’s line, or above it (<a class="mono" href="../../Vendor/Whole/Dec14/BealBridge/BealBridge.lean">freyMod_on_szpiro_line</a>). That alone does not forbid it. 3 + 125 = 128 stands above the line too. But it is a rare place to be. Of the 152,095 sums up to 1000 only twelve are there.</p>
+  <p>Pierre de Fermat claimed around 1637 that x<sup>n</sup> + y<sup>n</sup> = z<sup>n</sup> has no solution for n above 2. Frey saw that a solution would give a curve too strange to exist. In 1986 Kenneth Ribet proved that it could not be modular, that is, that no modular form could count its solutions. In 1994 Andrew Wiles, with the help of Richard Taylor, proved that it would have to be. That was the end of a search of more than 350 years.</p>
+  <p>In this library it is a theorem that every elliptic curve over the rational numbers is modular (<a class="mono" href="../../Vendor/Whole/Dec25/InputJoins/Modularity.lean">isModular</a>). Ribet’s step is not in it, and if you grant it, together with a theorem of Barry Mazur, Fermat’s theorem follows on that road (<a class="mono" href="../../Vendor/Whole/Dec25/InputJoins/MazurRibet.lean">fermatLastTheorem_of_published</a>). But it is also proved here without any condition (<a class="mono" href="../../Vendor/Whole/Dec14/BealBridge/BealBridge.lean">fermatLastTheorem</a>), and by a different road.</p>
+</section>
+
+<section class="story" id="beal">
+  <h2>The banker’s question</h2>
+  <p>In 1993 Andrew Beal, a banker in Dallas, played with sums of powers in which the exponents need not be the same. He found some with all exponents above two, such as 3³ + 6³ = 3⁵ and 7³ + 7⁴ = 14³. But in each of them the three numbers had a factor in common. He asked whether this must always be so, and offered a prize for the answer.</p>
+  <p>It must. OpenAI proved it in December 2026 (<a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/AbcProblems.lean">beal</a>). And Fermat’s theorem follows in a line, because in x<sup>n</sup> + y<sup>n</sup> = z<sup>n</sup> you can always divide the common factor out.</p>
+  <p>As soon as one square is allowed, there are sums of powers without a common factor. The easiest is 1 + 2³ = 3². Ten are known if the exponents are not too small, and some of them are huge. It follows from the abc conjecture that there are only finitely many (<a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/AbcProblems.lean">fermatCatalan</a>). Whether these ten are all, nobody knows.</p>
+</section>
+<div class="fig two"><div class="chart"><h4>The ten sums, on Szpiro’s scale</h4><div class="cap">Across: the first weight over the second. Line: 6. Nine of the ten are on the right, although there is a square in each of them. Without a square a sum cannot be on the left</div><div id="c-ten"></div></div><div class="card"><div style="overflow-x:auto"><table class="n" id="tten"></table></div></div></div>
+
+<section class="story" id="open-s">
+  <h2>What is proved, and what is our way of speaking</h2>
+  <p class="not"><b>Proved</b> in Lean. The abc conjecture, with the proof of OpenAI compiled here. The same over all imaginary quadratic fields, by this project with OpenAI’s method, and over every number field, with the proof of Alpöge compiled here. Where Frey’s curve breaks, and its discriminant. Hasse’s bound at all other primes. Szpiro’s inequality for these curves, with a constant that is written down, and for every elliptic curve over the rational numbers. That sums of higher powers stand on the line or above it. Beal’s conjecture, and Fermat’s theorem from it. That there are only finitely many sums of powers of the last kind. That every elliptic curve over the rational numbers is modular.</p>
+  <p class="not"><b>Computed</b> in this page. The 152,095 sums, the 31 and the twelve, every picture, and the ten sums of powers, each of them checked with whole numbers.</p>
+  <p class="not"><b>Known, and not in this library.</b> The theorems of Mazur and Ribet on which the first road to Fermat’s theorem rests. They are taken as hypotheses there.</p>
+  <p class="not"><b>Not known.</b> The best constants. For abc it is proved that there is a best one for every power above the first, that some sum reaches it, and that it is not larger than the one that is written down (<a class="mono" href="../../Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean">optimum_attained</a>, <a class="mono" href="../../Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean">optimum_pos_le_cutoff</a>). If the power is a fraction, there is even a recipe that finds the sums that reach it (<a class="mono" href="../../Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean">maximizers_primrec</a>). It looks through all sums up to that number, and nobody can do that. And nobody knows whether the ten sums of powers are all there are.</p>
+  <p class="not"><b>Our way of speaking.</b> A curve breaks where it has a point in which it crosses itself. This is said for primes other than 2. At 2 the equation of Frey is never smooth, and there one has to look for a better one. A curve that remembers is only a way to say that the sum can be read off its three points.</p>
+  <details class="card"><summary>The formulas</summary><p class="note">The radical of n is the product of the primes that divide it. The abc conjecture: for every ε &gt; 0 there is a K such that c ≤ K · rad(abc)<sup>1+ε</sup> for all positive a + b = c without a common factor. The number on the upward axis of the first picture is log c / log rad(abc). The largest one known is 1.6299, for 2 + 3<sup>10</sup> · 109 = 23<sup>5</sup>, found by Éric Reyssat. The first weight is log(16 a²b²c²), the sum of v<sub>p</sub> · log p over the primes, and the second is log rad(abc). Szpiro’s inequality: the first is at most (6 + ε) times the second, plus a constant that depends on ε. The abc of an imaginary quadratic field F: the height of x is at most (1 + ε) times the logarithm of the radical, plus A · (1 + log |disc F|)<sup>201</sup>, with one A for all F. The ten sums are those with 1/x + 1/y + 1/z less than 1, where a power of 1 counts once.</p></details>
+  <details class="card"><summary>The picture in space</summary><p class="note">The page that stood here before is <a href="frey3d.html">still there</a>. It draws the curve of a sum as a surface over all primes at once, with one torus for each, and checks its counts against the database LMFDB. It needs the network, because it loads its drawing library from elsewhere.</p></details>
+  <details class="card"><summary>The theorems on this page</summary><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/AbcRow/AbcWire.lean">conjecture</a></td><td>OpenAI&#x27;s OAI.NumberTheory.ABC.Conjecture: for ε &gt; 0 there is K &gt; 0 with c ≤ K rad(abc)^{1+ε} for coprime positive a + b = c. On the abc row: their definition of the abc Prop, discharged by their theorem.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean">explicit_abc</a></td><td>Effective abc (OpenAI&#x27;s explicit_abc_bound): for δ &gt; 0 and coprime positive A + B = C, C ≤ cutoff δ · rad(ABC)^{1+δ}.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean">cutoff_one</a></td><td>The explicit constant at δ = 1: cutoff 1 = 3 ^ 2 ^ 2 ^ (3 · 2 ^ 9600000). Each step is a congruence, so no numeral is evaluated.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean">optimum_attained</a></td><td>The least multiplier is attained below the cutoff (OpenAI&#x27;s optimal_multiplier): some coprime positive A + B = C with C &lt; cutoff δ has C = optimum δ · rad(ABC)^{1+δ}.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean">optimum_pos_le_cutoff</a></td><td>0 &lt; optimum δ ≤ cutoff δ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean">maximizers_primrec</a></td><td>The cutoff and the maximizing triples are primitive recursive (OpenAI&#x27;s primrec_maximizers).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean">frey_szpiro_legs_effective</a></td><td>frey_szpiro_legs made effective. The constant of RH.AbsoluteShtuka.frey_szpiro_legs can be taken to be K = 16 · cutoff(ε/6)⁶, OpenAI&#x27;s explicit K_{ε/6}.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/NumberFieldAbc/OnePlaceProbes.lean">relativeAbc_imagQuadratic_201</a></td><td>Alpöge&#x27;s relative inequality over imaginary quadratic fields, with (1 + log |disc F|)^201, through OpenAI&#x27;s one-target obstruction.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/AlpogeP05Bridge/LogMax.lean">uniformImpl</a></td><td>abc over number fields, uniform in the discriminant (UniformImpl): for every ε &gt; 0 and degree d there is A with ht x ≤ (1 + ε) · logarithmicRadical x + A (1 + log |disc F|) for every x ≠ 0, 1 in every number field F of degree d. Alpöge&#x27;s iocLeB.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec24/FourRows/FourRows.lean">szpiro_minimal_of_abc</a></td><td>Szpiro for every globally minimal curve over ℤ, from OpenAI&#x27;s abc and Alpöge&#x27;s proof (oneBound_96).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/FreyStitch/FreyStitch.lean">freyAB_Δ</a></td><td>Δ(E_{A,B}) = 16 (AB(A + B))². On the Frey stitch: the discriminant side of Szpiro.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/FreyStitch/FreyStitch.lean">abc_iff_freySzpiro</a></td><td>Szpiro for Frey curves is abc. On the Frey stitch: the two sides of one inequality.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeTateCurves.lean">frey_isElliptic_iff</a></td><td>The Frey curve is elliptic modulo an odd prime exactly off AB(A + B), since Δ = 16 (AB(A + B))².</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec27/CMTorus/HodgeTateCurves.lean">frey_band</a></td><td></td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/AbsoluteShtuka/AbsoluteShtuka.lean">freyMod_product_formula</a></td><td>The product formula at the legs: log |Δ| = Σ_{p ∣ ABC} v_p(Δ) log p.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/AbsoluteShtuka/AbsoluteShtuka.lean">frey_szpiro_legs</a></td><td>Instance D: Szpiro in leg form. For ε &gt; 0 there is K &gt; 0 such that for every coprime positive A + B = C the change of degree of the Frey modification, log |Δ| = Σ_{p ∈ legs} v_p(Δ) log p, is at most (6 + ε) Σ_{p ∈ legs} log p + log K, the legs being the primes of ABC. From OpenAI&#x27;s abc through RH.FreyStitch.freyDiscSzpiro.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/BealBridge/BealBridge.lean">freyMod_on_szpiro_line</a></td><td>The Frey modification of a perfect-power triple is on Szpiro&#x27;s line: its change of degree is at least 6 Σ_legs log p.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec14/BealBridge/BealBridge.lean">fermatLastTheorem</a></td><td>Fermat&#x27;s Last Theorem, from OpenAI&#x27;s Beal.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/InputJoins/Modularity.lean">isModular</a></td><td>Every elliptic curve over ℚ is modular, in the FLT tree&#x27;s sense (WeierstrassCurve.IsModular).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec25/InputJoins/MazurRibet.lean">fermatLastTheorem_of_published</a></td><td>Fermat&#x27;s Last Theorem by the modularity road, from the two named published theorems (Mazur, Ribet) only; modularity (OpenAI&#x27;s) and S₂(Γ₀(2)) = 0 are proved. CONDITIONAL on MazurIrreducible and RibetLowering.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/AbcProblems.lean">beal</a></td><td>Beal&#x27;s conjecture, as Formal Conjectures states it: OpenAI&#x27;s OAI.NumberTheory.Beal.conjecture.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec29/FormalConjectures/AbcProblems.lean">fermatCatalan</a></td><td>The Fermat–Catalan conjecture, as Formal Conjectures states it: RH.AbcRow.fermat_catalan.</td></tr></table></details>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="loops.html">Loops</a></span><span><small>Next</small><a href="frey3d.html">The Frey curve over Spec ℤ</a></span></nav>
+<footer>Generated by <span class="mono">scripts/freyview.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/frey.axioms.out</span>. The counts and the pictures are made in this page.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const svg = (id, w, h, aria, s) => { $(id).innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${s}</svg>`; }, num = (v, d = 2) => String(+v.toFixed(d)).replace('-', '−'), css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const txt = (x, y, t, o = '') => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="12" fill="var(--muted)" ${o}>${t}</text>`, line = (pts, sx, sy) => pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join('');
+const kv = (id, rows) => { $(id).innerHTML = rows.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join(''); };
+
+const P1 = 'var(--s1)', M1 = 'var(--s2)', gcd = (a, b) => { while (b) [a, b] = [b, a % b]; return a; }, facOf = n => { const o = []; for (let p = 2; p * p <= n; p += p === 2 ? 1 : 2) if (n % p === 0){ let k = 0; while (n % p === 0){ n /= p; k++; } o.push([p, k]); } if (n > 1) o.push([n, 1]); return o; }, sup = d => String(d).replace(/\d/g, k => '⁰¹²³⁴⁵⁶⁷⁸⁹'[k]), show = n => n === 1 ? '1' : facOf(n).map(([p, k]) => p + (k > 1 ? sup(k) : '')).join(' · '), big = n => n.toLocaleString('en-US');
+let A = 1, B = 8; const TRI = [[4, 5], [1, 8], [5, 27], [1, 80], [3, 125], [1, 4374]], radOf = (a, b) => { const s = new Set([a, b, a + b].flatMap(n => facOf(n).map(q => q[0]))); return [...s].sort((x, y) => x - y); };
+
+// ---- one: all sums up to 1000, for every c its best
+const NN = 1000, RAD = (() => { const r = new Float64Array(NN + 1).fill(1); for (let p = 2; p <= NN; p++) if (r[p] === 1) for (let j = p; j <= NN; j += p) r[j] *= p; return r; })(), ALL = (() => { let n = 0, over = 0; const hits = [], best = []; for (let c = 3; c <= NN; c++){ let b = null; for (let a = 1; 2 * a < c; a++) if (gcd(a, c - a) === 1){ n++; const r = RAD[a] * RAD[c - a] * RAD[c]; if (r < c) hits.push([a, c - a]); if (4 * a * (c - a) * c > r ** 3) over++; if (!b || r < b[2]) b = [a, c - a, r]; } if (b) best.push([c, ...b, Math.log(c) / Math.log(b[2])]); } return {n, hits, best, over}; })();
+function drawAll(){ const W = 460, H = 330, X = c => 34 + c / NN * (W - 50), Y = q => 16 + (1.5 - q) / 1.25 * (H - 46), c = A + B, q0 = Math.log(c) / Math.log(radOf(A, B).reduce((s, p) => s * p, 1)); let s = [.4, .6, .8, 1, 1.2, 1.4].map(q => `<line x1="34" x2="${W - 16}" y1="${Y(q)}" y2="${Y(q)}" stroke="${q === 1 ? 'var(--ink)' : 'var(--line)'}" stroke-opacity="${q === 1 ? .7 : 1}"/>` + txt(28, Y(q) + 4, num(q), 'text-anchor="end"')).join(''); ALL.best.forEach(([c2, a, b, , q]) => { const hot = q > 1; s += `<circle cx="${X(c2).toFixed(1)}" cy="${Y(q).toFixed(1)}" r="${hot ? 4.6 : 1.7}" fill="${hot ? M1 : P1}" fill-opacity="${hot ? .95 : .6}" data-a="${a}" data-b="${b}" data-tip="${a} + ${b} = ${c2}" style="cursor:pointer"/>`; }); if (c <= NN) s += `<circle cx="${X(c)}" cy="${Y(Math.max(.25, q0))}" r="8.5" fill="none" stroke="var(--ink)" stroke-width="2"/>`; s += [0, 250, 500, 750, 1000].map(v => txt(X(v), H - 8, v, 'text-anchor="middle"')).join(''); svg('c-all', W, H, 'the power of the radical that each sum reaches', s); }
+function drawKv(){ const c = A + B, R = radOf(A, B), r = R.reduce((s, p) => s * p, 1), g = gcd(A, B); kv('akv', [['the sum', `${big(A)} + ${big(B)} = ${big(c)}`], ['a', show(A)], ['b', show(B)], ['c', show(c)], ['the primes', R.join(', ')], ['the radical', big(r)], ['c is the power', `${num(Math.log(c) / Math.log(r), 4)} of the radical`], ...(g > 1 ? [['', `a and b have the factor ${g} in common`]] : [])]); $('tb').innerHTML = TRI.map(([a, b]) => `<button class="btn sm${a === A && b === B ? ' on' : ''}" data-a="${a}" data-b="${b}">${a} + ${b}</button>`).join(' '); }
+$('c-all').dataset.ok = ALL.n === 152095 && ALL.hits.length === 31 && ALL.over === 12 && ALL.hits.every(([a, b]) => a + b <= radOf(a, b).reduce((s, p) => s * p, 1) ** 2) && 2 + 3 ** 10 * 109 === 23 ** 5 && Math.abs(Math.log(23 ** 5) / Math.log(2 * 3 * 109 * 23) - 1.6299) < 5e-5;
+
+// ---- two: the curve over the real numbers and modulo p
+let PP = 5; const PRS = [3, 5, 7, 11, 13, 17, 19, 23], mod = (x, p) => ((x % p) + p) % p, solve = p => { const o = [], a = mod(A, p), b = mod(-B, p); for (let x = 0; x < p; x++){ const v = mod(x * mod(x - a, p) * mod(x - b, p), p); for (let y = 0; y < p; y++) if (y * y % p === v) o.push([x, y]); } return o; };
+function drawReal(){ const W = 460, H = 360, c = A + B, x0 = -B, x1 = A, X = x => 44 + (x + B) / c * (W * .62 - 44), f = x => x * (x - A) * (x + B), top = 1.7; let m = 0; for (let i = 0; i <= 200; i++) m = Math.max(m, f(x0 + (0 - x0) * i / 200)); const xe = A + .62 * c, ks = Math.sqrt(m), sy = 88 / ks, seg = (u, v) => { const up = [], dn = []; for (let i = 0; i <= 160; i++){ const x = u + (v - u) * i / 160, y = Math.sqrt(Math.max(0, f(x))); up.push([x, y]); dn.push([x, -y]); } return [up, dn]; }, Y = y => 150 - Math.max(-128, Math.min(128, y * sy)); let s = `<defs><clipPath id="cpr"><rect x="8" y="12" width="${W - 16}" height="270"/></clipPath></defs><line x1="10" x2="${W - 10}" y1="150" y2="150" stroke="var(--line)" stroke-width="1.5"/><g clip-path="url(#cpr)">`; const [u1, d1] = seg(x0, 0), [u2, d2] = seg(A, xe), YY = y => 150 - y * sy; s += `<path d="${line(u1, X, YY)}${line(d1.reverse(), X, YY).replace('M', 'L')}Z" fill="${P1}" fill-opacity=".1" stroke="${P1}" stroke-width="2.4"/><path d="${line(u2.slice().reverse(), X, YY)}${line(d2, X, YY).replace('M', 'L')}" fill="none" stroke="${P1}" stroke-width="2.4"/></g>`;
+  [[-B, '−b'], [0, '0'], [A, 'a']].forEach(([x, t]) => { s += `<circle cx="${X(x)}" cy="150" r="6" fill="var(--ink)"/>`; }); s += txt(X(-B), 306, `−${big(B)}`, 'text-anchor="middle" font-weight="700"'); const close = X(A) - X(0) < 44; s += txt(X(0), close ? 292 : 306, '0', `text-anchor="${close ? 'end' : 'middle'}" font-weight="700"`) + txt(X(A) + (close ? 4 : 0), 306, big(A), `text-anchor="${close ? 'start' : 'middle'}" font-weight="700"`); const br = (u, v, y, t, col) => `<path d="M${X(u) + 1},${y - 6}V${y}H${X(v) - 1}V${y - 6}" fill="none" stroke="${col}" stroke-width="2"/>` + txt((X(u) + X(v)) / 2, y + 15, t, 'text-anchor="middle" font-weight="700"'); s += br(-B, 0, 322, close && X(0) - X(-B) > 60 ? `b = ${big(B)}` : `b = ${big(B)}`, 'var(--muted)') + (close ? '' : br(0, A, 322, `a = ${big(A)}`, 'var(--muted)')) + txt(X(A) + 14, 340, `c = ${big(c)} from end to end`); svg('c-real', W, H, 'the curve of Frey over the real numbers', s); $('hreal').textContent = `y² = x(x − ${big(A)})(x + ${big(B)})`; }
+function drawMod(){ const p = PP, S = solve(p), W = 460, H = 360, c = Math.min(40, 310 / p), ox = (W - c * p) / 2, oy = 12, half = (p - 1) / 2, cy = y => oy + (p - 1 - mod(y + half, p) + .5) * c, cx = x => ox + (mod(x, p) + .5) * c, R = [mod(-B, p), 0, mod(A, p)], bad = new Set(R).size < 3, dbl = R.find((r, i) => R.indexOf(r) !== i); let s = `<rect x="${ox}" y="${oy}" width="${c * p}" height="${c * p}" fill="none" stroke="var(--line)"/><line x1="${ox}" x2="${ox + c * p}" y1="${cy(0)}" y2="${cy(0)}" stroke="var(--line)"/>`; S.forEach(([x, y]) => { s += `<circle cx="${cx(x)}" cy="${cy(y)}" r="${Math.max(3, c * .2)}" fill="${P1}"/>`; }); R.forEach((x, i) => { s += `<circle cx="${cx(x)}" cy="${cy(0)}" r="${Math.max(6, c * .36)}" fill="none" stroke="${x === dbl ? M1 : 'var(--ink)'}" stroke-width="${x === dbl ? 4 : 2}"/>`; }); s += txt(W / 2, H - 8, bad ? `${p} divides ${[[A, 'a'], [B, 'b'], [A + B, 'c']].filter(q => q[0] % p === 0).map(q => q[1]).join(' and ')}, and two points are one` : `${S.length + 1} solutions with infinity: ${p + 1} ${p + 1 - S.length - 1 < 0 ? '+' : '−'} ${Math.abs(S.length - p)}`, 'text-anchor="middle"'); svg('c-mod', W, H, 'the curve modulo a prime', s); $('hmod').textContent = bad ? `Modulo ${p} the curve is broken` : `Modulo ${p} it is smooth`; $('pb').innerHTML = PRS.map(q => `<button class="btn sm${q === p ? ' on' : ''}" data-p="${q}"${(A * B * (A + B)) % q === 0 ? ' style="border-color:var(--s2);border-width:2px"' : ''}>${q}</button>`).join(' '); return {bad, off: S.length - p}; }
+{ let ok = true; const sv = [A, B]; for (const [a, b] of TRI){ A = a; B = b; for (const p of PRS){ const R = new Set([mod(-b, p), 0, mod(a, p)]), S = solve(p); ok = ok && (R.size < 3) === ((a * b * (a + b)) % p === 0) && (R.size < 3 || (S.length - p) ** 2 < 4 * p); } } [A, B] = sv; $('c-mod').dataset.ok = ok; }
+$('pb').addEventListener('click', e => { if (e.target.dataset.p){ PP = +e.target.dataset.p; drawMod(); } });
+
+// ---- three: the two weights
+const weights = (a, b) => { const m = new Map([[2, 4]]); for (const n of [a, b, a + b]) for (const [p, k] of facOf(n)) m.set(p, (m.get(p) || 0) + 2 * k); const R = radOf(a, b); return {seg: [...m].sort((x, y) => x[0] - y[0]), R, first: [...m].reduce((s, [p, k]) => s + k * Math.log(p), 0), second: R.reduce((s, p) => s + Math.log(p), 0)}; };
+function drawScale(){ const w = weights(A, B), W = 760, H = 190, top = Math.max(w.first, 6 * w.second) * 1.04, X = v => 24 + v / top * (W - 48), row = (L, y, col, k0) => { let x = 0, s = ''; L.forEach(([p, k], i) => { const l = k * Math.log(p), x1 = X(x), x2 = X(x + l); s += `<rect x="${x1}" y="${y}" width="${Math.max(1, x2 - x1 - 2)}" height="42" rx="4" fill="${col}" fill-opacity="${i % 2 ? .5 : .85}" data-tip="${p}, ${k} times"/>` + (x2 - x1 > 34 ? txt((x1 + x2) / 2, y + 27, p + (k > 1 ? sup(k) : ''), 'text-anchor="middle" font-weight="700" style="fill:var(--ink)"') : ''); x += l; }); return s; }; let s = row(w.seg, 26, P1) + row(w.R.map(p => [p, 6]), 104, 'var(--muted)') + `<line x1="${X(6 * w.second)}" x2="${X(6 * w.second)}" y1="16" y2="156" stroke="var(--ink)" stroke-dasharray="4 4"/>` + txt(24, 18, `discriminant: ${num(w.first, 2)}`) + txt(24, 170, `six times the radical: 6 · ${num(w.second, 3)} = ${num(6 * w.second, 2)}`); svg('c-scale', W, H, 'the two weights of the primes', s); const q = w.first / w.second; $('hscale').textContent = `${big(A)} + ${big(B)} = ${big(A + B)}: the first weight is ${num(q, 3)} times the second`; }
+$('c-scale').dataset.ok = TRI.every(([a, b]) => { const w = weights(a, b); return Math.abs(w.first - Math.log(16 * (a * b * (a + b)) ** 2)) < 1e-9 && Math.abs(w.second - Math.log(radOf(a, b).reduce((s, p) => s * p, 1))) < 1e-12; });
+const setT = (a, b) => { if (!(a >= 1 && b >= 1 && a <= 999999 && b <= 999999)) return; A = Math.floor(a); B = Math.floor(b); $('ia').value = A; $('ib').value = B; drawAll(); drawKv(); drawReal(); drawMod(); drawScale(); };
+$('tb').addEventListener('click', e => { if (e.target.dataset.a) setT(+e.target.dataset.a, +e.target.dataset.b); }); $('c-all').addEventListener('click', e => { const t = e.target.dataset; if (t && t.a) setT(+t.a, +t.b); }); ['ia', 'ib'].forEach(i => $(i).addEventListener('input', () => { const a = +$('ia').value, b = +$('ib').value; if (Number.isInteger(a) && Number.isInteger(b)) setT(a, b); })); setT(1, 8);
+
+// ---- four: the ten sums of powers without a common factor
+const TEN = [[1, 1, 2, 3, 3, 2], [2, 5, 7, 2, 3, 4], [7, 3, 13, 2, 2, 9], [2, 7, 17, 3, 71, 2], [3, 5, 11, 4, 122, 2], [17, 7, 76271, 3, 21063928, 2], [1414, 3, 2213459, 2, 65, 7], [9262, 3, 15312283, 2, 113, 7], [43, 8, 96222, 3, 30042907, 2], [33, 8, 1549034, 2, 15613, 3]], sig = ([a, x, b, y, c, z]) => { const L = x => Math.log(x), R = new Set([a, b, c].flatMap(n => facOf(n).map(q => q[0]))); return (4 * L(2) + 2 * (x * L(a) + y * L(b) + z * L(c))) / [...R].reduce((s, p) => s + L(p), 0); };
+{ const W = 460, H = 330, lo = 5.5, hi = 7.4, X = v => 20 + (v - lo) / (hi - lo) * (W - 40); let s = `<rect x="${X(6)}" y="14" width="${X(hi) - X(6)}" height="${H - 46}" fill="${M1}" fill-opacity=".14"/><line x1="${X(6)}" x2="${X(6)}" y1="14" y2="${H - 32}" stroke="var(--ink)" stroke-width="1.6"/>`; TEN.forEach((t, i) => { const v = sig(t), y = 30 + i * 27; s += `<line x1="${X(lo)}" x2="${X(v)}" y1="${y}" y2="${y}" stroke="var(--line)"/><circle cx="${X(v)}" cy="${y}" r="6" fill="${v >= 6 ? M1 : P1}"/>` + txt(X(v) + 12, y + 4, num(v, 3)); }); for (let v = 5.5; v <= 7; v += .5) s += txt(X(v), H - 10, num(v), 'text-anchor="middle"'); svg('c-ten', W, H, 'the ten known sums of powers on the scale of Szpiro', s); const pw = (b, e) => e === 1 ? '1' : `${big(b)}${sup(e)}`; $('tten').innerHTML = '<tr><th>the sum</th><th>on the scale</th></tr>' + TEN.map(t => `<tr><td>${pw(t[0], t[1])} + ${pw(t[2], t[3])} = ${pw(t[4], t[5])}</td><td>${num(sig(t), 3)}</td></tr>`).join('');
+  const P = (b, e) => BigInt(b) ** BigInt(e); $('c-ten').dataset.ok = TEN.every(([a, x, b, y, c, z]) => P(a, x) + P(b, y) === P(c, z) && gcd(a, b) === 1 && gcd(b, c) === 1 && (a === 1 || 1 / x + 1 / y + 1 / z < 1)) && P(3, 3) + P(6, 3) === P(3, 5) && P(7, 3) + P(7, 4) === P(14, 3); }
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

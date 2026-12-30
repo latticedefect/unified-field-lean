@@ -1,0 +1,35 @@
+-- module Vendor/Whole/Dec14/AbcEffective/AbcEffective.lean 9f5811bda0ac6574
+-- module Vendor/Whole/Dec14/AbcRow/AbcWire.lean ed64ead2685e5690
+-- module Vendor/Whole/Dec14/AbsoluteShtuka/AbsoluteShtuka.lean 1c0fe9b59918c7dc
+-- module Vendor/Whole/Dec14/BealBridge/BealBridge.lean 3be034be01482934
+-- module Vendor/Whole/Dec14/FreyStitch/FreyStitch.lean 4649a13c2b5fa72e
+-- module Vendor/Whole/Dec24/FourRows/FourRows.lean 14757ae3abbf807a
+-- module Vendor/Whole/Dec25/AlpogeP05Bridge/LogMax.lean 0fbe1b3c19ff8cde
+-- module Vendor/Whole/Dec25/InputJoins/MazurRibet.lean c3e760b1986e8c77
+-- module Vendor/Whole/Dec25/InputJoins/Modularity.lean a841d960cb0fa862
+-- module Vendor/Whole/Dec25/NumberFieldAbc/OnePlaceProbes.lean ba86144a64d7d32f
+-- module Vendor/Whole/Dec27/CMTorus/HodgeTateCurves.lean 609483642df9cec6
+-- module Vendor/Whole/Dec29/FormalConjectures/AbcProblems.lean ec6a6c893837fd6f
+'RH.AbcRow.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcEffective.explicit_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcEffective.cutoff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcEffective.optimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcEffective.optimum_pos_le_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcEffective.maximizers_primrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbcEffective.frey_szpiro_legs_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.NumberFieldAbc.relativeAbc_imagQuadratic_201' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AlpogeP05Bridge.uniformImpl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FourRows.szpiro_minimal_of_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreyStitch.freyAB_Δ' depends on axioms: [propext, Quot.sound]
+'RH.FreyStitch.abc_iff_freySzpiro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.frey_isElliptic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeRing.frey_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbsoluteShtuka.freyMod_product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AbsoluteShtuka.frey_szpiro_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BealBridge.freyMod_on_szpiro_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BealBridge.fermatLastTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InputJoins.Modularity.isModular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InputJoins.MazurRibet.fermatLastTheorem_of_published' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FormalConjectures.beal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FormalConjectures.fermatCatalan' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 10293 MB, largest Lean process 7620 MB, 9 s compiling, done

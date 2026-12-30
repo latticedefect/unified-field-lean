@@ -1,7 +1,7 @@
+-- module Theorems/Thm_RH_Counting_B_archKernel_eq_two_thetaDeriv.lean efd2bb0ba2306a04
 -- module Theorems/Thm_RH_Counting_C_hardy_real.lean c397443d073719a6
 -- module Theorems/Thm_RH_Counting_C_zeta_critical_zero_iff_hardyZ.lean 4d23f45139fb87a4
 -- module Theorems/Thm_RH_Thesis_Kerr_gammaFactor_polar.lean 8f4b28c42df2d784
--- module Theorems/Thm_RH_Thesis_Kerr_rsTheta_hasDerivAt.lean 0730a4a1016ff4bd
 -- module Theorems/Thm_RH_Thesis_Throat_throat.lean f8f839c15f90f167
 -- module Theorems/Thm_RH_Thesis_Throat_throatN_pair.lean f144903134eb89f5
 -- module Theorems/Thm_RH_Thesis_Throat_throatN_posDef.lean a1cab0b766f39c1d
@@ -10,6 +10,7 @@
 -- module Vendor/Whole/Dec24/NiemeierClasses/NiemeierReal.lean 0639c0e52f0ddbc9
 -- module Vendor/Whole/Dec29/KerrPhase/GaussianPhase.lean ffcf208d9169b75e
 -- module Vendor/Whole/Dec29/KerrPhase/KerrPhase.lean 80a1688a2b1abad4
+-- module Vendor/Whole/Dec29/ThroatLattice/ThroatDuality.lean c0435335cda6ad85
 -- module Vendor/Whole/Dec29/ThroatNodes/ConwayLeech.lean 325717c7ab051fa2
 -- module Vendor/Whole/Dec29/ThroatNodes/GaloisThroat.lean 2b9d932c48bb180c
 -- module Vendor/Whole/Dec29/ThroatNodes/GaussianMoments.lean 2e967a2669d021ba
@@ -30,12 +31,13 @@
 'RH.Thesis.Kerr.gammaFactor_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Counting.C.hardy_real' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Counting.C.zeta_critical_zero_iff_hardyZ' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.Thesis.Kerr.rsTheta_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Counting.B.archKernel_eq_two_thetaDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.gap_eq_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.Gc_pole_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.Gc_holo_band' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.throat_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.level_weight_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThroatLattice.thA_S' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.NiemeierClasses.niemeierR_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.leech_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatNodes.lat_minus_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,4 +53,4 @@
 'RH.KerrPhase.complex_surface_gravity_rap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KerrPhase.foldKerr_omega_sech' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KerrPhase.rung_phase_gaussian_state' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 19281 MB, largest Lean process 10811 MB, 19 s compiling, done
+memguard: lowest available 11569 MB, largest Lean process 5680 MB, 3 s compiling, done
