@@ -375,6 +375,19 @@ Monic `f` over `𝔽_q` with `f` and `f + 1` both irreducible, counted exactly. 
 (`RH.TwinPrime.Quartic.sixteen_card_twin_quartic`). The parity of the number of factors is a character of the discriminant (`RH.TwinPrime.pellet`), which has no
 counterpart known for whole numbers. Computed, not proved: the Jacobi sums' term is `a² − 2q` with `a` the trace of `y² = x³ + 16`.
 
+Toward degree 4 for `q ≡ 1 mod 4`: the `χ₄` part of the error is `X = 2(q + 1)π̄ − (2 + A)π` for `q ≡ 1 mod 8` and `0` for
+`q ≡ 5 mod 8`, with `π = −J(χ₄, χ₄)` and `A = J(χ₈, χ₈³)² + J(χ₈⁵, χ₈⁷)²` the coefficient of the CM form 8.3.d.a (computed in 22
+fields). Proved: the reduction of `R₁ + R₂` and of `U₄` to Jacobi sums, leaving one correlation sum `S₁₁₁`
+(`RH.TwinPrime.Octic.R12_eq`, `U4c_S`, `S011_octic`); the Hasse–Davenport lifting `Σ_{x ∈ 𝔽_{qⁿ}} χ(N x) ψ(Tr x) = (−1)ⁿ⁺¹ g(χ, ψ)ⁿ`
+(`RH.TwinPrime.HD.hasse_davenport`); the Dixon–Anderson identity for every monic cubic and Anderson's recursion
+`P₃ = J(χ₄, χ) · P₂` for both octic characters (`RH.TwinPrime.Anderson.dixon_anderson`, `anderson_P3`). Neither Hasse–Davenport
+nor Dixon–Anderson is in Mathlib at this pin. The cubic Selberg sum
+`Sel₃ = Σ_{a, b, c} χ(a(1 − a) b(1 − b) c(1 − c)) χ̄₄((a − b)(b − c)(a − c)) = J · Sel₂ + 4 J̄³` (`RH.TwinPrime.Selberg.selberg_cubic`,
+`J = J(χ₄, χ)`, `J̄ = J(χ̄₄, χ)`, `Sel₂ = Σ_{a, b} χ(a(1 − a) b(1 − b)) χ̄₄(a − b)`): the six-point configurations as a double cover
+of the cross-ratio space, whose branch locus loses one cross-ratio under a scaling, give `Sel₃ − Ψ = 4 J̄³` (`Sel3_sub_Psi`), and
+Anderson's argument with the node pair `±√ν` gives `Ψ = J · Sel₂` (`Psi_eq_J`). Checked numerically, not yet in Lean: `Sel₂ = A`,
+`S₁₁₁ = Sel₃ − 2 J̄³` (so `S₁₁₁ = A J + 2 J̄³`), and the irreducible-cubic part `(A J − 2 J̄³)/3`.
+
 **The parity input** (join 527, `RH.TwinPrime`, `ParityInput.lean`). Over `𝔽_q[t]`, `q` odd, `μ(X² + bX + c) = χ(b² − 4c)` (`polyMoebius_quad`) and
 Jacobsthal's sum is `−1` at every nonzero shift (`jacobsthal_shift`), so for every `h ≠ 0` the `q²` monic quadratics have `Σ μ(f) μ(f + h) = −q`
 (`chowla_quadratic`): two-point Chowla in degree 2, the parity correlation `−1/q`. Over `ℤ`, for squarefree `N` and `d ∣ N`, `μ(N/d) = μ(N) μ(d)`

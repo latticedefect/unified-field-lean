@@ -14794,20 +14794,6 @@ Tom: "find the polynomial whose character is the Fricke sign". Lean: `Vendor/Who
 
 **Not here.** The local root numbers of the Frey curve (classical), which would make `twin_frey_parity` a statement about its root number; the parity theorem for that family; `TwinParityZ`.
 
-## 533. The Brandt Hamiltonian at the Hagedorn point: the hopping is the exponent object inverted, the photon condenses first by the tower's exact margin, and the free energy per twisted sector in closed form, 2026-12-30
-
-Tom: "Start chapter 5", "more so the hamiltonian and energy physics we can build on", "we're trying to check if the math makes sense and build off mathematical physics ledges". Lean: `Vendor/Whole/Dec30/ThesisCh5/Hagedorn.lean` (`RH.ThesisCh5`, 12 theorems, `#print axioms` in `ThesisCh5/Axioms.lean`, standard; built under memguard; receipt `compute/sage/thesis_ch5/axioms.out`).
-
-**What was there**, used by name. `RH.OpenEnd.SerreExchange.shells_averaged` (join 501: Serre's law averages every Ihara factor to `((q − 1)/2) log(1 − t²)`), `RH.HeckeAngleLaw.plancherel_mass`, `plancherel_cont`; `RH.ThesisCh9.gap_ge`, `gap_floor_isGLB`, `floor_is_window` (join 474). Beside it, not re-proved: the thesis's own `Framework/Substrate/HagedornGibbsBias.lean` (`quartic_closed_form`, `ordered_saddle`, `hp_landau_derivative`, `hp_gap_floor_is_window`, `plancherel_is_haar_times_adjoint_letter`), `RH.HeckeAngleLaw` (Serre's law as an SU(2) model with one adjoint letter), `RH.HorizonHecke`.
-
-**Chapter 5's energy physics, checked.** §5.5 sets `H = 3I − B₂(167)`, gap `0.360673` above Deligne's `3 − 2√2`; reads it (§5.5.1) as the Wilson fermion's Laplacian through `I − uB = (1 − 3u)I + uH`, critical hopping `1/3`; and (§5.5.5, items of 2026-11-16) as the Hessian of the free holonomy model on the isogeny quiver at its Hagedorn point `z = 1/3`, with item (x) reading Ramanujan as "no twisted sector condenses before the photon". The chapter's arithmetic and its stated tiers are correct; it marks the holonomy model as a transplant and the order of the transition as the sign of a quartic coefficient eigenvalues do not fix.
-
-**What is here.** `hop q t = t/(1 + qt²)`; **`pencil_split`**: `(1 + qt²)(1 − a·hop) = 1 − at + qt²`. **`hop_exponent`**: `hop q (q^{−s}) = 1/(q^s + q^{1−s})`; `hop_symm`: invariant under `t ↦ 1/(qt)`. **`hop_le`**, `hop_edge`: real hopping `≤ 1/(2√q)`, reached at `s = ½`; **`critical_hop`**: on `t = e^{iθ}/√q` the hopping is `1/(2√q cos θ)`. `hop_photon`: `s = 1` gives `1/(q + 1)`. **`photon_first`**, **`photon_first_tower`**: at `1/(q + 1)` the cusp Hessians are `≥ (√q − 1)²/(q + 1)`, the greatest lower bound over the supersingular tower. **`cusp_free_energy`**: `∫ −log(1 − hop·2√q cos θ) dμ_q = log(1 + qt²) + ((q − 1)/2) log(1 − t²)` for `√q|t| < 1`; **`hagedorn_free_energy`**: `log(1 + 1/q) + ((q − 1)/2) log(1 − 1/q²)` at the photon's point (`log(3√3/4) = 0.2616` at `q = 2`, checked numerically to ten digits).
-
-**What it teaches.** The Hagedorn point of a mode with Hecke eigenvalue `ℓ^ρ + ℓ^{1−ρ}` is the hopping `1/(ℓ^ρ + ℓ^{1−ρ})`: Tom's exponent object, inverted. The photon is `ρ = 1`; every twisted sector is on `ρ = ½ + iγ` (Deligne), beyond the largest real hopping `1/(2√ℓ)`, the image of `ρ = ½`. So the network's Riemann hypothesis is the statement that thermal hopping meets only the photon's condensation, and the chapter's "uniformly in the level" is exact: the margin `(√ℓ − 1)²/(ℓ + 1)` is never crossed and is approached along the tower; it is the AdS window `1 − T_min/T_HP`, and the ratio of the two condensation points is the root frame's `netRatio ℓ`. The free energy per twisted sector, Hartnoll–Yang's averaged gas carried to the linear kernel, is finite at the photon's Hagedorn point.
-
-**Triviality.** The hopping identities are algebra; `critical_hop` is Euler's formula; the tower statement is `gap_ge` and `gap_floor_isGLB` divided by `ℓ + 1`; the free energy is `shells_averaged` plus a constant against a probability law. Not here: the order of the transition, the special curves, any thermal state of an extremal cell.
-
 ## 534. The golden angle is `(5/2)(F₁₀ + φ⁻¹²)`: its 137.5 is `360 · 55/144`, the remainder the error of a Fibonacci convergent, and its floor the modulus of the fractal invariance, 2026-12-30
 
 Tom: "Golden-angle identity", "Prove F_n/φ² = F_{n−2} + φ⁻ⁿ and the golden angle's exact form in Lean" (`docs/DERIVATION_CHAIN_CLEAN.md` §0.2.2, §17.9C; `geometric-lepton-framework/PUBLICATION/07_derive_alpha.md`, line 1262). Lean: `Vendor/Whole/Dec30/OpenEnd/GoldenAngle.lean` (`RH.OpenEnd.GoldenAngle`, 13 theorems, `#print axioms` in `OpenEnd/Axioms.lean`, within the standard axioms).
@@ -14854,60 +14840,6 @@ Tom: "Every level", "Wire the winding to ramanujan_every_level: walls only at 0,
 **What it teaches.** The three integer jumps of Tom's paper at 167 hold at every prime level and for every Hecke operator prime to it, with no hypothesis: the vacuum steps down at the two edges of the strip, every other mode drops by two at the critical line, and none stops halfway. The quadratic-form Ramanujan bound of the tree's FLT route is, mode by mode, a topological statement.
 
 **Triviality.** `mass_hop` is the self-adjointness of the step; `eigen_sq_le` reads the bound on an eigenvector; the walls are join 518's. Not here: the whole family's determinant as a product over its modes, and any statement about the zeros of `ζ`.
-
-## 537. One quadratic: the holonomy hopping is the AdS black hole's inverse temperature, a mode condenses exactly at a horizon, and the margin is the Kerr hole's distance from extremality, 2026-12-30
-
-Tom: "read the chapter I want you to under the theory", then "Wire join 534 / Link hop and photon_first to the tree's horizon and band theorems" (numbered 537 here; 534 to 536 were taken by other sessions meanwhile). Lean: `Vendor/Whole/Dec30/ThesisCh5/Readings.lean` (`RH.ThesisCh5`, 13 theorems: `hop_eq_inv_hecke`, `rung_dimension`, `offShell_slope_is_hessian`, `condenses_iff_horizon`, `no_condensation_below_edge`, `hop_edge_iff`, `photon_two_horizons`, `two_horizons_one_hopping`, `hop_sech`, `hop_band`, `margin_is_kerr`, `hop_ads5_on_shell`, `one_quadratic`; `#print axioms` in `ThesisCh5/Axioms.lean`, standard; built under memguard, 44 s, peak 9.2 GB; receipt `compute/sage/thesis_ch5/axioms.out`, now 25 lines).
-
-**What was there**, used by name. These are used by name:
-- `RH.HorizonFreeEnergy`: `inv_hecke`, `hasDerivAt_offShell`, `deriv_offShell_eq_zero_iff`, `offShell_monotoneOn`, `offShell_photon_eq_zero_iff`.
-- `RH.HorizonHecke`: `hecke_one`, `hecke_exchange`, `hecke_spectral`, `hecke_cosh`, `ramanujan_le_hecke`, `hecke_eq_ramanujan_iff`, `degree_mul`, `degree_pos`.
-- `RH.ThesisCh9`: `adsDim`, `two_lt_adsDim`, `degree_adsDim`.
-- `Framework.Substrate.SpinlessBootstrap`: `band_relation_is_hecke`, `deligne_gap_is_extremality`.
-- `Framework.Substrate.HagedornGibbsBias`: `hp_degree_dimension`, `hp_hopping_is_inverse_temperature`.
-- Join 533: `hop`, `pencil_split`, `hop_exponent`, `hop_le`, `hop_photon`.
-
-**Same object.** `inv_hecke` states `1/hecke d ρ = ρ/(1 + qρ²)` at `q = degree d`, which is join 533's `hop`. Every rung `q > 1` is the degree of `d = 2q/(q − 1)` (`degree_adsDim`), so `hop q ρ = 1/hecke (adsDim q) ρ`. Through that identity, join 533's algebraic identities are the December horizon theorems stated at general `q`:
-
-| join 533 | December horizon theorem |
-|---|---|
-| `hop_le` | `ramanujan_le_hecke` |
-| `hop_edge` | `hecke_min` |
-| `hop_photon` | `hecke_one` with `hecke_exchange` |
-| `hop_symm` | `hecke_exchange` |
-| `hop_exponent` | `hecke_spectral` |
-| `pencil_split` | `mode_factor` |
-
-They are recorded here so they are not proved a third time.
-
-**What is here.**
-- **`hop_eq_inv_hecke`**: the hopping is the inverse Hecke temperature of the black hole of radius `ρ`, at every rung. `rung_dimension` gives `(q − 1)(d − 2) = 2`.
-- **`offShell_slope_is_hessian`**: at temperature `a`, the slope of the off-shell free energy is `ρ^(d−3)(1 + qρ²)(1 − a·hop q ρ)`.
-- **`condenses_iff_horizon`**: the holonomy Hessian of the mode `a` vanishes exactly when `ρ` is a horizon of temperature `a`, exactly when the free energy is stationary there.
-- **`no_condensation_below_edge`**: for `a < 2√q` the Hessian is positive at every real `ρ` and the off-shell free energy is monotone.
-- **`hop_edge_iff`**: the largest real hopping `1/(2√q)` is reached only at `ρ = 1/√q`, where `T_min` is.
-- **`photon_two_horizons`**: the photon's `1/(q + 1)` comes from both `ρ = 1` and `ρ = 1/q`, the two black holes at `T_HP`; its off-shell free energy vanishes only at `ρ = 1`.
-- **`two_horizons_one_hopping`**: at every `s`, the horizons `q^(s−1)` and `q^(−s)` give one hopping.
-- **`hop_sech`** and **`hop_band`**: `2√q·hop q ρ = sech(η_q + log ρ)`, and `sech((s − ½) log q)` at `ρ = q^(−s)`. This is the spinless bootstrap's band relation.
-- **`margin_is_kerr`**: with `M = (q + 1)/4` and `a = √q/2`, the photon's hopping is `1/(4M)` and the margin `(√q − 1)²/(q + 1)` is `1 − a/M`.
-- **`hop_ads5_on_shell`**: at `q = 2`, `hp_hopping_is_inverse_temperature` is `hop 2 t · λ = 1`.
-- **`one_quadratic`** collects these into one statement.
-
-**What it teaches.**
-- A mode condensing in the holonomy model and an AdS black hole forming are one event. The holonomy Hessian of the mode `a` is, up to a positive factor, the slope of the off-shell free energy at temperature `a`.
-- Deligne's bound for a cusp mode is therefore three statements at once:
-  - its Hessian is positive at real hopping;
-  - its off-shell free energy is monotone;
-  - its temperature is below `T_min`.
-- The photon's Hagedorn point is the Hawking–Page point with its two horizons.
-- In Ramanujan units the hopping is a hyperbolic secant of the rapidity. The edge is `sech 0 = 1`; the photon is `sech η_q = 2√q/(q + 1)`, the root frame's `netRatio`. The margin `1 − sech η_q` is `1 − a/M` for the Kerr hole of the rung: the gap is the hole's distance from extremality.
-
-**Triviality.** `hop_eq_inv_hecke` is `inv_hecke` with `degree_adsDim`. `offShell_slope_is_hessian` is `hasDerivAt_offShell` with `pencil_split`. The rest are short compositions, with one sign argument in `no_condensation_below_edge`. The content is the identification, which makes each side's theorems the other's.
-
-**Not here.**
-- Which side of `u = 1/3` is hot. Chapter 5 records that the fugacity reading and the thermal-circle reading of the hopping are opposite, and this join fixes neither.
-- The black-hole formulas themselves: they are inputs.
-- An integer dimension for `q` other than 2 or 3.
 
 ## 538. One kissing law: on every lattice where the Cohn–Elkies bound is tight, the minimal vectors carry all the dilation, `N · r f′(r) = −d · f(0)`; Leech and `E₈` are its instances, 2026-12-30
 

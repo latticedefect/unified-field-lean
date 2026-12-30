@@ -13,6 +13,7 @@ import Vendor.Whole.Dec30.TwinPrime.OcticSums
 import Vendor.Whole.Dec30.TwinPrime.HasseDavenport
 import Vendor.Whole.Dec30.TwinPrime.Anderson
 import Vendor.Whole.Dec30.TwinPrime.SelbergCubic
+import Vendor.Whole.Dec30.TwinPrime.SelbergNodes
 
 /-! The axioms of `RH.TwinPrime`. -/
 
@@ -159,6 +160,28 @@ import Vendor.Whole.Dec30.TwinPrime.SelbergCubic
 #print axioms RH.TwinPrime.Selberg.Psi_cover
 #print axioms RH.TwinPrime.Selberg.Psi_eq
 #print axioms RH.TwinPrime.Selberg.Sel3_sub_Psi
+#print axioms RH.TwinPrime.Selberg.sum_mixed
+#print axioms RH.TwinPrime.Selberg.Psi_mixed
+#print axioms RH.TwinPrime.Selberg.fibre_gauss
+#print axioms RH.TwinPrime.Selberg.jacKK_eq
+#print axioms RH.TwinPrime.Selberg.jacKFF_eq
+#print axioms RH.TwinPrime.Selberg.jacKF_eq
+#print axioms RH.TwinPrime.Selberg.sum_sq_shift
+#print axioms RH.TwinPrime.Selberg.sum3N
+#print axioms RH.TwinPrime.Selberg.QN_eq
+#print axioms RH.TwinPrime.Selberg.P3N_swap
+#print axioms RH.TwinPrime.Selberg.I4N_N
+#print axioms RH.TwinPrime.Selberg.I4N_double
+#print axioms RH.TwinPrime.Selberg.lag4
+#print axioms RH.TwinPrime.Selberg.I4N_split
+#print axioms RH.TwinPrime.Selberg.card_tr_plane
+#print axioms RH.TwinPrime.Selberg.I4N_irred
+#print axioms RH.TwinPrime.Selberg.I4N_eq
+#print axioms RH.TwinPrime.Selberg.P3N_eval
+#print axioms RH.TwinPrime.Selberg.Psi_eq_J
+#print axioms RH.TwinPrime.Selberg.Sel2_eq
+#print axioms RH.TwinPrime.Selberg.selberg_recursion
+#print axioms RH.TwinPrime.Selberg.selberg_cubic
 #print axioms RH.TwinPrime.jacobsthal_shift
 #print axioms RH.TwinPrime.polyMoebius_quad
 #print axioms RH.TwinPrime.chowla_quadratic
