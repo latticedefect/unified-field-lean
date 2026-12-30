@@ -422,6 +422,15 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - the price of a qubit circuit, in the prices of the proof of the Riemann hypothesis: one-qubit gates are free, a two-qubit gate costs at most one
      wire, and `m` disjoint Bell pairs cost exactly `m` wires (`RH.CircuitPrice.price_layer_le`, `price_two_le`, `RH.CircuitPrice.Pairs.price_bells`);
    - OpenAI's and Alpöge's proofs charge the same price: the width of OpenAI's flat tensors is Alpöge's `w844658` (`RH.PictureJoins.width_eq_w844658`);
+   - at every prime level the supersingular Hecke family's Ihara factors change their winding only at `σ = 0`, `½` and `1`, with no hypothesis; opened at one
+     cell a network leaks every non-real resonance at `Re s ≤ ½`, on the line exactly for its cusp-form modes, and the modular surface's echo is lossless across
+     the line with every resonance on `Re s = ¼` (`RH.OpenEnd.WindingEveryLevel.every_level_walls`, `RH.OpenEnd.CuspForms.every_level_cusp_forms`,
+     `RH.OpenEnd.ArithmeticEcho.echo_mirror`, `modular_resonance`);
+   - on every lattice where the Cohn–Elkies bound is tight the minimal vectors carry all the dilation, `N r f′(r) = −d f(0)`, with `E₈` (`240 √2 g′(√2) = −8`)
+     and Leech (`196560 · 2 f′(2) = −24`) as its instances (`RH.KissingSlope.kissing_law`, `e8_euler`, `leech_euler`);
+   - `E₈`'s three-fold screw is Eisenstein: `(1 − C¹⁰)(1 − C²⁰) = 3`, `|det(1 − C¹⁰)| = 81 = 3⁴`, and on the icosians `1 − C¹⁰` is `x ↦ x(1 + ω)`
+     (`RH.TwinLink.screw_norm`, `screw_det`, `screw_icosian`); the ways between the network's cells carry the matter's stress tensor and a metric that light
+     feels (`RH.ThesisDirac.load_is_stress`, `light_loads`);
    - the opening of a Myers–Perry hole is a vortex resonance: at fixed mass its free energy curves like the stretching theorem's pencil `r²‖y‖² − ‖b P y‖²`,
      the spin stretching the spin differences against the horizon radius, and the crossing theorem of the vortex and the gap gives its count of unstable
      directions, `1` up to `b² = r²` and `n` past it (`RH.HoleStretch.bend_eq_pencil`, `count_by_crossing`);
