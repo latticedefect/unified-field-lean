@@ -10,6 +10,8 @@
 -- module Vendor/Whole/Dec30/FibSquares/RungFive.lean f1fdf6982a811c73
 -- module Vendor/Whole/Dec30/FiveProved/PoincareGap.lean b1691d3e0d6d748c
 -- module Vendor/Whole/Dec30/FiveProved/SmallBoxEnds.lean b4a2264344a8b7ff
+-- module Vendor/Whole/Dec30/FreyChain/Chain.lean 00b89f7ab36a62bd
+-- module Vendor/Whole/Dec30/FreyChain/TwinFrey.lean bb7e5a29ca1da667
 -- module Vendor/Whole/Dec30/GoldenLadder/EveryElement.lean c64a4f9243b00a87
 -- module Vendor/Whole/Dec30/GoldenLadder/EveryNorm.lean 1511fc71684b53e0
 -- module Vendor/Whole/Dec30/GoldenLadder/EverySplit.lean 1d66c6c267f5a2f7
@@ -66,6 +68,7 @@
 -- module Vendor/Whole/Dec30/TwinLink/WholeChain.lean a44da25dbd234f05
 -- module Vendor/Whole/Dec30/TwinPrime/CubicCharacter.lean c82a33f9fe2221a4
 -- module Vendor/Whole/Dec30/TwinPrime/CubicTorus.lean 7b6fdd3ab8b37ef1
+-- module Vendor/Whole/Dec30/TwinPrime/ParityInput.lean 489f4751ca9b6000
 -- module Vendor/Whole/Dec30/TwinPrime/Pellet.lean 2bb0198efec650bf
 -- module Vendor/Whole/Dec30/TwinPrime/QuadraticCount.lean 09f687a496040873
 -- module Vendor/Whole/Dec30/TwinPrime/QuarticCount.lean 0828836b14db1e1c
@@ -83,6 +86,13 @@
 -- module Vendor/Whole/Dec30/WindowAverage/CurvedPhase.lean 1ce8746eb6409400
 -- module Vendor/Whole/Dec30/WindowAverage/FrobeniusWindow.lean d71fac46c3b4e446
 -- module Vendor/Whole/Dec30/WindowAverage/WickWindow.lean 72f9a3b6eedd10d4
+'RH.TwinPrime.chowla_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.twin_parity_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreyChain.node_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreyChain.twinFrey_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreyChain.twin_parity_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreyChain.twin_parity_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FreyChain.twinParityZ_iff_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.frobPlace_frobPlace' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.measurement_level_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.readout_trivial_iff_monster' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -259,4 +269,3 @@
 'RH.SwapGrowth.long_doubling2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.full_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.price_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7704 MB, largest Lean process 10466 MB, 32 s compiling, done

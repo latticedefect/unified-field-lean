@@ -42,7 +42,7 @@ AREAS = [
      'RH.HeckeDimension', 'RH.WaveSystem']),
     ('placed', 'The holes placed', 'torus.html', ['RH.HolePlacement', 'RH.HoleRotation']),
     ('arith', 'abc, Frey, Beal, BSD', 'graph.html#/live', ['RH.AbcRow', 'RH.AbcEffective', 'RH.AbcSubspace', 'RH.BealBridge', 'RH.FreyStitch',
-     'RH.FreyCollapse', 'RH.MordellWeil', 'RH.BsdRank', 'RH.FLTRamanujan', 'RH.ERHBridge', 'RH.FourRows', 'RH.SpectralShtuka', 'RH.FiveProved']),
+     'RH.FreyCollapse', 'RH.MordellWeil', 'RH.BsdRank', 'RH.FLTRamanujan', 'RH.ERHBridge', 'RH.FourRows', 'RH.SpectralShtuka', 'RH.FiveProved', 'RH.FreyChain']),
 ]
 
 # the links: (from, to, short label, plain sentence, Lean statements)
@@ -176,8 +176,8 @@ LINKS = [
      ['RH.WaveSystem.TrackJ2.modularSpectrum_167', 'RH.WaveSystem.TrackJ2.photon_constraint_167']),
     ('zeta', 'holes', 'the parity sign on the holes', 'For squarefree N the Möbius signs of the divisors are an eigenvector of Fricke\'s swap of a level\'s holes, with eigenvalue μ(N), and the sign of a twin pair is the sign at its twin level.',
      ['RH.TwinPrime.level_fricke_moebius', 'RH.TwinPrime.twin_parity_level']),
-    ('arith', 'zeta', 'the twin parity on a Frey curve', 'For odd n with n(n + 2) squarefree, μ(n) μ(n + 2) is the product of the local multiplicative signs of the twin Frey curve y² = x(x − n)(x + 2), times a character mod 8; and no character of a polynomial gives μ(m² − 1).',
-     ['RH.TwinPrime.twin_frey_parity', 'RH.TwinPrime.frey_local_signs', 'RH.TwinPrime.no_polynomial_character']),
+    ('arith', 'zeta', 'the twin parity is a rank parity', 'For odd n with n(n + 2) squarefree, μ(n) μ(n + 2) is exactly the product of the local signs at the nodes of the twin Frey curve y² = x(x − n)(x + 2); its L-function has sign (−1)^rank by modularity and weakBSD; with the classical local root numbers μ(n) μ(n + 2) = −(−2/n)(−1)^rank, so the parity input of the twin prime problem is the parity of these ranks.',
+     ['RH.FreyChain.twin_parity_nodes', 'RH.FreyChain.twinFrey_sign', 'RH.FreyChain.twin_parity_rank', 'RH.FreyChain.twinParityZ_iff_ranks', 'RH.TwinPrime.no_polynomial_character']),
     ('holes', 'gauge', 'one crossing theorem', 'At fixed mass a spinning hole in 2n + 2 dimensions curves like the vortex pencil r²‖y‖² − ‖b P y‖²: its opening b² = r² is the resonance of the stretching theorem, which counts its unstable directions as it counts stretched lines and the gap step\'s.',
      ['RH.HoleStretch.bend_eq_pencil', 'RH.HoleStretch.count_by_crossing', 'RH.IndexFlow.not_hasNeg_of_crossing', 'RH.IndexFlow.gap_of_stretch_bound']),
     ('shtuka', 'zeta', 'Beal on the proof', 'With Beal\'s two conditions on Δ in place of Deligne and Lehmer the proof\'s shtuka picture follows, given three more inputs (Ward balance, CountCL and Deligne\'s representation of Δ); below 50 its whole Δ side holds with no hypothesis, the rank-16 gap at least the Ramanujan touch.',

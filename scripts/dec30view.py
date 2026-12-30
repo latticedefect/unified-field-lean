@@ -20,6 +20,8 @@ from dec25view import need
 
 W, D = N.W, 'Dec30/'
 CITED = [
+    (D + 'TwinPrime/ParityInput', ['chowla_quadratic', 'twin_parity_level']), (D + 'FreyChain/TwinFrey', ['node_at', 'twinFrey_sign']),
+    (D + 'FreyChain/Chain', ['twin_parity_nodes', 'twin_parity_rank', 'twinParityZ_iff_ranks']),
     (D + 'MeasurementFrobenius/MeasurementFrobenius', ['frobPlace_frobPlace', 'measurement_level_one', 'readout_trivial_iff_monster', 'decoheres_167']),
     (D + 'MeasurementFrobenius/Readout', ['readout_eq_proj', 'monitor_monitor']), (D + 'MeasurementFrobenius/GoldenBell', ['readout_of_minus', 'Z_anticomm_X', 'chsh_golden']),
     (D + 'MeasurementFrobenius/HeckeGalois', ['brandt_goldenR', 'T4_eq_conj', 'T8_eq_Z', 'golden_resonance']),
@@ -161,6 +163,14 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
   <p>With degree 3 something new comes in. If q is 2 more than a multiple of 3 the count is q(q² − q − 2)/9 ({{nine_card_twin_cubic_two}}). If it is 1 more, the count is q(q² − q − 2 + J)/9, and J is made of two Jacobi sums ({{nine_card_twin_cubic_one_exists}}). In numbers J is a² − 2q, where a is the miss of the curve y² = x³ + 16. So the error in counting twins is the Frobenius of a curve. That last reading is checked in the table and not proved in Lean.</p>
   <p>Degree 4 came later the same day, for q that is 3 more than a multiple of 4: q(q + 1)²(q − 3)/16 ({{sixteen_card_twin_quartic}}). There is no error at all. <span id="q4"></span></p>
   <p>Why can it be done here? For whole numbers no one can see from outside whether a number has an even or an odd number of prime factors, and this is where sieves get stuck. For polynomials there is a formula. The discriminant tells, by being a square or not ({{pellet}}).</p>
+</section>
+
+<section class="story" id="frey-s">
+  <h2>Twins among whole numbers: the parity is a rank</h2>
+  <p>Over 𝔽<sub>q</sub>[t] the parity can be seen, and the correlation a sieve cannot reach comes out exact: for every shift h ≠ 0 the monic quadratics have Σ μ(f) μ(f + h) = −q ({{chowla_quadratic}}). Over the whole numbers the same sign at a twin pair is μ(n) μ(n + 2), the sign at the level (n + 1)² − 1 where every table wave reads the pair ({{twin_parity_level}}).</p>
+  <p>That sign lives on an elliptic curve. The pair n, n + 2 has the Frey curve y² = x(x − n)(x + 2). At every prime of n(n + 2) the curve folds into a node ({{node_at}}). Each node has one local sign, −(2/p) where p divides n and −(−2/p) where p divides n + 2, and these signs multiply to μ(n) μ(n + 2) exactly ({{twin_parity_nodes}}). The page checks that identity below.</p>
+  <p>The curve’s L-function has a sign as well, the sign of its functional equation, and by OpenAI’s modularity and the rank statement of Birch and Swinnerton-Dyer it is (−1) to the rank of the curve ({{twinFrey_sign}}). The classical local root numbers join the two signs: the curve’s sign is −(−2/n) times the product over the nodes. That step is a named statement, checked with PARI on 1,936 curves, and not proved in Lean. With it the twin parity is −(−2/n)(−1)<sup>rank</sup> ({{twin_parity_rank}}), and the one input the twin primes lack is that these ranks are even as often as odd ({{twinParityZ_iff_ranks}}).</p>
+  <p class="note" id="freysay"></p>
 </section>
 
 <section class="story" id="wave-s">
@@ -355,6 +365,14 @@ $('tq').innerHTML = QS.map(q => `<button class="btn sm">${q}</button>`).join(' '
   $('vtab').dataset.ok = VP.every(x => x.ok) && VP[0].d === 0; }
 
 drawRho(); drawQubit(); drawStep(); drawSeed(); drawPull(); drawTwin(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawRho(); drawSeed(); });
+// ---------- the twin parity is the product of the Frey curve's local signs at its nodes (twin_parity_nodes), checked here ----------
+{ const fac = n => { const f = []; for (let p = 2; p * p <= n; p++) { let e = 0; while (n % p === 0) { n /= p; e++; } if (e) f.push([p, e]); } if (n > 1) f.push([n, 1]); return f; };
+  const l2 = p => (p % 8 === 1 || p % 8 === 7) ? 1 : -1, lm2 = p => (p % 8 === 1 || p % 8 === 3) ? 1 : -1;
+  let cnt = 0, bad = 0;
+  for (let n = 1; n < 4000; n += 2) { const a = fac(n), b = fac(n + 2); if (a.some(x => x[1] > 1) || b.some(x => x[1] > 1)) continue;
+    const mu = (a.length % 2 ? -1 : 1) * (b.length % 2 ? -1 : 1); let s = 1; a.forEach(x => s *= -l2(x[0])); b.forEach(x => s *= -lm2(x[0])); cnt++; if (s !== mu) bad++; }
+  $('freysay').textContent = `Checked in this page: on all ${cnt} odd n below 4000 with n(n + 2) squarefree, μ(n) μ(n + 2) equals the product of −(2/p) over the primes of n and −(−2/p) over the primes of n + 2, with ${bad} exceptions.`;
+  $('freysay').dataset.ok = bad === 0 && cnt > 1000; }
 '''
 
 
@@ -412,7 +430,7 @@ def main():
         count += len(re.findall(r'^(?:theorem|lemma) ', open(N.P(f), encoding='utf-8').read(), re.M))
     nets = [{'q': q, 'fr': SS.checked(q)['fr']} for q in LEVELS]
     N.build('dec30', 'New in Lean: 30 December', CITED, BODY.replace('__COUNT__', f'{count:,}'), SCRIPT.replace('__NETS__', json.dumps(nets, separators=(',', ':'))).replace('__WAVES__', json.dumps(waves(), separators=(',', ':'))),
-            [('measure-s', 'Frobenius'), ('qubit-s', 'Uncertainty'), ('seed-s', 'The seed'), ('table-s', 'What closed'), ('pull-s', 'The pull'), ('twin-s', 'Twins'), ('wave-s', 'Waves'), ('lat-s', 'Lattices'), ('open-s', 'Still open'), ('thm-s', 'The theorems')], {})
+            [('measure-s', 'Frobenius'), ('qubit-s', 'Uncertainty'), ('seed-s', 'The seed'), ('table-s', 'What closed'), ('pull-s', 'The pull'), ('twin-s', 'Twins'), ('frey-s', 'Twin parity'), ('wave-s', 'Waves'), ('lat-s', 'Lattices'), ('open-s', 'Still open'), ('thm-s', 'The theorems')], {})
 
 
 if __name__ == '__main__':

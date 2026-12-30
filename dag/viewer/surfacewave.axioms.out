@@ -36,6 +36,7 @@
 -- module Vendor/Whole/Dec30/WaveSystem/TrackJ2/RayModel.lean 09ac1854f72590ce
 -- module Vendor/Whole/Dec30/WaveSystem/TrackJ2/Spectrum167.lean 017dadd52448b592
 -- module Vendor/Whole/Dec30/WaveSystem/TrackJ2/Surface.lean a6ba100928392563
+-- module Vendor/Whole/Dec30/WaveSystem/TrackK2/Exists.lean 6608f77d850cb276
 -- module Vendor/Whole/Dec30/WaveSystem/Wired.lean 833ddc7cf428dd87
 'RH.WaveSystem.TrackA.integral_eisStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.eisCont_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -94,6 +95,8 @@
 'RH.WaveSystem.TrackJ1.finiteDimensional_eigenspace_KopC' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackJ1.smooth_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.EvenCoeff.evenCoeffL2_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK2.evenWave_of_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK2.exists_evenWave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackJ2.surfaceZ_isEigenZ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackJ2.ray_no_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackJ2.modularSpectrum_167' depends on axioms: [propext, Classical.choice, Quot.sound]

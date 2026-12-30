@@ -32,7 +32,7 @@ CITED = [
     (D + 'ModularSpectrum', ['surface_modularSpectrum', 'surface_isEigen_iff_zeta', 'surface_rh_iff_vertical']),
     (D + 'Wired', ['surface_isEigen_iff_res', 'surface_eigen_lattice_mode', 'surface_spectrum_inner_depth', 'inner_resVec', 'inner_resVec_ne_zero']),
     (D + 'TrackJ1/Decay', ['norm_Z_sq', 'tendsto_Z', 'isEigen_re_neg']),
-    (D + 'TrackJ1/Spectral', ['cusp_eigenspaces_dense', 'finiteDimensional_eigenspace_KopC', 'smooth_of_eigen']), (D + 'EvenCoeff', ['evenCoeffL2_eigen']),
+    (D + 'TrackJ1/Spectral', ['cusp_eigenspaces_dense', 'finiteDimensional_eigenspace_KopC', 'smooth_of_eigen']), (D + 'EvenCoeff', ['evenCoeffL2_eigen']), (D + 'TrackK2/Exists', ['evenWave_of_eigenvalue', 'exists_evenWave']),
     (D + 'TrackJ2/Surface', ['surfaceZ_isEigenZ']), (D + 'TrackJ2/RayModel', ['ray_no_eigen']),
     (D + 'TrackJ2/Spectrum167', ['modularSpectrum_167', 'photon_not_eigen_167', 'photon_constraint_167', 'golden_not_eigen_167']),
 ]
@@ -140,7 +140,7 @@ BODY = N.STORY + r'''
   <h2>What is still open</h2>
   <ul class="open">
     <li><b>The Laplacian on all of H<sub>c</sub>.</b> It is proved on a dense family of bundles. Its closure as a self-adjoint operator is not written yet.</li>
-    <li><b>The cusp forms.</b> The even ones split into finite-dimensional eigenspaces of a smoothing operator, each made of smooth even functions on the surface ({{cusp_eigenspaces_dense}}, {{finiteDimensional_eigenspace_KopC}}, {{smooth_of_eigen}}), and their Fourier coefficients are square-integrable up the horn ({{evenCoeffL2_eigen}}). That those functions solve the Laplace equation, that a nonzero one exists, and their Hecke relations are not proved yet.</li>
+    <li><b>The cusp forms.</b> The even ones split into finite-dimensional eigenspaces of a smoothing operator, each made of smooth even functions on the surface ({{cusp_eigenspaces_dense}}, {{finiteDimensional_eigenspace_KopC}}, {{smooth_of_eigen}}), and their Fourier coefficients are square-integrable up the horn ({{evenCoeffL2_eigen}}). Every nonzero eigenspace holds an even Hecke–Maaß wave, which solves the Laplace equation, is an eigenvector of every Hecke operator and does not let its mass escape up the horn ({{evenWave_of_eigenvalue}}). What is left is that a nonzero even cusp form exists at all: given one, the wave exists ({{exists_evenWave}}). That is Selberg’s theorem, through the trace formula or Weyl’s law, and here it is the one named input.</li>
     <li><b>The tones as a basis.</b> Whether the tone vectors e<sub>ρ</sub> fill what is left. The spectrum does not need it; with the Cauchy kernel it would make the drum similar to the model, never unitarily equivalent.</li>
   </ul>
 </section>
