@@ -550,7 +550,12 @@ on the flux sector is open. At Wilson's weight the twisted box is the tree's own
 through time, and `seamZ` on the cube (join 519, `RH.TwistJoin.boxWTw_wilson`, `boxWTw_wilson_cube`). Split into its sectors, bond moving lowers the no-flux
 sector from the big box to the small one with no hypothesis (`noFluxW_big_le_small`, `noFluxZ_big_le_small`), and on the flux sector the inequality is exactly
 the heat inequality: it holds iff the twisted box gives up no more than the plain box (`fluxW_big_le_small_iff`), iff the flux fraction of Wilson's theory at
-period `2L₀` is at most that of the blocked weight at `L₀` (`fluxFrac_step_iff`). Twists in several planes (FluxThree's eight sectors) are not joined.
+period `2L₀` is at most that of the blocked weight at `L₀` (`fluxFrac_step_iff`). Twists in several planes (FluxThree's eight sectors) are not joined. The heat inequality is the twist raising the mean action: `d/dβ log(Z_s/Z) = meanAct − meanSig`, so the
+twisted ratio falls with `β`, and the flux fraction rises, exactly when the twist raises the mean action (join 530, `RH.TwistAction.hasDerivAt_log_twR`,
+`twRatio_anti_iff`, `fluxFrac_mono_iff`). On the 2D SU(2) torus it is proved: the twisted over the plain partition function is monotone in the area on
+`(0, ∞)`, so the twisted ratio falls as `β` grows (`RH.TwistAction2D.twistRatio_mono`, `fluxFrac_anti`, `deficit_anti`), by a geometric tail at large area
+and the theta transformation at small area, not term by term (the coefficient of `e^{−13t}` is `−5`); the margin comes from SU(2) having no `n = 0` term.
+In 4D the inequality is open: it needs a Ginibre-type inequality for SU(2).
 
 ## A twist on the wall of a block loses a fixed amount at each of the first `½ log₂ β` doublings, and light does not lose it
 

@@ -383,6 +383,15 @@ trace is `(1 + μ(N)) Σ μ(d) d` (`holes_moebius_trace`), and for odd `n` the t
 (`twin_parity_level`). `TwinParityZ`, `(1/x) Σ_{m<x} μ(m² − 1) → 0`, is stated, not assumed: it is the parity input itself. Computed, not Lean:
 `Σ_{m ≤ x} μ(m² − 1)` is `−31, −17, 95, −383, 109, −992` at `x = 10³, …, 10⁸`, below `√x` throughout.
 
+**Where the Fricke sign is a character** (`RH.TwinPrime`, `FrickeCharacter.lean`). In a family of quadratic twists it is one: in OpenAI's BSD port the
+root number is minus the Fricke eigenvalue of the newform, and along twists by odd squarefree `d` prime to `N` it is the character `χ_d(−N)` of the twist
+(`OAI…BSD.Common.EC.GeometricTwist.tame_sign`), so there the polynomial is `d`. The twin parity sits on the twin Frey curve `y² = x(x − n)(x + 2)`: it
+reduces at odd `p ∣ n` to the node `y² = 2x² + x³` and at odd `p ∣ n + 2` to `y² = −2u² + u³` (`twin_frey_reduction`), the multiplicative signs of a
+squarefree `n` multiply to `μ(n)(a/n)` (`frey_local_signs`), and for odd `n` with `n(n + 2)` squarefree `μ(n) μ(n + 2)` is the product of the curve's
+local multiplicative signs times a character mod 8 (`twin_frey_parity`; checked numerically on all 6,451 such `n < 20,000`). No polynomial does it at the
+twin level: `m ↦ μ(m² − 1)` is periodic for no `M > 0` (`twin_fricke_not_periodic`), so it is `g(D(m) mod M)` for no integer polynomial `D`, modulus `M`
+and function `g` on `ℤ/M` (`no_polynomial_character`, `fricke_character_chain`).
+
 Open: degree 4 for `q ≡ 1 mod 4`; and twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`), of which only `6 ∣ p + 1` past `(3, 5)` is proved
 here (`six_dvd_succ_of_twin`).
 
