@@ -8345,3 +8345,11 @@ Tom: "so wrie it all toegther now lets go". Join 517 (`RH.TwinLink.whole_chain`,
 **What it says.** At the level `pq` the pair of primes and the vacuum are the level's two holes. The vacuum weighs the square of the pair less `(r² − 1)/4` (`vacuum_vs_pair`), so the two are equal exactly for twins (`twin_iff_vacuum_is_pair_sq`). At 11 and 13 the pair weighs 6 and the vacuum 36. Twice 6 is the twelve steps of each kind on shell 55, and `120 · 4 · 36 = 17,280` is the number of its points (`eleven_thirteen_holes`). `whole_chain` puts the day's twenty-four chain statements into one theorem: the rung, the pair as a hole, the holes of a level, the twin link, the golden ladder, `E₈`'s Coxeter element and Kuznetsov's terms.
 
 **What it teaches.** The icosian half of the twin link is one equation about a pair, `M_vac = M_pair²`, and only twins satisfy it. Everything else in the chain holds at every rung.
+
+### 10.487 The 30th: the chain's five, the pentagon's seam and the winding of a local factor
+
+Tom: "All five — Pentagon, Dehn–Niven, hexagonal zeta, SSH winding and 12-vertex closure". Join 518 (`RH.OpenEnd.Pentagon`, `RH.OpenEnd.PentagonDet`, `RH.OpenEnd.Winding`, 39 theorems, standard axioms).
+
+**What it says.** The pentagon and its Möbius ring have one characteristic polynomial, the fifth closed round of the step less twice the seam (`rim_det`), so the shell phase `2cos(kπ/5)` lives on the ring with seam `(−1)ᵏ` (`phase_on_rim`). The ring is the photon and two copies of the 167 golden block (`golden_planes`, `to167_hop`), and the Möbius ring's hops are Fibonacci numbers (`mobius_hops`). The winding of the Ihara factor round `|u| = q^{−σ}` is `2` below `σ = ½` and `0` above exactly for a Ramanujan mode, and `1` at the critical circle past the bound (`ihara_winding_sigma`, `ramanujan_iff_no_halfway`); at 167 every cusp mode jumps at `σ = ½` (`cusp_winding`) and the photon at `0` and `1` (`photon_walls`). The hexagonal zeta, Dehn–Niven and the twelve-vertex closure were already proved (`RH.EisensteinTorus.hasSum_lattice`, `RH.TwinNode.tet_irrational`, `RH.TwistedNode.sky_nodes`).
+
+**What it teaches.** The chain's 720° is the seam: odd shells close after two turns. "An integer cannot jump halfway" is, for a local factor, the Ramanujan bound and nothing less.

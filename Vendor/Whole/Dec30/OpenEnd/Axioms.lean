@@ -8,6 +8,8 @@ import Vendor.Whole.Dec30.OpenEnd.Shells
 import Vendor.Whole.Dec30.OpenEnd.ShellJoins
 import Vendor.Whole.Dec30.OpenEnd.SerreExchange
 import Vendor.Whole.Dec30.OpenEnd.Resonances167
+import Vendor.Whole.Dec30.OpenEnd.Pentagon
+import Vendor.Whole.Dec30.OpenEnd.Winding
 
 #print axioms RH.OpenEnd.lead_wave
 #print axioms RH.OpenEnd.P_mulVec
@@ -163,3 +165,42 @@ import Vendor.Whole.Dec30.OpenEnd.Resonances167
 #print axioms RH.OpenEnd.Resonances.cusp_ramanujan
 #print axioms RH.OpenEnd.Resonances.leaking167
 #print axioms RH.OpenEnd.Resonances.hecke167
+#print axioms RH.OpenEnd.Pentagon.det_inst
+#print axioms RH.OpenEnd.Pentagon.rim_sub
+#print axioms RH.OpenEnd.Pentagon.rim_det
+#print axioms RH.OpenEnd.Pentagon.phase_on_rim
+#print axioms RH.OpenEnd.Pentagon.plain_det
+#print axioms RH.OpenEnd.Pentagon.twisted_det
+#print axioms RH.OpenEnd.Pentagon.plain_spectrum
+#print axioms RH.OpenEnd.Pentagon.twisted_spectrum
+#print axioms RH.OpenEnd.Pentagon.golden_plane
+#print axioms RH.OpenEnd.Pentagon.golden_planes
+#print axioms RH.OpenEnd.Pentagon.P_det
+#print axioms RH.OpenEnd.Pentagon.gold_transpose
+#print axioms RH.OpenEnd.Pentagon.to167_hop
+#print axioms RH.OpenEnd.Pentagon.to167_photon
+#print axioms RH.OpenEnd.Pentagon.mobius_eq
+#print axioms RH.OpenEnd.Pentagon.F_eq
+#print axioms RH.OpenEnd.Pentagon.mobius_plane
+#print axioms RH.OpenEnd.Pentagon.fib_pow
+#print axioms RH.OpenEnd.Pentagon.pow_intertwine
+#print axioms RH.OpenEnd.Pentagon.mobius_hops
+#print axioms RH.OpenEnd.Pentagon.tetra_gap
+#print axioms RH.OpenEnd.PentagonDet.rimDet
+#print axioms RH.OpenEnd.PentagonDet.pDet
+#print axioms RH.OpenEnd.Winding.wind_root
+#print axioms RH.OpenEnd.Winding.sshLog_eq
+#print axioms RH.OpenEnd.Winding.ssh_winding
+#print axioms RH.OpenEnd.Winding.ihara_factor
+#print axioms RH.OpenEnd.Winding.iharaLog_split
+#print axioms RH.OpenEnd.Winding.wind_two_roots
+#print axioms RH.OpenEnd.Winding.rootR_vieta
+#print axioms RH.OpenEnd.Winding.rootR_norm
+#print axioms RH.OpenEnd.Winding.ihara_winding
+#print axioms RH.OpenEnd.Winding.inv_sqrt_eq_rpow
+#print axioms RH.OpenEnd.Winding.ihara_winding_sigma
+#print axioms RH.OpenEnd.Winding.winding_duality
+#print axioms RH.OpenEnd.Winding.halfway
+#print axioms RH.OpenEnd.Winding.ramanujan_iff_no_halfway
+#print axioms RH.OpenEnd.Winding.cusp_winding
+#print axioms RH.OpenEnd.Winding.photon_walls

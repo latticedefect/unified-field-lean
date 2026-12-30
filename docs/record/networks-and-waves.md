@@ -407,7 +407,17 @@ Ihara's weight is Tom's Lucas `V`-sequence, `ihPow q λ m = lucasV λ q m` (`RH.
 step with `λ = 1`, `q = −1` (`lucas_rounds`) and their shells sum to `−log(1 − u − u²)`, minus the log of the Fibonacci denominator (`lucas_loops`). At 167 the golden pair's
 shells sum to `−log(1 + u + 3u² + 2u³ + 4u⁴)`, a rational factor of the network's closed determinant at `q = 2` (`golden167_loops`). Averaged over Serre's law every closed
 round of length `k + 2` is `1 − q` for even `k` and `0` for odd `k` (`serre_round_mean`), and the averages with the shells' weights sum to `((q − 1)/2) log(1 − u²)`, Ihara's
-factor for a `(q + 1)`-regular graph (`serre_shell_mean`); exchanging the average with the whole sum is not proved.
+factor for a `(q + 1)`-regular graph (`serre_shell_mean`); the whole sum averages to the same factor, by dominated convergence
+(`RH.OpenEnd.SerreExchange.shells_averaged`).
+
+**The chain's pentagon and its winding** (`RH.OpenEnd.Pentagon`, `RH.OpenEnd.Winding`). The pentagon of the derivation chain (§3.0.9) and its Möbius ring have one characteristic
+polynomial, `ihPow 1 x 5 − 2ε` for the seam `ε = ±1` (`rim_det`), so the shell phase `2cos(kπ/5)` is an eigenvalue of the ring with seam `(−1)ᵏ` (`phase_on_rim`): even shells
+on the ring, odd shells on the Möbius ring, closing after two turns. The ring is the photon and two copies of the 167 golden block (`golden_planes`), mapped into `B₂(167)` hop
+to hop (`to167_hop`); the Möbius ring is the Fibonacci matrix on its golden plane (`mobius_hops`). The chain's SSH loop winds once for `σ < ½` and not at all above
+(`ssh_winding`), and the Ihara factor's winding round `|u| = q^{−σ}`, a contour integral, is `2` below `σ = ½` and `0` above exactly for a Ramanujan mode, `1` at the critical
+circle past the bound (`ihara_winding_sigma`, `ramanujan_iff_no_halfway`); at 167 every cusp mode jumps at `σ = ½` (`cusp_winding`) and the photon at `σ = 0` and `1`
+(`photon_walls`). No map takes `ζ` to the loop. The chain's Dedekind–Weber, Dehn–Niven and twelve-vertex closure were already proved:
+`RH.EisensteinTorus.hasSum_lattice`, `RH.TwinNode.tet_irrational`, `RH.TwistedNode.sky_nodes`.
 
 ## Classical theorems first proved in Lean here
 
