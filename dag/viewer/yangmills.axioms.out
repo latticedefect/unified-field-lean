@@ -41,7 +41,9 @@
 -- module Vendor/Whole/Dec29/ColourMorph/Lattice.lean 40736111039357ce
 -- module Vendor/Whole/Dec29/DiracHands/ClogHand.lean d6cbe2e76e8d11b9
 -- module Vendor/Whole/Dec29/DiracHands/HandBound.lean 0a74cea836467970
+-- module Vendor/Whole/Dec29/DiracHands/HandFloor.lean 432afbffbeb46a46
 -- module Vendor/Whole/Dec29/DiracHands/HandJoin.lean 72fd4114ef430308
+-- module Vendor/Whole/Dec29/DiracHands/HandLift.lean ee1e18d998e72581
 -- module Vendor/Whole/Dec29/DiracHands/HandOver.lean 21f0c812dc30089e
 -- module Vendor/Whole/Dec29/DiracHands/RestClog.lean ff45e10735e1bf09
 -- module Vendor/Whole/Dec29/DiracHands/RestFar.lean 73951905d87fb84f
@@ -190,6 +192,11 @@
 'RH.HandJoin.free_ring_long' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HandJoin.handsS_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HandJoin.cheapest_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HandJoin.lift_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HandJoin.handsT_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HandJoin.cut_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HandJoin.low_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HandJoin.charge_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchGap.uniformGap_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchGap.plaquette_decay_two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpectralWeight.uniformGap_fourteenth' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -296,4 +303,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 18173 MB, largest Lean process 6454 MB, 3 s compiling, done
+memguard: lowest available 22201 MB, largest Lean process 6684 MB, 5 s compiling, done
