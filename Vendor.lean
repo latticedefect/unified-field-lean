@@ -16158,3 +16158,5 @@ import Vendor.Whole.Dec30.GoldenLadder.Steps29
 import Vendor.Whole.Dec30.GoldenLadder.Steps19
 import Vendor.Whole.Dec30.GoldenLadder.Counts
 import Vendor.Whole.Dec30.GoldenLadder.Axioms
+import Vendor.Whole.Dec30.WindowAverage.CurvedPhase
+import Vendor.Whole.Dec30.WindowAverage.Axioms

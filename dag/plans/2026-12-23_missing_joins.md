@@ -12874,3 +12874,24 @@ Tom: "the pentagram reflection rotation and phi and how is applied to the model"
 **What it teaches.** The golden window reads every shell with the same rule, the floor of `nφ`, and on the Fibonacci shells that floor turns the length into a power of `φ` less `φ`: Binet's formula is the window. A rung's count is a count of icosians of one norm, and at a split prime it is a product because the two primes above `p` are apart: modulo one, a step of the other kind is invertible and cannot hide a collision. At 11, 19 and 29, `p + 1` is 12, 20, 30, and the steps are the icosahedron's turns about its vertices, faces and edges. On join 420: the square `(p + 1)²` is the vacuum at `p` taken on both primes above it, at every split prime; it is a twin square at 11 and 29, the lower twins, and also at 19, where `19 · 21 + 1 = 20²` and 21 is not prime. So the shell count does not need twins; the twin link is the same identity `(p + 1)² = p(p + 2) + 1` read where `p + 2` happens to be prime.
 
 **Triviality, and what it does not say.** `ladder_length` is Binet after the floor; `window_shell` is two inequalities; `null_of_chart` is scaling; `dies_cancel` is `b b̄ = N(b)`. The content is the general division argument and the kernel checks. `SplitPrime.norm_ncard` needs the finite data at each prime; that every split prime has it (the general `120 (p + 1)²`) is not proved. Rung 9 (`L_9 = 76 = 4 · 19`) needs the inert prime 2 and is not done.
+
+## 422. The window averages of Kuznetsov's kernels, in Lean, 2026-12-30
+
+Tom: "Close the even sector", "Regularise the even tail and the Eisenstein term together with a smooth window"; "prove this in lean" (the window averages, chosen from the three offered). Lean: `Vendor/Whole/Dec30/WindowAverage/CurvedPhase.lean`, `RH.WindowAverage`, 12 theorems, standard axioms. It goes on from join 420.
+
+**What was there**, used by name. Mathlib's complex Gaussian integral `integral_cexp_quadratic` (`∫ cexp(b x² + c x + d) = (π/−b)^(1/2) cexp(d − c²/(4b))`, `re b < 0`) and `integrable_cexp_quadratic'`; `Complex.cpow_def`, `Complex.log_ofReal_mul`, `Complex.inv_cpow`, `Complex.cpow_neg`, `Complex.ofReal_cpow`, `Complex.abs_arg_lt_pi_div_two_iff`. Neither Mathlib nor the tree has an Airy function or Kuznetsov's formula (all of disk searched).
+
+**In Lean.**
+- **`gaussian_curved_phase`**: `∫ exp(−s²/(2H²) + i(a s + b s²/2)) ds = (2πH²/(1 − i b H²))^(1/2) exp(−a²H²/(2(1 − i b H²)))`.
+- **`window_curved_phase`**: normalised by the Gaussian, the window average is `(1 − i b H²)^(−1/2) exp(−a²H²/(2(1 − i b H²)))`: a phase moving at the rate `a` and bending at the rate `b` across a window of spectral parameters. This is the average of Kuznetsov's J kernel, whose Liouville–Green phase has no turning point (`compute/pair_primes_2026-12-29/evenwindow.py`, `B_win`).
+- `window_linear_phase`: with `b = 0`, `exp(−a²H²/2)`. The computation tried this first-order damping and it failed its control (the odd sector, `χ²` 86 to 295): against a numerical window average it was off by 0.14 at `t = 50`, `H = 3`, where the phase bends; with the bending kept (`window_curved_phase`) the formula agrees with the numerical average to 0.003.
+- `window_sin`: the real form, the average of `sin(φ + a s + b s²/2)` is `Im(e^(iφ) (1 − i b H²)^(−1/2) exp(…))`; `integrable_curved`.
+- `window_char`: over a standard Gaussian `Z`, `exp(i k(α + σZ))` averages to `exp(i k α − k²σ²/2)`.
+- **`airy_cubic_completion`**: `i(k³/3 + kα) − k²σ²/2 = i(κ³/3 + κ(α + σ⁴/4)) + σ⁶/12 + ασ²/2` at `k = κ − iσ²/2`: where the factor `exp(σ⁶/12 + ασ²/2)` and the shifted argument `α + σ⁴/4` of the Airy window come from.
+- **Named**: `AiryGaussianWindow Ai`: `E[Ai(α + σZ)] = exp(σ⁶/12 + ασ²/2) Ai(α + σ⁴/4)`. With `Ai(x) = (1/2π) ∫ exp(i(k³/3 + kx)) dk` it is `window_char` under the integral and `airy_cubic_completion` with the contour moved to `Im k = −σ²/2`. It averages the K kernel, Dunster's `Ai(α(r))`, across its turning point (`A_win`).
+
+**What it teaches.** A window of spectral parameters averages each Kloosterman term by how its phase moves and bends with the parameter. Keeping the bending is what makes the average right where the twins sit (small `t`); the K kernel's turning point is carried whole by the Airy function's Gaussian average. These are the two pieces that let the even sector's Kloosterman tail and Eisenstein term be regularised by one window.
+
+**Triviality.** `airy_cubic_completion` is a polynomial identity, `window_linear_phase` and `window_char` special cases; the analysis is `gaussian_curved_phase`.
+
+**Open.** The Airy window as a theorem (an Airy function in Lean); the even sector's comparison with the data, in progress.
