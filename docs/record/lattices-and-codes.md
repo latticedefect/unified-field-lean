@@ -348,6 +348,10 @@ against one (`colour_time`).
 `τ(n)/(n⁴σ₃(n))·X + a(n)/(n⁶σ₃(n))·Y + b(n)/(n⁷σ₃(n))·Z + c(n)/(n⁸σ₃(n))·W` (`RH.DimensionVelocity.mean_eight`), `b` and `c` the coefficients of `ΔE₆` and
 `ΔE₈`, the one cusp forms of weights 18 and 20 (`bQ_values`: `1, −528, −4284`; `cQ_values`: `1, 456, 50652`). Weight 20 has one cusp form, `ΔE₈ = ΔE₄²`; weight
 24 is the first with two. The `ΔE₆` part is invisible along `(1, i, 0, …)` and shows along `(1, 1, 1, 1, 1, i, 2i, 0)` (`HarmTheta.shell_harm_iso14`).
+**The rate: `σ₀(n)/n^{3/2}`.** `ΔE₄, ΔE₆, ΔE₈` are Hecke eigenforms, each the one cusp form of its weight (`RH.DimensionVelocity.isEigenform_deltaE4`,
+`_deltaE6`, `_deltaE8`), so constantterm/gln's Ramanujan bound applies to them as to `Δ`. On its two named theorems every coefficient has
+`|x(n)| ≤ σ₀(n) n^{(k−1)/2}` (`tauQ_le`, `aQ_le`, `bQ_le`, `cQ_le`), and the fourth, sixth and eighth moments of every view of shell `n` are within
+`σ₀(n)/(n√n)` times a constant of round (`mean_departure_le`, `mean_six_le`, `mean_eight_le`): all parts decay at the one rate `n^{-3/2}`.
 Drawn, with the view turning, on [the page of E₈](https://latticedefect.github.io/unified-field-lean/unfold.html#dv-s).
 
 **Shell by shell, the first number a view can change is Ramanujan's `τ`.** The mean and the spread are fixed by the dimensions. The fourth power of the

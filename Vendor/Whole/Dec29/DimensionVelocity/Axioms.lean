@@ -2,6 +2,7 @@ import Vendor.Whole.Dec29.DimensionVelocity.Shells
 import Vendor.Whole.Dec29.DimensionVelocity.Ramanujan
 import Vendor.Whole.Dec29.DimensionVelocity.Sixth
 import Vendor.Whole.Dec29.DimensionVelocity.Eighth
+import Vendor.Whole.Dec29.DimensionVelocity.DeligneMoments
 
 /-! The axioms of the theorems of `RH.DimensionVelocity`. -/
 
@@ -154,3 +155,25 @@ import Vendor.Whole.Dec29.DimensionVelocity.Eighth
 #print axioms RH.DimensionVelocity.octic_shell
 #print axioms RH.DimensionVelocity.velocity_eight
 #print axioms RH.DimensionVelocity.mean_eight
+#print axioms RH.DimensionVelocity.hecke_rel_of_span
+#print axioms RH.DimensionVelocity.heckeT_eq_of_rel
+#print axioms RH.DimensionVelocity.isEigenform_of_rel
+#print axioms RH.DimensionVelocity.span_deltaE4
+#print axioms RH.DimensionVelocity.span_deltaE6
+#print axioms RH.DimensionVelocity.span_deltaE8
+#print axioms RH.DimensionVelocity.hecke_deltaE4
+#print axioms RH.DimensionVelocity.hecke_deltaE6
+#print axioms RH.DimensionVelocity.hecke_deltaE8
+#print axioms RH.DimensionVelocity.isEigenform_deltaE4
+#print axioms RH.DimensionVelocity.isEigenform_deltaE6
+#print axioms RH.DimensionVelocity.isEigenform_deltaE8
+#print axioms RH.DimensionVelocity.abs_eulerCoeff_le
+#print axioms RH.DimensionVelocity.abs_le_sigma_of_hecke
+#print axioms RH.DimensionVelocity.tauQ_le
+#print axioms RH.DimensionVelocity.aQ_le
+#print axioms RH.DimensionVelocity.bQ_le
+#print axioms RH.DimensionVelocity.cQ_le
+#print axioms RH.DimensionVelocity.div_bound
+#print axioms RH.DimensionVelocity.mean_departure_le
+#print axioms RH.DimensionVelocity.mean_six_le
+#print axioms RH.DimensionVelocity.mean_eight_le

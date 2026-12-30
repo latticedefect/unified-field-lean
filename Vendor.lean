@@ -15748,6 +15748,7 @@ import Vendor.Whole.Dec29.DimensionVelocity.Rel16TriC
 import Vendor.Whole.Dec29.DimensionVelocity.Fourteen
 import Vendor.Whole.Dec29.DimensionVelocity.FourteenK
 import Vendor.Whole.Dec29.DimensionVelocity.Eighth
+import Vendor.Whole.Dec29.DimensionVelocity.DeligneMoments
 import Vendor.Whole.Dec29.DimensionVelocity.Axioms
 import Vendor.Whole.Dec29.StrongBSD.Statement
 import Vendor.Whole.Dec29.StrongBSD.DensityLeading

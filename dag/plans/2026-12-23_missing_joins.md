@@ -12162,3 +12162,40 @@ constantterm/gln's theorem, a hypothesis here. `photon_spine` is RH shifted by `
 **What it teaches.** The two sides of light are the two rays of a mass, and their relative difference is its velocity. Between free light and trapped light there is an edge, and the exponents past it lie on the line `½`. What makes the pull weak is not found: the reasons found here make it stronger than what they replace.
 
 **Triviality.** Ranks, Euler's equation, `(x + y)² − (x − y)² = 4xy`. No zero of `ζ` is involved in `beam_trapped`.
+
+## 398. Every moment of every view of every shell of `E₈` is round to `σ₀(n)/n^{3/2}`: `ΔE₄`, `ΔE₆`, `ΔE₈` are eigenforms, 2026-12-29
+
+Tom: "Wire the bound: eigenform instances for ΔE₄, ΔE₆, ΔE₈, then every moment's departure is O(d(n)n^(−3/2))".
+`Vendor/Whole/Dec29/DimensionVelocity/DeligneMoments.lean`, `RH.DimensionVelocity`, 35 theorems, standard axioms.
+
+**What was in the tree.** Join 392's moments (`mean_departure`, `mean_six`, `mean_eight`) with their coefficients `τ, a, b, c` read off the lattice
+(`tauQ_hecke`, `aQ_eq`, `bQ_eq`, `cQ_eq`); the Hecke operator in every weight, `RH.HeckeTau.heckeMF` (`T_p f` is a level-one form of weight `k`) and its
+`q`-expansion `heckeMF_coeff`, used so far only for `Δ` (`hecke_eigen`); `RH.GLnGalois.isEigenform_delta` and `eigenvalue_le_two` (constantterm/gln's
+Ramanujan bound for every classical eigenform, on the named statements `EigenformRepresentation`, `RepresentationRamanujan`), used so far only for `Δ`
+at the primes (`deligneBound_of_gln`); OpenAI's Euler products (`eq_euler_iff`, `euler_prime_pow`, `eulerCoeff_succ_split`); the spans of the cusp
+spaces of weights 16, 18, 20 (`HarmonicTheta`, `HarmonicTheta16`: `discriminantEquiv` and rank one in weights 4, 6, 8).
+
+**What is proved.**
+
+- **`hecke_rel_of_span`**: a level-one cusp form `D` of weight `k` with `a(1) = 1` that spans the cusp forms of weight `k` satisfies
+  `a(pn) + p^{k−1} a(n/p) = a(p) a(n)` at every prime: `T_p D` is a cusp form of weight `k`, so a multiple of `D`, read at `q¹`. `heckeT_eq_of_rel`: then
+  `T_p D = a(p) D` as functions. **`isEigenform_of_rel`**: such a `D` is an eigenform of kind `.hol (k − 1)` in constantterm/gln's sense, eigenvalues
+  `a(p)/p^{(k−1)/2}`. With `span_deltaE4`, `span_deltaE6`, `span_deltaE8`: **`isEigenform_deltaE4`**, **`isEigenform_deltaE6`**, **`isEigenform_deltaE8`**,
+  no hypothesis, and `hecke_deltaE4/6/8`.
+- **`abs_le_sigma_of_hecke`**: a real sequence with `x(1) = 1`, Hecke's relation at every prime and `|x(p)| ≤ 2p^{w/2}` has `|x(n)| ≤ σ₀(n) n^{w/2}` for every
+  `n ≥ 1`. It is OpenAI's Euler product (`eq_euler_iff`), so multiplicative, with `x(pᵉ) = Σ_{i ≤ e} αⁱβ^{e−i}` and `|α| = |β| = p^{w/2}` when
+  `x(p)² ≤ 4p^w` (`abs_eulerCoeff_le`); the bound passes from prime powers to `n` by multiplicativity (`le_of_prime_pow`).
+- On `EigenformRepresentation` and `RepresentationRamanujan`: **`tauQ_le`**, **`aQ_le`**, **`bQ_le`**, **`cQ_le`**: `|τ(n)| ≤ σ₀(n)n^{11/2}`,
+  `|a(n)| ≤ σ₀(n)n^{15/2}`, `|b(n)| ≤ σ₀(n)n^{17/2}`, `|c(n)| ≤ σ₀(n)n^{19/2}` at every `n ≥ 1`. **`div_bound`**: a coefficient of size `σ₀(n)n^{m+3/2}` over the
+  round size `n^m σ₃(n) ≥ n^{m+3}` is at most `σ₀(n)/(n√n)`. **`mean_departure_le`**, **`mean_six_le`**, **`mean_eight_le`**: for every orthogonal projection
+  the mean fourth, sixth and eighth powers of the velocity on `S_n` are within `σ₀(n)/(n√n)` times `|departure on the roots|`, `(|X| + |Y|)/240`,
+  `(|X| + |Y| + |Z| + |W|)/240` of round.
+
+**What it teaches.** The four parts of the eighth moment come from four different harmonic degrees and four different cusp forms, and they decay at one
+rate: the degree-`d` part is `n^{m − d/2}` times a coefficient of size `n^{(d+3)/2}`, always `n^{m + 3/2}` in all, against the round `n^{m+3}`. The rate
+`n^{−3/2}` is the Ramanujan bound of the level-one eigenforms, nothing else; Hecke's bound alone gives `n^{−1}` (join 345's `ratio_tendsto`). Each of
+`ΔE₄, ΔE₆, ΔE₈` is an eigenform for the same reason `Δ` is: its weight has one cusp form, so `T_p` has nowhere else to send it.
+
+**Triviality, and what it does not say.** The eigenform instances carry no hypothesis. The bounds hold on constantterm/gln's two theorems as named
+statements (`RH.GLnGalois`, the same two that give `deligneBound_of_gln`); they are not compiled here. Not vacuous: `|a(2)| = 216 ≤ 2·2^{15/2} ≈ 362`,
+`|b(2)| = 528 ≤ 2·2^{17/2} ≈ 724`, `|c(2)| = 456 ≤ 2·2^{19/2} ≈ 1448`; with Hecke's bound alone the same moments decay only as `n^{−1}`.

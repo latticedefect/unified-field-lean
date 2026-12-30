@@ -7510,3 +7510,12 @@ through FLT's proved uniformization `J₀(N)(ℂ) ≅ S₂(Γ₀(N))^∨/Λ`.
 Tom: "all thre if you can". Join 397, `RH.SpinSlip`, `TwoSwings`, `FocusPull`, `RayMass`, 28 theorems, standard axioms. **Why two:** a graviton has two swings, so however many kinds of light there are only two of their swings can turn into it (`two_heard`); and light squared swings as light does in four dimensions only (`alike_only_four`). **Focusing:** a bundle of light that opens as `s^σ` is focused by `2σ(1 − σ)/s²` (`beam_opens`). With no focusing light sees four dimensions or two. Past an edge the exponent is on `Re σ = ½`, and the light is trapped, brought to a focus for ever (`beam_trapped`). **Mass:** two rays that both go on in time are a mass (`pair_sign`); one from each side of light is a body whose velocity is the relative difference of the sides (`side_velocity`).
 
 **What it says.** One picture: free light is on the axis, trapped light on the line, and a mass is light from both sides. The pull comes out ten times too strong by either reason, so why gravity is so weak on light is open. A correction goes with it: light sent back in time (`light_into_mass`, of the 26th) is a push and not a mass.
+
+### 10.377 The 29th: every moment of every view is round to `σ₀(n)/n^{3/2}`
+
+Tom: "Wire the bound". Join 398. `ΔE₄`, `ΔE₆`, `ΔE₈` are eigenforms in constantterm/gln's sense, with no hypothesis (`isEigenform_deltaE4/6/8`, from
+`hecke_rel_of_span`: a cusp form spanning its weight is a Hecke eigenform). On gln's two named theorems, `|τ(n)|, |a(n)|, |b(n)|, |c(n)| ≤ σ₀(n) n^{(k−1)/2}`
+(`tauQ_le`, `aQ_le`, `bQ_le`, `cQ_le`, through `abs_le_sigma_of_hecke`), and the fourth, sixth and eighth moments of every view of shell `n` are within
+`σ₀(n)/(n√n)` times a constant of round (`mean_departure_le`, `mean_six_le`, `mean_eight_le`). 35 theorems, standard axioms.
+
+**What it says.** Four harmonic degrees, four cusp forms, one rate: `n^{−3/2}` is Ramanujan's bound for the level-one eigenforms, Hecke's gives `n^{−1}`.
