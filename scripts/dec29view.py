@@ -26,6 +26,9 @@ CITED_GRH = [
     ('Dec29/DiracHands/ClogHand', ['cheapest_one_hand']), ('Dec29/DiracHands/RestFar', ['recede_tendsto']),
     ('Dec29/KerrClog/KerrClog', ['pull_balance', 'pull_tendsto', 'cos_kturn', 'kturn_kerr', 'kturn_step', 'flow_unique', 'twist_left']),
     ('Dec29/KerrPhase/KerrPhase', ['complex_surface_gravity_rap']), ('Dec29/TrappedLight/TrappedWave', ['frequency_is_light', 'ray_for_each']),
+    ('Dec29/HeckeUnfolded/Operator', ['heckeU_commutes']), ('Dec29/HeckeUnfolded/Flow', ['heckeDiag_sampled']),
+    ('Dec29/TorsionBounce/Metric', ['sheared_einstein', 'metric_scalar', 'abs_scalar_le', 'shear_takes']), ('Dec29/TorsionBounce/TorsionBounce', ['rate_eq_hubble', 'sheared_free_iff']),
+    ('Dec29/RicciMirror/RicciMirror', ['shed_perm', 'ricci_mirror_supplied']),
     ('Dec29/TowerShape/Proved', ['towerLefschetz']), ('Dec29/EichlerSelbergLevel/TauLevel', ['tau_level']), ('Dec29/DeuringCount/DeuringClosed', ['deuringCount_proved']),
     ('Dec29/KleinCount/Count', ['kleinCount_of_not_one']), ('Dec29/KleinCount/JacobiSum', ['kleinCount_jacobi']), ('Dec29/KleinCount/Inert', ['aE_eq_zero_of_mod']),
     ('Dec29/KleinCount/ThreeE', ['kleinTraceIsThreeE_of_deuring']), ('Dec29/LoefflerSU3/Wilson', ['wilson_of_loeffler']),
@@ -65,6 +68,9 @@ BODY = r'''
     <tr><td>Ramanujan's bound for τ, from the Weil side</td><td>two hypotheses</td><td>proved from the tower</td><td>{{ramanujan_tau_of_towerLefschetz}}</td><td><a href="tau.html#deligne-s">τ</a></td></tr>
     <tr><td>the Riemann hypothesis for varieties over finite fields</td><td>curves, and the port of the Weil conjectures</td><td>every smooth proper one</td><td>{{riemannHypothesis}}</td><td><a href="hodge.html">Hodge</a></td></tr>
     <tr><td>the Jacobi tower converges to the throat</td><td>a statement</td><td>proved</td><td>{{jacobi_throat}}</td><td><a href="kerr.html">the Kerr factor</a></td></tr>
+    <tr><td>a Hecke operator on several coupled points of a universe</td><td>none in the tree</td><td>proved, every coupling, every finite number of points</td><td>{{heckeU_commutes}}</td><td><a href="hartnoll.html#wave-s">Hartnoll and Yang</a></td></tr>
+    <tr><td>what the Ricci flow sheds from a prime level’s network is its own mirror image</td><td>computed at 76 levels, provisional at 16</td><td>proved, every p ≥ 5, when one piece left is larger than every other</td><td>{{ricci_mirror_supplied}}</td><td><a href="flow.html">the flow</a></td></tr>
+    <tr><td>a flat universe that torsion turns round</td><td>checked symbolically</td><td>an exact solution of Einstein’s equations, with shear or without</td><td>{{sheared_einstein}}</td><td><a href="#lat-s">below, in words</a></td></tr>
     <tr><td>the brackets ⟨Y Z₀ Z<sub>j</sub> Z<sub>j+1</sub> Z<sub>j+2</sub>⟩ flip exactly k times</td><td>not in the tree</td><td>proved, where none is zero</td><td>{{consecutiveFlips}}</td><td><a href="amplituhedron.html">amplituhedron</a></td></tr>
   </table></div>
   <p class="not"><b>One bookkeeping step is left on τ.</b> The tower and the bound from it are both theorems, but they rest on two ports that define twenty of the same names, so Lean cannot load both and print the bound as one theorem. The <a href="tau.html#open-s">τ page</a> says what that takes. And the gap at weak coupling, which the Millennium problem needs, did not close.</p>
@@ -127,6 +133,8 @@ BODY = r'''
   <p class="lede"><b>Knots of the billiard.</b> Near a singularity a universe bounces, and an orbit that closes up is a knot in the three-sphere. It links the trefoil by its first era less its second plus its third, and so on over an even number of eras ({{ghys}}), a number that can be read from its matrix alone, (a + d)/c − 12 s(d, c) − 3 ({{ghys_dedekind}}). A Collatz loop is such an orbit: with m odd steps out of K it links the trefoil
   2m − K times ({{collatz_cycle_link}}), and K is never more than 2m ({{K_le_two_m}}). No loop other than 1 → 2 → 1 has fewer than 2966 odd steps ({{cycles_million}}). See <a href="hartnoll.html">Hartnoll and Yang</a> and <a href="collatz.html">the Collatz map</a>.</p>
   <p class="lede"><b>Light that stands still.</b> On the spinning hole of a prime there is, at each latitude of the ergosphere, one direction in which light stands still. The latitude θ gives the number 2√q cos θ, and those are exactly the values Ramanujan's bound allows ({{frequency_is_light}}, {{ray_for_each}}).</p>
+  <p class="lede"><b>A universe that turns round.</b> Give a flat universe of dust the term that spin adds in Einstein and Cartan’s theory. It shrinks, turns at a finite size, and grows again. Its whole history is one half turn of a circle, where the universe that freezes is a boost ({{rate_eq_hubble}}). With shear or without, it solves Einstein’s equations exactly, with that term as a fluid of negative density ({{sheared_einstein}}),
+  and the shear is paid for out of that term ({{shear_takes}}). Without shear its curvature never passes 9/Δ, Δ the size squared of the cell ({{metric_scalar}}, {{abs_scalar_le}}), and Turok’s condition for a free beginning holds at the turn exactly when there is no shear ({{sheared_free_iff}}). The term is put in, not derived.</p>
   <p class="lede"><b>A pentagon in four.</b> A regular pentagon can be cut into four congruent pieces, each in one connected part, kernel-checked ({{pentagon_four_connected}}).</p>
 </section>
 

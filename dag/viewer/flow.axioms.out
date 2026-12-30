@@ -23,7 +23,7 @@
 -- module Vendor/Whole/Dec26/HalfTurns/HalfTurns.lean d0972544c5bdf9f1
 -- module Vendor/Whole/Dec29/DimensionVelocity/Ramanujan.lean 1ade2e32f646ac6c
 -- module Vendor/Whole/Dec29/LehmerMahler/Salem.lean 8431e043f8ec2faa
--- module Vendor/Whole/Dec29/RicciMirror/RicciMirror.lean cfbad56a964cfd98
+-- module Vendor/Whole/Dec29/RicciMirror/RicciMirror.lean 5d37cafd9a830e6e
 -- module Vendor/Whole/Dec29/ThesisCh14/EveryLevel.lean ed38bafc8d14d012
 'RH.InversionPath.kerr_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalfTurns.dual_eq_conj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,6 +42,7 @@
 'RH.Thesis.RicciBrandt167.ricci_flow_gap_167' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh14.graph_rh_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RicciMirror.ricci_mirror_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciMirror.ricci_mirror_supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Thesis.RicciBrandt167.brandt167_annihilated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalphenFlow.aniso_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HalphenFlow.universe_life' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -58,4 +59,4 @@
 'RH.PrimePath.copies_merge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PrimePath.second_copy_not_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ellipticKernel_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 28496 MB, largest Lean process 10465 MB, 9 s compiling, done
+memguard: lowest available 22656 MB, largest Lean process 10381 MB, 7 s compiling, done

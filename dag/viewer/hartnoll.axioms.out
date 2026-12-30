@@ -1,6 +1,3 @@
--- module Vendor/Whole/Dec29/GLnGalois/SatoTate.lean 95b6009e671dbd48
--- module Vendor/Whole/Dec29/GLnWaves/Eigenform.lean 54d8d904b7b90616
--- module Vendor/Whole/Dec29/GLnWaves/Join.lean 1ea02478fabe47e0
 -- module Vendor/Whole/Dec14/FabricEntropy/FabricEntropy.lean 2d7c79bc92e5e550
 -- module Vendor/Whole/Dec14/HeckeAngleLaw/HeckeAngleLaw.lean 026d6fe8cbd8c369
 -- module Vendor/Whole/Dec14/PrimonAverage/PrimonAverage.lean ac3f275a4b14bd08
@@ -44,6 +41,8 @@
 -- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Return.lean e4f3ad62a6b34605
 -- module Vendor/Whole/Dec24/GravityLaw/Gowdy.lean 0db75c0bad564341
 -- module Vendor/Whole/Dec24/GravityLaw/Kasner/Epochs.lean 24635c8ce025600f
+-- module Vendor/Whole/Dec24/GravityLaw/ManyPoints/HeckeZero.lean 57767f9077346e3c
+-- module Vendor/Whole/Dec24/GravityLaw/ManyPoints/StateSymmetry.lean 90f7ade64c23363c
 -- module Vendor/Whole/Dec24/GravityLaw/Root/Complete.lean e53b2b695a16e160
 -- module Vendor/Whole/Dec24/GravityLaw/Root/LatticeFlow.lean 3323a8a28265cf13
 -- module Vendor/Whole/Dec24/GravityLaw/Root/Path.lean 1871d3d17fcf32a1
@@ -64,19 +63,29 @@
 -- module Vendor/Whole/Dec25/WaveEdge/Edge.lean bb01f77839744362
 -- module Vendor/Whole/Dec28/CollatzTable/CollatzTable.lean 806465d433865104
 -- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 7dccd3cdcfbe1f47
--- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 8c9acb9a9cf6b742
+-- module Vendor/Whole/Dec28/FreeBoundary/EpochsNotFree.lean 77790aaaf17ae9e1
 -- module Vendor/Whole/Dec28/VeiledTable/VeiledTable.lean 2d8d972599a03896
 -- module Vendor/Whole/Dec29/DedekindSum/Formula.lean 0bc77dacc93d43da
 -- module Vendor/Whole/Dec29/DedekindSum/Reciprocity.lean 5fbd9ec5317acaaa
 -- module Vendor/Whole/Dec29/EraKnot/EraKnot.lean 799acbe4d439ffda
 -- module Vendor/Whole/Dec29/EraKnot/LogDelta.lean 63e4fa9bf72df979
 -- module Vendor/Whole/Dec29/EraKnot/Words.lean 48597607cee36dd5
+-- module Vendor/Whole/Dec29/GLnGalois/SatoTate.lean 95b6009e671dbd48
+-- module Vendor/Whole/Dec29/GLnWaves/Eigenform.lean 54d8d904b7b90616
+-- module Vendor/Whole/Dec29/GLnWaves/Join.lean 1ea02478fabe47e0
 -- module Vendor/Whole/Dec29/GhysLink/Ghys.lean 0c068ca36e33e1f3
 -- module Vendor/Whole/Dec29/GhysLink/ShearLoop.lean 609358c84587bb04
 -- module Vendor/Whole/Dec29/GhysLink/View.lean b0fea5c9d54a0839
+-- module Vendor/Whole/Dec29/HeckeUnfolded/Flow.lean c47c17893fce5519
+-- module Vendor/Whole/Dec29/HeckeUnfolded/Operator.lean 9f0ce3dfdbacd0b2
 -- module Vendor/Whole/Nov07/KerrComplexTime.lean 456f52221b0cb2b8
 -- module Vendor/Whole/Nov16/LightCone.lean 74fbe499712694cc
 -- module Vendor/Whole/Nov17/YmGapNewer/LadderBridge.lean 6403bb9664d802a0
+'RH.GLnWaves.isEigenform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnWaves.completed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnWaves.ramanujan_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnWaves.waveZerosOnLine_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.satoTate_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.BianchiNine.walls_betaOf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.BianchiNine.reflect_curvWall' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.BianchiTwo.bounce_law' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -129,6 +138,13 @@
 'RH.CollatzTable.two_three_five_galois_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.ae3_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YangMillsTheta.ymRenorm_zero_iff_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.heckeAll_never_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.heckeOne_not_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeUnfolded.heckeU_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeUnfolded.norm_heckeU_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeUnfolded.exists_hecke_gowdyFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeUnfolded.hecke_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeUnfolded.heckeDiag_sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreeBoundary.epoch_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.orbitClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EraKnot.logD_T' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -215,9 +231,4 @@
 'RH.BilliardBound.whittaker_ode_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.gauss_kuzmin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'YangMills.LadderBridge.hyG_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 14009 MB, largest Lean process 5979 MB, 7 s compiling, done
-'RH.GLnWaves.isEigenform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.GLnWaves.ramanujan_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.GLnWaves.waveZerosOnLine_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.GLnGalois.satoTate_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.GLnWaves.completed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 19789 MB, largest Lean process 7662 MB, 5 s compiling, done

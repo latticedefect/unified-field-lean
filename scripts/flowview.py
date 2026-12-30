@@ -20,7 +20,7 @@ CITED = [
     (FO + 'rungM_copy_zero', ['rungM_copy_zero']), (FO + 'levelOne_funcEq', ['levelOne_funcEq']),
     ('Dec25/PenroseSky/Sky', ['ramanujan_iff_sky_turns']), ('Dec13/BoostRotation/BoostRotation', ['vacuum_eq']),
     (RB + 'ricci_flow_tendsto_167', ['ricci_flow_tendsto_167']), (RB + 'ricci_flow_gap_167', ['ricci_flow_gap_167']), ('Dec29/ThesisCh14/EveryLevel', ['graph_rh_every_level']),
-    ('Dec29/RicciMirror/RicciMirror', ['ricci_mirror_every_level']), (RB + 'brandt167_annihilated', ['brandt167_annihilated']),
+    ('Dec29/RicciMirror/RicciMirror', ['ricci_mirror_every_level', 'ricci_mirror_supplied']), (RB + 'brandt167_annihilated', ['brandt167_annihilated']),
     ('Dec25/HalphenFlow/ClosedUniverse', ['aniso_antitone']), ('Dec25/HalphenFlow/UniverseLife', ['universe_life']), ('Dec25/HalphenFlow/WholeLife', ['ricci_flow_whole_life']),
     ('Dec24/GravityLaw/BianchiNine', ['table_of_bianchiNine']), ('Dec24/GravityLaw/Root/Recollapse', ['every_vacuum_approaches']),
     ('Theorems/Thm_RH_TriangleFamily_klein_riemann_hurwitz', ['klein_riemann_hurwitz']),
@@ -106,7 +106,7 @@ BODY = N.STORY + r'''
   <p class="cap2">Blue is more than light’s share, red is less, grey is light. Click a place to begin there. The dotted arcs join the places that the network’s own flip trades.</p></div>
 <section class="story">
   <p>The network has a flip of its own. It trades place 4 with 6, and 7 with 8, and leaves the others alone. Begin with opposite amounts at the traded places, and they stay opposite until they are gone: the flow cannot tell a place from its image.</p>
-  <p>There is a second flow on these networks, one that changes the connections themselves and cuts the ones that are bent the most. For that one it is a theorem at every prime level from 5 on. Whatever it cuts, it cuts together with its mirror image ({{ricci_mirror_every_level}}).</p>
+  <p>There is a second flow on these networks, one that changes the connections themselves and cuts the ones that are bent the most. For that one it is a theorem at every prime level from 5 on. Whatever it cuts, it cuts together with its mirror image ({{ricci_mirror_every_level}}). And when one piece of what is left is larger than every other, the places it sheds are their own mirror image too ({{ricci_mirror_supplied}}).</p>
   <p>That second flow is the network’s version of a famous one. In 1982 Richard Hamilton let space itself flow, so that its curvature evens out as heat does, and twenty years later Grigori Perelman used his Ricci flow to settle Poincaré’s question about the sphere. Give it a closed universe that is alike at every point but has three unequal sides. The universe never gets less round
   ({{aniso_antitone}}), and it does not last. If it is curved like a ball at the start, more than like a saddle, it is gone before a time that you can read off that curvature ({{universe_life}}).</p>
 </section>

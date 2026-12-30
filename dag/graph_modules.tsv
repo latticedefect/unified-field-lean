@@ -9754,8 +9754,6 @@ Vendor.Whole.Dec29.DimensionVelocity.Rungs	890bfb39f1199f90461f5cd38505b135c3385
 Vendor.Whole.Dec29.DimensionVelocity.Shells	abfa1e7509ff7754f526e861e1abcfee66f8cdf2	25
 Vendor.Whole.Dec29.DimensionVelocity.Sixth	6f4a56c162d4ffd33f9b2230e05cff025cf94f9f	24
 Vendor.Whole.Dec29.DimensionVelocity.Spread	96579aeb26ea5285861cc98a19be32afc133eec2	22
-Vendor.Whole.Dec29.LehmerMahler.Family	bf34b516c95dfdd2768e16515c49f2354942443f	10
-Vendor.Whole.Dec29.LehmerMahler.Salem	04c7b0101e89eb6789508bdd3307b00a4406989d	46
 Vendor.Whole.Dec29.DiracHands.ClogHand	2d8fa3e038106f83257e0b3bfc2b01af916f6529	2
 Vendor.Whole.Dec29.DiracHands.HandBound	21d5929200bcf1fd889b80cac10df0f76483712b	13
 Vendor.Whole.Dec29.DiracHands.HandCarry	2ea7c0bfa625b0cacee7110ea13a4117464e9d67	8
@@ -9893,6 +9891,10 @@ Vendor.Whole.Dec29.GhysLink.Paths	076a1a1f9d90c629a8f5c221b1b4a7aef64a9610	29
 Vendor.Whole.Dec29.GhysLink.ShearLoop	53fdca5264c332f545102c3752047d63f1e9f4de	35
 Vendor.Whole.Dec29.GhysLink.Sphere	6f8e068f164c2881e08474a76433d45867c4fe5d	29
 Vendor.Whole.Dec29.GhysLink.View	608f0d373693e72824cfba58d18fe2fa0bf6717b	20
+Vendor.Whole.Dec29.HeckeUnfolded.Core	5b2fa8ff6de566756c831415d0c61b2245095e6e	15
+Vendor.Whole.Dec29.HeckeUnfolded.Cosets	c921ebf5e70116f260cfc9ee2f586c20cb277b41	13
+Vendor.Whole.Dec29.HeckeUnfolded.Flow	66d9a43e129a6d050e775be2be7da7d6fb811ff7	15
+Vendor.Whole.Dec29.HeckeUnfolded.Operator	a0760f6846a1872d236ff8d90acfe28cc8745ea0	34
 Vendor.Whole.Dec29.HurwitzP2.Cosets	648e2903dcd57d787f182aa1bfa62eb620804f6d	17
 Vendor.Whole.Dec29.HurwitzP2.Lattices	fde91cfa24ea5936482030e7cb065ea0f6da9648	6
 Vendor.Whole.Dec29.HurwitzP2.Reduction	4e6647e746cd9bc83a2aa68f61ca20bbe64535a8	27
@@ -9911,6 +9913,8 @@ Vendor.Whole.Dec29.KleinCount.JacobiSum	819f2e5f9d84554b81479918bd4f801d26191a99
 Vendor.Whole.Dec29.KleinCount.ModSeven	1b957581c628376710f56dfadec3cdb9b9b518e9	6
 Vendor.Whole.Dec29.KleinCount.ThreeE	0882b0ac86f190a432f1de817b19917af1ba2539	2
 Vendor.Whole.Dec29.KleinCount.Unique	ead02baf3c05d2352f0140f57be3c36690023cd2	5
+Vendor.Whole.Dec29.LehmerMahler.Family	bf34b516c95dfdd2768e16515c49f2354942443f	10
+Vendor.Whole.Dec29.LehmerMahler.Salem	04c7b0101e89eb6789508bdd3307b00a4406989d	46
 Vendor.Whole.Dec29.LightMass.LightMass	7e37bb0f9198b74517b34d647934baa365466caa	10
 Vendor.Whole.Dec29.LoefflerSU3.Statement	a24a580b3e37b4d90ebd23424df89b1c262b0146	3
 Vendor.Whole.Dec29.LoefflerSU3.Wilson	dbc644df84d87cec57f0a1f11922f64f18d6f515	14
@@ -9956,6 +9960,7 @@ Vendor.Whole.Dec29.RHPhysics.HeckeLattice	e37eed3472f07769476db490d6a4254222528e
 Vendor.Whole.Dec29.RHPhysics.RHPhysics	81cd91359696a61ac05f4203f42d1cb8bde7408b	16
 Vendor.Whole.Dec29.RamanujanTau.Comparison	d5d8e1f6464f0bae69e12fc730923afb4bc9c1cc	6
 Vendor.Whole.Dec29.RamanujanTau.Deligne	b64f4718003d62077986211ddbccf85c8e041710	8
+Vendor.Whole.Dec29.RicciMirror.RicciMirror	3bc47a398d748992fcda6543929fc42bd4321f5a	30
 Vendor.Whole.Dec29.SU3Floor.Centre	8336143ef7fb82a1327991a81231a2ea599b2889	45
 Vendor.Whole.Dec29.SU3Floor.Floor	31729c41b10558fe581c57cc4807707e8bb4a9e5	11
 Vendor.Whole.Dec29.SU3Floor.Odd	02c495254d118cfff7714f75456831b7ec8f5ff4	23
@@ -10048,6 +10053,8 @@ Vendor.Whole.Dec29.ThroatNodes.ThroatGap	d08e9355f54d3ffba9a3bbf64a3836af2b8a518
 Vendor.Whole.Dec29.ThroatNodes.ThroatLadder	83bf164f6e859e1ae7bd997d259216e862eb5b85	29
 Vendor.Whole.Dec29.ThroatNodes.ThroatNodes	21ca70265b72c961149cc3f30f23279f98936439	29
 Vendor.Whole.Dec29.ThroatNodes.ThroatResidues	13f310c897ee51a62fde4152aa021af7d76ecb88	15
+Vendor.Whole.Dec29.TorsionBounce.Metric	e94da3407eb82a5502ce36f5c075144023f179b3	22
+Vendor.Whole.Dec29.TorsionBounce.TorsionBounce	4def32f202576af4666a535eea23d2f63a71f201	24
 Vendor.Whole.Dec29.TowerShape.ClassIdentity	945fe19646e8cf29b3eb113349dad9eeec9a0d51	28
 Vendor.Whole.Dec29.TowerShape.Corollaries	45a83e1a814de20468c5234efb271c6e1881d901	4
 Vendor.Whole.Dec29.TowerShape.CurveSide	066dc2302d308e7c716ac0bc3893fbdc26c028bf	5

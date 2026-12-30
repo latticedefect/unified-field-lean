@@ -34,6 +34,8 @@ CITED = [('Dec29/GLnWaves/Eigenform', ['isEigenform']), ('Dec29/GLnWaves/Join', 
          ('Dec28/CollatzTable/TwoThreeFive', ['table_is_half_modular', 'two_three_hyperbolic_iff', 'spherical_primes_unique', 'icosahedral_orbifold_order', 'herschfeld_five', 'gap_five_no_cycle', 'nontrivial_cycle_gap_ge_seven',
                                               'two_three_five_cell_and_klein', 'two_three_five_galois_bridge']),
                            ('Dec22/HartnollAdelic/AE3Walls', ['ae3_walls']), ('Dec22/HartnollAdelic/ScatteringJoin', ['ymRenorm_zero_iff_resonance']),
+         ('Dec24/GravityLaw/ManyPoints/HeckeZero', ['heckeAll_never_commutes']), ('Dec24/GravityLaw/ManyPoints/StateSymmetry', ['heckeOne_not_commutes']),
+         ('Dec29/HeckeUnfolded/Operator', ['heckeU_commutes', 'norm_heckeU_le']), ('Dec29/HeckeUnfolded/Flow', ['exists_hecke_gowdyFlow', 'hecke_conserved', 'heckeDiag_sampled']),
          ('Dec28/FreeBoundary/EpochsNotFree', ['epoch_not_free']), ('Dec24/GravityLaw/ClassicalLimit/OrbitClasses', ['orbitClasses']),
          ('Dec29/EraKnot/LogDelta', ['logD_T', 'logD_R']), ('Dec29/EraKnot/Words', ['turns_Pm']), ('Dec29/EraKnot/EraKnot', ['era_knot', 'two_eras', 'odd_cycle', 'trefoil', 'off_trefoil']),
          ('Dec29/GhysLink/View', ['I_view']), ('Dec29/GhysLink/ShearLoop', ['ring_link', 'F_shear']), ('Dec29/GhysLink/Ghys', ['links_Pm', 'ghys', 'turns_eq_linking']),
@@ -175,7 +177,11 @@ __STORY__
   <p class="lede">All of this is one theorem, Root I of the proof path: 45 clauses, each a theorem of the tree, from Kasner's solutions and the bounce through the table, the waves, their L-functions and
   the unitary evolution to N coupled points that decouple at the singularity ({{RootI}}). Here are the 45, read from the statement in its own groups, each linked to its theorem:</p>
   <div class="card rootmap">__ROOTMAP__</div>
-  <p class="lede">What would complete it, and where each piece goes: Ramanujan–Petersson and the zeros on the centre line extend the L-functions; Lindenstrauss's limit, with no-escape (proved), extends the
+  <p class="lede"><b>Many places at once</b> (29 December, after the 45). Put a table at each of N places round a circle, N at least 2, and let neighbours pull on each other by the distance between them. Fold each point back into its own table, and the
+  Hecke operator that moves every point by the same map commutes with the energy at no strength of the pull ({{heckeAll_never_commutes}}); the one that moves a single point is broken by any pull at all ({{heckeOne_not_commutes}}).
+  Fold the whole circle back together, by one common map, and the operator that moves every point commutes with the energy at every strength of the pull ({{heckeU_commutes}}). It commutes with a unitary evolution of the quantised
+  wave map too ({{exists_hecke_gowdyFlow}}), so its mean never changes along it ({{hecke_conserved}}). Read on a space-time at those places, it is the sum over the p + 1 covers of degree p ({{heckeDiag_sampled}}).</p>
+  <p class="lede">What would complete Root I, and where each piece goes: Ramanujan–Petersson and the zeros on the centre line extend the L-functions; Lindenstrauss's limit, with no-escape (proved), extends the
   classical billiard to quantum unique ergodicity; the continuum core extends the many points. Three inputs that were open on 24 December are proved: no escape, the edge of the strip, and the symmetric
   square entire.</p>
   <p class="not">Four inputs stay open in the tree: Ramanujan–Petersson for the waves, the zeros of their L-functions on the centre line, Lindenstrauss's limit of the densities (the classical limit), and the continuum
@@ -272,7 +278,8 @@ __STORY__
     Lindenstrauss's theorem that the densities tend to the area, which with Soundararajan's no-escape (proved) gives quantum unique ergodicity. The fourth is the continuum of points, below. And no single
     statement in the shape of OpenAI's JointExistence is written for the 45 clauses to prove.</li>
     <li><b>Past one point.</b> N coupled points have a unitary evolution that decouples at the singularity, for every finite N. The linear Gowdy lattice has no signal outside the light cone of the
-    Gowdy metric in the limit, uniformly in the number of points ({{linear_causal}}); that signals reach the edge of that cone is not proved. The continuum of points and the whole metric, Root II, are open.</li>
+    Gowdy metric in the limit, uniformly in the number of points ({{linear_causal}}); that signals reach the edge of that cone is not proved. The Hecke operators of the whole circle are symmetries at every finite N ({{heckeU_commutes}}), but the only bound on them there is p + 1 ({{norm_heckeU_le}}), and their joint spectrum with the energy is not known.
+    The continuum of points and the whole metric, Root II, are open.</li>
     <li><b>From the waves to the primon gas.</b> Hartnoll and Yang's gas is built from the waves; the tree's gas is a theta function on the same axis and an average over one prime. For σ &gt; 1, and under Ramanujan's bound, a wave's L-function is a product over the primes of the tree's charged gas (<span class="mono">wave_functional</span>, <span class="mono">density_pairZ</span>); no theorem joins it to the theta-function gas or to the average.</li>
     <li><b>Nature.</b> That the universe is mirror-symmetric in time, or that its beginning is this billiard, is not claimed. Turok's free boundary and the billiard disagree on the approach to the bang, and that they do is a theorem: every epoch of the billiard violates the free boundary condition
     ({{epoch_not_free}}); but

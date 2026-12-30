@@ -31,6 +31,8 @@
 -- module Vendor/Whole/Dec29/GLnWaves/Join.lean 1ea02478fabe47e0
 -- module Vendor/Whole/Dec29/GapStrip/Time.lean 542f803ec7b07c30
 -- module Vendor/Whole/Dec29/GhysLink/Ghys.lean 0c068ca36e33e1f3
+-- module Vendor/Whole/Dec29/HeckeUnfolded/Flow.lean c47c17893fce5519
+-- module Vendor/Whole/Dec29/HeckeUnfolded/Operator.lean 9f0ce3dfdbacd0b2
 -- module Vendor/Whole/Dec29/JacobiThroat/JacobiThroat.lean 3861faeedcea4239
 -- module Vendor/Whole/Dec29/KerrClog/KerrClog.lean db302b829623d478
 -- module Vendor/Whole/Dec29/KerrPhase/KerrPhase.lean 80a1688a2b1abad4
@@ -45,6 +47,7 @@
 -- module Vendor/Whole/Dec29/PentagonFour/ConnectedCut.lean 6f1b5e7192b62de2
 -- module Vendor/Whole/Dec29/RHPhysics/BrandtFrobenius.lean 84788aa3b14a8d32
 -- module Vendor/Whole/Dec29/RHPhysics/BrandtHecke.lean 4118575b6b1e5ca4
+-- module Vendor/Whole/Dec29/RicciMirror/RicciMirror.lean 5d37cafd9a830e6e
 -- module Vendor/Whole/Dec29/SU3Floor/Centre.lean afd34b4f01836576
 -- module Vendor/Whole/Dec29/SU3Floor/Floor.lean e59d71182a1bdf4d
 -- module Vendor/Whole/Dec29/SU3Floor/Odd.lean 42e3db15de63dfed
@@ -56,6 +59,8 @@
 -- module Vendor/Whole/Dec29/ThroatLattice/ThroatE8Theta.lean 8a4bea19bb7abd5a
 -- module Vendor/Whole/Dec29/ThroatNodes/ConwayLeech.lean 325717c7ab051fa2
 -- module Vendor/Whole/Dec29/ThroatNodes/ThroatGap.lean b1039ffe8d69a04b
+-- module Vendor/Whole/Dec29/TorsionBounce/Metric.lean f8b6a6d5a2b28390
+-- module Vendor/Whole/Dec29/TorsionBounce/TorsionBounce.lean d35e3e1fbb56d412
 -- module Vendor/Whole/Dec29/TowerShape/Proved.lean 7c1bf15cf9257505
 -- module Vendor/Whole/Dec29/TrappedLight/TrappedWave.lean a09de6c5557fac1b
 -- module Vendor/Whole/Dec29/TwistedTorus/Gap.lean 17ae4d4c28c62116
@@ -89,6 +94,16 @@
 'RH.KerrPhase.complex_surface_gravity_rap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TrappedLight.frequency_is_light' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TrappedLight.ray_for_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeUnfolded.heckeU_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeUnfolded.heckeDiag_sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionBounce.sheared_einstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionBounce.metric_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionBounce.abs_scalar_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionBounce.shear_takes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionBounce.rate_eq_hubble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TorsionBounce.sheared_free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciMirror.shed_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciMirror.ricci_mirror_supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TowerShape.towerLefschetz' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.EichlerSelbergLevel.tau_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DeuringCount.deuringCount_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -140,7 +155,7 @@
 'RH.SpinSlip.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinSlip.running_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinSlip.no_value_follows' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 17690 MB, largest Lean process 6547 MB, 7 s compiling, done
+memguard: lowest available 22733 MB, largest Lean process 10422 MB, 9 s compiling, done
 -- module Vendor/Whole/Dec29/RamanujanTau/Deligne.lean a8c0446351a8c0e1
 -- module Vendor/Whole/Dec29/WeilModel/WeilModel.lean 884df2c626f5b919
 -- module Vendor/Whole/Dec29/WeilRH/WeilRH.lean 926be317c9675612
