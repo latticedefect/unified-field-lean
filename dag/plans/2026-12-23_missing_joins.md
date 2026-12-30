@@ -13796,3 +13796,26 @@ Tom: "Prove the unitary squares series is ζ(s)ζ(s−2)/ζ(2s−2)". Lean: `Ven
 **What it teaches.** `σ₂ = ζ ⋆ id²` counts every divisor of `n` by its square; dividing by `ζ(2s − 2)` removes, prime by prime, the divisors that share a prime with their cofactor, and what is left is the unitary part. The prime-power identity is the same one that counts the inert primes of `ℤ[φ]` (`1 + p² + ⋯ + p^{2i}` from even and odd steps), so the unitary squares and the inert factor are one computation. With it the icosian counts at the rational norms have a Dirichlet series that is a ratio of `ζ` at `s`, `s − 1`, `s − 2`, `2s − 2` and of `L(·, χ₅)` at `s − 1`: no other function enters, and every one of them has its zeros on the line in the tree (`RH.riemann_hypothesis`, `RH.Golden.goldenRH`). The series converges exactly from `Re s > 3`, set by `ζ(s − 2)`.
 
 **Triviality.** `q_usq_eq` is proved prime by prime from the inert identity, not from the target; the three `L`-series (`ζ(2s − 2)` by reindexing, `ζ(s) ζ(s − 2)` by convolution, the unitary squares) are Mathlib's `LSeries` and `riemannZeta`.
+
+## 475. Why the hands stay: a flow puts weights on bonds, and no weights turn the hands of the electron's hop, 2026-12-30
+
+Tom: "Why the hands stay: Try to prove the motion must keep the old hands, instead of putting it in". Lean: `Vendor/Whole/Dec30/ThesisDirac/HandsStay.lean` (`RH.ThesisDirac`); the folder has now `#print axioms` on 308 theorems (`Axioms.lean`), standard, no `sorry`, `lake build`. An independent reader attacked the file twice: no theorem failed; the first reading showed that the first version only restated the premise, and pointed to `links_keep_hands`, on which the file was rebuilt; the second corrected the prose and led to `lattice_gap`, which has been checked in numpy and not read again. The page: `thesis10.html#stay`.
+
+**What was there**, used by name: `linkHop`, `links_keep_hands`, `g5_time` (`FccLinks.lean`, join 448); `gold_eq`, `gold_alpha` (join 444); `ricci_mass`, `flow_mass` (join 467); `RH.RicciMirror.weight`; `YangMills.brandt167_three`; `RH.OneRule.two_and_three` (`B₃ = −1 − B₂` on the plane).
+
+**In Lean.**
+- **`massFor_spec`**, **`energies_for`**, **`massFor_zero_iff`**: for any pair of hands `M`, a reflection of the plane, the mass of a step is the part of it that anticommutes with `M`; it is half the gap, and zero exactly when the step commutes with `M`.
+- **`step_gold`**, **`weights_keep_hands`**: one hop between neighbouring cells of the face-centred lattice is `Z` times the spin along the way; for any weights on the bonds between the cells, not all zero, the massless hop without Wilson's term keeps the pairs `Z` and `−Z` and no others.
+- **`hands_stay`**: so one step `h` of the Ricci flow in the network gives every pair of hands that the weighted hop keeps the mass `2h/(3√5)`. **`lattice_gap`**, `cell_after_flow`: on the whole lattice, for any weights, `H² = H₀² + m²` with `H` less its constant part.
+- **`following_costs`**, `followed`, **`right_angle`**, `at_right_angle`: with the lower level of each spin filled the energy is highest when the hands of motion and step agree and lowest at a right angle.
+- **`curvature3_46`** `= ½`, **`curvature3_47`** `= 0`, `flowed3_plane`, **`flows_disagree`**, **`agree_iff`**: the flow of the step at 3 turns its hands by another angle than those at 2, except for the sizes `h` and `k = 4h/(3 + h)`.
+
+**What it teaches.** Hands are in Dirac's matrices and not in the strength of a bond. A weight inside a cell is an entry of the step and turns its hands; a weight between cells changes how strongly the electron hops and nothing about its hands. The mass from curvature is the difference of the two. It is not the energy that holds the hands: hands free to turn would go to a right angle.
+
+**What is left of the question, and it decides.** `γ⁵` is matched to `Z` once, before the flow, and is not matched again when the hands of the step have turned. Nothing proved here forbids a second match, and with one there would be no mass. Also put in: that the network sits inside every cell; that the hop has no Wilson term; that a flow gives a bond a number and no phase (`link_turns`).
+
+**A first try that failed.** That the motion commutes with the step at 3 was to replace the premise; it is the same premise, since the step at 3 is `−1 − B₂` on the plane.
+
+**Triviality.** One half of `weights_keep_hands` is `links_keep_hands`; the other is that one hop determines the pair. `agree_iff` is a commutator, `following_costs` the triangle inequality.
+
+**Checked outside Lean** (numpy): `lattice_gap` on a torus with random symmetric weights. The turn at the start of the flow for every prime up to 97, from the tree's tables: `−4/15` at 2, `−1/5` at 3, none at 7, `+3/20` at 19, `+26/75` at 29. Followed on, the hands at 2, 3, 7, 13 and 17 come to one pair, those of `middle_gone`.
