@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec30.HermiteJoin.Throat
 import Vendor.Whole.Dec30.HermiteJoin.E8Unique
+import Vendor.Whole.Dec30.HermiteJoin.MellinBridge
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/HermiteJoin/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -68,3 +69,17 @@ import Vendor.Whole.Dec30.HermiteJoin.E8Unique
 #print axioms RH.HermiteJoin.twin_extremal_four
 #print axioms RH.HermiteJoin.e8_coldest
 #print axioms RH.HermiteJoin.e8_coldest_iff
+#print axioms RH.HermiteJoin.e8Equiv_coe
+#print axioms RH.HermiteJoin.norm_e8Equiv_sq
+#print axioms RH.HermiteJoin.twinZ_e8_eq_thetaE8
+#print axioms RH.HermiteJoin.twinZ_e8_sub_one
+#print axioms RH.HermiteJoin.twinZ_e8_crossing
+#print axioms RH.HermiteJoin.thetaSeries8_I_mul
+#print axioms RH.HermiteJoin.thetaSeriesUHP8_eq_E4
+#print axioms RH.HermiteJoin.twinZ_e8_eq_E4
+#print axioms RH.HermiteJoin.e8_spectrum
+#print axioms RH.HermiteJoin.twinZ_e8_sub_one_thetaP
+#print axioms RH.HermiteJoin.twinZ_e8_hasMellin_sqrt
+#print axioms RH.HermiteJoin.twinZ_e8_hasMellin
+#print axioms RH.HermiteJoin.twinZ_e8_mellin_rung
+#print axioms RH.HermiteJoin.twinZ_e8_mellin_zeta

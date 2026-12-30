@@ -140,7 +140,9 @@ problem, read with the spectrum a charge lattice, a theory with four or twelve `
 `Δ ≤ 2`, and at `c = 12` only a charge lattice isometric to Leech is at the bound (`twin_gap_four`, `twin_extremal_twelve`); on the throat, which is the same Gaussian sum, the Leech throat is the unique
 minimum over the lattices of covolume 1 at large dilation (`latThroat_eq_twinZ`, `leech_throat_cold_iff`). In `ℝ⁸` too the bound is reached by `E8` alone, up to isometry (`e8_extremal_iff`): at the optimum the
 magic function vanishes on every lattice vector, past `√2` it vanishes only at even squared lengths, so the lattice is even,
-and Mordell's theorem makes it `E8`.
+and Mordell's theorem makes it `E8`. The free-boson theory on `E8` is solved: its partition function is `E₄(iβ)` with `240 σ₃(n)` states at
+`Δ = n`, and its Mellin transform in the temperature is the ladder's rung 8, `ζ(w) ζ(w − 3)` (`RH.HermiteJoin.twinZ_e8_eq_E4`,
+`e8_spectrum`, `twinZ_e8_mellin_zeta`, through the tree's `RH.E8Absorption` bridge).
 
 ## Hecke's theorem at every rank
 

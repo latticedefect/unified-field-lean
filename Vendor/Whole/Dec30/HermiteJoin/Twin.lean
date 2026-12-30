@@ -39,7 +39,7 @@ gap needs.
 Euclidean form with covolume 1, which is all the gap bound uses. An isometry class for the Euclidean form (`O(2c)`) is coarser than
 a point of the Narain moduli space (`O(c, c)/O(c) × O(c)`), so "isometric to Leech" does not fix one theory. The tree's
 `RH.Bootstrap.Paper` (`Vendor/Whole/Nov16/ModularBootstrap/Paper.lean`, the Virasoro problem) is not wired to this module. The equality case at `c = 4` is in `E8Unique.lean`
-(`twin_extremal_four`). The crossing equation is proved for Leech, not for `E8`.
+(`twin_extremal_four`). The crossing equation for `E8` is in `MellinBridge.lean` (`twinZ_e8_crossing`).
 -/
 
 set_option autoImplicit false
