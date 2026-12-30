@@ -24,6 +24,7 @@ Drawn on the site: [Quantum gravity: Root I and Root II, in 3D](https://latticed
 - [Hysteresis: the spectral gap is the width of the loop](#hysteresis-the-spectral-gap-is-the-width-of-the-loop)
 - [Bose condensation sits on the edges of the band](#bose-condensation-sits-on-the-edges-of-the-band)
 - [The light cone of a prime](#the-light-cone-of-a-prime)
+- [Trapped light, and the ergosphere of a prime](#trapped-light-and-the-ergosphere-of-a-prime)
 - [Mass is the turning of the charged part round the Higgs value](#mass-is-the-turning-of-the-charged-part-round-the-higgs-value)
 - [Entropy](#entropy)
 - [The Ricci flow of a closed universe is Einstein's equations in imaginary time, and its universes are modular](#the-ricci-flow-of-a-closed-universe-is-einsteins-equations-in-imaginary-time-and-its-universes-are-modular)
@@ -294,6 +295,19 @@ and the winding mode of the gauge theory on `S³` condenses at the photon rung (
 with no boost (`RH.LightCone.re_half_iff_confined`). Inside the cone the sum of a wave over the covers of a universe
 grows no faster than the wave decays (`RH.PrimeLayer.cone_iff_balanced`). The zeta function is its first layer times
 deeper layers that are analytic down to the critical line (`zeta_layers`, `deepSum_differentiable`).
+
+## Trapped light, and the ergosphere of a prime
+
+On the ergosurface of a spinning hole the direction of standing still is light (`RH.QueensKerr.kerr_dt_ergo`). On the hole of the step at `q` each latitude `θ` of it
+has the Hecke value `2√q cos θ`, and the values within Ramanujan's bound are exactly these: a Hecke frequency is a bit of light that stands still on the prime's
+ergosphere (`RH.TrappedLight.frequency_is_light`, `ray_for_each`).
+
+A bundle of light whose width goes as `y^σ` is focused by `2σ(1 − σ)/y²`, and its width is an eigenfunction of the Laplacian of the modular table and of the Hecke
+operator at every prime (`beam_is_wave`, `power_hecke`). Light that nothing focuses has the vacuum's value `p + 1` (`free_is_vacuum`); light that is focused and gets
+away is in the band `2√p < λ < p + 1` (`between`); light that is focused past an edge is trapped, has `Re σ = ½`, and stands on the ergosphere of `p` at the latitude
+`γ log p` (`trapped_iff`, `beam_latitude`). Every odd Hecke wave is trapped light, each of its Fourier coefficients a bundle that is focused below one height and spreads
+above it (`wave_trapped`, `coefficient_is_beam`, `coefficient_edge`). Its frequencies are never those of one beam (`no_single_ray`); that each is a ray on its prime's
+ergosphere is Ramanujan and Petersson's conjecture (`rp_iff_rays`), which is open for these waves. Lean: [TrappedLight](../../Vendor/Whole/Dec29/TrappedLight/).
 
 ## Mass is the turning of the charged part round the Higgs value
 

@@ -16125,3 +16125,5 @@ import Vendor.Whole.Dec29.SpinSlip.AllSeas
 import Vendor.Whole.Dec29.SpinSlip.MassTip
 import Vendor.Whole.Dec29.SpinSlip.MassAeon
 import Vendor.Whole.Dec29.SpinSlip.Axioms
+import Vendor.Whole.Dec29.TrappedLight.TrappedWave
+import Vendor.Whole.Dec29.TrappedLight.Axioms

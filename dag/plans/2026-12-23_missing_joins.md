@@ -12235,3 +12235,24 @@ applies. (iii) The Galois stability of the spectrum of `T_ℓ` on `S₂(Γ₀(p)
 
 **Triviality.** `brandt_hecke_flt` re-uses the toric step of the tree's chain with a new polynomial; its content is FLT's two theorems.
 `galois_conjugate_of_minpoly_root` is a general fact of linear algebra, proved here.
+
+## 400. A Hecke frequency is light that stands still on the prime's ergosphere: trapped light and the Hecke waves, 2026-12-29
+
+Tom: "Trapped light", "Join trapped light on Re = ½ to the tree's Hecke waves"; "the heck frequencies tree's are rays or bit of light on the ergospheres". Lean: `Vendor/Whole/Dec29/TrappedLight/TrappedWave.lean`, `RH.TrappedLight`, 19 theorems, standard axioms. It goes on from join 397 and has no `α` in it.
+
+**What was there**, used by name. `RH.SpinSlip.beam_opens`, `trapped_on_line`, `caught`. `RH.BilliardBound.HeckeWave` with `half`, `lam_real`, `no_eisenstein`, `coef_whittaker`, `heckeOp`. `ErgoHecke` ("A Hecke value is a latitude") and `RH.QueensKerr.kerr_dt_ergo` (on the ergosurface `∂_t` is null). `RH.LightCone.re_half_iff_confined`, `rest_frame`. `RH.GravityLaw.WaveRamanujan.RamanujanPetersson`. The first two and the last three had not been put together.
+
+**In Lean.**
+- **`frequency_is_light`**, **`ray_for_each`**: on the hole of the step at `q`, mass `(q + 1)/4` and spin `√q/2`, the direction of standing still at the latitude `θ` of the ergosurface is a ray of light. The Hecke value of the latitude is `2√q cos θ`. Every real value within Ramanujan's bound is one of these, and no other.
+- **`beam_is_wave`**, **`power_hecke`**, **`beam_hecke`**: with the length along the ray as the height over the table, the width `y^σ` of a bundle is an eigenfunction of the Laplacian (half its focusing) and of the Hecke operator at every prime (`p^σ + p^(1−σ)`; for trapped light `2√p cos(γ log p)`).
+- **`trapped_iff`**, **`free_is_vacuum`**, **`between`**: light that nothing focuses has the vacuum's `p + 1`; focused light that gets away is in the band `2√p < λ < p + 1`; trapped light is within Ramanujan's bound.
+- **`latitude`**, **`beam_latitude`**: one formula, `2√p cosh((σ − ½) log p)`. A trapped beam stands at the latitude `γ log p` on the ergosphere of `p`.
+- **`wave_trapped`**, **`coefficient_is_beam`**, **`coefficient_edge`**: every odd Hecke wave is trapped light. Its `n`-th Fourier coefficient is a bundle with `a″ = −((¼ + γ²)/y² − (2πn)²) a`, focused below the height `√(¼ + γ²)/(2π|n|)` and spreading above it.
+- **`rp_iff_rays`**, **`no_single_ray`**: Ramanujan and Petersson's conjecture is that the wave's frequency at each prime is a ray on that prime's ergosphere; and the rays are never `γ log p` for one `γ`.
+- `rh_iff_zeros_trapped`: the zeros of `ζ` are trapped light, which is the theorem `RH.riemann_hypothesis`.
+
+**What it teaches.** The edge of focusing, Ramanujan's bound and the place where a latitude on the ergosphere becomes real are one edge. A beam from far away keeps one clock at all primes. A wave of the table is trapped at the infinite place, which is proved, and has at each prime a latitude of its own. What ties those latitudes together is open.
+
+**Triviality.** `trapped_iff`, `rh_iff_zeros_trapped` and `rp_iff_rays` are restatements and no progress on the bounds. The content is that Raychaudhuri's equation, the equation of a wave's Fourier coefficient and the latitude of Kerr's ergosurface carry the same numbers, each with the tree's own definition.
+
+**What is not here.** `∂_t` on the ergosurface is a direction of light; only at the poles is it a path of light. No field on the hole is made from a wave. The zeros of `√y K_{iγ}(2πn y)` near the real axis.

@@ -7529,3 +7529,11 @@ supersingular lattice (`brandt_hecke_every_level`): FLT carries every Hecke rela
 carries it from `J₀(p)` to the Brandt module. So every cusp eigenvalue of the Brandt step is a Galois conjugate of a weight-two Hecke
 eigenvalue (`brandt_galois_every_level`): Jacquet–Langlands one way, without a trace formula. Left: the common eigenform read as gln's
 `IsEigenform`, then the global lift applies.
+
+### 10.379 The 29th: Hecke's frequencies are light on the ergospheres
+
+Tom: "Join trapped light on Re = ½ to the tree's Hecke waves"; "the heck frequencies tree's are rays or bit of light on the ergospheres". Join 400, `RH.TrappedLight`, 19 theorems, standard axioms. On the ergosurface of a spinning hole to stand still is to be light. On the hole of a prime each latitude has a Hecke value, `2√q cos θ`. So a Hecke frequency is a bit of light that stands still on that prime's ergosphere, and every value within Ramanujan's bound is one (`frequency_is_light`, `ray_for_each`).
+
+Put beside it the bundle of light of 10.376. Its width is a wave: an eigenfunction of the Laplacian and of every Hecke operator (`beam_is_wave`, `beam_hecke`). Free light has the vacuum's `p + 1`. Light that is focused and gets away is in the band. Trapped light is within Ramanujan's bound at every prime, and stands on the ergosphere of `p` at the latitude `γ log p` (`beam_latitude`).
+
+**What it says.** Every Hecke wave of the table is trapped light, and each of its Fourier coefficients is a bundle of light with its own height where it stops being focused (`wave_trapped`, `coefficient_is_beam`). But it is not one beam: no one clock `γ log p` gives its latitudes (`no_single_ray`). Ramanujan and Petersson's conjecture is that at every prime there is a latitude at all (`rp_iff_rays`).
