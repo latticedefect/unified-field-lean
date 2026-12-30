@@ -950,6 +950,10 @@ Can the flow turn the chiralities of the motion as well? Not by weights: whateve
 without Wilson's term keeps the old pair and no other (`weights_keep_hands`), and the mass is a gap on the whole lattice, `H² = H₀² + m²` (`lattice_gap`). What stays put in
 is that `γ⁵` is matched to the golden `Z` before the flow and not again after it; a second match would take the mass away.
 
+In one statement (`curvature_gap`): put the network at 167 in every site of a finite lattice, let each make one step `h` of its own Ricci flow, and let the golden plane hop by
+Dirac's hop with any weights that are the same both ways. No energy on that plane is nearer to `−½ + h/6` than `2h/(3√5)`, and on four sites round two waves lie exactly that
+far (`curvature_gap_reached`). The gap lies at the momentum `(5 + h)/(2√5)` and not at rest.
+
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
 ## Classical theorems first proved in Lean here
