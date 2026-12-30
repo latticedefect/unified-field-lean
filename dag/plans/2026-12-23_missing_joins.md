@@ -12750,7 +12750,7 @@ Tom: "Carry it over". Lean: `Vendor/Whole/Dec29/DiracHands/HandCarry.lean`, `RH.
   long faces turn by at least `(2 − √(8ε)) L²` in all, `2 − √(8ε)` for each of the `L²` short sheets.
 
 **What it is not.** Sheet by sheet the error stays `L² √(8ε)`: the statement for the cheapest clog is on average over the places, not at each
-one. Whether the cheapest clog's short rings are free is not decided; `cheapest_free_ring` says what a free ring costs.
+one. Whether the cheapest clog's short rings are free: computed in §419, not at any side from `1` to `5`, freeing like `1/L`; `cheapest_free_ring` says what a free ring costs.
 
 **What it teaches.** The flip that leaves the short ring goes into the long plane, and for the cheapest clog this is now a statement about the
 clog itself on the twisted torus: the hand it settles into (§415) is the one the hand-over uses, because the way that matches a face of the short
@@ -12779,3 +12779,34 @@ Tom: "Kuznetsov peak heights", "Compute Kuznetsov's prediction peak by peak and 
 **Not shown.** The `χ²` is well below the number of bins: the error bars treat the waves as independent draws, which overstates the scatter of a family average. Left out: the Eisenstein term (it oscillates like `cos(t log p)` and averages out over a bin's waves) and the parity-common means of `λ(n²)` in the reweighting's denominator (the data's parity-common mean of `λ(p)` is `0.0013 ± 0.0016`).
 
 **Open.** The same for the two-prime link of joins 410 and 412, from Kuznetsov with `m = p`, `n = q` (conductor dropping at `±t` is the reading to test); a theorem in Lean.
+
+## 419. The cheapest clog's short rings are not free at any side computed; they free up as the block grows, 2026-12-29
+
+Tom: "prove the cheapest clog's short rings are free". Computed, floating point, not Lean: `compute/clog_rings.py` (the slope of
+`compute/crossed_flux.py` from random starts, on `(ℤ/L)⁴` with two crossed units). The ring is the commutator of the two lines round a sheet,
+read at every place: `−1` at rest (`RH.ThickClog.wall_ring`), `+1` free (`RH.HandJoin.free_ring_long`, `cheapest_free_ring`).
+
+| side | cheapest action found | steady crossed flux (abelian, every ring free) | rings, one plane (Re) | rings, the other plane | mean `|ring − 1|²` |
+|---|---|---|---|---|---|
+| 1 | `2.0000` | `4` | `+1` (free) | `−1` (at rest) | `0`, `4` |
+| 2 | `7.8409` | `9.3726` | `+1` | `−0.9857` | `0`, `3.97` |
+| 3 | `9.6608` | `9.7698` | mean `+0.741`, from `+0.43` to `+1` | the same | `0.517` |
+| 4 | `9.7986` | `9.8379` | mean `+0.84`, from `+0.59` to `+1` | the same | `0.31` to `0.32` |
+| 5 | `9.8394` | `9.8566` | mean `+0.89`, from `+0.71` to `+1` | the same | `0.20` to `0.22` |
+
+The action is `4 ×` the price; `π² = 9.8696`.
+
+**What it says.** The statement asked for is false at every side computed. At sides `1` and `2` the cheapest clog eats the twist of one plane with
+lines that anticommute there (its rings at rest) and frees the rings of the other, in either plane: at side `1` both cost the floor `2`
+(`RH.Clog.clog_floor`; by `RH.Clog.cost_comm`, links `i, j, 1, 1` cost `(2 − 2) + 2 = 2` with the short ring at rest, and `1, 1, i, j` cost `2`
+with it free). From side `3` on both planes share the flip and their rings are free only in part: the mean of `|ring − 1|²` falls like about
+`5/L²` (`L²` times it is `4.7`, `5.0`, `5.3` at sides `3`, `4`, `5`), so the two lines fail to commute by about `1/L`. Freeing every ring costs
+more at every side: the steady flux, abelian with every ring free, is above the cheapest by `2`, `1.53`, `0.109`, `0.039`, `0.017`.
+
+**What it is not.** Not a theorem, and not the limit: that the rings free up as `L → ∞` is read from three sides. A proof needs the cheapest clog
+to approach an abelian field; in the continuum the self-dual fields of charge `½` on the symmetric torus are 't Hooft's constant-curvature ones,
+which are abelian (from memory), and the tree has neither that nor its lattice form.
+
+**What it teaches.** The cheapest clog does not free its rings: it keeps the two lines of each sheet from commuting by about `1/L`, and that
+saves action against the abelian clog, which frees them all. The free ring of the hand-over is a limit, not a property of the cheapest clog at a
+given size; on the smallest blocks the hand-over is all or nothing, in one plane.

@@ -7667,3 +7667,12 @@ costs the long plane a turn of at least `2 − √(8ε)` per sheet.
 Tom: "Kuznetsov peak heights". Join 418, computed, no free parameter, on the 2,202 LMFDB level-one waves.
 
 **What it says.** Kuznetsov's formula predicts the one-prime tilt at every prime once its weights, `1/L(1, sym² u)`, are turned into a plain count: `χ²` 7.6 on 37 bins, the four peaks at 1.05, 1.05, 0.98 and 0.90 of the prediction, the sub-peaks at `√(p/C) = c/n` that the plain count adds, and the mean, `+0.0283` against `+0.0279`. The tilt is the Kloosterman sum `S(1, −p; c)` carried by the infinite place's `K_(2it)`, on where the prime read at height `n/c` reaches the coefficient edge; the odd waves' forced zero is its large-`p` average. Nothing is left over.
+
+### 10.396 The 29th: the cheapest clog's rings, measured
+
+Tom: "prove the cheapest clog's short rings are free". Join 419, computed (`compute/clog_rings.py`). Not free at any side from `1` to `5`: at
+sides `1` and `2` one plane's rings rest and the other's are free; from side `3` on both are free in part, the lines failing to commute by
+about `1/L` (mean `|ring − 1|²` `0.52`, `0.31`, `0.21`). The abelian clog, every ring free, costs more at every side.
+
+**What it says.** The free ring is where the cheapest clog goes as the block grows, not where it is: holding the rings a little short of free is
+cheaper at every size.
