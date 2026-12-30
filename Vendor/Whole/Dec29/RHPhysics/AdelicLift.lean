@@ -38,8 +38,9 @@ prime level with no hypothesis: `RH.Physics.frobenius_trace_every_level` (`Brand
 Weil polynomial of `X₀(p)` mod `ℓ`; and `RH.Physics.brandt_galois_every_level` (`BrandtHecke.lean`, on FLT's transfer of Hecke relations
 from `S₂(Γ₀(N))` to `J₀(N)` and the finiteness of the weight-two Hecke algebra) puts every such eigenvalue at a Galois conjugate of an
 eigenvalue of `T_ℓ` on `S₂(Γ₀(p))`. The join is `RH.Physics.brandt_adelic_every_level` (`EigenformDictionary.lean`): every such eigenvalue is a Galois conjugate of
-`√ℓ · b(ℓ)` for a newform of level dividing `p` whose completed `L`-function is on the line. What remains is the Galois stability of
-the spectrum of `T_ℓ` on `S₂(Γ₀(p))`, which would remove the word "conjugate".
+`√ℓ · b(ℓ)` for a newform of level dividing `p` whose completed `L`-function is on the line; `RH.Physics.brandt_adelic_exact` (`HeckeLattice.lean`)
+removes "conjugate": the Brandt eigenvalues are real, and every root of `T_ℓ`'s integral characteristic polynomial on the period lattice
+is an eigenvalue or the conjugate of one.
 -/
 
 set_option autoImplicit false
