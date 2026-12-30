@@ -30,6 +30,11 @@ CITED = [
     (D + 'TrackG1/Resonance', ['res_mem_K']), (D + 'Resonances', ['Z_resVec', 'surface_isEigen_of_pole', 'surface_resonance_decay']),
     (D + 'TrackH1/Eigen', ['isEigen_iff_orth']), (D + 'TrackH2/Gram', ['orth_iff_phiT_eq_zero']), (D + 'TrackH2/AtOne', ['inner_expL_scat_gT']), (D + 'TrackH1/Check', ['exists_isEigen_hardy']),
     (D + 'ModularSpectrum', ['surface_modularSpectrum', 'surface_isEigen_iff_zeta', 'surface_rh_iff_vertical']),
+    (D + 'Wired', ['surface_isEigen_iff_res', 'surface_eigen_lattice_mode', 'surface_spectrum_inner_depth', 'inner_resVec', 'inner_resVec_ne_zero']),
+    (D + 'TrackJ1/Decay', ['norm_Z_sq', 'tendsto_Z', 'isEigen_re_neg']),
+    (D + 'TrackJ1/Spectral', ['cusp_eigenspaces_dense', 'finiteDimensional_eigenspace_KopC', 'smooth_of_eigen']), (D + 'EvenCoeff', ['evenCoeffL2_eigen']),
+    (D + 'TrackJ2/Surface', ['surfaceZ_isEigenZ']), (D + 'TrackJ2/RayModel', ['ray_no_eigen']),
+    (D + 'TrackJ2/Spectrum167', ['modularSpectrum_167', 'photon_not_eigen_167', 'photon_constraint_167', 'golden_not_eigen_167']),
 ]
 # the first ten ordinates of the zeros of ζ (Odlyzko's tables); each is checked here and in the page
 GAMMA = [14.134725141734693, 21.022039638771555, 25.010857580145688, 30.424876125859513, 32.935061587739189,
@@ -64,7 +69,7 @@ def phi_half(t):
 
 
 BODY = N.STORY + r'''
-<style>#c-echo svg,#c-phase svg,#c-res svg{width:100%;height:auto;display:block} .two3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start} @media (max-width:820px){.two3{grid-template-columns:minmax(0,1fr)}}</style>
+<style>#c-echo svg,#c-phase svg,#c-res svg{width:100%;height:auto;display:block} #c-gram svg{width:100%;max-width:480px;height:auto;display:block;margin:0 auto} .two3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start} @media (max-width:820px){.two3{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="story" id="top-s">
   <h2>The wave on the modular surface</h2>
   <p>Take every lattice in the plane, and call two of them the same when one is the other turned and scaled. What is left is a surface, the modular surface. It looks like a drum with one horn that goes up for ever, the cusp. Its sound, the waves the drum can carry, is where the zeros of ζ live.</p>
@@ -117,11 +122,26 @@ BODY = N.STORY + r'''
 <div class="fig"><div class="chart"><h4>The first six tones, dying away</h4><div class="cap">The real part of e<sup>(s − ½)τ</sup> for the poles s = ¼ + iγ/2 at the first six zeros of ζ, against time τ. The grey band is e<sup>−τ/4</sup>, the same for all of them</div><div id="c-tones"></div></div></div>
 <div class="fig"><div class="chart"><h4>The echo in the plane of s</h4><div class="cap">The line Re s = ½ carries the continuous sound, with |φ| = 1. The pole at s = 1 is the constant wave. The red points are the poles left of the line, at ¼ + iγ/2 for the first ten zeros ½ + iγ of ζ, each checked in this page. Hover a point</div><div id="c-res"></div><p class="note" id="ressay" style="margin:10px 0 0"></p></div></div>
 
+<section class="story" id="roads-s">
+  <h2>Three roads to one drum</h2>
+  <p>The tree had reached the numbers ρ/2 − ½ three times, by roads that did not meet: a model built on the poles of the echo, an operator on a list of the resonances; the inner horizon of a spinning black hole; and the drum itself. They are one thing. The model’s resonances are exactly the drum’s tones moved by ½ ({{surface_isEigen_iff_res}}), and each tone μ of the drum is a mode e<sup>μt</sup> of the model ({{surface_eigen_lattice_mode}}). Take the Kerr hole of mass 1 and spin √3/2, the photon’s rung: its inner horizon is at r₋ = ½, and every tone of the drum has real part (r₋ − M)/2 = −¼ ({{surface_spectrum_inner_depth}}). The rate at which the space of lattices rings down is half the depth of that horizon.</p>
+  <p>The roads agree on the numbers and differ in shape. The drum’s tones are carried by vectors e<sub>ρ</sub>, and their inner products are 1/(1 − ρ/2 − ρ̄′/2), the Cauchy kernel of the half plane ({{inner_resVec}}). That is never zero ({{inner_resVec_ne_zero}}): no two tones of the drum are at right angles, while in the model every two are. The model has the right spectrum and the wrong geometry. The picture shows the angles for the first ten zeros.</p>
+  <p>Why do the tones die at all? Not because of anything about ζ. Once the incoming and outgoing waves are taken away, the energy left at time τ is the part of the outgoing profile still beyond −τ ({{norm_Z_sq}}). It runs out up the horn and tends to zero ({{tendsto_Z}}), so every tone has Re μ &lt; 0 from leakage alone ({{isEigen_re_neg}}). Where on the left they sit is ζ’s business.</p>
+</section>
+<div class="fig"><div class="chart"><h4>How far from right angles the tones are</h4><div class="cap">The cosine of the angle between the tones e<sub>ρ</sub> and e<sub>ρ′</sub> for the first ten zeros ½ + iγ of ζ, from the Cauchy kernel: |⟨e<sub>ρ</sub>, e<sub>ρ′</sub>⟩|/(‖e<sub>ρ</sub>‖ ‖e<sub>ρ′</sub>‖) = 1/√(1 + (γ − γ′)²). Darker is nearer to parallel; none is zero. Hover a square</div><div id="c-gram"></div><p class="note" id="gramsay" style="margin:10px 0 0"></p></div></div>
+
+<section class="story" id="graph-s">
+  <h2>The same theorem on a network</h2>
+  <p>The tree also has a drum made of a graph: the 167 network, fifteen classes joined by the step at 2, with Serre’s ray hung on one of the two loops of the class 12 as its horn. Time there comes in steps, so the recipe is the discrete one, and it holds for the surface sampled in time and for the graph alike ({{surfaceZ_isEigenZ}}). The network’s theorem is the drum’s, with its echo −D(z<sup>−1</sup>)/D(z) in place of φ: the tones are exactly the zeros of the echo inside the unit disc ({{modularSpectrum_167}}).</p>
+  <p>The parts line up one by one. The surface’s constant wave, the pole of φ at s = 1, is the network’s photon, a pole of the echo at z = 1/√2. Neither is a tone ({{photon_not_eigen_167}}), and each puts one condition on what comes in: ∫ g(u) e<sup>u/2</sup> du = 0 on the surface, Σ<sub>j</sub> 2<sup>−j/2</sup> g(−1 − j) = 0 on the ray ({{photon_constraint_167}}). The network’s golden pair cancels out of the echo and is never a tone ({{golden_not_eigen_167}}), as the cusp forms never enter the surface’s sound. And the ray alone, with no network on its end, has no tones at all ({{ray_no_eigen}}).</p>
+</section>
+
 <section id="open-s">
   <h2>What is still open</h2>
   <ul class="open">
     <li><b>The Laplacian on all of H<sub>c</sub>.</b> It is proved on a dense family of bundles. Its closure as a self-adjoint operator is not written yet.</li>
-    <li><b>The cusp forms.</b> That the Laplacian has only separate tones there, each heard finitely often, is not proved yet.</li>
+    <li><b>The cusp forms.</b> The even ones split into finite-dimensional eigenspaces of a smoothing operator, each made of smooth even functions on the surface ({{cusp_eigenspaces_dense}}, {{finiteDimensional_eigenspace_KopC}}, {{smooth_of_eigen}}), and their Fourier coefficients are square-integrable up the horn ({{evenCoeffL2_eigen}}). That those functions solve the Laplace equation, that a nonzero one exists, and their Hecke relations are not proved yet.</li>
+    <li><b>The tones as a basis.</b> Whether the tone vectors e<sub>ρ</sub> fill what is left. The spectrum does not need it; with the Cauchy kernel it would make the drum similar to the model, never unitarily equivalent.</li>
   </ul>
 </section>
 
@@ -229,6 +249,20 @@ $('et').oninput = drawEcho; $('ew').oninput = drawEcho; drawEcho();
   document.querySelectorAll('#c-res .rz').forEach(el => el.onmouseenter = () => { const i = +el.dataset.i; $('ressay').textContent = `s = ¼ + ${num(GAMMA[i] / 2, 6)}i, half of the zero ½ + ${num(GAMMA[i], 6)}i of ζ; there |ζ| = ${chk[i].toExponential(1)} in this page`; });
   $('ressay').textContent = `The largest |ζ(½ + iγ)| over the ten points, computed here: ${Math.max(...chk).toExponential(1)}.`;
   $('c-res').dataset.ok = chk.every(x => x < 1e-6); }
+
+// ---------- the angles between the tone vectors, from the Cauchy kernel (inner_resVec, inner_resVec_ne_zero) ----------
+{ const n = GAMMA.length, cell = 36, L = 70, W0 = L + n * cell + 20, H0 = n * cell + 50;
+  const G = (i, j) => ab(dv(C(1), sb(sb(C(1), C(.25, GAMMA[i] / 2)), C(.25, -GAMMA[j] / 2))));   // |1/(1 − ρ/2 − ρ̄′/2)|, ρ = ½ + iγ
+  let s = '', worst = 0, least = 1;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++){
+    const c = G(i, j) / Math.sqrt(G(i, i) * G(j, j)), d = GAMMA[i] - GAMMA[j];
+    worst = Math.max(worst, Math.abs(c - 1 / Math.sqrt(1 + d * d))); if (i !== j) least = Math.min(least, c);
+    s += `<rect class="gq" data-i="${i}" data-j="${j}" data-c="${c}" x="${L + j * cell}" y="${20 + i * cell}" width="${cell - 2}" height="${cell - 2}" fill="var(--s1)" fill-opacity="${(.08 + .92 * c).toFixed(3)}"/>`; }
+  GAMMA.forEach((g, i) => { s += txt(4, 20 + i * cell + cell / 2 + 4, num(g, 2)); s += txt(L + i * cell + 2, H0 - 12, num(g, 1)); });
+  svg('c-gram', W0, H0, 'cosines of the angles between the resonance vectors of the first ten zeros', s);
+  document.querySelectorAll('#c-gram .gq').forEach(el => el.onmouseenter = () => { const i = +el.dataset.i, j = +el.dataset.j; $('gramsay').textContent = `γ = ${num(GAMMA[i], 4)} and γ′ = ${num(GAMMA[j], 4)}: cosine ${num(+el.dataset.c, 5)}, angle ${num(Math.acos(Math.min(1, +el.dataset.c)) * 180 / PI, 2)}°`; });
+  $('gramsay').textContent = `The smallest cosine between two different tones here is ${num(least, 4)}, at the farthest pair: never zero, so never at right angles.`;
+  $('c-gram').dataset.ok = worst < 1e-12 && least > 0; }
 '''
 
 
@@ -247,9 +281,14 @@ def main():
     q = 2
     ray = lambda t: (q - q ** (-2j * t)) / (1 - q * q ** (-2j * t))
     assert abs(ray(0) + 1) < 1e-12 and abs(ray(3.1) - ray(3.1 + math.pi / math.log(q))) < 1e-12 and abs(abs(ray(1.7)) - 1) < 1e-12
+    # the Kerr hole of the photon's rung, M = 1, a = sqrt 3/2: r- = 1/2 and (r- - M)/2 = -1/4; the Gram cosines
+    rm = 1 - math.sqrt(1 - 3 / 4); assert abs(rm - .5) < 1e-15 and abs((rm - 1) / 2 + .25) < 1e-15
+    cos = [[abs(1 / (1 - (.25 + .5j * a) - (.25 - .5j * b))) / 2 for b in GAMMA] for a in GAMMA]
+    assert all(abs(cos[i][j] - 1 / math.sqrt(1 + (GAMMA[i] - GAMMA[j]) ** 2)) < 1e-12 and cos[i][j] > 0 for i in range(10) for j in range(10))
+    need(W + D + 'Wired.lean', 'surface.IsEigen μ ↔ ∃ r : Res', '⟪resVec h1, resVec h1\'⟫_ℂ ≠ 0')
     N.build('surfacewave', 'The wave on the modular surface', CITED, BODY, SCRIPT.replace('__GAMMA__', repr(GAMMA)),
             [('top-s', 'The echo'), ('pieces-s', 'Three pieces'), ('wave-s', 'The wave'), ('shift-s', 'A shift'), ('phase-s', 'The phase'),
-             ('zeros-s', 'The zeros'), ('open-s', 'Still open'), ('thm-s', 'The theorems')], {})
+             ('zeros-s', 'The zeros'), ('roads-s', 'Three roads'), ('graph-s', 'A network'), ('open-s', 'Still open'), ('thm-s', 'The theorems')], {})
 
 
 if __name__ == '__main__':

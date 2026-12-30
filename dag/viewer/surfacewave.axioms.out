@@ -2,13 +2,13 @@
 -- module Vendor/Whole/Dec30/OpenEnd/Ray.lean 80c7bd3ad1074f51
 -- module Vendor/Whole/Dec30/WaveSystem/ContinuousSpectrum.lean 58703059ebfc7a1e
 -- module Vendor/Whole/Dec30/WaveSystem/EisensteinLine.lean aa8876c7facb115d
+-- module Vendor/Whole/Dec30/WaveSystem/EvenCoeff.lean c515b58b8b2eea32
 -- module Vendor/Whole/Dec30/WaveSystem/HalfPoint.lean c5c6b15aa044c40d
 -- module Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean 415adb8eb3b60f7a
 -- module Vendor/Whole/Dec30/WaveSystem/PhiBound.lean 54f3bbe76d526b7c
 -- module Vendor/Whole/Dec30/WaveSystem/Plancherel.lean c810c30c6766bffd
 -- module Vendor/Whole/Dec30/WaveSystem/Resonances.lean 82d1a5b5e254345b
 -- module Vendor/Whole/Dec30/WaveSystem/TrackA/ConstantTerm.lean 9cfc9031d809341a
--- module Vendor/Whole/Dec30/WaveSystem/TrackB/Cusp.lean 40ea61c6ba168c15
 -- module Vendor/Whole/Dec30/WaveSystem/TrackC2/Realisation.lean d141ba4ef9870137
 -- module Vendor/Whole/Dec30/WaveSystem/TrackD2/PhiStrip.lean 40a5f9abb7fb0efb
 -- module Vendor/Whole/Dec30/WaveSystem/TrackE1/Constants.lean 0241db537078afc5
@@ -31,6 +31,12 @@
 -- module Vendor/Whole/Dec30/WaveSystem/TrackH1/Eigen.lean f690029d104ceb95
 -- module Vendor/Whole/Dec30/WaveSystem/TrackH2/AtOne.lean 6d2640868af15663
 -- module Vendor/Whole/Dec30/WaveSystem/TrackH2/Gram.lean d0317101cc62c657
+-- module Vendor/Whole/Dec30/WaveSystem/TrackJ1/Decay.lean 05bcb4a92e6c0eb6
+-- module Vendor/Whole/Dec30/WaveSystem/TrackJ1/Spectral.lean 5f76d41dda54937c
+-- module Vendor/Whole/Dec30/WaveSystem/TrackJ2/RayModel.lean 09ac1854f72590ce
+-- module Vendor/Whole/Dec30/WaveSystem/TrackJ2/Spectrum167.lean 017dadd52448b592
+-- module Vendor/Whole/Dec30/WaveSystem/TrackJ2/Surface.lean a6ba100928392563
+-- module Vendor/Whole/Dec30/WaveSystem/Wired.lean 833ddc7cf428dd87
 'RH.WaveSystem.TrackA.integral_eisStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.eisCont_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.lap1_eisStar_all' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -61,9 +67,6 @@
 'RH.OpenEnd.ray_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.two_echoes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LatticeGenerator.res_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.LatticeGenerator.lp_eigenmode' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.LatticeGenerator.lp_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.WaveSystem.TrackB.cuspLP_modularSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackG1.scat_mem_DmL2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackG1.Dp_orth_Dm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackG2.closure_span_outData' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -72,7 +75,6 @@
 'RH.WaveSystem.Z_resVec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.surface_isEigen_of_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.surface_resonance_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.WaveSystem.surface_vertical_imp_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackH1.isEigen_iff_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackH2.orth_iff_phiT_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackH2.inner_expL_scat_gT' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -80,3 +82,21 @@
 'RH.WaveSystem.surface_modularSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.surface_isEigen_iff_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.surface_rh_iff_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.surface_isEigen_iff_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.surface_eigen_lattice_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.surface_spectrum_inner_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.inner_resVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.inner_resVec_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackJ1.norm_Z_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackJ1.tendsto_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackJ1.isEigen_re_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackJ1.cusp_eigenspaces_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackJ1.finiteDimensional_eigenspace_KopC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackJ1.smooth_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.EvenCoeff.evenCoeffL2_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackJ2.surfaceZ_isEigenZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackJ2.ray_no_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackJ2.modularSpectrum_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackJ2.photon_not_eigen_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackJ2.photon_constraint_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackJ2.golden_not_eigen_167' depends on axioms: [propext, Classical.choice, Quot.sound]
