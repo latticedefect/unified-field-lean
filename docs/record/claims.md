@@ -43,6 +43,10 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
    criterion holds at every coupling (`RH.RotorGap.smallBox`). For a gauge group whose centre contains `−1`, Wilson
    loops are bounded at every coupling by a power of the mined share of each time sheet's hole
    (`RH.PenroseProcess.wilson_le_mined'`).
+   On Shen, Zhu and Zhu's theorem (published in 2023, a named statement here) the gap and the box inequality hold for SU(3) below `3/16`
+   and for SU(N), `N ≥ 4`, below `N²/48` (`RH.FiveProved.gap_ranges_with_szz`, `smallBox_ranges_with_szzEnds`). The block step `Purer` is exactly
+   the monotonicity of `−log(1 − defB)` along the block flow (`RH.FiveProved.purer_iff_mono`), and reflection positivity, the volume bound, bond
+   moving, one vacuum and the centre sectors together do not give it (`RH.PurerInputs.known_not_enough_with_vacuum_centre`).
 
    *Conjecture:* the mass gap is that one inequality on one box, and a statement about black holes. The box inequality
    holds at the coupling of the continuum theory; equivalently the mined share falls exponentially with the area
@@ -55,7 +59,9 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
    satisfies the bound, the first and second Sato–Tate moments have their values (`RH.PrimeLayer.stMoment_one_of_edge`
    with `lambda_three_halves_ne_zero`, `stMoment_two`).
 
-   *Not proved:* either side of the equivalence.
+   *Proved elsewhere:* Ramanujan's bound for these waves follows from constantterm/gln's theorem on Maass forms
+   (`RH.GLnWaves.ramanujan_of_gln`, on its statements), and Andrew Sutherland's comparator accepted that repository on 2026-12-30; so the
+   balance holds, outside this build. Not proved here: either side, from the tree's own objects.
 
    *Conjecture:* the balance holds.
 
@@ -64,6 +70,11 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
    *Proved:* an identity of quadratics. For every real `γ`, `½ + iγ` and `½ − iγ` are the two roots of the horizon
    equation of the hole with `M = ½` and spin `a² = ¼ + γ²`, which is past extremal exactly when `γ ≠ 0`
    (`RH.HawkingRungs.zero_rest_hole`). It holds whether or not `½ + iγ` is a zero.
+   And the zeros are exactly the tones of the space of lattices: the Lax–Phillips system of the modular surface, built from the
+   waves entering and leaving its cusp, has the eigenvalues `ρ/2 − ½` and no others, so the Riemann hypothesis is that it rings
+   down at the one rate `e^{−τ/4}` (`RH.WaveSystem.surface_isEigen_iff_zeta`, `surface_rh_iff_vertical`). A pair of primes reads as
+   a hole of the same kind with its horizons on the primes, past the edge, while the codes' holes sit on it (`RH.TwinLink.pair_hole_factor`,
+   `golay_twist_hole`).
 
    *Claim:* every zero is a black hole. The operator whose spectrum is the zeros is the spin of that hole beyond
    extremality, and the same holds for every `L`-function with a quadratic Euler factor.
@@ -146,6 +157,8 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     (`RH.LehmerClasses.lehmer_lt_396156469247999`). Write `gap₁₆(p) = (1 + p + p² + p³)(1 + p¹¹ − τ(p))`. Deligne's
     bound at `p` holds exactly when `gap₁₆(p)` lies in a window, and `τ(p) ≠ 0` exactly when it misses the window's
     centre (`RH.SpectralShtuka.deligne_at_iff_window`, `RH.SpectralShtuka.lehmer_at_iff_centre`).
+    Deligne's bound itself is proved here in two halves that do not yet share one build, and in constantterm/gln
+    (`RH.GLnGalois.deligneBound_of_gln`). `CountCL` is proved at `p = 2` and `3` (`RH.Rank16Joins.countCLAt_lattices`).
 
     *Not proved:* that `gap₁₆(p)` is the gap counted on the two lattices of rank 16. That is `CountCL`.
 
@@ -284,6 +297,10 @@ that it can be opened. *Not proved* is a step that could be taken for granted an
     (`RH.PlaneJoins.leech_row_steps`). At rank 16 the walk between the two lattices has one vacuum and gap `691 t(p)`,
     where `405 t(p)` is the number of `p`-neighbours of `E8 ⊕ E8` in the class of `D16⁺`, positive at every prime
     (`RH.WittSixteen.massGap_691`, `RH.PlaneJoins.nbr_cross_pos`).
+    Leech has the least partition function `Ẑ` at every temperature among the lattices of its genus, and only Leech
+    (`RH.HermiteJoin.leech_twinZ_le_genus`); among all lattices of covolume 1, with the least energy for every Gaussian, it does on Cohn,
+    Kumar, Miller, Radchenko and Viazovska's Lemma 6.2, a named statement (`RH.EnergyLP.twinZ_leech_le`). Its 196560 shortest vectors
+    are a spherical 11-design and not a 12-design (`RH.LeechDesigns.minQ_isDesign_iff`).
 
     *Claim:* Leech is the vacuum. The roots of a state are its massless charged particles, the 23 lattices with roots
     are vacua with gauge groups, Leech is the vacuum with none, and the densest packing is the state of least energy

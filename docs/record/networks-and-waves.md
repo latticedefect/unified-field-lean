@@ -392,7 +392,12 @@ At 167, opened at a loop class `0`, `12` or `14`, the vacuum stays bound at `z =
 four classes the flip swaps and vanishes where the network is opened, the same fact that carries it through the Ricci flow's
 surgery (`RH.OpenEnd.At167.opened_167`, `golden_dark`; `RH.ClosedLine.Surgery.golden_shed`).
 
-Open: where the leaking resonances at 167 lie (by computation their `Re s` does not line up); several ends; genus above `0`.
+Where the leaking resonances at 167 lie is one equation. Opening a cell multiplies the closed determinant by `1 + (u − qu²) G_c(u)`, `G_c` the closed network's
+Green function at that cell (`RH.OpenEnd.Resonances.open_green`, `secular`), whose Taylor coefficients are the Hecke operators' diagonal entries there
+(`green_taylor`); and the echo is the ratio of that function at the two mirror points (`echo_green`). At 167, `G_c` is the Stieltjes transform of the spectral
+measure at the cell, a probability measure with weight `U_{ci}²` on mode `i` (`weight_eq`), every pole but the photon's on the Ramanujan range (`leaking167`).
+
+Open: the roots of that equation themselves, which by computation do not line up on one `Re s`; several ends; genus above `0`.
 
 **The chain's shell corrections** (`RH.OpenEnd.Shells`; speculative as far as `α` goes, Tom 2026-12-29). The derivation chain's shell phase `2cos(kπ/5)` is the
 golden step's closed round of length `k`, Ihara's weight at `λ = φ`, `q = 1` (`phase_rounds`), and the chain's own coefficients do not follow that phase law
