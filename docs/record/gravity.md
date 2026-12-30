@@ -405,7 +405,7 @@ closing at the logarithms of the primes (`stands_still`, `clock_stops`, `time_cr
 never at the bottom of its free energy, one direction, its size, always leads down
 (`RH.HoleDirections.size_direction`), and equal spins in `n` planes stay together only as long as the spin is less
 than the radius; at `b = r`, in every even dimension, the number of directions that lead down goes from `1` to `n`,
-and to `n²` if the planes may turn (`count`, `countH_fast`).
+and to `n²` if the planes may turn (`count`, `countH_fast`). That threshold is the vortex's: on the changes of the spins at fixed mass the second derivative is, after a change of variables, the pencil `r²‖y‖² − ‖b P y‖²` of the stretching theorem, `P` the projection on the spin differences, so the directions that lead down are the size and the spin differences that the spin stretches past the horizon radius (`RH.HoleStretch.bend_eq_pencil`, `succ_le_unstable_iff`). `b² = r²` is the resonance `T²v = w²v`; there the stretching `s b²‖v‖²` beats the growth of the threshold, the condition of the vortex and of the gap with the opposite sign, and the crossing theorem itself gives the count, `1` up to the opening and `n` past it (join 515, `count_by_crossing`).
 
 Read each plane as its plaquette `U`: equal spins hold exactly while `½tr(U²) > 0`, which is while `κr > (n − 1)/2`,
 so a hot hole keeps its symmetry and a cold one gives it up (`equal_spins_hold`, `hold_while_hot`). Over one SU(2)

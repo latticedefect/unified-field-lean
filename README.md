@@ -400,6 +400,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - the price of a qubit circuit, in the prices of the proof of the Riemann hypothesis: one-qubit gates are free, a two-qubit gate costs at most one
      wire, and `m` disjoint Bell pairs cost exactly `m` wires (`RH.CircuitPrice.price_layer_le`, `price_two_le`, `RH.CircuitPrice.Pairs.price_bells`);
    - OpenAI's and Alpöge's proofs charge the same price: the width of OpenAI's flat tensors is Alpöge's `w844658` (`RH.PictureJoins.width_eq_w844658`);
+   - the opening of a Myers–Perry hole is a vortex resonance: at fixed mass its free energy curves like the stretching theorem's pencil `r²‖y‖² − ‖b P y‖²`,
+     the spin stretching the spin differences against the horizon radius, and the crossing theorem of the vortex and the gap gives its count of unstable
+     directions, `1` up to `b² = r²` and `n` past it (`RH.HoleStretch.bend_eq_pencil`, `count_by_crossing`);
    - Wilson loops of the four-dimensional lattice are bounded by a power of the share of a hole's energy the Penrose process can mine, at every coupling,
      for every gauge group whose centre contains `−1` (`RH.PenroseProcess.wilson_le_mined'`).
 

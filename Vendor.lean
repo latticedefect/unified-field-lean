@@ -16304,6 +16304,8 @@ import Vendor.Whole.Dec30.KissingSlope.Axioms
 import Vendor.Whole.Dec30.HalfBoost.HalfBoost
 import Vendor.Whole.Dec30.HotHole.HotHole
 import Vendor.Whole.Dec30.HotHole.SoundSpeed
+import Vendor.Whole.Dec30.HoleStretch.Opening
+import Vendor.Whole.Dec30.HoleStretch.Axioms
 import Vendor.Whole.Dec30.GoldenLadder.E8Cover
 import Vendor.Whole.Dec30.GoldenLadder.Icosians
 import Vendor.Whole.Dec30.GoldenLadder.GoldenPrime

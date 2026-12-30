@@ -8321,3 +8321,11 @@ Tom: "Flow at 197". Join 513 (`RH.ThesisDirac`, 471 theorems in the folder, stan
 Tom: "wire the second Kuznetsov term against the middles". Join 514 (`RH.TwinLink`, 11 theorems, standard axioms).
 
 **What it says.** At a twin pair the second Kuznetsov term (`c = 2`) has weight `S(p, p + 2; 2) = 1` and phase `−π/K`, half the first term's (`kloost_two`, `second_phase`); its powers meet the Coxeter element's 30th roots exactly as the first term's do (`second_roots`). The middle shows at the other primes of 30: `S(·; 3) = 2` (`kloost_three`), and `S(·; 5) = φ²` at an identity middle, `2/φ` at a pentagram middle (`kloost_five_identity`, `kloost_five_pentagram`). On the ladder rung 7 weighs `φ²`, rungs 5 and 13 `2/φ` (`kuznetsov_terms_chain`).
+
+### 10.484 The 30th: the Myers–Perry opening is a vortex resonance
+
+Tom: "it should be the navier stokes of stretching vortex", "Build the crossing join". Join 515 (`RH.HoleStretch`, 43 theorems, standard axioms).
+
+**What it says.** At fixed mass the second derivative of a Myers–Perry hole's free energy, with equal spins `b` in `n` planes and horizon `r`, is the stretching theorem's pencil `r²‖y‖² − ‖b P y‖²` after a change of variables, `P` the projection on the spin differences (`bend_eq_pencil`): the unstable directions are the size and the spin differences that the spin stretches past the horizon radius (`succ_le_unstable_iff`). The opening `b² = r²` is the resonance `T²v = w²v`, where the stretching `s b²‖v‖²` is above the threshold's growth (`stretch_at_resonance`), and the crossing theorem, the engine of the vortex and of the gap, gives the count, `1` up to the opening and `n` past it (`slow_by_crossing`, `fast_by_crossing`, `count_by_crossing`).
+
+**What it teaches.** The vortex, the transfer step and the hole carry one index that changes only at a resonance, and the sign of the stretching there decides it: below the threshold's growth nothing opens, the open input for the vortex and the gap; above it the whole kernel opens at once, the hole, where the sign is computed. The Ricci flow that would make the hole's directions grow is not in the tree.
