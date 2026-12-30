@@ -16205,6 +16205,11 @@ import Vendor.Whole.Dec30.MeasurementFrobenius.GoldenBell
 import Vendor.Whole.Dec30.MeasurementFrobenius.HeckeGalois
 import Vendor.Whole.Dec30.MeasurementFrobenius.Uncertainty
 import Vendor.Whole.Dec30.MeasurementFrobenius.Axioms
+import Vendor.Whole.Dec30.ThesisDirac.GoldenClock
+import Vendor.Whole.Dec30.ThesisDirac.RestClock
+import Vendor.Whole.Dec30.ThesisDirac.GoldenDirac
+import Vendor.Whole.Dec30.ThesisDirac.FccDirac
+import Vendor.Whole.Dec30.ThesisDirac.Axioms
 import Vendor.Whole.Dec30.HermiteJoin.Hermite
 import Vendor.Whole.Dec30.HermiteJoin.Twin
 import Vendor.Whole.Dec30.HermiteJoin.Cold
