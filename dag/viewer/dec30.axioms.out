@@ -10,6 +10,7 @@
 -- module Vendor/Whole/Dec30/FibSquares/RungFive.lean f1fdf6982a811c73
 -- module Vendor/Whole/Dec30/FiveProved/PoincareGap.lean b1691d3e0d6d748c
 -- module Vendor/Whole/Dec30/FiveProved/SmallBoxEnds.lean b4a2264344a8b7ff
+-- module Vendor/Whole/Dec30/FiveProved/TwistAction2D.lean 8cce81c589034519
 -- module Vendor/Whole/Dec30/FreyChain/Chain.lean 00b89f7ab36a62bd
 -- module Vendor/Whole/Dec30/FreyChain/TwinFrey.lean bb7e5a29ca1da667
 -- module Vendor/Whole/Dec30/GoldenLadder/EveryElement.lean c64a4f9243b00a87
@@ -25,10 +26,14 @@
 -- module Vendor/Whole/Dec30/HermiteJoin/Hermite.lean bfe50d3f5472919a
 -- module Vendor/Whole/Dec30/HermiteJoin/MellinBridge.lean aff73443f335d6e9
 -- module Vendor/Whole/Dec30/HermiteJoin/Throat.lean b572a158ae3cbf21
+-- module Vendor/Whole/Dec30/HoleStretch/Opening.lean 9dfa016a08c3eb54
 -- module Vendor/Whole/Dec30/HotHole/HotHole.lean 2f19a21c4a2a64fb
 -- module Vendor/Whole/Dec30/HotHole/SoundSpeed.lean bd40c3d159f5ca97
 -- module Vendor/Whole/Dec30/IcosianPrimes/EveryPrime.lean 0d7f57fdaa6566b8
 -- module Vendor/Whole/Dec30/IcosianPrimes/InertCount.lean e3b8b019e237efa2
+-- module Vendor/Whole/Dec30/KissingSlope/E8Slope.lean c9d2a8870a618db2
+-- module Vendor/Whole/Dec30/KissingSlope/KissingLaw.lean 1632c047782b2274
+-- module Vendor/Whole/Dec30/KissingSlope/Leech.lean 2f99710452acc7fd
 -- module Vendor/Whole/Dec30/LatticeHP/LatticeHP.lean 6231e99a78bc3bcf
 -- module Vendor/Whole/Dec30/LeechDesigns/Design.lean 8a0ce5966867036b
 -- module Vendor/Whole/Dec30/LeechDesigns/Lehmer.lean 048a1ab62f162d9b
@@ -38,7 +43,10 @@
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/Readout.lean 24e685f9bafeeeb3
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/Uncertainty.lean d6a7bd462f1f7a80
 -- module Vendor/Whole/Dec30/OneRule/Rule.lean 0bd3686f483200e5
+-- module Vendor/Whole/Dec30/OpenEnd/ArithmeticEcho.lean 4b383252b2ca4c83
+-- module Vendor/Whole/Dec30/OpenEnd/CuspForms.lean 5d2ce4d9de7709c8
 -- module Vendor/Whole/Dec30/OpenEnd/Ray.lean 80c7bd3ad1074f51
+-- module Vendor/Whole/Dec30/OpenEnd/WindingEveryLevel.lean 03b5708ba5f0f804
 -- module Vendor/Whole/Dec30/SwapGrowth/BlockStep.lean 9a599474a5e65913
 -- module Vendor/Whole/Dec30/SwapGrowth/Window.lean 4e82f6e6cb2d350b
 -- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean 6d26fc9d7111de77
@@ -47,6 +55,7 @@
 -- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 2124c47ba1f24787
 -- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean c581b19830f328eb
 -- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean c92cfa3570c80d70
+-- module Vendor/Whole/Dec30/ThesisDirac/OpenWays.lean 6bafff8db977ef6d
 -- module Vendor/Whole/Dec30/TwinLink/CoxeterIcosian.lean dd44e66a17c82a11
 -- module Vendor/Whole/Dec30/TwinLink/CoxeterThirty.lean d95177885a82fd04
 -- module Vendor/Whole/Dec30/TwinLink/EveryPrimeTwin.lean 61432dec1ba5c386
@@ -59,6 +68,7 @@
 -- module Vendor/Whole/Dec30/TwinLink/PairJoins.lean 47b4bfeccbabbf55
 -- module Vendor/Whole/Dec30/TwinLink/PentagramTurn.lean 37e2aec75b4fe239
 -- module Vendor/Whole/Dec30/TwinLink/Rungs.lean 5324c733de758548
+-- module Vendor/Whole/Dec30/TwinLink/ScrewStack.lean 7076c641574fc261
 -- module Vendor/Whole/Dec30/TwinLink/SixthShell.lean 41216ec18d7c0435
 -- module Vendor/Whole/Dec30/TwinLink/SpinFrames.lean 0c842c2937ce4bdf
 -- module Vendor/Whole/Dec30/TwinLink/ThinRhomb.lean 2e684620ee02d93c
@@ -72,6 +82,7 @@
 -- module Vendor/Whole/Dec30/TwinPrime/Pellet.lean 2bb0198efec650bf
 -- module Vendor/Whole/Dec30/TwinPrime/QuadraticCount.lean 09f687a496040873
 -- module Vendor/Whole/Dec30/TwinPrime/QuarticCount.lean 0828836b14db1e1c
+-- module Vendor/Whole/Dec30/TwinPrime/QuarticOctic.lean 80947f69d16ed35c
 -- module Vendor/Whole/Dec30/TwinPrime/TwinPrime.lean 781819e6739619c4
 -- module Vendor/Whole/Dec30/WaveSystem/ContinuousSpectrum.lean 58703059ebfc7a1e
 -- module Vendor/Whole/Dec30/WaveSystem/HalfPoint.lean c5c6b15aa044c40d
@@ -86,6 +97,22 @@
 -- module Vendor/Whole/Dec30/WindowAverage/CurvedPhase.lean 1ce8746eb6409400
 -- module Vendor/Whole/Dec30/WindowAverage/FrobeniusWindow.lean d71fac46c3b4e446
 -- module Vendor/Whole/Dec30/WindowAverage/WickWindow.lean 72f9a3b6eedd10d4
+'RH.OpenEnd.WindingEveryLevel.every_level_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.CuspForms.every_level_cusp_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ArithmeticEcho.modular_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.kissing_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.leech_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.e8_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleStretch.bend_eq_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleStretch.count_by_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.screw_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.screw_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.screw_icosian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.load_is_stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.light_loads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwistAction2D.twistRatio_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.QuarticOctic.S111_octic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinPrime.QuarticOctic.chi4_part' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinPrime.chowla_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinPrime.twin_parity_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FreyChain.node_at' depends on axioms: [propext, Classical.choice, Quot.sound]

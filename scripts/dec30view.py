@@ -20,6 +20,10 @@ from dec25view import need
 
 W, D = N.W, 'Dec30/'
 CITED = [
+    (D + 'OpenEnd/WindingEveryLevel', ['every_level_walls']), (D + 'OpenEnd/CuspForms', ['every_level_cusp_forms']), (D + 'OpenEnd/ArithmeticEcho', ['modular_resonance']),
+    (D + 'KissingSlope/KissingLaw', ['kissing_law']), (D + 'KissingSlope/Leech', ['leech_euler']), (D + 'KissingSlope/E8Slope', ['e8_euler']),
+    (D + 'HoleStretch/Opening', ['bend_eq_pencil', 'count_by_crossing']), (D + 'TwinLink/ScrewStack', ['screw_norm', 'screw_det', 'screw_icosian']),
+    (D + 'ThesisDirac/OpenWays', ['load_is_stress', 'light_loads']), (D + 'FiveProved/TwistAction2D', ['twistRatio_mono']), (D + 'TwinPrime/QuarticOctic', ['S111_octic', 'chi4_part']),
     (D + 'TwinPrime/ParityInput', ['chowla_quadratic', 'twin_parity_level']), (D + 'FreyChain/TwinFrey', ['node_at', 'twinFrey_sign']),
     (D + 'FreyChain/Chain', ['twin_parity_nodes', 'twin_parity_rank', 'twinParityZ_iff_ranks']),
     (D + 'MeasurementFrobenius/MeasurementFrobenius', ['frobPlace_frobPlace', 'measurement_level_one', 'readout_trivial_iff_monster', 'decoheres_167']),
@@ -140,6 +144,14 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
     <tr><td>how fast the price of a clog reaches π²</td><td>not known</td><td>within K/L<sup>1/4</sup> at the side L</td><td>{{price_rate}}</td><td><a href="yangmills.html#open-s">Yang–Mills</a></td></tr>
     <tr><td>where the hole takes over from the confined phase</td><td>one rung, read three ways</td><td>the rung where the boost of a Kerr hole passes ½</td><td>{{half_boost_threshold}}</td><td><a href="hysteresis.html#lad-s">hysteresis</a></td></tr>
     <tr><td>the pressure of a hole in anti-de Sitter space, and how fast sound runs on it</td><td>not in the tree</td><td>with d dimensions at its edge, c = 1/(d − 1) where the hole takes over, c → 1/√(d − 1) as it gets hot, and c = 0 on the line; c² is positive exactly where the hole sits at a minimum of its free energy</td><td>{{eos_tanh}}, {{eos_hot}}, {{sound_speed_photon}}, {{sound_speed_hot}}, {{soundSq_line}}, {{soundSq_pos_iff_well}}</td><td><a href="thesis11.html">chapter 11</a></td></tr>
+    <tr><td>the walls of the supersingular Hecke family, at every prime level</td><td>at 167</td><td>at σ = 0, ½ and 1 and nowhere else, every prime level, no hypothesis</td><td>{{every_level_walls}}</td><td><a href="chain.html">the chain</a></td></tr>
+    <tr><td>a network opened at one cell: where its leaking resonances lie</td><td>at 167</td><td>every non-real one at Re s ≤ ½, on the line exactly the cusp-form modes, every prime level; the modular surface’s all on Re s = ¼</td><td>{{every_level_cusp_forms}}, {{modular_resonance}}</td><td><a href="chain.html">the chain</a></td></tr>
+    <tr><td>the kissing law: on a lattice where the Cohn–Elkies bound is tight the minimal vectors carry all the dilation</td><td>not in the tree</td><td>proved, every tight lattice; E₈ and Leech are its instances</td><td>{{kissing_law}}, {{leech_euler}}, {{e8_euler}}</td><td><a href="spherepacking.html">sphere packing</a></td></tr>
+    <tr><td>the unstable directions of a spinning hole in 2n + 2 dimensions</td><td>counted directly</td><td>the stretching theorem’s count: the opening is a vortex resonance</td><td>{{bend_eq_pencil}}, {{count_by_crossing}}</td><td><a href="holes.html">the holes</a></td></tr>
+    <tr><td>E₈’s three-fold screw</td><td>not in the tree</td><td>Eisenstein: (1 − C¹⁰)(1 − C²⁰) = 3, |det(1 − C¹⁰)| = 81, and on the icosians x ↦ x(1 + ω)</td><td>{{screw_norm}}, {{screw_det}}, {{screw_icosian}}</td><td><a href="unfold.html">the shadows of E₈</a></td></tr>
+    <tr><td>the ways between the cells of the network</td><td>weight 1</td><td>their load is the stress of the matter and their weights a metric that light feels</td><td>{{load_is_stress}}, {{light_loads}}</td><td><a href="thesis10.html">chapter 10</a></td></tr>
+    <tr><td>the twist raises the mean action, the flux step of the gap</td><td>open</td><td>proved on the two-dimensional SU(2) torus; open in four dimensions</td><td>{{twistRatio_mono}}</td><td><a href="yangmills.html">Yang–Mills</a></td></tr>
+    <tr><td>twin polynomials of degree 4, q ≡ 1 mod 4</td><td>open</td><td>the correlation S₁₁₁ = AJ + 2J̄³ and the χ₄ part of the count proved; the general form at q ≡ 3 mod 4 left</td><td>{{S111_octic}}, {{chi4_part}}</td><td><a href="#twin-s">twins</a></td></tr>
   </table></div>
 </section>
 
