@@ -8173,3 +8173,9 @@ Tom: "M1 + M2". Join 496 (`RH.EnergyLP`, 46 theorems, standard axioms).
 **What it says.** The LP bound for the energy of periodic configurations and its equality case are proved (`energy_ge`, `pair_eq_of_energy_eq`). From CKMRV's Lemma 6.2 as a named statement: Leech has the least energy per point among periodic configurations of density 1 in `ℝ²⁴` for every Gaussian, Gaussian mixture and inverse power, and only Leech; `Ẑ_Leech(β) ≤ Ẑ_L(β)` for every lattice of covolume 1 at every temperature, equal only at Leech; the Epstein zeta function is least at Leech for every `s > 0`.
 
 **What it teaches.** Past the auxiliary functions, universal optimality is Poisson summation and the Cohn–Elkies rigidity already in the tree; temperature by temperature it is one inequality, and the Mellin transform carries it to every `s`.
+
+### 10.465 The 30th: why 13 is prime
+
+Tom: "Why 13 is prime. Chase 13 = 1 + 12, the radius-1 ball, against the twin pair (11, 13)". Join 497 (`RH.TwinLink`, 12 theorems, standard axioms).
+
+**What it says.** E8's Coxeter exponents are the residues coprime to `30 = 2 · 3 · 5`, all below `7² = 49`, so every one except 1 is prime (`prime_of_coprime_thirty`, `exponents_prime`); 13 is one (`thirteen_prime`). The twin middle 12 is the Coxeter power `C¹² = x ↦ ζ² x`, the pentagram turn `4π/5`; for a multiple of 6, both neighbours are exponents exactly when the power is not a pentagon turn (`middle_turn`, `twin_middle_turn`). Every twin pair past `(5, 7)` sits at `11, 17, 29` mod 30, and below 49 those are twin pairs (`twin_classes`, `classes_twin`). In the close packing `13 = 1 + 12` is the ball of radius 1, the centre and the contacts (`thirteen_twin_chain`), with `143 = 12² − 1` and `147 = 12² + 3` on either side of 144.
