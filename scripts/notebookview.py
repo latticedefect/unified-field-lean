@@ -191,18 +191,25 @@ KINDS = 'theorem|lemma|def|abbrev|structure|class|inductive|instance|axiom|opaqu
 MODS = r'(?:(?:@\[[^\]]*\]|private|protected|noncomputable|nonrec|scoped|local|unsafe|partial)\s+)*'
 DECL = re.compile(r"^\s*%s(%s)\s+([^\s:({\[]+)" % (MODS, KINDS))
 
+def rg_lines(args, roots, pattern=None):
+    """ripgrep's lines over the roots, in the order of `--sort path`: that option searches on one thread, so search each root on six and sort here."""
+    out = []
+    for root in roots:
+        r = subprocess.run(['rg', '--no-ignore', '--hidden', '-n', '--no-heading', '--with-filename', '-j', '6', '-g', '*.lean', '-g', '!.lake/*/.lake/**'] + args + [root],
+                           cwd=ROOT, input=pattern, stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding='utf-8')
+        if r.returncode > 1:
+            sys.exit('notebook: ripgrep failed: ' + r.stderr[:400])
+        out += sorted((ln for ln in r.stdout.split('\n') if ln), key=lambda ln: [x.encode() for x in (ln.split('.lean:', 1)[0] + '.lean').split('/')])
+    return out
+
 def rg(names, roots):
     roots = [r for r in roots if os.path.isdir(P(r))]
     if not names or not roots:
         return {}
     alt = '|'.join(re.escape(n) for n in sorted(names, key=lambda x: (-len(x), x)))
     pat = r"^\s*%s(%s)\s+([^\s:({\[]+\.)?(%s)([\s:({\[.]|$)" % (MODS, KINDS, alt)
-    r = subprocess.run(['rg', '--no-ignore', '--hidden', '-n', '--no-heading', '--with-filename', '--sort', 'path', '-g', '*.lean', '-g', '!.lake/*/.lake/**',
-                        '-f', '-'] + roots, cwd=ROOT, input=pat + '\n', stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding='utf-8')
-    if r.returncode > 1:
-        sys.exit('notebook: ripgrep failed: ' + r.stderr[:400])
     hits = collections.defaultdict(list)
-    for ln in r.stdout.split('\n'):
+    for ln in rg_lines(['-f', '-'], roots, pat + '\n'):
         m = re.match(r'(.*?\.lean):(\d+):(.*)$', ln)
         d = m and DECL.match(m.group(3))
         if d:
@@ -221,11 +228,8 @@ FILLS = {}
 def fills(roots):
     key = tuple(roots)
     if key not in FILLS:
-        r = subprocess.run(['rg', '--no-ignore', '--hidden', '-n', '--no-heading', '--with-filename', '--sort', 'path', '-g', '*.lean',
-                            '-g', '!.lake/*/.lake/**', '-e', r'^\s*(tie_fill|fill_root)\s+\S+'] + list(roots), cwd=ROOT,
-                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding='utf-8')
         out = []
-        for ln in r.stdout.split('\n'):
+        for ln in rg_lines(['-e', r'^\s*(tie_fill|fill_root)\s+\S+'], list(roots)):
             m = re.match(r'(.*?\.lean):(\d+):(.*)$', ln)
             f = m and FILL.match(m.group(3))
             if not f:
