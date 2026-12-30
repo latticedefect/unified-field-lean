@@ -484,6 +484,7 @@ import Vendor.Whole.Dec30.ThesisDirac.ElectronRing
 #print axioms RH.ThesisDirac.site_balance
 #print axioms RH.ThesisDirac.joined_tendsto
 #print axioms RH.ThesisDirac.site_flow
+#print axioms RH.ThesisDirac.site_still
 #print axioms RH.ThesisDirac.load_symm
 #print axioms RH.ThesisDirac.own_is_linear
 #print axioms RH.ThesisDirac.shell_is_linear
@@ -501,6 +502,7 @@ import Vendor.Whole.Dec30.ThesisDirac.ElectronRing
 #print axioms RH.ThesisDirac.massAt_zero
 #print axioms RH.ThesisDirac.massAt_falls
 #print axioms RH.ThesisDirac.massAt_floor
+#print axioms RH.ThesisDirac.joint_bounds
 #print axioms RH.ThesisDirac.joint_mass
 #print axioms RH.ThesisDirac.jointMass_spec
 #print axioms RH.ThesisDirac.jointMass_zero

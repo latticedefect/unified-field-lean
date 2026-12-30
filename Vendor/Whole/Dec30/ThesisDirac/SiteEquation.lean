@@ -7,24 +7,24 @@ Tom, 2026-12-30: "What curves a site / I look in your notes and the tree for an 
 
 **Where it was.** Both halves are Tom's. The curvature: `CHEMICAL_POTENTIAL_RICCI_RELATIONSHIP_2026-09-06.md` §2, one step of the Ricci flow is the least of a cost and a relative entropy; in Lean `RH.ChemicalPotential.stepAction`, `lawStep_unique_min`, `lawStep_fixed_iff`. At rest a network has one curvature on all its roads, the vacuum equation (chapter 4 §4.6.7, Lemma A and Theorem H); chapter 11 §11.6.8d leaves the one with sources open.
 The matter: `12_cosmology_gravity/review_checks_2026-10-02/involution_ricci_matter_source_audit.md` takes for the source on a road the derivative of a wave's energy by the logarithm of the road's weight, writes the law `ẇ = w(R + γω²S)`, both parts measured from their means, and asks for its coupling "from a common action". `review_checks_2026-10-03/q7_channel_gradient_flow_diagram_choice_audit.md` has two such sources, from an energy linear
-and from one quadratic in the weights, solves the linear one by exponentials, and finds that descent does not choose between them. Chapter 12 §12.2.1a proposes the strength, `(25/27) φ^{−2n}`. New here: the two in one action, its least, and which source the one operator has.
+and from one quadratic in the weights, solves the linear one by exponentials, and finds that descent does not choose between them. Chapter 12 §12.2.1a proposes a strength, `(25/27) φ^{−2n}`, for the source of the `q = 7` channel. New here: the two in one action, its least, and which source the one operator has.
 
 * **`siteAction`**: the tree's action and an energy of the matter, linear in the weights. **`site_equation`**: its least, and the only one, is `siteLaw`: every road times `(1 − hκ) e^{−hm}`, divided by the sum. `joined`, `joined_tendsto`: this is a step with the curvature `κ + m`, for small `h`.
-* **`site_flow`**: it starts with `ẇ = w(mean of (κ + m) − (κ + m))`: the form of the law of 2 October, with the linear source of 3 October. So for small steps a site rests exactly if `κ + m` is one number on all its roads; for a step of any size, if `(1 − hκ) e^{−hm}` is (**`site_balance`**).
-* **`shell_is_linear`**: the energy of the network's Wilson term, `own` of `OneWilson.lean`, less `μ` times the square of the field, is a sum over the roads, each with its weight and the `load μ` of the field on it, for every `μ`; `own_is_linear` is `μ = 0`. So the matter of the one operator is a matter term of this action. **`rest_sign`**: for a field at rest its minus sign there turns into the plus sign here.
+* **`site_flow`**: it starts with `ẇ = w(mean of (κ + m) − (κ + m))`: the form of the law of 2 October, with the linear source of 3 October. So the flow stands still at its start exactly if `κ + m` is one number on all roads in use (**`site_still`**); a step of a fixed size rests exactly if `(1 − hκ) e^{−hm}` is (**`site_balance`**).
+* **`shell_is_linear`**: the energy of the network's Wilson term, `own` of `OneWilson.lean`, less `μ` times the square of the field, is a sum over the roads, each with its weight and the `load μ` of the field on it, for every `μ`; `own_is_linear` is `μ = 0`. So the matter of the one operator is a matter term of this action, up to the `½` and the total weight, by which the law of the roads is divided. **`rest_sign`**: for a field with `γ⁰u = −u`, as the solution at rest that shrinks in time has, its minus sign there turns into the plus sign here, with `ψ̄ = ψ†γ⁰`.
 * **`light_no_load`**: light loads no road. **`load_total`**: the loads of a wave of mass `μ`, summed with the weights, are `2μ` times its square (each road counted both ways); with `μ` taken off at both ends they add up to nothing.
-* `weighed`, **`weighed_is_step`**: the network with every road multiplied, and that its roads are the least of the action.
+* `weighed`, **`weighed_is_step`**: the network with every road multiplied, and that the law of its roads is `siteLaw`, so for `h > 0` the least of the action.
 * **`matter_attracts`**: let any wave load its own network, with its mass taken off, the plus sign and any strength. There the same wave has less energy for its square than its mass was, unless it loads no road.
 
-**What it teaches.** The step of a site is set by the curvature of its own network and by the matter there. Sites that start from one network have one curvature, so what first makes them differ is the matter; after that their curvatures differ too. The source is not how much of the field there is but how it differs along the roads of the network. Light is the same at every place, so it curves nothing.
-Of the two laws of 3 October both have a common action with the Ricci step; the one operator has the linear one, because its energy is linear in the roads. And with the plus sign what matter does to a site makes the site cheaper for the same wave.
+**What it teaches.** The step of a site is set by the curvature of its own network and by the matter there. Sites that start from one network have one curvature, so what first makes them differ is the matter; after that their curvatures differ too. The source on a road is how much the field differs along it, less its mass times how much of it there is at the two ends. For light both are zero, so it curves nothing.
+Of the two energies of 3 October the one operator has the linear one, because its own is linear in the roads; the quadratic one has a common action with the Ricci step too (not in Lean). And with the plus sign and its mass taken off, what matter does to a site makes the site cheaper for the same wave.
 
 **Triviality check.** `site_equation` is `lawStep_unique_min` with `e^{−hm}` taken into the curvature. `matter_attracts` is `x e^{−tx} ≤ x`, summed over the roads where the loads add up to nothing.
-**Put in:** the plus sign, except for a field at rest; the mass taken off, for the reason that on a solution the motion acts on a wave as its mass, so the operator leaves `load μ`; the strength, one number for the ratio of the two units, which stands inside `m`; the size `h` of the step and the network `p` from which it is measured.
-**Every site answers for itself.** The action has no cost for two neighbouring networks to differ. So the curvature sits where the matter is and does not reach further: this is no Newtonian field. That it is gravity is a reading, and not the one of Einstein's equation with a scalar field: there the curvature is larger where the field differs, here at rest it is smaller, `κ = Λ − m`.
+**Put in:** the plus sign, except for a field at rest that shrinks in time (the one that grows has `γ⁰u = u` and keeps the minus sign); the mass taken off, for the reason that on a solution the motion acts on a wave as its mass, so the operator leaves `load μ`; the strength, one number for the ratio of the two units, which stands inside `m`; the size `h` of the step and the network `p` from which it is measured.
+**Every site answers for itself.** The action has no cost for two neighbouring networks to differ. So the curvature sits where the matter is and does not reach further: this is no Newtonian field. That it is gravity is a reading, and not the one of Einstein's equation with a scalar field: there the curvature along a road grows with the difference of the field, here at rest `κ = Λ − m`, so for the same squares at the two ends it falls with it.
 **Tested outside Lean:** the least against 1,200 other laws, with the curvatures of 197; `matter_attracts` for all 1,512 waves of 200 random networks. Without the mass taken off it is not always so (a chain of four with the weights 1, 3, 1).
 
-What is not here: a cost between neighbouring sites; the size of the strength; the sign for a field that is not at rest.
+What is not here: a cost between neighbouring sites; the size of the strength; the sign for any other field.
 -/
 
 set_option autoImplicit false
@@ -96,7 +96,7 @@ theorem site_balance (hh : h ≠ 0) (hk : ∀ e, 0 < 1 - h * κ e) (hp : ∀ e, 
 
 omit [Fintype E] in
 open Filter Topology in
-/-- **For small steps it is the sum**: curvature plus matter. The step of the site is then a step with the curvature `κ + m`. -/
+/-- **For small steps it is the sum**: curvature plus matter. So for small `h` the step of the site is a step with the curvature `κ + m`. -/
 theorem joined_tendsto (e : E) : Tendsto (fun h => joined h κ m e) (𝓝[≠] 0) (𝓝 (κ e + m e)) := by
   have d : HasDerivAt (fun h : ℝ => 1 - (1 - h * κ e) * Real.exp (-(h * m e))) (κ e + m e) 0 := by
     have a : HasDerivAt (fun h : ℝ => 1 - h * κ e) (-κ e) 0 := by simpa using ((hasDerivAt_id (0 : ℝ)).mul_const (κ e)).const_sub 1
@@ -106,7 +106,7 @@ theorem joined_tendsto (e : E) : Tendsto (fun h => joined h κ m e) (𝓝[≠] 0
   refine (hasDerivAt_iff_tendsto_slope.1 d).congr fun h => ?_
   rw [slope_def_field, joined]; simp
 
-/-- **The start of the flow with matter**: `ẇ = w (mean of (κ + m) − (κ + m))`. The form is that of the sourced law in Tom's audit of 2 October; the source, with no weight of the road in it, is the linear one of his audit of 3 October. For small steps the site rests exactly if `κ + m` is one number on all its roads. -/
+/-- **The start of the flow with matter**: `ẇ = w (mean of (κ + m) − (κ + m))`. The form is that of the sourced law in Tom's audit of 2 October; the source, with no weight of the road in it, is the linear one of his audit of 3 October. -/
 theorem site_flow (hs : ∑ e, p e = 1) (e : E) : HasDerivAt (fun h => siteLaw h κ m p e) (p e * (∑ f, (κ f + m f) * p f - (κ e + m e))) 0 := by
   have d : ∀ f, HasDerivAt (fun h : ℝ => (1 - h * κ f) * Real.exp (-(h * m f)) * p f) (-((κ f + m f) * p f)) 0 := fun f => by
     have a : HasDerivAt (fun h : ℝ => 1 - h * κ f) (-κ f) 0 := by simpa using ((hasDerivAt_id (0 : ℝ)).mul_const (κ f)).const_sub 1
@@ -118,6 +118,20 @@ theorem site_flow (hs : ∑ e, p e = 1) (e : E) : HasDerivAt (fun h => siteLaw h
   refine ((d e).div S (by rw [z]; norm_num)).congr_deriv ?_
   rw [z, Finset.sum_neg_distrib]; simp; ring
 
+/-- **When the flow stands still at its start**: exactly if curvature plus matter is one number on all roads in use. -/
+theorem site_still (hs : ∑ e, p e = 1) : (∀ e, p e * (∑ f, (κ f + m f) * p f - (κ e + m e)) = 0) ↔ ∃ Λ : ℝ, ∀ e, p e ≠ 0 → κ e + m e = Λ := by
+  constructor
+  · intro H
+    exact ⟨∑ f, (κ f + m f) * p f, fun e he => by linarith [(mul_eq_zero.1 (H e)).resolve_left he]⟩
+  · rintro ⟨Λ, H⟩ e
+    by_cases he : p e = 0
+    · rw [he, zero_mul]
+    · have j : ∀ f, (κ f + m f) * p f = Λ * p f := fun f => by
+        by_cases hf : p f = 0
+        · rw [hf, mul_zero, mul_zero]
+        · rw [H f hf]
+      rw [Finset.sum_congr rfl fun f _ => j f, ← Finset.mul_sum, hs, mul_one, H e he, sub_self, mul_zero]
+
 end Action
 
 /-! ## The matter of the one operator is linear in the roads -/
@@ -126,13 +140,13 @@ section Matter
 
 variable {ι : Type*} [Fintype ι]
 
-/-- What a field pulls on the road from `i` to `j`: three times the square of its difference there, less `μ` times its squares at the two ends. With `μ = 0` it is the energy of Wilson's term of the network; with `μ` the mass of the wave, what is left of it when the wave moves. -/
+/-- What a field pulls on the road from `i` to `j`: three times the square of its difference there, less `μ` times its squares at the two ends. With `μ = 0`, half its sum over the roads with their weights is the energy of Wilson's term of the network (`own_is_linear`); with `μ` the mass of the wave, it is what is left of that when the wave moves. -/
 def load (μ : ℝ) (u : Matrix (Fin 4) ι ℂ) (i j : ι) : ℝ := ∑ s, (3 * ‖u s i - u s j‖ ^ 2 - μ * (‖u s i‖ ^ 2 + ‖u s j‖ ^ 2))
 
 theorem load_symm (μ : ℝ) (u : Matrix (Fin 4) ι ℂ) (i j : ι) : load μ u i j = load μ u j i :=
   Finset.sum_congr rfl fun s _ => by rw [norm_sub_rev]; ring
 
-/-- **The energy of Wilson's term of the network is a sum over its roads, each with its weight**: so it is a matter term of `siteAction`. -/
+/-- **The energy of Wilson's term of the network is a sum over its roads, each with its weight**: so it is a matter term of `siteAction`, up to the `½` and the total weight. -/
 theorem own_is_linear (w : Walk ι) (u : Matrix (Fin 4) ι ℂ) : onNet w u (own w u) = ((1 / 2 * ∑ i, ∑ j, w.π i * w.P i j * load 0 u i j : ℝ) : ℂ) := by
   have b : ∀ i j, (w.π i : ℂ) * w.P i j = w.π j * w.P j i := fun i j => by exact_mod_cast w.balance i j
   have one : onNet w u (own w u) = ∑ s, ∑ i, ∑ j, 3 * ((w.π i : ℂ) * w.P i j * (star (u s i) * (u s i - u s j))) := by
@@ -155,7 +169,7 @@ theorem own_is_linear (w : Walk ι) (u : Matrix (Fin 4) ι ℂ) : onNet w u (own
     rw [n, star_sub]; push_cast; ring
   rw [Complex.ofReal_mul, ← t]; push_cast; ring
 
-/-- **The same with the mass taken off**, for every `μ`: the energy of the network's term less `μ` times the square of the field is a sum over the roads with their weights, and `load μ` is what stands on each. On a solution the motion acts on a wave of the network as its mass, so with `μ` the mass this is, up to the sign in front, all that the operator has of the network. -/
+/-- **The same with the mass taken off**, for every `μ`: the energy of the network's term less `μ` times the square of the field is a sum over the roads with their weights, and `load μ` is what stands on each. This holds for every field. The reason to take `μ` off is that on a solution the motion acts on a wave of the network as its mass, so with `μ` the mass this is, up to the sign in front, all that the operator has of the network. -/
 theorem shell_is_linear (w : Walk ι) (μ : ℝ) (u : Matrix (Fin 4) ι ℂ) : onNet w u (own w u) - μ * onNet w u u = ((1 / 2 * ∑ i, ∑ j, w.π i * w.P i j * load μ u i j : ℝ) : ℂ) := by
   have a : ∀ s, ∑ i, ∑ j, w.π i * w.P i j * ‖u s i‖ ^ 2 = ∑ i, w.π i * ‖u s i‖ ^ 2 := fun s => Finset.sum_congr rfl fun i _ => by
     rw [← Finset.sum_mul, ← Finset.mul_sum, w.ward, mul_one]
@@ -175,7 +189,7 @@ theorem shell_is_linear (w : Walk ι) (μ : ℝ) (u : Matrix (Fin 4) ι ℂ) : o
   simp only [l, Finset.sum_sub_distrib, ← Finset.mul_sum, n]
   push_cast; ring
 
-/-- **Where the plus sign comes from.** In the one operator the network's term stands with a minus sign. For a field at rest that shrinks in time `γ⁰` is `−1` (`electron_at_rest`), so with `ψ̄ = ψ†γ⁰` that term is the energy with a plus sign. -/
+/-- **Where the plus sign comes from.** In the one operator the network's term stands with a minus sign. On the solution at rest that shrinks in time `γ⁰` is `−1` (`electron_at_rest`), so with `ψ̄ = ψ†γ⁰` that term is the energy with a plus sign. On the one that grows `γ⁰` is `1` and the minus sign stays. -/
 theorem rest_sign (w : Walk ι) {u : Matrix (Fin 4) ι ℂ} (hu : RH.QuarkPair.eg 0 * u = -u) : -onNet w (RH.QuarkPair.eg 0 * u) (own w u) = onNet w u (own w u) := by
   rw [hu]; simp [onNet]
 
@@ -227,7 +241,7 @@ theorem weighed_road (w : Walk ι) (g : ι → ι → ℝ) (hg : ∀ i j, 0 < g 
   show w.π i * (∑ j, w.P i j * g i j) * (w.P i j * g i j / ∑ k, w.P i k * g i k) = _
   field_simp
 
-/-- **The network of the site equation.** If every road is multiplied by `(1 − hκ) e^{−hm}`, the law of the roads of the new network is the step of the site from the law of the old one: the least of the action. -/
+/-- **The network of the site equation.** If every road is multiplied by `(1 − hκ) e^{−hm}`, the law of the roads of the new network is the step of the site from the law of the old one: for `h > 0` the least of the action, by `site_equation`. -/
 theorem weighed_is_step (w : Walk ι) {h : ℝ} (κ m : ι × ι → ℝ) (g : ι → ι → ℝ) (hg : ∀ i j, 0 < g i j) (hs : ∀ i j, g i j = g j i) (e : ∀ i j, g i j = (1 - h * κ (i, j)) * Real.exp (-(h * m (i, j)))) :
     edgeLaw (weighed w g hg hs) = siteLaw h κ m (edgeLaw w) := funext fun x => by
   have ne : Nonempty ι := ⟨x.1⟩

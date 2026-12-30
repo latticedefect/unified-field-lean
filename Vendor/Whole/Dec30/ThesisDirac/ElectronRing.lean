@@ -8,16 +8,16 @@ Tom, 2026-12-30: "What curves a site". Nineteenth file of the folder. The site e
 * **`electron_ring`**: the electron's wave goes round one closed ring of ten places of the network at 197, `−1, +1, −1, …`, from neighbour to neighbour, and is zero on the other seven. `ring_place`: each place of the ring has two neighbours on it, of the other sign, and one where the wave is zero.
 * **`ring_wave`**: if all roads between places of opposite sign have one weight `a`, and all roads from the ring to places where the wave is zero one weight `b`, the wave is still a wave, exactly, with the value `−6a/(2a + b)`, whatever the other roads weigh.
 * **`own_field`**: the electron's own load depends only on the kind of road, `12 − 2μ` on the ring and `3 − μ` outwards (`eLoad μ`, with `μ` taken off). So in the field that it makes itself it stays exactly on its line, for every strength `t`, with the bare mass `massAt μ t = 3 + 6/(2 + e^{(9−μ)t})`: 5 with no field, falling for `μ < 9` (`massAt_falls`), never as low as 3 (`massAt_floor`).
-* **`joint_mass`**: for every `t ≥ 0` there is exactly one mass that, taken off in the load, is the mass that comes out: `jointMass t`, the root of `m = 3 + 6/(2 + e^{(9−m)t})`. It falls from 5 with the density (`jointMass_falls`).
-* **`self_field`**, **`joint_field`**: put at every site the network that the electron's density there makes. The field stays on the electron's line with nothing on the links, and what is left is Wilson's operator for one particle with the mass `jointMass (τ|χ(x)|²)` of the place. **`self_is_least`**: that network is the only least of the site's action, from the network at 197 with no cost of curvature; `τ` is the step times the strength.
-* **`golden_makes_mass`**: at 167 each of the two golden waves, of the values `−x` with `x² = x + 1`, loads the middle bond more than the outer ones, by `5 − x`. So the network that either makes has a part along `γ⁰`, of the sign that the network's own curvature makes (`ricci_mass`). That the golden wave's load is greatest on the bond 7–8, the one that the curvature picks out, is in Tom's audit of 2 October.
+* **`joint_mass`**: for every `t ≥ 0` there is exactly one real number that, taken off in the load, is the mass that comes out: `jointMass t`, the root of `m = 3 + 6/(2 + e^{(9−m)t})`. It lies above 3 and at most at 5 (`joint_bounds`), and it falls from 5 with the density (`jointMass_falls`).
+* **`self_field`**, **`joint_field`**: put at every site the network that the electron's density there makes. The field stays on the electron's line with nothing on the links, and what is left is Wilson's operator for one particle with the mass `jointMass (τ|χ(x)|²)` of the place. **`self_is_least`**: the law of that network is the only least of the site's action, from the network at 197 with no cost of curvature and with `μ` held fixed; `τ` is the step times the strength.
+* **`golden_makes_mass`**: at 167 each of the two golden waves, of the values `−x` with `x² = x + 1`, loads the middle bond more than the outer ones, by `5 − x`. So the roads, each multiplied by its weight, have a part along `γ⁰`, of the sign that the network's own curvature makes (`ricci_mass`); with the rows divided again the sign is the same (computed). That a golden wave's load is greatest on the bond 7–8, the one that the curvature picks out, is in Tom's audit of 2 October, for the value `−φ` and with the mass left in.
 
-**What it teaches.** `CarriedLine.lean` had to put in that the links carry the electron wherever two networks differ. For the curvature that the electron makes itself its line needs no carrying: the load is the same all round the ring. What is left of the whole network is one number at every site, a mass that is smaller where there is more of the electron: an equation of a field with itself. At 167 the matter and the curvature load the same bond.
+**What it teaches.** `CarriedLine.lean` had to put in that the links carry the electron wherever two networks differ. For the curvature that the electron makes itself its line needs no carrying: the load is the same all round the ring, and the same on all ten roads outwards. What is left of the whole network is one number at every site, a mass that is smaller where there is more of the electron: an equation of a field with itself. At 167 the matter and the curvature load the same bond.
 
-**Triviality check.** `ring_wave` is one sum for a place of the ring and one for a place off it; what is of the network is the ring. That the mass falls is `matter_attracts`; the formula is new. The equation has the form of a known one, a fermion whose mass depends on its own density (Soler, Gross and Neveu), with `|χ|²` in the place of `ψ̄ψ`; the function is fixed by the ring, up to the strength.
-**Put in:** what `SiteEquation.lean` lists, the plus sign and the strength first of all. The network and the mass fit each other, but the pair is not the least of a joint action over the field too: that would be light on the unchanged network. For the golden waves also that the motion keeps the plane.
-**Two limits.** The line stays, but its length on the network changes, by `(2e^{−2t} + e^{2t})/3` for its square when 5 is taken off; links that keep the product between two networks would have to make up for it, and here the links are 1. **And with the network's own Ricci step on top** the line moves a little with the density: computed, between a site with none and one with `t = 0.1`, `0.005` of the electron leaks for a step of `0.3` and `0.014` for `0.6`; the masses at the two sites are `5.01` and `4.73`, and `5.02` and `4.75`.
-**Tested outside Lean:** the line and the formula at three strengths, against the 17 by 17 matrix. An independent reader computed that at 197 the electron is the only wave besides light that keeps its line in its own field, and found 14 such waves at the 58 levels from 11 to 293 that were tried.
+**Triviality check.** `ring_wave` is one sum for a place of the ring and one for a place off it; what is of the network is the ring. That the mass is below 5 when 5 is taken off is `matter_attracts`; the formula, and the falling for other `μ` and for the mass that fits, are new. The equation has the form of a known one, a fermion whose mass depends on its own density (Soler, Gross and Neveu), with `|χ|²` in the place of `ψ̄ψ`; the function is fixed by the ring, up to the strength.
+**Put in:** what `SiteEquation.lean` lists, the plus sign and the strength first of all. The network and the mass fit each other, but at a fixed square of the field the pair is only a stationary point of a joint action; its least is light on the unchanged network (computed). For the golden waves also that the motion keeps the hands `Z`.
+**Two limits.** The line stays, but its length on the network changes, by `(2e^{−2t} + e^{2t})/3` for its square when 5 is taken off; links that keep the product between two networks would have to make up for it, and here the links are 1. **And with the network's own Ricci step on top** the line moves a little with the density: computed, between a site with none and one with `t = 0.1`, `0.005` of the electron leaks for a step of `0.3` and `0.014` for `0.6`; the masses at the two sites are `5.01` and `4.73`, and `5.02` and `4.75` (all with 5 taken off).
+**Tested outside Lean:** the line and the formula at three strengths, against the 17 by 17 matrix. An independent reader computed that at 197 the electron is the only wave besides light that keeps its line in its own field, and found 15 such waves at the 58 levels from 11 to 293 that were tried, one each at 15 of them.
 
 What is not here: solutions of the equation of `joint_field`; other matter at 197; the golden waves in the field that they make, which do turn there.
 -/
@@ -135,8 +135,22 @@ theorem massAt_floor (μ t : ℝ) : 3 < massAt μ t := by
 
 /-! ## The mass that fits -/
 
+/-- A mass that fits lies above 3 and at most at 5. -/
+theorem joint_bounds {t m : ℝ} (ht : 0 ≤ t) (h : massAt m t = m) : 3 < m ∧ m ≤ 5 := by
+  have lo := massAt_floor m t
+  refine ⟨by linarith, not_lt.1 fun hm => ?_⟩
+  have p := Real.exp_pos ((9 - m) * t)
+  have h2 : 6 = (m - 3) * (2 + Real.exp ((9 - m) * t)) := by
+    rw [massAt] at h
+    have h3 : 6 / (2 + Real.exp ((9 - m) * t)) = m - 3 := by linarith
+    rw [← h3]; field_simp
+  rcases le_or_gt m 9 with h9 | h9
+  · have : 1 ≤ Real.exp ((9 - m) * t) := Real.one_le_exp (mul_nonneg (by linarith) ht)
+    nlinarith
+  · nlinarith
+
 /-- **For every strength there is one mass that fits**: taken off in the electron's load it is the mass that comes out. -/
-theorem joint_mass {t : ℝ} (ht : 0 ≤ t) : ∃! m : ℝ, (3 < m ∧ m ≤ 5) ∧ massAt m t = m := by
+theorem joint_mass {t : ℝ} (ht : 0 ≤ t) : ∃! m : ℝ, massAt m t = m := by
   have key : ∀ {m : ℝ}, 3 < m → m ≤ 5 → massAt m t = m → Real.exp ((9 - m) * t) = (12 - 2 * m) / (m - 3) := fun {m} a b h => by
     have p := Real.exp_pos ((9 - m) * t)
     rw [massAt] at h
@@ -154,7 +168,7 @@ theorem joint_mass {t : ℝ} (ht : 0 ≤ t) : ∃! m : ℝ, (3 < m ∧ m ≤ 5) 
   obtain ⟨m, ⟨m1, m2⟩, h⟩ := intermediate_value_Icc' (by norm_num) c ⟨hi, lo.le⟩
   have h : massAt m t = m := by linarith [show massAt m t - m = 0 from h]
   have m3 : 3 < m := by have := massAt_floor m t; linarith
-  refine ⟨m, ⟨⟨m3, m2⟩, h⟩, ?_⟩
+  refine ⟨m, h, ?_⟩
   -- and not two
   have no : ∀ {x y : ℝ}, 3 < x → y ≤ 5 → x < y → massAt x t = x → massAt y t = y → False := fun {x y} a b xy hx hy => by
     have ex := key a (by linarith) hx; have ey := key (by linarith) b hy
@@ -187,17 +201,19 @@ theorem joint_mass {t : ℝ} (ht : 0 ≤ t) : ∃! m : ℝ, (3 < m ∧ m ≤ 5) 
     rw [← mul_div_assoc, div_le_div_iff₀ (by positivity) qy] at t2
     have : (9 - y) * 3 ≤ 3 * (5 - y) * (6 - x) := le_of_mul_le_mul_right (by linarith [t2]) qy
     nlinarith
-  rintro y ⟨⟨y1, y2⟩, hy⟩
+  intro y hy
+  obtain ⟨y1, y2⟩ := joint_bounds ht hy
   rcases lt_trichotomy y m with g | g | g
   · exact (no y1 m2 g hy h).elim
   · exact g
   · exact (no m3 y2 g h hy).elim
 
-/-- The bare mass of the electron and its field together. -/
+/-- The bare mass of the electron and its field together; for `t < 0`, which has no use here, it is set to 5. -/
 def jointMass (t : ℝ) : ℝ := if h : 0 ≤ t then (joint_mass h).choose else 5
 
 theorem jointMass_spec {t : ℝ} (ht : 0 ≤ t) : (3 < jointMass t ∧ jointMass t ≤ 5) ∧ massAt (jointMass t) t = jointMass t := by
-  rw [jointMass, dif_pos ht]; exact (joint_mass ht).choose_spec.1
+  have h : massAt (jointMass t) t = jointMass t := by rw [jointMass, dif_pos ht]; exact (joint_mass ht).choose_spec.1
+  exact ⟨joint_bounds ht h, h⟩
 
 theorem jointMass_zero : jointMass 0 = 5 := by
   have := (jointMass_spec le_rfl).2; rw [massAt_zero] at this; exact this.symm
@@ -218,7 +234,7 @@ theorem jointMass_falls : StrictAntiOn jointMass (Set.Ici 0) := fun s hs t ht h 
   have hi : massAt 5 s - 5 ≤ 0 := by have := (massAt_falls (μ := 5) (by norm_num)).antitone (show (0 : ℝ) ≤ s from hs); rw [massAt_zero] at this; linarith
   obtain ⟨m, ⟨m1, m2⟩, hm⟩ := intermediate_value_Icc' d cont ⟨hi, by linarith⟩
   have hm : massAt m s = m := by linarith [show massAt m s - m = 0 from hm]
-  have same : m = jointMass s := (joint_mass hs).unique ⟨⟨by linarith, m2⟩, hm⟩ ⟨⟨a, b⟩, e⟩
+  have same : m = jointMass s := (joint_mass hs).unique hm e
   have eq : jointMass t = jointMass s := le_antisymm (same ▸ m1) hn
   rw [eq, e] at g; exact lt_irrefl _ g
 
@@ -251,10 +267,10 @@ theorem joint_field {τ : ℝ} (hτ : 0 ≤ τ) (χ : (Fin 4 → ℤ) → Fin 4 
   have h := self_field τ (fun y => jointMass (τ * much (χ y))) (L := fun _ _ => 1) (z := fun _ _ => 1) (fun x v _ => by rw [Matrix.one_mulVec, one_smul]) χ x
   rwa [show (fun y => (massAt (jointMass (τ * much (χ y))) (τ * much (χ y)) : ℂ)) = fun y => (jointMass (τ * much (χ y)) : ℂ) from funext fun y => by rw [(jointMass_spec (mul_nonneg hτ (much_nonneg _))).2]] at h
 
-/-- **That network is the least of the site's action**, and the only one: with no cost of curvature, from the network at 197, for the electron's load with the strength `γ` and a step `h`. So `τ` is `hγ`. -/
+/-- **The law of that network is the least of the site's action**, and the only one: with no cost of curvature, from the network at 197, for the electron's load with the strength `γ` and a step `h`. So `τ` is `hγ`. The number `μ` is held fixed; for `joint_field` it is the mass that comes out. -/
 theorem self_is_least {h : ℝ} (hh : 0 < h) (γ μ : ℝ) (χ : Fin 4 → ℂ) :
     let m : Fin 17 × Fin 17 → ℝ := fun e => γ * load μ (Matrix.vecMulVec χ fun i => (eWave i : ℂ)) e.1 e.2
-    ∀ x, IsLaw (edgeLaw net197) x → siteAction h (fun _ => 0) m (edgeLaw net197) (edgeLaw (ownNet μ (h * γ * much χ))) ≤ siteAction h (fun _ => 0) m (edgeLaw net197) x ∧
+    IsLaw (edgeLaw net197) (edgeLaw (ownNet μ (h * γ * much χ))) ∧ ∀ x, IsLaw (edgeLaw net197) x → siteAction h (fun _ => 0) m (edgeLaw net197) (edgeLaw (ownNet μ (h * γ * much χ))) ≤ siteAction h (fun _ => 0) m (edgeLaw net197) x ∧
       (siteAction h (fun _ => 0) m (edgeLaw net197) x = siteAction h (fun _ => 0) m (edgeLaw net197) (edgeLaw (ownNet μ (h * γ * much χ))) ↔ x = edgeLaw (ownNet μ (h * γ * much χ))) := by
   intro m
   have e : edgeLaw (ownNet μ (h * γ * much χ)) = siteLaw h (fun _ => 0) m (edgeLaw net197) :=
@@ -263,7 +279,7 @@ theorem self_is_least {h : ℝ} (hh : 0 < h) (γ μ : ℝ) (χ : Fin 4 → ℂ) 
   have hp : ∀ e, 0 ≤ edgeLaw net197 e := fun e => div_nonneg (mul_nonneg (net197.π_pos _).le (net197.P_nonneg _ _)) S.le
   have hs : ∑ e, edgeLaw net197 e = 1 := by unfold edgeLaw; rw [← Finset.sum_div, div_self S.ne']
   rw [e]
-  exact (site_equation hh (fun _ => by norm_num) hp hs).2
+  exact site_equation hh (fun _ => by norm_num) hp hs
 
 /-! ## Both golden waves at 167 make the mass that the curvature makes -/
 
