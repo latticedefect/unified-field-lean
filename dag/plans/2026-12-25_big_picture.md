@@ -8494,6 +8494,14 @@ Tom: "isn't the frey cureve like a big deal", "Build the Frey chain". Join 542 (
 
 **What it teaches.** The parity barrier of the twin prime problem is the parity of the Mordell–Weil rank in one family of elliptic curves. Strong BSD reads the same nodes as `I₂` fibres with Tamagawa number 2, so the twin parity is the parity of the exponent of the odd Tamagawa product.
 
+### 10.506 The 30th: every echo leaks to one side
+
+Tom: "okay lets get crazy with it". Join 544 (10 theorems, standard axioms, RH and ERH underneath).
+
+**What it says.** A mode dark at the opened cell keeps its roots and stays on the critical line (`dark_stays`, `dark_on_line`), at every prime level (`every_level_cusp_forms`): on the line exactly the cusp forms, every other non-real resonance to the left. The modular echo `Λ(2s − 1)/Λ(2s)` is lossless across the line (`echo_mirror`) and every resonance in the strip is on `Re s = ¼` (`modular_resonance`, by RH), and the same for every number field (`number_field_resonance`, by OpenAI's ERH). `one_side` states the three together.
+
+**What it teaches.** Every echo leaks to the same side; the finite networks to many depths, the arithmetic ones to one. That one depth is RH read on the cusp.
+
 ### 10.507 The 30th: the zero pattern from the packing
 
 Tom: "Both". Join 545 (`LeechShells.lean`; `Leech.lean`, `DilationCharge.lean` rebased).

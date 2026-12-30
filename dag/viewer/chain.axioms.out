@@ -5,11 +5,14 @@
 -- module Vendor/Whole/Dec30/MassRule/MassRule.lean 56476334a920a385
 -- module Vendor/Whole/Dec30/MassRule/TurnCost.lean 17bc76ff5b9dd2a2
 -- module Vendor/Whole/Dec30/MassRule/TurnHand.lean 345f24e9dec6090d
+-- module Vendor/Whole/Dec30/OpenEnd/ArithmeticEcho.lean 4b383252b2ca4c83
 -- module Vendor/Whole/Dec30/OpenEnd/At167.lean 4101fe4f0af8f8db
+-- module Vendor/Whole/Dec30/OpenEnd/CuspForms.lean 5d2ce4d9de7709c8
 -- module Vendor/Whole/Dec30/OpenEnd/Echo.lean b8ec5d1837086272
 -- module Vendor/Whole/Dec30/OpenEnd/EveryLevel.lean 3990c3d01afd46b8
 -- module Vendor/Whole/Dec30/OpenEnd/FractalInvariance.lean ca4c25cc7b12256f
 -- module Vendor/Whole/Dec30/OpenEnd/GoldenAngle.lean 8d9622db74c39433
+-- module Vendor/Whole/Dec30/OpenEnd/OneSide.lean 9ef8b7a4b57cbdab
 -- module Vendor/Whole/Dec30/OpenEnd/Pentagon.lean f44c818db9baab9f
 -- module Vendor/Whole/Dec30/OpenEnd/Ray.lean 80c7bd3ad1074f51
 -- module Vendor/Whole/Dec30/OpenEnd/RayLight.lean 8e7a97c132c5b9e9
@@ -110,6 +113,13 @@
 'RH.OpenEnd.ResonanceEveryLevel.family_secular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.ResonanceEveryLevel.family_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.ResonanceEveryLevel.every_level_resonances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.CuspForms.dark_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.CuspForms.dark_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.CuspForms.every_level_cusp_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ArithmeticEcho.echo_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ArithmeticEcho.modular_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ArithmeticEcho.number_field_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.OneSide.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.mass_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.light_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.energy_momentum' depends on axioms: [propext, Quot.sound]
@@ -127,4 +137,4 @@
 'RH.TwistedNode.sky_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwistedNode.two_skies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinNode.twelve_pentagons' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7899 MB, largest Lean process 4536 MB, 114 s compiling, done
+memguard: lowest available 7702 MB, largest Lean process 7891 MB, 34 s compiling, done

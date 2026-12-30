@@ -35,6 +35,9 @@ CITED = [
     (O + 'WindingEveryLevel', ['every_level_walls']),
     (O + 'ResonanceLocation', ['null_quadratic', 'resonance_outside', 'resonance_left_of_line', 'resonance_167']),
     (O + 'ResonanceEveryLevel', ['symm_herm', 'family_diag', 'family_secular', 'family_resonance', 'every_level_resonances']),
+    (O + 'CuspForms', ['dark_stays', 'dark_on_line', 'every_level_cusp_forms']),
+    (O + 'ArithmeticEcho', ['echo_mirror', 'modular_resonance', 'number_field_resonance']),
+    (O + 'OneSide', ['one_side']),
     (MR + 'MassRule', ['mass_rule', 'light_iff', 'energy_momentum']),
     (MR + 'TurnCost', ['pair_is_dirac', 'mass_of_phase', 'fair_turns_no_mass']),
     (MR + 'TurnHand', ['crystal_no_mass', 'every_turn', 'mass_is_rate']),
@@ -66,6 +69,12 @@ BODY = N.STORY + r'''
   <p>Opening a cell multiplies the closed determinant by 1 + (u − qu²)G<sub>c</sub>(u), where G<sub>c</sub> is the network's Green function at that cell ({{open_green}}, {{secular}}); its Taylor coefficients are the Hecke operators' diagonal entries there ({{green_taylor}}), and the echo is its ratio at the two mirror points ({{echo_green}}). At 167, G<sub>c</sub> is the Stieltjes transform of a probability measure with weight U<sub>ci</sub>² on mode i ({{weight_eq}}), every pole but the photon's on Ramanujan's range ({{cusp_ramanujan}}, {{leaking167}}).</p>
   <p>Where those resonances lie follows from the opened matrix read on its own null vector ψ: its weight N, its weight M at the opened cell and ⟨ψ, Bψ⟩ satisfy a real quadratic in u ({{null_quadratic}}), so a non-real resonance has q|u|²(N − M) = N. It lies on or outside the critical circle, on it exactly when its mode is dark at the cell ({{resonance_outside}}); in u = q<sup>−s</sup>, Re s ≤ ½ ({{resonance_left_of_line}}), at every cell of the 167 network ({{resonance_167}}). Opening a cell pushes every mode that touches it off the critical line, always to the same side, each to its own radius; the golden pair, dark at a flip-fixed cell, stays on the line.</p>
   <p>None of this is special to 167. For every half-step family the balance of the masses makes the symmetrised step Hermitian ({{symm_herm}}), so the spectral theorem diagonalises the step with nonnegative weights at each cell ({{family_diag}}): opened at any cell, the resonances are the roots of one secular equation with a probability measure of weights ({{family_secular}}), and every non-real one has Re s ≤ ½ ({{family_resonance}}). With the tree's supersingular Hecke family this holds at every prime level p and every ℓ ≠ p ({{every_level_resonances}}).</p>
+</section>
+
+<section class="story" id="side">
+  <h2>Every echo leaks to one side</h2>
+  <p>A network opened at one cell, with an end attached there, is the graph form of a surface with one cusp, and its echo is the scattering matrix. A mode with no weight at the cell has no constant term at the cusp: it is a cusp form. It keeps its roots when the cell is opened ({{dark_stays}}), on the critical circle for a Ramanujan mode ({{dark_on_line}}), and at every prime level the resonances on the critical line are exactly these ({{every_level_cusp_forms}}). Everything else leaks to Re s &lt; ½, each mode to its own depth.</p>
+  <p>The modular surface has one cusp too. Its echo Λ(2s − 1)/Λ(2s) is lossless across the line ({{echo_mirror}}), and every resonance of it in the strip lies on Re s = ¼, by the Riemann hypothesis ({{modular_resonance}}); for every number field the same, by OpenAI's theorem ({{number_field_resonance}}). Together ({{one_side}}): every echo leaks to the same side of the critical line, the finite networks to many depths, the arithmetic echoes to one. One depth for every resonance is the Riemann hypothesis read on the cusp.</p>
 </section>
 
 <section class="story" id="pent">
@@ -195,5 +204,5 @@ if __name__ == '__main__':
     PENT, WIND = N.W + O + 'Pentagon.lean', N.W + O + 'Winding.lean'
     code = {'__RIM__': N.block(PENT, 'def rim'), '__WIND__': N.block(WIND, 'def wind'), '__IH__': N.block(WIND, 'def iharaLog')}
     N.build('chain', 'The derivation chain, in Lean', CITED, BODY, SCRIPT.replace('__NET__', dump({k: net[k] for k in ('B', 'w', 'fr')})),
-            [('chain', 'The chain'), ('echo', 'Echoes'), ('shells', 'Shells'), ('leak', 'Leaking at 167'), ('pent', 'The pentagon'), ('mass', 'Mass'),
+            [('chain', 'The chain'), ('echo', 'Echoes'), ('shells', 'Shells'), ('leak', 'Leaking at 167'), ('side', 'One side'), ('pent', 'The pentagon'), ('mass', 'Mass'),
              ('wind', 'The winding'), ('scale', '144 and 137'), ('had', 'Already proved'), ('open-s', 'What is proved')], code)
