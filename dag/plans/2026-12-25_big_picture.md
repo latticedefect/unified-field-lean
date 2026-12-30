@@ -8509,3 +8509,11 @@ Tom: "Both". Join 545 (`LeechShells.lean`; `Leech.lean`, `DilationCharge.lean` r
 **What it says.** Leech has a vector of every norm `2k ≥ 4` (`leech_shell_exists`). With the kissing law's zeros at the Leech vectors, `f` and `𝓕f` vanish on every sphere `‖x‖² = 2k ≥ 4` with double zeros beyond the first, and so does `a` (`f + 𝓕f = 2c₁a`); `a`'s identity and the `τ(2)` relation no longer use Math Inc's zeros of `a` and `b`.
 
 **What it teaches.** The magic function's zero pattern is the packing's tightness read on every sphere the lattice meets.
+
+### 10.508 The 30th: the two fibres and the centre
+
+Tom: "two spinning fibers vortex and ricci flow". Join 546 (`RH.FibreGinibre`, 23 theorems, standard axioms).
+
+**What it says.** Split SU(2) into its two linked Hopf circles: a plaquette conditioned on the base is an abelian system with two negative couplings, frustrated on its own (`re_trace_plaq`, `no_ferro_shift`); no twist, base average or Ricci flow repairs it.
+
+**What it teaches.** The obstruction to Ginibre for SU(2) is the centre itself, `j² = −1`, reached by going twice along the other fibre: the twist and the frustration are one element.

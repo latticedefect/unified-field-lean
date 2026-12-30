@@ -15078,3 +15078,15 @@ Tom: "Both / a's identity first, then the Leech-shell lemma and the τ(2) relati
 **What it teaches.** The whole zero pattern of the dimension-24 magic function at the radii `√(2k)`, `k ≥ 2` (single zeros of `f` and `𝓕f`, double zeros beyond the kissing radius, and the same for `a`) is forced by the tightness of the Cohn–Elkies bound on Leech together with the fact that Leech meets every sphere `‖x‖² = 2k ≥ 4`. Math Inc computed it from the `sin²` factor of the modular-form integrals; here it is a consequence of the packing. `a`'s identity `N · 2a′(2) + 12a(0) = 0` and the `τ(2)` relation now rest on the law.
 
 **What it is not.** The theorems that take Math Inc's computed values (`kissing_from_slope` with `f′(2)`, `tau_two_from_magic` with the three values at `√2`, and `f(0) = 1` itself) use whatever those values rest on.
+
+## 546. The two spinning fibres of SU(2): the Hopf reduction of a plaquette is frustrated by the centre itself, 2026-12-30
+
+Tom: "we should have that naviar stokes two spinning fibers vortex and ricci flow". Lean: `Vendor/Whole/Dec30/FiveProved/FibreGinibre.lean` (`RH.FibreGinibre`, 23 theorems printed, standard axioms; built by a builder agent, rebuilt and checked by the main session).
+
+**What was there**, used by name or read: `hopf_gauss`, `hopf_linked_once`, `hopf_linked`, `hopf_disc_once`, `light_hand_is_linking` (`Dec28/HopfLink/`: any two Hopf circles are linked once); the explainer's two vortex filaments (`scripts/explainer/sec/p1_fluids.py` `filaments`, Python only); `su2_pair_of_anticomm`; `coe_sun2_eq_quatMat`; `four_point` (CurvatureBite); `roundThree_ricciFlow`, `coupling_ricciFlow_iff`, `universe_life`; `fibres_spec`, `fiber_coset` (discrete Hopf fibrations). No Lean Ginibre inequality in any folder.
+
+**What is here.** `exists_tor` (`U = [[c e^{iξ}, −s e^{−iζ}], [s e^{iζ}, c e^{−iξ}]]`: S³ as the join of two linked circles, through `±1` and `±j`), `tor_torus`, `haar_bi`, `tor_centre`, `off_sq` (the `j`-fibre squares to `−1`); `re_trace_pair`: for two links the fibres decouple with nonnegative coefficients; **`re_trace_plaq`**: the plaquette is a sum over 16 characters of the fibre phases with real coefficients, two of them negative (the paths that take the `j`-component of two links on one side, `j·j = −1`); `re_trace_plaq_aligned`: on one fibre it is U(1) Wilson; **`no_ferro_shift`**, `no_ferro_shift_twist`, `avg_no_ferro_shift`: no choice of origins on the fibres, no twist and no positive average over base points makes the conditioned plaquette ferromagnetic.
+
+**What it teaches.** Conditioning SU(2) on the Hopf base leaves an abelian system, as the pointer said, but every plaquette is frustrated on its own, and the frustrating sign is `j² = −1`: the centre, the element the twist inserts. The ℤ₂ glass of the other decomposition and this sign are one object: the centre reached by squaring a point of the linked fibre, the same non-commutativity as the curvature bracket in `four_point`. The Ricci flow of S³ only rescales the radii and cannot remove it.
+
+**Left.** The SU(2) Ginibre inequality; U(1) Ginibre in Lean for the aligned sector (not in any folder).
