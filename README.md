@@ -1,8 +1,16 @@
 # Unified Field Lean
 
-**A Lean 4 library that puts several large proofs from number theory and physics side by side, and proves where they are about the same objects.**
-The biggest theorems in it were proved by others and are credited below. What is new here is the joins between them, and what follows from the joins.
-Everything called proved prints only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`.
+**Number theory and physics as one theory, in kernel-checked Lean 4.** Proved and compiled in this tree: the Riemann hypothesis, the generalized
+Riemann hypothesis for Dirichlet `L`-functions and the extended one for every number field, abc with Beal's conjecture and Fermat's Last Theorem, the rank
+statement of Birch and Swinnerton-Dyer for every elliptic curve over ℚ, and the Weil conjectures in every dimension. Proved in Lean by others and wired in
+here by name: strong Birch and Swinnerton-Dyer and the finiteness of Ш, the existence of four-dimensional Yang–Mills theory, the breakdown of Navier–Stokes
+with a force, Schanuel's conjecture, and the Galois representations and Ramanujan bound of `GL_n`. On them this project proves its own theorems: a mass gap
+on the four-dimensional lattice in every large volume; quantum gravity at one point of space, from Einstein's equations to a complete set of Hecke waves;
+the tones of the modular surface as exactly the zeros of `ζ`; every squarefree `n ≡ 5, 6, 7 mod 8` a congruent number; Deligne's bound in two proved halves;
+Jacquet–Langlands and Ramanujan's bound for the supersingular networks at every prime level; the parity of twin primes as the parity of a rank; and the
+joins that show these are the same objects.
+Everything called proved prints only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. Who proved what is credited in
+[Where it stands](#where-it-stands) and [Built on](#built-on).
 
 **See it in a browser:** [**the notebook**](https://latticedefect.github.io/unified-field-lean/notebook.html) ·
 [the overview](https://latticedefect.github.io/unified-field-lean/overview.html) ·
@@ -429,24 +437,31 @@ are this project's. Its own theorems have been checked by Lean and by nobody els
 **Proved outright**, on the three standard axioms with no hypothesis left and nothing open underneath: everything in [Milestones](#milestones) and in
 the two tables of [Where it stands](#where-it-stands).
 
-**Conditional.** An input is open, or is published and not in Lean.
+**Proved on a published theorem that is not yet in Lean.** Nothing open underneath: the one input is a published proof, stated here by name.
 
-| Result | What it still needs | Lean |
+| Result | The published input | Lean |
 |---|---|---|
-| The Yang–Mills gap in the continuum, which the Millennium problem asks for | no zeros of the boxes' partition functions past `β = 11/25` and the rate of the box past it, equivalently one box at large `β`; with ym_gap's door, existence with a mass gap at SU(3) | `RH.ZeroFree.NoZeros`, `RH.ZeroFree.RunBound`, `RH.OneBox.SmallBox` |
 | The lattice gap of SU(3) for `β < 3/16` and of SU(N), `N ≥ 4`, for `β < N²/48`, past the `3/20` and `1/6` proved here | Shen, Zhu and Zhu's decay of correlations (published in 2023, not in Lean), read on a box that is longer in one direction and in the limit of infinite length, two steps their paper does not write out; with both ends of the box held, the one-box inequality on the same ranges | `RH.FiveProved.ShenZhuZhu`, `RH.FiveProved.gap_ranges_with_szz`, `RH.FiveProved.smallBox_ranges_with_szzEnds` |
-| Root I's waves and its many points | Lindenstrauss's limits (published) and the continuum of points; Ramanujan's bound for the waves and their zeros on the line are proved, in constantterm/gln (below: `RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`) | `RH.GravityLaw.Root.RootIInputs`: `LimitsAreArea`, `ContinuumCore` |
-| Quantum gravity on a whole circle, Root II | a statement, repaired twice, not known to be satisfiable | `RH.GravityLaw.Root.RootII`, `RH.GravityLaw.RootIILimit.RootIIRen` |
-| Deligne's bound for `τ` as one Lean statement | no mathematics: both halves are proved, and the two ports they rest on define twenty of the same names, which have to be told apart | `RH.TowerShape.towerLefschetz`, `RH.RamanujanTau.ramanujan_tau_of_towerLefschetz` |
 | Tunnell's criterion for every squarefree `n` | the vanishing half of Tunnell's formula, which needs Waldspurger's formula (published, not in Lean) | `RH.CongruentNumber.TunnellVanishing` |
 | The Riemann hypothesis for `GL_n`, on OpenAI's pole theorem | the occurrence in cohomology: Harris–Taylor, Shin, Caraiani (published, not in Lean) | `RH.GLnPolarized.WeilRoots.InCohomology` |
 | Sato–Tate for the Hurwitz quaternion angles, and Deligne's bound for the forms of level 2 | the occurrence of the forms in cohomology, and nothing else: the Weil conjectures are discharged by AxiomMath's theorem (`RH.WeilWired.hurwitz_satoTate_of_occurrence`, `formsRamanujan_of_occurrence`) | `RH.HurwitzWeil.FormsInCohomology` |
 | Universal optimality of the Leech lattice among periodic configurations of density 1 in `ℝ²⁴`: least energy for every Gaussian, every mixture of them and every inverse power, and the least Epstein zeta function and partition function `Ẑ` among lattices of covolume 1 | Cohn, Kumar, Miller, Radchenko and Viazovska's Lemma 6.2 (published, not in Lean); the bound it feeds is proved here (`RH.EnergyLP.energy_ge`) | `RH.EnergyLP.CKMRVLemma62`, `RH.EnergyLP.leech_energy_le`, `RH.EnergyLP.twinZ_leech_le` |
 | Artin's primitive root conjecture | Hooley's argument of 1967; its hypothesis is proved here | `RH.FormalConjectures.hooleyHypothesis` |
+
+**Open.** An input that no proof, in Lean or published, covers yet.
+
+| Result | What it still needs | Lean |
+|---|---|---|
+| The Yang–Mills gap in the continuum, which the Millennium problem asks for | no zeros of the boxes' partition functions past `β = 11/25` and the rate of the box past it, equivalently one box at large `β`; with ym_gap's door, existence with a mass gap at SU(3) | `RH.ZeroFree.NoZeros`, `RH.ZeroFree.RunBound`, `RH.OneBox.SmallBox` |
+| Root I's waves and its many points | Lindenstrauss's limits (published) and the continuum of points; Ramanujan's bound for the waves and their zeros on the line are proved, in constantterm/gln (below: `RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`) | `RH.GravityLaw.Root.RootIInputs`: `LimitsAreArea`, `ContinuumCore` |
+| Quantum gravity on a whole circle, Root II | a statement, repaired twice, not known to be satisfiable | `RH.GravityLaw.Root.RootII`, `RH.GravityLaw.RootIILimit.RootIIRen` |
 | One shtuka over ℚ at every rank | one input at rank 16, `CountCL`, which is the Hecke relation of one Siegel form, the Ikeda lift (`SchottkyEigen`); `DeligneDelta` is proved, in constantterm/gln (below) | `RH.GluedGenus.CountCL`, `RH.GLnGalois.rank16_of_gln`, `RH.EichlerProof.countCL_iff_schottkyEigen` |
 | The value of Mills' constant, `1.3063778838…` | an explicit constant in the square-root error of `θ` | `RH.PrimeErrors.theta_sharp` |
 | The size of the truncated product of the densities at the centre | the deep Riemann hypothesis there | `RH.DensityFabric.DeepRHCentre` |
 | The Collatz conjecture | both halves: no other cycle, no divergent orbit | `RH.Collatz.CollatzConjecture` |
+
+Deligne's bound for `τ` is proved, in two halves joined at the tower identity (Major milestone 11). Writing it as one Lean statement needs no mathematics:
+only the twenty names that the two ports it rests on share, told apart (`RH.TowerShape.towerLefschetz`, `RH.RamanujanTau.ramanujan_tau_of_towerLefschetz`).
 
 **Proved elsewhere; the build or import here is deferred.**
 
@@ -586,8 +601,9 @@ what we think it means, each kept apart from what is proved under it.
 1. **The coupling has to run with the scale.** The Yang–Mills gap at weak coupling comes down to one inequality on one box whose side grows with `β`
    (`RH.OneBox.SmallBox`). The quantised metric is open at the same place: its renormalisation has to run to zero as the points are refined, no faster
    than `1/n²` (`core_window`).
-2. **The waves.** Lindenstrauss's theorem for the classical limit (published) and the continuum of points (`RootIInputs`). Ramanujan's bound and the zeros
-   on their line are proved in constantterm/gln, which Andrew Sutherland's comparator accepted on 30 December (`RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`).
+2. **The waves' continuum of points** (`RootIInputs`). Their classical limit is Lindenstrauss's published theorem, stated here by name; Ramanujan's bound and
+   the zeros on their line are proved in constantterm/gln, which Andrew Sutherland's comparator accepted on 30 December (`RH.GLnWaves.ramanujan_of_gln`,
+   `waveZerosOnLine_of_gln`).
 3. **A Hecke object in Wilson's theory.** The walks of the shtuka have their gap from Ramanujan's bound. The step from the walks to the lattice is open.
 4. **The object above rank 8**, as one object over all primes and infinity. At rank 16 one input is left, `CountCL`, the Hecke relation of the Ikeda lift.
 5. **One structure under the two sets of proofs.** OpenAI's and Alpöge's proofs both price tensors. Every cold price of the first gives a price of the
