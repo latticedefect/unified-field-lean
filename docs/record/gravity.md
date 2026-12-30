@@ -905,6 +905,9 @@ On the rung `D = 4s > 2` of the fold ladder stand a Kerr hole, an anti-de Sitter
 (`threshold_s`, `half_boost_closed`). In the gauge theory's single-letter Boltzmann factor `y` the share is `2y/(1 + y²)`, and `½` is Hagedorn's `y = 2 − √3`
 (`boost_boltzmann`, `half_boost_hagedorn`). Not here: any motion through the threshold.
 
+On the same rungs the Polyakov loop's mass squared is `2√(4s − 1)(1 − s)` (`RH.ConfinedPeak.closed_form`). For `s ≥ ¼` it is largest exactly at `s = ½` (`peak`), and the
+confined phase is a well exactly while `s < 1` (`confined_until`).
+
 The anti-de Sitter hole's equation of state, for `d > 2`: with the mass and the pressure in the units of the tree's free energy, `p/ε = tanh(log ρ)/(d − 1)` at the
 horizon radius `ρ` (`RH.HotHole.eos_tanh`), so it is zero at Hawking and Page's point (`eos_hawkingPage`) and tends to `1/(d − 1)` as the large hole gets hot (`eos_hot`),
 with `p` growing like the `d`-th power of the temperature (`stefan_boltzmann`). The limit is `tanh(½ log q)`, `q = d/(d − 2)`, the speed of the two rays at `s = 1`
