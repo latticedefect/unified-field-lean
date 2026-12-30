@@ -13545,3 +13545,20 @@ Tom: "Leech designs and Δ²: 196560 minimal vectors as an 11-design, then the L
 **What it teaches.** Lehmer's question has one shape at rank 8 and rank 24. A lattice without short vectors forces its weighted theta series into a cusp form: `Δ` for `E8` at degree 8 (weight `4 + 8`), `Δ²` for Leech at degree 12 (weight `12 + 12`, order 2 because Leech has no roots). The shell is a design one degree further exactly where that cusp form's coefficient vanishes: `τ(n) = 0` for `E8`, `d₂(m) = 0` for Leech. At weight 24 the cusp space is two-dimensional, and `Δ²` is the difference of its two eigenforms over `ℚ(√144169)`. So a Leech shell is a 12-design exactly where the two conjugate eigenforms meet, and Lehmer for `Δ²` says they never meet past `q¹`. It is true for every `m < 50`.
 
 **What it is not.** `LehmerDeltaSq` is proved only for `m < 50`. `IsIsoDesign` is the harmonic condition in isotropic form; that the `ℓ_aᵏ` span the harmonic polynomials is classical and not in the tree, so for shells other than `S_2` the moment form is not derived. "Eigenform" means `T₂`-eigenform (`heckeT_two_eq`, through `RH.HeckeTau.heckeMF`); that `f, g` are eigenforms of every `T_p` (`RH.SixteenEuler.IsHecke`) needs `T_p T₂ = T₂ T_p`, which the tree does not prove, so the reading at primes (`a₊(p) = a₋(p)` exactly when `T_p` is scalar on `S₂₄`) is not stated.
+
+## 461. The twin chain on the golden ladder: a rung whose Lucas number is a lower twin carries the twin square, 2026-12-30
+
+Tom: "wire the twin chain into the golden ladder". Lean: `Vendor/Whole/Dec30/TwinLink/TwinLadder.lean` (`RH.TwinLink`, 7 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue).
+
+**What was there**, used by name: the golden ladder (GoldenLadder session): `RH.GoldenLadder.prime_rung` (an odd rung whose Lucas number is a prime `p` has `120 (p + 1)²` points), `rung_count_odd`, `lucas_add_two`, `card_T`, `GPrime`; `lucas` (`Vendor/Whole/Oct30/Lucas.lean`); the twin chain `wave_twin_link`, `middle_is_vacuum`, `twin_square`, `link_fib_iff` (joins 420, 456).
+
+**What is here.**
+- **`lucas_twin_rung`**: on every odd rung `m` whose Lucas number `p = L_m` is the lower twin of a twin pair, `120 (p (p + 2) + 1)` points: 120 times the twin square.
+- **`twin_chain_on_rung`**: there, for every table wave, `b(p) b(p + 2) = b(K² − 1)`, `K = p + 1` the vacuum at `p`; each prime above `p` carries `120 K` icosians; the rung has `120 K²` points.
+- `lucas_period`, `lucas_mod_three`: the Lucas numbers have period 8 modulo 3 (`2, 1, 0, 1, 1, 2, 0, 2`). **`twin_rung_mod_eight`**: `L_m + 2` is divisible by 3 when `m ≡ 1, 3 (mod 8)`, so a twin rung has `m ≡ 5` or `7 (mod 8)`.
+- **`lucas_twin_rungs`**: rungs 5, 7, 13 are twin rungs: `L₅ = 11`, `L₇ = 29`, `L₁₃ = 521`, pairs `(11, 13)`, `(29, 31)`, `(521, 523)`, shells `F(10) = 55`, `F(14) = 377`, `F(26) = 121393` with `120 · 12²`, `120 · 30²`, `120 · 522²` points; rungs 9, 11, 15, 17, 19 are not (`L + 2 = 78, 201, 1366, 3573, 9351`).
+- **`ladder_twin_chain`**: every twin rung carries the twin square and the twin link reads every wave at the rung's count over 120, less one; twin rungs sit at `m ≡ 5, 7 (mod 8)`; rungs 5, 7, 13; only rung 5's twin square is itself a shell of the ladder (`F(12)`, `link_fib_iff`).
+
+**What it teaches.** The twin chain is a property of rungs, not of shell 55. A rung counts the icosians of one norm; on an odd rung with a prime Lucas number the count is a square, `(L_m + 1)²`, one factor for each prime above `L_m`; and `(p + 1)²` is a twin square exactly when `p + 2` is prime. So the ladder carries the twin link at every rung whose Lucas number is a lower twin, at positions forced modulo 8 by the Lucas numbers modulo 3. Only rung 5 steps to another rung through its twin square, because a square is Fibonacci only at 144.
+
+**Triviality.** `lucas_twin_rung` is `prime_rung` with `twin_square`; `twin_rung_mod_eight` is the period of the Lucas numbers mod 3; the instances are computations. Not here: whether there are infinitely many twin rungs (it would follow from neither the twin prime conjecture nor its negation alone).

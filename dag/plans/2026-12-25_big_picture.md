@@ -7901,3 +7901,9 @@ Tom: "so the photon moving at 1/3 is the heat speed?", "Derive it from the hole"
 Tom: "Leech designs and Δ²". Join 460 (`RH.LeechDesigns`, 113 theorems, standard axioms).
 
 **What it says.** The 196560 minimal vectors of Leech are a spherical 11-design and not a 12-design (`minQ_isDesign_iff`, in the tree's moment form). Every Leech shell kills the isotropic weights of degree `≤ 11`, and in degree 12 its sums are a fixed constant times `d₂(m)`, the coefficients of `Δ²` (`leech_harmonic_twelve`). So a shell is an isotropic 12-design exactly when `d₂(m) = 0`, as an `E8` shell is an 8-design exactly when `τ(n) = 0`. At weight 24 `Δ²` is the difference of the two `T₂`-eigenforms over `ℚ(√144169)`, divided by `24√144169` (`heckeT_two_eq`, `sub_eq_smul_deltaSq`), so the Lehmer-type statement for `Δ²` says the two conjugate eigenforms share no coefficient past `q¹` (`lehmerDeltaSq_iff_eigen`). It holds for `2 ≤ m < 50` (`lehmerDeltaSq_lt_fifty`, from Mathlib's `Δ` identified with the port's kernel table).
+
+### 10.431 The 30th: the twin chain on the golden ladder
+
+Tom: "wire the twin chain into the golden ladder". Join 461 (`RH.TwinLink`, 7 theorems, standard axioms).
+
+**What it says.** Every odd rung of the golden ladder whose Lucas number is a lower twin carries 120 times the twin square as its count, and the twin link reads every table wave one below that count over 120 (`lucas_twin_rung`, `twin_chain_on_rung`). Such rungs sit at `m ≡ 5, 7 (mod 8)` (`twin_rung_mod_eight`): rung 5 with `(11, 13)`, rung 7 with `(29, 31)`, rung 13 with `(521, 523)` (`lucas_twin_rungs`). Shell 55 is the first twin rung, and the only one whose twin square is another rung.
