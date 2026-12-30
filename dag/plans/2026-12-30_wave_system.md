@@ -156,6 +156,16 @@ conventions in `WaveSystem/Profile.lean`: `Profile` (smooth compactly supported 
    `f ↦ (t ↦ ⟪E(·, ½ + it), f⟫)` extends from `span Ψ ⊖ ℂ·1` to an isometry of the continuous subspace into `L²(ℝ, dt/2π)`, and
    `L²_even = ℂ·1 ⊕ L²_cont ⊕ L²_cusp`, with the Laplacian acting on `L²_cont` as multiplication by `¼ + t²`.
 
+**Step 4, Track D2, done** (`WaveSystem/TrackD2/`, 6 modules, 52 theorems, standard axioms; build checked here).
+**`ipLine_eq`**: `ipLine g h σ = (3/π) ĥ_h(1) conj ĥ_g(1) + (1/4π) ∫ eisT_h(t) conj eisT_g(t) dt` for `σ > 1`, in `Profile.lean`'s
+terms. Transform basics from the tree's paper Fourier transform (`Zeta23.paperFT`, its derivative, size and inversion lemmas):
+`differentiable_hhat`, `norm_hhat_le` (`C/(1 + t²)` in strips), `hhat_inversion`, `hhat_lap`. `parseval_half` (Plancherel for
+`k(u)e^{−u/2}` via `HasCompactSupport.toSchwartzMap`). `phiT = update φ ½ (−1)` is holomorphic on `Re s ≥ ½` off `1`
+(`phiT_differentiableAt`, the removable point by `tendsto_phi_half`), unitary on the whole line, bounded by `norm_phi_le_two_mul`;
+`phi_mul_sub_pole` gives the simple pole at `1` with residue `3/π` (FLT's `eisensteinScattering_residue_one`). `contour`: the
+residue theorem on `[½, σ] × [−T, T]` (PNT+'s `residueTheorem_finset`), `T → ∞`. `ipLine_self`: `(3/π)‖ĥ(1)‖² + (1/4π)∫‖eisT‖²`,
+real and nonnegative. The symmetrisation `t ↔ −t` is the scattering identity `|φ(½ − it)| = 1`; the zeros of `ζ` never enter.
+
 **Tracks:** D1 (Opus, `WaveSystem/TrackD1/`): steps 1–3, the automorphic side. D2 (Opus, `WaveSystem/TrackD2/`): the transform's
 basics (holomorphy, decay, inversion, `hhat_lap`) first, then step 4. Step 5 is the assembly, after both.
 
