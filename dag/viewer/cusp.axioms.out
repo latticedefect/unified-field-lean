@@ -1,0 +1,35 @@
+-- module Theorems/Thm_RH_FillM8_tower_levels.lean d70413b48f392477
+-- module Theorems/Thm_RH_Thesis_FrobeniusTrace_frobTrace_eq_T_sub.lean 8c3fb92caed9da8f
+-- module Theorems/Thm_RH_Thesis_FrobeniusTrace_frobTrace_photon.lean 2093cf850829647a
+-- module Vendor/Whole/Dec23/FltInputs/IharaEveryLevel.lean a716de0a8214fbd0
+-- module Vendor/Whole/Dec25/InputJoins/Modularity.lean a841d960cb0fa862
+-- module Vendor/Whole/Dec25/PictureJoins/WalkRatio.lean e022151ae8ba30f4
+-- module Vendor/Whole/Dec26/EichlerW2/RootNumber.lean 6baaa2aa2a3d3923
+-- module Vendor/Whole/Dec27/PastExtremal/EntryMult.lean fcedda3e1f49e526
+-- module Vendor/Whole/Dec29/RHPhysics/BrandtFrobenius.lean 84788aa3b14a8d32
+-- module Vendor/Whole/Dec29/RHPhysics/HeckeLattice.lean 9e6e3a948b7e958f
+-- module Vendor/Whole/Dec29/RicciMirror/RicciMirror.lean cfbad56a964cfd98
+-- module Vendor/Whole/Dec29/SupersingularQ/Hasse.lean 2d6cc4e8c3fb1cd8
+-- module Vendor/Whole/Dec29/SupersingularQ/SsJ.lean 0310035b70fe583a
+-- module Vendor/Whole/Dec29/ThesisCh14/EveryLevel.lean ed38bafc8d14d012
+-- module Vendor/Whole/Nov03/FillM3M7.lean 480a7047e3d42ab0
+-- module Vendor/Whole/Nov12/CertTowerGap.lean 2b7d34d703cd1df7
+'RH.SupersingularQ.dvd_traceOfFrobenius_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SupersingularQ.card_ssJ_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PastExtremal.EntryMult.entry_eq_rootMult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PastExtremal.EntryMult.serreMoments_supersingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh14.graph_rh_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FillM8.tower_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CertTower.tower11_T_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CertTower.tower11_cusp_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Physics.brandt_hecke_exact_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Physics.frobenius_trace_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InputJoins.Modularity.x011_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.RicciMirror.entry_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerW2.eichler_link_root_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.ihara_rh_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.FrobeniusTrace.frobTrace_eq_T_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.FrobeniusTrace.frobTrace_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PictureJoins.brandt_cluster_every_level_supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Plans.FillM3M7.cosTransform_heckeW' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 20046 MB, largest Lean process 10746 MB, 12 s compiling, done
