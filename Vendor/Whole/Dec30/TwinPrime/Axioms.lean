@@ -9,6 +9,7 @@ import Vendor.Whole.Dec30.TwinPrime.QuarticNorm
 import Vendor.Whole.Dec30.TwinPrime.QuarticCount
 import Vendor.Whole.Dec30.TwinPrime.ParityInput
 import Vendor.Whole.Dec30.TwinPrime.FrickeCharacter
+import Vendor.Whole.Dec30.TwinPrime.TwinFrey
 import Vendor.Whole.Dec30.TwinPrime.OcticSums
 import Vendor.Whole.Dec30.TwinPrime.HasseDavenport
 import Vendor.Whole.Dec30.TwinPrime.Anderson
@@ -221,3 +222,11 @@ import Vendor.Whole.Dec30.TwinPrime.QuarticOctic
 #print axioms RH.TwinPrime.twin_fricke_not_periodic
 #print axioms RH.TwinPrime.no_polynomial_character
 #print axioms RH.TwinPrime.fricke_character_chain
+#print axioms RH.TwinPrime.twinFrey_cubic
+#print axioms RH.TwinPrime.twinFrey_Δ
+#print axioms RH.TwinPrime.twinFrey_bad_primes
+#print axioms RH.TwinPrime.twinFrey_sheet
+#print axioms RH.TwinPrime.two_fricke_signs
+#print axioms RH.TwinPrime.twinFrey_good_hole
+#print axioms RH.TwinPrime.twin_pair_past_edge
+#print axioms RH.TwinPrime.twin_frey_chain

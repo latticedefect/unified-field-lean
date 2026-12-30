@@ -8533,3 +8533,11 @@ Tom: "Open the links". Join 548 (`RH.ThesisDirac`, 659 theorems in the folder, s
 **What it says.** Give the 24 ways weights and phases. What a long wave loads on a way is its stress tensor in that direction, exactly `v₀² m/6` for the electron at rest (`rest_load`, `load_is_stress`), and light has one (`light_loads`). What the weights do to a wave is a metric, with the spinor's part in it (`cone_is_coframe`, `ways_curved`). Weights that are the same everywhere are flat space, and the curvature is zero (`flat_no_answer`).
 
 **What it teaches.** Between the cells there is a field that all make and all feel, which there was not inside. It is not Einstein's: light has 2/3 or 4/3 of the pull on matter and should have 2, and no positive cost gives more than 4/3 (`light_share`). Einstein's cost is not positive, and his freedom of coordinates makes up for it. So the next question is what gives the ways that freedom.
+
+### 10.511 The 30th: the twin Frey curve
+
+Tom: "isn't this huge math wise and should connect". Join 549 (`RH.TwinPrime.twin_frey_chain`, standard axioms).
+
+**What it says.** The twin pair `n, n + 2` has the Frey curve `y² = x(x − n)(x + 2)`, the tree's `freyAB n 2`, with `Δ = 64 (n(n + 2))²`. Its odd bad primes are exactly the primes of the twin level `(n + 1)² − 1` (`twinFrey_bad_primes`), and it is the sheet-swap quotient at `−2/n` (`twinFrey_sheet`). At the twin level two Fricke signs meet: the vacuum's, `μ(n(n + 2))`, and the Frey curve's product of local signs. They differ by `χ₈(n) χ₈′(n + 2)` (`two_fricke_signs`). At every good prime the Frey curve is a hole inside the edge (`twinFrey_good_hole`), while the pair itself is a hole past it (`twin_pair_past_edge`).
+
+**What it teaches.** This is the twin case of a known pattern (Helfgott: root numbers in families are Liouville of the discriminant's multiplicative part). It puts the parity input on the tree's Frey curve, its sheet swap and its rank: through the root number and the rank theorem, the twin parity input asks that the twin Frey curves' ranks be even as often as odd.

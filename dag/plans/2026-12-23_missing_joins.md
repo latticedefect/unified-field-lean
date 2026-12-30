@@ -15139,3 +15139,24 @@ Tom: "Open the links / I give the 24 ways weights and phases from the same actio
 **Computed, not in Lean.** Weights grown by `0.01 v₀²` lower the energy of a light body at rest by `0.01`. On the slope of a wave the curvature of the ways answers in the first order of the slope and with one sign, on the crest with `k²`: no linear law.
 
 **Not shown.** Einstein's equation; a freedom of coordinates on the ways; whether a body has a long-ranged field at rest once the curvature is counted; that the photon on the ways feels their weights; Maxwell's equation for the ways solved.
+
+## 549. The twin Frey curve: two Fricke signs at the twin level, the sheet swap, and the hole on the circle, 2026-12-30
+
+Tom, on join 532: "isn't this huge math wise and should connect". Lean: `Vendor/Whole/Dec30/TwinPrime/TwinFrey.lean` (`RH.TwinPrime`, 8 names added to `Axioms.lean`, all standard, no `sorry`; built under `scripts/memguard.sh`; commit 0a774cff9).
+
+**Where it stands.** That the twin parity is, up to a periodic factor, the root number of a family of elliptic curves is the twin case of a general pattern: in a non-isotrivial family the root number is a periodic factor times the Liouville function of the discriminant's multiplicative part, and its average vanishes if Chowla holds for that polynomial (Helfgott). It does not break parity. It moves the missing input onto objects the tree has, and this join wires them.
+
+**What was there**, used by name. `RH.FreyStitch.freyAB`, `freyAB_Δ` (Dec14); `RH.InversionPath.frey_is_sheet_quotient`, `frey_swap`, `frey_hole_inversion` (Dec24); `twin_frey_parity`, `twin_parity_level`, `moebius_fricke` (joins 527, 532); `pair_hole_horizons`, `pair_past_edge` (join 492). Cited, not imported (the import would load the weakBSD cone): `RH.DensityFunctional.order_curveL_eq_finrank` (for every elliptic curve over `ℚ` the order of `L(E, s)` at 1 is the rank), and OpenAI's root number as minus the Fricke eigenvalue (`BSD/TameSign.lean`).
+
+**What is here.**
+- `twinFrey n = freyAB n 2`, `y² = x(x − n)(x + 2)` (`twinFrey_cubic`); `twinFrey_Δ`: `Δ = 64 (n(n + 2))²`; **`twinFrey_bad_primes`**: an odd prime divides `Δ` exactly when it divides `n(n + 2) = (n + 1)² − 1`, the twin level.
+- **`twinFrey_sheet`**: the sheet-swap quotient at `−2/n`; the swap `n ↔ 2` fixes `Δ` and `c₄`.
+- **`two_fricke_signs`**: at the twin level `N = n(n + 2)` the vacuum's Fricke sign is `μ(N) = μ(n) μ(n + 2)`, and the product of the Frey curve's local multiplicative signs is `μ(N) χ₈(n) χ₈′(n + 2)`.
+- **`twinFrey_good_hole`**: at a good prime the twin Frey curve is a Hecke hole inside the edge, `a_p² < 4p`, its horizons swapped by the inversion. **`twin_pair_past_edge`**: the twin pair itself, read as a hole at its level, is past the edge.
+- **`twin_frey_chain`**.
+
+**What it teaches.** The twin pair carries two holes. As a pair of primes at its level it is a hole past Ramanujan's edge, with its horizons on the primes. Its Frey curve is a family of holes, one at each prime. At every good prime that hole sits inside the edge, with its horizons on the circle. At the pair's own primes, the twin level, it is multiplicative and leaves the sign `−a_p`. Those signs multiply to the vacuum's Fricke sign at the twin level, times a character mod 8. Through the Frey curve's root number (classical local root numbers) and the rank theorem in the tree (`order_curveL_eq_finrank`), the parity input over `ℤ` becomes: the ranks of the twin Frey curves are even as often as odd. The Frey curve is the sheet quotient of the inversion, the swap that turns Hamming into Golay and swaps the pair's horizons, so the twin parity sits on the same inversion as the rest of the twin chain.
+
+**Triviality.** `twinFrey_cubic` and `twinFrey_Δ` are identities from `freyAB_Δ`; `twinFrey_bad_primes` is primality; `twinFrey_sheet`, `twinFrey_good_hole` and `twin_pair_past_edge` are the tree's theorems at `A = n`, `B = 2`; `two_fricke_signs` is `twin_frey_parity` with multiplicativity of `μ`. The content is the reading.
+
+**Not here.** The Frey curve's local root numbers (Rohrlich), which would identify the product with its root number; the parity theorem for the family; `TwinParityZ`.
