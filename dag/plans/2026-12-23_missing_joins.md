@@ -12930,3 +12930,22 @@ Tom: "wire the frobenius latitudes into the window". Lean: `Vendor/Whole/Dec30/W
 **What it teaches.** A window of spectral parameters meets the Frobenius latitudes in two ways. The beam's latitude, the Eisenstein series', is locked to the clock (`θ = t log p`); the window spreads it evenly round the circle, and at every prime `λ(p²)` keeps the mean 1. A wave's latitude is free of the clock; across the waves of a window it is spread by Haar's law, and `λ(p²)` has mean 0. The weighting by `L(1, sym² u) = ζ(2) Σ λ(n²)/n` adds `λ(p²)/p` at every prime: over the waves it converges, over the beam it grows like `log log`, through every `λ(n²)` like `log`. That is why join 420's plain count was unstable in the even sector, where the beam lives, and stable in the odd, where it does not. Each wave's own latitude at a prime is a beam's (`rp_iff_rays`), and a window over its local rate damps it exactly as the window damps the beam (`frobenius_window`): a wave is a beam at each prime, with its own clock, and the family is what frees the clocks.
 
 **Not shown.** That the latitudes of the waves in a window, at a fixed prime, follow Haar's law across the family (vertical Sato–Tate for Maass forms; the tree has the law over the primes for one wave, `stMoment_two`). The even sector's comparison with the data, in progress.
+
+## 426. The r-tilt of Kuznetsov's window, in Lean, 2026-12-30
+
+Tom: "prove the r-tilt in lean". Lean: `Vendor/Whole/Dec30/WindowAverage/Tilt.lean`, `RH.WindowAverage`, 7 theorems, standard axioms. It goes on from join 424.
+
+**Why the tilt.** In Kuznetsov's formula a window `h` of spectral parameters enters the diagonal as `∫ r tanh(πr) h(r) dr` and the Kloosterman kernels as `∫ K_(2ir)(x) sinh(πr) r h(r) dr` and `∫ J_(2ir)(x) r h(r)/cosh(πr) dr`. Divided by the diagonal, the kernels are averaged over the window tilted by `r` (`tanh(πr) = 1` to within `10^(−25)` at `r ≥ 9.5`); the Eisenstein term, `∫ h τ/|ζ|²`, is not. `evenwindow.py` first averaged the kernels over the untilted window; the even sector then missed its four smallest-turn bins (−0.136 ± 0.017 against −0.075 below a quarter turn), where `t` is small and the tilt largest.
+
+**What was there**, used by name. Mathlib's `gaussianReal`, `integral_id_gaussianReal`, `variance_id_gaussianReal`, `variance_eq_sub`, `memLp_id_gaussianReal`, `complexMGF_id_gaussianReal`, `hasDerivAt_complexMGF`, `integrableExpSet_id_gaussianReal`, `Complex.norm_exp_sub_one_sub_id_le`.
+
+**In Lean** (window `N(t, v)`, `v = H²`).
+- **`tilt_mass`**: `∫ r dN(t, v) = t`: the diagonal is not moved.
+- `gaussian_second_moment`: `∫ r² dN(t, v) = t² + v`. **`tilt_centre`**: the tilted window's centre, `∫ r²/∫ r`, is exactly `t + v/t`.
+- **`tilt_exp`**: `∫ r e^(zr) dN(t, v) = (t + vz) e^(zt + vz²/2)` for every complex `z` (the derivative of the complex moment-generating function). `tilt_average`: the tilted average of `e^(zr)` is `(1 + vz/t) e^(zt + vz²/2)`.
+- `shifted_centre`: the Gaussian moved to `t + v/t` gives `e^(zt + vz²/2) e^(vz/t)`.
+- **`tilt_first_order`**: the two differ by at most `‖vz/t‖² ‖e^(zt + vz²/2)‖` when `‖vz/t‖ ≤ 1`. A kernel term whose phase moves at the rate `ψ'` is `z = iψ'`; to first order the tilt moves its window from `t` to `t + H²/t`, with error `(ψ' H²/t)²`.
+
+**What it teaches.** The diagonal and the Eisenstein term see the window as it is; the Kloosterman kernels see it weighted by the spectral parameter, which moves it up by `H²/t`. At `t = 20`, `H = 3` that is `0.45`. In the even sector, where the prediction is a difference of two terms near `0.85` divided by a weight near `0.5`, a shift of that size in the kernels moves the answer by about `0.04`: the size of the miss at small turns. The computation with the tilt is running.
+
+**Triviality.** The mean and the second moment are Mathlib's; `tilt_exp` is a derivative. The content is where the tilt goes: into the kernels and not the diagonal or the Eisenstein term.

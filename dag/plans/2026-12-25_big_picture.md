@@ -7733,3 +7733,9 @@ Tom: "are we back to the wick rottaion, magic flu and the frobeius"; "you should
 Tom: "wire the frobenius latitudes into the window". Join 424: 8 theorems, standard axioms.
 
 **What it says.** Under Ramanujan–Petersson each wave's Frobenius latitude at a prime is a beam's with its own clock, and a window over that clock damps it like the beam (`frobenius_window`). Across a family the window meets two kinds: the beam's latitudes, locked to the clock, which a wide window spreads uniformly (`λ(p²)` mean 1), and the waves', free, under Haar's law (`λ(p²)` mean 0) (`locked_vs_free`). The 1 at every prime makes `Σ λ(n²)/n` grow over the beam: why the even sector's plain count was unstable.
+
+### 10.403 The 30th: the r-tilt
+
+Tom: "prove the r-tilt in lean". Join 426: 7 theorems, standard axioms.
+
+**What it says.** Kuznetsov's kernels are averaged over the window weighted by the spectral parameter; the diagonal and the Eisenstein term are not. For a Gaussian window `N(t, H²)` the weighted window has its centre at exactly `t + H²/t` (`tilt_centre`), averages `e^(zr)` to `(1 + H²z/t) e^(zt + H²z²/2)` (`tilt_average`), and differs from the Gaussian moved to `t + H²/t` by at most `(H²|z|/t)²` (`tilt_first_order`). The shift is largest at small `t`, where the even sector's small turns missed.
