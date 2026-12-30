@@ -8033,3 +8033,9 @@ Tom: "yeah they are hiding everywhere find it and solve it"". Join 477 (`RH.Five
 Tom: "get it into lean and see how it connects", "we have seeres wired up to rays". Join 478 (`RH.OpenEnd`, 90 theorems, standard axioms).
 
 **What it says.** Open one cell of a network into an end and send a wave in: what comes back is `−D(z⁻¹)/D(z)`, with `D` the closed network's determinant plus one cofactor (`echo`, `echo_ihara`), and that determinant is the closed rounds' (`det_one_sub_transfer`: Feynman's paths, Wilson's loops, the Kazakov–Migdal vacuum, Ihara, Hecke). Serre's ray of `GL₂(𝔽_q[t])` is one cell and one end; its echo is `ξ(2s − 1)/ξ(2s)`, the scattering matrix of `𝔽_q(t)` (`ray_zeta`), its wave is the two rays `qˢ` in and `q^{1−s}` back (`ray_energy`), and Serre's law of the trapped rays' latitudes is Haar over `|D(e^{iθ})|²` (`serre_law_of_rays`). At 167, opened at a loop, the vacuum stays bound at `z = 1/√2` and the golden pair never leaks (`opened_167`).
+
+### 10.449 The 30th: 12 = 120 / 10
+
+Tom: "Prove 12 = 120/10. Show ζ's centraliser among the 120 unit icosians has 10 elements, giving 12 frames". Join 479 (`RH.TwinLink`, 19 theorems, standard axioms).
+
+**What it says.** Ten unit icosians commute with the fifth unit `ζ`: the powers of `−ζ`, the turn by 36° about its axis (`centraliser_ncard`, `centraliser_cyclic`). Its conjugates are exactly the twelve fifth units, each reached by ten units (`orbit_eq`, `orbit_ncard`, `fiber_ncard`), so `120 = 12 · 10` (`orbit_stabiliser`). Every conjugate is a Coxeter frame of `E₈` with its two steps (`twelve_frames`). The twin chain's `11 + 1` at the lower twin 11 is this index (`orbit_twin_chain`).
