@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The electron on Dirac’s matrices (thesis chapter 10)</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --open:#c2410c; --open-bg:#fff1e8; --sealed:#2f7d4f; --sealed-bg:#ecf6ef;
+  --door:#2a5bd7; --door-bg:#eaf0ff; --equiv:#7c3aed; --equiv-bg:#f3edff; --live:#b7791f; --live-bg:#fff7e3;
+  --band:rgba(194,65,12,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+    --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+    --band:rgba(255,155,106,.09);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --open:#ff9b6a; --open-bg:#3a2419; --sealed:#6fcf97; --sealed-bg:#1b2d22;
+  --door:#7aa2ff; --door-bg:#1c2540; --equiv:#b794f6; --equiv-bg:#2a2140; --live:#f2c35b; --live-bg:#33290f;
+  --band:rgba(255,155,106,.09);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:5px 12px;
+  display:flex;flex-wrap:nowrap;gap:10px;align-items:center}
+header h1{font-size:14px;margin:0;font-weight:650;white-space:nowrap}
+header nav{display:flex;gap:2px}
+header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative;flex:none}
+header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header summary::-webkit-details-marker{display:none}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.16);min-width:200px}
+@media (max-width:600px){header h1{display:none}}
+html{scroll-padding-top:calc(var(--hdr,38px) + 10px)}
+.spacer{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 4px;font-weight:650;letter-spacing:-.01em}
+.lede{color:var(--muted);margin:0 0 10px;max-width:900px}
+.rid{margin:0 0 6px}
+.verdict{margin:0 0 14px;max-width:900px;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}
+code{overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 4px 0 0;
+  border:1px solid transparent;vertical-align:1px;white-space:nowrap;font-family:var(--sans)}
+.b-open{color:var(--open);background:var(--open-bg);border-color:var(--open)} .b-sealed{color:var(--sealed);background:var(--sealed-bg)}
+.b-intake{color:var(--door);background:var(--door-bg)} .b-live{color:var(--live);background:var(--live-bg);border-color:var(--live)}
+.b-door{color:var(--door);border-color:var(--door)} .b-equiv{color:var(--equiv);background:var(--equiv-bg)}
+.v-pos{color:var(--sealed);background:var(--sealed-bg)} .v-neg{color:var(--open);background:var(--open-bg)}
+.v-mixed{color:var(--live);background:var(--live-bg)} .v-inc{color:var(--muted);border-color:var(--line)}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;min-width:0}
+.chart h4{margin:0;font-size:14px;font-weight:650}
+.chart .cap{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:140px}
+.stat b{display:block;font-size:20px;font-weight:650;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.stat span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12.5px;margin:6px 0 0;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.legend i.ln{width:18px;height:0;border-radius:0;border-top:2px dashed currentColor;vertical-align:3px}
+.ax text{fill:var(--muted);font-size:11px;font-family:var(--sans)}
+.ax .lab{font-size:11.5px}
+.ax line{stroke:var(--grid);stroke-width:1}
+.ax .frame{stroke:var(--line)}
+.hl{stroke-width:1.3;stroke-dasharray:5 4}
+.hl-t{font-size:11px;font-family:var(--sans)}
+.bandr{fill:var(--band)}
+.ctx{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.cc{margin:1px 0 7px;white-space:pre-wrap;font-size:11.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin:0 0 12px}
+.ctl{display:flex;flex-direction:column;gap:2px;min-width:220px;flex:1}
+.ctl label{font-size:13px;color:var(--muted)} .ctl label b{color:var(--ink);font-family:var(--mono);font-size:13px}
+.ctl input[type=range]{width:100%;accent-color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;cursor:pointer}
+.btn.on{background:var(--ink);color:var(--bg)}
+.pic text{font-family:var(--sans);font-size:11.5px;fill:var(--muted)} .pic .ink{fill:var(--ink)}
+.written{margin:14px 0 0}
+.written h4{margin:0 0 6px;font-size:13px;font-weight:650;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+details.wr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+details.wr summary{cursor:pointer;font-weight:650;font-size:14px}
+details.wr p{margin:8px 0;font-size:14px;max-width:920px}
+details.wr p.li{padding-left:26px;text-indent:-26px}
+details.wr p.li2{margin-left:26px}
+details.wr .mk{display:inline-block;min-width:22px;text-indent:0;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:6px 12px;border-bottom:1px solid var(--line)}
+th{font-size:12px;font-weight:650;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:8px 10px;font-size:13px;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.14);display:none}
+footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>The electron on Dirac’s matrices (thesis chapter 10)</h1>
+  <nav class="sec"><a href="#hands">Two hands</a><a href="#read">Reading</a><a href="#clock">The clock</a><a href="#hop">The hop</a><a href="#mass">Two masses</a><a href="#open-s">What is proved</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="tau.html">Ramanujan’s τ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="thesis11.html">Quantum mechanics from the flip (thesis chapter 11)</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The throat</a><a href="kerrbench.html">The throat’s workbench</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">One minus sign</a><a href="geombench.html">The geometry workbench</a><a href="unfold.html">The shadows of E₈</a><a href="unfoldbench.html">The workbench of E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="towerbench.html">The tower’s workbench</a><a href="loops.html">Loops</a><a href="frey.html">a + b = c</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">How it was proved</a><a href="mathbench.html">Our road, level by level</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec30.html">New in Lean: 30 December</a><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Subjects</p><p><span class="vk vk-now">Current</span><b>Proved:</b> the golden plane at 167 carries Dirac’s matrices; what can be exchanged with its step reads the hand and never joins the hands, and the step split by colour does; the hop between twelve neighbours is Dirac’s operator, with one massless electron. <b>Reading:</b> the golden pair as the electron’s two hands. <b>Open:</b> its mass.</p></div>
+
+<style>
+:root{--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.two .card{margin:0}
+pre.lean{margin:0;font:12.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+pre.lean+pre.lean{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+dl.f{margin:0;font-size:14px} dl.f dt{font-family:var(--mono);font-size:12.5px;margin-top:9px} dl.f dt:first-child{margin-top:0} dl.f dd{margin:1px 0 0;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px} .kv span{color:var(--muted)} .kv b{font-weight:600}
+table.n{border-collapse:collapse;font-size:14px;width:100%} table.n th{font-weight:600;color:var(--muted);text-align:right;padding:6px 10px;font-size:13px;vertical-align:bottom} table.n td{border-top:1px solid var(--line);padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums}
+table.n th:first-child,table.n td:first-child{text-align:left} table.n .no{color:var(--muted)}
+table.thm{border-collapse:collapse;font-size:13.5px;width:100%} table.thm td{border-top:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top} table.thm td:first-child{white-space:nowrap}
+ul.open{max-width:820px;padding-left:20px} ul.open li{margin:7px 0}
+.not{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}
+input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+input[type=range]{accent-color:var(--s1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px} .key svg,.chart .key svg{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}table.thm td:first-child{white-space:normal;word-break:break-word}table.n th,table.n td{padding:6px 5px}.card{overflow-x:auto}}
+</style>
+<style>.story{max-width:760px;font-size:17px;line-height:1.65} .story p{margin:0 0 14px} .fig{margin:18px 0 26px} .fig .chart{margin:0} .cap2{font-size:14px;color:var(--muted);max-width:760px;margin:8px 0 0}
+.btn.sm{padding:3px 10px;font-size:13.5px} .btn.on{background:var(--ink);color:var(--panel);border-color:var(--ink)} .fig .controls{align-items:center;gap:8px 12px} details.card{margin-top:12px} details.card>summary{cursor:pointer;font-weight:600}
+#bar{position:sticky;top:46px;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:9px 0;margin:0 0 20px;font-size:15px} #bar b{font-variant-numeric:tabular-nums}
+@media (max-width:820px){.story{font-size:16px}}</style>
+
+<style>:root{--neg:#e34948;--pos:#2a78d6;--mid:#f0efec;--grn:#2e9e6b} @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--neg:#e66767;--pos:#3987e5;--mid:#383835;--grn:#3fae7c}} :root[data-theme="dark"]{--neg:#e66767;--pos:#3987e5;--mid:#383835;--grn:#3fae7c} .story sup{line-height:0}</style>
+<section class="story" id="hands">
+  <h2>Two hands</h2>
+  <p>In 1928 Paul Dirac wrote down the equation of the electron. It needs four numbers at every point, and they come as two pairs. The pairs are called the two hands of the electron. A matrix, γ⁵, tells them apart: it is +1 on one hand and −1 on the other. Another, γ⁰, exchanges them (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">mirror_hand</a>). The mass of the electron stands in front of γ⁰. So to have mass is to go back and forth between the hands.</p>
+  <p>Chapter 10 of the thesis looks for the electron in a network. It is <a href="thesis11.html">the one at the prime 167</a>, with fifteen places and three ways out of each. Two of its waves live on the four places that Frobenius trades, and a step multiplies one of them by 1/φ and the other by −φ. The thesis reads these two waves as the two hands.</p>
+  <p>Does this fit Dirac’s equation? The tree had his matrices already. Put the two waves in place of the hands, add the spin, and turn the whole by half the angle whose tangent is 2. Then the golden plane carries the same matrices, entry for entry (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">gold_eq</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">gold_clifford</a>), and with them Dirac’s energy (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">gold_ham</a>). The angle is the plane’s own. However often you turn by it, you never come round (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">tilt_never_closes</a>).</p>
+</section>
+
+<section class="story" id="read">
+  <h2>Reading is not exchanging</h2>
+  <p>On that plane the step in two is T₂ = (√5 γ⁵ − 1)/2 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">flip_reads_hand</a>). It reads the hand. The step in four is its mirror image, γ⁰T₂γ⁰ (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">four_is_mirror</a>).</p>
+  <p>Now take any table of numbers on the fifteen places that can be exchanged with the step in two. On the plane it is a + bγ⁵, and nothing else (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">hecke_plane</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">hecke_on_hands</a>). So all such steps read the hand. None of them turns one hand into the other (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">no_hecke_clock</a>), and none of them is the term with γ⁰ that gives an electron its mass (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">no_hecke_mass_term</a>).</p>
+  <p>But the same step can do it, once it is split by colour. The thesis colours the fifteen places so that no step joins two of the same colour. Call one of the colours green (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">green_proper</a>). Let B be the step and G the part of it that lands on green. Then B − 2G + G(B − G) is a quarter turn of the plane (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">colour_turns</a>). It takes the first hand to the second and the second to the first, up to a sign. Of course G cannot be exchanged with B (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">green_not_hecke</a>).</p>
+  <p>Try it. Start on a hand. The steps keep you there. The split step carries you over.</p>
+</section>
+<div class="fig"><div class="controls"><span class="muted">start:</span> <button class="btn sm" id="h1">the hand 1/φ</button> <button class="btn sm" id="h2">the hand −φ</button> <button class="btn sm" id="h3">between</button> <span class="muted">then:</span> <button class="btn sm" id="o2">a step in two</button> <button class="btn sm" id="o4">a step in four</button> <button class="btn sm" id="oc">a step split by colour</button></div>
+  <div class="two"><div class="chart"><h4>The wave on the fifteen places</h4><div class="cap">Green rings: the green places. Blue and red: the two signs of the wave</div><div id="c-net"></div></div><div class="chart"><h4>The same wave in the golden plane</h4><div class="cap">The two lines are the two hands. Orange: the wave, its size left out</div><div id="c-plane"></div></div></div><p class="note" id="say" style="margin-top:10px"></p></div>
+<section class="story">
+  <p>The thesis has a second place where such a turn occurs. A link of the lattice of forces is a matrix U in U(3), and it turns a plane by the angle of its determinant (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">link_eq_clock</a>). Links in a row add their turns (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">link_mul</a>), and a link of pure colour, with determinant 1, does not turn it at all (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">link_colour</a>). At det U = i it is the same quarter turn that the split step makes (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">XZ_eq_J</a>). It takes the step in two to the step in four (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">quarter_turn</a>), and the two flips of <a href="dec30.html#qubit-s">the golden qubit</a> it turns twice as far (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">link_turns</a>).</p>
+</section>
+
+<section class="story" id="clock">
+  <h2>The clock</h2>
+  <p>A body that moves has a slow clock. At the speed v, with light at speed 1, it runs at the rate √(1 − v²). For Dirac’s electron this can be read off his matrices. In every state with a definite energy above zero the mean of γ⁰ is that rate, and the means of γ⁰γ¹, γ⁰γ², γ⁰γ³ are the velocity (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/RestClock.lean">velocity</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/RestClock.lean">proper_time</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/RestClock.lean">rate_is_proper_time</a>). So the rate and the speed are the two sides of a right triangle with hypotenuse 1 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/RestClock.lean">rate_and_speed</a>).</p>
+  <p>γ⁰ is the matrix that exchanges the hands. An electron without mass never does, and its clock stands still (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/RestClock.lean">massless_no_clock</a>). And there is a turn that takes a moving electron to the form it has at rest, with all its energy in front of γ⁰. Its angle is half the one whose tangent is the momentum over the mass (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/RestClock.lean">turn_to_rest</a>). On the golden plane it turns one way for a spin along the motion and the other way for a spin against it (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">turn_with_spin</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">turn_against_spin</a>).</p>
+</section>
+<div class="fig"><div class="controls"><label for="km">momentum over mass: <b id="kmv"></b></label> <input id="km" type="range" min="0" max="600" value="75" style="flex:1;min-width:180px"></div>
+  <div class="two"><div class="chart"><h4>Speed and clock</h4><div class="cap">Across: the mean of γ⁰γ¹, the speed. Up: the mean of γ⁰, the rate of the clock</div><div id="c-clock"></div></div><div class="chart"><h4>Dirac’s energy, before the turn and after it</h4><div class="cap">The 4 × 4 matrix for a motion along the first axis, over the energy. After: γ⁰ alone</div><div id="c-ham"></div></div></div></div>
+
+<section class="story" id="hop">
+  <h2>The hop</h2>
+  <p>So far the electron does not go anywhere. In the thesis space is made of cells, and each has twelve neighbours, as in a stack of oranges. The electron hops. Give each hop a matrix, and add up the twelve. On a wave this sum is Dirac’s energy (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">hop_is_dirac</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">fcc_sq</a>). No derivative was put in. The twelve neighbours see every direction alike (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">tight</a>), and as the cells get small the energy goes to √(m² + k²), which is Einstein’s (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">light_cone</a>).</p>
+  <p>Lattices have a well-known trouble here. A wave that changes its sign from cell to cell can also have energy zero, and then there are too many electrons. Kenneth Wilson’s remedy is one more term, of strength r. On this lattice it works like this. For an electron without mass, all the waves of energy zero are one and the same wave, the constant one (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">one_massless_wave</a>). At every other place where the hop has no momentum, Wilson’s term is 3r/2a or 2r/a, with a the size of the cells (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">zeros_of_hop</a>). Both occur (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">extra_point</a>, <a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">extra_line</a>), and both grow without end as a shrinks. Set r to 0 and see what
+  it prevents.</p>
+</section>
+<div class="fig"><div class="controls"><label for="rw">Wilson’s r = <b id="rwv"></b></label> <input id="rw" type="range" min="0" max="150" value="100"> <label for="mw">mass m = <b id="mwv"></b></label> <input id="mw" type="range" min="0" max="100" value="0"> <label for="tw">turn the cell</label> <input id="tw" type="range" min="0" max="360" value="28"></div>
+  <div class="two"><div class="chart"><h4>Twelve neighbours</h4><div class="cap">One cell of the face-centred lattice and the cells it hops to</div><div id="c-cub"></div></div><div class="chart"><h4>The energy along a round trip through the waves</h4><div class="cap">Cells of size 1. The corners are wave vectors, in units of π. Dashed: Einstein’s energy near the constant wave</div><div id="c-band"></div></div></div></div>
+
+<section class="story" id="mass">
+  <h2>Two things called mass</h2>
+  <p>The thesis uses the word mass for two operators, and in Lean they come apart. One is Dirac’s mγ⁰. It joins the hands. The other is 3 − B, light’s number less the step. That one can be exchanged with the step, so it keeps the hands, and it gives them different values, 3 − 1/φ and 3 + φ (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">lap_on_hands</a>).</p>
+  <p>Multiply the two and you get 11 (<a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">wave_masses</a>). That is the number at the end of <a href="dec30.html#seed-s">the chain from Frobenius to the seed</a>, where 11 is the squared length of 17,280 icosians, the points of one shell of E₈ that the golden window lets through. And 3 + φ by itself is the squared length of 1440 icosians (<a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/NormPi.lean">norm_three_add_phi_ncard</a>). Whether this is more than one quadratic equation met again, no theorem says.</p>
+</section>
+
+<section class="story" id="open-s">
+  <h2>What is proved, and what is our way of speaking</h2>
+  <p class="not"><b>Proved in Lean.</b> The golden plane carries Dirac’s matrices. What can be exchanged with the step in two is a + bγ⁵ there, and so it is not a turn and not a mass term. The step split by colour is a quarter turn. The mean of γ⁰ is the rate of proper time, and the turn to the form at rest. The hop between the twelve neighbours is Dirac’s operator, with the light cone and one massless wave. The two values of 3 − B and their product.</p>
+  <p class="not"><b>Computed in this page.</b> The wave on the fifteen places, step by step with the table of the Lean. The means of the 4 × 4 matrices in a state of definite energy. The energies of the hop, summed over the twelve neighbours.</p>
+  <p class="not"><b>In the books already.</b> The clock and the turn to rest are known, the second since Leslie Foldy and Siegfried Wouthuysen in 1950. Any two sets of Dirac’s matrices are related by some matrix, so that the golden plane carries them is no surprise by itself. The part that is about the fifteen places is that nothing exchangeable with their step can join the hands, and that the colours can.</p>
+  <p class="not"><b>Our way of speaking.</b> That the golden pair is the electron’s two hands. That a link turns this plane: the thesis assigns it, and here it is a definition. The spin is put in. And the quarter turn uses very little of the colouring, only that the places 4 and 6 are green and 7 and 8 are not. The network has other colourings.</p>
+  <p class="not"><b>Not here.</b> Which of the two masses is the electron’s, and what fixes its size. Links on the lattice of the hop, so there is no light and no colour on it. A tie between the lattice of cells in space and the fifteen places of the network, which are another graph. The thesis puts the electron itself at the level 197, where it has a line and not a plane.</p>
+  <details class="card"><summary>The formulas</summary><p class="note">The plane is spanned by e₄ − e₆ and e₇ − e₈, and the step in two acts on it by A = [[0, −1], [−1, −1]], A² + A = 1. γ⁵ = Z = (2A + 1)/√5 and γ⁰ = X, the exchange; γᵏ = ZX ⊗ σₖ. The momentum of the hop is K = (1/8a) Σ v sin(a k·v) and Wilson’s term is W = (r/8a) Σ (1 − cos(a k·v)), both over the twelve neighbours v, and the energy is √(|K|² + (m + W)²).</p></details>
+  <details class="card"><summary>The theorems on this page</summary><p class="note">Each prints only <span class="mono">propext</span>, <span class="mono">Classical.choice</span> and <span class="mono">Quot.sound</span>, or fewer. The words are the ones in the Lean files.</p><table class="thm"><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">gold_eq</a></td><td>The golden plane carries the tree&#x27;s Dirac matrices: they are one set, seen from two frames that differ by a turn of the clock through ½ θ₅ = ½ arctan 2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">gold_clifford</a></td><td>So they obey Clifford&#x27;s relations for one time and three spaces.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">gold_ham</a></td><td>Dirac&#x27;s energy on the golden plane is the tree&#x27;s ham, seen from the turned frame. So its square, its sea and its states carry over.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">tilt_never_closes</a></td><td>The two frames never come round: no number of such turns closes, because θ₅ is not a rational multiple of π.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">flip_reads_hand</a></td><td>The step at 2 reads the hand: T₂ = (√5 γ⁵ − 1)/2 on the golden plane.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">four_is_mirror</a></td><td>T₄ is the mirror image of T₂: T₄ = γ⁰ T₂ γ⁰.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">mirror_hand</a></td><td>The mirror exchanges the hands.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">hecke_on_hands</a></td><td>What commutes with the step at 2 is a + bγ⁵ on the golden plane.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">no_hecke_mass_term</a></td><td>None of them is the term mγ⁰ of Dirac&#x27;s energy. That term anticommutes with γ⁵; what commutes with the step at 2 and does so too is zero on the plane.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">lap_on_hands</a></td><td>The thesis&#x27;s own mass operator keeps the hands: 3 − B₂ is 7/2 − (√5/2) γ⁵ on the golden plane.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">wave_masses</a></td><td>Its two values, 3 − φ⁻¹ and 3 + φ: they are the roots of x² − 7x + 11.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">turn_with_spin</a></td><td>For the spin along the motion the turn to rest is the clock&#x27;s turn by −θ.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean">turn_against_spin</a></td><td>For the spin against it, by θ. So one turn of the clock cannot serve both.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">link_eq_clock</a></td><td>The turn of a link is the turn by the angle of det U.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">link_mul</a></td><td>Links in a row turn the clock one after the other.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">link_colour</a></td><td>Pure colour, det U = 1, does not move the clock.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">XZ_eq_J</a></td><td>XZ = J: the Galois swap times the flip energy is the clock&#x27;s quarter turn.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">link_turns</a></td><td>A link turns the energy and the Galois swap by twice its angle.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">quarter_turn</a></td><td>A quarter turn of the clock takes T₂ to T₄.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">hecke_plane</a></td><td>What commutes with the step at 2 is a + bZ on the golden plane. Over the whole numbers it is RH.OneRule.golden_commutant.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">no_hecke_clock</a></td><td>No Hecke operator turns the clock. If a real matrix on the cells commutes with the step at 2 and acts on the golden plane as a turn of the clock, up to a factor, then the factor is zero or the turn is 1 or −1.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">colour_turns</a></td><td>Split by colour, the step at 2 turns the clock: on the golden plane B − 2G + G(B − G) is the quarter turn.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">green_proper</a></td><td>No step joins two green cells: it is a colour.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean">green_not_hecke</a></td><td>The green steps do not commute with the step at 2.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/RestClock.lean">proper_time</a></td><td>In a state of energy E, E ⟨γ⁰⟩ = m ⟨1⟩.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/RestClock.lean">velocity</a></td><td>The velocity is the mean of γ⁰γⁱ: E ⟨γ⁰γⁱ⟩ = p_i ⟨1⟩.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/RestClock.lean">rate_and_speed</a></td><td>The rate and the speed: ⟨γ⁰⟩² + Σ ⟨γ⁰γⁱ⟩² = ⟨1⟩² in every state of definite energy but zero.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/RestClock.lean">rate_is_proper_time</a></td><td>The mean of γ⁰ is the rate of proper time: √(1 − v²), with v = p/E the mean of γ⁰γⁱ (velocity). For m ≥ 0 and E &gt; 0.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/RestClock.lean">massless_no_clock</a></td><td>An electron without mass has ⟨γ⁰⟩ = 0, in every state of definite energy but zero.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/RestClock.lean">turn_to_rest</a></td><td>The electron brought to the form at rest. With the mass m &gt; 0 and the momentum k along n, the turn by half the angle whose tangent is k/m takes Dirac&#x27;s energy to √(m² + k²) γ⁰, the form of a body at rest whose mass is the whole energy.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">hop_is_dirac</a></td><td>The hop between cells is Dirac&#x27;s operator: on a plane wave the nearest-neighbour operator is the tree&#x27;s Dirac energy at the hop&#x27;s momentum, with Wilson&#x27;s mass.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">fcc_sq</a></td><td>Its square: |K|² + (m + W)².</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">hop_parity</a></td><td>The hops keep the parity of x + y + z: a field that is zero on the even sites stays so. So ℤ³ is two face-centred lattices side by side.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">tight</a></td><td>The 12 neighbours see every direction alike: Σ_v v_i v_j = 8 δ_ij.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">light_cone</a></td><td>The energy of the hopping electron goes to √(m² + k²).</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">one_massless_wave</a></td><td>One massless electron: on the face-centred lattice every wave of energy zero is the constant one.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">zeros_of_hop</a></td><td>Every zero of the hop&#x27;s momentum: Wilson&#x27;s term is there 0, 3r/2a or 2r/a. The first is the massless electron (massless_iff); the others grow without bound as the lattice gets fine.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">extra_point</a></td><td>The value 3r/2a occurs.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean">extra_line</a></td><td>The value 2r/a occurs, on a whole line.</td></tr><tr><td><a class="mono" href="../../Vendor/Whole/Dec30/TwinLink/NormPi.lean">norm_three_add_phi_ncard</a></td><td>There are 120 · (11 + 1) = 1440 icosians of squared length 3 + φ: ym_gap&#x27;s 1440 halfStepsEleven are all of them.</td></tr></table></details>
+</section>
+
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="hysteresis.html">Hysteresis and condensation</a></span><span><small>Next</small><a href="thesis11.html">Quantum mechanics from the flip (thesis chapter 11)</a></span></nav>
+<footer>Generated by <span class="mono">scripts/thesis10view.py</span>; the definitions and the theorems are read from the Lean files on every run, the axioms from <span class="mono">dag/viewer/thesis10.axioms.out</span>. The counts and the pictures are made in this page.</footer>
+</main>
+<div id="tip"></div>
+<script>
+const D = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, n = 4) => v === 0 ? '0' : (Math.abs(v) >= 1e5 || Math.abs(v) < 1e-3) ? v.toExponential(2) : String(+v.toPrecision(n));
+function ticks(min, max, n = 5){ const span = max - min, s0 = Math.pow(10, Math.floor(Math.log10(span / n))), e = span / n / s0;
+  const st = s0 * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1), t = [];
+  for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + st * 1e-9; v += st) t.push(+v.toFixed(12)); return t; }
+function logTicks(min, max){ const t = []; for (let k = Math.floor(Math.log10(min)); k <= Math.ceil(Math.log10(max)); k++){ const v = Math.pow(10, k); if (v >= min * 0.999 && v <= max * 1.001) t.push(v); } return t; }
+// points and lines on two axes. o = {w, h, x: {min, max, log, label, ticks, fmt}, y: {...}, series: [{pts: [[x, y, tip]], color, line, r, dash, open}],
+//   hlines: [{y, label, color}], bands: [{y0, y1, label}]}
+function plot(el, o){
+  const W = o.w || 560, H = o.h || 310, m = {l: 58, r: 16, t: 14, b: 42};
+  const sc = (a, lo, hi) => { const f = a.log ? Math.log10 : (v => v), a0 = f(a.min), a1 = f(a.max); return v => lo + (f(v) - a0) / (a1 - a0) * (hi - lo); };
+  const fx = sc(o.x, m.l, W - m.r), fy = sc(o.y, H - m.b, m.t);
+  const xt = o.x.ticks || (o.x.log ? logTicks(o.x.min, o.x.max) : ticks(o.x.min, o.x.max)), yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(o.y.min, o.y.max));
+  const fxl = o.x.fmt || (v => fmt(v)), fyl = o.y.fmt || (v => fmt(v));
+  let s = '<g class="ax">';
+  (o.bands || []).forEach(b => { const y0 = fy(Math.min(b.y1, o.y.max)), y1 = fy(Math.max(b.y0, o.y.min));
+    s += `<rect class="bandr" x="${m.l}" y="${y0}" width="${W - m.l - m.r}" height="${y1 - y0}"/><text x="${W - m.r - 6}" y="${y0 + 13}" text-anchor="end">${esc(b.label)}</text>`; });
+  xt.forEach(v => { const x = fx(v); s += `<line x1="${x}" y1="${m.t}" x2="${x}" y2="${H - m.b}"/><text x="${x}" y="${H - m.b + 15}" text-anchor="middle">${esc(fxl(v))}</text>`; });
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fyl(v))}</text>`; });
+  s += `<rect class="frame" x="${m.l}" y="${m.t}" width="${W - m.l - m.r}" height="${H - m.t - m.b}" fill="none"/>`;
+  s += `<text class="lab" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">${esc(o.x.label)}</text>`;
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text></g>`;
+  (o.hlines || []).forEach(h => { const y = fy(h.y); s += `<line class="hl" x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}" stroke="${h.color || 'var(--open)'}"/><text class="hl-t" x="${m.l + 6}" y="${y - 5}" fill="${h.color || 'var(--open)'}">${esc(h.label)}</text>`; });
+  (o.ranges || []).forEach(q => { const c = q.color || 'var(--accent)', cl = v => Math.max(Math.min(v, o.y.max), o.y.min);
+    q.pts.forEach(p => { if (p[0] < o.x.min || p[0] > o.x.max) return; const x = fx(p[0]).toFixed(1);
+      s += `<line x1="${x}" y1="${fy(cl(p[1])).toFixed(1)}" x2="${x}" y2="${fy(cl(p[2])).toFixed(1)}" stroke="${c}" stroke-width="${q.w || 6}" stroke-linecap="round" opacity=".4"${p[3] ? ` data-tip="${esc(p[3])}"` : ''}/>`; }); });
+  (o.series || []).forEach(q => { const c = q.color || 'var(--accent)', pts = q.pts.filter(p => p[0] >= o.x.min && p[0] <= o.x.max && p[1] >= o.y.min && p[1] <= o.y.max);
+    if (q.line && pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + fx(p[0]).toFixed(1) + ',' + fy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="1.6"${q.dash ? ' stroke-dasharray="5 4"' : ''}/>`;
+    if (q.r !== 0) pts.forEach(p => { s += `<circle cx="${fx(p[0]).toFixed(1)}" cy="${fy(p[1]).toFixed(1)}" r="${q.r || 3.2}" fill="${q.open ? 'var(--panel)' : c}" stroke="${c}" stroke-width="1.2"${p[2] ? ` data-tip="${esc(p[2])}"` : ''}/>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</svg>`;
+}
+// bars. o = {w, h, y: {max, label, log, min}, cats: [{label, bars: [{v, color, tip, text}]}]}
+function bars(el, o){
+  const W = o.w || 560, H = o.h || 300, m = {l: 58, r: 14, t: 16, b: o.b || 46}, lo = o.y.log ? Math.log10(o.y.min) : 0, hi = o.y.log ? Math.log10(o.y.max) : o.y.max;
+  const fy = v => H - m.b - ((o.y.log ? Math.log10(Math.max(v, o.y.min)) : v) - lo) / (hi - lo) * (H - m.t - m.b);
+  const yt = o.y.ticks || (o.y.log ? logTicks(o.y.min, o.y.max) : ticks(0, o.y.max)), cw = (W - m.l - m.r) / o.cats.length;
+  let s = '<g class="ax">';
+  yt.forEach(v => { const y = fy(v); s += `<line x1="${m.l}" y1="${y}" x2="${W - m.r}" y2="${y}"/><text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(fmt(v))}</text>`; });
+  s += `<text class="lab" transform="translate(13,${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${esc(o.y.label)}</text>`;
+  o.cats.forEach((c, i) => { const x0 = m.l + i * cw, n = c.bars.length, bw = Math.min(46, cw * 0.78 / n), g = (cw - bw * n) / 2;
+    String(c.label).split('\n').forEach((t, k) => { s += `<text x="${x0 + cw / 2}" y="${H - m.b + 15 + 13 * k}" text-anchor="middle">${esc(t)}</text>`; });
+    c.bars.forEach((b, j) => { if (b.v === null || b.v === undefined){ s += `<text x="${x0 + g + bw * (j + .5)}" y="${H - m.b - 6}" text-anchor="middle">${esc(b.text || 'none')}</text>`; return; }
+      const y = fy(b.v); s += `<rect x="${x0 + g + bw * j}" y="${y}" width="${bw - 2}" height="${Math.max(1, H - m.b - y)}" rx="2" fill="${b.color || 'var(--accent)'}"${b.tip ? ` data-tip="${esc(b.tip)}"` : ''}/>`;
+      if (b.text !== '') s += `<text x="${x0 + g + bw * (j + .5) - 1}" y="${y - 5}" text-anchor="middle">${esc(b.text || fmt(b.v, 3))}</text>`; }); });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${s}</g></svg>`;
+}
+const tip = $('tip');
+document.addEventListener('pointermove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!el){ tip.style.display = 'none'; return; }
+  tip.innerHTML = el.getAttribute('data-tip'); tip.style.display = 'block'; const pad = 14, r = tip.getBoundingClientRect();
+  let L = ev.clientX + pad, T = ev.clientY + pad; if (L + r.width > innerWidth - 8) L = ev.clientX - r.width - pad; if (T + r.height > innerHeight - 8) T = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; });
+
+// the header: its height for anchors and sticky parts (--hdr); the Pages menu closes on a click elsewhere or on a link
+{ const hd = document.querySelector('header'), setHdr = () => document.documentElement.style.setProperty('--hdr', hd.offsetHeight + 'px'); setHdr(); addEventListener('resize', setHdr);
+  const dt = hd.querySelector('details'); if (dt){ document.addEventListener('click', e => { if (dt.open && !dt.contains(e.target)) dt.open = false; }); dt.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => { dt.open = false; })); } }
+
+
+const svg = (id, w, h, aria, s) => { $(id).innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}">${s}</svg>`; }, num = (v, d = 2) => String(+v.toFixed(d)).replace('-', '−'), css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const txt = (x, y, t, o = '') => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="12" fill="var(--muted)" ${o}>${t}</text>`, line = (pts, sx, sy) => pts.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join('');
+const kv = (id, rows) => { $(id).innerHTML = rows.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join(''); };
+
+function jacobi(A0){ const n = A0.length, A = A0.map(r => r.slice()), V = A.map((r, i) => r.map((_, j) => +(i === j))); for (let sw = 0; sw < 80; sw++){ let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += A[i][j] ** 2; if (off < 1e-24) break;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++){ if (Math.abs(A[p][q]) < 1e-300) continue; const th = .5 * Math.atan2(2 * A[p][q], A[q][q] - A[p][p]), c = Math.cos(th), s = Math.sin(th); for (let k = 0; k < n; k++){ const x = A[k][p], y = A[k][q]; A[k][p] = c * x - s * y; A[k][q] = s * x + c * y; } for (let k = 0; k < n; k++){ const x = A[p][k], y = A[q][k]; A[p][k] = c * x - s * y; A[q][k] = s * x + c * y; } for (let k = 0; k < n; k++){ const x = V[k][p], y = V[k][q]; V[k][p] = c * x - s * y; V[k][q] = s * x + c * y; } } }
+  const e = A.map((r, i) => r[i]), ix = e.map((_, i) => i).sort((a, b) => e[a] - e[b]); return {vals: ix.map(i => e[i]), vecs: ix.map(i => V.map(r => r[i]))}; }
+function spring(B, seed = 0){ const n = B.length, E = []; if (n === 1) return [[0, 0]]; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (B[i][j] || B[j][i]) E.push([i, j]); let P = B.map((_, i) => [Math.cos(2 * Math.PI * i / n + seed), Math.sin(2 * Math.PI * i / n + seed)]); const k = 1.4 / Math.sqrt(n);
+  for (let it = 0; it < 700; it++){ const F = P.map(() => [0, 0]), cool = .09 * (1 - it / 700) + .003; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j){ const dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], d = Math.hypot(dx, dy) + 1e-6; F[i][0] += dx * k * k / d / d; F[i][1] += dy * k * k / d / d; } for (const [i, j] of E){ const dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], d = (Math.hypot(dx, dy) + 1e-6) / k; F[i][0] -= dx * d; F[i][1] -= dy * d; F[j][0] += dx * d; F[j][1] += dy * d; } P = P.map((p, i) => { const f = Math.hypot(F[i][0], F[i][1]) + 1e-9, st = Math.min(f, cool); return [p[0] + F[i][0] / f * st, p[1] + F[i][1] / f * st]; }); }
+  const ex = m => { const v = P.map(p => p[m]), a = Math.min(...v), b = Math.max(...v); return x => b - a < 1e-9 ? 0 : 2 * (x - a) / (b - a) - 1; }, fx = ex(0), fy = ex(1); return P.map(p => [fx(p[0]), fy(p[1])]); }
+// B with B[i][j] w[j] = B[j][i] w[i]: S = √(w_j/w_i) B is symmetric and commutes with the flip; adding 100 times the flip splits even from odd
+function spectrum(L){ const n = L.B.length, S = L.B.map((r, i) => r.map((b, j) => b * Math.sqrt(L.w[j] / L.w[i]) + (L.fr[i] === j ? 100 : 0))), E = jacobi(S); return E.vals.map((v, i) => ({odd: v < 0, lam: v < 0 ? v + 100 : v - 100, v: E.vecs[i].map((x, k) => x * Math.sqrt(L.w[k]))})).sort((a, b) => b.lam - a.lam); }
+
+// the electron of chapter 10 on Dirac's matrices (scripts/thesis10view.py)
+const C15 = {"B":[[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,1,1,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,1,0,1,0,0,0],[0,1,0,0,1,0,1,0,0,0,0,0,0,0,0],[0,0,0,1,0,1,0,0,1,0,0,0,0,0,0],[0,0,0,0,1,0,1,0,0,0,1,0,0,0,0],[0,0,0,1,0,1,0,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,0,1,0,0,0,0,1,0],[0,0,0,0,1,0,0,1,0,0,0,0,0,1,0],[0,0,1,0,0,0,0,0,0,0,1,0,1,0,0],[0,0,0,0,0,1,0,0,0,1,0,0,0,0,1],[0,0,3,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,0,0,2,0,0],[0,0,0,0,0,0,0,1,1,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,1,0,0,1,1]],"g":[[0,0,0,0,1,0,-1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,-1,0,0,0,0,0,0]],"green":[1,4,6,9,11,13]}, F = (1 + Math.sqrt(5)) / 2, GR = new Set(C15.green), hx = v => [1, 3, 5].map(i => parseInt(css(v).slice(i, i + 2), 16)), mixc = (b, u) => { const m = hx('--mid'); return 'rgb(' + m.map((x, i) => Math.round(x + (b[i] - x) * u)).join() + ')'; };
+const ap = (M, v) => M.map(r => r.reduce((s, x, j) => s + x * v[j], 0)), mm = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0))), lc = (a, A, b, B) => A.map((r, i) => r.map((x, j) => a * x + b * B[i][j]));
+
+// ---------- the step, the step in four and the split step on the fifteen places ----------
+const B = C15.B, I15 = B.map((_, i) => B.map((_, j) => +(i === j))), G = B.map(r => r.map((x, j) => GR.has(j) ? x : 0)), T4 = lc(1, mm(B, B), -2, I15), REST = lc(1, B, -1, G), SPL = lc(1, lc(1, B, -2, G), 1, mm(G, REST)), of = c => C15.g[0].map((x, i) => c[0] * x + c[1] * C15.g[1][i]), pos = spring(B, .3);
+const E1 = [F, -1].map(x => x / Math.hypot(F, 1)), E2 = [1, F].map(x => x / Math.hypot(F, 1)); let c = E1.slice(), said = 'The wave starts on the hand 1/φ. It is zero on eleven places.';
+const back = v => [v[4], v[7]], inPlane = v => { const b = back(v), w = of(b); return Math.max(...w.map((x, i) => Math.abs(x - v[i]))) < 1e-9; };
+function act(M, name){ const v = ap(M, of(c)), b = back(v), l = Math.hypot(...b), was = shares(c); c = b.map(x => x / l); const now = shares(c); said = `${name}: ${was[0] > .9999 && now[0] > .9999 || was[1] > .9999 && now[1] > .9999 ? 'the wave stays on its hand' : was[0] > .9999 || was[1] > .9999 ? 'the wave has gone over to the other hand' : 'the shares of the two hands go from ' + num(was[0]) + ' and ' + num(was[1]) + ' to ' + num(now[0]) + ' and ' + num(now[1])}. Its size is multiplied by ${num(l, 3)}.`; drawHands(); }
+const shares = v => [(v[0] * E1[0] + v[1] * E1[1]) ** 2, (v[0] * E2[0] + v[1] * E2[1]) ** 2];
+function drawHands(){ const v = of(c), mx = Math.max(...v.map(Math.abs)), W = 460, H = 400, at = i => [40 + (pos[i][0] + 1) / 2 * (W - 80), 40 + (pos[i][1] + 1) / 2 * (H - 80)]; let s = '';
+  for (let i = 0; i < 15; i++) for (let j = i; j < 15; j++){ const n = Math.max(B[i][j], B[j][i]); if (!n) continue; const P = at(i), Q = at(j); if (i === j){ s += `<circle cx="${P[0]}" cy="${P[1] - 15}" r="17" fill="none" stroke="var(--muted)" stroke-opacity=".5"/>`; continue; } const dx = Q[0] - P[0], dy = Q[1] - P[1], d = Math.hypot(dx, dy) + 1e-6; for (let t = 0; t < n; t++){ const o = (t - (n - 1) / 2) * 20; s += `<path d="M${P[0]},${P[1]}Q${(P[0] + Q[0]) / 2 - dy / d * o},${(P[1] + Q[1]) / 2 + dx / d * o} ${Q[0]},${Q[1]}" fill="none" stroke="var(--muted)" stroke-opacity=".55" stroke-width="1.4"/>`; } }
+  for (let i = 0; i < 15; i++){ const P = at(i), u = v[i] / mx; s += `<g data-tip="place ${i}${GR.has(i) ? ', green' : ''}: ${num(v[i], 3)}">${GR.has(i) ? `<circle cx="${P[0]}" cy="${P[1]}" r="18.5" fill="none" stroke="var(--grn)" stroke-width="3"/>` : ''}<circle cx="${P[0]}" cy="${P[1]}" r="14" fill="${mixc(hx(u < 0 ? '--neg' : '--pos'), Math.abs(u))}" stroke="var(--ink)" stroke-width="1.1"/><text x="${P[0]}" y="${P[1] + 4}" text-anchor="middle" font-size="11" fill="var(--ink)">${i}</text></g>`; } svg('c-net', W, H, 'the fifteen places of the network at 167 and the wave on them', s);
+  const R = 150, cx = W / 2, cy = H / 2, X = w => [cx + R * w[0], cy - R * w[1]], ln = (e, l) => { const a = X(e), b = X(e.map(x => -x)); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--s1)" stroke-width="1.8"/>` + txt(cx + (R + 24) * e[0], cy - (R + 24) * e[1] + 4, l, 'text-anchor="middle" style="fill:var(--ink)"'); }, p = X(c); svg('c-plane', W, H, 'the wave in the golden plane', `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)"/>` + ln(E1, '1/φ') + ln(E2, '−φ') + `<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="var(--s2)" stroke-width="3.2"/><circle cx="${p[0]}" cy="${p[1]}" r="7" fill="var(--s2)"/>`); $('say').textContent = said;
+  const hand = (M, e, f, k) => { const w = ap(M, of(e)), t = of(f); return w.every((x, i) => Math.abs(x - k * t[i]) < 1e-9); }; $('c-plane').dataset.ok = inPlane(v) && hand(B, E1, E1, 1 / F) && hand(B, E2, E2, -F) && hand(T4, E1, E1, -F) && hand(T4, E2, E2, 1 / F) && hand(SPL, [1, 0], [0, 1], 1) && hand(SPL, [0, 1], [1, 0], -1) && hand(SPL, E1, E2, 1) && hand(SPL, E2, E1, -1); }
+$('h1').onclick = () => { c = E1.slice(); said = 'On the hand 1/φ. The wave is zero on eleven places.'; drawHands(); }; $('h2').onclick = () => { c = E2.slice(); said = 'On the hand −φ. The wave is zero on eleven places.'; drawHands(); }; $('h3').onclick = () => { const v = E1.map((x, i) => x + .6 * E2[i]), l = Math.hypot(...v); c = v.map(x => x / l); said = 'Between the hands, with a share of each.'; drawHands(); };
+$('o2').onclick = () => act(B, 'A step in two'); $('o4').onclick = () => act(T4, 'A step in four'); $('oc').onclick = () => act(SPL, 'A step split by colour');
+
+// ---------- the clock: H = γ⁰(m + k γ¹), real for a motion along the first axis; the state is (H + E)χ ----------
+const g0 = [[0, 0, 1, 0], [0, 0, 0, 1], [1, 0, 0, 0], [0, 1, 0, 0]], g1 = [[0, 0, 0, 1], [0, 0, 1, 0], [0, -1, 0, 0], [-1, 0, 0, 0]], I4 = g0.map((_, i) => g0.map((_, j) => +(i === j))), g01 = mm(g0, g1);
+function drawClock(){ const k = +$('km').value / 100, Eg = Math.hypot(1, k), H = lc(1, g0, k, g01), ps = ap(lc(1, H, Eg, I4), [1, .3, .8, -.2]), n = ps.reduce((s, x) => s + x * x, 0), mean = M => ps.reduce((s, x, i) => s + x * ap(M, ps)[i], 0) / n, rate = mean(g0), v = mean(g01), th = Math.atan(k) / 2, turn = t => lc(Math.cos(t), I4, Math.sin(t), g1), HR = mm(mm(turn(th), H), turn(-th)); $('kmv').textContent = num(k);
+  const W = 460, R = 300, x0 = 84, y0 = 344, X = u => x0 + R * u, Y = u => y0 - R * u; let s = `<path d="M${X(1)},${Y(0)}A${R},${R} 0 0 0 ${X(0)},${Y(1)}" fill="none" stroke="var(--s1)" stroke-width="2"/><path d="M${X(0)},${Y(1.06)}V${Y(0)}H${X(1.06)}" fill="none" stroke="var(--line)" stroke-width="1.5"/><path d="M${X(0)},${Y(rate)}H${X(v)}V${Y(0)}" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(v)}" y2="${Y(rate)}" stroke="var(--s2)" stroke-width="2.6"/><circle cx="${X(v)}" cy="${Y(rate)}" r="7" fill="var(--s2)"/>` + txt(X(0) - 10, Y(rate) + 4, num(rate, 3), 'text-anchor="end" style="fill:var(--ink)"') + txt(X(v), Y(0) + 20, num(v, 3), 'text-anchor="middle" style="fill:var(--ink)"') + txt(X(1), Y(0) + 38, 'light', 'text-anchor="middle"') + txt(X(0) + 8, Y(1) - 8, 'at rest'); svg('c-clock', W, 392, 'the speed and the rate of the clock on a quarter circle', s);
+  const tile = (M, ox, lab) => { let q = txt(ox + 92, 72, lab, 'text-anchor="middle" style="fill:var(--ink)"'); M.forEach((r, i) => r.forEach((x, j) => { const u = x / Eg; q += `<rect x="${ox + j * 46}" y="${88 + i * 46}" width="43" height="43" rx="4" fill="${mixc(hx(u < 0 ? '--neg' : '--pos'), Math.min(1, Math.abs(u)))}" data-tip="${num(u, 3)}"/>` + (Math.abs(u) > 5e-4 ? txt(ox + j * 46 + 21.5, 88 + i * 46 + 26, num(u, 2), 'text-anchor="middle" style="fill:var(--ink)"') : ''); })); return q; }; svg('c-ham', 460, 392, 'the energy matrix before and after the turn to rest', tile(H, 20, 'moving') + tile(HR, 256, 'turned to rest') + txt(230, 320, `energy ${num(Eg, 3)} times the mass; the turn is ${num(th * 180 / Math.PI, 1)}°`, 'text-anchor="middle"'));
+  $('c-clock').dataset.ok = Math.abs(rate - Math.sqrt(1 - v * v)) < 1e-12 && Math.abs(v - k / Eg) < 1e-12 && HR.every((r, i) => r.every((x, j) => Math.abs(x - Eg * g0[i][j]) < 1e-12)); }
+$('km').addEventListener('input', drawClock);
+
+// ---------- the hop on the face-centred lattice ----------
+const NB = []; for (const a of [1, -1]) for (const b of [1, -1]) NB.push([a, b, 0], [a, 0, b], [0, a, b]); const dt = (k, v) => k[0] * v[0] + k[1] * v[1] + k[2] * v[2], KM = k => [0, 1, 2].map(i => NB.reduce((s, v) => s + v[i] * Math.sin(dt(k, v)), 0) / 8), WL = (r, k) => r / 8 * NB.reduce((s, v) => s + 1 - Math.cos(dt(k, v)), 0), EN = (r, m, k) => Math.hypot(...KM(k), m + WL(r, k));
+const PTS = [[0, 0, 0], [.5, .5, .5], [1, 1, 1], [1, 1, 0], [1, 0, 0], [0, 0, 0]], LAB = ['0, 0, 0', '½, ½, ½', '1, 1, 1', '1, 1, 0', '1, 0, 0', '0, 0, 0'];
+function drawHop(){ const r = +$('rw').value / 100, m = +$('mw').value / 100, W = 460, H = 380; $('rwv').textContent = num(r); $('mwv').textContent = num(m);
+  const seg = PTS.slice(1).map((q, i) => Math.PI * Math.hypot(...q.map((x, j) => x - PTS[i][j]))), tot = seg.reduce((a, b) => a + b), cum = [0]; seg.forEach(l => cum.push(cum[cum.length - 1] + l)); const X = u => 38 + u * (W - 56) / tot, top = 3.6, Y = e => H - 44 - Math.min(e, top) * (H - 66) / top; let s = '<g class="ax">' + [0, 1, 2, 3].map(e => `<line x1="38" x2="${W - 18}" y1="${Y(e)}" y2="${Y(e)}"/><text x="32" y="${Y(e) + 4}" text-anchor="end">${e}</text>`).join('') + cum.map((u, i) => `<line x1="${X(u)}" x2="${X(u)}" y1="18" y2="${Y(0)}"/><text x="${X(u)}" y="${H - 26 + (i % 2) * 14}" text-anchor="${i === 0 ? 'start' : i === 5 ? 'end' : 'middle'}" font-size="11">${LAB[i]}</text>`).join('') + '</g>', p = [], ze = [];
+  seg.forEach((l, i) => { for (let j = 0; j <= 60; j++){ const k = PTS[i].map((x, a) => Math.PI * (x + (PTS[i + 1][a] - x) * j / 60)); p.push([cum[i] + l * j / 60, EN(r, m, k)]); } }); const cone = (u0, dir) => { let q = []; for (let j = 0; j <= 20; j++){ const d = j * .07; q.push([u0 + dir * d, Math.hypot(m, d)]); } return `<path d="${line(q, X, Y)}" fill="none" stroke="var(--s2)" stroke-width="1.6" stroke-dasharray="5 4"/>`; }; s += cone(0, 1) + cone(cum[2], -1) + cone(cum[2], 1) + cone(tot, -1) + `<path d="${line(p, X, Y)}" fill="none" stroke="var(--s1)" stroke-width="2.6"/>`;
+  [[1, .5, .5, .5], [3, 1, 1, 0], [4, 1, 0, 0]].forEach(([i, ...q]) => { const e = EN(r, m, q.map(x => x * Math.PI)); s += `<circle cx="${X(cum[i])}" cy="${Y(e)}" r="6" fill="none" stroke="var(--s2)" stroke-width="2" data-tip="no momentum here; energy ${num(e, 3)}"/>`; }); svg('c-band', W, H, 'the energy of the hopping electron along a path of wave vectors', s);
+  const L = [Math.PI / 2, Math.PI / 2, Math.PI / 2], zero = k => Math.hypot(...KM(k)) < 1e-12; $('c-band').dataset.ok = zero(L) && Math.abs(WL(1, L) - 1.5) < 1e-12 && [.3, 1.1, 2.4].every(t => zero([Math.PI, t, 0]) && Math.abs(WL(1, [Math.PI, t, 0]) - 2) < 1e-12) && EN(1, 0, [Math.PI, Math.PI, Math.PI]) < 1e-12 && Math.abs(EN(1, .5, [.01, .02, .01]) - Math.hypot(.5, .01, .02, .01)) < 1e-3; }
+function drawCub(){ const a = +$('tw').value * Math.PI / 180, S = 380, tl = .42, pr = ([x, y, z]) => { const u = x * Math.cos(a) - y * Math.sin(a), v = x * Math.sin(a) + y * Math.cos(a); return [230 + 108 * u, 190 - 108 * (z * Math.cos(tl) - v * Math.sin(tl)), v * Math.cos(tl) + z * Math.sin(tl)]; }, P = NB.map(pr), o = pr([0, 0, 0]); let s = ''; const E = []; NB.forEach((u, i) => NB.forEach((v, j) => { if (i < j && u.reduce((t, x, k) => t + (x - v[k]) ** 2, 0) === 2) E.push([i, j]); }));
+  E.forEach(([i, j]) => { const d = (P[i][2] + P[j][2]) / 2; s += `<line x1="${P[i][0]}" y1="${P[i][1]}" x2="${P[j][0]}" y2="${P[j][1]}" stroke="var(--s1)" stroke-opacity="${(.45 - .22 * d).toFixed(2)}" stroke-width="1.8"/>`; }); P.map((p, i) => [p, i]).sort((x, y) => y[0][2] - x[0][2]).forEach(([p]) => s += `<line x1="${o[0]}" y1="${o[1]}" x2="${p[0]}" y2="${p[1]}" stroke="var(--s2)" stroke-opacity="${(.6 - .25 * p[2]).toFixed(2)}" stroke-width="2.2"/><circle cx="${p[0]}" cy="${p[1]}" r="${(9 - 2.4 * p[2]).toFixed(1)}" fill="var(--s1)" fill-opacity="${(.8 - .2 * p[2]).toFixed(2)}"/>`); s += `<circle cx="${o[0]}" cy="${o[1]}" r="10" fill="var(--s2)"/>`; svg('c-cub', 460, S, 'a cell and its twelve neighbours', s); $('c-cub').dataset.ok = NB.length === 12 && E.length === 24; }
+['rw', 'mw'].forEach(i => $(i).addEventListener('input', drawHop)); $('tw').addEventListener('input', drawCub);
+drawHands(); drawClock(); drawHop(); drawCub(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawHands(); drawClock(); });
+
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>
