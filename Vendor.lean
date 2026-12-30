@@ -16210,6 +16210,7 @@ import Vendor.Whole.Dec30.HermiteJoin.Twin
 import Vendor.Whole.Dec30.HermiteJoin.Cold
 import Vendor.Whole.Dec30.HermiteJoin.Throat
 import Vendor.Whole.Dec30.HermiteJoin.Axioms
+import Vendor.Whole.Dec30.HalfBoost.HalfBoost
 import Vendor.Whole.Dec30.GoldenLadder.E8Cover
 import Vendor.Whole.Dec30.GoldenLadder.Icosians
 import Vendor.Whole.Dec30.GoldenLadder.GoldenPrime

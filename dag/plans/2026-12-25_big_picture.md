@@ -7786,6 +7786,12 @@ Tom: "connect it all together". Join 436 (`RH.TwinLink.twin_chain`, `twin_chain_
 
 **What it says.** For every table wave, with no hypothesis: it weaves between twin primes at one below the square of the vacuum `p + 1`; Kuznetsov's first term meets every twin pair at the phase `−2π/K`, which is why the LMFDB link matches Kuznetsov with no free parameter; the window that regularises the sum is the clock Wick-rotated and touches the twin turn at order `1/K²`, the first term at `1/K`; at `(11, 13)` the vacuum `12` is the number of pentagon steps and of pentagram steps of shell 55 and the twin square `144` their pairs; those steps are Penrose's two rhombs, unit edge plus diagonal, lengths multiplying to `11 = Φ₅(−2)`. The open input is Ramanujan–Petersson, used only to read each frequency as a beam.
 
+### 10.411 The 30th: the half-boost threshold
+
+Tom: "it moves off the line as it goes through the wick rotation and then falls back towards it but if matter is spinning fast enough it can't fall back to the 1/2", "Wire the threshold". Join 437 (`RH.HalfBoost.half_boost_threshold`, `half_boost_closed`, `threshold_s`, `twist_lt_iff`, `boost_boltzmann`, `at_threshold`; standard axioms).
+
+**What it says.** One rung `D = 4s` of the fold ladder is a Kerr hole, an `AdS₅` hole and a gauge theory on `S³`. The Kerr hole's boost share `κ₋ = 1 − 1/(2s)` passes `½` exactly at `s = 1`; there the `AdS₅` hole becomes the stable phase, the Polyakov loop goes tachyonic, and the confined well is gone. Below it, in the band `½ < s < 1`, both phases are wells and the rung can fall back to the line. The twist share falls as the boost grows (`Ω₋ < √3/2` exactly past the threshold), so what keeps a rung off the line is boost, not spin. The boost share is the gauge Boltzmann factor doubled through `tanh`, `κ₋ = 2y/(1 + y²)`, and its value `½` is the Hagedorn value `y_H = 2 − √3`.
+
 ### 10.412 The 30th: the icosians over a prime above 11
 
 Tom: "Count norm-π icosians". Join 438 (`RH.TwinLink`, 18 theorems, standard axioms).

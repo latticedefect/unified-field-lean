@@ -390,6 +390,14 @@ fact, what it gives physically, what the tree proves, and what is still only a r
    and all of them sit on `Re s = ½`: none is bound. `3 − λ = (√2 − 1)² + 2√2(1 − cos(t log 2))` is a rest energy plus a kinetic
    term.
    - **Proved:** `LightCone.re_half_iff_confined`, `RH.Physics.dispersion`, `RH.BoostRotation`.
+   - **Off the line and back** (join 437, `Vendor/Whole/Dec30/HalfBoost/HalfBoost.lean`). The Wick rotation `t → −iσ` takes a
+     mode to real `s = ½ + σ`, where the horizon equation has two real roots (`hecke_cosh`, `RH.Hysteresis.double_well`). For
+     `½ < s < 1` the hole is a well above thermal AdS and the confined phase is still a well, so the mode can fall back to the
+     line. On the Kerr rung `D = 4s` the boost share is `κ₋ = 1 − 1/(2s)`. It passes `½` exactly at `s = 1`, the photon rung,
+     where the hole becomes the stable phase, the Polyakov loop goes tachyonic and the confined well is gone
+     (`half_boost_threshold`, `threshold_s`, `at_threshold`). The twist share falls past the threshold (`twist_lt_iff`), so it is
+     boost, not spin, that keeps a mode off the line. Every cusp mode stays on the line (`cusp_one_well_167`); the chapter's muon
+     and tau sit past the threshold only through its identification `x = m/m_e`.
 4. **Measuring is forgetting which Galois conjugate you are on.** The measurement is Frobenius `j ↦ j^p`, an involution of the
    supersingular curves. Its readout `ρ ↦ ½(ρ + σρσ)` averages each state with its Galois conjugate. That erases exactly the
    coherence between the curves over `𝔽_p` (with the even pair states) and the odd states. Under Čerednik–Drinfeld it is the

@@ -13138,6 +13138,28 @@ Tom: "its a wave weaving between primes, twin primes", "the 144 is twelve pentag
 
 **Triviality.** `twin_chain` assembles proved theorems; the new statement is `steps_are_vacuum`, the count of steps against the vacuum's value, and the order of the argument. The numbers in item 2 are computed, not Lean.
 
+## 437. The half-boost threshold: the Kerr hole's boost share passes ½ exactly where the AdS hole becomes the stable phase and the confined well is gone, 2026-12-30
+
+Tom: "it moves off the line as it goes through the wick rotation and then falls back towards it but if matter is spinning fast enough it can't fall back to the 1/2", then "Wire the threshold. Join KerrPhase and Hysteresis: boost share above ½ ⟺ s > 1 ⟺ stable hole ⟺ no confined well". Lean: `Vendor/Whole/Dec30/HalfBoost/HalfBoost.lean` (`RH.HalfBoost`, 26 theorems and 4 definitions, `#print axioms` in `Axioms.lean`, all `[propext, Classical.choice, Quot.sound]`; built with `lake build`).
+
+**What was there**, used by name: `RH.KerrComplexTime.foldKerr_kappa` (`κ₋ = (D − 2)/D` on the rung `M = D/4`, `a = √(D − 1)/2`), `foldKerr_photon_rung`, `foldKerr_phase` (`κ₋² + Ω₋² = 1`); `RH.KerrPhase.foldKerr_kappa_tanh`, `foldKerr_omega_sech`; `RH.Hysteresis.rungTemp_eq_hecke`, `rung_band`, `rung_confined_iff`, `photon_rung`, `landau`; `RH.HorizonFreeEnergy.offShell_hecke`; `RH.HorizonHecke.freeEnergy_neg_iff`; `RH.HawkingPage.polyakovMass_rung`, `deconfined_iff`, `hagedorn_iff_photon_rung`, `yRung_add_inv`, `yRung_pos`, `yRung_four`, `yH_quad`.
+
+**In Lean.** On rung `D` (`s = D/4`): `boost D = κ₋`, `twist D = Ω₋` of the Kerr hole; `holeF D` the free energy of the `AdS₅` hole `2^(D/4−1)` at the rung's temperature; `loopMass D = 1 − z(y_D)`, the Polyakov loop's mass squared.
+- `boost_eq`, `boost_tanh`, **`half_lt_boost_iff`**, `half_le_boost_iff`, `boost_eq_half_iff`: boost share above `½` exactly when `D > 4`.
+- `holeF_eq` (`holeF D = F(2^(D/4−1))/6`), **`holeF_neg_iff`**, `holeF_nonpos_iff`, `holeF_eq_zero_iff`: the hole is the stable phase exactly when `D > 4`, level exactly at `D = 4`.
+- `loopMass_eq`, **`loopMass_neg_iff`**, `loopMass_eq_zero_iff`, **`no_confined_well_iff`**: the loop is tachyonic exactly when `D > 4`, massless exactly at `D = 4`; the confined well is gone exactly when `D ≥ 4`.
+- **`half_boost_threshold`**: for `D > 2`, boost share `> ½`, `D/4 > 1`, stable hole, tachyonic loop are each `D > 4`. **`half_boost_closed`**: with `≥`, and *no confined well* joins them. The forms differ only at `D = 4`, where `m u² − B u⁴ = −B u⁴` has no well while the hole is only level.
+- `boost_s` (`κ₋ = 1 − 1/(2s)`), `holeF_s`, **`threshold_s`**: the same in `s`, threshold `s = 1`.
+- `boost_sq_add_twist_sq`, `twist_eq` (`Ω₋ = 2√(D − 1)/D`), `twist_photon` (`√3/2`), **`twist_lt_iff`**: the twist share is below `√3/2` exactly when `D > 4`.
+- **`boost_boltzmann`**: `κ₋ = 2y/(1 + y²)` with `y = y_D` the gauge side's single-letter Boltzmann factor; `half_boost_hagedorn`: `2y_H/(1 + y_H²) = ½`.
+- **`at_threshold`**: at `D = 4`: `κ₋ = ½`, `Ω₋ = √3/2`, hole free energy `0`, loop massless, temperature `q + 1 = 3`, Boltzmann factor `y_H = 2 − √3`.
+
+**What it teaches.** The Wick rotation takes a rung off the critical line by turning twist into boost at fixed modulus `1`. In the band `½ < s < 1` the boost share is below `½`: the hole is a well above thermal AdS and the confined theory is still a well, so the system can fall back (`ladder_loop`). At boost share `½` the hole is level, the loop massless, the temperature the trivial eigenvalue. Past it the hole is the stable phase and the confined phase has no well: nothing to fall back to. The pole `s = 1`, the photon rung, the Hagedorn point and boost share one half are one rung. It is the boost that grows and the twist that falls: the line `D = 2` is the extremal limit (`κ₋ → 0`, `Ω₋ → 1`), so "spinning fast enough" reads in the tree as "boosted past half".
+
+**Triviality.** Each condition is shown equivalent to `D > 4` by a theorem already in the tree or one line from it. New: that the four are the same rung, `κ₋ = 1 − 1/(2s)`, the twist bound, and `κ₋ = 2y/(1 + y²)`, which ties the Kerr boost to the gauge Boltzmann factor and puts boost share `½` at `y_H`. Why the three systems share the ladder is the tree's dictionary (`rungTemp`, `yRung`, the Kerr data), not proved here.
+
+**Not shown.** The dynamics of falling back (the jump is first order, `RH.Hysteresis.latent`; no rate). A coupling `B` on the rungs. Anything about particles: chapter 11 puts the muon and tau at `s = 7.69, 11.76`, past the threshold, by its identification `x = m/m_e`; every `x > 3` lands there, and the muon and tau decay, which a stable phase would not predict.
+
 ## 438. The icosians over a prime above 11: exactly `120 · (11 + 1)`, and ym_gap's 1440 are all of them, 2026-12-30
 
 Tom: "Count norm-π icosians", "Prove every icosian of norm 3 + 2φ is a step times a unit: exactly 120 · 12, closing ym_gap's open count". Lean: `Vendor/Whole/Dec30/TwinLink/NormPi.lean` (`RH.TwinLink`, 18 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue).
