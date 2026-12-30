@@ -34,6 +34,7 @@ CITED = [
     (O + 'WindingFamily', ['mass_hop', 'eigen_sq_le', 'vacuum_walls', 'mode_walls']),
     (O + 'WindingEveryLevel', ['every_level_walls']),
     (O + 'ResonanceLocation', ['null_quadratic', 'resonance_outside', 'resonance_left_of_line', 'resonance_167']),
+    (O + 'ResonanceEveryLevel', ['symm_herm', 'family_diag', 'family_secular', 'family_resonance', 'every_level_resonances']),
     (MR + 'MassRule', ['mass_rule', 'light_iff', 'energy_momentum']),
     (MR + 'TurnCost', ['pair_is_dirac', 'mass_of_phase', 'fair_turns_no_mass']),
     (MR + 'TurnHand', ['crystal_no_mass', 'every_turn', 'mass_is_rate']),
@@ -64,6 +65,7 @@ BODY = N.STORY + r'''
   <h2>Leaking at 167</h2>
   <p>Opening a cell multiplies the closed determinant by 1 + (u − qu²)G<sub>c</sub>(u), where G<sub>c</sub> is the network's Green function at that cell ({{open_green}}, {{secular}}); its Taylor coefficients are the Hecke operators' diagonal entries there ({{green_taylor}}), and the echo is its ratio at the two mirror points ({{echo_green}}). At 167, G<sub>c</sub> is the Stieltjes transform of a probability measure with weight U<sub>ci</sub>² on mode i ({{weight_eq}}), every pole but the photon's on Ramanujan's range ({{cusp_ramanujan}}, {{leaking167}}).</p>
   <p>Where those resonances lie follows from the opened matrix read on its own null vector ψ: its weight N, its weight M at the opened cell and ⟨ψ, Bψ⟩ satisfy a real quadratic in u ({{null_quadratic}}), so a non-real resonance has q|u|²(N − M) = N. It lies on or outside the critical circle, on it exactly when its mode is dark at the cell ({{resonance_outside}}); in u = q<sup>−s</sup>, Re s ≤ ½ ({{resonance_left_of_line}}), at every cell of the 167 network ({{resonance_167}}). Opening a cell pushes every mode that touches it off the critical line, always to the same side, each to its own radius; the golden pair, dark at a flip-fixed cell, stays on the line.</p>
+  <p>None of this is special to 167. For every half-step family the balance of the masses makes the symmetrised step Hermitian ({{symm_herm}}), so the spectral theorem diagonalises the step with nonnegative weights at each cell ({{family_diag}}): opened at any cell, the resonances are the roots of one secular equation with a probability measure of weights ({{family_secular}}), and every non-real one has Re s ≤ ½ ({{family_resonance}}). With the tree's supersingular Hecke family this holds at every prime level p and every ℓ ≠ p ({{every_level_resonances}}).</p>
 </section>
 
 <section class="story" id="pent">

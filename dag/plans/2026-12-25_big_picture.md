@@ -8478,6 +8478,14 @@ Tom: "two feilds is like naviar stokes spin". Join 540 (`RH.ThesisDirac`, 598 th
 
 **What it teaches.** What a potential cannot do, turn a wave round a loop, two of them can. The place for it is the phase on the links between the cells (`flux_is_area`), which are 1 so far, the same ways that carry no weight yet.
 
+### 10.504 The 30th: the leaking resonances at every prime level
+
+Tom: "167 is just one prime we have tons of mechanism to generlize". Join 541 (9 theorems, standard axioms).
+
+**What it says.** For every half-step family, opened at any cell, the resonances are the roots of one secular equation whose weights are a probability measure with the closed walks as moments (`family_secular`, by the spectral theorem for the symmetrised step, `family_diag`), and every non-real resonance has `Re s ≤ ½`, on the line only if dark (`family_resonance`). At every prime level `p` and every `ℓ ≠ p` this holds for the supersingular Hecke family (`every_level_resonances`).
+
+**What it teaches.** 167 was one instance: the balance of the masses carries the secular equation and the side of the line to every level.
+
 ### 10.505 The 30th: the twin parity is the parity of a rank
 
 Tom: "isn't the frey cureve like a big deal", "Build the Frey chain". Join 542 (`RH.FreyChain`, 15 theorems, standard axioms).

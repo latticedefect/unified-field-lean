@@ -14985,6 +14985,18 @@ Tom, on the two numbers of the electron's field (join 535): "two feilds is like 
 
 **Not shown.** A flow; the strength of the phase; how the curvature at 197 mixes the two numbers.
 
+## 541. The leaking resonances at every prime level: for every half-step family, one secular equation with a probability measure of weights at every cell, and every non-real resonance at `Re s ≤ ½`; at every prime level `p` and every `ℓ ≠ p` through the tree's Ramanujan family, 2026-12-30
+
+Tom: "167 is just one prime we have tons of mechanism to generlize". Lean: `Vendor/Whole/Dec30/OpenEnd/ResonanceEveryLevel.lean` (`RH.OpenEnd.ResonanceEveryLevel`, 9 theorems, `#print axioms` in `OpenEnd/Axioms.lean`, standard, the FLT inputs underneath).
+
+**What was there**, used by name. `YangMills.HalfStepFamily` (Ward, Eichler's balance, masses); `RH.FltInputs.ramanujan_every_level`; join 506's general `RH.OpenEnd.Resonances.secular`, `weights_sum`, `weights_moments`, `Pc_eq`; join 539's `RH.OpenEnd.ResonanceLocation.resonance_left_of_line`; Mathlib's `Matrix.IsHermitian.spectral_theorem`, `eigenvectorUnitary`, `Unitary.coe_star_mul_self`.
+
+**What is here.** `stepC`, `stepC_real`, `stepC_balance`; **`family_resonance`** (every half-step family opened at any cell: every non-real resonance `u = q^{−s}` has `Re s ≤ ½`, `= ½` exactly for a mode dark at the cell); `sq`, `symm`, **`symm_herm`** (`diag(√m) B diag(√m)⁻¹` is Hermitian, by the balance); **`family_diag`** (by the spectral theorem `B = P · diag λ · Q`, `QP = 1`, real `λ`, weights `P_ci Q_ic = |U_ci|² ≥ 0`); **`family_secular`** (at every cell `D_op = Π_i(1 + qu² − uλ_i)(1 + (u − qu²) Σ_i w_i/(1 + qu² − uλ_i))`, `w_i ≥ 0`, `Σ w_i = 1`, moments the closed walks); **`every_level_resonances`** (at every prime level `p` and every prime `ℓ ≠ p`, the supersingular Hecke family has both).
+
+**What it teaches.** Nothing in joins 506 and 539 was special to 167. At every prime level, opening a cell turns the Hecke network's spectrum into one Stieltjes function of a probability measure on its eigenvalues, and pushes every mode that touches the cell off the critical line, always to `Re s < ½`. Both come from one property, the balance of the masses, which every half-step family has; the probability measure is the squared column of the eigenvector unitary at the cell.
+
+**Triviality.** `family_diag` is the spectral theorem for the symmetrised step; `family_secular` is join 506's equation with it; `family_resonance` is join 539 with the balance. Not here: the real resonances; several open cells; any statement about `ζ`.
+
 ## 542. The twin parity is the parity of the rank of the twin Frey curve `y² = x(x − n)(x + 2)`, 2026-12-30
 
 Tom: "isn't the frey cureve like a big deal", "Build the Frey chain" (on "Lean: twin parity as the Frey curve's root number, then rank parity via weakBSD"), "we have strong bsd now btw". Lean: `Vendor/Whole/Dec30/FreyChain/{TwinFrey, Chain}.lean` (`RH.FreyChain`, 15 theorems, 13 printed in `Axioms.lean`, standard; `lake build`).

@@ -13,6 +13,7 @@
 -- module Vendor/Whole/Dec30/OpenEnd/Pentagon.lean f44c818db9baab9f
 -- module Vendor/Whole/Dec30/OpenEnd/Ray.lean 80c7bd3ad1074f51
 -- module Vendor/Whole/Dec30/OpenEnd/RayLight.lean 8e7a97c132c5b9e9
+-- module Vendor/Whole/Dec30/OpenEnd/ResonanceEveryLevel.lean 1611bc154b20bb6c
 -- module Vendor/Whole/Dec30/OpenEnd/ResonanceLocation.lean d7bf480b3fdd4daa
 -- module Vendor/Whole/Dec30/OpenEnd/Resonances167.lean 0966e225abd7b565
 -- module Vendor/Whole/Dec30/OpenEnd/Rounds.lean 6635fe12bc6fe931
@@ -104,6 +105,11 @@
 'RH.OpenEnd.ResonanceLocation.resonance_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.ResonanceLocation.resonance_left_of_line' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenEnd.ResonanceLocation.resonance_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ResonanceEveryLevel.symm_herm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ResonanceEveryLevel.family_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ResonanceEveryLevel.family_secular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ResonanceEveryLevel.family_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenEnd.ResonanceEveryLevel.every_level_resonances' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.mass_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.light_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.energy_momentum' depends on axioms: [propext, Quot.sound]
@@ -121,4 +127,4 @@
 'RH.TwistedNode.sky_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwistedNode.two_skies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinNode.twelve_pentagons' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7752 MB, largest Lean process 5636 MB, 14 s compiling, done
+memguard: lowest available 7899 MB, largest Lean process 4536 MB, 114 s compiling, done

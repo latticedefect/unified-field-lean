@@ -418,7 +418,10 @@ measure at the cell, a probability measure with weight `U_{ci}²` on mode `i` (`
 
 Where those roots lie: every non-real resonance has `q|u|²(N − M) = N` for a null vector, `N` its weight and `M` its weight at the opened cell, so it sits at
 `Re s ≤ ½`, on the critical line exactly when it is dark at the cell (`RH.OpenEnd.ResonanceLocation.resonance_outside`, `resonance_left_of_line`, at 167
-`resonance_167`): each at its own radius, which is why they do not line up on one circle. Open: the real resonances, several ends, genus above `0`.
+`resonance_167`): each at its own radius, which is why they do not line up on one circle. None of this is special to 167: for every half-step family, opened at any cell, the
+resonances are the roots of one secular equation whose weights are a probability measure on the eigenvalues, and every non-real one sits at `Re s ≤ ½`
+(`RH.OpenEnd.ResonanceEveryLevel.family_secular`, `family_resonance`), so at every prime level `p` and every `ℓ ≠ p` for the supersingular Hecke family
+(`every_level_resonances`). Open: the real resonances, several ends, genus above `0`.
 
 **The chain's shell corrections** (`RH.OpenEnd.Shells`; speculative as far as `α` goes, Tom 2026-12-29). The derivation chain's shell phase `2cos(kπ/5)` is the
 golden step's closed round of length `k`, Ihara's weight at `λ = φ`, `q = 1` (`phase_rounds`), and the chain's own coefficients do not follow that phase law
