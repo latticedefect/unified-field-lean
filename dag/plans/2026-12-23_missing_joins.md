@@ -14438,3 +14438,25 @@ Tom: "seems like coxter for the win", "wire the twin rungs to their Coxeter midd
 **What it teaches.** The two families of twin rungs that join 461 found through the Lucas numbers modulo 3 are the two Coxeter middles. At `m ≡ 5 (mod 8)` the Lucas number is `1 mod 5`, the middle is `12 mod 30`, and the Coxeter power at the middle is the pentagram turn, the thin rhomb's 144° (rungs 5 and 13). At `m ≡ 7 (mod 8)` the Lucas number is `4 mod 5`, the middle is a multiple of 30, and the Coxeter power is the identity: a whole number of Coxeter cycles (rung 7, `K = 30`, exactly one). Join 465's product forms say it in Fibonacci terms: the factor 5 in `5 F_k F_{k+1}`, with the 6 every twin middle carries, closes the cycle. Twin pairs elsewhere also sit at the reverse pentagram turn `C¹⁸` (`(17, 19)`, `(107, 109)`); the golden ladder never does, because a Lucas number is `2 mod 5` only on rungs divisible by 4.
 
 **Triviality.** `rung_middle_class` is the Lucas periods modulo 3 and 5 with the parity of `p`; the middles are `C³⁰ = 1` and the readings of joins 472, 497. The identification of the ladder's two families with the pentagram turn and the identity, and the missing reverse class, are the content.
+
+## 509. The holes of a level: every divisor pair of `N` is a hole of spin `√N/2`, and their traces add up to `σ(N)`; 167 is the vacuum's mass at `23 · 29`, 2026-12-30
+
+Tom, on the vacuum's mass `(23 · 29 + 1)/4 = 167`: "wire in to 167 hoels but can't we do all of them?". Lean: `Vendor/Whole/Dec30/TwinLink/LevelHoles.lean` (`RH.TwinLink`, 10 names added to `Axioms.lean`, all standard, no `sorry`; built under `scripts/memguard.sh`; commit bdeb53bce).
+
+**What was there**, used by name. `pair_hole_horizons`, `spin_le_mass` (join 492), `vacuum_is_pair_hole` (join 495), `ErgoHecke.mass`; the holes of the rank-8 genus `RH.GlobalHoles.pairTrace`, `pair_horizons`, `e8Neighbours_eq_pairs` (Dec18: four holes at `q = p⁶`, horizons `p^k/2`, `p^{6−k}/2`, traces summing to `e8Neighbours p`), and the same at ranks 16, 24, 32 (`LadderHoles`); Mathlib's `ArithmeticFunction.sigma`, `sigma_one_apply`, `sigma_one_apply_prime_pow`, `isMultiplicative_sigma`, `Nat.sum_div_divisors`. All of disk searched for holes at 167: none in Lean (the "hole" hits in the 167 files are "whole file" headers, and `brandt167_no_hole` is a spectral gap).
+
+**What is here.**
+- **`level_hole`**: for `d ∣ N` the hole of mass `(d + N/d)/4`, spin `√N/2` has horizons `d/2`, `(N/d)/2`.
+- **`level_hole_between`**: for `N > 0` it lies between the extremal hole and the vacuum's, mass `(N + 1)/4`.
+- **`level_holes_trace`**: `Σ_{d ∣ N} (d + N/d) = 2σ(N)`.
+- **`semiprime_holes`**: at `pq` the two holes are the vacuum `(1, pq)` and the pair `(p, q)`, and `σ(pq) = (1 + pq) + (p + q)`. **`prime_level_one_hole`**: a prime level has the vacuum alone, `σ(ℓ) = ℓ + 1`.
+- **`vacuum_mass_level`**: every `M ≥ 1` is the vacuum's mass at `4M − 1`.
+- **`e8_holes_are_level_holes`**: the genus's four holes are the level `p⁶`'s at `d = p^k`, and `e8Neighbours p = σ(p⁶) + p³`, the extremal centre counted as a full pair.
+- **`at_167`**: `4 · 167 − 1 = 23 · 29`; at 667 the vacuum has mass 167, the pair `(23, 29)` mass 13, `σ(667) = 720 = 4(167 + 13)`; the prime level 167 has one hole, mass 42; at `163 · 167` the pair's mass is `165/2`.
+- **`level_holes_chain`**.
+
+**What it teaches.** A level is a family of black holes, one for each way of splitting it into two divisors, all with the spin `√N/2`. The vacuum is the outermost (the split `1 · N`), and the level's eigenvalue `σ(N)` is the sum of their traces. A prime pair is the innermost hole of its level, the vacuum the only other hole there, and the two split `σ(pq)` between them. The rank-8 genus is the same picture at `p⁶`. The 167 of `23 · 29` is one instance: every whole number is the vacuum's mass at `4M − 1`.
+
+**Triviality.** `level_hole` is `pair_hole_horizons` at `(d, N/d)`; `level_hole_between` is the mean inequality with `(d − 1)(N/d − 1) ≥ 0`; `level_holes_trace` is `Σ d + Σ N/d`; `semiprime_holes` is multiplicativity of `σ`; `e8_holes_are_level_holes` reads the tree's genus holes against `σ(p⁶)`. The content is the reading.
+
+**Not here.** Holes of a level for the cusp forms (their traces are the Hecke eigenvalues at `N`, not `σ(N)`); a meaning for 167 beyond `667 = 4 · 167 − 1`.

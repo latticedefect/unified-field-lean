@@ -32,6 +32,7 @@ import Vendor.Whole.Dec30.TwinLink.RungCoxeter
 import Vendor.Whole.Dec30.TwinLink.Rungs
 import Vendor.Whole.Dec30.TwinLink.PairHole
 import Vendor.Whole.Dec30.TwinLink.PairJoins
+import Vendor.Whole.Dec30.TwinLink.LevelHoles
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -345,3 +346,13 @@ import Vendor.Whole.Dec30.TwinLink.PairJoins
 #print axioms RH.TwinLink.twin_middle_coxeter
 #print axioms RH.TwinLink.rung_not_reverse
 #print axioms RH.TwinLink.rung_coxeter_chain
+#print axioms RH.TwinLink.level_hole
+#print axioms RH.TwinLink.level_hole_between
+#print axioms RH.TwinLink.level_holes_trace
+#print axioms RH.TwinLink.sigma_prime
+#print axioms RH.TwinLink.semiprime_holes
+#print axioms RH.TwinLink.prime_level_one_hole
+#print axioms RH.TwinLink.vacuum_mass_level
+#print axioms RH.TwinLink.e8_holes_are_level_holes
+#print axioms RH.TwinLink.at_167
+#print axioms RH.TwinLink.level_holes_chain

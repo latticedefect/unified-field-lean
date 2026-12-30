@@ -8265,3 +8265,11 @@ Tom: "wire the echo to the leaking resonances at 167". Join 506 (`RH.OpenEnd.Res
 Tom: "seems like coxter for the win", "wire the twin rungs to their Coxeter middles". Join 508 (`RH.TwinLink`, 11 theorems, standard axioms).
 
 **What it says.** A twin rung of the golden ladder at `m ≡ 5 (mod 8)` has its middle at `12 mod 30`, where E8's Coxeter element is the pentagram turn `x ↦ ζ² x`; at `m ≡ 7 (mod 8)` the middle is a multiple of 30, where the Coxeter element is the identity (`rung_middle_class`, `rung_coxeter_middle`). Twin pairs off the ladder can also sit at the reverse turn `C¹⁸`; the ladder never does (`rung_not_reverse`). Rungs 5, 7, 13 sit at `C¹²`, `1`, `C¹²` (`rung_coxeter_chain`).
+
+### 10.477 The 30th: the holes of a level
+
+Tom: "wire in to 167 hoels but can't we do all of them?". Join 509 (`RH.TwinLink.level_holes_chain`, 10 theorems, standard axioms).
+
+**What it says.** Every way of writing a level `N` as `d · (N/d)` is a black hole of spin `√N/2`, with its horizons at `d/2` and `(N/d)/2` (`level_hole`). All of them lie between the extremal hole and the vacuum, which is the split `1 · N` (`level_hole_between`), and their traces add up to the level's eigenvalue `σ(N)` (`level_holes_trace`). At a prime level the vacuum is the only hole. At `pq` there are two, the vacuum and the prime pair, and `σ(pq) = (1 + pq) + (p + q)` (`semiprime_holes`). The rank-8 genus's four holes are the level `p⁶` (`e8_holes_are_level_holes`).
+
+**What it teaches.** The 167 is one case of this. Every whole number `M` is the vacuum's mass at the level `4M − 1`, and `4 · 167 − 1 = 667 = 23 · 29` (`at_167`). That level has the vacuum, of mass 167, and the pair 23, 29, of mass 13. Together they make `σ(667) = 720`.
