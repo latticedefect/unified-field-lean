@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec30.WindowAverage.CurvedPhase
 import Vendor.Whole.Dec30.WindowAverage.WickWindow
+import Vendor.Whole.Dec30.WindowAverage.FrobeniusWindow
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/WindowAverage/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -24,3 +25,11 @@ import Vendor.Whole.Dec30.WindowAverage.WickWindow
 #print axioms RH.WindowAverage.window_wick
 #print axioms RH.WindowAverage.window_affine
 #print axioms RH.WindowAverage.window_pair
+#print axioms RH.WindowAverage.frobenius_window
+#print axioms RH.WindowAverage.two_cos_exp
+#print axioms RH.WindowAverage.window_locked_first
+#print axioms RH.WindowAverage.window_locked_second
+#print axioms RH.WindowAverage.wide_window_locked
+#print axioms RH.WindowAverage.haar_first
+#print axioms RH.WindowAverage.haar_second
+#print axioms RH.WindowAverage.locked_vs_free
