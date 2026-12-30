@@ -16,6 +16,7 @@
 -- module Vendor/Whole/Dec30/GoldenLadder/InertTwo.lean 7486c2387828a04f
 -- module Vendor/Whole/Dec30/GoldenLadder/RungNine.lean 1f0ade36eda19d05
 -- module Vendor/Whole/Dec30/GoldenLadder/UnitarySquares.lean 70c9997b22aa6eff
+-- module Vendor/Whole/Dec30/GoldenLadder/ZetaKTwo.lean af75d44bbafd714d
 -- module Vendor/Whole/Dec30/HalfBoost/HalfBoost.lean a7dc558c64dd1f0a
 -- module Vendor/Whole/Dec30/HeatPull/HeatPull.lean a220f70a9478954a
 -- module Vendor/Whole/Dec30/HermiteJoin/E8Unique.lean 73d494fb2f4637d1
@@ -39,7 +40,7 @@
 -- module Vendor/Whole/Dec30/SwapGrowth/BlockStep.lean 9a599474a5e65913
 -- module Vendor/Whole/Dec30/SwapGrowth/Window.lean 4e82f6e6cb2d350b
 -- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean 6d26fc9d7111de77
--- module Vendor/Whole/Dec30/ThesisDirac/CurvatureGap.lean 097b52dc6f2991ef
+-- module Vendor/Whole/Dec30/ThesisDirac/CurvatureGap.lean 74527a87492763db
 -- module Vendor/Whole/Dec30/ThesisDirac/CurvatureMass.lean 47c0d9013782b09b
 -- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 2124c47ba1f24787
 -- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean c581b19830f328eb
@@ -54,6 +55,7 @@
 -- module Vendor/Whole/Dec30/TwinLink/PentagramTurn.lean 37e2aec75b4fe239
 -- module Vendor/Whole/Dec30/TwinLink/Rungs.lean 5324c733de758548
 -- module Vendor/Whole/Dec30/TwinLink/SixthShell.lean 41216ec18d7c0435
+-- module Vendor/Whole/Dec30/TwinLink/SpinFrames.lean 0c842c2937ce4bdf
 -- module Vendor/Whole/Dec30/TwinLink/ThinRhomb.lean 2e684620ee02d93c
 -- module Vendor/Whole/Dec30/TwinLink/TwelveChain.lean d0df4ff31b55e81a
 -- module Vendor/Whole/Dec30/TwinLink/TwinLadder.lean 40c42a63badd471f
@@ -220,3 +222,6 @@
 'RH.WaveSystem.TrackF2.transRep_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackF2.outRep_inData' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GoldenLadder.lseries_icosian_ideals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.spin_frames_kind_by_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.icosahedral_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GoldenLadder.dedekindZeta_two' depends on axioms: [propext, Classical.choice, Quot.sound]

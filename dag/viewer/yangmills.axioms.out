@@ -96,6 +96,7 @@
 -- module Vendor/Whole/Dec29/YMLight/WilsonChain.lean 9517973d567a3c76
 -- module Vendor/Whole/Dec29/YMLight/WilsonCompression.lean fa04e657222c50f6
 -- module Vendor/Whole/Dec29/ZeroFree/Coupling.lean d35e3b9908b577f4
+-- module Vendor/Whole/Dec30/FiveProved/PerelmanW.lean e8aef11f1f4b91ae
 -- module Vendor/Whole/Dec30/FiveProved/PoincareGap.lean b1691d3e0d6d748c
 -- module Vendor/Whole/Dec30/FiveProved/SmallBoxEnds.lean b4a2264344a8b7ff
 -- module Vendor/Whole/Dec30/SwapGrowth/BlockStep.lean 9a599474a5e65913
@@ -327,3 +328,6 @@
 'RH.FiveProved.szz_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FiveProved.smallBox_of_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FiveProved.smallBox_ranges_with_szzEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.blockW_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.purer_iff_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.defB_chain_le' depends on axioms: [propext, Classical.choice, Quot.sound]

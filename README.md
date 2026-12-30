@@ -271,6 +271,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      sums, `2σ₃(n) = Σ σ_K(n + bφ)` over the totally positive `n + bφ` (`RH.GoldenLadder.count_tp`, `e8_shell_golden`, `RH.IcosianPrimes.every_prime`). On the shell of
      squared length `2F_{2m}`, `m ≥ 1`, the vectors whose Galois conjugate, as an icosian, has squared length below `1/φ` are counted too: 17,280 at `m = 5`
      (`odd_rung_all`, `even_rung_all`). Over the ideals of `K` the counts have the Dirichlet series `120 ζ_K(s) ζ_K(s − 1)` (`lseries_icosian_ideals`).
+   - The zeta function of `ℚ(√5)` at 2 is `2π⁴/(75√5)`, and `L(2, χ₅) = 4π²/(25√5)` (`RH.GoldenLadder.dedekindZeta_two`, `LFunction_chi5_two`).
    - `E₈`'s Coxeter element, which has order 30, is `x ↦ ζ x ω` on the icosians after a change of simple roots: a fifth turn `ζ` on the left and the Hurwitz sixth
      turn `ω` on the right (`RH.TwinLink.coxeter_is_turn`, `coxeter_thirty`). Every one of the twelve icosians that turn by 72° is such a `ζ` (`twelve_frames`).
    - Cohn's theorem of 1964: the only square Fibonacci numbers are 0, 1 and 144, at every index; the only square Lucas numbers are 1 and 4
