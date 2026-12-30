@@ -91,6 +91,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    One constant `C` bounds the integral points of every curve `y² = x³ + Ax + B` with no prime `p` such that `p⁴ ∣ A` and `p⁶ ∣ B`: at most
    `C^{1 + rank}`, from OpenAI's abc and Alpöge's projects 05 and 10, and at most `C^{1 + r}` with `r` the order of `L(E, s)` at `s = 1`, with OpenAI's
    rank statement (`RH.FourRows.integralPoints_le_of_abc`, `RH.InputJoins.MordellWeilInput.integralPoints_le_order_bsd`).
+   Strong BSD: `L(E, s)` has an entire continuation whose order at `1` is the rank and whose leading coefficient there is not zero, with no hypothesis
+   (`RH.FiveProved.strongBSD_order_clause`); the value of that coefficient, `Ω R |Ш| ∏ c_p / |E(ℚ)_tors|²`, is OpenAI's `strong_bsd`, whose source is now in the
+   tree (`Ports/OpenaiErh/OAI/NumberTheory/EllipticCurve/BSD/MinimalEquation.lean`) and is used here as the named statement `RH.StrongBSD.StrongBSD`.
 6. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
    and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
    its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
@@ -162,6 +165,17 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    (`RH.WaveSystem.TrackF2.transRep_wave`, `inRep_inData`, `outRep_inData`). Built from the cusp waves alone, its Lax–Phillips system has as eigenvalues exactly
    `ρ/2 − ½`, one for each nontrivial zero `ρ` of `ζ`, so the Riemann hypothesis is the statement that every mode dies at the one rate `e^{−τ/4}`
    (`RH.WaveSystem.surface_isEigen_iff_zeta`, `surface_rh_iff_vertical`). It is the continuous half of Roelcke and Selberg's theorem, with Lax and Phillips' wave on it.
+   Every tone sits at half the inner-horizon depth of the Kerr hole of the photon's rung, and the lattice generator's resonances are the same tones moved by `½`
+   (`RH.WaveSystem.surface_spectrum_inner_depth`, `surface_isEigen_iff_res`). The even cusp part splits into finite-dimensional eigenspaces of smooth even functions,
+   each holding an even Hecke–Maaß wave that does not let its mass escape up the cusp (`RH.WaveSystem.TrackJ1.cusp_eigenspaces_dense`,
+   `RH.WaveSystem.TrackK2.evenWave_of_eigenvalue`); that a nonzero one exists is Selberg's theorem, the one named input. The 167 network with Serre's ray as its
+   horn has the same theorem, its tones exactly the zeros of its echo inside the disc (`RH.WaveSystem.TrackJ2.modularSpectrum_167`).
+23. **The parity barrier of the twin prime problem is the parity of a rank.** Over `𝔽_q[t]` the parity input is a theorem in degree 2: for every `h ≠ 0` the monic
+   quadratics have `Σ μ(f) μ(f + h) = −q`, two-point Chowla (`RH.TwinPrime.chowla_quadratic`). Over `ℚ`, `μ(n) μ(n + 2)` is exactly the product of the local signs
+   at the nodes of the twin Frey curve `y² = x(x − n)(x + 2)`, one for each prime of `n(n + 2)` (`RH.FreyChain.twin_parity_nodes`), and the sign of that curve's
+   `L`-function is `(−1)^rank`, by OpenAI's modularity and weakBSD (`RH.FreyChain.twinFrey_sign`). With the classical local root numbers, a named statement checked
+   with PARI on 1,936 curves, `μ(n) μ(n + 2) = −(−2/n)(−1)^rank E_n(ℚ)`, so the parity input over `ℚ` is the statement that these ranks are even as often as odd
+   (`RH.FreyChain.twin_parity_rank`, `twinParityZ_iff_ranks`). That average is open.
 
 ### Minor milestones
 
