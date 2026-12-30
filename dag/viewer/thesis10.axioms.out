@@ -8,14 +8,16 @@
 -- module Vendor/Whole/Dec28/GhostField/GhostField.lean f958b0bb5091bdc1
 -- module Vendor/Whole/Dec29/SpinSlip/SpinSlip.lean f3ff944726e2a696
 -- module Vendor/Whole/Dec30/MeasurementFrobenius/HeckeGalois.lean 3a124d6c6571243c
--- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean d72a666d0e6922c8
--- module Vendor/Whole/Dec30/ThesisDirac/EvenWaves.lean d83bd3d265f51be6
--- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean db70a40fd056ce12
--- module Vendor/Whole/Dec30/ThesisDirac/FccField.lean 97af103106993728
--- module Vendor/Whole/Dec30/ThesisDirac/FccLinks.lean 3f921fb10cd57485
--- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean 5474208d966e412a
--- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean 44cadcdfbb68d49c
--- module Vendor/Whole/Dec30/ThesisDirac/RestClock.lean c61c0edce1da5ad8
+-- module Vendor/Whole/Dec30/ThesisDirac/BondMass.lean e3ee9d78b4389aa2
+-- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean 84d9a461420afd34
+-- module Vendor/Whole/Dec30/ThesisDirac/CurvatureMass.lean 0f69ffb95a14ba40
+-- module Vendor/Whole/Dec30/ThesisDirac/EvenWaves.lean a55673225ca09e95
+-- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 9db5c385972fb9fa
+-- module Vendor/Whole/Dec30/ThesisDirac/FccField.lean 63e01b4ad377671b
+-- module Vendor/Whole/Dec30/ThesisDirac/FccLinks.lean f36ac33eb26a5279
+-- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean acedfec62c5fb6de
+-- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean fcf867563e60f6bb
+-- module Vendor/Whole/Dec30/ThesisDirac/RestClock.lean d1ec080108445cbb
 -- module Vendor/Whole/Dec30/TwinLink/NormPi.lean 02ec12f12994e492
 -- module Vendor/Whole/Nov17/YmGapNewer/LinkHolonomy.lean 2b06f2f173809cd3
 'RH.ThesisDirac.gold_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -92,6 +94,21 @@
 'RH.ThesisDirac.mass_where_hands_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.mass_from_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.no_mass_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.mass_of_bonds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.kept_no_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.kept_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.mass_is_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.own_hands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.middle_gone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.core_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.core_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.no_kept_colouring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.curvature_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.curvature_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.flow_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.ricci_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.ricci_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.walk_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.linkHop_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -131,4 +148,4 @@
 'RH.GhostField.phi4_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeasurementFrobenius.T4_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinLink.norm_three_add_phi_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 9016 MB, largest Lean process 5845 MB, 5 s compiling, done
+memguard: lowest available 16462 MB, largest Lean process 10386 MB, 10 s compiling, done
