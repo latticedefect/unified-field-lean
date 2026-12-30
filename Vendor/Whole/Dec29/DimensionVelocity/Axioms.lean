@@ -3,6 +3,7 @@ import Vendor.Whole.Dec29.DimensionVelocity.Ramanujan
 import Vendor.Whole.Dec29.DimensionVelocity.Sixth
 import Vendor.Whole.Dec29.DimensionVelocity.Eighth
 import Vendor.Whole.Dec29.DimensionVelocity.DeligneMoments
+import Vendor.Whole.Dec29.DimensionVelocity.LehmerDesigns
 
 /-! The axioms of the theorems of `RH.DimensionVelocity`. -/
 
@@ -177,3 +178,26 @@ import Vendor.Whole.Dec29.DimensionVelocity.DeligneMoments
 #print axioms RH.DimensionVelocity.mean_departure_le
 #print axioms RH.DimensionVelocity.mean_six_le
 #print axioms RH.DimensionVelocity.mean_eight_le
+#print axioms RH.DimensionVelocity.msum_eq_classVal2
+#print axioms RH.DimensionVelocity.msum_eq_classVal4
+#print axioms RH.DimensionVelocity.msum_eq_classVal6
+#print axioms RH.DimensionVelocity.msum_eq_classVal10
+#print axioms RH.DimensionVelocity.classVal4_closed
+#print axioms RH.DimensionVelocity.classVal6_closed
+#print axioms RH.DimensionVelocity.classVal10_closed
+#print axioms RH.DimensionVelocity.prodg_eq10
+#print axioms RH.DimensionVelocity.shell_dot_pow
+#print axioms RH.DimensionVelocity.moment1
+#print axioms RH.DimensionVelocity.Bsum_prod
+#print axioms RH.DimensionVelocity.Bsum_pow
+#print axioms RH.DimensionVelocity.prodg_eq8
+#print axioms RH.DimensionVelocity.msum_round_of_tau
+#print axioms RH.DimensionVelocity.e8Shell_powsum
+#print axioms RH.DimensionVelocity.sphereMoment_eq
+#print axioms RH.DimensionVelocity.e8Shell_isDesign_eleven
+#print axioms RH.DimensionVelocity.e8Shell_not_isDesign_eight
+#print axioms RH.DimensionVelocity.e8Shell_isDesign_iff
+#print axioms RH.DimensionVelocity.e8Shell_isDesign_eleven_iff
+#print axioms RH.DimensionVelocity.tauQ_prime_eq_zero_iff
+#print axioms RH.DimensionVelocity.lehmerTau_iff_no_design
+#print axioms RH.DimensionVelocity.lehmerTau_iff_no_design_eleven

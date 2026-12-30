@@ -352,6 +352,9 @@ against one (`colour_time`).
 `_deltaE6`, `_deltaE8`), so constantterm/gln's Ramanujan bound applies to them as to `Δ`. On its two named theorems every coefficient has
 `|x(n)| ≤ σ₀(n) n^{(k−1)/2}` (`tauQ_le`, `aQ_le`, `bQ_le`, `cQ_le`), and the fourth, sixth and eighth moments of every view of shell `n` are within
 `σ₀(n)/(n√n)` times a constant of round (`mean_departure_le`, `mean_six_le`, `mean_eight_le`): all parts decay at the one rate `n^{-3/2}`.
+**Lehmer as designs.** The shell `S_n` of `E₈` is a spherical 8-design exactly when `τ(n) = 0`, and then it is an 11-design
+(`RH.DimensionVelocity.e8Shell_isDesign_iff`, `e8Shell_isDesign_eleven_iff`): degree 10 carries only `n τ(n)`, the weight-14 cusp space being zero
+(`classVal10_closed`). So Lehmer's conjecture at the primes is that no prime shell of `E₈` is a spherical 8-design (`lehmerTau_iff_no_design`).
 Drawn, with the view turning, on [the page of E₈](https://latticedefect.github.io/unified-field-lean/unfold.html#dv-s).
 
 **Shell by shell, the first number a view can change is Ramanujan's `τ`.** The mean and the spread are fixed by the dimensions. The fourth power of the

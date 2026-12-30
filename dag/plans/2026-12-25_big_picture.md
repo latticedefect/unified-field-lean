@@ -7563,3 +7563,12 @@ eigenvector of the commuting `T_q` inside a `T_ℓ` eigenspace is a gln eigenfor
 Tom: "Tie the primes"; "look at the magic vs the wick". Join 403, `RH.TrappedLight.TiePrimes`, 11 theorems, standard axioms. Hecke's relations tie the powers of each prime and nothing across primes (`latitudes_free`). The Wick angle belongs to the prime: it is the angle between Ramanujan's edge `2√q` and the vacuum `q + 1` (`wick_triangle`). The magic angle belongs to a field: it is the latitude at 3 of the wave with complex multiplication by `ℚ(√−2)`, whose latitudes add like the arguments of `a + b√−2` (`cm_latitude`, `magic_is_latitude`).
 
 **What it says.** A beam is tied by a clock that runs on the Wick rapidities (`beam_clock`). A complex-multiplication wave is tied by its field. A wave of the table is tied by neither: only by the swap of its `L`-function and by Haar's statistics, its bits of light turning the sky as a random turn does (`sky_turns_haar`). Its primes are like the links of `SU(2)` gauge theory at infinite temperature.
+
+### 10.383 The 29th: Lehmer as designs
+
+Tom: "Lehmer as designs". Join 404. `RH.DimensionVelocity.e8Shell_isDesign_eleven_iff`: the shell `S_n` of `E₈` is a spherical 11-design exactly when
+`τ(n) = 0`, and an 8-design exactly then too (`e8Shell_isDesign_iff`). `lehmerTau_iff_no_design`: Lehmer's conjecture at the primes is that no prime shell
+of `E₈` is a spherical 8-design. Behind it: the degree-2, 4, 6, 10 classes (`ClassesLow`, `Classes10`; degree 10 is round plus `n τ(n)`, no cusp form of
+weight 14), power sums as sums over words, and a rational product rule with the round power sums (`Bsum_pow`). 149 theorems, standard axioms.
+
+**What it says.** A shell of `E₈` is a 7-design and no better, or an 11-design: `τ(n)` alone decides strengths 8 to 11.

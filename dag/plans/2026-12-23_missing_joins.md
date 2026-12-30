@@ -12369,3 +12369,42 @@ Tom: "Tie the primes", "Look for what links one wave's latitudes across primes; 
 **What it teaches.** Two kinds of tie exist. A clock, a character of `ℚ`, running on the Wick rapidities, is a beam. A field, a character of the ideals of an imaginary quadratic field, is a wave with complex multiplication; the magic angle is one of its latitudes. A wave of the table has no clock (`no_global_character`) and, at level one, no field. What ties its primes is the swap, `Λ(w) = −Λ(2 − w)`, and Haar's statistics: as the links of `SU(2)` gauge theory at `β = 0` are tied. No rule from one prime to the next is known, and this says where one would have to come from.
 
 **Triviality.** Each piece is short. The content is the comparison.
+
+## 404. Lehmer's conjecture as designs: `τ(n) = 0` exactly when the shell `S_n` of `E₈` is a spherical 11-design, 2026-12-29
+
+Tom: "Lehmer as designs". `Vendor/Whole/Dec29/DimensionVelocity/{ClassesLow, Classes10, LehmerDesigns}.lean`, `RH.DimensionVelocity`, 149 theorems,
+standard axioms.
+
+**What was in the tree.** The tree's designs in the moment form (`RH.GluedGenus.IsDesign`, `sphereMoment`, `Vendor.Dec12.Designs`) and the
+Delsarte–Goethals–Seidel equivalence (`RH.PackingJoins.isDesign_iff_isDesignDelsarte`); the roots are a 7-design and not an 8-design
+(`e8_isDesign_seven`, `e8_not_isDesign_eight_vendored`); shells `1, 2, 3` are not 8-designs (`e8Shell_not_isDesign_eight`, `RH.E8Anisotropy`); the defect
+along `e₁` is `−(3/2) τ(n)` on every shell (`e8_defect_eq_tau_all`); the degree-8 class values are round plus `τ(n)` (`classVal_closed`, join 345); the
+monomial machinery (`msum_perm`, `msum_mixed`, `keyv`, `pmulL`, triality); `LehmerTau` (`RH.PhaseIndependence`, `p < 5970239999` and three residue
+classes, `RH.LehmerClasses`).
+
+**What is proved.**
+
+- **`ClassesLow`**, **`Classes10`**: the monomial classes in degrees 2, 4, 6, 10 (`msum_eq_classValK`, `prodg_eqK`: `∏(αᵢ − 1)!!` is a class function)
+  and the relations that fix them: the norm, `|y|^{K−4} Re(y₀ + iy₁)⁴` (zero), in degree 10 `|y|² Re(y₀ + iy₁)⁸` (`relH`, `τ`), and triality
+  (one relation in degree 6, five in degree 10). `Re(y₀ + iy₁)^{4m+2}` has no class part, so no new theta series is needed. **`classValK_closed`**: in
+  degrees 2, 4, 6 every class value is round, `κ_K ∏(αᵢ − 1)!! |S_n| n^{K/2}` with `κ = 1, 4/5, 8/15`; in degree 10 round (`κ = 16/105`) plus a multiple
+  of `n τ(n)`: the weight-14 cusp space is zero.
+- **`msum_round_of_tau`**: if `τ(n) = 0`, every monomial sum of degree `k ≤ 11` on `S_n` is `κ_k |S_n| n^{k/2} ∏(αᵢ − 1)!!` (degree 8 from
+  `classVal_closed`, `κ₈ = 32/105`; odd degrees vanish by parity, `mixed_of_odd`).
+- **`shell_dot_pow`**: a power sum is a sum over words, `Σ_{S_n} (y·u)^k = Σ_{f : Fin k → Fin 8} (∏ u_{f(j)}) msum(cnt f)`. **`Bsum_pow`**: the product on
+  `ℚ^d` of a rational rule on the eleven nodes `−5, …, 5` with the one-variable moments `(j − 1)!!` (`moment1`) has the round power sums
+  `(k − 1)!! (u·u)^{k/2}` for `k ≤ 11`, by induction on `d`. **`e8Shell_powsum`**: so with `τ(n) = 0` the power sums of `S_n` are the round ones, and
+  `sphereMoment_eq` matches the constants.
+- **`e8Shell_isDesign_eleven`**: `τ(n) = 0` ⇒ `IsDesign 11 (2n) (e8Shell n)`. **`e8Shell_not_isDesign_eight`**: `τ(n) ≠ 0` ⇒ not an 8-design.
+  **`e8Shell_isDesign_iff`**, **`e8Shell_isDesign_eleven_iff`**: `S_n` is an 8-design ⟺ an 11-design ⟺ `τ(n) = 0`.
+- **`lehmerTau_iff_no_design`**, **`lehmerTau_iff_no_design_eleven`**: `LehmerTau` (`τ(p) ≠ 0` at every prime) ⟺ no prime shell of `E₈` is a spherical
+  8-design ⟺ none is an 11-design (`tauQ_prime_eq_zero_iff`, through `RH.GLnGalois.tau_cast`).
+
+**What it teaches.** The strengths 8, 9, 10, 11 come together: a shell of `E₈` is either a 7-design and no better, or an 11-design. Between them
+sit only the harmonic degrees 8 and 10, and degree 10 carries no cusp form (weight 14), so the single number `τ(n)` decides both. The next step,
+strength 12, would need `a(n) = 0` as well, the coefficient of `ΔE₄`. Lehmer's conjecture is the statement that the arithmetic of `Δ` never makes
+a prime shell of `E₈` look rounder than every other shell does.
+
+**Triviality, and what it does not say.** The equivalence is a reformulation: it moves `LehmerTau` neither way. Not vacuous: the shells `1, 2, 3` are
+not 8-designs (`τ = 1, −24, 252`), consistent with `e8Shell_not_isDesign_eight`; the round constants `κ_k` and `sphereMoment` agree in every degree
+(`sphereMoment_eq`); and the one-variable rule is a genuine quadrature, exact through degree 11 (`moment1`).

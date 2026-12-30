@@ -689,7 +689,7 @@ All in Lean, standard axioms.
 - Rank 16: `DeligneDelta`, `DeligneBound`, `LehmerTau`, `CountCL` are hypotheses where used; since 2026-12-29 the first two follow from
   constantterm/gln's theorems, taken as named hypotheses (`RH.GLnGalois.deligneDelta_of_gln`, `deligneBound_of_gln`). `WardBalanced16 genusNbr` is proved
   (`RH.WittSixteen.wardBalanced16`). `LehmerTau` holds at every prime below `5970239999` and is open on three residue classes mod
-  `2925417600` (`RH.LehmerClasses.lehmer_lt_5970239999`, `lehmerTau_iff_residual`). `ShellInertia` is proved; an extension
+  `2925417600` (`RH.LehmerClasses.lehmer_lt_5970239999`, `lehmerTau_iff_residual`); it is equivalent to no prime shell of `E₈` being a spherical 8-design, or 11-design (`RH.DimensionVelocity.lehmerTau_iff_no_design`, join 404). `ShellInertia` is proved; an extension
   unramified at the shells is open, and Gross–Koblitz is not in Lean.
   - The rank-16 gap needs only `WardBalanced16` at `p` and one `D16⁺`-neighbour of `E8 ⊕ E8`: spectrum `{0, 691 t(p)}`
     (`RH.D16Rung.massGap16_of_ward`). `CountCL` fixes its value (`countCL_iff_gap`) and is `CLSpectrum` under `WardBalanced16`
