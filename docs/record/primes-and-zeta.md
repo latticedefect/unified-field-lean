@@ -23,6 +23,8 @@ Drawn on the site: [Zeros and the Weil form](https://latticedefect.github.io/uni
 - [The operator side: Berry and Keating's H = ½(xp + px)](#the-operator-side-berry-and-keatings-h--xp--px)
 - [One half: the leg balanced at ∞, the critical line, and the sphere between the horizons](#one-half-the-leg-balanced-at--the-critical-line-and-the-sphere-between-the-horizons)
 - [Every prime needs its own dimension](#every-prime-needs-its-own-dimension)
+- [De Bruijn's flow: the pull, and no margin](#de-bruijns-flow-the-pull-and-no-margin)
+- [Twin primes among polynomials over a finite field](#twin-primes-among-polynomials-over-a-finite-field)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
 
 ## For the first object, every statement of the picture is a theorem
@@ -358,6 +360,23 @@ polynomial of `X₀(p)` mod `ℓ`, with `|α| = √ℓ` (`RH.Physics.frobenius_t
 factor `ζ(s)ζ(s − 1)` has its zeros on `½` and `3/2` (`photon_spine`). Join 396. Every cusp eigenvalue of that step is also a Galois conjugate of an eigenvalue of `T_ℓ` on the weight-two cusp forms of level `p`
 (`RH.Physics.brandt_galois_every_level`; the integer minimal polynomial of `T_ℓ` on the forms kills the Brandt matrix,
 `brandt_hecke_every_level`). Join 399. At every prime level, every such eigenvalue is a Galois conjugate of the Hecke eigenvalue of a weight-two newform of level dividing `p` whose completed `L`-function has every zero on `Re s = ½` (`RH.Physics.brandt_adelic_every_level`, on constantterm/gln's `EigenformSource`). Join 402. Exactly, not up to conjugation: every cusp eigenvalue of the Brandt step is an eigenvalue of `T_ℓ` on `S₂(Γ₀(p))` (`RH.Physics.brandt_hecke_exact_every_level`), so the newform has `b(ℓ) = μ/√ℓ` (`brandt_adelic_exact`); and `T_ℓ` has an integer characteristic polynomial on the period lattice whose roots are its eigenvalues and their conjugates (`hecke_lattice_charpoly`). Join 405.
+
+## De Bruijn's flow: the pull, and no margin
+
+For the flow `H_t(z) = ∫_{u>0} e^{tu²} Φ(u) cos(zu) du`, with `H_0 = Ξ/4`: if the zeros of `H_{t₀}` lie in `|Im z| ≤ δ`, those of `H_t` lie in
+`|Im z| ≤ √(δ² − 2(t − t₀))` for `t ≥ t₀`, from every starting time (`RH.DeBruijnStrip.deBruijnContraction`, `deBruijnStrip`). With the Riemann hypothesis all zeros
+are real for `t ≥ 0`, and for every `t < 0` some zero is not, by Rodgers and Tao's theorem, ported from Prove2me (`RH.HeatPull.landed`, `no_margin`, `heat_pull`).
+
+## Twin primes among polynomials over a finite field
+
+Monic `f` over `𝔽_q` with `f` and `f + 1` both irreducible, counted exactly. Degree 2, `q` odd: `q(q − 2 + χ(−1))/4` (`RH.TwinPrime.card_twin_quadratic`). Degree 3,
+`q` prime to 6: `q(q² − q − 2)/9` when `q ≡ 2 mod 3` (`RH.TwinPrime.CubicTorus.nine_card_twin_cubic_two`), and `q(q² − q − 2 + J(ψ, ψ)² + J(ψ̄, ψ̄)²)/9` when
+`q ≡ 1 mod 3`, `ψ` a cubic character and `J` its Jacobi sums (`RH.TwinPrime.CubicChar.nine_card_twin_cubic_one`). Degree 4, `q ≡ 3 mod 4`: `q(q + 1)²(q − 3)/16`
+(`RH.TwinPrime.Quartic.sixteen_card_twin_quartic`). The parity of the number of factors is a character of the discriminant (`RH.TwinPrime.pellet`), which has no
+counterpart known for whole numbers. Computed, not proved: the Jacobi sums' term is `a² − 2q` with `a` the trace of `y² = x³ + 16`.
+
+Open: degree 4 for `q ≡ 1 mod 4`; and twin primes among the whole numbers (`RH.TwinPrime.TwinPrimeStatement`), of which only `6 ∣ p + 1` past `(3, 5)` is proved
+here (`six_dvd_succ_of_twin`).
 
 ## Classical theorems first proved in Lean here
 

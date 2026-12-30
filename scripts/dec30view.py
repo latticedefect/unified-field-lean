@@ -30,6 +30,8 @@ CITED = [
     (D + 'TwinLink/OneChain', ['steps_are_vacuum', 'twin_chain_beam']), (D + 'GoldenLadder/EverySplit', ['split_count', 'prime_rung']), (D + 'GoldenLadder/InertTwo', ['count_two']), (D + 'GoldenLadder/RungNine', ['rung_nine']), (D + 'GoldenLadder/OddRungs', ['odd_rung']), (D + 'IcosianPrimes/InertCount', ['inert_count']), (D + 'IcosianPrimes/EveryPrime', ['every_prime']),
     (D + 'ThesisDirac/GoldenDirac', ['gold_eq', 'hecke_on_hands', 'wave_masses']), (D + 'ThesisDirac/GoldenClock', ['colour_turns']), (D + 'ThesisDirac/FccDirac', ['hop_is_dirac']),
     (D + 'HeatPull/HeatPull', ['pair_heat', 'pair_zeros_off', 'pair_landed', 'the_pull', 'landed', 'no_margin', 'heat_pull']),
+    ('Dec24/DeBruijnStrip/StripTheorem', ['deBruijnContraction']), (D + 'TwinPrime/QuarticCount', ['sixteen_card_twin_quartic']),
+    (D + 'WaveSystem/TrackA/ConstantTerm', ['integral_eisStar_eq']), (D + 'WaveSystem/TrackC1/EveryS', ['lap1_eisCont']), (D + 'WaveSystem/TrackC2/Realisation', ['maassSelbergRealisation']),
     (D + 'BrandtCommute/EveryLevel', ['ss_hecke_comm_every_level']), (D + 'BrandtCommute/CommonEigenform', ['common_cusp_eigenvector']), (D + 'BrandtCommute/HeckeField', ['hecke_field_every_level']),
     (D + 'BrandtCommute/EigenformEveryLevel', ['eigenform_every_level']), (D + 'BrandtCommute/LocalRH', ['local_rh_every_level']), (D + 'LatticeHP/LatticeHP', ['lattice_hilbert_polya']),
     (D + 'TwinPrime/Pellet', ['pellet']), (D + 'TwinPrime/QuadraticCount', ['card_twin_quadratic_chi4']), (D + 'TwinPrime/CubicTorus', ['nine_card_twin_cubic_two']),
@@ -117,7 +119,8 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
     <tr><td>the free theory whose charges are the points of E₈</td><td>its lattice alone</td><td>240 σ₃(n) states at the level n, and its sum over all temperatures is ζ(w) ζ(w − 3), up to known factors</td><td>{{e8_spectrum}}, {{twinZ_e8_mellin_zeta}}</td><td><a href="strings.html#first-s">strings</a></td></tr>
     <tr><td>the throat is lowest at the Leech lattice</td><td>among 24 lattices</td><td>among all with one point to a unit of volume, for narrow bells</td><td>{{leech_throat_cold_iff}}</td><td><a href="kerr.html#grid">the throat</a></td></tr>
     <tr><td>the flow pulls the zeros to the line, and leaves no margin</td><td>in pieces</td><td>one statement</td><td>{{heat_pull}}</td><td><a href="#pull-s">below</a></td></tr>
-    <tr><td>twin pairs of polynomials of degree 2 and 3</td><td>formulas found by computer</td><td>proved, degree 2 for odd q, degree 3 for q prime to 6</td><td>{{card_twin_quadratic_chi4}}, {{nine_card_twin_cubic_two}}</td><td><a href="#twin-s">below</a></td></tr>
+    <tr><td>twin pairs of polynomials of degree 2, 3 and 4</td><td>formulas found by computer</td><td>proved, degree 2 for odd q, degree 3 for q prime to 6, degree 4 for q ≡ 3 mod 4</td><td>{{card_twin_quadratic_chi4}}, {{nine_card_twin_cubic_two}}, {{sixteen_card_twin_quartic}}</td><td><a href="#twin-s">below</a></td></tr>
+    <tr><td>Eisenstein’s waves on the modular table: their equation, what they are far up the cusp, and the rule of Maass and Selberg</td><td>open</td><td>proved, at every s but 0, ½ and 1; the rule at every height from 1 on</td><td>{{lap1_eisCont}}, {{integral_eisStar_eq}}, {{maassSelbergRealisation}}</td><td><a href="../../docs/record/networks-and-waves.md">the record</a></td></tr>
     <tr><td>clogs of flux in the SU(2) lattice, when a block doubles</td><td>one question for all four sides</td><td>the two long sides give a factor of four, proved; the thickness is what is left</td><td>{{long_doubling2}}, {{full_step2}}</td><td><a href="yangmills.html#open-s">Yang–Mills</a></td></tr>
     <tr><td>how fast the price of a clog reaches π²</td><td>not known</td><td>within K/L<sup>1/4</sup> at the side L</td><td>{{price_rate}}</td><td><a href="yangmills.html#open-s">Yang–Mills</a></td></tr>
     <tr><td>where the hole takes over from the confined phase</td><td>one rung, read three ways</td><td>the rung where the boost of a Kerr hole passes ½</td><td>{{half_boost_threshold}}</td><td><a href="hysteresis.html#lad-s">hysteresis</a></td></tr>
@@ -132,7 +135,7 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
 </section>
 <div class="fig"><div class="controls"><label for="pt">time t = <b id="ptv"></b></label> <input id="pt" type="range" min="-120" max="100" value="-60" style="flex:1;min-width:200px"> <button class="btn sm" id="pgo">let go</button></div>
   <div class="two"><div class="chart"><h4>The zeros as the clock runs</h4><div class="cap">Across: the height on the line, from 10 to 62. Up: the time. Blue: on the line. Orange: pairs that have left it</div><div id="c-pull"></div></div><div class="chart"><h4 id="hstrip"></h4><div class="cap">Across: the height. Up: the distance from the line</div><div id="c-strip"></div></div></div><div class="card" style="margin-top:12px"><div class="kv" id="pkv"></div></div></div>
-<section class="story"><p class="note">The zeros are computed in this page from the integral that defines the flow in the Lean. The first pair in this window leaves at about t = −0.34. That some pair has left at every earlier time close to 0 is a fact about zeros far higher up, and no picture of the first ones can show it. In Lean the pull is proved for a flow that starts at t = 0.</p></section>
+<section class="story"><p class="note">The zeros are computed in this page from the integral that defines the flow in the Lean. The first pair in this window leaves at about t = −0.34. That some pair has left at every earlier time close to 0 is a fact about zeros far higher up, and no picture of the first ones can show it. The pull is proved for a flow that starts at any time, before 0 as well ({{deBruijnContraction}}).</p></section>
 
 <section class="story" id="twin-s">
   <h2>Twins among polynomials</h2>
@@ -142,6 +145,7 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
 <div class="fig"><div class="controls"><span class="muted">q:</span> <span id="tq"></span></div><div class="two"><div class="chart"><h4 id="htw"></h4><div class="cap">One cell for each x² + bx + c. Pale blue: it does not break. Orange: neither does x² + bx + c + 1</div><div id="c-twin"></div></div><div class="card" style="overflow-x:auto"><table class="n" id="ttab"></table></div></div></div>
 <section class="story">
   <p>With degree 3 something new comes in. If q is 2 more than a multiple of 3 the count is q(q² − q − 2)/9 ({{nine_card_twin_cubic_two}}). If it is 1 more, the count is q(q² − q − 2 + J)/9, and J is made of two Jacobi sums ({{nine_card_twin_cubic_one_exists}}). In numbers J is a² − 2q, where a is the miss of the curve y² = x³ + 16. So the error in counting twins is the Frobenius of a curve. That last reading is checked in the table and not proved in Lean.</p>
+  <p>Degree 4 came later the same day, for q that is 3 more than a multiple of 4: q(q + 1)²(q − 3)/16 ({{sixteen_card_twin_quartic}}). There is no error at all. <span id="q4"></span></p>
   <p>Why can it be done here? For whole numbers no one can see from outside whether a number has an even or an odd number of prime factors, and this is where sieves get stuck. For polynomials there is a formula. The discriminant tells, by being a square or not ({{pellet}}).</p>
 </section>
 
@@ -180,7 +184,6 @@ table.was td,table.was th{text-align:left} table.was td:nth-child(2){color:var(-
     <li><b>The electron’s mass.</b> The thesis has two operators for it, and which one it is, and what fixes its size, is open. See <a href="thesis10.html#mass">chapter 10</a>.</li>
     <li><b>The other rungs.</b> The even ones, and the odd ones whose number left has an odd prime twice. The first of those is rung 55.</li>
     <li><b>The list at 167.</b> That the fifteen places of the Lean’s table are the special curves, in one order that serves the step in two and the flip.</li>
-    <li><b>The flow from another start.</b> De Bruijn’s pull is proved from t = 0 only.</li>
     <li><b>A packing in 8 directions</b> that is best must be a lattice packing. In Lean this step is there for 24 directions, and for 8 only among lattices.</li>
     <li><b>The gap at weak coupling</b>, as before. <a href="yangmills.html#open-s">The Yang–Mills page</a> has the forms it takes.</li>
   </ul>
@@ -269,6 +272,8 @@ const TW = QS.map(q => { const sq = new Uint8Array(q); for (let i = 1; i < q; i+
   let a = 0; for (let x = 0; x < q; x++){ const r = (x * x * x + 16) % q; a -= r === 0 ? 0 : sq[r] ? 1 : -1; } return {q, at, n, f: q * (q - 2 + (q % 4 === 1 ? 1 : -1)) / 4, c: q * M, a, g: q * (q * q - q - 2 + (q % 3 === 1 ? a * a - 2 * q : 0)) / 9}; });
 function drawTwin(){ const T = TW[tqi], q = T.q, S = 420, w = S / q; let s = ''; for (let b = 0; b < q; b++) for (let c = 0; c < q; c++){ const i = T.at(b, c), t = i && T.at(b, c + 1); s += `<rect x="${(b * w).toFixed(1)}" y="${(S - (c + 1) * w).toFixed(1)}" width="${(w - .6).toFixed(1)}" height="${(w - .6).toFixed(1)}" fill="${t ? 'var(--s2)' : i ? 'var(--s1)' : 'var(--line)'}" fill-opacity="${t ? 1 : i ? .35 : .35}" data-tip="x² + ${b}x + ${c}: ${t ? 'a twin' : i ? 'does not break' : 'breaks'}"/>`; } svg('c-twin', S, S, 'twin quadratics modulo ' + q, s); $('htw').textContent = `Modulo ${q}: ${T.n} twins among ${q * q}`; $('c-twin').dataset.ok = TW.every(x => x.n === x.f && x.c === x.g);
   $('ttab').innerHTML = '<tr><th>q</th><th>degree 2, counted</th><th>the formula</th><th>degree 3, counted</th><th>the formula</th><th>the miss a of y² = x³ + 16</th></tr>' + TW.map((x, i) => `<tr${i === tqi ? ' style="font-weight:600"' : ''}><td>${x.q}</td><td>${x.n}</td><td>${x.f}</td><td>${x.c}</td><td>${x.g}</td><td>${num(x.a)}</td></tr>`).join(''); $('tq').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === tqi)); }
+{ const Q4 = [7, 11, 19, 23, 31].map(q => { const red = new Uint8Array(q * q * q), md = x => ((x % q) + q) % q, id = (b, c, d) => (b * q + c) * q + d; for (let a = 0; a < q; a++) for (let u = 0; u < q; u++) for (let v = 0; v < q; v++) red[id(md(u + v - a * a), md(a * (v - u)), md(u * v))] = 1; for (let b = 0; b < q; b++) for (let c = 0; c < q; c++) for (let x = 0; x < q; x++) red[id(b, c, md(-(x * x % q * x % q * x % q + b * x % q * x + c * x)))] = 1; let M = 0; for (let b = 0; b < q; b++) for (let c = 0; c < q; c++) for (let d = 0; d < q; d++) M += !red[id(b, c, d)] && !red[id(b, c, (d + 1) % q)]; return [q, q * M, q * (q + 1) ** 2 * (q - 3) / 16]; });   // every quartic is one shift of one x⁴ + bx² + cx + d; it breaks if it has a root or is a product (x² + ax + u)(x² − ax + v)
+  $('q4').textContent = `Counted here, ${Q4.map(r => `${r[1].toLocaleString('en-US')} for ${r[0]}`).join(', ')}${Q4.every(r => r[1] === r[2]) ? ', as it should be.' : ', which does not agree.'}`; $('q4').dataset.ok = Q4.every(r => r[1] === r[2]); }
 $('tq').innerHTML = QS.map(q => `<button class="btn sm">${q}</button>`).join(' '); $('tq').querySelectorAll('button').forEach((b, i) => b.onclick = () => { tqi = i; drawTwin(); });
 
 // ---------- the waves: results_linkkuznetsov.txt, odd waves, plain count, cut at three turning points ----------
@@ -288,6 +293,7 @@ def main():
     need(M + 'HeckeGalois.lean', 'T * heckePowM q T (k + 1) - q • heckePowM q T k')
     need('Definitions/Def_RH_Thesis_Polya.lean', '(2 * Real.pi ^ 2 * (n : ℝ) ^ 4 * Real.exp (9 * u / 2)', '- 3 * Real.pi * (n : ℝ) ^ 2 * Real.exp (5 * u / 2)) * Real.exp (-(Real.pi * (n : ℝ) ^ 2 * Real.exp (2 * u)))',
          '((Real.exp (t * u ^ 2) * Phi u : ℝ) : ℂ) * Complex.cos (z * u)')
+    need(W + D + 'TwinPrime/QuarticCount.lean', 'Fintype.card F * ((Fintype.card F : ℤ) + 1) ^ 2 * (Fintype.card F - 3)')
     need(W + D + 'TwinPrime/QuadraticCount.lean', 'Fintype.card F * (Fintype.card F - 2 + ZMod.χ₄ (Fintype.card F))')
     count = 0
     for f in subprocess.run(['git', '-C', N.ROOT, 'ls-files', W + 'Dec30/*.lean'], capture_output=True, text=True).stdout.split():

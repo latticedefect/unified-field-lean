@@ -8,7 +8,7 @@ Everything called proved prints only Lean's three standard axioms, `propext`, `C
 [the overview](https://latticedefect.github.io/unified-field-lean/overview.html) ·
 [the film](https://latticedefect.github.io/unified-field-lean/film.html) ·
 [the gallery](https://latticedefect.github.io/unified-field-lean/gallery.html) ·
-[what is new](https://latticedefect.github.io/unified-field-lean/dec29.html)
+[what is new](https://latticedefect.github.io/unified-field-lean/dec30.html)
 
 **On this page:** [The notebook and the pages](#the-notebook-and-the-pages) · [Milestones](#milestones) · [Proved, conditional, to compile](#proved-conditional-and-to-be-compiled) · [Where it stands](#where-it-stands) · [The idea](#the-idea) · [What is new here](#what-is-new-here) ·
 [What is open](#what-is-open) · [Check it yourself](#check-it-yourself) · [Where things are](#where-things-are) · [Built on](#built-on)
@@ -41,6 +41,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
 | [**Hodge classes**](https://latticedefect.github.io/unified-field-lean/hodge.html) | on every power of one elliptic curve, in the exterior-algebra model, every rational Hodge class comes from divisors | other varieties |
 | [**Strings and M-theory**](https://latticedefect.github.io/unified-field-lean/strings.html) | theorems about the lattices and the potential that string theory uses | the strings themselves |
 | [**Hysteresis and condensation**](https://latticedefect.github.io/unified-field-lean/hysteresis.html) | the width of a black hole’s hysteresis loop is the spectral gap of a network, and no eigenvalue lies inside it | the motion through the loop |
+| [**Quantum mechanics from the flip**](https://latticedefect.github.io/unified-field-lean/thesis11.html) (thesis chapter 11) | a measurement made of Frobenius, which changes nothing exactly at the Monster’s primes; the golden qubit at 167 and its uncertainty circle | which outcome a measurement gives; that the network’s step is nature’s Hamiltonian is a reading |
+| [**The electron on Dirac’s matrices**](https://latticedefect.github.io/unified-field-lean/thesis10.html) (thesis chapter 10) | the golden plane at 167 carries Dirac’s matrices, and his operator is a hop between twelve neighbours, with light and colour on the links | the electron’s mass; that the golden pair is its two chiralities is a reading |
 | [**The Collatz map**](https://latticedefect.github.io/unified-field-lean/collatz.html) | no second loop with one or two runs of odd steps, and almost every number falls | the conjecture, in both of its halves |
 
 **The whole site**, as its Pages menu lists it:
@@ -48,10 +50,10 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
 | Section | Pages |
 |---|---|
 | **Start here** | [Overview](https://latticedefect.github.io/unified-field-lean/overview.html) · [The film](https://latticedefect.github.io/unified-field-lean/film.html) · [The gallery](https://latticedefect.github.io/unified-field-lean/gallery.html) · [Notebook](https://latticedefect.github.io/unified-field-lean/notebook.html) · [The state map](https://latticedefect.github.io/unified-field-lean/state.html) |
-| **Subjects** | [The Yang–Mills gap](https://latticedefect.github.io/unified-field-lean/yangmills.html) · [Quantum gravity: Root I and Root II](https://latticedefect.github.io/unified-field-lean/roots.html) · [The shtuka over ℚ](https://latticedefect.github.io/unified-field-lean/shtuka.html) · [Ramanujan’s τ](https://latticedefect.github.io/unified-field-lean/tau.html) · [Birch and Swinnerton-Dyer](https://latticedefect.github.io/unified-field-lean/bsd.html) · [Density functionals](https://latticedefect.github.io/unified-field-lean/density.html) · [Hartnoll and Yang](https://latticedefect.github.io/unified-field-lean/hartnoll.html) · [Boyle and Turok](https://latticedefect.github.io/unified-field-lean/turok.html) · [Penrose](https://latticedefect.github.io/unified-field-lean/penrose.html) · [Arkani-Hamed](https://latticedefect.github.io/unified-field-lean/arkanihamed.html) · [The amplituhedron](https://latticedefect.github.io/unified-field-lean/amplituhedron.html) · [Hodge classes](https://latticedefect.github.io/unified-field-lean/hodge.html) · [Strings and M-theory](https://latticedefect.github.io/unified-field-lean/strings.html) · [Hysteresis and condensation](https://latticedefect.github.io/unified-field-lean/hysteresis.html) · [The Collatz map](https://latticedefect.github.io/unified-field-lean/collatz.html) |
-| **Objects, drawn** | [The hole of a prime](https://latticedefect.github.io/unified-field-lean/physics.html) · [The Kerr factor](https://latticedefect.github.io/unified-field-lean/kerr.html) · [Flip, flow, triangles](https://latticedefect.github.io/unified-field-lean/flow.html) · [Holes, tori and ζ](https://latticedefect.github.io/unified-field-lean/torus.html) · [Groups and geometry](https://latticedefect.github.io/unified-field-lean/geometry.html) · [The doubling, the jitterbug, E₈](https://latticedefect.github.io/unified-field-lean/unfold.html) · [Codes: Hamming, Fano, Golay](https://latticedefect.github.io/unified-field-lean/codes.html) · [One motion: D from 2 to 36](https://latticedefect.github.io/unified-field-lean/levels.html) · [Light and matter on the networks](https://latticedefect.github.io/unified-field-lean/cusp.html) · [Which levels map into which](https://latticedefect.github.io/unified-field-lean/brandt.html) · [The tower](https://latticedefect.github.io/unified-field-lean/tower.html) · [Loops: the determinant and its traces](https://latticedefect.github.io/unified-field-lean/loops.html) · [The Frey curve over Spec ℤ](https://latticedefect.github.io/unified-field-lean/frey3d.html) |
-| **The Riemann hypothesis** | [The proof as mathematics](https://latticedefect.github.io/unified-field-lean/math.html) · [Zeros and the Weil form](https://latticedefect.github.io/unified-field-lean/zeros.html) · [Statement graph](https://latticedefect.github.io/unified-field-lean/graph.html#/live) · [Routes to the Riemann hypothesis](https://latticedefect.github.io/unified-field-lean/routes.html) · [What was open, and what is left](https://latticedefect.github.io/unified-field-lean/holes.html) · [The step, measured](https://latticedefect.github.io/unified-field-lean/step.html) |
-| **By date** | [29 December](https://latticedefect.github.io/unified-field-lean/dec29.html) · [27 and 28 December](https://latticedefect.github.io/unified-field-lean/dec28.html) · [25 December](https://latticedefect.github.io/unified-field-lean/dec25.html) · [13 December](https://latticedefect.github.io/unified-field-lean/dec13.html) · [20 and 21 November](https://latticedefect.github.io/unified-field-lean/new.html) · [8 to 17 November](https://latticedefect.github.io/unified-field-lean/results.html) · [Orbits and log 2, log 3, log 5](https://latticedefect.github.io/unified-field-lean/orbits.html) |
+| **Subjects** | [The shtuka over ℚ](https://latticedefect.github.io/unified-field-lean/shtuka.html) · [The Yang–Mills gap](https://latticedefect.github.io/unified-field-lean/yangmills.html) · [Quantum gravity: Root I and Root II](https://latticedefect.github.io/unified-field-lean/roots.html) · [Hartnoll and Yang](https://latticedefect.github.io/unified-field-lean/hartnoll.html) · [Boyle and Turok](https://latticedefect.github.io/unified-field-lean/turok.html) · [Hodge classes](https://latticedefect.github.io/unified-field-lean/hodge.html) · [Ramanujan’s τ](https://latticedefect.github.io/unified-field-lean/tau.html) · [Birch and Swinnerton-Dyer](https://latticedefect.github.io/unified-field-lean/bsd.html) · [Density functionals](https://latticedefect.github.io/unified-field-lean/density.html) · [Strings and M-theory](https://latticedefect.github.io/unified-field-lean/strings.html) · [Penrose](https://latticedefect.github.io/unified-field-lean/penrose.html) · [Arkani-Hamed](https://latticedefect.github.io/unified-field-lean/arkanihamed.html) · [The amplituhedron](https://latticedefect.github.io/unified-field-lean/amplituhedron.html) · [Hysteresis and condensation](https://latticedefect.github.io/unified-field-lean/hysteresis.html) · [The Standard Model Lagrangian (thesis chapter 10)](https://latticedefect.github.io/unified-field-lean/thesis10.html) · [Quantum mechanics from the flip (thesis chapter 11)](https://latticedefect.github.io/unified-field-lean/thesis11.html) · [The Collatz map](https://latticedefect.github.io/unified-field-lean/collatz.html) |
+| **Objects, drawn** | [The hole of a prime](https://latticedefect.github.io/unified-field-lean/physics.html) · [The throat](https://latticedefect.github.io/unified-field-lean/kerr.html) · [The throat’s workbench](https://latticedefect.github.io/unified-field-lean/kerrbench.html) · [Flip, flow, triangles](https://latticedefect.github.io/unified-field-lean/flow.html) · [Holes, tori and ζ](https://latticedefect.github.io/unified-field-lean/torus.html) · [One minus sign](https://latticedefect.github.io/unified-field-lean/geometry.html) · [The geometry workbench](https://latticedefect.github.io/unified-field-lean/geombench.html) · [The shadows of E₈](https://latticedefect.github.io/unified-field-lean/unfold.html) · [The workbench of E₈](https://latticedefect.github.io/unified-field-lean/unfoldbench.html) · [Codes: Hamming, Fano, Golay](https://latticedefect.github.io/unified-field-lean/codes.html) · [One motion](https://latticedefect.github.io/unified-field-lean/levels.html) · [The workbench of One motion](https://latticedefect.github.io/unified-field-lean/bench.html) · [Light and matter on the networks](https://latticedefect.github.io/unified-field-lean/cusp.html) · [Which levels map into which](https://latticedefect.github.io/unified-field-lean/brandt.html) · [The tower](https://latticedefect.github.io/unified-field-lean/tower.html) · [The tower’s workbench](https://latticedefect.github.io/unified-field-lean/towerbench.html) · [Loops](https://latticedefect.github.io/unified-field-lean/loops.html) · [a + b = c](https://latticedefect.github.io/unified-field-lean/frey.html) · [The Frey curve over Spec ℤ](https://latticedefect.github.io/unified-field-lean/frey3d.html) |
+| **The Riemann hypothesis** | [How it was proved](https://latticedefect.github.io/unified-field-lean/math.html) · [Our road, level by level](https://latticedefect.github.io/unified-field-lean/mathbench.html) · [Zeros and the Weil form](https://latticedefect.github.io/unified-field-lean/zeros.html) · [Statement graph](https://latticedefect.github.io/unified-field-lean/graph.html#/live) · [Routes to the Riemann hypothesis](https://latticedefect.github.io/unified-field-lean/routes.html) · [What was open, and what is left](https://latticedefect.github.io/unified-field-lean/holes.html) · [The step, measured](https://latticedefect.github.io/unified-field-lean/step.html) |
+| **By date** | [30 December](https://latticedefect.github.io/unified-field-lean/dec30.html) · [29 December](https://latticedefect.github.io/unified-field-lean/dec29.html) · [27 and 28 December](https://latticedefect.github.io/unified-field-lean/dec28.html) · [25 December](https://latticedefect.github.io/unified-field-lean/dec25.html) · [13 December](https://latticedefect.github.io/unified-field-lean/dec13.html) · [20 and 21 November](https://latticedefect.github.io/unified-field-lean/new.html) · [8 to 17 November](https://latticedefect.github.io/unified-field-lean/results.html) · [Orbits and log 2, log 3, log 5](https://latticedefect.github.io/unified-field-lean/orbits.html) |
 
 ## Milestones
 
@@ -81,7 +83,11 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    `B < 1/18` one width serves `|Re β| ≤ B` for every SU(N) and every volume (`RH.GapStrip.strip_sites`), and for SU(2) and every `B < 11/25` there is a
    width for `−1/20 ≤ Re β ≤ B` in every large box `a × (2a)³` and `(2a)⁴` (`RH.GapToStrip.noZeros_su2`).
    **Crossed flux.** Two crossed units of SU(2) flux on `(ℤ/L)⁴`, with action `1 − ½ Re tr` at each face, cost a least action between `2` and `π²` for
-   every `L`, and it tends to `π²` as `L → ∞` (`RH.Clog.clog_between`, `RH.ClogLimit.clog_limit`).
+   every `L`, and it tends to `π²` as `L → ∞` (`RH.Clog.clog_between`, `RH.ClogLimit.clog_limit`). It does not fall when the block doubles, and it
+   is at least `π² − K/L^{1/4}` with one `K` for every `L` (`RH.SwapGrowth.price_mono`, `price_rate`). On `M × M × l × l` with one unit of flux through
+   the short square, take `½ log(Z₊/Z₋)`, `Z₊` and `Z₋` the partition functions without and with a unit of electric flux: doubling both long sides
+   multiplies it by four, up to `e^{−r}` of itself, for every `l`, every `β ≥ K l¹²(1 + log l)¹⁴` and every power of two
+   `M ≥ 240 l (1 + log l)(βl² + r)` (`long_doubling2`). What is left of its growth with the block is the thickness `l`, and that is open.
    **Wilson's area law at strong coupling, for every SU(N) with `N ≥ 2`, with its constants:** `|⟨W(R × T)⟩| ≤ (N² + 1)(1152(1 − e^{−2β}))^{RT}` once
    `1152(1 − e^{−2β}) ≤ 1`, for loops whose sides are the lattice's side divided by powers of two (`RH.ToricCode.wilson_area_strong_su`).
    **Two-dimensional SU(2) Yang–Mills is `ζ`.** The area transform of the continuum torus is `Γ(s) ζ(2s)` (`RH.YangMillsTheta.mellin_ymTorus`), so the
@@ -116,6 +122,11 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      `Σ_{k ≤ n} Λ_ψ(k) = O(n^{½+ε})` for every `ε > 0` (`RH.WaveExplicit.onLine_iff_primeSum`).
    - The Hecke operators commute with the Hamiltonian of the unfolded lattice, at every coupling `ε ≥ 0`, for every number of points and every prime
      (`RH.HeckeUnfolded.heckeU_commutes`).
+   - The Eisenstein series of the modular surface, continued to the plane: `E(z, s) = φ(s) E(z, 1 − s)` wherever `Λ(2s)` and `Λ(2 − 2s)` are not zero;
+     `−y²(∂ₓ² + ∂ᵧ²)E = s(1 − s)E`, and the constant term of `Λ(2s)E` is `Λ(2s) y^s + Λ(2s − 1) y^{1−s}`, at every `s ∉ {0, ½, 1}`; and the Maass–Selberg
+     relation for the truncated series, at every height `T ≥ 1`, for `s` and `t` with real part above `½` and positive imaginary part
+     (`RH.WaveSystem.eisCont_functional`, `RH.WaveSystem.TrackC1.lap1_eisCont`, `RH.WaveSystem.TrackA.integral_eisStar_eq`,
+     `RH.WaveSystem.TrackC2.inner_truncEis`, `maassSelbergRealisation`).
 5. **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
    (`RH.DensityFunctional.sign_eq_neg_one_pow_rank`); `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite (`curveL_one_ne_zero_iff_finite`); Szpiro's and
    Hall's conjectures and Lang's lower bound for the height, from abc and Alpöge's implications (`RH.FourRows.szpiro_of_abc`, `hall_of_abc`,
@@ -201,14 +212,31 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      a vector of sum zero is an eigenvalue of `T_ℓ` on `S₂(Γ₀(p))` (`RH.Physics.brandt_hecke_exact_every_level`); and it is `α + ᾱ` with `|α| = √ℓ`, `α`
      a root of an integer polynomial that a Frobenius at `ℓ` satisfies on torsion of `J₀(p)` (`frobenius_trace_every_level`). On Anthropic's Fermat
      library.
+   - One eigenform for all primes: the supersingular networks' steps at any two primes `ℓ, ℓ' ≠ p` commute, at every prime level `p`; and when `X₀(p)`
+     has genus at least one there is one vector of sum zero that is an eigenvector of all of them. Its eigenvalues `c_ℓ` are algebraic integers in one
+     number field, real with `c_ℓ² ≤ 4ℓ`, so every zero of `1 − c_ℓ ℓ^{−s} + ℓ^{1−2s}` is on `Re s = ½` (`RH.BrandtCommute.ss_hecke_comm_every_level`,
+     `eigenform_every_level`, `local_rh_every_level`). On Anthropic's Fermat library.
+   - The icosians, the ring made by the 120 units of the 600-cell, have `120 (Nπ + 1)` elements of reduced norm `π` at every prime `π` of `ℤ[φ]`
+     (`RH.IcosianPrimes.every_prime`). So `120 (p + 1)²` of them have squared length `p` at every prime `p ≡ ±1 mod 5`, and `120 (p² + 1)` at every odd
+     `p ≡ ±2 mod 5` (`RH.GoldenLadder.split_count`, `RH.IcosianPrimes.inert_count`). In `E₈`, for `m` odd and the Lucas number `L_m = 2^a n` with `a ≤ 2`
+     and `n` odd and squarefree, the shell of squared length `2F_{2m}` has `120 (1 + ⋯ + 4^a) ∏_{p ∣ n} (p + 1)²` vectors whose Galois conjugate, as an
+     icosian, has squared length below `1/φ` (`RH.GoldenLadder.odd_rung`): 17,280 at `m = 5`.
+   - Hermite's bounds in dimensions 8 and 24, and who reaches them: every lattice in `ℝ⁸` has a vector `v ≠ 0` with `|v|⁸ ≤ 16 · covol`, every lattice in
+     `ℝ²⁴` one with `|v|²⁴ ≤ 2²⁴ · covol`; at covolume 1 every nonzero vector has length at least `√2` only in `E₈`, and at least `2` only in the Leech
+     lattice, up to isometry. The centres of every periodic packing of the best density in `ℝ²⁴` are one translate of a rotated, scaled Leech lattice. On
+     Math Inc's packing proofs (`RH.HermiteJoin.hermite_eight`, `hermite_twentyFour`, `e8_extremal_iff`, `min_two_iff_leech`, `optimal_centers_lattice`).
    - Every Jensen polynomial of `Ξ` has only real zeros, Pólya's form of the Riemann hypothesis, from OpenAI's proof
      (`RH.JensenHyperbolic.jensen_hyperbolic`). De Bruijn's strip theorem of 1950: if the zeros of `H_{t₀}` lie in `|Im z| ≤ δ`, then `H_t` has only
-     real zeros for `t ≥ t₀ + δ²/2` (`RH.DeBruijnStrip.deBruijnStrip`).
+     real zeros for `t ≥ t₀ + δ²/2` (`RH.DeBruijnStrip.deBruijnStrip`). With the Riemann hypothesis every zero of `H_t` is real for `t ≥ 0`, and
+     for every `t < 0` some zero is not, by Rodgers and Tao's theorem, ported from Prove2me (`RH.HeatPull.landed`, `no_margin`).
    - Hecke angles at different primes are independent: for distinct primes `pⱼ` and integers `tⱼ` with `tⱼ² ≤ 4pⱼ^{mⱼ}` and `pⱼ^{mⱼ} ∤ tⱼ²`, the angles
      `arccos(tⱼ/(2√(pⱼ^{mⱼ})))` and `π` are linearly independent over ℚ (`RH.PhaseIndependence.heckeAngles_linearIndependent`).
    - Twin primes in `𝔽_q[t]`, `q` odd: exactly `q(q − 2 + χ(−1))/4` monic quadratics `f` have `f` and `f + 1` both irreducible, `χ` the quadratic
      character of `𝔽_q` (`RH.TwinPrime.card_twin_quadratic`); and Pellet's formula, `μ(f) = (−1)^{deg f} χ(disc f)` for every monic `f`
-     (`RH.TwinPrime.pellet`).
+     (`RH.TwinPrime.pellet`). Monic cubics, for `q` prime to 6: `q(q² − q − 2)/9` when `q ≡ 2 mod 3`, and `q(q² − q − 2 + J(ψ, ψ)² + J(ψ̄, ψ̄)²)/9`
+     when `q ≡ 1 mod 3`, `ψ` a cubic character and `J` its Jacobi sums. Monic quartics: `q(q + 1)²(q − 3)/16` when `q ≡ 3 mod 4`
+     (`RH.TwinPrime.CubicTorus.nine_card_twin_cubic_two`, `RH.TwinPrime.CubicChar.nine_card_twin_cubic_one`,
+     `RH.TwinPrime.Quartic.sixteen_card_twin_quartic`).
    - `dim S_k(Γ₀(2)) = ⌊k/4⌋ − 1` for every even `k ≥ 4`; what does not come from level one has the dimension of the binary forms of degree `k − 2`
      fixed by the 24 Hurwitz units (`RH.EichlerNew.dimGammaZeroTwo`, `finrank_eq_new_add_old`).
    - `|Aut(E₈ ⊕ E₈)| = 2 · 696729600²` and `|Aut(D₁₆⁺)| = 2¹⁵ · 16!` (`RH.WittRoots.autE8E8`, `autD16`).
@@ -255,6 +283,11 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      Legendre curves are 2-isogenous (`RH.LandenJoin.universe_landen`).
    - A universe that bounces: with `M, S > 0` its volume `V = S/M + 6πGMt²` never reaches zero, and with shear or without it solves Einstein's equations
      for a perfect fluid at rest of density `M/V − S₀/V²` and pressure `−S₀/V²` (`RH.TorsionBounce.sheared_einstein`).
+   - Dirac's operator as a hop between the 12 nearest neighbours of the face-centred cubic lattice: on a plane wave the hop, with Wilson's term, is Dirac's
+     energy at the lattice's momentum, and as the lattice gets fine the energy goes to `√(m² + k²)`. Without mass every wave of energy zero is the constant
+     one, and wherever else the lattice's momentum vanishes Wilson's term is `3r/2a` or `2r/a`. With a unitary matrix on every link the hop is gauge
+     symmetric, and with links that start as `1 + i a v·A` it becomes Dirac's equation in the field `A` (`RH.ThesisDirac.hop_is_dirac`, `light_cone`,
+     `one_massless_wave`, `zeros_of_hop`, `linkHop_gauge`, `minimal_coupling`).
 9. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
    and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
    its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
@@ -297,6 +330,16 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      tree's Niemeier theorem (`RH.ThroatNodes.leech_throat_lt_code`, `lat_throat_minimal_iff_leech`, `conway_leech`); the modular `S` law acts on the
      throat's cells as the Hadamard transform, Kramers–Wannier duality (`RH.ThroatLattice.cell_hadamard`, ym_gap's Villain `τ ↔ 1/τ`); over the `E₈`
      code the throat is the theta function of `E₈`, the four coloured crystals at the time `e^{2a} + e^{2b}` (`RH.ThroatLattice.throat_e8_theta`);
+   - at low temperature Leech is the throat's minimum over every lattice of covolume 1 in `ℝ²⁴`, not only the even ones, and the only one, with a threshold
+     that depends on the lattice (`RH.HermiteJoin.leech_throat_cold_iff`);
+   - Frobenius as a measurement: reading the outcome of Frobenius on the supersingular curves in characteristic `p`, `ρ ↦ ½(ρ + WρW)`, changes no state
+     exactly when `p` divides the order of the Monster, from Ogg's theorem (`RH.MeasurementFrobenius.readout_trivial_iff_monster`); and any two symmetric
+     involutions that anticommute obey `⟨Z⟩² + ⟨X⟩² ≤ 1` in every real unit state (`anticomm_uncertainty`);
+   - on the golden plane of the 15-class network at 167, where the step at 2 has the eigenvalues `1/φ` and `−φ`, the plane times a spin carries Dirac's
+     matrices; every real matrix that commutes with the step acts there as `a + bγ⁵`, so none joins the two chiralities, and the same step split by a
+     colouring of the classes is a quarter turn that does (`RH.ThesisDirac.gold_eq`, `hecke_on_hands`, `colour_turns`);
+   - on the rung `D = 4s > 2` of the fold ladder the boost share `1 − 1/(2s)` of the Kerr hole passes `½` exactly at `s = 1`, where the anti-de Sitter hole
+     becomes the stable phase and the Polyakov loop's mass squared turns negative (`RH.HalfBoost.threshold_s`);
    - the price of a qubit circuit, in the prices of the proof of the Riemann hypothesis: one-qubit gates are free, a two-qubit gate costs at most one
      wire, and `m` disjoint Bell pairs cost exactly `m` wires (`RH.CircuitPrice.price_layer_le`, `price_two_le`, `RH.CircuitPrice.Pairs.price_bells`);
    - OpenAI's and Alpöge's proofs charge the same price: the width of OpenAI's flat tensors is Alpöge's `w844658` (`RH.PictureJoins.width_eq_w844658`);
@@ -401,6 +444,10 @@ whose continuum correlations reconstruct to a Wightman theory that is not free (
 | The Eichler–Selberg trace formula for `τ` at every prime, `τ(p) = −½ Σ_{t² < 4p} h₁₀(t, p) H(4p − t²) − 1`; with Deuring's count, the first floor of `τ`'s tower over the curves mod `p`, at every `p ≥ 5` | `RH.EichlerSelberg.eichlerSelberg12`, `RH.EichlerSelberg.towerOne` | [record](docs/record/arithmetic.md) |
 | `τ`'s tower over every `𝔽_{pⁿ}` (Ihara): `Σ_{(A,B) ∈ 𝔽_{pⁿ}²} h₁₀(a_{A,B}, pⁿ) = (pⁿ − 1)(−1 − γ₁ⁿ − γ₂ⁿ)`, `γ₁ + γ₂ = τ(p)`, `γ₁γ₂ = p¹¹`, at every prime `p ≥ 5`, from point counts and class numbers; with Eichler–Selberg for `τ(n)` and Kronecker–Hurwitz at every `n` | `RH.TowerShape.towerLefschetz`, `RH.TowerShape.towerShape`, `RH.EichlerSelbergLevel.tau_level` | [record](docs/record/arithmetic.md) |
 | The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four | `RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`, `RH.NiemeierClasses.niemeier` | [record](docs/record/lattices-and-codes.md) |
+| One eigenform for all primes: at every prime level where `X₀(p)` has genus at least one, one vector is an eigenvector of every step of the supersingular network, with eigenvalues in one number field, `c_ℓ² ≤ 4ℓ`, and every zero of its local factors on `Re s = ½` | `RH.BrandtCommute.eigenform_every_level`, `RH.BrandtCommute.local_rh_every_level` | [page](https://latticedefect.github.io/unified-field-lean/cusp.html#one) · [record](docs/record/networks-and-waves.md) |
+| `120 (Nπ + 1)` icosians of reduced norm `π` at every prime `π` of `ℤ[φ]`, and with it the odd rungs of the golden ladder in `E₈` | `RH.IcosianPrimes.every_prime`, `RH.GoldenLadder.odd_rung` | [page](https://latticedefect.github.io/unified-field-lean/dec30.html#seed-s) · [record](docs/record/lattices-and-codes.md) |
+| Hermite's bounds in dimensions 8 and 24, reached only by `E₈` and by the Leech lattice | `RH.HermiteJoin.e8_extremal_iff`, `RH.HermiteJoin.min_two_iff_leech` | on Math Inc's packing proofs · [page](https://latticedefect.github.io/unified-field-lean/codes.html#golay) · [record](docs/record/lattices-and-codes.md) |
+| Dirac's operator as a hop between the 12 neighbours of the face-centred cubic lattice, with one massless electron, gauge symmetry on the links, and his equation in a field as the lattice gets fine | `RH.ThesisDirac.hop_is_dirac`, `RH.ThesisDirac.minimal_coupling` | [page](https://latticedefect.github.io/unified-field-lean/thesis10.html) · [record](docs/record/gravity.md) |
 | A candidate definition of a shtuka over ℚ, met with nothing assumed at ranks 2, 4 and 8 | `RH.CdBalance.AbsShtukaInf`, `RH.HurwitzShtuka.doubling_run` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html) · [record](docs/record/the-step.md) |
 
 **Open.**

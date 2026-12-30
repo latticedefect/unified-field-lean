@@ -37,6 +37,8 @@ Drawn on the site: [Quantum gravity: Root I and Root II, in 3D](https://latticed
 - [Coley's open problems, stated against the tree](#coleys-open-problems-stated-against-the-tree)
 - [A de Sitter vacuum, certified](#a-de-sitter-vacuum-certified)
 - [One crystal's colours, read at one time and over all times](#one-crystals-colours-read-at-one-time-and-over-all-times)
+- [Where the boost of a rung passes one half](#where-the-boost-of-a-rung-passes-one-half)
+- [Dirac's operator as a hop, with light and colour on the links](#diracs-operator-as-a-hop-with-light-and-colour-on-the-links)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
 
 ## Gravity
@@ -879,6 +881,28 @@ transposition of the crystal's colours (`hand_perm`, `face_moves`, `same_turn_tw
 At the square corner the quarter turn is `S` and keeps the charge of 2 at every number of turns, so no node of the
 square lattice twists the spin, while every odd node of the layer twists the colour, because `−1 = 1` modulo 2 and not
 modulo 3 (`sturn_is_S`, `spin_sturn`, `two_corners`).
+
+## Where the boost of a rung passes one half
+
+On the rung `D = 4s > 2` of the fold ladder stand a Kerr hole, an anti-de Sitter hole and a gauge theory on the three-sphere. The boost share of the Kerr hole is
+`1 − 1/(2s)` and its twist share is the other side of a right triangle of hypotenuse 1 (`RH.HalfBoost.boost_s`, `boost_sq_add_twist_sq`). It passes `½` exactly at
+`s = 1`, where the anti-de Sitter hole becomes the stable phase and the Polyakov loop's mass squared turns negative; from there on the confined phase has no well
+(`threshold_s`, `half_boost_closed`). In the gauge theory's single-letter Boltzmann factor `y` the share is `2y/(1 + y²)`, and `½` is Hagedorn's `y = 2 − √3`
+(`boost_boltzmann`, `half_boost_hagedorn`). Not here: any motion through the threshold.
+
+## Dirac's operator as a hop, with light and colour on the links
+
+On the face-centred cubic lattice, on a plane wave, a sum over the 12 nearest neighbours with one 4 × 4 matrix to a hop is Dirac's energy at the lattice's
+momentum, with Wilson's term (`RH.ThesisDirac.hop_is_dirac`, `fcc_sq`). As the lattice gets fine its energy goes to `√(m² + k²)` (`light_cone`). Without mass, and for
+Wilson's `r > 0`, every wave of energy zero is the constant one (`one_massless_wave`), and wherever else the lattice's momentum vanishes Wilson's term is `3r/2a` or
+`2r/a` (`zeros_of_hop`). With a unitary matrix on every link the hop is gauge symmetric (`linkHop_gauge`), and symmetric as an operator when the link back is the adjoint
+(`linkHop_symm`). With links that start as `1 + i a v·A` it becomes `γ⁰(m − i Σ γᵏ(∂ₖ + iAₖ))ψ` as the lattice gets fine (`minimal_coupling`).
+
+The golden plane of the network at 167, times a spin, carries the same Dirac matrices (`gold_eq`). Every real matrix that commutes with the step at 2 is `a + bγ⁵`
+there (`hecke_on_hands`), so none of them is Dirac's mass term (`no_hecke_mass_term`); the step split by a colouring of the classes is a quarter turn that joins the
+two chiralities (`colour_turns`).
+
+Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
 ## Classical theorems first proved in Lean here
 

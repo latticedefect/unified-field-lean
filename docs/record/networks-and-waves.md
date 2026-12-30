@@ -22,6 +22,9 @@ Drawn on the site: [Light and matter on the networks](https://latticedefect.gith
 - [Eichler's link at every weight: the sums of the gauge group over the lattice are a Hecke algebra](#eichlers-link-at-every-weight-the-sums-of-the-gauge-group-over-the-lattice-are-a-hecke-algebra)
 - [The walk of a genus in the transfer operator's shape](#the-walk-of-a-genus-in-the-transfer-operators-shape)
 - [Hecke operators on hyperbolic five-space](#hecke-operators-on-hyperbolic-five-space)
+- [One eigenform for all primes, at every prime level](#one-eigenform-for-all-primes-at-every-prime-level)
+- [Frobenius as a measurement, and the golden qubit at 167](#frobenius-as-a-measurement-and-the-golden-qubit-at-167)
+- [The Eisenstein series of the modular surface, and Maass and Selberg's relation](#the-eisenstein-series-of-the-modular-surface-and-maass-and-selbergs-relation)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
 
 ## A mass gap at every prime level, and what a gap is
@@ -282,6 +285,43 @@ same definition as the Yang–Mills transfer operator (`glued_hasRatio`), and th
 For an order of Hamilton's quaternions with division with remainder, the quaternionic modular group has finitely many
 cosets at every level, so its Hecke operators exist and send invariant functions to invariant functions
 (`exists_isReps`, `heckeOp_automorphic`): the operators of the quaternionic billiard.
+
+## One eigenform for all primes, at every prime level
+
+At every prime level `p` the supersingular Hecke matrices `B(ℓ)`, `B(ℓ')` commute for all primes `ℓ, ℓ' ≠ p` (`RH.BrandtCommute.ss_hecke_comm_every_level`): one
+bijection carries them to the Brandt matrices of a maximal order of the quaternion algebra ramified at `p` and infinity, and those commute at every pair of
+primes (`brandt_comm_primes`). So when `X₀(p)` has genus at least one there is one nonzero vector of sum zero that is an eigenvector of every `B(ℓ)` at once
+(`common_cusp_eigenvector`). Its eigenvalues `c_ℓ` are algebraic integers in one number field (`hecke_field_every_level`), each is `α + ᾱ` for a root `α` of
+size `√ℓ` of an integer polynomial that a Frobenius at `ℓ` satisfies on torsion of `J₀(p)`, and `c_ℓ` is real with `c_ℓ² ≤ 4ℓ` (`eigenform_every_level`). Hence
+every zero of the local factor `1 − c_ℓ ℓ^{−s} + ℓ^{1−2s}` is on `Re s = ½` (`local_rh_every_level`). On Anthropic's Fermat library.
+
+On constantterm/gln's theorem on eigenforms, a named hypothesis (`RH.GLnWaves.EigenformSource`), each of these levels carries an `L`-function with all its zeros
+on the line, and one self-adjoint operator has the ordinates of all of them, over all levels, as its eigenvalues (`RH.LatticeHP.lattice_hilbert_polya`). The
+operator is built on the zeros once they are on the line.
+
+Open: that the number field is the classical Hecke field of a newform; an operator defined from the lattices alone whose spectrum is then the zeros.
+
+## Frobenius as a measurement, and the golden qubit at 167
+
+Frobenius is an involution `W` of the supersingular places at every level prime to `p`. Reading its outcome sends a state `ρ` to `½(ρ + WρW)`: the two outcomes'
+blocks stay and the block between them is erased (`RH.MeasurementFrobenius.readout_eq_proj`, `measurement_level_one`). At level 1 this changes no state exactly
+when `p` divides the order of the Monster, from Ogg's theorem (`readout_trivial_iff_monster`). At 167 the odd outcome is a plane on which the step at 2 is a block
+`A` with `A² + A = 1` (`brandt_goldenR`); with `Z = (2A + 1)/√5` and the exchange `X` of its two eigenvalues, `T₄ = X T₂ X` and `T₈ = −√5 Z` (`T4_eq_conj`,
+`T8_eq_Z`). Any two symmetric involutions that anticommute obey `⟨Z⟩² + ⟨X⟩² ≤ 1` in every real unit state (`anticomm_uncertainty`), and on the golden plane the
+state is on the circle (`golden_circle`).
+
+A reading: that this is a quantum measurement. Not proved: that the 15-class table used at 167 is the operator on the curves.
+
+## The Eisenstein series of the modular surface, and Maass and Selberg's relation
+
+Built from the sum over the lattice and continued to the plane. `E(z, s) = φ(s) E(z, 1 − s)` wherever `Λ(2s)` and `Λ(2 − 2s)` are not zero
+(`RH.WaveSystem.eisCont_functional`). At every `s ∉ {0, ½, 1}`: `−y²(∂ₓ² + ∂ᵧ²)E = s(1 − s)E` (`RH.WaveSystem.TrackC1.lap1_eisCont`), and the constant term of
+`E* = Λ(2s)E` is `Λ(2s) y^s + Λ(2s − 1) y^{1−s}` (`RH.WaveSystem.TrackA.integral_eisStar_eq`). In the cusp the rest is at most `C √y e^{−2πy}`, uniformly in `x`
+and in vertical strips of `s` (`cusp_bound`). The truncated series have the Maass–Selberg kernel as their inner products at every height `T ≥ 1`, for `s`, `t` with
+real part above `½` and positive imaginary part (`RH.WaveSystem.TrackC2.inner_truncEis`), so the Maass–Selberg inequality on the line holds with no hypothesis
+(`ms_line_nonneg`).
+
+Open: the point `s = ½`, the Eisenstein transform, and Lax and Phillips' wave group on this surface.
 
 ## Classical theorems first proved in Lean here
 
