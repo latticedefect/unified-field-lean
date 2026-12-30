@@ -247,7 +247,7 @@ def readme_section(title):
     if not m:
         sys.exit(f'overview: README.md has no section "{title}"')
     names = {n for n in re.findall(r"`([A-Za-z_][\w.']*)`", m.group(1)) if '.' in n or re.search('[a-z][A-Z]', n) or '_' in n}
-    last = {n: n.split('.')[-1] for n in names if n not in ('RH.OpenaiLawBridge', 'RiemannHypothesis')}
+    last = {n: n.split('.')[-1] for n in names if n not in ('RH.OpenaiLawBridge', 'RiemannHypothesis') and not re.fullmatch(r'[A-Za-z]_\w', n)}   # `T_ℓ` is a symbol
     hits = subprocess.run(['git', 'grep', '--untracked', '-hoE', r'(theorem|lemma|def|abbrev|structure) [^ ({:]*(' + '|'.join(sorted(set(last.values()))) + r')([ ({:]|$)', '--', 'Vendor/Whole', 'Theorems', 'Definitions',
                            'Ports/OpenaiErh/OAI/NumberTheory', 'Ports/AxiomWeil/Weil/LeanEval'], capture_output=True, text=True, cwd=ROOT).stdout
     seen = {h.split()[1].split('.')[-1].strip('({:') for h in hits.splitlines() if len(h.split()) > 1}
