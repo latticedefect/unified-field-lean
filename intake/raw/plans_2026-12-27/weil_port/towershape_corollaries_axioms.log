@@ -1,0 +1,4 @@
+Vendor/Whole/Dec29/TowerShape/Axioms/Corollaries.lean:3:0: 'RH.TowerShape.ramanujan_iff_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Corollaries.lean:4:0: 'RH.TowerShape.tau_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Corollaries.lean:5:0: 'RH.TowerShape.ramanujan_of_sym10Sheaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec29/TowerShape/Axioms/Corollaries.lean:6:0: 'RH.TowerShape.sheafTowerAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
