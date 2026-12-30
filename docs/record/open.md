@@ -84,7 +84,7 @@ large `η`.
 
 **2. The waves.**
 
-- **Ramanujan's bound and the zeros on the line** (`RamanujanPetersson`, `WaveZerosOnLine`). The checks of the joins
+- **Ramanujan's bound and the zeros on the line, proved elsewhere** (`RamanujanPetersson`, `WaveZerosOnLine`). The checks of the joins
   found that nearly every form of these two in the tree is the statement itself reworded. One route to the zeros is
   not: the symmetric cube with a bound on the first layer of the prime sum (`waveZerosOnLine_of_triality`), both named
   inputs. A proof needs an object not yet tied to a wave: a functorial lift, a Dedekind factor, or a group that
@@ -113,11 +113,11 @@ large `η`.
   the bound the amplifier has to beat; the count of Hecke returns is left. The microlocal lift, the entropy and the
   classification are stated in Lean (`MicrolocalLift`, `BourgainLindenstrauss`, `MeasureRigidity`) and not proved.
 - **The Sato–Tate law** for one wave over all primes: under Ramanujan's bound for the wave the first two moments hold,
-  and the moments `k ≥ 3` are open (`SatoTateMoments`). On constantterm/gln's theorems, as named hypotheses, all of them and
-  the law hold for every wave (`RH.GLnGalois.satoTate_of_gln`, 2026-12-29).
+  and the moments `k ≥ 3` follow from constantterm/gln: all of them and the law hold for every wave (`RH.GLnGalois.satoTate_of_gln`),
+  proved, since Andrew Sutherland's comparator accepted constantterm/gln on 30 December; named here only until its build.
 - **At level 2**, for the walk on SU(2): Deligne's bound in weight 3 and above (`FormsRamanujan`), and two statements
-  for the full correspondence (`MultOne`, `EichlerBasisAt2`). The bound follows from the same named hypotheses, and with it
-  everything the tree derives from it for the walk (`RH.GLnGalois.formsRamanujan_of_gln`, `hurwitzWalk_of_gln`).
+  for the full correspondence (`MultOne`, `EichlerBasisAt2`). The bound is proved, on constantterm/gln's accepted theorems (named here until
+  its build), and with it everything the tree derives from it for the walk (`RH.GLnGalois.formsRamanujan_of_gln`, `hurwitzWalk_of_gln`).
 - **The deep form at the centre of `L(E, s)`** (`RH.DensityFabric.DeepRHCentre`): Birch and Swinnerton-Dyer's original
   `∏_{p ≤ x} N_p/p ~ C (log x)^r`. The Riemann hypothesis for `L(E, s)` is proved (`curveL_zero_re_eq_one`); with it this
   is the error term `ψ_E(x) = o(√x log x)`, one log beyond. Mertens' product `∏(1 − 1/p) ~ e^{−γ}/log x` is proved
