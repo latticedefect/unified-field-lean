@@ -16303,3 +16303,4 @@ import Vendor.Whole.Dec30.OpenEnd.Ray
 import Vendor.Whole.Dec30.OpenEnd.RayLight
 import Vendor.Whole.Dec30.OpenEnd.At167
 import Vendor.Whole.Dec30.OpenEnd.Axioms
+import Vendor.Whole.Dec30.FiveProved.SmallBoxEnds

@@ -13913,3 +13913,18 @@ Tom: "Wire d₂ mod 23 to Euler23". Lean: `Vendor/Whole/Dec30/LeechDesigns/Lehme
 **What it teaches.** `Δ² = (f₊ − f₋)/(24√144169)` at weight 24 and, classically, `η(z)²η(23z)² = (g − g^σ)/(λ − λ^σ)` at weight 2, level 23 (`g` the golden newform, 23.2.a.a, `a₂ = −φ`), and mod 23 they agree (proved: `d2Z_mod23`, and `B₂(23)` against `T₂`): the weight-24 Hecke field reduces to the golden field, and the Leech designs' failure numbers `d₂(m)` become, mod 23, the golden Frobenius data of the three supersingular curves at the Leech prime. The congruences mod 2, 3, 5 and 7 mark where `d₂` must be divisible; at 23 the congruence is a whole modular form.
 
 **What it is not.** New nonvanishing: §6 gives no new `d₂(m) ≠ 0`, and `23 ∣ d₂(23)`. For `m ≥ 50` the identification of `η(z)²η(23z)²` with the `λ`-part rests on Hecke's identity `θ_P − θ_C = 2η(z)η(23z)`, a named open statement in the tree (`HeckeEtaTheta23`); the golden newform's table stops at 100. No residue-class description of `{m : 23 ∣ d₂(m)}` follows: `LehmerDeltaSq` stays open.
+
+## 482. The one-box inequality for SU(3) to `3/16` and SU(N) to `N²/48`, from Shen, Zhu and Zhu with both slab ends held, 2026-12-30
+
+Tom: "SmallBox to N²/48. Name Shen–Zhu–Zhu with both slab ends held and prove the one-box inequality for SU(3) and SU(N)". Lean: `Vendor/Whole/Dec30/FiveProved/SmallBoxEnds.lean` (`RH.FiveProved`, 5 theorems and 1 definition, `#print axioms` in `Axioms.lean`, standard).
+
+**What was there**, used by name: `RH.OneBox.SmallBox` (a box of side `L₀ ≥ 2` with defect below `1/80`), proved for SU(2) to `11/25` (`RH.PatchWide.smallBox_wide`), SU(3) to `3/20`, SU(N ≥ 4) to `1/6` (`RH.SU3Floor.smallBox_three_twentieths`, `smallBox_sixth`); `RH.YMLight.EndForget` and `defW_le_of_forget` (every `N`: a forgetting rate `D` gives `defW ω n ≤ 24(n + 1)³ · 24 c⁻¹² D`); `RH.BoxPurity.defW_wilson` (for Wilson's weight `defW` is the box defect); `eventually_defB_small_of_forget` (the last step, SU(2) only); `RH.OneBox.uniformGap_of_smallBox`.
+
+**What is here.**
+- `ShenZhuZhuEnds` (named): at every `N ≥ 2` and `0 ≤ β < N²/48`, `EndForget (wilson N hβ) (2(n + 1)) (n + 1) (C · (2(n + 1))³ · e^{−cn})`. Their Bakry–Émery check is link by link (Lemma 4.1: each link in at most `2(d − 1)` plaquettes; Assumption 1.1), so holding both end slices only removes Hessian terms; their covariance decay with volume-independent constants (Corollary 4.11) moves the far-end mean by `|Λ| ℓ C e^{−cn}` per link of the first slice, telescoped over its `3L³` links. Part of what is named: the passage from their gradient norms to `EndForget`'s oscillations, and the slab in place of their tori.
+- **`smallBox_of_forget`**: for every `N`, a forgetting rate of Wilson's weight with `(n + 1)³ D_n → 0` gives `SmallBox N β` (the general-`N` last step); `tendsto_poly_exp`.
+- **`smallBox_of_szzEnds`**: `SmallBox N β` for `0 ≤ β < N²/48`; **`smallBox_su3_of_szzEnds`**: SU(3) for `β < 3/16`; **`smallBox_ranges_with_szzEnds`**: SU(2) to `11/25` (proved), SU(3) to `3/16` and SU(N ≥ 4) to `N²/48`, each with the gap through `uniformGap_of_smallBox`.
+
+**What it teaches.** The one-box inequality is the statement that the far end of a slab forgets the near end faster than the volume grows, and a Poincaré inequality with a constant independent of the volume is exactly such a forgetting. So the box, not only the gap, follows from curvature beating the Hessian; the gap now comes by two routes on the same ranges (`PoincareGap.lean`, through slab correlations; this file, through the box).
+
+**Not here.** SU(2) gains nothing (`1/12 < 11/25`); weak coupling, where the Hessian of the action grows with `β`; the proof of Shen, Zhu and Zhu in Lean.

@@ -1416,3 +1416,6 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   - TEST (by mechanism): Perelman's W for the block flow is `−log(1 − defB)` at each scale, monotone exactly when `Purer` holds (`purer_iff`); the fluid's
     fixed point leaves a fresh discrepancy per doubling, so `OneStepAbove` needs `Σ_j d(β_j) < ∞`; the pulse covariance gives each odd insertion heat
     `O(1)` with `n` and `ħZ` cancelling, short of `split_no_small_heat`; Beal's spectral inequality does not reach `NFProbes`.
+  - COND (join 482, `RH.FiveProved.smallBox_ranges_with_szzEnds`): with Shen, Zhu and Zhu held at both slab ends (named, `ShenZhuZhuEnds`), the
+    one-box inequality `SmallBox` itself holds for SU(3) to `3/16` and SU(N ≥ 4) to `N²/48`; the step from a forgetting rate to the box is proved for every
+    `N` (`smallBox_of_forget`).

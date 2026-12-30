@@ -8045,3 +8045,11 @@ Tom: "Prove 12 = 120/10. Show ζ's centraliser among the 120 unit icosians has 1
 Tom: "Both small joins". Joins 480, 481.
 
 **What it says.** Among the even unimodular lattices of `ℝ²⁴`, Leech has the least heat-kernel energy at every temperature, and only Leech (`leech_twinZ_le_genus`, `twinZ_eq_leech_iff_isometric`); beyond the genus this is universal optimality, not in the tree. Mod 23, the coefficients of `Δ²` are Wilton squared, `η(z)²η(23z)²`, the `λ`-part of the tree's golden newform of level 23 (`d2Z_mod23`, `d2Z_golden_lt_fifty`), and the weight-24 Hecke polynomial at 2 becomes `z² + z − 1` (`hecke_two_poly_golden_mod23`).
+
+### 10.451 The 30th: the one box to `N²/48`
+
+Tom: "SmallBox to N²/48". Join 482 (`RH.FiveProved`, 5 theorems, standard axioms).
+
+**What it says.** With Shen, Zhu and Zhu's Bakry–Émery decay held at both ends of a slab (named, `ShenZhuZhuEnds`), the one-box inequality holds for SU(3) to `3/16` and SU(N) to `N²/48` (`smallBox_ranges_with_szzEnds`), past the tree's `3/20` and `1/6`; the step from a forgetting rate to the box is now proved for every `N` (`smallBox_of_forget`).
+
+**What it teaches.** The box is forgetting: the far end of a slab must forget the near end faster than the volume grows, and a volume-independent Poincaré inequality is that forgetting.
