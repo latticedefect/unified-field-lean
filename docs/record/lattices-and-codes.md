@@ -137,7 +137,7 @@ is `√2` (`hermite_eight_unimodular`). With `E8` and Leech at the bounds, these
 `γ₂₄ = 4`, from Math Inc's two proofs. The centres of every optimal periodic packing of `ℝ²⁴`, in general several translates
 of a lattice, are one translate of a rotated, scaled Leech lattice (`optimal_centers_lattice`). In the bootstrap paper's twin
 problem, read with the spectrum a charge lattice, a theory with four or twelve `U(1)` currents has a primary at `Δ ≤ 1` or
-`Δ ≤ 2`, and at `c = 12` only a charge lattice isometric to Leech is at the bound (`twin_gap_four`, `twin_extremal_twelve`); on the throat, which is the same Gaussian sum, the Leech throat is the unique
+`Δ ≤ 2`, and at `c = 12` only a charge lattice isometric to Leech is at the bound (`twin_gap_four`, `twin_extremal_four`, `twin_gap_twelve`, `twin_extremal_twelve`); on the throat, which is the same Gaussian sum, the Leech throat is the unique
 minimum over the lattices of covolume 1 at large dilation (`latThroat_eq_twinZ`, `leech_throat_cold_iff`). In `ℝ⁸` too the bound is reached by `E8` alone, up to isometry (`e8_extremal_iff`): at the optimum the
 magic function vanishes on every lattice vector, past `√2` it vanishes only at even squared lengths, so the lattice is even,
 and Mordell's theorem makes it `E8`. The free-boson theory on `E8` is solved: its partition function is `E₄(iβ)` with `240 σ₃(n)` states at
@@ -145,9 +145,9 @@ and Mordell's theorem makes it `E8`. The free-boson theory on `E8` is solved: it
 `e8_spectrum`, `twinZ_e8_mellin_zeta`, through the tree's `RH.E8Absorption` bridge). The Lehmer question has the same shape at rank 24. The 196560 minimal vectors of Leech are a spherical 11-design and not a
 12-design (`RH.LeechDesigns.minQ_isDesign_iff`); every Leech shell kills the isotropic weights of degree `≤ 11`, and in
 degree 12 its sums are a constant times `d₂(m)`, the coefficients of `Δ²`, so a shell is an isotropic 12-design exactly when
-`d₂(m) = 0` (`isIsoDesign_twelve_iff`), as an `E8` shell is an 8-design exactly when `τ(n) = 0`. `Δ²` is the difference of
+`d₂(m) = 0` (`isIsoDesign_twelve_iff`; degrees 13, 14 and 15 vanish on every shell, `leech_isoForm_eq_zero`), as an `E8` shell is an 8-design exactly when `τ(n) = 0`. `Δ²` is the difference of
 the two `T₂`-eigenforms of weight 24 over `ℚ(√144169)`, divided by `24√144169` (`heckeT_two_eq`, `sub_eq_smul_deltaSq`), so the Lehmer-type statement for `Δ²` is that
-they share no coefficient past `q¹` (`lehmerDeltaSq_iff_eigen`); it holds for `2 ≤ m < 50` (`lehmerDeltaSq_lt_fifty`).
+they share no coefficient past `q¹` (`lehmerDeltaSq_iff_eigen`, and at one shell `isIsoDesign_twelve_iff_eigen`); it holds for `2 ≤ m < 50` (`lehmerDeltaSq_lt_fifty`).
 
 ## Hecke's theorem at every rank
 
@@ -505,7 +505,7 @@ Every norm, and so every rung, follows from one recursion (joins record 447 and 
 pairs `(z, w)` with `nrd w = π` by their product `x`: if `x` is not `π` times an icosian it has one right factor of norm `π` up to a
 unit, and if `x = π x'` every step of norm `π` divides it. That gives Hecke's recursion `#T(π² λ) + q #T(λ) = (q + 1) #T(π λ)` and
 `#T(π^k μ) = (1 + q + ⋯ + q^k) #T(μ)` for `π ∤ μ` (`RH.GoldenLadder.hecke`). Its two inputs, a right factor whenever `π` divides the
-norm and its uniqueness, hold above every split prime, at every inert odd prime (`RH.IcosianPrimes`, join 446), at 2 (the residues
+norm and its uniqueness, hold above every split prime, at every inert odd prime (`RH.IcosianPrimes`, `inert_count`, join 446), at 2 (the residues
 modulo 2) and at the ramified `2 + φ`, by a gcd argument at the double root 3 of `x² = x + 1` modulo 5 (`gcd_cases_ram`, `pd_ram`). So
 the icosians of squared length `n` number `120 ∏ f(p, e)` for every `n` (`count_nat`), with `f = (1 + ⋯ + p^e)²` at a split prime,
 `1 + p² + ⋯ + p^{2e}` at an inert one, 2 included, and `1 + 5 + ⋯ + 5^{2e}` at 5, and at `(2 + φ) n` the factor at 5 runs to
@@ -519,7 +519,19 @@ doubling orbit `3, 7, 47, 2207, …`, square and subtract 2: modulo each of them
 sign changed (`fib_flip`), and since each is `3` modulo `4`, `−1` is not a square there (`orbit_mod_four`, `no_square`). The count on an
 odd rung with `L_m` odd and squarefree is `120` times a square, so it is `120` times a Fibonacci number only at rung 1, the units, and
 rung 5 (`fib_rung_iff`); among the rungs with `L_m` prime, only at rung 5 (`fib_prime_rung_iff`). Rung 3, with `L₃ = 4`, has `21 = F(8)`
-copies. Lean: [FibSquares](../../Vendor/Whole/Dec30/FibSquares/).
+copies. The only square Lucas numbers are 1 and 4, and the only ones that are twice a square are 2 and 18 (`lucas_isSquare_iff`, `lucas_two_mul_sq_iff`).
+Lean: [FibSquares](../../Vendor/Whole/Dec30/FibSquares/).
+
+**The ladder and the twin primes.** At `p ≡ ±1 mod 5` the count `120 (p + 1)²` is `120 (p (p + 2) + 1)`, so for a twin pair it is `120` times the square between the
+two, and every twin pair after `(5, 7)` has a member that is `±1 mod 5` (`RH.TwinLink.twin_square_counts`, `twin_has_split`). That square is a Fibonacci number only at
+`(11, 13)`, so `144 = F(12)` is at once the count on rung 5 and the shell of the next rung, and no other twin pair does this (`twin_square_fib_iff`,
+`rung_twin_square_iff`). On the waves `b(11) b(13) = b(F(12) − 1)` for every odd Hecke wave, and no other twin pair is read one below a Fibonacci number
+(`wave_sixth_shell`, `link_fib_iff`). Where `m` is odd and `L_m = p` is the lower of two twin primes, `m ≡ 5` or `7 mod 8` (`lucas_twin_rung`, `twin_rung_mod_eight`);
+rungs 5, 7 and 13 are such, with `(11, 13)`, `(29, 31)` and `(521, 523)` (`lucas_twin_rungs`). There the middle `K = L_m + 1`, `m = 2k + 1`, is `L_k L_{k+1}` when
+`m ≡ 5 mod 8` and `5 F_k F_{k+1}` when `m ≡ 7 mod 8` (`twin_rung_middle`), and Kuznetsov's first term stands at the phase `−2π/K` (`ladder_phase`). The sixth shell has
+61,200 points in the window (`sixth_shell_points`). The steps of squared lengths `3 + 2φ` and `5 − 2φ`, whose product is 11, are a pentagon's turn and a pentagram's
+(`turns_eleven`), and the areas of Penrose's two rhombs are an eigenvector of the tiling's count rule (`inflated_area`). An icosian of squared length 11 is one such step
+of each kind and a unit: `120 · 12 · 12 = 17,280` (`RH.SeedShell.norm_eleven_ncard`). Lean: [TwinLink](../../Vendor/Whole/Dec30/TwinLink/).
 
 ## A regular pentagon in four connected congruent parts, and the five-fold gap
 

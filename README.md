@@ -84,10 +84,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    width for `−1/20 ≤ Re β ≤ B` in every large box `a × (2a)³` and `(2a)⁴` (`RH.GapToStrip.noZeros_su2`).
    **Crossed flux.** Two crossed units of SU(2) flux on `(ℤ/L)⁴`, with action `1 − ½ Re tr` at each face, cost a least action between `2` and `π²` for
    every `L`, and it tends to `π²` as `L → ∞` (`RH.Clog.clog_between`, `RH.ClogLimit.clog_limit`). It does not fall when the block doubles, and it
-   is at least `π² − K/L^{1/4}` with one `K` for every `L` (`RH.SwapGrowth.price_mono`, `price_rate`). On `M × M × l × l` with one unit of flux through
-   the short square, take `½ log(Z₊/Z₋)`, `Z₊` and `Z₋` the partition functions without and with a unit of electric flux: doubling both long sides
-   multiplies it by four, up to `e^{−r}` of itself, for every `l`, every `β ≥ K l¹²(1 + log l)¹⁴` and every power of two
-   `M ≥ 240 l (1 + log l)(βl² + r)` (`long_doubling2`). What is left of its growth with the block is the thickness `l`, and that is open.
+   is at least `π² − K/L^{1/4}` with one `K` for every `L` (`RH.SwapGrowth.price_mono`, `price_rate`).
    **Wilson's area law at strong coupling, for every SU(N) with `N ≥ 2`, with its constants:** `|⟨W(R × T)⟩| ≤ (N² + 1)(1152(1 − e^{−2β}))^{RT}` once
    `1152(1 − e^{−2β}) ≤ 1`, for loops whose sides are the lattice's side divided by powers of two (`RH.ToricCode.wilson_area_strong_su`).
    **Two-dimensional SU(2) Yang–Mills is `ζ`.** The area transform of the continuum torus is `Γ(s) ζ(2s)` (`RH.YangMillsTheta.mellin_ymTorus`), so the
@@ -123,21 +120,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    - The Hecke operators commute with the Hamiltonian of the unfolded lattice, at every coupling `ε ≥ 0`, for every number of points and every prime
      (`RH.HeckeUnfolded.heckeU_commutes`).
    - The Eisenstein series of the modular surface, continued to the plane: `E(z, s) = φ(s) E(z, 1 − s)` wherever `Λ(2s)` and `Λ(2 − 2s)` are not zero;
-     `−y²(∂ₓ² + ∂ᵧ²)E = s(1 − s)E`, and the constant term of `Λ(2s)E` is `Λ(2s) y^s + Λ(2s − 1) y^{1−s}`, at every `s ∉ {0, ½, 1}`; and the Maass–Selberg
-     relation for the truncated series, at every height `T ≥ 1`, for `s` and `t` with real part above `½` and positive imaginary part
-     (`RH.WaveSystem.eisCont_functional`, `RH.WaveSystem.TrackC1.lap1_eisCont`, `RH.WaveSystem.TrackA.integral_eisStar_eq`,
-     `RH.WaveSystem.TrackC2.inner_truncEis`, `maassSelbergRealisation`). From that relation, `|φ(s)| ≤ 1 + (2 Re s − 1)/|Im s|` for `Re s > ½` and
-     `Im s ≠ 0`, with nothing assumed about `1/ζ` near its edge (`RH.WaveSystem.norm_phi_le`).
-     `E* = Λ(2s)E` is continuous in `z` and `s` together off `s = 0, 1`, and the equation holds for it at every `s ≠ 0, 1`; at the centre `s = ½` its
-     eigenvalue is `¼` and its constant term `√y (log y + 2Λ₀(1) − 2)` (`RH.WaveSystem.continuousOn_eisStar_all`, `lap1_eisStar_all`,
-     `lap1_eisStar_half`, `integral_eisStar_half`). For two smooth compactly supported profiles the contour form of their pseudo-Eisenstein series moves from
-     `Re s > 1` to the critical line, as the share of the constants, `3/π`, plus an integral over the continuous spectrum
-     (`RH.WaveSystem.TrackD2.ipLine_eq`); that the form is their inner product on the surface is not proved yet.
-   - Pairs of primes on the waves. Primes `p = m − h` and `q = m + h` stand `h²` below the square of their middle, and every odd Hecke wave's normalised
-     coefficients satisfy `b(p) b(q) = b(m² − h²)`. The phase `4π√(pq)` of the first term of Kuznetsov's formula lies within `πh⁴/m³` below
-     `4πm − 2πh²/m` when `2h ≤ m`, and the turn between the two is `log(q/p) = 2 arsinh(h/√(pq))`. The middle is a value `p^σ + p^{1−σ}` with
-     `0 ≤ σ ≤ 1` exactly for twins (`RH.TwinLink.wave_rung_link`, `rung_phase`, `clock_turn`, `middle_is_light_iff`). How strongly the waves tie such a pair on
-     average is computed on the LMFDB's waves and not proved.
+     `Λ(2s)E` is an eigenfunction of the Laplacian with the value `s(1 − s)` at every `s ≠ 0, 1`; and the Maass–Selberg relation holds at every height `T ≥ 1`, for
+     `s` and `t` with real part above `½` and positive imaginary part (`RH.WaveSystem.eisCont_functional`, `lap1_eisStar_all`, `maassSelbergRealisation`).
 5. **Conjectures about elliptic curves over ℚ that are theorems here.** The parity of the rank: the sign of the functional equation is `(−1)^rank`
    (`RH.DensityFunctional.sign_eq_neg_one_pow_rank`); `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite (`curveL_one_ne_zero_iff_finite`); Szpiro's and
    Hall's conjectures and Lang's lower bound for the height, from abc and Alpöge's implications (`RH.FourRows.szpiro_of_abc`, `hall_of_abc`,
@@ -207,11 +191,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      that lost, over the whole. Its mean fourth power on shell `n` differs from the sphere's by `τ(n)/(n⁴σ₃(n))` times the same difference on the 240
      roots; in the sixth power the coefficients of `ΔE₄` join it, and in the eighth those of `ΔE₆` and `ΔE₈` too (`RH.DimensionVelocity.mean_departure`,
      `mean_six`, `mean_eight`). For `n ≥ 1`, shell `n` is a spherical 11-design exactly when `τ(n) = 0` (`e8Shell_isDesign_eleven_iff`).
-   - The 196560 shortest vectors of the Leech lattice are a spherical 11-design and not a 12-design (`RH.LeechDesigns.minQ_isDesign_iff`). On every shell of
-     the lattice the powers `(a · v)^k`, `a` isotropic, add up to zero for `1 ≤ k ≤ 11` and `k = 13, 14, 15` (`leech_isoForm_eq_zero`). For `k = 12` they do
-     so on the shell `|v|² = 2m`, for every such `a`, exactly when the coefficient of `q^m` in `Δ²` is zero, that is when the two normalised eigenforms of
-     weight 24, with `a(2) = 540 ± 12√144169`, agree at `q^m` (`isIsoDesign_twelve_iff`, `isIsoDesign_twelve_iff_eigen`). It is not zero for `2 ≤ m < 50`
-     (`lehmerDeltaSq_lt_fifty`). That it never is for `m ≥ 2` is open, a question like Lehmer's for `Δ²`.
+   - The 196560 shortest vectors of the Leech lattice are a spherical 11-design and not a 12-design (`RH.LeechDesigns.minQ_isDesign_iff`). On the shell
+     `|v|² = 2m` the sums of `(a · v)¹²`, `a` isotropic, all vanish exactly when the coefficient of `q^m` in `Δ²` is zero (`isIsoDesign_twelve_iff`).
    - The Klein quartic `x³y + y³z + z³x = 0` has `p + 1` points over `𝔽_p` at every prime `p ≢ 1 mod 7`, and `p + 1 + 3s` with `4p = s² + 7b²` at every
      prime `p ≡ 1 mod 7` (`RH.KleinCount.kleinCount_of_not_one`, `kleinCount_jacobi`).
    - A regular pentagon cut into four congruent connected parts: one part, the same turned by 144°, reflected, and both
@@ -232,30 +213,12 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      has genus at least one there is one vector of sum zero that is an eigenvector of all of them. Its eigenvalues `c_ℓ` are algebraic integers in one
      number field, real with `c_ℓ² ≤ 4ℓ`, so every zero of `1 − c_ℓ ℓ^{−s} + ℓ^{1−2s}` is on `Re s = ½` (`RH.BrandtCommute.ss_hecke_comm_every_level`,
      `eigenform_every_level`, `local_rh_every_level`). On Anthropic's Fermat library.
-   - The icosians, the ring made by the 120 units of the 600-cell, have `120 (Nπ + 1)` elements of reduced norm `π` at every prime `π` of `ℤ[φ]`
-     (`RH.IcosianPrimes.every_prime`). So `120 (p + 1)²` of them have squared length `p` at every prime `p ≡ ±1 mod 5`, and `120 (p² + 1)` at every odd
-     `p ≡ ±2 mod 5` (`RH.GoldenLadder.split_count`, `RH.IcosianPrimes.inert_count`). In `E₈`, for `m` odd and the Lucas number `L_m = 2^a n` with `a ≤ 2`
-     and `n` odd and squarefree, the shell of squared length `2F_{2m}` has `120 (1 + ⋯ + 4^a) ∏_{p ∣ n} (p + 1)²` vectors whose Galois conjugate, as an
-     icosian, has squared length below `1/φ` (`RH.GoldenLadder.odd_rung`): 17,280 at `m = 5`.
-     In full: for every natural `n ≥ 1` the icosians of squared length `n` number `120` times a product over the prime powers `p^e` of `n`, with the factor
-     `(1 + p + ⋯ + p^e)²` at `p ≡ ±1 mod 5`, `1 + p² + ⋯ + p^{2e}` at `p ≡ ±2 mod 5`, and `1 + 5 + ⋯ + 5^{2e}` at `p = 5`, by Hecke's recursion at every
-     prime of `ℤ[φ]`; and with it the count on every rung `m ≥ 1`, odd and even (`RH.GoldenLadder.hecke`, `count_nat_ncard`, `odd_rung_all`,
-     `even_rung_all`).
-     At `p ≡ ±1 mod 5` the count `120 (p + 1)²` is `120 (p (p + 2) + 1)`, so for a twin pair it is `120` times the square between the two, and every twin pair
-     after `(5, 7)` has a member that is `±1 mod 5` (`RH.TwinLink.twin_square_counts`, `twin_has_split`).
-   - Cohn's theorem of 1964: the only square Fibonacci numbers are 0, 1 and 144, at every index; the only square Lucas numbers are 1 and 4, and the only
-     ones that are twice a square are 2 and 18 (`RH.FibSquares.fib_isSquare_iff`, `lucas_isSquare_iff`, `lucas_two_mul_sq_iff`). So for `m` odd and `L_m` odd
-     and squarefree, the count above divided by 120 is a Fibonacci number only at `m = 1` and at `m = 5`, where it is 144 (`fib_rung_iff`).
-     For twin primes `p (p + 2) + 1` is a Fibonacci number only at `(11, 13)`, so `144 = F(12)` is at once the count on that rung and the shell of the next
-     one, and no other twin pair does this (`RH.TwinLink.twin_square_fib_iff`, `rung_twin_square_iff`).
-     On the waves, `b(11) b(13) = b(F(12) − 1)` for every odd Hecke wave, one below that shell, and no other twin pair is read one below a Fibonacci number
-     (`wave_sixth_shell`, `link_fib_iff`).
-     Where `m` is odd and `L_m = p` is the lower of two twin primes, that count is `120 (p (p + 2) + 1)` and `m ≡ 5` or `7 mod 8`; `m = 5, 7, 13` are such
-     rungs, with the twins `(11, 13)`, `(29, 31)` and `(521, 523)` (`RH.TwinLink.lucas_twin_rung`, `twin_rung_mod_eight`, `lucas_twin_rungs`).
-     There the number between the twins, `K = L_m + 1` with `m = 2k + 1`, is `L_k L_{k+1}` when `m ≡ 5 mod 8` and `5 F_k F_{k+1}` when `m ≡ 7 mod 8`, and
-     the phase `4π√(K² − 1)` of Kuznetsov's first term lies, up to whole turns, within `π/K³` below `−2π/K`; at `m = 7`, `K = 30`, which is also the order of
-     `E₈`'s Coxeter element (`twin_rung_middle`, `ladder_phase`, `rung_seven_coxeter`). On the sixth shell the same window holds 61,200 vectors
-     (`sixth_shell_points`).
+   - The icosians, the ring made by the 120 units of the 600-cell, have `120 (Nπ + 1)` elements of reduced norm `π` at every prime `π` of `ℤ[φ]`, and at every
+     squared length `n ≥ 1` exactly `120` times a product over the primes of `n`. With it, on every shell of `E₈` of squared length `2F_{2m}`, `m ≥ 1`, the number of
+     vectors whose Galois conjugate, as an icosian, has squared length below `1/φ`: 17,280 at `m = 5` (`RH.IcosianPrimes.every_prime`,
+     `RH.GoldenLadder.count_nat_ncard`, `odd_rung_all`, `even_rung_all`).
+   - Cohn's theorem of 1964: the only square Fibonacci numbers are 0, 1 and 144, at every index; the only square Lucas numbers are 1 and 4
+     (`RH.FibSquares.fib_isSquare_iff`, `lucas_isSquare_iff`).
    - Hermite's bounds in dimensions 8 and 24, and who reaches them: every lattice in `ℝ⁸` has a vector `v ≠ 0` with `|v|⁸ ≤ 16 · covol`, every lattice in
      `ℝ²⁴` one with `|v|²⁴ ≤ 2²⁴ · covol`; at covolume 1 every nonzero vector has length at least `√2` only in `E₈`, and at least `2` only in the Leech
      lattice, up to isometry. The centres of every periodic packing of the best density in `ℝ²⁴` are one translate of a rotated, scaled Leech lattice. On
@@ -268,8 +231,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      `arccos(tⱼ/(2√(pⱼ^{mⱼ})))` and `π` are linearly independent over ℚ (`RH.PhaseIndependence.heckeAngles_linearIndependent`).
    - Twin primes in `𝔽_q[t]`, `q` odd: exactly `q(q − 2 + χ(−1))/4` monic quadratics `f` have `f` and `f + 1` both irreducible, `χ` the quadratic
      character of `𝔽_q` (`RH.TwinPrime.card_twin_quadratic`); and Pellet's formula, `μ(f) = (−1)^{deg f} χ(disc f)` for every monic `f`
-     (`RH.TwinPrime.pellet`). Monic cubics, for `q` prime to 6: `q(q² − q − 2)/9` when `q ≡ 2 mod 3`, and `q(q² − q − 2 + J(ψ, ψ)² + J(ψ̄, ψ̄)²)/9`
-     when `q ≡ 1 mod 3`, `ψ` a cubic character and `J` its Jacobi sums. Monic quartics: `q(q + 1)²(q − 3)/16` when `q ≡ 3 mod 4`
+     (`RH.TwinPrime.pellet`). Exact counts too for monic cubics, `q` prime to 6, and for monic quartics, `q ≡ 3 mod 4`
      (`RH.TwinPrime.CubicTorus.nine_card_twin_cubic_two`, `RH.TwinPrime.CubicChar.nine_card_twin_cubic_one`,
      `RH.TwinPrime.Quartic.sixteen_card_twin_quartic`).
    - `dim S_k(Γ₀(2)) = ⌊k/4⌋ − 1` for every even `k ≥ 4`; what does not come from level one has the dimension of the binary forms of degree `k − 2`
@@ -318,11 +280,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      Legendre curves are 2-isogenous (`RH.LandenJoin.universe_landen`).
    - A universe that bounces: with `M, S > 0` its volume `V = S/M + 6πGMt²` never reaches zero, and with shear or without it solves Einstein's equations
      for a perfect fluid at rest of density `M/V − S₀/V²` and pressure `−S₀/V²` (`RH.TorsionBounce.sheared_einstein`).
-   - Dirac's operator as a hop between the 12 nearest neighbours of the face-centred cubic lattice: on a plane wave the hop, with Wilson's term, is Dirac's
-     energy at the lattice's momentum, and as the lattice gets fine the energy goes to `√(m² + k²)`. Without mass every wave of energy zero is the constant
-     one, and wherever else the lattice's momentum vanishes Wilson's term is `3r/2a` or `2r/a`. With a unitary matrix on every link the hop is gauge
-     symmetric, and with links that start as `1 + i a v·A` it becomes Dirac's equation in the field `A` (`RH.ThesisDirac.hop_is_dirac`, `light_cone`,
-     `one_massless_wave`, `zeros_of_hop`, `linkHop_gauge`, `minimal_coupling`).
+   - Dirac's operator as a hop between the 12 nearest neighbours of the face-centred cubic lattice, with Wilson's term: one massless electron, gauge symmetry
+     with a unitary matrix on every link, and Dirac's equation in a field as the lattice gets fine (`RH.ThesisDirac.hop_is_dirac`, `one_massless_wave`,
+     `linkHop_gauge`, `minimal_coupling`).
 9. **One quadratic and one step at each prime, as identities.** The roots of `X² − λX + q` are the Frobenius roots at `q`, the two sides of an Euler factor
    and the horizons of a Kerr hole, and `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound and a zero on `Re s = ½`. The step at each prime moves a lattice to
    its neighbours; how much it shrinks everything but the uniform state is Ramanujan's bound on the networks of curves, the mass gap in gauge theory, and
@@ -340,11 +300,6 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      ground state of all of them is at `σ = ½` (`RH.DensityFabric.curve_density_product`, `ground_state_at_critical_line`);
    - a black hole in anti-de Sitter space held at a temperature remembers its phase exactly on the band between Ramanujan's bound and the trivial
      eigenvalue (`RH.Hysteresis.band_eq`);
-   - that hole's equation of state, for `d > 2`: pressure over energy density is `tanh(log ρ)/(d − 1)` at the horizon radius `ρ`, zero at Hawking and Page's
-     point `ρ = 1`, and it tends to `1/(d − 1)`, light's, as the large hole gets hot. The limit is `tanh(½ log q)` with `q = d/(d − 2)`, and `1/3` in AdS₅
-     (`RH.HotHole.eos_tanh`, `eos_hot`, `tanh_eta`, `hot_hole_ads5`). Its sound speed, `c² = dp/dε` along the hole, is `c² = tanh η · tanh(η + log ρ)` with
-     `η = ½ log q`: `c = 1/(d − 1)` at `ρ = 1`, `c → 1/√(d − 1)` hot, `c² = 0` on the critical line `s = ½` of the hole's step, and `c² > 0` exactly where the
-     hole sits at a minimum of its free energy (`soundSq_tanh`, `sound_speed_photon`, `sound_speed_hot`, `soundSq_line`, `soundSq_pos_iff_well`);
    - the black hole of a prime, the Kerr hole of mass `λ/4` and spin `√q/2`, has the step's thermodynamics: Cardy's entropy is a quarter of its horizon
      area, and the entropies of its two horizons multiply to `(2πJ)²` because the two Frobenius roots multiply to `q` (`RH.FabricEntropy.cardy_eq_area`,
      `entropy_product`); for the photon's hole, `2π` times its two Kerr/CFT temperatures are `cosh` and `sinh` of the step's rapidity
@@ -370,34 +325,16 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      tree's Niemeier theorem (`RH.ThroatNodes.leech_throat_lt_code`, `lat_throat_minimal_iff_leech`, `conway_leech`); the modular `S` law acts on the
      throat's cells as the Hadamard transform, Kramers–Wannier duality (`RH.ThroatLattice.cell_hadamard`, ym_gap's Villain `τ ↔ 1/τ`); over the `E₈`
      code the throat is the theta function of `E₈`, the four coloured crystals at the time `e^{2a} + e^{2b}` (`RH.ThroatLattice.throat_e8_theta`);
-   - at low temperature Leech is the throat's minimum over every lattice of covolume 1 in `ℝ²⁴`, not only the even ones, and the only one, with a threshold
-     that depends on the lattice (`RH.HermiteJoin.leech_throat_cold_iff`);
    - Frobenius as a measurement: reading the outcome of Frobenius on the supersingular curves in characteristic `p`, `ρ ↦ ½(ρ + WρW)`, changes no state
      exactly when `p` divides the order of the Monster, from Ogg's theorem (`RH.MeasurementFrobenius.readout_trivial_iff_monster`); and any two symmetric
      involutions that anticommute obey `⟨Z⟩² + ⟨X⟩² ≤ 1` in every real unit state (`anticomm_uncertainty`);
    - on the golden plane of the 15-class network at 167, where the step at 2 has the eigenvalues `1/φ` and `−φ`, the plane times a spin carries Dirac's
      matrices; every real matrix that commutes with the step acts there as `a + bγ⁵`, so none joins the two chiralities, and the same step split by a
      colouring of the classes is a quarter turn that does (`RH.ThesisDirac.gold_eq`, `hecke_on_hands`, `colour_turns`);
-   - weighted by a field on the 15 classes, the step at 2 has on that plane a part along Dirac's mass term: the field's mean on one pair of classes that
-     Frobenius exchanges less its mean on the other, over `2√5`. For the thesis's three colours it is `−1/(2√5)`, `1/(4√5)` and `1/(4√5)`, which cancel; and
-     a proper three-colouring gives every colour none exactly when the classes 4 and 7 share a colour and 6 and 8 share a colour
-     (`RH.ThesisDirac.mass_of_field`, `three_cancel`, `colouring_no_mass`);
    - the thesis looks for the electron's mass in the steps between that plane and the 13 waves that Frobenius leaves as they are. The step at 2 has none there;
      with the weights `x, y, z` on the three colours it has `x − z`, and the way out and back gives a part along Dirac's mass term, at the energy `−½` where the
      two chiralities meet exactly `−152525/(4809476 √5) (x − z)²`, beside `((x + z)/2 − y)/(2√5)` on the plane itself. What would make the weights differ is
      open (`RH.ThesisDirac.step_no_crossing`, `electron_equation`, `mass_both`, `mass_where_hands_meet`, `no_mass_curve`);
-   - on the rung `D = 4s > 2` of the fold ladder the boost share `1 − 1/(2s)` of the Kerr hole passes `½` exactly at `s = 1`, where the anti-de Sitter hole
-     becomes the stable phase and the Polyakov loop's mass squared turns negative (`RH.HalfBoost.threshold_s`);
-   - on the same rungs that mass squared is `2√(4s − 1)(1 − s)`: for `s ≥ ¼` it is largest exactly at `s = ½`, and the confined phase is a well exactly while
-     `s < 1` (`RH.ConfinedPeak.closed_form`, `peak`, `confined_until`);
-   - the pentagon's turn, the pentagram's turn and 11: `|2 + e^{2πi/5}|² = 3 + 2φ`, `|2 + e^{4πi/5}|² = 5 − 2φ`, and the product is 11. Each step is a unit
-     edge and then a diagonal of Penrose's thick or thin rhomb. The icosians of squared length 11, a pentagon step times a pentagram step times a unit, number
-     `120 · 12 · 12 = 17,280`; and the areas of the two rhombs are an eigenvector of the tiling's count rule, so inflation is a stretch by `φ`
-     (`RH.TwinLink.turns_eleven`, `thin_rhomb_144`, `inflated_area`, `RH.SeedShell.norm_eleven_ncard`);
-   - free theories whose charges form a lattice of covolume 1, with `Δ = |x|²/2`: for `c = 4` some charged state has `Δ ≤ 1`, and all have `Δ ≥ 1` exactly for
-     `E₈`; for `c = 12` some has `Δ ≤ 2`, and all have `Δ ≥ 2` exactly for Leech, both up to isometry. The one on `E₈` has `240 σ₃(n)` states at `Δ = n`, and
-     its partition function less 1 has the Mellin transform `π^{−w} Γ(w) · 240 · 2^{−w} ζ(w) ζ(w − 3)` in the inverse temperature, for `Re w > 4`
-     (`RH.HermiteJoin.twin_gap_four`, `twin_extremal_four`, `twin_gap_twelve`, `twin_extremal_twelve`, `e8_spectrum`, `twinZ_e8_mellin_zeta`);
    - the price of a qubit circuit, in the prices of the proof of the Riemann hypothesis: one-qubit gates are free, a two-qubit gate costs at most one
      wire, and `m` disjoint Bell pairs cost exactly `m` wires (`RH.CircuitPrice.price_layer_le`, `price_two_le`, `RH.CircuitPrice.Pairs.price_bells`);
    - OpenAI's and Alpöge's proofs charge the same price: the width of OpenAI's flat tensors is Alpöge's `w844658` (`RH.PictureJoins.width_eq_w844658`);

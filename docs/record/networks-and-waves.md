@@ -318,7 +318,7 @@ Built from the sum over the lattice and continued to the plane. `E(z, s) = φ(s)
 (`RH.WaveSystem.eisCont_functional`). At every `s ∉ {0, ½, 1}`: `−y²(∂ₓ² + ∂ᵧ²)E = s(1 − s)E` (`RH.WaveSystem.TrackC1.lap1_eisCont`), and the constant term of
 `E* = Λ(2s)E` is `Λ(2s) y^s + Λ(2s − 1) y^{1−s}` (`RH.WaveSystem.TrackA.integral_eisStar_eq`). In the cusp the rest is at most `C √y e^{−2πy}`, uniformly in `x`
 and in vertical strips of `s` (`cusp_bound`). The truncated series have the Maass–Selberg kernel as their inner products at every height `T ≥ 1`, for `s`, `t` with
-real part above `½` and positive imaginary part (`RH.WaveSystem.TrackC2.inner_truncEis`), so the Maass–Selberg inequality on the line holds with no hypothesis
+real part above `½` and positive imaginary part (`RH.WaveSystem.TrackC2.inner_truncEis`, `maassSelbergRealisation`), so the Maass–Selberg inequality on the line holds with no hypothesis
 (`ms_line_nonneg`), and the scattering function obeys `|φ(s)| ≤ 1 + (2 Re s − 1)/|Im s|` for `Re s > ½`, `Im s ≠ 0` (`RH.WaveSystem.norm_phi_le`).
 
 `E*` is continuous in `z` and `s` together off `s = 0, 1`, so the equation holds for it at every `s ≠ 0, 1` (`RH.WaveSystem.continuousOn_eisStar_all`,
