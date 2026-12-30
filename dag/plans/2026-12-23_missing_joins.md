@@ -11286,3 +11286,48 @@ terms. Their positivity comes from the operator.
 **What it teaches.** The kick alone fixes how light is split between leaving and coming back, and the split is the cosine that contracts the tree's step at `q`. `α` is the unit of both sides, so it drops out, and the law cannot select it.
 
 **Triviality, and what it does not say.** `law` is `cosh² − sinh² = 1`. The content is `kick_integral`, and that the bend, the anomaly and the step's contraction are parts of one triangle. The integral was compared with the closed form by quadrature at five kicks first. `given` is a mean number, not a chance: that takes the photons' Poisson law, which is not here. "Comes back" is a reading of the anomaly at the kick `η`.
+
+## 370. `#E(𝔽_p) = p + 1` at every prime inert in `ℚ(√−7)`: the tree's supersingularity of `cm7`, through the Tate module, 2026-12-29
+
+Tom: "Prove a_p(E)=0 inert", "Turn the tree's cm7_supersingular into the count #E(F_p) = p + 1 at inert primes".
+`Vendor/Whole/Dec29/KleinCount/Inert.lean`, `RH.KleinCount`, 9 theorems printed in `Axioms.lean`, all within the standard three, no `sorry`;
+`lake build`; in `Vendor.lean`. Not checked by a second reader.
+
+**Read before building.**
+- `RH.OggShtuka.cm7_supersingular` and `noTorsion_of_frobenius_anticomm` (`Dec23/DeuringBridge/CMReductionSeven.lean`), with `frobPt`,
+  `frobPt_some` (`CMReduction.lean`).
+- `WeierstrassCurve.trace_frobenius_tateModule_eq_card_add_one_sub`, `card_torsion_of_isAlgClosed`, and `TateModule.{rep, rep_apply,
+  torsion, free, finite}` (`Vendor/FLT`).
+- `RH.CongruentNumber.card_point_nonsingular` (`Dec25/CongruentNumbers/PointCount.lean`).
+- `RH.KleinCount.{cm7Count, aE, KleinTraceIsThreeE}` (join 366).
+
+**Proved, with no hypothesis beyond "`−7` is not a square mod `p`".**
+- `cm7_exists_anticomm`: the endomorphism `α` built inside `cm7_supersingular`, exported. It is Vélu's 7-isogeny with kernel `⟨Q⟩`,
+  `h(x(Q)) = 0`, followed by the variable change `u² = −7` from the twist back to `E`. It satisfies `π(α P) = −α(π P)`, and
+  `α P = 0 → 7P = 0`. The proof is that theorem's, word for word, except that its last step returns `α`.
+- `trace_eq_zero_of_anticomm`: on a free module of finite rank over a domain of characteristic 0, `S A = −A S` with `A` injective gives
+  `tr S = 0`. Since `det A ≠ 0`, the identities `adj(A) S A = −det(A) S` and `tr(adj(A) S A) = det(A) tr S` force it.
+- `natCard_cm7`: `#E(𝔽_p) = p + 1`.
+  - Work over `𝔽̄_p` with `σ = x ↦ x^p` (Mathlib's `frobeniusAlgEquivOfAlgebraic`), on the 2-adic Tate module, which is free of rank 2.
+  - `σ` and the transported `α` anticommute, because `σ` acts on points as `frobPt`.
+  - `α` is injective there, because a point killed by `α` is 7-torsion and also `2ⁿ`-torsion.
+  - So `tr σ = 0`. The FLT trace theorem says `tr σ = p + 1 − #E(𝔽_p)`.
+- `aE_eq_zero`: `a_p(E) = 0` in join 366's count (`cm7Count_eq_natCard`).
+- `not_isSquare_neg_seven`: `−7` is not a square mod `p` at `p ≡ 3, 5, 6 (mod 7)`. `(−7 | p)` depends only on `p mod 28`
+  (`jacobiSym.mod_right`), and it is `−1` at the six odd residues `3, 5, 13, 17, 19, 27`. Hence `aE_eq_zero_of_mod`.
+- `kleinCount_eq_three_aE_of_six`: at `p ≡ 6 (mod 7)`, where `χ(p) = 1`, `kleinCount p = p + 1 − 3 a_p(E)`, both sides `p + 1`.
+
+**What it teaches.** The supersingularity the tree proved geometrically ("no point of order `p`") becomes a count once it is read on the
+Tate module. The endomorphism that witnessed it reverses Frobenius, so Frobenius and its negative have the same trace, and the trace is 0.
+For `E³`, the formula `#X(𝔽_p) = p + 1 − a_p(E)(1 + χ(p) + χ(p)²)` is now proved at every prime `p ≢ 1 (mod 7)`:
+- at `p ≡ 2, 4`, the factor `1 + χ + χ²` vanishes, and `kleinCount_of_not_one` gives the count;
+- at `p ≡ 3, 5, 6`, `a_p(E) = 0`;
+- at 7, the count is `p + 1`.
+
+What is left of `E³` is `KleinTraceIsThreeE` at `p ≡ 1`, where the three copies count alike and nothing vanishes. At stdout, `#E(𝔽_p) = p + 1`
+at all 56 inert primes below 600, and `a_p(E) ≠ 0` at the split primes `11, 23, 37, 53, 67, 79`.
+
+**Triviality.**
+- `natCard_cm7` holds at every inert prime; it is proved through the Tate module, not by evaluation.
+- Its hypothesis is used: at split primes `a_p(E) ≠ 0`.
+- `trace_eq_zero_of_anticomm` is general linear algebra. `cm7_exists_anticomm` restates what the tree's proof already built.

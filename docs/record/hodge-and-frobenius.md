@@ -427,3 +427,11 @@ Over `ℚ̄` the Jacobian is `E³`, with `E` the curve with CM by `ℤ[(1 + √�
 
 The last case is a named statement (`KleinTraceIsThreeE`), checked by the kernel at 29 and 43. On it, the free action gives
 `a_p(E) ≡ 2 (mod 7)` (`aE_mod_seven`), the congruence of `E`'s 7-isogeny.
+
+**`a_p(E) = 0` at the inert primes, proved.** The tree's proof that `E` is supersingular at the primes inert in `ℚ(√−7)` builds an
+endomorphism `α` with `π α = −α π`: Vélu's 7-isogeny, followed by the twist `u² = −7` back to `E`, using `uᵖ = −u`. Exported
+(`RH.KleinCount.cm7_exists_anticomm`), `α` acts on the 2-adic Tate module, where it anticommutes with Galois Frobenius and is injective,
+because its kernel is 7-torsion. An endomorphism that anticommutes with an injective one has trace 0 (`trace_eq_zero_of_anticomm`), and
+the FLT tree's trace theorem then gives `#E(𝔽_p) = p + 1` (`natCard_cm7`, `aE_eq_zero`). This holds at every `p ≡ 3, 5, 6 (mod 7)`
+(`aE_eq_zero_of_mod`). So `#X(𝔽_p) = p + 1 − a_p(E)(1 + χ(p) + χ(p)²)` is proved at every prime `p ≢ 1 (mod 7)`, and the named statement
+`KleinTraceIsThreeE` at `p ≡ 1` is all that is left.

@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec29.KleinCount.ECubed
+import Vendor.Whole.Dec29.KleinCount.Inert
 
 #print axioms RH.KleinCount.kleinF_one
 #print axioms RH.KleinCount.kleinCount_eq
@@ -24,3 +24,12 @@ import Vendor.Whole.Dec29.KleinCount.ECubed
 #print axioms RH.KleinCount.check_43
 #print axioms RH.KleinCount.kleinCount_formula
 #print axioms RH.KleinCount.aE_mod_seven
+#print axioms RH.KleinCount.cm7_map_frobenius
+#print axioms RH.KleinCount.cm7_exists_anticomm
+#print axioms RH.KleinCount.trace_eq_zero_of_anticomm
+#print axioms RH.KleinCount.natCard_cm7
+#print axioms RH.KleinCount.cm7Count_eq_natCard
+#print axioms RH.KleinCount.aE_eq_zero
+#print axioms RH.KleinCount.not_isSquare_neg_seven
+#print axioms RH.KleinCount.aE_eq_zero_of_mod
+#print axioms RH.KleinCount.kleinCount_eq_three_aE_of_six
