@@ -355,7 +355,7 @@ def main():
             'hubs': {k: {'t': t, 's': s} for k, (t, s) in HUBS.items()}, 'pos': POS, 'links': links,
             'edges': [{'a': a, 'b': b, 'c': c} for (a, b), c in sorted(edges.items(), key=lambda x: -x[1])],
             'total': len(G)}
-    css = open(P('scripts', 'towerview.py'), encoding='utf-8').read()
+    css = open(P('scripts', 'towerbenchview.py'), encoding='utf-8').read()
     css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     out = P('dag', 'viewer', 'overview.html')

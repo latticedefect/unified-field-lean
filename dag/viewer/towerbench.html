@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tower’s workbench</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --photon:#b7791f; --photon-bg:#fff7e3; --matter:#2a78d6; --band:rgba(194,65,12,.10); --edge:#b9bcc3;
+  --hi:#e34948; --mid:#f0efec; --lo:#2a78d6;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --photon:#f2c35b; --photon-bg:#33290f; --matter:#3987e5; --band:rgba(255,155,106,.12); --edge:#4a4f57;
+    --hi:#e66767; --mid:#383835; --lo:#3987e5;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --photon:#f2c35b; --photon-bg:#33290f; --matter:#3987e5; --band:rgba(255,155,106,.12); --edge:#4a4f57;
+  --hi:#e66767; --mid:#383835; --lo:#3987e5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:8px 16px;background:var(--panel);
+  border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0;white-space:nowrap}
+header nav{display:flex;gap:2px} header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative} header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;
+  border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;padding:6px;min-width:200px}
+main{max-width:1180px;margin:0 auto;padding:16px}
+section{margin:22px 0} h2{font-size:18px;margin:0 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.muted{color:var(--muted)} .mono{font-family:var(--mono);font-size:13px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start} .grow{flex:1;min-width:280px}
+button,select{font:13px var(--sans);padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--soft);
+  color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+.kv b{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.note{font-size:13px;color:var(--muted)}
+</style>
+<style id="vnav-css">
+.vnav{position:fixed;z-index:80}
+details.vpages{position:relative;flex:none;margin:0}
+details.vpages>summary{list-style:none;cursor:pointer;font:13px/1.5 var(--sans,system-ui,sans-serif);padding:3px 10px;border:1px solid var(--line,var(--rule,#8886));border-radius:6px;white-space:nowrap;color:var(--ink)}
+.vnav details.vpages>summary{background:var(--bg)}
+details.vpages>summary::-webkit-details-marker{display:none}
+details.vpages>nav{position:absolute;right:0;left:auto;top:calc(100% + 6px);z-index:80;display:block;box-sizing:border-box;width:min(740px,calc(100vw - 16px));max-height:calc(100vh - 70px);
+  overflow:hidden auto;overscroll-behavior:contain;margin:0;padding:8px;column-count:3;column-gap:4px;text-align:left;white-space:normal;
+  background:linear-gradient(var(--panel,transparent),var(--panel,transparent)),var(--bg,#fff);border:1px solid var(--line,var(--rule,#8886));border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.28);pointer-events:auto}
+details.vpages>nav a{display:block;break-inside:avoid;margin:0;padding:5px 9px;border-radius:6px;font:13px/1.35 var(--sans,system-ui,sans-serif);color:var(--ink);white-space:normal;text-decoration:none}
+details.vpages>nav div{margin:0 0 6px}
+details.vpages>nav strong{display:block;break-after:avoid;margin:0;padding:6px 9px 2px;font:600 12px/1.35 var(--sans,system-ui,sans-serif);color:var(--muted,var(--mute))}
+details.vpages>nav a:hover,details.vpages>nav a:focus-visible{background:var(--soft,rgba(128,140,180,.22));text-decoration:none}
+#vnav-top,#vnav-foot{box-sizing:border-box;font:14px/1.5 var(--sans,system-ui,sans-serif);color:var(--ink)}
+#vnav-top{margin:0 0 30px;padding:0 0 14px;border-bottom:1px solid var(--line,var(--rule))}
+#vnav-top p{margin:0;max-width:900px} #vnav-top a,#vnav-foot a{color:var(--accent,var(--c2));text-decoration:none} #vnav-top a:hover,#vnav-foot a:hover{text-decoration:underline}
+#vnav-top .vcrumb{color:var(--muted,var(--mute));font-size:13px;margin:0 0 5px}
+#vnav-top .vk{display:inline-block;margin:0 9px 0 0;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:19px;vertical-align:1px}
+.vk-now{color:#1f6b40;background:#e4f3ea} .vk-picture{color:#2450b8;background:#e8eeff} .vk-record{color:#8a5a0c;background:#fdf1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vk-now{color:#7fd6a3;background:#1b2d22}:root:not([data-theme="light"]) .vk-picture{color:#93b4ff;background:#1c2540}:root:not([data-theme="light"]) .vk-record{color:#f2c35b;background:#33290f}}
+:root[data-theme="dark"] .vk-now{color:#7fd6a3;background:#1b2d22}:root[data-theme="dark"] .vk-picture{color:#93b4ff;background:#1c2540}:root[data-theme="dark"] .vk-record{color:#f2c35b;background:#33290f}
+#vnav-foot{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;margin:34px 0 14px;padding:14px 0 0;border-top:1px solid var(--line,var(--rule))} #vnav-foot span:empty{display:none}
+#vnav-foot small{display:block;font-size:12px;color:var(--muted,var(--mute))} #vnav-foot span:last-child{text-align:right;margin-left:auto}
+@media (max-width:700px){#vnav-top{margin-bottom:22px}details.vpages>nav{width:min(340px,calc(100vw - 16px));column-count:1}details.vpages>nav a{padding:9px 10px;font-size:15px}
+  main table,#stage~* table{display:block;max-width:100%;overflow-x:auto}main :is(div,p,label,section,span,figure){min-width:0;max-width:100%}main .grow,main .card{min-width:0!important}main .grow{flex-basis:100%}main .card{overflow-x:auto}main :is(.ax,.muted,.note,.legend span){white-space:normal;overflow-wrap:anywhere}main :is(.ctl,.controls,.legend,.seg,label){flex-wrap:wrap}main :is(code,.mono,.thm,p,b,a,td,summary){overflow-wrap:anywhere}main select{max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>The tower’s workbench</h1>
+  <nav class="sec"><a href="#lattice">Light on the lattice</a><a href="#level3">The level prime (3)</a><a href="#spectrum">Spectra</a><a href="#up">Up the tower</a><a href="#sources">Sources</a></nav>
+  <details class="vpages"><summary>Pages ▾</summary><nav><div><strong>Start here</strong><a href="overview.html">Overview</a><a href="film.html">The film</a><a href="gallery.html">The gallery</a><a href="notebook.html">Notebook</a><a href="state.html">The state map</a></div><div><strong>Subjects</strong><a href="shtuka.html">The shtuka over ℚ</a><a href="yangmills.html">The Yang–Mills gap</a><a href="roots.html">Quantum gravity: Root I and Root II</a><a href="hartnoll.html">Hartnoll and Yang</a><a href="turok.html">Boyle and Turok</a><a href="hodge.html">Hodge classes</a><a href="tau.html">Ramanujan’s τ</a><a href="bsd.html">Birch and Swinnerton-Dyer</a><a href="density.html">Density functionals</a><a href="strings.html">Strings and M-theory</a><a href="penrose.html">Penrose</a><a href="arkanihamed.html">Arkani-Hamed</a><a href="amplituhedron.html">The amplituhedron</a><a href="hysteresis.html">Hysteresis and condensation</a><a href="collatz.html">The Collatz map</a></div><div><strong>Objects, drawn</strong><a href="physics.html">The hole of a prime</a><a href="kerr.html">The Kerr factor</a><a href="flow.html">Flip, flow, triangles</a><a href="torus.html">Holes, tori and ζ</a><a href="geometry.html">Groups and geometry</a><a href="unfold.html">The doubling, the jitterbug, E₈</a><a href="codes.html">Codes: Hamming, Fano, Golay</a><a href="levels.html">One motion</a><a href="bench.html">The workbench of One motion</a><a href="cusp.html">Light and matter on the networks</a><a href="brandt.html">Which levels map into which</a><a href="tower.html">The tower</a><a href="loops.html">Loops: the determinant and its traces</a><a href="frey3d.html">The Frey curve over Spec ℤ</a></div><div><strong>The Riemann hypothesis in this tree</strong><a href="math.html">The proof as mathematics</a><a href="zeros.html">Zeros and the Weil form</a><a href="graph.html#/live">Statement graph</a><a href="routes.html">Routes to the Riemann hypothesis</a><a href="holes.html">What was open, and what is left</a><a href="step.html">The step, measured</a></div><div><strong>By date</strong><a href="dec29.html">New in Lean: 29 December</a><a href="dec28.html">New in Lean: 27 and 28 December</a><a href="dec25.html">New in Lean: 25 December</a><a href="dec13.html">New in Lean: 13 December</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="results.html">New results: 8 to 17 November</a><a href="orbits.html">Orbits and log 2, log 3, log 5</a></div></nav></details>
+</header>
+<main>
+<div id="vnav-top"><p class="vcrumb"><a href="overview.html">Overview</a> › Objects, drawn</p><p><span class="vk vk-picture">Pictures</span>The instruments of November 2026: light on the lattice, the hole of 4 with the matter of each page on it, and the strands that the step at 3 empties.</p></div>
+<section>
+  <p class="muted" style="margin-top:0">The story that goes with these instruments is <a href="tower.html">The tower</a>. They are kept here as they were built in November 2026.</p>
+  <div class="card">
+    <p style="margin-top:0">A <b>page</b> of the icosian Iwasawa tower is a finite set of lattice classes: the icosian Eichler orders of
+    level 3<sup>n</sup>, the E<sub>8</sub> lattice over ℚ(√5) compressed n times at the prime (3). Each class has a mass. At the probe
+    prime (2), of norm q = 4, every class has <b>q + 1 = 5 neighbours</b>. Those neighbours are the edges drawn below, and the
+    neighbour counts are the Hecke operator T<sub>q</sub>.</p>
+    <p>Light is a field on the classes, a number on each class. One step of travel replaces each value by the average over its 5
+    neighbours, <span class="mono">f ↦ T<sub>q</sub> f / (q + 1)</span>. The <b>photon</b> is the field that is the same on every
+    class: it does not change under a step, because its Hecke value is q + 1, at the touch. Everything else is <b>matter</b>: the
+    part of the field whose mass-weighted sum is zero.</p>
+    <div class="kv"><b>touch</b><span>touch(q + 1) = ½ log q = log 2 = 0.6931</span>
+    <b>photon value</b><span>q + 1 = 2√q · cosh(touch) = 4 · 1.25 = 5 <span class="muted">(RH.HeckeTouch.photon_at_touch)</span></span>
+    <b>matter values</b><span>|λ| ≤ 2√q = 4, at real angles <span class="muted">(Ramanujan's bound: computed on these pages; the Lean statement tower_cusp_below_touch takes it as an assumption)</span></span>
+    <b>decay per step</b><span>‖matter‖ shrinks by at least 2√q/(q + 1) = 1/cosh(touch) = 0.8 <span class="muted">(RH.TowerTouch.tower_contraction)</span></span></div>
+  </div>
+</section>
+
+<section id="lattice">
+  <h2>Light travelling through the lattice</h2>
+  <div class="card">
+    <div class="row" style="align-items:center;margin-bottom:8px">
+      <label>Page <select id="page"></select></label>
+      <button id="play">Play</button><button id="step">Step</button><button id="reset">Reset</button>
+      <label class="muted" style="font-size:13px">speed <input id="speed" type="range" min="250" max="2000" value="900" style="vertical-align:middle;width:90px"></label>
+      <label class="muted" style="font-size:13px">show <select id="nph"><option value="1" selected>1 photon</option><option value="30">30 photons</option><option value="500">500 photons</option><option value="0">the flow of all light</option></select></label>
+      <label class="muted" style="font-size:13px"><input type="checkbox" id="view3d" checked> 3D shells (drag to turn)</label>
+      <span id="tcount" class="mono"></span>
+    </div>
+    <canvas id="lat" style="width:100%;display:block;border-radius:8px;background:var(--bg);cursor:pointer"></canvas>
+    <div class="legend">
+      <span>rings: distance from the source, in neighbour steps</span>
+      <span><i class="sw" style="background:#111"></i>no light yet</span>
+      <span><i class="sw" style="background:var(--photon)"></i>the even glow (the photon level)</span>
+      <span><i class="sw" style="background:#fff3c4;border:1px solid var(--line)"></i>more than even</span>
+      <span><i class="sw" style="background:#d6246e"></i>photon 1 and its trail</span><span><i class="sw" style="background:#0ea5e9"></i>other photons; each hops to one of its 5 neighbours every step (with "the flow": packets of all light, sized by amount)</span>
+      <span>click a class to make it the source</span>
+    </div>
+    <p class="note">Each step, every class splits its light evenly into its 5 neighbours (<span class="mono">p ↦ p T<sub>q</sub>/(q + 1)</span>),
+    so the front moves out one ring per step: the light cone. Paths that meet add their light. Some light also comes back toward the
+    source. After a few steps every class glows evenly, and that even glow is the <b>photon</b>: its Hecke value is q + 1, at the
+    touch, so it never changes. What is left above or below the even glow is <b>matter</b>. It fades by a factor of at most
+    2√q/(q + 1) = 1/cosh(touch) = 0.8 per step (RH.TowerTouch.tower_contraction). The total light is conserved.</p>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin:0 0 6px;font-size:15px">The ergosphere of the probe prime (2), with this page's matter on it</h3>
+    <canvas id="ergo" style="width:100%;display:block;cursor:grab"></canvas>
+    <div class="legend"><span><i class="sw" style="background:#555"></i>horizon r₊ = 2</span>
+    <span><i class="sw" style="background:var(--hi)"></i>outer ergosurface M + √(M² − a² cos²θ); dashed: inner</span>
+    <span><i class="sw" style="background:var(--matter)"></i>a matter frequency λ, as the latitude circle θ = arccos(λ/4) on the outer ergosurface</span>
+    <span><i class="sw" style="background:var(--photon)"></i>r = M = 5/4, where the ergosurfaces close at the photon (imaginary angle i·touch)</span></div>
+    <p class="note">For q = 4 the hole has M = 5/4, a = 1, r₊ = 2, r₋ = ½, touch = log 2. Every matter frequency of the page lies on the outer
+    ergosurface, outside the horizon (RH.ErgoTemp.ergo_outside_iff_ramanujan). The edge values λ = ±4 sit at the poles, where the
+    ergosurface meets the horizon. λ = 0 sits on the equator, where the ergoregion is widest. The photon is not on the real surface at all:
+    it is where the two ergosurfaces close, at the imaginary angle. Drag to turn.</p>
+    <p class="note"><b>The flow on the ergosphere.</b> The light on the lattice splits into the page's eigenmodes. Each matter circle shows
+    how much of the light is in its mode right now: thick and bright means a lot, faint means little. Blue and red are the two signs.
+    Every step multiplies a mode by λ/5. So when you play a pulse, the circles near the equator (λ ≈ 0) go dark almost at once, the
+    circles near the poles (λ ≈ ±4) fade slowest, by 0.8 per step, and those with negative λ flip colour every step. The photon's share
+    never changes. The hole turns about its spin axis to show its spin; the turning is a display, not part of the mathematics.</p>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <div class="card grow">
+      <h3 style="margin:0 0 6px;font-size:15px">The light cone</h3>
+      <canvas id="cone" style="width:100%;display:block"></canvas>
+      <p class="note">Rows are rings around the source, columns are steps. Each cell is the ring's average light against the even glow.
+      The front climbs one ring per step, then every ring settles to the photon level.</p>
+    </div>
+    <div class="card grow">
+      <h3 style="margin:0 0 6px;font-size:15px">Photon and matter</h3>
+      <div class="kv" id="readout"></div>
+      <svg id="decay" viewBox="0 0 420 220" role="img" aria-label="matter part against the bound" style="margin-top:8px"></svg>
+      <div class="legend"><span><i class="sw" style="background:var(--matter)"></i>matter left (mass norm of light minus the even glow)</span>
+      <span><i class="sw" style="background:var(--photon)"></i>the bound 0.8<sup>t</sup></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="level3">
+  <h2>The level prime (3): the step that builds the pages, and Fricke turning it around</h2>
+  <div class="card">
+    <p style="margin-top:0">The pages are built by pressing at the prime 3. The <b>step at 3</b> (U<sub>3</sub>) shifts each class one press
+    along: it replaces each value by the average over the 9 classes one press deeper. It commutes with the step at (2), so it never moves
+    light from one latitude circle to another. Inside a circle it passes light between the <b>copies</b> of one form: a form first seen on
+    page m has n − m + 1 copies on page n. They are drawn below as stacked strands, strand 1 on the ergosurface and strand j the copy pressed
+    j − 1 more times. Each step at 3 moves every strand's light one strand down, intact, and the light on strand 1 falls in: matter has
+    U<sub>3</sub> value 0. So after n − 1 steps at 3, any light is exactly the even glow.</p>
+    <p><b>Fricke</b> (W, the Atkin–Lehner involution at 3<sup>n</sup>) turns every chain of copies upside down. Mirror, step, mirror is the
+    <b>reversed step</b> U<sub>3</sub>*: light moves up its chain and falls off the top. To watch a chain turn over, press ↓ once and
+    then ↕. The step at 3 also turns Fricke-even light into
+    Fricke-odd light and back, which the step at (2) never does. The photon is untouched by all of it: U<sub>3</sub> = 9, W = +1.</p>
+    <div class="row" style="align-items:center;margin-bottom:8px">
+      <label>Page <select id="fpage"></select></label>
+      <label class="muted" style="font-size:13px">start <select id="fstart"><option value="one">light at one class</option><option value="even">a class and its mirror (Fricke-even)</option><option value="odd">a class minus its mirror (Fricke-odd, signed)</option></select></label>
+      <button id="fU">Step at 3 ↓</button><button id="fUt">Reversed step ↑ (Fricke)</button><button id="fW">Mirror W ↕</button>
+      <button id="f2">Step at (2)</button><button id="fplayU">Play ↓</button><button id="fplayUt">Play ↑</button><button id="freset">Reset</button>
+    </div>
+    <div class="row">
+      <div class="grow" style="flex:3"><canvas id="ergo3" style="width:100%;display:block;cursor:grab"></canvas></div>
+      <div class="grow" style="flex:2"><div class="kv" id="fread"></div>
+        <div id="fbar" style="display:flex;height:14px;border-radius:4px;overflow:hidden;margin:10px 0 4px;background:var(--soft)"></div>
+        <div class="legend" style="margin-top:0"><span><i class="sw" style="background:var(--matter)"></i>Fricke-even matter</span><span><i class="sw" style="background:var(--hi)"></i>Fricke-odd matter</span></div>
+        <p class="note" id="fchains"></p></div>
+    </div>
+    <canvas id="lad" style="width:100%;display:block;margin-top:8px"></canvas>
+    <div class="legend"><span>columns: the latitude circles, by their value λ at (2); rows: the strands (copies) of each circle</span>
+      <span>↓ the step at 3 moves light down and strand 1 falls in</span><span>↑ the reversed step moves it up and the top falls off</span>
+      <span>↕ the mirror turns each chain over</span></div>
+    <p class="note">Brightness is each strand's light against the strongest strand now. The hole turns about its spin axis as a display.
+    Computed in your browser from the step at (2), the step at 3 and Fricke on each page, exported by hecke_touch/scratch/fricke_level.py
+    (classes in that script's own order). Checked there: U<sub>3</sub> rows sum to 9, U<sub>3</sub> commutes with the step at (2),
+    W U<sub>3</sub> W = U<sub>3</sub>* exactly, the step at 3 maps each strand only into the one below (to 1e−14) and carries its light there intact (to 1e−15, checked in the
+    browser), and any light is
+    even after n − 1 steps. Quick tests, not in Lean.</p>
+  </div>
+</section>
+
+<section id="spectrum">
+  <h2>What each page's light can do</h2>
+  <div class="card">
+    <svg id="spec" viewBox="0 0 640 250" role="img" aria-label="Hecke values on each page"></svg>
+    <div class="legend"><span><i class="sw" style="background:var(--matter)"></i>matter values, inside [−4, 4]: real angles</span>
+    <span><i class="sw" style="background:var(--photon)"></i>the photon, at 5: the touch</span>
+    <span><i class="sw" style="background:var(--band)"></i>the band between them, empty on every page drawn (computed)</span></div>
+  </div>
+</section>
+
+<section id="up">
+  <h2>Up the tower</h2>
+  <div class="card">
+    <table id="tower"></table>
+    <p class="note">Each page keeps all earlier matter and adds new matter born there. The degeneracy maps carry matter up to the next
+    page (RH.TowerTouch.pullback_massZero). Page 1 is a single class: photon only (RH.E8Touch.one_class_photon_only). At pages 2 and 3
+    the LMFDB's Hilbert modular forms over ℚ(√5) of level (3)<sup>n</sup> give the same matter counts, 1 and 13, as one newform and
+    eleven new plus two carried up (scratch/assign_primes.py).</p>
+  </div>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <div class="card note">
+    <p style="margin-top:0">Lean (intake/raw/plans_2026-11-22/hecke_touch/, standard axioms, no sorry): RH.HeckeTouch.photon_at_touch,
+    cusp_real_angle, cusp_gap_to_touch; RH.TowerTouch.tower_photon_at_touch, tower_contraction, tower_cusp_below_touch, pullback_massZero;
+    RH.ErgoBand.tower_ergoregion_empty; RH.E8Touch.one_class_photon_only. The tower structure is RH.TowerDoors.Tower /
+    IcosianIwasawa.</p>
+    <p>Data, computed and not proved in Lean: the classes, masses and neighbour counts of pages 1–4 and the spectra of pages 1–5,
+    from the record's icosian builder (plans_2026-11-21/hconv/scratch/tower_fill.py, via hecke_touch/scratch/tower_graphs.py). The
+    script checks that every class has 5 neighbours and that the masses balance the counts. The light on this page is computed in
+    your browser from those counts.</p>
+    <p>The level prime panel: the step at 3 and Fricke on pages 1–4 from hecke_touch/scratch/fricke_level.py (the classes as
+    I<sup>×</sup> \ P¹(ℤ[φ]/3<sup>n</sup>), in that script's order; its step at (2) has the same spectrum as the pages above). Quick tests,
+    not in Lean; their notes are in hecke_touch/NOTES.md.</p>
+  </div>
+</section>
+<nav id="vnav-foot" aria-label="Neighbouring pages"><span><small>Before</small><a href="tower.html">The tower</a></span><span><small>Next</small><a href="loops.html">Loops: the determinant and its traces</a></span></nav>
+</main>
+<script>
+const DATA = {"q":4,"probe":"(2)","compression":"(3)","pages":[{"page":1,"level":3,"classes":1,"units":[6],"B":[[5]],"spectrum":[],"mass_ok":true},{"page":2,"level":9,"classes":2,"units":[1,2],"B":[[3,2],[4,1]],"spectrum":[-1.0],"mass_ok":true},{"page":3,"level":27,"classes":14,"units":[1,1,2,1,1,1,1,1,1,1,1,1,1,1],"B":[[1,1,1,1,1,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,1,1,1,1,0,0,0,0,0],[2,0,1,0,0,0,0,0,0,2,0,0,0,0],[1,0,0,0,0,0,0,1,1,0,1,1,0,0],[1,0,0,0,0,0,0,1,1,0,0,0,1,1],[0,1,0,0,0,0,2,0,0,0,0,1,1,0],[0,1,0,0,0,2,0,0,0,0,1,0,0,1],[0,1,0,1,1,0,0,0,1,1,0,0,0,0],[0,1,0,1,1,0,0,1,0,1,0,0,0,0],[0,0,1,0,0,0,0,1,1,2,0,0,0,0],[0,0,0,1,0,0,1,0,0,0,0,2,1,0],[0,0,0,1,0,1,0,0,0,0,2,0,0,1],[0,0,0,0,1,1,0,0,0,0,1,0,0,2],[0,0,0,0,1,0,1,0,0,0,0,1,2,0]],"spectrum":[-3.9999999999999996,-2.8541019662496847,-1.0000000000000009,-1.0000000000000004,-1.0,-0.9999999999999999,-0.9999999999999997,-0.9999999999999987,1.9999999999999996,2.0,2.0000000000000004,2.000000000000001,3.8541019662496856],"mass_ok":true},{"page":4,"level":81,"classes":122,"units":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"B":[[1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,2,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,2,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,0,0,0]],"spectrum":[-4.000000000000018,-4.000000000000014,-3.5743291902175174,-3.574329190217517,-3.5743291902174974,-3.5743291902174934,-3.4494897427831943,-3.449489742783188,-3.449489742783185,-3.4494897427831814,-3.449489742783181,-3.4494897427831726,-2.8541019662496927,-2.8541019662496847,-2.732050807568892,-2.7320508075688847,-2.7320508075688825,-2.7320508075688794,-2.7320508075688776,-2.7320508075688688,-2.3722813232690285,-2.3722813232690187,-2.372281323269018,-2.3722813232690148,-2.3722813232690143,-2.3722813232690125,-2.1653521280029264,-2.165352128002919,-2.1653521280029175,-2.165352128002913,-1.7912878474779246,-1.7912878474779221,-1.791287847477919,-1.7912878474779184,-1.0000000000000036,-1.000000000000002,-1.000000000000002,-1.0000000000000016,-1.0000000000000013,-1.0000000000000013,-1.0000000000000007,-1.0000000000000007,-1.0000000000000004,-1.0000000000000002,-1.0000000000000002,-1.0,-0.9999999999999998,-0.9999999999999998,-0.9999999999999993,-0.9999999999999992,-0.9999999999999991,-0.999999999999999,-0.9999999999999987,-0.9999999999999987,-0.9999999999999981,-0.2797727760321812,-0.27977277603217965,-0.27977277603217887,-0.2797727760321782,-0.12920428618241,-0.12920428618240992,-0.12920428618240903,-0.1292042861824079,0.26794919243112103,0.2679491924311253,0.40897706221458674,0.40897706221458807,0.4089770622145898,0.40897706221458985,0.7320508075688765,0.7320508075688767,0.7320508075688774,0.7320508075688777,0.7320508075688792,0.7320508075688797,1.1292042861824105,1.1292042861824116,1.129204286182416,1.1292042861824165,1.449489742783178,1.4494897427831808,1.4494897427831817,1.4494897427831832,1.4494897427831834,1.4494897427831845,1.9999999999999982,1.9999999999999987,1.999999999999999,1.9999999999999993,1.9999999999999993,1.9999999999999998,2.0,2.0000000000000004,2.0000000000000004,2.000000000000001,2.0000000000000013,2.000000000000002,2.0000000000000027,2.000000000000005,2.445124904035089,2.4451249040350893,2.4451249040350937,2.4451249040351026,2.7912878474779172,2.791287847477919,2.7912878474779266,2.7912878474779346,3.1653521280029198,3.1653521280029215,3.1653521280029238,3.165352128002936,3.3722813232689908,3.372281323269017,3.3722813232690223,3.3722813232690263,3.372281323269033,3.3722813232690405,3.7320508075688776,3.7320508075688834,3.85410196624967,3.8541019662496963],"mass_ok":true}],"page5_spectrum":[-4.000000000000049,-4.000000000000024,-4.000000000000017,-3.9999999999999716,-3.9999999999999685,-3.9877922042992076,-3.98779220429918,-3.9877922042991663,-3.8558758011282412,-3.8558758011282315,-3.855875801128209,-3.855875801128204,-3.8008827406811228,-3.8008827406811037,-3.8008827406810783,-3.8008827406810726,-3.7559531463249494,-3.755953146324908,-3.7559531463249027,-3.7559531463248925,-3.7275536331994426,-3.7275536331994297,-3.7275536331994195,-3.727553633199409,-3.6239279038637826,-3.6239279038637444,-3.623927903863742,-3.6239279038637044,-3.6196716686286337,-3.6196716686286208,-3.6196716686286163,-3.6196716686286092,-3.574329190217547,-3.574329190217526,-3.5743291902175165,-3.5743291902175156,-3.574329190217508,-3.574329190217503,-3.574329190217499,-3.5743291902174947,-3.5568398128315364,-3.556839812831533,-3.5568398128315257,-3.556839812831515,-3.532088886238031,-3.5320888862380087,-3.532088886238002,-3.5320888862379696,-3.5320888862379407,-3.5320888862379336,-3.4768739414310756,-3.476873941431075,-3.4768739414310503,-3.4768739414310383,-3.4494897427832165,-3.4494897427832147,-3.4494897427832147,-3.4494897427832067,-3.4494897427832028,-3.4494897427832028,-3.4494897427832023,-3.449489742783199,-3.449489742783196,-3.4494897427831956,-3.449489742783187,-3.4494897427831868,-3.4494897427831814,-3.4494897427831446,-3.3523337078599758,-3.352333707859962,-3.3523337078599504,-3.3523337078599305,-3.294539632282004,-3.294539632281962,-3.294539632281927,-3.2945396322819205,-3.255550150583454,-3.2555501505834368,-3.255550150583435,-3.228379524032055,-3.2283795240320496,-3.2283795240320425,-3.2283795240320208,-3.226681596905719,-3.226681596905705,-3.226681596905703,-3.2266815969057006,-3.2266815969056997,-3.2266815969056974,-3.2266815969056917,-3.22668159690569,-3.226681596905689,-3.2266815969056672,-3.2014723382192805,-3.2014723382192614,-3.201472338219253,-3.2014723382192423,-3.182839232792362,-3.182839232792361,-3.182839232792352,-3.1828392327923205,-3.1600691807232555,-3.16006918072324,-3.160069180723232,-3.160069180723209,-3.1210924913103884,-3.121092491310384,-3.121092491310366,-3.1210924913103546,-3.0641777724759587,-3.064177772475941,-3.0641777724759054,-3.064177772475905,-3.064177772475904,-3.0641777724758863,-3.0540842153860823,-3.0540842153860646,-3.054084215386038,-3.054084215386028,-3.05199043716617,-3.051990437166166,-3.0519904371661615,-3.0519904371661455,-3.049890698936531,-3.0498906989364873,-3.0498906989364807,-3.049890698936476,-3.047799642909509,-3.0477996429094962,-3.0477996429094856,-3.047799642909472,-3.001522462620675,-3.001522462620668,-3.0015224626206614,-3.0015224626206503,-2.965333016608386,-2.965333016608365,-2.965333016608364,-2.96533301660835,-2.943380912562623,-2.943380912562599,-2.9007842883901356,-2.9007842883901307,-2.9007842883901125,-2.900784288390105,-2.854101966249723,-2.8541019662497127,-2.8541019662496936,-2.8541019662496856,-2.854101966249676,-2.8371668019838543,-2.83716680198385,-2.8371668019838303,-2.837166801983817,-2.7320508075689274,-2.7320508075689203,-2.7320508075689074,-2.732050807568906,-2.732050807568896,-2.7320508075688923,-2.7320508075688914,-2.732050807568891,-2.7320508075688883,-2.7320508075688865,-2.732050807568885,-2.7320508075688843,-2.7320508075688705,-2.7320508075688705,-2.7320508075688617,-2.7320508075688528,-2.695539906524913,-2.695539906524898,-2.6955399065248913,-2.6955399065248864,-2.6499144015201055,-2.649914401520082,-2.649914401520077,-2.6499144015200713,-2.6330232191383556,-2.633023219138348,-2.6330232191383436,-2.6330232191383254,-2.5180035064902175,-2.5180035064902144,-2.5180035064902033,-2.5180035064901976,-2.3960572186715847,-2.3960572186715834,-2.396057218671578,-2.396057218671546,-2.372281323269066,-2.372281323269065,-2.3722813232690463,-2.3722813232690427,-2.372281323269038,-2.372281323269036,-2.372281323269029,-2.372281323269027,-2.372281323269026,-2.372281323269026,-2.3722813232690103,-2.3722813232690023,-2.3472963553339055,-2.3472963553338926,-2.3472963553338895,-2.347296355333883,-2.347296355333854,-2.347296355333848,-2.3055620196907087,-2.305562019690651,-2.3055620196906506,-2.3055620196906403,-2.261802245260005,-2.2618022452599953,-2.261802245259985,-2.2618022452599758,-2.2051067558005615,-2.2051067558005553,-2.2051067558005464,-2.205106755800527,-2.18479253090413,-2.184792530904123,-2.184792530904122,-2.184792530904113,-2.1847925309041005,-2.184792530904098,-2.1847925309040956,-2.1847925309040925,-2.184792530904091,-2.184792530904084,-2.165352128002944,-2.165352128002943,-2.165352128002937,-2.1653521280029326,-2.16535212800293,-2.1653521280029224,-2.16535212800292,-2.1653521280029127,-2.150175426011485,-2.1501754260114816,-2.150175426011467,-2.1501754260114656,-2.1435200521461186,-2.1435200521461177,-2.143520052146105,-2.143520052146101,-2.1054826165263094,-2.1054826165262996,-2.0921604289283975,-2.0921604289283815,-2.0921604289283757,-2.092160428928364,-2.0711470249502604,-2.071147024950258,-2.0711470249502213,-2.0711470249502177,-2.056515813294961,-2.0565158132949555,-2.0565158132949466,-2.0565158132949435,-1.9851674052425374,-1.985167405242536,-1.9851674052425345,-1.9851674052425248,-1.9749249312729882,-1.9749249312729826,-1.9749249312729775,-1.974924931272975,-1.968887206264207,-1.9688872062641891,-1.9688872062641747,-1.9688872062641647,-1.9660218326957866,-1.966021832695773,-1.9660218326957641,-1.9660218326957584,-1.8793852415718517,-1.8793852415718433,-1.8793852415718402,-1.8793852415718393,-1.8793852415718377,-1.879385241571837,-1.8793852415718342,-1.8793852415718282,-1.8793852415718277,-1.8793852415718275,-1.879385241571826,-1.8793852415718255,-1.8793852415718233,-1.8793852415718202,-1.87938524157182,-1.8793852415718197,-1.879385241571819,-1.8793852415718177,-1.8793852415718157,-1.8793852415718122,-1.8042356646627657,-1.8042356646627407,-1.8042356646627404,-1.8042356646627347,-1.7912878474779568,-1.791287847477946,-1.7912878474779408,-1.7912878474779383,-1.7912878474779366,-1.791287847477936,-1.7912878474779248,-1.7912878474779248,-1.7912878474779226,-1.7912878474779061,-1.782469047041414,-1.7824690470414077,-1.7824690470414075,-1.782469047041389,-1.7548258611238385,-1.7548258611238317,-1.7548258611238277,-1.7548258611238112,-1.6801531485159742,-1.6801531485159673,-1.6801531485159653,-1.6801531485159618,-1.6760189513827308,-1.6760189513827304,-1.6760189513827302,-1.6760189513827126,-1.6021943645622578,-1.6021943645622523,-1.6021943645622498,-1.6021943645622305,-1.5470728962803544,-1.5470728962803417,-1.547072896280338,-1.5470728962803255,-1.5272524308637103,-1.5272524308637097,-1.5272524308637074,-1.5272524308636892,-1.4962325833464472,-1.4962325833464412,-1.4962325833464385,-1.496232583346435,-1.431580295595587,-1.4315802955955859,-1.4315802955955856,-1.4315802955955756,-1.4220048476099214,-1.4220048476099165,-1.4220048476099123,-1.4220048476099016,-1.368128098802316,-1.3681280988023072,-1.3681280988023055,-1.3681280988023026,-1.3614687661858333,-1.3614687661858278,-1.293815346968116,-1.2938153469681137,-1.1879225860487201,-1.1879225860487161,-1.1879225860487066,-1.1879225860487044,-1.176322128891791,-1.1763221288917862,-1.1763221288917671,-1.1763221288917665,-1.1706926987232842,-1.1706926987232753,-1.1706926987232693,-1.1706926987232693,-1.0000000000000107,-1.0000000000000093,-1.0000000000000087,-1.000000000000008,-1.0000000000000073,-1.0000000000000064,-1.0000000000000058,-1.0000000000000044,-1.0000000000000036,-1.0000000000000036,-1.0000000000000033,-1.0000000000000033,-1.000000000000003,-1.000000000000003,-1.000000000000003,-1.0000000000000027,-1.0000000000000027,-1.0000000000000027,-1.0000000000000024,-1.0000000000000024,-1.0000000000000024,-1.0000000000000022,-1.000000000000002,-1.000000000000002,-1.0000000000000016,-1.0000000000000013,-1.0000000000000013,-1.0000000000000013,-1.000000000000001,-1.000000000000001,-1.000000000000001,-1.000000000000001,-1.000000000000001,-1.000000000000001,-1.0000000000000009,-1.0000000000000007,-1.0000000000000004,-1.0000000000000002,-1.0,-1.0,-1.0,-1.0,-0.9999999999999999,-0.9999999999999998,-0.9999999999999998,-0.9999999999999998,-0.9999999999999997,-0.9999999999999996,-0.9999999999999996,-0.9999999999999994,-0.9999999999999994,-0.9999999999999993,-0.9999999999999991,-0.9999999999999991,-0.9999999999999991,-0.9999999999999987,-0.9999999999999982,-0.999999999999998,-0.9999999999999977,-0.9999999999999973,-0.9999999999999973,-0.999999999999996,-0.9642101605094604,-0.9642101605094573,-0.9642101605094515,-0.9642101605094489,-0.8608698710438838,-0.8608698710438816,-0.8608698710438785,-0.8608698710438766,-0.8566033811890124,-0.8566033811890075,-0.8566033811890066,-0.8566033811890038,-0.833655037424741,-0.8336550374247352,-0.8336550374247348,-0.8336550374247325,-0.8075329883397265,-0.8075329883397232,-0.8060586381557052,-0.8060586381557011,-0.8060586381556932,-0.8060586381556869,-0.7330255421666535,-0.733025542166645,-0.7330255421666447,-0.7330255421666432,-0.7120813071188642,-0.712081307118863,-0.7120813071188605,-0.7120813071188553,-0.694592710667732,-0.6945927106677301,-0.694592710667726,-0.6945927106677241,-0.694592710667722,-0.6945927106677183,-0.6344358227107021,-0.6344358227107021,-0.6344358227106913,-0.6344358227106907,-0.5320888862379628,-0.5320888862379618,-0.5320888862379608,-0.5320888862379606,-0.5320888862379591,-0.5320888862379591,-0.5320888862379581,-0.5320888862379574,-0.4390699917722858,-0.43906999177228334,-0.4390699917722797,-0.439069991772279,-0.4073561323607612,-0.4073561323607531,-0.40735613236075247,-0.407356132360751,-0.3849456983818862,-0.3849456983818846,-0.38494569838188,-0.3398768866231872,-0.3398768866231855,-0.339876886623184,-0.33987688662318305,-0.324177262090099,-0.32417726209009834,-0.32417726209009745,-0.3241772620900913,-0.2797727760321822,-0.27977277603218187,-0.2797727760321802,-0.2797727760321794,-0.27977277603217926,-0.27977277603217837,-0.27977277603217837,-0.2797727760321774,-0.22551651436071388,-0.22551651436071274,-0.22551651436071227,-0.2255165143607101,-0.1811319003014893,-0.1811319003014875,-0.18113190030148632,-0.18113190030148396,-0.12948580343688917,-0.12948580343688887,-0.12948580343688795,-0.1294858034368873,-0.12920428618241162,-0.12920428618241134,-0.1292042861824108,-0.1292042861824103,-0.1292042861824098,-0.12920428618240967,-0.12920428618240937,-0.12920428618240853,-0.12061475842818623,-0.12061475842818481,-0.12061475842818441,-0.12061475842818441,-0.12061475842818399,-0.12061475842818309,-0.10896653292668326,-0.10896653292668237,-0.10896653292668122,-0.10896653292668099,-0.07187058531355023,-0.07187058531354913,-0.07187058531354708,-0.07187058531354608,-0.05085733629078,-0.050857336290778994,-0.05085733629077872,-0.05085733629077613,-0.022182754615970603,-0.022182754615970603,-0.022182754615969937,-0.02218275461596873,0.017920551939639526,0.01792055193963971,0.017920551939640046,0.01792055193964283,0.053290734526268604,0.05329073452626911,0.05329073452626944,0.05329073452627093,0.11126415759021414,0.11126415759021419,0.11126415759021493,0.1112641575902154,0.13168450981846574,0.1316845098184658,0.13168450981846658,0.131684509818469,0.14393006514476028,0.14393006514476145,0.1439300651447617,0.1439300651447618,0.1527279860663413,0.1527279860663413,0.1527279860663422,0.15272798606634314,0.1686854120450047,0.16868541204500748,0.1686854120450078,0.1686854120450124,0.23623590495556615,0.23623590495556776,0.23623590495556826,0.2362359049555689,0.2679491924311191,0.26794919243112053,0.2679491924311218,0.26794919243112486,0.34729635533385966,0.3472963553338598,0.34729635533386055,0.34729635533386066,0.3472963553338609,0.34729635533386094,0.34729635533386105,0.3472963553338612,0.3472963553338612,0.3472963553338613,0.3472963553338614,0.34729635533386144,0.34729635533386155,0.3472963553338633,0.3472963553338638,0.3472963553338639,0.3472963553338639,0.3472963553338644,0.34729635533386444,0.3472963553338649,0.40237419536554203,0.402374195365545,0.40237419536554575,0.40237419536554675,0.4089770622145849,0.4089770622145882,0.4089770622145882,0.40897706221459024,0.40897706221459124,0.4089770622145914,0.40897706221459157,0.4089770622145923,0.45490409122352643,0.45490409122352704,0.4549040912235284,0.4549040912235349,0.6257894587289323,0.6257894587289334,0.6257894587289343,0.6257894587289404,0.6527036446661374,0.6527036446661384,0.6527036446661397,0.6527036446661424,0.6527036446661424,0.6527036446661448,0.6527036446661475,0.6527036446661487,0.7238645010830576,0.7238645010830661,0.7238645010830675,0.7238645010830707,0.7320508075688744,0.7320508075688748,0.7320508075688755,0.7320508075688757,0.7320508075688776,0.7320508075688786,0.7320508075688787,0.7320508075688791,0.7320508075688794,0.7320508075688796,0.7320508075688801,0.7320508075688809,0.732050807568881,0.7320508075688832,0.7320508075688861,0.7320508075688874,0.759546390167748,0.7595463901677535,0.7595463901677572,0.7595463901677619,0.7723258596576693,0.7723258596576728,0.7723258596576802,0.7723258596576844,0.7911522319610947,0.7911522319610984,0.7911522319611023,0.7911522319611026,0.8325508088914609,0.832550808891461,0.8356404218458495,0.8356404218458537,0.8356404218458563,0.8356404218458593,0.8724651866309998,0.8724651866310094,0.8724651866310098,0.8724651866310139,0.9288089976441402,0.928808997644147,0.9288089976441493,0.9288089976441516,0.9801195599874654,0.980119559987466,0.980119559987476,0.9801195599874782,0.981444651944424,0.981444651944429,0.9814446519444373,0.9814446519444411,0.9848299313338406,0.9848299313338407,0.9848299313338432,0.9848299313338499,1.022463962499069,1.0224639624990766,1.045446061904654,1.0454460619046604,1.0454460619046615,1.0454460619046733,1.06382481590792,1.0638248159079244,1.0638248159079307,1.0638248159079358,1.0782982036309854,1.0782982036309872,1.0782982036309874,1.0782982036309905,1.1292042861824094,1.1292042861824136,1.129204286182415,1.1292042861824152,1.1292042861824196,1.1292042861824234,1.129204286182425,1.129204286182433,1.177063653802664,1.177063653802672,1.1770636538026746,1.1770636538026775,1.19703073770395,1.1970307377039584,1.1970307377039584,1.1970307377039608,1.1994347150637634,1.1994347150637668,1.1994347150637696,1.1994347150637803,1.2234620716692453,1.2234620716692548,1.3807802216462997,1.3807802216463043,1.3807802216463076,1.3807802216463168,1.4250360051053685,1.425036005105375,1.4250360051053763,1.4250360051053779,1.4494897427831748,1.449489742783178,1.4494897427831792,1.449489742783182,1.4494897427831839,1.449489742783184,1.4494897427831843,1.4494897427831848,1.4494897427831934,1.449489742783195,1.4494897427831965,1.449489742783197,1.449489742783206,1.4494897427832165,1.465682771352918,1.4656827713529192,1.4656827713529277,1.465682771352937,1.5320888862379525,1.5320888862379551,1.532088886237956,1.5320888862379571,1.5320888862379585,1.5320888862379598,1.53208888623796,1.53208888623796,1.53208888623796,1.5320888862379602,1.5320888862379607,1.5320888862379618,1.5320888862379634,1.5320888862379636,1.5320888862379662,1.5320888862379665,1.5320888862379678,1.532088886237971,1.5320888862379716,1.532088886237975,1.63597646095403,1.6359764609540348,1.6359764609540453,1.6359764609540481,1.6925031914635145,1.6925031914635218,1.6925031914635271,1.692503191463531,1.6954721689190058,1.6954721689190069,1.695472168919008,1.6954721689190093,1.6997502518698784,1.699750251869887,1.6997502518698877,1.6997502518699041,1.7234612643454583,1.7234612643454674,1.7234612643454688,1.799339030002272,1.7993390300022738,1.7993390300022765,1.7993390300022856,1.8308095647492522,1.830809564749265,1.8308095647492673,1.8308095647492835,1.8753481434072448,1.875348143407252,1.875348143407254,1.875348143407255,1.8875969574272489,1.887596957427254,1.8875969574272646,1.8875969574272702,1.914002211522327,1.9140022115223292,1.9140022115223425,1.9140022115223532,1.9999999999999936,1.9999999999999964,1.9999999999999964,1.999999999999998,1.9999999999999982,1.9999999999999996,2.000000000000001,2.0000000000000013,2.000000000000002,2.000000000000002,2.0000000000000027,2.0000000000000027,2.0000000000000027,2.0000000000000027,2.000000000000003,2.0000000000000036,2.000000000000005,2.0000000000000058,2.0000000000000067,2.0000000000000084,2.0000000000000084,2.00000000000001,2.0000000000000124,2.0000000000000138,2.000000000000015,2.000000000000018,2.000000000000023,2.000000000000027,2.000000000000031,2.0000000000000338,2.0920187781253032,2.09201877812531,2.0920187781253192,2.09201877812532,2.143182738892498,2.1431827388925058,2.143182738892521,2.143182738892541,2.1703124987467297,2.170312498746737,2.1703124987467475,2.17031249874675,2.212990705579435,2.2129907055794407,2.212990705579459,2.2129907055794633,2.249697519266393,2.249697519266395,2.2496975192664213,2.2496975192664252,2.2643309399536844,2.2643309399536977,2.2643309399537324,2.2655785720815578,2.265578572081578,2.2655785720815804,2.2655785720815826,2.275444102101761,2.2754441021017824,2.281571728520986,2.2815717285209964,2.2815717285210098,2.2815717285210257,2.2928760188238266,2.292876018823844,2.292876018823846,2.2928760188238537,2.374448923997203,2.374448923997206,2.3744489239972126,2.3744489239972153,2.3909063020315373,2.390906302031544,2.41147412780977,2.4114741278097753,2.411474127809778,2.411474127809781,2.4114741278097824,2.4114741278097838,2.4114741278097878,2.411474127809788,2.4114741278098117,2.4114741278098197,2.416834013900492,2.416834013900499,2.4168340139005307,2.4168340139005307,2.445124904035073,2.4451249040350995,2.445124904035105,2.44512490403511,2.4451249040351133,2.445124904035119,2.4451249040351377,2.445124904035145,2.4898704466499613,2.4898704466499804,2.489870446649986,2.4898704466499892,2.5686475778694717,2.5686475778694864,2.5686475778694904,2.568647577869496,2.5923190605149657,2.5923190605149737,2.5923190605149804,2.5923190605149924,2.60167913188314,2.6016791318831523,2.60167913188316,2.6016791318831842,2.688605018768984,2.688605018768999,2.6886050187690094,2.688605018769013,2.7392847262508457,2.7392847262508515,2.739284726250858,2.7392847262508675,2.7465682469957264,2.7465682469957313,2.7465682469957375,2.7465682469957513,2.748199621655544,2.748199621655584,2.7481996216555937,2.748199621655604,2.777661045825067,2.7776610458250683,2.77766104582507,2.7776610458250826,2.791287847477909,2.7912878474779195,2.7912878474779204,2.791287847477923,2.791287847477929,2.7912878474779306,2.7912878474779332,2.7912878474779403,2.7912878474779483,2.79128784747796,2.875514810454987,2.875514810454987,2.875514810454991,2.875514810455008,2.879385241571808,2.87938524157182,2.8793852415718217,2.879385241571832,2.879385241571844,2.8793852415718453,2.879385241571848,2.879385241571852,2.9428200577958386,2.94282005779586,2.942820057795874,2.9428200577958843,3.015211297049953,3.015211297049965,3.0152112970499756,3.015211297049977,3.0881962067524706,3.0881962067524857,3.088196206752508,3.08819620675255,3.0889700409834235,3.088970040983425,3.088970040983432,3.0889700409834377,3.113520642954581,3.113520642954594,3.1135206429546174,3.113520642954626,3.1453547154277843,3.1453547154278074,3.1453547154278167,3.1453547154278425,3.165352128002902,3.1653521280029224,3.1653521280029224,3.1653521280029278,3.165352128002935,3.1653521280029406,3.1653521280029455,3.1653521280029953,3.2386240376411255,3.2386240376411304,3.2386240376411526,3.2386240376411712,3.240230771215475,3.2402307712155243,3.2402307712155305,3.2402307712155367,3.2572283071440427,3.2572283071440626,3.2572283071440626,3.2572283071440666,3.2662980541244324,3.2662980541244413,3.266298054124465,3.2662980541244675,3.3013900891817,3.301390089181722,3.3013900891817296,3.301390089181756,3.3526961752680147,3.352696175268015,3.3526961752680164,3.352696175268036,3.3722813232689828,3.3722813232690028,3.3722813232690045,3.3722813232690054,3.372281323269008,3.372281323269022,3.3722813232690263,3.372281323269032,3.3722813232690374,3.3722813232690387,3.372281323269042,3.372281323269089,3.413362761698785,3.413362761698831,3.4133627616988416,3.413362761698852,3.4278357491006815,3.427835749100687,3.4278357491006872,3.4278357491007054,3.438873527579238,3.4388735275792564,3.4388735275792643,3.4388735275792857,3.52891795729435,3.5289179572943863,3.552474610531069,3.552474610531072,3.5764929582968263,3.5764929582968312,3.5764929582968463,3.576492958296863,3.589166063095636,3.5891660630956483,3.5891660630956577,3.5891660630956603,3.6404958489652923,3.640495848965315,3.640495848965338,3.6420195504992487,3.642019550499255,3.642019550499268,3.6420195504992927,3.688879352618339,3.688879352618343,3.688879352618343,3.6888793526183736,3.732050807568882,3.7320508075688834,3.7320508075689114,3.732050807568915,3.758770483143626,3.7587704831436275,3.758770483143645,3.7587704831436555,3.758770483143656,3.7587704831436675,3.8541019662496643,3.854101966249693,3.8541019662497096,3.854101966249726,3.8541019662497544,3.8569212790727194,3.8569212790727385,3.882020544857055,3.882020544857117,3.921511267748807,3.92151126774882,3.9215112677488206,3.9215112677488286,3.9465189916342367,3.9465189916342616]};
+const q = DATA.q, RATE = 2 * Math.sqrt(q) / (q + 1), FLOOR = 1e-12;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const svgNS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p) => { const e = document.createElementNS(svgNS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const hex = h => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)); };
+const lerp = (a, b, s) => a.map((x, k) => Math.round(x + (b[k] - x) * s));
+const rgb = c => 'rgb(' + c.join(',') + ')';
+let P3 = null, yaw = 0.6, pitch = 0.35, drag = null, dragged = false, ph = [], phNext = [], trail = [], pg, m, M, src = 0, dist, depth, pos, rad, p, t, hist, cone, flows, playing = false, phase = 0, last = 0;
+
+// light level g = density / photon level: 0 dark, 1 the even glow, above 1 hotter
+function glow(g) {
+  const dark = [17, 17, 17], ph = hex(css('--photon') || '#b7791f'), hot = [255, 243, 196];
+  if (!(g > 0)) return rgb(dark);
+  if (g <= 1) return rgb(lerp(dark, ph, Math.pow(g, 0.6)));
+  return rgb(lerp(ph, hot, Math.min(1, Math.log(g) / Math.log(30))));
+}
+function bfs(s) {
+  const h = pg.classes, d = Array(h).fill(-1); d[s] = 0; const Q = [s];
+  while (Q.length) { const i = Q.shift(); for (let j = 0; j < h; j++) if ((pg.B[i][j] || pg.B[j][i]) && d[j] < 0) { d[j] = d[i] + 1; Q.push(j); } }
+  return d;
+}
+function layout() {
+  const h = pg.classes; dist = bfs(src); depth = Math.max(...dist);
+  const ang = Array(h).fill(0), rings = [];
+  for (let r = 0; r <= depth; r++) rings.push([...Array(h).keys()].filter(i => dist[i] === r));
+  for (let r = 1; r <= depth; r++) {
+    const key = i => { let x = 0, y = 0; for (let j = 0; j < h; j++) if (dist[j] === r - 1 && (pg.B[i][j] || pg.B[j][i])) { x += Math.cos(ang[j]); y += Math.sin(ang[j]); } return Math.atan2(y, x); };
+    const ks = rings[r].map(i => [i, r === 1 ? 0 : key(i)]).sort((a, b) => a[1] - b[1]);
+    ks.forEach(([i], k) => { ang[i] = 2 * Math.PI * (k + 0.5) / ks.length + (r % 2 ? 0 : Math.PI / ks.length); });
+  }
+  pos = [...Array(h).keys()].map(i => [ang[i], dist[i]]);
+  // ring radii by area: ring r sits at the middle of an annulus whose area is proportional to its number of classes
+  let cum = 0; rad = rings.map(rg => { const r = Math.sqrt((cum + rg.length / 2) / h); cum += rg.length; return r; }); rad[0] = 0;
+  // 3D: ring r on a sphere of radius rad[r], its classes spread by a Fibonacci lattice in the order of their 2D angles
+  P3 = Array(h);
+  rings.forEach((rg, r) => { const ord = rg.slice().sort((a, b) => ang[a] - ang[b]);
+    ord.forEach((i, k) => { if (r === 0) { P3[i] = [0, 0, 0]; return; }
+      const n = ord.length, z = 1 - 2 * (k + 0.5) / n, rho = Math.sqrt(Math.max(0, 1 - z * z)), phi = k * 2.399963;
+      P3[i] = [rad[r] * rho * Math.cos(phi), rad[r] * rho * Math.sin(phi), rad[r] * z]; }); });
+}
+function reset() {
+  m = pg.units.map(u => 1 / u); M = m.reduce((a, b) => a + b, 0);
+  ph = Array(nPh()).fill(src); trail = [src];
+  p = pg.units.map((_, i) => i === src ? 1 : 0); t = 0; phase = 0;
+  { const E = eig(), a0 = modeAmps(E); amp0 = Math.max(0, ...a0.filter((_, k) => Math.abs(E.vals[k] - (q + 1)) > 1e-6).map(Math.abs)); } hist = [matter()]; cone = [ringLight()]; computeFlows();
+  drawAll();
+}
+function dens(i) { return p[i] / m[i]; }
+function matter() { const c = 1 / M; return Math.sqrt(p.reduce((s, x, i) => s + m[i] * (x / m[i] - c) ** 2, 0)); }
+function ringLight() { const c = 1 / M, out = []; for (let r = 0; r <= depth; r++) { let a = 0, b = 0; for (let i = 0; i < pg.classes; i++) if (dist[i] === r) { a += p[i]; b += m[i]; } out.push((a / b) / c); } return out; }
+function nPh() { return +document.getElementById('nph').value; }
+function hop(i) { let r = Math.random() * (q + 1); for (let j = 0; j < pg.classes; j++) { r -= pg.B[i][j]; if (r < 0) return j; } return i; }
+function computeFlows() { phNext = ph.map(hop); flows = []; for (let i = 0; i < pg.classes; i++) if (p[i] > 0) for (let j = 0; j < pg.classes; j++) if (pg.B[i][j]) flows.push([i, j, p[i] * pg.B[i][j] / (q + 1)]); }
+function advance() {
+  const h = pg.classes, np = Array(h).fill(0);
+  for (let i = 0; i < h; i++) for (let j = 0; j < h; j++) np[j] += p[i] * pg.B[i][j] / (q + 1);
+  ph = phNext; if (ph.length) { trail.push(ph[0]); if (trail.length > 25) trail.shift(); }
+  p = np; t++; hist.push(matter()); cone.push(ringLight()); computeFlows();
+}
+function canvasSize(cv, hFrac) { const w = cv.clientWidth, dpr = window.devicePixelRatio || 1, h = Math.round(w * hFrac);
+  if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px'; }
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return [ctx, w, h]; }
+const is3d = () => document.getElementById('view3d').checked;
+function xy(i, W, H) {
+  if (is3d() && P3 && depth) { const [x, y, z] = P3[i], cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, D0 = rad[depth];
+    const R = Math.min(W, H) / 2 - 22, f = 3 / (3 + z2 / D0); return [W / 2 + R * x1 / D0 * f, H / 2 + R * y1 / D0 * f]; }
+  const R = Math.min(W, H) / 2 - 22, rr = depth ? R * rad[pos[i][1]] / rad[depth] : 0; return [W / 2 + rr * Math.cos(pos[i][0]), H / 2 + rr * Math.sin(pos[i][0])]; }
+function drawLattice() {
+  const cv = document.getElementById('lat'), [ctx, W, H] = canvasSize(cv, 0.72);
+  ctx.clearRect(0, 0, W, H);
+  if (pg.classes === 1) { ctx.fillStyle = css('--muted'); ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('One class: all its light is already the even glow, the photon.', W / 2, H / 2 - 40);
+    ctx.beginPath(); ctx.arc(W / 2, H / 2 + 10, 26, 0, 7); ctx.fillStyle = glow(1); ctx.fill(); return; }
+  ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1;
+  const R = Math.min(W, H) / 2 - 22;
+  if (!is3d()) for (let r = 1; r <= depth; r++) { ctx.beginPath(); ctx.arc(W / 2, H / 2, R * rad[r] / rad[depth], 0, 7); ctx.stroke(); }
+  ctx.strokeStyle = css('--edge'); ctx.globalAlpha = pg.classes > 40 ? 0.22 : 0.5;
+  for (let i = 0; i < pg.classes; i++) for (let j = i + 1; j < pg.classes; j++) if (pg.B[i][j] || pg.B[j][i]) {
+    const a = xy(i, W, H), b = xy(j, W, H); ctx.lineWidth = Math.min(3, 0.6 * Math.max(pg.B[i][j], pg.B[j][i])); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  if (nPh() > 0) {
+    const ease2 = phase * phase * (3 - 2 * phase);
+    if (trail.length > 1) { for (let k = 1; k < trail.length; k++) { const A = xy(trail[k - 1], W, H), B = xy(trail[k], W, H);
+      ctx.strokeStyle = 'rgba(214,36,110,' + (0.15 + 0.85 * k / trail.length) + ')'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); } }
+    ph.forEach((i, k) => { const j = phNext[k], A = xy(i, W, H), B = xy(j, W, H); let x, y;
+      if (i === j) { const th = 2 * Math.PI * ease2; x = A[0] + 9 * Math.cos(th) - 9; y = A[1] + 9 * Math.sin(th); }
+      else { x = A[0] + (B[0] - A[0]) * ease2; y = A[1] + (B[1] - A[1]) * ease2; }
+      ctx.beginPath(); ctx.arc(x, y, k === 0 ? 6 : (ph.length > 100 ? 2 : 3.5), 0, 7); ctx.fillStyle = k === 0 ? '#d6246e' : 'rgba(14,165,233,0.85)'; ctx.fill();
+      if (k === 0) { ctx.lineWidth = 2; ctx.strokeStyle = '#ffffff'; ctx.stroke(); } });
+  }
+  // packets in flight
+  const fmax = Math.max(1e-300, ...flows.map(f => f[2])), ease = phase * phase * (3 - 2 * phase);
+  if (nPh() === 0) for (const [i, j, a] of flows) {
+    const s = Math.sqrt(a / fmax); if (s < 0.03) continue;
+    const A = xy(i, W, H), B = xy(j, W, H); let x, y;
+    if (i === j) { const th = 2 * Math.PI * ease; x = A[0] + 9 * Math.cos(th) - 9; y = A[1] + 9 * Math.sin(th); }
+    else { x = A[0] + (B[0] - A[0]) * ease; y = A[1] + (B[1] - A[1]) * ease; }
+    ctx.beginPath(); ctx.arc(x, y, 2 + 5 * s, 0, 7); ctx.fillStyle = '#ffcf5a'; ctx.globalAlpha = 0.45 + 0.55 * s; ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  const c = 1 / M, rmax = pg.classes > 40 ? 6.5 : 12, mmax = Math.max(...m);
+  for (let i = 0; i < pg.classes; i++) {
+    const [x, y] = xy(i, W, H), r = Math.max(3.5, rmax * Math.sqrt(m[i] / mmax)), g = dens(i) / c;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = glow(g); ctx.fill();
+    ctx.lineWidth = i === src ? 2.5 : 0.8; ctx.strokeStyle = i === src ? css('--accent') : css('--line'); ctx.stroke();
+  }
+}
+function drawCone() {
+  const cv = document.getElementById('cone'), [ctx, W, H] = canvasSize(cv, 0.55), T = Math.max(16, cone.length);
+  ctx.clearRect(0, 0, W, H); if (pg.classes === 1) return;
+  const L = 52, B = 22, cw = (W - L - 6) / T, ch = (H - B - 6) / (depth + 1);
+  ctx.font = '11px sans-serif'; ctx.fillStyle = css('--muted'); ctx.textAlign = 'right';
+  for (let r = 0; r <= depth; r++) ctx.fillText('ring ' + r, L - 4, 6 + ch * (r + 0.65));
+  ctx.textAlign = 'center'; for (let s = 0; s < T; s += Math.ceil(T / 8)) ctx.fillText(s, L + cw * (s + 0.5), H - 6);
+  cone.forEach((row, s) => row.forEach((g, r) => { ctx.fillStyle = glow(g); ctx.fillRect(L + cw * s + 0.5, 6 + ch * r + 0.5, cw - 1, ch - 1); }));
+}
+function readout() {
+  const n = hist[hist.length - 1], fl = n <= FLOOR * hist[0], ratio = t > 0 && !fl ? n / hist[hist.length - 2] : NaN;
+  const lit = p.filter((x, i) => x / m[i] > 0.01 / M).length, tot = p.reduce((a, b) => a + b, 0);
+  document.getElementById('tcount').textContent = 'step ' + t;
+  document.getElementById('readout').innerHTML =
+    '<b>classes lit</b><span class="mono">' + lit + ' of ' + pg.classes + '</span>' +
+    '<b>total light</b><span class="mono">' + tot.toFixed(12) + ' (conserved)</span>' +
+    (ph.length ? '<b>photon 1</b><span class="mono">class ' + (ph[0] + 1) + ', ring ' + dist[ph[0]] + '</span>' : '') +
+    '<b>matter left</b><span class="mono">' + (hist[0] ? (n / hist[0]).toExponential(2) + ' of the start' : 'none: one class') + '</span>' +
+    '<b>this step</b><span class="mono">' + (fl ? 'at floating-point precision' : isNaN(ratio) ? '—' : '× ' + ratio.toFixed(4) + '  (bound × ' + RATE.toFixed(4) + ')') + '</span>';
+}
+function drawDecay() {
+  const g = document.getElementById('decay'); g.innerHTML = '';
+  const W = 420, H = 220, L = 44, R = 8, T = 8, Bm = 26, n = Math.max(20, hist.length - 1);
+  el('rect', {x: L, y: T, width: W - L - R, height: H - T - Bm, fill: 'none', stroke: css('--line')}, g);
+  if (!hist[0]) return;
+  const vals = hist.map(v => v / hist[0]).filter(v => v > FLOOR), lo = Math.min(n * Math.log10(RATE), ...vals.map(Math.log10)) - 0.3, hi = 0.15;
+  const X = s => L + (W - L - R) * s / n, Y = v => T + (H - T - Bm) * (hi - v) / (hi - lo);
+  for (let e = Math.ceil(lo); e <= 0; e++) { el('line', {x1: L, x2: W - R, y1: Y(e), y2: Y(e), stroke: css('--grid')}, g);
+    const tx = el('text', {x: L - 4, y: Y(e) + 4, 'text-anchor': 'end', fill: css('--muted'), 'font-size': 10}, g); tx.textContent = '1e' + e; }
+  el('polyline', {points: [0, n].map(s => X(s) + ',' + Y(s * Math.log10(RATE))).join(' '), fill: 'none', stroke: css('--photon'), 'stroke-width': 2, 'stroke-dasharray': '5 4'}, g);
+  el('polyline', {points: hist.map((v, s) => v / hist[0] > FLOOR ? X(s) + ',' + Y(Math.log10(v / hist[0])) : '').join(' '), fill: 'none', stroke: css('--matter'), 'stroke-width': 2}, g);
+  const tx = el('text', {x: (L + W) / 2, y: H - 6, 'text-anchor': 'middle', fill: css('--muted'), 'font-size': 11}, g); tx.textContent = 'step';
+}
+let eyaw = 0.5, epitch = 0.35, edrag = null, amp0 = 0; const EIG = {};
+// eigenmodes of the Hecke operator, symmetric for the masses: S = diag(sqrt m) B diag(1/sqrt m), by Jacobi rotations
+function eig() {
+  if (EIG[pg.page]) return EIG[pg.page];
+  const n = pg.classes, sm = pg.units.map(u => Math.sqrt(1 / u)), A = pg.B.map((row, i) => row.map((b, j) => sm[i] * b / sm[j]));
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const v = (A[i][j] + A[j][i]) / 2; A[i][j] = A[j][i] = v; }
+  const V = A.map((_, i) => A.map((_, j) => (i === j ? 1 : 0)));
+  for (let sweep = 0; sweep < 60; sweep++) {
+    let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += A[i][j] * A[i][j]; if (off < 1e-22) break;
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) { const apq = A[a][b]; if (Math.abs(apq) < 1e-15) continue;
+      const th = (A[b][b] - A[a][a]) / (2 * apq), tt = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(tt * tt + 1), s2 = tt * c;
+      for (let r = 0; r < n; r++) { const arp = A[r][a], arq = A[r][b]; A[r][a] = c * arp - s2 * arq; A[r][b] = s2 * arp + c * arq; }
+      for (let r = 0; r < n; r++) { const apr = A[a][r], aqr = A[b][r]; A[a][r] = c * apr - s2 * aqr; A[b][r] = s2 * apr + c * aqr; }
+      for (let r = 0; r < n; r++) { const vrp = V[r][a], vrq = V[r][b]; V[r][a] = c * vrp - s2 * vrq; V[r][b] = s2 * vrp + c * vrq; } } }
+  return EIG[pg.page] = {vals: A.map((r, i) => r[i]), V, sm};
+}
+// the light's amplitude in each mode: u = sqrt(m) * density, amplitude_k = v_k . u
+function modeAmps(E) { const n = pg.classes, u = p.map((x, i) => E.sm[i] * x / m[i]); return E.vals.map((_, k) => { let a = 0; for (let i = 0; i < n; i++) a += E.V[i][k] * u[i]; return a; }); }
+function drawErgo() {
+  const cv = document.getElementById('ergo'), [ctx, W, H] = canvasSize(cv, 0.6), Mh = 5 / 4, ah = 1, S = (Math.min(W, H) / 2 - 14) / (2 * Mh);
+  ctx.clearRect(0, 0, W, H);
+  const cyw = Math.cos(eyaw), syw = Math.sin(eyaw), cp = Math.cos(epitch), sp = Math.sin(epitch);
+  const P = (r, th, ph) => { const x = r * Math.sin(th) * Math.cos(ph), y = r * Math.sin(th) * Math.sin(ph), z = r * Math.cos(th);
+    const x1 = x * cyw + y * syw, y1 = -x * syw + y * cyw, zz = z * cp - y1 * sp; return [W / 2 + S * x1, H / 2 - S * zz]; };
+  const rOut = th => Mh + Math.sqrt(Math.max(0, Mh * Mh - ah * ah * Math.cos(th) ** 2)), rIn = th => Mh - Math.sqrt(Math.max(0, Mh * Mh - ah * ah * Math.cos(th) ** 2));
+  const surf = (rf, color, dash, width) => { ctx.strokeStyle = color; ctx.setLineDash(dash); ctx.lineWidth = width;
+    for (let k = 0; k < 12; k++) { const ph = k * Math.PI / 6; ctx.beginPath(); for (let j = 0; j <= 60; j++) { const th = j * Math.PI / 60, q2 = P(rf(th), th, ph); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
+    for (let j = 1; j < 6; j++) { const th = j * Math.PI / 6; ctx.beginPath(); for (let k = 0; k <= 72; k++) { const q2 = P(rf(th), th, k * Math.PI / 36); k ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
+    ctx.setLineDash([]); };
+  ctx.globalAlpha = 0.35; surf(() => 2, '#555', [], 1); surf(() => Mh, css('--photon'), [4, 4], 1); surf(rIn, css('--hi'), [3, 3], 1);
+  ctx.globalAlpha = 0.6; surf(rOut, css('--hi'), [], 1.2); ctx.globalAlpha = 1;
+  const E = eig(), lam = pg.spectrum, f = phase * phase * (3 - 2 * phase);
+  const amp = modeAmps(E).map((a, k) => a * (1 - f + f * E.vals[k] / (q + 1)));
+  const matter = E.vals.map((l, k) => Math.abs(l - (q + 1)) < 1e-6 ? 0 : Math.abs(amp[k])), cur = Math.max(1e-300, ...matter);
+  E.vals.forEach((l, k) => { if (Math.abs(l - (q + 1)) < 1e-6) return;
+    const w = Math.min(1, matter[k] / cur), th = Math.acos(Math.max(-1, Math.min(1, l / 4)));
+    ctx.strokeStyle = amp[k] >= 0 ? css('--matter') : css('--hi'); ctx.lineWidth = 0.4 + 3.6 * Math.sqrt(w); ctx.globalAlpha = 0.08 + 0.92 * Math.sqrt(w);
+    ctx.beginPath(); for (let j = 0; j <= 72; j++) { const q2 = P(rOut(th), th, j * Math.PI / 36); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); });
+  ctx.globalAlpha = 1; ctx.fillStyle = css('--muted'); ctx.font = '12px sans-serif';
+  ctx.fillText('page ' + pg.page + ', step ' + (t + f).toFixed(1) + ': brightness = each mode against the strongest now; matter left ' + (amp0 > 0 ? (cur / amp0).toExponential(1) : '0') + ' of the start', 10, H - 8);
+  const top = P(2.6, 0, 0); ctx.fillText('spin axis', top[0] + 4, Math.max(12, top[1]));
+}
+function drawAll() { drawLattice(); drawCone(); readout(); drawDecay(); drawErgo(); }
+(() => { const cv = document.getElementById('ergo');
+  cv.addEventListener('pointerdown', ev => { edrag = [ev.clientX, ev.clientY]; });
+  window.addEventListener('pointermove', ev => { if (!edrag) return; eyaw += (ev.clientX - edrag[0]) * 0.01; epitch = Math.max(-1.4, Math.min(1.4, epitch + (ev.clientY - edrag[1]) * 0.01)); edrag = [ev.clientX, ev.clientY]; drawErgo(); });
+  window.addEventListener('pointerup', () => { edrag = null; });
+  // the hole turns about its spin axis (a display of its spin a = 1; faster while light flows)
+  setInterval(() => { if (edrag) return; eyaw += playing ? 0.03 : 0.008; if (!playing) drawErgo(); }, 40); })();
+let timer = null;
+function tick() {
+  if (!playing) return;
+  const now = performance.now(), dt = Math.min(1000, now - (last || now)); last = now;
+  phase += dt / +document.getElementById('speed').value; if (is3d()) yaw += 0.003 * dt / 30;
+  if (phase >= 1) { phase = 0; advance(); drawCone(); readout(); drawDecay();
+    if (t >= 40 || hist[hist.length - 1] <= FLOOR * hist[0]) { setPlay(false); } }
+  drawLattice(); drawErgo();
+}
+function setPlay(v) {
+  playing = v; document.getElementById('play').textContent = v ? 'Pause' : 'Play';
+  if (timer) { clearInterval(timer); timer = null; }
+  if (v) { last = 0; timer = setInterval(tick, 30); }
+}
+function setPage(k) { pg = DATA.pages[k]; src = 0; setPlay(false); layout(); reset(); }
+const latcv = document.getElementById('lat');
+latcv.addEventListener('pointerdown', ev => { drag = [ev.clientX, ev.clientY]; dragged = false; });
+window.addEventListener('pointermove', ev => { if (!drag || !is3d()) return; const dx = ev.clientX - drag[0], dy = ev.clientY - drag[1];
+  if (Math.abs(dx) + Math.abs(dy) > 2) dragged = true; yaw += dx * 0.01; pitch = Math.max(-1.4, Math.min(1.4, pitch + dy * 0.01)); drag = [ev.clientX, ev.clientY]; drawLattice(); });
+window.addEventListener('pointerup', () => { drag = null; });
+document.getElementById('view3d').addEventListener('change', drawLattice);
+latcv.addEventListener('click', ev => {
+  if (dragged) { dragged = false; return; }
+  if (pg.classes === 1) return; const cv = ev.currentTarget, rect = cv.getBoundingClientRect(), W = rect.width, H = rect.height;
+  let best = -1, bd = 1e9; for (let i = 0; i < pg.classes; i++) { const [x, y] = xy(i, W, H), d = Math.hypot(x - (ev.clientX - rect.left), y - (ev.clientY - rect.top)); if (d < bd) { bd = d; best = i; } }
+  if (bd < 24) { src = best; setPlay(false); layout(); reset(); }
+});
+const sel = document.getElementById('page');
+DATA.pages.forEach((pp, k) => { const o = document.createElement('option'); o.value = k; o.textContent = pp.page + ' (' + pp.classes + ' class' + (pp.classes > 1 ? 'es' : '') + ')'; sel.appendChild(o); });
+sel.value = 3; sel.addEventListener('change', () => setPage(+sel.value));
+document.getElementById('nph').addEventListener('change', () => { setPlay(false); reset(); });
+document.getElementById('play').onclick = () => setPlay(!playing);
+document.getElementById('step').onclick = () => { setPlay(false); if (hist[hist.length - 1] > FLOOR * hist[0]) advance(); phase = 0; drawAll(); };
+document.getElementById('reset').onclick = () => { setPlay(false); reset(); };
+window.addEventListener('resize', drawAll);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawAll(); drawSpec(); });
+
+function drawSpec() {
+  const g = document.getElementById('spec'); g.innerHTML = '';
+  const specs = DATA.pages.map(pp => [pp.page, pp.spectrum]).concat([[5, DATA.page5_spectrum]]);
+  const W = 640, L = 70, R = 20, rowH = 40, X = v => L + (W - L - R) * (v + 5.5) / 11;
+  el('rect', {x: X(4), y: 4, width: X(5) - X(4), height: rowH * specs.length, fill: css('--band')}, g);
+  [-4, 0, 4, 5].forEach(v => { el('line', {x1: X(v), x2: X(v), y1: 4, y2: 4 + rowH * specs.length, stroke: css('--grid')}, g);
+    const tx = el('text', {x: X(v), y: 18 + rowH * specs.length, 'text-anchor': 'middle', fill: css('--muted'), 'font-size': 11}, g); tx.textContent = v; });
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  specs.forEach(([n, xs], r) => {
+    const y = 4 + rowH * r + rowH / 2;
+    const tl = el('text', {x: 6, y: y + 4, fill: css('--ink'), 'font-size': 12}, g); tl.textContent = 'page ' + n;
+    xs.forEach(v => el('circle', {cx: X(v), cy: y + (rnd() - 0.5) * 14, r: xs.length > 200 ? 1.4 : 3, fill: css('--matter'), 'fill-opacity': 0.75}, g));
+    el('circle', {cx: X(5), cy: y, r: 5, fill: css('--photon')}, g);
+  });
+}
+function drawTower() {
+  const rows = [['page', 'level', 'classes', 'matter values', 'photon']];
+  DATA.pages.forEach(pp => rows.push([pp.page, '3^' + pp.page + ' = ' + pp.level, pp.classes, pp.spectrum.length, 1]));
+  rows.push([5, '3^5 = 243', DATA.page5_spectrum.length + 1, DATA.page5_spectrum.length, 1]);
+  document.getElementById('tower').innerHTML = rows.map((r, i) => '<tr>' + r.map(x => i ? '<td>' + x + '</td>' : '<th>' + x + '</th>').join('') + '</tr>').join('');
+}
+// ---- the level prime (3): U_3, its Fricke reversal, and the copies as strands ----
+const FR = [{"page":1,"level":3,"classes":1,"units":[6],"W":[0],"U3":[{"0":9}],"B":[{"0":5}]},{"page":2,"level":9,"classes":2,"units":[1,2],"W":[0,1],"U3":[{"0":6,"1":3},{"0":6,"1":3}],"B":[{"0":3,"1":2},{"0":4,"1":1}]},{"page":3,"level":27,"classes":14,"units":[1,1,1,1,1,1,1,1,1,1,1,1,2,1],"W":[0,9,3,2,4,5,13,7,10,1,8,11,12,6],"U3":[{"0":1,"3":1,"4":1,"5":1,"8":1,"9":1,"10":1,"11":1,"13":1},{"0":1,"3":1,"4":1,"5":1,"8":1,"9":1,"10":1,"11":1,"13":1},{"0":1,"3":1,"4":1,"5":1,"8":1,"9":1,"10":1,"11":1,"13":1},{"1":2,"2":2,"6":2,"7":2,"12":1},{"0":1,"3":1,"4":1,"5":1,"8":1,"9":1,"10":1,"11":1,"13":1},{"0":1,"3":1,"4":1,"5":1,"8":1,"9":1,"10":1,"11":1,"13":1},{"0":1,"3":1,"4":1,"5":1,"8":1,"9":1,"10":1,"11":1,"13":1},{"1":2,"2":2,"6":2,"7":2,"12":1},{"0":1,"3":1,"4":1,"5":1,"8":1,"9":1,"10":1,"11":1,"13":1},{"1":2,"2":2,"6":2,"7":2,"12":1},{"0":1,"3":1,"4":1,"5":1,"8":1,"9":1,"10":1,"11":1,"13":1},{"0":1,"3":1,"4":1,"5":1,"8":1,"9":1,"10":1,"11":1,"13":1},{"1":2,"2":2,"6":2,"7":2,"12":1},{"1":2,"2":2,"6":2,"7":2,"12":1}],"B":[{"0":1,"5":1,"7":1,"11":1,"12":1},{"2":1,"9":2,"10":1,"11":1},{"1":1,"3":2,"5":1,"8":1},{"2":2,"5":1,"9":1,"10":1},{"4":2,"6":1,"12":1,"13":1},{"0":1,"2":1,"3":1,"6":1,"13":1},{"4":1,"5":1,"7":1,"11":1,"13":1},{"0":1,"6":1,"8":1,"10":1,"13":1},{"2":1,"7":1,"9":1,"10":2},{"1":2,"3":1,"8":1,"11":1},{"1":1,"3":1,"7":1,"8":2},{"0":1,"1":1,"6":1,"9":1,"13":1},{"0":2,"4":2,"12":1},{"4":1,"5":1,"6":1,"7":1,"11":1}]},{"page":4,"level":81,"classes":122,"units":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"W":[0,1,9,116,4,110,94,91,8,2,34,22,20,36,101,106,98,73,83,32,12,87,11,67,52,88,54,81,60,29,72,31,19,35,10,33,13,39,100,37,63,41,71,43,56,109,46,115,62,96,120,112,24,90,26,70,44,59,113,57,28,108,48,40,84,75,66,23,69,68,55,42,30,17,74,65,111,77,99,92,82,27,80,18,64,95,86,21,25,103,53,7,79,114,6,85,49,97,16,78,38,14,102,89,104,117,15,107,61,45,5,76,51,58,93,47,3,105,118,121,50,119],"U3":[{"0":1,"10":1,"12":1,"25":1,"44":1,"50":1,"58":1,"94":1,"108":1},{"22":1,"23":1,"41":1,"42":1,"55":1,"56":1,"69":1,"78":1,"111":1},{"3":1,"9":1,"18":1,"27":1,"37":1,"47":1,"66":1,"76":1,"88":1},{"90":1,"91":1,"95":1,"100":1,"102":1,"105":1,"107":1,"109":1,"112":1},{"2":1,"14":1,"26":1,"34":1,"46":1,"52":1,"89":1,"99":1,"121":1},{"2":1,"14":1,"26":1,"34":1,"46":1,"52":1,"89":1,"99":1,"121":1},{"0":1,"10":1,"12":1,"25":1,"44":1,"50":1,"58":1,"94":1,"108":1},{"6":1,"15":1,"16":1,"30":1,"54":1,"60":1,"68":1,"116":1,"118":1},{"7":1,"8":1,"31":1,"32":1,"35":1,"49":1,"53":1,"63":1,"84":1},{"4":1,"28":1,"48":1,"61":1,"70":1,"81":1,"92":1,"103":1,"110":1},{"4":1,"28":1,"48":1,"61":1,"70":1,"81":1,"92":1,"103":1,"110":1},{"1":1,"17":1,"19":1,"21":1,"36":1,"38":1,"40":1,"45":1,"77":1},{"5":1,"11":1,"20":1,"29":1,"39":1,"59":1,"80":1,"98":1,"119":1},{"22":1,"23":1,"41":1,"42":1,"55":1,"56":1,"69":1,"78":1,"111":1},{"62":1,"71":1,"82":1,"93":1,"97":1,"101":1,"106":1,"113":1,"115":1},{"62":1,"71":1,"82":1,"93":1,"97":1,"101":1,"106":1,"113":1,"115":1},{"5":1,"11":1,"20":1,"29":1,"39":1,"59":1,"80":1,"98":1,"119":1},{"64":2,"73":2,"75":2,"85":2,"104":1},{"13":1,"33":1,"51":1,"65":1,"74":1,"86":1,"87":1,"96":1,"117":1},{"7":1,"8":1,"31":1,"32":1,"35":1,"49":1,"53":1,"63":1,"84":1},{"0":1,"10":1,"12":1,"25":1,"44":1,"50":1,"58":1,"94":1,"108":1},{"24":1,"43":1,"57":1,"67":1,"72":1,"79":1,"83":1,"114":1,"120":1},{"5":1,"11":1,"20":1,"29":1,"39":1,"59":1,"80":1,"98":1,"119":1},{"13":1,"33":1,"51":1,"65":1,"74":1,"86":1,"87":1,"96":1,"117":1},{"4":1,"28":1,"48":1,"61":1,"70":1,"81":1,"92":1,"103":1,"110":1},{"3":1,"9":1,"18":1,"27":1,"37":1,"47":1,"66":1,"76":1,"88":1},{"90":1,"91":1,"95":1,"100":1,"102":1,"105":1,"107":1,"109":1,"112":1},{"2":1,"14":1,"26":1,"34":1,"46":1,"52":1,"89":1,"99":1,"121":1},{"90":1,"91":1,"95":1,"100":1,"102":1,"105":1,"107":1,"109":1,"112":1},{"5":1,"11":1,"20":1,"29":1,"39":1,"59":1,"80":1,"98":1,"119":1},{"13":1,"33":1,"51":1,"65":1,"74":1,"86":1,"87":1,"96":1,"117":1},{"7":1,"8":1,"31":1,"32":1,"35":1,"49":1,"53":1,"63":1,"84":1},{"22":1,"23":1,"41":1,"42":1,"55":1,"56":1,"69":1,"78":1,"111":1},{"7":1,"8":1,"31":1,"32":1,"35":1,"49":1,"53":1,"63":1,"84":1},{"0":1,"10":1,"12":1,"25":1,"44":1,"50":1,"58":1,"94":1,"108":1},{"24":1,"43":1,"57":1,"67":1,"72":1,"79":1,"83":1,"114":1,"120":1},{"24":1,"43":1,"57":1,"67":1,"72":1,"79":1,"83":1,"114":1,"120":1},{"5":1,"11":1,"20":1,"29":1,"39":1,"59":1,"80":1,"98":1,"119":1},{"6":1,"15":1,"16":1,"30":1,"54":1,"60":1,"68":1,"116":1,"118":1},{"3":1,"9":1,"18":1,"27":1,"37":1,"47":1,"66":1,"76":1,"88":1},{"7":1,"8":1,"31":1,"32":1,"35":1,"49":1,"53":1,"63":1,"84":1},{"1":1,"17":1,"19":1,"21":1,"36":1,"38":1,"40":1,"45":1,"77":1},{"62":1,"71":1,"82":1,"93":1,"97":1,"101":1,"106":1,"113":1,"115":1},{"13":1,"33":1,"51":1,"65":1,"74":1,"86":1,"87":1,"96":1,"117":1},{"1":1,"17":1,"19":1,"21":1,"36":1,"38":1,"40":1,"45":1,"77":1},{"6":1,"15":1,"16":1,"30":1,"54":1,"60":1,"68":1,"116":1,"118":1},{"4":1,"28":1,"48":1,"61":1,"70":1,"81":1,"92":1,"103":1,"110":1},{"62":1,"71":1,"82":1,"93":1,"97":1,"101":1,"106":1,"113":1,"115":1},{"62":1,"71":1,"82":1,"93":1,"97":1,"101":1,"106":1,"113":1,"115":1},{"24":1,"43":1,"57":1,"67":1,"72":1,"79":1,"83":1,"114":1,"120":1},{"13":1,"33":1,"51":1,"65":1,"74":1,"86":1,"87":1,"96":1,"117":1},{"6":1,"15":1,"16":1,"30":1,"54":1,"60":1,"68":1,"116":1,"118":1},{"13":1,"33":1,"51":1,"65":1,"74":1,"86":1,"87":1,"96":1,"117":1},{"6":1,"15":1,"16":1,"30":1,"54":1,"60":1,"68":1,"116":1,"118":1},{"4":1,"28":1,"48":1,"61":1,"70":1,"81":1,"92":1,"103":1,"110":1},{"2":1,"14":1,"26":1,"34":1,"46":1,"52":1,"89":1,"99":1,"121":1},{"0":1,"10":1,"12":1,"25":1,"44":1,"50":1,"58":1,"94":1,"108":1},{"5":1,"11":1,"20":1,"29":1,"39":1,"59":1,"80":1,"98":1,"119":1},{"62":1,"71":1,"82":1,"93":1,"97":1,"101":1,"106":1,"113":1,"115":1},{"13":1,"33":1,"51":1,"65":1,"74":1,"86":1,"87":1,"96":1,"117":1},{"2":1,"14":1,"26":1,"34":1,"46":1,"52":1,"89":1,"99":1,"121":1},{"0":1,"10":1,"12":1,"25":1,"44":1,"50":1,"58":1,"94":1,"108":1},{"2":1,"14":1,"26":1,"34":1,"46":1,"52":1,"89":1,"99":1,"121":1},{"22":1,"23":1,"41":1,"42":1,"55":1,"56":1,"69":1,"78":1,"111":1},{"7":1,"8":1,"31":1,"32":1,"35":1,"49":1,"53":1,"63":1,"84":1},{"64":2,"73":2,"75":2,"85":2,"104":1},{"3":1,"9":1,"18":1,"27":1,"37":1,"47":1,"66":1,"76":1,"88":1},{"1":1,"17":1,"19":1,"21":1,"36":1,"38":1,"40":1,"45":1,"77":1},{"1":1,"17":1,"19":1,"21":1,"36":1,"38":1,"40":1,"45":1,"77":1},{"90":1,"91":1,"95":1,"100":1,"102":1,"105":1,"107":1,"109":1,"112":1},{"1":1,"17":1,"19":1,"21":1,"36":1,"38":1,"40":1,"45":1,"77":1},{"1":1,"17":1,"19":1,"21":1,"36":1,"38":1,"40":1,"45":1,"77":1},{"90":1,"91":1,"95":1,"100":1,"102":1,"105":1,"107":1,"109":1,"112":1},{"22":1,"23":1,"41":1,"42":1,"55":1,"56":1,"69":1,"78":1,"111":1},{"24":1,"43":1,"57":1,"67":1,"72":1,"79":1,"83":1,"114":1,"120":1},{"24":1,"43":1,"57":1,"67":1,"72":1,"79":1,"83":1,"114":1,"120":1},{"1":1,"17":1,"19":1,"21":1,"36":1,"38":1,"40":1,"45":1,"77":1},{"22":1,"23":1,"41":1,"42":1,"55":1,"56":1,"69":1,"78":1,"111":1},{"4":1,"28":1,"48":1,"61":1,"70":1,"81":1,"92":1,"103":1,"110":1},{"2":1,"14":1,"26":1,"34":1,"46":1,"52":1,"89":1,"99":1,"121":1},{"62":1,"71":1,"82":1,"93":1,"97":1,"101":1,"106":1,"113":1,"115":1},{"3":1,"9":1,"18":1,"27":1,"37":1,"47":1,"66":1,"76":1,"88":1},{"5":1,"11":1,"20":1,"29":1,"39":1,"59":1,"80":1,"98":1,"119":1},{"3":1,"9":1,"18":1,"27":1,"37":1,"47":1,"66":1,"76":1,"88":1},{"64":2,"73":2,"75":2,"85":2,"104":1},{"6":1,"15":1,"16":1,"30":1,"54":1,"60":1,"68":1,"116":1,"118":1},{"24":1,"43":1,"57":1,"67":1,"72":1,"79":1,"83":1,"114":1,"120":1},{"22":1,"23":1,"41":1,"42":1,"55":1,"56":1,"69":1,"78":1,"111":1},{"0":1,"10":1,"12":1,"25":1,"44":1,"50":1,"58":1,"94":1,"108":1},{"2":1,"14":1,"26":1,"34":1,"46":1,"52":1,"89":1,"99":1,"121":1},{"7":1,"8":1,"31":1,"32":1,"35":1,"49":1,"53":1,"63":1,"84":1},{"7":1,"8":1,"31":1,"32":1,"35":1,"49":1,"53":1,"63":1,"84":1},{"13":1,"33":1,"51":1,"65":1,"74":1,"86":1,"87":1,"96":1,"117":1},{"13":1,"33":1,"51":1,"65":1,"74":1,"86":1,"87":1,"96":1,"117":1},{"90":1,"91":1,"95":1,"100":1,"102":1,"105":1,"107":1,"109":1,"112":1},{"64":2,"73":2,"75":2,"85":2,"104":1},{"7":1,"8":1,"31":1,"32":1,"35":1,"49":1,"53":1,"63":1,"84":1},{"62":1,"71":1,"82":1,"93":1,"97":1,"101":1,"106":1,"113":1,"115":1},{"90":1,"91":1,"95":1,"100":1,"102":1,"105":1,"107":1,"109":1,"112":1},{"1":1,"17":1,"19":1,"21":1,"36":1,"38":1,"40":1,"45":1,"77":1},{"22":1,"23":1,"41":1,"42":1,"55":1,"56":1,"69":1,"78":1,"111":1},{"4":1,"28":1,"48":1,"61":1,"70":1,"81":1,"92":1,"103":1,"110":1},{"6":1,"15":1,"16":1,"30":1,"54":1,"60":1,"68":1,"116":1,"118":1},{"4":1,"28":1,"48":1,"61":1,"70":1,"81":1,"92":1,"103":1,"110":1},{"64":2,"73":2,"75":2,"85":2,"104":1},{"24":1,"43":1,"57":1,"67":1,"72":1,"79":1,"83":1,"114":1,"120":1},{"90":1,"91":1,"95":1,"100":1,"102":1,"105":1,"107":1,"109":1,"112":1},{"6":1,"15":1,"16":1,"30":1,"54":1,"60":1,"68":1,"116":1,"118":1},{"2":1,"14":1,"26":1,"34":1,"46":1,"52":1,"89":1,"99":1,"121":1},{"22":1,"23":1,"41":1,"42":1,"55":1,"56":1,"69":1,"78":1,"111":1},{"5":1,"11":1,"20":1,"29":1,"39":1,"59":1,"80":1,"98":1,"119":1},{"3":1,"9":1,"18":1,"27":1,"37":1,"47":1,"66":1,"76":1,"88":1},{"24":1,"43":1,"57":1,"67":1,"72":1,"79":1,"83":1,"114":1,"120":1},{"0":1,"10":1,"12":1,"25":1,"44":1,"50":1,"58":1,"94":1,"108":1},{"62":1,"71":1,"82":1,"93":1,"97":1,"101":1,"106":1,"113":1,"115":1},{"3":1,"9":1,"18":1,"27":1,"37":1,"47":1,"66":1,"76":1,"88":1},{"3":1,"9":1,"18":1,"27":1,"37":1,"47":1,"66":1,"76":1,"88":1},{"6":1,"15":1,"16":1,"30":1,"54":1,"60":1,"68":1,"116":1,"118":1},{"90":1,"91":1,"95":1,"100":1,"102":1,"105":1,"107":1,"109":1,"112":1},{"4":1,"28":1,"48":1,"61":1,"70":1,"81":1,"92":1,"103":1,"110":1},{"0":1,"10":1,"12":1,"25":1,"44":1,"50":1,"58":1,"94":1,"108":1},{"5":1,"11":1,"20":1,"29":1,"39":1,"59":1,"80":1,"98":1,"119":1}],"B":[{"0":1,"47":1,"64":1,"84":1,"115":1},{"55":1,"70":1,"76":1,"86":1,"111":1},{"7":1,"61":1,"69":1,"70":1,"87":1},{"22":1,"40":1,"58":1,"102":1,"116":1},{"19":1,"24":1,"32":1,"46":1,"52":1},{"54":1,"59":1,"64":1,"109":1,"119":1},{"20":1,"66":1,"84":1,"91":1,"97":1},{"2":1,"16":1,"48":1,"91":1,"94":1},{"10":1,"28":1,"34":1,"60":1,"107":1},{"21":1,"55":1,"68":1,"91":1,"108":1},{"8":1,"62":1,"75":1,"76":1,"108":1},{"59":1,"73":1,"100":1,"116":1,"119":1},{"37":1,"53":1,"82":1,"94":1,"104":1},{"36":1,"62":1,"67":1,"83":1,"99":1},{"28":1,"53":1,"56":1,"74":1,"92":1},{"35":1,"59":1,"88":1,"106":1,"107":1},{"7":1,"37":1,"82":1,"95":1,"98":1},{"22":1,"37":1,"56":1,"61":1,"65":1},{"36":1,"42":1,"44":1,"60":1,"112":1},{"4":1,"51":1,"69":1,"78":1,"88":1},{"6":1,"39":1,"80":1,"90":1,"104":1},{"9":1,"23":1,"42":1,"87":1,"92":1},{"3":1,"17":1,"38":1,"57":1,"121":1},{"21":1,"36":1,"47":1,"67":1,"89":1},{"4":1,"33":1,"41":1,"62":1,"86":1},{"32":1,"44":1,"85":1,"88":1,"106":1},{"31":1,"42":1,"81":1,"110":1,"117":1},{"50":1,"54":1,"77":1,"78":1,"90":1},{"8":1,"14":1,"38":1,"83":1,"121":1},{"29":2,"85":1,"95":1,"118":1},{"49":1,"62":1,"76":1,"80":1,"112":1},{"26":1,"54":1,"61":1,"102":1,"108":1},{"4":1,"25":1,"68":1,"99":1,"112":1},{"24":1,"38":1,"89":1,"106":1,"120":1},{"8":1,"48":1,"61":1,"65":1,"111":1},{"15":1,"50":1,"52":1,"100":1,"103":1},{"13":1,"18":1,"23":1,"48":1,"78":1},{"12":1,"16":1,"17":1,"69":1,"107":1},{"22":1,"28":1,"33":1,"47":1,"111":1},{"20":1,"68":1,"73":1,"98":1,"107":1},{"3":1,"55":1,"56":1,"103":1,"117":1},{"24":1,"52":1,"66":1,"77":2},{"18":1,"21":1,"26":1,"45":1,"120":1},{"55":1,"70":1,"74":2,"97":1},{"18":1,"25":1,"63":1,"73":1,"101":1},{"42":1,"66":1,"69":1,"96":1,"110":1},{"4":1,"49":1,"55":1,"70":1,"96":1},{"0":1,"23":1,"38":1,"105":1,"118":1},{"7":1,"34":1,"36":1,"52":1,"72":1},{"30":1,"46":1,"58":1,"92":1,"109":1},{"27":1,"35":1,"58":1,"71":1,"75":1},{"19":1,"72":1,"83":1,"97":1,"121":1},{"4":1,"35":1,"41":1,"48":1,"86":1},{"12":1,"14":1,"81":1,"90":1,"118":1},{"5":1,"27":1,"31":1,"71":1,"105":1},{"1":1,"9":1,"40":1,"43":1,"46":1},{"14":1,"17":1,"40":1,"83":1,"88":1},{"22":1,"65":1,"106":1,"110":1,"117":1},{"3":1,"49":1,"50":1,"85":1,"113":1},{"5":1,"11":1,"15":1,"75":1,"105":1},{"8":1,"18":1,"100":1,"101":1,"119":1},{"2":1,"17":1,"31":1,"34":1,"114":1},{"10":1,"13":1,"24":1,"30":1,"91":1},{"44":1,"70":1,"89":1,"105":1,"116":1},{"0":1,"5":1,"85":1,"94":1,"119":1},{"17":1,"34":1,"57":1,"82":1,"120":1},{"6":1,"41":1,"45":1,"94":1,"109":1},{"13":1,"23":1,"87":1,"103":1,"115":1},{"9":1,"32":1,"39":1,"93":1,"109":1},{"2":1,"19":1,"37":1,"45":1,"114":1},{"1":1,"2":1,"43":1,"46":1,"63":1},{"50":1,"54":1,"83":1,"87":1,"109":1},{"48":1,"51":1,"82":1,"96":1,"111":1},{"11":1,"39":1,"44":1,"75":1,"108":1},{"14":1,"43":2,"77":1,"101":1},{"10":1,"50":1,"59":1,"73":1,"80":1},{"1":1,"10":1,"30":1,"100":1,"111":1},{"27":1,"41":2,"74":1,"81":1},{"19":1,"27":1,"36":1,"79":1,"99":1},{"78":1,"87":1,"92":1,"96":1,"101":1},{"20":1,"30":1,"75":1,"98":1,"102":1},{"26":1,"53":1,"77":1,"99":1,"120":1},{"12":1,"16":1,"65":1,"72":1,"102":1},{"13":1,"28":1,"51":1,"56":1,"71":1},{"0":1,"6":1,"95":1,"110":1,"121":1},{"25":1,"29":1,"58":1,"64":1,"98":1},{"1":1,"24":1,"52":1,"93":1,"114":1},{"2":1,"21":1,"67":1,"71":1,"79":1},{"15":1,"19":1,"25":1,"56":1,"95":1},{"23":1,"33":1,"63":1,"103":2},{"20":1,"27":1,"53":1,"101":1,"118":1},{"6":1,"7":1,"9":1,"62":1,"98":1},{"14":1,"21":1,"49":1,"79":1,"99":1},{"68":1,"86":1,"105":1,"108":1,"114":1},{"7":1,"12":1,"64":1,"66":1,"97":1},{"16":1,"29":1,"84":1,"88":1,"113":1},{"45":1,"46":1,"72":1,"79":1,"113":1},{"6":1,"43":1,"51":1,"94":1,"112":1},{"16":1,"39":1,"80":1,"85":1,"91":1},{"13":1,"32":1,"78":1,"81":1,"92":1},{"11":1,"35":1,"60":1,"76":1,"115":1},{"44":1,"60":1,"74":1,"79":1,"90":1},{"3":1,"31":1,"80":1,"82":1,"116":1},{"35":1,"40":1,"67":1,"89":2},{"12":2,"20":2,"104":1},{"47":1,"54":1,"59":1,"63":1,"93":1},{"15":1,"25":1,"33":1,"57":1,"107":1},{"8":1,"15":1,"37":1,"39":1,"106":1},{"9":1,"10":1,"31":1,"73":1,"93":1},{"5":1,"49":1,"66":1,"68":1,"71":1},{"26":1,"45":1,"57":1,"84":1,"121":1},{"1":1,"34":1,"38":1,"72":1,"76":1},{"18":1,"30":1,"32":1,"97":1,"119":1},{"58":1,"95":1,"96":1,"116":1,"120":1},{"61":1,"69":1,"86":1,"93":1,"117":1},{"0":1,"67":1,"100":1,"117":1,"118":1},{"3":1,"11":1,"63":1,"102":1,"113":1},{"26":1,"40":1,"57":1,"114":1,"115":1},{"29":1,"47":1,"53":1,"90":1,"115":1},{"5":1,"11":1,"60":1,"64":1,"112":1},{"33":1,"42":1,"65":1,"81":1,"113":1},{"22":1,"28":1,"51":1,"84":1,"110":1}]}];
+let F = null, fu = null, fuPrev = null, fph = 1, fdir = 0, fsteps = [], fn0 = 0, fyaw = 0.9, fpitch = 0.35, fdrag = null, flast = 0;
+const fz = d => Array.from({length: d}, () => Array(d).fill(0)), feye = d => fz(d).map((r, i) => r.map((_, j) => (i === j ? 1 : 0)));
+const fmul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0))), ftr = A => A[0].map((_, j) => A.map(r => r[j]));
+function jac(A0) {
+  const n = A0.length, A = A0.map(r => r.slice()), V = feye(n);
+  for (let sweep = 0; sweep < 80; sweep++) {
+    let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += A[i][j] * A[i][j]; if (off < 1e-26) break;
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) { const apq = A[a][b]; if (Math.abs(apq) < 1e-16) continue;
+      const th = (A[b][b] - A[a][a]) / (2 * apq), tt = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(tt * tt + 1), s2 = tt * c;
+      for (let r = 0; r < n; r++) { const x = A[r][a], y = A[r][b]; A[r][a] = c * x - s2 * y; A[r][b] = s2 * x + c * y; }
+      for (let r = 0; r < n; r++) { const x = A[a][r], y = A[b][r]; A[a][r] = c * x - s2 * y; A[b][r] = s2 * x + c * y; }
+      for (let r = 0; r < n; r++) { const x = V[r][a], y = V[r][b]; V[r][a] = c * x - s2 * y; V[r][b] = s2 * x + c * y; } } }
+  return {vals: A.map((r, i) => r[i]), V};
+}
+function fSetup(k) {
+  const pf = FR[k], h = pf.classes, dense = rows => rows.map(r => { const a = Array(h).fill(0); for (const j in r) a[+j] = r[j]; return a; });
+  const B = dense(pf.B), U = dense(pf.U3), sm = pf.units.map(u => Math.sqrt(1 / u));
+  const S = B.map((r, i) => r.map((b, j) => sm[i] * b / sm[j])); for (let i = 0; i < h; i++) for (let j = i + 1; j < h; j++) { const v = (S[i][j] + S[j][i]) / 2; S[i][j] = S[j][i] = v; }
+  const Us = U.map((r, i) => r.map((b, j) => sm[i] * b / sm[j]));
+  const E = jac(S), ord = E.vals.map((_, i) => i).sort((a, b) => E.vals[a] - E.vals[b]), groups = [];
+  for (const i of ord) { const g = groups[groups.length - 1]; if (g && Math.abs(E.vals[i] - g.lam) < 1e-6) g.idx.push(i); else groups.push({lam: E.vals[i], idx: [i]}); }
+  for (const g of groups) {
+    const d = g.idx.length; g.V = g.idx.map(i => E.V.map(r => r[i])); g.photon = Math.abs(g.lam - (q + 1)) < 1e-6;
+    const UV = g.V.map(vb => Us.map(r => r.reduce((s, x, j) => s + x * vb[j], 0)));
+    g.N = g.V.map(va => UV.map(w => va.reduce((s, x, i) => s + x * w[i], 0)));
+    g.layers = [];
+    if (g.photon) { g.layers = [feye(d)]; continue; }
+    let Pprev = fz(d), Nj = feye(d);
+    for (let j = 1; j <= d; j++) {
+      Nj = fmul(Nj, g.N); const J = jac(fmul(ftr(Nj), Nj)), mx = Math.max(1, ...J.vals), P = fz(d);
+      J.vals.forEach((v, c) => { if (v < 1e-9 * mx) for (let a = 0; a < d; a++) for (let b = 0; b < d; b++) P[a][b] += J.V[a][c] * J.V[b][c]; });
+      g.layers.push(P.map((r, a) => r.map((x, b) => x - Pprev[a][b]))); Pprev = P;
+      if (P.reduce((s, r, a) => s + r[a], 0) > d - 0.5) break;
+    }
+  }
+  F = {page: pf.page, h, sm, S, Us, W: pf.W, groups, dmax: Math.max(1, ...groups.filter(g => !g.photon).map(g => g.layers.length))};
+  const chains = {}; groups.filter(g => !g.photon).forEach(g => { const dims = g.layers.map(Q => Math.round(Q.reduce((s, r, a) => s + r[a], 0)));
+    dims.forEach((dj, j) => { const exact = dj - (dims[j + 1] || 0); if (exact > 0 && j > 0) (chains[j + 1] = chains[j + 1] || []).push(g.lam.toFixed(3) + (exact > 1 ? ' ×' + exact : '')); }); });
+  const nNew = groups.filter(g => !g.photon).reduce((s, g) => { const dims = g.layers.map(Q => Math.round(Q.reduce((t2, r, a) => t2 + r[a], 0))); return s + dims[0] - (dims[1] || 0); }, 0);
+  document.getElementById('fchains').innerHTML = 'Page ' + F.page + ': ' + (Object.keys(chains).length ? Object.keys(chains).sort().reverse().map(L => 'chains of ' + L + ' copies at λ = ' + chains[L].join(', ') + ' (forms from page ' + (F.page - L + 1) + ')').join('; ') + '; ' : '') + nNew + ' matter mode' + (nNew === 1 ? '' : 's') + ' born on this page (one copy each).';
+}
+const fUs = u => F.Us.map(r => r.reduce((s, x, j) => s + x * u[j], 0) / 9);
+const fUt = u => { const o = Array(F.h).fill(0); for (let i = 0; i < F.h; i++) for (let j = 0; j < F.h; j++) if (F.Us[i][j]) o[j] += F.Us[i][j] * u[i]; return o.map(x => x / 9); };
+const fWm = u => u.map((_, i) => u[F.W[i]]);
+const f2s = u => F.S.map(r => r.reduce((s, x, j) => s + x * u[j], 0) / (q + 1));
+function fEnergy(u) { return F.groups.map(g => { const x = g.V.map(v => v.reduce((s, a, i) => s + a * u[i], 0));
+  return g.layers.map(Q => { let s = 0; for (let a = 0; a < x.length; a++) for (let b = 0; b < x.length; b++) s += x[a] * Q[a][b] * x[b]; return Math.max(0, s); }); }); }
+const fMatter = en => en.reduce((s, e, gi) => F.groups[gi].photon ? s : s + e.reduce((a, b) => a + b, 0), 0);
+function fStart() {
+  const mode = document.getElementById('fstart').value, c = F.W.findIndex((w, i) => w !== i), c0 = Math.max(0, c), u = Array(F.h).fill(0);
+  const put = (i, a) => { u[i] += a / F.sm[i]; };
+  if (mode === 'one' || c < 0) put(c0, 1); else if (mode === 'even') { put(c0, 0.5); put(F.W[c0], 0.5); } else { put(c0, 0.5); put(F.W[c0], -0.5); }
+  fu = u; fuPrev = u; fph = 1; fsteps = []; fdir = 0; fn0 = fMatter(fEnergy(u)); fRead(); fDraw();
+}
+function fAct(kind) { fuPrev = fu; fu = kind === 'U' ? fUs(fu) : kind === 'Ut' ? fUt(fu) : kind === 'W' ? fWm(fu) : f2s(fu); fph = 0; fsteps.push(kind); fRead(); }
+function fRead() {
+  const en = fEnergy(fu), mat = fMatter(en), ev = fu.map((x, i) => (x + fu[F.W[i]]) / 2), od = fu.map((x, i) => (x - fu[F.W[i]]) / 2);
+  const ph = en[F.groups.findIndex(g => g.photon)][0], evm = Math.max(0, ev.reduce((s, x) => s + x * x, 0) - ph), odm = od.reduce((s, x) => s + x * x, 0);
+  const a = fWm(fUs(fWm(fu))), b = fUt(fu), diff = Math.max(...a.map((x, i) => Math.abs(x - b[i]))) / Math.max(1e-300, ...b.map(Math.abs));
+  const name = {U: '↓3', Ut: '↑3', W: 'W', T2: '(2)'};
+  document.getElementById('fread').innerHTML =
+    '<b>moves so far</b><span class="mono">' + (fsteps.length ? fsteps.map(k => name[k]).join(' ') : 'none') + '</span>' +
+    '<b>matter left</b><span class="mono">' + (fn0 > 0 ? (mat / fn0 < 1e-24 ? '0 (exactly even)' : Math.sqrt(mat / fn0).toExponential(2) + ' of the start') : 'none') + '</span>' +
+    '<b>Fricke-odd share</b><span class="mono">' + (mat > 1e-24 * Math.max(fn0, 1e-300) ? (100 * odm / (evm + odm)).toFixed(1) + '% of the matter' : '—') + '</span>' +
+    '<b>W·↓3·W vs ↑3</b><span class="mono">differ by ' + diff.toExponential(1) + ' on this light</span>';
+  const tot = evm + odm, bar = document.getElementById('fbar');
+  bar.innerHTML = tot > 1e-24 * Math.max(fn0, 1e-300) ? '<div style="width:' + (100 * evm / tot) + '%;background:var(--matter)"></div><div style="width:' + (100 * odm / tot) + '%;background:var(--hi)"></div>' : '';
+}
+function fDraw() {
+  const s = fph * fph * (3 - 2 * fph), u = fu.map((x, i) => (1 - s) * fuPrev[i] + s * x), en = fEnergy(u);
+  let emax = 1e-300; en.forEach((e, gi) => { if (!F.groups[gi].photon) e.forEach(x => { if (x > emax) emax = x; }); });
+  const lit = fMatter(en) > 1e-24 * Math.max(fn0, 1e-300);
+  // the ergosphere with each circle's copies stacked outward
+  { const cv = document.getElementById('ergo3'), [ctx, W, H] = canvasSize(cv, 0.72), Mh = 5 / 4, ah = 1, S = (Math.min(W, H) / 2 - 16) / 3.1;
+    ctx.clearRect(0, 0, W, H);
+    const cyw = Math.cos(fyaw), syw = Math.sin(fyaw), cp = Math.cos(fpitch), sp = Math.sin(fpitch);
+    const P = (r, th, phh) => { const x = r * Math.sin(th) * Math.cos(phh), y = r * Math.sin(th) * Math.sin(phh), z = r * Math.cos(th);
+      const x1 = x * cyw + y * syw, y1 = -x * syw + y * cyw, zz = z * cp - y1 * sp; return [W / 2 + S * x1, H / 2 - S * zz]; };
+    const rOut = th => Mh + Math.sqrt(Math.max(0, Mh * Mh - ah * ah * Math.cos(th) ** 2));
+    const ring = (rf, th) => { ctx.beginPath(); for (let k = 0; k <= 72; k++) { const q2 = P(rf, th, k * Math.PI / 36); k ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); };
+    ctx.globalAlpha = 0.3; ctx.strokeStyle = '#555'; ctx.lineWidth = 1;
+    for (let k = 0; k < 12; k++) { const phh = k * Math.PI / 6; ctx.beginPath(); for (let j = 0; j <= 60; j++) { const th = j * Math.PI / 60, q2 = P(2, th, phh); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
+    ctx.strokeStyle = css('--hi'); ctx.globalAlpha = 0.45;
+    for (let k = 0; k < 12; k++) { const phh = k * Math.PI / 6; ctx.beginPath(); for (let j = 0; j <= 60; j++) { const th = j * Math.PI / 60, q2 = P(rOut(th), th, phh); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
+    F.groups.forEach((g, gi) => { if (g.photon) return; const th = Math.acos(Math.max(-1, Math.min(1, g.lam / 4)));
+      g.layers.forEach((_, j) => { const rr = rOut(th) * (1 + 0.11 * j), w = Math.sqrt(en[gi][j] / emax);
+        ctx.setLineDash([2, 3]); ctx.globalAlpha = 0.18; ctx.lineWidth = 0.6; ctx.strokeStyle = css('--muted'); ring(rr, th); ctx.setLineDash([]);
+        if (lit && w > 0.02) { ctx.globalAlpha = 0.1 + 0.9 * w; ctx.lineWidth = 0.5 + 3.5 * w; ctx.strokeStyle = css('--matter'); ring(rr, th); } }); });
+    ctx.globalAlpha = 1; ctx.fillStyle = css('--muted'); ctx.font = '12px sans-serif';
+    ctx.fillText('page ' + F.page + ' at (2): strand j = the copy pressed j − 1 more times at 3, stacked outward', 10, H - 8);
+    const top = P(3, 0, 0); ctx.fillText('spin axis', top[0] + 4, Math.max(12, top[1])); }
+  // the ladder: circles by lambda, strands by row
+  { const cv = document.getElementById('lad'), [ctx, W, H] = canvasSize(cv, 0.26), L = 70, R = 10, T = 8, Bm = 22, rows = F.dmax;
+    ctx.clearRect(0, 0, W, H); const X = v => L + (W - L - R) * (v + 4.3) / 8.6, rh = (H - T - Bm) / rows, cw = Math.max(4, (W - L - R) / 110);
+    ctx.font = '11px sans-serif'; ctx.textAlign = 'right'; ctx.fillStyle = css('--muted');
+    for (let j = 0; j < rows; j++) ctx.fillText('strand ' + (j + 1), L - 6, T + rh * (rows - j - 0.5) + 4);
+    ctx.textAlign = 'center'; [-4, -2, 0, 2, 4].forEach(v => ctx.fillText(v, X(v), H - 6));
+    ctx.strokeStyle = css('--hi'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(L, H - Bm); ctx.lineTo(W - R, H - Bm); ctx.stroke();
+    F.groups.forEach((g, gi) => { if (g.photon) return; g.layers.forEach((_, j) => { const x = X(g.lam) - cw / 2, y = T + rh * (rows - j - 1) + 2, w = Math.sqrt(en[gi][j] / emax);
+      ctx.globalAlpha = 1; ctx.strokeStyle = css('--line'); ctx.lineWidth = 1; ctx.strokeRect(x, y, cw, rh - 4);
+      if (lit && w > 0.02) { ctx.globalAlpha = 0.15 + 0.85 * w; ctx.fillStyle = css('--matter'); ctx.fillRect(x, y, cw, rh - 4); } }); });
+    ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.fillStyle = css('--muted'); ctx.fillText('λ at (2)', 6, H - 6); }
+}
+function fSetPage(k) { fSetup(k); fStart(); }
+(() => {
+  const fs = document.getElementById('fpage');
+  FR.forEach((pf, k) => { if (pf.classes < 2) return; const o = document.createElement('option'); o.value = k; o.textContent = pf.page + ' (' + pf.classes + ' classes)'; fs.appendChild(o); });
+  fs.value = FR.length - 1; fs.addEventListener('change', () => fSetPage(+fs.value));
+  document.getElementById('fstart').addEventListener('change', fStart);
+  document.getElementById('fU').onclick = () => { fdir = 0; fAct('U'); };
+  document.getElementById('fUt').onclick = () => { fdir = 0; fAct('Ut'); };
+  document.getElementById('fW').onclick = () => { fdir = 0; fAct('W'); };
+  document.getElementById('f2').onclick = () => { fdir = 0; fAct('T2'); };
+  document.getElementById('fplayU').onclick = () => { fdir = 1; };
+  document.getElementById('fplayUt').onclick = () => { fdir = -1; };
+  document.getElementById('freset').onclick = fStart;
+  const cv = document.getElementById('ergo3');
+  cv.addEventListener('pointerdown', ev => { fdrag = [ev.clientX, ev.clientY]; });
+  window.addEventListener('pointermove', ev => { if (!fdrag) return; fyaw += (ev.clientX - fdrag[0]) * 0.01; fpitch = Math.max(-1.4, Math.min(1.4, fpitch + (ev.clientY - fdrag[1]) * 0.01)); fdrag = [ev.clientX, ev.clientY]; fDraw(); });
+  window.addEventListener('pointerup', () => { fdrag = null; });
+  setInterval(() => {
+    const now = performance.now(), dt = Math.min(1000, now - (flast || now)); flast = now;
+    if (!fdrag) fyaw += 0.008;
+    if (fph < 1) fph = Math.min(1, fph + dt / 800);
+    else if (fdir) { const mat = fMatter(fEnergy(fu)); if (mat > 1e-24 * fn0 && fsteps.length < 16) fAct(fdir > 0 ? 'U' : 'Ut'); else fdir = 0; }
+    fDraw();
+  }, 40);
+  fSetPage(FR.length - 1);
+})();
+window.addEventListener('resize', () => { if (F) fDraw(); });
+setPage(3); drawSpec(); drawTower();
+</script>
+<script id="vnav-js">
+// the Pages menu opens inside the window, whatever it hangs from; it closes on a click elsewhere, on Escape, or on a link
+document.querySelectorAll('details.vpages').forEach(D => { const n = D.querySelector('nav'), s = D.querySelector('summary');
+  const place = () => { if (!D.open) return; const b = s.getBoundingClientRect(), d = D.getBoundingClientRect(), W = document.documentElement.clientWidth;
+    const x = Math.max(8, Math.min(b.right - n.offsetWidth, W - n.offsetWidth - 8)); n.style.right = 'auto'; n.style.left = (x - d.left) + 'px';
+    n.style.maxHeight = Math.max(160, innerHeight - b.bottom - 16) + 'px'; };
+  D.addEventListener('toggle', place); addEventListener('resize', place);
+  document.addEventListener('click', e => { if (D.open && !D.contains(e.target)) D.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && D.open){ D.open = false; s.focus(); } });
+  n.addEventListener('click', e => { if (e.target.closest('a')) D.open = false; }); });
+</script>
+</body>
+</html>

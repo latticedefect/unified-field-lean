@@ -217,7 +217,7 @@ def main():
         if r['firstlaw'] > 1e-2:
             sys.exit(f"roots: the first law misses by {r['firstlaw']} at N = {r['N']}, hbar = {r['hb']}, {r['start']}")
     data = {'thms': thms, 'waves': ws, 'quantum': qd}
-    css = dec25view.src('scripts/towerview.py')
+    css = dec25view.src('scripts/towerbenchview.py')
     css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     page = HTML.replace('__CSS__', css).replace('__NAV__', viewer_nav.nav_for('roots.html')).replace('__DATA__', blob)

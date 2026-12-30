@@ -1,0 +1,31 @@
+-- module Theorems/Thm_RH_TowerDoors_IcosianIwasawa_totalMass_eq.lean 841c04cd845d9291
+-- module Vendor/Oct31/IcosianGroup.lean f24278afa56d2fd2
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/IcosianCorners.lean ae4fc6734fc2687c
+-- module Vendor/Whole/Dec23/QueensKerr/IcosianHecke.lean eade40ed7460e64b
+-- module Vendor/Whole/Dec23/QueensKerr/IcosianLevels.lean 04ae52d4331e0e01
+-- module Vendor/Whole/Dec24/IcosianStitch/ComputedLevels.lean 242500507246e1d8
+-- module Vendor/Whole/Dec25/IcosianEveryLevel/IcosianEveryLevel.lean 886570f78a547d4a
+-- module Vendor/Whole/Nov21/IcosianTower/IcosianTower.lean 4e2ab2cb0069364b
+-- module Vendor/Whole/Nov22/HeckeTouch/E8Touch.lean d1adad602d249abe
+-- module Vendor/Whole/Nov22/HeckeTouch/TowerTouch.lean 5adbbca119ea118d
+'GoldenIcosian.Uset_phi_group_vendored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianCorners.census' depends on axioms: [propext]
+'RH.QueensKerr.nbr_nrd' depends on axioms: [propext]
+'RH.QueensKerr.nbr_inequiv' depends on axioms: [propext]
+'RH.QueensKerr.perm_check' depends on axioms: [propext]
+'RH.QueensKerr.back_check' depends on axioms: [propext]
+'RH.QueensKerr.HalfSteps.cnt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueensKerr.HalfSteps.pairs_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.E8Touch.one_class_photon_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TowerTouch.tower_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TowerTouch.tower_cusp_below_touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TowerTouch.pullback_massZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TowerDoors.IcosianIwasawa.totalMass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianStitch.gap_level31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianStitch.gap_level41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianStitch.gap_level61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianTower.two_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianTower.towerRung_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianTower.rung_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.IcosianEveryLevel.tower_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 20157 MB, largest Lean process 7910 MB, 5 s compiling, done

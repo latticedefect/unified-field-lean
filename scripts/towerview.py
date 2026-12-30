@@ -1,652 +1,173 @@
 #!/usr/bin/env python3
-"""scripts/towerview.py — write dag/viewer/tower.html, light travelling through the pages of the icosian Iwasawa tower.
+"""scripts/towerview.py — write dag/viewer/tower.html: The tower, told as one story.
 
-Data: intake/raw/plans_2026-11-22/hecke_touch/scratch/tower_graphs.json (from that folder's scratch/tower_graphs.py, which runs
-the record's plans_2026-11-21/hconv/scratch/tower_fill.py builder): pages 1..4 of the icosian tower (classes of the icosian
-Eichler orders of level 3^n, their unit orders, the Hecke neighbour counts at the probe prime (2), q = 4, checked for the q + 1
-rule and the mass balance), and the spectra of pages 1..5. For the level prime panel: that folder's scratch/fricke_level.json
-(the step at 3 and Fricke on pages 1..4, from scratch/fricke_level.py, classes in that script's order). The Lean statements quoted on the page are RH.HeckeTouch,
-RH.TowerTouch and RH.ErgoBand (intake/raw/plans_2026-11-22/hecke_touch/, standard axioms). No library. Run from the repo root
-with /usr/bin/python3."""
-import json, math, os
+Tom 2026-11-21: "now build the Iwasawa towers instead of brandt"; 2026-12-29: "tell a story", "keep going". The icosian tower at 3 as routes: a page is the set of routes
+of n steps without turning back in a city with ten roads at every crossing, up to the 60 turns of an icosahedron; light spreads over a page by the five steps at 2; the
+step at 3 forgets a page exactly after n − 1 steps; each page adds its own notes; and the other tower, of number fields, where 2 never splits. Until 30 December 2026 the
+page was a bench of instruments; they are kept, as they were, on dag/viewer/towerbench.html (scripts/towerbenchview.py).
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-P = lambda *a: os.path.join(ROOT, *a)
-SRC = P('intake', 'raw', 'plans_2026-11-22', 'hecke_touch', 'scratch', 'tower_graphs.json')
-FRK = P('intake', 'raw', 'plans_2026-11-22', 'hecke_touch', 'scratch', 'fricke_level.json')
+Pages 1 to 4 are built in the browser from the 120 icosians: the points of P¹(ℤ[φ]/3ⁿ) are the routes, the icosians act through a splitting into 2 × 2 matrices, the
+classes are the orbits, and the steps at 2 and at 3 are the icosians 1 + u of norm 2 and 3. The 1093 notes of page 5 are the record's
+(intake/raw/plans_2026-11-22/hecke_touch/scratch/tower_graphs.json, from Sage). The frame, the reading of the Lean and the check of the axioms are scripts/notepage.py;
+`--axioms` rewrites dag/viewer/tower.axioms.out. Run from the repo root with /usr/bin/python3 (standard library only)."""
+import json
+import notepage as N
 
-PAGES_NAV = ('<a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a>'
-             '<a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="brandt.html">Brandt joins</a>'
-             '<a href="geometry.html">Geometry</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a>'
-             '<a href="new.html">New in Lean</a><a href="results.html">New results</a><a href="loops.html">Loops</a>'
-             '<a href="orbits.html">Orbits</a><a href="step.html">Step</a><a href="levels.html">Levels</a>'
-             '<a href="unfold.html">Unfold</a><a href="physics.html">Physics</a><a href="codes.html">Codes</a><a href="graph.html#/live">Statement graph →</a>')
+CITED = [
+    ('Vendor/Oct31/IcosianGroup', ['Uset_phi_group_vendored']), ('Dec18/TurokCmHartnollMp/IcosianCorners', ['census']), ('Dec23/QueensKerr/IcosianHecke', ['nbr_nrd', 'nbr_inequiv']),
+    ('Dec23/QueensKerr/IcosianLevels', ['perm_check', 'back_check', 'cnt_eq', 'pairs_comm']), ('Nov22/HeckeTouch/E8Touch', ['one_class_photon_only']),
+    ('Nov22/HeckeTouch/TowerTouch', ['tower_contraction', 'tower_cusp_below_touch', 'pullback_massZero']), ('Theorems/Thm_RH_TowerDoors_IcosianIwasawa_totalMass_eq', ['totalMass_eq']),
+    ('Dec24/IcosianStitch/ComputedLevels', ['gap_level31', 'gap_level41', 'gap_level61']),
+    ('Nov21/IcosianTower/IcosianTower', ['two_inert', 'towerRung_zero', 'rung_angle']), ('Dec25/IcosianEveryLevel/IcosianEveryLevel', ['tower_every_level'])]
 
-HTML = r"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The tower</title>
-<style>
-:root{
-  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
-  --accent:#2a5bd7; --photon:#b7791f; --photon-bg:#fff7e3; --matter:#2a78d6; --band:rgba(194,65,12,.10); --edge:#b9bcc3;
-  --hi:#e34948; --mid:#f0efec; --lo:#2a78d6;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
-    --accent:#7aa2ff; --photon:#f2c35b; --photon-bg:#33290f; --matter:#3987e5; --band:rgba(255,155,106,.12); --edge:#4a4f57;
-    --hi:#e66767; --mid:#383835; --lo:#3987e5;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
-  --accent:#7aa2ff; --photon:#f2c35b; --photon-bg:#33290f; --matter:#3987e5; --band:rgba(255,155,106,.12); --edge:#4a4f57;
-  --hi:#e66767; --mid:#383835; --lo:#3987e5;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
-a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:8px 16px;background:var(--panel);
-  border-bottom:1px solid var(--line)}
-header h1{font-size:16px;margin:0;white-space:nowrap}
-header nav{display:flex;gap:2px} header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap}
-header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
-header nav a:hover{background:var(--soft);text-decoration:none}
-header details{position:relative} header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;
-  border:1px solid var(--line);border-radius:6px;white-space:nowrap}
-header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);
-  border:1px solid var(--line);border-radius:8px;padding:6px;min-width:200px}
-main{max-width:1180px;margin:0 auto;padding:16px}
-section{margin:22px 0} h2{font-size:18px;margin:0 0 8px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
-.muted{color:var(--muted)} .mono{font-family:var(--mono);font-size:13px}
-.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start} .grow{flex:1;min-width:280px}
-button,select{font:13px var(--sans);padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--soft);
-  color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--accent)}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
-.kv b{font-weight:600}
-table{border-collapse:collapse;width:100%;font-size:14px} td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right}
-th:first-child,td:first-child{text-align:left}
-svg{display:block;width:100%;height:auto;touch-action:manipulation}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
-.note{font-size:13px;color:var(--muted)}
-</style>
-</head>
-<body>
-<header>
-  <h1>The tower</h1>
-  <nav class="sec"><a href="#lattice">Light on the lattice</a><a href="#level3">The level prime (3)</a><a href="#spectrum">Spectra</a><a href="#up">Up the tower</a><a href="#sources">Sources</a></nav>
-  <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
-</header>
-<main>
-<section>
-  <div class="card">
-    <p style="margin-top:0">A <b>page</b> of the icosian Iwasawa tower is a finite set of lattice classes: the icosian Eichler orders of
-    level 3<sup>n</sup>, the E<sub>8</sub> lattice over ℚ(√5) compressed n times at the prime (3). Each class has a mass. At the probe
-    prime (2), of norm q = 4, every class has <b>q + 1 = 5 neighbours</b>. Those neighbours are the edges drawn below, and the
-    neighbour counts are the Hecke operator T<sub>q</sub>.</p>
-    <p>Light is a field on the classes, a number on each class. One step of travel replaces each value by the average over its 5
-    neighbours, <span class="mono">f ↦ T<sub>q</sub> f / (q + 1)</span>. The <b>photon</b> is the field that is the same on every
-    class: it does not change under a step, because its Hecke value is q + 1, at the touch. Everything else is <b>matter</b>: the
-    part of the field whose mass-weighted sum is zero.</p>
-    <div class="kv"><b>touch</b><span>touch(q + 1) = ½ log q = log 2 = 0.6931</span>
-    <b>photon value</b><span>q + 1 = 2√q · cosh(touch) = 4 · 1.25 = 5 <span class="muted">(RH.HeckeTouch.photon_at_touch)</span></span>
-    <b>matter values</b><span>|λ| ≤ 2√q = 4, at real angles <span class="muted">(Ramanujan's bound: computed on these pages; the Lean statement tower_cusp_below_touch takes it as an assumption)</span></span>
-    <b>decay per step</b><span>‖matter‖ shrinks by at least 2√q/(q + 1) = 1/cosh(touch) = 0.8 <span class="muted">(RH.TowerTouch.tower_contraction)</span></span></div>
-  </div>
+BODY = N.STORY + r'''
+<div id="bar">the page <span id="pgs"></span> &nbsp; routes of <b id="bn"></b>, <b id="bt"></b> of them, <b id="bc"></b> really different</div>
+<section class="story" id="roads">
+  <h2>A city with ten roads</h2>
+  <p>Imagine a city in which every crossing looks like every other. Ten roads lead away from each. There is no way round a block: the only way back to where you were is the way you came.</p>
+  <p>There is such a city, and an icosahedron lays it out. An icosahedron has twenty faces, which makes ten pairs of opposite ones. Put an axis through each pair, and you have the ten roads. Its sixty turns can be written, each in two ways, as 120 quaternions, the icosians, whose coordinates are made of whole numbers and the golden ratio ({{Uset_phi_group_vendored}}, {{census}}). The ten roads are ten more of these quaternions, of size 3 ({{nbr_nrd}}, {{nbr_inequiv}}). Every turn of the icosahedron moves the ten roads among themselves ({{perm_check}}), and every road, taken twice, leads back to where you were ({{back_check}}).</p>
+  <p>Now go for a walk and never turn back. There are 10 routes of one road. At each new crossing nine roads lead on, so there are 90 routes of two roads, 810 of three and 7290 of four. But nobody has put up street signs. Turn the icosahedron, and one route becomes another. How many are really different?</p>
+  <p>Of one road, one. Of two roads, two. Then 14, then 122, then 1094. This is the tower, and its page n is the list of the routes of n roads that are really different. Click on a route to see all those that are the same one, seen from another side.</p>
+</section>
+<div class="fig two"><div class="chart"><h4 id="hdisc"></h4><div class="cap">You start in the middle. Orange: all the routes that the sixty turns make out of yours, which is blue</div><div id="c-disc" style="cursor:pointer"></div><div class="controls" style="margin:8px 0 0"><button class="btn sm" id="another">another route</button> <span class="muted" id="dsay"></span></div></div>
+<div class="chart"><h4>The icosahedron at the first crossing</h4><div class="cap">The ten roads go through its faces. Blue: the first road of your route. Drag to turn it</div><div id="c-ico" style="cursor:grab;touch-action:none"></div></div></div>
+
+<section class="story" id="light">
+  <h2>Light on a page</h2>
+  <p>The city has a second set of roads, smaller ones, and five of them lead away from each crossing. (The turns of the icosahedron move them as they move the five cubes that fit into a dodecahedron.) Take a route, step along one small road, and carry the route with you. It is a route of the same length, seen from the next crossing. So every route has five neighbours. It does not matter which of its sixty forms you started from ({{cnt_eq}}), and the ways from one route to another are as many as the ways back ({{pairs_comm}}). The page has become a network.</p>
+  <p>Put a light on one route. At every step each route divides its light into five equal parts and hands them to its neighbours. Watch what happens.</p>
+</section>
+<div class="fig two"><div class="chart"><h4 id="hnet"></h4><div class="cap">Orange: more than its share. Blue: less. Plain: exactly its share. The rings are the distance from where the light began. Click a route to begin there</div><div id="c-net" style="cursor:pointer"></div><div class="controls" style="margin:8px 0 0"><button class="btn sm" id="s2">a small step</button> <button class="btn sm" id="s3">a big step</button> <button class="btn sm" id="play">play small steps</button> <button class="btn sm" id="again">begin again</button></div></div>
+<div><div class="card"><div class="kv" id="nkv"></div></div><div class="chart" style="margin-top:14px"><h4>Matter left</h4><div class="cap">After each step, on a scale of powers of ten. Blue: small steps. Orange: big steps. Dashed: 0.8 for every step</div><div id="c-log"></div></div></div></div>
+<section class="story">
+  <p>In the end every route has its share, and nothing changes any more. As much comes in as goes out. This even glow is what these pages call light. Everything that is uneven is matter. At every small step at least a fifth of the matter goes ({{tower_contraction}}). That is the same on every page of the tower, however large. It rests on a bound for the notes of the page, which we come to below.</p>
 </section>
 
-<section id="lattice">
-  <h2>Light travelling through the lattice</h2>
-  <div class="card">
-    <div class="row" style="align-items:center;margin-bottom:8px">
-      <label>Page <select id="page"></select></label>
-      <button id="play">Play</button><button id="step">Step</button><button id="reset">Reset</button>
-      <label class="muted" style="font-size:13px">speed <input id="speed" type="range" min="250" max="2000" value="900" style="vertical-align:middle;width:90px"></label>
-      <label class="muted" style="font-size:13px">show <select id="nph"><option value="1" selected>1 photon</option><option value="30">30 photons</option><option value="500">500 photons</option><option value="0">the flow of all light</option></select></label>
-      <label class="muted" style="font-size:13px"><input type="checkbox" id="view3d" checked> 3D shells (drag to turn)</label>
-      <span id="tcount" class="mono"></span>
-    </div>
-    <canvas id="lat" style="width:100%;display:block;border-radius:8px;background:var(--bg);cursor:pointer"></canvas>
-    <div class="legend">
-      <span>rings: distance from the source, in neighbour steps</span>
-      <span><i class="sw" style="background:#111"></i>no light yet</span>
-      <span><i class="sw" style="background:var(--photon)"></i>the even glow (the photon level)</span>
-      <span><i class="sw" style="background:#fff3c4;border:1px solid var(--line)"></i>more than even</span>
-      <span><i class="sw" style="background:#d6246e"></i>photon 1 and its trail</span><span><i class="sw" style="background:#0ea5e9"></i>other photons; each hops to one of its 5 neighbours every step (with "the flow": packets of all light, sized by amount)</span>
-      <span>click a class to make it the source</span>
-    </div>
-    <p class="note">Each step, every class splits its light evenly into its 5 neighbours (<span class="mono">p ↦ p T<sub>q</sub>/(q + 1)</span>),
-    so the front moves out one ring per step: the light cone. Paths that meet add their light. Some light also comes back toward the
-    source. After a few steps every class glows evenly, and that even glow is the <b>photon</b>: its Hecke value is q + 1, at the
-    touch, so it never changes. What is left above or below the even glow is <b>matter</b>. It fades by a factor of at most
-    2√q/(q + 1) = 1/cosh(touch) = 0.8 per step (RH.TowerTouch.tower_contraction). The total light is conserved.</p>
-  </div>
-  <div class="card" style="margin-top:14px">
-    <h3 style="margin:0 0 6px;font-size:15px">The ergosphere of the probe prime (2), with this page's matter on it</h3>
-    <canvas id="ergo" style="width:100%;display:block;cursor:grab"></canvas>
-    <div class="legend"><span><i class="sw" style="background:#555"></i>horizon r₊ = 2</span>
-    <span><i class="sw" style="background:var(--hi)"></i>outer ergosurface M + √(M² − a² cos²θ); dashed: inner</span>
-    <span><i class="sw" style="background:var(--matter)"></i>a matter frequency λ, as the latitude circle θ = arccos(λ/4) on the outer ergosurface</span>
-    <span><i class="sw" style="background:var(--photon)"></i>r = M = 5/4, where the ergosurfaces close at the photon (imaginary angle i·touch)</span></div>
-    <p class="note">For q = 4 the hole has M = 5/4, a = 1, r₊ = 2, r₋ = ½, touch = log 2. Every matter frequency of the page lies on the outer
-    ergosurface, outside the horizon (RH.ErgoTemp.ergo_outside_iff_ramanujan). The edge values λ = ±4 sit at the poles, where the
-    ergosurface meets the horizon. λ = 0 sits on the equator, where the ergoregion is widest. The photon is not on the real surface at all:
-    it is where the two ergosurfaces close, at the imaginary angle. Drag to turn.</p>
-    <p class="note"><b>The flow on the ergosphere.</b> The light on the lattice splits into the page's eigenmodes. Each matter circle shows
-    how much of the light is in its mode right now: thick and bright means a lot, faint means little. Blue and red are the two signs.
-    Every step multiplies a mode by λ/5. So when you play a pulse, the circles near the equator (λ ≈ 0) go dark almost at once, the
-    circles near the poles (λ ≈ ±4) fade slowest, by 0.8 per step, and those with negative λ flip colour every step. The photon's share
-    never changes. The hole turns about its spin axis to show its spin; the turning is a display, not part of the mathematics.</p>
-  </div>
-  <div class="row" style="margin-top:14px">
-    <div class="card grow">
-      <h3 style="margin:0 0 6px;font-size:15px">The light cone</h3>
-      <canvas id="cone" style="width:100%;display:block"></canvas>
-      <p class="note">Rows are rings around the source, columns are steps. Each cell is the ring's average light against the even glow.
-      The front climbs one ring per step, then every ring settles to the photon level.</p>
-    </div>
-    <div class="card grow">
-      <h3 style="margin:0 0 6px;font-size:15px">Photon and matter</h3>
-      <div class="kv" id="readout"></div>
-      <svg id="decay" viewBox="0 0 420 220" role="img" aria-label="matter part against the bound" style="margin-top:8px"></svg>
-      <div class="legend"><span><i class="sw" style="background:var(--matter)"></i>matter left (mass norm of light minus the even glow)</span>
-      <span><i class="sw" style="background:var(--photon)"></i>the bound 0.8<sup>t</sup></span></div>
-    </div>
-  </div>
+<section class="story" id="forget">
+  <h2>Two ways to forget</h2>
+  <p>But a small step never finishes. There is always some matter left, and it only gets less and less.</p>
+  <p>Now take a big step instead. Forget the first road of your route, and walk on at the other end, by each of the nine roads equally. Begin again, and press “a big step”. On page 3 the matter is gone after two steps, on page 4 after three. It is not small. It is gone, to the last digit. On page n it takes n − 1.</p>
+  <p>You can see why. After n − 1 big steps only one road is left of the old route. The rest is new, and every choice was as likely as every other. And one road says nothing, because the icosahedron can turn any road into any other.</p>
+  <p>So the tower has two ways to forget. At the prime it is built from, which is 3, it forgets a road at a time, and then everything. At any other prime it forgets a little at every step, and never quite.</p>
 </section>
 
-<section id="level3">
-  <h2>The level prime (3): the step that builds the pages, and Fricke turning it around</h2>
-  <div class="card">
-    <p style="margin-top:0">The pages are built by pressing at the prime 3. The <b>step at 3</b> (U<sub>3</sub>) shifts each class one press
-    along: it replaces each value by the average over the 9 classes one press deeper. It commutes with the step at (2), so it never moves
-    light from one latitude circle to another. Inside a circle it passes light between the <b>copies</b> of one form: a form first seen on
-    page m has n − m + 1 copies on page n. They are drawn below as stacked strands, strand 1 on the ergosurface and strand j the copy pressed
-    j − 1 more times. Each step at 3 moves every strand's light one strand down, intact, and the light on strand 1 falls in: matter has
-    U<sub>3</sub> value 0. So after n − 1 steps at 3, any light is exactly the even glow.</p>
-    <p><b>Fricke</b> (W, the Atkin–Lehner involution at 3<sup>n</sup>) turns every chain of copies upside down. Mirror, step, mirror is the
-    <b>reversed step</b> U<sub>3</sub>*: light moves up its chain and falls off the top. To watch a chain turn over, press ↓ once and
-    then ↕. The step at 3 also turns Fricke-even light into
-    Fricke-odd light and back, which the step at (2) never does. The photon is untouched by all of it: U<sub>3</sub> = 9, W = +1.</p>
-    <div class="row" style="align-items:center;margin-bottom:8px">
-      <label>Page <select id="fpage"></select></label>
-      <label class="muted" style="font-size:13px">start <select id="fstart"><option value="one">light at one class</option><option value="even">a class and its mirror (Fricke-even)</option><option value="odd">a class minus its mirror (Fricke-odd, signed)</option></select></label>
-      <button id="fU">Step at 3 ↓</button><button id="fUt">Reversed step ↑ (Fricke)</button><button id="fW">Mirror W ↕</button>
-      <button id="f2">Step at (2)</button><button id="fplayU">Play ↓</button><button id="fplayUt">Play ↑</button><button id="freset">Reset</button>
-    </div>
-    <div class="row">
-      <div class="grow" style="flex:3"><canvas id="ergo3" style="width:100%;display:block;cursor:grab"></canvas></div>
-      <div class="grow" style="flex:2"><div class="kv" id="fread"></div>
-        <div id="fbar" style="display:flex;height:14px;border-radius:4px;overflow:hidden;margin:10px 0 4px;background:var(--soft)"></div>
-        <div class="legend" style="margin-top:0"><span><i class="sw" style="background:var(--matter)"></i>Fricke-even matter</span><span><i class="sw" style="background:var(--hi)"></i>Fricke-odd matter</span></div>
-        <p class="note" id="fchains"></p></div>
-    </div>
-    <canvas id="lad" style="width:100%;display:block;margin-top:8px"></canvas>
-    <div class="legend"><span>columns: the latitude circles, by their value λ at (2); rows: the strands (copies) of each circle</span>
-      <span>↓ the step at 3 moves light down and strand 1 falls in</span><span>↑ the reversed step moves it up and the top falls off</span>
-      <span>↕ the mirror turns each chain over</span></div>
-    <p class="note">Brightness is each strand's light against the strongest strand now. The hole turns about its spin axis as a display.
-    Computed in your browser from the step at (2), the step at 3 and Fricke on each page, exported by hecke_touch/scratch/fricke_level.py
-    (classes in that script's own order). Checked there: U<sub>3</sub> rows sum to 9, U<sub>3</sub> commutes with the step at (2),
-    W U<sub>3</sub> W = U<sub>3</sub>* exactly, the step at 3 maps each strand only into the one below (to 1e−14) and carries its light there intact (to 1e−15, checked in the
-    browser), and any light is
-    even after n − 1 steps. Quick tests, not in Lean.</p>
-  </div>
+<section class="story" id="notes">
+  <h2>What each page adds</h2>
+  <p>A network has notes, patterns that a step only makes louder or softer. The light is one of them. At a small step five parts come in, so its note is 5. Page 1 has a single route and no other note ({{one_class_photon_only}}). Page 2 adds one, at −1. Page 3 has 13, page 4 has 121 and page 5 has 1093. Write these numbers in base three: 1, 111, 11111, 1111111.</p>
+  <p>All of them lie between −4 and 4, and nothing lies between 4 and the light ({{tower_cusp_below_touch}}). That is the empty middle of <a href="physics.html">the hole of a prime</a>, here for the number 4, the size of a small step. Twice its square root is 4, and 4 + 1 is 5.</p>
+  <p>Nothing is lost on the way up. A pattern on routes of n roads is also a pattern on longer routes. Just look at the first n roads and forget the others. Light goes to light, and matter to matter ({{pullback_massZero}}). You can also look at the last n roads. So the one note of page 2 is on page 3 twice, and eleven are new. People who tabulate modular forms over the golden numbers have the same count: one form at the level 9, and at the level 27 eleven new ones.</p>
+</section>
+<div class="fig"><div class="chart"><h4>The notes of five pages</h4><div class="cap">One stroke for each note. The dot on the right is the light</div><div id="c-spec"></div></div><div class="chart" style="margin-top:14px"><h4>Page 5, counted in heaps</h4><div class="cap">Bars: its 1093 notes. Line: the notes of an endless city with five roads at every crossing and no way round. The tallest bar is at −1, the note of page 2. By now it is there 62 times</div><div id="c-km"></div></div></div>
+<section class="story">
+  <p>As you climb, the notes fill the space between −4 and 4, and they fill it in a certain shape. The shape no longer knows anything about icosahedra. It belongs to the endless city itself.</p>
 </section>
 
-<section id="spectrum">
-  <h2>What each page's light can do</h2>
-  <div class="card">
-    <svg id="spec" viewBox="0 0 640 250" role="img" aria-label="Hecke values on each page"></svg>
-    <div class="legend"><span><i class="sw" style="background:var(--matter)"></i>matter values, inside [−4, 4]: real angles</span>
-    <span><i class="sw" style="background:var(--photon)"></i>the photon, at 5: the touch</span>
-    <span><i class="sw" style="background:var(--band)"></i>the band between them, empty on every page drawn (computed)</span></div>
-  </div>
+<section class="story" id="other">
+  <h2>The other tower</h2>
+  <p>There is a second tower over the same ground floor. Here the routes do not get longer. The numbers get richer. The golden ratio comes from the pentagon, which is to say from the fifth roots of 1. Take the 25th roots of 1 instead, then the 125th, and of the numbers they make keep the real ones. The floors have the degrees 2, 10, 50, and so on, five times as much each time.</p>
+  <p>Primes usually fall apart when the numbers get richer. In the golden numbers 11 is no longer prime. It is (3 + φ)(4 − φ). But 2 never falls apart, on no floor of this tower ({{two_inert}}). So there is one step at 2 on every floor, only larger and larger, and a note from the ground has one note above it on each. The rule is simple. Write the note as an angle, λ = 2√2 cos θ. On the golden floor the angle is 2θ ({{towerRung_zero}}), on the next 10θ, then 50θ ({{rung_angle}}).</p>
+  <p>A cosine is never larger than 1. So a note that begins inside its band is inside its band on every floor. For <a href="cusp.html">the networks of special curves</a> this is a theorem, for every odd prime and every floor, and the band on the ground is not assumed but proved ({{tower_every_level}}).</p>
 </section>
+<div class="fig two"><div class="chart"><h4>One note on four floors</h4><div class="cap">The angle of the note on the ground, and on the floors of degree 2, 10 and 50. The number below each is the note, as a part of the largest it could be</div><div id="c-floor"></div></div><div class="card"><div class="controls" style="margin:0 0 10px"><label>the note on the ground, λ = <b id="lv"></b></label> <input id="lam" type="range" min="-282" max="282" value="100" aria-label="the note on the ground"></div><div class="kv" id="fkv"></div><p class="note" style="margin:12px 0 0">(3 + φ)(4 − φ) = 12 + φ − φ² = 11, because φ² = φ + 1.</p></div></div>
 
-<section id="up">
-  <h2>Up the tower</h2>
-  <div class="card">
-    <table id="tower"></table>
-    <p class="note">Each page keeps all earlier matter and adds new matter born there. The degeneracy maps carry matter up to the next
-    page (RH.TowerTouch.pullback_massZero). Page 1 is a single class: photon only (RH.E8Touch.one_class_photon_only). At pages 2 and 3
-    the LMFDB's Hilbert modular forms over ℚ(√5) of level (3)<sup>n</sup> give the same matter counts, 1 and 13, as one newform and
-    eleven new plus two carried up (scratch/assign_primes.py).</p>
-  </div>
+<section class="story" id="open-s">
+  <h2>What is proved, and what is our way of speaking</h2>
+  <p class="not"><b>Proved</b> in Lean. The 120 icosians and the ten roads, with their turns and their way back. That the counts do not depend on the form of the route, and are the same in both directions, for steps of this kind in general. For every tower whose notes stay in the band: the fading by at least a fifth, the empty space below the light, and that light and matter keep apart on the way up. That there are nine times as many routes on each page as on the one before ({{totalMass_eq}}). That the notes do stay in the band, without assuming it, for the steps at 3 on the pages of the levels 31, 41 and 61 ({{gap_level31}}, {{gap_level41}}, {{gap_level61}}), and for the second tower at every odd prime and on every floor. That no power of 2 smaller than the degree of a floor comes to 1 or −1 among the remainders of 5<sup>n+1</sup>.</p>
+  <p class="not"><b>Computed</b> in this page, from the 120 icosians: the routes and their classes on pages 1 to 4, the two kinds of steps, that they can be done in either order, that the big step removes all matter after n − 1 steps, and the notes of pages 2, 3 and 4. The notes of page 5 were computed by us in Sage. That all of these lie between −4 and 4 is a computation here, not a proof in Lean. The limit is reached: from page 3 on some notes are exactly −4.</p>
+  <p class="not"><b>Known, and not in this library.</b> That this last fact about the powers of 2 means that 2 does not fall apart on that floor. That the city has no way round, and that all its crossings look alike. That the notes of every page of the first tower lie in the band (Don Blasius, 2006). That the notes of the pages come closer and closer to the shape of the endless city, which is due to Harry Kesten and Brendan McKay. The forms are from the LMFDB.</p>
+  <p class="not"><b>Our way of speaking.</b> The city, the roads and the routes. A mathematician says: the icosian order of level 3<sup>n</sup>, its classes, and the Hecke operators at 2 and 3. Light and matter are the constant functions and the functions of mean zero.</p>
+  <details class="card"><summary>How many routes there are, exactly</summary><p class="note">There are 10 · 9<sup>n−1</sup> routes. Most have sixty forms. From page 2 on exactly thirty routes are left in place by a half turn, and these thirty are all one route in our sense. So the number of different routes is 1 + (10 · 9<sup>n−1</sup> − 30)/60 = 1 + (3<sup>2n−3</sup> − 1)/2. That is 2, 14, 122, 1094, and the notes other than light are one fewer: 1, 13, 121, 1093.</p></details>
+  <details class="card"><summary>The tower’s workbench: the hole of 4 and the strands</summary><p class="note">Until 30 December 2026 this page was a bench of instruments. The light on the lattice in three dimensions, the ergosphere of the hole of 4 with the matter of each page drawn on it as circles of latitude, and the strands on which the step at 3 moves the light down until it falls in. They are all kept on <a href="towerbench.html">the workbench</a>.</p></details>
+  <details class="card"><summary>The theorems on this page</summary><table class="thm">__ROWS__</table></details>
 </section>
+'''
 
-<section id="sources">
-  <h2>Sources</h2>
-  <div class="card note">
-    <p style="margin-top:0">Lean (intake/raw/plans_2026-11-22/hecke_touch/, standard axioms, no sorry): RH.HeckeTouch.photon_at_touch,
-    cusp_real_angle, cusp_gap_to_touch; RH.TowerTouch.tower_photon_at_touch, tower_contraction, tower_cusp_below_touch, pullback_massZero;
-    RH.ErgoBand.tower_ergoregion_empty; RH.E8Touch.one_class_photon_only. The tower structure is RH.TowerDoors.Tower /
-    IcosianIwasawa.</p>
-    <p>Data, computed and not proved in Lean: the classes, masses and neighbour counts of pages 1–4 and the spectra of pages 1–5,
-    from the record's icosian builder (plans_2026-11-21/hconv/scratch/tower_fill.py, via hecke_touch/scratch/tower_graphs.py). The
-    script checks that every class has 5 neighbours and that the masses balance the counts. The light on this page is computed in
-    your browser from those counts.</p>
-    <p>The level prime panel: the step at 3 and Fricke on pages 1–4 from hecke_touch/scratch/fricke_level.py (the classes as
-    I<sup>×</sup> \ P¹(ℤ[φ]/3<sup>n</sup>), in that script's order; its step at (2) has the same spectrum as the pages above). Quick tests,
-    not in Lean; their notes are in hecke_touch/NOTES.md.</p>
-  </div>
-</section>
-</main>
-<script>
-const DATA = __DATA__;
-const q = DATA.q, RATE = 2 * Math.sqrt(q) / (q + 1), FLOOR = 1e-12;
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const svgNS = 'http://www.w3.org/2000/svg';
-const el = (t, a, p) => { const e = document.createElementNS(svgNS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-const hex = h => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)); };
-const lerp = (a, b, s) => a.map((x, k) => Math.round(x + (b[k] - x) * s));
-const rgb = c => 'rgb(' + c.join(',') + ')';
-let P3 = null, yaw = 0.6, pitch = 0.35, drag = null, dragged = false, ph = [], phNext = [], trail = [], pg, m, M, src = 0, dist, depth, pos, rad, p, t, hist, cone, flows, playing = false, phase = 0, last = 0;
+SCRIPT = N.STORY_JS + N.NET_JS + r'''
+const PAGE5 = __P5__;
+// ---- golden integers a + bφ as [a, b]; quaternions over them in doubled coordinates; the 120 icosians
+const gm = (a, b) => [a[0] * b[0] + a[1] * b[1], a[0] * b[1] + a[1] * b[0] + a[1] * b[1]], ga = (...t) => t.reduce((x, y) => [x[0] + y[0], x[1] + y[1]]), gn = a => [-a[0], -a[1]], cj = p => [p[0], gn(p[1]), gn(p[2]), gn(p[3])], key = p => p.join('|');
+const qm = ([a, b, c, d], [e, f, g, h]) => [ga(gm(a, e), gn(gm(b, f)), gn(gm(c, g)), gn(gm(d, h))), ga(gm(a, f), gm(b, e), gm(c, h), gn(gm(d, g))), ga(gm(a, g), gn(gm(b, h)), gm(c, e), gm(d, f)), ga(gm(a, h), gm(b, g), gn(gm(c, f)), gm(d, e))].map(t => [t[0] / 2, t[1] / 2]);
+const UN = (() => { const O = [0, 0], R = new Map(), put = p => R.set(key(p), p); for (let i = 0; i < 4; i++) for (const s of [2, -2]) put([0, 1, 2, 3].map(k => k === i ? [s, 0] : O)); for (let k = 0; k < 16; k++) put([0, 1, 2, 3].map(i => [k >> i & 1 ? 1 : -1, 0]));
+  for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) for (let c = 0; c < 4; c++){ const p = [a, b, c, 6 - a - b - c]; if (new Set(p).size < 4 || p[3] < 0 || p[3] > 3) continue; let n = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) n += p[i] > p[j]; if (n % 2) continue;
+    for (let k = 0; k < 8; k++){ const w = [[0, 1], [1, 0], [-1, 1]].map((x, i) => k >> i & 1 ? gn(x) : x).concat([O]); put(p.map(i => w[i])); } } return [...R.values()]; })(), USET = new Set(UN.map(key));
+const unitOver = (p, d) => USET.has(key(p.map(x => [x[0] / d, x[1] / d]))), ways = (re, d, left) => { const R = []; for (const u of UN) if (u[0][0] === re && u[0][1] === 0){ const p = u.map((x, i) => i ? x : [x[0] + 2, x[1]]); if (!R.some(r => unitOver(left ? qm(p, cj(r)) : qm(cj(r), p), d))) R.push(p); } return R; };
+const SMALL = ways(0, 2, true), BIG = ways(1, 3, false);   // 1 + u of norm 2 and of norm 3, one from each class
+// ---- page n: the points of the projective line over ℤ[φ]/3ⁿ, the icosians as 2 × 2 matrices with i ↦ (ι, −ι), j ↦ ((0, 1), (−1, 0)), ι² = −1
+const PG = {}; function page(n){ if (PG[n]) return PG[n]; const Q = 3 ** n, md = x => ((x % Q) + Q) % Q, r = a => [md(a[0]), md(a[1])], mu = (a, b) => r(gm(a, b)), h = (Q + 1) / 2, unit = a => a[0] % 3 !== 0 || a[1] % 3 !== 0;
+  const inv = a => { const m = md(a[0] * a[0] + a[0] * a[1] - a[1] * a[1]); let k = 1; while (md(m * k) !== 1) k++; return mu([a[0] + a[1], -a[1]], [k, 0]); }; let io = [1, 1]; for (let k = 0; k < 6; k++) io = r(ga(io, gn(mu(ga(mu(io, io), [1, 0]), inv(ga(io, io))))));
+  const mat = p => { const [a, b, c, d] = p.map(x => mu(x, [h, 0])); return [r(ga(a, mu(io, b))), r(ga(c, mu(io, d))), r(ga(gn(c), mu(io, d))), r(ga(a, gn(mu(io, b))))]; }, app = (M, v) => [r(ga(mu(M[0], v[0]), mu(M[1], v[1]))), r(ga(mu(M[2], v[0]), mu(M[3], v[1])))], nf = v => unit(v[1]) ? [mu(v[0], inv(v[1])), [1, 0]] : [[1, 0], mu(v[1], inv(v[0]))];
+  const pts = [], id = new Map(), pk = v => v[0][0] + Q * (v[0][1] + Q * (v[1][0] + Q * v[1][1])), add = v => { id.set(pk(v), pts.length); pts.push(v); }, find = v => id.get(pk(nf(v)));
+  // the order of the points: first by what they are modulo 3, then modulo 9, ..., so that routes with the same beginning lie side by side
+  const dig = a => { const o = []; for (let k = 1; k < Q; k *= 3) o.push((Math.floor(a[0] / k) % 3) * 3 + Math.floor(a[1] / k) % 3); return o; }, L = []; for (let a = 0; a < Q; a++) for (let b = 0; b < Q; b++) L.push([dig([a, b]), [[a, b], [1, 0]]]); for (let a = 0; a < Q; a += 3) for (let b = 0; b < Q; b += 3) L.push([[9].concat(dig([a, b]).slice(1)), [[1, 0], [a, b]]]);
+  L.sort((x, y) => { for (let i = 0; i < n; i++) if (x[0][i] !== y[0][i]) return x[0][i] - y[0][i]; return 0; }).forEach(x => add(x[1]));
+  const G = UN.filter(u => u[0][0] === 0 || u[0][0] === 1).slice(0, 30).map(mat), cl = new Int32Array(pts.length).fill(-1), size = [], rep = []; for (let s = 0; s < pts.length; s++) if (cl[s] < 0){ const c = size.length, S = [s]; cl[s] = c; rep.push(s); let k = 0; while (S.length){ const x = S.pop(); k++; for (const g of G){ const y = find(app(g, pts[x])); if (cl[y] < 0){ cl[y] = c; S.push(y); } } } size.push(k); }
+  const H = size.length, B = size.map(() => new Array(H).fill(0)), U = size.map(() => new Array(H).fill(0)), M2 = SMALL.map(mat), C3 = BIG.map(p => mat(cj(p))), T = Q / 3; let ok = true;
+  rep.forEach((s, c) => { M2.forEach(M => { B[c][cl[find(app(M, pts[s]))]]++; }); if (n === 1){ U[0][0] = 9; return; } let first = 0;
+    C3.forEach(M => { const v = app(M, pts[s]); if (!v.every(a => !unit(a))) return; first++; const w = v.map(a => [a[0] / 3, a[1] / 3]), seen = new Set(); for (let a = 0; a < 9; a++) for (let b = 0; b < 9; b++){ const q = [[w[0][0] + T * (a % 3), w[0][1] + T * (a / 3 | 0)], [w[1][0] + T * (b % 3), w[1][1] + T * (b / 3 | 0)]]; if (!unit(q[0]) && !unit(q[1])) return; const k = find(q.map(r)); if (!seen.has(k)){ seen.add(k); U[c][cl[k]]++; } } }); if (first !== 1) ok = false; });
+  const W = size.reduce((a, b) => a + b), mm = (X, Y) => X.map(x => Y[0].map((_, j) => x.reduce((s, v, k) => s + v * Y[k][j], 0)));
+  ok = ok && W === 10 * 9 ** (n - 1) && H === (n === 1 ? 1 : 1 + (3 ** (2 * n - 3) - 1) / 2) && B.every(x => x.reduce((a, b) => a + b) === 5) && U.every(x => x.reduce((a, b) => a + b) === 9) && B.every((x, i) => x.every((v, j) => v * size[i] === B[j][i] * size[j])); if (H < 50){ const X = mm(B, U), Y = mm(U, B); ok = ok && X.every((x, i) => x.every((v, j) => v === Y[i][j])); }
+  return PG[n] = {n, pts, cl, size, rep, B, U, W, H, ok, mat, app, find}; }
+let NP = 3, SEL = 0; const nice = String;
 
-// light level g = density / photon level: 0 dark, 1 the even glow, above 1 hotter
-function glow(g) {
-  const dark = [17, 17, 17], ph = hex(css('--photon') || '#b7791f'), hot = [255, 243, 196];
-  if (!(g > 0)) return rgb(dark);
-  if (g <= 1) return rgb(lerp(dark, ph, Math.pow(g, 0.6)));
-  return rgb(lerp(ph, hot, Math.min(1, Math.log(g) / Math.log(30))));
-}
-function bfs(s) {
-  const h = pg.classes, d = Array(h).fill(-1); d[s] = 0; const Q = [s];
-  while (Q.length) { const i = Q.shift(); for (let j = 0; j < h; j++) if ((pg.B[i][j] || pg.B[j][i]) && d[j] < 0) { d[j] = d[i] + 1; Q.push(j); } }
-  return d;
-}
-function layout() {
-  const h = pg.classes; dist = bfs(src); depth = Math.max(...dist);
-  const ang = Array(h).fill(0), rings = [];
-  for (let r = 0; r <= depth; r++) rings.push([...Array(h).keys()].filter(i => dist[i] === r));
-  for (let r = 1; r <= depth; r++) {
-    const key = i => { let x = 0, y = 0; for (let j = 0; j < h; j++) if (dist[j] === r - 1 && (pg.B[i][j] || pg.B[j][i])) { x += Math.cos(ang[j]); y += Math.sin(ang[j]); } return Math.atan2(y, x); };
-    const ks = rings[r].map(i => [i, r === 1 ? 0 : key(i)]).sort((a, b) => a[1] - b[1]);
-    ks.forEach(([i], k) => { ang[i] = 2 * Math.PI * (k + 0.5) / ks.length + (r % 2 ? 0 : Math.PI / ks.length); });
-  }
-  pos = [...Array(h).keys()].map(i => [ang[i], dist[i]]);
-  // ring radii by area: ring r sits at the middle of an annulus whose area is proportional to its number of classes
-  let cum = 0; rad = rings.map(rg => { const r = Math.sqrt((cum + rg.length / 2) / h); cum += rg.length; return r; }); rad[0] = 0;
-  // 3D: ring r on a sphere of radius rad[r], its classes spread by a Fibonacci lattice in the order of their 2D angles
-  P3 = Array(h);
-  rings.forEach((rg, r) => { const ord = rg.slice().sort((a, b) => ang[a] - ang[b]);
-    ord.forEach((i, k) => { if (r === 0) { P3[i] = [0, 0, 0]; return; }
-      const n = ord.length, z = 1 - 2 * (k + 0.5) / n, rho = Math.sqrt(Math.max(0, 1 - z * z)), phi = k * 2.399963;
-      P3[i] = [rad[r] * rho * Math.cos(phi), rad[r] * rho * Math.sin(phi), rad[r] * z]; }); });
-}
-function reset() {
-  m = pg.units.map(u => 1 / u); M = m.reduce((a, b) => a + b, 0);
-  ph = Array(nPh()).fill(src); trail = [src];
-  p = pg.units.map((_, i) => i === src ? 1 : 0); t = 0; phase = 0;
-  { const E = eig(), a0 = modeAmps(E); amp0 = Math.max(0, ...a0.filter((_, k) => Math.abs(E.vals[k] - (q + 1)) > 1e-6).map(Math.abs)); } hist = [matter()]; cone = [ringLight()]; computeFlows();
-  drawAll();
-}
-function dens(i) { return p[i] / m[i]; }
-function matter() { const c = 1 / M; return Math.sqrt(p.reduce((s, x, i) => s + m[i] * (x / m[i] - c) ** 2, 0)); }
-function ringLight() { const c = 1 / M, out = []; for (let r = 0; r <= depth; r++) { let a = 0, b = 0; for (let i = 0; i < pg.classes; i++) if (dist[i] === r) { a += p[i]; b += m[i]; } out.push((a / b) / c); } return out; }
-function nPh() { return +document.getElementById('nph').value; }
-function hop(i) { let r = Math.random() * (q + 1); for (let j = 0; j < pg.classes; j++) { r -= pg.B[i][j]; if (r < 0) return j; } return i; }
-function computeFlows() { phNext = ph.map(hop); flows = []; for (let i = 0; i < pg.classes; i++) if (p[i] > 0) for (let j = 0; j < pg.classes; j++) if (pg.B[i][j]) flows.push([i, j, p[i] * pg.B[i][j] / (q + 1)]); }
-function advance() {
-  const h = pg.classes, np = Array(h).fill(0);
-  for (let i = 0; i < h; i++) for (let j = 0; j < h; j++) np[j] += p[i] * pg.B[i][j] / (q + 1);
-  ph = phNext; if (ph.length) { trail.push(ph[0]); if (trail.length > 25) trail.shift(); }
-  p = np; t++; hist.push(matter()); cone.push(ringLight()); computeFlows();
-}
-function canvasSize(cv, hFrac) { const w = cv.clientWidth, dpr = window.devicePixelRatio || 1, h = Math.round(w * hFrac);
-  if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px'; }
-  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return [ctx, w, h]; }
-const is3d = () => document.getElementById('view3d').checked;
-function xy(i, W, H) {
-  if (is3d() && P3 && depth) { const [x, y, z] = P3[i], cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, D0 = rad[depth];
-    const R = Math.min(W, H) / 2 - 22, f = 3 / (3 + z2 / D0); return [W / 2 + R * x1 / D0 * f, H / 2 + R * y1 / D0 * f]; }
-  const R = Math.min(W, H) / 2 - 22, rr = depth ? R * rad[pos[i][1]] / rad[depth] : 0; return [W / 2 + rr * Math.cos(pos[i][0]), H / 2 + rr * Math.sin(pos[i][0])]; }
-function drawLattice() {
-  const cv = document.getElementById('lat'), [ctx, W, H] = canvasSize(cv, 0.72);
-  ctx.clearRect(0, 0, W, H);
-  if (pg.classes === 1) { ctx.fillStyle = css('--muted'); ctx.font = '14px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('One class: all its light is already the even glow, the photon.', W / 2, H / 2 - 40);
-    ctx.beginPath(); ctx.arc(W / 2, H / 2 + 10, 26, 0, 7); ctx.fillStyle = glow(1); ctx.fill(); return; }
-  ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1;
-  const R = Math.min(W, H) / 2 - 22;
-  if (!is3d()) for (let r = 1; r <= depth; r++) { ctx.beginPath(); ctx.arc(W / 2, H / 2, R * rad[r] / rad[depth], 0, 7); ctx.stroke(); }
-  ctx.strokeStyle = css('--edge'); ctx.globalAlpha = pg.classes > 40 ? 0.22 : 0.5;
-  for (let i = 0; i < pg.classes; i++) for (let j = i + 1; j < pg.classes; j++) if (pg.B[i][j] || pg.B[j][i]) {
-    const a = xy(i, W, H), b = xy(j, W, H); ctx.lineWidth = Math.min(3, 0.6 * Math.max(pg.B[i][j], pg.B[j][i])); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
-  ctx.globalAlpha = 1;
-  if (nPh() > 0) {
-    const ease2 = phase * phase * (3 - 2 * phase);
-    if (trail.length > 1) { for (let k = 1; k < trail.length; k++) { const A = xy(trail[k - 1], W, H), B = xy(trail[k], W, H);
-      ctx.strokeStyle = 'rgba(214,36,110,' + (0.15 + 0.85 * k / trail.length) + ')'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); } }
-    ph.forEach((i, k) => { const j = phNext[k], A = xy(i, W, H), B = xy(j, W, H); let x, y;
-      if (i === j) { const th = 2 * Math.PI * ease2; x = A[0] + 9 * Math.cos(th) - 9; y = A[1] + 9 * Math.sin(th); }
-      else { x = A[0] + (B[0] - A[0]) * ease2; y = A[1] + (B[1] - A[1]) * ease2; }
-      ctx.beginPath(); ctx.arc(x, y, k === 0 ? 6 : (ph.length > 100 ? 2 : 3.5), 0, 7); ctx.fillStyle = k === 0 ? '#d6246e' : 'rgba(14,165,233,0.85)'; ctx.fill();
-      if (k === 0) { ctx.lineWidth = 2; ctx.strokeStyle = '#ffffff'; ctx.stroke(); } });
-  }
-  // packets in flight
-  const fmax = Math.max(1e-300, ...flows.map(f => f[2])), ease = phase * phase * (3 - 2 * phase);
-  if (nPh() === 0) for (const [i, j, a] of flows) {
-    const s = Math.sqrt(a / fmax); if (s < 0.03) continue;
-    const A = xy(i, W, H), B = xy(j, W, H); let x, y;
-    if (i === j) { const th = 2 * Math.PI * ease; x = A[0] + 9 * Math.cos(th) - 9; y = A[1] + 9 * Math.sin(th); }
-    else { x = A[0] + (B[0] - A[0]) * ease; y = A[1] + (B[1] - A[1]) * ease; }
-    ctx.beginPath(); ctx.arc(x, y, 2 + 5 * s, 0, 7); ctx.fillStyle = '#ffcf5a'; ctx.globalAlpha = 0.45 + 0.55 * s; ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-  const c = 1 / M, rmax = pg.classes > 40 ? 6.5 : 12, mmax = Math.max(...m);
-  for (let i = 0; i < pg.classes; i++) {
-    const [x, y] = xy(i, W, H), r = Math.max(3.5, rmax * Math.sqrt(m[i] / mmax)), g = dens(i) / c;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = glow(g); ctx.fill();
-    ctx.lineWidth = i === src ? 2.5 : 0.8; ctx.strokeStyle = i === src ? css('--accent') : css('--line'); ctx.stroke();
-  }
-}
-function drawCone() {
-  const cv = document.getElementById('cone'), [ctx, W, H] = canvasSize(cv, 0.55), T = Math.max(16, cone.length);
-  ctx.clearRect(0, 0, W, H); if (pg.classes === 1) return;
-  const L = 52, B = 22, cw = (W - L - 6) / T, ch = (H - B - 6) / (depth + 1);
-  ctx.font = '11px sans-serif'; ctx.fillStyle = css('--muted'); ctx.textAlign = 'right';
-  for (let r = 0; r <= depth; r++) ctx.fillText('ring ' + r, L - 4, 6 + ch * (r + 0.65));
-  ctx.textAlign = 'center'; for (let s = 0; s < T; s += Math.ceil(T / 8)) ctx.fillText(s, L + cw * (s + 0.5), H - 6);
-  cone.forEach((row, s) => row.forEach((g, r) => { ctx.fillStyle = glow(g); ctx.fillRect(L + cw * s + 0.5, 6 + ch * r + 0.5, cw - 1, ch - 1); }));
-}
-function readout() {
-  const n = hist[hist.length - 1], fl = n <= FLOOR * hist[0], ratio = t > 0 && !fl ? n / hist[hist.length - 2] : NaN;
-  const lit = p.filter((x, i) => x / m[i] > 0.01 / M).length, tot = p.reduce((a, b) => a + b, 0);
-  document.getElementById('tcount').textContent = 'step ' + t;
-  document.getElementById('readout').innerHTML =
-    '<b>classes lit</b><span class="mono">' + lit + ' of ' + pg.classes + '</span>' +
-    '<b>total light</b><span class="mono">' + tot.toFixed(12) + ' (conserved)</span>' +
-    (ph.length ? '<b>photon 1</b><span class="mono">class ' + (ph[0] + 1) + ', ring ' + dist[ph[0]] + '</span>' : '') +
-    '<b>matter left</b><span class="mono">' + (hist[0] ? (n / hist[0]).toExponential(2) + ' of the start' : 'none: one class') + '</span>' +
-    '<b>this step</b><span class="mono">' + (fl ? 'at floating-point precision' : isNaN(ratio) ? '—' : '× ' + ratio.toFixed(4) + '  (bound × ' + RATE.toFixed(4) + ')') + '</span>';
-}
-function drawDecay() {
-  const g = document.getElementById('decay'); g.innerHTML = '';
-  const W = 420, H = 220, L = 44, R = 8, T = 8, Bm = 26, n = Math.max(20, hist.length - 1);
-  el('rect', {x: L, y: T, width: W - L - R, height: H - T - Bm, fill: 'none', stroke: css('--line')}, g);
-  if (!hist[0]) return;
-  const vals = hist.map(v => v / hist[0]).filter(v => v > FLOOR), lo = Math.min(n * Math.log10(RATE), ...vals.map(Math.log10)) - 0.3, hi = 0.15;
-  const X = s => L + (W - L - R) * s / n, Y = v => T + (H - T - Bm) * (hi - v) / (hi - lo);
-  for (let e = Math.ceil(lo); e <= 0; e++) { el('line', {x1: L, x2: W - R, y1: Y(e), y2: Y(e), stroke: css('--grid')}, g);
-    const tx = el('text', {x: L - 4, y: Y(e) + 4, 'text-anchor': 'end', fill: css('--muted'), 'font-size': 10}, g); tx.textContent = '1e' + e; }
-  el('polyline', {points: [0, n].map(s => X(s) + ',' + Y(s * Math.log10(RATE))).join(' '), fill: 'none', stroke: css('--photon'), 'stroke-width': 2, 'stroke-dasharray': '5 4'}, g);
-  el('polyline', {points: hist.map((v, s) => v / hist[0] > FLOOR ? X(s) + ',' + Y(Math.log10(v / hist[0])) : '').join(' '), fill: 'none', stroke: css('--matter'), 'stroke-width': 2}, g);
-  const tx = el('text', {x: (L + W) / 2, y: H - 6, 'text-anchor': 'middle', fill: css('--muted'), 'font-size': 11}, g); tx.textContent = 'step';
-}
-let eyaw = 0.5, epitch = 0.35, edrag = null, amp0 = 0; const EIG = {};
-// eigenmodes of the Hecke operator, symmetric for the masses: S = diag(sqrt m) B diag(1/sqrt m), by Jacobi rotations
-function eig() {
-  if (EIG[pg.page]) return EIG[pg.page];
-  const n = pg.classes, sm = pg.units.map(u => Math.sqrt(1 / u)), A = pg.B.map((row, i) => row.map((b, j) => sm[i] * b / sm[j]));
-  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const v = (A[i][j] + A[j][i]) / 2; A[i][j] = A[j][i] = v; }
-  const V = A.map((_, i) => A.map((_, j) => (i === j ? 1 : 0)));
-  for (let sweep = 0; sweep < 60; sweep++) {
-    let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += A[i][j] * A[i][j]; if (off < 1e-22) break;
-    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) { const apq = A[a][b]; if (Math.abs(apq) < 1e-15) continue;
-      const th = (A[b][b] - A[a][a]) / (2 * apq), tt = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(tt * tt + 1), s2 = tt * c;
-      for (let r = 0; r < n; r++) { const arp = A[r][a], arq = A[r][b]; A[r][a] = c * arp - s2 * arq; A[r][b] = s2 * arp + c * arq; }
-      for (let r = 0; r < n; r++) { const apr = A[a][r], aqr = A[b][r]; A[a][r] = c * apr - s2 * aqr; A[b][r] = s2 * apr + c * aqr; }
-      for (let r = 0; r < n; r++) { const vrp = V[r][a], vrq = V[r][b]; V[r][a] = c * vrp - s2 * vrq; V[r][b] = s2 * vrp + c * vrq; } } }
-  return EIG[pg.page] = {vals: A.map((r, i) => r[i]), V, sm};
-}
-// the light's amplitude in each mode: u = sqrt(m) * density, amplitude_k = v_k . u
-function modeAmps(E) { const n = pg.classes, u = p.map((x, i) => E.sm[i] * x / m[i]); return E.vals.map((_, k) => { let a = 0; for (let i = 0; i < n; i++) a += E.V[i][k] * u[i]; return a; }); }
-function drawErgo() {
-  const cv = document.getElementById('ergo'), [ctx, W, H] = canvasSize(cv, 0.6), Mh = 5 / 4, ah = 1, S = (Math.min(W, H) / 2 - 14) / (2 * Mh);
-  ctx.clearRect(0, 0, W, H);
-  const cyw = Math.cos(eyaw), syw = Math.sin(eyaw), cp = Math.cos(epitch), sp = Math.sin(epitch);
-  const P = (r, th, ph) => { const x = r * Math.sin(th) * Math.cos(ph), y = r * Math.sin(th) * Math.sin(ph), z = r * Math.cos(th);
-    const x1 = x * cyw + y * syw, y1 = -x * syw + y * cyw, zz = z * cp - y1 * sp; return [W / 2 + S * x1, H / 2 - S * zz]; };
-  const rOut = th => Mh + Math.sqrt(Math.max(0, Mh * Mh - ah * ah * Math.cos(th) ** 2)), rIn = th => Mh - Math.sqrt(Math.max(0, Mh * Mh - ah * ah * Math.cos(th) ** 2));
-  const surf = (rf, color, dash, width) => { ctx.strokeStyle = color; ctx.setLineDash(dash); ctx.lineWidth = width;
-    for (let k = 0; k < 12; k++) { const ph = k * Math.PI / 6; ctx.beginPath(); for (let j = 0; j <= 60; j++) { const th = j * Math.PI / 60, q2 = P(rf(th), th, ph); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
-    for (let j = 1; j < 6; j++) { const th = j * Math.PI / 6; ctx.beginPath(); for (let k = 0; k <= 72; k++) { const q2 = P(rf(th), th, k * Math.PI / 36); k ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
-    ctx.setLineDash([]); };
-  ctx.globalAlpha = 0.35; surf(() => 2, '#555', [], 1); surf(() => Mh, css('--photon'), [4, 4], 1); surf(rIn, css('--hi'), [3, 3], 1);
-  ctx.globalAlpha = 0.6; surf(rOut, css('--hi'), [], 1.2); ctx.globalAlpha = 1;
-  const E = eig(), lam = pg.spectrum, f = phase * phase * (3 - 2 * phase);
-  const amp = modeAmps(E).map((a, k) => a * (1 - f + f * E.vals[k] / (q + 1)));
-  const matter = E.vals.map((l, k) => Math.abs(l - (q + 1)) < 1e-6 ? 0 : Math.abs(amp[k])), cur = Math.max(1e-300, ...matter);
-  E.vals.forEach((l, k) => { if (Math.abs(l - (q + 1)) < 1e-6) return;
-    const w = Math.min(1, matter[k] / cur), th = Math.acos(Math.max(-1, Math.min(1, l / 4)));
-    ctx.strokeStyle = amp[k] >= 0 ? css('--matter') : css('--hi'); ctx.lineWidth = 0.4 + 3.6 * Math.sqrt(w); ctx.globalAlpha = 0.08 + 0.92 * Math.sqrt(w);
-    ctx.beginPath(); for (let j = 0; j <= 72; j++) { const q2 = P(rOut(th), th, j * Math.PI / 36); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); });
-  ctx.globalAlpha = 1; ctx.fillStyle = css('--muted'); ctx.font = '12px sans-serif';
-  ctx.fillText('page ' + pg.page + ', step ' + (t + f).toFixed(1) + ': brightness = each mode against the strongest now; matter left ' + (amp0 > 0 ? (cur / amp0).toExponential(1) : '0') + ' of the start', 10, H - 8);
-  const top = P(2.6, 0, 0); ctx.fillText('spin axis', top[0] + 4, Math.max(12, top[1]));
-}
-function drawAll() { drawLattice(); drawCone(); readout(); drawDecay(); drawErgo(); }
-(() => { const cv = document.getElementById('ergo');
-  cv.addEventListener('pointerdown', ev => { edrag = [ev.clientX, ev.clientY]; });
-  window.addEventListener('pointermove', ev => { if (!edrag) return; eyaw += (ev.clientX - edrag[0]) * 0.01; epitch = Math.max(-1.4, Math.min(1.4, epitch + (ev.clientY - edrag[1]) * 0.01)); edrag = [ev.clientX, ev.clientY]; drawErgo(); });
-  window.addEventListener('pointerup', () => { edrag = null; });
-  // the hole turns about its spin axis (a display of its spin a = 1; faster while light flows)
-  setInterval(() => { if (edrag) return; eyaw += playing ? 0.03 : 0.008; if (!playing) drawErgo(); }, 40); })();
-let timer = null;
-function tick() {
-  if (!playing) return;
-  const now = performance.now(), dt = Math.min(1000, now - (last || now)); last = now;
-  phase += dt / +document.getElementById('speed').value; if (is3d()) yaw += 0.003 * dt / 30;
-  if (phase >= 1) { phase = 0; advance(); drawCone(); readout(); drawDecay();
-    if (t >= 40 || hist[hist.length - 1] <= FLOOR * hist[0]) { setPlay(false); } }
-  drawLattice(); drawErgo();
-}
-function setPlay(v) {
-  playing = v; document.getElementById('play').textContent = v ? 'Pause' : 'Play';
-  if (timer) { clearInterval(timer); timer = null; }
-  if (v) { last = 0; timer = setInterval(tick, 30); }
-}
-function setPage(k) { pg = DATA.pages[k]; src = 0; setPlay(false); layout(); reset(); }
-const latcv = document.getElementById('lat');
-latcv.addEventListener('pointerdown', ev => { drag = [ev.clientX, ev.clientY]; dragged = false; });
-window.addEventListener('pointermove', ev => { if (!drag || !is3d()) return; const dx = ev.clientX - drag[0], dy = ev.clientY - drag[1];
-  if (Math.abs(dx) + Math.abs(dy) > 2) dragged = true; yaw += dx * 0.01; pitch = Math.max(-1.4, Math.min(1.4, pitch + dy * 0.01)); drag = [ev.clientX, ev.clientY]; drawLattice(); });
-window.addEventListener('pointerup', () => { drag = null; });
-document.getElementById('view3d').addEventListener('change', drawLattice);
-latcv.addEventListener('click', ev => {
-  if (dragged) { dragged = false; return; }
-  if (pg.classes === 1) return; const cv = ev.currentTarget, rect = cv.getBoundingClientRect(), W = rect.width, H = rect.height;
-  let best = -1, bd = 1e9; for (let i = 0; i < pg.classes; i++) { const [x, y] = xy(i, W, H), d = Math.hypot(x - (ev.clientX - rect.left), y - (ev.clientY - rect.top)); if (d < bd) { bd = d; best = i; } }
-  if (bd < 24) { src = best; setPlay(false); layout(); reset(); }
-});
-const sel = document.getElementById('page');
-DATA.pages.forEach((pp, k) => { const o = document.createElement('option'); o.value = k; o.textContent = pp.page + ' (' + pp.classes + ' class' + (pp.classes > 1 ? 'es' : '') + ')'; sel.appendChild(o); });
-sel.value = 3; sel.addEventListener('change', () => setPage(+sel.value));
-document.getElementById('nph').addEventListener('change', () => { setPlay(false); reset(); });
-document.getElementById('play').onclick = () => setPlay(!playing);
-document.getElementById('step').onclick = () => { setPlay(false); if (hist[hist.length - 1] > FLOOR * hist[0]) advance(); phase = 0; drawAll(); };
-document.getElementById('reset').onclick = () => { setPlay(false); reset(); };
-window.addEventListener('resize', drawAll);
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawAll(); drawSpec(); });
+// ---- the routes as a disc, and the icosahedron with its ten axes
+const PH = (1 + Math.sqrt(5)) / 2, vec = u => { const v = [1, 2, 3].map(i => (u[i][0] + u[i][1] * PH) / 2), l = Math.hypot(...v); return v.map(x => x / l); }, dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const VERT = UN.filter(u => u[0][0] === 0 && u[0][1] === 1).map(vec), EDGE = [], FACE = []; for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) if (dot3(VERT[i], VERT[j]) > .4){ EDGE.push([i, j]); for (let k = j + 1; k < 12; k++) if (dot3(VERT[i], VERT[k]) > .4 && dot3(VERT[j], VERT[k]) > .4) FACE.push([i, j, k]); }
+const AXES = (() => { const P = page(1), R = P.pts.map(() => null); for (const u of UN) if (u[0][0] === 1 && u[0][1] === 0) P.pts.forEach((v, i) => { if (P.find(P.app(P.mat(u), v)) === i && !R[i]) R[i] = vec(u); }); return R; })();
+$('c-ico').dataset.ok = VERT.length === 12 && EDGE.length === 30 && FACE.length === 20 && AXES.every(a => a && FACE.some(f => { const c = [0, 1, 2].map(k => VERT[f[0]][k] + VERT[f[1]][k] + VERT[f[2]][k]), l = Math.hypot(...c); return dot3(a, c) / l > .999999; })) && AXES.every((a, i) => AXES.every((b, j) => i === j || Math.abs(dot3(a, b)) < .999));
+let RY = .5, RX = -.35; const rot = v => { const c = Math.cos(RY), s = Math.sin(RY), x = v[0] * c + v[2] * s, z = -v[0] * s + v[2] * c, d = Math.cos(RX), e = Math.sin(RX); return [x, v[1] * d - z * e, v[1] * e + z * d]; };
+function drawIco(){ const S = 420, R = 128, p = v => { const w = rot(v); return [S / 2 + R * w[0], S / 2 - R * w[1], w[2]]; }, V = VERT.map(p), first = Math.floor(SEL / 9 ** (NP - 1)); let s = '';
+  const ax = (back) => AXES.map((a, i) => { const f = p(a.map(x => x * 1.42)), g = p(a.map(x => -x * 1.42)), hot = i === first, col = hot ? 'var(--s1)' : 'var(--muted)', w = hot ? 4 : 1.3; return [f, g].filter(e => (e[2] < 0) === back).map(e => { const t = [S / 2 + (e[0] - S / 2) * .56, S / 2 + (e[1] - S / 2) * .56]; return `<line x1="${t[0]}" y1="${t[1]}" x2="${e[0]}" y2="${e[1]}" stroke="${col}" stroke-width="${w}" ${back ? 'opacity=".45"' : ''}/>`; }).join(''); }).join('');
+  s += ax(true); const fs = FACE.map((f, i) => [f, f.reduce((m, k) => m + V[k][2], 0) / 3]).sort((a, b) => a[1] - b[1]); for (const [f, z] of fs) s += `<path d="M${f.map(k => V[k][0].toFixed(1) + ',' + V[k][1].toFixed(1)).join('L')}Z" fill="var(--panel)" fill-opacity="${z > 0 ? .55 : .15}" stroke="var(--ink)" stroke-opacity="${z > 0 ? .8 : .22}" stroke-width="1.3" stroke-linejoin="round"/>`; s += ax(false); svg('c-ico', S, S, 'an icosahedron with ten axes through its faces', s); }
+{ let g = null; const e = $('c-ico'); e.addEventListener('pointerdown', v => { g = [v.clientX, v.clientY]; e.setPointerCapture(v.pointerId); }); e.addEventListener('pointermove', v => { if (!g) return; RY += (v.clientX - g[0]) * .01; RX += (v.clientY - g[1]) * .01; g = [v.clientX, v.clientY]; drawIco(); }); e.addEventListener('pointerup', () => { g = null; }); }
+const DS = 520, DR = [0, 80, 150, 205, 246], angOf = (i, k) => (i + .5) / (10 * 9 ** (k - 1)) * 2 * Math.PI - Math.PI / 2, at = (i, k) => { const a = angOf(i, k), r = DR[k] * (NP === 1 ? 2.4 : NP === 2 ? 1.55 : NP === 3 ? 1.18 : 1); return [DS / 2 + r * Math.cos(a), DS / 2 + r * Math.sin(a)]; };
+function drawDisc(){ const P = page(NP), c = P.cl[SEL], mine = []; P.cl.forEach((k, i) => { if (k === c) mine.push(i); }); const seg = (i, k) => { const [x, y] = k === 1 ? [DS / 2, DS / 2] : at(Math.floor(i / 9), k - 1), [u, v] = at(i, k); return `M${x.toFixed(1)},${y.toFixed(1)}L${u.toFixed(1)},${v.toFixed(1)}`; }; let s = '';
+  for (let k = 1; k <= Math.min(NP, 3); k++){ let d = ''; for (let i = 0; i < 10 * 9 ** (k - 1); i++) d += seg(i, k); s += `<path d="${d}" stroke="var(--muted)" stroke-opacity="${[0, .7, .5, .32][k]}" stroke-width="${[0, 1.4, 1, .7][k]}" fill="none"/>`; } if (NP === 4){ const r = DR[4]; s += `<circle cx="${DS / 2}" cy="${DS / 2}" r="${(r + DR[3]) / 2}" fill="none" stroke="var(--muted)" stroke-opacity=".12" stroke-width="${r - DR[3]}"/>`; }
+  const path = i => { let d = '', j = i; for (let k = NP; k >= 1; k--){ d += seg(j, k); j = Math.floor(j / 9); } return d; }; s += `<path d="${mine.map(path).join('')}" stroke="var(--s2)" stroke-width="1.5" fill="none" stroke-opacity=".85"/>`; for (const i of mine){ const [x, y] = at(i, NP); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${NP === 4 ? 2 : 3.2}" fill="var(--s2)"/>`; }
+  s += `<path d="${path(SEL)}" stroke="var(--s1)" stroke-width="3.4" fill="none" stroke-linejoin="round"/>`; { const [x, y] = at(SEL, NP); s += `<circle cx="${x}" cy="${y}" r="5" fill="var(--s1)"/>`; } s += `<circle cx="${DS / 2}" cy="${DS / 2}" r="6" fill="var(--ink)"/>`; svg('c-disc', DS, DS, 'all routes of n roads, with the forms of one of them', s);
+  $('hdisc').textContent = `All ${nice(P.W)} routes of ${NP === 1 ? 'one road' : ['', '', 'two', 'three', 'four'][NP] + ' roads'}`; $('dsay').textContent = `This one has ${mine.length} forms.` + (NP === 1 ? ' All ten are the same.' : mine.length === 30 ? ' A half turn leaves it in place.' : ''); $('c-disc').dataset.ok = P.ok && mine.length === P.size[c]; }
+$('c-disc').addEventListener('click', e => { const b = $('c-disc').querySelector('svg').getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5, n = 10 * 9 ** (NP - 1); let a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += 2 * Math.PI; SEL = Math.min(n - 1, Math.floor(a / 2 / Math.PI * n)); drawDisc(); drawIco(); });
+$('another').addEventListener('click', () => { const n = 10 * 9 ** (NP - 1); SEL = Math.floor(Math.random() * n); drawDisc(); drawIco(); });
 
-function drawSpec() {
-  const g = document.getElementById('spec'); g.innerHTML = '';
-  const specs = DATA.pages.map(pp => [pp.page, pp.spectrum]).concat([[5, DATA.page5_spectrum]]);
-  const W = 640, L = 70, R = 20, rowH = 40, X = v => L + (W - L - R) * (v + 5.5) / 11;
-  el('rect', {x: X(4), y: 4, width: X(5) - X(4), height: rowH * specs.length, fill: css('--band')}, g);
-  [-4, 0, 4, 5].forEach(v => { el('line', {x1: X(v), x2: X(v), y1: 4, y2: 4 + rowH * specs.length, stroke: css('--grid')}, g);
-    const tx = el('text', {x: X(v), y: 18 + rowH * specs.length, 'text-anchor': 'middle', fill: css('--muted'), 'font-size': 11}, g); tx.textContent = v; });
-  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  specs.forEach(([n, xs], r) => {
-    const y = 4 + rowH * r + rowH / 2;
-    const tl = el('text', {x: 6, y: y + 4, fill: css('--ink'), 'font-size': 12}, g); tl.textContent = 'page ' + n;
-    xs.forEach(v => el('circle', {cx: X(v), cy: y + (rnd() - 0.5) * 14, r: xs.length > 200 ? 1.4 : 3, fill: css('--matter'), 'fill-opacity': 0.75}, g));
-    el('circle', {cx: X(5), cy: y, r: 5, fill: css('--photon')}, g);
-  });
-}
-function drawTower() {
-  const rows = [['page', 'level', 'classes', 'matter values', 'photon']];
-  DATA.pages.forEach(pp => rows.push([pp.page, '3^' + pp.page + ' = ' + pp.level, pp.classes, pp.spectrum.length, 1]));
-  rows.push([5, '3^5 = 243', DATA.page5_spectrum.length + 1, DATA.page5_spectrum.length, 1]);
-  document.getElementById('tower').innerHTML = rows.map((r, i) => '<tr>' + r.map(x => i ? '<td>' + x + '</td>' : '<th>' + x + '</th>').join('') + '</tr>').join('');
-}
-// ---- the level prime (3): U_3, its Fricke reversal, and the copies as strands ----
-const FR = __FRICKE__;
-let F = null, fu = null, fuPrev = null, fph = 1, fdir = 0, fsteps = [], fn0 = 0, fyaw = 0.9, fpitch = 0.35, fdrag = null, flast = 0;
-const fz = d => Array.from({length: d}, () => Array(d).fill(0)), feye = d => fz(d).map((r, i) => r.map((_, j) => (i === j ? 1 : 0)));
-const fmul = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0))), ftr = A => A[0].map((_, j) => A.map(r => r[j]));
-function jac(A0) {
-  const n = A0.length, A = A0.map(r => r.slice()), V = feye(n);
-  for (let sweep = 0; sweep < 80; sweep++) {
-    let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += A[i][j] * A[i][j]; if (off < 1e-26) break;
-    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) { const apq = A[a][b]; if (Math.abs(apq) < 1e-16) continue;
-      const th = (A[b][b] - A[a][a]) / (2 * apq), tt = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(tt * tt + 1), s2 = tt * c;
-      for (let r = 0; r < n; r++) { const x = A[r][a], y = A[r][b]; A[r][a] = c * x - s2 * y; A[r][b] = s2 * x + c * y; }
-      for (let r = 0; r < n; r++) { const x = A[a][r], y = A[b][r]; A[a][r] = c * x - s2 * y; A[b][r] = s2 * x + c * y; }
-      for (let r = 0; r < n; r++) { const x = V[r][a], y = V[r][b]; V[r][a] = c * x - s2 * y; V[r][b] = s2 * x + c * y; } } }
-  return {vals: A.map((r, i) => r[i]), V};
-}
-function fSetup(k) {
-  const pf = FR[k], h = pf.classes, dense = rows => rows.map(r => { const a = Array(h).fill(0); for (const j in r) a[+j] = r[j]; return a; });
-  const B = dense(pf.B), U = dense(pf.U3), sm = pf.units.map(u => Math.sqrt(1 / u));
-  const S = B.map((r, i) => r.map((b, j) => sm[i] * b / sm[j])); for (let i = 0; i < h; i++) for (let j = i + 1; j < h; j++) { const v = (S[i][j] + S[j][i]) / 2; S[i][j] = S[j][i] = v; }
-  const Us = U.map((r, i) => r.map((b, j) => sm[i] * b / sm[j]));
-  const E = jac(S), ord = E.vals.map((_, i) => i).sort((a, b) => E.vals[a] - E.vals[b]), groups = [];
-  for (const i of ord) { const g = groups[groups.length - 1]; if (g && Math.abs(E.vals[i] - g.lam) < 1e-6) g.idx.push(i); else groups.push({lam: E.vals[i], idx: [i]}); }
-  for (const g of groups) {
-    const d = g.idx.length; g.V = g.idx.map(i => E.V.map(r => r[i])); g.photon = Math.abs(g.lam - (q + 1)) < 1e-6;
-    const UV = g.V.map(vb => Us.map(r => r.reduce((s, x, j) => s + x * vb[j], 0)));
-    g.N = g.V.map(va => UV.map(w => va.reduce((s, x, i) => s + x * w[i], 0)));
-    g.layers = [];
-    if (g.photon) { g.layers = [feye(d)]; continue; }
-    let Pprev = fz(d), Nj = feye(d);
-    for (let j = 1; j <= d; j++) {
-      Nj = fmul(Nj, g.N); const J = jac(fmul(ftr(Nj), Nj)), mx = Math.max(1, ...J.vals), P = fz(d);
-      J.vals.forEach((v, c) => { if (v < 1e-9 * mx) for (let a = 0; a < d; a++) for (let b = 0; b < d; b++) P[a][b] += J.V[a][c] * J.V[b][c]; });
-      g.layers.push(P.map((r, a) => r.map((x, b) => x - Pprev[a][b]))); Pprev = P;
-      if (P.reduce((s, r, a) => s + r[a], 0) > d - 0.5) break;
-    }
-  }
-  F = {page: pf.page, h, sm, S, Us, W: pf.W, groups, dmax: Math.max(1, ...groups.filter(g => !g.photon).map(g => g.layers.length))};
-  const chains = {}; groups.filter(g => !g.photon).forEach(g => { const dims = g.layers.map(Q => Math.round(Q.reduce((s, r, a) => s + r[a], 0)));
-    dims.forEach((dj, j) => { const exact = dj - (dims[j + 1] || 0); if (exact > 0 && j > 0) (chains[j + 1] = chains[j + 1] || []).push(g.lam.toFixed(3) + (exact > 1 ? ' ×' + exact : '')); }); });
-  const nNew = groups.filter(g => !g.photon).reduce((s, g) => { const dims = g.layers.map(Q => Math.round(Q.reduce((t2, r, a) => t2 + r[a], 0))); return s + dims[0] - (dims[1] || 0); }, 0);
-  document.getElementById('fchains').innerHTML = 'Page ' + F.page + ': ' + (Object.keys(chains).length ? Object.keys(chains).sort().reverse().map(L => 'chains of ' + L + ' copies at λ = ' + chains[L].join(', ') + ' (forms from page ' + (F.page - L + 1) + ')').join('; ') + '; ' : '') + nNew + ' matter mode' + (nNew === 1 ? '' : 's') + ' born on this page (one copy each).';
-}
-const fUs = u => F.Us.map(r => r.reduce((s, x, j) => s + x * u[j], 0) / 9);
-const fUt = u => { const o = Array(F.h).fill(0); for (let i = 0; i < F.h; i++) for (let j = 0; j < F.h; j++) if (F.Us[i][j]) o[j] += F.Us[i][j] * u[i]; return o.map(x => x / 9); };
-const fWm = u => u.map((_, i) => u[F.W[i]]);
-const f2s = u => F.S.map(r => r.reduce((s, x, j) => s + x * u[j], 0) / (q + 1));
-function fEnergy(u) { return F.groups.map(g => { const x = g.V.map(v => v.reduce((s, a, i) => s + a * u[i], 0));
-  return g.layers.map(Q => { let s = 0; for (let a = 0; a < x.length; a++) for (let b = 0; b < x.length; b++) s += x[a] * Q[a][b] * x[b]; return Math.max(0, s); }); }); }
-const fMatter = en => en.reduce((s, e, gi) => F.groups[gi].photon ? s : s + e.reduce((a, b) => a + b, 0), 0);
-function fStart() {
-  const mode = document.getElementById('fstart').value, c = F.W.findIndex((w, i) => w !== i), c0 = Math.max(0, c), u = Array(F.h).fill(0);
-  const put = (i, a) => { u[i] += a / F.sm[i]; };
-  if (mode === 'one' || c < 0) put(c0, 1); else if (mode === 'even') { put(c0, 0.5); put(F.W[c0], 0.5); } else { put(c0, 0.5); put(F.W[c0], -0.5); }
-  fu = u; fuPrev = u; fph = 1; fsteps = []; fdir = 0; fn0 = fMatter(fEnergy(u)); fRead(); fDraw();
-}
-function fAct(kind) { fuPrev = fu; fu = kind === 'U' ? fUs(fu) : kind === 'Ut' ? fUt(fu) : kind === 'W' ? fWm(fu) : f2s(fu); fph = 0; fsteps.push(kind); fRead(); }
-function fRead() {
-  const en = fEnergy(fu), mat = fMatter(en), ev = fu.map((x, i) => (x + fu[F.W[i]]) / 2), od = fu.map((x, i) => (x - fu[F.W[i]]) / 2);
-  const ph = en[F.groups.findIndex(g => g.photon)][0], evm = Math.max(0, ev.reduce((s, x) => s + x * x, 0) - ph), odm = od.reduce((s, x) => s + x * x, 0);
-  const a = fWm(fUs(fWm(fu))), b = fUt(fu), diff = Math.max(...a.map((x, i) => Math.abs(x - b[i]))) / Math.max(1e-300, ...b.map(Math.abs));
-  const name = {U: '↓3', Ut: '↑3', W: 'W', T2: '(2)'};
-  document.getElementById('fread').innerHTML =
-    '<b>moves so far</b><span class="mono">' + (fsteps.length ? fsteps.map(k => name[k]).join(' ') : 'none') + '</span>' +
-    '<b>matter left</b><span class="mono">' + (fn0 > 0 ? (mat / fn0 < 1e-24 ? '0 (exactly even)' : Math.sqrt(mat / fn0).toExponential(2) + ' of the start') : 'none') + '</span>' +
-    '<b>Fricke-odd share</b><span class="mono">' + (mat > 1e-24 * Math.max(fn0, 1e-300) ? (100 * odm / (evm + odm)).toFixed(1) + '% of the matter' : '—') + '</span>' +
-    '<b>W·↓3·W vs ↑3</b><span class="mono">differ by ' + diff.toExponential(1) + ' on this light</span>';
-  const tot = evm + odm, bar = document.getElementById('fbar');
-  bar.innerHTML = tot > 1e-24 * Math.max(fn0, 1e-300) ? '<div style="width:' + (100 * evm / tot) + '%;background:var(--matter)"></div><div style="width:' + (100 * odm / tot) + '%;background:var(--hi)"></div>' : '';
-}
-function fDraw() {
-  const s = fph * fph * (3 - 2 * fph), u = fu.map((x, i) => (1 - s) * fuPrev[i] + s * x), en = fEnergy(u);
-  let emax = 1e-300; en.forEach((e, gi) => { if (!F.groups[gi].photon) e.forEach(x => { if (x > emax) emax = x; }); });
-  const lit = fMatter(en) > 1e-24 * Math.max(fn0, 1e-300);
-  // the ergosphere with each circle's copies stacked outward
-  { const cv = document.getElementById('ergo3'), [ctx, W, H] = canvasSize(cv, 0.72), Mh = 5 / 4, ah = 1, S = (Math.min(W, H) / 2 - 16) / 3.1;
-    ctx.clearRect(0, 0, W, H);
-    const cyw = Math.cos(fyaw), syw = Math.sin(fyaw), cp = Math.cos(fpitch), sp = Math.sin(fpitch);
-    const P = (r, th, phh) => { const x = r * Math.sin(th) * Math.cos(phh), y = r * Math.sin(th) * Math.sin(phh), z = r * Math.cos(th);
-      const x1 = x * cyw + y * syw, y1 = -x * syw + y * cyw, zz = z * cp - y1 * sp; return [W / 2 + S * x1, H / 2 - S * zz]; };
-    const rOut = th => Mh + Math.sqrt(Math.max(0, Mh * Mh - ah * ah * Math.cos(th) ** 2));
-    const ring = (rf, th) => { ctx.beginPath(); for (let k = 0; k <= 72; k++) { const q2 = P(rf, th, k * Math.PI / 36); k ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); };
-    ctx.globalAlpha = 0.3; ctx.strokeStyle = '#555'; ctx.lineWidth = 1;
-    for (let k = 0; k < 12; k++) { const phh = k * Math.PI / 6; ctx.beginPath(); for (let j = 0; j <= 60; j++) { const th = j * Math.PI / 60, q2 = P(2, th, phh); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
-    ctx.strokeStyle = css('--hi'); ctx.globalAlpha = 0.45;
-    for (let k = 0; k < 12; k++) { const phh = k * Math.PI / 6; ctx.beginPath(); for (let j = 0; j <= 60; j++) { const th = j * Math.PI / 60, q2 = P(rOut(th), th, phh); j ? ctx.lineTo(q2[0], q2[1]) : ctx.moveTo(q2[0], q2[1]); } ctx.stroke(); }
-    F.groups.forEach((g, gi) => { if (g.photon) return; const th = Math.acos(Math.max(-1, Math.min(1, g.lam / 4)));
-      g.layers.forEach((_, j) => { const rr = rOut(th) * (1 + 0.11 * j), w = Math.sqrt(en[gi][j] / emax);
-        ctx.setLineDash([2, 3]); ctx.globalAlpha = 0.18; ctx.lineWidth = 0.6; ctx.strokeStyle = css('--muted'); ring(rr, th); ctx.setLineDash([]);
-        if (lit && w > 0.02) { ctx.globalAlpha = 0.1 + 0.9 * w; ctx.lineWidth = 0.5 + 3.5 * w; ctx.strokeStyle = css('--matter'); ring(rr, th); } }); });
-    ctx.globalAlpha = 1; ctx.fillStyle = css('--muted'); ctx.font = '12px sans-serif';
-    ctx.fillText('page ' + F.page + ' at (2): strand j = the copy pressed j − 1 more times at 3, stacked outward', 10, H - 8);
-    const top = P(3, 0, 0); ctx.fillText('spin axis', top[0] + 4, Math.max(12, top[1])); }
-  // the ladder: circles by lambda, strands by row
-  { const cv = document.getElementById('lad'), [ctx, W, H] = canvasSize(cv, 0.26), L = 70, R = 10, T = 8, Bm = 22, rows = F.dmax;
-    ctx.clearRect(0, 0, W, H); const X = v => L + (W - L - R) * (v + 4.3) / 8.6, rh = (H - T - Bm) / rows, cw = Math.max(4, (W - L - R) / 110);
-    ctx.font = '11px sans-serif'; ctx.textAlign = 'right'; ctx.fillStyle = css('--muted');
-    for (let j = 0; j < rows; j++) ctx.fillText('strand ' + (j + 1), L - 6, T + rh * (rows - j - 0.5) + 4);
-    ctx.textAlign = 'center'; [-4, -2, 0, 2, 4].forEach(v => ctx.fillText(v, X(v), H - 6));
-    ctx.strokeStyle = css('--hi'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(L, H - Bm); ctx.lineTo(W - R, H - Bm); ctx.stroke();
-    F.groups.forEach((g, gi) => { if (g.photon) return; g.layers.forEach((_, j) => { const x = X(g.lam) - cw / 2, y = T + rh * (rows - j - 1) + 2, w = Math.sqrt(en[gi][j] / emax);
-      ctx.globalAlpha = 1; ctx.strokeStyle = css('--line'); ctx.lineWidth = 1; ctx.strokeRect(x, y, cw, rh - 4);
-      if (lit && w > 0.02) { ctx.globalAlpha = 0.15 + 0.85 * w; ctx.fillStyle = css('--matter'); ctx.fillRect(x, y, cw, rh - 4); } }); });
-    ctx.globalAlpha = 1; ctx.textAlign = 'left'; ctx.fillStyle = css('--muted'); ctx.fillText('λ at (2)', 6, H - 6); }
-}
-function fSetPage(k) { fSetup(k); fStart(); }
-(() => {
-  const fs = document.getElementById('fpage');
-  FR.forEach((pf, k) => { if (pf.classes < 2) return; const o = document.createElement('option'); o.value = k; o.textContent = pf.page + ' (' + pf.classes + ' classes)'; fs.appendChild(o); });
-  fs.value = FR.length - 1; fs.addEventListener('change', () => fSetPage(+fs.value));
-  document.getElementById('fstart').addEventListener('change', fStart);
-  document.getElementById('fU').onclick = () => { fdir = 0; fAct('U'); };
-  document.getElementById('fUt').onclick = () => { fdir = 0; fAct('Ut'); };
-  document.getElementById('fW').onclick = () => { fdir = 0; fAct('W'); };
-  document.getElementById('f2').onclick = () => { fdir = 0; fAct('T2'); };
-  document.getElementById('fplayU').onclick = () => { fdir = 1; };
-  document.getElementById('fplayUt').onclick = () => { fdir = -1; };
-  document.getElementById('freset').onclick = fStart;
-  const cv = document.getElementById('ergo3');
-  cv.addEventListener('pointerdown', ev => { fdrag = [ev.clientX, ev.clientY]; });
-  window.addEventListener('pointermove', ev => { if (!fdrag) return; fyaw += (ev.clientX - fdrag[0]) * 0.01; fpitch = Math.max(-1.4, Math.min(1.4, fpitch + (ev.clientY - fdrag[1]) * 0.01)); fdrag = [ev.clientX, ev.clientY]; fDraw(); });
-  window.addEventListener('pointerup', () => { fdrag = null; });
-  setInterval(() => {
-    const now = performance.now(), dt = Math.min(1000, now - (flast || now)); flast = now;
-    if (!fdrag) fyaw += 0.008;
-    if (fph < 1) fph = Math.min(1, fph + dt / 800);
-    else if (fdir) { const mat = fMatter(fEnergy(fu)); if (mat > 1e-24 * fn0 && fsteps.length < 16) fAct(fdir > 0 ? 'U' : 'Ut'); else fdir = 0; }
-    fDraw();
-  }, 40);
-  fSetPage(FR.length - 1);
-})();
-window.addEventListener('resize', () => { if (F) fDraw(); });
-setPage(3); drawSpec(); drawTower();
-</script>
-</body>
-</html>
-"""
+// ---- light on the page
+let SRC = 0, LT = [], HIST = [], DIST = [], POS = [], run = 0; const TINY = 1e-13;
+const left = () => { const P = page(NP); return Math.sqrt(LT.reduce((s, x, i) => { const e = P.size[i] / P.W; return s + e * (x / e - 1) ** 2; }, 0)); };
+function begin(){ const P = page(NP), H = P.H; SRC = Math.min(SRC, H - 1); LT = P.size.map((_, i) => +(i === SRC)); HIST = [[left(), '']]; DIST = new Array(H).fill(-1); DIST[SRC] = 0; const Q = [SRC]; while (Q.length){ const i = Q.shift(); P.B[i].forEach((b, j) => { if (b && DIST[j] < 0){ DIST[j] = DIST[i] + 1; Q.push(j); } }); }
+  const D = Math.max(...DIST), ang = new Array(H).fill(0); let cum = 0; POS = new Array(H); for (let r = 0; r <= D; r++){ let ring = DIST.map((d, i) => d === r ? i : -1).filter(i => i >= 0); if (r > 1){ const k = i => { let x = 0, y = 0; P.B[i].forEach((b, j) => { if (b && DIST[j] === r - 1){ x += Math.cos(ang[j]); y += Math.sin(ang[j]); } }); return Math.atan2(y, x); }; ring = ring.map(i => [k(i), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]); }
+    const R = r === 0 ? 0 : Math.sqrt((cum + ring.length / 2) / H) * 225 + (H < 20 ? 25 : 8); cum += ring.length; const off = r > 1 ? Math.atan2(ring.reduce((s, i, m) => s + Math.sin(angMean(P, i, ang, r) - 2 * Math.PI * m / ring.length), 0), ring.reduce((s, i, m) => s + Math.cos(angMean(P, i, ang, r) - 2 * Math.PI * m / ring.length), 0)) : -Math.PI / 2; ring.forEach((i, m) => { ang[i] = 2 * Math.PI * m / ring.length + off; POS[i] = [260 + R * Math.cos(ang[i]), 260 + R * Math.sin(ang[i])]; }); } drawNet(); }
+function angMean(P, i, ang, r){ let x = 0, y = 0; P.B[i].forEach((b, j) => { if (b && DIST[j] === r - 1){ x += Math.cos(ang[j]); y += Math.sin(ang[j]); } }); return Math.atan2(y, x); }
+function step(big){ const P = page(NP), M = big ? P.U : P.B, q = big ? 9 : 5, N2 = LT.map(() => 0); LT.forEach((x, i) => { if (x) M[i].forEach((b, j) => { if (b) N2[j] += x * b / q; }); }); LT = N2; HIST.push([left(), big ? 'big' : 'small']); drawNet(); }
+function drawNet(){ const P = page(NP), H = P.H; let s = '', d = ''; for (let i = 0; i < H; i++) for (let j = i + 1; j < H; j++) if (P.B[i][j]) d += `M${POS[i][0].toFixed(1)},${POS[i][1].toFixed(1)}L${POS[j][0].toFixed(1)},${POS[j][1].toFixed(1)}`; s += `<path d="${d}" stroke="var(--muted)" stroke-opacity="${H > 50 ? .28 : .55}" stroke-width="1" fill="none"/>`;
+  for (let i = 0; i < H; i++){ const g = LT[i] * P.W / P.size[i], hot = g > 1 ? Math.min(1, Math.log(g) / Math.log(H > 50 ? 25 : 10)) : 0, cold = g < 1 ? 1 - g : 0, r = (H > 50 ? 7.5 : 15) * Math.sqrt(P.size[i] / 60), o = Math.max(hot, cold); s += `<circle cx="${POS[i][0].toFixed(1)}" cy="${POS[i][1].toFixed(1)}" r="${r}" fill="var(--panel)" stroke="var(--ink)" stroke-opacity=".7"/><circle data-i="${i}" cx="${POS[i][0].toFixed(1)}" cy="${POS[i][1].toFixed(1)}" r="${r}" fill="${hot ? 'var(--s2)' : 'var(--s1)'}" fill-opacity="${o < .004 ? 0 : (.12 + .88 * o).toFixed(3)}" data-tip="${num(g, 4)} times its share"/>`; }
+  svg('c-net', 520, 520, 'the routes of the page as a network, with the light on them', s); const m = HIST.at(-1)[0], m0 = HIST[0][0], gone = m0 === 0 || m / m0 < TINY; $('hnet').textContent = NP === 1 ? 'Page 1: one route, and it has all the light' : `Page ${NP}: ${H} routes, five neighbours each`;
+  const nb = HIST.filter(h => h[1] === 'big').length, ns = HIST.length - 1 - nb; kv('nkv', [['small steps so far', ns], ['big steps so far', nb], ['routes with light', `${LT.filter(x => x > 1e-15).length} of ${H}`], ['all the light', num(LT.reduce((a, b) => a + b, 0), 6)], ['matter left', m0 === 0 ? 'there is none' : gone ? 'none' : m === m0 ? 'all of it' : m / m0 > .001 ? num(m / m0, 4) + ' of the start' : (m / m0).toExponential(1).replace('e-', ' · 10^−').replace(/\^−(\d+)/, '<sup>−$1</sup>') + ' of the start']]); drawLog(); }
+function drawLog(){ const W = 440, H = 250, T = Math.max(12, HIST.length - 1), X = t => 44 + t / T * (W - 58), lo = -5, Y = v => 14 + (v / lo) * (H - 52), m0 = HIST[0][0] || 1; let s = ''; for (let k = 0; k >= lo; k--) s += `<line x1="44" x2="${W - 14}" y1="${Y(k)}" y2="${Y(k)}" stroke="var(--line)"/>` + txt(38, Y(k) + 4, k ? `10<tspan dy="-5" font-size="9">−${-k}</tspan>` : '1', 'text-anchor="end"'); for (let t = 0; t <= T; t += T > 16 ? 5 : 2) s += txt(X(t), H - 8, t, 'text-anchor="middle"');
+  const e = Math.min(T, lo / Math.log10(.8)); s += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(e)}" y2="${Y(e * Math.log10(.8))}" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width="1.6"/>`; let p = null; HIST.forEach(([m, w], t) => { const g = HIST[0][0] === 0 || m / m0 < TINY, y = g ? H - 30 : Y(Math.max(lo - .2, Math.log10(m / m0))), c = w === 'big' ? 'var(--s2)' : w ? 'var(--s1)' : 'var(--ink)'; if (p) s += `<line x1="${p[0]}" y1="${p[1]}" x2="${X(t)}" y2="${y}" stroke="${c}" stroke-width="2" stroke-opacity=".6"/>`; s += g ? `<circle cx="${X(t)}" cy="${y}" r="5" fill="var(--panel)" stroke="${c}" stroke-width="2"/>` + (t && !p[2] ? txt(X(t) + 4, y - 11, 'gone', 'font-weight="700"') : '') : `<circle cx="${X(t)}" cy="${y}" r="4" fill="${c}"/>`; p = [X(t), y, g]; }); svg('c-log', W, H, 'the matter left after each step', s); }
+{ // the page's own check: on pages 2, 3 and 4 the big step removes the matter after exactly n − 1 steps, and a small step leaves at most 0.8 of it
+  let ok = true; for (const n of [2, 3]){ const P = page(n); for (let a = 0; a < P.H; a += 3){ let L = P.size.map((_, i) => +(i === a)); const m = () => Math.sqrt(L.reduce((s, x, i) => { const e = P.size[i] / P.W; return s + e * (x / e - 1) ** 2; }, 0)), go = (M, q) => { const R = L.map(() => 0); L.forEach((x, i) => M[i].forEach((b, j) => { R[j] += x * b / q; })); L = R; }; const m0 = m(); go(P.B, 5); if (m() > .8 * m0 + 1e-12) ok = false; for (let k = 1; k < n; k++){ if (k > 1 && m() < 1e-9) ok = ok && a > 0; go(P.U, 9); } if (m() > 1e-12) ok = false; } } $('c-net').dataset.ok = ok; }
+$('c-net').addEventListener('click', e => { if (e.target.dataset.i){ halt(); SRC = +e.target.dataset.i; begin(); } }); const halt = () => { clearInterval(run); run = 0; $('play').textContent = 'play small steps'; }; $('s2').onclick = () => { halt(); step(false); }; $('s3').onclick = () => { halt(); step(true); }; $('again').onclick = () => { halt(); begin(); }; $('play').onclick = () => { if (run){ halt(); return; } $('play').textContent = 'stop'; step(false); run = setInterval(() => { step(false); if (HIST.length > 40) halt(); }, 700); };
 
+// ---- the notes
+function notesOf(n){ const P = page(n); return jacobi(P.B.map((r, i) => r.map((b, j) => b * Math.sqrt(P.size[i] / P.size[j])))).vals; }
+function drawNotes(){ const L = {2: null, 3: null, 4: null}; for (const n of [2, 3, 4]) L[n] = notesOf(n).filter(x => x < 4.5); const W = 760, H = 236, X = v => 74 + (v + 4.3) / 9.7 * (W - 92), Y = n => 26 + (n - 1) * 38; let s = `<rect x="${X(4)}" y="8" width="${X(5) - X(4)}" height="${Y(5) + 6}" fill="var(--s2)" fill-opacity=".08"/>` + txt((X(4) + X(5)) / 2, 230, 'empty', 'text-anchor="middle"'); L[1] = []; L[5] = PAGE5;
+  for (let n = 1; n <= 5; n++){ s += txt(8, Y(n) + 4, 'page ' + n, 'font-weight="600"') + `<line x1="${X(-4)}" x2="${X(4)}" y1="${Y(n)}" y2="${Y(n)}" stroke="var(--line)"/><path d="${L[n].map(v => `M${X(v).toFixed(2)},${Y(n) - 11}v22`).join('')}" stroke="var(--s1)" stroke-width="${n < 4 ? 2 : n === 4 ? 1.1 : .6}" stroke-opacity="${n < 4 ? .9 : n === 4 ? .6 : .28}" fill="none"/><circle cx="${X(5)}" cy="${Y(n)}" r="5" fill="var(--ink)"/>`; } for (let v = -4; v <= 5; v++) s += txt(X(v), 214, num(v), 'text-anchor="middle"'); svg('c-spec', W, H, 'the notes of pages one to five', s);
+  const has = (A, B, k) => A.every(v => B.filter(w => Math.abs(w - v) < 1e-3).length >= k); $('c-spec').dataset.ok = [2, 3, 4, 5].every(n => L[n].length === (3 ** (2 * n - 3) - 1) / 2 && L[n].every(v => Math.abs(v) < 4 + 1e-3)) && Math.abs(L[2][0] + 1) < 1e-9 && has(L[2], L[3], 2) && has(L[3], L[4], 1) && has(L[4], L[5], 1);
+  // heaps, and the law of the endless city with five roads: 5/(2π) √(16 − λ²)/(25 − λ²)
+  const N2 = 32, w = 8 / N2, bin = new Array(N2).fill(0); PAGE5.forEach(v => { bin[Math.max(0, Math.min(N2 - 1, Math.floor((v + 4) / w)))]++; }); const km = v => 5 / (2 * Math.PI) * Math.sqrt(Math.max(0, 16 - v * v)) / (25 - v * v), KH = 230, top = Math.max(...bin.map(b => b / PAGE5.length / w), .2) * 1.08, KY = v => KH - 28 - v / top * (KH - 44); let t = '', area = 0; bin.forEach((b, i) => { const x = X(-4 + i * w); t += `<rect x="${x + 1}" y="${KY(b / PAGE5.length / w)}" width="${X(w) - X(0) - 2}" height="${KY(0) - KY(b / PAGE5.length / w)}" fill="var(--s1)" fill-opacity=".55" data-tip="${b} notes"/>`; }); const pts = []; for (let v = -4; v <= 4.0001; v += .02){ pts.push([v, km(v)]); area += km(v) * .02; }
+  t += `<path d="${line(pts, X, KY)}" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="${X(-4)}" x2="${X(5)}" y1="${KY(0)}" y2="${KY(0)}" stroke="var(--muted)"/>`; for (let v = -4; v <= 4; v += 2) t += txt(X(v), KH - 8, num(v), 'text-anchor="middle"'); svg('c-km', W, KH, 'the notes of page five in heaps against the law of the endless city', t); let ks = 0, c = 0; const S5 = PAGE5.slice().sort((a, b) => a - b); S5.forEach((v, i) => { while (c < pts.length && pts[c][0] < v) c++; const F = pts.slice(0, c).reduce((s, p) => s + p[1] * .02, 0); ks = Math.max(ks, Math.abs(F - i / S5.length)); }); $('c-km').dataset.ok = Math.abs(area - 1) < .01 && ks < .05; }
 
-def main():
-    data = json.load(open(SRC))
-    for pg in data['pages']:
-        assert all(sum(r) == data['q'] + 1 for r in pg['B'])
-    fr = []
-    for pg in json.load(open(FRK)):
-        v = pg['viewer']
-        assert all(sum(r) == 5 for r in v['B']) and all(sum(r.values()) == 9 for r in v['U3'])
-        assert all(v['W'][v['W'][c]] == c for c in range(pg['classes'])) and pg['W_U3_W_eq_U3_adjoint']
-        fr.append({'page': pg['page'], 'level': pg['level'], 'classes': pg['classes'], 'units': v['units'], 'W': v['W'], 'U3': v['U3'],
-                   'B': [{str(j): x for j, x in enumerate(r) if x} for r in v['B']]})
-    html = (HTML.replace('__NAV__', PAGES_NAV).replace('__DATA__', json.dumps(data, separators=(',', ':')))
-            .replace('__FRICKE__', json.dumps(fr, separators=(',', ':'))))
-    out = P('dag', 'viewer', 'tower.html')
-    open(out, 'w').write(html)
-    print(f"wrote dag/viewer/tower.html ({os.path.getsize(out) // 1024} KB), pages "
-          + ', '.join(f"{p['page']} ({p['classes']} classes)" for p in data['pages']))
+// ---- the other tower
+function drawFloor(){ const l = +$('lam').value / 100, th = Math.acos(l / (2 * Math.SQRT2)), F = [['the ground', 1], ['degree 2', 2], ['degree 10', 10], ['degree 50', 50]], W = 520, H = 190; $('lv').textContent = num(l); let s = ''; F.forEach(([t, k], i) => { const cx = 65 + i * 130, cy = 80, R = 48, a = (k * th) % (2 * Math.PI), c = Math.cos(k * th); s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="1.4"/><line x1="${cx - R}" x2="${cx + R}" y1="${cy}" y2="${cy}" stroke="var(--line)"/><path d="M${cx + 16},${cy}A16,16 0 ${a > Math.PI ? 1 : 0} 0 ${cx + 16 * Math.cos(a)},${cy - 16 * Math.sin(a)}" fill="none" stroke="var(--muted)"/><line x1="${cx}" y1="${cy}" x2="${cx + R * Math.cos(a)}" y2="${cy - R * Math.sin(a)}" stroke="var(--s1)" stroke-width="2.4"/><line x1="${cx + R * c}" x2="${cx + R * c}" y1="${cy - R * Math.sin(a)}" y2="${cy}" stroke="var(--s2)" stroke-dasharray="3 3"/><circle cx="${cx + R * c}" cy="${cy}" r="4.5" fill="var(--s2)"/>` + txt(cx, 156, num(c, 3), 'text-anchor="middle" font-weight="700"') + txt(cx, 176, t, 'text-anchor="middle"') + txt(cx, 20, k === 1 ? 'θ' : k + 'θ', 'text-anchor="middle"'); }); svg('c-floor', W, H, 'one angle, and the same angle twice, ten times and fifty times', s);
+  // the rungs by their recursion, against the angle
+  const dk = k => { let a = 2, b = l; for (let i = 1; i < k; i++) [a, b] = [b, l * b - 2 * a]; return b; }, r2 = dk(2), r10 = dk(10), r50 = dk(50); kv('fkv', [['on the ground', `${num(l)}, at most 2√2`], ['degree 2: λ² − 4', `${num(r2, 3)}, at most 4`], ['degree 10', `${num(r10, 2)}, at most 64`], ['degree 50', `${(r50 / 2 ** 26).toFixed(4).replace('-', '−')} of the largest, which is 2<sup>26</sup>`]]); $('c-floor').dataset.ok = Math.abs(r2 - (l * l - 4)) < 1e-9 && Math.abs(r10 - 64 * Math.cos(10 * th)) < 1e-6 && Math.abs(r50 / 2 ** 26 - Math.cos(50 * th)) < 1e-6; }
+$('lam').addEventListener('input', drawFloor);
 
+function setPage(n){ halt(); const P = page(n), old = NP; NP = n; SEL = old === n ? SEL : Math.floor([4, 37, 340, 3065][n - 1]); SRC = 0; document.querySelectorAll('#pgs button').forEach(b => b.classList.toggle('on', +b.dataset.n === n)); $('bn').textContent = ['', 'one road', 'two roads', 'three roads', 'four roads'][n]; $('bt').textContent = nice(P.W); $('bc').textContent = P.H; drawDisc(); drawIco(); begin(); }
+$('pgs').innerHTML = [1, 2, 3, 4].map(n => `<button class="btn sm" data-n="${n}">${n}</button>`).join(' '); $('pgs').addEventListener('click', e => { if (e.target.dataset.n) setPage(+e.target.dataset.n); }); SEL = 340; setPage(3); drawFloor(); setTimeout(drawNotes, 30);
+'''
 
 if __name__ == '__main__':
-    main()
+    P5 = json.load(open(N.P('intake', 'raw', 'plans_2026-11-22', 'hecke_touch', 'scratch', 'tower_graphs.json')))['page5_spectrum']
+    if len(P5) != 1093 or max(map(abs, P5)) > 4 + 1e-9:
+        raise SystemExit('tower: the notes of page 5 are not 1093 numbers in [-4, 4]')
+    N.build('tower', 'The tower', CITED, BODY, SCRIPT.replace('__P5__', json.dumps([round(x, 4) for x in sorted(P5)], separators=(',', ':'))),
+            [('roads', 'Ten roads'), ('light', 'Light on a page'), ('forget', 'Two ways to forget'), ('notes', 'The notes'), ('other', 'The other tower'), ('open-s', 'What is proved')], {})

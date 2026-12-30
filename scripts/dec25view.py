@@ -524,7 +524,7 @@ def main():
     data = {'thms': thms, 'cited': CITED, 'a4': a4 + [0], 'a8': a8 + [759],
             'codes': ['D₂₄', 'D₁₆E₈', 'E₈³', 'D₁₂²', 'D₁₀E₇²', 'D₈³', 'D₆⁴', 'D₄⁶', 'A₁²⁴ (Golay)'], 'sage': sage}
     nav = viewer_nav.nav_for('dec25.html')
-    css = src('scripts/towerview.py')
+    css = src('scripts/towerbenchview.py')
     css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     page = HTML.replace('__CSS__', css).replace('__NAV__', nav).replace('__DATA__', blob)

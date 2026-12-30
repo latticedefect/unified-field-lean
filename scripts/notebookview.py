@@ -644,7 +644,7 @@ def main():
     group('open', 'O', 'What is open', ''.join(cell('text', bhtml(b)) for b in opn), '%d items · %s' % (nopen, OPEN), True)
 
     lead = blocks(readme[re.search(r'^# .*$', readme, re.M).end():])[:2]
-    css = open(P('scripts', 'towerview.py'), encoding='utf-8').read()
+    css = open(P('scripts', 'towerbenchview.py'), encoding='utf-8').read()
     css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
     figlinks = ' · '.join('<a href="#%s">%s</a>' % (f[0], esc(f[1])) for f in FIGS.values())
     dc = collections.Counter(distinct.values())

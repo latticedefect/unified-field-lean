@@ -149,7 +149,7 @@ def main():
             sys.exit(f'gallery: 691 does not divide p¹¹ + 1 − τ(p) at {p}')
         steps.append([p, x])
     data = {'steps': steps, 'badges': badges, 'lean': LEAN}
-    css = open(P('scripts', 'towerview.py'), encoding='utf-8').read()
+    css = open(P('scripts', 'towerbenchview.py'), encoding='utf-8').read()
     css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
     page = PAGE.replace('__CSS__', css).replace('__NAV__', viewer_nav.nav_for('gallery.html')).replace(
         '__DATA__', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
