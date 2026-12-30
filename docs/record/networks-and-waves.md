@@ -460,7 +460,12 @@ representation is the truncated shift, and its eigenvalues are exactly the zeros
 `echo_model`): the theorem of the modular surface, with the echo in place of `φ`. The photon at `z = 1/√2` is a pole and imposes one constraint,
 `Σ_j 2^{−j/2} g(−1 − j) = 0`, the discrete `∫ g e^{u/2} = 0` (`photon_pole_167`, `photon_constraint_167`, `photon_not_eigen_167`); the golden pair cancels out of the
 echo and is never an eigenvalue (`golden_points_167`, `golden_not_eigen_167`); every nonzero eigenvalue solves the secular equation (`secular_of_isEigenZ_167`); and
-the ray alone has none (`ray_no_eigen`). `dim K = 25` at the cell `12` is a Sage count, not a theorem.
+the ray alone has none (`ray_no_eigen`). `dim K = 25` at the cell `12` is a Sage count, not a theorem. **Bound states of an opened network** (Track K1, `RH.WaveSystem.TrackK1`). For a Ramanujan network
+opened into Serre's ray, at every prime level and every cell, the bound energies are real, the vacuum is a simple pole of the echo that never cancels, and
+there is at most one bound state below the band and one between the band and the vacuum, decided by the signs of `Pz(±1)`: Levinson's count
+`1 + [Pz(−1) < 0] + [Pz(1) > 0]`, matched on 168 cells in Sage; one mode outside the band forces a second bound state, and the ray and the network make one
+system (`fk_at_root`, `conv_below`, `conv_above`, `second_bound_state`, `ray_and_network`). At 167 the vacuum is the only bound state at the loop cells
+`0, 12, 14`. "Ramanujan implies only the vacuum is bound" is false, and the edge-sign count replaces it.
 
 ## Classical theorems first proved in Lean here
 
