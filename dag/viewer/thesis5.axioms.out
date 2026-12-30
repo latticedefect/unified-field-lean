@@ -1,5 +1,6 @@
 -- module Vendor/Nov01/RicciBrandt/BrandtMatrix167.lean 2d8941fbf3741684
 -- module Vendor/Whole/Dec30/ThesisCh5/Hagedorn.lean 522b6db9c7e40b85
+-- module Vendor/Whole/Dec30/ThesisCh5/Network.lean 3c071acc1743f667
 -- module Vendor/Whole/Dec30/ThesisCh5/Readings.lean ab6b834afe65b155
 -- module Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/HagedornGibbsBias.lean 218e3e726bd4210c
 -- module Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/SpinlessBootstrap.lean 79aec3a1559c1c33
@@ -41,6 +42,14 @@
 'RH.ThesisCh5.margin_is_kerr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.hop_ads5_on_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.one_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.same_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.is_isogeny_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.phi_two_correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.frobenius_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.golden_is_frobenius_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.cusp_in_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.hagedorn_margin_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.network' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Framework.Substrate.HagedornGibbsBias.quartic_closed_form' depends on axioms: [propext, Quot.sound]
 'Framework.Substrate.HagedornGibbsBias.hyper_quartic_closed_form' depends on axioms: [propext, Quot.sound]
 'Framework.Substrate.HagedornGibbsBias.bartholdi_ihara_end' depends on axioms: [propext, Quot.sound]
@@ -70,4 +79,4 @@
  Classical.choice,
  Quot.sound]
 'Framework.Substrate.SpinlessBootstrap.photon_past_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7972 MB, largest Lean process 2776 MB, 4 s compiling, done
+memguard: lowest available 7462 MB, largest Lean process 5544 MB, 24 s compiling, done

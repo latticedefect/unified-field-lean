@@ -490,3 +490,7 @@ In Lean: `hop_eq_inv_hecke`, `offShell_slope_is_hessian`, `condenses_iff_horizon
 `two_horizons_one_hopping`.
 
 **Open.** Which side of `u = 1/3` is hot is left open, as chapter 5 leaves it.
+
+## Thesis chapter 5 on the actual network (join 543, 2026-12-30)
+
+`Vendor/Whole/Dec30/ThesisCh5/Network.lean` (`RH.ThesisCh5`, 8 theorems, standard axioms). It joins the tree's November Lean of the 167 network to the chapter. B₂(167) is the Φ₂-correspondence on the 15 supersingular j-invariants of 167 over 𝔽₁₆₇[i]. Frobenius, which moves exactly the four j's outside 𝔽₁₆₇, is a symmetry, and the golden pair is its odd sector. Graph RH puts every cusp eigenvalue in the band |λ| ≤ 2√2, which is the hypothesis of joins 533 and 537. At the photon's Hagedorn point the holonomy Hessian is at least 1 − 2√2/3 on the cusp space.

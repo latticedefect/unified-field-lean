@@ -15018,3 +15018,37 @@ Tom: "isn't the frey cureve like a big deal", "Build the Frey chain" (on "Lean: 
 **What it is not.** `TwinFreySign` (Deligne's local constants, Rohrlich's `w_p = −a_p` at the nodes, `w₂ = (−2/n)`) is classical and named here, not proved in Lean; the average is `TwinParityZ` rewritten, not proved. From memory, not in the tree: Tao's logarithmically averaged two-point Chowla (2016) is the logarithmic average of these signs tending to `0`.
 
 **Triviality.** `twin_parity_nodes` drops a character that is identically `1` (a computation in `ZMod 8`); `twinFrey_sign` is `exists_sign` at `E_n`; the content is the join: the twin parity, the curve's nodes, its root number and its rank, one sign.
+
+## 543. Chapter 5 on the actual network: the Φ₂-correspondence on the 15 supersingular j-invariants, the golden pair as the Frobenius-odd sector, every cusp eigenvalue in the band, and the Hagedorn margin as an operator inequality, 2026-12-30
+
+Tom: "anything else with chapter 5 conncetionsn with new or exxisting lean here". Lean: `Vendor/Whole/Dec30/ThesisCh5/Network.lean` (`RH.ThesisCh5`, 8 theorems, `#print axioms` in `ThesisCh5/NetworkAxioms.lean`, standard; built under memguard, 31 s, peak 5.9 GB; it does not import the Hagedorn chain; receipt `compute/sage/thesis_ch5/axioms.out`, now 33 lines).
+
+**What was there**, used by name. The tree had the chapter's operator in Lean since November 1, under several frozen copies of the matrix, and nothing joined it to the chapter:
+- `RH.Thesis.FLT167`: `ssJ`, the 15 supersingular j-invariants of 167 in 𝔽₁₆₇[i], with `ssJ 0 = 1728` and `ssJ 11 = 0`. Also `brandt167_eq_card_isoNbr_vendored`, `fibrePoly_phiTwo_ssJ_vendored` (FLT's Φ₂(jᵢ, Y) = ∏ⱼ (Y − jⱼ)^{B_ij}) and `brandt167_frob_invariant_vendored` (proved from Φ₂'s Galois-equivariance).
+- `RH.Thesis.GoldenFive`: `brandt167_gold1_vendored`, `brandt167_gold2_vendored`.
+- `RH.Thesis.Ramanujan167`: `brandt167_ihara_rh_vendored` (every photon-free Ihara root has |u|² = ½).
+- `RH.Thesis.RicciBrandt167.L167_gap_quad`.
+- `RH.Thesis.RicciClip.H167_ker_eq_span_photon`.
+
+**What is here.**
+- **`same_matrix`**: the frozen `brandt167` copies and the thesis's `B167`, the matrix the chapter 5 page reads, are one matrix.
+- **`is_isogeny_graph`**, **`phi_two_correspondence`**: chapter 5 §5.1 on the actual curves. Row i counts the Φ₂-neighbours of the i-th j-invariant, and Φ₂ factors over the j's with multiplicities B_ij.
+- **`frobenius_symmetry`**: Frobenius, (4 6)(7 8), is a symmetry of the operator. The moved curves are the four j's outside 𝔽₁₆₇: 88 ± 22i and 79 ± 27i.
+- **`golden_is_frobenius_odd`**: e₄ − e₆ and e₇ − e₈ are Frobenius-odd. B maps them as B(e₄ − e₆) = −(e₇ − e₈) and B(e₇ − e₈) = −(e₄ − e₆) − (e₇ − e₈), and B² + B − 1 kills both. This is the Frobenius-flip addendum on the actual matrix.
+- **`cusp_in_band`**: every photon-free eigenvalue has |λ| ≤ 2√2, from graph RH. If λ² > 8, the two real Ihara roots (λ ± √(λ² − 8))/4 would both have square ½ while their product is ½. This discharges the hypothesis of join 533's `photon_first` and join 537's `no_condensation_below_edge` on the real network.
+- **`hagedorn_margin_network`**: the holonomy Hessian (3I − A)/3 at the photon's Hagedorn point is at least 1 − 2√2/3 on the photon-orthogonal complement, chapter 5 item (x) as an operator inequality on ℝ¹⁵.
+- **`network`**: all of the above, with the photon as the only zero mode of H.
+
+**What it teaches.**
+- The three sectors are made of the curves' own arithmetic:
+  - the photon is the constant vector on the fifteen j-invariants;
+  - the golden pair is the two Frobenius-odd vectors on the four j's outside 𝔽₁₆₇, golden because one edge (7 — 8) joins a curve to its own conjugate;
+  - matter is the rest.
+- Joins 533 and 537 hold on the network itself: no cusp mode of the 167 network condenses before the photon, and none has a real horizon.
+
+**Triviality.** `same_matrix` and the golden actions are finite checks on 15 × 15 integer data. `cusp_in_band` is a Vieta argument on top of graph RH. The margin is `L167_gap_quad` divided by 3. The content is the joining.
+
+**Not here.**
+- An elliptic-curve isogeny API: the isogenies are through FLT's Φ₂.
+- The strict inequality 2.639 < 2√2.
+- The one-line composition with `photon_first` itself, which would need the Hagedorn chain (about 9 GB).

@@ -16409,6 +16409,8 @@ import Vendor.Whole.Dec30.ThesisCh8.Axioms
 import Vendor.Whole.Dec30.ThesisCh5.Hagedorn
 import Vendor.Whole.Dec30.ThesisCh5.Readings
 import Vendor.Whole.Dec30.ThesisCh5.Axioms
+import Vendor.Whole.Dec30.ThesisCh5.Network
+import Vendor.Whole.Dec30.ThesisCh5.NetworkAxioms
 import Vendor.Whole.Dec30.GoldenLadder.GoldenPartialSums
 import Vendor.Whole.Dec30.FiveProved.MKSpectral
 import Vendor.Whole.Dec30.GoldenLadder.GoldenErrorTerm
