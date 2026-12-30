@@ -8369,3 +8369,9 @@ Tom: "Zero dilation charge". Join 524 (`RH.KissingSlope`, `DilationCharge.lean`,
 **What it says.** On a self-dual lattice a function equal to its own Fourier transform has zero dilation charge (`dilation_charge_zero`). For the Gaussian: `Σ π‖v‖² e^{−π‖v‖²} = (d/4) Σ e^{−π‖v‖²}` (`quarter_law`; 2 on E₈, 6 on Leech). For the dimension-24 eigenfunction `a`: `a′(2) = −a(0)/32760` (`aRadial_slope`), and from it Math Inc's three slopes `f′(2) = −1/16380`, `a′(2) = −3456i/π`, `b′(2) = −8πi`, with a Lean check that their contour values are not used.
 
 **What it teaches.** The crossing law of the partition function and the slope of the magic function are one identity, the balance of compression and dilation at the self-dual scale, applied to two functions equal to their own transforms.
+
+### 10.490 The 30th: chirality in the twin chain
+
+Tom: "what if chiral?", "wire the chirality into the twin chain". Join 525 (`RH.TwinLink`, 5 theorems, standard axioms).
+
+**What it says.** The mirror swaps the pentagram middle `C¹²` with `C¹⁸`, the pentagram turn of the conjugate fifth unit (`mirror_turn`). At `C¹²` the lower twin splits in `ℤ[φ]` and the upper is inert, at `C¹⁸` the reverse, at the identity both split (`twin_hand`). Kuznetsov's weights and phases are the same on both hands (`kuznetsov_mirror_blind`). The golden ladder's twin rungs are on one hand only (`ladder_one_hand`).
