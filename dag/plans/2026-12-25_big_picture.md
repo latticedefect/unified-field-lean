@@ -7878,6 +7878,14 @@ Tom: "can't we track the levels rungs to primes by the twin primes and the size 
 
 **What it teaches.** The twins are the pairs nearest the critical line at their level, and the measured link weakens rung by rung: twins `−0.062`, cousins `−0.044`, sexy pairs `−0.021`, each matching Kuznetsov. Only rung 1 also has its middle on the vacuum, free light's `p + 1` at the lower prime (`middle_is_light_iff`). That is what lets the twin link meet the icosian count over the lower twin (10.422). The higher rungs keep the square and the phase, not the vacuum.
 
+### 10.424 The 30th: mass is what lies between the colours
+
+Tom, on the origin document: "not the lean but all that clean thing", then "Prove the mass rule". Join 454 (`RH.MassRule`, 33 theorems, standard axioms).
+
+**What it says.** Take the crystal with time along `[111]`, and the three steps up as red, green and blue, each at the speed of light. The mass squared of a path is 4 for every pair of steps whose colours differ, at any length (`mass_rule`). One colour kept is light (`light_iff`). Colours balanced is a body at rest, with all its energy as mass (`rest_iff`, `mass_eq_iff`).
+
+**What it teaches.** "Mass is trapped light", the document's sentence of January, is a theorem of its lattice with the labels exchanged: its balanced photon, `143 + 143 + 143`, lies along the direction it calls time, and so it does not move. Nothing here picks the length of a path, which is where a particle's mass would have to come from.
+
 ### 10.425 The 30th: the twin square is the sixth shell
 
 Tom: "wire the twin square into the sixth shell". Join 455 (`RH.TwinLink`, 6 theorems, standard axioms).
@@ -7895,6 +7903,14 @@ Tom: "wire the sixth shell into the twin chain". Join 456 (`RH.TwinLink`, 3 theo
 Tom: "so the photon moving at 1/3 is the heat speed?", "Derive it from the hole". Join 457 (`RH.HotHole.hot_hole_is_photon_speed`, `eos_eq_tanh_mul`, `stefan_boltzmann`; standard axioms).
 
 **What it says.** Read on the boundary, the AdS hole has energy density `M` and pressure `−F`, and its equation of state is `p/ε = tanh η · tanh(log ρ)`: the vacuum's velocity times the horizon's. It is zero at the photon point, where the hole has no pressure, and rises to `tanh η = 1/(d − 1)` as the hole gets hot and its pressure grows as `T^d`. So the photon point's `1/3` is light's `p/ε` in `3 + 1` dimensions and the hot hole's equation of state; it is also the hole's sound speed at the photon point (section 10.433; corrected from "not a speed of heat"). Hot, sound moves at the relativistic `1/√3`.
+### 10.428 The 30th: a turn costs nothing until it has a hand
+
+Tom: "Give each turn a cost. Sum over all paths with a weight per turn, and see what mass comes out", and, of the origin document, "there is so much stuff in the dereivtive chain clean that could be applied with the alean to make it make sense". Join 458 (`RH.TurnCost`, 38 theorems, standard axioms).
+
+**What it says.** Sum over every path of coloured light, with a weight for each turn from one colour to the next and its conjugate for each turn back. Three waves come out. If both ways to turn weigh the same, one is heavy and two have no mass (`fair_turns_no_mass`). If they do not, light that goes once round red, green and blue comes back with a phase, and that phase is the mass: `√3 m sin(Φ/3)` (`mass_of_phase`), in Dirac's equation (`pair_is_dirac`).
+
+**What it teaches.** This is the document's own rule, "phase closes: massless; does not close: massive", with the loop named: once round the three colours (`closes_iff`). The mass is a handedness. What is still put in is the size of a turn.
+
 ### 10.429 The 30th: every norm, and every rung
 
 Tom: "Prove the even rungs with the ramified √5". Join 459 (`RH.GoldenLadder.{Hecke, PrimeData, EveryNorm}`, 116 names in the folder, standard axioms).
@@ -7915,6 +7931,14 @@ Tom: "Leech designs and Δ²". Join 460 (`RH.LeechDesigns`, 113 theorems, standa
 Tom: "wire the twin chain into the golden ladder". Join 461 (`RH.TwinLink`, 7 theorems, standard axioms).
 
 **What it says.** Every odd rung of the golden ladder whose Lucas number is a lower twin carries 120 times the twin square as its count, and the twin link reads every table wave one below that count over 120 (`lucas_twin_rung`, `twin_chain_on_rung`). Such rungs sit at `m ≡ 5, 7 (mod 8)` (`twin_rung_mod_eight`): rung 5 with `(11, 13)`, rung 7 with `(29, 31)`, rung 13 with `(521, 523)` (`lucas_twin_rungs`). Shell 55 is the first twin rung, and the only one whose twin square is another rung.
+
+### 10.432 The 30th: the mass is how fast the colours are carried round
+
+Tom: "What sets the turn. Look for what fixes the turn weight: the spin of the document's nodes, or the stacking's hand". Join 462 (`RH.TurnHand`, 26 theorems, standard axioms).
+
+**What it says.** The stacking cannot do it. The close-packed crystal has mirrors that contain the time axis; they keep every layer and its letter and exchange the two ways to turn (`relabel_keeps`, `mirror_turn`), so its turns are fair and there is no mass. A rotation about the time axis can. Every turn weight is a fair part and a rotation of the colours, and the mass of the pair is the rate of that rotation, whatever the fair part is (`every_turn`, `mass_is_rate`).
+
+**What it teaches.** The mass is a clock: how fast red, green and blue are carried round time. The document has the clock, its nodes all spinning one way, and says in §T.8 that each particle ticks at its own mass. But a node ticks at half the Planck rate (`node_mass`), and nothing yet slows it by the `10²²` to the electron.
 
 ### 10.433 The 30th: the hole's sound speed, and a correction
 

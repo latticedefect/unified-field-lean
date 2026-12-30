@@ -432,6 +432,21 @@ hexagonal norm of the place in the layer (`energy_momentum`). It is the invarian
 chosen so that a coloured step is light-like, and the length of the path is free, so no particle's mass follows. Lean:
 [MassRule](../../Vendor/Whole/Dec30/MassRule/).
 
+Summed over all such paths, with the weight `iεμ` for each turn to the next colour and `iεμ̄` for each turn back, small steps tend to
+`exp(itH)` with a three by three `H` (`RH.TurnCost.sum_over_paths`, joins record 458; it is Feynman's sum over light's zigzags with three
+directions). Two of its three waves are Dirac's equation in the layer with the mass `√3 · m · sin(Φ/3)`, `m` the size of a turn and `Φ` the
+phase of one round red, green, blue (`pair_is_dirac`, `mass_of_phase`). Two of the three energies at rest agree exactly when that phase closes
+up to a sign (`closes_iff`), and if both ways to turn weigh the same the pair has no mass (`fair_turns_no_mass`). Its limiting speed is half
+that of the steps (`half_speed`). The size of a turn is put in, so no particle's mass follows.
+
+What gives the turns a hand is not the stacking. The crystal has mirrors that contain the time axis, keep every layer and its letter, and
+exchange the two ways to turn, so a weight it respects is fair and the pair has no mass (`RH.TurnHand.relabel_keeps`, `crystal_is_fair`,
+`crystal_no_mass`, joins record 462). It is a rotation of the colours about the time axis: every turn weight is a fair part and such a rotation,
+and the mass of the pair is the rate of the rotation, whatever the fair part (`every_turn`, `mass_is_rate`, `rate_dirac`). An extremal hole with
+one quantum of spin turns at half the Planck rate, so if it carried the colours with it the mass would be half a Planck mass (`node_mass`),
+and light of azimuthal number 1 is amplified by it exactly below that mass (`band_edge`). That it carries them is put in, and nothing here
+slows the rate to that of a known particle.
+
 At a hole's complex time `y` the flip `y ↦ 1/y` acts on the three colour shares of a layer by the Fourier transform of
 `ℤ/3`: cold freezes colour out, heat makes the colours alike, and the corner `i` is the balance, a colour carrying
 `(√3 − 1)/2` of the share of no colour (`flip_zero`, `cold_confines`, `hot_frees`, `balanced_share`); four crystals

@@ -13471,6 +13471,26 @@ Tom: "can't we track the levels rungs to primes by the twin primes and the size 
 
 **Not here.** The link as a theorem about the family mean (Kuznetsov is computed). Whether rung 1 has infinitely many pairs: `RH.TwinPrime.TwinPrimeStatement`, stated in the tree, not assumed.
 
+## 454. The mass of a path of coloured light is 4 for every pair of steps with different colours, 2026-12-30
+
+Tom: "Prove the mass rule". Lean: `Vendor/Whole/Dec30/MassRule/{MassRule, Axioms}.lean` (`RH.MassRule`, 33 theorems printed in `Axioms.lean`, standard axioms, no `sorry`; built under `scripts/memguard.sh`; in `Vendor.lean`). Not checked by a second reader. It comes from a reading of the origin document's mechanism, "mass is trapped light" (§4.1.2), with time along `[111]` and the face diagonals as red, green and blue.
+
+**What was there**, used by name: `RH.ColourStack` (25 December): the crystal, `height`, `plane`, `colour`, the twelve `steps`, `interval`, `pairing2`, `step_null`, and the rule for three steps (`interval_counts`, `baryon_mass`, `same_three_light`); `Thermo47.Nhex`, the hexagonal norm.
+
+**Proved**, for a path of any number of steps up:
+- **`mass_rule`**: `interval (Σ s) = 4 · #{i < j : s i ≠ s j}`. **`mass_counts`**: `4 (rg + gb + br)` with `r`, `g`, `b` steps of each colour. **`mass_rule_signed`**: with steps back in time, a pair of different axes adds when both go the same way in time and takes away when they go opposite ways.
+- **`light_iff`**: light-like exactly when every step has one colour; `path_causal`: never faster than light.
+- **`energy_momentum`**: `3 · interval x = 4 (height x² − Nhex (plane x))` for every displacement of the crystal: energy the number of layers, momentum the hexagonal length of the place.
+- **`rest_iff`**: at rest exactly when the three colours are balanced; `rest_mass`: `12 k²`; **`mass_le`**, `mass_eq_iff`: `3 · interval ≤ 4 n²`, equal exactly at rest.
+- `colour_path`, `colourless_iff`: the colour of a path is minus its length modulo 3, so light is colourless exactly when its length is a multiple of 3.
+- `balanced_is_rest`, `one_short`, `one_colour_is_light`: the document's counts. `143 + 143 + 143`, its photon, is at rest (`245388`); `142 + 143 + 143`, its electron, has a colour and moves (`244244`); `429` steps of one colour are colourless light.
+
+**What it teaches.** No step has a mass; the mass is between the steps. A path of light is massive as far as it turns, and one that turns evenly through the three colours gets nowhere and is a body at rest. So the document's sentence holds with its two labels exchanged: what it balances is the body, and light is one colour kept.
+
+**Triviality.** The interval is a quadratic form and the three steps are null with equal pairings, so `mass_rule` is the expansion of a square, the invariant mass of photons in three directions at `120°`. The rule for three steps was in the tree.
+
+**Not shown.** Particles of physics, or a mass in any unit. The speed of light is chosen so that a coloured step is light-like. The mass grows with the length and nothing picks a length, so no particle's mass follows.
+
 ## 455. The twin square is the sixth shell: `11 · 13 + 1 = 144 = F(12)`, 2026-12-30
 
 Tom: "wire the twin square into the sixth shell". Lean: `Vendor/Whole/Dec30/TwinLink/SixthShell.lean` (`RH.TwinLink`, 6 theorems, `#print axioms` in `Axioms.lean`, standard; built through the queue).
@@ -13525,6 +13545,26 @@ Tom: "so the photon moving at 1/3 is the heat speed?", then "Derive it from the 
 **Triviality.** `tanh_eta` is `(q − 1)/(q + 1) = 1/(d − 1)` (the note of `RH.JitterbugPhase.edge_dim`); `eos_eq` is a ratio of two closed forms. New: an equation of state from the tree's units at all, its factorisation into the two rapidities, the hot limit as the photon point's speed, and the `T^d` law. Reading `M` and `−F` as energy density and pressure on the boundary is standard for a large hole (`F = −pV`); for a hole near the AdS radius it is a definition.
 
 **Not shown.** The sound speed `1/√(d − 1)` as a propagation speed (no hydrodynamics on the boundary). The boundary field theory itself.
+## 458. Coloured light that pays for its turns: the mass is the phase of one round through the three colours, 2026-12-30
+
+Tom: "Give each turn a cost. Sum over all paths with a weight per turn, and see what mass comes out". Lean: `Vendor/Whole/Dec30/MassRule/TurnCost.lean` (`RH.TurnCost`, 38 theorems printed in `Axioms.lean`, standard axioms, no `sorry`; built under `scripts/memguard.sh`; in `Vendor.lean`). Not checked by a second reader. Computed first in plain Python: the sum over all 2,187 paths of seven steps against the matrix power, and the energies against the formulas below.
+
+**What was there**, used by name: the three steps up of `RH.ColourStack`'s crystal (`RH.MassRule.up`, join 454). No sum over paths with a cost per turn was found.
+
+**The sum.** A small step keeps its colour with weight 1, turns red to green to blue to red with weight `iεμ`, and the other way with `iεμ̄`. `path_sum`: the power of a matrix is the sum over paths. `path_weight`: a path weighs `(iεμ)^R (iεμ̄)^L` times the phase of its displacement. **`sum_over_paths`**: with `N` steps of size `t/N` the sum tends to `exp(itH)`, `H = diag κ + turn μ`.
+
+**Proved.**
+- **`wave_step`**: on the three colour waves the energies at rest are `E_j = 2 Re(μωʲ)`, and the momentum takes each wave to the other two.
+- **`loop_product`**: the three gaps multiply to `6√3 · Im μ³`, and `μ³` is the weight of one round red, green, blue, red. **`closes_iff`**: two of the three energies agree exactly when the phase of the round closes up to a sign.
+- **`pair_is_dirac`**: waves 1 and 2 are Dirac's equation in the layer, mass `√3 · Im μ`; **`mass_of_phase`**: `√3 · m · sin(Φ/3)` for turns of size `m` and the phase `Φ` of the round. `fair_turns_no_mass`: no mass if both ways to turn weigh the same. `mirror`: the two ways exchanged change the sign.
+- `half_speed`: the pair's own limiting speed is half that of the light it is made of. `mass_shell`, `mass_shell_pair`, `dirac_error`: the exact cubic for the energies, and Dirac's relation up to third order in the momentum.
+
+**What it teaches.** The cost of a turn does not make a mass; its hand does. With a fair cost one wave is heavy and two have no mass. The origin document's "phase closes: massless; does not close: massive" (§3.0, §T.5) is a theorem with one round of the three colours for the loop, and with no count of cells.
+
+**Triviality.** `turn μ` is a circulant matrix, so this is the Fourier transform of `ℤ/3` with two levels coupled by a momentum: Haldane's mechanism on three states. `path_sum` is matrix multiplication and `many_steps` the usual limit.
+
+**Not shown.** A value for `μ`: the turn weights are put in, so no particle's mass follows. When the phase of the round is `π` it is another pair that has no mass. The pair does not have the light cone of the steps.
+
 ## 459. The icosians of every norm: Hecke's recursion at every prime of `ℤ[φ]`, the ramified `√5`, and every rung of the golden ladder, 2026-12-30
 
 Tom: "Prove the even rungs with the ramified √5". Lean: `Vendor/Whole/Dec30/GoldenLadder/{Hecke, PrimeData, EveryNorm}.lean` (`RH.GoldenLadder`, 27 more names in `Axioms.lean`, all 116 of the folder standard, no `sorry`; built under `scripts/memguard.sh`). An even rung `m` counts the icosians of norm `(2 + φ) F_m`, and `F_m` brings inert primes (`3 ∣ F₄`, `7 ∣ F₈`, `13 ∣ F₁₄`) and prime powers (`F₆ = 2³`, `F₁₂ = 2⁴ · 3²`, `F₁₀ = 5 · 11`), so the even rungs need the count at every norm.
@@ -13577,6 +13617,26 @@ Tom: "wire the twin chain into the golden ladder". Lean: `Vendor/Whole/Dec30/Twi
 **What it teaches.** The twin chain is a property of rungs, not of shell 55. A rung counts the icosians of one norm; on an odd rung with a prime Lucas number the count is a square, `(L_m + 1)²`, one factor for each prime above `L_m`; and `(p + 1)²` is a twin square exactly when `p + 2` is prime. So the ladder carries the twin link at every rung whose Lucas number is a lower twin, at positions forced modulo 8 by the Lucas numbers modulo 3. Only rung 5 steps to another rung through its twin square, because a square is Fibonacci only at 144.
 
 **Triviality.** `lucas_twin_rung` is `prime_rung` with `twin_square`; `twin_rung_mod_eight` is the period of the Lucas numbers mod 3; the instances are computations. Not here: whether there are infinitely many twin rungs. Finitely many twin primes would make them finite; the twin prime conjecture alone would not make them infinite, since it needs Lucas primes `L_m` with `L_m + 2` prime.
+
+## 462. What gives a turn its hand: not the stacking, but a rotation about the time axis, and then the mass is its rate, 2026-12-30
+
+Tom: "What sets the turn. Look for what fixes the turn weight: the spin of the document's nodes, or the stacking's hand". Lean: `Vendor/Whole/Dec30/MassRule/TurnHand.lean` (`RH.TurnHand`, 26 theorems printed in `Axioms.lean`, standard axioms, no `sorry`; built under `scripts/memguard.sh`; in `Vendor.lean`). Not checked by a second reader. The odds and the energies were computed in plain Python first.
+
+**What was there**, used by name: `RH.TurnCost` (`turn`, `restE`, `rest_energies`, `pair_is_dirac`); `RH.ColourStack` (`Fcc`, `height`, `colour`, `interval`); `RH.KerrSuperradiance.omegaH`, `Superradiant`.
+
+**The stacking gives no hand.** `relabel_keeps`: exchanging the axes of the cube keeps the crystal, the layers, their letters `A, B, C` and the interval; `mirror_turn`: one such exchange takes any turn to the turn back. **`crystal_is_fair`**, **`crystal_no_mass`**: a weight the crystal's symmetry respects is the same both ways, so the pair has no mass. This is against the origin document's "Nut and Bolt Proof" (§8.1.2), by which three layers make a helix that passes one hand only: the crystal has mirrors that contain `[111]`.
+
+**The odds.** For a step of any size that keeps the colour waves up to phases `u_j`, the odds of the two turns differ by `(√3/9) ‖u₀ − u₁‖ ‖u₁ − u₂‖ ‖u₂ − u₀‖` (**`odds_bias`**), so they agree exactly when two waves turn alike (**`fair_odds_iff`**). A mass is a bias between turning one way and the other.
+
+**A rotation gives the hand.** `spinL` is `0, 1, −1` on the three waves (`spin_waves`), and a third of a turn of it carries each colour to the next (**`third_turn`**). **`every_turn`**: every turn weight is a fair part and a rotation, `turn μ = turn (Re μ) + Ω L`, `Ω = −√3 · Im μ`. **`mass_is_rate`**, **`rate_dirac`**: the pair's mass is `Ω`, whatever the fair part. `other_spin`: nodes that spin the other way change its sign.
+
+**The nodes.** `node_rate`: an extremal hole of mass `M` turns at `1/2M`. **`node_mass`**: the document's node, `J = M² = 1`, gives half the Planck mass, `1.2 · 10²²` times the electron's. `band_edge`: light of azimuthal number 1 is amplified by the hole exactly below this mass.
+
+**What it teaches.** The mass of the pair is a rate: how fast the colours are carried round the time axis. The size of the fair cost, which was put in, drops out. The question "what sets `μ`" is now "what sets the rate", and the node's own rate is too fast by `10²²`.
+
+**Triviality.** `crystal_is_fair` is one reflection, `every_turn` a real and an imaginary part, `mass_is_rate` the shift of angular momentum `±1` under a rotation.
+
+**Not shown.** That nodes carry the colours round at the horizon's rate: put in, no wave is solved on a lattice of holes. `third_turn` fixes the angular momenta modulo 3 only. What slows the rate to the electron's. (The document writes `c³/2GM = c/ℓ_P` at the Planck mass; it is half of that.)
 
 ## 463. The hole's sound speed: `c_s² = tanh η · tanh(η + log ρ)`, the photon point's speed times the body's; `1/(d − 1)` at the photon point, `0` on the line, `1/√(d − 1)` hot, 2026-12-30
 
