@@ -43,7 +43,8 @@ This file proves the pieces over `𝔽_q` alone, for every finite field of odd c
 
 `J(χ₈, χ̄₄)² + J(χ₈⁵, χ̄₄)² = χ̄₄(4)(J(χ₈, χ₈³)² + J(χ₈⁵, χ₈⁷)²)` is the trace `A = a_q(8.3.d.a)` of the weight-3 CM form for
 `ℚ(√−2)`; for prime `q = c² + 2d²`, `A = 2(c² − 2d²)`. The degree-4 twin count's χ₄-part is then
-`X = 2(q + 1)π̄ − (2 + A)π` with `π = −J(χ₄, χ₄)`, checked numerically in 22 fields; `S₁₁₁ = AJ + 2J̄³` is the piece still open.
+`X = 2(q + 1)π̄ − (2 + A)π` with `π = −J(χ₄, χ₄)`, checked numerically in 22 fields. `S₁₁₁ = AJ + 2J̄³` and `X` are proved in
+`QuarticOctic.lean` (`S111_octic`, `chi4_part`), through the cubic Selberg sum.
 -/
 
 set_option autoImplicit false

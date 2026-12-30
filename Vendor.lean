@@ -16178,6 +16178,7 @@ import Vendor.Whole.Dec30.TwinPrime.HasseDavenport
 import Vendor.Whole.Dec30.TwinPrime.Anderson
 import Vendor.Whole.Dec30.TwinPrime.SelbergCubic
 import Vendor.Whole.Dec30.TwinPrime.SelbergNodes
+import Vendor.Whole.Dec30.TwinPrime.QuarticOctic
 import Vendor.Whole.Dec30.TwinPrime.Axioms
 import Vendor.Whole.Dec30.TwinLink.TwinSquare
 import Vendor.Whole.Dec30.TwinLink.TwinTilt

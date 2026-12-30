@@ -14,6 +14,7 @@ import Vendor.Whole.Dec30.TwinPrime.HasseDavenport
 import Vendor.Whole.Dec30.TwinPrime.Anderson
 import Vendor.Whole.Dec30.TwinPrime.SelbergCubic
 import Vendor.Whole.Dec30.TwinPrime.SelbergNodes
+import Vendor.Whole.Dec30.TwinPrime.QuarticOctic
 
 /-! The axioms of `RH.TwinPrime`. -/
 
@@ -182,6 +183,29 @@ import Vendor.Whole.Dec30.TwinPrime.SelbergNodes
 #print axioms RH.TwinPrime.Selberg.Sel2_eq
 #print axioms RH.TwinPrime.Selberg.selberg_recursion
 #print axioms RH.TwinPrime.Selberg.selberg_cubic
+#print axioms RH.TwinPrime.QuarticOctic.sum_N
+#print axioms RH.TwinPrime.QuarticOctic.sum_kernel
+#print axioms RH.TwinPrime.QuarticOctic.sum_N_kernel
+#print axioms RH.TwinPrime.QuarticOctic.K_eq
+#print axioms RH.TwinPrime.QuarticOctic.S111_M
+#print axioms RH.TwinPrime.QuarticOctic.M_eq
+#print axioms RH.TwinPrime.QuarticOctic.selberg_point
+#print axioms RH.TwinPrime.QuarticOctic.M_Sel3
+#print axioms RH.TwinPrime.QuarticOctic.S111_Sel3
+#print axioms RH.TwinPrime.QuarticOctic.S111_swap
+#print axioms RH.TwinPrime.QuarticOctic.P2_eq
+#print axioms RH.TwinPrime.QuarticOctic.Sel2_A
+#print axioms RH.TwinPrime.QuarticOctic.S111_octic
+#print axioms RH.TwinPrime.QuarticOctic.sum_fibre
+#print axioms RH.TwinPrime.QuarticOctic.sum_root_weight
+#print axioms RH.TwinPrime.QuarticOctic.weight_pointwise
+#print axioms RH.TwinPrime.QuarticOctic.Irr3_eq
+#print axioms RH.TwinPrime.QuarticOctic.R12_jac
+#print axioms RH.TwinPrime.QuarticOctic.U4c_half
+#print axioms RH.TwinPrime.QuarticOctic.chi4_algebra
+#print axioms RH.TwinPrime.QuarticOctic.chi4_part
+#print axioms RH.TwinPrime.QuarticOctic.chi4_part_five
+#print axioms RH.TwinPrime.QuarticOctic.degreeFour_exact
 #print axioms RH.TwinPrime.jacobsthal_shift
 #print axioms RH.TwinPrime.polyMoebius_quad
 #print axioms RH.TwinPrime.chowla_quadratic

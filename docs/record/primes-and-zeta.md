@@ -385,8 +385,16 @@ nor Dixon–Anderson is in Mathlib at this pin. The cubic Selberg sum
 `Sel₃ = Σ_{a, b, c} χ(a(1 − a) b(1 − b) c(1 − c)) χ̄₄((a − b)(b − c)(a − c)) = J · Sel₂ + 4 J̄³` (`RH.TwinPrime.Selberg.selberg_cubic`,
 `J = J(χ₄, χ)`, `J̄ = J(χ̄₄, χ)`, `Sel₂ = Σ_{a, b} χ(a(1 − a) b(1 − b)) χ̄₄(a − b)`): the six-point configurations as a double cover
 of the cross-ratio space, whose branch locus loses one cross-ratio under a scaling, give `Sel₃ − Ψ = 4 J̄³` (`Sel3_sub_Psi`), and
-Anderson's argument with the node pair `±√ν` gives `Ψ = J · Sel₂` (`Psi_eq_J`). Checked numerically, not yet in Lean: `Sel₂ = A`,
-`S₁₁₁ = Sel₃ − 2 J̄³` (so `S₁₁₁ = A J + 2 J̄³`), and the irreducible-cubic part `(A J − 2 J̄³)/3`.
+Anderson's argument with the node pair `±√ν` gives `Ψ = J · Sel₂` (`Psi_eq_J`). The closing step (`RH.TwinPrime.QuarticOctic`):
+`S₁₁₁ = Sel₃(χ̄₄) − (1 + χ₄(−1)) J̄³` for every `q ≡ 1 mod 4` (`S111_Sel3`: write `𝓛 = N − 1`, put `B = αα′t`, and the Möbius map
+`(t, α, α′) ↦ (x₁, x₁(1 − α⁻¹), x₁(1 − α′⁻¹))`, `x₁ = (1 − t)⁻¹`, carries the correlation of two Källén conics onto the Selberg sum);
+`P₂(D) = J(D, χ)²`, so `Sel₂ = A = J(C, χ)² + J(Cχ, χ)²` (`P2_eq`, `Sel2_A`); `S₁₁₁ = A J + 2 J̄³` (`S111_octic`);
+`3 Irr₃ = J · Sel₂ − 2 J̄³` over the irreducible monic cubics (`Irr3_eq`); and the χ₄ part of the twin count at `h = 1`,
+`U₄ − (R₁ + R₂)`, is `X + X̄` for `q ≡ 1 mod 8` (`chi4_part`) and `0` for `q ≡ 5 mod 8` (`chi4_part_five`). The exact count
+`16 N₂(q, 4) = q[(q + 1)²(q − 3) + 2q + 2 + π² + π̄² + U₂ + X + X̄]`, `U₂` an explicit χ₂-correlation sum, is the named statement
+`DegreeFourCount` (checked against direct counts at `q = 5, 13, 17, 29`), and `degreeFour_exact` closes its χ₄ part; it still needs the
+general-`ν` form of the `q ≡ 3 mod 4` count, which is written in Lean for `ν = −1`. Computed, not Lean: `U₂ = −2 Re π² + 2 a_q(8.4.a.a)`,
+so `16 N₂(q, 4) = q[(q + 1)²(q − 3) + 2q + 2 + 2 a_q(8.4.a.a) + X + X̄]`.
 
 **The parity input** (join 527, `RH.TwinPrime`, `ParityInput.lean`). Over `𝔽_q[t]`, `q` odd, `μ(X² + bX + c) = χ(b² − 4c)` (`polyMoebius_quad`) and
 Jacobsthal's sum is `−1` at every nonzero shift (`jacobsthal_shift`), so for every `h ≠ 0` the `q²` monic quadratics have `Σ μ(f) μ(f + h) = −q`

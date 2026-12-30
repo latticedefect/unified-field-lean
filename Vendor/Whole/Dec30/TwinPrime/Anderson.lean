@@ -28,7 +28,8 @@ Notation: `𝔽_q`, `q ≡ 1 mod 8`, `χ` quadratic, `C` an octic character with
 * **Anderson's recursion** (`P3_eq_J_P2`, `anderson_P3`): for every `D` with `D⁴ = χ`, `P₃(D) = J(χ D², χ) · P₂(D)`, where
   `P_n(D) = Σ_{f monic, deg n} χ((−1)ⁿ f(0) f(1)) D(disc f)` and `χ D² = χ₄`, so `J(χ D², χ) = J(χ₄, χ) = J`.
 
-**`Irr₃`, derived by hand, not yet in Lean.** Summing the recursion over both octic characters gives
+**`Irr₃`**, now proved: `RH.TwinPrime.QuarticOctic.Irr3_eq`, with `selberg_cubic` (`SelbergNodes.lean`) and `Sel2_A`. The
+hand derivation that found it: summing the recursion over both octic characters gives
 `Sel₃/3 + 2 Irr₃ = J · Sel₂`, `Sel₂ = A`. The second relation is `Sel₃ = J · A + 4 J̄³`, equivalently
 `Σ_f (N_F(f) − 1) χ(−f(0) f(1)) C(disc f) = 2 J̄³` (`N_F` the number of roots in `F`, the character of the standard
 representation of `S₃` on Frobenius), so `Irr₃ = (A J − 2 J̄³)/3`. Its derivation (agent, 2026-12-30; each identity checked
