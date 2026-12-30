@@ -563,7 +563,10 @@ twisted ratio falls with `β`, and the flux fraction rises, exactly when the twi
 `twRatio_anti_iff`, `fluxFrac_mono_iff`). On the 2D SU(2) torus it is proved: the twisted over the plain partition function is monotone in the area on
 `(0, ∞)`, so the twisted ratio falls as `β` grows (`RH.TwistAction2D.twistRatio_mono`, `fluxFrac_anti`, `deficit_anti`), by a geometric tail at large area
 and the theta transformation at small area, not term by term (the coefficient of `e^{−13t}` is `−5`); the margin comes from SU(2) having no `n = 0` term.
-In 4D the inequality is open: it needs a Ginibre-type inequality for SU(2).
+In 4D the inequality is open: it needs a Ginibre-type inequality for SU(2). The Hopf fibres do not give one directly: writing SU(2) as the join of two linked circles
+(`RH.FibreGinibre.exists_tor`, `tor_torus`), two links decouple with nonnegative coefficients (`re_trace_pair`), but the plaquette is a frustrated abelian system,
+sixteen characters with two negative coefficients, the frustrating sign being `j² = −1`, the centre (`re_trace_plaq`, `off_sq`, `tor_centre`), and no origin of the
+fibres makes the conditioned plaquette ferromagnetic (`no_ferro_shift`); aligned, it is U(1) Wilson (`re_trace_plaq_aligned`).
 
 ## A twist on the wall of a block loses a fixed amount at each of the first `½ log₂ β` doublings, and light does not lose it
 

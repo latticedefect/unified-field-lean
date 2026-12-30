@@ -1019,7 +1019,10 @@ other heavier (`golden_heavier`), and light neither makes the field nor feels it
 `TwoFields.lean`): round a closed way `a db` adds up to the area that the way cuts out in the plane of the two numbers, and the links turn a wave by that area
 (`loop_is_area`, `flux_is_area`); if the points `(a, b)` lie on one straight line there is nothing round any way and the phases are not felt (`no_spin_iff`,
 `one_number_unseen`); shares at rest drive nothing (`shares_no_push`); and if the curvature answers both numbers with the same pull back, with one load taken off
-wherever there is matter, the two numbers are one (`one_load_no_spin`).
+wherever there is matter, the two numbers are one (`one_load_no_spin`). The ways between the cells carry the stress tensor: their load is the stress of the matter on them,
+their weights are a metric that light feels, and flat space does not pull the field back (`RH.ThesisDirac.load_is_stress`, `light_loads`, `coframe_slope`,
+`flat_no_answer`); round triangles their phases obey Maxwell's equations and keep the current (`triangles_are_maxwell`, `current_kept`), and with matter and light
+together the step carries Einstein's factor (`matter_and_light`, `einstein_factor`).
 
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
