@@ -8093,3 +8093,9 @@ Tom: "wire it up adn test we got this". Join 485 (`RH.ThesisDirac`, 330 theorems
 **What it says.** From the curvature of the bonds at 167 to the energies of the electron it is one theorem (`curvature_gap`): the network in every site of a finite lattice, one step `h` of its own Ricci flow, Dirac's hop between the sites with any weights that are the same both ways, and no energy on the golden plane is nearer than `2h/(3√5)` to the middle. Two waves on four sites round lie exactly there (`curvature_gap_reached`).
 
 **What it teaches.** The links hold together, and each is needed: leave the three bonds of the golden chain alike, in any of three ways, or match the hands again after the flow, and the gap closes. What stays open is not in the chain but at its two ends: why the hands are matched once only, and what one step of the flow is worth.
+
+### 10.455 The 30th: the twelve frames and the 600-cell's decagons
+
+Tom: "wire the twelve frames into the twin chain and other stuff". Join 487 (`RH.TwinLink`, 7 theorems, standard axioms).
+
+**What it says.** The units carrying the fifth unit `ζ` to another fifth unit `z` are a coset of the ten powers of the 36° turn `−ζ`, and they lie on one great circle (`fiber_coset`, `fiber_plane`). So the 120 vertices of the 600-cell fall into twelve great decagons, one for each Coxeter frame (`twelve_decagons`); the decagon through 1 holds the Penrose rhombs' turns `ζ`, `ζ²`. `frames_twin_chain` puts the frames with the seed's twelve (icosahedron vertices, contacts of the close packing, a spin `11/2`, the 144 pairs by angle `12 + 60 + 60 + 12`, shell 55 as `120 · contacts²`), the vacuum `11 + 1` and the twin link.
