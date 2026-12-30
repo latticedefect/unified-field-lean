@@ -13,6 +13,7 @@
 -- module Vendor/Whole/Dec29/DedekindSum/Formula.lean 0bc77dacc93d43da
 -- module Vendor/Whole/Dec29/DeuringCount/DeuringClosed.lean cd81504ba129c918
 -- module Vendor/Whole/Dec29/DimensionVelocity/Eighth.lean 2f174630b3c4ed41
+-- module Vendor/Whole/Dec29/DimensionVelocity/LehmerDesigns.lean e97193d05105974a
 -- module Vendor/Whole/Dec29/DiracHands/ClogHand.lean d6cbe2e76e8d11b9
 -- module Vendor/Whole/Dec29/DiracHands/RestFar.lean 73951905d87fb84f
 -- module Vendor/Whole/Dec29/EichlerSelbergLevel/TauLevel.lean ca0335c3d7c11fbc
@@ -37,6 +38,8 @@
 -- module Vendor/Whole/Dec29/KleinCount/Inert.lean 6cdbd59535fbdb56
 -- module Vendor/Whole/Dec29/KleinCount/JacobiSum.lean d677d13e15c6c91a
 -- module Vendor/Whole/Dec29/KleinCount/ThreeE.lean 1bf1081642be939d
+-- module Vendor/Whole/Dec29/LehmerMahler/Family.lean e195d487b77fff78
+-- module Vendor/Whole/Dec29/LehmerMahler/Salem.lean 8431e043f8ec2faa
 -- module Vendor/Whole/Dec29/LoefflerSU3/Wilson.lean f7529764e127e9f4
 -- module Vendor/Whole/Dec29/PatchWide/Gap.lean 193bdac97260da71
 -- module Vendor/Whole/Dec29/PentagonFour/ConnectedCut.lean 6f1b5e7192b62de2
@@ -101,6 +104,10 @@
 'RH.ThroatNodes.lat_throat_minimal_iff_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThroatLattice.throat_e8_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.velocity_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.e8Shell_isDesign_eleven_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.lehmerTau_iff_no_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LehmerMahler.coxStar_mahler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LehmerMahler.En_lehmer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AmplituhedronParity.consecutiveFlips' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AmplituhedronCodes.eight_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AmplituhedronCodes.twentyfour_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -133,7 +140,7 @@
 'RH.SpinSlip.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinSlip.running_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpinSlip.no_value_follows' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 9614 MB, largest Lean process 8046 MB, 9 s compiling, done
+memguard: lowest available 17690 MB, largest Lean process 6547 MB, 7 s compiling, done
 -- module Vendor/Whole/Dec29/RamanujanTau/Deligne.lean a8c0446351a8c0e1
 -- module Vendor/Whole/Dec29/WeilModel/WeilModel.lean 884df2c626f5b919
 -- module Vendor/Whole/Dec29/WeilRH/WeilRH.lean 926be317c9675612

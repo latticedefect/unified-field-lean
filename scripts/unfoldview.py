@@ -21,6 +21,9 @@ the panel says which.
      Then E₈ seen from some of its dimensions (Tom 2026-12-29: "see if relativistic dimensios make sense.. the projection is he relative difference in
      the dimensions", "Yes, prove them", "Yes, draw it"): each root as a length kept and a length hidden, its velocity, the mean and the spread
      (RH.DimensionVelocity, Vendor/Whole/Dec29/DimensionVelocity/), computed in scripts/dimvel.js from the definitions.
+     From E₈ to E₁₀ (Tom 2026-12-29: "Mahler measure / Lehmer's 1933 question, smallest Salem number; start from TriangleStar's E10 Coxeter
+     element"): the roots of the Coxeter polynomials Eₙ against the unit circle and their Mahler measures (RH.LehmerMahler,
+     Vendor/Whole/Dec29/LehmerMahler/), computed in scripts/salem.js from (x − 1)Eₙ = x^(n−2)(x³ − x − 1) + x³ + x² − 1.
   4. The spheres S¹, S², S³, S⁷ with their kissing points and Hopf fibres.
   5. The Cayley–Dickson units of C, H, O.
   6. The record's Ricci flow on a Brandt level (Definitions/Def_RH_Tower_FillM8.lean through scripts/cuspview.py).
@@ -41,7 +44,11 @@ NAMES = ['Thermo47.eunits_card', 'Thermo47.D3_min_eq_cuboct', 'Thermo47.octahedr
          'RH.SheetSwap.exps_disjoint', 'RH.SheetSwap.exps_are_units', 'RH.SheetSwap.seven_swaps_exps', 'RH.SheetSwap.sheets_goldE8',
          'RH.Connect.E8Fold.golden_split', 'RH.Connect.E8Fold.two_shells', 'RH.Connect.E8Fold.c5_roots_orbits', 'RH.Connect.E8Fold.c6_roots_orbits',
          'RH.Connect.E8Fold.c10_roots_orbits', 'RH.Connect.E8Fold.c15_roots_orbits', 'RH.HopfE8.e8_roots_eq', 'RH.HopfE8.fibres_spec',
-         'RH.Connect.Octavians.product_on_lines', 'RH.Thesis.RicciBrandt167.ricci_flow_gap_167']
+         'RH.Connect.Octavians.product_on_lines', 'RH.Thesis.RicciBrandt167.ricci_flow_gap_167',
+         'RH.PlaneJoins.coxSub_orderOf', 'RH.PlaneJoins.coxAff_infinite_order', 'RH.PlaneJoins.coxStar_charpoly', 'RH.LehmerMahler.lehmer_factor',
+         'RH.LehmerMahler.mahler_lehmer', 'RH.LehmerMahler.lehmerNumber_bounds', 'RH.LehmerMahler.lehmer_roots', 'RH.LehmerMahler.coxStar_mahler',
+         'RH.LehmerMahler.En_lehmer', 'RH.LehmerMahler.lehmer_sharp', 'RH.DimensionVelocity.mean_eight_le', 'RH.DimensionVelocity.e8Shell_isDesign_eleven_iff',
+         'RH.DimensionVelocity.lehmerTau_iff_no_design']
 
 
 def main():
@@ -77,6 +84,8 @@ table.cd th{{color:var(--muted);font-weight:600}}
 #dv-s .btns{{display:flex;flex-wrap:wrap;gap:6px}}
 #dv-s .legend i{{border-radius:50%}}
 #dv-s .kv b{{overflow-wrap:anywhere}}
+#lehmer-s .kv b{{overflow-wrap:anywhere}}
+.not{{border-left:3px solid var(--open);padding:2px 0 2px 12px;max-width:900px;margin:10px 0}}
 </style>
 <section id="intro-s">
   <h2>Only what is derived</h2>
@@ -153,6 +162,30 @@ table.cd th{{color:var(--muted);font-weight:600}}
   <div class="grid2"><div class="chart"><h4>Plane of exponent 1 (sheet 1/φ)</h4><div id="e8u"></div></div><div class="chart"><h4>Plane of exponent 7 (sheet −φ)</h4><div id="e8w"></div></div></div>
   <div class="grid2"><div class="chart"><h4>The torus: angle in plane 1 around, angle in plane 7 through</h4><canvas class="cv3" id="tor"></canvas></div><div class="card" id="e8facts"></div></div>
 </section>
+<section id="lehmer-s">
+  <h2>From E₈ to E₁₀: the turn becomes a stretch</h2>
+  <p class="lede">The E-series diagram has arms of 1, 2 and n − 4 nodes. Multiply its n reflections and you get its Coxeter element; call its characteristic polynomial
+  Eₙ. Then (x − 1)Eₙ(x) = x<sup>n−2</sup>(x³ − x − 1) + x³ + x² − 1 for every n (<a href="../../Vendor/Whole/Dec29/LehmerMahler/Family.lean">En_mul</a>). Up to E₈ every root is a root of unity and the element turns:
+  for E₈ it is the W of order 30 above, and E₈(x) is the cyclotomic Φ₃₀ (En_two, coxSub_orderOf). E₉ is the affine diagram. Its roots are still on the circle, with 1 counted
+  twice, but the element no longer turns. It shears, and has infinite order (coxAff_infinite_order). E₁₀ is the star T(2, 3, 7), the first whose form is Lorentzian
+  (star_lorentzian). Its Coxeter element has Lehmer's polynomial as characteristic polynomial (coxStar_charpoly, in <a href="../../Vendor/Whole/Dec24/PlaneJoins/TriangleStar.lean">TriangleStar</a>).
+  Eight of its roots are on the circle and two are off it, λ and 1/λ (<a href="../../Vendor/Whole/Dec29/LehmerMahler/Salem.lean">lehmer_roots</a>): it stretches one direction by λ and shrinks another by as much.</p>
+  <p class="lede">The Mahler measure of a polynomial is the product of max(1, |x|) over its roots: how much it stretches in all. It is 1 exactly for products of cyclotomic
+  polynomials (Kronecker). Lehmer's polynomial splits into five quadratics x² − yx + 1, one for each root y of y⁵ + y⁴ − 5y³ − 5y² + 4y + 3, and only one of those
+  roots is outside (−2, 2) (lehmer_factor). So M(E₁₀) = λ with 1.17628 &lt; λ &lt; 1.17629 (mahler_lehmer, lehmerNumber_bounds, coxStar_mahler), and λ is also the spectral radius of the
+  Coxeter element. Along the family, no Eₙ from E₁₀ on has a smaller measure (<a href="../../Vendor/Whole/Dec29/LehmerMahler/Family.lean">En_lehmer</a>), because each has a real root between λ and 2.</p>
+  <p class="not"><b>Lehmer's question is not answered here.</b> In 1933 Lehmer asked whether any integer polynomial has Mahler measure strictly between 1 and λ. That is the named
+  statement LehmerConjecture, and it is not proved. What is proved: λ is attained, by E₁₀; the Eₙ family respects the bound; and no bound for all polynomials can exceed λ (lehmer_sharp).
+  McMullen (2002) proved that λ is the least spectral radius above 1 of a Coxeter element in any Coxeter group. That theorem is not in the tree.</p>
+  <div class="controls"><div class="ctl"><label for="lmn">the diagram Eₙ: n = <b id="lmnv"></b></label><input id="lmn" type="range" min="3" max="30" step="1" value="10"></div>
+    <div class="btns" style="display:flex;flex-wrap:wrap;gap:6px"><button class="btn" data-lm="8" type="button">E₈: turns</button><button class="btn" data-lm="9" type="button">E₉: shears</button><button class="btn" data-lm="10" type="button">E₁₀: stretches</button></div></div>
+  <div class="grid2"><div class="chart"><h4>The roots of Eₙ and the unit circle</h4><div class="note" id="lmrcap" style="margin:2px 0 6px"></div><div id="lmroots"></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>on the circle</span><span><i style="background:var(--open)"></i>off it: λₙ and 1/λₙ</span></div></div>
+    <div class="chart"><h4>The Mahler measure along the family</h4><div class="note" style="margin:2px 0 6px">1 up to E₉; λ at E₁₀; then rising. Every value computed here; only E₁₀ and the bound by λ are proved</div><div id="lmmeas"></div>
+      <div class="card" id="lmfacts" style="margin:10px 0 0"></div></div></div>
+  <p class="note">The roots are found in your browser from the coefficients, so for n ≠ 10 the picture is a computation, not a theorem. The measures rise towards
+  the real root of x³ = x + 1, 1.3247…, where (x − 1)Eₙ(x)/x<sup>n−2</sup> tends for |x| &gt; 1; that limit is not proved here.</p>
+</section>
 <section id="dv-s">
   <h2>E₈ seen from some of its dimensions</h2>
   <p class="lede">Look at the 240 roots along some of their eight dimensions and lose the others. Every root keeps part of its length and hides the rest.
@@ -185,6 +218,12 @@ table.cd th{{color:var(--muted);font-weight:600}}
   coefficients of ΔE₄, the one cusp form of weight 16: 1, 216, −3348 (aQ_values), and a(n) = Σ τ(i)·|S_(n−i)|, Ramanujan's τ against E₈'s own shell counts, ΔE₄ =
   Δ·θ_E₈ (aQ_conv). Behind it, every sum of degree 12 over every shell is round plus n²τ(n) plus a(n) (classVal12_closedC). Below the chart the page fits X and Y
   on the first two shells and predicts the third.</p>
+  <p class="lede">Every one of these departures is small, and how small is Deligne's bound. Δ, ΔE₄, ΔE₆ and ΔE₈ each span their weight, so each is a Hecke eigenform, and on the
+  shell of norm 2n the departure of the fourth, sixth and eighth powers is at most d(n)/n<sup>3/2</sup> times a constant of the view, d(n) the number of divisors of n
+  (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/DeligneMoments.lean">mean_departure_le</a>, mean_six_le, mean_eight_le). And the first freedom decides the next three: the shell is a
+  spherical 8-design exactly when τ(n) = 0, and then it is an 11-design (<a href="../../Vendor/Whole/Dec29/DimensionVelocity/LehmerDesigns.lean">e8Shell_isDesign_eleven_iff</a>). Lehmer's τ conjecture,
+  τ(p) ≠ 0 at every prime, says that no prime shell of E₈ is a spherical 8-design (lehmerTau_iff_no_design). It is not proved, and it holds at every prime below 3.96 × 10¹⁴.
+  It is a different question from Lehmer's question on the Mahler measure above.</p>
   <div class="chart" style="max-width:640px"><div id="dvshell"></div><p class="note" id="dvshellnote"></p>
     <div class="legend"><span><i style="background:var(--dvk)"></i>above round</span><span><i style="background:var(--dvh)"></i>below round</span><span><i class="ln" style="color:var(--ink)"></i>τ(n)/(n⁴σ₃(n)) × the roots' bar</span></div></div>
   </div>
@@ -285,12 +324,12 @@ table.cd th{{color:var(--muted);font-weight:600}}
   {card}
 </section>
 '''
-    footer = ('Generated by <span class="mono">scripts/unfoldview.py</span> with <span class="mono">scripts/unfoldview.js</span>, <span class="mono">scripts/dimvel.js</span> and <span class="mono">scripts/drumwalls.js</span>. Brandt levels: '
+    footer = ('Generated by <span class="mono">scripts/unfoldview.py</span> with <span class="mono">scripts/unfoldview.js</span>, <span class="mono">scripts/dimvel.js</span>, <span class="mono">scripts/salem.js</span> and <span class="mono">scripts/drumwalls.js</span>. Brandt levels: '
               '<span class="mono">Definitions/Def_RH_Tower_FillM8.lean</span> through <span class="mono">scripts/cuspview.py</span>. Everything else is computed '
               'in the browser from its definition. Statuses: <span class="mono">dag/routes.jsonl</span> and <span class="mono">dag/intake_graph.jsonl</span>.')
-    out = RL.page('unfold.html', 'Derived: the jitterbug, the swaps, E₈', [('one-s', 'The doubling'), ('jit-s', 'Jitterbug'), ('quad-s', 'Swaps'), ('e8-s', 'E₈ and torus'), ('dv-s', 'E₈ from some dimensions'),
+    out = RL.page('unfold.html', 'Derived: the jitterbug, the swaps, E₈', [('one-s', 'The doubling'), ('jit-s', 'Jitterbug'), ('quad-s', 'Swaps'), ('e8-s', 'E₈ and torus'), ('lehmer-s', 'E₈ to E₁₀'), ('dv-s', 'E₈ from some dimensions'),
                                                                              ('sph-s', 'Spheres'), ('cd-s', 'C H O'), ('flow-s', 'Flow'), ('dw-s', 'Drums (exploratory)'), ('lean-s', 'Record')],
-                  body, footer, blob, '\n'.join(open(P('scripts', j), encoding='utf-8').read() for j in ('unfoldview.js', 'dimvel.js', 'drumwalls.js')))
+                  body, footer, blob, '\n'.join(open(P('scripts', j), encoding='utf-8').read() for j in ('unfoldview.js', 'dimvel.js', 'salem.js', 'drumwalls.js')))
     with open(P('dag', 'viewer', 'unfold.html'), 'w', encoding='utf-8') as f:
         f.write(out)
     print(f'unfold.html: {len(blob["levels"])} Brandt levels (rejected {len(bad)}), {len(NAMES)} statements; {len(out) // 1024} KB')
