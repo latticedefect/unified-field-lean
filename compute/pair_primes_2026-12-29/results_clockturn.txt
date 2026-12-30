@@ -1,0 +1,34 @@
+60 forms, a(n) for n <= 1000; low r 9.53-34.19, high r 34.70-45.78
+1a. against the clock turn r log(q/p):
+  [     0,  0.25)  low -0.1505 (n=  2324)  high -0.1723 (n=   911)  diff/se +0.6
+  [  0.25,   0.5)  low -0.1306 (n=  3466)  high -0.1370 (n=  1848)  diff/se +0.2
+  [   0.5,  0.75)  low -0.0745 (n=  3587)  high -0.1123 (n=  1842)  diff/se +1.3
+  [  0.75,     1)  low -0.0601 (n=  3505)  high -0.0826 (n=  2043)  diff/se +0.8
+  [     1,   1.5)  low -0.0248 (n=  6241)  high -0.0358 (n=  4155)  diff/se +0.5
+  [   1.5,     2)  low +0.0043 (n=  5015)  high -0.0003 (n=  4080)  diff/se +0.2
+  [     2,     3)  low +0.0293 (n=  6350)  high +0.0394 (n=  7652)  diff/se -0.6
+  [     3,     4)  low +0.0478 (n=  3482)  high +0.0347 (n=  4979)  diff/se +0.6
+  [     4,     6)  low -0.0154 (n=  3919)  high -0.0218 (n=  5470)  diff/se +0.3
+  [     6,     8)  low -0.0387 (n=  2203)  high -0.0334 (n=  3025)  diff/se -0.2
+  [     8,    12)  low +0.0202 (n=  2500)  high +0.0142 (n=  3447)  diff/se +0.2
+  [    12,    16)  low -0.0139 (n=  1413)  high -0.0035 (n=  1943)  diff/se -0.3
+  [    16, 1e+09)  low -0.0280 (n=  4115)  high -0.0164 (n=  6725)  diff/se -0.6
+  chi2 of the low-high difference = 4.4 on 13 bins
+1b. against h/p (r left out):
+  [     0, 0.005)  low -0.0986 (n=   660)  high -0.1761 (n=   660)  diff/se +1.4
+  [ 0.005,  0.01)  low -0.1375 (n=  1260)  high -0.1401 (n=  1260)  diff/se +0.1
+  [  0.01,  0.02)  low -0.1506 (n=  3120)  high -0.1243 (n=  3120)  diff/se -1.0
+  [  0.02,  0.03)  low -0.1010 (n=  3240)  high -0.0537 (n=  3240)  diff/se -1.9
+  [  0.03,  0.05)  low -0.0503 (n=  6270)  high -0.0098 (n=  6270)  diff/se -2.3
+  [  0.05,  0.08)  low -0.0061 (n=  8760)  high +0.0339 (n=  8760)  diff/se -2.6
+  [  0.08,  0.12)  low +0.0362 (n=  6180)  high +0.0315 (n=  6180)  diff/se +0.3
+  [  0.12,   0.2)  low +0.0116 (n=  5730)  high -0.0373 (n=  5730)  diff/se +2.6
+  [   0.2,  0.35)  low -0.0049 (n=  4320)  high +0.0043 (n=  4320)  diff/se -0.4
+  [  0.35,   0.6)  low -0.0152 (n=  2910)  high -0.0067 (n=  2910)  diff/se -0.3
+  [   0.6, 1e+09)  low -0.0196 (n=  5670)  high -0.0194 (n=  5670)  diff/se -0.0
+  chi2 of the low-high difference = 26.0 on 11 bins
+2. fade: pairs q - p <= 60 with clock turn < 0.5, by p range
+  p in [     2,   150)  C11 -0.4828 +-0.0921 (n=    118)   sqrt(p) C11 -5.35 +-1.02
+  p in [   150,   350)  C11 -0.2095 +-0.0321 (n=    969)   sqrt(p) C11 -3.39 +-0.52
+  p in [   350,   600)  C11 -0.1816 +-0.0219 (n=   2077)   sqrt(p) C11 -4.02 +-0.49
+  p in [   600,  1001)  C11 -0.1068 +-0.0136 (n=   5385)   sqrt(p) C11 -3.02 +-0.38
