@@ -1,0 +1,48 @@
+-- module Theorems/Thm_RH_Connect_Octavians_fano_aut_card.lean 701a6883fc3a442e
+-- module Theorems/Thm_RH_Connect_Octavians_fano_pairs.lean 22d2d2e3c81222b1
+-- module Theorems/Thm_RH_Connect_Octavians_product_on_lines.lean 1a5c24ce387435b1
+-- module Vendor/Whole/Dec12/OpenaiErh/ConstructionE8.lean 5b0010925fe49e2e
+-- module Vendor/Whole/Dec14/CodeDescent/CodeDescent.lean 564d247f65ecdc82
+-- module Vendor/Whole/Dec14/CodeLadder/CodeLadder.lean c635548fa092aca0
+-- module Vendor/Whole/Dec14/PrimeLadder/PrimeLadder.lean 0fefaed2786dc94c
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/CodeZeta.lean ad89215e73db9df1
+-- module Vendor/Whole/Dec24/PackingJoins/KissingEight.lean 111af17894862ce4
+-- module Vendor/Whole/Dec24/PackingJoins/KissingTwentyFour.lean dcc4bcbf86a99c2f
+-- module Vendor/Whole/Dec24/PackingJoins/LeechOptimal.lean 9f850bf7141af068
+-- module Vendor/Whole/Dec24/PackingJoins/Viazovska.lean 2d520fe37c859e94
+-- module Vendor/Whole/Dec25/ShellTwoAdic/TetradTau.lean d3761dbc7b53cd09
+-- module Vendor/Whole/Dec25/TwinObjects/GolayZeta.lean 199914ab8d04f66a
+-- module Vendor/Whole/Dec29/AmplituhedronCodes/FlipTiling.lean 4ee7fddaae630fdc
+-- module Vendor/Whole/Dec29/SymplecticCodes/Steane.lean b4c5533eb7de7c0d
+-- module Vendor/Whole/Nov18/TwoSheets.lean 2365db4e2758fc58
+'RH.CodeDescent.ham_steiner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeDescent.golay_steiner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.OpenAIERH.Tensor.constructionA_e8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeLadder.constrA_hamGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeLadder.constrA_hamPow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PackingJoins.kissingNumber_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PackingJoins.spherePackingConstant_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PrimeLadder.qr23_eq_golay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwoSheets.golay_enumerator' depends on axioms: [propext]
+'RH.AmplituhedronCodes.golay23_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AmplituhedronCodes.golay23_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PackingJoins.kissingNumber_twentyFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PackingJoins.spherePackingConstant_twentyFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShellTwoAdic.rA_ham3_sub_golay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShellTwoAdic.wEnum_ham3_sub_golay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeZeta.hamming_duursma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeZeta.hamming_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeZeta.hamming_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeZeta.golay_duursma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CodeZeta.golay_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinObjects.hamming_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinObjects.hamming_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinObjects.golay_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinObjects.golay_not_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SymplecticCodes.steane_one_qubit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SymplecticCodes.steane_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SymplecticCodes.steane_distance_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.Octavians.fano_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.Octavians.fano_aut_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Connect.Octavians.product_on_lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 19594 MB, largest Lean process 7009 MB, 6 s compiling, done
