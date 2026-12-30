@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec29.SpinSlip.SpinSlip
+import Vendor.Whole.Dec29.SpinSlip.EmitReturn
 
 /-! The axioms of the spin's slip and light's torus past `g = 2` (`RH.SpinSlip`). -/
 
@@ -18,3 +19,18 @@ import Vendor.Whole.Dec29.SpinSlip.SpinSlip
 #print axioms RH.SpinSlip.electron_alpha
 #print axioms RH.SpinSlip.whole_turn
 #print axioms RH.SpinSlip.anomaly_is_light
+#print axioms RH.SpinSlip.kick_sideways
+#print axioms RH.SpinSlip.kick_integral
+#print axioms RH.SpinSlip.given_eq
+#print axioms RH.SpinSlip.given_free
+#print axioms RH.SpinSlip.law
+#print axioms RH.SpinSlip.law_measured
+#print axioms RH.SpinSlip.tori_law
+#print axioms RH.SpinSlip.triangle
+#print axioms RH.SpinSlip.share_step
+#print axioms RH.SpinSlip.share_two
+#print axioms RH.SpinSlip.given_pos
+#print axioms RH.SpinSlip.back_anti
+#print axioms RH.SpinSlip.out_mono
+#print axioms RH.SpinSlip.back_rest
+#print axioms RH.SpinSlip.given_rest
