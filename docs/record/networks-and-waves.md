@@ -351,8 +351,18 @@ own profile, reflected (`inRep_inData`), and in the outgoing one a wave that goe
 `outRep_mem_Dp`). What comes in goes out as `𝓕⁻¹ φ(½ + i·) 𝓕` of its profile (`outRep_inData`), and that operator commutes with every shift (`scat_transl`). The two pictures are
 defined with `φ` between them (`outRep_eq_scat`); that they are the right ones is what the two statements on the cusp's own waves say.
 
-Open: the Laplacian as a self-adjoint operator on all of `H_c`; the incoming and outgoing waves as closed spaces at right angles; and what is left between them, on which Lax and
-Phillips read the zeros of `ζ`.
+**Lax and Phillips' system of the surface** (layer L5: `RH.WaveSystem.TrackG1`, `TrackG2`, `Resonances.lean`). Scattering keeps incoming data incoming:
+`𝓕⁻¹ φ(½ + i·) 𝓕` maps the functions on `(−∞, 0]` that are orthogonal to `e^{u/2}` to functions on `(−∞, 0]` (`TrackG1.scat_mem_DmL2`), by the contour pushed to
+`Re s = +∞`, whose one residue, at `s = 1`, that constraint kills. So the outgoing and the incoming spaces are at right angles (`TrackG1.Dp_orth_Dm`). They are
+the closed spans of the cusp waves leaving and entering the cusp, the second with the profile's mean zero (`TrackG2.closure_span_outData`, `closure_span_inData`),
+and with the wave group they make a Lax–Phillips system with no hypothesis (`TrackG2.surface`). For every nontrivial zero `ρ` of `ζ` an exponential profile lies
+in what is left between them, because `φ(1 − ρ/2) = 0` cancels the pole of its transform (`TrackG1.res_mem_K`), and the compressed wave group acts on it by
+`e^{conj(ρ/2 − ½)τ}` (`RH.WaveSystem.Z_resVec`). So every pole `s` of `φ` in `0 < Re s < ½` is an eigenvalue `s − ½` of the system's semigroup
+(`surface_isEigen_of_pole`, `surface_modularSpectrum_mpr`), dying at exactly `e^{−τ/4}` (`surface_resonance_decay`), and if every eigenvalue has real part `−¼`,
+the Riemann hypothesis follows (`surface_vertical_imp_rh`).
+
+Open: that the system has no other eigenvalues, the completeness of these vectors in what is left (the other half of `ModularSpectrum`); and the Laplacian as a
+self-adjoint operator on all of `H_c`.
 
 ## The open end: echoes, Serre's ray and the 167 network opened at a loop
 
@@ -376,6 +386,11 @@ four classes the flip swaps and vanishes where the network is opened, the same f
 surgery (`RH.OpenEnd.At167.opened_167`, `golden_dark`; `RH.ClosedLine.Surgery.golden_shed`).
 
 Open: where the leaking resonances at 167 lie (by computation their `Re s` does not line up); several ends; genus above `0`.
+
+**The chain's shell corrections** (`RH.OpenEnd.Shells`; speculative as far as `α` goes, Tom 2026-12-29). The derivation chain's shell phase `2cos(kπ/5)` is the
+golden step's closed round of length `k`, Ihara's weight at `λ = φ`, `q = 1` (`phase_rounds`), and the chain's own coefficients do not follow that phase law
+(`off_phase`). Summed over all closed rounds, `Σ_m ihPow q λ m · uᵐ/m = −log(1 − λu + qu²)` (`rounds_log`), so with `u = 1/12` and the phase law the shells
+together are `−log((145 − 12φ)/144)`, minus the log of one closed determinant of the golden step's transfer (`shells_golden`). No value of `α` is derived.
 
 ## Classical theorems first proved in Lean here
 
