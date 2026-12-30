@@ -2,6 +2,7 @@ import Vendor.Whole.Dec30.WaveSystem.EisensteinLine
 import Vendor.Whole.Dec30.WaveSystem.PhiBound
 import Vendor.Whole.Dec30.WaveSystem.Profile
 import Vendor.Whole.Dec30.WaveSystem.HalfPoint
+import Vendor.Whole.Dec30.WaveSystem.Plancherel
 
 /-! `#print axioms` for layer 1a of the wave system and the bound on `φ` (2c) (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -26,3 +27,9 @@ import Vendor.Whole.Dec30.WaveSystem.HalfPoint
 #print axioms RH.WaveSystem.contDiffOn_eisStar_all
 #print axioms RH.WaveSystem.lap1_eisStar_half
 #print axioms RH.WaveSystem.integral_eisStar_half
+#print axioms RH.WaveSystem.plancherel_pseis
+#print axioms RH.WaveSystem.eisCoeff_eq
+#print axioms RH.WaveSystem.plancherel_pseis_spectral
+#print axioms RH.WaveSystem.norm_sq_pseis
+#print axioms RH.WaveSystem.mem_cusp_iff
+#print axioms RH.WaveSystem.decomp_pseis

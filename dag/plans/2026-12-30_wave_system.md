@@ -166,6 +166,24 @@ terms. Transform basics from the tree's paper Fourier transform (`Zeta23.paperFT
 residue theorem on `[½, σ] × [−T, T]` (PNT+'s `residueTheorem_finset`), `T → ∞`. `ipLine_self`: `(3/π)‖ĥ(1)‖² + (1/4π)∫‖eisT‖²`,
 real and nonnegative. The symmetrisation `t ↔ −t` is the scattering identity `|φ(½ − it)| = 1`; the zeros of `ζ` never enter.
 
+**Steps 1–3, Track D1, done** (`WaveSystem/TrackD1/`, 7 modules, 89 theorems, standard axioms; build checked here). `pseis P`
+(`Σ_W 1_{strip}(gz) h(Im gz)`), W-invariant, absolutely summable, zero above `e^R` on the tile, bounded there (`eisW_le`, every
+image of `z` at height `Im z` or `≤ 1/Im z`), `pseisH P : H`. Unfolding (`integral_tile_pseis`, complex, from the tree's ENNReal
+`lintegral_tile_incEis` for integrability). **`inner_one_pseis`** (`⟪1, Ψ⟫ = ½ ĥ(1)`), **`inner_Es_pseis`**
+(`∫_tile conj E(·, ½ + it) Ψ = ½ eisT P t`, `t ≠ 0`; `E*` W-invariant from S, T, J), **`orthogonal_pseis`** (`(span Ψ)ᗮ` = zero
+constant term a.e., by the fundamental lemma in `u = log y`), `tsum_strip_cpow` (the W-sum of `Im^s` is `eisensteinE` for
+`Re s > 1`), `pseis_eq_integral` (`Ψ_P = (1/2π) ∫ ĥ(σ + it) E(·, σ + it) dt`), **`inner_pseis`** (`⟪Ψ_g, Ψ_h⟫ = ½ ipLine g h σ`).
+Not done: `hypLap (pseis P) = pseis P.lap` (needs a locally constant choice of coset representatives).
+
+**Step 5, the join (me, `WaveSystem/Plancherel.lean`, 6 theorems, standard axioms).** **`plancherel_pseis`**:
+`⟪Ψ_g, Ψ_h⟫ = (3/2π) ĥ_h(1) conj ĥ_g(1) + (1/8π) ∫ eisT_h conj eisT_g` (`inner_pseis` then `ipLine_eq`, at `σ = 2`);
+**`plancherel_pseis_spectral`**: `⟪Ψ_g, Ψ_h⟫ = ⟪Ψ_g, 1⟫⟪1, Ψ_h⟫/vol(tile) + (1/2π) ∫ conj⟪E_t, Ψ_g⟫⟪E_t, Ψ_h⟫ dt`;
+**`norm_sq_pseis`**; **`decomp_pseis`**: `closure(span Ψ) ⊔ cusp = ⊤` in `L²(tile)`, `mem_cusp_iff` (zero constant term). This is
+Roelcke–Selberg for the even continuous spectrum on the pseudo-Eisenstein series: constants with weight `1/vol` and the
+Eisenstein series on the line with `dt/2π`, nothing else. **Open in 2c:** the Eisenstein transform as an isometry of the
+continuous subspace onto `L²(ℝ₊, dt/π)` (extension from the span by continuity, linear in the profile, surjective by density of
+the `ĥ`), and `Δ` acting as `¼ + t²` there (needs D1's open `hypLap (pseis P) = pseis P.lap`; D2's `hhat_lap` is ready).
+
 **Tracks:** D1 (Opus, `WaveSystem/TrackD1/`): steps 1–3, the automorphic side. D2 (Opus, `WaveSystem/TrackD2/`): the transform's
 basics (holomorphy, decay, inversion, `hhat_lap`) first, then step 4. Step 5 is the assembly, after both.
 
