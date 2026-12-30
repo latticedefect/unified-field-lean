@@ -8223,3 +8223,11 @@ Tom: "are you wiring this to eveyrthing else". Join 500 (`RH.OpenEnd.ShellJoins`
 Tom: "prove the integral sum exchange for Serre's law". Join 501 (`RH.OpenEnd.SerreExchange`, 9 theorems, standard axioms).
 
 **What it says.** The sum over all shells may be integrated term by term against Serre's law (`exchange`, by dominated convergence), and the result is closed: `∫₀^π −log(1 − 2√q cos θ · u + qu²) dμ_q = ((q − 1)/2) log(1 − u²)` (`shells_averaged`), the tree's own Ihara factor `(1 − u²)^((q−1)/2)`.
+
+### 10.471 The 30th: the step must heat the flux
+
+Tom: "Bring them in". Join 502 (`RH.PurerInputs`, 14 theorems, standard axioms).
+
+**What it says.** A single vacuum and the centre symmetry, added to reflection positivity, symmetry, extensivity and bond moving, still do not give `Purer` (`known_not_enough_with_vacuum_centre`). In the model `Purer` holds exactly when the step moves as much heat per site onto the flux sector as onto the vacuum (`purer_phases_iff`).
+
+**What it teaches.** The weak-coupling step needs a statement about the step itself, about where the heat goes; the one structural input not yet tried is 't Hooft's duality, which the counterexample breaks.
