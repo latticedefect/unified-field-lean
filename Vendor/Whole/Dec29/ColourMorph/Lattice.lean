@@ -16,7 +16,7 @@ Wilson's lattice of `SU(N+1)` at the coupling `β`, with the weight `e^{κ (Re U
 
 * **`small_held_two`**: for `SU(2)` the same at **every** `β`. It ends at `SU(1)`, which has nothing in it (`defect_one`). So the path in `κ` starts from a pure box at every coupling, weak ones included, and `κ₀` depends on `β`.
 
-**What it is not.** Not the gap of `SU(3)` past `3/20`. That is the end `κ = 0`, and nothing here says that the box stays small on the way there. Nor is `small_held` a gap at `κ ≥ κ₀` in every volume: the criterion from one box needs reflection positivity of the lattice with the held colour, which is not proved here.
+**What it is not.** Not the gap of `SU(3)` past `3/20`. That is the end `κ = 0`, and nothing here says that the box stays small on the way there. `small_held` is one box; the gap at every size from it, by reflection positivity with the held colour, is `HeldGap.lean`.
 And the morph alone cannot forbid several equal vacua (`RH.TwoEnds.known_not_enough`): it joins every `SU(N)` to `SU(2)` in the same way, and `N ≥ 5` is known from simulations to have such a coupling (from memory).
 -/
 

@@ -12071,6 +12071,21 @@ Tom: "dude its fucking obvious that SU2 morphs to SU3"; "I don't know what your 
 
 **Triviality.** Addition of velocities, Archimedes, a count in linear algebra. That the two is the graviton's two is a reading, with no reason given.
 
+## 395. With one colour held there is a gap at every size: SU(3) up to `β = 33/50`, SU(2) at every coupling, 2026-12-29
+
+Tom: "Gap at every size. Prove reflection positivity with the colour held, turning one box into a true gap".
+
+**In Lean** (`Vendor/Whole/Dec29/ColourMorph/{HeldStep, HeldBox, HeldGap}.lean`, `RH.ColourMorph`, standard axioms, no `sorry`, no hypothesis, not checked by a second reader). It continues §393.
+- **`heldKernel_nonneg`**: reflection positivity. The plain proof (`RH.OneBox.siteKernel_nonneg`) writes a time link as `A⁻¹ B` and the step as `e` to a sum of products of the entries of the turned links. The held colour of `A⁻¹ B` is the inner product of the last columns of `A` and `B` (`hold_turn`), so it only adds features (`edge`).
+- **`box_held`**: the boxes with one colour held satisfy the doubling criterion `RH.OneBox.Box`; `morphDefect_eq`: the factors of the links cancel from the defect.
+- `heldT_zero`: at `κ = 0` the held time step is the tree's transfer operator of `SU(N+1)`; `uniformGap_of_held`: and its gap is `UniformGap (N+1) β`.
+- **`gap_held`**: `SU(3)` with one colour held, `0 ≤ β ≤ 33/50`: one gap `δ > 0` at every side `L ≥ L₁` and every `κ ≥ κ₀`.
+- **`gap_held_two`**: `SU(2)` with one colour held: the same at **every** `β ≥ 0`.
+
+**What it teaches.** The path from `SU(N+1)` to `SU(N)` is a path of reflection-positive lattices, so the test by one box holds all along it, for every `κ ≥ 0`. Its far end has a gap in every volume, for `SU(2)` at every coupling. What is left on it is one question: as the colour is let go, does some box stay pure.
+
+**What it is not.** Not the gap of `SU(2)` past `11/25` or of `SU(3)` past `3/20`: those are at `κ = 0`. `κ₀`, `δ` and `L₁` depend on `β`, and `κ₀` is not shown to be small. A colour held hard makes the links that move it heavy for a plain reason, so at weak coupling this is the easy side.
+
 ## 396. Thesis chapter 13: every cusp mode of the Brandt step is a Frobenius trace of J₀(p), at every prime level; the adelic lift on constantterm/gln; the photon spine, 2026-12-29
 
 Tom: "take the lesson you leaned and do chatper 13", "are you sure we should have all prime and L functions", "we should then.. or have the input to do it", "dude have you read our lean before you call it numemroulogy", "167 is the prime", "don't we have for all primes?", "okay do it if you think it's impactful". Lean: `Vendor/Whole/Dec29/RHPhysics/{BrandtFrobenius, AdelicLift, Chapter13}.lean`, `RH.Physics`, 13 theorems printed in `Chapter13Axioms.lean`, all within

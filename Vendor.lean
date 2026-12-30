@@ -15823,6 +15823,9 @@ import Vendor.Whole.Dec29.TwoEnds.ManyVacua
 import Vendor.Whole.Dec29.ColourMorph.Block
 import Vendor.Whole.Dec29.ColourMorph.Held
 import Vendor.Whole.Dec29.ColourMorph.Lattice
+import Vendor.Whole.Dec29.ColourMorph.HeldStep
+import Vendor.Whole.Dec29.ColourMorph.HeldBox
+import Vendor.Whole.Dec29.ColourMorph.HeldGap
 import Vendor.Whole.Dec29.ActionBound.BoxRun
 import Vendor.Whole.Dec29.ActionBound.Step
 import Vendor.Whole.Dec29.StateAction.Kernel
