@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec30.ConfinedPeak.ConfinedPeak
+import Vendor.Whole.Dec30.ConfinedPeak.ZeroTemperature
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/ConfinedPeak/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -29,3 +30,14 @@ import Vendor.Whole.Dec30.ConfinedPeak.ConfinedPeak
 #print axioms RH.ConfinedPeak.under_its_mass
 #print axioms RH.ConfinedPeak.trapped
 #print axioms RH.ConfinedPeak.chain
+#print axioms RH.ConfinedPeak.loopMass_eq_boltz
+#print axioms RH.ConfinedPeak.boltz_eq
+#print axioms RH.ConfinedPeak.boltz_lt_one
+#print axioms RH.ConfinedPeak.z_nonneg
+#print axioms RH.ConfinedPeak.zero_temperature
+#print axioms RH.ConfinedPeak.peak_is_zero_temperature
+#print axioms RH.ConfinedPeak.boltz_strictMono
+#print axioms RH.ConfinedPeak.boltz_neg
+#print axioms RH.ConfinedPeak.boltz_pos
+#print axioms RH.ConfinedPeak.pole_is_hagedorn
+#print axioms RH.ConfinedPeak.strip_is_confined_phase

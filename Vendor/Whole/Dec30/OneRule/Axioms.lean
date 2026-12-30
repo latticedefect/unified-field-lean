@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec30.OneRule.Picture
+import Vendor.Whole.Dec30.OneRule.HeckeFamily
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/OneRule/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -36,3 +37,13 @@ import Vendor.Whole.Dec30.OneRule.Picture
 #print axioms RH.OneRule.golden_traces
 #print axioms RH.OneRule.two_and_three
 #print axioms RH.OneRule.whole_picture
+#print axioms RH.OneRule.HeckeFamily.prime_comm
+#print axioms RH.OneRule.HeckeFamily.prime_pow_comm
+#print axioms RH.OneRule.HeckeFamily.commute_all
+#print axioms RH.OneRule.HeckeFamily.golden_every_n
+#print axioms RH.OneRule.matR_mul
+#print axioms RH.OneRule.matR_sub
+#print axioms RH.OneRule.matR_smul
+#print axioms RH.OneRule.HeckeFamily.eigen_mul
+#print axioms RH.OneRule.HeckeFamily.eigen_pow
+#print axioms RH.OneRule.shadow_integral
