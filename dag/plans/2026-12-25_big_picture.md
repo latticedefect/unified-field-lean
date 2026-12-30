@@ -7797,3 +7797,9 @@ Tom: "it moves off the line as it goes through the wick rotation and then falls 
 Tom: "Count norm-π icosians". Join 438 (`RH.TwinLink`, 18 theorems, standard axioms).
 
 **What it says.** Every icosian of squared length `3 + 2φ` is one pentagon step times one unit, every icosian of `5 − 2φ` one pentagram step times one unit: `120 · 12` each (`norm_pentagon_ncard`, `norm_pentagram_ncard`). Since `3 + φ = φ² (5 − 2φ)` there are 1440 of squared length `3 + φ`, so ym_gap's 1440 half-steps at that prime are all of them (`norm_three_add_phi_ncard`). The twelve is `N π + 1`, the Hecke degree and the vacuum's value at 11 (`vacuum_counts_icosians`): the twin link's middle at `(11, 13)`.
+
+### 10.413 The 30th: in dimension 8 too, optimality forces the lattice
+
+Tom: "Close the E8 case". Join 439 (`RH.HermiteJoin.e8_extremal_iff`, 21 theorems, standard axioms).
+
+**What it says.** A lattice of `ℝ⁸` of covolume 1 whose nonzero vectors are all at least `√2` long is `E8`, up to isometry. The proof reads Viazovska's magic function backwards: at the optimum it vanishes on every lattice vector (the Cohn–Elkies equality case, which the port had written for every dimension and used only in dimension 24); past `√2` it vanishes only at even squared lengths, because its Laplace kernel is negative; so the lattice is even, and Mordell's theorem in the tree makes it `E8`. With join 430: `E8` is the unique extremal lattice in dimension 8 and Leech in dimension 24, the unique gap ceiling of the twin problem at `c = 4` and `c = 12`, and the unique cold minimum of the throat's Gaussian sum in each dimension.

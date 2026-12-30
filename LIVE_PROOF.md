@@ -672,7 +672,7 @@ All in Lean, standard axioms.
   (`kissingNumber_eight`, `kissingNumber_twentyFour`); of the 24 Niemeier lattices only the Leech lattice is optimal
   (`niemeier_optimal_iff`). Joined to the tree's lattices, codes and theta series; on neither chain yet. Since 2026-12-30
   (`RH.HermiteJoin`): the bounds behind Hermite's constants `γ₈ = 2`, `γ₂₄ = 4`, with Leech the only lattice of `ℝ²⁴` of
-  covolume 1 at the bound (`min_two_iff_leech`). Both bounds are ceilings on a gap met by a free abelian theory, so they give no floor for
+  covolume 1 at the bound (`min_two_iff_leech`) and `E8` the only one of `ℝ⁸` (`e8_extremal_iff`). Both bounds are ceilings on a gap met by a free abelian theory, so they give no floor for
   link 5.
 
 **Standing facts:**

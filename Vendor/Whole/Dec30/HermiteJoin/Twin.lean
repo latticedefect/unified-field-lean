@@ -38,8 +38,8 @@ gap needs.
 **What it does not say.** The Narain lattice itself (signature `(c, c)`, even and self-dual) is not defined; the theorems take the
 Euclidean form with covolume 1, which is all the gap bound uses. An isometry class for the Euclidean form (`O(2c)`) is coarser than
 a point of the Narain moduli space (`O(c, c)/O(c) × O(c)`), so "isometric to Leech" does not fix one theory. The tree's
-`RH.Bootstrap.Paper` (`Vendor/Whole/Nov16/ModularBootstrap/Paper.lean`, the Virasoro problem) is not wired to this module. The equality case at `c = 4` needs `E8`'s uniqueness among
-lattices of covolume 1 with minimum `√2`, which the port does not prove. The crossing equation is proved for Leech, not for `E8`.
+`RH.Bootstrap.Paper` (`Vendor/Whole/Nov16/ModularBootstrap/Paper.lean`, the Virasoro problem) is not wired to this module. The equality case at `c = 4` is in `E8Unique.lean`
+(`twin_extremal_four`). The crossing equation is proved for Leech, not for `E8`.
 -/
 
 set_option autoImplicit false

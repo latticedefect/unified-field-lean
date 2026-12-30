@@ -138,7 +138,9 @@ is `√2` (`hermite_eight_unimodular`). With `E8` and Leech at the bounds, these
 of a lattice, are one translate of a rotated, scaled Leech lattice (`optimal_centers_lattice`). In the bootstrap paper's twin
 problem, read with the spectrum a charge lattice, a theory with four or twelve `U(1)` currents has a primary at `Δ ≤ 1` or
 `Δ ≤ 2`, and at `c = 12` only a charge lattice isometric to Leech is at the bound (`twin_gap_four`, `twin_extremal_twelve`); on the throat, which is the same Gaussian sum, the Leech throat is the unique
-minimum over the lattices of covolume 1 at large dilation (`latThroat_eq_twinZ`, `leech_throat_cold_iff`).
+minimum over the lattices of covolume 1 at large dilation (`latThroat_eq_twinZ`, `leech_throat_cold_iff`). In `ℝ⁸` too the bound is reached by `E8` alone, up to isometry (`e8_extremal_iff`): at the optimum the
+magic function vanishes on every lattice vector, past `√2` it vanishes only at even squared lengths, so the lattice is even,
+and Mordell's theorem makes it `E8`.
 
 ## Hecke's theorem at every rank
 

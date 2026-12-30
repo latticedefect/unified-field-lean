@@ -21,7 +21,7 @@ partition function. So, lattice by lattice, Hermite's bound is the zero-temperat
   strictly above Leech at low temperature exactly when it is isometric to Leech.
 * **`e8_coldest_of_short`**, **`e8_dichotomy`**: in `ℝ⁸`, a lattice of covolume 1 either has a nonzero vector shorter than `√2`,
   and then lies strictly above `E8` at low temperature (this half needs only `E8`'s minimum, no covolume and no packing theorem), or
-  has minimum exactly `√2`, where `E8`'s uniqueness would be needed.
+  has minimum exactly `√2`; `E8Unique.lean` shows the second case is `E8` (`e8_coldest_iff`).
 
 **What it teaches.** The packing problem is the ground state of the Gaussian partition function on lattices: as the temperature
 goes to zero `Ẑ` sees only the shortest vectors, and the theorem of Viazovska and Cohn–Kumar–Miller–Radchenko in dimension 24

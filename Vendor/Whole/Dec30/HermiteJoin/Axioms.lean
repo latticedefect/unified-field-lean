@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec30.HermiteJoin.Throat
+import Vendor.Whole.Dec30.HermiteJoin.E8Unique
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/HermiteJoin/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -45,3 +46,25 @@ import Vendor.Whole.Dec30.HermiteJoin.Throat
 #print axioms RH.HermiteJoin.leech_throat_eq_of_isometric
 #print axioms RH.HermiteJoin.le_latS_abs
 #print axioms RH.HermiteJoin.leech_throat_cold_iff
+
+#print axioms RH.HermiteJoin.integrableOn_A_exp
+#print axioms RH.HermiteJoin.integral_A_exp_neg
+#print axioms RH.HermiteJoin.gRadial_re_eq
+#print axioms RH.HermiteJoin.even_of_gRadial_re_eq_zero
+#print axioms RH.HermiteJoin.sixteen_mul_volume_ball_half
+#print axioms RH.HermiteJoin.g_re_zero_of_extremal
+#print axioms RH.HermiteJoin.even_of_extremal
+#print axioms RH.HermiteJoin.toE_apply
+#print axioms RH.HermiteJoin.toE_eq_embRL
+#print axioms RH.HermiteJoin.inner_toE
+#print axioms RH.HermiteJoin.mem_ofE
+#print axioms RH.HermiteJoin.isEvenUnimodular_ofE
+#print axioms RH.HermiteJoin.inner_conj
+#print axioms RH.HermiteJoin.isometric_of_even_unimodular
+#print axioms RH.HermiteJoin.e8_even
+#print axioms RH.HermiteJoin.e8_extremal_iff
+#print axioms RH.HermiteJoin.exists_short_of_not_e8
+#print axioms RH.HermiteJoin.one_le_dimOf_iff
+#print axioms RH.HermiteJoin.twin_extremal_four
+#print axioms RH.HermiteJoin.e8_coldest
+#print axioms RH.HermiteJoin.e8_coldest_iff

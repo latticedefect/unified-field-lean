@@ -39,9 +39,9 @@ The pieces: `latPack`, the lattice packing of any lattice at a separation up to 
 `RH.PackingJoins.volume_ball_one_eq` used by name). `latPack` generalises `RH.PackingJoins.latPacking` from the Niemeier lattices
 to every lattice of every dimension.
 
-**What it does not say.** In dimension 8 the port proves the density only, not uniqueness: that a lattice of covolume 1 with
-minimum `√2` is isometric to `E8` (Blichfeldt; Vetčinkin) is not here. The tree has `E8`'s uniqueness among even unimodular
-lattices, which is weaker.
+**What it does not say.** In dimension 8 the port proves the density only, not uniqueness; that a lattice of covolume 1 with
+minimum `√2` is isometric to `E8` (Blichfeldt; Vetčinkin) is proved in `E8Unique.lean`, from the port's equality-case lemma and
+the tree's Mordell theorem.
 -/
 
 set_option autoImplicit false
