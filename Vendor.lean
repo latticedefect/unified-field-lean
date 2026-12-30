@@ -15959,6 +15959,11 @@ import Vendor.Whole.Dec29.TowerShape.Exact
 import Vendor.Whole.Dec29.TowerShape.Axioms.ClassIdentity
 import Vendor.Whole.Dec29.TowerShape.Axioms.CurveSide
 import Vendor.Whole.Dec29.TowerShape.Axioms.Exact
+import Vendor.Whole.Dec29.SymPower.SymPower
+import Vendor.Whole.Dec29.SymPower.Joins
+import Vendor.Whole.Dec29.SymPower.Axioms.SymPower
+import Vendor.Whole.Dec29.RamanujanTau.Comparison
+import Vendor.Whole.Dec29.RamanujanTau.Axioms.Comparison
 import Vendor.Whole.Dec29.DefectJoin.TreeChain
 import Vendor.Whole.Dec29.DefectJoin.BoundaryWord
 import Vendor.Whole.Dec29.DefectJoin.ChainCone
