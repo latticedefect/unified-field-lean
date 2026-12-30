@@ -49,7 +49,7 @@ vacuum, the next is the lightest glueball, and the gap is the distance between t
 
 **Strong coupling.** The points are spread over the sphere. A tube of colour costs a fixed amount for each link, so the lightest thing
 is the smallest closed tube, four links round one plaquette (`mass_four_links`). Doubling a box costs `e^{−m a}`, one glueball going once
-round it. The gap is proved here, in every volume, for SU(2) up to `β = 11/25`, for SU(3) up to `2/21`, for every odd `N` up to `1/(7(1 + cos(π/N)))` and for every SU(N) up to `1/14`.
+round it. The gap is proved here, in every volume, for SU(2) up to `β = 11/25`, for SU(3) up to `3/20` and for every SU(N) with `N ≥ 4`, even or odd, up to `1/6`.
 
 **Towards weak coupling.** The points gather round the identity and the sphere looks flat. What is left of its curvature is that turns do
 not commute. Light has the flat part and not this. The glueball grows in lattice units while its physical size stays, so the gap in
@@ -221,6 +221,13 @@ The same holds for every odd `N`: the trace of SU(N) is at least `−N cos(π/N)
 `(1 + cos(π/N)) β ≤ 1/7` (`uniformGap_odd`), the strip for `9 (1 + cos(π/N)) |Re β| < 1` (`noZeros_odd`). At SU(5), where
 `cos(π/5) = φ/2`, that is `β ≤ 2/(7(2 + φ)) ≈ 0.0790` (`uniformGap_su5`); as `N` grows the centre comes within `π/N` of `−1` and the
 ranges fall back to `1/14` and `1/18`.
+
+For every `N ≥ 3` the centre does more than the floor, even `N` included, where `−1` is central and the floor is exact. Haar measure does not
+see the centre, so the tilt of a link by its six plaquettes can be averaged over the `N` centre phases, and its first order cancels because they
+add to zero (`RH.SU3Floor.sym_int`, `avg_bounds`). With `∫ |tr g|² = 1` on SU(N) (`trace_moment`) a plaquette moves a link by at most
+`β cosh(2β) √(1 + 36β²)/N` (`wilsonN_infl`), about `β/N` where the floor allowed `tanh β`. So the gap and the one box hold for every SU(N)
+with `N ≥ 4` up to `β = 1/6` (`uniformGap_sixth`, `smallBox_sixth`) and for SU(3) up to `3/20` (`uniformGap_three_twentieths`). The bound `1/6`
+is where `|e^y − 1 − y| ≤ y²` stops, not where the influence does; the strip in the coupling does not move, since its cone charges the sup norm.
 
 On a fixed box the defect tends to 1 as the coupling weakens, and a box that meets the criterion has
 `log β ≤ 1000 L₀⁵` (`tendsto_boxDefect`, `log_le_of_small`). The block step of Migdal and Kadanoff is exact in one

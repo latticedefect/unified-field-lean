@@ -10991,3 +10991,62 @@ Lean: `Vendor/Whole/Dec29/FractalFabric/{Curl, Charge, Tame, Blocks, Least, Calm
 - It is a price for each clog, not how many there are. At weak coupling the clog's weight is `e^{−π²β}` up to factors that are not controlled here, and the gap needs those factors and the running of the coupling on large blocks. **Open.**
 
 **Triviality.** `leastClog` is the infimum over all `SU(2)` fields of the tree's `twistedAction crossed`; both bounds are for that number. The upper one was §324. The lower one is false for a single unit, whose least cost is `0` (§321), and it uses both units: one for the sign of the turn, one for the odd flux.
+
+## 362. The centre of SU(N) averages the tilt: the gap of every SU(N), `N ≥ 4`, even `N` included, up to `β = 1/6`, and SU(3) up to `3/20`, 2026-12-29
+
+Tom: "Do even N too, using the centre". After §348 (SU(3)) and §352 (odd `N`).
+Lean: `Vendor/Whole/Dec29/SU3Floor/Centre.lean`, `RH.SU3Floor`, 45 theorems, `#print axioms` standard, no `sorry`; `lake build`. Not checked by a second reader.
+
+**Why the floor could not do it.** For even `N`, `−1 = ζ^{N/2} I` is in the centre, the trace reaches `−N`, and the floor `e^{−2β}` of the Wilson weight is
+exact; §352's method moves odd `N` only.
+
+**What the centre does instead.** Haar measure does not see the centre, so a tilt can be averaged over the `N` elements `ζ^k I`, and its first order
+cancels because `Σ_k ζ^k = 0`. `RH.SpectralWeight.wilson_infl` (SU(2) to `1/8`, 2026-12-25) did this with `−1` alone, using the second and fourth moments
+of SU(2); with the whole centre it works for every `N` and needs only the second moment.
+
+**Proved, with no hypothesis.**
+- **`trace_moment`**: `∫ |tr g|² = 1` on SU(N), `N ≥ 1`.
+- **`moment_N`**: under the tilt `e^{βS}` of a link by its six plaquettes, `6β ≤ 1`, `∫ (Re tr(gc)/N)² e^{βS} ≤ (1 + 36β²)/N² ∫ e^{βS}`.
+- **`wilsonN_infl`**: the influence of one Wilson plaquette on SU(N), `N ≥ 2`, is at most `β cosh(2β) √(1 + 36β²)/N` for `6β ≤ 1`, where the floor gave `tanh β`.
+- **`uniformGap_centre`**, **`smallBox_centre`**: the gap uniform in the volume, and the one box, when `14 β cosh(2β) √(1 + 36β²) < N`.
+- **`uniformGap_sixth`**, **`smallBox_sixth`**: every SU(N) with `N ≥ 4` for `0 ≤ β ≤ 1/6`. **`uniformGap_three_twentieths`**, **`smallBox_three_twentieths`**: SU(3) for `0 ≤ β ≤ 3/20`.
+
+| group | before | now |
+|---|---|---|
+| SU(2) | `11/25` (PatchWide) | `11/25` |
+| SU(3) | `2/21 = 0.095` (§348, the floor) | `3/20 = 0.150` |
+| SU(4), SU(6), … (even) | `1/14 = 0.071` | `1/6 = 0.167` |
+| SU(5) | `2/(7(2 + φ)) = 0.079` (§352) | `1/6` |
+| SU(N), `N ≥ 4` odd | `1/(7(1 + cos(π/N)))` | `1/6` |
+
+**The argument.**
+1. *Schur, the case needed* (`offdiag_zero`, `col_eq`, `row_sum`, `diag_moment`, `trace_moment`). The diagonal phase `diag(…, i, …, −i, …)` is in SU(N) and
+   multiplies `g_ii conj g_jj` by `−1`, so its integral is `0`; the signed transposition `e_i ↦ e_k ↦ −e_i` is in SU(N), so every entry of a row has the
+   same `∫|g_ik|²`; a row is a unit vector, so that is `1/N`; `∫ |tr g|² = Σ_i ∫|g_ii|² = 1`.
+2. *The centre average* (`ck`, `tN_ck`, `sym_int`, `avg_bounds`). With `S(g)` the staple sum of the link, `S(ζ^k g) = Re(ζ^k T(g))`, `|T| ≤ 6`. For `F` that
+   the centre does not see, `∫ F e^{βS} = ∫ F · (1/N) Σ_k e^{β Re(ζ^k T)}`. Each exponent `y_k` has `|y_k| ≤ 6β ≤ 1`, so `1 + y_k ≤ e^{y_k} ≤ 1 + y_k + y_k²`
+   (`Real.abs_exp_sub_one_sub_id_le`), and `Σ_k y_k = β Re(T Σ_k ζ^k) = 0`. So the average lies in `[1, 1 + 36β²]`.
+3. *The moment and the influence* (`moment_N`, `wilsonN_infl`). `(Re tr(gc)/N)² ≤ |tr(gc)/N|²`, which the centre does not see; by step 2 and step 1 its tilted
+   integral is at most `(1 + 36β²)/N²` while the mass is at least `1`. The two tilts by one plaquette are `σ e^{±h}`, `h = (β/2)(x_a − x_b)`, `|h| ≤ β`, and
+   `RH.SpectralWeight.tilt_l2` gives the influence `cosh(2β) √(β²(1 + 36β²)/N²)`.
+4. *The criterion* (`crit_three`, `crit_four`). `smallBox_of_infl`, `uniformGapW_of_infl` need `14τ < 1`: at `β = 3/20`, `14 · 0.2113/3 = 0.986`; at `β = 1/6`,
+   `14 · 0.2496/4 = 0.873`.
+
+**Used by name.** `RH.SpectralWeight.{tilt_l2, mean_const_mul, exists_range, Infl, smallBox_of_infl, uniformGapW_of_infl}`, `RH.HurwitzGauge.{wilson, uniformGapW_wilson_iff}`,
+`RH.TransferOperator.plaq`, the Haar instances of `StatementsV3.sunHaar`; Mathlib's `Matrix.det_permutation`, `Equiv.Perm.sign_swap`, `IsPrimitiveRoot.geom_sum_eq_zero`,
+`Real.abs_exp_sub_one_sub_id_le`, `Real.cosh_le_exp_half_sq`. ym_gap proves Schur's orthogonality in general (`LinkFusion.integral_entry_mul_entry`,
+`integral_trace_mul_trace`, on `SpecialUnitary.scalarCommutant_suGauge`), and that the centre kills `∫ ρ(g) ⊗ ρ(g)` for `N ≥ 3`
+(`SphereValue.integral_prodTr_eq_zero`); those are on Lean `v4.32.0` with a cone of about 1,600 lines through `YM.Gauge.MatrixGroup`, so the one case needed was
+proved here instead of ported.
+
+**What it is not.**
+- Strong coupling. The SU(N) crossover grows like `N²` in this normalisation.
+- `1/6` is where `6β ≤ 1` stops, the range of `|e^y − 1 − y| ≤ y²`; past it the exponential needs another bound, and the range then grows with `N`
+  (the influence falls like `1/N`).
+- The strip in the coupling does not move for even `N` (`1/18`): GapStrip's cone charges each plaquette's sup norm, not its variance.
+- SU(2) stays at `11/25`; this route gives about `0.11` there.
+
+**What it teaches.** The floor sees the worst plaquette, the centre sees the average one. Haar measure on SU(N) puts a plaquette's trace near `0` with
+variance `1/N²` (`|tr g|²` averages to `1`), and the centre removes the first-order pull of the neighbours exactly, because the `N` centre phases add to
+nothing. So one plaquette moves a link by about `β/N`, not `β`: the more colours, the less one plaquette decides. The centre that carries 't Hooft flux is
+the same symmetry that makes strong coupling stronger for larger `N`.

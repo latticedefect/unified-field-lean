@@ -7213,3 +7213,14 @@ lattice with roots. Checked before publishing: `τ(2), τ(3), τ(5), τ(7), τ(1
 Tom: "Prove TowerShape". `RH.TowerShape.towerLefschetz`, `towerShape` at every prime `p ≥ 5`, no hypothesis (join 360). Five folders: Popa–Zagier at every level `n` (Kronecker–Hurwitz and Eichler–Selberg for `τ(n)`), the Hurwitz relation at `p²`, Deuring's upper bound over `𝔽_q`, the supersingular curves over `𝔽_q`, and the assembly (the class identity, the curve side, exactness by counting). Brute force over `𝔽₂₅, 𝔽₄₉, 𝔽₁₂₅, 𝔽₁₂₁` before any Lean. Standard axioms.
 
 **What it says.** Ihara's theorem is point counts and class numbers: `H¹_c` of the `j`-line with `Sym¹⁰` coefficients is the Eisenstein root and `τ`'s pair. What is left of Deligne's bound from the Weil side is the size of those eigenvalues, the square-root cancellation of the curve sums (`ramanujan_iff_cancellation`).
+
+### 10.348 The 29th: the centre of SU(N) averages the tilt
+
+Tom: "Do even N too, using the centre". Join 362. For even `N` the centre contains `−1` and the floor of the weight is exact, so the floor cannot move
+it. The centre does something else: Haar measure does not see it, so a tilt averages over the `N` phases `ζ^k`, whose sum is zero, and its first order
+cancels (`RH.SU3Floor.avg_bounds`). With `∫ |tr g|² = 1` (`trace_moment`, Schur's orthogonality in the case needed) the influence of a plaquette is at most
+`β cosh(2β) √(1 + 36β²)/N` (`wilsonN_infl`), and the gap holds for every SU(N), `N ≥ 4`, at `β ≤ 1/6` (`uniformGap_sixth`; `1/14` before) and for SU(3) at
+`β ≤ 3/20` (`uniformGap_three_twentieths`; `2/21` before). 45 theorems, standard axioms.
+
+**What it says.** One plaquette pulls a link by about `β/N`: the more colours, the less one plaquette decides, and the centre's phases cancel the pull at
+first order. The strip in the coupling for even `N` stays at `1/18`.
