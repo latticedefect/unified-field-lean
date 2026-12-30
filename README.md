@@ -10,7 +10,7 @@ the tones of the modular surface as exactly the zeros of `ζ`; every squarefree 
 Jacquet–Langlands and Ramanujan's bound for the supersingular networks at every prime level; the parity of twin primes as the parity of a rank; and the
 joins that show these are the same objects.
 Everything called proved prints only Lean's three standard axioms, `propext`, `Classical.choice` and `Quot.sound`. Who proved what is credited in
-[Where it stands](#where-it-stands) and [Built on](#built-on).
+[Where it stands](README.md#where-it-stands) and [Built on](README.md#built-on).
 
 **See it in a browser:** [**the notebook**](https://latticedefect.github.io/unified-field-lean/notebook.html) ·
 [the overview](https://latticedefect.github.io/unified-field-lean/overview.html) ·
