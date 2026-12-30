@@ -7,6 +7,7 @@
 -- module Vendor/Whole/Dec30/BrandtCommute/LocalRH.lean 32948db64ead3bbb
 -- module Vendor/Whole/Dec30/FibSquares/FibSquares.lean 3f5b54a693efd6a7
 -- module Vendor/Whole/Dec30/FibSquares/RungFive.lean f1fdf6982a811c73
+-- module Vendor/Whole/Dec30/FiveProved/PoincareGap.lean b1691d3e0d6d748c
 -- module Vendor/Whole/Dec30/GoldenLadder/EveryNorm.lean 1511fc71684b53e0
 -- module Vendor/Whole/Dec30/GoldenLadder/EverySplit.lean 1d66c6c267f5a2f7
 -- module Vendor/Whole/Dec30/GoldenLadder/InertTwo.lean 7486c2387828a04f
@@ -35,9 +36,12 @@
 -- module Vendor/Whole/Dec30/SwapGrowth/SwapGrowth.lean d76c2a93863a2559
 -- module Vendor/Whole/Dec30/SwapGrowth/Window.lean 4e82f6e6cb2d350b
 -- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean 84d9a461420afd34
+-- module Vendor/Whole/Dec30/ThesisDirac/CurvatureMass.lean 0f69ffb95a14ba40
 -- module Vendor/Whole/Dec30/ThesisDirac/FccDirac.lean 9db5c385972fb9fa
 -- module Vendor/Whole/Dec30/ThesisDirac/GoldenClock.lean acedfec62c5fb6de
 -- module Vendor/Whole/Dec30/ThesisDirac/GoldenDirac.lean fcf867563e60f6bb
+-- module Vendor/Whole/Dec30/TwinLink/CoxeterIcosian.lean dd44e66a17c82a11
+-- module Vendor/Whole/Dec30/TwinLink/CoxeterThirty.lean d95177885a82fd04
 -- module Vendor/Whole/Dec30/TwinLink/EveryPrimeTwin.lean 61432dec1ba5c386
 -- module Vendor/Whole/Dec30/TwinLink/NormPi.lean 02ec12f12994e492
 -- module Vendor/Whole/Dec30/TwinLink/OneChain.lean 3268394455d7ceaf
@@ -180,3 +184,10 @@
 'RH.HotHole.soundSq_pos_iff_well' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.plancherel_pseis_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.decomp_pseis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.coxeter_thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.coxeter_is_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TwinLink.coxeter_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.curvature_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.curvature_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisDirac.ricci_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FiveProved.gap_ranges_with_szz' depends on axioms: [propext, Classical.choice, Quot.sound]

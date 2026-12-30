@@ -265,6 +265,8 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      squared length `n ≥ 1` exactly `120` times a product over the primes of `n`. With it, on every shell of `E₈` of squared length `2F_{2m}`, `m ≥ 1`, the number of
      vectors whose Galois conjugate, as an icosian, has squared length below `1/φ`: 17,280 at `m = 5` (`RH.IcosianPrimes.every_prime`,
      `RH.GoldenLadder.count_nat_ncard`, `odd_rung_all`, `even_rung_all`).
+   - `E₈`'s Coxeter element, which has order 30, is `x ↦ ζ x ω` on the icosians after a change of simple roots: a fifth turn `ζ` on the left and the Hurwitz sixth
+     turn `ω` on the right (`RH.TwinLink.coxeter_is_turn`, `coxeter_thirty`).
    - Cohn's theorem of 1964: the only square Fibonacci numbers are 0, 1 and 144, at every index; the only square Lucas numbers are 1 and 4
      (`RH.FibSquares.fib_isSquare_iff`, `lucas_isSquare_iff`).
    - Hecke angles at different primes are independent: for distinct primes `pⱼ` and integers `tⱼ` with `tⱼ² ≤ 4pⱼ^{mⱼ}` and `pⱼ^{mⱼ} ∤ tⱼ²`, the angles
@@ -365,6 +367,9 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      with the weights `x, y, z` on the three colours it has `x − z`, and the way out and back gives a part along Dirac's mass term, at the energy `−½` where the
      two chiralities meet exactly `−152525/(4809476 √5) (x − z)²`, beside `((x + z)/2 − y)/(2√5)` on the plane itself. What would make the weights differ is
      open (`RH.ThesisDirac.step_no_crossing`, `electron_equation`, `mass_both`, `mass_where_hands_meet`, `no_mass_curve`);
+   - weights on the bonds from the shape of the network: Ollivier's curvature is `1/3` on the middle one of the three bonds that plane sees and `−1/3` on the outer
+     two, so one step `h` of the Ricci flow gives the plane a part `−2h/(3√5)` along Dirac's mass term. It is a mass for a motion that keeps the old chiralities
+     (`RH.ThesisDirac.curvature_middle`, `curvature_outer`, `ricci_mass`, `own_hands`);
    - on the rung `D = 4s > 2` of the fold ladder the boost share of the Kerr hole passes `½` exactly at `s = 1`, where the anti-de Sitter hole becomes the stable
      phase; and for `s ≥ ¼` the Polyakov loop's mass squared, `2√(4s − 1)(1 − s)`, is largest exactly at `s = ½` (`RH.HalfBoost.threshold_s`, `RH.ConfinedPeak.closed_form`, `peak`);
    - the pentagon's turn and the pentagram's: `|2 + e^{2πi/5}|² · |2 + e^{4πi/5}|² = 11`, and the icosians of squared length 11, one step of each kind and a unit,
@@ -390,6 +395,7 @@ the two tables of [Where it stands](#where-it-stands).
 | Result | What it still needs | Lean |
 |---|---|---|
 | The Yang–Mills gap in the continuum, which the Millennium problem asks for | no zeros of the boxes' partition functions past `β = 11/25` and the rate of the box past it, equivalently one box at large `β`; with ym_gap's door, existence with a mass gap at SU(3) | `RH.ZeroFree.NoZeros`, `RH.ZeroFree.RunBound`, `RH.OneBox.SmallBox` |
+| The lattice gap of SU(3) for `β < 3/16` and of SU(N), `N ≥ 4`, for `β < N²/48`, past the `3/20` and `1/6` proved here | Shen, Zhu and Zhu's decay of correlations (published in 2023, not in Lean), read on a box that is longer in one direction and in the limit of infinite length, two steps their paper does not write out | `RH.FiveProved.ShenZhuZhu`, `RH.FiveProved.gap_ranges_with_szz` |
 | Root I's waves and its many points | Ramanujan's bound for the waves and their zeros on the line (both on constantterm/gln's theorem, as named hypotheses: `RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`), Lindenstrauss's limits (published), the continuum of points | `RH.GravityLaw.Root.RootIInputs`: `RamanujanPetersson`, `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` |
 | Quantum gravity on a whole circle, Root II | a statement, repaired twice, not known to be satisfiable | `RH.GravityLaw.Root.RootII`, `RH.GravityLaw.RootIILimit.RootIIRen` |
 | Deligne's bound for `τ` as one Lean statement | no mathematics: both halves are proved, and the two ports they rest on define twenty of the same names, which have to be told apart | `RH.TowerShape.towerLefschetz`, `RH.RamanujanTau.ramanujan_tau_of_towerLefschetz` |

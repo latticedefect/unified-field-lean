@@ -45,6 +45,7 @@ variable the scale is the rapidity `η = ½ log q` of the step: the continuum is
 large `η`.
 
 - **Yang–Mills at weak coupling.** The gap is proved for SU(2) up to `β = 11/25`, for SU(3) up to `3/20` and for every SU(N) with `N ≥ 4` up to `1/6`.
+  On Shen, Zhu and Zhu's theorem of 2023, a named statement here, it holds for SU(3) below `3/16` and for `N ≥ 4` below `N²/48` (`RH.FiveProved.gap_ranges_with_szz`).
   Beyond that it is one of three equivalent-looking statements, none proved: one box whose side grows with `β`
   (`RH.OneBox.SmallBox`; the side is at least `(β/(80(2 log β + 58)))^{1/4}`), one doubling of scale along the block
   flow (`OneStepAbove`), or the finite-size correction to the free energy on a torus of side at most `exp(cβ)`
