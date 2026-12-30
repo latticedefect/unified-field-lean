@@ -801,6 +801,11 @@ the period (`RH.FiveProved.blockW_step`), so `Purer` holds exactly when `W` does
 (`purer_iff_mono`, `purer_iff_excess`). Where it holds at every scale for `K` steps, the fine box of side `2^K L₀` is as pure as the coarse one after them (`defB_chain_le`). It
 is the same question in other words: the sign of the excess is open.
 
+Every Migdal–Kadanoff iterate of Wilson's weight keeps a positive transfer operator in every direction, so each of its boxes is a sum of powers in its period
+and carries the doubling criterion (`RH.MKSpectral.box_mkIter`, `twoWay_mkIter`, `purity_cube_mkIter`): one box of the `k`-th weight with defect at most `1/80`
+purifies that weight's lattice at every larger side, and at fixed spatial sides a longer period only purifies a box (`purity_mkIter_mono`). These are statements
+about one weight at a time; the sign of the excess between two of them, above, is untouched.
+
 Two of the pieces are now proved, and the third is located. SameTable's box defect is PurityStep's for every plaquette weight
 (`defB_eq_defW`, the time-slicing redone for weights). With the renormalisation invariance (`defB_renorm`), the end of the descent is
 proved at the tree's own entry: the gap at `P` follows from the steps alone, at most `4P + 8 log P + 36` of them, with the box
