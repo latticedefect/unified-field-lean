@@ -16295,6 +16295,9 @@ import Vendor.Whole.Dec30.ThesisDirac.ElectronFlow
 import Vendor.Whole.Dec30.ThesisDirac.CarriedLine
 import Vendor.Whole.Dec30.ThesisDirac.SiteEquation
 import Vendor.Whole.Dec30.ThesisDirac.ElectronRing
+import Vendor.Whole.Dec30.ThesisDirac.NearSites
+import Vendor.Whole.Dec30.ThesisDirac.SpaceField
+import Vendor.Whole.Dec30.ThesisDirac.WhatPulls
 import Vendor.Whole.Dec30.ThesisDirac.Axioms
 import Vendor.Whole.Dec30.HermiteJoin.Hermite
 import Vendor.Whole.Dec30.HermiteJoin.Twin

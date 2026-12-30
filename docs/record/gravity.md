@@ -1011,6 +1011,12 @@ Its only least multiplies every road by `(1 − hκ) e^{−hm}`, with `m` the lo
 (`electron_ring`), so in its own field it stays on its line, with the one bare mass that solves `m = 3 + 6/(2 + e^{(9−m)t})` (`own_field`, `joint_mass`, `joint_field`). The strength of the load is not fixed, and nothing couples the networks of neighbouring sites, so this
 curvature does not reach beyond the matter.
 
+Neighbouring sites are tied by the same entropy: of the entropy to its old network a site gives the share `K` to the old network of each of its 24 neighbours. The logarithms of the weights then make a step of the heat equation, exactly
+(`near_equation`), at rest they solve Poisson's equation (`near_rest`), and for small differences the cost is the gradient term of Tom's chapter 12 (`entropy_is_gradient`). For the electron of 197 the field is two numbers at a site, and the two
+can be solved together (`electron_and_space`, `uniform_electron`); around all matter of its kind that thins out there is such a field (`matter_field_exists`). If nothing pulls it back it is `1/r` in empty space (`newton`). If the network's
+curvature answers it with a pull back, it has a range (`field_range`), and by computation that is so at 197 and 167. It is no gravity: a wave gets lighter in the field of its own kind (`own_kind_lighter`), the two golden waves make each
+other heavier (`golden_heavier`), and light neither makes the field nor feels it. The ways between the cells, which light does feel, have the weight 1 here.
+
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
 ## Classical theorems first proved in Lean here

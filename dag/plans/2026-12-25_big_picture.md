@@ -8437,3 +8437,11 @@ Tom: "Golden-angle identity". Join 534 (`RH.OpenEnd.GoldenAngle`, 13 theorems, w
 **What it says.** `F(n + 2)/φ² = F(n) + ψⁿ⁺²` (`fib_div_phi_sq`), so the golden angle is `360/φ² = (5/2)(F₁₀ + φ⁻¹²)` (`golden_angle`): its 137.5 is `360 · 55/144`, the remainder `(5/2)φ⁻¹²` is the error of the Fibonacci convergent (`golden_angle_sub`), and its floor is `137 = F₁₂ − 7` (`golden_angle_floor`).
 
 **What it teaches.** The chain's "golden angle = α⁻¹ + σ" is the integer 137 and the convergent 55/144; against the measured α⁻¹ it misses by 0.028 (speculative reading, numbers only).
+
+### 10.499 The 30th: the curvature spreads, and it has a range
+
+Tom: "Let curvature spread". Join 535 (`RH.ThesisDirac`, 582 theorems in the folder, standard axioms).
+
+**What it says.** Chapter 12 has a cost `K|∇Φ|²/2` for a field that changes from place to place. The action of the Ricci step has an entropy to the old network. Give a share of it to the neighbours' networks: for small differences that is chapter 12's term, and the logarithms of the weights obey the heat equation exactly (`near_equation`). For the electron of 197 the field is two numbers at a site, with its density as the source, and the electron keeps its line and loses bare mass (`electron_and_space`, `uniform_electron`). If nothing pulls the field back it is Newton's `1/r` in empty space (`newton`), and chapter 11's own lattice shows it once the edge and the volume of a cell are counted. But the network's curvature does pull it back: the flow at 197 ends in one network with the curvature `−0.314` on all roads, and every field around it dies out (computed), so it has a range (`field_range`).
+
+**What it teaches.** It is no gravity. It has a range, the two golden waves make each other heavier while like makes like lighter (`golden_heavier`, `own_kind_lighter`), and light is left out. What light and matter share is the motion from cell to cell, so the next thing to weigh is the 24 ways.
