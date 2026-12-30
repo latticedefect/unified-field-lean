@@ -39,6 +39,7 @@ import Vendor.Whole.Dec30.TwinLink.PairHole
 import Vendor.Whole.Dec30.TwinLink.PairJoins
 import Vendor.Whole.Dec30.TwinLink.LevelHoles
 import Vendor.Whole.Dec30.TwinLink.WholeChain
+import Vendor.Whole.Dec30.TwinLink.IcosianStack
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/TwinLink/` (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 
@@ -403,3 +404,15 @@ import Vendor.Whole.Dec30.TwinLink.WholeChain
 #print axioms RH.TwinLink.twin_stack_hand
 #print axioms RH.TwinLink.mirror_stack_pentagram
 #print axioms RH.TwinLink.chiral_stack_chain
+#print axioms RH.TwinLink.screw_norm
+#print axioms RH.TwinLink.screw_det
+#print axioms RH.TwinLink.screw_icosian
+#print axioms RH.TwinLink.omega_axis
+#print axioms RH.TwinLink.omega_sq_value
+#print axioms RH.TwinLink.cubocta_stack
+#print axioms RH.TwinLink.golden_stack
+#print axioms RH.TwinLink.mirror_stack
+#print axioms RH.TwinLink.twist_factor
+#print axioms RH.TwinLink.frames_stack
+#print axioms RH.TwinLink.screw_zeta3
+#print axioms RH.TwinLink.icosian_stack_chain

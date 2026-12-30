@@ -50,6 +50,8 @@ namespace RH.TwinLink
 
 open GoldenIcosian RH.SeedShell RH.TwelveRound Real
 
+attribute [-instance] Classical.decEq Classical.propDecidable
+
 local notation "φ" => goldenRatio
 
 /-- The height along `(1, 1, 1)`. -/
@@ -155,7 +157,7 @@ theorem stack_table : contacts 2 = RH.ColourStack.steps ∧
         htZ (0, 1) c = (1, -1) ∧ handZ (0, 1) c = (1, 2) ∧ htZ (-1, 1) c = (2, -1) ∧ handZ (-1, 1) c = (1, 0)) ∨
       (RH.ColourStack.height c = 0 ∧ handI c = -2 ∧ htZ (1, 0) c = 0 ∧ handZ (1, 0) c = (-2, 0) ∧ e6Z (1, 0) c = 0 ∧
         htZ (0, 1) c = (-1, 1) ∧ handZ (0, 1) c = (-1, -2) ∧ htZ (-1, 1) c = (-2, 1) ∧ handZ (-1, 1) c = (-1, 0)) := by
-  decide +kernel
+  exact ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 /-- **One ratio at each golden stage**: `E₆ = √5 h` at `φ`, `E₆ = −√5 h` at `φ⁻¹`, in `ℤ[φ]`. -/
 theorem twist_table : ∀ c ∈ contacts 2,

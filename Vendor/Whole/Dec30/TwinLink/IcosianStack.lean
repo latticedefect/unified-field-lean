@@ -93,7 +93,7 @@ theorem icosian_stack_chain {F : ℂ → ℂ} {s : ℂ} {lam : ℕ → ℂ} (hw 
         R φ (ico (coxW *ᵥ v)) * RH.ColourLattice.eisEmbed K (RH.EisensteinCount.z K)) ∧
     -- its unit turns about (1, 1, 1)
     (R φ omega6 = ⟨1 / 2, 1 / 2, 1 / 2, 1 / 2⟩ ∧
-      ∀ x y z : ℝ, R φ omega6 * ⟨0, x, y, z⟩ * star (R φ omega6) = ⟨0, z, x, y⟩) ∧
+      ∀ q : Quaternion ℝ, q.re = 0 → R φ omega6 * q * star (R φ omega6) = ⟨0, q.imK, q.imI, q.imJ⟩) ∧
     -- the twelve frames stack along (1, 1, 1) in four layers, with one twist
     (∀ z ∈ fifths,
       ((htR (axisOf z) = φ ^ 2 ∧ handR (axisOf z) = 1) ∨ (htR (axisOf z) = φ⁻¹ ∧ handR (axisOf z) = -φ ^ 3) ∨
@@ -104,7 +104,7 @@ theorem icosian_stack_chain {F : ℂ → ℂ} {s : ℂ} {lam : ℕ → ℂ} (hw 
       e6R (stretch φ⁻¹ c) = -(256 * √5 * handR (stretch φ⁻¹ c))) := by
   refine ⟨wave_twin_link hw, fun p hp hq h5 => ?_, screw_norm, screw_det, RH.Connect.E8Fold.c10_no_fixed_vendored,
     fun v => (screw_icosian v).1, (screw_icosian 0).2.2, fun K _ _ _ v => (screw_zeta3 K v).1,
-    ⟨(omega_axis 0 0 0).1, fun x y z => (omega_axis x y z).2⟩, frames_stack,
+    omega_axis, frames_stack,
     fun c hc => ⟨(golden_stack c hc).2, (mirror_stack c hc).2⟩⟩
   obtain ⟨-, a, b, c, -⟩ := twin_stack hp hq h5
   exact ⟨a, b, c⟩
