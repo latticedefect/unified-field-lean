@@ -11672,7 +11672,7 @@ Not checked by a second reader.
 
 ## 381. A corner of light's lattice does not single out one strength, 2026-12-29
 
-*Speculative and exploratory as far as `α` goes.* Tom: "Phases meeting", "Test whether light's lattice has a corner that singles out one strength; no value promised". Lean: `Vendor/Whole/Dec29/SpinSlip/Corner.lean`, `RH.SpinSlip`, 8 theorems, standard axioms. **The test is negative.**
+*Speculative and exploratory as far as `α` goes.* Tom: "Phases meeting", "Test whether light's lattice has a corner that singles out one strength; no value promised". Lean: `Vendor/Whole/Dec29/SpinSlip/Corner.lean`, `RH.SpinSlip`, 8 theorems, standard axioms. **The test is negative for a bare lattice of light, and only for that. Corrected in join 386:** the tree has a corner of its own, the cell at rest, not looked at here, and on those cells a corner does select one strength.
 
 **What was there**, used by name. `RH.RunningElectron.Answers`, `smooth_selects_nothing` (`Dec26/ScratchAlpha/Selects.lean`), where a corner was named as one of the two things that can select a coupling. Join 379: the value at rest is the strength at a cut and the sea's share.
 
@@ -11808,3 +11808,29 @@ the glued") is not used here.
 
 **What it teaches.** The string's rate is a variational number, the least price of one clog between walls at rest; the explicit field only bounds it.
 What stands between it and `π²` is the same wiggle the closed clog has, held between rigid walls.
+
+## 386. The three ideas for light's strength at the cut: phases meeting, gravity's pull, all the seas, 2026-12-29
+
+*Speculative and exploratory as far as `α` goes. No value of `α` is derived.* Tom: "we have the corner please look serach"; "I want to know all the 3". Lean: `Vendor/Whole/Dec29/SpinSlip/CellCorner.lean`, `GravityPull.lean`, `AllSeas.lean`, `RH.SpinSlip`, 48 theorems, standard axioms. **It corrects join 381**, which called the first idea negative after looking only at a bare lattice.
+
+**What was there**, used by name. The corner: `rest_selected`, `copies_six`, `hard_six` (`Dec26/JitterbugPhase/ThreeCopies.lean`), and there the words "the edge on the lattice of these cells is not known". `restCharges`, `triangles_even` (`Dec26/ScratchAlpha/EdgeOfLight.lean`). `pulled`, `three_fates` (`Selects.lean`). `restShift_closed`, `running_proved`, `sea_bound` (joins 373, 379).
+
+**1. Phases meeting.** On a bare lattice the unit of charge is free (`near_any`). On the cell at rest it is not.
+- **`least_waves`**: lay the three phases along the three contacts of a triangle. A wave that comes back when any one phase goes once round has squared length at least `3/4`; the shortest are the three phases, their sum, and the opposites. They are the electric charges that go with the twelve magnetic ones (`pair_whole`).
+- **`hold_six`**: the weight `cos a + cos b + cos c + cos(a+b+c)` holds the common phase six times as hard as one. That is `copies 1`, so Bennett and Nielsen's six is in the weight itself. **`cell_strength`**: on `D₄`, `1/e² = 24β`.
+- **`cell_corner`**: a corner of this lattice at `βc` selects `4π · 24βc`, and nothing else.
+- *Computed, not proved* (`compute/cell_corner_2026-12-29/`): there is one, and a hard one, the mean cosine going from `0.32` to `0.62` at `βc = 0.4605 ± 0.0015`. There `1/α = 139 ± 0.5` as the lattice's own number, `79 ± 1` as seen from afar. What is needed at Planck's scale is `55.5` for hypercharge or `105` for light. **It does not fit.** The `139` is not `137` (`βc` would be `0.4544`, and disorder still won at `0.456`), and the two are not the same thing: one is bare and at the shortest distance, the other from afar and at rest.
+
+**2. Gravity's pull.**
+- **`one_value`**, **`gravity_selects`**: with `u' = −c + F u`, any seas and any pull that is at least `f > 0` from some scale on, there is one start, and only one, from which light neither breaks nor dies. `three_fates` had this for a constant pull from the start. **`no_pull`**: without it every start breaks.
+- **`sharp_need`**: that start is `c t₀ + c/f`, the seas' share up to gravity's scale and `c/f`. So `c/f` is what join 379 called the strength without the sea. **`any_pull`**: each value has its own `f`.
+- In numbers: hypercharge at Planck's scale needs `f = 0.0196`. Nothing in the tree gives `f`. Above the value light dies away and is not forbidden, so what the pull gives by itself is a bound on `α`; Eichhorn and Versteegen (arXiv:1709.07252, abstract) find one about 35 parts in a hundred above the measured charge.
+
+**3. All the seas.**
+- **`seas_bound`**, **`seas_count`**: `α ≤ 1/74` with the leptons and a rough count of the quarks, the W left out; and at most `12` seas like the electron's fit under the measured value.
+- **`mass_counts`**: `1/α` at rest falls by `(2/3π) log(M/m)` when a mass goes from `m` to `M` with the same light at short distances. A muon twice as heavy gives `136.89`.
+- `seas_every`: every value is still allowed.
+
+**What it teaches, the three together.** The value at rest is the seas' share and the strength at the cut. The seas give the first and never the second. The other two do give the second: a corner gives a number outright, and it is the wrong one; gravity's pull gives a number once `f` is known, and `f` is not known. And because every charged mass is in `137.036` (`mass_counts`), no count that does not know the masses can be the reason for it: the number to explain is the one at the cut.
+
+**Triviality, and what is put in.** `least_waves` is the shortest vectors of the body-centred lattice. `one_value` is a linear equation. `mass_counts` is a difference of logarithms. Put in: for 1, the corner itself, one price for the four least waves, the electron's one unit, Planck's scale; for 2, the form and the strength of the pull; for 3, the masses, the charges, and that the seas' answers add.

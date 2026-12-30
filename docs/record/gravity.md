@@ -481,8 +481,11 @@ field, mixes with the empty states by a trace of Dirac's matrices (`mixing`), an
 rest held (`running_proved`). The infinite part is the same for every kick (`rest_infinite`, `any_bare`). That the energy of the whole sea, the sum of all its negative energies, is that sum over the pairs is proved as well: for any finite matrix with a gap (`second_order`), for Dirac's sea in
 a periodic box (`box_sea`), and as the box grows (`whole_sea`, `running_whole`). What is put in is that the filled sea is the vacuum, how the strength is read from the field's energy, the order of the limits, and the value at rest. That value does not follow from these premises: all of this holds from every value at rest (`RH.SpinSlip.every_value`,
 `no_value_follows`). It is the strength without the sea plus the sea's share at any cut (`rest_is_bare_and_sea`, `restShift_closed`), so if the field without the sea has no negative energy `1/α` at rest is at least that share (`sea_bound`), and for
-every value there is a cut past which it has (`cut_needed`). A corner of light's own lattice, where two phases
-meet, does not fix it either: the partition function is the same whichever charge `n` the weight looks at, and the strength is `n²` times the coupling, so one corner has many strengths (`same_sum`, `same_corner`, `near_any`).
+every value there is a cut past which it has (`cut_needed`). What is missing is the strength at the cut, and three ways to it were tried. **Phases meeting:** on a bare
+lattice of light a corner leaves the unit of charge open (`same_corner`, `near_any`), but on the cells at rest the least waves are the three phases and their sum (`least_waves`), which hold the common phase six times as hard as one (`hold_six`),
+and there a corner selects one strength (`cell_corner`). Computed, not proved: that corner has `1/α = 139` bare and `79` from afar, where Planck's scale needs `55.5` for hypercharge or `105` for light, so it does not fit. **Gravity's pull:** a pull on
+`1/α` in proportion, bounded below from some scale on, leaves one start, and only one, from which light neither breaks nor dies (`gravity_selects`); it is the seas' share and `c/f` (`sharp_need`), and the strength `f` of the pull is not known here.
+**All the seas:** with every charged particle the bound is sharper (`seas_bound`), and `1/α` at rest has every mass in it, `(2/3π) log(M/m)` for a change of one (`mass_counts`).
 
 With no averaging `Gr(3, 6)` has a crease at the cell at rest, which is selected (`rest_selected`), where three copies
 of light count six (`hard_six`). Two things in this tree fix a strength. The closed formula for the exchange between

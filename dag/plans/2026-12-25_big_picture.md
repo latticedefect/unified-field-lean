@@ -7346,7 +7346,7 @@ The search Tom asked for, by the objects, found the same things under other name
 
 On the amplituhedron page: a paragraph in §"The duality of SU(2)".
 
-### 10.362 The 29th: phases meeting, a negative
+### 10.362 The 29th: phases meeting, a negative for a bare lattice only (corrected in 10.366)
 
 Tom: "Test whether light's lattice has a corner that singles out one strength". Join 381, `RH.SpinSlip.Corner`, 8 theorems, standard axioms. The lattice has a corner, measured outside the tree at `β = 1.0111`. But the partition function does not see which charge the weight looks at (`same_sum`), and the strength does, as `n²` (`stiffness`). So one corner has all the strengths `n² βc` (`same_corner`), and with the electron's own charge counted in the lattice's units they come near every number (`near_any`). In size it is `12.7`, against about `105` needed at Planck's energy.
 
@@ -7383,3 +7383,15 @@ area at the rate `restPrice l + ε`, the price of that clog, at most the thick c
 
 **What it says.** The stable wiggle is the holonomy across the tile turning from `+1` to `−1` past the clog, with the short sheet's flux through its layer;
 the string's rate is its least price, and whether that tends to `π²` with one hand is the next step.
+
+### 10.366 The 29th: three ways to a strength at the cut
+
+Tom: "we have the corner please look serach"; "I want to know all the 3". Join 386, `RH.SpinSlip`, `CellCorner`, `GravityPull`, `AllSeas`, 48 theorems, standard axioms. This corrects 10.362, which had tested only a bare lattice.
+
+**Phases meeting.** The corner was in the tree: the cell at rest (`rest_selected`). On that cell the unit of charge and the count six are given (`least_waves`, `hold_six`), so a corner selects one strength (`cell_corner`). The edge on the cells' lattice, marked as not known in December's file, is now computed: `βc = 0.4605 ± 0.0015`, `1/α = 139` bare, `79` from afar. Needed: `55.5` or `105`. It does not fit.
+
+**Gravity's pull.** It gives the running one point of rest, whatever the seas (`gravity_selects`), at the seas' share and `c/f` (`sharp_need`). The strength of the pull is not known here.
+
+**All the seas.** They bring the bound to `α ≤ 1/74` (`seas_bound`) and select nothing. But they show that every charged mass is in the number at rest (`mass_counts`).
+
+**What it says.** `137` is two things added: what the seas do, which the tree has, and light's strength at the cut. A corner can give the second and the cells' corner gives the wrong one. Gravity can give it, and then the question is how hard gravity pulls on light.
