@@ -15715,6 +15715,7 @@ import Vendor.Whole.Dec29.ThroatLattice.ThroatLattice
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDefect
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDuality
 import Vendor.Whole.Dec29.ThroatLattice.CodeDuality
+import Vendor.Whole.Dec29.ThroatLattice.CodeWalsh
 import Vendor.Whole.Dec29.ThroatLattice.TwoShadows
 import Vendor.Whole.Dec29.FabricDuality.Wegner
 import Vendor.Whole.Dec29.FabricDuality.Axioms

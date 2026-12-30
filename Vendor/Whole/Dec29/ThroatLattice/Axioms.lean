@@ -2,6 +2,7 @@ import Vendor.Whole.Dec29.ThroatLattice.ThroatLattice
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDefect
 import Vendor.Whole.Dec29.ThroatLattice.ThroatDuality
 import Vendor.Whole.Dec29.ThroatLattice.CodeDuality
+import Vendor.Whole.Dec29.ThroatLattice.CodeWalsh
 import Vendor.Whole.Dec29.ThroatLattice.TwoShadows
 
 #print axioms RH.ThroatLattice.hasSum_pi_prod
@@ -38,3 +39,7 @@ import Vendor.Whole.Dec29.ThroatLattice.TwoShadows
 #print axioms RH.ThroatLattice.fourier_two
 #print axioms RH.ThroatLattice.fourier_three
 #print axioms RH.ThroatLattice.two_shadows
+#print axioms RH.ThroatLattice.sg2_dot_eq_codeOn
+#print axioms RH.ThroatLattice.mulVec_eq_zero_iff_mem_perp
+#print axioms RH.ThroatLattice.dualSum_eq_perp
+#print axioms RH.ThroatLattice.sum_sg2_eq_walshOn

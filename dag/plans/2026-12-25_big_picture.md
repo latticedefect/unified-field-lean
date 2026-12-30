@@ -7364,3 +7364,13 @@ Hecke step in momentum, `(q + 1) − 2√q cos θ = (√q − 1)² + 4√q sin²
 (`gap_floor_exact`).
 
 **What it says.** The physical vacuum the thesis described is now a set of theorems, not a reading of an open problem.
+
+### 10.364 The 29th: the day's dualities were already in the tree
+
+Tom: "I keep telling you to search and connect". Join 383. Searched by the objects, the session's dualities were nearly all there:
+- MacWilliams is the toric code's transform (`RH.ToricCode.walshOn_indicator`, joined: `RH.ThroatLattice.dualSum_eq_perp`).
+- In ym_gap: Kramers–Wannier on the cells is Villain's `τ ↔ 1/τ` (`ZNDuality.villain_dual`); Wegner is Yamaguchi's Theorem 2
+  (`ZNDuality.duality_two_torus`); the self-dual points `½ log(1 + √2)` and `1/(1 + √q)` are `wilson_two_selfDual` and `F_wP`.
+- In the build: the seam and the box's flux were FluxFourier's.
+
+New today are SU(2)'s duality with the magnetic twist and hard ≤ soft.

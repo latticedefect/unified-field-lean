@@ -11721,3 +11721,45 @@ what a physical reading needs: the Hecke step is a massive lattice particle, ene
 root; the content is in the equivalences and in the root, and the physical names are the record's readings. `dispersion` is
 `cos θ = 1 − 2 sin²(θ/2)`. `every_momentum` and `gap_floor_exact` rest on `SerreMoments`, Serre's theorem as the tree names it,
 not proved here. Nothing here bears on the 4D Yang–Mills gap.
+
+## 383. Today's dualities, connected to the copies already in the tree, 2026-12-29
+
+Tom: "I keep telling you to search and connect, it should almost all be there on the math side". The results of this session were
+searched for again across all of disk, `.lake/ym_gap` and intake included, by their objects: formulas, types and numbers, not
+names. Almost every one was already there, derived another way.
+
+| today | in the build | ym_gap (another pin, not in the build) |
+|---|---|---|
+| `RH.ThroatLattice.macwilliams`, `sg2`, `sum_sg2`, `dualSum` (join 344) | `RH.ToricCode.codeOn`, `walshOn`, `walshOn_indicator`, `perp`, `perp_perp`, `card_mul_card_perp` (`Dec25/ToricCode/WalshDual.lean`); **joined here**, `CodeWalsh.lean` | `Z2Poisson.poisson`; `FlatCode` (the `ℤ/2` partition function as a weight enumerator) |
+| `RH.ThroatLattice.cell_hadamard`, `kramers_wannier`, `self_dual_odds` (join 325) | — | `ZNDuality.villain_dual` (Villain `τ ↔ 1/τ` by Poisson); `WilsonVillain.villain_two_dual`, `dual_ratio_two` (`y ↦ (1 − y)/(1 + y)`); `BisectorWick.case_two` |
+| `RH.FabricDuality.wegner`, `surfaces_twists`, `dual_coupling`, `self_dual_coupling` (join 344) | the toric code's two sides, `RH.ToricCode.perp_faces`, `walshOn_faces` (`CodeTransform.lean`, in two dimensions) | `ZNDuality.duality`, `duality_two_torus` (Yamaguchi's Theorem 2 on the `ℤ/2` four-torus); `WilsonVillain.wilson_two_dual` (`e^{−2K̃} = tanh K`); `ZNDuality.wilson_two_selfDual` (`K = ½ log(1 + √2)`); `Z2Vacua.Zs_lower`, `Zs_upper`, `SectorCycles.sum_twisted` |
+| `RH.ThroatLattice.fourier_two`, `fourier_three`, `potts_fixed`, `two_shadows` (join 353) | `RH.ColourStack.flip_zero`, `flip_one` (used there) | `ZNDuality.F`, `sum_χ`, `F_F`; `ZNDuality.F_wP` (`w_P = 1 + √N δ₀` is self-dual for every `N`: odds `1/(1 + √N)`); `wilson_three_selfDual`, `DiagonalBisector.selfDual_three` (`K = (2/3) log(1 + √3)`) |
+| `RH.ThroatLattice.throat_e8` (join 317) | `RH.AbcStacking.crystals_are_E8` (`θ_{E₈} = ½(θ₂⁸ + θ₃⁸ + θ₄⁸)`), `RH.OpenAIERH.constrA` (used); not yet joined | — |
+| `RH.CentreDuality.twisted_weight`, `twistedZ_zero`, `twistedZ_seam`, `fluxZ_twisted` (join 368) | `RH.ToricCode.twistedZ_eq_wordZ`, `RH.YmChainJoins.boxZ_eq_twistedZ`, `seamZ_eq_twistedZ`, `fluxZ_eq_fourier`; **the copies deleted** (join 380) | — |
+| `RH.CentreDuality.duality` (join 368) | — | `JointFlux.joint_nonneg`, `SectorFourier.joint_fourier`, `SectorTorus.brickSectorZ_xtwist` (at `m_s = 0`, any `ℤ/q`) |
+| `RH.CentreDuality` soft and hard (join 380) | `RH.TwinObjects.kappa_eq_q`, `card_hard`, `card_soft` (used) | `TwistFano.kappa` |
+| `golay23Gen` (AmplituhedronCodes) | the tree's `golayGen` punctured (by name), `RH.PrimeLadder.extQRCode_eq_golayGen` (QR(23)) | `GolayCode` (the sphere-packing project's) |
+
+**Joined in Lean.** `Vendor/Whole/Dec29/ThroatLattice/CodeWalsh.lean`, `RH.ThroatLattice`, 4 theorems, standard axioms:
+- `sg2_dot_eq_codeOn`: the throat's sign is the toric code's tensor character.
+- `mulVec_eq_zero_iff_mem_perp`, **`dualSum_eq_perp`**: MacWilliams' dual code is `perp` of the row space.
+- `sum_sg2_eq_walshOn`: the character sum is the transform of `1`.
+
+So join 344's MacWilliams is `walshOn_indicator` read on product weights.
+
+**What it teaches.** One transform runs through the session's dualities:
+- the Fourier transform of `ℤ/q`, Yamaguchi's `F_k`;
+- on `ℤ/2`, the Hadamard gate of OpenAI's tensor code;
+- on the throat's cells, the `S` law of `θ₃`, which is Villain's `τ ↔ 1/τ`;
+- on codes, MacWilliams;
+- on the fabric, Wegner's duality, which is Yamaguchi's Theorem 2;
+- with fixed points `1/(1 + √q)`, the self-dual `w_P`.
+
+The new things today are the joins and two theorems:
+- SU(2)'s duality with the magnetic twist in the slices (join 368);
+- hard ≤ soft (join 380).
+
+**Still to connect.**
+- `throat_e8` with `crystals_are_E8`.
+- SymplecticCodes with `RH.WittSixteen` (`exists_lagrangian_two`) and `RH.PlaneJoins.card_nbSet_lagrangian`.
+- AmplituhedronParity and CodeSeam, still to search by their objects.
