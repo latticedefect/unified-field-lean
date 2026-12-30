@@ -530,6 +530,14 @@ the ideals obey the same local factor (`sigK_mul_pow`). So every shell of `E₈`
 `2 σ₃(n) = Σ_{b : n + bφ ≫ 0} σ_K(n + bφ)` (`e8_shell_golden`, with `RH.DLadder.rE8_eq_vendored`): `E₄` is the restriction of the golden
 Hilbert Eisenstein series. At `n = 2` the terms are the tree's `second_shell`, `1 + 5 + 6 + 5 + 1`.
 
+Over all ideals of the golden field the series is two copies of its zeta function (joins record 488). With `σ(𝔫) = Σ_{𝔡 ∣ 𝔫} N𝔡`, the
+sum over the ideal divisors (`RH.GoldenLadder.sigD`), the coefficient of `m^{−s}` is `Σ_{N𝔫 = m} σ(𝔫) = Σ_{d ∣ m} d c(d) c(m/d)`
+(`zcoef_eq`), so `Σ_𝔫 σ(𝔫) N𝔫^{−s} = ζ_K(s) ζ_K(s − 1)` for `Re s > 2` (`lseries_zcoef`). The literal sum is the Euler product `σ_K`
+(`sigD_eq_sigK`), every nonzero ideal has a totally positive generator (`exists_tp_gen`, class number 1), and so the icosians, one
+totally positive generator per ideal, have the Dirichlet series `120 ζ_K(s) ζ_K(s − 1)` (`lseries_icosian_ideals`): the L-function of
+the parallel weight 2 Hilbert Eisenstein series of `ℚ(√5)`. Its pole at `s = 2` has the residue `ζ_K(2) · 2 log φ/√5`
+(`tendsto_zcoef_residue`, from the class number formula `RH.GoldenResidue.tendsto_residue`).
+
 That the 144 copies of the 600-cell on shell 55 are also the Fibonacci number `F(12)` happens once (joins record 449). The only square
 Fibonacci numbers are 0, 1 and 144 (`RH.FibSquares.fib_isSquare_iff`, Cohn's theorem of 1964, for every index). Its moduli are the
 doubling orbit `3, 7, 47, 2207, …`, square and subtract 2: modulo each of them a Fibonacci number met again after a shift has its

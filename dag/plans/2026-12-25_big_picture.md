@@ -8099,3 +8099,11 @@ Tom: "wire it up adn test we got this". Join 485 (`RH.ThesisDirac`, 330 theorems
 Tom: "wire the twelve frames into the twin chain and other stuff". Join 487 (`RH.TwinLink`, 7 theorems, standard axioms).
 
 **What it says.** The units carrying the fifth unit `ζ` to another fifth unit `z` are a coset of the ten powers of the 36° turn `−ζ`, and they lie on one great circle (`fiber_coset`, `fiber_plane`). So the 120 vertices of the 600-cell fall into twelve great decagons, one for each Coxeter frame (`twelve_decagons`); the decagon through 1 holds the Penrose rhombs' turns `ζ`, `ζ²`. `frames_twin_chain` puts the frames with the seed's twelve (icosahedron vertices, contacts of the close packing, a spin `11/2`, the 144 pairs by angle `12 + 60 + 60 + 12`, shell 55 as `120 · contacts²`), the vacuum `11 + 1` and the twin link.
+
+### 10.456 The 30th: the golden zeta series over all ideals
+
+Tom: "Prove the golden zeta series over all ideals". Join 488 (`RH.GoldenLadder.GoldenZetaIdeals`, 168 names in the folder, standard axioms).
+
+**What it says.** `RH.GoldenLadder.lseries_zcoef`: `Σ_𝔫 σ(𝔫) N𝔫^{−s} = ζ_K(s) ζ_K(s − 1)` for `Re s > 2`, with `σ(𝔫) = Σ_{𝔡 ∣ 𝔫} N𝔡` the literal sum over the ideal divisors in the golden ring of integers (`RH.GoldenLadder.sigD`) and `ζ_K` Mathlib's `NumberField.dedekindZeta`; the coefficient of `m^{−s}` is `Σ_{d ∣ m} d c(d) c(m/d)` (`RH.GoldenLadder.zcoef_eq`). `RH.GoldenLadder.sigD_eq_sigK` makes `σ` the Euler product of join 484, every ideal has a totally positive generator (`RH.GoldenLadder.exists_tp_gen`), and `RH.GoldenLadder.lseries_icosian_ideals`: the icosians over all ideals, one totally positive generator each, have the series `120 ζ_K(s) ζ_K(s − 1)`. `RH.GoldenLadder.tendsto_zcoef_residue`: the pole at `s = 2` has residue `ζ_K(2) · 2 log φ/√5`.
+
+**What it teaches.** The icosian theta series over the golden field is the parallel weight 2 Eisenstein series in full, and over the field its Dirichlet series is two shifted golden zeta functions, simpler than the rational slice of join 473. Its growth is set by `log φ`, `√5` and `ζ_K(2)`: the residue is `4π⁴ log φ/375 ≈ 0.4999937`, not ½.
