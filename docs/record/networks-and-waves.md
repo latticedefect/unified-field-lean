@@ -339,6 +339,29 @@ constants it is at least `¼` (`inner_lap_ge_norm`).
 Open: the extension of `Ψ ↦ ⟪E_t, Ψ⟫` to an isometry of that closed span, less the constants, onto the square-integrable functions of `t > 0`; the closure of the Laplacian from
 the span to that space; and Lax and Phillips' wave group.
 
+## The open end: echoes, Serre's ray and the 167 network opened at a loop
+
+Open one cell `c` of a finite network into an end and send a wave in at `E = t(z + z⁻¹)`: what comes back is `S = −D(z⁻¹)/D(z)`, with
+`D(w) = det(E − H − κ w P_c)` (`RH.OpenEnd.echo`), and for a real network `|S| = 1` on `|z| = 1` (`echo_unit`). In `u = z/t` the
+determinant is the closed network's `det((1 + qu²) − uB)` plus one cofactor (`ihara_form`, `open_closed`), and that closed determinant
+is `det(1 − uT)` for the transfer `T = [[B, −q], [1, 0]]` (`det_one_sub_transfer`), whose powers are the Hecke operators
+(`transfer_pow`), whose traces are Ihara's weights and the sums over closed paths (`trace_transfer_pow`, `rounds_are_paths`), and which
+is Wilson's loop determinant and the Kazakov–Migdal vacuum factor on a regular graph (`wilson_transfer`, `km_transfer`).
+
+Serre's ray of `GL₂(𝔽_q[t])` is a one-cell network with one end (`serre_rescale`). Its echo is `ξ(2s − 1)/ξ(2s)` with
+`ξ(w) = q^{−w}/((1 − q^{−w})(1 − q^{1−w}))`, the scattering matrix of `𝔽_q(t)` (`ray_zeta`), with `S(1 − s) = S(s)⁻¹` and `|S| = 1` on
+`Re s = ½` as for `φ` on the modular surface (`two_echoes`). Its wave is `(qˢ)ᵏ + S(q^{1−s})ᵏ` (`ray_constant_term`): the two rays of the
+Hecke value, `qˢ` in and `q^{1−s}` back, with energy `RH.LightCone.lam q s` (`ray_energy`). For trapped light at the latitude `θ`,
+Serre's law of the latitudes is Haar over the echo's determinant, `μ_q(θ) = Haar(θ)(1 + 1/q) q³/|D(e^{iθ})|²`
+(`ray_plancherel_D`, `serre_law_of_rays`). The pole at `s = 1` is the bound state, constant on the ray; divided by `qᵏ` it is the
+tree's vacuum bound state `ψ_r = q^{−r}` (`photon_is_vacuum_bound_state`).
+
+At 167, opened at a loop class `0`, `12` or `14`, the vacuum stays bound at `z = 1/√2` and the golden pair never leaks: it lives on the
+four classes the flip swaps and vanishes where the network is opened, the same fact that carries it through the Ricci flow's
+surgery (`RH.OpenEnd.At167.opened_167`, `golden_dark`; `RH.ClosedLine.Surgery.golden_shed`).
+
+Open: where the leaking resonances at 167 lie (by computation their `Re s` does not line up); several ends; genus above `0`.
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.
