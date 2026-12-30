@@ -135,6 +135,10 @@ rest, the non-abelian instanton on `T² × R²`, would bring the string's price 
 The string's rate is in fact the least price of a clog between walls at rest: such a cheapest clog exists by compactness
 (`RH.ThickClog.exists_rest_min`, as `RH.ClogLimit.exists_least` finds the closed one), and the area law holds at its price plus any `ε`
 (`rest_area`). That price is below `461` (`restPrice_lt`) and, computed, `6.67`, `9.07`, `9.47` at the thicknesses `2`, `3`, `4`.
+With the walls a fixed `5l` apart that price tends to a hair above `π²`, not to `π²`: the one-handed field comes back to rest only in the limit,
+pulled back by the twisted sheet at the rate `π/l`, and the walls cut off its tail. As the walls recede the price falls to the far price
+(`RH.ThickClog.recede_tendsto`, `priceB_mono`), and it is the far price whose limit should be `π²`; computed, the tail at `5l` is worth `3·10⁻⁵`
+and `1·10⁻⁵` at `l = 2, 3`.
 
 **From `L` to `2L`.** At a fixed side the weight of the clog falls like `e^{−e(L)β}`, `e(L)` the least cost there (`RH.ClogStep.count_rate`). As
 `e(L)` climbs to `π²`, there is no factor `λ > 0`, however small, by which the weight is kept at every doubling from some size and some

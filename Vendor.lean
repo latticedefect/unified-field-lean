@@ -15825,6 +15825,7 @@ import Vendor.Whole.Dec29.SU3Floor.Centre
 import Vendor.Whole.Dec29.DiracHands.Hands
 import Vendor.Whole.Dec29.DiracHands.ClogHand
 import Vendor.Whole.Dec29.DiracHands.RestClog
+import Vendor.Whole.Dec29.DiracHands.RestFar
 import Vendor.Whole.Dec29.GapStrip.Cone
 import Vendor.Whole.Dec29.GapStrip.Strip
 import Vendor.Whole.Dec29.GapStrip.Lattice

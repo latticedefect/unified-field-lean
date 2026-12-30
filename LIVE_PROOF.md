@@ -1380,3 +1380,9 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   hand's defect below any `ε` on large blocks (`RH.ClogLimit.cheapest_one_hand`, with `cut_charge`). The long join of the thick clog to the walls
   was tried on paper and fails: the short sheet's frame turns only at full curvature, `π²/(2l²)` a place, so a longer join costs more; the string's
   price reaches `π²` only with a field one-handed everywhere between walls at rest. Open: that field, and the index theorem on the clog.
+- **YM, the clog at rest and its walls** (Tom: "Prove price → π²", "its going to be gravities pull I bet"; `Vendor/Whole/Dec29/DiracHands/RestFar.lean`,
+  27 theorems, standard axioms). Correction to join 385 and `RestClog.lean`: with the walls a fixed `5l` apart the cheapest clog at rest does not
+  tend to `π²` but to a hair above it, because a one-handed field reaches rest only in the limit (a self-dual field at rest on a wall is flat) and
+  the walls cut off its tail. Moving the walls out never raises the price, and it falls to the far price (`priceB_mono`, `recede_tendsto`); the tail
+  is pulled back at the rate `π/l` of the twisted sheet's lowest mode (computed: the tail at `5l` is worth `3·10⁻⁵`, `1·10⁻⁵` at `l = 2, 3`). Open:
+  `farPrice l → π²`, its lower half on the tile's shape, its upper half the one-handed field at rest.

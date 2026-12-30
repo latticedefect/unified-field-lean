@@ -11908,3 +11908,52 @@ GrassmannCluster's `halves_D4`, LisiTriality's `tri`, OpenAI's `cA`.
 **What it teaches.** The number to explain is a ratio between two sides that the swap exchanges. A symmetry under the swap would make it one, so what `α` measures here is how far light is from that symmetry.
 
 **Triviality.** A change of variables, and formulas of the tree put side by side. No hole with the roots `k` and `D − k` is claimed to be there. The second exchange of the ladder, `D − 2 ↦ 2/(D − 2)` (`kap_dual`), is another map.
+
+## 390. The walls recede: the price of a clog at rest falls to its far price, and the pull that sets the tail, 2026-12-29
+
+Tom: "Prove price → π²", "its going to be gravities pull I bet", "its the word contraction the pull back, you start making mass and gravity is
+going to pull you back likely what gives us pi". Lean: `Vendor/Whole/Dec29/DiracHands/RestFar.lean`, `RH.ThickClog`, 27 theorems, standard axioms.
+
+**The order, and a correction to join 385.** Join 385 and `RestClog.lean` called the computed prices "on the way to `π²`". For walls a fixed `5l`
+apart that is wrong. The field that meets the bound `π²` is one-handed, and a one-handed field reaches rest only in the limit: a self-dual field
+that is at rest on a wall is flat, since along the normal the self-dual equation is the gradient flow of the Chern–Simons functional and a flat
+field is a rest point of that flow. So the walls cut off a tail, the cheapest field at rest is two-handed in a layer by the walls, and in the limit
+the price stays above `π²` by the tail's cost (argued, not proved). `π²` is the limit of the price as the walls recede in units of `l`.
+
+**The pull (Tom's word).** The tail is pulled back to rest by the rigidity of the flat sheet with one unit of flux (`tile_rigid`, `sheet_rigid`).
+The sheet's two lines anticommute, so every mode of a field near it turns by half a turn round one side of the sheet, and the least momentum is
+`π/l`; on the lattice `m = 2 arsinh(sin(π/2l))`. The departure from rest falls like `e^{−m d}`, its cost like `e^{−2m d}`. This is the contraction
+of `RH.SpinSlip.one_value` (join 386): one start, and only one, settles onto the one-handed field, and like `held` there it is positive at every
+finite scale and reaches rest only for ever. The `π` of the rate and the `π²` of the price come from one half turn, the centre element `−1`: the
+price is the half turn through the short sheet times the half turn through the long one (`RH.ClogLimit.odd_flux`, an odd multiple of `2π²`), the
+rate is the half turn across the short side.
+
+**Computed, not proved** (the cheapest field run down the slope of the action by `compute/thick_clog.py`'s method, with `2l` places of rest added
+round the tile of side `5l`; forces converged to `10⁻¹⁶` at `l = 2`, `10⁻¹¹` at `l = 3`). The action density along `3` from the clog falls by
+`e^{3.09}, e^{3.12}, e^{3.03}, e^{2.94}, e^{2.88}, e^{2.83}, e^{2.80}` a place at `l = 2` and `e^{2.14}, e^{2.18}, e^{2.15}, e^{2.11}, e^{2.08},
+e^{2.06}, e^{2.04}, e^{1.98}` at `l = 3`, towards `e^{2m}` = `e^{2.63}`, `e^{1.93}` (`e^{2π/l}` = `e^{3.14}`, `e^{2.09}` in the continuum). Moving the
+walls out lowers the price from `6.673517` to `6.673485` at `l = 2` (and no further, to `10⁻⁶`, with `4` more places), from `9.072504` to
+`9.072493` at `l = 3`: the tail the walls at `5l` cut off is worth `3·10⁻⁵` and `1·10⁻⁵`. Both prices are below `π²`: on few sites the lattice
+clog is cheaper than the continuum one.
+
+**Proved, with no hypothesis.**
+- **`priceB`**: the price of a clog at `p` on a tile of any side `b`, among the fields at rest off its inside (`restB`); `priceB (5l) l (spot l)`
+  is `restPrice l`.
+- **`act_shift`**: a field at rest off the inside of its tile, put at any offset in a larger tile with rest round it, keeps its action, the clog
+  carried along (face by face in `face_shift`; a face that sees only links at rest costs nothing, `fc_rest`).
+- **`priceB_mono`**: moving the walls out never raises the price.
+- **`farPrice`**: the price of a clog at rest on any tile, the walls anywhere; `farPrice_le_rest`, `farPrice_lt`: at most `restPrice l < 461`.
+- **`recede_tendsto`**, `rest_recedes`: round any place, as every wall moves out one place at a time, the price falls to `farPrice l`; from the
+  tile of side `5l` it falls from `restPrice l`.
+
+**What it is not.** Not `farPrice l → π²`. Its lower half is `RH.ClogLimit.clog_low` on a block of the tile's shape `l × l × b × b`; the tree has
+that bound for four equal sides only (`Least`, `Calm`, `Phase`, `Odd`, `Tally`, `Cut`, `ClogLimit` are written on `Site (2L)`), and unwinding the
+short sheet to make the sides equal multiplies the action by `25` while the closed bound still gives one `π²`. Its upper half is a field at rest
+within `ε` of `π²`: one-handed except in its tail, the self-dual fractional instanton on `T² × R²`, which has no closed form (join 374: 't Hooft's
+abelian core joins the walls for about `2π²(R/l + R²/l²)`). The strict excess at a fixed `5l` is argued, not proved. The string's area law is still
+at the rate `restPrice l + ε` on tiles of side `5l` (`rest_area`), since `TileBlock` fixes the side.
+
+**What it teaches.** `π²` belongs to the clog with its walls at infinity, and how fast it is approached is set by the same half turn that sets it:
+walls `d` places off cost about `e^{−2πd/l}`. The pull is the rigidity of the twisted sheet, and it is what makes the one-handed clog an object of
+size `l`: it cannot spread, because the sheet pulls every departure back at the rate `π/l`, and it cannot shrink, because the flux through the
+sheet is half a turn spread over its `l²` sites.

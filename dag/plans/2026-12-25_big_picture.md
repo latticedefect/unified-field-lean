@@ -7460,3 +7460,14 @@ Together these make the `E³` formula follow from Deuring's theorem for `E` alon
 determinant of the torus map, the order of the symmetry, and the cyclotomic field over which `E`'s 7-torsion point is defined. Two
 statements are named and open: Sato–Tate on `SU(3)` for Loeffler's form, and Deuring's theorem for `E` at the split primes. No range of
 the gap moved.
+
+### 10.371 The 29th: the walls recede
+
+Tom: "Prove price → π²", "its going to be gravities pull I bet", "you start making mass and gravity is going to pull you back likely what gives us
+pi". Join 390. `RH.ThickClog.priceB_mono`: moving the walls of a tile out never raises the price of a clog at rest; `recede_tendsto`: round any
+place the price falls to the far price `farPrice l`, at most `restPrice l < 461`. Computed: the clog's tail is pulled back to rest at the rate
+`π/l` (on the lattice `2 arsinh(sin(π/2l))`), and the walls at `5l` cut off a tail worth `3·10⁻⁵` at `l = 2`, `1·10⁻⁵` at `l = 3`.
+
+**What it says.** With the walls a fixed `5l` apart the price does not tend to `π²` but to a hair above it: a one-handed field reaches rest only
+in the limit, as `one_value`'s start does. `π²` is the far price's limit, open in both halves: the closed lower bound on the tile's shape, and the
+one-handed field at rest, the instanton on `T² × R²`. The rate `π/l` and the price `π²` come from the same half turn of the centre.
