@@ -250,6 +250,25 @@ spectrally), **`hasDerivAt_cosWave`**, **`hasDerivAt_sinWave`**, `hasDerivAt_wav
 (`u″ = −(Δ − ¼)u`), **`energy_conservation`** (frequency by frequency), `energy_norm`. Not done: `Δ − ¼` and `√(Δ − ¼)` as closed
 operators on all of `H_c`; `sinWave`/`halfWave` have no single-profile form (φ couples `t` and `−t`).
 
+**Step 4, Track F2, done; L3 complete** (`WaveSystem/TrackF2/`, 9 modules, 191 declarations, standard axioms; build checked
+here). `modL2` (multiplication by `e^{iτt}` on `L²(ℝ)`, strongly continuous); **`fourier_transl`**: `FT (transl τ f) =
+modL2 (−2πτ) (FT f)` on all of `L²` (Schwartz functions, then `DenseRange.equalizer`), `fourier_modL2`; `dil` (dilations). Energy
+space `En = WithLp 2 (L²(ℝ₊) × L²(ℝ₊))`, **`gluE : En ≃ₗᵢ L²(ℝ)`** (`G(s) = a − ib`, `G(−s) = a + ib`, over `√2`),
+**`gluE_waveFun`**: the free wave evolution is `modL2 τ`; `wave τ : En ≃ₗᵢ En`. **`transRep = FT ∘ dil 2π ∘ gluE`**,
+**`transRep_wave`**: the wave group is translation by exactly `τ`. `inRep`, `outRep` (multipliers `mIn`, `mOut = φ(½ + is) mIn`),
+`scat = 𝓕⁻¹ φ(½ + i·) 𝓕`, `outRep_eq_scat` (by definition of `mOut`). Automorphic link: `memLp_tEis`, `energyData P R = (tû₀, v̂₀)`,
+**`norm_sq_energyData`** (`= Re⟪u₀, Δu₀⟫ − ¼‖u₀‖² + ‖v₀‖²`, the conserved energy). Cusp data: `velP P` (`k₁ = ½k − k′`,
+`ĥ_{P₁}(s) = (½ − s)ĥ(s)`, `κ_{P₁} = −κ_P′`); **`outRep_outData`**: the outgoing representation of outgoing cusp data is
+`−i κ_{P₁}`, its own profile; **`outRep_mem_Dp`** (profile supported in `u ≥ 0`, `τ ≥ 0`: in TrackB's `DmL2ᗮ`); **`inRep_inData`**,
+**`inRep_mem_Dm`**; `outRep_inData`: incoming cusp data comes out as `scat` of its reflected profile; `energy_outData`.
+Correction to the brief: one half of `G` vanishing is a Paley–Wiener condition, not "outgoing"; outgoing is `mOut` stripping
+the phase. Not done: `D±` as closed subspaces of `En` with `D₊ ⊥ D₋`; energy data on all of `H_c`; `scat` inner (Paley–Wiener).
+
+**Next: L5.** `D₊ = outRep⁻¹(L²[0, ∞))`, `D₋ = inRep⁻¹(L²(−∞, 0])`, the cusp data dense in each; `K = (D₊ ⊕ D₋)ᗮ`; a
+`RH.Paths.Scattering.LaxPhillips En` from `wave`, `D±`; `Z(τ) = P_K wave(τ)|_K`; its eigenvalues vs the zeros of the inner function
+`Θ(w) = φ(½ + w)(w − ½)/(w + ½)` (LPMargin), which is where TrackB's abstract theorem (exponential data, or Hardy space for the
+general inner case) meets the surface.
+
 **Tracks:** F1 (Opus, `WaveSystem/TrackF1/`): steps 1–3 (the shift, multiplication operators on `L²(ℝ₊)`, the half-wave group, the
 cosine and sine families, d'Alembert, the wave equation and energy for dense data). F2 (Opus, `WaveSystem/TrackF2/`): step 4 (the
 energy space in `G`-coordinates, the free wave group on `L²(ℝ)`, the L² Fourier transform intertwining modulation and translation,
