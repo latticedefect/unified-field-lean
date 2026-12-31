@@ -16441,6 +16441,13 @@ import Vendor.Whole.Dec30.ThesisCh5.NetworkAxioms
 import Vendor.Whole.Dec30.ThesisCh5.Family
 import Vendor.Whole.Dec30.ThesisCh5.EveryLevel
 import Vendor.Whole.Dec30.ThesisCh5.EveryLevelAxioms
+import Vendor.Whole.Dec30.ThesisCh7.QuarkDynkin
+import Vendor.Whole.Dec30.ThesisCh7.Axioms
+import Vendor.Whole.Dec30.PerfectCodes.TernaryGolay
+import Vendor.Whole.Dec30.PerfectCodes.Axioms
+import Vendor.Whole.Dec30.PerfectCodes.TernaryNull
+import Vendor.Whole.Dec30.ThesisCh7.GoldenAngles
+import Vendor.Whole.Dec30.ThesisCh7.GoldenAnglesAxioms
 import Vendor.Whole.Dec30.GoldenLadder.GoldenPartialSums
 import Vendor.Whole.Dec30.FiveProved.MKSpectral
 import Vendor.Whole.Dec30.GoldenLadder.GoldenErrorTerm

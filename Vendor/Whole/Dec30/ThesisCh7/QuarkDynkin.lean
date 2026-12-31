@@ -94,7 +94,12 @@ theorem colour_planes :
 
 /-- **The colouring is proper**: no core class meets another class of its own plane. -/
 theorem colour_proper : ∀ i j, colour i ≠ 3 → colour i = colour j → i ≠ j → B167 i j = 0 := by
-  decide +kernel
+  have h : Matrix.of (fun i j => if colour i ≠ 3 ∧ colour i = colour j ∧ i ≠ j then B167 i j else 0) =
+      (0 : Matrix (Fin 15) (Fin 15) ℤ) := by decide +kernel
+  intro i j h1 h2 h3
+  have := congrFun (congrFun h i) j
+  have h4 : colour j ≠ 3 := h2 ▸ h1
+  simpa [h1, h2, h3, h4] using this
 
 /-- The one loop of the core is at `14`, the Bekenstein vertex of chapter 4. -/
 theorem bekenstein_loop : ∀ i, colour i ≠ 3 → (B167 i i ≠ 0 ↔ i = 14) := by
@@ -102,7 +107,12 @@ theorem bekenstein_loop : ∀ i, colour i ≠ 3 → (B167 i i ≠ 0 ↔ i = 14) 
 
 /-- On the core `B₂(167)` is symmetric: the arrow of the network lives on the shed classes. -/
 theorem core_undirected : ∀ i j, colour i ≠ 3 → colour j ≠ 3 → B167 i j = B167 j i := by
-  decide +kernel
+  have h : Matrix.of (fun i j => if colour i ≠ 3 ∧ colour j ≠ 3 then B167 i j - B167 j i else 0) =
+      (0 : Matrix (Fin 15) (Fin 15) ℤ) := by decide +kernel
+  intro i j h1 h2
+  have := congrFun (congrFun h i) j
+  simp only [of_apply, h1, h2, ne_eq, not_false_eq_true, and_self, if_true, Matrix.zero_apply] at this
+  linarith
 
 /-! ## 2. Each pair of planes is a Dynkin diagram -/
 
@@ -246,7 +256,8 @@ theorem golden_path_eigen {μ : ℝ} (hμ : μ ^ 2 = μ + 1) :
     rw [hand, this]; ext i j; fin_cases i <;> fin_cases j <;> simp
   refine ⟨?_, ?_⟩
   · funext k; fin_cases k <;> simp [goldVec, RH.Thesis.GoldenFive.gold1, RH.Thesis.GoldenFive.gold2]
-  · rw [e]; funext k; fin_cases k <;> simp [mulVec, dotProduct, Fin.sum_univ_succ] <;> linear_combination hμ
+  · rw [e]; funext k; fin_cases k <;> simp [mulVec, dotProduct, Fin.sum_univ_succ] <;>
+      first | ring1 | linear_combination hμ | linear_combination -hμ
 
 /-- `B₃ + B₂ + 1` kills both golden vectors: on the golden form `T₃` is the conjugate of `T₂`. -/
 theorem golden_hecke_sum :
@@ -277,10 +288,10 @@ theorem golden_eigen {μ : ℝ} (hμ : μ ^ 2 = μ + 1) :
   · rw [split, mulVec_add, mulVec_smul, real_mulVec, real_mulVec, h1, h2]
     funext i; simp only [Pi.add_apply, Pi.smul_apply, Pi.neg_apply, Pi.sub_apply, smul_eq_mul, Int.cast_neg,
       Int.cast_sub]
-    linear_combination (-(RH.Thesis.GoldenFive.gold2 i : ℝ)) * hμ
+    linear_combination (RH.Thesis.GoldenFive.gold2 i : ℝ) * hμ
   · rw [split, mulVec_add, mulVec_smul, real_mulVec, real_mulVec, g3a, g3b]
     funext i; simp only [Pi.add_apply, Pi.smul_apply, Pi.neg_apply, smul_eq_mul, Int.cast_neg, Int.cast_add]
-    linear_combination (RH.Thesis.GoldenFive.gold2 i : ℝ) * hμ
+    linear_combination (-(RH.Thesis.GoldenFive.gold2 i : ℝ)) * hμ
 
 /-- **The two golden eigenvalues of `B₂(167)` are the `A₄` modes at the exponents `4` and `2`**: `−φ = 2cos(4π/5)`,
 `−ψ = 2cos(2π/5)`. -/
@@ -292,7 +303,7 @@ theorem golden_coxeter : -φ = 2 * cos (4 * π / 5) ∧ -ψ = 2 * cos (2 * π / 
   · rw [show 4 * π / 5 = π - π / 5 by ring, cos_pi_sub]; linarith
   · rw [hc2, cos_pi_div_five, goldenConj]
     have : √5 ^ 2 = 5 := sq_sqrt (by norm_num)
-    linear_combination (-1 / 8 : ℝ) * this
+    linear_combination (-1 / 4 : ℝ) * this
 
 /-- **The Hecke transition on the golden form is the Gauss sum of `χ₅`**: `B₃ − B₂` has eigenvalue `2μ − 1`, that is
 `√5 = 2cos(2π/5) − 2cos(4π/5)` at `μ = φ` and `−√5` at `μ = ψ`. -/

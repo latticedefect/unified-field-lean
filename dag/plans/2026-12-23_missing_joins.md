@@ -15457,3 +15457,98 @@ Tom: "Try Question 7.2. Search the tree in every form first, then ask if the ave
 **In numbers, outside Lean.** 20,000 universes from a compact set on the full equations: the largest `δ/r` at the passes 1 to 4 is `0.1`, `8·10⁻⁶`, `5·10⁻¹²`, `2·10⁻³²`; the sample mean of `δ/r²` is `0.04`, `4·10⁻⁸`, `3·10⁻¹⁵`, `3·10⁻³⁶`; `P Σ βᵢ(1 − Σᵢ)` never exceeds `1.06` times its start.
 
 **What it teaches.** Over all universes, Taub's neighbours included, one pass already has an infinite mean; away from them the mean is finite. The whole divergence sits at Taub's universes, and the dynamics keeps everything else off them.
+
+## 557. Chapter 7's quarks: each pair of colour planes of `B₂(167)` is a Dynkin diagram (`A₆ ⊔ A₂`, `A₄ ⊔ A₃ ⊔ A₁`, `A₃ ⊔ A₃ ⊔ A₂`), the singular values are `2cos(π m/h)`, and the golden newform lives on the one `A₄`, 2026-12-30
+
+Tom: "start with quarks they should be clena"; "2cos(π/h), this is huge and should make sense now". Lean: `Vendor/Whole/Dec30/ThesisCh7/QuarkDynkin.lean` (`RH.ThesisCh7`), axioms in `ThesisCh7/Axioms.lean`, all 26 standard; receipt `compute/sage/thesis_ch7/axioms.out`. Built under memguard (peak load 6.4 GB, 5 s compiling).
+
+**Used by name.** `RH.Thesis.Framework.Brandt.B167`, `B3_167`; `RH.JitterbugPhase.Edge`, `edge_of_pos`, `edge_A2` (join of 12-26: the edge `2cos(π/h)` of a Dynkin diagram, `2` the vacuum); Mathlib's `CartanMatrix.A n`; `RH.Thesis.GoldenFive.gold1`, `gold2`, `RH.Thesis.Ramanujan167.frob167`; `RH.ThesisCh5.golden_is_frobenius_odd` (join 543).
+
+**What is here.** Chapter 7 §7.7.1b colours the core into `R = {1,4,7,10}`, `G = {2,3,5,13}`, `B = {6,8,9,14}`.
+- `colour_proper`, `bekenstein_loop`, `core_undirected`: no in-plane edges except the loop at 14; the core is symmetric.
+- `red_green_dynkin`: the R–G graph is the paths `2–1–3–4–5–10` and `7–13`, so it is `2 − CartanMatrix.A 6` and `2 − A 2`.
+- `red_blue_dynkin`: R–B is `4–8–7–6`, `9–10–14` and `1`, so `A₄ ⊔ A₃ ⊔ A₁`.
+- `green_blue_dynkin`: G–B is `3–6–5`, `8–13–14` and `2–9`, so `A₃ ⊔ A₃ ⊔ A₂`.
+- `edge_A1`, `edge_A3`, `edge_A4`, `edge_A6`, `seven_cubic`, `pair_edges`: the largest singular values of the three blocks are `2cos(π/7)`, `φ = 2cos(π/5)` and `√2 = 2cos(π/4)`, all below `2`.
+- `golden_support`: `gold1` and `gold2` live on the path `4–8–7–6`, and Frobenius `(4 6)(7 8)` is its reversal.
+- `golden_path_eigen`: for `μ² = μ + 1`, `gold1 + μ·gold2` along the path is `(1, −μ, μ, −1)`, an `A₄` eigenvector with eigenvalue `−μ`.
+- `golden_eigen`: the same vector has `B₂` eigenvalue `−μ` and `B₃` eigenvalue `μ − 1`.
+- `golden_hecke_sum`: `B₃ + B₂ + 1` kills both golden vectors.
+- `golden_coxeter`: `−φ = 2cos(4π/5)` and `−ψ = 2cos(2π/5)`, the `A₄` modes at exponents 4 and 2, which are the two odd under reversal.
+- `golden_gauss`: `B₃ − B₂ = ±√5 = ±(2cos(2π/5) − 2cos(4π/5))`.
+- `meson_*`: the `M Mᵀ` of the blocks are killed by `X(X−2)(X²−3X+1)`, `(X−1)(X³−5X²+6X−1)` and `X(X−1)(X−2)`, so their eigenvalues are `4cos²(π/h)`.
+- `baryon_circuit`: `X²(X²−X−3)`, trace 1.
+- `strong_opens_A3`: inside R and inside B, `B₃` is the path `A₃`.
+- `quark_dynkin` collects these.
+
+**What it teaches.** Between any two colours, a quark (an inter-plane edge) lives on a forest of type-A Dynkin diagrams, so every closed non-backtracking walk in the core uses all three colours (Sage: 56 of 56 simple cycles). The `φ` of the quark blocks is the Perron root of the one `A₄`. The golden newform `167.2.a.a` sits on that `A₄`:
+- its eigenvalues at 2 are the path's two reversal-odd modes;
+- its eigenvalue at 3 is the Galois conjugate;
+- their difference is the Gauss sum `√5` of `χ₅` (ym_gap's `WilsonVillain.gauss_chi5`, not imported).
+
+**Corrections to chapter 7.**
+- §7.7.1b says the coarse eigenvalues `11, −4, −6` lie inside `[−2√2, 2√2]`; `11` does not.
+- §7.7.1c gives the strong meson's top eigenvalue as `φ² + φ⁻² = 3`; it is `4cos²(π/7) = 3.247`.
+
+**Not here.** Quark masses. The Dynkin data are order-one couplings, not a hierarchy across five orders of magnitude. The flavour assignments and light-quark depths of chapter 7 stay identifications (`open:quark-masses`). Invariance of these data under the other colourings is not proved.
+
+## 565. The ternary Golay code `[11, 6, 5]` is perfect, and so is the tetracode: the four perfect codes of the tree side by side, distances 3, 3, 5, 7, 2026-12-30
+
+Tom: "Ternary Golay in Lean / Prove [11,6,5] over 𝔽₃ perfect beside ham7 and golay23, so the code side is solid". Lean: `Vendor/Whole/Dec30/PerfectCodes/TernaryGolay.lean` (`RH.PerfectCodes`), axioms in `PerfectCodes/Axioms.lean`, all 15 standard; receipt `compute/sage/perfect_codes/axioms.out`. Built under memguard (13 s).
+
+**In plain words:** 729 words of length 11 over three letters, and every one of the `3¹¹` words is within two changes of exactly one of them: `3⁶ · (1 + 22 + 220) = 3¹¹`. **Shape:** a count with no error, a packing that is also a covering.
+
+**Searched** (`search_tree.sh`, after its 20:09 fix): `ternary Golay`, `Fin 11 → ZMod 3`, `ZMod 3`, `177147`, `729 * 243`, `243`, `perfect code`, `tetracode`, `Fin 4 → ZMod 3`, `sphere-packing bound`, `coset leader`, `Golay`, `Hamming`, `perfect`, `Tietäväinen`, `van Lint`. **Same as / used by name:**
+- `RH.AmplituhedronCodes.perfect_of_card`, `ham7_perfect`, `golay23_perfect`, `golay23_dist` (Dec29 `AmplituhedronCodes/FlipTiling.lean`). These are binary only; the ternary lemma is the same argument.
+- `RH.ColourGlue.tetracode`, `tetracode_weight` (Dec23 `CubeGlue/Tetracode.lean`), the ternary Hamming code. Before this it was not shown perfect.
+- No ternary Golay code was in the tree.
+
+**What is here.**
+- `wt3`; `card_supp`: `2^|S|` words have support `S`.
+- `card_ball3`: the radius-`t` ball in `𝔽₃^N` has `Σ_{i≤t} (N choose i) 2^i` words.
+- `perfect3_of_card`: the ternary perfect-code lemma.
+- `golay11Gen` (Sage's systematic generator); `golay11_card` (`3⁶`); `golay11_dist` (weight ≥ 5, by the kernel over the 729 words); `golay11_weight_five`; `golay11_perfect`.
+- `tetracode_card` (9), `tetracode_perfect`.
+- `perfect_codes`: the binary Hamming, tetracode, ternary Golay and binary Golay codes, radii 1, 1, 2, 3, with the distances 5 and 7.
+
+**What it teaches.** The minimum distances `2t + 1 = 3, 5, 7` of the nontrivial perfect codes are now all proved in the tree, beside the codes it uses for `E₈`, its colour glue and Leech. That there are no others is Tietäväinen–van Lint, cited, not proved. Chapter 7 work of the same day pairs these distances with the down-type quarks (`q = 3, 5, 7`, hypothesis H2). That is speculative and not in Lean.
+
+## 569. The ternary codes on ABJM's null Grassmannian over 𝔽₃ (the tetracode is the four-point vertex, a Hadamard), and the golden wave's Hecke values at 3, 5, 7, 2026-12-30
+
+Tom: "how does this map onto the defect and amplituhedron grassmannian", "keep going". Lean, `Vendor/Whole/Dec30/`:
+- `PerfectCodes/TernaryNull.lean` (`RH.PerfectCodes`);
+- `ThesisCh7/GoldenAngles.lean` (`RH.ThesisCh7`).
+
+Axioms are in `ThesisCh7/GoldenAnglesAxioms.lean`, 24 prints, all standard; receipt `compute/sage/thesis_ch7/golden_angles_axioms.out`. Built under memguard.
+
+**Used by name.** `RH.AmplituhedronCodes.gauge`, `gauge_mul_transpose`, `vertex_angles` (Dec29 `NullGrassmannian.lean`); `RH.ColourGlue.tetracode`, `tetracode_dual`; join 565's `golay11Gen`, `wt3`; join 557's `goldVec`, `golden_eigen`, `real_mulVec`; `RH.Thesis.GoldenFive.gold1`, `gold2`; `B167`, `B3_167`.
+
+**TernaryNull.**
+- `null3_iff`: over ℤ/3, `(1 | R)` is null iff `R Rᵀ = −1`.
+- `vertex3_eq`, `tetracode_iff_vertex`, `vertex3_null`: the tetracode is the row space of `(1 | H)`, `H = [[1, 1], [1, −1]]`, a null 2-plane in `𝔽₃⁴`. This is ABJM's four-point vertex at the prime 3.
+- `ternary_vertex_turns`: every ternary vertex has no zero entry, so it never stays put and never swaps. Over 𝔽₂, `vertex_angles` allows only those two.
+- `golay12A_orth`, `golay12_null`: the extended ternary Golay code is a null 6-plane in `𝔽₃¹²`.
+- `golay12_puncture`: deleting its last coordinate gives the perfect `[11, 6, 5]`.
+- `golay12_dist`: distance 6.
+- ABJM's two-leg gluing does not carry over to 𝔽₃ (`2 x_A y_A ≠ 0`, and `i ∉ 𝔽₃`).
+
+**GoldenAngles.**
+- `B5_167`, `B7_167` are Sage's matrices, checked by `b5_ward`, `b7_ward` (rows 6, 8) and `b5_comm`, `b7_comm` (commute with `B₂`).
+- `golden_five`: `B₅ = −1` on the golden plane.
+- `golden_seven`, `golden_seven_B2`: `B₇ = B₂ − 2` there.
+- `golden_values`: on `gold1 + μ gold2`, `μ² = μ + 1`, the degrees 2, 3, 5, 7 act by `−μ, μ − 1, −1, −2 − μ`.
+- `seven_square`: `(2 + μ)² = 5μ²`.
+- `golden_shares`, `shares_phi`, `shares_psi`: `a_q²/4q` is `1/(12φ²), 1/20, 5φ²/28` for one mode and `φ²/12, 1/20, 5/(28φ²)` for the other.
+- `five_ramified`: `1/20 = (1/(2√5))²`.
+
+**Reading, speculative (hypotheses H1, H2; not theorems).** These shares as neighbouring-quark mass ratios give:
+- `m_u/m_d = 0.4675` (FLAG `0.465(24)`);
+- `m_d/m_s = 1/20`;
+- `m_b/m_c = 4.584` (FLAG `4.578(8)`);
+- `|V_us| = 0.2236`.
+
+In a null test, none of 1062 other eigenforms matched three of six lattice ratios. The steps into the up-type quarks are not given.
+
+**Not here.**
+- The cell defects over 𝔽₃: the Plücker relation of `Gr(2, 4)` has three terms, but no ternary defect is in the tree.
+- That `B5_167`, `B7_167` are the Brandt module's Hecke operators: they are data checked by Ward and commutation.
