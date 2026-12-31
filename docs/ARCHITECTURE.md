@@ -190,7 +190,7 @@ The four-dimensional lattice: where the gap is proved, what weak coupling needs,
 - *towards weak coupling.* Dec25: `FixedBox`, `MagneticPath`, `WeakCoupling`, `YmChainJoins` · Dec27: `Condensation`, `DefectClimb`, `OwnTorus`, `PurityStep`, `SameTable`, `WallDrop` · Dec28: `BoundedExcess`, `CarriedColour`, `CurvatureBite`, `FreeTurns`, `OneTorusChain` · Dec29: `ActionBound`, `GapStrip`, `GapToStrip`, `StateAction`, `TwistedTorus`, `TwoEnds`, `YMLight`, `ZeroFree` · Dec30: `SwapGrowth`, `ThesisCh9` · Dec31: `BetterGauge`
 - *flux, colour, confinement, the glueball's mass.* Dec23: `CubeGlue` · Dec24: `CentreFlux`, `ColourLattice`, `FluxSpectrum` · Dec25: `IndexFlow`, `ToricCode`, `TwinObjects`, `VortexJoins` · Dec27: `ClosedLine`, `ColourClimb`, `ColourOrbits`, `PrimeOrbits` · Dec29: `CentreDuality`, `DiracHands`, `FabricDuality`, `FractalFabric`, `KerrClog`
 - *two dimensions, rotors, Lee–Yang.* Dec14: `HeckeLeeYang` · Dec22: `YangMillsTheta` · Dec23: `RotorGap`, `RotorLeeYang` · Dec24: `FlatConnections`, `OneLinkSphere`, `TorusContinuum`, `TwoDTransfer`
-- *Hecke objects as gauge weights.* Dec13: `ClassGaugeBridge` · Dec14: `HeckeAngleLaw`, `HeckeGauge` · Dec16: `WilsonBessel`, `WilsonHecke` · Dec18: `SethWilsonNotes` · Dec24: `HeckeCoupling` · Dec25: `HurwitzGauge` · Dec29: `LoefflerSU3`
+- *Hecke objects as gauge weights.* Dec13: `ClassGaugeBridge` · Dec14: `HeckeAngleLaw`, `HeckeGauge` · Dec16: `WilsonBessel`, `WilsonHecke` · Dec18: `SethWilsonNotes` · Dec24: `HeckeCoupling` · Dec25: `HurwitzGauge` · Dec29: `LoefflerSU3` · Dec31: `GLnSatoTate`
 
 ### Networks of curves, and Hecke waves
 
@@ -268,7 +268,7 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 - *Hodge classes.* Dec27: `CMTorus`
 - *the Weil conjectures and `τ`.* Dec27: `WeilCurves` · Dec28: `FrobeniusCount`, `OneFrobenius`, `PhaseJoin`, `TauSheaf`, `WeilDischarge`, `WeilRoots` · Dec29: `KleinCount`, `RamanujanTau`, `Sym10Weil`, `SymPower`, `TauWeilII`, `WeilFamily`, `WeilHodge`, `WeilModel`, `WeilRH`, `WeilShtuka`, `WeilSums`
 - *synthetic cohomology and Hilbert–Pólya.* Dec27: `SyntheticRR`
-- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois`
+- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`
 
 ### The step and the shtuka over ℚ
 

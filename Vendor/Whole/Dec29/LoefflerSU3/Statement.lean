@@ -15,8 +15,9 @@ the primes above 2 it is `X³ − ((−7 + √−259)/8) X² + ((−7 − √−
 
 * `SU3Classes`: normalised Frobenius classes `g_p ∈ SU(3)` at the primes of a set `S`.
 * `SU3Classes.classMean`: the prime average of `F(g_p)` weighted by `p^{−σ}`, as in `RH.PrimeLayer.angleMean`.
-* `SatoTateSU3` (**named; not proved, here or anywhere**): for every continuous class function `F`, the averages tend to `∫ F` on Haar
-  measure of `SU(3)` as `σ → 1⁺`. For this form it is the Sato–Tate conjecture with group `SU(3)`.
+* `SatoTateSU3` (**named**): for every continuous class function `F`, the averages tend to `∫ F` on Haar
+  measure of `SU(3)` as `σ → 1⁺`. For this form it is the Sato–Tate conjecture with group `SU(3)`. Since 2026-12-31 (`RH.GLnSatoTate`, joins record §625): constantterm/gln's accepted theorem has the equidistribution for
+  every geometric Galois representation, over all primes of the field. Here one prime above each split `p` is taken, so the statement also asks that this choice does no harm; for `F(g⁻¹) = F(g)`, as for the plaquette, it does none.
 * `LoefflerForm` (**named; transcribed from the paper, not proved here**). Its fields:
   - the split primes;
   - the eigenvalues `t_{p,1}`;
@@ -60,7 +61,7 @@ end SU3Classes
 /-- A class function on `SU(3)`. -/
 def IsClassFun (F : SUN 3 → ℝ) : Prop := ∀ g h : SUN 3, F (g * h * g⁻¹) = F h
 
-/-- **Sato–Tate on `SU(3)`** (named; not proved): for every continuous class function `F`, the `p^{−σ}`-weighted prime averages of
+/-- **Sato–Tate on `SU(3)`** (named): for every continuous class function `F`, the `p^{−σ}`-weighted prime averages of
 `F(g_p)` tend to `∫_{SU(3)} F dHaar` as `σ → 1⁺`. -/
 def SatoTateSU3 (C : SU3Classes) : Prop :=
   ∀ F : SUN 3 → ℝ, Continuous F → IsClassFun F → Tendsto (C.classMean F) (𝓝[>] 1) (𝓝 (∫ g, F g ∂sunHaar 3))

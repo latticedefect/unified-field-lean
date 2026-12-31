@@ -508,8 +508,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @gln: Langlands reciprocity for GL(n); cuspidal automorphic representations; Harris–Taylor
 - plain: every wave has a Galois group behind it, in every dimension
-- names: `GLnGalois` `GLnWaves` `GLnPolarized` `LanglandsGroup` `EigenformRepresentation` `RepresentationRamanujan` `MaassCoefficients` `constantterm` `Harris.Taylor` `principal_of_wave`
-- where: Dec29/GLnGalois, Dec29/GLnWaves, Dec27/GLnPolarized
+- names: `GLnGalois` `GLnWaves` `GLnPolarized` `GLnSatoTate` `wilson_of_law` `LanglandsGroup` `EigenformRepresentation` `RepresentationRamanujan` `MaassCoefficients` `constantterm` `Harris.Taylor` `principal_of_wave`
+- where: Dec29/GLnGalois, Dec29/GLnWaves, Dec27/GLnPolarized, Dec31/GLnSatoTate
 
 ### @klein: Klein quartic; Picard modular surface; U(3) forms
 - plain: the 168-fold curve, which is one elliptic curve three times over

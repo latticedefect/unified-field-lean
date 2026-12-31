@@ -16552,3 +16552,40 @@ inequality, with corrections of wording and credit, applied; the strip was compi
 **Whose is what.** The condition is Shen, Zhu and Zhu's (arXiv:2204.12737, `N²/48` on the full torus); the area law with its range is Cao, Nissim and Sheffield's (arXiv:2509.04688, Theorem 1.6).
 
 **Not here.** Weak coupling at a fixed `N`: `40β < N²` is `g²N > 80`. Shen, Zhu and Zhu's own theorem (logarithmic Sobolev inequality, infinite volume). A computed width of the strip.
+
+## 625. constantterm/gln mined: Sato–Tate at every rank gives Wilson's plaquette law of every SU(N); the floor `(n³ − n)/24` beside the gap; the shtuka over ℤ, 2026-12-31
+
+Tom, 2026-12-31: "what else is in there to mine", "GLN is right mine it", "its the same system just in a different light".
+
+Read: the 29 theorems at the end of `Challenge.lean` (commit `2e2c0bfdd88e`, lines 37619–37777), and in full the definitions behind the ones named here. Statements only, no proofs.
+
+**Lean.** `Vendor/Whole/Dec31/GLnSatoTate/` (`Statement`, `MaxCompact`, `Wilson`), standard axioms, their theorem a hypothesis on the given representation.
+- Their `FontaineMazurTheory.SatoTate.Law`: for every geometric `ρ : Gal(F̄/F) → GL_r(ℚ̄_ℓ)`, any rank and any number field, the Frobenius classes are equidistributed in a maximal compact subgroup of its algebraic group. Copied word for word, from Mathlib alone.
+- `isMaximalCompact_su` (no hypothesis): `SU(N)` is maximal among the compact subgroups of `SL(N, ℂ)`.
+- `classes_of_law`, `wilson_of_law`, `energy_of_law`: so where the algebraic group is `SL(N)`, each prime has a plaquette `U_𝔭 ∈ SU(N)`, conjugate to the unitary part of its Frobenius, and weighted by the tree's own `e^{−β(1 − Re tr U/N)}` the primes sample the one-plaquette law of `SU(N)` at every
+  `β ≥ 0`. §363 had this for `SU(3)` on a statement recorded as proved nowhere (`SatoTateSU3`), and `principal_of_wave` only a principal `SU(2)` in `SU(N)`.
+- Loeffler's form (§356): what is left is that its representation is geometric with group `SL(3)`. `SatoTateSU3` takes one prime above each split `p`, and an unlucky choice could spoil it; over all primes of the field nothing is chosen, and for a function with `F(g⁻¹) = F(g)`, as the plaquette is, the two agree.
+
+**The floor beside the gap.**
+
+| | theirs, `GeneralLinearForms.Main.Laplace` (line 4274) | ours, `UniformGap N β` |
+|---|---|---|
+| operator | the Laplacian on cusp forms of `Γ(N)\GL_n(ℝ)/O(n)` | the transfer operator of a slice of side `L` |
+| what grows | the level `N`: a larger cover of one space of fixed dimension | the side `L`: `3L³` links, so the dimension grows |
+| the floor | `(n³ − n)/24`, the same at every level; `¼` at `n = 2` | one `δ > 0` for every `L ≥ L₀` |
+| status | proved for every `n`, `N` | proved for `β < N²/40`, open at weak coupling |
+
+Same shape: one number for every size, off the vacuum. Not the same growth. The analogue of adding links is raising `n`, not `N`, and there their floor does not stay up, it rises like `n³/24`. Nothing on their list acts on many links, so nothing here moves the gap. The tree has the same floor at the finite primes, `2√q/(q + 1)` at every
+prime level (`RH.FltInputs.ramanujan_every_level`), and one `SU(2)` link has exactly that ratio at the matched coupling (`RH.PastExtremal.link_is_network`): that is where the two systems are one, for one link.
+
+**On the list, not used yet, in the order it bears on the tree.**
+1. **`shtukas_definition`** (`AbelianMotives.Shtukas`, line 37222; `ShtukaTheory`, lines 27598–28720). `RepresentationHasShtuka`: every semisimple `ℓ`-adic representation of a number field with bounded Frobenius traces has a lattice `Z(s)` at each real scale `s`, unique, closed under products, self-dual for the trace, with
+   Frobenius at `p` carrying the scale `s` to `p s`, at every good prime at once. The tree's `GlobalShtuka` (`Dec15/GlobalShtuka`) is a candidate definition whose own note says that its legs are "separate one-leg modifications of one bundle, not one modification with every prime as a leg", and that no definition over a number field was published. To
+   read whole, then compare.
+2. **`points_are_zeros_definition`** (`GaussianFoundations.Points`, lines 18840–19045). A Hilbert space spanned by pairs `x`, `y` that commute with `y² = x³ − x`, with the canonical height as its norm; a flow acts, and the multiplicity of the eigenvalue `s` is the order of the zero of the completed `ζ` at `s` (`ZerosArePoints`, under their
+   condition `Hard`, which an example meets). It has a map `J` with `J² = −1`. Beside it the tree has `RH.WaveSystem.surface_isEigen_iff_zeta`.
+3. **`GeometricRepresentations`** and `PureRepresentations` (lines 24284, 24287): every irreducible geometric representation has a weight, with no Ramanujan as input. Their `IsPure` is stated at infinitely many primes, and the second clause then matches it to an automorphic family of that weight. The tree's root for `SU(N)` on the definite `U(N)` network asks for the Hecke roots to be pure (`GoodRoots`, `RH.GLnPolarized.Compact.isPure_of_unitary`; `CarryOver.lean` lists it as open). Their theorem would give it for
+   the Frobenius roots at the good primes; that step, and whether these are all the Hecke roots, is to be checked.
+4. `arthurForm`, `genericTempered`: the spectrum for every split reductive group. `weight_monodromy_theorem`, `hasse_weil_smooth_proper`, `weights_zero_one_iff_abelian_varieties`, `section_conjecture_theorem`, `p_curvature_theorem`: not compared with the tree.
+
+**What it teaches.** A gauge group is the Sato–Tate group of a representation: the primes of a number field sample the plaquette of the lattice theory with that group, at every coupling. The coupling is a weight on the primes and nothing else.

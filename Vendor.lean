@@ -16608,5 +16608,6 @@ import Vendor.Whole.Dec31.CurvatureGap.Loop
 import Vendor.Whole.Dec31.CurvatureGap.Poincare
 import Vendor.Whole.Dec31.CurvatureGap.MixStrip
 import Vendor.Whole.Dec31.BetterGauge.Choice
+import Vendor.Whole.Dec31.GLnSatoTate.Wilson
 import Vendor.Whole.Dec31.BetterGauge.Frame
 import Vendor.Whole.Dec31.BetterGauge.Sums
