@@ -16944,3 +16944,21 @@ Tom, 2026-12-31: "Write it", "so lets lift and shift the structure", "and conten
 **Triviality.** The field was chosen symmetric, so the equations had to become ordinary ones; that such solutions exist is known (Einstein–Yang–Mills cosmology). New in the tree: Yang–Mills on a curved metric at all, and `field_is_universe`, which I have not seen stated (not searched in the literature).
 
 **Not here.** The quantum field on this metric; its gap; fields that differ from place to place; a field for the whole life of the universe (the time in `every_universe_has_a_field` is short); that the static universe is unstable. C7 stays open.
+## 643. The racket's handle is the Kerr hole of the prime, 2026-12-31
+
+Tom, 2026-12-31: "okay forget ym for the moment we're deep in number theory.. gravity here", "Yes, prove it".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/HandleKerr.lean`, `handle_is_kerr`, standard axioms, no hypothesis named.
+
+**Used by name.** `handle_gap` (§641). `RH.Bootstrap.Kerr.rung_horizons` (Nov16): the Kerr hole `M = (ℓ + 1)/4`, `a = √ℓ/2` of each prime's Euler term has `r₊ = ℓ/2`, `r₋ = ½`. `RH.KerrDoubling.rung_horizon_ratio` (Nov21): `r₊/r₋ = ℓ`. `RH.KerrComplexTime.rp`, `rm`. Read, not imported: `RH.Bootstrap.Kerr.euler_term_kerr` (the Euler term's Poisson denominator `M − a cos θ`) and `RH.LightTravel.omega_div_kappa` (`Ω/κ = 1/sinh y`, `y = ½ log(r₊/r₋)`).
+
+**The statement.** At an odd prime `ℓ` where a whole top is on the level of no axis:
+- the handle's pair `(1, ℓ)` is twice the hole's horizons, `ℓ/2` and `½`, in the ratio `ℓ`;
+- the flip's rapidity `½ log ℓ` is `½ log(r₊/r₋)`;
+- the body's trace is `2√ℓ cos θ`, and `(ℓ + 1) − 2√ℓ cos θ = 4(M − a cos θ)`;
+- that is at least `4(M − a) = (√ℓ − 1)²`, and `M − a > 0`: the hole is not extremal.
+
+**What it teaches.** At each prime the racket is one Kerr hole. The handle is its two horizons and the flip is the boost between them. The moving body is an angle on the hole and has no horizon of its own (its pair is complex). It never comes closer
+to the handle than the hole is to extremality.
+
+**Not here.** That `θ` is a polar angle of the hole's geometry: it is the angle of the Euler term's Poisson kernel. The Bianchi II bounce (`bounce_is_flip`, §618) is not joined to this hole.

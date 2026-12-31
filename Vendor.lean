@@ -16615,6 +16615,7 @@ import Vendor.Whole.Dec31.SpinningTop.RationalSpins
 import Vendor.Whole.Dec31.SpinningTop.MotionMeets
 import Vendor.Whole.Dec31.SpinningTop.CircleHandle
 import Vendor.Whole.Dec31.SpinningTop.HandleGap
+import Vendor.Whole.Dec31.SpinningTop.HandleKerr
 import Vendor.Whole.Dec31.CurvatureGap.Gap
 import Vendor.Whole.Dec31.CurvatureGap.Loop
 import Vendor.Whole.Dec31.CurvatureGap.Poincare
