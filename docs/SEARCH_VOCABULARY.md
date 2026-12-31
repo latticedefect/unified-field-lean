@@ -28,6 +28,9 @@ Each line is a theorem: the two are one object, or one statement.
 | functional equation, `s ↦ 1 − s` | exchange of a hole's two horizons; the universe's two sheets | swap the two sides | `RH.InversionPath.kerr_inversion` |
 | trivial eigenvalue `q + 1` | Hawking–Page point; the vacuum's boost | the uniform state | `RH.HorizonHecke.hawkingPage_is_vacuum_boost` |
 | band between Ramanujan's bound and the trivial eigenvalue | hysteresis band of a black hole in anti-de Sitter space | where a hole remembers its phase | `RH.Hysteresis.band_eq` |
+| time share times rapidity, `exp(s · η)` (a root's share of a projection times the projection's rapidity) | the exponent version's root `ℓ^ρ` of the pair `q^β + q^{1−β}` (`pairSum`) | the exponent multiplies the rung `log ℓ` | `RH.ThesisCh7.top_over_higgs` |
+| Higgs mass `4 − a²/q` of a Frobenius turn on the `SU(2)` torus | four times the lowest value of the Satake pair's factor `1 − at + qt²` | how near the pair comes to condensing | `RH.ThesisCh7.higgs_four_depth` |
+| the photon's pair, trace `q + 1` | the exponent version's pair at `β = 0` | as far off the line as a pair goes | `RH.ThesisCh7.photon_is_pair` |
 | Satake angle under Ramanujan's bound | imaginary chemical potential | a wave's angle is the price of its charge | `RH.ChemicalPotential.ramanujan_iff_imaginary` |
 | nontrivial zeros of `ζ` | Lax–Phillips resonances of the modular surface, `ρ/2 − ½` | the tones of the surface | `RH.WaveSystem.surface_isEigen_iff_zeta` |
 | nontrivial zeros of `ζ` | eigenvalues of a self-adjoint operator (Hilbert–Pólya) | the notes of an instrument | `RH.SyntheticRR.zeros_iff_eigenvalue_sac` |
@@ -601,7 +604,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @mass: Fermion masses; mass generation; three generations; quark model
 - plain: mass is what comes home turned
-- names: `MassRule` `TurnCost` `TurnHand` `crystal_no_mass` `Generations` `ColourMass` `quark` `generation`
+- names: `MassRule` `TurnCost` `TurnHand` `crystal_no_mass` `Generations` `ColourMass` `quark` `generation` `QuarkDynkin` `GoldenAngles` `QuarkStaircase` `PairInterference` `HiggsDepth` `TopPair` `pairSum` `top quark` `Higgs`
 - where: Dec30/MassRule, Dec30/ThesisCh7, Dec30/ThesisCh8, Dec30/ThesisDirac
 
 ### @alpha: Fine-structure constant; anomalous magnetic moment; vacuum polarisation; Landau levels (speculative)
