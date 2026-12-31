@@ -49,6 +49,11 @@ for x in ['WickAngle', 'LadderGap', 'HalfBlock', 'E8Block', 'Level167Curves', 'R
           'MassGap', 'PhaseUniqueness', 'EnergyGap', 'Boost', 'Reduction', 'LorentzGap', 'EuclideanGap',
           'CornerTwist', 'TwistCalculus', 'TwoAxis', 'CommutatorForm', 'FourthWard', 'CommutatorBound', 'TwoSidedWard', 'MixedWard', 'CurrentMoment']:
     IMPORTS['YMGap.' + x] = [HERE + x]
+# The Z/2 gauge field's cochains, counts, cube-link duality and Peierls bound (ym_gap 2026-11-19), for
+# `Vendor/Whole/Dec30/FiveProved/CentreFabric` (Tom 2026-12-30: "we have this figured out already if you can find and stich").
+for x in ['Z2Animals', 'Z2Poisson', 'Z2Torus', 'Z2Count', 'Z2Vacua', 'Z2Peierls']:
+    IMPORTS['YMGap.' + x] = [HERE + x]
+IMPORTS['YM.Lattice.Faces'] = ['OpenaiYm.YM.Lattice.Faces']
 # ym_gap modules that the tree already has as unit 64's definitions and theorems: used from there, not copied a second time.
 import glob
 for x in ['TraceDoubling', 'TraceConcentration']:
@@ -237,6 +242,16 @@ FILES = {
     ]),
     # The count of connected sets (lattice animals), for `Vendor/Whole/Dec25/ToricCode/OddSheets`. It imports Mathlib only.
     'Z2Animals': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    # The Z/2 chain under `Z2Peierls` (Tom 2026-12-30: "find and stich").
+    'Z2Poisson': dict(date='2026-12-30', drop=[], extra=[], cuts=[], repairs=[]),
+    'Z2Torus': dict(date='2026-12-30', drop=[], extra=[], cuts=[], repairs=[
+        ("    simp only [true_and, Plane]\n    split_ifs <;> simp\n",
+         "    simp only [true_and, Plane]\n"
+         "    by_cases h : ∀ c, ¬ InQ c q → x c = t c <;> simp [h] -- PORT: at this pin `split_ifs` splits one side only.\n"),
+    ]),
+    'Z2Count': dict(date='2026-12-30', drop=[], extra=[], cuts=[], repairs=[]),
+    'Z2Vacua': dict(date='2026-12-30', drop=[], extra=[], cuts=[], repairs=[]),
+    'Z2Peierls': dict(date='2026-12-30', drop=[], extra=[], cuts=[], repairs=[]),
     # The mass gap on OpenAI's public statement, and its reduction: an energy gap is a mass gap (`lorentzInput_holds`), and
     # decay of the Euclidean correlations of a theory with Euclidean vectors gives it (Tom 2026-12-28: "Port the 13 files").
     'MassGap': dict(date='2026-12-28', drop=[], extra=[], cuts=[], repairs=[]),
