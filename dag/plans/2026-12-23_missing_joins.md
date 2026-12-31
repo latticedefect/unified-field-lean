@@ -16267,3 +16267,17 @@ Tom: "okay unless this unlocks something massive go to bed or do 32". Lean: `Ven
 **What it teaches.** The arithmetic that theta sees at rank 32 is gln's, as at rank 16; what is left is the Siegel side, the eigen-systems no theta series of degree one sees.
 
 **Triviality.** A transcription of the weight-12 proof at weight 16, and a composition.
+
+## 614. Rank 24 on gln, Weissauer and Chenevier–Lannes: the Frobenius equation of the Niemeier genus, seven of its eleven constituents built here, 2026-12-31
+
+Tom: "Do rank 24". Lean: `Vendor/Whole/Dec30/TreeStitch/Rank24Gln.lean` (`RH.TreeStitch.Rank24Gln`, 10 theorems with `#print axioms`, standard, no `sorry`, built under `scripts/memguard.sh`).
+
+**What was there.** `RH.GaloisBlocks.globalHolonomy_rank24` (Dec18): from the eleven constituents' representations at one `ℓ` (`Δ₁₁, Δ₁₅, Δ₁₇, Δ₁₉, Δ₂₁`, `Sym² Δ₁₁`, `Δ₁₉,₇, Δ₂₁,₅, Δ₂₁,₉, Δ₂₁,₁₃`) and Chenevier and Lannes's identification of each eigen-system with its parameter, `GlobalHolonomy` of the rank-24 genus. `RH.SixteenEuler.isHecke_six`: the Hecke relations of `Δ, E₄Δ, E₆Δ, E₄²Δ, E₄E₆Δ, E₄²E₆Δ`. Chenevier–Lannes, Théorème E (arXiv:1409.7616, Table I.2; proved with Théorème D as their Theorem IX.4.10 on Arthur's classification for split classical groups).
+
+**What is here.** **`Normalised`**, **`isEigenform_gen`**, **`repAtDet_of_compatible`**, **`repAtDet_of_gln`**: every normalised level-one Hecke eigenform with rational coefficients is gln's eigenform, and gln gives its representation at every `ℓ` with trace `c(p)` and determinant `p^w`. **`a18`, `a20`, `a22`** with their casts: rational coefficients of `E₆Δ, E₄²Δ, E₄E₆Δ` from `E₄`, `E₆`, `Δ`. **`symSqMat`, `symSqMat_mul`, `trace_symSqMat`, `repAt_symSq`**: the symmetric square `GL₂ → GL₃`, multiplicative, with trace `tr² − det`, so `Sym²` of `Δ`'s representation has trace `τ(p)² − p¹¹`. **`constituents_of_gln`**: the seven. **`WeissauerSiegel`**, **`ChenevierLannesE`**: the two published theorems as named statements. **`globalHolonomy_rank24_of_published`**: the Frobenius equation of the rank-24 genus from them and gln.
+
+**What it teaches.** Ranks 8, 16 and 24 stand on proved, accepted and published work. Each rank adds one kind of object: the first cusp form at 16, the first Siegel forms of genus 2 at 24.
+
+**Triviality.** The eigenform lemma transcribes the weight-12 proof for any weight; the symmetric square is linear algebra; the rest is composition.
+
+**Open.** Weissauer's and Chenevier–Lannes's theorems in Lean; at rank 32 the Siegel side.

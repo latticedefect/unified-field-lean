@@ -53,6 +53,13 @@ automorphic theory of `GL₂` that gln carries. Its geometric side, the walk bet
 eigenvalue: the Ikeda lift of `Δ`, read on lattices. The one input left, Lehmer, is the statement that the walk's cusp
 count never lands on the centre of its window.
 
+**Rank 24.** The 24 Niemeier lattices. Chenevier and Lannes determined the 24 eigen-systems of their neighbour operators (Théorème E,
+their Theorem IX.4.10, on Arthur's classification): each is a sum of blocks built from eleven constituents. Seven are here:
+`Δ, E₄Δ, E₆Δ, E₄²Δ, E₄E₆Δ` from constantterm/gln by one lemma for every normalised level-one eigenform, and `Sym² Δ`, the
+symmetric square of `Δ`'s representation, built as a map `GL₂ → GL₃` (`RH.TreeStitch.Rank24Gln.constituents_of_gln`). The other
+four are Siegel forms of genus 2 with Weissauer's 4-dimensional representations, published. So the Frobenius equation of the
+rank-24 genus holds on gln and those two published theorems (`globalHolonomy_rank24_of_published`).
+
 **Rank 32.** The genus has too many classes to list, so the tree reads any genus of rank 32 through its theta series
 (`RH.Rank32Node`): theta sees two systems, the photon and `Sym² Δ₁₅ ⊕ [29]`, and the second needs Deligne's representation of
 `E₄Δ`, the cusp form of weight 16. constantterm/gln gives it as it gives `Δ`'s: `E₄Δ` is their eigenform of weight 16, from the

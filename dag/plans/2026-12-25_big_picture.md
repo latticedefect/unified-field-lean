@@ -8733,3 +8733,16 @@ equation, for any genus with its own conditions, and `GlobalHolonomy` at rank 32
 **What it teaches.** From rank 16 to rank 32 the arithmetic that theta sees is gln's in both cases; what changes is the geometry. At rank 16 the two
 grids could be counted, and Chenevier and Lannes did; at rank 32 there are too many grids, and what is left is the part of the spectrum that only
 Siegel forms of higher degree see.
+
+### 10.533 The 31st: rank 24, the Niemeier lattices
+
+Tom: "Do rank 24". Join 614. The tree's rank-24 node (`RH.GaloisBlocks.globalHolonomy_rank24`, Dec18) asked for eleven constituents' representations and Chenevier
+and Lannes's identification of the 24 eigen-systems. Their Théorème E is a published theorem (their Theorem IX.4.10, on Arthur's classification), read in their
+text. Seven of the eleven are now here: the five cusp forms of weights 12 to 22 from constantterm/gln by one lemma for every normalised level-one eigenform,
+and the symmetric square of `Δ`, built as a map `GL₂ → GL₃` from the trace and determinant of `Δ`'s Frobenius (`RH.TreeStitch.Rank24Gln.constituents_of_gln`).
+The other four are Siegel forms of genus 2, with Weissauer's representations, published. So the Frobenius equation of the rank-24 genus holds on gln and those
+two published theorems (`globalHolonomy_rank24_of_published`).
+
+**What it teaches.** Ranks 8, 16 and 24 now stand on proved, accepted and published work: at 8 with nothing assumed, at 16 with gln and Chenevier and Lannes,
+at 24 with gln, Chenevier and Lannes and Weissauer. Each step up adds one kind of object to the spectrum: at 16 the first cusp form, at 24 the first
+Siegel forms of genus 2. At 32 the next kind, the Siegel side of higher degree, is what is left.

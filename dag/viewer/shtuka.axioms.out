@@ -16,6 +16,7 @@
 -- module Vendor/Whole/Dec30/TreeStitch/ChenevierLannes.lean 783509d70c042b8d
 -- module Vendor/Whole/Dec30/TreeStitch/LinksGlnShtuka.lean a0ad2623ed5eb631
 -- module Vendor/Whole/Dec30/TreeStitch/PictureButPhases.lean da46f1d763d95d77
+-- module Vendor/Whole/Dec30/TreeStitch/Rank24Gln.lean 41b2da3635d8443c
 -- module Vendor/Whole/Dec30/TreeStitch/Rank32Gln.lean 6166fa49fe39dbc7
 'RH.GLnGalois.deligneDelta_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GLnGalois.rank16_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -47,4 +48,6 @@
 'RH.TreeStitch.PictureButPhases.shtukaPicture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TreeStitch.Rank32Gln.repAt_a16_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TreeStitch.Rank32Gln.rank32_visible_holonomy_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 32453 MB, largest Lean process 7129 MB, 6 s compiling, done
+'RH.TreeStitch.Rank24Gln.constituents_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TreeStitch.Rank24Gln.globalHolonomy_rank24_of_published' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 36217 MB, largest Lean process 7313 MB, 20 s compiling, done

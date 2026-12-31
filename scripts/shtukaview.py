@@ -28,7 +28,8 @@ CITED = [('Dec29/GLnGalois/Representation', ['deligneDelta_of_gln']), ('Dec29/GL
          ('Dec30/TreeStitch/LinksGlnShtuka', ['shtuka_picture_of_gln', 'delta_phases_of_gln']), ('Dec24/SpectralShtuka/SpectralWitt', ['lehmer_at_iff_genus_count']),
          ('Dec24/LehmerClasses/ClassesKolberg', ['lehmer_lt_396156469247999']),
          ('Dec30/TreeStitch/PictureButPhases', ['picture_but_phases_of_published', 'shtukaPicture_iff']),
-         ('Dec30/TreeStitch/Rank32Gln', ['repAt_a16_of_gln', 'rank32_visible_holonomy_of_gln'])]
+         ('Dec30/TreeStitch/Rank32Gln', ['repAt_a16_of_gln', 'rank32_visible_holonomy_of_gln']),
+         ('Dec30/TreeStitch/Rank24Gln', ['constituents_of_gln', 'globalHolonomy_rank24_of_published'])]
 # RH.FiveProved.one_balance is linked in the text but not run here: its module imports OpenAI's whole rank proof (14,697 modules); its axioms are
 # printed by Vendor/Whole/Dec30/FiveProved/Axioms.lean.
 ONEBAL = W + 'Dec30/FiveProved/OneBalance.lean'
@@ -195,7 +196,9 @@ input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(
       proved there and not compiled here, so its statements enter as named hypotheses. With a third of them, for the bound, <span class="mono">CountCL</span> is the one input left ({{rank16_of_gln}}), and it is published, so rank 16 is woven on accepted and published work; the whole picture waits on Lehmer past 396156469247999.
       Ramanujan's bound for τ itself is proved without it, in two halves, on the <a href="tau.html">τ page</a>. Above that only the first system is done, at every rank 8k ({{hasGaloisRep_photon}}). At rank 32, for any genus with its own conditions (balanced counts,
       Eichler's relation in degree one, theta series of weight 16), both systems its theta series sees are done: the second needs Deligne's representation of E₄Δ, the cusp form of weight 16, and
-      constantterm/gln gives it as it gives Δ's ({{repAt_a16_of_gln}}, {{rank32_visible_holonomy_of_gln}}). What is left at rank 32 is the Siegel side, the systems theta does not see.</li>
+      constantterm/gln gives it as it gives Δ's ({{repAt_a16_of_gln}}, {{rank32_visible_holonomy_of_gln}}). What is left at rank 32 is the Siegel side, the systems theta does not see. At rank 24, the 24 Niemeier lattices, the Frobenius equation holds on
+      gln, Weissauer's theorem for four Siegel forms of genus 2, and Chenevier and Lannes's Théorème E: the seven constituents that are not Siegel forms, Δ, E₄Δ, E₆Δ, E₄²Δ, E₄E₆Δ
+      and the symmetric square of Δ, have their representations here ({{constituents_of_gln}}, {{globalHolonomy_rank24_of_published}}).</li>
     <li><b>Above rank 24 the classes are not built.</b> The tree has a placeholder with the right number of steps and its theta row left at zero, so it is not the table of any lattices ({{photonGenus_not_genus}}).</li>
     <li><b>The primes are not yet one object.</b> The lattice, its step at each prime and the gluing from rank to rank are proved to fit together ({{unconditional}}), but the steps at different primes are separate steps of one lattice, not one step with every prime as a leg.</li>
   </ul>
