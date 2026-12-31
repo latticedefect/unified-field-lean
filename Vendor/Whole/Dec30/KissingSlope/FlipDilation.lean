@@ -1,33 +1,51 @@
 import Vendor.Whole.Dec30.KissingSlope.DilationCharge
+import Vendor.Whole.Dec30.KissingSlope.FlipLemma
 
 /-!
-# The flip and the dilation: zero dilation charge is the qubit's "definite in Z, unbiased in X"
+# The flip and the dilation: zero dilation charge is the flip lemma
 
 Tom, 2026-12-30: "okay so the sphere packing has flow and dilation that should line up with more", "it should be connected
 to the modular curve and the qubits, the qubits just frobenius flips and grow here".
 
-The Fourier transform is a flip and the dilation is reversed by it: `𝓕 D = −D 𝓕` for `D = x · ∇ + d/2`
-(**`fourier_dil`**, from `fourier_euler_apply`). The golden qubit of `B₂(167)` has the same algebra: its `Z` (the
-Frobenius-flip outcome, `RH.MeasurementFrobenius`) and its `X` (the Galois swap) anticommute. Both facts are one lemma:
+The Fourier transform reverses the dilation: `𝓕 D = −D 𝓕` for `D = x · ∇ + d/2` (**`fourier_dil`**, from
+`fourier_euler_apply`). `𝓕` has order 4 (it is an involution on even functions); the flip lemma does not need an involution. The
+golden qubit of `B₂(167)` has the same algebra: its `Z` (the golden block's energy, centred and normalised; the golden plane is the
+`−1` outcome of the Frobenius flip at 167) and its `X` (the Galois swap) anticommute (`RH.MeasurementFrobenius.Z_anticomm_X`). Both
+are instances of `flip_unbiased` (`FlipLemma.lean`), the functional form of the tree's `inner_fixed_odd_vendored`.
 
-* **`flip_unbiased`**: if a functional `L` is invariant under a flip `Z` and `X` anticommutes with `Z`, then `L(X v) = 0`
-  for every `v` with `Z v = v`. A flip-invariant functional sees nothing of what the flip reverses, on a flip-definite state.
-* **`definite_unbiased_from_flip`** (the qubit): `L w = ψ · w`, `Z` symmetric with `Z ψ = ψ`, `ZX + XZ = 0` gives
-  `ψ · Xψ = 0`. This is `RH.MeasurementFrobenius.definite_unbiased` with fewer hypotheses: neither `Z² = X² = 1`, nor `Xᵀ = X`,
-  nor `ψ · ψ = 1` is needed.
-* **`dilation_unbiased`** (the packing): on a self-dual lattice the lattice sum is invariant under the flip
-  (`lattice_sum_flip`, Poisson summation), so a function equal to its own transform has `Σ_Λ (D g)(v) = 0`: zero dilation
-  charge (`dilation_charge_zero` is this sum split into `Σ Eg + (d/2) Σ g`).
+* **`lattice_sum_flip`**: on a self-dual lattice the lattice sum is invariant under `𝓕`, `Σ_Λ 𝓕g = Σ_Λ g` (the port's
+  `SPPort.SchwartzMap.PoissonSummation_Lattices` at `v = 0`, with `covolume_eq_one_of_dual` and `tsum_dual_self`; the rank-24 case
+  for even unimodular lattices is inline in `phantom_eq_of`, `Leech.lean`).
+* **`dilation_unbiased`**: so a function equal to its own transform has `Σ_Λ (D g)(v) = 0` (`flip_unbiased` with `L` the lattice
+  sum, `Z = 𝓕`, `X = D`).
+* **`tsum_dil_split`**, **`dilation_charge_zero_from_flip`**: the sum splits as `Σ Eg + (d/2) Σ g`, so `dilation_unbiased` has the
+  statement of `dilation_charge_zero` (`DilationCharge.lean`). This is a second proof by the flip route; it uses the same two
+  ingredients, Poisson summation and `fourier_euler_apply`, so it repackages that proof rather than replacing it.
+* **`gaussianS_eq_gauss_I`** (by definition: both are the port's `thetaKernel` at `i`), **`fourier_gaussianS_from_S`** (a second
+  proof of `fourier_gaussianS`): the Gaussian `e^{−π‖x‖²}` of the `d/4` law is the Gaussian of the point `i` of `ℍ`, and its
+  self-duality is `S · i = i` (`fourier_gauss_I`).
 
-**The modular curve.** On a theta series the dilation `x ↦ e^t x` is the flow up the imaginary axis, `τ = iβ ↦ i e^{2t} β`,
-and the flip `𝓕` is `S : τ ↦ −1/τ` (the theta law, `RH.HermiteJoin.twinZ_leech_crossing`, `twinZ_e8_crossing`). The
-self-dual scale `β = 1` is `τ = i`, the fixed point of `S` (**`S_fixes_I`**), the elliptic point of order two of the modular
-curve. The d/4 law, the kissing law and zero dilation charge are statements at that point.
+**The modular curve** (`RH.BerryKeating.Modular`, through `packing_modular_dictionary` in `FlipLemma.lean`). Dilating space by `eᵗ`
+is the modular dilation `D_{2t}` (on the imaginary axis, a translation along the geodesic); `𝓕` is `S` with the weight
+`(τ/i)^{d/2}`; the self-dual scale is `τ = i`, the fixed point of `S` and the elliptic point of order two. The `d/2` in `D` is what
+cancels that weight: on the self-dual Gaussian's orbit `𝓕` reverses the unitary dilation flow exactly, `𝓕 U_t = U_{−t} 𝓕`
+(`fourier_reverses_flow`), which is `S D_{2t} = D_{−2t} S` carried to the Gaussians (the law on every function is the tree's Fourier
+transform of a dilation, `fourier_schwartzDilation_apply`, `fourier_dilate_apply`, `RH.BerryKeating.Heisenberg.fhat_dilate`). `fourier_dil` is the infinitesimal statement on
+all Schwartz functions; it is proved here from `fourier_euler_apply`, not from the group form. *Reading:* the `d/4` law is
+`neumann_at_I` for `(Im τ)^{d/4}|Θ_Λ|`; for a general Fourier-even `g`, zero dilation charge is evenness of `s^{d/2} Σ_Λ g(s v)` under
+`s ↦ 1/s`, on the scale line, not a function on `ℍ`.
 
-**Growth.** The Hecke operator `T₂` contains the dilation `τ ↦ 2τ`, the lattice scaled by `√2`; its powers are the qubit's
-tower `T_{2^k}`, and one step up is the Galois swap, `T₄ = X T₂ X` (`RH.MeasurementFrobenius.T4_eq_conj`). Leech's kissing
-number is the gap between the `T₂` eigenvalues of the Eisenstein vector and of `Δ`, times `2/ζ(−11)`
-(`RH.KissingSlope.leech_kissing_zeta`). The reading of the qubit's growth as the discrete dilation flow is a reading.
+**Growth (a reading).** The golden qubit grows by Hecke's recursion `T_{2^{k+1}} = T₂ T_{2^k} − 2 T_{2^{k−1}}`
+(`RH.MeasurementFrobenius.heckePowM`), and one step up is the Galois swap, `T₄ = X T₂ X` (`T4_eq_conj`); that `T₂` acts on the
+two-dimensional golden block of `B₂(167)`. Leech's `T₂` acts on weight-12 forms, where the kissing number is the gap between the
+eigenvalues of the Eisenstein vector and of `Δ`, times `2/ζ(−11)` (`leech_kissing_zeta`, `SlopeArithmetic.lean`). Both `T₂` contain
+the dilation `τ ↦ 2τ`, a step of `log 2` along the geodesic; reading the qubit's growth as the discrete dilation flow is a reading,
+not a theorem here.
+
+**Triviality check.** `lattice_sum_flip` is Poisson summation at a self-dual lattice and `fourier_dil` is `fourier_euler_apply` plus
+linearity; the content is that the lattice sum, `𝓕` and `D` meet the flip lemma's hypotheses, so the qubit's "definite in `Z`,
+unbiased in `X`" and the packing's zero dilation charge are two instances of one lemma. The hypotheses are met non-vacuously: the
+Gaussian on `E₈` or Leech satisfies those of `dilation_unbiased`.
 -/
 
 set_option autoImplicit false
@@ -39,36 +57,7 @@ open FourierTransform
 
 namespace RH.KissingSlope
 
-/-! ## 1. One lemma -/
-
-/-- **A flip-invariant functional sees nothing that the flip reverses, on a flip-definite state**: if `L ∘ Z = L`,
-`L(−w) = −L(w)` and `Z X = −X Z`, then `L(X v) = 0` whenever `Z v = v`. -/
-theorem flip_unbiased {K V : Type*} [Field K] [CharZero K] (L : V → K) (Z X : V → V) [Neg V]
-    (hL : ∀ w, L (Z w) = L w) (hneg : ∀ w, L (-w) = -L w) (hZX : ∀ w, Z (X w) = -X (Z w)) {v : V} (hv : Z v = v) :
-    L (X v) = 0 := by
-  have h := hL (X v)
-  rw [hZX, hv, hneg] at h
-  have h2 : (2 : K) * L (X v) = 0 := by linear_combination -h
-  rcases mul_eq_zero.1 h2 with h0 | h0
-  · exact absurd h0 two_ne_zero
-  · exact h0
-
-/-! ## 2. The qubit -/
-
-open Matrix in
-/-- **The qubit instance**: for a symmetric `Z` with `Z ψ = ψ` and `X` anticommuting with `Z`, `ψ · Xψ = 0`
-(`RH.MeasurementFrobenius.definite_unbiased`, without its involution, symmetry-of-`X` and normalisation hypotheses). -/
-theorem definite_unbiased_from_flip {n : Type*} [Fintype n] [DecidableEq n] {Z X : Matrix n n ℝ}
-    (hZt : Zᵀ = Z) (hZX : Z * X + X * Z = 0) (ψ : n → ℝ) (hdef : Z.mulVec ψ = ψ) :
-    dotProduct ψ (X.mulVec ψ) = 0 := by
-  refine flip_unbiased (K := ℝ) (fun w => dotProduct ψ w) (fun w => Z.mulVec w) (fun w => X.mulVec w)
-    (fun w => ?_) (fun w => dotProduct_neg ψ w) (fun w => ?_) hdef
-  · show dotProduct ψ (Z.mulVec w) = dotProduct ψ w
-    rw [dotProduct_mulVec, ← mulVec_transpose, hZt, hdef]
-  · show Z.mulVec (X.mulVec w) = -X.mulVec (Z.mulVec w)
-    rw [mulVec_mulVec, mulVec_mulVec, eq_neg_of_add_eq_zero_left hZX, neg_mulVec]
-
-/-! ## 3. The packing -/
+/-! ## The packing -/
 
 section Packing
 
@@ -87,10 +76,11 @@ theorem fourier_dil (g : 𝓢(ℝᵈ, ℂ)) : 𝓕 (dil g) = -dil (𝓕 g) := by
       FourierTransform.fourierCLE_apply]
   rw [h1]
   ext ξ
-  simp [dil, fourier_euler_apply] <;> ring
+  simp [dil, fourier_euler_apply]
+  ring
 
-/-- **The lattice sum is invariant under the flip** on a self-dual lattice: `Σ_Λ 𝓕g = Σ_Λ g` (Poisson summation,
-`covolume_eq_one_of_dual`, `tsum_dual_self`). -/
+/-- **The lattice sum is invariant under the flip** on a self-dual lattice: `Σ_Λ 𝓕g = Σ_Λ g` (the port's
+`SPPort.SchwartzMap.PoissonSummation_Lattices` at `v = 0`, `covolume_eq_one_of_dual`, `tsum_dual_self`). -/
 theorem lattice_sum_flip (Λ : Submodule ℤ ℝᵈ) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
     (hdual : SPPort.SchwartzMap.dualLattice (d := d) Λ = Λ) (g : 𝓢(ℝᵈ, ℂ)) :
     ∑' v : Λ, 𝓕 g v = ∑' v : Λ, g v := by
@@ -113,14 +103,39 @@ theorem dilation_unbiased (Λ : Submodule ℤ ℝᵈ) [DiscreteTopology Λ] [IsZ
   flip_unbiased (K := ℂ) (fun h : 𝓢(ℝᵈ, ℂ) => ∑' v : Λ, h v) (fun h => 𝓕 h) dil
     (fun h => lattice_sum_flip Λ hdual h) (fun h => by simp [tsum_neg]) (fun h => fourier_dil h) hg
 
+/-- **The lattice sum of `D g` splits** into `Σ Eg + (d/2) Σ g` (summability: the port's `summable_lattice_translate`). -/
+theorem tsum_dil_split (Λ : Submodule ℤ ℝᵈ) [DiscreteTopology Λ] (g : 𝓢(ℝᵈ, ℂ)) :
+    ∑' v : Λ, dil g v = ∑' v : Λ, euler g v + ((d : ℂ) / 2) * ∑' v : Λ, g v := by
+  have hs1 : Summable fun v : Λ => g v := by
+    simpa using SPPort.SpherePacking.CohnElkies.LPBoundSummability.summable_lattice_translate Λ g 0
+  have hs2 : Summable fun v : Λ => euler g v := by
+    simpa using SPPort.SpherePacking.CohnElkies.LPBoundSummability.summable_lattice_translate Λ (euler g) 0
+  have hpt : ∀ v : Λ, dil g v = euler g v + ((d : ℂ) / 2) * g v := fun v => by
+    simp [dil, smul_eq_mul]
+  rw [tsum_congr hpt, hs2.tsum_add (hs1.mul_left _), tsum_mul_left]
+
+/-- **Zero dilation charge as an instance of the flip lemma**: the statement of `dilation_charge_zero`, from
+`dilation_unbiased` and `tsum_dil_split` (a second proof, by the flip route). -/
+theorem dilation_charge_zero_from_flip (Λ : Submodule ℤ ℝᵈ) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
+    (hdual : SPPort.SchwartzMap.dualLattice (d := d) Λ = Λ) (g : 𝓢(ℝᵈ, ℂ)) (hg : 𝓕 g = g) :
+    ∑' v : Λ, euler g v + ((d : ℂ) / 2) * ∑' v : Λ, g v = 0 := by
+  rw [← tsum_dil_split Λ g]
+  exact dilation_unbiased Λ hdual g hg
+
+/-- **The `d/4` law's Gaussian is the Gaussian of the point `i`**: `gaussianS = gauss i` (by definition: both are the port's
+`thetaKernel` at `i`). -/
+theorem gaussianS_eq_gauss_I : gaussianS (d := d) = gauss (n := d) UpperHalfPlane.I := by
+  ext x
+  rw [gauss_apply, UpperHalfPlane.coe_I]
+  exact SPPort.SpherePacking.RankN.Uniqueness.RigidityClassify.thetaKernel_apply _ _ x
+
+/-- **The self-duality of `e^{−π‖x‖²}` is `S · i = i`**: a second proof of `fourier_gaussianS`, through the modular curve
+(`fourier_gauss_I`). -/
+theorem fourier_gaussianS_from_S : 𝓕 (gaussianS (d := d)) = gaussianS := by
+  rw [gaussianS_eq_gauss_I]
+  ext ξ
+  exact fourier_gauss_I ξ
+
 end Packing
-
-/-! ## 4. The modular curve -/
-
-/-- **The self-dual point is the fixed point of `S`**: `S · i = i` on the upper half-plane. -/
-theorem S_fixes_I : ModularGroup.S • UpperHalfPlane.I = UpperHalfPlane.I := by
-  apply UpperHalfPlane.ext
-  rw [UpperHalfPlane.modular_S_smul]
-  simp [UpperHalfPlane.coe_I]
 
 end RH.KissingSlope

@@ -8591,3 +8591,11 @@ Tom: "Free the coordinates" and "don't we have stuff like goldstone protection".
 **What it teaches.** An even change of the metric is only a move of the sites. So no curvature that is blind to moves and reads finitely many ways gives gravity a range, for the reason that light has no mass (`no_pull_back`, `long_waves_free`, `light_long_waves`). That is Goldstone's protection, with the symmetry that §13.1.12 of the thesis asks for. The field inside the cells has a range because no move acts on it.
 
 **Next.** A step whose rest this is. The present one runs Ricci's flow backwards; a law for the lengths would run it forwards.
+
+### 10.518 The 30th: one flip, and the modular curve
+
+Tom: "it should be connected to the modular curve and the qubits", "make sure the entire tree". Join 561 (`FlipLemma.lean`, `FlipDilation.lean`).
+
+**What it says.** One lemma (`flip_unbiased`, the functional form of the tree's `inner_fixed_odd_vendored`): a flip-invariant functional sees nothing of what the flip reverses, on a flip-fixed state. On the golden qubit it is "definite in `Z`, unbiased in `X`" (`golden_energy_unbiased_from_flip`); on the Fourier flip, the dilation and the Poisson lattice sum it is zero dilation charge (`dilation_charge_zero_from_flip`). On the modular curve dilating space is the modular dilation `D_{2t}`, the Fourier transform is `S` with weight `(τ/i)^{d/2}`, the self-dual Gaussian is at `τ = i`, and the `d/2` of the unitary flow cancels the weight (`fourier_reverses_flow`, `packing_modular_dictionary`).
+
+**What it teaches.** The packing's `d/4` law and kissing law are the qubit's uncertainty statement for the Fourier flip, and the `d/2` in the dilation cancels the weight of `S`.
