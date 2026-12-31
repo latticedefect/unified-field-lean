@@ -39,6 +39,8 @@ CITED = [
     (D + 'TrackK1/Converse', ['second_bound_state']), (D + 'TrackK1/Consequences', ['isEigenZ_of_resonance_nonreal']), (D + 'TrackK1/Loops167', ['only_vacuum_167']),
     (D + 'TrackK1/Resonance167', ['nonzero_eigen_167']), (D + 'TrackK1/EveryLevel', ['bound_states_every_level']),
     (D + 'EvenSector', ['even_waves_of_selberg', 'even_sector']),
+    (D + 'TrackL4/Count', ['even_cusp_count', 'cusp_infinite']), (D + 'Bump/Approx', ['approx_identity']), (D + 'Bump/EvenExt', ['KopB_hb']),
+    (D + 'Bump/Exists', ['exists_evenWaveB']), (D + 'Bump/Selberg', ['selbergEven_bump', 'even_waves']),
     ('Dec30/QueEisenstein/ProfileApprox', ['profileApprox']), ('Dec30/QueEisenstein/EisPartQue', ['eisensteinPartR_of_que']),
     ('Dec30/QueEisenstein/MellinShiftRH', ['mellinShift', 'que_forces_symSq', 'lindenstrauss_forces_symSq', 'eisensteinPartR_iff_symSqLine']),
     ('Dec30/QueEisenstein/RightOfLine', ['symSqLineSmooth_iff_right']),
@@ -145,6 +147,13 @@ BODY = N.STORY + r'''
   <p>Ramanujan’s bound does not forbid those extra states. Where opening a loop leaves two halves, the photon’s mirror image at E = −3 is bound too. But the converse is the true one: a single tone outside the band always makes one more bound state ({{second_bound_state}}). That is the network’s form of a zero off the line showing itself. Every tone of the network that is not real is a tone of its Lax–Phillips system, with no condition ({{isEigenZ_of_resonance_nonreal}}). At the three classes of 167 with a loop the photon is the only bound state ({{only_vacuum_167}}), and the network opened at the class 12 has a tone besides 0, a real one ({{nonzero_eigen_167}}).</p>
 </section>
 
+<section id="selberg-s">
+  <h2>Selberg’s theorem: the even cusp forms exist</h2>
+  <p class="lede">Besides the continuous sound of the horn, the drum has tones of its own: the even Hecke–Maaß cusp forms. That they exist is Selberg’s theorem. It is proved here, with no hypothesis ({{even_waves}}).</p>
+  <p><b>How many.</b> Wall the surface into small boxes and take the waves in them with energy at most T². There are about T² of them. The horn’s continuous sound can take only O(T log T) of those dimensions, by Maass and Selberg’s rule on the critical line and the winding of the echo’s phase. The rest belong to the cusp forms. So the even cusp forms fill at least c T² − C T log T dimensions below T ({{even_cusp_count}}), and they are infinitely many ({{cusp_infinite}}). It is Weyl’s law minus the winding of the scattering phase.</p>
+  <p><b>A wave, not just a count.</b> The tree smooths with a small bump to make a cusp form into a wave. On the cusp forms the smoothing has finite-dimensional eigenspaces of smooth even functions, with Fourier coefficients square-integrable up the horn ({{cusp_eigenspaces_dense}}, {{finiteDimensional_eigenspace_KopC}}, {{smooth_of_eigen}}, {{evenCoeffL2_eigen}}). Each nonzero eigenspace holds an even Hecke–Maaß wave ({{evenWave_of_eigenvalue}}). But one fixed bump can miss every cusp form, because its Selberg transform can vanish at every even eigenvalue. So the chain is rebuilt for any bump ({{KopB_hb}}: the old one is a case of it), and the bump is allowed to shrink. A shrinking bump tends to the identity ({{approx_identity}}), so some bump keeps a nonzero even cusp form ({{selbergEven_bump}}). The chain then gives a wave that solves the Laplace equation, is an eigenvector of every Hecke operator, and keeps its mass out of the horn ({{exists_evenWaveB}}, {{even_waves}}). The named form, {{even_waves_of_selberg}}, is no longer needed. The whole even sector — constants, continuous sound, cusp forms — is one theorem ({{even_sector}}). The odd cusp forms are counted by the tree’s Weyl law on the table: T²/24 below T (<span class="mono">RH.GravityLaw.WeylLaw.table_weyl_law</span>).</p>
+</section>
+
 <section class="story" id="que-s">
   <h2>The classical limit, and the symmetric square</h2>
   <p>A drum’s high tones should spread evenly over it: the higher the tone, the more its energy looks like the area. For the modular surface this is quantum unique ergodicity. Elon Lindenstrauss proved it, with Kannan Soundararajan’s bound on how much mass can escape up the horn. The tree holds Lindenstrauss’s theorem as a named statement and proves Soundararajan’s bound.</p>
@@ -156,7 +165,6 @@ BODY = N.STORY + r'''
   <h2>What is still open</h2>
   <ul class="open">
     <li><b>The Laplacian on all of H<sub>c</sub>.</b> It is proved on a dense family of bundles. Its closure as a self-adjoint operator is not written yet.</li>
-    <li><b>The cusp forms.</b> The even ones split into finite-dimensional eigenspaces of a smoothing operator, each made of smooth even functions on the surface ({{cusp_eigenspaces_dense}}, {{finiteDimensional_eigenspace_KopC}}, {{smooth_of_eigen}}), and their Fourier coefficients are square-integrable up the horn ({{evenCoeffL2_eigen}}). Every nonzero eigenspace holds an even Hecke–Maaß wave, which solves the Laplace equation, is an eigenvector of every Hecke operator and does not let its mass escape up the horn ({{evenWave_of_eigenvalue}}). That a nonzero even cusp form exists is Selberg’s theorem. It enters as a named statement, and from it the even waves exist ({{exists_evenWave}}, {{even_waves_of_selberg}}). The whole even sector, constants, continuous sound and cusp forms, is one theorem ({{even_sector}}). The odd cusp forms do exist, infinitely many, counted by the tree’s Weyl law on the table (T²/24 below a height T, <span class="mono">RH.GravityLaw.WeylLaw.table_weyl_law</span>). That is Selberg’s theorem, through the trace formula or Weyl’s law, and here it is the one named input.</li>
     <li><b>The symmetric square on the line, directly.</b> The tree has its zeros on the line for every tone (constantterm/gln’s theorem). Turning that into the size the classical limit needs is Lindelöf’s bound, by the route the tree already uses for ζ. Not written yet.</li>
     <li><b>The cusp-form part of the classical limit.</b> It needs each even wave to be bounded on the surface. Their Fourier coefficients give that, but it is not written yet.</li>
     <li><b>The network’s full count.</b> 25 tones at the class 12 is a computer count. The Lean proves that the photon is the only bound state there and that there is a real tone.</li>
@@ -307,7 +315,7 @@ def main():
     need(W + D + 'Wired.lean', 'surface.IsEigen μ ↔ ∃ r : Res', '⟪resVec h1, resVec h1\'⟫_ℂ ≠ 0')
     N.build('surfacewave', 'The wave on the modular surface', CITED, BODY, SCRIPT.replace('__GAMMA__', repr(GAMMA)),
             [('top-s', 'The echo'), ('pieces-s', 'Three pieces'), ('wave-s', 'The wave'), ('shift-s', 'A shift'), ('phase-s', 'The phase'),
-             ('zeros-s', 'The zeros'), ('roads-s', 'Three roads'), ('graph-s', 'A network'), ('que-s', 'Classical limit'), ('open-s', 'Still open'), ('thm-s', 'The theorems')], {})
+             ('zeros-s', 'The zeros'), ('roads-s', 'Three roads'), ('graph-s', 'A network'), ('selberg-s', 'Selberg'), ('que-s', 'Classical limit'), ('open-s', 'Still open'), ('thm-s', 'The theorems')], {})
 
 
 if __name__ == '__main__':

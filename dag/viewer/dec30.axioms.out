@@ -86,6 +86,8 @@
 -- module Vendor/Whole/Dec30/TwinPrime/QuarticCount.lean 0828836b14db1e1c
 -- module Vendor/Whole/Dec30/TwinPrime/QuarticOctic.lean 80947f69d16ed35c
 -- module Vendor/Whole/Dec30/TwinPrime/TwinPrime.lean 781819e6739619c4
+-- module Vendor/Whole/Dec30/WaveSystem/Bump/Approx.lean 29f01c9564e5522c
+-- module Vendor/Whole/Dec30/WaveSystem/Bump/Selberg.lean b78094f0a46117f8
 -- module Vendor/Whole/Dec30/WaveSystem/ContinuousSpectrum.lean 58703059ebfc7a1e
 -- module Vendor/Whole/Dec30/WaveSystem/EvenCoeff.lean c515b58b8b2eea32
 -- module Vendor/Whole/Dec30/WaveSystem/EvenSector.lean 56caad02274bca6b
@@ -102,6 +104,7 @@
 -- module Vendor/Whole/Dec30/WaveSystem/TrackK1/Converse.lean 4a97533fa1534c64
 -- module Vendor/Whole/Dec30/WaveSystem/TrackK1/Resonance167.lean 3602e220016e0799
 -- module Vendor/Whole/Dec30/WaveSystem/TrackK2/Exists.lean 6608f77d850cb276
+-- module Vendor/Whole/Dec30/WaveSystem/TrackL4/Count.lean 398b53a5100230b1
 -- module Vendor/Whole/Dec30/WindowAverage/CurvedPhase.lean 1ce8746eb6409400
 -- module Vendor/Whole/Dec30/WindowAverage/FrobeniusWindow.lean d71fac46c3b4e446
 -- module Vendor/Whole/Dec30/WindowAverage/WickWindow.lean 72f9a3b6eedd10d4
@@ -201,6 +204,9 @@
 'RH.WaveSystem.TrackK2.evenWave_of_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.EvenCoeff.evenCoeffL2_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.EvenSector.even_waves_of_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackL4.even_cusp_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.Bump.approx_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.Bump.even_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackK1.Family.bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackK1.Family.vacuum_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackK1.Family.second_bound_state' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -314,4 +320,3 @@
 'RH.SwapGrowth.long_doubling2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.full_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.price_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 9217 MB, largest Lean process 10399 MB, 30 s compiling, done

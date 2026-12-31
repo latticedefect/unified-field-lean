@@ -4,6 +4,10 @@
 -- module Vendor/Whole/Dec30/QueEisenstein/MellinShiftRH.lean ee707b47a9587dd5
 -- module Vendor/Whole/Dec30/QueEisenstein/ProfileApprox.lean a18dcb5bb1a17793
 -- module Vendor/Whole/Dec30/QueEisenstein/RightOfLine.lean a9031392714c1042
+-- module Vendor/Whole/Dec30/WaveSystem/Bump/Approx.lean 29f01c9564e5522c
+-- module Vendor/Whole/Dec30/WaveSystem/Bump/EvenExt.lean d2ce9049beee3fd1
+-- module Vendor/Whole/Dec30/WaveSystem/Bump/Exists.lean 01e9e5cd3d540c59
+-- module Vendor/Whole/Dec30/WaveSystem/Bump/Selberg.lean b78094f0a46117f8
 -- module Vendor/Whole/Dec30/WaveSystem/ContinuousSpectrum.lean 58703059ebfc7a1e
 -- module Vendor/Whole/Dec30/WaveSystem/EisensteinLine.lean aa8876c7facb115d
 -- module Vendor/Whole/Dec30/WaveSystem/EvenCoeff.lean c515b58b8b2eea32
@@ -49,6 +53,7 @@
 -- module Vendor/Whole/Dec30/WaveSystem/TrackK1/Loops167.lean 6aac70e67f94eaec
 -- module Vendor/Whole/Dec30/WaveSystem/TrackK1/Resonance167.lean 3602e220016e0799
 -- module Vendor/Whole/Dec30/WaveSystem/TrackK2/Exists.lean 6608f77d850cb276
+-- module Vendor/Whole/Dec30/WaveSystem/TrackL4/Count.lean 398b53a5100230b1
 -- module Vendor/Whole/Dec30/WaveSystem/Wired.lean 833ddc7cf428dd87
 'RH.WaveSystem.TrackA.integral_eisStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.eisCont_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -127,6 +132,13 @@
 'RH.WaveSystem.TrackK1.bound_states_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.EvenSector.even_waves_of_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.EvenSector.even_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackL4.even_cusp_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackL4.cusp_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.Bump.approx_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.Bump.KopB_hb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.Bump.exists_evenWaveB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.Bump.selbergEven_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.Bump.even_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.QueEisenstein.profileApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.QueEisenstein.eisensteinPartR_of_que' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.QueEisenstein.mellinShift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -134,4 +146,3 @@
 'RH.QueEisenstein.lindenstrauss_forces_symSq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.QueEisenstein.eisensteinPartR_iff_symSqLine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.QueEisenstein.symSqLineSmooth_iff_right' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7571 MB, largest Lean process 10173 MB, 45 s compiling, done
