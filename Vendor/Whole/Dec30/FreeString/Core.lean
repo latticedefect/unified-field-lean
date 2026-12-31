@@ -18,7 +18,9 @@ with zero modes on a flat torus, and the vacuum is unique. So **`continuumExiste
 **What the limit is** (`two_pt`, `finApprox_word`; that it is this field is read off them and is not a Lean statement). One massless free field on the circle, the displacement of the heights in units
 of `g_n`, seen through `cos(p_v φ)`. The clause `Interacting` negates `FreeSpectrum`, which allows free fields with zero modes on a finite-dimensional flat torus only. It holds because the momenta
 `1/(v + 1)` generate the rational numbers, so that the energies `P²/(2L)` of the zero mode accumulate at `0`; with finitely many of these insertions it would fail. There is no interaction and no mass
-gap. The curvature of the table, its walls, the direction across and the Hecke operators do not enter the limit. The statement is met without them: it does not ask that the shape of the table survive.
+gap. What survives is light: the string's one wave of frequency zero is the wave that is the same at every table, which is the network's light (`light_on_tables`, `Light.lean`), and every solution of
+`ContinuumCore` has to lose the gap of its lattice (`grid_goes_massless`). The curvature of the table, its walls, the direction across and the Hecke operators do not enter this limit, and the statement
+does not ask that they do.
 -/
 
 set_option autoImplicit false

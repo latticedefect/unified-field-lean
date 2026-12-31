@@ -17,8 +17,9 @@ With momenta `p_v = 1/(v+1)` the energies `p_v²/(2L)` are infinitely many below
 finite-dimensional flat torus, so only finitely many energies below any bound, and `Interacting` holds.
 
 The limit is ONE massless free field, whose zero mode is not compact, seen through `cos(p_v φ)`. `Interacting` holds for that reason alone; with finitely many of
-these insertions it would fail. No interaction, no mass gap, and nothing of the table's curvature, walls, second direction or Hecke operators in the limit. The
-statement does not ask for them.
+these insertions it would fail. No interaction, no mass gap: what survives is light (`Light.lean`). The tables on the circle are a network (`ring`), alive in the sense of
+`RH.ThesisDirac.only_light`; Wilson's term over it is `¾` of the string's restoring force, so its one massless wave is the string's wave of frequency zero, the same at every table. Every solution of
+`ContinuumCore` has to lose its lattice gap (`grid_goes_massless`). The table's curvature, walls, second direction and Hecke operators are not in this limit, and the statement does not ask for them.
 
 ## 1. The string of `N` points (`Defs.lean`, `Circ.lean`)
 
