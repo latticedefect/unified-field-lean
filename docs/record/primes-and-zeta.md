@@ -24,6 +24,7 @@ Drawn on the site: [Zeros and the Weil form](https://latticedefect.github.io/uni
 - [One half: the leg balanced at ∞, the critical line, and the sphere between the horizons](#one-half-the-leg-balanced-at--the-critical-line-and-the-sphere-between-the-horizons)
 - [Every prime needs its own dimension](#every-prime-needs-its-own-dimension)
 - [De Bruijn's flow: the pull, and no margin](#de-bruijns-flow-the-pull-and-no-margin)
+- [The Weil form has a gap in every box, and the gap closes in infinite volume](#the-weil-form-has-a-gap-in-every-box-and-the-gap-closes-in-infinite-volume)
 - [Twin primes among polynomials over a finite field](#twin-primes-among-polynomials-over-a-finite-field)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
 
@@ -366,6 +367,18 @@ factor `ζ(s)ζ(s − 1)` has its zeros on `½` and `3/2` (`photon_spine`). Join
 For the flow `H_t(z) = ∫_{u>0} e^{tu²} Φ(u) cos(zu) du`, with `H_0 = Ξ/4`: if the zeros of `H_{t₀}` lie in `|Im z| ≤ δ`, those of `H_t` lie in
 `|Im z| ≤ √(δ² − 2(t − t₀))` for `t ≥ t₀`, from every starting time (`RH.DeBruijnStrip.deBruijnContraction`, `deBruijnStrip`). With the Riemann hypothesis all zeros
 are real for `t ≥ 0`, and for every `t < 0` some zero is not, by Rodgers and Tao's theorem, ported from Prove2me (`RH.HeatPull.landed`, `no_margin`, `heat_pull`).
+
+## The Weil form has a gap in every box, and the gap closes in infinite volume
+
+The Weil form `W_x` lives on windows in the box `[−L, L]`, `L = log x / 2`; its bottom over unit windows is
+`RH.GroundExists.bottom x`. In every box it is `> 0`, it does not rise as the box grows, and it tends to `0`
+(`RH.WeilGap.weil_gap`, no hypothesis, 2026-12-31, `Vendor/Whole/Dec31/WeilGap`). With RH every term of the explicit
+formula is `m_ρ ĝ(γ)² ≥ 0`, so the bottom is `≥ 0`; a null bottom would be a unit packet of the box whose transform vanishes
+at every ordinate, and Jensen's inequality allows such an entire function of exponential type only linearly many zeros,
+while Zeta23's Theorem A (`Zeta23.thmA0`) puts `≫ T log T` distinct ordinates below `T` (`ordinatesSuperlinear`). The gap
+closes along the mollified cuts of the kernel of `ξ`, the state null on the whole line (`bottom_tendsto_zero`). The form
+sees values at the zeros and never their orders, so it is the count of distinct zeros that gaps the box: light's pattern,
+gapped in a box and massless in infinite volume.
 
 ## Twin primes among polynomials over a finite field
 

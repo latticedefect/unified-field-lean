@@ -16614,3 +16614,18 @@ Tom, 2026-12-31: "mine the GLN its going to be right", "modify my shit to match 
 `surface_isEigen_iff_flow`: `μ` is a tone of the modular surface exactly when `2μ + 1` is an eigenvalue of the flow. Both sides are the zeros of `ζ`; no map from the waves to the points is built.
 
 **What it teaches.** A set of legs is a finite set of primes, and `E8` does not notice it: put legs on at any primes and the lattice that comes back is `E8`. The other two say that a bound that does not see the level comes from purity, and purity from a unitary flow.
+
+## 632. The Weil form has a gap in every box, and the gap closes in infinite volume, 2026-12-31
+
+Tom, 2026-12-31: "Build the gap"; "you're checking what we already have in the entire tree", "and not repeating it".
+
+**Lean.** `Vendor/Whole/Dec31/WeilGap/`, `RH.WeilGap.weil_gap`, no hypothesis, standard axioms (`Axioms.lean`, 12 theorems). Paper proof `PROOF.md`.
+- `bottom_nonneg`: with `RH.riemann_hypothesis` and the explicit formula on windows, `bottom x ≥ 0`; `term_le_weilForm`: `ĝ(γ)² ≤ W_x(g)` at every ordinate.
+- `bottom_tendsto_zero`: the mollified cuts of the kernel of `ξ` (`RH.Door1.weilBInf_molCut_self_tendsto_zero`) keep mass `≥ 2m²` and have `W → 0`.
+- `bottom_pos`: a null bottom would give a unit even `L²` packet of the box (`RH.GroundExists.minimizingCompact`) whose transform vanishes at every ordinate; Jensen (`AnalyticOnNhd.sum_divisor_le`) allows such a function linearly many zeros, the ordinates are more (`ordinatesSuperlinear`, from Zeta23's Theorem A `Zeta23.thmA0` and Riemann–von Mangoldt), and an even function of the box with vanishing cosine transform is `0`.
+
+**Joined.** `GroundStateExists` (Nov18), `HodgeKernel` (Nov21), `FarGhost` (Nov17), the thesis layout's explicit formula (Nov12), `Zeta23` (P2M): unused since the ports, now one theorem.
+
+**What it teaches.** The Weil form is a system in the box `[−log x/2, log x/2]` read at the zeros. It is gapped in every box because the distinct zeros are too dense for a packet of the box to vanish at all of them; the gap closes in infinite volume along the kernel of `ξ`. Light's pattern (`light_on_tables`). The form sees values at the zeros, never orders, so it is the distinct count, Theorem A's, that gaps the box.
+
+**Not here.** The size of the gap as a function of `x`; its rate of closing; a link from this gap to the Yang–Mills gap.

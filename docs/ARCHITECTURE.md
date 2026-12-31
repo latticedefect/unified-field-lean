@@ -223,12 +223,14 @@ What the proved Riemann hypotheses give, the other forms of the statement, pairs
 | the same in every number field | `RH.NFExplicit.psiBoundK_all` |
 | every Jensen polynomial of `Ξ` has only real zeros | `RH.JensenHyperbolic.jensen_hyperbolic` |
 | two-point Chowla for quadratics over `𝔽_q[t]` | `RH.TwinPrime.chowla_quadratic` |
+| the Weil form has a gap in every box, `bottom x > 0` at every level, and the gap closes as the box grows, `bottom x → 0` | `RH.WeilGap.weil_gap` |
 
 **Folders**
 - *the roots, and the ports on the tree's statements.* Dec12: `OpenaiErh`, `ScratchPoincareEm` · Dec13: `AlpogeStatements`, `RhTieOut` · Dec14: `AlpogeVerified`, `ERHBridge`, `ProofStitch` · Dec16: `DedekindLine` · Dec23: `ErhFill`, `RootFill` · Dec24: `AlpogePortErh`, `AlpogePortTargets`, `CyclotomicStitch`, `HeckeEulerStitch`, `RankCircuitsRH`, `SorryFill`, `TieOutFill`
 - *primes with square-root error.* Dec12: `VonKoch` · Dec24: `PrimeErrors` · Dec26: `NFExplicit`, `PrimesInAP`
 - *other forms of the statement.* Dec14: `ZetaLadder` · Dec19: `SelbergCounterexample` · Dec24: `DeBruijnStrip`, `FieldWeilLevels`, `JensenHyperbolic` · Dec25: `ZetaDirac` · Dec29: `ThesisCh14` · Dec30: `HeatPull`
 - *pairs of primes.* Dec13: `TwinGoldFqt` · Dec30: `TwinLink`, `TwinPrime`, `WindowAverage`
+- *the Weil form in a box: its gap and its massless limit.* Dec31: `WeilGap`
 
 ### Elliptic curves, abc and the arithmetic theorems
 

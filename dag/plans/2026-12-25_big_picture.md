@@ -8770,3 +8770,30 @@ the second MRRW bound from their Lean definitions.
 
 **Not here.** A join to the tree's own sphere-packing work, which reads the kissing numbers 240 and 196560 as slopes of the magic function
 (`RH.KissingSlope`).
+
+### 10.536 The 31st: the Weil form has a gap in every box, and the gap closes in infinite volume
+
+Tom: "we had a lot of work in rh lean before the ports and now that RH is proven do we use any of them", "I think there is more we have unused",
+"Build the gap", and, when the count of zeros was about to be taken from print, "you're checking what we already have in the entire tree", "and not
+repeating it". Join 632, `Vendor/Whole/Dec31/WeilGap/`.
+
+Before the ports the attack on RH built the Weil form `W_x` on windows of the box `[−L, L]`, `L = log x / 2`, and studied its bottom over unit windows,
+`RH.GroundExists.bottom x`: ground states exist at every level (Nov18), the kernel `Φ` of `ξ` is null on the whole line (Nov21), and its mollified cuts are
+nearly null with a rate (Nov17). Those were tools for proving RH, and nothing used them once RH was a theorem. Read from the other side, with RH given, they
+make one statement (`RH.WeilGap.weil_gap`, no hypothesis, standard axioms): **the bottom is positive in every box, never rises as the box grows, and tends
+to zero.**
+
+The proof has three parts. With RH every zero of the explicit formula contributes `m_ρ ĝ(γ)² ≥ 0`, so the form is nonnegative and each ordinate alone
+bounds it. If the bottom were zero, a minimizing sequence would converge to a unit even packet `θ` of the box whose cosine transform vanishes at every
+ordinate. That transform extends to an entire function of exponential type `L`, and Jensen's inequality (Mathlib's `AnalyticOnNhd.sum_divisor_le`)
+allows it only linearly many zeros in a disc; the ordinates are more than linear in number, so the transform vanishes on the whole line, and an even
+function of the box with vanishing cosine transform is zero. The count is the subtle point: the form sees the values `ĝ(γ)` and never the orders of the
+zeros, so the count with multiplicity is not enough. What is needed is the count of distinct zeros, and the tree had it: Zeta23's Theorem A
+(`Zeta23.thmA0`, at least `(2/3 − ε) N(T, 2T)` distinct zeros on the line), which with Riemann–von Mangoldt gives `≥ T log(T/2π)/(12π)` ordinates up to
+`2T`. Finally the gap closes: a fixed nonnegative bump mollifying the cut kernel keeps mass at least `2m²` (`m` the minimum of `Φ` on `[−3, 3]`) while
+its form tends to zero.
+
+**What it teaches.** The Weil form is a quantum system in a box of size `log x / 2`, read at the zeros of `ζ`. In every finite box it is gapped, because
+the distinct zeros are too dense for a wave packet of the box to vanish at all of them; as the box grows the gap closes along the kernel of `ξ`, the one
+state null on the whole line. That is light's pattern in the tree (`light_on_tables`): gapped in a box, massless in infinite volume. **Not here:** the
+size of the gap as a function of `x`, its rate of closing, a join to the Yang–Mills gap.

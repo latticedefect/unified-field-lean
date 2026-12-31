@@ -16614,3 +16614,10 @@ import Vendor.Whole.Dec31.GLnRoots.ZeroFlow
 import Vendor.Whole.Dec31.GLnSatoTate.Wilson
 import Vendor.Whole.Dec31.BetterGauge.Frame
 import Vendor.Whole.Dec31.BetterGauge.Sums
+import Vendor.Whole.Dec31.WeilGap.Statements
+import Vendor.Whole.Dec31.WeilGap.ZeroSide
+import Vendor.Whole.Dec31.WeilGap.Massless
+import Vendor.Whole.Dec31.WeilGap.Injective
+import Vendor.Whole.Dec31.WeilGap.Jensen
+import Vendor.Whole.Dec31.WeilGap.Distinct
+import Vendor.Whole.Dec31.WeilGap.Gap
