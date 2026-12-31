@@ -23,7 +23,7 @@ phase
     (sum of masses) / (sum of roots)² = 12 / (3 · 6) = Z_A / (F₄ · Z_B) = 2/3.
 
 Measured for e, μ, τ: 0.6666645 ± 0.0000051 (*check*, PDG masses). From e and μ alone the tau is 1776.969 MeV; measured 1776.93 ± 0.09. The document has the same 2/3 as 8 of 12 neighbours and as cos² of
-`[111]` against `[110]`, without a road from either to the masses. Left over: one phase, 0.66667 for a round; exactly 2/3 misses `m_μ/m_e` by 1 part in 100,000. Quarks do not fit: 0.731 down, 0.849 up.
+`[111]` against `[110]`, without a road from either to the masses. In Lean since 2026-12-31: `RH.FamilyCoupling.koide_of_contacts`. Left over: one phase, 0.66667 for a round; exactly 2/3 misses `m_μ/m_e` by 1 part in 100,000. Quarks do not fit: 0.731 down, 0.849 up.
 
 **2. A golden step is forced; the number of steps is not.** §7.10.3 takes the pentagon's hop "at k = 1/2". That is a five-ring whose wave changes sign after one round, a spinor's boundary condition, and its hop `T + T†` has the
 values `φ, 1 − φ, −2` (*check*). So `n` hops of the top wave multiply it by exactly `φⁿ`. On the ring without the sign the values are `2, φ − 1, −φ`, and the last two are `T₂` on the golden plane at 167

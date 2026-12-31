@@ -10,7 +10,7 @@ roots of the family `SU(3)` carry the first family to the other two).
 * **`masses`**: for every coupling that `SU(3) × E₆` keeps and all `v`: `det M = 0`; the sum of the squared masses is `2 |s|² |v|²`; and `(M Mᴴ)² = |s|² |v|² M Mᴴ`. So the squared masses are `0, m², m²` with `m² = |s|² |v|²` (`squared_mass`).
 
 **What it teaches.** The families of `E₈` are the three directions of an `SU(3)`, and three vectors of an `SU(3)` have one invariant, the volume `ε_abc`. So a Higgs value `v` picks one direction, the family along it has no mass, and the two across it have the
-same. The measured masses are not of this form: what gives them breaks the family `SU(3)`, and is not in this bracket.
+same. The measured masses are not of this form: what gives them breaks the family `SU(3)`, and is not in this bracket; see `Broken.lean`.
 
 **What is not here.** That nature's matter is this 27; more than one Higgs value with different charges at once, whose matrices add; loops; the other coupling, of the families with the gauge field.
 -/
@@ -134,12 +134,11 @@ theorem volume_matrix {s : ℂ} {v : Fin 3 → ℂ} {e : Fin 6 → ℂ} (he : �
     rw [hP]
     exact dyad_sq _ t1 t2 t3 (by linear_combination p) v _
 
-/-- **`E₈`'s own coupling gives the squared masses `0, m², m²`.** For three members `x, y, z` of the first family whose copies in three different families couple, every coupling that `SU(3) × E₆` keeps, with its one number `s`, and all Higgs values `v`. -/
-theorem masses {T : V8 → V8 → V8 → ℂ} {s : ℂ} (hT : ∀ x y z, Matter x → Matter y → Matter z → T x y z = s * coupling x y z) {x y z : V8} (hx : Matter x) (hy : Matter y) (hz : Matter z) (fx : fam 0 x) (fy : fam 0 y) (fz : fam 0 z)
+/-- The mass matrix, entry by entry: `±s` times the third Higgs value, with `E₈`'s signs. -/
+theorem massMatrix_eq {T : V8 → V8 → V8 → ℂ} {s : ℂ} (hT : ∀ x y z, Matter x → Matter y → Matter z → T x y z = s * coupling x y z) {x y z : V8} (hx : Matter x) (hy : Matter y) (hz : Matter z) (fx : fam 0 x) (fy : fam 0 y) (fz : fam 0 z)
     (hs : x + y + z + sh 1 + sh 2 = 0) (v : Fin 3 → ℂ) :
-    let M := massMatrix T x y z v
-    let m : ℂ := s * star s * ∑ c, v c * star (v c)
-    M.det = 0 ∧ (M * Mᴴ).trace = 2 * m ∧ M * Mᴴ * (M * Mᴴ) = m • (M * Mᴴ) := by
+    massMatrix T x y z v = !![0, s * (sgn (x + sh 0) (y + sh 1) * v 2), s * (sgn (x + sh 0) (y + sh 2) * v 1); s * (sgn (x + sh 1) (y + sh 0) * v 2), 0, s * (sgn (x + sh 1) (y + sh 2) * v 0);
+      s * (sgn (x + sh 2) (y + sh 0) * v 1), s * (sgn (x + sh 2) (y + sh 1) * v 0), 0] := by
   have dis : ∀ a b c : Fin 3, sh a + sh b + sh c = sh 1 + sh 2 ↔ a ≠ b ∧ b ≠ c ∧ a ≠ c := by decide
   have cs : ∀ a b c, coupling (x + sh a) (y + sh b) (z + sh c) = if a ≠ b ∧ b ≠ c ∧ a ≠ c then sgn (x + sh a) (y + sh b) else 0 := fun a b c => by
     have k : x + sh a + (y + sh b) + (z + sh c) = 0 ↔ a ≠ b ∧ b ≠ c ∧ a ≠ c := by
@@ -157,13 +156,19 @@ theorem masses {T : V8 → V8 → V8 → ℂ} {s : ℂ} (hT : ∀ x y z, Matter 
     by_cases h : a ≠ b ∧ b ≠ c ∧ a ≠ c
     · rw [if_pos h, if_pos (k.2 h)]
     · rw [if_neg h, if_neg fun q => h (k.1 q)]
+  ext a b
+  simp only [massMatrix, of_apply, hT _ _ _ (copy hx fx _) (copy hy fy _) (copy hz fz _), cs, Fin.sum_univ_three]
+  fin_cases a <;> fin_cases b <;> simp <;> ring
+
+/-- **`E₈`'s own coupling gives the squared masses `0, m², m²`.** For three members `x, y, z` of the first family whose copies in three different families couple, every coupling that `SU(3) × E₆` keeps, with its one number `s`, and all Higgs values `v`. -/
+theorem masses {T : V8 → V8 → V8 → ℂ} {s : ℂ} (hT : ∀ x y z, Matter x → Matter y → Matter z → T x y z = s * coupling x y z) {x y z : V8} (hx : Matter x) (hy : Matter y) (hz : Matter z) (fx : fam 0 x) (fy : fam 0 y) (fz : fam 0 z)
+    (hs : x + y + z + sh 1 + sh 2 = 0) (v : Fin 3 → ℂ) :
+    let M := massMatrix T x y z v
+    let m : ℂ := s * star s * ∑ c, v c * star (v c)
+    M.det = 0 ∧ (M * Mᴴ).trace = 2 * m ∧ M * Mᴴ * (M * Mᴴ) = m • (M * Mᴴ) := by
   have key := volume_matrix (s := s) (v := v) (e := ![sgn (x + sh 0) (y + sh 1), sgn (x + sh 1) (y + sh 2), sgn (x + sh 2) (y + sh 0), sgn (x + sh 0) (y + sh 2), sgn (x + sh 2) (y + sh 1), sgn (x + sh 1) (y + sh 0)])
     (fun i => by fin_cases i <;> exact sgn_cases _ _) (signs_product hx.lat hy.lat)
-  have e : massMatrix T x y z v = !![0, s * (sgn (x + sh 0) (y + sh 1) * v 2), s * (sgn (x + sh 0) (y + sh 2) * v 1); s * (sgn (x + sh 1) (y + sh 0) * v 2), 0, s * (sgn (x + sh 1) (y + sh 2) * v 0);
-      s * (sgn (x + sh 2) (y + sh 0) * v 1), s * (sgn (x + sh 2) (y + sh 1) * v 0), 0] := by
-    ext a b
-    simp only [massMatrix, of_apply, hT _ _ _ (copy hx fx _) (copy hy fy _) (copy hz fz _), cs, Fin.sum_univ_three]
-    fin_cases a <;> fin_cases b <;> simp <;> ring
+  have e := massMatrix_eq hT hx hy hz fx fy fz hs v
   intro M m
   simp only [M, e]
   exact key

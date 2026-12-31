@@ -17182,3 +17182,24 @@ Tom, 2026-12-31: "Start the waves".
 **Triviality.** Known on paper (Ramakrishnan's multiplicity one for `SL(2)`); the proof here goes through their group instead of `L`-functions.
 
 **Not here.** Four dimensions: a prime gives each wave a conjugacy class, not a matrix. Nothing moves the gap.
+
+## 654. `E₈`'s coupling of the families is the rotation part of a turn, 2026-12-31
+
+Tom, 2026-12-31: "search the tree for what breaks the family symmetry", "Prove the join", "are you really sreaching what we have already".
+
+**Lean.** `Vendor/Whole/Dec31/FamilyCoupling/Broken.lean` (`RH.FamilyCoupling`), 13 theorems with `#print axioms`, standard, no hypothesis. Joins 649 to `RH.TurnHand` and `RH.TurnCost`.
+
+**What was there, used by name.** `turn`, `restE`, `spinL`, `muOf`, `every_turn`, `mass_is_rate`, `third_turn` (`MassRule`); `RH.Jitterbug.cyc`; `RH.ColourStack.twelve_neighbours`. Koide's rule as equal shares is in `intake/raw/thesis_other/Refs/notes/koide_internet.md`, and its road from the contacts is item 1 of `2026-12-30_derivation_chain_reading.md`; both were notes and are now Lean.
+
+**Proved.**
+- **`massMatrix_vol`**: `E₈`'s mass matrix is `± s · ε_abc v_c` up to signs of the fields. `vol_cross`: that is the cross product with the Higgs value.
+- **`vol_is_spin`**, **`e8_square`**: with equal real values in the three families it is the rotation about the time axis, at the rate `−√3 t`, and its squared masses are the square of that rotation. `vol_makes_cyc`: a third of a turn of it is the jitterbug's `cyc`, backwards.
+- **`turn_is_vol_iff`**: a turn comes from `E₈`'s coupling exactly when its fair part is zero.
+- **`three_masses_iff`**: with the fair part `f` beside the rate `Ω` the three squared levels differ exactly when `f ≠ 0`, `Ω ≠ 0`, `Ω² ≠ f²`, `Ω² ≠ 9f²`. `none_massless_iff`.
+- `koide_iff`, `same_size`: Koide's rule is `a² = 2|μ|²`. **`koide_of_contacts`**: the shares 6 and 3 of the twelve contacts give it, for every phase.
+
+**What it teaches.** `E₈` gives the families a rotation and nothing else. The stacking allows only the fair part (`crystal_no_mass`). Three different masses need both.
+
+**Triviality.** `i ε_abc` with equal values is a circulant matrix; the rest is the split into symmetric and antisymmetric. The content is that the signs of `E₈`'s roots leave no other matrix.
+
+**Not here.** Why a step should have its share of the contacts; the phase of `μ`; the scale. That the three colour waves are the three families is a reading.

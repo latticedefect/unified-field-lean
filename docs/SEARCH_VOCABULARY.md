@@ -657,7 +657,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @mass: Fermion masses; mass generation; three generations; quark model
 - plain: mass is what comes home turned
-- names: `MassRule` `TurnCost` `TurnHand` `crystal_no_mass` `Generations` `ColourMass` `quark` `generation` `QuarkDynkin` `GoldenAngles` `QuarkStaircase` `PairInterference` `HiggsDepth` `TopPair` `pairSum` `top quark` `Higgs` `FamilyCoupling` `one_coupling` `Yukawa` `cubic form of E₆` `27·27·27` `family symmetry` `Kept` `massMatrix`
+- names: `MassRule` `TurnCost` `TurnHand` `crystal_no_mass` `Generations` `ColourMass` `quark` `generation` `QuarkDynkin` `GoldenAngles` `QuarkStaircase` `PairInterference` `HiggsDepth` `TopPair` `pairSum` `top quark` `Higgs` `FamilyCoupling` `one_coupling` `Yukawa` `cubic form of E₆` `27·27·27` `family symmetry` `Kept` `massMatrix` `Koide` `koide_iff` `koide_of_contacts` `Brannen` `circulant` `cross product` `Levi-Civita` `vol_is_spin` `fair part` `three_masses_iff` `family breaking`
 - where: Dec30/MassRule, Dec30/ThesisCh7, Dec30/ThesisCh8, Dec30/ThesisDirac, Dec31/FamilyCoupling
 
 ### @alpha: Fine-structure constant; anomalous magnetic moment; vacuum polarisation; Landau levels (speculative)
