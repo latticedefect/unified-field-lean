@@ -82,8 +82,8 @@ large `η`.
   (`RootIIRen`) is not known to be satisfiable. Open inside it: `UniformSpeed`, the causal clauses (`LatticeCausal`;
   the energy half is proved, `gowdy_energy_le`, and the commutators do not follow from it), the decoupling for the
   fields (`UniformDecoupling`). At one time nothing is open (`RH.GravityLaw.FreeString.circleExistence`), so Root II is its Gowdy half (`rootIIRen_iff`).
-  In the other order of the limits, `ħ → 0` with ever more points, Einstein's equations are proved to be the classical limit of the lattice, with no hypothesis
-  (`RH.GravityLaw.EinsteinLimit.einstein_limit`, 30 December).
+  In the other order of the limits, `ħ → 0` with ever more points, the lattice is proved to follow every Gowdy solution of Einstein's equations in the table, with no hypothesis
+  (`RH.GravityLaw.EinsteinLimit.einstein_limit`, 30 December). It also follows wave maps that break the momentum constraint (`follows_nonzero_flux`): to have Einstein's equations and no more, the total momentum round the circle has to be set to zero.
 
 **2. The waves.**
 

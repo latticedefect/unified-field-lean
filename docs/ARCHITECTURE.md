@@ -74,9 +74,9 @@ flowchart TB
   NET -.->|"MISSING: a Hecke object in the weak-coupling lattice"| ALL
   QG -.-|"MISSING: Yang–Mills on a dynamical metric"| YM
 
-  LIM["The quantum circle of tables<br/>follows Einstein's equations<br/>as ħ → 0"]
+  LIM["The quantum lattices of tables<br/>follow every Gowdy solution<br/>as ħ → 0"]
   EIN -->|einstein_limit| LIM
-  LIM --> QG
+  LIM -.-|"the other order of the limits"| QG
 
   classDef input fill:#e8eef7,stroke:#4a6fa5,color:#111
   classDef proved fill:#e6f4ea,stroke:#2e7d32,color:#111
@@ -108,7 +108,7 @@ flowchart TB
 | the waves | one statement | `RH.PastExtremal.rp_iff_root` | an equivalence |
 | the lattice gap | one statement | `RH.PastExtremal.uniformGap_iff_root` | an equivalence, with the strict form |
 | the free string | a circle of points | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | proved, no hypothesis; what survives is light |
-| Einstein's equations | the quantum circle of tables | `RH.GravityLaw.EinsteinLimit.einstein_limit` | proved, no hypothesis: the lattice follows every Gowdy solution as `ħ → 0` with ever more points. With the points taken to infinity first, at a fixed `ħ`, it is Root II |
+| Einstein's equations | the quantum lattices of tables | `RH.GravityLaw.EinsteinLimit.einstein_limit` | proved, no hypothesis: the lattices follow every Gowdy solution in the table as `ħ → 0` with ever more points. They do not know the momentum constraint (`follows_nonzero_flux`). With the points taken to infinity first, at a fixed `ħ`, it is Root II |
 | `GowdyCore'` | Root II | `RH.GravityLaw.FreeString.rootIIRen_of_gowdyCore` | **open input** |
 | light on the networks | the free string | `RH.GravityLaw.FreeString.light_on_tables` | the string's one massless wave is the network's light (`RH.ThesisDirac.only_light` on the ring of tables) |
 | `NoZeros` | a gap at every coupling | `RH.ZeroFree.gap_of_noZeros` | **open input**; it gives `SmallBox N β` at every `β` (`smallBox_of_noZeros`) |
@@ -145,7 +145,7 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | the Hecke operators act on the coupled points | `RH.HeckeUnfolded.exists_hecke_gowdyFlow` |
 | the circle of tables has a continuum theory: at small coupling a free string, seen through its vertex operators | `RH.GravityLaw.FreeString.continuumCore` |
 | what survives of it is light, the wave that is the same at every table; every solution loses its lattice gap | `RH.GravityLaw.FreeString.light_on_tables`, `grid_goes_massless` |
-| Einstein's vacuum equations are the classical limit of the quantum circle of tables (Gowdy metrics, `ħ → 0` with ever more points) | `RH.GravityLaw.EinsteinLimit.einstein_limit`, `wave_followed` |
+| every Gowdy solution of Einstein's vacuum equations in the table is a classical limit of the quantum lattices of tables (`ħ → 0` with ever more points) | `RH.GravityLaw.EinsteinLimit.einstein_limit`, `wave_followed` |
 | a cycle of the billiard is a knot, and `Δ` counts its linking with the trefoil | `RH.EraKnot.era_knot` |
 
 **Folders**

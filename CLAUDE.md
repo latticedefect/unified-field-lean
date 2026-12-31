@@ -34,8 +34,9 @@ Before calling anything open, look it up: `LIVE_PROOF.md` §§1–4 for the two 
 - **Many points on a circle, at one time.** `RH.GravityLaw.FreeString.continuumCore` and `circleExistence`, no hypothesis: at small coupling the circle of tables is a free
   string, and what survives is light: one massless free field, the wave that is the same at every table (`light_on_tables`). The table's curvature and walls do not enter,
   and the statement does not ask that they do.
-- **Einstein's equations from the quantum circle of tables.** `RH.GravityLaw.EinsteinLimit.einstein_limit`, no hypothesis: the lattice with Planck's constant `ħ`, not renormalised, on `N ħ → ∞` points, follows every
-  Gowdy solution of Einstein's vacuum equations as `ħ → 0`, while its points stay in one copy of the table. With the points taken to infinity first, at a fixed `ħ`, it is Root II, open.
+- **The quantum circle of tables follows Einstein's solutions.** `RH.GravityLaw.EinsteinLimit.einstein_limit`, no hypothesis: the lattice with Planck's constant `ħ`, not renormalised, on `N ħ → ∞` points, follows every
+  Gowdy solution of Einstein's vacuum equations as `ħ → 0`, while its points stay in one copy of the table. No converse: it does not know the momentum constraint (`follows_nonzero_flux`). With the points taken to infinity
+  first, at a fixed `ħ`, it is Root II, open.
 - **Also:** abc, Beal and Fermat; the Weil conjectures in every dimension (`RH.WeilDischarge.weilConjectures`); Ramanujan's bound for the supersingular
   networks at every prime level (`RH.FltInputs.ramanujan_every_level`); Ogg's theorem (`RH.OggTheorem.ogg`). The rest: `README.md`, `docs/record/`.
 - **Proved in accepted Lean, named here, not built.** constantterm/gln (`Vendor/Whole/Dec29/{GLnWaves, GLnGalois}/`): Ramanujan's bound and the zeros on
