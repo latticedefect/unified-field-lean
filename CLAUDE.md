@@ -5,35 +5,33 @@ The goal (Tom 2026-12-21): a unified field theory for both number theory and phy
 **Start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md):** the high-level DAG (what rests on what, what is open, which joins are missing), then each subject with its
 main theorems and every folder it lives in.
 
-## Search first: it is here, under another name
-Tom 2026-12-30: "tell every agent to sereach the entire tree and how to serach and make sure things are called dfiferently". Before proposing, building, stating a
-hypothesis, calling anything open or missing, or briefing an agent, every time:
+## Search first: it is the same thing, under another name
+Tom 2026-12-30: "I have a really big issue with agents and session not sreaching the tree, and being really lazy using formal words when most unlocks is recognitzing hey
+that is the same thing". Before proposing, building, stating a hypothesis, calling anything open or missing, or briefing an agent, every time:
 
-1. **Assume it is done and is called something else.** The same statement has a different name in each subject. In this tree:
-
-   | one thing | some of its names |
-   |---|---|
-   | the mass gap | `UniformGap`, `StrictRoot`, `SmallBox`, `cubeDefect`, a condensate; ym_gap's `SliceRatio`, `RatioBaseAt` |
-   | Ramanujan's bound | `RamanujanPetersson`, `Band` (`l ^ 2 ≤ 4 * q`), "no two horizons", "on the line", "no bulk time", `SymPowBorn` |
-   | one blocking step loses nothing | `Purer`, `PurityStep`, ym_gap's `CompressionAt`, Perelman's W, `fluxFrac` not falling |
-   | the waves' zeros | `WaveZerosOnLine`, `WavePrimeSum` (square-root cancellation over primes) |
-   | `X² − λX + q` | Frobenius roots, the sides of an Euler factor, a Kerr hole's horizons, `ihPow`, `dk`, Lucas sequences, Fricke's matrix |
-
-2. **Write it in every form, then search every form at once, over everything on disk:**
-   - its formula as Lean writes it (`n 0 * n 5 + n 1 * n 4 + n 2 * n 3`), and rearranged;
-   - its types (`Fin 6 → ZMod 2`, acted on by `Equiv.Perm (Fin 4)`);
-   - its key numbers (`196560`, `240`, `65520`; counts like `64`, `28`, `35`);
-   - its names in number theory, in gravity, in gauge theory and in lattices, and its author's name;
-   - its older names, in `.lake/ym_gap`, in `intake/` and in the thesis.
-
-   `sh scripts/search_tree.sh 'form 1' 'form 2' 'form 3'` takes about 4 seconds and prints every folder with a match, Lean and notes, nothing cut off. Never
-   pipe it into `head`. By meaning, with the Lean tools: `lean_tree_search` (any text, every folder) and `lean_local_search` (part of a name, every folder).
-3. **Open every hit and read what it states:** `rg --no-ignore -n -i -e 'form' <folder>`, then the file.
-4. **Use what is proved there by its name and wire it.** Never prove it again. The new work is the join.
-5. **Nothing found means search again under other names.** Say "not searched yet", never "not there". A few folders searched by one word is no search. When Tom says
-   it is there, it is there (2026-12-29: "IT WON'T BE CALLED THAT", "that's all I fucking do is tell you.. we have that, search").
-6. **Every agent brief opens with this rule, word for word,** with the command, and lists the hits found so far with their files and statements. The agent sends back
-   its own table of hits before it writes any Lean.
+1. **Say what it does, in one plain sentence, with no formal name in it.** Then write its formula. The formal name is how you miss it: Ramanujan's bound is here as "no two
+   horizons", "past extremal", "the sky turns", "no bound magnon" and "pays heat", and each is a theorem.
+2. **Ask which shape it is.** [docs/SEARCH_VOCABULARY.md](docs/SEARCH_VOCABULARY.md) opens with the ten shapes that nearly everything here turns out to be: two numbers with a fixed product, a swap,
+   a step that leaves one state alone, a sum over neighbours, a doubling, a count with an error, changes that add to zero, a sum over states, two turns that do not commute, a sign.
+3. **Search every form at once, over everything on disk.** The vocabulary has the names of each idea in every subject, and the command knows them:
+   `sh scripts/search_tree.sh @gap @running 'its formula as Lean writes it' 'its types' '196560'`
+   (`sh scripts/search_tree.sh @` lists the ideas.) About 4 seconds, everything on disk, Lean and notes; type your forms as they stand, with nothing escaped. By meaning, with the Lean tools:
+   `lean_tree_search` and `lean_local_search`. Older names are in `.lake/ym_gap`, `intake/` and the thesis.
+4. **Open the hits and read what they state,** from the top: the folders where the most different forms meet come first. Open every hit of your own formula, types and numbers.
+   `rg --no-ignore -n -i -e 'form' <folder>`, then the file. A matching name is not a match, and a different name is not a difference: compare the
+   formulas.
+5. **Write the "same as" list before any new work,** in your answer, in every agent's report, and in the header of a new Lean file:
+   ```
+   In plain words:  what it does, one sentence
+   Shape:           which of the ten
+   Searched:        the ideas and forms used
+   Same as:         file:line, its name, what it states, and how it matches this one (or: opened these files, none is the same, because ...)
+   ```
+   "Nothing found" with no list of opened files is not an answer. Send it back.
+6. **Use what is there by its name and wire it.** Never prove it again. The new work is the join, and the join is the result: say it in plain words, "this is that".
+7. **Nothing the same means search again under other names.** Say "not searched yet", never "not there". When Tom says it is there, it is there (2026-12-29: "IT WON'T BE CALLED THAT",
+   "that's all I fucking do is tell you.. we have that, search"). A new name found for an old thing goes into the vocabulary the same day.
+8. **Every agent brief opens with this section, word for word,** and with the "same as" list so far.
 
 **One tree.** Everything on disk in this folder is the tree (Tom 2026-12-24: "everything you see is the tree", "ALL OF IT IS IN THE TREE"): `Theorems/`, `Solutions/`,
 `Definitions/`, `Vendor/`, `Ports/`, `intake/`, `.lake/ym_gap`, `.lake/alpoge_dl`, `.lake/flt_fetch`, `docs/`, `paper/`, `compute/`, the Sage, the Python and the notes.
