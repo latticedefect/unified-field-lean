@@ -16255,3 +16255,15 @@ Tom: "Package the 15 fields. State the picture minus the phases as one theorem, 
 **What it teaches.** On the rank-16 shtuka, Lehmer is not a hypothesis on the object but on one property of it, the arithmetic independence of `Δ`'s angles. Everything about the walk, its gap, `Δ`'s position on the spin circle and the zeros stands without it.
 
 **Triviality.** A repackaging of `shtuka_picture_of`'s fields; nothing new is estimated.
+
+## 611. Rank 32 on gln: Deligne's representation of `E₄Δ`, and every eigen-system a rank-32 genus's theta series sees, 2026-12-31
+
+Tom: "okay unless this unlocks something massive go to bed or do 32". Lean: `Vendor/Whole/Dec30/TreeStitch/Rank32Gln.lean` (`RH.TreeStitch.Rank32Gln`, 8 theorems, `#print axioms` standard, no `sorry`, built under `scripts/memguard.sh`).
+
+**What was there.** `RH.Rank32Node` (Dec27): every eigen-system a rank-32 genus's theta series sees satisfies the Frobenius equation, on the genus's own conditions and one arithmetic input, `RepAt ℓ (Fin 2) a16`, Deligne's representation of `E₄Δ`; the rank-16 analogue `DeligneDelta` came from constantterm/gln (`RH.GLnGalois.deligneDelta_of_gln`). `RH.SixteenEuler.isHecke_six`: `E₄Δ`'s full Hecke relation from `dim S₁₆ = 1`.
+
+**What is here.** **`heckeT_f16`**, **`isEigenform_f16`**: `T_p(E₄Δ) = a₁₆(p)E₄Δ` as functions, so `E₄Δ` is gln's eigenform of kind `.hol 15`, no hypothesis. **`polynomial_coeff_one16`**, **`repAt_a16_of_compatible`**, **`repAt_a16_of_gln`**: the representation at every `ℓ` on gln's two statements, word for word as for `Δ` at weight 12. **`sym_rep_of_gln`**, **`rank32_visible_holonomy_of_gln`**, **`globalHolonomy_rank32_of_gln`**: the node with the input supplied.
+
+**What it teaches.** The arithmetic that theta sees at rank 32 is gln's, as at rank 16; what is left is the Siegel side, the eigen-systems no theta series of degree one sees.
+
+**Triviality.** A transcription of the weight-12 proof at weight 16, and a composition.

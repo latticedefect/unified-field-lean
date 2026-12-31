@@ -53,6 +53,13 @@ automorphic theory of `GL₂` that gln carries. Its geometric side, the walk bet
 eigenvalue: the Ikeda lift of `Δ`, read on lattices. The one input left, Lehmer, is the statement that the walk's cusp
 count never lands on the centre of its window.
 
+**Rank 32.** The genus has too many classes to list, so the tree reads any genus of rank 32 through its theta series
+(`RH.Rank32Node`): theta sees two systems, the photon and `Sym² Δ₁₅ ⊕ [29]`, and the second needs Deligne's representation of
+`E₄Δ`, the cusp form of weight 16. constantterm/gln gives it as it gives `Δ`'s: `E₄Δ` is their eigenform of weight 16, from the
+Hecke relation of the one-dimensional weights (`RH.TreeStitch.Rank32Gln.isEigenform_f16`, `repAt_a16_of_gln`). So every system
+theta sees satisfies the Frobenius equation, for any genus with its own conditions (balanced counts, Eichler's relation in degree
+one, theta in `M₁₆`), and what is left at rank 32 is the Siegel side (`globalHolonomy_rank32_of_gln`).
+
 *Not here:* Chenevier–Lannes's and Ikeda's proofs in Lean (named and cited, as Lindenstrauss is for Root I); Lehmer on the
 three classes; the object at every rank at once (the table used at rank `8k` is not a genus,
 `RH.ThetaEveryRank.photonGenus_not_genus`).

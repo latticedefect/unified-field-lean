@@ -8721,3 +8721,15 @@ is the Ikeda lift of `Δ` read on lattices; and what is left is one sentence abo
 
 **Next.** Lehmer on the three classes; Chenevier–Lannes and Ikeda in Lean; the AxiomWeil rebuild, which adds a second proof of Deligne's bound for `τ`, by
 Weil II, built in the tree. Page: `shtuka.html#rank16-s`.
+
+### 10.532 The 31st: rank 32 on gln
+
+Tom: "okay unless this unlocks something massive go to bed or do 32". Join 611. The rank-32 node of 27 December reads any genus of rank 32 through its
+theta series; theta sees two systems of eigenvalues, the photon and `Sym² Δ₁₅ ⊕ [29]`, and the second needed Deligne's representation of `E₄Δ`, the
+cusp form of weight 16, as a named input. constantterm/gln gives it as it gives `Δ`'s: `E₄Δ` is their eigenform of weight 16, from the Hecke relation
+of the one-dimensional weights (`RH.TreeStitch.Rank32Gln.isEigenform_f16`, `repAt_a16_of_gln`). So every system theta sees satisfies the Frobenius
+equation, for any genus with its own conditions, and `GlobalHolonomy` at rank 32 waits only on the Siegel side (`globalHolonomy_rank32_of_gln`).
+
+**What it teaches.** From rank 16 to rank 32 the arithmetic that theta sees is gln's in both cases; what changes is the geometry. At rank 16 the two
+grids could be counted, and Chenevier and Lannes did; at rank 32 there are too many grids, and what is left is the part of the spectrum that only
+Siegel forms of higher degree see.
