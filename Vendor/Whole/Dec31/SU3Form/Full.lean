@@ -29,15 +29,18 @@ open RH.GLnGalois.GeneralLinearForms.MainStatements₂.Group (Normalised IsFrobe
 open StatementsV3 (SUN sunHaar)
 open RH.TransferOperator (plaq)
 
-variable {L : Langlands} {ε : E →+* Qbar}
+variable {L : Langlands}
 
 /-! ## 1. Frobenius elements -/
 
-theorem roots_single (π : CuspidalRep E) (v : Pl E) : Isobaric.roots {π} v = π.roots v := by simp [Isobaric.roots]
+section
+variable {K : Type} [Field K] [NumberField K] {ε : K →+* Qbar}
 
-theorem satake_self {π : CuspidalRep E} {v : Pl E} (h : π.conductor v = 0) : Satake {π} v (π.roots v) := ⟨by simp [Isobaric.conductor, h], roots_single π v⟩
+theorem roots_single (π : CuspidalRep K) (v : Pl K) : Isobaric.roots {π} v = π.roots v := by simp [Isobaric.roots]
 
-theorem trace_frobenius (hR : ∀ ε : E →+* Qbar, ReciprocityClauses L E ε) {π : CuspidalRep E} {d : ℕ} {ρ : UnitaryRep (L.sub ε) d} (hP : L.IsParameter ε {π} ρ) {v : Pl E} (hv : π.conductor v = 0) {z : L.sub ε} (hz : IsFrobenius L ε v z) :
+theorem satake_self {π : CuspidalRep K} {v : Pl K} (h : π.conductor v = 0) : Satake {π} v (π.roots v) := ⟨by simp [Isobaric.conductor, h], roots_single π v⟩
+
+theorem trace_frobenius (hR : ∀ ε : K →+* Qbar, ReciprocityClauses L K ε) {π : CuspidalRep K} {d : ℕ} {ρ : UnitaryRep (L.sub ε) d} (hP : L.IsParameter ε {π} ρ) {v : Pl K} (hv : π.conductor v = 0) {z : L.sub ε} (hz : IsFrobenius L ε v z) :
     (ρ z).val.trace = (π.roots v).sum := by
   obtain ⟨p, hp, x, g, hpl, hd, hx⟩ := hz
   have h := ((hR _).satake p v {π} hpl (π.roots v)).1 (satake_self hv) g 1 (hx ▸ conj_mem_sub z.2 x) hd
@@ -56,8 +59,8 @@ theorem eq_one_of_trace {d : ℕ} {U : ComplexUnitaryGroup₂ d} (h : U.val.trac
     simp
   exact Subtype.ext (sub_eq_zero.1 (Matrix.trace_conjTranspose_mul_self_eq_zero_iff.1 h2))
 
-/-- Level one: the representation is unramified away from `√−7`. -/
-theorem unramified (hR : ∀ ε : E →+* Qbar, ReciprocityClauses L E ε) {π : CuspidalRep E} {d : ℕ} {ρ : UnitaryRep (L.sub ε) d} (hP : L.IsParameter ε {π} ρ) {v : Pl E} (hv : π.conductor v = 0) : UnramifiedAt ρ v := by
+/-- A representation is unramified where its form has conductor `0`. -/
+theorem unramified (hR : ∀ ε : K →+* Qbar, ReciprocityClauses L K ε) {π : CuspidalRep K} {d : ℕ} {ρ : UnitaryRep (L.sub ε) d} (hP : L.IsParameter ε {π} ρ) {v : Pl K} (hv : π.conductor v = 0) : UnramifiedAt ρ v := by
   intro p _ x g z hpl hd hx
   have h0 := ((hR _).satake p v {π} hpl (π.roots v)).1 (satake_self hv)
   have h1 := h0 g 0 (hx ▸ conj_mem_sub z.2 x) hd
@@ -69,6 +72,10 @@ theorem unramified (hR : ∀ ε : E →+* Qbar, ReciprocityClauses L E ε) {π :
   rw [mul_one, mul_inv_cancel] at h4
   rw [show L.χ ((L.gal x : Qbar →+* Qbar).comp ε) {π} 1 = L.χ ε {π} 1 from h4, hP z, show L.χ ε {π} 1 = (ρ 1).val.trace from hP 1, map_one] at h3
   exact eq_one_of_trace (h3.trans (by show (1 : Matrix _ _ ℂ).trace = _; rw [Matrix.trace_one, Fintype.card_fin]))
+
+end
+
+variable {ε : E →+* Qbar}
 
 /-! ## 2. No quadratic form -/
 

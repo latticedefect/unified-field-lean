@@ -22,7 +22,7 @@ open RH.GLnGalois.GeneralLinearForms.MainStatements₂.Weil2 (IdeleClass atPlace
 open RH.GLnGalois.GeneralLinearForms.MainStatements₂.Group (Normalised IsFrobenius)
 open RH.HeckeEulerStitch OAI.NumberTheory.ExtendedRiemannHypothesis
 
-variable {L : Langlands} {ε : E →+* Qbar}
+variable {K : Type} [Field K] [NumberField K] {L : Langlands} {ε : K →+* Qbar}
 
 theorem one_ext {U V : ComplexUnitaryGroup₂ 1} (h : U.val.trace = V.val.trace) : U = V := by
   refine Subtype.ext (Matrix.ext fun i j => ?_)
@@ -52,7 +52,7 @@ theorem simple_one (η : UnitaryRep (L.sub ε) 1) : Simple fun z => (η z).val :
     rw [h]; exact Nat.one_le_iff_ne_zero.2 fun h0 => hV (Submodule.finrank_eq_zero.1 h0)
 
 /-- The cusp form on `GL₁` of a one-dimensional representation. -/
-theorem exists_cuspidal (hR : ReciprocityClauses L E ε) (η : UnitaryRep (L.sub ε) 1) : ∃ π : CuspidalRep E, π.n = 1 ∧ L.IsParameter ε {π} η := by
+theorem exists_cuspidal (hR : ReciprocityClauses L K ε) (η : UnitaryRep (L.sub ε) 1) : ∃ π : CuspidalRep K, π.n = 1 ∧ L.IsParameter ε {π} η := by
   obtain ⟨P, hP, -⟩ := hR.bijection.automorphic 1 η
   obtain ⟨π, rfl⟩ := Multiset.card_eq_one.1 ((hR.bijection.cuspidal P 1 η hP).2 (simple_one η))
   obtain ⟨ρ', h'⟩ := hR.bijection.parameter {π}
@@ -63,16 +63,16 @@ theorem exists_cuspidal (hR : ReciprocityClauses L E ε) (η : UnitaryRep (L.sub
     show (1 : Matrix _ _ ℂ).trace = _
     rw [Matrix.trace_one, Fintype.card_fin]
   rw [h2] at h1
-  have h3 : Isobaric.rank ({π} : Isobaric E) = π.n := by simp [Isobaric.rank]
+  have h3 : Isobaric.rank ({π} : Isobaric K) = π.n := by simp [Isobaric.rank]
   rw [h3] at h1
   exact_mod_cast h1
 
 /-- A character of the idèle classes with values of finite order is a Hecke character. -/
-def toHecke (χ : IdeleClass E →ₜ* Circle) {m : ℕ} (hm : 0 < m) (h : ∀ c, (χ c : ℂ) ^ m = 1) : HeckeCharacter E where
+def toHecke (χ : IdeleClass K →ₜ* Circle) {m : ℕ} (hm : 0 < m) (h : ∀ c, (χ c : ℂ) ^ m = 1) : HeckeCharacter K where
   character := ⟨(Circle.coeHom.comp χ.toMonoidHom).comp (QuotientGroup.mk' _), (show Continuous ((↑) : Circle → ℂ) by fun_prop).comp (χ.continuous.comp continuous_quotient_mk')⟩
   principal x := by
     show ((χ (QuotientGroup.mk _) : Circle) : ℂ) = 1
-    have e : (QuotientGroup.mk (Units.map (algebraMap E (AdeleRing (𝓞 E) E)).toMonoidHom x) : IdeleClass E) = 1 := (QuotientGroup.eq_one_iff _).2 (MonoidHom.mem_range.2 ⟨x, rfl⟩)
+    have e : (QuotientGroup.mk (Units.map (algebraMap K (AdeleRing (𝓞 K) K)).toMonoidHom x) : IdeleClass K) = 1 := (QuotientGroup.eq_one_iff _).2 (MonoidHom.mem_range.2 ⟨x, rfl⟩)
     exact (congrArg (fun c => (χ c : ℂ)) e).trans (by rw [map_one, Circle.coe_one])
   finite_order := ⟨m, hm, fun x => h _⟩
 
@@ -98,7 +98,7 @@ theorem degree_div {K : Type} [Field K] [NumberField K] {p : ℕ} [Fact p.Prime]
   rw [e, zpow_sub₀ hp, h, mul_comm (j : ℤ), _root_.zpow_mul, zpow_natCast, h1, pow_one, pow_zero, div_self (pow_ne_zero _ hq)]
 
 /-- **At an unramified place a one-dimensional representation has one root, its value on Frobenius.** -/
-theorem satake_one (hR : ∀ ε : E →+* Qbar, ReciprocityClauses L E ε) {η : UnitaryRep (L.sub ε) 1} {π : CuspidalRep E} (hP : L.IsParameter ε {π} η) {v : Pl E} (hu : UnramifiedAt η v) {z₀ : L.sub ε} (hz : IsFrobenius L ε v z₀) :
+theorem satake_one (hR : ∀ ε : K →+* Qbar, ReciprocityClauses L K ε) {η : UnitaryRep (L.sub ε) 1} {π : CuspidalRep K} (hP : L.IsParameter ε {π} η) {v : Pl K} (hu : UnramifiedAt η v) {z₀ : L.sub ε} (hz : IsFrobenius L ε v z₀) :
     Satake {π} v {tr1 η z₀} := by
   obtain ⟨p, hp, x, g₁, hpl, h1, hx⟩ := hz
   refine ((hR _).satake p v {π} hpl _).2 fun g j hg hj => ?_
@@ -126,7 +126,7 @@ theorem satake_one (hR : ∀ ε : E →+* Qbar, ReciprocityClauses L E ε) {η :
   simp [powerSum]
 
 /-- **A one-dimensional representation of `L` over `ℚ(√−7)`, of order prime to `7` and ramified at `√−7` only, is trivial if its square is, or if it is trivial at a prime over `2`.** -/
-theorem oneDim_trivial (hC : CharacterClauses L) (hR : ∀ ε : E →+* Qbar, ReciprocityClauses L E ε) (η : UnitaryRep (L.sub ε) 1) {m : ℕ} (hm0 : 0 < m) (hm : m.Coprime 7) (hη : ∀ z, tr1 η z ^ m = 1) (hu : ∀ v ≠ lam, UnramifiedAt η v)
+theorem oneDim_trivial {ε : E →+* Qbar} (hC : CharacterClauses L) (hR : ∀ ε : E →+* Qbar, ReciprocityClauses L E ε) (η : UnitaryRep (L.sub ε) 1) {m : ℕ} (hm0 : 0 < m) (hm : m.Coprime 7) (hη : ∀ z, tr1 η z ^ m = 1) (hu : ∀ v ≠ lam, UnramifiedAt η v)
     (h : m = 2 ∨ ∃ v : Pl E, (2 : 𝓞 E) ∈ v.asIdeal ∧ ∀ z, IsFrobenius L ε v z → tr1 η z = 1) (z : L.sub ε) : η z = 1 := by
   obtain ⟨π, h1, hP⟩ := exists_cuspidal (hR ε) η
   obtain ⟨χ, hχ⟩ := hC.characters E π h1

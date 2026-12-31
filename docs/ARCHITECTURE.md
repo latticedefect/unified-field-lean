@@ -101,7 +101,7 @@ flowchart TB
 |---|---|---|---|
 | The Fermat tree | networks of curves | `RH.FltInputs.ramanujan_every_level` |  |
 | `GL_n` | the billiard's waves | `RH.GLnWaves.ramanujan_of_gln` | proved in accepted Lean, not built here; the zeros, `waveZerosOnLine_of_gln` |
-| `GL_n`, reciprocity | the lattice theory in two dimensions | `RH.GLnGalois.waves_area_law` | the same; the waves pairwise `Apart`: several waves are independent plaquettes |
+| `GL_n`, reciprocity | the lattice theory in two dimensions | `RH.DistinctWaves.distinct_waves_area_law`, `area_law_from_the_billiard` | the same, for any waves no two of which are multiples of each other: they are independent plaquettes |
 | `GL_3` | the `SU(3)` plaquette | `RH.SU3Form.loeffler_wilson` | the same, and Loeffler's published form |
 | RH, ERH | the billiard's waves | `RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire` | the symmetric square of every wave is entire |
 | RH | the modular surface | `RH.WaveSystem.surface_spectrum_vertical` | every tone dies at one rate; that the tones are the zeros, `surface_isEigen_iff_zeta`, needs no RH |
@@ -295,6 +295,8 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 | Deligne's bound for every eigenform, from constantterm/gln | `RH.GLnGalois.deligneBound_of_gln` |
 | Langlands reciprocity for `GL_n`, every rank and number field, on constantterm/gln | `RH.GLnGalois.reciprocity` |
 | every symmetric power of an elliptic curve is automorphic, over every number field, on the same | `RH.GLnGalois.curve_symPow_automorphic` |
+| two different waves have different `\|a_p\|` at infinitely many primes, so different waves are independent plaquettes, on the same | `RH.DistinctWaves.apart_of_not_proportional`, `distinct_waves_independent` |
+| a character of `ℚ` of finite order, ramified nowhere, is trivial | `RH.DistinctWaves.rat_trivial` |
 | Loeffler's form over `ℚ(√−7)` has the whole of `SU(3)`, on the same and on his published form | `RH.SU3Form.loeffler_image` |
 | the integers as a flow: closed orbits the primes, eigenvalues the tones of the modular surface | `RH.MeetIntegers.orbits_and_tones` |
 | the length where two pieces of the integers cross is OpenAI's Euler characteristic, polarised | `RH.MeetIntegers.meetLen_eq_polar_unconditional` |
@@ -306,7 +308,7 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 - *Hodge classes.* Dec27: `CMTorus`
 - *the Weil conjectures and `τ`.* Dec27: `WeilCurves` · Dec28: `FrobeniusCount`, `OneFrobenius`, `PhaseJoin`, `TauSheaf`, `WeilDischarge`, `WeilRoots` · Dec29: `KleinCount`, `RamanujanTau`, `Sym10Weil`, `SymPower`, `TauWeilII`, `WeilFamily`, `WeilHodge`, `WeilModel`, `WeilRH`, `WeilShtuka`, `WeilSums`
 - *synthetic cohomology and Hilbert–Pólya.* Dec27: `SyntheticRR`
-- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`, `GLnLanglands`, `GLnHasseWeil`, `SU3Form`, `MeetIntegers`
+- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`, `GLnLanglands`, `GLnHasseWeil`, `SU3Form`, `MeetIntegers`, `DistinctWaves`
 
 ### The step and the shtuka over ℚ
 

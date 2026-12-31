@@ -555,8 +555,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @gln: Langlands reciprocity for GL(n); cuspidal automorphic representations; Harris–Taylor
 - plain: every wave has a Galois group behind it, in every dimension
-- names: `GLnGalois` `GLnWaves` `GLnPolarized` `GLnSatoTate` `wilson_of_law` `GLnRoots` `unitary_root` `PointsFlow` `GLnLanglands` `reciprocity` `Functoriality` `waves_lift` `waves_independent` `waves_area_law` `curve_symPow_automorphic` `LanglandsGroup` `EigenformRepresentation` `RepresentationRamanujan` `MaassCoefficients` `constantterm` `Harris.Taylor` `principal_of_wave`
-- where: Dec29/GLnGalois, Dec29/GLnWaves, Dec27/GLnPolarized, Dec31/GLnSatoTate, Dec31/GLnRoots, Dec31/GLnLanglands, Dec31/GLnHasseWeil
+- names: `GLnGalois` `GLnWaves` `GLnPolarized` `GLnSatoTate` `wilson_of_law` `GLnRoots` `unitary_root` `PointsFlow` `GLnLanglands` `reciprocity` `Functoriality` `waves_lift` `waves_independent` `waves_area_law` `DistinctWaves` `apart_of_not_proportional` `area_law_from_the_billiard` `chi_congr` `rat_trivial` `exists_sign` `curve_symPow_automorphic` `LanglandsGroup` `EigenformRepresentation` `RepresentationRamanujan` `MaassCoefficients` `constantterm` `Harris.Taylor` `principal_of_wave`
+- where: Dec29/GLnGalois, Dec29/GLnWaves, Dec27/GLnPolarized, Dec31/GLnSatoTate, Dec31/GLnRoots, Dec31/GLnLanglands, Dec31/GLnHasseWeil, Dec31/DistinctWaves
 
 ### @klein: Klein quartic; Picard modular surface; U(3) forms
 - plain: the 168-fold curve, which is one elliptic curve three times over

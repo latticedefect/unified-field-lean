@@ -17166,3 +17166,19 @@ Tom, 2026-12-31: "do the dirchlet charcter version please".
 **What it teaches.** The neutral primon gas needs one counterterm right of the line (join 646); a gas whose species carry the charges `χ(p)` of a nontrivial character needs none: the charges are equidistributed over the residue classes, the densities cancel, and the bare Euler product converges to `L(s, χ)`. Classical as mathematics (it follows from GRH); new in Lean, and the record's `PrimeSeriesRight` is closed.
 
 **Not here.** Deep RH on the line (`DeepRHChar`), beyond GRH.
+
+## 653. Different waves are independent plaquettes: the condition `Apart` is proved, 2026-12-31
+
+Tom, 2026-12-31: "Start the waves".
+
+**Lean.** `Vendor/Whole/Dec31/DistinctWaves/{Sign, Rational, Group, Waves}.lean`, standard axioms. Hypotheses: constantterm/gln's accepted statements only (`LanglandsLine`, `Functoriality`, `EigenformRepresentation`, `RepresentationRamanujan`). `LanglandsLine` is `LanglandsTate` (§637) with one more clause for the same group `L`, `LineClause`, copied by script (`Challenge.lean`, 21093 and 21178).
+
+**Used by name.** `RH.GravityLaw.WaveRamanujan.multiplicityOne` through `exists_lam_ne_full` and `exists_lam_ne_basis` (Dec24); `satoTate_of_gln`; `wave_cuspidal`, `waves_area_law` (§633); `oneDim_trivial`'s lemmas (§637), now for every number field.
+
+**The statement.** `apart_of_not_proportional`: two waves that are not multiples of each other have different `|a_p|` at infinitely many primes. So `distinct_waves_independent`, `distinct_waves_wilson`, `distinct_waves_area_law` have no condition but that, and `area_law_from_the_billiard` gives one sequence of waves for every area, coupling and spin. With no hypothesis: `exists_sign` (two `SL₂` traces with the same square differ by a character of order two, given that finitely many translates of the zeros do not cover the group) and `rat_trivial` (a character of `ℚ` of finite order, ramified nowhere, is `1`).
+
+**What it teaches.** The independence of the plaquettes is the statement that `ℚ` has no unramified character. It is the step that excluded the monomial group for `SU(3)` (§637), with `ℚ` in place of `ℚ(√−7)`. Strong multiplicity one for `GL_n` was already in constantterm/gln's base change at `E = K` (`chi_congr`).
+
+**Triviality.** Known on paper (Ramakrishnan's multiplicity one for `SL(2)`); the proof here goes through their group instead of `L`-functions.
+
+**Not here.** Four dimensions: a prime gives each wave a conjugacy class, not a matrix. Nothing moves the gap.

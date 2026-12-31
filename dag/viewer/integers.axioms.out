@@ -1,3 +1,6 @@
+-- module Vendor/Whole/Dec31/DistinctWaves/Rational.lean d3742fd69c6a5d2e
+-- module Vendor/Whole/Dec31/DistinctWaves/Sign.lean 7348f4d5e3891b61
+-- module Vendor/Whole/Dec31/DistinctWaves/Waves.lean 4a13fb14dccc523b
 -- module Vendor/Whole/Dec31/GLnLanglands/Curves.lean f7a20b41148b6074
 -- module Vendor/Whole/Dec31/GLnLanglands/Plaquettes.lean 823fa53fe6e6bd0a
 -- module Vendor/Whole/Dec31/GLnLanglands/Reciprocity.lean 1b1508eb749b7efa
@@ -6,8 +9,8 @@
 -- module Vendor/Whole/Dec31/MeetIntegers/Orbits.lean ce423411e5114cc7
 -- module Vendor/Whole/Dec31/MeetIntegers/PrimeMeasure.lean 69f057bfd63f1b84
 -- module Vendor/Whole/Dec31/SU3Form/Character.lean 9a3de7846252e8cd
--- module Vendor/Whole/Dec31/SU3Form/Full.lean b7a80350c41cbfe7
--- module Vendor/Whole/Dec31/SU3Form/Monomial.lean 419b21e68c4528d3
+-- module Vendor/Whole/Dec31/SU3Form/Full.lean 6097d50aa4dad675
+-- module Vendor/Whole/Dec31/SU3Form/Monomial.lean 70b089b53c73b24e
 'RH.MeetIntegers.OrbitSystem.orbit_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.OrbitSystem.orbit_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MeetIntegers.orbits_and_tones' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -36,5 +39,10 @@
 'RH.GLnGalois.waves_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GLnGalois.waves_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GLnGalois.waves_area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DistinctWaves.exists_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DistinctWaves.rat_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DistinctWaves.apart_of_not_proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DistinctWaves.distinct_waves_area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DistinctWaves.area_law_from_the_billiard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GLnGalois.curve_symPow_automorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 25671 MB, largest Lean process 10331 MB, 9 s compiling, done
+memguard: lowest available 24299 MB, largest Lean process 10488 MB, 12 s compiling, done

@@ -102,10 +102,19 @@ One clause taken from constantterm/gln, `SpectralClauses.named`, is adapted and 
 
 ## Several waves are a sheet of plaquettes
 
-**In words.** One wave of the billiard gives each prime an element of `SU(2)`: one plaquette. Take several waves. If no two of them have the same `|a_p|` at almost every prime, their plaquettes are independent, and each prime is one configuration of the whole sheet.
+**In words.** One wave of the billiard gives each prime an element of `SU(2)`: one plaquette. Take several different waves. Their plaquettes are independent, and each prime is one configuration of the whole sheet.
 
 **Proved** (`Vendor/Whole/Dec31/GLnLanglands/`), on the same theorems: `waves_independent`, `waves_wilson`; and **`waves_area_law`**: the spin-`k/2` Wilson loop round `n + 1` plaquettes, `W_k(β)^{n+1}`, is the average over the primes of `∏ χ_k(θ_i(p))/(k + 1)` over `n + 1` waves. The area is the number of waves. On the way,
 with no hypothesis: a bounded function with a natural mean over the primes has the same mean weighted by `p^{−σ}`, `σ → 1⁺` (`dirichlet_of_mean`).
+
+**Different waves are independent** (`Vendor/Whole/Dec31/DistinctWaves/`). constantterm/gln's law asks that `|a_p|` differ at infinitely many primes for any two of the waves. That is now a theorem for any two waves that are not multiples of each other (`apart_of_not_proportional`):
+
+1. If `|a_p| = |b_p|` at almost every prime, the traces of the two representations have the same square everywhere, not only at the primes (`sq_lift`, `chi_congr`).
+2. So they differ by a sign, and the sign is a character (`exists_sign`, no hypothesis).
+3. The waves are ramified nowhere, so neither is the sign; and `ℚ` has no such character but the trivial one (`rat_trivial`, no hypothesis).
+4. So `a_p = b_p` at every prime, and the two waves are one, by the tree's multiplicity one.
+
+It is the argument that gave `SU(3)`: arithmetic leaves no room for a character. **`area_law_from_the_billiard`**: one sequence of waves gives the area law for every area, at every coupling and every spin.
 
 It is the lattice theory in two dimensions. In four the plaquettes are tied together round every cube, and a prime gives a conjugacy class for each wave, not a matrix; the gap does not move.
 
@@ -117,6 +126,5 @@ with the Frobenius data of an elliptic curve is automorphic, over every number f
 ## What is open
 
 - A map from constantterm/gln's integers to the tree's surface or its lattices. What is proved is that lengths, Euler characteristics and degrees agree.
-- That two given waves are apart, in the sense above.
 - A form with group `SU(N)`, `N ≥ 4`.
 - Four dimensions: nothing here is about the gap at weak coupling.

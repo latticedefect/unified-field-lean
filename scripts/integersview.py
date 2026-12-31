@@ -20,6 +20,8 @@ CITED = [(M + 'Orbits', ['orbit_product', 'orbit_exp', 'orbits_and_tones']),
          (S + 'Full', ['not_quadratic', 'loeffler_cube', 'loeffler_image', 'loeffler_equidistributed', 'loeffler_wilson', 'loeffler_energy']),
          (L + 'Reciprocity', ['reciprocity', 'waves_lift']),
          (L + 'Plaquettes', ['waves_independent', 'waves_wilson', 'waves_area_law']),
+         ('Dec31/DistinctWaves/Sign', ['exists_sign']), ('Dec31/DistinctWaves/Rational', ['rat_trivial']),
+         ('Dec31/DistinctWaves/Waves', ['apart_of_not_proportional', 'distinct_waves_area_law', 'area_law_from_the_billiard']),
          (L + 'Curves', ['curve_symPow_automorphic'])]
 
 BODY = N.STORY + r'''
@@ -80,7 +82,8 @@ BODY = N.STORY + r'''
 <section id="sheet-s">
   <h2>Several waves are a sheet</h2>
   <div class="story">
-  <p>One wave of the billiard gives each prime an element of SU(2): one plaquette. Several waves, no two with the same <span class="mono">|a_p|</span> at almost every prime, give independent plaquettes, and a prime is a configuration of the whole sheet ({{waves_independent}}). The Wilson loop round <span class="mono">n</span> of them is then the average over the primes of a product over <span class="mono">n</span> waves, and it falls by the same factor each time: the area law, with the area counted in waves ({{waves_area_law}}).</p>
+  <p>One wave of the billiard gives each prime an element of SU(2): one plaquette. Several different waves give independent plaquettes, and a prime is a configuration of the whole sheet ({{waves_independent}}). The Wilson loop round <span class="mono">n</span> of them is then the average over the primes of a product over <span class="mono">n</span> waves, and it falls by the same factor each time: the area law, with the area counted in waves ({{distinct_waves_area_law}}). One sequence of waves of the billiard does it for every area ({{area_law_from_the_billiard}}).</p>
+  <p>Why are different waves independent? Suppose two of them had the same <span class="mono">|a_p|</span> at almost every prime. Then they would differ by a sign at each prime, and the signs would fit together into a character ({{exists_sign}}), disturbed at no prime, because the waves are not. The rationals have no such character but the trivial one ({{rat_trivial}}). So the two waves would be the same ({{apart_of_not_proportional}}).</p>
   </div>
   <div class="fig"><div class="controls"><label>coupling β <input type="range" id="sb" min="0.1" max="4" step="0.1" value="1"></label></div><div class="chart"><div id="area"></div></div><div class="card"><div class="kv" id="areaf"></div></div></div>
   <div class="story"><p>This is the lattice theory in two dimensions. In four, plaquettes are tied together round every cube, and a prime gives each wave a conjugacy class and not a matrix. That is where this stops.</p></div>
@@ -90,7 +93,6 @@ BODY = N.STORY + r'''
   <h2>What is missing</h2>
   <ul class="open">
     <li><b>A map</b> from their integers to this surface or to the shtuka’s lattices. Lengths, Euler characteristics and degrees agree; the spaces are not identified.</li>
-    <li><b>That two given waves are apart.</b> It is a condition on the waves here.</li>
     <li><b>A form with group SU(N)</b> for N ≥ 4.</li>
     <li><b>Four dimensions.</b> Nothing on this page bears on the gap at weak coupling.</li>
   </ul>
