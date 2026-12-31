@@ -34,6 +34,7 @@ and [Built on](README.md#built-on). The project's own theorems and the joins bet
 **[The notebook](https://latticedefect.github.io/unified-field-lean/notebook.html) is the running record**: every pass over the tree, section by section, beside the Lean statements it quotes, with live figures.
 Start at [the picture on one page](https://latticedefect.github.io/unified-field-lean/notebook.html#s1), [what we claim this implies](https://latticedefect.github.io/unified-field-lean/notebook.html#claims) or [what is open](https://latticedefect.github.io/unified-field-lean/notebook.html#open), or at one of its sections:
 
+- [10.531](https://latticedefect.github.io/unified-field-lean/notebook.html#s10-531): the tree stitched, and the shtuka of rank 16 waits on Lehmer alone
 - [10.335](https://latticedefect.github.io/unified-field-lean/notebook.html#s10-335): every view of every shell of E₈ is round plus Ramanujan’s `τ`
 - [10.347](https://latticedefect.github.io/unified-field-lean/notebook.html#s10-347): `τ`’s tower over every finite field
 - [10.351](https://latticedefect.github.io/unified-field-lean/notebook.html#s10-351): the centre duality of SU(2)
@@ -47,7 +48,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
 | [**The quarks of chapter 7**](https://latticedefect.github.io/unified-field-lean/quarks.html) · [the chapter](https://latticedefect.github.io/unified-field-lean/thesis7.html) | every pair of the chapter on one axis, its share of the Ramanujan bound: the golden form on the one `A₄` of `B₂(167)` inside the bound, the photon outside by `tan²` of the Wick angle, and the top over the Higgs as the exponent pair `pairSum φ (2/3)` just off the line; the Higgs mass of a Frobenius turn is four times the pair's depth | why the top is the Higgs, and charm |
 | [**Einstein's equation on a lattice**](https://latticedefect.github.io/unified-field-lean/latticegravity.html) | Regge's calculus as one sum; the 24 ways as the Frobenius maps at 2; Einstein's weak equation on the star of every norm; what a gravitational wave feels of the lattice | the equation for large curvature on the lattice itself |
 | [**Quantum gravity: Root I and Root II**](https://latticedefect.github.io/unified-field-lean/roots.html) | Root I, gravity at one point of space, 45 clauses with no hypothesis; the continuum of points, the circle of tables at a fixed coupling as a free closed string | Root II's Gowdy half: the circle at a coupling that changes with time |
-| [**The shtuka over ℚ**](https://latticedefect.github.io/unified-field-lean/shtuka.html) | the candidate definition is met, with nothing assumed, at ranks 2, 4 and 8 | one object at every rank; two inputs are left at rank 16 |
+| [**The shtuka over ℚ**](https://latticedefect.github.io/unified-field-lean/shtuka.html) | the candidate definition is met, with nothing assumed, at ranks 2, 4 and 8; at rank 16 every field of the picture, on constantterm/gln and Chenevier and Lannes's published count, with Lehmer entering only the phases of `Δ` | one object at every rank; Lehmer on three residue classes |
 | [**Ramanujan’s τ**](https://latticedefect.github.io/unified-field-lean/tau.html) | Deuring’s count, Eichler–Selberg for `τ(n)` at every `n`, `τ`’s tower over every `𝔽_{pⁿ}`, and Deligne’s bound in two halves that meet at the tower | both halves in one Lean environment |
 | [**Birch and Swinnerton-Dyer**](https://latticedefect.github.io/unified-field-lean/bsd.html) | over ℚ the order of `L(E, s)` at `s = 1` is the rank (OpenAI’s proof, compiled here) | building OpenAI’s proof of the leading coefficient here; other number fields |
 | [**Density functionals**](https://latticedefect.github.io/unified-field-lean/density.html) | the densities at the primes determine a wave, and the rank of a curve is read off them | the size of their truncated product at the centre |
@@ -488,7 +489,7 @@ the two tables of [Where it stands](#where-it-stands).
 | The Yang–Mills gap in the continuum, which the Millennium problem asks for | no zeros of the boxes' partition functions past `β = 11/25` and the rate of the box past it, equivalently one box at large `β`; with ym_gap's door, existence with a mass gap at SU(3) | `RH.ZeroFree.NoZeros`, `RH.ZeroFree.RunBound`, `RH.OneBox.SmallBox` |
 | Root I's waves and its many points | Lindenstrauss's limits (published); the continuum of points is proved (`RH.GravityLaw.FreeString.continuumCore`; the limit is one free field); Ramanujan's bound for the waves and their zeros on the line are proved, in constantterm/gln (below: `RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`) | `RH.GravityLaw.Root.RootIInputs`: `LimitsAreArea` |
 | Quantum gravity on a whole circle, Root II | a statement, repaired twice, not known to be satisfiable | `RH.GravityLaw.Root.RootII`, `RH.GravityLaw.RootIILimit.RootIIRen` |
-| One shtuka over ℚ at every rank | one input at rank 16, `CountCL`, which is the Hecke relation of one Siegel form, the Ikeda lift (`SchottkyEigen`); `DeligneDelta` is proved, in constantterm/gln (below) | `RH.GluedGenus.CountCL`, `RH.GLnGalois.rank16_of_gln`, `RH.EichlerProof.countCL_iff_schottkyEigen` |
+| One shtuka over ℚ at every rank | at rank 16 only Lehmer, `τ(p) ≠ 0` past `3.96 × 10¹⁴` on three residue classes: `CountCL` is Chenevier and Lannes's published Théorème V.2.2, the Ikeda lift of `Δ` read on lattices, and `DeligneDelta` and Deligne's bound are proved in constantterm/gln (below); above rank 24, the classes | `RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published`, `mu16_eq_chenevierLannes`, `RH.GLnGalois.rank16_of_gln`, `RH.EichlerProof.countCL_iff_schottkyEigen` |
 | The value of Mills' constant, `1.3063778838…` | an explicit constant in the square-root error of `θ` | `RH.PrimeErrors.theta_sharp` |
 | The size of the truncated product of the densities at the centre | the deep Riemann hypothesis there | `RH.DensityFabric.DeepRHCentre` |
 | The Collatz conjecture | both halves: no other cycle, no divergent orbit | `RH.Collatz.CollatzConjecture` |
@@ -574,7 +575,7 @@ whose continuum correlations reconstruct to a Wightman theory that is not free (
 | The Yang–Mills gap at weak coupling, and with it the continuum: what the Millennium problem asks for | `RH.OneBox.SmallBox` at large `β` | [page](https://latticedefect.github.io/unified-field-lean/yangmills.html) |
 | Quantum gravity for a whole circle of points: its Gowdy half, the circle at a coupling that changes with time (`rootII_iff`) | `RH.GravityLaw.Root.RootII`, repaired as `RootIIRen` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) |
 | The classical limit of the waves on the modular surface (Lindenstrauss, published); their Ramanujan bound and zeros are proved in constantterm/gln | `LimitsAreArea` | [page](https://latticedefect.github.io/unified-field-lean/hartnoll.html) |
-| One shtuka over ℚ at every rank; at rank 16 one input is left | `CountCL` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html) |
+| One shtuka over ℚ at every rank; at rank 16, Lehmer past `3.96 × 10¹⁴` on three residue classes (`CountCL` is Chenevier and Lannes's published theorem) | `RH.PhaseIndependence.LehmerTau` | [page](https://latticedefect.github.io/unified-field-lean/shtuka.html#rank16-s) |
 | The Collatz conjecture, in both of its halves | `RH.Collatz.CollatzConjecture` | [page](https://latticedefect.github.io/unified-field-lean/collatz.html) |
 
 Most of the project's own theorems have been checked by Lean and by nobody else.
@@ -639,7 +640,7 @@ what we think it means, each kept apart from what is proved under it.
    the zeros on their line are proved in constantterm/gln, which Andrew Sutherland's comparator accepted on 30 December (`RH.GLnWaves.ramanujan_of_gln`,
    `waveZerosOnLine_of_gln`).
 3. **A Hecke object in Wilson's theory.** The walks of the shtuka have their gap from Ramanujan's bound. The step from the walks to the lattice is open.
-4. **The object above rank 8**, as one object over all primes and infinity. At rank 16 one input is left, `CountCL`, the Hecke relation of the Ikeda lift.
+4. **The object above rank 8**, as one object over all primes and infinity. At rank 16 the walk between the two lattices, `CountCL`, is Chenevier and Lannes's published theorem, the Ikeda lift of `Δ` read on lattices; with gln's Deligne bound and representation the whole picture there waits on Lehmer (`RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published`).
 5. **One structure under the two sets of proofs.** OpenAI's and Alpöge's proofs both price tensors. Every cold price of the first gives a price of the
    second (`RH.PictureJoins.toFlat`). The way back is open.
 

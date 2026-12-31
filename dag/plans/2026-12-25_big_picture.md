@@ -8693,3 +8693,28 @@ Join 605. Tom, after the last pass: "I think all of this has been done you are r
 ### 10.530 The 31st: waves on every rung
 
 Join 607. Tom: "can you read what we have before joining waves on very rung". The reading showed that the walk at each prime and the waves of a rung take the same steps and are different waves: the walk acts on forms of one degree, and the waves of `rungLaw` travel. What was missing was one implication, from the condition to the wave (`Law.wave_iff`), and with it the sign-change proof of `waves_part` goes through on every odd rung whose number is not 0 (`rung_waves`), every odd square among them (`waves_without_end`). The reader, checking the numbers, saw that the roots of the rungs 1 and 3 agree in every digit; the reason is `a ↦ 2bc − a` on Cayley's cubic, and it is now a theorem (`first_and_third`).
+
+### 10.531 The 30th and 31st: the tree stitched, and the shtuka of rank 16 waits on Lehmer alone
+
+Joins 573–575, 580–583, 585, 588, 597, 603, 606 (`RH.TreeStitch`, 33 modules, about 517 theorems, standard axioms). Tom: "we have a lot of lean but a lot of
+stuff not connected", "even if they are dishcarged", "we have like 2-3 things of math that are the same thing"; then "if you have a list of everything you
+connceted they may be impactful or close open gas"; then "Check Ikeda, then write".
+
+**What it says.** The shtuka picture of the two rank-16 lattices, `E₈ ⊕ E₈` and `D₁₆⁺`, every one of its sixteen fields, follows from constantterm/gln's
+accepted Lean, Chenevier and Lannes's published Théorème V.2.2, and Lehmer at the primes past `396156469247999` on three residue classes
+(`RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published`). The walk between the two lattices, `CountCL`, had been listed as open. It is Chenevier and Lannes's
+eigenvalue `p⁴(p⁷ − 1)/(p − 1) + p⁷ + τ(p)(p⁴ − 1)/(p − 1)`, proved there from Ikeda's lift of `Δ` and again by triality, and the tree's `μ₁₆(p)` is that
+formula term for term (`mu16_eq_chenevierLannes`). Deligne's bound and `Δ`'s representation come from gln and had never been fed to the sixteen theorems that
+assumed them (`LinksGlnShtuka`). Given `CountCL`, Lehmer at an odd prime says that the walk's cusp count is never the centre of its window (`LinksGlnCounts`).
+
+**How it went.** A sweep of the statement graph for folders that nothing used: 80 December folders at the start, 4 now, and those four are used by files the graph
+had not read or wait on the AxiomWeil rebuild. Copies were tied to their proofs (`supply`) and proved one statement (`same_statement`); 17 of the tree's 22
+`sorry`s turned out to have proofs elsewhere. Then every hypothesis of every join was matched against the theorems that prove it, which found the gln bounds
+unfed, and against the open lists, which found `CountCL` listed open with its published proof cited in the tree's own claims file. The eigenvalue was derived
+from the Arthur parameter `Δ₁₁[4] ⊕ [7] ⊕ [1]` before the paper was read, and the paper's printed formula agrees.
+
+**What it teaches.** At rank 16 the shtuka is a count of grids. Its Galois side is `GL₂`, carried by gln; its geometric side, the walk between the two grids,
+is the Ikeda lift of `Δ` read on lattices; and what is left is one sentence about that walk: its cusp count never lands on the centre of its window.
+
+**Next.** Lehmer on the three classes; Chenevier–Lannes and Ikeda in Lean; the AxiomWeil rebuild, which adds a second proof of Deligne's bound for `τ`, by
+Weil II, built in the tree. Page: `shtuka.html#rank16-s`.
