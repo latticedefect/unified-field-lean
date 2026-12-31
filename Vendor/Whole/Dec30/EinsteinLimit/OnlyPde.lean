@@ -2,14 +2,14 @@ import Vendor.Whole.Dec30.EinsteinLimit.OnlyDefs
 import Vendor.Whole.Dec30.EinsteinLimit.Wave
 
 /-!
-# Two conservation laws are Einstein's field equations
+# Two conservation laws are Einstein's field equations for `P` and `P'`
 
 The motions `z ↦ z + s` and `z ↦ e^s z` of the half plane have the fields `1` and `z`. At every point `w` of the half plane `1` and `w` span the plane over the real numbers. So the conservation laws of the two currents of a map `w` are together the wave map equation, and that is the pair of field equations for `P` and `P'`.
 
 * `path_of_metric`: the points of a periodic metric of class `C²` in one open copy of the table, moved into the table, are a `Path`.
 * `law_of_weak`: a conservation law `∂_t A = e^{−2t} ∂_θ B`, tested with smooth functions of the time and smooth functions on the circle, holds at every point, for `A` and `B` of class `C¹`.
 * `WaveAt`: the wave map equation at one point, for a map of class `C²` near it. `waveAt_of_laws`: it follows from the two laws at the point. `waveAt_smul`: the reflection group of the table keeps it. `field_of_waveAt`: for `P' + i e^{−P}` it is `waveP = 0` and `waveQ = 0`.
-* **`fieldEquations_of_weakLaw`**: a metric whose points follow the two tested laws solves Einstein's field equations.
+* **`fieldEquations_of_weakLaw`**: a metric whose points follow the two tested laws solves Einstein's field equations for `P` and `P'`.
 
 Used by name: `bump`, `bump_nonneg`, `bump_pos_iff`, `Test.D`, `Test.hasDerivAt` (`ManyPoints/FreeFourier.lean`); `io`, `io_eq`, `io_t`, `io_x`, `fderiv_pair`, `dd`, `dd_congr`, `hasDerivAt_line`, `fderiv_of_line` (`Wave.lean`); `partials_height` (`Gowdy/WaveMap.lean`); `W_cases` (`BilliardBound/ReflectionGroup.lean`);
 `IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero` (Mathlib).
@@ -483,7 +483,7 @@ theorem path_of_metric {P P' : Coord 2 → ℝ} {L τ₀ τ₁ σ τ : ℝ} (h0 
     exact contDiffAt_smul g (contDiffAt_gowdyPt (hP _ hm) (hP' _ hm))
   · simp only [gowdyPt, pP, pP']
 
-/-- **Nothing but solutions satisfies the two laws**: if the points of a periodic metric of class `C²`, moved into the table, satisfy the two conservation laws tested with smooth functions, on all closed intervals of times inside `(τ₀, τ₁)`, then `P` and `P'` solve Einstein's field equations there. -/
+/-- **The two laws give the field equations for `P` and `P'`**: if the points of a periodic metric of class `C²`, moved into the table, satisfy the two conservation laws tested with smooth functions, on all closed intervals of times inside `(τ₀, τ₁)`, then `P` and `P'` solve Einstein's field equations there. -/
 theorem fieldEquations_of_weakLaw {P P' : Coord 2 → ℝ} {L τ₀ τ₁ : ℝ} (hL : 0 < L) (hP : ∀ r : Coord 2, r 0 ∈ Ioo τ₀ τ₁ → ContDiffAt ℝ 2 P r) (hP' : ∀ r : Coord 2, r 0 ∈ Ioo τ₀ τ₁ → ContDiffAt ℝ 2 P' r)
     (pP : ∀ t x, P (Gowdy.pt t (x + L)) = P (Gowdy.pt t x)) (pP' : ∀ t x, P' (Gowdy.pt t (x + L)) = P' (Gowdy.pt t x)) {g : W}
     (hin : ∀ t ∈ Icc τ₀ τ₁, ∀ θ, g • gowdyPt P P' (Gowdy.pt t θ) ∈ tile)

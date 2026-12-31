@@ -7,7 +7,7 @@ import Vendor.Whole.Dec30.EinsteinLimit.RateLimit
 * **`everySolution_rate`**: demand (2) on `⌈ħ^(−1/49)⌉` points: every Gowdy solution of Einstein's vacuum equations in the table is followed by unit states of bounded energy, for every wave system, all observables and all evolutions.
 * **`rootIIJoint_rate`**: demands (1) and (2) of `RootIIJoint`, with no hypothesis: `N ħ ≥ ħ^(−1/49)`, and every solution followed.
 
-Its third demand, `OnlySolutions`, that states of bounded energy follow nothing else, is open.
+Its third demand, `OnlySolutions`, that what states of bounded energy follow solves the field equations for `P` and `P'`, is `onlySolutions_rate` in `Only.lean`, and the three together are `rootIIJoint`.
 -/
 
 set_option autoImplicit false

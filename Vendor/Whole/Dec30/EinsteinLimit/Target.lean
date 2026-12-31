@@ -11,9 +11,9 @@ satisfies
 
 1. *enough points*: `N ħ ≥ ħ^(−α)` for some `α > 0`, for small `ħ`;
 2. `EverySolution`: every periodic Gowdy metric that solves Einstein's vacuum equations is followed by unit states of bounded energy, in every smeared field at every time of an interval in which its points stay in one open copy of the table;
-3. `OnlySolutions`: if unit states of bounded energy follow a periodic metric of class `C²` inside the table, then `P` and `P'` solve Einstein's field equations.
+3. `OnlySolutions`: if unit states of bounded energy follow a periodic metric of class `C²` inside the table, then `P` and `P'` solve Einstein's field equations for `P` and `P'`. The equations for `λ`, with the momentum constraint, are not asked.
 
-**It is a proposition, not a theorem.** Proved: `rootIIJoint_rate` (`Demands.lean`), that is (1) with `α = 1/49`, and (2). Open: (3). With the evolution frozen (2) fails (`not_everySolution_frozen`).
+**It is a theorem since 31 December 2026: `rootIIJoint`** (`Only.lean`), with no hypothesis: (1) with `α = 1/49`, (2) `everySolution_rate`, (3) `onlySolutions_rate`. With the evolution frozen (2) and (3) fail (`not_everySolution_frozen`, `frozen_onlySolutions_fails`).
 
 **Why `ħ` runs to `0` with the points** (Tom, 30 December: "e=hv and I wouldn't call it light down there its flip bits", "h / pi is the flip", "its the minimum quantum of action"). At a fixed `ħ`, with the points taken to infinity, only
 flip bits are left. For light the hand is `−ħ` or `+ħ` with nothing between, so the flip `h/π = 2ħ` is the smallest change of action it can make. That is his picture. In the Lean: light has exactly two hands, of helicity `±1`
@@ -60,7 +60,7 @@ def EverySolution : Prop := ∀ (P P' lam : Coord 2 → ℝ) (T0 τ₀ τ₁ : �
   (∀ t x, T0 < t → lam (Gowdy.pt t (x + L)) = lam (Gowdy.pt t x)) →
   IsVacuum (Gowdy.gowdy P P' lam) (Gowdy.base ⁻¹' late T0) → T0 < τ₀ → InTable P P' τ₀ τ₁ → ∃ x, Follows T L f V N x P P' τ₀ τ₁
 
-/-- **Nothing else is followed**: what states of bounded energy follow solves Einstein's field equations. -/
+/-- **What states of bounded energy follow solves Einstein's field equations for `P` and `P'`.** Nothing is said of `λ`: such a metric need not be a vacuum metric (`followed_not_vacuum`). -/
 def OnlySolutions : Prop := ∀ (P P' : Coord 2 → ℝ) (τ₀ τ₁ : ℝ) (x : ∀ ħ, HN (N ħ + 1)),
   (∀ r : Coord 2, r 0 ∈ Ioo τ₀ τ₁ → ContDiffAt ℝ 2 P r) → (∀ r : Coord 2, r 0 ∈ Ioo τ₀ τ₁ → ContDiffAt ℝ 2 P' r) →
   (∀ t x, P (Gowdy.pt t (x + L)) = P (Gowdy.pt t x)) → (∀ t x, P' (Gowdy.pt t (x + L)) = P' (Gowdy.pt t x)) →

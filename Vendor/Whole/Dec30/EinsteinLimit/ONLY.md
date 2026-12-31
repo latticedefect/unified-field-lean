@@ -1,6 +1,8 @@
-# Nothing but solutions is followed: the third demand of `RootIIJoint`, on paper
+# What is followed solves the field equations for `P` and `P'`: the third demand of `RootIIJoint`, on paper
 
-**Statement** (`OnlySolutions`, `Target.lean`). Unit states of bounded energy of the lattices on `N ħ + 1` tables follow, as `ħ → 0`, a periodic metric `(P, P')` of class `C²` whose points stay in one open copy of the table. Then `P` and `P'` solve Einstein's field equations.
+**Statement** (`OnlySolutions`, `Target.lean`). Unit states of bounded energy of the lattices on `N ħ + 1` tables follow, as `ħ → 0`, a periodic metric `(P, P')` of class `C²` whose points stay in one open copy of the table. Then `P` and `P'` solve Einstein's field equations for `P` and `P'` (`onlySolutions_rate`). The equations for `λ`, with the momentum constraint, are not in it: the lattice also follows metrics that no `λ` makes a vacuum metric (`followed_not_vacuum`, `OnlyCheck.lean`).
+
+The number of points is `N ħ = ⌈ħ^(−1/49)⌉`. What is used of it: `N ħ → ∞`, `ħ (N ħ + 1)² → 0` for the errors, and `ħ (N ħ + 1)⁴⁸ → 0` for the bound of the lowest energy. The observables are those of section 2.
 
 Notation: `m = n + 1`, `c₀ = m/(2L)`, `r = ħ c₀` the rate, `ε = e^{−2t}/ħ²`, so `ħ r ε = c₀ e^{−2t}`. `θ_j = j L/m`. `w(t, θ)` the path, moved into the table by one `g ∈ W`. `V = cpl` the sum of the squared distances of neighbours. `y_t` the given states.
 

@@ -44,14 +44,14 @@ The proof of §3 compares with fixed bounds and loses `e^{−C(n+1)²}`. Measure
 * Together the square of the relative error is at most a constant times `ħ m³⁶ m¹² = ħ m⁴⁸` (`relE_poly`), so `ħ m⁴⁸ → 0` is enough: `m = ħ^(−1/49)`. The power is what the estimates give and has no meaning.
 
 ## 6. The target and what is open in it (`Target.lean`, `Demands.lean`)
-`RootIIJoint`: (1) `N ħ ≥ ħ^(−α)`; (2) every solution is followed by unit states of bounded energy; (3) such states follow nothing but solutions of the field equations. Proved: (1) with `α = 1/49`, and (2) (`everySolution_rate`). Open: (3).
+`RootIIJoint`: (1) `N ħ ≥ ħ^(−α)`; (2) every solution is followed by unit states of bounded energy; (3) what such states follow solves the field equations for `P` and `P'`. All three are proved (`rootIIJoint`, `Only.lean`): (1) with `α = 1/49`, (2) `everySolution_rate`, (3) `onlySolutions_rate`.
 * **The bound of the energy** (`EnergyStart.lean`, `EnergyFollow.lean`, `EnergyRate.lean`). At the first time `a` the packet has energy `c₀(ħ² ∑ y_j²‖∇_jφ‖² + e^{−2a} ∫ cpl |φ|²)/‖φ‖²`, `c₀ = m/(2L)`; `|p_j| ≤ C/m` and `cpl ≤ C/m` near the path, and the rest is a power of `m` times `ħ`. Afterwards the energy does not increase
   (`gowdy_energy_antitone`), and the lowest energy is not negative (`energyLe_of_start`). The bound is `4e C² L + 2 e^{−2a} (C + 2)²/L + 1` with the constant `C` of the classical lattice (`energy_start`): it does not depend on `n`, on `ħ` or on the
   accuracy `η`. For the last the stability lemma is stated with one constant for all accuracies (`exists_lattice_stable`).
 * **(3)**: the proof on paper is in `ONLY.md`. It goes through the conserved currents of the lattice, and needs no comparison of the kinetic with the gradient energy.
 
 ## 7. What is not claimed
-* **The converse.** Solutions are followed; nothing says that every path followed by states is a solution. The lattice follows the wave map equations, which are Einstein's equations for `P` and `P'`. The equations for `λ` need on top that the
+* **The momentum constraint.** What states of bounded energy follow solves the equations for `P` and `P'`, and need not be a vacuum metric (`followed_not_vacuum`). The lattice follows the wave map equations, which are Einstein's equations for `P` and `P'`. The equations for `λ` need on top that the
   total momentum round the circle is zero (`Root.total_flux_zero`), and the lattice also follows wave maps that break this (`Flux.lean`, `follows_nonzero_flux`, from the independent checker).
 * **A clause without dynamics.** `ClassicalLimit` alone does not test the evolution of a general `GowdyField`, whose fields `φ τ` may depend on the time; for the lattices, whose fields do not, it does (`Strict.lean`, `frozen_fails`).
 * The state depends on the solution and on the interval of times.

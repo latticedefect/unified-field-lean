@@ -6,7 +6,7 @@ import Vendor.Whole.Dec30.EinsteinLimit.OnlyFloor
 /-!
 # Root II with the two limits together: the third demand, and the target
 
-* **`onlySolutions_rate`**: unit states of bounded energy of the lattices follow nothing but solutions of Einstein's field equations.
+* **`onlySolutions_rate`**: what unit states of bounded energy of the lattices follow solves Einstein's field equations for `P` and `P'`.
 * **`rootIIJoint`**: `RootIIJoint`, all three demands, no hypothesis.
 * `weakLaw_of_follow`: what such states follow obeys the two conservation laws of the lattice, tested. At each `ħ` the fast part of the state is split off (`exists_slow`), the law holds for the rest up to the errors (`weak_step`), the states sit on the path (`concentrate`),
   the whole energy is bounded (`lowest_le`), and the errors tend to `0`: first `ħ → 0`, then the two numbers `ρ` and `k`.
@@ -283,7 +283,7 @@ theorem weakLaw_of_follow {κ : Type*} (T : WaveSystem κ) {L σ τ : ℝ} (hL :
 
 /-! ## 3. The third demand, and the target -/
 
-/-- **Nothing but solutions is followed.** On `⌈ħ^(−1/49)⌉` points, with the observables `obsO`, for every wave system and every evolution of the lattices: if unit states of bounded energy follow a periodic metric of class `C²` inside the table, then the metric solves
+/-- **What is followed solves the field equations for `P` and `P'`.** On `⌈ħ^(−1/49)⌉` points, with the observables `obsO`, for every wave system and every evolution of the lattices: if unit states of bounded energy follow a periodic metric of class `C²` inside the table, then the metric solves
 Einstein's field equations for `P` and `P'`. The third demand of `RootIIJoint`. -/
 theorem onlySolutions_rate {κ : Type*} (T : WaveSystem κ) {L : ℝ} (hL : 0 < L) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1))
     (hV : ∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) : OnlySolutions T L obsO V ptsN := by
@@ -298,7 +298,7 @@ theorem onlySolutions_rate {κ : Type*} (T : WaveSystem κ) {L : ℝ} (hL : 0 < 
   exact hF.fields t (hsub t ht) v h
 
 /-- **Root II, with the two limits taken together.** For every wave system and every length of the circle the quantum lattices of tables, with Planck's constant `ħ`, not renormalised, on `⌈ħ^(−1/49)⌉ + 1` points, follow as `ħ → 0`, by states of bounded energy, every Gowdy
-solution of Einstein's vacuum equations in the table, and nothing that does not solve Einstein's field equations. No hypothesis. -/
+solution of Einstein's vacuum equations in the table; and what such states follow solves Einstein's field equations for `P` and `P'`. The equations for `λ`, with the momentum constraint, do not follow (`followed_not_vacuum`). No hypothesis. -/
 theorem rootIIJoint : RootIIJoint := fun T L hL => by
   obtain ⟨-, V, -, hV⟩ := exists_obs_flows T hL
   exact ⟨obsO, V, ptsN, obsO_separating, hV, ⟨1 / 49, by norm_num, .of_forall ptsN_ge⟩, everySolution_rate T hL obsO V hV, onlySolutions_rate T hL V hV⟩
