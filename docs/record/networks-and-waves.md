@@ -389,7 +389,23 @@ cusp vector the smoothing does not kill, an even wave exists (`exists_evenWave`)
 Open: the Laplacian as a self-adjoint operator on all of `H_c`; the completeness of the resonance vectors in what is left (not needed for the spectrum; with the Cauchy
 Gram matrix it would give a similarity to the lattice model, not a unitary equivalence); and, for the even sector, that a nonzero even cusp form exists (the odd ones exist and are counted, `T²/24` up to `23 T^{5/3}`, by the tree's Weyl law on the table,
 `RH.GravityLaw.WeylLaw.table_weyl_law`; for the even ones it is Selberg's theorem, through the
-trace formula or Weyl's law), its one named input.
+trace formula or Weyl's law), its one named input, entered as `SelbergEven` (`RH.WaveSystem.EvenSector`). Also open: the symmetric square on the
+critical line directly (below), and the boundedness of each even wave on the table, which the cusp part of the classical limit needs.
+
+**The even sector in one theorem** (`RH.WaveSystem.EvenSector`). `even_sector` states, clause by clause from proved theorems, the constants plus the continuous part
+(`¼ + t²` through the Eisenstein transform) plus the cusp part, which splits into finite-dimensional eigenspaces each holding an even Hecke–Maaß wave with no escape of
+mass, with the cusp end's Lax–Phillips eigenvalues the zeros of `ζ`; `even_waves_of_selberg` gives the even waves from Selberg's theorem. It closes link B4's "the even
+sector with Eisenstein series is not stated" of `LIVE_PROOF.md`.
+
+**The classical limit, and the symmetric square** (`Vendor/Whole/Dec30/QueEisenstein/`, `RH.QueEisenstein`, 16 modules, 95 theorems, standard axioms). Of the three
+named statements the Eisenstein part of quantum unique ergodicity had been reduced to, two are theorems: `profileApprox` (smooth profiles squeeze every test profile)
+and `mellinShift` (the unfolding at complex `w` and the shift of the line past the pole at `1`, with the `1/ζ` bound from the proved Riemann hypothesis,
+`RH.PrimeErrors.inv_zeta_bound`). So the Eisenstein part follows from QUE (`eisensteinPartR_of_que`), hence from Lindenstrauss's named theorem with the proved no
+escape of mass (`eisensteinPartR_of_lindenstrauss`), and it is equivalent, with no hypothesis, to the decay of the symmetric square's critical-line integrals
+`∫ M h(−½ − it) R_j(½ + it)/Λ(1 + 2it) dt → 0` (`eisensteinPartR_iff_symSqLine`). Read the other way, QUE forces that decay (`que_forces_symSq`,
+`lindenstrauss_forces_symSq`): a statement about `L(½ + it, Sym² ψ_j)` that analytic number theory otherwise gets from subconvexity or Lindelöf. The line can be any
+`½ < σ′ < 1` (`symSqLineSmooth_iff_right`). Not here: the symmetric square on the line directly, from GRH for `Sym²` (constantterm/gln's
+`RH.GLnGalois.wave_symmetricPower_zeros`) through Lindelöf, by the Borel–Carathéodory route `RH.PrimeErrors.InvZeta` uses for `ζ`.
 
 ## The open end: echoes, Serre's ray and the 167 network opened at a loop
 
