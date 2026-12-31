@@ -4,7 +4,7 @@ Tom: "we have a lot of lean but a lot of stuff not connected, you have to serach
 stuff together please and list them keep going and keep a record please"; then "even if they are dishcarged", "we have like 2-3 things of math that are the
 same thing".
 
-Lean: `Vendor/Whole/Dec30/TreeStitch/` (`RH.TreeStitch`). Records: joins §573 to §575, §580 to §583, §585, §588, §597, §603 and §606; this file is the running list.
+Lean: `Vendor/Whole/Dec30/TreeStitch/` (`RH.TreeStitch`). Records: joins §573 to §575, §580 to §583, §585, §588, §597, §603, §606 and §610; this file is the running list.
 
 ## How the sweep was done
 
@@ -58,8 +58,9 @@ result; `same_statement A B as n` proves two theorems are one statement by `rfl`
 | `LinksGlnWaves` | gln's Ramanujan bound for the waves into ten folders: Hohenberg–Kohn for the waves, Born positivity at every rung, the exponent `1/6`, Hartnoll–Yang's glued phase, Collatz's root classes, the Frobenius window | 14 |
 | `LinksGlnCounts` | the whole shtuka picture of the rank-16 lattices from their neighbour counts alone | 2 |
 | `ChenevierLannes` | `CountCL` is Chenevier–Lannes's Théorème V.2.2 (published; the tree's `μ₁₆(p)` is their eigenvalue term for term); the shtuka picture of rank 16 on gln, Chenevier–Lannes and Lehmer | 7 |
+| `PictureButPhases` | the fifteen fields of the rank-16 shtuka picture other than the phases, as one theorem with no Lehmer hypothesis; the picture is those and the phases | 4 |
 
-**In all**: 33 modules, about 517 theorems, every one with standard axioms (or fewer) and no `sorry`, each module built alone under `scripts/memguard.sh`. `WeilCopies` and `CopiesWeil` are not in `Vendor.lean`: they import AxiomMath's Weil port (`RH.WeilDischarge`), whose root-level `reprMap` clashes with TowerShape's cone, which `Vendor.lean` imports; like `WeilDischarge` itself they are built alone.
+**In all**: 34 modules, about 521 theorems, every one with standard axioms (or fewer) and no `sorry`, each module built alone under `scripts/memguard.sh`. `WeilCopies` and `CopiesWeil` are not in `Vendor.lean`: they import AxiomMath's Weil port (`RH.WeilDischarge`), whose root-level `reprMap` clashes with TowerShape's cone, which `Vendor.lean` imports; like `WeilDischarge` itself they are built alone.
 
 **Measured on the statement graph** (`scripts/graph_update.py --only Vendor.Whole.Dec30.TreeStitch`, 2026-12-30 22:30): 412 TreeStitch statements, using
 theorems of 151 folders. December folders used by no other December folder: **80 before, 42 after**. Folders that used nothing and were used by nothing:

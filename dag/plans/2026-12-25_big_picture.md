@@ -8716,5 +8716,8 @@ from the Arthur parameter `Δ₁₁[4] ⊕ [7] ⊕ [1]` before the paper was rea
 **What it teaches.** At rank 16 the shtuka is a count of grids. Its Galois side is `GL₂`, carried by gln; its geometric side, the walk between the two grids,
 is the Ikeda lift of `Δ` read on lattices; and what is left is one sentence about that walk: its cusp count never lands on the centre of its window.
 
+**Fifteen of sixteen.** Lehmer enters one field of the picture, the phases of `Δ`. The other fifteen are one theorem with no Lehmer hypothesis
+(`RH.TreeStitch.PictureButPhases.picture_but_phases_of_published`), and the picture is exactly those and the phases (`shtukaPicture_iff`).
+
 **Next.** Lehmer on the three classes; Chenevier–Lannes and Ikeda in Lean; the AxiomWeil rebuild, which adds a second proof of Deligne's bound for `τ`, by
 Weil II, built in the tree. Page: `shtuka.html#rank16-s`.

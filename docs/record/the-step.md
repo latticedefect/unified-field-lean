@@ -44,7 +44,9 @@ Lehmer at the primes (`LehmerTau`). Now:
 
 So **`RH.TreeStitch.ChenevierLannes.shtuka_picture_of_published`**: the shtuka picture of the rank-16 lattices, every field,
 on constantterm/gln's three statements, Chenevier–Lannes's theorem, and Lehmer at the primes past `396156469247999` in three
-classes. In `shtuka_picture_of`, Lehmer enters one field only, the phases of `Δ` (`delta_phases_of_gln`).
+classes. In `shtuka_picture_of`, Lehmer enters one field only, the phases of `Δ` (`delta_phases_of_gln`). The other fifteen fields hold with no
+Lehmer hypothesis, as one theorem (`RH.TreeStitch.PictureButPhases.picture_but_phases_of_published`), and the picture is exactly those fifteen and the
+phases (`shtukaPicture_iff`).
 
 What it teaches. At rank 16 the shtuka is a count of grids. Its Galois side, `Δ`'s representation and Deligne's bound, is the
 automorphic theory of `GL₂` that gln carries. Its geometric side, the walk between the two grids, is Chenevier and Lannes's

@@ -16245,3 +16245,13 @@ Tom: "can you read what we have before joining waves on very rung". Lean: `Vendo
 **What it teaches.** The two waves need the mirror of the lattice as well as its units: the condition is real because conjugation keeps a rung. One half of the 192 quaternions of norm 7 is kept by the units and not by the mirror, and the roots of its law leave the real numbers at a higher order (computed). The rungs 1 and 3 part their waves alike because their waves are at the same places.
 
 **Not shown.** That `N(m)` is not 0 on every odd rung: none is below 120,000 (computed), and it is a question of Lehmer's kind for `η(2z)¹²`. Where it is 0 the two waves would run together at this order. Even rungs; strong fields; an action on lengths for the rungs above 1.
+
+## 610. Fifteen of the sixteen fields of the rank-16 shtuka picture, with no Lehmer hypothesis, 2026-12-31
+
+Tom: "Package the 15 fields. State the picture minus the phases as one theorem, with no Lehmer hypothesis". Lean: `Vendor/Whole/Dec30/TreeStitch/PictureButPhases.lean` (`RH.TreeStitch.PictureButPhases`, 4 theorems, the structure `ShtukaPictureButPhases` and the Prop `Phases`; `#print axioms` standard, no `sorry`, built under `scripts/memguard.sh`).
+
+**What is here.** **`ShtukaPictureButPhases`**: the fifteen fields of `ShtukaPicture` other than `phases16`, with their types word for word. **`shtukaPicture_iff`**: `ShtukaPicture n ↔ ShtukaPictureButPhases n ∧ Phases`. **`picture_but_phases_of_published`**: the fifteen for `genusNbr` from gln's three statements and `ChenevierLannesV22`, with no Lehmer hypothesis; each field from the lemma `shtuka_picture_of` uses for it (rank 8 from `rank8_photon`, `rank8_rung_touch`; rank 16 from `clSpectrum_of_count`, `rank16_woven` with `deligneDelta_of_gln`, `rank16_cusp_below_photon`; `Δ` from `deligneBound_of_gln`; ERH and the twists from `RH.ProofStitch.criticalLine_openai`, `grhRoot`). **`shtuka_picture_of_phases`**, **`phases_of_lehmer`**: the whole picture from the phases alone, and the phases from Lehmer.
+
+**What it teaches.** On the rank-16 shtuka, Lehmer is not a hypothesis on the object but on one property of it, the arithmetic independence of `Δ`'s angles. Everything about the walk, its gap, `Δ`'s position on the spin circle and the zeros stands without it.
+
+**Triviality.** A repackaging of `shtuka_picture_of`'s fields; nothing new is estimated.

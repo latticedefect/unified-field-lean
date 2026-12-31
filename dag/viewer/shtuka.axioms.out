@@ -15,6 +15,7 @@
 -- module Vendor/Whole/Dec29/GLnGalois/Representation.lean 2dea5551d3b0b49d
 -- module Vendor/Whole/Dec30/TreeStitch/ChenevierLannes.lean 783509d70c042b8d
 -- module Vendor/Whole/Dec30/TreeStitch/LinksGlnShtuka.lean a0ad2623ed5eb631
+-- module Vendor/Whole/Dec30/TreeStitch/PictureButPhases.lean da46f1d763d95d77
 'RH.GLnGalois.deligneDelta_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GLnGalois.rank16_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.AbsoluteShtuka.LegModification.degChange_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -39,4 +40,8 @@
 'RH.TreeStitch.LinksGlnShtuka.delta_phases_of_gln' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SpectralShtuka.lehmer_at_iff_genus_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.LehmerClasses.lehmer_lt_396156469247999' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 26645 MB, largest Lean process 18020 MB, 45 s compiling, done
+'RH.TreeStitch.PictureButPhases.picture_but_phases_of_published' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TreeStitch.PictureButPhases.shtukaPicture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 28458 MB, largest Lean process 17996 MB, 26 s compiling, done

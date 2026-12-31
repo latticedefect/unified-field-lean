@@ -26,7 +26,8 @@ CITED = [('Dec29/GLnGalois/Representation', ['deligneDelta_of_gln']), ('Dec29/GL
          ('Dec18/TurokCmHartnollMp/RamanujanBlock', ['residual_delta']),
          ('Dec30/TreeStitch/ChenevierLannes', ['mu16_eq_chenevierLannes', 'countCL_of_chenevierLannes', 'shtuka_picture_of_published']),
          ('Dec30/TreeStitch/LinksGlnShtuka', ['shtuka_picture_of_gln', 'delta_phases_of_gln']), ('Dec24/SpectralShtuka/SpectralWitt', ['lehmer_at_iff_genus_count']),
-         ('Dec24/LehmerClasses/ClassesKolberg', ['lehmer_lt_396156469247999'])]
+         ('Dec24/LehmerClasses/ClassesKolberg', ['lehmer_lt_396156469247999']),
+         ('Dec30/TreeStitch/PictureButPhases', ['picture_but_phases_of_published', 'shtukaPicture_iff'])]
 # RH.FiveProved.one_balance is linked in the text but not run here: its module imports OpenAI's whole rank proof (14,697 modules); its axioms are
 # printed by Vendor/Whole/Dec30/FiveProved/Axioms.lean.
 ONEBAL = W + 'Dec30/FiveProved/OneBalance.lean'
@@ -160,6 +161,9 @@ input[type=number]{font:inherit;width:90px;padding:4px 6px;border:1px solid var(
   <p class="lede">At rank 16 there are two lattices, E₈ ⊕ E₈ and D₁₆⁺, and a second system of eigenvalues appears beside the first, tied to Ramanujan's τ. The tree's statement of the whole picture there has sixteen
   fields: rank 16 woven, with its spectrum and its gap, Δ's roots on the spin circle of the rung p¹¹ + 1 at Re s = ½, the independence of Δ's angles, the extended Riemann hypothesis and the twists mod 5040. When it was
   written, on 13 December, it had four inputs. Three are now proved in accepted or published work, and the picture follows from them and Lehmer ({{shtuka_picture_of_published}}).</p>
+  <p class="lede"><b>Fifteen of the sixteen fields need no Lehmer</b>, and they are one theorem: rank 8 woven, pure photon and on its rungs; rank 16 woven, with its photon, its spectrum, its cusp on the photon's side and its gap;
+  Δ touching at a real angle with algebraic phase, its roots on the spin circle at Re s = ½; the extended Riemann hypothesis, the zeros of ζ on their ladder of lines, the Hecke and Artin strips, and the twists mod 5040, all on gln's
+  statements and Chenevier–Lannes's theorem ({{picture_but_phases_of_published}}). The picture is exactly these fifteen and the sixteenth, the phases of Δ ({{shtukaPicture_iff}}).</p>
   <div class="card" style="overflow-x:auto"><table class="thm">
     <tr><td><b>the walk between the two lattices</b></td><td>how many neighbours of E₈ ⊕ E₈ at an odd prime are D₁₆⁺ (<span class="mono">CountCL</span>)</td><td><b>published</b>: Chenevier and Lannes, Théorème V.2.2. For every prime the Kneser
       operator on [E₈ ⊕ E₈] − [E₁₆] has the eigenvalue p⁴(p⁷ − 1)/(p − 1) + p⁷ + τ(p)(p⁴ − 1)/(p − 1). This is the tree's μ₁₆(p) term for term ({{mu16_eq_chenevierLannes}}), and with it the count
