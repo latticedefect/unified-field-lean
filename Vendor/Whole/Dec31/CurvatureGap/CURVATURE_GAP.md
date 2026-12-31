@@ -66,7 +66,7 @@ The held links near `a` are the same on both sides of the comparison and are wri
 
 ## What it does not say
 * `40β < N²` is `g²N > 80`: strong 't Hooft coupling. **At a fixed `N` nothing is said at weak coupling**, where the storyboard's fine grids are: `SU(3)` stops at `0.225`, and lattice QCD works near `6`. No continuum limit is taken.
-* The curvature `N/2` does not grow with `β` and the pull `20κ` does. Past `β = N²/40` the bound for one link at a time is spent; the weak-coupling gap needs blocks of links, whose pull on each other is weaker than that of single links. That is the open one-box inequality.
+* The curvature `N/2` does not grow with `β` and the pull `20κ` does. Past `β = N²/40` this argument ends. The one-box inequality at weak coupling is open.
 * The boxes in 5. are slabs of `n` steps over `(ℤ/L)³` with free ends, no space plaquettes on the first slice. The width of the strip depends on `N` and `B` and is not computed.
 
 ## Numbers against the bounds (2026-12-31)
