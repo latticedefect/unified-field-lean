@@ -75,8 +75,8 @@ flowchart TB
   NET -.->|"MISSING: a Hecke object in the weak-coupling lattice"| ALL
   QG -.-|"MISSING: Yang–Mills on a dynamical metric"| YM
 
-  LIM["The quantum lattices of tables<br/>follow every Gowdy solution<br/>as ħ → 0, on ħ^(−1/49) points"]
-  BND[/"OPEN<br/>bounded energy;<br/>nothing else is followed"/]
+  LIM["The quantum lattices of tables<br/>follow every Gowdy solution<br/>as ħ → 0, on ħ^(−1/49) points,<br/>with bounded energy"]
+  BND[/"OPEN<br/>OnlySolutions:<br/>nothing else is followed"/]
   EIN -->|einstein_limit_rate| LIM
   LIM -->|rootIIJoint_rate| BND
   BND --> QG
@@ -112,7 +112,7 @@ flowchart TB
 | the lattice gap | one statement | `RH.PastExtremal.uniformGap_iff_root` | an equivalence, with the strict form |
 | the free string | a circle of points | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | proved, no hypothesis; what survives is light |
 | Einstein's equations | the quantum lattices of tables | `RH.GravityLaw.EinsteinLimit.einstein_limit_rate` | proved, no hypothesis: the lattices follow every Gowdy solution in the table as `ħ → 0`, on `⌈ħ^(−1/49)⌉` points. They do not know the momentum constraint (`follows_nonzero_flux`) |
-| the quantum lattices of tables | Root II, `RootIIJoint` | `RH.GravityLaw.EinsteinLimit.rootIIJoint_rate` | its first demand, and its second without the bound of the energy. **Open**: that bound, and that states of bounded energy follow nothing else |
+| the quantum lattices of tables | Root II, `RootIIJoint` | `RH.GravityLaw.EinsteinLimit.rootIIJoint_rate` | its first two demands: enough points, and every solution followed by states of bounded energy. **Open**, the third: that such states follow nothing else (`OnlySolutions`) |
 | `GowdyCore'` | the earlier form of Root II | `RH.GravityLaw.FreeString.rootIIRen_of_gowdyCore` | **open input** |
 | light on the networks | the free string | `RH.GravityLaw.FreeString.light_on_tables` | the string's one massless wave is the network's light (`RH.ThesisDirac.only_light` on the ring of tables) |
 | `NoZeros` | a gap at every coupling | `RH.ZeroFree.gap_of_noZeros` | **open input**; it gives `SmallBox N β` at every `β` (`smallBox_of_noZeros`) |

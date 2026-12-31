@@ -34,12 +34,12 @@
 >   (`RH.FiveProved.gap_ranges_with_szz`, `smallBox_ranges_with_szzEnds`). **Open**: weak coupling, `SmallBox N β` at large `β` (§2, link 5), and its transport to the continuum (link 6).
 > - **Root II, the target since 2026-12-30: `RH.GravityLaw.EinsteinLimit.RootIIJoint`** (Tom: "Adopt it"), for the metrics with one direction of dependence, with `ħ → 0` and the number of points growing together. Three demands: (1) enough
 >   points, `N ħ ≥ ħ^(−α)` for some `α > 0`; (2) every Gowdy solution of Einstein's vacuum equations in the table is followed by unit states of bounded energy; (3) such states follow nothing except solutions of the field
->   equations. **Proved, no hypothesis (`rootIIJoint_rate`): (1) with `α = 1/49`, and (2) without the bound of the energy. Open: that bound, and (3)** (§3).
+>   equations. **Proved, no hypothesis (`rootIIJoint_rate`): (1) with `α = 1/49`, and (2). Open: (3)** (§3).
 > - **Its earlier forms stay in the tree, open:** `RH.GravityLaw.Root.RootII`, with the points taken to infinity first, at a fixed `ħ`. Its check found three defects in the statement (§3); `RootIIRen` repairs all
 >   three and is implied by `RootII'` and by the window statement (`rootII_ladder`). Its finite-lattice parts are theorems.
 >   **The theorem behind the target** (2026-12-30, `RH.GravityLaw.EinsteinLimit.einstein_limit_rate`, no hypothesis): the lattice of quantum tables with Planck's constant `ħ`, not renormalised, on `⌈ħ^(−1/49)⌉ + 1` points
 >   follows every Gowdy solution of Einstein's vacuum equations while its points stay in one copy of the table. It does not know the momentum constraint (`follows_nonzero_flux`; §3).
-> - **The open list of the two targets is therefore three**: Root II (`RootIIJoint`: the bound of the energy in its second demand, and its third demand), the gap at weak coupling, and its transport along OpenAI's family.
+> - **The open list of the two targets is therefore three**: Root II (`RootIIJoint`: its third demand, that states of bounded energy follow nothing but solutions), the gap at weak coupling, and its transport along OpenAI's family.
 > - **Inputs** (§4): RH, GRH, ERH; BSD's rank statement, and its leading coefficient in OpenAI's Lean; Ramanujan at every prime level; Ogg's theorem; the Weil conjectures in every dimension; `GL_n` in
 >   constantterm/gln; the even unimodular lattices at ranks 8, 16 and 24; the sphere-packing constants in dimensions 8 and 24.
 > - **New around the open links, 27 to 30 December:**
@@ -310,7 +310,7 @@ with no symmetry. It is written in the style of `JointExistence`. For every Hilb
 | Demand | Status |
 |---|---|
 | (1) enough points: `N ħ ≥ ħ^(−α)` | **proved**, `α = 1/49` (`rootIIJoint_rate`) |
-| (2) every solution in the table is followed by unit states of bounded energy (`EverySolution`) | **proved without the bound of the energy** (`rootIIJoint_rate`); with the evolution frozen it fails (`not_everySolution_frozen`) |
+| (2) every solution in the table is followed by unit states of bounded energy (`EverySolution`) | **proved** (`everySolution_rate`, `rootIIJoint_rate`), for every wave system, all observables and all evolutions; the energy does not depend on `ħ` or the number of points. With the evolution frozen it fails (`not_everySolution_frozen`) |
 | (3) states of bounded energy follow only solutions of the field equations (`OnlySolutions`) | **open** |
 
 What is proved of it:
