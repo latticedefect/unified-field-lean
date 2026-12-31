@@ -46,6 +46,9 @@ Each line is a theorem: the two are one object, or one statement.
 | Lehmer's conjecture for `τ` | no prime shell of `E₈` is a spherical design of strength 8 | no shell is too round | `RH.DimensionVelocity.lehmerTau_iff_no_design` |
 | partition function of the `E₈` lattice theory | theta series of `E₈`, which is `E₄` | count by distance is count by energy | `RH.HermiteJoin.twinZ_e8_eq_thetaE8` |
 | kissing number of the Leech lattice | slope of the magic function at the first shell | touching neighbours are a slope | `RH.KissingSlope.leech_euler` |
+| kissing number of any lattice with a tight Cohn–Elkies function | slope of that function at the first shell, `N · 2m · p′(m) = −d · f(0)` | touching neighbours are a slope, in every dimension | `RH.KissingSlope.kissing_law_profile` |
+| zero dilation charge of a Fourier-even function on a self-dual lattice | the golden qubit's "definite in `Z`, unbiased in `X`" | a sum the flip leaves alone cannot see what the flip reverses | `RH.KissingSlope.flip_unbiased` (`dilation_charge_zero_from_flip`, `golden_energy_unbiased_from_flip`) |
+| Fourier transform and dilation of space, on Gaussians | the modular `S` and the geodesic flow `diagMat` on `ℍ` | the packing's flip and stretch are moves on the modular curve | `RH.KissingSlope.packing_modular_dictionary` |
 | sign flips of a point of the amplituhedron | Morse index of a chain of lenses | how many times it changes its mind | `RH.ArkaniHamedJoin.amplituhedron_index` |
 | Euler product's local pole | horizon of the wave's hole at that prime | each prime's factor is a hole | `RH.GravityLaw.HoleLattice.euler_pole_iff_horizon` |
 
@@ -516,7 +519,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @packing: Sphere packing; Cohn–Elkies linear programming bound; Viazovska's magic function; Hermite's constant; modular bootstrap
 - plain: how tightly balls can be stacked, and the one function that proves it
-- names: `spherePackingConstant` `kissingNumber` `euler_poisson` `leech_euler` `energy_ge` `hermite_` `CohnElkies` `twinZ` `CKMRV` `magic function` `linear programming` `Poisson summation` `dilation` `universal optimality` `modular bootstrap` `MetricCodes`
+- names: `spherePackingConstant` `kissingNumber` `euler_poisson` `leech_euler` `energy_ge` `hermite_` `CohnElkies` `twinZ` `CKMRV` `magic function` `linear programming` `Poisson summation` `dilation` `universal optimality` `modular bootstrap` `MetricCodes` `kissing_law` `dilation_charge_zero` `quarter_law` `flip_unbiased` `fourier_gauss_S` `fourier_reverses_flow` `packing_modular_dictionary` `kissing law` `zero dilation charge` `d/4 law`
 - where: Dec24/PackingJoins, Dec30/HermiteJoin, Dec30/KissingSlope, Dec30/EnergyLP, Nov02/SpherePackingMathinc, Dec24/MetricCodes
 
 ### @design: Spherical designs; Venkov's theorem; harmonic polynomials
