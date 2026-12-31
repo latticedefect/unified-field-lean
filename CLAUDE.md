@@ -31,12 +31,14 @@ Before calling anything open, look it up: `LIVE_PROOF.md` §§1–4 for the two 
   every SU(N), `N ≥ 4`, at `β ≤ 1/6` (`RH.PatchWide.uniformGap_wide`, `RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth`).
 - **Quantum gravity at one point of space (Root I).** `RH.GravityLaw.Root.RootI`, 45 clauses, no hypothesis. The tones of the modular surface are exactly
   the zeros of `ζ`, halved (`RH.WaveSystem.surface_isEigen_iff_zeta`).
+- **Many points on a circle, at one time.** `RH.GravityLaw.FreeString.continuumCore` and `circleExistence`, no hypothesis: at small coupling the circle of tables is a free
+  string, and the limit is one massless free field; the table's curvature and walls do not survive in it, and the statement does not ask that they do.
 - **Also:** abc, Beal and Fermat; the Weil conjectures in every dimension (`RH.WeilDischarge.weilConjectures`); Ramanujan's bound for the supersingular
   networks at every prime level (`RH.FltInputs.ramanujan_every_level`); Ogg's theorem (`RH.OggTheorem.ogg`). The rest: `README.md`, `docs/record/`.
 - **Proved in accepted Lean, named here, not built.** constantterm/gln (`Vendor/Whole/Dec29/{GLnWaves, GLnGalois}/`): Ramanujan's bound and the zeros on
   the line for the billiard's waves, Deligne's bound, Sato–Tate. A named statement copied from an accepted Lean proof is proved, and so is what
   rests on it (Tom 2026-12-30: "if I cited an accepted lean proof as a hypotheiss it should be proved or we claim it").
-- **Open on the two targets, four things:** the continuum of points (`ContinuumCore`), Root II (`RootIIRen`), the Yang–Mills gap at weak coupling
+- **Open on the two targets, three things:** Root II (`RootIIRen`, now exactly the quantised Gowdy wave map), the Yang–Mills gap at weak coupling
   (`SmallBox N β` at large `β`), and its transport along OpenAI's family.
 
 When a theorem closes or widens one of these, change its row in `LIVE_PROOF.md` §§1–4 and `dag/STATE.md` "Now" the same day. A line in the register alone

@@ -15753,3 +15753,32 @@ twist, and its having no rational point (BSD-conditional).
 ## 579. Selberg's even theorem, closed: even Hecke–Maaß cusp forms exist, with no hypothesis, 2026-12-30
 
 Tom: "why are you not finishing? One step remains." Lean: `Vendor/Whole/Dec30/WaveSystem/Bump/` (standard axioms). The even-sector eigenwave chain for any bump (`Bump`: smooth, zero for `u ≥ 1/100`; `KopB`, `KopB_symm`, `PopCB_compact`, `exists_cusp_eigenB`, `KopB_LopB`, `KopB_HopE`, **`exists_evenWaveB`**; `KopB_hb : KopB hb = KopE`), the kernel calculus taken from `GravityLaw.WaveBasis` for every smooth cut-off profile; the shrunk bumps `hb(u/ε)` as an approximate identity (**`approx_identity`**: the mass is one constant per `ε` by the `SL(2,ℝ)`-invariance of the area); joined with join 570's nonzero even cusp form: **`selbergEven_bump`**, **`even_waves`**. One fixed bump can kill every even cusp form, since its Selberg transform can vanish at every even eigenvalue; letting it shrink cannot. `even_waves` is the conclusion of `even_waves_of_selberg` without `SelbergEven`.
+
+## 584. The circle of tables at small coupling is a free string: `ContinuumCore` and `CircleExistence` are theorems, 2026-12-30
+
+Tom: "Go after it", "you need to serach the intake and the vendor all the folders". `Vendor/Whole/Dec30/FreeString/` (19 files, `RH.GravityLaw.FreeString`), standard axioms, no `sorry`, built under
+memguard. The paper proof is `NOTES.md` in the folder. Six agents (Opus): five proved the parts on the string and on the tables, one checked `continuumCore` independently.
+
+**What was there.** Everything known against `ContinuumCore` was about insertions of slope at most `C/g_n` (`not_coreAt_of_slope`, `coreAt_tendsto_zero`, §§181, 185). The statement allows steeper ones.
+`word_le_vac` (every word lies under the vacuum), `uniformField_iff_vacuum`, `phase_comp` and `form_mem` (`DirQuiet.lean`), `comm_abstract`, `realTime_tendsto`, `exists_space`, `exists_unitary`. The search
+found no Lean on vertex operators, on the Green function of a closed chain or on a semiclassical limit of coupled tables.
+
+**In Lean.**
+- **`groundUpper`**, **`defect_form`**: as `g → 0`, `g²λ₀ → 2 ∑ 2 sin(πk/N)`, the zero-point energy of a closed string of `N` points in the two directions of the table. In the heights the completed square is exact
+  (`∑_j(Ku)_j = 0` cancels the term from the density `dy/y²`); across, it needs `d(z,w)² ≥ log²(y/y') + s/(1+s)²` (`bond_ge`). So the lowering operators annihilate the vacuum up to an error that tends to `0`.
+- **`oneStep`**: therefore `e^{−tH}` turns the kick `e^{i∑c_j log y_j/g}Ω` into the kick of a string, with the string's factor. The vacuum's own shape is never used.
+- **`finApprox_word`**: every word is, uniformly in the number of points, a finite combination of kicks. The renormalised cosine `e^{θG(0)/2}cos(p log y/g)` is replaced by its average over a small arc at a cost
+  that is uniform in `n` (`mollify`), and `word_le_vac` carries that cost from the vacuum to every word.
+- **`speedOne`**: between two arcs the string's signal tends to `0` outside the light cone and to `1/4` inside (`signal_outside`, `signal_inside`), so the commutator vanishes there and has the phase `e^{−ip²/2}` here.
+- **`interacting`**, **`no_mass_gap`**: the state of total momentum `p_v = 1/(v+1)` has energy `p_v²/(2L) → 0`.
+- **`circleExistence`**: the limit space of the vectors `e^{−ζH_n}w`, `Re ζ ≥ 0`, is spanned by the words, and carries the unitary group. So `rootII_iff`, `rootIIRen_iff`: Root II is its Gowdy half.
+
+**What it teaches.** The coupling was free to tend to `0` as fast as one likes, and then the table is flat to the string: the centre of mass stands still while the string vibrates. What the limit keeps of the table is one
+flat direction. This is the side the Ricci flow points to: the hyperbolic target expands (`target_expands_sphere_contracts`), its coupling runs to `0` at large distance, and the trivial theory is what is easy to reach.
+
+**Triviality.** The limit is ONE massless free field whose zero mode is not compact, and the clause `Interacting` accepts it: `FreeSpectrum` only lists fields with zero modes on a finite-dimensional flat torus. With finitely many
+of these insertions the clause would fail. So the statement is true and weaker than its purpose: curvature, walls and Hecke operators are not asked to survive, and they do not. That the limit is this field is read off `two_pt` and
+`finApprox_word`; it is not a Lean statement.
+
+**Not here.** A statement of the continuum limit that keeps the table. On paper, not proved and not computed: the largest fluctuation of the string grows like `g log n`, so the walls are felt only where `g_n` is of the order `1/log n`;
+faster than that the limit is the one above. Root II's couplings are not free in this way: `g² = ħZe^τ`, with `Z` in the window `core_window`.

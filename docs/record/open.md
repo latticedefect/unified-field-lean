@@ -16,8 +16,8 @@ Each item is a named Lean statement that is not a theorem, or what is left aroun
 - **Quantum gravity at one point of space.** The chain from Einstein's equations to the Hecke waves is a theorem of 45
   clauses (`RH.GravityLaw.Root.RootI`). Since 26 December the square of the energy is the table's Laplacian less a quarter on every state
   (`generator_sq`), and the walls are a clause (`RootI_quantised`). Of its four inputs (`RootIInputs`) Ramanujan's bound and the zeros for the waves are proved in constantterm/gln's accepted Lean
-  (`RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`), and the classical limit is Lindenstrauss's published theorem. Open, one: the continuum of points on a circle
-  (`ContinuumCore`). The escape of mass is a theorem (`noEscape`), and so is the
+  (`RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`), and the classical limit is Lindenstrauss's published theorem. The continuum of points on a circle
+  is a theorem since 30 December (`RH.GravityLaw.FreeString.continuumCore`): a free string, whose limit is one free field. The escape of mass is a theorem (`noEscape`), and so is the
   symmetric square (`symSqEntire`).
 - **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap uniform in the volume for SU(2) up to
   `β = 11/25`, for SU(3) up to `3/20` and for every SU(N) with `N ≥ 4` up to `1/6` (`RH.PatchWide.uniformGap_wide`,
@@ -80,7 +80,7 @@ large `η`.
   classical limit is open. No field is proved or refuted inside that window, and the statement that allows it
   (`RootIIRen`) is not known to be satisfiable. Open inside it: `UniformSpeed`, the causal clauses (`LatticeCausal`;
   the energy half is proved, `gowdy_energy_le`, and the commutators do not follow from it), the decoupling for the
-  fields (`UniformDecoupling`). At one time: `ManyPoints.ContinuumCore`.
+  fields (`UniformDecoupling`). At one time nothing is open (`RH.GravityLaw.FreeString.circleExistence`), so Root II is its Gowdy half (`rootIIRen_iff`).
 
 **2. The waves.**
 

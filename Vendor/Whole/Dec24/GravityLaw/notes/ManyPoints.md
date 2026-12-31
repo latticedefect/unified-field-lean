@@ -103,7 +103,7 @@ matches (the oscillator files of `Ports/GrhCompact/Lib/Weil/Fock` among them) we
    - `continuumExistence_iff : ContinuumExistence T ↔ ContinuumRemaining T`; `continuumExistence_of_core : ContinuumCore T → ContinuumExistence T`.
    - **Where it stops: `ContinuumCore T`** (`Compactness.lean`): for each `L > 0`, couplings `g n > 0` and insertions `A n v` with
      `UniformTime` and `UniformField` such that every limit along a sequence of lattices satisfies `SpeedOne`, `Interacting` and `Clustering`.
-     It is not proved. It is sufficient; that it is necessary is not claimed.
+     It is sufficient; that it is necessary is not claimed. **Proved 2026-12-30**, for every `T`: `RH.GravityLaw.FreeString.continuumCore` (`Vendor/Whole/Dec30/FreeString/`).
 
 ## Repairs of this pass
 

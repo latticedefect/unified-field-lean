@@ -94,7 +94,13 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 ### @points: Gowdy space-times; wave maps; nonlinear sigma model into the modular table; its continuum limit
 - plain: many points of space at once, each playing the billiard and pulling on its neighbours
 - names: `ContinuumCore` `ContinuumExistence` `CircleExistence` `RootII` `GowdyCore` `CoreAt` `SpeedOne` `Interacting` `FreeSpectrum` `UniformTime` `UniformSpeed` `LatticeCausal` `many_points` `hamU` `CircleSmallBox` `circle of tables` `Gowdy` `wave map` `sigma model` `harmonic map` `coupled points` `Lieb.Robinson` `trivial field` `gowdyTarget_ricciFlow` `target_expands_sphere_contracts` `target of gravity`
-- where: Dec24/GravityLaw, Dec25/CircleBox, Dec25/RootIILimit, Dec28/CircleTime, Dec29/HeckeUnfolded, Dec26/LongWaveFricke, Dec25/VortexJoins
+- where: Dec24/GravityLaw, Dec25/CircleBox, Dec25/RootIILimit, Dec28/CircleTime, Dec30/FreeString, Dec29/HeckeUnfolded, Dec26/LongWaveFricke, Dec25/VortexJoins
+
+### @string: Free massless field on a circle; closed harmonic string; vertex operators; discrete Gaussian free field
+- plain: the tables at small coupling move like beads on a closed string; a kick of one bead
+- names: `FreeString` `continuumCore` `circleExistence` `vertex operator` `free string` `kick` `oneStep` `groundUpper` `defectSmall` `strPhase` `covF` `sigF` `freeK` `zero mode` `no_mass_gap` `mollify` `Green function` `imaginary chaos` `harmonic chain`
+- formulas: `2 ?sin\(πk/N\)` `cos\(p`
+- where: Dec30/FreeString, Dec24/GravityLaw, Dec28/CircleTime
 
 ### @horizon: Kerr, Myers–Perry and Schwarzschild black holes; event horizon, ergosphere, extremality
 - plain: a spinning hole; its two horizons are the two roots of one quadratic

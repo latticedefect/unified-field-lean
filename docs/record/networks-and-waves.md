@@ -51,7 +51,7 @@ volume (`uniformGap_iff_root`), proved in this form for `SU(2)` up to `β = 2/5`
 (`root_two_fifths`, `root_fourteenth`), and through the same equivalence as far as the gap is known since 29 December: `11/25` for `SU(2)`, `3/20` for
 `SU(3)`, `1/6` for `N ≥ 4`. The two open instances restate the tree's `rp_iff_band` and
 `uniformGap_iff_past`; what is new is that they are one statement with a proved case, uniform over the primes on one
-side and over the volumes on the other. Not covered: `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` and Root II.
+side and over the volumes on the other. Not covered: `WaveZerosOnLine`, `LimitsAreArea` and Root II.
 
 ## The network's root carried over: to the lattice through one box, to the waves through closure
 

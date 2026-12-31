@@ -48,13 +48,13 @@ flowchart TB
   SP -->|spherePackingConstant_eight| LAT
   YMX -->|wilsonAction_eq| GAP
   EIN -->|RootI| R1
-  WAV -->|rootIInputs_iff_of_gln| R1
+  WAV -->|rootIInputs_iff_area| R1
   NET ----->|every_level_root| ONE
   WAV ----->|rp_iff_root| ONE
   GAP ----->|uniformGap_iff_root| ONE
 
-  CORE[/"OPEN<br/>ContinuumCore"/]
-  GOW[/"OPEN<br/>CircleExistence, GowdyCore'"/]
+  CORE["The circle of tables<br/>at small coupling:<br/>a free string"]
+  GOW[/"OPEN<br/>GowdyCore'"/]
   NOZ[/"OPEN<br/>NoZeros, past the proved range"/]
   RUN[/"OPEN<br/>RunBound"/]
   CIRC["A circle of points,<br/>at one time"]
@@ -63,9 +63,9 @@ flowchart TB
   YM(["<b>TARGET: the mass gap</b><br/>on ℝ⁴, SU(3)"])
 
   R1 --> CORE
-  CORE -->|continuumExistence_of_core| CIRC
+  CORE -->|circleExistence| CIRC
   CIRC --> GOW
-  GOW -->|rootIIRen_of_core| QG
+  GOW -->|rootIIRen_of_gowdyCore| QG
   GAP --> NOZ
   NOZ -->|gap_of_noZeros| ALL
   ALL --> RUN
@@ -99,18 +99,18 @@ flowchart TB
 | sphere packing | E₈ and Leech | `RH.PackingJoins.spherePackingConstant_eight` |  |
 | Yang–Mills on `ℝ⁴` | the lattice gap | `RH.OpenaiLawBridge.wilsonAction_eq` | the two lattices are one |
 | Einstein's equations | Root I | `RH.GravityLaw.Root.RootI` | 45 clauses, no hypothesis |
-| the waves | Root I | `RH.GLnWaves.rootIInputs_iff_of_gln` | what is left of Root I's inputs: `ContinuumCore`, open, and Lindenstrauss's published theorem |
+| the waves | Root I | `RH.GravityLaw.FreeString.rootIInputs_iff_area` | what is left of Root I's inputs: Lindenstrauss's published theorem |
 | networks | one statement | `RH.PastExtremal.every_level_root` | proved |
 | the waves | one statement | `RH.PastExtremal.rp_iff_root` | an equivalence |
 | the lattice gap | one statement | `RH.PastExtremal.uniformGap_iff_root` | an equivalence, with the strict form |
-| `ContinuumCore` | a circle of points | `RH.GravityLaw.ManyPoints.continuumExistence_of_core` | **open input** |
-| `CircleExistence`, `GowdyCore'` | Root II | `RH.GravityLaw.RootIILimit.rootIIRen_of_core` | **open inputs** |
+| the free string | a circle of points | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | proved, no hypothesis; the limit is one free field |
+| `GowdyCore'` | Root II | `RH.GravityLaw.FreeString.rootIIRen_of_gowdyCore` | **open input** |
 | `NoZeros` | a gap at every coupling | `RH.ZeroFree.gap_of_noZeros` | **open input**; it gives `SmallBox N β` at every `β` (`smallBox_of_noZeros`) |
 | `RunBound` | the mass gap | `RH.ZeroFree.start_to_finish_su3` | **open input**; with ym_gap's door, `RH.OneTorusChain.Door₃`, a theorem in that repository |
 
 **What the picture says.**
 - The two targets meet in one statement: the networks satisfy it, for the waves it is Ramanujan's bound, for the lattice it is the mass gap.
-- Four things are open, two on each side: `ContinuumCore` and Root II for gravity, the gap at weak coupling and its transport to `ℝ⁴` for Yang–Mills. Link by link: [LIVE_PROOF.md](../LIVE_PROOF.md) §§1–4.
+- Three things are open: Root II for gravity, the gap at weak coupling and its transport to `ℝ⁴` for Yang–Mills. Link by link: [LIVE_PROOF.md](../LIVE_PROOF.md) §§1–4.
 - Two joins are missing: a Hecke object in the lattice theory at weak coupling, and Yang–Mills on a dynamical metric, where the two targets would be one.
 - The modular surface is Root I's own table: the billiard's waves are its odd half, and the even half is one theorem (`RH.WaveSystem.EvenSector.even_sector`). Its cusp part is
   infinite-dimensional, Selberg's even count `≥ cT² − C T log T` below `T` (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`; `Dec30/WaveSystem/TrackL1`–`TrackL4`). Even Hecke–Maaß waves exist with no hypothesis (`RH.WaveSystem.Bump.even_waves`; `Dec30/WaveSystem/Bump`: the eigenwave chain for any bump, and the shrinking bumps as an approximate identity).
@@ -135,12 +135,13 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | no mass of the waves escapes up the cusp; their symmetric square is entire | `RH.GravityLaw.NoEscapeProof.noEscape` |
 | Ramanujan's bound and the zeros on the line for the waves, from constantterm/gln | `RH.GLnWaves.ramanujan_of_gln` |
 | the Hecke operators act on the coupled points | `RH.HeckeUnfolded.exists_hecke_gowdyFlow` |
+| the circle of tables has a continuum theory: at small coupling a free string, seen through its vertex operators | `RH.GravityLaw.FreeString.continuumCore` |
 | a cycle of the billiard is a knot, and `Δ` counts its linking with the trefoil | `RH.EraKnot.era_knot` |
 
 **Folders**
 - *Root I and Einstein's equations.* Dec24: `GravityLaw` · Dec26: `RootInputs`, `GeneratorSquare`
 - *the waves' inputs.* Dec24: `PrimeLayer`, `WavePrimeDoor` · Dec25: `WaveEdge`, `NoEscape`, `SymSqEntire`, `LimitsAreArea`, `WaveDoors` · Dec26: `QUE`, `WaveExplicit` · Dec28: `TrialityJoin` · Dec29: `GLnWaves` · Dec30: `QueEisenstein`
-- *many points and Root II.* Dec25: `CircleBox`, `RootIILimit` · Dec26: `LongWaveFricke` · Dec28: `CircleTime` · Dec29: `HeckeUnfolded`
+- *many points and Root II.* Dec25: `CircleBox`, `RootIILimit` · Dec26: `LongWaveFricke` · Dec28: `CircleTime` · Dec29: `HeckeUnfolded` · Dec30: `FreeString`
 - *the billiard, Hartnoll and Yang.* Dec21: `BilliardBound` · Dec22: `HartnollAdelic` · Dec25: `ColeyProblems`, `HalphenFlow` · Dec28: `VeiledTable`, `HopfLink` · Dec29: `EraKnot`, `GhysLink`, `DedekindSum`
 - *holes.* Dec14: `FabricEntropy`, `HorizonFreeEnergy`, `HorizonHecke`, `KerrCFT` · Dec22: `HolePlacement` · Dec23: `QueensKerr` · Dec24: `PenroseProcess`, `RapidityFreeze` · Dec25: `HoleComplexTime`, `HoleQuasicrystal`, `TorusJoins` · Dec27: `HoleDirections` · Dec28: `Hysteresis` · Dec29: `JacobiThroat`, `KerrPhase`, `TrappedLight` · Dec30: `ConfinedPeak`, `HalfBoost`, `HoleStretch`, `HotHole`, `ShannonGravity`
 - *Penrose, Turok, universes.* Dec18: `TurokCmHartnollMp` · Dec21: `FrontierDeSitter` · Dec25: `AeonCurve`, `PenroseCollapse`, `PenroseFigures`, `PenroseFocusing`, `PenroseSky`, `PenroseTiles`, `PenroseTwistor` · Dec26: `HalfTurns` · Dec28: `FreeBoundary`, `GhostField`, `LandenJoin`, `RadiationEntropy`, `TwistedTime` · Dec29: `TorsionBounce` · Dec30: `LightTravel`

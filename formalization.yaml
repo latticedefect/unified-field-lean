@@ -57,7 +57,7 @@ classification:
 status:
   scope: >-
     The Riemann hypothesis is proved here as Mathlib's RiemannHypothesis exactly. The two targets now are quantum gravity and
-    the Yang-Mills mass gap. Open on them: the continuum of points (ContinuumCore), Root II, the gap at weak coupling, and its
+    the Yang-Mills mass gap. Open on them: Root II, the gap at weak coupling, and its
     transport to the continuum. The sorries counted are old placeholders outside the main results; dag/closed_by.out lists
     those that a later theorem proves.
   sorry_count: 22
