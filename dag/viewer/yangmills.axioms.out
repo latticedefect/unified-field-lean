@@ -98,7 +98,6 @@
 -- module Vendor/Whole/Dec29/ZeroFree/Coupling.lean d35e3b9908b577f4
 -- module Vendor/Whole/Dec30/FiveProved/MKSpectral.lean a1818b879885e947
 -- module Vendor/Whole/Dec30/FiveProved/PerelmanW.lean e8aef11f1f4b91ae
--- module Vendor/Whole/Dec30/FiveProved/PoincareGap.lean b1691d3e0d6d748c
 -- module Vendor/Whole/Dec30/FiveProved/PurerDuality.lean 5a883a70bf172baf
 -- module Vendor/Whole/Dec30/FiveProved/PurerInputs.lean 1e18b6190b230253
 -- module Vendor/Whole/Dec30/FiveProved/SmallBoxEnds.lean b4a2264344a8b7ff
@@ -109,6 +108,14 @@
 -- module Vendor/Whole/Dec30/SwapGrowth/BlockStep.lean 9a599474a5e65913
 -- module Vendor/Whole/Dec30/SwapGrowth/SwapGrowth.lean d76c2a93863a2559
 -- module Vendor/Whole/Dec30/SwapGrowth/Window.lean 4e82f6e6cb2d350b
+-- module Vendor/Whole/Dec31/CurvatureGap/Frame.lean bc854462b55c1388
+-- module Vendor/Whole/Dec31/CurvatureGap/Gap.lean c671aba9b198ce87
+-- module Vendor/Whole/Dec31/CurvatureGap/Loop.lean 6e51ace59d058748
+-- module Vendor/Whole/Dec31/CurvatureGap/Mix.lean be3b2106d381d009
+-- module Vendor/Whole/Dec31/CurvatureGap/MixStrip.lean 9a3b62b4e92499dc
+-- module Vendor/Whole/Dec31/CurvatureGap/OneLink.lean cfd2c2eef8bd3e2f
+-- module Vendor/Whole/Dec31/CurvatureGap/OneStep.lean e01595b461e97688
+-- module Vendor/Whole/Dec31/CurvatureGap/Poincare.lean 392411152f4f1932
 -- module Vendor/Whole/Nov17/YmGapNewer/CurrentMoment.lean 60a3d6aafaa980cb
 'RH.SwapGrowth.long_doubling2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.full_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -185,11 +192,19 @@
 'RH.GapToStrip.strip_of_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchWide.uniformGap_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PatchWide.smallBox_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FiveProved.uniformGap_of_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FiveProved.gap_ranges_with_szz' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FiveProved.szz_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.curvature_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.walk_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.mean_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.uniformGap_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.smallBox_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.gap_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.shenZhuZhuEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.wilson_loop_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.poincare_every_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.mix_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.noZeros_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CurvatureGap.noZeros_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FiveProved.smallBox_of_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FiveProved.smallBox_ranges_with_szzEnds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FiveProved.blockW_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FiveProved.purer_iff_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FiveProved.defB_chain_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -352,3 +367,4 @@
 'RH.YMLight.twoLoop_exponent_su2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.fixed_rate_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YMLight.not_matched_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 33406 MB, largest Lean process 10661 MB, 29 s compiling, done

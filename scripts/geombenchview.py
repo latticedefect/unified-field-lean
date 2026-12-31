@@ -1103,7 +1103,7 @@ footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padd
   Δ = 4 log Z(n, w) − log Z(2n, 2w) joins four copies into the torus of twice the side; everything proportional to the area cancels in Δ.
   The Lean recursion: if Δ ≤ 2⁻¹⁰ at one box, doubling the box at most squares it (times 64), so it falls doubly exponentially, and the second
   eigenvalue stays below e<sup>−log 2 / n</sup> times the first at every doubled volume. That is a gap from one number at one box. Its inputs are
-  hypotheses there. For Yang–Mills in four dimensions the tree's own form of that one box is proved for SU(2) up to β = 11/25, for SU(3) up to 3/20 and for every SU(N) with N ≥ 4 up to 1/6, and is open at weak
+  hypotheses there. For Yang–Mills in four dimensions the tree's own form of that one box is proved for SU(2) up to β = 11/25, for SU(3) below 9/40 and for every SU(N) with N ≥ 4 below N²/40, and is open at weak
   coupling (<a href="yangmills.html">the Yang–Mills page</a>). Below, the same quantities are computed exactly on a stand-in, the two-dimensional Ising
   model on a torus above its critical temperature.</p>
   <div class="card facts" id="yt-facts" style="margin-bottom:14px"></div>
