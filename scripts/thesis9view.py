@@ -262,7 +262,7 @@ def main():
     need('Vendor/Whole/Dec14/HorizonHecke/HorizonHecke.lean', 'def heat (d ρ : ℝ) : ℝ := d * ρ + (d - 2) / ρ', 'def freeEnergy (d ρ : ℝ) : ℝ := ρ ^ (d - 2) * (1 - ρ ^ 2)')
     need('Vendor/Whole/Dec30/HotHole/HotHole.lean', 'def mass (d ρ : ℝ) : ℝ := (d - 1) * (ρ ^ d + ρ ^ (d - 2))')
     need('Vendor/Whole/Dec27/PastExtremal/CarryOver.lean', 'def netRatio (q : ℝ) : ℝ := 2 * √q / (q + 1)')
-    need(W + D + 'GapFloor.lean', 'def adsDim (q : ℝ) : ℝ := 2 * q / (q - 1)')
+    need(W + D + 'AdsDim.lean', 'def adsDim (q : ℝ) : ℝ := 2 * q / (q - 1)')
     N.build('thesis9', 'The strong force, Yang–Mills and QED (thesis chapter 9)', CITED, BODY, SCRIPT,
             [('floor', 'The gap floor'), ('surface', 'One surface'), ('tile', 'Tiling and AdS'), ('root', 'What a prime certifies'), ('block', 'The block'),
              ('run', 'The running'), ('ads', 'The AdS side'), ('check', 'The arithmetic'), ('whole', 'Every section'), ('open-s', 'What is proved')], {})

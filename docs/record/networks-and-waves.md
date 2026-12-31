@@ -505,3 +505,7 @@ In Lean: `hop_eq_inv_hecke`, `offShell_slope_is_hessian`, `condenses_iff_horizon
 ## Thesis chapter 5 on the actual network (join 543, 2026-12-30)
 
 `Vendor/Whole/Dec30/ThesisCh5/Network.lean` (`RH.ThesisCh5`, 8 theorems, standard axioms). It joins the tree's November Lean of the 167 network to the chapter. B₂(167) is the Φ₂-correspondence on the 15 supersingular j-invariants of 167 over 𝔽₁₆₇[i]. Frobenius, which moves exactly the four j's outside 𝔽₁₆₇, is a symmetry, and the golden pair is its odd sector. Graph RH puts every cusp eigenvalue in the band |λ| ≤ 2√2, which is the hypothesis of joins 533 and 537. At the photon's Hagedorn point the holonomy Hessian is at least 1 − 2√2/3 on the cusp space.
+
+## Thesis chapter 5 laid out by what it needs (join 551, 2026-12-30)
+
+The hopping algebra of chapter 5 is in `ThesisCh5/Hop.lean`, 0.4 GB of compiled imports. The photon-first statement now holds for every Ramanujan half-step family (`ThesisCh5/Family.lean`, through join 536's `eigen_sq_le`): the 167 network is one instance, and the families of `ramanujan_every_level` give it at every prime level (`ThesisCh5/EveryLevel.lean`). The Serre chain is imported only by the two theorems that use Serre's law, and `adsDim` moved to `ThesisCh9/AdsDim.lean`, so Readings no longer loads it (9.2 GB to 6.0 GB).

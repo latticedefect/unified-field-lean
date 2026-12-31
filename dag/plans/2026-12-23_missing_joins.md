@@ -15160,3 +15160,43 @@ Tom, on join 532: "isn't this huge math wise and should connect". Lean: `Vendor/
 **Triviality.** `twinFrey_cubic` and `twinFrey_Δ` are identities from `freyAB_Δ`; `twinFrey_bad_primes` is primality; `twinFrey_sheet`, `twinFrey_good_hole` and `twin_pair_past_edge` are the tree's theorems at `A = n`, `B = 2`; `two_fricke_signs` is `twin_frey_parity` with multiplicativity of `μ`. The content is the reading.
 
 **Not here.** The Frey curve's local root numbers (Rohrlich), which would identify the product with its root number; the parity theorem for the family; `TwinParityZ`.
+
+## 551. Chapter 5 laid out by what each statement needs: the hopping in a 0.4 GB core, photon-first for every Ramanujan half-step family and at every prime level, the 167 network as one instance, and the Serre chain only where Serre is used, 2026-12-30
+
+Tom: "why wouldn't we see what we need and see how it builds in the tree more elegantly", "WHY don't you read it and see if we can be more elegant", "that looks like stale lean that could be intergrated in the more recent work", "Read the core, then build". Lean, in `Vendor/Whole/Dec30/`:
+- new: `ThesisCh5/Hop.lean`, `ThesisCh5/Family.lean`, `ThesisCh5/EveryLevel.lean`, `ThesisCh9/AdsDim.lean`;
+- reorganised: `ThesisCh5/Hagedorn.lean`, `ThesisCh5/Readings.lean`, `ThesisCh5/Network.lean`, `ThesisCh9/GapFloor.lean`.
+
+The axiom prints are in `ThesisCh5/Axioms.lean`, `NetworkAxioms.lean` and `EveryLevelAxioms.lean`, all standard. The receipt `compute/sage/thesis_ch5/axioms.out` is now 40 lines. Every module was rebuilt one at a time under memguard.
+
+**What was measured** (import closures, by compiled size):
+- Hagedorn.lean and Readings.lean each loaded 10.2 GB, because of SerreExchange (9.3 GB) and GapFloor (10.2 GB).
+- Readings used only `adsDim` from GapFloor. Network and any user of the hopping needed only the hop algebra, which is Mathlib's `Pow.Real` and `Trigonometric.Basic`, 0.4 GB.
+- The framework for the networks is `YangMills.HalfStepFamily` (`Definitions/Def_U64_LatticeClasses`, with the 167 family `level167_two`), together with join 536's `RH.OpenEnd.WindingFamily.eigen_sq_le` (1.9 GB).
+
+**The layout.**
+- **`Hop.lean`** (0.4 GB): join 533's `hop`, `pencil_split`, `hop_exponent`, `hop_symm`, `hop_le`, `hop_edge`, `hop_photon`, `critical_hop`, `photon_first`, `pencil_pos`, moved with their names.
+- **`Hagedorn.lean`** keeps the two theorems that use Serre: `photon_first_tower` (GapFloor) and `cusp_free_energy` (SerreExchange), with `hagedorn_free_energy`.
+- **`ThesisCh9/AdsDim.lean`** (0.6 GB): `adsDim`, `two_lt_adsDim`, `degree_adsDim`, `adsDim_two`, `adsDim_three`, moved out of GapFloor, which imports it.
+- **Readings.lean** now imports Hop and AdsDim. Its build peak went from 9.2 GB to 6.0 GB.
+- **`Family.lean`** (about 6 GB peak), every Ramanujan half-step family:
+  - **`family_band`**: |λ| ≤ 2√q, from `eigen_sq_le`;
+  - **`photon_first_family`**: the margin (√q − 1)²/(q + 1) at the photon's point;
+  - **`family_never_condenses`**: 1 − λ·hop(q, t) ≥ 0 at every real t;
+  - **`photon_first_167`**: the level-167 instance through `level167_two_ramanujan_vendored`.
+- **`EveryLevel.lean`** (7.9 GB peak), **`photon_first_every_level`**: at every prime level p and prime ℓ ≠ p, the family of `RH.FltInputs.ramanujan_every_level` has the photon first by (√ℓ − 1)²/(ℓ + 1), and no other mode condenses at a real hopping.
+- **Network.lean**:
+  - **`family_is_network`**: `level167_two` counts with B₂(167).
+  - **`photon_first_network`**: `photon_first` applied by name on the actual matrix.
+  - **`cusp_in_band`** now cites the kernel-checked certificate `brandt167_ramanujan_vendored` (λ² ≤ 8).
+
+**Corrected.** Join 543's `cusp_in_band` had derived |λ| ≤ 2√2 back from graph RH, but graph RH is built on that same certificate. The tree states the fact three more times: `GapSurvival.ramanujan_two`, `EsTower.L167_ramanujan_abs_vendored` and `Ramanujan167.brandt167_ramanujan_vendored`. It now cites the certificate.
+
+**Duplicates recorded, not removed.**
+- `eigen_sq_le`: `Dec29/ThesisCh14/EveryLevel` and `Dec30/OpenEnd/WindingFamily`.
+- B₂(167) = `brandt167`: `GapSurvival.B167_eq_brandt` and `ThesisCh5.same_matrix`.
+- The frozen copies of the matrix in the November files, now tied together by `same_matrix` and `family_is_network`.
+
+**What it teaches.** Chapter 5's photon-first statement is a theorem about every lattice family with Ward's q + 1 and Eichler's balance once Ramanujan holds, and Ramanujan holds at every prime level. The 167 network is one instance; its Φ₂, Frobenius and golden facts are the only statements that are its own. The heavy chains now sit only under the theorems that use them: Serre's law under the tower and the free energy, FLT's every-level chain under the every-level instance.
+
+**Triviality.** `family_band` is `eigen_sq_le` with a square root. The family and every-level statements are `photon_first` and `hop_le` applied to it. The content is the layout and the generality: one statement for every family, proved once.

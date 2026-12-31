@@ -3,6 +3,7 @@ import Vendor.Nov01.Connect167
 import Vendor.Nov01.GoldenFive
 import Vendor.Nov01.Ramanujan167
 import Vendor.Nov01.RicciBrandt.Ricci167
+import Vendor.Whole.Dec30.ThesisCh5.Family
 
 /-!
 # Thesis chapter 5 on the actual network: the Φ₂-correspondence, the Frobenius flip, the band and the Hagedorn margin
@@ -24,7 +25,9 @@ This file makes the copies one matrix and puts the chapter's statements on it.
 * `RH.Thesis.FLT167`: `brandt167_eq_card_isoNbr_vendored`, `fibrePoly_phiTwo_ssJ_vendored` (FLT's `Φ₂(jᵢ, Y)` factors over
   the `j`'s with multiplicities `B_ij`), `brandt167_frob_invariant_vendored`.
 * `RH.Thesis.GoldenFive`: `brandt167_gold1_vendored`, `brandt167_gold2_vendored`.
-* `RH.Thesis.Ramanujan167`: `brandt167_ihara_rh_vendored` (every photon-free Ihara root has `|u|² = ½`).
+* `RH.Thesis.Ramanujan167`: `brandt167_ramanujan_vendored` (`λ² ≤ 8`), `brandt167_ihara_rh_vendored` (every photon-free
+  Ihara root has `|u|² = ½`).
+* `YangMills.level167_two` (the half-step family at `(167, 2)`); join 533's `photon_first`, through `Family.lean`.
 * `RH.Thesis.RicciBrandt167.L167_gap_quad` (`3I − A` is at least `3 − 2√2` on the photon-orthogonal complement).
 * `RH.Thesis.RicciClip.H167_ker_eq_span_photon`.
 
@@ -38,10 +41,14 @@ This file makes the copies one matrix and puts the chapter's statements on it.
 * **`golden_is_frobenius_odd`**: the two golden vectors `e₄ − e₆` and `e₇ − e₈` are odd under Frobenius;
   `B167` maps them as `(x, y) ↦ (y, x − y)` up to sign (`B(e₄ − e₆) = −(e₇ − e₈)`, `B(e₇ − e₈) = −(e₄ − e₆) − (e₇ − e₈)`);
   and `B² + B − 1` kills both. Chapter 5 §5.3.3 and the Frobenius-flip addendum, on the actual matrix.
-* **`cusp_in_band`**: every photon-free eigenvalue of `B₂(167)` has `|λ| ≤ 2√2`. This follows from graph RH. If `λ² > 8`, the
-  two real Ihara roots `(λ ± √(λ² − 8))/4` would both have square `½` while their product is `½`, which forces `λ = 0`. This is
-  the hypothesis of join 533's `photon_first` and of join 537's `no_condensation_below_edge` at `q = 2`, now discharged on
-  the real network.
+* **`cusp_in_band`**: every photon-free eigenvalue of `B₂(167)` has `|λ| ≤ 2√2`, from the kernel-checked certificate
+  `brandt167_ramanujan_vendored` (`λ² ≤ 8`, an exact LDL factorisation over `ℚ`). Graph RH is a consequence of that
+  certificate, not its source. (The first version of this file derived the bound back from graph RH, a fourth copy of one
+  fact; corrected 2026-12-30.)
+* **`family_is_network`**: the framework's half-step family `level167_two` counts with this matrix, so `Family.lean`'s
+  `photon_first_167` and the statements here are about one object.
+* **`photon_first_network`**: join 533's `photon_first` on the actual network: `1 − λ/3 ≥ (√2 − 1)²/3` for every
+  photon-free mode.
 * **`hagedorn_margin_network`**: at the photon's Hagedorn point the holonomy Hessian `(3I − A)/3` is at least
   `1 − 2√2/3 = 0.0572` on the photon-orthogonal complement. This is chapter 5 item (x) as an operator inequality on `ℝ¹⁵`.
 * **`network`**: all of it in one statement, with the photon as the only zero mode of `H`.
@@ -54,11 +61,12 @@ This file makes the copies one matrix and puts the chapter's statements on it.
   network condenses before the photon, and none has a real horizon.
 
 **What it is not.** The identification of `isoNbr` with isogenies is through FLT's `Φ₂` (the modular polynomial), not
-through an elliptic-curve isogeny API. `cusp_in_band` gives `≤`, not the strict `2.639 < 2√2` that the computed spectrum shows.
+through an elliptic-curve isogeny API. `cusp_in_band` gives `≤`, not the strict `2.639 < 2√2` that the computed spectrum shows. The 167-only facts (`Φ₂`,
+Frobenius, the golden vectors) stay here; the statements that hold for every Ramanujan family are in `Family.lean`.
 
 **Triviality check.**
 * `same_matrix` and the golden actions are finite checks on 15 × 15 integer data.
-* `cusp_in_band` is the Vieta argument above, on top of graph RH.
+* `cusp_in_band` is the certificate with a square root; `photon_first_network` is join 533's `photon_first` applied to it.
 * The margin is `L167_gap_quad` divided by 3.
 * The content is the joining: the tree's Lean of the actual curves now carries the chapter's statements.
 -/
@@ -111,33 +119,28 @@ theorem golden_is_frobenius_odd :
 theorem cusp_in_band (v : Fin 15 → ℝ) (lam : ℝ) (hv : B167.map (Int.cast : ℤ → ℝ) *ᵥ v = lam • v)
     (hperp : (fun i => (RH.Thesis.Ramanujan167.mass167 i : ℝ)) ⬝ᵥ v = 0) (hne : v ≠ 0) : |lam| ≤ 2 * √2 := by
   rw [← same_matrix.1] at hv
-  by_contra h
-  push Not at h
-  have h2 : (√2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-  have hs : 0 ≤ √2 := Real.sqrt_nonneg 2
-  have hd : 0 < lam ^ 2 - 8 := by
-    have := abs_nonneg lam
-    have hsq : (2 * √2) ^ 2 < |lam| ^ 2 := by nlinarith
-    rw [sq_abs] at hsq
-    nlinarith
-  set r := √(lam ^ 2 - 8) with hrdef
-  have hr : r ^ 2 = lam ^ 2 - 8 := Real.sq_sqrt hd.le
-  have hr0 : 0 < r := Real.sqrt_pos.2 hd
-  have key : ∀ u : ℝ, 2 * u ^ 2 - lam * u + 1 = 0 → u ^ 2 = 1 / 2 := by
-    intro u hu
-    have hc : 2 * (u : ℂ) ^ 2 - (lam : ℂ) * (u : ℂ) + 1 = 0 := by exact_mod_cast hu
-    have := RH.Thesis.Ramanujan167.brandt167_ihara_rh_vendored v lam hv hperp hne (u : ℂ) hc
-    rw [Complex.normSq_ofReal] at this
-    nlinarith [this]
-  have e1 := key ((lam + r) / 4) (by nlinarith [hr])
-  have e2 := key ((lam - r) / 4) (by nlinarith [hr])
-  have hlr : lam * r = 0 := by nlinarith [e1, e2]
-  have hl : lam = 0 := by
-    rcases mul_eq_zero.mp hlr with h0 | h0
-    · exact h0
-    · exact absurd h0 hr0.ne'
-  rw [hl] at hd
-  norm_num at hd
+  have h := RH.Thesis.Ramanujan167.brandt167_ramanujan_vendored v lam hv hperp hne
+  have h8 : √8 = 2 * √2 := by
+    rw [show (8 : ℝ) = 2 ^ 2 * 2 by norm_num, Real.sqrt_mul' _ (by norm_num), Real.sqrt_sq (by norm_num)]
+  rw [← h8]
+  exact Real.abs_le_sqrt h
+
+/-- **The level-167 half-step family is this matrix**: `level167_two`, the framework's family at `(167, 2)`, counts with
+`B₂(167)`. -/
+theorem family_is_network (i j : Fin 15) : ((YangMills.level167_two.count i j : ℕ) : ℤ) = B167 i j := by
+  have h : (Matrix.of fun i j => ((YangMills.brandt167 i j : ℕ) : ℤ) : Matrix (Fin 15) (Fin 15) ℤ) = B167 := by
+    decide +kernel
+  show ((YangMills.brandt167 i j : ℕ) : ℤ) = B167 i j
+  exact congrFun (congrFun h i) j
+
+/-- **The photon condenses first on the actual network**: join 533's `photon_first` at `q = 2`, its hypothesis discharged by
+`cusp_in_band`. -/
+theorem photon_first_network (v : Fin 15 → ℝ) (lam : ℝ) (hv : B167.map (Int.cast : ℤ → ℝ) *ᵥ v = lam • v)
+    (hperp : (fun i => (RH.Thesis.Ramanujan167.mass167 i : ℝ)) ⬝ᵥ v = 0) (hne : v ≠ 0) :
+    (√2 - 1) ^ 2 / 3 ≤ 1 - lam / 3 ∧ 0 < (√2 - 1) ^ 2 / 3 := by
+  have h := photon_first (q := 2) (by norm_num) (cusp_in_band v lam hv hperp hne)
+  rw [show (2 : ℝ) + 1 = 3 by norm_num] at h
+  exact h
 
 /-- **The Hagedorn margin on the actual network**: the holonomy Hessian `(3I − A)/3` at the photon's point is at least
 `1 − 2√2/3` on the photon-orthogonal complement. -/

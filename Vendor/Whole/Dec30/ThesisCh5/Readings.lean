@@ -1,4 +1,5 @@
-import Vendor.Whole.Dec30.ThesisCh5.Hagedorn
+import Vendor.Whole.Dec30.ThesisCh5.Hop
+import Vendor.Whole.Dec30.ThesisCh9.AdsDim
 import Vendor.Whole.Dec14.HorizonFreeEnergy.HorizonFreeEnergy
 import Vendor.Whole.Nov17.ThesisFinalLean.Framework.Substrate.HagedornGibbsBias
 import Vendor.Whole.Nov17.ThesisFinalLean.Framework.Substrate.SpinlessBootstrap

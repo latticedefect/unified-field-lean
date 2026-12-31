@@ -1,7 +1,10 @@
 -- module Vendor/Nov01/RicciBrandt/BrandtMatrix167.lean 2d8941fbf3741684
--- module Vendor/Whole/Dec30/ThesisCh5/Hagedorn.lean 522b6db9c7e40b85
--- module Vendor/Whole/Dec30/ThesisCh5/Network.lean 3c071acc1743f667
--- module Vendor/Whole/Dec30/ThesisCh5/Readings.lean ab6b834afe65b155
+-- module Vendor/Whole/Dec30/ThesisCh5/EveryLevel.lean 64267cdac9bda6b9
+-- module Vendor/Whole/Dec30/ThesisCh5/Family.lean 20cd2120d8ea6a86
+-- module Vendor/Whole/Dec30/ThesisCh5/Hagedorn.lean 51b44bff0a1f203d
+-- module Vendor/Whole/Dec30/ThesisCh5/Hop.lean 3f6950393404ea1b
+-- module Vendor/Whole/Dec30/ThesisCh5/Network.lean 0da1aad4f5a6d91e
+-- module Vendor/Whole/Dec30/ThesisCh5/Readings.lean e1738a3306315682
 -- module Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/HagedornGibbsBias.lean 218e3e726bd4210c
 -- module Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/SpinlessBootstrap.lean 79aec3a1559c1c33
 'RH.Thesis.Framework.Brandt.b167_photon_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -25,10 +28,15 @@
 'RH.ThesisCh5.hop_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.critical_hop' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.photon_first' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.ThesisCh5.photon_first_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.pencil_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.photon_first_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.cusp_free_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.hagedorn_free_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.family_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.photon_first_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.family_never_condenses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.photon_first_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.photon_first_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.hop_eq_inv_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.rung_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.offShell_slope_is_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -50,6 +58,8 @@
 'RH.ThesisCh5.cusp_in_band' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.hagedorn_margin_network' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh5.network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.family_is_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh5.photon_first_network' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Framework.Substrate.HagedornGibbsBias.quartic_closed_form' depends on axioms: [propext, Quot.sound]
 'Framework.Substrate.HagedornGibbsBias.hyper_quartic_closed_form' depends on axioms: [propext, Quot.sound]
 'Framework.Substrate.HagedornGibbsBias.bartholdi_ihara_end' depends on axioms: [propext, Quot.sound]
@@ -79,4 +89,4 @@
  Classical.choice,
  Quot.sound]
 'Framework.Substrate.SpinlessBootstrap.photon_past_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7462 MB, largest Lean process 5544 MB, 24 s compiling, done
+memguard: lowest available 18990 MB, largest Lean process 2742 MB, 2 s compiling, done

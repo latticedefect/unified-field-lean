@@ -1,3 +1,4 @@
+import Vendor.Whole.Dec30.ThesisCh5.Hop
 import Vendor.Whole.Dec30.OpenEnd.SerreExchange
 import Vendor.Whole.Dec30.ThesisCh9.GapFloor
 
@@ -20,7 +21,11 @@ readings are made exact and joined to the tree.
 `plancherel_cont`; `RH.ThesisCh9.gap_ge`, `gap_floor_isGLB`, `floor_is_window` (Deligne's floor as the exact infimum over the
 supersingular tower, and over `q + 1` the AdS window).
 
-**What is proved here.**
+**Where things are (2026-12-30).** The hopping algebra (`hop`, `pencil_split`, `hop_exponent`, `hop_symm`, `hop_le`, `hop_edge`,
+`hop_photon`, `critical_hop`, `photon_first`, `pencil_pos`) is in `ThesisCh5/Hop.lean`, which needs only Mathlib. This file keeps
+the two theorems that need the Serre chain: `photon_first_tower` (GapFloor) and `cusp_free_energy` (SerreExchange).
+
+**What is proved here (with Hop.lean).**
 * `hop q t = t/(1 + qt²)`: the hopping (the weight of one letter, the cost per flip) at which a mode condenses, written in the
   pencil variable `t`. **`pencil_split`**: `(1 + qt²)(1 − a·hop q t) = 1 − at + qt²`: the linear kernel `1 − uB` of the holonomy
   model and of the Wilson fermion (§5.5.1) is the Ihara pencil `1 − tB + qt²` of Theorem 1.6.K, divided by `1 + qt²`.
@@ -68,90 +73,6 @@ namespace RH.ThesisCh5
 
 open Real RH.HeckeAngleLaw RH.OpenEnd.SerreExchange
 
-/-- The hopping at which a mode condenses, in the pencil variable `t`. -/
-def hop (q t : ℝ) : ℝ := t / (1 + q * t ^ 2)
-
-/-- **The linear kernel is the Ihara pencil over `1 + qt²`.** -/
-theorem pencil_split {q t : ℝ} (hq : 0 ≤ q) (a : ℝ) : (1 + q * t ^ 2) * (1 - a * hop q t) = 1 - a * t + q * t ^ 2 := by
-  have h : 0 < 1 + q * t ^ 2 := by positivity
-  unfold hop
-  field_simp
-  ring
-
-/-- **The Hagedorn hopping is the exponent object inverted**: `hop q (q^{−s}) = 1/(q^s + q^{1−s})`. -/
-theorem hop_exponent {q : ℝ} (hq : 0 < q) (s : ℝ) : hop q (q ^ (-s)) = 1 / (q ^ s + q ^ (1 - s)) := by
-  have ha : 0 < q ^ s := rpow_pos_of_pos hq s
-  unfold hop
-  rw [rpow_neg hq.le, rpow_sub hq, rpow_one]
-  field_simp
-
-/-- **The functional equation**: `hop` is invariant under `t ↦ 1/(qt)`. -/
-theorem hop_symm {q t : ℝ} (hq : 0 < q) (ht : t ≠ 0) : hop q (1 / (q * t)) = hop q t := by
-  have h1 : 0 < 1 + q * t ^ 2 := by positivity
-  unfold hop
-  field_simp
-  ring
-
-/-- **Real hopping never passes the Ramanujan edge**: `|hop q t| ≤ 1/(2√q)`. -/
-theorem hop_le {q : ℝ} (hq : 0 < q) (t : ℝ) : |hop q t| ≤ 1 / (2 * √q) := by
-  have h1 : 0 < 1 + q * t ^ 2 := by positivity
-  have hs : 0 < √q := sqrt_pos.2 hq
-  unfold hop
-  rw [abs_div, abs_of_pos h1, div_le_div_iff₀ h1 (by positivity)]
-  have hsq : √q ^ 2 = q := sq_sqrt hq.le
-  have ht : |t| ^ 2 = t ^ 2 := sq_abs t
-  nlinarith [sq_nonneg (√q * |t| - 1), abs_nonneg t]
-
-/-- The edge is reached at `t = 1/√q`, that is `s = ½`. -/
-theorem hop_edge {q : ℝ} (hq : 0 < q) : hop q (1 / √q) = 1 / (2 * √q) := by
-  have hs : 0 < √q := sqrt_pos.2 hq
-  have hsq : √q ^ 2 = q := sq_sqrt hq.le
-  unfold hop
-  field_simp
-  rw [hsq]
-  ring
-
-/-- The photon's Hagedorn hopping: `t = 1/q`, that is `s = 1`, gives `1/(q + 1)`. -/
-theorem hop_photon {q : ℝ} (hq : 0 < q) : hop q (1 / q) = 1 / (q + 1) := by
-  unfold hop
-  field_simp
-
-/-- **On the critical circle the hopping is real**: for `t = e^{iθ}/√q`, `t/(1 + qt²) = 1/(2√q cos θ)`, the Hagedorn point of the
-mode `2√q cos θ`. -/
-theorem critical_hop {q θ : ℝ} (hq : 0 < q) (hc : Real.cos θ ≠ 0) :
-    let t : ℂ := Complex.exp (θ * Complex.I) / (√q : ℂ)
-    t / (1 + (q : ℂ) * t ^ 2) = 1 / (2 * (√q : ℂ) * (Real.cos θ : ℂ)) := by
-  intro t
-  have hs : (√q : ℂ) ≠ 0 := by exact_mod_cast (sqrt_pos.2 hq).ne'
-  have hsq : (√q : ℂ) ^ 2 = (q : ℂ) := by exact_mod_cast sq_sqrt hq.le
-  have he : Complex.exp (θ * Complex.I) ≠ 0 := Complex.exp_ne_zero _
-  have hcos : ((Real.cos θ : ℝ) : ℂ) = (Complex.exp (θ * Complex.I) + Complex.exp (-(θ * Complex.I))) / 2 := by
-    rw [Complex.ofReal_cos, Complex.cos]
-    congr 2
-    ring_nf
-  have hinv : Complex.exp (θ * Complex.I) * Complex.exp (-(θ * Complex.I)) = 1 := by
-    rw [← Complex.exp_add]; simp
-  have hc' : ((Real.cos θ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hc
-  have key : 1 + (q : ℂ) * t ^ 2 = Complex.exp (θ * Complex.I) * (2 * ((Real.cos θ : ℝ) : ℂ)) := by
-    simp only [t]
-    rw [div_pow, hsq, mul_div_cancel₀ _ (by exact_mod_cast hq.ne' : (q : ℂ) ≠ 0), hcos]
-    linear_combination (-1 : ℂ) * hinv
-  rw [key]
-  simp only [t]
-  field_simp
-
-/-- **The photon condenses first.** At the photon's Hagedorn hopping `1/(q + 1)` every mode with `|a| ≤ 2√q` has Hessian
-`1 − a/(q + 1)` at least `(√q − 1)²/(q + 1)`, which is positive. -/
-theorem photon_first {q a : ℝ} (hq : 1 < q) (ha : |a| ≤ 2 * √q) :
-    (√q - 1) ^ 2 / (q + 1) ≤ 1 - a / (q + 1) ∧ 0 < (√q - 1) ^ 2 / (q + 1) := by
-  have hq1 : 0 < q + 1 := by linarith
-  have hs1 : 1 < √q := by
-    rw [show (1 : ℝ) = √1 by simp]; exact sqrt_lt_sqrt (by norm_num) hq
-  have hsq : √q ^ 2 = q := sq_sqrt (by linarith)
-  refine ⟨?_, div_pos (by nlinarith) hq1⟩
-  rw [div_le_iff₀ hq1, sub_mul, div_mul_cancel₀ _ hq1.ne']
-  nlinarith [le_abs_self a]
-
 /-- **The margin over the supersingular tower is exact.** On the networks of `T_ℓ` at every prime level the Hessians
 `1 − l/(ℓ + 1)` of the cusp modes at the photon's Hagedorn point are at least `(√ℓ − 1)²/(ℓ + 1)`, and that is their greatest
 lower bound. -/
@@ -173,16 +94,6 @@ theorem photon_first_tower (ℓ : Nat.Primes) :
     have := hb ⟨j, l, hl, rfl⟩
     rw [le_sub_iff_add_le, ← le_sub_iff_add_le', div_le_iff₀ hL] at this
     nlinarith
-
-/-- `1 − λt + qt² > 0` on the band when `√q|t| < 1`. -/
-theorem pencil_pos {q t θ : ℝ} (hq : 0 < q) (ht : |√q * t| < 1) : 0 < 1 - 2 * √q * Real.cos θ * t + q * t ^ 2 := by
-  have hsq : √q ^ 2 = q := sq_sqrt hq.le
-  have hc := Real.abs_cos_le_one θ
-  have h1 : |2 * √q * Real.cos θ * t| ≤ 2 * |√q * t| := by
-    rw [show 2 * √q * Real.cos θ * t = 2 * Real.cos θ * (√q * t) by ring, abs_mul, abs_mul, abs_two]
-    nlinarith [abs_nonneg (√q * t)]
-  have h2 : q * t ^ 2 = |√q * t| ^ 2 := by rw [sq_abs, mul_pow, hsq]
-  nlinarith [le_abs_self (2 * √q * Real.cos θ * t), abs_nonneg (√q * t)]
 
 /-- **The free energy per twisted sector in the large-level limit.** -/
 theorem cusp_free_energy {q t : ℝ} (hq : 1 < q) (ht : |√q * t| < 1) :

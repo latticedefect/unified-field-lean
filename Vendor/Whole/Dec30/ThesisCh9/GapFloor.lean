@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec28.SerreLaw.Joins
 import Vendor.Whole.Dec14.GapSurvival.GapSurvival
+import Vendor.Whole.Dec30.ThesisCh9.AdsDim
 
 /-!
 # Thesis chapter 9: the gap floor `(√q − 1)²` is the exact infimum over the supersingular tower
@@ -159,24 +160,8 @@ theorem gap_floor_isGLB (ℓ : Nat.Primes) :
 
 /-! ## The floor is the window between the two black-hole temperatures -/
 
-/-- The boundary dimension whose AdS–Schwarzschild horizon equation has Hecke degree `q`: `d = 2q/(q − 1)`. -/
-def adsDim (q : ℝ) : ℝ := 2 * q / (q - 1)
+-- `adsDim`, `two_lt_adsDim`, `degree_adsDim`, `adsDim_two`, `adsDim_three` live in `ThesisCh9/AdsDim.lean` (light: only `RH.HorizonHecke`).
 
-theorem two_lt_adsDim {q : ℝ} (hq : 1 < q) : 2 < adsDim q := by
-  unfold adsDim
-  rw [lt_div_iff₀ (by linarith)]
-  linarith
-
-theorem degree_adsDim {q : ℝ} (hq : 1 < q) : RH.HorizonHecke.degree (adsDim q) = q := by
-  unfold RH.HorizonHecke.degree adsDim
-  have h1 : q - 1 ≠ 0 := by linarith
-  have h2 : 2 * q / (q - 1) - 2 = 2 / (q - 1) := by field_simp; ring
-  rw [h2]
-  field_simp
-
-theorem adsDim_two : adsDim 2 = 4 := by norm_num [adsDim]
-
-theorem adsDim_three : adsDim 3 = 3 := by norm_num [adsDim]
 
 /-- **The normalised floor is the black-hole window**: `(√q − 1)²/(q + 1) = 1 − T_min/T_HP = 1 − sech η_q`, for the
 AdS–Schwarzschild horizon whose Hecke factor has degree `q`. -/
