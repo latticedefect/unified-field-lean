@@ -81,7 +81,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @latticegravity: Regge calculus on the D₄ lattice; linearised Einstein equation on links; perfect and strongly perfect lattices; Goldstone's theorem for the metric
 - plain: Einstein's equation read off the lengths of the links of a lattice
-- names: `wayCurv` `regge_is_wayCurv` `FreeWays` `WaysEinstein` `WaysJoins` `Protected` `long_waves_free` `cross_is_residue` `ways_are_frobenius` `departure_is_frobenius` `Splitting` `eighth_eigenform` `strain_law` `CellWaves` `Cayley's cubic` `waves_part` `birefringence` `forced` `rung_split` `rungNum` `4.6.a.a` `rung_eigenform` `split_is_frobenius` `spins_and_grows` `16-cell` `einstein_on_star` `einstein_from_light` `stress tensor` `deficit angle` `Regge` `16-cell` `24-cell` `Goldstone` `eutactic` `lattice gas`
+- names: `wayCurv` `regge_is_wayCurv` `FreeWays` `WaysEinstein` `WaysJoins` `Protected` `long_waves_free` `cross_is_residue` `ways_are_frobenius` `departure_is_frobenius` `Splitting` `eighth_eigenform` `strain_law` `CellWaves` `Cayley's cubic` `waves_part` `birefringence` `forced` `rung_split` `rungNum` `4.6.a.a` `rung_eigenform` `split_is_frobenius` `spins_and_grows` `rung_waves` `Law.wave_iff` `16-cell` `einstein_on_star` `einstein_from_light` `stress tensor` `deficit angle` `Regge` `16-cell` `24-cell` `Goldstone` `eutactic` `lattice gas`
 - numbers: `2, −½, ½` `Ric(v,v) − ⅓ R g(v,v)` `2/(n+2)`
 - where: Dec30/ThesisDirac, Dec30/WaysJoins, Dec24/GravityLaw/Linearised
 

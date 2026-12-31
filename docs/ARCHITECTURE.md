@@ -145,6 +145,8 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | on the lattice with 24 neighbours Regge's equation of a link is, for weak fields, one sum over 29 lengths, Ricci's curvature | `RH.WaysJoins.regge_is_wayCurv` |
 | there the two shapes of a gravitational wave run at `1 ± c q²`, with `c` the form of the eighth degree that Hurwitz's units keep | `RH.WaysJoins.waves_part`, `eighth_kept` |
 | the units allow no other splitting at this order, for any balanced law of one strain on the cells; on the rung of norm `m` its number is a coefficient of `η(2z)¹²`, whose square is `Δ` | `RH.WaysJoins.forced`, `rung_split`, `rung_square` |
+| on every odd rung whose number is not 0 both waves are there | `RH.WaysJoins.rung_waves`, `Law.wave_iff` |
+| the third rung has every wave of the first, at the same wave numbers | `RH.WaysJoins.first_and_third`, `gravity_on_three` |
 | that number is a trace of Frobenius at all but finitely many primes | `RH.WaysJoins.rung_eigenform`, `rung_galois`, `split_is_frobenius` |
 | every wave of the lattice that strains a cell spins in space and grows or decays in the lattice's time, at every wave number | `RH.WaysJoins.spins_and_grows` |
 | no mass of the waves escapes up the cusp; their symmetric square is entire | `RH.GravityLaw.NoEscapeProof.noEscape` |

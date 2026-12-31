@@ -16360,6 +16360,7 @@ import Vendor.Whole.Dec30.WaysJoins.RungForm
 import Vendor.Whole.Dec30.WaysJoins.SpinGrow
 import Vendor.Whole.Dec30.WaysJoins.RungEigen
 import Vendor.Whole.Dec30.WaysJoins.RungFrobenius
+import Vendor.Whole.Dec30.WaysJoins.RungWaves
 import Vendor.Whole.Dec30.WaysJoins.Axioms
 import Vendor.Whole.Dec30.HermiteJoin.Hermite
 import Vendor.Whole.Dec30.HermiteJoin.Twin

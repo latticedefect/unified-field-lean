@@ -16228,3 +16228,20 @@ Tom: "Check Ikeda, then write. Match SchottkyEigen to Ikeda's published eigenval
 **Triviality.** `mu16_eq_chenevierLannes` and `ikeda_eigenvalue` are algebra; the rest are compositions. The content is the identification with the published statement, checked against its text.
 
 **Open.** Lehmer at the primes past `396156469247999` in three classes mod `151653648384000`; Chenevier–Lannes and Ikeda in Lean.
+
+## 607. Waves on every rung: a law has a wave exactly where its condition holds, both waves are there on every odd rung whose number is not 0, and the third rung has every wave of the first, 2026-12-31
+
+Tom: "can you read what we have before joining waves on very rung". Lean: `Vendor/Whole/Dec30/WaysJoins/RungWaves.lean`, and `rung_limit` in `RungSplit.lean`; the folder has 464 theorems (`Axioms.lean`), standard axioms, no `sorry`. An independent reader found no false theorem and eight sentences too wide, now corrected, and saw in the numbers what became `first_and_third`. Checked by the reader from the definitions, to 70 digits: the two roots on the rungs 1, 3, 5, 7, 9 in two directions. The page: `latticegravity.html`, "The splitting on each rung".
+
+**What was in the tree already** (read first). Where the waves of a rung can run: `rung_split`, from `forced` and `rung_eight`. A wave lies on the condition of its law: `Law.cond_of_wave`. Both waves under Regge's rule, by a change of sign: `waves_part`; when there is a gravitational wave: `wave_iff_cubic`. The walk at every prime (`RH.HurwitzWalk`; at 3 `RH.JitterbugPhase.hecke_is_four_ways`, `same_shares`): the same steps, on the forms of one degree. Those waves have no wave number, and one of them serves every rung at once; the waves here travel.
+
+**New in Lean.**
+- **`Law.wave_iff`**: a law has a wave at `K` exactly where its condition holds. This was the missing half.
+- **`rung_waves`**: on an odd rung `m` with `N(m) ≠ 0`, in a direction with `split3 n ≠ 0`, for small `q` there is a wave within `ε q³` of `q (1 + c q²)` and one within `ε q³` of `q (1 − c q²)`, `c = 2 |N(m)| / (m r(m)) · split3 n`. **`waves_without_end`**: so on every odd square rung, since `N(m)/4` is odd exactly there (`rung_parity`, from `rung_tau` and `RH.LeechDesigns.tauZ_zmod_two`); `first_rungs`: on 1, 3, 5, 7.
+- **`first_and_third`**, **`gravity_on_three`**: the law of the third rung has a wave wherever that of the first has one, at the same `K`, long or short; it has others only where the product of the three mean phases is `−1/8`. The mean phases of the third rung are `2bc − a, 2ca − b, 2ab − c` in those of the first (`third_phase`, `two_units`), and its cubic is that of the first times `1 + 8abc`.
+- `first_rung_waves`: the first rung has a wave exactly where the lattice has a gravitational wave.
+- `rung_real`: the condition of a rung is real for a real frequency, by conjugation of quaternions.
+
+**What it teaches.** The two waves need the mirror of the lattice as well as its units: the condition is real because conjugation keeps a rung. One half of the 192 quaternions of norm 7 is kept by the units and not by the mirror, and the roots of its law leave the real numbers at a higher order (computed). The rungs 1 and 3 part their waves alike because their waves are at the same places.
+
+**Not shown.** That `N(m)` is not 0 on every odd rung: none is below 120,000 (computed), and it is a question of Lehmer's kind for `η(2z)¹²`. Where it is 0 the two waves would run together at this order. Even rungs; strong fields; an action on lengths for the rungs above 1.
