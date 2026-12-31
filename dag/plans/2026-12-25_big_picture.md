@@ -8673,3 +8673,13 @@ Join 591. The splitting of 10.526 is a theorem (`waves_part`, `waves_only`, `spl
 **What it says.** `8 E(Y) + Σ E(Y + z) = 0` for the strain of a cell where there is no curvature. A wave solves it where `σ₀σ₁ + σ₁σ₂ + σ₂σ₀ = 0` (`wave_iff`). In smooth space the three `σ` are one and the root is double, two shapes with one speed; the lattice opens it by `c = |a⁸ + 14a⁴b⁴ + b⁸|/12`.
 
 **Next.** The argument from symmetry as a theorem: a rule that is blind to the moves and has the 24 units can only part the two shapes by this form. It would say the same of light, which in the numbers is not touched to this order, since the units keep no form of the second or the fourth degree.
+
+### 10.528 The 30th: symmetry forces the splitting, and Frobenius gives it rung by rung
+
+Join 599. Tom, while it was being proved: "the split is frobius around the circle", "that how anything moves", "so it doing to be generlizated per rung", "I think we have that".
+
+**What it says.** For every condition that Hurwitz's units keep, and every balanced law of one strain on the cells, the two shapes of a gravitational wave can only part by `|a⁸ + 14a⁴b⁴ + b⁸|`, and to this order light runs in the mean (`forced`, `law_forced`). The rule gives one number. On the rung `m` that number is `N(m)`, up to its count of sites (`rung_split`), and `Σ N(m) e^(πi m τ) = H₂H₃H₄/4` (`rung_theta`).
+
+**How it went.** The search came late: `RH.JitterbugPhase` had the step at 3 on spin 4, and reading it showed that the splitting is linear in a form of the fourth degree. Seven rungs by arithmetic then gave `1, −12, 54, −88, −99, 540, −418`, which is `η(2z)¹²`. Its square is `Δ`: `2 · 1 · (−12) = −24 = τ(2)`, `2 · 54 + 144 = 252 = τ(3)`. The reader found no wrong theorem and twelve sentences to take back, one of them that weight 10 comes into the splitting of a rung: it belongs to the form of the eighth degree added up over a star, and not to the square of the splitting.
+
+**Next.** `N` as a Hecke eigenform inside the tree, so that the trace of Frobenius is a theorem here; the rule in which the two shapes run together at this order; light by the same way.
