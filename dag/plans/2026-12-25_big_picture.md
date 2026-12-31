@@ -8653,3 +8653,13 @@ modulo those primes, the 120° turns of the icosahedral Frobenius. Modulo 139 it
 Join 579. Even Hecke–Maaß cusp forms on `SL₂(ℤ)` exist, with no hypothesis (`RH.WaveSystem.Bump.even_waves`): join 570's count gives a nonzero even cusp form; a shrinking bump tends to the identity, so it does not kill that form (`approx_identity`, `selbergEven_bump`); the eigenwave chain, rebuilt for any bump, turns the form into a Laplace and Hecke eigenfunction with no escape of mass (`exists_evenWaveB`). With the count, Selberg's theorem for the even sector is proved in Lean.
 
 **What it teaches.** One smoothing kernel can be blind to the whole cusp spectrum; a family of kernels shrinking to a point cannot be, and the theorem needs only the family.
+
+### 10.526 The 30th: Einstein's equation on a lattice
+
+Tom: "see if we can use the mechanism of number theory frobiewus and get to the physics". Join 586 (`RH.WaysJoins`, 126 theorems, standard axioms); page `latticegravity.html`.
+
+**What it says.** On the lattice with 24 neighbours Regge's equation of a link is, to first order, one sum over 29 lengths, and that sum is Ricci's curvature (`regge_is_wayCurv`, `wayCurv_is_linRicci`). The 24 links are Frobenius at 2 with the curve's 24 symmetries (`ways_are_frobenius`). What is left of a link after dividing by Frobenius is one of `1, ω, ω²`, and that sorts the twelve lengths of a site into ten of a metric, which are free, and two more, which are heavy (`cross_is_residue`, `left_over_twelve`).
+
+**What it teaches.** That moves of the sites change nothing makes the curvature Einstein's. The symmetries of the curve at 2 then say what is left of the lattice. In the fourth power they keep nothing, so every star of steps gives the weak equation from one action (`star_round`, `einstein_on_star`). In the sixth they keep one form, with the traces of a form of weight 8 (`departure_is_frobenius`), and the steps at an odd prime wash it out as fast as Ramanujan's bound allows (`rounder`, `rounder_by_three`).
+
+**A wave feels it** (computed): on the lattice the two shapes of a gravitational wave run at `1 ± c q²` times the speed of light, `c = |a⁸ + 14 a⁴b⁴ + b⁸| / 12` in the spinor of its direction. That form is the one that the 24 symmetries keep in the eighth degree; Frobenius at 2 multiplies it by 16, and its star sums are the numbers of the form of weight 10 and level 2 (`eighth_kept`, `eighth_frobenius`, `eighth_eigenform`). **Taken back:** an earlier reading of the same day, that a wave first feels the sixth power, which was a mean over five modes and no wave. **Next.** The parting of the two shapes as a theorem, and the same for light.

@@ -35,6 +35,10 @@ Each line is a theorem: the two are one object, or one statement.
 | Frey curve | quotient of the time torus of Boyle and Turok's universe by its two sheets | the curve of a sum is a universe folded in half | `RH.InversionPath.frey_is_sheet_quotient` |
 | Rademacher function of a modular geodesic | linking number of the billiard's cycle with the trefoil | a closed bounce is a knot | `RH.GhysLink.ghys` |
 | Einstein's vacuum equations for Bianchi IX | Ricci flow of its space, in imaginary time | one force, two laws | `RH.HalphenFlow.one_force_two_laws` |
+| Regge's equation of a link, on the lattice with 24 neighbours | one sum over 29 lengths, `wayCurv`; Einstein's weak equation | what the angles are missing is a sum of lengths | `RH.WaysJoins.regge_is_wayCurv` |
+| the 24 links of that lattice | Frobenius of the supersingular curve at 2, with its 24 symmetries | each step is a squaring | `RH.WaysJoins.ways_are_frobenius` |
+| first anisotropy of the Hurwitz lattice, in the sixth power | Hecke eigenvalue of the newform of weight 8, level 2 | how far a star of steps is from round is a trace of Frobenius | `RH.WaysJoins.departure_is_frobenius` |
+| birefringence of gravitational waves on the lattice, `|a⁸ + 14 a⁴b⁴ + b⁸|/12` | the octahedral invariant of degree 8; Hecke eigenvalue of the newform of weight 10, level 2 | the two shapes of a gravitational wave part by one form | `RH.WaysJoins.eighth_eigenform` |
 | one-loop running of the SU(2) coupling | Ricci flow of the three-sphere | the coupling runs because the sphere is curved | `RH.FiveProved.coupling_ricciFlow_iff` |
 | Migdal–Kadanoff step keeps the box pure (`Purer`) | Perelman's W-functional is monotone | a doubling loses nothing | `RH.FiveProved.purer_iff_mono` |
 | one-box criterion `SmallBox` | cube defect: `16 log Z(L⁴) − log Z((2L)⁴) < 1/80` | a box against the box twice as big | `RH.DefectClimb.smallBox_iff_cubeDefect` |
@@ -64,6 +68,12 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - plain: empty space bending itself; the equations every universe and hole here solves
 - names: `IsVacuum` `EinsteinEquation` `christoffel` `kerr_isVacuum` `mpMetric_isVacuum` `Bianchi identit` `newton_acceleration` `planeWave` `finrank_graviton`
 - where: Dec24/GravityLaw, Dec25/ColeyProblems
+
+### @latticegravity: Regge calculus on the D₄ lattice; linearised Einstein equation on links; perfect and strongly perfect lattices; Goldstone's theorem for the metric
+- plain: Einstein's equation read off the lengths of the links of a lattice
+- names: `wayCurv` `regge_is_wayCurv` `FreeWays` `WaysEinstein` `WaysJoins` `Protected` `long_waves_free` `cross_is_residue` `ways_are_frobenius` `departure_is_frobenius` `Splitting` `eighth_eigenform` `einstein_on_star` `einstein_from_light` `stress tensor` `deficit angle` `Regge` `16-cell` `24-cell` `Goldstone` `eutactic` `lattice gas`
+- numbers: `2, −½, ½` `Ric(v,v) − ⅓ R g(v,v)` `2/(n+2)`
+- where: Dec30/ThesisDirac, Dec30/WaysJoins, Dec24/GravityLaw/Linearised
 
 ### @billiard: Belinski–Khalatnikov–Lifshitz singularity; Mixmaster, Bianchi IX; cosmological billiard
 - plain: near the bang a universe is a ball bouncing on the modular table
