@@ -15581,3 +15581,23 @@ real period), and those are the twists whose curves have no rational point, for 
 
 **Triviality.** One-prime descent and two finite root checks; the `𝔽₄` statements check sixteen matrices. Not here: the BSD orders (Sage and
 LMFDB, conditional), the Cassels–Tate pairing as an object for abelian surfaces, that the curve's Jacobian is the golden factor of `J₀(167)`.
+
+## 577. The golden steps on the staircase: `4q` is MassRule's interval of the path `(1, 1, (q − 1)/2)`, the golden wave stays inside its light cone, and the path moves at rapidity `½ log(q/3)`, 2026-12-30
+
+Tom: "where does it fit in with time and the windings, how far away from the light cone and each Miller plane", "when you think about the penrose staircase", "prove and link in lean". Lean: `Vendor/Whole/Dec30/ThesisCh7/QuarkStaircase.lean` (`RH.ThesisCh7`), axioms in `ThesisCh7/StaircaseAxioms.lean`, all 11 standard; receipt `compute/sage/thesis_ch7/staircase_axioms.out`. Built under memguard.
+
+**Used by name.** `RH.MassRule.rgb`, `interval_rgb`, `height_rgb`, `plane_rgb`, `rgb_fcc`, `energy_momentum`, `rest_mass`; `RH.ColourStack.colour`; join 569's `golden_shares`; join 557's `goldVec`, `colour`.
+
+**What is here.**
+- `qPath n = rgb 1 1 n`. `qPath_interval` gives `4(2n + 1)`, i.e. `4q`. `qPath_height` gives `n + 2`. `qPath_nhex` gives `(n − 1)²`. `qPath_energy` is MassRule's energy–momentum on it.
+- `qPath_velocity`: `v = (q − 3)/(q + 3)`. `qPath_rapidity`: `(1 + v)/(1 − v) = q/3`.
+- `turn_at_three`: the `q = 3` path is one staircase turn, at rest, colourless, interval 12. `moving_at_five_seven`: the `q = 5, 7` paths are coloured and move.
+- `golden_inside_cone`: the golden values at 3, 5, 7 satisfy `a² <` the path's interval, for both modes. `golden_share_is_cone`: the shares are `a²/interval`.
+- `golden_planes`: the golden wave is zero on green and on the time classes, with weight `1 + μ²` on red and on blue.
+
+**What it teaches.** The down-type shares are distances to light cones on the crystal. The golden wave at `q` is measured against the path of interval `4q`, which is the staircase turn tilted by the rapidity `½ log(q/3)`.
+
+**Not here.**
+- The quark-mass reading (H1, H2; speculative).
+- The up-type steps: the readings `m_c/m_s ≈ 12` and `m_t/m_b ≈ 60` miss by 1.9% and 0.8% and are not in Lean.
+- A link to `RH.CellDefect`.
