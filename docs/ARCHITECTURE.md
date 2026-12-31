@@ -7,8 +7,7 @@ Number theory and physics as one theory in kernel-checked Lean 4. Start with the
 3. [What each folder of the repository is](#what-each-folder-of-the-repository-is), and how to build.
 
 To find anything: `sh scripts/search_tree.sh @gap 'a form of your own'` searches everything on disk in about 4 seconds. It is probably here under another name:
-[the search vocabulary](SEARCH_VOCABULARY.md) has the ten shapes that nearly everything turns out to be, and what each idea is called in every subject. The rule is the first section of
-[CLAUDE.md](../CLAUDE.md).
+[the list of what we have](SEARCH_VOCABULARY.md) gives each thing its formal name, its plain name and every other name. `sh scripts/search_tree.sh find 'a word'` looks one up.
 
 ## The picture
 

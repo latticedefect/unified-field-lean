@@ -1,216 +1,582 @@
-# Search vocabulary
+# What we have, by every name
 
-What each idea is called in this tree. The same statement has a different name in number theory, in gravity, in gauge theory, in ym_gap and in the thesis, and the
-names below are the ones the files really use. Tom, 2026-12-30: "make sure things are called dfiferently", "you should be giving a good serach vocabulatory that would help".
-
-**How to use it.** One command searches every form of an idea, over everything on disk:
+A list to look things up in, reviewed against the record and the folders on 2026-12-30. Each entry has the formal name, what it is in plain words, everything else it is called in this tree
+(number theory, gravity, gauge theory, ym_gap, the thesis), its formulas and numbers, and the folders it is in. 95 entries; every December folder of `Vendor/Whole` is in at least one.
 
 ```sh
-sh scripts/search_tree.sh @gap                       # every form of one idea
-sh scripts/search_tree.sh @gap @running 'your form'  # several ideas, and your own words with them
-sh scripts/search_tree.sh @                          # the list of ideas
+sh scripts/search_tree.sh find 'sigma model'  # which entries mention a word
+sh scripts/search_tree.sh @points             # show the entry, then search the whole tree for all its names
+sh scripts/search_tree.sh @points 'a formula' # the same, with your own words, formulas or numbers added
+sh scripts/search_tree.sh @                   # every entry, one line each
 ```
 
-Every form in backticks is a search pattern (case ignored). An idea with no entry here: search its formula, its types and its numbers, then add the entry.
+What is in backticks under an entry is a search pattern. Statuses, proved or open, are in [LIVE_PROOF.md](../LIVE_PROOF.md) §§1–4, not here. A new name for something goes into its entry.
 
-**To find a statement's other names,** ask the Lean. Its equivalences are theorems with `iff` in the name, 1,145 of them on 30 December:
+## The same thing under two formal names
 
-```sh
-rg --no-ignore -n 'theorem \S*_iff_\S*' Vendor/Whole .lake/ym_gap/YMGap -g '*.lean' | rg -i 'ramanujan'
-```
+Each line is a theorem: the two are one object, or one statement.
 
-**When you meet a new name for an old thing, add it to its entry here the same day.**
-
-## First ask which shape it is
-
-Tom, 2026-12-30: "most unlocks is recognitzing hey that is the same thing". Say in one plain sentence what the object does, with no formal names, and write its formula. Then ask which of these it is.
-Nearly everything in the tree is one of them, and each has already been joined across subjects by the theorem named here.
-
-| the shape | how you recognise it | what it already is here | ideas to search |
+| formal name | formal name, elsewhere | in plain words | theorem |
 |---|---|---|---|
-| **Two numbers with a fixed product** | a quadratic with constant term `q`; `x + q/x`; a pair that an inversion swaps; a discriminant whose sign matters | Frobenius roots are a hole's two horizons (`RH.HorizonHecke.horizon_is_hecke_factor`) | @quadratic @ramanujan @horizon |
-| **A swap with something it leaves fixed** | `s ↦ 1 − s`, `r ↦ a²/r`, `α ↦ q/α`, a duality, two sheets, two ends | they are one inversion (`RH.InversionPath.kerr_inversion`, `turok_swap_is_inversion`) | @flip @boost |
-| **A step that leaves one state alone** | a symmetric matrix or operator, a top eigenvalue, a question of how much the rest shrinks | Ramanujan's bound for waves and the mass gap for the lattice (`RH.PastExtremal.rp_iff_root`, `uniformGap_iff_root`) | @gap @ramanujan @photon |
-| **A sum over neighbours** | covers of degree `p`, sublattices of index `p`, isogenies, `p + 1` of something | the Hecke operator is a sum over covers of a space-time (`RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp`) | @step @network |
-| **A doubling** | `t ↦ t² − 2`, a box of side `2L` against `L`, `q` against `q²`, one scale against the next | one box before and after a blocking step (`RH.SameTable.purer_iff`) | @block @running |
-| **A count: a main term and an error** | points on a curve, vectors of a length, neighbours, primes, windows | the main term is the photon, the error is matter, and `τ` is the error (`RH.ThroatNodes.shell_tau`) | @tau @photon @satotate |
-| **Changes that add up to zero** | a product formula, a degree, a charge kept at a vertex, detailed balance, Gauss's law | the closing step of the zeros, the rank, abc and Beal is one theorem (`RH.FiveProved.one_balance`) | @step @flux @weil |
-| **A sum over states of `e^(−tE)`** | a theta series, a partition function, a trace, closed walks; its Mellin transform | Yang–Mills on a torus becomes `Γ(s)ζ(2s)` (`RH.YangMillsTheta.mellin_ymTorus`); `E₈`'s partition function is its theta series | @heat @e8 @weil |
-| **Two turns that do not commute** | a commutator, a curvature, a frame that comes back turned; zero for light | what a twist costs is that commutator (`RH.CarriedColour.swap_price`) | @colour @flux |
-| **A sign or a parity** | `(−1)` to a count, a root number, a Möbius sign, an index, a number of flips, a linking number | the sign of `L(E, s)` is the parity of the rank (`RH.DensityFunctional.sign_eq_neg_one_pow_rank`); a cycle's turns are a linking number (`RH.EraKnot.era_knot`) | @rank @flip @amplituhedron |
+| Frobenius roots of the Hecke polynomial `X² − λX + q` | the two horizons of a Kerr hole, `M = λ/4`, `a = √q/2`; of an anti-de Sitter hole in every dimension | two numbers whose product is the prime | `RH.HorizonHecke.horizon_is_hecke_factor` |
+| Ramanujan–Petersson conjecture for Maass forms | every state above the vacuum is past extremal: no two horizons | everything but the uniform state shrinks as fast as it can | `RH.PastExtremal.rp_iff_root` |
+| mass gap of 4D lattice Yang–Mills | the same statement, in its strict form | the same thing, for the strong force | `RH.PastExtremal.uniformGap_iff_root` |
+| Hecke operator `T_p` | sum over the degree-`p` covers of a solution of Einstein's equations | visit each neighbour and add up | `RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp` |
+| Kneser's `p`-neighbour of a lattice | Lorentz boost of rapidity `log p` | a step at a prime is a change of speed | `RH.D16Rung.map_nbrIso` |
+| functional equation, `s ↦ 1 − s` | exchange of a hole's two horizons; the universe's two sheets | swap the two sides | `RH.InversionPath.kerr_inversion` |
+| trivial eigenvalue `q + 1` | Hawking–Page point; the vacuum's boost | the uniform state | `RH.HorizonHecke.hawkingPage_is_vacuum_boost` |
+| band between Ramanujan's bound and the trivial eigenvalue | hysteresis band of a black hole in anti-de Sitter space | where a hole remembers its phase | `RH.Hysteresis.band_eq` |
+| Satake angle under Ramanujan's bound | imaginary chemical potential | a wave's angle is the price of its charge | `RH.ChemicalPotential.ramanujan_iff_imaginary` |
+| nontrivial zeros of `ζ` | Lax–Phillips resonances of the modular surface, `ρ/2 − ½` | the tones of the surface | `RH.WaveSystem.surface_isEigen_iff_zeta` |
+| nontrivial zeros of `ζ` | eigenvalues of a self-adjoint operator (Hilbert–Pólya) | the notes of an instrument | `RH.SyntheticRR.zeros_iff_eigenvalue_sac` |
+| `Γ(s) ζ(2s)` | area transform of 2D Yang–Mills on a torus | a flat sheet of force, summed over its area, is zeta | `RH.YangMillsTheta.mellin_ymTorus` |
+| root number of an elliptic curve | parity of its Mordell–Weil rank | the sign counts the points, up to evenness | `RH.DensityFunctional.sign_eq_neg_one_pow_rank` |
+| Mordell–Weil rank | residue of the excess of the primes' densities (Hohenberg–Kohn) | the rank is read off the densities | `RH.DensityFunctional.rank_density_curve_unconditional` |
+| Frey curve | quotient of the time torus of Boyle and Turok's universe by its two sheets | the curve of a sum is a universe folded in half | `RH.InversionPath.frey_is_sheet_quotient` |
+| Rademacher function of a modular geodesic | linking number of the billiard's cycle with the trefoil | a closed bounce is a knot | `RH.GhysLink.ghys` |
+| Einstein's vacuum equations for Bianchi IX | Ricci flow of its space, in imaginary time | one force, two laws | `RH.HalphenFlow.one_force_two_laws` |
+| one-loop running of the SU(2) coupling | Ricci flow of the three-sphere | the coupling runs because the sphere is curved | `RH.FiveProved.coupling_ricciFlow_iff` |
+| Migdal–Kadanoff step keeps the box pure (`Purer`) | Perelman's W-functional is monotone | a doubling loses nothing | `RH.FiveProved.purer_iff_mono` |
+| one-box criterion `SmallBox` | cube defect: `16 log Z(L⁴) − log Z((2L)⁴) < 1/80` | a box against the box twice as big | `RH.DefectClimb.smallBox_iff_cubeDefect` |
+| electric 't Hooft flux | odd wrapping sheets of the toric code | a twist felt only by going round | `RH.CentreFlux.fluxZ_eq_oddWrap` |
+| energy the Penrose process can mine | stiffness of a pair of horizons, which bounds the Wilson loop | what the spin lets you take | `RH.PenroseProcess.mined_eq_stiffness` |
+| zeros of the Maass forms' `L`-functions on the line | square-root cancellation in their sums over primes | two ways to say the noise is as small as it can be | `RH.WaveExplicit.waveZerosOnLine_iff_primeSum` |
+| quantum unique ergodicity | Lindenstrauss: every limit is the area | high waves spread evenly | `RH.GravityLaw.LimitsAreAreaProof.limitsAreArea_iff_que` |
+| `CountCL`, the rank-16 neighbour count | Hecke relation of the Schottky form (Ikeda lift) | one count is one eigenvalue | `RH.EichlerProof.countCL_iff_schottkyEigen` |
+| Lehmer's conjecture for `τ` | no prime shell of `E₈` is a spherical design of strength 8 | no shell is too round | `RH.DimensionVelocity.lehmerTau_iff_no_design` |
+| partition function of the `E₈` lattice theory | theta series of `E₈`, which is `E₄` | count by distance is count by energy | `RH.HermiteJoin.twinZ_e8_eq_thetaE8` |
+| kissing number of the Leech lattice | slope of the magic function at the first shell | touching neighbours are a slope | `RH.KissingSlope.leech_euler` |
+| sign flips of a point of the amplituhedron | Morse index of a chain of lenses | how many times it changes its mind | `RH.ArkaniHamedJoin.amplituhedron_index` |
+| Euler product's local pole | horizon of the wave's hole at that prime | each prime's factor is a hole | `RH.GravityLaw.HoleLattice.euler_pole_iff_horizon` |
 
-If it is none of these, say so and why. That is rare, and worth a line to Tom.
+The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore -n 'theorem \S*_iff_\S*' Vendor/Whole .lake/ym_gap/YMGap -g '*.lean'`.
 
-## The two targets
+## Gravity
 
-### @gap: the mass gap
-- Lean: `UniformGap` `StrictRoot` `SmallBox` `HasRatio` `CircleUniformGap` `physGap` `boxDefect` `cubeDefect` `SmallExcess` `WeakExcess` `BoundedExcess` `FarSlices` `ChainOpen` `uniformGapW` `massGap`
+### @einstein: Einstein's vacuum equations; Ricci-flat and Einstein metrics
+- plain: empty space bending itself; the equations every universe and hole here solves
+- names: `IsVacuum` `EinsteinEquation` `christoffel` `kerr_isVacuum` `mpMetric_isVacuum` `Bianchi identit` `newton_acceleration` `planeWave` `finrank_graviton`
+- where: Dec24/GravityLaw, Dec25/ColeyProblems
+
+### @billiard: Belinski–Khalatnikov–Lifshitz singularity; Mixmaster, Bianchi IX; cosmological billiard
+- plain: near the bang a universe is a ball bouncing on the modular table
+- names: `RootI\b` `bianchiNine` `billiard` `Kasner` `returnMap` `wallForce` `kasner_cubic` `Mixmaster` `BKL` `Gauss map` `epoch` `\bera\b` `AE₃` `PGL₂\(ℤ\)` `ringstrom`
+- formulas: `u ↦ u − 1`
+- where: Dec24/GravityLaw, Dec21/BilliardBound, Dec22/HartnollAdelic, Dec25/ColeyProblems, Dec28/VeiledTable, Dec28/FreeBoundary, Dec28/CollatzTable
+
+### @wdw: Wheeler–DeWitt equation; quantisation of the Hamiltonian constraint; minisuperspace
+- plain: the wave function of a universe, with the logarithm of its size as the clock
+- names: `wheelerDeWitt` `Wheeler.DeWitt` `generator_sq` `quantum_walls` `dirichlet_walls` `DeWitt` `evolution_complete` `RootI_quantised`
+- where: Dec24/GravityLaw, Dec26/GeneratorSquare, Dec26/RootInputs
+
+### @waves: Maass cusp forms, odd and even; Hecke eigenforms of weight zero
+- plain: the standing waves of the modular table; the quantum states of a universe near its bang
+- names: `HeckeWave` `Maa[sß]` `exists_hecke_wave` `waves_span` `WaveBasis` `table_weyl_law` `EvenWave` `IsTableFn` `hypLap` `SelbergEven` `cusp form`
+- where: Dec21/BilliardBound, Dec24/GravityLaw, Dec29/GLnWaves, Dec30/WaveSystem
+
+### @wavezeros: Riemann hypothesis for the L-functions of Maass forms; square-root cancellation; Rankin–Selberg, symmetric square and cube
+- plain: the zeros of each wave's own zeta function are on its centre line
+- names: `WaveZerosOnLine` `WavePrimeSum` `WaveEdge` `SymSqEntire` `wave_L_inputs` `EigenformSource` `DedekindFactor` `WaveFirstLayerSum` `primeSum_bound` `Rankin.Selberg` `symmetric square` `symmetric cube` `Shimura.s integral` `square.root cancellation` `triality`
+- where: Dec25/WaveEdge, Dec25/SymSqEntire, Dec25/WaveDoors, Dec24/WavePrimeDoor, Dec24/PrimeLayer, Dec26/WaveExplicit, Dec28/TrialityJoin, Dec29/GLnWaves
+
+### @que: Quantum unique ergodicity; Lindenstrauss's and Soundararajan's theorems
+- plain: high waves spread evenly, and none of their weight escapes up the cusp
+- names: `LimitsAreArea` `QuantumUniqueErgodicity` `NoEscape` `cusp_integral_le` `HeckeRecurrent` `MeasureRigidity` `twisted_pretrace` `EisensteinPart` `Lindenstrauss` `Soundararajan` `escape of mass` `microlocal` `amplifier` `quantum unique ergodicity`
+- where: Dec25/LimitsAreArea, Dec25/NoEscape, Dec26/QUE, Dec30/QueEisenstein
+
+### @points: Gowdy space-times; wave maps; nonlinear sigma model into the modular table; its continuum limit
+- plain: many points of space at once, each playing the billiard and pulling on its neighbours
+- names: `ContinuumCore` `ContinuumExistence` `CircleExistence` `RootII` `GowdyCore` `CoreAt` `SpeedOne` `Interacting` `FreeSpectrum` `UniformTime` `UniformSpeed` `LatticeCausal` `many_points` `hamU` `CircleSmallBox` `circle of tables` `Gowdy` `wave map` `sigma model` `harmonic map` `coupled points` `Lieb.Robinson` `trivial field` `gowdyTarget_ricciFlow` `target_expands_sphere_contracts` `target of gravity`
+- where: Dec24/GravityLaw, Dec25/CircleBox, Dec25/RootIILimit, Dec28/CircleTime, Dec29/HeckeUnfolded, Dec26/LongWaveFricke, Dec25/VortexJoins
+
+### @horizon: Kerr, Myers–Perry and Schwarzschild black holes; event horizon, ergosphere, extremality
+- plain: a spinning hole; its two horizons are the two roots of one quadratic
+- names: `kerr_isVacuum` `surfaceGravity` `kerrBL` `horizon_radius` `mpMetric` `kp M a` `omp M a` `rp M a` `ergo_` `Kerr` `Myers.Perry` `ergosurface` `extremal` `BTZ`
+- formulas: `M ?\^ ?2 - a ?\^ ?2` `√\(M² − a²\)`
+- formulas, the twist over the boost: `1 ?/ ?(Real\.)?sinh` `potential_over_temperature` `prime_ratio` `omega_div_kappa` `conjRap` (also the averaged light of an era, `era_average`, and the kernel `KA` of the trace formula)
+- where: Dec24/GravityLaw, Dec14/HorizonHecke, Dec23/QueensKerr, Dec22/HolePlacement, Dec25/HoleComplexTime, Dec25/TorusJoins, Dec27/HoleDirections, Dec29/KerrPhase, Dec30/HoleStretch, Dec30/HalfBoost
+
+### @penroseprocess: Penrose process; superradiance; Christodoulou's irreducible mass
+- plain: how much of a hole's energy its spin lets you mine
+- names: `Penrose process` `superradian` `mined_eq_stiffness` `christodoulou` `irreducible mass` `extractable_le` `pairStiff` `penrose_kerr`
+- formulas: `1 − 1/√2`
+- where: Dec24/PenroseProcess, Dec25/ColeyProblems
+
+### @hawking: Hawking radiation; Bogoliubov coefficients; greybody factors; mode stability
+- plain: a hole glows, and how much of the glow gets out
+- names: `hawking_` `Bogoliubov` `greybody` `noMode` `exists_hole_scattering` `Whiting` `Teukolsky` `Planck` `occ_planck` `occupation`
+- where: Dec24/GravityLaw, Dec25/RootIILimit
+
+### @thermo: Black-hole thermodynamics; first law; Bekenstein–Hawking and Cardy entropy
+- plain: heat, temperature and disorder of holes, universes and lattices, with one bookkeeping law
+- names: `first_law` `smarr` `cardy` `komar_mass` `komar_spin` `entropy_of_action` `three_bodies` `hole_entropy` `FabricEntropy` `KerrCFT` `Bekenstein` `zeroth_law`
+- where: Dec14/FabricEntropy, Dec14/KerrCFT, Dec14/HorizonFreeEnergy, Dec25/RootIILimit, Dec30/HotHole
+
+### @heat: Gibbs states; relative entropy; detailed balance; Bogoliubov quanta
+- plain: the flip is the energy; heat is what the flips cost
+- names: `flipRate` `heat_eq_occ` `flipEntropy` `gowdy_first_law` `HeatStep` `thermZ` `paysHeat` `Gibbs` `detailed balance` `KMS` `Hagedorn` `Shannon` `von Neumann` `Arrhenius`
+- where: Dec25/RootIILimit, Dec25/PictureJoins, Dec23/ChemicalPotential, Dec30/ThesisCh5
+
+### @hysteresis: Hawking–Page transition; Bose–Einstein condensation; first-order hysteresis
+- plain: a hole remembers its phase exactly on the band between the two bounds; the loop's width is the gap
+- names: `band_eq` `window_is_strip` `hawkingPage` `latent` `ladder_loop` `condensed_of` `hysteresis` `Hawking.Page` `two wells` `supercool` `Bose condens` `spinodal` `ads5_thermal`
+- where: Dec28/Hysteresis, Dec14/HorizonFreeEnergy, Dec30/ConfinedPeak, Dec30/HotHole, Dec30/ThesisCh9, Dec27/Condensation
+
+### @throat: Near-horizon geometry (NHEK, AdS₂); Jacobi polynomials; Gaussian quadrature; su(1,1) coherent states
+- plain: the long neck of a hole near its horizon, and the sums that converge to it
+- names: `jacobi_throat` `throat_gauss` `ThroatNodes` `ThroatLattice` `thetaA_S` `throat` `coherent state` `Gaussian throat`
+- where: Dec29/JacobiThroat, Dec29/ThroatNodes, Dec29/ThroatLattice, Dec29/KerrPhase, Dec30/HermiteJoin
+
+### @trapped: Photon sphere; light ring; Selberg's ¼; tempered spectrum
+- plain: light that stands still on a prime's ergosphere; past a quarter it oscillates instead of dying
+- names: `frequency_is_light` `trapped_on_line` `photonOrbit` `PenroseFocusing` `rp_iff_no_trapped` `rp_iff_rays` `light ring` `Raychaudhuri` `focusing`
+- where: Dec29/TrappedLight, Dec25/PenroseFocusing, Dec30/ConfinedPeak, Dec14/TreeTrapping
+
+### @ricci: Ricci flow; Perelman's entropy; Poincaré conjecture; one-loop renormalisation
+- plain: a shape smoothing itself out; the same step as the coupling running with scale
+- names: `Ricci flow` `ricciFlow` `RicciFlow` `Perelman` `one_force_two_laws` `universe_life` `purer_iff_mono` `RicciMirror` `Hamilton`
+- where: Dec25/HalphenFlow, Dec29/RicciMirror, Dec30/FiveProved, Dec28/CurvatureBite
+
+### @knot: Modular knots; Rademacher function; Dedekind sums; Ghys's theorem; Gauss linking integral; Hopf fibration
+- plain: a closed bounce of the billiard is a knot, and the discriminant counts how often it goes round the trefoil
+- names: `era_knot` `ghys` `ghys_dedekind` `reciprocity` `Rademacher` `Dedekind sum` `linking number` `trefoil` `Hopf` `dirac_string` `CollatzKnot`
+- where: Dec29/EraKnot, Dec29/GhysLink, Dec29/DedekindSum, Dec28/HopfLink, Dec29/CollatzKnot
+
+### @universe: CPT-symmetric universe (Boyle–Turok); Friedmann equations; Landen transformation; gravitational entropy
+- plain: a universe and its mirror through the bang, glued by a sign change of its size
+- names: `turok_swap` `TwistedTime` `twisted_iff_never_turns` `gravitational entropy` `Friedmann` `LandenJoin` `universe_landen` `two sheets` `Boyle` `einstein_iff`
+- formulas: `a ↦ −a` `a ↦ 1/a`
+- where: Dec28/TwistedTime, Dec28/LandenJoin, Dec28/RadiationEntropy, Dec18/TurokCmHartnollMp, Dec28/FreeBoundary, Dec30/LightTravel
+
+### @radiation: Stefan–Boltzmann law; blackbody on the three-sphere; Eisenstein series E₄
+- plain: the warm light filling a closed universe, counted mode by mode
+- names: `stefan_boltzmann` `light_count` `scalar_exact` `RadiationEntropy` `Casimir` `gas_first_law` `weyl_complete`
+- where: Dec28/RadiationEntropy
+
+### @torsion: Einstein–Cartan theory; torsion bounce
+- plain: a universe that spin turns round before it can collapse
+- names: `TorsionBounce` `sheared_einstein` `torsion` `Cartan`
+- where: Dec29/TorsionBounce
+
+### @ghost: Four-derivative scalar field; Krein space; Ward identity; Lee–Wick ghosts
+- plain: a field with one negative-norm partner per mode, and a probability rule that still adds up
+- names: `GhostField` `phi4_is_square` `Krein` `Ward identit` `ghost parity` `Bateman` `Born rule`
+- where: Dec28/GhostField
+
+### @twistor: Twistors; conformal cyclic cosmology; aperiodic tilings; gravitational collapse of the wave function
+- plain: Penrose's ideas, each as a theorem on the tree's objects
+- names: `twistor` `PenroseSky` `AeonCurve` `PenroseTiles` `PenroseCollapse` `PenroseFigures` `crossover` `spin network` `Escher`
+- where: Dec25/PenroseTwistor, Dec25/PenroseSky, Dec25/AeonCurve, Dec25/PenroseTiles, Dec25/PenroseCollapse, Dec25/PenroseFigures, Dec26/HalfTurns, Dec26/DiracTwistor, Dec25/HoleQuasicrystal
+
+### @desitter: Flux vacua; de Sitter minimum; M-theory on G₂; Kac–Moody E₁₀
+- plain: a certified resting place of an eleven-field energy landscape, with its fluxes in E₈
+- names: `exists_deSitter_minimum` `ReferenceWell` `FluxQuantumNumbers` `fluxes_in_E8` `de Sitter` `E₁₀` `M.theory`
+- where: Dec21/FrontierDeSitter
+
+## Gauge theory
+
+### @lattice: Wilson lattice gauge theory; transfer matrix; reflection positivity; Osterwalder–Schrader axioms
+- plain: the strong force on a grid, and the operator that moves it one tick in time
+- names: `wilsonAction` `boxZ` `periodZ` `transferKernel` `transfer_hasRatio` `reflection positiv` `Osterwalder` `Wightman` `JointExistence` `OpenaiLawBridge` `suGauge` `mass_gap_of`
+- where: Dec23/TransferOperator, Dec24/TransferCluster, Dec24/OpenaiLawBridge, Dec24/OSFields, Nov17/YmGapNewer
+
+### @gap: Mass gap; spectral gap of the transfer operator; exponential clustering
+- plain: the lightest thing above empty space has a definite weight, the same in every large box
+- names: `UniformGap` `StrictRoot` `SmallBox` `HasRatio` `CircleUniformGap` `physGap` `boxDefect` `cubeDefect` `SmallExcess` `WeakExcess` `BoundedExcess` `FarSlices` `ChainOpen` `massGap` `spectral ratio` `no negative plane` `condensate` `clustering` `one box` `past extremal` `slow hole`
 - ym_gap: `SliceRatio` `RatioBaseAt` `PeriodRate` `OwnStart` `HasMassGap` `WordLossContraction` `CompressionAt` `DoublingBoundAt`
-- in words: `spectral ratio` `no negative plane` `condensate` `clustering` `one box` `past extremal` `slow hole` `strip beside the vacuum`
+- where: Dec23/OneBox, Dec25/PatchGap, Dec25/SpectralWeight, Dec29/PatchBox, Dec29/PatchWide, Dec29/SU3Floor, Dec28/OneTorusChain, Dec28/BoundedExcess, Dec27/Condensation, Dec27/OwnTorus, Dec25/YmChainJoins, Dec25/YmGapSupplied, Dec29/YMLight, Dec25/IndexFlow
 
-### @block: one doubling of scale
-- Lean: `Purer` `PurityStep` `MKPurity` `mkStep` `mkIter` `OneStepAbove` `MoveRateAbove` `DoublingStep` `RunStep` `twLoss` `decimation` `blockW` `defB`
-- ym_gap: `CompressionAt` `bond.?moving` `D_sandwich` `ShellDrop`
-- in words: `Migdal` `Kadanoff` `blocking` `renormali[sz]ation` `coarse box` `same table`
+### @block: Renormalisation group; block-spin transformation; Migdal–Kadanoff recursion
+- plain: look at the grid from twice as far away
+- names: `Purer` `PurityStep` `MKPurity` `mkStep` `mkIter` `OneStepAbove` `MoveRateAbove` `DoublingStep` `RunStep` `twLoss` `decimation` `defB` `CompressionAt` `bond.?moving` `D_sandwich` `ShellDrop` `Migdal` `Kadanoff` `blocking` `renormali[sz]ation` `coarse box` `same table`
+- where: Dec27/PurityStep, Dec27/SameTable, Dec25/WeakCoupling, Dec25/MagneticPath, Dec25/FixedBox, Dec27/WallDrop, Dec30/FiveProved, Dec30/SwapGrowth, Dec29/FractalFabric
 
-### @running: the coupling runs with the scale
-- Lean: `RunBound` `core_window` `Z_zero` `hatBeta` `twoLoop` `coupling_ricciFlow` `drop_lt_running` `coreAt_tendsto_zero` `steps_sharp` `CurvatureBite`
+### @running: Asymptotic freedom; beta function; dimensional transmutation
+- plain: the coupling changes with the scale you look at
+- names: `RunBound` `core_window` `Z_zero` `hatBeta` `twoLoop` `coupling_ricciFlow` `drop_lt_running` `coreAt_tendsto_zero` `steps_sharp` `CurvatureBite` `asymptotic(ally)? free` `beta.?function` `running coupling` `dimensional transmutation`
 - formulas: `11 ?/ ?\(?24` `51 ?/ ?121` `11 log 2`
-- in words: `asymptotic(ally)? free` `beta.?function` `Ricci flow` `running coupling` `dimensional transmutation` `Friedan`
+- where: Dec28/CurvatureBite, Dec29/ZeroFree, Dec29/YMLight, Dec25/RootIILimit, Dec30/ThesisCh9, Dec30/FiveProved
 
-### @flux: flux, twist, the centre
-- Lean: `fluxZ` `fluxFrac` `noFluxZ` `oddWrap` `boxWTw` `chargedFrac` `wordZ` `twistRatio` `CentreFlux` `faceCode` `clog` `seam`
+### @flux: 't Hooft flux; centre symmetry; electric–magnetic duality; Z_N one-form symmetry
+- plain: a twist you can feel only by going all the way round
+- names: `fluxZ` `fluxFrac` `noFluxZ` `oddWrap` `boxWTw` `chargedFrac` `wordZ` `twistRatio` `CentreFlux` `faceCode` `seam` `'t Hooft` `hard twist` `vortex` `centre flip` `electric flux` `Pfaffian` `twisted_torus_gap`
 - formulas: `n 0 \* n 5` `n₀n₅` `Fin 6 → ZMod 2`
-- in words: `'t Hooft` `hard twist` `vortex` `toric code` `centre flip` `electric flux` `Pfaffian`
+- where: Dec24/CentreFlux, Dec24/FluxSpectrum, Dec24/OneLinkSphere, Dec25/TwinObjects, Dec25/VortexJoins, Dec29/TwistedTorus, Dec29/CentreDuality, Dec29/FabricDuality, Dec30/FiveProved
 
-### @arealaw: confinement, the string
-- Lean: `wilson_area` `pairStiff` `stiffness` `stringTension` `tension_` `vortexArea` `blocked_flux_area` `cusp_below_wilson` `mined`
-- in words: `area law` `string tension` `Wilson loop` `Polyakov` `confine` `Tomboulis` `static charge`
+### @arealaw: Quark confinement; Wilson's area law; string tension; Tomboulis–Yaffe inequality
+- plain: pulling two charges apart costs the same for every step, so they never come free
+- names: `wilson_area` `pairStiff` `stiffness` `tension_` `vortexArea` `blocked_flux_area` `cusp_below_wilson` `area law` `string tension` `Wilson loop` `Polyakov` `confine` `Tomboulis` `static charge` `string_two_sides`
+- where: Dec25/ToricCode, Dec24/PenroseProcess, Dec27/ColourClimb, Dec27/ClosedLine, Dec25/WeakCoupling, Dec18/SethWilsonNotes
 
-### @points: many points of space, their continuum
-- Lean: `ContinuumCore` `ContinuumExistence` `CircleExistence` `RootII` `GowdyCore` `CoreAt` `SpeedOne` `Interacting` `FreeSpectrum` `UniformTime` `UniformSpeed` `LatticeCausal` `many_points` `hamU` `CircleSmallBox`
-- in words: `circle of tables` `Gowdy` `wave map` `sigma model` `harmonic map` `coupled points` `light cone` `Lieb.Robinson` `trivial field` `rotor`
-- see also: @running, @gap (the circle has its own box and gap), @billiard (one point)
+### @glueball: Glueball mass; strong-coupling expansion
+- plain: the lightest lump of pure force: four links round one square
+- names: `mass_four_links` `glueball` `lightest state` `ColourOrbits` `PrimeOrbits` `four links`
+- where: Dec27/ClosedLine, Dec27/ColourOrbits, Dec27/PrimeOrbits
 
-### @billiard: a universe near its singularity
-- Lean: `RootI\b` `bianchiNine` `billiard` `Kasner` `returnMap` `wallForce` `quantum_walls` `wheelerDeWitt` `generator_sq` `kasner_cubic`
-- in words: `Mixmaster` `BKL` `Bianchi` `modular table` `Wheeler.DeWitt` `Hartnoll` `epoch` `AE₃` `PGL₂\(ℤ\)`
+### @instanton: Fractional instantons; self-dual fields; topological charge ½
+- plain: a clog in the flux that will not drain; its price tends to π²
+- names: `clog` `clog_limit` `cheapest_one_hand` `instanton` `self.dual` `topological charge` `hands_le` `farPrice` `one hand`
+- where: Dec29/DiracHands, Dec29/FractalFabric, Dec29/KerrClog, Dec29/TwoEnds
 
-## One statement, many names
+### @leeyang: Lee–Yang zeros; Vitali's theorem; analyticity in the coupling
+- plain: where a system's partition function can vanish; no zeros near the real line means no phase change
+- names: `NoZeros` `leeYang` `LeeYang` `gap_of_noZeros` `Lee.Yang` `Vitali` `strip_sites` `Asano` `gap_iff_strip`
+- where: Dec29/ZeroFree, Dec29/GapStrip, Dec29/GapToStrip, Dec23/RotorLeeYang, Dec14/HeckeLeeYang
 
-### @ramanujan: Ramanujan's bound
-- Lean: `RamanujanPetersson` `RamanujanAt` `ramanujan_iff` `rp_iff` `every_level_root` `Band\b` `SymPowBorn` `symTrivial` `HalfStepFamily` `paysHeat` `boundedOrbit` `dilationRamanujan` `StrictRoot`
-- formulas: `\^ ?2 ≤ 4 ?\* ?[qpℓ]` `≤ 2 ?\* ?√` `≤ 2 \* Real.sqrt` `2√[qpℓ]`
-- in number theory: `Deligne.s bound` `Hasse.s bound` `Weil bound` `tempered` `Satake`
+### @actionbound: Feynman–Hellmann; derivative of the gap in the coupling
+- plain: how much less energy the lowest excited state has than empty space
+- names: `ActionBound` `LowestBound` `StateAction` `mean action` `gap_of_bound` `gap_of_lowest`
+- where: Dec29/ActionBound, Dec29/StateAction
+
+### @influence: Dobrushin uniqueness; Poincaré and log-Sobolev inequalities; Bakry–Émery
+- plain: how much one link's choice sways its neighbours; too little sway and there is a gap
+- names: `uniformGapW_of_infl` `loss_space` `loss_time` `Dobrushin` `ShenZhuZhu` `Poincar[ée] inequality` `log.Sobolev` `Bakry` `slab_forget` `EndLoss`
+- where: Dec25/SpectralWeight, Dec25/PatchGap, Dec29/PatchWide, Dec29/SU3Floor, Dec29/YMLight, Dec30/FiveProved
+
+### @rotor: O(N) and principal chiral models; Heisenberg model; Mermin–Wagner
+- plain: arrows on a grid pulling on their neighbours; in two dimensions they always forget
+- names: `rotorGap2D` `RotorGap` `leeYangRotors` `rotor` `spinor_sheet` `Heisenberg` `principal chiral` `D.Ambrosio`
+- where: Dec23/RotorGap, Dec23/RotorLeeYang
+
+### @ym2d: Two-dimensional Yang–Mills; Migdal's formula; Witten's volumes of flat connections
+- plain: the strong force on a flat sheet, solved exactly; its area turns into the zeta function
+- names: `uniformGap2D` `migdal_torus` `mellin_ymTorus` `YangMillsTheta` `flat connection` `Narasimhan` `TorusContinuum` `heat kernel`
+- formulas: `Γ\(s\)ζ\(2s\)` `ζ\(2g − 2\)`
+- where: Dec24/TwoDTransfer, Dec22/YangMillsTheta, Dec24/FlatConnections, Dec24/TorusContinuum, Dec24/OneLinkSphere, Dec25/HurwitzGauge
+
+### @colour: Non-abelian gauge group; SU(N) representations; commutators against abelian light
+- plain: turns that do not commute, which light does not have
+- names: `light_balanced` `light_stays` `swap_price` `free_iff` `colour_sum` `baryon` `CarriedColour` `two_turns` `commutator` `abelian` `U\(1\)` `gluon` `non.?abelian` `colour frame` `Clebsch` `ColourGlue`
+- formulas: `U ?\* ?V ?\* ?U⁻¹`
+- where: Dec28/CarriedColour, Dec28/FreeTurns, Dec23/CubeGlue, Dec24/ColourLattice, Dec25/WeakCoupling, Dec27/DefectClimb
+
+### @higgs: Higgs mechanism; symmetry breaking SU(N+1) to SU(N)
+- plain: hold one colour still, and what turns against it gets a mass
+- names: `ColourMorph` `HeldGap` `gap_held` `HiggsTorus` `Higgs` `held colour`
+- where: Dec29/ColourMorph, Dec25/HiggsTorus
+
+### @heckegauge: Class functions on SU(2); Satake parameters as gauge weights
+- plain: number theory's angles used as the strong force's links
+- names: `hurwitz_loop` `hurwitz_torus` `HeckeAngleLaw` `couplingStar` `matched_uniformGap` `wilson_of_wave` `wilson_of_loeffler` `ClassGaugeBridge` `WilsonBessel` `r1_couplingStar`
+- where: Dec25/HurwitzGauge, Dec24/HeckeCoupling, Dec13/ClassGaugeBridge, Dec14/HeckeAngleLaw, Dec14/HeckeGauge, Dec16/WilsonBessel, Dec16/WilsonHecke, Dec18/SethWilsonNotes, Dec29/LoefflerSU3
+
+## One statement for both
+
+### @ramanujan: Ramanujan–Petersson conjecture; Deligne's bound; Hasse–Weil bound; Ramanujan graphs; temperedness
+- plain: at each step, everything but the uniform state shrinks as fast as it possibly can
+- names: `RamanujanPetersson` `RamanujanAt` `ramanujan_iff` `rp_iff` `every_level_root` `band_iff` `WaveDoors` `SymPowBorn` `symTrivial` `paysHeat` `boundedOrbit` `dilationRamanujan` `StrictRoot` `Deligne.s bound` `Hasse.s bound` `Weil bound` `tempered` `Satake`
 - in gravity: `no two horizons` `past extremal` `no_bulk_time` `sky_turns` `inner_omega` `inner_horizon` `photonOrbit` `light cone` `no_trapped`
 - in gauge theory: `bound_magnon` `imaginary chemical` `cusp_below_wilson` `couplingStar`
+- formulas: `\^ ?2 ≤ 4 ?\* ?[qpℓ]` `≤ 2 ?\* ?√` `≤ 2 \* Real.sqrt` `2√[qpℓ]`
+- where: Dec23/FltInputs, Dec27/PastExtremal, Dec25/WaveDoors, Dec26/DoublingJulia, Dec26/RootInputs, Dec29/GLnWaves, Dec29/WeilShtuka
 
-### @rh: the Riemann hypothesis
-- Lean: `RiemannHypothesis` `rh_iff` `thesisRH` `photonFree` `widen_core` `weilPositive` `realRooted` `ghost_free` `WeilHodgeIndex` `jensen_hyperbolic` `spectrum_vertical` `isEigenvalue_iff_xiLine` `RankinDivisible`
-- formulas: `re = 1 ?/ ?2` `Re s = ½`
-- in words: `critical line` `Hilbert.P[óo]lya` `Lee.Yang` `Li.s criterion` `Nyman` `cold hole` `zeros_confined` `de ?Bruijn`
-
-### @wavezeros: the waves' own zeros and L-functions
-- Lean: `WaveZerosOnLine` `WavePrimeSum` `WaveEdge` `SymSqEntire` `wave_L_inputs` `EigenformSource` `DedekindFactor` `WaveFirstLayerSum` `primeSum_bound`
-- in words: `square.root cancellation` `symmetric square` `symmetric cube` `Rankin.Selberg` `Shimura.s integral` `triality`
-
-### @que: the classical limit of the waves
-- Lean: `LimitsAreArea` `QuantumUniqueErgodicity` `NoEscape` `cusp_integral_le` `HeckeRecurrent` `MeasureRigidity` `twisted_pretrace` `EisensteinPart`
-- in words: `Lindenstrauss` `Soundararajan` `equidistribut` `quantum unique ergodicity` `escape of mass` `microlocal` `amplifier`
-
-### @weil: the Weil form and the explicit formula
-- Lean: `weilForm` `explicit_formula` `archKernel` `poleMoment` `primeEnergy` `weil_nonneg` `rh_iff_network` `LevinsonStep`
-- formulas: `Λ\(n\) ?/ ?√n` `Λ n / `
-- in words: `Weil positivity` `Guinand` `Connes` `prolate` `photon.free window` `trace formula`
-
-## The one object
-
-### @quadratic: X² − λX + q
-- Lean: `ihPow` `dk\b` `lucasV` `heckeSeq` `frobPair` `kerrDelta` `ihara` `euler_pole_iff_horizon` `horizon_is_hecke` `horizon_iff_root` `companion`
+### @quadratic: Hecke polynomial; characteristic polynomial of Frobenius; Ihara and Euler factors; Chebyshev and Lucas sequences
+- plain: two numbers whose product is the prime
+- names: `ihPow` `dk\b` `lucasV` `heckeSeq` `kerrDelta` `ihara` `euler_pole_iff_horizon` `horizon_is_hecke` `horizon_iff_root` `companion` `Frobenius root` `Euler factor` `Ihara` `Satake` `Lucas sequence` `Chebyshev` `non.backtracking`
 - formulas: `1 - .{1,12} \* u \+ ` `X ?\^ ?2 - ` `X² − λX` `1 − λu`
-- in words: `Frobenius root` `Euler factor` `Ihara` `Satake` `Lucas sequence` `Chebyshev` `non.backtracking`
+- where: Dec14/HorizonHecke, Dec14/LucasDiophantine, Dec14/VertexWalks, Dec24/ColourLattice, Dec30/OpenEnd, Dec30/ThesisCh5, Dec25/BoostCyclotomic
 
-### @step: the step at a prime
-- Lean: `nbSet` `nbrIso` `LegModification` `coverOp` `heckeOp` `heckeU` `waveStep` `spStep` `kneserCount` `ssHeckeMatrix` `classSetHeckeMatrix` `Step\.Root`
-- in words: `Kneser` `neighbour` `Hecke correspondence` `isogen` `covers? of (the )?(symmetry )?torus` `modification` `shtuka` `two legs`
+### @step: Hecke operator; Hecke correspondence; Kneser neighbours; isogenies; modifications of a shtuka
+- plain: go to each neighbour at a prime and add up
+- names: `nbSet` `nbrIso` `LegModification` `coverOp` `heckeOp` `heckeU` `waveStep` `spStep` `kneserCount` `ssHeckeMatrix` `classSetHeckeMatrix` `Step\.Root` `Kneser` `neighbour` `Hecke correspondence` `isogen` `modification` `two legs` `clebschGordan`
+- where: Dec24/GravityLaw, Dec24/PlaneJoins, Dec24/D16Rung, Dec24/RungCount, Dec29/HeckeUnfolded, Dec25/TorusJoins, Dec24/HeckeMatchLevelOne
 
-### @network: the supersingular networks
-- Lean: `ssPlaces` `ssHeckeMatrix` `B₂\(167\)` `brandt` `HalfStepFamily` `serreMoments` `networkVals` `NetworkDense` `ihara_rh` `eigenform_every_level` `modular polynomial`
-- in words: `supersingular` `Brandt` `isogeny graph` `quaternion` `Eichler` `Serre.s law` `Jacquet.Langlands` `Deuring`
+### @boost: Lorentz boost; rapidity; Wick rotation
+- plain: half the logarithm of the prime, read as a speed
+- names: `rapidity` `touch_heat` `photon_temps` `couplingStar` `sech` `boost_` `map_nbrIso` `swap_cosh` `flip_dilation` `complex_surface_gravity` `Lorentz` `Wick` `touch` `ergosphere` `wedge`
+- formulas: `½ log [qpℓ]` `Real.log [qpℓ] / 2` `2√q/\(q \+ 1\)`
+- where: Dec13/BoostRotation, Dec14/DoubleCopy, Dec24/RapidityFreeze, Dec25/BoostCyclotomic, Dec25/RapidityPause, Dec25/PictureJoins, Dec29/KerrPhase, Dec30/HalfBoost, Dec19/HeckeDimension
 
-### @boost: rapidity, the boost, the touch
-- Lean: `rapidity` `touch_heat` `photon_temps` `couplingStar` `sech` `boost_` `map_nbrIso` `swap_cosh` `flip_dilation` `complex_surface_gravity`
-- formulas: `½ log [qpℓ]` `Real.log [qpℓ] / 2` `2√q/\(q \+ 1\)` `\(q ?\+ ?1\) ?/ ?\(2`
-- in words: `Lorentz` `rapidity` `Wick` `touch` `ergosphere` `wedge`
-
-### @horizon: black holes
-- Lean: `kerr_isVacuum` `surfaceGravity` `kerrBL` `hawking_` `horizon_radius` `mpMetric` `first_law` `kp M a` `omp M a` `rp M a` `ergo_`
-- formulas: `M ?\^ ?2 - a ?\^ ?2` `√\(M² − a²\)`
-- in words: `Kerr` `Myers.Perry` `ergosurface` `extremal` `Hawking.Page` `BTZ` `Penrose process` `throat` `superradian`
-
-### @heat: temperature, entropy, flips
-- Lean: `flipRate` `heat_eq_occ` `flipEntropy` `gowdy_first_law` `HeatStep` `thermZ` `horizon_entropy` `paysHeat` `occ_planck` `entropy_of_action`
-- in words: `Bogoliubov` `Gibbs` `detailed balance` `Planck` `first law` `KMS` `Cardy` `Hagedorn` `Shannon` `von Neumann`
-
-### @photon: the vacuum, the trivial eigenvalue
-- Lean: `photonFree` `photonLine` `photonCount` `vacuum_excluded` `PhotonPole` `vacuum_two_horizons` `ssMass`
+### @photon: Perron–Frobenius eigenvector; Eisenstein part; trivial representation; pole of the zeta function
+- plain: the one uniform state every step leaves alone: the vacuum, and light
+- names: `photonFree` `photonLine` `photonCount` `vacuum_excluded` `PhotonPole` `vacuum_two_horizons` `ssMass` `trivial eigenvalue` `Perron` `constant function` `Eisenstein` `ample class` `uniform state` `all.ones`
 - formulas: `\(p : ℝ\) \+ 1`
-- in words: `trivial eigenvalue` `Perron` `constant function` `Eisenstein` `pole of ζ` `ample class` `uniform state` `all.ones`
+- where: Dec24/PrimeLayer, Dec14/MassCongruence, Dec14/VertexWalks, Dec27/PastExtremal, Dec28/FreeTurns
 
-### @flip: the involution
-- Lean: `fricke` `sheet_swap|SheetSwap` `kerr_inversion` `turok_swap` `W₂` `uniformiser` `hecke_exchange` `sign_eq_neg_one_pow` `rootNumber|root number`
+### @flip: Functional equation; Fricke and Atkin–Lehner involutions; root number; CPT and duality
+- plain: swap the two sides; what stays put is the centre line
+- names: `fricke` `sheet_swap|SheetSwap` `kerr_inversion` `turok_swap` `W₂` `uniformiser` `hecke_exchange` `sign_eq_neg_one_pow` `rootNumber|root number` `Atkin.Lehner` `functional equation` `inversion` `CPT` `mirror` `half.?turn` `duality`
 - formulas: `1 - s\b` `s ↦ 1 − s` `r ↦ a²/r` `q ?/ ?α`
-- in words: `Atkin.Lehner` `functional equation` `inversion` `crossover` `CPT` `mirror` `half.?turn` `duality`
+- where: Dec24/InversionPath, Dec26/HalfTurns, Dec26/EichlerW2, Dec26/LongWaveFricke, Dec27/HalfBalance, Dec14/TwistLadder
 
-### @hysteresis: the band between the bounds
-- Lean: `band_eq` `window_is_strip` `hawkingPage_is_vacuum` `latent` `ladder_loop` `condensed_of`
-- in words: `hysteresis` `Hawking.Page` `two wells` `supercool` `Bose condens` `latent heat` `spinodal`
+### @balance: Product formula; Arakelov degree; Gauss's law; conservation of charge
+- plain: change something at a few places, and the changes over all places add to zero
+- names: `one_balance` `product formula` `flux_sum` `balance_shear` `HalfBalance` `Arakelov` `Gauss.s law` `cd_ladder_two`
+- where: Dec14/CdBalance, Dec27/HalfBalance, Dec30/FiveProved, Dec23/CubeGlue
+
+### @shtuka: Shtukas; Čerednik–Drinfeld uniformisation; Langlands correspondence; global Galois representation
+- plain: the one object behind it all: a lattice changed at a prime and balanced at infinity, with Frobenius acting
+- names: `AbsShtukaInf` `GlobalShtuka` `GlobalHolonomy` `doubling_run` `shtuka` `Čerednik` `Drinfeld` `Langlands` `HolonomyNode` `ShtukaRungs` `Frobenius equation`
+- where: Dec14/AbsoluteShtuka, Dec14/CdBalance, Dec14/GaussianShtuka, Dec14/ShtukaThree, Dec14/ShtukaMassLaw, Dec14/MassCongruence, Dec15/CdData, Dec15/FamilyNodes, Dec15/GlobalShtuka, Dec15/HurwitzShtuka, Dec13/ShtukaRungs, Dec13/RhoDelta, Dec16/ShtukaRH, Dec16/OctavianLift, Dec17/GaussianLadder, Dec24/SpectralShtuka, Dec25/IcosianEveryLevel, Dec25/RungPrice
+
+### @chemical: Chemical potential; charged primon gas; Satake angle as an imaginary potential
+- plain: a wave's angle at a prime is the price of its charge
+- names: `ChemicalPotential` `ramanujan_iff_imaginary` `potential_temps` `primon gas` `PotentialJoin` `chemical potential` `flux_triality` `PrimonAverage`
+- where: Dec23/ChemicalPotential, Dec28/PotentialJoin, Dec14/PrimonAverage, Dec14/FrobeniusCouplings, Dec13/PhaseIndependence
+
+### @price: Tensor network cost; mean width; OpenAI's price and Alpöge's flat price
+- plain: what it costs to share information between places, the engine of both proofs of RH
+- names: `width_eq_w844658` `toFlat` `price_run_le` `CircuitPrice` `TensorPhysics` `bell_needs_length` `cold price` `swap_price` `logical width|mean width` `teleport`
+- where: Dec29/CircuitPrice, Dec14/TensorPhysics, Dec25/PictureJoins, Dec12/OpenaiErh, Dec22/HolePlacement
+
+## Networks and the modular surface
+
+### @network: Supersingular isogeny graphs; Brandt matrices; class sets of quaternion algebras
+- plain: a finite web of curves, each tied to its neighbours at every prime
+- names: `ssPlaces` `ssHeckeMatrix` `B₂\(167\)` `brandt` `HalfStepFamily` `networkVals` `NetworkDense` `ihara_rh` `modular polynomial` `supersingular` `isogeny graph` `quaternion` `Brandt`
+- where: Dec23/FltInputs, Nov19/FltRamanujan, Dec14/MixedEichlerShimura, Dec23/KroneckerFill, Dec25/KroneckerSupplied, Dec25/GrassmannLevels, Dec26/TwinNode, Dec27/PastExtremal, Dec28/SerreLaw, Dec30/BrandtCommute, Dec30/ThesisCh5
+
+### @eigenform: Jacquet–Langlands correspondence; Eichler–Shimura; newforms of weight two
+- plain: one vector that every prime's step agrees on
+- names: `eigenform_every_level` `brandt_hecke_exact` `Jacquet.Langlands` `Eichler.Shimura` `frobenius_trace_every_level` `newform` `multiplicity one|MultOne` `Hecke algebra`
+- where: Dec30/BrandtCommute, Dec29/RHPhysics, Dec14/MixedEichlerShimura, Dec25/EichlerNew
+
+### @hurwitzwalk: Eichler basis problem; theta correspondence; Hurwitz quaternions; equidistribution on SU(2)
+- plain: a walk on rotations by the whole quaternions of a given length
+- names: `eichler_link` `HurwitzWalk` `RamanujanAtTwo` `hurwitz_loop` `invDim` `Hurwitz` `FormsRamanujan` `EichlerBasisAt2` `card_S_prime` `uniformiser_is_fricke`
+- where: Dec25/HurwitzWalk, Dec25/EichlerHurwitz, Dec25/EichlerLink, Dec25/EichlerNew, Dec25/EichlerTheta, Dec25/SpinCharacters, Dec26/EichlerW2, Dec28/HurwitzWeil, Dec29/WeilWired
+
+### @satotate: Sato–Tate law; Serre's equidistribution; Plancherel measure; Weyl's law
+- plain: how the angles are spread out, over primes or over levels
+- names: `SatoTateLaw` `serreMoments` `jointLaw` `plancherel` `NetworkDense` `wilson_of_wave` `tiltedMean` `Sato.Tate` `Serre.s law` `equidistribut` `Weyl.s law` `pair correlation`
+- where: Dec28/SerreLaw, Dec27/PastExtremal, Dec25/SpinCharacters, Dec29/GLnGalois, Dec29/LoefflerSU3, Dec30/OpenEnd
+
+### @surface: Eisenstein series; continuous spectrum; scattering matrix; Lax–Phillips theory; Selberg zeta function
+- plain: the modular surface rings, and its tones are the zeros of zeta, halved
+- names: `surface_isEigen_iff_zeta` `continuous_spectrum` `eisCont_functional` `Lax.Phillips` `even_sector` `maassSelberg` `scattering` `Eisenstein series` `resonance` `Selberg zeta` `Roelcke` `phi_mul`
+- formulas: `ρ/2 − ½` `ξ\(2s − 1\)/ξ\(2s\)`
+- where: Dec30/WaveSystem, Dec30/LatticeHP, Dec24/GravityLaw
+
+### @openend: Scattering on graphs; Ihara zeta of an open graph; Green's function; secular equation
+- plain: cut a network open at one cell and listen to the echo
+- names: `echo_ihara` `open_end_every_level` `secular` `every_level_leak_rate` `every_level_cusp_forms` `OpenEnd` `Koster` `bound state` `winding` `SSH`
+- where: Dec30/OpenEnd, Dec30/WaveSystem, Dec14/TreeTrapping
+
+### @measurement: Projective measurement; Galois action on a qubit; uncertainty relation; Bell state
+- plain: Frobenius as the thing that looks
+- names: `MeasurementFrobenius` `Readout` `Uncertainty` `GoldenBell` `golden qubit` `uncertainty` `entangle`
+- where: Dec30/MeasurementFrobenius, Dec30/OneRule
+
+## Primes and zeta
+
+### @rh: Riemann hypothesis, and its 86 equivalents counted here
+- plain: every zero of zeta sits on the middle line
+- names: `RiemannHypothesis` `rh_iff` `thesisRH` `photonFree` `widen_core` `weilPositive` `realRooted` `ghost_free` `WeilHodgeIndex` `spectrum_vertical` `isEigenvalue_iff_xiLine` `RankinDivisible` `critical line` `Lee.Yang` `Li.s criterion` `Nyman` `cold hole` `zeros_confined` `RootFill` `TieOutFill` `KerrOfRH`
+- formulas: `re = 1 ?/ ?2` `Re s = ½`
+- where: Dec12/OpenaiErh, Dec24/TieOutFill, Dec23/RootFill, Dec23/ErhFill, Dec24/SorryFill, Dec13/RhTieOut, Dec24/AlpogePortErh, Dec14/ProofStitch, Dec14/ERHBridge, Dec13/AlpogeStatements, Dec14/AlpogeVerified, Dec29/ThesisCh14, Dec19/SelbergCounterexample, Dec12/ScratchPoincareEm
+
+### @grh: Generalised and extended Riemann hypotheses; Dirichlet, Hecke, Artin and Dedekind L-functions
+- plain: the same for every character, every number field, every Galois representation
+- names: `generalized_riemann_hypothesis` `AlpogePortErh` `artinHolomorphy` `dedekindConjecture` `completedDedekind` `Artin` `Dedekind zeta` `Dirichlet character` `CyclotomicStitch` `Hecke character`
+- where: Dec24/AlpogePortErh, Dec24/AlpogePortTargets, Dec24/CyclotomicStitch, Dec24/HeckeEulerStitch, Dec24/RankCircuitsRH, Dec16/DedekindLine, Dec24/FieldWeilLevels, Dec25/InputJoins, Dec24/FieldLines
+
+### @weil: Weil's explicit formula; Weil positivity; Connes's trace formula
+- plain: primes on one side, zeros on the other, and a form that must never go negative
+- names: `weilForm` `explicit_formula` `archKernel` `poleMoment` `primeEnergy` `weil_nonneg` `rh_iff_network` `LevinsonStep` `Weil positivity` `Guinand` `Connes` `prolate` `trace formula`
+- formulas: `Λ\(n\) ?/ ?√n`
+- where: Dec24/FieldWeilLevels, Dec28/SerreLaw, Dec25/InputJoins, Dec17/GaussianLadder, Dec24/SorryFill
+
+### @hilbertpolya: Hilbert–Pólya operator; Berry–Keating Hamiltonian; Jensen polynomials; de Bruijn–Newman constant
+- plain: the zeros as the notes of a real instrument
+- names: `lattice_hilbert_polya` `zeros_iff_eigenvalue` `ZetaDirac` `jensen_hyperbolic` `deBruijnStrip` `HeatPull` `Hilbert.P[óo]lya` `Berry.Keating` `de ?Bruijn` `Laugesen` `Jensen`
+- where: Dec25/ZetaDirac, Dec27/SyntheticRR, Dec30/LatticeHP, Dec24/JensenHyperbolic, Dec24/DeBruijnStrip, Dec30/HeatPull
+
+### @primes: Prime number theorem with square-root error; von Koch; Linnik; Mertens; Mills
+- plain: how evenly the primes are spread, as evenly as they can be
+- names: `psiAP_bound_uniform` `psiBoundK_all` `least_prime_AP` `mertens_product` `mertensSqrt` `mills_exists` `von Koch|VonKoch` `Chebyshev` `Lindelöf` `inv_zeta_good_heights` `primes in arithmetic progression`
+- where: Dec26/PrimesInAP, Dec26/NFExplicit, Dec24/PrimeErrors, Dec12/VonKoch, Dec29/FormalConjectures, Dec28/DensityFabric
+
+### @twins: Twin prime conjecture; Chowla's conjecture; parity problem; Selberg integral
+- plain: pairs of primes, and the sign that hides them
+- names: `chowla_quadratic` `twin_chain` `TwinPrime` `TwinLink` `moebius_fricke` `Selberg sum` `Kuznetsov` `parity barrier|parity input` `LevelHoles` `PairHole` `Hasse.Davenport`
+- where: Dec30/TwinPrime, Dec30/TwinLink, Dec30/WindowAverage, Dec13/TwinGoldFqt, Dec30/FreyChain
+
+### @zetavalues: Values of zeta at integers; Bernoulli numbers; Eisenstein congruences
+- plain: the whole-number shadows of zeta: 691, 3617, 1/240
+- names: `ZetaLadder` `bernoulli` `SixteenEuler` `f16|F16` `congruence prime` `ζ\(1 − k\)`
+- numbers: `\b3617\b` `\b691\b` `43867`
+- where: Dec14/ZetaLadder, Dec24/SixteenEuler, Dec14/Exchange167, Dec13/ExchangeCoupling
 
 ## Arithmetic
 
-### @rank: ranks and Birch and Swinnerton-Dyer
-- Lean: `weakBSD` `StrongBSD` `order_curveL` `sign_eq_neg_one_pow_rank` `isCongruent` `density_product` `rank_residue` `twinFrey` `sha_finite|sha_eq`
+### @rank: Birch and Swinnerton-Dyer conjecture; Mordell–Weil rank; parity conjecture; Tate–Shafarevich group
+- plain: how many independent rational points a curve has, read off its zeta function
+- names: `weakBSD` `StrongBSD` `order_curveL` `sign_eq_neg_one_pow_rank` `rank_residue` `twinFrey` `sha_finite|sha_eq` `Mordell` `parity of the rank` `Tate.Shafarevich` `Cassels` `regulator` `canonical height`
+- where: Dec24/DensityFunctional, Dec20/BsdRank, Dec29/StrongBSD, Dec19/MordellWeil, Dec26/CurveExplicit, Dec25/CurveZeta, Dec30/FiveProved
+
+### @congruent: Congruent number problem; Tunnell's theorem; quadratic twists
+- plain: which whole numbers are the area of a right triangle with fraction sides
+- names: `isCongruent` `not_isCongruent` `Tunnell` `congruent number` `GenusRatioFormula` `TwoClassGenus` `right triangle`
 - formulas: `n ?\^ ?2 ?\* ?x` `n²x`
-- in words: `Mordell` `congruent number` `parity of the rank` `Tate.Shafarevich` `Cassels` `regulator` `Tunnell` `Hohenberg.Kohn` `excess of its densities`
+- where: Dec25/CongruentNumbers, Dec25/TwoClassGenus, Dec25/GaussianFrobenius
 
-### @frey: Frey curves and abc
-- Lean: `frey` `abcRow|AbcRow` `Beal` `szpiro` `radical` `relativeAbc` `legendre` `epoch_order` `frey_is_sheet_quotient`
+### @density: Density functional theory; Hohenberg–Kohn and Kohn–Sham; entropy minimisation
+- plain: the primes' densities determine the wave, as electron density determines a molecule
+- names: `hohenberg_kohn` `curve_density_product` `ground_state_at_critical_line` `rank_density_curve` `DensityFabric` `Hohenberg.Kohn` `Kohn.Sham` `DeepRHCentre` `excess of its densities`
+- where: Dec24/DensityFunctional, Dec28/DensityFabric
+
+### @abc: abc conjecture; Szpiro, Hall and Lang; Vojta's height inequality
+- plain: if A + B = C, the three cannot all be built from few primes
+- names: `abcRow|AbcRow` `szpiro` `radical` `relativeAbc` `uniformImpl` `hall_of_abc` `lang_of_abc` `abc conjecture` `Szpiro` `NFProbes` `AbcEffective`
+- where: Dec14/AbcRow, Dec14/AbcEffective, Dec14/AbcFormalConjectures, Dec14/AbcSubspace, Dec25/AlpogeP05Bridge, Dec25/NumberFieldAbc, Dec24/FourRows, Dec29/FormalConjectures
+
+### @frey: Frey curve; Legendre curve and the λ-invariant; Fermat's Last Theorem; Beal; modularity
+- plain: the curve you draw from a sum A + B = C
+- names: `frey` `Beal` `legendre` `epoch_order` `frey_is_sheet_quotient` `fermatLastTheorem` `semistableModularity` `MazurRibet` `Fermat.Catalan` `level lowering` `Legendre curve`
 - formulas: `x ?\* ?\(x ?- ?` `x\(x − `
-- in words: `abc conjecture` `Szpiro` `Fermat` `Hall.s conjecture` `Legendre curve` `level lowering` `Fermat.Catalan`
+- where: Dec14/BealBridge, Dec14/FreyCollapse, Dec14/FreyStitch, Dec30/FreyChain, Dec24/InversionPath, Dec25/InputJoins
 
-### @tau: Ramanujan's τ
-- Lean: `tau p` `ramanujan_tau` `lehmer` `towerLefschetz` `deligneBound` `Sym10` `tau_level` `eichlerSelberg` `hurwitzH` `no_design`
-- formulas: `p ?\^ ?11` `2p\^\{11/2\}|2p¹¹` `h₁₀`
-- in numbers: `4147200` `396156469247999`
-- in words: `Eichler.Selberg` `spherical design` `quarter turn` `Kronecker.Hurwitz` `class number` `Kuga.Sato`
+### @deuring: Deuring's theory; complex multiplication; Hasse invariant; Ogg's theorem and the Monster's primes
+- plain: which curves go supersingular at which primes
+- names: `deuring` `oggCurves` `hasse_iff|hasse_eq` `cmEpoch` `exists_cm7_omega` `Ogg` `complex multiplication` `Hasse invariant` `Monster` `inert` `CMCorners`
+- numbers: `287496` `16581375` `\b8000\b`
+- where: Dec14/OggShtuka, Dec14/CMCorners, Dec23/DeuringBridge, Dec24/OggTheorem, Dec24/EisensteinTorus, Dec24/TwistHasse, Dec24/IcosianStitch, Dec28/SqrtNegSeven, Dec29/DeuringCount, Dec29/DeuringQ, Dec29/SupersingularQ, Nov21/ClosedPolynomial
 
-### @satotate: how the angles are spread
-- Lean: `SatoTateLaw` `serreMoments` `jointLaw` `plancherel` `NetworkDense` `wilson_of_wave` `tiltedMean`
-- in words: `Sato.Tate` `Plancherel` `equidistribut` `Weyl.s law` `pair correlation` `class angle`
+### @tau: Ramanujan's τ function; Eichler–Selberg trace formula; Hurwitz class numbers; Kuga–Sato varieties; Lehmer's conjecture
+- plain: the error term of every count on E₈
+- names: `ramanujan_tau` `lehmer` `towerLefschetz` `deligneBound` `Sym10` `tau_level` `eichlerSelberg` `hurwitzH` `no_design` `Eichler.Selberg` `Kronecker.Hurwitz` `class number` `Kuga.Sato` `shell_tau`
+- formulas: `p ?\^ ?11` `h₁₀`
+- numbers: `4147200` `396156469247999`
+- where: Dec24/LehmerClasses, Dec29/EichlerSelberg, Dec29/EichlerSelbergLevel, Dec29/HurwitzP2, Dec29/TowerShape, Dec29/WeilES, Dec29/RamanujanTau, Dec29/Sym10Weil, Dec29/SymPower, Dec29/TauWeilII, Dec28/TauSheaf, Dec29/DimensionVelocity
 
-## Lattices, codes, geometry
+### @mahler: Mahler measure; Lehmer's number; Salem numbers; Coxeter element of E₁₀
+- plain: the smallest stretch a whole-number matrix can have
+- names: `LehmerMahler` `coxStar_charpoly` `Mahler measure` `Salem` `ThresholdJoins` `triangle group`
+- numbers: `1\.1762` `1\.17628`
+- where: Dec29/LehmerMahler, Dec25/ThresholdJoins, Dec24/PlaneJoins
 
-### @e8: E₈
-- Lean: `thetaE8|E8Lattice` `octavian` `mordellRank8` `e8_shell` `e8_extremal` `H4Fold` `e8_glue`
-- in numbers: `696729600` `\b2160\b` `\b240\b`
-- in words: `octonion` `Hamming` `E₈` `Gosset` `Viazovska` `Coxeter` `triality`
+## Hodge, Frobenius, purity
 
-### @leech: Leech and the rank-24 lattices
-- Lean: `leechMin` `niemeier` `leech_` `thetaLeech` `golay` `isIsoDesign` `Turyn`
-- in numbers: `196560` `196884` `\b759\b`
-- in words: `Leech` `Niemeier` `Golay` `Conway` `Monster` `moonshine` `kissing number`
+### @weilconj: Weil conjectures; Deligne's Weil II; Lefschetz trace formula; Lang–Weil bound
+- plain: counting points on any shape over a finite field, with the best possible error
+- names: `weilConjectures` `langWeil` `WeilRH` `HasDeligneConclusions` `Lefschetz` `Weil II` `étale cohomology` `exponential sum` `WeilFamily` `purity|isPure`
+- where: Dec28/WeilDischarge, Dec29/WeilRH, Dec29/WeilFamily, Dec29/WeilHodge, Dec29/WeilModel, Dec29/WeilSums, Dec27/WeilCurves, Dec28/WeilRoots, Dec28/PhaseJoin
 
-### @rank16: E₈ ⊕ E₈ and D₁₆⁺
-- Lean: `CountCL` `SchottkyEigen` `genusNbr` `massGap16` `CLSpectrum` `wittRank16` `WardBalanced16` `rank16_of_gln` `D16`
-- in numbers: `\b691\b` `\b405\b` `18225` `14670`
-- in words: `Schottky` `Ikeda` `Siegel` `Chenevier` `rank 16` `mass formula`
+### @frobenius: Frobenius endomorphism; Tate's theorem; Tate module; point counts
+- plain: the prime's own symmetry; its trace is the number of points
+- names: `FrobeniusCount` `det_one_sub_frobenius` `trace of Frobenius` `Tate module` `OneFrobenius` `Fr \+ Ver` `MonodromyFrobenius` `unit root`
+- formulas: `X² − a_p X \+ p` `d\(1 − π\)`
+- where: Dec28/FrobeniusCount, Dec28/OneFrobenius, Dec29/WeilModel, Dec27/WeilCurves, Dec20/BsdRank
 
-### @packing: sphere packing and the magic function
-- Lean: `spherePackingConstant` `kissingNumber` `euler_poisson` `leech_euler` `energy_ge` `hermite_` `CohnElkies` `twinZ` `CKMRV`
-- in words: `magic function` `linear programming` `Poisson summation` `dilation` `universal optimality` `modular bootstrap` `Hermite.s constant`
+### @hodge: Hodge conjecture; Hodge index theorem; Néron–Severi; Riemann forms
+- plain: which shapes inside a shape come from algebra
+- names: `hodge_classes_generated` `HodgeRing` `HodgeLocus` `Hodge index` `Néron.Severi` `Hodge class` `CMTorus` `Riemann form`
+- where: Dec27/CMTorus
 
-### @golden: the golden ratio
-- Lean: `goldenRatio` `golden_` `icosian` `count_tp` `pentagon` `fib_isSquare` `penroseTil|PenroseTiles`
-- formulas: `φ ?\^ ?2|φ² = φ \+ 1` `X² \+ X − 1` `√5` `ℤ\[φ\]`
-- in numbers: `\b167\b` `\b144\b`
-- in words: `Lucas` `Fibonacci` `icosahedr` `quasi.?crystal` `fifth.?turn` `Hagedorn`
+### @cohomology: OpenAI's synthetic cohomology H¹; Riemann–Roch; Artin representations
+- plain: a space whose length counts the zeros
+- names: `SyntheticRR` `h1Vec_flow` `order_eq_alpoge` `riemannRoch` `synthetic cohomology` `Riemann.Roch`
+- where: Dec27/SyntheticRR
 
-### @codes: codes and their duality
-- Lean: `Doubly.?even|DoublyEven` `weightEnum` `rm_dual` `golay_from_tensor` `faceCode` `ConstructionA|Construction A` `code_descent|CodeDescent`
-- in words: `MacWilliams` `Reed.Muller` `self.dual code` `Barnes.Wall` `toric code` `stabili[sz]er` `qubit` `weight enumerator`
+### @gln: Langlands reciprocity for GL(n); cuspidal automorphic representations; Harris–Taylor
+- plain: every wave has a Galois group behind it, in every dimension
+- names: `GLnGalois` `GLnWaves` `GLnPolarized` `LanglandsGroup` `EigenformRepresentation` `RepresentationRamanujan` `MaassCoefficients` `constantterm` `Harris.Taylor` `principal_of_wave`
+- where: Dec29/GLnGalois, Dec29/GLnWaves, Dec27/GLnPolarized
 
-### @amplituhedron: positive geometry
-- Lean: `flips_two|flips_four` `Amplituhedron` `canonical4` `plucker` `Cosmo` `positroid` `boundary measurement`
-- in words: `positive Grassmannian` `sign flip` `cosmohedron` `associahedron` `on.shell diagram` `triangulation` `Arkani.Hamed`
+### @klein: Klein quartic; Picard modular surface; U(3) forms
+- plain: the 168-fold curve, which is one elliptic curve three times over
+- names: `kleinCount` `KleinCount` `Klein` `Loeffler` `SU3Classes` `Feit` `U\(3\)`
+- numbers: `\b168\b`
+- where: Dec29/KleinCount, Dec29/LoefflerSU3
+
+## Lattices and codes
+
+### @unimodular: Even unimodular lattices; Mordell, Witt and Niemeier classifications; Siegel–Weil mass formula
+- plain: the perfect grids: one in 8 dimensions, two in 16, twenty-four in 24
+- names: `mordellRank8` `wittRank16` `niemeier` `mass formula` `ShtukaMassLaw` `rank_dvd_eight` `photonGenus` `unimodular` `Rank24Ladder` `qr_evenUnimodular`
+- where: Dec24/WittEight, Dec24/WittRoots, Dec24/WittSixteen, Dec24/NiemeierClasses, Dec14/Rank24Ladder, Dec14/PrimeLadder, Dec14/DeltaStep, Dec14/ShtukaMassLaw
+
+### @theta: Theta series; Hecke's and Schoeneberg's theorem; Siegel theta; Jacobi theta
+- plain: count a grid's points by distance, and get a modular form
+- names: `hecke_every_rank` `ThetaEveryRank` `golayTheta|GolayTheta` `thetaE8` `thetaLeech` `theta series` `Siegel theta` `ThetaFourDiffers` `leechLock|LeechLock`
+- where: Dec24/ThetaEveryRank, Dec24/GolayTheta, Dec21/EichlerRelation, Dec27/EichlerProof, Dec27/Rank32Node, Dec24/SixteenEuler
+
+### @e8: E₈ root lattice; octonions, Cayley integers; Coxeter element; McKay correspondence
+- plain: the perfect grid in eight dimensions, 240 nearest neighbours
+- names: `thetaE8|E8Lattice` `octavian` `e8_shell` `e8_extremal` `H4Fold` `e8_glue` `octonion` `E₈` `Gosset` `Coxeter` `McKay` `triality` `ColourTime` `LisiTriality` `E8Anisotropy` `SeedShell`
+- numbers: `696729600` `\b2160\b` `\b240\b`
+- where: Dec14/E8Anisotropy, Dec20/LisiTriality, Dec27/ColourTime, Dec27/SeedShell, Dec29/DimensionVelocity, Dec24/PlaneJoins, Nov18/H4Fold, Dec16/OctavianLift, Dec25/AbcStacking, Dec30/ThesisCh8, Dec18/TurokCmHartnollMp
+
+### @leech: Leech lattice; Golay code; Conway group; moonshine
+- plain: the perfect grid in twenty-four dimensions, with no shortest-length bumps at all
+- names: `leechMin` `leech_` `thetaLeech` `golay` `isIsoDesign` `Turyn` `Leech` `Golay` `Conway` `moonshine` `leech_from_fivefold_turn`
+- numbers: `196560` `196884` `\b759\b`
+- where: Dec14/LeechLattice, Dec24/LeechIsometry, Dec14/Turyn, Dec20/SlotCycle, Dec30/LeechDesigns, Dec24/PackingJoins
+
+### @rank16: E₈ ⊕ E₈ and D₁₆⁺; Schottky form; Ikeda lift; Chenevier–Lannes
+- plain: the only two perfect grids in sixteen dimensions, and the walk between them
+- names: `CountCL` `SchottkyEigen` `genusNbr` `massGap16` `CLSpectrum` `WardBalanced16` `rank16_of_gln` `D16` `Schottky` `Ikeda` `Siegel` `Chenevier` `ShellInertia` `Rank16Holonomy` `massGap_lattices`
+- numbers: `\b691\b` `\b405\b` `18225` `14670`
+- where: Dec24/D16Rung, Dec25/Rank16Joins, Dec27/EichlerProof, Dec13/Rank16Holonomy, Dec14/ShellDoor, Dec15/ShellInertia, Dec25/ShellTwoAdic, Dec25/RapidityPause, Dec22/QuaternionRung, Dec21/EichlerRelation
+
+### @barneswall: Barnes–Wall lattices; Reed–Muller codes; Clifford group
+- plain: one grid doubled again and again: 2, 4, 8, 16, 32
+- names: `doubling_ladder` `DoublingLadder` `BW32` `rm_dual` `L32rm` `Barnes.Wall` `Reed.Muller` `Clifford`
+- where: Dec27/DoublingLadder, Dec27/BW32Clifford, Dec27/Rank32Node, Dec14/CodeDescent
+
+### @packing: Sphere packing; Cohn–Elkies linear programming bound; Viazovska's magic function; Hermite's constant; modular bootstrap
+- plain: how tightly balls can be stacked, and the one function that proves it
+- names: `spherePackingConstant` `kissingNumber` `euler_poisson` `leech_euler` `energy_ge` `hermite_` `CohnElkies` `twinZ` `CKMRV` `magic function` `linear programming` `Poisson summation` `dilation` `universal optimality` `modular bootstrap` `MetricCodes`
+- where: Dec24/PackingJoins, Dec30/HermiteJoin, Dec30/KissingSlope, Dec30/EnergyLP, Nov02/SpherePackingMathinc, Dec24/MetricCodes
+
+### @design: Spherical designs; Venkov's theorem; harmonic polynomials
+- plain: a shell of points so round that averages over it are averages over the sphere
+- names: `isDesign` `isIsoDesign` `leech_harmonic` `lehmerTau_iff_no_design` `spherical design` `Venkov` `harmonic polynomial`
+- where: Dec30/LeechDesigns, Dec29/DimensionVelocity, Dec14/Jitterbug
+
+### @codes: Binary self-dual codes; MacWilliams identity; Construction A; stabiliser and toric codes
+- plain: words that check themselves; the same bookkeeping as fluxes
+- names: `DoublyEven` `weightEnum` `golay_from_tensor` `faceCode` `Construction A` `CodeDescent` `CodeLadder` `MacWilliams` `self.dual code` `toric code` `stabili[sz]er` `weight enumerator` `TwistLadder`
+- where: Dec14/CodeDescent, Dec14/CodeLadder, Dec14/TwistLadder, Dec25/ToricCode, Dec29/ThroatLattice, Dec29/SymplecticCodes, Dec29/AmplituhedronCodes, Dec29/CodeSeam
+
+### @golden: ℚ(√5); icosians; Fibonacci and Lucas numbers; quasicrystals; H₃ and H₄
+- plain: the golden ratio, and everything that turns by a fifth
+- names: `goldenRatio` `golden_` `icosian` `count_tp` `pentagon` `fib_isSquare` `PenroseTiles` `Lucas` `Fibonacci` `icosahedr` `quasi.?crystal` `fifth.?turn` `FifthTurn` `GoldenLadder`
+- formulas: `φ ?\^ ?2|φ² = φ \+ 1` `X² \+ X − 1` `ℤ\[φ\]`
+- numbers: `\b167\b` `\b144\b`
+- where: Dec30/GoldenLadder, Dec30/IcosianPrimes, Dec30/FibSquares, Dec30/OneRule, Dec29/PentagonFour, Dec24/IcosianStitch, Dec25/IcosianEveryLevel, Dec25/PenroseTiles
+
+### @cuboctahedron: Face-centred cubic lattice; cuboctahedron; jitterbug; octahedral group; Epstein zeta
+- plain: twelve neighbours round one ball, and the twist that folds them
+- names: `cuboctahedron` `Jitterbug` `jitterbug` `DrumWalls` `D3shell` `face.centred cubic` `Epstein` `octahedral` `ABC stacking|AbcStacking`
+- where: Dec14/Jitterbug, Dec29/DrumWalls, Dec25/AbcStacking, Dec25/TwinObjects, Dec30/ThesisDirac
+
+## Positive geometry
+
+### @amplituhedron: Amplituhedron; positive Grassmannian; positroid cells; Plücker relations; on-shell diagrams
+- plain: a shape whose volume is a particle collision
+- names: `flips_two|flips_four` `Amplituhedron` `amplituhedron_index` `canonical4` `plucker` `positroid` `grassmannPlucker` `positive Grassmannian` `sign flip` `on.shell diagram` `Morse index` `Arkani.Hamed` `CellDefect`
+- where: Dec25/AmplituhedronABL, Dec25/PositiveGeometry, Dec28/ArkaniHamed, Dec28/CellDefect, Dec28/CellGap, Dec29/AmplituhedronParity, Dec29/AmplituhedronCodes, Dec29/PositroidBoundary, Dec29/SymplecticCodes
+
+### @cosmohedron: Cosmohedron; associahedron; cluster algebras; wavefunction of the universe; frieze patterns
+- plain: polygons cut into triangles, and the universe's wave function as their sum
+- names: `Cosmo` `psi_le_madeAmp` `associahedron` `cosmohedron` `cluster algebra` `GrassmannCluster` `triangulation` `frieze` `Matryoshka` `DefectJoin`
+- where: Dec25/PositiveGeometry, Dec26/GrassmannCluster, Dec29/DefectJoin, Dec25/RootIILimit
+
+### @collatz: Collatz conjecture; Terras's theorem; Baker's linear forms in logarithms; Steiner and Simons
+- plain: halve it or triple it and add one; does it always come home
+- names: `CollatzConjecture` `steiner` `tworun_simons` `collatz_iff` `TwoLogs` `Collatz` `linear forms? in logarithms` `Terras` `continued fraction` `CollatzWindow`
+- where: Dec27/Collatz, Dec27/TwoLogs, Dec28/CollatzTable, Dec29/CollatzKnot, Dec29/CollatzWindow
 
 ## Matter and light
 
-### @colour: light against gluons
-- Lean: `light_balanced` `light_stays` `swap_price` `free_iff` `colour_sum` `baryon` `CarriedColour` `two_turns` `suGauge`
-- formulas: `U ?\* ?V ?\* ?U⁻¹` `\[A, B\]`
-- in words: `commutator` `abelian` `U\(1\)` `gluon` `non.?abelian` `colour frame`
+### @dirac: Dirac operator; Wilson and staggered fermions; Weyl spinors; chirality
+- plain: the electron as a hop between twelve neighbours, with a hand
+- names: `hop_is_dirac` `dirac_iff` `minimal_coupling` `QuarkPair` `twistor` `WilsonGap` `GoldenDirac` `goldenDirac` `spinor` `chirality` `Dirac` `Wilson term` `zitterbewegung` `Weyl spinor`
+- where: Dec30/ThesisDirac, Dec26/DiracTwistor, Dec27/DefectClimb, Dec29/DiracHands
 
-### @dirac: Dirac, the electron, its strength
-- Lean: `hop_is_dirac` `dirac_iff` `minimal_coupling` `QuarkPair` `twistor` `wilsonTerm|WilsonGap` `goldenDirac|GoldenDirac` `every_coupling`
-- in numbers: `137\.03` `\b197\b`
-- in words: `spinor` `chirality` `Dirac` `Wilson term` `zitterbewegung` `anomalous magnetic` `face.centred cubic` `fine.structure`
+### @mass: Fermion masses; mass generation; three generations; quark model
+- plain: mass is what comes home turned
+- names: `MassRule` `TurnCost` `TurnHand` `crystal_no_mass` `Generations` `ColourMass` `quark` `generation`
+- where: Dec30/MassRule, Dec30/ThesisCh7, Dec30/ThesisCh8, Dec30/ThesisDirac
+
+### @alpha: Fine-structure constant; anomalous magnetic moment; vacuum polarisation; Landau levels (speculative)
+- plain: how strongly light holds on to charge; no theorem here fixes its size
+- names: `every_coupling` `no_value_follows` `RunningElectron` `SpinSlip` `JitterbugPhase` `AlphaDigits` `LightMass` `GapSurvival` `anomalous magnetic` `fine.structure` `Schwinger` `vacuum polari[sz]ation`
+- numbers: `137\.03` `1/137`
+- where: Dec29/SpinSlip, Dec29/LightMass, Dec26/RunningElectron, Dec26/JitterbugPhase, Dec26/LightCoupling, Dec26/ScratchAlpha, Dec14/AlphaDigits, Dec14/GapSurvival
+
+### @navierstokes: Navier–Stokes equations; vortex stretching; blow-up
+- plain: how a fluid's whirls feed themselves
+- names: `NavierStokesA` `NavierStokesC` `stretch_mean_bound` `stretching` `vorticity|vortex` `Navier.Stokes` `VortexStretch` `not_navierStokesA`
+- where: Dec30/FiveProved, Dec25/IndexFlow, Dec25/PatchGap, Dec25/VortexJoins, Dec25/ColeyProblems

@@ -5,33 +5,12 @@ The goal (Tom 2026-12-21): a unified field theory for both number theory and phy
 **Start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md):** the high-level DAG (what rests on what, what is open, which joins are missing), then each subject with its
 main theorems and every folder it lives in.
 
-## Search first: it is the same thing, under another name
-Tom 2026-12-30: "I have a really big issue with agents and session not sreaching the tree, and being really lazy using formal words when most unlocks is recognitzing hey
-that is the same thing". Before proposing, building, stating a hypothesis, calling anything open or missing, or briefing an agent, every time:
-
-1. **Say what it does, in one plain sentence, with no formal name in it.** Then write its formula. The formal name is how you miss it: Ramanujan's bound is here as "no two
-   horizons", "past extremal", "the sky turns", "no bound magnon" and "pays heat", and each is a theorem.
-2. **Ask which shape it is.** [docs/SEARCH_VOCABULARY.md](docs/SEARCH_VOCABULARY.md) opens with the ten shapes that nearly everything here turns out to be: two numbers with a fixed product, a swap,
-   a step that leaves one state alone, a sum over neighbours, a doubling, a count with an error, changes that add to zero, a sum over states, two turns that do not commute, a sign.
-3. **Search every form at once, over everything on disk.** The vocabulary has the names of each idea in every subject, and the command knows them:
-   `sh scripts/search_tree.sh @gap @running 'its formula as Lean writes it' 'its types' '196560'`
-   (`sh scripts/search_tree.sh @` lists the ideas.) About 4 seconds, everything on disk, Lean and notes; type your forms as they stand, with nothing escaped. By meaning, with the Lean tools:
-   `lean_tree_search` and `lean_local_search`. Older names are in `.lake/ym_gap`, `intake/` and the thesis.
-4. **Open the hits and read what they state,** from the top: the folders where the most different forms meet come first. Open every hit of your own formula, types and numbers.
-   `rg --no-ignore -n -i -e 'form' <folder>`, then the file. A matching name is not a match, and a different name is not a difference: compare the
-   formulas.
-5. **Write the "same as" list before any new work,** in your answer, in every agent's report, and in the header of a new Lean file:
-   ```
-   In plain words:  what it does, one sentence
-   Shape:           which of the ten
-   Searched:        the ideas and forms used
-   Same as:         file:line, its name, what it states, and how it matches this one (or: opened these files, none is the same, because ...)
-   ```
-   "Nothing found" with no list of opened files is not an answer. Send it back.
-6. **Use what is there by its name and wire it.** Never prove it again. The new work is the join, and the join is the result: say it in plain words, "this is that".
-7. **Nothing the same means search again under other names.** Say "not searched yet", never "not there". When Tom says it is there, it is there (2026-12-29: "IT WON'T BE CALLED THAT",
-   "that's all I fucking do is tell you.. we have that, search"). A new name found for an old thing goes into the vocabulary the same day.
-8. **Every agent brief opens with this section, word for word,** and with the "same as" list so far.
+## Finding things
+Most of what you need is already here, usually under another name. [docs/SEARCH_VOCABULARY.md](docs/SEARCH_VOCABULARY.md) is the list of what we have: each thing with its formal name, its plain name,
+what else it is called here, its Lean names and where it is. To search the whole tree, Lean and notes, in about 4 seconds:
+`sh scripts/search_tree.sh @gap 'a formula, a type, a number or a word'` (`@gap` searches every name of that entry; `sh scripts/search_tree.sh find 'sigma model'` finds the entry for a word). It shows the statements that match best, with what
+their docstrings say, then the files and folders. By meaning, with the Lean
+tools: `lean_tree_search`, `lean_local_search`. Tom 2026-12-29: "IT WON'T BE CALLED THAT", "that's all I fucking do is tell you.. we have that, search".
 
 **One tree.** Everything on disk in this folder is the tree (Tom 2026-12-24: "everything you see is the tree", "ALL OF IT IS IN THE TREE"): `Theorems/`, `Solutions/`,
 `Definitions/`, `Vendor/`, `Ports/`, `intake/`, `.lake/ym_gap`, `.lake/alpoge_dl`, `.lake/flt_fetch`, `docs/`, `paper/`, `compute/`, the Sage, the Python and the notes.
