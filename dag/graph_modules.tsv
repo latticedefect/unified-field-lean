@@ -10621,6 +10621,16 @@ Vendor.Whole.Dec31.CurvatureGap.Smoothing	1ef69ec334eea849b39ad66ce834cace06086a
 Vendor.Whole.Dec31.CurvatureGap.StepMeasure	b5c236034ff1049897a713e05b120e0fbfaa0e9b	53
 Vendor.Whole.Dec31.CurvatureGap.TimeChain	75562aa0bce25937a6f3fbec3cd87ccbc2f61cb0	34
 Vendor.Whole.Dec31.CurvatureGap.Walk	4140508f25daafe890896317101ea20d182dcfea	36
+Vendor.Whole.Dec31.LedgerClose.EvenSector	4ee6f02e51efd081550acc168944e5f9cd0bc0ac	1
+Vendor.Whole.Dec31.WeilGap.CutRate	1728b144df7702a56a72636bf794d73ac8f808ec	2
+Vendor.Whole.Dec31.WeilGap.Distinct	447c78f7164dba3efe9345acacee01d07018e1ff	8
+Vendor.Whole.Dec31.WeilGap.Gap	f94c2246d75575d460233a19e1f8eb8f8ea256ab	4
+Vendor.Whole.Dec31.WeilGap.Injective	fada3ca62ab20b98461ace7c0be818bbc14ad15a	3
+Vendor.Whole.Dec31.WeilGap.Jensen	9f38ac3723440fa161d1a26c0901b4431fe589e2	11
+Vendor.Whole.Dec31.WeilGap.Massless	8a4cb24cda54916c33859962c14ea7c7324546af	5
+Vendor.Whole.Dec31.WeilGap.Rate	0b9f6ebd57321722d4790f20679db71456782d95	1
+Vendor.Whole.Dec31.WeilGap.TailRate	78613b056b7b4c2e3b684523fc4198b3981953ce	3
+Vendor.Whole.Dec31.WeilGap.ZeroSide	7ac5046f713181fe43f63b2b9d59bd2de4a613e7	8
 Vendor.Whole.Nov01.ArgumentPrinciple	bb73fbcd7f2bf6a59fbfa7a91c1f0009ca2d3687	33
 Vendor.Whole.Nov01.BCGNS	8fefa4eb0a3d3600d279234c573bc92f86c397a0	2
 Vendor.Whole.Nov01.BCPartition	34f2f6df62f420672987fcb6424b89b7ebfa30a0	13

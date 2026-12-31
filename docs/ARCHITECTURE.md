@@ -81,13 +81,16 @@ flowchart TB
   LIM -->|onlySolutions_rate| BND
   BND -->|rootIIJoint| QG
 
+  WGAP["<b>The Weil form in a box</b><br/>a gap in every box, closing<br/>like e^(−cx) as the box grows"]
+  RH -->|weil_gap| WGAP
+
   classDef input fill:#e8eef7,stroke:#4a6fa5,color:#111
   classDef proved fill:#e6f4ea,stroke:#2e7d32,color:#111
   classDef open fill:#fdecea,stroke:#c62828,color:#111
   classDef target fill:#fff8e1,stroke:#b26a00,color:#111,stroke-width:3px
   classDef one fill:#ede7f6,stroke:#5e35b1,color:#111,stroke-width:3px
   class FLT,GLN,RH,BSD,WEIL,SP,YMX input
-  class NET,WAV,SURF,RANK,TAU,LAT,EIN,R1,GAP,CORE,CIRC,LIM,BND proved
+  class NET,WAV,SURF,RANK,TAU,LAT,EIN,R1,GAP,CORE,CIRC,LIM,BND,WGAP proved
   class GOW,NOZ,RUN,ALL,OLD open
   class QG,YM target
   class ONE one
@@ -100,6 +103,7 @@ flowchart TB
 | `GL_n` | the billiard's waves | `RH.GLnWaves.ramanujan_of_gln` | proved in accepted Lean, not built here; the zeros, `waveZerosOnLine_of_gln` |
 | RH, ERH | the billiard's waves | `RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire` | the symmetric square of every wave is entire |
 | RH | the modular surface | `RH.WaveSystem.surface_spectrum_vertical` | every tone dies at one rate; that the tones are the zeros, `surface_isEigen_iff_zeta`, needs no RH |
+| RH | the Weil form in a box | `RH.WeilGap.weil_gap` | gapped in every box, massless in infinite volume; with Zeta23's count of distinct zeros; closes like `e^{−cx}` (`bottom_le_exp`) |
 | BSD | ranks | `RH.CongruentNumber.isCongruent_of_mod_eight` |  |
 | BSD | Root I | `RH.PictureJoins.epoch_order_eq_rank` | each rational epoch of the billiard is a curve whose rank is an order of vanishing. `RootI` itself uses neither RH nor BSD |
 | Weil conjectures | `τ` | `RH.RamanujanTau.ramanujan_tau_of_towerLefschetz` | with the tower, `RH.TowerShape.towerLefschetz` |

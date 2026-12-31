@@ -1,0 +1,24 @@
+-- module Vendor/Whole/Dec31/WeilGap/CutRate.lean 0d44805db850356c
+-- module Vendor/Whole/Dec31/WeilGap/Distinct.lean 3bc34d37b04f9bb6
+-- module Vendor/Whole/Dec31/WeilGap/Gap.lean 63920b04658eddf5
+-- module Vendor/Whole/Dec31/WeilGap/Injective.lean beac1c371ecb428c
+-- module Vendor/Whole/Dec31/WeilGap/Jensen.lean 5183564a7ee77dbc
+-- module Vendor/Whole/Dec31/WeilGap/Massless.lean 8eedcfa8dbaf01a1
+-- module Vendor/Whole/Dec31/WeilGap/Rate.lean 1c9d83d3dd9f5e01
+-- module Vendor/Whole/Dec31/WeilGap/TailRate.lean 373dc2249c4bfb81
+-- module Vendor/Whole/Dec31/WeilGap/ZeroSide.lean 9a4d909919c992d1
+'RH.WeilGap.term_le_weilForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.weilForm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.bottom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.bottom_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.bottom_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.cosTransform_eq_zero_of_ordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.integral_sq_eq_zero_of_cosTransform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.ordinatesSuperlinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.packet_of_bottom_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.bottom_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.weil_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.xiTail_weight_le_dexp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.weilBInf_molCut_self_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WeilGap.bottom_le_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 34536 MB, largest Lean process 5973 MB, 6 s compiling, done
