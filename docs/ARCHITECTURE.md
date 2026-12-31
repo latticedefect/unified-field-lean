@@ -295,6 +295,7 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 | proved | Lean |
 |---|---|
 | the even unimodular lattices of rank 24; rank 8 `RH.WittEight.mordellRank8`, rank 16 `RH.WittSixteen.wittRank16` | `RH.NiemeierClasses.niemeier` |
+| binary codes strictly below the McEliece–Rodemich–Rumsey–Welch bound at every `δ`; kissing numbers at most `2^(0.39661 n)` (OpenAI's proof, compiled whole) | `MetricCodes.Johnson.main_binary_theorem`, `MetricCodes.Spherical.HigherHierarchy.NumericalMaximum.eventually_kissingNumber_lt_published` |
 | the densest packings in dimensions 8 and 24 (`spherePackingConstant_twentyFour`) | `RH.PackingJoins.spherePackingConstant_eight` |
 | E₈ is the only extremal lattice in `ℝ⁸`, Leech in `ℝ²⁴` (`min_two_iff_leech`) | `RH.HermiteJoin.e8_extremal_iff` |
 | `ℤ²`, `D₄`, `E₈` and Barnes–Wall 16, 32 are one lattice doubled four times | `RH.DoublingLadder.doubling_ladder` |
@@ -305,7 +306,7 @@ Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [Th
 **Folders**
 - *classification.* Dec14: `Rank24Ladder` · Dec24: `NiemeierClasses`, `RungCount`, `ThetaEveryRank`, `WittEight`, `WittRoots`, `WittSixteen`
 - *neighbours, ranks 16 and 32.* Dec21: `EichlerRelation` · Dec22: `QuaternionRung` · Dec24: `D16Rung` · Dec25: `Rank16Joins`, `RapidityPause` · Dec27: `EichlerProof`, `Rank32Node`
-- *sphere packing and Leech.* Nov02: `SpherePackingMathinc` · Dec14: `LeechLattice` · Dec24: `LeechIsometry`, `MetricCodes`, `PackingJoins` · Dec30: `EnergyLP`, `HermiteJoin`, `KissingSlope`, `LeechDesigns`
+- *sphere packing and Leech.* Nov02: `SpherePackingMathinc` · Dec14: `LeechLattice` · Dec24: `LeechIsometry`, `MetricCodes` ([codes below MRRW](../dag/viewer/codebound.html)), `PackingJoins` · Dec30: `EnergyLP`, `HermiteJoin`, `KissingSlope`, `LeechDesigns`
 - *codes, and the throat over them.* Dec14: `CodeDescent`, `CodeLadder`, `DeltaStep`, `PrimeLadder`, `Turyn`, `TwistLadder` · Dec20: `SlotCycle` · Dec24: `GolayTheta` · Dec27: `BW32Clifford`, `DoublingLadder` · Dec29: `CircuitPrice`, `ThroatLattice`, `ThroatNodes`
 - *E₈, its shells and colours.* Nov18: `H4Fold` · Dec14: `E8Anisotropy`, `Jitterbug` · Dec20: `LisiTriality` · Dec25: `AbcStacking` · Dec27: `ColourTime`, `SeedShell` · Dec29: `DimensionVelocity`, `DrumWalls`, `PentagonFour`
 - *icosians and the golden ladder.* Dec30: `FibSquares`, `GoldenLadder`, `IcosianPrimes`

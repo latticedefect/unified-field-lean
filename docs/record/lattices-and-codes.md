@@ -167,6 +167,15 @@ functions of the lattices with roots is Leech's plus the contact number of the l
 kissing number 196560 is `r(2) + 24 r(1)` in every class, and the theta function is Leech's exactly when the packing
 is the densest (`thetaForm_eq_contact`, `thetaForm_coeff_kissing`, `thetaForm_eq_leech_iff_optimal`).
 
+## Binary codes below the MRRW bound, and the kissing exponent (OpenAI's proof, compiled here)
+
+How many binary words of length `n` can differ pairwise in at least `δn` places? The rate is bounded above by McEliece, Rodemich, Rumsey and Welch's
+linear-programming bound (1977). OpenAI's proof, compiled whole in the tree (`Vendor/Whole/Dec24/MetricCodes`, 12 modules, 5,283 theorems, no `sorry`),
+puts the rate strictly below it at every `δ` in `(0, ½)` (`MetricCodes.Johnson.main_binary_theorem`), and the kissing number in dimension `n` at most
+`2^(0.39661 n)` for all large `n`, below Kabatiansky and Levenshtein's exponent (`eventually_kissingNumber_lt_published`), through a strictly decreasing
+hierarchy of variational bounds from harmonic analysis on the sphere and the Johnson scheme (`main_general`, `strict_hierarchy`). Source: OpenAI, *Ten
+Advances in Mathematics and Theoretical Computer Science* (2026). Nothing else in the tree uses it yet. [The page](https://latticedefect.github.io/unified-field-lean/codebound.html).
+
 ## At rank 32 the doubling and Frobenius split
 
 Construction A of the Reed–Muller code `RM(2, 5)` and of the quadratic-residue code on the 32 points of the projective

@@ -1,0 +1,11 @@
+-- module Vendor/Whole/Dec24/MetricCodes/Part02.lean 866f120e7bbcb0e1
+-- module Vendor/Whole/Dec24/MetricCodes/Part10.lean b20f0431eb524f46
+'MetricCodes.Johnson.binaryRate_le_combinedVariationalRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetricCodes.MRRW.strict_mrrw2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetricCodes.Johnson.main_binary_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetricCodes.Spherical.HigherHierarchy.main_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetricCodes.Spherical.HigherHierarchy.strict_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetricCodes.Spherical.HigherHierarchy.NumericalMaximum.eventually_kissingNumber_lt_published' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+memguard: lowest available 36272 MB, largest Lean process 5508 MB, 4 s compiling, done

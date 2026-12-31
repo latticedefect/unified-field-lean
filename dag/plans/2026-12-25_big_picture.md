@@ -8758,3 +8758,15 @@ which a field of whole spin would carry.
 
 **What it teaches.** The hidden constant of a spinning hole is the coefficient of the Frobenius pair's quadratic in the motion round it; inside Ramanujan's
 bound the pair is complex, there are no horizons, and the constant never drops out.
+
+### 10.535 The 31st: codes below the MRRW bound, given a page
+
+Tom: "give OpenAI's code bound a page and a README line". The sweep for large folders with no page found `Dec24/MetricCodes` invisible in both places:
+OpenAI's proof from *Ten Advances in Mathematics and Theoretical Computer Science*, ported to this pin on 24 December, 12 modules and 5,283 theorems,
+no `sorry`. For every `0 < δ < ½` the rate of binary codes of relative distance `δ` is strictly below the McEliece–Rodemich–Rumsey–Welch bound of 1977
+(`MetricCodes.Johnson.main_binary_theorem`), and the kissing number in dimension `n` is at most `2^(0.39661 n)` for all large `n`
+(`eventually_kissingNumber_lt_published`). The six headline theorems print only the standard axioms here. The page draws Gilbert and Varshamov's rate and
+the second MRRW bound from their Lean definitions.
+
+**Not here.** A join to the tree's own sphere-packing work, which reads the kissing numbers 240 and 196560 as slopes of the magic function
+(`RH.KissingSlope`).
