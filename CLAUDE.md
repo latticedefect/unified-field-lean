@@ -27,8 +27,8 @@ Before calling anything open, look it up: `LIVE_PROOF.md` §§1–4 for the two 
   compiled on our pin (`RH.DensityFunctional.weakBSD_rat`, `order_curveL_eq_finrank`, `rank_density_curve_unconditional`). The leading
   coefficient is OpenAI's `strong_bsd`: proved, its source in `Ports/OpenaiErh`, its build deferred, used word for word as `RH.StrongBSD.StrongBSD`.
 - **Yang–Mills.** Existence is OpenAI's submission of 2026-10-28 (`intake/raw/yangmills_ym/`); the tree's 4D lattice is identified with its
-  Wilson law in `RH.OpenaiLawBridge`. The gap is proved on the 4D lattice, the same in every large volume: SU(2) at `β ≤ 11/25`, SU(3) at `β ≤ 3/20`,
-  every SU(N), `N ≥ 4`, at `β ≤ 1/6` (`RH.PatchWide.uniformGap_wide`, `RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth`).
+  Wilson law in `RH.OpenaiLawBridge`. The gap is proved on the 4D lattice, the same in every large volume: SU(2) at `β ≤ 11/25`, SU(3) at `β < 9/40`,
+  every SU(N), `N ≥ 4`, at `β < N²/40` (`RH.PatchWide.uniformGap_wide`, `RH.CurvatureGap.gap_ranges`), with no zeros near the real couplings to the same ends (`noZeros_ranges`); the area law for every SU(N) at `β < N²/24` (`wilson_loop_area`).
 - **Quantum gravity at one point of space (Root I).** `RH.GravityLaw.Root.RootI`, 45 clauses, no hypothesis. The tones of the modular surface are exactly
   the zeros of `ζ`, halved (`RH.WaveSystem.surface_isEigen_iff_zeta`).
 - **Many points on a circle, at one time.** `RH.GravityLaw.FreeString.continuumCore` and `circleExistence`, no hypothesis: at small coupling the circle of tables is a free

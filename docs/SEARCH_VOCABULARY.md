@@ -222,7 +222,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - plain: the lightest thing above empty space has a definite weight, the same in every large box
 - names: `UniformGap` `StrictRoot` `SmallBox` `HasRatio` `CircleUniformGap` `physGap` `boxDefect` `cubeDefect` `SmallExcess` `WeakExcess` `BoundedExcess` `FarSlices` `ChainOpen` `massGap` `spectral ratio` `no negative plane` `condensate` `clustering` `one box` `past extremal` `slow hole`
 - ym_gap: `SliceRatio` `RatioBaseAt` `PeriodRate` `OwnStart` `HasMassGap` `WordLossContraction` `CompressionAt` `DoublingBoundAt`
-- where: Dec23/OneBox, Dec25/PatchGap, Dec25/SpectralWeight, Dec29/PatchBox, Dec29/PatchWide, Dec29/SU3Floor, Dec28/OneTorusChain, Dec28/BoundedExcess, Dec27/Condensation, Dec27/OwnTorus, Dec25/YmChainJoins, Dec25/YmGapSupplied, Dec29/YMLight, Dec25/IndexFlow
+- where: Dec23/OneBox, Dec25/PatchGap, Dec25/SpectralWeight, Dec29/PatchBox, Dec29/PatchWide, Dec29/SU3Floor, Dec28/OneTorusChain, Dec28/BoundedExcess, Dec27/Condensation, Dec27/OwnTorus, Dec25/YmChainJoins, Dec25/YmGapSupplied, Dec29/YMLight, Dec25/IndexFlow, Dec31/CurvatureGap
 
 ### @block: Renormalisation group; block-spin transformation; Migdal–Kadanoff recursion
 - plain: look at the grid from twice as far away
@@ -243,8 +243,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @arealaw: Quark confinement; Wilson's area law; string tension; Tomboulis–Yaffe inequality
 - plain: pulling two charges apart costs the same for every step, so they never come free
-- names: `wilson_area` `pairStiff` `stiffness` `tension_` `vortexArea` `blocked_flux_area` `cusp_below_wilson` `area law` `string tension` `Wilson loop` `Polyakov` `confine` `Tomboulis` `static charge` `string_two_sides`
-- where: Dec25/ToricCode, Dec24/PenroseProcess, Dec27/ColourClimb, Dec27/ClosedLine, Dec25/WeakCoupling, Dec18/SethWilsonNotes
+- names: `wilson_area` `pairStiff` `stiffness` `tension_` `vortexArea` `blocked_flux_area` `cusp_below_wilson` `area law` `string tension` `Wilson loop` `Polyakov` `confine` `Tomboulis` `static charge` `string_two_sides` `wilson_loop_area` `Durhuus` `Cao, Nissim`
+- where: Dec31/CurvatureGap, Dec25/ToricCode, Dec24/PenroseProcess, Dec27/ColourClimb, Dec27/ClosedLine, Dec25/WeakCoupling, Dec18/SethWilsonNotes
 
 ### @glueball: Glueball mass; strong-coupling expansion
 - plain: the lightest lump of pure force: four links round one square
@@ -258,8 +258,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @leeyang: Lee–Yang zeros; Vitali's theorem; analyticity in the coupling
 - plain: where a system's partition function can vanish; no zeros near the real line means no phase change
-- names: `NoZeros` `leeYang` `LeeYang` `gap_of_noZeros` `Lee.Yang` `Vitali` `strip_sites` `Asano` `gap_iff_strip`
-- where: Dec29/ZeroFree, Dec29/GapStrip, Dec29/GapToStrip, Dec23/RotorLeeYang, Dec14/HeckeLeeYang
+- names: `NoZeros` `leeYang` `LeeYang` `gap_of_noZeros` `Lee.Yang` `Vitali` `strip_sites` `Asano` `gap_iff_strip` `noZeros_curvature` `MixTo`
+- where: Dec31/CurvatureGap, Dec29/ZeroFree, Dec29/GapStrip, Dec29/GapToStrip, Dec23/RotorLeeYang, Dec14/HeckeLeeYang
 
 ### @actionbound: Feynman–Hellmann; derivative of the gap in the coupling
 - plain: how much less energy the lowest excited state has than empty space
@@ -268,8 +268,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @influence: Dobrushin uniqueness; Poincaré and log-Sobolev inequalities; Bakry–Émery
 - plain: how much one link's choice sways its neighbours; too little sway and there is a gap
-- names: `uniformGapW_of_infl` `loss_space` `loss_time` `Dobrushin` `ShenZhuZhu` `Poincar[ée] inequality` `log.Sobolev` `Bakry` `slab_forget` `EndLoss`
-- where: Dec25/SpectralWeight, Dec25/PatchGap, Dec29/PatchWide, Dec29/SU3Floor, Dec29/YMLight, Dec30/FiveProved
+- names: `uniformGapW_of_infl` `loss_space` `loss_time` `Dobrushin` `ShenZhuZhu` `Poincar[ée] inequality` `log.Sobolev` `Bakry` `slab_forget` `EndLoss` `LipInfl` `mean_sub_le` `curvature_sum` `Ricci` `poincare_every_box` `parallel transport`
+- where: Dec31/CurvatureGap, Dec25/SpectralWeight, Dec25/PatchGap, Dec29/PatchWide, Dec29/SU3Floor, Dec29/YMLight, Dec30/FiveProved
 
 ### @rotor: O(N) and principal chiral models; Heisenberg model; Mermin–Wagner
 - plain: arrows on a grid pulling on their neighbours; in two dimensions they always forget

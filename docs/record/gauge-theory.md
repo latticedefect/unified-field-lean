@@ -39,6 +39,7 @@ Drawn on the site: [The Yang–Mills gap](https://latticedefect.github.io/unifie
 - [The gap as an index that changes only at a resonance](#the-gap-as-an-index-that-changes-only-at-a-resonance)
 - [From the passage, one compression and finitely many steps at one coupling](#from-the-passage-one-compression-and-finitely-many-steps-at-one-coupling)
 - [The Poincaré inequality of the gauge group, and the gap for SU(3) and SU(N) at strong coupling beyond the tree's range](#the-poincaré-inequality-of-the-gauge-group-and-the-gap-for-su3-and-sun-at-strong-coupling-beyond-the-trees-range)
+- [Curvature against the pull of the action: the gap, the strip, the area law and Poincaré's inequality for every SU(N)](#curvature-against-the-pull-of-the-action-the-gap-the-strip-the-area-law-and-poincarés-inequality-for-every-sun)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
 
 ## The picture, from strong coupling to the continuum
@@ -50,7 +51,8 @@ vacuum, the next is the lightest glueball, and the gap is the distance between t
 
 **Strong coupling.** The points are spread over the sphere. A tube of colour costs a fixed amount for each link, so the lightest thing
 is the smallest closed tube, four links round one plaquette (`mass_four_links`). Doubling a box costs `e^{−m a}`, one glueball going once
-round it. The gap is proved here, in every volume, for SU(2) up to `β = 11/25`, for SU(3) up to `3/20` and for every SU(N) with `N ≥ 4`, even or odd, up to `1/6`.
+round it. The gap is proved here, in every volume, for SU(2) up to `β = 11/25`, for SU(3) up to every `β < 9/40` and for every SU(N) with `N ≥ 4` up to every `β < N²/40`:
+there the group's own curvature makes a link forget its neighbours faster than the action makes it remember them.
 
 **Towards weak coupling.** The points gather round the identity and the sphere looks flat. What is left of its curvature is that turns do
 not commute. Light has the flat part and not this. The glueball grows in lattice units while its physical size stays, so the gap in
@@ -69,8 +71,8 @@ hypothesis (`RH.GapStrip.gap_iff_strip`). For SU(2) up to `11/25` one strip serv
 a second one. It gives the gap, and it is proved where `|Re β| < 1/18`, with one width for every SU(N) and every volume (`strip_sites`,
 `noZeros_base`): the phase of the partition function is passed from a link to its eighteen neighbours and loses some at each pass. For SU(3) it reaches `2/27` (`RH.SU3Floor.noZeros_su3`): a plaquette of three colours never turns past the centre `ωI`, so its function, centred, spreads three quarters as far.
 
-**And back.** For SU(2) the strip in the coupling is proved as far as the gap is, for `Re β` below `11/25` in every large box
-(`RH.GapToStrip.noZeros_su2`). What proves the gap there is that far links are nearly independent in every region with every boundary
+**And back.** The strip in the coupling is proved as far as the gap is, in every large box: for `Re β` below `11/25` for SU(2)
+(`RH.GapToStrip.noZeros_su2`), below `9/40` for SU(3) and below `N²/40` for `N ≥ 4` (`RH.CurvatureGap.noZeros_ranges`). What proves the gap there is that far links are nearly independent in every region with every boundary
 (`mix_su2`). A held link then turns the phase of the partition function only through what is near it, so no region of any size reaches a
 zero (`strip_of_mix`). The time links go last: a gauge transformation moves the value of one half way round the torus, where nothing remembers
 it (`time_real`). The width this gives is tiny, about `10⁻⁶⁵`. That the gap of the torus alone, without the mixing, gives the strip is not proved.
@@ -881,7 +883,7 @@ on every finite lattice and at every `β` (`RH.ColourMorph.morph_start`, `contin
 with one colour held hard enough has a small box for `β ≤ 33/50` (`small_held`). SU(2) with one colour held has one at every `β`
 (`small_held_two`), since that path ends at SU(1), which has nothing in it. With a colour held the lattice is still reflection positive
 (`heldKernel_nonneg`, `box_held`), so one box is enough, and there is a true gap at every size: SU(3) with a held colour for `β ≤ 33/50` (`gap_held`), SU(2) with a held colour at every `β` (`gap_held_two`, in
-[HeldGap](../../Vendor/Whole/Dec29/ColourMorph/HeldGap.lean)). Letting the colour go again is the open part, so the gaps themselves stay at `3/20` for SU(3) and `11/25` for SU(2).
+[HeldGap](../../Vendor/Whole/Dec29/ColourMorph/HeldGap.lean)). Letting the colour go again is the open part, so the gaps themselves stay where they are proved without it, `9/40` for SU(3) and `11/25` for SU(2).
 
 ## The Poincaré inequality of the gauge group, and the gap for SU(3) and SU(N) at strong coupling beyond the tree's range
 
@@ -898,6 +900,29 @@ coupling. Open: weak coupling, where the Hessian wins.
 With both end slices of the slab held, the same condition gives a rate at which the first slice is forgotten at the far end (`RH.FiveProved.ShenZhuZhuEnds`, a named statement:
 holding links only removes terms of the Hessian). From any such rate that beats the cube of the side the one-box inequality follows, for every `N` (`smallBox_of_forget`). So
 `SmallBox` holds for SU(3) below `3/16` and for SU(N), `N ≥ 4`, below `N²/48` (`smallBox_ranges_with_szzEnds`), and the gap on the same ranges by a second route.
+
+**Overtaken on 2026-12-31**: the forgetting `ShenZhuZhuEnds` is a theorem here (`RH.CurvatureGap.shenZhuZhuEnds`), and the gap holds with no named statement to `N²/40`; the next section.
+
+## Curvature against the pull of the action: the gap, the strip, the area law and Poincaré's inequality for every SU(N)
+
+2026-12-31, joins §619; `RH.CurvatureGap` (`Vendor/Whole/Dec31/CurvatureGap/`), standard axioms, no hypothesis; the proof on paper is [CURVATURE_GAP.md](../../Vendor/Whole/Dec31/CurvatureGap/CURVATURE_GAP.md).
+
+A link is a point of a curved space, and curvature makes two walks that start apart come together. The Ricci curvature of SU(N) is `N/2`: the turns that do not commute with a given turn `X` add up to `∑‖[X, ξ_a]‖² = 2N‖X‖²` (`curvature_sum`). Let one link walk in
+the field of its neighbours, proposing small turns and taking each with the probability that keeps its law, and carry the steps of one walk to the other by parallel transport. The curvature shortens the distance, the pull of the neighbours stretches it by at most `k`, and what is left is
+`N/2 − k` (`walk_slope`). So the mean of a link moves by at most `a‖A − B‖/(N/2 − k)` when its neighbours do (`mean_sub_le`). For light, whose turns commute, the sum is zero and the argument gives nothing.
+
+Write `κ = β/N`. A link lies on six plaquettes, so `k = 6κ`, and one plaquette has influence `κ/(N/2 − 6κ)`. Then it is a matter of counting neighbours:
+
+| what is held | neighbours of a link | condition | what follows |
+|---|---|---|---|
+| nothing; the time links rotated away | 14 | `20κ < N/2`, `β < N²/40` | the one-box inequality and the gap (`smallBox_curvature`, `uniformGap_curvature`), Poincaré's inequality with the share `(N/2 − 20κ)/(N/2 − 6κ)` for every slab (`poincare_every_box`) |
+| the links outside any region | 14 | the same | far links nearly independent in every region with every boundary (`mix_curvature`), so no zeros near the real couplings (`noZeros_curvature`) |
+| the space links | 6 | `12κ < N/2`, `β < N²/24` | the area law (`wilson_loop_area`): each layer of time links forgets across the loop, and the centre makes what is left small |
+
+The condition is Shen, Zhu and Zhu's (arXiv:2204.12737), who have the gap, Poincaré's and the logarithmic Sobolev inequality and the infinite volume below `N²/48`; the `40` comes from the rotated time links, and their criterion gives the same there. The area law with its range is the theorem of
+Cao, Nissim and Sheffield (arXiv:2509.04688), after Durhuus and Fröhlich. Here the proof is a walk in discrete steps, checked by Lean, with explicit constants: the string tension is at least `log(N²/(4β) − 5)` in every box.
+
+**Where it ends.** The curvature `N/2` does not grow with `β` and the pull does. `40β < N²` is `g²N > 80`: strong coupling. At a fixed `N` and weak coupling a single link is pinned by its neighbours, and only blocks of links can still forget each other; that is the open one-box inequality.
 
 ## Classical theorems first proved in Lean here
 

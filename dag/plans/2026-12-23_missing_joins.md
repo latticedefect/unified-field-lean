@@ -16535,3 +16535,20 @@ Tom: "Momentum constraint / I start on the missing condition: total momentum rou
 **Two conditions that do not work, on paper.** States that a rotation of the lattice leaves alone: this fixes the momentum only up to multiples of `2πħ/a`, which tends to zero. Momentum zero alone: fast ripples of bounded energy, which the fields do not see, can carry a momentum that cancels that of the metric.
 
 **Not here.** A fixed `ħ`; metrics that touch the walls of the table; metrics with no symmetry; Newton's constant.
+
+## 619. Curvature against the pull of the action: the gap, the strip, the area law and Poincaré's inequality for every SU(N), 2026-12-31
+
+Tom: "read the storyboard and then get to work proving this out you have all night". Storyboard III.10 asks for Poincaré's inequality "with a share that holds in every box". `Vendor/Whole/Dec31/CurvatureGap/` (19 files), `RH.CurvatureGap`, standard axioms, no `sorry`, no hypothesis; on paper `CURVATURE_GAP.md`. An independent checker confirmed the gap, the loop and Poincaré's
+inequality, with corrections of wording and credit, applied; the strip was compiled again and its statements read, its proof not by a second reader.
+
+- **The curvature** (`curvature_sum`, `walk_slope`, `mean_sub_le`): `∑‖[X, ξ_a]‖² = 2N‖X‖²`, so one step of the reversible walk of a link shrinks every slope at the rate `(s²/8N²)(N/2 − k)`, up to `O(s³)`, `k` the pull of its neighbours; the mean of a link moves by at most `a‖A − B‖/(N/2 − k)`. One plaquette has influence `κ/(N/2 − 6κ)`, `κ = β/N` (`lipInfl_wilson`).
+- **The gap and the one box for every `β < N²/40`** (`uniformGap_curvature`, `smallBox_curvature`; `gap_ranges`: SU(2) `11/25`, SU(3) `9/40`, SU(N ≥ 4) `N²/40`). `ShenZhuZhuEnds`, named on 2026-12-30 (join 482), is a theorem (`shenZhuZhuEnds`), so the ranges of join 482 need nothing named. The tree's `ShenZhuZhu` itself is not proved.
+- **The strip to every `B < N²/40`** (`noZeros_curvature`), from mixing in every region of space links with every boundary (`mix_curvature`), fed to the chain of join 305, which used SU(2) only through the mixing (`noZeros_of_mixTo`).
+- **The area law at `β < N²/24`** (`wilson_loop_area`): Durhuus and Fröhlich's layers of time links have six neighbours a link; the centre makes the two-column mean small (`pair_bound`). It widens `RH.ToricCode.wilson_area_strong_su`, which needs `β` below about `4.3 · 10⁻⁴`.
+- **Poincaré's inequality** (`poincare_every_box`): share `(N/2 − 20κ)/(N/2 − 6κ)` for every slab. The number of links drops out: `poincare_of_moves` needs only that the influences of one link add up to less than one.
+
+**What it teaches.** The gap at strong coupling is a property of the group and not of the lattice: the lattice enters as a count of neighbours, 14 with the time links rotated away, 6 in a layer of time links. What light lacks is `∑‖[X, ξ_a]‖²`.
+
+**Whose is what.** The condition is Shen, Zhu and Zhu's (arXiv:2204.12737, `N²/48` on the full torus); the area law with its range is Cao, Nissim and Sheffield's (arXiv:2509.04688, Theorem 1.6).
+
+**Not here.** Weak coupling at a fixed `N`: `40β < N²` is `g²N > 80`. Shen, Zhu and Zhu's own theorem (logarithmic Sobolev inequality, infinite volume). A computed width of the strip.

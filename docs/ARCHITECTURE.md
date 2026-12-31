@@ -35,7 +35,7 @@ flowchart TB
   LAT["<b>E₈ and Leech</b><br/>the densest packings"]
   EIN["Einstein's vacuum equations"]
   R1["<b>ROOT I</b><br/>quantum gravity at one point, 45 clauses"]
-  GAP["<b>Lattice mass gap</b>, every large volume<br/>SU(2) β ≤ 11/25, SU(3) 3/20, SU(N ≥ 4) 1/6"]
+  GAP["<b>Lattice mass gap</b>, every large volume<br/>SU(2) β ≤ 11/25, SU(3) β < 9/40, SU(N ≥ 4) β < N²/40"]
   ONE{{"<b>ONE STATEMENT</b><br/>every state above the vacuum<br/>is past extremal"}}
 
   FLT -->|ramanujan_every_level| NET
@@ -175,16 +175,18 @@ The four-dimensional lattice: where the gap is proved, what weak coupling needs,
 | proved | Lean |
 |---|---|
 | the gap in every large volume: SU(2) at `β ≤ 11/25` | `RH.PatchWide.uniformGap_wide` |
-| SU(3) at `β ≤ 3/20`; every SU(N), `N ≥ 4`, at `β ≤ 1/6` (`uniformGap_sixth`) | `RH.SU3Floor.uniformGap_three_twentieths` |
+| SU(3) at `β < 9/40`; every SU(N), `N ≥ 4`, at `β < N²/40`: the curvature of the group beats the pull of the action | `RH.CurvatureGap.uniformGap_curvature`, `gap_ranges` |
+| no zeros of the boxes' partition functions near the real couplings, as far as the gap | `RH.CurvatureGap.noZeros_ranges` |
+| Poincaré's inequality with one share for every slab, `β < N²/40` | `RH.CurvatureGap.poincare_every_box` |
 | the tree's lattice is OpenAI's | `RH.OpenaiLawBridge.wilsonAction_eq` |
-| the area law at strong coupling, every SU(N) | `RH.ToricCode.wilson_area_strong_su` |
+| the area law for every SU(N), `N ≥ 2`, at `β < N²/24` (Cao, Nissim and Sheffield's theorem, here in Lean); before it `RH.ToricCode.wilson_area_strong_su` | `RH.CurvatureGap.wilson_loop_area` |
 | no zeros near the real couplings gives the gap at every coupling | `RH.ZeroFree.gap_of_noZeros` |
 | at weak coupling, one gap on a fixed twisted torus for every long side | `RH.TwistedTorus.twisted_torus_gap` |
 | in two dimensions the gap at every coupling, for gauge fields and for rotors (`RH.RotorGap.rotorGap2D`) | `RH.TwoDTransfer.uniformGap2D` |
 
 **Folders**
 - *the lattice, its transfer operator, ym_gap.* Nov17: `YmGapNewer` · Dec23: `TransferOperator` · Dec24: `OSFields`, `OpenaiLawBridge`, `TransferCluster` · Dec25: `YmGapSupplied`
-- *the proved range.* Dec23: `OneBox` · Dec25: `PatchGap`, `SpectralWeight` · Dec29: `ColourMorph`, `PatchBox`, `PatchWide`, `SU3Floor` · Dec30: `FiveProved`
+- *the proved range.* Dec23: `OneBox` · Dec25: `PatchGap`, `SpectralWeight` · Dec29: `ColourMorph`, `PatchBox`, `PatchWide`, `SU3Floor` · Dec30: `FiveProved` · Dec31: `CurvatureGap`
 - *towards weak coupling.* Dec25: `FixedBox`, `MagneticPath`, `WeakCoupling`, `YmChainJoins` · Dec27: `Condensation`, `DefectClimb`, `OwnTorus`, `PurityStep`, `SameTable`, `WallDrop` · Dec28: `BoundedExcess`, `CarriedColour`, `CurvatureBite`, `FreeTurns`, `OneTorusChain` · Dec29: `ActionBound`, `GapStrip`, `GapToStrip`, `StateAction`, `TwistedTorus`, `TwoEnds`, `YMLight`, `ZeroFree` · Dec30: `SwapGrowth`, `ThesisCh9`
 - *flux, colour, confinement, the glueball's mass.* Dec23: `CubeGlue` · Dec24: `CentreFlux`, `ColourLattice`, `FluxSpectrum` · Dec25: `IndexFlow`, `ToricCode`, `TwinObjects`, `VortexJoins` · Dec27: `ClosedLine`, `ColourClimb`, `ColourOrbits`, `PrimeOrbits` · Dec29: `CentreDuality`, `DiracHands`, `FabricDuality`, `FractalFabric`, `KerrClog`
 - *two dimensions, rotors, Lee–Yang.* Dec14: `HeckeLeeYang` · Dec22: `YangMillsTheta` · Dec23: `RotorGap`, `RotorLeeYang` · Dec24: `FlatConnections`, `OneLinkSphere`, `TorusContinuum`, `TwoDTransfer`

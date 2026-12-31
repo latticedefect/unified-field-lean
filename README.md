@@ -47,7 +47,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
 
 | Page | Proved | Not proved, or not here |
 |---|---|---|
-| [**The Yang–Mills gap**](https://latticedefect.github.io/unified-field-lean/yangmills.html) | a mass gap on the four-dimensional lattice, the same in every large volume: SU(2) for `β ≤ 11/25`, SU(3) for `β ≤ 3/20`, every SU(N) with `N ≥ 4` for `β ≤ 1/6` | weak coupling and the continuum |
+| [**The Yang–Mills gap**](https://latticedefect.github.io/unified-field-lean/yangmills.html) | a mass gap on the four-dimensional lattice, the same in every large volume: SU(2) for `β ≤ 11/25`, SU(3) for `β < 9/40`, every SU(N) with `N ≥ 4` for `β < N²/40` | weak coupling and the continuum |
 | [**The quarks of chapter 7**](https://latticedefect.github.io/unified-field-lean/quarks.html) · [the chapter](https://latticedefect.github.io/unified-field-lean/thesis7.html) | every pair of the chapter on one axis, its share of the Ramanujan bound: the golden form on the one `A₄` of `B₂(167)` inside the bound, the photon outside by `tan²` of the Wick angle, and the top over the Higgs as the exponent pair `pairSum φ (2/3)` just off the line; the Higgs mass of a Frobenius turn is four times the pair's depth | why the top is the Higgs, and charm |
 | [**Einstein's equation on a lattice**](https://latticedefect.github.io/unified-field-lean/latticegravity.html) | Regge's calculus as one sum; the 24 ways as the Frobenius maps at 2; Einstein's weak equation on the star of every norm; what a gravitational wave feels of the lattice | the equation for large curvature on the lattice itself |
 | [**Carter's constant**](https://latticedefect.github.io/unified-field-lean/carter.html) | the fourth constant of a body round a spinning hole, on the full Kerr metric: from the hole's twistor (Walker and Penrose), a product over its two light directions; Dirac's electron separated round the hole, its constant the square root of Carter's, its values at every spin; joined to Hecke's quadratic and to the weights of forms | the scalar wave, whose values would carry `Δ`'s weights; Harish-Chandra's matching in Lean |
@@ -92,7 +92,7 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
    is one of the oldest in number theory. Stephens (1975) showed that the first statement follows from Birch and Swinnerton-Dyer; with OpenAI's proof
    of its rank statement compiled in the same build, both hold outright.
 2. **A mass gap on the four-dimensional lattice, the same in every large volume, with explicit ranges and no hypothesis**: SU(2) for `β ≤ 11/25`, SU(3)
-   for `β ≤ 3/20`, every SU(N) with `N ≥ 4` for `β ≤ 1/6` (`RH.PatchWide.uniformGap_wide`, `RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth`). Gaps at strong coupling have been known in
+   for `β < 9/40`, every SU(N) with `N ≥ 4` for `β < N²/40` (`RH.PatchWide.uniformGap_wide`, `RH.CurvatureGap.gap_ranges`). The group is curved, and as long as its curvature beats the pull of the action each link forgets its neighbours. Gaps at strong coupling have been known in
    principle since Osterwalder and Seiler (1978); here one is checked by machine, uniform in the volume, with its constants. Weak coupling and the
    continuum, which the Millennium problem asks for, are open. In two dimensions the gap holds at every coupling (`RH.TwoDTransfer.uniformGap2D`). At
    weak coupling, on a fixed twisted torus with one unit of 't Hooft flux, SU(2) has one gap for every long side (`RH.TwistedTorus.twisted_torus_gap`).
@@ -245,13 +245,16 @@ Start at [the picture on one page](https://latticedefect.github.io/unified-field
      (`RH.FreeTurns.light_free`, `su2_free_iff`). On the fabric the SU(2) flux string is the parity of the clogs, and its cost grows with its area at
      every coupling (`RH.ClogString.string_is_parity`, `string_area`).
    - **No zeros near the real couplings.** The partition function of Wilson's lattice theory has no zeros in a strip round the real couplings: for every
-     `B < 1/18` one width serves `|Re β| ≤ B` for every SU(N) and every volume (`RH.GapStrip.strip_sites`), and for SU(2) and every `B < 11/25` there is a
-     width for `−1/20 ≤ Re β ≤ B` in every large box `a × (2a)³` and `(2a)⁴` (`RH.GapToStrip.noZeros_su2`).
+     `B < 1/18` one width serves `|Re β| ≤ B` for every SU(N) and every volume (`RH.GapStrip.strip_sites`), and as far as the gap is proved (every `B < 11/25`
+     for SU(2), `9/40` for SU(3), `N²/40` for `N ≥ 4`) there is a width for `−1/20 ≤ Re β ≤ B` in every large box `a × (2a)³` and `(2a)⁴` (`RH.GapToStrip.noZeros_su2`, `RH.CurvatureGap.noZeros_ranges`).
    - **Crossed flux.** Two crossed units of SU(2) flux on `(ℤ/L)⁴`, with action `1 − ½ Re tr` at each face, cost a least action between `2` and `π²` for
      every `L`, and it tends to `π²` as `L → ∞` (`RH.Clog.clog_between`, `RH.ClogLimit.clog_limit`). It does not fall when the block doubles, and it
      is at least `π² − K/L^{1/4}` with one `K` for every `L` (`RH.SwapGrowth.price_mono`, `price_rate`).
-   - **Wilson's area law at strong coupling, for every SU(N) with `N ≥ 2`, with its constants:** `|⟨W(R × T)⟩| ≤ (N² + 1)(1152(1 − e^{−2β}))^{RT}` once
-     `1152(1 − e^{−2β}) ≤ 1`, for loops whose sides are the lattice's side divided by powers of two (`RH.ToricCode.wilson_area_strong_su`).
+   - **Wilson's area law for every SU(N) with `N ≥ 2` and `β < N²/24`, with its constants:** `|⟨W(R × T)⟩| ≤ (N^{3/2}/(N²/(4β) − 5)^R)^T`, `W` the trace over `N`, for every
+     `R` up to half the lattice's side (`RH.CurvatureGap.wilson_loop_area`; the theorem of Cao, Nissim and Sheffield, 2025, here in Lean). From the tree's code of fluxes, for much
+     smaller `β`: `RH.ToricCode.wilson_area_strong_su`.
+   - **Poincaré's inequality with one share for every slab of the lattice**, every SU(N) with `β < N²/40`: the spread of any quantity is at most a fixed multiple of
+     the sum of its variances link by link (`RH.CurvatureGap.poincare_every_box`).
    - **Two-dimensional SU(2) Yang–Mills is `ζ`.** The area transform of the continuum torus is `Γ(s) ζ(2s)` (`RH.YangMillsTheta.mellin_ymTorus`), so the
      Riemann hypothesis is a statement about it, and about every genus `g` (`riemannHypothesis_iff_ymTorus`, `riemannHypothesis_iff_genus`). For `g ≥ 2`,
      `ζ(2g − 2)` is the limit of the partition function at zero area and the density of the flat connections
@@ -499,7 +502,6 @@ the two tables of [Where it stands](#where-it-stands).
 
 | Result | The published input | Lean |
 |---|---|---|
-| The lattice gap of SU(3) for `β < 3/16` and of SU(N), `N ≥ 4`, for `β < N²/48`, past the `3/20` and `1/6` proved here | Shen, Zhu and Zhu's decay of correlations (published in 2023, not in Lean), read on a box that is longer in one direction and in the limit of infinite length, two steps their paper does not write out; with both ends of the box held, the one-box inequality on the same ranges | `RH.FiveProved.ShenZhuZhu`, `RH.FiveProved.gap_ranges_with_szz`, `RH.FiveProved.smallBox_ranges_with_szzEnds` |
 | Tunnell's criterion for every squarefree `n` | the vanishing half of Tunnell's formula, which needs Waldspurger's formula (published, not in Lean) | `RH.CongruentNumber.TunnellVanishing` |
 | The Riemann hypothesis for `GL_n`, on OpenAI's pole theorem | the occurrence in cohomology: Harris–Taylor, Shin, Caraiani (published, not in Lean) | `RH.GLnPolarized.WeilRoots.InCohomology` |
 | Sato–Tate for the Hurwitz quaternion angles, and Deligne's bound for the forms of level 2 | proved in Lean by constantterm/gln (`RH.GLnGalois.formsRamanujan_of_gln`, `hurwitzWalk_of_gln`); without it, the occurrence of the forms in cohomology, and nothing else: the Weil conjectures are discharged by AxiomMath's theorem (`RH.WeilWired.hurwitz_satoTate_of_occurrence`, `formsRamanujan_of_occurrence`) | `RH.HurwitzWeil.FormsInCohomology` |
@@ -574,7 +576,7 @@ whose continuum correlations reconstruct to a Wightman theory that is not free (
 | The supersingular networks spread out by Serre's law, at every prime `ℓ`, and obey Ramanujan's bound at every prime level | `RH.PastExtremal.EntryMult.serreMoments_supersingular`, `RH.PastExtremal.every_level_root` | [page](https://latticedefect.github.io/unified-field-lean/dec28.html) · [record](docs/record/networks-and-waves.md) |
 | `ℤ²`, `D₄`, `E₈` and the Barnes–Wall lattices in 16 and 32 dimensions are one lattice doubled four times | `RH.DoublingLadder.doubling_ladder` | [page](https://latticedefect.github.io/unified-field-lean/unfold.html) · [record](docs/record/lattices-and-codes.md) |
 | Every rational Hodge class on the powers of an elliptic curve comes from divisors, at every shape, in the exterior algebra that models its cohomology | `RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors_all` | [page](https://latticedefect.github.io/unified-field-lean/hodge.html) · [record](docs/record/hodge-and-frobenius.md) |
-| A mass gap on the four-dimensional lattice, the same for every large volume: SU(2) for `β ≤ 11/25`, SU(3) for `β ≤ 3/20`, every SU(N) with `N ≥ 4` for `β ≤ 1/6` | `RH.PatchWide.uniformGap_wide`, `RH.SU3Floor.uniformGap_three_twentieths`, `RH.SU3Floor.uniformGap_sixth` | [page](https://latticedefect.github.io/unified-field-lean/yangmills.html) · [record](docs/record/gauge-theory.md) |
+| A mass gap on the four-dimensional lattice, the same for every large volume: SU(2) for `β ≤ 11/25`, SU(3) for `β < 9/40`, every SU(N) with `N ≥ 4` for `β < N²/40` | `RH.PatchWide.uniformGap_wide`, `RH.CurvatureGap.gap_ranges` | [page](https://latticedefect.github.io/unified-field-lean/yangmills.html) · [record](docs/record/gauge-theory.md) |
 | Quantum gravity at one point of space: from Einstein's equations to a complete set of Hecke waves, 45 clauses, no hypothesis | `RH.GravityLaw.Root.RootI` | [page](https://latticedefect.github.io/unified-field-lean/roots.html) · [record](docs/record/gravity.md) |
 | Hawking's radiation from the Kerr metric, with neither of its two relations assumed | `RH.GravityLaw.Bogoliubov.hawking_metric` | [record](docs/record/gravity.md) |
 | Every squarefree `n ≡ 5, 6, 7 mod 8` is the area of a right triangle with rational sides | `RH.CongruentNumber.isCongruent_of_mod_eight` | [page](https://latticedefect.github.io/unified-field-lean/bsd.html) · [record](docs/record/arithmetic.md) |
