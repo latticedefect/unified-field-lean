@@ -84468,6 +84468,14 @@
 {"name":"RH.WindowAverage.window_pair","namespace":"RH.WindowAverage","module":"Vendor.Whole.Dec30.WindowAverage.WickWindow","deps":["MetricCodes.numeralTwoAtLeast","RH.TrappedLight.pow_exp","RH.WindowAverage.integrable_dens_exp","RH.WindowAverage.window_affine"],"twins":[],"defs":[]}
 {"name":"RH.WindowAverage.window_trapped","namespace":"RH.WindowAverage","module":"Vendor.Whole.Dec30.WindowAverage.WickWindow","deps":["MetricCodes.numeralTwoAtLeast","RH.TrappedLight.beam_latitude","RH.WindowAverage.window_hecke"],"twins":[],"defs":[]}
 {"name":"RH.WindowAverage.window_wick","namespace":"RH.WindowAverage","module":"Vendor.Whole.Dec30.WindowAverage.WickWindow","deps":["MetricCodes.numeralTwoAtLeast"],"twins":[],"defs":[]}
+{"name":"RH.CarterHecke.carter_frobenius","namespace":"RH.CarterHecke","module":"Vendor.Whole.Dec31.CarterHecke.CarterHecke","deps":["RH.CarterHecke.carter_hecke","RH.CarterHecke.heckeQ_roots"],"twins":[],"defs":[]}
+{"name":"RH.CarterHecke.carter_hecke","namespace":"RH.CarterHecke","module":"Vendor.Whole.Dec31.CarterHecke.CarterHecke","deps":["RH.CarterHecke.del_hole","RH.GravityLaw.KerrGeodesic.radial_equation"],"twins":[],"defs":[]}
+{"name":"RH.CarterHecke.carter_light_hecke","namespace":"RH.CarterHecke","module":"Vendor.Whole.Dec31.CarterHecke.CarterHecke","deps":["RH.CarterHecke.del_hole","RH.DiracTwistor.carter_light"],"twins":[],"defs":[]}
+{"name":"RH.CarterHecke.carter_prime_hole","namespace":"RH.CarterHecke","module":"Vendor.Whole.Dec31.CarterHecke.CarterHecke","deps":["RH.CarterHecke.carter_frobenius"],"twins":[],"defs":[]}
+{"name":"RH.CarterHecke.del_hole","namespace":"RH.CarterHecke","module":"Vendor.Whole.Dec31.CarterHecke.CarterHecke","deps":[],"twins":[],"defs":[]}
+{"name":"RH.CarterHecke.electron_values_eq_exponents","namespace":"RH.CarterHecke","module":"Vendor.Whole.Dec31.CarterHecke.CarterHecke","deps":["RH.CarterHecke.kindS_hol_two_mul","RH.DiracTwistor.constant_exact","RH.DiracTwistor.constant_taken"],"twins":[],"defs":[]}
+{"name":"RH.CarterHecke.heckeQ_roots","namespace":"RH.CarterHecke","module":"Vendor.Whole.Dec31.CarterHecke.CarterHecke","deps":[],"twins":[],"defs":[]}
+{"name":"RH.CarterHecke.kindS_hol_two_mul","namespace":"RH.CarterHecke","module":"Vendor.Whole.Dec31.CarterHecke.CarterHecke","deps":[],"twins":[],"defs":[]}
 {"name":"RH.Bridge.ArgumentPrinciple.bot_mem_bdry","namespace":"RH.Bridge.ArgumentPrinciple","module":"Vendor.Whole.Nov01.ArgumentPrinciple","deps":[],"twins":[],"defs":[]}
 {"name":"RH.Bridge.ArgumentPrinciple.divisor_ne_zero_of_zero","namespace":"RH.Bridge.ArgumentPrinciple","module":"Vendor.Whole.Nov01.ArgumentPrinciple","deps":[],"twins":[],"defs":[]}
 {"name":"RH.Bridge.ArgumentPrinciple.exists_factor_of_finite_divisor","namespace":"RH.Bridge.ArgumentPrinciple","module":"Vendor.Whole.Nov01.ArgumentPrinciple","deps":[],"twins":[],"defs":[]}

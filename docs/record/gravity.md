@@ -402,6 +402,19 @@ prime exactly for twins (`middle_is_light_iff`). Computed on 1,092 odd waves, no
 formula gives `−0.060`, `−0.042`, `−0.022`. At a twin pair whose lower member is `±1 mod 5` the icosians over it number `120 (p (p + 2) + 1)`
 (`twin_square_counts`), and every twin pair after `(5, 7)` has such a member (`twin_has_split`).
 
+## Carter's constant: from the twistor, through the electron, to the Hecke quadratic
+
+The fourth constant of a body round Kerr's hole, which no symmetry of space explains, is in Lean on the full metric with mass and spin. It is
+constant along every geodesic (`RH.GravityLaw.KerrGeodesic.carter_const`), and it comes from the hole's twistor `Z = (r − i a cos θ)(A + i B)`, which
+solves the twistor equation for every mass: Carter's constant is the size of `Z`'s imaginary part on the velocity (Walker and Penrose,
+`RH.DiracTwistor.carter_eq_size`, `carter_const_of_twistor`). For light it is a product over the hole's two light directions (`carter_is_rotors`,
+`carter_light`). Dirac's equation round the hole separates with the same twistor, and the separation constant is the square root of Carter's
+(`dirac_separation`, `holeSymb_sq`); its values without spin are the whole numbers `±N`, and at every spin they keep their order and never touch
+(`constant_exact`, `allValue_strictMono`). Joined on 31 December (`RH.CarterHecke`): for the hole of a step Carter's constant enters the radial motion
+multiplied by Hecke's quadratic, through the distances to the horizons at half the Frobenius roots (`carter_frobenius`); and the electron's values are
+the exponents at infinity of the forms of odd weight (`electron_values_eq_exponents`). The classical theorems are known; what is new is that they are
+checked by Lean on the actual metric, and the values and the joins. [The page](https://latticedefect.github.io/unified-field-lean/carter.html).
+
 ## The two speeds of light round a spinning hole
 
 The write-up is [`paper/two_speeds_2026-12-31.md`](../../paper/two_speeds_2026-12-31.md); the pictures are on [the flip and the two hands of light](https://latticedefect.github.io/unified-field-lean/flip.html). Joins 608, 609, 612, 613.

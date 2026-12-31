@@ -141,6 +141,7 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 |---|---|
 | Root I: quantum gravity at one point of space, 45 clauses | `RH.GravityLaw.Root.RootI` |
 | the Kerr metric solves Einstein's vacuum equations | `RH.GravityLaw.KerrVacuum.kerr_isVacuum` |
+| Carter's constant from the hole's twistor (Walker and Penrose); it enters the radial motion multiplied by Hecke's quadratic | `RH.DiracTwistor.carter_const_of_twistor`, `RH.CarterHecke.carter_frobenius` |
 | Hawking's radiation, with `Ω` and `κ` read off the metric | `RH.GravityLaw.Bogoliubov.hawking_metric` |
 | on the lattice with 24 neighbours Regge's equation of a link is, for weak fields, one sum over 29 lengths, Ricci's curvature | `RH.WaysJoins.regge_is_wayCurv` |
 | there the two shapes of a gravitational wave run at `1 ± c q²`, with `c` the form of the eighth degree that Hurwitz's units keep | `RH.WaysJoins.waves_part`, `eighth_kept` |
@@ -341,9 +342,10 @@ Dirac's matrices on the golden plane at 167, masses, colour. Everything about th
 | Dirac's operator is a hop between twelve neighbours | `RH.ThesisDirac.hop_is_dirac` |
 | his equation in a field, as the lattice gets fine | `RH.ThesisDirac.minimal_coupling` |
 | the value of `α` at rest does not follow from the sea and light | `RH.SpinSlip.no_value_follows` |
+| Dirac's equation separated round Kerr's hole; the electron's constant is the root of Carter's, its values without spin the exponents of the forms of odd weight | `RH.DiracTwistor.dirac_separation`, `holeSymb_sq`, `RH.CarterHecke.electron_values_eq_exponents` |
 
 **Folders**
-- *Dirac, masses, colour.* Dec25: `HiggsTorus` · Dec26: `DiracTwistor` · Dec30: `MassRule`, `ThesisCh7`, `ThesisCh8`, `ThesisDirac`
+- *Dirac, masses, colour.* Dec25: `HiggsTorus` · Dec26: `DiracTwistor` · Dec30: `MassRule`, `ThesisCh7`, `ThesisCh8`, `ThesisDirac` · Dec31: `CarterHecke` ([Carter's constant](../dag/viewer/carter.html))
 - *the strength of light, speculative.* Dec14: `AlphaDigits`, `GapSurvival` · Dec26: `JitterbugPhase`, `LightCoupling`, `RunningElectron`, `ScratchAlpha` · Dec29: `LightMass`, `SpinSlip`
 
 ### The road to the Riemann hypothesis, October and November

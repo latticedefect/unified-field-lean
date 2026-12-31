@@ -1,0 +1,43 @@
+-- module Vendor/Whole/Dec24/GravityLaw/KerrGeodesic/Carter.lean 6be5505f972d1f7f
+-- module Vendor/Whole/Dec26/DiracTwistor/AngularValues.lean da703b33322c4a23
+-- module Vendor/Whole/Dec26/DiracTwistor/CarterTwistor.lean 3a700cb7fdd7c6f0
+-- module Vendor/Whole/Dec26/DiracTwistor/DiracSeparation.lean ef73d7310059d18a
+-- module Vendor/Whole/Dec26/DiracTwistor/GlobalValue.lean b880566e4e372488
+-- module Vendor/Whole/Dec26/DiracTwistor/ShortWaves.lean 6e92375f89a02e87
+-- module Vendor/Whole/Dec26/DiracTwistor/SlowWaves.lean 3f164bb7f0df695c
+-- module Vendor/Whole/Dec26/DiracTwistor/WalkerPenrose.lean 7ebbe7a672b747f8
+-- module Vendor/Whole/Dec26/DiracTwistor/YanoCarter.lean af89660d8f675259
+-- module Vendor/Whole/Dec26/DiracTwistor/YanoConstant.lean 03a70ba623150ab3
+-- module Vendor/Whole/Dec26/DiracTwistor/YanoKerr.lean 95dc18a2bbb5aa8e
+-- module Vendor/Whole/Dec31/CarterHecke/CarterHecke.lean 82a7b9490e9eb85c
+'RH.GravityLaw.KerrGeodesic.carter_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.KerrGeodesic.radial_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.KerrGeodesic.polar_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.size_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.twistor2_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.carter_eq_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.carter_const_of_twistor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.walker_penrose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.carter_is_twistor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.carter_is_rotors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.carter_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.carter_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarterHecke.carter_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarterHecke.carter_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarterHecke.carter_light_hecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarterHecke.carter_prime_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarterHecke.electron_values_eq_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.dirac_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.holeOp_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.electron_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.holeSymb_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.constant_tends_to_carter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.short_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.slow_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.constant_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.constant_taken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.allValue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.allValue_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.allValue_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.gap_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 35320 MB, largest Lean process 5866 MB, 23 s compiling, done

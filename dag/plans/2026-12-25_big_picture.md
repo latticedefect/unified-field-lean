@@ -8746,3 +8746,15 @@ two published theorems (`globalHolonomy_rank24_of_published`).
 **What it teaches.** Ranks 8, 16 and 24 now stand on proved, accepted and published work: at 8 with nothing assumed, at 16 with gln and Chenevier and Lannes,
 at 24 with gln, Chenevier and Lannes and Weissauer. Each step up adds one kind of object to the spectrum: at 16 the first cusp form, at 24 the first
 Siegel forms of genus 2. At 32 the next kind, the Siegel side of higher degree, is what is left.
+
+### 10.534 The 31st: Carter's constant, with its own page
+
+Tom: "why dont we make a bigger deal about carteres constant", "why I aske dagents to add impactful things like 5 times". Join 616. Carter's constant had 68 modules
+behind it (`Dec26/DiracTwistor`: Walker and Penrose's twistor on the full Kerr metric, Dirac separated round the hole, the electron's square root of
+Carter's constant and its values at every spin) and no page. Now it has one, and two joins: for the hole of a step Carter's constant enters the radial
+motion multiplied by Hecke's quadratic, through the distances `(r − α/2)(r − β/2)` to the horizons at half the Frobenius roots (`RH.CarterHecke.carter_frobenius`);
+and the electron's values round a hole without spin are the exponents at infinity of the forms of odd weight (`electron_values_eq_exponents`), not `Δ`'s,
+which a field of whole spin would carry.
+
+**What it teaches.** The hidden constant of a spinning hole is the coefficient of the Frobenius pair's quadratic in the motion round it; inside Ramanujan's
+bound the pair is complex, there are no horizons, and the constant never drops out.
