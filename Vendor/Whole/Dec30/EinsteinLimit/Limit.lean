@@ -5,18 +5,22 @@ import Vendor.Whole.Dec30.EinsteinLimit.Diagonal
 import Vendor.Whole.Dec24.GravityLaw.Root.Theory
 
 /-!
-# Einstein's equations are the classical limit of the quantum circle of tables
+# Every Gowdy solution of Einstein's vacuum equations in the table is a classical limit of the quantum lattices
 
 `latGowdy T L ħ n f V`: the lattice of `n + 1` tables with Planck's constant `ħ` and no renormalisation (`gRen` with `Z = 1`, insertions `f v`), as a `Root.GowdyField`: the spaces are the state spaces of the lattice, the evolution
 is a solution `V` of its Schrödinger equation (`IsLatticeFlow`), the fields are the exponentials of the smeared observables.
 
 * `Fol L n ħ a b Z η`: at the times `[a, b]` some unit state of the lattice is within `η` of the wave map `Z`, up to a part of norm `η`.
 * `fol_of_wave`: for every Gowdy wave map that stays in the open table on `[a, b]`, and every `η`, this holds for all large `n` and then all small `ħ`.
-* **`einstein_limit`**: there is one choice `N ħ → ∞` of the number of points, the same for every wave system, all observables and all solutions, for which the fields `latGowdy T L ħ (N ħ) f` satisfy
-  `Root.ClassicalLimit`: every Gowdy metric that solves Einstein's vacuum equations, while its points stay in one copy of the table, is followed by unit states of the lattice as `ħ → 0`. No hypothesis.
-  The number of points grows as `ħ → 0`; no rate is given, and `N ħ` may grow slowly. At a fixed `ħ` nothing is said about `n → ∞`: that is the order of limits of `RootIIRen`, which stays open.
-* `wave_followed`: a gravitational wave of the tree, moving and not constant along the circle, that is followed.
+* **`einstein_limit`**: for each length `L` there is one choice `N ħ → ∞` of the number of points, the same for every wave system, all observables and all solutions, for which the fields `latGowdy T L ħ (N ħ) f` satisfy
+  `Root.ClassicalLimit`: every Gowdy metric that solves Einstein's vacuum equations, while its points stay in one open copy of the table, is followed by unit states of the lattice as `ħ → 0`. The hypotheses are `L > 0`
+  and that `V` solves the Schrödinger equation (such `V` exist). The state depends on the solution and on the interval of times.
+  The number of points grows as `ħ → 0`; no rate is given, and the one in the proof is extremely slow. At a fixed `ħ` nothing is said about `n → ∞`: that is the order of limits of `RootIIRen`, which stays open.
 * `einstein_limit_exists`: with the evolutions that exist (`exists_gowdyFlow`) and observables that separate the points of the table.
+* `wave_followed`: the metric of `Root.wavy_vacuum_in_table` is followed; that it is a vacuum metric, in the table and not constant along the circle, is that theorem.
+
+One direction only: solutions are followed. The lattice follows the wave map equations for `P`, `P'`, and also wave maps that break Einstein's momentum constraint and so belong to no vacuum metric on the circle
+(`Flux.lean`, `follows_nonzero_flux`); nothing here says that a path followed by states is a solution.
 -/
 
 set_option autoImplicit false
@@ -230,9 +234,9 @@ theorem expect_follow {L : ℝ} (hL : 0 < L) {n : ℕ} {f : ℕ → Obs} {v : �
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   push_cast; field_simp
 
-/-- **Einstein's equations are the classical limit of the quantum circle of tables.** For every length `L` there is a number of points `N ħ`, tending to infinity as `ħ → 0`, such that for every wave system, all observables `f`
+/-- **Every Gowdy solution of Einstein's vacuum equations in the table is a classical limit of the quantum lattices.** For every length `L` there is a number of points `N ħ`, tending to infinity as `ħ → 0`, such that for every wave system, all observables `f`
 and all solutions `V` of the Schrödinger equation of the lattice with Planck's constant `ħ` and no renormalisation, the lattices with `N ħ + 1` points satisfy `Root.ClassicalLimit`: every Gowdy metric that solves Einstein's
-vacuum equations, `C³` and periodic, during any time interval in which its points stay in one copy of the table, is followed by unit states of the lattice in all fields at all these times. -/
+vacuum equations, `P`, `P'` of class `C³`, `λ` of class `C²`, all periodic, during any time interval in which its points stay in one open copy of the table, is followed by unit states of the lattice in all fields at all these times. -/
 theorem einstein_limit {L : ℝ} (hL : 0 < L) : ∃ N : ℝ → ℕ, Tendsto N (𝓝[>] 0) atTop ∧ ∀ {κ : Type u} (T : WaveSystem κ) (f : ℕ → Obs)
     (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1)), (∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) →
       ClassicalLimit L f fun ħ => latGowdy T L ħ (N ħ) f (V ħ (N ħ)) := by
@@ -312,7 +316,7 @@ theorem einstein_limit {L : ℝ} (hL : 0 < L) : ∃ N : ℝ → ℕ, Tendsto N (
   rw [zero_add] at h6
   exact h6.congr fun ħ => sub_add_cancel _ _
 
-/-- **The quantum circle of tables with Einstein's equations as its classical limit exists**: a wave system, observables that separate the points of the table, evolutions of all the lattices, and the number of points `N ħ → ∞`. -/
+/-- **Lattices of tables that satisfy `ClassicalLimit` exist**: a wave system, observables that separate the points of the table, evolutions of all the lattices, and the number of points `N ħ → ∞`. -/
 theorem einstein_limit_exists {L : ℝ} (hL : 0 < L) : ∃ (T : WaveSystem ℕ) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1)) (N : ℝ → ℕ),
     Separating f ∧ (∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T L (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) ∧ Tendsto N (𝓝[>] 0) atTop ∧
       ClassicalLimit L f fun ħ => latGowdy T L ħ (N ħ) f (V ħ (N ħ)) := by
@@ -328,8 +332,8 @@ theorem einstein_limit_exists {L : ℝ} (hL : 0 < L) : ∃ (T : WaveSystem ℕ) 
   obtain ⟨N, hN, h⟩ := einstein_limit.{0} hL
   exact ⟨T, f, V, N, hf, fun ħ hħ n => hV ħ n hħ, hN, h T f V fun ħ hħ n => hV ħ n hħ⟩
 
-/-- **A gravitational wave that is followed.** The metric of `Root.wavy_vacuum_in_table`, `P = −τ + f(τ) cos θ`, `P' = 1/4`, solves Einstein's vacuum equations, has its points in the table after the time `2π` and is not the same at `θ = 0`
-and `θ = π`. On the circle of length `2π` the quantum lattice follows it on every interval of times after `2π`. -/
+/-- **A gravitational wave that is followed.** On the circle of length `2π` the quantum lattices follow the metric `P = −τ + f(τ) cos θ`, `P' = 1/4` on every interval of times after `2π`, by states that depend on the interval. That this metric
+solves Einstein's vacuum equations, has its points in the table at these times and is not the same at `θ = 0` and `θ = π` is `Root.wavy_vacuum_in_table`. -/
 theorem wave_followed : ∃ (T : WaveSystem ℕ) (f : ℕ → Obs) (V : ℝ → ∀ n : ℕ, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1)) (N : ℝ → ℕ),
     Separating f ∧ (∀ ħ, 0 < ħ → ∀ n, IsLatticeFlow T (2 * Real.pi) (gRen (fun _ _ => 1) ħ) (cCl ħ) n (V ħ n)) ∧ Tendsto N (𝓝[>] 0) atTop ∧
       ∀ τ₀ τ₁ : ℝ, 2 * Real.pi < τ₀ → ∃ x : ∀ ħ, HN (N ħ + 1), (∀ ħ, 0 < ħ → ‖x ħ‖ = 1) ∧ ∀ τ ∈ Icc τ₀ τ₁, ∀ (v : ℕ) (h : Test (2 * Real.pi)),

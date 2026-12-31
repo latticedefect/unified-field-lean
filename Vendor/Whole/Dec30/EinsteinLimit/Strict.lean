@@ -1,9 +1,10 @@
 import Vendor.Whole.Dec30.EinsteinLimit.Limit
 
 /-!
-# The clause on the classical limit is a test of the motion
+# With the evolution of the lattices frozen, the clause on the classical limit fails
 
-`einstein_limit` says that the quantum lattices satisfy `Root.ClassicalLimit`. Here: a field that stands still does not.
+`einstein_limit` says that the quantum lattices satisfy `Root.ClassicalLimit`. Here: fields that are the same at two times do not. The clause alone does not test the evolution of a general `GowdyField`, whose exponentials `φ τ` may
+depend on the time; those of the lattices do not, so for them it does.
 
 * `kasner`, `kasner_tile`: `P = −τ`, `P' = 1/4`, `λ = τ` solves Einstein's vacuum equations and moves up the table for all times after `0`.
 * **`static_fails`**: a family of fields that are the same at the times `1` and `2` fails `ClassicalLimit`, for every length and all observables that separate the points of the table.

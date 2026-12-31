@@ -1,6 +1,6 @@
-# The quantum circle of tables follows Einstein's equations: the proof on paper
+# The quantum lattices of tables follow Einstein's equations: the proof on paper
 
-Aim: `Root.ClassicalLimit L f Q` with `Q ħ` the lattice of `N ħ + 1` tables, Planck's constant `ħ`, `Z = 1`, and `N ħ → ∞` as `ħ → 0`. No hypothesis.
+Aim: `Root.ClassicalLimit L f Q` with `Q ħ` the lattice of `N ħ + 1` tables, Planck's constant `ħ`, `Z = 1`, and `N ħ → ∞` as `ħ → 0`, for every evolution of the lattices (they exist).
 
 Write `m = n + 1`, `a = L/m`, `N₀ = m/L = 1/a`. Points `z_j = x_j + i y_j` of the half plane, `j` cyclic (`finRotate m j` is the next one).
 
@@ -24,8 +24,8 @@ argument with the energy estimate shows that the solution never reaches the edge
 `i ħ φ' = c₀ (ħ² ∑ −y_i²Δ_i + e^{−2t} cpl) φ`, `c₀ = m/(2L)`. Real coordinates `J = Fin m × {x, y}`. Along a lattice wave map `q(t)` with momenta `p`, `q' = 2c₀ D p`, `D = diag(y_i²)`:
 `Θ(t, ξ) = S + p·ξ + ½ ξ·Mξ + ħβ`, `ξ = z − q(t)`, `φ = χ(ξ) e^{iΘ/ħ}`, with
 `M' = −(W + Kᵀ M + M K + M D₂ M)`, `D₂ = 2c₀ D`, `W`, `K` real, `W`, `D₂` symmetric. `M` is complex symmetric with a positive imaginary part (`exists_riccati`).
-The residual is `(O(|ξ|³) + ħ O(|ξ|)) e^{iΘ/ħ}` plus terms where `χ` varies, of size `e^{−c/ħ}`; in `L²`, divided by `ħ‖φ‖`, it is `O(√ħ)`.
-So the exact evolution stays within `O(ħ^{1/4})` of the packet, and the packet sits within any `η` of `q(t)`.
+The residual is `(O(|ξ|³) + ħ O(|ξ|)) e^{iΘ/ħ}` plus terms where `χ` varies, which are bounded by `B|ξ|³` as well since `χ` is constant near `0`; in `L²`, divided by `ħ‖φ‖`, it is at most a constant times `√ħ`, the constant depending on `n`.
+So the exact evolution stays near the packet (inside the proof of `follow_rayPath`: within a constant times `ħ^{1/4}`), and the packet sits within any `η` of `q(t)`.
 
 In Lean: `Track.lean` (the comparison of two evolutions; the lowest energy, subtracted in `IsLatticeFlow`, only turns the phase), `Coord.lean`, `Residual.lean` (the equations `Ray` and the remainder), `Packet.lean`, `Bounds.lean`,
 `Measure.lean` (the area of the tables against Lebesgue measure, Gaussian integrals), `Phase.lean` (the data along a lattice wave map), `Follow.lean` (`follow_rayPath`).
@@ -36,5 +36,10 @@ A diagonal choice `N ħ → ∞` serves all of them, and a state that follows a 
 The states are chosen for each `ħ` with an accuracy that goes to `0`; the fields are continuous functions of the configuration and the sums over the lattice tend to the integrals over the circle.
 
 ## 5. What is not claimed
+* **The converse.** Solutions are followed; nothing says that every path followed by states is a solution. The lattice follows the wave map equations, which are Einstein's equations for `P` and `P'`. The equations for `λ` need on top that the
+  total momentum round the circle is zero (`Root.total_flux_zero`), and the lattice also follows wave maps that break this (`Flux.lean`, `follows_nonzero_flux`, from the independent checker).
+* **A rate.** The constants of the proof lose a factor `e^{−C(n+1)²}`, so the `N ħ` it gives grows like `√log(1/ħ)` at best. A better rate needs estimates of the packet that are uniform in the number of points.
+* **A clause without dynamics.** `ClassicalLimit` alone does not test the evolution of a general `GowdyField`, whose fields `φ τ` may depend on the time; for the lattices, whose fields do not, it does (`Strict.lean`, `frozen_fails`).
+* The state depends on the solution and on the interval of times.
 The number of points goes to infinity as `ħ → 0`, and no rate is given: `N ħ` may grow slowly. At a fixed `ħ` nothing is said about `n → ∞`; that is the order of the limits in `Root.GowdyExistence` and `RootIIRen`, which stay open.
 Solutions that touch the walls of the table are outside `ClassicalLimit`, whose hypothesis is the open table.

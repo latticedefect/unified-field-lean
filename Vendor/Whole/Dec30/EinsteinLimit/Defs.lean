@@ -1,13 +1,14 @@
 import Vendor.Whole.Dec25.RootIILimit.ConeClassic
 
 /-!
-# The quantum circle of tables follows Einstein's equations: definitions
+# The quantum lattices of tables follow Einstein's equations: definitions
 
 `Root.ClassicalLimit` asks of a family of quantum fields `Q ħ` that every Gowdy solution of Einstein's vacuum equations, as long as its points stay in one copy of the table, is followed by unit vectors as `ħ → 0`.
 Here `Q ħ` is the lattice itself, on `N ħ + 1` points, with Planck's constant `ħ` and no renormalisation (`Z = 1`), and `N ħ → ∞` as `ħ → 0`.
 
 * `IsWave L T0 Z`: `Z (t, θ)` is a map of class `C³` into the half plane, of period `L` in `θ`, that solves the wave map equation of the Gowdy metrics,
   `Z_tt = e^{−2t} Z_θθ − (i/Im Z)(Z_t² − e^{−2t} Z_θ²)`.
+  These are the field equations for `P` and `P'`; the equations for `λ`, with the momentum constraint, are not part of it.
 * `cpl`: the coupling `∑_i d(z_i, z_{i+1})²` as a function of complex coordinates.
 * `far η q`: the configurations with a point at the distance `η` or more from `q`.
 

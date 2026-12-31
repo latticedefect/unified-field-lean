@@ -4,6 +4,7 @@ import Vendor.Whole.Dec30.EinsteinLimit.Defs
 # Einstein's equations for the Gowdy metric as a wave map of the plane, in every copy of the table
 
 * **`isWave_of_vacuum`**: if `gowdy P P' λ` solves the vacuum equations, with the smoothness and the period that `Root.ClassicalLimit` asks, then `(t, θ) ↦ P' + i e^{−P}` satisfies `IsWave`.
+* `isWave_of_field`: this uses the two field equations for `P` and `P'` only. The equations for `λ`, among them the momentum constraint, are not in `IsWave`.
 * **`isWave_smul`**: `IsWave` is kept by the reflection group `W` of the table, acting on the values.
 
 Used by name: `gowdy_isVacuum_iff`, `waveP`, `waveQ` (`Gowdy/Ricci.lean`), `partials_height` (`Gowdy/WaveMap.lean`), `W_cases` (`BilliardBound/ReflectionGroup.lean`).
@@ -69,12 +70,11 @@ theorem fderiv_pair {F G : Coord 2 → ℝ} {r : ℝ × ℝ} (hF : Differentiabl
   obtain ⟨b1, b2⟩ := fderiv_lift hG hv
   rw [(a1.fun_add (b1.const_mul Complex.I)).fderiv, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, a2, b2, smul_eq_mul]
 
-/-- **A Gowdy metric that solves Einstein's vacuum equations is a wave map of the plane.** -/
-theorem isWave_of_vacuum {P P' lam : Coord 2 → ℝ} {T0 L : ℝ} (hP : ∀ r ∈ late T0, ContDiffAt ℝ 3 P r) (hQ : ∀ r ∈ late T0, ContDiffAt ℝ 3 P' r)
-    (hl : ∀ r ∈ late T0, ContDiffAt ℝ 2 lam r) (pP : ∀ t x, T0 < t → P (pt t (x + L)) = P (pt t x)) (pQ : ∀ t x, T0 < t → P' (pt t (x + L)) = P' (pt t x))
-    (hV : IsVacuum (gowdy P P' lam) (base ⁻¹' late T0)) : IsWave L T0 fun r => ((gowdyPt P P' (pt r.1 r.2) : ℍ) : ℂ) := by
+/-- **The two field equations for `P` and `P'` are the wave map equation of the plane.** The equations for `λ` do not enter. -/
+theorem isWave_of_field {P P' : Coord 2 → ℝ} {T0 L : ℝ} (hP : ∀ r ∈ late T0, ContDiffAt ℝ 3 P r) (hQ : ∀ r ∈ late T0, ContDiffAt ℝ 3 P' r)
+    (pP : ∀ t x, T0 < t → P (pt t (x + L)) = P (pt t x)) (pQ : ∀ t x, T0 < t → P' (pt t (x + L)) = P' (pt t x))
+    (hE : FieldEquations P P' (late T0)) : IsWave L T0 fun r => ((gowdyPt P P' (pt r.1 r.2) : ℍ) : ℂ) := by
   have h23 : (2 : WithTop ℕ∞) ≤ 3 := by norm_num
-  have hE : FieldEquations P P' (late T0) := ((gowdy_isVacuum_iff (Gowdy.isOpen_late T0) (fun r hr => (hP r hr).of_le h23) (fun r hr => (hQ r hr).of_le h23) hl).1 hV).1
   set y : Coord 2 → ℝ := fun q => Real.exp (-P q) with hy
   have eZ : (fun r : ℝ × ℝ => ((gowdyPt P P' (pt r.1 r.2) : ℍ) : ℂ)) = fun r => ((P' (io r) : ℝ) : ℂ) + Complex.I * ((y (io r) : ℝ) : ℂ) := funext fun r => by
     rw [io_eq]
@@ -135,6 +135,13 @@ theorem isWave_of_vacuum {P P' lam : Coord 2 → ℝ} {T0 L : ℝ} (hP : ∀ r �
     have hI := Complex.I_sq
     linear_combination (Y : ℂ) * w2c - Complex.I * (Y : ℂ) ^ 2 * w1c - Complex.I * ((Q0 : ℂ) ^ 2 - E * (Q1 : ℂ) ^ 2) * hY2c +
       (Complex.I * (Y : ℂ) ^ 2 * ((P0 : ℂ) ^ 2 - E * (P1 : ℂ) ^ 2) - 2 * (Y : ℂ) * ((P0 : ℂ) * Q0 - E * (P1 : ℂ) * Q1)) * hI
+
+/-- **A Gowdy metric that solves Einstein's vacuum equations is a wave map of the plane.** -/
+theorem isWave_of_vacuum {P P' lam : Coord 2 → ℝ} {T0 L : ℝ} (hP : ∀ r ∈ late T0, ContDiffAt ℝ 3 P r) (hQ : ∀ r ∈ late T0, ContDiffAt ℝ 3 P' r)
+    (hl : ∀ r ∈ late T0, ContDiffAt ℝ 2 lam r) (pP : ∀ t x, T0 < t → P (pt t (x + L)) = P (pt t x)) (pQ : ∀ t x, T0 < t → P' (pt t (x + L)) = P' (pt t x))
+    (hV : IsVacuum (gowdy P P' lam) (base ⁻¹' late T0)) : IsWave L T0 fun r => ((gowdyPt P P' (pt r.1 r.2) : ℍ) : ℂ) := by
+  have h23 : (2 : WithTop ℕ∞) ≤ 3 := by norm_num
+  exact isWave_of_field hP hQ pP pQ ((gowdy_isVacuum_iff (Gowdy.isOpen_late T0) (fun r hr => (hP r hr).of_le h23) (fun r hr => (hQ r hr).of_le h23) hl).1 hV).1
 
 /-! ## 3. The symmetries of the table -/
 
