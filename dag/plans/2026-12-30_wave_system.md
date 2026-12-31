@@ -382,3 +382,31 @@ L1: one or two sessions. L4: several (Paley–Wiener from scratch). 2c is a clas
 If it stalls, the fallback that still stands is the cusp reduction: L1c gives the cusp's reflection coefficient `φ`, and L4 gives
 the Lax–Phillips system on the cusp line with that scattering, whose eigenvalues are then the resonances; equality with the
 surface's own system is what 2c adds.
+
+## L6: Selberg's even count (started 2026-12-30)
+
+Tom: "what about selberg?", then "Build it: Truncated Laplacian on the even sector, box bracketing, minus φ's winding: infinitely many even cusp
+forms". The one named input left in L5 and J1–K2 is `cusp ≠ ⊥` (an even Maaß cusp form exists; `TrackK2.exists_evenWave` takes it).
+The odd half of Selberg's count is `RH.GravityLaw.WeylLaw.table_weyl_law` (box bracketing, `T²/24` within `23 T^{5/3}`).
+
+**The argument (Lax–Phillips / Colin de Verdière, by contradiction for existence).** Fix a height `a ≥ 1`.
+1. **L6a, test space** (`TrackL1/`): for every large `T` an orthonormal family `f_1, …, f_N` in `H`, `N ≥ c T²`, of walled modes of the squares
+   of `WeylLaw.Lower` (`loBoxes`, `md`, `cut_norm`, `cut_parts`) lying below height `a`, with `∫ |∇f|² ≤ T² ‖f‖²` on their span. The modes vanish
+   on the squares' sides, so they are admissible for the even (Neumann-walled) sector as they were for the odd one.
+2. **L6b, the transform of a test function** (`TrackL2/`): for `f` continuous, compactly supported in the open table, `F(t) = ⟪f, E(·, ½ + it)⟫`;
+   the projection of `f` to `Hc` has Eisenstein transform `F` (`TrackE1.range_eisTransform`, `TrackD1.inner_pseis`), and `Δf` has transform
+   `(¼ + t²) F` (Green on the compact support, `lap1_eisStar_all`). Hence, if `cusp = ⊥` and `⟪f, 1⟫ = 0`:
+   `‖f‖² = (1/8π) ∫ |F|²` and `∫ |∇f|² = (1/8π) ∫ (¼ + t²) |F|²`.
+3. **L6c, the truncation bound** (`TrackL3/`): for `f` supported below `a`, `⟪f, E_t⟫ = ⟪f, Λ^a E_t⟫` (`TrackC2.lamT`), so for an orthonormal
+   family `Σ_i |F_i(t)|² ≤ ‖Λ^a E(·, ½ + it)‖²` (Bessel). Maaß–Selberg on the line (the limit `σ → ½⁺` of `maassSelbergRealisation`):
+   `‖Λ^a E(½ + it)‖² = 2 log a − φ′/φ(½ + it) + (φ(½ − it) a^{2it} − φ(½ + it) a^{−2it})/(2it)`, and `−φ′/φ(½ + it) = 4 Re Λ′/Λ(1 + 2it)`, whose
+   integral over `[0, T]` is `O(T log T)` (Stirling for `Γ(½ + it)`; `arg ζ(1 + it) = O(log t)`, the Riemann–von Mangoldt pieces of
+   `Vendor/P2M/Sol/S_Zeta23_RvM_*`). So `∫_{−T}^{T} ‖Λ^a E(½ + it)‖² dt ≤ C T log T`.
+4. **L6d, assembly** (`TrackL4/`): if `cusp = ⊥`, for a unit `f` in the span orthogonal to `1`, `(1/8π) ∫_{|t| ≤ 2T} |F|² ≥ ¾`; summed over an
+   orthonormal basis, `¾ (N − 1) ≤ (1/8π) ∫_{|t| ≤ 2T} ‖Λ^a E_t‖² ≤ C T log T`, against `N ≥ c T²`. **So `cusp ≠ ⊥`**: Selberg's existence of
+   even cusp forms. With the cusp part kept, the same inequality bounds below the low-energy part of `cusp` by `¾ (N − 1) − C T log T`, and
+   with J1's eigenspaces that is infinitely many even cusp forms, `≫ T²` below `T`.
+5. **L6e**: feed `cusp ≠ ⊥` to `TrackK2.exists_evenWave` (it asks for `f ∈ cusp` with `KopE f ≠ 0`; `KopE` vanishing on all of `cusp` has to be
+   excluded, through its Selberg transform or a second profile).
+
+Tracks L1 and L3 run first (independent); L2 after L1; L4 and L5 here.
