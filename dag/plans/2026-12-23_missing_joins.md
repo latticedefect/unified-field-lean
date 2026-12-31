@@ -16894,3 +16894,15 @@ Tom, 2026-12-31: "Size of the gap".
 **What it teaches.** The gap closes exponentially in `x`, double-exponentially in the box size, because what the box cuts off is the kernel's tail, `e^{−π e^{2L}}`-small. The receipt's computed bottom falls like `e^{−11x}`: the law's shape is proved, its constant is not sharp.
 
 **Not here.** A lower bound on the size; the sharp constant.
+
+## 639. The ledger of `RH ⟺ X` is closed: every pre-port door holds with the root supplied, 2026-12-31
+
+Tom, 2026-12-31: "finish the leger please did you look if this is already incorproated".
+
+**Checked.** All 124 pre-port statements of the form `RH ⟺ X` (by name: `rh_iff_*`, `*_iff_rh`, `riemannHypothesis_iff_*`). The statement graph (`dag/graph.jsonl`) shows 66 of them unused, but it does not see the theorems that the fill commands generate, `fill_root` (`RH.RootFill`, Dec23), `tie_fill` (`RH.TieOutFill`, Dec24) and `supply` (`RH.TreeStitch`, Dec30). Read by source, every door's `X` is already a theorem (`RH.TieOut`, Dec13; those three; `RH.Physics`, Dec29; the 2026-12-25 count in `Dec25/PictureJoins/TieOutRest.lean`), or `X` is the root itself (`RH.Thesis.PrimonGasLeeYang.LineShift` is `RiemannHypothesis` by definition), with one exception.
+
+**Lean.** `Vendor/Whole/Dec31/LedgerClose/EvenSector.lean`: `RH.Door2.evenSectorPositive`, Weil's convolution form is nonnegative on every even test function, standard axioms.
+
+**What it teaches.** The cleanup of the pre-port work by substitution is finished: no `RH ⟺ X` of the record is left with `X` unstated. What is left are objects that give new theorems only with new mathematics, as the Weil form gave its gap (join 632).
+
+**For the next pass.** "Unused" read off the statement graph overcounts: a check must read `fill_root`, `tie_fill` and `supply` lines too.
