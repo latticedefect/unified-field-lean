@@ -8,21 +8,24 @@
 -- module Vendor/Whole/Dec30/ThesisDirac/WaysField.lean 44b9ab446f3eb9f1
 -- module Vendor/Whole/Dec30/ThesisDirac/WaysTree.lean 8eeb1e814c6e4926
 -- module Vendor/Whole/Dec30/WaysJoins/CellLaws.lean 5abe9e713718b11b
--- module Vendor/Whole/Dec30/WaysJoins/CellRules.lean 98764e34f306eda1
+-- module Vendor/Whole/Dec30/WaysJoins/CellRules.lean ef12c6f20f2201e8
 -- module Vendor/Whole/Dec30/WaysJoins/CellWaves.lean 876143f1be244a71
 -- module Vendor/Whole/Dec30/WaysJoins/Crosses.lean 5833e1c31012b1ba
--- module Vendor/Whole/Dec30/WaysJoins/Forced.lean 672d9d8bdf13b7fa
--- module Vendor/Whole/Dec30/WaysJoins/ForcedRegge.lean 3e8dca37c64cc5d5
+-- module Vendor/Whole/Dec30/WaysJoins/Forced.lean 6e7e59e7d044161d
+-- module Vendor/Whole/Dec30/WaysJoins/ForcedRegge.lean 8a37cac6f30f3fcd
 -- module Vendor/Whole/Dec30/WaysJoins/FrobeniusWays.lean 4248e9d975febc4a
 -- module Vendor/Whole/Dec30/WaysJoins/HurwitzStars.lean 212a965dc81a3aa5
--- module Vendor/Whole/Dec30/WaysJoins/KeptForms.lean 1c4e93923878334a
+-- module Vendor/Whole/Dec30/WaysJoins/KeptForms.lean b61b7acd4b1db713
 -- module Vendor/Whole/Dec30/WaysJoins/LightEinstein.lean 0228b17f32547dcf
 -- module Vendor/Whole/Dec30/WaysJoins/Regge.lean 00124e410289bf4f
 -- module Vendor/Whole/Dec30/WaysJoins/ReggeTableB.lean 77b2615966ff2eff
 -- module Vendor/Whole/Dec30/WaysJoins/Round.lean 2b091ba0e981c66c
 -- module Vendor/Whole/Dec30/WaysJoins/RoundEinstein.lean 985ee328c47e12a9
--- module Vendor/Whole/Dec30/WaysJoins/RungForm.lean fe7e65164d43df98
--- module Vendor/Whole/Dec30/WaysJoins/RungSplit.lean af0193f8f5c425ba
+-- module Vendor/Whole/Dec30/WaysJoins/RungEigen.lean 3091b9369c37dc0f
+-- module Vendor/Whole/Dec30/WaysJoins/RungForm.lean 15265181311493d6
+-- module Vendor/Whole/Dec30/WaysJoins/RungFrobenius.lean b0f56d710afac9f8
+-- module Vendor/Whole/Dec30/WaysJoins/RungSplit.lean 7d47c4a79de91b6e
+-- module Vendor/Whole/Dec30/WaysJoins/SpinGrow.lean 076b83929e127132
 -- module Vendor/Whole/Dec30/WaysJoins/Splitting.lean 8e0ffd207cf255f3
 -- module Vendor/Whole/Dec30/WaysJoins/WaveCosines.lean b648a4ef2c5ef503
 -- module Vendor/Whole/Dec30/WaysJoins/WaveSpeed.lean a38d70ae3a87f04e
@@ -103,6 +106,16 @@
 'RH.WaysJoins.law_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.rung_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.star_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.spins_and_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.grows_and_decays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.boost_and_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.cosh_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.constant_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.rung_eigenform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.prime_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.rung_galois' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.rung_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.split_is_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.rung_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.rung_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.rung_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -127,4 +140,4 @@
 'RH.HalphenFlow.flow_ricci_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Jitterbug.isDesign_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.e8Shell_isDesign_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 30293 MB, largest Lean process 10447 MB, 14 s compiling, done
+memguard: lowest available 31888 MB, largest Lean process 10453 MB, 37 s compiling, done
