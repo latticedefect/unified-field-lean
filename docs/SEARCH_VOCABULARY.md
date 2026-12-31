@@ -582,9 +582,9 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @e8: E₈ root lattice; octonions, Cayley integers; Coxeter element; McKay correspondence
 - plain: the perfect grid in eight dimensions, 240 nearest neighbours
-- names: `thetaE8|E8Lattice` `octavian` `e8_shell` `e8_extremal` `H4Fold` `e8_glue` `octonion` `E₈` `Gosset` `Coxeter` `McKay` `triality` `ColourTime` `LisiTriality` `E8Anisotropy` `SeedShell`
+- names: `thetaE8|E8Lattice` `octavian` `e8_shell` `e8_extremal` `H4Fold` `e8_glue` `octonion` `E₈` `Gosset` `Coxeter` `McKay` `triality` `ColourTime` `LisiTriality` `E8Anisotropy` `SeedShell` `sgn` `root signs` `structure constants` `bracket of E₈` `Frenkel–Kac` `cocycle`
 - numbers: `696729600` `\b2160\b` `\b240\b`
-- where: Dec14/E8Anisotropy, Dec20/LisiTriality, Dec27/ColourTime, Dec27/SeedShell, Dec29/DimensionVelocity, Dec24/PlaneJoins, Nov18/H4Fold, Dec16/OctavianLift, Dec25/AbcStacking, Dec30/ThesisCh8, Dec18/TurokCmHartnollMp
+- where: Dec14/E8Anisotropy, Dec20/LisiTriality, Dec27/ColourTime, Dec27/SeedShell, Dec29/DimensionVelocity, Dec24/PlaneJoins, Nov18/H4Fold, Dec16/OctavianLift, Dec25/AbcStacking, Dec30/ThesisCh8, Dec18/TurokCmHartnollMp, Dec31/FamilyCoupling (the signs)
 
 ### @leech: Leech lattice; Golay code; Conway group; moonshine
 - plain: the perfect grid in twenty-four dimensions, with no shortest-length bumps at all
@@ -656,8 +656,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @mass: Fermion masses; mass generation; three generations; quark model
 - plain: mass is what comes home turned
-- names: `MassRule` `TurnCost` `TurnHand` `crystal_no_mass` `Generations` `ColourMass` `quark` `generation` `QuarkDynkin` `GoldenAngles` `QuarkStaircase` `PairInterference` `HiggsDepth` `TopPair` `pairSum` `top quark` `Higgs`
-- where: Dec30/MassRule, Dec30/ThesisCh7, Dec30/ThesisCh8, Dec30/ThesisDirac
+- names: `MassRule` `TurnCost` `TurnHand` `crystal_no_mass` `Generations` `ColourMass` `quark` `generation` `QuarkDynkin` `GoldenAngles` `QuarkStaircase` `PairInterference` `HiggsDepth` `TopPair` `pairSum` `top quark` `Higgs` `FamilyCoupling` `one_coupling` `Yukawa` `cubic form of E₆` `27·27·27` `family symmetry` `Kept` `massMatrix`
+- where: Dec30/MassRule, Dec30/ThesisCh7, Dec30/ThesisCh8, Dec30/ThesisDirac, Dec31/FamilyCoupling
 
 ### @alpha: Fine-structure constant; anomalous magnetic moment; vacuum polarisation; Landau levels (speculative)
 - plain: how strongly light holds on to charge; no theorem here fixes its size

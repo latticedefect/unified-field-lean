@@ -386,7 +386,7 @@ Dirac's matrices on the golden plane at 167, masses, colour. Everything about th
 | Dirac's equation separated round Kerr's hole; the electron's constant is the root of Carter's, its values without spin the exponents of the forms of odd weight | `RH.DiracTwistor.dirac_separation`, `holeSymb_sq`, `RH.CarterHecke.electron_values_eq_exponents` |
 
 **Folders**
-- *Dirac, masses, colour.* Dec25: `HiggsTorus` · Dec26: `DiracTwistor` · Dec30: `MassRule`, `ThesisCh7`, `ThesisCh8`, `ThesisDirac` · Dec31: `CarterHecke` ([Carter's constant](../dag/viewer/carter.html))
+- *Dirac, masses, colour.* Dec25: `HiggsTorus` · Dec26: `DiracTwistor` · Dec30: `MassRule`, `ThesisCh7`, `ThesisCh8`, `ThesisDirac` · Dec31: `CarterHecke` ([Carter's constant](../dag/viewer/carter.html)), `FamilyCoupling`
 - *the strength of light, speculative.* Dec14: `AlphaDigits`, `GapSurvival` · Dec26: `JitterbugPhase`, `LightCoupling`, `RunningElectron`, `ScratchAlpha` · Dec29: `LightMass`, `SpinSlip`
 
 ### The road to the Riemann hypothesis, October and November

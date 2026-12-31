@@ -17115,3 +17115,23 @@ Tom, 2026-12-31: "Physics routes".
 **What it teaches.** The primon gas, `Z = ζ`, has a thermodynamic limit right of the critical line once one counterterm is removed, the density of species `∫ t^{−s}/log t`, which is the divergence past the Hagedorn point `s = 1`. The pairs `p^{−2s}` need no counterterm there, so `Z_F = Z_B/Z_B(2s)` survives. Reading, not proved: the line is the phase boundary of the renormalised gas, since a nonvanishing limit across it would make `ζ` zero-free on the line, against Hardy.
 
 **Not here.** Deep RH on the line itself (`DeepRHChar`, beyond RH); the same for Dirichlet characters right of the line (Conrad's `PrimeSeriesRight` from `psiAP_bound_uniform`).
+
+## 649. The three families of `E₈` have one coupling, 2026-12-31
+
+Tom, 2026-12-31: "Prove it", "we have e8 everyehwere", "just search".
+
+**Lean.** `Vendor/Whole/Dec31/FamilyCoupling/` (`Signs`, `Moves`, `OneCoupling`, `Masses`), 12 theorems with `#print axioms`, standard, no hypothesis.
+
+**What was there, used by name.** `RH.GluedGenus.InE8Dbl`, `e8RootsDbl`, `e8_inner_values_vendored`; `RH.ThesisCh8.neutral`, `colourA2`. The relatives found in the search: `Generations.octSign` (the sign rule of the octonions, on 8 labels, not multiplicative), `E8Matrices` in ym_gap (triality moves the generations), the triality form `T(v, ψ, χ)` of `lisi_triality/READING.md` (tested, not in Lean), Cartan's cubic of 45 terms in the note on black holes and qubits. The signs of `E₈` on its roots were not there.
+
+**Proved.**
+- `sgn`: the sign of the bracket `[e_x, e_y] = ε(x, y) e_{x+y}`, multiplicative in each argument, `−1` on a root with itself, antisymmetric at `120°`.
+- `step_iff`: a gauge root moves a matter root exactly at `120°`. `top_first`, `top_second`: the highest matter root and the highest that meets it.
+- **`one_coupling`**: a coupling of three matter fields that `SU(3) × E₆` keeps is one number times the bracket. `coupling_swap`, `coupling_turn`, `one_of_each`.
+- **`masses`**, `squared_mass`: with any Higgs values in the three families the squared masses are `0, m², m²`, `m² = |s|² |v|²`.
+
+**What it teaches.** The families are three directions of an `SU(3)`, and three vectors have one invariant, the volume. A Higgs value picks a direction; the family along it has no mass, the two across it the same. `M Mᴴ` is `m²` less the projection on that direction. The measured masses are not of this form, so the numbers of chapter 7 cannot come from this bracket alone: they need what breaks the family `SU(3)`.
+
+**Triviality.** That `Λ³` of three families is one-dimensional, and `E₆`'s cubic unique, is known; so is the massless family of an antisymmetric coupling. New in the tree: the signs, and the proof on its roots by raising, with no list of the 1620 triples. The statement, by enumeration, is in emad-ii/physics (`Reflection/`).
+
+**Not here.** Several Higgs values with different charges at once; loops; that nature's matter is this 27.

@@ -2,7 +2,7 @@
 
 Tom, 2026-12-31: "look at this and see what we can mine", "don't we have this? you didn't serach well", "keep reading both please", "you can make a list of things".
 
-Source: https://github.com/emad-ii/physics at `d4ce3d181` (Emad Mostaque; Lean 4.35.0). Read: `CASCADE.md`, `Musings.md`, the five files of `docs/`, and the statements of about 25 of its Lean files; not every proof.
+Source: https://github.com/emad-ii/physics at `d4ce3d181` (Emad Mostaque; Lean 4.35.0). Read: `CASCADE.md`, `Musings.md`, the five files of `docs/`, and the statements of most of its Lean files (some lists were cut short); not every proof.
 No `sorry` and no declared `axiom` by text search; its CI passes on that commit; not built here. Its headline ("one consistent inference entails one law") uses the inference only to say that something exists. The content is in the six equations and the files below.
 
 Marks: **[have]** ours says it, or more · **[join]** both halves exist, the join does not · **[new]** not found here after a search by object · **[leave]** true, no use seen here.
@@ -32,6 +32,18 @@ Marks: **[have]** ours says it, or more · **[join]** both halves exist, the joi
 9. **[new] One- and two-mode fluctuations fix the thermal state**, given all symmetries of the evolution. `ThermalReconstruction`. The step is arithmetic: every sum of three gaps is again a gap.
 10. **[new] The Λ > 0 hole as a metric.** `Gravity` (Kottler, and with charge). Ours: its radial function for either sign (`TurokRecent.mirror_radial`), and the metric for negative `Λ` (`AdsHole.isEinstein_hole`). Repeating `AdsHole` with `−r²/L²` should give it.
 11. **[new] The duality form of Einstein's equation.** `PatchConnection.dual_iff`: the trace-free part vanishes exactly when turning the internal plane and turning the spacetime plane agree. Ours has self-dual holes (`SelfDualKerr`), not this equivalence.
+
+## C2. From the files not read the first time (Tom, 2026-12-31: "anything else we should be getting from it")
+
+22. **[done 2026-12-31: `Vendor/Whole/Dec31/FamilyCoupling/`, `RH.FamilyCoupling.one_coupling`, `masses`, join 649] The three families have one coupling, and it is antisymmetric in the families.** Theirs: `Reflection/Identifications.rigidity`, `Reflection/Consequences.automatic`, `uniform`. A cubic coupling of the 81 = (27, 3) roots that the neutral `A₂ × E₆` keeps is one number times E₈'s own sign, it changes sign when two entries are exchanged, and each root couples to 20.
+    - Checked on **our** split (`Generations.lean`: the outside `A₂` on coordinates 0, 1, 2), by computer first: 1,620 ordered triples with `x + y + z = 0`; exactly 1 invariant coupling, no contradictions; 20 partners for each root.
+    - What follows (now in Lean, `masses`): the coupling of families `a, b` through a Higgs value `v_c` is `ε_abc v_c`. An antisymmetric 3 × 3 matrix has determinant 0 and the values `0, ±|v|`: one family without mass and two of equal size. So E₈'s own coupling cannot give the measured masses; what does must break this symmetry. That bears on chapter 8's masses.
+    - Ours: `gen16`, `gen10`, `singlet_root`, `charges_cancel`. No cubic coupling, by any name searched.
+23. **[new] The work identity (Jarzynski), as an equivalence.** Theirs: `Statistics.jarzynski_iff`: `⟨e^{−βW}⟩ = Z'/Z` for every final spectrum exactly when the columns of the transition matrix sum to one. Ours has the first law and Gibbs's inequality (`GibbsSum`), not this. About 20 lines.
+24. **[new] What collisions keep.** Theirs: `KineticFlow.invariants`, `equilibrium`: collisions balance exactly when the log odds are `a + b · energy`. Ours: `gibbs_eq_iff`, from the side of entropy.
+25. **[new] Free field on the sphere is reflection positive.** Theirs: `Spectrum.reflection_positive`, every dimension from 2. Ours: reflection positivity of the lattice (`OpenaiLawBridge`). It is the positive half of item 3.
+26. **[have] Newton's law, Smarr's formula, the first law of the hole.** Ours: `Linearised/Newton`, `Horizon.smarr_of_metric`, `first_law_of_metric`, with spin. Theirs adds error bounds for the slow limit, and that the first law forces `S = A/4G + C`.
+27. **[leave] Schrödinger as the limit `c → ∞`, viscosity from a two-speed gas, the width 8 forced by an integral reflection**: proved, no use seen here.
 
 ## D. We have it
 
