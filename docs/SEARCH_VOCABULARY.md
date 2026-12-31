@@ -39,6 +39,10 @@ Each line is a theorem: the two are one object, or one statement.
 | Migdal–Kadanoff step keeps the box pure (`Purer`) | Perelman's W-functional is monotone | a doubling loses nothing | `RH.FiveProved.purer_iff_mono` |
 | one-box criterion `SmallBox` | cube defect: `16 log Z(L⁴) − log Z((2L)⁴) < 1/80` | a box against the box twice as big | `RH.DefectClimb.smallBox_iff_cubeDefect` |
 | electric 't Hooft flux | odd wrapping sheets of the toric code | a twist felt only by going round | `RH.CentreFlux.fluxZ_eq_oddWrap` |
+| heat inequality `twLoss ≤ loss` | the flux fraction does not fall under one Migdal–Kadanoff step; `Purer` on the flux sector | blocking does not make the twist cheaper | `RH.TwistJoin.fluxFrac_step_iff` |
+| CentreHeat's `ℤ/2` box `zb` | the fabric's `gaugeSum`, the theory of Wegner's duality | the centre of SU(2) on its own | `RH.CentreFabric.zb_zero_eq_gaugeSum` |
+| every twisted flux of the fabric covers `n²` faces (the face code's second distance) | Peierls bound for the vortex sheets of a deconfined `ℤ/2` field | a twist felt all the way round costs a whole sheet | `RH.CentreStitch.twisted_area` |
+| the fabric's `ℤ/2` gauge theory | the sum over fields on the cubes of their boundary words (cubes as dual links) | flipping links is flipping cubes | `RH.CentreStitch.gaugeSum_eq_cubeSum` |
 | energy the Penrose process can mine | stiffness of a pair of horizons, which bounds the Wilson loop | what the spin lets you take | `RH.PenroseProcess.mined_eq_stiffness` |
 | zeros of the Maass forms' `L`-functions on the line | square-root cancellation in their sums over primes | two ways to say the noise is as small as it can be | `RH.WaveExplicit.waveZerosOnLine_iff_primeSum` |
 | quantum unique ergodicity | Lindenstrauss: every limit is the area | high waves spread evenly | `RH.GravityLaw.LimitsAreAreaProof.limitsAreArea_iff_que` |
@@ -202,7 +206,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @flux: 't Hooft flux; centre symmetry; electric–magnetic duality; Z_N one-form symmetry
 - plain: a twist you can feel only by going all the way round
-- names: `fluxZ` `fluxFrac` `noFluxZ` `oddWrap` `boxWTw` `chargedFrac` `wordZ` `twistRatio` `CentreFlux` `faceCode` `seam` `'t Hooft` `hard twist` `vortex` `centre flip` `electric flux` `Pfaffian` `twisted_torus_gap`
+- names: `fluxZ` `fluxFrac` `noFluxZ` `oddWrap` `boxWTw` `chargedFrac` `wordZ` `twistRatio` `CentreFlux` `faceCode` `seam` `'t Hooft` `hard twist` `vortex` `centre flip` `electric flux` `Pfaffian` `twisted_torus_gap` `twLoss` `twRatio` `heat inequality` `heat_fails_centre` `twWord` `cotorus` `wrap` `twisted_area` `piece_card_ge` `gaugeSumTw` `vortex sheet` `twist_cost`
 - formulas: `n 0 \* n 5` `n₀n₅` `Fin 6 → ZMod 2`
 - where: Dec24/CentreFlux, Dec24/FluxSpectrum, Dec24/OneLinkSphere, Dec25/TwinObjects, Dec25/VortexJoins, Dec29/TwistedTorus, Dec29/CentreDuality, Dec29/FabricDuality, Dec30/FiveProved
 
@@ -529,7 +533,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @codes: Binary self-dual codes; MacWilliams identity; Construction A; stabiliser and toric codes
 - plain: words that check themselves; the same bookkeeping as fluxes
-- names: `DoublyEven` `weightEnum` `golay_from_tensor` `faceCode` `Construction A` `CodeDescent` `CodeLadder` `MacWilliams` `self.dual code` `toric code` `stabili[sz]er` `weight enumerator` `TwistLadder`
+- names: `DoublyEven` `weightEnum` `golay_from_tensor` `faceCode` `Construction A` `CodeDescent` `CodeLadder` `MacWilliams` `self.dual code` `toric code` `stabili[sz]er` `weight enumerator` `TwistLadder` `gaugeSum` `Wegner` `cubeLink` `faceDual` `sum_d2T_eq_sum_d1` `second distance` `Peierls`
 - where: Dec14/CodeDescent, Dec14/CodeLadder, Dec14/TwistLadder, Dec25/ToricCode, Dec29/ThroatLattice, Dec29/SymplecticCodes, Dec29/AmplituhedronCodes, Dec29/CodeSeam
 
 ### @golden: ℚ(√5); icosians; Fibonacci and Lucas numbers; quasicrystals; H₃ and H₄
