@@ -59,13 +59,14 @@ flowchart TB
   RUN[/"OPEN<br/>RunBound"/]
   CIRC["A circle of points,<br/>at one time"]
   ALL["A gap at every coupling"]
-  QG(["<b>TARGET: quantum gravity</b><br/>Root II, as RootIIRen"])
+  QG(["<b>TARGET: quantum gravity</b><br/>Root II, as RootIIJoint"])
+  OLD["Earlier form: RootIIRen,<br/>points first, at a fixed ħ"]
   YM(["<b>TARGET: the mass gap</b><br/>on ℝ⁴, SU(3)"])
 
   R1 --> CORE
   CORE -->|circleExistence| CIRC
   CIRC --> GOW
-  GOW -->|rootIIRen_of_gowdyCore| QG
+  GOW -->|rootIIRen_of_gowdyCore| OLD
   GAP --> NOZ
   NOZ -->|gap_of_noZeros| ALL
   ALL --> RUN
@@ -74,9 +75,11 @@ flowchart TB
   NET -.->|"MISSING: a Hecke object in the weak-coupling lattice"| ALL
   QG -.-|"MISSING: Yang–Mills on a dynamical metric"| YM
 
-  LIM["The quantum lattices of tables<br/>follow every Gowdy solution<br/>as ħ → 0"]
-  EIN -->|einstein_limit| LIM
-  LIM -.-|"the other order of the limits"| QG
+  LIM["The quantum lattices of tables<br/>follow every Gowdy solution<br/>as ħ → 0, on ħ^(−1/49) points"]
+  BND[/"OPEN<br/>bounded energy;<br/>nothing else is followed"/]
+  EIN -->|einstein_limit_rate| LIM
+  LIM -->|rootIIJoint_rate| BND
+  BND --> QG
 
   classDef input fill:#e8eef7,stroke:#4a6fa5,color:#111
   classDef proved fill:#e6f4ea,stroke:#2e7d32,color:#111
@@ -85,7 +88,7 @@ flowchart TB
   classDef one fill:#ede7f6,stroke:#5e35b1,color:#111,stroke-width:3px
   class FLT,GLN,RH,BSD,WEIL,SP,YMX input
   class NET,WAV,SURF,RANK,TAU,LAT,EIN,R1,GAP,CORE,CIRC,LIM proved
-  class GOW,NOZ,RUN,ALL open
+  class GOW,NOZ,RUN,ALL,OLD,BND open
   class QG,YM target
   class ONE one
   linkStyle 22,23 stroke:#c62828,stroke-width:2px
@@ -108,8 +111,9 @@ flowchart TB
 | the waves | one statement | `RH.PastExtremal.rp_iff_root` | an equivalence |
 | the lattice gap | one statement | `RH.PastExtremal.uniformGap_iff_root` | an equivalence, with the strict form |
 | the free string | a circle of points | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | proved, no hypothesis; what survives is light |
-| Einstein's equations | the quantum lattices of tables | `RH.GravityLaw.EinsteinLimit.einstein_limit` | proved, no hypothesis: the lattices follow every Gowdy solution in the table as `ħ → 0` with ever more points. They do not know the momentum constraint (`follows_nonzero_flux`). With the points taken to infinity first, at a fixed `ħ`, it is Root II |
-| `GowdyCore'` | Root II | `RH.GravityLaw.FreeString.rootIIRen_of_gowdyCore` | **open input** |
+| Einstein's equations | the quantum lattices of tables | `RH.GravityLaw.EinsteinLimit.einstein_limit_rate` | proved, no hypothesis: the lattices follow every Gowdy solution in the table as `ħ → 0`, on `⌈ħ^(−1/49)⌉` points. They do not know the momentum constraint (`follows_nonzero_flux`) |
+| the quantum lattices of tables | Root II, `RootIIJoint` | `RH.GravityLaw.EinsteinLimit.rootIIJoint_rate` | its first demand, and its second without the bound of the energy. **Open**: that bound, and that states of bounded energy follow nothing else |
+| `GowdyCore'` | the earlier form of Root II | `RH.GravityLaw.FreeString.rootIIRen_of_gowdyCore` | **open input** |
 | light on the networks | the free string | `RH.GravityLaw.FreeString.light_on_tables` | the string's one massless wave is the network's light (`RH.ThesisDirac.only_light` on the ring of tables) |
 | `NoZeros` | a gap at every coupling | `RH.ZeroFree.gap_of_noZeros` | **open input**; it gives `SmallBox N β` at every `β` (`smallBox_of_noZeros`) |
 | `RunBound` | the mass gap | `RH.ZeroFree.start_to_finish_su3` | **open input**; with ym_gap's door, `RH.OneTorusChain.Door₃`, a theorem in that repository |
@@ -146,7 +150,7 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | the Hecke operators act on the coupled points | `RH.HeckeUnfolded.exists_hecke_gowdyFlow` |
 | the circle of tables has a continuum theory: at small coupling a free string, seen through its vertex operators | `RH.GravityLaw.FreeString.continuumCore` |
 | what survives of it is light, the wave that is the same at every table; every solution loses its lattice gap | `RH.GravityLaw.FreeString.light_on_tables`, `grid_goes_massless` |
-| every Gowdy solution of Einstein's vacuum equations in the table is a classical limit of the quantum lattices of tables (`ħ → 0` with ever more points) | `RH.GravityLaw.EinsteinLimit.einstein_limit`, `wave_followed` |
+| every Gowdy solution of Einstein's vacuum equations in the table is a classical limit of the quantum lattices of tables (`ħ → 0`, on `⌈ħ^(−1/49)⌉` points) | `RH.GravityLaw.EinsteinLimit.einstein_limit_rate`, `wave_followed` |
 | a cycle of the billiard is a knot, and `Δ` counts its linking with the trefoil | `RH.EraKnot.era_knot` |
 
 **Folders**

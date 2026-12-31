@@ -16163,3 +16163,18 @@ Tom: "can't we close and linnk thises", "these seems pretty important", "fix the
 **`reprMap`.** AxiomWeil's root-level `reprMap` is renamed `leadingReprMap` in `Ports/AxiomWeil/StacksFrontier/RingTheory/CompleteLocalRing/Noetherian/{LeadingTerm, FGMaximalIdeal}.lean`, the only two files that use it; grh-compact's `reprMap` (used in about 14 files, with 1092 modules downstream, 899 of them in the tree) is left. The rebuild of about 2,164 port modules is pending, left for a quiet time; until then building any module in AxiomWeil's cone starts it. Then `RH.TowerShape.towerLefschetz` and `RH.RamanujanTau.deligneBound_of_towerLefschetz` can be tried in one environment; further clashes may surface.
 
 **What it teaches.** The folders that nothing used were mostly ends of chains that had not met their neighbours: the swap and the clog are one rate; the Lehmer number and the hyperbolic triangle's least area are one diagram; `τ(p)` is a count of points; the Hecke operators preserve the quantised constraint, not only the evolution; Henry's affine permutations are the positroid cells. Strict Hasse (`RH.OneFrobenius.trace_sq_lt`) turned out to be the hub of five number-theory joins.
+
+## 600. Root II restated with the two limits together, and its first demand proved: the lattice follows every Gowdy solution on `⌈ħ^(−1/49)⌉` points, 2026-12-30
+
+Tom: "Restate Root II", then "Adopt it". `Vendor/Whole/Dec30/EinsteinLimit/{Target, Demands, RateLimit}.lean`, `RH.GravityLaw.EinsteinLimit`, standard axioms, no `sorry`; no second reader yet.
+
+- **`RootIIJoint`** (a proposition): for every wave system and length there are observables that separate the points of the table and a number of points `N ħ` with (1) `N ħ ≥ ħ^(−α)`, (2) every Gowdy solution of Einstein's vacuum
+  equations in the table followed by unit states of bounded energy, (3) such states following nothing but solutions of the field equations. `RootII` and `RootIIRen` stay as earlier forms.
+- **`rootIIJoint_rate`**: (1) with `α = 1/49`, and (2) without the bound of the energy. **`fol_rate`**: `ħ (n + 1)⁴⁸` small is enough, the same power for every solution.
+- `exists_lattice_stable`: small disturbances of the classical lattice near a Gowdy wave grow at most like `(n + 1)²`. `exists_riccati_bound`: so the width of the packet is at most a power of the number of points, above and below.
+  `moment_le`, `err_rel`: measured against the packet's own norm the factors exponential in the number of points cancel, and only powers are left.
+
+**What it says.** The quantum of action has to shrink only as a power of the spacing of the points for the circle of tables to move along Einstein's solutions. The proof rests on the stability: with
+disturbances growing like `e^{n}` this argument would give no power. *A reading, not a theorem:* near a solution the disturbances are gravitational waves on it, and a wave carries its energy along and does not multiply it.
+
+**Not here.** The bound of the energy in (2), and (3). The number `49` has no meaning: it is what these estimates give.
