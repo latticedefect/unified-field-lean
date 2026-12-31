@@ -264,7 +264,7 @@ The one object: a lattice changed at a prime, its quadratic, its charge, and one
 **Folders**
 - *the shtuka.* Dec13: `RhoDelta`, `ShtukaRungs` · Dec14: `AbsoluteShtuka`, `CdBalance`, `GaussianShtuka`, `MassCongruence`, `ShtukaMassLaw`, `ShtukaThree` · Dec15: `CdData`, `FamilyNodes`, `GlobalShtuka`, `HurwitzShtuka` · Dec16: `OctavianLift`, `ShtukaRH` · Dec17: `GaussianLadder` · Dec24: `SpectralShtuka` · Dec25: `IcosianEveryLevel`, `RungPrice`
 - *rank 16: holonomy, shells.* Dec13: `Rank16Holonomy` · Dec14: `ShellDoor` · Dec15: `ShellInertia` · Dec25: `ShellTwoAdic`
-- *boost, charge, the quadratic, joins across subjects.* Dec13: `BoostRotation`, `ExchangeCoupling`, `PhaseIndependence` · Dec14: `DoubleCopy`, `Exchange167`, `FrobeniusCouplings`, `LucasDiophantine`, `PrimonAverage`, `TensorPhysics` · Dec19: `HeckeDimension` · Dec23: `ChemicalPotential` · Dec24: `FieldLines`, `InversionPath`, `PlaneJoins`, `SixteenEuler` · Dec25: `BoostCyclotomic`, `PictureJoins`, `ThresholdJoins` · Dec26: `DoublingJulia` · Dec27: `HalfBalance` · Dec28: `PotentialJoin` · Dec30: `OneRule`
+- *boost, charge, the quadratic, joins across subjects.* Dec13: `BoostRotation`, `ExchangeCoupling`, `PhaseIndependence` · Dec14: `DoubleCopy`, `Exchange167`, `FrobeniusCouplings`, `LucasDiophantine`, `PrimonAverage`, `TensorPhysics` · Dec19: `HeckeDimension` · Dec23: `ChemicalPotential` · Dec24: `FieldLines`, `InversionPath`, `PlaneJoins`, `SixteenEuler` · Dec25: `BoostCyclotomic`, `PictureJoins`, `ThresholdJoins` · Dec26: `DoublingJulia` · Dec27: `HalfBalance` · Dec28: `PotentialJoin` · Dec30: `OneRule`, `TreeStitch` (copies tied to the proofs of their inputs, one object across folders; `dag/plans/2026-12-30_tree_stitch.md`)
 
 ### Lattices, codes and sphere packing
 

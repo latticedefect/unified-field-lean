@@ -15666,6 +15666,69 @@ real period), and those are the twists whose curves have no rational point, for 
 **Triviality.** One-prime descent and two finite root checks; the `𝔽₄` statements check sixteen matrices. Not here: the BSD orders (Sage and
 LMFDB, conditional), the Cassels–Tate pairing as an object for abelian surfaces, that the curve's Jacobian is the golden factor of `J₀(167)`.
 
+## 573. The tree stitched, part 1: 83 copies tied to the proofs of their inputs, and 24 copies proved to be one statement, 2026-12-30
+
+Tom: "we have a lot of lean but a lot of stuff not connected, you have to serach properly but I feel you can go through the entire tree and start sitching stuff together please and list them keep going and keep a record please", "even if they are dishcarged", "we have like 2-3 things of math that are the same thing".
+Lean: `Vendor/Whole/Dec30/TreeStitch/` (`RH.TreeStitch`): `Supply.lean` (the commands), `FltCopies.lean` (27 + 23 checks), `ErhCopies.lean` (26), `ArithCopies.lean` (9 + 1 check), `LatticeCopies.lean` (11), `WaveCopies.lean` (4), `WeilCopies.lean` (6). Every theorem `#print axioms` standard, no `sorry`; each module built alone under `scripts/memguard.sh` and `scripts/lean_queue.sh` (largest Lean process 15 GB, `WeilCopies`, the AxiomWeil cone). The sweep, its method and the list of every candidate: `dag/plans/2026-12-30_tree_stitch.md`.
+
+**How the copies were found.** `dag/routes.jsonl` gives each theorem's hypotheses and conclusion and `dag/graph.jsonl` its edges (both of 2026-12-30 20:15). A hypothesis whose type is, word for word, the conclusion of a theorem with no hypothesis in another folder, with no theorem anywhere using both, is an unconnected copy: 1,388 hypothesis slots on first count, 109 distinct statements once free variables are excluded, most of them on the closed November road to RH. The ones on December's folders are all here. Separately, the bodies of every `def` of December were compared across folders (77 bodies defined in two to four folders).
+
+**What is here.**
+- **`supply src using p₁ … pₙ as tgt`** (`Supply.lean`): reads the statement of `src` as Lean elaborated it, removes every binder whose type is the statement of some `pᵢ` (universe-polymorphic proofs included), puts `pᵢ` in its place in the later binders and the conclusion, and adds `tgt`; the kernel checks it. It generalises `RH.KroneckerFill`'s `fill_kronecker` and `RH.KroneckerSupplied`'s `fill_congruence`. **`same_statement A B as n`**: `n : type A = type B` by `rfl`, so two theorems are one statement, not two true statements made equal by `propext`.
+- **The Fermat tree's copies** (`FltCopies`): the 27 statements of `RH.KroneckerFill` (Kronecker's congruence supplied, up to 19 Fermat inputs still hypotheses) with all 24 inputs supplied by `RH.FltInputs` and `RH.KroneckerVanishing`; and for 23 of them `same_statement` with `RH.FltInputs`' `Applied`/`AppliedInner` form: the shtuka's Ramanujan statements `cd_ss_shtuka_ramanujan` (and `_maximal`, `_two`, `_three`, `_five`, `_seven`, `_thirteen`, `_of_deuring`, `_of_matching`, their definite forms), the Brandt bound, `ramanujan_ssGenus`, `shtuka_rungs`, the every-level theorems, the Levels doors. The record held each of these two or three times; now each copy is the `FltInputs` theorem.
+- **The ERH doors** (`ErhCopies`, 26): `RH.OpenAIERH`'s doors (`CriticalLine.riemannHypothesis`, `Under.criticalLine_of_inputs` with OpenAI's four inputs, the Dedekind and golden zeros), `RH.AlpogeStatements.alpoge_of_criticalLine`, `kerrPicture_of_alpoge`, the eleven conditional shtuka pictures of `RH.PhaseIndependence.Shtuka` (from `RH.DedekindLine.alpoge_erh`, OpenAI's `gainLowerBound` and `RH.ProofStitch.grhRoot`), `RH.ERHBridge.fc_of_cm_*`, `RH.CyclotomicStitch`, `RH.HeckeEulerStitch`, `RH.RankCircuitsRH.rh_of_criticalLine`, and `RH.WeilShtuka.shtuka_picture_of_sheafTower` with its GRH root and OpenAI's gain supplied (its `CountCL`, `WardBalanced16`, `SheafTower`, `LehmerTau`, `DeligneDelta` stay).
+- **Arithmetic** (`ArithCopies`, 9): `RH.FreyStitch.conjecture_of_freySzpiro` (from `RH.AbcEffective.freySzpiro_effective`), `no_freyPackage` (semistable modularity from `RH.InputJoins`; Mazur–Ribet and `NoLevelTwo` stay), the abc and Szpiro corollaries of Alpöge's Mordell–Weil folder (from `RH.FourRows`), Selberg's Theorem 11 refutations (from `RH.RootFill`, and `same_statement` with `SelbergZeros.not_selbergGRH`), the record's `hasse_3375` (from `Cm7Split`'s `sqrtNegSevenEnd`), the number-field abc certificates (OpenAI's nonvanishing on the line).
+- **Lattices** (`LatticeCopies`, 11): the spectral shtuka's rank-16 statements (`rank16_nbr_eq_nbCount`, the two pictures, `nbCount_eq_ramanujan`, `dvd_nbCount`, the Deligne window and the Lehmer count) from Witt's classification `RH.WittSixteen.wittRank16`; `RH.WittRoots`' genus and root-side statements from `RH.PlaneJoins.nbrClause16` and `RH.D16Rung`'s frame identifications; `RH.FamilyNodes`' twist stitch from the four shells of `RH.ShellInertia`.
+- **Waves** (`WaveCopies`, 4): `RH.GravityLaw.ClassicalLimit.isTight_waveP` and `que_of_limits_noEscape` with Soundararajan's no escape `noEscape` supplied; Ogg's theorem and `OggRings` supplied to `RH.KroneckerSupplied`'s flip statements.
+- **Weil** (`WeilCopies`, 6): the six results of `RH.GLnPolarized.WeilRoots` with AxiomMath's Weil conjectures `RH.WeilDischarge.weilConjectures` supplied.
+
+**What it teaches.** The tree was more finished than its graph: in every one of these cases the input was proved, often days earlier and in another folder, and the conditional form was what the statement graph and the agents saw. The shtuka's Ramanujan statement, the centre of the shtuka programme, sat in four forms (the original, `KroneckerFill`'s, `FltInputs`', `KroneckerSupplied`'s), of which two were conditional; they are one theorem now. The command `supply` makes this a one-line join wherever it recurs.
+
+**Triviality.** These are applications, by construction: no new mathematics, and nothing here is claimed beyond what the proofs of the inputs give. The `same_statement` checks are by `rfl`, so they test that the copies are literally one statement. What stays assumed is printed in each statement.
+
+**Open, from the scan.** The November road to RH (`Nov01/Doors`, `Nov15/WiringAuto`, `Nov17/LeechLock`, …) has about 60 more conditional doors whose inputs are proved; they conclude RH, which is proved, and are left for a later pass. `RH.TowerShape.towerLefschetz` into `RH.RamanujanTau.deligneBound_of_towerLefschetz` (Deligne's bound for `τ` in one environment) is blocked by the root-level `reprMap` of the AxiomWeil port.
+
+## 574. The tree stitched, part 2: one hole read in nine folders, 2026-12-30
+
+Tom: as in join 573. Lean: `Vendor/Whole/Dec30/TreeStitch/HoleJoins.lean` (`RH.TreeStitch.HoleJoins`, 13 theorems, `#print axioms` standard, no `sorry`, built under `scripts/memguard.sh`). Candidates from a read-only scout over 22 leaf folders of gravity; every pair was absent from all Lean before this file.
+
+**What was there**, used by name: `RH.LandenJoin.landen` (Landen's 2-isogeny of Legendre curves), `RH.KerrComplexTime.rp`, `rm`, `rp_add_rm`, `rp_mul_rm`; `RH.TorsionBounce.angle`, `density_eq_sin_sq`; `RH.KerrClog.kturn`, `sin_kturn`, `pull`, `pull_lt`; `YMCentre.Unrestricted.latMasslessDisp` (Seth's negative controls); `RH.LongWaveFricke.longBench_touch`, `RH.PlaneJoins.boostMat`; `RH.ConfinedPeak.loopMass`, `confined_until`; `RH.HalfBoost.loopMass`, `boost`, `half_le_boost_iff`, `half_lt_boost_iff`, `holeF_eq`, `no_confined_well_iff`; `RH.HotHole.pressure`, `eos`, `eos_pos_iff`; `RH.HolePlacement.holeBand_logLength`, `RH.KerrPhase.foldKerr_rap`; `RH.TrialityJoin.SymCubeLift`, `RH.ColeyProblems.symPowBorn_of_rp`.
+
+**What is here.**
+- **`landen_horizons`**: Landen's transform of a Kerr hole's horizon ratio is its twist share squared, `landen (r₋/r₊) = (a/M)²`.
+- **`angle_eq_kturn`**, **`bounce_density_cosh`**: Popławski's torsion bounce angle is the clog's Kerr turn at unit pull and rapidity `−arsinh(3t/2√Δ)`; the bounce density is `ρ* sech²` of that rapidity.
+- **`latMasslessDisp_unit`**, **`lattice_softest_lt`**: the clog's pull is the softest mode of the free massless 4D lattice field of Seth's negative controls, so it is below the continuum's `π/L₀`.
+- **`longBench_touch_eq_boostMat`**: LongWaveFricke's vacuum boost over one touch is PlaneJoins' Kneser boost at `√p`.
+- **`loopMass_eq`**, **`confined_iff_boost_lt_half`**, **`confined_until_of_halfBoost`**: ConfinedPeak and HalfBoost define one Polyakov loop (`rfl`, rung `4s`); ConfinedPeak's `confined_until` follows from HalfBoost's `no_confined_well_iff`: confined exactly while the Kerr inner boost share is below ½.
+- **`pressure_rung`**, **`eos_pos_iff_boost`**: HotHole's AdS₅ plasma is HalfBoost's hole; its pressure is `−6` times HalfBoost's free energy, positive exactly past the half-boost threshold.
+- **`holeBand_logLength_rap`**: OpenAI's band log-length is twice the Kerr rapidity of rung `q + 1`.
+- **`symCubeLift_of_rp`**: the triality input of `RH.TrialityJoin` is the `k = 3` case of `symPowBorn_of_rp`, under Ramanujan–Petersson (proved on constantterm/gln's accepted Lean).
+
+**What it teaches.** The hole's one phase (`RH.KerrPhase`, boost `tanh y`, twist `sech y`) was being rediscovered folder by folder under other names: as a modular isogeny (Landen), as a cosmological bounce (Popławski), as a lattice dispersion (Seth's control), as a deconfinement threshold (the Polyakov loop), as a plasma's equation of state. Each is now one theorem away from `KerrComplexTime`. The confinement result and the plasma result are the same threshold, boost share ½: the loop stops being confined and the pressure turns positive at one rung, `D = 4`.
+
+**Triviality.** `loopMass_eq` is `rfl` (two definitions with one body), `holeBand_logLength_rap` is a rewriting, `symCubeLift_of_rp` one term. The rest are short computations. Rejected by the scout as numerology: KerrClog against SU3Floor (`cosh(pull N) − 1 = 2 mOdd N` holds, nothing ties `l` to `N`), VeiledTable's Kasner `u` against `M/D`.
+
+**Open, from the scout.** Turok's two moduli as one hole at `iy` and `2iy` (`landen_doubling`, a page); Penrose's spin cost through the conjugate rapidity; CircleTime's two theorems as the two hypotheses of `CircleBox.core_gap_bounded`; the Poincaré-paper factor `Φ_p` as the Hecke value of the tree's beam (`trapped_of_lam_eq_zero`).
+
+## 575. The tree stitched, part 3: the widest proved gaps carried to the statements that stopped at older ranges, 2026-12-30
+
+Tom: as in join 573. Lean: `Vendor/Whole/Dec30/TreeStitch/GaugeJoins.lean` (`RH.TreeStitch.GaugeJoins`, 14 theorems, `#print axioms` standard, no `sorry`, built under `scripts/memguard.sh`). Candidates from a read-only scout over 15 gauge folders.
+
+**What was there**: the gap widened on 29 December, SU(2) to `11/25` (`RH.PatchWide.uniformGap_wide`, `smallBox_wide`), SU(3) to `3/20` and every SU(N), `N ≥ 4`, to `1/6` (`RH.SU3Floor`); folders that still used `2/5` and `1/14`: `RH.PastExtremal` (`root_two_fifths`, `root_fourteenth`), `RH.ColourClimb.climbs_everywhere`, `RH.StateAction.gap_of_lowest`, `gap_of_lowest_su`, `uniformGap_of_lowest`; `RH.ColourMorph.gap_of_block`, `heldT_zero`; `RH.SU3Floor.re_trace_ge`; `RH.LoefflerSU3.LoefflerForm.trace_eq`.
+
+**What is here.**
+- **`root_wide`**, **`root_three_twentieths`**, **`root_sixth`**: the one statement of both targets, every state above the vacuum strictly past extremal (`StrictRootAt`), on the widest proved ranges.
+- **`climbs_wide`**, **`climbs_su3`**, **`climbs_sixth`**: the charged sector of the colour climb shrinks like `(1/15)^(4^k)` on those ranges.
+- **`gap_of_lowest_wide`**, **`gap_of_lowest_su3`**, **`gap_of_lowest_sixth`**: the open input `LowestBound` (the lowest excited state's action against its mass) gives the gap at every coupling when it holds only from `11/25`, `3/20`, `1/6`.
+- **`gap_held_su4`**, **`gap_held_sixth`**: with one colour held, SU(4) has a gap to `β = 1/5`, SU(N + 1), `N ≥ 4`, to `1/6`; **`heldGap_zero_of_uniformGap`**, **`heldGap_start_su3`**: the morph path starts with a gap at `κ = 0` wherever the full group has one, so SU(3)'s path up to `3/20` has a gap at both ends.
+- **`hecke_floor`**: the floor of SU(3) Wilson's weight bounds Loeffler's Hecke eigenvalues, `Re (t_{p,1}/p) ≥ −3/2` at every split prime of `ℚ(√−7)`.
+
+**What it teaches.** The widened gap had not reached its consumers: the root statement, the climb, the lowest-state route and the morph path each still stopped where the gap stood before 29 December. Carried across, the open part of the lowest-state route starts at `11/25`, `3/20`, `1/6`. On the number side, the same floor `−3/2` that sets SU(3)'s strong-coupling range bounds the real parts of Loeffler's Satake parameters, the first theorem tying LoefflerSU3 to the lattice.
+
+**Triviality.** Each is a short composition of proved theorems; `hecke_floor` is a rewriting. Their content is the range, not a new estimate.
+
+**Open, from the scout.** `cubeBoundAt_log` (Alpöge–Sussman's cube constant grows like `log β`, not `β`, without their theorem, from `RH.WallDrop.Z_typical`); `noZeros_at_su2`, `noZeros_at_su3` (the named `NoZeros` input of `RH.ZeroFree.start_to_finish_su3` discharged from `GapToStrip` and `SU3Floor`); the per-class duality inequality `le_of_duality` (a clog never outweighs one unit); the two families of twisted SU(2) partition functions (`RH.TwistedTorus.Z1` and Seth's `twistedZ`) as one; `Zs_eq_gaugeSum` (ym_gap's eight vacua on the tree's `ℤ/2` fabric); `not_held_block` (Loeffler's class at 2 lies in no held-colour block).
+
 ## 576. The stiffness of the gravity lattice is what a flux through the ring costs: `d(p, g p)²/N`, 2026-12-30
 
 Tom: "just keep it simple lattice stiffness", "should be related to the fluex", "can you take this seriously". Lean: `Vendor/Whole/Dec30/ShannonGravity/RingFlux.lean` (`RH.RingFlux`, 50 theorems, `#print axioms`
@@ -15754,6 +15817,60 @@ twist, and its having no rational point (BSD-conditional).
 
 Tom: "why are you not finishing? One step remains." Lean: `Vendor/Whole/Dec30/WaveSystem/Bump/` (standard axioms). The even-sector eigenwave chain for any bump (`Bump`: smooth, zero for `u ≥ 1/100`; `KopB`, `KopB_symm`, `PopCB_compact`, `exists_cusp_eigenB`, `KopB_LopB`, `KopB_HopE`, **`exists_evenWaveB`**; `KopB_hb : KopB hb = KopE`), the kernel calculus taken from `GravityLaw.WaveBasis` for every smooth cut-off profile; the shrunk bumps `hb(u/ε)` as an approximate identity (**`approx_identity`**: the mass is one constant per `ε` by the `SL(2,ℝ)`-invariance of the area); joined with join 570's nonzero even cusp form: **`selbergEven_bump`**, **`even_waves`**. One fixed bump can kill every even cusp form, since its Selberg transform can vanish at every even eigenvalue; letting it shrink cannot. `even_waves` is the conclusion of `even_waves_of_selberg` without `SelbergEven`.
 
+## 580. The tree stitched, part 4: the chain from strong coupling to the mass gap needs no zero-free input inside the proved box range, 2026-12-30
+
+Tom: as in join 573. Lean: `Vendor/Whole/Dec30/TreeStitch/ChainJoins.lean` (`RH.TreeStitch.ChainJoins`, 7 theorems, `#print axioms` standard, no `sorry`, built under `scripts/memguard.sh`).
+
+**What was there**: `RH.ZeroFree.gap_in_units_su2`, `start_to_finish_su3` (join 283) with the named input `NoZeros N (1/28) (β₂ + δ) δ`, used only through `RH.ZeroFree.small_at` (a small box at `β₂`); `RH.GapToStrip.noZeros_su2` (every `B < 11/25`) and `RH.SU3Floor.noZeros_su3` (every `B < 2/27`), which nobody fed in; `RH.PatchWide.smallBox_wide`, `RH.SU3Floor.smallBox_three_twentieths`.
+
+**What is here.** **`noZeros_mono`**; **`noZeros_at_su2`**, **`noZeros_at_su3`**: the named input at every `β₂ < 11/25` (SU(2)) and every `0 ≤ β₂ < 2/27` (SU(3)). **`gap_in_units_su2_strip`**, **`start_to_finish_su3_strip`**: the two chains with it supplied. **`gap_in_units_su2_wide`**, **`start_to_finish_su3_box`**: since the input enters only through a small box at `β₂`, the widest proved boxes replace it: for `β₂ ≤ 11/25` (SU(2)) and `β₂ ≤ 3/20` (SU(3)), wider than the strips reach, the chain needs only `RunBound` past `β₂` and, for SU(3), Tom's door.
+
+**What it teaches.** Of the chain's two open facts, `NoZeros` is not needed to start it: the strong-coupling boxes already reach the place where `RunBound` must take over. What `NoZeros` would still buy is a later start, so that `RunBound` has to hold over less. The chain to existence with a mass gap at SU(3) is now `RunBound 3` from some `β₂ ≤ 3/20`, plus the door.
+
+**Triviality.** Compositions; `noZeros_mono` is unfolding. The content is that the input is removed, not a new estimate.
+
+## 581. The tree stitched, part 5: Klein's quartic at every prime, the twin Frey curves as one, the pole argument as one lemma, Lehmer spreading to prime powers, 2026-12-30
+
+Tom: as in join 573. Lean: `Vendor/Whole/Dec30/TreeStitch/NumberJoins.lean` (`RH.TreeStitch.NumberJoins`, 16 theorems, `#print axioms` standard, no `sorry`; written by a builder agent from a scout's table that this session checked; build confirmed here). None of its 17 imports reaches the AxiomWeil port.
+
+**What is here.**
+- **`klein_hasse_weil`**: Klein's quartic satisfies Weil's bound `(p + 1 − #X(𝔽_p))² ≤ 4·3²·p` at every prime, from the Jacobi-sum count (`RH.KleinCount.kleinCount_jacobi`: `#X = p + 1 + 3s`, `4p = s² + 7b²` at `p ≡ 1 mod 7`) and the torus count otherwise. It replaces the kernel table `RH.RHCurves.klein_hasse_weil_counts` (`p ≤ 31`).
+- **`jLine_closed`**: `RH.TowerShape.towerLefschetz` fed into `RH.WeilFamily.jLine_of_towerLefschetz`: the generic `j`-line carries `−1 − (αⁿ + βⁿ)` over every `𝔽_{pⁿ}`, with no hypothesis.
+- **`twinFrey_eq`**, **`twinPrime_twinFrey_sign`**, **`twinPrime_twinFrey_order`**: FreyChain's and TwinPrime's twin Frey curves are one curve, so TwinPrime's (Fricke signs, sheet swap) carries root number = rank parity and weak BSD (`order_curveL_eq_finrank`, which TwinPrime's file cited and did not import).
+- **`exp_coeff_eq_zero_of_pole`**, **`pole_eq_exp_coeff`**: Lichtman's pole argument for twin primes and Goldbach over `𝔽_q[t]` (`RH.TwinGoldFqt`, an island) proves RamanujanTau's distinct-bases lemma, and `rfl` shows the statements are one.
+- **`frobenius_gaussian_pure`**: PhaseJoin's Gaussian phase is the Frobenius of `y² = x³ − x`, pure of every weight in OpenAI's sense.
+- **`countMatrix_eq_BR`**, **`spec_dichotomy_of_familyEichler`**, **`family_band_of_familyEichler`**, **`familyEichler_of_pointCount_curve`**, **`spec_dichotomy_of_pointCount_curve`**: WeilShtuka's count matrix is the wave system's `BR` (`rfl`); a half-step family whose eigenvalues are a curve's Frobenius pairs gets the Eichler correspondence from Weil for curves (no AxiomWeil), then Ramanujan, then the wave system's spectral dichotomy and chapter 5's band.
+- **`tau_pow_eq_heckePow`**, **`tau_pow_ne_zero`**: with Ramanujan's bound at `p` and `τ(p) ≠ 0`, `τ(pᵏ) ≠ 0` for every `k`: a zero at a power would be `χ_k(θ_p) = 0`, a rational relation between Δ's angle and `π`, which phase independence forbids.
+
+**What it teaches.** Lehmer at the primes, the SU(2) characters of the boost and the phase independence of Δ's angles are one statement about the powers of `p`; the pole argument behind twin primes over function fields is the step that separates `τ`'s Frobenius eigenvalues; Klein's quartic satisfies the Riemann hypothesis by a count with no cohomology.
+
+**Open.** `hram` in `tau_pow_ne_zero` is Deligne's bound for `τ`, proved in the AxiomWeil environment and blocked from this one by the root-level `reprMap` clash.
+
+## 582. The tree stitched, part 6: the November road's doors on their proofs, and the tree's `sorry`s tied to the theorems that prove them, 2026-12-30
+
+Tom: as in join 573. Lean: `Vendor/Whole/Dec30/TreeStitch/RoadCopies.lean` (`RH.TreeStitch.RoadCopies`, 78 doors with `supply`, and Door4's Hankel route with no `sorry`), `SorryLinks.lean` (16 `same_statement`). All `#print axioms` standard.
+
+**What is here.** The conditional doors of the November road (`Nov01/Doors`, `Nov03`, `Nov05/Hammer`, `Nov11`, `Nov12`, `Nov15/PhotonFreeDoor`, `Nov17/LeechLock`, `Nov18`, `Nov19`, `Nov20/KerrOfRH`, `Nov21`, `Other/V265AtPin`) with their inputs supplied by the December fills (`RH.TieOutFill`, `RH.RootFill`, `RH.FieldLines`, `RH.SorryFill`, `RH.ProofStitch`, `RH.FltInputs`, `RH.YmGapSupplied`). Of the 22 `sorry`s that `dag/routes.jsonl` marks in the tree, 16 have a theorem proving the same statement word for word (mostly `RH.SorryFill`, Dec24; Door4's Mertens bound by `RH.PrimeErrors.mertensSqrt_of_thesisRH`); `SorryLinks` checks each by `rfl`. `door4_hankel_psd_iff_rh`: Door4's Hankel route is exactly RH, on SorryFill's proof instead of Door4's `sorry`.
+
+**What it teaches.** Every door of the road to RH now stands on a proof in the tree; the six `sorry`s left (`HeckeMatch.geomFibreCount`, `HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet`, Connes–Consani's `eps_form_bound`, `sonin_trace_identity`, `band_concentration`, Door1's `noNegPlane_step`) are the only statements of the tree with no proof anywhere. One copy found while doing this: a copy that had come in through `supply` from Door4's `mertensSqrt_of_rh` inherited its `sorry`, and was replaced by the link.
+
+**Triviality.** By construction; nothing new is proved. The `sorry`s stay in their files, because the proofs import those files.
+
+## 583. The tree stitched, part 7: CircleTime into CircleBox, the cube constant like `log β`, Turok's two moduli as one hole, Deuring exact over every `𝔽_{pⁿ}`, de Bruijn's strip as Laguerre–Pólya, 2026-12-30
+
+Tom: as in join 573. Lean: `Vendor/Whole/Dec30/TreeStitch/FeedJoins.lean` (4 theorems), `HoleJoins2.lean` (3), `NumberJoins2.lean` (4); `#print axioms` standard, no `sorry`, each built under `scripts/memguard.sh`.
+
+**What is here.**
+- **`core_gap_bounded_of_centred`**, **`factorises_of_centred`** (Root I's open `ContinuumCore`): CircleTime's `uniformTime_of_normalised` and `uniformField_of_gap` (Dec28) are the two hypotheses of CircleBox's `core_gap_bounded` and `factorises_of_gap_top` (Dec25). For centred insertions of slope `C/g`, a uniform lower gap and a signal in every limit pin the physical gap in `[γ, B]`; a gap running to infinity forces every limit to factorise.
+- **`logZ_ge_log`**, **`cubeBoundAt_log`**: WallDrop's nearly flat fields (`RH.WallDrop.Z_typical`, Dec27) give Alpöge and Sussman's cube bound (`RH.CubeExcess.CubeBoundAt`, Dec28) with `K = ℓ⁴(72 + 6 log β)` for SU(2) at `β ≥ 1`, where the tree had `12 β ℓ⁴`.
+- **`landen_doubling`**, **`shape_isogenous`**: the Legendre shape of the hole at complex time `iy` (Turok's modulus, `RH.HoleComplexTime.shape`) is Landen's transform of the square root of its shape at `2iy`, and the two Legendre curves are 2-isogenous; Landen's step is DoublingHole's `τ ↦ 2τ`. **`spin_cost_conjRap`**: Penrose's spin cost is `M(cosh y* − 1)` with `a/M = tanh y*`, `y*` KerrPhase's conjugate rapidity.
+- **`deuringExactQ`**: `#{short models over 𝔽_{pⁿ} with trace t} = (pⁿ − 1)/2 · H(4pⁿ − t²)` for every `t` prime to `p`, every `p ≥ 5`, `n ≥ 1`: proved inside `RH.TowerShape.towerLefschetz_of_inputs` and never exported until now.
+- **`wrr_of_stripApprox_zero`**, **`wrr_approx_of_real_zeros`**: de Bruijn's strip theorem at width zero (`RH.DeBruijnStrip.stripApprox_of_even`) is a Laguerre–Pólya statement in JensenHyperbolic's terms (`WRR`): an even, real, entire function of small growth with only real zeros is a locally uniform limit of polynomials with only real roots. **`stripApprox_copies`**: the record's two `StripApprox` (Nov03 and the generated Definitions copy) are one definition (`rfl`).
+
+**What it teaches.** On the gauge side the constant Alpöge and Sussman remove is not linear in `β` but logarithmic: the nearly flat fields already cost only `72 + 6 log β` per site. On the gravity side Turok's 2021 and 2022 moduli are the same Kerr hole at times `iy` and `2iy`, and the step between them is the classical 2-isogeny of Legendre curves. On the number side the q-analogue of Deuring's count had been proved and used, and only now stands where it can be cited.
+
+**Triviality.** The CircleTime feeds and `stripApprox_copies` are compositions and `rfl`; `deuringExactQ` lifts a proof that was inline. `cubeBoundAt_log`, `landen_doubling`, `shape_isogenous`, `spin_cost_conjRap` and `wrr_of_stripApprox_zero` are short proofs with content.
+
 ## 584. The circle of tables at small coupling is a free string: `ContinuumCore` and `CircleExistence` are theorems, 2026-12-30
 
 Tom: "Go after it", "you need to serach the intake and the vendor all the folders". `Vendor/Whole/Dec30/FreeString/` (19 files, `RH.GravityLaw.FreeString`), standard axioms, no `sorry`, built under
@@ -15782,6 +15899,29 @@ of these insertions the clause would fail. Curvature, walls and Hecke operators 
 
 **Not here.** A statement of the continuum limit that keeps the table. On paper, not proved and not computed: the largest fluctuation of the string grows like `g log n`, so the walls are felt only where `g_n` is of the order `1/log n`;
 faster than that the limit is the one above. Root II's couplings are not free in this way: `g² = ħZe^τ`, with `Z` in the window `core_window`.
+
+## 585. The tree stitched, part 8: codes and qubits, the islands, and 36 definitions written two or three times proved one, 2026-12-30
+
+Tom: as in join 573, and "we have like 2-3 things of math that are the same thing". Lean: `Vendor/Whole/Dec30/TreeStitch/CodeJoins.lean` (written by a builder agent from a scout's table this session checked; build and axioms confirmed here), `LightJoins.lean`, `IslandJoins.lean`, `CopiesMisc.lean`, `CopiesAlpoge.lean`, `CopiesWeil.lean`, `CopiesBsd.lean`. All standard axioms or fewer, no `sorry`.
+
+**Codes and qubits** (`CodeJoins`).
+- **`hadamard3_eq`**, **`tetracode_iff_hadamard`**, **`code_eq_tetracode_layer`**: CircuitPrice's Hadamard gate (an island) over `𝔽₃` is the tetracode's vertex; OpenAI's code tensor read over `𝔽₃` is that vertex on every qubit.
+- **`latA_iff`**, **`had_eq`**, **`tri_latA`**: Turyn's `A`, the building block of Leech, is Lisi's doubled `E₈`, and Lisi's triality preserves it.
+- **`tw_mem_kind`**, **`tw_pinned`**: the seed's golden twist (`RH.SeedShell.tw`) is one of DrumWalls' seven pinned standing waves.
+- **`pauli_comm`**, **`isotropic_iff_commute`**: BW32's Pauli operators commute exactly when the symplectic form of `RH.SymplecticCodes` vanishes; Lagrangians of `𝔽₂¹⁰` are maximal commuting Pauli sets on `L32rm`.
+- **`bell_lagrangian`**, **`bell_XX`**, **`bell_ZZ`**: CircuitPrice's Bell pair, which costs exactly one wire, is fixed by `X ⊗ X` and `Z ⊗ Z`, whose rows span a Lagrangian.
+- **`colourPunct_perfect`**: AbcStacking's twelve-crystal code (the glue code of the Niemeier lattice `A₂¹²`) punctured is the perfect ternary Golay code; PerfectCodes' remark that no ternary Golay code was in the tree is corrected.
+- **`fan_word`**: Conway–Coxeter's boundary word at the rectangle seed of `Gr(2, k + 2)`.
+- Copies made one: D16Rung's `nbV`, `subV`, `AdmV`, `GoodLat`, `lineVecs` with NiemeierClasses' and RungCount's at `n = 16`; the four definitions of the six planes; the Haar measures `links = confM = cfHaar`; the link kernels `kin = linkC`; `RH.DefectClimb.off = RH.KerrPhase.rap` (the Kerr rapidity in the cube defect's climb); each with a theorem carried across.
+- Found on the way: grh-compact's port makes `Classical.decEq` a global instance (`Ports/GrhCompact/Lib/General/LinearAlgebra/Base.lean`:68–69), which breaks `decide` in every file that imports it; `CodeJoins` erases it locally, as `WaveSystem/TrackK1/Together.lean` does.
+
+**The islands.** Of the six folders that used no other folder: `RH.PoincareEM` is joined to TrappedLight (**`lam_eq_phi`**: the beam's Hecke value is `√p · Φ_p(2s − 1)`; **`trapped_of_lam_eq_zero`**: a beam whose Hecke value vanishes is trapped light, on the critical line); `RH.ThesisCh8` to ym_gap's quaternion ladder (**`hurw_eq`**, **`q8_eq`**, **`spin_eq`**: chapter 8's 24 Hurwitz units and their split are the ladder's); TwinGoldFqt, JensenHyperbolic and CircuitPrice in joins 581, 583 and above. `RH.GhostField` is left: its Krein index is `RH.IndexFlow`'s `HasNeg` read in other words, and saying so teaches nothing.
+
+**Copies proved one** (`Copies*`, 36 equalities by `rfl`): Alpöge's abc, Szpiro and ERH statements, written in `RH.AlpogeStatements` (Dec13), again in `RH.AbcFormalConjectures` and `RH.ERHBridge` (Dec14), and a third time in the Mordell–Weil folder (Dec19), 22 definitions; the Weil body of `RH.WeilDischarge` and `RH.GLnPolarized.WeilRoots`; the meromorphic continuation of `RH.BsdRank` and Formal Conjectures' BSD; Seth's plane list and ScratchAlpha's; the Haar measures of WeakCoupling, FixedBox and TwistedTorus; the cube root of unity of HeckeGauge and the SU(3) torus; the `ℤ → ℚ` cast of AbsoluteShtuka and D16Rung; the coupled points of GravityLaw and CircleBox; the slab cuts of MagneticPath and SpectralWeight; the Sato–Tate span of PrimeLayer and SpinCharacters; the integrality conditions of GlobalShtuka and HurwitzShtuka; the seam step of ToricCode and ColourClimb; DefectClimb's axis length and the clog's. Not done: WavePrimeDoor's Satake products against CurveExplicit's (private in WavePrimeDoor); the SP port copies of Leech and WittSixteen live over different spaces and are not one definition.
+
+**What it teaches.** The quantum side of the tree (CircuitPrice's gates and Bell pairs, BW32's Clifford group, the stabilizer codes) and its lattice side (the tetracode, Turyn's `A`, the twelve-crystal code) were one subject in separate folders: the gate is the code's vertex, the Pauli commutator is the code's symplectic form, the cheapest entangled state is a Lagrangian.
+
+**Triviality.** The 36 equalities and the plane, measure and kernel copies are `rfl`. `pauli_comm`, `bell_ZZ`, `colourPunct_perfect`, `tw_mem_kind`, `latA_iff`, `lam_eq_phi` and `hurw_eq` (a 24-element kernel check) have content.
 
 ## 586. Einstein's equation on a lattice, joined: it is Regge's calculus, its links are the Frobenius maps at 2, and what a gravitational wave feels of the lattice is a form that Frobenius acts on, 2026-12-30
 
@@ -15831,6 +15971,21 @@ place where the two targets part: the circle of tables, as stated, asks for ligh
 
 **Triviality.** `light_on_tables` is `only_light` at `k = 0` with `ring_alive`, plus two short steps on the string's side; the content is that the ring is such a network and that the two operators are one. `grid_goes_massless` is
 `gap_bounded` divided by the number of points. **Not here:** that a massless field is the only possible limit. It is not: with a tuned coupling a mass can survive.
+
+## 588. The tree stitched, part 9: the twisted tori as one family, a clog never outweighs one unit class by class, ym_gap's vacua on the fabric, and 34 theorems proved twice, 2026-12-30
+
+Tom: as in join 573. Lean: `Vendor/Whole/Dec30/TreeStitch/TwistJoins.lean` (9 theorems, written by a builder agent from a scout's table this session checked; build and axioms confirmed here), `SameGauge.lean` (10 `same_statement`), `SameNumber.lean` (24). All standard axioms, no `sorry`.
+
+**What is here.**
+- **`le_of_duality`**, **`crossed_le_single`**: from Tom's duality alone (`YMCentre.Twist.Duality`), dropping the temporal part of a twist never lowers its weight, class by class: `Z(tw mₜ mₛ) ≤ Z(tw 0 mₛ)`. So a clog never outweighs one unit of flux, at every `β ≥ 0` and `L ≥ 2`. `RH.CentreDuality.twisted_hard_le_soft` was the average form, with `S₄` symmetry and `Z(0) > 0`.
+- **`Z0_eq_twistedZ`**, **`Z1_eq_twistedZ`**, **`Z1_le_Z0`**, **`odd_sector_eq`**: the twisted torus's two boxes (`RH.TwistedTorus.Z0`, `Z1`, Dec29) are Seth's `(23)` and crossed tori (`YMCentre.Twist.ElectricRP.twistedZ`): the tree's two families of twisted SU(2) partition functions are one family, and the box's odd sector is half the difference of Seth's two.
+- **`not_held_block`**: Loeffler's class at 2 lies in no held-colour block (`RH.ColourMorph.colour`): `Im tr g₂ = √259/16` while a held block has real trace, so Loeffler's form uses all three colours.
+- **`Zs_eq_gaugeSum`**, **`vacuum_bound_fabric`**: ym_gap's eight-vacua partition function (`YangMills.Z2Torus.Zs`) is the fabric's `ℤ/2` gauge sum (`RH.FabricDuality.gaugeSum`), and its vacuum bound carries over, with ym_gap's dual parameter `(1 − q)/(1 + q)` Wegner's `tanh β`.
+- **`SameGauge`**, **`SameNumber`**: 34 theorems proved in two or three folders, each checked one statement by `rfl`: the gap from a small box on the gauge side and on the gravity side (`RH.OneBox.uniformGap_of_smallBox`, `RH.GravityLaw.CircleBox.ym_uniformGap`); the lattice's shift invariance in Seth's `R35`, `YMCentre.Reflection` and `RH.OSFields`; Serre's Plancherel density in `PrimonAverage`, `PastExtremal` and `OpenEnd`; the vacuum's boost; the 167 network's matrix powers; phase independence of the primes' logarithms; the SU(2) characters in six folders; and more. The full list of 84 statements proved twice outside the sphere-packing port is in `dag/plans/2026-12-30_tree_stitch.md`.
+
+**What it teaches.** The weak-coupling twist work (TwistedTorus, SwapGrowth, the clog) and Seth's electric-flux work were two families of one object, and the inequality each proved its own way (three commuting flips, one flip) is one inequality.
+
+**Found on the way.** grh-compact's port declares `attribute [instance 101] Classical.decEq` globally (`Ports/GrhCompact/Lib/General/LinearAlgebra/Base.lean`:68–69): every module importing it loses `decide`, `rfl` and simp's ground evaluation on `Fin` and `ZMod`, and agents keep rediscovering it. The local fix the tree uses: `attribute [-instance] Classical.decEq Classical.propDecidable`. Root I's three forms (`RH.GravityLaw.Root.root`, `RootI_quantised`, `RH.FiveProved.rootI_flow`) print the same statement and are not one term.
 
 ## 589. One Satake pair: the golden steps are how near it comes to condensing, the photon's boost is its overshoot by the Wick angle, and the pair sits stably off the critical line, 2026-12-30
 
