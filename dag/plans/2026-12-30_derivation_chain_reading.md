@@ -285,3 +285,34 @@ Tom: "Find the golden surface as a genus-2 Jacobian in LMFDB and check its BSD d
 - **The 4 at −163 restated with absolute numbers:** `BSD(A⁻ᴰ) = |Sha|·c_D = 4·1, 4·1, 16·4`. The ratio 16 is Sha's 4 (16 against 4) times the
   Tamagawa 4 (the icosahedral half-turn at 163). The unit `c(43)` is not "trivial Sha": it is the smallest Sha these twists allow, an `𝔽₄`-line.
 - **In Lean (join 572, `RH.GoldenTwists`):** the twists by −43 and −67 have no rational points (`no_rat_point_43`, `no_rat_point_67`), and an `𝔽₄`-line carries no alternating `φ`-self-adjoint pairing while the trace form is a non-alternating one (`alternating_degenerate`, `trace_form`).
+
+### Treating the twist Sha as true: the icosahedron runs the golden twists (12-30 evening)
+
+Tom: "so treat it like its true what does that open up". BSD taken as true for the twists; Sage numbers; the mechanism named is Kramer's and
+Mazur–Rubin's (2-Selmer groups of quadratic twists change only through local conditions).
+
+- **The Galois group is the icosahedron.** The sextic `P` has Galois group `A₅` (Sage), so `ℚ(J[2])/ℚ` is icosahedral, and `A₅ ≅ PSL₂(𝔽₅)` acts
+  on the six roots as on the projective line over `𝔽₅`: `P mod q` factors as `(3, 3)` for a 120° turn, `(1, 5)` for a 72° turn,
+  `(1, 1, 2, 2)` for a half-turn, six roots for the identity.
+- **The control law, tested on every eligible prime below 300** (`q ≡ 3 mod 8`, `(−q/167) = 1`: 43, 59, 67, 83, 131, 139, 163, 227):
+  - 120° or 72° turn (`J(𝔽_q)[2] = 0`): **`L(A⁻ᵠ, 1)/Ω = 4.0` exactly at all six** (43, 67, 83, 131, 227; 139): rank 0, `c_q = 1`, `|Ш| = 4`, an
+    `𝔽₄`-line with non-alternating pairing; and the Kohnen coefficient is a golden unit: `c(q)/c(43) = φⁿ` with `n = 0, 3, 0, 0, 2, 0` to every
+    printed digit. The 2-Selmer group does not change at such `q`, so the two generators of `J(ℚ)` modulo 2 reappear as the Sha of the twist.
+  - half-turn (`J(𝔽_q)[2] = 𝔽₄`): `c_q = 4`, and the ladder breaks: at 59 `L(A⁻⁵⁹, 1) = 0` (the twist's rank jumps), at 163 `|Ш| = 16`
+    and `c(163) = 2`.
+  - identity: `c_q = 16` predicted; none below 300.
+  By Chebotarev, rung twists are `11/15` of the eligible primes.
+- **Hasse principle failures.** At a 72° turn `P` has one simple root mod `q`, so `y² = −q·P(x)` has points over `ℚ_q`; for `q = 139` it has
+  points over ℝ, `ℚ₂` (`x = 0`), `ℚ₁₃₉`, `ℚ₁₆₇` and modulo every good prime below 60 (Weil beyond), and none rational to height 20,000. With
+  `|Ш| = 4` and `alternating_degenerate` (join 572) its Cassels–Tate pairing is non-alternating, so the Poonen–Stoll class, the class of
+  `Pic¹`, is not zero, and the curve has no rational point at all. **Hypothesis H-Hasse:** every 72° twist (density `2/5` of eligible `q`)
+  violates the Hasse principle, its obstruction being the golden ring's `𝔽₄` in Sha. The 120° twists have no `ℚ_q`-point (join 572's pattern).
+- **Where φ sits in the Galois group.** `SL₂(𝔽₄) ≅ A₅ ≅ PSL₂(𝔽₅)` is the golden field's two special primes meeting: `ℤ[φ]/2 = 𝔽₄` (2 inert) and
+  `ℤ[φ]/√5 = 𝔽₅` (5 ramified). The 72° Frobenii have trace `w`, a root of the golden polynomial modulo 2: the tree's
+  `golden_trace_of_order_five_vendored` (`Vendor/Nov01/GoldenFive.lean`, an order-5 element of `SL₂` has golden trace). Those are the Hasse twists.
+- **What it teaches.** The arithmetic of the golden twists is read off a rotation of the icosahedron: 120° and 72° turns put the twist on the
+  golden ladder with an `𝔽₄` of Sha, half-turns break the ladder. *Speculative reading:* the three nonzero elements of that `𝔽₄` form one orbit
+  of the order-3 rotation `w`, a triplet the golden ring rotates.
+- **In Lean (join 578):** the 120° twists at 83, 131, 227 have no rational points (`no_rat_point_83`, `_131`, `_227`); at 139 one simple root and a
+  139-adic point (`one_root_139`, `simple_root_139`, `local_point_139`). As named statements still: BSD for GL₂-type surfaces and the Kramer/Mazur–Rubin
+  local conditions, which turn the control law into a theorem.

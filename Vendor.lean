@@ -16455,6 +16455,7 @@ import Vendor.Whole.Dec30.ThesisCh7.GoldenAnglesAxioms
 import Vendor.Whole.Dec30.ThesisCh7.QuarkStaircase
 import Vendor.Whole.Dec30.ThesisCh7.StaircaseAxioms
 import Vendor.Whole.Dec30.GoldenTwists.NoPoints
+import Vendor.Whole.Dec30.GoldenTwists.Icosahedral
 import Vendor.Whole.Dec30.GoldenLadder.GoldenPartialSums
 import Vendor.Whole.Dec30.FiveProved.MKSpectral
 import Vendor.Whole.Dec30.GoldenLadder.GoldenErrorTerm

@@ -8637,3 +8637,13 @@ does, and is not alternating (`trace_form`).
 
 **What it teaches.** The Sha of order 4 that BSD predicts on those two twists must have a non-alternating Cassels–Tate pairing, and the twists
 that carry it are the ones without rational points.
+
+### 10.524 The 30th: the icosahedral twists
+
+Tom: "Lean the 120° twists". Join 578 (12 theorems, standard axioms).
+
+**What it says.** The golden curve's twists by −83, −131, −227 have no rational points (`no_rat_point_83`, `_131`, `_227`): its sextic has no root
+modulo those primes, the 120° turns of the icosahedral Frobenius. Modulo 139 it has exactly one simple root, 99, and the twist by −139 has a
+139-adic point (`one_root_139`, `simple_root_139`, `local_point_139`): a 72° turn.
+
+**What it teaches.** One prime forbids rational points at a 120° turn and cannot at a 72° turn; there, BSD's `𝔽₄` of Sha is the predicted obstruction.

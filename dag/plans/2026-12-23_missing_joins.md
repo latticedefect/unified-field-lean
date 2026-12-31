@@ -15601,3 +15601,26 @@ Tom: "where does it fit in with time and the windings, how far away from the lig
 - The quark-mass reading (H1, H2; speculative).
 - The up-type steps: the readings `m_c/m_s ≈ 12` and `m_t/m_b ≈ 60` miss by 1.9% and 0.8% and are not in Lean.
 - A link to `RH.CellDefect`.
+
+## 578. The golden twists at 120° and 72° Frobenius: no rational points at 83, 131, 227; one simple root and a 139-adic point at 139, 2026-12-30
+
+Tom: "so treat it like its true what does that open up", then "Lean the 120° twists: prove no rational points at 83, 131, 227 and the one-root
+pattern at 139". Lean: `Vendor/Whole/Dec30/GoldenTwists/Icosahedral.lean` (`RH.GoldenTwists`, 12 theorems); `#print axioms` in
+`GoldenTwists/Axioms.lean` (26 theorems in the folder), all standard.
+
+**What was there**, used by name: join 572's `Hpoly`, `no_point_of_roots`, `integral_of_rat`; Mathlib's `hensels_lemma`,
+`PadicInt.norm_int_lt_one_iff_dvd`, `PadicInt.norm_natCast_eq_one_iff`.
+
+**What is here.** **`roots_of_affine`**: no root of `P` modulo `p` means the homogeneous sextic vanishes mod `p` only at `(0, 0)`.
+**`no_root_83`**, **`no_root_131`**, **`no_root_227`** (kernel), so **`no_rat_point_83`**, **`no_rat_point_131`**, **`no_rat_point_227`**: the twists
+`y² = −q·P(x)` at these 120° primes have no rational point (**`no_rat_point_of_no_root`** for any prime with no root). **`one_root_139`**: modulo 139
+`P(u) = 0` exactly at `u = 99`; **`simple_root_139`**: `P′(99) = 106`; **`certificate_139`**: `P(238) = 139·1329537203599`, the cofactor prime to
+139, `−P(238)/139 ≡ 61²`; **`local_point_139`**: the twist by `−139` has a point over `ℚ₁₃₉` (Hensel at 61).
+
+**What it teaches.** The Frobenius class in the icosahedral Galois group of `P` (Sage: `A₅`, acting on the roots as `PSL₂(𝔽₅)` on `ℙ¹(𝔽₅)`)
+decides whether one prime forbids rational points: at a 120° turn it does (no root), at a 72° turn it cannot (one root, a `ℚ_q`-point). At 139 the
+twist has points over `ℚ₁₃₉` and, numerically, everywhere else, and none rational to height 20,000; BSD's `|Ш| = 4` with join 572's
+`alternating_degenerate` makes the golden `𝔽₄` in Sha the predicted obstruction (hypothesis H-Hasse).
+
+**Triviality.** Homogeneity, finite root checks, one Hensel lift. Not here: the Galois group `A₅`, the points at the other places of the `−139`
+twist, and its having no rational point (BSD-conditional).
