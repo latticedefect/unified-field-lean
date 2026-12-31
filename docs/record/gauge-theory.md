@@ -928,3 +928,11 @@ Joined in Lean the same day (`ThesisCh9/BlockedRunning.lean`, join 507): in phys
 ## Thesis chapter 8: the gauge group on the tree's `E8` roots and octonions (joins 520–523, 2026-12-30)
 
 `Vendor/Whole/Dec30/ThesisCh8` (`RH.ThesisCh8`, 33 theorems, standard axioms). Every `E8` root has the same inner-product profile, so §8.3.5's "every row sums to 144" is the root system, not a coupling; the colour-neutral 72 is the centraliser of the colour `A₂`. The integral octonions carry a whole Hurwitz group on exactly the three Fano lines through `e₇`, which picks out the axis the chapter calls time (speculative identification). With `SU(2)_L` on the root `e₃ + e₄`, colour on coordinates 5–7 and `Y = T₃R + (B − L)/2`, the roots of one weight of the outside `SU(3)` are one Standard Model generation with a right-handed neutrino, and the outside `SU(3)` carries it to three: that `SU(3)` counts generations, and the `[111]` projection is the `U(1)` of `E₆ ⊃ SO(10) × U(1)`, not hypercharge. The Hurwitz units and `(1 + i)` times them are the `F₄` roots, and `ω = (1 + i + j + k)/2` realises the triality of `so(8)` as `2T/Q₈`.
+
+## The centre's heat inequality on the tree's `ℤ/2` fabric (joins 554, 555, 562, 563, 2026-12-30)
+
+Ginibre's inequality holds for the `ℤ/2` gauge theory at every coupling (`RH.CentreHeat.ginibre`). The twist's free energy on a fixed box is at most
+logarithmic in `β` for SU(2) and grows like `2β` times the transverse area for the centre (`RH.TwistCost.twist_cost_su2`, `twist_cost_centre`). Written in
+the tree's own gauge theory, CentreHeat's box on the cube is the fabric's `gaugeSum` (`RH.CentreFabric.zb_eq_gaugeSumTw`), the twisted flux costs its
+area (`twisted_flux_area`), and the heat inequality fails at weak coupling on every cube of side `L ≥ 2` (`heat_fails_fabric`). Stitched to ym_gap's `ℤ/2`
+chain, the second distance in all six twist classes comes from its Peierls bound (`RH.CentreStitch.twisted_flux_area_of_peierls`, `gaugeSum_eq_cubeSum`).

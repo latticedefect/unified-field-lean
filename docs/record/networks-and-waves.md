@@ -390,7 +390,9 @@ Open: the Laplacian as a self-adjoint operator on all of `H_c`; the completeness
 Gram matrix it would give a similarity to the lattice model, not a unitary equivalence). **The even cusp forms exist** (the odd ones exist and are counted, `T²/24` up to `23 T^{5/3}`, by the tree's Weyl law on the table,
 `RH.GravityLaw.WeylLaw.table_weyl_law`; for the even ones it is Selberg's theorem, through the
 trace formula or Weyl's law), entered as `SelbergEven` (`RH.WaveSystem.EvenSector`). **Selberg's even count is proved** (join 570): the even cusp forms span an
-infinite-dimensional space, at least `c T² − C T log T − 1` dimensions below `T` (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`, `cusp_ne_bot`);
+infinite-dimensional space, at least `c T² − C T log T − 1` dimensions below `T` (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`, `cusp_ne_bot`); its inputs are the test space's transform and Plancherel (`RH.WaveSystem.TrackL2.test_transform`, `plancherel_pairF`, `eisTransform_ae_pairF`, `energy_tvec`,
+`dense_lap`), Maaß–Selberg on the critical line and the Bessel bound (`RH.WaveSystem.TrackL3.bessel_truncLine`, `integral_bessel_le`,
+`integral_norm_truncLine_sq_le`), and `φ`'s winding from `t = 0` (`phase_integral_zero`);
 and **the even Hecke–Maaß waves exist, with no hypothesis** (join 579, `RH.WaveSystem.Bump.even_waves`): as the smoothing bump shrinks it tends to the identity
 (`approx_identity`), so some shrunk bump does not kill a nonzero even cusp form (`selbergEven_bump`), and the eigenwave chain, rebuilt for any bump
 (`exists_evenWaveB`), turns that form into a wave. `SelbergEven` itself fixes one bump, whose Selberg transform could vanish at every even eigenvalue. Also open: the symmetric square on the
