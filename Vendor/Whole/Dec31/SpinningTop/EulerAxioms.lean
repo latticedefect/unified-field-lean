@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec31.SpinningTop.MotionMeets
+import Vendor.Whole.Dec31.SpinningTop.CircleHandle
 
 /-! The axioms of `EulerFactors.lean` and `RationalSpins.lean` and `MotionMeets.lean`. -/
 
@@ -58,3 +59,6 @@ import Vendor.Whole.Dec31.SpinningTop.MotionMeets
 #print axioms RH.SpinningTop.motion_reaches
 #print axioms RH.SpinningTop.motion_meets_partners
 #print axioms RH.SpinningTop.top_123_motion
+#print axioms RH.SpinningTop.uIn_norm_one
+#print axioms RH.SpinningTop.real_node_circle
+#print axioms RH.SpinningTop.circle_and_handle

@@ -463,3 +463,5 @@ The rational spins of one energy and one angular momentum are one coset of `2E(�
 spinning at `(1, 8, 2)` is one (`top_123`), and its third multiple is a new spin of energy `141`. The flip itself runs on the level `off b = 0` (`flip_on_level`), the level that the primes of `EulerFactors.lean` see.
 These rational states lie on the body's own path. Off the middle level a motion passes through every spin of its energy and angular momentum, or one of its half-turns (`motion_reaches`, `MotionMeets.lean`). So every motion of that body
 started at `(1, 8, 2)` passes through infinitely many rational spins (`top_123_motion`).
+One statement puts the pieces together (`circle_and_handle`, `CircleHandle.lean`). While the body moves, Frobenius is on Ramanujan's circle `|α| = √p`. At a steady spin about a stable axis the node is a circle as well: over `ℝ` its smooth points embed
+in the unit circle of `ℂ` (`real_node_circle`). Only the handle, the middle axis, is a line, `ℝˣ`, along which the flip walks as a boost. At `ℓ ≡ −1 (mod 4N)` Frobenius's sign tells the line from the circles.

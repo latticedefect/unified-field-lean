@@ -16613,6 +16613,7 @@ import Vendor.Whole.Dec31.SpinningTop.EvenNodes
 import Vendor.Whole.Dec31.SpinningTop.EulerFactors
 import Vendor.Whole.Dec31.SpinningTop.RationalSpins
 import Vendor.Whole.Dec31.SpinningTop.MotionMeets
+import Vendor.Whole.Dec31.SpinningTop.CircleHandle
 import Vendor.Whole.Dec31.CurvatureGap.Gap
 import Vendor.Whole.Dec31.CurvatureGap.Loop
 import Vendor.Whole.Dec31.CurvatureGap.Poincare

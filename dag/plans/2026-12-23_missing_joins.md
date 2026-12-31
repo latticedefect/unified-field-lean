@@ -16865,3 +16865,20 @@ Tom, 2026-12-31: "Yes, do that" (prove that the motion itself passes through the
 **What it teaches.** The coset of `2E(ℚ)` lies on the body's own path. The body comes back again and again to rational states, infinitely many, and they are, up to half-turns, the odd multiples of where it started.
 
 **Not here.** At which times these states come, and whether the times have a pattern (they are the elliptic-function images of the points `2nP` under the curve's time `dx/y`, by `moves_evenly`, not proved here).
+## 635. The circle and the handle: Ramanujan's circle for the moving body, a line only at the middle axis, 2026-12-31
+
+Tom, 2026-12-31: "the circle is ramajana and the off the line is the handle racket".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/CircleHandle.lean`, 3 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** `factor_turn` (§629), `racket_units`, `rate_signs`, `node_first`, `node_last`, `frobenius_reads_stability` (§618). From `RH.FreyCollapse`: `freyAB_eq_nodalAt`, `shift`, `toUnitsIn`, `toUnitsIn_injective`, `uIn`, `cayley`.
+
+**The statement** (`circle_and_handle`, whole `0 < a < b < c`, `w ≠ 0`):
+- A moving top, at every odd prime of no level, has the Euler factor `(1 − αX)(1 − ᾱX)` with `|α| = √p`. This is Ramanujan's circle.
+- Over `ℝ` the smooth points of the middle axis's node are `ℝˣ`, a line of boosts.
+- Over `ℝ` the smooth points of each stable axis's node embed, as a group, in the unit circle of `ℂ`. **`real_node_circle`**: the Cayley map `t ↦ (t − s)/(t + s)` with `s = i√(−C)`, `C < 0`, takes every point to norm `1` (`uIn_norm_one`: `t − s` is the conjugate of `t + s`).
+- At every prime `ℓ ≡ −1 (mod 4N)`, Frobenius's sign is `+1` at the line and `−1` at the two circles.
+
+**What it teaches.** The racket has three circles and one line. The moving body and the two stable axes rotate: a wobble comes back. The handle boosts: it does not come back, and that is the flip.
+
+**Not here.** Frobenius's circle at the stable nodes over `𝔽_ℓ` as the norm-one torus is `RH.FreyCollapse.freyAB_nonsplit_torus`, not restated here.
