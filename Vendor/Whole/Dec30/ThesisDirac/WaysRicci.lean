@@ -5,13 +5,15 @@ import Vendor.Whole.Dec30.ThesisDirac.FreeWays
 
 Twenty-eighth file of the folder. What the number of `FreeWays.lean` measures.
 
-* **`wayCurv_is_ricci`**: take any metric `1 + h` with `h` a quadratic field, and put on every way the integral of `h` along it. The curvature of the way `v` is then `Ric(v, v) − ⅓ R g(v, v)`, with the Ricci tensor and the scalar curvature of the linear theory, exactly, for each of the 24 ways. For any smooth field that is the leading order of long waves, since constant and linear fields come from moving the cells.
+* **`wayCurv_is_ricci`**: take a metric `1 + h` with `h` a quadratic field, and put on every way the integral of `h` along it. The curvature of the way `v` from the site 0 is then `Ric(v, v) − ⅓ R g(v, v)`, with the Ricci tensor and the scalar curvature of the linear theory, exactly, for each of the 24 ways. `WaysTree.lean` has it for the Ricci tensor of the tree.
 * `ricTwo`, `scalOne`: the two as they take the field `h_ab = y_c y_d`; `ricTwo_trace`.
+* **`wayCurv_eq`**: the rule written out over the 8 ways side by side with `v`. **`wayCurv_back`**: a way and its reverse have one curvature. **`rule_symm`**: what the way `w` gives to the curvature of `v` is what `v` gives to that of `w`, so the curvatures are the slope of one quadratic action, `½ Σ ψ(v) K(v)`.
 
-**What it teaches.** The ways between the cells have Ricci's curvature in them, not as a limit one has to take but as one sum over 29 ways. The part `⅓ R` is the same on all ways of a site, and where every site has its own number (`WaysEinstein.lean`) it falls into that.
+**What it teaches.** One sum over 29 ways has Ricci's curvature in it, and no limit is needed to see it on quadratic fields. Constant and linear fields are moves of the sites (`even_is_move`, `slope_is_move` in `Protected.lean`), so for every smooth field the curvature of long waves is Ricci's to leading order (by hand). That needs the integral along the way: with the value at its middle the second order comes out wrong by some percent (computed).
 
 **Triviality check.** One identity of tensors of the fourth order, decided for each of the 12 pairs of ways with its eight neighbours written out (`moment_0` to `moment_11`).
-**Not this curvature:** the step of the tree has Ollivier's, with the number of hops as the distance. That one is zero for weights that are the same everywhere (`flat_no_answer`), but on a slope it answers in the first order and is not free of the coordinates (computed). With lengths that follow the metric Ollivier's curvature is Ricci's in smooth spaces, for short distances (Ollivier, 2009; not in Lean).
+**The rule is a choice.** On its 29 ways it is, up to a factor, the only one that is blind to the moves (computed: 29 numbers, 28 conditions). On the ways among the 25 sites of a whole star there are others, one of them with exactly `Ric(v, v)` (computed). Why `⅓` is Einstein's: `third_is_einstein` in `WaysEinstein.lean`.
+**Not this curvature:** the step of the tree has Ollivier's, with the number of hops as the distance. That one is zero for weights that are the same everywhere (`flat_no_answer`), but on a slope it answers in the first order and is not free of the coordinates (computed). With lengths that follow the metric Ollivier's curvature is Ricci's in smooth spaces of dimension `N`, times `ε²/(2(N+2))` for steps of length `ε` (Ollivier 2009; not in Lean).
 -/
 
 set_option autoImplicit false
@@ -142,9 +144,9 @@ theorem corners_gram : corners = (ways ×ˢ ways).filter fun p => gram p.1 p.2 =
 theorem gram_comm (v w : Fin 4 → ℤ) : gram v w = gram w v := Finset.sum_congr rfl fun i _ => mul_comm _ _
 
 /-- The sums of `wayCurv`, over the ways side by side with `v`. -/
-theorem rim_sum {v : Fin 4 → ℤ} (hv : v ∈ ways) (G : (Fin 4 → ℤ) → (Fin 4 → ℤ) → ℤ) : ∑ p ∈ corners, rim v p * G p.1 p.2 = (∑ p ∈ side v, ∑ q ∈ side v, if gram p q = 1 then G p q else 0) - 2 * ∑ p ∈ side v, G p v := by
-  have a : ∀ p ∈ ways, ∑ q ∈ ways, (if gram p q = 1 then rim v (p, q) * G p q else 0) = (if gram v p = 1 then ∑ q ∈ side v, (if gram p q = 1 then G p q else 0) else 0) - (if gram v p = 1 then 2 * G p v else 0) := fun p _ => by
-    have s : ∀ q ∈ ways, (if gram p q = 1 then rim v (p, q) * G p q else 0) = (if gram v p = 1 then (if gram v q = 1 then (if gram p q = 1 then G p q else 0) else 0) else 0) - (if q = v then (if gram p q = 1 then 2 * G p q else 0) else 0) := fun q _ => by
+theorem rim_sum {A : Type*} [CommRing A] {v : Fin 4 → ℤ} (hv : v ∈ ways) (G : (Fin 4 → ℤ) → (Fin 4 → ℤ) → A) : ∑ p ∈ corners, (rim v p : A) * G p.1 p.2 = (∑ p ∈ side v, ∑ q ∈ side v, if gram p q = 1 then G p q else 0) - 2 * ∑ p ∈ side v, G p v := by
+  have a : ∀ p ∈ ways, ∑ q ∈ ways, (if gram p q = 1 then (rim v (p, q) : A) * G p q else 0) = (if gram v p = 1 then ∑ q ∈ side v, (if gram p q = 1 then G p q else 0) else 0) - (if gram v p = 1 then 2 * G p v else 0) := fun p _ => by
+    have s : ∀ q ∈ ways, (if gram p q = 1 then (rim v (p, q) : A) * G p q else 0) = (if gram v p = 1 then (if gram v q = 1 then (if gram p q = 1 then G p q else 0) else 0) else 0) - (if q = v then (if gram p q = 1 then 2 * G p q else 0) else 0) := fun q _ => by
       simp only [rim]; split_ifs <;> simp_all <;> ring
     rw [Finset.sum_congr rfl s, Finset.sum_sub_distrib, Finset.sum_ite_eq' ways v, if_pos hv, gram_comm p v]
     congr 1
@@ -153,12 +155,42 @@ theorem rim_sum {v : Fin 4 → ℤ} (hv : v ∈ ways) (G : (Fin 4 → ℤ) → (
     · simp
   rw [corners_gram, Finset.sum_filter, Finset.sum_product, Finset.sum_congr rfl a, Finset.sum_sub_distrib, ← Finset.sum_filter, ← Finset.sum_filter, Finset.mul_sum]; rfl
 
-theorem spoke_sum {v : Fin 4 → ℤ} (hv : v ∈ ways) (G : (Fin 4 → ℤ) → ℤ) : ∑ w ∈ ways, spoke v w * G w = 8 * G v - 2 * ∑ w ∈ side v, G w := by
-  have s : ∀ w ∈ ways, spoke v w * G w = (if w = v then 8 * G w else 0) - (if gram v w = 1 then 2 * G w else 0) := fun w _ => by simp only [spoke]; split_ifs <;> ring
+theorem spoke_sum {A : Type*} [CommRing A] {v : Fin 4 → ℤ} (hv : v ∈ ways) (G : (Fin 4 → ℤ) → A) : ∑ w ∈ ways, (spoke v w : A) * G w = 8 * G v - 2 * ∑ w ∈ side v, G w := by
+  have s : ∀ w ∈ ways, (spoke v w : A) * G w = (if w = v then 8 * G w else 0) - (if gram v w = 1 then 2 * G w else 0) := fun w _ => by simp only [spoke]; split_ifs <;> push_cast <;> ring
   rw [Finset.sum_congr rfl s, Finset.sum_sub_distrib, Finset.sum_ite_eq' ways v, if_pos hv, ← Finset.sum_filter, Finset.mul_sum]; rfl
 
+/-- **The curvature of a way, written out**: twice the way, less half of the 16 ways that make a triangle with it, plus half of the 12 opposite to it in a tetrahedron, each of which is met twice in the last sum. -/
+theorem wayCurv_eq (ψ : (Fin 4 → ℤ) → (Fin 4 → ℤ) → ℝ) (x : Fin 4 → ℤ) {v : Fin 4 → ℤ} (hv : v ∈ ways) :
+    wayCurv ψ x v = 2 * ψ x v - 1 / 2 * ∑ w ∈ side v, (ψ x w + ψ (x + w) (v - w)) + 1 / 4 * ∑ p ∈ side v, ∑ q ∈ side v, if gram p q = 1 then ψ (x + p) (q - p) else 0 := by
+  rw [wayCurv, spoke_sum hv, rim_sum hv fun p q => ψ (x + p) (q - p), Finset.sum_add_distrib]; ring
+
+theorem side_turned : ∀ v ∈ ways, side (-v) = (side v).image fun w => w - v := by decide +kernel
+
+theorem side_gram : ∀ v ∈ ways, ∀ p ∈ side v, ∀ q ∈ side v, gram (p - v) (q - v) = gram p q := by decide +kernel
+
+/-- **A way has the same curvature from both ends.** -/
+theorem wayCurv_back {ψ : (Fin 4 → ℤ) → (Fin 4 → ℤ) → ℝ} (hψ : ∀ x v, ψ (x + v) (-v) = ψ x v) (x : Fin 4 → ℤ) {v : Fin 4 → ℤ} (hv : v ∈ ways) : wayCurv ψ (x + v) (-v) = wayCurv ψ x v := by
+  have i : ∀ f : (Fin 4 → ℤ) → ℝ, ∑ w ∈ (side v).image (fun w => w - v), f w = ∑ w ∈ side v, f (w - v) := fun f => Finset.sum_image fun a _ b _ h => sub_left_injective h
+  rw [wayCurv_eq ψ (x + v) (ways_neg v hv), wayCurv_eq ψ x hv, side_turned v hv, i, i, hψ]
+  congr 1
+  · congr 2; refine Finset.sum_congr rfl fun w _ => ?_
+    have a := hψ (x + w) (v - w)
+    rw [show x + w + (v - w) = x + v by abel, neg_sub] at a
+    have b := hψ x w
+    rw [show x + v + (w - v) = x + w by abel, show -v - (w - v) = -w by abel, a, b, add_comm]
+  · congr 1; refine Finset.sum_congr rfl fun p hp => ?_
+    rw [i]; refine Finset.sum_congr rfl fun q hq => ?_
+    rw [side_gram v hv p hp q hq, show x + v + (p - v) = x + p by abel, show q - v - (p - v) = q - p by abel]
+
+/-- **The rule is the same from either side**: if one way counts in the curvature of another, the other counts in its own with the same weight. So the curvature is the slope of one quadratic action, half the sum over all ways of the number times its curvature. -/
+theorem rule_symm : (∀ v ∈ ways, ∀ w ∈ ways, spoke v w = spoke w v) ∧ ∀ v ∈ ways, ∀ p ∈ corners, rim v p ≠ 0 → (-p.1, v - p.1) ∈ corners ∧ rim (p.2 - p.1) (-p.1, v - p.1) = rim v p := by
+  constructor <;> decide +kernel
+
 theorem way_moment : ∀ v ∈ ways, ∀ a b c d, ∑ w ∈ ways, spoke v w * (4 * (w a * w b * (w c * w d))) + ∑ p ∈ corners, rim v p * piece p.1 p.2 a b c d = 24 * ricTwo v a b c d - 32 * scalOne a b c d := fun v hv a b c d => by
-  rw [← ricOf_all v hv, ricOf, spoke_sum hv, rim_sum hv fun p q => piece p q a b c d, ← Finset.mul_sum]; ring
+  have h1 := spoke_sum (A := ℤ) hv fun w => 4 * (w a * w b * (w c * w d))
+  have h2 := rim_sum (A := ℤ) hv fun p q => piece p q a b c d
+  simp only [Int.cast_id] at h1 h2
+  rw [← ricOf_all v hv, ricOf, h1, h2, ← Finset.mul_sum]; ring
 
 theorem ricTwo_trace (a b c d : Fin 4) : ∑ μ, ricTwo (Pi.single μ 1) a b c d = 2 * scalOne a b c d := by revert a b c d; decide +kernel
 

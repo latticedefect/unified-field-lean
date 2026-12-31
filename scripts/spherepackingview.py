@@ -73,6 +73,10 @@ CITED = [
     ('Dec30/KissingSlope/SlopeArithmetic', ['e8_slope_zeta', 'e8_kissing_zeta', 'leech_kissing_zeta', 'leech_slope_zeta', 'leech_slope_zeta_u',
                                             'rungTemp_twentyfour_sigma']),
     ('Dec14/ZetaLadder/ZetaLadder', ['two_forty', 'leech_two_ladder']),
+    ('Dec30/KissingSlope/FlipDilation', ['flip_unbiased', 'definite_unbiased_from_flip', 'fourier_dil', 'lattice_sum_flip', 'dilation_unbiased', 'S_fixes_I']),
+    ('Dec30/MeasurementFrobenius/GoldenBell', ['Z_anticomm_X']),
+    ('Dec30/MeasurementFrobenius/Uncertainty', ['definite_unbiased']),
+    ('Dec30/MeasurementFrobenius/HeckeGalois', ['T4_eq_conj', 'golden_resonance']),
     ('Dec30/KissingSlope/E8Slope', ['fourier_g_e8_zero', 'e8_euler', 'gRadial_slope', 'euler_g_contact', 'kissing_slope_eight',
                                     'aRadial8_slope_value', 'bRadial8_slope_value']),
     (SP + 'Dim24/MagicFunction/A/Zeros/DoubleZeros', ['aRadial_hasDerivAt_zero_of_two_lt']),
@@ -292,6 +296,15 @@ BODY = N.STORY + r'''
   <p><b>The 691.</b> Leech’s kissing number is the Eisenstein constant times the gap between two T₂ eigenvalues at 2, that of the Eisenstein vector, σ₁₁(2) = 2049, and that of Δ, τ(2) = −24: r(2) = (2/ζ(−11)) · (σ₁₁(2) − τ(2)) ({{leech_kissing_zeta}}, from the theta series of Leech). The eigenvalue 2049 is also the numerator of the rung-24 temperature, 32 · T(24) = σ₁₁(2) ({{rungTemp_twentyfour_sigma}}; a match of numbers), and τ(2) = −24 is also read off the magic function ({{tau_two_from_magic}}). The gap is 2073 = 3 · 691 ({{leech_two_ladder}}), which is Ramanujan’s congruence τ(n) ≡ σ₁₁(n) mod 691 at n = 2, and it is why the Leech slope quotient is the unit fraction −ζ(−11)/1382 = −1/65520 ({{leech_slope_zeta_u}}; {{leech_slope_zeta}} writes f′(2) in this form). The same 691 is the gap of Kneser’s walk on the two lattices of rank 16, 691 · t(p) ({{massGap_691}}). The magic function’s slope at the kissing radius, the Hecke gap of weight 12 and the temperature of the rung-24 hole are one number seen three ways.</p>
   <p><b>The throat.</b> The tree’s throat is the lattice sum of the Gaussian under the dilation flow, and over the genus of rank 24 it is least exactly at Leech, the optimal packing ({{throat_minimal_iff_optimal}}, {{leech_throat_cold_iff}}). Zero dilation charge is the throat’s equilibrium: on a self-dual lattice the flowed sum is stationary at unit scale, and the identity behind it is the d/4 law ({{quarter_law}}). The stationarity of the throat itself is stated in the header of the Lean file, not as a separate theorem.</p>
   <p class="not"><b>Readings.</b> Flux budget, the hole’s mass as an equipartition energy, the hole’s temperature as a Hecke eigenvalue: the identities are the theorems cited, and the physical words are readings, as in the section on readings below.</p>
+</section>
+
+<section class="story" id="flip">
+  <h2>The flip and the dilation: the modular curve and the qubits</h2>
+  <p>The Fourier transform is a flip, and it reverses the dilation: 𝓕D = −D𝓕 for D = x·∇ + d/2 ({{fourier_dil}}). The golden qubit of B₂(167) has the same algebra. Its Z is the outcome of the Frobenius flip at 167, and its X, the Galois swap 1/φ ↔ −φ, anticommutes with Z ({{Z_anticomm_X}}).</p>
+  <p><b>One lemma.</b> A functional invariant under a flip sees nothing of what the flip reverses, on a state the flip fixes ({{flip_unbiased}}). For the qubit the functional is ψ · w, and the lemma is “definite in Z, unbiased in X” ({{definite_unbiased_from_flip}}, with fewer hypotheses than {{definite_unbiased}}). For the packing the functional is the lattice sum, which Poisson summation makes invariant under the Fourier flip on a self-dual lattice ({{lattice_sum_flip}}), and the lemma is zero dilation charge ({{dilation_unbiased}}). So the d/4 law and the kissing law are the qubit’s uncertainty statement for the Fourier flip: the part of a function that the flip fixes, the Gaussian or f + 𝓕f, carries no net dilation on the lattice.</p>
+  <p><b>The modular curve.</b> On a theta series the dilation x ↦ eᵗx is the flow up the imaginary axis, τ = iβ ↦ ie<sup>2t</sup>β, and the Fourier flip acts as S: τ ↦ −1/τ, with the weight factor of the crossing law Ẑ(1/β) = β<sup>d/2</sup>Ẑ(β) ({{twinZ_e8_crossing}}, {{twinZ_leech_crossing}}). The self-dual scale β = 1 is τ = i, the fixed point of S ({{S_fixes_I}}), the elliptic point of order two of the modular curve. Every identity on this page is taken at that point.</p>
+  <p><b>Growth.</b> The qubit grows by the Hecke tower at 2. Its powers T<sub>2ᵏ</sub> carry one angle through every dimension k + 1 ({{golden_resonance}}), and one step up is the Galois swap, T₄ = X T₂ X ({{T4_eq_conj}}). On modular forms T₂ contains the dilation τ ↦ 2τ, the lattice scaled by √2, and Leech’s kissing number is the gap between the T₂ eigenvalues of the Eisenstein vector and of Δ, times 2/ζ(−11) ({{leech_kissing_zeta}}). <i>Reading:</i> the qubit’s tower is the packing’s dilation flow taken in steps of √2, each step conjugated by the flip, and the kissing number measures how differently the two T₂ states grow.</p>
+  <p class="not"><b>What is proved.</b> The lemma, its two instances, 𝓕D = −D𝓕, the flip invariance of the lattice sum and S · i = i are theorems. That the qubit’s Hecke tower is the packing’s dilation flow in steps of √2 is a reading: T₂ contains τ ↦ 2τ, but the tree’s qubit tower acts on the Brandt module at 167, not on theta series of rank 24.</p>
 </section>
 
 <section class="story" id="rung">
@@ -526,7 +539,7 @@ def main():
     need('Vendor/Whole/Dec23/CubeGlue/Tetracode.lean', 'slot 0 v = 2 * (v 0 + v 1 + v 2) ∧ slot 1 v = 2 * (v 3 + v 4 + v 5)\n    ∧ slot 2 v = 2 * (v 0 + v 1 + v 2 + v 3 + v 4 + v 5) ∧ slot 3 v = 2 * (v 0 + v 1 + v 2) + (v 3 + v 4 + v 5)', 'carrier := {w | w 2 = w 0 + w 1 ∧ w 3 = w 0 + 2 * w 1}')
     N.build('spherepacking', 'Sphere packing: the proof in the tree and its joins', CITED, BODY, SCRIPT.replace('__DATA__', json.dumps(data(), separators=(',', ':'))),
             [('point', 'The point'), ('port', 'The proof'), ('dim8', 'Dimension 8'), ('dim24', 'Dimension 24'), ('sharp', '196560'), ('bs', 'Bannai–Sloane'), ('lattice', 'Lattices'), ('niemeier', 'Niemeier'),
-             ('ranks', 'Ranks 8, 16, 32'), ('temp', 'A temperature'), ('every', 'Every lattice'), ('dilation', 'Dilation'), ('joins', 'Flux and holes'), ('rung', 'Rung 8'), ('designs', 'Designs'), ('delta', 'Δ² and Lehmer'), ('readings', 'Readings'), ('open-s', 'What is proved')], {})
+             ('ranks', 'Ranks 8, 16, 32'), ('temp', 'A temperature'), ('every', 'Every lattice'), ('dilation', 'Dilation'), ('joins', 'Flux and holes'), ('flip', 'Flip and qubits'), ('rung', 'Rung 8'), ('designs', 'Designs'), ('delta', 'Δ² and Lehmer'), ('readings', 'Readings'), ('open-s', 'What is proved')], {})
 
 
 if __name__ == '__main__':

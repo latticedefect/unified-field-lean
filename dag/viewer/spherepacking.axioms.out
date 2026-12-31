@@ -92,6 +92,7 @@
 -- module Vendor/Whole/Dec30/KissingSlope/DilationCharge.lean 10b6dc9730811f66
 -- module Vendor/Whole/Dec30/KissingSlope/E8Slope.lean c9d2a8870a618db2
 -- module Vendor/Whole/Dec30/KissingSlope/EulerPoisson.lean e010dbcc93f0371f
+-- module Vendor/Whole/Dec30/KissingSlope/FlipDilation.lean a29385f2fb9b1e2c
 -- module Vendor/Whole/Dec30/KissingSlope/KissingLaw.lean 1632c047782b2274
 -- module Vendor/Whole/Dec30/KissingSlope/Leech.lean 2f99710452acc7fd
 -- module Vendor/Whole/Dec30/KissingSlope/LeechShells.lean 5687a327609babbf
@@ -102,6 +103,9 @@
 -- module Vendor/Whole/Dec30/LeechDesigns/Lehmer.lean 048a1ab62f162d9b
 -- module Vendor/Whole/Dec30/LeechDesigns/MinShell.lean fcba3e2eabafcf2e
 -- module Vendor/Whole/Dec30/LeechDesigns/Venkov.lean 5fbea3170a28acb4
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/GoldenBell.lean 0a29b0b718237545
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/HeckeGalois.lean 3a124d6c6571243c
+-- module Vendor/Whole/Dec30/MeasurementFrobenius/Uncertainty.lean d6a7bd462f1f7a80
 -- module Vendor/Whole/Nov16/HawkingPage.lean 68e439566ce05860
 -- module Vendor/Whole/Nov17/LeechLock.lean c1c7fd552e3f752f
 -- module Vendor/Whole/Nov22/HeckeTouch/LatticeStates.lean 0bcfd28b6cd08b60
@@ -225,6 +229,16 @@
 'RH.KissingSlope.rungTemp_twentyfour_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ZetaLadder.two_forty' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ZetaLadder.leech_two_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.flip_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.definite_unbiased_from_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.fourier_dil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.lattice_sum_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.dilation_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KissingSlope.S_fixes_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.Z_anticomm_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.definite_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.T4_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeasurementFrobenius.golden_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.fourier_g_e8_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.e8_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KissingSlope.gRadial_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -374,4 +388,4 @@
 'RH.PlaneJoins.spin_vertex_myersPerry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ColourStack.hole_is_four_crystals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ColourStack.leech_sees_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 6602 MB, largest Lean process 8460 MB, 106 s compiling, done
+memguard: lowest available 6640 MB, largest Lean process 9405 MB, 130 s compiling, done

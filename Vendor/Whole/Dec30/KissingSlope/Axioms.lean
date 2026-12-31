@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec30.KissingSlope.SlopeArithmetic
+import Vendor.Whole.Dec30.KissingSlope.FlipDilation
 
 /-! `#print axioms` for every theorem of `Vendor/Whole/Dec30/KissingSlope/` and the main statements of the four
 ported files (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
@@ -141,6 +142,12 @@ ported files (expected: `propext`, `Classical.choice`, `Quot.sound`). -/
 #print axioms RH.KissingSlope.leech_slope_zeta
 #print axioms RH.KissingSlope.leech_slope_zeta_u
 #print axioms RH.KissingSlope.rungTemp_twentyfour_sigma
+#print axioms RH.KissingSlope.flip_unbiased
+#print axioms RH.KissingSlope.definite_unbiased_from_flip
+#print axioms RH.KissingSlope.fourier_dil
+#print axioms RH.KissingSlope.lattice_sum_flip
+#print axioms RH.KissingSlope.dilation_unbiased
+#print axioms RH.KissingSlope.S_fixes_I
 #print axioms SPPort.SpherePacking.Dim24.ZerosAux.a_zero_of_norm_sq_eq_two_mul
 #print axioms SPPort.SpherePacking.Dim24.ZerosAux.aRadial_hasDerivAt_zero_of_two_lt
 #print axioms SPPort.SpherePacking.Dim24.b_zero_of_norm_sq_eq_two_mul

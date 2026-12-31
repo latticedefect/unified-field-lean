@@ -17,6 +17,7 @@ import Vendor.Whole.Dec30.TwinPrime.Anderson
 import Vendor.Whole.Dec30.TwinPrime.SelbergCubic
 import Vendor.Whole.Dec30.TwinPrime.SelbergNodes
 import Vendor.Whole.Dec30.TwinPrime.QuarticOctic
+import Vendor.Whole.Dec30.TwinPrime.QuarticTwinFrey
 
 /-! The axioms of `RH.TwinPrime`. -/
 
@@ -208,6 +209,32 @@ import Vendor.Whole.Dec30.TwinPrime.QuarticOctic
 #print axioms RH.TwinPrime.QuarticOctic.chi4_part
 #print axioms RH.TwinPrime.QuarticOctic.chi4_part_five
 #print axioms RH.TwinPrime.QuarticOctic.degreeFour_exact
+#print axioms RH.TwinPrime.TwinFrey.tf_symm
+#print axioms RH.TwinPrime.TwinFrey.tf_two
+#print axioms RH.TwinPrime.TwinFrey.U2_split
+#print axioms RH.TwinPrime.TwinFrey.T000_eq
+#print axioms RH.TwinPrime.TwinFrey.sum_NN
+#print axioms RH.TwinPrime.TwinFrey.T110_eq
+#print axioms RH.TwinPrime.TwinFrey.U2_twinFrey
+#print axioms RH.TwinPrime.TwinFrey.Zq_eq
+#print axioms RH.TwinPrime.TwinFrey.T011_Omega
+#print axioms RH.TwinPrime.TwinFrey.Omegaq_main
+#print axioms RH.TwinPrime.TwinFrey.main_cayq
+#print axioms RH.TwinPrime.TwinFrey.Mq2_eq
+#print axioms RH.TwinPrime.TwinFrey.T011_eq
+#print axioms RH.TwinPrime.TwinFrey.U2_moment
+#print axioms RH.TwinPrime.TwinFrey.jac_pair
+#print axioms RH.TwinPrime.TwinFrey.jac_inv_rel
+#print axioms RH.TwinPrime.TwinFrey.Aoct_inv
+#print axioms RH.TwinPrime.TwinFrey.sum_genus2
+#print axioms RH.TwinPrime.TwinFrey.sum_Gr
+#print axioms RH.TwinPrime.TwinFrey.inv_Gr
+#print axioms RH.TwinPrime.TwinFrey.sum_mobius
+#print axioms RH.TwinPrime.TwinFrey.mobius_point
+#print axioms RH.TwinPrime.TwinFrey.genus2_elliptic
+#print axioms RH.TwinPrime.TwinFrey.tf_theta_sq
+#print axioms RH.TwinPrime.TwinFrey.X_twinFrey
+#print axioms RH.TwinPrime.TwinFrey.degreeFour_twinFrey
 #print axioms RH.TwinPrime.jacobsthal_shift
 #print axioms RH.TwinPrime.polyMoebius_quad
 #print axioms RH.TwinPrime.chowla_quadratic

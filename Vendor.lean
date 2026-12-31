@@ -16181,6 +16181,7 @@ import Vendor.Whole.Dec30.TwinPrime.Anderson
 import Vendor.Whole.Dec30.TwinPrime.SelbergCubic
 import Vendor.Whole.Dec30.TwinPrime.SelbergNodes
 import Vendor.Whole.Dec30.TwinPrime.QuarticOctic
+import Vendor.Whole.Dec30.TwinPrime.QuarticTwinFrey
 import Vendor.Whole.Dec30.TwinPrime.Axioms
 import Vendor.Whole.Dec30.TwinLink.TwinSquare
 import Vendor.Whole.Dec30.TwinLink.TwinTilt
@@ -16444,5 +16445,8 @@ import Vendor.Whole.Dec30.FiveProved.TwistAction2D
 import Vendor.Whole.Dec30.FiveProved.FibreGinibre
 import Vendor.Whole.Dec30.FiveProved.CentreHeat
 import Vendor.Whole.Dec30.FiveProved.CentreHeatAxioms
+import Vendor.Whole.Dec30.LightTravel.LightTravel
+import Vendor.Whole.Dec30.LightTravel.Far
+import Vendor.Whole.Dec30.LightTravel.Axioms
 import Vendor.Whole.Dec30.FiveProved.TwistCost
 import Vendor.Whole.Dec30.FiveProved.TwistCostAxioms

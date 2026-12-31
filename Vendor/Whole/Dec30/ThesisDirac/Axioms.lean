@@ -6,6 +6,9 @@ import Vendor.Whole.Dec30.ThesisDirac.SpaceField
 import Vendor.Whole.Dec30.ThesisDirac.WhatPulls
 import Vendor.Whole.Dec30.ThesisDirac.WaysRicci
 import Vendor.Whole.Dec30.ThesisDirac.WaysEinstein
+import Vendor.Whole.Dec30.ThesisDirac.FreeWays
+import Vendor.Whole.Dec30.ThesisDirac.WaysTree
+import Vendor.Whole.Dec30.ThesisDirac.Protected
 
 #print axioms RH.ThesisDirac.ofC_mul
 #print axioms RH.ThesisDirac.ofC_one
@@ -720,3 +723,31 @@ import Vendor.Whole.Dec30.ThesisDirac.WaysEinstein
 #print axioms RH.ThesisDirac.number_moves
 #print axioms RH.ThesisDirac.ways_give_einstein
 #print axioms RH.ThesisDirac.one_number_too_much
+#print axioms RH.ThesisDirac.wayCurv_eq
+#print axioms RH.ThesisDirac.side_turned
+#print axioms RH.ThesisDirac.side_gram
+#print axioms RH.ThesisDirac.wayCurv_back
+#print axioms RH.ThesisDirac.rule_symm
+#print axioms RH.ThesisDirac.road_is_integral
+#print axioms RH.ThesisDirac.bent_second
+#print axioms RH.ThesisDirac.linRicci_bent
+#print axioms RH.ThesisDirac.wayCurv_is_linRicci
+#print axioms RH.ThesisDirac.even_is_move
+#print axioms RH.ThesisDirac.slope_is_move
+#print axioms RH.ThesisDirac.turns_stay
+#print axioms RH.ThesisDirac.no_pull_back
+#print axioms RH.ThesisDirac.no_mass
+#print axioms RH.ThesisDirac.long_waves_free
+#print axioms RH.ThesisDirac.wayCurv_long_waves
+#print axioms RH.ThesisDirac.even_is_turn
+#print axioms RH.ThesisDirac.light_no_mass
+#print axioms RH.ThesisDirac.one_site_number
+#print axioms RH.ThesisDirac.load_kept
+#print axioms RH.ThesisDirac.quad_sum
+#print axioms RH.ThesisDirac.quad_pair
+#print axioms RH.ThesisDirac.third_is_einstein
+#print axioms RH.ThesisDirac.load_by_length
+#print axioms RH.ThesisDirac.way_by_way
+#print axioms RH.ThesisDirac.ways_weak_einstein
+#print axioms RH.ThesisDirac.light_twice
+#print axioms RH.ThesisDirac.einstein_iff

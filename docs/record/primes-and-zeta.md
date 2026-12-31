@@ -396,6 +396,19 @@ Anderson's argument with the node pair `±√ν` gives `Ψ = J · Sel₂` (`Psi_
 general-`ν` form of the `q ≡ 3 mod 4` count, which is written in Lean for `ν = −1`. Computed, not Lean: `U₂ = −2 Re π² + 2 a_q(8.4.a.a)`,
 so `16 N₂(q, 4) = q[(q + 1)²(q − 3) + 2q + 2 + 2 a_q(8.4.a.a) + X + X̄]`.
 
+**The degree-4 count lives on the twin Frey family** (`RH.TwinPrime.TwinFrey`, `QuarticTwinFrey.lean`). With `E_n : y² = x(x − n)(x + 2)`,
+the curves of join 542, `tf(n) = Σ_x χ(x(x − n)(x + 2)) = −a(E_n)` and `Mall = Σ_n χ(2n) tf(n)²`. Proved: the fibre at `n = 2` has
+`a(E_2) = π + π̄` (`tf_two`); the fibre at `θ = −1 − √2` has `a(E_θ)² − 2q = A` (`tf_theta_sq`, through the genus-2 curve `y² = x − x⁵`, whose
+involution `x ↦ (1 − x)/(1 + x)` has the elliptic quotients `E_θ` and `E_{−2−θ}`); `U₂ = −2 Mall − 2q − π² − π̄²` (`U2_moment`: the κ-split,
+`T₀₀₀ = 0`, `T₁₁₀ = Mall + q`, and the `₃F₂(1)` evaluation `T₀₁₁ = −π² − π̄²`); and `X + X̄ = (4q − a(E_θ)²) a(E_2)` (`X_twinFrey`). So, given
+`DegreeFourCount` (`degreeFour_twinFrey`), `16 N₂(q, 4)/q = (q + 1)²(q − 3) + 2 − 2 Mall + (4q − a(E_θ)²) a(E_2)` for `q ≡ 1 mod 8`, and the same
+without the last term for `q ≡ 5 mod 8`: every error term is a trace of the twin Frey family, and no modular form is named. Exact against
+direct counts at `q = 5, 13, 17, 29, 37, 41`. Computed, not Lean: `Mall = −(q + a_q(8.4.a.a))` and
+`Mall = Σ_{a,b,c} χ(a(1 − a) b(1 − b) c(1 − c)(1 − abc))`, Ahlgren–Ono's `₄F₃` (`q = 5 … 41`, 6 primes; the second also by hand). The fibres `n = 2, −1, −4` and `n = −1 ± √2` are the `{2}`-unit solutions of `n + 2 = m`, Frey curves with good
+reduction outside 2; `y² = x³ − x` (`n = −1`, `1 + 1 = 2`) is Darmon–Merel's obstruction curve for `xⁿ + yⁿ = 2zⁿ`. The count is a polynomial
+in `q` exactly when these CM fibres are supersingular. The χ₂ part is three points with the arcsine weight `χ(x(1 − x))` and the product
+coupling `χ(1 − abc)`; the χ₄ part is the same three points with the Vandermonde coupling `χ̄₄(Δ)`, the Selberg sum.
+
 **The parity input** (join 527, `RH.TwinPrime`, `ParityInput.lean`). Over `𝔽_q[t]`, `q` odd, `μ(X² + bX + c) = χ(b² − 4c)` (`polyMoebius_quad`) and
 Jacobsthal's sum is `−1` at every nonzero shift (`jacobsthal_shift`), so for every `h ≠ 0` the `q²` monic quadratics have `Σ μ(f) μ(f + h) = −q`
 (`chowla_quadratic`): two-point Chowla in degree 2, the parity correlation `−1/q`. Over `ℤ`, for squarefree `N` and `d ∣ N`, `μ(N/d) = μ(N) μ(d)`

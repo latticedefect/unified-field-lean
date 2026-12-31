@@ -11,7 +11,7 @@ Twenty-fifth file of the folder. The weights of `OpenWays.lean` under the action
 * **`matter_and_light`**: weights that grow with the load of a body at rest change `1/E₀₀`, the pull on matter of small mass, by `M − q` and `E₁₁/E₀₀`, the speed of a wave without mass, by `2M/3`, where `q` is what is taken off all ways alike: `2/3` of the pull with one law for all of space, `4/3` with one law at every site (`einstein_factor`, `mean_load`). Einstein's theory, and what is measured at the sun, has `2`.
 * **`cost_positive`**, **`light_share`**: a cost of a symmetric tensor that sets no direction apart is `2 h·h − c (tr h)²`, positive exactly for `c < 1/2`, and then light has less than `4/3` of the pull on matter. Einstein's action has `c = 1`, and exactly twice.
 
-**What it teaches.** The tensor on the ways has the right source and moves all waves, and still it is not Einstein's field, for a reason that has nothing to do with the choice of the cost: no cost that is positive and sets no direction apart can bend light as much as it is bent. The `4/3` is the most, for one law at every site, where the trace has no part. Einstein's own cost is not positive, and is saved by its freedom of coordinates, which this action does not have. So what is missing is not a number but that symmetry.
+**What it teaches.** The tensor on the ways has the right source and moves all waves, and still, with one mass at all sites, it is not Einstein's field, whatever the cost: no cost that is positive and sets no direction apart can then bend light as much as it is bent. The `4/3` is the most, for one law at every site, where the trace has no part. Einstein's own cost is not positive, and is saved by its freedom of coordinates, which this action does not have. `FreeWays.lean` and `WaysEinstein.lean` take it from here: a curvature of the ways that has the freedom, and the mass weighed with the volume of the site, with which light gets its 2.
 **The curvature.** A field that is the same everywhere is only another way to measure flat space, and the curvature has nothing to say to it. In the network inside a site every field is pulled back (`NearSites.lean`, computed). That does not make the field on the ways long-ranged.
 
 **Triviality check.** `ways_step` is `near_equation`, read for the whole of space. `flat_no_answer` is that all weight has to go one way on in the mean, and can do so exactly; for such lattices it is known (Chung and Yau, Ollivier). `matter_and_light` is `coframe_grows` for one tensor.
@@ -19,7 +19,7 @@ Twenty-fifth file of the folder. The weights of `OpenWays.lean` under the action
 **Limits.** `1/E₀₀` is the energy only for a mass small against 1. The electron of this folder has the bare mass 5; for it the weights change how fast the phase turns and not how fast it falls off (`rest_weighed`, `rest_circle`).
 **Computed, not in Lean:** on the slope of a wave the curvature of the ways answers in the first order of the slope, by `−0.67 k` and `−0.33 k` on two of the ways, and with the same sign for the wave and its negative; only at the crest does it go with `k²`. So it is no linear law. Whether a body has a long-ranged field at rest, once the curvature is counted, is open.
 
-What is not here: Einstein's equation; a freedom of coordinates on the ways; the answer of the curvature to a slope as a theorem.
+What is not here: Einstein's equation and the freedom of coordinates (`FreeWays.lean`, `WaysEinstein.lean`); the answer of the curvature to a slope as a theorem.
 -/
 
 set_option autoImplicit false

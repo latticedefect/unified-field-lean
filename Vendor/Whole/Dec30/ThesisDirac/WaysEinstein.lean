@@ -1,27 +1,33 @@
-import Vendor.Whole.Dec30.ThesisDirac.FreeWays
+import Vendor.Whole.Dec30.ThesisDirac.WaysTree
 import Vendor.Whole.Dec24.GravityLaw.Identities.LowDim
 
 /-!
-# Einstein's equation from the rest of the ways, when every site has its own number
+# Einstein's equation on the ways
 
-Twenty-ninth file of the folder. What follows if the curvature on the ways is Ricci's (`WaysRicci.lean`).
+Thirty-first file of the folder. The curvature of the ways (`FreeWays.lean`, `WaysTree.lean`) set equal to their load.
 
-**Where it was.** `near_rest`: under the action a site rests when curvature and load add up on all its roads to one number. The tree has the second Bianchi identity, contracted, for every metric (`RH.GravityLaw.Identities.contracted_bianchi`), and Schur's lemma, the case without matter.
+**Weak fields, on the lattice.**
+* **`load_by_length`**: let the weights follow the lengths (`weights_of_metric`) and let the mass of a site be weighed with its volume. The energy then changes with the length of a way by the load `T(v, v) − ⅓ tr T`.
+* **`way_by_way`**: `Ric(v, v) − ⅓ R g(v, v) = κ (T(v, v) − ⅓ tr T)` on all 24 ways exactly if `Ric − ½ R = κ T`. No number is left free. **`ways_weak_einstein`**: so the curvature of the 24 ways is `κ` times their load exactly if Einstein's weak equation holds for the Ricci tensor of the tree.
+* **`third_is_einstein`**: why `⅓`. Summed over the ways, `Ric(v,v) − 2b R` against a change `h` is `8 h·(Ric − ½ R)`, the change of Einstein and Hilbert's action, for `b = ⅓` only.
+* **`light_twice`**: put Einstein's field of a body on the ways. The energy of matter at rest falls by 1 if its mass is weighed with the volume of the site, and by 3 if it is one mass at all sites; the speed of light falls by 2. So light has twice the pull in the first case, and `2/3` of it in the second.
+* **`load_kept`**: if the curvature is `κ` times a load on every way, the loads of the 24 ways of each site, along their ways, add up to nothing.
 
-* **`ways_give_einstein`**: let `g` be a metric on a connected open part of ℝ⁴, three times differentiable, `T` a symmetric tensor that is kept, `∇·T = 0`. If at every point the 24 ways rest, `Ric(v, v) − κ T(v, v) = l g(v, v)` with a number `l` of the point, then `G + Λ g = κ T` with one constant `Λ`. That is Einstein's equation in full, not for weak fields only.
-* **`one_number_too_much`**: if the number is the same for all of space, the trace of the load cannot change from place to place, and there is no body.
-* **`own_number`**: the same on the lattice: the numbers of the neighbours take up what the loads of a site do not keep.
-* **`momentum_kept`**: with weights that are the same at all sites, what hops between a wave and the same wave moved by `s` is kept at every site, for every `s`.
-* `ricci_of_rest`, `number_moves`: the two steps of the proof.
+**Strong fields, in smooth space.**
+* **`einstein_iff`**, `ways_give_einstein`: let `g` be a metric on a connected open part of ℝ⁴, three times continuously differentiable, `κ ≠ 0`. At every point `Ric(v, v) − κ T(v, v) = l g(v, v)` on the 24 ways, with a number `l` of the point, and `∇·T = 0`: that is so exactly if `G + Λ g = κ T` with one constant `Λ`. `ricci_of_rest`, `number_moves`: the two steps.
+* **`one_number_too_much`**: if `l` is the same for all of space the trace of the load cannot change from place to place.
 
-**What it teaches.** The trace was never the trouble. A site cannot weigh all its ways up at once, since its law is divided by its sum, so it knows Ricci's tensor and the load only up to one number, and that number is its own. The freedom of coordinates then does the rest: by Bianchi's identity the number has to follow the trace of the load, and it follows it just as Einstein has it, `−½`. So light has its factor 2 without being given it, and what is left over is one number for the whole of space, his constant. That is no contradiction to `light_share`: there the cost was a square of the field, and here it is the cost of a curvature.
-**One law for every site and not one for all of space**: what `WaysField.lean` left as a choice is decided.
+**One number for a site.**
+* **`one_site_number`**: if the curvature of every way is `c` times its load and a number of the site it starts from, the numbers of any two neighbours are equal. **`own_number`**: with a number from each of its two ends it is not so, and then they take up what the load does not keep.
+* **`momentum_kept`**: with weights that are the same at all sites, what hops between a wave and a second solution moved by `s` is kept at every site.
 
-**Triviality check.** The two steps are `quad_inj`, that 24 directions are enough for a tensor, and the contracted Bianchi identity of the tree. The argument is known: Einstein's equation without its trace (Einstein 1919, unimodular gravity), and from the heat balance of every horizon (Jacobson 1995), where all directions of light do what the 24 ways do here.
-**Put in:** that the cost of the curvature on a way is `Ric(v, v)`. The lattice has that curvature for weak fields (`wayCurv_is_ricci`); the step of the tree uses another (`WaysRicci.lean`). That the load is `T(v, v)` for a tensor that is kept in the curved metric: on the lattice it is shown for plane waves (`load_is_stress`) and flat weights (`momentum_kept`). The sign and the strength `κ`, as in `WaysField.lean`: the ways grow with the load, which is the sign that draws.
-**The signature** is free in `ways_give_einstein`: the metric need only be symmetric and nowhere degenerate.
+**What it teaches.** The factor 2 of light is not in the cost alone. It needs that a site that is larger weighs more, and with that and a curvature that no move can change there is nothing left to choose but `κ`: the 24 equations of the ways are the 10 of Einstein. This corrects what `WaysField.lean` was read to say. `light_share` stands, for one mass at all sites and a positive cost. The cost of a curvature is quadratic too, but not positive (it is not in Einstein's theory either, for the volume of the sites: Gibbons, Hawking and Perry 1978), so the ways are at rest here and not at a least.
 
-What is not here: the way from the lattice to the smooth space; the step that leads to this rest.
+**Triviality check.** `way_by_way` is linear algebra: 24 directions are enough for a symmetric tensor (`quad_inj`). `einstein_iff` is the contracted Bianchi identity of the tree. The argument is known: Einstein's equation without its trace and a load that is kept (Einstein 1919, unimodular gravity), and from the heat balance of every horizon (Jacobson 1995).
+**Put in:** the curvature `wayCurv` as the cost, by its slope; the mass weighed with the volume; `κ`, with its sign: in a metric with four plus signs and the energy of a body counted positive it is `κ < 0` that draws. In `einstein_iff` the number with `g(v, v)` is put in as well.
+**What it does not have.** The step of this folder does not lead here. Its curvature is another one (`WaysRicci.lean`), its spread is not blind to moves, and it takes the weight of a way down where the curvature is positive, which makes the way longer: with Ricci's curvature in it that would be Ricci's flow run backwards. A law for the lengths themselves, `ℓ` falling with the curvature, would run forwards; with the rule for `Ric(v, v)` no wave then grows (computed). The load of the lattice is `T(v, v)` for long waves only, and there it is kept up to parts that go with `k²` (computed), where `load_kept` asks for all of it.
+
+What is not here: a step that leads to this rest; large curvature on the lattice itself.
 -/
 
 set_option autoImplicit false
@@ -49,7 +55,18 @@ theorem own_number {ψ T : (Fin 4 → ℤ) → (Fin 4 → ℤ) → ℝ} {l : (Fi
     rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun v _ => by ring
   rw [e, z, mul_zero, add_zero] at k; exact k
 
-/-- **Momentum is kept on the lattice**: with weights that are the same at all sites, a wave moved by `s` is again a solution, and what hops between it and `η` is kept at every site, for every `s`. -/
+/-- **If the number belongs to the site, it is one for all**: let the curvature of every way be `c` times its load and one number `l x` of the site it starts from, as `near_rest` has it for the spread. Since curvature and load are the same from both ends, the numbers of the two ends are equal. -/
+theorem one_site_number {ψ T : (Fin 4 → ℤ) → (Fin 4 → ℤ) → ℝ} {l : (Fin 4 → ℤ) → ℝ} {c : ℝ} (hψ : ∀ x v, ψ (x + v) (-v) = ψ x v) (hT : ∀ x v, T (x + v) (-v) = T x v) (h : ∀ x, ∀ v ∈ ways, wayCurv ψ x v = c * T x v + l x) (x : Fin 4 → ℤ) {v : Fin 4 → ℤ} (hv : v ∈ ways) : l (x + v) = l x := by
+  have a := h (x + v) (-v) (ways_neg v hv)
+  rw [wayCurv_back hψ x hv, hT, h x v hv] at a; linarith
+
+/-- **What the curvature of the ways asks of a load**: if on every way it is `κ` times the load, with nothing left free, the loads of the 24 ways of every site, each along its way, add up to nothing. -/
+theorem load_kept {ψ t : (Fin 4 → ℤ) → (Fin 4 → ℤ) → ℝ} {κ : ℝ} (hκ : κ ≠ 0) (hψ : ∀ x v, ψ (x + v) (-v) = ψ x v) (h : ∀ x, ∀ v ∈ ways, wayCurv ψ x v = κ * t x v) (x : Fin 4 → ℤ) (μ : Fin 4) : ∑ v ∈ ways, (v μ : ℝ) * t x v = 0 := by
+  have k := wayCurv_kept hψ x μ
+  have e : ∑ v ∈ ways, (v μ : ℝ) * wayCurv ψ x v = κ * ∑ v ∈ ways, (v μ : ℝ) * t x v := by rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun v hv => by rw [h x v hv]; ring
+  rw [e] at k; exact (mul_eq_zero.1 k).resolve_left hκ
+
+/-- With weights that are the same at all sites, a wave moved by `s` is again a solution, and what hops between it and `η`, any solution from the other side, is kept at every site, for every `s`. -/
 theorem momentum_kept {ω : (Fin 4 → ℤ) → ℝ} {m : ℂ} {η χ : (Fin 4 → ℤ) → Fin 4 → ℂ} (hχ : ∀ x, openWilson (fun _ => ω) (fun _ => m) (fun _ _ => 1) χ x = 0)
     (hη : ∀ x, stays (fun _ => ω) (fun _ => m) x • η x + ∑ v ∈ ways, (1 / 12 * ((ω v : ℂ) * 1)) • (η (x - v) ᵥ* (slash v - (3 : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ))) = 0) (s x : Fin 4 → ℤ) :
     ∑ v ∈ ways, sent (fun _ => ω) (fun _ _ => 1) η (fun y => χ (y + s)) x v = ∑ v ∈ ways, sent (fun _ => ω) (fun _ _ => 1) η (fun y => χ (y + s)) (x - v) v := by
@@ -60,6 +77,118 @@ theorem momentum_kept {ω : (Fin 4 → ℤ) → ℝ} {m : ℂ} {η χ : (Fin 4 �
   exact Finset.sum_congr rfl fun v _ => by rw [show x + v + s = x + s + v by abel]
 
 end Kept
+
+/-! ## Einstein's weak equation, way by way -/
+
+section WayByWay
+
+theorem quad_sum (T : Matrix (Fin 4) (Fin 4) ℝ) : ∑ v ∈ ways, quad T v = 12 * ∑ α, T α α := by
+  have p : ∀ μ ν, ∑ v ∈ ways, ((v μ : ℝ) * v ν) = if μ = ν then 12 else 0 := fun μ ν => by exact_mod_cast ways_pair μ ν
+  simp only [quad]
+  rw [Finset.sum_comm, Finset.mul_sum]; refine Finset.sum_congr rfl fun α _ => ?_
+  rw [Finset.sum_comm, Finset.sum_congr rfl fun β _ => by rw [← Finset.mul_sum, p], Finset.sum_congr rfl fun β _ => by rw [mul_ite, mul_zero], Finset.sum_ite_eq]; simp; ring
+
+/-- Two tensors on the ways: `Σ A(v,v) B(v,v) = 4 (2 A·B + tr A tr B)`. -/
+theorem quad_pair {A B : Matrix (Fin 4) (Fin 4) ℝ} (hA : ∀ μ ν, A μ ν = A ν μ) : ∑ v ∈ ways, quad A v * quad B v = 4 * (2 * ∑ μ, ∑ ν, A μ ν * B μ ν + (∑ μ, A μ μ) * ∑ μ, B μ μ) := by
+  have e : ∑ v ∈ ways, quad A v * quad B v = ∑ μ, ∑ ν, B μ ν * ∑ v ∈ ways, quad A v * ((v μ : ℝ) * v ν) := by
+    simp only [Finset.mul_sum]
+    rw [Finset.sum_congr rfl fun μ _ => Finset.sum_comm, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    nth_rw 2 [quad]; rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun μ _ => ?_
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun ν _ => by ring
+  rw [e]; simp only [quad_moment]
+  simp only [Fin.sum_univ_four, hA 1 0, hA 2 0, hA 3 0, hA 2 1, hA 3 1, hA 3 2]; simp; ring
+
+/-- **Why a third.** Summed over the ways against a change `h` of the metric, `Ric(v,v) − ⅓ R g(v,v)` is `8 h·(Ric − ½ R)`: the change of Einstein and Hilbert's action. With any other number in the place of `⅓` it is not. -/
+theorem third_is_einstein {h Ric : Matrix (Fin 4) (Fin 4) ℝ} (hh : ∀ μ ν, h μ ν = h ν μ) (b : ℝ) :
+    ∑ v ∈ ways, quad h v * (quad Ric v - 2 * b * ∑ μ, Ric μ μ) = 8 * (∑ μ, ∑ ν, h μ ν * Ric μ ν - 1 / 2 * (∑ μ, Ric μ μ) * ∑ μ, h μ μ) + 24 * (1 / 3 - b) * ((∑ μ, Ric μ μ) * ∑ μ, h μ μ) := by
+  generalize hr : ∑ μ, Ric μ μ = r
+  have e : ∑ v ∈ ways, quad h v * (quad Ric v - 2 * b * r) = ∑ v ∈ ways, quad h v * quad Ric v - 2 * b * r * ∑ v ∈ ways, quad h v := by
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl fun v _ => by ring
+  rw [e, quad_pair hh, quad_sum, hr]; ring
+
+/-- **The load of a way by its length.** Let the weights of the ways follow their lengths as `weights_of_metric` has it, the logarithm `−¾` of the change `ψ` less its mean over the site, and let the mass of the site be weighed with its volume, `1 + ½ tr h`, `tr h = Σψ/12`. The energy then changes with the lengths by `−(1/16) Σ ψ(v) (T(v,v) − ⅓ tr T)`. -/
+theorem load_by_length (T : Matrix (Fin 4) (Fin 4) ℝ) (ψ : (Fin 4 → ℤ) → ℝ) :
+    HasDerivAt (fun s : ℝ => ∑ v ∈ ways, Real.exp (-(s * (3 / 4 * (ψ v - (∑ w ∈ ways, ψ w) / 12)))) * (quad T v / 12) - (∑ α, T α α) * Real.exp (s * ((∑ w ∈ ways, ψ w) / 24)))
+      (-(1 / 16) * ∑ v ∈ ways, ψ v * (quad T v - (∑ α, T α α) / 3)) 0 := by
+  have d : ∀ v ∈ ways, HasDerivAt (fun s : ℝ => Real.exp (-(s * (3 / 4 * (ψ v - (∑ w ∈ ways, ψ w) / 12)))) * (quad T v / 12)) (-(3 / 4 * (ψ v - (∑ w ∈ ways, ψ w) / 12)) * (quad T v / 12)) 0 := fun v _ => by
+    refine ((((hasDerivAt_id (0 : ℝ)).mul_const _).neg.exp).mul_const _).congr_deriv ?_; simp
+  have m : HasDerivAt (fun s : ℝ => (∑ α, T α α) * Real.exp (s * ((∑ w ∈ ways, ψ w) / 24))) ((∑ α, T α α) * ((∑ w ∈ ways, ψ w) / 24)) 0 := by
+    refine (((hasDerivAt_id (0 : ℝ)).mul_const _).exp.const_mul _).congr_deriv ?_; simp
+  refine ((HasDerivAt.fun_sum d).fun_sub m).congr_deriv ?_
+  have a : ∑ v ∈ ways, -(3 / 4 * (ψ v - (∑ w ∈ ways, ψ w) / 12)) * (quad T v / 12) = -(1 / 16) * ∑ v ∈ ways, ψ v * quad T v + (∑ w ∈ ways, ψ w) / 192 * ∑ v ∈ ways, quad T v := by
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun v _ => by ring
+  have b : ∑ v ∈ ways, ψ v * (quad T v - (∑ α, T α α) / 3) = ∑ v ∈ ways, ψ v * quad T v - (∑ w ∈ ways, ψ w) * ((∑ α, T α α) / 3) := by
+    rw [Finset.sum_mul, ← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl fun v _ => by ring
+  rw [a, b, quad_sum]; ring
+
+/-- **Einstein's weak equation, way by way.** The curvature `Ric(v,v) − ⅓ R g(v,v)` is `κ` times the load `T(v,v) − ⅓ tr T` on all 24 ways exactly if `Ric − ½ R = κ T`. No number is left free. -/
+theorem way_by_way {Ric T : Matrix (Fin 4) (Fin 4) ℝ} (hR : ∀ μ ν, Ric μ ν = Ric ν μ) (hT : ∀ μ ν, T μ ν = T ν μ) (κ : ℝ) :
+    (∀ v ∈ ways, quad Ric v - 2 / 3 * ∑ μ, Ric μ μ = κ * (quad T v - (∑ μ, T μ μ) / 3)) ↔ ∀ μ ν, Ric μ ν - (if μ = ν then 1 / 2 * ∑ α, Ric α α else 0) = κ * T μ ν := by
+  set r := ∑ μ, Ric μ μ with hr
+  set t := ∑ μ, T μ μ with ht
+  have q : ∀ v ∈ ways, quad (Ric - κ • T - ((r / 3) - κ * t / 6) • (1 : Matrix (Fin 4) (Fin 4) ℝ)) v = quad Ric v - 2 / 3 * r - κ * (quad T v - t / 3) := fun v hv => by
+    have e : quad (Ric - κ • T - ((r / 3) - κ * t / 6) • (1 : Matrix (Fin 4) (Fin 4) ℝ)) v = quad Ric v - κ * quad T v - quad (((r / 3) - κ * t / 6) • (1 : Matrix (Fin 4) (Fin 4) ℝ)) v := by
+      simp only [quad, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+    rw [e, quad_smul_one _ v hv]; ring
+  constructor
+  · intro h
+    have z := quad_inj (H := Ric - κ • T - ((r / 3) - κ * t / 6) • (1 : Matrix (Fin 4) (Fin 4) ℝ)) (fun μ ν => by simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, hR μ ν, hT μ ν, eq_comm (a := μ) (b := ν)]) fun v hv => by rw [q v hv, h v hv]; ring
+    have en : ∀ μ ν, Ric μ ν = κ * T μ ν + if μ = ν then (r / 3) - κ * t / 6 else 0 := fun μ ν => by
+      have := congrFun (congrFun z μ) ν
+      simp only [Matrix.sub_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.zero_apply, smul_eq_mul] at this
+      split_ifs at this ⊢ <;> linarith
+    have tr : r = -(κ * t) := by
+      have : r = κ * t + 4 * ((r / 3) - κ * t / 6) := by
+        have : r = ∑ μ, (κ * T μ μ + ((r / 3) - κ * t / 6)) := by nth_rw 1 [hr]; exact Finset.sum_congr rfl fun μ _ => by rw [en μ μ, if_pos rfl]
+        rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← ht] at this
+        push_cast at this; linarith
+      linarith
+    intro μ ν
+    rw [en μ ν]; split_ifs <;> linarith
+  · intro h v hv
+    have en : ∀ μ ν, Ric μ ν = κ * T μ ν + if μ = ν then 1 / 2 * r else 0 := fun μ ν => by have := h μ ν; split_ifs at this ⊢ <;> linarith
+    have tr : r = κ * t + 2 * r := by
+      have : r = ∑ μ, (κ * T μ μ + 1 / 2 * r) := by nth_rw 1 [hr]; exact Finset.sum_congr rfl fun μ _ => by rw [en μ μ, if_pos rfl]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← ht] at this
+      push_cast at this; linarith
+    have e : Ric = κ • T + (1 / 2 * r) • (1 : Matrix (Fin 4) (Fin 4) ℝ) := by ext μ ν; rw [en μ ν]; simp [Matrix.one_apply]
+    have f : quad Ric v = κ * quad T v + 2 * (1 / 2 * r) := by
+      rw [e, quad_add, quad_smul_one _ v hv]; congr 1
+      simp only [quad, Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
+    rw [f]; linarith
+
+/-- **Einstein's weak equation on the ways is Einstein's weak equation.** Put on every way the integral of `h(w, w)` along it, `h` a quadratic field of symmetric matrices. The curvature of each of the 24 ways is `κ` times its load `T(v,v) − ⅓ tr T` exactly if `Ric − ½ R = κ T`, with the first-order Ricci tensor of the tree. -/
+theorem ways_weak_einstein {q : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℝ} (hq : ∀ a b c d, q a b c d = q b a c d) {T : Matrix (Fin 4) (Fin 4) ℝ} (hT : ∀ μ ν, T μ ν = T ν μ) (κ : ℝ) :
+    (∀ v ∈ ways, wayCurv (fun y w => ∫ s in (0 : ℝ)..1, quad (bentMetric q fun i => (y i : ℝ) + s * w i) w) 0 v = κ * (quad T v - (∑ μ, T μ μ) / 3))
+      ↔ ∀ μ ν, RH.GravityLaw.Linearised.linRicci 1 (bentMetric q) μ ν 0 - (if μ = ν then 1 / 2 * ∑ α, RH.GravityLaw.Linearised.linRicci 1 (bentMetric q) α α 0 else 0) = κ * T μ ν := by
+  have sy : ∀ μ ν, RH.GravityLaw.Linearised.linRicci 1 (bentMetric q) μ ν 0 = RH.GravityLaw.Linearised.linRicci 1 (bentMetric q) ν μ 0 := fun μ ν => by
+    simp only [linRicci_bent]; congr 1; exact Finset.sum_congr rfl fun a _ => by rw [hq μ ν]; ring
+  refine Iff.trans ?_ (way_by_way (Ric := Matrix.of fun μ ν => RH.GravityLaw.Linearised.linRicci 1 (bentMetric q) μ ν 0) sy hT κ)
+  refine forall₂_congr fun v hv => ?_
+  rw [wayCurv_is_linRicci hq hv]
+  have e : quad (Matrix.of fun μ ν => RH.GravityLaw.Linearised.linRicci 1 (bentMetric q) μ ν 0) v = ∑ k, ∑ j, (v k : ℝ) * v j * RH.GravityLaw.Linearised.linRicci 1 (bentMetric q) k j 0 :=
+    Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => mul_comm _ _
+  rw [e]; rfl
+
+/-- The change of the metric around a body in Einstein's weak field, for the potential `−1`. -/
+def bodyField : Matrix (Fin 4) (Fin 4) ℝ := Matrix.diagonal ![-2, 2, 2, 2]
+
+/-- **Light twice, if the mass is weighed with the volume.** Put Einstein's weak field of a body on the ways by `weights_of_metric`. The energy of matter at rest falls by 1 if its mass is weighed with the volume of the site, and by 3 if it is one mass at all sites; the speed of light falls by 2. -/
+theorem light_twice : let E := fun (t : ℝ) (μ : Fin 4) => coframe (fun v => Real.exp (-(t * quad ((3 / 4 : ℝ) • (bodyField - ((∑ α, bodyField α α) / 2) • 1)) v))) μ μ
+    HasDerivAt (fun t : ℝ => (1 + t * ((∑ α, bodyField α α) / 2)) / E t 0) (-1) 0 ∧ HasDerivAt (fun t : ℝ => 1 / E t 0) (-3) 0 ∧ HasDerivAt (fun t : ℝ => E t 1 / E t 0) (-2) 0 := by
+  intro E
+  have tr : ∑ α, bodyField α α = 4 := by simp [bodyField, Fin.sum_univ_four]; norm_num
+  have sy : ∀ μ ν, bodyField μ ν = bodyField ν μ := fun μ ν => by have := Matrix.diagonal_transpose (![-2, 2, 2, 2] : Fin 4 → ℝ); exact (congrFun (congrFun this μ) ν).symm
+  have d0 : HasDerivAt (fun t => E t 0) 3 0 := ((weights_of_metric sy 0 0).1).congr_deriv (by rw [if_pos rfl, tr]; simp [bodyField]; norm_num)
+  have d1 : HasDerivAt (fun t => E t 1) 1 0 := ((weights_of_metric sy 1 1).1).congr_deriv (by rw [if_pos rfl, tr]; simp [bodyField]; norm_num)
+  have z : ∀ μ, E 0 μ = 1 := fun μ => by have := coframe_one μ μ; rw [if_pos rfl] at this; simpa [E] using this
+  have v : HasDerivAt (fun t : ℝ => 1 + t * ((∑ α, bodyField α α) / 2)) 2 0 := (((hasDerivAt_id (0 : ℝ)).mul_const _).const_add 1).congr_deriv (by rw [tr]; norm_num)
+  refine ⟨(v.fun_div d0 (by rw [z]; norm_num)).congr_deriv ?_, ((hasDerivAt_const (0 : ℝ) (1 : ℝ)).fun_div d0 (by rw [z]; norm_num)).congr_deriv ?_, (d1.fun_div d0 (by rw [z]; norm_num)).congr_deriv ?_⟩ <;> simp [z] <;> norm_num
+
+end WayByWay
 
 /-! ## Einstein's equation -/
 
@@ -118,7 +247,7 @@ theorem number_moves (hV : IsOpen V) (hg : IsMetricOn g V) (h3 : ∀ q ∈ V, Sm
     rw [← covDiv_eq_mixedDiv hV hg hq (T := fun r => κ • T r) (fun a b => ((hT q hq) a b).const_mul κ), covDiv_smul g T κ m q, hdiv q hq m, mul_zero]
   rw [b]; linarith
 
-/-- **Einstein's equation, from ways that rest with a number of their own at every point.** Let the cost of the curvature on a way be Ricci's, `Ric(v, v)`, and the load `v·T·v` with a stress tensor `T` that is kept, `∇·T = 0`. If at every point the 24 ways rest, each point with its own number, then Einstein's equation holds, for the metric itself and not only for weak fields, and the numbers leave one constant `Λ`. -/
+/-- **Einstein's equation, from the 24 ways of every point and a load that is kept.** If at every point `Ric(v, v) − κ T(v, v) = l g(v, v)` on all ways, with a number `l` of the point, and `∇·T = 0`, then Einstein's equation holds, for the metric itself and not only for weak fields, and of the numbers one constant `Λ` is left. -/
 theorem ways_give_einstein (hV : IsOpen V) (hc : IsPreconnected V) (hg : IsMetricOn g V) (h3 : ∀ q ∈ V, SmoothM 3 g q) (hT : ∀ q ∈ V, DiffM T q) (hTs : ∀ q ∈ V, (T q).IsSymm) (hdiv : ∀ q ∈ V, ∀ j, covDiv g T j q = 0)
     (rest : ∀ q ∈ V, ∃ l : ℝ, ∀ v ∈ ways, ThesisDirac.quad (ricM g q) v - κ * ThesisDirac.quad (T q) v = l * ThesisDirac.quad (g q) v) : ∃ Λ : ℝ, EinsteinEquation g Λ κ T V := by
   classical
@@ -141,7 +270,19 @@ theorem ways_give_einstein (hV : IsOpen V) (hc : IsPreconnected V) (hg : IsMetri
   simp only [ricM, Matrix.of_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] at e
   rw [einsteinTensor, e, ← f]; ring
 
-/-- **One number for all of space is too much**: then the trace of the load cannot change from place to place, and there is no body. -/
+/-- **Without its trace, and a load that is kept: that is Einstein's equation**, and nothing more or less. For `κ ≠ 0`, on a connected open part of ℝ⁴: the 24 ways of every point have `Ric(v,v) − κ T(v,v) = l g(v,v)` with a number `l` of the point, and `∇·T = 0`, exactly if `G + Λ g = κ T` with one constant. -/
+theorem einstein_iff (hV : IsOpen V) (hc : IsPreconnected V) (hg : IsMetricOn g V) (h3 : ∀ q ∈ V, SmoothM 3 g q) (hT : ∀ q ∈ V, DiffM T q) (hTs : ∀ q ∈ V, (T q).IsSymm) (hκ : κ ≠ 0) :
+    ((∀ q ∈ V, ∀ j, covDiv g T j q = 0) ∧ ∀ q ∈ V, ∃ l : ℝ, ∀ v ∈ ways, ThesisDirac.quad (ricM g q) v - κ * ThesisDirac.quad (T q) v = l * ThesisDirac.quad (g q) v) ↔ ∃ Λ : ℝ, EinsteinEquation g Λ κ T V := by
+  constructor
+  · rintro ⟨hdiv, rest⟩; exact ways_give_einstein hV hc hg h3 hT hTs hdiv rest
+  · rintro ⟨Λ, h⟩
+    refine ⟨fun q hq j => source_conserved hV hg h3 hκ h hq j, fun q hq => ⟨1 / 2 * scalarCurvature g q - Λ, fun v _ => ?_⟩⟩
+    have e : ∀ k j, ricM g q k j - κ * T q k j = (1 / 2 * scalarCurvature g q - Λ) * g q k j := fun k j => by
+      have := h q hq k j; simp only [einsteinTensor] at this; show ricci g k j q - _ = _; linarith
+    simp only [ThesisDirac.quad, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by linear_combination ((v a : ℝ) * v b) * e a b
+
+/-- **One number for all of space is too much**: then the trace of the load cannot change from place to place, so a body with a mass has no edge. -/
 theorem one_number_too_much (hV : IsOpen V) (hg : IsMetricOn g V) (h3 : ∀ q ∈ V, SmoothM 3 g q) (hT : ∀ q ∈ V, DiffM T q) (hTs : ∀ q ∈ V, (T q).IsSymm) (hdiv : ∀ q ∈ V, ∀ j, covDiv g T j q = 0) {l : ℝ}
     (rest : ∀ q ∈ V, ∀ v ∈ ways, ThesisDirac.quad (ricM g q) v - κ * ThesisDirac.quad (T q) v = l * ThesisDirac.quad (g q) v) : ∀ q ∈ V, ∀ m, coordPartial m (fun r => κ * ((g r)⁻¹ * T r).trace) q = 0 := by
   have R : ∀ q ∈ V, ricM g q = κ • T q + (fun _ => l) q • g q := fun q hq => ricci_of_rest hV hg hq (hTs q hq) (rest q hq)

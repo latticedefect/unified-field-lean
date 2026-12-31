@@ -3,20 +3,20 @@ import Vendor.Whole.Dec30.ThesisDirac.WayPhases
 /-!
 # The curvature of a way: what the 24 ways measure that no moving of the cells can change
 
-Tom, 2026-12-30: "Free the coordinates / I look for the freedom of coordinates on the ways that Einstein's equation needs". Twenty-seventh file of the folder. `WaysField.lean` ends on it: no positive cost bends light enough, and Einstein's own is saved by the freedom of coordinates, which the ways seemed to lack.
+Tom, 2026-12-30: "Free the coordinates / I look for the freedom of coordinates on the ways that Einstein's equation needs". Twenty-seventh file of the folder. `WaysField.lean` ends on it: with one mass at all sites no positive cost bends light enough, and Einstein's own is not positive and is saved by the freedom of coordinates, which the action on the ways has not.
 
-**Where it was.** Tom's `gr_derivation.md` (chapter 11, part IV) lists as open "the rank-2 metric tensor g_μν(x) with diffeomorphism covariance", and "the nonlinear Einstein tensor". Chapter 4 names the Ward identity of the coordinates as what fixes a Lagrangian. In Lean the tree has the freedom for weak fields in smooth space (`RH.GravityLaw.Linearised`, `linRicci_symGrad`). New here: the same on the lattice, exactly.
+**Where it was.** Tom's `gr_derivation.md` (chapter 11, part IV) lists as open "the rank-2 metric tensor g_μν(x) with diffeomorphism covariance", and "the nonlinear Einstein tensor". Chapter 4 reports, from Turok's slides, the Ward identity of the coordinates as what restricts a Lagrangian. In Lean the tree has the freedom for weak fields in smooth space (`RH.GravityLaw.Linearised`, `linRicci_symGrad`). New here: the same on the lattice, exactly.
 
-* **`moved`**: what moving the cells does to the ways. If the site `x` goes to `x + ξ x`, the square of the length of the way `v` changes by `2 v·(ξ(x+v) − ξ(x))`, to first order.
-* **`wayCurv`**: the curvature of a way. Each way has 16 ways that make a triangle with it, and 12 that stand opposite to it in a tetrahedron of ways (`way_counts`). Take it twice, less half of the 16, and half of the 12.
-* **`wayCurv_blind`**, **`wayCurv_free`**: no moving of the cells changes it, whatever `ξ` is, large or small and as rough as one likes.
-* **`wayCurv_kept`**: Bianchi's identity, exactly on the lattice. For any numbers on the ways the curvatures of the 24 ways of a site, each along its way, add up to nothing.
-* **`weights_of_metric`**: the weights of the ways for a metric `1 + h`: up to a number of the site the logarithm is `¾` of the change of the square of the length.
+* **`moved`**: what moving the cells does to the ways, to first order. If the site `x` goes to `x + ξ x`, the square of the length of the way `v` changes by `2 v·(ξ(x+v) − ξ(x))`. The rest of the true change, `|ξ(x+v) − ξ(x)|²`, is left out.
+* **`wayCurv`**: the curvature of a way. Each way makes a triangle with 16 ways, 8 at either end, and stands opposite to 12 in a tetrahedron of ways (`way_counts`: the 8 at one end, and the 12, each met twice). Take the way twice, less half of the 16, plus half of the 12.
+* **`wayCurv_blind`**, **`wayCurv_free`**: no `moved ξ` changes it, however rough `ξ` is.
+* **`wayCurv_kept`**: Bianchi's identity, exactly on the lattice. For any numbers on the ways, the same for a way and its reverse, the curvatures of the 24 ways of a site, each along its way, add up to nothing.
+* **`weights_of_metric`**: the weights of the ways for a metric `1 + h`, if they are to make the volume times the inverse coframe: up to a number of the site the logarithm of a weight is `−¾` of the change of the square of the length. A longer way weighs less.
 
-**What it teaches.** The freedom was there. The ways are the edges of a lattice of triangles and tetrahedra, and what their lengths say beyond where the cells are is the curvature. It is made of the way itself and of what it shares a triangle or a tetrahedron with, the same rule seen from either side, and that is why the sum at every site is nothing.
+**What it teaches.** The ways are the edges of a lattice of triangles and tetrahedra, and what their lengths say beyond where the cells are is a curvature. It is made of the way itself and of what it shares a triangle or a tetrahedron with, the same rule seen from either side (`rule_symm`), and so what no move can change and what adds up to nothing at every site are one fact read twice. The freedom belongs to this curvature. The spread of `NearSites.lean` has it not: it sees a move of the cells.
 
-**Triviality check.** `wayCurv_blind` is a balance of forces at each of ten sites, `wayCurv_kept` the same rule read the other way. That there is such a rule, with the one ring of neighbours and these three whole numbers, is the content; it is decided over the 24 ways. In the theory of lattices with lengths (Regge) such numbers are known as what a flat complex leaves over.
-**Put in:** that the numbers on the ways are read as lengths.
+**Triviality check.** `wayCurv_blind` is a balance at each of ten sites, `wayCurv_kept` the same rule read the other way. That there is such a rule, with one ring of neighbours and three small numbers, is the content; it is decided over the 24 ways. For simplicial lattices the like is known: Regge's action to second order is blind to moving the vertices and tends to Einstein's (Regge 1961; Roček and Williams 1981). This rule is not Regge's.
+**Put in:** that the numbers on the ways are read as lengths. That it is this rule: larger ones that are blind as well exist (computed, `WaysRicci.lean`).
 
 What is not here: the same for large curvature, where lengths do not add up linearly.
 -/
@@ -53,7 +53,7 @@ theorem way_counts : (∀ v ∈ ways, (ways.filter fun w => gram v w = 1).card =
 theorem corners_ways : ∀ p ∈ corners, p.1 ∈ ways ∧ p.2 ∈ ways := fun p hp => by
   have := (Finset.mem_filter.1 hp).1; exact Finset.mem_product.1 this
 
-/-- **Weight and length.** For a metric `1 + h` the volume times the inverse coframe changes by `½ tr h − ½ h`. The weights that do it are `e^{−v·H·v}` with `H = ¾ (h − ½ tr h)`: up to a number of the site the logarithm of the weight of a way is `¾` of the change of the square of its length. -/
+/-- **Weight and length.** For a metric `1 + h` the volume times the inverse coframe changes by `½ tr h − ½ h`. The weights that do it are `e^{−v·H·v}` with `H = ¾ (h − ½ tr h)`: up to a number of the site the logarithm of the weight of a way is `−¾` of the change of the square of its length. -/
 theorem weights_of_metric {h : Matrix (Fin 4) (Fin 4) ℝ} (hs : ∀ μ ν, h μ ν = h ν μ) (μ ν : Fin 4) :
     HasDerivAt (fun t : ℝ => coframe (fun v => Real.exp (-(t * quad ((3 / 4 : ℝ) • (h - ((∑ α, h α α) / 2) • 1)) v))) μ ν) ((if μ = ν then (∑ α, h α α) / 2 else 0) - h μ ν / 2) 0 ∧ ∀ v ∈ ways, quad ((3 / 4 : ℝ) • (h - ((∑ α, h α α) / 2) • 1)) v = 3 / 4 * (quad h v - ∑ α, h α α) := by
   constructor
@@ -75,7 +75,7 @@ theorem spoke_even : ∀ v ∈ ways, ∀ μ, ∑ w ∈ ways, spoke v w * w μ = 
 
 theorem rim_even : ∀ v ∈ ways, ∀ w ∈ ways, ∀ μ, spoke v w * w μ + (∑ p ∈ corners with p.2 = w, rim v p * (p.2 - p.1) μ - ∑ p ∈ corners with p.1 = w, rim v p * (p.2 - p.1) μ) = 0 := by decide +kernel
 
-/-- **No moving of the cells changes the curvature of a way.** -/
+/-- **No moving of the cells changes the curvature of a way**, to first order in the move. -/
 theorem wayCurv_blind (ξ : (Fin 4 → ℤ) → Fin 4 → ℝ) (x : Fin 4 → ℤ) {v : Fin 4 → ℤ} (hv : v ∈ ways) : wayCurv (moved ξ) x v = 0 := by
   have a : ∑ w ∈ ways, (spoke v w : ℝ) * moved ξ x w = ∑ μ, (∑ w ∈ ways, ((spoke v w * w μ : ℤ) : ℝ) * ξ (x + w) μ - ((∑ w ∈ ways, spoke v w * w μ : ℤ) : ℝ) * ξ x μ) := by
     simp only [moved, Finset.mul_sum]
