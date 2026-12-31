@@ -1,18 +1,19 @@
 import Vendor.Whole.Dec30.WaveSystem.ModularSpectrum
 import Vendor.Whole.Dec25.SymSqEntire.Order
+import Vendor.Whole.Dec27.SyntheticRR.HilbertPolya
 
 /-!
-# The tones of the modular surface are the eigenvalues of a unitary flow
+# The tones of the modular surface are the eigenvalues of the Hilbert–Pólya operator
 
-Tom, 2026-12-31: "GLN is right mine it", "modify my shit to match or use".
+Tom, 2026-12-31: "GLN is right mine it", "isn't this done already can you make usre", "the whole tree".
 
-* `PointsFlow H`: a Hilbert space `H` with a unitary flow `U`, a logarithm of scale `pos`, and for every `s` an eigenspace `√(e^{pos z}) U_z v = e^{s pos z} v` whose dimension is the order of the zero of the completed `ζ` at `s`.
-  constantterm/gln builds one (`GaussianFoundations.Points`, `Challenge.lean`, lines 18838–19045): `H` is spanned by points `(x, y)`, `y² = x³ − x`, over a ring of operators, with the canonical height as the norm. `HardExampleExists`, `PointsAreZeros` and `ZerosArePoints`, in the theorem `points_are_zeros_definition` (accepted
-  2026-12-30). `eig` and `dim` are their `H1.eigen` and `ZerosArePoints₂.zeta`; the points, the height and the pairing are not copied. A `PointsFlow` is a hypothesis wherever it is used.
-* **`re_eq_half`**: an eigenvalue has real part one half, because the flow is unitary.
-* **`surface_isEigen_iff_flow`**: `μ` is a tone of the modular surface (`RH.WaveSystem.surface`) exactly when `2μ + 1` is an eigenvalue of the flow. The surface rings at `ρ/2 − ½`, damped by `e^{−t/4}`; the flow turns at `ρ` with no damping.
+* **`surface_isEigen_iff_operator`**, no hypothesis: `μ` is a tone of the modular surface (`RH.WaveSystem.surface`, 2026-12-30) exactly when `μ = −¼ + i t/2` for an eigenvalue `t` of the tree's self-adjoint operator (`RH.SyntheticRR.generator`, 2026-12-27, the generator of Frobenius on OpenAI's `H¹`). The surface rings down at one rate,
+  `e^{−t/4}`, and what is left of a tone is half an eigenvalue. The two were not joined before.
+* `PointsFlow H`: a Hilbert space with a unitary flow whose eigenspace at `s` has the dimension of the zero of the completed `ζ` at `s`. constantterm/gln builds one on the points `(x, y)`, `y² = x³ − x`, over a ring of operators, with the canonical height as the norm (`GaussianFoundations.Points`, `Challenge.lean`, lines 18838–19045; theorem
+  `points_are_zeros_definition`, accepted 2026-12-30). `eig` and `dim` are their `H1.eigen` and `ZerosArePoints₂.zeta`; the points, the height and the pairing are not copied. A `PointsFlow` is a hypothesis wherever it is used. `re_eq_half`: its eigenvalues have real part one half, because it is unitary.
+* **`flow_iff_operator`**: its eigenvalues are `½ + i t`, `t` an eigenvalue of the tree's operator. `surface_isEigen_iff_flow`: and `2μ + 1`, `μ` a tone of the surface.
 
-**Triviality check.** Both sides are the zeros of `ζ`: on the left by the tree's `surface_isEigen_iff_zeta`, on the right by their theorem. No map from the waves of the surface to the points is built here.
+**Triviality check.** All three are the zeros of `ζ`, by three theorems with nothing in common: the surface's by scattering, the operator's by OpenAI's cohomology, the flow's by theirs. No map between the three spaces is built here.
 -/
 
 set_option autoImplicit false
@@ -91,9 +92,48 @@ theorem surface_isEigen_iff_flow {H : Type} [NormedAddCommGroup H] [InnerProduct
     have hr := F.re_eq_half hv h
     exact ⟨2 * μ + 1, (order_ne_zero_iff (by rw [hr]; norm_num) (by rw [hr]; norm_num)).1 ((F.exists_eig_iff _).1 ⟨v, hv, h⟩), by rw [hr]; norm_num, by rw [hr]; norm_num, by ring⟩
 
+/-! ## The tree's own operator -/
+
+/-- OpenAI's zeros, in the strip. -/
+theorem mem_zeros_of_strip {s : ℂ} (hz : riemannZeta s = 0) (h0 : 0 < s.re) (h1 : s.re < 1) : s ∈ OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.Spectral.zeros := by
+  refine ⟨hz, ?_, fun h => by rw [h] at h1; simp at h1⟩
+  rintro ⟨n, hn⟩
+  rw [hn] at h0
+  have h2 : (-2 * ((n : ℂ) + 1)).re = -2 * ((n : ℝ) + 1) := by simp
+  rw [h2] at h0
+  have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+  linarith
+
+/-- **The tones of the modular surface are the eigenvalues of the tree's Hilbert–Pólya operator**: `μ = −¼ + i t/2`. No hypothesis. -/
+theorem surface_isEigen_iff_operator (μ : ℂ) : RH.WaveSystem.TrackG2.surface.IsEigen μ ↔ ∃ t : ℝ, RH.SyntheticRR.IsEigenvalue t ∧ μ = -1 / 4 + t / 2 * Complex.I := by
+  rw [RH.WaveSystem.surface_isEigen_iff_zeta]
+  constructor
+  · rintro ⟨ρ, hz, h0, h1, rfl⟩
+    obtain ⟨t, ht, e⟩ := (RH.SyntheticRR.zeros_iff_eigenvalue_sac ρ).1 (mem_zeros_of_strip hz h0 h1)
+    exact ⟨t, ht, by rw [e]; ring⟩
+  · rintro ⟨t, ht, rfl⟩
+    have hz := (RH.SyntheticRR.zeros_iff_eigenvalue_sac (1 / 2 + t * Complex.I)).2 ⟨t, ht, rfl⟩
+    have hr : (1 / 2 + (t : ℂ) * Complex.I).re = 1 / 2 := by simp
+    exact ⟨_, hz.1, by rw [hr]; norm_num, by rw [hr]; norm_num, by ring⟩
+
+/-- **The eigenvalues of the flow are those of the tree's operator.** -/
+theorem flow_iff_operator {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (F : PointsFlow H) (t : ℝ) : (∃ v, v ≠ 0 ∧ F.Eig (1 / 2 + t * Complex.I) v) ↔ RH.SyntheticRR.IsEigenvalue t := by
+  have hr : (1 / 2 + (t : ℂ) * Complex.I).re = 1 / 2 := by simp
+  rw [F.exists_eig_iff, order_ne_zero_iff (by rw [hr]; norm_num) (by rw [hr]; norm_num)]
+  constructor
+  · intro hz
+    obtain ⟨t', ht', e⟩ := (RH.SyntheticRR.zeros_iff_eigenvalue_sac (1 / 2 + t * Complex.I)).1 (mem_zeros_of_strip hz (by rw [hr]; norm_num) (by rw [hr]; norm_num))
+    have h1 := congrArg Complex.im e
+    simp at h1
+    rwa [h1]
+  · intro ht
+    exact ((RH.SyntheticRR.zeros_iff_eigenvalue_sac (1 / 2 + t * Complex.I)).2 ⟨t, ht, rfl⟩).1
+
 end RH.GLnRoots
 
 end
 
 #print axioms RH.GLnRoots.PointsFlow.re_eq_half
 #print axioms RH.GLnRoots.surface_isEigen_iff_flow
+#print axioms RH.GLnRoots.surface_isEigen_iff_operator
+#print axioms RH.GLnRoots.flow_iff_operator

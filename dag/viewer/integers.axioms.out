@@ -1,0 +1,40 @@
+-- module Vendor/Whole/Dec31/GLnLanglands/Curves.lean f7a20b41148b6074
+-- module Vendor/Whole/Dec31/GLnLanglands/Plaquettes.lean 823fa53fe6e6bd0a
+-- module Vendor/Whole/Dec31/GLnLanglands/Reciprocity.lean 1b1508eb749b7efa
+-- module Vendor/Whole/Dec31/MeetIntegers/Crossing.lean f3bea0f32c5b83b4
+-- module Vendor/Whole/Dec31/MeetIntegers/Legs.lean a13988495f54e897
+-- module Vendor/Whole/Dec31/MeetIntegers/Orbits.lean ce423411e5114cc7
+-- module Vendor/Whole/Dec31/MeetIntegers/PrimeMeasure.lean 69f057bfd63f1b84
+-- module Vendor/Whole/Dec31/SU3Form/Character.lean 9a3de7846252e8cd
+-- module Vendor/Whole/Dec31/SU3Form/Full.lean b7a80350c41cbfe7
+-- module Vendor/Whole/Dec31/SU3Form/Monomial.lean 419b21e68c4528d3
+'RH.MeetIntegers.OrbitSystem.orbit_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.OrbitSystem.orbit_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.orbits_and_tones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.IsPos.archTerm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.integral_primeMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.explicit_primeMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.meetLen_eq_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.meetLen_eq_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.meetLen_eq_polar_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.meetLen_eq_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.turn_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.degree_eq_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.primeMeasure_at_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.MeetIntegers.degree_eq_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Form.eq_one_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Form.eq_one_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Form.not_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Form.not_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Form.loeffler_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Form.loeffler_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Form.loeffler_equidistributed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Form.loeffler_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SU3Form.loeffler_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.waves_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.waves_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.waves_wilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.waves_area_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GLnGalois.curve_symPow_automorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 25671 MB, largest Lean process 10331 MB, 9 s compiling, done

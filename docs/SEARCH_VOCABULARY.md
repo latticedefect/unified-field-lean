@@ -547,14 +547,19 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @gln: Langlands reciprocity for GL(n); cuspidal automorphic representations; Harris–Taylor
 - plain: every wave has a Galois group behind it, in every dimension
-- names: `GLnGalois` `GLnWaves` `GLnPolarized` `GLnSatoTate` `wilson_of_law` `GLnRoots` `unitary_root` `PointsFlow` `LanglandsGroup` `EigenformRepresentation` `RepresentationRamanujan` `MaassCoefficients` `constantterm` `Harris.Taylor` `principal_of_wave`
-- where: Dec29/GLnGalois, Dec29/GLnWaves, Dec27/GLnPolarized, Dec31/GLnSatoTate, Dec31/GLnRoots
+- names: `GLnGalois` `GLnWaves` `GLnPolarized` `GLnSatoTate` `wilson_of_law` `GLnRoots` `unitary_root` `PointsFlow` `GLnLanglands` `reciprocity` `Functoriality` `waves_lift` `waves_independent` `waves_area_law` `curve_symPow_automorphic` `LanglandsGroup` `EigenformRepresentation` `RepresentationRamanujan` `MaassCoefficients` `constantterm` `Harris.Taylor` `principal_of_wave`
+- where: Dec29/GLnGalois, Dec29/GLnWaves, Dec27/GLnPolarized, Dec31/GLnSatoTate, Dec31/GLnRoots, Dec31/GLnLanglands, Dec31/GLnHasseWeil
 
 ### @klein: Klein quartic; Picard modular surface; U(3) forms
 - plain: the 168-fold curve, which is one elliptic curve three times over
-- names: `kleinCount` `KleinCount` `Klein` `Loeffler` `SU3Classes` `Feit` `U\(3\)`
+- names: `kleinCount` `KleinCount` `Klein` `Loeffler` `SU3Form` `loeffler_image` `loeffler_wilson` `not_monomial` `SU3Classes` `Feit` `U\(3\)`
 - numbers: `\b168\b`
-- where: Dec29/KleinCount, Dec29/LoefflerSU3
+- where: Dec31/SU3Form, Dec29/KleinCount, Dec29/LoefflerSU3
+
+### @meetintegers: The field of integers; closed orbits of the scaling flow; the primes as periodic orbits
+- plain: meet the integers: one flow whose loops are the primes and whose notes are the zeros
+- names: `MeetIntegers` `OrbitSystem` `orbit_product` `orbits_and_tones` `primeMeasure` `explicit_primeMeasure` `meetLen_eq_polar` `levyW` `PointsFlow` `fieldOfIntegers` `ClosedOrbits` `surface_isEigen_iff_operator`
+- where: Dec31/MeetIntegers, Dec31/GLnRoots, Dec27/SyntheticRR, Dec30/WaveSystem
 
 ## Lattices and codes
 

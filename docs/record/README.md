@@ -20,6 +20,7 @@ Every result of the project, by subject, with its Lean names. [The front page](.
 | [Gravity and the waves](gravity.md) | from Einstein's equations to quantum waves near a singularity, black holes, the two statements of quantum gravity |
 | [Gauge theory and the mass gap](gauge-theory.md) | where a gap is proved, what weak coupling needs, confinement, light against gluons |
 | [Networks of curves, and Hecke waves](networks-and-waves.md) | the supersingular networks, Serre's law, one statement for both open targets, the Hurwitz quaternions |
+| [Meet the integers](integers.md) | the integers as a flow, the length where two pieces meet, `SU(3)` from one number at the prime 2, several waves as a sheet of plaquettes, Langlands at every rank |
 | [Primes and the zeta function](primes-and-zeta.md) | what the proved Riemann hypotheses give, and the forms the statement takes here |
 | [Elliptic curves, abc and the arithmetic theorems](arithmetic.md) | rank, congruent numbers, abc, Beal, isogenies, point counts |
 | [Hodge classes, Frobenius and purity](hodge-and-frobenius.md) | divisors, complex multiplication, Tate's theorem in a model, purity from the Weil conjectures |

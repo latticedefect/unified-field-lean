@@ -101,6 +101,8 @@ flowchart TB
 |---|---|---|---|
 | The Fermat tree | networks of curves | `RH.FltInputs.ramanujan_every_level` |  |
 | `GL_n` | the billiard's waves | `RH.GLnWaves.ramanujan_of_gln` | proved in accepted Lean, not built here; the zeros, `waveZerosOnLine_of_gln` |
+| `GL_n`, reciprocity | the lattice theory in two dimensions | `RH.GLnGalois.waves_area_law` | the same; the waves pairwise `Apart`: several waves are independent plaquettes |
+| `GL_3` | the `SU(3)` plaquette | `RH.SU3Form.loeffler_wilson` | the same, and Loeffler's published form |
 | RH, ERH | the billiard's waves | `RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire` | the symmetric square of every wave is entire |
 | RH | the modular surface | `RH.WaveSystem.surface_spectrum_vertical` | every tone dies at one rate; that the tones are the zeros, `surface_isEigen_iff_zeta`, needs no RH |
 | RH | the Weil form in a box | `RH.WeilGap.weil_gap` | gapped in every box, massless in infinite volume; with Zeta23's count of distinct zeros; closes like `e^{−cx}` (`bottom_le_exp`) |
@@ -203,7 +205,7 @@ The four-dimensional lattice: where the gap is proved, what weak coupling needs,
 - *towards weak coupling.* Dec25: `FixedBox`, `MagneticPath`, `WeakCoupling`, `YmChainJoins` · Dec27: `Condensation`, `DefectClimb`, `OwnTorus`, `PurityStep`, `SameTable`, `WallDrop` · Dec28: `BoundedExcess`, `CarriedColour`, `CurvatureBite`, `FreeTurns`, `OneTorusChain` · Dec29: `ActionBound`, `GapStrip`, `GapToStrip`, `StateAction`, `TwistedTorus`, `TwoEnds`, `YMLight`, `ZeroFree` · Dec30: `SwapGrowth`, `ThesisCh9` · Dec31: `BetterGauge`
 - *flux, colour, confinement, the glueball's mass.* Dec23: `CubeGlue` · Dec24: `CentreFlux`, `ColourLattice`, `FluxSpectrum` · Dec25: `IndexFlow`, `ToricCode`, `TwinObjects`, `VortexJoins` · Dec27: `ClosedLine`, `ColourClimb`, `ColourOrbits`, `PrimeOrbits` · Dec29: `CentreDuality`, `DiracHands`, `FabricDuality`, `FractalFabric`, `KerrClog`
 - *two dimensions, rotors, Lee–Yang.* Dec14: `HeckeLeeYang` · Dec22: `YangMillsTheta` · Dec23: `RotorGap`, `RotorLeeYang` · Dec24: `FlatConnections`, `OneLinkSphere`, `TorusContinuum`, `TwoDTransfer`
-- *Hecke objects as gauge weights.* Dec13: `ClassGaugeBridge` · Dec14: `HeckeAngleLaw`, `HeckeGauge` · Dec16: `WilsonBessel`, `WilsonHecke` · Dec18: `SethWilsonNotes` · Dec24: `HeckeCoupling` · Dec25: `HurwitzGauge` · Dec29: `LoefflerSU3` · Dec31: `GLnSatoTate`
+- *Hecke objects as gauge weights.* Dec13: `ClassGaugeBridge` · Dec14: `HeckeAngleLaw`, `HeckeGauge` · Dec16: `WilsonBessel`, `WilsonHecke` · Dec18: `SethWilsonNotes` · Dec24: `HeckeCoupling` · Dec25: `HurwitzGauge` · Dec29: `LoefflerSU3` · Dec31: `GLnSatoTate`, `GLnLanglands`, `SU3Form`
 
 ### Networks of curves, and Hecke waves
 
@@ -286,6 +288,12 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 | Lang–Weil with the Betti numbers as its constant | `RH.WeilRH.langWeil` |
 | Deligne's bound for `τ` from Weil II and the tower | `RH.RamanujanTau.ramanujan_tau_of_towerLefschetz` |
 | Deligne's bound for every eigenform, from constantterm/gln | `RH.GLnGalois.deligneBound_of_gln` |
+| Langlands reciprocity for `GL_n`, every rank and number field, on constantterm/gln | `RH.GLnGalois.reciprocity` |
+| every symmetric power of an elliptic curve is automorphic, over every number field, on the same | `RH.GLnGalois.curve_symPow_automorphic` |
+| Loeffler's form over `ℚ(√−7)` has the whole of `SU(3)`, on the same and on his published form | `RH.SU3Form.loeffler_image` |
+| the integers as a flow: closed orbits the primes, eigenvalues the tones of the modular surface | `RH.MeetIntegers.orbits_and_tones` |
+| the length where two pieces of the integers cross is OpenAI's Euler characteristic, polarised | `RH.MeetIntegers.meetLen_eq_polar_unconditional` |
+| the shtuka's degree is the total length of the closed orbits at its legs, and their prime measure | `RH.MeetIntegers.degree_eq_length`, `degree_eq_measure` |
 | every rational Hodge class on the powers of an elliptic curve comes from divisors | `RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors_all` |
 | a self-adjoint operator whose eigenvalues are the zeros of `ζ` | `RH.SyntheticRR.zeros_iff_eigenvalue_sac` |
 
@@ -293,7 +301,7 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 - *Hodge classes.* Dec27: `CMTorus`
 - *the Weil conjectures and `τ`.* Dec27: `WeilCurves` · Dec28: `FrobeniusCount`, `OneFrobenius`, `PhaseJoin`, `TauSheaf`, `WeilDischarge`, `WeilRoots` · Dec29: `KleinCount`, `RamanujanTau`, `Sym10Weil`, `SymPower`, `TauWeilII`, `WeilFamily`, `WeilHodge`, `WeilModel`, `WeilRH`, `WeilShtuka`, `WeilSums`
 - *synthetic cohomology and Hilbert–Pólya.* Dec27: `SyntheticRR`
-- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`
+- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`, `GLnLanglands`, `GLnHasseWeil`, `SU3Form`, `MeetIntegers`
 
 ### The step and the shtuka over ℚ
 

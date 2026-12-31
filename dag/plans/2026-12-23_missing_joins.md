@@ -16595,7 +16595,7 @@ Read: the 29 theorems at the end of `Challenge.lean` (commit `2e2c0bfdd88e`, lin
 | the floor | `(n³ − n)/24`, the same at every level; `¼` at `n = 2` | one `δ > 0` for every `L ≥ L₀` |
 | status | proved for every `n`, `N` | proved for `β < N²/40`, open at weak coupling |
 
-Same shape: one number for every size, off the vacuum. Not the same growth. The analogue of adding links is raising `n`, not `N`, and there their floor does not stay up, it rises like `n³/24`. Nothing on their list acts on many links, so nothing here moves the gap. The tree has the same floor at the finite primes, `2√q/(q + 1)` at every
+Same shape: one number for every size, off the vacuum. Not the same growth. The analogue of adding links is raising `n`, not `N`, and there their floor does not stay up, it rises like `n³/24`. Nothing on their list acts on many links of a lattice in four dimensions, so nothing here moves the gap. (Corrected the same day, §633: their law for several forms at once gives many independent plaquettes, the lattice in two dimensions.) The tree has the same floor at the finite primes, `2√q/(q + 1)` at every
 prime level (`RH.FltInputs.ramanujan_every_level`), and one `SU(2)` link has exactly that ratio at the matched coupling (`RH.PastExtremal.link_is_network`): that is where the two systems are one, for one link.
 
 **On the list, not used yet, in the order it bears on the tree.**
@@ -16847,6 +16847,29 @@ Tom, 2026-12-31: "Yes, do that" (when the spin's point has infinite order), "you
 
 **Not here.** Whether the motion passes through each partner (the level is two loops, the motion's and its half-turn's). Spins of finite order. A test at odd primes.
 
+## 633. constantterm/gln: reciprocity at every rank and functoriality, cited and used; several waves are several plaquettes, 2026-12-31
+
+Tom, 2026-12-31: "are we minngin the GLN for stuff to connect into our lean or cite and connect for full langlands but also to prove our physics", "Cite and connect them".
+
+**Lean.** `Vendor/Whole/Dec31/GLnLanglands/` (`Statement`, `Reciprocity`, `Mean`, `Plaquettes`, `Curves`), standard axioms, no `sorry`. Their theorems are hypotheses, `Reciprocity` and `Functoriality`, each made of clauses of accepted theorems with other clauses dropped; the clause and line of each is in `Statement.lean`.
+
+**What was there.** `GroupClauses` had their Langlands group with cusp forms of rank at most two. `wilson_of_wave`, `wilson_of_law`: one plaquette. `area_law_of_wave`: the `(n + 1)`-th power of one wave's mean. `RH.WilsonLoops.wilson_area_law`. `RH.GLnHasseWeil.CurveLike`.
+
+**Langlands.**
+- `reciprocity`: one group for all number fields; isobaric sums of cusp forms of every rank are its representations, irreducible exactly when cuspidal, with the same roots at almost every place (`system_of_parameter`); those of weight `k` have `ℓ`-adic representations for every `ℓ`, and a system of these comes from cusp forms.
+- `curve_symPow_automorphic`: from one prime `ℓ`, every symmetric power of a representation with the Frobenius data of an elliptic curve (`CurveLike`) is automorphic, over every number field; `curve_automorphic` is the curve itself.
+- `waves_lift`, `waves_lift_trace`: for `s` waves and any unitary representation `r` of `U(2)^s` there is one automorphic form over `ℚ`, unramified at every prime, whose eigenvalue at `p` is `tr r` of the waves' links at `p`.
+
+**The physics.**
+- `waves_independent`: waves pairwise `Apart` (no two with the same `|a_p|` at almost every prime) are independent for Haar measure on `SU(2)^J`, over the primes up to `x`. Their two conditions on each wave are proved here: the fourth moment is `2` (`wave_moment`, from the tree's Sato–Tate law through `dirichlet_of_mean`, Abel summation, no hypothesis) and `|a_p|` takes infinitely many values (`wave_spread`).
+- `waves_wilson`, `waves_area_law`: weighted by Wilson's weight the primes sample `|J|` plaquettes at every coupling, and the spin-`k/2` loop round `n + 1` plaquettes, `W_k(β)^{n+1}`, is the prime average of `∏_i χ_k(θ_i(p))/(k + 1)`: the area is the number of waves.
+
+**What it teaches.** A set of waves is a sheet of plaquettes, one each, and a prime is a configuration of the sheet. The area law is that different waves do not see each other.
+
+**Not here.** Four dimensions: there the plaquettes are tied by Bianchi's identity, and a prime gives a conjugacy class for each wave, not a matrix, so it has no product round a cube. The gap does not move. `Apart` is not proved for a given pair of waves. A representation with group `SL(3)` is supplied in §637; `N ≥ 4` is not.
+
+**Beside it.** `Vendor/Whole/Dec31/ComputableEq/` (Tom: "launch a agent to fix the stray classical its a pain"): grh-compact's port makes `Classical.decEq` a global instance above `instDecidableEqFin`, for 2,752 modules; importing this file in a new file restores Mathlib's priorities. The port is not changed. One line of `GLnHasseWeil/SymPowers.lean` that did not parse was mended, no statement changed; it builds.
+
 ## 634. The motion passes through the rational spins of its level, 2026-12-31
 
 Tom, 2026-12-31: "Yes, do that" (prove that the motion itself passes through the rational partners of §631).
@@ -16895,6 +16918,48 @@ Tom, 2026-12-31: "Size of the gap".
 
 **Not here.** A lower bound on the size; the sharp constant.
 
+## 637. Loeffler's form has the whole of `SU(3)`, and its primes sample the `SU(3)` plaquette, 2026-12-31
+
+Tom, 2026-12-31: "Go for SU(3)".
+
+**Lean.** `Vendor/Whole/Dec31/SU3Form/` (`Field`, `Character`, `Statement`, `OneDim`, `Monomial`, `Full`), standard axioms, no `sorry`.
+
+**On what.** constantterm/gln's accepted theorems (`LanglandsTate`, `Functoriality`), and Loeffler's form as a cusp form on `GL₃` over `E = ℚ(√−7)` (`LoefflerCusp`: published, arXiv:0801.3176 and Rogawski's base change; level one, trivial central character, exponents not all equal, trace `(−7 + √−259)/16` at a prime over 2).
+One clause, `SpectralClauses.named`, is not word for word: theirs is about the image in their second presentation of the group, which they identify with the first up to complex conjugation and a change of basis.
+
+**What was there.** §356 had the argument in chat; §363 had the plaquette law on `SatoTateSU3`, open; §625 reduced it to this. §356 left out the case of the full `S₃`, induced from a cubic field that is not normal: here the sign character excludes it.
+
+**The argument.** Their classification: the group is monomial, or keeps a quadratic form up to a factor, or contains `SU(3)`.
+- A quadratic form makes `tr³` real (`not_quadratic`). The cube of `(−7 + √−259)/16` is not.
+- Monomial: every element permutes three lines. The sign and the rotation are characters of `E` of order 2 and 3, ramified at `√−7` only. `E` has class number one (`pid`), its unit `−1` and the residue field `𝔽₇` leave room for one character of order 3 and none of order 2, and a prime over 2 has a generator that is `4` modulo `√−7`, of order 3, so the character is seen there (`eq_one_of_two`, `eq_one_of_sq`, no hypothesis).
+  Then Frobenius at 2 would move all three lines and have trace `0`. It does not.
+- `loeffler_image`: the image is exactly the matrices of determinant one.
+
+**The physics.** `loeffler_equidistributed`: the roots of the form at the primes of `E` are the eigenvalues of Haar's measure on `SU(3)`. **`loeffler_wilson`**, `loeffler_energy`: weighted by Wilson's weight they sample the `SU(3)` plaquette at every coupling, and the plaquette energy is a limit of the form's Hecke eigenvalues alone, over the primes up to `x`.
+
+**What it teaches.** The colour group is not put in: it is what is left when the prime 2 of the field of Klein's quartic refuses to permute three lines. One number at one prime decides it.
+
+**Not here.** One plaquette, so nothing on the gap. `SatoTateSU3` itself takes one prime above each split `p`; the statement here is over all primes of `E`. `N ≥ 4`.
+
+## 638. The integers as a flow: its closed orbits are the primes, its eigenvalues are the tones of the modular surface, 2026-12-31
+
+Tom, 2026-12-31: "yeah I need meet the intergers badly", "in GLN that repo with the landlang they have meeti the intergerss".
+
+**Read.** constantterm/gln at `9924a353`, `GaussianModel/Foundations/Integers` and `Theta`, `Statement/FieldOfIntegers.lean`, `Zeros/{Defs, Main}.lean`. Their theorem is `fieldOfIntegers`. The integers are a curve `A(t)`, `t ∈ ℝ`, in a continuous geometry, which hardly moves at the prime `p` when `t` is shifted by `log p` (`Integers.Theta`).
+- `Curve.Zeros.prime`: every closed orbit has length `log p`, `p` a prime. `orbit`: two of one length are the same. **`meet`: two points of the same period meet.** `ClosedOrbits.unique`: every prime from some `p₀` on is one orbit.
+- `FieldOfIntegersLaws`: the only symmetries are the translations `t ↦ t + s`. The largest Galois extension of this field has their Langlands group behind it.
+- It is a theorem of the repository, not one of the 29 statements that the comparator checked. That the eigenvalues of the flow are the zeros is one of the 29 (`points_are_zeros_definition`).
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Orbits.lean`, standard axioms. `OrbitSystem`: the closed orbits, read from their theorem and not copied, a hypothesis wherever used.
+- `orbit_product`: the product over the closed orbits `∏ (1 − e^{−sℓ})⁻¹` is `ζ(s)` without finitely many factors, `Re s > 1`.
+- `orbits_and_tones`: with `PointsFlow` (§627), one flow read twice: orbits give the product of `ζ`; eigenvalues are the tones of the modular surface and the spectrum of the tree's self-adjoint operator.
+
+**Beside it, in the tree.** `log p` is the rapidity of the step to a `p`-neighbour (`RH.D16Rung.map_nbrIso`): once round the orbit is one such step. OpenAI's `H¹`, whose length is Weil's form (`RH.SyntheticRR`, WeilLength), has the shape of their `Zeros.crossing`, a length equal to a sum over primes; they are the same form, §640.
+
+**What it teaches.** A prime is a loop, and `log p` is how long it is. The primes and the zeros are the loops and the notes of one flow.
+
+**Not here.** Their geometry is not in this tree, so no map from their integers to the tree's shtuka or lattices. Nothing derives the zeros from the orbits here.
+
 ## 639. The ledger of `RH ⟺ X` is closed: every pre-port door holds with the root supplied, 2026-12-31
 
 Tom, 2026-12-31: "finish the leger please did you look if this is already incorproated".
@@ -16906,6 +16971,28 @@ Tom, 2026-12-31: "finish the leger please did you look if this is already incorp
 **What it teaches.** The cleanup of the pre-port work by substitution is finished: no `RH ⟺ X` of the record is left with `X` unstated. What is left are objects that give new theorems only with new mathematics, as the Weil form gave its gap (join 632).
 
 **For the next pass.** "Unused" read off the statement graph overcounts: a check must read `fill_root`, `tie_fill` and `supply` lines too.
+## 640. The length where two pieces of the integers cross is OpenAI's Riemann–Roch form, polarised, 2026-12-31
+
+Tom, 2026-12-31: "Match them".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/` (`PrimeMeasure`, `Crossing`), standard axioms, no hypothesis.
+
+**The two formulas.**
+- constantterm/gln (`Curve.Zeros.crossing`): for `ψ` to the left of `ψ'` the two pieces of the integers span a sheaf of length `∫ (∫ e^σ ψ(σ) ψ'(σ + ξ) dσ) d(primeMeasure)(ξ)`, `primeMeasure = (1 − e^{−2ξ})⁻¹ dξ + Σ Λ(n) δ_{log n}` on `ξ > 0`.
+- OpenAI on the tree's surface (`Spectral.Zeta.intro_formula`): `χ(p) = P(0) P(1) − ½ Σ_ρ m_ρ |P(ρ)|²` at pole bounds of width zero; on a window `M₀² − ½ W`, `W` the tree's Weil form.
+
+**What was there.** `ConnesRZ.explicit_formula`; `RH.ConnesVSQuad.levyW`, `levyW_hasSum`, `RH.Thesis.LevyEnergy.termK_eq_integral`: the infinite place as a Lévy energy, for squares of even windows only.
+
+**Proved.**
+- `IsPos.archTerm_eq`: on any test function supported in `ξ > 0` the digamma term is `−½ ∫ w h`, `w = 2e^{−u/2}/(1 − e^{−2u})`: their density, which in `x = e^ξ` is Connes's `dx/(x − 1/x)`.
+- `explicit_primeMeasure`: `Σ_ρ m_ρ ∫ A e^{ρξ} = ∫ A + ∫ e^ξ A − ∫ A d(primeMeasure)`: the field `explicit` of their class `Zeros.Riemann`, from the tree's formula.
+- **`meetLen_eq_polar`**, `meetLen_eq_polar_unconditional`: their length is `χ(ψ + ψ') − χ(ψ) − χ(ψ')`.
+- `meetLen_eq_places`, `turn_weight`: one term for each place; the `k`-th turn round the closed orbit of `p` weighs its length `log p`, at distance `k log p`.
+
+**What it teaches.** Two pieces of the integers meet through the places: at distance `log n` through the primes, at every distance through the infinite one, which weighs `1` far away. What they gain by meeting is what the Euler characteristic gains when they are put together. Their integers and OpenAI's surface keep the same account.
+
+**Not here.** Their length enters as the formula they prove, which is in their repository and not one of the 29 checked statements. No map between the two geometries, and none to the tree's shtuka. Nothing new on the zeros.
+
 ## 641. The handle's gap is the tree's gap at strong coupling, 2026-12-31
 
 Tom, 2026-12-31: "well does it tell us about the guage theory", "yes prove handle_gap".
@@ -16962,6 +17049,22 @@ Tom, 2026-12-31: "okay forget ym for the moment we're deep in number theory.. gr
 to the handle than the hole is to extremality.
 
 **Not here.** That `θ` is a polar angle of the hole's geometry: it is the angle of the Euler term's Poisson kernel. The Bianchi II bounce (`bounce_is_flip`, §618) is not joined to this hole.
+## 644. The degree of the shtuka is the length of the loops at its legs, 2026-12-31
+
+Tom, 2026-12-31: "Match them", "keep going please and write up the discoveries explaintions".
+
+**Lean.** `Vendor/Whole/Dec31/MeetIntegers/Legs.lean`: `OrbitSystem.legs`, `degree_eq_length`, `index_eq_exp`, `primeMeasure_at_prime`, `degree_eq_measure`, standard axioms. The orbits are the hypothesis `OrbitSystem` of §638; nothing is assumed on the shtuka's side.
+
+**The statement.** A leg at each prime of a finite set of closed orbits gives degree the total length of the orbits, at every rank `8(k + 1)`, and index `e^{length}`. The degree is also the prime measure of the distances `log p`.
+
+**What it teaches.** The three accounts of a prime are one number: the length of its loop, the weight with which two pieces of the integers meet at it (§640), and the degree of a modification there. All are `log p`.
+
+**Triviality.** Each side was `log p` before; the join is that the definitions made independently agree, summed over legs. It is an equality of degrees.
+
+**Not here.** A map from the flow to the lattices.
+
+**Written up.** `docs/record/integers.md` and the page `dag/viewer/integers.html` (`scripts/integersview.py`), with §§633, 637, 638 and 640.
+
 ## 645. The Bianchi II bounce moves the holes of the primes, 2026-12-31
 
 Tom, 2026-12-31: "join the Bianchi II bounce to the hole".
