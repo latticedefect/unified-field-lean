@@ -125,3 +125,162 @@ stdout (Sage's mpmath); all α work is speculative.
   `color_pairwise_cos_half`, `projected_color_cos_neg_half`); six of twelve contacts share the layer's colour, `RH.ColourStack.twelve_neighbours`;
   `429 = 3 · 143`, `photon_closure_vendored`; the five-ring hop `2cos(π/5) = φ` of §7.10.3, `RH.OpenEnd.Pentagon` (`plain_spectrum`, `twisted_spectrum`) and
   `RH.OpenEnd.Shells.phase_rounds`; mass as turning between coloured steps, `RH.MassRule`, `RH.TurnCost`, `RH.TurnHand`.
+
+## The old thesis's φ chapters (12-30 evening)
+
+Tom: "The thesis's φ chapters: read ch. 3's C₄/C₃ = −φ and loop-shell mapping, ch. 5's ℚ(φ) prime splitting". Read whole: `thesis/chapters/ch3_forces.md`
+§3.2 and §3.2b (lines 328–716), `ch5_predictions.md` §5.1 (7–96) and §5.4 (189–277). Numbers to stdout (mpmath, Sage).
+
+- **The φ number theory of §5.4 is true, and most of it is already in Lean.** Frobenius on a root of `x² = x + 1` is the identity at the primes `±1 (mod 5)`
+  and the fold `x ↦ 1 − x` at `±2` (`frob_golden_vendored`, `Vendor/Dec12/Chirality.lean`; `five_isSquare_iff_vendored`;
+  `frobenius_golden`, `Vendor/Whole/Dec27/SeedShell/WickFold.lean`). The golden field's ideal counts by splitting type (`RH.GoldenResidue.c_split`,
+  `c_inert`, `c_ram`), `ζ_ℚ(√5) = ζ · L(χ₅)` (`dedekindZeta_eq`), and the residue `2 log φ/√5` with `L(1, χ₅) = 2 log φ/√5` (`residue`,
+  `LFunction_chi5_one`, `Vendor/Whole/Nov08/GoldenResidue.lean`); the icosian counts from it (`Vendor/Whole/Dec30/GoldenLadder/DedekindWire.lean`). What "split primes see the golden ratio" means as a theorem is `p ∣ F(p − 1)` at `±1 (mod 5)` and `p ∣ F(p + 1)` at `±2`, `fib_frob` (`Vendor/Whole/Dec25/PositiveGeometry/LensFrobenius.lean`). The
+  thesis's open question, GRH for `L(s, χ₅)`, is `RH.generalized_riemann_hypothesis` in the tree. The orbit-a pair `{1/φ, −φ}` is a 2-cycle of
+  `x ↦ x² − 2` because those are `2cos(2π/5)`, `2cos(4π/5)` and the map doubles the angle; Frobenius at 2 swaps them (`Vendor/Nov03/GoldenDigamma.lean`).
+  The split/inert sums of the E₈ exponents, 59 and 60, are in the thesis's own Lean (`OggPrimesAndSplitting.lean`); `60 + 59 = 119 = 120 − 1`, `120`
+  the sum of the exponents. `E_{197}` (Sage, `197a1`): `a₁₁ = 4`, `a₁₉ = −3`, `a₂₉ = 7`, `a₅₉ = 0`, modular degree 10, as the thesis says.
+- **Slips in §5.4:** the doubling orbit from the vacuum's 3 is `3, 7, 47, 2207 = L₂, L₄, L₈, L₁₆` (`cheb3_values_vendored`), not the Mersenne numbers
+  `2^{k+1} − 1`; those (3, 7, 15, 31) are the Eisenstein eigenvalues of `T_{2^k}`, a different recursion that agrees for two steps. §3.2's Bernoulli
+  claim fails from `B₁₀` (denominator `66 = 2·3·11`; `B₁₂`: `2730`, with 13), and `ζ(−3)⁻¹ = +120`, not `−Σmᵢ/σ₁⁽ᵇ⁾ = −60`. `ζ(−7)⁻¹ = 240` is true:
+  `E₄² = E₈` gives `ζ(−7) = ζ(−3)/2`, so E₈'s 240 is `2/ζ(−3)`, Euler's, through `E₄`.
+- **`C₄/C₃ = −φ`:** `C₄/C₃ = −1.618844`, 0.050% from `−φ` (Laporta's `C₄`, Laporta–Remiddi's `C₃ = 1.181241456587`). One ratio among the few the thesis
+  forms (`C₃/C₂ = −3.596`). The blind tests attached to `C₄` (only 2, 3, 5 in denominators; 263 in a numerator) are already decided by Laporta 2017's
+  semi-analytic `C₄`: its rational term `1243127611/130636800` has denominator `2¹⁰·3⁶·5²·7`, and 263 is in no numerator (old-thesis read, 12-25).
+  The thesis's compact `C₃` drops `−π² ln² 2/24` from the `100/3` bracket and evaluates to 7.767; its table of numerators is Laporta–Remiddi's and correct.
+  `C₅ = −3C₄ = 5.7367` is set against Aoyama 2012's 9.16; their 2019 value is 6.737(159).
+- **The loop–shell mapping is a change of base.** "Loop `n` probes shell `k ≈ 2.44 n`": `log₁₂(π/α) = 2.44072`, so writing `(α/π)ⁿ = 12^{−k}` gives
+  `k = 2.44 n` by definition, and `{2.4, 4.9, 7.3, 9.8}` against `{2, 5, 7, 9}` is rounding. `12672 = 2⁷·3²·11` is one of its factorings.
+
+## The same topics in thesis_final, and how they map to the Lean (12-30 evening)
+
+Tom: "look at the thesis final for this and see how it maps to the lean". Read whole: `thesis_final/09_strong_yangmills_qed_precision/chapter.md`
+§9.5 (lines 1098–3898) and §9.1.2c–d (138–250); `07_mass_spectrum` lines 112–150 and 866–915; `14_number_theory` lines 845–880 and 1080–1105.
+
+- **thesis_final already demotes most of the old thesis's QED φ claims, in its own text.** §9.5.1: the level-197 root's Taylor series gives
+  `C₂ = C₁/288 > 0`, not −0.3285, so the root does not generate the loop coefficients. §9.5.2: the loop-to-lepton table is withdrawn
+  (Tom, 2026-10-05). §9.5.1: the `C₂` motive is `√−3` CM at level 27, not the golden `√5` sector. §9.5.6d: through four loops QED's periods
+  use only the orders `{2, 3, 4, 6}`; `π/5` and `√5` never occur; φ enters `C₄` only through the near-cancellation `C₄ + φC₃ = −0.000957`
+  between the open-line (−0.7126) and closed-loop (+0.7116) classes; 167, 197, 263, 349 occur in `C₄`'s 95 numerators at chance rates and no
+  level-167 or level-197 object enters its 22 elliptic constants. §9.5.8: the `{2, 3, 5}` denominator rule fails at four loops
+  (`1243127611/130636800`, 21, 63). §9.5.9: the von Staudt–Clausen claim is withdrawn (`B₁₀`, `B₁₂`). §9.5.7: the Aoyama-2012 comparison is
+  withdrawn (their 2025 Set V is 6.800(128)). §9.5.6 is real QED work, independent of the framework: `C₂`, `C₃` from the 72 graphs with derived
+  masters, `C₃` to 156 held-out digits; `C₄`'s reference blocks to 35 digits; the triple vacuum-polarization chain to all 36 printed digits.
+- **Still in thesis_final, and empty:** the loop–shell mapping (§9.5.9, "[identification]"): `2.44 = log₁₂(π/α)`, a change of base.
+- **Its Lean for §9.5 is Sage plus `sorry`.** `thesis_final/lean/LeanSage/Tactic.lean`: for a statement the tactic `sage` asks Sage, and on
+  "True" closes the goal with `sorry`. `QEDLoopCoefficients.lean` closes 29 of 31 theorems that way, `QEDPrecisionApplications.lean` 11 of 11,
+  `C5Mechanism.lean` 3 of 7; all are integer identities (`17101 = 7²·349`), none states a QED coefficient.
+- **What the tree proves (kernel) for these sections:** `RH.ThesisCh9` (`Vendor/Whole/Dec30/ThesisCh9/Checks.lean`): the empty FCC shells by
+  the easy half of Legendre (`not_sum_three_sq`, `fcc_empty`), the fifteen shell counts and the 248 (`fcc_shells`, `fcc_cumulative`), the
+  composite Hecke degrees as divisor sums (`sigma_degrees`), the "cross-loop prime pattern" forced by the degree for every `n`
+  (`primeFactors_window`, `primes_seven`), and the `2/13` as one of 17 small fractions in Volkov's window (`fractions_within`). The orders
+  `{1, 2, 3, 4, 6}` are `RH.ThesisCh9.crystallographic_restriction` (`Tiling.lean`). `ζ(−1), ζ(−3), ζ(−5), ζ(−7)` are Mathlib's
+  `riemannZeta_neg_nat_eq_bernoulli`.
+- **The golden field (ch. 14 (H), ch. 9 §9.1.2c–d, ch. 7).** thesis_final states `ζ_ℚ(√5) = ζ · L(χ₅)` and that Deligne's local bound does
+  not prove the global RH of either factor. In the tree: `RH.GoldenResidue.dedekindZeta_eq`, `residue`, `LFunction_chi5_one`; GRH for
+  `L(s, χ₅)` is `RH.generalized_riemann_hypothesis`, and the critical line for `ζ_ℚ(√5)` is `RH.OpenAIERH.dedekindZeta_criticalLine`. ch. 14
+  withdraws "split primes annihilate the cuspidal trace". ch. 7 corrects the doubling tower to `L₂, L₄, L₈, L₁₆` (`cheb3_values_vendored`)
+  and the Heegner split to `(D/167)`.
+- **One conflation left in thesis_final (§9.1.2d):** "5 ramifies, so the golden pair collapses; 7 is inert, so it survives, shifted". The
+  golden newform at 167 (Sage: field `x² + x − 1`) has `a₂ = a₀`, `a₃ = −a₀ − 1`, `a₅ = −1`, `a₇ = a₀ − 2` (minimal polynomials
+  `x² + x − 1`, `x² + x − 1`, `x + 1`, `x² + 5x + 5`), as the chapter says; but `a_p` is rational below 1100 at
+  `5, 11, 47, 109, 167, 271, 283, 293, 487, 733, 911, 1021`: 5 split primes of 88 and 6 inert of 94. Whether `a_p` lies in ℚ is a fact about
+  the coefficient field, the conjugation `φ ↦ 1 − φ` between two forms; whether `p` splits in ℚ(√5) is Frobenius in the field's own Galois
+  group. They are independent. In Lean: on the golden plane every operator commuting with `B₂(167)` is `m + nφ` (`RH.OneRule.golden_commutant`,
+  `golden_traces`), with `a₂`, `a₃` checked (`two_and_three`); `a₅ = −1` and `a₇ = a₂ − 2` (so `−φ − 2` on the wave where `a₂ = −φ`) are not yet, though `B5_167`, `B7_167` and
+  the Hecke products are in the thesis framework (`HeckeMultiplicativity167.lean`, by `native_decide`).
+
+## Speculation: where φ is exact — the golden abelian surface at 167 (12-30 evening)
+
+Tom: "I need you to speculate this is close but almost.. we have frontier math in this repo.. you want to try to connect and massage it in?"
+Numbers to stdout (Sage 10.9: `Newforms(167)`, Dokchitser L-values, functional equations checked to 1e-15). Hypotheses are named; the
+physics readings are speculative.
+
+**The picture.** Every φ in this work is the real multiplication of one object: the golden abelian surface `A` at level 167, the
+two-dimensional piece of `J₀(167)` cut out by the golden plane, on which the Hecke algebra is `ℤ[φ]` (`RH.OneRule.golden_traces`;
+`T₂² + T₂ − 1 = 0` there, so `T₂` is a unit, `T₂(T₂ + 1) = 1`). The thesis's near-golden numbers are attempts to read invariants of `A`.
+The frontier theorems decide which readings are exact.
+
+1. **Its Frobenius (Weil/Deligne, joint Sato–Tate).** Atkin–Lehner sign `+1` at 167. For 3,243 primes below 30,000, with `x, y` the two
+   normalized traces `a_p/√p` in the two embeddings: `E[x²] = 0.977`, `E[x⁴] = 1.935` (semicircle 1, 2), `E[xy] = −0.017`, `E[x²y²] = 0.991`
+   (independent: 0, 1). So the two Satake angles are independent semicircles, as joint Sato–Tate says for two non-twist newforms. The
+   thesis's "collapse" (`a_p ∈ ℚ`) is the diagonal `θ_p = θ_p^σ`, density zero: 42 primes below 30,000, `≈ 2.5 √x/log x` at
+   `x = 10³, 3·10³, 10⁴, 3·10⁴` (2.18, 2.49, 2.86, 2.50), the Lang–Trotter shape. **Massaged §9.1.2d:** collapse is the Lang–Trotter
+   diagonal of joint Sato–Tate, not ramification or inertia in ℚ(√5).
+2. **Its rank (Gross–Zagier, Kolyvagin–Logachev, BSD).** `L(f, 1) = 0` and `L′(f, 1) = 0.81964, 1.11670` in the two embeddings: analytic rank
+   one over `ℤ[φ]`, so `A(ℚ)` has rank 2 and finite Sha (GL₂-type theorems; the tree has the rank statement for elliptic curves over ℚ,
+   `weakBSD`, and Waldspurger's template in `RH.CongruentNumber`). The class-number-one discriminants with 167 split are exactly
+   `−43, −67, −163`: their Heegner points live on `A(ℚ)`.
+3. **The golden units are exact (Kohnen–Zagier, Gross–Kohnen–Zagier).** `√D · L(f ⊗ χ_{−D}, 1)`, proportional to `c(D)²`, is
+   `28.90446, 1.61079, 44.16208` (embedding `a₂ = −φ`) and `1.59882, 28.68962, 16.74304` (embedding `a₂ = φ − 1`) at `D = 43, 67, 163`.
+   The ratios are `φ⁻⁶ = 0.0557281` and `4/φ² = 1.5278640`, and `φ⁶ = 17.9442719` and `4φ² = 10.4721360`, to every printed digit: exactly
+   `c(43) : c(67) : c(163) = −1/φ : φ² : 2` (up to signs), thesis_final ch. 7's values. By Gross–Kohnen–Zagier the Heegner points of these
+   discriminants lie on one `ℤ[φ]`-line of `A(ℚ) ⊗ ℝ` at positions `c(D)`.
+   - **Hypothesis H-ladder (exact, signs open):** `y₋₆₇ = ±T₂⁻³ y₋₄₃` and `y₋₁₆₃ = ±2 T₂⁻¹ y₋₄₃` in `A(ℚ) ⊗ ℚ`, since `c(67)/c(43) = −φ³ = −T₂⁻³`
+     and `c(163)/c(43) = −2φ = −2T₂⁻¹` on the embedding `a₂ = φ − 1`. A rung of the golden ladder is one Hecke step at 2, and the units
+     `±φⁿ` of `ℤ[φ]` are the whole ladder (Dirichlet). The squares are confirmed; the signs need the points themselves.
+   - **Hypothesis H-index:** the Heegner points of `−43` and `−67` generate `A(ℚ)` over `ℤ[φ]` up to torsion (their `c` are units); that of
+     `−163` has index `N(2) = 4`. In BSD over `K = ℚ(√−D)` the 4 should be a Sha, Tamagawa or Manin factor of the twist. **Massaged
+     "three rungs of the lepton ladder":** two of the three are rungs, the third is twice a rung.
+4. **Why QED cannot be massaged.** Through four loops QED's periods are level-6 motives with orders `{2, 3, 4, 6}`
+   (`RH.ThesisCh9.crystallographic_restriction` is the matching lattice theorem); `√5` is not among them, so under the period conjecture
+   `C₄ + φC₃ ≠ 0`, and the 0.05% is a cancellation between classes. **Speculation H-icosian:** φ would enter loop periods exactly only on a
+   five-fold vacuum, the icosians (H₄), whose counts are `120 ζ_ℚ(√5)(s − 1)·Σσ*₂(n)n^{−s}` (`lseries_icosians_zeta`), with residue
+   `2 log φ/√5` (`RH.GoldenResidue.residue`): the FCC vacuum gives crystallographic periods, the icosian vacuum golden ones.
+
+**What it teaches.** φ is exact where it is the real multiplication of `A`: in its Hecke algebra, in its Mordell–Weil lattice (Heegner points
+at units), and in the central values of its twists. It is a near-miss wherever the thesis puts it into a crystallographic object (QED on
+FCC, the splitting of primes). The next exact targets: the signs in H-ladder (Heegner points on `A`, or the weight-3/2 form itself),
+and the factor 4 at `−163`.
+
+### The 4 at −163, chased (12-30 evening)
+
+Tom: "Chase the 4 at −163: find whether Sha, Tamagawa or Manin factors give the index 4". Sage throughout; BSD-conditional where marked.
+
+- **What cancels.** The Heegner index ratio 4 is the square root of `BSD(A⁻¹⁶³)/BSD(A⁻⁴³) = 16` (the products `∏σ √D L(f^σ ⊗ χ₋D, 1)`
+  are 46.2130, 46.2130, 739.408). The D-independent factors cancel in it: the Manin constant; `c₁₆₇ = 1` (Sage), the same for every twist since
+  `χ₋D(167) = +1`; rational torsion trivial (`A(ℚ)_tors = 1`, and `A^D[2] = A[2]`); the real components; the 2-adic factors (all three
+  `D ≡ 3 mod 8`). The uniform scaling of `√D·L` against BSD was checked on the rank-one curve 83a (same three split discriminants): ratios
+  `1 : 1 : 2.25` against `L/Ω = 8, 8, 18 = Sha·c = 4·2, 4·2, 9·2`, with `c_D = #E(𝔽_D)[2] = 2` each time.
+- **Tamagawa: half of the 4.** At the twisting prime the twist has component group `A[2]` with Frobenius, so `c_D(A^{−D}) = #A(𝔽_D)[2]`.
+  `a₄₃ = −8a₀ − 7`, `a₆₇ = 2a₀ − 1` are odd, `#A(𝔽₄₃) = 2129`, `#A(𝔽₆₇) = 4895 = 5·11·89`: `c = 1`. `a₁₆₃ = 1 ± √5 = 2φ`-type is even,
+  `#A(𝔽₁₆₃) = 163² − 5 = 26564 = 2²·29·229`: Frobenius is unipotent on `A[2] ≅ 𝔽₄²` but not 1, so `c₁₆₃ = 4`. This gives a factor 2 of the index.
+  **Why, golden:** `A[2]` is a plane over `𝔽₄ = ℤ[φ]/2` and the 2-torsion field is icosahedral: the mod-2 traces of 3,243 Frobenii fall in
+  the classes `0, 1, w, w + 1` at `0.263, 0.345, 0.194, 0.199`, against `A₅ = SL₂(𝔽₄)`'s `4/15, 1/3, 1/5, 1/5`. Frobenius at 43 and 67 is a
+  120° turn of the icosahedron (trace 1, no fixed 2-torsion); at 163 it is a half-turn (trace 0, an involution fixing one `𝔽₄`-line).
+- **Manin: none of it.** It is the same for every `D`. The golden surface is principally polarized: modular degree 4, `A ∩ B = (ℤ/2)⁴ = A[2]`,
+  so the modular polarization is twice a principal one, and `A[2]` is shared with the 12-dimensional factor (a congruence mod 2).
+- **Sha: the other half (BSD-conditional).** `|Sha(A⁻¹⁶³)| = 4·|Sha(A⁻⁴³)| = 4·|Sha(A⁻⁶⁷)|`. On a principally polarized surface with `ℤ[φ]`
+  acting self-adjointly, an alternating Cassels–Tate pairing makes the 2-part of Sha symplectic over `ℤ[φ] ⊗ ℤ₂`, of order `16ᵏ`; a ratio
+  4 needs a **non-alternating** pairing on one of the two (possible on an `𝔽₄`-line, `⟨x, y⟩ = Tr(xy)`), the Poonen–Stoll case, where the
+  principal polarization does not come from a rational divisor. **Hypothesis H-PS:** exactly one of `A⁻⁴³` (with `A⁻⁶⁷`) and `A⁻¹⁶³` has a
+  non-alternating Cassels–Tate pairing. Test: a 2-descent on both twists, or Poonen–Stoll's class directly.
+- **So the 4 = 2 × 2:** a Tamagawa 2 from an icosahedral half-turn at 163, and a Sha 2 that forces a Poonen–Stoll pairing. The thesis's
+  third "rung", `c(163) = 2`, is a rung times the norm-4 defect these two make.
+
+### The golden surface as a genus-2 Jacobian, and the absolute Sha of its twists (12-30 evening)
+
+Tom: "Find the golden surface as a genus-2 Jacobian in LMFDB and check its BSD data".
+
+- **Already in the tree (2026-11-17):** the golden plane is the Jacobian of `C: y² + (x³ + x + 1)y = x⁵ − x² − x − 1`, LMFDB `27889.a.27889.1`
+  (conductor `167²`, the newform `167.2.a.a`): point counts and Euler factors at 2, 3 (`.lake/ym_gap/YMGap/GoldenCurve.lean`), at 5, 7, 11, 13,
+  and the reduction at 167, two non-split nodes matching the flip's two exchanged pairs (`GoldenJacobian.lean`). The BSD data and the twists
+  were not there.
+- **LMFDB's BSD data for `J(C)`** (read 12-30): root number `+1`, Mordell–Weil rank 2 (proved), 2-Selmer rank 2, torsion trivial, Tamagawa
+  product 1, **Sha = 1 (proved)**, real period `7.33267199028674`, regulator `0.124824235`, leading coefficient `0.9152951717 = Ω·Reg`;
+  endomorphisms RM, Sato–Tate group `SU(2) × SU(2)`; 2-torsion field the quintic `5.1.1784896.1` (`1784896 = 2⁶·167²`) with Galois
+  group `5T4 = A₅`, mod-2 image `2.12.2`. This confirms every number used above: principal polarization, trivial torsion, `c₁₆₇ = 1`,
+  the product Sato–Tate group, and the icosahedral 2-torsion.
+- **The twists' periods, computed:** Sage's period matrix of `Y² = P(x)`, `P = 4f + h² = x⁶ + 4x⁵ + 2x⁴ + 2x³ − 3x² − 2x − 3`, gives the
+  real period `7.33267199028673986`, LMFDB's to every digit. The same for `Y² = −D·P(x)` (a model with good reduction at 2 since
+  `−D ≡ 1 mod 4`, minimal at `D`) gives `0.268680, 0.172436, 0.0708788` and **`L(A⁻ᴰ, 1)/Ω = 4.0000, 4.0000, 64.000`** at `D = 43, 67, 163`.
+  Torsion of all three twists is trivial (point counts below 200). So, BSD-conditional: **`|Sha(A⁻⁴³)| = |Sha(A⁻⁶⁷)| = 4`,
+  `|Sha(A⁻¹⁶³)| = 64/4 = 16`.**
+- **The pairing type.** A Sha of order 4 with `ℤ[φ]` acting is the line `𝔽₄`, which carries no alternating `ℤ[φ]`-compatible pairing,
+  so on `A⁻⁴³` and `A⁻⁶⁷` the Cassels–Tate pairing is **non-alternating** (Poonen–Stoll class `c ≠ 0` with `⟨c, c⟩ = 0`, so `#Sha`
+  still a square). The curves agree: `P mod 43` and `P mod 67` are products of two cubics, so `C⁽⁻ᴰ⁾(ℚ_D) = ∅` and `C⁽⁻ᴰ⁾(ℚ) = ∅`, while
+  cubic points give degree-1 divisors locally at `D`; points exist at ∞, 2 and 167. No rational points on any twist to height 3000 (PARI).
+  `C⁽⁻¹⁶³⁾` has points over `ℚ₁₆₃` (`P mod 163` has two linear factors). **H-PS, sharpened:** the non-alternating pairing sits on the
+  two "unit" twists `−43, −67`, with `Sha ≅ 𝔽₄` and `c` the class of `Pic¹`; the `−163` twist has `|Sha| = 16`.
+- **The 4 at −163 restated with absolute numbers:** `BSD(A⁻ᴰ) = |Sha|·c_D = 4·1, 4·1, 16·4`. The ratio 16 is Sha's 4 (16 against 4) times the
+  Tamagawa 4 (the icosahedral half-turn at 163). The unit `c(43)` is not "trivial Sha": it is the smallest Sha these twists allow, an `𝔽₄`-line.
