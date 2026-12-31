@@ -35,11 +35,23 @@ Solutions on rational intervals `[a, b]`, moved into the table by one `g ∈ W`,
 A diagonal choice `N ħ → ∞` serves all of them, and a state that follows a member at accuracy `η` follows every solution within `η` of it.
 The states are chosen for each `ħ` with an accuracy that goes to `0`; the fields are continuous functions of the configuration and the sums over the lattice tend to the integrals over the circle.
 
-## 5. What is not claimed
+## 5. A power of `1/ħ` (`RateLimit.lean`)
+The proof of §3 compares with fixed bounds and loses `e^{−C(n+1)²}`. Measured against the packet's own norm the factors exponential in the number of points cancel. With `m = n + 1`:
+* **Stability** (`ClassicalStable*.lean`, `exists_lattice_stable`): the variations of the classical lattice near a Gowdy wave are at most `C m²` times their start, by the energy estimate of §2 applied to the linearised equation.
+* **Width** (`RiccatiBound.lean`): so `‖M‖ ≤ 2·card J·C m² = 4C m³` and `Im M ≥ (4C m³)⁻¹`.
+* **Moments** (`GaussForm.lean`): for `Q(ξ) ≥ c|ξ|²`, `∫ |ξ|^{2k} e^{−Q/ħ}` is at most a power of `m`, times `(ħ/c)^k`, times `∫ e^{−Q/ħ}`; no determinant is left. The area weights `y_j^{−2}` change by a bounded factor in all on a ball of radius `1/(8m)`.
+* **Remainder** (`Uniform.lean`, `Residual.lean`, `StepRate.lean`): with a cut-off of radius `ρ/m` the constant of the residual is at most a constant times `m¹⁸` (`resK_poly`).
+* Together the square of the relative error is at most a constant times `ħ m³⁶ m¹² = ħ m⁴⁸` (`relE_poly`), so `ħ m⁴⁸ → 0` is enough: `m = ħ^(−1/49)`. The power is what the estimates give and has no meaning.
+
+## 6. The target and what is open in it (`Target.lean`, `Demands.lean`)
+`RootIIJoint`: (1) `N ħ ≥ ħ^(−α)`; (2) every solution is followed by unit states of bounded energy; (3) such states follow nothing but solutions of the field equations. Proved: (1), and (2) without the bound of the energy.
+* **The bound of the energy, on paper.** At the first time `a` the packet has energy `c₀(ħ² ∑ y_j²‖∇_jφ‖² + e^{−2a} ∫ cpl |φ|²)/‖φ‖²`, `c₀ = m/(2L)`; `|p_j| ≤ C/m` and `cpl ≤ C/m` near the path, and the rest is a power of `m` times `ħ`. Afterwards the energy does not increase
+  (`gowdy_energy_antitone`), and the lowest energy is not negative.
+
+## 7. What is not claimed
 * **The converse.** Solutions are followed; nothing says that every path followed by states is a solution. The lattice follows the wave map equations, which are Einstein's equations for `P` and `P'`. The equations for `λ` need on top that the
   total momentum round the circle is zero (`Root.total_flux_zero`), and the lattice also follows wave maps that break this (`Flux.lean`, `follows_nonzero_flux`, from the independent checker).
-* **A rate.** The constants of the proof lose a factor `e^{−C(n+1)²}`, so the `N ħ` it gives grows like `√log(1/ħ)` at best. A better rate needs estimates of the packet that are uniform in the number of points.
 * **A clause without dynamics.** `ClassicalLimit` alone does not test the evolution of a general `GowdyField`, whose fields `φ τ` may depend on the time; for the lattices, whose fields do not, it does (`Strict.lean`, `frozen_fails`).
 * The state depends on the solution and on the interval of times.
-The number of points goes to infinity as `ħ → 0`, and no rate is given: `N ħ` may grow slowly. At a fixed `ħ` nothing is said about `n → ∞`; that is the order of the limits in `Root.GowdyExistence` and `RootIIRen`, which stay open.
+At a fixed `ħ` nothing is said about `n → ∞`; that is the order of the limits in `Root.GowdyExistence` and `RootIIRen`, which stay open.
 Solutions that touch the walls of the table are outside `ClassicalLimit`, whose hypothesis is the open table.
