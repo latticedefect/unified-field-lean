@@ -465,3 +465,4 @@ These rational states lie on the body's own path. Off the middle level a motion 
 started at `(1, 8, 2)` passes through infinitely many rational spins (`top_123_motion`).
 One statement puts the pieces together (`circle_and_handle`, `CircleHandle.lean`). While the body moves, Frobenius is on Ramanujan's circle `|α| = √p`. At a steady spin about a stable axis the node is a circle as well: over `ℝ` its smooth points embed
 in the unit circle of `ℂ` (`real_node_circle`). Only the handle, the middle axis, is a line, `ℝˣ`, along which the flip walks as a boost. At `ℓ ≡ −1 (mod 4N)` Frobenius's sign tells the line from the circles.
+The gap between them is the tree's gap (`handle_gap`, `HandleGap.lean`): the moving body's trace is `2√ℓ cos θ`, the handle's is `ℓ + 1 = 2√ℓ cosh η`, and `(ℓ + 1) − λ = 2√ℓ(cosh η − cos θ) ≥ (√ℓ − 1)²`, `RH.BoostRotation`'s strong-coupling gap.

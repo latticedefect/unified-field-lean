@@ -16906,3 +16906,19 @@ Tom, 2026-12-31: "finish the leger please did you look if this is already incorp
 **What it teaches.** The cleanup of the pre-port work by substitution is finished: no `RH ⟺ X` of the record is left with `X` unstated. What is left are objects that give new theorems only with new mathematics, as the Weil form gave its gap (join 632).
 
 **For the next pass.** "Unused" read off the statement graph overcounts: a check must read `fill_root`, `tie_fill` and `supply` lines too.
+## 641. The handle's gap is the tree's gap at strong coupling, 2026-12-31
+
+Tom, 2026-12-31: "well does it tell us about the guage theory", "yes prove handle_gap".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/HandleGap.lean`, `handle_gap`, standard axioms, no hypothesis named.
+
+**Used by name.** `factor_turn` (§629), `racket_pair` (§618), and `RH.BoostRotation` (Dec13): `rapidity`, `angle_of_ramanujan`, `vacuum_eq`, `gap_eq`, `gap_ge`, `gap_pos`. Those are the gap of ym_gap's class walk (`strong_gap` at `q = 3`) and the `Δ = (√q − 1)²` of `dag/YM_MAP.md`.
+
+**The statement.** At an odd prime `ℓ` where a top with whole moments and spin is on the level of no axis:
+- its factor is `(1 − αX)(1 − ᾱX)`, `|α| = √ℓ`, with real trace `λ = α + ᾱ = 2 Re α = 2√ℓ cos θ`, a rotation;
+- the handle's pair `(1, ℓ)` has the factor `1 − (ℓ + 1)X + ℓX²` and trace `ℓ + 1 = 2√ℓ cosh η`, `η = ½ log ℓ`, a boost;
+- `(ℓ + 1) − λ = 2√ℓ (cosh η − cos θ) ≥ (√ℓ − 1)² > 0`.
+
+**What it teaches.** The handle is the vacuum of the gauge network, and the moving body is its matter. The lag between the boost and the turn is the strong-coupling gap, the same `(√ℓ − 1)²` for every body.
+
+**Not here.** Weak coupling (`SmallBox N β` at large `β`) and the transport to the continuum, the two open links of Yang–Mills: this is one prime and one body, not the lattice `ℤ⁴`.
