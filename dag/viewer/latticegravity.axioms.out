@@ -7,6 +7,8 @@
 -- module Vendor/Whole/Dec30/ThesisDirac/WaysEinstein.lean 6c92f042b1c74bf6
 -- module Vendor/Whole/Dec30/ThesisDirac/WaysField.lean 44b9ab446f3eb9f1
 -- module Vendor/Whole/Dec30/ThesisDirac/WaysTree.lean 8eeb1e814c6e4926
+-- module Vendor/Whole/Dec30/WaysJoins/CellLaws.lean 5abe9e713718b11b
+-- module Vendor/Whole/Dec30/WaysJoins/CellWaves.lean 876143f1be244a71
 -- module Vendor/Whole/Dec30/WaysJoins/Crosses.lean 5833e1c31012b1ba
 -- module Vendor/Whole/Dec30/WaysJoins/FrobeniusWays.lean 4248e9d975febc4a
 -- module Vendor/Whole/Dec30/WaysJoins/HurwitzStars.lean 212a965dc81a3aa5
@@ -15,7 +17,9 @@
 -- module Vendor/Whole/Dec30/WaysJoins/ReggeTableB.lean 77b2615966ff2eff
 -- module Vendor/Whole/Dec30/WaysJoins/Round.lean 2b091ba0e981c66c
 -- module Vendor/Whole/Dec30/WaysJoins/RoundEinstein.lean 985ee328c47e12a9
--- module Vendor/Whole/Dec30/WaysJoins/Splitting.lean 18b04ac43f7f7d21
+-- module Vendor/Whole/Dec30/WaysJoins/Splitting.lean 8e0ffd207cf255f3
+-- module Vendor/Whole/Dec30/WaysJoins/WaveCosines.lean b648a4ef2c5ef503
+-- module Vendor/Whole/Dec30/WaysJoins/WaveSpeed.lean d4cb3476c361978f
 'RH.ThesisDirac.way_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.wayCurv_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisDirac.wayCurv_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -60,6 +64,24 @@
 'RH.WaysJoins.departure_is_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.rounder' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.rounder_by_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.strain_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.move_strain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.hole_curv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.own_strain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.cubic_of_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.wave_iff_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.cellWave_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.cubic_is_crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.wave_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.real_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.waves_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.speeds_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.waves_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.split_spinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.split_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.split_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaysJoins.cube_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.across_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.eighth_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaysJoins.eighth_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -80,4 +102,4 @@
 'RH.HalphenFlow.flow_ricci_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Jitterbug.isDesign_four_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DimensionVelocity.e8Shell_isDesign_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 29021 MB, largest Lean process 10595 MB, 27 s compiling, done
+memguard: lowest available 32534 MB, largest Lean process 10348 MB, 25 s compiling, done
