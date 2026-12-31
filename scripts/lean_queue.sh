@@ -35,6 +35,7 @@ case "$1" in
   *Ports/OpenaiErh/*|OAI.*|*Vendor/Whole/Dec24/DensityFunctional*|*Vendor.Whole.Dec24.DensityFunctional*) POOL=o; SLOTS=${SLOTS:-2} ;;
   *Vendor/Whole/Dec25/ToricCode*|*Vendor.Whole.Dec25.ToricCode*) POOL=t; SLOTS=${SLOTS:-2} ;;
   *Vendor/Whole/Dec25/HurwitzWalk*|*Vendor.Whole.Dec25.HurwitzWalk*|*Vendor/Whole/Dec25/EichlerNew*|*Vendor.Whole.Dec25.EichlerNew*|*Vendor/Whole/Dec25/SpinCharacters*|*Vendor.Whole.Dec25.SpinCharacters*|*Vendor/Whole/Dec25/TwinObjects*|*Vendor.Whole.Dec25.TwinObjects*|*Vendor/Whole/Dec25/RootIILimit*|*Vendor.Whole.Dec25.RootIILimit*|*Vendor/Whole/Dec25/CircleBox*|*Vendor.Whole.Dec25.CircleBox*|*Vendor/Whole/Dec25/HurwitzGauge*|*Vendor.Whole.Dec25.HurwitzGauge*|*Vendor/Whole/Dec25/TorusJoins*|*Vendor.Whole.Dec25.TorusJoins*|*Vendor/Whole/Dec25/NoEscape*|*Vendor.Whole.Dec25.NoEscape*|*Vendor/Whole/Dec25/SymSqEntire*|*Vendor.Whole.Dec25.SymSqEntire*|*Vendor/Whole/Dec25/YmChainJoins*|*Vendor.Whole.Dec25.YmChainJoins*|*Vendor/Whole/Dec25/WaveDoors*|*Vendor.Whole.Dec25.WaveDoors*|*Vendor/Whole/Dec25/Rank16Joins*|*Vendor.Whole.Dec25.Rank16Joins*|*Vendor/Whole/Dec25/InputJoins*|*Vendor.Whole.Dec25.InputJoins*|*Vendor/Whole/Dec25/LimitsAreArea*|*Vendor.Whole.Dec25.LimitsAreArea*|*Vendor/Whole/Dec25/YmGapSupplied*|*Vendor.Whole.Dec25.YmGapSupplied*|*/scratchpad/stitch/*) POOL=e; SLOTS=${SLOTS:-6} ;;
+  *Vendor/Whole/Dec30/FreeString*|*Vendor.Whole.Dec30.FreeString*) POOL=fs; SLOTS=${SLOTS:-3} ;;
   *) POOL=p; SLOTS=${SLOTS:-2} ;;
 esac
 DIR=.lake/lean_queue
