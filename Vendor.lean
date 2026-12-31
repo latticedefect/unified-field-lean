@@ -16163,6 +16163,7 @@ import Vendor.Whole.Dec30.FreyChain.Axioms
 import Vendor.Whole.Dec30.TwinPrime.ParityInput
 import Vendor.Whole.Dec30.TwinPrime.FrickeCharacter
 import Vendor.Whole.Dec30.TwinPrime.TwinFrey
+import Vendor.Whole.Dec30.TwinPrime.TwinForced
 import Vendor.Whole.Dec30.TwinPrime.CubicReduction
 import Vendor.Whole.Dec30.TwinPrime.CubicTorus
 import Vendor.Whole.Dec30.TwinPrime.CubicCharacter

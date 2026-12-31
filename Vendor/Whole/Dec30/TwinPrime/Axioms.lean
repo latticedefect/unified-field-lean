@@ -10,6 +10,7 @@ import Vendor.Whole.Dec30.TwinPrime.QuarticCount
 import Vendor.Whole.Dec30.TwinPrime.ParityInput
 import Vendor.Whole.Dec30.TwinPrime.FrickeCharacter
 import Vendor.Whole.Dec30.TwinPrime.TwinFrey
+import Vendor.Whole.Dec30.TwinPrime.TwinForced
 import Vendor.Whole.Dec30.TwinPrime.OcticSums
 import Vendor.Whole.Dec30.TwinPrime.HasseDavenport
 import Vendor.Whole.Dec30.TwinPrime.Anderson
@@ -230,3 +231,10 @@ import Vendor.Whole.Dec30.TwinPrime.QuarticOctic
 #print axioms RH.TwinPrime.twinFrey_good_hole
 #print axioms RH.TwinPrime.twin_pair_past_edge
 #print axioms RH.TwinPrime.twin_frey_chain
+#print axioms RH.TwinPrime.two_fricke_signs_equal
+#print axioms RH.TwinPrime.twin_reduce_alike
+#print axioms RH.TwinPrime.twin_primes_reduce_alike
+#print axioms RH.TwinPrime.twin_prime_rank_parity
+#print axioms RH.TwinPrime.twin_prime_rank
+#print axioms RH.TwinPrime.kissing_twins
+#print axioms RH.TwinPrime.twin_forced_chain

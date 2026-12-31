@@ -15212,3 +15212,27 @@ The axiom prints are in `ThesisCh5/Axioms.lean`, `NetworkAxioms.lean` and `Every
 **What it teaches.** Chapter 5's photon-first statement is a theorem about every lattice family with Ward's q + 1 and Eichler's balance once Ramanujan holds, and Ramanujan holds at every prime level. The 167 network is one instance; its Φ₂, Frobenius and golden facts are the only statements that are its own. The heavy chains now sit only under the theorems that use them: Serre's law under the tower and the free energy, FLT's every-level chain under the every-level instance.
 
 **Triviality.** `family_band` is `eigen_sq_le` with a square root. The family and every-level statements are `photon_first` and `hop_le` applied to it. The content is the layout and the generality: one statement for every family, proved once.
+
+## 552. It is all forced: at every twin prime pair the twin Frey curve's rank parity is fixed by p mod 8, 2026-12-30
+
+Tom, on the twin Frey curve and its Hodge surface: "or its all forced adn the stable dimensions drive it". Lean: `Vendor/Whole/Dec30/TwinPrime/TwinForced.lean` (`RH.TwinPrime`, 7 names added to `Axioms.lean`, all standard, no `sorry`; built under `scripts/memguard.sh`; commit f47cb9f4e).
+
+**Correction.** Joins 532 and 549 carried the factor `χ₈(n) χ₈′(n + 2)` in `twin_frey_parity` and `two_fricke_signs` as a character mod 8. It is identically 1 on odd `n` (the exponent of `−1` is `(n + 1)(n + 3)/4`, even): `RH.FreyChain.chi8_mul_chi8'`, proved first in join 542.
+
+**What was there**, used by name. `RH.FreyChain.chi8_mul_chi8'`, `chi8'_sq`, `twin_parity_nodes`, `twin_parity_rank`, `TwinFreySign` (join 542; the rank theorem through the tree's weakBSD); `two_fricke_signs` (join 549); `six_dvd_succ_of_twin`; `RH.ErgoHecke.mass`.
+
+**What is here.**
+- **`two_fricke_signs_equal`**: at the twin level the vacuum's Fricke sign `μ(n(n + 2))` and the Frey curve's product of local signs are equal.
+- **`twin_reduce_alike`**: `(2/n) = (−2/(n + 2))` for every odd `n`. **`twin_primes_reduce_alike`**: at twin primes `p, p + 2` the Frey curve's two nodes are both split or both non-split, the two local signs multiply to 1, and `6 ∣ p + 1`.
+- **`twin_prime_rank_parity`**: with the classical local root numbers (`TwinFreySign`), `(−1)^rank E_p(ℚ) = −(−2/p)` at every twin prime pair `p = 2k + 1, p + 2`.
+- **`twin_prime_rank`**: the rank of `E_p(ℚ)` is odd, so positive, for `p ≡ 1, 3 (mod 8)`, which for twin pairs is `p ≡ 17, 11 (mod 24)`; it is even for `p ≡ 5, 7 (mod 8)`, `p ≡ 5, 23 (mod 24)`.
+- **`kissing_twins`**: the derivation chain's stable dimension 3 and kissing numbers `K₂ = 6`, `K₃ = 12` are the middles of `(5, 7)` and `(11, 13)`; their pair holes weigh 3 and 6, their vacuum holes `3²` and `6²`, and `4 · 6² = 144 = F(12) = K₃²`.
+- **`twin_forced_chain`**.
+
+**Computed, not in Lean.** PARI's `ellrootno` of `[0, 2 − p, 0, −2p, 0]` equals `−(−2/p)` at all 82 twin prime pairs with `p < 3000`; `ellrank` finds a point of infinite order at `p = 3, 11, 17, 41, 59`.
+
+**What it teaches.** Nothing in the twin parity is free. At a pair of twin primes `μ(p) μ(p + 2) = 1`, the two local signs are forced to agree, and what is left of the Frey curve's root number is its factor at 2, a function of `p mod 8`. Through weakBSD the rank parity of `E_p` is then fixed by `p mod 8`, and the twin pairs with `p ≡ 11, 17 (mod 24)` carry a Frey curve with infinitely many rational points. The 6 in every twin middle past `(3, 5)` is forced by 2 and 3; that it is `K₂` and that the twin square at 12 is `K₃² = F(12)` is the derivation chain's reading, arithmetic here.
+
+**Triviality.** `two_fricke_signs_equal` is `two_fricke_signs` with `chi8_mul_chi8'`; `twin_reduce_alike` is quadratic reciprocity for 2; `twin_prime_rank_parity` is `twin_parity_rank` at `μ(p) = μ(p + 2) = −1` with `χ₈′² = 1`; `kissing_twins` is arithmetic. The content is what the identities force at the twin primes.
+
+**Not here.** `TwinFreySign` in Lean (Deligne's local constants, Rohrlich's `w_p = −a_p`, the factor at 2); `TwinParityZ`, which by `twinParityZ_iff_ranks` asks that the signs `−(−2/n)(−1)^rank E_n` average to 0.

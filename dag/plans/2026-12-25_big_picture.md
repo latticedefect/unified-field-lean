@@ -8549,3 +8549,11 @@ Tom: "okay andd...". Join 550 (3 theorems, standard axioms).
 **What it says.** Every non-real resonance of an opened balanced network decays at `½ − Re s = −log(1 − f)/(2 log q)`, `f` the fraction of its null vector's weight at the opened cell (`leak_rate`), for every half-step family (`family_leak_rate`) and at every prime level (`every_level_leak_rate`).
 
 **What it teaches.** Fermi's golden rule, exact: the decay is the mode's weight at the opening. Cusp forms do not decay; the arithmetic echoes decay every mode at `¼`, which in the graph's terms is `f = 1 − q^{−1/2}` for every mode.
+
+### 10.513 The 30th: it is all forced
+
+Tom: "or its all forced adn the stable dimensions drive it". Join 552 (`RH.TwinPrime.twin_forced_chain`, standard axioms).
+
+**What it says.** The factor `χ₈(n) χ₈′(n + 2)` that joins 532 and 549 carried as a character mod 8 is 1 (`RH.FreyChain.chi8_mul_chi8'`, join 542). So the twin parity is exactly the twin Frey curve's product of local signs, and at the twin level that product equals the vacuum's Fricke sign (`two_fricke_signs_equal`). At a twin prime pair the two nodes split alike (`twin_reduce_alike`), and with the classical local root numbers the rank parity of `E_p : y² = x(x − p)(x + 2)` is `−(−2/p)` (`twin_prime_rank_parity`): odd, so positive, for `p ≡ 11, 17 (mod 24)`, even for `p ≡ 5, 23 (mod 24)` (`twin_prime_rank`). PARI agrees at all 82 twin pairs below 3000 (computed, not in Lean).
+
+**What it teaches.** At the twin primes the parity is forced and leaves only `p mod 8`, so half the twin pairs carry a Frey curve of positive rank. The stable dimension 3 and `K₂ = 6`, `K₃ = 12` sit at the twin middles 6 and 12, and `4 · 6² = F(12)`. The open input is unchanged: that the signs `−(−2/n)(−1)^rank E_n` average to 0 over all `n`.
