@@ -15,7 +15,8 @@ are instances of `flip_unbiased` (`FlipLemma.lean`), the functional form of the 
 
 * **`lattice_sum_flip`**: on a self-dual lattice the lattice sum is invariant under `𝓕`, `Σ_Λ 𝓕g = Σ_Λ g` (the port's
   `SPPort.SchwartzMap.PoissonSummation_Lattices` at `v = 0`, with `covolume_eq_one_of_dual` and `tsum_dual_self`; the rank-24 case
-  for even unimodular lattices is inline in `phantom_eq_of`, `Leech.lean`).
+  for even unimodular lattices is inline in `phantom_eq_of`, `Leech.lean`). Same as, in real parts on any lattice with its covolume
+  and dual: `RH.EnergyLP.tsum_re_eq_dual` (`Vendor/Whole/Dec30/EnergyLP/Universal.lean:79`).
 * **`dilation_unbiased`**: so a function equal to its own transform has `Σ_Λ (D g)(v) = 0` (`flip_unbiased` with `L` the lattice
   sum, `Z = 𝓕`, `X = D`).
 * **`tsum_dil_split`**, **`dilation_charge_zero_from_flip`**: the sum splits as `Σ Eg + (d/2) Σ g`, so `dilation_unbiased` has the

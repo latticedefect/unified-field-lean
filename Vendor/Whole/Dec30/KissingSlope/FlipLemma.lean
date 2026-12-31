@@ -54,6 +54,10 @@ here", "make sure the entire tree".
   (`Vendor/P2M/Definitions/Def_SpherePacking.lean`); in rank one, Berry–Keating's `RH.BerryKeating.Heisenberg.fhat_dilate`. What is
   new here is the route: on the self-dual Gaussian it is `S` reversing `D_{2t}` on `ℍ`.
   **`packing_modular_dictionary`**: the five together with `S D_t = D_{−t} S`.
+* Same idea on the throat: `RH.ThroatNodes.lattice_throat_poisson` (`Vendor/Whole/Dec29/ThroatNodes/LatticeLevels.lean:113`) and
+  `RH.ThroatNodes.leech_throat_poisson` (`LeechThroat.lean:124`): the lattice sum of two dilated Gaussians (`dilateN n a`,
+  `dilateN n b`) is the integral throat `cosh(a − b)^{−d/2}` times `Θ_Λ` at the point `i/(e^{2a} + e^{2b})` of `ℍ` (`dualPt`), through the
+  theta `S`-law: the throat's dilation parameters are a point of the modular curve, as in `gauss_dilate` and `fourier_gauss_S`.
 * Notation: `D` (`dil` in `FlipDilation.lean`) is the generator acting on functions; `D_x` (`diagMat`) is the matrix acting on `ℍ`.
 
 **Triviality check.** `odd_unseen` and `anticomm_fixed_odd` are two-line lemmas (`2L = 0`; `Z X v = −X Z v = −X v`); the content is
