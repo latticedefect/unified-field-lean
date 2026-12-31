@@ -16,8 +16,11 @@ twisted ratios (`RH.TwistBondMove.twRatio_ge_iff`, `RH.TwistJoin.fluxFrac_step_i
 The test here is the centre `ℤ/2` of `SU(2)`, the only part of the group the twist sees. Same box `t × a × b × c` (here
 periodic), same twist (`RH.TwistBondMove.hooft`: the plane `(0, 1)` at the place `(0, 0)`), same step
 `ω ↦ (ω⁴)^{*4}` (`RH.WeakCoupling.mkStep`), same comparison of the box `2t × 2a × 2b × 2c` with Wilson's weight against
-the box `t × a × b × c` with the blocked weight. The `ℤ/2` theory is defined anew here, on finite sums; nothing of the
-`SU(2)` files is imported.
+the box `t × a × b × c` with the blocked weight. The `ℤ/2` theory is written here on finite sums over general boxes, with
+the twist; nothing of the `SU(2)` files is imported. The tree's own `ℤ/2` gauge theory is `RH.FabricDuality.gaugeSum`
+(the cube `(ℤ/L)⁴`, no twist, with Wegner's duality, `Vendor/Whole/Dec29/FabricDuality/Wegner.lean`), and the count of
+`card_le_en` is the cocycle form of the face code's distance `L²` (`RH.ToricCode.faceCode_parameters`, `sq_le_card_odd`,
+with the same `RH.CubeGlue.wrap` at `x_q = 0`). Neither join is written here; both were found after this file was built.
 
 **Ingredient (1) holds for the centre, on every lattice and at every coupling.**
 * `sum_sg_nonneg`: a character sum of `ℤ/2` is `|G|` or `0`. **`griffiths`**: Griffiths' first inequality,
