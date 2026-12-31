@@ -1,16 +1,24 @@
+-- module Vendor/Whole/Dec13/BoostRotation/BoostRotation.lean 4db9b2ce4278205e
+-- module Vendor/Whole/Dec25/HiggsTorus/HiggsTorus.lean 15f0e20ad6bf6688
+-- module Vendor/Whole/Dec25/VortexJoins/FrobeniusMass.lean 3d2be6112c2c4f95
 -- module Vendor/Whole/Dec26/JitterbugPhase/RungEdge.lean 7f26690b92b8f37f
+-- module Vendor/Whole/Dec27/ColourTime/ColourTime.lean 596c38963b81c866
 -- module Vendor/Whole/Dec29/AmplituhedronCodes/FlipTiling.lean 4ee7fddaae630fdc
 -- module Vendor/Whole/Dec29/AmplituhedronCodes/NullGrassmannian.lean e598582ff871762c
+-- module Vendor/Whole/Dec29/DimensionVelocity/Shells.lean e1223705baea5b0e
 -- module Vendor/Whole/Dec30/MassRule/MassRule.lean 56476334a920a385
 -- module Vendor/Whole/Dec30/PerfectCodes/TernaryGolay.lean 1510a42db82cbfa7
 -- module Vendor/Whole/Dec30/PerfectCodes/TernaryNull.lean 8b96a48bc1d01107
 -- module Vendor/Whole/Dec30/ThesisCh5/Network.lean 0da1aad4f5a6d91e
 -- module Vendor/Whole/Dec30/ThesisCh7/GoldenAngles.lean 1ee2f98174061e97
+-- module Vendor/Whole/Dec30/ThesisCh7/HiggsDepth.lean b2a18d6d05a42843
 -- module Vendor/Whole/Dec30/ThesisCh7/PairInterference.lean afaf029109f768b9
 -- module Vendor/Whole/Dec30/ThesisCh7/QuarkDynkin.lean 147233a5a2e99c6c
 -- module Vendor/Whole/Dec30/ThesisCh7/QuarkStaircase.lean fbd108b9b4bc1c89
+-- module Vendor/Whole/Dec30/ThesisCh7/TopPair.lean 1517994a5f3dbf8f
 -- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean 6d26fc9d7111de77
 -- module Vendor/Whole/Nov17/YmGapNewer/WickAngle.lean a60c664adb299a5d
+-- module Vendor/Whole/Nov19/HeatRamanujan.lean f50fb033ea9fb719
 'RH.ThesisCh7.colour_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.ThesisCh7.bekenstein_loop' depends on axioms: [propext, Quot.sound]
 'RH.ThesisCh7.core_undirected' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -84,6 +92,38 @@
 'WickAngle.tan_wickAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WickAngle.cos_wickAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WickAngle.wickAngle_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.higgs_four_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.share_eq_one_sub_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.golden_turn_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.photon_mass_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.charm_turn_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.top_pair_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.top_pair_off_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.pairSum_cosh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.pair_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.top_pair_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.pair_mass_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.top_pair_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.photon_is_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.golden_rapidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.share_rung_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.top_over_higgs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.e8_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ThesisCh7.colour_time_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeatRamanujan.pairSum_sq_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BoostRotation.tanh_rapidity_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.VortexJoins.higgsMass_turnOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HiggsTorus.massSq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HiggsTorus.higgsMass_cartan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourTime.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourTime.tri_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourTime.avg_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ColourTime.avg_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.triality_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.triality_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.e8_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.golden_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DimensionVelocity.golden_doppler' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.mass_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.interval_rgb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.MassRule.energy_momentum' depends on axioms: [propext, Quot.sound]
@@ -105,4 +145,4 @@
 'RH.JitterbugPhase.edge_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.JitterbugPhase.edge_A2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.JitterbugPhase.rung_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 26890 MB, largest Lean process 6005 MB, 6 s compiling, done
+memguard: lowest available 34717 MB, largest Lean process 5819 MB, 5 s compiling, done

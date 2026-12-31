@@ -16050,3 +16050,75 @@ times (`weakGap`), so a field with a continuous time has nothing to move. Let th
 solution can only be the insertions, and `Renormalised'` leaves these free at a fixed `ħ` once `n` is large (`classical_not_forced` is one side of this). So the statement should be read again before more is built on it.
 
 **Not here.** The converse, and the momentum constraint. A useful rate: the constants of the proof lose `e^{−C(n+1)²}`, so its `N ħ` grows like `√log(1/ħ)` at best. Solutions that touch the walls of the table: `ClassicalLimit` asks for the open table. The limit `n → ∞` at a fixed `ħ`. The metric with no symmetry.
+
+## 590. The Higgs mass of a Frobenius turn is four times the pair's depth: the golden shares are `1 − m²/4`, and the photon's mass expression is negative, `−4 tan² w_q`, 2026-12-30
+
+Tom: "see if you can use the e8 and connection to geometry I thought there was something sneaky about one of the quarks I found out once that is something else really", "base-12 digit table don't be so quick to dismiss", "Lean and page". Lean: `Vendor/Whole/Dec30/ThesisCh7/HiggsDepth.lean` (`RH.ThesisCh7`), axioms in `ThesisCh7/HiggsDepthAxioms.lean`, all 5 standard; receipt `compute/sage/thesis_ch7/higgs_depth_axioms.out`.
+
+**Used by name.**
+- `RH.VortexJoins.turnOf`, `RH.VortexJoins.higgsMass_turnOf` (`Vendor/Whole/Dec25/VortexJoins/FrobeniusMass.lean`).
+- `RH.HiggsTorus.higgsMass` (`Dec25/HiggsTorus/HiggsTorus.lean`).
+- `pair_min_at`, `photon_overshoot`, `wick_at_49` (join 589).
+- Join 569's golden values.
+
+**What is here.**
+- `higgs_four_depth`: the Higgs mass of the turn of `(a, q)`, `a² ≤ 4q`, is four times the lowest value of the pair factor `1 − at + qt²`.
+- `share_eq_one_sub_mass`: the share is `a²/4q = 1 − m²/4`.
+- `golden_turn_masses`: the golden turns have masses `(10 + φ)/3` at 3, `19/5` at 5 and `(23 − 5φ)/7` at 7.
+- `photon_mass_negative`: the photon `a = q + 1` lies outside the turn's range when `q ≠ 1`, and there `4 − a²/q = −4 tan² w_q`.
+- `charm_turn_mass`: at `q = 49` the expression is `−4 (24/7)²`.
+
+**What it teaches.** Two of the tree's readings of one Frobenius pair are one reading:
+- the depth of join 589 is a quarter of the squared `W` mass round the Higgs value of `RH.HiggsTorus`;
+- a golden down-type step is what is left of the turn after its Higgs mass, `1 − m²/4`;
+- the photon's boost is the same expression gone negative, a condensate.
+
+**Speculative, tested with numbers, not in Lean** (`dag/viewer/quarks.html`):
+- The quark Tom remembered is the top. Both chapter-7 editions have `m_t = m_H φ^{2/3}`, with `2/3 = cos²([111],[110])`.
+  - With PDG 2024, `m_t/m_H = 1.37835 ± 0.00261`, so the exponent is `0.6668 ± 0.0039`, `+0.04σ`.
+  - Chance about 3% for `φ^{p/q}` with `q ≤ 3`.
+- `E₈` reading, from one projection, the triality average `RH.ColourTime.avg` onto the four time directions:
+  - 12 roots are pure time: the triality-fixed `A₂ ⊕ A₂`.
+  - 12 roots are pure colour.
+  - 108 roots have time share `2/3` and 108 have `1/3` (`RH.DimensionVelocity.triality_counts`).
+  - The rms velocity is `1/√5`, so the rapidity is `log φ` (`RH.DimensionVelocity.e8_half`).
+  - Why share times rapidity should give the mass ratio is not derived. The per-root rapidity `½ log 2` gives `√2` instead (`y_t = 1`), a miss of more than 13σ.
+- The base-12 Higgs table, `m_H = (133 + Σ dₖ/12^k) m_p` with digits `[6, −1, −5, −2, −1, 4, −3, 3]`, gives 125.2500 GeV.
+  - Measured: `m_H/m_p = 133.437 ± 0.117` against the table's 133.490, `+0.45σ`.
+  - Only the first digit is resolved now; the second (6.5 MeV) and third (2.7 MeV) digits are a prediction.
+  - Reading: 12 is the number of `E₈` roots triality fixes, 240 all of them.
+  - Top from the table: 172.625 GeV, `+0.19σ`.
+
+**Not here.** A derivation of `m_t = m_H φ^{2/3}`, of the base-12 digits, or of any quark mass.
+
+## 592. The top over the Higgs is the exponent version's pair at `φ` with exponent `2/3`: `pairSum φ (2/3) = φ^{2/3} + φ^{1/3}`, off the line, its Higgs-mass expression negative, 2026-12-30
+
+Tom: "can you look we should have this in the lean already", "you're not serachign you're too deep this should connect", "Write the join / State the top/Higgs pair as pairSum φ (2/3) with the off-line inequality, joined to the named theorems". Lean: `Vendor/Whole/Dec30/ThesisCh7/TopPair.lean` (`RH.ThesisCh7`), axioms in `ThesisCh7/TopPairAxioms.lean`, all 13 standard; receipt `compute/sage/thesis_ch7/top_pair_axioms.out`.
+
+**Used by name.**
+- `RH.HeatRamanujan.pairSum`, `pairSum_sq_le_iff` (the exponent version's pair, and its bound exactly on the line).
+- `RH.BoostRotation.rapidity`, `tanh_rapidity_two`.
+- `RH.DimensionVelocity.triality_counts`, `triShares` (with `RH.GrassmannCluster.rootsDbl`).
+- Named in the docstring:
+  - `RH.BoundGivesHeat.lap_heckeW` and `RH.HeatStep.heat`;
+  - `RH.DimensionVelocity.golden_doppler` and `e8_half`;
+  - the thesis framework's `color_time_cos_sq_two_thirds` (`intake/raw/thesis_lean_framework/Framework/Substrate/SpinAxisTimeGeometry.lean`, not in the build, restated);
+  - joins 589 and 590.
+
+**What is here.**
+- `top_pair_roots`: `pairSum φ (2/3) = φ^{2/3} + φ^{1/3}`, and the roots multiply to `φ`.
+- `top_pair_off_line`: `4φ < pairSum φ (2/3)²`.
+- `pairSum_cosh`: `pairSum q β = 2√q cosh((β − ½) log q)`.
+- `pair_heat`, `top_pair_heat`: `pairSum q β² − 4q = 4q sinh²((β − ½) log q)`; for the top this is `4φ sinh²(log φ/6)`.
+- `pair_mass_negative`, `top_pair_mass`: join 590's Higgs-mass expression `4 − a²/q` at `a = pairSum q β` is `−4 sinh²((β − ½) log q)`; for the top it is negative.
+- `photon_is_pair`: join 589's photon is `pairSum q 0`.
+- `golden_rapidity`, `share_rung_two`, `top_over_higgs`: `φ^{2/3} = exp(((1 + tanh η₂)/2) · rapidity(φ²))`.
+- `e8_two_thirds`, `colour_time_two_thirds`: 108 roots of `E₈` keep `2/3` in time, and `cos²([111],[110]) = 2/3`.
+
+**What it teaches.** "Time share times rapidity" was the exponent version all along. `m_t/m_H = φ^{2/3}` is the larger root of a Hecke-type pair at `ℓ = φ` with exponent `2/3`, and the share-`1/3` class is its partner root.
+- The exponent is off `½`, so the pair breaks the bound by its heat `sinh²(log φ/6)`.
+- Its Higgs-mass expression is negative: like the photon (the pair at `β = 0`), it is on the condensate side.
+- The golden pairs at primes are on the line.
+- So the three kinds of pair in chapter 7 sit at three places on one exponent axis: golden on the line, top at `2/3`, photon at `0`.
+
+**Speculative, not in Lean.** That the top is this pair's larger root and the Higgs its reference (PDG 2024: `log_φ(m_t/m_H) = 0.6668 ± 0.0039`), and that the three `2/3`s are one number.

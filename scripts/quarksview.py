@@ -7,6 +7,10 @@ Tom 2026-12-30: "lets write this up in a view page please for quarks". The Lean 
   ABJM's null Grassmannian over F₃.
 - Vendor/Whole/Dec30/PerfectCodes/TernaryGolay (join 565): the ternary Golay code and the tetracode are perfect.
 - Vendor/Whole/Dec30/ThesisCh7/QuarkStaircase (join 577): 4q is MassRule's interval of the path (1, 1, (q − 1)/2); the golden wave is inside its cone.
+- Vendor/Whole/Dec30/ThesisCh7/PairInterference (join 589): one Satake pair, depth sin²θ, photon overshoot −tan²w.
+- Vendor/Whole/Dec30/ThesisCh7/HiggsDepth (join 590): the Higgs mass of a Frobenius turn is four times the pair's depth. With RH.ColourTime and
+  RH.DimensionVelocity (E₈'s roots under the triality projection onto time) it carries the top/Higgs reading, which is speculative.
+- Vendor/Whole/Dec30/ThesisCh7/TopPair (join 592): the top over the Higgs as the exponent version's pair pairSum φ (2/3), off the line.
 - By name from other work: RH.MassRule, RH.ThesisDirac (ColourMass), RH.ThesisCh5 (Network), RH.AmplituhedronCodes, RH.JitterbugPhase (RungEdge).
 
 The page reads B₂(167) and B₃(167) from the Lean (checked by need() below) and computes in the browser: the three colour pairs and their Dynkin types,
@@ -34,6 +38,15 @@ CITED = [
     (C7 + 'PairInterference', ['pair_min', 'pair_min_at', 'depth_eq_sin_sq', 'inside_never_condenses', 'golden_never_condenses',
                                'photon_condenses', 'photon_overshoot', 'wick_at_49', 'min_point_off_line', 'off_line_in_s', 'stable_min']),
     ('Nov17/YmGapNewer/WickAngle', ['tan_wickAngle', 'cos_wickAngle', 'wickAngle_two']),
+    (C7 + 'HiggsDepth', ['higgs_four_depth', 'share_eq_one_sub_mass', 'golden_turn_masses', 'photon_mass_negative', 'charm_turn_mass']),
+    (C7 + 'TopPair', ['top_pair_roots', 'top_pair_off_line', 'pairSum_cosh', 'pair_heat', 'top_pair_heat', 'pair_mass_negative', 'top_pair_mass',
+                      'photon_is_pair', 'golden_rapidity', 'share_rung_two', 'top_over_higgs', 'e8_two_thirds', 'colour_time_two_thirds']),
+    ('Nov19/HeatRamanujan', ['pairSum_sq_le_iff']),
+    ('Dec13/BoostRotation/BoostRotation', ['tanh_rapidity_two']),
+    ('Dec25/VortexJoins/FrobeniusMass', ['higgsMass_turnOf']),
+    ('Dec25/HiggsTorus/HiggsTorus', ['massSq_eq', 'higgsMass_cartan']),
+    ('Dec27/ColourTime/ColourTime', ['eight', 'tri_time', 'avg_eq', 'avg_colour']),
+    ('Dec29/DimensionVelocity/Shells', ['triality_counts', 'triality_velocity', 'e8_half', 'golden_velocity', 'golden_doppler']),
     ('Dec30/MassRule/MassRule', ['mass_rule', 'interval_rgb', 'energy_momentum', 'rest_mass', 'light_iff']),
     ('Dec30/ThesisDirac/ColourMass', ['mass_of_field', 'share_green', 'share_red', 'share_blue', 'three_cancel', 'colouring_no_mass']),
     ('Dec30/ThesisCh5/Network', ['golden_is_frobenius_odd', 'frobenius_symmetry']),
@@ -129,7 +142,7 @@ BODY = N.STORY + r'''
   <h2>The quarks on the staircase</h2>
   <p>Here each step of the quark chain is drawn as a walk on the crystal. Up is time along [111], one layer per step. The floor is the layer, where a red step turns one way, a green step 120° further and a blue step 120° further again. One step of each colour comes back over the starting place three layers up: the staircase turn, at rest on the time axis ({{rest_mass}}, {{turn_at_three}}).</p>
   <p>A down-type step at the prime q is the walk of one red, one green and (q − 1)/2 blue steps ({{qPath_interval}}). After its red and green steps it keeps going blue, so it leans toward the blue light cone. At q = 7 (u → d) it leans furthest, v = 2/5; at q = 5 (d → s) less, v = 1/4. At q = 3 (c → b) it closes the turn and stands on the time axis ({{qPath_velocity}}, {{moving_at_five_seven}}). The golden wave's share of each step is a² over the walk's interval: how near the wave comes to the walk's light cone ({{golden_share_is_cone}}).</p>
-  <p class="not"><b>Not derived.</b> The steps into charm and top are drawn dashed as one full turn and as five, the readings m_c/m_s ≈ 12 and m_t/m_b ≈ 60. Both miss the lattice, by 1.9% and 0.8%, and nothing in the Lean gives them.</p>
+  <p class="not"><b>Not derived.</b> The steps into charm and top are drawn dashed as one full turn and as five, the readings m_c/m_s ≈ 12 and m_t/m_b ≈ 60. Both miss the lattice, by 1.9% and 0.8%, and nothing in the Lean gives them. The top may not be a step of this chain at all: see <a href="#top">the top and the Higgs</a>.</p>
 </section>
 <div class="fig"><div class="chart"><h4>The five steps of the quark chain as walks on the staircase</h4><div class="cap">Computed with MassRule's steps: red moves the layer position by (0, 1), green by (1, −1), blue by (−1, 0), each one layer up. Grey: the time axis and the light cone. Solid: the down-type steps, with the golden share. Dashed orange: charm and top, not derived. Click a staircase for its numbers</div><div id="c-stairs"></div></div>
   <div id="c-stairskv" class="kv" style="margin-top:8px;max-width:760px"></div></div>
@@ -149,10 +162,25 @@ BODY = N.STORY + r'''
     <li>c → b at q = 3, the other mode: m_c/m_b = φ²/12, so m_b/m_c = 4.584. Lattice: 4.578 ± 0.008.</li>
   </ul>
   <p>These are same-scale ratios, which do not depend on the scale in QCD. In a null test the same rule (squared Hecke angles at the primes up to 31, the same six lattice ratios, 1σ) matched three of them for none of 1062 Hecke eigenforms at 51 other prime levels from 101 to 401. The rule was chosen after the q = 5 value was seen, so this test does not price that choice.</p>
-  <p><b>Charm and top are not identified.</b> The steps into them, m_c/m_s = 11.77 and m_t/m_b ≈ 59.5, were tested against rules fixed in advance. None matched: the other newform at 167, the 2202 Maass waves of level one, the trace sums, the shed projection, the elliptic angles, the time-crystal period and the Sato–Tate pole. On the staircase they sit near one turn, 12, and five, 60, missing by 1.9% and 0.8%. Those readings are not derived, and nothing fixes an absolute mass.</p>
+  <p><b>Charm and top are not derived.</b> The steps into them, m_c/m_s = 11.77 and m_t/m_b ≈ 59.5, were tested against rules fixed in advance. None matched: the other newform at 167, the 2202 Maass waves of level one, the trace sums, the shed projection, the elliptic angles, the time-crystal period and the Sato–Tate pole. On the staircase they sit near one turn, 12, and five, 60, missing by 1.9% and 0.8%. Charm has a lead, the photon's overshoot at 49 = 7², (24/7)² = 11.755 (0.4σ, about 4% likely by chance). The top may not be a quark step at all: the next section reads it as the Higgs. Nothing fixes an absolute mass of a quark.</p>
 </section>
 <div class="fig"><div class="chart"><h4>The quark chain against the lattice</h4><div class="cap">Across: log<sub>φ</sub> of the mass over the electron's, same-scale ratios chained from the up quark. Green steps: the golden shares (speculative); orange: open. The positions are the lattice values, chained from m_u = 2.14 MeV</div><div id="c-chain"></div></div>
   <div id="c-chainkv" class="kv" style="margin-top:8px;max-width:760px"></div></div>
+
+<section class="story" id="top">
+  <h2>The top and the Higgs</h2>
+  <p>Tom: "I thought there was something sneaky about one of the quarks I found out once that is something else really". The quark is the top. Both editions of chapter 7 have it: "the top quark's mass IS the Higgs mass projected through the magic angle of the time cone",</p>
+  <p class="quad">m_t = m_H · φ<sup>2/3</sup>,&nbsp;&nbsp; 2/3 = cos²([111], [110]).</p>
+  <p>If that is so, the step from bottom to top is not a step of the flavour chain, and no Hecke or boost rule should fit it; none did. Against PDG 2024 (m_t = 172.57 ± 0.29 GeV, m_H = 125.20 ± 0.11 GeV) the ratio is m_t/m_H = 1.37835 ± 0.00261. Its exponent in φ is 0.6668 ± 0.0039, so 2/3 is at +0.04σ. On its own a hit of the form φ<sup>p/q</sup> with q ≤ 3 has about a 3% chance.</p>
+  <p class="not"><b>Speculative: the E₈ reading.</b> The tree writes E₈'s eight dimensions as three colours and time, each with a sign ({{eight}}). Triality turns the colours and fixes time ({{tri_time}}). Its average is the orthogonal projection onto the four time directions, and it sends each colour onto a third of the (111) axis ({{avg_eq}}, {{avg_colour}}). Under that projection the 240 roots of E₈ fall into four classes: 12 lie in time, 12 in the colours, 108 keep two thirds of their length² in time and 108 keep one third ({{triality_counts}}, {{triality_velocity}}). The root-mean-square velocity of any half projection is 1/√5, whose rapidity is log φ ({{e8_half}}); in the golden fold every root has exactly that velocity, with Doppler factor φ<sup>±2</sup> ({{golden_velocity}}, {{golden_doppler}}). So the two numbers of the chapter's formula are both E₈ numbers of one projection: 2/3 is the time share of a mixed root, and log φ is the projection's typical rapidity. Then m_t/m_H = exp(2/3 · log φ). The other natural choice, one mixed root's own rapidity ½ log 2, gives √2, the textbook y_t = 1 value, and misses by more than 13σ.</p>
+  <p><b>Proved: the share times the rapidity is the exponent version.</b> A Hecke value written as a pair is ℓ<sup>ρ</sup> + ℓ<sup>1−ρ</sup>: the exponent ρ multiplies the rung log ℓ. The tree's pair, <span class="mono">pairSum q β</span>, meets the Ramanujan bound exactly on the line β = ½ ({{pairSum_sq_le_iff}}). The top over the Higgs is that pair's larger root at ℓ = φ, ρ = 2/3: pairSum φ (2/3) = φ<sup>2/3</sup> + φ<sup>1/3</sup>, whose roots multiply to φ ({{top_pair_roots}}). Written with the tree's rapidity, φ<sup>2/3</sup> = exp(((1 + tanh η₂)/2) · rapidity(φ²)): the share of the rung q = 2 times the rapidity of φ² ({{tanh_rapidity_two}}, {{share_rung_two}}, {{golden_rapidity}}, {{top_over_higgs}}). The same 2/3 is the time share of 108 roots of E₈ and cos²([111], [110]) ({{e8_two_thirds}}, {{colour_time_two_thirds}}). In general pairSum q β = 2√q cosh((β − ½) log q), and its excess over the bound is the heat 4q sinh²((β − ½) log q) ({{pairSum_cosh}}, {{pair_heat}}). The top's pair is off the line, 4φ &lt; pairSum φ (2/3)², by 4φ sinh²(log φ/6) ({{top_pair_off_line}}, {{top_pair_heat}}). The Higgs-mass expression of a pair is −4 sinh²((β − ½) log q), negative for the top ({{pair_mass_negative}}, {{top_pair_mass}}). The photon is the pair at β = 0 ({{photon_is_pair}}). So chapter 7's three kinds of pair lie on one exponent axis: the golden pairs on the line, the top at 2/3, the photon at 0. That the top <i>is</i> this root, with the Higgs as its reference, is the speculative part.</p>
+  <p class="not"><b>Speculative: the base-12 Higgs table.</b> The chapter expands the Higgs, alone among its particles, in base Z_A = 12 rather than base 240 = |Φ(E₈)|: m_H = (133 + Σ d<sub>k</sub>/12<sup>k</sup>) m_p with 133 = dim E₇ and digits [6, −1, −5, −2, −1, 4, −3, 3]. That gives 125.250 GeV. It reads the Higgs as the condensate and every other particle as a defect. In the projection above, 12 is the number of E₈ roots that triality fixes (an A₂ ⊕ A₂, one hexagon for each sign), and 240 is all of them. Measured, m_H/m_p = 133.437 ± 0.117, and the table gives 133.490 (+0.45σ; the table was fitted to the older 125.25). Only the first digit, +½, is resolved by today's data. The second is worth 6.5 MeV and the third 2.7 MeV, so the table predicts m_H = 125.250 GeV at a precision a future Higgs factory would test. With φ<sup>2/3</sup> it gives m_t = 172.625 GeV (+0.19σ).</p>
+  <p><b>Proved: the Higgs mass of a turn.</b> The tree puts a Frobenius pair (a, q) on the SU(2) torus as a turn whose Higgs mass, the squared mass of the W round that Higgs value, is 4 − a²/q ({{higgsMass_turnOf}}, {{massSq_eq}}, {{higgsMass_cartan}}). That is four times the pair's depth ({{higgs_four_depth}}). So a down-type share is what the turn leaves after its Higgs mass, a²/4q = 1 − m²/4 ({{share_eq_one_sub_mass}}). The golden turns at 3, 5 and 7 have masses (10 + φ)/3, 19/5 and (23 − 5φ)/7 ({{golden_turn_masses}}). For the photon the same expression is −4 tan²w<sub>q</sub>, a negative squared mass, a condensate. At 49 it is −4(24/7)² ({{photon_mass_negative}}, {{charm_turn_mass}}). This part about the photon concerns the expression only: the photon lies outside the turn's range.</p>
+  <p class="not"><b>Speculative: the up-type pattern.</b> Generation 1 sits inside the cone: the up quark is lighter than the down, a golden share at 7. Generation 2 is a boost: the photon at 7², v = 24/25. Generation 3 is the condensate itself.</p>
+</section>
+<div class="fig"><div class="controls"><span class="muted">the Higgs mass:</span> <span id="hpick"></span></div>
+  <div class="two"><div class="chart"><h4>E₈'s 240 roots under the projection onto time</h4><div class="cap">Computed in the page from the 240 roots and the four time vectors of RH.ColourTime: the share of each root's length² that the triality average keeps. Orange: the 108 roots with share 2/3</div><div id="c-tri"></div></div>
+  <div class="chart"><h4>The top over the Higgs, in powers of φ</h4><div class="cap">The exponent log<sub>φ</sub>(m_t/m_H) with its 1σ band, against 2/3 and the y_t = 1 value √2. Computed in the page</div><div id="c-top"></div><div id="c-topkv" class="kv" style="margin-top:10px"></div></div></div></div>
 
 <section class="story" id="whole">
   <h2>Every claim</h2>
@@ -172,7 +200,12 @@ BODY = N.STORY + r'''
 <tr><td>Tietäväinen–van Lint: no other nontrivial perfect codes</td><td><span class="tag t-o">Open</span> cited, not proved</td></tr>
 <tr><td>m_u/m_d, m_d/m_s, m_b/m_c, |V_us| from the golden shares</td><td><span class="tag t-s">Speculative</span> matches the lattice within 1σ; null test 0 of 1062 forms match three</td></tr>
 <tr><td>Why these primes go with these quarks</td><td><span class="tag t-s">Speculative</span> q = 9 − 2g, the perfect-code distances; not derived</td></tr>
-<tr><td>Charm and top</td><td><span class="tag t-o">Open</span> no rule tested in advance matches; ×12 and ×60 miss by 1.9% and 0.8%</td></tr>
+<tr><td>Charm</td><td><span class="tag t-o">Open</span> no rule tested in advance matches; lead (24/7)² = 11.755 at 0.4σ, about 4% by chance</td></tr>
+<tr><td>The Higgs mass of a Frobenius turn is 4 × the pair's depth; the share is 1 − m²/4; the photon's expression is −4tan²w</td><td><span class="tag t-p">Proved</span> {{higgs_four_depth}}, {{share_eq_one_sub_mass}}, {{photon_mass_negative}}</td></tr>
+<tr><td>E₈'s roots under the projection onto time: 12, 12, 108 at share 2/3, 108 at 1/3; typical rapidity log φ</td><td><span class="tag t-p">Proved</span> {{triality_counts}}, {{e8_half}}</td></tr>
+<tr><td>φ<sup>2/3</sup> is the larger root of the pair pairSum φ (2/3), off the line by the heat 4φ sinh²(log φ/6); its Higgs-mass expression is negative</td><td><span class="tag t-p">Proved</span> {{top_pair_roots}}, {{top_pair_off_line}}, {{top_over_higgs}}, {{top_pair_mass}}</td></tr>
+<tr><td>The top is the Higgs through the time cone, m_t = m_H φ<sup>2/3</sup></td><td><span class="tag t-s">Speculative</span> +0.04σ (PDG 2024); the ratio read as the larger root of that pair</td></tr>
+<tr><td>The base-12 Higgs table, m_H = 125.250 GeV</td><td><span class="tag t-s">Speculative</span> +0.45σ; only the first digit is resolved; digits 2 and 3 (6.5 and 2.7 MeV) are a prediction</td></tr>
 <tr><td>An absolute mass; a link to the cell defects</td><td><span class="tag t-o">Open</span></td></tr>
 <tr><td>The chapter's coarse eigenvalue 11 inside the band; its meson value φ² + φ⁻²</td><td><span class="tag t-n">Numbers</span> corrected: 11 &gt; 2√2; the value is 4cos²(π/7) = 3.247</td></tr>
 </table></div>
@@ -268,7 +301,7 @@ function drawChain(){ const lg = x => Math.log(x) / Math.log(PHI), me = 0.510998
   depth.forEach(([q, v]) => { s += `<circle cx="${X(v)}" cy="${y}" r="9" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>` + txt(X(v), y + 4, q, 'text-anchor="middle" style="fill:var(--ink);font-weight:600"') + txt(X(v), y + 26, num(v, 2), 'text-anchor="middle"'); });
   svg('c-chain', W, H, 'The quark chain on the golden ladder', s);
   const z = (x, [c, e]) => num(Math.abs(x - c) / e, 2) + 'σ';
-  kv('c-chainkv', [['m_u/m_d = 5φ²/28', `${num(H1.ud, 5)} (${z(H1.ud, LAT.ud)})`], ['m_s/m_d = 20', `20 (${z(20, LAT.sd)})`], ['m_b/m_c = 12/φ²', `${num(1 / H1.cb, 4)} (${z(1 / H1.cb, LAT.bc)})`], ['|V_us| = 1/(2√5)', `${num(1 / (2 * Math.sqrt(5)), 5)} (${z(1 / (2 * Math.sqrt(5)), LAT.vus)})`], ['m_c/m_s', `open; lattice ${LAT.cs[0]}`], ['m_t/m_b', `open; lattice ≈ ${LAT.tb[0]}`]]);
+  kv('c-chainkv', [['m_u/m_d = 5φ²/28', `${num(H1.ud, 5)} (${z(H1.ud, LAT.ud)})`], ['m_s/m_d = 20', `20 (${z(20, LAT.sd)})`], ['m_b/m_c = 12/φ²', `${num(1 / H1.cb, 4)} (${z(1 / H1.cb, LAT.bc)})`], ['|V_us| = 1/(2√5)', `${num(1 / (2 * Math.sqrt(5)), 5)} (${z(1 / (2 * Math.sqrt(5)), LAT.vus)})`], ['m_c/m_s', `open; lattice ${LAT.cs[0]}`], ['m_t/m_b', `open; lattice ≈ ${LAT.tb[0]}`], ['top as the Higgs, m_t = m_H φ^(2/3)', 'speculative; see the next section']]);
   $('c-chain').dataset.ok = Math.abs(H1.ud - 0.4675) < 1e-4 && Math.abs(1 / H1.cb - 4.5836) < 1e-4 && Math.abs(H1.ud - LAT.ud[0]) <= LAT.ud[1] && Math.abs(20 - LAT.sd[0]) <= LAT.sd[1] && Math.abs(1 / H1.cb - LAT.bc[0]) <= LAT.bc[1] && Math.abs(1 / (2 * Math.sqrt(5)) - LAT.vus[0]) <= LAT.vus[1]; }
 
 
@@ -321,7 +354,40 @@ function drawPair(){ const q = IQ, a = AQ[q], W = 460, H = 320, t0 = -.65, tm = 
   $('c-pair').dataset.ok = [3, 5, 7].every(qq => AQ[qq].every(aa => { const ts = aa / (2 * qq), m = 1 - aa * ts + qq * ts * ts; return Math.abs(m - (1 - aa * aa / (4 * qq))) < 1e-12 && m > 0 && [-.3, .1, .4, .9].every(t => 1 - aa * t + qq * t * t >= m - 1e-12); }))
     && Math.abs((1 - 50 * 50 / 196) + (24 / 7) ** 2) < 1e-12 && [3, 5, 7].every(qq => Math.abs((1 - (qq + 1) ** 2 / (4 * qq)) + ((qq - 1) / (2 * Math.sqrt(qq))) ** 2) < 1e-12); }
 
-function drawAll(){ drawDyn(); drawGold(); drawPair(); drawCone(); drawStairs(); drawChain(); }
+
+// ---------- the top and the Higgs: E₈'s roots under the projection onto time ----------
+const MH = {pdg: [125.20, 0.11, 'PDG 2024'], atlas: [125.11, 0.11, 'ATLAS'], cms: [125.35, 0.15, 'CMS']}, MT = [172.57, 0.29], MP = 0.93827208816;
+let HSRC = 'pdg';
+function e8Roots(){ const R = []; for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) for (const a of [2, -2]) for (const b of [2, -2]){ const v = Array(8).fill(0); v[i] = a; v[j] = b; R.push(v); }
+  for (let m = 0; m < 256; m++){ const v = [...Array(8)].map((_, k) => (m >> k) & 1 ? -1 : 1); if (v.reduce((x, y) => x + y, 0) % 4 === 0) R.push(v); } return R; }
+const TIMEV = [[-2, 0, 0, -2, 0, 0, 0, 0], [2, 0, 4, -2, 0, 0, 0, 0], [0, 0, 0, 0, 0, -2, 2, 0], [0, 0, 0, 0, 0, 2, 2, -4]];
+const dot8 = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+function triCounts(){ const R = e8Roots(), c = {}; R.forEach(y => { const kept = TIMEV.reduce((s, u) => s + dot8(y, u) ** 2 / dot8(u, u), 0), sh = Math.round(kept / 8 * 3); c[sh] = (c[sh] || 0) + 1; }); return {R, c}; }
+const DIG = [6, -1, -5, -2, -1, 4, -3, 3];
+function drawTop(){ const {R, c} = triCounts(), W = 460, H = 250, X = sh => 70 + sh * 110, Y = n => H - 40 - n / 120 * (H - 80);
+  let s = '<g class="ax">' + [0, 40, 80, 120].map(v => `<line x1="40" x2="${W - 20}" y1="${Y(v)}" y2="${Y(v)}"/>` + txt(34, Y(v) + 4, v, 'text-anchor="end"')).join('') + '</g>';
+  [0, 1, 2, 3].forEach(sh => { const n = c[sh] || 0, col = sh === 2 ? 'var(--c2)' : (sh === 3 ? 'var(--cT)' : (sh === 0 ? 'var(--cB)' : 'var(--cG)'));
+    s += `<rect x="${X(sh) - 30}" y="${Y(n)}" width="60" height="${Y(0) - Y(n)}" fill="${col}" fill-opacity=".85" data-tip="time share ${['0', '1/3', '2/3', '1'][sh]}: ${n} roots"/>` + txt(X(sh), Y(n) - 6, n, 'text-anchor="middle" style="fill:var(--ink);font-weight:600"')
+      + txt(X(sh), H - 22, ['0 (colour)', '1/3', '2/3', '1 (time)'][sh], 'text-anchor="middle"'); });
+  s += txt(W / 2, H - 4, 'share of length² kept in time', 'text-anchor="middle"');
+  svg('c-tri', W, H, 'Time shares of the 240 roots of E8 under the triality projection', s);
+  const ms = Object.entries(c).reduce((t, [sh, n]) => t + n * ((2 * sh / 3 - 1) ** 2), 0) / R.length;
+  const [mh, dmh, lab] = MH[HSRC], r = MT[0] / mh, dr = r * Math.hypot(MT[1] / MT[0], dmh / mh), L = Math.log(PHI), e = Math.log(r) / L, de = dr / r / L;
+  const W2 = 460, H2 = 150, lo = .6, hi = .75, X2 = x => 30 + (x - lo) / (hi - lo) * (W2 - 60), y2 = 70;
+  let t = `<line x1="${X2(lo)}" x2="${X2(hi)}" y1="${y2}" y2="${y2}" stroke="var(--line)"/>` + [.6, .65, .7, .75].map(v => txt(X2(v), H2 - 14, num(v, 2), 'text-anchor="middle"')).join('');
+  t += `<rect x="${X2(e - de)}" y="${y2 - 14}" width="${X2(e + de) - X2(e - de)}" height="28" fill="var(--cB)" fill-opacity=".25"/>` + `<circle cx="${X2(e)}" cy="${y2}" r="6" fill="var(--cB)" data-tip="${lab}: ${num(e, 4)} ± ${num(de, 4)}"/>`;
+  [[2 / 3, '2/3', 'var(--c2)'], [Math.log(Math.SQRT2) / L, '√2 (y_t = 1)', 'var(--cR)']].forEach(([x, l, col]) => { t += `<line x1="${X2(x)}" x2="${X2(x)}" y1="${y2 - 34}" y2="${y2 + 22}" stroke="${col}" stroke-width="2"/>` + txt(X2(x), y2 - 40, l, `text-anchor="middle" style="fill:${col}"`); });
+  svg('c-top', W2, H2, 'The exponent of the top over the Higgs in powers of phi', t);
+  const tab = 133 + DIG.reduce((t, d, k) => t + d / 12 ** (k + 1), 0);
+  kv('c-topkv', [['Higgs mass used', `${mh} ± ${dmh} GeV (${lab})`], ['m_t/m_H', `${num(r, 5)} ± ${num(dr, 5)}`], ['log_φ(m_t/m_H)', `${num(e, 4)} ± ${num(de, 4)}`], ['pull from 2/3', num((e - 2 / 3) / de, 2) + 'σ'], ['pull from √2', num((Math.log(Math.SQRT2) / L - e) / de, 1) + 'σ'],
+    ['roots: share 0, 1/3, 2/3, 1', [0, 1, 2, 3].map(k => c[k] || 0).join(', ')], ['mean square velocity', num(ms, 6)], ['base-12 table: 133 + Σ dₖ/12ᵏ', num(tab, 6)], ['its m_H', num(tab * MP, 4) + ' GeV'], ['measured m_H/m_p', `${num(mh / MP, 3)} ± ${num(dmh / MP, 3)}`], ['top from the table, × φ^(2/3)', num(tab * MP * PHI ** (2 / 3), 3) + ' GeV'], ['pairSum φ (2/3)² against 4φ', `${num((PHI ** (2 / 3) + PHI ** (1 / 3)) ** 2, 5)} > ${num(4 * PHI, 5)}`], ['heat 4φ sinh²(log φ/6)', num(4 * PHI * Math.sinh(Math.log(PHI) / 6) ** 2, 5)]]);
+  $('hpick').innerHTML = Object.entries(MH).map(([k, v]) => `<button class="btn sm${k === HSRC ? ' on' : ''}" data-h="${k}">${v[2]}</button>`).join(' ');
+  $('hpick').querySelectorAll('[data-h]').forEach(bt => bt.onclick = () => { HSRC = bt.dataset.h; drawTop(); });
+  const rp = MT[0] / MH.pdg[0], ep = Math.log(rp) / L, dep = rp * Math.hypot(MT[1] / MT[0], MH.pdg[1] / MH.pdg[0]) / rp / L;
+  $('c-tri').dataset.ok = R.length === 240 && c[0] === 12 && c[1] === 108 && c[2] === 108 && c[3] === 12 && Math.abs(ms - 1 / 5) < 1e-12 && TIMEV.every((u, i) => TIMEV.every((w, j) => i === j || dot8(u, w) === 0));
+  $('c-top').dataset.ok = Math.abs(ep - 2 / 3) < dep && Math.abs(tab - 133.490063) < 1e-6 && Math.abs(tab * MP - 125.2500) < 1e-3 && Math.abs((4 - 50 * 50 / 49) + 4 * (24 / 7) ** 2) < 1e-12 && Math.abs((Math.log(Math.SQRT2) / L - ep) / dep) > 10 && Math.abs((PHI ** (2 / 3) + PHI ** (1 / 3)) ** 2 - 4 * PHI - 4 * PHI * Math.sinh(Math.log(PHI) / 6) ** 2) < 1e-12; }
+
+function drawAll(){ drawDyn(); drawGold(); drawPair(); drawCone(); drawStairs(); drawChain(); drawTop(); }
 drawAll();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
 '''
@@ -336,7 +402,7 @@ def main():
     need(W + C7 + 'QuarkDynkin.lean', 'def colour : Fin 15 → Fin 4 := ![3, 0, 1, 1, 0, 1, 2, 0, 2, 2, 0, 3, 3, 1, 2]')
     N.build('quarks', 'The quarks (thesis chapter 7)', CITED, BODY, SCRIPT.replace('__B__', json.dumps(B)).replace('__B3__', json.dumps(B3)),
             [('planes', 'Colour planes'), ('golden', 'The golden wave'), ('angles', 'Hecke values'), ('pair', 'One Satake pair'), ('cone', 'The light cones'), ('stairs', 'On the staircase'), ('codes', 'Perfect codes'),
-             ('quarks', 'The quarks'), ('whole', 'Every claim'), ('open-s', 'What is proved')], {})
+             ('quarks', 'The quarks'), ('top', 'The top and the Higgs'), ('whole', 'Every claim'), ('open-s', 'What is proved')], {})
 
 
 if __name__ == '__main__':

@@ -1,0 +1,5 @@
+Vendor/Whole/Dec30/ThesisCh7/HiggsDepthAxioms.lean:5:0: 'RH.ThesisCh7.higgs_four_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec30/ThesisCh7/HiggsDepthAxioms.lean:6:0: 'RH.ThesisCh7.share_eq_one_sub_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec30/ThesisCh7/HiggsDepthAxioms.lean:7:0: 'RH.ThesisCh7.golden_turn_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec30/ThesisCh7/HiggsDepthAxioms.lean:8:0: 'RH.ThesisCh7.photon_mass_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vendor/Whole/Dec30/ThesisCh7/HiggsDepthAxioms.lean:9:0: 'RH.ThesisCh7.charm_turn_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

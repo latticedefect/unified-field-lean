@@ -16478,6 +16478,10 @@ import Vendor.Whole.Dec30.ThesisCh7.QuarkStaircase
 import Vendor.Whole.Dec30.ThesisCh7.StaircaseAxioms
 import Vendor.Whole.Dec30.ThesisCh7.PairInterference
 import Vendor.Whole.Dec30.ThesisCh7.PairInterferenceAxioms
+import Vendor.Whole.Dec30.ThesisCh7.HiggsDepth
+import Vendor.Whole.Dec30.ThesisCh7.HiggsDepthAxioms
+import Vendor.Whole.Dec30.ThesisCh7.TopPair
+import Vendor.Whole.Dec30.ThesisCh7.TopPairAxioms
 import Vendor.Whole.Dec30.GoldenTwists.NoPoints
 import Vendor.Whole.Dec30.GoldenTwists.Icosahedral
 import Vendor.Whole.Dec30.GoldenLadder.GoldenPartialSums
