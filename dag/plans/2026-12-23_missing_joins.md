@@ -16124,7 +16124,7 @@ Tom: "can you look we should have this in the lean already", "you're not serachi
 
 **Speculative, not in Lean.** That the top is this pair's larger root and the Higgs its reference (PDG 2024: `log_φ(m_t/m_H) = 0.6668 ± 0.0039`), and that the three `2/3`s are one number.
 
-## 599. The splitting of a gravitational wave is forced by Hurwitz's units, for every law of the cells; on every rung its number is a coefficient of `η(2z)¹²`, and the rungs two by two are Ramanujan's `τ`, 2026-12-30
+## 599. The splitting of a gravitational wave is forced by Hurwitz's units, for every balanced law of one strain on the cells; on every odd rung its number is a coefficient of `η(2z)¹²`, and the rungs two by two are Ramanujan's `τ`, 2026-12-30
 
 Tom: "Prove symmetry forces it", "the split is frobius around the circle", "so it doing to be generlizated per rung". Lean: `Vendor/Whole/Dec30/WaysJoins/{KeptForms, Forced, ForcedRegge, CellRules, Rungs, RungSplit, RungForm}.lean`; the folder has 373 theorems (`Axioms.lean`), standard axioms, no `sorry`. Read by an independent reader, who wrote the definitions afresh and tested them in numbers: no wrong theorem. Twelve sentences of the headers were taken back, among them that a strain which is the same everywhere is left alone (it is not: for `E = 1` the sum is 24, 96, 144 on the rungs 1, 3, 5), that weight 10 comes into the splitting of a rung, that Frobenius at 2 goes round the circle (it reflects), and that the mean is that of light by symmetry alone (it needs the two to stay together in the first order, and holds to `q²`; Regge's mean is `1 + q⁴/96` along an axis, in numbers). The page: `latticegravity.html`, "What a gravitational wave feels" and "The splitting on each rung".
 
