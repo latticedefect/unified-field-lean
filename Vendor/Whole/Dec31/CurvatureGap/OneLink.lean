@@ -8,7 +8,7 @@ The law of one link with neighbours `A` has density `e^{Re Tr (A u)}` on `SU(N)`
 
 * `run_smooth`, `run_slope`, `run_apart`: `n` steps of the walk.
 * **`mean_sub_le_smooth`**, **`mean_sub_le`**: if `A` and `B` move matrices by at most `k < N/2`, the means of a function with slope `a` differ by at most
-  `a ‖A − B‖/(N/2 − k)`. No semigroup and no equation is solved: `n ≈ T/s²` steps of the two walks from one point, `s → 0`, then `T → ∞`.
+  `a ‖A − B‖/(N/2 − k)`. No semigroup in continuous time is built and no equation is solved: `n ≈ T/s²` steps of the two walks from one point, `s → 0`, then `T → ∞`.
 * **`lipInfl_wilson`**: for Wilson's weight one plaquette has influence at most `κ/(N/2 − 6κ)`, `κ = β/N`, on functions with a slope.
 -/
 

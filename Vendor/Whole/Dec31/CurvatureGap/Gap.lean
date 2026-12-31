@@ -5,9 +5,18 @@ import Vendor.Whole.Dec31.CurvatureGap.Slab
 # The gap of `SU(N)` for `β < N²/40`, with no hypothesis
 
 * **`smallBox_curvature`**, **`uniformGap_curvature`**: the one-box inequality and the gap in every large box, every `N ≥ 1`, `0 ≤ β < N²/40`.
-* **`shenZhuZhuEnds`**: the statement the tree had named after Shen, Zhu and Zhu (`RH.FiveProved.ShenZhuZhuEnds`, `β < N²/48`), proved.
-* **`gap_every_coupling`**: at every coupling, every `SU(N)` with `N² > 40 β` has the gap.
+* **`shenZhuZhuEnds`**: the forgetting of a slab's first slice, which the tree had named after Shen, Zhu and Zhu
+  (`RH.FiveProved.ShenZhuZhuEnds`, `β < N²/48`), proved.
+* **`gap_every_coupling`**: at every fixed `β`, every `SU(N)` with `N² > 40 β` has the gap.
 * **`gap_ranges`**: SU(2) to `11/25` (`RH.PatchWide`), SU(3) to `9/40`, SU(N ≥ 4) to `N²/40`.
+
+**Whose is what.** That the Ricci curvature `N/2` of `SU(N)` beats the action at strong coupling is Shen, Zhu and Zhu's idea (arXiv:2204.12737):
+the mass gap, Poincaré's and the logarithmic Sobolev inequality and the infinite volume limit for `|β| < N²/48` in this normalisation. Their
+theorem is not proved here, nor is `RH.FiveProved.ShenZhuZhu`. The number `40` in place of `48` is for the gap of the transfer operator and comes from
+the time links rotated away (14 neighbours in place of 18); their criterion gives the same number there.
+
+**What it does not say.** `β = 2N/g²`, so `40 β < N²` is `g² N > 80`: strong 't Hooft coupling. At a fixed `N` nothing is said at weak coupling
+(SU(3) stops at `0.225`; lattice QCD works near `6`), and there is no continuum limit.
 -/
 
 set_option autoImplicit false
@@ -39,7 +48,7 @@ theorem smallBox_curvature (hN : 1 ≤ N) {β : ℝ} (hβ : 0 ≤ β) (h1 : β <
 theorem uniformGap_curvature (hN : 1 ≤ N) {β : ℝ} (hβ : 0 ≤ β) (h1 : β < (N : ℝ) ^ 2 / 40) : UniformGap N β :=
   RH.OneBox.uniformGap_of_smallBox hβ (smallBox_curvature hN hβ h1)
 
-/-- **At every coupling the gap holds for every large enough number of colours**: `N² > 40 β`. -/
+/-- **At every fixed `β` the gap holds for every large enough number of colours**: `N² > 40 β`, that is `g² N > 80`. -/
 theorem gap_every_coupling {β : ℝ} (hβ : 0 ≤ β) :
     ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → RH.OneBox.SmallBox N β ∧ UniformGap N β := by
   obtain ⟨n, hn⟩ := exists_nat_gt (40 * β)
@@ -61,7 +70,7 @@ theorem gap_ranges :
       uniformGap_curvature (by norm_num) h0 (by norm_num; linarith)⟩,
     fun _ hN _ h0 h1 => ⟨smallBox_curvature (by omega) h0 h1, uniformGap_curvature (by omega) h0 h1⟩⟩
 
-/-- It goes past the published range and past the tree's: `N²/48 < N²/40`, `3/20 < 9/40`, `1/6 < N²/40` for `N ≥ 4`; for `SU(2)`, `1/10 < 11/25`. -/
+/-- For the gap of the transfer operator it goes past the published range and past the tree's: `N²/48 < N²/40`, `3/20 < 9/40`, `1/6 < N²/40` for `N ≥ 4`; for `SU(2)`, `1/10 < 11/25`. -/
 theorem range_compare :
     (∀ N : ℕ, 1 ≤ N → (N : ℝ) ^ 2 / 48 < (N : ℝ) ^ 2 / 40) ∧ (3 : ℝ) / 20 < 9 / 40 ∧
       (∀ N : ℕ, 4 ≤ N → (1 : ℝ) / 6 < (N : ℝ) ^ 2 / 40) ∧ (2 : ℝ) ^ 2 / 40 < 11 / 25 := by

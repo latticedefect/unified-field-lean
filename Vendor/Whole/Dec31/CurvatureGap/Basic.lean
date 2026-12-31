@@ -5,9 +5,10 @@ import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 /-!
 # Curvature beats the action: definitions
 
-Storyboard III.10: "strain adds up one link at a time"; what is missing is "his inequality with a share that holds in every box". This folder
-proves it for `SU(N)` as long as the curvature of the group beats the pull of the action, `β < N²/40`, with no hypothesis. The paper proof
-is `CURVATURE_GAP.md` beside this file.
+Storyboard III.10: "strain adds up one link at a time"; what is missing for the fine grids is "his inequality with a share that holds in every
+box". This folder proves it, and the gap, on the coarse grid: for `SU(N)` as long as the curvature of the group beats the pull of the action,
+`β < N²/40`, with no hypothesis. On the fine grids, large `β` at a fixed `N`, both are still missing. The paper proof is `CURVATURE_GAP.md`
+beside this file.
 
 * `Mat N`, the `N × N` complex matrices with the Hilbert–Schmidt norm; `su N`, the traceless skew ones.
 * `gd u v = ‖u − v‖`, the distance of two links, and its invariances.

@@ -1,15 +1,17 @@
 import Vendor.Whole.Dec31.CurvatureGap.Walk
 
 /-!
-# One step shrinks every slope: the curvature against the pull of the action
+# One step shrinks every slope: the curvature against the pull of the action, the estimates
 
 `Slope f a`: along every one-parameter arc `u e^X` of the group, `f` moves by at most `a ‖X‖`.
+
+The three statements are in `OneStep.lean`; the estimates behind them are here.
 
 * **`walk_slope`**: if `f` has slope `a` and smoothness `M ≥ a`, and `A` moves matrices by at most `k` (`OpBd`), one step of the walk has slope
   `a (1 − (s²/8N²)(N/2 − k)) + C s³ M`. The walk started at `u e^X` is compared with the walk started at `u` with the steps carried by parallel
   transport, `g ↦ e^{−X/2} g e^{X/2}`; the step does not see that change of frame (`stepM_conj`). The two ends then differ by
   `½ (g⁻¹ X g + X)`, shorter than `X` by the curvature. That is the `N/2`. The two acceptances differ by the second derivative of the action
-  along `X`, at most `k ‖X‖`. For a commuting group the first gain is zero.
+  along `X`, at most `k ‖X‖`. (Remark: for a commuting group `g⁻¹ X g = X` and the first gain is zero.)
 * **`walk_compare`**: two actions `A`, `B` move one step by at most `(s²/8N²) a ‖A − B‖ + C s³ M`.
 * **`walk_inv`**: the walk keeps the law with density `e^{Re Tr (A u)}` exactly.
 -/

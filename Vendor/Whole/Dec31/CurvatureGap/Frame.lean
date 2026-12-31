@@ -6,7 +6,7 @@ import Vendor.Whole.Dec31.CurvatureGap.Basic
 * `pr W`, the part of a matrix in `su N`: half of `W − Wᴴ`, less its trace. `ip_pr`: an element of `su N` sees only that part.
 * `xi a`, the parts of the matrix units `E_jk`, `i E_jk`: `2N²` directions of length at most one. **`frame_sum`**: `∑ ⟨Q, ξ_a⟩ ξ_a = pr Q`.
 * **`curvature_sum`**: `∑ ‖[X, ξ_a]‖² = 2N ‖X‖²` for `X` in `su N`. A quarter of it is the Ricci curvature of `SU(N)` in the metric
-  `Re Tr (X Yᴴ)`, `N/2`. For a commuting group every term is zero.
+  `Re Tr (X Yᴴ)`, `N/2`. (Remark: for a commuting group every term is zero.)
 -/
 
 set_option autoImplicit false

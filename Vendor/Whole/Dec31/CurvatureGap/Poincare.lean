@@ -3,10 +3,11 @@ import Vendor.Whole.Dec31.CurvatureGap.SlabFlips
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 
 /-!
-# Poincaré's inequality with one share for every box
+# Poincaré's inequality with one share for every slab
 
-Storyboard III.10: "For the grid itself, what's missing is Poincaré's inequality with a share that holds in every box." Here it is for `SU(N)`,
-`β < N²/40`. The strain of a pattern `F` at a link `i` is the mean of `(F − F_i)²`, `F_i` the pattern averaged over that link with the others
+Storyboard III.10: "For the grid itself, what's missing is Poincaré's inequality with a share that holds in every box." Here it is on the coarse
+grid, for `SU(N)`, `β < N²/40`; on the fine grids, large `β` at a fixed `N`, it is still missing. The boxes are slabs: `n` steps in time over the torus
+`(ℤ/L)³`, the time links rotated away, both ends free, no space plaquettes on the first slice. The strain of a pattern `F` at a link `i` is the mean of `(F − F_i)²`, `F_i` the pattern averaged over that link with the others
 held; the spread is `⟨F²⟩ − ⟨F⟩²`.
 
 * `Em`, `strain`: the mean and the strain. `sm`: one link, chosen at random, refreshed.
@@ -490,7 +491,7 @@ theorem poincare_of_moves [Nonempty I] {C : I → I → ℝ} (hC : LipMoves ρ F
   linarith
 
 omit hρ hp in
-/-- **Poincaré's inequality with one share for every box**: `SU(N)`, `0 ≤ β < N²/40`, `n` steps over the torus of side `L`, every `n`, every
+/-- **Poincaré's inequality with one share for every slab**: `SU(N)`, `0 ≤ β < N²/40`, `n` steps over the torus of side `L`, every `n`, every
 `L ≥ 2`. The share is `(N/2 − 20κ)/(N/2 − 6κ)`, `κ = β/N`. -/
 theorem poincare_every_box (hN : 1 ≤ N) {β : ℝ} (hβ : 0 ≤ β) (h1 : β < (N : ℝ) ^ 2 / 40) {n L : ℕ} [NeZero L] (hL : 2 ≤ L)
     {F : (Lk n L → SUN N) → ℝ} (hF : Continuous F) :

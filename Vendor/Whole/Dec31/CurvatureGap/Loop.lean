@@ -5,13 +5,19 @@ import Vendor.Whole.Dec25.ToricCode.SheetBridge
 /-!
 # The Wilson loop falls with its area, for every `SU(N)` with `β < N²/24`
 
+**Whose is what.** The area law for `SU(N)` at `β < N²/24` is the theorem of Cao, Nissim and Sheffield (arXiv:2509.04688, Theorem 1.6, the
+threshold `1/(8(d − 1))` in their normalisation), from the reduction of Durhuus and Fröhlich and the curvature condition of Shen, Zhu and Zhu.
+Here it is proved in Lean, by the discrete walk of `Walk.lean`, with explicit constants. The tree had `RH.ToricCode.wilson_area_strong_su`, for
+`1152 (1 − e^{−2β}) ≤ 1`.
+
 Hold the space links of the four-dimensional torus. The layers of time links between the slices are then independent, and a loop with its long
-sides in time is a product over the layers of the pair of links it crosses there. Integrate the layers one at a time, from the middle of the
-loop outwards: each multiplies what stands between the two columns by a matrix of norm at most `4√N/(|1 − ζ| s^R)` (`pair_bound`).
+sides in time is a product over the layers of the pair of links it crosses there. Integrate the layers one at a time, from the last
+back to the first: each multiplies what stands between the two columns by a matrix of norm at most `4√N/(|1 − ζ| s^R)` (`pair_bound`).
 
 * `layers_loop`: the loop in the field of the space links. `wilson_loop_le`: on the torus,
   **`|⟨Re Tr W(R × T)/N⟩| ≤ (N^{3/2}/s^R)^T`** for every `s ≥ 1` with `4β (s + 5) < N²`, every side `L ≥ 2`, `2R ≤ L`, `T ≤ L`.
-* **`wilson_loop_area`**: with `s = N²/(4β) − 5`, for `0 < β < N²/24`.
+* **`wilson_loop_area`**: with `s = N²/(4β) − 5`, for `0 < β < N²/24`. So the string tension is at least `log (N²/(4β) − 5)`, the same bound in every
+  box; to leading order it is `log (2N²/β)` for `N ≥ 3`. With the factor `N^{3/2}` the bound says something once `R > (3/2) log N/log s`.
 -/
 
 set_option autoImplicit false
@@ -448,7 +454,7 @@ theorem wilson_loop_le (hN : 2 ≤ N) (hL : 2 ≤ L) {β s : ℝ} (hβ : 0 ≤ �
   rw [e, abs_div, abs_of_pos hN0, div_le_iff₀ hN0]
   exact h1.trans (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hε0 hεle T) hN0.le)
 
-/-- **The area law with its string**: `|⟨Re Tr W(R × T)/N⟩| ≤ (N^{3/2} (N²/(4β) − 5)^{−R})^T` for every `SU(N)`, `N ≥ 2`, `0 < β < N²/24`. -/
+/-- **The area law, with a lower bound for the string tension**, `log (N²/(4β) − 5)`: `|⟨Re Tr W(R × T)/N⟩| ≤ (N^{3/2} (N²/(4β) − 5)^{−R})^T` for every `SU(N)`, `N ≥ 2`, `0 < β < N²/24`. -/
 theorem wilson_loop_area (hN : 2 ≤ N) (hL : 2 ≤ L) {β : ℝ} (hβ : 0 < β) (h : β < (N : ℝ) ^ 2 / 24) (x : LatticeSite L) (i : Fin 3)
     {R T : ℕ} (hR : 2 * R ≤ L) (hT : T ≤ L) :
     |wilsonExpectation N L β fun U => ((RH.ToricCode.rectHol U x i.succ 0 R T : SUN N) : Mat N).trace.re / N| ≤

@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Sigmoid
 
 `walk A s f U = ∫ [f(U) + σ(w) (f(U g) − f(U))]`, `g` one step of `stepM s`, `w = Re Tr (A U (g − 1))` what the step gains from the action,
 `σ(x) = 1/(1 + e^{−x})`: propose the turn `g`, take it with probability `σ(w)`. It keeps the law with density `e^{Re Tr (A U)}` exactly
-(`walk_inv`, in `Contraction.lean`).
+(`walk_inv`, in `OneStep.lean`).
 
 * `sg_*`: the few facts on `σ`.
 * `Smooth.diff_le`, `Smooth.taylor`, `Smooth.psi`: what a bounded Lipschitz derivative gives.
