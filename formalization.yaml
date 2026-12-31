@@ -30,7 +30,7 @@ sources:
 related_formalizations:
   - id: "https://github.com/prove2me/prove2me_workspace"
     relationship: "builds-on"
-    note: "Workspace layout, extraction scripts and skill (Apache-2.0); see ATTRIBUTION.md."
+    note: "Workspace layout: Theorems/, Solutions/, Definitions/ (Apache-2.0); see ATTRIBUTION.md."
   - id: "https://github.com/anthropics/fermats-last-theorem"
     relationship: "builds-on"
     note: "P2M/Util.lean tactics and the FinalCheck / forbidden-construct practice (Apache-2.0); see ATTRIBUTION.md."

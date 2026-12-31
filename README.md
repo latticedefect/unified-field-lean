@@ -670,7 +670,7 @@ Lean and Mathlib are pinned in [lean-toolchain](lean-toolchain) and [lakefile.le
 - Levent Alpöge's proofs, in the [edition published with Andrew Sutherland's report](https://math.mit.edu/~drew/alpoge-anon-claude/)
 - [Fermat's Last Theorem](https://github.com/anthropics/fermats-last-theorem) by Anthropic
 - [AxiomMath/Weil](https://github.com/AxiomMath/Weil) and [AxiomMath/Stacks](https://github.com/AxiomMath/Stacks): the Weil conjectures, compiled here (`Ports/AxiomWeil`, 19,587 modules)
-- [Prove2me](https://github.com/prove2me/prove2me_workspace): the workspace layout, `SKILL.md` and `references/`
+- [Prove2me](https://github.com/prove2me/prove2me_workspace): the workspace layout (`Theorems/`, `Solutions/`, `Definitions/`)
 - [Mathlib](https://github.com/leanprover-community/mathlib4) and the Lean community
 
 [ATTRIBUTION.md](ATTRIBUTION.md) gives the commit, licence and location of each, and names the other libraries used.

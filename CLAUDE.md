@@ -1,7 +1,6 @@
 # CLAUDE.md — unified-field-lean
 
-The goal (Tom 2026-12-21): a unified field theory for both number theory and physics, in kernel-checked Lean 4. `SKILL.md`
-and `references/` are the Prove2me platform's own docs.
+The goal (Tom 2026-12-21): a unified field theory for both number theory and physics, in kernel-checked Lean 4.
 
 ## What is proved in Lean
 Before calling anything open, look it up: `LIVE_PROOF.md` §§1–4 for the two targets (its §5 is a dated record, never a status), `dag/STATE.md` "Now", then the Lean.

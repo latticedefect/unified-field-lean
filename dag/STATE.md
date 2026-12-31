@@ -111,7 +111,6 @@ Lean (named here, `RH.FiveProved.NavierStokesC`; not on disk). Neither target us
 | `paper/current/main.md` | the write-up of 2026-10-26 | not updated since |
 | `docs/record/` | the record, by subject, with every result's Lean names; the dictionary, the claims, the theorems, the open list. It was the body of `README.md` until 2026-12-28, when every entry was compared with its Lean statement and moved | yes (2026-12-28); new results are written there |
 | `README.md`, `ATTRIBUTION.md` | the front page of the GitHub repository, short since 2026-12-28 (`docs/record/` has the rest), `latticedefect/unified-field-lean` since 2026-12-24 (was `latticedefect/rh-lean`), and the folder on disk, `~/Developer/unified-field-lean`, with a link at the old name `rh-lean`; the credits, with commits and licences | yes (2026-12-24) |
-| `SKILL.md`, `references/` | Prove2me's own platform docs | not about this proof |
 
 ## 1. The path to RH as it was closed (history since December; the live path is `LIVE_PROOF.md`)
 

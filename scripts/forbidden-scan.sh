@@ -15,7 +15,7 @@ hits = []
 for top, sorry_ok in (('Solutions', False), ('Definitions', False), ('P2M', False), ('Vendor', True), ('Theorems', True)):
     for d, _, fs in os.walk(top):
         for f in fs:
-            if not f.endswith('.lean') or f == 'SmokeTest.lean':
+            if not f.endswith('.lean'):
                 continue
             p = os.path.join(d, f)
             for i, line in enumerate(code(open(p, encoding='utf-8', errors='replace').read()).split('\n'), 1):

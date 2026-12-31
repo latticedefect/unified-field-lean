@@ -6,7 +6,7 @@ Everything on disk in this folder is the tree. No folder is "outside" it and non
 
 | Path | What is in it |
 |---|---|
-| `Theorems/`, `Solutions/`, `Definitions/` | statements, their proofs, definitions |
+| `Theorems/`, `Solutions/`, `Definitions/` | statements, their proofs, definitions. Edit them like any file: a header that says `Generator: scripts/pipeline/…` names the script that first wrote it, removed on 2026-12-30 (`git show f7537e8a0:scripts/pipeline/gen.py`) |
 | `Vendor/` | Lean of the work; new Lean is written to `Vendor/Whole/<MonDD>/<Folder>/` so that `lake build` compiles it |
 | `Ports/` | whole proofs carried to this pin: GrhCompact, OpenaiErh, OpenaiYm, AlpogeZeros, AlpogeP05, AlpogeRow0b, AxiomWeil |
 | `intake/` | Lean, papers, Sage, notes and readings, by date |
