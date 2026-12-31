@@ -15,9 +15,9 @@ Each item is a named Lean statement that is not a theorem, or what is left aroun
   of the densities at the primes (`RH.DensityFunctional.rank_residue`, `wave_rank_residue`).
 - **Quantum gravity at one point of space.** The chain from Einstein's equations to the Hecke waves is a theorem of 45
   clauses (`RH.GravityLaw.Root.RootI`). Since 26 December the square of the energy is the table's Laplacian less a quarter on every state
-  (`generator_sq`), and the walls are a clause (`RootI_quantised`). Left, four inputs (`RootIInputs`): Ramanujan's bound and the zeros for the waves
-  (the zeros exactly as strong as square-root cancellation in the wave's sum over primes, `waveZerosOnLine_iff_primeSum`), Lindenstrauss's theorem for
-  the classical limit, and the continuum of points on a circle (`ContinuumCore`). The escape of mass is a theorem (`noEscape`), and so is the
+  (`generator_sq`), and the walls are a clause (`RootI_quantised`). Of its four inputs (`RootIInputs`) Ramanujan's bound and the zeros for the waves are proved in constantterm/gln's accepted Lean
+  (`RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`), and the classical limit is Lindenstrauss's published theorem. Open, one: the continuum of points on a circle
+  (`ContinuumCore`). The escape of mass is a theorem (`noEscape`), and so is the
   symmetric square (`symSqEntire`).
 - **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap uniform in the volume for SU(2) up to
   `β = 11/25`, for SU(3) up to `3/20` and for every SU(N) with `N ≥ 4` up to `1/6` (`RH.PatchWide.uniformGap_wide`,

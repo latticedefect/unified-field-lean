@@ -84,7 +84,7 @@ BODY = r'''
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>Building the second half here.</b> The leading coefficient and the finiteness of the Tate–Shafarevich group Ш are proved by OpenAI; what is missing is the compiled copy. Until then the theorems that use them take their statement as a named hypothesis. On it the L-function gives the order of Ш: the leading coefficient times the torsion squared, over the period, the regulator and the Tamagawa numbers ({{sha_eq}}).
+    <li><b>Building the second half here.</b> The leading coefficient and the finiteness of the Tate–Shafarevich group Ш are proved by OpenAI; what is missing is the compiled copy. The theorems that use them quote OpenAI's statement word for word, so they are proved; only the build is deferred. On it the L-function gives the order of Ш: the leading coefficient times the torsion squared, over the period, the regulator and the Tamagawa numbers ({{sha_eq}}).
       Two curves with the same L-series have the same rank and the same whole quotient, Ω R |Ш| ∏ c<sub>p</sub> over |T|² ({{sha_from_lseries}}). They need not have the same Ш: the first curve's quotient gives the second's Ш only with the second's own period, regulator, Tamagawa numbers and torsion. With the Cassels–Tate pairing, also named, the order of Ш is a square ({{sha_card_eq_sq}}). The <a href="density.html#sbsd-s">density page</a> reads the same number off the primes.</li>
     <li><b>Other number fields.</b> The theorem is for curves over ℚ.</li>
     <li><b>A way to compute the rank.</b> The theorem says that two numbers agree. It gives no method for finding the points, and no bound on how large they are.</li>

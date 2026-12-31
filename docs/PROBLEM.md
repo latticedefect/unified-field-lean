@@ -1,5 +1,10 @@
 # The problem
 
+> **History. This is the brief of 25 October 2026, when the Riemann hypothesis was the target.** It is proved: `RH.riemann_hypothesis`, on the three standard axioms
+> (`FinalCheck`). Nothing below is a status, a target or a scope now, and section 5's "out of scope" no longer holds: the targets are quantum gravity and the Yang–Mills
+> mass gap, read as one theory with the number theory. What is proved and what is open is in `LIVE_PROOF.md` §§1–4 and `dag/STATE.md` "Now". Its references to
+> `LIVE_PROOF.md` are to the file of that time, `git show 71320df8a:LIVE_PROOF.md`.
+
 Draft of 2026-10-25, written from `LIVE_PROOF.md` (read in full) for Tom to correct. Nothing below is a status; status is
 computed from Lean (ARCHITECTURE principle 4).
 

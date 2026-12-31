@@ -1,21 +1,31 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # formalization.yaml (v0.4): repo-root metadata, following https://github.com/mathlib-initiative/formalization.yaml
-# Status fields here are filled from the build (FinalCheck) at release time only; between releases they are not status.
+# Status fields as of 2026-12-30: the axioms are the recorded `#print axioms` lines of FinalCheck and dag/viewer/*.axioms.out.
 
 version: "v0.4"
 
 project:
-  name: "The Riemann Hypothesis in Lean 4"
+  name: "Unified Field Lean"
   description: >-
-    A workspace for a kernel-checked Lean 4 proof of Mathlib's RiemannHypothesis, built as a DAG of frozen
-    statements and generated solutions in the Prove2me layout, with every intermediate result proved in the
-    development or taken from Mathlib. Work in progress; see LIVE_PROOF.md for the route and docs/TRUST.md for
-    what is checked.
+    Number theory and physics as one theory, in kernel-checked Lean 4: the Riemann hypothesis, its extensions and Birch and
+    Swinnerton-Dyer's rank statement, on ported proofs; quantum gravity at one point of space, from Einstein's equations to a
+    complete basis of Hecke waves; a mass gap for Yang-Mills on the four-dimensional lattice, uniform in the volume, on explicit
+    ranges of the coupling; and the joins between them. See README.md, LIVE_PROOF.md (what is proved and what is open, link by
+    link) and docs/record/.
   authors:
     - "Tom Blackburn"
   license: "Apache-2.0"
 
-sources: []
+sources:
+  - title: "The conformal primon gas at the end of time"
+    authors: ["Hartnoll", "Yang"]
+    id: "arXiv:2502.02661"
+    type: "article"
+    relationship: "formalizes"
+    note: "Root I: the billiard near a singularity and its Hecke waves, as one theorem from Einstein's equations."
+  - title: "Unified Field Lean: the lattice mass gap, the modular surface's tones and the joins between the bodies of work"
+    type: "original-proof"
+    note: "First presented by this formalization. The ported proofs are listed under related_formalizations."
 
 related_formalizations:
   - id: "https://github.com/prove2me/prove2me_workspace"
@@ -24,19 +34,72 @@ related_formalizations:
   - id: "https://github.com/anthropics/fermats-last-theorem"
     relationship: "builds-on"
     note: "P2M/Util.lean tactics and the FinalCheck / forbidden-construct practice (Apache-2.0); see ATTRIBUTION.md."
+  - id: "https://github.com/openai/math"
+    relationship: "builds-on"
+    note: "The extended Riemann hypothesis, abc, Beal, and Birch and Swinnerton-Dyer, ported in Ports/OpenaiErh; see ATTRIBUTION.md."
+  - id: "https://github.com/yang-mills-group/YM"
+    relationship: "builds-on"
+    note: "The package of OpenAI's Yang-Mills existence submission; see ATTRIBUTION.md."
+  - id: "https://github.com/lsernau/grh-lean"
+    relationship: "builds-on"
+    note: "The generalised Riemann hypothesis, ported in Ports/GrhCompact; see ATTRIBUTION.md."
+  - id: "https://math.mit.edu/~drew/alpoge-anon-claude/"
+    relationship: "builds-on"
+    note: "Levent Alpoge's proofs, ported in Ports/AlpogeZeros; see ATTRIBUTION.md."
+  - id: "https://github.com/AxiomMath/Weil"
+    relationship: "builds-on"
+    note: "The Weil conjectures, ported in Ports/AxiomWeil; see ATTRIBUTION.md."
 
 classification:
-  arxiv: ["math.NT"]
-  msc2020: ["11M26"]
+  arxiv: ["math.NT", "math-ph", "gr-qc", "hep-th"]
+  msc2020: ["11M26", "11G40", "81T13", "83C45"]
 
 status:
   scope: >-
-    No theorem of the target chain is yet in this repository (infrastructure phase). The root statement, once
-    registered, is Mathlib's RiemannHypothesis exactly.
-  sorry_count: 0
+    The Riemann hypothesis is proved here as Mathlib's RiemannHypothesis exactly. The two targets now are quantum gravity and
+    the Yang-Mills mass gap. Open on them: the continuum of points (ContinuumCore), Root II, the gap at weak coupling, and its
+    transport to the continuum. The sorries counted are old placeholders outside the main results; dag/closed_by.out lists
+    those that a later theorem proves.
+  sorry_count: 22
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
-  main_results: []
+  main_results:
+    - declaration: "RH.riemann_hypothesis"
+      file: "Theorems/Thm_RH_riemann_hypothesis.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "RH.generalized_riemann_hypothesis"
+      file: "Theorems/Thm_RH_generalized_riemann_hypothesis.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "RH.DensityFunctional.weakBSD_rat"
+      file: "Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "RH.CongruentNumber.isCongruent_of_mod_eight"
+      file: "Vendor/Whole/Dec25/CongruentNumbers/SixModEight.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "RH.GravityLaw.Root.RootI"
+      file: "Vendor/Whole/Dec24/GravityLaw/Root/Path.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "RH.PatchWide.uniformGap_wide"
+      file: "Vendor/Whole/Dec29/PatchWide/Gap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "RH.SU3Floor.uniformGap_three_twentieths"
+      file: "Vendor/Whole/Dec29/SU3Floor/Centre.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "RH.SU3Floor.uniformGap_sixth"
+      file: "Vendor/Whole/Dec29/SU3Floor/Centre.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "RH.WaveSystem.surface_isEigen_iff_zeta"
+      file: "Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:

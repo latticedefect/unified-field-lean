@@ -227,7 +227,8 @@ inputs as "hypothesis". The connected-group forms are live; groups with several 
 | 4D, strong coupling | a gap of the transfer spectra with one rate on every large torus, for `18 tanh β < 1` (`β < 0.0556`) | `ym_gap`: `StrongSlice.sliceRatio_strong` |
 | 4D, strong coupling | the area law for Wilson loops, for groups with a scalar centre element of prime order, while `121²(e^{2β} − 1) ≤ 1/2` (`β ≤ 1.7·10⁻⁵`) | `ym_gap`: `StrongAnimals.wilson_rect_area_law` |
 | 4D, `SU(N)`, each side `L`, `β ≥ 0` | the transfer operator has a simple top eigenvalue and a ratio `r < 1`, `r` depending on `L`; the partition function is `∑ λ_i^L`, `λ_i ≥ 0` | **in this tree**: `RH.TransferOperator.transfer_hasRatio`, `transfer_spectrum_nonneg` |
-| 4D, SU(2) at `0 ≤ β ≤ 11/25`, every `SU(N)` at `0 ≤ β ≤ 1/14`, every side `L ≥ L₀` | one spectral ratio for every volume: the widest range in force (2026-12-29) | **in this tree**: `RH.PatchWide.uniformGap_wide`, `RH.SpectralWeight.uniformGap_fourteenth` |
+| 4D, SU(2) at `0 ≤ β ≤ 11/25`, SU(3) at `0 ≤ β ≤ 3/20`, every `SU(N)`, `N ≥ 4`, at `0 ≤ β ≤ 1/6`, every side `L ≥ L₀` | one spectral ratio for every volume, and the one box: the widest range proved here (2026-12-29) | **in this tree**: `RH.PatchWide.uniformGap_wide`, `smallBox_wide`, `RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth`, `smallBox_three_twentieths`, `smallBox_sixth` |
+| 4D, SU(3) at `0 ≤ β < 3/16`, every `SU(N)`, `N ≥ 4`, at `0 ≤ β < N²/48` | the same, on Shen, Zhu and Zhu's published decay of correlations (2023, named; read on a box longer in one direction, two steps their paper does not write out) (2026-12-30) | **in this tree**: `RH.FiveProved.gap_ranges_with_szz`, `smallBox_ranges_with_szzEnds` |
 | 4D, `SU(N)`, small coupling, every side `L ≥ 1` | the transfer operator has the ratio `40(1 − e^{−4β})`, the same at every volume; below `1` for `0 ≤ β ≤ 1/160` | **in this tree**: `RH.TransferOperator.transfer_hasRatio_rate`, `uniformGap_small` |
 | 4D, `SU(N)`, `β ≥ 0`, **from one box** | if `1 − Z(2L₀,2L₀,2L₀,2L₀)/Z(L₀,2L₀,2L₀,2L₀)² < 1/80` for one `L₀ ≥ 2`, one ratio `e^{−δ}` at every side `L ≥ 2L₀`; the box holds for `β < 1/245760` | **in this tree**: `RH.OneBox.uniformGap_of_box`, `uniformGap_strong` |
 | 4D, one finite torus, any `β` | a gap that falls to 0 as the slice grows | `ym_gap`: `TripleJoin.slicePoincare_finite_volume` |
@@ -247,7 +248,7 @@ inputs as "hypothesis". The connected-group forms are live; groups with several 
 | How that weight changes from `L` to `2L` | at a fixed `L` it falls like `e^{−e(L)β}` and no factor is kept at every doubling; counted, it grows from side `2` to `4` below `β ≈ 3.3`. That it grows from about `L = 1.6 β^{1/4}` on, up to where clogs are common, is **open**: it needs a cube bound for the boxes with flux | **in this tree** (2026-12-29): `RH.ClogStep.count_rate`, `doubling_falls`, `RH.ClogStep.no_uniform_step`; `RH.CubeExcess.CubeBoundAt` (no flux) |
 | What gives the flux string its cost | the parity of the clogs on the sheet it sweeps, and nothing else; at every coupling the cost is at least `e^{−2βN₀N₁}` for each unit of area, `N₀N₁` the area across the string. With the thick clog's price, so that `N₀N₁` may grow, it is **open** | **in this tree** (2026-12-29): `RH.ClogString.string_is_parity`, `string_area`, `grid_string`, `string_price` |
 | The same when the block gets thicker | with one unit of flux through the short sheet the cost for each unit of area is at least `c₀(l) e^{−461β}` for `β ≥ β₀(l)`: the rate does not grow with the thickness `l`. That `β₀(l)` follows the running of the coupling is **open**, and is the gap | **in this tree** (2026-12-29): `RH.ThickClog.thick_area`, `thick_cost`, `area_of_clog`, `tile_rigid`, `trial_cost` |
-| 4D, every `β ≥ 0`, **from no zeros in the coupling** | on `NoZeros N b B δ` (open: the boxes `a × (2a)³` and `(2a)⁴` have no zero of the partition function within `δ` of the real couplings, `δ` for each `B`; proved for `B < 1/18`, `RH.GapStrip.noZeros_base`, and for SU(2) for `B < 11/25`, `RH.GapToStrip.noZeros_su2`): one gap in every volume at every `β`, for every SU(N). With `RunBound` past `β₂` (open: the cost of the box follows the rate of the spacing) a gap in physical units on every large torus, and with ym_gap's door existence with a mass gap at SU(3). It should fail for `N ≥ 5` and for compact light | **in this tree** (2026-12-29): `RH.ZeroFree.gap_of_noZeros`, `gap_su2`, `gap_in_units_su2`, `start_to_finish_su3`; after ym_gap's `VitaliDoor` |
+| 4D, every `β ≥ 0`, **from no zeros in the coupling** | on `NoZeros N b B δ` (open: the boxes `a × (2a)³` and `(2a)⁴` have no zero of the partition function within `δ` of the real couplings, `δ` for each `B`; proved for `B < 1/18`, `RH.GapStrip.noZeros_base`, for SU(3) for `B < 2/27` and odd `N ≥ 3` for `9 (1 + cos(π/N)) B < 1`, `RH.SU3Floor.noZeros_su3`, `noZeros_odd`, and for SU(2) for `B < 11/25`, `RH.GapToStrip.noZeros_su2`): one gap in every volume at every `β`, for every SU(N). With `RunBound` past `β₂` (open: the cost of the box follows the rate of the spacing) a gap in physical units on every large torus, and with ym_gap's door existence with a mass gap at SU(3). It should fail for `N ≥ 5` and for compact light | **in this tree** (2026-12-29): `RH.ZeroFree.gap_of_noZeros`, `gap_su2`, `gap_in_units_su2`, `start_to_finish_su3`; after ym_gap's `VitaliDoor` |
 | 4D, weak coupling, every volume | **open** | — |
 
 OpenAI's family runs at couplings above `650000`. The 2D gap says nothing about 4D.
@@ -300,7 +301,7 @@ Gross–Waldspurger test of the Brandt weights (`compute/receipts/2026-10-26_gro
 
 The operator is built in this tree (Tom, 2026-12-23: "Start the operator"), and `RatioBaseAt`'s counterpart there is
 `RH.TransferOperator.UniformGap N β`: one spectral ratio `e^{−δ}` for every side from some `L₀` on. It is proved for SU(2) at
-`0 ≤ β ≤ 11/25` and for every SU(N) at `0 ≤ β ≤ 1/14` (`RH.PatchWide.uniformGap_wide`, `RH.SpectralWeight.uniformGap_fourteenth`, 2026-12-25; first for
+`0 ≤ β ≤ 11/25`, SU(3) at `0 ≤ β ≤ 3/20` and every SU(N), `N ≥ 4`, at `0 ≤ β ≤ 1/6` (`RH.PatchWide.uniformGap_wide`, `RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth`, 2026-12-29; before that `1/14` for every SU(N), `RH.SpectralWeight.uniformGap_fourteenth`, and first for
 `0 ≤ β ≤ 1/160`, `RH.TransferOperator.uniformGap_small`, with the ratio `40(1 − e^{−4β})` at every side), and at any `β ≥ 0` it follows from `RH.OneBox.SmallBox N β`: one `L₀ ≥ 2` with
 `1 − Z(2L₀,2L₀,2L₀,2L₀)/Z(L₀,2L₀,2L₀,2L₀)² < 1/80` (`uniformGap_of_smallBox`). That box defect lies between `φ` and
 `u₊ + 2φ` (`RH.OneBox.fluxFrac_le_boxDefect`, `boxDefect_le`): `φ` the weight of odd electric flux through a plane in the
@@ -317,8 +318,9 @@ Since 2026-12-28 the second one's input is stated on this tree's boxes as a prop
 `far_iff_periodRate`, `target_su3` (`Vendor/Whole/Dec28/OneTorusChain/`).
 Left, in order: a larger range of small `β` (`ym_gap` has `β < 0.0556` on OpenAI's lattice); `SmallBox 2 β` at large `β`, the open input, now its two halves;
 and the statement that carries a ratio across: `ym_gap`'s `SliceRatio G β n r` (`.lake/ym_gap/YMGap/TimeDefectRoute.lean:116`) from
-`HasRatio (transfer (n+1) L β) r`, so that `UniformGap` gives `RatioBaseAt` (`dag/plans/2026-12-25_big_picture.md` §5, B2). No
-theorem takes `UniformGap` as an input yet.
+`HasRatio (transfer (n+1) L β) r`, so that `UniformGap` gives `RatioBaseAt` (`dag/plans/2026-12-25_big_picture.md` §5, B2). That statement is proved since
+2026-12-25: `UniformGap (n + 1) β` is `ym_gap`'s `SliceRatio` at every large side (`RH.YmChainJoins.uniformGap_iff_sliceRatio`). `RatioBaseAt` itself asks it at
+their reference coupling, above 650000, so what is left there is the gap at weak coupling.
 
 ### 8.9 One open step under several names, and a test of it (2026-12-29)
 

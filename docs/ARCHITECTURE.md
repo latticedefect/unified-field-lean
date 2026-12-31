@@ -8,14 +8,15 @@ Everything on disk in this folder is the tree. No folder is "outside" it and non
 |---|---|
 | `Theorems/`, `Solutions/`, `Definitions/` | statements, their proofs, definitions |
 | `Vendor/` | Lean of the work; new Lean is written to `Vendor/Whole/<MonDD>/<Folder>/` so that `lake build` compiles it |
-| `Ports/` | whole proofs carried to this pin: GrhCompact, OpenaiErh, AlpogeZeros, OpenaiYm |
+| `Ports/` | whole proofs carried to this pin: GrhCompact, OpenaiErh, OpenaiYm, AlpogeZeros, AlpogeP05, AlpogeRow0b, AxiomWeil |
 | `intake/` | Lean, papers, Sage, notes and readings, by date |
-| `.lake/alpo`, `.lake/alpoge_dl`, `.lake/ym_gap`, `.lake/flt_fetch` | Alpöge's proof, the `ym_gap` repository, the Fermat tree |
-| `dag/` | the maps: `STATE.md`, `ROUTES.md`, `YM_MAP.md`, the viewer |
+| `.lake/alpoge_dl`, `.lake/ym_gap`, `.lake/flt_fetch` | Alpöge's release, the `ym_gap` repository, the Fermat tree |
+| `LIVE_PROOF.md` | the two targets link by link; statuses are in §§1–4, §5 is a dated record |
+| `dag/` | the maps: `STATE.md`, `YM_MAP.md` §8, the joins record `dag/plans/2026-12-23_missing_joins.md`, the statement graph, the viewer. `ROUTES.md` is the closed path to RH |
 | `compute/`, `paper/`, `docs/`, `literature/` | Sage and receipts, write-ups, documents, references |
 
-Lean `v4.33.1`, Mathlib `0df444a`. `lake build` builds `Solutions`; `lake build <Module>` builds one module;
-`lake build FinalCheck` prints the axioms of the two roots.
+Lean `v4.33.1`, Mathlib `0df444a`. One module is built with
+`sh scripts/memguard.sh 1500 0 3600 sh scripts/lean_queue.sh <Module>`; the module `FinalCheck` prints the axioms of the two roots.
 
 Proved means `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`. Docstrings, notes and this page are
 text; the Lean is what was proved.

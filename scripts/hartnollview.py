@@ -50,7 +50,7 @@ HPAPERS = [
                ('(7)', 'the Bessel expansion of a wave', ['coeff_numbers'], 'same', 'derived in the tree'),
                ('(8)–(9)', 'odd and automorphic means Dirichlet on the walls', ['odd_automorphic_walls'], 'same', 'one direction'),
                ('(17)–(18)', 'the completed L-function and its reflection; the central zero', ['fe', 'lambda_one'], 'same', 'proved for every odd Hecke wave'),
-               ('(19)–(20)', 'the zeros on the line (believed)', ['zeros_in_strip', 'waveEdge'], 'obj', 'the line itself is an open input of Root I'),
+               ('(19)–(20)', 'the zeros on the line (believed)', ['zeros_in_strip', 'waveEdge'], 'obj', 'the line itself is proved in the accepted Lean of constantterm/gln, not built here'),
                ('(88)', 'Kesten–McKay', ['plancherel_eq_kestenMcKay'], 'obj', ''),
                ('(89)–(91)', 'the averaged primon gas', ['primonAverage_inside'], 'same', 'per prime; the tree adds the form outside the radius and the kink'),
                ('(117)', '"we do not understand" how to combine the local factors into a global character', ['no_eisenstein', 'no_global_character', 'no_hecke_character'], 'answers', 'no GL₁ character glues the places; the glue is the wave\'s own GL₂ Euler product'),
@@ -111,7 +111,7 @@ HPAPERS = [
                ('p. 23', '"an order one area"', ['lintegral_table_density', 'liouville_univ'], 'sub', 'exactly π/6, and Liouville mass π²/3'),
                ('(64)', 'WKB of K_{iε}(ky)', ['whittaker_ode_bessel'], 'obj', ''),
                ('(71), (74)', 'Lyapunov exponent 1, mixing time log(k₀/Δk)', ['gauss_kuzmin', 'levy_orbit'], 'obj', 'per era in the tree, per unit flow time in the paper'),
-               ('p. 23', '"uniform, by QUE"', ['que_of_lindenstrauss_soundararajan', 'noEscape'], 'disagree', 'in the tree QUE is conditional on Lindenstrauss; no-escape is proved'),
+               ('p. 23', '"uniform, by QUE"', ['que_of_lindenstrauss_soundararajan', 'noEscape'], 'disagree', 'in the tree QUE rests on the published theorem of Lindenstrauss; no-escape is proved'),
                ('(75)–(76)', 'the volume clock', ['hyG_eq_iff'], 'obj', 'the factor in (75) is hyG/2')],
          going='The banner is a Hamilton–Jacobi object on the field theory side; it meets the tree where the state at each point near the singularity is a wavepacket on the table, whose billiard, return map, waves and Weyl law are theorems in the tree that the paper cites. Their mixing clock runs at rate 1 in flow time, the tree\'s per era; Abramov\'s formula would tie the two (about 2.37 units of τ per era) and is not in the Lean. Their last step, uniformity after mixing, is QUE, conditional in the tree on Lindenstrauss.')]
 
@@ -168,7 +168,7 @@ __STORY__
   <p class="lede"><b>The light cone at each prime.</b> At a prime p a wave's Hecke eigenvalue λ<sub>p</sub> has two roots, α + β = λ<sub>p</sub> and αβ = p, and the wave is inside the light cone at p
   when λ<sub>p</sub>² ≤ 4p. Inside, and only there, the sum over the covers of degree p<sup>k</sup> grows no faster than e<sup>τ/2</sup> in the area time τ = k log p ({{cone_iff_rate}}), the zeros of
   the local factor are on Re s = ½ ({{cone_iff_local_rh}}), and the hole of λ has no two distinct real horizons ({{cone_iff_no_horizon}}). For a wave, the summed covers balance its own decay
-  e<sup>−τ/2</sup> exactly when λ<sub>p</sub> is inside the cone ({{wave_cover_rate}}). So Ramanujan–Petersson, the first open input of Root I, is one statement: at no prime does any universe's covers
+  e<sup>−τ/2</sup> exactly when λ<sub>p</sub> is inside the cone ({{wave_cover_rate}}). So Ramanujan–Petersson, proved for these waves in constantterm/gln, is one statement: at no prime does any universe's covers
   outgrow its own decay ({{rp_iff_balanced}}).</p>
   <div class="chart"><h4>The light cone λ² ≤ 4p, and the selected wave's eigenvalues λ<sub>p</sub> = √p·a(p) at the primes below 100</h4><div class="cap" id="conec">The two curves are ±2√p</div><div id="cone"></div></div>
   <p class="lede">They are a complete basis of states, counted by Weyl's law, the number with |Im s| ≤ T being T²/24 to leading order ({{table_weyl_law}}). Every state of the table evolves by one unitary
@@ -186,7 +186,7 @@ __STORY__
   <p class="lede">What would complete Root I, and where each piece goes: Ramanujan–Petersson and the zeros on the centre line extend the L-functions; Lindenstrauss's limit, with no-escape (proved), extends the
   classical billiard to quantum unique ergodicity; the continuum core extends the many points. Three inputs that were open on 24 December are proved: no escape, the edge of the strip, and the symmetric
   square entire.</p>
-  <p class="not">Four inputs stay open in the tree: Ramanujan–Petersson for the waves, the zeros of their L-functions on the centre line, Lindenstrauss's limit of the densities (the classical limit), and the continuum
+  <p class="not">Of the four inputs left, two are proved in the accepted Lean of constantterm/gln and not built here: Ramanujan–Petersson for the waves and the zeros of their L-functions on the centre line. Lindenstrauss's limit of the densities (the classical limit) is published and not yet in Lean. One is open: the continuum
   past N points. The waves drawn here are not computed in Lean: their spectral parameters and coefficients are the LMFDB's rigorous ones (scripts/data/lmfdb_maass_level1_odd.json), and |a(p)| ≤ 2 at the
   primes below 100 is Ramanujan–Petersson as numbers, not a proof.</p>
 </section>
@@ -275,9 +275,9 @@ __STORY__
 <section id="open-s">
   <h2>What is missing</h2>
   <ul class="open">
-    <li><b>Root I with nothing left open.</b> Three of its four open inputs are about the waves. The first two, Ramanujan–Petersson for every odd Hecke wave and the zeros of their L-functions on the centre line, follow from one theorem on Maass forms in the repository constantterm/gln. The billiard's waves are proved to be its forms ({{isEigenform}}), with the same completed L-function
-    ({{completed_eq}}); the theorem itself is taken as two named hypotheses, since its 129,496 files are not compiled here ({{ramanujan_of_gln}}, {{waveZerosOnLine_of_gln}}). On 30 December Andrew Sutherland’s comparator accepted that repository, at the commit read here, on the standard axioms: so both are proved, outside this build. On the same source every wave obeys the Sato–Tate law ({{satoTate_of_gln}}). The third is
-    Lindenstrauss's theorem that the densities tend to the area, which with Soundararajan's no-escape (proved) gives quantum unique ergodicity. The fourth is the continuum of points, below. And no single
+    <li><b>Root I with nothing left open.</b> Three of its four inputs are about the waves, and two of those are proved. The first two, Ramanujan–Petersson for every odd Hecke wave and the zeros of their L-functions on the centre line, follow from one theorem on Maass forms in the repository constantterm/gln. The billiard's waves are proved to be its forms ({{isEigenform}}), with the same completed L-function
+    ({{completed_eq}}); the theorem enters as two statements quoted from that repository, since its 129,496 files are not compiled here ({{ramanujan_of_gln}}, {{waveZerosOnLine_of_gln}}). On 30 December Andrew Sutherland’s comparator accepted that repository, at the commit read here, on the standard axioms: so both are proved, outside this build. On the same source every wave obeys the Sato–Tate law ({{satoTate_of_gln}}). The third is
+    Lindenstrauss's theorem that the densities tend to the area, which with Soundararajan's no-escape (proved) gives quantum unique ergodicity. The fourth, the continuum of points, is the one still open, below. And no single
     statement in the shape of OpenAI's JointExistence is written for the 45 clauses to prove.</li>
     <li><b>Past one point.</b> N coupled points have a unitary evolution that decouples at the singularity, for every finite N. The linear Gowdy lattice has no signal outside the light cone of the
     Gowdy metric in the limit, uniformly in the number of points ({{linear_causal}}); that signals reach the edge of that cone is not proved. The Hecke operators of the whole circle are symmetries at every finite N ({{heckeU_commutes}}), but the only bound on them there is p + 1 ({{norm_heckeU_le}}), and their joint spectrum with the energy is not known.

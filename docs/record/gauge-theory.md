@@ -253,8 +253,9 @@ gap, the area law for the flux and the area law between two static charges (`RH.
 
 ## The four-dimensional gap on an explicit range, and the weak-coupling gap as one doubling of scale
 
-For SU(2) at `0 ≤ β ≤ 11/25`, and for every SU(N) at `0 ≤ β ≤ 1/14`, Wilson's lattice theory in four dimensions has a
-mass gap uniform in the volume, and up to `2/5` and `1/14` the correlation of two plaquettes decays at one rate at every side
+For SU(2) at `0 ≤ β ≤ 11/25`, SU(3) at `0 ≤ β ≤ 3/20` and every SU(N), `N ≥ 4`, at `0 ≤ β ≤ 1/6`, Wilson's lattice theory in four dimensions has a
+mass gap uniform in the volume, and the one-box inequality with it (for `N ≥ 3` by the centre, below: `RH.SU3Floor.uniformGap_three_twentieths`, `uniformGap_sixth`). The first
+proof, by influences, gave `1/14` for every SU(N), and up to `2/5` and `1/14` the correlation of two plaquettes decays at one rate at every side
 (`RH.PatchWide.uniformGap_wide`, `uniformGap_two_fifths`, `uniformGap_fourteenth`, `plaquette_decay_two_fifths`, `plaquette_decay`). The one-box
 inequality holds up to `1/14`, and up to `11/25` for SU(2) (`smallBox_fourteenth`, `RH.PatchWide.smallBox_wide`; by influences
 alone it was `1/8`, `smallBox_two_eighth`). What took the gap of
