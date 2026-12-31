@@ -1,6 +1,6 @@
 # Widening the window: a gauge in which every link fluctuates like `1/√β`
 
-**Status.** Sections 1 and 2 are read off the Lean. The identity of section 3 is proved (`Frame.lean`). Sections 4 to 7 are a proof on paper, not in Lean. **The proved window is still `l ≤ c β^{1/(12+δ)}`** (`RH.SwapGrowth.window_power`). What section 7 would give is `l ≤ c β^{1/(8+δ)}`.
+**Status.** Sections 1 and 2 are read off the Lean. The identity of section 3 is proved (`Frame.lean`), and so are the two sums of section 4 (`Sums.lean`) and the three kernels of section 6 (`Smooth.lean`, `Colour.lean`), for imaginary fields. The rest of sections 5 to 7 is a proof on paper, not in Lean. **The proved window is still `l ≤ c β^{1/(12+δ)}`** (`RH.SwapGrowth.window_power`). What section 7 would give is `l ≤ c β^{1/(8+δ)}`.
 
 The box is `t × a × l × l` with one unit of flux through `l × l`, `l ≤ t, a ≤ m`, `m` of the size `l (1 + log l)`. `L = 1 + log m`. `C`, `c` are numbers that do not depend on the box.
 
@@ -35,9 +35,10 @@ Write `u = 1 + h`. To first order the lowest wave is `1 − Δ⁻¹ div h`, so `
   `q(h) = ½|dh|² + ½|div h|² = ½⟨h, Δh⟩`, one `Δ` for each of the four directions.
 
 So the variance of a link is `G(0)/β`, `G = Δ⁻¹`. Computed on the boxes of the window up to `l = 16`: `G(0) ≤ 0.155`, the value of the infinite lattice, for each colour. The other linear functions that are needed are `ω = Δ⁻¹ div h`, with variance `G²(0)/β`, computed below `0.02 (1 + log l)/β`, and its differences, `O(1/β)`.
-Let `N(h)` be the largest of `|h|`, `|ω|`, `|∇ω|` over the box: **`q ≥ (c/L) N²`**, where the tree gauge has `c m⁻²|h|²`.
+Let `N(h)` be the largest of `|h|`, `|ω|`, `|∇ω|` over the box: **`q ≥ (c/L²) N²`**, where the tree gauge has `c m⁻²|h|²`.
 
-Needed: `G(0) ≤ C` and `G²(0) ≤ C L`, two sums over the modes, for boxes with `t, a ≥ l`.
+**Proved** for `l ≤ t, a`, with one number for every box: `|f| ≤ 2904 ∑_μ (∑_x |T_μ f − f|²)^{1/2}` (`value_dif`) and `|f| ≤ 484 (1 + log 4l²) (∑_x |Δf|²)^{1/2}` (`value_lap`), `f` an imaginary field. The second says `G²(0) ≤ C L²`, one logarithm more than the computed value; that is where the `L²` comes from.
+How: the walk that takes a lazy step in each direction carries the squares of a field to its largest value with a factor `(121/(n+1))²` after `n ≤ 4l²` steps, and smooths a difference by `2/√(n+1)`; after `4l²` steps the twist has halved the field. There is no sum over waves.
 
 ## 5. The remainder stays local
 The lowest wave `Γ = 1 + ω'` (normalised) solves `Δω' = −(div h)(1 + ω') + O(|h||∇ω'| + |h|²) + λ(1 + ω')`, with `λ` the energy. Two orders:
@@ -47,7 +48,8 @@ The lowest wave `Γ = 1 + ω'` (normalised) solves `Δω' = −(div h)(1 + ω') 
 Hence `|f − q| ≤ θq + C m⁴ N⁴/θ` for `N ≤ c/m²`: the hypothesis of `laplace_abs` with `B = C m⁴`, `c → c/L`, and `N` for the norm.
 
 ## 6. Far fields
-Three kernels of the flat twisted box are needed: `‖G‖ ≤ C m²`, `‖∇G‖ ≤ C m`, `‖∇G∇‖ ≤ C L`, from bounded functions to bounded functions. Computed for `t = a = 2l`, `l ≤ 12`: `0.031 m²`, `0.70 m`, `2.1 L`.
+Three kernels of the flat twisted box are needed, from bounded fields to bounded fields. **Proved** for imaginary fields and every box: `‖G‖ ≤ 4 l²` (`kernel_sup`), `‖G∇‖ ≤ 8 l` (`kernel_div`), `‖∇G∇‖ ≤ 8 (1 + log 16 l²)` (`kernel_two`). Computed for `t = a = 2l`, `l ≤ 12`: `0.031 m²`, `0.70 m`, `2.1 L`. The real part of the lowest wave is not twisted: for it the same is needed with
+the constant wave taken out, and `m` in place of `l`.
 
 Let `f < s₁ = c/(m⁴L²)`.
 1. In the tree gauge the field is within `C m √s₁ ≤ c/(mL)` of `1` (`coercive2`). There `Δ_u` is a small perturbation of `Δ`, since `‖G∇‖ · c/(mL)` is small: the lowest wave is unique up to sign and `|∇Γ| ≤ C L · c/(mL)`.
@@ -59,18 +61,18 @@ So `f ≥ min(s₁, c R²/L²)` where `N ≥ R`. Fields with `S ≥ s₁` weigh 
 ## 7. The powers
 | condition of `laplace_abs` | tree gauge | this gauge |
 |---|---|---|
-| on typical fields, `β B r₀⁴ n ≤ ε²`, `r₀² ≈ L/(βc)` | `m¹² L²` | `m⁸ L⁴` |
-| on the shells, `n B ≤ c' β c²` | `m¹²` | `m⁸ L²` |
-| far fields, `B R² ≤ c`, `βcR² ≥ C n L` | `m¹² L` | `m⁸ L³` |
+| on typical fields, `β B r₀⁴ n ≤ ε²`, `r₀² ≈ L/(βc)` | `m¹² L²` | `m⁸ L⁶` |
+| on the shells, `n B ≤ c' β c²` | `m¹²` | `m⁸ L⁴` |
+| far fields, `B R² ≤ c`, `βcR² ≥ C n L` | `m¹² L` | `m⁸ L⁵` |
 
-So `β ≥ K m⁸ L⁴`, and with `m ≤ C l (1 + log l)`: **`β ≥ K l⁸ (1 + log l)¹²`**, `l ≤ c β^{1/(8+δ)}`.
+So `β ≥ K m⁸ L⁶`, and with `m ≤ C l (1 + log l)`: **`β ≥ K l⁸ (1 + log l)¹⁴`**, `l ≤ c β^{1/(8+δ)}`.
 
 ## 8. After it
 The odd cubic term. For a function `Ψ` with gradient bounded on a symmetric convex set, `∫∫ e^{β(Ψ(y) − Ψ(x))}` over two independent Gaussians is `1 + O(β |∇Ψ|²)` (Maurey and Pisier's rotation), so the factor `n` is replaced by the inverse of the least eigenvalue, `m²`: `m⁶`. To reach `m⁴` the decay of `G` has to be used as well. There the method ends: the turn of a face in a swap,
 `π/l²`, is as small as the turn `1/√β` that every face makes by itself.
 
 ## What is left to put in Lean
-1. The two sums and the three kernels of sections 4 and 6.
+1. The kernels for the real part of the lowest wave (a field with mean zero and no twist).
 2. The lowest wave near the flat field: unique, measurable, with its two orders (section 5).
 3. The far fields (section 6).
 4. `laplace_abs` with `N` in place of the norm, and the box and the window from it, as in `SharpBox.lean` and `Window.lean`.
