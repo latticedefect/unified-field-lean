@@ -1,10 +1,14 @@
-import Vendor.Whole.Dec30.WaveSystem.TrackL2.TestPlancherel
+import Vendor.Whole.Dec30.WaveSystem.TrackL2.Statement
 
 /-!
 # Track L2 (L6b): axiom check
 
 `#print axioms` on every main theorem of `WaveSystem/TrackL2/`. Proved means each line shows only `propext`,
 `Classical.choice`, `Quot.sound`: no `sorryAx`, no new axiom.
+
+Headline statements: **`eisTransform_ae_pairF`** (the Eisenstein transform of a bounded function of bounded height in `Hc`
+is `(2π)^{−½}` times its pairing with `E(·, ½ + it)`), **`test_transform`** ((0) to (2) for the test vectors of L6a),
+**`test_transform_orthonormal`** ((3)), **`mem_Hc_of_cusp_eq_bot`**.
 -/
 
 -- module 1: wave packets
@@ -43,3 +47,38 @@ import Vendor.Whole.Dec30.WaveSystem.TrackL2.TestPlancherel
 #print axioms RH.WaveSystem.TrackL2.integrable_norm_sq_testF
 #print axioms RH.WaveSystem.TrackL2.inner_tvec
 #print axioms RH.WaveSystem.TrackL2.orthonormal_testF
+-- module 5: Green's first identity with Neumann walls
+#print axioms RH.WaveSystem.TrackL2.hasDerivAt_uX
+#print axioms RH.WaveSystem.TrackL2.arc_combU
+#print axioms RH.WaveSystem.TrackL2.integral_eX
+#print axioms RH.WaveSystem.TrackL2.integral_eY
+#print axioms RH.WaveSystem.TrackL2.arc_substU
+#print axioms RH.WaveSystem.TrackL2.green1_trunc
+-- module 6: the pseudo-Eisenstein series against the test functions and itself
+#print axioms RH.WaveSystem.TrackL2.sym_GP
+#print axioms RH.WaveSystem.TrackL2.neu_GP
+#print axioms RH.WaveSystem.TrackL2.pseisS_eq_zero_high
+#print axioms RH.WaveSystem.TrackL2.pxx_add_pyy_GP
+#print axioms RH.WaveSystem.TrackL2.green_test_GP
+#print axioms RH.WaveSystem.TrackL2.dirPsi_eq
+-- module 7: density of the Laplacian's range
+#print axioms RH.WaveSystem.TrackL2.hasDerivAt_wfun
+#print axioms RH.WaveSystem.TrackL2.mfun_high
+#print axioms RH.WaveSystem.TrackL2.lap_mA_sub
+#print axioms RH.WaveSystem.TrackL2.norm_QcL_lap_mA_le
+#print axioms RH.WaveSystem.TrackL2.approx_lap_of_hhat_one
+#print axioms RH.WaveSystem.TrackL2.exists_shift_small
+#print axioms RH.WaveSystem.TrackL2.dense_lap
+-- module 8: the energy bound
+#print axioms RH.WaveSystem.TrackL2.re_green_le
+#print axioms RH.WaveSystem.TrackL2.key_ineq
+#print axioms RH.WaveSystem.TrackL2.mulL_mem_Sym
+#print axioms RH.WaveSystem.TrackL2.inner_mulL_eq
+#print axioms RH.WaveSystem.TrackL2.setIntegral_omega_le
+#print axioms RH.WaveSystem.TrackL2.energy_eisTransform
+#print axioms RH.WaveSystem.TrackL2.energy_tvec
+#print axioms RH.WaveSystem.TrackL2.tail_tvec
+-- module 9: the statement for the assembly
+#print axioms RH.WaveSystem.TrackL2.mem_Hc_of_cusp_eq_bot
+#print axioms RH.WaveSystem.TrackL2.test_transform
+#print axioms RH.WaveSystem.TrackL2.test_transform_orthonormal
