@@ -16043,7 +16043,8 @@ Tom: "start on the quantised Gowdy wave map". Lean: `Vendor/Whole/Dec30/Einstein
 
 **What it teaches.** The lattice Hamiltonian was chosen, one billiard table at each point and a spring `d²` between neighbours; its classical motion has Einstein's field equations for `P`, `P'`, and now its quantum motion follows them when `ħ` is small. The order of the
 limits carries the physics: `ħ → 0` while the points multiply. Nothing has to be renormalised. What the lattice lacks is one condition, that the total momentum round the circle is zero. *A reading, not a theorem:* that is the level
-matching of a closed string, and in the quantum theory it asks for states that the rotations of the circle leave alone.
+matching of a closed string. (Corrected the same day: on the lattice it cannot be asked as invariance under the rotation by one step. That fixes the total momentum only up to multiples of `2πħ(n+1)/L`, which go to `0` when `ħ N ħ → 0`, so it
+puts no condition on what is followed.)
 
 **On paper, not proved: why the other order is a different matter.** `RootIIRen` takes the points to infinity at a fixed `ħ`. Kept at a fixed `ħ > 0` the lattice's gap, in the units of the time, grows with the number of points at late
 times (`weakGap`), so a field with a continuous time has nothing to move. Let the coupling run to `0` and the circle is the free string of join 584, of which light survives; its plain fields stand still. What then follows a classical
