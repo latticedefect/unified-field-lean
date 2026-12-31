@@ -15161,6 +15161,18 @@ Tom, on join 532: "isn't this huge math wise and should connect". Lean: `Vendor/
 
 **Not here.** The Frey curve's local root numbers (Rohrlich), which would identify the product with its root number; the parity theorem for the family; `TwinParityZ`.
 
+## 550. The leak rate of every resonance: `½ − Re s = −log(1 − f)/(2 log q)`, `f` the fraction of its mode's weight at the opened cell, for every half-step family and at every prime level, 2026-12-30
+
+Tom: "okay andd...". Lean: `Vendor/Whole/Dec30/OpenEnd/LeakRate.lean` (`RH.OpenEnd.LeakRate`, 3 theorems); `#print axioms` in `OpenEnd/Axioms.lean`, all standard.
+
+**What was there**, used by name. Join 539's `RH.OpenEnd.ResonanceLocation.resonance_outside` (a null vector `ψ` with `q|u|²(N − M) = N`, `N = Σ mᵢ|ψᵢ|²`, `M = m_c|ψ_c|²`); join 541's `RH.OpenEnd.ResonanceEveryLevel.stepC`, `stepC_real`, `stepC_balance`; `RH.OpenEnd.Dop`; `RH.FltInputs.ramanujan_every_level`; Mathlib's `Complex.norm_cpow_eq_rpow_re_of_pos`, `Real.log_rpow`, `Real.log_div`.
+
+**What is here.** **`leak_rate`**: for any real network balanced for positive masses, opened at a cell, every non-real resonance `u = q^{−s}`, `q > 1`, has a null vector whose weight at the cell is a fraction `f = M/N` of its whole weight with `0 ≤ f < 1`, and `½ − Re s = −log(1 − f)/(2 log q)`. **`family_leak_rate`**: the same for every half-step family. **`every_level_leak_rate`**: at every prime level `p` and every prime `ℓ ≠ p`, for the supersingular Hecke family, with `q = ℓ`.
+
+**What it teaches.** In the time `log x` a resonance at `s` goes as `x^{s − ½}` against the line, so `½ − Re s` is its rate of decay, and it is set by one number, the fraction of the mode that sits at the opened cell: `−½ log_q(1 − f)`, which is `f/(2 log q)` to first order, Fermi's golden rule, exact here. A cusp form (`f = 0`) does not decay (join 544); a mode that lives almost wholly at the cell leaks without bound. The modular surface and every number field leak every resonance at the one rate `½ − ¼ = ¼` (`RH.OpenEnd.ArithmeticEcho.modular_resonance`, `number_field_resonance`); in the graph's terms that is `f = 1 − q^{−1/2}` for every mode. RH says the arithmetic scatterer puts the same fraction of every mode at its cusp.
+
+**Triviality.** `resonance_outside`'s equation with `|q^{−s}| = q^{−Re s}` and a logarithm. Not here: the real resonances; which `f` a given resonance has at a given level (its null vector's, per network).
+
 ## 551. Chapter 5 laid out by what each statement needs: the hopping in a 0.4 GB core, photon-first for every Ramanujan half-step family and at every prime level, the 167 network as one instance, and the Serre chain only where Serre is used, 2026-12-30
 
 Tom: "why wouldn't we see what we need and see how it builds in the tree more elegantly", "WHY don't you read it and see if we can be more elegant", "that looks like stale lean that could be intergrated in the more recent work", "Read the core, then build". Lean, in `Vendor/Whole/Dec30/`:

@@ -38,6 +38,7 @@ CITED = [
     (O + 'CuspForms', ['dark_stays', 'dark_on_line', 'every_level_cusp_forms']),
     (O + 'ArithmeticEcho', ['echo_mirror', 'modular_resonance', 'number_field_resonance']),
     (O + 'OneSide', ['one_side']),
+    (O + 'LeakRate', ['leak_rate', 'family_leak_rate', 'every_level_leak_rate']),
     (MR + 'MassRule', ['mass_rule', 'light_iff', 'energy_momentum']),
     (MR + 'TurnCost', ['pair_is_dirac', 'mass_of_phase', 'fair_turns_no_mass']),
     (MR + 'TurnHand', ['crystal_no_mass', 'every_turn', 'mass_is_rate']),
@@ -75,6 +76,7 @@ BODY = N.STORY + r'''
   <h2>Every echo leaks to one side</h2>
   <p>A network opened at one cell, with an end attached there, is the graph form of a surface with one cusp, and its echo is the scattering matrix. A mode with no weight at the cell has no constant term at the cusp: it is a cusp form. It keeps its roots when the cell is opened ({{dark_stays}}), on the critical circle for a Ramanujan mode ({{dark_on_line}}), and at every prime level the resonances on the critical line are exactly these ({{every_level_cusp_forms}}). Everything else leaks to Re s &lt; ½, each mode to its own depth.</p>
   <p>The modular surface has one cusp too. Its echo Λ(2s − 1)/Λ(2s) is lossless across the line ({{echo_mirror}}), and every resonance of it in the strip lies on Re s = ¼, by the Riemann hypothesis ({{modular_resonance}}); for every number field the same, by OpenAI's theorem ({{number_field_resonance}}). Together ({{one_side}}): every echo leaks to the same side of the critical line, the finite networks to many depths, the arithmetic echoes to one. One depth for every resonance is the Riemann hypothesis read on the cusp.</p>
+  <p>How fast each mode leaks is set by one number, the fraction f of its null vector's weight that sits at the opened cell: ½ − Re s = −log(1 − f)/(2 log q) ({{leak_rate}}), for every half-step family ({{family_leak_rate}}) and at every prime level p and every ℓ ≠ p ({{every_level_leak_rate}}). In the time log x a resonance goes as x<sup>s − ½</sup> against the line, so this is its rate of decay: f/(2 log q) to first order, Fermi's golden rule, and exact here. A cusp form, f = 0, does not decay. The arithmetic echoes decay every mode at the one rate ¼, which in the network's terms is f = 1 − q<sup>−1/2</sup> for every mode.</p>
 </section>
 
 <section class="story" id="pent">

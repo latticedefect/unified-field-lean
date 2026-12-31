@@ -19,6 +19,7 @@ import Vendor.Whole.Dec30.OpenEnd.ResonanceEveryLevel
 import Vendor.Whole.Dec30.OpenEnd.CuspForms
 import Vendor.Whole.Dec30.OpenEnd.ArithmeticEcho
 import Vendor.Whole.Dec30.OpenEnd.OneSide
+import Vendor.Whole.Dec30.OpenEnd.LeakRate
 
 #print axioms RH.OpenEnd.lead_wave
 #print axioms RH.OpenEnd.P_mulVec
@@ -285,3 +286,6 @@ import Vendor.Whole.Dec30.OpenEnd.OneSide
 #print axioms RH.OpenEnd.ArithmeticEcho.modular_resonance
 #print axioms RH.OpenEnd.ArithmeticEcho.number_field_resonance
 #print axioms RH.OpenEnd.OneSide.one_side
+#print axioms RH.OpenEnd.LeakRate.leak_rate
+#print axioms RH.OpenEnd.LeakRate.family_leak_rate
+#print axioms RH.OpenEnd.LeakRate.every_level_leak_rate

@@ -8541,3 +8541,11 @@ Tom: "isn't this huge math wise and should connect". Join 549 (`RH.TwinPrime.twi
 **What it says.** The twin pair `n, n + 2` has the Frey curve `y² = x(x − n)(x + 2)`, the tree's `freyAB n 2`, with `Δ = 64 (n(n + 2))²`. Its odd bad primes are exactly the primes of the twin level `(n + 1)² − 1` (`twinFrey_bad_primes`), and it is the sheet-swap quotient at `−2/n` (`twinFrey_sheet`). At the twin level two Fricke signs meet: the vacuum's, `μ(n(n + 2))`, and the Frey curve's product of local signs. They differ by `χ₈(n) χ₈′(n + 2)` (`two_fricke_signs`). At every good prime the Frey curve is a hole inside the edge (`twinFrey_good_hole`), while the pair itself is a hole past it (`twin_pair_past_edge`).
 
 **What it teaches.** This is the twin case of a known pattern (Helfgott: root numbers in families are Liouville of the discriminant's multiplicative part). It puts the parity input on the tree's Frey curve, its sheet swap and its rank: through the root number and the rank theorem, the twin parity input asks that the twin Frey curves' ranks be even as often as odd.
+
+### 10.512 The 30th: the leak rate of every resonance
+
+Tom: "okay andd...". Join 550 (3 theorems, standard axioms).
+
+**What it says.** Every non-real resonance of an opened balanced network decays at `½ − Re s = −log(1 − f)/(2 log q)`, `f` the fraction of its null vector's weight at the opened cell (`leak_rate`), for every half-step family (`family_leak_rate`) and at every prime level (`every_level_leak_rate`).
+
+**What it teaches.** Fermi's golden rule, exact: the decay is the mode's weight at the opening. Cusp forms do not decay; the arithmetic echoes decay every mode at `¼`, which in the graph's terms is `f = 1 − q^{−1/2}` for every mode.

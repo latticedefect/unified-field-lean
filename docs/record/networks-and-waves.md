@@ -428,6 +428,8 @@ On the line exactly the modes dark at the opened cell: such a mode keeps its roo
 form. The modular surface's echo `Λ(2s − 1)/Λ(2s)` is lossless across the line and every resonance of it in the strip lies on `Re s = ¼`, and the same for every
 number field (`RH.OpenEnd.ArithmeticEcho.echo_mirror`, `modular_resonance` by the tree's RH, `number_field_resonance` by OpenAI's ERH); `RH.OpenEnd.OneSide.one_side`
 states the three scatterers together: every echo leaks to the same side, the finite networks to many depths, the arithmetic ones to one.
+How fast each leaks: `½ − Re s = −log(1 − f)/(2 log q)`, `f` the fraction of the mode's weight at the opened cell, the golden rule of decay and exact
+(`RH.OpenEnd.LeakRate.leak_rate`, `family_leak_rate`, `every_level_leak_rate`); the arithmetic echoes' one rate `¼` is `f = 1 − q^{−1/2}` for every mode.
 
 **The chain's shell corrections** (`RH.OpenEnd.Shells`; speculative as far as `α` goes, Tom 2026-12-29). The derivation chain's shell phase `2cos(kπ/5)` is the
 golden step's closed round of length `k`, Ihara's weight at `λ = φ`, `q = 1` (`phase_rounds`), and the chain's own coefficients do not follow that phase law
