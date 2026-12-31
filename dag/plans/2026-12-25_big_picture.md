@@ -8607,3 +8607,11 @@ Tom: "Wire them". Join 562 (`RH.CentreFabric`, 10 theorems, standard axioms).
 **What it says.** The `ℤ/2` theory of joins 554 and 555 is the tree's fabric `gaugeSum` on the cube (`zb_zero_eq_gaugeSum`), its twist is the tree's `wrap` (`wrap_eq_twWord`), and the count that every twisted configuration frustrates at least `L²` faces is the fabric code's second distance (`twisted_flux_area`). The heat inequality fails for `gaugeSum` on every cube of side at least 2 (`heat_fails_fabric`).
 
 **What it teaches.** The face code has two distances, one for the closed surfaces and one for the twisted fluxes, exchanged by Wegner's duality. The first gives the area law at strong coupling. The second, on the ordered side, makes the twist cost an area, and that is what breaks the heat inequality for the centre.
+
+### 10.520 The 30th: what ym_gap had done in November
+
+Tom: "we have this figured out already if you can find and stich". Join 563 (`RH.CentreStitch`, standard axioms; ym_gap's `ℤ/2` chain brought into the build).
+
+**What it says.** The two pieces join 562 left open were done in ym_gap on 19 November. The bound that every twisted flux of the fabric covers a sheet of `n²` faces is the Peierls bound for the vortex sheets of a deconfined `ℤ/2` field (`piece_card_ge`), and it holds for all six twist planes (`twisted_area`). The relabelling of cubes as dual links is ym_gap's duality of cubes and links (`sum_d2T_eq_sum_d1`), which writes the tree's `ℤ/2` gauge theory as a sum over cube fields (`gaugeSum_eq_cubeSum`).
+
+**What it teaches.** It was the same object under two names, found by its formula rather than by its name. The vortex sheets of November and the twisted fluxes of December are one sheet, and with the relabelling Wegner's duality on the fabric is complete.

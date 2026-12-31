@@ -15341,3 +15341,16 @@ Tom: "Wire them" (after the correction to joins 554 and 555: the `ℤ/2` gauge t
 **What it teaches.** The counterexample to the heat inequality is the tree's own `ℤ/2` fabric on the weak side of Wegner's duality, the ordered side, where the twist costs an area. The area bound that breaks the inequality is the face code's second distance, the twin of the distance `L²` behind the strong-coupling area law of the flux (`RH.ToricCode`). One distance gives the area law on the strong side and breaks the heat inequality on the weak side; SU(2) avoids the second use only through its twisted flat field (join 555).
 
 **Not here.** The second distance in the other five twist classes (by the cube's symmetry, not written); the relabelling of cubes as dual links that would derive one distance from the other.
+
+## 563. The fabric stitched to ym_gap's `ℤ/2` chain: the second distance in all six twist classes, and the relabelling of cubes as dual links, 2026-12-30
+
+Tom: "we have this figured out already if you can find and stich". Lean: ym_gap's `Z2Poisson`, `Z2Torus`, `Z2Count`, `Z2Vacua`, `Z2Peierls` (2026-11-19) brought into the build by `scripts/ymgap_port/bring_in.py` (`Vendor/Whole/Nov17/YmGapNewer/`, one repair in `Z2Torus` for this pin); `Vendor/Whole/Dec30/FiveProved/CentreStitch.lean` (`RH.CentreStitch`, `#print axioms` in `CentreStitchAxioms.lean`, standard).
+
+**Same as** (found in `.lake/ym_gap/scratch_z2sectors/PLAN.md` and `YMGap/Z2*.lean`, read): join 562's "second distance" is ym_gap's Peierls bound for the vortex sheets of a deconfined `ℤ/2` field, `Z2Peierls.piece_card_ge` (a closed field with odd flux through `torus q 0` has at least `n²` faces, because it meets every translate of the torus). CentreHeat's twist is `Z2Torus.cotorus q01`, with the pairing `cotorus_dot_torus`. The relabelling of cubes as dual links that `Wegner.lean` left unwritten is `Z2Count`'s `cubeLink`, `faceDual`, `d2T_eq_d1`, `sum_d2T_eq_sum_d1`. The types are the fabric's: `Face (Per n)` is `RH.CubeGlue.Face n` and `Edge (Site n)` is `Link n`.
+
+**What is here.**
+- **`d1_eq_flux`**: ym_gap's `d1` is the fabric's flux `v ᵥ* incid`. **`twWord_eq_cotorus`**: CentreHeat's twist is `cotorus q01`.
+- **`twisted_area`**: for every plane `q`, the twisted flux `cotorus q + v ᵥ* incid` has area at least `n²`. It is closed and has odd flux through `torus q 0`, so `piece_card_ge` applies. The fabric code's second distance therefore holds in all six twist classes, which closes the first "Not here" of join 562. **`twisted_flux_area_of_peierls`**: join 562's bound recovered from ym_gap's.
+- **`gaugeSum_eq_cubeSum`**: the tree's `ℤ/2` gauge theory is the sum over `ℤ/2` fields on the cubes of the weight of their boundary words `d2ᵀ σ` (from `sum_d2T_eq_sum_d1`). This is the relabelling, joined to `gaugeSum`, and it closes the second "Not here" of join 562.
+
+**What it teaches.** The bound that breaks the heat inequality for the centre and ym_gap's Peierls bound for a deconfined `ℤ/2` field are one argument: every translate of the coordinate torus meets the sheet. Wegner's duality now closes on the fabric. Link flips at `β` are closed surfaces at `tanh β` (`gauge_surfaces`), closed surfaces are cube words with six twists (`surfaces_twists`), and cube words are link flips again (`gaugeSum_eq_cubeSum`).
