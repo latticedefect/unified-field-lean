@@ -16591,3 +16591,26 @@ prime level (`RH.FltInputs.ramanujan_every_level`), and one `SU(2)` link has exa
 4. `arthurForm`, `genericTempered`: the spectrum for every split reductive group. `weight_monodromy_theorem`, `hasse_weil_smooth_proper`, `weights_zero_one_iff_abelian_varieties`, `section_conjecture_theorem`, `p_curvature_theorem`: not compared with the tree.
 
 **What it teaches.** A gauge group is the Sato–Tate group of a representation: the primes of a number field sample the plaquette of the lattice theory with that group, at every coupling. The coupling is a weight on the primes and nothing else.
+
+## 627. constantterm/gln used: the global shtuka with any set of primes as the legs of one modification; the root of the `U(N)` network from purity; the surface's tones as eigenvalues of a unitary flow, 2026-12-31
+
+Tom, 2026-12-31: "mine the GLN its going to be right", "modify my shit to match or use".
+
+**The shtuka, changed to match** (`Vendor/Whole/Dec31/EveryLeg/`, standard axioms, no hypothesis unless said). `GlobalShtuka` had a separate one-leg modification at each prime. Theirs is one modification with every prime of a window as a leg.
+- `many L A S`: the vectors in the `p`-neighbour at each `p ∈ S` and in the bundle at every other prime. Its lattice at each prime is the right one (`loc_many`), both indices are `∏_{p ∈ S} p` (`down_many`, `up_many`), and the legs can be put on in any order (`many_union`).
+- `rungAll`: on `E8^{k+1}`, for every finite set `S`, balanced with `∞`, of degree `∑_{p ∈ S} log p`, the old leg at each `p ∈ S` (`rungAll_loc`). `AbsShtukaEvery`, `GlobalShtukaEvery`; the old structure is `toGlobal`; rank 8 exists with no hypothesis (`e8Every`). Above rank 8 the counts of the legs in the genus are a field.
+- `rungMany_evenUnimodular`: with any legs on it the bundle is even unimodular, at every rank `8(k + 1)`. `rungMany_eight`: at rank 8 it is `E8` again, by the tree's Mordell theorem.
+- `no_every_prime`: no lattice of finite index has every prime as a leg. On lattices the legs are a system over the finite sets; theirs weights them by `log p / p` and takes a real scale.
+- Not built: a map between the two. Theirs lives in a continuous geometry.
+
+**Purity, used** (`Vendor/Whole/Dec31/GLnRoots/UnitaryRoot.lean`). §125 left the root of the network behind `SU(N)` open: Ramanujan for the eigenforms on the definite `U(N)` over a CM field.
+- `hecke_eq_charpoly` (no hypothesis on purity): where Frobenius has `N` different eigenvalues the Hecke polynomial is its characteristic polynomial, from grh-compact's theorem that it kills Frobenius.
+- `unitary_root`, `hecke_eigenvalue_le`: on their purity (`FrobPure`, their `IsCompatible.pure` read in this tree's frame, at every place and for every embedding) the Hecke roots there have absolute value `q^{w/2}`, and the first eigenvalue is at most `N q^{w/2}`.
+- `uRatio N q = N q^{(N−1)/2}/(1 + q + … + q^{N−1})` is `2√q/(q + 1)` at `N = 2` (`uRatio_two`) and below one for every `N ≥ 2`, `q > 1` (`uRatio_lt_one`), whatever the level.
+- Their theorem is for irreducible geometric representations; that the attached one is so is part of the hypothesis. The places where two eigenvalues meet are left out.
+- One link and one network step. The lattice theory with many links is not touched, and the gap does not move.
+
+**The zeros, joined** (`Vendor/Whole/Dec31/GLnRoots/ZeroFlow.lean`). `PointsFlow`: a unitary flow whose eigenspace at `s` has the dimension of the zero of the completed `ζ` at `s`; they build one on the points of `y² = x³ − x`. `re_eq_half`: its eigenvalues have real part one half because it is unitary.
+`surface_isEigen_iff_flow`: `μ` is a tone of the modular surface exactly when `2μ + 1` is an eigenvalue of the flow. Both sides are the zeros of `ζ`; no map from the waves to the points is built.
+
+**What it teaches.** A set of legs is a finite set of primes, and `E8` does not notice it: put legs on at any primes and the lattice that comes back is `E8`. The other two say that a bound that does not see the level comes from purity, and purity from a unitary flow.

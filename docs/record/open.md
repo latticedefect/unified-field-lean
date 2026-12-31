@@ -157,7 +157,7 @@ large `η`.
   the only one, `RH.GLnGalois.rank16_of_gln`; that repository was accepted by Sutherland's comparator on 2026-12-30, so `DeligneDelta`
   is proved elsewhere and `CountCL` is what is left). Its rank-`8k` table `photonGenus` is proved not to be
   the genus of any lattices (`photonGenus_not_genus`), so above rank 24 the table of the actual lattices is still to
-  be built.
+  be built. Since 2026-12-31 it has any finite set of primes as the legs of one modification (`RH.EveryLeg`, join 627); above rank 8 the counts of those legs in the genus are a hypothesis.
 - That the rank-`8·4ⁿ` tower is the Barnes–Wall tower.
 - The amplituhedron's canonical form for planes, `k ≥ 2` (for `k = 1`, `m = 4` it is defined and positive at the
   moment points, `canonical4_pos`); the wavefunction from the blown-up cosmohedron by the recipe of arXiv:2412.19881, (34)-(35),

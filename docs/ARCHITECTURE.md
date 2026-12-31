@@ -268,7 +268,7 @@ The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `G
 - *Hodge classes.* Dec27: `CMTorus`
 - *the Weil conjectures and `τ`.* Dec27: `WeilCurves` · Dec28: `FrobeniusCount`, `OneFrobenius`, `PhaseJoin`, `TauSheaf`, `WeilDischarge`, `WeilRoots` · Dec29: `KleinCount`, `RamanujanTau`, `Sym10Weil`, `SymPower`, `TauWeilII`, `WeilFamily`, `WeilHodge`, `WeilModel`, `WeilRH`, `WeilShtuka`, `WeilSums`
 - *synthetic cohomology and Hilbert–Pólya.* Dec27: `SyntheticRR`
-- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`
+- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois` · Dec31: `GLnSatoTate`, `GLnRoots`
 
 ### The step and the shtuka over ℚ
 
@@ -278,6 +278,7 @@ The one object: a lattice changed at a prime, its quadratic, its charge, and one
 |---|---|
 | the candidate shtuka, met with nothing assumed up the doubling ladder | `RH.HurwitzShtuka.doubling_run` |
 | the glue as one object over every prime and infinity, its unconditional part | `RH.GlobalShtuka.unconditional` |
+| any finite set of primes as the legs of one modification; even unimodular at every rank, `E8` again at rank 8 | `RH.EveryLeg.e8Every`, `rungMany_evenUnimodular`, `rungMany_eight` |
 | rank 16 from the neighbour count `CountCL` alone | `RH.GLnGalois.rank16_of_gln` |
 | `CountCL` is the Hecke relation of one Siegel form | `RH.EichlerProof.countCL_iff_schottkyEigen` |
 | the whole shtuka picture of the rank-16 lattices from their neighbour counts, on gln's Deligne bound | `RH.TreeStitch.LinksGlnCounts.shtuka_picture_of_counts` |
@@ -287,7 +288,7 @@ The one object: a lattice changed at a prime, its quadratic, its charge, and one
 | rank 32: every eigen-system a genus's theta series sees, on gln's representation of `E₄Δ`; the Siegel side is left | `RH.TreeStitch.Rank32Gln.rank32_visible_holonomy_of_gln`, `globalHolonomy_rank32_of_gln` |
 
 **Folders**
-- *the shtuka.* Dec13: `RhoDelta`, `ShtukaRungs` · Dec14: `AbsoluteShtuka`, `CdBalance`, `GaussianShtuka`, `MassCongruence`, `ShtukaMassLaw`, `ShtukaThree` · Dec15: `CdData`, `FamilyNodes`, `GlobalShtuka`, `HurwitzShtuka` · Dec16: `OctavianLift`, `ShtukaRH` · Dec17: `GaussianLadder` · Dec24: `SpectralShtuka` · Dec25: `IcosianEveryLevel`, `RungPrice`
+- *the shtuka.* Dec13: `RhoDelta`, `ShtukaRungs` · Dec14: `AbsoluteShtuka`, `CdBalance`, `GaussianShtuka`, `MassCongruence`, `ShtukaMassLaw`, `ShtukaThree` · Dec15: `CdData`, `FamilyNodes`, `GlobalShtuka`, `HurwitzShtuka` · Dec16: `OctavianLift`, `ShtukaRH` · Dec17: `GaussianLadder` · Dec24: `SpectralShtuka` · Dec25: `IcosianEveryLevel`, `RungPrice` · Dec31: `EveryLeg`
 - *rank 16: holonomy, shells.* Dec13: `Rank16Holonomy` · Dec14: `ShellDoor` · Dec15: `ShellInertia` · Dec25: `ShellTwoAdic`
 - *boost, charge, the quadratic, joins across subjects.* Dec13: `BoostRotation`, `ExchangeCoupling`, `PhaseIndependence` · Dec14: `DoubleCopy`, `Exchange167`, `FrobeniusCouplings`, `LucasDiophantine`, `PrimonAverage`, `TensorPhysics` · Dec19: `HeckeDimension` · Dec23: `ChemicalPotential` · Dec24: `FieldLines`, `InversionPath`, `PlaneJoins`, `SixteenEuler` · Dec25: `BoostCyclotomic`, `PictureJoins`, `ThresholdJoins` · Dec26: `DoublingJulia` · Dec27: `HalfBalance` · Dec28: `PotentialJoin` · Dec30: `OneRule`, `TreeStitch` (copies tied to the proofs of their inputs, one object across folders; `dag/plans/2026-12-30_tree_stitch.md`)
 

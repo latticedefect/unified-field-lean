@@ -63,8 +63,10 @@ itself, not divided by the vacuum's, so it is not yet a gap. If one box of side 
 `160 · low^{L₀−2} · Z(2) ≤ r^{L₀} · Z(L₀)` with `r` below the network's ratio, the lattice is a strict root at `q` at
 every side from `2L₀` (`su2_root_of_box`, `su2_root_of_orbits`). For `SU(N)`, `N ≥ 3`, and `β ≤ ½` the same holds with
 the quark's link as the ratio (`colour_root_of_orbits`, `exists_matched`); there the match is a number only, and the
-network behind it would be the definite `U(N)`, whose root is the open Hecke-root condition of
-`RH.GLnPolarized.Compact.zeros_on_line_of_unitary`.
+network behind it would be the definite `U(N)`, whose root is the Hecke-root condition of
+`RH.GLnPolarized.Compact.zeros_on_line_of_unitary`. Since 2026-12-31 that root holds on constantterm/gln's purity theorem at every
+place where Frobenius has different eigenvalues (`RH.GLnRoots.unitary_root`), and the ratio of the `U(N)` network,
+`N q^{(N−1)/2}/(1 + q + … + q^{N−1})`, is below one at every level (`uRatio_lt_one`).
 
 To the waves the root passes through closure: the band is closed, so a wave whose `λ_p` is a limit of network values
 at `p` is a root there, and if every wave is, `RamanujanPetersson` holds (`wave_root_of_network_limit`,

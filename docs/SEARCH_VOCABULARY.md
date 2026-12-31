@@ -344,8 +344,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @shtuka: Shtukas; Čerednik–Drinfeld uniformisation; Langlands correspondence; global Galois representation
 - plain: the one object behind it all: a lattice changed at a prime and balanced at infinity, with Frobenius acting
-- names: `AbsShtukaInf` `GlobalShtuka` `GlobalHolonomy` `doubling_run` `shtuka` `Čerednik` `Drinfeld` `Langlands` `HolonomyNode` `ShtukaRungs` `Frobenius equation`
-- where: Dec14/AbsoluteShtuka, Dec14/CdBalance, Dec14/GaussianShtuka, Dec14/ShtukaThree, Dec14/ShtukaMassLaw, Dec14/MassCongruence, Dec15/CdData, Dec15/FamilyNodes, Dec15/GlobalShtuka, Dec15/HurwitzShtuka, Dec13/ShtukaRungs, Dec13/RhoDelta, Dec16/ShtukaRH, Dec16/OctavianLift, Dec17/GaussianLadder, Dec24/SpectralShtuka, Dec25/IcosianEveryLevel, Dec25/RungPrice
+- names: `AbsShtukaInf` `AbsShtukaEvery` `EveryLeg` `rungAll` `GlobalShtuka` `GlobalHolonomy` `doubling_run` `shtuka` `Čerednik` `Drinfeld` `Langlands` `HolonomyNode` `ShtukaRungs` `Frobenius equation`
+- where: Dec14/AbsoluteShtuka, Dec14/CdBalance, Dec14/GaussianShtuka, Dec14/ShtukaThree, Dec14/ShtukaMassLaw, Dec14/MassCongruence, Dec15/CdData, Dec15/FamilyNodes, Dec15/GlobalShtuka, Dec15/HurwitzShtuka, Dec13/ShtukaRungs, Dec13/RhoDelta, Dec16/ShtukaRH, Dec16/OctavianLift, Dec17/GaussianLadder, Dec24/SpectralShtuka, Dec25/IcosianEveryLevel, Dec25/RungPrice, Dec31/EveryLeg
 
 ### @chemical: Chemical potential; charged primon gas; Satake angle as an imaginary potential
 - plain: a wave's angle at a prime is the price of its charge
@@ -508,8 +508,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @gln: Langlands reciprocity for GL(n); cuspidal automorphic representations; Harris–Taylor
 - plain: every wave has a Galois group behind it, in every dimension
-- names: `GLnGalois` `GLnWaves` `GLnPolarized` `GLnSatoTate` `wilson_of_law` `LanglandsGroup` `EigenformRepresentation` `RepresentationRamanujan` `MaassCoefficients` `constantterm` `Harris.Taylor` `principal_of_wave`
-- where: Dec29/GLnGalois, Dec29/GLnWaves, Dec27/GLnPolarized, Dec31/GLnSatoTate
+- names: `GLnGalois` `GLnWaves` `GLnPolarized` `GLnSatoTate` `wilson_of_law` `GLnRoots` `unitary_root` `PointsFlow` `LanglandsGroup` `EigenformRepresentation` `RepresentationRamanujan` `MaassCoefficients` `constantterm` `Harris.Taylor` `principal_of_wave`
+- where: Dec29/GLnGalois, Dec29/GLnWaves, Dec27/GLnPolarized, Dec31/GLnSatoTate, Dec31/GLnRoots
 
 ### @klein: Klein quartic; Picard modular surface; U(3) forms
 - plain: the 168-fold curve, which is one elliptic curve three times over
