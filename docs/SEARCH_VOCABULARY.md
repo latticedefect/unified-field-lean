@@ -40,6 +40,25 @@ Each line is a theorem: the two are one object, or one statement.
 | Frey curve | quotient of the time torus of Boyle and Turok's universe by its two sheets | the curve of a sum is a universe folded in half | `RH.InversionPath.frey_is_sheet_quotient` |
 | Rademacher function of a modular geodesic | linking number of the billiard's cycle with the trefoil | a closed bounce is a knot | `RH.GhysLink.ghys` |
 | Einstein's vacuum equations for Bianchi IX | Ricci flow of its space, in imaginary time | one force, two laws | `RH.HalphenFlow.one_force_two_laws` |
+| Euler's equations of a free top (tennis racket theorem, Dzhanibekov effect) | even motion on the Frey curve of `A + B = C`, one term to each axis | a spinning body walks round a curve; the axis that flips is the one where the curve crosses itself | `RH.SpinningTop.on_curve`, `moves_evenly`, `split_iff_unstable` |
+| stability of a steady spin of a top | sign of Frobenius at a node, at the primes `ℓ ≡ −1 (mod 4N)` | Frobenius knows which axis flips | `RH.SpinningTop.frobenius_reads_stability` |
+| Euler factor of a moving top at a prime dividing `off` of an axis | `1 − (reading·mo/p) X`, `reading` the class of the growth rate, `mo` the squared angular momentum | a prime reads the flip only where it sees the spin as steady | `RH.SpinningTop.factor_mid`, `factor_mid_steady`, `factor_mid_moving`, `racket_in_factors` |
+| rational states of a free top with given energy and angular momentum | a coset of `2E(ℚ)` on the Frey curve of the level (the `x − T` descent class of the spin) | one rational spin of infinite order gives infinitely many: its odd multiples | `RH.SpinningTop.rational_spins`, `infinitely_many_spins`, `descent_root`, `level_line` |
+| the motion covers its polhode; the level of a free top is two loops | an elliptic rotation `y = y₀ cos θ + p z₀ sin θ` by an angle that grows without bound reaches its whole ellipse | the spinning body passes through every state of its energy and angular momentum, up to a half-turn | `RH.SpinningTop.motion_reaches`, `Motion.angle`, `ellipse_reach`, `motion_meets_partners` |
+| bounce of vacuum Bianchi II, one Kasner epoch into the next | separatrix of the free top, from one spin about the middle axis to the opposite one | a bounce near the bang is a racket's flip | `RH.SpinningTop.bounce_is_flip` |
+| velocity of a Kasner epoch, null for the DeWitt form | square of a real spinor: `s₀ + s₁ + s₂ = 0`, `vᵢ = −sⱼ sₖ` | an epoch is a sum of three numbers that is zero | `RH.SpinningTop.null_root` |
+| reflection of the closed universe in a wall, the bounce | reversing the sign of one of the two numbers of that wall | a bounce is a sign | `RH.SpinningTop.flip_is_sign` |
+| row of bounces of the closed universe; the BKL map | Euclid's algorithm; the squares cut from a rectangle | each bounce cuts the largest square off a rectangle | `RH.SpinningTop.squares_fill`, `euc_bkl` |
+| a bounce of the closed universe, `u ↦ u − 1` | Penrose's crossover `u ↦ −1/u` (or the sheet swap `u ↦ −u`) followed by a quadratic twist of the epoch's curve | the next epoch has the `j` of the current one moved by Penrose's map | `RH.SpinningTop.bounce_crossover`, `bounce_sheet`, `penrose_j` |
+| the epoch's curve `y² = x(x − 1)(x + u)` in units of `Q` | the Frey curve `y² = x(x − Q)(x + P)` of the root, `u = P/Q` | changing the dimension is a twist | `RH.SpinningTop.dimension_twist` |
+| change of rank parity across a bounce | signs of the nodes closed and opened, `(−1/p)` at the kept number's primes, a factor at 2 | a bounce flips the rank's parity by what it does to the nodes | `RH.SpinningTop.bounce_parity`, `bounce_nodes` |
+| the epoch's curve `y² = x(x − 1)(x + P/Q)` | the Frey curve of `Q² + PQ`, the twist by `Q` of the root's curve; additive at the primes of `Q` | in units of `Q` the epoch is a sum | `RH.SpinningTop.epoch_model`, `epoch_cusp` |
+| rank parity of the epoch's curve across a bounce inside an era | `∏_{p∣P}(−1/p) · (−1)^{#p∣P+Q} · ∏_{p∣P−Q}(−(−1/p))` times a factor at 2; the primes of `Q` cancel | the bounce changes the parity by counting primes and their classes mod 4 | `RH.SpinningTop.inside_era_parity`, `inside_era_signs` |
+| rank parity of a rational epoch of the closed universe | product of the bounce factors along its row, down to the Schwarzschild epoch | the parity is read off the continued fraction, one bounce at a time | `RH.SpinningTop.row_parity` |
+| parity sequence along an era of step `Q` | two-point correlation `f(n) g(n + Q)` of multiplicative functions along a progression (Chowla at shift `Q`) | an era is a Chowla sum | `RH.SpinningTop.era_sequence`, `integer_parity` |
+| twin Frey curve `y² = x(x − n)(x + 2)` twisted by `−2` | the epoch curve of the closed universe at `u = n/2` | twin primes live on the eras of step 2 | `RH.SpinningTop.twin_is_epoch`, `twin_parity_epoch`, `twin_parity_epoch_rank` |
+| `TwinParityZ`, `(1/x) Σ μ(m² − 1) → 0` (two-point Chowla for `μ`, the parity input of twin primes) | the rank signs of the epochs at `u = n/2` of the closed universe average to `0` | twin primes need the epochs near the bang to have even rank as often as odd | `RH.SpinningTop.twinParityZ_iff_epochs` |
+| `a_p` of the Euler factor at a node (Mathlib's `localPolynomial = 1 − a_p X`, OpenAI's `localFactor`) | the node's sign: split `+1`, non-split `−1`; `(−1/p)` and `+1` at the epoch curve's nodes | the `a_p` in `w_p = −a_p` is the tangent split at the node | `RH.SpinningTop.frey_ap`, `epoch_ap`, `apAt` |
 | Regge's equation of a link, on the lattice with 24 neighbours | one sum over 29 lengths, `wayCurv`; Einstein's weak equation | what the angles are missing is a sum of lengths | `RH.WaysJoins.regge_is_wayCurv` |
 | the 24 links of that lattice | Frobenius of the supersingular curve at 2, with its 24 symmetries | each step is a squaring | `RH.WaysJoins.ways_are_frobenius` |
 | first anisotropy of the Hurwitz lattice, in the sixth power | Hecke eigenvalue of the newform of weight 8, level 2 | how far a star of steps is from round is a trace of Frobenius | `RH.WaysJoins.departure_is_frobenius` |
@@ -89,7 +108,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - plain: near the bang a universe is a ball bouncing on the modular table
 - names: `RootI\b` `bianchiNine` `billiard` `Kasner` `returnMap` `wallForce` `kasner_cubic` `Mixmaster` `BKL` `Gauss map` `epoch` `\bera\b` `AE₃` `PGL₂\(ℤ\)` `ringstrom`
 - formulas: `u ↦ u − 1`
-- where: Dec24/GravityLaw, Dec21/BilliardBound, Dec22/HartnollAdelic, Dec25/ColeyProblems, Dec28/VeiledTable, Dec28/FreeBoundary, Dec28/CollatzTable
+- where: Dec24/GravityLaw, Dec21/BilliardBound, Dec22/HartnollAdelic, Dec25/ColeyProblems, Dec28/VeiledTable, Dec28/FreeBoundary, Dec28/CollatzTable, Dec31/SpinningTop
 
 ### @wdw: Wheeler–DeWitt equation; quantisation of the Hamiltonian constraint; minisuperspace
 - plain: the wave function of a universe, with the logarithm of its size as the clock
@@ -433,7 +452,7 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 ### @twins: Twin prime conjecture; Chowla's conjecture; parity problem; Selberg integral
 - plain: pairs of primes, and the sign that hides them
 - names: `chowla_quadratic` `twin_chain` `TwinPrime` `TwinLink` `moebius_fricke` `Selberg sum` `Kuznetsov` `parity barrier|parity input` `LevelHoles` `PairHole` `Hasse.Davenport`
-- where: Dec30/TwinPrime, Dec30/TwinLink, Dec30/WindowAverage, Dec13/TwinGoldFqt, Dec30/FreyChain
+- where: Dec30/TwinPrime, Dec30/TwinLink, Dec30/WindowAverage, Dec13/TwinGoldFqt, Dec30/FreyChain, Dec31/SpinningTop
 
 ### @zetavalues: Values of zeta at integers; Bernoulli numbers; Eisenstein congruences
 - plain: the whole-number shadows of zeta: 691, 3617, 1/240
@@ -469,6 +488,11 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 - names: `frey` `Beal` `legendre` `epoch_order` `frey_is_sheet_quotient` `fermatLastTheorem` `semistableModularity` `MazurRibet` `Fermat.Catalan` `level lowering` `Legendre curve`
 - formulas: `x ?\* ?\(x ?- ?` `x\(x − `
 - where: Dec14/BealBridge, Dec14/FreyCollapse, Dec14/FreyStitch, Dec30/FreyChain, Dec24/InversionPath, Dec25/InputJoins
+
+### @racket: Tennis racket theorem; Dzhanibekov effect; intermediate axis theorem; Euler's equations of a free rigid body; Euler top; Poinsot's motion
+- plain: throw a racket spinning about its middle axis and it flips over
+- names: `SpinningTop` `Dzhanibekov` `tennis racket` `racket` `intermediate axis` `Euler top` `rigid body` `moment of inertia` `spinning top` `wobble` `half_period` `flip_path` `bounce_is_flip` `tilt_keeps_size` `separatrix` `einstein_row` `flip_is_sign` `null_root` `squares_fill` `bounce_parity` `bounce_nodes` `penrose_j` `FreyRootSign` `EpochRootSign` `inside_era_parity` `era_change_parity` `epoch_model`
+- where: Dec31/SpinningTop, Dec14/FreyCollapse, Dec24/GravityLaw/BianchiTwo, Dec26/HalfTurns
 
 ### @deuring: Deuring's theory; complex multiplication; Hasse invariant; Ogg's theorem and the Monster's primes
 - plain: which curves go supersingular at which primes

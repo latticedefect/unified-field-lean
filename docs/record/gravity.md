@@ -1100,6 +1100,35 @@ that is kept give the full equation in smooth space (`einstein_from_light`). The
 
 Readings: that the golden pair is the electron's two chiralities, and that a link turns that plane. Open: which operator is the electron's mass, and what fixes its size.
 
+## The row of bounces near the bang, 2026-12-31
+
+`RH.SpinningTop.einstein_row`. Between two bounces the closed universe is in an epoch, and an epoch is a sum of three numbers that is zero: its velocities are their products two by two (`null_root`). A bounce reverses the sign of one of them (`flip_is_sign`).
+So the whole row of a vacuum Bianchi IX universe, in the limit at the singularity, is one triple of numbers and what whole-number matrices make of it.
+Put in order, the row takes the smaller number from the larger, which is Euclid's algorithm (`euc_is_flip`). Each bounce is the flip of a tennis racket, the same racket for the whole row, with the growth rate `2PQ` (`row_is_flips`). Each cuts the largest square off the
+rectangle `P × Q`, and the squares fill it: `∑ Qₙ² = P₀ Q₀` (`squares_fill`). The row ends only when `P₀/Q₀` is a fraction, and then through the Schwarzschild epoch (`row_ends_iff`, `ends_at_schwarzschild`).
+The one row whose bounces are all alike is the golden one, each slower than the last by `φ²` (`golden_row`).
+
+## What a bounce does to the epoch's curve, 2026-12-31
+
+A bounce is Penrose's half-turn of the epoch and a quadratic twist of its curve: `y² = x(x − 1)(x + u − 1)` is the twist by `−u` of the curve at Penrose's crossover `−1/u` (`RH.SpinningTop.bounce_crossover`, `penrose_j`). On the curve's nodes the bounce closes
+those at the primes of `P + Q`, opens those at `P − Q`, and multiplies the signs at the primes of the kept number by `(−1/p)` (`bounce_nodes`). With the classical local root numbers named, the rank parity changes by those signs and a factor at `2` (`bounce_parity`).
+
+## The rank parity of the epoch's own curve, 2026-12-31
+
+In units of `Q` the epoch's curve `y² = x(x − 1)(x + P/Q)` is the Frey curve of `Q² + PQ`, additive at the primes of `Q` (`RH.SpinningTop.epoch_model`, `epoch_cusp`). Inside an era the primes of `Q` drop out, and with the classical local root numbers
+named the rank parity changes by `∏_{p∣P}(−1/p) · (−1)^{#p∣P+Q} · ∏_{p∣P−Q}(−(−1/p))` and a factor at `2` (`inside_era_parity`): the bounce flips the parity by counting primes and their classes mod `4`.
+
+## The rank parity along a whole row, 2026-12-31
+
+Every rational row of the closed universe ends at the Schwarzschild epoch, so the rank parity of its first epoch is a product of local factors, one per bounce (`RH.SpinningTop.row_parity`). Along an era of step `Q` the parities form a two-point
+correlation of multiplicative functions at the shift `Q` (`era_sequence`); the integer epochs are the Frey curves of `1 + n` (`integer_parity`). The twin Frey curve twisted by `−2` is the epoch at `u = n/2` (`twin_is_epoch`), so the eras of
+step `2` read the twin parity `μ(n)μ(n + 2)` (`twin_parity_epoch`).
+
+## Twin primes and the epochs at `u = n/2`, 2026-12-31
+
+The parity input of the twin prime problem, `(1/x) Σ μ(m² − 1) → 0`, holds exactly when the rank signs of the closed universe's epochs at `u = n/2` average to `0` (`RH.SpinningTop.twinParityZ_iff_epochs`, with the classical local root numbers named).
+Those epochs are the twin Frey curves twisted by `−2`, and the two rank parities differ by a sign read off `n mod 32` (`twin_twist_parity`).
+
 ## Classical theorems first proved in Lean here
 
 Mathlib at the version used here had none of these.

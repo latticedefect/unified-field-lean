@@ -16536,6 +16536,26 @@ Tom: "Momentum constraint / I start on the missing condition: total momentum rou
 
 **Not here.** A fixed `ħ`; metrics that touch the walls of the table; metrics with no symmetry; Newton's constant.
 
+## 618. The tennis racket is the split node of a Frey curve; Frobenius tells the axis that flips from the two that do not; the bounce near the bang is a flip; a Myers–Perry hole has none, 2026-12-31
+
+Tom, 2026-12-31: "is froneius just pinning objects have strange instabilities known as The Dzhanibekov Effect or Tennis Racket Theorem", "Yes, write it", "this is deep chase", "myers perry kerr hole".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/{Top, Flip, HalfPeriod, Primes, Joins}.lean`, `RH.SpinningTop`, 64 theorems, standard axioms.
+
+**The argument.** A free body with the moments `a < b < c` keeps its energy and the size of its angular momentum. Out of the two come `A` and `B` with `A + B = C`, and `A`, `B`, `C` vanish on the levels of the last, the first and the middle axis (`legs_add`).
+The spin `(x, y, z)` is a point of the Frey curve `Y² = X(X − A)(X + B)` (`on_curve`) and moves on it at a constant rate (`moves_evenly`). A steady spin is a node, `Y² = X²(X + C)`, and `C` is the square of the growth rate of a wobble, up to a square
+(`node_first`, `node_mid`, `node_last`, `wobble`). So the axis is unstable exactly when the node has two real tangents.
+
+- **The flip.** The path from the spin `−w` to `+w` is `w tanh σt`; on the node's group `ℝˣ` it is `−e^{2σt}`, a boost (`flip_is_boost`). Off that level the body makes a half-turn, `y ↦ −y`, once for each loop of the curve (`half_period`, `point_returns`), and
+  needs two loops to come back (`body_returns`). The half-turns are `sheetM` and `dualM` of `RH.HalfTurns` (`flip_is_half_turn`).
+- **Frobenius.** On the level of no axis it is a pure turn, `|α| = √p` (`moving_is_turn`). At a node its sign is `χ(rate)` (`count_mid`). At `ℓ ≡ −1 (mod 4N)`, where Frobenius acts on the roots of unity as complex conjugation, the sign is that of the rate:
+  `+1` for the axis that flips, `−1` for the two that do not (`frobenius_reads_stability`, `infinitely_many`). At other primes it is `(rate/p)`, which need not be the sign of the rate.
+- **The bang.** Taub's solution has the velocity `−k tanh 2k(t − s)` and the wall `2k / cosh 2k(t − s)`: the racket's flip, for any three moments (`bounce_is_flip`). The Kasner epochs are the steady spins and the wall is the wobble.
+- **Myers–Perry.** The plane `i` of the hole has the moment `μ(r² + aᵢ²)` and the hole of a prime has a different one to every plane (`prime_moments`), yet it has no racket: the hole is round in each plane (`hole_is_round`), and for a body round in its planes a
+  tilt of any plane into any other keeps its size (`tilt_eq`, `tilt_keeps_size`). Different moments are not enough; the body must not be round about its spin.
+
+**Not here.** That a hole answers a tilt as a free body does (a reading; the unstable directions of `RH.HoleDirections.count` are of the free energy); the closed universe's row of bounces (§620).
+
 ## 619. Curvature against the pull of the action: the gap, the strip, the area law and Poincaré's inequality for every SU(N), 2026-12-31
 
 Tom: "read the storyboard and then get to work proving this out you have all night". Storyboard III.10 asks for Poincaré's inequality "with a share that holds in every box". `Vendor/Whole/Dec31/CurvatureGap/` (19 files), `RH.CurvatureGap`, standard axioms, no `sorry`, no hypothesis; on paper `CURVATURE_GAP.md`. An independent checker confirmed the gap, the loop and Poincaré's
@@ -16592,6 +16612,126 @@ prime level (`RH.FltInputs.ramanujan_every_level`), and one `SU(2)` link has exa
 
 **What it teaches.** A gauge group is the Sato–Tate group of a representation: the primes of a number field sample the plaquette of the lattice theory with that group, at every coupling. The coupling is a weight on the primes and nothing else.
 
+## 620. The closed universe's whole row of bounces is Euclid's algorithm; each bounce is a sign, and a flip of one racket, slower each time, 2026-12-31
+
+Tom, 2026-12-31: "Chase the bounces: Try the closed universe's whole row of bounces, not just one".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/{Root, Universe, Row}.lean`, `RH.SpinningTop`, 38 theorems, standard axioms.
+
+**The argument.** In an epoch the velocity `v` of the three sides is null for the DeWitt form, so the sum of two of its entries times the sum of another two is a square, and every such sum is itself a square (`root_sq`). So `v` has a root, three numbers with
+`s₀ + s₁ + s₂ = 0` and `vᵢ = −sⱼ sₖ` (`null_root`). The wall `i` grows when `sⱼ` and `sₖ` have one sign; there is exactly one such wall (`one_growing`). The reflection in it is `(P, Q) ↦ (P, −Q)` (`flip_is_sign`).
+
+- **Einstein.** Every vacuum Bianchi IX universe with growing volume and no two sides equal has limits at the singularity that are one root for ever: each later epoch is a matrix of whole numbers, `1` modulo `2`, on it (`einstein_row`, from `approach_inside_iff`).
+- **Euclid.** In order, `P ≥ Q`, the next pair is `P − Q, Q` (`euc_is_flip`), the BKL map on `u = P/Q` (`euc_bkl`). The bounce is a flip of a top with the growth rate `2PQ`, the same top for the whole row (`epoch_is_flip`, `row_is_flips`).
+  Each bounce takes the square `Q²` off the rectangle `PQ` (`square_cut`), and the squares fill it, `∑ Qₙ² = P₀ Q₀`, for every start (`squares_fill`).
+- **Why it is not one top.** The rates fall strictly (`rates_fall`); a top repeats (`half_period`). What passes from flip to flip is the pair.
+- **The ends.** The row ends exactly when `P₀/Q₀` is a fraction (`row_ends_iff`), and goes out through `P = Q`, the Schwarzschild epoch, `y² = x³ − x`, of rank 0 (`ends_at_schwarzschild`, `last_curve`). The only row whose flips are all alike is the golden one,
+  `P = φQ`, each slower by `φ²` (`golden_row`, `golden_rate`).
+- **Frobenius.** The epoch's curve is the Frey curve of `Q + P`. The bounce keeps the primes of `P` and `Q`. With `P` kept and `Q` reversed, Frobenius's sign stays at the primes of `Q` and is multiplied by `(−1/p)` at those of `P`: reversed exactly at
+  `p ≡ 3 (mod 4)` (`flip_frobenius`, `flip_reverses`). The root is fixed up to a common sign; the other choice exchanges the two kinds of prime.
+
+**Known.** The map `u ↦ u − 1`, its continued fraction, the spinor of a null vector and the squares in a rectangle are classical. New in the tree: the bounce as a sign, the rates and their sum, the join to the top and to Frobenius.
+
+**Not here.** The solution at a finite time, which follows the row only in the limit; how long it stays in an epoch.
+
+## 621. A bounce is Penrose's half-turn and a twist; what it does to the rank parity of the epoch's curve, 2026-12-31
+
+Tom, 2026-12-31: "Ranks along the row: Work out how a bounce changes the rank parity of the epoch's curve", "the j invariants are a twist if you fucking do the penrose", "and change the dimension".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/{Penrose, Parity}.lean`, 26 theorems, standard axioms.
+
+**Penrose and the dimension.** The epoch's curve `L(u) : y² = x(x − 1)(x + u)` and the next, `L(u − 1)`, have different `j`-invariants; I said so and stopped, which was wrong. Moved by Penrose's map they agree: `L(u − 1)` is the twist by `−u` of
+`L(−1/u)` (the crossover) and by `−1` of `L(−u)` (the sheet swap), and `L(1/w)` is the twist by `−w` of `L(w)` (`bounce_crossover`, `bounce_sheet`, `era_twist`, `penrose_j`). In units of `Q` the curve of `u = P/Q` is the root's
+Frey curve `y² = x(x − Q)(x + P)` (`dimension_twist`). So the `j`-invariant of a row moves only by Penrose's half-turns; everything else a bounce does is a twist.
+
+**The nodes, proved.** On the root's curve the bounce reverses `Q`. Nodes at the primes of `P + Q` close and nodes at the primes of `P − Q` open, both with the sign `(−P/p)`; at the primes of `Q` the sign stays; at the primes of `P` it is
+multiplied by `(−1/p)` (`old_node`, `new_node`, `reversed_node`, `kept_node`). So the product of `−ε_p` over the odd nodes, before times after, is `∏_{p∣P} (−1/p) · ∏_{p∣P²−Q²} (−(−P/p))` (`bounce_nodes`).
+
+**The parity.** The parity of each rank is the sign of the functional equation, with no hypothesis (`RH.DensityFunctional.exists_sign`). That sign is `−w₂ · ∏(−ε_p)` (`FreyRootSign`, named: Deligne's factorisation, Rohrlich's `w_p = −a_p`,
+PARI's `w₂`, which depends exactly on `A, B mod 32`; checked on 4,910 small and 893 large curves, and on 4,415 pairs with high powers of 2). Then **`bounce_parity`**: one bounce changes the rank parity by
+`w₂(−Q, P) w₂(Q, P) · ∏_{p∣P} (−1/p) · ∏_{p∣P²−Q²} (−(−P/p))`. Its case `B = 2` is `RH.FreyChain.TwinFreySign` (the table gives `w₂(n, 2) = (−2/n)`; checked, not proved in Lean). My guess that the odd part is `μ(P² − Q²)` times a fixed character fails: `(2/P)^{v₂(P² − Q²)}` is left over.
+
+**Not here.** The factorisation in Lean (OpenAI's `GeometricTwist.tame_sign` is the twisting rule for odd `d` prime to the conductor; the twists here are by `−1`, `−u` and `Q`, which it does not reach); the tree's `L(u)` itself, which has additive reduction at the primes of `Q` (§622).
+
+## 622. The rank parity of the tree's own epoch curve: the Frey curve of `Q² + PQ`, additive at the primes of `Q`, and inside an era `Q` drops out, 2026-12-31
+
+Tom, 2026-12-31: "Tree's own epoch curve: Extend the rule to y² = x(x−1)(x+u), additive at the primes of Q".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/Epoch.lean`, 18 theorems, standard axioms.
+
+**The curve.** In units of `Q` the epoch's curve `y² = x(x − 1)(x + P/Q)` is `y² = x(x − Q²)(x + PQ)`, the Frey curve of `Q² + PQ = Q(P + Q)` (`epoch_model`): the root's curve twisted by `Q`. Frobenius at its nodes does not see `Q`: `(−1/p)` at the primes
+of `P`, a split node at the primes of `P + Q` (`epoch_node_P`, `epoch_node_sum`). At the primes of `Q` both roots meet `0` and the model is additive (`epoch_cusp`). One correction to "additive at the primes of Q": it is additive exactly where `p`
+divides `Q` an odd number of times; where an even number, the twist is unramified at `p` and the node comes back with the sign `((PQ/p^v)/p)`.
+
+**The local signs** (named `EpochRootSign`, PARI-checked on every odd prime of 4,405 curves): `−(−1/p)` at `p ∣ P`, `−1` at `p ∣ P + Q`, `(−1/p)` at `p ∣ Q` to an odd power, `−((PQ/p^v)/p)` to an even power, and a factor at `2` that
+depends on `P, Q mod 32` and on the class of `Q` in `ℚ₂*/ℚ₂*²`, written out as a table and checked on 5,709 curves with `v₂` up to `11`.
+
+**The bounce.** Inside an era `Q` is fixed and its primes cancel exactly, additive or not (`qSign_inside`, `qSign_sq`). The odd part of the change of rank parity is `∏_{p∣P}(−1/p) · (−1)^{#p∣P+Q} · ∏_{p∣P−Q}(−(−1/p))` (`inside_era_signs`):
+no Legendre symbol of `P` or `Q`, only primes counted with their classes mod `4`. Compare the root's curve, where the nodes carry `(−P/p)` (§621): measuring in units of `Q`, the twist, washes `P` out of the nodes. At the end of an era
+`Q` and `P − Q` exchange roles (`era_change_signs`). `bkl_epoch` ties both to the tree's `bkl`.
+
+**Not here.** The local factorisation in Lean.
+
+## 623. The rank parity along whole rows: a product over the bounces; each era a Chowla sum; the twin parity on the eras of step `2`, 2026-12-31
+
+Tom, 2026-12-31: "Parity along whole rows: Compose the era rules over a row and study the parity sequence"; and, while it ran, "do its all about the conservation of angular momentum being moved from imaginary to real?".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/Rows.lean`, 20 theorems, standard axioms.
+
+**The row.** Every rational row ends at the Schwarzschild epoch, of rank `0`, so the rank parity of the first epoch is the product of the bounce factors along the row (`row_parity`, with `EpochRootSign`): the root number of `y² = x(x − 1)(x + P/Q)`
+is computed down the continued fraction of `P/Q`, one bounce at a time, as a Jacobi symbol is computed down Euclid's algorithm.
+
+**An era.** Along an era of step `Q` the parity is `−w₂E(n, Q) f(n) g(n + Q) C` with `f(n) = ∏_{p∣n} (−(−1/p))`, `g(m) = (−1)^{#p∣m}` and `C` fixed (`era_sequence`): a two-point correlation of multiplicative functions at the shift `Q` along a
+progression. At `Q = 1` the epochs are the Frey curves of `1 + n` (`integer_epoch_curve`, `integer_parity`). Computed: the mean parity along `u = n` is `−0.007` up to `20000`; its tending to `0` is a two-point Chowla statement (from memory, not in the tree: Tao 2016
+proved the logarithmic average).
+
+**The twin primes.** The twin Frey curve `y² = x(x − n)(x + 2)` twisted by `−2` is, in units of `2`, the epoch curve at `u = n/2` (`twin_is_epoch`, `twinFrey_eq`). Its odd local signs are the twin parity up to `χ₄(n)`, with no hypothesis
+(`twin_parity_epoch`), and with `EpochRootSign` the twin parity is the rank parity of that epoch up to `−χ₄(n) w₂E(n, 2)` (`twin_parity_epoch_rank`). So the parity input of the twin prime problem (`RH.TwinPrime.TwinParityZ`) is a statement about
+the eras of step `2` of the closed universe near its bang.
+
+**The sequence, computed** (PARI, 300 random rows): 46% of 10,682 epochs have odd rank; a bounce inside an era changes the parity 46.5% of the time, a change of era 58.2%. The row of `17/5` reads `+ + + − − + +`, its ranks `0, 0, 0, 1, 1, 0, 0`.
+
+**Imaginary to real.** Each bounce is Penrose's half-turn and a twist by a negative number (`−1` inside an era, `−u` against the crossover, `−(u − 1)` at an era change). A twist by `d` sends a node `y² = x²(x + c)` to `y² = x²(x + dc)`, so over `ℝ` a negative
+twist exchanges the split node, real growth rate, with the non-split one, imaginary rate (`split_iff_unstable`): the conserved energy and angular momentum fix the curve, and each bounce moves the rate between imaginary and real. The rank parity is not
+fixed by that: it needs the local signs at every prime.
+
+**Not here.** Any average in Lean; the local factorisation.
+
+## 624. The parity input of the twin prime problem is a statement about the epochs at `u = n/2`, 2026-12-31
+
+Tom, 2026-12-31: "Twin input on epochs: Prove TwinParityZ is equivalent to an average of the n/2 epochs' rank parities".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/TwinEpochs.lean`, 4 theorems, standard axioms.
+
+**The equivalence.** With `EpochRootSign`, `μ(m² − 1) = epochRankSign m` for every `m`: the rank sign `−χ₄(n) w₂E(n, 2) (−1)^rank` of the epoch curve `y² = x(x − 1)(x + n/2)`, `n = m − 1`, where `m² − 1` is squarefree, and `0` elsewhere
+(`moebius_eq_epochRankSign`, from `twin_parity_epoch_rank` and `RH.TwinPrime.twin_parity_level`). So `RH.TwinPrime.TwinParityZ` holds exactly when these signs average to `0` (`twinParityZ_iff_epochs`), the same condition as the tree's
+`RH.FreyChain.twinParityZ_iff_ranks` on the twin Frey curves (`twin_epochs`).
+
+**Twists keep the parity up to a sign mod 32.** The epoch at `n/2` is the twin Frey curve twisted by `−2` (`twin_is_epoch`). With both named statements their rank parities multiply to `(2/n) w₂E(n, 2)` (`twin_twist_parity`); PARI agrees on all 1,294
+odd `n ≤ 4000` with `n(n + 2)` squarefree.
+
+**What it teaches.** The missing input of the twin prime problem is that near the bang of the closed universe the epochs `u = n/2` have even rank as often as odd, after a sign read off `n mod 32` is taken out. This moves the open input; it does not
+prove it (from memory, not in the tree: Tao's 2016 theorem gives the logarithmic average).
+
+## 626. `w_p = −a_p` at the nodes: the `a_p` is the Euler factor's, proved; the factorisation stays named, 2026-12-31
+
+Tom, 2026-12-31: "Prove the local signs: Push EpochRootSign toward Lean, starting with w_p = −a_p at nodes".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/LocalSigns.lean`, 9 theorems, standard axioms.
+
+**What `a_p` is.** The `L`-function whose sign is the rank parity is OpenAI's `IsLFunction`: an Euler product of `localFactor`, which is Mathlib's `localPolynomial` of the curve over `ℚ_p` at `p^(−s)`. At a node that polynomial is `1 − a_p X`.
+`apAt E p` reads `a_p` off it.
+
+**Proved.** At an odd node of the Frey curve of a coprime sum, `a_p` is the node's sign (`frey_ap`, from `RH.FreyCollapse.frey_padic`). At an odd `p ∤ Q` the tree's epoch curve has `a_p = (−1/p)` at `p ∣ P` and `a_p = +1` at `p ∣ P + Q`
+(`epoch_ap`): over `ℤ_p` the epoch curve is the Frey curve of `1 + P/Q`, with `P/Q` a `p`-adic integer, and Mathlib's minimal model is handled by `RH.FreyCollapse.frey_localPolynomial`. So the named statements are equivalent to their forms
+with `w_p = −a_p` at every node, `a_p` the Euler factor's (`freyRootSignAp_iff`, `epochRootSignAp_iff`): no Legendre symbol is left in what is named.
+
+**What stays named, and where it would come from.** The factorisation `w = w_∞ w₂ ∏_{nodes} (−a_p) ∏_{additive} (−1/p)`. For the newform `f` of `E`, the Fricke sign is the product of the Atkin–Lehner eigenvalues `λ_p`, and OpenAI's `rootNumber` is minus it; at a
+node `a_p = −λ_p` (Atkin–Lehner–Li), so `w_p = λ_p = −a_p`. The geometric half is in the tree, in P2M's modular curves: on `X₀(Nq)`, `T_q + W_q` is the pull-back of the push-forward through the degeneracy maps
+(`ModularCurve.heckeDivBar_self_add_atkinLehner_smul`). The bridge from P2M's modular curves to OpenAI's `E.form` and its Fricke sign, and the factorisation of the Fricke operator into the `W_q`, are not in the tree.
+
+**Not here.** The primes of `Q` (additive at odd exponent; at even exponent a node of a non-minimal model) and the prime `2`.
+
 ## 627. constantterm/gln used: the global shtuka with any set of primes as the legs of one modification; the root of the `U(N)` network from purity; the surface's tones as eigenvalues of a unitary flow, 2026-12-31
 
 Tom, 2026-12-31: "mine the GLN its going to be right", "modify my shit to match or use".
@@ -16629,3 +16769,99 @@ Tom, 2026-12-31: "Build the gap"; "you're checking what we already have in the e
 **What it teaches.** The Weil form is a system in the box `[−log x/2, log x/2]` read at the zeros. It is gapped in every box because the distinct zeros are too dense for a packet of the box to vanish at all of them; the gap closes in infinite volume along the kernel of `ξ`. Light's pattern (`light_on_tables`). The form sees values at the zeros, never orders, so it is the distinct count, Theorem A's, that gaps the box.
 
 **Not here.** The size of the gap as a function of `x`; its rate of closing; a link from this gap to the Yang–Mills gap.
+## 628. `a_p` at the primes of `Q` to an even power: the rescaled model, 2026-12-31
+
+Tom, 2026-12-31: "Primes of Q: Prove a_p at the even-exponent primes of Q via the rescaled model".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/EvenNodes.lean`, 7 theorems, standard axioms.
+
+**The model.** With `p^v ∥ Q`, `v = 2k`, `Q = p^v Q'`, the roots `0, 1, −P/Q` of the epoch curve, measured in units of `p^{−k}`, become `0, p^v, −P/Q'`: over `ℚ_p` the epoch curve is the change of variables by the unit `p^k` of the Frey curve
+`y² = x(x − p^v)(x + P/Q')` (`epoch_rescaled`), integral with `p^v ≡ 0` and `P/Q'` a unit: a node.
+
+**The local polynomial.** Mathlib's `localPolynomial` goes through a chosen minimal model. `frey_localPolynomial_smul`: for any `C • E_{a,b}` with `E_{a,b}` a Frey curve with a node, the chosen minimal model is itself a change of variables
+of `E_{a,b}`, and the proof of the tree's `frey_localPolynomial` goes through unchanged: `1 − X` split, `1 + X` non-split. So the epoch curve's `a_p` is `(P Q'/p)` there (`epoch_ap_even`), and the sign `−((PQ/p^v)/p)` of `qSign` is `−a_p`.
+
+**The named statement.** `EpochRootSign` is equivalent to `EpochRootSignNodes` (`epochRootSignNodes_iff`), in which every odd node, at the primes of `P`, of `P + Q` and of `Q` to an even power, gives literally `−a_p` with `a_p` the
+Euler factor's of the epoch curve; the only odd primes left are those of `Q` to an odd power, additive, giving `(−1/p)`.
+
+**Not here.** That those additive primes contribute `(−1/p)` (Rohrlich's potentially multiplicative case), `w_p = −a_p` at the nodes (Atkin–Lehner–Li), the factorisation (Deligne), and `2`.
+
+## 629. The Euler factors of a moving top: a prime reads the racket only where it sees the spin as steady, 2026-12-31
+
+Tom, 2026-12-31: "look at the tennis racket problem and apply it to the the lean please", "use the euler factors please".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/EulerFactors.lean`, 22 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**What was there.** §618 counts the points of the node of a steady spin. A steady spin has no elliptic curve over `ℚ`, so it has no `L`-function. Here the top moves, on the level of no axis (`Free`), and its curve is `topQ`.
+
+**The argument.** Let `p` divide none of `2`, the moments, their differences and the energy (`Clear`).
+- On the level of an axis, `p ∣ off m`, the node's class is `en² · reading · mo` (`level_mid`), so the factor is `1 − (reading·mo/p) X` (`factor_mid`, `factor_first`, `factor_last`). The legs need not be coprime (`factor_of_class`).
+- `off b = 0` reads `a(b − a)x² = c(c − b)z²`. So if `x` or `z` is not `0` modulo `p`, `reading` is a square there (`root_mid`) and the sign is `(mo/p)` (`factor_mid_moving`). If both are `0`, `mo = (b y)²` and the sign is `(reading/p)` (`factor_mid_steady`). The same for the other two axes.
+- If `mo` is a square of a whole number, every clear level prime that sees the body move has the factor `1 − X` (`factor_whole`).
+- On no level modulo `p` the factor is `(1 − αX)(1 − ᾱX)`, `|α| = √p` (`factor_turn`).
+- **`racket_in_factors`**: the tops `(1, ℓ, 0)`, `(ℓ, 1, 0)`, `(0, ℓ, 1)` have the factors `1 + X`, `1 − X`, `1 + X` at a prime `ℓ ≡ −1 (mod 4N)`, one above every bound (Dirichlet, `legendre_reads_sign`).
+- The `L`-series is the product of the factors (`top_product`) and depends on the energy and the angular momentum only (`topQ_kept`). The spin is a rational point of its own curve; where it has infinite order `L` vanishes at `s = 1` (`top_vanishes`, from OpenAI's rank theorem).
+
+**What it teaches.** Where a prime sees the body moving on the level of an axis, the motion has supplied the square root of the growth rate, and the stability of the axis is gone from the factor. What is left is the angular momentum.
+
+**Not here.** The primes that are not clear, `2` among them, and when the spin's point has infinite order.
+
+
+## 630.
+
+**Thesis chapter 4, September text (`df9e46f0c`): the chapter's eigenvalue statements on the tree's `B₂(167)`.** `Vendor/Whole/Dec31/ThesisCh4` (`OrbitThreshold`, `GoldenCore`), 18 theorems, standard axioms. Tom 12-31: "just stick with what I have, the eigenvalues and the logic, and see if you can apply them in lean".
+- **`no_eigenvalue_on_threshold`**: no real eigenvalue of `B₂(167)` has `|λ| = 2` (from `charpoly_factor_annihilates_vendored`, with `Q_b(2) = 13`, `Q_b(−2) = 637`). `eigenvalue_places`: every real eigenvalue is `3`, golden, or one of twelve placed roots of `Q_b`: two below `−2`, eight in `(−2, 2)`, two above `2`; six negative, six positive (`orbitB_roots`; every real root of `Q_b` is one of them). With the charpoly equality (Sage, not Lean) these are the chapter's 4 + 8 at the isogeny threshold and its Krein signature `(8⁺, 7⁻)`.
+- `resonance_window`: `|1 − e^{−iπλ/6}|² < 1 ⇔ |λ| < 2` for `|λ| ≤ 6`; the hexagonal time draws the same line.
+- `golden_energy_two`, `golden_energy_four`: on the golden pair `Σ(3 − λ) = 7`, `Σ(3 − λ)² = 27`. `weyl_det`: `det(q − M_g²) = q² − 3q + 1`; `b3_on_golden`: `B₃` acts as `−1 − M_g`; `weyl_ricci_three`: `R(3) = 0`.
+- `golden_off_cm`, `frob_fixed_eleven`, `frob_on_golden`: the golden vectors are zero on the CM cells `0, 11, 12, 14`; `(4 6)(7 8)` fixes eleven cells and is `−1` on the golden plane (13 + 2). `core_trace`, `shed_trace`, `core_golden`: the twelve-vertex core keeps trace `1` and the golden pair; the shed cells carry `3`.
+
+- `Substrate`: golden extremality forces `d = 8` from `X = X′ = 0` (`extremal_ratio`, `extremal_even`, `golden_extremality_iff`); the Wick–magic gap `φ² − 2 = 1/φ`, `1/φ + 1/φ² = 1`, `N(q − φ²) = q² − 3q + 1`; the jitterbug contact switch at `t² + t − 1 = 0` and the twist `(7 + 3√5)/16`; the tetrahedral Gram determinant `(1 + t³)²`; the clock obstruction (a matrix commuting with `R₃` has discriminant `−3b² ≤ 0`, the golden block `5`); the colour hop and its imbalance energy; the Boyle–Turok–Vaibhav anomaly nullspace `(1 : 4 : 0 : 3)`; the golden chemical factor `1 + u + 3u² + 2u³ + 4u⁴`.
+- `Spectrum167`: the Fricke `(4 6)(7 8)` is `+1` on the image of `B² + B − 1` and `−1` on the image of `(B − 3)Q_b(B)` (the 13 + 2 split by the two factors); `det B = −27`; `Tr H = 41`, `Tr H² = 161`; `T₄𝟏 = 7𝟏`, `T₄ = −I − B` on the golden plane; the mass vector is stationary; the Miller planes are independent with inter-plane edges `6, 5, 5`; the core's characteristic polynomial `(T² + T − 1)Q₁₀` and `det(core) = 21` (Krylov certificate `912`). 52 theorems in the folder, standard axioms.
+
+**What it teaches.** The threshold `|λ| = q` is not crossed by any mode of the vacuum operator, so the isogeny degree that builds `B₂(167)` also separates its spectrum. The golden sector is the part that survives the surgery, and its four-derivative energy is `3³`.
+
+- **`charpoly_eq`** (`CharPoly`): the characteristic polynomial of `B₂(167)` is `(T − 3)(T² + T − 1)Q_b(T)`, by Cayley–Hamilton, the tree's annihilation and a Krylov certificate (cyclic vector `e₄`, adjugate with `K'K = 38625662592·I`). Hence `charpoly_roots` (the fifteen eigenvalues are `3`, `(−1 ± √5)/2` and the twelve roots of `Q_b`, all simple), **`orbitB_four_eight`** (4 orbit-b eigenvalues with `|λ| > 2`, 8 with `|λ| < 2`) and **`krein_signature`** (`(8⁺, 7⁻)`), now as counts of eigenvalues.
+
+**Not here.** `R(5)`, `R(7)` (no `B₅`, `B₇` at 167), the Schur determinant `36q²(29q² − 165)`.
+
+## 631. The rational spins of one level are a coset of `2E(ℚ)`: one spin of infinite order gives infinitely many, and `L` vanishes at `1`, 2026-12-31
+
+Tom, 2026-12-31: "Yes, do that" (when the spin's point has infinite order), "you should use both and connect it to the lean we have on the physics".
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/RationalSpins.lean`, 27 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** Stoll's `x − T` descent map (`Vendor/Whole/Dec19/MordellWeil/Stoll/DescentMap.lean`): `WeierstrassCurve.Affine.μ`, `μ₀_some`, `μX_of_eval_f_ne_zero`, `μ_apply`, `equation_iff_eval_f_eq_sq`, `Units.ModPow.mk_eq_mk_iff_exists_eq_mul_pow`,
+`pow_eq_one`. From the tree: `on_curve`, `ptX_sub_A`, `ptX_add_B`, `legs_add`, `Motion.en_const`, `mo_const`, `flip_path`'s `topX`, `topZ`, `sig`, `sech_sq`, `curveL_one_eq_zero_iff`, and §629's `topQ`.
+
+**The argument.**
+- The curve depends only on the energy and the angular momentum (`topR_kept`). For a point `(X, Y)`, the numbers `X − 0`, `X − A` and `X + B` are, up to constants of the moments and the energy, the squares of the spin about the middle, the first and the last axis.
+  So a point is a spin of the level exactly when the three numbers are those of the spin times squares (`level_line`). That holds for the odd multiples of the spin (`descent_root`, `odd_class`, with `μ(2nP) = 1`).
+- **`rational_spins`**, **`infinitely_many_spins`**: if the spin's point `P` has infinite order, each `(2n + 1)P` is a rational spin of the same energy and angular momentum, and they are all different (`same_x`, `odd_eq`, `odd_neg`).
+- **`infinite_of_two`**: on `y² = x(x − A)(x + B)`, `A, B` whole numbers, doubling sends `v₂(x) < 0` to `v₂(x) − 2` (`double_x`, `val_double`), so such a point has infinite order. **`two_adic_racket`**: adding the middle axis's half-turn `(0, 0)` sends `x` to `−AB/x`
+  (`add_half_x`), so the spin has infinite order when `v₂(b y²) > v₂(abc · en² · off a · off c)`.
+- **`racket_level`**: for such a spin, infinitely many rational partners, and `L(1) = 0` for the curve whose Euler factors §629 computed. **`top_123`**: moments `1, 2, 3`, spin `(1, 8, 2)`, energy `141`, angular momentum `293`; Sage gives the
+  point infinite order and torsion of order `4`, and `3P` the spin squares `(11075247121, 56457561664, 7501292100)/1038966289`.
+- **Physics.** Every partner has the energy and angular momentum that the motion through the spin has at every time (`spins_on_motion`). The flip runs on `off b = 0`, with `en = b w²` and `mo = b² w²` (`flip_on_level`): the level of §629's primes.
+
+**What it teaches.** The level fixes the curve. The body's rational states on it are not scattered: they are one coset of `2E(ℚ)`, and the rank decides whether there are finitely or infinitely many. The 2-adic test reads the middle axis, the racket's axis.
+
+**Not here.** Whether the motion passes through each partner (the level is two loops, the motion's and its half-turn's). Spins of finite order. A test at odd primes.
+
+## 634. The motion passes through the rational spins of its level, 2026-12-31
+
+Tom, 2026-12-31: "Yes, do that" (prove that the motion itself passes through the rational partners of §631).
+
+**Lean.** `Vendor/Whole/Dec31/SpinningTop/MotionMeets.lean`, 7 theorems in `EulerAxioms.lean`, standard axioms, no hypothesis named.
+
+**Used by name.** `HalfPeriod.lean`: `Motion.cont`, `half_turn_last`, `cycle`, and the two quantities kept in `turn_pos` with their angle `∫ ν x`. §631: `infinitely_many_spins`, `two_adic_racket`, `free_q`, `val_two_pow_mul`. Mathlib: `Complex.norm_mul_cos_arg`, `norm_mul_sin_arg`, `arg_le_pi`, `neg_pi_lt_arg`.
+
+**The argument.**
+- **`Motion.angle`**: while `x ≥ m > 0` (`a` an end axis), `y = y₀ cos θ + p z₀ sin θ` and `z = z₀ cos θ − (1/p) y₀ sin θ`, with `p = (c − a)/(bν)`, `θ(0) = 0` and `θ(t) ≥ ν m t`. This follows from the two kept quantities and `p q = −1`.
+- `ellipse_reach`: in the coordinates `y/√p`, `z√p` this is a rotation of a circle. So every point of the ellipse `Y² + p²Z² = y₀² + p²z₀²` is reached, at the angle `arg w₀ − arg w₁ + 2π ≥ 0`, by the intermediate value theorem.
+- A spin of the same energy and angular momentum is on that ellipse, since `a·en − mo` is `b(a − b)y² + c(a − c)z²` and `p² b(a − b) = c(a − c)`. Its `x` is fixed by the energy, up to sign (`Motion.reach`, `reach_end`).
+- **`motion_reaches`**: for `0 < a < b < c` and a motion off the middle level, the motion passes through each spin `(P, Q, R)` of its level, or through `(−P, −Q, R)` (when `off b > 0`) or `(−P, Q, −R)` (when `off b < 0`).
+- **`motion_meets_partners`**: the reached rational spins, with their two half-turn preimages, cover §631's infinite set. So the motion through a rational spin of infinite order passes through infinitely many rational spins. **`top_123_motion`**: every motion with moments `1, 2, 3` started at `(1, 8, 2)`.
+
+**What it teaches.** The coset of `2E(ℚ)` lies on the body's own path. The body comes back again and again to rational states, infinitely many, and they are, up to half-turns, the odd multiples of where it started.
+
+**Not here.** At which times these states come, and whether the times have a pattern (they are the elliptic-function images of the points `2nP` under the curve's time `dx/y`, by `moves_evenly`, not proved here).

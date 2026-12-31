@@ -446,3 +446,20 @@ On the curve side, `E`'s 7-torsion point is `(−9 + 4c², 4√−7 (c² − 2))
 
 So Deuring's theorem for `E` alone, `4p = a_p(E)² + 7b²` (`DeuringE`, named), gives `#X(𝔽_p) = p + 1 − 3 a_p(E)`
 (`kleinTraceIsThreeE_of_deuring`). The sign is fixed by the two order-7 congruences.
+
+## The tennis racket, 2026-12-31
+
+`RH.SpinningTop` (`Vendor/Whole/Dec31/SpinningTop/`), 102 theorems with the row of bounces ([gravity](gravity.md)). A free spinning body is a Frey curve `A + B = C` with one term to each of its axes, and it moves evenly on the curve (`legs_add`, `on_curve`, `moves_evenly`).
+A steady spin is a node, and the node's tangents are real exactly for the middle axis, the one about which a thrown racket flips (`split_iff_unstable`). Off the nodes Frobenius is a pure turn (`moving_is_turn`). At a node, at every prime
+`ℓ ≡ −1 (mod 4N)`, its sign is `+1` for the axis that flips and `−1` for the two that are stable (`frobenius_reads_stability`); at other primes it is the Legendre symbol of the square of the growth rate.
+The bounce that carries one Kasner epoch near the bang into the next is a racket's flip (`bounce_is_flip`). A Myers–Perry hole is round in each of its planes and has none (`hole_is_round`, `tilt_keeps_size`).
+
+A top that moves, with whole-number moments and spin, has an `L`-function, and its Euler factors say which primes see the racket (`EulerFactors.lean`). At a prime on the level of an axis, dividing none of `2`, the moments, their differences and the energy, the factor is
+`1 − (reading·mo/p) X`: the class of the axis's growth rate times the square of the angular momentum (`factor_mid`). If the body is steady modulo `p` the sign is the racket's (`factor_mid_steady`); if it still moves, the growth rate is a square there and the sign is
+`(mo/p)`, whichever the axis (`factor_mid_moving`). Above every bound there is one prime that gives three moving tops the factors `1 + X`, `1 − X`, `1 + X` for the first, middle and last axis (`racket_in_factors`).
+
+The rational spins of one energy and one angular momentum are one coset of `2E(ℚ)` on the curve of that level (`RationalSpins.lean`, with Stoll's descent map). So a spin whose point has infinite order has infinitely many rational partners, its odd multiples
+(`infinitely_many_spins`), and the `L`-function of the curve vanishes at `1` (`racket_level`). The point has infinite order when `2` divides `b y²` more often than `abc · en² · off a · off c` (`two_adic_racket`). The body with moments `1, 2, 3`
+spinning at `(1, 8, 2)` is one (`top_123`), and its third multiple is a new spin of energy `141`. The flip itself runs on the level `off b = 0` (`flip_on_level`), the level that the primes of `EulerFactors.lean` see.
+These rational states lie on the body's own path. Off the middle level a motion passes through every spin of its energy and angular momentum, or one of its half-turns (`motion_reaches`, `MotionMeets.lean`). So every motion of that body
+started at `(1, 8, 2)` passes through infinitely many rational spins (`top_123_motion`).
