@@ -16490,3 +16490,14 @@ import Vendor.Whole.Nov17.YmGapNewer.Z2Vacua
 import Vendor.Whole.Nov17.YmGapNewer.Z2Peierls
 import Vendor.Whole.Dec30.FiveProved.CentreStitch
 import Vendor.Whole.Dec30.FiveProved.CentreStitchAxioms
+import Vendor.Whole.Dec30.ShannonGravity.ShannonGravity
+import Vendor.Whole.Dec30.ShannonGravity.StateCount
+import Vendor.Whole.Dec30.ShannonGravity.LadderCount
+import Vendor.Whole.Dec30.ShannonGravity.LatticeCount
+import Vendor.Whole.Dec30.ShannonGravity.LevelsFromFields
+import Vendor.Whole.Dec30.ShannonGravity.StiffTools
+import Vendor.Whole.Dec30.ShannonGravity.StiffLattice
+import Vendor.Whole.Dec30.ShannonGravity.LatticeStiffness
+import Vendor.Whole.Dec30.ShannonGravity.StiffnessFlux
+import Vendor.Whole.Dec30.ShannonGravity.RingFlux
+import Vendor.Whole.Dec30.ShannonGravity.Axioms

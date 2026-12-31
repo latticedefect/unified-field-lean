@@ -1,0 +1,106 @@
+import Vendor.Whole.Dec30.ShannonGravity.ShannonGravity
+import Vendor.Whole.Dec30.ShannonGravity.LadderCount
+import Vendor.Whole.Dec30.ShannonGravity.LatticeCount
+import Vendor.Whole.Dec30.ShannonGravity.LevelsFromFields
+import Vendor.Whole.Dec30.ShannonGravity.StiffLattice
+import Vendor.Whole.Dec30.ShannonGravity.LatticeStiffness
+import Vendor.Whole.Dec30.ShannonGravity.StiffnessFlux
+import Vendor.Whole.Dec30.ShannonGravity.RingFlux
+
+#print axioms RH.ShannonGravity.shannon_le
+#print axioms RH.ShannonGravity.shannon_eq_iff
+#print axioms RH.ShannonGravity.exists_law_iff
+#print axioms RH.ShannonGravity.half_ground
+#print axioms RH.ShannonGravity.golden_bits
+#print axioms RH.ShannonGravity.golden_no_horizon
+#print axioms RH.ShannonGravity.flipEntropy_eq_shannon
+#print axioms RH.ShannonGravity.exists_state
+#print axioms RH.ShannonGravity.lattice_carries_iff
+#print axioms RH.ShannonGravity.area_is_shannon
+#print axioms RH.ShannonGravity.transcendental_exp_pi_mul
+#print axioms RH.ShannonGravity.transcendental_exp_area
+#print axioms RH.ShannonGravity.area_ne_log
+#print axioms RH.ShannonGravity.gravity_carries_area_iff
+#print axioms RH.ShannonGravity.qubits_carry_area_iff
+#print axioms RH.ShannonGravity.photon_two
+#print axioms RH.StateCount.count_le
+#print axioms RH.StateCount.tendsto_log_count
+#print axioms RH.StateCount.Zt_eng
+#print axioms RH.StateCount.cardy_count
+#print axioms RH.StateCount.log_count_lt
+#print axioms RH.StateCount.area_eq_levels
+#print axioms RH.StateCount.levels_from_temps
+#print axioms RH.StateCount.level_gap
+#print axioms RH.StateCount.holeCount_lt
+#print axioms RH.StateCount.holeCount_ge
+#print axioms RH.StateCount.photon_count
+#print axioms RH.StateCount.table_count
+#print axioms RH.StateCount.lattice_count_le
+#print axioms RH.StateCount.points_need_area
+#print axioms RH.StateCount.level_boost
+#print axioms RH.StateCount.area_ladder
+#print axioms RH.StateCount.compression_flip
+#print axioms RH.StateCount.boost_step
+#print axioms RH.StateCount.rest_rung
+#print axioms RH.StateCount.golden_rap
+#print axioms RH.StateCount.golden_ladder_count
+#print axioms RH.StateCount.theory_counts
+#print axioms RH.StateCount.tendsto_twin
+#print axioms RH.StateCount.lattice_cardy
+#print axioms RH.StateCount.e8_counts
+#print axioms RH.StateCount.leech_levels
+#print axioms RH.StateCount.leech_counts
+#print axioms RH.StateCount.states_eq
+#print axioms RH.StateCount.lattice_up
+#print axioms RH.StateCount.lattice_dn
+#print axioms RH.StateCount.hole_on_lattice
+#print axioms RH.StateCount.area_on_lattice
+#print axioms RH.StateCount.levels_from_areas
+#print axioms RH.StateCount.levels_of_readings
+#print axioms RH.StateCount.circle_of_readings
+#print axioms RH.StateCount.level_at_temperature
+#print axioms RH.StiffLattice.cut_ops
+#print axioms RH.StiffLattice.cut_all
+#print axioms RH.StiffLattice.off_walls
+#print axioms RH.StiffLattice.moved
+#print axioms RH.StiffLattice.spread_le
+#print axioms RH.StiffLattice.law_eq
+#print axioms RH.StiffLattice.gap_le_of_two
+#print axioms RH.StiffLattice.gap_le_points
+#print axioms RH.StiffLattice.gap_bounded
+#print axioms RH.StiffLattice.gap_over_sqrt
+#print axioms RH.LatticeStiffness.ring_energy
+#print axioms RH.LatticeStiffness.squeeze_stiffness
+#print axioms RH.LatticeStiffness.shear_stiffness
+#print axioms RH.LatticeStiffness.proper_shear
+#print axioms RH.LatticeStiffness.outer_stiffness
+#print axioms RH.LatticeStiffness.inner_stiffness
+#print axioms RH.LatticeStiffness.shear_share
+#print axioms RH.LatticeStiffness.golden_stiffness
+#print axioms RH.LatticeStiffness.shear_at_field
+#print axioms RH.LatticeStiffness.twist_flux
+#print axioms RH.LatticeStiffness.flux_conserved
+#print axioms RH.LatticeStiffness.horizon_flux
+#print axioms RH.LatticeStiffness.stiffness_from_flux
+#print axioms RH.LatticeStiffness.share_is_electric_flux
+#print axioms RH.RingFlux.exists_links
+#print axioms RH.RingFlux.exists_geodesic
+#print axioms RH.RingFlux.flux_cost
+#print axioms RH.RingFlux.twist_cost
+#print axioms RH.RingFlux.twist_unwinds
+#print axioms RH.RingFlux.flip_cost
+#print axioms RH.RingFlux.flip_cost_golden
+#print axioms RH.RingFlux.golden_pow
+#print axioms RH.RingFlux.golden_loop_cost
+#print axioms RH.RingFlux.golden_loop_is_rung
+#print axioms RH.RingFlux.half_sq
+#print axioms RH.RingFlux.chi_half
+#print axioms RH.RingFlux.half_moves_top
+#print axioms RH.RingFlux.half_loop_cost
+#print axioms RH.RingFlux.every_rung
+#print axioms RH.RingFlux.rung_107
+#print axioms RH.RingFlux.cosh_keep
+#print axioms RH.RingFlux.cosh_turn
+#print axioms RH.RingFlux.floor_or_unit
+#print axioms RH.RingFlux.cost_or_unit
+#print axioms RH.RingFlux.half_is_unit

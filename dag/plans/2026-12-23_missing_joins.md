@@ -15342,6 +15342,28 @@ Tom: "Wire them" (after the correction to joins 554 and 555: the `ℤ/2` gauge t
 
 **Not here.** The second distance in the other five twist classes (by the cube's symmetry, not written); the relabelling of cubes as dual links that would derive one distance from the other.
 
+## 563. The states counted: Kerr's `A/4` as the logarithm of a number of states, the ladder in the count, and the packing lattices as theories that count it, 2026-12-30
+
+Tom: "Count the states", "read a little more", "quibits entropy please compression", "it litteraly the ladder that can compress down dilartion relativity come on", "we have the spehre packing connnceting this is known e8 is used for compression". Lean: `Vendor/Whole/Dec30/ShannonGravity/{StateCount, LadderCount, LatticeCount}.lean` (`RH.StateCount`), 70 theorems, standard axioms (`Axioms.lean`), no `sorry`, `lake build` under `scripts/memguard.sh`; no second reader (one was started and stopped).
+
+**Used by name.** `logZ`, `tendsto_mesh`, `mesh_lt`, `integral_logZ` (`PlanckIntegral.lean`); `area`, `innerArea`, `charge`, `angMom` (`RH.FabricEntropy`); `tL`, `tR` (`RH.KerrCFT`); `rap`, `gap_div_mass`, `foldKerr_rap` (`RH.KerrPhase`); `ergo_touch`; `compression` (`RH.GoldenRungs`); `twinZ`, `twinZ_e8_crossing`, `twinZ_leech_crossing`, `summable_gauss` (`RH.HermiteJoin`); `lamN_zero`, `lamN_bounds`, `weyl_remainder`. The level is thesis chapter 4 §4.1.4d, `N = (c/24)(2πT)²` (`cardy_level`).
+
+**What is here.**
+- **`tendsto_log_count`**: for any system, if `t log Z(t) → κ` as `t → 0`, the logarithm of the number of states up to the energy `N` is `2√(κN)` to leading order.
+- **`cardy_count`**, **`log_count_lt`**: for `c` free fields that is Cardy's `2π√(cN/6)`, as a count, and the count stays below it.
+- (FIX, same day: `area_eq_levels` is the tree's `sides_add`, `S_L + S_R = A/4`, and most of `area_ladder` is `sides_cosh`, both in `ActionHeatSides.lean`, found on a second search.) **`area_eq_levels`**, `levels_from_temps`, `level_gap`: with the levels `6M⁴` and `6(M⁴ − J²)`, `A/4 = 2π√(6M⁴/6) + 2π√(6(M⁴ − J²)/6)`; the levels are `c` times the thesis's at `c = 12J` and `T_L`, `T_R` (one field on a circle `12J` times as long), and differ by `6J²`.
+- **`holeCount_lt`**, **`holeCount_ge`**, **`photon_count`**: the pairs of states of one field up to those levels number less than `e^(A/4)` for every Kerr hole, and the logarithm over `A/4` tends to `1` as `M` grows, at every spin `0 ≤ a ≤ M` at once.
+- **`level_boost`**, **`area_ladder`**, **`compression_flip`**, **`boost_step`**: with `y` the hole's rapidity the square roots of the levels over 6 are `J cosh y` and `J sinh y`; `A₊/4 = 2πJ e^y`, `A₋/4 = 2πJ e^(−y)`; a boost by `s` at fixed `J` dilates the area by `e^s`.
+- **`golden_rap`**, **`golden_ladder_count`**: on the rungs `D = 1 + φ^(2n)`, `y = n log φ`, and `log (count)/(2πJ_n φⁿ) → 1`.
+- **`theory_counts`**, **`lattice_cardy`**, **`e8_counts`**, **`leech_counts`**: any theory with `t log Z → cπ²/6` counts the hole's states at the levels over `c`; the theories on `E₈` (`c = 8`) and Leech (`c = 24`) do, Leech at the levels `M⁴/4` and `(M⁴ − J²)/4`.
+- **`lattice_count_le`**, **`points_need_area`**: the interacting Gowdy lattice of `N` points has at most `(24E)^N` levels up to `E ≥ 1`, so `e^S` levels need `N ≥ S/log(24E)`.
+
+**What it teaches.** The logarithm of the count is the rest value `2πJ` times the dilation `e^y`: going down the ladder takes the dilation away and leaves the extremal hole. At leading order the area sees the number of fields and not the lattice. A fixed number of points is not enough: the number of points has to grow like the area, up to a logarithm.
+
+**Checked in numbers.** Exact counts over `A/4`: one field 0.982 at `M = 7.9`; `E₈` 0.984 and Leech 0.983 at `M = 6`.
+
+**Not here.** The two levels are put in: they come from `c = 12J` and the temperatures, which are definitions, and from reading `c` fields as one field on a circle `c` times as long. Nothing derives the free field, its levels or the long circle from the quantised lattice, so C5 stays open. The circle `12J` times as long is not a rung: it is in `2πJ`. On the hole's own circle `12J` free fields have about 0.57 of Cardy's value at extremal spin (computed, not in Lean). No theorem on `E₈` as a quantiser has been found in the tree.
+
 ## 563. The fabric stitched to ym_gap's `ℤ/2` chain: the second distance in all six twist classes, and the relabelling of cubes as dual links, 2026-12-30
 
 Tom: "we have this figured out already if you can find and stich". Lean: ym_gap's `Z2Poisson`, `Z2Torus`, `Z2Count`, `Z2Vacua`, `Z2Peierls` (2026-11-19) brought into the build by `scripts/ymgap_port/bring_in.py` (`Vendor/Whole/Nov17/YmGapNewer/`, one repair in `Z2Torus` for this pin); `Vendor/Whole/Dec30/FiveProved/CentreStitch.lean` (`RH.CentreStitch`, `#print axioms` in `CentreStitchAxioms.lean`, standard).
@@ -15388,6 +15410,32 @@ Tom: "Deploy the cusp forms and the graph with a cusp", "seems like you should f
 
 **Open.** `dim K = 25` at the cell 12 (an argument-principle count); real resonances at the twelve cells without a loop; the edge signs at levels other than 167; the converse for several violating modes; the physical cells ⊕ ray system (non-unitary because of the photon).
 
+## 568. The free field from the linear lattice, and the hole's two levels from the areas of its two horizons: `12J` comes out as the length of the circle, 2026-12-30
+
+Tom: "Derive the levels", "Try to get the free field and its two levels from the quantised lattice". Lean: `Vendor/Whole/Dec30/ShannonGravity/LevelsFromFields.lean` (`RH.StateCount`), 13 theorems, 9 printed, standard axioms, no `sorry`, `lake build` under `scripts/memguard.sh`; no second reader.
+
+**In plain words.** A ring of springs has as many ways to hold a given energy as a string has, once it has enough springs. Half the sum and half the difference of the areas of a hole's two horizons say how much goes round the ring each way.
+
+**Same as.**
+| what | shape | same as |
+|---|---|---|
+| the split into two directions | two numbers with a fixed product, `r₊/a · r₋/a = 1` | `RH.HoleComplexTime.temps_from_horizons` (`TwoHorizons.lean:109`): `2πT_L`, `2πT_R` are half the sum and half the difference |
+| `S_L ± S_R = A₊/4, A₋/4`, `S_L = 2πμ²`, `S_R = πμE` | the same | `sides_of_readings`, `sides_add`, `sides_cosh` (`ActionHeatSides.lean`), from the hole's Gowdy fields |
+| `T_R = κ₊/2πΩ₊`, `T_L = T_R (κ₋ + κ₊)/(κ₋ − κ₊)` | the same | `temps_of_readings` (`ActionHeatSides.lean`) |
+| the lattice's modes tend to the circle's | a sum over states of `e^(−tE)` | `tendsto_latW`, `cont_density` (`PlanckLattice.lean`) |
+
+**What is here.**
+- **`lattice_up`**, **`lattice_dn`**, **`hole_on_lattice`**: for every energy, from some number of points on, the linear Gowdy lattice has exactly as many states moving each way as the free field; so the pairs that count the hole are states of the lattice. **`area_on_lattice`**: the logarithm of their number is between `(1 − ε)A/4` and `A/4` for all large `M`, every spin, length and time, and every large number of points.
+- **`levels_from_areas`**: if the two directions of one field carry the sum `A₊/4` and the difference `A₋/4`, the levels are `6((A₊ + A₋)/16π)²` and `6((A₊ − A₋)/16π)²`, and no others.
+- **`levels_of_readings`**: from the hole's Gowdy fields these are `6μ⁴` and `(3/2)(μE)²`, the levels of join 563.
+- **`circle_of_readings`**: at the temperatures read from the same fields, the level `L²T²/24` of a circle (`level_at_temperature`) is the hole's exactly when `L = 2π · 12J`, in each direction separately.
+
+**What it teaches.** `c = 12J` need not be put in: it is the one circle on which both directions have the hole's levels at the hole's temperatures. The energy does not match: the metric's is `E = 2√(M² − a²)`, the right-moving level on that circle has `μE²/8a`. So the hole's levels are not its Gowdy energy put on the circle, and an argument that finds a lattice state by its energy will not find them.
+
+**Checked in numbers.** The circle over `2πJ` is 12 from the left and from the right at `(M, a) = (1.3, 0.4)`, `(5, 3)`, `(2, 1.99)`. The lattice count equals the field's from `n = 13`, `28`, `46` at the levels 4, 7, 10.
+
+**Still put in.** That the inner horizon carries the difference of the two directions; that there is one field (only `cN` is fixed; the lattice's own field has two components); the linear lattice in place of the interacting one, whose low states are not shown to be these modes. No state of the lattice is shown to be the hole. C5 stays open.
+
 ## 556. Light toward the singularity: Taub's universes have no horizon, and universes with three different sides come as near to that as one likes, 2026-12-30
 
 Tom: "is there any open problems on singularities we should be able to solve them now", "OMG dude we have blackholes everywhre", "we should try and solve with all the peices we have". Lean: `Vendor/Whole/Dec30/LightTravel/` (`RH.LightTravel`: `LightTravel.lean`, `Far.lean`, `Axioms.lean`), standard axioms, no `sorry`, `lake build` under `scripts/memguard.sh`; no second reader.
@@ -15432,6 +15480,24 @@ Tom: "pi would be triangles around a circle", "euleur", "and now we undersatnd i
 **What it teaches.** The `π` is the integral over the directions, and the `sinh` is the constraint: the width of the peak over its height is `2 sinh |x|`. As the two sides become equal the average grows like `π/|x|`, and the hole of the same rapidity becomes extremal, `κ → 0`. With `T = κ/2π` the average is `Ω/(2T)`, half the angular potential in Hawking's factor for a rotating hole. The hole is matched by one number; none is found inside the universe.
 
 **Not here.** The average of the light of universes with a third wall: the limit is taken for each `w` by itself and the average is of the limit. The directions are weighed evenly in `w`, a choice. The Gamma value is an equality of functions; no radiation of the universe is claimed. Brehm's Questions 7.1 and 7.2 are not answered.
+
+## 559. Shannon's entropy for gravity: the golden bit, the quantised lattice, and why `A/4` is never the logarithm of a whole number, 2026-12-30
+
+Tom: "we've proved the golden quibit and we have entropy can't we just prove shannan enropty for gravity". Lean: `Vendor/Whole/Dec30/ShannonGravity/` (`RH.ShannonGravity`: `ShannonGravity.lean`, `Axioms.lean`), 28 theorems, standard axioms, no `sorry`, `lake build` under `scripts/memguard.sh`; no second reader.
+
+**Used by name.** `RH.MeasurementFrobenius.gH`, `H_ker`; `flipEntropy`, `levW`, `exists_of_coeff` (`GibbsLattice.lean`), `Gibbs.term_le`, `term_lt`; `mode_thermal`, `hole_entropy` (`PlanckMode.lean`, `PlanckCardy.lean`); `outer_entropy_hole`, `cardy_eq_area`, `photon_entropy` (`FabricEntropy.lean`); `RH.PhaseIndependence.OAISchanuel`, `algebraicIndependent_of_le_trdeg_vendored`.
+
+**What is here.**
+- **`shannon_le`**, **`shannon_eq_iff`**, **`exists_law_iff`**: the entropies of laws on `W` states are exactly `[0, log W]`, the top only for equally likely states. (FIX, same day: the bound itself was already in the tree, OpenAI's `OAI.NumberTheory.HeckeWeil.T.Gibbs.Prob.entropy_le`; `shannon_le` proves it again.)
+- **`golden_bits`**: `N` independent golden pairs, one half of each measured in any frame, have entropy exactly `N log 2`. `golden_no_horizon`: both golden eigenvalues of `T₂` have `λ² < 4q`, so the golden qubit's own hole has no horizon.
+- **`lattice_carries_iff`**: the quantised Gowdy lattice has a state in its first `W` levels with entropy `S` exactly when `0 ≤ S ≤ log W`.
+- **`area_is_shannon`**: for `λ² > 4q`, `A/4` is the limit of `12J` times the Shannon entropies of the numbers of quanta at `T_L`, `T_R`, per `2π` of length.
+- **`transcendental_exp_area`**, **`area_ne_log`** (from `OAISchanuel`; the case needed is Gelfond and Schneider's): for algebraic `λ`, `q`, `exp(A/4)` is transcendental, so `A/4 ≠ log W` for every whole `W`.
+- **`gravity_carries_area_iff`**, **`qubits_carry_area_iff`**: so the lattice carries `A/4` in `W` levels exactly when `A/4 < log W`, and `N` qubits exactly when `A/4 < N log 2`. **`photon_two`** (no hypothesis): the photon's hole at `2` has `A/4 = 3π/2` and needs exactly seven qubits.
+
+**What it teaches.** On the fabric's holes the entropy is `π` times an algebraic number and a count of equally likely states is the logarithm of a whole number; the two never meet. So `S = A/4` can come out of a count only as a limit or as the entropy of an unequal law, such as the thermal one. The bit comes from the matter side (`λ² < 4q`) and the area from the other side.
+
+**Not here.** The number of a hole's states (item C5). The number `N` of pairs is put in, not computed from the hole; `c = 12J`, the temperatures and the area are definitions; `lattice_carries_iff` holds for any operator with discrete spectrum. That a horizon is made of golden pairs is not claimed.
 
 ## 564. The mean light of the universes that start away from Taub's: the missing step at the power one, and the answer on paper, finite, 2026-12-30
 
@@ -15557,6 +15623,24 @@ In a null test, none of 1062 other eigenforms matched three of six lattice ratio
 
 Tom: "what about selberg?", "Build it". Lean: `Vendor/Whole/Dec30/WaveSystem/TrackL1/`–`TrackL4/` (standard axioms). Test space of walled modes (`even_test_space_below_one`); transform, Plancherel and the energy tail (`test_transform`); Maaß–Selberg on the critical line, `φ`'s winding `O(T log T)`, `ζ`'s winding on `Re s = 1` `O(log U)`, the Bessel bound (`norm_truncLine_sq`, `phase_integral_zero`, `zeta_winding`, `integral_bessel_le`); the count (`even_cusp_count`, **`cusp_infinite`**, **`cusp_ne_bot`**). Selberg's count is Weyl's law minus the winding of the scattering phase. It proves the content of the named statement `RH.WaveSystem.EvenSector.SelbergEven` up to one step: `KopE` not zero on the even cusp forms.
 
+## 571. However stiff the springs, the first gap of the ring of points stays bounded: the low states of the interacting lattice are not the linear lattice's vibrations, 2026-12-30
+
+Tom: "Interacting lattice", "Try to show its low states are the linear lattice's modes at strong coupling", "we litteratialyl have the codes fro the lattices, clcocks heack waves", "the codes, workds, word contraction". Lean: `Vendor/Whole/Dec30/ShannonGravity/{StiffTools, StiffLattice}.lean` (`RH.StiffLattice`), 55 theorems, 10 printed, standard axioms, no `sorry`; written by one builder agent on a written argument, statements and axioms checked and rebuilt in this session; no second reader.
+
+**NEG: what was asked is not so.** The low states of the interacting lattice at strong coupling are not the linear lattice's modes. The linear lattice leaves out the mode `k = 0` (`HeatLattice.lean`), in which all the points move together, and that is where the low states are to be looked for.
+
+**What is proved.**
+- **`gap_bounded`**: for every number of points there is a `C` with `gapN T n ε ≤ C` at every coupling `ε ≥ 0`. **`gap_le_points`**: `C = K (n + 1)`, one `K` for every number of points, coupling and wave system. **`gap_over_sqrt`**: `gapN T n ε/√ε → 0`.
+- The argument. If the gap is large every point is near one place, the same for all by the rotation of the ring (`spread_le`, `exists_centre`, `law_eq`). The lowest state cut to a small disc there costs a bounded energy (`cut_all`). The coupling sees distances only, so the piece can be carried to two places of the table at no cost (`off_walls`, `moved`). Two orthogonal states of little energy bound the gap (`gap_le_of_two`).
+
+**In numbers** (two points tied by a spring in a flat box, a stand-in for the table, floating point). From stiffness 100 to 4000 the first gap goes from 26 to 19, the common motion alone has 15, and the first vibration goes from 40 to 253.
+
+**What it teaches.** A cluster of points tied however hard is free to be anywhere on the table. What costs least is to move all of it, and that motion is one point's motion on the table, whose states are the Hecke waves. *Readings, not theorems:* the common motion is the constant vector of the ring, the all-ones word, which a step on a network leaves alone (the photon); the vibrations are the rest. On the unfolded lattice the diagonal `T_p` commutes with the Hamiltonian at every coupling (`RH.HeckeUnfolded.heckeU_commutes`), as it should if the common motion is a Hecke wave. ym_gap's word contraction is an open statement there and is not used.
+
+**What it means for C5.** The states that count `A/4` are vibrations, so on the interacting lattice they are to be looked for high above the lowest state and not next to it.
+
+**Not here.** That the first excited state is a common motion (its energy is bounded, no more); that the vibrations go up like `√ε`; the limit of the gap, or that `n + 1` is the right growth (a heavier cluster should have a smaller gap); the value of `K`.
+
 ## 572. The golden curve's twists by −43 and −67 have no rational points, and an 𝔽₄-line carries no alternating golden pairing, 2026-12-30
 
 Tom: "Chase the 4 at −163", "Find the golden surface as a genus-2 Jacobian in LMFDB and check its BSD data", "and prove this in lean please".
@@ -15581,6 +15665,47 @@ real period), and those are the twists whose curves have no rational point, for 
 
 **Triviality.** One-prime descent and two finite root checks; the `𝔽₄` statements check sixteen matrices. Not here: the BSD orders (Sage and
 LMFDB, conditional), the Cassels–Tate pairing as an object for abelian surfaces, that the curve's Jacobian is the golden factor of `J₀(167)`.
+
+## 576. The stiffness of the gravity lattice is what a flux through the ring costs: `d(p, g p)²/N`, 2026-12-30
+
+Tom: "just keep it simple lattice stiffness", "should be related to the fluex", "can you take this seriously". Lean: `Vendor/Whole/Dec30/ShannonGravity/RingFlux.lean` (`RH.RingFlux`, 50 theorems, `#print axioms`
+standard on the 21 main ones, no `sorry`, built under `scripts/memguard.sh`; not checked by a second reader).
+
+**What is here.** The lattice with links (`UnfoldedLattice.couplingLink`); the product of the links around the ring is the flux (without flux the ring can be laid flat, `exists_unfold`). **`flux_cost`**: a ring of `N`
+springs with the flux `g`, held at the shape `p`, has the lowest energy `d(p, g p)²/N`, reached, at every size of the flux. **`twist_cost`**: a twist of `m` turns costs `(2 arsinh(m/2y))²/N ≤ m²/(N y²)`;
+**`twist_unwinds`**: the ring lets go of it by climbing. **`flip_cost`**: the flip that exchanges the two horizons, as a flux held at the outer one, costs `(log(A₊/A₋))²/N`; **`flip_cost_golden`**:
+`(2r log φ)²/N` at the golden rung `r`. **`golden_loop_cost`**: the loop `(2, 1; 1, 1)` wound `k` times costs `(4k log φ)²/N` at the least over every shape of the ring; **`golden_loop_is_rung`**: this is the
+cost of the flip at the golden rung `2k`. **`half_loop_cost`**, **`every_rung`** (Tom: "Do the odd rungs"): the half loop `(1, 1; 1, 0)`, the exchange of the two cycles of the torus and then one twist
+(`shearZ 1 * swapZ`), wound `r` times costs `(2r log φ)²/N` at the least over every shape, which is `(log(A₊/A₋))²/N` for the golden rung `r`, for every `r ≥ 1`. `half_sq`: twice the half loop is the golden
+loop; `chi_half`: it has the sign `−1`, it turns the table over; `rung_107`: `(214 log φ)²/N`. **`half_is_unit`** (Tom: "Prove it's the smallest"): over all fluxes the least positive floor is `(2 log φ)²/N`, that of one half loop;
+**`floor_or_unit`**: a flux either has no floor above `0` or moves every shape by at least `2 log φ`; `cosh_keep`, `cosh_turn`: what a flux of trace `t` moves a shape by.
+
+**What it teaches.** The energy goes as the square of the number of turns, and the golden ladder is one flux, wound: rung `r` is `r` turns of the half loop, and the half loop is the unit. It is golden because a trace is a whole number: the least that is not `0` is `1`, and `x − 1/x = 1` is the equation of `φ`. A plain twist has no floor; the golden loop has one.
+
+**Triviality.** The bound is the triangle inequality with Cauchy's, reached by equal steps on a geodesic; the length `4 log φ` of the golden loop is classical. New is the lattice's energy as a function of the flux
+and that it is the hole's two areas. The half loop's floor is half the golden loop's by one more triangle, and that the shortest closed geodesic has trace `1` is classical. Not here: that every flux at the floor is a relabelling of the half loop, the quantum motion of the points, a reason for one rung over another (107 is one value of `r` among all), why a hole should carry a flux.
+
+**One point moved, and the spin.** Lean: `Vendor/Whole/Dec30/ShannonGravity/LatticeStiffness.lean` (`RH.LatticeStiffness`, 15 theorems, `#print axioms` standard on the 8 main ones, no `sorry`,
+built under `scripts/memguard.sh`; not checked by a second reader).
+
+**What is here.** A uniform ring of points with the lattice's own springs (`ManyPoints.coupling`), one point moved. **`squeeze_stiffness`**: scaling the height by `eᵗ` has the stiffness `2` at every shape.
+**`shear_stiffness`**: a twist by `t` has the stiffness `2/y²` at the height `y`. **`outer_stiffness`**: at the outer horizon `y = r₊/a` shear over squeeze is `A₋/A₊`; **`inner_stiffness`**: at the inner it is
+`A₊/A₋`. **`shear_share`**: the share of shear in the two is `1 − M_irr²/M²`, what the Penrose process can mine. **`golden_stiffness`**: at the golden rung `n` the ratio is `φ^(−2n)`.
+
+**What it ties.** The lattice's springs, the two horizons on the axis (`outer_sq`, `area_ratio`), the rungs (`area_ladder`, `golden_rap`), and the stiffness of a pair of horizons already in the tree
+(`mined_eq_stiffness`: `pairStiff r₊ r₋`), whose odds are this ratio.
+
+**Triviality.** The shear stiffness is the metric of the shapes, and `(r₊/a)² = A₊/A₋` was in the tree; new is that they are one number. The ratio comes from the unit of shear, one whole twist being
+`t = 1`: in proper length the lattice is equally stiff both ways (`proper_shear`). Not here: any constant of nature, a reason for one rung, the quantum motion of the points.
+
+**The flux** (Tom: "shuld be related to the flux as well"). `Vendor/Whole/Dec30/ShannonGravity/StiffnessFlux.lean`, same namespace, 7 theorems, the 6 main ones with `#print axioms`, standard. The shape of the
+fabric at a point is `Q + i e^{−P}` and `Q` is the twist. **`shear_at_field`**: the lattice's stiffness to a twist there is `K = 2e^{2P}`. **`twist_flux`**: `K/2 · Q_τ` is the tree's `spinDensity`.
+**`flux_conserved`**: the field equation of the twist (`waveQ = 0`) is the conservation of this flux. **`horizon_flux`**: through the horizon of the rotating hole it is `8J` (`HoleEnd.spin_charge`).
+**`stiffness_from_flux`**: at `i r₊/a` shear over squeeze is `(π Φ/A₊)²`, the flux per area, squared. **`share_is_electric_flux`**: on the gauge side, for the hole whose horizons are the two levels of a cell
+under a twist of order two (inner level positive), the share of shear in the stiffness is the mean of one unit of 't Hooft's electric flux (`stiffness_eq_flux`).
+
+**Triviality of the flux part.** `stiffness_from_flux` is `(8πJ)² = A₊A₋` with `8J` read as a flux; `flux_conserved` is the field equation times `e^{2P}`; the gauge statement joins two theorems of the tree, both
+sides being the inner level's share. Not here: that gravity's flux and 't Hooft's are one flux. The point `i r₊/a` is not the shape of the fabric at the horizon in space, which changes with the latitude.
 
 ## 577. The golden steps on the staircase: `4q` is MassRule's interval of the path `(1, 1, (q − 1)/2)`, the golden wave stays inside its light cone, and the path moves at rapidity `½ log(q/3)`, 2026-12-30
 
