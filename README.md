@@ -657,7 +657,7 @@ Lean and Mathlib are pinned in [lean-toolchain](lean-toolchain) and [lakefile.le
 | [LIVE_PROOF.md](LIVE_PROOF.md), [dag/STATE.md](dag/STATE.md) | the two open targets link by link, and the project's working map |
 | [dag/plans/2026-12-25_big_picture.md](dag/plans/2026-12-25_big_picture.md) | the long account, body of work by body of work |
 | `Vendor/Whole/` | the working Lean, by date and subject |
-| `Theorems/`, `Solutions/`, `Definitions/` | frozen statements, their proofs, and the definitions they use |
+| `Theorems/`, `Solutions/`, `Definitions/` | the statements of the first phase, both roots among them, their proofs, and the definitions they use |
 | `Ports/` | proofs by others, repaired for this project's Lean and Mathlib versions |
 | `compute/`, `Certificates/` | computations, and the data the kernel checks |
 | `intake/` | working notes and copies of outside sources |

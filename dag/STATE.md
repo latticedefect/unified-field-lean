@@ -106,7 +106,7 @@ Lean (named here, `RH.FiveProved.NavierStokesC`; not on disk). Neither target us
 | `dag/backlog.tsv` | the filing list of intake files (generated 2026-11-06 for 2026-10-30 … 11-06, appended since) | partial; `dag/INVENTORY.md` is the complete list |
 | `intake/MANIFEST.md` | every copy into `intake/`, from where and at which commit | yes |
 | `dag/nodes.yaml`, `dag/transfer.yaml` | the node registry and the ledger | yes |
-| `docs/ARCHITECTURE.md` | what each folder holds and how to build | yes (2026-12-30); where it differs from `CLAUDE.md`, `CLAUDE.md` wins |
+| `docs/ARCHITECTURE.md` | the high-level DAG, the subject map (every folder under its subject, with the main theorems), what each folder holds, how to build | yes (2026-12-30); where it differs from `CLAUDE.md`, `CLAUDE.md` wins |
 | `docs/PROBLEM.md` | the brief of 2026-10-25, when RH was the target | history |
 | `paper/current/main.md` | the write-up of 2026-10-26 | not updated since |
 | `docs/record/` | the record, by subject, with every result's Lean names; the dictionary, the claims, the theorems, the open list. It was the body of `README.md` until 2026-12-28, when every entry was compared with its Lean statement and moved | yes (2026-12-28); new results are written there |

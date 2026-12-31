@@ -1,8 +1,333 @@
 # Architecture
 
-One repository, one tree. The goal is a unified field theory for number theory and physics in kernel-checked Lean 4.
+Number theory and physics as one theory in kernel-checked Lean 4. Start with the picture, go to the subject, then to its folders.
 
-Everything on disk in this folder is the tree. No folder is "outside" it and none is second class.
+1. [The picture](#the-picture): what rests on what, and what is open.
+2. [By subject](#by-subject): each subject's main theorems and every folder it lives in.
+3. [What each folder of the repository is](#what-each-folder-of-the-repository-is), and how to build.
+
+To find anything: `sh scripts/search_tree.sh 'one form' 'another form'` searches everything on disk in about 4 seconds. It is probably here under another name;
+the rule is the first section of [CLAUDE.md](../CLAUDE.md).
+
+## The picture
+
+Blue is proved by others, green is proved here or claimed on them, red is open, gold is a target. A name on an arrow is the Lean theorem that is the arrow. An arrow with no name is the
+order of the work, not a theorem. Dotted red is a join that [the record](record/open.md) lists as open.
+
+```mermaid
+flowchart TB
+  subgraph IN["PROVED INPUTS, by others"]
+    direction LR
+    FLT["The Fermat tree<br/><i>Anthropic</i>"]
+    GLN["GL(n) over number fields<br/><i>constantterm/gln</i>"]
+    RH["RH, GRH, ERH<br/><i>OpenAI, Alpöge, grh-compact</i>"]
+    BSD["Birch and Swinnerton-Dyer<br/><i>OpenAI</i>"]
+    YMX["Yang–Mills exists on ℝ⁴<br/><i>OpenAI</i>"]
+    WEIL["Weil conjectures<br/><i>AxiomMath</i>"]
+    SP["Sphere packing, 8 and 24<br/><i>Math Inc</i>"]
+  end
+
+  NET["<b>Networks of curves</b><br/>Ramanujan's bound at every prime level"]
+  WAV["<b>The billiard's waves</b><br/>Ramanujan's bound, zeros on the line"]
+  SURF["<b>The modular surface</b><br/>its tones are the zeros of ζ, halved"]
+  RANK["<b>Ranks</b><br/>congruent numbers, parity"]
+  TAU["<b>Ramanujan's τ</b><br/>Deligne's bound"]
+  LAT["<b>E₈ and Leech</b><br/>the densest packings"]
+  EIN["Einstein's vacuum equations"]
+  R1["<b>ROOT I</b><br/>quantum gravity at one point, 45 clauses"]
+  GAP["<b>Lattice mass gap</b>, every large volume<br/>SU(2) β ≤ 11/25, SU(3) 3/20, SU(N ≥ 4) 1/6"]
+  ONE{{"<b>ONE STATEMENT</b><br/>every state above the vacuum<br/>is past extremal"}}
+
+  FLT -->|ramanujan_every_level| NET
+  GLN -->|ramanujan_of_gln| WAV
+  RH -->|symSqEntire| WAV
+  RH -->|surface_spectrum_vertical| SURF
+  BSD -->|isCongruent_of_mod_eight| RANK
+  BSD -->|epoch_order_eq_rank| R1
+  WEIL -->|ramanujan_tau_of_towerLefschetz| TAU
+  SP -->|spherePackingConstant_eight| LAT
+  YMX -->|wilsonAction_eq| GAP
+  EIN -->|RootI| R1
+  WAV -->|rootIInputs_iff_of_gln| R1
+  NET ----->|every_level_root| ONE
+  WAV ----->|rp_iff_root| ONE
+  GAP ----->|uniformGap_iff_root| ONE
+
+  CORE[/"OPEN<br/>ContinuumCore"/]
+  GOW[/"OPEN<br/>CircleExistence, GowdyCore'"/]
+  NOZ[/"OPEN<br/>NoZeros, past the proved range"/]
+  RUN[/"OPEN<br/>RunBound"/]
+  CIRC["A circle of points,<br/>at one time"]
+  ALL["A gap at every coupling"]
+  QG(["<b>TARGET: quantum gravity</b><br/>Root II, as RootIIRen"])
+  YM(["<b>TARGET: the mass gap</b><br/>on ℝ⁴, SU(3)"])
+
+  R1 --> CORE
+  CORE -->|continuumExistence_of_core| CIRC
+  CIRC --> GOW
+  GOW -->|rootIIRen_of_core| QG
+  GAP --> NOZ
+  NOZ -->|gap_of_noZeros| ALL
+  ALL --> RUN
+  RUN -->|start_to_finish_su3| YM
+
+  NET -.->|"MISSING: a Hecke object in the weak-coupling lattice"| ALL
+  QG -.-|"MISSING: Yang–Mills on a dynamical metric"| YM
+
+  classDef input fill:#e8eef7,stroke:#4a6fa5,color:#111
+  classDef proved fill:#e6f4ea,stroke:#2e7d32,color:#111
+  classDef open fill:#fdecea,stroke:#c62828,color:#111
+  classDef target fill:#fff8e1,stroke:#b26a00,color:#111,stroke-width:3px
+  classDef one fill:#ede7f6,stroke:#5e35b1,color:#111,stroke-width:3px
+  class FLT,GLN,RH,BSD,WEIL,SP,YMX input
+  class NET,WAV,SURF,RANK,TAU,LAT,EIN,R1,GAP proved
+  class CORE,GOW,NOZ,RUN,CIRC,ALL open
+  class QG,YM target
+  class ONE one
+  linkStyle 22,23 stroke:#c62828,stroke-width:2px
+```
+
+| from | to | the theorem | what it needs |
+|---|---|---|---|
+| The Fermat tree | networks of curves | `RH.FltInputs.ramanujan_every_level` |  |
+| `GL_n` | the billiard's waves | `RH.GLnWaves.ramanujan_of_gln` | proved in accepted Lean, not built here; the zeros, `waveZerosOnLine_of_gln` |
+| RH, ERH | the billiard's waves | `RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire` | the symmetric square of every wave is entire |
+| RH | the modular surface | `RH.WaveSystem.surface_spectrum_vertical` | every tone dies at one rate; that the tones are the zeros, `surface_isEigen_iff_zeta`, needs no RH |
+| BSD | ranks | `RH.CongruentNumber.isCongruent_of_mod_eight` |  |
+| BSD | Root I | `RH.PictureJoins.epoch_order_eq_rank` | each rational epoch of the billiard is a curve whose rank is an order of vanishing. `RootI` itself uses neither RH nor BSD |
+| Weil conjectures | `τ` | `RH.RamanujanTau.ramanujan_tau_of_towerLefschetz` | with the tower, `RH.TowerShape.towerLefschetz` |
+| sphere packing | E₈ and Leech | `RH.PackingJoins.spherePackingConstant_eight` |  |
+| Yang–Mills on `ℝ⁴` | the lattice gap | `RH.OpenaiLawBridge.wilsonAction_eq` | the two lattices are one |
+| Einstein's equations | Root I | `RH.GravityLaw.Root.RootI` | 45 clauses, no hypothesis |
+| the waves | Root I | `RH.GLnWaves.rootIInputs_iff_of_gln` | what is left of Root I's inputs: `ContinuumCore`, open, and Lindenstrauss's published theorem |
+| networks | one statement | `RH.PastExtremal.every_level_root` | proved |
+| the waves | one statement | `RH.PastExtremal.rp_iff_root` | an equivalence |
+| the lattice gap | one statement | `RH.PastExtremal.uniformGap_iff_root` | an equivalence, with the strict form |
+| `ContinuumCore` | a circle of points | `RH.GravityLaw.ManyPoints.continuumExistence_of_core` | **open input** |
+| `CircleExistence`, `GowdyCore'` | Root II | `RH.GravityLaw.RootIILimit.rootIIRen_of_core` | **open inputs** |
+| `NoZeros` | a gap at every coupling | `RH.ZeroFree.gap_of_noZeros` | **open input**; it gives `SmallBox N β` at every `β` (`smallBox_of_noZeros`) |
+| `RunBound` | the mass gap | `RH.ZeroFree.start_to_finish_su3` | **open input**; with ym_gap's door, `RH.OneTorusChain.Door₃`, a theorem in that repository |
+
+**What the picture says.**
+- The two targets meet in one statement: the networks satisfy it, for the waves it is Ramanujan's bound, for the lattice it is the mass gap.
+- Four things are open, two on each side: `ContinuumCore` and Root II for gravity, the gap at weak coupling and its transport to `ℝ⁴` for Yang–Mills. Link by link: [LIVE_PROOF.md](../LIVE_PROOF.md) §§1–4.
+- Two joins are missing: a Hecke object in the lattice theory at weak coupling, and Yang–Mills on a dynamical metric, where the two targets would be one.
+- The modular surface is Root I's own table: the billiard's waves are its odd half, and the even half is one theorem (`RH.WaveSystem.EvenSector.even_sector`).
+- Not found yet: a theorem that carries the ranks, `τ`, or E₈ and Leech to one of the four open boxes. Search before believing it: it may be here under another name.
+
+The statement graph, every theorem with what it uses, is `dag/graph.jsonl`, and [a page of the site](https://latticedefect.github.io/unified-field-lean/graph.html).
+
+## By subject
+
+Every folder of December's Lean is listed once, 388 with the few earlier ones that belong to a subject. A folder is `Vendor/Whole/<date>/<name>`. A new folder gets its line here when it is
+made. The full account of each subject, with every result, is its page of [the record](record/README.md).
+
+### Gravity and the waves
+
+From Einstein's equations to the quantum waves near a singularity, black holes, Root I and Root II. [The record](record/gravity.md)
+
+| proved | Lean |
+|---|---|
+| Root I: quantum gravity at one point of space, 45 clauses | `RH.GravityLaw.Root.RootI` |
+| the Kerr metric solves Einstein's vacuum equations | `RH.GravityLaw.KerrVacuum.kerr_isVacuum` |
+| Hawking's radiation, with `Ω` and `κ` read off the metric | `RH.GravityLaw.Bogoliubov.hawking_metric` |
+| no mass of the waves escapes up the cusp; their symmetric square is entire | `RH.GravityLaw.NoEscapeProof.noEscape` |
+| Ramanujan's bound and the zeros on the line for the waves, from constantterm/gln | `RH.GLnWaves.ramanujan_of_gln` |
+| the Hecke operators act on the coupled points | `RH.HeckeUnfolded.exists_hecke_gowdyFlow` |
+| a cycle of the billiard is a knot, and `Δ` counts its linking with the trefoil | `RH.EraKnot.era_knot` |
+
+**Folders**
+- *Root I and Einstein's equations.* Dec24: `GravityLaw` · Dec26: `RootInputs`, `GeneratorSquare`
+- *the waves' inputs.* Dec24: `PrimeLayer`, `WavePrimeDoor` · Dec25: `WaveEdge`, `NoEscape`, `SymSqEntire`, `LimitsAreArea`, `WaveDoors` · Dec26: `QUE`, `WaveExplicit` · Dec28: `TrialityJoin` · Dec29: `GLnWaves` · Dec30: `QueEisenstein`
+- *many points and Root II.* Dec25: `CircleBox`, `RootIILimit` · Dec26: `LongWaveFricke` · Dec28: `CircleTime` · Dec29: `HeckeUnfolded`
+- *the billiard, Hartnoll and Yang.* Dec21: `BilliardBound` · Dec22: `HartnollAdelic` · Dec25: `ColeyProblems`, `HalphenFlow` · Dec28: `VeiledTable`, `HopfLink` · Dec29: `EraKnot`, `GhysLink`, `DedekindSum`
+- *holes.* Dec14: `FabricEntropy`, `HorizonFreeEnergy`, `HorizonHecke`, `KerrCFT` · Dec22: `HolePlacement` · Dec23: `QueensKerr` · Dec24: `PenroseProcess`, `RapidityFreeze` · Dec25: `HoleComplexTime`, `HoleQuasicrystal`, `TorusJoins` · Dec27: `HoleDirections` · Dec28: `Hysteresis` · Dec29: `JacobiThroat`, `KerrPhase`, `TrappedLight` · Dec30: `ConfinedPeak`, `HalfBoost`, `HoleStretch`, `HotHole`
+- *Penrose, Turok, universes.* Dec18: `TurokCmHartnollMp` · Dec21: `FrontierDeSitter` · Dec25: `AeonCurve`, `PenroseCollapse`, `PenroseFigures`, `PenroseFocusing`, `PenroseSky`, `PenroseTiles`, `PenroseTwistor` · Dec26: `HalfTurns` · Dec28: `FreeBoundary`, `GhostField`, `LandenJoin`, `RadiationEntropy`, `TwistedTime` · Dec29: `TorsionBounce` · Dec30: `LightTravel`
+
+### Gauge theory and the mass gap
+
+The four-dimensional lattice: where the gap is proved, what weak coupling needs, confinement. [The record](record/gauge-theory.md)
+
+| proved | Lean |
+|---|---|
+| the gap in every large volume: SU(2) at `β ≤ 11/25` | `RH.PatchWide.uniformGap_wide` |
+| SU(3) at `β ≤ 3/20`; every SU(N), `N ≥ 4`, at `β ≤ 1/6` (`uniformGap_sixth`) | `RH.SU3Floor.uniformGap_three_twentieths` |
+| the tree's lattice is OpenAI's | `RH.OpenaiLawBridge.wilsonAction_eq` |
+| the area law at strong coupling, every SU(N) | `RH.ToricCode.wilson_area_strong_su` |
+| no zeros near the real couplings gives the gap at every coupling | `RH.ZeroFree.gap_of_noZeros` |
+| at weak coupling, one gap on a fixed twisted torus for every long side | `RH.TwistedTorus.twisted_torus_gap` |
+| in two dimensions the gap at every coupling, for gauge fields and for rotors (`RH.RotorGap.rotorGap2D`) | `RH.TwoDTransfer.uniformGap2D` |
+
+**Folders**
+- *the lattice, its transfer operator, ym_gap.* Nov17: `YmGapNewer` · Dec23: `TransferOperator` · Dec24: `OSFields`, `OpenaiLawBridge`, `TransferCluster` · Dec25: `YmGapSupplied`
+- *the proved range.* Dec23: `OneBox` · Dec25: `PatchGap`, `SpectralWeight` · Dec29: `ColourMorph`, `PatchBox`, `PatchWide`, `SU3Floor` · Dec30: `FiveProved`
+- *towards weak coupling.* Dec25: `FixedBox`, `MagneticPath`, `WeakCoupling`, `YmChainJoins` · Dec27: `Condensation`, `DefectClimb`, `OwnTorus`, `PurityStep`, `SameTable`, `WallDrop` · Dec28: `BoundedExcess`, `CarriedColour`, `CurvatureBite`, `FreeTurns`, `OneTorusChain` · Dec29: `ActionBound`, `GapStrip`, `GapToStrip`, `StateAction`, `TwistedTorus`, `TwoEnds`, `YMLight`, `ZeroFree` · Dec30: `SwapGrowth`, `ThesisCh9`
+- *flux, colour, confinement, the glueball's mass.* Dec23: `CubeGlue` · Dec24: `CentreFlux`, `ColourLattice`, `FluxSpectrum` · Dec25: `IndexFlow`, `ToricCode`, `TwinObjects`, `VortexJoins` · Dec27: `ClosedLine`, `ColourClimb`, `ColourOrbits`, `PrimeOrbits` · Dec29: `CentreDuality`, `DiracHands`, `FabricDuality`, `FractalFabric`, `KerrClog`
+- *two dimensions, rotors, Lee–Yang.* Dec14: `HeckeLeeYang` · Dec22: `YangMillsTheta` · Dec23: `RotorGap`, `RotorLeeYang` · Dec24: `FlatConnections`, `OneLinkSphere`, `TorusContinuum`, `TwoDTransfer`
+- *Hecke objects as gauge weights.* Dec13: `ClassGaugeBridge` · Dec14: `HeckeAngleLaw`, `HeckeGauge` · Dec16: `WilsonBessel`, `WilsonHecke` · Dec18: `SethWilsonNotes` · Dec24: `HeckeCoupling` · Dec25: `HurwitzGauge` · Dec29: `LoefflerSU3`
+
+### Networks of curves, and Hecke waves
+
+The supersingular networks, the one statement for both targets, the quaternion walks, the modular surface. [The record](record/networks-and-waves.md)
+
+| proved | Lean |
+|---|---|
+| Ramanujan's bound at every prime level | `RH.FltInputs.ramanujan_every_level` |
+| one statement for the networks, the waves (`rp_iff_root`) and the gap (`uniformGap_iff_root`) | `RH.PastExtremal.every_level_root` |
+| Serre's law for the networks | `RH.PastExtremal.EntryMult.serreMoments_supersingular` |
+| one eigenform for all primes at every level | `RH.BrandtCommute.eigenform_every_level` |
+| the tones of the modular surface are the zeros of `ζ`, halved | `RH.WaveSystem.surface_isEigen_iff_zeta` |
+| the walk on SU(2) by the Hurwitz quaternions has the Hecke eigenvalues of level 2 | `RH.EichlerLink.eichler_link` |
+
+**Folders**
+- *Ramanujan at every level, from the Fermat tree.* Nov19: `FltRamanujan` · Dec14: `MixedEichlerShimura` · Dec23: `FltInputs`, `KroneckerFill` · Dec24: `HeckeMatchLevelOne` · Dec25: `KroneckerSupplied`
+- *the one statement, Serre's law, the networks themselves.* Dec14: `TreeTrapping`, `VertexWalks` · Dec25: `GrassmannLevels` · Dec26: `TwinNode` · Dec27: `PastExtremal` · Dec28: `SerreLaw` · Dec29: `RHPhysics`, `RicciMirror` · Dec30: `BrandtCommute`, `MeasurementFrobenius`, `ThesisCh5`
+- *the quaternion walks.* Dec25: `EichlerHurwitz`, `EichlerLink`, `EichlerNew`, `EichlerTheta`, `HurwitzWalk`, `SpinCharacters` · Dec26: `EichlerW2` · Dec28: `HurwitzWeil` · Dec29: `WeilWired`
+- *the modular surface and open networks.* Dec30: `LatticeHP`, `OpenEnd`, `WaveSystem`
+
+### Primes and the zeta function
+
+What the proved Riemann hypotheses give, the other forms of the statement, pairs of primes. [The record](record/primes-and-zeta.md)
+
+| proved | Lean |
+|---|---|
+| the Riemann hypothesis, Mathlib's statement | `RH.riemann_hypothesis` |
+| the same for Dirichlet `L`-functions; for every number field, `RH.AlpogePortErh.erh` | `RH.generalized_riemann_hypothesis` |
+| primes in every progression with square-root error, one constant for every modulus | `RH.PrimesInAP.psiAP_bound_uniform` |
+| the same in every number field | `RH.NFExplicit.psiBoundK_all` |
+| every Jensen polynomial of `Ξ` has only real zeros | `RH.JensenHyperbolic.jensen_hyperbolic` |
+| two-point Chowla for quadratics over `𝔽_q[t]` | `RH.TwinPrime.chowla_quadratic` |
+
+**Folders**
+- *the roots, and the ports on the tree's statements.* Dec12: `OpenaiErh`, `ScratchPoincareEm` · Dec13: `AlpogeStatements`, `RhTieOut` · Dec14: `AlpogeVerified`, `ERHBridge`, `ProofStitch` · Dec16: `DedekindLine` · Dec23: `ErhFill`, `RootFill` · Dec24: `AlpogePortErh`, `AlpogePortTargets`, `CyclotomicStitch`, `HeckeEulerStitch`, `RankCircuitsRH`, `SorryFill`, `TieOutFill`
+- *primes with square-root error.* Dec12: `VonKoch` · Dec24: `PrimeErrors` · Dec26: `NFExplicit`, `PrimesInAP`
+- *other forms of the statement.* Dec14: `ZetaLadder` · Dec19: `SelbergCounterexample` · Dec24: `DeBruijnStrip`, `FieldWeilLevels`, `JensenHyperbolic` · Dec25: `ZetaDirac` · Dec29: `ThesisCh14` · Dec30: `HeatPull`
+- *pairs of primes.* Dec13: `TwinGoldFqt` · Dec30: `TwinLink`, `TwinPrime`, `WindowAverage`
+
+### Elliptic curves, abc and the arithmetic theorems
+
+Rank, congruent numbers, abc and Beal, Ogg and Deuring, class numbers and `τ`. [The record](record/arithmetic.md)
+
+| proved | Lean |
+|---|---|
+| the order of `L(E, s)` at 1 is the rank, every curve over ℚ | `RH.DensityFunctional.weakBSD_rat` |
+| every squarefree `n ≡ 5, 6, 7 mod 8` is a congruent number | `RH.CongruentNumber.isCongruent_of_mod_eight` |
+| abc; over imaginary quadratic fields a second proof (`RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`) | `RH.AbcRow.conjecture` |
+| Ogg's theorem | `RH.OggTheorem.ogg` |
+| `τ`'s tower over every `𝔽_{pⁿ}` | `RH.TowerShape.towerLefschetz` |
+| the sign of the twin Frey curve is the parity of its rank | `RH.FreyChain.twinFrey_sign` |
+| `τ(p) ≠ 0` at every prime below `396156469247999` | `RH.LehmerClasses.lehmer_lt_396156469247999` |
+
+**Folders**
+- *Birch and Swinnerton-Dyer, ranks, densities.* Dec19: `MordellWeil` · Dec20: `BsdRank` · Dec24: `DensityFunctional` · Dec25: `CurveZeta` · Dec26: `CurveExplicit` · Dec28: `DensityFabric` · Dec29: `StrongBSD`
+- *congruent numbers.* Dec25: `CongruentNumbers`, `GaussianFrobenius`, `TwoClassGenus`
+- *abc, Beal, Frey curves.* Dec14: `AbcEffective`, `AbcFormalConjectures`, `AbcRow`, `AbcSubspace`, `BealBridge`, `FreyCollapse`, `FreyStitch` · Dec24: `FourRows` · Dec25: `AlpogeP05Bridge`, `InputJoins`, `NumberFieldAbc` · Dec29: `FormalConjectures` · Dec30: `FreyChain`
+- *Ogg, Deuring, supersingular curves.* Dec14: `CMCorners`, `OggShtuka` · Dec23: `DeuringBridge` · Dec24: `EisensteinTorus`, `IcosianStitch`, `OggTheorem`, `TwistHasse` · Dec28: `SqrtNegSeven` · Dec29: `DeuringCount`, `DeuringQ`, `SupersingularQ`
+- *class numbers, trace formulas, `τ`.* Dec24: `LehmerClasses` · Dec29: `EichlerSelberg`, `EichlerSelbergLevel`, `HurwitzP2`, `LehmerMahler`, `TowerShape`, `WeilES`
+
+### Hodge classes, Frobenius and purity
+
+The Weil conjectures and what they give, Hodge classes, synthetic cohomology, `GL_n`. [The record](record/hodge-and-frobenius.md)
+
+| proved | Lean |
+|---|---|
+| the Weil conjectures, every dimension | `RH.WeilDischarge.weilConjectures` |
+| Lang–Weil with the Betti numbers as its constant | `RH.WeilRH.langWeil` |
+| Deligne's bound for `τ` from Weil II and the tower | `RH.RamanujanTau.ramanujan_tau_of_towerLefschetz` |
+| Deligne's bound for every eigenform, from constantterm/gln | `RH.GLnGalois.deligneBound_of_gln` |
+| every rational Hodge class on the powers of an elliptic curve comes from divisors | `RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors_all` |
+| a self-adjoint operator whose eigenvalues are the zeros of `ζ` | `RH.SyntheticRR.zeros_iff_eigenvalue_sac` |
+
+**Folders**
+- *Hodge classes.* Dec27: `CMTorus`
+- *the Weil conjectures and `τ`.* Dec27: `WeilCurves` · Dec28: `FrobeniusCount`, `OneFrobenius`, `PhaseJoin`, `TauSheaf`, `WeilDischarge`, `WeilRoots` · Dec29: `KleinCount`, `RamanujanTau`, `Sym10Weil`, `SymPower`, `TauWeilII`, `WeilFamily`, `WeilHodge`, `WeilModel`, `WeilRH`, `WeilShtuka`, `WeilSums`
+- *synthetic cohomology and Hilbert–Pólya.* Dec27: `SyntheticRR`
+- *`GL_n`.* Dec27: `GLnPolarized` · Dec29: `GLnGalois`
+
+### The step and the shtuka over ℚ
+
+The one object: a lattice changed at a prime, its quadratic, its charge, and one object over all places. [The record](record/the-step.md)
+
+| proved | Lean |
+|---|---|
+| the candidate shtuka, met with nothing assumed up the doubling ladder | `RH.HurwitzShtuka.doubling_run` |
+| the glue as one object over every prime and infinity, its unconditional part | `RH.GlobalShtuka.unconditional` |
+| rank 16 from the neighbour count `CountCL` alone | `RH.GLnGalois.rank16_of_gln` |
+| `CountCL` is the Hecke relation of one Siegel form | `RH.EichlerProof.countCL_iff_schottkyEigen` |
+
+**Folders**
+- *the shtuka.* Dec13: `RhoDelta`, `ShtukaRungs` · Dec14: `AbsoluteShtuka`, `CdBalance`, `GaussianShtuka`, `MassCongruence`, `ShtukaMassLaw`, `ShtukaThree` · Dec15: `CdData`, `FamilyNodes`, `GlobalShtuka`, `HurwitzShtuka` · Dec16: `OctavianLift`, `ShtukaRH` · Dec17: `GaussianLadder` · Dec24: `SpectralShtuka` · Dec25: `IcosianEveryLevel`, `RungPrice`
+- *rank 16: holonomy, shells.* Dec13: `Rank16Holonomy` · Dec14: `ShellDoor` · Dec15: `ShellInertia` · Dec25: `ShellTwoAdic`
+- *boost, charge, the quadratic, joins across subjects.* Dec13: `BoostRotation`, `ExchangeCoupling`, `PhaseIndependence` · Dec14: `DoubleCopy`, `Exchange167`, `FrobeniusCouplings`, `LucasDiophantine`, `PrimonAverage`, `TensorPhysics` · Dec19: `HeckeDimension` · Dec23: `ChemicalPotential` · Dec24: `FieldLines`, `InversionPath`, `PlaneJoins`, `SixteenEuler` · Dec25: `BoostCyclotomic`, `PictureJoins`, `ThresholdJoins` · Dec26: `DoublingJulia` · Dec27: `HalfBalance` · Dec28: `PotentialJoin` · Dec30: `OneRule`
+
+### Lattices, codes and sphere packing
+
+Even unimodular lattices, their neighbours, codes, E₈ and Leech, icosians. [The record](record/lattices-and-codes.md)
+
+| proved | Lean |
+|---|---|
+| the even unimodular lattices of rank 24; rank 8 `RH.WittEight.mordellRank8`, rank 16 `RH.WittSixteen.wittRank16` | `RH.NiemeierClasses.niemeier` |
+| the densest packings in dimensions 8 and 24 (`spherePackingConstant_twentyFour`) | `RH.PackingJoins.spherePackingConstant_eight` |
+| E₈ is the only extremal lattice in `ℝ⁸`, Leech in `ℝ²⁴` (`min_two_iff_leech`) | `RH.HermiteJoin.e8_extremal_iff` |
+| `ℤ²`, `D₄`, `E₈` and Barnes–Wall 16, 32 are one lattice doubled four times | `RH.DoublingLadder.doubling_ladder` |
+| the rank-16 walk has a gap at every prime | `RH.D16Rung.massGap_lattices_every_prime` |
+| `120 σ_K(ν)` icosians of norm `ν` | `RH.GoldenLadder.count_tp` |
+| the kissing law: Poisson summation for dilation | `RH.KissingSlope.euler_poisson` |
+
+**Folders**
+- *classification.* Dec14: `Rank24Ladder` · Dec24: `NiemeierClasses`, `RungCount`, `ThetaEveryRank`, `WittEight`, `WittRoots`, `WittSixteen`
+- *neighbours, ranks 16 and 32.* Dec21: `EichlerRelation` · Dec22: `QuaternionRung` · Dec24: `D16Rung` · Dec25: `Rank16Joins`, `RapidityPause` · Dec27: `EichlerProof`, `Rank32Node`
+- *sphere packing and Leech.* Nov02: `SpherePackingMathinc` · Dec14: `LeechLattice` · Dec24: `LeechIsometry`, `MetricCodes`, `PackingJoins` · Dec30: `EnergyLP`, `HermiteJoin`, `KissingSlope`, `LeechDesigns`
+- *codes, and the throat over them.* Dec14: `CodeDescent`, `CodeLadder`, `DeltaStep`, `PrimeLadder`, `Turyn`, `TwistLadder` · Dec20: `SlotCycle` · Dec24: `GolayTheta` · Dec27: `BW32Clifford`, `DoublingLadder` · Dec29: `CircuitPrice`, `ThroatLattice`, `ThroatNodes`
+- *E₈, its shells and colours.* Nov18: `H4Fold` · Dec14: `E8Anisotropy`, `Jitterbug` · Dec20: `LisiTriality` · Dec25: `AbcStacking` · Dec27: `ColourTime`, `SeedShell` · Dec29: `DimensionVelocity`, `DrumWalls`, `PentagonFour`
+- *icosians and the golden ladder.* Dec30: `FibSquares`, `GoldenLadder`, `IcosianPrimes`
+
+### Positive geometry
+
+The amplituhedron, the cosmohedron, the positive Grassmannian. [The record](record/positive-geometry.md)
+
+| proved | Lean |
+|---|---|
+| a point of the amplituhedron has exactly `k` sign flips, `m = 4`; `m = 2` is `flips_two` | `RH.ArkaniHamedJoin.flips_four` |
+| its binary code is tiled by the Hamming code; at 24 by the Golay code (`twentyfour_signs`) | `RH.AmplituhedronCodes.eight_signs` |
+
+**Folders**
+- *all of it.* Dec25: `AmplituhedronABL`, `PositiveGeometry` · Dec26: `GrassmannCluster` · Dec28: `ArkaniHamed`, `CellDefect`, `CellGap` · Dec29: `AmplituhedronCodes`, `AmplituhedronParity`, `CodeSeam`, `DefectJoin`, `PositroidBoundary`, `SymplecticCodes`
+
+### The Collatz map
+
+Loops and escaping orbits. The conjecture is open in both halves. [The record](record/collatz.md)
+
+| proved | Lean |
+|---|---|
+| no second loop with one run of odd steps; with two, `tworun_simons` | `RH.Collatz.steiner` |
+
+**Folders**
+- *all of it.* Dec27: `Collatz`, `TwoLogs` · Dec28: `CollatzTable` · Dec29: `CollatzKnot`, `CollatzWindow`
+
+### Dirac's operator, the electron, the strength of light
+
+Dirac's matrices on the golden plane at 167, masses, colour. Everything about the size of `α` is speculative (Tom 2026-12-29). [The record](record/gravity.md)
+
+| proved | Lean |
+|---|---|
+| Dirac's operator is a hop between twelve neighbours | `RH.ThesisDirac.hop_is_dirac` |
+| his equation in a field, as the lattice gets fine | `RH.ThesisDirac.minimal_coupling` |
+| the value of `α` at rest does not follow from the sea and light | `RH.SpinSlip.no_value_follows` |
+
+**Folders**
+- *Dirac, masses, colour.* Dec25: `HiggsTorus` · Dec26: `DiracTwistor` · Dec30: `MassRule`, `ThesisCh7`, `ThesisCh8`, `ThesisDirac`
+- *the strength of light, speculative.* Dec14: `AlphaDigits`, `GapSurvival` · Dec26: `JitterbugPhase`, `LightCoupling`, `RunningElectron`, `ScratchAlpha` · Dec29: `LightMass`, `SpinSlip`
+
+### The road to the Riemann hypothesis, October and November
+
+The project's own attack on RH, before it was closed in December: the Weil form and its levels, the widening step, Lee–Yang, the Brandt towers, kernel certificates, and what was ruled out.
+Nothing waits for it, and much of it is used by the subjects above. It is everything dated from `Oct29` to `Nov22`, in `Vendor/Whole/` and directly under `Vendor/`, and `Vendor/Dec12`,
+`Vendor/Dec13` and `Vendor/Dec17`, except the few November folders listed above. Its statements are in `Theorems/`, one file each. The routes: [dag/ROUTES.md](../dag/ROUTES.md); the history: `dag/STATE.md` §§1, 3, 4, 7–10.
+
+## What each folder of the repository is
+
+One repository, one tree. Everything on disk in this folder is the tree. No folder is "outside" it and none is second class.
 
 | Path | What is in it |
 |---|---|
