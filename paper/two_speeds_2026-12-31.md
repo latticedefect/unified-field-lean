@@ -185,8 +185,8 @@ What is new here is the arrangement: one pair of rapidities in place of separate
 ## 10. What is not shown
 
 - **A hole that acts on a lattice.** §6 is an equality, not a mechanism.
-- **The quantum lattice on a hole.** As `ħ → 0`, states of bounded energy follow every periodic solution of its kind whose points stay in one copy of the table, and nothing that is not a
-  solution (Lean, `rootIIJoint`). A piece of a hole's interior has not been extended to such a solution, so this does not yet apply to a hole.
+- **The quantum lattice on a hole.** As `ħ → 0`, states of bounded energy follow every periodic Gowdy solution whose points stay in one copy of the table, and nothing that does not solve
+  the two field equations for `z` (Lean, `rootIIJoint`). The momentum constraint is not among them: some of what is followed is no vacuum metric (Lean, `followed_not_vacuum`). A piece of a hole's interior has not been extended to such a solution, so this does not yet apply to a hole.
 - **A prediction.** At a fixed `ħ` the lattice should shift `z`, and with it light's two speeds. That shift has not been computed.
 - **Off the equator** the orbits, the delay and the energy statements above are proved in the equator only.
 - **A second reader.** No one has checked these files independently.
@@ -203,7 +203,7 @@ All in `Vendor/Whole/`. `Dec30/ShannonGravity/Axioms.lean` prints the axioms of 
 | `Dec30/ShannonGravity/Hands.lean`, `FlipIsJ.lean` | `quanta_spin`, `two_hands`, `lowest_pair`, `bulk_splits_the_hands`; `flip_is_J`, `round_is_half_h` |
 | `Dec24/GravityLaw/KerrTorus.lean`, `KerrInterior.lean`, `Bogoliubov/Modes.lean`, `KerrGeodesic/Carter.lean` | `drag`, `kerr_interior_torus`; `kerr_interior_fieldEquations`; `kerr_mode`; `carter_const` |
 | `Dec25/WeakCoupling/GluedHole.lean`, `Dec25/HoleComplexTime/TwoHorizons.lean` | `temperature_is_plaquettes`, `every_glue_is_a_hole`; `flip_swaps_horizons` |
-| `Dec30/EinsteinLimit/Only.lean` | `rootIIJoint` |
+| `Dec30/EinsteinLimit/Only.lean`, `OnlyCheck.lean` | `rootIIJoint`; `followed_not_vacuum` |
 
 The pictures, live: `dag/viewer/flip.html`. The joins: 608, 609, 612, 613 in `dag/plans/2026-12-23_missing_joins.md`.
 
