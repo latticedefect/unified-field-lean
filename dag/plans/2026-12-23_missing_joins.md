@@ -16142,7 +16142,7 @@ Tom: "Prove symmetry forces it", "the split is frobius around the circle", "so i
 
 **In the books already.** Klein's forms; `θ₂⁴θ₃⁴θ₄⁴ = 16 η¹²`; the harmonic theta series of `ℤ⁴`; Eichler and Shimura, Deligne for the traces.
 
-**Not shown.** That every rule for the lengths comes down to a condition or a law of this kind; that a law has waves at both speeds, but for Regge's (by numbers they are there for the rungs 1, 3, 5, 7); that `N` is multiplicative; Deligne's bound on `N`; even rungs. That a rule can be chosen in which the two run together at this order: by numbers the law `12 · star 1 + star 3` with 128 at the cell does (`12 · 4 − 48 = 0`). Light by the same way.
+**Not shown.** That every rule for the lengths comes down to a condition or a law of this kind; that a law has waves at both speeds, but for Regge's (by numbers they are there for the rungs 1, 3, 5, 7); even rungs. (That `N/4` is multiplicative, a Hecke eigenform, and Deligne's bound on it: proved the next day, join 605.) That a rule can be chosen in which the two run together at this order: by numbers the law `12 · star 1 + star 3` with 128 at the cell does (`12 · 4 − 48 = 0`). Light by the same way.
 
 ## 597. The tree stitched, part 10: the 42 unused folders, each joined through its theorems; a seventeenth sorry tied to its proof; AxiomWeil's `reprMap` renamed, 2026-12-30
 
