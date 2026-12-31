@@ -1,8 +1,13 @@
 -- module Vendor/Whole/Dec30/LatticeHP/LatticeGenerator.lean 4502d59fa7d0cbcf
 -- module Vendor/Whole/Dec30/OpenEnd/Ray.lean 80c7bd3ad1074f51
+-- module Vendor/Whole/Dec30/QueEisenstein/EisPartQue.lean 93ee85a8a52c399d
+-- module Vendor/Whole/Dec30/QueEisenstein/MellinShiftRH.lean ee707b47a9587dd5
+-- module Vendor/Whole/Dec30/QueEisenstein/ProfileApprox.lean a18dcb5bb1a17793
+-- module Vendor/Whole/Dec30/QueEisenstein/RightOfLine.lean a9031392714c1042
 -- module Vendor/Whole/Dec30/WaveSystem/ContinuousSpectrum.lean 58703059ebfc7a1e
 -- module Vendor/Whole/Dec30/WaveSystem/EisensteinLine.lean aa8876c7facb115d
 -- module Vendor/Whole/Dec30/WaveSystem/EvenCoeff.lean c515b58b8b2eea32
+-- module Vendor/Whole/Dec30/WaveSystem/EvenSector.lean 56caad02274bca6b
 -- module Vendor/Whole/Dec30/WaveSystem/HalfPoint.lean c5c6b15aa044c40d
 -- module Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean 415adb8eb3b60f7a
 -- module Vendor/Whole/Dec30/WaveSystem/PhiBound.lean 54f3bbe76d526b7c
@@ -36,6 +41,13 @@
 -- module Vendor/Whole/Dec30/WaveSystem/TrackJ2/RayModel.lean 09ac1854f72590ce
 -- module Vendor/Whole/Dec30/WaveSystem/TrackJ2/Spectrum167.lean 017dadd52448b592
 -- module Vendor/Whole/Dec30/WaveSystem/TrackJ2/Surface.lean a6ba100928392563
+-- module Vendor/Whole/Dec30/WaveSystem/TrackK1/BoundState.lean e25a0ab78b61e162
+-- module Vendor/Whole/Dec30/WaveSystem/TrackK1/Consequences.lean 6877030b267d2a85
+-- module Vendor/Whole/Dec30/WaveSystem/TrackK1/Converse.lean 4a97533fa1534c64
+-- module Vendor/Whole/Dec30/WaveSystem/TrackK1/Edges.lean 22ca7d3c7dd92244
+-- module Vendor/Whole/Dec30/WaveSystem/TrackK1/EveryLevel.lean 41b26ef7c0016057
+-- module Vendor/Whole/Dec30/WaveSystem/TrackK1/Loops167.lean 6aac70e67f94eaec
+-- module Vendor/Whole/Dec30/WaveSystem/TrackK1/Resonance167.lean 3602e220016e0799
 -- module Vendor/Whole/Dec30/WaveSystem/TrackK2/Exists.lean 6608f77d850cb276
 -- module Vendor/Whole/Dec30/WaveSystem/Wired.lean 833ddc7cf428dd87
 'RH.WaveSystem.TrackA.integral_eisStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -103,3 +115,23 @@
 'RH.WaveSystem.TrackJ2.photon_not_eigen_167' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackJ2.photon_constraint_167' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackJ2.golden_not_eigen_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.Family.bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.Family.vacuum_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.Family.none_above_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.Family.below_unique_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.Family.above_exists_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.Family.second_bound_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.Family.isEigenZ_of_resonance_nonreal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.only_vacuum_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.nonzero_eigen_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.bound_states_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.EvenSector.even_waves_of_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.EvenSector.even_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueEisenstein.profileApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueEisenstein.eisensteinPartR_of_que' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueEisenstein.mellinShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueEisenstein.que_forces_symSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueEisenstein.lindenstrauss_forces_symSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueEisenstein.eisensteinPartR_iff_symSqLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueEisenstein.symSqLineSmooth_iff_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 7571 MB, largest Lean process 10173 MB, 45 s compiling, done

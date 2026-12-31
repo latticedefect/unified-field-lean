@@ -47,6 +47,8 @@
 -- module Vendor/Whole/Dec30/OpenEnd/CuspForms.lean 5d2ce4d9de7709c8
 -- module Vendor/Whole/Dec30/OpenEnd/Ray.lean 80c7bd3ad1074f51
 -- module Vendor/Whole/Dec30/OpenEnd/WindingEveryLevel.lean 03b5708ba5f0f804
+-- module Vendor/Whole/Dec30/QueEisenstein/MellinShiftRH.lean ee707b47a9587dd5
+-- module Vendor/Whole/Dec30/QueEisenstein/ProfileApprox.lean a18dcb5bb1a17793
 -- module Vendor/Whole/Dec30/SwapGrowth/BlockStep.lean 9a599474a5e65913
 -- module Vendor/Whole/Dec30/SwapGrowth/Window.lean 4e82f6e6cb2d350b
 -- module Vendor/Whole/Dec30/ThesisDirac/ColourMass.lean 6d26fc9d7111de77
@@ -85,6 +87,8 @@
 -- module Vendor/Whole/Dec30/TwinPrime/QuarticOctic.lean 80947f69d16ed35c
 -- module Vendor/Whole/Dec30/TwinPrime/TwinPrime.lean 781819e6739619c4
 -- module Vendor/Whole/Dec30/WaveSystem/ContinuousSpectrum.lean 58703059ebfc7a1e
+-- module Vendor/Whole/Dec30/WaveSystem/EvenCoeff.lean c515b58b8b2eea32
+-- module Vendor/Whole/Dec30/WaveSystem/EvenSector.lean 56caad02274bca6b
 -- module Vendor/Whole/Dec30/WaveSystem/HalfPoint.lean c5c6b15aa044c40d
 -- module Vendor/Whole/Dec30/WaveSystem/ModularSpectrum.lean 415adb8eb3b60f7a
 -- module Vendor/Whole/Dec30/WaveSystem/TrackA/ConstantTerm.lean 9cfc9031d809341a
@@ -94,6 +98,10 @@
 -- module Vendor/Whole/Dec30/WaveSystem/TrackF1/WaveEq.lean cd646c647ef511f2
 -- module Vendor/Whole/Dec30/WaveSystem/TrackF2/Incoming.lean db55afdb6cc0ac50
 -- module Vendor/Whole/Dec30/WaveSystem/TrackF2/TransRep.lean 9fef6d7927d5f174
+-- module Vendor/Whole/Dec30/WaveSystem/TrackK1/BoundState.lean e25a0ab78b61e162
+-- module Vendor/Whole/Dec30/WaveSystem/TrackK1/Converse.lean 4a97533fa1534c64
+-- module Vendor/Whole/Dec30/WaveSystem/TrackK1/Resonance167.lean 3602e220016e0799
+-- module Vendor/Whole/Dec30/WaveSystem/TrackK2/Exists.lean 6608f77d850cb276
 -- module Vendor/Whole/Dec30/WindowAverage/CurvedPhase.lean 1ce8746eb6409400
 -- module Vendor/Whole/Dec30/WindowAverage/FrobeniusWindow.lean d71fac46c3b4e446
 -- module Vendor/Whole/Dec30/WindowAverage/WickWindow.lean 72f9a3b6eedd10d4
@@ -190,6 +198,16 @@
 'RH.HeatPull.heat_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DeBruijnStrip.deBruijnContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TwinPrime.Quartic.sixteen_card_twin_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK2.evenWave_of_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.EvenCoeff.evenCoeffL2_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.EvenSector.even_waves_of_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.Family.bound_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.Family.vacuum_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.Family.second_bound_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WaveSystem.TrackK1.nonzero_eigen_167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueEisenstein.profileApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueEisenstein.mellinShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueEisenstein.que_forces_symSq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.TrackA.integral_eisStar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.lap1_eisStar_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WaveSystem.lap1_eisStar_half' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -296,3 +314,4 @@
 'RH.SwapGrowth.long_doubling2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.full_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.SwapGrowth.price_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 9217 MB, largest Lean process 10399 MB, 30 s compiling, done
