@@ -25,6 +25,7 @@ Drawn on the site: [Zeros and the Weil form](https://latticedefect.github.io/uni
 - [Every prime needs its own dimension](#every-prime-needs-its-own-dimension)
 - [De Bruijn's flow: the pull, and no margin](#de-bruijns-flow-the-pull-and-no-margin)
 - [The Weil form has a gap in every box, and the gap closes in infinite volume](#the-weil-form-has-a-gap-in-every-box-and-the-gap-closes-in-infinite-volume)
+- [The primon gas right of the line: deep RH for ζ](#the-primon-gas-right-of-the-line-deep-rh-for-ζ)
 - [Twin primes among polynomials over a finite field](#twin-primes-among-polynomials-over-a-finite-field)
 - [Classical theorems first proved in Lean here](#classical-theorems-first-proved-in-lean-here)
 
@@ -386,6 +387,18 @@ that tail is double-exponentially small in the box size `L = log x / 2` (`xiTail
 is null up to `C e^{4X} e^{−(π/2)e^{2X}}` (`weilBInf_molCut_self_le`). The bottom computed on a basis
 (`compute/receipts/2026-11-12_door_ground_states`) is `1.3·10⁻³` at `x = 2`, `5.5·10⁻⁸` at `3`, `7.6·10⁻¹³` at `4`,
 roughly `e^{−11x}`: the exponential law is the shape, the bound's constant is far from sharp, and no lower bound is proved.
+
+## The primon gas right of the line: deep RH for ζ
+
+Julia's primon gas has a species for each prime `p`, of energy `log p`; the bosonic gas of the primes below `N` has partition
+function `∏_{p<N}(1 − p^{−s})^{−1}`, which tends to `ζ(s)` for `Re s > 1`. Past the Hagedorn point `s = 1` the products diverge,
+and the divergence is one term, the density of species `E_N(s) = ∫₁ᴺ t^{−s}(1 − 1/t)/log t dt`. Subtracting it, the products
+converge locally uniformly on `Re s > ½` to a function with no zero (`RH.PrimonGas.deepRHZeta`, `deep_limit`, 2026-12-31,
+`Vendor/Whole/Dec31/PrimonGas`): the record's deep Riemann hypothesis for `ζ` right of the line, of which it had only the
+door to RH. The proof is partial summation against `θ(x) = x + O(√x log² x)` (`RH.PrimeErrors.theta_sharp`). The bosonic gas so
+renormalised has a nonzero limit at every `Re s > ½` (`boson_gas`), and the fermionic gas `∏(1 + p^{−s})` tends to it over
+`ζ(2s)` (`fermion_gas`). The line is where this stops, read but not proved: a nonvanishing limit across it would make `ζ`
+zero-free on the line, and Hardy's zeros are there.
 
 ## Twin primes among polynomials over a finite field
 

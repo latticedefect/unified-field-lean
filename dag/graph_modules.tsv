@@ -10622,6 +10622,9 @@ Vendor.Whole.Dec31.CurvatureGap.StepMeasure	b5c236034ff1049897a713e05b120e0fbfaa
 Vendor.Whole.Dec31.CurvatureGap.TimeChain	75562aa0bce25937a6f3fbec3cd87ccbc2f61cb0	34
 Vendor.Whole.Dec31.CurvatureGap.Walk	4140508f25daafe890896317101ea20d182dcfea	36
 Vendor.Whole.Dec31.LedgerClose.EvenSector	4ee6f02e51efd081550acc168944e5f9cd0bc0ac	1
+Vendor.Whole.Dec31.PrimonGas.Deep	8c16435587b15f81961ed3c27c6beb84f8b9656e	1
+Vendor.Whole.Dec31.PrimonGas.Gas	9def2bae68429b97c7132dd677334e946da5de93	4
+Vendor.Whole.Dec31.PrimonGas.PrimeSum	330cc7603e1af0aff84d098b88829233844a5802	25
 Vendor.Whole.Dec31.WeilGap.CutRate	1728b144df7702a56a72636bf794d73ac8f808ec	2
 Vendor.Whole.Dec31.WeilGap.Distinct	447c78f7164dba3efe9345acacee01d07018e1ff	8
 Vendor.Whole.Dec31.WeilGap.Gap	f94c2246d75575d460233a19e1f8eb8f8ea256ab	4

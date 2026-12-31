@@ -17102,3 +17102,16 @@ open as nodes. At the end of an era the denominator becomes `P − Q`: the old c
 `3` (from `12`), makes `7` a hole, turns the cusp at `5` into a node with `(−1/5) = +1`, a hole, and makes `2` the new denominator.
 
 **Not here.** That the Euler factor at an odd power of the denominator is `1` (additive reduction) in Mathlib's minimal model. The prime `2`.
+
+## 646. Deep RH for `ζ` right of the line, and the primon gas's thermodynamic limit, 2026-12-31
+
+Tom, 2026-12-31: "Physics routes".
+
+**Lean.** `Vendor/Whole/Dec31/PrimonGas/`, standard axioms (`Axioms.lean`).
+- `primeSum_sub_EN_tendsto`: `Σ_{p<N} p^{−s} − ∫₁ᴺ t^{−s}(1 − 1/t)/log t dt` converges locally uniformly on `Re s > ½`, with tail `O(P^{−(σ₀−½)/2})` on compacts; from `RH.PrimeErrors.theta_sharp` (`θ(x) = x + O(√x log² x)`, the tree's RH) by the Ward line's partial summation (`RH.BlowupReader.Line.prime_sum_abel`).
+- **`deepRHZeta`**: the record's `RH.DRHDoors.DeepRHZeta`, proved, with `RH.DeepRH.stages_tendsto_of_primeSum` (Oct30). The record had only `DeepRHZeta → RH`.
+- `deep_limit`, **`boson_gas`**, **`fermion_gas`**: the renormalised bosonic primon gas `∏(1 − p^{−s})^{−1} e^{−E_N}` has a nonzero limit at every `Re s > ½`; the fermionic gas `∏(1 + p^{−s}) e^{−E_N}` tends to it over `ζ(2s)`.
+
+**What it teaches.** The primon gas, `Z = ζ`, has a thermodynamic limit right of the critical line once one counterterm is removed, the density of species `∫ t^{−s}/log t`, which is the divergence past the Hagedorn point `s = 1`. The pairs `p^{−2s}` need no counterterm there, so `Z_F = Z_B/Z_B(2s)` survives. Reading, not proved: the line is the phase boundary of the renormalised gas, since a nonvanishing limit across it would make `ζ` zero-free on the line, against Hardy.
+
+**Not here.** Deep RH on the line itself (`DeepRHChar`, beyond RH); the same for Dirichlet characters right of the line (Conrad's `PrimeSeriesRight` from `psiAP_bound_uniform`).

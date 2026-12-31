@@ -8797,3 +8797,30 @@ its form tends to zero.
 the distinct zeros are too dense for a wave packet of the box to vanish at all of them; as the box grows the gap closes along the kernel of `ξ`, the one
 state null on the whole line. That is light's pattern in the tree (`light_on_tables`): gapped in a box, massless in infinite volume. **Not here:** the
 size of the gap as a function of `x`, its rate of closing, a join to the Yang–Mills gap.
+
+### 10.537 The 31st: the primon gas right of the critical line, and the record's deep RH for `ζ`
+
+Tom: "Physics routes", and then "do you want to write this up seems imporatnt". Join 646, `Vendor/Whole/Dec31/PrimonGas/`.
+
+Julia's primon gas has one species of particle for each prime `p`, a particle of species `p` carrying energy `log p`. The bosonic gas
+of the primes below `N` has partition function `Z_N(s) = ∏_{p<N}(1 − p^{−s})^{−1}`, and as `N → ∞` it tends to `ζ(s)` when `Re s > 1`:
+Euler's product is the gas's thermodynamic limit. At `s = 1` the gas has a Hagedorn point, and below it the products diverge, because
+the number of species grows like `x/log x`. The tree's October attack on RH (`Oct30/ZetaPoleDoor`) isolated the divergence as one term,
+the density of species `E_N(s) = ∫₁ᴺ t^{−s}(1 − 1/t)/log t dt`, and proved a door: if `∏_{p<N}(1 − p^{−s}) e^{E_N(s)}` converges
+locally uniformly on `Re s > ½` then `ζ` has no zero there. Its November form (`RH.DRHDoors.DeepRHZeta`) is the comparator challenge's
+deep Riemann hypothesis for `ζ`. The record never had the other direction.
+
+With RH a theorem it does (`RH.PrimonGas.deepRHZeta`, no hypothesis, standard axioms). The proof is the classical one: the primes'
+weight `θ(x) = x + O(√x log² x)` (`RH.PrimeErrors.theta_sharp`, from the tree's RH), and partial summation against `t^{−s}/log t`
+(the Ward line's `prime_sum_abel`, Nov16) leaves an error integrable once `Re s > ½`. On each compact set the tail beyond `P` is
+`O(P^{−(σ₀−½)/2})`. The limit has no zero (`deep_limit`). In the gas's terms: the bosonic gas, renormalised by its Hagedorn
+counterterm, has a nonzero thermodynamic limit at every `s` right of the line (`boson_gas`); the fermionic gas `∏(1 + p^{−s})`,
+renormalised the same way, tends to that limit over `ζ(2s)` (`fermion_gas`), because the pair terms `p^{−2s}` converge absolutely
+there and need no counterterm. The relation `Z_F(s) = Z_B(s)/Z_B(2s)` of the free gases survives the renormalisation.
+
+**What it teaches.** One counterterm, the density of species, is the whole of the gas's divergence right of the critical line;
+removing it gives a thermodynamic limit. The line is where that stops: a nonvanishing limit across it would make `ζ` zero-free on
+the line (the October door's argument), and Hardy's zeros are there. So the critical line is the phase boundary of the renormalised
+primon gas, a reading, not a theorem here. The convergence itself is classical (it follows from von Koch's bound); what is new is
+the Lean, the closing of the record's open direction, and the reading. **Not here:** the same for Dirichlet characters right of
+the line, which `psiAP_bound_uniform` should give the same way; deep RH on the line itself (`DeepRHChar`), which is beyond RH.
