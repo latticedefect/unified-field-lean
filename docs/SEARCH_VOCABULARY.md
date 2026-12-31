@@ -21,6 +21,7 @@ Each line is a theorem: the two are one object, or one statement.
 | Frobenius roots of the Hecke polynomial `X² − λX + q` | the two horizons of a Kerr hole, `M = λ/4`, `a = √q/2`; of an anti-de Sitter hole in every dimension | two numbers whose product is the prime | `RH.HorizonHecke.horizon_is_hecke_factor` |
 | Ramanujan–Petersson conjecture for Maass forms | every state above the vacuum is past extremal: no two horizons | everything but the uniform state shrinks as fast as it can | `RH.PastExtremal.rp_iff_root` |
 | zero mode of a closed harmonic string of coupled tables | kernel of the network's Wilson term, `only_light` | light: the wave that is the same at every place | `RH.GravityLaw.FreeString.light_on_tables` |
+| semiclassical limit of a lattice quantum sigma model into the modular table | Einstein's vacuum equations for the Gowdy space-times | with Planck's constant small the quantum circle of tables moves as Einstein says | `RH.GravityLaw.EinsteinLimit.einstein_limit` |
 | mass gap of 4D lattice Yang–Mills | the same statement, in its strict form | the same thing, for the strong force | `RH.PastExtremal.uniformGap_iff_root` |
 | Hecke operator `T_p` | sum over the degree-`p` covers of a solution of Einstein's equations | visit each neighbour and add up | `RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp` |
 | Kneser's `p`-neighbour of a lattice | Lorentz boost of rapidity `log p` | a step at a prime is a change of speed | `RH.D16Rung.map_nbrIso` |
@@ -106,8 +107,8 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @points: Gowdy space-times; wave maps; nonlinear sigma model into the modular table; its continuum limit
 - plain: many points of space at once, each playing the billiard and pulling on its neighbours
-- names: `ContinuumCore` `ContinuumExistence` `CircleExistence` `RootII` `GowdyCore` `CoreAt` `SpeedOne` `Interacting` `FreeSpectrum` `UniformTime` `UniformSpeed` `LatticeCausal` `many_points` `hamU` `CircleSmallBox` `circle of tables` `Gowdy` `wave map` `sigma model` `harmonic map` `coupled points` `Lieb.Robinson` `trivial field` `gowdyTarget_ricciFlow` `target_expands_sphere_contracts` `target of gravity`
-- where: Dec24/GravityLaw, Dec25/CircleBox, Dec25/RootIILimit, Dec28/CircleTime, Dec30/FreeString, Dec29/HeckeUnfolded, Dec26/LongWaveFricke, Dec25/VortexJoins
+- names: `ContinuumCore` `ContinuumExistence` `CircleExistence` `RootII` `GowdyCore` `CoreAt` `SpeedOne` `Interacting` `FreeSpectrum` `UniformTime` `UniformSpeed` `LatticeCausal` `many_points` `hamU` `CircleSmallBox` `circle of tables` `Gowdy` `wave map` `sigma model` `harmonic map` `coupled points` `Lieb.Robinson` `trivial field` `gowdyTarget_ricciFlow` `target_expands_sphere_contracts` `target of gravity` `EinsteinLimit` `einstein_limit` `wave_followed` `ClassicalLimit` `classical limit` `semiclassical` `Gaussian packet` `coherent state` `Egorov` `Ehrenfest` `WKB` `Riccati` `IsLatticeWaveMap` `exists_lattice_near`
+- where: Dec24/GravityLaw, Dec25/CircleBox, Dec25/RootIILimit, Dec28/CircleTime, Dec30/FreeString, Dec30/EinsteinLimit, Dec29/HeckeUnfolded, Dec26/LongWaveFricke, Dec25/VortexJoins
 
 ### @string: Free massless field on a circle; closed harmonic string; vertex operators; discrete Gaussian free field
 - plain: the tables at small coupling move like beads on a closed string; a kick of one bead

@@ -16024,3 +16024,27 @@ Tom: "see if we can use the mechanism of number theory frobiewus and get to the 
 **Computed.** Light on the same 24 links, with an action made of the triangles, has `ω = q` to the order at which gravity parts; the first change is of the order `q⁴`, and the two hands stay nearly together there too.
 
 **Not shown.** That a wave which strains no cell is a move, and that at each of the two speeds there is one shape only (both hold in the numbers). Waves along the diagonals of the cube. The argument above for the form. Strong fields; anything quantum. The lattice has four directions of one sign: `ω` is the rate at which the wave falls off along one of them, and a frequency once the sign of time is turned.
+
+## 593. Einstein's equations are the classical limit of the quantum circle of tables, 2026-12-30
+
+Tom: "start on the quantised Gowdy wave map". Lean: `Vendor/Whole/Dec30/EinsteinLimit/`, namespace `RH.GravityLaw.EinsteinLimit`, standard axioms, no `sorry`, no hypothesis; the proof on paper in `NOTES.md`. an independent check of `einstein_limit` was under way when this was written.
+
+**In Lean.**
+- **`einstein_limit`**: for every length `L` there is a number of points `N ħ → ∞` such that for every wave system, all observables `f` and all evolutions of the lattices with Planck's constant `ħ`, no renormalisation (`Z = 1`), the lattices
+  on `N ħ + 1` points satisfy the tree's own clause `Root.ClassicalLimit`: every `C³` periodic Gowdy metric that solves Einstein's vacuum equations, on every interval of times on which its points stay in one copy of the open table, is
+  followed by unit states in all smeared fields at all these times. `einstein_limit_exists`: such lattices exist, with observables that separate the points of the table. **`wave_followed`**: the wavy metric of `wavy_vacuum_in_table` is one.
+- Classical half, **`exists_lattice_near`**: the lattice wave map `IsLatticeWaveMap` stays within `η` of any `C³` Gowdy wave map for all large `n` (the energy of the error is at most a constant over `n`). `grad_log`: the pull of a neighbour is the
+  logarithm map, `(x/sinh x)(δ + iδ²/(2 Im w))`; `contDiffOn_sqd_all`: `d²` is smooth, the diagonal included.
+- Quantum half, **`follow_rayPath`**: at a fixed number of points a Gaussian packet whose width solves a matrix Riccati equation (`exists_riccati`) solves the lattice's Schrödinger equation up to an error that goes to `0` with `ħ`.
+- **`frozen_fails`**, `static_fails`: the clause is a test of the motion: the same lattices with their evolution replaced by the identity fail it, whatever the numbers of points, and so does any family of fields that are the same at two
+  times (the independent checker's argument).
+- `isWave_of_vacuum`, `isWave_smul`: Einstein's equations for the Gowdy metric are one complex equation, `Z_tt = e^{−2t} Z_θθ − (i/Im Z)(Z_t² − e^{−2t} Z_θ²)`, and `GL₂(ℤ)` keeps it.
+
+**What it teaches.** The lattice Hamiltonian was chosen, one billiard table at each point and a spring `d²` between neighbours; its classical motion is Einstein's, and now its quantum motion is Einstein's when `ħ` is small. The order of the
+limits carries the physics: `ħ → 0` while the points multiply. Nothing has to be renormalised.
+
+**On paper, not proved: why the other order is a different matter.** `RootIIRen` takes the points to infinity at a fixed `ħ`. Kept at a fixed `ħ > 0` the lattice's gap, in the units of the time, grows with the number of points at late
+times (`weakGap`), so a field with a continuous time has nothing to move. Let the coupling run to `0` and the circle is the free string of join 584, of which light survives; its plain fields stand still. What then follows a classical
+solution can only be the insertions, and `Renormalised'` leaves these free at a fixed `ħ` once `n` is large (`classical_not_forced` is one side of this). So the statement should be read again before more is built on it.
+
+**Not here.** A rate for `N ħ`; it may grow slowly. Solutions that touch the walls of the table: `ClassicalLimit` asks for the open table. The limit `n → ∞` at a fixed `ħ`. The metric with no symmetry.

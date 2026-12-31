@@ -74,14 +74,18 @@ flowchart TB
   NET -.->|"MISSING: a Hecke object in the weak-coupling lattice"| ALL
   QG -.-|"MISSING: Yang–Mills on a dynamical metric"| YM
 
+  LIM["The quantum circle of tables<br/>follows Einstein's equations<br/>as ħ → 0"]
+  EIN -->|einstein_limit| LIM
+  LIM --> QG
+
   classDef input fill:#e8eef7,stroke:#4a6fa5,color:#111
   classDef proved fill:#e6f4ea,stroke:#2e7d32,color:#111
   classDef open fill:#fdecea,stroke:#c62828,color:#111
   classDef target fill:#fff8e1,stroke:#b26a00,color:#111,stroke-width:3px
   classDef one fill:#ede7f6,stroke:#5e35b1,color:#111,stroke-width:3px
   class FLT,GLN,RH,BSD,WEIL,SP,YMX input
-  class NET,WAV,SURF,RANK,TAU,LAT,EIN,R1,GAP proved
-  class CORE,GOW,NOZ,RUN,CIRC,ALL open
+  class NET,WAV,SURF,RANK,TAU,LAT,EIN,R1,GAP,CORE,CIRC,LIM proved
+  class GOW,NOZ,RUN,ALL open
   class QG,YM target
   class ONE one
   linkStyle 22,23 stroke:#c62828,stroke-width:2px
@@ -104,6 +108,7 @@ flowchart TB
 | the waves | one statement | `RH.PastExtremal.rp_iff_root` | an equivalence |
 | the lattice gap | one statement | `RH.PastExtremal.uniformGap_iff_root` | an equivalence, with the strict form |
 | the free string | a circle of points | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | proved, no hypothesis; what survives is light |
+| Einstein's equations | the quantum circle of tables | `RH.GravityLaw.EinsteinLimit.einstein_limit` | proved, no hypothesis: the lattice follows every Gowdy solution as `ħ → 0` with ever more points. With the points taken to infinity first, at a fixed `ħ`, it is Root II |
 | `GowdyCore'` | Root II | `RH.GravityLaw.FreeString.rootIIRen_of_gowdyCore` | **open input** |
 | light on the networks | the free string | `RH.GravityLaw.FreeString.light_on_tables` | the string's one massless wave is the network's light (`RH.ThesisDirac.only_light` on the ring of tables) |
 | `NoZeros` | a gap at every coupling | `RH.ZeroFree.gap_of_noZeros` | **open input**; it gives `SmallBox N β` at every `β` (`smallBox_of_noZeros`) |
@@ -115,13 +120,13 @@ flowchart TB
 - Two joins are missing: a Hecke object in the lattice theory at weak coupling, and Yang–Mills on a dynamical metric, where the two targets would be one.
 - The modular surface is Root I's own table: the billiard's waves are its odd half, and the even half is one theorem (`RH.WaveSystem.EvenSector.even_sector`). Its cusp part is
   infinite-dimensional, Selberg's even count `≥ cT² − C T log T` below `T` (`RH.WaveSystem.TrackL4.even_cusp_count`, `cusp_infinite`; `Dec30/WaveSystem/TrackL1`–`TrackL4`). Even Hecke–Maaß waves exist with no hypothesis (`RH.WaveSystem.Bump.even_waves`; `Dec30/WaveSystem/Bump`: the eigenwave chain for any bump, and the shrinking bumps as an approximate identity).
-- Not found yet: a theorem that carries the ranks, `τ`, or E₈ and Leech to one of the four open boxes. Search before believing it: it may be here under another name.
+- Not found yet: a theorem that carries the ranks, `τ`, or E₈ and Leech to one of the open boxes. Search before believing it: it may be here under another name.
 
 The statement graph, every theorem with what it uses, is `dag/graph.jsonl`, and [a page of the site](https://latticedefect.github.io/unified-field-lean/graph.html).
 
 ## By subject
 
-Every folder of December's Lean is listed once, 388 with the few earlier ones that belong to a subject. A folder is `Vendor/Whole/<date>/<name>`. A new folder gets its line here when it is
+Every folder of December's Lean is listed once, 389 with the few earlier ones that belong to a subject. A folder is `Vendor/Whole/<date>/<name>`. A new folder gets its line here when it is
 made. The full account of each subject, with every result, is its page of [the record](record/README.md).
 
 ### Gravity and the waves
@@ -140,13 +145,14 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | the Hecke operators act on the coupled points | `RH.HeckeUnfolded.exists_hecke_gowdyFlow` |
 | the circle of tables has a continuum theory: at small coupling a free string, seen through its vertex operators | `RH.GravityLaw.FreeString.continuumCore` |
 | what survives of it is light, the wave that is the same at every table; every solution loses its lattice gap | `RH.GravityLaw.FreeString.light_on_tables`, `grid_goes_massless` |
+| Einstein's vacuum equations are the classical limit of the quantum circle of tables (Gowdy metrics, `ħ → 0` with ever more points) | `RH.GravityLaw.EinsteinLimit.einstein_limit`, `wave_followed` |
 | a cycle of the billiard is a knot, and `Δ` counts its linking with the trefoil | `RH.EraKnot.era_knot` |
 
 **Folders**
 - *Root I and Einstein's equations.* Dec24: `GravityLaw` · Dec26: `RootInputs`, `GeneratorSquare`
 - *Einstein's equation on a lattice.* Dec30: `ThesisDirac` (`FreeWays`, `WaysRicci`, `WaysTree`, `WaysEinstein`, `Protected`), `WaysJoins`
 - *the waves' inputs.* Dec24: `PrimeLayer`, `WavePrimeDoor` · Dec25: `WaveEdge`, `NoEscape`, `SymSqEntire`, `LimitsAreArea`, `WaveDoors` · Dec26: `QUE`, `WaveExplicit` · Dec28: `TrialityJoin` · Dec29: `GLnWaves` · Dec30: `QueEisenstein`
-- *many points and Root II.* Dec25: `CircleBox`, `RootIILimit` · Dec26: `LongWaveFricke` · Dec28: `CircleTime` · Dec29: `HeckeUnfolded` · Dec30: `FreeString`
+- *many points and Root II.* Dec25: `CircleBox`, `RootIILimit` · Dec26: `LongWaveFricke` · Dec28: `CircleTime` · Dec29: `HeckeUnfolded` · Dec30: `FreeString`, `EinsteinLimit`
 - *the billiard, Hartnoll and Yang.* Dec21: `BilliardBound` · Dec22: `HartnollAdelic` · Dec25: `ColeyProblems`, `HalphenFlow` · Dec28: `VeiledTable`, `HopfLink` · Dec29: `EraKnot`, `GhysLink`, `DedekindSum`
 - *holes.* Dec14: `FabricEntropy`, `HorizonFreeEnergy`, `HorizonHecke`, `KerrCFT` · Dec22: `HolePlacement` · Dec23: `QueensKerr` · Dec24: `PenroseProcess`, `RapidityFreeze` · Dec25: `HoleComplexTime`, `HoleQuasicrystal`, `TorusJoins` · Dec27: `HoleDirections` · Dec28: `Hysteresis` · Dec29: `JacobiThroat`, `KerrPhase`, `TrappedLight` · Dec30: `ConfinedPeak`, `HalfBoost`, `HoleStretch`, `HotHole`, `ShannonGravity`
 - *Penrose, Turok, universes.* Dec18: `TurokCmHartnollMp` · Dec21: `FrontierDeSitter` · Dec25: `AeonCurve`, `PenroseCollapse`, `PenroseFigures`, `PenroseFocusing`, `PenroseSky`, `PenroseTiles`, `PenroseTwistor` · Dec26: `HalfTurns` · Dec28: `FreeBoundary`, `GhostField`, `LandenJoin`, `RadiationEntropy`, `TwistedTime` · Dec29: `TorsionBounce` · Dec30: `LightTravel`
