@@ -103,8 +103,9 @@ flowchart TB
 | networks | one statement | `RH.PastExtremal.every_level_root` | proved |
 | the waves | one statement | `RH.PastExtremal.rp_iff_root` | an equivalence |
 | the lattice gap | one statement | `RH.PastExtremal.uniformGap_iff_root` | an equivalence, with the strict form |
-| the free string | a circle of points | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | proved, no hypothesis; the limit is one free field |
+| the free string | a circle of points | `RH.GravityLaw.FreeString.continuumCore`, `circleExistence` | proved, no hypothesis; what survives is light |
 | `GowdyCore'` | Root II | `RH.GravityLaw.FreeString.rootIIRen_of_gowdyCore` | **open input** |
+| light on the networks | the free string | `RH.GravityLaw.FreeString.light_on_tables` | the string's one massless wave is the network's light (`RH.ThesisDirac.only_light` on the ring of tables) |
 | `NoZeros` | a gap at every coupling | `RH.ZeroFree.gap_of_noZeros` | **open input**; it gives `SmallBox N β` at every `β` (`smallBox_of_noZeros`) |
 | `RunBound` | the mass gap | `RH.ZeroFree.start_to_finish_su3` | **open input**; with ym_gap's door, `RH.OneTorusChain.Door₃`, a theorem in that repository |
 
@@ -137,6 +138,7 @@ From Einstein's equations to the quantum waves near a singularity, black holes, 
 | Ramanujan's bound and the zeros on the line for the waves, from constantterm/gln | `RH.GLnWaves.ramanujan_of_gln` |
 | the Hecke operators act on the coupled points | `RH.HeckeUnfolded.exists_hecke_gowdyFlow` |
 | the circle of tables has a continuum theory: at small coupling a free string, seen through its vertex operators | `RH.GravityLaw.FreeString.continuumCore` |
+| what survives of it is light, the wave that is the same at every table; every solution loses its lattice gap | `RH.GravityLaw.FreeString.light_on_tables`, `grid_goes_massless` |
 | a cycle of the billiard is a knot, and `Δ` counts its linking with the trefoil | `RH.EraKnot.era_knot` |
 
 **Folders**

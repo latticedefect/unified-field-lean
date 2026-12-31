@@ -17,7 +17,8 @@ Each item is a named Lean statement that is not a theorem, or what is left aroun
   clauses (`RH.GravityLaw.Root.RootI`). Since 26 December the square of the energy is the table's Laplacian less a quarter on every state
   (`generator_sq`), and the walls are a clause (`RootI_quantised`). Of its four inputs (`RootIInputs`) Ramanujan's bound and the zeros for the waves are proved in constantterm/gln's accepted Lean
   (`RH.GLnWaves.ramanujan_of_gln`, `waveZerosOnLine_of_gln`), and the classical limit is Lindenstrauss's published theorem. The continuum of points on a circle
-  is a theorem since 30 December (`RH.GravityLaw.FreeString.continuumCore`): a free string, whose limit is one free field. The escape of mass is a theorem (`noEscape`), and so is the
+  is a theorem since 30 December (`RH.GravityLaw.FreeString.continuumCore`): a free string, of which light survives
+  (`light_on_tables`). The escape of mass is a theorem (`noEscape`), and so is the
   symmetric square (`symSqEntire`).
 - **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap uniform in the volume for SU(2) up to
   `β = 11/25`, for SU(3) up to `3/20` and for every SU(N) with `N ≥ 4` up to `1/6` (`RH.PatchWide.uniformGap_wide`,

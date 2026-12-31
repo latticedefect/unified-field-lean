@@ -15777,7 +15777,7 @@ found no Lean on vertex operators, on the Green function of a closed chain or on
 flat direction. This is the side the Ricci flow points to: the hyperbolic target expands (`target_expands_sphere_contracts`), its coupling runs to `0` at large distance, and the trivial theory is what is easy to reach.
 
 **Triviality.** The limit is ONE massless free field whose zero mode is not compact, and the clause `Interacting` accepts it: `FreeSpectrum` only lists fields with zero modes on a finite-dimensional flat torus. With finitely many
-of these insertions the clause would fail. So the statement is true and weaker than its purpose: curvature, walls and Hecke operators are not asked to survive, and they do not. That the limit is this field is read off `two_pt` and
+of these insertions the clause would fail. Curvature, walls and Hecke operators are not asked to survive, and they do not; what survives is light (§587). That the limit is this field is read off `two_pt` and
 `finApprox_word`; it is not a Lean statement.
 
 **Not here.** A statement of the continuum limit that keeps the table. On paper, not proved and not computed: the largest fluctuation of the string grows like `g log n`, so the walls are felt only where `g_n` is of the order `1/log n`;
@@ -15809,3 +15809,25 @@ Tom: "please eserach rigoursly for things to join onto , everywhr and broadly", 
 **Computed, not in Lean.** `E₈` has a rule of its own on its 240 links, `2, −1/14, 1/126`, equal to `5/21` of `Ric(v,v) − ⅕ R g(v,v)`. The heavy numbers are `12 − k²` for long waves and not below 4. A free gravitational wave on the lattice has `ω = q (1 ± c q²)`, one sign for each of its two shapes, with `c = |a⁸ + 14 a⁴b⁴ + b⁸| / 12`: `1/12` along an axis of space, `1/16` along the diagonal of a face, `0` along the diagonal of the cube (two programs, eight directions, three digits; solved again live in the page).
 
 **Not shown.** Strong fields on the lattice; a flow that ends in the equation; that the two shapes of a wave part so, as a theorem; anything quantum.
+
+## 587. What survives of the circle of tables is light: the string's one massless wave is the network's, 2026-12-30
+
+Tom, on §584: "doesn't only light get the continuum". `Vendor/Whole/Dec30/FreeString/Light.lean`, 6 theorems with `#print axioms`, standard, no `sorry`; not checked by a second reader.
+
+**What was there.** `RH.ThesisDirac.only_light` (`Dec30/ThesisDirac/OneWilson.lean`): on every network that is `Alive`, the one Wilson operator has a wave with nothing left only at rest and only for the wave that is the same
+at every place. It is stated for every reversible walk, so it can be used, not copied. `CoreAt.gap_bounded` (`Dec25/CircleBox/Physical.lean`).
+
+**In Lean.**
+- **`ring`**, `ring_alive`: the tables on a circle as a network, stay with chance `½`, step to each neighbour with chance `¼`. `ring_step`: a step is `1 − ν²/4`, `ν = 2 sin(πk/N)`.
+- **`own_ring`**: Wilson's term over the ring is `¾` of the string's restoring force. The term that gives the other waves of a network their bare mass and the force that makes the string vibrate are one operator.
+- **`light_on_tables`**: for a wave that is not zero, one condition in four forms: nothing left under the one Wilson operator at rest; frequency zero; the same at every table; never changed by the evolution.
+- **`cm_is_light`**: the state that proves `no_mass_gap`, all tables kicked alike, is light.
+- **`grid_goes_massless`**: for every solution of `ContinuumCore`, the lattice gap times the spacing tends to `0`.
+- `waves_close`: the ring's other waves have a frequency at each `N`, and it tends to `0`.
+
+**What it teaches.** A term made of differences does not see the wave that is the same everywhere. On a network that does not grow, that leaves the others massive (`window_through_flow` at 167). On a ring that grows, the
+others close too, and together they are the one massless field. So a mass in the continuum cannot come from differences between neighbours alone: it has to come from a coupling that runs with the number of points. That is the
+place where the two targets part: the circle of tables, as stated, asks for light only, and the Yang–Mills gap asks for a mass on a lattice that goes massless.
+
+**Triviality.** `light_on_tables` is `only_light` at `k = 0` with `ring_alive`, plus two short steps on the string's side; the content is that the ring is such a network and that the two operators are one. `grid_goes_massless` is
+`gap_bounded` divided by the number of points. **Not here:** that a massless field is the only possible limit. It is not: with a tuned coupling a mass can survive.

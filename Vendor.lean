@@ -16514,3 +16514,4 @@ import Vendor.Whole.Dec30.ShannonGravity.StiffnessFlux
 import Vendor.Whole.Dec30.ShannonGravity.RingFlux
 import Vendor.Whole.Dec30.ShannonGravity.Axioms
 import Vendor.Whole.Dec30.FreeString.Roots
+import Vendor.Whole.Dec30.FreeString.Light

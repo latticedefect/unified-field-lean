@@ -32,7 +32,8 @@ Before calling anything open, look it up: `LIVE_PROOF.md` §§1–4 for the two 
 - **Quantum gravity at one point of space (Root I).** `RH.GravityLaw.Root.RootI`, 45 clauses, no hypothesis. The tones of the modular surface are exactly
   the zeros of `ζ`, halved (`RH.WaveSystem.surface_isEigen_iff_zeta`).
 - **Many points on a circle, at one time.** `RH.GravityLaw.FreeString.continuumCore` and `circleExistence`, no hypothesis: at small coupling the circle of tables is a free
-  string, and the limit is one massless free field; the table's curvature and walls do not survive in it, and the statement does not ask that they do.
+  string, and what survives is light: one massless free field, the wave that is the same at every table (`light_on_tables`). The table's curvature and walls do not enter,
+  and the statement does not ask that they do.
 - **Also:** abc, Beal and Fermat; the Weil conjectures in every dimension (`RH.WeilDischarge.weilConjectures`); Ramanujan's bound for the supersingular
   networks at every prime level (`RH.FltInputs.ramanujan_every_level`); Ogg's theorem (`RH.OggTheorem.ogg`). The rest: `README.md`, `docs/record/`.
 - **Proved in accepted Lean, named here, not built.** constantterm/gln (`Vendor/Whole/Dec29/{GLnWaves, GLnGalois}/`): Ramanujan's bound and the zeros on

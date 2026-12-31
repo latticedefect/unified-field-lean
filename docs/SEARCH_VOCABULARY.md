@@ -20,6 +20,7 @@ Each line is a theorem: the two are one object, or one statement.
 |---|---|---|---|
 | Frobenius roots of the Hecke polynomial `X² − λX + q` | the two horizons of a Kerr hole, `M = λ/4`, `a = √q/2`; of an anti-de Sitter hole in every dimension | two numbers whose product is the prime | `RH.HorizonHecke.horizon_is_hecke_factor` |
 | Ramanujan–Petersson conjecture for Maass forms | every state above the vacuum is past extremal: no two horizons | everything but the uniform state shrinks as fast as it can | `RH.PastExtremal.rp_iff_root` |
+| zero mode of a closed harmonic string of coupled tables | kernel of the network's Wilson term, `only_light` | light: the wave that is the same at every place | `RH.GravityLaw.FreeString.light_on_tables` |
 | mass gap of 4D lattice Yang–Mills | the same statement, in its strict form | the same thing, for the strong force | `RH.PastExtremal.uniformGap_iff_root` |
 | Hecke operator `T_p` | sum over the degree-`p` covers of a solution of Einstein's equations | visit each neighbour and add up | `RH.GravityLaw.HoleLattice.coverOp_eq_heckeOp` |
 | Kneser's `p`-neighbour of a lattice | Lorentz boost of rapidity `log p` | a step at a prime is a change of speed | `RH.D16Rung.map_nbrIso` |
@@ -108,9 +109,9 @@ The Lean has 1,145 theorems of this kind with `iff` in the name: `rg --no-ignore
 
 ### @string: Free massless field on a circle; closed harmonic string; vertex operators; discrete Gaussian free field
 - plain: the tables at small coupling move like beads on a closed string; a kick of one bead
-- names: `FreeString` `continuumCore` `circleExistence` `vertex operator` `free string` `kick` `oneStep` `groundUpper` `defectSmall` `strPhase` `covF` `sigF` `freeK` `zero mode` `no_mass_gap` `mollify` `Green function` `imaginary chaos` `harmonic chain`
+- names: `FreeString` `continuumCore` `circleExistence` `vertex operator` `free string` `kick` `oneStep` `groundUpper` `defectSmall` `strPhase` `covF` `sigF` `freeK` `zero mode` `no_mass_gap` `only_light` `light_on_tables` `grid_goes_massless` `mollify` `Green function` `imaginary chaos` `harmonic chain`
 - formulas: `2 ?sin\(πk/N\)` `cos\(p`
-- where: Dec30/FreeString, Dec24/GravityLaw, Dec28/CircleTime
+- where: Dec30/FreeString, Dec30/ThesisDirac, Dec24/GravityLaw, Dec28/CircleTime
 
 ### @horizon: Kerr, Myers–Perry and Schwarzschild black holes; event horizon, ergosphere, extremality
 - plain: a spinning hole; its two horizons are the two roots of one quadratic
